@@ -1,0 +1,37 @@
+{
+  "current_release_map_sha256": "d97069db34490c3198e1acc5074665ca2df925a5f7a5319e7d27327352ee28e6",
+  "design_note": "A fixed set of valid ZIP containers may explicitly represent empty groups in the scientific delivery manifest; never claim absent artifacts were collected or fabricate scientific values.",
+  "environment_installs": 0,
+  "findings": [
+    {
+      "finding": "child_bootstrap sets HEPTA_PRIVATE_INPUT_ROOT to the verified flat input directory before runpy.run_path.",
+      "id": "input_root"
+    },
+    {
+      "finding": "Every declared artifact must exist as a regular file for successful execution. remote_runner records errors for missing files and changes succeeded to failed/artifact_contract_failed. Failed jobs may collect existing outputs with missing_expected_artifacts; this is not successful complete delivery.",
+      "id": "missing_output"
+    },
+    {
+      "finding": "The installed runner, adapter _validate_entry, verified-byte fetch and router collect/retained checks allow zero-byte regular output files. The file must exist and its actual size/SHA must match the manifest. This is a static source contract conclusion, not a new live zero-byte experiment.",
+      "id": "zero_output"
+    },
+    {
+      "finding": "Private input declarations separately require 0 < bytes <= 4MiB; do not transfer the zero-output rule to private input.",
+      "id": "input_nonzero"
+    },
+    {
+      "finding": "Ordinary private CPU600 retains 32 artifact names including two automatic platform attestations: at most30 user declarations, 4MiB per file,96MiB total. No capability or provider cap changed.",
+      "id": "caps"
+    }
+  ],
+  "limitations": [
+    "No allocation, observer, fresh scientific job or live zero-byte retrieval was performed.",
+    "The current release label includes owned-encoder code, but this review concerns the ordinary CPU600 path; no dedicated source-bound profile was selected."
+  ],
+  "ordinary_private_cpu600": true,
+  "owned_encoder_profile_not_used": true,
+  "provider_calls": 0,
+  "schema": "hepta.formal-colab-artifact-contract-readonly.v1",
+  "scientific_calls": 0,
+  "status": "static_contract_review_complete"
+}

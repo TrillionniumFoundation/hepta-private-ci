@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.known-target-copy-independent-math-review.v1",
+  "reviewer": "/root/general_ndu_solver",
+  "status": "V1_REQUIRES_EXPLICIT_NONNEGATIVE_RISK_AND_BACKUP_LAYER_SCOPE",
+  "scope": "Full source-only proof review and read-only original fee metadata crosslink; no new roots/models/solver.",
+  "sources": [
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/known_target_copy_dominance_source_v1/KNOWN_TARGET_COPY_DOMINANCE_V1_ZH.md",
+      "bytes": 5184,
+      "sha256": "40afece1dd7af44e73b9ad9f8946cd178e7424548e6b893494ef5359ad3c782c"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/known_target_copy_dominance_source_v1/SOURCE_FREEZE_V1.json",
+      "bytes": 1297,
+      "sha256": "68f8e4daf6734450d859519ab2b789c0abf7379f6044a8a579634198181e04fa"
+    }
+  ],
+  "independent_conditional_error_bound": null,
+  "scientific_outcomes_changed": false,
+  "findings": [
+    {
+      "id": "R1",
+      "location": "Section 2 parameter domain",
+      "finding": "The displayed implication beta*M<=1 => nonnegative continuation derivative also needs beta>=0. Positive step and box size should be explicit.",
+      "repair": "State delta>0, M>0, beta>=0, rho>lambda>=0 and all reachable continuation/root domains closed under the actual cost placement.",
+      "counterexample": "If beta=-4, M=1, delta=rho=1, lambda=0, then beta*M<=1. For equiprobable coupled Y=(-1,0) and Y'=(-1/2,0)>=Y, the risk-adjusted right sides are respectively 2sqrt(5)-9/2 and sqrt(17)-17/4. The latter is smaller, because 2sqrt(5)>sqrt(17)+1/4. Squaring positive sides reduces to 47/8>sqrt(17), which follows from 2209/64>17. Dividing by h'=2 gives negative roots within [-1,0].",
+      "scope": "This is outside the frozen nonnegative-beta experimental profile, not an error in those runs."
+    },
+    {
+      "id": "C1",
+      "location": "Section 2 N and fee indices",
+      "finding": "N must count every h-inverse layer between raw terminal payoff and the compared generation value, not only service slots. The current implementation applies a separate terminal-law backup and eight slot backups.",
+      "repair": "Define N=9 for that generation mapping, with slot fees indexed0..7 and the terminal layer index8 carrying kappa8=0 if it has no extra fee. The setup inverse is another outer layer treated separately. Keep all original formulas/results; do not insert a new numerical lower bound for the four cases."
+    }
+  ],
+  "checks": [
+    {
+      "id": "P01",
+      "status": "PASS",
+      "topic": "Legal known-target copy",
+      "detail": "For exact past-frame reconstruction with the same preprocessing/output/score contract and an admissible lossless output path, copying is nonanticipating and yields zero pixel MSE. No such conclusion extends to unknown future targets, semantic generation or lossy coding."
+    },
+    {
+      "id": "P02",
+      "status": "PASS_AFTER_R1",
+      "topic": "Inverse derivative direction",
+      "detail": "For u in [-M,0], 1+delta(rho-lambda)<=h'(u)<=1+delta*rho, so (h^-1)' is at least d=1/(1+delta*rho). The direction is a lower bound on utility gain. Both inverse outputs and the segment between them must remain in the stated reachable domain."
+    },
+    {
+      "id": "P03",
+      "status": "PASS_AFTER_R1",
+      "topic": "Continuation monotonicity",
+      "detail": "The Gateaux coefficient is 1-beta(Y-EY)/sqrt(1+Var(Y)/delta). Under beta>=0, beta*M<=1 and Y in [-M,0], it is nonnegative. Interpolation of bounded coupled variables remains in the box and justifies integrating this derivative."
+    },
+    {
+      "id": "P04",
+      "status": "PASS",
+      "topic": "Uniform shift comparison",
+      "detail": "If Y'>=Y+e with a deterministic e>=0 on the same conditional coupling, then Y+e lies between admissible Y and Y'. Variance is unchanged by the shift and monotonicity gives F(Y')-F(Y)>=e. This requires a uniform conditional/pathwise bound, not only higher marginal mean or lower MSE on average."
+    },
+    {
+      "id": "P05",
+      "status": "PASS_WITH_C1",
+      "topic": "Recursive exponent and fees",
+      "detail": "The induction e_k>=d(e_(k+1)+kappa_k) yields d^N epsilon plus sum d^(k+1)kappa_k. It counts actual inverse applications and the fee enters the declared right-hand-side location. Random durations or moved fees require a new argument."
+    },
+    {
+      "id": "P06",
+      "status": "PASS",
+      "topic": "Coupling and feasibility",
+      "detail": "The theorem requires the same filtration/observation law and a coupling preserving all other branch transitions, admissibility and future actions. Shared backbone interference, extra useful observations, changed commitments or altered scheduling invalidate automatic dominance."
+    },
+    {
+      "id": "P07",
+      "status": "PASS",
+      "topic": "Original cost vectors",
+      "detail": "Read-only extraction from the exact TERMINAL_AUDIT original finds the displayed NDU eight-slot vector at rows0,6,12,18 and the displayed copy+video vector at rows5,11,17,23. Their coordinatewise integer differences are [3924640,1583680,0,0,0,0,0,100000]. No scalar root was recomputed."
+    },
+    {
+      "id": "P08",
+      "status": "PASS",
+      "topic": "Fixed outer setup comparison",
+      "detail": "The same strictly increasing outer inverse gives Up>Ub iff Vp-Vb>cp-cb. A trustworthy lower-vs-upper generation gap exceeding full setup cost difference gives a sufficient margin; d times the positive right-hand-side margin lower-bounds the utility gain on the negative domain."
+    },
+    {
+      "id": "P09",
+      "status": "PASS",
+      "topic": "Timing of planning decision",
+      "detail": "The decision to pay setup must be compared before paying it, using information legally available then. A post-solve choice of baseline does not remove sunk planning cost. Generation-only superiority does not establish complete charged superiority."
+    },
+    {
+      "id": "P10",
+      "status": "PASS",
+      "topic": "Empirical law versus true bound",
+      "detail": "Post-seal Decimal scores and native model intervals are not independent true-conditional prediction intervals. Error remains null; no scorer future values feed the online policy. The exact four previously recorded economic disadvantages remain negative."
+    },
+    {
+      "id": "P11",
+      "status": "PASS",
+      "topic": "Catalog expansion",
+      "detail": "Adding a legal copy branch produces a new catalog/task identity. Under preserved common-action payoff/feasibility, its ideal generation maximum cannot decrease, but actual extra setup and changed identities preclude an automatic full-net improvement claim."
+    },
+    {
+      "id": "P12",
+      "status": "PASS",
+      "topic": "Frozen experiment scope",
+      "detail": "No original ten-plan policy, price, threshold, holdout designation, scientific result or runtime is changed; the new proof is conditional and source-only."
+    }
+  ],
+  "operation_counts": {
+    "candidate_imports": 0,
+    "torch_imports": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "numerical_roots": 0,
+    "training_updates": 0,
+    "provider_calls": 0
+  },
+  "original_cost_read_job": "1a2c63b5bfb-49c7-1fe0f",
+  "original_cost_read_scope": "Read-only JSON identity and eight-integer-array extraction only; no evaluation of native/Decimal roots.",
+  "cost_crosslink": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/general_solver_reviews_v1/known_target_copy_dominance_source_v1/COST_ROW_CROSSLINK_V1.json",
+    "bytes": 10538,
+    "sha256": "7efa576702c5213259ba68c942050dbb10505d42edfb8b89266d3dd526ee41de"
+  },
+  "reviewed_actual_basis": [
+    {
+      "bytes": 207135,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/shared_capture_conditional_selector_actual_rog_v1/results/TERMINAL_AUDIT.json",
+      "sha256": "3470eb2bcace1656e6a41865801fb213c88f91f7704bc2dd4fae219df06bf46a"
+    },
+    {
+      "bytes": 9556,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/root_selector_actual_review_v1/ROOT_ACTUAL_GATE_V1.json",
+      "sha256": "98524331249e07aef4e9a166f291275b96dc8b1ebb3d5d752a00dd2e0230fca7"
+    }
+  ]
+}

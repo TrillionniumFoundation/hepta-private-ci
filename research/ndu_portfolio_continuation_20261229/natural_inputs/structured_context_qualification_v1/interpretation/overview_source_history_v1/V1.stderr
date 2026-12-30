@@ -1,0 +1,4 @@
+  File "<string>", line 11
+    print(json.dumps({'path':str(dest),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'modality_brief':{k:{'passed':m['passed'],'theta_comparisons':m['original_theta_gradient_identity']['comparison_summary'],'head_gradient_l2':m['original_input_E_and_head_gradient_checks']['head_gradient_l2'],'fd_weak':m['head_finite_differences']['weak_pairs'],'fd_pairs':m['head_finite_differences']['pairs']} for k,m in mods.items()}))
+                                                                                                                                                                                                                                                                                                                                                                                                                                                ^
+SyntaxError: closing parenthesis ')' does not match opening parenthesis '{'

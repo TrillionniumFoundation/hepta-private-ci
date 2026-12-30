@@ -1,0 +1,75 @@
+{
+  "assumptions_retained": [
+    "Fixed legal profile and support; \u03b2M\u22641; finite acyclic value graph and nonnegative local cotangents.",
+    "The \u00a78 example is used with 0<d\u2264M, 0<p<1 and p\u22601/2; the V1 review supplies explicit d=1,p=1/4 values.",
+    "Frozen empirical-law gradients are not automatically unbiased gradients of a population NDU.",
+    "Frozen linear payoff-law concavity does not prove concavity of nonlinear decoder allocation or neural weight training."
+  ],
+  "checks": [
+    {
+      "finding": "Only the SOURCE_ONLY revision label and section7 terminal-depth paragraph change; V1 bytes and the original finding remain preserved.",
+      "id": "D01",
+      "passed": true
+    },
+    {
+      "finding": "H is now explicitly the largest leaf depth and h_min the smallest. The exact terminal contribution uses G_T times S_leaf=\u03a3_leaf z_leaf.",
+      "id": "D02",
+      "passed": true
+    },
+    {
+      "finding": "All edge cotangents are nonnegative and each local row sum is \u2264C. Up to h_min no path has terminated, so frontier mass is \u2264C^h_min. Further expanding any active node decreases active-plus-terminated mass; the final S_leaf inequality follows.",
+      "id": "D03",
+      "passed": true
+    },
+    {
+      "finding": "The internal contribution remains bounded at each path depth by GC^h and sums through H\u22121. The sharper C^H terminal term is restricted to all leaves at exactly H.",
+      "id": "D04",
+      "passed": true
+    },
+    {
+      "finding": "Shared DAG paths are unfolded and then correctly reaggregated at each leaf. Neither a single graph-node depth nor a free extra NDU step is substituted for path depth.",
+      "id": "D05",
+      "passed": true
+    },
+    {
+      "finding": "The retained \u03b2=\u03bb=r=0,\u0394=\u03c1=1,M=2 example has root derivative 3/8, exact leaf mass3/8, and coarse h_min bound1/2. It refutes the V1 1/4 terminal bound and satisfies the new bounds.",
+      "id": "D06",
+      "passed": true
+    },
+    {
+      "finding": "No other section, numerical profile, model result or implementation source is changed. The full V1 review applies to all remaining sections.",
+      "id": "D07",
+      "passed": true
+    }
+  ],
+  "exact_diff_regenerated": true,
+  "model_or_native_calls": 0,
+  "numerical_roots": 0,
+  "patch": {
+    "bytes": 3639,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/output_portfolio_law_source_v2/REVISION_V2.patch",
+    "sha256": "1d580658e33903c82ca6d1ec203cb600540124feb337bb22f9326aebc99bd358"
+  },
+  "previous_review": {
+    "bytes": 10087,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/general_solver_reviews_v1/output_portfolio_law_v1/INDEPENDENT_REVIEW_V1.json",
+    "sha256": "2c5c9f36f8e1bb6da2d6d5b9542b8befa914ac71f0a581bc98ca48f94bfefa67"
+  },
+  "previous_source": {
+    "bytes": 14305,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/output_portfolio_law_source_v1/OUTPUT_PORTFOLIO_LAW_THEORY_V1_ZH.md",
+    "sha256": "bb716be6b6438e59051cda18dc7d84eac345c780b755f3cb22e008e6aaace0c4"
+  },
+  "reviewer": "general_ndu_solver",
+  "schema": "hepta.output-portfolio-law-delta-review.v2",
+  "scientific_runs": 0,
+  "scope": "Full source review inherited from V1 plus exact textual-delta and mathematical correction review. No reviewed source was modified.",
+  "source": {
+    "bytes": 15649,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/output_portfolio_law_source_v2/OUTPUT_PORTFOLIO_LAW_THEORY_V2_ZH.md",
+    "sha256": "a3d8e42729e7f36d366c08dfa37a89bebf857325a15e0a0daf54908dbaf20883"
+  },
+  "source_only": true,
+  "status": "PASS",
+  "training_updates": 0
+}

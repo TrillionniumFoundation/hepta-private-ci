@@ -1,0 +1,54 @@
+{
+  "actual_native_identity_pending": true,
+  "case_scope": [
+    "normal exit",
+    "nonzero leader exit",
+    "leader exits zero while independent-session child continues writing",
+    "deadline with leader and independent-session writing child alive"
+  ],
+  "changes": [
+    "Dedicated new OS process calls Linux child-subreaper API; no notebook process subreaper mutation",
+    "Reap/adopt/kills continue after leader exits; ECHILD establishes owned tree quiescence before artifact/log hashes",
+    "Output packaging refuses unconfirmed quiescence; original working directory retained",
+    "Whole-tree memory enforcement requires actual external runtime receipt, never inferred from per-process AS"
+  ],
+  "files": {
+    "completion_control_supervisor_v1.py": {
+      "bytes": 7348,
+      "lines": 179,
+      "sha256": "ff8dcce924dcb68d73e586d6c1f66b09059407e494f6e37f8f8a95b8fb81d403"
+    },
+    "completion_ndu_control_transport_v2.py": {
+      "bytes": 12940,
+      "lines": 235,
+      "sha256": "cdd5b9405633d94158582740e04b00b3faf704241fc526657431f10297313c30"
+    },
+    "qualify_completion_supervisor_v2.py": {
+      "bytes": 6210,
+      "lines": 111,
+      "sha256": "ccc2654421bdc5fb1883e283f98dc8f8d3f1ebda0938cfd47177b55be8b6fba7"
+    }
+  },
+  "first_fixture_failure_retained": "/tmp/ca8ebade3ce1-natural-new-source/completion_supervisor_fixture_local_v1/QUALIFICATION.json",
+  "first_fixture_failure_sha256": "cf8eebe9d08272e5a955efeacf5fc7c06bacc58395de551e74e97a85f991ca08",
+  "fixture_revision": "completion_supervisor_fixture_revision_v2.json",
+  "old_transport": {
+    "bytes": 12858,
+    "sha256": "c5f4f5fbc8b5bea8757f36fec36252002c6539701dfe61c9c507f057c18c08d9"
+  },
+  "patch": {
+    "bytes": 11082,
+    "sha256": "e06fdff838aefbee430f55e797b9245de9218799123812a858c847aee3edf011"
+  },
+  "python_source_freeze_sha256": "ab6cc638496b22a126909f7dd2e4088824a3812e79826d2b1caf295f74b037aa",
+  "schema": "hepta.completion-control-transport-candidate.v2",
+  "science_candidate_sha256": "4657c2712643ce62e8d29c83061f060036d9cd8ab860b305a03869c47b2854f0",
+  "scientific_model_or_native_execution": false,
+  "source_gate_pending": true,
+  "supervisor_fixture": {
+    "all_four_passed": true,
+    "bytes": 5905,
+    "path": "/tmp/ca8ebade3ce1-natural-new-source/completion_supervisor_fixture_local_v2/QUALIFICATION.json",
+    "sha256": "6a42fdc78e2629c451ca362cdc261756ce0b729686a3012d2a49ad48148aa574"
+  }
+}

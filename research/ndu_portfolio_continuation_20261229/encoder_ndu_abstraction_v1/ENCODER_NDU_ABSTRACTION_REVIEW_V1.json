@@ -1,0 +1,102 @@
+{
+  "checks": [
+    {
+      "detail": "For every x in an abstract fiber, A_t(x) must equal the same abstract action set with the same actual operation labels. A controller using only the intersection solves a restricted feasible problem; its safety does not prove unrestricted optimality. Nonterminal maximization presupposes a nonempty legal set or an explicit absorbing/stop convention.",
+      "id": "same_legal_action_fibers",
+      "passed": true
+    },
+    {
+      "detail": "For any next-stage abstract continuation Fbar, its pullback Fbar(phi(X')) has exactly the same full scalar law under P as Fbar(Z') has under the pushforward. Equal pushforward distributions therefore preserve both first and second moments, and the nonlinear risk term. Matching modal marginals alone is insufficient.",
+      "id": "exact_joint_pushforward",
+      "passed": true
+    },
+    {
+      "detail": "Terminal utility factors through phi_H. Equal rate and pushforward kernel give equal action-wise backups. The identical action sets then preserve max, giving V_t=Vbar_t o phi_t by induction. An abstract deterministic Markov policy lifts to a feasible complete policy with the same value. The complete-state controller cannot gain by distinguishing a fiber when every individual action value already agrees.",
+      "id": "exact_backward_induction",
+      "passed": true
+    },
+    {
+      "detail": "First compare the true continuation with the abstract pullback under the same complete-state law using the monotone 1-Lipschitz Phi on [-M,0]. Then compare the pushforward law with the abstract kernel using LP=M+beta*M^2/2. Add Delta times the uniform rate error and apply the inverse-H Lipschitz constant C. This gives E_t=C(E_(t+1)+LP*eta_t+Delta*epsilon_r,t), with E_H=epsilon_T.",
+      "id": "approximate_backup",
+      "passed": true
+    },
+    {
+      "detail": "Apply the same recursion separately to the optimal continuation and to the fixed lifted policy. Adding the abstract complete-policy numerical gap yields true loss <=gamma+2E_0, with the independent domain cap M. A root-only gamma is a root-only claim; uniform conclusions need uniform gamma. The uniform kernel/rate errors still concern all states and legal actions required by the chosen induction.",
+      "id": "full_policy_bound",
+      "passed": true
+    },
+    {
+      "detail": "A fitted abstract distribution can be decomposed by a triangle inequality only when both abstraction and statistical terms are actually controlled. An average law within a latent fiber does not bound the worst hidden-state deviation within that fiber. Training MSE or identical parameter digests are not eta estimates.",
+      "id": "statistics_and_fiber_bias",
+      "passed": true
+    },
+    {
+      "detail": "When phi(x0)=phi(x1) but the correct actions differ, a deterministic latent-only rule must fail on one state. Its suboptimal value is g(-d)<0 while the complete-information optimum is zero. Thus worst-state loss is at least -g(-d)>0. No claim that every finite-dimensional encoder must collide is needed or justified.",
+      "id": "deterministic_collision",
+      "passed": true
+    },
+    {
+      "detail": "With the same latent and a random action law that carries no lost-state information, bad-terminal probabilities are p and 1-p. One is at least 1/2. Under the declared same-step mixture-law semantics, Phi<=mean<=-d/2 because the risk penalty is nonnegative. Since g is increasing and g(0)=0, loss is at least -g(-d/2)>0. This uses the stated semantics rather than silently changing where randomization enters the risk calculation.",
+      "id": "randomized_controller_collision",
+      "passed": true
+    },
+    {
+      "detail": "The results are sufficient finite-model conditions. They neither certify current natural encoders nor bound actual eta, nor prove a learning algorithm finds a suitable representation. Exact owner/quota/action/RNG state remains an engineering contract; control information cannot be discarded and later reconstructed by a more accurate solver.",
+      "id": "implementation_claims",
+      "passed": true
+    }
+  ],
+  "clarifications": [
+    {
+      "detail": "The value-preservation propositions are mathematical statements about phi on the complete state. If x includes information unavailable at deployment, existence of phi is not yet an executable encoder. Require that phi_t(x_t) is computable from the declared observation/history and currently accessible model/owner state, with no future target or hidden-world oracle. Known exact control fields can be included directly. Any computation cost and latency belong in the same declared resource/transition contract.",
+      "severity": "explicit hypothesis recommended before deployment interpretation",
+      "topic": "deployable mapping"
+    },
+    {
+      "detail": "The document assumes a deterministic phi and then randomizes the latent-only controller. It does not prove the same uniform lower bound for a stochastic encoder whose output distributions merely overlap with small mass. That extension would need a stochastic channel model and an overlap/probability-dependent argument, or the stronger premise that both states induce the identical latent law. The present counterexample is sufficient for its written claim.",
+      "severity": "do not broaden the current counterexample",
+      "topic": "random encoder scope"
+    },
+    {
+      "detail": "The action-wise induction is written for deterministic Markov policies, matching the actual finite controller. If stochastic policies are added, specify the joint action/successor risk semantics and rate handling explicitly; section 4 already does so for its rate-zero single-step example.",
+      "severity": "notation clarification only",
+      "topic": "policy class"
+    }
+  ],
+  "no_additional_scientific_run_required": true,
+  "schema": "hepta.encoder-ndu-abstraction-independent-review.v1",
+  "scope": {
+    "candidate_imports": 0,
+    "entire_theory_and_protocol_read": true,
+    "model_calls": 0,
+    "native_calls": 0,
+    "sampling_observations": 0,
+    "source_modified": false,
+    "training_updates": 0
+  },
+  "source_files": [
+    {
+      "bytes": 763,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/encoder_ndu_abstraction_source_v1/SOURCE_CANDIDATE_V1.json",
+      "sha256": "d8321abf1e323301d99a042ef405ba2736c4ff7ccaf8cc9d31da54b6648e4bee"
+    },
+    {
+      "bytes": 8797,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/encoder_ndu_abstraction_source_v1/THEORY_SOURCE_ONLY_V1_ZH.md",
+      "sha256": "0869d5e5d8150c54f141c5d45895caa52c1489d7a09b5e4a7ea6b559a37f829b"
+    },
+    {
+      "bytes": 720,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/encoder_ndu_abstraction_source_v1/REVIEW_PROTOCOL_V1_ZH.md",
+      "sha256": "09e75a59bb04bb5f73d07df8d58c2479b5488f75bd7ec63f5bf4dcc601f6c60c"
+    }
+  ],
+  "status": "SOURCE_ONLY_MATHEMATICAL_REVIEW",
+  "unclosed_empirical_dependencies": [
+    "online computability under the real observation boundary",
+    "shared semantic multimodal contexts and joint successor data",
+    "uniform abstraction/fitting error evidence",
+    "encoder training and independent quality evaluation"
+  ],
+  "verdict": "Exact controlled lumpability, approximate full-policy bounds, and the stated deterministic-encoder collision with randomized-controller counterexample are correct under the explicit shared-domain and exact-feasibility hypotheses. No mathematical blocker found. Add an explicit online information-availability condition before interpreting the lifted policy as a deployable encoder controller; retain the narrower scope of the randomization example."
+}

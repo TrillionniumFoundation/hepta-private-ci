@@ -1,0 +1,600 @@
+{
+  "schema": "hepta.natural-video-stage-publication-groups.v1",
+  "canonical_repository_directory": "research/ndu_portfolio_continuation_20261229/natural_inputs",
+  "manifest_repository_relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction/PUBLICATION_GROUPS.json",
+  "manifest_itself_also_publish": true,
+  "all_files_are_new": true,
+  "checkpoint_weights_included": false,
+  "private_raw_or_resized_video_included": false,
+  "private_snapshot_or_generated_outputs_included": false,
+  "old_text_image_speech_files_modified": false,
+  "root_review_approved": true,
+  "public_results_archive_sha256": "c6ee705cef2263b2a033045d0dea42dd0be42b2e2f7debf5255fe1d88f350b47",
+  "scientific_run_freeze_sha256": "3b6c3bd1265d1eb640c98ae6ba792e241faf4abc8bcdac13575f8f7e4cc1f56f",
+  "upstream_dependency_source_sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+  "publication_notes": [
+    "Ordinary fast-forward commits only; explicit whitelist paths relative to natural_inputs; never recursive directory add.",
+    "Preserve both cloud attempt outcomes distinctly: v1 CLI reserved artifact failure, v2 busy admission; neither ran science.",
+    "Preserve actual outer exit1 and both scientific qualification failures; both arms completed 100 updates. Selected HCSN is step0 and is not a trained video adapter.",
+    "Only selected checkpoints were saved. Step50/100 validation metrics do not establish stored HCSN weights; never reconstruct or assert unsaved checkpoint availability.",
+    "All baseline, capture, horizon, zero/swap, motion, validation and cost results are retained; last-frame copy outperforms both models.",
+    "Original audit v1 wrong-storage-count assertion and its stderr remain alongside corrected independent audit v2.",
+    "Large original JSON and log evidence exceed ordinary line grouping limits as mechanical evidence; exact bytes are immutable.",
+    "TUM bounded source attempts are provenance only; TUM frames were not used in the DAVIS experiment.",
+    "Private frame pixels, targets, weights, snapshots and per-sample predictions remain private; publication contains source, provenance identities and aggregate reports only.",
+    "Existing shared text_models/image_models/upstream dependencies are already separately published and are not overwritten."
+  ],
+  "groups": [
+    {
+      "name": "video_bounded_source_discovery",
+      "kind": "bounded_source_helpers_and_initial_scope",
+      "lines": 444,
+      "files": [
+        {
+          "bytes": 7510,
+          "lines": 150,
+          "path": "video_source_inventory/inspect_tum_prefix.py",
+          "sha256": "a6e48b9cf4cdf90fd09a2a95c0f13581a5691a99914d3f839f8118b282106194"
+        },
+        {
+          "bytes": 7421,
+          "lines": 130,
+          "path": "video_source_inventory/resume_tum_prefix_v2.py",
+          "sha256": "0652d6b4a2230b86f6c5af044ab2b646270fea7f3f5fc7cb3982573200326454"
+        },
+        {
+          "bytes": 5767,
+          "lines": 107,
+          "path": "video_source_inventory/fetch_davis_directory.py",
+          "sha256": "2995a501ec90e0d5c8952d9be85bf057133c673d615ba9ba3836851c7a05090b"
+        },
+        {
+          "bytes": 7678,
+          "lines": 57,
+          "path": "video_source_inventory/VIDEO_SOURCE_PLAN_ZH.md",
+          "sha256": "15e47f356f395ed95075d93da37f46d7efd1a3217f37eb511da0a6bca5e0d63e"
+        }
+      ]
+    },
+    {
+      "name": "video_official_archive_and_subset_helpers",
+      "kind": "bounded_source_and_fixed_subset_helpers",
+      "lines": 398,
+      "files": [
+        {
+          "bytes": 6025,
+          "lines": 127,
+          "path": "video_source_inventory/davis_zip_members.py",
+          "sha256": "d1f89fa44d54fd91f638acb4af34e52bef078ec286061fb6657747c4a34c0d09"
+        },
+        {
+          "bytes": 4647,
+          "lines": 73,
+          "path": "video_source_inventory/plan_davis_subset.py",
+          "sha256": "a2d29bad77e50d02c8529e520b780d6379e956c64288380974a402f70e2e189e"
+        },
+        {
+          "bytes": 7230,
+          "lines": 124,
+          "path": "video_source_inventory/fetch_davis_subset.py",
+          "sha256": "58a7f570415ea7ba0a8071783e58819494060d304b4ae30eeeaf0065ff4cf76c"
+        },
+        {
+          "bytes": 4028,
+          "lines": 74,
+          "path": "video_source_inventory/prepare_davis_rgb32_v1.py",
+          "sha256": "d80d80d64e03a339c9e936f2a4d6dd4f34eb5616d681039329c46554bd309a0b"
+        }
+      ]
+    },
+    {
+      "name": "video_original_source_receipts",
+      "kind": "mechanical_original_json_evidence",
+      "lines": 7634,
+      "files": [
+        {
+          "bytes": 71192,
+          "lines": 2333,
+          "path": "video_source_inventory/DAVIS_CAPTURE_PLAN_V1.json",
+          "sha256": "53bfcd9fa15af2696905c6919f16558337929edc73250df78a078c813327892f"
+        },
+        {
+          "bytes": 180611,
+          "lines": 4253,
+          "path": "video_source_inventory/DAVIS_JPEG_FETCH_V1_RECEIPT.json",
+          "sha256": "40c8f28432828556eea9e23a9959caea978266aaf9f0f1eb7f104b2761139403"
+        },
+        {
+          "bytes": 3276,
+          "lines": 91,
+          "path": "video_source_inventory/DAVIS_TEXT_MEMBERS_V1_RECEIPT.json",
+          "sha256": "4b8320bc26d61a4f637d244858c11683621c69b7f6aa11ba4cde35a6f77306a3"
+        },
+        {
+          "bytes": 540,
+          "lines": 19,
+          "path": "video_source_inventory/FIRST_RGB_HEADER_V1.json",
+          "sha256": "1d6a39bfbdbad224c438456765573e8a1ad6741768e52cd19f30d5e2483ee9a3"
+        },
+        {
+          "bytes": 1999,
+          "lines": 53,
+          "path": "video_source_inventory/TUM_ASSET_HEAD_V1.json",
+          "sha256": "2ea94f387406658ef26fae0a0cb0b17864272ff8741a51ec8462aa981238f0ff"
+        },
+        {
+          "bytes": 1887,
+          "lines": 50,
+          "path": "video_source_inventory/TUM_PREFIX_V1_RECEIPT.json",
+          "sha256": "713fcdb67d951b07c3a7594b0a6ff8e30795b141d32385fd501db1a54e033b71"
+        },
+        {
+          "bytes": 462,
+          "lines": 16,
+          "path": "video_source_inventory/TUM_PRIMARY_LINKS_V2.json",
+          "sha256": "e961a0c05a196a463c8d3c446365db8850bea5ff42636a84a937b6ef69c634d7"
+        },
+        {
+          "bytes": 757,
+          "lines": 18,
+          "path": "video_source_inventory/TUM_PRIMARY_LINKS_V3.json",
+          "sha256": "a5c610f2c4c9a8619e0c6a860b5541312734d8cacf35fabe9b2f845ef26b39aa"
+        },
+        {
+          "path": "video_source_inventory/DAVIS_HEAD_V1_RECEIPT.json",
+          "bytes": 768,
+          "sha256": "49afce47a6581bbb447f991118bcfe440b7d0d3afcdcbfc60a02b348935d960f",
+          "lines": 14
+        },
+        {
+          "path": "video_source_inventory/DAVIS_DIRECTORY_V1_RECEIPT.json",
+          "bytes": 15438,
+          "sha256": "d7c5eedc13853fea36f2f9cf80cf126527cf072589fa827f318220bc59566c88",
+          "lines": 458
+        },
+        {
+          "path": "video_source_inventory/DAVIS_DATA_METADATA_V1_RECEIPT.json",
+          "bytes": 1346,
+          "sha256": "d7ee28d5580dae0a92387f7ac4da7bf7baebd1b56c102ea3bf1346dc1ce526fe",
+          "lines": 40
+        },
+        {
+          "path": "video_source_inventory/TUM_PREFIX_V2_RECEIPT.json",
+          "bytes": 10900,
+          "sha256": "e08848aefc515f00db557d6906e9655180a5bc4600f2a4ff95bef4640fc605da",
+          "lines": 289
+        }
+      ]
+    },
+    {
+      "name": "video_real_state_models_and_data",
+      "kind": "scientific_source_and_attribution",
+      "lines": 370,
+      "files": [
+        {
+          "bytes": 9411,
+          "lines": 136,
+          "path": "video_prediction/video_data.py",
+          "sha256": "7d37fe8d6cdb2f171751fd3eb8b21149c3dffcd3b49727eecbebdff71913b743"
+        },
+        {
+          "bytes": 5812,
+          "lines": 112,
+          "path": "video_prediction/video_models.py",
+          "sha256": "e4c99a0e2b504026ae684224f5364b587f595691de720a7ecfe9186c00d188b7"
+        },
+        {
+          "bytes": 2155,
+          "lines": 41,
+          "path": "video_prediction/video_metrics.py",
+          "sha256": "f36a67a5b9b8e3c6db163786ef04a0b20242358581220a67ca03266ab40651b3"
+        },
+        {
+          "bytes": 2047,
+          "lines": 11,
+          "path": "video_prediction/ATTRIBUTION.md",
+          "sha256": "c1df8fdd0bc5ffb453972e650990537c2bee240e120aab7ce7c4f70dda13f4fc"
+        },
+        {
+          "bytes": 2983,
+          "lines": 70,
+          "path": "video_prediction/UPSTREAM_README.md",
+          "sha256": "a99c97a7c801aae2722f18d503baaffaa073c4161138bccbc8d76429f9c0f0a7"
+        }
+      ]
+    },
+    {
+      "name": "video_training_and_qualification_protocol",
+      "kind": "scientific_source_and_preregistration",
+      "lines": 346,
+      "files": [
+        {
+          "bytes": 8270,
+          "lines": 120,
+          "path": "video_prediction/train_video.py",
+          "sha256": "5227275de7501396a855a519cab79154820c815177d0de8845078423d76bfd53"
+        },
+        {
+          "bytes": 9395,
+          "lines": 113,
+          "path": "video_prediction/qualify_video.py",
+          "sha256": "e59aa3fa10590a261a7a801198dbb6692233b17ac940061e875e9f82752c6e46"
+        },
+        {
+          "bytes": 8993,
+          "lines": 53,
+          "path": "video_prediction/VIDEO_PRE_RUN_PROTOCOL.md",
+          "sha256": "b7e3f1dc81e4c9a6a1b00b05578c11c752dfff1a437dac8056c49d7d32253518"
+        },
+        {
+          "bytes": 2230,
+          "lines": 60,
+          "path": "video_prediction/VIDEO_SOURCE_CANDIDATE.json",
+          "sha256": "8dc72c2671d8ca4cdfc9384d4a053b06be5fef5cc79d66f72c811ba5c750b3c1"
+        }
+      ]
+    },
+    {
+      "name": "video_actual_data_identity_freeze",
+      "kind": "mechanical_source_and_private_subset_identities",
+      "lines": 303,
+      "files": [
+        {
+          "bytes": 3224,
+          "lines": 100,
+          "path": "video_prediction/data_qualification_v1/PREPARE_READBACK_RECEIPT.json",
+          "sha256": "bc34f203b486ec236b2af44a88b407b4f8ef1cc6b92ee4908cdfef475dbda919"
+        },
+        {
+          "bytes": 7355,
+          "lines": 203,
+          "path": "video_prediction/data_qualification_v1/VIDEO_RUN_FREEZE_V1.json",
+          "sha256": "3b6c3bd1265d1eb640c98ae6ba792e241faf4abc8bcdac13575f8f7e4cc1f56f"
+        }
+      ]
+    },
+    {
+      "name": "video_cloud_transport_variants",
+      "kind": "transport_source_only_scientific_configuration_unchanged",
+      "lines": 414,
+      "files": [
+        {
+          "bytes": 11492,
+          "lines": 207,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/cloud_v1/TRANSPORT_TEMPLATE.py",
+          "sha256": "eec07d91f9856b2c393c771664f0ca29689e9f885774c8f6ef1a4a42c252e473"
+        },
+        {
+          "bytes": 11492,
+          "lines": 207,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/cloud_v2/TRANSPORT_TEMPLATE.py",
+          "sha256": "eec07d91f9856b2c393c771664f0ca29689e9f885774c8f6ef1a4a42c252e473"
+        }
+      ]
+    },
+    {
+      "name": "video_cloud_cli_and_admission_failures",
+      "kind": "mechanical_original_json_and_logs_evidence",
+      "lines": 396,
+      "files": [
+        {
+          "bytes": 502,
+          "lines": 15,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/cloud_v1/PRIVATE_INPUT_MANIFEST.json",
+          "sha256": "629fa109df8b019d18ddc4ece9172855100d3b1bc947af5799e27b0050b6a554"
+        },
+        {
+          "bytes": 4655,
+          "lines": 91,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/cloud_v1/SOURCE_FREEZE.json",
+          "sha256": "14dbc3f197d033f2a2bacf0a47c2a4b5b01b8b2af61d3767f9d9fe037b16c3a8"
+        },
+        {
+          "bytes": 1270,
+          "lines": 41,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/cloud_v1/plan.invocation.json",
+          "sha256": "79da0b2a6dc9d0088ca9bcb951154b6d3ff59fcfaf44e606bb303ae7d4b3a32a"
+        },
+        {
+          "bytes": 621,
+          "lines": 23,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/cloud_v1/plan.result.json",
+          "sha256": "62c155c52e6bbd7ef260238d6d8dc30d5dbc72f5263521d988920e79c498aa11"
+        },
+        {
+          "bytes": 0,
+          "lines": 0,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/cloud_v1/plan.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 85,
+          "lines": 1,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/cloud_v1/plan.stdout",
+          "sha256": "e438229f04a8bfb7cbdeb1da70ff287cd59e6afc0269f4831d2d56f95ae58b76"
+        },
+        {
+          "bytes": 1715,
+          "lines": 36,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/cloud_v2/CALL_REVISION.json",
+          "sha256": "4e5b67bd66f58675541563abc6e2c591a0bcdaf1dff4cc3bc61b2f8a24437cfa"
+        },
+        {
+          "bytes": 498,
+          "lines": 15,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/cloud_v2/PRIVATE_INPUT_MANIFEST.json",
+          "sha256": "59627b9ab859b66bedffc17e3ad36d2eec939609f7770949f6ba24d5d8cf7aff"
+        },
+        {
+          "bytes": 4655,
+          "lines": 91,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/cloud_v2/SOURCE_FREEZE.json",
+          "sha256": "14dbc3f197d033f2a2bacf0a47c2a4b5b01b8b2af61d3767f9d9fe037b16c3a8"
+        },
+        {
+          "bytes": 1090,
+          "lines": 36,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/cloud_v2/plan.invocation.json",
+          "sha256": "aa0e0ca8a92fa3cb4b19a9354375c3d9c07fbe26d47ca48921d4358ad355b699"
+        },
+        {
+          "bytes": 360,
+          "lines": 14,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/cloud_v2/plan.result.json",
+          "sha256": "179c3ebe7fd2829acc5f650e6c357370a12a8d80612bb25e0801a4acefda5931"
+        },
+        {
+          "bytes": 0,
+          "lines": 0,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/cloud_v2/plan.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 522,
+          "lines": 1,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/cloud_v2/plan.stdout",
+          "sha256": "11ee47d83767439166a852c4dbf976693c50852aa925bd2ee8921c454ba03e43"
+        },
+        {
+          "bytes": 690,
+          "lines": 31,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/shared_readiness/READINESS_RECEIPT.json",
+          "sha256": "2c612b8249dff850e1837e7c9fd74041062cec93f8e81c90df88c12d50f12ae1"
+        },
+        {
+          "bytes": 2108,
+          "lines": 1,
+          "path": "video_prediction/actual_rog_v1/compute_attempts/shared_readiness/READINESS_STDOUT.json",
+          "sha256": "86b10bb729a75bdbe71aea76a6aef5312f294b3142efda4831f80263d82a6934"
+        }
+      ]
+    },
+    {
+      "name": "video_isolated_actual_rog_transport",
+      "kind": "transport_source_and_supervision",
+      "lines": 290,
+      "files": [
+        {
+          "bytes": 11225,
+          "lines": 204,
+          "path": "video_prediction/actual_rog_v1/TRANSPORT_TEMPLATE.py",
+          "sha256": "682d09f10f1d8a11ccb99dbc5db0c1faba99b631bad2e95ff707a4ffe33b3672"
+        },
+        {
+          "bytes": 4331,
+          "lines": 86,
+          "path": "video_prediction/actual_rog_v1/ROG_SUPERVISOR.py",
+          "sha256": "c844c4690aad82a062f509694772191efdfc568fdc84e47ffb3fe97a63df3c2f"
+        }
+      ]
+    },
+    {
+      "name": "video_artifact_and_independent_audit_sources",
+      "kind": "audit_source_with_original_failed_assertion_preserved",
+      "lines": 396,
+      "files": [
+        {
+          "bytes": 8009,
+          "lines": 127,
+          "path": "video_prediction/actual_rog_v1/REVIEW_ARTIFACTS.py",
+          "sha256": "46abe75c1c091cf88981d5265b1ac310e4ab27505a5a2f520b4c61e64995c678"
+        },
+        {
+          "bytes": 9588,
+          "lines": 137,
+          "path": "video_prediction/actual_rog_v1/review_saved_results_v2.py",
+          "sha256": "c67f533a7e435dfcf32607ef361ee58240248d1fbe995bb5209211aeec8bb3e9"
+        },
+        {
+          "bytes": 9062,
+          "lines": 132,
+          "path": "video_prediction/actual_rog_v1/audit_failure_v1/review_saved_results.py",
+          "sha256": "bbd0f21bf6a3c1f866fc845f1a83baa57940dedd823dcaf98985c7d4d3c8aa18"
+        }
+      ]
+    },
+    {
+      "name": "video_all_actual_quality_and_failure_evidence",
+      "kind": "mechanical_original_json_and_logs_evidence",
+      "lines": 7425,
+      "files": [
+        {
+          "bytes": 410,
+          "lines": 8,
+          "path": "video_prediction/actual_rog_v1/audit_failure_v1/AUDIT_FAILURE.json",
+          "sha256": "ad49b6973d05cff5d1f05686df3e0e0de39098b71cdecbd13c1cea2058e7445e"
+        },
+        {
+          "bytes": 1338,
+          "lines": 14,
+          "path": "video_prediction/actual_rog_v1/audit_failure_v1/stderr.log",
+          "sha256": "19a531ffcc79a63b7e76c031aed5c5e5168eabd372ed330f64f5b1daaae15933"
+        },
+        {
+          "bytes": 0,
+          "lines": 0,
+          "path": "video_prediction/actual_rog_v1/logs/qualify_hcsn_state.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 79,
+          "lines": 1,
+          "path": "video_prediction/actual_rog_v1/logs/qualify_hcsn_state.stdout.log",
+          "sha256": "4aa893990fe99eaa4f1aa0a0743c4750e6f16aad270fca477d76a45f435627ae"
+        },
+        {
+          "bytes": 0,
+          "lines": 0,
+          "path": "video_prediction/actual_rog_v1/logs/qualify_mlp.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 73,
+          "lines": 1,
+          "path": "video_prediction/actual_rog_v1/logs/qualify_mlp.stdout.log",
+          "sha256": "3b5a3812b8ce19067a38c3a04091eb0ff1b8f3c5ffd2bca2dc2e804db4f15d7a"
+        },
+        {
+          "bytes": 0,
+          "lines": 0,
+          "path": "video_prediction/actual_rog_v1/logs/train.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 69,
+          "lines": 1,
+          "path": "video_prediction/actual_rog_v1/logs/train.stdout.log",
+          "sha256": "92db8155bc789a8f2bd297fd6cebeeed0ce03bf3b6a4ff7879c3de9f994d6f45"
+        },
+        {
+          "bytes": 138098,
+          "lines": 3641,
+          "path": "video_prediction/actual_rog_v1/results/AGGREGATE.json",
+          "sha256": "e264ae2f986fe37928db17b480482394a44862205b97dff385ded999b3017815"
+        },
+        {
+          "bytes": 132699,
+          "lines": 3458,
+          "path": "video_prediction/actual_rog_v1/results/AGGREGATE.partial.json",
+          "sha256": "db488624335a16e660cf4eb6510d44cb63705d3cae632dfd0f3e6063efc0ae5e"
+        },
+        {
+          "bytes": 1671,
+          "lines": 57,
+          "path": "video_prediction/actual_rog_v1/results/hcsn_state.config.json",
+          "sha256": "428316e44f2ee414e4a6476d28fb630d287878aa341a5afbaf08c011b463205c"
+        },
+        {
+          "bytes": 4161,
+          "lines": 113,
+          "path": "video_prediction/actual_rog_v1/results/hcsn_state.qualification.json",
+          "sha256": "25b0524f25a7c9593117c1dc828dc8a36984ff9c805f85ff565bbc1962c266fc"
+        },
+        {
+          "bytes": 1162,
+          "lines": 38,
+          "path": "video_prediction/actual_rog_v1/results/mlp.config.json",
+          "sha256": "2d6a0266bae4e471bc5495ef07fab98c35f4b015f67a40bdc34483495b9fe287"
+        },
+        {
+          "bytes": 3614,
+          "lines": 93,
+          "path": "video_prediction/actual_rog_v1/results/mlp.qualification.json",
+          "sha256": "f9bca88ca7cbfa7388f2926b75624b241263aec311b4a0e861a7cc103f62d254"
+        }
+      ]
+    },
+    {
+      "name": "video_actual_run_identity_and_independent_review",
+      "kind": "mechanical_original_json_and_logs_evidence",
+      "lines": 2113,
+      "files": [
+        {
+          "bytes": 1366,
+          "lines": 15,
+          "path": "video_prediction/actual_rog_v1/ADMISSION_DECISION.json",
+          "sha256": "2b7c1f771de0265f4d83092060717fa685c270bf53ae51e7102ba19502e82965"
+        },
+        {
+          "bytes": 9294,
+          "lines": 232,
+          "path": "video_prediction/actual_rog_v1/ARTIFACT_REVIEW.json",
+          "sha256": "51e3e3521214f57626c6e079264f4115c0e326158f1b2b6540b1c824a3c75526"
+        },
+        {
+          "bytes": 1222,
+          "lines": 27,
+          "path": "video_prediction/actual_rog_v1/EXECUTION_JOB.json",
+          "sha256": "3acfea3b9d592b094f8d66eacd348301db47ac94f4728638f54585895b9c8f90"
+        },
+        {
+          "bytes": 730,
+          "lines": 37,
+          "path": "video_prediction/actual_rog_v1/EXECUTION_STATUS.json",
+          "sha256": "6f3674083ac35209462c9b9cf1a70aa871fb6e64e7f665b3a3bec2ce25d17262"
+        },
+        {
+          "bytes": 47125,
+          "lines": 1357,
+          "path": "video_prediction/actual_rog_v1/INDEPENDENT_REVIEW.json",
+          "sha256": "eaa6f71d1f72bac9604b8cda3fb5963157a1db9cf04f21da0fa38a98148c6064"
+        },
+        {
+          "bytes": 1593,
+          "lines": 43,
+          "path": "video_prediction/actual_rog_v1/ROG_RUN_RECEIPT.json",
+          "sha256": "d4cbadb3c9a96502c459bb55d7c2c2b284497cc6ee35f5d2b6dd4d679c00f109"
+        },
+        {
+          "bytes": 6029,
+          "lines": 125,
+          "path": "video_prediction/actual_rog_v1/RUN_RECEIPT.json",
+          "sha256": "5683ca635d65035bd976a2d2e9bce2aec64429880887919a829a28674cce6cf1"
+        },
+        {
+          "bytes": 4315,
+          "lines": 86,
+          "path": "video_prediction/actual_rog_v1/SOURCE_FREEZE.json",
+          "sha256": "ce0cba3cdf42bb26d7554bfcfa3454564ec44875ebe9456c4d6f6ebb8c1a88ab"
+        },
+        {
+          "bytes": 8279,
+          "lines": 187,
+          "path": "video_prediction/actual_rog_v1/bundle_receipt.json",
+          "sha256": "ff29cec74a0df11e836f191e02ab9832ffe9d48abf0a2db4b4b614e9f889faff"
+        },
+        {
+          "bytes": 0,
+          "lines": 0,
+          "path": "video_prediction/actual_rog_v1/process.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 5208,
+          "lines": 4,
+          "path": "video_prediction/actual_rog_v1/process.stdout.log",
+          "sha256": "5035f4114a61d1b99701d8d5b7c02d602006a6a5eb102b3d3ab4b69e079e0085"
+        }
+      ]
+    },
+    {
+      "name": "video_complete_negative_result_and_public_inventory",
+      "kind": "reviewed_research_report_and_mechanical_manifest",
+      "lines": 281,
+      "files": [
+        {
+          "bytes": 10279,
+          "lines": 80,
+          "path": "video_prediction/actual_rog_v1/README_ZH.md",
+          "sha256": "c3ac4d09c64e975fc61602acc67584a7a2fdd2d20e0ecc33264623ec83eb4d98"
+        },
+        {
+          "bytes": 7647,
+          "lines": 201,
+          "path": "video_prediction/actual_rog_v1/PUBLIC_FILE_INVENTORY.json",
+          "sha256": "a76b170fc68cdb7f1cd551174b3e2cff5bfed3c65f1f60ec3a499bd697f897e0"
+        }
+      ]
+    }
+  ]
+}

@@ -40,12 +40,14 @@ python tools/hcsn/theta_memory_20261229/qualify.py \
   --output /tmp/theta-portable-v5-new.json
 ```
 
-复现旧 R4 时，使用保留的生产模块并显式设置导入目录：
+复现旧 R4 时，将归档驱动和未变生产模块放入一个新的隔离目录。R4 的来源记录会读取相邻 `memory.py`，因此仅设置导入路径还不够：
 
 ```bash
-PYTHONPATH=tools/hcsn/theta_memory_20261229 \
-python research/hcsn_rollover_theta_20261229/ci_qualification/qualify_revision4.executed.py \
-  --output /tmp/theta-revision4-new.json
+theta_replay_dir="$(mktemp -d)"
+cp research/hcsn_rollover_theta_20261229/ci_qualification/qualify_revision4.executed.py "$theta_replay_dir/qualify.py"
+cp tools/hcsn/theta_memory_20261229/memory.py "$theta_replay_dir/memory.py"
+OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+python "$theta_replay_dir/qualify.py" --output "$theta_replay_dir/RESULTS.replay.json"
 ```
 
 两个驱动都拒绝覆盖已有结果。R5 的新 CI 复验须以该次远端实际回执为准；本地 42/42 不替代其他 NumPy/BLAS 环境的执行，也不把旧失败 run 改写为成功。

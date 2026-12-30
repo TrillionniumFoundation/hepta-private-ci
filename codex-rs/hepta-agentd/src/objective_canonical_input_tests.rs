@@ -450,3 +450,6 @@ async fn legacy_provider_build_delegates_and_cannot_substitute_published_inputs(
 
 #[path = "objective_selected_evaluation_hooks_tests.rs"]
 mod selected_evaluation_hooks;
+
+#[path = "objective_admission_deadline_tests.rs"]
+mod admission_deadline;

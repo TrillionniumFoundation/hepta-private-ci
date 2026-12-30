@@ -26,6 +26,13 @@ use codex_hepta_learning_ledger::OutcomeObservation;
 #[cfg(feature = "qualification-legacy-learning-write")]
 use codex_hepta_types::FixedQ32;
 
+#[path = "intelligence_deadline.rs"]
+mod deadline;
+#[path = "intelligence_invocation_budget.rs"]
+mod invocation_budget;
+pub(crate) use invocation_budget::AgentdInvocationBudgetV1;
+pub(crate) use invocation_budget::AgentdInvocationStartV1;
+
 #[path = "intelligence_evaluation.rs"]
 mod evaluation;
 pub use evaluation::AgentdEvaluationBindingV1;
@@ -41,6 +48,7 @@ use std::error::Error as StdError;
 use std::fmt;
 use std::path::PathBuf;
 use std::str::FromStr;
+#[cfg(test)]
 use std::time::Duration;
 use std::time::Instant;
 use std::time::SystemTime;
@@ -99,6 +107,7 @@ use ed25519_dalek::Verifier;
 use ed25519_dalek::VerifyingKey;
 use serde::Deserialize;
 use serde::Serialize;
+#[cfg(test)]
 use tokio::time::timeout;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -563,9 +572,14 @@ pub struct PreparedAgentdIntelligenceRunV1 {
     candidate_ids: Vec<StableId>,
     run_snapshot: crate::AgentRunSnapshot,
     context_attachment: crate::AgentContextAttachment,
+    invocation_deadline: invocation_budget::AgentdInvocationDeadlineV1,
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
+    pub(crate) fn require_live_budget(&self) -> Result<(), AgentdIntelligenceProductError> {
+        self.invocation_deadline.require_live()
+    }
+
     #[must_use]
     pub fn run_snapshot(&self) -> crate::AgentRunSnapshot {
         self.run_snapshot.clone()
@@ -607,6 +621,10 @@ pub enum AgentdIntelligenceProductError {
     Clock,
     InvalidAuthorityVerifier,
     Run(crate::AgentRunError),
+    ContextAdmissionCleanup {
+        source: Box<AgentdIntelligenceProductError>,
+        cleanup: crate::AgentRunError,
+    },
 }
 
 impl fmt::Display for AgentdIntelligenceProductError {
@@ -627,6 +645,8 @@ pub struct AgentdIntelligenceProductRunnerV1 {
 
 #[path = "intelligence_product_runner.rs"]
 mod runner;
+#[path = "intelligence_product_admission.rs"]
+mod admission;
 
 fn authority_signing_payload(
     file: &IntelligenceAuthorityFileV1,
@@ -742,4 +762,8 @@ mod evaluation_tests;
 
 #[cfg(test)]
 pub(crate) use tests::unprepared_invocation_fixture;
+#[cfg(test)]
+pub(crate) use tests::PreparedPublishedFixture;
+#[cfg(test)]
+pub(crate) use tests::prepare_published_fixture;
 

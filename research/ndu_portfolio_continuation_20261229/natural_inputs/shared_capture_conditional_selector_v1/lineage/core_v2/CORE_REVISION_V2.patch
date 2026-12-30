@@ -1,0 +1,11 @@
+--- v1/conditional_law.py
++++ v2/conditional_law.py
+@@ -36,7 +36,7 @@
+         image = self.image_point if image_present else Fraction(1)
+         values = []
+         for video in self.video_losses:
+-            utility = -image / 2 - (sum(video[:video_count]) + 4 - video_count) / 8
++            utility = -image / 2 - (sum(video[:video_count], Fraction(0)) + 4 - video_count) / 8
+             ticks = (SCALE * utility).numerator // (SCALE * utility).denominator
+             if not -SCALE <= ticks <= 0:
+                 raise ValueError("bounded downward terminal quantization")

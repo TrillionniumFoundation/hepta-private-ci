@@ -1,0 +1,211 @@
+--- source_history/BUILD_BUNDLE.py
++++ BUILD_BUNDLE.py
+@@ -9,9 +9,9 @@
+ from pathlib import Path, PurePosixPath
+ import zlib
+ 
+-SCIENCE_ID = dict(bytes=12964, sha256="bd237009b1c0d552080c0d95e118901d81063a76a41a9c0e1b876017c9e1bada")
++SCIENCE_ID = dict(bytes=13110, sha256="a576d2ce9adf34d2b9163000f6be0262c7cc5df5e675b3aaa7cb9b327cb9fb7a")
+ SUPERVISOR_ID = dict(bytes=7348, sha256="ff8dcce924dcb68d73e586d6c1f66b09059407e494f6e37f8f8a95b8fb81d403")
+-PREFIX = "research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_ndu_joint_v1"
++PREFIX = "research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_ndu_tail_calls4_v1"
+ PUBLIC_RESULTS = [
+     "QUALIFICATION.json",
+     "FAILED.json",
+@@ -146,7 +146,7 @@
+         basename = "prereq_"+key
+         prereqs[key] = dict(basename=basename,identity=expected)
+         prerequisite_originals.append(dict(basename=basename,path=row["path"],**expected))
+-        execution["files"][key]["path"] = str(output/"four_modal_ndu_joint_work"/"prerequisites"/key)
++        execution["files"][key]["path"] = str(output/"four_modal_ndu_tail_calls4_work"/"prerequisites"/key)
+     execution_raw = encode(execution)
+     revision_raw = encode(dict(schema="hepta.four-ndu-prerequisite-path-revision.v1",
+         original_manifest=actual_row,execution_manifest=identity(execution_raw),
+@@ -185,7 +185,7 @@
+         add(PREFIX + "/transport/" + name, raw)
+     if transport_ids["completion_control_supervisor_v1.py"] != SUPERVISOR_ID:
+         raise ValueError("unchanged qualified supervisor required")
+-    run = dict(schema="hepta.four-modal-ndu-joint-run-freeze.v1", source_freeze=dict(path=source_path, **SCIENCE_ID),
++    run = dict(schema="hepta.four-modal-ndu-tail-calls4-run-freeze.v1", source_freeze=dict(path=source_path, **SCIENCE_ID),
+         private_inputs=private, input_declaration=identity(input_raw), public_result_paths=PUBLIC_RESULTS,
+         prerequisite_inputs=prereqs,output_root=str(output),
+         original_dependency_manifest=dict(path=actual_path,**identity(actual_raw)),
+@@ -201,16 +201,17 @@
+             interop_threads=1, per_process_as_bytes=2147483648, required_actual_whole_tree_cgroup_bytes=2147483648,
+             native_kernel_seconds=30,native_work_units=10000000,native_external_seconds=45,per_child_seconds=60,
+             per_process_boundary_seconds=180, whole_scientific_tree_seconds=240),
+-        expected_intentional_child_exit=74, intentional_crash_has_no_source_after_or_entry_receipt=True,
++        expected_intentional_child_exit=75, intentional_crash_has_no_source_after_or_entry_receipt=True,
+         actual_model_paths=2,successful_native_invocations=2,charged_failed_native_invocations=1,
+-        native_invocations=3,training_updates=0,tail_coverage_is_separate_from_core_pass=True,
++        native_invocations=3,training_updates=0,tail_recovery_required_for_success=True,
++        expected_rejections=20,expected_restored_waits=31,expected_owner_operations=45,request_neural_call_budget=4,
+         formal_private_profile_admission_not_claimed=True)
+     run_raw = encode(run)
+     run_path = PREFIX + "/transport/RUN_FREEZE_V1.json"
+     add(run_path, run_raw)
+     if len(sources) != 72:
+         raise ValueError("fifty-seven science plus fifteen transport/source-freeze items required")
+-    packet = dict(schema="hepta.four-modal-ndu-joint-transport-packet.v1", sources=sources,
++    packet = dict(schema="hepta.four-modal-ndu-tail-calls4-transport-packet.v1", sources=sources,
+         scientific_directory=PREFIX, source_freeze_path=source_path, source_freeze_identity=SCIENCE_ID,
+         run_freeze_path=run_path, run_freeze_identity=identity(run_raw),
+         supervisor_path=run["supervisor"]["path"], private_inputs=private, public_result_paths=PUBLIC_RESULTS,
+@@ -230,8 +231,8 @@
+         entry = entry.replace(token, value)
+     entry_raw = entry.encode()
+     ast.parse(entry_raw)
+-    if len(entry_raw) > 256 * 1024:
+-        raise ValueError("formal public entry cap")
++    if len(entry_raw) > 512 * 1024:
++        raise ValueError("explicit ROG 512-KiB source entry cap")
+     bundle.mkdir(parents=True, mode=0o700)
+     flat = bundle/"private_inputs"; flat.mkdir(mode=0o700)
+     all_inputs = observed+prerequisite_originals
+@@ -246,7 +247,7 @@
+             **{k:row[k] for k in ("bytes","sha256")}) for row in all_inputs},
+         copied_only_no_native_or_model_execution=True)
+     private_manifest = dict(schema="hepta-private-input-manifest-v1",
+-        owning_task="ndu-four-ndu-ca8ebade3ce1-v1",is_private=True,
++        owning_task="ndu-calls4-ca8ebade3ce1-v1",is_private=True,
+         license_name=declaration["license_name"],total_bytes=index["total_bytes"],
+         files=[dict(name=row["basename"],path=str(flat/row["basename"]),
+             **{k:row[k] for k in ("bytes","sha256")}) for row in all_inputs])
+@@ -259,14 +260,14 @@
+                       ("ACTUAL_DEPENDENCY_PATH_REVISION_V1.json",revision_raw),
+                       ("ISOLATED_INPUT_INDEX.json",encode(index))):
+         outputs[name] = write_new(bundle / name, raw)
+-    bundle_freeze = dict(schema="hepta.four-modal-ndu-joint-bundle-freeze.v1",
++    bundle_freeze = dict(schema="hepta.four-modal-ndu-tail-calls4-bundle-freeze.v1",
+         science_source_freeze=SCIENCE_ID, sources={key:value["identity"] for key,value in sources.items()},
+         source_items=len(sources), private_input_count=15, private_input_bytes=1605515,
+         inputs=private,prerequisite_inputs=prereqs,original_actual_dependencies=identity(actual_raw),
+         native_identity=actual["native_identity"],outputs=outputs,model_calls=0,native_calls=0,
+         candidate_imports=0,training_updates=0)
+     outputs["SOURCE_FREEZE.json"] = write_new(bundle / "SOURCE_FREEZE.json", encode(bundle_freeze))
+-    summary = dict(schema="hepta.four-modal-ndu-joint-bundle-candidate.v1",
++    summary = dict(schema="hepta.four-modal-ndu-tail-calls4-bundle-candidate.v1",
+         status="SOURCE_ONLY_PENDING_TRANSPORT_REVIEW", path=str(bundle), outputs=outputs,
+         science_source_files=57, packet_source_files=len(sources), private_files=15,prerequisite_files=7,
+         total_input_bytes=index["total_bytes"],output_root=str(output),
+--- source_history/TRANSPORT_DRIVER.py
++++ TRANSPORT_DRIVER.py
+@@ -75,15 +75,15 @@
+     joined = b"".join((artifacts/row["file"]).read_bytes() for row in parts)
+     if dict(bytes=len(joined),sha256=hashlib.sha256(joined).hexdigest()) != original:
+         raise ValueError("mechanical artifact parts do not reassemble exactly")
+-    return dict(group=group,visibility="public" if group=="four_modal_ndu_joint_public" else "private",
++    return dict(group=group,visibility="public" if group=="four_modal_ndu_tail_calls4_public" else "private",
+                 original_private_archive=dict(file=target.name,**original),parts=parts)
+ 
+ 
+ def run(packet):
+     began = time.perf_counter()
+-    if packet["schema"] != "hepta.four-modal-ndu-joint-transport-packet.v1":
++    if packet["schema"] != "hepta.four-modal-ndu-tail-calls4-transport-packet.v1":
+         raise ValueError("transport packet schema")
+-    base = Path.cwd()/"four_modal_ndu_joint_work"
++    base = Path.cwd()/"four_modal_ndu_tail_calls4_work"
+     base.mkdir(mode=0o700,exist_ok=False)
+     repo,inputs,logs,archives,artifacts,prerequisites = [base/name for name in
+         ("science_repo","private_inputs","logs","private_archives","artifacts","prerequisites")]
+@@ -141,7 +141,7 @@
+     run_freeze = repo/packet["run_freeze_path"]
+     require_identity(run_freeze,packet["run_freeze_identity"])
+     frozen_run = json.loads(run_freeze.read_text())
+-    if (frozen_run["schema"] != "hepta.four-modal-ndu-joint-run-freeze.v1"
++    if (frozen_run["schema"] != "hepta.four-modal-ndu-tail-calls4-run-freeze.v1"
+             or frozen_run["private_inputs"] != packet["private_inputs"]
+             or frozen_run["public_result_paths"] != packet["public_result_paths"]
+             or frozen_run["prerequisite_inputs"] != packet["prerequisite_inputs"]
+@@ -216,11 +216,11 @@
+         pass
+     if not isinstance(supervision,dict) or supervision.get("complete_tree_quiescent") is not True:
+         # No artifact/log reads, hashes or archives while an owned descendant may write.
+-        failure = dict(schema="hepta.four-modal-ndu-joint-artifact-manifest.v1",passed=False,groups=[],
++        failure = dict(schema="hepta.four-modal-ndu-tail-calls4-artifact-manifest.v1",passed=False,groups=[],
+             reason="owned scientific tree quiescence unconfirmed; artifact I/O refused",
+             supervisor_returncode=supervisor_code,launch_error=launch_error,
+             original_work_directory_retained=True,scientific_reexecution=False)
+-        write_json(artifacts/"four_modal_ndu_joint_artifact_manifest.json",failure)
++        write_json(artifacts/"four_modal_ndu_tail_calls4_artifact_manifest.json",failure)
+         print(json.dumps(failure))
+         raise SystemExit(1)
+     exit_code = supervision["scientific_exit_code"]
+@@ -257,18 +257,21 @@
+         if qualification.is_file() and qualification.stat().st_size<=8*1024*1024:
+             report = json.loads(qualification.read_text())
+         scientific_passed = (isinstance(report,dict)
+-            and report.get("schema")=="hepta.four-modal-ndu-joint-qualification.v1"
++            and report.get("schema")=="hepta.four-modal-ndu-tail-calls4-qualification.v1"
+             and report.get("execution_complete") is True and report.get("core_functional_passed") is True
+             and report.get("native_launches")==3 and report.get("successful_native_launches")==2
+             and report.get("charged_failed_native_launches")==1 and report.get("training_updates")==0
+             and report.get("actual_model_paths")==2 and report.get("parameters_unchanged") is True
+             and report.get("global_rng_unchanged") is True
++            and report.get("tail_recovery_observed") is True and report.get("coverage_complete") is True
++            and report.get("rejection_count")==20 and report.get("first_wait_crash_exit_code")==75
++            and report.get("restored_waits")==31 and report.get("owner_operations_per_complete_path")==45
+             and report.get("source_freeze_sha256")==packet["source_freeze_identity"]["sha256"]
+             and report.get("dependency_inputs_sha256")==packet["execution_dependency_manifest_identity"]["sha256"])
+     except (OSError,ValueError) as error:
+         scientific_passed = False
+         qualification_read_error = dict(type=type(error).__name__,message=str(error)[:1024])
+-    receipt = dict(schema="hepta.four-modal-ndu-joint-transport-receipt.v1",command=command,
++    receipt = dict(schema="hepta.four-modal-ndu-tail-calls4-transport-receipt.v1",command=command,
+         run_freeze=packet["run_freeze_identity"],scientific_exit_code=exit_code,launch_error=launch_error,
+         scientific_timeout=timeout,scientific_deadline_seconds=240,scientific_seconds=scientific_seconds,
+         killed_owned_processes=killed,scientific_passed=scientific_passed,
+@@ -287,26 +290,26 @@
+         native_ndu_invocations=None if report is None else report.get("native_launches"),
+         tail_recovery_observed=None if report is None else report.get("tail_recovery_observed"),
+         tail_recovery_coverage_complete=None if report is None else report.get("coverage_complete"),
+-        tail_coverage_is_separate_from_core_functional_gate=True)
++        tail_recovery_required_for_success=True)
+     receipt_path = base/"RUN_RECEIPT.json"
+     write_json(receipt_path,receipt)
+     public_files.append((receipt_path.name,receipt_path))
+-    groups = [archive("four_modal_ndu_joint_public",public_files,archives,artifacts)]
++    groups = [archive("four_modal_ndu_tail_calls4_public",public_files,archives,artifacts)]
+     tensor_files = [(name,path) for name,path in private_files if path.suffix==".pt"]
+     owner_files = [(name,path) for name,path in private_files if path.suffix!=".pt"]
+     if tensor_files:
+-        groups.append(archive("four_modal_ndu_joint_private_tensors",tensor_files,archives,artifacts))
++        groups.append(archive("four_modal_ndu_tail_calls4_private_tensors",tensor_files,archives,artifacts))
+     if owner_files:
+-        groups.append(archive("four_modal_ndu_joint_private_state",owner_files,archives,artifacts))
++        groups.append(archive("four_modal_ndu_tail_calls4_private_state",owner_files,archives,artifacts))
+     all_artifact_bytes = sum(row["bytes"] for group in groups for row in group["parts"])
+     success = (supervisor_code==0 and supervision["passed"] and launch_error is None
+                and exit_code==0 and not timeout and scientific_passed and sources_unchanged
+                and inputs_unchanged and prerequisites_unchanged and all_artifact_bytes<=96*1024*1024)
+-    outer = dict(schema="hepta.four-modal-ndu-joint-artifact-manifest.v1",passed=success,groups=groups,
++    outer = dict(schema="hepta.four-modal-ndu-tail-calls4-artifact-manifest.v1",passed=success,groups=groups,
+         all_artifact_bytes=all_artifact_bytes,total_transport_seconds=time.perf_counter()-began,
+         original_archives_retained_in_private_work_directory=True,
+         scientific_reexecution_on_packaging_failure=False)
+-    write_json(artifacts/"four_modal_ndu_joint_artifact_manifest.json",outer)
++    write_json(artifacts/"four_modal_ndu_tail_calls4_artifact_manifest.json",outer)
+     print(json.dumps(dict(passed=success,scientific_exit_code=exit_code,
+         scientific_seconds=scientific_seconds,artifact_directory=str(artifacts),groups=groups)))
+     raise SystemExit(0 if success else 1)
+--- source_history/PUBLIC_ENTRY_TEMPLATE.py
++++ PUBLIC_ENTRY_TEMPLATE.py
+@@ -10,7 +10,7 @@
+ 
+ def main():
+     root = Path.cwd().resolve()
+-    bootstrap = root / "four_modal_ndu_joint_ca8ebade3ce1_bootstrap_v1"
++    bootstrap = root / "four_modal_ndu_tail_calls4_ca8ebade3ce1_bootstrap_v1"
+     bootstrap.mkdir(exist_ok=False)
+     packet = zlib.decompress(base64.b64decode("__PACKET_B64__", validate=True))
+     driver = zlib.decompress(base64.b64decode("__DRIVER_B64__", validate=True))
+@@ -29,7 +29,7 @@
+         raise ValueError("explicit Python executable required")
+     command = [sys.executable, "-I", "-S", "-B", str(driver_path),
+                "--packet", str(packet_path), "--output-root", str(root)]
+-    # The provider envelope is 600 seconds. The dedicated subreaper enforces
++    # The dedicated ROG envelope is 600 seconds. The dedicated subreaper enforces
+     # the scientific 240-second process-tree bound and gates artifact access.
+     # This notebook process does not become a subreaper or inspect outputs.
+     completed = subprocess.run(command, check=False, start_new_session=True)

@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.cmov-portable-checker-provenance.v1",
+  "original_checker_files": {
+    "CMOV_MEASUREMENTS_REVIEW.py": {
+      "bytes": 8724,
+      "sha256": "2934d7a5e176043cfffeca99cbe8532266678cbbfd3b177b8e7f174f1575dd0f"
+    },
+    "CMOV_FINALIZE_REVIEW.py": {
+      "bytes": 9652,
+      "sha256": "10dc19e6fce1788782900baa88b9b75eb3fb5dba9ea57e3ac8916bf7cd7b6c05"
+    }
+  },
+  "portable_checker_files": {
+    "CMOV_MEASUREMENTS_REVIEW.py": {
+      "bytes": 9041,
+      "sha256": "2ada669b9d3cee011e50e13a3bc57a12c2c20da35843e989544ea5436edc6b45"
+    },
+    "CMOV_FINALIZE_REVIEW.py": {
+      "bytes": 13016,
+      "sha256": "49379e38118c81cf1b13bbff1bb62c4186e7928fbe6603cc7c0e49ce681f6c03"
+    }
+  },
+  "frozen_review_sha256": "31f80df4c1a533444c7e674fbaea42b691920a86564aad1f14a0a011dbe51b4c",
+  "changes": [
+    "Resolve retained input locations relative to __file__; require an explicit separate --output-dir.",
+    "Read immutable repository gzip bytes directly; keep arbitrary-precision JSON integers.",
+    "Preserve all original ABI, per-case, receipt-binding and cost checks.",
+    "Verify all four compressed/decompressed byte identities and verbatim 31/23-page reconstruction.",
+    "Compare recalculated substantive fields with the original frozen review, excluding only documented I/O/provenance metadata."
+  ],
+  "new_native_or_vm_execution": false
+}

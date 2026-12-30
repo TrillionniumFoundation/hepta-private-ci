@@ -1,0 +1,194 @@
+{
+  "schema": "hepta.wsp.cloud-lifecycle-public-projection.v1",
+  "request_id": "wsp-c072-public-cpu-20261229-v1",
+  "provider": "colab",
+  "account_identity_matched_frozen_plan": true,
+  "account_sensitive_fields_redacted": true,
+  "source_sha256": "d93e9a2b36fa0908ccaf011f2e10b3d1ff8ac29d65eda4b4ba545bad0f3eee9f",
+  "accelerator_requested": "cpu",
+  "actual_runtime_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "timeout_seconds": 600,
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "stages": [
+    {
+      "stage": "plan",
+      "job_id": "1a2c4ae4be4-49c7-1bfb9",
+      "idempotency_key": "wsp-c072-public-cpu-20261229-v1-plan",
+      "request_digest": "a79da7f5314e28d1dac52d37bf701de725b7de06f00658b31fa448e70e687622",
+      "reused": false,
+      "state": "succeeded",
+      "exit_code": 0,
+      "automatic_retry": false,
+      "output_complete": true,
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      }
+    },
+    {
+      "stage": "execute",
+      "job_id": "1a2c4b0580c-49c7-1bff6",
+      "idempotency_key": "wsp-c072-public-cpu-20261229-v1-execute",
+      "request_digest": "6af7e5b38b3b27f09f2739dbe62c038c443c97e4e144badca8c8e39db7998cef",
+      "reused": false,
+      "state": "succeeded",
+      "exit_code": 0,
+      "automatic_retry": false,
+      "output_complete": true,
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      }
+    },
+    {
+      "stage": "inspect",
+      "job_id": "1a2c4b22527-49c7-1c01b",
+      "idempotency_key": "wsp-c072-public-cpu-20261229-v1-inspect-postexecute",
+      "request_digest": "c986b7a454cdd5cb848aeb93de785c63bb53445b3bb22fc20d3efd867949f39f",
+      "reused": false,
+      "state": "succeeded",
+      "exit_code": 0,
+      "automatic_retry": false,
+      "output_complete": true,
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      }
+    },
+    {
+      "stage": "collect",
+      "job_id": "1a2c4b31320-49c7-1c039",
+      "idempotency_key": "wsp-c072-public-cpu-20261229-v1-collect",
+      "request_digest": "5f8d9fc35f0a352f37987e322b1e0e4b6472dd365fd81df11c5861bab3a4ebd9",
+      "reused": false,
+      "state": "succeeded",
+      "exit_code": 0,
+      "automatic_retry": false,
+      "output_complete": true,
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      }
+    }
+  ],
+  "artifact_files": [
+    {
+      "name": "wsp_cloud_cpu_evidence.zip",
+      "bytes": 19593,
+      "sha256": "86b62406a68582386b2e7ac6aab118a96684d65650f6b350fcdb0a877a750aa7"
+    },
+    {
+      "name": "wsp_cloud_cpu_report.json",
+      "bytes": 10516,
+      "sha256": "5b5186c11b0e296a6742feec02adb2043c4f75c2820868f51a1519d2860ea9f9"
+    }
+  ],
+  "artifacts_retrieved_and_locally_sha_verified": true,
+  "expected_artifacts_missing": [],
+  "release": {
+    "phase": "released",
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "runtime_submit_attempts": 1,
+    "kernel_submit_attempts": 1,
+    "release_submit_attempts": 1,
+    "effect_status": "confirmed",
+    "updated_at": "2026-12-30T02:06:53.652905+00:00"
+  },
+  "private_receipt_commitments": [
+    {
+      "name": "execute_launch.original.json",
+      "bytes": 1291,
+      "sha256": "d2a653b99c42846827aabef434407c47f1e42d77f45f4bb7f435b67709e07f48"
+    },
+    {
+      "name": "plan_launch.original.json",
+      "bytes": 1668,
+      "sha256": "fea24b80fac4f7860d607ff41ce42bcb39c6582953a790dfeda4e8ef6e8016c2"
+    },
+    {
+      "name": "plan_read.original.json",
+      "bytes": 6936,
+      "sha256": "89670090a151494b3be2a0813d8cc6703c8fac8de7b15051670690f950ec12cd"
+    },
+    {
+      "name": "plan_status.original.json",
+      "bytes": 955,
+      "sha256": "340066c8149b0855db592169f4ee477b08c4968dab9915516ad086c18ca42345"
+    },
+    {
+      "name": "source_transfer.original.json",
+      "bytes": 327,
+      "sha256": "e6f958c44a7f15767c2239870f8adcc0a46547f78a4e07a3799b72ef5ada4a36"
+    },
+    {
+      "name": "wsp_cloud_collect_launch.original.json",
+      "bytes": 1335,
+      "sha256": "b6537ea7fdede591a8c0870336b3c608addd4b7c54d6fe6df142a6387c42d064"
+    },
+    {
+      "name": "wsp_cloud_collect_read.original.json",
+      "bytes": 29685,
+      "sha256": "89d0b4e0ffc1b100af29f6a05f0d616beffe16ac8b8c7242d1e60bda1b63dc3a"
+    },
+    {
+      "name": "wsp_cloud_collect_status.original.json",
+      "bytes": 955,
+      "sha256": "6ce446691b0e15aec2ef12865e828bbe9b6790f2e6d7ec750db70c007990916a"
+    },
+    {
+      "name": "wsp_cloud_execute_launch.original.json",
+      "bytes": 1291,
+      "sha256": "d2a653b99c42846827aabef434407c47f1e42d77f45f4bb7f435b67709e07f48"
+    },
+    {
+      "name": "wsp_cloud_execute_read.original.json",
+      "bytes": 21993,
+      "sha256": "79bce91dbc62ebcafd347e4cdea69d4788773db7fd33721d6ccb7e72d32bcfbe"
+    },
+    {
+      "name": "wsp_cloud_execute_status.original.json",
+      "bytes": 955,
+      "sha256": "cad3c3134a11100e8bf6d4aec400d48482e1524cff941c5efbf9cdcb79356337"
+    },
+    {
+      "name": "wsp_cloud_inspect_launch.original.json",
+      "bytes": 1304,
+      "sha256": "2e1e03ff1a508c6e8f717d6717884a28614b47416ec8e87a845f49686059f56d"
+    },
+    {
+      "name": "wsp_cloud_inspect_read.original.json",
+      "bytes": 22251,
+      "sha256": "4f708588db9a3fe9c60b301ac4f0e1b6070e48bbbff1ed1552ed0b2ed462f7da"
+    },
+    {
+      "name": "wsp_cloud_inspect_status.original.json",
+      "bytes": 955,
+      "sha256": "f4531c53e151908469a636484d10f48d73be19b811961419033c28f4d243f36a"
+    }
+  ],
+  "source_transition_checks": [
+    {
+      "path": "wsp_literature/reproduce_primitives.py",
+      "old_sha256": "a79da0aa1e40e49357013279fed16570cc28ec7f8b51d93b797d01016cd9cb0a",
+      "current_sha256": "5bf5b295c279be293316cf0920bda635d54ff0969d923b70deb53038ad6315ad",
+      "ast_equal_excluding_unused_future_import": true
+    },
+    {
+      "path": "loopedwsp_reproduction/reproduce.py",
+      "old_sha256": "e9d3126518125a18f8ebe3ebb06b36a54d01ebc2534b05359e42de3a1b9cf1c3",
+      "current_sha256": "bd68e0b6d527fa6ecb2aa7f42772aaa4c283b76c0e709ff77978375a583626a1",
+      "ast_equal_excluding_unused_future_import": true
+    }
+  ]
+}

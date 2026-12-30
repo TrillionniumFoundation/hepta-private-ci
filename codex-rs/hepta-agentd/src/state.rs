@@ -29,6 +29,10 @@ use crate::RuntimeComposition;
 
 #[path = "state_control.rs"]
 mod control;
+#[path = "state_canonical_admission.rs"]
+mod canonical_admission;
+#[cfg(test)]
+pub(crate) use canonical_admission::test_support as canonical_admission_test_support;
 
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
@@ -61,6 +65,8 @@ pub(crate) struct AgentdState {
     automation: Mutex<Option<AutomationStore>>,
     cognitive: Mutex<Option<Arc<CognitiveStore>>>,
     runs: Mutex<AgentRunCoordinator>,
+    #[cfg(test)]
+    canonical_admission_wait: Mutex<Option<canonical_admission_test_support::WaitObserver>>,
     app_server_drain: AppServerDrainHandle,
     pub(crate) prompt_pipeline: Arc<crate::AgentdPromptPipelineOwner>,
 }
@@ -222,6 +228,8 @@ impl AgentdState {
             automation: Mutex::new(None),
             cognitive: Mutex::new(None),
             runs: Mutex::new(run_coordinator),
+            #[cfg(test)]
+            canonical_admission_wait: Mutex::new(None),
             app_server_drain: AppServerDrainHandle::new(),
             prompt_pipeline,
         })
@@ -671,21 +679,36 @@ impl AgentdState {
             return Ok(None);
         };
 
-        // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
-        // checks at the host-owned provider boundary before any owner work.
+        // Repeat real trust and Fleet checks before opening a host provider.
         self.require_current_run_start(record)?;
         objective.require_record(record)?;
-        let invocation = provider.build_published(&self.identity, record, objective)?;
+        let budget = crate::intelligence_product::AgentdInvocationBudgetV1::reserve_published(
+            runner, record, objective.started(),
+        ).map_err(canonical_preparation_error)?;
+        let owned = objective.to_owned_work();
+        let provider_build = Arc::clone(provider);
+        let identity = self.identity.clone();
+        let (invocation, mut budget) = budget.run(move || {
+            provider_build.build_published(&identity, owned.record(), &owned.view())
+        }).await.map_err(canonical_preparation_error)?;
+        let invocation = invocation?;
+        budget.cap_total(invocation.request.budget.total_micros)
+            .map_err(canonical_preparation_error)?;
         objective.require_inputs(
             &invocation.inputs.objective_envelope,
             &invocation.inputs.objective_profile,
             &invocation.inputs.objective_context,
         )?;
         invocation.validate(&self.identity, record)?;
-        // Building inputs may outlive a trust or Fleet update. Revalidate before
-        // opening a new evaluator owner; final admission keeps its own checks.
         self.require_current_run_start(record)?;
-        let evaluation = provider.selected_evaluation(&self.identity, record)?;
+        budget.require_live().map_err(canonical_preparation_error)?;
+        let provider_evaluation = Arc::clone(provider);
+        let identity = self.identity.clone();
+        let evaluation_record = record.clone();
+        let (evaluation, budget) = budget.run(move || {
+            provider_evaluation.selected_evaluation(&identity, &evaluation_record)
+        }).await.map_err(canonical_preparation_error)?;
+        let evaluation = evaluation?;
         let crate::AgentdIntelligenceInvocationV1 {
             request,
             inputs,
@@ -694,93 +717,18 @@ impl AgentdState {
         let episode_id = request.run_id.clone();
         let run_snapshot_digest = request.snapshot.digest();
         let intuition_request = inputs.intuition_request.clone();
-
-        // Carry the current, authenticated durable generation and fence into both
-        // the prepared run snapshot and its context attachment.
-        let outcome = runner
-            .prepare_for_run_start_with_evaluation(record, request, inputs, evaluation)
+        let (outcome, budget) = runner
+            .prepare_published_for_run_start(record, request, inputs, evaluation, budget)
             .await
-            .map_err(|error| {
-                AgentdError::Protocol(format!(
-                    "canonical intelligence preparation failed: {error}"
-                ))
-            })?;
-
-        let policy_now = self.require_current_run_start(record)?;
-        let authenticated_intuition =
-            crate::intuition_policy_serving::authenticate_canonical_intuition(
-                self,
-                intuition_product,
-                intuition_request,
-                episode_id,
-                run_snapshot_digest,
-                &outcome,
-                policy_now,
-            )?;
-
-        // All fallible operations after policy commit stay inside this result.
-        // The final conversion retains the receipt on every failure, including
-        // either freshness check, run-lock acquisition and context attachment.
-        let admission = (|| match outcome {
-            crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
-                let first_now = self.require_current_run_start(record)?;
-                let second_now = self.require_current_run_start(record)?;
-                let now_ms = first_now.max(second_now);
-                let snapshot = prepared.run_snapshot();
-                let attachment = prepared.context_attachment();
-                let mut runs = self.runs.lock().map_err(poisoned_state)?;
-                let admitted = runs
-                    .start_run(
-                        now_ms,
-                        crate::RunSnapshot {
-                            run_id: snapshot.run_id,
-                            request_digest: snapshot.request_digest,
-                            objective_digest: snapshot.objective_digest,
-                            body_digest: snapshot.body_digest,
-                            artifact_set_digest: snapshot.artifact_set_digest,
-                            authority_epoch: snapshot.authority_epoch,
-                            generation: snapshot.generation,
-                            fence_digest: snapshot.fence_digest,
-                            deadline_ms: snapshot.deadline_ms,
-                        },
-                    )
-                    .map_err(run_error)?;
-                let run_receipt = runs
-                    .attach_context(
-                        now_ms,
-                        admitted.revision,
-                        crate::ContextAttachment {
-                            run_id: attachment.run_id,
-                            request_digest: attachment.request_digest,
-                            objective_digest: attachment.objective_digest,
-                            body_digest: attachment.body_digest,
-                            artifact_set_digest: attachment.artifact_set_digest,
-                            authority_epoch: attachment.authority_epoch,
-                            generation: attachment.generation,
-                            fence_digest: attachment.fence_digest,
-                            deadline_ms: attachment.deadline_ms,
-                            context_digest: attachment.context_digest,
-                            compilation_receipt_digest: attachment.compilation_receipt_digest,
-                        },
-                    )
-                    .map_err(run_error)?;
-                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
-                    prepared,
-                    run_receipt,
-                })
-            }
-            crate::AgentdIntelligenceProductOutcomeV1::Abstained => {
-                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Abstained)
-            }
-            crate::AgentdIntelligenceProductOutcomeV1::SlowPath => {
-                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)
-            }
-        })();
-        crate::intuition_policy_service::finish_canonical_admission(
-            admission,
-            authenticated_intuition,
+            .map_err(canonical_preparation_error)?;
+        self.admit_prepared_canonical_intelligence(
+            record,
+            intuition_product,
+            intuition_request,
+            (episode_id, run_snapshot_digest),
+            outcome,
+            budget,
         )
-        .map(Some)
     }
 
     /// Revalidate a durable run-start record against the current owner trust,
@@ -812,16 +760,16 @@ impl AgentdState {
         // first validation must not survive into runtime admission.
         let final_now_ms = self.require_current_run_start(record)?;
         let now_ms = now_ms.max(final_now_ms);
-        self.runs
-            .lock()
-            .map_err(poisoned_state)?
-            .start_revalidated_run_start(now_ms, record)
-            .map_err(run_error)
+        let mut runs = self.runs.lock().map_err(poisoned_state)?;
+        let now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);
+        crate::objective_deadline::require_live_objective_deadline(record, now_ms)?;
+        runs.start_revalidated_run_start(now_ms, record).map_err(run_error)
     }
 
     fn require_current_run_start(&self, record: &RunStartRecordV1) -> Result<u64, AgentdError> {
         crate::authbus_ingress::require_ready(self)?;
         let now_ms = crate::authbus_ingress::now_ms()?;
+        crate::objective_deadline::require_live_objective_deadline(record, now_ms)?;
         let current_generation = self
             .runtime
             .lock()
@@ -941,3 +889,7 @@ mod isolation_tests;
 #[cfg(test)]
 #[path = "state_plasticity_admission_test_support.rs"]
 pub(crate) mod plasticity_admission_test_support;
+
+fn canonical_preparation_error(error: crate::AgentdIntelligenceProductError) -> AgentdError {
+    AgentdError::Protocol(format!("canonical intelligence preparation failed: {error}"))
+}

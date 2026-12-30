@@ -160,6 +160,8 @@ impl ObjectiveRuntimeHost {
         request: AuthBusObjectiveIngress,
         current_generation: u64,
     ) -> Result<ObjectiveStartResult, AgentdError> {
+        let started = crate::intelligence_product::AgentdInvocationStartV1::capture()
+            .map_err(|error| invalid(&format!("objective invocation clock: {error}")))?;
         authbus_ingress::require_ready(agentd)?;
         let now_ms = authbus_ingress::now_ms()?;
         let payload = objective_payload(agentd.identity(), &request.body, current_generation)?;
@@ -367,6 +369,7 @@ impl ObjectiveRuntimeHost {
                     &published,
                     &record,
                     agentd.prompt_pipeline_owner(),
+                    started,
                 );
                 match agentd
                     .start_canonical_intelligence(&record, &objective)

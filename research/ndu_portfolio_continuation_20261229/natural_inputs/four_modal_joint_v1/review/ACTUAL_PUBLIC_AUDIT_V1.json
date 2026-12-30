@@ -1,0 +1,139 @@
+{
+  "actual_affinity": [
+    0
+  ],
+  "actual_scientific_seconds": 17.741063392,
+  "admissions": [
+    {
+      "actual_neural_admissions": 28,
+      "by_kind": {
+        "image": 2,
+        "speech": 2,
+        "text": 16,
+        "video": 8
+      },
+      "epoch": 0
+    },
+    {
+      "actual_neural_admissions": 10,
+      "by_kind": {
+        "image": 2,
+        "speech": 2,
+        "text": 2,
+        "video": 4
+      },
+      "epoch": 0
+    },
+    {
+      "actual_neural_admissions": 18,
+      "by_kind": {
+        "text": 14,
+        "video": 4
+      },
+      "epoch": 1
+    }
+  ],
+  "checked_packet_sources": 48,
+  "checked_science_sources": 40,
+  "direct_reference_max_abs_errors": {
+    "old": {
+      "image_initial_states": 0.0,
+      "image_reconstruction": 0.0,
+      "speech_initial_states": 0.0,
+      "speech_reconstruction": 0.0,
+      "text_after_five_states": 0.0,
+      "text_final_states": 0.0,
+      "text_initial_logits": 0.0,
+      "text_initial_states": 0.0
+    },
+    "video": {
+      "final": 0.0,
+      "initial": 0.0,
+      "outputs": 0.0
+    }
+  },
+  "intentional_exit": 73,
+  "limitations": [
+    "functional32round, not H36 single-action optimality",
+    "four independent requests, not a shared semantic context",
+    "local outbox replay, not external exactly-once delivery",
+    "frozen checkpoint quality results are unchanged"
+  ],
+  "logical_new_output_bytes": 206064,
+  "memory_observation": {
+    "aggregate_two_gib_limit_observed": false,
+    "error": "unexpected cgroup path",
+    "error_type": "ValueError",
+    "observed": false,
+    "scope": "aggregate cgroup limit not established; only declared per-process AS is required"
+  },
+  "model_or_native_reexecution": false,
+  "owners": [
+    {
+      "actual_operations": 78,
+      "epoch": 0,
+      "progress": [
+        32,
+        2,
+        2,
+        8
+      ],
+      "spent": [
+        4726272,
+        28,
+        619,
+        68688
+      ]
+    },
+    {
+      "actual_operations": 17,
+      "epoch": 0,
+      "progress": [
+        4,
+        2,
+        2,
+        4
+      ],
+      "spent": [
+        3673600,
+        10,
+        477,
+        44098
+      ]
+    },
+    {
+      "actual_operations": 78,
+      "epoch": 1,
+      "progress": [
+        32,
+        2,
+        2,
+        8
+      ],
+      "spent": [
+        4726272,
+        28,
+        619,
+        68688
+      ]
+    }
+  ],
+  "partial_records": 7,
+  "passed": true,
+  "physical_paths": 3,
+  "private_input_identities": 15,
+  "private_tensor_read": false,
+  "qualification": {
+    "bytes": 684947,
+    "sha256": "a848129f84fcb152edafe86350117713294435e87a5441267bfd8b07b8aa0a15"
+  },
+  "refusals": 19,
+  "run_receipt": {
+    "bytes": 17256,
+    "sha256": "d3171f24fc3657d07e3717e27a77be6316ab50f6fa17588a843f6a582faeb55d"
+  },
+  "schema": "hepta.four-functional-joint-actual-public-audit.v1",
+  "total_events": 1857,
+  "total_macs": 14178816,
+  "total_neural_calls": 84
+}

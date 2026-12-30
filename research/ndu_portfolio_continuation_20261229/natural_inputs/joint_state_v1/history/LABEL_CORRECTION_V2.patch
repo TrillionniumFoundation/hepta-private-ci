@@ -1,0 +1,80 @@
+--- unexecuted_v1/child_actions.py
++++ executed_v2/child_actions.py
+@@ -36,7 +36,8 @@
+         output = owner.read_committed('case', 'model:crash', bindings()[1][1])
+         assert output['emission'] == b'out!'
+         write(directory/'RESUME.json', dict(passed=True, pid=os.getpid(), receipt=receipt(owner),
+-                                           model_calls=0, manual_snapshot_reads=0))
++                    model_calls=0, manual_snapshot_restore_reads=0,
++                    post_restore_summary_reads_database_snapshots=True))
+         return 0
+     if args.mode == 'race':
+         owner = JointOwner(args.db)
+--- unexecuted_v1/process_cases.py
++++ executed_v2/process_cases.py
+@@ -66,7 +66,8 @@
+             resumed = finish(resume, 0)
+             assert resumed['pid'] != child['pid']
+             evidence = json.loads((path/'RESUME.json').read_text())
+-            assert evidence['passed'] and evidence['manual_snapshot_reads'] == 0
++            assert evidence['passed'] and evidence['manual_snapshot_restore_reads'] == 0
++            assert evidence['post_restore_summary_reads_database_snapshots'] is True
+         else:
+             assert tuple(snapshots(owner)[k]['payload'] for k in ('controller', 'model')) == INITIAL
+             assert all(p['status'] == 'pending' for p in owner.inspect('case')['processes'])
+--- unexecuted_v1/PRE_RUN_PROTOCOL.md
++++ executed_v2/PRE_RUN_PROTOCOL.md
+@@ -3,6 +3,8 @@
+ 固定20条：normal_cases.py的16个边界、admit后退出65、共同事务写完第一个成员但尚未COMMIT时退出67、共同COMMIT后返回丢失时退出69，以及四轮双进程竞争的合并记录。commit后由不同PID恢复；每轮竞争双方持同一初始frontier，恰好一个batch获准、模拟一步并提交。
+ 
+ 状态均为自有合成字节。Cost中的neural_calls是夹具预留单位，实际模型/native/训练均为0；不能替代HCSN tensor或部署策略整合。无断电、多机或网络交付结论。
++
++manual_snapshot_restore_reads仅指恢复路径未绕过restore_portfolio另行拼接snapshot；恢复后的receipt会直接查询数据库snapshot作为审计摘要，此项明确标记。mid-commit可见性由父进程中的独立SQLite读事务检查，并非第三个OS进程。
+ 
+ 科学只执行一次完整20条。失败不调阈、不删记录、不在原目录重跑。SOURCE_FREEZE.json按source root相对路径绑定全部源和依赖，前后核对；独审与资源路由完成前只AST解析。保留所有JSONL部分记录、失败traceback、child日志、退出码、SQLite和barrier原件。
+ 
+--- unexecuted_v1/SOURCE_FREEZE.json
++++ executed_v2/SOURCE_FREEZE.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.joint-state-source-freeze.v1",
++  "schema": "hepta.joint-state-source-freeze.v2",
+   "files": {
+     "joint_state_v1/__init__.py": {
+       "bytes": 67,
+@@ -18,12 +18,12 @@
+       "sha256": "47e7ec84b068d383a7ac56274420b2cba2d1a4be69bba903f2c7648372b7c93b"
+     },
+     "joint_state_v1/child_actions.py": {
+-      "bytes": 3161,
+-      "sha256": "f4b4f6498234ba44d47ea8815c398c00b0a83b94b1443603499e1ea0a325752d"
++      "bytes": 3218,
++      "sha256": "c7ea808d1a67e17e26f5aa45c5caffafe36618bb0c666c280571463a1af8c6db"
+     },
+     "joint_state_v1/process_cases.py": {
+-      "bytes": 5260,
+-      "sha256": "31df03c34b15d05cc4be9dcb44601e5481deff2bc851a3458f32b471dd7b9abe"
++      "bytes": 5353,
++      "sha256": "75ab8876214cfd14ae2b80ca9acae5fc927c7cd5792b1225c60be04f363a7b9d"
+     },
+     "joint_state_v1/qualify_joint.py": {
+       "bytes": 4020,
+@@ -34,8 +34,8 @@
+       "sha256": "b746d7bbc1e5b522b44ac72e4ac8d622727dddb343fb1ef5a4794432871064e2"
+     },
+     "joint_state_v1/PRE_RUN_PROTOCOL.md": {
+-      "bytes": 1915,
+-      "sha256": "830146accbd4c27c43d06d2e5491689cdc4c8fd470b77b6367fa0f705582a56b"
++      "bytes": 2199,
++      "sha256": "cd48cf45a48ff00a22daa9c520b99b91121cb52ca11e312b337dc501e6dd58d3"
+     },
+     "joint_state_v1/TRANSACTION_PROOF_ZH.md": {
+       "bytes": 2234,
+@@ -67,5 +67,6 @@
+   "race_rounds": 4,
+   "model_calls": 0,
+   "qualification_executed": false,
+-  "source_check": "AST only before independent review and one actual qualification"
++  "source_check": "AST only before independent review and one actual qualification",
++  "prior_unexecuted_freeze_sha256": "f3f8b42056df30bd9402eded9af0ee7d27f77403a673596b0a9b07702e28c641"
+ }

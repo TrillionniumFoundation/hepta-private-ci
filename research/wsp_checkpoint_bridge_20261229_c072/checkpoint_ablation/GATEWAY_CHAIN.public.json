@@ -1,0 +1,160 @@
+{
+  "at_unix_ms": 1798596233352,
+  "broker_calls": 0,
+  "client_entry_is_symlink": true,
+  "client_symlink_target_basename": "heptatrader-user",
+  "client_symlink_target_path_sha256": "b8d3a7db841789190eef3f0f6ae332e99add293a38942f803b524a62f9f4717c",
+  "complete_readonly_report_sha256": "0091fa53489060c0debfe99312ea2910dcd7fa5073d64195e49102cb000df4bc",
+  "export_scope": "Identical status and journal samples; repetitive socket rows aggregated",
+  "filesystem_mutations_except_isolated_receipt": 0,
+  "journal": [
+    {
+      "exit_code": 0,
+      "rows": [
+        {
+          "at_us": "1798596218694702",
+          "error_codes": [],
+          "message_sha256": "6b527e16c146c56c74bd9c0880520fe1c43713e634c69dcc68794ab7509fa3e9",
+          "message_text_redacted": true
+        },
+        {
+          "at_us": "1798596218714065",
+          "error_codes": [],
+          "message_sha256": "2b26269cc6493ce613dfc23aa9d2f4091cdf6a7e49e7a381cc9815f705c9cf0b",
+          "message_text_redacted": true
+        },
+        {
+          "at_us": "1798596219440123",
+          "error_codes": [
+            "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID"
+          ],
+          "message_sha256": "56f4f4cef852be43228207e6aac32f624236e2a60b2e76ecdca625b8d70dc607",
+          "message_text_redacted": true
+        },
+        {
+          "at_us": "1798596219446655",
+          "error_codes": [],
+          "exit_kind": "exited",
+          "exit_status": 6,
+          "message_sha256": "b084ddc5b7c6154c42e2b69ad0403d6588fc39e8960d24b98b7765b91423c7b4",
+          "message_text_redacted": true
+        },
+        {
+          "at_us": "1798596219447149",
+          "error_codes": [],
+          "message_sha256": "1ef30cc0f83800e859ca800926b663614d0b5021d7f223245b1e054b61616e88",
+          "message_text_redacted": true
+        },
+        {
+          "at_us": "1798596219447223",
+          "error_codes": [],
+          "message_sha256": "ab9a438532a91acc67eda16a3bbbd83332741ab5040a73c6f06a3a32f5b0815d",
+          "message_text_redacted": true
+        }
+      ],
+      "unit": "heptatrader-execution.service"
+    },
+    {
+      "exit_code": 0,
+      "rows": [
+        {
+          "at_us": "1798595932371879",
+          "error_codes": [],
+          "message_sha256": "efb1df13b06afa8fa3d844f008ee0595018cea2d277c56d63eca8c826cdcb5eb",
+          "message_text_redacted": true
+        },
+        {
+          "at_us": "1798596172441058",
+          "error_codes": [
+            "TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT"
+          ],
+          "message_sha256": "480a92230bf3c48376ebecea99d7703aeef60cb9827054af3c2cab8c6c153ccd",
+          "message_text_redacted": true
+        },
+        {
+          "at_us": "1798596172441870",
+          "error_codes": [],
+          "exit_kind": "exited",
+          "exit_status": 7,
+          "message_sha256": "11c1748def0a40f3cd22e53bcb4313c507c159dccb82cdc9c180391c4e5a032b",
+          "message_text_redacted": true
+        },
+        {
+          "at_us": "1798596172442308",
+          "error_codes": [],
+          "message_sha256": "b2acd34984a9626b7fc3112848b7ff30e33378a290f661f9dd26da1ff5dfe756",
+          "message_text_redacted": true
+        },
+        {
+          "at_us": "1798596177451402",
+          "error_codes": [],
+          "message_sha256": "069152525465f0de7eee01a9ec746cb6d956610229fb29a0143074ea918eeb86",
+          "message_text_redacted": true,
+          "restart_counter": 1056
+        },
+        {
+          "at_us": "1798596177453765",
+          "error_codes": [],
+          "message_sha256": "efb1df13b06afa8fa3d844f008ee0595018cea2d277c56d63eca8c826cdcb5eb",
+          "message_text_redacted": true
+        }
+      ],
+      "unit": "heptatrader-gateway.service"
+    }
+  ],
+  "schema": "hepta.existing-gateway-chain-readonly.v1",
+  "service_mutations": 0,
+  "service_show_exit_code": 0,
+  "service_show_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "services": [
+    {
+      "ActiveState": "activating",
+      "ExecMainCode": 1,
+      "ExecMainStatus": 6,
+      "Id": "heptatrader-execution.service",
+      "LoadState": "loaded",
+      "MainPID": 0,
+      "NRestarts": 8335,
+      "Result": "exit-code",
+      "SubState": "auto-restart"
+    },
+    {
+      "ActiveState": "active",
+      "ExecMainCode": 0,
+      "ExecMainStatus": 0,
+      "Id": "heptatrader-gateway.service",
+      "LoadState": "loaded",
+      "MainPID": 195309,
+      "NRestarts": 1056,
+      "Result": "success",
+      "SubState": "running"
+    }
+  ],
+  "unix_socket_rows": 4099,
+  "unix_socket_summary": [
+    {
+      "count": 4097,
+      "flags": "00000000",
+      "path_sha256": "d86a1b98d969dfceed3618f9fe6032d0379207ce842ecf76d1e1ba51417649b6",
+      "socket_basename": "execution.sock",
+      "state": "02",
+      "type": "0001"
+    },
+    {
+      "count": 1,
+      "flags": "00010000",
+      "path_sha256": "2edfe831d92a0ce02391f863a5d953c8dd15b7f9970b13095c02307fe0059795",
+      "socket_basename": "events.sock",
+      "state": "01",
+      "type": "0001"
+    },
+    {
+      "count": 1,
+      "flags": "00010000",
+      "path_sha256": "d86a1b98d969dfceed3618f9fe6032d0379207ce842ecf76d1e1ba51417649b6",
+      "socket_basename": "execution.sock",
+      "state": "01",
+      "type": "0001"
+    }
+  ]
+}

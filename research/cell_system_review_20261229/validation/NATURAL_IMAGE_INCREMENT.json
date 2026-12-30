@@ -1,0 +1,301 @@
+{
+  "schema": "hepta.natural-image-fixed-increment-review.v1",
+  "fixed_commit": "d12ee8dcb37b003bf3f100e4e1816e70f17cbf84",
+  "directory": "research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction",
+  "source_link_base": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d12ee8dcb37b003bf3f100e4e1816e70f17cbf84/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/",
+  "file_count": 32,
+  "review_method": {
+    "git_blob_reads": true,
+    "saved_json_and_hash_comparison": true,
+    "arithmetic_on_saved_metrics_only": true,
+    "scientific_script_execution": 0,
+    "model_imports": 0,
+    "training_or_inference_reruns": 0,
+    "tests_rerun": 0,
+    "new_data_requests": 0,
+    "private_pixels_or_weights_read": false,
+    "original_public_zip_read_or_crc_rechecked": false
+  },
+  "identity_verification": {
+    "publication_entries_matching_bytes_sha256_and_lines": 31,
+    "source_candidate_entries_matching": 7,
+    "executed_sources_matching": 11,
+    "expanded_public_members_matching": 24,
+    "mismatches": [],
+    "scoped_32_file_bundle_sha256": "a3bd286b950da8f22b0da75f38575b26551fde93f60f51d3aae3821f14e57b62",
+    "bundle_rule": "UTF-8 sorted relative paths; each line sha256 + two spaces + path + LF",
+    "critical_file_identities": {
+      "PUBLICATION_GROUPS.json": {
+        "bytes": 8553,
+        "sha256": "cf4ffb07ade980a63a45e2eebf718af4a837393563411280797eb2aaecff86ab"
+      },
+      "IMAGE_SOURCE_CANDIDATE.json": {
+        "bytes": 2170,
+        "sha256": "8bc0cb7cba790b460458a1371e1cbde8d75fc36735e76a5b2bbf4858b2833dfa"
+      },
+      "IMAGE_PRE_RUN_PROTOCOL.md": {
+        "bytes": 6102,
+        "sha256": "9a181028e03b7b4a05a53916db3c0b6fb4e9ff9734a039333567ce1b94881e19"
+      },
+      "actual_rog_v1/results/AGGREGATE.json": {
+        "bytes": 33619,
+        "sha256": "56749877f6eabee65b3172a97145a60f93828201df6dc87bc4acdc6e9121fcb3"
+      },
+      "actual_rog_v1/results/AGGREGATE.partial.json": {
+        "bytes": 33191,
+        "sha256": "7839a835bfe8861fda5581c9fb3d3287f6d6205ea0d8a3769d1cccddee2df9f9"
+      },
+      "actual_rog_v1/results/hcsn_state.QUALIFICATION.json": {
+        "bytes": 3128,
+        "sha256": "32fd30c1f844dd015798abcff8f6d2ebd0483a6fba1117eafce5f16dd722512d"
+      },
+      "actual_rog_v1/results/mlp.QUALIFICATION.json": {
+        "bytes": 2789,
+        "sha256": "8dfa987cd4dc56709ab23b937e4a68f5fc3417e0902e1c05152509ebcf9c1d32"
+      },
+      "actual_rog_v1/RUN_RECEIPT.json": {
+        "bytes": 4998,
+        "sha256": "073fc27e2ec0a65267603bdeb02a9a8f438ff320e41d331747b297f27f384f83"
+      },
+      "actual_rog_v1/ROG_RUN_RECEIPT.json": {
+        "bytes": 2110,
+        "sha256": "3735e5b5a14d260611ec1ea57bd0e1f91d349b76d8d4cb63bb34fcab27a16226"
+      },
+      "actual_rog_v1/ARTIFACT_REVIEW.json": {
+        "bytes": 5575,
+        "sha256": "2ce4808099863cb1205780e746a8fcd5a0facbbe6f1991f4e10f362eff42a902"
+      },
+      "actual_rog_v1/INDEPENDENT_REVIEW.json": {
+        "bytes": 24932,
+        "sha256": "51a1447bed777de95861e8dd7252faaa0c0811b2407da382e5c4cfcabb4e47e2"
+      }
+    }
+  },
+  "saved_execution": {
+    "task": "Fashion-MNIST 28x28 grayscale pixel-MSE autoencoding",
+    "dataset_previously_exposed_to_project": true,
+    "new_original_E64_recovered": false,
+    "splits": {
+      "train": 2048,
+      "validation": 256,
+      "test": 256
+    },
+    "split_seed": 2951,
+    "labels_in_model_loss_or_selection": false,
+    "model_seed": 2953,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "gradient_norm_clip": 1,
+    "batch": 32,
+    "steps_per_arm": 100,
+    "image_presentations_per_arm": 3200,
+    "pixel_targets_per_arm": 2508800,
+    "selection": {
+      "hcsn_state": {
+        "selected_step": 100,
+        "validation_mse": [
+          [
+            0,
+            0.17333909440165216
+          ],
+          [
+            50,
+            0.08188556236207017
+          ],
+          [
+            100,
+            0.06574945074365422
+          ]
+        ],
+        "training_stream_sha256": "08f2ccca6dae975033e1949718a42531a32f842d356bec8bce1f62f9758b8167"
+      },
+      "mlp": {
+        "selected_step": 100,
+        "validation_mse": [
+          [
+            0,
+            0.1724524760068253
+          ],
+          [
+            50,
+            0.08863955646296506
+          ],
+          [
+            100,
+            0.0735091657071478
+          ]
+        ],
+        "training_stream_sha256": "08f2ccca6dae975033e1949718a42531a32f842d356bec8bce1f62f9758b8167"
+      }
+    },
+    "parameter_counts": {
+      "hcsn_state": {
+        "allocated": 68592,
+        "active": 66480,
+        "inactive_terminal_gate_out": 2112
+      },
+      "mlp": {
+        "allocated": 66835,
+        "active": 66835
+      }
+    },
+    "latent_width": {
+      "hcsn_state": 128,
+      "mlp": 41
+    },
+    "all_three_active_parameter_groups_updated": true,
+    "inactive_hcsn_tensor_deltas": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "test_mse": {
+      "mean": 0.08733330662204718,
+      "hcsn_state": {
+        "cyclic_swapped_state": 0.09983931666273507,
+        "normal": 0.06473535679038946,
+        "zero_state": 0.19221541693188776
+      },
+      "mlp": {
+        "cyclic_swapped_state": 0.0948105177277456,
+        "normal": 0.07458502915154615,
+        "zero_state": 0.16667983588613644
+      }
+    },
+    "hcsn_worse_classes_than_mlp": [
+      "8"
+    ],
+    "class_8_mse": {
+      "hcsn_state": 0.09900309782303746,
+      "mlp": 0.09244824680846753
+    },
+    "qualification": {
+      "hcsn_state": {
+        "gate_count": 10,
+        "all_gates_true": true,
+        "reload_max_abs_error": 0,
+        "checkpoint_sha256": "d15731bcec16ef98f802b2a0f996966b5b7064917d1a5113c723ac5710c73185",
+        "reference_sha256": "fe6c4f80b5b2203a45f909bb17cc1a6aec00539103b657edd3ab3a90ea08b8ab"
+      },
+      "mlp": {
+        "gate_count": 10,
+        "all_gates_true": true,
+        "reload_max_abs_error": 0,
+        "checkpoint_sha256": "8f0fd3f2e5458680f808685449729fed74033f73a0e73e46aaafac16417a1dbc",
+        "reference_sha256": "afa55490d86e0d7c1dd4b698dda640eb01217ed380d2efa5f24813967f691ae3"
+      }
+    },
+    "fresh_process_reload_not_independent_model_reimplementation": true,
+    "dense_forward_macs_per_image": {
+      "hcsn_state": 312832,
+      "mlp": 65969
+    },
+    "frozen_but_executed_hcsn_forward_macs_per_image": 57344,
+    "train_and_validation_seconds": {
+      "hcsn_state": 1.9631394239986548,
+      "mlp": 0.07728861900250195
+    },
+    "ratios": {
+      "mse_reduction_vs_mlp": 0.13205964351295707,
+      "mse_reduction_vs_train_mean": 0.2587552298856035,
+      "dense_mac_ratio": 4.742106140763085,
+      "train_validation_time_ratio": 25.40010999465659
+    },
+    "scientific_child_exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "scientific_wall_seconds": 8.549191955000424,
+    "original_outer_exit_code": 1,
+    "original_outer_wall_seconds": 8.837097024003015,
+    "requested_cpu_affinity": 2,
+    "requested_threads": 2,
+    "memory_cap_bytes": 2147483648,
+    "child_peak_rss_kib": 331280,
+    "scientific_timeout_seconds": 240,
+    "environment": {
+      "python": "3.12.3",
+      "torch": "2.9.1+cpu",
+      "numpy": "2.3.5",
+      "device": "cpu"
+    },
+    "subset": {
+      "bytes": 1148663,
+      "sha256": "db5c13d3e8b857dce0afca031f3d981497070391b4dc88077aabc9f363189a84"
+    },
+    "public_archive": {
+      "bytes": 48668,
+      "sha256": "48d7c001e32521164f55c0419cbbd35919b8492d2254f712aa44b44814f91e6a",
+      "identity_basis": "saved receipts and byte-matched expanded members; original archive not read in this review"
+    },
+    "private_archive": {
+      "bytes": 4935850,
+      "sha256": "4013e3658c21cf8fe0aaffcfa248cee5e13375852ad555eaff37f3e803cf3e0b",
+      "fragments": 3,
+      "reassembly_basis": "saved runtime receipt only"
+    },
+    "new_native_or_hia_qualifications": 0
+  },
+  "preserved_failures": [
+    {
+      "stage": "subset_preparation",
+      "exit_code": 1,
+      "job_id": "1a2c0efeae4-49c7-13b34",
+      "cause": "integer class-count dict keys versus JSON string keys in extra round-trip assertion",
+      "resolution": "canonical readback of same archive; no resampling; original failure retained"
+    },
+    {
+      "stage": "outer_packaging",
+      "exit_code": 1,
+      "cause": "4935850-byte private ZIP exceeded 4 MiB cap after three successful scientific children",
+      "resolution": "original archive retained and split into three pieces; no scientific rerun"
+    },
+    {
+      "stage": "aggregate_partial",
+      "is_failure": false,
+      "completed": false,
+      "runs_equal_final": true,
+      "failure_field_present": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "P2-IMAGE-01",
+      "severity": "P2",
+      "category": "private artifact storage and packaging",
+      "path": "train_image.py",
+      "lines": [
+        21,
+        23,
+        112,
+        113
+      ],
+      "source_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d12ee8dcb37b003bf3f100e4e1816e70f17cbf84/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/train_image.py#L112-L113",
+      "issue": "torch.save receives four [:8] views and preserves their full backing storages",
+      "logical_eight_image_payload_bytes": 100352,
+      "four_full_256_image_float32_storages_bytes": 3211264,
+      "saved_reconstruction_file_bytes": {
+        "hcsn_state": 3213979,
+        "mlp": 3213781
+      },
+      "evidence": "fixed source plus PyTorch 2.9 serialization semantics and saved byte counts; private tensor contents not loaded",
+      "reference": "https://docs.pytorch.org/docs/2.9/notes/serialization.html#saving-and-loading-tensors-preserves-views",
+      "invalidates_recorded_metrics_or_reload": false,
+      "corrected_in_this_review": false
+    }
+  ],
+  "conclusion": {
+    "p0_or_p1_invalidating_scoped_pilot_found": false,
+    "no_longer_text_only": true,
+    "scope": "actual trained image-state reconstruction research branch",
+    "limits": [
+      "one seed and small fixed subset",
+      "not equal physical cost or equal decoder/bottleneck architecture",
+      "no shared paired multimodal stem",
+      "no calibrated NDU utility or learned portfolio policy",
+      "no new Rust Native/HIA integration qualification"
+    ]
+  }
+}

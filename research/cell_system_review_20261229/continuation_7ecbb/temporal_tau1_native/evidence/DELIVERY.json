@@ -1,0 +1,187 @@
+{
+  "schema": "hepta.temporal-feedback.delivery.v1",
+  "status": "byte_complete_independent_checker_pending",
+  "baseline": "f8d3c710c68914cb44f01f45e4232b5bcf2cc19b",
+  "final_driver": {
+    "path": "/tmp/hepta-temporal-feedback-build-7ecbb/build-and-science-v1/temporal_feedback_tau1.formatted.rs",
+    "bytes": 13782,
+    "sha256": "fdd649151494bb8474f7b57f3b9b51d730dd115d75588840c7853232bf6a9380"
+  },
+  "original_protocol": {
+    "path": "/tmp/hepta-temporal-feedback-build-7ecbb/build-and-science-v1/frozen_inputs/PROTOCOL.md",
+    "bytes": 8809,
+    "sha256": "b8a95b5ad2eca6f76f6b54e0696dc574ec528ec747ef7ea2444415bcf0df59f5"
+  },
+  "executable": {
+    "path": "/tmp/hepta-temporal-feedback-build-7ecbb/build-and-science-v1/artifacts/temporal_feedback_tau1",
+    "bytes": 1446320,
+    "sha256": "062b437563e5d2dba2de0b45a979c3691b36a6f4d27c8385c4854298ca7ee23a"
+  },
+  "archive": {
+    "path": "/tmp/hepta-temporal-feedback-build-7ecbb/build-and-science-v1-results.tar.gz",
+    "bytes": 6625395,
+    "sha256": "72e02500a19055397e37f9bc4d833b3965b7854eba24ae12c4d9c6510685a74c"
+  },
+  "result": {
+    "path": "/tmp/hepta-temporal-feedback-build-7ecbb/build-and-science-v1/RESULT.json",
+    "bytes": 14853,
+    "sha256": "7700858a589edce3ced21f40c74cd83535462d7b7ff3efd7528c235aa529e8e8"
+  },
+  "manifest": {
+    "path": "/tmp/hepta-temporal-feedback-build-7ecbb/build-and-science-v1/traces/MANIFEST.json",
+    "bytes": 11931,
+    "sha256": "72e922f62f054725212ab685741073362f923e9d99c7b07f66bcfbdf88786937"
+  },
+  "transport_check": {
+    "path": "/tmp/hepta-temporal-feedback-build-7ecbb/TRANSFER_CHECK.json",
+    "bytes": 29462,
+    "sha256": "02eaeddcc752a83fe16b095c997d7db05a5a1e2be4d1681e91375af2dd07a9bb"
+  },
+  "traces_directory": "/tmp/hepta-temporal-feedback-build-7ecbb/build-and-science-v1/traces",
+  "trace_files": 33,
+  "rows": 13480,
+  "driver_reported_actual_kernel_calls": 107996,
+  "compiled_example_fresh": false,
+  "actual_build_packages": 26,
+  "driver_executions": 1,
+  "kernel_test_execution": {
+    "runs": 1,
+    "passed": 8,
+    "filtered": 360,
+    "original_count_wrapper_failed": true,
+    "repeated": false
+  },
+  "tests_after_fix_fmt": 0,
+  "independent_checker_executed_by_this_agent": false,
+  "job_id": "1a2c29dd6e0-49c7-17f98",
+  "stable_key": "hepta-temporal-feedback-7ecbb-final-build-and-science-v1",
+  "requested_resources": {
+    "cpu_quota_percent": 400,
+    "memory_max_bytes": 4294967296,
+    "nice": 5,
+    "timeout_seconds": 1800
+  },
+  "cost_scope": "Per-command Linux wait4 values; RSS is not isolated model net memory; build and science remain separate. No cost inferred for unobserved activity.",
+  "build": {
+    "phase": "final_build",
+    "argv": [
+      "cargo",
+      "build",
+      "-p",
+      "codex-hepta-neuron",
+      "--example",
+      "temporal_feedback_tau1",
+      "--locked",
+      "--message-format=json"
+    ],
+    "cwd": "/var/tmp/hepta-temporal-feedback-7ecbb-v1/repo/codex-rs",
+    "pid": 1707129,
+    "exit_code": 0,
+    "wall_seconds": 0.7895440499996766,
+    "resources": {
+      "measurement": "Linux wait4 for this command process and its waited-for descendants",
+      "user_cpu_seconds": 0.39664299999999997,
+      "system_cpu_seconds": 0.15569,
+      "peak_rss_kib": 176460,
+      "minor_faults": 85668,
+      "major_faults": 330,
+      "input_blocks": 188624,
+      "output_blocks": 4720,
+      "voluntary_context_switches": 3868,
+      "involuntary_context_switches": 28
+    },
+    "stdout": {
+      "path": "/var/tmp/hepta-temporal-feedback-7ecbb-v1/build-and-science-v1/05_final_build.stdout.log",
+      "bytes": 29186,
+      "sha256": "a32a939058a8778b031a52436155ecfa778e913c4387ea652c8e2794dd64fb7d"
+    },
+    "stderr": {
+      "path": "/var/tmp/hepta-temporal-feedback-7ecbb-v1/build-and-science-v1/05_final_build.stderr.log",
+      "bytes": 640,
+      "sha256": "01fe5c87f5c37bb678051e0368e8c2b78470cbbed786bef45e7fd3a67cfd40ae"
+    }
+  },
+  "science": {
+    "phase": "science",
+    "argv": [
+      "/var/tmp/hepta-temporal-feedback-7ecbb-v1/build-and-science-v1/artifacts/temporal_feedback_tau1",
+      "/var/tmp/hepta-temporal-feedback-7ecbb-v1/build-and-science-v1/traces"
+    ],
+    "cwd": "/var/tmp/hepta-temporal-feedback-7ecbb-v1/build-and-science-v1",
+    "pid": 1707179,
+    "exit_code": 0,
+    "wall_seconds": 4.991644344998349,
+    "resources": {
+      "measurement": "Linux wait4 for this command process and its waited-for descendants",
+      "user_cpu_seconds": 4.859404,
+      "system_cpu_seconds": 0.048033,
+      "peak_rss_kib": 26096,
+      "minor_faults": 1709,
+      "major_faults": 0,
+      "input_blocks": 16,
+      "output_blocks": 47584,
+      "voluntary_context_switches": 543,
+      "involuntary_context_switches": 207
+    },
+    "stdout": {
+      "path": "/var/tmp/hepta-temporal-feedback-7ecbb-v1/build-and-science-v1/06_science.stdout.log",
+      "bytes": 87,
+      "sha256": "ca7523b9daa26c12e96ec03bf2b97e3a84a0dc766a2294026246424c97a8946a"
+    },
+    "stderr": {
+      "path": "/var/tmp/hepta-temporal-feedback-7ecbb-v1/build-and-science-v1/06_science.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "request": {
+    "path": "/tmp/hepta-temporal-feedback-build-7ecbb/BUILD_SCIENCE_REQUEST.json",
+    "bytes": 3351,
+    "sha256": "ece9860a5398ae1b3f2449166ab018367d7b133335df29b35edb1ed5cd50f8ad"
+  },
+  "start": {
+    "path": "/tmp/hepta-temporal-feedback-build-7ecbb/BUILD_SCIENCE_START.json",
+    "bytes": 1600,
+    "sha256": "9743bc44e7602d5016041f4a2c4d369e01307cf3ce22ed36be613fc358cc559d"
+  },
+  "terminal": {
+    "path": "/tmp/hepta-temporal-feedback-build-7ecbb/BUILD_SCIENCE_STATUS_0.json",
+    "bytes": 955,
+    "sha256": "26f3b32e8af8879ecfbf3bb0c39ffcc99e96b42b37852d77b22579a2358941fc"
+  },
+  "process_log": {
+    "path": "/tmp/hepta-temporal-feedback-build-7ecbb/BUILD_SCIENCE_PROCESS_LOG_0.json",
+    "bytes": 26245,
+    "sha256": "0c395c729a1b35331ad06fa191ab15aa4f6ced449985e021c1a52491a6bd939a"
+  },
+  "retained_failures": [
+    {
+      "path": "/tmp/hepta-temporal-feedback-build-7ecbb/BUILD_SCIENCE_UPLOAD.json",
+      "bytes": 211,
+      "sha256": "ee226b74e7c65844f2817ff0e6235172ac69a9b699f6df86a967404e82f21958"
+    },
+    {
+      "path": "/tmp/hepta-temporal-feedback-build-7ecbb/BUILD_SCIENCE_UPLOAD_RECONCILE.json",
+      "bytes": 300,
+      "sha256": "c44d85f7b9b4c9e30340508c49df409d2beac971d49707d35d32d7fbf05f9524"
+    },
+    {
+      "path": "/tmp/hepta-temporal-feedback-build-7ecbb/preparation-v1-results.tar.gz",
+      "bytes": 32038,
+      "sha256": "dbdf2f140f3f436b0f348dd3f194be84c401ea14385e778b3e608b47b9358727"
+    }
+  ],
+  "preparation_archives": [
+    {
+      "path": "/tmp/hepta-temporal-feedback-build-7ecbb/preparation-v1-results.tar.gz",
+      "bytes": 32038,
+      "sha256": "dbdf2f140f3f436b0f348dd3f194be84c401ea14385e778b3e608b47b9358727"
+    },
+    {
+      "path": "/tmp/hepta-temporal-feedback-build-7ecbb/preparation-v2-results.tar.gz",
+      "bytes": 76097,
+      "sha256": "d9e91e4221beb40bdb425149db9982a87a717747165957a247ba4f89e68a2071"
+    }
+  ],
+  "build_warning": "Existing unused imbl workspace patch warning retained; no source/Cargo.lock change made."
+}

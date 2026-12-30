@@ -1,0 +1,74 @@
+--- READOUT_CHECKER_V1.py
++++ READOUT_CHECKER_V2.py
+@@ -12,11 +12,18 @@
+  if path.read_bytes()!=b:raise ValueError("write readback")
+  return dict(path=str(path),**pin(b))
+ def put(path,x):return write(path,(json.dumps(x,sort_keys=True,indent=2,allow_nan=False)+"\n").encode())
++hist=root/"readout_history_v1"
++write(hist/"READOUT_CHECKER_V1.py",p["prior_source"].encode())
++put(hist/"FAILURE_AND_CORRECTION_V1.json",p["prior_failure"])
++import difflib
++write(hist/"READOUT_REVISION_V2.patch","".join(difflib.unified_diff(p["prior_source"].splitlines(True),p["checker_source"].splitlines(True),fromfile="READOUT_CHECKER_V1.py",tofile="READOUT_CHECKER_V2.py")).encode())
+ trans=root/"private_raw/cost_ledger_transfer_v1"
+-write(trans/"part_02.utf8",p["last_part"].encode())
++assert (trans/"part_02.utf8").read_bytes()==p["last_part"].encode()
+ ledger_raw=b"".join((trans/("part_%02d.utf8"%i)).read_bytes() for i in range(3))
+ assert pin(ledger_raw)["sha256"]==p["ledger_ref"]["sha256"]
+-ledger_pin=write(root/"private_raw/FULL_COST_LEDGER.json",ledger_raw);L=json.loads(ledger_raw)
++ledger_path=root/"private_raw/FULL_COST_LEDGER.json"
++assert ledger_path.read_bytes()==ledger_raw
++ledger_pin=dict(path=str(ledger_path),**pin(ledger_raw));L=json.loads(ledger_raw)
+ assert L["entries_truncated"] is False
+ A={};pins={}
+ for name in ("measurements","evaluation_receipt","build_receipt","native_verification","context_manifest"):
+@@ -24,7 +31,9 @@
+  assert pin(raw)["sha256"]==p["artifact_refs"][name]["sha256"],name
+  A[name]=obj;pins[name]=dict(path=str(path),**pin(raw))
+ cr=p["core_text"].encode();assert pin(cr)["sha256"]==p["core_ref"]["sha256"]
+-core_pin=write(root/"retained_artifacts_v1/ACTUAL_CANONICAL_CORE.json",cr)
++core_path=root/"retained_artifacts_v1/ACTUAL_CANONICAL_CORE.json"
++assert core_path.read_bytes()==cr
++core_pin=dict(path=str(core_path),**pin(cr))
+ auth=p["authored_core"];_,authored=read(auth["path"],{k:auth[k] for k in ("bytes","sha256")})
+ assert authored==json.loads(cr),"exact structural Core comparison"
+ M,E,V,C=(A[k] for k in ("measurements","evaluation_receipt","native_verification","context_manifest"))
+@@ -49,7 +58,9 @@
+  native_count+=r["measured_calls"];vm_count+=v["completed_cases"];native_wall+=int(n["wall_ns"]);vm_wall+=int(vm["wall_ns"])
+  sides[side]=dict(native_calls=r["measured_calls"],native_call_ns=nr["total_native_ns"],native_child_wall_ns=n["wall_ns"],
+                  native_artifact_sha256=r["artifact_sha256"],VM_cases=v["completed_cases"],VM_child_wall_ns=vm["wall_ns"],core_sha256=v["artifact_sha256"])
+-assert native_wall==int(L["native_child_wall_ns"]) and vm_wall==int(M["reference_wall_ns"])
++assert native_wall==int(L["native_child_wall_ns"])
++# Distinct observed fields: the sum of child wall times is not the parent reference wall field.
++reference_reported_ns=M["reference_wall_ns"]
+ assert len(M["observations"])==16
+ rows=[]
+ for i,row in enumerate(M["observations"]):
+@@ -71,7 +82,7 @@
+ assert sum(int(x["wall_ns"]) for x in scoped)==int(L["context_tool_wall_ns_before_evaluation"])
+ assert all(x["status"]=="completed" and x["authoritative"]["state"]=="succeeded" and x["authoritative"]["exit_code"]==0 for x in p["stages"].values())
+ old=p["old_error_projection"];read(old["path"],{k:old[k] for k in ("bytes","sha256")})
+-out=root/"public_readout_v1";out.mkdir(mode=0o700)
++out=root/"public_readout_v2";out.mkdir(mode=0o700)
+ table_pin=put(out/"CASE_OBSERVATIONS_V1.json",dict(schema="hepta.hia-independent-u64-observations.v1",source=pins["measurements"],
+                   original_u64_literals_parsed_with_arbitrary_precision=True,rows=rows))
+ cost={k:v for k,v in L.items() if k!="entries"}
+@@ -92,7 +103,9 @@
+  baseline_value=M["baseline_value"],candidate_value=M["candidate_value"],sides=sides,
+  canonical_core_exact_structural_equality_using_arbitrary_precision_JSON=True,actual_core=core_pin,authored_core=auth,
+  official_original_artifacts=pins,full_cost_ledger_private=ledger_pin,case_table=table_pin,cost_projection=cost_pin,proof_scope_projection=proof_pin,
+- report_complete=True,termination_confirmed=True,controller_orchestration_wall_ms=p["controller_wall_ms"],controller_wall_not_a_native_benchmark=True,
++ report_complete=True,termination_confirmed=True,VM_child_wall_sum_ns=str(vm_wall),
++ reported_reference_wall_ns=reference_reported_ns,reference_wall_fields_not_assumed_equal=True,
++ controller_orchestration_wall_ms=p["controller_wall_ms"],controller_wall_not_a_native_benchmark=True,
+  external_costs_complete=L["external_costs_complete"],full_search_cost_complete=L["full_search_cost_complete"],net_optimization_benefit_proved=False,
+  old_300s_error_retained=old,old_native_calls=None,old_completed_cases=None,old_counts_null_not_zero=True,
+  original_16_case_workload_not_changed=True,later_readonly_retention_and_collection_new_native_calls=0,
+@@ -106,7 +119,7 @@
+ 
+ 16个固定六u64案例在同一native产物上作baseline/candidate各一次测量，分别16调用，共32。另外各16个VM参考案例，共32；VM不算native。全部四路返回相同，无mismatch。u64原字节保留，读报用Python任意精度JSON解析；表中大整数另以十进制字符串呈现。
+ 
+-原 metric=artifact_bytes，baseline=candidate=13720，outcome=unchanged，没有adopt，不声称性能提升。基线native调用计时总和49,574ns、候选50,089ns；单次、0warmup且含ctypes FFI，不能作为速度胜负证据。两native子进程墙钟合计424,812,868ns，VM墙钟合计1,003,749,960ns，均为原报告数值。
++原 metric=artifact_bytes，baseline=candidate=13720，outcome=unchanged，没有adopt，不声称性能提升。基线native调用计时总和49,574ns、候选50,089ns；单次、0warmup且含ctypes FFI，不能作为速度胜负证据。两native子进程墙钟合计424,812,868ns，VM子进程墙钟和为1,002,514,814ns；原报告另有reference_wall_ns=1,003,749,960ns。这两个原字段不强行等同，差1,235,146ns仅记录，不猜未观察的内部归因。
+ 
+ ## 证明与成本范围
+ 

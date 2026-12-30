@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.cell.fixed-gain-linear-summary.v1",
+  "operation_count": 53,
+  "parameter_words": 6,
+  "source_core_sha256": "202f456a77b6592eab844bbd43eda33fe83f2a8f8c6ab7670bcb39eb9de0fd4f",
+  "canonical_core_sha256": "9d8f4b671860133a034d48f3b2ee9571e5f1d8aa14712c83139503c318547341",
+  "workload_sha256": "d42ea3db21ff6a884da8e4b4184eedd077402ec69c6cf8a767d3ef76ca5d73d0",
+  "case_count": 512,
+  "expected_returns": 399,
+  "expected_traps": 113,
+  "native_cases_executed": 0,
+  "required_claims": [
+    "core_admission",
+    "behavior_equivalence",
+    "encoding_check",
+    "lowering_refinement"
+  ],
+  "claims": {
+    "core_admission": "proved",
+    "behavior_equivalence": "proved: canonical Core reflexivity only",
+    "encoding_check": "proved: same implementation reemission",
+    "lowering_refinement": "unknown"
+  },
+  "reason": "E_HIA_SAFE_CORE: validation deadline expired; no completed proof",
+  "validation_elapsed_seconds": 60.833396311849356,
+  "model_counts": {
+    "core_terminal_paths": 22,
+    "decoded_instructions": 300,
+    "machine_terminal_paths": 399,
+    "maximum_observed_stack_bytes": 672,
+    "symbolic_machine_steps": 7732
+  },
+  "obligations": [
+    {
+      "elapsed_seconds": 0.006165697006508708,
+      "expected": "sat",
+      "name": "caller_contract_nonvacuous",
+      "query_file": "00-caller_contract_nonvacuous.smt2",
+      "query_sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+      "reason_unknown": null,
+      "result": "sat",
+      "solver_timeout_ms": 57172
+    },
+    {
+      "elapsed_seconds": 0.00016365409828722477,
+      "expected": "unsat",
+      "name": "machine_memory_access_bounds",
+      "query_file": "01-machine_memory_access_bounds.smt2",
+      "query_sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+      "reason_unknown": null,
+      "result": "unsat",
+      "solver_timeout_ms": 57164
+    },
+    {
+      "elapsed_seconds": 0.0036341350059956312,
+      "expected": "unsat",
+      "name": "sysv_stack_alignment_and_preservation",
+      "query_file": "02-sysv_stack_alignment_and_preservation.smt2",
+      "query_sha256": "626c8f7906bf2bb13c2dd2e7f179827edcd51ccbbd8f83b4f56939b5a9f736df",
+      "reason_unknown": null,
+      "result": "unsat",
+      "solver_timeout_ms": 57163
+    },
+    {
+      "elapsed_seconds": 0.6680780639871955,
+      "expected": "unsat",
+      "name": "all_inputs_reach_a_terminal_model_outcome",
+      "query_file": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+      "query_sha256": "812d233751751bbeb04eb0c3cdf08ef63961632b8599a3d8f258007d81477176",
+      "reason_unknown": null,
+      "result": "unsat",
+      "solver_timeout_ms": 56880
+    },
+    {
+      "elapsed_seconds": 56.466599612962455,
+      "expected": "unsat",
+      "name": "core_to_final_image_return_abort_and_caller_bytes",
+      "query_file": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+      "query_sha256": "904c12c74ef9b2e7aca204ff89b42ad199c0b7f7ac127a45dae61d1c9a2f10c6",
+      "reason_unknown": "timeout",
+      "result": "unknown",
+      "solver_timeout_ms": 55940
+    }
+  ],
+  "evaluate": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "error": {
+      "code": "E_HIA_CLAIM_REQUIRED",
+      "details_artifact": null,
+      "message": "missing exact proved acceptance claim: lowering_refinement",
+      "phase": "verification",
+      "retry_action": "correct_input"
+    },
+    "request_id": "r-efdc7ce881b1306888d550978850b8cfb57348a76baeb668c07c95a26a1b856a",
+    "status": "rejected"
+  },
+  "adopted": false,
+  "rsi_improvement_established": false
+}

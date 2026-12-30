@@ -1,0 +1,85 @@
+"""Independent probes; records consistency checks, not trusted-time proof."""
+import copy, hashlib, importlib.util, json, tempfile
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location("reviewed",ROOT/"prospective.py")
+p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
+SOURCE=hashlib.sha256((ROOT/"prospective.py").read_bytes()).hexdigest()
+
+def fixture():
+    parent={k:p.digest("parent-"+k) for k in p.MODEL_PINS}
+    parent["all_fits_completed_ms"]=900
+    candidate=dict(parent,adapter_sha256=p.digest("candidate"))
+    plan={"schema":p.SCHEMA,"purpose":"prospective_price_only","freeze_ms":1000,"embargo_ms":100,
+          "horizon_ms":300,"maximum_feed_age_ms":20,"parent":parent,"candidate":candidate,
+          "objective_sha256":p.digest("objective"),"source_stream_sha256":p.digest("stream"),"allowed_prior_roles":[]}
+    row={"namespace":"PRICE","input_sha256":p.digest("input"),"plan_sha256":p.digest(plan),
+         "source_stream_sha256":plan["source_stream_sha256"],"prior_roles":[],
+         "parent_model":copy.deepcopy(parent),"candidate_model":copy.deepcopy(candidate),
+         "parent_prediction_sha256":p.digest("parent-output"),"candidate_prediction_sha256":p.digest("candidate-output"),
+         "oldest_input_event_ms":1101,"newest_input_event_ms":1150,"input_available_ms":1151,
+         "decision_ms":1155,"outcome_end_ms":1455,"label_available_ms":1460,"evaluated_ms":1470}
+    return plan,row
+
+def main():
+    out=[]
+    def probe(name,change=None,expect=0):
+        plan,row=fixture()
+        if change:change(plan,row)
+        try:
+            result=p.audit_rows(plan,[row],1500)
+            out.append({"case":name,"expected_accepted":expect,"accepted":result["accepted_rows"],
+                        "reasons":result["results"][0]["reasons"]})
+        except (ValueError,TypeError) as e:
+            out.append({"case":name,"expected_accepted":expect,"accepted":0,"error":str(e)})
+    probe("valid_metadata_baseline",expect=1)
+    probe("missing_prediction_times")
+    for role in ("parent","candidate"):
+        def late(plan,row,role=role):
+            row.update({role+"_forward_started_ms":1461,role+"_forward_completed_ms":1462,
+                        role+"_prediction_committed_ms":1463})
+            row[role+"_prediction_sha256"]=p.digest({"copy_known_label":"class4"})
+        probe(role+"_prediction_after_label",late)
+    probe("historical_input",lambda a,b:b.update(oldest_input_event_ms=999))
+    probe("previous_training",lambda a,b:b.update(prior_roles=["training"]))
+    probe("changed_candidate",lambda a,b:b["candidate_model"].update(adapter_sha256=p.digest("changed")))
+    probe("future_input",lambda a,b:b.update(input_available_ms=1156))
+    for name in p.TIME_FIELDS:
+        for kind,value in [("bool",True),("float",1155.0),("string","1155"),("negative",-1),("large",2**63)]:
+            probe(name+"_"+kind,lambda a,b,n=name,v=value:b.update({n:v}))
+    probe("row_model_fit_time_float",lambda a,b:b["candidate_model"].update(all_fits_completed_ms=900.0))
+    def bool_alias(a,b):
+        for role in ("parent","candidate"):
+            a[role]["all_fits_completed_ms"]=1;b[role+"_model"]["all_fits_completed_ms"]=True
+        b["plan_sha256"]=p.digest(a)
+    probe("row_model_fit_time_bool",bool_alias)
+    cap={k:p.digest(k) for k in p.CAPTURE_PINS};cap["feature_bytes_sha256"]=p.digest("features")
+    cap["prefix_tensors"]={k:p.digest(k) for k in p.STAGE_DEPENDENCIES["act_head.2_input"]}
+    req=copy.deepcopy(cap);req["prefix_tensors"]["model.scorer.3.A"]=p.digest("price-edit")
+    for stage,expect in [("scorer.3_input",True),("act_head.2_input",False)]:
+        r=p.activation_reuse(stage,cap,req)
+        out.append({"case":"price_edit_"+stage,"expected_compatible":expect,**r})
+    wrong=copy.deepcopy(cap);wrong["stage"]="act_head.2_input"
+    req=copy.deepcopy(cap);req["stage"]="scorer.1_input"
+    out.append({"case":"stage_disagreement","expected_compatible":False,**p.activation_reuse("scorer.1_input",wrong,req)})
+    req=copy.deepcopy(cap);req["feature_bytes_sha256"]=p.digest("different")
+    out.append({"case":"feature_digest_disagreement","expected_compatible":False,**p.activation_reuse("scorer.1_input",cap,req)})
+    plan,row=fixture();bad=copy.deepcopy(row);bad["candidate_prediction_sha256"]=None
+    r=p.audit_rows(plan,[bad,row],1500)
+    out.append({"case":"invalid_duplicate_preempts_valid","expected_accepted":1,"accepted":r["accepted_rows"],"reasons":r["results"]})
+    with tempfile.TemporaryDirectory() as d:
+        f=Path(d)/"overflow.json";f.write_text('{"v":1e999}')
+        try:
+            v=p.load_json(f)["v"];out.append({"case":"json_overflow","expected_rejection":True,"rejected":False,"value":str(v)})
+        except ValueError:out.append({"case":"json_overflow","expected_rejection":True,"rejected":True})
+    result={"reviewed_source_sha256":SOURCE,"qualification_source_sha256":hashlib.sha256((ROOT/"qualify_prospective.py").read_bytes()).hexdigest(),
+            "actual_market_rows":0,"case_count":len(out),"cases":out}
+    assert SOURCE==hashlib.sha256((ROOT/"prospective.py").read_bytes()).hexdigest()
+    (ROOT/"independent_prospective_original_review.json").write_text(json.dumps(result,indent=2)+"\n")
+    print(json.dumps({"sha256":SOURCE,"case_count":len(out),"unexpected":[x for x in out if
+        ("accepted" in x and x["accepted"]!=x["expected_accepted"]) or
+        ("compatible" in x and x["compatible"]!=x["expected_compatible"]) or
+        ("rejected" in x and x["rejected"]!=x["expected_rejection"])]},indent=2))
+
+if __name__=="__main__":main()
+

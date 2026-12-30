@@ -32,6 +32,10 @@ use crate::RegistryHeadWitnessV1;
 use crate::StateChange;
 use crate::limits::MAX_DURABLE_ARTIFACT_RECORDS;
 
+#[path = "storage_snapshot_binding.rs"]
+mod snapshot_binding;
+pub(crate) use snapshot_binding::read_bound_registry_snapshot;
+
 const MAX_SNAPSHOT: usize = 8 * 1024 * 1024;
 const MAX_PAYLOAD: usize = 64 * 1024 * 1024;
 const MAX_HEAD: usize = 4096;
@@ -340,24 +344,7 @@ pub fn read_registry_snapshot(
     file: File,
     expected: RegistrySnapshotReceipt,
 ) -> Result<ArtifactRegistry, ArtifactStorageError> {
-    if expected.binding.is_zero()
-        || expected.file_digest.is_zero()
-        || expected.records > MAX_DURABLE_ARTIFACT_RECORDS
-        || expected.encoded_bytes > MAX_SNAPSHOT
-        || expected.encoded_bytes == 0
-        || (expected.records == 0) != expected.head_digest.is_zero()
-    {
-        return Err(ArtifactStorageError::InvalidReceipt);
-    }
-    let bytes = read_bounded(
-        file,
-        MAX_SNAPSHOT,
-        expected.encoded_bytes as u64,
-        ArtifactStorageError::Corrupt,
-    )?;
-    if bytes.len() != expected.encoded_bytes || Digest32::of_bytes(&bytes) != expected.file_digest {
-        return Err(ArtifactStorageError::Corrupt);
-    }
+    let bytes = read_bound_registry_snapshot(file, expected)?;
     let text = std::str::from_utf8(&bytes).map_err(|_| ArtifactStorageError::Corrupt)?;
     let mut lines = text.lines();
     if lines.next() != Some(MAGIC)

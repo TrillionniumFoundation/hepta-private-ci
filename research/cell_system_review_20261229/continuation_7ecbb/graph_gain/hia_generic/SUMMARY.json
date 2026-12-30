@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.cell.gain-hia-generic-summary.v1",
+  "source_core_sha256": "be3bcbfbea1dfe57c87f081c1740957b7aeb2f11e5feb385d61941f639e3294a",
+  "canonical_core_sha256": "7ad521b9a9867995b80cd6eb2125a40d190413de3417920cb5390e7056011a11",
+  "native_artifact": {
+    "id": "a-94eedf85cec140dd885a710491ceca22",
+    "sha256": "8d3daf5048e20c20bde6d39ba134f898e8441f149225572d0c4088928645c9e1",
+    "uri": "hia://artifacts/3ab5a76ba5244daab1f416426a357475"
+  },
+  "case_count": 512,
+  "native_cases_executed": 0,
+  "required_claims": [
+    "core_admission",
+    "behavior_equivalence",
+    "encoding_check",
+    "lowering_refinement"
+  ],
+  "claims": {
+    "core_admission": "proved",
+    "behavior_equivalence": "proved: canonical Core reflexivity only",
+    "encoding_check": "proved: same implementation reemission",
+    "lowering_refinement": "unsupported"
+  },
+  "unsupported_reason": "E_HIA_SAFE_CORE: operation lies outside Safe Core: int.mul.checked",
+  "evaluate": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "error": {
+      "code": "E_HIA_CLAIM_REQUIRED",
+      "details_artifact": null,
+      "message": "missing exact proved acceptance claim: lowering_refinement",
+      "phase": "verification",
+      "retry_action": "correct_input"
+    },
+    "request_id": "r-3516477b17a39768ba1d298270b1e87f7e6b6fef9dea73e7b5c70b8430ea6f16",
+    "status": "rejected"
+  },
+  "adopted": false,
+  "rsi_improvement_established": false
+}

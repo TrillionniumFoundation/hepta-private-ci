@@ -1,0 +1,93 @@
+{
+  "account": "sunfo",
+  "actual_neural_model_calls": 0,
+  "all_case_passed": true,
+  "all_passed": true,
+  "archives": {
+    "bundle_receipt.json": {
+      "bytes": 1175,
+      "retained_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/artifacts/bundle_receipt.json",
+      "sha256": "6330536130452be7ed8e00a1be0d70274df7b2d301754fa8bada6b09609b0617"
+    },
+    "durable_private_fixtures.zip": {
+      "bytes": 45144,
+      "retained_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/private_artifacts/durable_private_fixtures.zip",
+      "sha256": "df461f387990a0f452c8a5c01895adf10b7edf8be9d690366ceb4ae17e2b1912"
+    },
+    "durable_public_results.zip": {
+      "bytes": 26668,
+      "retained_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/artifacts/durable_public_results.zip",
+      "sha256": "7d5b23bd1e15dc5ac8c881291dbb44f7ff5a4da953fe05a28351b5e37652426d"
+    }
+  },
+  "case_names": [
+    "atomic_state_and_outbox_restore",
+    "legacy_and_stale_paths_rejected",
+    "idempotent_local_ack_without_refund",
+    "terminal_output_remains_readable_without_restart",
+    "storage_failure_rolls_back_completion_but_keeps_reservation",
+    "shared_operation_limit_preserved",
+    "invalid_or_oversized_blob_precedes_mutation",
+    "changed_state_bytes_rejected_before_epoch_update",
+    "changed_outbox_bytes_rejected",
+    "multiple_revisions_retain_independent_unacknowledged_outputs",
+    "after_admit_actual_child_exit",
+    "before_commit_actual_child_exit",
+    "after_commit_actual_child_exit",
+    "concurrent_admission_0",
+    "concurrent_admission_1",
+    "concurrent_admission_2",
+    "concurrent_admission_3"
+  ],
+  "concurrent_children": 8,
+  "crash_children": 3,
+  "fresh_recovery_children": 1,
+  "initial_collection_state": "RELEASE_PENDING",
+  "initial_release_blocker": "BOOTSTRAP_OPERATION_FAILED",
+  "private_fixture_bytes_extracted": false,
+  "private_fixture_members_crc_checked": 40,
+  "provider": "colab",
+  "public_zip_members": 14,
+  "qualification": {
+    "bytes": 24187,
+    "sha256": "babb3de8cc21266ea62ba05847365e30531c40995871e0e44d00df28d1fa1373"
+  },
+  "request_id": "ndu-ca8ebade3ce1-durable-20261229-v1",
+  "resources": {
+    "aggregate_cgroup_claimed": false,
+    "child_peak_rss_kib": 26744,
+    "cpu_affinity": [
+      0
+    ],
+    "per_process_rlimit_as": [
+      268435456,
+      268435456
+    ],
+    "provider_contract": {
+      "limits": {
+        "max_artifact_bytes": 33554432,
+        "max_output_bytes": 8388608,
+        "max_wall_seconds": 600,
+        "max_work_file_bytes": 1073741824
+      },
+      "name": "public-ml-600s-work1g-art32m-v1",
+      "schema": "hepta-colab-resource-v2",
+      "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+    }
+  },
+  "run_receipt": {
+    "bytes": 716,
+    "sha256": "ff95506761209943d3a376271372629cff3a13f539412776fa0a57255bd091e6"
+  },
+  "schema": "hepta.durable-state.colab-artifact-review.v1",
+  "scientific_case_count": 17,
+  "scientific_seconds": 4.3062867270000424,
+  "scope": "Opaque synthetic state / SQLite / outbox / child-process failure qualification; no neural model, training, power-failure, or physical external delivery guarantee.",
+  "source_files_exact": 9,
+  "source_freeze": {
+    "bytes": 1810,
+    "sha256": "0c42ccc620e3146ee9ae16e51ce0b7dd426ec458c906d4888ac08d2cf57e7d2c"
+  },
+  "training_steps": 0,
+  "transport_elapsed_before_archive_seconds": 4.315207310999995
+}

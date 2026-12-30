@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.independent-mathematical-source-review.v1",
+  "reviewer": "general_ndu_solver",
+  "status": "SOURCE_ONLY_PASS",
+  "subject": "Pinned triangular HCSN cell invariant square, same-drive contraction and terminal-risk separation",
+  "sources": [
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hcsn_invariant_ndu_state_source_v1/HCSN_INVARIANT_AND_NDU_STATE_V1_ZH.md",
+      "bytes": 7354,
+      "sha256": "19b5a1b096d1392c7697ce3d2a29435ac60aa1010557224d002f662736b465d3"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/dependencies/tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "bytes": 13012,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    }
+  ],
+  "execution": {
+    "candidate_imports": 0,
+    "solver_calls": 0,
+    "model_calls": 0,
+    "roots": 0,
+    "training": 0,
+    "source_edits": 0
+  },
+  "findings": [],
+  "checks": [
+    {
+      "id": "H01",
+      "passed": true,
+      "evidence": "The actual source steady=(3call+9put+4*equilibrium*hit)/16 equals q+kappa*a_infinity. Its affine coefficients are the variation-of-constants flow of a'=1/2-lambda*a and b'=-gamma*b+gamma*q+gamma*kappa*a."
+    },
+    {
+      "id": "H02",
+      "passed": true,
+      "evidence": "Clamped channels alone imply q in[0,3/4], kappa in[0,1/4], lambda in[1/2,3/2], a_infinity in[1/3,1]. On the four square faces the real vector field points inward or tangent, so [0,1]^2 is invariant for every legal fixed drive."
+    },
+    {
+      "id": "H03",
+      "passed": true,
+      "evidence": "A is Metzler; its first row sum is at most -9/16 and second at most -1/2. Positive-semigroup comparison yields exp(tA)1<=exp(-t/2)1. The induced infinity norm and composed same-drive error convolution follow. This does not prove arbitrary multilayer or parameter contraction."
+    },
+    {
+      "id": "H04",
+      "passed": true,
+      "evidence": "The near polynomial is the third-degree Taylor polynomial of the integrated exponential. Its fourth-order remainder is nonnegative for either sign of x. Integrating u^4 gives denominator4!*5=120; on |x|<1e-4 the polynomial is positive, yielding 0<=I_tilde<=I."
+    },
+    {
+      "id": "H05",
+      "passed": true,
+      "evidence": "Near branch updates both g and rb. The b-error is (g_tilde-g)(a0-a_infinity). With |a0-a_infinity|<=1,kappa<=1/4,gamma*Delta*exp(-gamma*Delta)<=1/e, the stated uniform truncation bound exp(1e-4)*(1e-4)^4/(480e) is valid."
+    },
+    {
+      "id": "H06",
+      "passed": true,
+      "evidence": "The near homogeneous map is coordinatewise nonnegative and no larger than the exact map. Its lower affine offset increases while its (1,1) image decreases, preserving both square invariance and the same row-sum contraction. This is real-arithmetic truncation analysis, not an IEEE rounding certificate."
+    },
+    {
+      "id": "H07",
+      "passed": true,
+      "evidence": "Boundary interval [-9/4,15/4], actual integrated event range[0,Delta], RMS norm<=sqrt(width), and the residual-block weight-norm bound agree with the source. The integrated event is a deterministic statistic, not sampled event counts."
+    },
+    {
+      "id": "H08",
+      "passed": true,
+      "evidence": "The augmented state includes E,C,all layer b/ready,slot,valid lengths,resources and owner identities. With fixed model/control contracts it supports the next action. Keeping only C is a different information constraint."
+    },
+    {
+      "id": "H09",
+      "passed": true,
+      "evidence": "The current frozen forward has deterministic successors and no Brownian/Poisson/reset sampling. Its internal conditional variance is zero. A terminal future law belongs at the explicitly revealed terminal evaluation, not as independent repeated risks at each deterministic step."
+    }
+  ],
+  "limitations": [
+    "Real finite input and legal positive event duration are hypotheses; overflow, FTZ/DAZ, reduction ordering and all floating arithmetic remain outside this proof.",
+    "Same-drive contraction does not bound changes in rates caused by a different input, upstream-layer state or learned parameter.",
+    "The declared finite terminal-law approximation is not thereby an identified full-past conditional law.",
+    "No old numerical kernel or qualification was modified or rerun."
+  ],
+  "conclusion": "No mathematical or source-consistency blocker found in the stated scope."
+}

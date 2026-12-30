@@ -1,0 +1,86 @@
+{
+  "account": "qiqian",
+  "effects": {
+    "allocate": {
+      "at": "2026-12-30T15:03:38.960156+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-30T15:04:00.436010+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2026-12-30T15:06:42.456297+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2026-12-30T15:04:30.408158+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2026-12-30T15:04:28.340646+00:00",
+      "status": "confirmed"
+    }
+  },
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "provider": "colab",
+  "receipts": {
+    "allocate": {
+      "kernel_submit_attempts": 0,
+      "owned_kernel": false,
+      "owned_runtime": true,
+      "phase": "runtime_ready",
+      "runtime_submit_attempts": 1
+    },
+    "bind": {
+      "kernel_submit_attempts": 1,
+      "owned_kernel": true,
+      "owned_runtime": true,
+      "phase": "bound",
+      "runtime_submit_attempts": 1
+    },
+    "observation": {
+      "cloud_execution_stopped": true,
+      "error_code": null,
+      "local_only_cancel": false,
+      "state": "succeeded",
+      "submit_attempts": 1
+    },
+    "release": {
+      "kernel_submit_attempts": 1,
+      "owned_kernel": true,
+      "owned_runtime": true,
+      "phase": "released",
+      "release_submit_attempts": 1,
+      "runtime_submit_attempts": 1
+    },
+    "run": {
+      "cloud_execution_stopped": true,
+      "error_code": null,
+      "local_only_cancel": false,
+      "state": "succeeded",
+      "submit_attempts": 1
+    },
+    "submit_local": {
+      "cloud_execution_stopped": false,
+      "error_code": null,
+      "local_only_cancel": false,
+      "state": "queued",
+      "submit_attempts": 0
+    }
+  },
+  "request_id": "ndu-compute-prefix-fraction-ca8ebade3ce1-v1",
+  "schema": "hepta.compute-prefix-formal-public-lifecycle.v1",
+  "scientific_resubmission": false,
+  "source_identity": {
+    "bytes": 262103,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/compute_choice_prefix_public_bundle_v4/source.py",
+    "sha256": "4900b8b80bf6864fe8a362715d50c13e6501fdfface47c86bd7f11133cedebeb"
+  },
+  "state": "COLLECTED"
+}

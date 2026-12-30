@@ -1,3 +1,6 @@
+#[path = "lane_b_admission_cleanup.rs"]
+mod admission_cleanup;
+
 use std::collections::BTreeMap;
 
 use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
@@ -241,12 +244,8 @@ impl AgentRunCoordinator {
         if record.admission.authority.grants_any() {
             return Err(AgentRunError::InvalidRunStart("authority"));
         }
-        let deadline_ms = record
-            .admission
-            .deadline_unix_micros
-            .checked_add(999)
-            .map(|value| value / 1_000)
-            .ok_or(AgentRunError::ArithmeticOverflow)?;
+        let deadline_ms = (record.admission.deadline_unix_micros / 1_000)
+            .min(record.authentication.expires_at_ms);
         self.start_run(
             now_ms,
             RunSnapshot {

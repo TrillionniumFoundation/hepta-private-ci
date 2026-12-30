@@ -210,7 +210,7 @@ fn selected_material_source_clamps_callback_to_the_owner_run_deadline() {
 }
 
 #[tokio::test(flavor = "current_thread")]
-async fn ready_owner_work_polled_after_the_shared_deadline_cannot_prepare_a_run() {
+async fn selected_owner_delivery_polled_after_shared_deadline_is_rejected() {
     let (mut value, trust) = signed::signed_fixture();
     value.request.budget = CanonicalBudgetV1 {
         total_micros: 2_000_000,
@@ -222,8 +222,8 @@ async fn ready_owner_work_polled_after_the_shared_deadline_cannot_prepare_a_run(
         context_micros: 250_000,
         evaluation_micros: 250_000,
     };
-    let ready = Arc::new(tokio::sync::Notify::new());
-    let (port, calls) = evaluator(&mut value, Mode::Announce(Arc::clone(&ready)));
+    let evaluation_observed = Arc::new(tokio::sync::Notify::new());
+    let (port, calls) = evaluator(&mut value, Mode::Announce(Arc::clone(&evaluation_observed)));
     let directory = tempfile::tempdir().expect("directory");
     let path = directory.path().join("authority.json");
     write_authority_file(
@@ -236,7 +236,7 @@ async fn ready_owner_work_polled_after_the_shared_deadline_cannot_prepare_a_run(
         .with_evaluation_trust(trust)
         .expect("host trust");
     let coordinator = product_test_coordinator();
-    let started = Instant::now();
+    let total_budget = Duration::from_micros(value.request.budget.total_micros);
     let preparation = runner.prepare_with_selected_evaluation(
         &coordinator,
         value.request,
@@ -246,28 +246,20 @@ async fn ready_owner_work_polled_after_the_shared_deadline_cannot_prepare_a_run(
     tokio::pin!(preparation);
     tokio::select! {
         biased;
-        () = ready.notified() => {}
+        () = evaluation_observed.notified() => {}
         result = &mut preparation => panic!("preparation returned before the evaluator signal: {result:?}"),
     }
 
-    // Deliberately stop polling this current-thread runtime while real blocking
-    // owner work finishes. The worker must finish within its original budget;
-    // only delivery of its ready result is delayed past the shared deadline.
-    while runner.worker_slots.available_permits() != MAX_CANONICAL_OWNER_WORKERS
-        && started.elapsed() < Duration::from_millis(/*millis*/ 1_500)
-    {
-        std::thread::sleep(Duration::from_millis(/*millis*/ 1));
-    }
-    assert_eq!(
-        runner.worker_slots.available_permits(),
-        MAX_CANONICAL_OWNER_WORKERS,
-        "real owner work must finish before the deliberate late poll",
-    );
+    // The signal proves that the actual selected-evaluation callback ran. It
+    // does not prove that validation/final freshness or the worker has finished.
     assert_eq!(calls.lock().expect("call log").len(), 1);
-    std::thread::sleep(
-        (started + Duration::from_millis(/*millis*/ 2_050))
-            .saturating_duration_since(Instant::now()),
-    );
+    // Stop polling delivery for one full total budget after that observation.
+    // The original preparation deadline was established before evaluation,
+    // so it has elapsed even if initial scheduling was delayed. Waiting here
+    // is not used as evidence of worker completion.
+    std::thread::sleep(total_budget + Duration::from_millis(/*millis*/ 1));
+    // The independent invocation-budget ready/ready regression observes the
+    // real JoinHandle's AbortHandle::is_finished before its late poll.
     assert!(matches!(
         preparation.await,
         Err(AgentdIntelligenceProductError::TimedOut)

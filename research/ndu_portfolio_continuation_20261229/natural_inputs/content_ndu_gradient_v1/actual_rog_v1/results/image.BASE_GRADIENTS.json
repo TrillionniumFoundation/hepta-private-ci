@@ -1,0 +1,832 @@
+{
+  "actual_graph_paths_passed": true,
+  "backward_calls": {
+    "chain_attempts": 1,
+    "chain_completed": 1,
+    "implicit_attempts": 1,
+    "implicit_completed": 1
+  },
+  "chain": {
+    "atol": 2e-12,
+    "by_group": {
+      "input_encoder": {
+        "all_differences_finite": true,
+        "l2_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "tensor_count": 2
+      },
+      "output_decoder": {
+        "all_differences_finite": true,
+        "l2_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "tensor_count": 4
+      },
+      "recurrent_or_mlp_body": {
+        "all_differences_finite": true,
+        "l2_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "tensor_count": 12
+      }
+    },
+    "group_summaries_add_no_new_threshold_or_model_call": true,
+    "passed": true,
+    "rtol": 2e-10,
+    "tensors": [
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "decoder.0.bias",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "decoder.0.weight",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "decoder.2.bias",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "decoder.2.weight",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "stem.blocks.0.drive.bias",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "stem.blocks.0.drive.weight",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "stem.blocks.0.gate.bias",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "stem.blocks.0.gate.weight",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "stem.blocks.0.out.bias",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "stem.blocks.0.out.weight",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "stem.blocks.0.time.bias",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "stem.blocks.0.time.weight",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "stem.blocks.1.drive.bias",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "stem.blocks.1.drive.weight",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "stem.blocks.1.time.bias",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "stem.blocks.1.time.weight",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "stem.input_projection.bias",
+        "passed": true
+      },
+      {
+        "l2_diff": 0.0,
+        "max_absolute_error": 0.0,
+        "name": "stem.input_projection.weight",
+        "passed": true
+      }
+    ]
+  },
+  "continuation_derivative_formula": {
+    "actual": [
+      0.2451454707429442,
+      0.24543911458128442,
+      0.24537506616438065,
+      0.24580777874670376
+    ],
+    "expected": [
+      0.2451454707429442,
+      0.24543911458128442,
+      0.24537506616438065,
+      0.24580777874670376
+    ],
+    "passed": true
+  },
+  "directions": [],
+  "exact_parameters_restored": null,
+  "fd_sides": [],
+  "gradient_storage": "autograd.grad returned tensors; parameter .grad buffers unused",
+  "inactive_parameter_grad_buffers_empty": true,
+  "kind": "image",
+  "model": {
+    "actual_state_dict_schema": [
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "decoder.0.bias",
+        "original_dtype": "float32",
+        "shape": [
+          64
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "decoder.0.weight",
+        "original_dtype": "float32",
+        "shape": [
+          64,
+          128
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "decoder.2.bias",
+        "original_dtype": "float32",
+        "shape": [
+          784
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "decoder.2.weight",
+        "original_dtype": "float32",
+        "shape": [
+          784,
+          64
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.0.drive.bias",
+        "original_dtype": "float32",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.0.drive.weight",
+        "original_dtype": "float32",
+        "shape": [
+          32,
+          32
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.0.gate.bias",
+        "original_dtype": "float32",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.0.gate.weight",
+        "original_dtype": "float32",
+        "shape": [
+          32,
+          32
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.0.out.bias",
+        "original_dtype": "float32",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.0.out.weight",
+        "original_dtype": "float32",
+        "shape": [
+          32,
+          32
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.0.time.bias",
+        "original_dtype": "float32",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.0.time.weight",
+        "original_dtype": "float32",
+        "shape": [
+          32,
+          32
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.1.drive.bias",
+        "original_dtype": "float32",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.1.drive.weight",
+        "original_dtype": "float32",
+        "shape": [
+          32,
+          32
+        ]
+      },
+      {
+        "active": false,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.1.gate.bias",
+        "original_dtype": "float32",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "active": false,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.1.gate.weight",
+        "original_dtype": "float32",
+        "shape": [
+          32,
+          32
+        ]
+      },
+      {
+        "active": false,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.1.out.bias",
+        "original_dtype": "float32",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "active": false,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.1.out.weight",
+        "original_dtype": "float32",
+        "shape": [
+          32,
+          32
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.1.time.bias",
+        "original_dtype": "float32",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "stem.blocks.1.time.weight",
+        "original_dtype": "float32",
+        "shape": [
+          32,
+          32
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "stem.input_projection.bias",
+        "original_dtype": "float32",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "active": true,
+        "execution_dtype": "float64",
+        "name": "stem.input_projection.weight",
+        "original_dtype": "float32",
+        "shape": [
+          32,
+          28
+        ]
+      }
+    ],
+    "checkpoint_cast_only": true,
+    "execution_dtype": "float64",
+    "fixed_initial_boundary": 0.5,
+    "fixed_initial_ready": 0.5,
+    "group_counts": {
+      "input_encoder": 928,
+      "output_decoder": 59216,
+      "recurrent_or_mlp_body": 6336
+    },
+    "original_config": {
+      "checkpoint": {
+        "bytes": 282357,
+        "file": "hcsn_state.pt",
+        "sha256": "d15731bcec16ef98f802b2a0f996966b5b7064917d1a5113c723ac5710c73185"
+      },
+      "model": {
+        "architecture": {
+          "decoder_width": 64,
+          "dt_max": 1.0,
+          "dt_min": 0.05,
+          "dtype": "float32",
+          "hcsn_layers": 2,
+          "hcsn_width": 32,
+          "input_shape": [
+            28,
+            28
+          ],
+          "mlp_width": 41
+        },
+        "decoder_input": "concatenated final boundary and ready states of both layers only",
+        "hcsn_config": {
+          "bias": true,
+          "dt_max": 1.0,
+          "dt_min": 0.05,
+          "heads": {},
+          "initial_boundary": 0.5,
+          "initial_ready": 0.5,
+          "input_dim": 28,
+          "layers": 2,
+          "residual_scale": null,
+          "rms_eps": 1e-06,
+          "scan_mode": "sequential",
+          "vocab_size": 256,
+          "width": 32
+        },
+        "kind": "hcsn_state",
+        "upstream_sha256": {
+          "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+          "model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+        }
+      },
+      "schema": "hepta.image-reconstruction-checkpoint.v1",
+      "seed": 2953,
+      "selected_step": 100,
+      "subset_sha256": "db5c13d3e8b857dce0afca031f3d981497070391b4dc88077aabc9f363189a84"
+    },
+    "parameters": {
+      "active_parameters": 66480,
+      "allocated_parameters": 68592,
+      "cost_scope": "Executed dense forward matrix products only; excludes nonlinearities, scan, backward, evaluation and runtime overhead",
+      "dense_forward_macs_per_image": 312832,
+      "inactive_terminal_gate_out_forward_macs_per_image": 57344,
+      "tensors": [
+        {
+          "name": "stem.input_projection.weight",
+          "parameters": 896,
+          "trainable": true
+        },
+        {
+          "name": "stem.input_projection.bias",
+          "parameters": 32,
+          "trainable": true
+        },
+        {
+          "name": "stem.blocks.0.drive.weight",
+          "parameters": 1024,
+          "trainable": true
+        },
+        {
+          "name": "stem.blocks.0.drive.bias",
+          "parameters": 32,
+          "trainable": true
+        },
+        {
+          "name": "stem.blocks.0.time.weight",
+          "parameters": 1024,
+          "trainable": true
+        },
+        {
+          "name": "stem.blocks.0.time.bias",
+          "parameters": 32,
+          "trainable": true
+        },
+        {
+          "name": "stem.blocks.0.gate.weight",
+          "parameters": 1024,
+          "trainable": true
+        },
+        {
+          "name": "stem.blocks.0.gate.bias",
+          "parameters": 32,
+          "trainable": true
+        },
+        {
+          "name": "stem.blocks.0.out.weight",
+          "parameters": 1024,
+          "trainable": true
+        },
+        {
+          "name": "stem.blocks.0.out.bias",
+          "parameters": 32,
+          "trainable": true
+        },
+        {
+          "name": "stem.blocks.1.drive.weight",
+          "parameters": 1024,
+          "trainable": true
+        },
+        {
+          "name": "stem.blocks.1.drive.bias",
+          "parameters": 32,
+          "trainable": true
+        },
+        {
+          "name": "stem.blocks.1.time.weight",
+          "parameters": 1024,
+          "trainable": true
+        },
+        {
+          "name": "stem.blocks.1.time.bias",
+          "parameters": 32,
+          "trainable": true
+        },
+        {
+          "name": "stem.blocks.1.gate.weight",
+          "parameters": 1024,
+          "trainable": false
+        },
+        {
+          "name": "stem.blocks.1.gate.bias",
+          "parameters": 32,
+          "trainable": false
+        },
+        {
+          "name": "stem.blocks.1.out.weight",
+          "parameters": 1024,
+          "trainable": false
+        },
+        {
+          "name": "stem.blocks.1.out.bias",
+          "parameters": 32,
+          "trainable": false
+        },
+        {
+          "name": "decoder.0.weight",
+          "parameters": 8192,
+          "trainable": true
+        },
+        {
+          "name": "decoder.0.bias",
+          "parameters": 64,
+          "trainable": true
+        },
+        {
+          "name": "decoder.2.weight",
+          "parameters": 50176,
+          "trainable": true
+        },
+        {
+          "name": "decoder.2.bias",
+          "parameters": 784,
+          "trainable": true
+        }
+      ]
+    }
+  },
+  "optimizer_steps": 0,
+  "parameter_gradients": {
+    "all_active_present_finite": true,
+    "all_three_groups_nonzero": true,
+    "squared_l2_by_group": {
+      "input_encoder": 0.003143156570753414,
+      "output_decoder": 0.0002434430769093022,
+      "recurrent_or_mlp_body": 0.0007123616449138263
+    },
+    "tensors": {
+      "decoder.0.bias": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          64
+        ],
+        "squared_l2": 4.377321411592237e-06
+      },
+      "decoder.0.weight": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          64,
+          128
+        ],
+        "squared_l2": 0.00011019250259994032
+      },
+      "decoder.2.bias": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          784
+        ],
+        "squared_l2": 3.528328782127561e-06
+      },
+      "decoder.2.weight": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          784,
+          64
+        ],
+        "squared_l2": 0.00012534492411564208
+      },
+      "stem.blocks.0.drive.bias": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          32
+        ],
+        "squared_l2": 2.023732624703544e-05
+      },
+      "stem.blocks.0.drive.weight": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          32,
+          32
+        ],
+        "squared_l2": 0.0004889363824308665
+      },
+      "stem.blocks.0.gate.bias": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          32
+        ],
+        "squared_l2": 5.100256489955471e-07
+      },
+      "stem.blocks.0.gate.weight": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          32,
+          32
+        ],
+        "squared_l2": 1.115688862693384e-05
+      },
+      "stem.blocks.0.out.bias": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          32
+        ],
+        "squared_l2": 2.337237848165983e-05
+      },
+      "stem.blocks.0.out.weight": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          32,
+          32
+        ],
+        "squared_l2": 0.00010363888455263586
+      },
+      "stem.blocks.0.time.bias": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          32
+        ],
+        "squared_l2": 5.464385368190262e-08
+      },
+      "stem.blocks.0.time.weight": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          32,
+          32
+        ],
+        "squared_l2": 4.923256333973358e-06
+      },
+      "stem.blocks.1.drive.bias": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          32
+        ],
+        "squared_l2": 2.776788061521536e-06
+      },
+      "stem.blocks.1.drive.weight": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          32,
+          32
+        ],
+        "squared_l2": 5.576357264962515e-05
+      },
+      "stem.blocks.1.time.bias": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          32
+        ],
+        "squared_l2": 1.935299496551884e-08
+      },
+      "stem.blocks.1.time.weight": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          32,
+          32
+        ],
+        "squared_l2": 9.721450319317578e-07
+      },
+      "stem.input_projection.bias": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          32
+        ],
+        "squared_l2": 0.0007944305683430791
+      },
+      "stem.input_projection.weight": {
+        "dtype": "torch.float64",
+        "finite": true,
+        "present": true,
+        "shape": [
+          32,
+          28
+        ],
+        "squared_l2": 0.0023487260024103347
+      }
+    }
+  },
+  "path_gradients": {
+    "continuation": {
+      "dtype": "torch.float64",
+      "finite": true,
+      "present": true,
+      "shape": [
+        4
+      ],
+      "squared_l2": 0.24096704797978724
+    },
+    "encoded": {
+      "dtype": "torch.float64",
+      "finite": true,
+      "present": true,
+      "shape": [
+        4,
+        28,
+        32
+      ],
+      "squared_l2": 7.680207553101707e-05
+    },
+    "input": {
+      "dtype": "torch.float64",
+      "finite": true,
+      "present": true,
+      "shape": [
+        4,
+        28,
+        28
+      ],
+      "squared_l2": 4.91631518382402e-05
+    },
+    "latent": {
+      "dtype": "torch.float64",
+      "finite": true,
+      "present": true,
+      "shape": [
+        4,
+        128
+      ],
+      "squared_l2": 4.928739048792954e-05
+    },
+    "reconstruction": {
+      "dtype": "torch.float64",
+      "finite": true,
+      "present": true,
+      "shape": [
+        4,
+        28,
+        28
+      ],
+      "squared_l2": 6.10160124272017e-05
+    },
+    "state.0": {
+      "dtype": "torch.float64",
+      "finite": true,
+      "present": true,
+      "shape": [
+        4,
+        32
+      ],
+      "squared_l2": 1.3499710093053553e-05
+    },
+    "state.1": {
+      "dtype": "torch.float64",
+      "finite": true,
+      "present": true,
+      "shape": [
+        4,
+        32
+      ],
+      "squared_l2": 1.224280111861476e-05
+    },
+    "state.2": {
+      "dtype": "torch.float64",
+      "finite": true,
+      "present": true,
+      "shape": [
+        4,
+        32
+      ],
+      "squared_l2": 1.0080020967076e-05
+    },
+    "state.3": {
+      "dtype": "torch.float64",
+      "finite": true,
+      "present": true,
+      "shape": [
+        4,
+        32
+      ],
+      "squared_l2": 1.3464858309185222e-05
+    }
+  },
+  "status": "STARTED"
+}

@@ -1,0 +1,11 @@
+--- qualified-stochastic/RUN_STAGE.py
++++ progress-tail/RUN_STAGE.py
+@@ -19,7 +19,7 @@
+   assert name not in expected or expected[name]==item
+   expected[name]=item
+ before={name:ident(repo/name) for name in expected}
+-assert len(expected)==148
++assert len(expected)==151
+ assert before==expected
+ prior_expected={name:{k:item[k] for k in ('bytes','sha256')} for name,item in freeze.get(spec.get('prior_artifact_key','prior_stationary_artifacts'),{}).items()}
+ prior_before={name:ident(Path(item['path'])) for name,item in freeze.get(spec.get('prior_artifact_key','prior_stationary_artifacts'),{}).items()}

@@ -1,0 +1,74 @@
+{
+  "constraints": [
+    "0 decoder instances/forwards/backward/training",
+    "0 native/NDU root calls",
+    "Do not touch old UNKNOWN metric request or old experimental databases",
+    "Do not describe owner-and-wire-only qualification as actual producer, pruned selector or full net-value qualification"
+  ],
+  "decision": "APPROVED_EXACTLY_ONE_FROZEN_STORAGE210_EXECUTION",
+  "failure_policy": "Retain all partials/private disposable fixtures and unknown fields. Observe authoritative terminal state and complete output before deciding. No automatic scientific retry or key change.",
+  "fixed_counts": {
+    "qualification_records": 210,
+    "rejections": 44
+  },
+  "idempotency_key": "ndu-copy-retained-storage-actual-rog-ca8ebade3ce1-v2",
+  "invocation": {
+    "bytes": 942,
+    "sha256": "6312e768a7f38b54918cc9175860467b313fedcf4138658c7be884ae0dca4122"
+  },
+  "limits": {
+    "all_retained_including_outer_streams_bytes": 33554432,
+    "cgroup_memory_bytes": 2147483648,
+    "cpu_count": 1,
+    "driver_cleanup_seconds": 5,
+    "driver_wait_seconds": 135,
+    "entry_seconds": 90,
+    "h_outer_seconds": 180,
+    "per_file_bytes": 4194304,
+    "per_json_bytes": 2097152,
+    "per_process_AS_bytes": 17179869184,
+    "scientific_tree_seconds": 120
+  },
+  "only_executor": "runtime_compute",
+  "only_invocation_file": "ROG_INVOCATION_V1.json",
+  "pre_execution_actual_directory_absent": true,
+  "preflight": {
+    "bytes": 101365,
+    "sha256": "a625db09084272d4cb0677c21da646e5cab6f97ba8ba28dc45a18619145148ce"
+  },
+  "review_scope": [
+    "RUN_STORAGE.py, STORAGE_CHILD.py, BUILD_TRANSPORT_V1.py, protocol, route compatibility and exact invocation read in full.",
+    "Unchanged baseline supervisor 7348B/8ab67a16fe91aa72a7daf8d3fb18d79d593b729424dd67961f3f016d89e43bde already fully reviewed.",
+    "Frozen original qualification tail calls main without SystemExit wrapper; isolated runpy child preserves primary failures.",
+    "Driver establishes its own subreaper before helper, waits at most135s, performs5s owned cleanup, hashes only after quiescence.",
+    "Actual resource readings required, AS16GiB is separate from own cgroup2GiB; no request-only enforcement claim.",
+    "Receipt own bytes and reserved128KiB outer streams included; actual outer streams must later be measured."
+  ],
+  "root_activity": {
+    "candidate_imports": 0,
+    "scientific_runs": 0,
+    "torch_imports": 0
+  },
+  "route_reason": "Observed ordinary Colab Python3.13.18 does not match fixed3.12.3 qualification; approved matching ROG environment. No general provider unavailability claim.",
+  "run_freeze": {
+    "bytes": 55295,
+    "sha256": "7d1275584bf8e20927506e8a591f6d2f7e5a1a46593795d6fcbce5664f0bcc7a"
+  },
+  "schema": "hepta.root-copy-retained-final-execution-gate.v1",
+  "source_gate": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/root_copy_retained_storage_source_review_v2/ROOT_SOURCE_GATE_V2.json",
+    "sha256": "4617ec9c0e9038dfa1de2739f5ca2dc69ca4cb880f56778504ec7119b76ac9e9"
+  },
+  "source_root": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_copy_retained_storage_source_v2",
+  "transport_freeze": {
+    "bytes": 2707,
+    "sha256": "55115490ecad842e8944570c4961bafa574aba4503da39e8707e8a6a33dc9288"
+  },
+  "transport_readback": {
+    "bytes": 148336,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/root_copy_retained_storage_transport_final_review_v1/ROOT_TRANSPORT_READBACK_V1.json",
+    "sha256": "915f93cd34e467d7e07c4e4afe49e61ae7153b69b96f12f1db3c4567ebb5758d"
+  },
+  "transport_readback_check_count": 333,
+  "transport_root": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/copy_retained_storage_transport_source_v1"
+}

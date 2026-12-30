@@ -1,0 +1,74 @@
+{
+  "job_id": "1a2c562d877-49c7-1d712",
+  "known_historical_replay": true,
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2c562d877-49c7-1d712"
+  },
+  "no_runtime_or_HIA_calls_in_staging": true,
+  "raw_lifecycle_retained_private": {
+    "bytes": 45790,
+    "filename": "LIFECYCLE.private.json",
+    "sha256": "4ee17716ad2f8d8619ee9e5be9551c2341f4436add680106176ec8b19ee9c56d"
+  },
+  "request": {
+    "args": [
+      "-I",
+      "-c",
+      "<frozen stage source SHA 41038ed67efe04ab146d66f6b697fb53dfacfb760076b552c9239d4e4a7720d2>"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian/hepta-hia-release-e8e4620c-270d-r3/binary-readiness-v1/ordinary-stdio/workspace",
+    "executable": "/usr/bin/python3",
+    "host": "x230",
+    "idempotency_key": "c072-known-historical-conditional-native-restore-stage-20261230-v1",
+    "memory_max_bytes": 536870912,
+    "nice": 10,
+    "stdin_bytes": 189204,
+    "stdin_content_private": true,
+    "timeout_seconds": 60
+  },
+  "request_digest": "7885d48144bfc5d27884bb02fb38ce250808f4713884bc286fdf5509924dece2",
+  "reused": false,
+  "schema": "hepta.known-historical-replay.staging-execution.v1",
+  "source_sha256": "41038ed67efe04ab146d66f6b697fb53dfacfb760076b552c9239d4e4a7720d2",
+  "stdout": "{\"status\": \"PASS_CREATE_ONLY_PRIVATE_STAGING\", \"files\": 21, \"protocol_sha256\": \"d51ce5086a9d0b8b04a1befab1567fefc96ac0a1695c242870fadedb0acb5e21\", \"receipt_sha256\": \"1609a36157329e395327ad497fea714f19227f06fd8b78773256fbc60d786441\"}\n",
+  "terminal": {
+    "at_unix_ms": 1798607920059,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c562d877-49c7-1d712",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 233,
+        "stored": 233
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

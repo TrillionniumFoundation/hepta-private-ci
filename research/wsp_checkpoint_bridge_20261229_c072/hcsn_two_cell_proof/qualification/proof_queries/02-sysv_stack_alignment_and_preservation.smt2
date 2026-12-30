@@ -1,0 +1,106 @@
+(declare-fun initial_rsp () (_ BitVec 64))
+(declare-fun native_register_15 () (_ BitVec 64))
+(declare-fun native_register_14 () (_ BitVec 64))
+(declare-fun native_register_13 () (_ BitVec 64))
+(declare-fun native_register_12 () (_ BitVec 64))
+(declare-fun native_register_5 () (_ BitVec 64))
+(declare-fun native_register_3 () (_ BitVec 64))
+(declare-fun abi_word_5 () (_ BitVec 64))
+(declare-fun abi_word_2 () (_ BitVec 64))
+(declare-fun abi_word_4 () (_ BitVec 64))
+(declare-fun abi_word_3 () (_ BitVec 64))
+(declare-fun abi_word_1 () (_ BitVec 64))
+(declare-fun abi_word_0 () (_ BitVec 64))
+(assert (bvuge initial_rsp #x0000000000004000))
+(assert (bvule initial_rsp #xfffffffffffffff0))
+(assert (= (bvand initial_rsp #x000000000000000f) #x0000000000000008))
+(assert (let ((a!1 (and true
+                (distinct (bvand (bvadd #xffffffffffffffb8 initial_rsp)
+                                 #x000000000000000f)
+                          #x0000000000000000)))
+      (a!2 (or (not (= ((_ extract 63 16) abi_word_0) #x000000000000))
+               (= ((_ extract 15 0) abi_word_0) #xffff)))
+      (a!3 (or (not (= ((_ extract 63 16) abi_word_1) #x000000000000))
+               (= ((_ extract 15 0) abi_word_1) #xffff)))
+      (a!4 (or (not (= ((_ extract 63 32) abi_word_3) #x00000000))
+               (= ((_ extract 31 0) abi_word_3) #xffffffff)))
+      (a!5 (or (not (= ((_ extract 63 16) abi_word_4) #x000000000000))
+               (bvule #x8000 ((_ extract 15 0) abi_word_4))))
+      (a!6 (or (not (= ((_ extract 63 16) abi_word_2) #x000000000000))
+               (bvule #x8000 ((_ extract 15 0) abi_word_2))))
+      (a!7 (or (not (= ((_ extract 63 32) abi_word_5) #x00000000))
+               (= ((_ extract 31 0) abi_word_5) #xffffffff)))
+      (a!9 (bvule (bvmul abi_word_1 abi_word_2)
+                  (bvadd (bvmul abi_word_1 abi_word_2)
+                         (bvmul abi_word_0 abi_word_5))))
+      (a!10 (bvule (bvadd (bvmul abi_word_1 abi_word_2)
+                          (bvmul abi_word_0 abi_word_5))
+                   (bvmul abi_word_0 (bvadd abi_word_3 abi_word_4))))
+      (a!11 (not (and (= (bvadd #x0000000000000008 initial_rsp)
+                         (bvadd initial_rsp #x0000000000000008))
+                      (= native_register_3 native_register_3)
+                      (= native_register_5 native_register_5)
+                      (= native_register_12 native_register_12)
+                      (= native_register_13 native_register_13)
+                      (= native_register_14 native_register_14)
+                      (= native_register_15 native_register_15)))))
+(let ((a!8 (bvor (ite (= abi_word_0 #x0000000000000000)
+                      #xffffffffffffffff
+                      #xfffffffffffffffe)
+                 (ite (or (not a!2) (= abi_word_0 #x000000000000ffff))
+                      #xfffffffffffffffe
+                      #xffffffffffffffff)
+                 (ite (= abi_word_1 #x0000000000000000)
+                      #xffffffffffffffff
+                      #xfffffffffffffffe)
+                 (ite (or (not a!3) (= abi_word_1 #x000000000000ffff))
+                      #xfffffffffffffffe
+                      #xffffffffffffffff)
+                 (ite (= abi_word_3 #x0000000000000000)
+                      #xffffffffffffffff
+                      #xfffffffffffffffe)
+                 (ite (or (not a!4) (= abi_word_3 #x00000000ffffffff))
+                      #xfffffffffffffffe
+                      #xffffffffffffffff)
+                 (ite (or (not a!5) (= abi_word_4 #x0000000000008000))
+                      #xfffffffffffffffe
+                      #xffffffffffffffff)
+                 (ite (or (not a!6) (= abi_word_2 #x0000000000008000))
+                      #xfffffffffffffffe
+                      #xffffffffffffffff)
+                 (ite (= abi_word_5 #x0000000000000000)
+                      #xffffffffffffffff
+                      #xfffffffffffffffe)
+                 (ite (or (not a!7) (= abi_word_5 #x00000000ffffffff))
+                      #xfffffffffffffffe
+                      #xffffffffffffffff))))
+(let ((a!12 (and (not (= (bvnot a!8) #x0000000000000000))
+                 (bvule abi_word_3 (bvadd abi_word_3 abi_word_4))
+                 a!9
+                 a!10
+                 a!11))
+      (a!13 (and (not (= (bvnot a!8) #x0000000000000000))
+                 (bvule abi_word_3 (bvadd abi_word_3 abi_word_4))
+                 a!9
+                 (not a!10)
+                 a!11))
+      (a!14 (and (not (= (bvnot a!8) #x0000000000000000))
+                 (bvule abi_word_3 (bvadd abi_word_3 abi_word_4))
+                 (not a!9)
+                 (distinct (bvand (bvadd #xfffffffffffffdd8 initial_rsp)
+                                  #x000000000000000f)
+                           #x0000000000000000)))
+      (a!15 (and (not (= (bvnot a!8) #x0000000000000000))
+                 (not (bvule abi_word_3 (bvadd abi_word_3 abi_word_4)))
+                 (distinct (bvand (bvadd #xfffffffffffffdd8 initial_rsp)
+                                  #x000000000000000f)
+                           #x0000000000000000))))
+  (or a!1
+      a!12
+      a!13
+      a!14
+      a!15
+      (and (= (bvnot a!8) #x0000000000000000) a!11)
+      false)))))
+
+(check-sat)

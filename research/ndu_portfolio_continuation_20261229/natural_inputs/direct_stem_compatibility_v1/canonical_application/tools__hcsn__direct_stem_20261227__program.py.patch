@@ -1,0 +1,73 @@
+--- remote/tools/hcsn/direct_stem_20261227/program.py
++++ qualified/tools/hcsn/direct_stem_20261227/program.py
+@@ -16,31 +16,25 @@
+ from ..foundation_20261227.artifacts import TensorSpec, write_checkpoint
+ from .upstream.config import CORE_PRESETS, HCSNConfig, parameter_manifest
+ 
+-SCHEMA = "hepta.hcsn.direct-orthonormal-programmed-stem.v1"
++from .source_profiles import (
++    CURRENT_PROFILE, CURRENT_SCHEMA, check_upstream_files,
++    profile_definition_sha256, source_for,
++)
++
++SCHEMA = CURRENT_SCHEMA
+ FAMILIES = ("PERC", "MEM", "PRED", "CTRL", "VERIFY", "ACT", "LEARN")
+ HEADS = {name: {"kind": "mse", "dim": 4} for name in FAMILIES}
+ PRESETS = {"smoke": (2, 64), **CORE_PRESETS}
+-UPSTREAM = {
+-    "repository": "TrillionniumFoundation/hepta-private-ci",
+-    "branch": "research/hcsn-rsi-stem-20261227-49878",
+-    "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+-    "source_directory": "tools/hcsn/rsi_stem_20261227",
+-    "original_git_blobs": {
+-        "config.py": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+-        "model.py": "978240b3aeb21d5bc2149ae051bc70ab84251bb5",
+-    },
+-    "normalized_sha256": {
+-        "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+-        "model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+-    },
+-    "normalization": "config.py unchanged; model.py only removes the future annotations import",
+-}
++UPSTREAM = source_for(CURRENT_PROFILE)
+ INTERPRETATION = ("Fully materialized F32, no padding. Scalar count does not measure independent "
+                   "knowledge; analytic initialization and coordinate probes do not establish "
+                   "foundation-model semantics or task generalization.")
+-METADATA_KEYS = {"schema", "preset", "config", "source", "compiler_source_sha256", "typed_contract",
+-                 "ideal_bounds", "assigned_f32_rownorm_bound_before_execution_roundoff",
+-                 "construction", "interpretation"}
++LEGACY_METADATA_KEYS = {
++    "schema", "preset", "config", "source", "compiler_source_sha256", "typed_contract",
++    "ideal_bounds", "assigned_f32_rownorm_bound_before_execution_roundoff",
++    "construction", "interpretation",
++}
++METADATA_KEYS = LEGACY_METADATA_KEYS | {"source_profile_id", "source_profile_sha256"}
+ 
+ 
+ def compiler_source_hash():
+@@ -69,15 +63,7 @@
+ 
+ 
+ def check_upstream_source():
+-    root = Path(__file__).parent / "upstream"
+-    hashes = {}
+-    for name, expected in UPSTREAM["normalized_sha256"].items():
+-        observed = hashlib.sha256((root / name).read_bytes()).hexdigest()
+-        if observed != expected:
+-            raise ValueError("frozen upstream source changed: " + name)
+-        hashes[name] = observed
+-    return hashes
+-
++    return check_upstream_files(CURRENT_PROFILE)
+ 
+ def dct_basis(width):
+     """Orthonormal DCT-II synthesis basis in float64, including exact zeros."""
+@@ -225,6 +211,8 @@
+         return {
+             "schema": SCHEMA, "preset": self.preset, "config": asdict(self.config),
+             "compiler_source_sha256": self.compiler_hash,
++            "source_profile_id": CURRENT_PROFILE,
++            "source_profile_sha256": profile_definition_sha256(),
+             "source": UPSTREAM, "typed_contract": head_contract(), "ideal_bounds": ideal_bounds(self.config),
+             "assigned_f32_rownorm_bound_before_execution_roundoff": {
+                 "input_max_row_l1": input_bound, "out_max_row_l1": out_bound,

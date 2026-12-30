@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.wsp.cloud-plan-review.v1",
+  "request_id": "wsp-c072-public-cpu-20261229-v1",
+  "provider": "colab",
+  "accelerator": "cpu",
+  "source_sha256": "d93e9a2b36fa0908ccaf011f2e10b3d1ff8ac29d65eda4b4ba545bad0f3eee9f",
+  "timeout_seconds": 600,
+  "artifacts": [
+    "wsp_cloud_cpu_evidence.zip",
+    "wsp_cloud_cpu_report.json"
+  ],
+  "router_plan_digest": "502f6f439d4d807ec160cb80c1ad5c5a5e7bc5e7cd715b56e93dd3fbd0149632",
+  "state": "PLANNED",
+  "preselected_account_match": true,
+  "automatic_account_rotation": false,
+  "source_archive_files": 18,
+  "raw_receipts_retained_privately": true,
+  "numerical_comparison": {
+    "scope": "same seeded public primitive cases, excluding timing/version/source-identity changes",
+    "absolute_tolerance": 0.000001,
+    "relative_tolerance": 0.0001,
+    "not_a_market_or_checkpoint_quality_claim": true
+  },
+  "builder_gate_limit": "primitive completed status and 56-case count do not alone prove numerical parity"
+}

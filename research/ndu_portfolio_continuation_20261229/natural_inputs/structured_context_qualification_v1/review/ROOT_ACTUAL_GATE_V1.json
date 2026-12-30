@@ -1,0 +1,683 @@
+{
+  "actual_review_performed_by": "root",
+  "actual_work": {
+    "actual_E_plus_C_checks": 1012,
+    "backward_calls": 4,
+    "block_events": 2208,
+    "dense_macs": 53479936,
+    "hook_rows": 13146,
+    "logical_output_tensor_bytes": 4948480,
+    "model_root_forward_entries": 2,
+    "native_calls": 0,
+    "scalar_root_calls": 0,
+    "structured_streams": 24,
+    "training_updates": 0
+  },
+  "frozen_run": {
+    "bytes": 16800,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_bundle_v1/RUN_FREEZE_V1.json",
+    "sha256": "e371193bfb9472c0b0841e5efdab84667b474608325cae0f880898d67852da17"
+  },
+  "functional_result": {
+    "finite_difference_endpoints": 16,
+    "finite_difference_pairs": 8,
+    "head_finite_differences_passed": true,
+    "head_gradient_nonzero": true,
+    "original_parameter_and_input_gradient_identity": true,
+    "two_cycle_continuation_reset_and_mutation_rejection_passed": true,
+    "weak_pairs": 0,
+    "zero_head_forward_identity": true
+  },
+  "independent_verification": {
+    "all_declared_hashes_match": true,
+    "exact_public_file_set": true,
+    "max_provider_file_bytes": 4190330,
+    "original_input_pins": 8,
+    "original_source_pins": 46,
+    "private_tensors_deserialized": false,
+    "provider_artifacts": 31,
+    "provider_bytes": 18058480,
+    "public_logical_members": 67
+  },
+  "lifecycle": {
+    "own_release_phase": "released",
+    "own_release_submit_attempts": 1,
+    "provider": "colab",
+    "request_id": "ndu-structured-context-ca8ebade3ce1-v1",
+    "scientific_exit_code": 0,
+    "state": "COLLECTED",
+    "submit_attempts": 1,
+    "subreaper_readback": true,
+    "whole_scientific_tree_quiescent": true
+  },
+  "limits": [
+    "Two fixed training examples, one image and one speech example, establish this numerical compatibility scope.",
+    "The learned context head starts at zero; this run does not establish trained quality improvement.",
+    "Finite differences satisfy the frozen diagnostic tolerances, not a formal IEEE rounding enclosure.",
+    "Only the fast generation state is reset; immutable encoded E and C are retained and integrity checked.",
+    "Caller object release does not imply OS-level removal or inaccessible original files.",
+    "Fresh-process production restore, owner admission and multimodal semantic alignment remain separate work.",
+    "The 16 GiB per-process address-space limit does not prove an aggregate 2 GiB memory limit."
+  ],
+  "new_scientific_executions_by_reviewer": 0,
+  "overview": {
+    "bytes": 33764,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_observations_v1/RESULT_OVERVIEW_V2.json",
+    "sha256": "ba1a5a7e72eb843b143ee674c4ab08731efc9d08da9afea7ef05fb3bd357dccd"
+  },
+  "primary_originals": [
+    {
+      "bytes": 1365250,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/QUALIFICATION.json",
+      "sha256": "1b858f0db4fea21b7949a0dea58d5e9050c222bbf73f6826b14aafb680e5f906"
+    },
+    {
+      "bytes": 28675,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/RUN_RECEIPT.json",
+      "sha256": "12a87a95dfb22a6a8e56909b335c709f918ce5b0563a7a7504e0d0acf8a9088f"
+    },
+    {
+      "bytes": 32445,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/ARTIFACT_REVIEW_V1.json",
+      "sha256": "739ac8b2202a4bde6537a852062b836185c829f6a834ec4da94dd44103c33d1c"
+    },
+    {
+      "bytes": 1081,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/hepta-process-resources.json",
+      "sha256": "6fa74e0589232710e2ac7c1281d976c146e45dc242309c49eb67ac04eca487e7"
+    },
+    {
+      "bytes": 1888,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/PUBLIC_LIFECYCLE_V1.json",
+      "sha256": "80d34483fb7b9046835e7ae923b07dba855edc684b52058fb5f656ea7279eb3c"
+    },
+    {
+      "bytes": 62961,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/image.QUALIFICATION.json",
+      "sha256": "85fc04dda38e1a6ad09bff7de7fa98bc4437025a58959b134399f0e7b4158166"
+    },
+    {
+      "bytes": 99562,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/speech.QUALIFICATION.json",
+      "sha256": "8f976d8406215e5cf4341dbb663b16f0f8e06f7125d91dd66fa05bb580b13407"
+    },
+    {
+      "bytes": 1761,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/ENVIRONMENT.json",
+      "sha256": "eb60a64111ad890895edc625e3075ed106c512819c346fb82fa1c68e329d5b4d"
+    },
+    {
+      "bytes": 786,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/SUPERVISOR_RECEIPT.json",
+      "sha256": "1085593d50a474be11112acee006026b5002bb4895361c37895bda2c41b11a5b"
+    }
+  ],
+  "publication_authorization": {
+    "private_checkpoint_tensors": false,
+    "private_phase_payloads": false,
+    "private_provider_resource_payload": false,
+    "public_logical_members": true,
+    "publication_must_scan_credentials_and_preserve_explicit_projection_differences": true,
+    "safe_projection_and_root_review": true
+  },
+  "safe_resource_observation": {
+    "bytes": 3950,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_observations_v1/PUBLIC_RESOURCE_OBSERVATION_V1.json",
+    "sha256": "c1920582070b4be18f6e28f3841d07dc4def1ef4e1dbeebfa86255162e5ff182"
+  },
+  "schema": "hepta.root-structured-context-colab-actual-review.v1",
+  "science_source_freeze_sha256": "cd283aaa6a30f2fdb660dd7ce15ff31a3d7e9098be2594b775e6e10f18b41bee",
+  "status": "ACTUAL_PASSED",
+  "verification": [
+    {
+      "bytes": 1365250,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/QUALIFICATION.json",
+      "sha256": "1b858f0db4fea21b7949a0dea58d5e9050c222bbf73f6826b14aafb680e5f906"
+    },
+    {
+      "bytes": 28675,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/RUN_RECEIPT.json",
+      "sha256": "12a87a95dfb22a6a8e56909b335c709f918ce5b0563a7a7504e0d0acf8a9088f"
+    },
+    {
+      "bytes": 32445,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/ARTIFACT_REVIEW_V1.json",
+      "sha256": "739ac8b2202a4bde6537a852062b836185c829f6a834ec4da94dd44103c33d1c"
+    },
+    {
+      "bytes": 1081,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/hepta-process-resources.json",
+      "sha256": "6fa74e0589232710e2ac7c1281d976c146e45dc242309c49eb67ac04eca487e7"
+    },
+    {
+      "bytes": 1888,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/PUBLIC_LIFECYCLE_V1.json",
+      "sha256": "80d34483fb7b9046835e7ae923b07dba855edc684b52058fb5f656ea7279eb3c"
+    },
+    {
+      "bytes": 62961,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/image.QUALIFICATION.json",
+      "sha256": "85fc04dda38e1a6ad09bff7de7fa98bc4437025a58959b134399f0e7b4158166"
+    },
+    {
+      "bytes": 99562,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/speech.QUALIFICATION.json",
+      "sha256": "8f976d8406215e5cf4341dbb663b16f0f8e06f7125d91dd66fa05bb580b13407"
+    },
+    {
+      "bytes": 1761,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/ENVIRONMENT.json",
+      "sha256": "eb60a64111ad890895edc625e3075ed106c512819c346fb82fa1c68e329d5b4d"
+    },
+    {
+      "bytes": 786,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/SUPERVISOR_RECEIPT.json",
+      "sha256": "1085593d50a474be11112acee006026b5002bb4895361c37895bda2c41b11a5b"
+    },
+    {
+      "bytes": 33764,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_observations_v1/RESULT_OVERVIEW_V2.json",
+      "sha256": "ba1a5a7e72eb843b143ee674c4ab08731efc9d08da9afea7ef05fb3bd357dccd"
+    },
+    {
+      "bytes": 3950,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_observations_v1/PUBLIC_RESOURCE_OBSERVATION_V1.json",
+      "sha256": "c1920582070b4be18f6e28f3841d07dc4def1ef4e1dbeebfa86255162e5ff182"
+    },
+    {
+      "bytes": 16800,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_bundle_v1/RUN_FREEZE_V1.json",
+      "sha256": "e371193bfb9472c0b0841e5efdab84667b474608325cae0f880898d67852da17"
+    },
+    {
+      "bytes": 1796,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/hepta-input-attestation.json",
+      "sha256": "634f5d2bf1db7c4d7f138ef0f6b936f23b159ce1394789d23bc5031b50dff237"
+    },
+    {
+      "bytes": 1081,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/hepta-process-resources.json",
+      "sha256": "6fa74e0589232710e2ac7c1281d976c146e45dc242309c49eb67ac04eca487e7"
+    },
+    {
+      "bytes": 39369,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/structured_artifact_manifest.json",
+      "sha256": "abf8ba1f2c38ef2ab4039626f4a80e59d90cf455807083ff1a1e5fda24f6a50e"
+    },
+    {
+      "bytes": 4190330,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume00.zip",
+      "sha256": "b0550092eb4473d865e232928f424e1971790f29b64e132c192b055645d9c6c0"
+    },
+    {
+      "bytes": 4190330,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume01.zip",
+      "sha256": "294e0af226394d1ed2a67ab74e66904dab1992e37024becd2320bc677e4a247d"
+    },
+    {
+      "bytes": 4190330,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume02.zip",
+      "sha256": "3d0ea5d1e564175652628c105e8b40c58b89f6721db9535cf73cad94564eb94e"
+    },
+    {
+      "bytes": 4190330,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume03.zip",
+      "sha256": "aad1e1b6c68be544c5875372c28bbc7c4a867c6e943ccd98ec9623a84fbefbd7"
+    },
+    {
+      "bytes": 914397,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume04.zip",
+      "sha256": "d13997052a393bdee804ffee2beb51ce3cacd6eebdfab5e9786aca875b07f69b"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume05.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume06.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume07.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume08.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume09.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume10.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume11.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume12.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume13.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume14.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume15.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume16.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume17.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume18.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume19.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume20.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume21.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume22.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_private.volume23.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 340033,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_public.volume00.zip",
+      "sha256": "6c160ef03e2c04de3a490be4086f63dd33df631f2e6d04dbba22946715c864c2"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_public.volume01.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_public.volume02.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 22,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/delivery/structured_context_work/artifacts/training_public.volume03.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "bytes": 1631,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/CHILD_COMMAND.json",
+      "sha256": "c4588294ab8227957808c9dc04443f49fcb8ca40e0f27ba021e4f4da9477ef5b"
+    },
+    {
+      "bytes": 851,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/CHILD_PREFLIGHT.json",
+      "sha256": "d042a9e4b95bcfe06a44cd0cc5626dff053ec398fc9c7082405e096415eee5b6"
+    },
+    {
+      "bytes": 582,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/RECOVERY_RECEIPT.json",
+      "sha256": "f296a29adde12a0151bfeeba15fe8f8f0a0e647b6036a75188baa01d67273939"
+    },
+    {
+      "bytes": 576,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/RESOURCES.json",
+      "sha256": "d2db7ac9c523c2d3ca5a04b5fab0a61728d79924e1a2a1bb6a61764dc677b680"
+    },
+    {
+      "bytes": 28675,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/RUN_RECEIPT.json",
+      "sha256": "12a87a95dfb22a6a8e56909b335c709f918ce5b0563a7a7504e0d0acf8a9088f"
+    },
+    {
+      "bytes": 616,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/SUPERVISOR_COMMAND.json",
+      "sha256": "c8eeeff2c8e78541905ba190c1c90e5587fada07308d3f700ce07d02eb012e0d"
+    },
+    {
+      "bytes": 786,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/SUPERVISOR_RECEIPT.json",
+      "sha256": "1085593d50a474be11112acee006026b5002bb4895361c37895bda2c41b11a5b"
+    },
+    {
+      "bytes": 0,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/logs/science.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/logs/science.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/logs/supervisor.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 77,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/logs/supervisor.stdout.log",
+      "sha256": "20583cab70b869ca4b2c15c26b3733258407f2e8554e3d4d0be1d1fc81fdaf1c"
+    },
+    {
+      "bytes": 1761,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/ENVIRONMENT.json",
+      "sha256": "eb60a64111ad890895edc625e3075ed106c512819c346fb82fa1c68e329d5b4d"
+    },
+    {
+      "bytes": 1176837,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/HOOK_ROWS.jsonl",
+      "sha256": "bbd17e6cb6925174143798ecbf2210ef524d53ab8d1c4821715330f3088c486a"
+    },
+    {
+      "bytes": 1032,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/INPUT_AFTER.json",
+      "sha256": "69dbe4ad9348fe1cd951da81cbcf7847b94b0c3d0990b80eddcadfa99ce9fec8"
+    },
+    {
+      "bytes": 1032,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/INPUT_BEFORE.json",
+      "sha256": "69dbe4ad9348fe1cd951da81cbcf7847b94b0c3d0990b80eddcadfa99ce9fec8"
+    },
+    {
+      "bytes": 36908,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/PARTIAL.jsonl",
+      "sha256": "2d9fa08e7ccac317e1c283a5632193d38645d3db75c8f92ccb88ad09402b75fb"
+    },
+    {
+      "bytes": 1365250,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/QUALIFICATION.json",
+      "sha256": "1b858f0db4fea21b7949a0dea58d5e9050c222bbf73f6826b14aafb680e5f906"
+    },
+    {
+      "bytes": 5389,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/SOURCE_AFTER.json",
+      "sha256": "c0aa028e7726e8a26a4279720e889748364c6396ce6fcf73a51dcff3237ddb73"
+    },
+    {
+      "bytes": 5389,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/SOURCE_BEFORE.json",
+      "sha256": "c0aa028e7726e8a26a4279720e889748364c6396ce6fcf73a51dcff3237ddb73"
+    },
+    {
+      "bytes": 62961,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/image.QUALIFICATION.json",
+      "sha256": "85fc04dda38e1a6ad09bff7de7fa98bc4437025a58959b134399f0e7b4158166"
+    },
+    {
+      "bytes": 99562,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/results/speech.QUALIFICATION.json",
+      "sha256": "8f976d8406215e5cf4341dbb663b16f0f8e06f7125d91dd66fa05bb580b13407"
+    },
+    {
+      "bytes": 7521,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/prerequisites/INDEPENDENT_HOOK_FILE_STATIC_REVIEW.json",
+      "sha256": "3f35e36fa0aacbb8a4e01050a9477843c85bd024b5f82cfa95cfa8d592191d30"
+    },
+    {
+      "bytes": 19550,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/prerequisites/INDEPENDENT_SCIENTIFIC_SOURCE_REVIEW.json",
+      "sha256": "71c3babc9406f0a64e6eb642ea41c1406aba2552f1e7da76ef8bdfc20c489025"
+    },
+    {
+      "bytes": 6946,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/prerequisites/NUMERICAL_OVERVIEW_V2.json",
+      "sha256": "70dab586b327e47f8c2e7cc44084797d028fd1663193c633c56c01afa826062b"
+    },
+    {
+      "bytes": 2305,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/prerequisites/ROOT_ACTUAL_MIGRATION_GATE_V1.json",
+      "sha256": "a7144f1294ce67faadd7e1008b6afa7e7f47710f958ce5f6f64191df5b56fcb6"
+    },
+    {
+      "bytes": 2132,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/prerequisites/ROOT_SCIENTIFIC_SOURCE_GATE.json",
+      "sha256": "6e3dfac56da6bd5c653ab856dfa426f1260e2271a85cfd43a965072be8b65521"
+    },
+    {
+      "bytes": 5704,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/prerequisites/STREAMING_VOLUME_FIXTURE_QUALIFICATION.json",
+      "sha256": "deec771ae68e607fe6fce26fe965e5701110074e2d884f19671f56832825839f"
+    },
+    {
+      "bytes": 5773,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/image_models.py",
+      "sha256": "69cf56194a6272859d07ff8c460075314b20516fe29ccf5694d9f36bfb9b73fa"
+    },
+    {
+      "bytes": 4981,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/speech_models.py",
+      "sha256": "704a024374942aacacaeaa26940291b6e363a587f12d8748d9052ae25317a344"
+    },
+    {
+      "bytes": 742,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/DECLARED_COUNTS_V1.json",
+      "sha256": "83df977c6af1fd9bc8b0f1cb3d2eb4a48a92325c36788beb1454645da3513f08"
+    },
+    {
+      "bytes": 11195,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/PRE_RUN_PROTOCOL_V1_ZH.md",
+      "sha256": "1c1f9867ec3e97440a5e71b72cb8e24d957c0b439e975e0edc9005f925f2fdea"
+    },
+    {
+      "bytes": 81,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/__init__.py",
+      "sha256": "eb9ead33d18bc1286c04559d94d859bec8110746cd0200c1c9cdc305314919f6"
+    },
+    {
+      "bytes": 9525,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/model_data.py",
+      "sha256": "3f3ab30e8e742d250adef25088c5c2fedd372f9dbbedd885fed424fab4d30dcd"
+    },
+    {
+      "bytes": 10526,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/prepare_train_batch4.py",
+      "sha256": "5732dca24f57058982d5115efeb585e7d06a48d975dca5f7665c5b0adc07684d"
+    },
+    {
+      "bytes": 9723,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/qualification_io.py",
+      "sha256": "9a0b9609cba6a8ce93cade0d6c2b6e1e6734038a6eb1110ecffe0b40e9e80369"
+    },
+    {
+      "bytes": 8724,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/qualified_context_io.py",
+      "sha256": "4514e87c1351873e85b2647af51dad1a02df5c9c9825827704d52f274e145f43"
+    },
+    {
+      "bytes": 4252,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/qualified_context_meter.py",
+      "sha256": "d334d0a9129ea539aa1046a171e11919286a05855bf38b3542dec33435e5e139"
+    },
+    {
+      "bytes": 8408,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/qualify_structured.py",
+      "sha256": "7a79d509807ac3e7377dfb91223ecfa29e3bd4624e73883014dbcf9c649f8287"
+    },
+    {
+      "bytes": 2636,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_cases.py",
+      "sha256": "f2aefa57a949b1c3220ee676d48705831dead7b79ee31bda49f5440f79be27cd"
+    },
+    {
+      "bytes": 3525,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_common.py",
+      "sha256": "9799696b834b93f3dfb3ade41252b0a2cb4223e9f398d5f9fe02d2a786b8d785"
+    },
+    {
+      "bytes": 13564,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_context_stream.py",
+      "sha256": "0af5e31569a2201604955670763cc9d2197362270e77210195ed8cd623b9c6a3"
+    },
+    {
+      "bytes": 8298,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_gradients.py",
+      "sha256": "61a19ba87aee1d25023eeb05ea068279344c66deb115af8e6d2e3cc1a58b138e"
+    },
+    {
+      "bytes": 9158,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_io.py",
+      "sha256": "f1c49d5b534bca0c8f843b49feb34680545efdc9d9309d319e66a11a7b9b7c30"
+    },
+    {
+      "bytes": 8134,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_lifecycle.py",
+      "sha256": "1e1ec770a07a5805fd29b00a3baea1d76da31116c6630d0b84f2b3b9da569f41"
+    },
+    {
+      "bytes": 2524,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_meter.py",
+      "sha256": "de4c9117fdc03fe7dc3a3afd471d851646a1a13ff5f7448663e25c4bb65d3e18"
+    },
+    {
+      "bytes": 5092,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_prefixes.py",
+      "sha256": "1421fe1d37de7e0078244e813bbd8d2118f3826d0bdb169084b2f198a7a6b15f"
+    },
+    {
+      "bytes": 5415,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_run.py",
+      "sha256": "c9e0bbc5511dc5515e767a45f1c411a06c2a79f9c7bc19d122d582c799a4c74e"
+    },
+    {
+      "bytes": 2994,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py",
+      "sha256": "a2f3f7593ef6db19eb5e5da38350c163e1d6111eb28fdd8ff3ddebe044b5d699"
+    },
+    {
+      "bytes": 4854,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    },
+    {
+      "bytes": 13012,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/science_repo/tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    },
+    {
+      "bytes": 10840,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/BUILD_BUNDLE.py",
+      "sha256": "03853f9d0e27c3938b389474c0324e2dba77637012977055be8e8b4d20b4a9e6"
+    },
+    {
+      "bytes": 4006,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/BUILD_CONFIG_V1.json",
+      "sha256": "15c57c74939962a2a1cbc33b0f65dd9b6f155a51d2106f58d56e36261cb18adc"
+    },
+    {
+      "bytes": 1275,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/ENVIRONMENT_BINDING_V1.json",
+      "sha256": "cf543697584917250e9c486dbadbb04459d4e61932bd101fda1beaee830d8b27"
+    },
+    {
+      "bytes": 1786,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/PUBLIC_ENTRY_TEMPLATE.py",
+      "sha256": "ed406e299abadaf712fbfc3074c40c3b40de3f6f6ef99497d4302d788e96d3af"
+    },
+    {
+      "bytes": 3963,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/RECOVER_VOLUMES.py",
+      "sha256": "f63616f5541ab1ff467f17b1b68bace236910d564a2637df60eee5a21126941e"
+    },
+    {
+      "bytes": 16800,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/RUN_FREEZE_V1.json",
+      "sha256": "e371193bfb9472c0b0841e5efdab84667b474608325cae0f880898d67852da17"
+    },
+    {
+      "bytes": 3464,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/SCIENCE_CHILD.py",
+      "sha256": "8cd7814e50b0ffb347e4e0d3eac9c27292a9f5b97da451c68d99e368c87e4a47"
+    },
+    {
+      "bytes": 5896,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/SCIENTIFIC_SOURCE_FREEZE_V1.json",
+      "sha256": "cd283aaa6a30f2fdb660dd7ce15ff31a3d7e9098be2594b775e6e10f18b41bee"
+    },
+    {
+      "bytes": 9771,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/SCIENTIFIC_SOURCE_LOCATIONS_V1.json",
+      "sha256": "66ffbcf6fa7e58808807c03ae26fe6d0108b751b444fe60b0ab8b1b76f26d526"
+    },
+    {
+      "bytes": 2073,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/STATIC_CAPACITY_V1.json",
+      "sha256": "334aaf0ce1e27f3fd5cb56d04fbbc42f414a842e403f25319e65799504d375f0"
+    },
+    {
+      "bytes": 8518,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/TRANSPORT_DERIVATION_V1.json",
+      "sha256": "5ada6b4b525d29ce26d1b236df2e5606ae0994dff7ecf8ce520027dee8d8b47e"
+    },
+    {
+      "bytes": 16502,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/TRANSPORT_DRIVER.py",
+      "sha256": "14f7ef6b5e232a8750cfca536dc6488b3e3828e821e85e9d3629eacbf85bdda0"
+    },
+    {
+      "bytes": 3573,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/TRANSPORT_PROTOCOL_V1_ZH.md",
+      "sha256": "d4b80c3187b56980be3e54b166c0d5c64ffbcc3d3b15277dd96066c4fd28f3fa"
+    },
+    {
+      "bytes": 2262,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/TRANSPORT_SOURCE_FREEZE_V1.json",
+      "sha256": "9a81aec33868933c989dfcf8e70177254cff524dfe74d9023a9077b49fff6024"
+    },
+    {
+      "bytes": 7348,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/completion_supervisor.py",
+      "sha256": "8ab67a16fe91aa72a7daf8d3fb18d79d593b729424dd67961f3f016d89e43bde"
+    },
+    {
+      "bytes": 10942,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/transport_io.py",
+      "sha256": "5722663eca441a76bd08b2cb42f4384e04bb0ff26a6262c9cd151d11fff63f0c"
+    },
+    {
+      "bytes": 15262,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_actual_colab_v1/public_review/sources/transport/volume_stream.py",
+      "sha256": "dbc93beb3c5d374351199b10561467ceb7211b07af35744c314b56491572b3ad"
+    }
+  ]
+}

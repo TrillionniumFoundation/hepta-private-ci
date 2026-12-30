@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.video-forward-adapter-independent-review.v1",
+  "candidate_sha256": "9a1d389db3652de47a6359c2bf8d04d10b3e17b6c2db862856156e611c972961",
+  "candidate_sources": {
+    "PROTOCOL_DRAFT_ZH.md": {
+      "bytes": 7903,
+      "sha256": "15a0e276dc138767f64cebcad91aa3f2b3e99555fe22b4c6ddfc680cebd26c78"
+    },
+    "prepare_video_inputs.py": {
+      "bytes": 8058,
+      "sha256": "9ff26737f282e54906bc02483c7d49bf2b27d1b5f042ee3ea5378e515955049d"
+    },
+    "video_adapter.py": {
+      "bytes": 10673,
+      "sha256": "6e00ef92abd2de9d0e09691febfa9e52441ff5fa5e56e078068eb45029f50edf"
+    },
+    "video_store.py": {
+      "bytes": 8903,
+      "sha256": "073c396f79b4f1b79f684685959c5a35a2d0af8275ccaedf25ec805d2afeef2f"
+    }
+  },
+  "reviewed_original_interfaces": {
+    "patch_models.py": "41972e4cddc30cf28c394f92e5c223ae2365b1e1842b9bf00b91fd9a0f2a267b",
+    "durable_bridge.py": "2cf30594196dd9ed62cd88af617e28698662923f5189182f54a7f5c069fc4bbd",
+    "state_codec.py": "41ddfda5397c239081b800cba5bd2fe51b69182c04ae72e1f287504c180d70e4"
+  },
+  "blocking_source_findings": [],
+  "static_review_passed": true,
+  "verified": [
+    "The original initialize/predict/advance API is used directly with its two-layer 64x16 boundary/ready state and 1x3x32x32 last frame.",
+    "The four outputs require initialize plus four predicts plus three advances; the fourth output leaves last equal to history[-2], matching the original full forward.",
+    "All active and partial-stop phase/action-index/history combinations are consistent; pending must equal the last emitted own frame and non-initialize raw input is rejected.",
+    "DurableProcess is generic over adapter kind; quote precedes admit, actual execution occurs after admission, failures poison without refund, and payload/output commit together.",
+    "No float timing fields enter the codec payload; retained history/pending tensors and exact last-fed frame are restorable without reopening context.",
+    "The store strictly loads the original plain state_dict checkpoint and its original digest convention; cached model/dependency paths are checked and CPU RNG construction is isolated.",
+    "The private preparer pins the whole train NPZ and validation-selected checkpoint, parses only the bounded original NPY layout, and exports exactly 12288 bytes for train bear frames 0 through 3. No validation/test pixel split is opened.",
+    "Patch/event/output counts and the eight retained tensor-byte totals are internally consistent with the original architecture and action sequence; actual hook equality remains a future runtime gate."
+  ],
+  "qualification_boundaries": [
+    "No Torch import, preparer, model, native or functional qualifier was executed during this review.",
+    "All four requests, cross-process restore, actual hook costs and private serialization must still be checked by the new independently frozen functional run.",
+    "The preparer hashes the complete compressed train archive; its supported causality claim is that only four past-frame bytes are exported to the adapter, not that compressed-buffer I/O never touches later bytes.",
+    "The original 171-event control budget cannot admit a 256-event video initialize; the full 44-action graph exceeds the existing 40-layer native cap. This source review does not change those limits."
+  ]
+}

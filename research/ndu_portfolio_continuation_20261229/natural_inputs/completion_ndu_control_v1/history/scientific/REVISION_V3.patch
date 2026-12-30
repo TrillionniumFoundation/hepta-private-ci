@@ -1,0 +1,42 @@
+--- candidate_v2/PROTOCOL_V1_ZH.md
++++ candidate_v3/PROTOCOL_V1_ZH.md
+@@ -127,3 +127,5 @@
+ 主结果只能称：已声明三请求服务完成合同下，有界原生NDU有限规划经真实adapter与共享owner落地的功能/数值资格。不能称解决了语义效用校准、同context四模态联合生成、全局训练最优、真实风险、外部交付或全部原目标blocker。
+ 
+ 执行前独审修订：保留原候选fa3441…及11文件于source_history/candidate_v1。每个run返回后先私有保存已知真实payload/emission/frontier/physical history，再做cost/reference/fault断言。外层异常处理和finally保存此前或仍在处理的run证据、进度journal、错误trace及部分QUALIFICATION；每个私有snapshot仅尝试写一次，写失败单列，不能伪称完整。source-direct reference也先私有落盘再比较。这些文件是实验取证，带resumable_authority=false，不是任意硬崩溃下的事务snapshot恢复；旧commit与snapshot之间的缺口表述保留。修订未改变数据、模型、收益、动作、预算、原生阈值或训练协议，且发生在首次科学执行之前。
++
++执行前V3名义类型修正：V2候选5595ef79…及全部源码/修订记录逐字保存在source_history/candidate_v2。旧state_codec.clone_tree只接受tensor、None、str、int、bool及有界容器，未放宽这一契约。physical history含numerical_kernel_seconds等Python float，现作为明确命名的model_physical_history_json字符串保存：标准JSON拒绝NaN/Infinity，UTF-8最多65536字节。tensor payload、真实emissions、controller state和frontier仍走原私有codec；后四类的非tensor字段只含原契约允许的类型。原始计时数值通过JSON可恢复，不能用字符串改写模型状态或资源数值。这只修复实验取证保存，未执行任何模型/native计算，也未改变16个坏结果门或任何科学配置。
+--- candidate_v2/preservation.py
++++ candidate_v3/preservation.py
+@@ -4,6 +4,14 @@
+ import json
+ from pathlib import Path
+ import time
++
++
++def bounded_metadata_json(value):
++    """Timing metadata is JSON text, never a Python float in the tensor codec."""
++    encoded = json.dumps(value,sort_keys=True,separators=(",",":"),allow_nan=False)
++    if len(encoded.encode("utf-8")) > 65536:
++        raise ValueError("forensic metadata JSON exceeds 65536 bytes")
++    return encoded
+ 
+ 
+ class RunEvidence:
+@@ -37,13 +45,14 @@
+         target = execution.private/"STATE_AND_OUTPUTS.pt"
+         try:
+             from qualification_helpers import private_torch_save
+-            private_torch_save(target,dict(schema="hepta.control-forensic-state.v1",
++            private_torch_save(target,dict(schema="hepta.control-forensic-state.v2",
+                 resumable_authority=False,run_id=execution.run_id,
+                 controller_state=execution.control_state,controller_frontier=asdict(execution.frontier),
+                 controller_pending_ticket=None if execution.pending is None else asdict(execution.pending),
+                 model_payloads={kind:process.payload for kind,process in execution.processes.items()},
+                 model_frontiers={kind:asdict(process.frontier) for kind,process in execution.processes.items()},
+-                model_physical_history={kind:process.physical_history for kind,process in execution.processes.items()},
++                model_physical_history_json=bounded_metadata_json(
++                    {kind:process.physical_history for kind,process in execution.processes.items()}),
+                 emissions=execution.emissions))
+             raw = target.read_bytes()
+             item["snapshot"] = dict(file=target.name,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),

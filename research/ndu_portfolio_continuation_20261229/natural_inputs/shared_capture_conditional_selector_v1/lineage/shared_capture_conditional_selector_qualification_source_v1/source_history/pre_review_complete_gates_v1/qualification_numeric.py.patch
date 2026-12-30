@@ -1,0 +1,12 @@
+--- before/qualification_numeric.py
++++ after/qualification_numeric.py
+@@ -100,7 +100,9 @@
+                 cases.append(row)
+                 if not row["passed"] or not all(g["all_passed"] for g in group_rows):
+                     raise ValueError("complete state/policy or cross-group regret gate")
++            if len(roots)!=312*len(cases): raise ValueError("fixed independent root call count")
+             result.update(passed=True,cases_checked=len(cases),ten_plan_checks=len(checks),
++                decimal_root_evaluations=len(roots),expected_roots_per_supported_case=312,
+                 k_zero_checks=sum(r["k_zero"] for r in checks),decimal_precision=100,
+                 fixed_iterations_per_root=280,maximum_decimal_residual=max(
+                     (Decimal(r["residual"]) for r in roots),default=Decimal(0)).to_eng_string(),

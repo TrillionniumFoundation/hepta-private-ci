@@ -1,0 +1,75 @@
+{
+  "attempted_root_entry": true,
+  "batch_id": "fixed.slot6",
+  "kind": "video",
+  "members": [
+    "controller",
+    "video"
+  ],
+  "process": {
+    "actions": [
+      "advance",
+      "initialize",
+      "readout",
+      "stop"
+    ],
+    "binding": {
+      "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+      "model_generation": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+      "objective_digest": "16963fb8bb00eb1707194ce2e9444f389d76e47230c4aee1a838a0e39e5340aa",
+      "resource_profile_digest": "18f125b98311ca3e6f97397b647a9b67d9b02b2491219d8274b9da664ca0c92b",
+      "support_digest": "09b0d33fb6a16b5fa6fb93d9dc0aabe8f940d64419a8fa1f158061db8c382817"
+    },
+    "epoch": 0,
+    "pending_operation": "fixed.slot6:video",
+    "process_id": "video",
+    "revision": 7,
+    "run_id": "conditional",
+    "state_digest": "2550dad63da2bcd2ae5d1c20075b5be227ac85a9778654a213cfd8aec63f8af5",
+    "status": "pending"
+  },
+  "remaining": {
+    "dense_macs": 542208,
+    "events": 28,
+    "neural_calls": 3,
+    "output_bytes": 12288
+  },
+  "tickets": [
+    {
+      "action": "dispatch",
+      "cost": {
+        "dense_macs": 0,
+        "events": 0,
+        "neural_calls": 0,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "controller",
+        "revision": 8,
+        "run_id": "conditional",
+        "state_digest": "b7f3ee9ea5b152dd09406669044c3f5ad7c480e42ca067a5c8e6022bf35636a1"
+      },
+      "operation_id": "fixed.slot6:controller"
+    },
+    {
+      "action": "advance",
+      "cost": {
+        "dense_macs": 182272,
+        "events": 64,
+        "neural_calls": 1,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "video",
+        "revision": 7,
+        "run_id": "conditional",
+        "state_digest": "2550dad63da2bcd2ae5d1c20075b5be227ac85a9778654a213cfd8aec63f8af5"
+      },
+      "operation_id": "fixed.slot6:video"
+    }
+  ],
+  "used_operations": 16,
+  "validation_passed": true
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.native-cached-price-execution.v1",
+  "host": "pocket4",
+  "job": {
+    "at_unix_ms": 1798598952925,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c4d9fd56-49c7-1c558",
+    "launch_nonce": "2f55e472d14e09759ff315eaeb532594",
+    "log_bytes": {
+      "stderr": {
+        "seen": 110,
+        "stored": 110
+      },
+      "stdout": {
+        "seen": 43743,
+        "stored": 43743
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "created_unix_ms": 1798598950230,
+  "request_digest": "821598c42f037eb88884c20ddce9c8ac8459ee91db13706859273387114f02be",
+  "idempotency_key": "c072-wsp-20261229-native-cached-price-v1",
+  "resource_limits": {
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "timeout_seconds": 120
+  },
+  "env_keys": [
+    "CUDA_VISIBLE_DEVICES",
+    "HF_HUB_OFFLINE",
+    "HIP_VISIBLE_DEVICES",
+    "MKL_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PYTHONDONTWRITEBYTECODE",
+    "ROCR_VISIBLE_DEVICES",
+    "TRANSFORMERS_OFFLINE"
+  ],
+  "stderr": "\u001b[1;91mE-001h rocSHMEM\u001b[0m Could not open libnuma. Returning\t\u001b[90mNUMAWrapper@src/gda/numa_wrapper.cpp:48\u001b[0m\n",
+  "stdout_bytes": 43743,
+  "source_sha256": "63e959349ea243f4816dd03e7ccb27945f55b97aa191531a25a5d3af7d06381b",
+  "protocol_sha256": "eec65634fc6bc990adc9665b59657fea9e3503e44328688d43bc13d9b7b3d758",
+  "public_result_reconstructed_from": "Durable stdout byte ranges 0:16384,16384:32768,32768:43743; stdout is exact RESULT.public.json bytes"
+}

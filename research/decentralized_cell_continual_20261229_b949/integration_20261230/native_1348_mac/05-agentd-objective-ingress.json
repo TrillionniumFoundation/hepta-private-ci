@@ -1,0 +1,30 @@
+{
+  "name": "05-agentd-objective-ingress",
+  "argv": [
+    "/opt/homebrew/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--lib",
+    "-E",
+    "test(objective_input) | test(canonical_objective_handoff) | test(signed_objective_opens_evaluation)"
+  ],
+  "source_head": "1348b181d54615afa0bd6aba4c30b104e034c953",
+  "source_tree": "2918a3ae6899f6cdb9ba8315b5dfde6b38382c9f",
+  "cwd": "/Users/qianqi/hepta-continuation-b949-provider-library-20261230/codex-rs",
+  "started_utc": "2026-12-30T19:46:41.820772+00:00",
+  "cargo_target_dir": "/Users/qianqi/hepta-continuation-b949-cargo-target-20261230",
+  "cargo_build_jobs": 2,
+  "rustup_toolchain": "1.96.0",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "nextest_summary_lines": [
+    "    Starting 10 tests across 1 binary (290 tests skipped)",
+    "     Summary [   3.344s] 10 tests run: 0 passed, 10 failed, 290 skipped"
+  ],
+  "exit_code": 100,
+  "elapsed_seconds": 12.954929083,
+  "completed_utc": "2026-12-30T19:46:54.775695+00:00",
+  "log_bytes": 74188,
+  "log_sha256": "882f10efd2e24c599a3b6f8f92f79524e68d4600ccf0308ae4bb50256484a397",
+  "tracked_changes_after": ""
+}

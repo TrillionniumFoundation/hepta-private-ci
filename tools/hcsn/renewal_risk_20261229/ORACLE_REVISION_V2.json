@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.renewal-risk.oracle-revision.v2",
+  "status": "frozen_before_revised_full_qualification",
+  "primary_protocol_sha256": "44dd4cc248f3076e97e0064f208de78cb67ccfe92d5f3d86f7b8bf1ef8f68184",
+  "production_model_sha256": "70c25323f95c5befa5a5ba13ee00797b4e243f27b93f02d61187ca7019c7f4ce",
+  "preserved_failed_result": "archive_second_attempt/RESULTS.failed.json",
+  "preserved_failed_result_sha256": "9b73695f2842e171a597b9d2c5545bed0a7a5c398002d936d645984396dbb7d2",
+  "motivation": "The first complete qualification retained four failures. Three were mp.diff noise at exact T=0 zero derivatives; one sequence derivative used an inaccurate large-argument F64 Frechet reference. Independent 80-digit matrix diagnostics distinguish these from a production failure.",
+  "f64_reference": "For B=(A-shift*I)*T choose k=max(0,ceil(log2(||B||_1))) (k=0 if B=0). Use SciPy expm and expm_frechet on B/2^k, with directional perturbations divided by 2^k. Apply k fixed differentiated squarings: M_new=M M, L_new=L M+M L. Use the same algorithm for every grid and sequence segment, not an error-selected fallback. Duration derivative remains A M; scalar shift is held fixed in Frechet parameter directions.",
+  "mpmath_zero_time": "At T=0 compute derivative directly from A*p: log_T=1^T A p; tilted_T=(A p)_R-a0*(1^T A p). log_h=log_a0=log_eta=0, tilted_h=tilted_eta=0, tilted_a0=1. This implements the already-frozen exact-zero identity rule, rather than relaxing relative tolerance.",
+  "unchanged": [
+    "432 input grid",
+    "72 mpmath subset",
+    "five sequence fixtures",
+    "all tolerances and scaled/relative definitions",
+    "negative control",
+    "production model",
+    "old experiments and cloud files"
+  ],
+  "diagnostics": [
+    "archive_second_attempt/REFERENCE_DIAGNOSTIC.json",
+    "archive_second_attempt/REFINED_REFERENCE_DIAGNOSTIC.json"
+  ],
+  "scope": "Oracle precision repair after a preserved failure. This is not a new preregistration claim or an all-F64 proof."
+}

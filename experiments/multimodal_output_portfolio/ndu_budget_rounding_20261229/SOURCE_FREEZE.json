@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.ndu-budget-rounding-source-freeze.v1",
+  "scientific_sources": {
+    "experiments/multimodal_output_portfolio/ndu_budget_rounding_20261229/__init__.py": "d3644eea33a18e9685d6f7251d624c4b008b210665eafa64a81233c3ac408ed1",
+    "experiments/multimodal_output_portfolio/ndu_budget_rounding_20261229/rounding.py": "a947e53cb212b3ea4457c9d2591c2758c448d08054c1d0554e73e46295c89d6d",
+    "experiments/multimodal_output_portfolio/ndu_budget_rounding_20261229/qualify.py": "e805ecc40af12c3b0e5b0fc4753306dec501bf34bf271717b25e792148603327",
+    "experiments/multimodal_output_portfolio/ndu_budget_rounding_20261229/THEORY_ZH.md": "092baa5fb900c4c4eb812669e1962f2bd97c05c12c9d59f97d3e74a6dd42692b",
+    "experiments/multimodal_output_portfolio/ndu_budget_rounding_20261229/PRE_RUN_PROTOCOL.json": "0a23a819f25e46453144b3eded8cb3d5bcf0207114c5239c21817e116069aaca",
+    "experiments/multimodal_output_portfolio/residual_controller_20261229/__init__.py": "acef72a1d851173212a209d08b013d2105372056b8ba25608cbb52c965917e26",
+    "experiments/multimodal_output_portfolio/residual_controller_20261229/policy_residual.py": "7d9d13a68ce5cc53572066d752fd32c399b3987ad4450f4219ee3e44629ba140",
+    "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/__init__.py": "25eec6a0c64b59c51a303c3eda7b6594dddcd5a812f34d0f2c5881cfea32aaa5",
+    "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/finite_control.py": "640a638a72815344d269f831420de1b4478f845ce7db7c0d6d4269e7b4c25261"
+  },
+  "fixed_inputs": {
+    "experiments/multimodal_output_portfolio/conditional_ndu_control_20261229/results_qualification_v1/QUALIFICATION.json": "ca12bb08c9a09ce8df017930e96dfbc03cd26b28db62fb096f38d1cb653a7742",
+    "experiments/multimodal_output_portfolio/conditional_ndu_control_20261229/results_qualification_v1/CONDITIONAL_POLICIES.npz": "436ede6e401962959af89ee1a4754be6d81161a93e4bb302fa47084219c2aac6"
+  },
+  "new_files": {
+    "__init__.py": {
+      "bytes": 79,
+      "lines": 1,
+      "sha256": "d3644eea33a18e9685d6f7251d624c4b008b210665eafa64a81233c3ac408ed1"
+    },
+    "rounding.py": {
+      "bytes": 4476,
+      "lines": 94,
+      "sha256": "a947e53cb212b3ea4457c9d2591c2758c448d08054c1d0554e73e46295c89d6d"
+    },
+    "qualify.py": {
+      "bytes": 9601,
+      "lines": 156,
+      "sha256": "e805ecc40af12c3b0e5b0fc4753306dec501bf34bf271717b25e792148603327"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 5851,
+      "lines": 49,
+      "sha256": "092baa5fb900c4c4eb812669e1962f2bd97c05c12c9d59f97d3e74a6dd42692b"
+    },
+    "PRE_RUN_PROTOCOL.json": {
+      "bytes": 2950,
+      "lines": 60,
+      "sha256": "0a23a819f25e46453144b3eded8cb3d5bcf0207114c5239c21817e116069aaca"
+    }
+  },
+  "entry": "python -m experiments.multimodal_output_portfolio.ndu_budget_rounding_20261229.qualify --output-dir FRESH",
+  "review_groups": [
+    [
+      "__init__.py",
+      "rounding.py",
+      "THEORY_ZH.md"
+    ],
+    [
+      "qualify.py",
+      "PRE_RUN_PROTOCOL.json"
+    ]
+  ],
+  "scientific_execution_started": false,
+  "actual_hia_execution_started": false,
+  "budget": {
+    "cpu_threads": 1,
+    "memory_bytes": 536870912,
+    "timeout_seconds": 30
+  }
+}

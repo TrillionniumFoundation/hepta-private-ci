@@ -1,0 +1,56 @@
+{
+  "admission_checked": true,
+  "batch_id": "three.slot.0",
+  "entered": true,
+  "kind": "video",
+  "owner_remaining": {
+    "dense_macs": 1777152,
+    "events": 220,
+    "neural_calls": 9,
+    "output_bytes": 52288
+  },
+  "owner_used_operations": 3,
+  "request": "davis:train:bear:w0000",
+  "returned": true,
+  "returned_identity": {
+    "bytes": 12288,
+    "sha256": "5ddd7350ead3fa7a61542d0fef3982920bf966d6368203bff0e90918b286eace"
+  },
+  "role": "model-initialization",
+  "tickets": [
+    {
+      "action": "dispatch",
+      "cost": {
+        "dense_macs": 0,
+        "events": 0,
+        "neural_calls": 0,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "controller",
+        "revision": 2,
+        "run_id": "copy-three",
+        "state_digest": "d27a0dc9dd350a4aaf613988c177c0e2612072b99f8f0c3262775698b04635fc"
+      },
+      "operation_id": "three.slot.0:controller"
+    },
+    {
+      "action": "initialize",
+      "cost": {
+        "dense_macs": 729088,
+        "events": 256,
+        "neural_calls": 1,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "video",
+        "revision": 1,
+        "run_id": "copy-three",
+        "state_digest": "e3417e6c661ae4e42919be715400fdcc892a35d48aa89d3cd9c24f4c8add1b36"
+      },
+      "operation_id": "three.slot.0:video"
+    }
+  ]
+}

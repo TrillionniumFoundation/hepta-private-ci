@@ -25,6 +25,9 @@ const CHAIN_DIGEST_DOMAIN: &[u8] = b"hepta.learning-artifact.chain.v1";
 struct ArtifactEntry {
     manifest: ArtifactManifest,
     state: ArtifactState,
+    // Derived only from validated events. Eligibility can only become false:
+    // the registry has no restore-to-candidate or predecessor-rewrite event.
+    lineage_eligible: bool,
 }
 
 /// Immutable lineage registry. It can classify candidates as eligible but has
@@ -34,6 +37,7 @@ pub struct ArtifactRegistry {
     records: Vec<ArtifactRecord>,
     event_digests: BTreeMap<StableId, Digest32>,
     artifacts: BTreeMap<StableId, ArtifactEntry>,
+    children: BTreeMap<StableId, BTreeSet<StableId>>,
 }
 
 impl ArtifactRegistry {
@@ -253,21 +257,32 @@ impl ArtifactRegistry {
     }
 
     fn lineage_is_eligible(&self, artifact_id: &StableId) -> bool {
-        let mut current = Some(artifact_id);
-        let mut visited = BTreeSet::new();
-        while let Some(id) = current {
-            if !visited.insert(id.clone()) {
-                return false;
+        self.artifacts
+            .get(artifact_id)
+            .is_some_and(|entry| entry.lineage_eligible)
+    }
+
+    fn invalidate_lineage(
+        &mut self,
+        artifact_id: &StableId,
+    ) -> Result<(), ArtifactRegistryError> {
+        let mut pending = vec![artifact_id.clone()];
+        while let Some(id) = pending.pop() {
+            let entry = self
+                .artifacts
+                .get_mut(&id)
+                .ok_or(ArtifactRegistryError::InternalInvariant)?;
+            if !entry.lineage_eligible {
+                // All its descendants were already invalidated. A later
+                // registration cannot extend an unavailable predecessor.
+                continue;
             }
-            let Some(entry) = self.artifacts.get(id) else {
-                return false;
-            };
-            if entry.state != ArtifactState::Candidate {
-                return false;
+            entry.lineage_eligible = false;
+            if let Some(children) = self.children.get(&id) {
+                pending.extend(children.iter().cloned());
             }
-            current = entry.manifest.predecessor_id.as_ref();
         }
-        true
+        Ok(())
     }
 
     fn index_record(&mut self, record: &ArtifactRecord) -> Result<(), ArtifactRegistryError> {
@@ -275,11 +290,18 @@ impl ArtifactRegistry {
             .insert(record.event.event_id().clone(), record.event_digest);
         match &record.event {
             ArtifactEvent::Register { manifest, .. } => {
+                if let Some(predecessor) = &manifest.predecessor_id {
+                    self.children
+                        .entry(predecessor.clone())
+                        .or_default()
+                        .insert(manifest.artifact_id.clone());
+                }
                 self.artifacts.insert(
                     manifest.artifact_id.clone(),
                     ArtifactEntry {
                         manifest: manifest.clone(),
                         state: ArtifactState::Candidate,
+                        lineage_eligible: true,
                     },
                 );
             }
@@ -289,6 +311,7 @@ impl ArtifactRegistry {
                     .get_mut(&change.artifact_id)
                     .ok_or(ArtifactRegistryError::InternalInvariant)?;
                 entry.state = ArtifactState::Quarantined;
+                self.invalidate_lineage(&change.artifact_id)?;
             }
             ArtifactEvent::Revoke(change) => {
                 let entry = self
@@ -296,6 +319,7 @@ impl ArtifactRegistry {
                     .get_mut(&change.artifact_id)
                     .ok_or(ArtifactRegistryError::InternalInvariant)?;
                 entry.state = ArtifactState::Revoked;
+                self.invalidate_lineage(&change.artifact_id)?;
             }
         }
         Ok(())

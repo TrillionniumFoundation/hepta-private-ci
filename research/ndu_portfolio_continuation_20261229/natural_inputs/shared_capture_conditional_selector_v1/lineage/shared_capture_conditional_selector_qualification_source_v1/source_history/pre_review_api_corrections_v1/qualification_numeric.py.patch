@@ -1,0 +1,23 @@
+--- before/qualification_numeric.py
++++ after/qualification_numeric.py
+@@ -41,7 +41,8 @@
+     try:
+         with localcontext() as ctx:
+             ctx.prec=100
+-            for item in seal["cases"]:
++            all_cases = seal["cases"] + ([] if seal["recovery_case"] is None else [seal["recovery_case"]])
++            for item in all_cases:
+                 if item["policy"]!="ndu" or not item["complete"]: continue
+                 case_root=output/item["directory"]
+                 actual=decoded(read(case_root/"RESULT.json",item["result"]))
+@@ -81,8 +82,8 @@
+                         if not all(check[x] for x in ("inside","root_wire_equal","floor_bound_passed")):
+                             raise ValueError("native interval/floor verification")
+                         estimates[key]=true
+-                    receipt=decoded(read(where/"RECEIPT.json"))
+-                    validation=decoded(read(where/"VALIDATION.json"))
++                    receipt=decoded(read(where/"RECEIPT.json",seal["files"][str((where/"RECEIPT.json").relative_to(output))]))
++                    validation=decoded(read(where/"VALIDATION.json",seal["files"][str((where/"VALIDATION.json").relative_to(output))]))
+                     if (receipt["started"] is not True or receipt["returncode"]!=0
+                             or receipt["native_completed_work"] is not None
+                             or validation["native_completed_work"]!=parsed.native_work

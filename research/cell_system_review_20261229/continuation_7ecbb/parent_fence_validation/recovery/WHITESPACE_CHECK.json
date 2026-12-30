@@ -1,0 +1,643 @@
+{
+  "scope": "Added-file whitespace checks; immutable raw evidence preserved unchanged",
+  "exit_code_note": "With no-index, exit 1 and empty output means ordinary content difference; whitespace diagnostics are checked separately.",
+  "human_authored_files_checked": 4,
+  "human_authored_files_all_passed": true,
+  "generated_evidence_diagnostics": 16,
+  "generated_evidence_with_diagnostics": [
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/POSTFMT_DIFF.patch",
+      "diagnostic_count": 15
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/11_full_neuron.stderr.log",
+      "diagnostic_count": 1
+    }
+  ],
+  "checks": [
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/RESULT.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/RESULT.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/FREEZE.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/FREEZE.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/SOURCE_BASE.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/SOURCE_BASE.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/ROOT_PRETEST_REVIEW.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/ROOT_PRETEST_REVIEW.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/EXTERNAL_SOURCE_CLOSURE.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/EXTERNAL_SOURCE_CLOSURE.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/VALIDATE_REMOTE.py",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/VALIDATE_REMOTE.py"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/FIX_DIFF.patch",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/FIX_DIFF.patch"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/POSTFMT_DIFF.patch",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch"
+      ],
+      "exit_code": 3,
+      "diagnostic_count": 15,
+      "stdout": "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch:136: trailing whitespace.\n+ \n/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch:322: trailing whitespace.\n+ \n/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch:639: trailing whitespace.\n+ \n/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch:647: trailing whitespace.\n+ \n/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch:678: trailing whitespace.\n+ \n/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch:727: trailing whitespace.\n+ \n/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch:800: trailing whitespace.\n+ \n/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch:866: trailing whitespace.\n+ \n/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch:1144: trailing whitespace.\n+ \n/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch:1183: trailing whitespace.\n+ \n/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch:1195: trailing whitespace.\n+ \n/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch:1285: trailing whitespace.\n+ \n/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch:1577: trailing whitespace.\n+ \n/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch:1583: trailing whitespace.\n+ \n/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/POSTFMT_DIFF.patch:1594: trailing whitespace.\n+ \n",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/10_cold_fence_replay_mutant.stderr.log",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/10_cold_fence_replay_mutant.stderr.log"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/11_full_neuron.stderr.log",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/11_full_neuron.stderr.log"
+      ],
+      "exit_code": 3,
+      "diagnostic_count": 1,
+      "stdout": "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/11_full_neuron.stderr.log:7102: new blank line at EOF.\n",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/12_fix.stderr.log",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/12_fix.stderr.log"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/13_fmt.stdout.log",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/13_fmt.stdout.log"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/13_fmt.stderr.log",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/13_fmt.stderr.log"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/14_diff_check.stdout.log",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/14_diff_check.stdout.log"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/14_diff_check.stderr.log",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/14_diff_check.stderr.log"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/native/17_final_numstat.stdout.log",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/native/17_final_numstat.stdout.log"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/setup/RESULT.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/setup/RESULT.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/setup/SETUP_REMOTE.py",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/setup/SETUP_REMOTE.py"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/setup/FILE_MANIFEST.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/setup/FILE_MANIFEST.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/ROOT_REVIEW_RECOVERY.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/ROOT_REVIEW_RECOVERY.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/REMOTE_SOURCE_BYTE_CHECK.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/REMOTE_SOURCE_BYTE_CHECK.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/PRE_RESET_ARTIFACT_RECOVERY.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/PRE_RESET_ARTIFACT_RECOVERY.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/FINAL_SOURCE_MANIFEST_RECOVERED.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/FINAL_SOURCE_MANIFEST_RECOVERED.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/UNIQUE_PROCESS_EVIDENCE_RECOVERED.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/UNIQUE_PROCESS_EVIDENCE_RECOVERED.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/DELIVERY_RECOVERED.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/DELIVERY_RECOVERED.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/RECOVERY_TRANSFER_CHECK.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/RECOVERY_TRANSFER_CHECK.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/RECOVERY_ARCHIVE_INFO.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/RECOVERY_ARCHIVE_INFO.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/RECOVERY_SOURCE_PREFLIGHT.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/RECOVERY_SOURCE_PREFLIGHT.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/RECOVERED_setup_STATUS.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/RECOVERED_setup_STATUS.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/RECOVERED_validation_STATUS.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/RECOVERED_validation_STATUS.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/setup.provider.stdout.log",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/setup.provider.stdout.log"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/setup.provider.stderr.log",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/setup.provider.stderr.log"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/validation.provider.stdout.log",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/validation.provider.stdout.log"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/validation.provider.stderr.log",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/validation.provider.stderr.log"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/prepare_recovered_evidence.py",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/prepare_recovered_evidence.py"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/SOURCE_PUBLICATION_CHAIN.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/SOURCE_PUBLICATION_CHAIN.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/recovery/PRE_RESET_PUBLICATION_PLAN.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/recovery/PRE_RESET_PUBLICATION_PLAN.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/README.md",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/README.md"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/EVIDENCE_FILES.json",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "/dev/null",
+        "/tmp/hepta-parent-fence-publication-recovery-v2/publish-evidence/EVIDENCE_FILES.json"
+      ],
+      "exit_code": 1,
+      "diagnostic_count": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

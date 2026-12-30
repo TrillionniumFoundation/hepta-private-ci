@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "source_commit": "1348b181d54615afa0bd6aba4c30b104e034c953",
+  "source_tree": "2918a3ae6899f6cdb9ba8315b5dfde6b38382c9f",
+  "date": "2026-12-30",
+  "identities": [
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_1348_mac/SOURCE.json",
+      "bytes": 40127,
+      "sha256": "b18d77a54221a0ed665e287d1f9451a65deec007d12d9aca5637a9c79f884988",
+      "git_blob": "652d2a0fb25c2497e251bead60f48f5c8ea565b6"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_1348_mac/01-neuron.json",
+      "bytes": 968,
+      "sha256": "cdd45adda1b8fed1dff6ee64f501514f68947fe9843909e0b228cf44f77ef48c",
+      "git_blob": "a453bc01208e01d63fa8f498c2acee35050f434d"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_1348_mac/01-neuron.log",
+      "bytes": 66181,
+      "sha256": "0c8bb6fe09b98bc1e08826aac2d931ef8cdd72becb8c3df7277bc51c8023fa32",
+      "git_blob": "0680720a83087f73d153c00644d4325a8aa4c804"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_1348_mac/02-learning-artifacts.json",
+      "bytes": 1027,
+      "sha256": "ddbb3e938a63f39233e551d5b8432dd89dfe42f705cec9691e28415256cfbe49",
+      "git_blob": "9217011309900459f889554156c7e4ab0a5fe55e"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_1348_mac/02-learning-artifacts.log",
+      "bytes": 34658,
+      "sha256": "10e2779014c42d86faba7293998dc89095486c6c1ab2d85a1264345406f0b93b",
+      "git_blob": "a8b07414fd886ae4a2a522f10bfdb6f74918ae02"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_1348_mac/03-agentd-canonical.json",
+      "bytes": 1101,
+      "sha256": "c5ae26682b19b8852a2ece9a4bbd555259719a8100964fdf764a64dfa1a17277",
+      "git_blob": "47df0d71f08b295995c0be25301b0b5e7e2298bb"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_1348_mac/03-agentd-canonical.log",
+      "bytes": 50388,
+      "sha256": "451305cdd850e35a9c462962c6b10b98daffcbc47067ff1afdf963e298ebedf4",
+      "git_blob": "b18b4e752db6f7bf34beed39a9479902e5c6f1b0"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_1348_mac/04-agentd-owner-publication.json",
+      "bytes": 1284,
+      "sha256": "70970ccde7a5737a954e60ebd709056eb45a742cc7c104467cbc6c69f3e8bf2f",
+      "git_blob": "258b1e87e85e43bb92416745a5222b874752c9ea"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_1348_mac/04-agentd-owner-publication.log",
+      "bytes": 47432,
+      "sha256": "65fa6a787ab2b0d6116d62a61f7d410916f824a23ccf6c1ab66d7a11634e3739",
+      "git_blob": "81ec6ff770964dc2aa709d0d831b4be5b6e2b0bd"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_1348_mac/05-agentd-objective-ingress.json",
+      "bytes": 1139,
+      "sha256": "d5738870e2d2c5d63d1352b4e38634ae6cf2b7f4d90ffb2b679afefb8c1e6800",
+      "git_blob": "5afa07c477eb68c431849d89d97fa3d115ef1d39"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_1348_mac/05-agentd-objective-ingress.log",
+      "bytes": 74188,
+      "sha256": "882f10efd2e24c599a3b6f8f92f79524e68d4600ccf0308ae4bb50256484a397",
+      "git_blob": "be0f10cc2524a05d96907bf135108c1f0849cca0"
+    }
+  ],
+  "transport_verification": "Full UTF-8 bytes reconstructed from bounded version-pinned host reads where needed; lengths, full SHA256 and Git blob identity independently verified. No original test output edited.",
+  "results": [
+    {
+      "stage": "01-neuron",
+      "executed": 446,
+      "passed": 446,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-learning-artifacts",
+      "executed": 201,
+      "passed": 200,
+      "timed_out": 1,
+      "skipped": 2,
+      "exit_code": 100
+    },
+    {
+      "stage": "03-agentd-canonical",
+      "executed": 31,
+      "passed": 31,
+      "filtered_or_skipped": 269,
+      "exit_code": 0,
+      "limitation": "Does not include authbus_dispatch::tests::objective_input_tests socket tests."
+    },
+    {
+      "stage": "04-agentd-owner-publication",
+      "executed": 24,
+      "passed": 24,
+      "skipped": 1,
+      "exit_code": 0
+    },
+    {
+      "stage": "05-agentd-objective-ingress",
+      "executed": 10,
+      "passed": 0,
+      "failed": 10,
+      "filtered_or_skipped": 290,
+      "exit_code": 100,
+      "cause": "All 10 bind the real Unix control socket through the shared macOS fixture and fail with SUN_LEN before business assertions."
+    }
+  ],
+  "final_fix_fmt": "Not performed for this unfinished round. Earlier finalized a1aeb fix/fmt remains intact.",
+  "not_run_in_initial_queue": [
+    "03-agentd-canonical",
+    "04-agentd-owner-publication"
+  ],
+  "subsequently_run_in_separate_job": [
+    "03-agentd-canonical",
+    "04-agentd-owner-publication",
+    "05-agentd-objective-ingress"
+  ]
+}

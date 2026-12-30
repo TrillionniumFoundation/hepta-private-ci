@@ -267,3 +267,6 @@ fn anchor_identity_objective_and_generation_are_checked_before_progress() {
     );
     assert_eq!(terminal.window().revision(), 0);
 }
+
+#[path = "anchored_head_campaign_quantization_tests.rs"]
+mod quantization;

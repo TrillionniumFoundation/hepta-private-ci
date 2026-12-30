@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.wsp.final-independent-targeted-review.v1",
+  "source_sha256": "31da38f816ee1808c18af1f631a6bd1a42d29e85cbf8af28d22c82dcac8cc3ec",
+  "qualification_source_sha256": "cb139cbc5156fff71aa0f878ad7e3caf5ed48a043651769c6272492c2cb253a9",
+  "mathematics_sha256": "32caac4d7e9721ee66f8546256b865d60146fea36c0d61a158315d5c7e88c1a7",
+  "test_source_sha256": "9bd4241cca464d75df89219d332678126753852885f1f68c111276aa3ebcbd72",
+  "fixture_source_sha256": "0cd0accb652e3a746896b861ab18611d8273a68a3d091e3790c50733626dd2b6",
+  "synthetic_adversarial_controls": true,
+  "actual_market_rows": 0,
+  "case_count": 9,
+  "passed": true,
+  "cases": [
+    {
+      "case": "valid_metadata_baseline",
+      "actual": 1,
+      "expected": 1,
+      "passed": true,
+      "details": [
+        {
+          "input_sha256": "48aed2374cea5f3bbbee1c8742439be758dcc1e999e0e3f0e03c1ee80e3565a0",
+          "accepted": true,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "case": "row_model_fit_time_float",
+      "actual": 0,
+      "expected": 0,
+      "passed": true,
+      "details": [
+        {
+          "input_sha256": "48aed2374cea5f3bbbee1c8742439be758dcc1e999e0e3f0e03c1ee80e3565a0",
+          "accepted": false,
+          "reasons": [
+            "MODEL_BINDING:candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "row_model_fit_time_bool",
+      "actual": 0,
+      "expected": 0,
+      "passed": true,
+      "details": [
+        {
+          "input_sha256": "48aed2374cea5f3bbbee1c8742439be758dcc1e999e0e3f0e03c1ee80e3565a0",
+          "accepted": false,
+          "reasons": [
+            "MODEL_BINDING:parent",
+            "MODEL_BINDING:candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "parent_prediction_after_label",
+      "actual": 0,
+      "expected": 0,
+      "passed": true,
+      "details": [
+        {
+          "input_sha256": "48aed2374cea5f3bbbee1c8742439be758dcc1e999e0e3f0e03c1ee80e3565a0",
+          "accepted": false,
+          "reasons": [
+            "NONCAUSAL_PREDICTION:parent"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "candidate_prediction_after_label",
+      "actual": 0,
+      "expected": 0,
+      "passed": true,
+      "details": [
+        {
+          "input_sha256": "48aed2374cea5f3bbbee1c8742439be758dcc1e999e0e3f0e03c1ee80e3565a0",
+          "accepted": false,
+          "reasons": [
+            "NONCAUSAL_PREDICTION:candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "invalid_duplicate_does_not_preempt_valid",
+      "actual": 1,
+      "expected": 1,
+      "passed": true,
+      "details": [
+        {
+          "input_sha256": "48aed2374cea5f3bbbee1c8742439be758dcc1e999e0e3f0e03c1ee80e3565a0",
+          "accepted": false,
+          "reasons": [
+            "MISSING_PAIRED_PREDICTION:candidate"
+          ]
+        },
+        {
+          "input_sha256": "48aed2374cea5f3bbbee1c8742439be758dcc1e999e0e3f0e03c1ee80e3565a0",
+          "accepted": true,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "case": "json_overflow_rejected",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "details": "NONFINITE_JSON_NUMBER"
+    },
+    {
+      "case": "valid_cache",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "details": {
+        "compatible": true,
+        "reasons": [],
+        "scope": "supplied_identity_consistency_only"
+      }
+    },
+    {
+      "case": "optional_requested_feature_hash",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "details": {
+        "compatible": true,
+        "reasons": [],
+        "scope": "supplied_identity_consistency_only"
+      }
+    }
+  ]
+}

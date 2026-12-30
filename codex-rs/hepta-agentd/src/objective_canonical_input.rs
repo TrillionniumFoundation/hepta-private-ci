@@ -21,6 +21,7 @@ use codex_hepta_prompt_optimizer::canonical::PromptEnumerationRequestV1;
 use codex_hepta_types::AuthorityPosture;
 
 use crate::AgentdError;
+use crate::intelligence_product::AgentdInvocationStartV1;
 use crate::AgentdPromptPipelineError;
 use crate::AgentdPromptPipelineOwner;
 use crate::PromptRegistryCurrentV1;
@@ -34,9 +35,55 @@ pub struct AgentdCanonicalObjectiveMaterialV1<'a> {
     published: &'a PublishedObjectiveRunV1,
     record: &'a RunStartRecordV1,
     prompt: Arc<AgentdPromptPipelineOwner>,
+    started: AgentdInvocationStartV1,
+}
+
+/// Worker-owned copies of the admitted inputs, with the same live Prompt owner.
+pub(crate) struct AgentdCanonicalObjectiveWorkV1 {
+    envelope: ObjectiveSourceEnvelopeV1,
+    profile: ObjectiveAdmissionProfileV1,
+    context: ObjectiveAdmissionContextV1,
+    published: PublishedObjectiveRunV1,
+    record: RunStartRecordV1,
+    prompt: Arc<AgentdPromptPipelineOwner>,
+    started: AgentdInvocationStartV1,
+}
+
+impl AgentdCanonicalObjectiveWorkV1 {
+    pub(crate) fn record(&self) -> &RunStartRecordV1 {
+        &self.record
+    }
+
+    pub(crate) fn view(&self) -> AgentdCanonicalObjectiveMaterialV1<'_> {
+        AgentdCanonicalObjectiveMaterialV1 {
+            envelope: &self.envelope,
+            profile: &self.profile,
+            context: &self.context,
+            published: &self.published,
+            record: &self.record,
+            prompt: Arc::clone(&self.prompt),
+            started: self.started,
+        }
+    }
 }
 
 impl<'a> AgentdCanonicalObjectiveMaterialV1<'a> {
+    pub(crate) fn to_owned_work(&self) -> AgentdCanonicalObjectiveWorkV1 {
+        AgentdCanonicalObjectiveWorkV1 {
+            envelope: self.envelope.clone(),
+            profile: self.profile.clone(),
+            context: self.context.clone(),
+            published: self.published.clone(),
+            record: self.record.clone(),
+            prompt: Arc::clone(&self.prompt),
+            started: self.started,
+        }
+    }
+
+    pub(crate) fn started(&self) -> AgentdInvocationStartV1 {
+        self.started
+    }
+
     pub(super) fn new(
         envelope: &'a ObjectiveSourceEnvelopeV1,
         profile: &'a ObjectiveAdmissionProfileV1,
@@ -44,6 +91,7 @@ impl<'a> AgentdCanonicalObjectiveMaterialV1<'a> {
         published: &'a PublishedObjectiveRunV1,
         record: &'a RunStartRecordV1,
         prompt: Arc<AgentdPromptPipelineOwner>,
+        started: AgentdInvocationStartV1,
     ) -> Self {
         Self {
             envelope,
@@ -52,6 +100,7 @@ impl<'a> AgentdCanonicalObjectiveMaterialV1<'a> {
             published,
             record,
             prompt,
+            started,
         }
     }
 

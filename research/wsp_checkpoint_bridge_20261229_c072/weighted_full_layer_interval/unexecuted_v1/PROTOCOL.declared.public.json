@@ -1,0 +1,206 @@
+{
+  "ACT_packet_source_pins": {
+    "source/budget_model.py": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+    "source/laya_common.py": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+    "source/original_job.json": "22f165d29acf615af26acf361d8b1dbaaa26e6644db443cb1a17ebf04648a1d7",
+    "source/resident_model.py": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
+  },
+  "ACT_tensor_pins": {
+    "act_head.2.weight": {
+      "bytes": 1024,
+      "dtype": "F16",
+      "member": "tensors/act_head.2.weight.bin",
+      "sha256": "7cd93c8deb4e7344abb1f881433e97542468c1eda56ed373174470f0f49dc3ac",
+      "shape": [
+        2,
+        256
+      ]
+    },
+    "model.act_head.2.A": {
+      "bytes": 256,
+      "dtype": "F32",
+      "member": "tensors/model.act_head.2.A.bin",
+      "sha256": "cd44e16092a00abfefd88451f0ac33492eeb9b7135c6ffe549833c9726878999",
+      "shape": [
+        1,
+        64
+      ]
+    },
+    "model.act_head.2.B": {
+      "bytes": 8,
+      "dtype": "F32",
+      "member": "tensors/model.act_head.2.B.bin",
+      "sha256": "21f3e60d588f19467fdade8d513fff9ceb9403d1837c3cf919c3d3959b0dbc4f",
+      "shape": [
+        2,
+        1
+      ]
+    }
+  },
+  "L1_rational": [
+    113,
+    100
+  ],
+  "L2_rational": [
+    4,
+    5
+  ],
+  "Taylor_degree": 128,
+  "act_packet_bytes": 500717,
+  "act_packet_manifest_sha256": "65e8615e168d60109790b0f0e076bf641cbf2db19d1cdf702e7e903804e983f3",
+  "act_packet_sha256": "c48f938a806489314e221c9164a165a6412603d981ea22c288ba317a7e4cbb48",
+  "adapter_keys": {
+    "child": [
+      "model.scorer.1.A",
+      "model.scorer.1.B",
+      "model.scorer.3.A",
+      "model.scorer.3.B",
+      "model.act_head.2.A",
+      "model.act_head.2.B"
+    ],
+    "parent": [
+      "model.scorer.1.A",
+      "model.scorer.1.B",
+      "model.scorer.3.A",
+      "model.scorer.3.B"
+    ]
+  },
+  "analytic_constant_scope": "Exact rational Lipschitz constants, not bitwise replay of old binary64 1.13/0.8. Global derivative bounds checked using rational pi/integral/exp inequalities.",
+  "analytic_workload": {
+    "boundary_controls": 79,
+    "captured_tensor_bytes_read": 5416832,
+    "estimate_note": "Counts exclude small norm sums, controls, source/input hashing and metadata. These are analytic evaluations, not zero work or new module forwards.",
+    "exact_768_term_dots": 47616,
+    "exact_affine_multiplications": 36569088,
+    "fixed_ACT_RNE32_additions": 128,
+    "fixed_ACT_RNE32_products": 128,
+    "fixed_pairs": 31,
+    "max_interval_term_recurrences": 6142464,
+    "preactivation_vectors": 62,
+    "scalar_GELU_enclosures": 47616
+  },
+  "budget_scope": "Original binary64 .005/.0025 values interpreted exactly. Parent full captured F32 merged W1/head; fixed child ACT charged by exact emulation of original F32 single product then separate add. Same global outer rectangle; no expanded budgets.",
+  "control_points": "GELU 0,+/-2^-298,+/-1,+/-(8-2^-16),+/-8,+/-(8+2^-16); independent Fraction polynomial/remainder enclosure containment; no approximate erf oracle.",
+  "data_scope": "Exactly original 32 historical TRAIN and selection-exposed PRICE rows. No holdout, future observation, new CPU h1, ACT label or NDU/return validation.",
+  "decision": "For each original pair, exact integer margin_lower > U_upper; equality/nonpositive is retained as inconclusive. All 31 exclusions imply at most 1/32 correct within this real outer family, not exactly 1/32.",
+  "design_file": "DESIGN_ZH.md",
+  "design_sha256": "cafdc2e72d6886552f05b0f2cce4daa3d1c624c810b579a173bfaf948f5f51e2",
+  "expected_model_calls": {
+    "ACT_module": 0,
+    "GPU": 0,
+    "PRICE_module": 0,
+    "encoder": 0,
+    "new_candidates": 0,
+    "new_observations": 0,
+    "training_steps": 0
+  },
+  "failure_policy": "Preserve failed gates, all positive/nonpositive intervals, partial progress, original durable identity and terminal. No adaptive precision/degree/constants/data/sample/budget/resource change and no automatic rerun.",
+  "family": "All 768 W1 rows, arbitrary Frobenius D and arbitrary full head v, same fixed bias/h1 and current child ACT. Parent captured F32 effective matrices as exact reals; rank/support relaxation only.",
+  "fixed_controls": {
+    "GELU_enclosure": 11,
+    "IEEE_decode": 10,
+    "binary32_rounding": 10,
+    "signed_interval_operations": 40,
+    "square_root": 8
+  },
+  "fixed_precision_bits": 128,
+  "fixed_wrong_row_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "floating_point_scope": "No native F32 universal claim. Only fixed ACT budget bookkeeping uses explicitly emulated RNE32, matching the old reference definition. No arbitrary GEMM, LoRA factor, native norm gate or kernel roundoff guarantee.",
+  "global_budget_binary64_rational": [
+    5764607523034235,
+    2305843009213693952
+  ],
+  "layer_budget_binary64_rational": [
+    5764607523034235,
+    1152921504606846976
+  ],
+  "original_input_pins": {
+    "base_ACT_tensor": "7cd93c8deb4e7344abb1f881433e97542468c1eda56ed373174470f0f49dc3ac",
+    "base_manifest": "3e5ec6c86be1cfa0bad3835467a7dd4b06f59f76dc956e920a3fcd2de6428701",
+    "base_model_previously_verified_full_digest": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "binding_audit": "688753e95cc142c765ec938c3de264e3a4fcbba3d410a6421332a31ec15420ab",
+    "child_adapter": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "child_manifest": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+    "cpu_inputs": "b7ef0f463da2d21df42fa0a89a97872f18949afa93450029d8aeb34a9714e5ff",
+    "features": "a05a2d95e7f34f256c503294752fb96dfd943d5974cdb6d84b6452730dc50a1e",
+    "original_job": "22f165d29acf615af26acf361d8b1dbaaa26e6644db443cb1a17ebf04648a1d7",
+    "parent_adapter": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73"
+  },
+  "outputs": "Public source/protocol/input hashes, row/class indices, aggregate exact rational budget terms and outward interval endpoints, control/work counts, resources and lifecycle receipts; no raw weights/features/hidden vectors or candidate artifacts.",
+  "pair_selection": "Same 32 original pinned child F32 logit rows, first argmax tie rule, and pinned CPU targets; use exactly original 31 wrong j/y pairs. No bound-dependent competitor choice.",
+  "pi_Machin_terms": {
+    "atan_1_over_239": 12,
+    "atan_1_over_5": 40
+  },
+  "prior_evidence": {
+    "BINDING_AUDIT.public.json": "688753e95cc142c765ec938c3de264e3a4fcbba3d410a6421332a31ec15420ab",
+    "WEIGHTED_V2_PROTOCOL.public.json": "a53692233dca74da7845da05c45e1cd9d863e88bffdcde38b56122e1d7e653be",
+    "WEIGHTED_V2_RESULT.public.json": "aaa4d878f5854296956aaa510448bed79eb475af078d15c7819406d266cffb37",
+    "weighted_full_layer_v2.py": "703c1f3a1ef27f0e79895171bfd276861b2c213e3208ca87bea4b9388d320834"
+  },
+  "question": "Qualify the same fixed 31 weighted full-layer real inequalities using rigorous integer outward intervals; no new editing family or quality experiment.",
+  "read_scope": "Original small capture files and adapters plus existing 500717-byte ACT packet. No full base open/read/hash/download, no encoder. Raw tensors stay private.",
+  "runtime": {
+    "cpu_affinity_count": 1,
+    "cpu_quota_percent": 100,
+    "dependencies": "Python standard library only; no packages installed",
+    "estimated_memory_bytes": "100-160 MiB estimate only; actual cgroup peak and OOM gate required",
+    "executable": "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+    "execution_attempts": 1,
+    "host": "pocket4",
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "python_flags": [
+      "-I",
+      "-S"
+    ],
+    "python_version": [
+      3,
+      14,
+      4
+    ],
+    "runtime_estimate": "No measured timing for this stage; one 180-second cap, no automatic resource escalation/retry.",
+    "timeout_seconds": 180
+  },
+  "schema": "hepta.weighted-price-real-interval.protocol.v1",
+  "sources": {
+    "bounded_io.py": "70154e86fdb28b6ab6fa3f33c529ae51e5ebe5c2a43dd0383912725531c20e3d",
+    "interval_controls.py": "e2e2f3758c54c8218084bf4abe7461873b7817226af312055520bc9034c330cc",
+    "interval_math.py": "785d3edef76728c2015af7c84afb1834fc43364cfcdafdf527753efac935fdba",
+    "price_interval_inputs.py": "44c98161735a71a470e5092b91149e8c46b3252429d0ea4f7dee08fb01b3cdb2",
+    "qualify_weighted_price.py": "0f16812b662d0d5cfc1c4b776b307bd256de3e196e0837467d9170d26adb6fe9"
+  },
+  "tail_cutoff": 8
+}

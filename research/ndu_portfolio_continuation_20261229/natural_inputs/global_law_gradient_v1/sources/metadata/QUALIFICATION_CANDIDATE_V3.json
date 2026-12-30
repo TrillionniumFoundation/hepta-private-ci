@@ -1,0 +1,114 @@
+{
+  "actual_directory_created": false,
+  "actual_prepared_inputs": false,
+  "entry": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_law_gradient_v1/qualify_global_law.py",
+  "expected_counts": {
+    "block_events": 1472,
+    "decoder_entries": 8,
+    "dense_forward_macs": 9908224,
+    "interface_rejections": 6,
+    "model_backwards": 4,
+    "model_forwards": 8,
+    "output_tensor_bytes": 312320,
+    "private_tensors": 14,
+    "scalar_backwards": 2,
+    "scalar_forwards": 2,
+    "scalar_iterations": 160,
+    "stem_entries": 8
+  },
+  "formal_flat_input_bytes": 5367444,
+  "formal_flat_input_count": 16,
+  "inherited_original_source_count": 14,
+  "new_backwards": 0,
+  "new_model_calls": 0,
+  "new_scalar_solves": 0,
+  "new_source_files": [
+    {
+      "bytes": 437,
+      "lines": 1,
+      "path": "ATOM_ID_REVISION_V2.md",
+      "sha256": "f11d938872667a2f4bbddee41eff604b4fbe3d8818ce76fed75d906d312a3d88"
+    },
+    {
+      "bytes": 7335,
+      "lines": 65,
+      "path": "PRE_RUN_PROTOCOL_V1_ZH.md",
+      "sha256": "069b0fb3bd6dd682d18af21dab899cdd99c533719fd8c4d436e48835486019fa"
+    },
+    {
+      "bytes": 418,
+      "lines": 1,
+      "path": "REJECTION_OBSERVATION_REVISION_V3.md",
+      "sha256": "3b7095996deed0cae5c8c7a9c2239e954d55b10f80c302af3187f1274f9e9f11"
+    },
+    {
+      "bytes": 8635,
+      "lines": 175,
+      "path": "finite_law_cotangents.py",
+      "sha256": "ef926648041d4103c2ec5f47b843d79b8424c03a878c1151150c98c59ff784bc"
+    },
+    {
+      "bytes": 12298,
+      "lines": 204,
+      "path": "global_law_run.py",
+      "sha256": "16790ac14ed33d792cb87536237c690fb1267b4187b6c1359b4c23e10656d85d"
+    },
+    {
+      "bytes": 7960,
+      "lines": 154,
+      "path": "global_law_state.py",
+      "sha256": "38e3664a9110a7d881ca6021095f77b3ea088fdb5084c926bef6928588bc646a"
+    },
+    {
+      "bytes": 9813,
+      "lines": 161,
+      "path": "qualify_global_law.py",
+      "sha256": "119911c641327c4ec6c5f2a1a06e038911f18d8ea2e72996199042a86e98b5b9"
+    }
+  ],
+  "optimizer_steps": 0,
+  "prior_manifest": {
+    "bytes": 1223,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_law_gradient_qualification_source_v3/PRIOR_MANIFEST_V1.json",
+    "sha256": "4a4ee6cb3317dff69ffabe8867bb66775996324e2db948e5a83c2b1cb0edc8b5"
+  },
+  "private_expected_files": [
+    "image.ORIGINAL_STATE.pt",
+    "image.FIRST.0.pt",
+    "image.FIRST.1.pt",
+    "image.LAW.pt",
+    "image.REPLAY.0.pt",
+    "image.REPLAY.1.pt",
+    "image.ACCUMULATED.pt",
+    "speech.ORIGINAL_STATE.pt",
+    "speech.FIRST.0.pt",
+    "speech.FIRST.1.pt",
+    "speech.LAW.pt",
+    "speech.REPLAY.0.pt",
+    "speech.REPLAY.1.pt",
+    "speech.ACCUMULATED.pt"
+  ],
+  "revision": {
+    "previous_candidate": {
+      "bytes": 4081,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_law_gradient_qualification_source_v2/QUALIFICATION_CANDIDATE_V2.json",
+      "sha256": "5f79f9d30e6fd6e92fb3126f379d55969d5613d651814fe064ec4b0025265172"
+    },
+    "previous_scientific_executions": 0,
+    "reason": "V3 records the actual model meter, scalar Trace and caller model-backward attempt/completion counters before and after each of the same six rejection callbacks. Each callback must reject with ValueError and leave all observed work unchanged. It removes hard-coded zero-call fields. No model, root, backward, threshold, sample, RNG seed or optimization step is added. Prior V1/V2 source-only versions remain preserved."
+  },
+  "schema": "hepta.global-law-gradient-qualification-source-candidate.v3",
+  "scientific_imports": 0,
+  "scientific_source_count": 22,
+  "source_freeze": {
+    "bytes": 5392,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_law_gradient_qualification_source_v3/SOURCE_FREEZE_V3.json",
+    "sha256": "69bb81e737a7f7594d0b0f18e44944671fad608f675df478d26417a08637768f"
+  },
+  "source_locations": {
+    "bytes": 9274,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_law_gradient_qualification_source_v3/SOURCE_LOCATIONS_V3.json",
+    "sha256": "1c5ac74fa5c1a6eb18675a42243225e595784047fc1217e8108662b6b68638e0"
+  },
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW"
+}
