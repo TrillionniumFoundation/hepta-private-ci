@@ -22,11 +22,17 @@ jobs:
       - name: Annotate locations with typos
         uses: codespell-project/codespell-problem-matcher@b80729f885d32f78a716c2f107b4db1025001c42 # v1.1.0
       - name: Codespell
-        uses: codespell-project/actions-codespell@8f01853be192eb0f849a5c7d721450e7a467c579 # v2.2
-        with:
-          ignore_words_file: .codespellignore
-          # These three exact V6 objects are compressed bytes or hash-bound payloads, not prose.
-          skip: ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            --volume "$GITHUB_WORKSPACE:/work:ro" \
+            --workdir /work \
+            --env PYTHONDONTWRITEBYTECODE=1 \
+            python:3.13-alpine sh -eu -c '
+              python -m pip install --disable-pip-version-check --no-cache-dir "codespell[toml]==2.4.3"
+              python scripts/check_codespell.py
+            '
 
       - name: Check for a clean worktree
         if: always() && !cancelled()

@@ -551,6 +551,69 @@ class FormatterScopeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "workspace edition missing"):
             FMT.rust_file_command("codex-rs/member/src/lib.rs", check=True)
 
+    def test_buildifier_preserves_canonical_and_vendored_starlark_in_both_scopes(self):
+        paths = [
+            "BUILD",
+            "package/BUILD.bazel",
+            "WORKSPACE",
+            "workspace/WORKSPACE.bazel",
+            "MODULE.bazel",
+            "third_party/demo/libcxx.BUILD.bazel",
+            "bazel/modules/wine.MODULE.bazel",
+            "rules/defs.bzl",
+            "rules/defs.bzl.oss",
+            "rules/extra.sky",
+            "rules/extra.sky.in",
+        ]
+        for path in paths:
+            self.write(path, 'filegroup(name = "fixture")\n')
+        expected = tuple(sorted(paths))
+        for check in (False, True):
+            with self.subTest(check=check):
+                full = FMT.buildifier_formatter_group(check=check)
+                (scoped,) = FMT.scoped_formatter_groups(paths, check=check)
+                self.assertEqual(full, scoped)
+                args = full.commands[0].args
+                self.assertEqual(args[args.index("-lint=off") + 1 :], expected)
+                self.assertIn("-mode=check" if check else "-mode=fix", args)
+
+    def test_buildifier_excludes_json_and_logs_in_both_scopes(self):
+        source = "package/BUILD.bazel"
+        evidence = [
+            "research/BUILD.json",
+            "research/BUILD.stdout.log",
+            "research/BUILD.stderr.log",
+            "records/WORKSPACE.json",
+            "records/WORKSPACE.stdout.log",
+            "records/WORKSPACE.stderr.log",
+        ]
+        self.write(source, 'filegroup(name = "fixture")\n')
+        for path in evidence:
+            self.write(path, '{"observed": true}\n')
+        before = {path: (self.root / path).read_bytes() for path in evidence}
+        for check in (False, True):
+            with self.subTest(check=check):
+                full = FMT.buildifier_formatter_group(check=check)
+                (scoped,) = FMT.scoped_formatter_groups(
+                    [source, *evidence], check=check
+                )
+                self.assertEqual(full, scoped)
+                args = full.commands[0].args
+                self.assertEqual(args[args.index("-lint=off") + 1 :], (source,))
+        self.assertEqual(
+            {path: (self.root / path).read_bytes() for path in evidence}, before
+        )
+
+    def test_evidence_only_changes_do_not_construct_buildifier_commands(self):
+        self.write("research/BUILD.json", '{"observed": true}\n')
+        self.write("research/BUILD.stdout.log", "build completed\n")
+        self.write("research/BUILD.stderr.log", "")
+        for check in (False, True):
+            with self.subTest(check=check):
+                self.assertEqual(
+                    FMT.scoped_formatter_groups(FMT.changed_paths(), check=check), ()
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
