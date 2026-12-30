@@ -17,6 +17,21 @@ python -B intent_field/field.py 'Find a movie theater for a show tonight' base
 
 [三路数字入口](standalone/README_ZH.md)接收轨迹、8×8 栅格和 8 kHz PCM16 的任意非空组合。权重能输出候选或拒绝，离线 HCU1 帧无执行权。英文入口区分七类，无法处理任意语言与请求。通过 base 与 both 选择父权重或局部修订，不能据此执行设备动作。
 
+## 多感官权重和闭环复验
+
+[小版](knowledge_stem/README_ZH.md)从自写笔画与音素生成 656,640 个 F32 键参数。它不使用前述旧入口的有监督声学读头。另有相同状态核和扩充读出的[三档版本](sensor_tiers/README_ZH.md)。最大版参数近十亿，任务仍只有十个数字。约 4 GB 权重块按代码重建，直接可读的[小型 Q24 权重](knowledge_distill/KEYS.i32.z.base64)与[读出示例](knowledge_distill/README_ZH.md)另行保存。
+
+|问题|证据|结论边界|
+|---|---|---|
+|扩大地址表是否增加能力|[0.1B 至 1B](sensor_tiers/README_ZH.md) · [一次扫描](sensor_tiers/ONESCAN_ZH.md)|1,700 条对齐正确 468 → 600，错位笔迹误接 22 → 67，未通过|
+|权重能否移植|[指令路径](simd_repeat/README_ZH.md) · [旧光学原键](address_export/README_ZH.md) · [整数读出](knowledge_hia/README_ZH.md)|原键可核验加载，Q24 存在翻转首选的反例|
+|能否形成手机或桌面命令|[双轮复测](modal_alarm/README_ZH.md) · [三路编辑](orbit_field/README_ZH.md) · [重组穷举](all_triples/README_ZH.md) · [预算上界](rank_collision/README_ZH.md)|命令结构正确也能传播识别错误，冲突时无自动执行资格|
+|手填声音能否被读回|[参数修订](voice_return/README_ZH.md) · [跨读头](voice_independent/README_ZH.md)|开发读头扰动 138/140，另一读头 83/140，未测人耳可懂度|
+|主干能读哪种接口|[序列和冻结](hcsq_bridge/README_ZH.md) · [十类合并](hcsq_digits/README_ZH.md)|Rust 切片可验证 8×48 输入及 1×384 读出，改形状要换身份，真实授权派发未测|
+|词序和位置决定什么|[流式](action_stream/README_ZH.md) · [多面板](joint_replay/README_ZH.md) · [新来源](mtop/README_ZH.md) · [作用域](scope_edit/README_ZH.md)|可重放 51,129 个前缀，截断前的结论仍可能改变|
+|HIA 成本和恢复边界|[标量](hia_loop/README_ZH.md) · [分组](hia_loop_batch/README_ZH.md) · [冷启动](hia_recovery/README_ZH.md) · [见证](hia_witness/README_ZH.md)|分组保留实际调用，慢于直接动态规划。两个本地存储同时回退仍可恢复已撤销输出|
+|模型切换后如何重放|[状态前缀](resume_edit/README_ZH.md) · [已撤回候选](live_rebind/README_ZH.md)|按已锁定模型输出重算变化后的后缀，不向真实应用写入|
+
 ## 证据导航
 
 |要核查的问题|实现和复验|主要限制|
