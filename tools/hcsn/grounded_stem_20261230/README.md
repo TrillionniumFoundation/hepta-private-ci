@@ -2,7 +2,20 @@
 
 **当前建议**　把输入驱动的双状态 HCSN 用作可编辑事件核。短动作使用从 0.1B 实体模型提取的读出。明确需要长期保持的信号采用带冲突和撤销检查的独立记忆。对精确访问记录保留集合对照，只在相同资源下有独立收益时才采用额外 θ 模态。至今未证明开放任务上的通用基座、全模态生成或持续递归自我改进。
 
-本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，审计主线为 [d055b89](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/d055b89b582a6d303f315ab3dfe557a8c530f313)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
+本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，审计主线已追至 [db55ef2](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/db55ef2e792dd03a86b890ce6ad3e177fbaa083f)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
+
+## 当前验收进度
+
+[阶段记录与未决项](CHECKPOINT_04H_ZH.md)保留迭代次序、计算范围和硬件切换。代码与失败证据均在本独立分支。完整数组按构造器与 SHA-256 重建。实验用的原始数据、设备文件和多 GB 权重未纳入版本库。
+
+| 最近推进 | 实际证据 |
+|---|---|
+| 直接赋权与分化 | [四语 60 类](MASSIVE_RESULTS_ZH.md)中 946 个事件的三档前向一致，四语全对 777/2,974 组，未达到 30%。[11 笔自编辑](PEER_RESULTS_ZH.md)在新分区多 41 个正确及 8 个错误，拒绝自动升级 |
+| 跨任务迁移 | [操作共享](BIND_RESULTS_ZH.md)在末批 46,056 条上多 117 个正确、少 662 个错分，但非目标 51 类多错 30 个。打乱同伴仍能取得更高收益。[新来源](ALARM_RESULTS_ZH.md)四面板均不及直接规则。[配对上界](ALARM_BOUND_ZH.md)证明两个英文面板上仅融合离散答案最多持平 |
+| HIA 基座 | [整行输入](hia_readout.md)及[只给地址](hia_readout_ids.md)均在 V9 内完成完整 60 类累加、排序与拒绝。后者全批 54,301,784 步，输入 368,448 个地址，2,763,360 个分数完全相同。仍由宿主处理文本，固定程序每条至多 8 个事件 |
+| 实际持久化 | [V3 原生复测](plastic_v3.md)中每笔日志及见证约为检查点的 9.95 倍。[V4 可逆表示](plastic_v4.md)和 [V5 写进程中断](plastic_v5.md)复核字节恢复。[双笔页](plastic_v5b.md)进程写入量约 3.37 倍，需要两笔一同确认，未验证断电或设备磨损 |
+| 语言到动作 | [Android 14 框架](mobile_next_report.md)按结构化输入 30/30 符合预期，写入后独立重开和恢复。独立出题的[首轮](mobile_next_nl_report.md)18/36，[次轮](mobile_next_nlx_report.md)29/36，旧版本在第二批同题为 21/36。第二轮仍有一笔误设真实测试文件和两题标签冲突，均撤销。未在实体手机上验证 |
+| 检查范围 | [测试清单](UNITTEST_REPLAY_ZH.md)逐项列出 393 个项目测试和 56 个上游测试。功能测试通过不改变以上失败结论。真实用户闭环、开放生成、全部角色准入与稳定递归升级均未通过 |
 
 ## 读者入口
 
@@ -15,7 +28,7 @@
 | HIA 执行到了哪一层 | [HIA V9](hia_action.py)执行整数动作选择，Q24 原生算子推进 θ 插值。[V11 原程序](hia_v11_full166.md)回归 56/56。[分段入口](hia_v11_segments.md)在单次原预算内推进至 16 步。大模型矩阵和宿主适配仍有 NumPy/Python 运算，166 系数的图也与三档 F32 图不同 |
 | 参数如何分裂、局部修改和回滚 | [参数场约束](literature.md)、[分片与读回](pft_paged.md)、[0.1B 原生代际包](native_cell_bundle.md)、[0.5B 和 1B 多页验证](native_paged.md)。三次本地提交均为 DENY_ALL。跨页目录是新增的实验实现，原版单清单仍受 1 GiB 限制 |
 | 与 Transformer 比有什么优势 | [匹配的因果对照](causal_transformer.md)、[带误差界的刷新](refresh.md)、[流式时间与持久状态](streaming_cost.md)、[标量优化](streaming_scalar.md)。HCSN 可保留定长状态和局部读出，原始模型在长时任务上先输给注意力。显式三值状态机也能解决该任务 |
-| 真实操作效果如何 | [0.1B 每步浏览器控制](LIVE_RESULTS_ZH.md)、[提取版](COMPACT_ZH.md)、[真人示范](human_controls.md)、[Android 记录](PIXEL_RESULTS_ZH.md)。没有访问真实用户账户或手机。浏览器结果只限离线任务，Android 回放有人工轨迹和指令 |
+| 真实操作效果如何 | [0.1B 每步浏览器控制](LIVE_RESULTS_ZH.md)、[提取版](COMPACT_ZH.md)、[真人示范](human_controls.md)、[Android 记录](PIXEL_RESULTS_ZH.md)。没有访问真实用户账户或手机系统。浏览器结果只限离线任务，Android 回放有人工轨迹和指令 |
 | 能否自行持续进化 | [编辑器跨代实验](transfer_zh.md)、[写字与识别的自编辑](PRACTICE_RESULTS_ZH.md)均显示收益有条件，尚未超过所有静态对照。正式发布必须与实验评估分开 |
 
 ## 最近可复核的结论

@@ -13,11 +13,13 @@ else:
 
 HERE = Path(__file__).resolve().parent
 PINNED = {
+    "ALARM_FROZEN.sha256": "c2dde97840d3b0e7efe29df20fca962c0c2ba390bf35a9b2efc9d16fda1b79ac",
     "ALIAS_FROZEN.sha256": "3e7a7bff36c4225c07562c680756991623fdcdfe8249654d06ec88abb37ccf19",
     "ALIAS_TRANSFER_FROZEN.sha256": "4d5cb7e58b52039af34ffe3c623b8438f0929f5213ed3a26158285d51c590dd8",
     "ANDROID_FROZEN.sha256": "0cca1bede86adea8b49c32a0c977ea2c018ef62a34bd82740e431904e5afbc85",
     "AUDIT_NDU.sha256": "9aa8905bc5cf955c8c8390f41ef9fbf858a65edaacff20ec27c464e75577bd33",
     "BILINGUAL_HOLDOUT.sha256": "e6861dcb50591cbd7d4ab6d09c905821ad78776c9b991a8b2ba2ecac96a4c467",
+    "BIND_FROZEN.sha256": "ce10c4a390dd9a2a680e0e28a394e6962f2ec328bb7a3d0a7a442e7aecb19c15",
     "BOUND_ACTION_FROZEN.sha256": "c42a58f56ea113c8b9ba782ce27fa74db66d31bdd4ac0bca4450d05b5da4b5fb",
     "BOUND_EVAL_FROZEN.sha256": "0a0ac264421c7f92c493f4c4469dd3f9cea4ad9fbdb64a6f4e41370c867ee4f5",
     "BYTE_LAW_FROZEN.sha256": "78124c783e24edb8e9e672ff54110bfad7353f608797be2d2312f38a17dd46e0",
@@ -37,8 +39,11 @@ PINNED = {
     "LANGUAGE_FROZEN.sha256": "c534423cb7942bd5ff79a29e2da0c4441c9b051b7c349d55ffcd877e3ee4a233",
     "LANGUAGE_HOLDOUT.sha256": "3b1f94a39b032b045d7016b1eba7c88240bf3b2ee7181559fff7d978516e1a96",
     "LIVE_FROZEN.sha256": "a238309bfe6fdb23500755950538f09b5384fd278b878b3534b01039445b66a7",
+    "MASSIVE_FROZEN.sha256": "a0e7a11683a33f9aa60a0c8518012bfc8641b9e541a5b3f1b61d55c31e6b6c69",
+    "MASSIVE_RESULTS.sha256": "dc32e97b9afb67632cba24582bab99143737aa025c9ec1bb864345b07aa9ee3b",
     "ORDER_FROZEN.sha256": "ce200ed9cf43783a761c2a9f21c36c35537434df61947e1940570841b5d7538c",
     "ORGAN_FROZEN.sha256": "ba20260c2ec7a09f9dc749f8997faa345d6251a671b041cfe403679f355c01a1",
+    "PEER_FROZEN.sha256": "1b9a1e755b74b10a11d285779d619e6e90d3a90b5183533300476e0501c9cd9f",
     "PEN_MATH_FROZEN.sha256": "d6117349793de919a42bc45d05c8b3d1370c18aaa536c8328f6037160a968d47",
     "PEN_MOTION_FROZEN.sha256": "67a18593e470372b4d9dccb6c5075785b8c536a8fa1577cad406bf1fba2e228e",
     "PEN_MOTION_V2_FROZEN.sha256": "29a10f300bc4f2b6ee14a9e7f4718f4b4e244d58a27bbfddaec95c718d345773",
@@ -57,12 +62,23 @@ PINNED = {
     "SPATIAL_FROZEN.sha256": "1ef35df3b7b84acabb1eb121516df0f650953aec723934b06cddbcafceedd664",
     "SPATIAL_HOLDOUT.sha256": "5520bf7c02e4f91aa2577b23738d47338c2f067e878852c8d0afb9c45fbf4e19",
     "action_fields.sha256": "28f87d888cd8569ea0285a1d990033c2145081ec809e425ada67f246d9bb969a",
+    "alarm_bound.sha256": "6924eacf0d371d48a01bee2df7ab9d3a666ec2cb7eba21883037127106af9127",
+    "alarm_release.sha256": "f2e2c7d13621b53016e93f7c4fae0c5e988f33df0f9779107b9e05a8c0796af5",
+    "bind_release.sha256": "1decb073b5374b7c5436521c2dcb34d11209e4f53af32b816acfaef3e7080e2a",
     "decision_port_sources.sha256": "5a00ed6b9449f39512883b6e31ce4c373e8f569322cc52d357b3f014e769bfed",
     "duet_frozen.sha256": "5490a87b8e4a402b027281e8942abbc0769e92bbb96e958375d123c921277d82",
     "group_risk_gsc_frozen.sha256": "2092604900ce1c6211f508ff658e010b50ccc95c26943bec2f8a538b5e16f0bd",
     "hia-vm-sources.sha256": "36bd0fbede185258591a3f4e38038729dd88c084b7f0074f9b0cdfcba8a7ba48",
+    "hia_readout.sha256": "1b063dc7767b0912f240ed861fc40a2b8fe47d7ad048fbb3f35901468861655c",
+    "hia_readout_ids.sha256": "c183f00b0124c14560a120c60677bf0ee044ecd042678f4e2999d5504ced568d",
     "hia_v11_sources.sha256": "110f993f33aafa85cc1108ee44204253820cf668ed65288ff9e7857d5607054f",
     "margin_frozen.sha256": "76e32aee628719cf8e11acf36c59d5733d29f47c86fdf5ac6eb2b3717df4a1fb",
+    "mobile_next_frozen.sha256": "928e3033eed159d64bf1f5e07d5210766c8b48223750ef19855e94efcbb4e9e8",
+    "mobile_next_nl_frozen.sha256": "a47aae19a15cc5193c72cdb4bd72ef59264c2e480bfe4e4c14a3d45eaa9fb508",
+    "mobile_next_nl_results.sha256": "58ef07df58f6b091dbba98e94d9d66cef6fe25cd6844c548b1468eabac7cfc10",
+    "mobile_next_nlx_frozen.sha256": "66a64ac9efbb15287a9d53f8de500d0becb91939baec645fd14b494a065e80f9",
+    "mobile_next_nlx_results.sha256": "2762e2927884bad6f2e76de65ce88254d65be1b5386e3cf15b50663332f5fea5",
+    "mobile_next_results.sha256": "b0117bc910f5cb5cd389326f151f0cbca04bdead0fac1eeb538d44f4f9fddc70",
     "morph_frozen.sha256": "f71ecbfe87f2ffa2b115f30870ae2a6ca8b28f5304160afe93b22f9d92bd5236",
     "mw.sha256": "ade06daacc853438fe310a4bf7a8fa5d113ffc7e57405908fd2579be2b310077",
     "nine_frozen.sha256": "838ca1ac2e791b94c78ee620df869f18213f679a2f5f0d28655a053a8a8f249c",
@@ -71,10 +87,16 @@ PINNED = {
     "organ_loop_results.sha256": "c37d80de9fa7daa2e6c43b0113bb4a86db31eb79db7310a286a31567cd1042a1",
     "organ_out_frozen.sha256": "8f1b9cb341b880e119086ec0faf4bb800f8f0f13e11bc7722ca3ff9653883077",
     "organ_out_results.sha256": "764f325d08923e5ff6092cad21cb7e67405688d256141fc7b155af3b9a73349d",
+    "peer_release.sha256": "73efcc5ac25923e03291b58acbd3deb96b8b0536d27f8bc68b164fecaee46107",
     "pen_frozen.sha256": "3e4024d7eab3c6e6ae79c7f5860686276f85c5ca9d6e4f524add204cbf3df97b",
     "plastic_fast.sha256": "c82a46a277583c7a11b0387c004c8be5065588aa3c592eb544fc40bf8994b6ec",
+    "plastic_v3.sha256": "8dc21f323c5fdd9717ad276fa9304563b35c07864752ebbe448893650b27940a",
+    "plastic_v4.sha256": "830dc74d7090985944fc719aaf951866fe7479f8943f05269b82829140a1ce5c",
+    "plastic_v5.sha256": "d4544791e1627e5429d3c6809170bf22907752e6cb6bfcd5e41655443d1685bd",
+    "plastic_v5b.sha256": "1ee49251aa3967b5a829cb3e7ec5bbfea03c1441dbce53fb48e4ea95973c9524",
     "role_audit_sources.sha256": "d38b2b98a3a138254df77d6894f9596c13f66989d1a9762c79a7ca044cb0bfb8",
     "speech_gate_frozen.sha256": "049f513b15a0f0269539cff8103c27b1abbb1b30c960338e88e1ce8ec93d91d0",
+    "unittest_inventory.sha256": "ad589621d305e3cfa3ce370cb0879fbb7f38fe5f39d4adf2cb09e67946398d32",
     "utter_frozen.sha256": "daf047f130829e837a0009bdc979649ceb773c6b17b2e862b69d3c60060752ed",
     "voice_frozen.sha256": "5c917c5badd61f4b659af8a7431c9c6c3b8bced6e4b48f467c280b76603decc9",
     "vowel_frozen.sha256": "c34e7b7007cf026af0423878cf62496aeb2635b33c2e121b5b6041ff6db772dc"
@@ -189,6 +211,41 @@ def verify(roots):
         veto.verify(old,veto.FINAL)
         veto.verify(new,veto.NEW)
         require(old["physical"]==new["physical"] and veto.tests(new)==4,"veto checks")
+    finally:
+        sys.path.pop(0)
+    # Published arithmetic and role traces. Imports are confined to local research code.
+    sys.path.insert(0,str(HERE))
+    try:
+        import verify_massive, verify_peer, verify_bind, verify_alarm, alarm_bound
+        import hia_readout_verify, hia_readout_ids_verify
+        import mobile_next_verify as views, mobile_next_nl_review as first
+        import mobile_next_nlx_eval as second, mobile_next_nlx_risk as impact
+        require(verify_massive.verify()["n"]==2974 and verify_massive.negative()==6,"four languages")
+        require(verify_peer.verify()==dict(commits=11,passed=False) and verify_peer.negative()==8,"peer edits")
+        require(verify_bind.verify()==[[4,0,1],46056,False,False] and verify_bind.negative()==8,"task transfer")
+        require(verify_alarm.verify()==dict(transfer=False,specialist=False) and verify_alarm.negative()==7,
+                "external sources")
+        require(alarm_bound.run()==load("alarm_bound.json"),"policy ceiling")
+        v9=hia_readout_verify.audit(load("hia_readout_results.json"),load("hia_readout_controls.json"))
+        ids=hia_readout_ids_verify.audit(load("hia_readout_ids_results.json"))
+        require(v9["rows"]==ids["rows"]==46056 and ids["weights"]==58920 and v9["scores"]==2763360,
+                "sixty-class VM")
+        data=load("mobile_next_results.json")
+        require(views.verify(data)["plans"]==30 and views.negatives(data)==6,"Android controls")
+        def materials(prefix):
+            return ((HERE/(prefix+"_predictions.json")).read_bytes(),(HERE/(prefix+"_blind.jsonl")).read_bytes(),
+                    load(prefix+"_scores.json"))
+        p,t,y=materials("mobile_next_nl")
+        require(first.review(p,t,y)==load("mobile_next_nl_checks.json"),"original mobile scoring")
+        p,t,y=materials("mobile_next_nlx")
+        require(second.evaluate(p,t,y["prediction_sha256"],y["reference_sha256"])==y,"second mobile scoring")
+        # The sensitivity report uses numeric case IDs as JSON object keys.
+        require(json.loads(json.dumps(impact.risk(p,t),allow_nan=False))==load("mobile_next_nlx_risk.json"),"mobile collision")
+        summary=load("unittest_summary.json")
+        manifest=HERE/"unittest_inventory.tsv"
+        ids=[line.split("\t") for line in manifest.read_text().splitlines()[1:]]
+        require(digest(manifest)==summary["inventory_sha256"] and summary["passed"]==len(ids)==
+                len({item[1] for item in ids})==449 and all(item[2]=="ok" for item in ids),"test list")
     finally:
         sys.path.pop(0)
     verify_refresh.verify()
