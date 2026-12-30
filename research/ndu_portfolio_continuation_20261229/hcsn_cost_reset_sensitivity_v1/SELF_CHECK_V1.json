@@ -1,0 +1,130 @@
+{
+  "schema": "natural.hcsn-cost-reset-paper-self-check.v1",
+  "status": "AUTHOR_PAPER_CHECKS_PENDING_INDEPENDENT_REVIEW",
+  "checks": [
+    {
+      "id": "S01",
+      "topic": "Source events",
+      "paper_check": "S1 is a mean-event integral; S2/S4 count batch times sequence; S3 events is a feature tensor."
+    },
+    {
+      "id": "S02",
+      "topic": "Clock",
+      "paper_check": "Internal per-channel dt is not host wall time or the old eight-plus-setup task clock."
+    },
+    {
+      "id": "S03",
+      "topic": "Current mechanism",
+      "paper_check": "Pinned code is deterministic affine scan without a sampled spike or guard-reset engine."
+    },
+    {
+      "id": "M01",
+      "topic": "Flow duration",
+      "paper_check": "Variable duration contributes terminal vector field times duration derivative; variable start times need their own term."
+    },
+    {
+      "id": "M02",
+      "topic": "Branch domain",
+      "paper_check": "C1 real-model assertions require valid branches; FP implementation and near expansion do not prove global differentiability."
+    },
+    {
+      "id": "M03",
+      "topic": "Event time",
+      "paper_check": "Differentiate guard along the moving event; denominator is sigma_t plus sigma_x f_minus."
+    },
+    {
+      "id": "M04",
+      "topic": "Saltation sign",
+      "paper_check": "Differentiate reset at the moving event then subtract f_plus times event-time derivative."
+    },
+    {
+      "id": "M05",
+      "topic": "Parameter reset",
+      "paper_check": "R_theta and sigma_theta are both present in Theta; R_t is present in Xi and Theta."
+    },
+    {
+      "id": "M06",
+      "topic": "Finite bound",
+      "paper_check": "A uniform transverse denominator and finite event bound control products; pointwise non-Zeno is insufficient for a uniform bound."
+    },
+    {
+      "id": "M07",
+      "topic": "Grazing",
+      "paper_check": "First root of (t-1)^2-theta has unbounded derivative as theta approaches zero; event charges may jump."
+    },
+    {
+      "id": "M08",
+      "topic": "Cost augmentation",
+      "paper_check": "Add z_dot=ell and z_plus=z_minus+kappa; moving-time cost term is kappa_t+kappa_x f_minus+ell_minus-ell_plus."
+    },
+    {
+      "id": "M09",
+      "topic": "Physical price",
+      "paper_check": "Known structural integer charges may be locally constant; unmeasured host prices and failed unknown work are not zero."
+    },
+    {
+      "id": "M10",
+      "topic": "Rare jump fee",
+      "paper_check": "The joint rare-jump net increment includes kappa inside its square under the stated risk contract."
+    },
+    {
+      "id": "M11",
+      "topic": "Boundary",
+      "paper_check": "A predictable reset is evaluated by its complete law, not a small-probability jump replacement."
+    },
+    {
+      "id": "M12",
+      "topic": "Probability derivative",
+      "paper_check": "Differentiating mu and second moment gives both alpha*dZ and eta*dp; coefficients sum to one under fixed profile."
+    },
+    {
+      "id": "M13",
+      "topic": "Implicit duration",
+      "paper_check": "Differentiate h_d(U)=Phi-d*c: include -d*Dc and -(c+rho*U+lambda*logcosh(U))*Dd."
+    },
+    {
+      "id": "M14",
+      "topic": "Expectations",
+      "paper_check": "Pathwise sensitivity requires dominated exchange; density differentiation additionally requires score and support conditions."
+    },
+    {
+      "id": "M15",
+      "topic": "Rate sensitivity",
+      "paper_check": "Fixed-feedback finite model has cooperative variational coefficients and forcing dq*psi-dc."
+    },
+    {
+      "id": "M16",
+      "topic": "Bound",
+      "paper_check": "The same row-sum comparison yields exp(-a0*t) and forcing convolution, for a fixed scalar direction."
+    },
+    {
+      "id": "M17",
+      "topic": "Policy ties",
+      "paper_check": "No ordinary argmax derivative is claimed at ties or when legal actions change."
+    },
+    {
+      "id": "I01",
+      "topic": "Failure and recovery",
+      "paper_check": "Restore does not refund prior computation; missing physical work and cost law remain unknown."
+    },
+    {
+      "id": "I02",
+      "topic": "Version",
+      "paper_check": "New law, task clock, parameters or cost schema needs a new generation binding; old requests retain old state."
+    },
+    {
+      "id": "I03",
+      "topic": "Scope",
+      "paper_check": "No new evaluator, runtime qualification, observed event law, native integration, calibrated q or natural-population optimum is asserted."
+    }
+  ],
+  "count": 23,
+  "numeric_evaluation_performed": false,
+  "new_qualification_budget": {
+    "model": 0,
+    "root": 0,
+    "signal_fixture": 0,
+    "event_sampling": 0,
+    "training": 0
+  }
+}
