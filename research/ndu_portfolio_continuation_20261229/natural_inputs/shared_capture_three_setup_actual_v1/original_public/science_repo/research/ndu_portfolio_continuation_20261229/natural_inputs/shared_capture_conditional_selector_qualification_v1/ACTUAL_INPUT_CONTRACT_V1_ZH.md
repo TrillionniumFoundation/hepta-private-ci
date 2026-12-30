@@ -1,0 +1,41 @@
+# 实际输入、模块布局及运行接口
+
+本文件仅定义一次后继资格可以接受的实际输入。当前data34采集、评分、bank/model generation及完整ACTUAL_INPUTS的真实封存由runtime另行交root；没有占位输出当实测的做法。
+
+## 科学源码布局
+
+执行时完整SOURCE_FREEZE中每件relative_path均须在同一science_repo下；不可改文件名/名义模块或sys.modules。新模块canonical目录是 research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_selector_qualification_v1。同repo包含已冻selector_v1 namespace的V2字节、data_v1、41个真实旧依赖。entry只添加这些实际目录，不复制新Binding/Trace/owner类。
+
+调用形式固定：
+
+    PYTHON -B REPO/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_selector_qualification_v1/qualify_selector.py --mode full --repo REPO --source-freeze SOURCE_FREEZE_V1.json --freeze-sha256 EXACT --inputs INPUT_ROOT --inputs-sha256 EXACT --output NEW_OUTPUT
+
+PYTHON必须是后续transport实际验证的3.12.3/CPU Torch2.9.1环境。四mode中crash/resume/score仅由full入口按源码调用，runtime不得另跑一份科学。入口output必须全新；crash/resume/score使用parent创建的唯一目录。恢复的db在recovery目录，fresh_inputs中只有policy元数据和9原资产，resume_config字节身份由parent传入；不能给fresh子进程重新规划权限。
+
+## ACTUAL_INPUTS.json
+
+严格键为 schema/files/data_source_sha256/selector_source_generation/model_family_generation/bank_canonical_digest/original_native_qualified/new_data_collection_and_scoring_qualified/science_execution_authorized。schema为 hepta.conditional-selector-actual-inputs.v1；data_source_sha256为248ef289ae44395f31eb1bc013a990169437b67501fc3d6d164bc37d113edc1d，selector generation为384ca841151c9cd948baf0a8111fa14bfbdf710e050a452a5038917e93e90dff。后3布尔只由实际先决与root执行批准后设true；它们不是独立证据，原receipt还须源码逐项核验。
+
+files为canonical相对路径→仅{bytes,sha256}。无..、绝对路径、重复键、symlink，bytes为正整数≤32MiB。父目录中除ACTUAL_INPUTS.json的最小35件是：
+
+- policy/POLICY_MANIFEST.json，policy下原6个PAST/IMAGE分split u8文件；其内容/名字必须与已准备policy manifest完全相同。
+- policy/model_assets/下原9件：INPUT_MANIFEST.json、ORIGINAL_THREE_INPUT_MANIFEST.json、VIDEO_INPUT_MANIFEST.json、CONTEXT_MANIFEST.json、DATA_MANIFEST.json、SEALED_SELECTION.json、image.pt、image.config.json、video.pt。不读取历史bear raw来冒充新capture。
+- terminal/SCORER_MANIFEST.json及原6个FUTURE/IMAGE分split u8文件。只允许隔离终端评分构造reader，或全部seal之后做完整字节hash。
+- train_bank.json，必须是原21行train独立文件。验证/测试evaluation.json不交部署estimator。
+- native/stochastic_finite_ndu_probe：23738064 B /16c438c52bee83a2459d6a69160c3bb1ee5e16b1080e5aafa8ef8f60e558aab2。
+- native_evidence/QUALIFICATION.json：8991 B /a7c4aaca0e8fc44dbafc18f82cf1c1b37c2a65c7623f8f8067cd6be05a3645b7。
+- native_evidence/FINAL_SCIENCE_RECEIPT.json：3130 B /356dd4d210c5ca931f32622476a749a614f66d09ac6e3cfe090a526a58665eba。
+- native_evidence/SOURCE_FREEZE.json：原source SHA7a6570cde3578b52daa0c821e11892f19a1e72f9edac1c14e2e70352cd57fc96，bytes从原件取得。
+- original_collection/COLLECTION_SEAL.json和COLLECTOR_RECEIPT.json，外部真实SHA，不是重建摘要。
+- original_collection/<原completed.directory>/CAPTURE_RESULT.json四件，严格按seal中bear/blackswan/bmx-trees/scooter-black映射。不能猜新目录名，full-prefix输出身份从这四原件读取。
+- original_scoring/SCORER_RECEIPT.json，原件深读只能发生在新选择seal之后，因为它含原validation/test标签。
+
+输入filemap与policy/terminal自身白名单相互约束。phase0只验证原native和原collection及政策元数据；付款之后factory独立核train_bank原bytes与canonical digest。bank_canonical_digest必须由原实际bank的同return_contract.canonical计算；model generation取原collection/modelpool，而非来源路径或numerical_only常量。最终全部文件再读回，禁止文件原地变化。
+
+## 审计之间的边界
+
+全部新选择/真实轨迹seal之前，不能导入qualification_reference、数值oracle或当前future目标；源码参考只在函数内延后导入。postseal数值audit会读原train loss bits，prefix scorer会读原future，二者只写审计结果，不更改任何已封存计划、阈值、权重、cell、来源或数据划分。恢复使用原已付计划，不读取bank或调用native。原数据collection/scoring过程不在本资格内重做。
+
+## 上界与不兼容处理
+
+原ELF单件超过普通云private4MiB帽，不能切分该binary来规避。本包不能直接套此前小型Colab公共包或声称所有平台兼容。source包、输入、原输出及失败证据均须在一次正式运输合同内；本轮source不启动provider，也不修改旧profile。如果必要实际先决缺失或路线不满足真实cgroup/单件cap，保持未执行并由root/runtime处理具体阻断。

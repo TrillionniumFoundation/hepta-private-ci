@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.moment-residual-declared-scope.v1",
+  "status": "SOURCE_ONLY",
+  "profile": "original M4 recorded binary64 delta1/rho/lambda/beta; rate 1/32",
+  "exact_input_numerator_denominator_bits": 256,
+  "maximum_nodes": 127,
+  "maximum_actions": 64,
+  "maximum_children": 8,
+  "maximum_actions_per_node": 4,
+  "maximum_depth": 4,
+  "early_leaves_allowed": true,
+  "per_call_core_attempt_cap": 8192,
+  "per_shared_deadline_seconds": 120,
+  "per_call_arithmetic_caps": {
+    "inverse_calls": 64,
+    "inverse_point_calls": 128,
+    "inverse_iterations": 16384,
+    "h_evaluations": 16448,
+    "cosh_series_terms": 1315840,
+    "log_series_terms": 2105344,
+    "integer_square_root_calls": 98944
+  },
+  "qualification_entry_exists": false,
+  "transport_or_RUN_exists": false,
+  "candidate_imports": 0,
+  "candidate_calls": 0,
+  "reference_roots": 0,
+  "native_or_neural_calls": 0,
+  "natural_population_coverage": null,
+  "actual_host_fee": null,
+  "authority": "DENY_ALL",
+  "conditional_inputs": [
+    "true continuation moments of one complete frozen critic",
+    "all actual successor states covered by the declared children",
+    "same fixed legal actions, profile and task",
+    "known leaf payoff bounds and deterministic fee bounds"
+  ],
+  "not_implemented": [
+    "confidence radius dataflow",
+    "natural calibration",
+    "owner transaction",
+    "random fee law",
+    "critic training",
+    "data collection"
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "actual_storage": {
+    "maximum_bytes": 4194304,
+    "physical_database_size_is_not_retained_payload_bytes": true,
+    "retained_bytes": 1381,
+    "snapshot_bytes": 1381,
+    "unacknowledged_emission_bytes": 0
+  },
+  "joint_history": [],
+  "meter": {
+    "dense_macs": 0,
+    "events": 0,
+    "neural_calls": 0
+  },
+  "native_history": [],
+  "process_local_physical_by_kind": {
+    "image": {
+      "dense_macs": 0,
+      "events": 0,
+      "neural_calls": 0
+    },
+    "video": {
+      "dense_macs": 0,
+      "events": 0,
+      "neural_calls": 0
+    }
+  },
+  "view": {
+    "controller": {
+      "catalog_identity": "baa75300db18b27d2662d4cc9d865e2a34896ea3160dd807c066d1ca6d7ec568",
+      "declared_charged_fee_ticks": 0,
+      "execution_generation": "70caf7de7f49d1af8c334f3d112a23c6d75365ce2bc05d3a3a58e63de233e8ac",
+      "member_digests": null,
+      "objective_digest": "305315b24241580934432bfa107a6bed4e15e65c1b9bd90d628fb531e5ad755e",
+      "original_decoder_family": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+      "phase": "NEW",
+      "planner_identity": "a8eff0c4469690122d07fff63a6372c9a45ebf59ba2cce875e134e7b392877f5",
+      "policy": "fixed_direct_copy4",
+      "profile": "hepta.copy-three-paid-setup.v1",
+      "schema": "hepta.joint-controller-state.v1",
+      "slot": 0,
+      "source_generation": "0961f0331f5dda83744b3622299c807106e387463a37755711712b42e25fe7c4",
+      "storage_proof_digest": null,
+      "storage_proof_json": null,
+      "value_digest": null,
+      "value_json": null
+    },
+    "failed": false,
+    "frontiers": {
+      "controller": {
+        "epoch": 0,
+        "process_id": "controller",
+        "revision": 0,
+        "run_id": "copy-three",
+        "state_digest": "73d6d040d3a2fa7282a23dd0357d6467729fffbfde6503093df82ca1b2a14397"
+      },
+      "image": {
+        "epoch": 0,
+        "process_id": "image",
+        "revision": 0,
+        "run_id": "copy-three",
+        "state_digest": "f30f5237476600998877cc9c1be57923a1bea65f2405359ff17ad458d2ac57f6"
+      },
+      "video": {
+        "epoch": 0,
+        "process_id": "video",
+        "revision": 0,
+        "run_id": "copy-three",
+        "state_digest": "e3417e6c661ae4e42919be715400fdcc892a35d48aa89d3cd9c24f4c8add1b36"
+      }
+    },
+    "members": {
+      "image": {
+        "action_index": 0,
+        "digest": "f30f5237476600998877cc9c1be57923a1bea65f2405359ff17ad458d2ac57f6",
+        "history_count": 0,
+        "phase": "NEW"
+      },
+      "video": {
+        "action_index": 0,
+        "digest": "e3417e6c661ae4e42919be715400fdcc892a35d48aa89d3cd9c24f4c8add1b36",
+        "history_count": 0,
+        "phase": "NEW"
+      }
+    },
+    "owner": {
+      "events": [
+        {
+          "kind": "create_joint_run",
+          "payload": {
+            "coordinator": "controller",
+            "limits": {
+              "dense_macs": 2506240,
+              "events": 476,
+              "neural_calls": 10,
+              "output_bytes": 52288
+            },
+            "maximum_retained_bytes": 4194304
+          },
+          "process_id": null,
+          "run_id": "copy-three",
+          "sequence": 1
+        },
+        {
+          "kind": "register_state",
+          "payload": {
+            "frontier": {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 0,
+              "run_id": "copy-three",
+              "state_digest": "73d6d040d3a2fa7282a23dd0357d6467729fffbfde6503093df82ca1b2a14397"
+            },
+            "payload_bytes": 871,
+            "payload_digest": "0acad0f31930eed6a3b94af9a3d8f263c176e52933fda1d4acb9d168742868ef"
+          },
+          "process_id": "controller",
+          "run_id": "copy-three",
+          "sequence": 2
+        },
+        {
+          "kind": "register_state",
+          "payload": {
+            "frontier": {
+              "epoch": 0,
+              "process_id": "image",
+              "revision": 0,
+              "run_id": "copy-three",
+              "state_digest": "f30f5237476600998877cc9c1be57923a1bea65f2405359ff17ad458d2ac57f6"
+            },
+            "payload_bytes": 259,
+            "payload_digest": "f407ca8b055920b7948db5266354869d5c5ad7cdf3339921250e3a560489dc3c"
+          },
+          "process_id": "image",
+          "run_id": "copy-three",
+          "sequence": 3
+        },
+        {
+          "kind": "register_state",
+          "payload": {
+            "frontier": {
+              "epoch": 0,
+              "process_id": "video",
+              "revision": 0,
+              "run_id": "copy-three",
+              "state_digest": "e3417e6c661ae4e42919be715400fdcc892a35d48aa89d3cd9c24f4c8add1b36"
+            },
+            "payload_bytes": 251,
+            "payload_digest": "ac2193b09d07d8099493a76f9361258f387fba7bae3de1f6817ddc420dd7d576"
+          },
+          "process_id": "video",
+          "run_id": "copy-three",
+          "sequence": 4
+        }
+      ],
+      "operations": [],
+      "processes": [
+        {
+          "actions": [
+            "cleanup",
+            "close",
+            "dispatch",
+            "setup",
+            "wait"
+          ],
+          "binding": {
+            "legal_actions_digest": "9628053e1678315b447eb95cdc8b61e71f23b9979dad090d1ba46881ad290a76",
+            "model_generation": "70caf7de7f49d1af8c334f3d112a23c6d75365ce2bc05d3a3a58e63de233e8ac",
+            "objective_digest": "305315b24241580934432bfa107a6bed4e15e65c1b9bd90d628fb531e5ad755e",
+            "resource_profile_digest": "d56c9f5e7b7fe5ecf961740cc1f732e4404131a6859a8ee0cfe26982faafd99a",
+            "support_digest": "fbe58dbd5c72abe9efbbef6424b74854203642ee46fbeb400a5bb31e6350ed8d"
+          },
+          "epoch": 0,
+          "pending_operation": null,
+          "process_id": "controller",
+          "revision": 0,
+          "run_id": "copy-three",
+          "state_digest": "73d6d040d3a2fa7282a23dd0357d6467729fffbfde6503093df82ca1b2a14397",
+          "status": "active"
+        },
+        {
+          "actions": [
+            "initialize",
+            "readout",
+            "stop"
+          ],
+          "binding": {
+            "legal_actions_digest": "c758fd86015a1b87a6a5d22a5476180736928cbd425036deec6538e7497bd328",
+            "model_generation": "70caf7de7f49d1af8c334f3d112a23c6d75365ce2bc05d3a3a58e63de233e8ac",
+            "objective_digest": "305315b24241580934432bfa107a6bed4e15e65c1b9bd90d628fb531e5ad755e",
+            "resource_profile_digest": "d56c9f5e7b7fe5ecf961740cc1f732e4404131a6859a8ee0cfe26982faafd99a",
+            "support_digest": "125b5b9e1b749bc8c570044362f858ac31161b4d2a884ec840d08c96fc7bf794"
+          },
+          "epoch": 0,
+          "pending_operation": null,
+          "process_id": "image",
+          "revision": 0,
+          "run_id": "copy-three",
+          "state_digest": "f30f5237476600998877cc9c1be57923a1bea65f2405359ff17ad458d2ac57f6",
+          "status": "active"
+        },
+        {
+          "actions": [
+            "advance",
+            "initialize",
+            "readout",
+            "stop"
+          ],
+          "binding": {
+            "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+            "model_generation": "70caf7de7f49d1af8c334f3d112a23c6d75365ce2bc05d3a3a58e63de233e8ac",
+            "objective_digest": "305315b24241580934432bfa107a6bed4e15e65c1b9bd90d628fb531e5ad755e",
+            "resource_profile_digest": "d56c9f5e7b7fe5ecf961740cc1f732e4404131a6859a8ee0cfe26982faafd99a",
+            "support_digest": "50f2518782a025211e6d222ba793cf40e8f501efe629d069cea27bd189d10f4d"
+          },
+          "epoch": 0,
+          "pending_operation": null,
+          "process_id": "video",
+          "revision": 0,
+          "run_id": "copy-three",
+          "state_digest": "e3417e6c661ae4e42919be715400fdcc892a35d48aa89d3cd9c24f4c8add1b36",
+          "status": "active"
+        }
+      ],
+      "run": {
+        "initial": {
+          "dense_macs": 2506240,
+          "events": 476,
+          "neural_calls": 10,
+          "output_bytes": 52288
+        },
+        "maximum_operations": 32,
+        "objective": "305315b24241580934432bfa107a6bed4e15e65c1b9bd90d628fb531e5ad755e",
+        "remaining": {
+          "dense_macs": 2506240,
+          "events": 476,
+          "neural_calls": 10,
+          "output_bytes": 52288
+        },
+        "run_id": "copy-three",
+        "used_operations": 0
+      }
+    },
+    "pending": null,
+    "raw_attempts": {
+      "image": 0,
+      "video": 0
+    },
+    "raw_returns": {
+      "image": 0,
+      "video": 0
+    }
+  }
+}
