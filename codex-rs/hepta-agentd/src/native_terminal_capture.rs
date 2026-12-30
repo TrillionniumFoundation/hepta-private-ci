@@ -74,8 +74,29 @@ impl SharedTerminalRuntimeOwnerV1 {
             .read_source(&prepared.policy_id)
             .await
             .map_err(|error| Error::CaptureRefused(Box::new(error.into())))?;
-        let append = self
-            .learning
+        let append = self.append_native_terminal(
+            &source,
+            &prepared,
+            signed,
+            state,
+            cancellation,
+            || SharedTerminalClockV1::NativeMilliseconds.now().map_err(Error::from),
+        )?;
+        self.revalidate_native_capture_ack(&prepared, append).await
+    }
+
+    // Keep the clock read inside the existing writer boundary. The native entry
+    // always supplies the real millisecond clock; no wire request selects time.
+    fn append_native_terminal(
+        &self,
+        source: &SharedExperienceUseV1,
+        prepared: &PreparedNativeTerminalCaptureV1,
+        signed: SignedNativeTerminalOutcomeV1,
+        state: &AgentdState,
+        cancellation: &CancellationToken,
+        clock: impl FnOnce() -> Result<u64, Error>,
+    ) -> Result<AppendReceipt, Error> {
+        self.learning
             .with_writer(|writer| -> Result<AppendReceipt, Error> {
                 let admission = (|| -> Result<u64, Error> {
                     Self::require_admission(state, cancellation)?;
@@ -89,7 +110,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                         return Err(Error::Binding("native capture ledger owner changed"));
                     }
                     let current = bind_current_source(
-                        &source,
+                        source,
                         prepared.binding.observation.clone(),
                         &prepared.decision,
                         event,
@@ -102,7 +123,14 @@ impl SharedTerminalRuntimeOwnerV1 {
                         native_terminal_outcome_relation_payload_v1(&current, &signed.outcome)?;
                     // Both signatures are checked using the same live owner's trust.
                     // Sample after Memory I/O, writer acquisition and witness reads.
-                    let now = SharedTerminalClockV1::NativeMilliseconds.now()?;
+                    let now = clock()?;
+                    // A Replay grant may expire while this writer lock is pending.
+                    // Reuse the same fresh clock sample as the signature/append check.
+                    let seconds = i64::try_from(now / 1_000)
+                        .map_err(|_| Error::Binding("native capture Unix seconds"))?;
+                    source
+                        .revalidate_time_window(seconds)
+                        .map_err(crate::SharedTerminalCellError::from)?;
                     let verifier = writer.verifier();
                     let observer = verifier
                         .verify(
@@ -135,8 +163,16 @@ impl SharedTerminalRuntimeOwnerV1 {
                     now,
                 )?)
             })
-            .map_err(|error| Error::CaptureRefused(Box::new(error.into())))??;
+            .map_err(|error| Error::CaptureRefused(Box::new(error.into())))?
+    }
 
+    // Preserve an already committed acknowledgement if the source changes
+    // after append. This phase never retries or invents a second outcome.
+    async fn revalidate_native_capture_ack(
+        &self,
+        prepared: &PreparedNativeTerminalCaptureV1,
+        append: AppendReceipt,
+    ) -> Result<AppendReceipt, Error> {
         let post_source = self.replay.read_source(&prepared.policy_id).await;
         let unchanged = post_source
             .as_ref()
@@ -224,3 +260,7 @@ fn bind_current_source(
     native_terminal_capture_payload_v1(&binding)?;
     Ok(binding)
 }
+
+#[cfg(test)]
+#[path = "native_terminal_capture_expiry_tests.rs"]
+mod expiry_tests;

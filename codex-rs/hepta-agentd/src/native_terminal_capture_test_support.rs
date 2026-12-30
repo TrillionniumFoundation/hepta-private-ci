@@ -27,7 +27,7 @@ use super::super::support::decision;
 use super::super::support::digest;
 use super::super::support::id;
 
-pub(super) struct Capture {
+pub(crate) struct Capture {
     pub fixture: Fixture,
     pub source: SharedExperienceUseV1,
     pub access: CognitiveAccess,

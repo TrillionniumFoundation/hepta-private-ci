@@ -29,3 +29,17 @@
 原始四 seed 实验输入清单的 28 项中，11 项匹配、17 项缺失。执行器控制已运行，原始四 seed 模型实验尚未运行。二阶统计无法恢复所需四阶矩的反例已单独给出。
 
 下一记录应包含实际统一源码 SHA、完整原生测试输出、修复情况及远端回读结果。所有尚未满足的端到端采用、真实用户增益、跨来源收益和全模型训练结论保持待验证。
+
+## 2026-12-30：跨代载荷、多来源发布与写入前许可复验组合
+
+本组合在固定锚点 campaign 上接入三项实际源码：
+
+- `5be95c4cb85c089b078c87eb733cf929fbc2e3dc`：独立 campaign 载荷格式，支持 g7 固定锚点对应 g8/g9 后继权重与 g10 空统计恢复；保持原 ridge 载荷格式不变。
+- `a71b086c95251cc3734a33c0b5306f03e4ee139c`：真实 LearningArtifactOwnerService 的 prepare_campaign/load_campaign；逐一绑定全部保留分区来源，manifest 还保留原锚点 A0；复用原 CURRENT、冷加载、预测前撤回检查与历史 ACK 路径。
+- `1fb23ea54a20f6d3396441f79c2029603c812a35`：Native terminal capture 在取得实际 writer lock 后、append 前，以同一次真实时钟读数复验来源许可到期。原 append 后来源复核及已写入 ACK 处理保持。
+
+组合方式：以 a71b086 的真实 Git tree 为基础加入 1fb23ea 的 6 个精确 blob。两个增量的文件集合不相交；没有手写替代实现。此提交保持两个分支的实际祖先记录。
+
+新增原生回归包括 campaign 载荷 6 项、真实 campaign 发布 3 项、来源到期 3 项，并继续保留原单步发布与 trajectory 发布回归。具体通过数量以最终 native test 日志为准；本次组合时这些 Rust 回归尚未执行。独立 Mac 暂存目录的 just fmt 成功仅说明格式化执行完成，不说明编译或测试通过。
+
+所有来源摘要仍只是绑定信息；原始来源授权、Replay 许可、独立评估、最终效果授权仍由既有 host owner 提供。删除 A/B 增量后恢复的 head 保留 A0 来源与 DatasetDerived，不因空统计而获取独立数据来源资格。

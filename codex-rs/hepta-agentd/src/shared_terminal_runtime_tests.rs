@@ -382,7 +382,7 @@ mod training;
 mod historical;
 
 #[path = "native_terminal_capture_tests.rs"]
-mod capture;
+pub(crate) mod capture;
 
 #[path = "cross_owner_terminal_relation_tests.rs"]
 mod cross_owner_relation;
