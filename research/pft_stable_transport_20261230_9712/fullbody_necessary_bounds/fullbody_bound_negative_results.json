@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.fullbody_bound.synthetic_controls.v1",
+  "passed": true,
+  "checks": [
+    {
+      "name": "log54_is_not_necessary_for_target_point9",
+      "passed": true
+    },
+    {
+      "name": "six_log9_margins_are_not_sufficient",
+      "passed": true
+    },
+    {
+      "name": "unit_gelu_lipschitz_shortcut_is_false",
+      "passed": true
+    },
+    {
+      "name": "absolute_margin_encloses_independent_gelu_intervals",
+      "passed": true
+    },
+    {
+      "name": "contrast_change_encloses_independent_gelu_intervals",
+      "passed": true
+    },
+    {
+      "name": "directional_absolute_bound_is_no_worse_than_frobenius",
+      "passed": true
+    },
+    {
+      "name": "directional_contrast_bound_is_no_worse_than_frobenius",
+      "passed": true
+    },
+    {
+      "name": "different_sample_anchors_break_absolute_margin_inference",
+      "passed": true
+    },
+    {
+      "name": "changing_head_is_outside_fixed_head_bound",
+      "passed": true
+    }
+  ],
+  "check_count": 9,
+  "source_sha256": "078bd22077a2f10a4f372a93d54c8887be9afa3b3835702d934ff779363ff1ed",
+  "helper_sha256": "68b6d5e3aabb6a446dfbd5adad132055331586df2c176f4e53cde4563f6a7dd6",
+  "real_model_inputs_read": false,
+  "model_forwards": 0,
+  "new_candidates": 0,
+  "notes": {
+    "anchor_control": "Same feature and same body but arbitrary per-sample offsets 1 and 0 give margin1 despite zero feature distance.",
+    "head_control": "With fixed body, changing a zero head to1 creates positive GELU(1)-GELU(0) margin; a fixed-zero-head impossibility does not constrain head edits."
+  }
+}

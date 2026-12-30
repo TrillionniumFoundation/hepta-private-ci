@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.fullbody_margin_bounds.v1",
+  "source_sha256": "4f1b0e0e249173e04b1776cf9dfe5b10486e6fd6dbeb1ee778faecfa36b70d02",
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "helper_sha256": "68b6d5e3aabb6a446dfbd5adad132055331586df2c176f4e53cde4563f6a7dd6",
+  "pair_selection": "Minimum exact squared feature distance among the 36 historical target/competitor pairs; lexicographic tie break. No candidate optimization.",
+  "examined_pairs": 36,
+  "selected_pair_identifiers_public": false,
+  "global_gelu_slope_upper": "113/100",
+  "verified_sup_abs_derivative_upper": 1.128904145185155,
+  "norm_intervals": {
+    "head": {
+      "lower": 0.4164939674080408,
+      "upper": 0.41649396740804084
+    },
+    "body_frobenius": {
+      "lower": 19.57854017297725,
+      "upper": 19.578540172977252
+    },
+    "feature_difference": {
+      "lower": 0.1252617608314303,
+      "upper": 0.12526176083143034
+    },
+    "body_feature_difference": {
+      "lower": 0.40316352133231703,
+      "upper": 0.4031635213323171
+    },
+    "target_feature": {
+      "lower": 26.367801864389662,
+      "upper": 26.367801864389666
+    },
+    "competitor_feature": {
+      "lower": 26.36592592240857,
+      "upper": 26.365925922408575
+    }
+  },
+  "real_baseline_margin_interval": {
+    "lower": 0.025908481106589453,
+    "upper": 0.025908481106589457
+  },
+  "threshold_meaning": {
+    "log9": "Necessary for target probability at least 0.9 against each competitor; not sufficient.",
+    "log54": "Required for the exact 0.9 versus six uniform 0.1/6 probabilities; not necessary for arbitrary 0.9 target probability."
+  },
+  "fullbody_frobenius_necessary_radii": {
+    "log9": {
+      "absolute_frobenius_lower": 17.6922651669018,
+      "absolute_direction_lower": 34.052237129945695,
+      "contrast_frobenius_lower": 0.08028515333709281,
+      "contrast_direction_lower": 0.4525959079834428,
+      "strongest_listed_lower": 34.052237129945695,
+      "strongest_relative_to_original_fullbody_lower": 1.739263337771494
+    },
+    "log54": {
+      "absolute_frobenius_lower": 48.085297851091156,
+      "absolute_direction_lower": 64.44526981413505,
+      "contrast_frobenius_lower": 0.1462905164452207,
+      "contrast_direction_lower": 0.7881602302965471,
+      "strongest_listed_lower": 64.44526981413505,
+      "strongest_relative_to_original_fullbody_lower": 3.2916279377705537
+    }
+  },
+  "all_bounds_retained_including_weak_or_zero": true,
+  "private_witness": {
+    "file": "fullbody_margin_bounds.private.json",
+    "sha256": "ff2aeaea248a7fdd30576efd758d1d82f6da72749cab97eb7a54d3e9d3dd1f80"
+  },
+  "scope": "Any full 768x768 body weight edit, fixed exact stored-real head/bias, captured F32 H1 interpreted as real vectors. Not a native-floating guarantee, not a head-edit bound, not a global optimality statement.",
+  "native_or_encoder_forwards": 0,
+  "new_candidates": 0,
+  "protocol_modified": false,
+  "mathematical_baseline_interval_evaluations": 1536,
+  "wall_seconds": 57.93704622399673,
+  "peak_rss_kib": 53824
+}
