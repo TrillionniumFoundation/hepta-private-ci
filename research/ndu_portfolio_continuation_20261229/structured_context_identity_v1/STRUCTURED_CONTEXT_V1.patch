@@ -1,0 +1,94 @@
+--- context_stream_v1/context_stream.py
++++ structured_context_v1/structured_context_stream.py
+@@ -1,4 +1,4 @@
+-"""Source-only prototype of one encoding and actual cached HCSN state steps.
++"""Structured encoder memory and zero-initialized persistent residual context.
+ 
+ Uses a caller-loaded, exact pinned original image/speech model. No owner, optimizer,
+ serialization, native authority, or quality claim is implemented here.
+@@ -31,7 +31,7 @@
+ 
+ 
+ class ContextHead(nn.Module):
+-    """Ordered fixed-size context compression; initialization is explicitly seeded."""
++    """Zero-initialized residual context; original per-event embeddings are retained."""
+     def __init__(self, kind, seed):
+         super().__init__()
+         if kind not in PROFILE or type(seed) is not int or not 0 <= seed < 2**31:
+@@ -41,6 +41,10 @@
+         with torch.random.fork_rng(devices=[]):
+             torch.manual_seed(seed)
+             self.linear = nn.Linear(self.steps*32, 32, device="cpu", dtype=torch.float64)
++            with torch.no_grad():
++                self.linear.weight.zero_()
++                self.linear.bias.zero_()
++        self.initialization = "zero_residual_context_v1"
+ 
+     def forward(self, embedding, mask):
+         if (not finite64(embedding) or tuple(embedding.shape[1:]) != (self.steps,32) or
+@@ -77,6 +81,8 @@
+             raise ValueError("original active allocation")
+         self.events, self.poisoned, self.encoded = [], False, False
+         self.slot, self.context, self.states, self.valid_steps = 0, None, None, None
++        self.embedding = None
++        self._embedding_version = None
+         self._versions = None
+         self._context_version = None
+         self._state_versions = None
+@@ -107,6 +113,8 @@
+                 raise ValueError("parameters changed within one context episode")
+             if self.context is not None and (id(self.context),self.context._version) != self._context_version:
+                 raise ValueError("context was changed in place")
++            if self.embedding is not None and (id(self.embedding),self.embedding._version) != self._embedding_version:
++                raise ValueError("retained encoder memory was changed in place")
+             if self.states is not None and tuple((id(v),v._version) for pair in self.states for v in pair) != self._state_versions:
+                 raise ValueError("fast state was changed outside the stream")
+             if self.valid_steps is not None and (id(self.valid_steps),self.valid_steps._version) != self._length_version:
+@@ -154,11 +162,16 @@
+                 raise ArithmeticError("context shape/domain")
+             states = tuple((torch.full_like(context,.5),torch.full_like(context,.5)) for _ in range(2))
+             self.context, self.states = context, states
++            self.embedding = embedded
++            self._embedding_version = (id(embedded),embedded._version)
+             self.valid_steps, self.slot, self.encoded = lengths.clone(), 0, True
+             self._versions, self._context_version = self._version(), (id(context),context._version)
+             row.update(declared_dense_macs_for_completed_call=batch*self.steps*(self.input_dim*32+32*32),
+                        original_projection_calls=1, context_head_calls=1,
+                        context_tensor_bytes=context.numel()*context.element_size(),
++                       retained_embedding_tensor_bytes=embedded.numel()*embedded.element_size(),
++                       retained_encoder_memory_bytes=(embedded.numel()+context.numel())*8,
++                       initialization=self.head.initialization,
+                        fast_state_tensor_bytes=sum(v.numel()*v.element_size() for pair in states for v in pair))
+             return context
+         return self._invoke("encode",compute)
+@@ -170,7 +183,8 @@
+             batch = self.context.shape[0]
+             row["kernel_started"] = True
+             hidden, proposed, caches = self.model.stem._forward_blocks(
+-                self.context[:,None,:], self.states, True, None, "sequential")
++                self.embedding[:,self.slot:self.slot+1,:] + self.context[:,None,:],
++                self.states, True, None, "sequential")
+             if len(proposed) != 2:
+                 raise ArithmeticError("two actual HCSN state pairs required")
+             active = (self.slot < self.valid_steps)[:,None]
+@@ -183,7 +197,9 @@
+             self.slot += 1
+             row.update(declared_dense_macs_for_completed_call=batch*2*4*32*32, original_block_calls=2,
+                        completed_block_events=batch*2, context_read_elements=batch*32,
+-                       context_read_bytes=batch*32*8)
++                       context_read_bytes=batch*32*8,
++                       embedding_read_elements=batch*32, embedding_read_bytes=batch*32*8,
++                       residual_add_elements=batch*32)
+             return dict(states=self.states, hidden=hidden, block_cache=caches, slot=self.slot)
+         return self._invoke("advance",compute)
+ 
+@@ -209,7 +225,8 @@
+             self.states = tuple((torch.full_like(self.context,.5),torch.full_like(self.context,.5)) for _ in range(2))
+             self.slot = 0
+             row.update(declared_dense_macs_for_completed_call=0, context_reencoded=False,
++                       retained_embedding_reencoded=False,
+                        state_elements_allocated=4*self.context.numel(),
+                        zero_dense_macs_does_not_mean_zero_host_or_memory_cost=True)
+             return self.states
+-        return self._invoke("reset_fast_preserve_C",compute)
++        return self._invoke("reset_fast_preserve_encoder_memory",compute)
