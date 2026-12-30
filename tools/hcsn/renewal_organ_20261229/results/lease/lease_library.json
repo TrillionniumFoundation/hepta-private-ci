@@ -1,0 +1,29 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked",
+    "-p",
+    "codex-hepta-neuron",
+    "--lib",
+    "--",
+    "--test-threads=4"
+  ],
+  "counts": {
+    "FAILED": 0,
+    "ignored": 0,
+    "ok": 383
+  },
+  "exit_code": 0,
+  "failed": [],
+  "locked": {
+    "witness::lease_locked_tests::lease_locked_clean_is_read_only": "ok",
+    "witness::lease_locked_tests::lease_locked_finds_bad_early_record_despite_cached_tip": "ok",
+    "witness::lease_locked_tests::lease_locked_finds_lost_bytes_despite_cached_tip": "ok"
+  },
+  "summary": [
+    "test result: ok. 383 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 73.21s"
+  ]
+}

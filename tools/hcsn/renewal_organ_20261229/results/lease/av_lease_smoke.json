@@ -1,0 +1,136 @@
+{
+  "corrupt": {
+    "changed_row": "JournalCorrupt",
+    "cut": "JournalCorrupt",
+    "missing_ack": "CommitUncertain",
+    "missing_history": "AcknowledgedHistoryMissing"
+  },
+  "crash": [
+    {
+      "child": 1,
+      "committed": 3,
+      "confirmed_macs": 189,
+      "contender": null,
+      "fresh_on_time": true,
+      "init_us": 48015,
+      "initial_us": 46864,
+      "n": 3,
+      "near_us": 159261,
+      "observed_forwards": 3,
+      "observed_macs": 189,
+      "old_observed": 0,
+      "pending": 0,
+      "permits_left": 0,
+      "reached": true,
+      "reserved_macs": 378,
+      "resumed_us": 111840,
+      "retry_calls": 3,
+      "retry_error": null,
+      "slots": 6,
+      "stage": "grant"
+    },
+    {
+      "child": 2,
+      "committed": 3,
+      "confirmed_macs": 189,
+      "contender": null,
+      "fresh_on_time": true,
+      "init_us": 51783,
+      "initial_us": 53802,
+      "n": 3,
+      "near_us": 195354,
+      "observed_forwards": 6,
+      "observed_macs": 378,
+      "old_observed": 3,
+      "pending": 0,
+      "permits_left": 0,
+      "reached": true,
+      "reserved_macs": 378,
+      "resumed_us": 141098,
+      "retry_calls": 3,
+      "retry_error": null,
+      "slots": 6,
+      "stage": "computed"
+    }
+  ],
+  "exhaustion": [
+    {
+      "actual": 0,
+      "attempts": [
+        {
+          "elapsed_us": 43027,
+          "granted": true,
+          "index": 1
+        },
+        {
+          "elapsed_us": 45634,
+          "granted": true,
+          "index": 2
+        },
+        {
+          "elapsed_us": 47237,
+          "granted": true,
+          "index": 3
+        },
+        {
+          "elapsed_us": 13123,
+          "error": "CapacityExceeded",
+          "granted": false,
+          "index": 4
+        }
+      ],
+      "charged": 3,
+      "k": 11,
+      "last_error": "CapacityExceeded",
+      "unresolved": 1
+    }
+  ],
+  "input_sha": "943e103bf66b1e85ab36f7b5d348c68f53c980578b947780e836c611ccc993af",
+  "mode": "smoke",
+  "paired": [
+    {
+      "calls": 36,
+      "child": 1,
+      "committed": 36,
+      "error": null,
+      "external_us": 37016,
+      "init_us": 50198,
+      "locked_timely": true,
+      "locked_us": 23028,
+      "n": 36,
+      "pending": 0,
+      "plus_reopen_timely": true,
+      "root": "4c143159dc09e78e70319121c7ffbf3075bff6e753d784dfe01445d14152f4e0",
+      "slots": 36,
+      "task_us": 193393,
+      "to_consumer_us": 193786,
+      "to_second_read_us": 231196
+    }
+  ],
+  "rejections": {
+    "reached": true,
+    "rejections": {
+      "blind_retry": "InferencePending",
+      "changed_input": "ContextMismatch",
+      "expired": "DeadlineExceeded",
+      "wrong_predecessor": "OperationConflict",
+      "wrong_size": "OperationConflict"
+    }
+  },
+  "service_calls": 0,
+  "summary": {
+    "charged": 36,
+    "events": 36,
+    "fresh_locked_events": 36,
+    "lock_faster": 1,
+    "locked_median_us": 23028,
+    "measured_forward": 36,
+    "plus_reopen_events": 36,
+    "published": 1,
+    "published_states": 36,
+    "reopen_median_us": 37016,
+    "runs": 1,
+    "timely_locked": 1,
+    "timely_plus_reopen": 1
+  }
+}
