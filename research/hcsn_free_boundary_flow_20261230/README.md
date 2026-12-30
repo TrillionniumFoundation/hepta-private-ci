@@ -350,3 +350,17 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B -m tools.hc
 [原 NDU 的连续漂移编辑](NDU_CONTINUOUS_DRIFT_EDIT.zh.md) 已完成独立数学审查：在固定有界同一 payoff 下，对均值、方差惩罚和隐式效用给出全局一阶/二阶界、最小能量线性响应与真实有限增益门。计数收益可以接现有累计 F/Fa/Fb，但本次316项资格没有执行NDU编辑，也没有把原speech/image收益识别为该固定漂移模型。
 
 新增 [专项 CI](../../.github/workflows/hcsn-drift-weight-program.yml) 固定源码和环境并保留失败；静审通过不等同远端 required checks 成功，实际合并状态以 GitHub 为准。
+
+## 盒内权重编辑与合成 NDU 正增益的后续闭合
+
+新 [盒约束 count/NDU 程序](../../tools/hcsn/boxed_ndu_weight_program_20261230/README.md) 在提交 `e8d4a0ac` 发布冻结源后单次 Colab 执行：**351/351 检查通过，原八个 count 目标及四个合成 NDU 目标全部接受，四个零修改控制与十二个非法输入控制符合预期。49 次原生调用完成，十二次候选写入全部恢复原字节。**原六个成功 count 编辑的参数位型和精确响应界保持一致；原两个越界方向现由完整参数盒内的最小能量解处理，旧拒绝结果仍保留。[完整结果与成本](BOXED_NDU_WEIGHT_PROGRAM_RESULTS.zh.md)
+
+NDU 明确采用测试收益 Y=N_T/8，包含均值、方差和隐式效用的完整导数与曲率。四个真实有限效用增益下界为约 0.00095276、0.00229619、0.00093393、0.00217850；它们来自实际 Q32 参数和严格区间，不是编辑点前向测量，也不是原语音／图像任务质量。新增工作复用了旧事件区间，未重跑 oracle、求积、新非零 b 前向或 BP/GD。资格墙钟约0.1657秒、CPU约0.1511秒，不包含此前基点求解、调度与传输成本。
+
+12件源码、6件输出和13个分块均核对身份，本请求runtime已确认释放。完整原始结果548116字节超过原单件阈值，采用40981字节[无损gzip](cloud/colab_boxed_ndu/boxed_ndu_weight.json.gz)发布，解压逐字节一致，原大小/身份及存储偏差见[记录](cloud/colab_boxed_ndu/VALIDATION.json)。源码、协议和数值门槛未在执行后修改。
+
+新 [有限输入定理](NDU_FINITE_INPUT_DRIFT_EDIT.zh.md) 与 [联合参数场定理](NDU_JOINT_PARAMETER_FIELD_EDIT.zh.md) 已完成独立数学审查。后者在共同联合路径 law 中保留随机二次变差与细胞间相关性，不把各 cell 的独立边际当作完整网络。它给出固定有界 payoff 的有限 NDU 响应界，但尚未提供一般联合期望／有效梯度计算器或原任务训练优势。
+
+[盒约束专项 CI](../../.github/workflows/hcsn-boxed-ndu-program.yml) 固定协议及11个依赖，按观察到的接受数核查291+5A项及1+4A次原生调用。独立静审记录不替代GitHub托管执行和仓库原有必需检查。
+
+后续[保存值独立复核](BOXED_NDU_SAVED_RESULT_REVIEW.zh.md)完成598项、0失败、0异常；没有重跑模型、原生库或资格。它保留原始大小偏差并明确 `fully_conformant=false`，数值与功能证据通过不被扩写为整个原协议完全符合。

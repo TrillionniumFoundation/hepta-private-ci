@@ -1,0 +1,141 @@
+{
+  "schema": "hepta.hcsn.boxed-ndu-ci-static-review.v1",
+  "review_type": "author static syntax and wiring check; independent review requested",
+  "workflow": {
+    "path": ".github/workflows/hcsn-boxed-ndu-program.yml",
+    "bytes": 21844,
+    "sha256": "71b3522298c9f3bb938b75a665272e99b3cd8522035a31bcccbdccd95f5c7e21"
+  },
+  "reference_workflow": {
+    "path": ".github/workflows/hcsn-drift-weight-program.yml",
+    "sha256": "cc57a515c31c4a2d8950a6ac759dc06e447cefce0f886e00e9d88797fb04d3de",
+    "modified_by_this_task": false
+  },
+  "protocol": {
+    "path": "tools/hcsn/boxed_ndu_weight_program_20261230/PROTOCOL.json",
+    "sha256": "16bc0e0700f953050eb84a45adec1ff8d2fe91b6f053c1577fb006ab7c81e869",
+    "frozen": true,
+    "bound_inputs_excluding_protocol": 11
+  },
+  "static_checks": {
+    "yaml_parse": "passed",
+    "bash_n_run_blocks": 5,
+    "bash_n_failures": 0,
+    "inline_python_ast_compile_blocks": 3,
+    "inline_python_ast_failures": 0,
+    "inline_python_scientific_or_project_imports": [],
+    "all_protocol_inputs_covered_by_push_and_pr_filters": true,
+    "actions_are_full_commit_pins": true,
+    "contents_permission": "read",
+    "checkout_persist_credentials": false,
+    "checkout_ref": "pull_request.head.sha or github.sha, checked against git HEAD",
+    "bound_sources_checked_before_project_imports": true,
+    "old_result_input_preserved": "research/hcsn_free_boundary_flow_20261230/cloud/colab_drift_weight/drift_weight.json",
+    "new_output_name": "boxed_ndu_weight.json",
+    "dependency_installation": false,
+    "child_timeout_seconds": 300,
+    "kill_after_seconds": 15,
+    "qualification_and_logging_exit_codes_saved_separately": true,
+    "result_validation_after_nonzero_qualification": "runs unless cancelled, provided binding/preflight passed",
+    "artifact_upload_condition": "always()",
+    "artifact_retention_days": 14
+  },
+  "saved_result_checks": [
+    "Frozen protocol SHA and 11 unique source records against pre-import source manifest",
+    "Completed status, no failures, all unique check names; total 291+5*A from observed accepted cases",
+    "Two families, exact target order, 12 nonzero and four no_change records",
+    "At least one observed acceptance for each family/readout; no prefilled total acceptance",
+    "35 program counters with symbolic accepted/rejected expectations; 12 rejection exceptions and zero-work counters",
+    "Actual uint64 wrapper return and 33-byte before/after preservation",
+    "All accepted apply/stale/extent15/rollback bytes, hashes, scalar words, returns and final restoration",
+    "Decoded actual Q32 parameters in box; accepted response tolerance and positive synthetic NDU gain",
+    "One native load and 1+4*A calls, unique complete labels, no unaccounted rejected/zero calls",
+    "Two Q192 and two Q256 interval square roots via their retained observed counters",
+    "Loaded Python/platform/machine/byteorder agrees with preflight; no scientific frameworks loaded",
+    "Native nested time sum is checked but not added to outer time"
+  ],
+  "source_records": [
+    {
+      "path": "tools/hcsn/boxed_ndu_weight_program_20261230/program.py",
+      "sha256": "1f1d1404c46d438a16a1373c2f27cc34bc44ea36678f51a04a55a2b0faa62901",
+      "bytes": 21469,
+      "matches_frozen_protocol": true
+    },
+    {
+      "path": "tools/hcsn/boxed_ndu_weight_program_20261230/qualify.py",
+      "sha256": "e6660c6af3d058c2044f87e5149819ddb91b62745fa28d08b1491f9e36c31a71",
+      "bytes": 31365,
+      "matches_frozen_protocol": true
+    },
+    {
+      "path": "tools/hcsn/boxed_ndu_weight_program_20261230/README.md",
+      "sha256": "b884bd489e969131624d81ce6afbadfb5e79d2c6179e5097c8b630fbdc5e0b52",
+      "bytes": 6716,
+      "matches_frozen_protocol": true
+    },
+    {
+      "path": "tools/hcsn/drift_weight_program_20261230/interval.py",
+      "sha256": "63f6290a9e9a94b7c848b779b5ecc5a54d66fe6d4ba19cef3dd44a1d733a0631",
+      "bytes": 10166,
+      "matches_frozen_protocol": true
+    },
+    {
+      "path": "tools/hcsn/drift_weight_program_20261230/native.py",
+      "sha256": "03141d43988631b9d21373345aa37d83992e119ce0dfa25e06c339a863e808d9",
+      "bytes": 5023,
+      "matches_frozen_protocol": true
+    },
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/cloud/colab_drift_weight/drift_weight.json",
+      "sha256": "2ad37c5dd93cb7ca0f72f87280f3ca1840a4041339cbffdc72d481a98626f057",
+      "bytes": 295538,
+      "matches_frozen_protocol": true
+    },
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/hia_pair_edit_v1/pair_edit.so.base64",
+      "sha256": "97007cbb2c20abeae5a815646d19ea37add10311ec85e863031dc80c68fac887",
+      "bytes": 18297,
+      "matches_frozen_protocol": true
+    },
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/hia_pair_edit_v1/BUILD_EVIDENCE.json",
+      "sha256": "f41b6af48a1317897ec80cf9395ac0cd7bc64ae61dfa5d4bdab16e75af26dadd",
+      "bytes": 6312,
+      "matches_frozen_protocol": true
+    },
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/CONTINUOUS_DRIFT_WEIGHT_PROGRAMMING.zh.md",
+      "sha256": "21def88c383830035b2de60189816d855fa1e78bef62a69d1bd1e1d2e81ba364",
+      "bytes": 28637,
+      "matches_frozen_protocol": true
+    },
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/NDU_CONTINUOUS_DRIFT_EDIT.zh.md",
+      "sha256": "9b50e8d9e5d7b4f08542dd9927d1aeccf649e4cfd481bde650a2735c5458154a",
+      "bytes": 21174,
+      "matches_frozen_protocol": true
+    },
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/BOX_CONSTRAINED_DRIFT_EDIT.zh.md",
+      "sha256": "2c8623cbb1bfbe095645e1535d3466e28618c886f6d6fe0d696032167b2e6e0f",
+      "bytes": 14989,
+      "matches_frozen_protocol": true
+    }
+  ],
+  "execution": {
+    "workflow_started": false,
+    "qualification_runs": 0,
+    "model_forwards": 0,
+    "oracle_runs": 0,
+    "native_calls": 0,
+    "inline_python_bodies_executed": false,
+    "bash_commands_executed": "bash -n only"
+  },
+  "limitations": [
+    "This is static wiring evidence, not a passed GitHub Actions or scientific qualification.",
+    "The source-before-publication prerequisite is an operational step; local hash checks do not authenticate GitHub publication.",
+    "Abrupt runner termination can prevent final serialization or upload; ordinary exceptions and process timeout retain available artifacts.",
+    "CI uses configured Python 3.12 on Ubuntu 24.04; any cloud result on another environment remains a separate observed run."
+  ],
+  "all_static_checks_passed": true
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.hcsn.boxed-ndu-weight-program.colab-receipt.v1",
+  "actual_execution": "HeptaRuntime Colab CPU",
+  "source_publication_commit": "e8d4a0ac8ddf69a71dbaf5dc3dc6b992a2fde273",
+  "request_id": "hcsn-fbd3-boxed-ndu-weight-20261230-v1",
+  "state": "COLLECTED",
+  "scientific_executions": 1,
+  "scientific_results": 1,
+  "task_sha256": "55cf804ce94cad17b37d7eccf53af39700f1e04bbc356e5ad20efea0516ce1ec",
+  "protocol_sha256": "16bc0e0700f953050eb84a45adec1ff8d2fe91b6f053c1577fb006ab7c81e869",
+  "archive_sha256": "bf97615bea208e868acd908ae149b19e20e92d67eb38ad3fd122a8565966a37d",
+  "cloud_profile": "public-ml-600s-work1g-art32m-v1",
+  "submission_counts": {
+    "runtime": 1,
+    "kernel": 1,
+    "scientific": 1,
+    "release": 1
+  },
+  "effects": {
+    "allocate": {
+      "status": "confirmed",
+      "at": "2026-12-30T15:06:51.635205+00:00"
+    },
+    "bind": {
+      "status": "confirmed",
+      "at": "2026-12-30T15:07:07.079570+00:00"
+    },
+    "release": {
+      "status": "confirmed",
+      "at": "2026-12-30T15:10:17.929115+00:00"
+    },
+    "run": {
+      "status": "confirmed",
+      "at": "2026-12-30T15:07:36.752164+00:00"
+    },
+    "submit_local": {
+      "status": "confirmed",
+      "at": "2026-12-30T15:07:34.495613+00:00"
+    }
+  },
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "release": {
+    "confirmed": true,
+    "phase": "released",
+    "updated_at": "2026-12-30T15:10:31.932254+00:00"
+  },
+  "outputs": [
+    {
+      "name": "boxed_ndu_weight.json",
+      "bytes": 548116,
+      "sha256": "3fababd757b23a1aa5d9a1238fd6daee7bdb88242a1d5ef590ab9c7888e44a28"
+    },
+    {
+      "name": "environment.json",
+      "bytes": 424,
+      "sha256": "206741980c6fceee64ec85e31b787d208438049d701c926e5159b8027c8dbedd"
+    },
+    {
+      "name": "qualification.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "qualification.stdout.txt",
+      "bytes": 221,
+      "sha256": "a3cddbe8772490bbb30ac104a77b55fbd1895e224c4879ce5cc82c9bf8967d5a"
+    },
+    {
+      "name": "result_summary.json",
+      "bytes": 985,
+      "sha256": "e4cff8e674fcbc306b109865d0922926e3b41d0350a6f20d672aa7434da89fb1"
+    },
+    {
+      "name": "source_manifest.json",
+      "bytes": 2163,
+      "sha256": "c0a1b70bd7c074359166f2f4d9348329a7fbd92e67635f2d5cb1935881b020e1"
+    }
+  ],
+  "source_members_verified": 12,
+  "pinned_output_chunks": 13,
+  "missing_expected_artifacts": [],
+  "kaggle_scientific_submissions": 0,
+  "rog_scientific_submissions": 0,
+  "storage": "Complete 548116-byte raw JSON retained; lossless gzip is the publication artifact. See VALIDATION.json for raw/compressed identities and the recorded single-member size deviation.",
+  "privacy": "No account identity, endpoint, session, kernel token or host address is published.",
+  "scope": "One frozen two-family count and synthetic Y=N/8 NDU F qualification. No real checkpoint was read or written. Release confirmation concerns this request only."
+}
