@@ -54,14 +54,24 @@ None.
 
 The registered primary source is [codex-rs/hepta-infer-core/src/lib.rs](../../../codex-rs/hepta-infer-core/src/lib.rs); observed identifiers include `InferenceLedger`, `InferenceRequest`, `RequestRecord`, `submit`, `reserve`, `complete`. This is a source navigation binding, not proof that every target operation or production consumer exists. Read the [current native implementation](../../../qualification/module-execution-dossiers/detail/inference.control.md#8-current-native-implementation) alongside the [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/inference.control.md) for the implemented subset and remaining product work.
 
-### HIA journal append and synchronization path
+### HIA journal read, append and synchronization path
+
+With `codex-hepta-infer-core/hia-native` enabled, journal replay wraps the same
+cloned, locked file description in `NativeJournalReader`. Its `Read` method
+calls `codex_utils_hia_native::fd_transfer::read`, which returns after the first
+positive HIA transfer. A short read is returned before a later WouldBlock or
+EOF, without replaying its prefix. An empty buffer returns zero without a
+system call; HIA retains ownership of EINTR and errno decisions. Every returned
+state is checked to have no pending operation before its local state is dropped.
+The original `BufReader`, per-line `Take` limit, one-byte overflow observation,
+64 MiB journal bound, decoding and recovery order remain unchanged.
 
 With `codex-hepta-infer-core/hia-native` enabled,
 `DurableInferenceControl::append_with_reserved_bytes` writes the encoded record
 through `codex_utils_hia_native::fd_transfer::write_all`. The HIA inherited-file
 descriptor state machine owns transfer progress, short writes and EINTR retry.
 After the existing flush boundary, `codex_utils_hia_native::fd_sync::sync_all`
-synchronizes that same retained descriptor. Creation of a new journal also
+synchronizes that same retained descriptor. Opening a journal also
 acknowledges its parent directory through the HIA synchronization entry. HIA owns
 the `fsync` system call outcome and its EINTR retry; Rust owns when each
 synchronization must occur and keeps the borrowed descriptor alive throughout.
@@ -73,16 +83,21 @@ serialization, ordering, recovery and publication remain with
 `DurableInferenceControl`.
 
 The original
-`native_capture_journal_tests::uncertain_append_poison_fences_both_query_and_further_capture`
+`durable_control::capture::tests::uncertain_append_poison_fences_both_query_and_further_capture`
 exercises a real read-only descriptor failure, while
-`native_capture_journal_tests::native_budget_faults_cannot_append_publish_poison_or_rewrite_on_reopen`
+`durable_control::capture::tests::native_budget_faults_cannot_append_publish_poison_or_rewrite_on_reopen`
 checks the pre-I/O refusal boundary. The Linux
-`durable_control_tests::successful_write_then_failed_sync_fences_publication_until_reopen`
+`durable_control::tests::successful_write_then_failed_sync_fences_publication_until_reopen`
 case confirms that the entire encoded record reaches a live socket before the
 kernel rejects synchronization with EINVAL. It checks unchanged durable and
 in-memory state, writer poisoning, retained journal locking, no subsequent write,
 and recovery through an explicit reopen. This exercises a real system call
 failure without claiming a disk power-loss simulation.
+
+The native reader regression module exercises real descriptor reads at the
+64 KiB syscall boundary, a live nonblocking peer with a short prefix, subsequent
+WouldBlock and EOF, kernel descriptor errors, untouched buffer tails and the
+original bounded-line reader behavior.
 
 Run the complete inference-core default and HIA-native owner suites against the
 selected native archive to qualify this consumer. Source and feature

@@ -16,6 +16,10 @@ use std::path::PathBuf;
 #[path = "journal_budget.rs"]
 mod journal_budget;
 
+#[cfg(feature = "hia-native")]
+#[path = "native_journal_reader.rs"]
+mod native_reader;
+
 #[path = "native_capture_journal.rs"]
 pub mod capture;
 #[path = "native_control.rs"]
@@ -236,7 +240,10 @@ impl DurableInferenceControl {
         let mut retrieval_selectors = retrieval_selector::NativeRetrievalSelectorJournal::default();
         let mut capture = capture::NativeCaptureJournal::default();
         let mut neuron = neuron::NeuronFeatureJournal::default();
-        let mut reader = BufReader::new(file.try_clone()?);
+        let input = file.try_clone()?;
+        #[cfg(feature = "hia-native")]
+        let input = native_reader::NativeJournalReader(input);
+        let mut reader = BufReader::new(input);
         let mut journal_bytes = 0_u64;
         let mut line = Vec::new();
         loop {
