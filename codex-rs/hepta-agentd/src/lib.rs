@@ -66,6 +66,7 @@ mod shared_terminal_clock;
 mod shared_terminal_publication;
 mod shared_terminal_runtime;
 mod shared_terminal_source_binding;
+pub mod terminal_head_publication;
 mod terminal_head_update;
 pub use terminal_head_update::PreparedTerminalHeadUpdateV1;
 pub use terminal_head_update::TerminalHeadAttemptDispositionV1;
