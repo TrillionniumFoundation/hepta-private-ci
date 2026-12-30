@@ -65,13 +65,32 @@ PINNED = {
     "action_fields.sha256": "28f87d888cd8569ea0285a1d990033c2145081ec809e425ada67f246d9bb969a",
     "alarm_bound.sha256": "6924eacf0d371d48a01bee2df7ab9d3a666ec2cb7eba21883037127106af9127",
     "alarm_release.sha256": "f2e2c7d13621b53016e93f7c4fae0c5e988f33df0f9779107b9e05a8c0796af5",
+    "audit_follow.sha256": "9c3ca2327771a60fae5046b9b509c641362b7bdf074ef89841028c076f093a3e",
     "bind_release.sha256": "1decb073b5374b7c5436521c2dcb34d11209e4f53af32b816acfaef3e7080e2a",
+    "bitod.sha256": "02ae6edac993297b588588fa70350fc95fa7dce7a304ca53fff85ebdaa53b117",
+    "bitod_name_code.sha256": "253b5c1724db5a1c23a0e5059f11f81112259edc8391d50e93f3a60b89665ebc",
+    "booking128.sha256": "8d753073236e8501ecf328b88c77435693733c7547a27421984db53db00f71c2",
+    "booking_bound.sha256": "39e6d61a99aacb45bba389038a47e92558f173763e822274bd6373d3e8eca312",
+    "booking_desk.sha256": "c7cf599940fc49a034257394c695ede72822876586e5a0eb6170fa0289f964ee",
+    "booking_frozen.sha256": "49e5fcedf44646092c1810df18136241cbcf3b71afdc8bf0e956f87e0e045517",
+    "booking_kit.sha256": "5c7b209f6c367c1d58a3984c4c2b6ac48eab562c086d34424bc446e042e20abb",
+    "booking_mirror.sha256": "1101e6b68fd8d1be835edc3929a4ad95864b92e67c49998154aff6a50b2c56ba",
+    "booking_next_desk.sha256": "852de9cd54b446a235b06d8a69070640478a87475a3b29a4e4c4bebce95e6d27",
+    "booking_next_lock.sha256": "754aae78c3e38ad9c4223fa3f02cb0ddefe4cddeffcccec826e9f3cd369dbede",
+    "booking_next_results.sha256": "6a6ab4f1edb49ef303d0db2b0ad256c3a3deec8c2da0685ea93a749137a15a11",
+    "booking_recovery.sha256": "650906b175f1e3d5c3803bac0a2c1f8111957dc9e4dc53dcc3decd81f6432de3",
+    "booking_register.sha256": "fc856a44592b4239aef3febe23d854d08bcc895b40c8ff2f55c32a61824ebb50",
+    "booking_regression.sha256": "6463edc8398c972266983ca94f4a511108435f70da7252dee3b747658fdf226c",
+    "booking_role.sha256": "997026bd428360bd3e6bcfed475512ec125fb2693dad076e2703f0025383fcad",
+    "booking_ticket.sha256": "404d9fb80c8f4c41b9bdcd1986b1be8bdc028a3d96aea7e0e772fe213169d5e4",
+    "booking_valid1.sha256": "988788db53d79668ed909eab3c314b65b8a9994334e70d6d9b5f065e6fe90a69",
     "decision_port_sources.sha256": "5a00ed6b9449f39512883b6e31ce4c373e8f569322cc52d357b3f014e769bfed",
     "delta97.sha256": "b07689ae2275a37b13d6b95e403731a1ae425ed4a7d40479ef6c2e08331099e6",
     "duet_frozen.sha256": "5490a87b8e4a402b027281e8942abbc0769e92bbb96e958375d123c921277d82",
     "frozen_math.sha256": "2f3675139ce3b45e3870046902ab622e79f79f210928028eaf31e63d29637778",
     "group_risk_gsc_frozen.sha256": "2092604900ce1c6211f508ff658e010b50ccc95c26943bec2f8a538b5e16f0bd",
     "hia-vm-sources.sha256": "36bd0fbede185258591a3f4e38038729dd88c084b7f0074f9b0cdfcba8a7ba48",
+    "hia_child.sha256": "a124f630f4ef9f4fe56917c3ef310d8a779b4b77d98aeaf1b39ae778689050dc",
     "hia_compare.sha256": "c8a13595530ed88bb2a203c8b9b14261f09f93ff99d2235390bb48879809f6e3",
     "hia_draft.sha256": "f936fa8e107f2f01f3280b6605edc0732f84a0840a81827604c70f221fc687a0",
     "hia_field.sha256": "1514c20639dda122346ea2137a6e0144d20c9533cb85a77af73eb7d77cf1d173",
@@ -79,8 +98,10 @@ PINNED = {
     "hia_joint.sha256": "cd9e5e4f412cd9cf96d0c2ab1eda6cfa87dd22a6827d3f9e5bc4bf364a6dc816",
     "hia_readout.sha256": "1b063dc7767b0912f240ed861fc40a2b8fe47d7ad048fbb3f35901468861655c",
     "hia_readout_ids.sha256": "c183f00b0124c14560a120c60677bf0ee044ecd042678f4e2999d5504ced568d",
+    "hia_stack.sha256": "b8481e1c4ac4c1e9763b7a430448d4861594017633a086d4bbf39ec26cbf7e79",
     "hia_turn.sha256": "f04119c9044998a0408d607cc001070439feb94d152abfaab5a90c6880299798",
     "hia_v11_sources.sha256": "110f993f33aafa85cc1108ee44204253820cf668ed65288ff9e7857d5607054f",
+    "hia_wide.sha256": "be2060f1f6cf4a4184cc2cd59fde0f13d65f80eb874fc20e50bf09af6ced5b01",
     "main_delta.sha256": "5964f8b34569f894c4d5ff1a3ef70642cb3499910e22af572c294ef55351de33",
     "margin_frozen.sha256": "76e32aee628719cf8e11acf36c59d5733d29f47c86fdf5ac6eb2b3717df4a1fb",
     "mobile_alarm.sha256": "23df0bc223a70d5975693ea543017fc4fa43338082988daaad56885891dc69eb",
@@ -94,6 +115,7 @@ PINNED = {
     "mobile_next_quantity_frozen.sha256": "1b2f37c8a1d6b45e84920cd6eacfb12f3c7189db2f1c8c33e595b7dd7872e00c",
     "mobile_next_quantity_results.sha256": "c6468ed1323195d54b9b71b15d9be7387f7b7afadfd605b14cdb890b345b5c78",
     "mobile_next_results.sha256": "b0117bc910f5cb5cd389326f151f0cbca04bdead0fac1eeb538d44f4f9fddc70",
+    "mobile_scope.sha256": "3d69e9411cfcb1a09d1ae26c94cd9111210f2ab1fcdd3959859fcc7d592be494",
     "morph_frozen.sha256": "f71ecbfe87f2ffa2b115f30870ae2a6ca8b28f5304160afe93b22f9d92bd5236",
     "mw.sha256": "ade06daacc853438fe310a4bf7a8fa5d113ffc7e57405908fd2579be2b310077",
     "nine_frozen.sha256": "838ca1ac2e791b94c78ee620df869f18213f679a2f5f0d28655a053a8a8f249c",
@@ -110,6 +132,10 @@ PINNED = {
     "plastic_v5.sha256": "d4544791e1627e5429d3c6809170bf22907752e6cb6bfcd5e41655443d1685bd",
     "plastic_v5b.sha256": "1ee49251aa3967b5a829cb3e7ec5bbfea03c1441dbce53fb48e4ea95973c9524",
     "role_audit_sources.sha256": "d38b2b98a3a138254df77d6894f9596c13f66989d1a9762c79a7ca044cb0bfb8",
+    "scope_frozen.sha256": "1b98bac5fe9294162b0e372955a60ce2eb8c924adba31d20da12e87b83448bf5",
+    "scope_results.sha256": "40b38bc56e5961a825000c1e6fbee7c929645ed5f02d9d6d3079015cfa171612",
+    "seqtest.sha256": "6c223deb2264f1398113c495b056883353eefa9e4166e2489953306ade8db224",
+    "seven.sha256": "68db467c01030d66181d8c85d27789e2db19118184020757116ff6175379dd2c",
     "sgd_audit.sha256": "c1fd531f6be42c913cc095539c99a6bf4d084e6758c55f53805e0dbf7e1daf08",
     "sgd_frozen.sha256": "839366df01a5651dac50a0880fe270d766c4bd4c9fed9e358a4f8f298e01f0ef",
     "speech_gate_frozen.sha256": "049f513b15a0f0269539cff8103c27b1abbb1b30c960338e88e1ce8ec93d91d0",
@@ -121,6 +147,9 @@ PINNED = {
     "turn_resolution.sha256": "4d44889f02b0cf46d406bf8db9f729f46d3b639ddf1f6b755b872822b788c33d",
     "unittest_inventory.sha256": "ad589621d305e3cfa3ce370cb0879fbb7f38fe5f39d4adf2cb09e67946398d32",
     "utter_frozen.sha256": "daf047f130829e837a0009bdc979649ceb773c6b17b2e862b69d3c60060752ed",
+    "venue_edits.sha256": "4c922055526e0e307ebdfd3f8f76416e9a76502d80c6d1af438eaf97d7067045",
+    "venue_frozen.sha256": "e8e8dcca667f8dfad36a6e123b649273f8f580275744dd913d0c6edc2363a38b",
+    "venue_test.sha256": "cb2675ab71120d18603c6b1d804fd3b5866747ec102078ed940be168506b6fe0",
     "voice_frozen.sha256": "5c917c5badd61f4b659af8a7431c9c6c3b8bced6e4b48f467c280b76603decc9",
     "vowel_frozen.sha256": "c34e7b7007cf026af0423878cf62496aeb2635b33c2e121b5b6041ff6db772dc"
 }
@@ -206,7 +235,9 @@ def verify(roots):
     require(verify_related.verify()==16438,"related coverage")
     sys.path.insert(0,str(HERE))
     try:
-        import verify_delta97,turn_dev_check,turn_pairs
+        import verify_delta97,turn_dev_check,turn_pairs,verify_seven,venue_decision
+        require(verify_seven.verify()["ordered_edits"]==9,"seven-hour trace")
+        require(venue_decision.run()==load("venue_decision.json"),"first BiToD test decision")
         require(verify_delta97.verify()==dict(all=16727,novel=244,hcsn=33,theta=5,pft=0),"later main")
         require(turn_dev_check.verify()==dict(dev=196,probe=10,passed=False),"dev first")
         require(turn_pairs.synthetic()==load("turn_pairs.json")["late"],"blind case order")

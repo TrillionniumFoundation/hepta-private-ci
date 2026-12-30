@@ -2,14 +2,18 @@
 
 **当前建议**　把输入驱动的双状态 HCSN 用作可编辑事件核。短动作使用从 0.1B 实体模型提取的读出。明确需要长期保持的信号采用带冲突和撤销检查的独立记忆。对精确访问记录保留集合对照，只在相同资源下有独立收益时才采用额外 θ 模态。至今未证明开放任务上的通用基座、全模态生成或持续递归自我改进。
 
-本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，审计主线已追至 [9665106](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/9665106b544c28e3c32345b34993aaf3250e19b0)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
+本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，审计主线已追至 [fc44989](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fc44989916a2832869db235845924ad403825b2d)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
 
 ## 当前验收进度
 
-[六小时进度与未决项](CHECKPOINT_06H_ZH.md)和[首四小时记录](CHECKPOINT_04H_ZH.md)保留迭代次序、计算范围和硬件切换。代码与失败证据均在本独立分支。完整数组按构造器与 SHA-256 重建。实验用的原始数据、设备文件和多 GB 权重未纳入版本库。
+[七小时记录与不晋级决定](CHECKPOINT_07H_ZH.md)、[六小时进度与未决项](CHECKPOINT_06H_ZH.md)和[首四小时记录](CHECKPOINT_04H_ZH.md)保留迭代次序、计算范围和硬件切换。代码与失败证据均在本独立分支。完整数组按构造器与 SHA-256 重建。实验用的原始数据、设备文件和多 GB 权重未纳入版本库。
 
 | 最近推进 | 实际证据 |
 |---|---|
+| 直接赋权的选型 | [五角色 0.1B](HIA_STACK_ZH.md)和[扩展 0.5B/1B](hia_wide.md)均通过指定读出与回滚核验。只有大档能为 CLINC 与 Alarm 分配分离的输入行。未保护的隐藏表示仍有变化 |
+| 自动编辑的外推 | [九步实体编辑](VENUE_EDITS_ZH.md)在已知数据改对 24 个场地。[BiToD 全测试](VENUE_TEST_ZH.md)上 610/821 条完整正确，比原策略少 3 条、手写先验少 5 条，拒绝晋级。两种语言共 33 次错参 |
+| 端到端动作 | [第二批七槽盲题](BOOKING_NEXT_RESULTS_ZH.md)仅 10/64 次正确提案，[Calc 独立核对](BOOKING_NEXT_DESK_ZH.md)拒绝 8 次错参并重开、撤回 10 项。[双记录](booking_mirror_report.md)无法识别同时恢复旧快照 |
+| 手机服务切换 | [第三批 72 题](SCOPE_RESULTS_ZH.md)全对 47 条，12 个允许项中 9 次提交，[Android 14 模拟](mobile_scope_report.md)逐项创建、重开、撤回，无额外写入 |
 | 多轮留出 | [首次开发集](TURN_DEV_ZH.md)的 196/229 未转化为合成题上的可执行能力。[修订后官方测试](TURN_TEST_ZH.md)为 885/1,139，原版为 900。新 72 题仅 40 题全对。[Android 消费](mobile_alarm_run_report.md)拒绝唯一一次错误提交，应执行的 12 条全部漏掉 |
 | 时刻与确认 | [三头注意力及最小状态机](hia_compare.md)在 2,305 个受限事件案例上全对。原 θ 模式与时刻槽仍会丢失确认上下文。[HIA 原版控制](hia_turn.md)及[独立草稿机](hia_draft.md)保留了逐轮和边界核对 |
 | 权重和控制规则 | [HIA 权重选择](hia_field.md)、[跨来源周期](hia_generation.md)和[联合条件](hia_joint.md)分离可终止与持续改进。[新一轮局部写入](TURN_RESOLUTION_ZH.md)保留了开发集回退及撤销。[有限支撑的风险界](main_delta_zh.md)限于给定后继和风险形式 |
@@ -24,7 +28,7 @@
 
 | 想判断的问题 | 证据与结论 |
 |---|---|
-| 选取了哪些已有架构 | [范围与缺口](AUDIT_ZH.md)核对 41 个可见仓库、264 个具名分支。[增量复核](AUDIT_REFRESH_ZH.md)后主线和具名 HCSN 分支累计 12,134 个不同代码或 Markdown 对象。[140 个相邻分支](AUDIT_RELATED_ZH.md)和[后续 29 个主线提交](AUDIT_NDU_ZH.md)扩展至 16,483 个。[再追加 97 个主线提交](AUDIT_DELTA97_ZH.md)后为 16,727 个。[架构比较](architecture.md)区分 QVI、相位、移动边界、renewal、显式地址和各角色读出 |
+| 选取了哪些已有架构 | [范围与缺口](AUDIT_ZH.md)核对 41 个可见仓库、264 个具名分支。[增量复核](AUDIT_REFRESH_ZH.md)后主线和具名 HCSN 分支累计 12,134 个不同代码或 Markdown 对象。[140 个相邻分支](AUDIT_RELATED_ZH.md)和[后续 29 个主线提交](AUDIT_NDU_ZH.md)扩展至 16,483 个。[再追加 97 个主线提交](AUDIT_DELTA97_ZH.md)后为 16,727 个，[新 6 个提交](audit_follow_zh.md)增加至 16,739 个。[架构比较](architecture.md)区分 QVI、相位、移动边界、renewal、显式地址和各角色读出 |
 | 怎么填权重 | [研究依据](literature.md)和[三档构造器](scale_replay.py)。DCT 投影、置换、时钟、角色探针、成对驱动与读出全部由明确系数生成。CPU 执行，无 GPU 训练、反向传播或预训练教师写入。使用历史训练权重作对照时另列 |
 | Hepta 要求什么 | [接口审查](interfaces.md)列出 7 个族、11 个角色、56 项指标及权重和生命周期约束。[原生资格复核](role_audit.md)中有三个候选统计，完整绑定为 0/56。[四域 Rust 复核](native_q24.md)覆盖 528 个摘要和 53 份 Cell 输出。网页的六种动作头是行动角色内部的细分，不能替代全部角色 |
 | 大模型有没有真正运行 | 三档原始 F32 参数均已逐张量构造、落盘及重读。见[构造与失败](architecture.md)、[动作前向](physical_ui_zh.md)、[层间刷新](physical_refresh.md)、[完整数组摘要](scale_results.json)和[实际更新行](physical_rows.json) |
