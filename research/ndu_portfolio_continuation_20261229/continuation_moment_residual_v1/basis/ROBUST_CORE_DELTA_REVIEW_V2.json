@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.root-conditional-robust-core-delta-review.v2",
+  "status": "PASS_SOURCE_MATH_AND_DELTA",
+  "reviewer": "/root",
+  "author": "/root/general_ndu_solver",
+  "prior_independent_review": {
+    "path": "/workspace/scratch/ca8ebade3ce1/root_persistent/root_robust_core_source_review_v1/INDEPENDENT_SOURCE_REVIEW_V1.json",
+    "bytes": 13325,
+    "sha256": "b7e9343024b430f649a1250e165a12fac18169124a35f2a4795f34887493125c",
+    "lines": 217
+  },
+  "prior_pass_checks_reused": 26,
+  "source_freeze": {
+    "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/conditional_robust_tree_ndu_source_v2/SOURCE_FREEZE_V2.json",
+    "bytes": 10243,
+    "sha256": "940acefb2557b332e120b8fa23eb9585400c59e3ce0aa4365c1baacae65ce424",
+    "lines": 396
+  },
+  "mechanical_identity": {
+    "path": "/workspace/scratch/ca8ebade3ce1/root_persistent/root_robust_core_source_review_v2/SOURCE_IDENTITY_DELTA_READBACK_V2.json",
+    "bytes": 27345,
+    "sha256": "d9d62f50224028ea95539b1c1a2043d15590ea26706667bf84bdba2815fde4bf",
+    "lines": 634
+  },
+  "checks": [
+    {
+      "id": "D01",
+      "finding": "The original V1 peer retains its twenty-six accepted math/source checks and the explicit timeout-retention blocker; neither V1 nor that review is rewritten.",
+      "status": "PASS_SOURCE_DELTA"
+    },
+    {
+      "id": "D02",
+      "finding": "The sole runtime delta inserts except TimeoutError: raise immediately before the broad arithmetic-retention Exception handler. The complete changed file must equal the old file with exactly that replacement.",
+      "status": "PASS_SOURCE_DELTA"
+    },
+    {
+      "id": "D03",
+      "finding": "AST inspection confirms the first handler catches TimeoutError and contains only a bare re-raise; the original secondary-error handler remains second. KeyboardInterrupt remains outside Exception.",
+      "status": "PASS_SOURCE_DELTA"
+    },
+    {
+      "id": "D04",
+      "finding": "The other eleven runtime modules are byte-identical. Profile constants, CDF construction, probability gates, fees, tree validation, complete-policy logic and work caps are unchanged.",
+      "status": "PASS_SOURCE_DELTA"
+    },
+    {
+      "id": "D05",
+      "finding": "Both mathematical/API documents and the stated thirty-two-case plan are unchanged. The source-only builder performs metadata preservation and the declared two-line edit, with no candidate imports.",
+      "status": "PASS_SOURCE_DELTA"
+    },
+    {
+      "id": "D06",
+      "finding": "All twenty-six original V1 files are preserved in the archive with exact size, CRC and bytes. Review counts expanded history using the old logical groups; the binary archive's nominal zero line field is not used to hide source size.",
+      "status": "PASS_SOURCE_DELTA"
+    },
+    {
+      "id": "D07",
+      "finding": "This review performs only source reads, hashes, AST checks and byte comparisons. It does not inject timeouts, evaluate probabilities, solve roots or run qualification.",
+      "status": "PASS_SOURCE_DELTA"
+    },
+    {
+      "id": "D08",
+      "finding": "The source blocker is closed by the explicit propagation branch. Source publication and preparation of the declared qualification are accepted; actual numerical execution, provider transport and production authority remain separately gated.",
+      "status": "PASS_SOURCE_DELTA"
+    }
+  ],
+  "delta_checks": 8,
+  "blocking_findings": [],
+  "resolved_blocker": "External TimeoutError now propagates through the nested arithmetic-retention path; V1 historical defect remains recorded.",
+  "publication_authorized": true,
+  "qualification_source_preparation_authorized": true,
+  "numerical_execution_authorized": false,
+  "actual_execution_or_timeout_injection": false,
+  "scope": [
+    "Special CompletionTV family and original fixed monotone profile only",
+    "Complete lower policy and optimistic upper under true conditional-law inclusion",
+    "No empirical coverage, host cost or whole-network optimality claim",
+    "Qualification source, independent reference and transport still require their own execution gate",
+    "Archive is mechanical history; publication must retain expanded original logical groups rather than count binary as zero source"
+  ]
+}
