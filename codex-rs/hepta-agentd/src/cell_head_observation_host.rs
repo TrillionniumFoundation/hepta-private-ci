@@ -160,6 +160,8 @@ impl<'a> CellHeadObservationHostV1<'a> {
                 elapsed_micros: u64::try_from(began.elapsed().as_micros()).unwrap_or(u64::MAX),
                 working_bytes_upper_bound: previous.receipt().peak_working_bytes,
                 replayed_receipt: invoked,
+                objective_checks: 0,
+                objective_check: previous.q24_objective_change().cloned().map(Ok),
             });
             if let Some(source) = source_error {
                 return Err(E::AfterUpdate { cost, source: Box::new(source) });
