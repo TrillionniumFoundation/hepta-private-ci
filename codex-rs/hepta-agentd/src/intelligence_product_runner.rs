@@ -152,6 +152,12 @@ impl AgentdIntelligenceProductRunnerV1 {
         fence_digest: String,
         selected_evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        // One monotonic deadline covers this owner-preparation call, including
+        // current-owner I/O and worker queueing. Provider construction before
+        // this call and final run admission remain separate host boundaries.
+        let execution_deadline = Instant::now()
+            .checked_add(Duration::from_micros(request.budget.total_micros))
+            .ok_or(AgentdIntelligenceProductError::Clock)?;
         let evaluation_material = match (selected_evaluation, inputs.signed_evaluation.take()) {
             (None, None) => None,
             (Some(port), None) => Some(AgentdEvaluationMaterialV1::ForSelected(port)),
@@ -206,15 +212,22 @@ impl AgentdIntelligenceProductRunnerV1 {
                     current_owner,
                     trust: std::sync::Arc::clone(trust),
                     material,
+                    execution_deadline,
                 })
             }
         };
+        if Instant::now() >= execution_deadline {
+            return Err(AgentdIntelligenceProductError::TimedOut);
+        }
         let mut worker = self.spawn_owner_work(move || {
             let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_source);
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
             prepare_intelligence_run(request, &mut ports, &mut oracle)
         })?;
-        let outcome = timeout(Duration::from_micros(timeout_micros), &mut worker)
+        let remaining = execution_deadline
+            .checked_duration_since(Instant::now())
+            .unwrap_or(Duration::ZERO);
+        let outcome = timeout(remaining, &mut worker)
             .await
             .map_err(|_| {
                 worker.abort();

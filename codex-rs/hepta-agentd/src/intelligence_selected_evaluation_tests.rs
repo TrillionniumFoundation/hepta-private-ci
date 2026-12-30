@@ -147,3 +147,62 @@ async fn selected_evaluation_rejects_ambiguous_untrusted_stale_and_overbudget_us
         assert_eq!(calls.lock().expect("call log").len(), expected_calls, "{case}");
     }
 }
+
+struct BudgetProbe(Arc<Mutex<Vec<u64>>>);
+
+impl AgentdSelectedEvaluationPortV1 for BudgetProbe {
+    fn material_for_use(
+        &mut self,
+        _binding: &AgentdEvaluationBindingV1,
+        remaining_micros: u64,
+    ) -> Result<AgentdSignedEvaluationV1, CanonicalPortFailureV1> {
+        self.0.lock().expect("budget log").push(remaining_micros);
+        Err(CanonicalPortFailureV1 {
+            class: CanonicalPortFailureClassV1::Rejected,
+            evidence_digest: digest("budget-probe-does-not-issue-evidence"),
+        })
+    }
+}
+
+#[test]
+fn selected_material_source_clamps_callback_to_the_owner_run_deadline() {
+    for global_micros in [0_u64, 250_000] {
+        let (value, trust) = signed::signed_fixture();
+        let input = CanonicalPortInputV1 {
+            run_id: value.request.run_id.clone(),
+            objective_digest: value.request.snapshot.objective_digest(),
+            snapshot_digest: value.request.snapshot.digest(),
+            predecessor_digest: digest("compiled-context"),
+            candidate_set_digest: digest("actual-candidate-set"),
+            budget_micros: 10_000_000,
+            stage: CanonicalStageV1::EvaluationAdmitted,
+        };
+        let owner = value.owners.iter().find(|owner| owner.owner_id.as_str() == "learning.eval")
+            .expect("evaluator owner");
+        let calls = Arc::new(Mutex::new(Vec::new()));
+        let source = AgentdEvaluationSourceV1 {
+            run_id: input.run_id.clone(),
+            current_owner: CurrentOwnerStateV1 {
+                owner_id: owner.owner_id.clone(),
+                generation: owner.generation,
+                implementation_digest: owner.implementation_digest,
+                key_digest: owner.key_digest,
+                key_epoch: owner.key_epoch,
+                authority_epoch: value.request.snapshot.authority_epoch(),
+                revocation_frontier_digest: value.request.snapshot.revocation_frontier_digest(),
+            },
+            trust: Arc::new(trust),
+            material: AgentdEvaluationMaterialV1::ForSelected(Box::new(BudgetProbe(Arc::clone(&calls)))),
+            execution_deadline: Instant::now() + Duration::from_micros(global_micros),
+        };
+        assert!(source.evaluate(&input, &id("action.read"), value.inputs.evaluation_request).is_err());
+        let calls = calls.lock().expect("budget log");
+        if global_micros == 0 {
+            assert!(calls.is_empty());
+        } else {
+            assert_eq!(calls.len(), 1);
+            assert!(calls[0] > 0 && calls[0] <= global_micros);
+            assert!(calls[0] < input.budget_micros);
+        }
+    }
+}
