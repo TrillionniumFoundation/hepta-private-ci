@@ -1,0 +1,126 @@
+{
+  "schema": "pft-gelu-fixed-native-execution-receipt-v1",
+  "started_at_utc": "2026-12-30T17:28:16.984726+00:00",
+  "outer_timeout_seconds": 600,
+  "fit_timeout_seconds": 240,
+  "native_timeout_seconds": 240,
+  "controller_source_sha256": "610c341eb1e1fcfad4f4c5406116dc529c034a7f9da7774823906f3d58346056",
+  "source_archive_sha256": "09c4e1d9547d2072c21544f1cd9dbaf681293a9813fa7c5f08938d85bb102d20",
+  "source_manifest_sha256": "1f21b834d3476868975c67b3ac4d7e1351ec2142e3d0235e9d2fc4c910c72bab",
+  "protocol_sha256": "28622cc2c21437353611abbbca595b77364b3d0ed7c89937ab6dc4182ebde9af",
+  "input_manifest_sha256": "d5100e2448079a733856c23e1a584c63e2b8979d19a3f0f1d186a8ce6aaf1fa4",
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "optimization_retries": 0,
+  "candidate_selection_performed": false,
+  "production_writes": 0,
+  "stages": [
+    {
+      "stage": "fit",
+      "started_at_utc": "2026-12-30T17:28:16.987092+00:00",
+      "timeout_seconds": 240,
+      "returncode": 0,
+      "timed_out": false,
+      "completed_at_utc": "2026-12-30T17:28:17.402494+00:00",
+      "wall_seconds_including_import": 0.41531799599761143,
+      "cpu_user_seconds": 0.29406499999999997,
+      "cpu_system_seconds": 0.025262999999999997,
+      "cumulative_child_peak_rss_kib": 66740,
+      "stdout": {
+        "filename": "fit.stdout.log",
+        "bytes": 345,
+        "sha256": "441a19aaf45a221354ed5ac6fd36982b6ad614fb0f91856cf3befcae66646018"
+      },
+      "stderr": {
+        "filename": "fit.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "stage": "native",
+      "started_at_utc": "2026-12-30T17:28:17.406299+00:00",
+      "timeout_seconds": 240,
+      "returncode": 0,
+      "timed_out": false,
+      "completed_at_utc": "2026-12-30T17:28:18.422427+00:00",
+      "wall_seconds_including_import": 1.0160859249881469,
+      "cpu_user_seconds": 0.7334320000000001,
+      "cpu_system_seconds": 0.086761,
+      "cumulative_child_peak_rss_kib": 266824,
+      "stdout": {
+        "filename": "native.stdout.log",
+        "bytes": 278,
+        "sha256": "807bf9a955915eca4f4ab403c020408d33a967fecd40b408c21acf419ca80526"
+      },
+      "stderr": {
+        "filename": "native.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "error": null,
+  "completed_both_stages": true,
+  "preflight_frozen_identity_verified": true,
+  "fit_seal_verified_before_native": {
+    "fit_seal_sha256": "1a498c2e0e62ebafc91fed6dbe3dcc15e323d7928548128e42243772f1c847c9",
+    "results_sha256": "72dc54fd7aae4fa4e70295b514fabf1b4937fb7daa2fbc8ba190ac2af55a50ce",
+    "candidate_archive_sha256": "118dc2a22d8999a01a24503d285f7ba4db6585fa4385cf97f8a819350ca82da6",
+    "planned_records": 12,
+    "exported_candidates": 12,
+    "failed_candidates": 0,
+    "verified_at_utc": "2026-12-30T17:28:17.404635+00:00"
+  },
+  "input_and_source_bytes_unchanged": true,
+  "artifacts": [
+    {
+      "path": "fit/GELU_CANDIDATES.private.npz",
+      "bytes": 135046,
+      "sha256": "118dc2a22d8999a01a24503d285f7ba4db6585fa4385cf97f8a819350ca82da6"
+    },
+    {
+      "path": "fit/GELU_F64_RESULTS.json",
+      "bytes": 294889,
+      "sha256": "72dc54fd7aae4fa4e70295b514fabf1b4937fb7daa2fbc8ba190ac2af55a50ce"
+    },
+    {
+      "path": "fit/GELU_FIT_SEAL.json",
+      "bytes": 573,
+      "sha256": "1a498c2e0e62ebafc91fed6dbe3dcc15e323d7928548128e42243772f1c847c9"
+    },
+    {
+      "path": "fit.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fit.stdout.log",
+      "bytes": 345,
+      "sha256": "441a19aaf45a221354ed5ac6fd36982b6ad614fb0f91856cf3befcae66646018"
+    },
+    {
+      "path": "native/GELU_NATIVE_RESULTS.json",
+      "bytes": 24657,
+      "sha256": "fe27b2d0ccea6979f9bdc70e9031d2e4b5046e264705f72bba61e351bdd46b7c"
+    },
+    {
+      "path": "native.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native.stdout.log",
+      "bytes": 278,
+      "sha256": "807bf9a955915eca4f4ab403c020408d33a967fecd40b408c21acf419ca80526"
+    }
+  ],
+  "completed_at_utc": "2026-12-30T17:28:18.425544+00:00",
+  "outer_cost": {
+    "wall_seconds": 1.440823829965666,
+    "controller_cpu_user_seconds": 0.029276,
+    "controller_cpu_system_seconds": 0.0066099999999999996,
+    "child_cpu_user_seconds": 1.027497,
+    "child_cpu_system_seconds": 0.112024,
+    "child_peak_rss_kib": 266824
+  }
+}

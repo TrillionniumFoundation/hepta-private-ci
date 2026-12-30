@@ -1,0 +1,1235 @@
+{
+  "schema": "hepta.gelu.independent_results_audit.v1",
+  "complete": true,
+  "audit_source_sha256": "756b5f93dc0aedba6690df799e90e30bfab52aef235114e2e5de1994d4655c86",
+  "protocol_sha256": "28622cc2c21437353611abbbca595b77364b3d0ed7c89937ab6dc4182ebde9af",
+  "source_manifest_sha256": "1f21b834d3476868975c67b3ac4d7e1351ec2142e3d0235e9d2fc4c910c72bab",
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "fit_seal_sha256": "1a498c2e0e62ebafc91fed6dbe3dcc15e323d7928548128e42243772f1c847c9",
+  "native_result_sha256": "fe27b2d0ccea6979f9bdc70e9031d2e4b5046e264705f72bba61e351bdd46b7c",
+  "fit_result_sha256": "72dc54fd7aae4fa4e70295b514fabf1b4937fb7daa2fbc8ba190ac2af55a50ce",
+  "candidate_archive_sha256": "118dc2a22d8999a01a24503d285f7ba4db6585fa4385cf97f8a819350ca82da6",
+  "all_twelve_coverage_passed": true,
+  "candidate_array_coverage_passed": true,
+  "reported_counts_match": true,
+  "baseline_bitwise_finite_hash_binding_passed": true,
+  "baseline_f32_hashes_independently_recomputed_from_bound_input": {
+    "h1": "762e3873c1ecb2572a4193ac58b9e511f4964184c5abe8938a7294fbf7c10ed3",
+    "z": "11c5a7e03600c36965cafb9a42dc156fb3a134699b404bca8c312ddbf538e58f",
+    "h3": "ed0a82b8a0710e4ae5a2bc2b68b6dc80e07fdc36682259ee11b2c3f945af33dc",
+    "logits": "26cebb057557fed8ad2735c7fddcca5df405a5f65cf5a4289cd0e93dfb8415de"
+  },
+  "all_twelve_candidate_checks_passed": true,
+  "all_reported_accepted_step_checks_passed": false,
+  "additional_exact_difference_of_reported_objectives_check_passed": false,
+  "all_requested_audit_checks_passed": false,
+  "native_report_aggregate_flags": {
+    "finite": true,
+    "stored_budget": true
+  },
+  "records": [
+    {
+      "id": "body_only_r0.01_eta0.0001",
+      "audit_completed": true,
+      "fit_status": "exported",
+      "native_status": "replayed",
+      "family_and_grid_match": true,
+      "fixed_lambda_matches": true,
+      "trace": {
+        "trace_structure_passed": true,
+        "accepted_steps": 7,
+        "rejected_line_trials": 31,
+        "accepted_step_checks": [
+          {
+            "iteration": 1,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.3734586779877862e-05
+          },
+          {
+            "iteration": 2,
+            "power": 3,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.464788066142793e-10
+          },
+          {
+            "iteration": 3,
+            "power": 2,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -4.4904422752280325e-10
+          },
+          {
+            "iteration": 4,
+            "power": 2,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -2.5318368920684236e-10
+          },
+          {
+            "iteration": 5,
+            "power": 2,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.4275384417471256e-10
+          },
+          {
+            "iteration": 6,
+            "power": 1,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -3.2195683062273366e-10
+          },
+          {
+            "iteration": 7,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -3.242613102865078e-10
+          }
+        ],
+        "all_recorded_lower_bounds_passed": true,
+        "all_exact_difference_lower_bounds_passed": true,
+        "all_recorded_acceptance_conditions_passed": true
+      },
+      "exact_physical_budget_passed": true,
+      "private_exact_witness_sha256": "970ec3b45267e95b5f336866d4f92a5b70e697d150928e358e2d45f7a2b9ef90",
+      "limit_matches_frozen_f64_expression": true,
+      "floating_budget_flag_agrees_with_exact": true,
+      "candidate_array_sha256": {
+        "a1": "40c52abb4aa88abf8ecb2c82bb4baa3026d8763924a6f117ae181b288067f3d5",
+        "a3": "0fd9497da3a574aad9b97d5527487f9d9a07f4339433961c24cff033657bd595",
+        "u": "1d4f7813de96e65b2bd0d9a6d51d38eb19758d0b03e2cb0d844ea5c147f314f0"
+      },
+      "native_replayed_finite": true,
+      "native_budget_flag_matches_exact": true
+    },
+    {
+      "id": "body_only_r0.01_eta0.01",
+      "audit_completed": true,
+      "fit_status": "exported",
+      "native_status": "replayed",
+      "family_and_grid_match": true,
+      "fixed_lambda_matches": true,
+      "trace": {
+        "trace_structure_passed": true,
+        "accepted_steps": 7,
+        "rejected_line_trials": 31,
+        "accepted_step_checks": [
+          {
+            "iteration": 1,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.3734586779877862e-05
+          },
+          {
+            "iteration": 2,
+            "power": 3,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.464788066142793e-10
+          },
+          {
+            "iteration": 3,
+            "power": 2,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -4.4904422752280325e-10
+          },
+          {
+            "iteration": 4,
+            "power": 2,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -2.5318368920684236e-10
+          },
+          {
+            "iteration": 5,
+            "power": 2,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.4275384417471256e-10
+          },
+          {
+            "iteration": 6,
+            "power": 1,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -3.2195683062273366e-10
+          },
+          {
+            "iteration": 7,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -3.242613102865078e-10
+          }
+        ],
+        "all_recorded_lower_bounds_passed": true,
+        "all_exact_difference_lower_bounds_passed": true,
+        "all_recorded_acceptance_conditions_passed": true
+      },
+      "exact_physical_budget_passed": true,
+      "private_exact_witness_sha256": "eb021cbb58163aaf6ecb98b2b13982b27da64bf9471f041dcbb8749e500940ab",
+      "limit_matches_frozen_f64_expression": true,
+      "floating_budget_flag_agrees_with_exact": true,
+      "candidate_array_sha256": {
+        "a1": "40c52abb4aa88abf8ecb2c82bb4baa3026d8763924a6f117ae181b288067f3d5",
+        "a3": "0fd9497da3a574aad9b97d5527487f9d9a07f4339433961c24cff033657bd595",
+        "u": "1d4f7813de96e65b2bd0d9a6d51d38eb19758d0b03e2cb0d844ea5c147f314f0"
+      },
+      "native_replayed_finite": true,
+      "native_budget_flag_matches_exact": true
+    },
+    {
+      "id": "body_only_r0.1_eta0.0001",
+      "audit_completed": true,
+      "fit_status": "exported",
+      "native_status": "replayed",
+      "family_and_grid_match": true,
+      "fixed_lambda_matches": true,
+      "trace": {
+        "trace_structure_passed": true,
+        "accepted_steps": 20,
+        "rejected_line_trials": 114,
+        "accepted_step_checks": [
+          {
+            "iteration": 1,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -0.001373810681539897
+          },
+          {
+            "iteration": 2,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.828559196386068e-08
+          },
+          {
+            "iteration": 3,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.7759341662368687e-08
+          },
+          {
+            "iteration": 4,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.724793017414906e-08
+          },
+          {
+            "iteration": 5,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.675095101840698e-08
+          },
+          {
+            "iteration": 6,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.6268008512872024e-08
+          },
+          {
+            "iteration": 7,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.579871840226438e-08
+          },
+          {
+            "iteration": 8,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.5342705384029712e-08
+          },
+          {
+            "iteration": 9,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.4899605080735527e-08
+          },
+          {
+            "iteration": 10,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.4469061577206665e-08
+          },
+          {
+            "iteration": 11,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.4050728737945386e-08
+          },
+          {
+            "iteration": 12,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.3644269975631507e-08
+          },
+          {
+            "iteration": 13,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.3249358024913103e-08
+          },
+          {
+            "iteration": 14,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.2865672278879638e-08
+          },
+          {
+            "iteration": 15,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.2492903236023441e-08
+          },
+          {
+            "iteration": 16,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.213074762628611e-08
+          },
+          {
+            "iteration": 17,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.1778911757609959e-08
+          },
+          {
+            "iteration": 18,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.1437108205896903e-08
+          },
+          {
+            "iteration": 19,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.1105058726874458e-08
+          },
+          {
+            "iteration": 20,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.0782491621394024e-08
+          }
+        ],
+        "all_recorded_lower_bounds_passed": true,
+        "all_exact_difference_lower_bounds_passed": true,
+        "all_recorded_acceptance_conditions_passed": true
+      },
+      "exact_physical_budget_passed": true,
+      "private_exact_witness_sha256": "f3a2bac017cc2886435857295bbdee22cfea7d7f22cde3921280637300996667",
+      "limit_matches_frozen_f64_expression": true,
+      "floating_budget_flag_agrees_with_exact": true,
+      "candidate_array_sha256": {
+        "a1": "5375b6cc9187bad1671f1d9976389967a146e22928d81dd027990ad59be03759",
+        "a3": "0fd9497da3a574aad9b97d5527487f9d9a07f4339433961c24cff033657bd595",
+        "u": "e873b9213e52c7fb5194e89d467a29885c70249ef2e3ed9c868065ba4d77a69a"
+      },
+      "native_replayed_finite": true,
+      "native_budget_flag_matches_exact": true
+    },
+    {
+      "id": "body_only_r0.1_eta0.01",
+      "audit_completed": true,
+      "fit_status": "exported",
+      "native_status": "replayed",
+      "family_and_grid_match": true,
+      "fixed_lambda_matches": true,
+      "trace": {
+        "trace_structure_passed": true,
+        "accepted_steps": 20,
+        "rejected_line_trials": 114,
+        "accepted_step_checks": [
+          {
+            "iteration": 1,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -0.001373810681539897
+          },
+          {
+            "iteration": 2,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.828559196386068e-08
+          },
+          {
+            "iteration": 3,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.7759341662368687e-08
+          },
+          {
+            "iteration": 4,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.724793017414906e-08
+          },
+          {
+            "iteration": 5,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.675095101840698e-08
+          },
+          {
+            "iteration": 6,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.6268008512872024e-08
+          },
+          {
+            "iteration": 7,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.579871840226438e-08
+          },
+          {
+            "iteration": 8,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.5342705384029712e-08
+          },
+          {
+            "iteration": 9,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.4899605080735527e-08
+          },
+          {
+            "iteration": 10,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.4469061577206665e-08
+          },
+          {
+            "iteration": 11,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.4050728737945386e-08
+          },
+          {
+            "iteration": 12,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.3644269975631507e-08
+          },
+          {
+            "iteration": 13,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.3249358024913103e-08
+          },
+          {
+            "iteration": 14,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.2865672278879638e-08
+          },
+          {
+            "iteration": 15,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.2492903236023441e-08
+          },
+          {
+            "iteration": 16,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.213074762628611e-08
+          },
+          {
+            "iteration": 17,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.1778911757609959e-08
+          },
+          {
+            "iteration": 18,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.1437108205896903e-08
+          },
+          {
+            "iteration": 19,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.1105058726874458e-08
+          },
+          {
+            "iteration": 20,
+            "power": 6,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.0782491621394024e-08
+          }
+        ],
+        "all_recorded_lower_bounds_passed": true,
+        "all_exact_difference_lower_bounds_passed": true,
+        "all_recorded_acceptance_conditions_passed": true
+      },
+      "exact_physical_budget_passed": true,
+      "private_exact_witness_sha256": "a065c1652e7a6c52b7e64e1ebfbffad6206d0b5d84fb210f254f4bbc52e2a69f",
+      "limit_matches_frozen_f64_expression": true,
+      "floating_budget_flag_agrees_with_exact": true,
+      "candidate_array_sha256": {
+        "a1": "5375b6cc9187bad1671f1d9976389967a146e22928d81dd027990ad59be03759",
+        "a3": "0fd9497da3a574aad9b97d5527487f9d9a07f4339433961c24cff033657bd595",
+        "u": "e873b9213e52c7fb5194e89d467a29885c70249ef2e3ed9c868065ba4d77a69a"
+      },
+      "native_replayed_finite": true,
+      "native_budget_flag_matches_exact": true
+    },
+    {
+      "id": "head_only_r0.01_eta0.0001",
+      "audit_completed": true,
+      "fit_status": "exported",
+      "native_status": "replayed",
+      "family_and_grid_match": true,
+      "fixed_lambda_matches": true,
+      "trace": {
+        "trace_structure_passed": true,
+        "accepted_steps": 1,
+        "rejected_line_trials": 0,
+        "accepted_step_checks": [
+          {
+            "iteration": 1,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": false,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": false,
+            "lower_minus_recorded_actual": 2.220446049250313e-16
+          }
+        ],
+        "all_recorded_lower_bounds_passed": false,
+        "all_exact_difference_lower_bounds_passed": false,
+        "all_recorded_acceptance_conditions_passed": true
+      },
+      "exact_physical_budget_passed": true,
+      "private_exact_witness_sha256": "9e428093875cd24d06da1c8c35952810e4c82ce43561aa69692404ffeb21e613",
+      "limit_matches_frozen_f64_expression": true,
+      "floating_budget_flag_agrees_with_exact": true,
+      "candidate_array_sha256": {
+        "a1": "0df83a748ddb2bb16c70f77b293f2977a3c0d984c843f8a70c2bfbfc15dc8607",
+        "a3": "659a73295e462474dc7263bea308baeead7dc127dfd42ce5463068e2d921e0b1",
+        "u": "2186952e75af00ca302ce6a4f70bf0a84048472a7634a1bb002a98ce7b399201"
+      },
+      "native_replayed_finite": true,
+      "native_budget_flag_matches_exact": true
+    },
+    {
+      "id": "head_only_r0.01_eta0.01",
+      "audit_completed": true,
+      "fit_status": "exported",
+      "native_status": "replayed",
+      "family_and_grid_match": true,
+      "fixed_lambda_matches": true,
+      "trace": {
+        "trace_structure_passed": true,
+        "accepted_steps": 1,
+        "rejected_line_trials": 0,
+        "accepted_step_checks": [
+          {
+            "iteration": 1,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": false,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": false,
+            "lower_minus_recorded_actual": 2.220446049250313e-16
+          }
+        ],
+        "all_recorded_lower_bounds_passed": false,
+        "all_exact_difference_lower_bounds_passed": false,
+        "all_recorded_acceptance_conditions_passed": true
+      },
+      "exact_physical_budget_passed": true,
+      "private_exact_witness_sha256": "8a86fc94610928ddf16ab92cd4b8a866c963e2d2fe52f9c9bdf6577e4f5b31a6",
+      "limit_matches_frozen_f64_expression": true,
+      "floating_budget_flag_agrees_with_exact": true,
+      "candidate_array_sha256": {
+        "a1": "0df83a748ddb2bb16c70f77b293f2977a3c0d984c843f8a70c2bfbfc15dc8607",
+        "a3": "659a73295e462474dc7263bea308baeead7dc127dfd42ce5463068e2d921e0b1",
+        "u": "2186952e75af00ca302ce6a4f70bf0a84048472a7634a1bb002a98ce7b399201"
+      },
+      "native_replayed_finite": true,
+      "native_budget_flag_matches_exact": true
+    },
+    {
+      "id": "head_only_r0.1_eta0.0001",
+      "audit_completed": true,
+      "fit_status": "exported",
+      "native_status": "replayed",
+      "family_and_grid_match": true,
+      "fixed_lambda_matches": true,
+      "trace": {
+        "trace_structure_passed": true,
+        "accepted_steps": 1,
+        "rejected_line_trials": 0,
+        "accepted_step_checks": [
+          {
+            "iteration": 1,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": 0.0
+          }
+        ],
+        "all_recorded_lower_bounds_passed": true,
+        "all_exact_difference_lower_bounds_passed": true,
+        "all_recorded_acceptance_conditions_passed": true
+      },
+      "exact_physical_budget_passed": true,
+      "private_exact_witness_sha256": "06bc74629f90cbb6a99874467771541360d0119dbf866e6fe105d60bf74b7012",
+      "limit_matches_frozen_f64_expression": true,
+      "floating_budget_flag_agrees_with_exact": true,
+      "candidate_array_sha256": {
+        "a1": "0df83a748ddb2bb16c70f77b293f2977a3c0d984c843f8a70c2bfbfc15dc8607",
+        "a3": "62af7cfc27bd26e572ab6800b0d13da55dac3389e617fad3b0d65daafe742290",
+        "u": "7f4c1763454f55228ace98ae36e389799102cc79041a225a1eb33065eef3b79e"
+      },
+      "native_replayed_finite": true,
+      "native_budget_flag_matches_exact": true
+    },
+    {
+      "id": "head_only_r0.1_eta0.01",
+      "audit_completed": true,
+      "fit_status": "exported",
+      "native_status": "replayed",
+      "family_and_grid_match": true,
+      "fixed_lambda_matches": true,
+      "trace": {
+        "trace_structure_passed": true,
+        "accepted_steps": 1,
+        "rejected_line_trials": 0,
+        "accepted_step_checks": [
+          {
+            "iteration": 1,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": 0.0
+          }
+        ],
+        "all_recorded_lower_bounds_passed": true,
+        "all_exact_difference_lower_bounds_passed": true,
+        "all_recorded_acceptance_conditions_passed": true
+      },
+      "exact_physical_budget_passed": true,
+      "private_exact_witness_sha256": "bf25bf690921d3275e098b5aedcb9971221191a7d958278403d6a8566f903ee3",
+      "limit_matches_frozen_f64_expression": true,
+      "floating_budget_flag_agrees_with_exact": true,
+      "candidate_array_sha256": {
+        "a1": "0df83a748ddb2bb16c70f77b293f2977a3c0d984c843f8a70c2bfbfc15dc8607",
+        "a3": "62af7cfc27bd26e572ab6800b0d13da55dac3389e617fad3b0d65daafe742290",
+        "u": "7f4c1763454f55228ace98ae36e389799102cc79041a225a1eb33065eef3b79e"
+      },
+      "native_replayed_finite": true,
+      "native_budget_flag_matches_exact": true
+    },
+    {
+      "id": "joint_r0.01_eta0.0001",
+      "audit_completed": true,
+      "fit_status": "exported",
+      "native_status": "replayed",
+      "family_and_grid_match": true,
+      "fixed_lambda_matches": true,
+      "trace": {
+        "trace_structure_passed": true,
+        "accepted_steps": 2,
+        "rejected_line_trials": 21,
+        "accepted_step_checks": [
+          {
+            "iteration": 1,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -3.185795879184772e-08
+          },
+          {
+            "iteration": 2,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -4.817676545681943e-13
+          }
+        ],
+        "all_recorded_lower_bounds_passed": true,
+        "all_exact_difference_lower_bounds_passed": true,
+        "all_recorded_acceptance_conditions_passed": true
+      },
+      "exact_physical_budget_passed": true,
+      "private_exact_witness_sha256": "02ddcb8f43ee99fe2902295216b435aba68d43072f4a0dee0b2e5d6ca90f93e7",
+      "limit_matches_frozen_f64_expression": true,
+      "floating_budget_flag_agrees_with_exact": true,
+      "candidate_array_sha256": {
+        "a1": "4eefb5124ff6e4bd06ba5ac72e23eb15098e09cb7bcc08403671f0d9a55b187b",
+        "a3": "f30499590504d30d63c8621a5f878db3ac9ae4b5156b65c31e794eeb98fa0d01",
+        "u": "63dd7bd1caa80d212c1e3674cd7a44c997a96d4b6e92da9e4d5f9a4c40a14646"
+      },
+      "native_replayed_finite": true,
+      "native_budget_flag_matches_exact": true
+    },
+    {
+      "id": "joint_r0.01_eta0.01",
+      "audit_completed": true,
+      "fit_status": "exported",
+      "native_status": "replayed",
+      "family_and_grid_match": true,
+      "fixed_lambda_matches": true,
+      "trace": {
+        "trace_structure_passed": true,
+        "accepted_steps": 2,
+        "rejected_line_trials": 21,
+        "accepted_step_checks": [
+          {
+            "iteration": 1,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -3.185795879184772e-08
+          },
+          {
+            "iteration": 2,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -4.817676545681943e-13
+          }
+        ],
+        "all_recorded_lower_bounds_passed": true,
+        "all_exact_difference_lower_bounds_passed": true,
+        "all_recorded_acceptance_conditions_passed": true
+      },
+      "exact_physical_budget_passed": true,
+      "private_exact_witness_sha256": "2ebcb7b32e16e24f439f3be79954fd39ea7f0e1461d732885f3d1c4be7508645",
+      "limit_matches_frozen_f64_expression": true,
+      "floating_budget_flag_agrees_with_exact": true,
+      "candidate_array_sha256": {
+        "a1": "4eefb5124ff6e4bd06ba5ac72e23eb15098e09cb7bcc08403671f0d9a55b187b",
+        "a3": "f30499590504d30d63c8621a5f878db3ac9ae4b5156b65c31e794eeb98fa0d01",
+        "u": "63dd7bd1caa80d212c1e3674cd7a44c997a96d4b6e92da9e4d5f9a4c40a14646"
+      },
+      "native_replayed_finite": true,
+      "native_budget_flag_matches_exact": true
+    },
+    {
+      "id": "joint_r0.1_eta0.0001",
+      "audit_completed": true,
+      "fit_status": "exported",
+      "native_status": "replayed",
+      "family_and_grid_match": true,
+      "fixed_lambda_matches": true,
+      "trace": {
+        "trace_structure_passed": true,
+        "accepted_steps": 4,
+        "rejected_line_trials": 21,
+        "accepted_step_checks": [
+          {
+            "iteration": 1,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -2.7522902130150406e-06
+          },
+          {
+            "iteration": 2,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -4.17122080029383e-09
+          },
+          {
+            "iteration": 3,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -8.200242061603687e-12
+          },
+          {
+            "iteration": 4,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.780890386593989e-14
+          }
+        ],
+        "all_recorded_lower_bounds_passed": true,
+        "all_exact_difference_lower_bounds_passed": true,
+        "all_recorded_acceptance_conditions_passed": true
+      },
+      "exact_physical_budget_passed": true,
+      "private_exact_witness_sha256": "49b4cfa2f72bb9df880cd76dcc14d8ba32daa4bdab26c95160b238b7e37e5a4b",
+      "limit_matches_frozen_f64_expression": true,
+      "floating_budget_flag_agrees_with_exact": true,
+      "candidate_array_sha256": {
+        "a1": "d33c9686d095045cf36b143f59f4af2b9a9addd6d7b7af24313754d5ace0a2e3",
+        "a3": "3ae96fbfe5a0ab0e3e72658cd96c13c7420845c58062bbf73e208f5b046ced24",
+        "u": "5c5b7fc780080ef9a88180449d93a0f47be7bc76784568fc13ba96a75ed9368f"
+      },
+      "native_replayed_finite": true,
+      "native_budget_flag_matches_exact": true
+    },
+    {
+      "id": "joint_r0.1_eta0.01",
+      "audit_completed": true,
+      "fit_status": "exported",
+      "native_status": "replayed",
+      "family_and_grid_match": true,
+      "fixed_lambda_matches": true,
+      "trace": {
+        "trace_structure_passed": true,
+        "accepted_steps": 4,
+        "rejected_line_trials": 21,
+        "accepted_step_checks": [
+          {
+            "iteration": 1,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -2.7522902130150406e-06
+          },
+          {
+            "iteration": 2,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -4.17122080029383e-09
+          },
+          {
+            "iteration": 3,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -8.200242061603687e-12
+          },
+          {
+            "iteration": 4,
+            "power": 0,
+            "alpha_matches_frozen_power": true,
+            "threshold_matches_protocol": true,
+            "recorded_decrease_matches_f64_subtraction": true,
+            "positive_actual_decrease": true,
+            "lower_exceeds_prescribed_threshold": true,
+            "lower_le_recorded_actual_decrease": true,
+            "lower_le_exact_dyadic_difference_of_reported_objectives": true,
+            "lower_minus_recorded_actual": -1.780890386593989e-14
+          }
+        ],
+        "all_recorded_lower_bounds_passed": true,
+        "all_exact_difference_lower_bounds_passed": true,
+        "all_recorded_acceptance_conditions_passed": true
+      },
+      "exact_physical_budget_passed": true,
+      "private_exact_witness_sha256": "257e9c700fc1bd03dfb797895a7faf6f068925db02bbfbe95724c22fe0aae2b7",
+      "limit_matches_frozen_f64_expression": true,
+      "floating_budget_flag_agrees_with_exact": true,
+      "candidate_array_sha256": {
+        "a1": "d33c9686d095045cf36b143f59f4af2b9a9addd6d7b7af24313754d5ace0a2e3",
+        "a3": "3ae96fbfe5a0ab0e3e72658cd96c13c7420845c58062bbf73e208f5b046ced24",
+        "u": "5c5b7fc780080ef9a88180449d93a0f47be7bc76784568fc13ba96a75ed9368f"
+      },
+      "native_replayed_finite": true,
+      "native_budget_flag_matches_exact": true
+    }
+  ],
+  "private_witness_file": "GELU_EXACT_BUDGET_WITNESSES.private.json",
+  "private_witness_sha256": "6751d2268472f373089bd54c37ba6d1dd562e48fec1acbdd023027ce23a6b0fc",
+  "private_exact_numerators_or_denominators_in_public_report": false,
+  "scope": "Stored-factor physical budgets are exact rational comparisons. Trace inequalities check sealed recorded scalars, not interval enclosures of a neural forward.",
+  "per_iteration_ridge_not_recorded": true,
+  "fixed_lambda_check_scope": "Per-candidate common formula plus identity of frozen loop source",
+  "optimization_steps": 0,
+  "model_forwards": 0,
+  "new_selection_performed": false,
+  "frozen_inputs_and_sources_unchanged": true,
+  "cost": {
+    "wall_seconds_after_import": 0.5197797470027581,
+    "process_cpu_seconds": 0.986812,
+    "process_peak_rss_kib": 36312
+  }
+}

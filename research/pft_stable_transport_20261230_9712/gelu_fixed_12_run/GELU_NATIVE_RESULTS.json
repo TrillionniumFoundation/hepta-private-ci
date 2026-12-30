@@ -1,0 +1,699 @@
+{
+  "schema": "hepta.gelu.frozen_native_replay.v1",
+  "complete": true,
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "protocol_sha256": "28622cc2c21437353611abbbca595b77364b3d0ed7c89937ab6dc4182ebde9af",
+  "source_manifest_sha256": "1f21b834d3476868975c67b3ac4d7e1351ec2142e3d0235e9d2fc4c910c72bab",
+  "fit_seal_sha256": "1a498c2e0e62ebafc91fed6dbe3dcc15e323d7928548128e42243772f1c847c9",
+  "torch": "2.13.0+cpu",
+  "dtype": "torch.float32",
+  "device": "cpu",
+  "groups_concatenated_for_execution": false,
+  "population": "All six previously exposed historical TRAIN groups, three unique examples. No held-out or prospective-quality claim.",
+  "baseline": {
+    "h1": {
+      "bitwise_equal": true,
+      "finite": true,
+      "max_abs_error": 0.0,
+      "actual_sha256": "762e3873c1ecb2572a4193ac58b9e511f4964184c5abe8938a7294fbf7c10ed3",
+      "captured_sha256": "762e3873c1ecb2572a4193ac58b9e511f4964184c5abe8938a7294fbf7c10ed3"
+    },
+    "z": {
+      "bitwise_equal": true,
+      "finite": true,
+      "max_abs_error": 0.0,
+      "actual_sha256": "11c5a7e03600c36965cafb9a42dc156fb3a134699b404bca8c312ddbf538e58f",
+      "captured_sha256": "11c5a7e03600c36965cafb9a42dc156fb3a134699b404bca8c312ddbf538e58f"
+    },
+    "h3": {
+      "bitwise_equal": true,
+      "finite": true,
+      "max_abs_error": 0.0,
+      "actual_sha256": "ed0a82b8a0710e4ae5a2bc2b68b6dc80e07fdc36682259ee11b2c3f945af33dc",
+      "captured_sha256": "ed0a82b8a0710e4ae5a2bc2b68b6dc80e07fdc36682259ee11b2c3f945af33dc"
+    },
+    "logits": {
+      "bitwise_equal": true,
+      "finite": true,
+      "max_abs_error": 0.0,
+      "actual_sha256": "26cebb057557fed8ad2735c7fddcca5df405a5f65cf5a4289cd0e93dfb8415de",
+      "captured_sha256": "26cebb057557fed8ad2735c7fddcca5df405a5f65cf5a4289cd0e93dfb8415de"
+    }
+  },
+  "baseline_all_bitwise_equal": true,
+  "records": [
+    {
+      "id": "body_only_r0.01_eta0.0001",
+      "status": "replayed",
+      "native_outputs_finite": true,
+      "stored_budget": {
+        "declared_radius": 0.01,
+        "stored_normalized_physical_norm": 0.009998999985648929,
+        "stored_budget_limit": 0.010000000101,
+        "stored_budget_passed": true,
+        "body_physical_update_norm": 0.01427061554136709,
+        "head_physical_update_norm": 0.0,
+        "body_coordinates_zero": false,
+        "head_coordinates_zero": true,
+        "zero_body_bytes_preserved": null,
+        "zero_head_bytes_preserved": true,
+        "merged_head_baseline_cast_norm_not_used_as_budget_center": 1.0447677121037188e-08,
+        "original_lora_storage_cast_norms": {
+          "a1": 0.0,
+          "b1": 0.0,
+          "a3": 0.0,
+          "b3": 0.0
+        },
+        "physical_budget_center": "Original stored A1/A3 with fixed original B1/B3, not a reencoded merged head"
+      },
+      "native_logits_sha256": "2c1fa8f8d12059a20c33c841fcfdcd573357d80918afa2294e13926c4a6fa482",
+      "native_metrics": {
+        "centered_target_rmse": 1.8754467259019232,
+        "mean_target_slot_nll": 3.1078170620855925,
+        "target_distribution_kl_mean": 2.512083908451977,
+        "correct_groups": 0,
+        "group_count": 6,
+        "per_group_target_slot_nll": [
+          2.9497933923141852,
+          2.8036143080921834,
+          1.9938178896808698,
+          2.24464652645693,
+          3.885651333579093,
+          4.769378922390294
+        ],
+        "argmax_slots": [
+          0,
+          1,
+          5,
+          1,
+          0,
+          6
+        ]
+      },
+      "max_abs_native_vs_stored_f64": 1.844881325929748e-06,
+      "max_abs_native_vs_ideal_f64": 1.8448809360194218e-06,
+      "native_argmax_equals_stored_f64": true,
+      "native_adoption_authorized": false
+    },
+    {
+      "id": "body_only_r0.01_eta0.01",
+      "status": "replayed",
+      "native_outputs_finite": true,
+      "stored_budget": {
+        "declared_radius": 0.01,
+        "stored_normalized_physical_norm": 0.009998999985648929,
+        "stored_budget_limit": 0.010000000101,
+        "stored_budget_passed": true,
+        "body_physical_update_norm": 0.01427061554136709,
+        "head_physical_update_norm": 0.0,
+        "body_coordinates_zero": false,
+        "head_coordinates_zero": true,
+        "zero_body_bytes_preserved": null,
+        "zero_head_bytes_preserved": true,
+        "merged_head_baseline_cast_norm_not_used_as_budget_center": 1.0447677121037188e-08,
+        "original_lora_storage_cast_norms": {
+          "a1": 0.0,
+          "b1": 0.0,
+          "a3": 0.0,
+          "b3": 0.0
+        },
+        "physical_budget_center": "Original stored A1/A3 with fixed original B1/B3, not a reencoded merged head"
+      },
+      "native_logits_sha256": "2c1fa8f8d12059a20c33c841fcfdcd573357d80918afa2294e13926c4a6fa482",
+      "native_metrics": {
+        "centered_target_rmse": 1.8754467259019232,
+        "mean_target_slot_nll": 3.1078170620855925,
+        "target_distribution_kl_mean": 2.512083908451977,
+        "correct_groups": 0,
+        "group_count": 6,
+        "per_group_target_slot_nll": [
+          2.9497933923141852,
+          2.8036143080921834,
+          1.9938178896808698,
+          2.24464652645693,
+          3.885651333579093,
+          4.769378922390294
+        ],
+        "argmax_slots": [
+          0,
+          1,
+          5,
+          1,
+          0,
+          6
+        ]
+      },
+      "max_abs_native_vs_stored_f64": 1.844881325929748e-06,
+      "max_abs_native_vs_ideal_f64": 1.8448809360194218e-06,
+      "native_argmax_equals_stored_f64": true,
+      "native_adoption_authorized": false
+    },
+    {
+      "id": "body_only_r0.1_eta0.0001",
+      "status": "replayed",
+      "native_outputs_finite": true,
+      "stored_budget": {
+        "declared_radius": 0.1,
+        "stored_normalized_physical_norm": 0.09997233572682371,
+        "stored_budget_limit": 0.10000000011,
+        "stored_budget_passed": true,
+        "body_physical_update_norm": 0.14268094509226956,
+        "head_physical_update_norm": 0.0,
+        "body_coordinates_zero": false,
+        "head_coordinates_zero": true,
+        "zero_body_bytes_preserved": null,
+        "zero_head_bytes_preserved": true,
+        "merged_head_baseline_cast_norm_not_used_as_budget_center": 1.0447677121037188e-08,
+        "original_lora_storage_cast_norms": {
+          "a1": 0.0,
+          "b1": 0.0,
+          "a3": 0.0,
+          "b3": 0.0
+        },
+        "physical_budget_center": "Original stored A1/A3 with fixed original B1/B3, not a reencoded merged head"
+      },
+      "native_logits_sha256": "be085bf5f5984b96e05337a1d80d91db050520ec51073860912dc41164af4f72",
+      "native_metrics": {
+        "centered_target_rmse": 1.8745363319658583,
+        "mean_target_slot_nll": 3.105529557834517,
+        "target_distribution_kl_mean": 2.509939832766836,
+        "correct_groups": 0,
+        "group_count": 6,
+        "per_group_target_slot_nll": [
+          2.947951514813956,
+          2.8020437012467045,
+          1.993661713255632,
+          2.244045379747482,
+          3.8818537861345854,
+          4.763621251808743
+        ],
+        "argmax_slots": [
+          0,
+          1,
+          5,
+          1,
+          0,
+          6
+        ]
+      },
+      "max_abs_native_vs_stored_f64": 1.9160490971614763e-06,
+      "max_abs_native_vs_ideal_f64": 1.916069694019029e-06,
+      "native_argmax_equals_stored_f64": true,
+      "native_adoption_authorized": false
+    },
+    {
+      "id": "body_only_r0.1_eta0.01",
+      "status": "replayed",
+      "native_outputs_finite": true,
+      "stored_budget": {
+        "declared_radius": 0.1,
+        "stored_normalized_physical_norm": 0.09997233572682371,
+        "stored_budget_limit": 0.10000000011,
+        "stored_budget_passed": true,
+        "body_physical_update_norm": 0.14268094509226956,
+        "head_physical_update_norm": 0.0,
+        "body_coordinates_zero": false,
+        "head_coordinates_zero": true,
+        "zero_body_bytes_preserved": null,
+        "zero_head_bytes_preserved": true,
+        "merged_head_baseline_cast_norm_not_used_as_budget_center": 1.0447677121037188e-08,
+        "original_lora_storage_cast_norms": {
+          "a1": 0.0,
+          "b1": 0.0,
+          "a3": 0.0,
+          "b3": 0.0
+        },
+        "physical_budget_center": "Original stored A1/A3 with fixed original B1/B3, not a reencoded merged head"
+      },
+      "native_logits_sha256": "be085bf5f5984b96e05337a1d80d91db050520ec51073860912dc41164af4f72",
+      "native_metrics": {
+        "centered_target_rmse": 1.8745363319658583,
+        "mean_target_slot_nll": 3.105529557834517,
+        "target_distribution_kl_mean": 2.509939832766836,
+        "correct_groups": 0,
+        "group_count": 6,
+        "per_group_target_slot_nll": [
+          2.947951514813956,
+          2.8020437012467045,
+          1.993661713255632,
+          2.244045379747482,
+          3.8818537861345854,
+          4.763621251808743
+        ],
+        "argmax_slots": [
+          0,
+          1,
+          5,
+          1,
+          0,
+          6
+        ]
+      },
+      "max_abs_native_vs_stored_f64": 1.9160490971614763e-06,
+      "max_abs_native_vs_ideal_f64": 1.916069694019029e-06,
+      "native_argmax_equals_stored_f64": true,
+      "native_adoption_authorized": false
+    },
+    {
+      "id": "head_only_r0.01_eta0.0001",
+      "status": "replayed",
+      "native_outputs_finite": true,
+      "stored_budget": {
+        "declared_radius": 0.01,
+        "stored_normalized_physical_norm": 0.009998999990210816,
+        "stored_budget_limit": 0.010000000101,
+        "stored_budget_passed": true,
+        "body_physical_update_norm": 0.0,
+        "head_physical_update_norm": 0.004164523176035864,
+        "body_coordinates_zero": true,
+        "head_coordinates_zero": false,
+        "zero_body_bytes_preserved": true,
+        "zero_head_bytes_preserved": null,
+        "merged_head_baseline_cast_norm_not_used_as_budget_center": 1.0447677121037188e-08,
+        "original_lora_storage_cast_norms": {
+          "a1": 0.0,
+          "b1": 0.0,
+          "a3": 0.0,
+          "b3": 0.0
+        },
+        "physical_budget_center": "Original stored A1/A3 with fixed original B1/B3, not a reencoded merged head"
+      },
+      "native_logits_sha256": "7a91a66041371b3f1e5b3fad61401b6930dd6e7636995084b507c3e93cae1eb4",
+      "native_metrics": {
+        "centered_target_rmse": 1.8490883779874816,
+        "mean_target_slot_nll": 3.0411114197776623,
+        "target_distribution_kl_mean": 2.4494827708990203,
+        "correct_groups": 0,
+        "group_count": 6,
+        "per_group_target_slot_nll": [
+          2.8972792280925823,
+          2.7579726558620816,
+          1.9895210612766352,
+          2.227258136863443,
+          3.772285166283215,
+          4.602352270288016
+        ],
+        "argmax_slots": [
+          0,
+          1,
+          5,
+          1,
+          0,
+          6
+        ]
+      },
+      "max_abs_native_vs_stored_f64": 1.7839107933070864e-06,
+      "max_abs_native_vs_ideal_f64": 1.7824239684216536e-06,
+      "native_argmax_equals_stored_f64": true,
+      "native_adoption_authorized": false
+    },
+    {
+      "id": "head_only_r0.01_eta0.01",
+      "status": "replayed",
+      "native_outputs_finite": true,
+      "stored_budget": {
+        "declared_radius": 0.01,
+        "stored_normalized_physical_norm": 0.009998999990210816,
+        "stored_budget_limit": 0.010000000101,
+        "stored_budget_passed": true,
+        "body_physical_update_norm": 0.0,
+        "head_physical_update_norm": 0.004164523176035864,
+        "body_coordinates_zero": true,
+        "head_coordinates_zero": false,
+        "zero_body_bytes_preserved": true,
+        "zero_head_bytes_preserved": null,
+        "merged_head_baseline_cast_norm_not_used_as_budget_center": 1.0447677121037188e-08,
+        "original_lora_storage_cast_norms": {
+          "a1": 0.0,
+          "b1": 0.0,
+          "a3": 0.0,
+          "b3": 0.0
+        },
+        "physical_budget_center": "Original stored A1/A3 with fixed original B1/B3, not a reencoded merged head"
+      },
+      "native_logits_sha256": "7a91a66041371b3f1e5b3fad61401b6930dd6e7636995084b507c3e93cae1eb4",
+      "native_metrics": {
+        "centered_target_rmse": 1.8490883779874816,
+        "mean_target_slot_nll": 3.0411114197776623,
+        "target_distribution_kl_mean": 2.4494827708990203,
+        "correct_groups": 0,
+        "group_count": 6,
+        "per_group_target_slot_nll": [
+          2.8972792280925823,
+          2.7579726558620816,
+          1.9895210612766352,
+          2.227258136863443,
+          3.772285166283215,
+          4.602352270288016
+        ],
+        "argmax_slots": [
+          0,
+          1,
+          5,
+          1,
+          0,
+          6
+        ]
+      },
+      "max_abs_native_vs_stored_f64": 1.7839107933070864e-06,
+      "max_abs_native_vs_ideal_f64": 1.7824239684216536e-06,
+      "native_argmax_equals_stored_f64": true,
+      "native_adoption_authorized": false
+    },
+    {
+      "id": "head_only_r0.1_eta0.0001",
+      "status": "replayed",
+      "native_outputs_finite": true,
+      "stored_budget": {
+        "declared_radius": 0.1,
+        "stored_normalized_physical_norm": 0.0999900004468925,
+        "stored_budget_limit": 0.10000000011,
+        "stored_budget_passed": true,
+        "body_physical_update_norm": 0.0,
+        "head_physical_update_norm": 0.04164523198725803,
+        "body_coordinates_zero": true,
+        "head_coordinates_zero": false,
+        "zero_body_bytes_preserved": true,
+        "zero_head_bytes_preserved": null,
+        "merged_head_baseline_cast_norm_not_used_as_budget_center": 1.0447677121037188e-08,
+        "original_lora_storage_cast_norms": {
+          "a1": 0.0,
+          "b1": 0.0,
+          "a3": 0.0,
+          "b3": 0.0
+        },
+        "physical_budget_center": "Original stored A1/A3 with fixed original B1/B3, not a reencoded merged head"
+      },
+      "native_logits_sha256": "bb17f023516d2ecc4e3499e2deba0659bcf1aba8e8992d0e2181c6c79136d80a",
+      "native_metrics": {
+        "centered_target_rmse": 1.6280921610343813,
+        "mean_target_slot_nll": 2.495345386792378,
+        "target_distribution_kl_mean": 1.9408071014948833,
+        "correct_groups": 0,
+        "group_count": 6,
+        "per_group_target_slot_nll": [
+          2.449164469176789,
+          2.374940808251017,
+          1.9596622857075705,
+          2.0868475104309496,
+          2.858523040191182,
+          3.2429342069967593
+        ],
+        "argmax_slots": [
+          0,
+          1,
+          5,
+          1,
+          0,
+          6
+        ]
+      },
+      "max_abs_native_vs_stored_f64": 2.1256439408645633e-06,
+      "max_abs_native_vs_ideal_f64": 2.1282071362982435e-06,
+      "native_argmax_equals_stored_f64": true,
+      "native_adoption_authorized": false
+    },
+    {
+      "id": "head_only_r0.1_eta0.01",
+      "status": "replayed",
+      "native_outputs_finite": true,
+      "stored_budget": {
+        "declared_radius": 0.1,
+        "stored_normalized_physical_norm": 0.0999900004468925,
+        "stored_budget_limit": 0.10000000011,
+        "stored_budget_passed": true,
+        "body_physical_update_norm": 0.0,
+        "head_physical_update_norm": 0.04164523198725803,
+        "body_coordinates_zero": true,
+        "head_coordinates_zero": false,
+        "zero_body_bytes_preserved": true,
+        "zero_head_bytes_preserved": null,
+        "merged_head_baseline_cast_norm_not_used_as_budget_center": 1.0447677121037188e-08,
+        "original_lora_storage_cast_norms": {
+          "a1": 0.0,
+          "b1": 0.0,
+          "a3": 0.0,
+          "b3": 0.0
+        },
+        "physical_budget_center": "Original stored A1/A3 with fixed original B1/B3, not a reencoded merged head"
+      },
+      "native_logits_sha256": "bb17f023516d2ecc4e3499e2deba0659bcf1aba8e8992d0e2181c6c79136d80a",
+      "native_metrics": {
+        "centered_target_rmse": 1.6280921610343813,
+        "mean_target_slot_nll": 2.495345386792378,
+        "target_distribution_kl_mean": 1.9408071014948833,
+        "correct_groups": 0,
+        "group_count": 6,
+        "per_group_target_slot_nll": [
+          2.449164469176789,
+          2.374940808251017,
+          1.9596622857075705,
+          2.0868475104309496,
+          2.858523040191182,
+          3.2429342069967593
+        ],
+        "argmax_slots": [
+          0,
+          1,
+          5,
+          1,
+          0,
+          6
+        ]
+      },
+      "max_abs_native_vs_stored_f64": 2.1256439408645633e-06,
+      "max_abs_native_vs_ideal_f64": 2.1282071362982435e-06,
+      "native_argmax_equals_stored_f64": true,
+      "native_adoption_authorized": false
+    },
+    {
+      "id": "joint_r0.01_eta0.0001",
+      "status": "replayed",
+      "native_outputs_finite": true,
+      "stored_budget": {
+        "declared_radius": 0.01,
+        "stored_normalized_physical_norm": 0.009999000001646323,
+        "stored_budget_limit": 0.010000000101,
+        "stored_budget_passed": true,
+        "body_physical_update_norm": 5.485704763115297e-05,
+        "head_physical_update_norm": 0.004164492411589116,
+        "body_coordinates_zero": false,
+        "head_coordinates_zero": false,
+        "zero_body_bytes_preserved": null,
+        "zero_head_bytes_preserved": null,
+        "merged_head_baseline_cast_norm_not_used_as_budget_center": 1.0447677121037188e-08,
+        "original_lora_storage_cast_norms": {
+          "a1": 0.0,
+          "b1": 0.0,
+          "a3": 0.0,
+          "b3": 0.0
+        },
+        "physical_budget_center": "Original stored A1/A3 with fixed original B1/B3, not a reencoded merged head"
+      },
+      "native_logits_sha256": "74fff0e7faec90cebc01d513c3ac011c5c44043ca4278585513ccd7384d897c2",
+      "native_metrics": {
+        "centered_target_rmse": 1.8490881634494065,
+        "mean_target_slot_nll": 3.0411108743459834,
+        "target_distribution_kl_mean": 2.4494822638999203,
+        "correct_groups": 0,
+        "group_count": 6,
+        "per_group_target_slot_nll": [
+          2.8972788314580615,
+          2.7579718440795364,
+          1.9895207800993902,
+          2.2272578861511905,
+          3.7722847143992055,
+          4.602351189888517
+        ],
+        "argmax_slots": [
+          0,
+          1,
+          5,
+          1,
+          0,
+          6
+        ]
+      },
+      "max_abs_native_vs_stored_f64": 1.907252315191954e-06,
+      "max_abs_native_vs_ideal_f64": 1.9076764932179913e-06,
+      "native_argmax_equals_stored_f64": true,
+      "native_adoption_authorized": false
+    },
+    {
+      "id": "joint_r0.01_eta0.01",
+      "status": "replayed",
+      "native_outputs_finite": true,
+      "stored_budget": {
+        "declared_radius": 0.01,
+        "stored_normalized_physical_norm": 0.009999000001646323,
+        "stored_budget_limit": 0.010000000101,
+        "stored_budget_passed": true,
+        "body_physical_update_norm": 5.485704763115297e-05,
+        "head_physical_update_norm": 0.004164492411589116,
+        "body_coordinates_zero": false,
+        "head_coordinates_zero": false,
+        "zero_body_bytes_preserved": null,
+        "zero_head_bytes_preserved": null,
+        "merged_head_baseline_cast_norm_not_used_as_budget_center": 1.0447677121037188e-08,
+        "original_lora_storage_cast_norms": {
+          "a1": 0.0,
+          "b1": 0.0,
+          "a3": 0.0,
+          "b3": 0.0
+        },
+        "physical_budget_center": "Original stored A1/A3 with fixed original B1/B3, not a reencoded merged head"
+      },
+      "native_logits_sha256": "74fff0e7faec90cebc01d513c3ac011c5c44043ca4278585513ccd7384d897c2",
+      "native_metrics": {
+        "centered_target_rmse": 1.8490881634494065,
+        "mean_target_slot_nll": 3.0411108743459834,
+        "target_distribution_kl_mean": 2.4494822638999203,
+        "correct_groups": 0,
+        "group_count": 6,
+        "per_group_target_slot_nll": [
+          2.8972788314580615,
+          2.7579718440795364,
+          1.9895207800993902,
+          2.2272578861511905,
+          3.7722847143992055,
+          4.602351189888517
+        ],
+        "argmax_slots": [
+          0,
+          1,
+          5,
+          1,
+          0,
+          6
+        ]
+      },
+      "max_abs_native_vs_stored_f64": 1.907252315191954e-06,
+      "max_abs_native_vs_ideal_f64": 1.9076764932179913e-06,
+      "native_argmax_equals_stored_f64": true,
+      "native_adoption_authorized": false
+    },
+    {
+      "id": "joint_r0.1_eta0.0001",
+      "status": "replayed",
+      "native_outputs_finite": true,
+      "stored_budget": {
+        "declared_radius": 0.1,
+        "stored_normalized_physical_norm": 0.09998999938904474,
+        "stored_budget_limit": 0.10000000011,
+        "stored_budget_passed": true,
+        "body_physical_update_norm": 0.0006085381979421805,
+        "head_physical_update_norm": 0.041644852905756924,
+        "body_coordinates_zero": false,
+        "head_coordinates_zero": false,
+        "zero_body_bytes_preserved": null,
+        "zero_head_bytes_preserved": null,
+        "merged_head_baseline_cast_norm_not_used_as_budget_center": 1.0447677121037188e-08,
+        "original_lora_storage_cast_norms": {
+          "a1": 0.0,
+          "b1": 0.0,
+          "a3": 0.0,
+          "b3": 0.0
+        },
+        "physical_budget_center": "Original stored A1/A3 with fixed original B1/B3, not a reencoded merged head"
+      },
+      "native_logits_sha256": "acf53564b221c990c9a66abcdf3d2d8a8b768a66b0bd4d144087dffab1b8a547",
+      "native_metrics": {
+        "centered_target_rmse": 1.6280900766853121,
+        "mean_target_slot_nll": 2.4953404250043394,
+        "target_distribution_kl_mean": 1.9408025420381965,
+        "correct_groups": 0,
+        "group_count": 6,
+        "per_group_target_slot_nll": [
+          2.4491595850534145,
+          2.3749370835024077,
+          1.959661757628531,
+          2.086846653863878,
+          2.858515823313633,
+          3.24292164666417
+        ],
+        "argmax_slots": [
+          0,
+          1,
+          5,
+          1,
+          0,
+          6
+        ]
+      },
+      "max_abs_native_vs_stored_f64": 1.893171199807142e-06,
+      "max_abs_native_vs_ideal_f64": 1.9093521941293545e-06,
+      "native_argmax_equals_stored_f64": true,
+      "native_adoption_authorized": false
+    },
+    {
+      "id": "joint_r0.1_eta0.01",
+      "status": "replayed",
+      "native_outputs_finite": true,
+      "stored_budget": {
+        "declared_radius": 0.1,
+        "stored_normalized_physical_norm": 0.09998999938904474,
+        "stored_budget_limit": 0.10000000011,
+        "stored_budget_passed": true,
+        "body_physical_update_norm": 0.0006085381979421805,
+        "head_physical_update_norm": 0.041644852905756924,
+        "body_coordinates_zero": false,
+        "head_coordinates_zero": false,
+        "zero_body_bytes_preserved": null,
+        "zero_head_bytes_preserved": null,
+        "merged_head_baseline_cast_norm_not_used_as_budget_center": 1.0447677121037188e-08,
+        "original_lora_storage_cast_norms": {
+          "a1": 0.0,
+          "b1": 0.0,
+          "a3": 0.0,
+          "b3": 0.0
+        },
+        "physical_budget_center": "Original stored A1/A3 with fixed original B1/B3, not a reencoded merged head"
+      },
+      "native_logits_sha256": "acf53564b221c990c9a66abcdf3d2d8a8b768a66b0bd4d144087dffab1b8a547",
+      "native_metrics": {
+        "centered_target_rmse": 1.6280900766853121,
+        "mean_target_slot_nll": 2.4953404250043394,
+        "target_distribution_kl_mean": 1.9408025420381965,
+        "correct_groups": 0,
+        "group_count": 6,
+        "per_group_target_slot_nll": [
+          2.4491595850534145,
+          2.3749370835024077,
+          1.959661757628531,
+          2.086846653863878,
+          2.858515823313633,
+          3.24292164666417
+        ],
+        "argmax_slots": [
+          0,
+          1,
+          5,
+          1,
+          0,
+          6
+        ]
+      },
+      "max_abs_native_vs_stored_f64": 1.893171199807142e-06,
+      "max_abs_native_vs_ideal_f64": 1.9093521941293545e-06,
+      "native_argmax_equals_stored_f64": true,
+      "native_adoption_authorized": false
+    }
+  ],
+  "actual_candidate_count": 12,
+  "planned_candidate_count": 12,
+  "exported_candidates": 12,
+  "all_exported_candidates_replayed_finite": true,
+  "all_exported_stored_budgets_passed": true,
+  "cross_library_accuracy_threshold_imposed": false,
+  "sources_and_inputs_unchanged": true,
+  "encoder_forwards": 0,
+  "fitting_steps": 0,
+  "production_writes": 0,
+  "no_winner_selected": true,
+  "cost": {
+    "wall_seconds_after_import": 0.6800820390344597,
+    "process_cpu_seconds": 0.6083879999999999,
+    "process_peak_rss_kib": 266824
+  },
+  "cost_includes_lazy_torch_import": true
+}
