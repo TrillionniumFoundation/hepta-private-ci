@@ -1,0 +1,98 @@
+{
+  "binary": {
+    "bytes": 1301424,
+    "sha256": "ff97e2cca665883f9a3a0a1309874c97b2c810e0dc026af2f6672e6bd2c36316"
+  },
+  "build_return_code": 0,
+  "commands": [
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "name": "RUSTC_VERSION",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-O",
+        "-C",
+        "strip=symbols",
+        "-C",
+        "target-feature=+crt-static",
+        "-C",
+        "target-cpu=x86-64",
+        "--crate-name",
+        "qvi_fields_collect",
+        "/home/qian-qi/ndu-native-fields-r368-static-build-282018-v1/source/collect_fields.rs",
+        "-o",
+        "/home/qian-qi/ndu-native-fields-r368-static-build-282018-v1/qvi_fields_collect"
+      ],
+      "name": "BUILD",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-lW",
+        "/home/qian-qi/ndu-native-fields-r368-static-build-282018-v1/qvi_fields_collect"
+      ],
+      "name": "PROGRAM_HEADERS",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-dW",
+        "/home/qian-qi/ndu-native-fields-r368-static-build-282018-v1/qvi_fields_collect"
+      ],
+      "name": "DYNAMIC",
+      "returncode": 0
+    }
+  ],
+  "compiler": {
+    "bytes": 646032,
+    "path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75"
+  },
+  "complete_archive_members": 13,
+  "elapsed_seconds": 0.46644188699428923,
+  "fast_math": false,
+  "field_constructor_executions": 0,
+  "installer_calls": 0,
+  "model_executions": 0,
+  "original_native_prefix_unchanged": true,
+  "provider_calls": 0,
+  "schema": "hepta.qvi.fields.static-source-build.v1",
+  "science_executions": 0,
+  "source_and_compiler_unchanged": true,
+  "source_archive": {
+    "bytes": 44512,
+    "sha256": "cdf09f369c08a368a0c21a8b4b8fab9587aae8a1d40b17cb1c7210dfc524dd0c"
+  },
+  "source_members": {
+    "certificate_snapshot.rs": {
+      "bytes": 1249,
+      "sha256": "d87865931578f94ae390a874fa7620fba6737030a9ab13901fff3a5d96088883"
+    },
+    "collect_fields.rs": {
+      "bytes": 5312,
+      "sha256": "d0d441e088f885c809b4f56bdc09cb7ac5e439b6bb2c91e83a53ff052aa5bd90"
+    },
+    "hcsn_qvi.before.rs": {
+      "bytes": 18313,
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+    },
+    "hcsn_qvi.rs": {
+      "bytes": 18380,
+      "sha256": "cd487fb910f2009c1354a077506d4f61406049715e2ac7e74da4cfed6fd68286"
+    }
+  },
+  "static_linkage_verified": true,
+  "status": "BUILT_STATIC_NOT_EXECUTED",
+  "target": "x86_64-unknown-linux-gnu",
+  "training_steps": 0
+}

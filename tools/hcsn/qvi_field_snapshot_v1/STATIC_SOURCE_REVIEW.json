@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.qvi.field-snapshot.static-source-review.v1",
+  "status": "SOURCE_ONLY_STATIC_CHECKS_COMPLETED",
+  "python_sources": [
+    {
+      "path": "STAGE_FIELDS_SOURCE.py",
+      "ast_parse": true,
+      "imports": [
+        "__future__",
+        "argparse",
+        "hashlib",
+        "json",
+        "pathlib"
+      ],
+      "imported_or_executed": false
+    },
+    {
+      "path": "VERIFY_FIELDS_SAVED.py",
+      "ast_parse": true,
+      "imports": [
+        "__future__",
+        "argparse",
+        "hashlib",
+        "json",
+        "math",
+        "pathlib",
+        "struct",
+        "sys"
+      ],
+      "imported_or_executed": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "pinned_source/certificate_snapshot.rs",
+      "pass": true
+    },
+    {
+      "name": "pinned_source/collect_fields.rs",
+      "pass": true
+    },
+    {
+      "name": "pinned_source/STAGE_FIELDS_SOURCE.py",
+      "pass": true
+    },
+    {
+      "name": "pinned_source/VERIFY_FIELDS_SAVED.py",
+      "pass": true
+    },
+    {
+      "name": "complete_original_native_prefix_and_exact_67_byte_append",
+      "pass": true
+    },
+    {
+      "name": "collector_single_fresh_constructor_callsite_no_model_entry",
+      "pass": true,
+      "scope": "lexical/source review only, not Rust type checking or execution"
+    }
+  ],
+  "complete_success_audit_path_contract": {
+    "direct_check_statements": 19,
+    "bit_loop_iterations_required_by_preceding_gate": 105,
+    "total": 124,
+    "receipt_only": 3,
+    "execution_performed": false
+  },
+  "rust_compilation": false,
+  "rustfmt": false,
+  "native_or_collector_execution": false,
+  "saved_verifier_execution": false,
+  "whole_curve_execution": false,
+  "actual_fields_supplied": false,
+  "source_or_model_import": false,
+  "provider_calls": 0,
+  "ordinary_ref_writes": 0,
+  "remaining_gate": "Root full review and normal build/collection; snapshot fields unavailable until then"
+}

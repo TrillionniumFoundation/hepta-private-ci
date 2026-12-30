@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.qvi.field-snapshot.logical-source-commit-plan.v1",
+  "destination_prefix": "tools/hcsn/qvi_field_snapshot_v1/",
+  "commits": [
+    {
+      "purpose": "Complete additive field interface, collector, stager and independent saved-bit verifier",
+      "files": [
+        "certificate_snapshot.rs",
+        "collect_fields.rs",
+        "STAGE_FIELDS_SOURCE.py",
+        "VERIFY_FIELDS_SAVED.py",
+        "APPEND_TO_STAGED_NATIVE.txt"
+      ],
+      "changed_lines": 370
+    },
+    {
+      "purpose": "Field provenance contract and reviewed source pins",
+      "files": [
+        "README_ZH.md",
+        "FIELD_CAPTURE_CONTRACT.json",
+        "SOURCE_PINS.json",
+        "STATIC_SOURCE_REVIEW.json",
+        "COMMIT_PLAN.json"
+      ],
+      "changed_line_budget": 499
+    }
+  ],
+  "immutable_only_files": [
+    "SOURCE_ARCHIVE/hcsn_qvi.before.rs",
+    "SOURCE_ARCHIVE/hcsn_qvi.after.rs"
+  ],
+  "native_production_file_changes_required_for_standalone": 0,
+  "candidate_and_bound_menu_changes": 0,
+  "do_not_split_incomplete_source_files": true,
+  "ordinary_ref_writes_by_subagent": 0
+}
