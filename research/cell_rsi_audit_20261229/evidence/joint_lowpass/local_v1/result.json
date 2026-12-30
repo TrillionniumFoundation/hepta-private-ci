@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.hcsn.joint-lowpass-local-execution.v1",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission",
+    "-v"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 2.4747153700000126,
+  "tests_run": 9,
+  "test_log_sha256": "37a5ed2b6b28fbe9f4fc0967fb9acdcefc018e2c8188a21f9471e34862c69a4d",
+  "source_sha256_before": {
+    "tools/hcsn/hx_feedback_admission_20261229_r2/model.py": "3a9e9b30dd006030c8cc89b680acd5b01426cbab2679bfcb38f09a14ee1594b2",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/joint_lowpass_admission.py": "4469373704717891c762ee33338538f34fe6ed4c2949eda54b1173979f6eec13",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/test_joint_lowpass_admission.py": "1891726f845e39bdb05c98b19ba0bc327061ef84f1e18d474acd3d1dcaa9be7b",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/JOINT_LOWPASS_PROTOCOL.v1.json": "cb0b4714bf776417945c46090521cd27fae3ac04a3d0f5191af98023114e759e"
+  },
+  "source_sha256_after": {
+    "tools/hcsn/hx_feedback_admission_20261229_r2/model.py": "3a9e9b30dd006030c8cc89b680acd5b01426cbab2679bfcb38f09a14ee1594b2",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/joint_lowpass_admission.py": "4469373704717891c762ee33338538f34fe6ed4c2949eda54b1173979f6eec13",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/test_joint_lowpass_admission.py": "1891726f845e39bdb05c98b19ba0bc327061ef84f1e18d474acd3d1dcaa9be7b",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/JOINT_LOWPASS_PROTOCOL.v1.json": "cb0b4714bf776417945c46090521cd27fae3ac04a3d0f5191af98023114e759e"
+  },
+  "source_unchanged": true,
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "execution": "local CPU",
+    "thread_limits": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "scope": "New joint-lowpass implementation tests only; no native HIA or production training."
+}

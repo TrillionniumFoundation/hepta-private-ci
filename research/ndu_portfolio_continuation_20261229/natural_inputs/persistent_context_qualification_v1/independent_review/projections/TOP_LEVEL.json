@@ -1,0 +1,183 @@
+{
+  "actual_forward_counts": {
+    "block_completed": 3870,
+    "block_entries": 3870,
+    "completed_block_events": 16200,
+    "completed_dense_macs": 125575168,
+    "completed_output_tensor_bytes": 3747840,
+    "decoder_completed": 48,
+    "decoder_entries": 48,
+    "head_completed": 54,
+    "head_entries": 54,
+    "input_projection_completed": 56,
+    "input_projection_entries": 56,
+    "model_forward_entries": 0,
+    "stem_forward_entries": 0
+  },
+  "artifact_caps_are_route_specific_and_not_bypassable": true,
+  "completed_modalities": [
+    "image",
+    "speech"
+  ],
+  "dense_MAC_excludes_backward_scalar_nonlinear_and_host_work": true,
+  "dependency_manifest_sha256": "3a88c0f9324bd916583ecf86b60f1d53b9a0fc08dad4e6598e6fdc2c36151301",
+  "elapsed_seconds": 4.398614491001354,
+  "environment": {
+    "interop": 1,
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "threads": 1,
+    "torch": "2.9.1+cpu",
+    "torch_build": "PyTorch built with:\n  - GCC 13.3\n  - C++ Version: 201703\n  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.7.1 (Git Hash 8d263e693366ef8db40acc569cc7d8edf644556d)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX512\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=5811a8d7da873dd699ff6687092c225caffcf1bb, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOCUPTI -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.9.1, USE_CUDA=0, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, \n",
+    "torch_git": "5811a8d7da873dd699ff6687092c225caffcf1bb"
+  },
+  "episode_evidence": {
+    "bytes": 1225800,
+    "sha256": "cd704df7982fb92e8f49648e5f535c8cae979373755db0976c1754f046c9df66"
+  },
+  "execution_complete": true,
+  "expected_forward_counts": {
+    "block_completed": 3870,
+    "block_entries": 3870,
+    "completed_block_events": 16200,
+    "completed_dense_macs": 125575168,
+    "completed_output_tensor_bytes": 3747840,
+    "decoder_completed": 48,
+    "decoder_entries": 48,
+    "head_completed": 54,
+    "head_entries": 54,
+    "input_projection_completed": 56,
+    "input_projection_entries": 56,
+    "model_forward_entries": 0,
+    "stem_forward_entries": 0
+  },
+  "explicit_chain_backward_calls": 2,
+  "explicit_chain_passed": true,
+  "fixed_direction_signal_and_accuracy_passed": true,
+  "fixed_fd_pairs": 16,
+  "fixed_interface_rejections": 45,
+  "forward_counts_match": true,
+  "full_network_contraction_claim": false,
+  "functional_passed": true,
+  "host_phases": {
+    "generation_and_source_check_seconds": 0.09577873391390312,
+    "image_functional_inclusive_seconds": 0.10541874599584844,
+    "image_gradient_qualification_inclusive_seconds": 0.8676715109904762,
+    "image_model_head_setup_seconds": 0.038454473004094325,
+    "image_rejection_qualification_inclusive_seconds": 0.1656423399981577,
+    "same_C_whole_reference_seconds": 0.006741820005117916,
+    "source_input_prior_import_seconds": 0.014172711002174765,
+    "speech_functional_inclusive_seconds": 0.16659195499960333,
+    "speech_gradient_qualification_inclusive_seconds": 2.6088596860063262,
+    "speech_model_head_setup_seconds": 0.013656074996106327,
+    "speech_rejection_qualification_inclusive_seconds": 0.3598436010070145
+  },
+  "implicit_backward_calls": 2,
+  "implicit_forward_calls": 38,
+  "implicit_trace_evidence": {
+    "bytes": 5383,
+    "sha256": "05841cff69d499c15afd5dbe9595c5e400b597854266c2eb52d88cf327c48a97"
+  },
+  "information_recoverability_lower_bound_claim": false,
+  "input_manifest_sha256": "3e555ab3b57b123e918a5c1f2b06b1c407fbe97aec383adddc525f208dc08b6b",
+  "inputs_unchanged": true,
+  "native_calls": 0,
+  "observed_hook_rows": {
+    "by_kind": {
+      "image": {
+        "block_completed": 1179,
+        "block_entries": 1179,
+        "completed_block_events": 4932,
+        "completed_dense_macs": 31711232,
+        "completed_output_tensor_bytes": 602112,
+        "decoder_completed": 24,
+        "decoder_entries": 24,
+        "head_completed": 27,
+        "head_entries": 27,
+        "input_projection_completed": 28,
+        "input_projection_entries": 28,
+        "model_forward_entries": 0,
+        "stem_forward_entries": 0
+      },
+      "speech": {
+        "block_completed": 2691,
+        "block_entries": 2691,
+        "completed_block_events": 11268,
+        "completed_dense_macs": 93863936,
+        "completed_output_tensor_bytes": 3145728,
+        "decoder_completed": 24,
+        "decoder_entries": 24,
+        "head_completed": 27,
+        "head_entries": 27,
+        "input_projection_completed": 28,
+        "input_projection_entries": 28,
+        "model_forward_entries": 0,
+        "stem_forward_entries": 0
+      }
+    },
+    "counts": {
+      "block_completed": 3870,
+      "block_entries": 3870,
+      "completed_block_events": 16200,
+      "completed_dense_macs": 125575168,
+      "completed_output_tensor_bytes": 3747840,
+      "decoder_completed": 48,
+      "decoder_entries": 48,
+      "head_completed": 54,
+      "head_entries": 54,
+      "input_projection_completed": 56,
+      "input_projection_entries": 56,
+      "model_forward_entries": 0,
+      "stem_forward_entries": 0
+    },
+    "omitted_from_dense_MAC": [
+      "nonlinearities",
+      "parameter scans",
+      "state copies",
+      "hashing",
+      "backward",
+      "NDU",
+      "I/O",
+      "Python control"
+    ],
+    "partial_failed_work": "Only observed entries and completed hooks; unobserved work remains unknown.",
+    "raw_rows": {
+      "bytes": 2106744,
+      "path": "HOOK_ROWS.jsonl",
+      "sha256": "ad7c9dfd62cac026af9a191c1c2e5ee46ad743bd78dc9884dd30ea8de8f1929b"
+    },
+    "rows": 23742
+  },
+  "optimizer_steps": 0,
+  "owner_or_native_memory_integration_claim": false,
+  "passed": true,
+  "peak_self_rss_kib": 302372,
+  "per_modality_cost_match": true,
+  "priors_unchanged": true,
+  "private_outputs_are_not_public": true,
+  "quality_improvement_claim": false,
+  "rejection_and_poison_passed": true,
+  "resources": {
+    "address_space": [
+      17179869184,
+      17179869184
+    ],
+    "affinity": [
+      0
+    ],
+    "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2c4b3f107-49c7-1c058.service",
+    "cpu_max": "100000 100000",
+    "memory_max": "2147483648",
+    "own_pid_present": true
+  },
+  "retention_errors": [],
+  "scalar_and_call_budget_match": true,
+  "scalar_iterations": 3040,
+  "schema": "hepta.persistent-context-content-qualification.v1",
+  "scientific_launches": 1,
+  "source_freeze_sha256": "e1d698ad475fd3d048c6ae5eba869faea4debca962fbb1bb11662ff37b8d83ca",
+  "sources_unchanged": true,
+  "terminal_extra_advance_guards": 2,
+  "training_updates": 0,
+  "two_separate_modality_laws": true,
+  "weak_signal_observed": false
+}

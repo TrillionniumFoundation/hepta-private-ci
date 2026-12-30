@@ -1,0 +1,184 @@
+{
+  "schema": "hepta.protected-cell-edit.residual-zero-correction.v2",
+  "scope": "Small local linear-algebra validation only. No real-model edit, training, HIA execution, behavioral quality improvement, or RSI claim.",
+  "change": {
+    "residual_evaluated_first": true,
+    "zero_test": "np.all(residual == 0), with no numerical tolerance",
+    "zero_residual_behavior": "Return the exact zero update and already_satisfied, independent of whether z vanishes.",
+    "zero_residual_is_new_gain": false,
+    "blocked_behavior": "A nonzero residual with the original small-projection condition remains blocked_by_protected_span.",
+    "unchanged_expressions_verified_by_ast": {
+      "residual": true,
+      "z": true,
+      "delta": true,
+      "blocked_projection_threshold_and_return": true
+    },
+    "summary_counting": "already_satisfied is counted separately; blocked cases are counted by their explicit state, not by subtracting edited from total.",
+    "default_random_grid_output": "protected_cell_edit_results_v2.json",
+    "output_write_policy": "exclusive create; historical results are never the v2 destination"
+  },
+  "v1_preserved_byte_for_byte": true,
+  "historical_result_unchanged": true,
+  "baseline_boundary_run": {
+    "command": "python3 -B research/cell_rsi_audit_20261229/evidence/protected_cell_edit_boundary_check_v2.py --target v1",
+    "exit_code": 1,
+    "cases": 5,
+    "passed": 3,
+    "failed": [
+      "zero_residual_zero_projection",
+      "zero_residual_nonzero_projection"
+    ],
+    "interpretation": "Expected failure demonstrates the two pre-fix semantic classifications. The three nonzero-residual cases already passed."
+  },
+  "fixed_boundary_run": {
+    "command": "python3 -B research/cell_rsi_audit_20261229/evidence/protected_cell_edit_boundary_check_v2.py --target v2",
+    "exit_code": 0,
+    "cases": [
+      {
+        "name": "zero_residual_zero_projection",
+        "state": "already_satisfied",
+        "update": [
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "residual_before": [
+          0.0
+        ],
+        "residual_after": [
+          0.0
+        ],
+        "counted_as_edit": false
+      },
+      {
+        "name": "zero_residual_nonzero_projection",
+        "state": "already_satisfied",
+        "update": [
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "residual_before": [
+          0.0
+        ],
+        "residual_after": [
+          0.0
+        ],
+        "counted_as_edit": false
+      },
+      {
+        "name": "nonzero_residual_zero_projection",
+        "state": "blocked_by_protected_span",
+        "update": [
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "residual_before": [
+          2.0
+        ],
+        "residual_after": [
+          2.0
+        ],
+        "counted_as_edit": false
+      },
+      {
+        "name": "ordinary_editable",
+        "state": "edited",
+        "update": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "residual_before": [
+          2.0
+        ],
+        "residual_after": [
+          1.0
+        ],
+        "counted_as_edit": true
+      },
+      {
+        "name": "tiny_nonzero_residual_is_not_zero",
+        "state": "edited",
+        "update": [
+          [
+            0.0,
+            4.547473508864641e-13
+          ]
+        ],
+        "residual_before": [
+          9.094947017729282e-13
+        ],
+        "residual_after": [
+          4.547473508864641e-13
+        ],
+        "counted_as_edit": true
+      }
+    ],
+    "passed": 5,
+    "failed": []
+  },
+  "execution_accounting": {
+    "local_algebra_function_calls": 10,
+    "v1_boundary_invocations": 1,
+    "v2_boundary_invocations": 1,
+    "new_random_grid_runs": 0,
+    "original_80_edited_and_20_blocked_result_remains_historical": true,
+    "reason_random_grid_not_repeated": "The update formula, projection and blocking threshold are AST-identical. Targeted exact boundary values cover the changed status semantics and a tiny nonzero residual; repeating the unchanged random grid was unnecessary.",
+    "real_model_calls": 0,
+    "hia_calls": 0,
+    "optimizer_steps": 0
+  },
+  "formatting": {
+    "local_just_available": false,
+    "local_just_fmt_executed": false,
+    "note": "Parent informed of repository formatting instruction; no Rust or frozen joint source was edited."
+  },
+  "source_and_result_identity": {
+    "protected_cell_edit_experiment.py": {
+      "bytes": 4504,
+      "sha256": "389e2be6402dba2e091c67613435f018a244d5275498899c852ada3c1d3ee51c"
+    },
+    "protected_cell_edit_experiment_v1.py": {
+      "bytes": 3915,
+      "sha256": "c157e2129ccb980f773304d32e272affd05d4a4615ce90af0dc3d9161cd99e7a"
+    },
+    "protected_cell_edit_v1_preservation.json": {
+      "bytes": 696,
+      "sha256": "96d5c6846f115981b6cb55f05d272d405805c18fb3df005d79f4662c77519b53"
+    },
+    "protected_cell_edit_boundary_check_v2.py": {
+      "bytes": 5706,
+      "sha256": "ea81d6fcd3898616922765e7c6a717fa8cf00d72c3b4ab939cd9f9c095b4a406"
+    },
+    "protected_cell_edit_boundary_results_v1.json": {
+      "bytes": 6782,
+      "sha256": "367c03393e4b6c995ce9abbb31794112dba904a18a24d2f9b9da0b27cab988de"
+    },
+    "protected_cell_edit_boundary_results_v2.json": {
+      "bytes": 6697,
+      "sha256": "7eba4578663f938b0f3f12d3d56e0a6a01b2d21400bfe8050806840ea83dba8f"
+    },
+    "protected_cell_edit_results.json": {
+      "bytes": 36450,
+      "sha256": "5b72fd4032b0953a4d74e8337d5a145b631f591dc92158d26a1efb1d08e4b9c3"
+    }
+  },
+  "files_modified_by_this_fix": [
+    "protected_cell_edit_experiment.py"
+  ],
+  "files_added_by_this_fix": [
+    "protected_cell_edit_experiment_v1.py",
+    "protected_cell_edit_v1_preservation.json",
+    "protected_cell_edit_boundary_check_v2.py",
+    "protected_cell_edit_boundary_results_v1.json",
+    "protected_cell_edit_boundary_results_v2.json",
+    "protected_cell_edit_semantics_v2.json"
+  ],
+  "frozen_production_or_joint_sources_modified": false
+}

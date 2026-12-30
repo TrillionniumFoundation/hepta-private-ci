@@ -1,0 +1,156 @@
+-notes)
+   Compiling codex-web-search-extension v0.0.0 (/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source/codex-rs/ext/web-search)
+   Compiling codex-image-generation-extension v0.0.0 (/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source/codex-rs/ext/image-generation)
+   Compiling core_test_support v0.0.0 (/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source/codex-rs/core/tests/common)
+   Compiling codex-app-server v0.0.0 (/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source/codex-rs/app-server)
+   Compiling codex-app-server-client v0.0.0 (/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source/codex-rs/app-server-client)
+   Compiling codex-hepta-codex-adapter v0.0.0 (/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source/codex-rs/hepta-codex-adapter)
+   Compiling codex-hepta-agentd v0.0.0 (/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source/codex-rs/hepta-agentd)
+warning: field `handle` is never read
+  --> hepta-agentd/src/plasticity_learning_producer.rs:24:5
+   |
+23 | pub(crate) struct AgentdLearningPlasticityProducerV1 {
+   |                   ---------------------------------- field in this struct
+24 |     handle: PlasticityRuntimeHandleV1,
+   |     ^^^^^^
+   |
+   = note: `AgentdLearningPlasticityProducerV1` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `submit_parameter` and `submit_topology` are never used
+  --> hepta-agentd/src/plasticity_learning_producer.rs:32:25
+   |
+27 | impl AgentdLearningPlasticityProducerV1 {
+   | --------------------------------------- methods in this implementation
+...
+32 |     pub(crate) async fn submit_parameter(
+   |                         ^^^^^^^^^^^^^^^^
+...
+40 |     pub(crate) async fn submit_topology(
+   |                         ^^^^^^^^^^^^^^^
+
+warning: methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used
+   --> hepta-agentd/src/state.rs:245:25
+    |
+ 79 | impl AgentdState {
+    | ---------------- methods in this implementation
+...
+245 |     pub(crate) async fn submit_parameter_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+262 |     pub(crate) async fn submit_topology_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling codex-hepta-infer-worker-host v0.0.0 (/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source/codex-rs/hepta-infer-worker-host)
+warning: `codex-hepta-agentd` (lib) generated 3 warnings
+error[E0277]: the trait bound `cell_reader::CellSequenceReaderV1<'_>: CellInputEncoderV1<K>` is not satisfied
+   --> hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs:164:35
+    |
+164 |         run.prepare_deferred_step(reader, input, /*now_micros*/ 50)?
+    |             --------------------- ^^^^^^ unsatisfied trait bound
+    |             |
+    |             required by a bound introduced by this call
+    |
+help: the trait `CellInputEncoderV1<K>` is not implemented for `cell_reader::CellSequenceReaderV1<'_>`
+   --> hepta-infer-worker-host/src/cell_sequence_reader_v1.rs:64:1
+    |
+ 64 | pub struct CellSequenceReaderV1<'a> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `codex_hepta_neuron::cell_population::staged::<impl codex_hepta_neuron::CellPopulationRunV1<W, K>>::prepare_deferred_step`
+   --> hepta-neuron/src/cell_population_staged.rs:90:24
+    |
+ 88 |     pub fn prepare_deferred_step(
+    |            --------------------- required by a bound in this associated function
+ 89 |         &self,
+ 90 |         encoder: &impl CellInputEncoderV1<K>,
+    |                        ^^^^^^^^^^^^^^^^^^^^^ required by this bound in `codex_hepta_neuron::cell_population::staged::<impl CellPopulationRunV1<W, K>>::prepare_deferred_step`
+help: consider introducing a `where` clause, but there might be an alternative better way to express this requirement
+    |
+162 | ) -> issuer::Result<Result<CellDecisionReceiptV1, CellSequenceBridgeErrorV1>> where cell_reader::CellSequenceReaderV1<'_>: CellInputEncoderV1<K> {
+    |                                                                               ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs:208:27
+    |
+155 | async fn dispatch_typed<K: CellKernelV1>(
+    |                         - found this type parameter
+...
+208 |                 prepared: *prepared,
+    |                           ^^^^^^^^^ expected `CellPreparedDispatchV1`, found `CellPreparedDispatchV1<K>`
+    |
+    = note: expected struct `CellPreparedDispatchV1<SparseConfig>`
+               found struct `CellPreparedDispatchV1<K>`
+
+error[E0308]: mismatched types
+   --> hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs:201:13
+    |
+155 | async fn dispatch_typed<K: CellKernelV1>(
+    |                         - found this type parameter
+...
+200 |         .dispatch_prepared_cell(
+    |          ---------------------- arguments to this method are incorrect
+201 |             run,
+    |             ^^^ expected `&mut CellPopulationRunV1<_>`, found `&mut CellPopulationRunV1<..., ...>`
+    |
+    = note: expected mutable reference `&mut codex_hepta_neuron::CellPopulationRunV1<_, SparseConfig>`
+               found mutable reference `&mut codex_hepta_neuron::CellPopulationRunV1<codex_hepta_neuron::FileAnchorWitnessStore, K>`
+note: method defined here
+   --> hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs:66:18
+    |
+ 66 |     pub async fn dispatch_prepared_cell<W: AnchorWitnessStore>(
+    |                  ^^^^^^^^^^^^^^^^^^^^^^
+ 67 |         &mut self,
+ 68 |         run: &mut CellPopulationRunV1<W>,
+    |         --------------------------------
+
+error[E0308]: mismatched types
+   --> hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs:304:9
+    |
+221 | async fn exercise_typed_recovery<K: CellKernelV1>(
+    |                                  - found this type parameter
+...
+303 |     let receipt = caller.recover_cell_step(
+    |                          ----------------- arguments to this method are incorrect
+304 |         &mut reopened,
+    |         ^^^^^^^^^^^^^ expected `&mut CellPopulationRunV1<_>`, found `&mut CellPopulationRunV1<..., ...>`
+    |
+    = note: expected mutable reference `&mut codex_hepta_neuron::CellPopulationRunV1<_, SparseConfig>`
+               found mutable reference `&mut codex_hepta_neuron::CellPopulationRunV1<codex_hepta_neuron::FileAnchorWitnessStore, K>`
+note: method defined here
+   --> hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs:158:12
+    |
+158 |     pub fn recover_cell_step<W: AnchorWitnessStore>(
+    |            ^^^^^^^^^^^^^^^^^
+159 |         &self,
+160 |         run: &mut CellPopulationRunV1<W>,
+    |         --------------------------------
+
+error[E0308]: mismatched types
+   --> hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs:325:13
+    |
+221 | async fn exercise_typed_recovery<K: CellKernelV1>(
+    |                                  - found this type parameter
+...
+324 |         caller.recover_cell_step(
+    |                ----------------- arguments to this method are incorrect
+325 |             &mut reopened,
+    |             ^^^^^^^^^^^^^ expected `&mut CellPopulationRunV1<_>`, found `&mut CellPopulationRunV1<..., ...>`
+    |
+    = note: expected mutable reference `&mut codex_hepta_neuron::CellPopulationRunV1<_, SparseConfig>`
+               found mutable reference `&mut codex_hepta_neuron::CellPopulationRunV1<codex_hepta_neuron::FileAnchorWitnessStore, K>`
+note: method defined here
+   --> hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs:158:12
+    |
+158 |     pub fn recover_cell_step<W: AnchorWitnessStore>(
+    |            ^^^^^^^^^^^^^^^^^
+159 |         &self,
+160 |         run: &mut CellPopulationRunV1<W>,
+    |         --------------------------------
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `codex-hepta-infer-worker-host` (lib test) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: command `/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo '--color=auto' test '--manifest-path=/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source/codex-rs/Cargo.toml' --no-run '--message-format=json-render-diagnostics' '--package=codex-hepta-infer-worker-host' --locked` exited with code 101
+error: recipe `test` failed on line 89 with exit code 101
+

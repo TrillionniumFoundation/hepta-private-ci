@@ -1,0 +1,163 @@
+--- initial54/transport_io.py
++++ persistent_context/transport_io.py
+@@ -5,55 +5,31 @@
+ from pathlib import Path
+ import zipfile
+ 
+-ARTIFACT_CAP = 4 * 1024 * 1024
+-TOTAL_ARTIFACT_CAP = 96 * 1024 * 1024
+-PART_BYTES = 2 * 1024 * 1024
+-MEMBER_BOUND = 64 * 1024 * 1024
+-PUBLIC_NAMES = (
+-    "SOURCE_BEFORE.json", "SOURCE_AFTER.json",
+-    "ACTUAL_DEPENDENCIES_BEFORE.json", "ACTUAL_DEPENDENCIES_AFTER.json",
+-    "ENVIRONMENT.json", "INPUT_BEFORE.json", "INPUT_AFTER.json",
+-    "FORWARD_METER.json", "IMPLICIT_TRACE.json", "QUALIFICATION.json",
+-    "ENTRY_RECEIPT.json", "PARTIAL.jsonl",
+-) + tuple(name for kind in ("image", "speech") for name in (
+-    kind+".QUALIFICATION.json", kind+".LEGACY_CONTROLS.json",
+-    kind+".initial_only.BASE_GRADIENTS.json", kind+".initial_only.QUALIFICATION.json",
+-    kind+".initial_and_stream.BASE_GRADIENTS.json", kind+".initial_and_stream.QUALIFICATION.json"))
+-OPTIONAL_PUBLIC_NAMES = ("FAILURE.json",)
++ARTIFACT_CAP = 8 * 1024 * 1024
++TOTAL_ARTIFACT_CAP = 128 * 1024 * 1024
++MAX_DELIVERY_FILES = 128
++PART_BYTES = 4 * 1024 * 1024
++MEMBER_BOUND = 8 * 1024 * 1024
++PUBLIC_NAMES = ("PARTIAL.jsonl","HOOK_ROWS.jsonl","EPISODES.json","IMPLICIT_TRACE.json","QUALIFICATION.json")
++OPTIONAL_PUBLIC_NAMES = ("FAILURE.json","BOOTSTRAP_FAILURE.json")
+ PRIVATE_GROUPS = {
+-    "originals": [kind+"."+name+".pt" for kind in ("image","speech")
+-        for name in ("ORIGINAL_MODEL","legacy.ORIGINAL_HEAD","learned.ORIGINAL_HEAD","DIRECTIONS","TRAIN_BATCH")],
+-    "legacy": [kind+"."+name+".pt" for kind in ("image","speech")
+-        for name in ("original","legacy_stream","legacy_only_base","legacy_only_changed","legacy_only.INPUT_LOCAL_GRADIENT")],
+-    "final_models": [kind+"."+name+".pt" for kind in ("image","speech")
+-        for name in ("RESTORED_MODEL","legacy.FINAL_HEAD","learned.FINAL_HEAD")],
++    "parameters": [kind+"."+name+".pt" for kind in ("image","speech")
++        for name in ("baseline_parameters","directions","AD.gradients","CHAIN.gradients")],
++    "functional": [kind+".functional.pt" for kind in ("image","speech")],
++    "episodes": [kind+"."+name+".pt" for kind in ("image","speech") for name in ("AD","CHAIN","RESTORE")],
+ }
+-for mode in ("initial_only", "initial_and_stream"):
+-    PRIVATE_GROUPS[mode+"_ad"] = [kind+"."+mode+"."+name+".pt"
+-        for kind in ("image","speech") for name in ("AD.head","AD.model","AD.paths")]
+-    PRIVATE_GROUPS[mode+"_chain"] = [kind+"."+mode+"."+name+".pt"
+-        for kind in ("image","speech") for name in ("CHAIN.head","CHAIN.model")]
+-    PRIVATE_GROUPS[mode+"_local"] = [kind+"."+mode+"."+name+".pt"
+-        for kind in ("image","speech") for name in ("LOCAL.head","LOCAL.paths")]
+-    PRIVATE_GROUPS[mode+"_restored"] = [kind+"."+mode+"."+name+".pt"
+-        for kind in ("image","speech") for name in ("RESTORED_HEAD","restored")]
+-    PRIVATE_GROUPS[mode+"_base_and_interventions"] = [
+-        "image."+mode+".base.pt", "image."+mode+".row_reverse.pt",
+-        "speech."+mode+".base.pt", "speech."+mode+".valid_sign_flip.pt","speech."+mode+".padding_only.pt"]
+-    for group in (0,1):
+-        PRIVATE_GROUPS[mode+"_fd_"+str(group)] = [
+-            kind+"."+mode+".fd_%d_%d_%s.pt" % (group,step,side)
+-            for kind in ("image","speech") for step in (0,1) for side in ("plus","minus")]
++for group in ("input_encoder","context_head","recurrent_body","output_decoder"):
++    PRIVATE_GROUPS["fd_"+group] = [kind+".FD_"+group+"_h"+str(h)+"_"+side+".pt"
++        for kind in ("image","speech") for h in (10,12) for side in ("plus","minus")]
+ PRIVATE_NAMES = tuple(name for names in PRIVATE_GROUPS.values() for name in names)
+-if len(PRIVATE_NAMES) != 104 or len(set(PRIVATE_NAMES)) != 104 or len(PUBLIC_NAMES) != 24:
+-    raise ValueError("fixed source-derived output inventory")
+-
++if len(PRIVATE_NAMES)!=48 or len(set(PRIVATE_NAMES))!=48 or len(PUBLIC_NAMES)!=5:
++    raise ValueError("fixed persistent-context output inventory")
+ 
+ def identity(raw):
+     return dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+ 
+ 
+-def read_exact(path, expected, maximum=4*1024*1024):
++def read_exact(path, expected, maximum=ARTIFACT_CAP):
+     path = Path(path)
+     if path.is_symlink() or not path.is_file() or path.stat().st_size != expected["bytes"]:
+         raise ValueError("exact regular file required: "+str(path))
+@@ -174,44 +150,59 @@
+ 
+ 
+ def make_archives(work,public,private,inputs,scientific_passed,transport_passed):
+-    originals,artifacts = work/"archive_originals",work/"artifacts"
+-    originals.mkdir(mode=0o700,exist_ok=False)
+-    artifacts.mkdir(mode=0o700,exist_ok=False)
+-    specs = [("public", "initial_gradient_public_results.zip", public, False)]
++    originals,artifacts=work/"archive_originals",work/"artifacts"
++    originals.mkdir(mode=0o700,exist_ok=False);artifacts.mkdir(mode=0o700,exist_ok=False)
++    specs=[("public","persistent_context_public_results.zip",public,False)]
+     for group,names in PRIVATE_GROUPS.items():
+-        specs.append((group,"initial_gradient_private_"+group+".zip",
++        specs.append((group,"persistent_context_private_"+group+".zip",
+             {"private/"+name:private[name] for name in names if name in private},True))
+-    specs.append(("inputs","initial_gradient_private_inputs.zip",
++    specs.append(("inputs","persistent_context_private_inputs.zip",
+         {"inputs/"+name:path for name,path in inputs.items()},True))
+-    records,errors = {},[]
++    records,errors={},[]
+     for group,filename,members,is_private in specs:
+         try:
+-            path=originals/filename
+-            row=archive(path,members)
++            path=originals/filename;row=archive(path,members)
+             row.update(original_relative_path="archive_originals/"+filename,is_private=is_private,
+-                delivery=delivery(path,artifacts))
++                       delivery=delivery(path,artifacts))
+             records[group]=row
+         except BaseException as exc:
+             errors.append(dict(group=group,type=type(exc).__name__,message=str(exc)[:1024]))
++    successful_parts={p["file"] for r in records.values() for p in r["delivery"]["parts"]}
++    parts=[dict(file=p.name,**file_identity(p)) for p in sorted(artifacts.iterdir())]
++    orphan_parts=[dict(row,is_private=True,reassembly_verified=False) for row in parts if row["file"] not in successful_parts]
++    if orphan_parts:errors.append(dict(group="delivery",message="partial unassociated byte parts retained privately"))
++    originals_index=[dict(file=p.name,**file_identity(p,maximum=256*1024*1024)) for p in sorted(originals.iterdir())]
+     complete=len(records)==len(specs) and not errors
+-    total=sum(row["bytes"] for row in records.values())
+-    delivery_rows=[part for row in records.values() for part in row["delivery"]["parts"]]
+-    caps=complete and total<=TOTAL_ARTIFACT_CAP and all(p["bytes"]<=ARTIFACT_CAP for p in delivery_rows)
+-    result=dict(schema="hepta.initial-content-artifact-manifest.v1",
+-        passed=scientific_passed and transport_passed and complete and caps,
++    part_bytes=sum(p["bytes"] for p in parts)
++    result=dict(schema="hepta.persistent-context-artifact-manifest.v1",passed=False,
+         scientific_stage_passed=scientific_passed,transport_invariants_passed=transport_passed,
+-        archive_collection_complete=complete,delivery_caps_satisfied=caps,
+-        archives=records,archive_errors=errors,expected_archive_groups=len(specs),
+-        private_expected_tensor_count=104,private_actual_tensor_count=len(private),
++        archive_collection_complete=complete,delivery_caps_satisfied=False,archives=records,archive_errors=errors,
++        expected_archive_groups=len(specs),private_expected_tensor_count=48,private_actual_tensor_count=len(private),
+         private_tensor_names_present=sorted(private),public_contains_private_tensor_data=False,
+-        total_original_archive_bytes=total,total_delivery_bytes=sum(p["bytes"] for p in delivery_rows),
+-        delivery_file_count=len(delivery_rows)+1,single_delivery_cap_bytes=ARTIFACT_CAP,
+-        declared_total_delivery_cap_bytes=TOTAL_ARTIFACT_CAP,
+-        selected_route="ROG after separately recorded incompatible official Torch observation",
+-        no_multiple_cloud_jobs_or_profile_limit_bypass=True,
+-        whole_tree_quiescence_checked_before_this_function=True,scientific_retry_performed=False,
+-        original_files_and_original_ZIPs_retained=True,
+-        splitting_is_lossless_bytes_only_not_new_scientific_execution=True,
+-        partial_or_weak_results_are_retained_without_fabrication=True)
+-    document(artifacts/"initial_gradient_artifact_manifest.json",result)
++        original_archive_file_identities=originals_index,partial_delivery_parts=orphan_parts,
++        total_original_archive_bytes=sum(r["bytes"] for r in originals_index),
++        archive_delivery_bytes=part_bytes,manifest_bytes=0,total_delivery_bytes_including_manifest=0,
++        delivery_file_count_including_manifest=len(parts)+1,max_delivery_files=MAX_DELIVERY_FILES,
++        single_delivery_cap_bytes=ARTIFACT_CAP,total_delivery_cap_bytes=TOTAL_ARTIFACT_CAP,
++        route_contract="ROG local bounded delivery; not a claim of any cloud provider compatibility",
++        cloud_requires_same_job_original_count_file_total_caps_including_reserved_outputs=True,
++        no_multiple_jobs_or_profile_limit_bypass=True,whole_tree_quiescence_checked_before_collection=True,
++        scientific_retry_performed=False,all_original_files_and_ZIPs_retained=True,
++        split_only_reconstructs_identical_bytes=True,partial_or_weak_results_retained=True)
++    for unused in range(16):
++        raw=(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n").encode()
++        size=len(raw)
++        cap=(complete and size<=ARTIFACT_CAP and part_bytes+size<=TOTAL_ARTIFACT_CAP
++             and len(parts)+1<=MAX_DELIVERY_FILES and all(p["bytes"]<=ARTIFACT_CAP for p in parts))
++        revised=dict(result,manifest_bytes=size,total_delivery_bytes_including_manifest=part_bytes+size,
++                     delivery_caps_satisfied=cap,passed=scientific_passed and transport_passed and cap)
++        if revised==result:break
++        result=revised
++    else:raise ValueError("manifest size accounting did not reach fixed point")
++    write(artifacts/"persistent_context_artifact_manifest.json",raw)
++    if (artifacts/"persistent_context_artifact_manifest.json").stat().st_size!=result["manifest_bytes"]:
++        raise ValueError("inclusive manifest byte accounting")
++    actual=list(artifacts.iterdir())
++    if len(actual)!=result["delivery_file_count_including_manifest"] or sum(p.stat().st_size for p in actual)!=result["total_delivery_bytes_including_manifest"]:
++        raise ValueError("inclusive delivery directory accounting")
+     return result

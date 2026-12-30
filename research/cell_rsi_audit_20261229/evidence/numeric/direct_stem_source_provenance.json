@@ -1,0 +1,7 @@
+{
+  "original_blob": "978240b3aeb21d5bc2149ae051bc70ab84251bb5",
+  "old_normalized_sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+  "old_expected_sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+  "current_sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+  "difference": "--- original_normalized_model.py\n+++ current_model.py\n@@ -57,9 +57,15 @@\n     db=torch.exp(-BOUNDARY_RATE*dt); da=torch.exp(-lam*dt)\n     gap=(lam-BOUNDARY_RATE)*dt\n     near=gap.abs()<1e-4\n-    safe_gap=torch.where(near,torch.ones_like(gap),gap)\n-    blend=torch.where(near,1+gap*(-.5+gap*(1/6-gap/24)),-torch.expm1(-gap)/safe_gap)\n-    integral=dt*db*blend\n+    absolute_gap=gap.abs()\n+    safe_gap=torch.where(near,torch.ones_like(gap),absolute_gap)\n+    # Scale by the slower decay. A negative gap otherwise evaluates exp(+|gap|)\n+    # and can overflow before multiplication by the underflowed faster decay.\n+    decay=torch.where(gap>=0,db,da)\n+    tail=decay*(-torch.expm1(-absolute_gap)/safe_gap)\n+    series_gap=torch.where(near,gap,torch.zeros_like(gap))\n+    near_integral=db*(1+series_gap*(-.5+series_gap*(1/6-series_gap/24)))\n+    integral=dt*torch.where(near,near_integral,tail)\n     g=BOUNDARY_RATE*.25*hit*integral\n     rb=-torch.expm1(-BOUNDARY_RATE*dt)*steady-g*equilibrium\n     ra=-torch.expm1(-lam*dt)*equilibrium\n"
+}

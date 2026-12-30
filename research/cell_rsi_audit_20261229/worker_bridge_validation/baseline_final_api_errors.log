@@ -1,0 +1,150 @@
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `submit_parameter` and `submit_topology` are never used
+  --> hepta-agentd/src/plasticity_learning_producer.rs:32:25
+   |
+27 | impl AgentdLearningPlasticityProducerV1 {
+   | --------------------------------------- methods in this implementation
+...
+32 |     pub(crate) async fn submit_parameter(
+   |                         ^^^^^^^^^^^^^^^^
+...
+40 |     pub(crate) async fn submit_topology(
+   |                         ^^^^^^^^^^^^^^^
+
+warning: methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used
+   --> hepta-agentd/src/state.rs:245:25
+    |
+ 79 | impl AgentdState {
+    | ---------------- methods in this implementation
+...
+245 |     pub(crate) async fn submit_parameter_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+262 |     pub(crate) async fn submit_topology_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `codex-hepta-agentd` (lib) generated 3 warnings
+   Compiling codex-hepta-infer-worker-host v0.0.0 (/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source/codex-rs/hepta-infer-worker-host)
+error[E0277]: the trait bound `cell_reader::CellSequenceReaderV1<'_>: CellInputEncoderV1<K>` is not satisfied
+   --> hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs:164:35
+    |
+164 |         run.prepare_deferred_step(reader, input, /*now_micros*/ 50)?
+    |             --------------------- ^^^^^^ unsatisfied trait bound
+    |             |
+    |             required by a bound introduced by this call
+    |
+help: the trait `CellInputEncoderV1<K>` is not implemented for `cell_reader::CellSequenceReaderV1<'_>`
+   --> hepta-infer-worker-host/src/cell_sequence_reader_v1.rs:64:1
+    |
+ 64 | pub struct CellSequenceReaderV1<'a> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `codex_hepta_neuron::cell_population::staged::<impl codex_hepta_neuron::CellPopulationRunV1<W, K>>::prepare_deferred_step`
+   --> hepta-neuron/src/cell_population_staged.rs:90:24
+    |
+ 88 |     pub fn prepare_deferred_step(
+    |            --------------------- required by a bound in this associated function
+ 89 |         &self,
+ 90 |         encoder: &impl CellInputEncoderV1<K>,
+    |                        ^^^^^^^^^^^^^^^^^^^^^ required by this bound in `codex_hepta_neuron::cell_population::staged::<impl CellPopulationRunV1<W, K>>::prepare_deferred_step`
+help: consider introducing a `where` clause, but there might be an alternative better way to express this requirement
+    |
+162 | ) -> issuer::Result<Result<CellDecisionReceiptV1, CellSequenceBridgeErrorV1>> where cell_reader::CellSequenceReaderV1<'_>: CellInputEncoderV1<K> {
+    |                                                                               ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+error[E0599]: no method named `dispatch_prepared_cell_with_kernel` found for struct `SequenceReaderHostV2` in the current scope
+   --> hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs:200:10
+    |
+199 |       let outcome = caller
+    |  ___________________-
+200 | |         .dispatch_prepared_cell_with_kernel(
+    | |_________-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+   ::: hepta-infer-worker-host/src/sequence_reader_host_v2.rs:93:1
+    |
+ 93 |   pub struct SequenceReaderHostV2 {
+    |   ------------------------------- method `dispatch_prepared_cell_with_kernel` not found for this struct
+    |
+help: there is a method `dispatch_prepared_cell` with a similar name
+    |
+200 -         .dispatch_prepared_cell_with_kernel(
+200 +         .dispatch_prepared_cell(
+    |
+
+error[E0308]: mismatched types
+   --> hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs:208:27
+    |
+155 | async fn dispatch_typed<K: CellKernelV1>(
+    |                         - found this type parameter
+...
+208 |                 prepared: *prepared,
+    |                           ^^^^^^^^^ expected `CellPreparedDispatchV1`, found `CellPreparedDispatchV1<K>`
+    |
+    = note: expected struct `CellPreparedDispatchV1<SparseConfig>`
+               found struct `CellPreparedDispatchV1<K>`
+
+error[E0599]: no method named `recover_cell_step_with_kernel` found for struct `SequenceReaderHostV2` in the current scope
+   --> hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs:303:26
+    |
+303 |     let receipt = caller.recover_cell_step_with_kernel(
+    |                   -------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+   ::: hepta-infer-worker-host/src/sequence_reader_host_v2.rs:93:1
+    |
+ 93 | pub struct SequenceReaderHostV2 {
+    | ------------------------------- method `recover_cell_step_with_kernel` not found for this struct
+    |
+help: there is a method `recover_cell_step` with a similar name
+    |
+303 -     let receipt = caller.recover_cell_step_with_kernel(
+303 +     let receipt = caller.recover_cell_step(
+    |
+
+error[E0308]: mismatched types
+   --> hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs:311:50
+    |
+221 | async fn exercise_typed_recovery<K: CellKernelV1>(
+    |                                  - expected this type parameter
+...
+311 |     assert_eq!(receipt.representation.drive_q24, vec![5_592_405, 0, 0, 0, 0]);
+    |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected type parameter `K`, found `Vec<{integer}>`
+    |
+    = note: expected type parameter `K`
+                       found struct `Vec<{integer}>`
+
+error[E0308]: mismatched types
+   --> hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs:312:47
+    |
+221 | async fn exercise_typed_recovery<K: CellKernelV1>(
+    |                                  - expected this type parameter
+...
+312 |     assert_eq!(receipt.cost.queue_age_micros, 20);
+    |                                               ^^ expected type parameter `K`, found integer
+    |
+    = note: expected type parameter `K`
+                         found type `{integer}`
+
+error[E0599]: no method named `recover_cell_step_with_kernel` found for struct `SequenceReaderHostV2` in the current scope
+   --> hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs:324:16
+    |
+324 |         caller.recover_cell_step_with_kernel(
+    |         -------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+   ::: hepta-infer-worker-host/src/sequence_reader_host_v2.rs:93:1
+    |
+ 93 | pub struct SequenceReaderHostV2 {
+    | ------------------------------- method `recover_cell_step_with_kernel` not found for this struct
+    |
+help: there is a method `recover_cell_step` with a similar name
+    |
+324 -         caller.recover_cell_step_with_kernel(
+324 +         caller.recover_cell_step(
+    |
+
+Some errors have detailed explanations: E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `codex-hepta-infer-worker-host` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: command `/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo '--color=auto' test '--manifest-path=/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source/codex-rs/Cargo.toml' --no-run '--message-format=json-render-diagnostics' '--package=codex-hepta-infer-worker-host' --locked` exited with code 101
+error: recipe `test` failed on line 89 with exit code 101
+

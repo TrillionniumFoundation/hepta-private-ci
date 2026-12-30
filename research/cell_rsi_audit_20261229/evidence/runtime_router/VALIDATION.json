@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.runtime.router-diagnostics.regression.v1",
+  "baseline_commit": "28bcc3cf2a51cd0614c21a414a2e81b784299f82",
+  "source_files": {
+    "original/hepta_compute.py": {
+      "bytes": 65742,
+      "sha256": "14a351e982a17e6b3bd141b387e12c91d4f0c8fa44ee463b056cdc1178475cd1"
+    },
+    "original/test_hepta_compute.py": {
+      "bytes": 47504,
+      "sha256": "95115d35f414426cd5f99b18bf48c94700496cfbeeea67c33001d26c3acfb047"
+    },
+    "candidate/hepta_compute.py": {
+      "bytes": 67640,
+      "sha256": "e60cb179f72779827cf3da2a0123a95191320a34df9326ad74d433290e9ddc25"
+    },
+    "candidate/test_hepta_compute.py": {
+      "bytes": 51725,
+      "sha256": "50c6f9d4bd7db5716c23caa2a8b64041e19344c1fff0950cadf58dde7ce7b0de"
+    }
+  },
+  "baseline_regression": {
+    "tests": 4,
+    "errors": 3,
+    "failures": 0,
+    "log": "baseline_test.log"
+  },
+  "candidate_regression": {
+    "tests": 50,
+    "passed": 50,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 4.577,
+    "logs": [
+      "candidate_test.stdout.log",
+      "candidate_test.stderr.log"
+    ]
+  },
+  "scope": "offline fixture tests; no installation mutation, authentication modification, provider submission or real cloud success implied",
+  "artifacts": {
+    "router_diagnostics.patch": {
+      "bytes": 8953,
+      "sha256": "eb577d2c081d825dac03afcd90106b9591a8c9540caba60819659e6d7c789c7c"
+    },
+    "baseline_test.log": {
+      "bytes": 4531,
+      "sha256": "2c0038f033914feae5f41da6e8b4a5722136fd62a66b5fa97c1558b361db58b9"
+    },
+    "candidate_test.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate_test.stderr.log": {
+      "bytes": 8351,
+      "sha256": "48e7284e84c417cab898093ca075b766a628c18bc046dbba79e4917239e42db5"
+    }
+  }
+}

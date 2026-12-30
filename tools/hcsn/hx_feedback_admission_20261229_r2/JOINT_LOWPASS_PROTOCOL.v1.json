@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.hcsn.joint-lowpass-protocol.v1",
+  "source_baseline": "07111fcb2be4c72dd75695acb45d32dd5958f318",
+  "profile": "fixed-hx-binary-readiness-normalized-lowpass-v1",
+  "process": "R_i: 0->1 at rho=1/2, 1->0 at fixed HX h_i(q); q'_jk=lambda_k*(R_j-q_jk); y_j=sum_k alpha_jk*q_jk",
+  "domain": "R binary, q initially in [0,1], finite binary64 parameters, positive rates, exact nonnegative alpha row sums of one",
+  "maximum_cells": 128,
+  "maximum_modes": 256,
+  "common_column_bound": "2/5",
+  "decay_rate": "min(1/20,min(lambda)/20)",
+  "minimum_construction_residual": "11/380",
+  "norm_rule": "v_jk=alpha_jk*(2/5)/(lambda_k-c)+g_j/(2*m*lambda_k); w_j=1; same norm for every admitted W at fixed rates/alpha",
+  "actual_hx_test_seed": 291220261,
+  "actual_hx_derivative_cases": 24,
+  "coupled_generator_cases": 48,
+  "comparison_semigroup_times": [0, 0.01, 1, 10, 100],
+  "matrix_and_generator_absolute_tolerance": 2e-12,
+  "negative_controls": ["wrong row sum", "raw convolution", "readiness rate assigned to slow memory", "float-normalized but not rational-normalized alpha", "changed HX source identity"],
+  "execution": "python3 -B -m unittest tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission -v",
+  "result_policy": "Preserve every execution log and source hash; do not overwrite prior results or relax gates after observation.",
+  "limits": "Real-arithmetic conditional bound plus finite implementation checks. No native HIA qualification, raw theta feedback closure, production wiring, learned recurrent weights, semantic preservation, or RSI claim."
+}

@@ -1,0 +1,159 @@
+
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:31:15
+   |
+31 | pub(crate) fn validate_custom_header(name: &http::HeaderName) -> Result<(), String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `extract_scope_from_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:50:15
+   |
+50 | pub(crate) fn extract_scope_from_header(header: &str) -> Option<String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:41:8
+   |
+40 | impl SseEventSizeLimiter {
+   | ------------------------ associated function in this implementation
+41 |     fn new(max_size: usize) -> Self {
+   |        ^^^
+
+warning: function `bounded_sse_stream` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:147:15
+    |
+147 | pub(crate) fn bounded_sse_stream<S, E>(stream: S, max_event_size: usize) -> BoxedSseResponse
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: `rmcp` (lib) generated 8 warnings
+warning: associated function `new` is never used
+   --> ext/hepta-memory/src/cognitive/mod.rs:274:19
+    |
+273 | impl CognitiveExtension {
+    | ----------------------- associated function in this implementation
+274 |     pub(crate) fn new(runtime: CognitiveRuntime) -> Self {
+    |                   ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `codex-hepta-memory-extension` (lib) generated 1 warning
+warning: field `handle` is never read
+  --> hepta-agentd/src/plasticity_learning_producer.rs:24:5
+   |
+23 | pub(crate) struct AgentdLearningPlasticityProducerV1 {
+   |                   ---------------------------------- field in this struct
+24 |     handle: PlasticityRuntimeHandleV1,
+   |     ^^^^^^
+   |
+   = note: `AgentdLearningPlasticityProducerV1` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `submit_parameter` and `submit_topology` are never used
+  --> hepta-agentd/src/plasticity_learning_producer.rs:32:25
+   |
+27 | impl AgentdLearningPlasticityProducerV1 {
+   | --------------------------------------- methods in this implementation
+...
+32 |     pub(crate) async fn submit_parameter(
+   |                         ^^^^^^^^^^^^^^^^
+...
+40 |     pub(crate) async fn submit_topology(
+   |                         ^^^^^^^^^^^^^^^
+
+warning: methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used
+   --> hepta-agentd/src/state.rs:245:25
+    |
+ 79 | impl AgentdState {
+    | ---------------- methods in this implementation
+...
+245 |     pub(crate) async fn submit_parameter_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+262 |     pub(crate) async fn submit_topology_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `codex-hepta-agentd` (lib) generated 3 warnings
+   Compiling codex-hepta-infer-worker-host v0.0.0 (/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source/codex-rs/hepta-infer-worker-host)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.67s
+────────────
+ Nextest run ID 12e87276-cbad-4ce8-a3dc-d4fdb9c15c57 with nextest profile: local
+    Starting 8 tests across 6 binaries (181 tests skipped)
+        PASS [  17.503s] (1/8) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cell_deadline_and_queue_are_checked_after_durable_intents_before_arithmetic
+  stdout ───
+
+    running 1 test
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cell_deadline_and_queue_are_checked_after_durable_intents_before_arithmetic ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 179 filtered out; finished in 17.49s
+
+
+        PASS [  17.560s] (2/8) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cancelled_issuer_wait_preserves_unmeasured_pending_and_recovery_has_no_socket
+  stdout ───
+
+    running 1 test
+    HEPTA_CELL_ASYNC_CANCEL observed_issuer_request=1 numerical_facts=0 queue=None status=UnmeasuredQueueCost
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cancelled_issuer_wait_preserves_unmeasured_pending_and_recovery_has_no_socket ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 179 filtered out; finished in 17.55s
+
+
+        PASS [  17.190s] (3/8) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::nonassigned_ordinary_owner_is_rejected_before_cell_pending_or_issuer_contact
+  stdout ───
+
+    running 1 test
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::nonassigned_ordinary_owner_is_rejected_before_cell_pending_or_issuer_contact ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 179 filtered out; finished in 17.18s
+
+
+        PASS [  17.712s] (4/8) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cold_pending_recovers_original_two_wal_result_without_reexecution
+  stdout ───
+
+    running 1 test
+    HEPTA_CELL_ASYNC_RECOVER original_queue_us=20 numerical_executions=1 committed_ticks=1 new_socket_contacts=0
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cold_pending_recovers_original_two_wal_result_without_reexecution ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 179 filtered out; finished in 17.70s
+
+
+        PASS [  17.332s] (5/8) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::real_cell_inputs_change_numeric_output_and_commit_original_bound_receipts
+  stdout ───
+
+    running 1 test
+    HEPTA_CELL_ASYNC_INPUT outputs_q24=[10485760, 5592405] completed_replay_no_dispatch=true
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::real_cell_inputs_change_numeric_output_and_commit_original_bound_receipts ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 179 filtered out; finished in 17.32s
+
+
+        PASS [  17.478s] (6/8) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::canonical_input_binds_all_fields_and_does_not_replace_admitted_features
+  stdout ───
+
+    running 1 test
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::canonical_input_binds_all_fields_and_does_not_replace_admitted_features ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 179 filtered out; finished in 17.47s
+
+
+        PASS [  17.949s] (7/8) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::typed::role_bound_mixed_worker_recovery_preserves_exact_state
+  stdout ───
+
+    running 1 test
+    HEPTA_TYPED_CELL_RECOVERY numerical_executions=3 sequence=2 q61_low_bits_preserved=true new_issuer_contacts=0
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::typed::role_bound_mixed_worker_recovery_preserves_exact_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 179 filtered out; finished in 17.94s
+
+
+        PASS [  17.707s] (8/8) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::typed::temporal_v2_worker_recovery_preserves_exact_state
+  stdout ───
+
+    running 1 test
+    HEPTA_TYPED_CELL_RECOVERY numerical_executions=3 sequence=2 q61_low_bits_preserved=true new_issuer_contacts=0
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::typed::temporal_v2_worker_recovery_preserves_exact_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 179 filtered out; finished in 17.69s
+
+
+────────────
+     Summary [  70.422s] 8 tests run: 8 passed, 181 skipped
+

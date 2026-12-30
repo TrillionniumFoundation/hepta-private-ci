@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.runtime-ci-log-observation.v1",
+  "commit": "e8ca503341bbd4224ba6e02b748084c570d1fad9",
+  "run_id": 52659508174,
+  "job_id": 162964007935,
+  "log_sha256": "c0a5431fceaca94a89f3e8793fe17b3fb3a62dc2df34a747fdaff4f6abdb308f",
+  "log_bytes": 780399,
+  "summaries": [
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:41.6925430Z      Summary [ 295.896s] 3019 tests run: 3019 passed, 46 skipped",
+      "run": 3019,
+      "passed": 3019,
+      "failed_explicit": null,
+      "skipped_explicit": 46
+    }
+  ],
+  "focused_test_results": [
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:24.8913725Z         PASS [   0.005s] (2762/3019) hepta-runtime mcp::weight_first_passage::tests::exact_tolerance_boundary_is_inclusive"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:24.8966588Z         PASS [   0.005s] (2763/3019) hepta-runtime mcp::weight_first_passage::tests::invalid_probability_never_passes_a_large_tolerance"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:24.9017843Z         PASS [   0.005s] (2764/3019) hepta-runtime mcp::weight_first_passage::tests::invalid_tolerance_is_distinct_from_a_failed_partition"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:24.9069250Z         PASS [   0.005s] (2765/3019) hepta-runtime mcp::weight_first_passage::tests::losing_or_double_counting_survival_is_rejected"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:24.9121696Z         PASS [   0.005s] (2766/3019) hepta-runtime mcp::weight_first_passage::tests::survivor_and_absorbed_endpoints_are_valid_partitions"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:24.9713484Z         PASS [   0.015s] (2773/3019) hepta-runtime mcp::weight_guard::tests::action_value_uses_policy_choice_and_keeps_labels_out_of_forward"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:24.9910112Z         PASS [   0.020s] (2774/3019) hepta-runtime mcp::weight_guard::tests::better_primary_score_cannot_override_preservation_or_terminal_q"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:24.9996669Z         PASS [   0.009s] (2775/3019) hepta-runtime mcp::weight_guard::tests::budget_cannot_authenticate_forged_old_bytes_or_admit_repeated_addresses"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.0052214Z         PASS [   0.006s] (2776/3019) hepta-runtime mcp::weight_guard::tests::complement_and_bounded_probabilities_are_distinct_from_primary_gain"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.0158433Z         PASS [   0.011s] (2777/3019) hepta-runtime mcp::weight_guard::tests::exact_update_budget_is_independent_of_score_and_rejects_before_publication"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.0466238Z         PASS [   0.031s] (2778/3019) hepta-runtime mcp::weight_guard::tests::exhausted_restore_budget_is_reported_as_unverified_recovery"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.0524777Z         PASS [   0.006s] (2779/3019) hepta-runtime mcp::weight_guard::tests::first_passage_has_distinct_wire_semantics_from_complement"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.0713152Z         PASS [   0.019s] (2780/3019) hepta-runtime mcp::weight_guard::tests::first_passage_survival_can_be_edited_only_as_a_conserved_partition"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.0928595Z         PASS [   0.021s] (2781/3019) hepta-runtime mcp::weight_guard::tests::harmful_edit_and_nonfinite_forward_both_restore_every_byte"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.1031346Z         PASS [   0.010s] (2782/3019) hepta-runtime mcp::weight_guard::tests::invalid_first_passage_contract_fails_before_candidate_publication"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.1143039Z         PASS [   0.011s] (2783/3019) hepta-runtime mcp::weight_guard::tests::malformed_labels_constraints_and_unpinned_sources_fail_before_publication"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.1334403Z         PASS [   0.019s] (2784/3019) hepta-runtime mcp::weight_guard::tests::positive_edit_is_evaluated_and_noop_is_not_promoted"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.1473042Z         PASS [   0.014s] (2785/3019) hepta-runtime mcp::weight_guard::tests::zero_budget_noop_still_fails_strict_gain_and_is_restored"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.1681490Z         PASS [   0.021s] (2786/3019) hepta-runtime mcp::weight_guard_journal::tests::altered_completed_metrics_are_detected_and_force_restore"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.1771485Z         PASS [   0.009s] (2787/3019) hepta-runtime mcp::weight_guard_journal::tests::canonical_identity_binds_full_request_roots_state_and_named_semantics"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.2095553Z         PASS [   0.032s] (2788/3019) hepta-runtime mcp::weight_guard_journal::tests::completed_candidate_tampering_and_source_change_never_reuse_acceptance"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.2299742Z         PASS [   0.020s] (2789/3019) hepta-runtime mcp::weight_guard_journal::tests::count_quota_and_abandoned_bytes_are_bounded"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.2446397Z         PASS [   0.015s] (2790/3019) hepta-runtime mcp::weight_guard_journal::tests::interrupted_prepublication_budget_or_label_refusal_does_not_apply_any_candidate"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:25.3091882Z         PASS [   0.064s] (2791/3019) hepta-runtime mcp::weight_guard_journal::tests::killed_request_with_missing_changed_source_or_artifact_quota_stays_unverified"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:35.3571152Z         PASS [  10.048s] (2792/3019) hepta-runtime mcp::weight_guard_journal::tests::live_cross_process_lock_prevents_concurrent_duplicate_evaluation"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:35.3766828Z         PASS [   0.020s] (2793/3019) hepta-runtime mcp::weight_guard_journal::tests::ordinary_acceptance_is_durable_and_completed_retry_reruns_authentication"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:35.3916218Z         PASS [   0.015s] (2794/3019) hepta-runtime mcp::weight_guard_journal::tests::oversized_and_nonfinite_requests_fail_before_intent_or_artifact"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:35.4061326Z         PASS [   0.014s] (2795/3019) hepta-runtime mcp::weight_guard_journal::tests::private_root_symlink_hardlink_and_changed_intent_are_denied"
+    },
+    {
+      "feature": "all-features",
+      "raw": "2026-12-30T02:44:35.5962610Z         PASS [   0.190s] (2796/3019) hepta-runtime mcp::weight_guard_journal::tests::real_sigkill_and_fresh_process_reconcile_cover_four_durable_boundaries"
+    }
+  ],
+  "job_terminal_status_must_be_bound_separately": true,
+  "parser_sha256": "cd8bdfb5d51ad3973ae51820e879bfb010d35fcfde016f62d2a05988af0c6b0e"
+}

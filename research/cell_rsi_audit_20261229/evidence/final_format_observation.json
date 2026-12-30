@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.cell-rsi.final-format-public-observation.v1",
+  "purpose": "Final Rust formatting gate on the original isolated ROG checkout; no tests rerun.",
+  "preflight_job_id": "1a2c5077825-49c7-1cafb",
+  "format_job_id": "1a2c5085d47-49c7-1cb1d",
+  "authoritative_terminal": {
+    "at_unix_ms": 1798601990121,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c5085d47-49c7-1cb1d",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3650,
+        "stored": 3650
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "remote_observation": {
+    "schema": "hepta.cell-rsi.final-rust-format.remote-observation.v1",
+    "host": "rog",
+    "source": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source",
+    "cwd": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source/codex-rs",
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "fmt"
+    ],
+    "formatter_executed": true,
+    "formatter_exit_code": 0,
+    "elapsed_seconds": 0.2162812659953488,
+    "stdout": "",
+    "stderr": "",
+    "before": {
+      "head": "2b59076f64d65e5068fddbbae5590b07c517368f",
+      "status": " M codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs\n M codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs\n M codex-rs/hepta-infer-worker-host/src/cell_sequence_input_v1.rs\n M codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs\n?? codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs\n",
+      "sha256": {
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs": "49401bf94629abf1950a00674d1ff7b50ae4b6bfcf9a5b3446385e32c0c6fff1",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs": "ab935d968643015a842a5a0db10dcb5c6ed02f8604516cd9af724a7c208520a1",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_input_v1.rs": "24bbb83d5800d64880e09a95aacbfb8f8b1975769af7ba91086951982c22d9aa",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs": "94e23d0b1751f22f7bc6c9a66100a059f327eb7810daeb7de1442cd6f0b25165",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs": "a79e39a286e22e4685377132689a51fa879071999ed6c3bc21ec3ce51734e403"
+      }
+    },
+    "after": {
+      "head": "2b59076f64d65e5068fddbbae5590b07c517368f",
+      "status": " M codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs\n M codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs\n M codex-rs/hepta-infer-worker-host/src/cell_sequence_input_v1.rs\n M codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs\n?? codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs\n",
+      "sha256": {
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs": "49401bf94629abf1950a00674d1ff7b50ae4b6bfcf9a5b3446385e32c0c6fff1",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs": "ab935d968643015a842a5a0db10dcb5c6ed02f8604516cd9af724a7c208520a1",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_input_v1.rs": "24bbb83d5800d64880e09a95aacbfb8f8b1975769af7ba91086951982c22d9aa",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs": "94e23d0b1751f22f7bc6c9a66100a059f327eb7810daeb7de1442cd6f0b25165",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs": "a79e39a286e22e4685377132689a51fa879071999ed6c3bc21ec3ce51734e403"
+      }
+    },
+    "frozen_identity": {
+      "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs": "49401bf94629abf1950a00674d1ff7b50ae4b6bfcf9a5b3446385e32c0c6fff1",
+      "codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs": "ab935d968643015a842a5a0db10dcb5c6ed02f8604516cd9af724a7c208520a1",
+      "codex-rs/hepta-infer-worker-host/src/cell_sequence_input_v1.rs": "24bbb83d5800d64880e09a95aacbfb8f8b1975769af7ba91086951982c22d9aa",
+      "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs": "94e23d0b1751f22f7bc6c9a66100a059f327eb7810daeb7de1442cd6f0b25165",
+      "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs": "a79e39a286e22e4685377132689a51fa879071999ed6c3bc21ec3ce51734e403"
+    },
+    "five_rust_hashes_unchanged": true,
+    "checkout_scope_unchanged": true,
+    "new_test_runs": 0,
+    "new_scientific_runs": 0
+  },
+  "scope": {
+    "repository_base_commit": "2b59076f64d65e5068fddbbae5590b07c517368f",
+    "five_rust_files": "The original worker-bridge frozen identity, already copied to the integration worktree. Preflight required exactly these known modified/untracked files and their exact SHA256 values; any different scope or identity would stop before formatting.",
+    "research_data_copied_to_rog": false,
+    "research_python_formatter_group": false,
+    "python_scope": "scripts/format.py scopes Python formatting to sdk/python, scripts and .github. This task's tools/hcsn and research/cell_rsi_audit_20261229/evidence paths have no formatter owner; they are not claimed to have been processed by Ruff.",
+    "prior_local_just_unavailable_record": "The protected-cell-edit correction accurately recorded that just was unavailable locally. This later ROG observation completes the final Rust format gate without rewriting that prior observation.",
+    "new_test_runs": 0,
+    "new_scientific_runs": 0
+  },
+  "original_receipt_sha256": "4d925916dd5f8eafe0185d8bfe445e33e77633c4f887ffc6d3e301b8348880fb",
+  "publication_scope": "Public observation derived from the retained original receipt; launch nonce and private idempotency key omitted. Execution status, timing and source hashes unchanged."
+}

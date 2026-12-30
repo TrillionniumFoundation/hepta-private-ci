@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.cell-rsi.public-plan-refusal.v1",
+  "request_id": "cell-rsi-0cac303a-20261229-v1",
+  "initial_account_alias": "qiqian",
+  "original_receipt": {
+    "name": "qiqian_plan_refusal.json",
+    "bytes": 2821,
+    "sha256": "6cdb7973098582dfd6b76424824dae9da49eaa598cedc7d1ca99ab11ade8a9e3"
+  },
+  "initial_plan": {
+    "process_job_id": "1a2c4d76f3a-49c7-1c51f",
+    "ok": false,
+    "error_code": "NO_READY_ACCOUNT",
+    "observed_at": "2026-12-30T02:46:23.484626+00:00",
+    "elapsed_seconds": 0.001,
+    "candidates": [
+      {
+        "provider": "colab",
+        "account": "qiqian",
+        "ready": false,
+        "blockers": [
+          "ACCOUNT_OR_REQUEST_BUSY"
+        ],
+        "resource": {
+          "accelerator": "cpu"
+        },
+        "observed_at": "2026-12-30T02:46:23.484170+00:00",
+        "completed_at": "2026-12-30T02:46:23.484511+00:00"
+      }
+    ],
+    "authentication_not_evaluated_due_to_busy_probe": true
+  },
+  "original_request_inspection": {
+    "process_job_id": "1a2c4d94aef-49c7-1c549",
+    "ok": false,
+    "error_code": "REQUEST_NOT_FOUND",
+    "request_record_observed": false
+  },
+  "next_action": {
+    "explicit_parent_authorization": true,
+    "selected_account_alias": "tomas",
+    "same_frozen_source": true,
+    "replanned_only_after_request_not_found": true,
+    "other_runtime_or_lock_modified": false,
+    "automatic_rotation_after_uncertain_execution": false
+  }
+}
