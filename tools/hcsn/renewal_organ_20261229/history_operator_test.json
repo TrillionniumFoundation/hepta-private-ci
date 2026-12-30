@@ -1,0 +1,161 @@
+{
+  "summary": {
+    "examples": 50000,
+    "logits": 350000,
+    "max_logit_delta": 7.920493380053628e-7,
+    "mae": 1.334308291805038e-8,
+    "max_loss_delta": 7.020659387180217e-9,
+    "corrected": 0,
+    "regressed": 0,
+    "changed": 0,
+    "sufficient_margin": 50000
+  },
+  "tests": [
+    {
+      "dataset": "ag_news",
+      "sha256": "081fbe7e3837bb4da1e8ced230e74393e0f2201c459c2bf345e7594f41b30150",
+      "bytes": 4136,
+      "rows": {
+        "dynamic_head,validation": {
+          "n": 2500,
+          "logits": 10000,
+          "max_logit_delta": 3.4883865951407245e-7,
+          "absolute_sum": 0.00017697204353013876,
+          "corrected": 0,
+          "regressed": 0,
+          "changed": 0,
+          "max_loss_delta": 1.441447017302977e-9,
+          "sufficient_margin": 2500
+        },
+        "dynamic_head,test": {
+          "n": 5000,
+          "logits": 20000,
+          "max_logit_delta": 5.815712146306495e-7,
+          "absolute_sum": 0.0003498939522926991,
+          "corrected": 0,
+          "regressed": 0,
+          "changed": 0,
+          "max_loss_delta": 1.772738122962636e-9,
+          "sufficient_margin": 5000
+        },
+        "dynamic_head,corrupted_test": {
+          "n": 5000,
+          "logits": 20000,
+          "max_logit_delta": 4.68539174180993e-7,
+          "absolute_sum": 0.0003513109489936498,
+          "corrected": 0,
+          "regressed": 0,
+          "changed": 0,
+          "max_loss_delta": 1.3645827801056498e-9,
+          "sufficient_margin": 5000
+        },
+        "linear_plus_dynamic,validation": {
+          "n": 2500,
+          "logits": 10000,
+          "max_logit_delta": 1.5515207563154831e-7,
+          "absolute_sum": 0.00009306140215368814,
+          "corrected": 0,
+          "regressed": 0,
+          "changed": 0,
+          "max_loss_delta": 6.766657234535955e-10,
+          "sufficient_margin": 2500
+        },
+        "linear_plus_dynamic,test": {
+          "n": 5000,
+          "logits": 20000,
+          "max_logit_delta": 2.3675143545620614e-7,
+          "absolute_sum": 0.00018782650811542418,
+          "corrected": 0,
+          "regressed": 0,
+          "changed": 0,
+          "max_loss_delta": 7.828044878976925e-10,
+          "sufficient_margin": 5000
+        },
+        "linear_plus_dynamic,corrupted_test": {
+          "n": 5000,
+          "logits": 20000,
+          "max_logit_delta": 1.4980843010548028e-7,
+          "absolute_sum": 0.00019981655783666468,
+          "corrected": 0,
+          "regressed": 0,
+          "changed": 0,
+          "max_loss_delta": 7.107169297526639e-10,
+          "sufficient_margin": 5000
+        }
+      }
+    },
+    {
+      "dataset": "cifar10",
+      "sha256": "081fbe7e3837bb4da1e8ced230e74393e0f2201c459c2bf345e7594f41b30150",
+      "bytes": 4136,
+      "rows": {
+        "dynamic_head,validation": {
+          "n": 2500,
+          "logits": 25000,
+          "max_logit_delta": 4.660004895296055e-7,
+          "absolute_sum": 0.0005211801348870095,
+          "corrected": 0,
+          "regressed": 0,
+          "changed": 0,
+          "max_loss_delta": 1.3615012450785002e-9,
+          "sufficient_margin": 2500
+        },
+        "dynamic_head,test": {
+          "n": 5000,
+          "logits": 50000,
+          "max_logit_delta": 7.920493380053628e-7,
+          "absolute_sum": 0.0010468219800186785,
+          "corrected": 0,
+          "regressed": 0,
+          "changed": 0,
+          "max_loss_delta": 1.3053266245677264e-9,
+          "sufficient_margin": 5000
+        },
+        "dynamic_head,corrupted_test": {
+          "n": 5000,
+          "logits": 50000,
+          "max_logit_delta": 5.872295039122122e-7,
+          "absolute_sum": 0.0012537475022899851,
+          "corrected": 0,
+          "regressed": 0,
+          "changed": 0,
+          "max_loss_delta": 7.020659387180217e-9,
+          "sufficient_margin": 5000
+        },
+        "linear_plus_dynamic,validation": {
+          "n": 2500,
+          "logits": 25000,
+          "max_logit_delta": 2.9359776609894084e-8,
+          "absolute_sum": 0.00010079649629886491,
+          "corrected": 0,
+          "regressed": 0,
+          "changed": 0,
+          "max_loss_delta": 3.0780167303845474e-10,
+          "sufficient_margin": 2500
+        },
+        "linear_plus_dynamic,test": {
+          "n": 5000,
+          "logits": 50000,
+          "max_logit_delta": 3.126070557968319e-8,
+          "absolute_sum": 0.00019970901039961645,
+          "corrected": 0,
+          "regressed": 0,
+          "changed": 0,
+          "max_loss_delta": 2.766536999487812e-10,
+          "sufficient_margin": 5000
+        },
+        "linear_plus_dynamic,corrupted_test": {
+          "n": 5000,
+          "logits": 50000,
+          "max_logit_delta": 2.699999424038424e-8,
+          "absolute_sum": 0.00018894248450121356,
+          "corrected": 0,
+          "regressed": 0,
+          "changed": 0,
+          "max_loss_delta": 1.0694249930054411e-9,
+          "sufficient_margin": 5000
+        }
+      }
+    }
+  ]
+}

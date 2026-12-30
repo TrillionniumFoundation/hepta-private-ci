@@ -1,0 +1,49 @@
+{
+  "original_git_blob": "0a7028fdf245107cfdd68f5099a4792c19f55916",
+  "sha256": "c77e407162061c06a9a34c5822b8751ebb2a71b1a5ff2a584c60e6b6ec63e764",
+  "packed_sha256": "081fbe7e3837bb4da1e8ced230e74393e0f2201c459c2bf345e7594f41b30150",
+  "step": 16,
+  "source_numeric_fp64": 262256,
+  "reference_numeric_fp32": 131128,
+  "retained_numeric_fp32": 4136,
+  "ratio": 31.704061895551256,
+  "scope": "Real arithmetic on common FP32 knot data. Comparison is against the independent forward equations. Excludes evaluation rounding, training, non-tabulation errors and claims about sequence-level stability.",
+  "order": [
+    "epsilon_scaled",
+    "risk_limit",
+    "risk_end",
+    "risk_tail_rate",
+    "call_distance_limit",
+    "diffusion_scale",
+    "call_end",
+    "call_tail_rate",
+    "risk_step",
+    "call_step",
+    "risk_y[256]",
+    "risk_slope[256]",
+    "call_y[256]",
+    "call_slope[256]"
+  ],
+  "gates": {
+    "risk": {
+      "fine_intervals": 4096,
+      "coarse_intervals": 256,
+      "largest_control_interval": 86,
+      "max_abs_gate_error_upper_ratio": [
+        40963092069,
+        1152921504606846976
+      ],
+      "max_abs_gate_error_upper_float_rounded_up": 3.5529818730346836e-08
+    },
+    "call": {
+      "fine_intervals": 4096,
+      "coarse_intervals": 256,
+      "largest_control_interval": 4095,
+      "max_abs_gate_error_upper_ratio": [
+        3560458215311109225956925905,
+        20769187434139310514121985316880384
+      ],
+      "max_abs_gate_error_upper_float_rounded_up": 1.7142982731518006e-07
+    }
+  }
+}
