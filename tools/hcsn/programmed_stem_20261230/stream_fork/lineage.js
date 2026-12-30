@@ -168,7 +168,7 @@ function ledger(){
  }
  return {open,offer,reveal,seal,pop,image:()=>W.slice()}
 }
-function scenario(warm,hold,audit,strict){
+function scenario(warm,hold,audit,strict,port){
  const stores={},f=[],logs=[],details=[]
  for(let k=0;k<4;k++){
    const u=field()
@@ -210,7 +210,9 @@ function scenario(warm,hold,audit,strict){
        predictions.push(mix([predictions[1],predictions[11]],soft([Math.log(1-lambda)-losses[1],Math.log(lambda)-losses[11]])))
        predictions.push(mix([predictions[1],predictions[10]],soft(epoch.map((v,i)=>v-losses[i?10:1]))))
        predictions.push(mix(children,soft(fileLoss.map((v,i)=>ln(i?.125:.625)-v))))
+       if(port)port.offer(predictions[1],predictions[14])
        const picks=predictions.map(top),y=row[2]
+       if(port)port.reveal(y)
        predictions.forEach((p,i)=>{
           CHECK(Math.min(...p)>0&&Math.abs(sum(p)-1)<1e-10)
           losses[i]-=ln(p[y])
@@ -218,6 +220,7 @@ function scenario(warm,hold,audit,strict){
        })
        f.forEach(c=>c.reveal(y));logs.forEach(c=>c.reveal(y));local.reveal(y)
     }
+    if(port)port.end()
     let n=group.length
     last=last.map((v,i)=>v*7/8-losses[2*i+1]/n)
     sequence=sequence.map((v,i)=>v-losses[i?7:1]/n)
@@ -260,6 +263,6 @@ function assess(panels,ref){
  }
  return out
 }
-return {assess}
+return {assess,scenario}
 }
 if(typeof module!=='undefined')module.exports=lineage
