@@ -1,0 +1,195 @@
+{
+  "actual_hcsn_rate_identified": false,
+  "authority": "DENY_ALL",
+  "counterexamples": [
+    {
+      "claim_rejected": "Actionwise iff is necessary even after maximization.",
+      "construction": "One-state q=0, rho=1, lambda=0, M=1, R=1/2, any admissible beta. Shared actions a,b: r_a=0 in both models, fine r_b=-1/4, coarse r_b=-1/2. Both max H=-u throughout K while b branches differ. This confirms the paper's stated caveat.",
+      "id": "C01"
+    },
+    {
+      "claim_rejected": "Sup contraction extends to arbitrary out-of-box terminal values.",
+      "construction": "M=beta=rho=1, lambda=R=0, two singleton classes, q12=1/4, q21=0 and identical fine/coarse models. At v=(-2,0), a12=(1-sqrt(2))/4<0 and the first Jacobian row sum is -1. Direction (epsilon,-epsilon) gives first-coordinate initial difference coefficient -1-2*a12=-3/2+sqrt(2)/2>-1. Continuity gives sufficiently small positive epsilon violating the claimed e^-t*epsilon bound at time0. Exact q/r matching does not repair out-of-box initial values.",
+      "id": "C02"
+    },
+    {
+      "claim_rejected": "Matching drift at one value is sufficient for risk closure.",
+      "construction": "From a middle source value, symmetric nonzero rates to two endpoint classes can give b=0 with Gamma>0, whereas no jumps give b=Gamma=0. If beta>0 risks differ. The paper correctly requires all-v actionwise cross-class rate equality.",
+      "id": "C03"
+    }
+  ],
+  "identity_review": {
+    "bytes": 33045,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/compute_choice_and_controlled_lumping_review_v1/MECHANICAL_IDENTITY_REVIEW_V1.json",
+    "sha256": "75e62b76d3e274a75a56e7c947531412c49e47f55bbe1a183c7065a0f0af00b8"
+  },
+  "implemented_controller": false,
+  "items": [
+    {
+      "finding": "有限细/粗模型共用ρ/λ/β/M和时间单位；每类共享非空有限合法动作，执行语义、资源和失败状态也须匹配。只同名不够。",
+      "id": "L01",
+      "status": "PASS",
+      "subject": "模型与动作"
+    },
+    {
+      "finding": "Pv类内常值，b和Γ按目标类累加Q及Q乘平方跳幅；类内项0。相同r和跨类Q给相同逐动作H。",
+      "id": "L02",
+      "status": "PASS",
+      "subject": "逐动作充分性"
+    },
+    {
+      "finding": "内点常量z1先给r相等，再对d≠c双侧扰动。漂移一阶系数为Q_id，Γ=O(t²)，故风险一阶项0。M>0保证双侧邻域。",
+      "id": "L03",
+      "status": "PASS",
+      "subject": "逐动作必要性"
+    },
+    {
+      "finding": "被支配动作可隐藏分支差异，所以动作级条件不是max后恒等的必要条件。正文明确区分；反例C01核实此边界。",
+      "id": "L04",
+      "status": "PASS",
+      "subject": "max与逐动作iff"
+    },
+    {
+      "finding": "H(Pv)=PbarH(v)后，Pbar u满足细ODE；同一lifted盒内终值和唯一性给精确闭合。终值域须明写。",
+      "id": "L05",
+      "status": "PASS_ON_BOX",
+      "subject": "精确ODE闭合"
+    },
+    {
+      "finding": "δQ≤1、共同Q控制两模型全部离开率，保证概率非负。细类内跳跃和自环相加为粗自环；不是精确CTMC有限时核。Q=0时δ≤1。",
+      "id": "L06",
+      "status": "PASS",
+      "subject": "Euler概率和自环"
+    },
+    {
+      "finding": "F坐标导数p_j[1−β(y_j−μ)/sqrt(1+Var/δ)]在盒内非负且和1。hδ逆为α-Lipschitz，各分支及有限max为α收缩；R域保证盒不变。",
+      "id": "L07",
+      "status": "PASS_ON_BOX",
+      "subject": "离散单调和收缩"
+    },
+    {
+      "finding": "相同核送到各类的概率给均值/方差/r/逆一致。每剩余层/粗状态选实际最大合法动作，有限tie取得；lift后逐层达细最优。",
+      "id": "L08",
+      "status": "PASS_ON_BOX",
+      "subject": "精确有限层策略"
+    },
+    {
+      "finding": "|Δb|≤Mεq、|ΔΓ|≤M²εq；sqrt(1+x)在非负域1/2-Lipschitz，得εH=εr+(M+βM²/2)εq。max不增动作数量因子。",
+      "id": "L09",
+      "status": "PASS",
+      "subject": "连续缺陷常数"
+    },
+    {
+      "finding": "正最大误差坐标选细最大动作，负最大误差坐标反向选粗最大动作。同合法集合使比较可行；盒内非对角偏导≥0、行和≤−κ，再加εH。无需微分max切换面。",
+      "id": "L10",
+      "status": "PASS_ON_BOX",
+      "subject": "ODE Dini比较"
+    },
+    {
+      "finding": "D+e≤−κe+εH，e0=εg给式(4)。依赖两条轨迹始终在各自盒内。",
+      "id": "L11",
+      "status": "PASS_ON_BOX",
+      "subject": "ODE积分界"
+    },
+    {
+      "finding": "上游finite V2明确g∈K；新V1只在证明中使用两个盒内状态。自包含声明须补g∈K、bar g∈bar K。否则C02反例否定全空间sup收缩；不需改常数。",
+      "id": "L12",
+      "status": "V1_HYPOTHESIS_CLARIFICATION_REQUIRED",
+      "subject": "终值域"
+    },
+    {
+      "finding": "M=β=ρ=1、λ=R=0、q12=1/4、q21=0，singleton类与完全相同细粗模型。在v=(-2,0)，∂2H1=(1−sqrt2)/4<0；方向(ε,−ε)初始正误差衰减系数−3/2+sqrt2/2>−1，违反全空间e^-t界。未数值执行。",
+      "id": "L13",
+      "status": "PASS_COUNTEREXAMPLE",
+      "subject": "盒外限制"
+    },
+    {
+      "finding": "E[Y]=v_c+δb，E[(Y−v_c)²]=δΓ，故Var/δ=Γ−δb²。合法概率保证非负；不可省掉有限步项。",
+      "id": "L14",
+      "status": "PASS",
+      "subject": "Euler方差修正"
+    },
+    {
+      "finding": "|b|+|bar b|≤2QM且|b−bar b|≤Mεq，给|Δ(Var/δ)|≤M²εq(1+2Qδ)。均值/r/sqrt各有正确δ，再经逆乘α，式(5)正确。",
+      "id": "L15",
+      "status": "PASS",
+      "subject": "离散率误差"
+    },
+    {
+      "finding": "e_(n+1)≤αe_n+αδεHδ，αδ/(1−α)=1/κ，得E_N；N=0返回εg，无漏α或δ。",
+      "id": "L16",
+      "status": "PASS",
+      "subject": "几何误差和"
+    },
+    {
+      "finding": "每层用barV_(n−1)的粗实际最大动作；粗该分支备份等于barV_n。细W用同动作但细转移，固定动作缺陷与α收缩给同E_N，不以粗值冒充细策略值。",
+      "id": "L17",
+      "status": "PASS_ON_BOX",
+      "subject": "实际lifted策略"
+    },
+    {
+      "finding": "细完整DP由单调性支配该可行非齐次策略；V与W各距PbarV≤E_N，三角界给0≤regret≤2E_N。只针对固定有限层准则。",
+      "id": "L18",
+      "status": "PASS_ON_BOX",
+      "subject": "2E_N"
+    },
+    {
+      "finding": "δ→0时εHδ→εH，固定Nδ=t时α^N→e^(−κt)。时间离散误差可另加；舍入/求根/近似动作选择的误差不由本文或Decimal位数免费取得。",
+      "id": "L19",
+      "status": "PASS",
+      "subject": "极限与数值误差"
+    },
+    {
+      "finding": "类内零值跳幅不等于零真实成本；context、预算、输出承诺、版本须入状态。随机跳费须修净跳幅平方与交叉项，不能只修r均值。",
+      "id": "L20",
+      "status": "PASS",
+      "subject": "跳费与隐藏状态"
+    },
+    {
+      "finding": "受控等价类数与七类模块无自动等式。经验CellLaw、encoder和owner不证明有限q或一致εq/r；真实生成元和完整输入条件律仍未建立。",
+      "id": "L21",
+      "status": "PASS",
+      "subject": "HCSN与七类cell"
+    },
+    {
+      "finding": "本审未读取或确认108例实际运行结果。正文关于108资格只作为固定给定生成元的实现范围，不由此宣布已执行或完成HCSN率标定。",
+      "id": "L22",
+      "status": "PASS_SCOPE",
+      "subject": "资格范围"
+    }
+  ],
+  "manual_item_count": 22,
+  "required_minimal_change": {
+    "changes_constants": false,
+    "id": "R01",
+    "kind": "explicit_terminal_domain",
+    "location": "Section1, inherited by Sections2–5",
+    "text": "统一取细终值g∈K、粗终值bar g∈bar K，近似终值亦位于各自闭盒。"
+  },
+  "reviewer": "natural_inputs_decoder",
+  "reviewer_did_not_modify_source": true,
+  "schema": "hepta.controlled-lumping-ndu.independent-source-review.v1",
+  "scientific_execution": {
+    "candidate_imports": 0,
+    "media_decode": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "numeric_roots": 0,
+    "ode_solves": 0,
+    "tensor_loading": 0,
+    "training": 0,
+    "vm_calls": 0
+  },
+  "status": "V1_FORMULAS_VALID_ON_BOX_EXPLICIT_TERMINAL_DOMAIN_REQUESTED",
+  "target": {
+    "bytes": 10251,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/controlled_lumping_ndu_theory_source_v1/CONTROLLED_LUMPING_NDU_THEOREM_V1_ZH.md",
+    "sha256": "00659d00bd00d6ec048bb7d88922aa65e16b636998e2928f77667ee13ab0be65"
+  },
+  "true_full_input_conditional_bound": null,
+  "upstream": {
+    "bytes": 17769,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/finite_state_jump_ndu_source_v2/FINITE_STATE_JUMP_NDU_THEOREM_V2_ZH.md",
+    "sha256": "c7e4a7ba7e073af1f0f460e1cf3eafcf9d24cbb051e4a8e89928181193c0416e"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "artifact_collection_complete": false,
+  "case_count": 108,
+  "command": [
+    "/usr/bin/python3",
+    "-I",
+    "-S",
+    "-B",
+    "/content/hepta_jobs/e6887cbd-bf59-4277-9335-69e9cc330138/work/finite_jump_work/science/qualify_jump.py",
+    "--source-freeze",
+    "/content/hepta_jobs/e6887cbd-bf59-4277-9335-69e9cc330138/work/finite_jump_work/science/SOURCE_FREEZE_V1.json",
+    "--freeze-sha256",
+    "b0ce5785936d5bd4aab3e257209f6b211b594972c64d9600b5a2e9a26b7ce7fd",
+    "--output",
+    "/content/hepta_jobs/e6887cbd-bf59-4277-9335-69e9cc330138/work/finite_jump_work/results"
+  ],
+  "complete_tree_quiescent": true,
+  "driver_before_archival_seconds": 51.82572789000005,
+  "entry_receipt": {
+    "bytes": 1043,
+    "path": "/content/hepta_jobs/e6887cbd-bf59-4277-9335-69e9cc330138/work/finite_jump_work/results/RUN_RECEIPT.json",
+    "sha256": "d444b2369af43a6c8593363325da26492c5547eccc8000540822a2a2fd1c651c"
+  },
+  "environment": {
+    "affinity": [
+      0
+    ],
+    "aggregate_memory_enforcement_claim": false,
+    "driver_address_space_bytes": [
+      268435456,
+      268435456
+    ],
+    "driver_pid": 2013,
+    "driver_work_file_bytes": [
+      33554432,
+      33554432
+    ],
+    "provider_memory_enforcement": "not established by this AS-only contract",
+    "python_executable": "/usr/bin/python3",
+    "python_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "scientific_file_limit_set_by_frozen_entry_bytes": 4194304
+  },
+  "packet": {
+    "bytes": 218392,
+    "path": "/content/hepta_jobs/e6887cbd-bf59-4277-9335-69e9cc330138/work/finite_jump_work/control/PACKET.json",
+    "sha256": "157ac7ad684e94e064b87b20ae4038ec564e72c420c32cf2893c97caf23703a0"
+  },
+  "provider_aggregate_memory_claim": false,
+  "qualification": {
+    "bytes": 1666,
+    "path": "/content/hepta_jobs/e6887cbd-bf59-4277-9335-69e9cc330138/work/finite_jump_work/results/QUALIFICATION.json",
+    "sha256": "aa42f2f4044b4fe886bbae4862443a32e8375bd728a7f181ba6b4e8fbbf70b3e"
+  },
+  "roundoff_bound": null,
+  "run_freeze": {
+    "bytes": 15089,
+    "path": "/content/hepta_jobs/e6887cbd-bf59-4277-9335-69e9cc330138/work/finite_jump_work/RUN_FREEZE_V1.json",
+    "sha256": "e50b8364081c11cdfd6871b746838058e7eac477224055e26574b06cdf4b3c7e"
+  },
+  "schema": "hepta.finite-jump-transport-receipt.v1",
+  "scientific_exit_code": 0,
+  "scientific_gates": {
+    "AS256MiB": true,
+    "FSIZE4MiB": true,
+    "affinity": true,
+    "case_count": true,
+    "entry_receipt": true,
+    "entry_terminal_qualification_identity": true,
+    "fixed_work": true,
+    "no_models_native_training": true,
+    "qualification": true,
+    "scientific_manifest_exact": true,
+    "source_unchanged": true,
+    "supervision": true,
+    "terminal": true,
+    "terminal_schema": true,
+    "unique_process_exit_zero": true,
+    "unknown_roundoff_retained": true
+  },
+  "scientific_launch_attempted": true,
+  "scientific_passed": true,
+  "scientific_process_created": true,
+  "source_unchanged": true,
+  "work": {
+    "backup_calls": 3725,
+    "closed_solve_calls": 1172,
+    "flow_evaluations": 24584,
+    "nonlinear_solve_calls": 2553,
+    "reference_steps": 24576,
+    "root_iterations": 12906
+  }
+}

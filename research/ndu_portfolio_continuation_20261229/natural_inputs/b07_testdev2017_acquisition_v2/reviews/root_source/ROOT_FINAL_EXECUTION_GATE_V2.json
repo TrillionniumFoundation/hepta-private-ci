@@ -1,0 +1,132 @@
+{
+  "R1": "resolved by exact V2 delta reviewed by ROOT",
+  "execution_performed_by_this_review": false,
+  "executor": "runtime_compute only",
+  "independent_peer": {
+    "bytes": 10936,
+    "candidate_imports": 0,
+    "decompression_calls": 0,
+    "network_calls": 0,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/general_reviews/b07_acquisition_source_review_v1/INDEPENDENT_SOURCE_REVIEW_V1.json",
+    "sha256": "972bbe49ca0574b31bed5dbd7e0ec4c8e4fd91e0216271cfdd7cf6aba075ec9f",
+    "source_files_before_after_exact": 10,
+    "status": "SOURCE_BLOCKED_R1"
+  },
+  "invocation": {
+    "bytes": 1567,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v2/ACQUISITION_INVOCATION_V2.json",
+    "sha256": "fa04e0a49c511acf676e06ea61fa68b51f53e48893d5effdc79911393f359106"
+  },
+  "invocation_content": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v2/acquire_testdev.py",
+      "--source-freeze",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v2/SOURCE_FREEZE_V2.json",
+      "--freeze-sha256",
+      "19cb8bfb4c0ab5642728acd3f82b75edba4763880d875b7d16e70e845d9f0130",
+      "--plan-sha256",
+      "45bea1ff01ac5b5ca943d8b604431fcf4645281f710590958d61716fed890a3e"
+    ],
+    "cpu_quota_percent": 100,
+    "executable": "/usr/bin/python3",
+    "host": "rog",
+    "idempotency_key": "ndu-b07-testdev2017-jpeg-acquire-20261229-v2",
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "no_execution_performed_by_source_writer": true,
+    "output_root": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/private-inputs/b07-testdev2017-selected-jpegs-20261229-v2",
+    "range_plan": {
+      "bytes": 105212,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v2/RANGE_PLAN_V1.json",
+      "sha256": "45bea1ff01ac5b5ca943d8b604431fcf4645281f710590958d61716fed890a3e"
+    },
+    "schema": "hepta.b07-testdev2017-acquisition-invocation.v2",
+    "source_freeze": {
+      "bytes": 1727,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v2/SOURCE_FREEZE_V2.json",
+      "sha256": "19cb8bfb4c0ab5642728acd3f82b75edba4763880d875b7d16e70e845d9f0130"
+    },
+    "status": "SOURCE_ONLY_PENDING_ROOT_GATE",
+    "timeout_seconds": 600
+  },
+  "limits": {
+    "address_space_bytes": 268435456,
+    "all_response_body_and_header_bytes": 50331648,
+    "compressed_member_bytes": 524288,
+    "get_attempts": 30,
+    "header_text_bytes_per_response": 16384,
+    "http_attempts": 31,
+    "internal_wall_seconds": 300,
+    "jpeg_file_bytes": 524288,
+    "local_extra_bytes": 28,
+    "metadata_file_bytes": 1048576,
+    "outer_process_seconds": 600,
+    "requested_cpu_count": 1,
+    "requested_host_memory_max_bytes": 268435456,
+    "response_body_and_header_bytes": 3145728,
+    "retained_bytes": 83886080,
+    "retained_directories": 128,
+    "retained_files": 512,
+    "socket_timeout_seconds": 20
+  },
+  "manual_checks": [
+    "ROOT previously read full V1 contract, entry and protocol; V2 exact delta and complete HTTP module now reviewed.",
+    "Independent V1 peer read IO, HTTP, ZIP and entry integration; sole blocking R1 corrected.",
+    "IncompleteRead remains primary with original traceback; partial retention failures are secondary.",
+    "Returned partial bytes are charged before cap/write and completed partial files persist.",
+    "IO and ZIP modules and six nonchanged source files remain byte-identical.",
+    "Only output/source-freeze namespace and protocol delta accompany HTTP R1.",
+    "One fixed official HTTPS HEAD and thirty fixed GET Range attempts; no retry or redirect.",
+    "Exact 206, Content-Range, Content-Length, ETag and Last-Modified gates remain.",
+    "Exactly frames 0 through 7 each capture; no ninth member, linked media or music.",
+    "Raw deflate bounded by declared size plus one with EOF, trailing data and CRC gates.",
+    "No JPEG pixel decoding, model execution, scoring, roots, training or native invocation authorized.",
+    "Past frames 0-3 and future 4-7 distinct; mixed raw transport never policy input.",
+    "Thirty fixed weights 1/30 retained on partial failure.",
+    "Fresh private output root must be absent before this authorization.",
+    "256 MiB requested host cap is not aggregate memory-enforcement evidence.",
+    "Actual affinity, address-space and file-size limits recorded by entry.",
+    "48 MiB application-body plus rendered-header cap is not TLS/wire accounting.",
+    "Final success needs authoritative exit zero, terminal passed, exact receipt and actual retained inventory.",
+    "Earlier receipt passed does not override later stdout/fsync/cancel or outer failure.",
+    "V1 author writer remains unchanged historical source and is never acquisition entry.",
+    "README attribution discrepancy and missing new30 source matches remain explicitly recorded.",
+    "Final gate authorizes one exact frozen invocation only; scientific decoder and calibration remain separate."
+  ],
+  "mechanical_checks": 166,
+  "not_authorized": [
+    "automatic retry or new idempotency key after unknown completion",
+    "linked external source media",
+    "JPEG pixel decoding",
+    "future-data policy access",
+    "model/native/scoring/training runs"
+  ],
+  "publication": "source and safe metadata only; raw ranges, headers and JPEG remain private",
+  "required_acceptance": [
+    "authoritative H succeeded and exit 0",
+    "terminal passed true with exact receipt identity",
+    "receipt all 30 captures and 240 members passed",
+    "independent complete private output inventory within bytes/files/directories limits"
+  ],
+  "schema": "hepta.root-b07-acquisition-final-execution-gate.v2",
+  "source_candidate": {
+    "bytes": 3426,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v2/SOURCE_CANDIDATE_V2.json",
+    "sha256": "d14215a98afd9148b8438e39650f8fb319b7fb3a2a66c34c4eebbbb5701125cc"
+  },
+  "source_freeze": {
+    "bytes": 1727,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v2/SOURCE_FREEZE_V2.json",
+    "sha256": "19cb8bfb4c0ab5642728acd3f82b75edba4763880d875b7d16e70e845d9f0130"
+  },
+  "source_identity_count": 37,
+  "source_readback": {
+    "bytes": 53442,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/root_b07_acquisition_final_review_v2/ROOT_SOURCE_READBACK_V2.json",
+    "sha256": "9cf16e5ce823a147a411c101b40a830f1f851871a15374a2bedb0d896ab2dff9"
+  },
+  "status": "AUTHORIZED_EXACT_SINGLE_ACQUISITION"
+}
