@@ -1268,18 +1268,37 @@ async fn verify_payload_rows(
     pool: &SqlitePool,
     owner_id: &str,
 ) -> Result<(), DurableCompactionError> {
-    let rows = sqlx::query(
-        "SELECT payload_digest, payload_bytes, payload_bytes_digest, encoded_bytes
-         FROM compaction_payloads WHERE owner_id = ?",
-    )
-    .bind(owner_id)
-    .fetch_all(pool)
-    .await?;
-    for row in rows {
-        let payload: Vec<u8> = row.try_get("payload_bytes")?;
+    let mut snapshot = pool.begin().await?;
+    verify_payload_snapshot(&mut snapshot, owner_id).await?;
+    snapshot.commit().await?;
+    Ok(())
+}
+
+async fn verify_payload_snapshot(
+    snapshot: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
+    owner_id: &str,
+) -> Result<(), DurableCompactionError> {
+    // Keep one read snapshot across every page. An append cannot move the cursor
+    // or make this verification mix rows from different database snapshots.
+    let mut after_digest: Option<String> = None;
+    loop {
+        let Some(row) = next_payload_row(
+            snapshot,
+            owner_id,
+            after_digest.as_deref(),
+            MAX_DURABLE_COMPACTION_ARTIFACT_BYTES,
+        )
+        .await?
+        else {
+            return Ok(());
+        };
         let semantic_digest: String = row.try_get("payload_digest")?;
         let bytes_digest: String = row.try_get("payload_bytes_digest")?;
         let encoded: i64 = row.try_get("encoded_bytes")?;
+        let payload: Option<Vec<u8>> = row.try_get("bounded_payload_bytes")?;
+        let Some(payload) = payload else {
+            return Err(corrupt("payload row fails digest/length verification"));
+        };
         let actual = Digest32::of_bytes(&payload).to_string();
         if payload.is_empty()
             || payload.len() > MAX_DURABLE_COMPACTION_ARTIFACT_BYTES
@@ -1289,8 +1308,46 @@ async fn verify_payload_rows(
         {
             return Err(corrupt("payload row fails digest/length verification"));
         }
+        // The full primary key is (owner_id, payload_digest). Advance only after
+        // checking this row, so every row in the snapshot is checked exactly once.
+        after_digest = Some(semantic_digest);
     }
-    Ok(())
+}
+
+async fn next_payload_row(
+    snapshot: &mut SqliteConnection,
+    owner_id: &str,
+    after_digest: Option<&str>,
+    maximum_payload_bytes: usize,
+) -> Result<Option<sqlx::sqlite::SqliteRow>, DurableCompactionError> {
+    let maximum_payload_bytes = i64::try_from(maximum_payload_bytes)
+        .map_err(|_| invalid("payload read bound exceeds SQLite integer range"))?;
+    let statement = if after_digest.is_some() {
+        "SELECT payload_digest, payload_bytes_digest, encoded_bytes,
+                CASE WHEN typeof(payload_bytes) = 'blob'
+                       AND length(payload_bytes) BETWEEN 1 AND ?
+                     THEN payload_bytes ELSE NULL END AS bounded_payload_bytes
+         FROM compaction_payloads
+         WHERE owner_id = ? AND payload_digest > ?
+         ORDER BY payload_digest
+         LIMIT 1"
+    } else {
+        "SELECT payload_digest, payload_bytes_digest, encoded_bytes,
+                CASE WHEN typeof(payload_bytes) = 'blob'
+                       AND length(payload_bytes) BETWEEN 1 AND ?
+                     THEN payload_bytes ELSE NULL END AS bounded_payload_bytes
+         FROM compaction_payloads
+         WHERE owner_id = ?
+         ORDER BY payload_digest
+         LIMIT 1"
+    };
+    let mut query = sqlx::query(statement)
+        .bind(maximum_payload_bytes)
+        .bind(owner_id);
+    if let Some(after_digest) = after_digest {
+        query = query.bind(after_digest);
+    }
+    Ok(query.fetch_optional(&mut *snapshot).await?)
 }
 
 async fn verify_active_rows(
