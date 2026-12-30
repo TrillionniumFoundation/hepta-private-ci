@@ -42,3 +42,5 @@
 
 1. [真实首次触及与重置](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f93ae73a44f3865c4c55be3d21e2a1bcb64802d5/research/hcsn_continuation_20261229_r2/FIRST_PASSAGE_RESET_ZH.md)区别于把单次到期概率当成时间率的旧路径。已按内容摘要加载上游 model.py 并重算边缘分布。由此扩展出[两时点可靠读出与 HIA 短窗口纠正](COUNT_BRIDGE_ZH.md)。这套真实计数算子保留为时间统计头，尚未替代输入随事件变化的全宽双状态主干。
 2. [直接概率读出](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f93ae73a44f3865c4c55be3d21e2a1bcb64802d5/tools/hcsn/integrated_operator_20261229_r2/probability_revision/REPORT_ZH.md)修正既有标签坐标错配，但在 Alice 和 Oz 上均未超过同训练池 bigram。仓库中有带 BP 的既有对照，本分支没有运行 GPU 训练。与本文的七类路由和两指令顺序保持是不同任务，不能把闭集意图准确率折算为语言模型生成能力。
+
+本次另外独立核对[上游概率报告与反例](probability_gap_ZH.md)，[复核程序](probability_gap.py)对 42 条报告行和 147 条指标记录作一致性检查，[结果](probability_gap.json)保留两个不可辨识反例。[分裂时的时间状态](renewal_age_ZH.md)给出另一个直接影响实现的结论。共享潜在距离再各自演化，与先独立重抽距离再演化，即使条件边缘一样，也会得到不同的联合风险。[复算程序](renewal_age.py)和[实测](renewal_age.json)独立于全宽骨干。

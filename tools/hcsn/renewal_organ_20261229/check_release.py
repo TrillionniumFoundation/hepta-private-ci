@@ -376,6 +376,17 @@ def check():
             all(len(v["grids"]) == 4 and all(g["naive_double"] > .001 and g["native_double"] == 0
                  and g["native_total_variation"] < 3e-8 for g in v["grids"].values())
                 for v in window["rows"]), "short-window state")
+    probability = records["probability_gap"]
+    age = records["renewal_age"]
+    require(probability["script_sha256"] == sha("probability_gap.py") and
+            probability["source"]["commit"] == age["source_commit"] and
+            probability["inventory"]["metric_records_checked"] == 147 and
+            probability["report_rows_verified"] == 42, "upstream score summaries")
+    require(age["checks"]["silent_restart_checks"] == 288 and
+            age["histories"]["same_mean"]["absolute_gap"] > .049 and
+            5.52 < age["split"]["ratio"] < 5.53 and
+            age["compression"]["0.03355"]["path_tv_upper_bound"] < .000955,
+            "renewal age and split law")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and

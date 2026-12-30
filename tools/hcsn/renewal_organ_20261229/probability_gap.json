@@ -1,0 +1,1781 @@
+{
+ "comparisons": {
+  "external": {
+   "half_mixture_upper_only": {
+    "brier_upper": 0.8573218232796463,
+    "gap_below_ce_all_at_least": 0.041268300145221204,
+    "nll_jensen_upper": 2.7141277637517565,
+    "nll_negative_logsumexp_upper": 2.678583074852051
+   },
+   "mean_across_two_seeds": {
+    "bp_brier_selected": {
+     "accuracy": 0.25083921164687817,
+     "bits_per_byte": 5.4770764136658645,
+     "confidence_ece_15_bins": 0.056872675249238905,
+     "multiclass_brier": 0.8940565857263703,
+     "nll_nats_per_byte": 3.7964200738438705
+    },
+    "bp_ce_all": {
+     "accuracy": 0.2897878289019893,
+     "bits_per_byte": 3.923916090663593,
+     "confidence_ece_15_bins": 0.06054221765232981,
+     "multiclass_brier": 0.8481482951376231,
+     "nll_nats_per_byte": 2.719851374997272
+    },
+    "bp_ce_head": {
+     "accuracy": 0.26849714438119066,
+     "bits_per_byte": 4.085313963652178,
+     "confidence_ece_15_bins": 0.027957408864968607,
+     "multiclass_brier": 0.8578734184816329,
+     "nll_nats_per_byte": 2.8317238556076822
+    },
+    "bp_mse_head": {
+     "accuracy": 0.24373235356331563,
+     "bits_per_byte": 6.892719416585921,
+     "confidence_ece_15_bins": 0.21866314771408463,
+     "multiclass_brier": 0.9774456939852455,
+     "nll_nats_per_byte": 4.7776690299973215
+    },
+    "bp_nll_selected": {
+     "accuracy": 0.1937038433594217,
+     "bits_per_byte": 4.622657630049563,
+     "confidence_ece_15_bins": 0.03604732370841324,
+     "multiclass_brier": 0.9239325851011986,
+     "nll_nats_per_byte": 3.2041821029627737
+    },
+    "direct_brier_selected": {
+     "accuracy": 0.25720802332318615,
+     "bits_per_byte": 4.78533179920551,
+     "confidence_ece_15_bins": 0.053792887352580795,
+     "multiclass_brier": 0.8855464785800078,
+     "nll_nats_per_byte": 3.316939244663149
+    },
+    "direct_nll_selected": {
+     "accuracy": 0.2100351319286693,
+     "bits_per_byte": 4.302601316123532,
+     "confidence_ece_15_bins": 0.04960084788809577,
+     "multiclass_brier": 0.9054492589413069,
+     "nll_nats_per_byte": 2.9823359713445363
+    },
+    "direct_projected": {
+     "accuracy": 0.2568746378744263,
+     "bits_per_byte": 6.864501990778158,
+     "confidence_ece_15_bins": 0.23172344727548572,
+     "multiclass_brier": 0.976654519976178,
+     "nll_nats_per_byte": 4.758110200856011
+    },
+    "legacy_direct_amplitude_edit": {
+     "accuracy": 0.2568746378744263,
+     "bits_per_byte": 4.4098252609305835,
+     "confidence_ece_15_bins": 0.07324175536795446,
+     "multiclass_brier": 0.8881819395057706,
+     "nll_nats_per_byte": 3.056657946376059
+    },
+    "legacy_mse_amplitude_edit": {
+     "accuracy": 0.24373235356331563,
+     "bits_per_byte": 4.663021056011905,
+     "confidence_ece_15_bins": 0.061498459189442065,
+     "multiclass_brier": 0.8967651020383838,
+     "nll_nats_per_byte": 3.2321598978663113
+    },
+    "same_pool_bigram": {
+     "accuracy": 0.31890042581369044,
+     "bits_per_byte": 3.5287160140838907,
+     "confidence_ece_15_bins": 0.02982952589962507,
+     "multiclass_brier": 0.8105086149076637,
+     "nll_nats_per_byte": 2.445919556158977
+    }
+   },
+   "mean_direct_minus": {
+    "direct_brier_selected": {
+     "bp_brier_selected": {
+      "accuracy": 0.006368811676307984,
+      "accuracy_gap_points": 0.6368811676307984,
+      "bits_per_byte": -0.6917446144603545,
+      "confidence_ece_15_bins": -0.0030797878966581094,
+      "multiclass_brier": -0.008510107146362467,
+      "nll_nats_per_byte": -0.47948082918072155,
+      "perplexity_ratio": 0.6191047294939783
+     },
+     "bp_ce_all": {
+      "accuracy": -0.032579805578803134,
+      "accuracy_gap_points": -3.2579805578803134,
+      "bits_per_byte": 0.8614157085419172,
+      "confidence_ece_15_bins": -0.006749330299749015,
+      "multiclass_brier": 0.03739818344238466,
+      "nll_nats_per_byte": 0.5970878696658768,
+      "perplexity_ratio": 1.8168202717070834
+     },
+     "bp_ce_head": {
+      "accuracy": -0.011289121058004503,
+      "accuracy_gap_points": -1.1289121058004503,
+      "bits_per_byte": 0.7000178355533322,
+      "confidence_ece_15_bins": 0.02583547848761219,
+      "multiclass_brier": 0.02767306009837489,
+      "nll_nats_per_byte": 0.4852153890554667,
+      "perplexity_ratio": 1.624524876042727
+     },
+     "bp_nll_selected": {
+      "accuracy": 0.06350417996376445,
+      "accuracy_gap_points": 6.350417996376445,
+      "bits_per_byte": 0.162674169155947,
+      "confidence_ece_15_bins": 0.01774556364416756,
+      "multiclass_brier": -0.03838610652119079,
+      "nll_nats_per_byte": 0.11275714170037521,
+      "perplexity_ratio": 1.1193600540565034
+     },
+     "direct_projected": {
+      "accuracy": 0.00033338544875982645,
+      "accuracy_gap_points": 0.033338544875982645,
+      "bits_per_byte": -2.079170191572648,
+      "confidence_ece_15_bins": -0.1779305599229049,
+      "multiclass_brier": -0.09110804139617024,
+      "nll_nats_per_byte": -1.4411709561928623,
+      "perplexity_ratio": 0.2366504890228255
+     },
+     "same_pool_bigram": {
+      "accuracy": -0.06169240249050428,
+      "accuracy_gap_points": -6.169240249050429,
+      "bits_per_byte": 1.2566157851216193,
+      "confidence_ece_15_bins": 0.023963361452955724,
+      "multiclass_brier": 0.07503786367234411,
+      "nll_nats_per_byte": 0.8710196885041719,
+      "perplexity_ratio": 2.3893460004167464
+     }
+    },
+    "direct_nll_selected": {
+     "bp_brier_selected": {
+      "accuracy": -0.040804079718208874,
+      "accuracy_gap_points": -4.080407971820888,
+      "bits_per_byte": -1.1744750975423326,
+      "confidence_ece_15_bins": -0.007271827361143138,
+      "multiclass_brier": 0.011392673214936644,
+      "nll_nats_per_byte": -0.8140841024993342,
+      "perplexity_ratio": 0.4430449253297069
+     },
+     "bp_ce_all": {
+      "accuracy": -0.07975269697331999,
+      "accuracy_gap_points": -7.975269697331999,
+      "bits_per_byte": 0.3786852254599391,
+      "confidence_ece_15_bins": -0.010941369764234044,
+      "multiclass_brier": 0.05730096380368377,
+      "nll_nats_per_byte": 0.2624845963472642,
+      "perplexity_ratio": 1.3001564408559274
+     },
+     "bp_ce_head": {
+      "accuracy": -0.05846201245252136,
+      "accuracy_gap_points": -5.846201245252136,
+      "bits_per_byte": 0.2172873524713541,
+      "confidence_ece_15_bins": 0.02164343902312716,
+      "multiclass_brier": 0.047575840459674,
+      "nll_nats_per_byte": 0.15061211573685407,
+      "perplexity_ratio": 1.162545637457615
+     },
+     "bp_nll_selected": {
+      "accuracy": 0.016331288569247593,
+      "accuracy_gap_points": 1.6331288569247593,
+      "bits_per_byte": -0.32005631392603107,
+      "confidence_ece_15_bins": 0.01355352417968253,
+      "multiclass_brier": -0.018483326159891678,
+      "nll_nats_per_byte": -0.2218461316182374,
+      "perplexity_ratio": 0.8010386093672118
+     },
+     "direct_projected": {
+      "accuracy": -0.04683950594575703,
+      "accuracy_gap_points": -4.683950594575704,
+      "bits_per_byte": -2.561900674654626,
+      "confidence_ece_15_bins": -0.18212259938738995,
+      "multiclass_brier": -0.07120526103487113,
+      "nll_nats_per_byte": -1.775774229511475,
+      "perplexity_ratio": 0.16935228119489942
+     },
+     "same_pool_bigram": {
+      "accuracy": -0.10886529388502114,
+      "accuracy_gap_points": -10.886529388502113,
+      "bits_per_byte": 0.7738853020396412,
+      "confidence_ece_15_bins": 0.019771321988470696,
+      "multiclass_brier": 0.09494064403364322,
+      "nll_nats_per_byte": 0.5364164151855593,
+      "perplexity_ratio": 1.7098684114506792
+     }
+    },
+    "legacy_direct_amplitude_edit": {
+     "bp_brier_selected": {
+      "accuracy": 0.006035426227548157,
+      "accuracy_gap_points": 0.6035426227548157,
+      "bits_per_byte": -1.067251152735281,
+      "confidence_ece_15_bins": 0.01636908011871556,
+      "multiclass_brier": -0.005874646220599633,
+      "nll_nats_per_byte": -0.7397621274678117,
+      "perplexity_ratio": 0.47722742131568185
+     },
+     "bp_ce_all": {
+      "accuracy": -0.03291319102756296,
+      "accuracy_gap_points": -3.291319102756296,
+      "bits_per_byte": 0.48590917026699065,
+      "confidence_ece_15_bins": 0.012699537715624654,
+      "multiclass_brier": 0.04003364436814749,
+      "nll_nats_per_byte": 0.33680657137878667,
+      "perplexity_ratio": 1.4004681469151352
+     },
+     "bp_ce_head": {
+      "accuracy": -0.01162250650676433,
+      "accuracy_gap_points": -1.162250650676433,
+      "bits_per_byte": 0.32451129727840566,
+      "confidence_ece_15_bins": 0.04528434650298586,
+      "multiclass_brier": 0.030308521024137725,
+      "nll_nats_per_byte": 0.22493409076837656,
+      "perplexity_ratio": 1.2522401792838975
+     },
+     "bp_nll_selected": {
+      "accuracy": 0.06317079451500462,
+      "accuracy_gap_points": 6.3170794515004625,
+      "bits_per_byte": -0.21283236911897951,
+      "confidence_ece_15_bins": 0.03719443165954123,
+      "multiclass_brier": -0.035750645595427955,
+      "nll_nats_per_byte": -0.14752415658671492,
+      "perplexity_ratio": 0.8628415947618167
+     },
+     "direct_projected": {
+      "accuracy": 0.0,
+      "accuracy_gap_points": 0.0,
+      "bits_per_byte": -2.4546767298475745,
+      "confidence_ece_15_bins": -0.15848169190753125,
+      "multiclass_brier": -0.0884725804704074,
+      "nll_nats_per_byte": -1.7014522544799524,
+      "perplexity_ratio": 0.18241841363700415
+     },
+     "same_pool_bigram": {
+      "accuracy": -0.06202578793926411,
+      "accuracy_gap_points": -6.202578793926411,
+      "bits_per_byte": 0.8811092468466928,
+      "confidence_ece_15_bins": 0.04341222946832939,
+      "multiclass_brier": 0.07767332459810694,
+      "nll_nats_per_byte": 0.6107383902170818,
+      "perplexity_ratio": 1.8417908571653265
+     }
+    }
+   },
+   "seeds": {
+    "30301": {
+     "direct_minus": {
+      "direct_brier_selected": {
+       "bp_brier_selected": {
+        "accuracy": 0.0032234924080086214,
+        "accuracy_gap_points": 0.32234924080086214,
+        "bits_per_byte": -0.8327638263440305,
+        "confidence_ece_15_bins": -0.0038589100178768806,
+        "multiclass_brier": -0.008497176711144805,
+        "nll_nats_per_byte": -0.5772278983026768,
+        "perplexity_ratio": 0.5614526150498094
+       },
+       "bp_ce_all": {
+        "accuracy": -0.040696016848610794,
+        "accuracy_gap_points": -4.069601684861079,
+        "bits_per_byte": 0.7658934563563382,
+        "confidence_ece_15_bins": -0.01028564927486536,
+        "multiclass_brier": 0.040804310335817884,
+        "nll_nats_per_byte": 0.5308768898827072,
+        "perplexity_ratio": 1.7004227385473416
+       },
+       "bp_ce_head": {
+        "accuracy": -0.024458995889012514,
+        "accuracy_gap_points": -2.445899588901251,
+        "bits_per_byte": 0.6221040366726269,
+        "confidence_ece_15_bins": 0.010467412028051543,
+        "multiclass_brier": 0.03334659168064835,
+        "nll_nats_per_byte": 0.4312096590345922,
+        "perplexity_ratio": 1.539118206169017
+       },
+       "bp_nll_selected": {
+        "accuracy": 0.08442239246594871,
+        "accuracy_gap_points": 8.442239246594871,
+        "bits_per_byte": 0.04690700456490138,
+        "confidence_ece_15_bins": 0.04170961963365883,
+        "multiclass_brier": -0.04999915214542039,
+        "nll_nats_per_byte": 0.0325134579626738,
+        "perplexity_ratio": 1.0330477957690976
+       },
+       "direct_projected": {
+        "accuracy": 0.0006667708975195974,
+        "accuracy_gap_points": 0.06667708975195974,
+        "bits_per_byte": -2.199175286460254,
+        "confidence_ece_15_bins": -0.17732349227864483,
+        "multiclass_brier": -0.0917908912156643,
+        "nll_nats_per_byte": -1.5243521493670351,
+        "perplexity_ratio": 0.21776208848344836
+       },
+       "same_pool_bigram": {
+        "accuracy": -0.06807500942676098,
+        "accuracy_gap_points": -6.807500942676098,
+        "bits_per_byte": 1.1556002377557446,
+        "confidence_ece_15_bins": 0.020173315408925085,
+        "multiclass_brier": 0.07725904029018094,
+        "nll_nats_per_byte": 0.8010010466547968,
+        "perplexity_ratio": 2.227769914267287
+       }
+      },
+      "direct_nll_selected": {
+       "bp_brier_selected": {
+        "accuracy": -0.052353011505246794,
+        "accuracy_gap_points": -5.23530115052468,
+        "bits_per_byte": -1.2276411195207606,
+        "confidence_ece_15_bins": -0.0162853090751841,
+        "multiclass_brier": 0.009616640305382118,
+        "nll_nats_per_byte": -0.8509359807352701,
+        "perplexity_ratio": 0.4270150669686071
+       },
+       "bp_ce_all": {
+        "accuracy": -0.09627252076186621,
+        "accuracy_gap_points": -9.627252076186622,
+        "bits_per_byte": 0.37101616317960806,
+        "confidence_ece_15_bins": -0.02271204833217258,
+        "multiclass_brier": 0.05891812735234481,
+        "nll_nats_per_byte": 0.25716880745011395,
+        "perplexity_ratio": 1.293263420834399
+       },
+       "bp_ce_head": {
+        "accuracy": -0.08003549980226793,
+        "accuracy_gap_points": -8.003549980226794,
+        "bits_per_byte": 0.22722674349589678,
+        "confidence_ece_15_bins": -0.0019589870292556766,
+        "multiclass_brier": 0.051460408697175275,
+        "nll_nats_per_byte": 0.15750157660199893,
+        "perplexity_ratio": 1.1705826035231115
+       },
+       "bp_nll_selected": {
+        "accuracy": 0.028845888552693294,
+        "accuracy_gap_points": 2.8845888552693295,
+        "bits_per_byte": -0.34797028861182877,
+        "confidence_ece_15_bins": 0.02928322057635161,
+        "multiclass_brier": -0.031885335128893466,
+        "nll_nats_per_byte": -0.24119462446991946,
+        "perplexity_ratio": 0.785688697260727
+       },
+       "direct_projected": {
+        "accuracy": -0.05490973301573582,
+        "accuracy_gap_points": -5.4909733015735815,
+        "bits_per_byte": -2.594052579636984,
+        "confidence_ece_15_bins": -0.18974989133595205,
+        "multiclass_brier": -0.07367707419913738,
+        "nll_nats_per_byte": -1.7980602317996284,
+        "perplexity_ratio": 0.1656198409348116
+       },
+       "same_pool_bigram": {
+        "accuracy": -0.1236515133400164,
+        "accuracy_gap_points": -12.36515133400164,
+        "bits_per_byte": 0.7607229445790145,
+        "confidence_ece_15_bins": 0.007746916351617866,
+        "multiclass_brier": 0.09537285730670786,
+        "nll_nats_per_byte": 0.5272929642222035,
+        "perplexity_ratio": 1.6943394573860873
+       }
+      },
+      "legacy_direct_amplitude_edit": {
+       "bp_brier_selected": {
+        "accuracy": 0.002556721510489024,
+        "accuracy_gap_points": 0.2556721510489024,
+        "bits_per_byte": -1.1376040224122406,
+        "confidence_ece_15_bins": 0.014845369140284156,
+        "multiclass_brier": -0.005917363908158002,
+        "nll_nats_per_byte": -0.7885270207286976,
+        "perplexity_ratio": 0.45451379184627244
+       },
+       "bp_ce_all": {
+        "accuracy": -0.04136278774613039,
+        "accuracy_gap_points": -4.136278774613039,
+        "bits_per_byte": 0.4610532602881281,
+        "confidence_ece_15_bins": 0.008418629883295677,
+        "multiclass_brier": 0.04338412313880469,
+        "nll_nats_per_byte": 0.3195777674566864,
+        "perplexity_ratio": 1.376546418917668
+       },
+       "bp_ce_head": {
+        "accuracy": -0.02512576678653211,
+        "accuracy_gap_points": -2.512576678653211,
+        "bits_per_byte": 0.3172638406044168,
+        "confidence_ece_15_bins": 0.02917169118621258,
+        "multiclass_brier": 0.035926404483635155,
+        "nll_nats_per_byte": 0.2199105366085714,
+        "perplexity_ratio": 1.2459652573235447
+       },
+       "bp_nll_selected": {
+        "accuracy": 0.08375562156842911,
+        "accuracy_gap_points": 8.37556215684291,
+        "bits_per_byte": -0.25793319150330873,
+        "confidence_ece_15_bins": 0.06041389879181987,
+        "multiclass_brier": -0.047419339342433586,
+        "nll_nats_per_byte": -0.17878566446334698,
+        "perplexity_ratio": 0.8362851258102901
+       },
+       "direct_projected": {
+        "accuracy": 0.0,
+        "accuracy_gap_points": 0.0,
+        "bits_per_byte": -2.504015482528464,
+        "confidence_ece_15_bins": -0.15861921312048377,
+        "multiclass_brier": -0.0892110784126775,
+        "nll_nats_per_byte": -1.735651271793056,
+        "perplexity_ratio": 0.17628535321399288
+       },
+       "same_pool_bigram": {
+        "accuracy": -0.06874178032428058,
+        "accuracy_gap_points": -6.874178032428057,
+        "bits_per_byte": 0.8507600416875345,
+        "confidence_ece_15_bins": 0.03887759456708612,
+        "multiclass_brier": 0.07983885309316774,
+        "nll_nats_per_byte": 0.589701924228776,
+        "perplexity_ratio": 1.8034507702931284
+       }
+      }
+     },
+     "half_mixture_upper_only": {
+      "brier_upper": 0.8575320959324395,
+      "gap_below_ce_all_at_least": 0.04083708700900557,
+      "nll_jensen_upper": 2.709566038270079,
+      "nll_negative_logsumexp_upper": 2.675206625922061
+     },
+     "metrics": {
+      "bp_brier_selected": {
+       "accuracy": 0.24760192397892083,
+       "bits_per_byte": 5.517080078183666,
+       "confidence_ece_15_bins": 0.05386175132642704,
+       "multiclass_brier": 0.8962648319089894,
+       "nll_nats_per_byte": 3.8241485011164507
+      },
+      "bp_ce_all": {
+       "accuracy": 0.29152143323554025,
+       "bits_per_byte": 3.918422795483297,
+       "confidence_ece_15_bins": 0.06028849058341552,
+       "multiclass_brier": 0.8469633448620267,
+       "nll_nats_per_byte": 2.7160437129310666
+      },
+      "bp_ce_head": {
+       "accuracy": 0.27528441227594197,
+       "bits_per_byte": 4.062212215167008,
+       "confidence_ece_15_bins": 0.039535429280498614,
+       "multiclass_brier": 0.8544210635171963,
+       "nll_nats_per_byte": 2.8157109437791816
+      },
+      "bp_mse_head": {
+       "accuracy": 0.2401938693864788,
+       "bits_per_byte": 6.903977218057091,
+       "confidence_ece_15_bins": 0.21670773669946167,
+       "multiclass_brier": 0.9799641985801586,
+       "nll_nats_per_byte": 4.785472343346367
+      },
+      "bp_nll_selected": {
+       "accuracy": 0.16640302392098075,
+       "bits_per_byte": 4.637409247274734,
+       "confidence_ece_15_bins": 0.008293221674891327,
+       "multiclass_brier": 0.937766807343265,
+       "nll_nats_per_byte": 3.2144071448511
+      },
+      "direct_brier_selected": {
+       "accuracy": 0.25082541638692946,
+       "bits_per_byte": 4.684316251839635,
+       "confidence_ece_15_bins": 0.05000284130855016,
+       "multiclass_brier": 0.8877676551978446,
+       "nll_nats_per_byte": 3.246920602813774
+      },
+      "direct_nll_selected": {
+       "accuracy": 0.19524891247367404,
+       "bits_per_byte": 4.289438958662905,
+       "confidence_ece_15_bins": 0.03757644225124294,
+       "multiclass_brier": 0.9058814722143715,
+       "nll_nats_per_byte": 2.9732125203811806
+      },
+      "direct_projected": {
+       "accuracy": 0.25015864548940986,
+       "bits_per_byte": 6.883491538299889,
+       "confidence_ece_15_bins": 0.22732633358719498,
+       "multiclass_brier": 0.9795585464135089,
+       "nll_nats_per_byte": 4.771272752180809
+      },
+      "legacy_direct_amplitude_edit": {
+       "accuracy": 0.25015864548940986,
+       "bits_per_byte": 4.379476055771425,
+       "confidence_ece_15_bins": 0.0687071204667112,
+       "multiclass_brier": 0.8903474680008314,
+       "nll_nats_per_byte": 3.035621480387753
+      },
+      "legacy_mse_amplitude_edit": {
+       "accuracy": 0.2401938693864788,
+       "bits_per_byte": 4.668192697933245,
+       "confidence_ece_15_bins": 0.055519251694409154,
+       "multiclass_brier": 0.8982920129269651,
+       "nll_nats_per_byte": 3.235744606882953
+      },
+      "same_pool_bigram": {
+       "accuracy": 0.31890042581369044,
+       "bits_per_byte": 3.5287160140838907,
+       "confidence_ece_15_bins": 0.02982952589962507,
+       "multiclass_brier": 0.8105086149076637,
+       "nll_nats_per_byte": 2.445919556158977
+      }
+     }
+    },
+    "30302": {
+     "direct_minus": {
+      "direct_brier_selected": {
+       "bp_brier_selected": {
+        "accuracy": 0.009514130944607402,
+        "accuracy_gap_points": 0.9514130944607402,
+        "bits_per_byte": -0.5507254025766786,
+        "confidence_ece_15_bins": -0.002300665775439345,
+        "multiclass_brier": -0.008523037581579906,
+        "nll_nats_per_byte": -0.3817337600587658,
+        "perplexity_ratio": 0.6826767848392844
+       },
+       "bp_ce_all": {
+        "accuracy": -0.024463594308995418,
+        "accuracy_gap_points": -2.446359430899542,
+        "bits_per_byte": 0.9569379607274953,
+        "confidence_ece_15_bins": -0.0032130113246326628,
+        "multiclass_brier": 0.033992056548951544,
+        "nll_nats_per_byte": 0.6632988494490468,
+        "perplexity_ratio": 1.9411854622137559
+       },
+       "bp_ce_head": {
+        "accuracy": 0.0018807537730035628,
+        "accuracy_gap_points": 0.18807537730035628,
+        "bits_per_byte": 0.7779316344340357,
+        "confidence_ece_15_bins": 0.041203544947172835,
+        "multiclass_brier": 0.02199952851610154,
+        "nll_nats_per_byte": 0.5392211190763416,
+        "perplexity_ratio": 1.7146708175524177
+       },
+       "bp_nll_selected": {
+        "accuracy": 0.04258596746158019,
+        "accuracy_gap_points": 4.25859674615802,
+        "bits_per_byte": 0.27844133374699087,
+        "confidence_ece_15_bins": -0.006218492345323713,
+        "multiclass_brier": -0.026773060896960965,
+        "nll_nats_per_byte": 0.1930008254380775,
+        "perplexity_ratio": 1.212883794679174
+       },
+       "direct_projected": {
+        "accuracy": 0.0,
+        "accuracy_gap_points": 0.0,
+        "bits_per_byte": -1.9591650966850427,
+        "confidence_ece_15_bins": -0.178537627567165,
+        "multiclass_brier": -0.09042519157667595,
+        "nll_nats_per_byte": -1.35798976301869,
+        "perplexity_ratio": 0.2571772448765761
+       },
+       "same_pool_bigram": {
+        "accuracy": -0.05530979555424759,
+        "accuracy_gap_points": -5.530979555424759,
+        "bits_per_byte": 1.3576313324874931,
+        "confidence_ece_15_bins": 0.027753407496986363,
+        "multiclass_brier": 0.07281668705450739,
+        "nll_nats_per_byte": 0.9410383303535474,
+        "perplexity_ratio": 2.56264090521448
+       }
+      },
+      "direct_nll_selected": {
+       "bp_brier_selected": {
+        "accuracy": -0.029255147931170872,
+        "accuracy_gap_points": -2.9255147931170873,
+        "bits_per_byte": -1.1213090755639037,
+        "confidence_ece_15_bins": 0.0017416543528978243,
+        "multiclass_brier": 0.01316870612449128,
+        "nll_nats_per_byte": -0.7772322242633987,
+        "perplexity_ratio": 0.4596765337904016
+       },
+       "bp_ce_all": {
+        "accuracy": -0.06323287318477369,
+        "accuracy_gap_points": -6.3232873184773695,
+        "bits_per_byte": 0.38635428774027014,
+        "confidence_ece_15_bins": 0.0008293088037045065,
+        "multiclass_brier": 0.05568380025502273,
+        "nll_nats_per_byte": 0.26780038524441396,
+        "perplexity_ratio": 1.307086200279693
+       },
+       "bp_ce_head": {
+        "accuracy": -0.03688852510277471,
+        "accuracy_gap_points": -3.688852510277471,
+        "bits_per_byte": 0.20734796144681056,
+        "confidence_ece_15_bins": 0.04524586507551001,
+        "multiclass_brier": 0.04369127222217273,
+        "nll_nats_per_byte": 0.14372265487170877,
+        "perplexity_ratio": 1.154563851456595
+       },
+       "bp_nll_selected": {
+        "accuracy": 0.0038166885858019195,
+        "accuracy_gap_points": 0.38166885858019195,
+        "bits_per_byte": -0.29214233924023425,
+        "confidence_ece_15_bins": -0.002176172216986544,
+        "multiclass_brier": -0.005081317190889778,
+        "nll_nats_per_byte": -0.20249763876655535,
+        "perplexity_ratio": 0.8166884109878241
+       },
+       "direct_projected": {
+        "accuracy": -0.038769278875778274,
+        "accuracy_gap_points": -3.8769278875778275,
+        "bits_per_byte": -2.529748769672268,
+        "confidence_ece_15_bins": -0.17449530743882785,
+        "multiclass_brier": -0.06873344787060476,
+        "nll_nats_per_byte": -1.7534882272233228,
+        "perplexity_ratio": 0.1731688364391368
+       },
+       "same_pool_bigram": {
+        "accuracy": -0.09407907443002586,
+        "accuracy_gap_points": -9.407907443002586,
+        "bits_per_byte": 0.787047659500268,
+        "confidence_ece_15_bins": 0.03179572762532353,
+        "multiclass_brier": 0.09450843076057858,
+        "nll_nats_per_byte": 0.5455398661489146,
+        "perplexity_ratio": 1.7255396914307115
+       }
+      },
+      "legacy_direct_amplitude_edit": {
+       "bp_brier_selected": {
+        "accuracy": 0.009514130944607402,
+        "accuracy_gap_points": 0.9514130944607402,
+        "bits_per_byte": -0.9968982830583206,
+        "confidence_ece_15_bins": 0.017892791097146955,
+        "multiclass_brier": -0.005831928533041153,
+        "nll_nats_per_byte": -0.6909972342069257,
+        "perplexity_ratio": 0.5010761295724212
+       },
+       "bp_ce_all": {
+        "accuracy": -0.024463594308995418,
+        "accuracy_gap_points": -2.446359430899542,
+        "bits_per_byte": 0.5107650802458532,
+        "confidence_ece_15_bins": 0.016980445547953638,
+        "multiclass_brier": 0.0366831655974903,
+        "nll_nats_per_byte": 0.3540353753008869,
+        "perplexity_ratio": 1.4248055885147886
+       },
+       "bp_ce_head": {
+        "accuracy": 0.0018807537730035628,
+        "accuracy_gap_points": 0.18807537730035628,
+        "bits_per_byte": 0.3317587539523936,
+        "confidence_ece_15_bins": 0.06139700181975914,
+        "multiclass_brier": 0.024690637564640294,
+        "nll_nats_per_byte": 0.22995764492818171,
+        "perplexity_ratio": 1.258546702964585
+       },
+       "bp_nll_selected": {
+        "accuracy": 0.04258596746158019,
+        "accuracy_gap_points": 4.25859674615802,
+        "bits_per_byte": -0.16773154673465118,
+        "confidence_ece_15_bins": 0.013974964527262587,
+        "multiclass_brier": -0.02408195184842221,
+        "nll_nats_per_byte": -0.1162626487100824,
+        "perplexity_ratio": 0.8902413718404493
+       },
+       "direct_projected": {
+        "accuracy": 0.0,
+        "accuracy_gap_points": 0.0,
+        "bits_per_byte": -2.4053379771666847,
+        "confidence_ece_15_bins": -0.15834417069457873,
+        "multiclass_brier": -0.08773408252813719,
+        "nll_nats_per_byte": -1.6672532371668498,
+        "perplexity_ratio": 0.18876484646711844
+       },
+       "same_pool_bigram": {
+        "accuracy": -0.05530979555424759,
+        "accuracy_gap_points": -5.530979555424759,
+        "bits_per_byte": 0.9114584520058511,
+        "confidence_ece_15_bins": 0.04794686436957266,
+        "multiclass_brier": 0.07550779610304614,
+        "nll_nats_per_byte": 0.6317748562053875,
+        "perplexity_ratio": 1.8809460271468508
+       }
+      }
+     },
+     "half_mixture_upper_only": {
+      "brier_upper": 0.857111526226906,
+      "gap_below_ce_all_at_least": 0.04171889460233791,
+      "nll_jensen_upper": 2.7186894892334346,
+      "nll_negative_logsumexp_upper": 2.6819401424611398
+     },
+     "metrics": {
+      "bp_brier_selected": {
+       "accuracy": 0.25407649931483545,
+       "bits_per_byte": 5.437072749148062,
+       "confidence_ece_15_bins": 0.05988359917205078,
+       "multiclass_brier": 0.891848339543751,
+       "nll_nats_per_byte": 3.7686916465712903
+      },
+      "bp_ce_all": {
+       "accuracy": 0.28805422456843827,
+       "bits_per_byte": 3.9294093858438885,
+       "confidence_ece_15_bins": 0.0607959447212441,
+       "multiclass_brier": 0.8493332454132195,
+       "nll_nats_per_byte": 2.7236590370634777
+      },
+      "bp_ce_head": {
+       "accuracy": 0.2617098764864393,
+       "bits_per_byte": 4.108415712137348,
+       "confidence_ece_15_bins": 0.016379388449438596,
+       "multiclass_brier": 0.8613257734460695,
+       "nll_nats_per_byte": 2.847736767436183
+      },
+      "bp_mse_head": {
+       "accuracy": 0.2472708377401525,
+       "bits_per_byte": 6.881461615114751,
+       "confidence_ece_15_bins": 0.22061855872870761,
+       "multiclass_brier": 0.9749271893903324,
+       "nll_nats_per_byte": 4.769865716648277
+      },
+      "bp_nll_selected": {
+       "accuracy": 0.22100466279786266,
+       "bits_per_byte": 4.607906012824393,
+       "confidence_ece_15_bins": 0.06380142574193515,
+       "multiclass_brier": 0.910098362859132,
+       "nll_nats_per_byte": 3.193957061074447
+      },
+      "direct_brier_selected": {
+       "accuracy": 0.26359063025944285,
+       "bits_per_byte": 4.886347346571384,
+       "confidence_ece_15_bins": 0.057582933396611434,
+       "multiclass_brier": 0.8833253019621711,
+       "nll_nats_per_byte": 3.3869578865125245
+      },
+      "direct_nll_selected": {
+       "accuracy": 0.22482135138366457,
+       "bits_per_byte": 4.315763673584159,
+       "confidence_ece_15_bins": 0.0616252535249486,
+       "multiclass_brier": 0.9050170456682423,
+       "nll_nats_per_byte": 2.9914594223078916
+      },
+      "direct_projected": {
+       "accuracy": 0.26359063025944285,
+       "bits_per_byte": 6.8455124432564265,
+       "confidence_ece_15_bins": 0.23612056096377645,
+       "multiclass_brier": 0.973750493538847,
+       "nll_nats_per_byte": 4.744947649531214
+      },
+      "legacy_direct_amplitude_edit": {
+       "accuracy": 0.26359063025944285,
+       "bits_per_byte": 4.440174466089742,
+       "confidence_ece_15_bins": 0.07777639026919773,
+       "multiclass_brier": 0.8860164110107098,
+       "nll_nats_per_byte": 3.0776944123643646
+      },
+      "legacy_mse_amplitude_edit": {
+       "accuracy": 0.2472708377401525,
+       "bits_per_byte": 4.657849414090566,
+       "confidence_ece_15_bins": 0.06747766668447497,
+       "multiclass_brier": 0.8952381911498025,
+       "nll_nats_per_byte": 3.228575188849669
+      },
+      "same_pool_bigram": {
+       "accuracy": 0.31890042581369044,
+       "bits_per_byte": 3.5287160140838907,
+       "confidence_ece_15_bins": 0.02982952589962507,
+       "multiclass_brier": 0.8105086149076637,
+       "nll_nats_per_byte": 2.445919556158977
+      }
+     }
+    }
+   },
+   "target_bytes": 217466
+  },
+  "test": {
+   "half_mixture_upper_only": {
+    "brier_upper": 0.8522307029281355,
+    "gap_below_ce_all_at_least": 0.06906431690606007,
+    "nll_jensen_upper": 2.6867179966890857,
+    "nll_negative_logsumexp_upper": 2.6396030206846057
+   },
+   "mean_across_two_seeds": {
+    "bp_brier_selected": {
+     "accuracy": 0.2506345714527456,
+     "bits_per_byte": 5.439675182774529,
+     "confidence_ece_15_bins": 0.05420814929314412,
+     "multiclass_brier": 0.8956676594741718,
+     "nll_nats_per_byte": 3.77049551610207
+    },
+    "bp_ce_all": {
+     "accuracy": 0.2947584398003215,
+     "bits_per_byte": 3.9077809353599653,
+     "confidence_ece_15_bins": 0.06298081874805458,
+     "multiclass_brier": 0.844431326417074,
+     "nll_nats_per_byte": 2.708667337590666
+    },
+    "bp_ce_head": {
+     "accuracy": 0.2751290295287249,
+     "bits_per_byte": 4.018875538342832,
+     "confidence_ece_15_bins": 0.024930173865578636,
+     "multiclass_brier": 0.8489994576759825,
+     "nll_nats_per_byte": 2.7856722484236665
+    },
+    "bp_mse_head": {
+     "accuracy": 0.24014299010068535,
+     "bits_per_byte": 6.901186004796541,
+     "confidence_ece_15_bins": 0.21463812420034667,
+     "multiclass_brier": 0.9780801958533665,
+     "nll_nats_per_byte": 4.783537621744475
+    },
+    "bp_nll_selected": {
+     "accuracy": 0.18068364497842457,
+     "bits_per_byte": 4.674729283184415,
+     "confidence_ece_15_bins": 0.026787596463301363,
+     "multiclass_brier": 0.927759157299495,
+     "nll_nats_per_byte": 3.240275422520291
+    },
+    "direct_brier_selected": {
+     "accuracy": 0.25556307640240294,
+     "bits_per_byte": 4.7363500624045995,
+     "confidence_ece_15_bins": 0.0531341275102489,
+     "multiclass_brier": 0.8874620798148998,
+     "nll_nats_per_byte": 3.2829876919006695
+    },
+    "direct_nll_selected": {
+     "accuracy": 0.19610373128014214,
+     "bits_per_byte": 4.322462979989156,
+     "confidence_ece_15_bins": 0.042924368507811894,
+     "multiclass_brier": 0.9094101985817817,
+     "nll_nats_per_byte": 2.9961030276542227
+    },
+    "direct_projected": {
+     "accuracy": 0.2553092478213047,
+     "bits_per_byte": 6.868670782407319,
+     "confidence_ece_15_bins": 0.2298835369219892,
+     "multiclass_brier": 0.9773476407858234,
+     "nll_nats_per_byte": 4.760999787020107
+    },
+    "legacy_direct_amplitude_edit": {
+     "accuracy": 0.2553092478213047,
+     "bits_per_byte": 4.390561235439427,
+     "confidence_ece_15_bins": 0.06966338964010432,
+     "multiclass_brier": 0.8897797171067839,
+     "nll_nats_per_byte": 3.043305141420629
+    },
+    "legacy_mse_amplitude_edit": {
+     "accuracy": 0.24014299010068535,
+     "bits_per_byte": 4.671494817160902,
+     "confidence_ece_15_bins": 0.05528739426972431,
+     "multiclass_brier": 0.8990385378475748,
+     "nll_nats_per_byte": 3.2380334615154758
+    },
+    "same_pool_bigram": {
+     "accuracy": 0.33784584144174634,
+     "bits_per_byte": 3.4297664801917938,
+     "confidence_ece_15_bins": 0.03883174844711768,
+     "multiclass_brier": 0.7969076334621132,
+     "nll_nats_per_byte": 2.3773329657239493
+    }
+   },
+   "mean_direct_minus": {
+    "direct_brier_selected": {
+     "bp_brier_selected": {
+      "accuracy": 0.004928504949657353,
+      "accuracy_gap_points": 0.4928504949657353,
+      "bits_per_byte": -0.7033251203699296,
+      "confidence_ece_15_bins": -0.0010740217828952153,
+      "multiclass_brier": -0.008205579659272044,
+      "nll_nats_per_byte": -0.4875078242014004,
+      "perplexity_ratio": 0.614155070931973
+     },
+     "bp_ce_all": {
+      "accuracy": -0.03919536339791857,
+      "accuracy_gap_points": -3.919536339791857,
+      "bits_per_byte": 0.8285691270446343,
+      "confidence_ece_15_bins": -0.009846691237805683,
+      "multiclass_brier": 0.043030753397825805,
+      "nll_nats_per_byte": 0.5743203543100037,
+      "perplexity_ratio": 1.7759231181624144
+     },
+     "bp_ce_head": {
+      "accuracy": -0.019565953126321978,
+      "accuracy_gap_points": -1.9565953126321978,
+      "bits_per_byte": 0.7174745240617675,
+      "confidence_ece_15_bins": 0.028203953644670265,
+      "multiclass_brier": 0.03846262213891727,
+      "nll_nats_per_byte": 0.49731544347700307,
+      "perplexity_ratio": 1.6443011209837535
+     },
+     "bp_nll_selected": {
+      "accuracy": 0.07487943142397838,
+      "accuracy_gap_points": 7.487943142397838,
+      "bits_per_byte": 0.06162077922018483,
+      "confidence_ece_15_bins": 0.02634653104694754,
+      "multiclass_brier": -0.04029707748459521,
+      "nll_nats_per_byte": 0.04271226938037831,
+      "perplexity_ratio": 1.0436375651623764
+     },
+     "direct_projected": {
+      "accuracy": 0.0002538285810982366,
+      "accuracy_gap_points": 0.02538285810982366,
+      "bits_per_byte": -2.1323207200027197,
+      "confidence_ece_15_bins": -0.1767494094117403,
+      "multiclass_brier": -0.0898855609709236,
+      "nll_nats_per_byte": -1.4780120951194373,
+      "perplexity_ratio": 0.22809066053916013
+     },
+     "same_pool_bigram": {
+      "accuracy": -0.0822827650393434,
+      "accuracy_gap_points": -8.228276503934339,
+      "bits_per_byte": 1.3065835822128058,
+      "confidence_ece_15_bins": 0.01430237906313122,
+      "multiclass_brier": 0.09055444635278653,
+      "nll_nats_per_byte": 0.9056547261767203,
+      "perplexity_ratio": 2.473550891527253
+     }
+    },
+    "direct_nll_selected": {
+     "bp_brier_selected": {
+      "accuracy": -0.054530840172603456,
+      "accuracy_gap_points": -5.453084017260346,
+      "bits_per_byte": -1.1172122027853728,
+      "confidence_ece_15_bins": -0.011283780785332223,
+      "multiclass_brier": 0.013742539107609919,
+      "nll_nats_per_byte": -0.7743924884478472,
+      "perplexity_ratio": 0.46098374890129995
+     },
+     "bp_ce_all": {
+      "accuracy": -0.09865470852017938,
+      "accuracy_gap_points": -9.865470852017937,
+      "bits_per_byte": 0.414682044629191,
+      "confidence_ece_15_bins": -0.02005645024024269,
+      "multiclass_brier": 0.06497887216470777,
+      "nll_nats_per_byte": 0.28743569006355685,
+      "perplexity_ratio": 1.3330048639485652
+     },
+     "bp_ce_head": {
+      "accuracy": -0.07902529824858279,
+      "accuracy_gap_points": -7.902529824858279,
+      "bits_per_byte": 0.30358744164632423,
+      "confidence_ece_15_bins": 0.017994194642233258,
+      "multiclass_brier": 0.06041074090579923,
+      "nll_nats_per_byte": 0.2104307792305562,
+      "perplexity_ratio": 1.2342096173258825
+     },
+     "bp_nll_selected": {
+      "accuracy": 0.015420086301717567,
+      "accuracy_gap_points": 1.5420086301717566,
+      "bits_per_byte": -0.3522663031952584,
+      "confidence_ece_15_bins": 0.01613677204451053,
+      "multiclass_brier": -0.01834895871771325,
+      "nll_nats_per_byte": -0.24417239486606857,
+      "perplexity_ratio": 0.7833525766590407
+     },
+     "direct_projected": {
+      "accuracy": -0.05920551654116257,
+      "accuracy_gap_points": -5.920551654116258,
+      "bits_per_byte": -2.546207802418163,
+      "confidence_ece_15_bins": -0.1869591684141773,
+      "multiclass_brier": -0.06793744220404163,
+      "nll_nats_per_byte": -1.7648967593658842,
+      "perplexity_ratio": 0.17120446082966945
+     },
+     "same_pool_bigram": {
+      "accuracy": -0.1417421101616042,
+      "accuracy_gap_points": -14.17421101616042,
+      "bits_per_byte": 0.8926964997973625,
+      "confidence_ece_15_bins": 0.004092620060694212,
+      "multiclass_brier": 0.1125025651196685,
+      "nll_nats_per_byte": 0.6187700619302734,
+      "perplexity_ratio": 1.8566430809470393
+     }
+    },
+    "legacy_direct_amplitude_edit": {
+     "bp_brier_selected": {
+      "accuracy": 0.004674676368559116,
+      "accuracy_gap_points": 0.46746763685591164,
+      "bits_per_byte": -1.049113947335102,
+      "confidence_ece_15_bins": 0.015455240346960206,
+      "multiclass_brier": -0.005887942367387877,
+      "nll_nats_per_byte": -0.7271903746814408,
+      "perplexity_ratio": 0.48326487766608506
+     },
+     "bp_ce_all": {
+      "accuracy": -0.03944919197901681,
+      "accuracy_gap_points": -3.9449191979016804,
+      "bits_per_byte": 0.4827803000794617,
+      "confidence_ece_15_bins": 0.006682570892049738,
+      "multiclass_brier": 0.04534839068970997,
+      "nll_nats_per_byte": 0.33463780382996333,
+      "perplexity_ratio": 1.3974341482530799
+     },
+     "bp_ce_head": {
+      "accuracy": -0.019819781707420214,
+      "accuracy_gap_points": -1.9819781707420214,
+      "bits_per_byte": 0.37168569709659494,
+      "confidence_ece_15_bins": 0.044733215774525686,
+      "multiclass_brier": 0.040780259430801435,
+      "nll_nats_per_byte": 0.2576328929969627,
+      "perplexity_ratio": 1.2938637449863828
+     },
+     "bp_nll_selected": {
+      "accuracy": 0.07462560284288014,
+      "accuracy_gap_points": 7.462560284288014,
+      "bits_per_byte": -0.2841680477449877,
+      "confidence_ece_15_bins": 0.04287579317680296,
+      "multiclass_brier": -0.037979440192711045,
+      "nll_nats_per_byte": -0.19697028109966208,
+      "perplexity_ratio": 0.8212150385578945
+     },
+     "direct_projected": {
+      "accuracy": 0.0,
+      "accuracy_gap_points": 0.0,
+      "bits_per_byte": -2.478109546967892,
+      "confidence_ece_15_bins": -0.16022014728188488,
+      "multiclass_brier": -0.08756792367903943,
+      "nll_nats_per_byte": -1.7176946455994777,
+      "perplexity_ratio": 0.17947943504718403
+     },
+     "same_pool_bigram": {
+      "accuracy": -0.08253659362044163,
+      "accuracy_gap_points": -8.253659362044164,
+      "bits_per_byte": 0.9607947552476332,
+      "confidence_ece_15_bins": 0.03083164119298664,
+      "multiclass_brier": 0.0928720836446707,
+      "nll_nats_per_byte": 0.6659721756966799,
+      "perplexity_ratio": 1.9463818269558177
+     }
+    }
+   },
+   "seeds": {
+    "30301": {
+     "direct_minus": {
+      "direct_brier_selected": {
+       "bp_brier_selected": {
+        "accuracy": 0.00478043827735003,
+        "accuracy_gap_points": 0.478043827735003,
+        "bits_per_byte": -0.799944688757412,
+        "confidence_ece_15_bins": -0.0030393757625057916,
+        "multiclass_brier": -0.008045167328717517,
+        "nll_nats_per_byte": -0.5544794056161026,
+        "perplexity_ratio": 0.5743711977971724
+       },
+       "bp_ce_all": {
+        "accuracy": -0.04107792537439714,
+        "accuracy_gap_points": -4.107792537439714,
+        "bits_per_byte": 0.8135880276727621,
+        "confidence_ece_15_bins": -0.010267014161062307,
+        "multiclass_brier": 0.04562181397583576,
+        "nll_nats_per_byte": 0.563936247518702,
+        "perplexity_ratio": 1.7575771608929314
+       },
+       "bp_ce_head": {
+        "accuracy": -0.02885184871816565,
+        "accuracy_gap_points": -2.8851848718165654,
+        "bits_per_byte": 0.7132563869838364,
+        "confidence_ece_15_bins": 0.011788507021386015,
+        "multiclass_brier": 0.04419782127482563,
+        "nll_nats_per_byte": 0.4943916536542199,
+        "perplexity_ratio": 1.6395005514486294
+       },
+       "bp_nll_selected": {
+        "accuracy": 0.10017768000676877,
+        "accuracy_gap_points": 10.017768000676877,
+        "bits_per_byte": -0.003813321429705141,
+        "confidence_ece_15_bins": 0.04523201724904386,
+        "multiclass_brier": -0.05313056042704445,
+        "nll_nats_per_byte": -0.002643192997568544,
+        "perplexity_ratio": 0.9973602971613109
+       },
+       "direct_projected": {
+        "accuracy": 0.0005076571621964732,
+        "accuracy_gap_points": 0.05076571621964732,
+        "bits_per_byte": -2.152684310684857,
+        "confidence_ece_15_bins": -0.18097869480501913,
+        "multiclass_brier": -0.0902954167733897,
+        "nll_nats_per_byte": -1.4921270605868378,
+        "perplexity_ratio": 0.22489378372172472
+       },
+       "same_pool_bigram": {
+        "accuracy": -0.08355190794483458,
+        "accuracy_gap_points": -8.355190794483459,
+        "bits_per_byte": 1.299021691935459,
+        "confidence_ece_15_bins": 0.010393817557872415,
+        "multiclass_brier": 0.09226726744114111,
+        "nll_nats_per_byte": 0.9004132232512734,
+        "perplexity_ratio": 2.460619686373177
+       }
+      },
+      "direct_nll_selected": {
+       "bp_brier_selected": {
+        "accuracy": -0.06844910736948981,
+        "accuracy_gap_points": -6.844910736948981,
+        "bits_per_byte": -1.208219442782724,
+        "confidence_ece_15_bins": -0.014021594714216983,
+        "multiclass_brier": 0.012892171902400773,
+        "nll_nats_per_byte": -0.8374739002625531,
+        "perplexity_ratio": 0.43280244584077965
+       },
+       "bp_ce_all": {
+        "accuracy": -0.11430747102123698,
+        "accuracy_gap_points": -11.430747102123698,
+        "bits_per_byte": 0.40531327364745007,
+        "confidence_ece_15_bins": -0.021249233112773498,
+        "multiclass_brier": 0.06655915320695405,
+        "nll_nats_per_byte": 0.28094175287225154,
+        "perplexity_ratio": 1.3243764605637036
+       },
+       "bp_ce_head": {
+        "accuracy": -0.10208139436500549,
+        "accuracy_gap_points": -10.208139436500549,
+        "bits_per_byte": 0.30498163295852443,
+        "confidence_ece_15_bins": 0.0008062880696748237,
+        "multiclass_brier": 0.06513516050594392,
+        "nll_nats_per_byte": 0.21139715900776945,
+        "perplexity_ratio": 1.2354029090345293
+       },
+       "bp_nll_selected": {
+        "accuracy": 0.026948134359928932,
+        "accuracy_gap_points": 2.6948134359928932,
+        "bits_per_byte": -0.41208807545501713,
+        "confidence_ece_15_bins": 0.03424979829733267,
+        "multiclass_brier": -0.03219322119592616,
+        "nll_nats_per_byte": -0.285637687644019,
+        "perplexity_ratio": 0.751534856990399
+       },
+       "direct_projected": {
+        "accuracy": -0.07272188848464337,
+        "accuracy_gap_points": -7.272188848464337,
+        "bits_per_byte": -2.560959064710169,
+        "confidence_ece_15_bins": -0.1919609137567303,
+        "multiclass_brier": -0.06935807754227141,
+        "nll_nats_per_byte": -1.7751215552332882,
+        "perplexity_ratio": 0.16946284915129312
+       },
+       "same_pool_bigram": {
+        "accuracy": -0.15678145359167442,
+        "accuracy_gap_points": -15.678145359167441,
+        "bits_per_byte": 0.8907469379101469,
+        "confidence_ece_15_bins": -0.0005884013938387764,
+        "multiclass_brier": 0.1132046066722594,
+        "nll_nats_per_byte": 0.6174187286048229,
+        "perplexity_ratio": 1.8541358317245442
+       }
+      },
+      "legacy_direct_amplitude_edit": {
+       "bp_brier_selected": {
+        "accuracy": 0.004272781115153557,
+        "accuracy_gap_points": 0.42727811151535566,
+        "bits_per_byte": -1.1357703900971545,
+        "confidence_ece_15_bins": 0.0165111555630724,
+        "multiclass_brier": -0.005824447413973699,
+        "nll_nats_per_byte": -0.7872560436593115,
+        "perplexity_ratio": 0.455091835715867
+       },
+       "bp_ce_all": {
+        "accuracy": -0.04158558253659361,
+        "accuracy_gap_points": -4.158558253659361,
+        "bits_per_byte": 0.4777623263330195,
+        "confidence_ece_15_bins": 0.009283517164515885,
+        "multiclass_brier": 0.047842533890579575,
+        "nll_nats_per_byte": 0.33115960947549317,
+        "perplexity_ratio": 1.3925820438605974
+       },
+       "bp_ce_head": {
+        "accuracy": -0.029359505880362124,
+        "accuracy_gap_points": -2.9359505880362127,
+        "bits_per_byte": 0.3774306856440939,
+        "confidence_ece_15_bins": 0.03133903834696421,
+        "multiclass_brier": 0.04641854118956945,
+        "nll_nats_per_byte": 0.2616150156110111,
+        "perplexity_ratio": 1.299026341288463
+       },
+       "bp_nll_selected": {
+        "accuracy": 0.0996700228445723,
+        "accuracy_gap_points": 9.96700228445723,
+        "bits_per_byte": -0.3396390227694477,
+        "confidence_ece_15_bins": 0.06478254857462205,
+        "multiclass_brier": -0.05090984051230063,
+        "nll_nats_per_byte": -0.23541983104077735,
+        "perplexity_ratio": 0.7902390131086375
+       },
+       "direct_projected": {
+        "accuracy": 0.0,
+        "accuracy_gap_points": 0.0,
+        "bits_per_byte": -2.4885100120245998,
+        "confidence_ece_15_bins": -0.16142816347944094,
+        "multiclass_brier": -0.08807469685864588,
+        "nll_nats_per_byte": -1.7249036986300466,
+        "perplexity_ratio": 0.1781902109080838
+       },
+       "same_pool_bigram": {
+        "accuracy": -0.08405956510703105,
+        "accuracy_gap_points": -8.405956510703106,
+        "bits_per_byte": 0.9631959905957164,
+        "confidence_ece_15_bins": 0.029944348883450607,
+        "multiclass_brier": 0.09448798735588493,
+        "nll_nats_per_byte": 0.6676365852080646,
+        "perplexity_ratio": 1.9496241008686641
+       }
+      }
+     },
+     "half_mixture_upper_only": {
+      "brier_upper": 0.8525704775901283,
+      "gap_below_ce_all_at_least": 0.07468017794630777,
+      "nll_jensen_upper": 2.6860423300263605,
+      "nll_negative_logsumexp_upper": 2.639129763510213
+     },
+     "metrics": {
+      "bp_brier_selected": {
+       "accuracy": 0.24951349521956173,
+       "bits_per_byte": 5.528732860884665,
+       "confidence_ece_15_bins": 0.05226494176749589,
+       "multiclass_brier": 0.8972200682319719,
+       "nll_nats_per_byte": 3.8322255945913253
+      },
+      "bp_ce_all": {
+       "accuracy": 0.2953718588713089,
+       "bits_per_byte": 3.9152001444544906,
+       "confidence_ece_15_bins": 0.059492580166052404,
+       "multiclass_brier": 0.8435530869274186,
+       "nll_nats_per_byte": 2.7138099414565207
+      },
+      "bp_ce_head": {
+       "accuracy": 0.2831457822150774,
+       "bits_per_byte": 4.015531785143416,
+       "confidence_ece_15_bins": 0.03743705898360408,
+       "multiclass_brier": 0.8449770796284287,
+       "nll_nats_per_byte": 2.7833545353210027
+      },
+      "bp_mse_head": {
+       "accuracy": 0.24392926643540064,
+       "bits_per_byte": 6.904388121212912,
+       "confidence_ece_15_bins": 0.21983383742774878,
+       "multiclass_brier": 0.9799501121537725,
+       "nll_nats_per_byte": 4.7857571597103075
+      },
+      "bp_nll_selected": {
+       "accuracy": 0.154116253490143,
+       "bits_per_byte": 4.732601493556958,
+       "confidence_ece_15_bins": 0.003993548755946236,
+       "multiclass_brier": 0.9423054613302988,
+       "nll_nats_per_byte": 3.280389381972791
+      },
+      "direct_brier_selected": {
+       "accuracy": 0.25429393349691176,
+       "bits_per_byte": 4.728788172127253,
+       "confidence_ece_15_bins": 0.0492255660049901,
+       "multiclass_brier": 0.8891749009032544,
+       "nll_nats_per_byte": 3.2777461889752226
+      },
+      "direct_nll_selected": {
+       "accuracy": 0.18106438785007192,
+       "bits_per_byte": 4.320513418101941,
+       "confidence_ece_15_bins": 0.038243347053278906,
+       "multiclass_brier": 0.9101122401343726,
+       "nll_nats_per_byte": 2.994751694328772
+      },
+      "direct_projected": {
+       "accuracy": 0.2537862763347153,
+       "bits_per_byte": 6.88147248281211,
+       "confidence_ece_15_bins": 0.23020426081000922,
+       "multiclass_brier": 0.979470317676644,
+       "nll_nats_per_byte": 4.76987324956206
+      },
+      "legacy_direct_amplitude_edit": {
+       "accuracy": 0.2537862763347153,
+       "bits_per_byte": 4.39296247078751,
+       "confidence_ece_15_bins": 0.06877609733056829,
+       "multiclass_brier": 0.8913956208179982,
+       "nll_nats_per_byte": 3.044969550932014
+      },
+      "legacy_mse_amplitude_edit": {
+       "accuracy": 0.24392926643540064,
+       "bits_per_byte": 4.688861391757871,
+       "confidence_ece_15_bins": 0.05616079863764236,
+       "multiclass_brier": 0.899644656419939,
+       "nll_nats_per_byte": 3.250071053733349
+      },
+      "same_pool_bigram": {
+       "accuracy": 0.33784584144174634,
+       "bits_per_byte": 3.4297664801917938,
+       "confidence_ece_15_bins": 0.03883174844711768,
+       "multiclass_brier": 0.7969076334621132,
+       "nll_nats_per_byte": 2.3773329657239493
+      }
+     }
+    },
+    "30302": {
+     "direct_minus": {
+      "direct_brier_selected": {
+       "bp_brier_selected": {
+        "accuracy": 0.005076571621964621,
+        "accuracy_gap_points": 0.5076571621964621,
+        "bits_per_byte": -0.6067055519824471,
+        "confidence_ece_15_bins": 0.0008913321967153748,
+        "multiclass_brier": -0.008365991989826682,
+        "nll_nats_per_byte": -0.42053624278669854,
+        "perplexity_ratio": 0.6566945776495088
+       },
+       "bp_ce_all": {
+        "accuracy": -0.037312801421440056,
+        "accuracy_gap_points": -3.731280142144006,
+        "bits_per_byte": 0.8435502264165069,
+        "confidence_ece_15_bins": -0.009426368314549058,
+        "multiclass_brier": 0.04043969281981585,
+        "nll_nats_per_byte": 0.5847044611013055,
+        "perplexity_ratio": 1.7944605743632804
+       },
+       "bp_ce_head": {
+        "accuracy": -0.01028005753447836,
+        "accuracy_gap_points": -1.028005753447836,
+        "bits_per_byte": 0.7216926611396985,
+        "confidence_ece_15_bins": 0.04461940026795452,
+        "multiclass_brier": 0.03272742300300879,
+        "nll_nats_per_byte": 0.5002392332997863,
+        "perplexity_ratio": 1.6491157469141873
+       },
+       "bp_nll_selected": {
+        "accuracy": 0.049581182841187926,
+        "accuracy_gap_points": 4.958118284118792,
+        "bits_per_byte": 0.1270548798700748,
+        "confidence_ece_15_bins": 0.007461044844851224,
+        "multiclass_brier": -0.027463594542146197,
+        "nll_nats_per_byte": 0.08806773175832516,
+        "perplexity_ratio": 1.0920620868086266
+       },
+       "direct_projected": {
+        "accuracy": 0.0,
+        "accuracy_gap_points": 0.0,
+        "bits_per_byte": -2.111957129320583,
+        "confidence_ece_15_bins": -0.1725201240184615,
+        "multiclass_brier": -0.0894757051684576,
+        "nll_nats_per_byte": -1.4638971296520373,
+        "perplexity_ratio": 0.23133298112661313
+       },
+       "same_pool_bigram": {
+        "accuracy": -0.08101362213385227,
+        "accuracy_gap_points": -8.101362213385228,
+        "bits_per_byte": 1.3141454724901527,
+        "confidence_ece_15_bins": 0.01821094056839003,
+        "multiclass_brier": 0.08884162526443184,
+        "nll_nats_per_byte": 0.9108962291021667,
+        "perplexity_ratio": 2.486550053573514
+       }
+      },
+      "direct_nll_selected": {
+       "bp_brier_selected": {
+        "accuracy": -0.040612572975717076,
+        "accuracy_gap_points": -4.061257297571707,
+        "bits_per_byte": -1.0262049627880216,
+        "confidence_ece_15_bins": -0.008545966856447464,
+        "multiclass_brier": 0.014592906312818954,
+        "nll_nats_per_byte": -0.711311076633141,
+        "perplexity_ratio": 0.49100003660624886
+       },
+       "bp_ce_all": {
+        "accuracy": -0.08300194601912175,
+        "accuracy_gap_points": -8.300194601912175,
+        "bits_per_byte": 0.4240508156109324,
+        "confidence_ece_15_bins": -0.018863667367711896,
+        "multiclass_brier": 0.06339859112246149,
+        "nll_nats_per_byte": 0.29392962725486305,
+        "perplexity_ratio": 1.3416894819726857
+       },
+       "bp_ce_head": {
+        "accuracy": -0.055969202132160056,
+        "accuracy_gap_points": -5.596920213216006,
+        "bits_per_byte": 0.30219325033412403,
+        "confidence_ece_15_bins": 0.03518210121479168,
+        "multiclass_brier": 0.05568632130565443,
+        "nll_nats_per_byte": 0.20946439945334383,
+        "perplexity_ratio": 1.2330174782331904
+       },
+       "bp_nll_selected": {
+        "accuracy": 0.0038920382435062295,
+        "accuracy_gap_points": 0.38920382435062295,
+        "bits_per_byte": -0.2924445309354997,
+        "confidence_ece_15_bins": -0.0019762542083116147,
+        "multiclass_brier": -0.004504696239500561,
+        "nll_nats_per_byte": -0.20270710208811726,
+        "perplexity_ratio": 0.8165173626353808
+       },
+       "direct_projected": {
+        "accuracy": -0.0456891445976817,
+        "accuracy_gap_points": -4.56891445976817,
+        "bits_per_byte": -2.5314565401261575,
+        "confidence_ece_15_bins": -0.18195742307162435,
+        "multiclass_brier": -0.06651680686581196,
+        "nll_nats_per_byte": -1.7546719634984798,
+        "perplexity_ratio": 0.17296397148267922
+       },
+       "same_pool_bigram": {
+        "accuracy": -0.12670276673153397,
+        "accuracy_gap_points": -12.670276673153397,
+        "bits_per_byte": 0.8946460616845782,
+        "confidence_ece_15_bins": 0.008773641515227193,
+        "multiclass_brier": 0.11180052356707748,
+        "nll_nats_per_byte": 0.6201213952557243,
+        "perplexity_ratio": 1.8591537205892423
+       }
+      },
+      "legacy_direct_amplitude_edit": {
+       "bp_brier_selected": {
+        "accuracy": 0.005076571621964621,
+        "accuracy_gap_points": 0.5076571621964621,
+        "bits_per_byte": -0.9624575045730497,
+        "confidence_ece_15_bins": 0.014399325130848031,
+        "multiclass_brier": -0.0059514373208020555,
+        "nll_nats_per_byte": -0.6671247057035701,
+        "perplexity_ratio": 0.5131820077990327
+       },
+       "bp_ce_all": {
+        "accuracy": -0.037312801421440056,
+        "accuracy_gap_points": -3.731280142144006,
+        "bits_per_byte": 0.48779827382590435,
+        "confidence_ece_15_bins": 0.004081624619583599,
+        "multiclass_brier": 0.04285424748884048,
+        "nll_nats_per_byte": 0.33811599818443394,
+        "perplexity_ratio": 1.4023031585917076
+       },
+       "bp_ce_head": {
+        "accuracy": -0.01028005753447836,
+        "accuracy_gap_points": -1.028005753447836,
+        "bits_per_byte": 0.365940708549096,
+        "confidence_ece_15_bins": 0.05812739320208718,
+        "multiclass_brier": 0.03514197767203342,
+        "nll_nats_per_byte": 0.2536507703829147,
+        "perplexity_ratio": 1.288721665897643
+       },
+       "bp_nll_selected": {
+        "accuracy": 0.049581182841187926,
+        "accuracy_gap_points": 4.958118284118792,
+        "bits_per_byte": -0.22869707272052775,
+        "confidence_ece_15_bins": 0.02096903777898388,
+        "multiclass_brier": -0.02504903987312157,
+        "nll_nats_per_byte": -0.15852073115854637,
+        "perplexity_ratio": 0.8534052715275556
+       },
+       "direct_projected": {
+        "accuracy": 0.0,
+        "accuracy_gap_points": 0.0,
+        "bits_per_byte": -2.4677090819111855,
+        "confidence_ece_15_bins": -0.15901213108432885,
+        "multiclass_brier": -0.08706115049943297,
+        "nll_nats_per_byte": -1.7104855925689089,
+        "perplexity_ratio": 0.1807779868528961
+       },
+       "same_pool_bigram": {
+        "accuracy": -0.08101362213385227,
+        "accuracy_gap_points": -8.101362213385228,
+        "bits_per_byte": 0.9583935198995501,
+        "confidence_ece_15_bins": 0.03171893350252269,
+        "multiclass_brier": 0.09125617993345647,
+        "nll_nats_per_byte": 0.6643077661852952,
+        "perplexity_ratio": 1.9431449450260319
+       }
+      }
+     },
+     "half_mixture_upper_only": {
+      "brier_upper": 0.851890864849975,
+      "gap_below_ce_all_at_least": 0.06344887133747656,
+      "nll_jensen_upper": 2.6873936633518114,
+      "nll_negative_logsumexp_upper": 2.640075862387334
+     },
+     "metrics": {
+      "bp_brier_selected": {
+       "accuracy": 0.25175564768592945,
+       "bits_per_byte": 5.350617504664394,
+       "confidence_ece_15_bins": 0.05615135681879234,
+       "multiclass_brier": 0.8941152507163718,
+       "nll_nats_per_byte": 3.7087654376128145
+      },
+      "bp_ce_all": {
+       "accuracy": 0.29414502072933413,
+       "bits_per_byte": 3.9003617262654395,
+       "confidence_ece_15_bins": 0.06646905733005677,
+       "multiclass_brier": 0.8453095659067292,
+       "nll_nats_per_byte": 2.7035247337248105
+      },
+      "bp_ce_head": {
+       "accuracy": 0.26711227684237243,
+       "bits_per_byte": 4.022219291542248,
+       "confidence_ece_15_bins": 0.012423288747553194,
+       "multiclass_brier": 0.8530218357235363,
+       "nll_nats_per_byte": 2.7879899615263297
+      },
+      "bp_mse_head": {
+       "accuracy": 0.23635671376597006,
+       "bits_per_byte": 6.897983888380171,
+       "confidence_ece_15_bins": 0.20944241097294453,
+       "multiclass_brier": 0.9762102795529604,
+       "nll_nats_per_byte": 4.781318083778644
+      },
+      "bp_nll_selected": {
+       "accuracy": 0.20725103646670615,
+       "bits_per_byte": 4.616857072811872,
+       "confidence_ece_15_bins": 0.04958164417065649,
+       "multiclass_brier": 0.9132128532686913,
+       "nll_nats_per_byte": 3.200161463067791
+      },
+      "direct_brier_selected": {
+       "accuracy": 0.25683221930789407,
+       "bits_per_byte": 4.743911952681946,
+       "confidence_ece_15_bins": 0.057042689015507714,
+       "multiclass_brier": 0.8857492587265451,
+       "nll_nats_per_byte": 3.288229194826116
+      },
+      "direct_nll_selected": {
+       "accuracy": 0.21114307471021238,
+       "bits_per_byte": 4.324412541876372,
+       "confidence_ece_15_bins": 0.047605389962344875,
+       "multiclass_brier": 0.9087081570291907,
+       "nll_nats_per_byte": 2.9974543609796735
+      },
+      "direct_projected": {
+       "accuracy": 0.25683221930789407,
+       "bits_per_byte": 6.855869082002529,
+       "confidence_ece_15_bins": 0.22956281303396922,
+       "multiclass_brier": 0.9752249638950027,
+       "nll_nats_per_byte": 4.752126324478153
+      },
+      "legacy_direct_amplitude_edit": {
+       "accuracy": 0.25683221930789407,
+       "bits_per_byte": 4.388160000091344,
+       "confidence_ece_15_bins": 0.07055068194964037,
+       "multiclass_brier": 0.8881638133955697,
+       "nll_nats_per_byte": 3.0416407319092444
+      },
+      "legacy_mse_amplitude_edit": {
+       "accuracy": 0.23635671376597006,
+       "bits_per_byte": 4.654128242563932,
+       "confidence_ece_15_bins": 0.05441398990180626,
+       "multiclass_brier": 0.8984324192752107,
+       "nll_nats_per_byte": 3.2259958692976025
+      },
+      "same_pool_bigram": {
+       "accuracy": 0.33784584144174634,
+       "bits_per_byte": 3.4297664801917938,
+       "confidence_ece_15_bins": 0.03883174844711768,
+       "multiclass_brier": 0.7969076334621132,
+       "nll_nats_per_byte": 2.3773329657239493
+      }
+     }
+    }
+   },
+   "target_bytes": 23638
+  }
+ },
+ "examples": {
+  "binary_residual": {
+   "A": {
+    "mean_x_residual": "-5/42",
+    "reversed": {
+     "brier": "23/56",
+     "nll": 0.609404336175139
+    },
+    "signed": {
+     "brier": "1249/3528",
+     "nll": 0.5341587935772147
+    },
+    "w": "-5/84",
+    "x": [
+     1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     -1
+    ],
+    "xtx": 8,
+    "xty": 0
+   },
+   "B": {
+    "mean_x_residual": "5/42",
+    "reversed": {
+     "brier": "23/56",
+     "nll": 0.609404336175139
+    },
+    "signed": {
+     "brier": "1249/3528",
+     "nll": 0.5341587935772147
+    },
+    "w": "5/84",
+    "x": [
+     1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     -1
+    ],
+    "xtx": 8,
+    "xty": 0
+   },
+   "bigram": {
+    "brier": "331/882",
+    "nll": 0.5627053967199159
+   },
+   "direct": {
+    "brier": "1/2",
+    "nll": 0.6931471805599453
+   },
+   "g": [
+    "31/42",
+    "31/42",
+    "31/42",
+    "31/42",
+    "11/42",
+    "11/42",
+    "11/42",
+    "11/42"
+   ],
+   "lambda_ridge": 1,
+   "y": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "scalar_mixture": {
+   "aligned": {
+    "brier_derivative": "1/5",
+    "nll_derivative": "5/16",
+    "p": [
+     "1/10",
+     "7/10"
+    ]
+   },
+   "g": [
+    "1/5",
+    "4/5"
+   ],
+   "permuted": {
+    "brier_derivative": "-13/25",
+    "nll_derivative": "-13/16",
+    "p": [
+     "7/10",
+     "1/10"
+    ]
+   },
+   "y": [
+    1,
+    1
+   ]
+  },
+  "scope": "Authored arithmetic examples, no empirical HX fitting"
+ },
+ "inventory": {
+  "arrays_by_length": {
+   "1": 1,
+   "2": 13,
+   "4": 10,
+   "5": 5,
+   "6": 2,
+   "7": 1,
+   "8": 2,
+   "12": 1,
+   "15": 147,
+   "16": 2,
+   "32": 8
+  },
+  "feature_record_keys": [
+   "cache_bytes",
+   "feature_sha256",
+   "label_sha256",
+   "seconds",
+   "target_bytes"
+  ],
+  "longest_paths": [
+   "results.seeds.0.direct_grid.fields.0.diagnostics.singular_values",
+   "results.seeds.0.direct_grid.fields.1.diagnostics.singular_values",
+   "results.seeds.0.direct_grid.fields.2.diagnostics.singular_values",
+   "results.seeds.0.direct_grid.fields.3.diagnostics.singular_values",
+   "results.seeds.1.direct_grid.fields.0.diagnostics.singular_values",
+   "results.seeds.1.direct_grid.fields.1.diagnostics.singular_values",
+   "results.seeds.1.direct_grid.fields.2.diagnostics.singular_values",
+   "results.seeds.1.direct_grid.fields.3.diagnostics.singular_values"
+  ],
+  "max_array": 32,
+  "metric_records_checked": 147,
+  "prediction_summary_keys": [
+   "accuracy",
+   "bits_per_byte",
+   "confidence_bins",
+   "confidence_ece_15_bins",
+   "maximum_probability_mass_error",
+   "mean_projection_correction_squared_l2",
+   "minimum_probability",
+   "multiclass_brier",
+   "nll_nats_per_byte",
+   "raw_probability_brier",
+   "regularized_raw_objective",
+   "state_reset",
+   "target_bytes"
+  ],
+  "same_pool_bigram_keys": [
+   "external",
+   "external_evaluation_seconds",
+   "fit_seconds",
+   "legacy_identity_reproduced",
+   "smoothing",
+   "target_slots",
+   "test",
+   "test_evaluation_seconds",
+   "validation",
+   "validation_evaluation_seconds"
+  ],
+  "train_pool_keys": [
+   "input_array_sha256",
+   "overlapping_sampled_windows_possible",
+   "shape",
+   "target_array_sha256",
+   "target_slots"
+  ]
+ },
+ "report_rows_verified": 42,
+ "scope": "Saved aggregates only. No corpus or model loaded. No upstream run repeated.",
+ "script_sha256": "25c194bc47da7273025d3a8131f8e5debe548853a4a1a460edb4d36a6b270650",
+ "selections": {
+  "30301": {
+   "brier": {
+    "alpha": 0.0001,
+    "index": 4,
+    "matched_bp_step": 200,
+    "ridge": 0.0001
+   },
+   "nll": {
+    "alpha": 0.001,
+    "index": 13,
+    "matched_bp_step": 0,
+    "ridge": 1.0
+   }
+  },
+  "30302": {
+   "brier": {
+    "alpha": 0.0001,
+    "index": 0,
+    "matched_bp_step": 150,
+    "ridge": 0.0
+   },
+   "nll": {
+    "alpha": 0.01,
+    "index": 14,
+    "matched_bp_step": 150,
+    "ridge": 1.0
+   }
+  }
+ },
+ "source": {
+  "commit": "f93ae73a44f3865c4c55be3d21e2a1bcb64802d5",
+  "folder": "tools/hcsn/integrated_operator_20261229_r2/probability_revision",
+  "git_blobs": {
+   "PROTOCOL.json": "4afca7e2ea2b2a9d32b32ad8fe9febeb99714334",
+   "REPORT_ZH.md": "498ba43c3ed94f73175f4c4c76a8eab4d64de9ec",
+   "RESULTS.colab.json": "55c4d63d5f3d2261646d0a6c5023e4e9fb71021e",
+   "SAVED_RESULT_REVIEW.json": "7d80cd2b43a1d95b2d47471994d37c26436fdb54"
+  },
+  "repo": "TrillionniumFoundation/hepta-private-ci",
+  "sha256": {
+   "PROTOCOL.json": "2b19979f9c207e64968f6803886b0cd4fec0e5546e63aaaf7b02ba3d57f969fd",
+   "REPORT_ZH.md": "ec75a967559bf142a9170747590e870e7afa52dedbcd69c9a68cfff179bb5ab0",
+   "RESULTS.colab.json": "78a58ec491eb3d421859e8642042cc69d4a57acc49dcbb788c36e38985333130",
+   "SAVED_RESULT_REVIEW.json": "bc778e3fe7a94207f5ea78e8c38ed2186e91cc78bb8785e1c65a62510514ad7a"
+  },
+  "upstream_negative_controls": 4,
+  "upstream_saved_review_count": 7638,
+  "upstream_source_commit": "036e737ce7c5ba3c811ff5eaef6444c1569acd3a"
+ }
+}

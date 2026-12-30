@@ -1,0 +1,272 @@
+{
+  "source_commit": "f93ae73a44f3865c4c55be3d21e2a1bcb64802d5",
+  "source_blob": "fc1aa7b2eca91422fe8278e88634c72c3de23dff",
+  "model": {
+    "mu": 0.03355,
+    "sigma": 0.23,
+    "reset": 0.25,
+    "initial": 0.25,
+    "dead": 0.25
+  },
+  "checks": {
+    "drift_signs": 3,
+    "initial_distance": 0.31,
+    "killed_density_forecasts": 45,
+    "silent_restart_checks": 288,
+    "killed_mass_max_error": 4.440892098500626e-16,
+    "defective_atom_max_error": 1.1102230246251565e-16,
+    "killed_forecast_max_error": 3.608224830031759e-16,
+    "silent_split_max_error": 1.1102230246251565e-16,
+    "single_jump_mass_max_error": 4.440892098500626e-16
+  },
+  "histories": {
+    "time": 3.0,
+    "horizon": 0.2,
+    "bins": {
+      "count_only": {
+        "age": [
+          0.0,
+          3.0
+        ],
+        "first_event_window": [
+          0.0,
+          3.0
+        ],
+        "mass": 0.31125323463411736,
+        "mean_age": 1.7317814763668646,
+        "ready_probability": 0.9518049858359059,
+        "event_probability": 0.03571647579437428,
+        "never_again": 0.3903328202532125
+      },
+      "refractory": {
+        "age": [
+          0.0,
+          0.05
+        ],
+        "first_event_window": [
+          2.95,
+          3.0
+        ],
+        "mass": 0.0028644088201482155,
+        "mean_age": 0.025093354288750792,
+        "ready_probability": 0.0,
+        "event_probability": 0.0,
+        "never_again": 0.2717477186294967
+      },
+      "newly_active": {
+        "age": [
+          0.25,
+          0.27
+        ],
+        "first_event_window": [
+          2.73,
+          2.75
+        ],
+        "mass": 0.001277547851495015,
+        "mean_age": 0.2600159799998177,
+        "ready_probability": 1.0,
+        "event_probability": 0.015101629138539496,
+        "never_again": 0.27174771862949687
+      },
+      "middle_active": {
+        "age": [
+          0.74,
+          0.76
+        ],
+        "first_event_window": [
+          2.24,
+          2.26
+        ],
+        "mass": 0.001472675450830707,
+        "mean_age": 0.7500067817675377,
+        "ready_probability": 1.0,
+        "event_probability": 0.06602863754929693,
+        "never_again": 0.3038518938659715
+      },
+      "old_active": {
+        "age": [
+          2.7,
+          2.72
+        ],
+        "first_event_window": [
+          0.2799999999999998,
+          0.2999999999999998
+        ],
+        "mass": 0.0036197600464388533,
+        "mean_age": 2.7099343622439562,
+        "ready_probability": 1.0,
+        "event_probability": 0.02376928934857301,
+        "never_again": 0.46235609353639096
+      }
+    },
+    "refractory_vs_middle": 0.06602863754929693,
+    "active_vs_active": 0.05092700841075743,
+    "same_mean": {
+      "first_window": "newly_active",
+      "second_window": "old_active",
+      "posterior_weight_first": 0.7999970916096864,
+      "independent_retention_probabilities": [
+        1.0,
+        0.08823589531749851
+      ],
+      "observation_mass": 0.0015969406200270573,
+      "ready_probability": 1.0,
+      "mean_age": 0.7500067817675375,
+      "event_probability": 0.016835186389485196,
+      "compare_window": "middle_active",
+      "absolute_gap": 0.04919345115981173,
+      "worst_error_lower_bound": 0.024596725579905866
+    }
+  },
+  "split": {
+    "active_age": 0.5,
+    "age_since_hit": 0.75,
+    "horizon": 0.2,
+    "single": 0.06603040000893573,
+    "inherited_distance_independent_future_noise": 0.024096999555627798,
+    "independent_redraw": 0.00436001372534006,
+    "identical_future_noise_and_distance": 0.06603040000893573,
+    "joint_gap": 0.01973698583028774,
+    "ratio": 5.526817361967903,
+    "sibling_given_first": 0.36493796118707156,
+    "visible_distance_cases": [
+      {
+        "distance": 0.04,
+        "event_probability": 0.6795174146309928
+      },
+      {
+        "distance": 0.25,
+        "event_probability": 0.012845039964315925
+      },
+      {
+        "distance": 0.45,
+        "event_probability": 9.114029891374174e-06
+      }
+    ],
+    "restart_at_reset_wrong": 0.012845039964315925,
+    "monte_carlo": {
+      "seed": 581734,
+      "pairs": 250000,
+      "candidates_per_pool": 500000,
+      "accepted": [
+        447564,
+        447554
+      ],
+      "results": {
+        "single": {
+          "events": 16586,
+          "probability": 0.066344,
+          "target": 0.06603040000893573,
+          "standard_error": 0.0004966704592930635,
+          "z": 0.6314045564751989
+        },
+        "inherited": {
+          "events": 6010,
+          "probability": 0.02404,
+          "target": 0.024096999555627798,
+          "standard_error": 0.0003067007281898357,
+          "z": -0.18584747406442015
+        },
+        "independent_redraw": {
+          "events": 1127,
+          "probability": 0.004508,
+          "target": 0.00436001372534006,
+          "standard_error": 0.0001317725920767275,
+          "z": 1.1230429054151991
+        }
+      }
+    }
+  },
+  "compression": {
+    "-0.03355": {
+      "active_max": 3.0,
+      "bits": 10,
+      "age_step": 0.003173828125,
+      "peak_time": 0.3927308748538795,
+      "peak_density": 0.45684390939684866,
+      "finite_age_L": 1.1832422826483584,
+      "all_age_L_if_positive": null,
+      "path_tv_upper_bound": 0.0018777038176792796,
+      "tested_ages": [
+        0.0,
+        0.05,
+        0.1,
+        0.15,
+        0.2499,
+        0.25,
+        0.2501,
+        0.27,
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        2.0,
+        2.4,
+        2.99,
+        3.25
+      ],
+      "numerical_max_residual_tv": 0.0007249712802571222
+    },
+    "0.0": {
+      "active_max": 3.0,
+      "bits": 10,
+      "age_step": 0.003173828125,
+      "peak_time": 0.39382482671707625,
+      "peak_density": 0.39149469343773124,
+      "finite_age_L": 0.8334918786701319,
+      "all_age_L_if_positive": null,
+      "path_tv_upper_bound": 0.001322679983241176,
+      "tested_ages": [
+        0.0,
+        0.05,
+        0.1,
+        0.15,
+        0.2499,
+        0.25,
+        0.2501,
+        0.27,
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        2.0,
+        2.4,
+        2.99,
+        3.25
+      ],
+      "numerical_max_residual_tv": 0.0006212678039431618
+    },
+    "0.03355": {
+      "active_max": 3.0,
+      "bits": 10,
+      "age_step": 0.003173828125,
+      "peak_time": 0.3927308748538795,
+      "peak_density": 0.33269761924847446,
+      "finite_age_L": 0.6017077565108899,
+      "all_age_L_if_positive": 1.224288545737811,
+      "path_tv_upper_bound": 0.0009548585003224571,
+      "tested_ages": [
+        0.0,
+        0.05,
+        0.1,
+        0.15,
+        0.2499,
+        0.25,
+        0.2501,
+        0.27,
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        2.0,
+        2.4,
+        2.99,
+        3.25
+      ],
+      "numerical_max_residual_tv": 0.0005279619887753421
+    }
+  }
+}
