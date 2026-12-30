@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.c2-s23.fixed-menu.v1",
+  "status": "SOURCE_ONLY",
+  "entrypoint": "QUALIFY_C2_S23.py",
+  "parent_input_pin": {
+    "bytes": 18183,
+    "sha256": "be8ac2cb36157900d65c4f80403546d1b44daff1c14a5efb96c358bedaf7c1a2"
+  },
+  "profiles": [
+    {
+      "name": "A_original_input",
+      "inputs": [
+        "0"
+      ],
+      "probabilities": [
+        "1"
+      ],
+      "base_theta": "0",
+      "actual_displacement": "1/16",
+      "basepoint_certificate": "Actual R362 C2"
+    },
+    {
+      "name": "B_full_two_inputs",
+      "inputs": [
+        "-1/64",
+        "1/64"
+      ],
+      "probabilities": [
+        "1/2",
+        "1/2"
+      ],
+      "base_theta": "0",
+      "actual_displacement": "1/16",
+      "basepoint_certificate": "New full residual qualification using unchanged actual R362 critics"
+    }
+  ],
+  "whole_rectangle": {
+    "x": [
+      "-1/64",
+      "1/64"
+    ],
+    "theta": [
+      "-1/16",
+      "1/16"
+    ],
+    "fixed_root_STOP": "-1",
+    "continue_cost": "0",
+    "single_continuation_action": true,
+    "terminal_boundary_no_continuation": true,
+    "true_LJ": "25/512",
+    "true_raw_lower": "903191/2097152",
+    "continue_STOP_gap_lower": "903191/4718592"
+  },
+  "planned_complete_counts": {
+    "physical_parameter_updates": 2,
+    "critic_training_steps": 0,
+    "critic_coefficient_updates": 0,
+    "encoder_evaluations": 8,
+    "transition_outcomes": 16,
+    "boundary_value_evaluations": 16,
+    "frozen_terminal_value_evaluations": 4,
+    "frozen_root_value_evaluations": 2,
+    "qualification_backups": 2,
+    "truth_objective_points": 6,
+    "inverse_calls": 8,
+    "inverse_steps": 768,
+    "sqrt_calls": 8,
+    "certificates": 4,
+    "update_traces": 4,
+    "comparisons": 2,
+    "negative_cases": 14,
+    "AD_calls": 0,
+    "fresh_samples": 0
+  },
+  "budgets": {
+    "rational_primitives": 2000000,
+    "integer_bits": 32768,
+    "precision_bits": 128,
+    "inverse_steps_per_call": 96,
+    "science_seconds": 480,
+    "finalization_seconds": 570,
+    "outer_seconds": 600,
+    "threads": 1,
+    "file_bytes": 4194304,
+    "total_bytes": 8388608
+  },
+  "candidate_executed": false,
+  "model_or_inverse_executed_in_source_review": false,
+  "source_review_includes_five_finite_rational_constant_checks": true
+}
