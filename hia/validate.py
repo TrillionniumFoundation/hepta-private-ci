@@ -587,6 +587,7 @@ def git_oracles(repo):
                          "path": source_path, "sha256": authority["sha256"],
                          "bytes": authority["bytes"], "git_blob": authority["git_blob"],
                          "ancestor": True})
+    rows.extend(application.historical_inputs(repo))
     return rows
 
 

@@ -8,6 +8,22 @@ ABI_STAGE = "patch_application-abi"
 CALLER_STAGE = "patch-application-public-v2"
 
 
+def historical_inputs(repo):
+    """Declare the complete published crate and unchanged v1/observer provenance."""
+    selection = Path(repo) / "hia/toolchain.json"
+    if not selection.is_file() or "patch_application" not in json.loads(selection.read_bytes()).get("modules", []):
+        return []
+    path = Path(repo) / "hia/tests/fixtures/patch_application_v2_originals.json"
+    custody.require(custody.sha(path) == "851c63b58eda2bba1ef6231a8e874322aa68fb39b90bee8dc84957dcc4ca6daf",
+                    "application published source inventory differs")
+    value = json.loads(path.read_bytes())
+    custody.require(value["schema"] == "codex.hia.patch-application-ci-originals.v1"
+                    and len(value["files"]) == 105
+                    and len({(row["revision"], row["path"]) for row in value["files"]}) == 105,
+                    "application complete historical source scope differs")
+    return value["files"]
+
+
 def admit_abi(repo, native, path, *, source_root=None, native_root=None, record=None):
     repo, native, path = Path(repo), Path(native), Path(path)
     source_root = Path(source_root or repo)

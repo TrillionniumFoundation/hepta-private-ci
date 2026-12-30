@@ -155,9 +155,12 @@ jobs:
                               "--filter=blob:none", "origin", revision], check=True, env=env)
           workspaces = {"operations-claim": "hia-native-original-operations-claim",
                         "ndu-fixed": "hia-native-original-ndu-fixed"}
+          fetched = set(privacy_revisions)
           for row in rows:
-              subprocess.run(["git", "-C", "source", "fetch", "--no-tags",
-                              "--filter=blob:none", "origin", row["revision"]], check=True, env=env)
+              if row["revision"] not in fetched:
+                  subprocess.run(["git", "-C", "source", "fetch", "--no-tags",
+                                  "--filter=blob:none", "origin", row["revision"]], check=True, env=env)
+                  fetched.add(row["revision"])
               raw = subprocess.check_output(["git", "-C", "source", "cat-file", "blob",
                                              row["revision"] + ":" + row["path"]], env=env)
               if hashlib.sha256(raw).hexdigest() != row["sha256"]:
@@ -238,6 +241,7 @@ jobs:
           python3 hia/tests/test_qualification_custody.py
           python3 hia/tests/test_validation_matrix.py
           python3 hia/tests/test_patch_application_ci.py
+          python3 hia/tests/test_patch_application_history.py
           python3 hia/tests/test_qualification_policies.py
           python3 hia/tests/test_qualification_transport.py
           python3 hia/tests/test_target_provenance.py
