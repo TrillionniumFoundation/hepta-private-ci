@@ -4,6 +4,9 @@
 
 ## 优先核对的新增证据
 
+- **第四组 768 条语音。** [预注册判定](results/filmfourth/FOURTH_GATES_ZH.md)中主臂 675 个集合正确，相对同前端初代净增 190，相对旧保护净增 14，一跳少 5，相对原始声学少 2。旧模板逐代保住原正确，全部样本逐代不损失未通过。另有[两套局部权重由 HIA 重建](TILE78_ZH.md)、[有限名册校准的边界](results/gatefive/FIFTH_GATE_ZH.md)与[模型复用限制](results/gatefive/CALIBRATION_GATE_ZH.md)。
+- **方法复核。** [允许逐条退化的前缀比较](results/signedprefix/SIGNED_PREFIX_ZH.md)与[语音费用敏感性](results/signedprefix/VOICE_PRICES_ZH.md)限定于给定成本和已观察分布。另见历史决策的[一位读出](HISTORY_BITROLE_ZH.md)和[两坐标精确投影](HISTORY_TWOWORD_ZH.md)。
+
 - **新增语音盲测。** [第三组 384 条](results/filmthird/THIRD_RESULTS_ZH.md)完整集合由 263 到 330，修复 69、损失 2。旧模板联合与集合原正确均保留，旧模板宏 F1 下降。混合和原始声学的联合均为 327，未证明时序额外收益。另有[事后块诊断](results/filmthird/THIRD_BLOCKS_ZH.md)、[训练主体提案](results/filmspan/FILM_SPAN_ZH.md)和[第四组抽样承诺](results/filmfourth/FOURTH_PROTOCOL_ZH.md)。
 - **编辑与真实采纳。** [θ 六步双向写入](THETA151_ZH.md)有 18204 个正常拒绝的原位保持样本。[R2 受控使用](PFT24_PROVIDER_ZH.md)对 15 个局部会话采纳 150 次，32 次改变建议，回退后保留已发生的观测和支出。合成控制器无外部操作权限。
 
@@ -15,7 +18,6 @@
 - **语音到图查询。** [七臂独立评分](results/filmjoint/JOINT384_ZH.md)的 384 问中，实体与路径联合 228 条，集合全对 236 条，其中 224 条三项均正确。相对整句复制多对 230 个集合，相对同时关闭类型与联合重排多对 64 个。原始声学臂同为 236，额外时序门未通过。[独立发音不可辨识界](results/filmfactor/FILM_FACTOR_ZH.md)仅在指定观测下成立，参看[关键词误触发](results/filmfactor/FILM_FACTOR_KEYWORD_ZH.md)。
 - **端侧实际重算。** [笔迹宿主](results/penapp/PEN_DEVICE_ZH.md)在桌机与 Android 模拟器从坐标重算 59952 个决定，Calc 重开逐项核对，Android 在私有应用中回滚、重开、卸载成功。保留首次失败。未证实实体手机前台的通用消费。
 - **旧编辑保留。** [递归读出](HISTORY_EDIT_MEMORY_ZH.md)恢复了三种先验强度的 54 个单批权重。旧编辑 NLL 改善 45/45，保护组恶化 44/45。原父模型经过完整反传，只作对照。
-
 
 - **定位与识别。** [Theta 原生听觉](THETA20_ZH.md)给出含实际定点权重的误差界。[笔迹手填对照](HISTORY_PEN_ZH.md)上几何相位融合多对 34 例，但破坏原正确 131 项，关闭反馈多对 3 例。[第二分区](PEN_HOLD_ZH.md)在 7494 条上再现融合增益但损失 257 个原正确。倾斜扩展融合最高 5940。另见[时间窗与按事件撤销](results/filmhistory/FILM_HISTORY_ZH.md)。
 
@@ -81,6 +83,6 @@
 
 ## 审计覆盖与复算
 
-[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)及后续三模态、有限编辑与[量化观测清册](HISTORY_OBSERVATION_ZH.md)，加上 [field](HISTORY_FIELDCOST_ZH.md)、[补充实物](HISTORY_SUPPLEMENT_ZH.md)与[并行对照](HISTORY_PARALLEL_ZH.md)，再纳入[移动边界排序与相位对照](HISTORY_FLUX_ZH.md)，累计有 36,386 / 44,762 个不同对象已核，余 8,376 个，新核对的批次见[编辑与保留](HISTORY_PENAUDIT_ZH.md)、[反馈对照](HISTORY_FEEDBACK_ZH.md)、[累计编辑的记忆代价](HISTORY_EDIT_MEMORY_ZH.md)、[原生声音](HISTORY_VOICE_ZH.md)、[价格场档案](HISTORY_FIELD_TICKS_ZH.md)和[合成教师](HISTORY_TEACHER_ZH.md)。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算，本轮已读至 4a7ab4e339eb57cb34ab05e382aa68b0bb58290f，见[41 个 B07 获取对象的独立复核](B07_RELEASE_ZH.md)和[随后 69 个提交](MAIN_PREFIX_69_ZH.md)。没有所有 GitHub 分支的逐文件语义审计声明。
+[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)及后续三模态、有限编辑与[量化观测清册](HISTORY_OBSERVATION_ZH.md)，加上 [field](HISTORY_FIELDCOST_ZH.md)、[补充实物](HISTORY_SUPPLEMENT_ZH.md)与[并行对照](HISTORY_PARALLEL_ZH.md)，再纳入[移动边界排序与相位对照](HISTORY_FLUX_ZH.md)，累计有 36,497 / 44,762 个不同对象已核，余 8,265 个，新核对的批次见[编辑与保留](HISTORY_PENAUDIT_ZH.md)、[反馈对照](HISTORY_FEEDBACK_ZH.md)、[累计编辑的记忆代价](HISTORY_EDIT_MEMORY_ZH.md)、[原生声音](HISTORY_VOICE_ZH.md)、[价格场档案](HISTORY_FIELD_TICKS_ZH.md)、[合成教师](HISTORY_TEACHER_ZH.md)、[信息价格](HISTORY_PRICING_ZH.md)、[历史动作](HISTORY_BITROLE_ZH.md)、[跨机策略](HISTORY_COSTPOL_ZH.md)和[分数残差](HISTORY_SCALARGEOM_ZH.md)。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算，本轮已读至 4a7ab4e339eb57cb34ab05e382aa68b0bb58290f，见[41 个 B07 获取对象的独立复核](B07_RELEASE_ZH.md)和[随后 69 个提交](MAIN_PREFIX_69_ZH.md)。没有所有 GitHub 分支的逐文件语义审计声明。
 
 在这一目录运行 `python3 -B check_release.py` 核实收据、内部链接和摘要。它只检验已有文件的一致性。重建张量、生成新预测和控制应用需依每个专题的命令和依赖分别执行。标为有监督对照的结果使用训练标签，人工编写的权重与有监督结果不合计。原机的个体输入和设备授权材料不随研究分支分发。
