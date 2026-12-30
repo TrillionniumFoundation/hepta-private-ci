@@ -52,7 +52,9 @@ fn standard_deadlines_preserve_fractional_carry_and_pre_epoch_values() {
             "2026-11-19T13:34:56.123456789Z",
         ),
     ] {
-        let result = timestamp(input).expires_after(duration).expect("in-range deadline");
+        let result = timestamp(input)
+            .expires_after(duration)
+            .expect("in-range deadline");
         assert_eq!(text(result), expected, "{input} {duration:?}");
     }
 }
@@ -63,13 +65,20 @@ fn deadlines_keep_the_represented_leap_second_until_its_boundary() {
     for (duration, expected) in [
         (Duration::from_nanos(1), "2016-12-31T23:59:60.500000001Z"),
         (Duration::from_millis(250), "2016-12-31T23:59:60.750Z"),
-        (Duration::from_nanos(499_999_999), "2016-12-31T23:59:60.999999999Z"),
+        (
+            Duration::from_nanos(499_999_999),
+            "2016-12-31T23:59:60.999999999Z",
+        ),
         (Duration::from_millis(500), "2017-01-01T00:00:00Z"),
         (Duration::from_secs(1), "2017-01-01T00:00:00.500Z"),
         (Duration::new(1, 750_000_000), "2017-01-01T00:00:01.250Z"),
     ] {
         assert_eq!(
-            text(input.expires_after(duration).expect("in-range leap deadline")),
+            text(
+                input
+                    .expires_after(duration)
+                    .expect("in-range leap deadline")
+            ),
             expected,
             "{duration:?}"
         );
@@ -90,14 +99,24 @@ fn deadline_date_and_standard_duration_overflow_remain_none() {
         Duration::from_secs(i64::MAX as u64),
         Duration::MAX,
     ] {
-        assert_eq!(Timestamp::UNIX_EPOCH.expires_after(duration), None, "{duration:?}");
+        assert_eq!(
+            Timestamp::UNIX_EPOCH.expires_after(duration),
+            None,
+            "{duration:?}"
+        );
     }
 }
 
 fn reply(request: &[u64; 8], present: u64, seconds: i64, nanos: u64) -> Vec<u8> {
     [
-        1, present, seconds as u64, nanos,
-        request[1], request[2], request[3], request[4],
+        1,
+        present,
+        seconds as u64,
+        nanos,
+        request[1],
+        request[2],
+        request[3],
+        request[4],
     ]
     .into_iter()
     .flat_map(u64::to_le_bytes)
@@ -128,7 +147,10 @@ fn admission_checks_complete_extent_schema_and_each_request_echo() {
     for index in 4..8 {
         let mut malformed = valid.clone();
         malformed[index * 8] ^= 1;
-        assert_eq!(admit(&request, &malformed, 64), Err(ReplyError::RequestEcho));
+        assert_eq!(
+            admit(&request, &malformed, 64),
+            Err(ReplyError::RequestEcho)
+        );
     }
 }
 

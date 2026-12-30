@@ -50,11 +50,7 @@ fn word(bytes: &[u8], at: usize) -> u64 {
     )
 }
 
-fn admit(
-    request: &[u64; 8],
-    reply: &[u8],
-    written: u32,
-) -> Result<Option<(i64, u32)>, ReplyError> {
+fn admit(request: &[u64; 8], reply: &[u8], written: u32) -> Result<Option<(i64, u32)>, ReplyError> {
     if written as usize != FRAME_BYTES || reply.len() != FRAME_BYTES {
         return Err(ReplyError::Extent);
     }
