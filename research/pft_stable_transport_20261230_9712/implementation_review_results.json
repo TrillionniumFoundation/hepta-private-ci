@@ -1,0 +1,310 @@
+{
+  "schema": "hepta.stable-transport.independent-review.v1",
+  "initial_failure": {
+    "source_path": "tools/parameter_field/stable_transport.py",
+    "source_sha256": "2d48617ef5d0af351addd056b2214133e79356c47ed0cf0832d832cf59cea0a4",
+    "execution": "Immutable source bytes compiled in an isolated Python module; no root file changed.",
+    "hidden": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        2.0,
+        2.0
+      ],
+      [
+        3.0,
+        3.0
+      ]
+    ],
+    "target_logits": [
+      [
+        1.0,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "prior": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "ridge": 0.0,
+    "radius": null,
+    "row_weights": "default 1/n",
+    "actual_field": [
+      [
+        -2633025348991399.0,
+        2633025348991398.5
+      ],
+      [
+        2633025348991399.0,
+        -2633025348991398.5
+      ]
+    ],
+    "actual_delta_norm": 5266050697982798.0,
+    "analytic_minimum_norm": 0.07142857142857142,
+    "analytic_delta_transpose": [
+      [
+        0.03571428571428571,
+        -0.03571428571428571
+      ],
+      [
+        0.03571428571428571,
+        -0.03571428571428571
+      ]
+    ],
+    "actual_unweighted_residual": 3.3166247903554,
+    "analytic_unweighted_residual": 1.3627702877384937,
+    "reported_numerical_rank": 1,
+    "reported_smallest_positive_singular": 1.4627498556579737e-16,
+    "reported_stationarity": 4.441332956298603,
+    "finding": "Undamped inversion treated a roundoff-sized singular value as invertible and did not return the claimed rank-deficient minimum-norm representative."
+  },
+  "repaired_review": {
+    "source_sha256": "4d52273cbbc975c4dd79fa6fa5ad41407e5b87140fe9dd29035a606369b64011",
+    "review_script_sha256": "0dbf864ca2e03886a375e73c72189e312d000aecf584e4d0af5425dac15172cc",
+    "check_count": 16,
+    "all_passed": true,
+    "failed": [],
+    "checks": [
+      {
+        "name": "initial_duplicate_column_counterexample_rejected",
+        "passed": true,
+        "exception": "IllConditionedReadoutError",
+        "message": "undamped inverse is unresolved; supply positive ridge or a radius"
+      },
+      {
+        "name": "duplicate_columns_bounded_path_matches_analytic",
+        "passed": true,
+        "error": 4.9065389333867974e-18
+      },
+      {
+        "name": "duplicate_columns_positive_multiplier",
+        "passed": true
+      },
+      {
+        "name": "duplicate_columns_stored_stationarity",
+        "passed": true,
+        "norm": 4.0029660424867215e-16
+      },
+      {
+        "name": "duplicate_columns_positive_ridge_matches_dense_oracle",
+        "passed": true
+      },
+      {
+        "name": "computed_exact_zero_direction_still_supported",
+        "passed": true
+      },
+      {
+        "name": "positive_ridge_keeps_below_rank_threshold_direction",
+        "passed": true
+      },
+      {
+        "name": "width_change_weighted_metric_matches_independent_kkt",
+        "passed": true,
+        "error": 1.7093797720473784e-16
+      },
+      {
+        "name": "width_change_multiplier_matches_independent_kkt",
+        "passed": true
+      },
+      {
+        "name": "explicit_weight_mass_not_renormalized",
+        "passed": true
+      },
+      {
+        "name": "root_general_coordinate_metric_covariance",
+        "passed": true,
+        "error": 3.4943376836555273e-16
+      },
+      {
+        "name": "zero_radius_inexact_storage_rejected",
+        "passed": true,
+        "exception": "StoredBudgetError",
+        "message": "zero radius cannot store the prior exactly in this dtype"
+      },
+      {
+        "name": "zero_radius_exact_storage_preserved",
+        "passed": true
+      },
+      {
+        "name": "strict_stored_rounding_overshoot_rejected",
+        "passed": true,
+        "exception": "StoredBudgetError",
+        "message": "stored readout exceeds the update budget tolerance"
+      },
+      {
+        "name": "declared_budget_tolerance_has_distinct_scope",
+        "passed": true
+      },
+      {
+        "name": "float32_replay_label_does_not_claim_native",
+        "passed": true
+      }
+    ],
+    "measurements": {
+      "repaired_duplicate_columns": {
+        "bounded_field": [
+          [
+            0.004999999999999997,
+            0.005
+          ],
+          [
+            -0.004999999999999997,
+            -0.005
+          ]
+        ],
+        "bounded_diagnostics": {
+          "observations": 3,
+          "features": 2,
+          "outcomes": 2,
+          "row_weight_sum": 1.0,
+          "default_weights_are_mean": true,
+          "ridge": 0.0,
+          "radius": 0.01,
+          "trust_multiplier": 57.333333333333385,
+          "effective_damping": 57.333333333333385,
+          "multiplier_iterations": 54,
+          "zero_radius_degenerate": false,
+          "unconstrained_metric_update_norm": null,
+          "stored_metric_update_norm": 0.009999999999999997,
+          "stored_frobenius_update_norm": 0.009999999999999997,
+          "stored_common_logit_update_norm": 0.0,
+          "stored_budget_limit": 0.010000000101,
+          "metric_supplied": false,
+          "metric_symmetry_adjustment_frobenius": 0.0,
+          "numerical_rank_for_diagnostics": 1,
+          "undamped_numerical_rank_threshold": 2.0350724194510405e-15,
+          "unresolved_undamped_inverse_skipped": true,
+          "singular_directions_discarded": 0,
+          "largest_singular_value": 3.055050463303893,
+          "smallest_positive_singular_value": 1.4627498556579737e-16,
+          "weighted_target_to_metric_update_gain": 0.04582575694955835,
+          "prior_weighted_half_squared_error": 0.3333333333333333,
+          "stored_weighted_half_squared_error": 0.3271333333333333,
+          "stored_regularized_objective": 0.3271333333333333,
+          "stored_objective_decrease": 0.006200000000000039,
+          "stored_centered_logit_max_error": 0.99,
+          "stored_kkt_stationarity_norm": 4.0029660424867215e-16,
+          "stored_complementarity_abs": 1.9425288923698638e-18,
+          "dual_objective_float64": 0.3271333333333333,
+          "primal_minus_dual_float64": 0.0,
+          "storage_dtype": "float64",
+          "replay_compute_dtype": "float64",
+          "native_storage_dtype_replay": true,
+          "population_quality_evaluated": false,
+          "interval_rounding_verified": false,
+          "coordinate_scope": "the supplied features and feature metric"
+        },
+        "positive_ridge_field": [
+          [
+            0.034965034965034704,
+            0.03496503496503528
+          ],
+          [
+            -0.034965034965034704,
+            -0.03496503496503528
+          ]
+        ]
+      },
+      "small_positive_damping": {
+        "prediction": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5000000000000001,
+            -0.5000000000000001
+          ]
+        ],
+        "damping": 5.0000000000000005e-37
+      },
+      "weighted_metric_width_change": {
+        "oracle_error": 1.7093797720473784e-16,
+        "coordinate_error": 3.4943376836555273e-16,
+        "diagnostics": {
+          "observations": 5,
+          "features": 3,
+          "outcomes": 4,
+          "row_weight_sum": 2.8,
+          "default_weights_are_mean": false,
+          "ridge": 0.3,
+          "radius": 0.25,
+          "trust_multiplier": 38.70230476659062,
+          "effective_damping": 39.00230476659062,
+          "multiplier_iterations": 53,
+          "zero_radius_degenerate": false,
+          "unconstrained_metric_update_norm": 2.3601952052831976,
+          "stored_metric_update_norm": 0.25000000000000006,
+          "stored_frobenius_update_norm": 0.3002808446919015,
+          "stored_common_logit_update_norm": 4.0608835428777945e-17,
+          "stored_budget_limit": 0.250000000125,
+          "metric_supplied": true,
+          "metric_symmetry_adjustment_frobenius": 0.0,
+          "numerical_rank_for_diagnostics": 3,
+          "undamped_numerical_rank_threshold": 2.9188583268972513e-15,
+          "unresolved_undamped_inverse_skipped": false,
+          "singular_directions_discarded": 0,
+          "largest_singular_value": 2.6290738546723462,
+          "smallest_positive_singular_value": 0.12471259173817661,
+          "weighted_target_to_metric_update_gain": 0.057260415646044754,
+          "prior_weighted_half_squared_error": 12.12904072218248,
+          "stored_weighted_half_squared_error": 9.48645510964627,
+          "stored_regularized_objective": 9.49583010964627,
+          "stored_objective_decrease": 2.6332106125362102,
+          "stored_centered_logit_max_error": 2.753248841509617,
+          "stored_kkt_stationarity_norm": 6.8230888592118195e-15,
+          "stored_complementarity_abs": 5.371023732241107e-16,
+          "dual_objective_float64": 9.495830109646272,
+          "primal_minus_dual_float64": -1.7763568394002505e-15,
+          "storage_dtype": "float64",
+          "replay_compute_dtype": "float64",
+          "native_storage_dtype_replay": true,
+          "population_quality_evaluated": false,
+          "interval_rounding_verified": false,
+          "coordinate_scope": "the supplied features and feature metric",
+          "old_width": 2,
+          "new_width": 3,
+          "paired_anchor_rows": 5,
+          "backbone_must_remain_fixed": true,
+          "protection_scope": "weighted supplied paired observations"
+        }
+      },
+      "tolerance_is_not_strict_feasibility": {
+        "radius": 0.0004603559773349919,
+        "stored_metric_update_norm": 0.0004603559910546692,
+        "stored_budget_limit": 0.00046035607738102746,
+        "primal_minus_dual_float64": -1.2631871005011668e-14,
+        "replay_compute_dtype": "float64",
+        "native_storage_dtype_replay": false
+      }
+    },
+    "execution": "Source read once and compiled from immutable bytes; root file not modified.",
+    "full_root_suite_rerun": false,
+    "scope": "Targeted fix and mathematical-control review only."
+  },
+  "limits": "Synthetic small matrices only; no model or prior experiment rerun; no source snapshot duplicated.",
+  "final_docstring_binding": {
+    "tested_source_sha256": "4d52273cbbc975c4dd79fa6fa5ad41407e5b87140fe9dd29035a606369b64011",
+    "final_source_sha256": "c56efc8fd32870f5a113a4f6b58fe8e30385832d46b7b236ef8c2e4c7f120dcd",
+    "non_doc_ast_equal": true,
+    "non_doc_ast_sha256": "da757553dd198374fb276eb9d00b37bd9ec23dab4b47317e1f4369411913d4cd",
+    "comparison": "Parsed both complete source byte snapshots; removed only leading module/class/function docstrings; compared AST without source locations.",
+    "tests_rerun_on_docstring_only_revision": false
+  }
+}
