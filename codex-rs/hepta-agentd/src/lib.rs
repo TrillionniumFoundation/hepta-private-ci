@@ -78,6 +78,7 @@ pub use cell_head_publication::CellHeadPublicationSourceV1;
 pub use cell_head_publication::LoadedPublishedCellHeadV1;
 pub use cell_head_publication::PreparedCellHeadPublicationV1;
 pub use cell_head_semantics::CellHeadSemanticErrorV1;
+pub use cell_head_semantics::LoadedCellHeadSemanticRecordV1;
 pub use cell_head_semantics::PreparedCellHeadSemanticRecordV1;
 pub use cell_head_semantics::cell_head_direct_q24_contract_v1;
 pub use cell_head_semantics::cell_head_semantic_record_schema_v1;

@@ -25,6 +25,7 @@ use crate::CellHeadPublicationErrorV1;
 mod record;
 #[path = "cell_head_semantic_owner.rs"]
 mod owner;
+pub use owner::LoadedCellHeadSemanticRecordV1;
 pub use owner::PreparedCellHeadSemanticRecordV1;
 
 const SCHEMA: &str = "hepta.cell-head.semantic-record.direct-q24-one-hot.v1";
