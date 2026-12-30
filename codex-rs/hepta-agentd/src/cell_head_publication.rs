@@ -330,6 +330,7 @@ impl LoadedPublishedCellHeadV1 {
             &ValidatedArtifactManifestV2,
         ) -> Result<(), CellHeadPublicationErrorV1>,
     ) -> Result<Self, CellHeadPublicationErrorV1> {
+        require_compatibility_lineage(&manifest)?;
         let current = owner.current_registry_view(now)?;
         owner.revalidate_current_registry_view(&current, now)?;
         if owner
@@ -404,6 +405,7 @@ impl LoadedPublishedCellHeadV1 {
             .cache
             .take()
             .ok_or(PinnedCandidateLoadError::Unavailable)?;
+        require_compatibility_lineage(&self.manifest)?;
         let current = owner.current_registry_view(now)?;
         owner.revalidate_current_registry_view(&current, now)?;
         if current.trust_digest() != self.trust_digest
@@ -421,6 +423,20 @@ impl LoadedPublishedCellHeadV1 {
         self.cache = Some(cache);
         Ok(prediction?)
     }
+}
+
+/// The current consumer reads the V1 compatibility registry, which represents
+/// at most one artifact dependency. V2 sidecar history and multiple datasets
+/// remain valid publication data, but cannot silently stand in for that graph.
+fn require_compatibility_lineage(
+    manifest: &ValidatedArtifactManifestV2,
+) -> Result<(), CellHeadPublicationErrorV1> {
+    if manifest.manifest.predecessor_ids.len() > 1 {
+        return Err(CellHeadPublicationErrorV1::Binding(
+            "compatibility predecessor graph",
+        ));
+    }
+    Ok(())
 }
 
 fn validate_binding(

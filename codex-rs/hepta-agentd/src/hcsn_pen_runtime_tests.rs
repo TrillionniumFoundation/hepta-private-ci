@@ -23,6 +23,9 @@ use support::publish;
 #[path = "hcsn_pen_runtime_rejection_tests.rs"]
 mod rejection;
 
+#[path = "hcsn_pen_source_window_tests.rs"]
+mod source_window;
+
 #[tokio::test]
 async fn pen_signed_cold_load_executes_raw_cells_and_source_revocation_destroys_handle() {
     let mut fixture = Fixture::new(WitnessMode::Writable).await;

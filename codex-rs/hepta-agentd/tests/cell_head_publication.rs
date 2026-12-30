@@ -7,6 +7,7 @@ use codex_hepta_agentd::LoadedPublishedCellHeadV1;
 use codex_hepta_agentd::PreparedCellHeadPublicationV1;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
 use codex_hepta_learning_artifacts::PinnedCandidateLoadError;
+use pretty_assertions::assert_eq;
 
 #[allow(
     dead_code,
@@ -23,6 +24,60 @@ mod support;
 use cell_support::*;
 use support::FixtureValue;
 use support::PublicationFixture;
+
+#[test]
+fn ridge_cold_load_refuses_multi_parent_sidecar_after_real_owner_publication() {
+    let candidate = candidate();
+    let fixture = PublicationFixture::new(id("fixture:producer"));
+    let mut owner = LearningArtifactOwnerService::open(fixture.config.clone()).fixture();
+    let original = request(&fixture, &owner, &candidate, &[]);
+    let mut sidecar = original.admission.validated_manifest.manifest;
+    let parents = vec![
+        id("artifact:declared-parent-a"),
+        id("artifact:declared-parent-b"),
+    ];
+    sidecar.predecessor_ids = parents.clone();
+    let request = fixture.request_payload(&owner, sidecar, original.payload);
+    let manifest = request.admission.validated_manifest.clone();
+    let mut restart = fixture.config.clone();
+    restart.required_current_head = Some(request.signed_current_head.clone());
+    let prepared = PreparedCellHeadPublicationV1::prepare(&candidate, &source(), request).fixture();
+    let ack = prepared.publish(&mut owner, /*now*/ 50).fixture();
+    // The original owner retains the V2 sidecar; this consumer cannot interpret
+    // its multi-parent dependency graph through a V1 None predecessor.
+    assert_eq!(manifest.manifest.predecessor_ids, parents);
+    assert_eq!(
+        owner
+            .registry()
+            .manifest(&manifest.manifest.artifact_id)
+            .fixture()
+            .predecessor_id,
+        None
+    );
+    drop(owner);
+    drop(candidate);
+    let owner = LearningArtifactOwnerService::open(restart).fixture();
+    let (snapshot, payload) = fixture.files_for_payload(
+        &owner,
+        &manifest.manifest.artifact_id,
+        manifest.manifest.bytes_digest,
+    );
+    assert!(matches!(
+        LoadedPublishedCellHeadV1::load(
+            &owner,
+            snapshot,
+            payload,
+            manifest,
+            &source(),
+            /*now*/ 50
+        ),
+        Err(CellHeadPublicationErrorV1::Binding(
+            "compatibility predecessor graph"
+        ))
+    ));
+    assert_eq!(prepared.acknowledged_receipt(&owner).fixture(), Some(ack));
+    assert_eq!(owner.registry().records().len(), 1);
+}
 
 #[test]
 fn cell_head_publication_retries_restart_and_predicts_from_pinned_files() {
