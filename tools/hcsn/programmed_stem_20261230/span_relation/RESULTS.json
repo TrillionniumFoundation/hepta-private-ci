@@ -1,0 +1,1754 @@
+{
+ "controlled": {
+  "direct": 24,
+  "exp": 12,
+  "exp_both": 24,
+  "exp_role": 24,
+  "flow": 24,
+  "literal": 18,
+  "parent": 12,
+  "reversed": 0,
+  "undirected": 12,
+  "withdraw": 12
+ },
+ "external_actions": 0,
+ "lock": "8e4c0514359fbc85a8202087be59aad1f189f3d8b2e638201e69f703108a1749",
+ "passed": false,
+ "shape": [
+  623,
+  109
+ ],
+ "splits": {
+  "1_dbidaf": {
+   "by_type": {
+    "number": {
+     "changed": 0,
+     "flow": 3,
+     "n": 22,
+     "parent": 3,
+     "parse_and_parent": 0,
+     "triggered": 0
+    },
+    "other": {
+     "changed": 18,
+     "flow": 33,
+     "n": 690,
+     "parent": 33,
+     "parse_and_parent": 75,
+     "triggered": 31
+    },
+    "place": {
+     "changed": 0,
+     "flow": 10,
+     "n": 62,
+     "parent": 10,
+     "parse_and_parent": 0,
+     "triggered": 0
+    },
+    "ratio": {
+     "changed": 0,
+     "flow": 1,
+     "n": 5,
+     "parent": 1,
+     "parse_and_parent": 0,
+     "triggered": 0
+    },
+    "time": {
+     "changed": 1,
+     "flow": 3,
+     "n": 48,
+     "parent": 3,
+     "parse_and_parent": 4,
+     "triggered": 2
+    },
+    "who": {
+     "changed": 4,
+     "flow": 16,
+     "n": 139,
+     "parent": 14,
+     "parse_and_parent": 28,
+     "triggered": 9
+    },
+    "why": {
+     "changed": 0,
+     "flow": 0,
+     "n": 34,
+     "parent": 0,
+     "parse_and_parent": 0,
+     "triggered": 0
+    }
+   },
+   "counts": {
+    "changed": 23,
+    "flow": 66,
+    "n": 1000,
+    "parent": 64,
+    "parse_and_parent": 107,
+    "triggered": 42
+   },
+   "groups": {
+    "broadcast": 3,
+    "build": 1,
+    "call": 3,
+    "capture": 1,
+    "cause": 2,
+    "choose": 1,
+    "cover": 1,
+    "direct": 1,
+    "elect": 1,
+    "establish": 1,
+    "form": 1,
+    "give": 1,
+    "help": 1,
+    "include": 1,
+    "learn": 1,
+    "open": 3,
+    "portray": 1,
+    "protect": 2,
+    "provide": 1,
+    "recognize": 1,
+    "require": 1,
+    "speak": 1,
+    "teach": 5,
+    "transport": 2,
+    "use": 3,
+    "watch": 1,
+    "wear": 1
+   },
+   "input_sha256": "8c449af8bc570668375fd87a30224c4b32a63bf7e6e811aed2bb410908a1cf41",
+   "metrics": {
+    "all": {
+     "direct": {
+      "changed": 21,
+      "f1": 9.4758944,
+      "gain": 3,
+      "hit": 67,
+      "loss": 0,
+      "n": 1000,
+      "position": 57,
+      "reject": 115
+     },
+     "exp": {
+      "changed": 71,
+      "f1": 8.419704,
+      "gain": 0,
+      "hit": 57,
+      "loss": 7,
+      "n": 1000,
+      "position": 48,
+      "reject": 115
+     },
+     "exp_both": {
+      "changed": 92,
+      "f1": 8.579704,
+      "gain": 2,
+      "hit": 59,
+      "loss": 7,
+      "n": 1000,
+      "position": 49,
+      "reject": 115
+     },
+     "exp_role": {
+      "changed": 92,
+      "f1": 8.579704,
+      "gain": 2,
+      "hit": 59,
+      "loss": 7,
+      "n": 1000,
+      "position": 49,
+      "reject": 115
+     },
+     "flow": {
+      "changed": 23,
+      "f1": 9.3758944,
+      "gain": 2,
+      "hit": 66,
+      "loss": 0,
+      "n": 1000,
+      "position": 56,
+      "reject": 115
+     },
+     "literal": {
+      "changed": 13,
+      "f1": 9.3158944,
+      "gain": 1,
+      "hit": 65,
+      "loss": 0,
+      "n": 1000,
+      "position": 55,
+      "reject": 115
+     },
+     "parent": {
+      "changed": 0,
+      "f1": 9.2158944,
+      "gain": 0,
+      "hit": 64,
+      "loss": 0,
+      "n": 1000,
+      "position": 55,
+      "reject": 115
+     },
+     "reversed": {
+      "changed": 11,
+      "f1": 9.2425611,
+      "gain": 0,
+      "hit": 64,
+      "loss": 0,
+      "n": 1000,
+      "position": 56,
+      "reject": 115
+     },
+     "undirected": {
+      "changed": 18,
+      "f1": 9.4425611,
+      "gain": 2,
+      "hit": 66,
+      "loss": 0,
+      "n": 1000,
+      "position": 57,
+      "reject": 115
+     },
+     "withdraw": {
+      "changed": 0,
+      "f1": 9.2158944,
+      "gain": 0,
+      "hit": 64,
+      "loss": 0,
+      "n": 1000,
+      "position": 55,
+      "reject": 115
+     }
+    },
+    "triggered": {
+     "direct": {
+      "changed": 21,
+      "f1": 10.3174603,
+      "gain": 3,
+      "hit": 4,
+      "loss": 0,
+      "n": 42,
+      "position": 2,
+      "reject": 0
+     },
+     "exp": {
+      "changed": 3,
+      "f1": 5.7142857,
+      "gain": 0,
+      "hit": 1,
+      "loss": 0,
+      "n": 42,
+      "position": 0,
+      "reject": 0
+     },
+     "exp_both": {
+      "changed": 24,
+      "f1": 9.5238095,
+      "gain": 2,
+      "hit": 3,
+      "loss": 0,
+      "n": 42,
+      "position": 1,
+      "reject": 0
+     },
+     "exp_role": {
+      "changed": 24,
+      "f1": 9.5238095,
+      "gain": 2,
+      "hit": 3,
+      "loss": 0,
+      "n": 42,
+      "position": 1,
+      "reject": 0
+     },
+     "flow": {
+      "changed": 23,
+      "f1": 7.9365079,
+      "gain": 2,
+      "hit": 3,
+      "loss": 0,
+      "n": 42,
+      "position": 1,
+      "reject": 0
+     },
+     "literal": {
+      "changed": 13,
+      "f1": 6.5079365,
+      "gain": 1,
+      "hit": 2,
+      "loss": 0,
+      "n": 42,
+      "position": 0,
+      "reject": 0
+     },
+     "parent": {
+      "changed": 0,
+      "f1": 4.1269841,
+      "gain": 0,
+      "hit": 1,
+      "loss": 0,
+      "n": 42,
+      "position": 0,
+      "reject": 0
+     },
+     "reversed": {
+      "changed": 11,
+      "f1": 4.7619048,
+      "gain": 0,
+      "hit": 1,
+      "loss": 0,
+      "n": 42,
+      "position": 1,
+      "reject": 0
+     },
+     "undirected": {
+      "changed": 18,
+      "f1": 9.5238095,
+      "gain": 2,
+      "hit": 3,
+      "loss": 0,
+      "n": 42,
+      "position": 2,
+      "reject": 0
+     },
+     "withdraw": {
+      "changed": 0,
+      "f1": 4.1269841,
+      "gain": 0,
+      "hit": 1,
+      "loss": 0,
+      "n": 42,
+      "position": 0,
+      "reject": 0
+     }
+    }
+   },
+   "predictions": "985c520deef31922a41cd14dd571ee6f6d9ddbaf5e9e78ecb932c78ca924db97",
+   "shared": {
+    "1_dbidaf": {
+     "context": 278,
+     "pair": 1000,
+     "question": 1000
+    },
+    "2_dbert": {
+     "context": 186,
+     "pair": 0,
+     "question": 0
+    },
+    "3_droberta": {
+     "context": 220,
+     "pair": 0,
+     "question": 2
+    },
+    "mlqa": {
+     "context": 0,
+     "pair": 0,
+     "question": 0
+    },
+    "squad": {
+     "context": 272,
+     "pair": 0,
+     "question": 0
+    }
+   }
+  },
+  "2_dbert": {
+   "by_type": {
+    "number": {
+     "changed": 0,
+     "flow": 5,
+     "n": 20,
+     "parent": 5,
+     "parse_and_parent": 0,
+     "triggered": 0
+    },
+    "other": {
+     "changed": 8,
+     "flow": 21,
+     "n": 760,
+     "parent": 21,
+     "parse_and_parent": 85,
+     "triggered": 24
+    },
+    "place": {
+     "changed": 0,
+     "flow": 4,
+     "n": 66,
+     "parent": 4,
+     "parse_and_parent": 3,
+     "triggered": 1
+    },
+    "ratio": {
+     "changed": 0,
+     "flow": 0,
+     "n": 1,
+     "parent": 0,
+     "parse_and_parent": 0,
+     "triggered": 0
+    },
+    "time": {
+     "changed": 0,
+     "flow": 7,
+     "n": 28,
+     "parent": 7,
+     "parse_and_parent": 0,
+     "triggered": 0
+    },
+    "who": {
+     "changed": 2,
+     "flow": 5,
+     "n": 109,
+     "parent": 4,
+     "parse_and_parent": 12,
+     "triggered": 3
+    },
+    "why": {
+     "changed": 0,
+     "flow": 1,
+     "n": 16,
+     "parent": 1,
+     "parse_and_parent": 0,
+     "triggered": 0
+    }
+   },
+   "counts": {
+    "changed": 10,
+    "flow": 43,
+    "n": 1000,
+    "parent": 42,
+    "parse_and_parent": 100,
+    "triggered": 28
+   },
+   "groups": {
+    "build": 1,
+    "capture": 2,
+    "choose": 1,
+    "defeat": 2,
+    "elect": 1,
+    "follow": 1,
+    "form": 1,
+    "help": 2,
+    "include": 4,
+    "kill": 1,
+    "open": 1,
+    "recognize": 1,
+    "report": 3,
+    "require": 1,
+    "serve": 1,
+    "start": 1,
+    "teach": 2,
+    "train": 1,
+    "write": 1
+   },
+   "input_sha256": "321cef16142a10ac2ff92b0eb68e6af2f36cccc097ceaa2f35561ccd74f9cb98",
+   "metrics": {
+    "all": {
+     "direct": {
+      "changed": 9,
+      "f1": 6.675,
+      "gain": 0,
+      "hit": 42,
+      "loss": 0,
+      "n": 1000,
+      "position": 38,
+      "reject": 123
+     },
+     "exp": {
+      "changed": 87,
+      "f1": 6.1333333,
+      "gain": 2,
+      "hit": 39,
+      "loss": 5,
+      "n": 1000,
+      "position": 37,
+      "reject": 123
+     },
+     "exp_both": {
+      "changed": 96,
+      "f1": 6.3466667,
+      "gain": 3,
+      "hit": 40,
+      "loss": 5,
+      "n": 1000,
+      "position": 38,
+      "reject": 123
+     },
+     "exp_role": {
+      "changed": 96,
+      "f1": 6.3466667,
+      "gain": 3,
+      "hit": 40,
+      "loss": 5,
+      "n": 1000,
+      "position": 38,
+      "reject": 123
+     },
+     "flow": {
+      "changed": 10,
+      "f1": 6.7883333,
+      "gain": 1,
+      "hit": 43,
+      "loss": 0,
+      "n": 1000,
+      "position": 39,
+      "reject": 123
+     },
+     "literal": {
+      "changed": 6,
+      "f1": 6.6883333,
+      "gain": 1,
+      "hit": 43,
+      "loss": 0,
+      "n": 1000,
+      "position": 39,
+      "reject": 123
+     },
+     "parent": {
+      "changed": 0,
+      "f1": 6.575,
+      "gain": 0,
+      "hit": 42,
+      "loss": 0,
+      "n": 1000,
+      "position": 38,
+      "reject": 123
+     },
+     "reversed": {
+      "changed": 11,
+      "f1": 6.575,
+      "gain": 0,
+      "hit": 42,
+      "loss": 0,
+      "n": 1000,
+      "position": 38,
+      "reject": 123
+     },
+     "undirected": {
+      "changed": 18,
+      "f1": 6.765,
+      "gain": 1,
+      "hit": 43,
+      "loss": 0,
+      "n": 1000,
+      "position": 39,
+      "reject": 123
+     },
+     "withdraw": {
+      "changed": 0,
+      "f1": 6.575,
+      "gain": 0,
+      "hit": 42,
+      "loss": 0,
+      "n": 1000,
+      "position": 38,
+      "reject": 123
+     }
+    },
+    "triggered": {
+     "direct": {
+      "changed": 9,
+      "f1": 3.5714286,
+      "gain": 0,
+      "hit": 0,
+      "loss": 0,
+      "n": 28,
+      "position": 0,
+      "reject": 0
+     },
+     "exp": {
+      "changed": 1,
+      "f1": 0.0,
+      "gain": 0,
+      "hit": 0,
+      "loss": 0,
+      "n": 28,
+      "position": 0,
+      "reject": 0
+     },
+     "exp_both": {
+      "changed": 10,
+      "f1": 7.6190476,
+      "gain": 1,
+      "hit": 1,
+      "loss": 0,
+      "n": 28,
+      "position": 1,
+      "reject": 0
+     },
+     "exp_role": {
+      "changed": 10,
+      "f1": 7.6190476,
+      "gain": 1,
+      "hit": 1,
+      "loss": 0,
+      "n": 28,
+      "position": 1,
+      "reject": 0
+     },
+     "flow": {
+      "changed": 10,
+      "f1": 7.6190476,
+      "gain": 1,
+      "hit": 1,
+      "loss": 0,
+      "n": 28,
+      "position": 1,
+      "reject": 0
+     },
+     "literal": {
+      "changed": 6,
+      "f1": 4.047619,
+      "gain": 1,
+      "hit": 1,
+      "loss": 0,
+      "n": 28,
+      "position": 1,
+      "reject": 0
+     },
+     "parent": {
+      "changed": 0,
+      "f1": 0.0,
+      "gain": 0,
+      "hit": 0,
+      "loss": 0,
+      "n": 28,
+      "position": 0,
+      "reject": 0
+     },
+     "reversed": {
+      "changed": 11,
+      "f1": 0.0,
+      "gain": 0,
+      "hit": 0,
+      "loss": 0,
+      "n": 28,
+      "position": 0,
+      "reject": 0
+     },
+     "undirected": {
+      "changed": 18,
+      "f1": 6.7857143,
+      "gain": 1,
+      "hit": 1,
+      "loss": 0,
+      "n": 28,
+      "position": 1,
+      "reject": 0
+     },
+     "withdraw": {
+      "changed": 0,
+      "f1": 0.0,
+      "gain": 0,
+      "hit": 0,
+      "loss": 0,
+      "n": 28,
+      "position": 0,
+      "reject": 0
+     }
+    }
+   },
+   "predictions": "0c9e9ac02c28824ee75518cd161cfcda0add53148b26cdd31c1b6bb58d645894",
+   "shared": {
+    "1_dbidaf": {
+     "context": 186,
+     "pair": 0,
+     "question": 0
+    },
+    "2_dbert": {
+     "context": 283,
+     "pair": 1000,
+     "question": 1000
+    },
+    "3_droberta": {
+     "context": 223,
+     "pair": 0,
+     "question": 2
+    },
+    "mlqa": {
+     "context": 0,
+     "pair": 0,
+     "question": 0
+    },
+    "squad": {
+     "context": 276,
+     "pair": 0,
+     "question": 0
+    }
+   }
+  },
+  "3_droberta": {
+   "by_type": {
+    "number": {
+     "changed": 0,
+     "flow": 2,
+     "n": 16,
+     "parent": 2,
+     "parse_and_parent": 0,
+     "triggered": 0
+    },
+    "other": {
+     "changed": 10,
+     "flow": 20,
+     "n": 735,
+     "parent": 20,
+     "parse_and_parent": 70,
+     "triggered": 18
+    },
+    "place": {
+     "changed": 0,
+     "flow": 5,
+     "n": 62,
+     "parent": 5,
+     "parse_and_parent": 2,
+     "triggered": 0
+    },
+    "ratio": {
+     "changed": 0,
+     "flow": 0,
+     "n": 5,
+     "parent": 0,
+     "parse_and_parent": 1,
+     "triggered": 0
+    },
+    "time": {
+     "changed": 0,
+     "flow": 2,
+     "n": 42,
+     "parent": 2,
+     "parse_and_parent": 1,
+     "triggered": 0
+    },
+    "who": {
+     "changed": 1,
+     "flow": 7,
+     "n": 113,
+     "parent": 7,
+     "parse_and_parent": 14,
+     "triggered": 1
+    },
+    "why": {
+     "changed": 0,
+     "flow": 1,
+     "n": 27,
+     "parent": 1,
+     "parse_and_parent": 0,
+     "triggered": 0
+    }
+   },
+   "counts": {
+    "changed": 11,
+    "flow": 37,
+    "n": 1000,
+    "parent": 37,
+    "parse_and_parent": 88,
+    "triggered": 19
+   },
+   "groups": {
+    "broadcast": 1,
+    "employ": 2,
+    "hold": 3,
+    "include": 2,
+    "lead": 1,
+    "occupy": 1,
+    "produce": 2,
+    "protect": 1,
+    "report": 1,
+    "support": 1,
+    "use": 2,
+    "win": 1,
+    "write": 1
+   },
+   "input_sha256": "543e04c521f4588fc4752fb020d5e3a06bb2abdba25300b05309f5ca60566250",
+   "metrics": {
+    "all": {
+     "direct": {
+      "changed": 11,
+      "f1": 5.3359472,
+      "gain": 0,
+      "hit": 37,
+      "loss": 0,
+      "n": 1000,
+      "position": 35,
+      "reject": 151
+     },
+     "exp": {
+      "changed": 78,
+      "f1": 4.9931694,
+      "gain": 2,
+      "hit": 35,
+      "loss": 4,
+      "n": 1000,
+      "position": 33,
+      "reject": 151
+     },
+     "exp_both": {
+      "changed": 87,
+      "f1": 5.0692805,
+      "gain": 2,
+      "hit": 35,
+      "loss": 4,
+      "n": 1000,
+      "position": 33,
+      "reject": 151
+     },
+     "exp_role": {
+      "changed": 87,
+      "f1": 5.0692805,
+      "gain": 2,
+      "hit": 35,
+      "loss": 4,
+      "n": 1000,
+      "position": 33,
+      "reject": 151
+     },
+     "flow": {
+      "changed": 11,
+      "f1": 5.3092805,
+      "gain": 0,
+      "hit": 37,
+      "loss": 0,
+      "n": 1000,
+      "position": 35,
+      "reject": 151
+     },
+     "literal": {
+      "changed": 4,
+      "f1": 5.2331694,
+      "gain": 0,
+      "hit": 37,
+      "loss": 0,
+      "n": 1000,
+      "position": 35,
+      "reject": 151
+     },
+     "parent": {
+      "changed": 0,
+      "f1": 5.2331694,
+      "gain": 0,
+      "hit": 37,
+      "loss": 0,
+      "n": 1000,
+      "position": 35,
+      "reject": 151
+     },
+     "reversed": {
+      "changed": 5,
+      "f1": 5.3131694,
+      "gain": 0,
+      "hit": 37,
+      "loss": 0,
+      "n": 1000,
+      "position": 35,
+      "reject": 151
+     },
+     "undirected": {
+      "changed": 9,
+      "f1": 5.2331694,
+      "gain": 0,
+      "hit": 37,
+      "loss": 0,
+      "n": 1000,
+      "position": 35,
+      "reject": 151
+     },
+     "withdraw": {
+      "changed": 0,
+      "f1": 5.2331694,
+      "gain": 0,
+      "hit": 37,
+      "loss": 0,
+      "n": 1000,
+      "position": 35,
+      "reject": 151
+     }
+    },
+    "triggered": {
+     "direct": {
+      "changed": 11,
+      "f1": 5.4093567,
+      "gain": 0,
+      "hit": 0,
+      "loss": 0,
+      "n": 19,
+      "position": 0,
+      "reject": 0
+     },
+     "exp": {
+      "changed": 2,
+      "f1": 0.0,
+      "gain": 0,
+      "hit": 0,
+      "loss": 0,
+      "n": 19,
+      "position": 0,
+      "reject": 0
+     },
+     "exp_both": {
+      "changed": 11,
+      "f1": 4.005848,
+      "gain": 0,
+      "hit": 0,
+      "loss": 0,
+      "n": 19,
+      "position": 0,
+      "reject": 0
+     },
+     "exp_role": {
+      "changed": 11,
+      "f1": 4.005848,
+      "gain": 0,
+      "hit": 0,
+      "loss": 0,
+      "n": 19,
+      "position": 0,
+      "reject": 0
+     },
+     "flow": {
+      "changed": 11,
+      "f1": 4.005848,
+      "gain": 0,
+      "hit": 0,
+      "loss": 0,
+      "n": 19,
+      "position": 0,
+      "reject": 0
+     },
+     "literal": {
+      "changed": 4,
+      "f1": 0.0,
+      "gain": 0,
+      "hit": 0,
+      "loss": 0,
+      "n": 19,
+      "position": 0,
+      "reject": 0
+     },
+     "parent": {
+      "changed": 0,
+      "f1": 0.0,
+      "gain": 0,
+      "hit": 0,
+      "loss": 0,
+      "n": 19,
+      "position": 0,
+      "reject": 0
+     },
+     "reversed": {
+      "changed": 5,
+      "f1": 4.2105263,
+      "gain": 0,
+      "hit": 0,
+      "loss": 0,
+      "n": 19,
+      "position": 0,
+      "reject": 0
+     },
+     "undirected": {
+      "changed": 9,
+      "f1": 0.0,
+      "gain": 0,
+      "hit": 0,
+      "loss": 0,
+      "n": 19,
+      "position": 0,
+      "reject": 0
+     },
+     "withdraw": {
+      "changed": 0,
+      "f1": 0.0,
+      "gain": 0,
+      "hit": 0,
+      "loss": 0,
+      "n": 19,
+      "position": 0,
+      "reject": 0
+     }
+    }
+   },
+   "predictions": "ec87b35c8ee2972db52d486250a812d7a85bb4a9b953e5456f58bced4f2bc0b0",
+   "shared": {
+    "1_dbidaf": {
+     "context": 220,
+     "pair": 0,
+     "question": 2
+    },
+    "2_dbert": {
+     "context": 223,
+     "pair": 0,
+     "question": 2
+    },
+    "3_droberta": {
+     "context": 341,
+     "pair": 1000,
+     "question": 996
+    },
+    "mlqa": {
+     "context": 0,
+     "pair": 0,
+     "question": 0
+    },
+    "squad": {
+     "context": 336,
+     "pair": 0,
+     "question": 0
+    }
+   }
+  },
+  "mlqa": {
+   "by_type": {
+    "number": {
+     "changed": 0,
+     "flow": 37,
+     "n": 103,
+     "parent": 37,
+     "parse_and_parent": 0,
+     "triggered": 0
+    },
+    "other": {
+     "changed": 24,
+     "flow": 89,
+     "n": 658,
+     "parent": 85,
+     "parse_and_parent": 83,
+     "triggered": 44
+    },
+    "place": {
+     "changed": 1,
+     "flow": 19,
+     "n": 82,
+     "parent": 19,
+     "parse_and_parent": 1,
+     "triggered": 1
+    },
+    "ratio": {
+     "changed": 1,
+     "flow": 4,
+     "n": 10,
+     "parent": 5,
+     "parse_and_parent": 1,
+     "triggered": 1
+    },
+    "time": {
+     "changed": 2,
+     "flow": 73,
+     "n": 166,
+     "parent": 74,
+     "parse_and_parent": 10,
+     "triggered": 8
+    },
+    "who": {
+     "changed": 7,
+     "flow": 35,
+     "n": 119,
+     "parent": 34,
+     "parse_and_parent": 31,
+     "triggered": 23
+    },
+    "why": {
+     "changed": 0,
+     "flow": 1,
+     "n": 10,
+     "parent": 1,
+     "parse_and_parent": 0,
+     "triggered": 0
+    }
+   },
+   "counts": {
+    "changed": 35,
+    "flow": 258,
+    "n": 1148,
+    "parent": 255,
+    "parse_and_parent": 126,
+    "triggered": 77
+   },
+   "groups": {
+    "approve": 1,
+    "arrange": 1,
+    "attack": 1,
+    "broadcast": 1,
+    "buy": 1,
+    "call": 4,
+    "cause": 2,
+    "change": 1,
+    "control": 1,
+    "create": 6,
+    "defeat": 1,
+    "describe": 1,
+    "design": 1,
+    "destroy": 1,
+    "direct": 2,
+    "earn": 1,
+    "eat": 1,
+    "end": 2,
+    "form": 1,
+    "help": 3,
+    "host": 1,
+    "influence": 3,
+    "introduce": 1,
+    "invade": 1,
+    "join": 1,
+    "kill": 2,
+    "lead": 1,
+    "leave": 2,
+    "marry": 1,
+    "move": 2,
+    "portray": 1,
+    "produce": 2,
+    "release": 3,
+    "replace": 3,
+    "require": 1,
+    "rule": 1,
+    "sign": 3,
+    "start": 1,
+    "train": 1,
+    "transport": 2,
+    "use": 4,
+    "visit": 1,
+    "write": 6
+   },
+   "input_sha256": "85e0b48afa438f2938b6d74f3896133c87cb5f96e68d5280c5a36f67a6c56ab1",
+   "metrics": {
+    "all": {
+     "direct": {
+      "changed": 35,
+      "f1": 31.8332528,
+      "gain": 9,
+      "hit": 258,
+      "loss": 6,
+      "n": 1148,
+      "position": 238,
+      "reject": 33
+     },
+     "exp": {
+      "changed": 77,
+      "f1": 31.0613039,
+      "gain": 4,
+      "hit": 250,
+      "loss": 9,
+      "n": 1148,
+      "position": 231,
+      "reject": 33
+     },
+     "exp_both": {
+      "changed": 109,
+      "f1": 31.4416756,
+      "gain": 12,
+      "hit": 254,
+      "loss": 13,
+      "n": 1148,
+      "position": 237,
+      "reject": 33
+     },
+     "exp_role": {
+      "changed": 109,
+      "f1": 31.4416756,
+      "gain": 12,
+      "hit": 254,
+      "loss": 13,
+      "n": 1148,
+      "position": 237,
+      "reject": 33
+     },
+     "flow": {
+      "changed": 35,
+      "f1": 31.8551936,
+      "gain": 8,
+      "hit": 258,
+      "loss": 5,
+      "n": 1148,
+      "position": 238,
+      "reject": 33
+     },
+     "literal": {
+      "changed": 14,
+      "f1": 31.3731959,
+      "gain": 1,
+      "hit": 253,
+      "loss": 3,
+      "n": 1148,
+      "position": 233,
+      "reject": 33
+     },
+     "parent": {
+      "changed": 0,
+      "f1": 31.5474119,
+      "gain": 0,
+      "hit": 255,
+      "loss": 0,
+      "n": 1148,
+      "position": 233,
+      "reject": 33
+     },
+     "reversed": {
+      "changed": 24,
+      "f1": 31.0944502,
+      "gain": 0,
+      "hit": 249,
+      "loss": 6,
+      "n": 1148,
+      "position": 229,
+      "reject": 33
+     },
+     "undirected": {
+      "changed": 37,
+      "f1": 31.953916,
+      "gain": 7,
+      "hit": 257,
+      "loss": 5,
+      "n": 1148,
+      "position": 236,
+      "reject": 33
+     },
+     "withdraw": {
+      "changed": 0,
+      "f1": 31.5474119,
+      "gain": 0,
+      "hit": 255,
+      "loss": 0,
+      "n": 1148,
+      "position": 233,
+      "reject": 33
+     }
+    },
+    "triggered": {
+     "direct": {
+      "changed": 35,
+      "f1": 42.2947061,
+      "gain": 9,
+      "hit": 24,
+      "loss": 6,
+      "n": 77,
+      "position": 24,
+      "reject": 0
+     },
+     "exp": {
+      "changed": 5,
+      "f1": 37.6001776,
+      "gain": 0,
+      "hit": 20,
+      "loss": 1,
+      "n": 77,
+      "position": 18,
+      "reject": 0
+     },
+     "exp_both": {
+      "changed": 37,
+      "f1": 43.2711733,
+      "gain": 8,
+      "hit": 24,
+      "loss": 5,
+      "n": 77,
+      "position": 24,
+      "reject": 0
+     },
+     "exp_role": {
+      "changed": 37,
+      "f1": 43.2711733,
+      "gain": 8,
+      "hit": 24,
+      "loss": 5,
+      "n": 77,
+      "position": 24,
+      "reject": 0
+     },
+     "flow": {
+      "changed": 35,
+      "f1": 42.6218226,
+      "gain": 8,
+      "hit": 24,
+      "loss": 5,
+      "n": 77,
+      "position": 24,
+      "reject": 0
+     },
+     "literal": {
+      "changed": 14,
+      "f1": 35.4356754,
+      "gain": 1,
+      "hit": 19,
+      "loss": 3,
+      "n": 77,
+      "position": 19,
+      "reject": 0
+     },
+     "parent": {
+      "changed": 0,
+      "f1": 38.033078,
+      "gain": 0,
+      "hit": 21,
+      "loss": 0,
+      "n": 77,
+      "position": 19,
+      "reject": 0
+     },
+     "reversed": {
+      "changed": 24,
+      "f1": 31.2798313,
+      "gain": 0,
+      "hit": 15,
+      "loss": 6,
+      "n": 77,
+      "position": 15,
+      "reject": 0
+     },
+     "undirected": {
+      "changed": 37,
+      "f1": 44.0936841,
+      "gain": 7,
+      "hit": 23,
+      "loss": 5,
+      "n": 77,
+      "position": 22,
+      "reject": 0
+     },
+     "withdraw": {
+      "changed": 0,
+      "f1": 38.033078,
+      "gain": 0,
+      "hit": 21,
+      "loss": 0,
+      "n": 77,
+      "position": 19,
+      "reject": 0
+     }
+    }
+   },
+   "predictions": "fd976e81ee70f13cbdd8189d9ce9370e26baeb76a6b06e4ce3ff407d2186f583",
+   "shared": {
+    "1_dbidaf": {
+     "context": 0,
+     "pair": 0,
+     "question": 0
+    },
+    "2_dbert": {
+     "context": 0,
+     "pair": 0,
+     "question": 0
+    },
+    "3_droberta": {
+     "context": 0,
+     "pair": 0,
+     "question": 0
+    },
+    "mlqa": {
+     "context": 978,
+     "pair": 1148,
+     "question": 1148
+    },
+    "squad": {
+     "context": 0,
+     "pair": 0,
+     "question": 0
+    }
+   }
+  },
+  "squad": {
+   "by_type": {
+    "number": {
+     "changed": 0,
+     "flow": 427,
+     "n": 935,
+     "parent": 427,
+     "parse_and_parent": 0,
+     "triggered": 0
+    },
+    "other": {
+     "changed": 264,
+     "flow": 1221,
+     "n": 6327,
+     "parent": 1180,
+     "parse_and_parent": 847,
+     "triggered": 475
+    },
+    "place": {
+     "changed": 3,
+     "flow": 186,
+     "n": 600,
+     "parent": 187,
+     "parse_and_parent": 10,
+     "triggered": 7
+    },
+    "ratio": {
+     "changed": 2,
+     "flow": 43,
+     "n": 74,
+     "parent": 43,
+     "parse_and_parent": 13,
+     "triggered": 9
+    },
+    "time": {
+     "changed": 9,
+     "flow": 617,
+     "n": 1175,
+     "parent": 618,
+     "parse_and_parent": 36,
+     "triggered": 20
+    },
+    "who": {
+     "changed": 76,
+     "flow": 468,
+     "n": 1302,
+     "parent": 465,
+     "parse_and_parent": 366,
+     "triggered": 220
+    },
+    "why": {
+     "changed": 1,
+     "flow": 24,
+     "n": 157,
+     "parent": 25,
+     "parse_and_parent": 1,
+     "triggered": 1
+    }
+   },
+   "counts": {
+    "changed": 355,
+    "flow": 2986,
+    "n": 10570,
+    "parent": 2945,
+    "parse_and_parent": 1273,
+    "triggered": 732
+   },
+   "groups": {
+    "add": 2,
+    "answer": 1,
+    "appoint": 5,
+    "approve": 4,
+    "arrange": 1,
+    "attack": 5,
+    "ban": 5,
+    "bring": 2,
+    "broadcast": 20,
+    "build": 10,
+    "buy": 8,
+    "call": 18,
+    "capture": 3,
+    "cause": 14,
+    "change": 10,
+    "characterize": 2,
+    "choose": 3,
+    "close": 2,
+    "compose": 2,
+    "control": 2,
+    "cover": 5,
+    "create": 28,
+    "defeat": 18,
+    "describe": 4,
+    "design": 20,
+    "destroy": 2,
+    "direct": 3,
+    "earn": 6,
+    "eat": 1,
+    "elect": 2,
+    "employ": 3,
+    "end": 13,
+    "establish": 17,
+    "explain": 4,
+    "fight": 2,
+    "find": 1,
+    "follow": 8,
+    "form": 14,
+    "give": 13,
+    "help": 13,
+    "hold": 10,
+    "host": 8,
+    "include": 15,
+    "influence": 15,
+    "inspire": 1,
+    "introduce": 5,
+    "invite": 2,
+    "join": 4,
+    "kill": 6,
+    "lead": 24,
+    "learn": 3,
+    "leave": 8,
+    "lend": 1,
+    "manage": 2,
+    "marry": 6,
+    "move": 7,
+    "obtain": 5,
+    "occupy": 1,
+    "open": 11,
+    "operate": 4,
+    "oppose": 2,
+    "organize": 2,
+    "own": 10,
+    "pay": 5,
+    "perform": 5,
+    "portray": 12,
+    "produce": 19,
+    "propose": 10,
+    "protect": 8,
+    "provide": 14,
+    "recognize": 3,
+    "reject": 1,
+    "release": 12,
+    "remove": 2,
+    "replace": 8,
+    "report": 4,
+    "represent": 5,
+    "require": 14,
+    "rule": 6,
+    "sell": 6,
+    "send": 3,
+    "serve": 6,
+    "sign": 5,
+    "speak": 5,
+    "start": 20,
+    "study": 7,
+    "support": 10,
+    "teach": 8,
+    "translate": 1,
+    "transport": 10,
+    "treat": 1,
+    "use": 48,
+    "visit": 1,
+    "wear": 2,
+    "win": 9,
+    "write": 14
+   },
+   "input_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+   "metrics": {
+    "all": {
+     "direct": {
+      "changed": 330,
+      "f1": 36.5944581,
+      "gain": 85,
+      "hit": 2990,
+      "loss": 40,
+      "n": 10570,
+      "position": 2858,
+      "reject": 62
+     },
+     "exp": {
+      "changed": 704,
+      "f1": 36.0823618,
+      "gain": 103,
+      "hit": 2970,
+      "loss": 78,
+      "n": 10570,
+      "position": 2849,
+      "reject": 62
+     },
+     "exp_both": {
+      "changed": 1022,
+      "f1": 36.5796414,
+      "gain": 175,
+      "hit": 3001,
+      "loss": 119,
+      "n": 10570,
+      "position": 2879,
+      "reject": 62
+     },
+     "exp_role": {
+      "changed": 1021,
+      "f1": 36.5979322,
+      "gain": 178,
+      "hit": 3004,
+      "loss": 119,
+      "n": 10570,
+      "position": 2882,
+      "reject": 62
+     },
+     "flow": {
+      "changed": 355,
+      "f1": 36.5322527,
+      "gain": 86,
+      "hit": 2986,
+      "loss": 45,
+      "n": 10570,
+      "position": 2854,
+      "reject": 62
+     },
+     "literal": {
+      "changed": 182,
+      "f1": 36.1705237,
+      "gain": 40,
+      "hit": 2961,
+      "loss": 24,
+      "n": 10570,
+      "position": 2829,
+      "reject": 62
+     },
+     "parent": {
+      "changed": 0,
+      "f1": 35.9580933,
+      "gain": 0,
+      "hit": 2945,
+      "loss": 0,
+      "n": 10570,
+      "position": 2814,
+      "reject": 62
+     },
+     "reversed": {
+      "changed": 266,
+      "f1": 35.4835385,
+      "gain": 21,
+      "hit": 2903,
+      "loss": 63,
+      "n": 10570,
+      "position": 2772,
+      "reject": 62
+     },
+     "undirected": {
+      "changed": 351,
+      "f1": 36.4213805,
+      "gain": 76,
+      "hit": 2979,
+      "loss": 42,
+      "n": 10570,
+      "position": 2848,
+      "reject": 62
+     },
+     "withdraw": {
+      "changed": 0,
+      "f1": 35.9580933,
+      "gain": 0,
+      "hit": 2945,
+      "loss": 0,
+      "n": 10570,
+      "position": 2814,
+      "reject": 62
+     }
+    },
+    "triggered": {
+     "direct": {
+      "changed": 330,
+      "f1": 45.2951382,
+      "gain": 85,
+      "hit": 249,
+      "loss": 40,
+      "n": 732,
+      "position": 243,
+      "reject": 0
+     },
+     "exp": {
+      "changed": 58,
+      "f1": 36.6154679,
+      "gain": 10,
+      "hit": 207,
+      "loss": 7,
+      "n": 732,
+      "position": 202,
+      "reject": 0
+     },
+     "exp_both": {
+      "changed": 376,
+      "f1": 43.7961318,
+      "gain": 82,
+      "hit": 238,
+      "loss": 48,
+      "n": 732,
+      "position": 232,
+      "reject": 0
+     },
+     "exp_role": {
+      "changed": 375,
+      "f1": 44.0602483,
+      "gain": 85,
+      "hit": 241,
+      "loss": 48,
+      "n": 732,
+      "position": 235,
+      "reject": 0
+     },
+     "flow": {
+      "changed": 355,
+      "f1": 44.3968994,
+      "gain": 86,
+      "hit": 245,
+      "loss": 45,
+      "n": 732,
+      "position": 239,
+      "reject": 0
+     },
+     "literal": {
+      "changed": 182,
+      "f1": 39.1735723,
+      "gain": 40,
+      "hit": 220,
+      "loss": 24,
+      "n": 732,
+      "position": 214,
+      "reject": 0
+     },
+     "parent": {
+      "changed": 0,
+      "f1": 36.1061002,
+      "gain": 0,
+      "hit": 204,
+      "loss": 0,
+      "n": 732,
+      "position": 199,
+      "reject": 0
+     },
+     "reversed": {
+      "changed": 266,
+      "f1": 29.2535811,
+      "gain": 21,
+      "hit": 162,
+      "loss": 63,
+      "n": 732,
+      "position": 157,
+      "reject": 0
+     },
+     "undirected": {
+      "changed": 351,
+      "f1": 42.7959169,
+      "gain": 76,
+      "hit": 238,
+      "loss": 42,
+      "n": 732,
+      "position": 233,
+      "reject": 0
+     },
+     "withdraw": {
+      "changed": 0,
+      "f1": 36.1061002,
+      "gain": 0,
+      "hit": 204,
+      "loss": 0,
+      "n": 732,
+      "position": 199,
+      "reject": 0
+     }
+    }
+   },
+   "predictions": "942f5b4a0945c12566d7aebc02cbf59a5f71da486670519a9e3fff23d28a96bd",
+   "shared": {
+    "1_dbidaf": {
+     "context": 272,
+     "pair": 0,
+     "question": 0
+    },
+    "2_dbert": {
+     "context": 276,
+     "pair": 0,
+     "question": 0
+    },
+    "3_droberta": {
+     "context": 336,
+     "pair": 0,
+     "question": 0
+    },
+    "mlqa": {
+     "context": 0,
+     "pair": 0,
+     "question": 0
+    },
+    "squad": {
+     "context": 2067,
+     "pair": 10541,
+     "question": 10539
+    }
+   }
+  }
+ },
+ "withdrawals": {
+  "outside": 650,
+  "probes": 654,
+  "restored": 109,
+  "unexpected": 0,
+  "withdrawn": 4
+ },
+ "zip_sha256": "246e8089933d13007fe80684d5c5c0713d6834cf8b3b4a0ec7c66f0a0d2baac8"
+}
