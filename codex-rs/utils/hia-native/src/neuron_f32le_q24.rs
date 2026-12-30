@@ -19,3 +19,7 @@ pub fn neuron_f32le_q24(
 ) -> Result<u32, NativeAbiError> {
     crate::borrowed::invoke(codex_hia_neuron_f32le_q24, source, output, workspace)
 }
+
+#[cfg(test)]
+#[path = "neuron_f32le_q24_tests.rs"]
+mod tests;
