@@ -121,7 +121,10 @@ pub fn is_parser_error(mut error: &Error) -> bool {
                 error = inner;
             }
             Error::ExternalMessage { source, .. } => {
-                return matches!(source.as_ref(), serde_saphyr::ExternalMessageSource::Parser(_));
+                return matches!(
+                    source.as_ref(),
+                    serde_saphyr::ExternalMessageSource::Parser(_)
+                );
             }
             _ => return false,
         }

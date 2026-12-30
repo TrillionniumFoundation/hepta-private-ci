@@ -138,8 +138,14 @@ fn untrusted_metadata_rejects_tags_in_keys_roots_and_ignored_values() {
         "name: reviewer\n[non, string]: !metadata ignored",
         "name: reviewer\nextra: !<tag:example.com,2026:metadata> ignored",
     ] {
-        assert!(super::from_str_untrusted::<Metadata>(source).is_err(), "{source}");
-        assert!(super::from_slice_untrusted::<Metadata>(source.as_bytes()).is_err(), "{source}");
+        assert!(
+            super::from_str_untrusted::<Metadata>(source).is_err(),
+            "{source}"
+        );
+        assert!(
+            super::from_slice_untrusted::<Metadata>(source.as_bytes()).is_err(),
+            "{source}"
+        );
         assert!(super::validate_untrusted(source).is_err(), "{source}");
         assert!(super::scalar_mapping_untrusted(source).is_err(), "{source}");
     }

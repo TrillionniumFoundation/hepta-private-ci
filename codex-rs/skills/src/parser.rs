@@ -61,7 +61,8 @@ pub fn parse_skill_frontmatter_metadata(
             // or `argument-hint: <duration: e.g. 7d>`. Keep the repair line-oriented
             // so unrelated invalid YAML still surfaces.
             Some(repaired_frontmatter) => {
-                codex_utils_yaml::from_str_untrusted(&repaired_frontmatter).map_err(|_| original_error)
+                codex_utils_yaml::from_str_untrusted(&repaired_frontmatter)
+                    .map_err(|_| original_error)
             }
             None => Err(original_error),
         },

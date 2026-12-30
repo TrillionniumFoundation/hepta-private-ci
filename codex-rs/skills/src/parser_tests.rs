@@ -175,7 +175,10 @@ fn frontmatter_repair_does_not_quote_application_tags_or_anchors() {
         let source = format!("---\nname: reviewer\ndescription: {description}\n---\n");
         let error = parse_skill_frontmatter_metadata(&source, || "fallback".to_string())
             .expect_err("repair must preserve explicit YAML node properties");
-        assert!(matches!(error, super::SkillParseError::InvalidYaml(_)), "{source}");
+        assert!(
+            matches!(error, super::SkillParseError::InvalidYaml(_)),
+            "{source}"
+        );
     }
     let literal = parse_skill_frontmatter_metadata(
         "---\nname: reviewer\ndescription: '!secret Build for AWS: ECS'\n---\n",
@@ -199,17 +202,20 @@ fn frontmatter_repair_preserves_flow_structure_and_original_rejection() {
         "name: reviewer\ndescription: [key: value]",
         "name: reviewer\nargument-hint: <duration: e.g. 7d>\ndescription: [key: value]",
     ] {
-        let original_error = codex_utils_yaml::from_str_untrusted::<super::SkillFrontmatter>(
-            frontmatter,
-        )
-        .expect_err("original metadata must be rejected");
+        let original_error =
+            codex_utils_yaml::from_str_untrusted::<super::SkillFrontmatter>(frontmatter)
+                .expect_err("original metadata must be rejected");
         let source = format!("---\n{frontmatter}\n---\n");
         let error = parse_skill_frontmatter_metadata(&source, || "fallback".to_string())
             .expect_err("prose repair must not turn a rejected collection into trusted text");
         let super::SkillParseError::InvalidYaml(error) = error else {
             panic!("expected the original YAML error");
         };
-        assert_eq!(error.to_string(), original_error.to_string(), "{frontmatter}");
+        assert_eq!(
+            error.to_string(),
+            original_error.to_string(),
+            "{frontmatter}"
+        );
     }
 }
 
@@ -220,10 +226,9 @@ fn prose_repair_keeps_literal_flow_values_and_legacy_invalid_flow_text() {
         .expect("the ordinary prose requires quoting");
     assert!(repaired.contains("extra: ['!secret key: value']"));
     assert!(repaired.contains("tags: '[next,@supabase/ssr]'"));
-    let parsed = parse_skill_frontmatter_metadata(
-        &format!("---\n{frontmatter}\n---\n"),
-        || "fallback".to_string(),
-    )
+    let parsed = parse_skill_frontmatter_metadata(&format!("---\n{frontmatter}\n---\n"), || {
+        "fallback".to_string()
+    })
     .expect("literal tag text is not a YAML node property");
     assert_eq!(parsed.name, "reviewer");
     assert_eq!(parsed.description, "AWS: ECS");
