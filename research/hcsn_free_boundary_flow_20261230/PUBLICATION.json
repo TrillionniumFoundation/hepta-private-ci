@@ -32,7 +32,8 @@
     "core": "hcsn-fbd3-flow-20261230-v1",
     "sequence": "hcsn-fbd3-sequence-20261230-v1",
     "sensitivity": "hcsn-fbd3-sensitivity-20261230-v1",
-    "closed_loop": "hcsn-fbd3-closed-loop-20261230-v1"
+    "closed_loop": "hcsn-fbd3-closed-loop-20261230-v1",
+    "renewal_planned": "hcsn-fbd3-renewal-20261230-v1"
   },
   "main_updates": [
     {
@@ -160,7 +161,7 @@
     "scope": "CPU float64 fixed-N fixed-T external affine conservative rates. First-derivative numerical approximation of the ideal fixed discrete product only; two-state Taylor branch has a tiny real approximation seam and mass defect. No adaptive grid, state feedback, moving boundary, T derivative, arbitrary cross-call probability composition, strict floating gradient envelope, training or architecture advantage.",
     "github_actions_outcome": "not established by local or ROG qualification"
   },
-  "previous_integration_stage": "1723b90f414b6486651db56093838d5229920135",
+  "previous_integration_stage": "171a1df275f907bbf2e9b84e5f2d1b7dcfa2e729",
   "closed_loop_v1": {
     "stage": "one completed Colab qualification; source published before execution; six outputs and ten inputs verified",
     "source_directory": "tools/hcsn/closed_loop_flow_20261230",
@@ -232,5 +233,19 @@
       "native_kernels_and_scalar_arithmetic_not_separately_counted": true
     },
     "runtime_released": true
+  },
+  "closed_loop_tangent_error": {
+    "theory_sha256": "029b88a879ba246d8f80c7d98535d11e3c2f28b505fed257e38126757cafeb91",
+    "result_review_sha256": "baffdf2f91bb69356cf58fa8ab488be20543826cdb1f2b928dfaa21201a742e0",
+    "scope": "Explicit real-arithmetic finite-time error bound for complete p/q/W/H tangents, separately derived; not a new numerical qualification or a floating enclosure."
+  },
+  "renewal_boundary_v1": {
+    "stage": "frozen theory, source and qualification protocol before execution",
+    "protocol_sha256": "eb28426d6ac200a8a7067f388aed39d352cf986a551e3dd17da894a907d8f803",
+    "theory_sha256": "0e72d26a470d917448e92b8c9122842a9f7a39a2657be7e0d71880c64d6ecd3c",
+    "expected_checks": 568,
+    "numerical_runs": 0,
+    "request_id": "hcsn-fbd3-renewal-20261230-v1",
+    "scope": "Constant-window Brownian first-passage/reset expectation primitive and static boundary chain. No recurrent joint closure, moving-boundary dynamics, strict floating error enclosure, foundation-model quality, comparative training advantage or native HIA execution."
   }
 }

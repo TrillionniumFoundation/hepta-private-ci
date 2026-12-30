@@ -18,6 +18,8 @@ Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记�
 | 固定网格Torch autograd | [v2源码](../../tools/hcsn/torch_fixed_flow_v2_20261230/)、[实际结果](TORCH_FIXED_FLOW_RESULTS.v2.json) | 原失败保留，676项通过；固定外部速率的CPU一阶图 |
 | 有限闭环网络的数学合同 | [全局存在、可微与稳定条件](FINITE_NETWORK_CONTRACT.zh.md)、[独立审查](FINITE_NETWORK_REVIEW.zh.md) | 明确概率状态与记忆；条件性定理，未算作真实闭环运行 |
 | 两 cell 完整闭环实例 | [冻结源码与协议](../../tools/hcsn/closed_loop_flow_20261230/)、[独立数学审查](CLOSED_LOOP_THEORY_REVIEW.zh.md) | 固定金融双读出、显式恢复、12 个记忆坐标；单次 Colab 301 项通过，见 [实测](CLOSED_LOOP_RESULTS.zh.md) |
+| 连续与离散完整切向误差 | [显式有限时间界](CLOSED_LOOP_TANGENT_ERROR.zh.md) | 独立增广缺陷与混合项推导，覆盖 p/q/W/H；实数界，非浮点包含界 |
+| 实际首达、reset 与定长不应期 | [理论](RENEWAL_FREE_BOUNDARY.zh.md)、[源码](../../tools/hcsn/renewal_boundary_20261230/) | 固定窗的有限计数和、完整BP、边界链及单调反解；执行前冻结，尚无数值结果 |
 | 真实 HCSN 解码器域诊断 | [统一区间](NDU_DECODER_DOMAIN_DIAGNOSTIC.zh.md)、[目标依赖曲率](NDU_DECODER_TARGET_CURVATURE.zh.md) | 16 件已保存重建、匹配目标、有效 mask 和精确身份 |
 | 原目标下的真实末层编辑 | [运行器](../../tools/hcsn/wsp_speech_line_20261230/)、[原始结果](WSP_SPEECH_RESULTS.v1.json) | 冻结 ridge/GD/零/均值比较及完整 checkpoint 回放 |
 
@@ -268,6 +270,12 @@ Call 朝更大安全距离驱动，不等于把状态拉回静息点。当 A 随
 最有信息量的后续实验应使用完整连续输入轨迹划分留出，比较粗冻结/有界传播是否改变动作与收益；内容任务先固定强简单条件均值，让 HX/theta 学动态残差，并用无状态、打乱状态、相同特征 GD 和学习表示的强基线做对照。当前 Alice/Oz 已反复查看，应采用新的冻结留出。
 
 ## 7. 重放与文件身份
+
+两 cell 的实际301项结果已完成[独立只读重算](CLOSED_LOOP_RESULT_REVIEW.zh.md)，保存的轨迹、切向、通量与汇总逐项一致。另从增广冻结插值独立推导完整切向的有限时间一阶误差界，保留全部记忆及基状态变化的混合导数项；没有对状态误差界直接求导，也没有把该新解析界加入旧301项的数值计数。[新切向界](CLOSED_LOOP_TANGENT_ERROR.zh.md)
+
+进一步建立常参数 Brownian 首达、固定 reset 和确定不应期的更新成分。第 n 次事件的概率为 F(nx,T−(n−1)r)，有限观察窗下给出精确有限和与光滑期望读出；静态边界通过 log(Vreset/B) 保留六参数链。期望计数对独立漂移严格单调，可以先做标量反解，再在冻结特征可达与保护约束成立时编程权重。当前数值原型只做四个已知漂移的合成反演控制，所有前向费用计数。其568项协议已完成静态审查并冻结，但尚未执行；[执行计划](RENEWAL_EXECUTION_PLAN.v1.json)、[静态审查](RENEWAL_SOURCE_REVIEW.zh.md)区分数学、数值和费用范围。
+
+这条更新模型与前面的三态指数恢复闭环各自有明确状态；完整更新流从零先上升，不能直接当作全时间正衰减谱混合。theta 的半阶关联由临界长期尾另行证明，任意移动边界和跨 cell 未重置记忆需保留增强状态。[完整推导](RENEWAL_FREE_BOUNDARY.zh.md)
 
 从同时包含三个模块的仓库 ref 执行：
 
