@@ -404,6 +404,11 @@ fn indeterminate_outcomes_reconcile_without_redispatch_or_leaked_capacity() {
 fn revalidated_durable_run_start_uses_admitted_source_identity_and_exact_fence() {
     let id = |value: &str| StableId::new(value).expect("stable id");
     let d = |value: &str| Digest32::of_bytes(value.as_bytes());
+    let started_at_unix_micros = 100_000_u64;
+    let total_budget_micros = 9_900_001_u64;
+    let original_deadline_unix_micros = started_at_unix_micros
+        .checked_add(total_budget_micros)
+        .expect("original admission deadline");
     let record = RunStartRecordV1 {
         authentication: RunStartAuthenticationV1 {
             issuer_id: id("issuer.1"),
@@ -422,8 +427,8 @@ fn revalidated_durable_run_start_uses_admitted_source_identity_and_exact_fence()
             supplied_source_digest: d("supplied-source"),
             intent_digest: d("intent"),
             admitted_source_digest: d("admitted-source"),
-            observed_at_unix_micros: 100_000,
-            deadline_unix_micros: 10_000_001,
+            observed_at_unix_micros: started_at_unix_micros,
+            deadline_unix_micros: original_deadline_unix_micros,
             authority: AuthorityPosture::DENY_ALL,
         },
         disposition: RunStartObjectiveDispositionV1::Compiled,
@@ -459,7 +464,19 @@ fn revalidated_durable_run_start_uses_admitted_source_identity_and_exact_fence()
         current.snapshot.fence_digest,
         record.snapshot.fence_digest.to_string()
     );
-    assert_eq!(current.snapshot.deadline_ms, 10_001);
+    let deadline_ms = current.snapshot.deadline_ms;
+    let represented_deadline_unix_micros = deadline_ms.checked_mul(1_000).unwrap();
+    // Millisecond conversion must never extend the original start + total budget.
+    assert!(represented_deadline_unix_micros <= original_deadline_unix_micros);
+    assert_eq!(
+        original_deadline_unix_micros - represented_deadline_unix_micros,
+        1
+    );
+    assert_eq!(retained.deadline_ms, deadline_ms);
+    assert_eq!(coordinator.expire_deadlines(deadline_ms), Ok(1));
+    let expired = coordinator.run("run.durable").expect("expired run retained");
+    assert_eq!(expired.phase, RunPhase::Cancelled);
+    assert_eq!(expired.cancel_reason.as_deref(), Some("deadline_elapsed"));
 }
 
 #[test]
