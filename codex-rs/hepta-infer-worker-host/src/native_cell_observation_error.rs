@@ -1,0 +1,83 @@
+//! Failure accounting for the explicit Native Cell observation adapter.
+use std::fmt;
+
+use codex_hepta_memory::CognitiveStoreError;
+use codex_hepta_neuron::SharedEncoderError;
+use codex_hepta_neuron::TrajectoryHeadErrorV1;
+
+use super::super::NativeTurnReplayErrorV1;
+
+/// One call to the existing Encoder owner, not a count of provider GPU kernels,
+/// billing or full preprocessing. A rejected driver can still have incurred work.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct NativeCellEncoderAttemptV1 {
+    pub owner_calls: u64,
+    pub elapsed_micros: u64,
+    pub input_bytes: u64,
+}
+
+#[derive(Debug)]
+pub enum NativeCellObservationErrorV1 {
+    Binding(&'static str),
+    Clock,
+    Encoding(serde_json::Error),
+    Replay(NativeTurnReplayErrorV1),
+    Source(CognitiveStoreError),
+    Encoder(SharedEncoderError),
+    Trajectory(TrajectoryHeadErrorV1),
+    AfterEncoder {
+        cost: NativeCellEncoderAttemptV1,
+        source: Box<NativeCellObservationErrorV1>,
+    },
+}
+
+impl NativeCellObservationErrorV1 {
+    pub fn encoder_attempt(&self) -> Option<&NativeCellEncoderAttemptV1> {
+        match self {
+            Self::AfterEncoder { cost, .. } => Some(cost),
+            _ => None,
+        }
+    }
+}
+
+impl fmt::Display for NativeCellObservationErrorV1 {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Binding(reason) => write!(f, "Native Cell binding: {reason}"),
+            Self::Clock => f.write_str("Native Cell clock unavailable"),
+            Self::Encoding(source) => write!(f, "Native Cell encoding: {source}"),
+            Self::Replay(source) => write!(f, "Native Cell Replay: {source}"),
+            Self::Source(source) => write!(f, "Native Cell source: {source}"),
+            Self::Encoder(source) => write!(f, "Native Cell Encoder: {source}"),
+            Self::Trajectory(source) => write!(f, "Native Cell trajectory: {source}"),
+            Self::AfterEncoder { source, .. } => write!(f, "Native Cell after Encoder work: {source}"),
+        }
+    }
+}
+
+impl std::error::Error for NativeCellObservationErrorV1 {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::Encoding(source) => Some(source),
+            Self::Replay(source) => Some(source),
+            Self::Source(source) => Some(source),
+            Self::Encoder(source) => Some(source),
+            Self::Trajectory(source) => Some(source),
+            Self::AfterEncoder { source, .. } => Some(source.as_ref()),
+            Self::Binding(_) | Self::Clock => None,
+        }
+    }
+}
+
+impl From<serde_json::Error> for NativeCellObservationErrorV1 {
+    fn from(source: serde_json::Error) -> Self { Self::Encoding(source) }
+}
+impl From<NativeTurnReplayErrorV1> for NativeCellObservationErrorV1 {
+    fn from(source: NativeTurnReplayErrorV1) -> Self { Self::Replay(source) }
+}
+impl From<CognitiveStoreError> for NativeCellObservationErrorV1 {
+    fn from(source: CognitiveStoreError) -> Self { Self::Source(source) }
+}
+impl From<TrajectoryHeadErrorV1> for NativeCellObservationErrorV1 {
+    fn from(source: TrajectoryHeadErrorV1) -> Self { Self::Trajectory(source) }
+}
