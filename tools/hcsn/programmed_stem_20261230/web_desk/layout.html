@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src blob:; form-action 'none'; base-uri 'none'">
+<title>Hepta · HCSN 局部权重编辑台</title>
+<style>
+:root{--ink:#112d32;--accent:#086851;--line:#ccd8d4;--dim:#496762;--paper:#f5f6f1;--rust:#a13a18;--mint:#daede4;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+main,header,footer{width:min(1190px,94%);margin:auto}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+header b{font-weight:800;letter-spacing:.16em}header span,small,.sub{color:var(--dim);font-size:14px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,45px);font-weight:610;letter-spacing:-.04em;line-height:1.22}
+h2{font-size:19px;font-weight:670}h3{font-size:15px;font-weight:650}
+.hero{padding:28px 0 24px}.hero p{margin-top:10px;color:var(--dim);max-width:830px}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:18px;align-items:start}
+section,.panel{border:1px solid var(--line);border-radius:18px;padding:22px;background:white;min-width:0}
+.block{display:grid;gap:14px}
+.index{font:13px ui-monospace,monospace;letter-spacing:.08em;color:var(--accent);margin-right:9px}
+.tag{display:inline-flex;gap:9px;align-items:center;background:var(--mint);color:#18543e;padding:4px 11px;font-weight:630;border-radius:999px;font-size:13px}
+.warn{background:#ffeddf;color:var(--rust)}
+button,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:white}
+button{cursor:pointer;line-height:1.4;font-size:15px;font-weight:590;min-height:42px}
+button:disabled{opacity:.5;cursor:default}
+button:not(:disabled):hover{border-color:var(--accent);background:var(--mint);color:var(--accent)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c27a08;outline-offset:2px}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#examples{display:flex;flex-wrap:wrap;gap:7px}
+#examples button{font-size:14px;padding:6px 11px;min-height:36px}
+textarea,input{width:100%;resize:vertical;line-height:1.45}
+textarea{font-size:18px;background:#fafbf9}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.value{padding:17px 14px;min-width:0;background:#f2f5f3;border-radius:12px}
+.value:last-child{background:var(--mint)}
+.value strong{display:block;font-size:clamp(20px,2.5vw,31px);line-height:1.35;margin:6px 0 9px;overflow-wrap:anywhere}
+.value small,.value code{display:block;font-size:12px}
+#reason{color:var(--rust);font-size:14px}
+#path{display:flex;align-items:center;flex-wrap:wrap;gap:8px;overflow-wrap:anywhere}
+#path span{font-weight:630}
+#path small{font-weight:550;color:var(--accent)}
+#path small::after{content:' →'}
+#reason:empty,#path:empty{display:none}
+hr{border:0;border-top:1px solid var(--line);margin:2px 0}
+canvas{display:block;width:100%;height:auto;background:#f6f7f3;border-radius:10px}
+[hidden]{display:none!important}
+figure{margin:0;min-width:0}figcaption{font-size:13px;color:var(--dim);margin:0 0 5px}
+audio{display:block;width:100%;height:40px;margin-top:5px}
+.panel{background:#183b3c;color:#f7fbf7;border-color:#183b3c}.panel .sub,.panel small,.panel .index{color:#c8dfda}
+.panel .primary{background:#beefc7;color:#153e30;border-color:#beefc7}
+.panel input,.panel button{color:#183b3c}.panel button:not(.primary){background:transparent;color:white;border-color:#829c9b}
+.panel label span{display:block;font-size:14px;margin:0 0 6px}
+#edge{font:600 21px/1.35 system-ui;overflow-wrap:anywhere}
+code{font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+#events{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+#events li{display:grid;gap:3px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+#events li:first-child{color:var(--accent)}
+summary{cursor:pointer;font-weight:620}details p{margin-top:10px;font-size:14px}
+footer{font-size:14px;margin:20px auto 32px;color:var(--dim)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.grid>div{display:contents}.query{order:1}.panel{order:2}.media{order:3}.audit{order:4}.how{order:5}.hero{padding:20px 0}section,.panel{padding:15px;border-radius:12px}.value{padding:11px}#examples button{min-height:42px}.pair{gap:7px}header{gap:6px}}
+</style>
+</head>
+<body>
+<header><b>HEPTA　/　HCSN</b><span>离线实验 · 合成事实 · 无设备权限</span></header>
+<main>
+<div class="hero"><h1>改一条事实，检查整条推理路径</h1>
+<p>父细胞保留原始权重。给子细胞更换一位首席执行官，观察多跳答案、笔迹和声音如何变化，再撤回并核对版本。</p></div>
+<div id="loading" role="status">正在校验内嵌权重…</div>
+<div class="grid" hidden id="desk">
+<div class="block">
+<section class="query block">
+<div class="row"><h2><span class="index">01</span>并排提问</h2><span id="status" class="tag"></span></div>
+<div id="examples" role="group" aria-label="选择实验问题"></div>
+<textarea id="text" rows="2" maxlength="260" aria-label="输入中英文问题" spellcheck="false"></textarea>
+<div class="row"><small>选择示例可直接运行。自填问题限示例句式。</small><button class="primary" id="run">核对答案</button></div>
+<div class="pair" aria-live="polite">
+<div class="value"><small>父细胞 · 只读</small><strong id="father"></strong><code id="root"></code></div>
+<div class="value"><small id="lane">工作副本</small><strong id="current"></strong><code id="weight"></code></div>
+</div>
+<div id="path" aria-label="通过核验的路径"></div>
+<p id="reason"></p>
+</section>
+<section class="media block">
+<div class="row"><h2><span class="index">03</span>输出同一条判决</h2><small id="frame"></small></div>
+<p id="noMedia" hidden>当前名称不在输出字符表内。已清除旧载荷，仅保留文字。</p>
+<div class="block" id="tracks">
+<figure><figcaption>笔迹 · 两端的橙色符号标识判决状态</figcaption><canvas width="1300" height="192" id="ink" aria-label="笔迹序列"></canvas></figure>
+<div class="pair">
+<figure><figcaption>音码振幅</figcaption><canvas width="600" height="112" id="audio"></canvas></figure>
+<figure><figcaption>触觉强度 · 仅显示</figcaption><canvas width="600" height="112" id="touch"></canvas></figure>
+</div>
+<div><h3>机器音码</h3><audio id="tone" controls preload="none" aria-label="音码"></audio></div>
+</div>
+<hr>
+<div><div class="row"><h3>英语合成语音</h3><button id="say">生成语音</button></div>
+<audio id="voice" controls hidden aria-label="合成英语"></audio></div>
+<p class="sub" id="voiceNote"></p>
+</section>
+</div>
+<div class="block">
+<section class="panel block">
+<div class="row"><h2><span class="index">02</span>局部权重编辑</h2><span id="revision" class="tag"></span></div>
+<small>Lumen Works　/　首席执行官　P169</small>
+<div id="edge"></div>
+<label><span>新姓名 · 2 至 3 个英文单词</span><input id="replacement" value="Rowan Sky" maxlength="32" autocomplete="off" spellcheck="false"></label>
+<div class="row"><button class="primary" id="edit">授权本次本地编辑</button><button id="undo" disabled>撤回上次编辑</button></div>
+<p class="sub">每次只写工作副本。先检查目标与五个保留问题，再验证规范路径。刷新页面会清除全部更改。</p>
+</section>
+<section class="audit block"><h2><span class="index">04</span>核对编辑记录</h2>
+<ol id="events" aria-live="polite"></ol>
+<details><summary>当前完整版本号</summary><p><code id="fullId"></code></p></details>
+</section>
+<section class="how block">
+<details open><summary>如何读这些结果</summary>
+<p>问答核用手写的时域门、F32 读出和稀疏关系权重生成候选。只在请求关系、返回关系及逐跳事实相符时显示名称。蓝绿色表示候选通过内部核验，现实身份没有得到确认。</p>
+<p>音码、笔迹、触觉和矢量轨道编码的是符号。声音按需合成，支持 14 个英文名称及部分提示。英语中的 Maybe 可能漏听，请同时查看文字状态。</p>
+<p>这是有限词表与关系图实验。不能由演示推出开放问答、真人语音质量、全模态生成或自主操作设备能力。这里没有网络请求、麦克风录音、系统动作或外部权重写入。</p>
+</details>
+</section>
+</div>
+</div></main>
+<footer>Hepta Neuron × Hepta Cell　·　浏览器本地执行　·　未启用任何外部操作</footer>
+<script>
+__ENGINE__
+</script>
+</body>
+</html>

@@ -1,0 +1,2759 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src blob:; form-action 'none'; base-uri 'none'">
+<title>Hepta · HCSN 局部权重编辑台</title>
+<style>
+:root{--ink:#112d32;--accent:#086851;--line:#ccd8d4;--dim:#496762;--paper:#f5f6f1;--rust:#a13a18;--mint:#daede4;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+main,header,footer{width:min(1190px,94%);margin:auto}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+header b{font-weight:800;letter-spacing:.16em}header span,small,.sub{color:var(--dim);font-size:14px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,45px);font-weight:610;letter-spacing:-.04em;line-height:1.22}
+h2{font-size:19px;font-weight:670}h3{font-size:15px;font-weight:650}
+.hero{padding:28px 0 24px}.hero p{margin-top:10px;color:var(--dim);max-width:830px}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:18px;align-items:start}
+section,.panel{border:1px solid var(--line);border-radius:18px;padding:22px;background:white;min-width:0}
+.block{display:grid;gap:14px}
+.index{font:13px ui-monospace,monospace;letter-spacing:.08em;color:var(--accent);margin-right:9px}
+.tag{display:inline-flex;gap:9px;align-items:center;background:var(--mint);color:#18543e;padding:4px 11px;font-weight:630;border-radius:999px;font-size:13px}
+.warn{background:#ffeddf;color:var(--rust)}
+button,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:white}
+button{cursor:pointer;line-height:1.4;font-size:15px;font-weight:590;min-height:42px}
+button:disabled{opacity:.5;cursor:default}
+button:not(:disabled):hover{border-color:var(--accent);background:var(--mint);color:var(--accent)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c27a08;outline-offset:2px}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#examples{display:flex;flex-wrap:wrap;gap:7px}
+#examples button{font-size:14px;padding:6px 11px;min-height:36px}
+textarea,input{width:100%;resize:vertical;line-height:1.45}
+textarea{font-size:18px;background:#fafbf9}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.value{padding:17px 14px;min-width:0;background:#f2f5f3;border-radius:12px}
+.value:last-child{background:var(--mint)}
+.value strong{display:block;font-size:clamp(20px,2.5vw,31px);line-height:1.35;margin:6px 0 9px;overflow-wrap:anywhere}
+.value small,.value code{display:block;font-size:12px}
+#reason{color:var(--rust);font-size:14px}
+#path{display:flex;align-items:center;flex-wrap:wrap;gap:8px;overflow-wrap:anywhere}
+#path span{font-weight:630}
+#path small{font-weight:550;color:var(--accent)}
+#path small::after{content:' →'}
+#reason:empty,#path:empty{display:none}
+hr{border:0;border-top:1px solid var(--line);margin:2px 0}
+canvas{display:block;width:100%;height:auto;background:#f6f7f3;border-radius:10px}
+[hidden]{display:none!important}
+figure{margin:0;min-width:0}figcaption{font-size:13px;color:var(--dim);margin:0 0 5px}
+audio{display:block;width:100%;height:40px;margin-top:5px}
+.panel{background:#183b3c;color:#f7fbf7;border-color:#183b3c}.panel .sub,.panel small,.panel .index{color:#c8dfda}
+.panel .primary{background:#beefc7;color:#153e30;border-color:#beefc7}
+.panel input,.panel button{color:#183b3c}.panel button:not(.primary){background:transparent;color:white;border-color:#829c9b}
+.panel label span{display:block;font-size:14px;margin:0 0 6px}
+#edge{font:600 21px/1.35 system-ui;overflow-wrap:anywhere}
+code{font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+#events{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+#events li{display:grid;gap:3px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+#events li:first-child{color:var(--accent)}
+summary{cursor:pointer;font-weight:620}details p{margin-top:10px;font-size:14px}
+footer{font-size:14px;margin:20px auto 32px;color:var(--dim)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.grid>div{display:contents}.query{order:1}.panel{order:2}.media{order:3}.audit{order:4}.how{order:5}.hero{padding:20px 0}section,.panel{padding:15px;border-radius:12px}.value{padding:11px}#examples button{min-height:42px}.pair{gap:7px}header{gap:6px}}
+</style>
+</head>
+<body>
+<header><b>HEPTA　/　HCSN</b><span>离线实验 · 合成事实 · 无设备权限</span></header>
+<main>
+<div class="hero"><h1>改一条事实，检查整条推理路径</h1>
+<p>父细胞保留原始权重。给子细胞更换一位首席执行官，观察多跳答案、笔迹和声音如何变化，再撤回并核对版本。</p></div>
+<div id="loading" role="status">正在校验内嵌权重…</div>
+<div class="grid" hidden id="desk">
+<div class="block">
+<section class="query block">
+<div class="row"><h2><span class="index">01</span>并排提问</h2><span id="status" class="tag"></span></div>
+<div id="examples" role="group" aria-label="选择实验问题"></div>
+<textarea id="text" rows="2" maxlength="260" aria-label="输入中英文问题" spellcheck="false"></textarea>
+<div class="row"><small>选择示例可直接运行。自填问题限示例句式。</small><button class="primary" id="run">核对答案</button></div>
+<div class="pair" aria-live="polite">
+<div class="value"><small>父细胞 · 只读</small><strong id="father"></strong><code id="root"></code></div>
+<div class="value"><small id="lane">工作副本</small><strong id="current"></strong><code id="weight"></code></div>
+</div>
+<div id="path" aria-label="通过核验的路径"></div>
+<p id="reason"></p>
+</section>
+<section class="media block">
+<div class="row"><h2><span class="index">03</span>输出同一条判决</h2><small id="frame"></small></div>
+<p id="noMedia" hidden>当前名称不在输出字符表内。已清除旧载荷，仅保留文字。</p>
+<div class="block" id="tracks">
+<figure><figcaption>笔迹 · 两端的橙色符号标识判决状态</figcaption><canvas width="1300" height="192" id="ink" aria-label="笔迹序列"></canvas></figure>
+<div class="pair">
+<figure><figcaption>音码振幅</figcaption><canvas width="600" height="112" id="audio"></canvas></figure>
+<figure><figcaption>触觉强度 · 仅显示</figcaption><canvas width="600" height="112" id="touch"></canvas></figure>
+</div>
+<div><h3>机器音码</h3><audio id="tone" controls preload="none" aria-label="音码"></audio></div>
+</div>
+<hr>
+<div><div class="row"><h3>英语合成语音</h3><button id="say">生成语音</button></div>
+<audio id="voice" controls hidden aria-label="合成英语"></audio></div>
+<p class="sub" id="voiceNote"></p>
+</section>
+</div>
+<div class="block">
+<section class="panel block">
+<div class="row"><h2><span class="index">02</span>局部权重编辑</h2><span id="revision" class="tag"></span></div>
+<small>Lumen Works　/　首席执行官　P169</small>
+<div id="edge"></div>
+<label><span>新姓名 · 2 至 3 个英文单词</span><input id="replacement" value="Rowan Sky" maxlength="32" autocomplete="off" spellcheck="false"></label>
+<div class="row"><button class="primary" id="edit">授权本次本地编辑</button><button id="undo" disabled>撤回上次编辑</button></div>
+<p class="sub">每次只写工作副本。先检查目标与五个保留问题，再验证规范路径。刷新页面会清除全部更改。</p>
+</section>
+<section class="audit block"><h2><span class="index">04</span>核对编辑记录</h2>
+<ol id="events" aria-live="polite"></ol>
+<details><summary>当前完整版本号</summary><p><code id="fullId"></code></p></details>
+</section>
+<section class="how block">
+<details open><summary>如何读这些结果</summary>
+<p>问答核用手写的时域门、F32 读出和稀疏关系权重生成候选。只在请求关系、返回关系及逐跳事实相符时显示名称。蓝绿色表示候选通过内部核验，现实身份没有得到确认。</p>
+<p>音码、笔迹、触觉和矢量轨道编码的是符号。声音按需合成，支持 14 个英文名称及部分提示。英语中的 Maybe 可能漏听，请同时查看文字状态。</p>
+<p>这是有限词表与关系图实验。不能由演示推出开放问答、真人语音质量、全模态生成或自主操作设备能力。这里没有网络请求、麦克风录音、系统动作或外部权重写入。</p>
+</details>
+</section>
+</div>
+</div></main>
+<footer>Hepta Neuron × Hepta Cell　·　浏览器本地执行　·　未启用任何外部操作</footer>
+<script>
+'use strict';
+const {makeOrgan}=(()=>{
+// Pure ES module. No I/O. Source snapshot 7c018d0cb290018b07071c8dcf76dd660d580ada.
+// Program rules from fact_port/{kernel,serve}.py, fact_world/worlds.py,
+// fact_scope/{scope.py,clauses.txt}, fact_decision/features.py,
+// fact_path/{graph.py,model.py,cues.txt,names.txt,NATIVE.json} and stem_capacity/bank.py.
+// makeOrgan(JSON.parse(modelText)).dispatch({op:"state",lane:"parent"}) is synchronous.
+// Supply plain JSON values. After parsing, duplicate keys and number spellings cannot be audited.
+// Only the fact interface is supported. No seed subprocess, I/O, origin authentication or device access.
+// This is a JS implementation of the F32 equations and integer masks, not native HIA or BLAS.
+// HEAT is the upstream 65-entry temporal.both impulse response, not a table of answers.
+// Unicode lowercase + normalization approximates Python casefold outside the supported examples.
+const stringify = JSON.stringify;
+function need(ok) { if (!ok) throw new TypeError("fact profile"); }
+const own = (obj,k) => Object.prototype.hasOwnProperty.call(obj,k);
+const plain = x => x!==null && typeof x==="object" && !Array.isArray(x)
+    && (Object.getPrototypeOf(x)===Object.prototype || Object.getPrototypeOf(x)===null);
+const shape = (o,keys) => plain(o) && Object.keys(o).length===keys.length && keys.every(k=>own(o,k));
+const utf8 = s => {
+  const b=[];
+  for(const ch of s) {
+    const c=ch.codePointAt(0);
+    if (c<128) b.push(c);
+    else if(c<2048) b.push(192|(c>>6),128|(c&63));
+    else if(c<65536) {need(c<0xd800||c>0xdfff);b.push(224|(c>>12),128|((c>>6)&63),128|(c&63))}
+    else b.push(240|(c>>18),128|((c>>12)&63),128|((c>>6)&63),128|(c&63));
+  }
+  return b;
+};
+function clean(s,n) {
+  need(typeof s==="string" && s.length>0 && s.length<=n && s.trim()===s);
+  need(!/[\p{C}\p{Z}]/u.test(s.replace(/ /g,"")) && utf8(s).length<=n);
+  return s;
+}
+
+// SHA-256 of canonical short UTF-8 model and lexicon records for Python state-id interoperability.
+// This is a local identity check, not an authorization token.
+const RK=[
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function digest(s) {
+  const data=utf8(s),n=data.length;
+  need(n<=8388608);
+  data.push(128);
+  while(data.length%64!==56)data.push(0);
+  data.push(0,0,0,0,n>>>21,(n>>>13)&255,(n>>>5)&255,(n<<3)&255);
+  const h=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+    0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  const r=(x,n)=>x>>>n|x<<(32-n),w=new Uint32Array(64);
+  for(let k=0;k<data.length;k+=64){
+    for(let j=0;j<16;j++){
+      const t=k+j*4;
+      w[j]=data[t]<<24|data[t+1]<<16|data[t+2]<<8|data[t+3];
+    }
+    for(let j=16;j<64;j++){
+      const a=w[j-15],b=w[j-2];
+      w[j]=w[j-16]+(r(a,7)^r(a,18)^a>>>3)+w[j-7]+(r(b,17)^r(b,19)^b>>>10);
+    }
+    let [a,b,c,d,e,f,g,l]=h;
+    for(let j=0;j<64;j++){
+      const s1=r(e,6)^r(e,11)^r(e,25),s0=r(a,2)^r(a,13)^r(a,22);
+      const t=l+s1+((e&f)^(~e&g))+RK[j]+w[j];
+      const u=s0+((a&b)^(b&c)^(c&a));
+      l=g;g=f;f=e;e=(d+t)>>>0;d=c;c=b;b=a;a=(t+u)>>>0;
+    }
+    const last=[a,b,c,d,e,f,g,l];
+    for(let i=0;i<8;i++)h[i]+=last[i];
+  }
+  return Array.from(h,x=>x.toString(16).padStart(8,"0")).join("");
+}
+
+const ALPHABET="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+function decodeHead(s) {
+  need(typeof s==="string" && s.length===10924 && s.endsWith("="));
+  const buf=new ArrayBuffer(8192),out=new Uint8Array(buf);
+  let bits=0,x=0,pos=0;
+  for(let i=0;i<s.length-1;i++){
+    const v=ALPHABET.indexOf(s[i]);need(v>=0);
+    x=x*64+v;bits+=6;
+    if(bits>=8){bits-=8;out[pos++]=x>>bits;x&=(1<<bits)-1}
+  }
+  need(pos===8192 && bits===2 && x===0);
+  const view=new DataView(buf);
+  const weights=new Float32Array(2048);
+  for(let i=0;i<weights.length;i++){
+    weights[i]=view.getFloat32(i*4,true);
+    need(Number.isFinite(weights[i]));
+  }
+  return weights;
+}
+
+// Two physical events. Tied drive rows and seven bipolar query axes are expanded
+// mathematically; every unshared output coefficient is read. Math.fround marks F32 steps.
+const f=Math.fround, add=(x,y)=>f(f(x)+f(y)),mul=(x,y)=>f(f(x)*f(y)),
+      exp32=x=>f(Math.exp(x)),em1=x=>f(Math.expm1(x)),div=(x,y)=>f(f(x)/f(y));
+function flow(drive,dt,b,a) {
+  const z=add(.825,-drive),y=Math.max(0,z),r=exp32(-y),d=-em1(-y),r2=mul(r,r);
+  const u1=mul(469/2474,add(2,r));
+  const u2=mul(2944/11133,add(add(3,mul(2,r)),r2));
+  const c=add(mul(mul(d,d),add(u1,u2)),mul(640/3711,add(mul(mul(y,r2),r2),-d)));
+  const p=mul(add(1,mul(3,y)),exp32(mul(-3,y)));
+  const h=z>=0?mul(add(.625,mul(.5,y)),r2):add(1,-mul(.375,exp32(mul(2,z))));
+  const lam=add(.5,h),eq=div(.5,lam),clip=v=>Math.max(0,Math.min(1,v));
+  const steady=div(add(add(mul(3,clip(c)),mul(9,clip(p))),mul(mul(4,eq),h)),16);
+  const db=exp32(mul(-.75,dt)),da=exp32(mul(-lam,dt)),gap=mul(add(lam,-.75),dt);
+  const g0=Math.abs(gap)<1e-4 ?
+    mul(db,add(1,mul(gap,add(-.5,mul(gap,add(1/6,-div(gap,24))))))) :
+    mul(gap>=0?db:da,div(-em1(-Math.abs(gap)),Math.abs(gap)));
+  const g=mul(mul(.1875,h),mul(dt,g0));
+  return [
+    add(add(mul(db,b),mul(g,a)),add(mul(-em1(mul(-.75,dt)),steady),-mul(g,eq))),
+    add(mul(da,a),mul(-em1(mul(-lam,dt)),eq))
+  ];
+}
+function headEngine(base64){
+  const w=decodeHead(base64);
+  const d=2048,scale=f(1/Math.sqrt(30)),ln=Math.log(128);
+  const norm=v=>div(1,Math.sqrt(add(v/d,1e-6)));
+  const dt=add(.05,div(.95,add(1,exp32(-f(Math.log((.35-.05)/(1-.35)))))));
+  const drive=mul(f(.8*Math.sqrt(1/d+1e-6)),norm(1));
+  const boundary=[0,drive].map(x=>{
+    const [b,a]=flow(x,dt,.5,.5);
+    const [last]=flow(0,dt,b,a);
+    return mul(6,add(last,-.375));
+  });
+  const strength=mul(f(ln*Math.sqrt(7/d+1e-6)),norm(7));
+  const logistic=Float32Array.from({length:128},(_,distanceMask)=>{
+    let v=0;
+    for(let k=0;k<7;k++)v=add(v,(distanceMask&(1<<k))?-strength:strength);
+    return div(1,add(1,exp32(-add(v,f(-6*ln)))));
+  });
+  function score(i,j) {
+    let sum=0;
+    for(let group=0;group<16;group++){
+      const b=boundary[+(i===group)];
+      for(let k=0;k<128;k++)sum=f(sum+f(w[128*group+k]*f(b*logistic[j^k])));
+    }
+    return f(scale*sum);
+  }
+  let min=Infinity,max=0,positive=0;
+  for(let i=0;i<16;i++)for(let j=0;j<128;j++){
+    const s=score(i,j),v=Math.abs(s);
+    need(v>.94 && v<2);
+    min=Math.min(min,v);max=Math.max(max,v);positive+=+(s>0);
+  }
+  return {score,diagnostic:{rows:16,columns:128,min,max,positive,dt,boundary}};
+}
+// Optional diagnostic for a model integrator, not a second decision path.
+function inspectHead(data, before) {
+  const current=headEngine(data.head),summary=current.diagnostic;
+  if(before===undefined)return summary;
+  const source=headEngine(before.head),columns=new Set();
+  let changedSigns=0,outsideScope=0;
+  for(let i=0;i<16;i++)for(let j=0;j<128;j++){
+    const old=source.score(i,j)>0,after=current.score(i,j)>0;
+    if(old!==after){changedSigns++;columns.add(j)}
+    if(after!==Boolean(old&&(i&1)&&(j&4)))outsideScope++;
+  }
+  return {...summary,changedSigns,changedColumns:columns.size,outsideScope};
+}
+
+const HEAT=[1024,902,770,650,546,457,382,319,267,224,188,159,134,114,97,83,71,62,54,47,41,37,33,29,27,24,22,20,19,17,16,15,14,13,13,12,11,11,10,10,10,9,9,8,8,8,8,7,7,7,7,6,6,6,6,6,6,5,5,5,5,5,5,5,5];
+const ZH=new Map([
+  ["作者",[50,"author"]],["开发者",[178,"developer"]],["雇主",[108,"employer"]],
+  ["首席执行官",[169,"CEO"]],["总部",[159,"headquarters"]],["所在国",[17,"country"]],
+  ["首都",[36,"capital"]],["国籍",[27,"citizenship"]],["货币",[38,"currency"]],
+  ["官方语言",[37,"official language"]],["所在洲",[30,"continent"]]
+]);
+function words(s){
+  return s.toLowerCase().replaceAll("ß","ss").replaceAll("ς","σ")
+    .normalize("NFKD").replace(/\p{M}/gu,"").match(/[\p{L}\p{N}]+/gu)||[];
+}
+const lineRows=s=>s.trim().split("\n").map(x=>x.split("|"));
+const aliases=new Map(),cues=new Map();
+for(const [x,...ys] of lineRows("United States of America|USA|U.S.A.|US|U.S.|United States\nUnited Kingdom|UK|U.K.|Britain|Great Britain|United Kingdom of Great Britain and Northern Ireland\nCzech Republic|Czechia\nTurkey|Türkiye\nRussia|Russian Federation\nChina|People's Republic of China|PRC\nSouth Korea|Republic of Korea\nNorth Korea|Democratic People's Republic of Korea\nEast Timor|Timor-Leste\nBahamas|the Bahamas\nGambia|the Gambia\nIvory Coast|Côte d'Ivoire\nUnited Arab Emirates|UAE\nGermany|Federal Republic of Germany\nMyanmar|Burma\nIran|Islamic Republic of Iran\nCape Verde|Cabo Verde\nNorth Macedonia|Republic of Macedonia\nMicronesia|Federated States of Micronesia\nWashington D.C.|Washington DC\nKyiv|Kiev\nEswatini|Swaziland"))
+  for(const y of ys)aliases.set(words(y).join(" "),words(x).join(" "));
+function key(s){
+  const v=words(s).join(" ");return aliases.get(v)||v;
+}
+for(const [id,main,extra] of lineRows("P17|country,nation,which state|located,based,belongs,situated,location,part of\nP27|citizenship,nationality,citizen,national of,citizens,nationalities|country,nation,belongs,from\nP30|continent,continental,continents|\nP36|capital,capital city,capital town|\nP37|official language,official languages,national language,officially spoken|language,languages,speak,spoken\nP38|currency,money,monetary unit,legal tender,currencies|\nP6|head of government,prime minister,premier,chancellor,governor,mayor|government,leader,leads\nP35|head of state,president,monarch,king,queen|head,leader,leads,ruler,ruled\nP47|borders,border,neighboring,neighbouring|\nP131|located in the administrative,administrative,province,state,municipality,county|city,region,located,situated,district\nP19|place of birth,born,birthplace,birth|from,city\nP20|place of death,died,death,passed away|\nP22|father,dad,paternal|parent\nP25|mother,mom,maternal|parent\nP26|spouse,husband,wife,married,marriage,partner,wed|\nP40|child,daughter,son,children|\nP3373|brother,sister,sibling|\nP103|native language,mother tongue,first language,natively|language,tongue,speak\nP1412|language spoken,languages spoken,spoken languages,speaks,can speak|language,languages,spoken,speak\nP106|occupation,profession,career,job,livelihood,line of work|work,field\nP101|field of work,specialty,discipline,specialization|work,field,area\nP39|position,office,post,position held|hold,role\nP102|political party,party,political affiliation|member,political\nP140|religion,faith,religious|\nP69|educated,studied,attend,attended,education,alma mater,graduated|school,university,college\nP108|employer,employed,worked for,works for|work,company,institution\nP463|member of,member,membership|organization\nP166|award,awarded,received,prize,won,honor|\nP800|notable work,best known,famous for|work\nP1411|nominated,nomination|\nP112|founder,co founder,founded,founders,established,co founded|created,started\nP127|owner,owned,owns,ownership,possesses|belongs\nP749|parent company,parent organization,subsidiary|company\nP159|headquarters,headquartered,main office,head office,hq,headquarter|located,based,city\nP169|ceo,chief executive officer,chief executive|head,leads\nP488|chairperson,chairman,chairwoman|\nP137|operator,operated,operates,managed|\nP178|developer,developed,develops|created\nP176|manufacturer,manufactured,makes,made by|produced\nP264|record label,label,signed|\nP449|network,broadcast,channel,aired|\nP123|publisher,published,publishes,publication|\nP170|creator,created|made\nP50|author,written,wrote,writer,penned|book\nP57|director,directed,film director,directs|\nP58|screenwriter,screenplay,script,wrote the script|written,writer,wrote\nP161|cast,actor,actress,starring,acted,played|role\nP162|producer,produced|\nP86|composer,composed,music by|music\nP175|performer,performed,singer,sang,artist,recorded|played,song\nP136|genre,genres|style,kind,type\nP264|record company,recording label|\nP495|country of origin,origin,originated,originates,originally,originating|country,nation,created,invented,from,made,produced\nP364|original language,originally in,originally spoken,originally written|language,languages,spoken,filmed\nP407|language,languages|spoken,written\nP282|writing system,script,alphabet,written in|written\nP279|subclass,type of,kind of|\nP31|instance,instance of|type,kind,category\nP361|part of,component,belongs to|member\nP527|has part,composed of,consists of|\nP641|sport,sports,discipline|played\nP54|team,club,plays for,played for,squad,teams|play,member,represent\nP118|league,division,competition|\nP413|position,playing position|\nP286|coach,head coach,manager|\nP115|stadium,home venue,ground,arena|\nP206|body of water,river,sea,ocean|\nP276|venue,location,located|place,city,held\nP740|formed,formation,place of formation,founded|created,city\nP937|work location,workplace|work\nP551|residence,resides,lives,lived,resident|\nP1303|instrument,plays the instrument,instruments|\nP1441|present in work,appears,featured|\nP674|character,characters|\nP840|set in,setting|\nP1376|capital of,seat of government|capital,country")){
+  const rel=Number(id.slice(1)),list=cues.get(rel)||[];
+  for(const [group,weight] of [[main,3],[extra,1]])for(const x of group.split(",")){
+    if(!x)continue;
+    const w=words(x);need(w.length);
+    list.push([w,weight+Number(w.length>1)]);
+  }
+  cues.set(rel,list);
+}
+function phrases(source){
+  const map=new Map();
+  let size=0;
+  for(const [rs,items] of lineRows(source)){
+    const ids=rs.split(" ").map(Number);
+    for(const label of items.split(",")){
+      const list=words(label);
+      size=Math.max(size,list.length);
+      map.set(list.join(" "),ids);
+    }
+  }
+  return {map,size};
+}
+const requiredTerms="641|sport,sports,sporting discipline,sporting activity,athletic discipline,athletic activity,sporting event\n413|position,role on the field,playing role,field position\n27|citizen,citizenship,citizens,nationality,holds a passport,holds citizenship\n495|country of origin,originates from,originate,originated,origin,originated in,hail from\n36|capital,capital city,seat of government\n30|continent,continents,continental\n38|currency,legal tender\n37 364 1412 103 407|language,languages,tongue\n37|official language,official languages\n19|born,birthplace,birth\n20|deceased,passed away,died,death\n26|husband,wife,spouse,married,marriage,marry,wed\n22|father,dad\n25|mother,mom\n40|son,daughter,child\n140|religion,religious,faith,belief system\n69|studied,graduate of,graduated,studies,educated\n108|employer,employed by,works for,worked for\n6 35 1037 1308|president,chancellor\n35|head of state\n6|head of government,prime minister\n169|ceo,chief executive officer\n112|founder,founders,founded,co founded,co founder,founding\n170 112 178|created,creator,creators\n178|developed,developer,developers\n159|head office,headquarters,headquartered,headquarter,hq\n176|manufacturer,manufacturers,manufactured\n136|genre,genres\n50|author,authors,written,wrote,penned\n449|television network,broadcast network,network,broadcast,aired\n175|performer,performed,artist,singer,sang\n106|occupation,profession\n488 1037|chairman,chairperson,chairwoman\n286|coach,coached\n54|sports team,plays for";
+const demand=phrases(requiredTerms),leaves=phrases(requiredTerms+"\n"+"17 27 495 1376|country,nation,countries,which nation\n131 159 19 20 276 740 36|city,town,metropolis\n131 159 17 19 20 276 740 36|where\n19 20 131 159 276 740|place\n282|writing system,alphabet\n22 25|parent\n19|birthplace,place of birth\n20|death place,place of death\n101 106 641|discipline\n118|league,division\n641|sporting,athletics\n127|owner,owned,owns,ownership\n449|television channel\n175 86|recorded,sang\n54 118|team,club\n57|directed,director\n178 176 170 112|maker,created,created by\n1303|instrument\n103|native language,mother tongue\n86|composer,composed\n17 131 159 276 740|where is,where was,located,situated\n6 35 1037 1308|leader,head of,headed by\n27 17 495|country of\n19 27 495 17|comes from,from which country");
+function clauses(q,d,start=-1,end=-1){
+  const out=[];
+  for(let j=0;j<q.length;){
+    let found=false;
+    for(let k=Math.min(d.size,q.length-j);k>0;k--){
+      if(j<end && j+k>start)continue;
+      const hit=d.map.get(q.slice(j,j+k).join(" "));
+      if(hit){out.push(hit);j+=k;found=true;break}
+    }
+    if(!found)j++;
+  }
+  return out;
+}
+class Stop extends Error {}
+function budget(ok){if(!ok)throw new Stop()}
+function question(s){
+  if(!s.startsWith("「"))return {text:s};
+  const m=/^「([^「」]+)」((?:的[^的是？?]+){2,4})是(?:谁|什么|哪里)[？?]$/u.exec(s);
+  budget(m);
+  const seq=m[2].split("的").slice(1).map(k=>ZH.get(k));
+  budget(seq.every(Boolean));
+  return {text:"What is the "+seq.map(x=>x[1]).reverse().join(" of the ")+" of "+m[1]+"?",
+    rels:seq.map(x=>x[0]),subject:m[1]};
+}
+function lexCompare(a,b){
+  if(a===b)return 0;
+  let j=0;
+  while(j<a.length&&j<b.length){
+    const delta=a.codePointAt(j)-b.codePointAt(j);
+    if(delta)return delta;
+    j+=a.codePointAt(j)>65535?2:1;
+  }
+  return a.length-b.length;
+}
+function append(map,k,item){
+  let list=map.get(k);
+  if(!list){list=[];map.set(k,list)}
+  list.push(item);
+}
+function overlaps(tokens,j,phrase){
+  return j+phrase.length<=tokens.length&&phrase.every((p,k)=>p===tokens[j+k]);
+}
+
+const ascending=(a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2];
+function build(namedPrior,namedGroups,head){
+  need(Array.isArray(namedPrior)&&namedPrior.length<=30000);
+  need(Array.isArray(namedGroups)&&namedGroups.length<=4096);
+  const pool=new Map();
+  function remember(x){
+    clean(x,256);
+    const k=key(x);
+    need(k && k.split(" ").length<=40);
+    const prev=pool.get(k);
+    if(!prev||[...prev].length>[...x].length||
+       ([...prev].length===[...x].length&&lexCompare(x,prev)<0))pool.set(k,x);
+    return k;
+  }
+  function normalize(t){
+    need(Array.isArray(t)&&t.length===3&&typeof t[1]==="string"&&/^P[1-9][0-9]{0,5}$/.test(t[1]));
+    return [remember(t[0]),+t[1].slice(1),remember(t[2])];
+  }
+  const base=namedPrior.map(normalize);
+  const rows=namedGroups.map(g=>{need(Array.isArray(g)&&g.length&&g.length<=4);return g.map(normalize)});
+  const keys=Array.from(pool.keys()).sort(lexCompare),labels=keys.map(k=>pool.get(k));
+  const ids=new Map(keys.map((k,i)=>[k,i+1]));
+  function encode(rows){
+    const data=rows.map(([a,r,b])=>[ids.get(a),r,ids.get(b)]).sort(ascending);
+    return data.filter((t,i)=>i===0||ascending(t,data[i-1])!==0);
+  }
+  const prior=encode(base);
+  const groups=rows.map(g=>{
+    const e=encode(g);
+    need(new Set(e.map(([a,r])=>a+":"+r)).size===e.length);
+    return e;
+  });
+  need(new Set(groups.map(t=>stringify(t))).size===groups.length);
+  const lex=digest(stringify([keys.map(k=>k.split(" ")),labels.map((v,i)=>[i+1,v])]));
+  // Sorted field order matches the compact sorted JSON plus LF in kernel.seal.
+  const data={groups,head,labels,lex,prior,schema:"Hepta.Fact.1"};
+  return {data,id:digest(stringify(data)+"\n"),ids};
+}
+function named(data,edge){
+  need(Array.isArray(edge)&&edge.length===3&&edge.every(v=>Number.isSafeInteger(v)&&v>0));
+  const [a,r,b]=edge;
+  return [data.labels[a-1],"P"+r,data.labels[b-1]];
+}
+function fromData(data){
+  need(shape(data,["groups","head","labels","lex","prior","schema"])&&data.schema==="Hepta.Fact.1");
+  need(Array.isArray(data.labels)&&Array.isArray(data.groups)&&Array.isArray(data.prior));
+  need(data.prior.length<=30000 && data.groups.length<=4096&&data.labels.length<=92768);
+  need(data.groups.every(g=>Array.isArray(g)&&g.length>0&&g.length<=4));
+  const decode=t=>named(data,t);
+  const fresh=build(data.prior.map(decode),data.groups.map(g=>g.map(decode)),data.head);
+  for(const name of Object.keys(fresh.data))need(stringify(fresh.data[name])===stringify(data[name]));
+  return fresh;
+}
+function rebind(image,drop,addition){
+  const {data}=image,decode=t=>named(data,t);
+  const edits=data.groups.filter((_,i)=>i!==drop).map(g=>g.map(decode));
+  if(addition)edits.push(addition);
+  return build(data.prior.map(decode),edits,data.head);
+}
+function locate(tokens,ids){
+  const index=new Map(),seen=new Set(),hits=[];
+  function indexName(k,a){
+    if(seen.has(k))return;
+    seen.add(k);
+    const arr=k.split(" ");
+    append(index,arr[0],[arr,a]);
+  }
+  for(const [k,i] of ids)indexName(k,i);
+  for(const [k,v] of aliases)if(ids.has(v))indexName(k,ids.get(v));
+  tokens.forEach((token,j)=>{
+    for(const [ks,id] of index.get(token)||[])if(overlaps(tokens,j,ks))hits.push([j,j+ks.length,id]);
+  });
+  return hits.filter(([l,h])=>!hits.some(([x,y])=>x<=l&&y>=h&&y-x>h-l));
+}
+
+// Each bit is one possible transaction. Different transactions cannot be joined as one.
+function columns(data){
+  const touched=new Map(),edges=new Map(),parent=new Map();
+  const all=(1n<<BigInt(data.groups.length))-1n;
+  function edge(a,r,b){
+    const id=a+":"+r+":"+b;
+    if(!edges.has(id))edges.set(id,{a,r,b,owned:0n,valid:0n});
+    return edges.get(id);
+  }
+  data.groups.forEach((group,i)=>{
+    const mask=1n<<BigInt(i);
+    for(const [a,r,b] of group){
+      const target=a+":"+r;
+      touched.set(target,(touched.get(target)||0n)|mask);
+      edge(a,r,b).owned|=mask;
+    }
+  });
+  for(const [a,r,b] of data.prior)append(parent,a+":"+r,b);
+  for(const [a,r,b] of data.prior){
+    const k=a+":"+r;
+    if(parent.get(k).length===1)edge(a,r,b).valid=all^(touched.get(k)||0n);
+  }
+  const by=new Map();
+  for(const e of edges.values()){
+    e.valid|=e.owned;
+    if(e.valid)append(by,e.a,e);
+  }
+  for(const items of by.values())items.sort((x,y)=>x.r-y.r||x.b-y.b);
+  return {by,all,parent,groups:new Set(data.groups.map(g=>stringify(g)))};
+}
+function traces(anchors,col,q){
+  const memo=new Map();
+  function count(a,k){
+    const id=a+":"+k;
+    if(memo.has(id))return memo.get(id);
+    let n=0;
+    for(const t of col.by.get(a)||[]){
+      n+=1+(k>1?count(t.b,k-1):0);budget(n<=8192);
+    }
+    memo.set(id,n);
+    return n;
+  }
+  budget(anchors.reduce((n,t)=>n+count(t[2],4),0)<=8192);
+  const asks=clauses(q,demand),by=new Map(),spans=new Map();
+  function hits(r){
+    if(!spans.has(r)){
+      const list=[];
+      for(const [phrase,w] of cues.get(r)||[])
+        for(let i=0;i+phrase.length<=q.length;i++)
+          if(overlaps(q,i,phrase))list.push([i,i+phrase.length,w]);
+      spans.set(r,list);
+    }
+    return spans.get(r);
+  }
+  let products=0;
+  for(const [,,id] of anchors){
+    const paths=[];
+    const used=new Set([id]);
+    function visit(a,trail,valid,edits){
+      for(const e of col.by.get(a)||[]){
+        const live=valid&e.valid;
+        if(!live||used.has(e.b))continue;
+        const t=[...trail,[e.a,e.r,e.b]],active=edits|e.owned;
+        if(t.length>=2 && (live&active)){
+          let n=1;
+          for(const [,r] of t)n*=1+new Set(hits(r).map(v=>v[0])).size;
+          products+=n;
+          budget(products<=80000);
+          if(asks.every(rs=>t.some(([,r])=>rs.includes(r))))paths.push(t);
+        }
+        if(t.length<4){
+          used.add(e.b);
+          visit(e.b,t,live,active);
+          used.delete(e.b);
+        }
+      }
+    }
+    visit(id,[],col.all,0n);
+    by.set(id,paths);
+  }
+  return {by,hits};
+}
+function witness(t,col){
+  let width=0;
+  for(let bits=1;bits<(1<<t.length);bits++){
+    const selected=[];
+    let ok=true;
+    t.forEach(([a,r,b],i)=>{
+      if(bits&(1<<i))selected.push([a,r,b]);
+      else{
+        const y=col.parent.get(a+":"+r);
+        if(!y||y.length!==1||y[0]!==b)ok=false;
+      }
+    });
+    if(ok&&selected.length>width&&col.groups.has(stringify(selected.sort(ascending))))width=selected.length;
+  }
+  return width;
+}
+const bitCount=x=>{let n=0;for(;x;x&=x-1)n++;return n};
+const packedFlags=bits=>bits.reduce((n,b,i)=>n+(b?1<<i:0),0);
+function lexical(q,left,end,rels,hits){
+  const required=clauses(q,leaves,left,end);
+  const taken=new Set([0]);
+  for(const ids of required){
+    const old=Array.from(taken);
+    rels.forEach((r,i)=>{
+      if(ids.includes(r))for(const x of old)if(!(x&(1<<i)))taken.add(x|(1<<i));
+    });
+  }
+  const satisfied=Math.max(...Array.from(taken,bitCount));
+  const starts=new Map();
+  let strong=false;
+  rels.forEach((r,i)=>{
+    for(const [j,h,w] of hits(r)){
+      if(j<end&&h>left)continue;
+      append(starts,j,[h,1<<i]);
+      if(w>=3&&i===rels.length-1)strong=true;
+    }
+  });
+  const states=Array.from({length:q.length+1},()=>new Set());
+  states[0].add(0);
+  for(let j=0;j<q.length;j++){
+    for(const mask of states[j]){
+      states[j+1].add(mask);
+      for(const [h,bit] of starts.get(j)||[])if(!(mask&bit))states[h].add(mask|bit);
+    }
+  }
+  const supported=Math.max(...Array.from(states[q.length],bitCount));
+  return [satisfied===required.length,satisfied+1>=required.length,
+    supported===rels.length,supported+1>=rels.length,
+    !!required.length&&required[0].includes(rels[rels.length-1]),strong];
+}
+
+function nearestEven(v){
+  const z=Math.floor(v);
+  return v-z===.5?z+(z%2):Math.round(v);
+}
+function choose(anchors,paths){
+  const field=new Map(),flat=new Map(),terminals=new Set();
+  function update(map,value,t){
+    const y=t[t.length-1][2];
+    if(value>3072 && (!map.has(y)||map.get(y).value<value))map.set(y,{value,t});
+  }
+  function winner(map){
+    let best=-1,top;
+    for(const {value,t} of map.values()){
+      if(value>best){best=value;top=t}
+      else if(value===best)top=undefined;
+    }
+    return top;
+  }
+  for(const [j,h,a] of anchors){
+    for(const trail of paths.by.get(a)){
+      const n=trail.length;
+      terminals.add(trail[n-1][2]);
+      const evidence=trail.map(([,r],k)=>{
+        const records=new Map();
+        for(const [i,last,w] of paths.hits(r)){
+          if(i<h&&last>j)continue;
+          records.set(i,Math.max(w,records.get(i)||0));
+        }
+        const dest=nearestEven(2+(Math.max(j,4)-2)*(1-k/(n-1)));
+        return Array.from(records.keys()).sort((x,y)=>x-y).map(i=>[i,
+          96*records.get(i)-(k===n-1?8*Math.min(i,20):0),
+          HEAT[Math.min(Math.abs(i-dest),64)]>>3]);
+      });
+      const used=[];
+      function visit(k,score,heat){
+        if(k===n){update(flat,score,trail);update(field,score+heat,trail);return}
+        if(k!==n-1)visit(k+1,score-139,heat);
+        for(const [i,strength,bonus] of evidence[k]){
+          if(used.includes(i))continue;
+          const reverse=used.reduce((z,p)=>z+Number(i>p),0);
+          used.push(i);
+          visit(k+1,score+strength-48*reverse,heat+bonus);
+          used.pop();
+        }
+      }
+      visit(0,3072+60*Math.min(h-j,6)-86*n,0);
+    }
+  }
+  const t=winner(field);
+  return t&&t===winner(flat)?{t,single:terminals.size===1}:null;
+}
+const no=status=>({answer:null,status,relations:[]});
+function consult(image,raw,head) {
+  need(typeof raw==="string"&&raw.length<=1024&&utf8(raw).length<=1024);
+  const s=clean(raw.trim(),1024);
+  if(!image.data.groups.length)return no("inactive");
+  const query=question(s),q=words(query.text);
+  need(q.length>0&&q.length<=96);
+  const anchors=locate(q,image.ids);
+  budget(anchors.length<=8);
+  if(!anchors.length)return no("declined");
+  const col=columns(image.data),paths=traces(anchors,col,q),winner=choose(anchors,paths);
+  if(!winner)return no("declined");
+  const {t,single}=winner,width=witness(t,col),relations=t.map(z=>z[1]);
+  const variants=anchors.filter(x=>x[2]===t[0][0]).map(([j,h])=>lexical(q,j,h,relations,paths.hits));
+  const i=packedFlags([width>0,width>1,width===t.length,single]);
+  const j=packedFlags([...variants[0].map((_,k)=>variants.every(xs=>xs[k])),anchors.length===1]);
+  if(head.score(i,j)<=0)return no("declined");
+  if(query.rels&&(!relations.every((r,k)=>r===query.rels[k])||
+      relations.length!==query.rels.length||image.ids.get(key(query.subject))!==t[0][0]))return no("signature");
+  const target=t[t.length-1][2];
+  for(const ts of paths.by.values())for(const row of ts){
+    if(row.length===t.length&&row.every(([,r],k)=>r===relations[k])
+        &&row[row.length-1][2]!==target)return no("conflict");
+  }
+  return {answer:image.data.labels[target-1],status:"hypothesis",relations};
+}
+
+function requireState(c,expected) {
+  need(shape(expected,["id","epoch"])&&expected.id===c.image.id&&
+      Number.isSafeInteger(expected.epoch)&&expected.epoch===c.epoch);
+}
+const state=c=>({id:c.image.id,epoch:c.epoch});
+const cell=image=>({image,epoch:0,history:[]});
+function makeOrgan(data) {
+  need(plain(data)&&typeof data.head==="string");
+  const head=headEngine(data.head);
+  const family=new Map([["parent",cell(fromData(data))]]);
+  function handle(o) {
+    need(plain(o)&&own(o,"op")&&own(o,"lane"));
+    const {op,lane}=o;
+    need(typeof op==="string"&&typeof lane==="string"&&family.has(lane));
+    const cell0=family.get(lane);
+    const common=["op","lane"];
+    if(op==="state"){
+      need(shape(o,common));
+      return {lane,state:state(cell0)};
+    }
+    if(op==="query"){
+      need(shape(o,[...common,"text"])||shape(o,[...common,"text","expected"]));
+      if(own(o,"expected"))requireState(cell0,o.expected);
+      let result;
+      try{result=consult(cell0.image,o.text,head)}catch(e){
+        if(!(e instanceof Stop))throw e;
+        result=no("budget");
+      }
+      return {lane,state:state(cell0),...result};
+    }
+    const field=op==="fork"?"name":op==="add"?"group":op==="drop"?"index":null;
+    need(field||op==="undo");
+    need(shape(o,[...common,"expected",...(field?[field]:[])]));
+    requireState(cell0,o.expected);
+    if(op==="fork"){
+      const name=clean(o.name,40);
+      need(family.size<8&&!family.has(name));
+      const next=cell(cell0.image);
+      family.set(name,next);
+      return {lane:name,state:state(next)};
+    }
+    need(lane!=="parent");
+    if(op==="undo"){
+      need(cell0.history.length>0);
+      cell0.image=cell0.history.pop();
+    } else {
+      need(cell0.history.length<32);
+      let fresh;
+      if(op==="add"){
+        need(Array.isArray(o.group)&&o.group.length>=1&&o.group.length<=4);
+        fresh=rebind(cell0.image,-1,o.group);
+      } else {
+        need(Number.isSafeInteger(o.index)&&o.index>=0&&o.index<cell0.image.data.groups.length);
+        fresh=rebind(cell0.image,o.index);
+      }
+      cell0.history.push(cell0.image);
+      cell0.image=fresh;
+    }
+    cell0.epoch++;
+    return {lane,state:state(cell0)};
+  }
+  return Object.freeze({
+    dispatch(message){
+      let result;
+      try{
+        const s=stringify(message);
+        need(s && s.length<=1048576 && utf8(s).length<=1048576);
+        result=handle(message);
+      } catch {result={status:"rejected"}}
+      return {...result,authority:"DENY_ALL",external_actions:0};
+    }
+  });
+}
+
+return {makeOrgan}
+})();
+const {makeRepair}=(()=>{
+// In-memory bounded corrections on the published fact cell. No I/O or user authentication.
+// The caller owns the authorization decision; "authorized" asserts only this particular intent.
+// Mutations apply to a private child. Pure JSON requests, no external callbacks.
+
+
+const POLICY={authority:"DENY_ALL",external_actions:0};
+const own=(x,k)=>Object.prototype.hasOwnProperty.call(x,k);
+const record=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+const fields=(o,keys)=>record(o)&&Object.keys(o).length===keys.length&&keys.every(k=>own(o,k));
+const key=JSON.stringify,copy=x=>JSON.parse(key(x));
+const roles=new Map([[50,"作者"],[178,"开发者"],[108,"雇主"],[169,"首席执行官"],
+  [159,"总部"],[17,"所在国"],[36,"首都"],[27,"国籍"],[38,"货币"],[37,"官方语言"],[30,"所在洲"]]);
+const reverse=new Map([...roles].map(([k,v])=>[v,k]));
+class Refusal extends Error {}
+function insist(ok,why) {if(!ok)throw new Refusal(why)}
+function uniqueText(x){
+  return x.toLowerCase().replaceAll("ß","ss").replaceAll("ς","σ").normalize("NFKD")
+    .replace(/\p{M}/gu,"").match(/[\p{L}\p{N}]+/gu)?.join(" ")||"";
+}
+const equivalent=new Map();
+for(const line of "United States of America|USA|U.S.A.|US|U.S.|United States\nUnited Kingdom|UK|U.K.|Britain|Great Britain|United Kingdom of Great Britain and Northern Ireland\nCzech Republic|Czechia\nTurkey|Türkiye\nRussia|Russian Federation\nChina|People's Republic of China|PRC\nSouth Korea|Republic of Korea\nNorth Korea|Democratic People's Republic of Korea\nEast Timor|Timor-Leste\nBahamas|the Bahamas\nGambia|the Gambia\nIvory Coast|Côte d'Ivoire\nUnited Arab Emirates|UAE\nGermany|Federal Republic of Germany\nMyanmar|Burma\nIran|Islamic Republic of Iran\nCape Verde|Cabo Verde\nNorth Macedonia|Republic of Macedonia\nMicronesia|Federated States of Micronesia\nWashington D.C.|Washington DC\nKyiv|Kiev\nEswatini|Swaziland".split("\n")){
+  const [name,...others]=line.split("|");
+  for(const alias of others)equivalent.set(uniqueText(alias),uniqueText(name));
+}
+function identity(s){
+  const word=uniqueText(s);return equivalent.get(word)||word;
+}
+function readable(x){
+  return typeof x==="string" && x.length>0 && x.length<=256 && x===x.trim() &&
+         !/[\p{C}\p{Z}「」]/u.test(x.replace(/ /g,"")) && !!identity(x);
+}
+const triple=(entry,schema)=>[schema.labels[entry[0]-1],"P"+entry[1],schema.labels[entry[2]-1]];
+function unpack(schema){
+  insist(schema.prior.length<=256&&schema.groups.length<=48,"model_limit");
+  const lift=row=>triple(row,schema);
+  const prior=schema.prior.map(lift),groups=schema.groups.map(g=>g.map(lift));
+  return {prior,groups};
+}
+const addr=(x,r)=>key([x,r]);
+const equal=(a,b)=>key(a)===key(b);
+function claim(graph,[source,r,from,to]){
+  insist([source,from,to].every(readable)&&typeof r==="string"&&
+      /^P[1-9][0-9]{0,5}$/.test(r)&&roles.has(+r.slice(1)),"edge");
+  const existing=new Set();
+  const locate=row=>row[0]===source&&row[1]===r;
+  for(const [s,,v] of [...graph.prior,...graph.groups.flat()]){
+    existing.add(s);existing.add(v);
+  }
+  insist([...existing].every(v=>v===to||identity(v)!==identity(to)),"alias_collision");
+  insist(from===to||identity(from)!==identity(to),"alias_collision");
+  if(!existing.has(to)){
+    // A new label containing an old anchor can suppress it even outside canonical questions.
+    const variants=s=>[...new Set([uniqueText(s),identity(s),
+      ...Array.from(equivalent,([alias,k])=>k===identity(s)?alias:null).filter(Boolean)])];
+    const added=variants(to);
+    for(const v of existing)for(const a of added)for(const b of variants(v)){
+      const padded=x=>" "+x+" ";
+      insist(!padded(a).includes(padded(b))&&!padded(b).includes(padded(a)),"anchor_overlap");
+    }
+  }
+  const old=graph.prior.filter(locate);
+  insist(old.length<=1,"ambiguous_prior");
+  const owners=graph.groups.map((g,i)=>g.some(locate)?i:-1).filter(i=>i>=0);
+  insist(owners.length<=1,"ambiguous_owner");
+  const previous=owners.length?graph.groups[owners[0]].find(locate):old[0];
+  insist(previous&&previous[2]===from,"unknown_or_stale_edge");
+  if(from===to)return [{name:"unchanged",ops:[]}];
+  const updated=[source,r,to];
+  if(!owners.length)return [{name:"add",ops:[{op:"add",group:[updated]}]}];
+  const index=owners[0],g=graph.groups[index],out=[];
+  if(g.length===1 && old[0]?.[2]===to)out.push({name:"drop",ops:[{op:"drop",index}]});
+  const replacement=g.map(row=>locate(row)?updated:row);
+  out.push({name:"replace",ops:[{op:"drop",index},{op:"add",group:replacement}]});
+  return out;
+}
+function change(graph,ops){
+  const groups=graph.groups.slice();
+  for(const op of ops) {
+    if(op.op==="drop")groups.splice(op.index,1);
+    else groups.push(op.group);
+  }
+  return {prior:graph.prior,groups};
+}
+
+// Different algorithm from the original BigInt intersection: enumerate one functional world at a time.
+// Include silent prior-only paths to catch an unexpected change from abstention to an unrelated answer.
+function catalog(graph){
+  let visits=0;
+  const table=new Map(),names=new Set();
+  const base=new Map();
+  for(const edge of graph.prior){
+    const a=addr(edge[0],edge[1]);
+    base.set(a,base.has(a)?null:edge);
+  }
+  for(const group of graph.groups.length?graph.groups:[[]]){
+    const world=new Map(base);
+    for(const row of group)world.set(addr(row[0],row[1]),row);
+    const outgoing=new Map();
+    for(const row of world.values())if(row){
+      const [s,r,d]=row;
+      names.add(s);names.add(d);
+      insist(readable(s)&&readable(d)&&roles.has(+r.slice(1)),"unsupported_graph");
+      if(!outgoing.has(s))outgoing.set(s,[]);
+      outgoing.get(s).push(row);
+    }
+    function go(root,node,path,seen){
+      for(const row of outgoing.get(node)||[]){
+        insist(++visits<=20000,"graph_limit");
+        const target=row[2];
+        if(seen.has(target))continue;
+        const t=[...path,row],ids=t.map(v=>+v[1].slice(1));
+        if(t.length>=2){
+          const q="「"+root+"」的"+ids.map(r=>roles.get(r)).join("的")+"是什么？";
+          if(!table.has(q))table.set(q,{root,ids,ends:new Set()});
+          table.get(q).ends.add(key(row));
+          insist(table.size<=512,"query_limit");
+        }
+        if(t.length<4)go(root,target,t,new Set([...seen,target]));
+      }
+    }
+    for(const root of outgoing.keys())go(root,root,[],new Set([root]));
+  }
+  return {table,names};
+}
+function program(text,response,before) {
+  const m=/^「([^「」]+)」((?:的[^的是？?]+){2,4})是(?:谁|什么|哪里)[？?]$/u.exec(text);
+  let subject,ids;
+  if(m){
+    subject=m[1];
+    ids=m[2].split("的").slice(1).map(v=>reverse.get(v));
+    insist(ids.every(Boolean),"unrecognized_program");
+    if(response.answer!==null)insist(equal(ids,response.relations),"unexpected_program");
+  }else{
+    insist(response.status==="hypothesis","no_before_witness");
+    const subjects=[...before.names].filter(s=>text.endsWith(" of "+s+"?"));
+    insist(subjects.length===1,"ambiguous_anchor");
+    subject=subjects[0];ids=response.relations;
+  }
+  return "「"+subject+"」的"+ids.map(r=>roles.get(r)).join("的")+"是什么？";
+}
+function isTarget(record,edge){
+  return !!record&&record.ends.size===1&&record.ends.has(key(edge));
+}
+function observe(cell,text){
+  if(cell.probes.has(text))return cell.probes.get(text);
+  const r=cell.organ.dispatch({op:"query",lane:cell.lane,text,expected:cell.state});
+  insist(r.status!=="rejected"&&r.status!=="budget","invalid_probe");
+  const result={answer:r.answer,status:r.status,relations:r.relations};
+  cell.probes.set(text,result);
+  return result;
+}
+function prepare(before,old,edge,queries,retained) {
+  const from=edge.slice(0,3);
+  return {
+    verify:queries.map(text=>{
+      const response=observe(old,text);
+      const q=program(text,response,before);
+      insist(isTarget(before.table.get(q),from),"not_authorized_program");
+      if(response.answer===null)insist(text.startsWith("「")&&["inactive","declined"].includes(response.status),"ambiguous_before");
+      else insist(response.answer===edge[2],"old_mismatch");
+      return {text,q};
+    }),
+    retain:retained.map(text=>[text,observe(old,text)])
+  };
+}
+function validate(before,after,old,next,edge,spec,report){
+  const from=edge.slice(0,3),to=[edge[0],edge[1],edge[3]];
+  for(const {text,q} of spec.verify){
+    const label=observe(next,text);
+    report.explicit++;
+    insist(label.status==="hypothesis"&&label.answer===to[2]&&
+      equal(label.relations,before.table.get(q).ids)&&isTarget(after.table.get(q),to),"target_not_verified");
+  }
+  for(const [text,response] of spec.retain){
+    report.retained++;
+    insist(equal(response,observe(next,text)),"retention_failure");
+  }
+  const all=new Set([...before.table.keys(),...after.table.keys()]);
+  insist(all.size<=512,"query_limit");
+  for(const q of all){
+    report.canonical++;
+    const pre=observe(old,q),post=observe(next,q),record=before.table.get(q);
+    const targeted=isTarget(record,from);
+    if(targeted){
+      insist(isTarget(after.table.get(q),to),"ambiguous_result");
+      if(pre.answer!==null||post.answer!==null){
+        insist(post.answer===edge[3]&&equal(post.relations,record.ids),"incomplete_correction");
+        report.entailments++;
+      }
+    } else {
+      insist(pre.answer===post.answer&&equal(pre.relations,post.relations),"collateral_change");
+    }
+  }
+}
+
+function init(data){
+  const organ=makeOrgan(data),lane="parent",got=organ.dispatch({op:"state",lane});
+  insist(got.state,"model");
+  return {organ,lane,state:got.state,probes:new Map()};
+}
+function applyStep(cell,op){
+  const next=cell.organ.dispatch({...op,lane:cell.lane,expected:cell.state});
+  insist(next.state,"engine_rejected");
+  cell.lane=next.lane;
+  cell.state=next.state;
+  cell.probes.clear();
+}
+function open(root,steps,branch){
+  const candidate=init(root);
+  if(branch)applyStep(candidate,{op:"fork",name:"working"});
+  for(const op of steps)applyStep(candidate,op);
+  return candidate;
+}
+function roll(cell,count,id){
+  for(let j=0;j<count;j++)applyStep(cell,{op:"undo"});
+  insist(cell.state.id===id,"rollback_mismatch");
+}
+function version(cell,expected){
+  insist(fields(expected,["id","epoch"])&&expected.id===cell.state.id&&
+    Number.isSafeInteger(expected.epoch)&&expected.epoch===cell.state.epoch,"stale");
+}
+function accept(result){return {...result,...POLICY}}
+
+function makeRepair(data){
+  const root=copy(data);
+  let graph=unpack(root),live=init(root),catalog0=catalog(graph);
+  const log=[],applied=[];
+  function view(extra={}){return accept({lane:live.lane,state:{...live.state},...extra})}
+  function dispatch(raw){
+    const attempts=[];
+    try{
+      insist(record(raw)&&typeof raw.op==="string","bad_request");
+      const message=key(raw);
+      insist(message.length<=65536,"request_limit");
+      const m=JSON.parse(message);
+      if(m.op==="state"){
+        insist(fields(m,["op"]),"shape");
+        return view();
+      }
+      if(m.op==="query"){
+        insist(fields(m,["op","text"])||fields(m,["op","text","expected"]),"shape");
+        if(own(m,"expected"))version(live,m.expected);
+        return live.organ.dispatch({op:"query",lane:live.lane,text:m.text,expected:live.state});
+      }
+      insist(m.op==="correct"||m.op==="revert","unsupported");
+      insist(m.authorized===true,"no_permission");
+      version(live,m.expected);
+      const common=["op","expected","authorized"];
+      if(m.op==="revert"){
+        insist(fields(m,common),"shape");
+        insist(applied.length,"no_history");
+        const rec=applied[applied.length-1];
+        const candidate=open(root,log,true);
+        roll(candidate,rec.count,rec.id);
+        for(const [text,label] of rec.probes)insist(equal(observe(candidate,text),label),"restoration_mismatch");
+        live=candidate;
+        graph=rec.graph;
+        catalog0=rec.catalog;
+        applied.pop();
+        for(let j=0;j<rec.count;j++)log.push({op:"undo"});
+        return view({status:"reverted",undos:rec.count,restored:rec.probes.length,
+          scratchForks:1,replayedWrites:log.length-rec.count});
+      }
+      insist(fields(m,[...common,"edge","verify","retain"]),"shape");
+      const {edge,verify,retain}=m;
+      insist(Array.isArray(edge)&&edge.length===4&&Array.isArray(verify)&&Array.isArray(retain)&&
+        verify.length>=1&&verify.length<=8&&retain.length<=24&&
+        [...verify,...retain].every(x=>typeof x==="string"&&x.length>0&&x.trim()===x),"obligations");
+      const variants=claim(graph,edge);
+      live.probes.clear();
+      const spec=prepare(catalog0,live,edge,verify,retain);
+      for(const plan of variants){
+        const report={plan:plan.name,writes:plan.ops.length,scratchForks:Number(!!plan.ops.length),
+          replayedWrites:plan.ops.length?log.length:0,explicit:0,retained:0,canonical:0,
+          entailments:0,discardUndos:0};
+        attempts.push(report);
+        const branch=live.lane==="parent"&&plan.ops.length>0;
+        if(plan.ops.length)insist(log.length+plan.ops.length<=128,"replay_limit");
+        const candidate=plan.ops.length?open(root,log,true):live;
+        insist(candidate.state.id===live.state.id&&candidate.state.epoch===live.state.epoch,"replay_mismatch");
+        let n=0;
+        try{
+          for(const op of plan.ops){applyStep(candidate,op);n++}
+          const updated=change(graph,plan.ops),after=catalog(updated);
+          validate(catalog0,after,live,candidate,edge,spec,report);
+          if(plan.ops.length){
+            const probes=new Set([...verify,...retain,...catalog0.table.keys(),...after.table.keys()]);
+            applied.push({count:n,id:live.state.id,graph,catalog:catalog0,
+              probes:Array.from(probes,text=>[text,observe(live,text)])});
+            log.push(...plan.ops);
+            graph=updated;catalog0=after;live=candidate;
+          }
+          report.distinctNextReads=candidate.probes.size;
+          report.outcome="passed";
+          return view({status:n?"corrected":"unchanged",forks:Number(branch),writes:n,attempts});
+        }catch(err){
+          roll(candidate,n,live.state.id);
+          report.discardUndos=n;
+          for(const text of new Set([...verify,...retain]))insist(equal(observe(candidate,text),observe(live,text)),"rollback_changed");
+          report.discardVerified=true;
+          if(!(err instanceof Refusal))throw err;
+          report.outcome=err.message;
+        }
+      }
+      return view({status:"rejected",reason:attempts[attempts.length-1].outcome,attempts});
+    } catch(e){
+      return view({status:"rejected",reason:e instanceof Refusal?e.message:"bad_request",attempts});
+    }
+  }
+  return Object.freeze({dispatch});
+}
+
+return {makeRepair}
+})();
+const {openPreview}=(()=>{
+// Browser ES module for one frozen spelling head and its three-state reader.
+// All model data is local. No device APIs, network access or external scripts.
+
+function expect(ok,message='invalid preview data') {
+  if(!ok) throw new TypeError(message)
+}
+
+function checksum(raw) {
+  let a=1,b=0
+  for(const v of raw) { a=(a+v)%65521; b=(b+a)%65521 }
+  return 65536*b+a
+}
+async function unpack() {
+  const raw=new Uint8Array(102400), w=new DataView(raw.buffer)
+  expect(packed.length===25600)
+  for(let k=0;k<packed.length;k++) {
+    const i=alphabet.indexOf(packed[k])
+    expect(i>=0 && i<patterns.length)
+    w.setUint32(4*k,patterns[i],true)
+  }
+  expect(checksum(raw)===checkValue,'invalid head checksum')
+  const subtle=globalThis.crypto?.subtle
+  if(subtle) {
+    const digest=new Uint8Array(await subtle.digest('SHA-256',raw))
+    const hex=Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')
+    expect(hex===headSHA256,'invalid head digest')
+  }
+  return {raw,verified:!!subtle}
+}
+
+function envelope(input) {
+  expect(input && typeof input==='object' && !Array.isArray(input))
+  expect(input.authority==='DENY_ALL' && input.external_actions===0)
+  const {status}=input
+  if(['declined','signature','conflict','inactive','budget'].includes(status)) {
+    expect(input.answer===null,'unexpected answer on a declined query')
+    return {status:'rejected',authority:'DENY_ALL',external_actions:0}
+  }
+  expect(['hypothesis','rejected','withdrawn'].includes(status),'missing output status')
+  const record={status,authority:'DENY_ALL',external_actions:0}
+  if(status==='hypothesis') {
+    const text=input.answer
+    if(typeof text!=='string' || text.length<1 || text.length>38 ||
+       text.trim()!==text || /[^ -~青贝宁知松ÉáéøćėŠš]/u.test(text))
+      throw new RangeError('answer outside the 38-slot alphabet')
+    record.answer=text
+  }
+  return record
+}
+
+function audio(packet) {
+  expect(packet?.wav instanceof Uint8Array,'WAV required')
+  const {wav}=packet
+  readerPacket.split({wav})
+  const v=new DataView(wav.buffer,wav.byteOffset,wav.byteLength)
+  const samples=Float32Array.from({length:(wav.length-44)/2},
+                                 (_,i)=>v.getInt16(44+2*i,true)/32768)
+  return {sampleRate:8000,samples}
+}
+
+// Use the entire 18 x 20 cell even for narrower glyphs. Choose a grid that
+// maximizes the smaller of the two scales. Center any shorter last row.
+function layout(n,width,height,pad) {
+  let slots=n,rows=1,scale=0
+  for(let c=1;c<=n;c++) {
+    const r=Math.ceil(n/c)
+    const s=Math.min((width-2*pad)/(18*c),(height-2*pad)/(20*r))
+    if(s>scale || (s===scale && r<rows)) {scale=s;slots=c;rows=r}
+  }
+  return {scale,slots,rows}
+}
+function strokes(ink) {
+  expect(ink instanceof Uint8Array,'ink required')
+  const n=ink.length/108
+  expect(Number.isInteger(n) && n>=3 && n<=40)
+  const v=new DataView(ink.buffer,ink.byteOffset,ink.byteLength)
+  const paths=[]
+  for(let j=0;j<n;j++) {
+    const path=[]
+    let ended=false
+    for(let k=0;k<18;k++) {
+      const p=108*j+6*k,x=v.getUint16(p+2,true),y=v.getUint8(p+4),op=v.getUint8(p+5)
+      expect(v.getUint16(p,true)===360*j+16*(k+1))
+      if(!op) { expect(!x && !y);ended=true;continue }
+      expect(!ended && (op===1 || (op===2 && k>0)))
+      expect(x>18*j && x<=18*j+16 && y>=2 && y<=17)
+      path.push([op,x-18*j,y])
+    }
+    paths.push(path)
+  }
+  return paths
+}
+function drawInk(ctx,paths,w,h,pad,color,marker) {
+  const n=paths.length
+  const {scale,slots,rows}=layout(n,w,h,pad)
+  ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=1.24*scale
+  for(let i=0;i<n;i++) {
+    const row=Math.floor(i/slots),count=Math.min(slots,n-row*slots)
+    const left=(w-count*18*scale)/2+(i%slots)*18*scale
+    const top=(h-rows*20*scale)/2+row*20*scale
+    ctx.strokeStyle=i===0||i===n-1 ? marker : color
+    ctx.beginPath()
+    for(const [op,x,y] of paths[i]) {
+      if(op===1) ctx.moveTo(left+x*scale,top+y*scale)
+      else ctx.lineTo(left+x*scale,top+y*scale)
+    }
+    ctx.stroke()
+  }
+  return {track:'ink',count:n,rows,columns:slots,scale}
+}
+
+function drawTrace(ctx,data,w,h,pad,color,track) {
+  const width=w-2*pad,height=h-2*pad
+  const bins=Math.max(1,Math.min(data.length,Math.floor(width)))
+  const amplitude=track==='audio' ? .48 : 1
+  const y=v=>track==='audio' ? h/2-height*amplitude*v : pad+height*(.95-.9*v/255)
+  ctx.lineWidth=Math.min(1,width/bins,height*.05)
+  ctx.lineCap='butt';ctx.strokeStyle=color
+  ctx.beginPath()
+  for(let k=0;k<bins;k++) {
+    let lo=Infinity,hi=-Infinity
+    for(let i=Math.floor(k*data.length/bins);i<Math.floor((k+1)*data.length/bins);i++) {
+      lo=Math.min(lo,data[i]);hi=Math.max(hi,data[i])
+    }
+    const x=pad+width*(k+.5)/bins
+    if(k===0) ctx.moveTo(x,y(lo))
+    else ctx.lineTo(x,y(lo))
+    ctx.lineTo(x,y(hi))
+  }
+  ctx.stroke()
+  return {track,bins,count:data.length}
+}
+function draw(canvas,packet,options={}) {
+  const {width:w,height:h}=canvas
+  expect(Number.isInteger(w) && w>0 && Number.isInteger(h) && h>0)
+  const {track='ink',color='#102a43',marker='#a33416',
+         background=null,padding=Math.min(12,w*.04,h*.04)}=options
+  expect(['ink','audio','touch'].includes(track))
+  expect(Number.isFinite(padding) && padding>=0 && padding*2<Math.min(w,h))
+  const data=track==='ink'?strokes(packet.ink):track==='audio'?audio(packet).samples:packet.touch
+  if(track==='touch') {
+    expect(data instanceof Uint8Array,'touch required')
+    readerPacket.split({touch:data})
+  }
+  const ctx=canvas.getContext('2d')
+  expect(ctx,'2D canvas unavailable')
+  ctx.save()
+  try {
+    ctx.setTransform(1,0,0,1,0,0)
+    ctx.clearRect(0,0,w,h)
+    if(background!=null) {ctx.fillStyle=background;ctx.fillRect(0,0,w,h)}
+    return track==='ink' ? drawInk(ctx,data,w,h,padding,color,marker)
+                         : drawTrace(ctx,data,w,h,padding,color,track)
+  } finally {ctx.restore()}
+}
+
+async function openPreview() {
+  const {raw,verified}=await unpack()
+  const scores=layer.project(raw)
+  const bound=layer.bound(scores)
+  expect(bound.guaranteedPPM>180000,'theta margin')
+  const refs=Array.from({length:6},(_,i)=>layer.program(i))
+  const model=reader.compile(refs,protocol,host)
+  function emit(record) {
+    const ids=layer.query(envelope(record))
+    const {rows,margin}=layer.render(scores,ids)
+    expect(margin>.18,'output margin')
+    return host.media(rows)
+  }
+  function read(packet) {
+    const index=model.classify(...readerPacket.split(packet)).pair
+    return {status:protocol.classes[index],label:null,authority:'DENY_ALL',external_actions:0}
+  }
+  return Object.freeze({emit,read,audio,draw,headSHA256,verified})
+}
+
+// BEGIN GENERATED
+const headSHA256="578d074874169a945cf4fe51dbca0bcc4321656a0b9c42d593c758d222025014"
+const checkValue=741238982
+const patterns=[3217789417,3233539586,3240260549,1099583451,3241757019,3247067099,3236532527,1101079921,3238764078,1100331686,3243253490,3244749960,1095769842,1102576392,1103324627,1104072862,1101828157,1104821098,1097266312,1091280430,3230546644,3225493327,1094273371,3246246431,1105569333,3248563569,1098762783,3247815334,3250060040,1092776901,1078009679,3249311805,3253052981,3251556510,3250808275,1086055938,1089048879,1070305769]
+const alphabet="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+const packed=[
+  '01234567892A8BC3DC9D0000000000000EF7G57HEG7F0EHH917IED9FJ41KLGK9M8NG2G83EDDDO6192IA3FDFFHGFDLGKLO7G8D283ED9EH58GG9D21DFEHGF9H310',
+  '01GB756789GA83C38C9800000000000006142I7KEG7F0EKK9F7I6D9FJ7FHOGH9PDQGGGD36DD8LEF9GI93F811KGFDOGHLL72D82D368A6HIDGG98G1816K2F9H310',
+  '012345E789GA83CB8CA80000000000000EF72I4K627106KK917IE891J7FKLGK9M8QGG2D3EDDDL619GI93F8F1HG1DLGKLL7GDD2D36D9EKI8GG9DG18FEHG19K310',
+  '012B45E7DAG98BC38C9800000000000006142I4KEG7106KK917IE8A1J71KLGK9MDQGG2D3688DLEF9GI931811KG1DLGKLL7GDDG83ED9EKID2G9D2F816K219K3F0',
+  '01G37564DA2983C38C980000000000000617257KEG7106KKA17IE8A1J41KL2K9MDQ2GGD3E88DL61AG5931D1FK218L2KLL4G8DGDBE896KID2G9DGFD1EKG19K3F0',
+  '01G37I64DA29D3C38C9800000000000006172I7K627106KKA17I6DA1J41KL2KAM8Q2GG83E888L61AG59B1D11K218L2KLL4G8DGDBE896KID2G98GFD16KG19K310',
+  '01GB45E48A2A8BC3DC9D0000000000000617GI4K624106KK914I68A1J41KL2K9M8Q2G28B6888L61AG5931811K218L2KLL428828B6896K5822A821816K219K310',
+  '01G37I6489GA8BCBDCAD0000000000000617GI4K624106KK914I68A1J41KL2K9P8Q2228B68D8L61A25931811K218L2KLL42D828B6896KI8G2A821816K21AKB10',
+  '01234I67892A8BC3DC9D0000000000000614GI4K624106KK914I6891J71KL2KAM8QG228B6888L61A25A31811K218L2KLL728828368A6KI8G2A821816K21AKB10',
+  '01234I64D9G9D3RB8RA80000000000000614G57K624106KKA14I6891J71KL2KAM8Q222836888L61A25AB1811K218L2KLL4288G8368A6KI822A8G1816K21AKB10',
+  '012B7I648A29D3CB8CA80000000000000614G54K624106KK914568A1J41KL2KAM8N222836888L6192IAB1811K218L2KLL428828368A6KI822A821816K21AKB10',
+  '01234I67DA2ADBRB8RA80000000000000614257K624106KKA1456891J41KL2KAP8N2228B6888L6192IAB1811K218L2KLL428828368A6K5822A821816K21AKB10',
+  '012B45648A2A83RB8RA800000000000006142I4K624106KKA1456891J41KL2KAM8N2228B6888L6192IAB1811K218L2KLL428828B68A6K5822A821816K21AKB10',
+  '0F2B4I648A29DBCB8CA800000000000006142I4K624106KKA14568A1S41KL2KAP8N2228B6888L61A2IAB1811K218L2KLL428828B68A6K5822A821816K21AKB10',
+  '012B4I648A298BRB8RA80000000000000614254K624106KKA14568A1S41KL2KAP8N2228B6888L61A2IAB1811K218L2KLL428828B68A6K5822A821816K21AKB10',
+  '012B4I648A2A8BRB8RA80000000000000614254K624106KKA14568A1S41KL2KAM8N2228B6888L61A25AB1811K218L2KLL428828B68A6K5822A821816K21AKB10',
+  '012B75648A2A8BRB8RA80000000000000614254K624106KKA14568A1J41KL2KAM8N2228B6888L61A25AB1811K218L2KLL428828B68A6K5822A821816K21AKB10',
+  '012B75648A2A8BRB8RA80000000000000614254K624106KKA14568A1J41KL2KAM8N2228B6888L61A25AB1811K218L2KLL428828B68A6K5822A821816K21AKB10',
+  '0F234I67892983R3DC980000000000000E172I4H6G4F0EKHAF4I6DAFS71HLGK9PDNG2G836D8DLE192IA31D1FKG1DLGKOL72D8G836DAEKI8G298G1D1EKG19K310',
+  '0FGB4IE489GA83C38RAD0000000000000EF42I7K6G710EHKAF756D91S7FKLGHAPDQ22GDB6DD8LEFA2I9B1DF1KGF8LGHLL7G88GDB6D96KID229D21DF6KGFAK3F0',
+  '03IR2B2D66GA9G26641K0000000000000LKKQ87L66EDFFHL60E3L89LB316FLFE5047111GK061LLL81629L1LK0KKKLLFF0E2G88F9LL8KL8K88817EKLL01K1LK10',
+  '03IC2B28662AA226641K0000000000000LKKQ87LEEED1FKL606BL8ALB316FLF6I0441112K061LLL8162ALFLK0HKKLL1F0622881ALODKL8K8DD14EHLL01K1LKF0',
+  '0BIC2BG8EE29A226641K0000000000000OKKQ84LEE6DF1KLE06BLDAL3BFE1L16I0441112K061LLLD1E2AL1LH0KKKLLF106G2DDFALL8KLDKDDD146KLL01K1LK10',
+  '0BIC23GD6EGA9G26641K0000000000000LKKN84L666811KL60E3LDALB3161L1E5077F1FGK0E1LLL8F6G9L1LK0HKKLL110E2G8819LL8KL8KD8817EKLL0FKFLH10',
+  '03ICG3GD66GAAG26641K0000000000000LKKQ84LEE6811KL606BL89L331E1L16I0471FF2H06FLLL8162ALFLK0KKKLL110E2G8819LL8KL8K888176KLL0FK1LKF0',
+  '035CG3G8E629A226E41H0000000000000LKKQ87LEE6811KL6063LD9L3B161L1650771F12H061LLLDFEG9L1LK0KKKLL1106G2DD1AOLDKLDH8DDF46KLL0FK1LK10',
+  '0B5C23G8EE299GG6E71H0000000000000LKKQ84L666811KL6063L8ALBB161L16I074F112K0E1LLL8F6G9L1LK0KKKLL1106G2DD1ALLDKL8KDDD176KLL01K1LK10',
+  '03IC2B2D6EGAA2G6671K0000000000000LKKND4L666811KLE063L8AL33161L1EI0741112K061LLL816GAL1LK0KKKLL110E2G8819LL8KLDKD88146KLL01K1LK10',
+  '0BICGB28662A9226641K0000000000000LKKQ87L666811KL606BLD9LB3161L165047111GK061LLLD1E29L1LK0KKKLL110622881ALL8KL8K888146KLL01K1LK10',
+  '03IC2328E6299GG6671K0000000000000LKKQD4L666811KLE063L89L33161L165074111GK061LLL8162AL1LK0KKKLL1106G2DD1ALL8KL8K8DD176KLL01K1LK10',
+  '0BIC2B28662A92GE67FK0000000000000LKKN87L666811KLE06BL8AL33161L16I044111GK061LLL8162AL1LK0KKKLL1106228819LL8KLDK888146KLL01K1LK10',
+  '0B5R23286629A226641K0000000000000LKKN87L666811KL606BL89LBB161L1650441112K061LLLD1E29L1LK0KKKLL1106228819LL8KL8K888146KLL01K1LK10',
+  '035R2B286629A2GE67FK0000000000000LKKQD4L666811KL6063L89L3B161L16I0441112K061LLL8162AL1LK0KKKLL1106228819LL8KL8K888146KLL01K1LK10',
+  '0B5R2B28662A92G6671K0000000000000LKKN84L666811KL606BL8ALB3161L16I0441112K061LLL8162AL1LK0KKKLL110622881ALL8KL8K888146KLL01K1LK10',
+  '035R2B28662AA226641K0000000000000LKKND4L666811KL606BL8ALBB161L16I0441112K061LLL8162AL1LK0KKKLL110622881ALL8KL8K888146KLL01K1LK10',
+  '035R2328662AA226641K0000000000000LKKN84L666811KL606BL8AL3B161L1650441112K061LLL8162AL1LK0KKKLL110622881ALL8KL8K888146KLL01K1LK10',
+  '0B5RG328662AA226641K0000000000000LKKN84L666811KL606BL8ALBB161L16I0441112K061LLL8162AL1LK0KKKLL110622881ALL8KL8K888146KLL01K1LK10',
+  '0B5RGB28662AA226641K0000000000000LKKN84L666811KL606BL8AL3B161L16I0441112K061LLL8162AL1LK0KKKLL110622881ALL8KL8K888146KLL01K1LK10',
+  '0BIC2BGD66G9A22EE71K0000000000000LHHN87O66ED11HO60E3L89OBBFE1LFE507711FGK0EFLLOD16G9L1OH0KHHLLFF06GG88F9LLDHL8HD88F76KOO01HFLKF0',
+  '0BICG32866G99G2EE4FK0000000000000LHHQD4L66EDFFKL60E3ODALBBFEFO165077FF12K0EFOOL816G9OFLK0KHHOO1106GGDD1ALLDHODK888F7EHLL01HFOH10',
+  '0N14SCGIAQ94Q3442A2A0000000000000LK649Q1111E1FKHKE1212A1NGED1F119H71G2D486161FF8E8G816181611K1FFL94GBA8M22466M7999D787DGD7D8K810',
+  '0N14JCGIAQ94Q344GA290000000000000LHE4ANF111EFFHKK612F2A1N2EDFFF1AK412284D61EF118682816FDFE11H11FO97G3A8MG24E6M7999D784DGD7D8H8F0',
+  '0Q14JRGI9Q97Q37729GA0000000000000LK64AQ1FFF6F1KKKE121GAFN268F1F19H412G848616F1F868281E1D16FFKFF1L97G398M2G7EEM499987D7D2D7DDKD10',
+  '0Q17JCGI9N97Q374G9290000000000000OHE7AQ1111E11KKKE121G91Q2ED11119K412GD4DE16111D6D28FE1DFEFFKF11L97G39DMGG76EM7A99D7878GD7DDKD10',
+  '0Q14JC259QA7N347GAG90000000000000LKE79N111F611KKHEFG1291QG6D111F9K7FGGD7DEFE1F18E8GD16181E11K111LA7239DPGG76EM7999D7D48G8788K8F0',
+  '0QF4JR2I9Q97NB77G9G90000000000000LKE79Q1FF1611KKH61G12A1Q2681111AK712G84DEFE1118E8GD16181611K111L97G39DMGG7E6M7999D4D782878DKD10',
+  '0N17JC2IAN94NB442A2A0000000000000LK679Q1111611KKK6FG1G91Q2681111AK7F22878616111DEDGD16181611K111L94GBA8MGG766M7AAA848782848DKD10',
+  '0Q17SR259QA7Q347GAG90000000000000LK64AQ1111611KKK6FG1G91NG681111AK7FG2878616111D6DG816181611K111LA72398P22766M49998784828488K810',
+  '0NF7JR2I9Q97Q374G9290000000000000LK64AN1111611KKK61212A1N268111F9K41G2848616111868G816181611K111L972398M22466M49998784828488K810',
+  '0Q17SC2IAQA4QB7729GA0000000000000LK64AN1111611KKK61212A1Q26811119K41228786161118682D16181611K111L942BA8M22466M4AAA8484828488K810',
+  '0NF7JR2I9QA4QB74292A0000000000000LK649N1111611KKK61G12A1Q2681111AK7122878616111D6D2D16181611K111LA42BA8M22466M4AAA8484828488K810',
+  '0N17JC25ANA4Q3472AGA0000000000000LK649Q1111611KKK61G1291NG6811119K71228486161118682816181611K111LA42BA8M22466M4AAA8484828488K810',
+  '0Q14JR25ANA4NB442A2A0000000000000LK67AQ1111611KKK6121291NG681111AK41228486161118682816181611K111LA42BA8M22466P4AAA8484828488K810',
+  '0Q14JC25ANA4NB442A2A0000000000000LK64AN1111611KKK61212A1Q2681111AK41228486161118682816181611K111LA42BA8P22466P4AAA8484828488K810',
+  '0N14JC25ANA4NB442A2A0000000000000LK64AN1111611KKK61212A1Q2681111AK412284861611186D2816181611K111LA42BA8P22466P4AAA8484828488K810',
+  '0N14JR25ANA4NB442A2A0000000000000LK64AN1111611KKK61212A1N26811119K41228486161118682816181611K111LA42BA8P22466P4AAA8484828488K810',
+  '0Q14SC25ANA4NB442A2A0000000000000LK64AN1111611KKK61212A1N2681111AK41228486161118682816181611K111LA42BA8P22466P4AAA8484828488K810',
+  '0Q14SR25ANA4NB442A2A0000000000000LK64AN1111611KKK61212A1Q2681111AK41228486161118682816181611K111LA42BA8P22466P4AAA8484828488K810',
+  '0N14JCGIANA4Q34729290000000000000LK679QF1116FFHHK612FG9FN268FFFFAK41GGD78616FFFD6828FEFD1611HFFFLA4239DM2246EM79AA84D7DG8488HDF0',
+  '0N14JCGI9Q97NB7429290000000000000LK679QFFFFE11KKK612FG9FQGED1111AK41GGD7DEFE11186828FEFDFEFFK111LA4239DMGG7E6P4AAA84D7DGD7DDK810',
+  '0N4KAA689429N42488A2000000000000010687808881DKEF266262AK4416K1K8BED6DKO668486DEAHBF2K8K11K11K1LF08868GLA88228DD2221262K61816K6E0',
+  '0N7KAA689429N42488A20000000000000F0E84D088D1DKE12662E2AK4416K1K836868KL6E84DE86AKB12KDHFFK11H1LF08D6DGLAD82G8882GGF2EGHEFD16H660',
+  '0N4KAAE8A42AN4G4DDAG0000000000000F0684D08881DK612E6262AH44FEHFH8BE868HL66848EDEAKB12KDK11KFFKFL1088682LAD822D8D222F2EGKE18F6K6E0',
+  '0N4KA9E8A72AN4G78D920000000000000F0E84D0DDDF8K61GE62E2AK44FEKFK8BE868HL6ED7D686AKB12HDKFFKFFKFL1088682OA882GD88G2212EGKEFDF6K6E0',
+  '0N7KAAEDA7GAQ4278892000000000000010684D0DD818K61GE62EGAK441EK1K8BE868KL66D786D69K312KDK11H11K1L10D8E82L98DGGD88G22126GK61D1EKE60',
+  '0N4KA9EDA7GAQ727889200000000000001068480DDD18K61G6E26G9K4716K1KD368EDKLE6D7D6869K312K8K11K11K1L10D8E82L98DGG888G221G62K61D1EKE60',
+  '0N7KAA6D97G9Q727D89G000000000000010E848088818K61G6E26G9K4716K1KD368EDKLE68786869K312K8K11K11K1L10DDEDGL9DDG28DDGGG1G6GK6181EKE60',
+  '0N7K996D94G9Q724D8AG000000000000010ED48088818K6126E26G9K4416K1KD368EDKLE68786869K31GK8K11K11K1L10DDEDGL988G28882GG1G62K61816K660',
+  '0Q7K9A689429Q724D8AG0000000000000106D48088818K61266G6G9K4416K1KD36DEDKLE68486869K3FGK8K11K11K1L108D6DGLA88228882GG1G62K61816K660',
+  '0Q7K9A6D9729Q72488A20000000000000106D78088818K61G66G629K4416K1K836D68KL668486869K31GK8K11K11K1L10DD6DGL988228882GG1G62K61816K660',
+  '0Q7H9A68A42AQ42788920000000000000106D78088818K61266G629K4716K1K836D68KL66848686AKB1GK8K11K11K1L1088682L988228882221262K61816K660',
+  '0Q4HAA68A42AQ4G48DA20000000000000106878088818K61266G62AK7716K1K8B6D68KL66848686AKB1GK8K11K11K1L1088682L988228D82221262K61816K660',
+  '0Q4K9968A42AN4G78D920000000000000106D7D088818K61266G62AK7716K1K8B6868KL66848686AKB12K8K11K11K1L1088682L988228882221262K61816K660',
+  '0Q4KA968A42AN4G48DA20000000000000106878088818K612662629K7716K1K8B6868KL66848686AK312K8K11K11K1L1088682LA88228882221262K61816K660',
+  '0Q4KA968A42AN42488A20000000000000106878088818K61266262AK7416K1K8B6868KL66848686AK312K8K11K11K1L1088682LA88228882221262K61816K660',
+  '0Q4K9968A42AN42488A20000000000000106848088818K61266262AK7416K1K8B6868KL66848686AKB12K8K11K11K1L1088682LA88228882221262K61816K660',
+  '0Q4K9968A42AN42488A20000000000000106848088818K61266262AK7416K1K836868KL66848686AKB12K8K11K11K1L1088682LA88228882221262K61816K660',
+  '0Q4K9A68A42AN42488A20000000000000106848088818K61266262AK4416K1K836868KL66848686AKB12K8K11K11K1L1088682LA88228882221262K61816K660',
+  '0N4KAA6897G9Q7G4D89G00000000000001068480DDDFDHEF266262AK77FEHFHDB6868KL6ED7DEDE9KB12K8K1FHFFHFOF088682LADDGGDDDG221262K6FDFEHEE0',
+  '0N4KAA6897G9Q727889G00000000000001068480DDDFDHEFGEEGEG9H4416K1K8B6868KL6ED7DEDE9H3FGHDHF1K11K1L1088682LADDGGDDDGGGFGEGHE1816K660',
+  '0332T76QI33M67M6IC23000000000000LDD82N2K81D1ELFLC18NL3NKUJDGEDEBPLCKD1FKFKEFHLE33IQ8691GK8KEK6DKFQI3IIET999DE29QIID719EGDED6F6K0',
+  '0B3GT4ENI33M67M6IC23000000000000LDDD2NGHDFD1ELFLCFDQLBNKUJDGEDE3POCKDFFKFK6FHLE33IQ869F2KDK6KEDKFNI3II6T999DE29QIID7F9EGDEDEFEH0',
+  '0B32V4EQI33ME7MEICG3000000000000LDDDGQGKD18FEL1LCFDQL3QHUJDGEDE3MLCH8F1H1H61KOE33IQDE91GK8K6KEDK1QI3II6T99A8E29QIID719EGDED616K0',
+  '03B2T46QI33ME4MEICG3000000000000LDD8GQ2KD1DF6L1LC1DQL3QKUJDG6D63MLCHD1FH1H6FKLEB35QDE91GKDKEK68K1QI3IIET999D629QIID4196GD6DE1EK0',
+  '03B2T4EQI33ME4M6IC23000000000000L888GN2KDFD16L1LC1DQL3NKUJ8G6863MLCK8F1KFK61KL6B35QD691GKDK6K68K1QI3IIET9998629QII84F96G868616K0',
+  '0B3GT76QI33M64P6IR23000000000000L88D2QGK81816L1LC18NL3NKUJ826863MLCK811K1KE1KL633IQ86912K8K6K68K1QI3II6T999D6G9QII841962868E1EK0',
+  '0332V46QI33M67MEICG3000000000000L88D2Q2K81816L1LC18NL3NKUJ826863MLCKD11K1KE1KL633IQ86A12K8K6K68K1QI3II6T99986G9QII871962868616K0',
+  '033GV4EQI33M64MEICG3000000000000L8882NGK81816L1LC18NL3QKUJ826863MLCK811K1KE1KL63BIQ86A12K8K6K68K1QI3II6TAA986GAQII841A62868616K0',
+  '0B32T76QI3BM67P6IR23000000000000L8882Q2K81816L1LC18QL3QKUJ826863MLCKD11K1K61KL63BIN86A12K8K6K68K1QIBII6TAAA86GAQII871A62868616K0',
+  '0B3GV76QIB3M67P65R2B000000000000L8882Q2K81816L1LC18QLBQKUJ82686BPLCK811K1K61KL6BB5N86A12K8K6K68K1QIBII6TAAA86GANII871A62868616K0',
+  '0B3GT46N5BBM64M65C2B000000000000L8882N2K81816L1LC18QLBQKUJ82686BMLCK811K1K61KL6BB5N86A12K8K6K68K1N5B556TAAA862AN55841A62868616K0',
+  '03BGT46QIBBM67M65C2B000000000000L888GNGK81816L1LR18QLBQKUJ82686BMLCK811K1K61KL63BIN86A12K8K6K68K1N5B556TAAA862AN55841A62868616K0',
+  '03B2T46N5BBP64M65C2B000000000000L888GQ2K81816L1LR18QLBQKUJ82686BMLRK811K1K61KL63BIN86A12K8K6K68K1N5B556TAAA862AN55841A62868616K0',
+  '0BB2T76N5BBPE4M65C2B000000000000L8882Q2K81816L1LR18NLBQKUJ82686BMLRK811K1K61KL6BB5N86A12K8K6K68K1N5B556VAAA862AN55841A62868616K0',
+  '0BB2T76N5BBM64P65R2B000000000000L8882Q2K81816L1LR18NLBNKUS82686BPLRK811K1K61KL6BB5N86A12K8K6K68K1N5B556VAAA862AN55841A62868616K0',
+  '03B2T46N5BBP64P65R2B000000000000L8882N2K81816L1LR18NLBNKUS82686BMLRK811K1K61KL6BB5N86A12K8K6K68K1N5B556VAAA862AN55841A62868616K0',
+  '0BB2T76N5BBP64P65R2B000000000000L8882N2K81816L1LR18NLBNKUS82686BMLRK811K1K61KL6BB5N86A12K8K6K68K1N5B556VAAA862AN55841A62868616K0',
+  '03B2T46N5BBP64P65R2B000000000000L8882N2K81816L1LR18NLBNKUS82686BPLRK811K1K61KL6BB5N86A12K8K6K68K1N5B556VAAA862AN55841A62868616K0',
+  '0BB2V46N5BBP64M6IRGB000000000000L8882N2K81816L1LCFDQO3QHUJDGEDE3PLRK811K1K61KL6B3IQDE9FGHDHEHEDH1N5B556VAAA862ANIID7F9EGDEDEFEH0',
+  '0BB2V46N5BBP64M6ICGB000000000000ODDDGQGHDFDFEOFOR18NLBNKWS82686BPLRK811K1K61KL6B3IQDE9FGHDHEHEDHFQI3IIET999DEG9Q55841A62868616K0',
+  '0QG9D28978D3A7286486000000000000KGKGNQ41G6EDE1EFA873G7QFNQGGDGD37E32G8D2E88DFED4G474EDFKFDFLHLEHK97D77G9GD6763G877DGGGEKDGD9F6F0',
+  '0NG98GD97883942D64D6000000000000KGKGQN4FGEE8EFE1AD4BG4N1NNGGDGDB7E3GGDDGED8DFED4G4776DFK1D1LKLEKH978772AGD67E3G877D2GGEKDGD9FE10',
+  '0NG9D2DA7D83A4286486000000000000KGKGNQ71266D61619D4BG7N1QNGGDGDB46B22D826DD81ED72744E81H18FLKLEKKA7877GAG8E7E3GD77D222EHDGD91610',
+  '0Q29D2894DDB94286486000000000000KGK2QN41266D61619873G4Q1QQGG8G83463GG8DG6DDD16D4G477E81KFD1LKL6KK94D44G92D676B2D4482G26KDGD91EF0',
+  '0N2982D948DB942DE4DE000000000000K2KGQQ71GE686161AD7327Q1NQ2282837E3G2DDGE88D1684G4776D1K1D1LKL6KK94D44G92D67E3284482GG6K82891610',
+  '0QGAD2DA7883A7286486000000000000K2K2NN71G6686161A87B27Q1NN22828376BG2D8G6D88168727446D1K181LKL6KKA7877GAG8E763G877DGGG6K8G891E10',
+  '0QGA82DA7D8397286486000000000000K2K2QQ7126686161987324N1QN2282834632G88268D81684G477681K181LKL6KKA78772AG86463GD778G2G6K82891610',
+  '0QG98G894DDBA728E48E000000000000K2K2NQ4126686161984B24N1QQ22828346BG288G68D816842474681K181LKL6KK94D442928E4632D448G226K828A1610',
+  '0N2A828948DBA4G8E78E000000000000K2K2QQ4126686161A84327Q1NQ2282834632G882688816872744681K181LKL6KK948442928646B284482226K828A1610',
+  '0N298G897D8397G86786000000000000K2K2NN7126686161984324Q1NQ22828B46322882688816872747681K181LKL6KK978772928646328778G226K828A1610',
+  '0N29D2897883A4GD67D6000000000000K2K2QQ4126686161984B24Q1NQ22828B46B22882688816872744681K181LKL6KKA48442A28646B284482226K828A1610',
+  '0Q2A8G8A488397GD67D6000000000000K2K2QN4126686161A84B24N1QN22828B46322882688816872747681K181LKL6KKA48442A28646B284482226K828A1610',
+  '0Q2A8G8A488BA7G86786000000000000K2K2QN4126686161A84324N1QN22828B46B22882688816842444681K181LKL6KKA48442928646B284482226K828A1610',
+  '0Q2A8G8A488B94G86786000000000000K2K2NQ4126686161A84B24Q1NQ22828B46B22882688816842444681K181LKL6KKA48442A28646B284482226K828A1610',
+  '0N2A828A488394286486000000000000K2K2NN4126686161A84B24N1NN22828B76B22882688816842444681K181LKL6KKA48442A28646B284482226K828A1610',
+  '0Q2A828A488BA4286486000000000000K2K2NN4126686161A84B24N1QN22828B46B22882688816842444681K181LKL6KKA48442A28646B284482226K828A1610',
+  '0N2A828A488BA4286486000000000000K2K2NN4126686161A84B24N1QN22828B46B22882688816842444681K181LKL6KKA48442A28646B284482226K828A1610',
+  '0Q2A828A488BA4286486000000000000K2K2NN4126686161A84B24N1NN22828B76B22882688816842444681K181LKL6KKA48442A28646B284482226K828A1610',
+  '0N2A828A488BA428E7D6000000000000HGHGQQ7FGEEDEFEF9D73G7QFQQGGDGD346B22882688816842444681K181LKL6KH97D77G9GDE7E3GD77DGGGEHDGD9FEF0',
+  '0N2A828A488BA42D648E000000000000HGHGQQ7FGEEDEFEF9D73G7QFQQGGDGD37E3GGDDGEDDDFED7G777EDFHFDFOHOEHKA48442A28646B284482226K828A1610',
+  '0N89BPF11E1892B9DN7D0000000000000EHF729L6EE1FOHLFEK1LK1KG1ED0008A8KG6E178GD818K7K969816862661E11E66666681981GB1D6612E118K8K2EG60',
+  '0Q89BM111618A23A8Q480000000000000EH14GAOEEEFFLHO1EHFLH1H21ED000DADK2661482D818K4KA6AD1EDEGEEF6FFE66666681981GB186612E1FDKDKGEGE0',
+  '0Q8ABM1F16F89G39DQ7D0000000000000EK1729LE6EFFLKL1EK1LKFH2FED0008ADKG66F7DG8DFDK4KA69DFEDEG6E16116E6E66ED19D1GB18661G6F1DK8KG6260',
+  '0NDA3MF11618AGB98N780000000000000EK14G9LE66F1LKL1EK1LK1K21ED00089DK26E14DG881DK7K96AD1686GE61E1166E666E8F981G3F8E6FG6118KDK26260',
+  '0NDABM11F61DAGBA8N4800000000000006K14GALEE611LKL16K1OK1K216D0008A8K2E6148G8D1DK7K96A816D6G6616116666EE68198F23186E1G611DKDKG62E0',
+  '0QD93P1F1EF89239DQ7D00000000000006KF7GAL6EE11LKLF6K1LK1KGF68000DA8K2E614D2DD18K4KA698168626616116E6E666D19D1231D66126118K8KG6G60',
+  '0QD93MF11618A23ADQ4D00000000000006K1429L66611LKL16KFLKFK2168000D98KG6617828818K4KA6A816862661611666666681AD1231866126118K8K26G60',
+  '0Q8A3M11F61D92BA8N4800000000000006KF72AL66611LKL16H1LH1K2168000DA8K26614828818K7K9E98168626616116666EE681A8123186E126118K8K26260',
+  '0Q89BP111EF89GB98N7800000000000006K142AL66611LKLF6K1LK1KG168000DA8KG6617828818K4KAE981686266161166E666681A812B1DE61G6118K8K26260',
+  '0Q893M111618A2B98N7800000000000006K1729L66611LKL16K1LK1KG168000898K26617828818K4KA6A816862661611666666681A812B1866126118K8K26260',
+  '0QD93M1FFE1D9G3A8Q4800000000000006K1429L66611LKL16K1LK1K21680008A8K26614828818K4KA69816862661611666666681A81231866126118K8K26260',
+  '0N89BM11161DAG3A8Q4800000000000006K17G9L66611LKL16KFLK1K21680008A8K26614828818K4KA6A8168626616116666666D1A81231866126118K8K26260',
+  '0N8ABP11161892398Q7800000000000006K17G9L66611LKL16K1LKFK2F680008A8K26614828818K7K96A816862661611666666681A812B1866126118K8K26260',
+  '0N8ABM111618923A8Q4800000000000006K142AL66611LKL16K1LK1K2168000898K26614828818K4KA6A816862661611666666681A812B1866126118K8K26260',
+  '0Q8A3M11161DA2BA8N4800000000000006K142AL66611LKL16K1LK1KG1680008A8K26614828818K4K96A816862661611666666681A812B1866126118K8K26260',
+  '0N8A3M111618A2BA8N4800000000000006K142AL66611LKL16K1LK1K2168000898K26614828818K4KA6A816862661611666666681A812B1866126118K8K26260',
+  '0Q8ABM111618A2BA8N4800000000000006K142AL66611LKL16K1LK1K2168000898K26614828818K4KA6A816862661611666666681A812B1866126118K8K26260',
+  '0N8A3P111618A2BA8N4800000000000006K142AL66611LKL16K1LK1KG1680008A8K26614828818K4KA6A816862661611666666681A812B1866126118K8K26260',
+  '0N8ABP111618A2398Q4D00000000000006K142AL66611LKL16K1LK1K216800089DHGEEF7DGDDFDH7H9E9DFEDEGEEFEFFEEEEEEEDF9DFG3FDEEFGEFFDHDHGEGE0',
+  '0N8ABP111618A2BADQ4800000000000006K142AL66611LKL16K1LK1K216800089DHGEEF7DGDDFDH7H9E9DFEDEGEEFEFFEEEEEEEDF9DFG3FDEEFGEFFDHDHGEGE0',
+  '0N68AAD924DB974A68420000000000000KK2GAGHH6K1LKLK2K8BE771B3LLH6L8Q1BD2DK96181L6KA6N89K6K1K1KEK1KKL78DG4F36KD1L21269K768K1K1KEL660',
+  '0Q68AA89G7D397796D720000000000000KK2G9GKK6KFLHLHGK8BE47F33LLKEO8Q1BD28K96FD1L6K96Q89H6K1H1H6HFKHL78DG7F36KD1L21G69K768K1H1H6L660',
+  '0N68AA8AG783A4796D720000000000000KHG2A2KKEK1LKLKGKD3E4413BLLH6LDQF38G8HAE1DFO6H9EQDAK6H1HFK6KFHKL488G71B6K8FL21G69K4E8H1HFK6LEE0',
+  '0QE8AADAG783A44968720000000000000KHG2A2KKEH1LKLKGKD367413BLLKELDN138GDKAE1D1LEH9EQDAKEKFK1HEK1KKL488G71B6KD1L21G69K4EDKFK1H6LEE0',
+  '0NE8AA8A278BA449E87G0000000000000KK22A2KK6H1LKLKGHD3E7413BLLK6LDNF38G8HA61D1LEK9EQDAKEKFK1K6K1KKL4D8241BEKD1O2FGEAH46DKFK1K6LEE0',
+  '0Q6DAADA248BA74AE84G0000000000000KKG2A2KH6K1LKLK2K836741BBLLK6L8N138GDKAEF8FL6K9EQDAKEK1K1K6K1KKL4D824FBEK8FL2F2EAH7EDK1K1K6L660',
+  '0N6DAA8924DB974AE84G0000000000000KK2GA2KK6K1LKLK2K8B6741B3LLK6L8N1B8G8KA6181L6K96Q89K6K1K1K6K1KKL7DD2413EH81L2F2EAK76DK1K1KEL660',
+  '0N68AAD924DB977AED4G0000000000000KKGGAGKK6K1LKLK2KD36471B3LLK6L8Q13DG8K96181L6KA6N89K6K1K1K6K1KKL7DD24136K81L212EAK768K1K1K6L660',
+  '0N6DA989G483947A6D420000000000000KK2GAGKK6K1LKLK2K836471B3LLK6L8Q13D28K96181L6KA6ND9K6K1K1K6K1KKL788G7136K81LG1269K468K1K1K6L660',
+  '0NE8AA89G4D3947A6D420000000000000KK2292KK6K1LKLK2K836471B3LLK6L8N13828K96181L6KA6N89K6K1K1K6K1KKL788G7136K81LG1269K468K1K1K6L660',
+  '0NE8A98A278BA44968720000000000000KK2292KK6K1LKLKGK83647133LLK6L8N13828K96181L6KA6N8AK6K1K1K6K1KKL48824136K81LG126AK468K1K1K6L660',
+  '0Q689989G48BA44968720000000000000KK2292KK6K1LKLK2K8B647133LLK6L8N1B828KA6181L6KA6N8AK6K1K1K6K1KKL488241B6K81LG126AK468K1K1K6L660',
+  '0Q68998A2483A74A68420000000000000KK229GKK6K1LKLK2K8B64413BLLK6L8N1B828KA6181L6KA6N8AK6K1K1K6K1KKL488241B6K81L2126AK468K1K1K6L660',
+  '0Q689A8A2483A44A68420000000000000KK2292KK6K1LKLK2K8B64413BLLK6L8N1B828KA6181L6KA6Q8AK6K1K1K6K1KKL488241B6K81L2126AK468K1K1K6L660',
+  '0N68998A248B944A68420000000000000KK2292KK6K1LKLK2K8B6441BBLLK6L8Q1B828KA6181L6KA6Q8AK6K1K1K6K1KKL488241B6K81L2126AK468K1K1K6L660',
+  '0Q68998A248BA44A68420000000000000KK22A2KK6K1LKLK2K8B6441BBLLK6L8Q1B828KA6181L6KA6N8AK6K1K1K6K1KKL488241B6K81L2126AK468K1K1K6L660',
+  '0N68998A248BA44A68420000000000000KK22A2KK6K1LKLK2K8B6441BBLLK6L8Q1B828KA6181L6KA6N8AK6K1K1K6K1KKL488241B6K81L2126AK468K1K1K6L660',
+  '0Q689A8A248BA44A68420000000000000KK22A2KK6K1LKLK2K8B6441BBLLK6L8Q1B828KA6181L6KA6N8AK6K1K1K6K1KKL488241B6K81L2126AK468K1K1K6L660',
+  '0Q6D9ADA27839479684G0000000000000HKGGAGKKEKFOKOKGKDB674F3BOLKELDQ1382DK9E1D1LEK96Q89H6H1KFKEH1HKO4D82713EKD1LG1G69K7E8H1KFKEO6E0',
+  '0Q6DA9892783A779687G0000000000000HKG292HKEKFLHLH2H83674FB3LOKELDNFBD2DK96F8FLEK96Q89KEKFKFKEKFKHL78D27136H8FLG1G69K76DKFKFKELE60',
+  '05BB5N45R5BVSPP5ARRB000000000000K618PVPK22861K1158AR8NP1XP68116BY6RNB88R8846626P4VBP12626866181K1NBAN58R28A86N4NNN8N2418188AK420',
+  '0I33IQ7ICI3TJMMI9CC3000000000000KEFDMTMHGGDEFHFFID9CDQMFZMEDFFE3aECQ3DDCDD7EEGEM7T3MFGEGEDEEFDFHFQ39QIDCGD9DEQ7QQQDQG7FDFDD9H7G0',
+  '05BB5N7ICI3TJMMI9CC3000000000000K618MVMKGG86FK11ID9C8QMFZM68F1E3YECQ3DDC8846EGEM7T3M1GEG6DEE1DFK1QB9NIDC28A8EN4QNN8QG7FD18D9K7G0',
+  '0I33IQ7ICI3TJMMIACCB000000000000KEFDMTMKGGDE1K11I89CDQM1ZMED1F63a6CQ3D8CDD7E6GEM7T3MFG6GE8EE1D1K1Q39QIDCGD9D6Q7QQQDQG71DFDD9K7G0',
+  '053B5N4ICI3TJMMI9CC3000000000000K618MTMKGG861K11ID9CDQM1ZM6D1163aECQ38DC88766G6M7T3M1G6G6D66181K1Q39QI8CGD98EQ7QQQDQ271D1D89K7G0',
+  '0IB3IQ7ICI3TJMPI9RC3000000000000K61DMTMKGGD61K11I89C8QM1ZM681163a6CQ3D8CDD7E626M7T3M1G626866181K1Q39QIDCG89D6Q7QQQDQG4181D89K720',
+  '05335N4ICI3TJMMI9CC3000000000000K618MTMK22861K11I89C8QM1ZM681163a6CQ388C8876626M7T3M12626866181K1Q39QI8CGD986Q7QQQ8Q27181889K720',
+  '0I3BIQ7ICI3TJMMI9CC3000000000000K61DMTMK22861K11I89R8QM1ZM68116Ba6RQ388C8876626M4TBM12626866181K1Q39QI8C28986N4QQQ8Q2418188AK420',
+  '0533IN45CIBTJMMI9CC3000000000000K618MTMK22861K11I8AC8QM1ZM681163Y6CQ388C8846626M4T3M12626866181K1N3AQI8R28A86Q4QQQ8Q2418188AK420',
+  '0IBB5Q4IC53TJMM5ACRB000000000000K618MVMK22861K1158AC8NP1XP68116Ba6CNB88C8846626M4TBM12626866181K1Q3AQI8C28A86Q4NQQ8Q2418188AK420',
+  '0533IN45RIBVJPMIACCB000000000000K618MTMK22861K11I8AC8NM1ZM68116Ba6CNB88C8846626M4TBM12626866181K1NBAN58C28A86Q4NNN8N2418188AK420',
+  '0IB35Q4IC5BTJMM5ACRB000000000000K618PTMK22861K1158AC8NM1ZM68116Ba6CNB88R8846626M4TBM12626866181K1NBAN58C28A86Q4NNN8N2418188AK420',
+  '0IBBIN45R5BTSMPIARCB000000000000K618MTMK22861K1158AC8NM1ZM68116Ba6RNB88R8846626M4TBP12626866181K1NBAN58C28A86N4NNN8N2418188AK420',
+  '0IBB5Q45R5BTJPM5ACRB000000000000K618PTPK22861K1158AR8NM1ZM68116Ba6RNB88R8846626P4VBP12626866181K1NBAN58R28A86N4NNN8N2418188AK420',
+  '05BBIQ45R5BTJPP5ARRB000000000000K618PTPK22861K1158AR8NP1ZP68116Ba6RNB88R8846626P4TBP12626866181K1NBAN58R28A86N4NNN8N2418188AK420',
+  '0IBBIN45R5BVSPP5ARRB000000000000K618PVPK22861K1158AR8NP1ZP68116Ba6RNB88R8846626P4VBP12626866181K1NBAN58R28A86N4NNN8N2418188AK420',
+  '05BB5Q45R5BVSPP5ARRB000000000000K618PVPK22861K1158AR8NP1ZP68116Ba6RNB88R8846626P4VBP12626866181K1NBAN58R28A86N4NNN8N2418188AK420',
+  '0IBBIN45R5BVSPP5ARRB000000000000K618PVPK22861K1158AR8NP1ZP68116Ba6RNB88R8846626P4VBP12626866181K1NBAN58R28A86N4NNN8N2418188AK420',
+  '05335N7ICIBVJMM5ARC3000000000000HE18MTPK22DE1KFFIDARDQP1XPED11E3Y6CQB8DCDD46EG6P4V3M12EGED66FD1KFQBAQI8R289D6N7QQQ8NG71818D9K4G0',
+  '0I33IQ7ICI3TJMMI9CC3000000000000HEFDMTMHGGDEFHFFID9CDQMFZMEDFFE3aECQ3DDCDD7EEGEM7T3MFGEGEDEEFDFHFQ39QIDCGD9DEQ7QQQDQG7FDFDD9H7G0',
+  '0bMTbUQTTMCZZJaJIaJI000000000000KGGQJZJE999GDEEEM7QJ7IaDbaG7DGDIb7TII97M99Q9D7GJ3ZITG9D7G7GGEGDEECCQCC9J33Q97T3ICC9C93D7G9G3E370',
+  '0bMTbUQTTMCZZJaJIaJI000000000000KGGQJZJE999GDEEEM7QJ7IaDbaG7DGDIb7TII97M99Q9D7GJ3ZITG9D7G7GGEGDEECCQCC9J33Q97T3ICC9C93D7G9G3E370',
+  '0bMTbUQTTMCZZJaJIaJI000000000000KGGQJZJ6999GD666M7QJ7IaDbaG7DGDIb7TII97M99Q9D7GJ3ZITG9D7G7GG6GD66CCQCC9J33Q97T3ICC9C93D7G9G36370',
+  '0bMTbUQTTMCZZJaJIaJI000000000000KGGQJZJ6999G8666M7QJ7Ia8baG78G8Ib7TII97M99Q987GJ3ZITG987G7GG6G866CCQCC9J33Q97T3ICC9C9387G9G36370',
+  '0bMTbUQTTMCZZJaJIaJI000000000000K22QJZJ699928666M7QJ7Ia8ba27828Ib7TII97M99Q9872J3ZIT2987272262866CCQCC9J33Q97T3ICC9C938729236370',
+  '0bMTbUQTTMCZZJaJIaJI000000000000K22QJZJ699928666M4QJ4Ia8ba24828Ib4TII94M99Q9842J3ZIT2984242262866CCQCC9J33Q94T3ICC9C938429236340',
+  '0bMTbUQTTMCZZJaJIaJI000000000000K22QJZJ6AAA28666M4QJ4Ia8ba24828Ib4TIIA4MAAQA842J3ZIT2A84242262866CCQCCAJ33QA4T3ICCACA3842A236340',
+  '0bMTbUQTTMCZZJaJIaJI000000000000K22QJZJ6AAA28666M4QJ4Ia8ba24828Ib4TIIA4MAAQA842JBZIT2A84242262866CCQCCAJBBQA4TBICCACAB842A2B6B40',
+  '0bMTbUNTTMCZZJaJIaJI000000000000K22NJZJ6AAA28666M4NJ4Ia8ba24828Ib4TIIA4MAANA842JBZIT2A84242262866CCNCCAJBBNA4TBICCACAB842A2B6B40',
+  '0bMTbUNTTMCZZJaJ5aJ5000000000000K22NJZJ6AAA28666M4NJ45a8ba248285b4T55A4MAANA842JBZ5T2A84242262866CCNCCAJBBNA4TB5CCACAB842A2B6B40',
+  '0bMTbUNTTMRZZJaJ5aJ5000000000000K22NJZJ6AAA28666M4NJ45a8ba248285b4T55A4MAANA842JBZ5T2A84242262866RRNRRAJBBNA4TB5RRARAB842A2B6B40',
+  '0bPTbUNTTPRZZJaJ5aJ5000000000000K22NJZJ6AAA28666P4NJ45a8ba248285b4T55A4PAANA842JBZ5T2A84242262866RRNRRAJBBNA4TB5RRARAB842A2B6B40',
+  '0bPVbUNVVPRZZJaJ5aJ5000000000000K22NJZJ6AAA28666P4NJ45a8ba248285b4V55A4PAANA842JBZ5V2A84242262866RRNRRAJBBNA4VB5RRARAB842A2B6B40',
+  '0bPVbUNVVPRZZSaS5aS5000000000000K22NSZS6AAA28666P4NS45a8ba248285b4V55A4PAANA842SBZ5V2A84242262866RRNRRASBBNA4VB5RRARAB842A2B6B40',
+  '0bPVbUNVVPRZZSYS5YS5000000000000K22NSZS6AAA28666P4NS45Y8bY248285b4V55A4PAANA842SBZ5V2A84242262866RRNRRASBBNA4VB5RRARAB842A2B6B40',
+  '0bPVbUNVVPRXXSYS5YS5000000000000K22NSXS6AAA28666P4NS45Y8bY248285b4V55A4PAANA842SBX5V2A84242262866RRNRRASBBNA4VB5RRARAB842A2B6B40',
+  '0bPVbUNVVPRXXSYS5YS5000000000000K22NSXS6AAA28666P4NS45Y8bY248285b4V55A4PAANA842SBX5V2A84242262866RRNRRASBBNA4VB5RRARAB842A2B6B40',
+  '0bPVbWNVVPRXXSYS5YS5000000000000K22NSXS6AAA28666P4NS45Y8bY248285b4V55A4PAANA842SBX5V2A84242262866RRNRRASBBNA4VB5RRARAB842A2B6B40',
+  '0bMTbUQTTMCZZJaJIaJI000000000000HGGQJZJE999GDEEEM7QJ7IaDbaG7DGDIb7TII97M99Q9D7GJ3ZITG9D7G7GGEGDEECCQCC9J33Q97T3ICC9C93D7G9G3E370',
+  '0bMTbUQTTMCZZJaJIaJI000000000000HGGQJZJE999GDEEEM7QJ7IaDbaG7DGDIb7TII97M99Q9D7GJ3ZITG9D7G7GGEGDEECCQCC9J33Q97T3ICC9C93D7G9G3E370'
+].join('')
+const protocol={"rules":{"gridPercent":[77,123],"gridShift":[-150,150,30],"fft":256,"window":160,"coherence":0.28,"minRMS":800,"toleranceHz":55,"centralSamples":[120,520],"requiredNotes":2,"minWindowsPerNote":2,"hardPulseChanges":3,"softJitterMs":17,"zeroWidthErased":true,"geometryCountsOnce":true,"domainVetoOnConflict":true,"protectRequiresTwoDomainsToPropose":true},"classes":["hypothesis","rejected","withdrawn","unknown"]}
+
+// ../modal_state/layer.cjs
+const layer=(()=>{
+'use strict'
+// Author six complete motor columns in an existing 10 x 20 x 128 F32LE head.
+// No change to the old addresses, transducers, or source dynamics.
+const labels = ['hypothesis','rejected','withdrawn']
+const glyphs = [
+  '11d1dd1d11 455393a5a67778 7a7b',
+  '41a1d4d9ad4d191441 44aa a44a',
+  '511458 14b4d6dbbd3d'
+]
+const notes = ['037','703','370','741','174','417']
+const widths = ['10101001','11010101','01001010','00101010','01011001','10110101']
+const base = 14
+const map = '青贝宁知松ÉáéøćėŠš'
+const address = x => map.includes(x) ? map.indexOf(x)+1 : x.charCodeAt(0)
+function check(x) { if (!x) throw new Error('invalid output state or head') }
+function pop(x) { let n=0; for (;x;x>>>=1) n+=x&1; return n }
+function number(v,b) { return Array.from(v).reduce((s,x,i)=>s+(Number(x)<<(b*i)),0) }
+
+function program(i) {
+  check(Number.isInteger(i) && i>=0 && i<6)
+  const row=[]
+  for (const path of glyphs[i%3].split(' ')) {
+    for (let k=0;k<path.length;k+=2)
+      row.push(512+(k?256:0)+parseInt(path.slice(k,k+2),16))
+  }
+  check(row.length<=18)
+  while(row.length<18) row.push(0)
+  return row.concat(512+number(notes[i],3),768+number(widths[i],1))
+}
+
+// Two-event HCSN boundary. Initial source drive 0 or .8, query drive zero.
+function source(x) {
+  let b=.5,a=.5
+  for (const drive of [x,0]) {
+    const y=.825-drive, r=Math.exp(-y), d=-Math.expm1(-y)
+    const c=d*d*(469/2474*(2+r)+2944/11133*(3+2*r+r*r)) + 640/3711*(y*r**4-d)
+    const p=(1+3*y)*Math.exp(-3*y), h=(.625+.5*y)*r*r
+    const rate=.5+h, eq=.5/rate
+    const steady=(3*Math.min(1,Math.max(c,0))+9*p+4*eq*h)/16
+    const t=.35,z=Math.abs(rate-.75)*t
+    const g=.1875*h*t*Math.exp(-Math.min(rate,.75)*t)*(-Math.expm1(-z))/z
+    b += -Math.expm1(-.75*t)*(steady-b)+g*(a-eq)
+    a += -Math.expm1(-rate*t)*(eq-a)
+  }
+  return 6*(b-.375)
+}
+const hit=source(.8), miss=source(0)
+const off=(m,i,j)=>4*((m*20+i)*128+j)
+function view(a) { return new DataView(a.buffer,a.byteOffset,a.byteLength) }
+// Compile projections for all 128 queries. No program or address table in
+// the recurrence, given only the stored output tensor.
+function project(raw) {
+  check(raw.length===102400)
+  const w=view(raw), scores=Array.from({length:128},()=>new Float64Array(200))
+  const gains=Array.from({length:8},(_,i)=>1/(1+128**(2*i-1)))
+  for (let m=0;m<10;m++) for (let j=0;j<128;j++) {
+    const row=Array.from({length:20},(_,i)=>w.getFloat32(off(m,i,j),true))
+    const offset=miss*row.reduce((x,y)=>x+y)
+    for(let i=0;i<20;i++) row[i]=(offset+(hit-miss)*row[i])/Math.sqrt(38)
+    for(let k=0;k<128;k++) {
+      const gain=gains[pop(k^j)], output=scores[k]
+      for (let i=0;i<20;i++) output[10*i+m]+=gain*row[i]
+    }
+  }
+  return scores
+}
+
+const Q=2**24
+function even(x) {
+  const a=Math.floor(x)
+  return x-a===.5 ? a+(a&1) : Math.round(x)
+}
+function modes(dt) {
+  const strip=Math.PI/6
+  const h=2*Math.PI*strip/Math.log1p(8/(Math.cos(strip)*.01))
+  const cutoff=Math.log(16*h/(Math.PI*.01*-Math.expm1(-h)))
+  const n=Math.ceil(cutoff/h)-1
+  const grid=Array.from({length:2*n+1},(_,i)=>{
+    const x=(i-n)*h, e=Math.exp(-Math.abs(x))
+    return {t:even(-Math.expm1(-dt*Math.exp(2*x))*Q), w:2*h/Math.PI*e/(1+e*e)}
+  })
+  const sum=grid.reduce((s,x)=>s+x.w,0)
+  for (const v of grid) v.w/=sum
+  return grid
+}
+function lerp(a,b,t) {
+  // All products and sums are integers no larger than 2^48.
+  return Math.floor((a*(Q-t)+b*t)/Q)
+}
+function render(scores,query,dt=4) {
+  const grid=modes(dt), q=new Uint32Array(grid.length*200)
+  let margin=.5
+  const rows=query.map(j=>{
+    check(Number.isInteger(j) && j>=0 && j<128)
+    const row=Array(20).fill(0)
+    for(let i=0;i<200;i++) {
+      const v=scores[j][i]
+      check(.94<Math.abs(v) && Math.abs(v)<1.06)
+      const b=even(Math.max(0,Math.min(1,(1+v)/2))*Q)
+      let s=0
+      for(let k=0;k<grid.length;k++) {
+        const index=i*grid.length+k
+        q[index]=lerp(q[index],b,grid[k].t)
+        s+=q[index]/Q*grid[k].w
+      }
+      margin=Math.min(margin,Math.abs(s-.5))
+      if (s>.5) row[Math.floor(i/10)] |= 1<<(i%10)
+    }
+    return row
+  })
+  return {rows,margin}
+}
+
+// Bound output separation for arbitrary preceding memory in [0,1].
+function bound(scores,dt=4) {
+  const grid=modes(dt)
+  let min=Infinity,max=0
+  for(const a of scores) for (const x of a) {
+    min=Math.min(min,Math.abs(x))
+    max=Math.max(max,Math.abs(x))
+  }
+  const lo=even((1-min)/2*Q),hi=even((1+min)/2*Q)
+  const lower=grid.reduce((s,v)=>s+v.w*lerp(0,hi,v.t)/Q,0)
+  const upper=grid.reduce((s,v)=>s+v.w*lerp(Q,lo,v.t)/Q,0)
+  return {modes:grid.length,minPPM:Math.floor(min*1e6),maxPPM:Math.ceil(max*1e6),
+          guaranteedPPM:Math.floor(Math.min(lower-.5,.5-upper)*1e6)}
+}
+
+function query(record) {
+  check(record && record.authority==='DENY_ALL' && record.external_actions===0)
+  const i=labels.indexOf(record.status)
+  check(i>=0)
+  // For refusal or withdrawal never fetch, encode or emit the answer.
+  const s=i===0 ? record.answer : ' '
+  check(typeof s==='string' && s.length>0 && s.length<=38 && (i!==0 || s.trim()===s))
+  const body=Array.from(s,c=>{
+    const j=address(c)
+    check(map.includes(c) || (j>=32 && j<=126))
+    return j
+  })
+  return [base+i,...body,base+3+i]
+}
+
+return {program,project,render,bound,query}
+})()
+
+// ../modal_state/media.cjs
+const host=(()=>{
+'use strict'
+// Fixed host transducers from the spelling format. Input is only motor words.
+function check(x) { if (!x) throw new Error('bad media') }
+function even(x) {
+  const i=Math.floor(x)
+  return x-i===.5 ? i+(i&1) : Math.round(x)
+}
+function ascii(v,k,s) { for(let i=0;i<s.length;i++) v.setUint8(k+i,s.charCodeAt(i)) }
+const notes=Array.from({length:8},(_,i)=>Int16Array.from({length:640},(_,k)=>
+  even(12000*Math.min(1,k/40,(639-k)/40)*Math.sin(2*Math.PI*(i+4)*k/80))))
+function media(rows) {
+  const n=rows.length
+  check(n>0 && n<=40)
+  const ink=new Uint8Array(n*108), touch=new Uint8Array(n*360), wav=new Uint8Array(44+n*5760)
+  const w=new DataView(wav.buffer), pen=new DataView(ink.buffer), path=[]
+  ascii(w,0,'RIFF'); w.setUint32(4,wav.length-8,true); ascii(w,8,'WAVEfmt ')
+  w.setUint32(16,16,true); w.setUint16(20,1,true); w.setUint16(22,1,true)
+  w.setUint32(24,8000,true); w.setUint32(28,16000,true)
+  w.setUint16(32,2,true); w.setUint16(34,16,true); ascii(w,36,'data')
+  w.setUint32(40,wav.length-44,true)
+  rows.forEach((v,i)=>{
+    check(v.length===20 && v.every(x=>Number.isInteger(x)&&x>=0&&x<=1023))
+    check(v[18]>>9===1 && v[19]>>8===3)
+    const onset=360*i+16
+    let ended=false
+    for(let k=0;k<18;k++){
+      const token=v[k], p=108*i+6*k
+      pen.setUint16(p,onset+16*k,true)
+      if(!token) { ended=true; continue }
+      check(!ended && (token&512) && (k || !(token&256)))
+      const x=18*i+1+((token>>4)&15), y=2+(token&15), draw=(token>>8)&1
+      path.push((draw?'L':'M')+x+','+y)
+      pen.setUint16(p+2,x,true); pen.setUint8(p+4,y); pen.setUint8(p+5,1+draw)
+    }
+    for(let k=0;k<3;k++) {
+      const p=8*(onset+104*k), a=notes[(v[18]>>(3*k))&7]
+      for (let j=0;j<a.length;j++) w.setInt16(44+2*(p+j),a[j],true)
+    }
+    for(let k=0;k<8;k++) {
+      const p=onset+38*k, end=p+11+16*((v[19]>>k)&1)
+      touch.fill(180,p,end)
+    }
+  })
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+n*108+
+            '" height="120" viewBox="0 0 '+n*18+' 20"><rect width="100%" height="100%" fill="white"/>'+
+            '<path d="'+path.join('')+'" fill="none" stroke="#102a43" stroke-width="1.24" '+
+            'stroke-linejoin="round" stroke-linecap="round"/></svg>'
+  return {ink,svg,wav,touch}
+}
+
+// Each diagnostic slot has already been isolated by time. The slot's DFT,
+// width measurements and shapes below never inspect the source commands.
+function samples(slot) {
+  check(slot.ink.length===108 && slot.wav.length===5804 && slot.touch.length===360)
+  const w=new DataView(slot.wav.buffer,slot.wav.byteOffset,slot.wav.byteLength)
+  check(w.getUint32(24,true)===8000 && w.getUint32(40,true)===5760)
+  return {ink:slot.ink.slice(),svg:slot.svg,touch:slot.touch.slice(),
+          pcm:Int16Array.from({length:2880},(_,i)=>w.getInt16(44+2*i,true))}
+}
+const bins=Array.from({length:8},(_,i)=>Array.from({length:80},(_,k)=>{
+  const a=2*Math.PI*(4+i)*k/80
+  return [Math.cos(a),Math.sin(a)]
+}))
+function note(pcm,j) {
+  const start=8*(16+104*j)+80
+  let energy=0
+  const spectrum=new Float64Array(8)
+  for(let g=0;g<6;g++) {
+    for(let k=0;k<80;k++) energy+=pcm[start+80*g+k]**2
+    for(let v=0;v<8;v++) {
+      let a=0,b=0
+      for(let k=0;k<80;k++) {
+        const x=pcm[start+80*g+k]
+        a+=bins[v][k][0]*x
+        b+=bins[v][k][1]*x
+      }
+      spectrum[v]+=2*(a*a+b*b)/80
+    }
+  }
+  const top=Math.max(...spectrum)
+  return energy<480*800**2 || top<.35*energy ? null : spectrum.indexOf(top)
+}
+function read(x) {
+  const a=x.pcm ? [0,1,2].map(j=>note(x.pcm,j)) : Array(3).fill(null)
+  const t=Array(8).fill(null)
+  if (x.touch) for(let i=0;i<8;i++) {
+    const p=16+38*i
+    let count=0
+    for(let k=0;k<38;k++) count+=Number(x.touch[p+k]>90)
+    if (count>=2) t[i]=Number(count>19)
+  }
+  return {a,t,ink:x.ink ? x.ink.join(',') : null,svg:x.svg??null}
+}
+return {media,samples,read}
+})()
+
+// ../modal_accept/receiver.cjs
+const reader=(()=>{
+'use strict'
+// Domains are subsets of {proposal, rejection, withdrawal}. A lost domain
+// retains all three possibilities, a contradiction retains none.
+function check(x) { if(!x) throw new Error('invalid marker data') }
+const domain=(fn)=>Number(fn(0))+2*Number(fn(1))+4*Number(fn(2))
+const singleton=m=>m===1 || m===2 || m===4
+const state=m=>m===1 ? 0 : m===2 ? 1 : m===4 ? 2 : 3
+
+function frontend(protocol) {
+  const r=protocol.rules,n=r.fft,h=r.window
+  check(n===256 && h===160)
+  const rev=Uint8Array.from({length:n},(_,j)=>{
+    let g=0
+    for(let k=0;k<8;k++) g=2*g+((j>>k)&1)
+    return g
+  })
+  const cs=Float64Array.from({length:n},(_,i)=>Math.cos(-2*Math.PI*i/n))
+  const sn=Float64Array.from({length:n},(_,i)=>Math.sin(-2*Math.PI*i/n))
+  const taper=Float64Array.from({length:h},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/(h-1)))
+  const re=new Float64Array(n),im=new Float64Array(n)
+  function peak(x,off) {
+    re.fill(0);im.fill(0)
+    let raw=0,power=0
+    for(let i=0;i<h;i++) {
+      const y=x[off+i],v=y*taper[i]
+      raw+=y*y;power+=v*v;re[rev[i]]=v
+    }
+    if(raw<h*r.minRMS**2) return 0
+    for(let m=1;m<n;m*=2) {
+      const gap=n/(2*m)
+      for(let a=0;a<n;a+=2*m) for(let k=0;k<m;k++){
+        const i=a+k,j=i+m,l=k*gap
+        const u=cs[l]*re[j]-sn[l]*im[j],v=sn[l]*re[j]+cs[l]*im[j]
+        re[j]=re[i]-u;im[j]=im[i]-v
+        re[i]+=u;im[i]+=v
+      }
+    }
+    let s=0,best=0
+    for(let k=8;k<=48;k++) {
+      const p=re[k]*re[k]+im[k]*im[k]
+      if(p>s) {s=p;best=k}
+    }
+    return 2*s>=r.coherence*h*power ? best*(8000/n) : 0
+  }
+  // A trial clock determines which windows can be inside each note.
+  // No candidate symbol is used in choosing this table of alignments.
+  const grid=[]
+  for(let a=r.gridPercent[0];a<=r.gridPercent[1];a++) {
+    const scale=a/100
+    for(let b=r.gridShift[0];b<=r.gridShift[1];b+=r.gridShift[2]) {
+      const spans=[[],[],[]]
+      for(let k=0;k<2880/h;k++){
+        const pos=((k+.5)*h-1440)*scale+1440-b
+        for(let j=0;j<3;j++){
+          const t=pos-(16+104*j)*8
+          if(t>=r.centralSamples[0] && t<=r.centralSamples[1]) spans[j].push(k)
+        }
+      }
+      grid.push({scale,spans})
+    }
+  }
+  function sound(x,refs) {
+    if(x==null) return 7
+    check(x instanceof Int16Array && x.length===2880)
+    const p=new Float64Array(2880/h)
+    let count=0
+    for(let i=0;i<p.length;i++) { p[i]=peak(x,h*i);count+=Number(p[i]>0) }
+    if(count<r.minWindowsPerNote*r.requiredNotes) return 7
+    return domain(i=>{
+      const v=refs[i].a
+      clock: for(let m=0;m<grid.length;m++) {
+        const {scale,spans}=grid[m]
+        let notes=0
+        for(let j=0;j<3;j++) {
+          const expected=(400+100*v[j])*scale
+          let hits=0
+          for(let k=0;k<spans[j].length;k++){
+            const f=p[spans[j][k]]
+            if(f===0) continue
+            if(Math.abs(f-expected)>r.toleranceHz) continue clock
+            hits++
+          }
+          if(hits>=r.minWindowsPerNote) notes++
+        }
+        if(notes>=r.requiredNotes) return true
+      }
+      return false
+    })
+  }
+  function touch(x,refs) {
+    if(x==null) return 7
+    check(x instanceof Uint8Array && x.length===360)
+    const w=Array.from({length:8},(_,i)=>{
+      const p=16+38*i
+      let n=0
+      for(let k=0;k<38;k++) n+=Number(x[p+k]>90)
+      return n
+    })
+    const discrete=w.every(t=>t===0 || t===11 || t===27)
+    return domain(i=>{
+      let changes=0
+      for(let k=0;k<8;k++) {
+        if(!w[k]) continue
+        const goal=11+16*refs[i].t[k]
+        if(discrete) changes+=Number(goal!==w[k])
+        else if(Math.abs(goal-w[k])>r.softJitterMs) return false
+      }
+      return changes<=r.hardPulseChanges
+    })
+  }
+  function shape(x,refs) {
+    if(x.ink!=null) check(x.ink instanceof Uint8Array && x.ink.length===108)
+    if(x.svg!=null) check(typeof x.svg==='string' && x.svg.length<=1024)
+    const ink=x.ink==null ? null : x.ink.join(',')
+    return domain(i=>(ink==null || refs[i].ink===ink) &&
+                     (x.svg==null || refs[i].svg===x.svg))
+  }
+  function measure(slot,refs) {
+    if(slot==null) return [7,7,7]
+    check(typeof slot==='object' && !Array.isArray(slot) &&
+          Object.keys(slot).every(k=>['pcm','touch','ink','svg'].includes(k)))
+    return [sound(slot.pcm,refs),touch(slot.touch,refs),shape(slot,refs)]
+  }
+  return measure
+}
+
+function decide(front,back) {
+  const joint=front.map((x,i)=>x&back[i])
+  const common=joint[0]&joint[1]&joint[2]
+  const votes=joint.filter(singleton).length
+  const single=votes>=1 ? state(common) : 3
+  const pair=votes>=2 ? state(common) : 3
+  return {single,pair,protect:single===0 ? pair : single}
+}
+
+function compile(program,protocol,media) {
+  const refs=program.map(row=>media.read(media.samples(media.media([row]))))
+  check(refs.length===6)
+  const scan=frontend(protocol)
+  const measure=(x,k)=>scan(x,refs.slice(k*3,k*3+3))
+  const classify=(f,b)=>decide(measure(f,0),measure(b,1))
+  return {refs,measure,classify}
+}
+return {compile}
+})()
+
+// ../modal_accept/packet.cjs
+const readerPacket=(()=>{
+'use strict'
+// Restrict input to the fixed JS spelling host envelope. Normalize first and
+// last slots independently without consulting the body text or source state.
+function check(x) { if(!x) throw new Error('malformed state packet') }
+function frame(n,path) {
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+n*108+
+         '" height="120" viewBox="0 0 '+n*18+' 20"><rect width="100%" height="100%" fill="white"/>'+
+         '<path d="'+path+'" fill="none" stroke="#102a43" stroke-width="1.24" '+
+         'stroke-linejoin="round" stroke-linecap="round"/></svg>'
+}
+function split(packet) {
+  check(packet && typeof packet==='object' && !Array.isArray(packet))
+  check(Object.keys(packet).every(k=>['ink','svg','wav','touch'].includes(k)))
+  const {ink,svg,wav,touch}=packet
+  let n
+  function count(m) {
+    check(Number.isInteger(m) && m>=3 && m<=40 && (n===undefined || n===m))
+    n=m
+  }
+  if(ink!=null) {check(ink instanceof Uint8Array);count(ink.length/108)}
+  if(touch!=null) {check(touch instanceof Uint8Array);count(touch.length/360)}
+  let audio
+  if(wav!=null) {
+    check(wav instanceof Uint8Array)
+    count((wav.length-44)/5760)
+    audio=new DataView(wav.buffer,wav.byteOffset,wav.byteLength)
+    const id=i=>String.fromCharCode(...wav.subarray(i,i+4))
+    const u=i=>audio.getUint32(i,true), v=i=>audio.getUint16(i,true)
+    check(id(0)==='RIFF' && u(4)===wav.length-8 && id(8)==='WAVE' && id(12)==='fmt ' &&
+          u(16)===16 && v(20)===1 && v(22)===1 && u(24)===8000 && u(28)===16000 &&
+          v(32)===2 && v(34)===16 && id(36)==='data' && u(40)===wav.length-44)
+  }
+  const paths=['','']
+  if(svg!=null) {
+    check(typeof svg==='string' && svg.length<9000)
+    const width=svg.match(/ width="([0-9]{1,4})"/)
+    const path=svg.match(/<path d="([ML0-9,]*)"/)
+    check(width && path)
+    count(Number(width[1])/108)
+    check(svg===frame(n,path[1]))
+    let prev=-1,consumed=0
+    for(const m of path[1].matchAll(/([ML])([0-9]{1,3}),([0-9]{1,2})/g)) {
+      check(m.index===consumed)
+      consumed+=m[0].length
+      const x=Number(m[2]), y=Number(m[3]),j=Math.floor((x-1)/18)
+      const local=x-j*18
+      check(j>=0 && j<n && j>=prev && local>=1 && local<=16 && y>=2 && y<=17)
+      check(j===prev || m[1]==='M')
+      if(j===0 || j===n-1) paths[Number(j>0)]+=m[1]+local+','+y
+      prev=j
+    }
+    check(consumed===path[1].length)
+  }
+  if(n===undefined) return [null,null]
+  return [0,n-1].map((j,index)=>{
+    const slot={}
+    if(audio) slot.pcm=Int16Array.from({length:2880},(_,i)=>audio.getInt16(44+2*(2880*j+i),true))
+    if(touch!=null) slot.touch=Uint8Array.from(touch.subarray(360*j,360*j+360))
+    if(svg!=null) slot.svg=frame(1,paths[index])
+    if(ink!=null) {
+      slot.ink=Uint8Array.from(ink.subarray(108*j,108*j+108))
+      const d=new DataView(slot.ink.buffer)
+      for(let k=0;k<18;k++) {
+        const o=6*k,t=d.getUint16(o,true),x=d.getUint16(o+2,true)
+        check(t===360*j+16*(k+1))
+        d.setUint16(o,t-360*j,true)
+        if(x) {
+          check(x>18*j && x<=18*j+16)
+          d.setUint16(o+2,x-18*j,true)
+        }
+      }
+    }
+    return slot
+  })
+}
+
+return {split}
+})()
+
+return {openPreview}
+})();
+const {openSpeech}=(()=>{
+// Offline synthetic English word organ. The published 16 x 12 x 128 F32LE
+// image drives formants, duration, stress and articulation for each word.
+const rate=16000, Q=2**24, win=512, hop=64
+const scale=[1000,3000,4000,1000,1000,7000,3000,1]
+const pi=Math.PI
+const clip=x=>Math.max(0,Math.min(x,1))
+function check(ok) { if(!ok) throw new RangeError('unsupported word or voice profile') }
+function round(x) {
+  const a=Math.floor(x)
+  return x-a===.5 ? a+(a&1) : Math.round(x)
+}
+function pop(x) {let n=0;for(;x;x>>>=1)n+=x&1;return n}
+// Two-event HCSN boundary. Initial source drive 0 or .8, query drive zero.
+function source(x) {
+  let b=.5,a=.5
+  for (const drive of [x,0]) {
+    const y=.825-drive, r=Math.exp(-y), d=-Math.expm1(-y)
+    const c=d*d*(469/2474*(2+r)+2944/11133*(3+2*r+r*r)) + 640/3711*(y*r**4-d)
+    const p=(1+3*y)*Math.exp(-3*y), h=(.625+.5*y)*r*r
+    const rate=.5+h, eq=.5/rate
+    const steady=(3*Math.min(1,Math.max(c,0))+9*p+4*eq*h)/16
+    const t=.35,z=Math.abs(rate-.75)*t
+    const g=.1875*h*t*Math.exp(-Math.min(rate,.75)*t)*(-Math.expm1(-z))/z
+    b += -Math.expm1(-.75*t)*(steady-b)+g*(a-eq)
+    a += -Math.expm1(-rate*t)*(eq-a)
+  }
+  return 6*(b-.375)
+}
+
+function unpack() {
+  const raw=new Uint8Array(98304), view=new DataView(raw.buffer)
+  const alphabet='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+  check(packed.length*4===raw.length)
+  for(let i=0;i<packed.length;i++) {
+    const j=alphabet.indexOf(packed[i])
+    check(j>=0 && j<dictionary.length)
+    view.setUint32(4*i,dictionary[j],true)
+  }
+  let a=1,b=0
+  for(const x of raw) {a=(a+x)%65521;b=(b+a)%65521}
+  check(b*65536+a===checkValue)
+  return raw
+}
+
+function project(raw) {
+  check(raw.length===98304)
+  const hit=source(.8),miss=source(0)
+  const w=new DataView(raw.buffer,raw.byteOffset,raw.byteLength)
+  const scores=Array.from({length:128},()=>new Float64Array(192))
+  const gain=Array.from({length:8},(_,k)=>1/(1+128**(2*k-1)))
+  for(let m=0;m<16;m++) for(let j=0;j<128;j++) {
+    const row=Array.from({length:12},(_,i)=>w.getFloat32(4*((12*m+i)*128+j),true))
+    const dc=miss*row.reduce((a,b)=>a+b)
+    for(let i=0;i<12;i++) row[i]=(dc+(hit-miss)*row[i])/Math.sqrt(30)
+    for(let k=0;k<128;k++) {
+      const s=gain[pop(j^k)]
+      for(let i=0;i<12;i++) scores[k][16*i+m]+=s*row[i]
+    }
+  }
+  let minimum=Infinity,maximum=0
+  const controls=scores.map((row,index)=>{
+    const plan=[]
+    for(let k=0;k<12;k++) {
+      let w=0
+      for(let m=0;m<16;m++) {
+        const v=row[16*k+m]
+        minimum=Math.min(minimum,Math.abs(v))
+        maximum=Math.max(maximum,Math.abs(v))
+        if(v>0) w|=1<<m
+      }
+      if(!w) continue
+      const p=w&63,t=(w>>6)&63
+      check(k===plan.length && p<phones.length && p!==1 && t>0)
+      plan.push([p,5*t,(w>>12)&3,w>>14])
+    }
+    check((index<words.length)===(plan.length>0) && plan.reduce((s,v)=>s+v[1],0)<=1050)
+    return plan
+  })
+  check(minimum>.94 && maximum<1.06)
+  return {controls,minimum,maximum}
+}
+
+function path(programs) {
+  const plan=[[0,100,0,1]]
+  programs.forEach((word,i)=>word.forEach(([p,ms,accent,g],j)=>{
+    const length=i===programs.length-1 && p!==0 && j>=word.length-3 ? 1.12 :
+                  i<programs.length-1 && j===word.length-1 ? .96 : 1
+    plan.push([p,Math.max(5,round(ms*length)),accent,g])
+  }))
+  plan.push([0,180,0,1])
+  const size=plan.reduce((n,t)=>n+t[1],0)
+  const q=Array.from({length:8},()=>new Float64Array(size))
+  const goals=plan.map(([p,,accent])=>phones[p].map((x,i)=>round(x*Q/scale[i]))
+                                              .concat(round(accent*Q/3)))
+  let pos=0,calls=0
+  for(let j=0;j<plan.length;j++) {
+    const end=pos+plan[j][1]
+    for(let k=0;k<8;k++) q[k].fill(goals[j][k],pos,end)
+    pos=end
+  }
+  pos=0
+  for(let j=0;j<plan.length-1;j++) {
+    pos+=plan[j][1]
+    const left=goals[j].slice(),right=goals[j+1].slice()
+    let k=[5,12,26,48][plan[j+1][3]]
+    if(plan[j][0]===0 || plan[j+1][0]===0) {
+      k=Math.min(k,9)
+      for(const a of [0,1,2,5,6]) {
+        if(plan[j][0]===0) left[a]=right[a]
+        else right[a]=left[a]
+      }
+    }
+    k=Math.min(k,plan[j][1]>>1,plan[j+1][1]>>1)
+    for(let i=0;i<2*k;i++) {
+      const u=(i+.5)/(2*k),w=round(Q*u*u*(3-2*u))
+      for(let z=0;z<8;z++) q[z][pos-k+i]=Math.floor((left[z]*(Q-w)+right[z]*w)/Q)
+      calls+=8
+    }
+  }
+  for(let z=0;z<8;z++) for(let i=0;i<size;i++) q[z][i]*=scale[z]/Q
+  return {q,calls}
+}
+function interp(a,j) {
+  const t=(j-7.5)/16
+  if(t<=0) return a[0]
+  if(t>=a.length-1) return a[a.length-1]
+  const i=Math.floor(t)
+  return a[i]+(a[i+1]-a[i])*(t-i)
+}
+function excitation(q,question) {
+  const rng=generator(17517)
+  const n=q[0].length*16
+  const a=Float64Array.from({length:151},(_,i)=>.5-.5*Math.cos(2*pi*i/150))
+  const s=a.reduce((x,y)=>x+y)
+  const smoothed=new Float64Array(q[7].length)
+  for(let i=0;i<smoothed.length;i++) {
+    const l=Math.max(0,i-75),r=Math.min(smoothed.length,i+76)
+    for(let j=l;j<r;j++) smoothed[i]+=q[7][j]*(a[j-i+75]/s)
+  }
+  const voiced=new Float64Array(n),noise=new Float64Array(n),emphasis=new Float64Array(n)
+  let phase=0
+  for(let i=0;i<n;i++) {
+    const e=interp(smoothed,i), tail=clip((i-n+16*415)/(16*225))
+    emphasis[i]=e
+    const hz=122+22*e+3*Math.sin(2*pi*i/rate*3.8)-20*clip((i-1600)/(n-4480))+
+             (question?38:-7)*(3-2*tail)*tail*tail
+    const before=Math.floor(phase)
+    phase+=hz/rate
+    if(Math.floor(phase)!==before) {
+      const frac=(phase%1)*rate/hz
+      const strength=Math.sqrt(rate/hz)*(.97+(1.03-.97)*rng.uniform())
+      voiced[i]=strength*(1-frac)
+      voiced[i-1]=strength*frac
+    }
+  }
+  for(let i=0;i<n;i++) voiced[i]+=.035*rng.normal()
+  for(let i=0;i<n;i++) noise[i]=rng.normal()
+  return {voiced,noise,emphasis}
+}
+
+// A deterministic PCG64 stream and 256 equal-area Gaussian layers.
+// Used only as the synthetic air flow. Each phrase starts with a new seed.
+function generator(seed) {
+  const mix=(a,b)=>{
+    const z=(Math.imul(0xca01f9dd,a)-Math.imul(0x4973f715,b))>>>0
+    return (z^(z>>>16))>>>0
+  }
+  let h=0x43b0d7e5
+  function fold(v,m) {
+    v^=h
+    h=Math.imul(h,m)
+    v=Math.imul(v,h)
+    return (v^(v>>>16))>>>0
+  }
+  const pool=Uint32Array.from([seed,0,0,0],x=>fold(x,0x931e8875))
+  for(let i=0;i<4;i++) for(let j=0;j<4;j++) if(i!==j)
+    pool[j]=mix(pool[j],fold(pool[i],0x931e8875))
+  h=0x8b51f9dd
+  const a=Array.from({length:8},(_,k)=>BigInt(fold(pool[k&3],0x58f38ded)))
+  const pair=i=>(a[i+1]<<32n)|a[i]
+  const quad=i=>(pair(i)<<64n)|pair(i+2)
+  const mask=(1n<<128n)-1n, lo=(1n<<64n)-1n
+  const mult=47026247687942121848144207491837523525n
+  const inc=((quad(4)<<1n)|1n)&mask
+  let state=((quad(0)+inc)*mult+inc)&mask
+  function uint64() {
+    state=(state*mult+inc)&mask
+    const z=((state>>64n)^state)&lo, r=state>>122n
+    return ((z>>r)|(z<<(64n-r)))&lo
+  }
+  const uniform=()=>Number(uint64()>>11n)/9007199254740992
+  const edge=3.654152885361009
+  const area=.004928673233974655
+  const x=new Float64Array(256), density=new Float64Array(256)
+  const limit=new Float64Array(256),scale=2**52
+  density[0]=1
+  x[255]=edge
+  density[255]=Math.exp(-edge*edge/2)
+  x[0]=area/density[255]
+  limit[0]=Math.floor(edge/x[0]*scale)
+  for(let i=254;i>=1;i--) {
+    density[i]=area/x[i+1]+density[i+1]
+    x[i]=Math.sqrt(-2*Math.log(density[i]))
+    limit[i+1]=Math.floor(x[i]/x[i+1]*scale)
+  }
+  function normal() {
+    for(;;) {
+      const u=uint64(),i=Number(u&255n)
+      const v=Number((u>>9n)&0xfffffffffffffn)
+      const y=((u&256n)?-v:v)*x[i]/scale
+      if(v<limit[i]) return y
+      if(i===0) {
+        for(;;) {
+          const a=-Math.log1p(-uniform())/edge,b=-Math.log1p(-uniform())
+          if(2*b>a*a) return (v&256) ? -edge-a : edge+a
+        }
+      }
+      if(density[i]+uniform()*(density[i-1]-density[i])<Math.exp(-.5*y*y)) return y
+    }
+  }
+  return {uniform,normal}
+}
+
+// Same 512-sample square-root Hann window, 64-sample overlap step,
+// three moving and two fixed resonances. All work buffers are per utterance.
+const half=win/2,bins=half+1
+const rev=Uint16Array.from({length:win},(_,i)=>{
+  let x=0
+  for(let k=0;k<9;k++) x=2*x+((i>>k)&1)
+  return x
+})
+const zr=Float64Array.from({length:win},(_,i)=>Math.cos(2*pi*i/win))
+const zi=Float64Array.from({length:win},(_,i)=>-Math.sin(2*pi*i/win))
+const windowFn=Float64Array.from({length:win},(_,i)=>Math.sqrt(.5-.5*Math.cos(2*pi*i/(win-1))))
+const radii=[85,115,155,235,340].map(h=>Math.exp(-pi*h/rate))
+function fft(real,imag,inverse) {
+  for(let j=0;j<win;j++) if(j<rev[j]) {
+    const k=rev[j],u=real[j],v=imag[j]
+    real[j]=real[k];imag[j]=imag[k];real[k]=u;imag[k]=v
+  }
+  for(let m=1;m<win;m*=2) {
+    const step=win/(2*m)
+    for(let a=0;a<win;a+=2*m) for(let k=0;k<m;k++) {
+      const i=a+k,j=i+m,l=k*step
+      const u=zr[l],v=inverse?-zi[l]:zi[l]
+      const x=u*real[j]-v*imag[j],y=u*imag[j]+v*real[j]
+      real[j]=real[i]-x;imag[j]=imag[i]-y
+      real[i]+=x;imag[i]+=y
+    }
+  }
+}
+function divide(hr,hi,a,b) {
+  for(let i=0;i<bins;i++) {
+    const x=1-a*zr[i]+b*(zr[i]*zr[i]-zi[i]*zi[i])
+    const y=-a*zi[i]+2*b*zr[i]*zi[i]
+    const d=x*x+y*y,u=hr[i],v=hi[i]
+    hr[i]=(u*x+v*y)/d;hi[i]=(v*x-u*y)/d
+  }
+}
+function resonator(hr,hi,j,f) {
+  const r=radii[j]
+  divide(hr,hi,2*r*Math.cos(2*pi*f/rate),r*r)
+}
+function fixed() {
+  const r=new Float64Array(bins),i=new Float64Array(bins)
+  for(let k=1;k<bins;k++) {
+    const x=zr[k],y=zi[k]
+    r[k]=(1-.995*x)*(1-.56*x)-.995*.56*y*y
+    i[k]=-(1-.995*x)*.56*y-(1-.56*x)*.995*y
+  }
+  divide(r,i,2*.945,.945**2)
+  resonator(r,i,3,3650);resonator(r,i,4,4680)
+  return [r,i]
+}
+const base=fixed()
+function synth(programs,question) {
+  const {q,calls}=path(programs)
+  const {voiced,noise,emphasis}=excitation(q,question)
+  const size=voiced.length
+  const hr=new Float64Array(bins),hi=new Float64Array(bins)
+  const real=new Float64Array(win),imag=new Float64Array(win)
+  const voice=new Float64Array(size),breath=new Float64Array(size)
+  function filter(input,output,t) {
+    let sum=0
+    for(let i=0;i<bins;i++) sum+=hr[i]*hr[i]+hi[i]*hi[i]
+    const norm=1/Math.max(1e-9,Math.sqrt(sum/bins))
+    const start=Math.max(0,half-t),end=Math.min(win,size+half-t)
+    real.fill(0);imag.fill(0)
+    for(let i=start;i<end;i++) real[i]=input[t+i-half]*windowFn[i]
+    fft(real,imag,false)
+    for(let i=0;i<bins;i++) {
+      const u=real[i],v=imag[i]
+      real[i]=(u*hr[i]-v*hi[i])*norm
+      imag[i]=(u*hi[i]+v*hr[i])*norm
+    }
+    imag[0]=0;imag[half]=0
+    for(let i=1;i<half;i++) {real[win-i]=real[i];imag[win-i]=-imag[i]}
+    fft(real,imag,true)
+    for(let i=start;i<end;i++) output[t+i-half]+=real[i]*windowFn[i]/win
+  }
+  for(let t=0;t<=size;t+=hop) {
+    const j=Math.min(q[0].length-1,t/16)
+    hr.set(base[0]);hi.set(base[1])
+    for(let i=0;i<3;i++) resonator(hr,hi,i,q[i][j])
+    for(let i=0;i<bins;i++) {
+      const gain=Math.max(hr[i]*hr[i]+hi[i]*hi[i],1e-16)**(-.12)
+      hr[i]*=gain;hi[i]*=gain
+    }
+    filter(voiced,voice,t)
+    hi.fill(0);hr[0]=0
+    for(let i=1;i<bins;i++) {
+      const d=(i*rate/win-q[5][j])/q[6][j]
+      hr[i]=Math.exp(-.5*d*d)
+    }
+    filter(noise,breath,t)
+  }
+  let peak=0
+  for(let i=0;i<size;i++) {
+    voice[i]=(voice[i]*interp(q[3],i)*(.81+.27*emphasis[i])+breath[i]*interp(q[4],i))*
+              .001*2*hop/(win-1)
+    peak=Math.max(peak,Math.abs(voice[i]))
+  }
+  check(Number.isFinite(peak) && peak>.001 && calls>0)
+  let top=0
+  for(let i=0;i<size;i++) {
+    voice[i]=Math.tanh(voice[i]*(.94/peak))
+    top=Math.max(top,Math.abs(voice[i]))
+  }
+  return {pcm:Int16Array.from(voice,x=>round(26900*x/top)),calls}
+}
+
+function wave(pcm) {
+  const wav=new Uint8Array(44+2*pcm.length)
+  const w=new DataView(wav.buffer)
+  function ascii(k,s){for(let i=0;i<s.length;i++)w.setUint8(k+i,s.charCodeAt(i))}
+  ascii(0,'RIFF');w.setUint32(4,wav.length-8,true);ascii(8,'WAVEfmt ')
+  w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true)
+  w.setUint32(24,rate,true);w.setUint32(28,2*rate,true)
+  w.setUint16(32,2,true);w.setUint16(34,16,true);ascii(36,'data')
+  w.setUint32(40,wav.length-44,true)
+  for(let j=0;j<pcm.length;j++) w.setInt16(44+2*j,pcm[j],true)
+  return wav
+}
+
+function message(record) {
+  check(record && typeof record==='object' && !Array.isArray(record) &&
+        record.authority==='DENY_ALL' && record.external_actions===0)
+  const {status,answer}=record
+  if(status==='hypothesis') {
+    check(names.includes(answer))
+    return 'Maybe '+answer+'.'
+  }
+  check(typeof status==='string' && Object.prototype.hasOwnProperty.call(messages,status) &&
+        answer===null)
+  return messages[status]
+}
+function canSpeak(record) {
+  try {message(record);return true} catch {return false}
+}
+function engine(raw) {
+  const {controls}=project(raw)
+  function say(spoken) {
+    check(typeof spoken==='string' && spoken.length>0 && spoken.length<=80 &&
+          /^[a-zA-Z]+(?: [a-zA-Z]+){0,4}[.?]?$/.test(spoken))
+    const units=spoken.replace(/[.?]$/,'').toLowerCase().split(' ')
+    const programs=units.map(word=>{
+      const j=words.indexOf(word)
+      check(j>=0)
+      return controls[j]
+    })
+    const {pcm,calls}=synth(programs,spoken.endsWith('?'))
+    return {spoken,sampleRate:rate,samples:Float32Array.from(pcm,x=>x/32768),
+            wav:wave(pcm),q24Calls:calls,authority:'DENY_ALL',external_actions:0}
+  }
+  return {say,fromAnswer:record=>say(message(record)),canSpeak}
+}
+
+async function openSpeech() {
+  const raw=unpack(),subtle=globalThis.crypto?.subtle
+  if(subtle) {
+    const prefix=words.join(' ')+'\n'
+    const payload=new Uint8Array(prefix.length+raw.length)
+    for(let i=0;i<prefix.length;i++) payload[i]=prefix.charCodeAt(i)
+    payload.set(raw,prefix.length)
+    const digest=new Uint8Array(await subtle.digest('SHA-256',payload))
+    check(Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')===expectedHead)
+  }
+  return Object.freeze({...engine(raw),headSHA256:expectedHead,verified:!!subtle,
+                        vocabulary:Object.freeze(words.slice())})
+}
+
+// Causal check on a private copy. No editable tensor escapes to the host.
+function checkIntervention() {
+  const original=unpack(),child=original.slice()
+  const j=words.indexOf('crown'),k=words.indexOf('mark')
+  let changed=0
+  for(let i=0;i<192;i++) {
+    const a=4*(i*128+j),b=4*(i*128+k)
+    const replacement=original.subarray(b,b+4)
+    changed+=Number(replacement.some((v,t)=>v!==original[a+t]))
+    child.set(replacement,a)
+  }
+  const before=project(original),after=project(child)
+  let retained=0
+  for(let i=0;i<128;i++) {
+    check(JSON.stringify(before.controls[i===j?k:i])===JSON.stringify(after.controls[i]))
+    if(i!==j) retained++
+  }
+  const one=engine(original),two=engine(child)
+  const target=one.say('Amber Mark'),affected=two.say('Amber Crown')
+  check(target.wav.length===affected.wav.length && target.wav.every((x,t)=>x===affected.wav[t]))
+  for(let i=0;i<192;i++) {
+    const a=4*(i*128+j)
+    child.set(original.subarray(a,a+4),a)
+  }
+  check(changed===144 && original.every((x,i)=>x===child[i]))
+  return {changedFloats:changed,unchangedColumns:retained,reverted:true,
+          amberCrownBecameAmberMark:true,minScorePPM:Math.floor(before.minimum*1e6)}
+}
+
+// BEGIN MODEL
+const words=["amber","answers","aurora","cedar","centre","city","cloud","conflicting","crown","enough","evidence","handbook","harbor","lake","lark","lumen","many","mark","maybe","mill","mira","name","north","not","opal","paths","pine","please","port","recorder","repeat","republic","silver","too","union","what","works"]
+const phones=[[500,1500,2500,0,0,2500,1000],[500,1500,2500,0,0,2500,1000],[285,2350,3050,910,15,2450,1150],[405,2020,2650,900,18,2080,1000],[465,2030,2640,970,16,1980,1000],[570,1810,2490,980,15,1810,1050],[690,1710,2460,1000,17,1700,975],[755,1170,2520,1000,12,1500,900],[545,855,2390,950,14,1250,840],[635,1240,2440,990,16,1550,900],[510,1440,2490,670,15,1500,850],[465,895,2300,925,14,1110,800],[320,840,2180,890,12,960,650],[255,2450,3180,540,14,2400,900],[270,640,2210,510,10,1000,770],[355,1060,2670,535,7,1410,800],[430,1170,1560,665,9,1450,780],[245,935,2240,465,5,1070,700],[265,1530,2440,490,6,1500,700],[310,1740,2630,0,390,5700,1450],[340,1660,2570,320,270,5250,1350],[355,1750,2190,0,420,3250,1000],[345,1790,2250,300,330,3200,1000],[360,1540,2430,0,190,3900,2300],[360,1170,2410,0,210,3150,2040],[355,1210,2370,350,150,3000,1850],[450,1360,2440,0,125,1560,1030],[315,905,2270,0,380,1460,990],[285,875,2210,345,205,1250,860],[320,1740,2620,0,440,4650,1800],[315,1710,2600,350,250,3900,1700],[340,1930,2270,0,390,2160,730],[480,1360,1650,825,10,1370,830],[420,1040,2240,865,14,1120,750],[265,1750,2200,420,6,1720,730],[345,1510,2380,330,135,3240,1980],[335,1630,2450,385,60,2710,1500]]
+const names=["Mira Lake","Amber Crown","Silver Mark","Lark City","Cedar Centre","Lumen Works","North Harbor","Aurora Republic","Amber Mill","Silver Port","Cedar Union","Opal Handbook","Cloud Recorder","Pine Works"]
+const messages={"declined":"Not enough evidence.","unwitnessed":"Not enough evidence.","conflict":"Conflicting answers.","budget":"Too many paths.","signature":"Please repeat."}
+const expectedHead='c92f48a53327ceb6bf505b373b8c7caaa4a6203e687e26e777f51f650d5a02e7'
+const dictionary=[3230009612,3222096214,1103101237,1101024004,1102062620,1096908664,3234164076,3238160615,3244392312,1099985388,3240237847,1092754199,3242315079,1098946772,3247469036,1094831431,1086680428,3246430420,3249546268]
+const checkValue=3548862267
+const packed=[
+  '00123435443603344343460633344678924661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '20103438663627364363460477746435906461111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '02107638447603746743640677366678906661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00107678667607766767642433366435904441111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00103675667603366367660673766675A06641111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00107675667607766767660637764678A06661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00107678667407766767660677766678A06661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00107675663607766767660677766635A06661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00107675667407766767660677766675A06661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00107675667607766767660677766678A06661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00107678667607766767660677766675A06661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00107678667607766767660677766678A06661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '2303439B34CD4993676664449DD347AC307231111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '0303639B74CD4A9763644664ADD3439D327071111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '0307479B36DD69A747446466ADD367AC303071111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '072363AE76CD6AA3476646469DD7639D707031111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '070767AB36DC6993636666669DD7679C703031111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '0707679B76DC6997634666669CC7679C703071111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '070767AE76DC6AA767666666ACC767AC707071111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '070767AB76DC6AA767666666ACC763AD707071111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '070767AE76CD6AA767666666ACC767AD707071111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '070767AB76CC6AA767666666ACC767AC707071111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '070767AB76CC6AA767666666ACC767AD707071111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '070767AE76CC6AA767666666ACC767AC707071111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '441060D9314A63340660100666060607043441111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '661040DA716943342440120446040607063661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '661062DA316A67760662100664260607247661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '461260DA316967760660102464040407063441111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '641040C9714A43360440100666060607067661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '661060DA716967760660100646062607067661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '661060CA716A67760660100666060603067661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '661060C9716A67760660100666060423067661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '661060C9716967760660100666060607067661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '661060CA716A67760660100666060607067661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '661060CA716A67760660100666060603067661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '661060CA716A67760660100666060607067661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '0160019546A9433316000100D444977C639341111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '01400195669A677316000120D444977C639361111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '016001A8649A677716020100C666977C43A761111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '2142019544A9677316002102D666A33D479341111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '016021A5669A433714200100D666A33D679761111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '016001986699633714000100D666977C67A761111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '016001A866AA677716000100C666A77D67A761111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '016001A566AA677716000100C666A33D67A761111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '016001A566A9677716000100C666A77C67A761111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '016001A866AA677716000100C666A77C67A761111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '016001A866AA677716000100C666A77D67A761111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '016001A866AA677716000100C666A77C67A761111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6704324D36AD36764942443409349999446061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '4306706C349C76766A60667609369AAA646061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6326306D76AD3634496046360A76AAAA664061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '4704706D74AD76766A60643429749999466241111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6306306C369C3434694066760936AA9A666041111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6706704C76AD7436696066760A7699AA664061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6706706C769C76766A6066760A76AAA9666061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6706706D769C76766A6066760A76A99A666061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6706706D76AD76766A6066760A76AAAA666061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6706706C76AC76766A6066760A76AAAA666061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6706706C76AC76766A6066760A76AAA9666061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6706706C76AC76766A6066760A76AAAA666061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00200010111001111111111111111011011101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00000010111001111111111111111011011121111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00000210111001111111111111111011011101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '02000010111001111111111111111011011101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '20020010111001111111111111111011211101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00002010111021111111111111111011011101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00000010111201111111111111111011011101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00000010111001111111111111111011011101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00000010111001111111111111111211011101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00000010111001111111111111111011011101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00000012111001111111111111111011011101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00000010111001111111111111111011011101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '3646964D03AD36336D713437367195C89034A1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '3446966C03AC74774D317633363195D8907691111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '7664946D03AD36736D713433763195D5927691111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '3464946D079C74734C7136737431A8C5A03491111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '7666A66C279C36376D317677347195D5907691111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '7666A64C07AC76376D3176777671A8C8A036A1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '7666A66C079D76776C7176777671A8D8A076A1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '7666A66C079D76776C7176777671A5D8A076A1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '7666A66D07AD76776C7176777671A5C5A076A1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '7666A66C07AC76776C7176777671A8C5A076A1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '7666A66D07AC76776C7176777671A8C5A076A1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '7666A66C07AC76776C7176777671A8C8A076A1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '69411699604A35710D023644942337AA246001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '69411499626A35310D0074469603779A066201111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '4A6114A9606975710D003464A407739A046001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '69611699406A35312D2036669603779A064001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '496116AA406A75310D007666A607339A064021111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6A61169A606975710C007666960737A9066001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6A6116AA606978710C007666A60773AA066001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6A6116AA604A78710C007666A60777AA066001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6A6116AA606978710C007666A60777A9066001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6A6116AA606A78710C007666A60777A9066001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6A6116AA606A78710C007666A60777A9066001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6A6116AA606A78710C007666A60777AA066001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6739993F14A599A337C63143D334355G326461111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6339A93F16A8AA9333D43147D774755G304661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '4379997H1695999737D43163C336355G306661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '4339997F14959AA377D67163D776785G706441111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '677A9A7F1698999773D67167D336755I704641111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '677AAA3F16A5A99773D67167D776388G706661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '677AAA7H1695AAA777C67167C776758G706661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '677AAA7F16A8AAA777C67167C776755G706661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '677AAA7F16A5AAA777C67167C776788G706661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '677AAA7H16A8AAA777C67167C776788G706661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '677AAA7H16A8AAA777C67167C776788G706661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '677AAA7H16A8AAA777C67167C776788I706661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '0406707C433D9963460637347600793D667301111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '0424303D637D9943640433343422393D643301111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '0606303D433D99674624337634003A7C447321111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '0606727D677CA943640673367600797C663701111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '2604703D677DAA676606777636003A7D463701111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '0606307C677C9A676606777676007A7C667701111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '0606707D673CAA676606777676007A3C667701111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '0606707C677DAA676606777676007A7D667701111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '0606707C677CAA67660677767600797D667701111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '0606707C677CAA676606777676007A7C667701111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '0606707C677CAA676606777676007A7C667701111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '0606707C677CAA676606777676007A7C667701111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '69933367A69660376333637047706710909041111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '4A933367969442334333433267706710909261111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6997774794A660336373673063304710A29061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6997734794A66077477743306332471090A061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '49A3776796A66073677767706330631290A041111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6AA73763A69640776737677047706310A09061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6AA77767A6A460776777677067706710A0A061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6AA77767A69660776777677067706710A0A061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6AA77767A6A660776777677067706310A0A061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6AA77763A6A660776777677067706710A0A061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6AA77763A6A660776777677067706710A0A061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '6AA77767A6A660776777677067706710A0A061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '21111111111111111111111111101101111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '01111111111111111111111111101101111121111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '01111111111111111111111111121101111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '01111111111111111111111111101101111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '01111111111111111111111111101101111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '01111111111111111111111111101121111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '01111111111111111111111111101101111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '01111111111111111111111111101101111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '01111111111111111111111111101101111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '01111111111111111111111111101101111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '01111111111111111111111111101101111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '01111111111111111111111111101101111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '9D39D99G79F5939D999333349D99D55BD45331111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '9D39D99G39F5939D99933336AD99D55BD45331111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  'AD7AD99G39F5A7AD9AA37776AD99D88ED65771111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '9D39C9AG79H5A7AD9AA733349DA9D55BD65371111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '9D79DAAG3AF8979DA99777769D9AC55BD65731111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  'AC7ADA9G7AF5939CA99777769CAAD85EC65771111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  'AC7ACAAI7AF8A7ACAAA77776ACAAC88BC68771111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  'AC7ACAAG7AF8A7ACAAA77776ACAAC55BC68771111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  'AC7ACAAG7AH5A7ACAAA77776ACAAC58BC68771111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  'AC7ACAAG7AH8A7ACAAA77776ACAAC88EC68771111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  'AC7ACAAG7AH8A7ACAAA77776ACAAC88BC68771111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  'AC7ACAAI7AH8A7ACAAA77776ACAAC88EC68771111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '22600060302667600660666040600600000061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00422260700443422442444240600600202241111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00400040320643400440444062422600020061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00600040300667600660666060400600000041111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00600060700663600660666060600402000061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00600062700667600660666060600420000061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00600060700467600660666060600600000061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00600060700667600660666060600600000061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00600060700667600660666060600600000061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00600060700667600660666060600600000061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00600060700667600660666060600600000061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '00600060700667600660666060600600000061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '07722467666447733733969467666666306061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '23300667664663333333949443464444724241111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '03300447446443377333949667646666306061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '07300643446667733777969663444666306061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '03700667666667777777A6A663666646704041111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '07700663666663377377A6A647666466706061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '07700667666667777777A6A667666666706061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '07700667664667777777A6A667666666706061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '07700667666667777777A6A667666664706061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '07700667666667777777A6A667666666706061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '07700663666667777777A6A667666666706061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '07700667666667777777A6A667666666706061111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '33967678A397733A7376796090766D3D705441111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '3394343593A333393334394290746D3D305441111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '779636359393333933343940A2344C7C325661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '7396743897A7777937763960A0364C7C705661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '37A4767597A7777977767A6090366D7D305661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '77A63675A797377A77367A6090766D3C705661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '77A67678A793777A77767A60A0766C7C708661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '77A67678A7A7777A77767A60A0766C7D708661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '77A67678A7A7777A77767A60A0766D7D708661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '77A67675A7A7777A77767A60A0766C7C708661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '77A67675A7A7777A77767A60A0766C7C708661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+  '77A67678A7A7777A77767A60A0766C7C708661111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111'
+].join('')
+
+return {openSpeech}
+})();
+const api=(()=>{
+
+
+const cases=[
+ ['两跳 · 人事','Who is the CEO of the employer of Arin Field?'],
+ ['三跳 · 中文','「青禾手册」的作者的雇主的首席执行官是谁？'],
+ ['四跳 · 软件','Which currency is used in the country of the headquarters of the developer of Cloud Recorder?'],
+ ['三跳 · 货币','「Lumen Works」的总部的所在国的货币是什么？'],
+ ['两跳 · 中文','「海星城」的所在国的货币是什么？'],
+ ['缺少证据','Who is the CEO of Arin Field?'],
+ ['重复关系','Who is the CEO of the employer of the employer of Arin Field?'],
+ ['关系倒置','What is the employer of the CEO of Arin Field?']
+]
+const roles=[
+ [50,'作者','author'],[178,'开发者','developer'],[108,'雇主','employer'],
+ [169,'首席执行官','ceo'],[159,'总部','headquarters'],[17,'所在国','country'],
+ [36,'首都','capital'],[27,'国籍','citizenship'],[38,'货币','currency'],
+ [37,'官方语言','official language'],[30,'所在洲','continent']
+]
+function names(rels) {
+ return rels.map(r=>roles.find(x=>x[0]===r)?.[1]||'?')
+}
+function parse(s) {
+ const zh=/^「([^「」]+)」的(.+?)是(?:谁|什么|哪个国家|哪座城市|哪里|哪种语言)？$/u.exec(s)
+ if(zh) {
+   const path=zh[2].split('的').map(x=>roles.find(v=>v[1]===x)?.[0])
+   if(path.every(Boolean)&&path.length<=4)return [zh[1],path]
+   return null
+ }
+ if(!s.endsWith('?'))return null
+ let t=s.slice(0,-1).replace(/^(?:Who|What) is the /i,'').replace(/^Which currency is used in the /i,'currency of the ')
+ if(t===s.slice(0,-1))return null
+ const chain=t.split(/ of /i)
+ const who=chain.pop()
+ const path=chain.map((x,i)=>roles.find(v=>v[2]===(i?x.replace(/^the /i,''):x).toLowerCase())?.[0]).reverse()
+ return who&&path.length>0&&path.length<=4&&path.every(Boolean)?[who,path]:null
+}
+function witness(data,ceo,program) {
+ if(!program)return []
+ const [start,rels]=program,labels=data.labels
+ const edges=[...data.prior,...data.groups.flat()]
+ let here=start,path=[here]
+ for(const rel of rels) {
+   const dst=edges.filter(([i,r])=>labels[i-1]===here&&rel===r).map(x=>labels[x[2]-1])
+   if(dst.length!==1)return []
+   here=here==='Lumen Works'&&rel===169?ceo:dst[0]
+   path.push(here)
+ }
+ return path
+}
+function need(x) {if(!x)throw Error('unexpected answer state')}
+function makeDesk(data){
+ const source=JSON.parse(JSON.stringify(data)),father=makeOrgan(source),live=makeRepair(source)
+ const original=father.dispatch({op:'state',lane:'parent'}).state
+ const target=cases[0][1]
+ const history=['Mira Lake']
+ const now=()=>live.dispatch({op:'state'}).state
+ const info=()=>({state:now(),original:{...original},revision:history.length-1,ceo:history.at(-1)})
+ function query(text,base=false) {
+   need(typeof text==='string'&&text.length<=260)
+   const version=base?original:now()
+   const msg={op:'query',expected:version,text}
+   const record=base?father.dispatch({...msg,lane:'parent'}):live.dispatch(msg)
+   need(record.authority==='DENY_ALL'&&record.external_actions===0)
+   const req=parse(text),expected=req?.[1]||[],seen=record.relations||[]
+   const path=witness(source,base?history[0]:history.at(-1),req)
+   const exact=path.length>=2&&path.at(-1)===record.answer&&JSON.stringify(expected)===JSON.stringify(seen)
+   const mismatch=record.status==='hypothesis'&&!exact
+   const verified=record.status==='hypothesis'&&exact
+   // The graph can veto. It never fills in an answer or a relation for the cell.
+   const out=mismatch?{...record,status:'signature',answer:null,relations:[]}:record
+   return {received:record.status,expected,seen,path:verified?path:[],mismatch,verified,out}
+ }
+ function edit(command,value,expected,authorized) {
+   need(command==='correct'||command==='revert')
+   const old=info()
+   const message={op:command,expected,authorized}
+   if(command==='correct'){
+      if(typeof value!=='string'||!/^[A-Za-z]+(?: [A-Za-z]+){1,2}$/.test(value)||value.length>32||
+         source.labels.some(x=>x.toLowerCase()===value.toLowerCase()&&x!==old.ceo))
+         return {status:'rejected',reason:'name',state:now(),authority:'DENY_ALL',external_actions:0}
+      Object.assign(message,{edge:['Lumen Works','P169',old.ceo,value],verify:[target],retain:cases.slice(1,6).map(x=>x[1])})
+   }
+   const verdict=live.dispatch(message)
+   need(verdict.authority==='DENY_ALL'&&verdict.external_actions===0)
+   if(verdict.status==='corrected')history.push(value)
+   else if(verdict.status==='reverted')history.pop()
+   else need(JSON.stringify(now())===JSON.stringify(old.state))
+   need(history.length>0&&query(target,true).out.answer===history[0]&&query(target).out.answer===history.at(-1))
+   return verdict
+ }
+ return {query,edit,info}
+}
+
+return {makeDesk,cases,names}
+})();
+const {mount}=(()=>{
+function mount(doc,desk,preview,speech,api,URL,Blob) {
+ const $=id=>doc.getElementById(id)
+ const set=(id,v)=>{$(id).textContent=v}
+ const el=(tag,s,root)=>{const node=doc.createElement(tag);node.textContent=s;root.append(node);return node}
+ const {cases,names}=api
+ const links={}
+ let last=null,model=desk.info()
+ const short=s=>s.id.slice(0,12)+' · '+s.epoch
+ function reset(id){
+    const node=$(id)
+    node.pause();node.removeAttribute('src');node.load()
+    if(links[id])URL.revokeObjectURL(links[id])
+    links[id]=null
+ }
+ function wav(id,bytes){
+    const url=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}))
+    links[id]=url;$(id).src=url;$(id).volume=.24
+ }
+ function disableSound(){
+    reset('tone');reset('voice');$('voice').hidden=true;$('say').disabled=true
+    $('tracks').hidden=true;$('noMedia').hidden=false
+    set('voiceNote','');set('frame','')
+    last=null
+ }
+ function media(record){
+    try{
+       const packet=preview.emit(record)
+       const check=preview.read(packet)
+       if(check.status!==(record.answer?'hypothesis':'rejected'))throw Error('frame mismatch')
+       for(const track of ['ink','audio','touch'])preview.draw($(track),packet,{track,color:'#13665f',marker:'#b74a21'})
+       wav('tone',packet.wav);$('tracks').hidden=false;$('noMedia').hidden=true
+       set('frame',packet.touch.length+' ms · 状态已回读')
+    }catch{set('frame','没有可用的四轨输出')}
+    const speakable=speech.canSpeak(record)
+    $('say').disabled=!speakable
+    if(speakable)last=record
+    set('voiceNote',speakable?'点击生成后可手动播放。合成器只读英文，音频不代表外部确认。':'名称或状态超出英文词表，本次不生成英语。')
+ }
+ function log(title,explain){
+    const item=doc.createElement('li')
+    el('b',title,item);el('span',explain,item);el('code',short(model.state),item)
+    $('events').prepend(item)
+    if($('events').children.length>6)$('events').lastElementChild.remove()
+ }
+ function paint(){
+    const text=$('text').value.trim()
+    disableSound()
+    for(const [i,b] of Array.from($('examples').children).entries())b.setAttribute('aria-pressed',String(text===cases[i][1]))
+    const a=desk.query(text,true),b=desk.query(text)
+    model=desk.info()
+    set('status',b.verified?'已核对 · 候选':b.mismatch?'关系不符 · 拦截':'未作答')
+    $('status').className='tag'+(b.verified?'':' warn')
+    set('father',a.out.answer||'—');set('current',b.out.answer||'—')
+    set('lane',model.state.epoch?'子细胞 · 工作副本':'工作副本 · 尚未分裂')
+    set('root',short(model.original));set('weight',short(model.state));set('fullId',model.state.id+' · '+model.state.epoch)
+    set('edge',model.ceo);set('revision','已应用 '+model.revision+' 次')
+    $('undo').disabled=!model.revision
+    const path=$('path');path.replaceChildren()
+    let reason=''
+    if(b.verified) {
+       const labels=names(b.expected)
+       b.path.forEach((name,i)=>{el('span',name,path);if(i<labels.length)el('small',labels[i],path)})
+    }else if(b.mismatch) {
+       reason='问题要求 '+(names(b.expected).join(' → ')||'未识别的关系')+'。模型返回 '+(names(b.seen).join(' → ')||'空路径')+'。已阻止名称输出。'
+    }else reason=text?'没有可核验的候选。请检查主体、关系与问句格式。':'请输入问题或选择上方示例。'
+    set('reason',reason)
+    if(text)media(b.out)
+ }
+ function choose(i){$('text').value=cases[i][1];paint()}
+ function update(op){
+   const expected=model.state
+   const a=desk.edit(op,$('replacement').value.trim(),expected,true)
+   model=desk.info()
+   if(a.status==='corrected'){
+     const detail=a.attempts.at(-1)
+     log('已更新工作副本',a.writes+' 次权重写入，'+detail.retained+' 个保留问题与 '+detail.canonical+' 条规范检查通过。')
+   }else if(a.status==='reverted'){
+     log('已撤回',a.undos+' 次逆操作，'+a.restored+' 条查询恢复。版本序号继续增加。')
+   }else if(a.status==='unchanged'){
+     log('权重未变化','新旧值相同。')
+   }else log('本次未写入',a.reason==='name'?'请使用 2 或 3 个英文单词组成的新名称，避免与已有实体重名。':'验证拒绝本次编辑。记录码 '+a.reason)
+   choose(0)
+ }
+ $('edit').onclick=()=>update('correct')
+ $('undo').onclick=()=>update('revert')
+ $('run').onclick=paint
+ $('text').oninput=()=>{
+    disableSound();$('noMedia').hidden=true
+    set('status','待重新核对');$('status').className='tag warn'
+    for(const b of $('examples').children)b.setAttribute('aria-pressed','false')
+    set('father','—');set('current','—');set('reason','');$('path').replaceChildren()
+ }
+ $('text').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();paint()}}
+ $('say').onclick=()=>{
+    if(!last)return
+    $('say').disabled=true
+    try{
+      const t=speech.fromAnswer(last)
+      wav('voice',t.wav);$('voice').hidden=false
+      set('voiceNote',t.spoken+'　合成语音可能听不清 Maybe。判决以文字为准。')
+    }catch{set('voiceNote','此记录没有可用的合成语音。')}
+ }
+ $('voice').onplay=()=>$('tone').pause()
+ $('tone').onplay=()=>$('voice').pause()
+ cases.forEach(([name],i)=>{let b=el('button',name,$('examples'));b.onclick=()=>choose(i)})
+ log('原始权重已加载','本次会话的父细胞保持只读。')
+ choose(0)
+ $('desk').hidden=false;$('loading').hidden=true
+}
+
+return {mount}
+})();
+const image={"groups":[[[4,38,1]],[[4,36,8]],[[6,38,14]],[[6,36,5]],[[9,169,10]],[[19,38,22]],[[17,169,16]]],"head":"KJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBzcFIwc3BSMEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBzcFIwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUEiPXpBIj16QSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUEiPXpBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwc3BSMHNwUjBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwc3BSMEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBzcFIwc3BSMEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBzcFIwSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcHNwUjBzcFIwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcHNwUjBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQSI9ekEiPXpBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQSI9ekEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBzcFIwc3BSMEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBzcFIwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUEiPXpBIj16QSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUEiPXpBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwc3BSMHNwUjBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwc3BSMEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBIj16QSI9ekEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBIj16QSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcHNwUjBzcFIwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcHNwUjBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQSI9ekEiPXpBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQSI9ekEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBzcFIwc3BSMEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBzcFIwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUEiPXpBIj16QSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUEiPXpBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwc3BSMHNwUjBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwXh/YcEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YcF4f2HBeH9hwc3BSMEokdy/KJHcvyiR3L8okdy/eH9hwXh/YcF4f2HBeH9hwSiR3L8okdy/KJHcvyiR3L94f2HBeH9hwXh/YcF4f2HBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBIj16QSI9ekEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBeH9hQSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUEokdy/KJHcvyiR3L8okdy/eH9hQXh/YUF4f2FBIj16QSiR3L8okdy/KJHcvyiR3L94f2FBeH9hQXh/YUF4f2FBKJHcvyiR3L8okdy/KJHcv3h/YUF4f2FBeH9hQXh/YUE=","labels":["Amber Crown","Amber Mill","Arin Field","Aurora Republic","Cedar Centre","Cedar Union","Cloud Recorder","Lark City","Lumen Works","Mira Lake","North Harbor","Opal Handbook","Pine Works","Silver Mark","Silver Port","宁知松","栖林工坊","海星城","竹屿国","陈星屿","青禾手册","青贝"],"lex":"c47111ec14b29c0755d48ba64f87e25e771e342c5b907c9df1e712ccb3333fd3","prior":[[2,159,15],[3,27,4],[3,108,9],[7,178,2],[9,159,11],[11,17,4],[12,50,3],[13,159,11],[15,17,6],[17,159,18],[18,17,19],[20,108,17],[21,50,20]],"schema":"Hepta.Fact.1"};
+async function start(){const [p,v]=await Promise.all([openPreview(),openSpeech()]);mount(document,api.makeDesk(image),p,v,api,URL,Blob)};
+const ready=start().catch(e=>{document.getElementById('loading').textContent='页面校验或初始化未通过。请使用支持 BigInt、Canvas 和音频播放的现代浏览器。';throw e})
+</script>
+</body>
+</html>
