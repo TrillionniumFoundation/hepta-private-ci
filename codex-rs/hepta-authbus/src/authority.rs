@@ -153,6 +153,14 @@ pub enum AuthBusAuthorityError {
     CorruptState(&'static str),
     #[error("AuthBus authority storage is unavailable: {0}")]
     Storage(String),
+    #[error("AuthBus mutation owner is closed")]
+    MutationOwnerClosed,
+    #[error("AuthBus mutation failed: {primary}; checkpoint publication also failed: {checkpoint}")]
+    MutationAndCheckpoint {
+        #[source]
+        primary: Box<AuthBusAuthorityError>,
+        checkpoint: Box<AuthBusAuthorityError>,
+    },
     #[error("AuthBus authority record was not found")]
     NotFound,
     #[error("AuthBus authority record already exists")]

@@ -1,3 +1,4 @@
+use std::future::Future;
 use std::path::Path;
 use std::path::PathBuf;
 
@@ -15,6 +16,7 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde::Serialize;
+use tokio::sync::Semaphore;
 
 use crate::AuthBusAuthorityError;
 use crate::AuthBusAuthorityStore;
@@ -43,9 +45,13 @@ const CHECKPOINT_SCHEMA_VERSION: u32 = 1;
 const MAX_CHECKPOINT_BYTES: u64 = 4096;
 const RECOVERY_BATCH: u32 = 256;
 
+/// One live mutation owner for one database and independently retained witness.
+/// Share this host; separate hosts or direct store writes need external exclusion.
 pub struct AuthBusAuthorityHost {
     store: AuthBusAuthorityStore,
     checkpoint: AuthorityCheckpointFile,
+    // Private single-permit operation gate; never closed or replenished.
+    mutation: Semaphore,
 }
 
 impl AuthBusAuthorityHost {
@@ -69,12 +75,26 @@ impl AuthBusAuthorityHost {
             }
         }
         while !store.reconcile_after_restart(RECOVERY_BATCH).await? {}
-        let host = Self { store, checkpoint };
+        let host = Self {
+            store,
+            checkpoint,
+            mutation: Semaphore::new(/*permits*/ 1),
+        };
         host.sync_checkpoint().await?;
         Ok(host)
     }
 
     pub async fn sync_checkpoint(&self) -> Result<(), AuthBusAuthorityError> {
+        let _owner = self
+            .mutation
+            .acquire()
+            .await
+            .map_err(|_| AuthBusAuthorityError::MutationOwnerClosed)?;
+        self.sync_checkpoint_locked().await
+    }
+
+    // The caller holds the sole operation permit.
+    async fn sync_checkpoint_locked(&self) -> Result<(), AuthBusAuthorityError> {
         let external = self.checkpoint.read()?;
         if let Some(next) = self.store.reconcile_authority_checkpoint(external).await? {
             self.checkpoint.replace(external, next)?;
@@ -94,12 +114,31 @@ impl AuthBusAuthorityHost {
         self.store.operational_snapshot(expiry_cutoff_ms).await
     }
 
-    async fn finish<T>(
+    async fn mutate<T>(
         &self,
-        result: Result<T, AuthBusAuthorityError>,
+        work: impl Future<Output = Result<T, AuthBusAuthorityError>>,
     ) -> Result<T, AuthBusAuthorityError> {
-        self.sync_checkpoint().await?;
-        result
+        let _owner = self
+            .mutation
+            .acquire()
+            .await
+            .map_err(|_| AuthBusAuthorityError::MutationOwnerClosed)?;
+        // A dropped future may have committed SQLite or published a witness.
+        // Complete that frontier before polling another mutation.
+        self.sync_checkpoint_locked().await?;
+        let result = work.await;
+        let checkpoint = self.sync_checkpoint_locked().await;
+        match (result, checkpoint) {
+            (Ok(value), Ok(())) => Ok(value),
+            (Err(primary), Ok(())) => Err(primary),
+            (Ok(_), Err(checkpoint)) => Err(checkpoint),
+            (Err(primary), Err(checkpoint)) => {
+                Err(AuthBusAuthorityError::MutationAndCheckpoint {
+                    primary: Box::new(primary),
+                    checkpoint: Box::new(checkpoint),
+                })
+            }
+        }
     }
 
     pub async fn enroll_issuer(
@@ -107,8 +146,8 @@ impl AuthBusAuthorityHost {
         purpose: IssuerPurpose,
         spec: IssuerSpec,
     ) -> Result<IssuerRecord, AuthBusAuthorityError> {
-        let result = self.store.enroll_issuer(purpose, spec).await;
-        self.finish(result).await
+        let work = self.store.enroll_issuer(purpose, spec);
+        self.mutate(work).await
     }
 
     pub async fn rotate_issuer(
@@ -118,11 +157,10 @@ impl AuthBusAuthorityHost {
         expected_epoch: Generation,
         expected_revision: u64,
     ) -> Result<IssuerRecord, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .rotate_issuer(purpose, spec, expected_epoch, expected_revision)
-            .await;
-        self.finish(result).await
+            .rotate_issuer(purpose, spec, expected_epoch, expected_revision);
+        self.mutate(work).await
     }
 
     pub async fn revoke_issuer(
@@ -132,11 +170,10 @@ impl AuthBusAuthorityHost {
         key_epoch: Generation,
         expected_revision: u64,
     ) -> Result<IssuerRecord, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .revoke_issuer(purpose, issuer_id, key_epoch, expected_revision)
-            .await;
-        self.finish(result).await
+            .revoke_issuer(purpose, issuer_id, key_epoch, expected_revision);
+        self.mutate(work).await
     }
 
     pub async fn retire_issuer_epoch(
@@ -146,22 +183,20 @@ impl AuthBusAuthorityHost {
         key_epoch: Generation,
         expected_revision: u64,
     ) -> Result<IssuerRetirement, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .retire_issuer_epoch(purpose, issuer_id, key_epoch, expected_revision)
-            .await;
-        self.finish(result).await
+            .retire_issuer_epoch(purpose, issuer_id, key_epoch, expected_revision);
+        self.mutate(work).await
     }
 
     pub async fn observe_trusted_time_attestation(
         &self,
         attestation: &SignedTrustedTimeAttestation,
     ) -> Result<TrustedTimeSample, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .observe_trusted_time_attestation(attestation)
-            .await;
-        self.finish(result).await
+            .observe_trusted_time_attestation(attestation);
+        self.mutate(work).await
     }
 
     pub async fn message_issuer(
@@ -185,8 +220,8 @@ impl AuthBusAuthorityHost {
         spec: PolicySpec,
         time: TrustedTimeSample,
     ) -> Result<AuthPolicy, AuthBusAuthorityError> {
-        let result = self.store.create_policy(spec, time).await;
-        self.finish(result).await
+        let work = self.store.create_policy(spec, time);
+        self.mutate(work).await
     }
 
     pub async fn replace_policy(
@@ -195,11 +230,10 @@ impl AuthBusAuthorityHost {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<AuthPolicy, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .replace_policy(spec, expected_revision, time)
-            .await;
-        self.finish(result).await
+            .replace_policy(spec, expected_revision, time);
+        self.mutate(work).await
     }
 
     pub async fn revoke_policy(
@@ -208,11 +242,10 @@ impl AuthBusAuthorityHost {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<AuthPolicy, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .revoke_policy(policy_id, expected_revision, time)
-            .await;
-        self.finish(result).await
+            .revoke_policy(policy_id, expected_revision, time);
+        self.mutate(work).await
     }
 
     pub async fn retire_policy(
@@ -221,11 +254,10 @@ impl AuthBusAuthorityHost {
         expected_revision: u64,
         retired_at_ms: u64,
     ) -> Result<(), AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .retire_policy(policy_id, expected_revision, retired_at_ms)
-            .await;
-        self.finish(result).await
+            .retire_policy(policy_id, expected_revision, retired_at_ms);
+        self.mutate(work).await
     }
 
     pub async fn authorize(
@@ -236,11 +268,10 @@ impl AuthBusAuthorityHost {
         policy_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<PolicyDecision, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .authorize(principal, action, scope_digest, policy_revision, time)
-            .await;
-        self.finish(result).await
+            .authorize(principal, action, scope_digest, policy_revision, time);
+        self.mutate(work).await
     }
 
     pub async fn create_quota(
@@ -248,8 +279,8 @@ impl AuthBusAuthorityHost {
         spec: QuotaSpec,
         time: TrustedTimeSample,
     ) -> Result<QuotaSnapshot, AuthBusAuthorityError> {
-        let result = self.store.create_quota(spec, time).await;
-        self.finish(result).await
+        let work = self.store.create_quota(spec, time);
+        self.mutate(work).await
     }
 
     pub async fn replace_quota(
@@ -258,11 +289,10 @@ impl AuthBusAuthorityHost {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<QuotaSnapshot, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .replace_quota(spec, expected_revision, time)
-            .await;
-        self.finish(result).await
+            .replace_quota(spec, expected_revision, time);
+        self.mutate(work).await
     }
 
     pub async fn reserve(
@@ -271,8 +301,8 @@ impl AuthBusAuthorityHost {
         request: ReservationRequest,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        let result = self.store.reserve(decision, request, time).await;
-        self.finish(result).await
+        let work = self.store.reserve(decision, request, time);
+        self.mutate(work).await
     }
 
     pub async fn mark_dispatch_attempted(
@@ -282,11 +312,10 @@ impl AuthBusAuthorityHost {
         dispatch_digest: Digest32,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .mark_dispatch_attempted(reservation_id, expected_revision, dispatch_digest, time)
-            .await;
-        self.finish(result).await
+            .mark_dispatch_attempted(reservation_id, expected_revision, dispatch_digest, time);
+        self.mutate(work).await
     }
 
     pub async fn mark_indeterminate(
@@ -295,11 +324,10 @@ impl AuthBusAuthorityHost {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .mark_indeterminate(reservation_id, expected_revision, time)
-            .await;
-        self.finish(result).await
+            .mark_indeterminate(reservation_id, expected_revision, time);
+        self.mutate(work).await
     }
 
     pub async fn cancel_reservation(
@@ -308,11 +336,10 @@ impl AuthBusAuthorityHost {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .cancel_reservation(reservation_id, expected_revision, time)
-            .await;
-        self.finish(result).await
+            .cancel_reservation(reservation_id, expected_revision, time);
+        self.mutate(work).await
     }
 
     pub async fn reconcile_expired_reservation(
@@ -321,11 +348,10 @@ impl AuthBusAuthorityHost {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .reconcile_expired_reservation(reservation_id, expected_revision, time)
-            .await;
-        self.finish(result).await
+            .reconcile_expired_reservation(reservation_id, expected_revision, time);
+        self.mutate(work).await
     }
 
     pub async fn settle(
@@ -334,8 +360,8 @@ impl AuthBusAuthorityHost {
         evidence: &SignedSettlementEvidence,
         time: TrustedTimeSample,
     ) -> Result<Settlement, AuthBusAuthorityError> {
-        let result = self.store.settle(issuer, evidence, time).await;
-        self.finish(result).await
+        let work = self.store.settle(issuer, evidence, time);
+        self.mutate(work).await
     }
 
     pub async fn compact_terminal_reservations(
@@ -343,11 +369,10 @@ impl AuthBusAuthorityHost {
         older_than_ms: u64,
         limit: u32,
     ) -> Result<u32, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .compact_terminal_reservations(older_than_ms, limit)
-            .await;
-        self.finish(result).await
+            .compact_terminal_reservations(older_than_ms, limit);
+        self.mutate(work).await
     }
 
     pub async fn quota_snapshot(
@@ -608,3 +633,7 @@ fn write_private_atomic(
 ) -> Result<(), AuthBusAuthorityError> {
     Err(AuthBusAuthorityError::UnsafeCheckpoint)
 }
+
+#[cfg(all(test, unix))]
+#[path = "host_tests.rs"]
+mod tests;
