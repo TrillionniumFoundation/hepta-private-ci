@@ -1,6 +1,6 @@
 # HCSN 连续自由边界网络：审计、增量推导与实测
 
-日期：2026-12-30。本轮固定审计 `hepta-private-ci@8de88fd39f823b7707b6906dbe7892b8855b20dd` 与 `theta-theory@e4b4c6c98d03f48c19346fd45a35422c6e1a1f6f`；初次发布基线为较新的 `hepta-private-ci@c6638a0f5c1438fca7316b7ab20d50e26e0f0961`，三个复用依赖的 blob 与审计基线一致。随后审查并入 main@0b827fdb5ea2a6873b87e044af68d26e912bcf76 的69个新增文件，再核对至 main@f3fcce7363a40f408711cab88a21170b9c1a1712 的920个新增文件；再审查至 main@7435d71a6b4ddadefcfc86b7418a1c4568552e59 的167个新增文件。再固定审查至 main@cbb73c85bbee1fc699976cb714ede78dcd5d0a9b 的192件新增和3件修改。各次固定端点和内容覆盖分别见 [第一次差量](MAIN_ADVANCE_REVIEW.zh.md)、[第二次差量](MAIN_ADVANCE_2_REVIEW.zh.md)、[第三次差量](MAIN_ADVANCE_3_REVIEW.zh.md)与[第四次差量](MAIN_ADVANCE_4_REVIEW.zh.md)。
+日期：2026-12-30。本轮固定审计 `hepta-private-ci@8de88fd39f823b7707b6906dbe7892b8855b20dd` 与 `theta-theory@e4b4c6c98d03f48c19346fd45a35422c6e1a1f6f`；初次发布基线为较新的 `hepta-private-ci@c6638a0f5c1438fca7316b7ab20d50e26e0f0961`，三个复用依赖的 blob 与审计基线一致。随后审查并入 main@0b827fdb5ea2a6873b87e044af68d26e912bcf76 的69个新增文件，再核对至 main@f3fcce7363a40f408711cab88a21170b9c1a1712 的920个新增文件；再审查至 main@7435d71a6b4ddadefcfc86b7418a1c4568552e59 的167个新增文件。再固定审查至 main@cbb73c85bbee1fc699976cb714ede78dcd5d0a9b 的192件新增和3件修改。再固定审查并合入 main@f5b7b54de08d62d6868f820bd35f1e54392d781a 的862件新增。各次固定端点和内容覆盖分别见 [第一次差量](MAIN_ADVANCE_REVIEW.zh.md)、[第二次差量](MAIN_ADVANCE_2_REVIEW.zh.md)、[第三次差量](MAIN_ADVANCE_3_REVIEW.zh.md)、[第四次差量](MAIN_ADVANCE_4_REVIEW.zh.md)与[第五次差量](MAIN_ADVANCE_5_REVIEW.zh.md)。
 
 theta-theory 另固定审读至 `2b18bd0872dbaff354e18c80c4a599be6c37a8e7`：115个提交的比较列表触及300项上限，相关clock子树完全未变；四篇增量全文审读及参数尺度零方向见[最新增量](THETA_LATEST_INCREMENT.zh.md)。
 
@@ -23,7 +23,7 @@ Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记�
 | 连续与离散完整切向误差 | [显式有限时间界](CLOSED_LOOP_TANGENT_ERROR.zh.md) | 独立增广缺陷与混合项推导，覆盖 p/q/W/H；实数界，非浮点包含界 |
 | 实际首达、reset 与定长不应期 | [理论](RENEWAL_FREE_BOUNDARY.zh.md)、[源码](../../tools/hcsn/renewal_boundary_20261230/) | 固定窗的有限计数和、完整BP、边界链及单调反解；单次Colab 568项通过，见[实测](RENEWAL_RESULTS.zh.md) |
 | 确定时变首达与人口反馈 | [完整理论](NONAUTONOMOUS_RENEWAL.zh.md)、[独立复核](NONAUTONOMOUS_RENEWAL_INDEPENDENT_REVIEW.zh.md) | 两时刻Volterra、有限更新和、期望导数、有限窗滤波反馈；数学结果，未计作数值资格 |
-| 仿射时间漂移首达/更新的四参数图 | [冻结源码](../../tools/hcsn/nonautonomous_linear_20261230/)、[独立静审](NONAUTONOMOUS_LINEAR_SOURCE_REVIEW.zh.md)、[执行计划](NONAUTONOMOUS_LINEAR_EXECUTION_PLAN.v1.json) | 预声明20案例、779项与60次BP；当前源码阶段，尚无数值通过声明 |
+| 仿射时间漂移首达/更新的四参数图 | [冻结源码](../../tools/hcsn/nonautonomous_linear_20261230/)、[独立静审](NONAUTONOMOUS_LINEAR_SOURCE_REVIEW.zh.md)、[执行计划](NONAUTONOMOUS_LINEAR_EXECUTION_PLAN.v1.json) | 单次Colab实测779项通过、20案例、60次BP；连续误差与离散一致性分别报告，见[实测](NONAUTONOMOUS_LINEAR_RESULTS.zh.md) |
 | HIA 原生条件位型编辑 | [集成报告](HIA_OPERATOR_INTEGRATION.zh.md)、[24件功能资格包](hia_pair_edit_v1/README.zh.md) | 32 native＋32 VM，64组完整范围长度/SHA与返回码匹配；没有F64算子或checkpoint部署 |
 | 真实 HCSN 解码器域诊断 | [统一区间](NDU_DECODER_DOMAIN_DIAGNOSTIC.zh.md)、[目标依赖曲率](NDU_DECODER_TARGET_CURVATURE.zh.md) | 16 件已保存重建、匹配目标、有效 mask 和精确身份 |
 | 原目标下的真实末层编辑 | [运行器](../../tools/hcsn/wsp_speech_line_20261230/)、[原始结果](WSP_SPEECH_RESULTS.v1.json) | 冻结 ridge/GD/零/均值比较及完整 checkpoint 回放 |
@@ -52,6 +52,8 @@ Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记�
 第四次增量的195条路径和blob全部盘点，与本任务此前202件发布文件零交叉；17件内容核对分为12全文、4结构化JSON与1源码区段，共2,122,736字节，其余178件只计元数据。新理论明确了NDU继续值单调域、包括setup的误差传播、独立校准与已知目标copy基线。B01实际支持当前profile的6次F32前向、4次加载、25拒绝及子进程续算；0次native数值、无历史checkpoint或语义质量结论。[完整审阅](MAIN_ADVANCE_4_REVIEW.zh.md)、[逐件身份](MAIN_ADVANCE_4_MANIFEST.json)
 
 第四次增量中的三份NDU稿件另有[独立数学审阅](MAIN4_NDU_INDEPENDENT_REVIEW.zh.md)：单调域、负值闭盒、N+1层误差和copy条件支配成立。内部每单位时间风险生成元仍可非零；趋零的是固定偏好下零物理耗时的强制边界重置罚项，两者已明确分开。没有重跑旧实验。
+
+第五次增量的300条比较列表已截断，另通过未截断的Git树差分取得完整862件新增、23,588,953字节清单，并重建152个树对象核对身份。18件内容审阅为17全文与1结构化，其余844件只计元数据。固定六个u64入参的HIA准入谓词新增条件性全输入精化；不扩展为借用缓冲区或浮点网络。15方案copy基线资格继续保留全部四项setup后净优势为负、一次已计费失败和恢复初段6次前向。没有把同一开发集改称新测试集。[完整审阅](MAIN_ADVANCE_5_REVIEW.zh.md)、[逐件身份](MAIN_ADVANCE_5_MANIFEST.json)
 
 ## 3. 本轮数值结果
 
@@ -272,6 +274,10 @@ Call 朝更大安全距离驱动，不等于把状态拉回静息点。当 A 随
 
 新稿还给出一般时变反单调性失效的构造：较低漂移因更早触发不应期而错过后续输入，计数1反而小于较高漂移的2；共同保序平滑与足够小的正噪声保留这个严格期望不等式。这是存在性证明，没有数值选定σ，也不能把恒漂移的单调唯一反解推广为一般时变权重的闭式编辑。
 
+仿射μ(t)=a+bt/T的数值接口已按预声明协议在Colab执行一次：779项全部通过，20案例、58拒绝与60次完整BP。Torch与独立离散切向的最大尺度差为1.11e−15；这不是真实连续误差。两族常漂移在N=256时M误差仍为约0.00151/0.00238，且32→64曾变大。非零b族仅作跨网格诊断。完整原结果无损压缩保存，另2570条标准库只读复核通过。[实测与费用](NONAUTONOMOUS_LINEAR_RESULTS.zh.md)、[只读复核](NONAUTONOMOUS_LINEAR_RESULT_REVIEW.zh.md)
+
+零趋势处另推导了连续b切向：首达密度及第n次reset密度具有有限公式，M/F1切向为有限连续积分。日历时间必须包含全部不应期，且b=0的核虽为零，其b导数不能删去。[独立推导](NONAUTONOMOUS_ZERO_SLOPE_TANGENT.zh.md)目前属于新增数学参照，不计入上述已冻结779项的连续对照。
+
 ### HIA 增量：一次实际原生功能资格
 
 本轮公开Core v9/runtime支持整数和字节资源，尚无F64及renewal特殊函数合同；仓库已有Q24 affine native更新仍保留。新增一个16字节独占同步缓冲区原语，只有两个旧u64位型均匹配才写入两个新位型。一次冻结评估使用同一个产物作为两臂，每臂16例，合计32次native和32个VM观察；64组返回码、全范围长度与SHA一致，22次原生拒绝保持完整范围摘要不变。工具返回的是全范围摘要，未返回调用后raw buffer。
@@ -302,7 +308,7 @@ Call 朝更大安全距离驱动，不等于把状态拉回静息点。当 A 随
 
 续发结果另完成[698条只读审计断言](RENEWAL_RESULT_REVIEW.zh.md)，没有再运行科学模块。原568项、9件输入、6件输出和全部调用计数一致；保留低噪声σ导数的约1.33e−8相对差、极小尾下溢，以及零漂移反演窄区间不包含生成参数0的事实。它仍是有完整前向成本的浮点反演提案。
 
-专项[工作流](../../.github/workflows/hcsn-torch-fixed-flow.yml)已接入固定图676项、闭环301项与续发568项，并在资格前记录环境、在结果中核对实际加载版本。12项[增量静态审查](CI_FEEDBACK_RENEWAL_REVIEW.json)通过；实际CI是独立Python3.12/Torch2.9.1CPU环境，其数值结果必须等待GitHub执行，不能从Colab通过推出。
+专项[工作流](../../.github/workflows/hcsn-torch-fixed-flow.yml)已接入固定图676项、闭环301项、续发568项与非自治779项，并在资格前记录环境、在结果中核对实际加载版本。保留此前12项[静态审查](CI_FEEDBACK_RENEWAL_REVIEW.json)，本次新增19项[静态审查](CI_NONAUTONOMOUS_REVIEW.json)通过；实际CI是独立Python3.12/Torch2.9.1CPU环境，其数值结果必须等待GitHub执行，不能从Colab通过推出。
 
 这条更新模型与前面的三态指数恢复闭环各自有明确状态；完整更新流从零先上升，不能直接当作全时间正衰减谱混合。theta 的半阶关联由临界长期尾另行证明，任意移动边界和跨 cell 未重置记忆需保留增强状态。[完整推导](RENEWAL_FREE_BOUNDARY.zh.md)
 

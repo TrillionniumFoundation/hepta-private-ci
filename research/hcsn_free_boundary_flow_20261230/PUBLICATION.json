@@ -33,7 +33,8 @@
     "sequence": "hcsn-fbd3-sequence-20261230-v1",
     "sensitivity": "hcsn-fbd3-sensitivity-20261230-v1",
     "closed_loop": "hcsn-fbd3-closed-loop-20261230-v1",
-    "renewal": "hcsn-fbd3-renewal-20261230-v1"
+    "renewal": "hcsn-fbd3-renewal-20261230-v1",
+    "nonautonomous_linear": "hcsn-fbd3-nonautonomous-linear-20261230-v1"
   },
   "main_updates": [
     {
@@ -92,6 +93,27 @@
       "path_overlap_with_previously_published_202_files": 0,
       "old_experiments_reexecuted_for_this_review": false,
       "merge_commit": "8fcf9150b497e5f64d83f1705602acefbc352e1e"
+    },
+    {
+      "commit": "f5b7b54de08d62d6868f820bd35f1e54392d781a",
+      "tree": "41ce1ca9aab3e105fe555a47f6c212a1083e6b79",
+      "new_files": 862,
+      "modified_files": 0,
+      "deleted_files": 0,
+      "commits": 62,
+      "comparison_capped_at": 300,
+      "complete_inventory_method": "nontruncated Merkle tree diff",
+      "tree_queries": 12,
+      "git_tree_identities_reconstructed": 152,
+      "logical_blob_bytes": 23588953,
+      "content_review_files": 18,
+      "full_content_review_files": 17,
+      "structured_field_reviews": 1,
+      "metadata_only_files": 844,
+      "content_review_bytes": 317018,
+      "path_overlap_with_previously_published_250_files": 0,
+      "old_experiments_reexecuted_for_this_review": false,
+      "merge_commit": "9ff710e030e052a0b6ab5b0c747d18cb9aab9ddc"
     }
   ],
   "wsp_v1": {
@@ -315,13 +337,16 @@
   },
   "feedback_ci": {
     "workflow": ".github/workflows/hcsn-torch-fixed-flow.yml",
-    "sha256": "d3538441674b45ef7cf4484d768a065b6b4b1cee91b4cfadc72e4d624b33fa34",
+    "sha256": "e1199826a5cc8aebdbfd866ec86c4a0fe578f7a048b3ba717599cd9b5c330707",
     "fixed_flow_checks": 676,
     "closed_loop_checks": 301,
     "renewal_checks": 568,
     "metadata_preflight_and_loaded_version_comparisons": true,
-    "delta_static_checks": 12,
-    "actual_github_numeric_outcome": "pending; local static checks and prior Colab results do not establish it"
+    "delta_static_checks": 19,
+    "actual_github_numeric_outcome": "pending; local static checks and prior Colab results do not establish it",
+    "nonautonomous_checks": 779,
+    "prior_static_checks_retained": 12,
+    "latest_static_review": "CI_NONAUTONOMOUS_REVIEW.json"
   },
   "main4_ndu_independent_review": {
     "report_sha256": "09f28cb0fb8da6d76b6c8137e7c3cef80a8d08c3749f7cd11f75cfc1b3bb2959",
@@ -358,13 +383,51 @@
     "scope": "Synchronous exclusive 16-byte pair replacement after both old words match. Full-span lengths/hashes observed, not returned raw after-bytes. No concurrent CAS, crash transaction, F64 arithmetic, universal native refinement or speedup claim."
   },
   "nonautonomous_linear_v1": {
-    "stage": "frozen source and protocol after independent static review; numerical execution not yet started",
+    "stage": "one Colab run completed and independently audited from saved values",
     "source_directory": "tools/hcsn/nonautonomous_linear_20261230",
     "protocol_sha256": "977847498f96e370e224e1414a3b446e566fc3a0e5cb8d4badc09a88d1828e08",
     "request_id": "hcsn-fbd3-nonautonomous-linear-20261230-v1",
     "expected_checks": 779,
-    "numerical_runs": 0,
-    "scope": "Fixed-grid linear-drift first-passage/renewal forward and four-parameter backward qualification on the declared box only. No learning, data fitting, checkpoint editing, architecture comparison, moving boundary, implicit financial root, or finite-random-network closure. Continuous diagnostics do not establish an outward floating-point enclosure or training advantage."
+    "numerical_runs": 1,
+    "scope": "Fixed-grid linear-drift first-passage/renewal forward and four-parameter backward qualification on the declared box only. No learning, data fitting, checkpoint editing, architecture comparison, moving boundary, implicit financial root, or finite-random-network closure. Continuous diagnostics do not establish an outward floating-point enclosure or training advantage.",
+    "source_publication_commit": "32a60a41533c7f5095dac4dea5622182111e3767",
+    "numerical_checks": 779,
+    "numerical_failures": 0,
+    "cases": 20,
+    "rejection_controls": 58,
+    "autograd_calls": 60,
+    "raw_result_bytes": 532313,
+    "raw_result_sha256": "1f49b68f2f1543244b6a9939780f22ec846f9b8f878483021d27612b36314519",
+    "compressed_result": "cloud/colab_nonautonomous/nonautonomous.json.gz",
+    "compressed_result_sha256": "20332ec6788cf51dcb1431ccf0bb7564196bc40349f0867b42d76b75e14c9de6",
+    "maximum_saved_gradient_scaled_disagreement": 1.1102230246251565e-15,
+    "maximum_saved_scale_direction_residual": 6.35430078508956e-16,
+    "source_files_verified": 8,
+    "original_outputs_verified": 6,
+    "independent_saved_result_assertions": 2570,
+    "independent_review_new_scientific_runs": 0,
+    "runtime_released": true,
+    "actual_environment": {
+      "python": "3.13.18",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "torch": "2.14.1+cpu",
+      "device": "cpu",
+      "dtype": "float64",
+      "torch_threads": 1
+    },
+    "qualification_cost": {
+      "wall_seconds_before_result_write": 4.886531472000115,
+      "cpu_seconds_before_result_write": 3.156478277,
+      "process_peak_RSS_bytes": 306401280,
+      "nested_case_and_phase_times_must_not_be_added": true,
+      "native_internal_kernels_and_uninstrumented_scalar_arithmetic_not_counted": true
+    },
+    "report": "NONAUTONOMOUS_LINEAR_RESULTS.zh.md",
+    "continuous_b_derivative_qualified_by_this_run": false,
+    "coarse_constant_drift_error_nonmonotonicity_retained": true,
+    "complete_F_and_dF_matrices_retained": false
   },
   "theta_latest_increment": {
     "commit": "2b18bd0872dbaff354e18c80c4a599be6c37a8e7",
@@ -375,5 +438,11 @@
     "clock_subtree_unchanged": true,
     "report_sha256": "b9195576fc8ab6c7c667e24a9361ae89616fd2f6079944069ec3b60375e13373",
     "scientific_executions": 0
+  },
+  "nonautonomous_zero_slope_theory": {
+    "report": "NONAUTONOMOUS_ZERO_SLOPE_TANGENT.zh.md",
+    "sha256": "421d2f4217c4d0dda2ecea0568b1a5a3e86d85ab73872f0c4493da275e2010a3",
+    "scientific_executions": 0,
+    "scope": "Continuous b tangent at b=0: first-hit and finite-n event density formulas, finite integrals for M/F1; calendar time retained; new independent mathematical reference, not a retrospective extension of 779 numerical checks."
   }
 }

@@ -8,6 +8,7 @@ on:
       - "tools/hcsn/torch_fixed_flow_v2_20261230/**"
       - "tools/hcsn/closed_loop_flow_20261230/**"
       - "tools/hcsn/renewal_boundary_20261230/**"
+      - "tools/hcsn/nonautonomous_linear_20261230/**"
       - "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py"
       - "tools/hcsn/time_ordered_flow_20261230/flow.py"
       - "tools/hcsn/time_ordered_flow_20261230/sensitivity.py"
@@ -18,6 +19,7 @@ on:
       - "tools/hcsn/torch_fixed_flow_v2_20261230/**"
       - "tools/hcsn/closed_loop_flow_20261230/**"
       - "tools/hcsn/renewal_boundary_20261230/**"
+      - "tools/hcsn/nonautonomous_linear_20261230/**"
       - "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py"
       - "tools/hcsn/time_ordered_flow_20261230/flow.py"
       - "tools/hcsn/time_ordered_flow_20261230/sensitivity.py"
@@ -62,6 +64,7 @@ jobs:
             tools/hcsn/torch_fixed_flow_v2_20261230
             tools/hcsn/closed_loop_flow_20261230
             tools/hcsn/renewal_boundary_20261230
+            tools/hcsn/nonautonomous_linear_20261230
             tools/hcsn/calibrated_operator_r11_20261031
             tools/hcsn/time_ordered_flow_20261230
 
@@ -91,7 +94,7 @@ jobs:
           import os
           from pathlib import Path
           sources = {}
-          for directory in ("closed_loop_flow_20261230", "renewal_boundary_20261230"):
+          for directory in ("closed_loop_flow_20261230", "renewal_boundary_20261230", "nonautonomous_linear_20261230"):
               for path in sorted((Path("tools/hcsn") / directory).iterdir()):
                   if path.is_file() and path.suffix in (".py", ".json", ".md"):
                       raw = path.read_bytes()
@@ -211,6 +214,39 @@ jobs:
               assert actual[name] == preflight["installed_distribution_versions"][name]
           assert actual["device"] == "cpu" and actual["dtype"] == "float64" and actual["torch_threads"] == 1
           print("Renewal qualification, inverse controls and frozen count match.")
+          PY
+
+      - name: Qualify affine calendar drift and four-parameter renewal backward
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.nonautonomous_linear_20261230.qualify \
+            --output "$HCSN_AUTOGRAD_RESULTS/nonautonomous.json" \
+            2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/nonautonomous.log"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          result = json.loads((Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "nonautonomous.json").read_text())
+          protocol = json.loads(Path("tools/hcsn/nonautonomous_linear_20261230/PROTOCOL.json").read_text())
+          assert result["schema"] == "hepta.hcsn.nonautonomous-linear-result.v1"
+          assert result["all_passed"] is True and not result["failures"]
+          assert result["checks"] == len(result["check_records"]) == protocol["expected_total_checks"] == 779
+          assert all(row["passed"] for row in result["check_records"])
+          assert [row["name"] for row in result["cases"]] == [row["name"] for row in protocol["cases"]]
+          assert len(result["cases"]) == protocol["expected_cases"] == 20
+          assert [row["name"] for row in result["rejections"]] == protocol["rejection_names"]
+          assert len(result["rejections"]) == 58
+          assert result["execution_counts"] == protocol["expected_execution_counts"]
+          assert result["protocol"] == protocol and protocol["frozen"] is True
+          preflight = json.loads((Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "environment-preflight.json").read_text())
+          actual = result["environment"]
+          assert actual["python"] == preflight["python"]
+          assert actual["platform"] == preflight["platform"]
+          for name in ("numpy", "scipy", "torch"):
+              assert actual[name] == preflight["installed_distribution_versions"][name]
+          assert actual["device"] == "cpu" and actual["dtype"] == "float64" and actual["torch_threads"] == 1
+          print("Affine-drift forward, four-parameter backward, gauge and frozen counts match.")
           PY
 
       - name: Preserve results and failures

@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.hcsn.nonautonomous-figure.v1",
+  "source": "cloud/colab_nonautonomous/nonautonomous.json.gz",
+  "compressed_sha256": "20332ec6788cf51dcb1431ccf0bb7564196bc40349f0867b42d76b75e14c9de6",
+  "raw_sha256": "1f49b68f2f1543244b6a9939780f22ec846f9b8f878483021d27612b36314519",
+  "script_sha256": "588bfae54030b9ae406bb984a6c3a4d65ea7f0f0c71fd05d5cfcb48c0369b262",
+  "figure": "nonautonomous.png",
+  "bytes": 349870,
+  "figure_sha256": "a87843a5dd70088b36f03b50535af66a3d05e738a2138a402e7364aa0e6502cf",
+  "timing_rows": [
+    {
+      "N": 32,
+      "forward_ms": 0.8976784999958909,
+      "three_backward_ms": 2.8097125001522727,
+      "reference_ms": 0.9268420000125843
+    },
+    {
+      "N": 64,
+      "forward_ms": 0.9973814999284514,
+      "three_backward_ms": 2.7836174999720242,
+      "reference_ms": 1.6468880000957142
+    },
+    {
+      "N": 128,
+      "forward_ms": 2.3641325000198776,
+      "three_backward_ms": 5.289123500006099,
+      "reference_ms": 7.038909000129934
+    },
+    {
+      "N": 256,
+      "forward_ms": 8.847835499977919,
+      "three_backward_ms": 16.661612999996578,
+      "reference_ms": 29.590491999897495
+    }
+  ],
+  "scientific_model_executions": 0,
+  "scope": "Render retained trajectories, constant-drift errors and recorded phase times only."
+}
