@@ -1,0 +1,24 @@
+# Root补充：060–112审计风险的适用范围
+
+本记录保留独立审计的正面实现、边界和风险，不把静态交错推演描述为已发生事故。原060–096风险报告不改；101–112新增结论由Root阅读集中语义记录后附在此处。097–100的完整原包身份已在PACKAGE_INDEX.jsonl，未将缺少集中notes的四批伪装成此findings文件覆盖。
+
+## 已确认存在的生产接线
+
+Matrix SDK文字发送通过实际Agentd/权限Broker的最终使用门；Matrixd具体实现覆盖了trait默认的撤销刷新，且缺少配置时不会启动sender。持久sync、队列、稳定transaction、进入发送前的witness及后续可信echo都存在实际实现。迁移12允许真实较早进入的attempt提供终态，防止后建lease隐藏旧副作用。这些是可复用基础，不能称仅有枚举。
+
+当前Matrix接入处理UTF8文字。其发送计数、轮询直方图及局部超时是运行观测，尚不是四模态生成的统一质量、完整物理费用或全局NDU credit。
+
+## 继续核对当前main的具体风险
+
+1. SDK session与Matrixd config的metadata cap后另开无界读取：需同fd限长及身份保持，保留原认证与初始化错误；当前结论只针对固定85f。
+2. 较早entered attempt的可信终态可能清除较晚未entered claim。后者prepare看到终态，但close要求本attempt的终态event而报Conflict，错误传播到sender。原终态仍然保留；修复应验证原claim与已匹配终态后接受supersession，不能伪造未entered claim的发送确认。
+3. Supervisor主进程及Matrix companion在take owner后遇到kill/poll/lease清理错误，可能丢失持有者；需要对当前实现做完整owner状态接合，并用真实driver回归保持原owner直到观测exit和持久清理。
+4. 不同错误阶段丢失首错、任务取消后未join、历史遍历的内存数量界等分别保留为跟进项；没有实际caller或当前版本证据的项目不升级为事故结论。
+
+## 已转入当前修复流程
+
+Browser transport Drop和learning-ledger索引cap已在当前main相关原件确认。Browser修复保持先断开receiver再join reader；learning-ledger在原normalize入口同时界定三组indices，所有旧合法事件保持同一规范字节和摘要。各候选均需正常TEST→FIX→FMT、完整输出及最终源码核对后再标记验证通过。
+
+## 计数与证据
+
+DELTA_NEW_FULL_READS.jsonl和ROOT_LEDGER_JOIN.json给出059→112精确增量。FINDINGS_060_096_101_112.jsonl保留原finding及相应包身份。PACKAGE_INDEX.jsonl中的whole_equal/member_pins是交付审计者对其原包的验证字段；Root完整原包/集中包范围由SOURCE_PACKAGES.jsonl单列。源码审计与科学实验调用、部署、merge均为不同状态。
