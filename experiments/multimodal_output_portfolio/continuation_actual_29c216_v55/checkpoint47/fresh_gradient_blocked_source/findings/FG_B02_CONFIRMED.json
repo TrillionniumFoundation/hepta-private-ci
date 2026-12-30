@@ -1,0 +1,43 @@
+{
+  "schema": "ndu.fresh-gradient.source-finding.v1",
+  "finding": "FG-B02",
+  "status": "CONFIRMED_SOURCE_BLOCKER",
+  "parent_source_manifest_sha256": "89d4f4c069b0ce716b0605dffe7f2a456b03d30832335204298b05f4ec3f2e6f",
+  "actual_failure": null,
+  "chain": [
+    "dsr_exposure.following returns record with Fraction portfolio/fixed_external_mu",
+    "dsr_physics.verify_row returns that dictionary as root_exposure_bridge",
+    "dsr_pipeline returns both bridges in reader RESULT.root_exposure.row_bridges",
+    "dsr_run.main: writer.json(RESULT.json,result)",
+    "joint3e/saved/reader_io.Writer.json uses json_bytes and standard dumps without default"
+  ],
+  "minimal_successor_scope": "Independently encode exactly the two verified row bridge.record fields with the versioned limited wire. Retain all values, path sequence and typed source/ACK comparisons. Do not import producer wire module.",
+  "project_or_scientific_execution": false,
+  "readset": [
+    {
+      "path": "saved/dsr_exposure.py",
+      "bytes": 5733,
+      "sha256": "f0f426ceff03926a21fca8cb5973031f4576b59c76bd44036a2980029ef293d5",
+      "read_scope": "complete dsr_exposure/dsr_run; actual return of dsr_physics; complete reader_io json_bytes/Writer.json/same"
+    },
+    {
+      "path": "saved/dsr_physics.py",
+      "bytes": 25404,
+      "sha256": "8eaa9a2902aceef13e33a241c4201f219e020bbc053ddd7cbd8f86b9b40c5159",
+      "read_scope": "complete dsr_exposure/dsr_run; actual return of dsr_physics; complete reader_io json_bytes/Writer.json/same"
+    },
+    {
+      "path": "saved/dsr_run.py",
+      "bytes": 13274,
+      "sha256": "9623be63576e6ac40e515d20a7cf461d59ae9cdb30067f93889c0c512eec6cb3",
+      "read_scope": "complete dsr_exposure/dsr_run; actual return of dsr_physics; complete reader_io json_bytes/Writer.json/same"
+    },
+    {
+      "path": "dependencies/joint3e/saved/reader_io.py",
+      "bytes": 13014,
+      "sha256": "bf1349f532de7f4e875da35abcb431783841e63b022e80404c261c53cd6f6323",
+      "read_scope": "complete dsr_exposure/dsr_run; actual return of dsr_physics; complete reader_io json_bytes/Writer.json/same"
+    }
+  ],
+  "all_actuals": null
+}

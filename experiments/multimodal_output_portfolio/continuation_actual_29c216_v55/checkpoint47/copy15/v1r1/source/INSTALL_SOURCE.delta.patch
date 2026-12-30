@@ -1,0 +1,20 @@
+--- v1_root/INSTALL_SOURCE.py
++++ v1r1/INSTALL_SOURCE.py
+@@ -2,7 +2,7 @@
+ import ast,base64,gzip,hashlib,io,json,os,resource,signal,stat,sys,time,traceback,zipfile
+ from pathlib import Path
+ 
+-ROOT=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-copy15-deployment-closure-29c21622-v1')
++ROOT=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-copy15-deployment-closure-29c21622-v1r1')
+ START=time.monotonic();CLOSING=False;CREATED=False;WRITTEN=[]
+ 
+ def check():
+@@ -83,7 +83,7 @@
+     need(pin(raw)==packet['zip'],'Whole inner source ZIP')
+     files={};total=0
+     with zipfile.ZipFile(io.BytesIO(raw)) as z:
+-        infos=z.infolist();need(len(infos)==148 and sum(i.file_size for i in infos)==2101996 and not z.comment,'Finite whole source namespace')
++        infos=z.infolist();need(len(infos)==149 and sum(i.file_size for i in infos)==2102377 and not z.comment,'Finite whole source namespace')
+         for i in infos:
+             n=i.filename
+             need(type(n) is str and 0<len(n.encode('utf8'))<=512 and len(n.split('/'))<=8

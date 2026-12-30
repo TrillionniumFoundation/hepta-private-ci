@@ -1,0 +1,137 @@
+--- v1/controls/IMPORT_ONLY_CHILD.py
++++ v1r1/controls/IMPORT_ONLY_CHILD.py
+@@ -9,6 +9,7 @@
+ import closure_io as C
+ import argparse
+ import importlib
++import importlib.machinery
+ import inspect
+ import os
+ import resource
+@@ -123,6 +124,45 @@
+         label = str(Path(key[0]).relative_to(repo)) + ':' + key[1]
+         calls[label] = calls.get(label, 0) + 1
+ 
++    # -B prevents bytecode writes, not SourceFileLoader's cache read probe.
++    # Resolve packages normally, but compile only whole pinned project source
++    # bytes. The existing audit hook still denies every unlisted read, including
++    # project .pyc paths. Installed torch/runtime loaders are not replaced.
++    compiled_sources = {}
++    source_loader_state = {'installed': False, 'removed': False}
++
++    class ExactSourceLoader(importlib.machinery.SourceFileLoader):
++        def get_code(self, fullname):
++            if fullname != self.name:
++                raise ValueError('Exact source-loader module name')
++            path = C.absolute(self.path)
++            rel = path.relative_to(repo).as_posix()
++            if rel not in lock['files'] or not rel.endswith('.py'):
++                raise ValueError('Only frozen project Python source may be compiled')
++            raw, _ = C.read(path, lock['files'][rel], 131072)
++            code = self.source_to_code(raw, str(path))
++            row = compiled_sources.setdefault(rel, {
++                'path': rel, **C.pin(raw), 'compilations': 0})
++            row['compilations'] += 1
++            return code
++
++    class ExactSourceFinder:
++        def find_spec(self, fullname, path=None, target=None):
++            spec = importlib.machinery.PathFinder.find_spec(fullname, path, target)
++            if spec is None or not isinstance(spec.origin, str):
++                return None
++            original = Path(spec.origin).resolve()
++            if repo not in original.parents:
++                return None
++            rel = original.relative_to(repo).as_posix()
++            if (spec.name != fullname or rel not in lock['files'] or not rel.endswith('.py') or
++                    not isinstance(spec.loader, importlib.machinery.SourceFileLoader)):
++                raise ValueError('No unfrozen or bytecode project module loader')
++            # Preserve the original package spec and submodule search locations.
++            spec.loader = ExactSourceLoader(fullname, str(original))
++            return spec
++
++    source_finder = ExactSourceFinder()
+     started = time.monotonic_ns()
+     imported, interfaces, error = [], [], None
+     torch_version = None
+@@ -133,6 +173,8 @@
+         torch_version = str(torch.__version__)
+         if torch_version != '2.9.1+cpu' or torch.version.cuda is not None:
+             raise ValueError('Original CPU torch runtime version')
++        sys.meta_path.insert(0, source_finder)
++        source_loader_state['installed'] = True
+         order = [plan['entry_module']] + [r['module'] for r in plan['modules']
+                                           if r['module'] != plan['entry_module']]
+         for name in order:
+@@ -171,20 +213,31 @@
+                 rel = Path(filename).resolve().relative_to(repo).as_posix()
+                 if rel not in lock['files'] or not rel.endswith('.py'):
+                     raise ValueError('Unexpected loaded project source: ' + rel)
++                if type(vars(module).get('__loader__')) is not ExactSourceLoader:
++                    raise ValueError('Every loaded project alias used the exact source-only loader')
+                 loaded.append({'name': name, 'path': rel, **lock['files'][rel]})
+     except BaseException as exc:
+         loaded = []
+         error = {'type': type(exc).__name__, 'message': str(exc)[:2048],
+                  'traceback': traceback.format_exc(limit=14)[-16384:]}
+     finally:
++        if source_loader_state['installed']:
++            sys.meta_path[:] = [finder for finder in sys.meta_path if finder is not source_finder]
++            source_loader_state['removed'] = all(finder is not source_finder for finder in sys.meta_path)
+         sys.setprofile(None)
+         active['value'] = False
+     result = {'schema': 'copy15.import-only-result.v1', 'profile': C.PROFILE,
+-        'passed': error is None and len(imported) == 119 and len(interfaces) == len(plan['interfaces']),
++        'passed': (error is None and len(imported) == 119 and len(interfaces) == len(plan['interfaces'])
++                   and len(compiled_sources) == 119 and source_loader_state['removed']),
+         'error': error, 'source_repo': str(repo), 'request': C.pin(request_raw),
+         'resources': resources, 'python_version': list(sys.version_info[:3]),
+         'torch_version': torch_version, 'torch_library_import_performed': torch_version is not None,
+         'imported': imported, 'interfaces': interfaces, 'loaded_project_aliases': loaded,
++        'project_source_loader': {'schema': 'copy15.exact-source-loader.v1',
++            'project_pyc_reads_allowed': False, 'runtime_loader_changed': False,
++            'finder_installed': source_loader_state['installed'],
++            'finder_removed': source_loader_state['removed'],
++            'compiled_files': [compiled_sources[k] for k in sorted(compiled_sources)]},
+         'allowed_metadata_calls': calls, 'blocked_project_calls': blocked_calls,
+         'audit_summary': audit_summary, 'elapsed_ns': time.monotonic_ns() - started,
+         'model_constructions': 0, 'author_qualification_main_calls': 0,
+--- v1/controls/RUN_IMPORT_ONLY.py
++++ v1r1/controls/RUN_IMPORT_ONLY.py
+@@ -136,6 +136,25 @@
+                     'model_forward_calls', 'training_updates', 'native_worker_processes', 'owner_database_connections'):
+             if type(imported[key]) is not int or imported[key] != 0:
+                 raise ValueError('No science / private inputs / owner execution')
++        loader = imported['project_source_loader']
++        if (type(loader) is not dict or set(loader) != {
++                'schema', 'project_pyc_reads_allowed', 'runtime_loader_changed',
++                'finder_installed', 'finder_removed', 'compiled_files'} or
++                loader['schema'] != 'copy15.exact-source-loader.v1' or
++                loader['project_pyc_reads_allowed'] is not False or
++                loader['runtime_loader_changed'] is not False or
++                loader['finder_installed'] is not True or loader['finder_removed'] is not True or
++                type(loader['compiled_files']) is not list):
++            raise ValueError('Explicit project source-only loader; runtime loader unchanged')
++        expected_python = sorted(rel for rel in lock['files'] if rel.endswith('.py'))
++        if (len(loader['compiled_files']) != 119 or
++                [row.get('path') for row in loader['compiled_files']] != expected_python):
++            raise ValueError('All and only 119 frozen Python sources were compiled')
++        for row in loader['compiled_files']:
++            if (type(row) is not dict or set(row) != {'path', 'bytes', 'sha256', 'compilations'} or
++                    {k: row[k] for k in ('bytes', 'sha256')} != lock['files'][row['path']] or
++                    type(row['compilations']) is not int or row['compilations'] <= 0):
++                raise ValueError('Whole original source pins and positive compilation counts')
+         clock.guard()
+     except BaseException as exc:
+         error = {'type': type(exc).__name__, 'message': str(exc)[:2048],
+--- v1/controls/closure_io.py
++++ v1r1/controls/closure_io.py
+@@ -14,7 +14,7 @@
+ import time
+ import zipfile
+ 
+-PROFILE = 'copy15-exact-deployment-import-only-v1'
++PROFILE = 'copy15-exact-deployment-import-only-v1r1'
+ SOURCE_FILES = 133
+ SOURCE_BYTES = 941171
+ SOURCE_FREEZE_SHA = '57eb3ed6941be25031cd1b05297313d66882bfb1d11f814bc793f73dc902debe'

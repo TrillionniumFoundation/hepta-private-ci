@@ -1,0 +1,60 @@
+{
+  "actual_runtime_capacity": null,
+  "common": {
+    "archive_report_bytes": 2097152,
+    "automatic_retry": false,
+    "hard_deadline_preservation": "Only successfully fsynced prefix is guaranteed; failure does not imply a complete archive.",
+    "index_bytes": 2097152,
+    "nice_at_least": 15,
+    "no_source_overwrite_or_delete": true,
+    "raw_output_members_max": 32,
+    "raw_outputs_bytes": 8388608,
+    "receipt_actual_writer_cap_bytes": 65536,
+    "receipt_reserved_bytes": 2097152,
+    "single_allowed_cpu": "minimum allowed CPU",
+    "single_output_bytes": 2097152,
+    "total_output_logical_cap_bytes": 31457280,
+    "zip_members_max": 33,
+    "zip_stored_bytes": 16777216
+  },
+  "copy": {
+    "absolute_seconds": 240,
+    "address_space_bytes": 268435456,
+    "close_seconds": 60,
+    "cpu_soft_hard_seconds": [
+      30,
+      45
+    ],
+    "normal_memory_max_bytes": 536870912,
+    "normal_timeout_seconds": 300,
+    "source_bytes": 941171,
+    "source_file_max_bytes": 131072,
+    "source_files": 133,
+    "work_seconds": 180
+  },
+  "import": {
+    "absolute_seconds": 75,
+    "address_space_bytes": 17179869184,
+    "child_cpu_soft_hard_seconds": [
+      30,
+      45
+    ],
+    "child_result_bytes": 2097152,
+    "close_seconds": 15,
+    "non_refundable_raw_reservation_bytes": 8388608,
+    "normal_memory_max_bytes": 2147483648,
+    "normal_timeout_seconds": 90,
+    "one_child": true,
+    "parent_cpu_soft_hard_seconds": [
+      45,
+      60
+    ],
+    "parent_metadata_bytes": 2097152,
+    "stdout_stderr_each_bytes": 2097152,
+    "work_seconds": 60
+  },
+  "physical_memory_and_outer_lifecycle_admission": null,
+  "schema": "copy15.deployment.resources.v1",
+  "science_calls_authorized": 0,
+  "source_only": true
+}

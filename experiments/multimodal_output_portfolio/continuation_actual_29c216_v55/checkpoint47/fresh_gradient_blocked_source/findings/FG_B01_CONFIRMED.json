@@ -1,0 +1,83 @@
+{
+  "schema": "ndu.fresh-gradient.source-finding.v1",
+  "finding": "FG-B01",
+  "status": "CONFIRMED_SOURCE_BLOCKER",
+  "parent_source_manifest_sha256": "89d4f4c069b0ce716b0605dffe7f2a456b03d30832335204298b05f4ec3f2e6f",
+  "actual_failure": null,
+  "source_execution_performed": false,
+  "chain": [
+    "ds_exposure.record: portfolio tuple of 4 Fraction; fixed_external_mu tuple of 2 Fraction",
+    "ds_endpoint.run: complete-dual-endpoint.root_exposure stores this exact typed record",
+    "ds_experiment.run: RESULT.dynamic_dual_endpoint = current[value] without a wire conversion",
+    "ds_run.main: writer.json(RESULT.json,result)",
+    "ds_io.Writer.json -> json_bytes -> standard json.dumps without default"
+  ],
+  "reader_impact": [
+    "dsr_endpoint verifies the retained typed complete-dual-endpoint against dsr_exposure.expected_record",
+    "dsr_pipeline compares parsed RESULT.dynamic_dual_endpoint to that typed return",
+    "dsr_pipeline separately compares retained ds.complete_loaded_result to the complete parsed RESULT"
+  ],
+  "minimal_successor_scope": [
+    "Only the standalone RESULT dynamic_dual_endpoint.root_exposure becomes an exact versioned wire; original retained typed complete endpoint remains unchanged",
+    "Independent saved decoder restores the exact limited Fraction/tuple positions, then joins the full retained endpoint and existing causal ACK",
+    "The whole retained ds.complete_loaded_result stores the same JSON-safe result; existing whole result join remains",
+    "Fresh v1r1 source/profile/keys/output namespace and all formal normals/manifest updated; parent and mathematics immutable"
+  ],
+  "prohibited_fixes": [
+    "default=str or general serializer default",
+    "Drop portfolio/mu or weaken typed ACK joins",
+    "Modify frozen 89d4/217ade",
+    "Claim an observed scientific failure or rerun"
+  ],
+  "readset": [
+    {
+      "path": "source/ds_exposure.py",
+      "bytes": 2078,
+      "sha256": "7bfc24edde0d65d57b21b313d6d83e5df9075f28b61e539e9593374aabd1beac",
+      "semantic_read": "full except ds_io: json_bytes/Writer.json complete functions; other ds_io previously reviewed"
+    },
+    {
+      "path": "source/ds_endpoint.py",
+      "bytes": 5491,
+      "sha256": "81ff4944379ba2a4504ed2f1120953259515b83fb77c25daea62a8f3028509bb",
+      "semantic_read": "full except ds_io: json_bytes/Writer.json complete functions; other ds_io previously reviewed"
+    },
+    {
+      "path": "source/ds_experiment.py",
+      "bytes": 13177,
+      "sha256": "f23d7ed96eb94b439061498d56a8ecdf2a1344772e062ce79a8f26eb2e4fe1da",
+      "semantic_read": "full except ds_io: json_bytes/Writer.json complete functions; other ds_io previously reviewed"
+    },
+    {
+      "path": "source/ds_run.py",
+      "bytes": 12390,
+      "sha256": "75a347e2be3ce8a0bffb1a4b804e97d712e861ccb509516974b552daa9b03381",
+      "semantic_read": "full except ds_io: json_bytes/Writer.json complete functions; other ds_io previously reviewed"
+    },
+    {
+      "path": "source/ds_io.py",
+      "bytes": 7059,
+      "sha256": "1938467cbbe8e63cd3e0e3e4299172ca4b459d0191dc645453b740ce44dc6426",
+      "semantic_read": "full except ds_io: json_bytes/Writer.json complete functions; other ds_io previously reviewed"
+    },
+    {
+      "path": "source/fg_gradient.py",
+      "bytes": 10830,
+      "sha256": "0764658e86ac01004375a74c6b752ebd8176cb79532bda2847534950a312fc0d",
+      "semantic_read": "full except ds_io: json_bytes/Writer.json complete functions; other ds_io previously reviewed"
+    },
+    {
+      "path": "saved/dsr_endpoint.py",
+      "bytes": 3643,
+      "sha256": "4b25cbec4e98166d527dbd76423980d0911dcae8e5fa90158fa30965bfcf827e",
+      "semantic_read": "full except ds_io: json_bytes/Writer.json complete functions; other ds_io previously reviewed"
+    },
+    {
+      "path": "saved/dsr_pipeline.py",
+      "bytes": 15287,
+      "sha256": "1f925569908d6cb38b6d58888dd3ea3751f039561f4314412ab9599b8308a1a5",
+      "semantic_read": "full except ds_io: json_bytes/Writer.json complete functions; other ds_io previously reviewed"
+    }
+  ],
+  "all_actuals": null
+}

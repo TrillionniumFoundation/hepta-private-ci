@@ -1,0 +1,11 @@
+--- provenance/dg_physics_jvp.before_scale_fix.original.py
++++ source/dg_physics_jvp.py
+@@ -35,7 +35,7 @@
+         reset_b=q.Q/q.R*hit
+         weighted=old.age@q.WAITING;dweighted=dage@q.WAITING
+         mass=old.age.sum(2);dmass=dage.sum(2)
+-        dc=(dactive@q.CALL+dweighted*reset+weighted*reset_b*db
++        dc=dactive@q.CALL+(dweighted*reset+weighted*reset_b*db
+             -dmass*intervention-mass*(q.Q/q.R)*db)/q.SCALE
+         dr=amplitude_b*db*(old.active@q.PSI+weighted*psi)
+         dr+=amplitude*(dactive@q.PSI+dweighted*psi+weighted*psi_b*db)

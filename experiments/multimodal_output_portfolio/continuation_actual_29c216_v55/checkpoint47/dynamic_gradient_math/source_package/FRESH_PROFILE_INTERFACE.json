@@ -1,0 +1,90 @@
+{
+  "JVP": {
+    "active_tapes_consumed": 0,
+    "complete_trace_operands": [
+      "initial_direction",
+      "input_direction"
+    ],
+    "directions": 4,
+    "edges_each_direction": 416,
+    "fixedword_bytes_upper_part": 105710592,
+    "full_W_JVP": null,
+    "original_local_deposition_calls": 26624,
+    "primitive_error_qualification": null,
+    "pullback_calls": 0,
+    "retain_calls_all_directions": 1720,
+    "retain_calls_each_direction": 430,
+    "rollout_calls": 0,
+    "step_calls": 0,
+    "ticks_all_directions": 26624,
+    "ticks_each_direction": 6656,
+    "trace_dense_instances_including_outer_held": 138
+  },
+  "VJP": {
+    "conditional_hard_and_policy_only": true,
+    "initial_pullbacks": 2,
+    "input_pullbacks": 2,
+    "maximum_active_calls": 96,
+    "maximum_kernel_pullbacks": 24,
+    "maximum_readout_pullbacks": 6,
+    "maximum_trace_pullbacks": 96,
+    "optional_shared_W_calls": 1,
+    "root_alpha_fixed_W_scope": true
+  },
+  "calls": {
+    "bridge": "dg_ds_bridge.from_scored_rows(rows, choices, scores, origin)",
+    "direction_map": "dg_root_jvp.algebra_direction(result, bridge, label)",
+    "live_vjp": "dg_live_vjp.consume(rows, bridge, primal, reverse, choices, *, retain, set_phase)",
+    "primal": "dg_dag.forward(bridge[graph])",
+    "projection": "dg_projection.backward(live, ordinary, joint, joint_rows, captured_J, *, retain, check, torch, np, words)",
+    "pure_algebra": "dg_algebra.calculate(inputs)",
+    "pure_reader": "dgr_main.verify(input_bytes, result_bytes)",
+    "reverse": "dg_dag.reverse(bridge[graph], primal)",
+    "saved_root_jvp": "dg_root_jvp.route(rows, dalpha, *, retain, mathematical_forward_parent_manifest_sha256)"
+  },
+  "default_policy_counts": {
+    "active_contexts_each": 48,
+    "reachable_nodes_each": 50,
+    "reset_each": 1,
+    "selected_flows_each": 3
+  },
+  "fresh_actual": null,
+  "fresh_source_manifest": null,
+  "mathematical_forward_parent_manifest": "217adea49c0e4a16f896bcb8791b58695735ba8385982d85d0069579dedd10b1",
+  "preset_policy": {
+    "all_others": "stop",
+    "root": "flow:ROOT",
+    "root/ROOT/f0": "flow:U",
+    "root/ROOT/f15": "reset",
+    "root/ROOT/f15/r": "flow:U"
+  },
+  "preset_policy_is_pre_target": true,
+  "root_actual_admission": null,
+  "root_alpha_input": "exact original ds_exposure.record, dyadic denominator 2^k, k=4..20; two rows identical",
+  "row_interface": {
+    "endpoint": "current",
+    "features_for_law": "actual current boundary8 + same root encoded5 + fixed reference clock2",
+    "full_physical_edges_each": 208,
+    "indices": [
+      0,
+      1
+    ],
+    "law_to_project": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "marginal_order": [
+      "T",
+      "A",
+      "I",
+      "V"
+    ],
+    "nodes_each": 211,
+    "same_W": true
+  },
+  "runtime_qualification": "Fresh wrapper binds fresh exact manifest, same-run full forward, actual row/context/trace/receipts and one-use close. The mathematical parent is never relabelled as this runtime actual.",
+  "schema": "ndu.dynamic-share.fresh-profile-interface.v1",
+  "source_only": true
+}

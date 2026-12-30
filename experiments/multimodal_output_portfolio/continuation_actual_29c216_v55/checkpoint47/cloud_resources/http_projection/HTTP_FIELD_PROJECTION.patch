@@ -1,0 +1,55 @@
+--- before/hepta_compute_base.py
++++ after/hepta_compute_base.py
+@@ -942,10 +942,43 @@
+     return destination, digest(payload)
+ 
+ 
++def public_kaggle_http_failure(value):
++    """Project typed HTTP metadata only; never return text/body/URL/headers."""
++    if type(value) is not dict:
++        return None
++    if (type(value.get("http_status")) is not int or not 100 <= value["http_status"] <= 599
++            or type(value.get("rpc_action")) is not str
++            or value["rpc_action"] not in {"refresh", "introspect", "quota"}
++            or type(value.get("remote_effect_unknown")) is not bool):
++        return None
++    result = {"schema": "hepta.readiness.http-failure.v1", "provider": "kaggle",
++              "rpc_action": value["rpc_action"], "http_status": value["http_status"],
++              "remote_effect_unknown": value["remote_effect_unknown"]}
++    if "api_error_code" in value:
++        if type(value["api_error_code"]) is not int or not 0 <= value["api_error_code"] <= 599:
++            return None
++        result["api_error_code"] = value["api_error_code"]
++    if "api_error_status" in value:
++        allowed = {"OK", "CANCELLED", "UNKNOWN", "INVALID_ARGUMENT", "DEADLINE_EXCEEDED",
++                   "NOT_FOUND", "ALREADY_EXISTS", "PERMISSION_DENIED", "UNAUTHENTICATED",
++                   "RESOURCE_EXHAUSTED", "FAILED_PRECONDITION", "ABORTED", "OUT_OF_RANGE",
++                   "UNIMPLEMENTED", "INTERNAL", "UNAVAILABLE", "DATA_LOSS"}
++        if type(value["api_error_status"]) is not str or value["api_error_status"] not in allowed:
++            return None
++        result["api_error_status"] = value["api_error_status"]
++    return result
++
++
+ def public_readiness_failure(value, provider):
+     """Project only the reviewed diagnostic schema; it grants no readiness."""
+     if type(value) is not dict or type(provider) is not str or provider not in {"colab", "kaggle"}:
+         return None
++    if provider == "kaggle" and value.get("schema") == "hepta.readiness.http-failure.v1":
++        required = {"schema", "provider", "rpc_action", "http_status", "remote_effect_unknown"}
++        allowed = required | {"api_error_code", "api_error_status"}
++        if value.get("provider") != "kaggle" or not required <= set(value) or set(value) - allowed:
++            return None
++        return public_kaggle_http_failure(value)
+     common = {"schema", "provider", "stage", "kind"}
+     optional = {"safe_code"} if provider == "colab" else {"rpc_action", "remote_effect_unknown", "errno"}
+     if set(value) - common - optional or not common <= set(value):
+@@ -1015,6 +1048,8 @@
+                     details["next_cursor"] = cursor
+                 if args[:2] in (["batch", "quota"], ["batch", "readiness"]):
+                     diagnostic = public_readiness_failure((error.get("details") or {}).get("failure_diagnostic"), "kaggle")
++                    if diagnostic is None and error.get("code") == "HTTP_ERROR":
++                        diagnostic = public_kaggle_http_failure(error.get("details"))
+                     if diagnostic is not None:
+                         details["readiness_failure"] = diagnostic
+                 raise RouterError(error.get("code", "PROVIDER_FAILED"), details)
