@@ -1,0 +1,41 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_retained_channel
+fn retained_update(data:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(data:readbuf,out:mutbuf)
+  slot0:usize = const() {"value":0}
+  slot1:usize = const() {"value":8}
+  slot2:usize = const() {"value":16}
+  slot3:usize = const() {"value":24}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  max:u64 = const() {"value":134217728}
+  cap:u64 = const() {"value":16777216}
+  factor:u64 = const() {"value":350}
+  plus:u64 = const() {"value":16777416}
+  denominator:u64 = const() {"value":400}
+  fresh:u64 = buffer.load.u64.le(data,slot0)
+  signal:u64 = buffer.load.u64.le(data,slot1)
+  stored:u64 = buffer.load.u64.le(data,slot2)
+  prior:u64 = buffer.load.u64.le(data,slot3)
+  isnew:bool = compare.eq(fresh,one)
+  flagok:bool = compare.ge(one,fresh)
+  xok:bool = compare.ge(max,signal)
+  yok:bool = compare.ge(max,stored)
+  aok:bool = compare.ge(cap,prior)
+  two:bool = bool.and(flagok,xok)
+  other:bool = bool.and(yok,aok)
+  valid:bool = bool.and(two,other)
+  safe:u64 = select(valid,prior,zero)
+  p:u64 = int.mul.checked(safe,factor)
+  numerator:u64 = int.add.checked(p,plus)
+  nexta:u64 = int.div.checked(numerator,denominator)
+  newa:u64 = select(isnew,zero,nexta)
+  held:u64 = select(isnew,signal,stored)
+  value:u64 = select(valid,held,zero)
+  result:u64 = select(valid,newa,zero)
+  failed:u64 = select(valid,zero,one)
+  _ = buffer.store.u64.le(out,slot0,value)
+  _ = buffer.store.u64.le(out,slot1,result)
+  _ = buffer.store.u64.le(out,slot2,failed)
+  status:u32 = const() {"value":0}
+  ret(status)
+end
