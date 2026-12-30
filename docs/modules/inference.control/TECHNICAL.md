@@ -54,6 +54,27 @@ None.
 
 The registered primary source is [codex-rs/hepta-infer-core/src/lib.rs](../../../codex-rs/hepta-infer-core/src/lib.rs); observed identifiers include `InferenceLedger`, `InferenceRequest`, `RequestRecord`, `submit`, `reserve`, `complete`. This is a source navigation binding, not proof that every target operation or production consumer exists. Read the [current native implementation](../../../qualification/module-execution-dossiers/detail/inference.control.md#8-current-native-implementation) alongside the [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/inference.control.md) for the implemented subset and remaining product work.
 
+### HIA journal append path
+
+With `codex-hepta-infer-core/hia-native` enabled,
+`DurableInferenceControl::append_with_reserved_bytes` writes the encoded record
+through `codex_utils_hia_native::fd_transfer::write_all`. The HIA inherited-file
+descriptor state machine owns transfer progress, short writes and EINTR retry.
+The existing journal budget is checked before I/O. The owner then flushes and
+synchronizes the same retained file; any write or synchronization error poisons
+the writer, and neither the journal byte count nor the next in-memory record
+state is published on that failed append. Opening, locking, serialization,
+synchronization, recovery and publication remain with `DurableInferenceControl`.
+
+The original
+`native_capture_journal_tests::uncertain_append_poison_fences_both_query_and_further_capture`
+exercises a real read-only descriptor failure, while
+`native_capture_journal_tests::native_budget_faults_cannot_append_publish_poison_or_rewrite_on_reopen`
+checks the pre-I/O refusal boundary. Run the complete inference-core default and
+HIA-native owner suites against the selected native archive to qualify this
+consumer. Its source and feature registration alone do not establish a passed
+owner run or retirement of the remaining host responsibilities.
+
 ## 3. Boundary, responsibilities and non-goals
 
 Direct dependencies:
