@@ -304,6 +304,24 @@ def check():
             and core["before"]["wrong"] == 124 and core["screened"]["wrong"] == 1 and
             core["blocked"]["correct"] == 1709 and core["screened"]["proposed"] == 132 and
             guard["real_authorization"]["executed_actions"] == 0, "proposal scope")
+    review = records["pair_review"]
+    first = records["results/pair_probe"]
+    wide = records["results/wide_probe"]
+    require(all(sha(k)==v for k,v in review["reviewed"].items()) and
+            review["script_sha256"] == sha("pair_review.py") and
+            review["corner_check"]["one_step_checks"] == 81920 and
+            first["script"] == sha("pair_probe.py") and wide["script"] == sha("wide_probe.py")
+            and wide["verified_integer_rows"] == 20*wide["hia_calls"] == 2800800,
+            "calibration sources")
+    for stage,arm,stress,remaining in [(first,"pair_center","outside",299),
+                                      (wide,"joint","all180",160)]:
+        for k,condition in stage["panels"].items():
+            item = condition[arm]
+            require(item["readings"] == 2304 and condition["full"]["readings"] == 2880 and
+                    item["audit"] == condition["full"]["audit"] == 20736 and
+                    condition["full"]["complete"] == 72 and not item["rejected"] and
+                    item["successes"] == (remaining if k==stress else 576) and
+                    item["complete"] == (0 if k==stress else 72), "static load "+k)
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and
