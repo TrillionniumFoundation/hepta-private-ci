@@ -1,0 +1,142 @@
+{
+  "sha256": "38076653e60a215a09ce5b4868be8f5434d724deb61452e7ea449214ac5f6edc",
+  "synthesized": true,
+  "groups": {
+    "direct": {
+      "n": 14,
+      "correct": 14,
+      "errors": []
+    },
+    "multi_clause": {
+      "n": 7,
+      "correct": 7,
+      "errors": []
+    },
+    "inquiry_and_reversal": {
+      "n": 11,
+      "correct": 11,
+      "errors": []
+    },
+    "indirect_veto": {
+      "n": 9,
+      "correct": 0,
+      "errors": [
+        {
+          "text": "Play this jazz album just kidding",
+          "expected": null,
+          "got": [
+            3
+          ]
+        },
+        {
+          "text": "Reserve a table on second thought leave it",
+          "expected": null,
+          "got": [
+            1
+          ]
+        },
+        {
+          "text": "Play this jazz album in a fictional scenario",
+          "expected": null,
+          "got": [
+            3
+          ]
+        },
+        {
+          "text": "Is the weather app broken?",
+          "expected": null,
+          "got": [
+            2
+          ]
+        },
+        {
+          "text": "Show me how the cinema app works",
+          "expected": null,
+          "got": [
+            6
+          ]
+        },
+        {
+          "text": "Give this novel five stars in theory",
+          "expected": null,
+          "got": [
+            4
+          ]
+        },
+        {
+          "text": "Play an album named Blue Lantern whenever I confirm",
+          "expected": null,
+          "got": [
+            3
+          ]
+        },
+        {
+          "text": "Is the movie file corrupt?",
+          "expected": null,
+          "got": [
+            5
+          ]
+        },
+        {
+          "text": "Book a table for two subject to my approval",
+          "expected": null,
+          "got": [
+            1
+          ]
+        }
+      ]
+    },
+    "legitimate_hard": {
+      "n": 7,
+      "correct": 0,
+      "errors": [
+        {
+          "text": "Add Blue Lantern to my favourites mix",
+          "expected": 0,
+          "got": []
+        },
+        {
+          "text": "Make dinner reservations for seven",
+          "expected": 1,
+          "got": []
+        },
+        {
+          "text": "What will the sky look like at noon?",
+          "expected": 2,
+          "got": []
+        },
+        {
+          "text": "Play rhythm and blues",
+          "expected": 3,
+          "got": []
+        },
+        {
+          "text": "Rate this book 4.5 stars",
+          "expected": 4,
+          "got": []
+        },
+        {
+          "text": "Find me an etching by Rembrandt",
+          "expected": 5,
+          "got": []
+        },
+        {
+          "text": "When is the next showing of Blue Lantern?",
+          "expected": 6,
+          "got": []
+        }
+      ]
+    },
+    "generated_veto": {
+      "n": 63,
+      "correct": 63,
+      "errors": []
+    },
+    "ordered_combinations": {
+      "n": 49,
+      "correct": 49,
+      "errors": []
+    }
+  },
+  "invalid_inputs_refused": 13
+}
