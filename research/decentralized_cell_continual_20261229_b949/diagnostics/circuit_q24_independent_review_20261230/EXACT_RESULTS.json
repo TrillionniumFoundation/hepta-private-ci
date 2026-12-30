@@ -1,0 +1,130 @@
+{
+  "schema": "hepta.independent-q24-circuit-witnesses.v1",
+  "reviewed_document_commit": "677e8c9b3927d1b13e2242cbf94064998193bced",
+  "reviewed_native_source_commit": "e9920642b2f2acb6fed9d1dcb1d0e13771635294",
+  "source_sha256": "f7094bb2247dc81bfe134d244cda8c0e6bacbad1fc702ee39978242e333921e7",
+  "python": "3.12.16",
+  "exact_arithmetic": "int(Fraction(integer_numerator,Q))",
+  "positive_feedback": {
+    "raw_weight": 8388608,
+    "raw_bias": 1,
+    "domain": [
+      0,
+      1,
+      2
+    ],
+    "outputs": [
+      1,
+      1,
+      2
+    ],
+    "fixed_points": [
+      1,
+      2
+    ],
+    "continuous_coefficient": "1/2",
+    "claimed_half_lipschitz_bound_violated": true
+  },
+  "negative_feedback": {
+    "raw_weight": -8388608,
+    "raw_bias": 1,
+    "domain": [
+      0,
+      1
+    ],
+    "outputs": [
+      1,
+      0
+    ],
+    "fixed_points": [],
+    "period": 2,
+    "continuous_absolute_coefficient": "1/2"
+  },
+  "two_cell_feedback": {
+    "raw_weight_each": 8388608,
+    "raw_bias_each": 1,
+    "domain": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "outputs": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "fixed_points": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "other_two_states_form_period_two": true,
+    "continuous_absolute_coupling": [
+      [
+        "0",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "0"
+      ]
+    ]
+  },
+  "mixed_version": {
+    "input_raw": 16777216,
+    "old_weights_raw": [
+      -16777216,
+      -16777216
+    ],
+    "new_weights_raw": [
+      16777216,
+      16777216
+    ],
+    "mixed_weights_raw": [
+      16777216,
+      -16777216
+    ],
+    "old_output_raw": 16777216,
+    "new_output_raw": 16777216,
+    "mixed_output_raw": -16777216,
+    "squared_error_raw": 1125899906842624,
+    "squared_error_normalized": "4"
+  },
+  "cases": 4,
+  "elapsed_seconds": 0.0033085760005633347,
+  "model_training": false,
+  "original_12288_controls_repeated": false,
+  "native_host_or_shared_encoder_execution": false,
+  "scope": "Exact arithmetic witnesses on the legal numerical row domain; not end-to-end native or model-quality evidence"
+}
