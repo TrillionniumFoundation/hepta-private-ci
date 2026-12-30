@@ -17,6 +17,7 @@ Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记�
 | 固定网格参数敏感度 | [sensitivity.py](../../tools/hcsn/time_ordered_flow_20261230/sensitivity.py)、[独立推导与审查](SENSITIVITY_THEORY.zh.md) | 单个参数方向的实数时间误差界及浮点 Fréchet 诊断 |
 | 固定网格Torch autograd | [v2源码](../../tools/hcsn/torch_fixed_flow_v2_20261230/)、[实际结果](TORCH_FIXED_FLOW_RESULTS.v2.json) | 原失败保留，676项通过；固定外部速率的CPU一阶图 |
 | 有限闭环网络的数学合同 | [全局存在、可微与稳定条件](FINITE_NETWORK_CONTRACT.zh.md)、[独立审查](FINITE_NETWORK_REVIEW.zh.md) | 明确概率状态与记忆；条件性定理，未算作真实闭环运行 |
+| 两 cell 完整闭环实例 | [冻结源码与协议](../../tools/hcsn/closed_loop_flow_20261230/)、[独立数学审查](CLOSED_LOOP_THEORY_REVIEW.zh.md) | 固定金融双读出、显式恢复、12 个记忆坐标；执行前冻结，尚无数值结果 |
 | 真实 HCSN 解码器域诊断 | [统一区间](NDU_DECODER_DOMAIN_DIAGNOSTIC.zh.md)、[目标依赖曲率](NDU_DECODER_TARGET_CURVATURE.zh.md) | 16 件已保存重建、匹配目标、有效 mask 和精确身份 |
 | 原目标下的真实末层编辑 | [运行器](../../tools/hcsn/wsp_speech_line_20261230/)、[原始结果](WSP_SPEECH_RESULTS.v1.json) | 冻结 ridge/GD/零/均值比较及完整 checkpoint 回放 |
 
@@ -239,6 +240,16 @@ Call 朝更大安全距离驱动，不等于把状态拉回静息点。当 A 随
 满行秩针对已存储数值，不证明舍入前理想网络特征满秩、FP64 求解稳定或留出有效。64×65 的 X 仅留下1维核；对全部64行，两个独立线性保留约束已使可行参数维数不足以任意实现64维响应。保护条件和参数预算仍必须单独验证。
 
 ## 6. Blocker 的实际状态
+
+### 执行前增量：明确两 cell 闭环与一次资格
+
+此前外部 Q 的固定图资格不覆盖状态反馈。本次另建两个三态概率 cell、两个金融读出和十二个记忆坐标的最小闭环，所有 cell 使用同一旧状态同步推进。完整生成元、输入、初态、W/H 参数盒、40 个拒绝控制与独立 Fréchet 参考都已冻结；预计 301 项检查仅是事前结构计数，尚未执行，不能写成通过结果。[模型与协议](../../tools/hcsn/closed_loop_flow_20261230/README.md)、[执行计划](CLOSED_LOOP_EXECUTION_PLAN.v1.json)
+
+全状态实数推导得到连续收缩率 1/8、理想离散因子 rho(h)=(1+exp(-h/4))/2，以及包含全部记忆和参数作用的方向界。固定常值或指定平滑输入下另给一阶状态冻结误差；离散 BP 与同一离散映射的 Fréchet 比较，不等于连续梯度误差已包住。[独立数学审查](CLOSED_LOOP_THEORY_REVIEW.zh.md)
+
+还推导了这个特定三态生成元的二次多项式解析传播式与重根连续极限，为后续 HIA 实现提供对象；尚未实现或测速。[解析传播式](CLOSED_LOOP_ANALYTIC_PROPAGATOR.zh.md)。固定相对距离和归一化金融读出存在共同 C/P 尺度不变性，参数场反演须先处理这一不可辨识方向。[边界与参数可辨识性](BOUNDARY_IDENTIFIABILITY.zh.md)
+
+本实例固定金融表，不含可训练移动边界，也不把确定性概率耦合解释为相互作用随机 cell 的精确边际。其弱耦合收缩域支持稳态和受迫响应，不证明强耦合多稳态或自发脉冲相变。预检首选 HeptaRuntime Colab CPU，一次实际资格的原始成功或失败将另行发布。
 
 | 工作 | 本轮状态 | 下一项可检查的完成标准 |
 |---|---|---|
