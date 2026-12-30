@@ -1,0 +1,1056 @@
+{
+  "audio_files_written": 0,
+  "conditions": {
+    "high_pitch_low_formants": [
+      1.1,
+      0.97,
+      23
+    ],
+    "low_pitch_high_formants": [
+      0.9,
+      1.03,
+      19
+    ],
+    "normal": [
+      1.0,
+      1.0,
+      0
+    ]
+  },
+  "gates": {
+    "direct": {
+      "any_digit_regressed": false,
+      "by_condition": {
+        "high_pitch_low_formants": {
+          "v1_attention": {
+            "gained": [
+              7
+            ],
+            "lost": []
+          },
+          "v1_full": {
+            "gained": [
+              7
+            ],
+            "lost": []
+          },
+          "v1_raw": {
+            "gained": [],
+            "lost": []
+          },
+          "v2": {
+            "gained": [
+              9
+            ],
+            "lost": []
+          }
+        },
+        "low_pitch_high_formants": {
+          "v1_attention": {
+            "gained": [
+              7
+            ],
+            "lost": []
+          },
+          "v1_full": {
+            "gained": [
+              7
+            ],
+            "lost": []
+          },
+          "v1_raw": {
+            "gained": [],
+            "lost": []
+          },
+          "v2": {
+            "gained": [
+              9
+            ],
+            "lost": []
+          }
+        },
+        "normal": {
+          "v1_attention": {
+            "gained": [
+              7
+            ],
+            "lost": []
+          },
+          "v1_full": {
+            "gained": [
+              7
+            ],
+            "lost": []
+          },
+          "v1_raw": {
+            "gained": [],
+            "lost": []
+          },
+          "v2": {
+            "gained": [
+              9
+            ],
+            "lost": []
+          }
+        }
+      },
+      "passes_all": true,
+      "passes_counts": true
+    },
+    "selected": {
+      "any_digit_regressed": false,
+      "by_condition": {
+        "high_pitch_low_formants": {
+          "v1_attention": {
+            "gained": [
+              7
+            ],
+            "lost": []
+          },
+          "v1_full": {
+            "gained": [],
+            "lost": []
+          },
+          "v1_raw": {
+            "gained": [
+              7
+            ],
+            "lost": []
+          },
+          "v2": {
+            "gained": [
+              7,
+              9
+            ],
+            "lost": []
+          }
+        },
+        "low_pitch_high_formants": {
+          "v1_attention": {
+            "gained": [
+              7
+            ],
+            "lost": []
+          },
+          "v1_full": {
+            "gained": [
+              7
+            ],
+            "lost": []
+          },
+          "v1_raw": {
+            "gained": [
+              7
+            ],
+            "lost": []
+          },
+          "v2": {
+            "gained": [
+              7,
+              9
+            ],
+            "lost": []
+          }
+        },
+        "normal": {
+          "v1_attention": {
+            "gained": [
+              7
+            ],
+            "lost": []
+          },
+          "v1_full": {
+            "gained": [
+              7
+            ],
+            "lost": []
+          },
+          "v1_raw": {
+            "gained": [
+              7
+            ],
+            "lost": []
+          },
+          "v2": {
+            "gained": [
+              7,
+              9
+            ],
+            "lost": []
+          }
+        }
+      },
+      "passes_all": true,
+      "passes_counts": true
+    }
+  },
+  "independent_human_ratings": 0,
+  "numpy": "2.3.5",
+  "production_adoption": false,
+  "readers_share_training_examples": true,
+  "rollback": {
+    "branches": {
+      "direct": {
+        "restored_matches": 10,
+        "restored_sha256": "06dad89df27517581bd56df28289f81a40e7fa4d5cd0aad5b3a1a94e7f2f50ee",
+        "state": [
+          "parent",
+          2
+        ]
+      },
+      "selected": {
+        "restored_matches": 10,
+        "restored_sha256": "06dad89df27517581bd56df28289f81a40e7fa4d5cd0aad5b3a1a94e7f2f50ee",
+        "state": [
+          "parent",
+          4
+        ]
+      }
+    },
+    "rejected_transitions": 8
+  },
+  "schema": "hepta.digit.local-edit.transfer.v1",
+  "selected_sha256": "764ee2c8ed22fda783ee4eed1942e370480277f7e2cbacf89d04339cf18cd60b",
+  "targets": [
+    2,
+    7,
+    9
+  ],
+  "trials": {
+    "high_pitch_low_formants": {
+      "direct": {
+        "changed_digits": [
+          2,
+          7,
+          9
+        ],
+        "pcm_sha256": "c8bfce6fba83454639e01320f957c2c77a6fd9a5d961865241be5ab7403825f8",
+        "scores": {
+          "v1_attention": {
+            "correct": 7,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.2780559868,
+              0.0050839975,
+              -0.3833708023
+            ]
+          },
+          "v1_full": {
+            "correct": 5,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              5,
+              5,
+              6,
+              7,
+              6,
+              5
+            ],
+            "target_margins": [
+              0.2223914956,
+              0.0574770956,
+              -0.46595144
+            ]
+          },
+          "v1_raw": {
+            "correct": 4,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              5,
+              5,
+              6,
+              2,
+              6,
+              5
+            ],
+            "target_margins": [
+              0.2649902518,
+              -0.0173422028,
+              -0.3854839219
+            ]
+          },
+          "v2": {
+            "correct": 7,
+            "predictions": [
+              0,
+              1,
+              0,
+              3,
+              0,
+              5,
+              6,
+              0,
+              8,
+              9
+            ],
+            "target_margins": [
+              -0.0987825263,
+              -0.0435564276,
+              0.0030573825
+            ]
+          }
+        }
+      },
+      "parent": {
+        "changed_digits": [],
+        "pcm_sha256": "05295c0d1919513438fed1d29496a7380cba610c53f1c647d324d52821af06fc",
+        "scores": {
+          "v1_attention": {
+            "correct": 6,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              0,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.2779120282,
+              -0.1891908085,
+              -0.3796799485
+            ]
+          },
+          "v1_full": {
+            "correct": 4,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              5,
+              5,
+              6,
+              0,
+              6,
+              5
+            ],
+            "target_margins": [
+              0.1950732387,
+              -0.2337252348,
+              -0.4900945284
+            ]
+          },
+          "v1_raw": {
+            "correct": 4,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              5,
+              5,
+              6,
+              0,
+              6,
+              5
+            ],
+            "target_margins": [
+              0.2465785851,
+              -0.2654006875,
+              -0.3849112736
+            ]
+          },
+          "v2": {
+            "correct": 6,
+            "predictions": [
+              0,
+              1,
+              0,
+              3,
+              0,
+              5,
+              6,
+              0,
+              8,
+              5
+            ],
+            "target_margins": [
+              -0.0592009905,
+              -0.2736650062,
+              -0.0427427179
+            ]
+          }
+        }
+      },
+      "selected": {
+        "changed_digits": [
+          2,
+          7,
+          9
+        ],
+        "pcm_sha256": "4b53ff50ea6ab8327120aadcefccfbbbe720308a21250a6112f5903675315d69",
+        "scores": {
+          "v1_attention": {
+            "correct": 7,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.2811959533,
+              0.0072128906,
+              -0.1987968745
+            ]
+          },
+          "v1_full": {
+            "correct": 4,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              5,
+              5,
+              6,
+              5,
+              6,
+              5
+            ],
+            "target_margins": [
+              0.2127428951,
+              -0.0041989538,
+              -0.280026203
+            ]
+          },
+          "v1_raw": {
+            "correct": 5,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              5,
+              5,
+              6,
+              7,
+              6,
+              5
+            ],
+            "target_margins": [
+              0.2554645131,
+              0.0063069896,
+              -0.2031042883
+            ]
+          },
+          "v2": {
+            "correct": 8,
+            "predictions": [
+              0,
+              1,
+              0,
+              3,
+              0,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "target_margins": [
+              -0.0610542309,
+              0.057564946,
+              0.202982219
+            ]
+          }
+        }
+      }
+    },
+    "low_pitch_high_formants": {
+      "direct": {
+        "changed_digits": [
+          2,
+          7,
+          9
+        ],
+        "pcm_sha256": "7b1c9c10d3ff3be8d53d09899612baad6cc2df1e96656cc1591a525fddee748c",
+        "scores": {
+          "v1_attention": {
+            "correct": 7,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.2903009726,
+              0.042018916,
+              -0.2871733148
+            ]
+          },
+          "v1_full": {
+            "correct": 6,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              5,
+              5,
+              6,
+              7,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.2311882866,
+              0.0292111964,
+              -0.3840918786
+            ]
+          },
+          "v1_raw": {
+            "correct": 6,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              6,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.2882861486,
+              -0.0245251224,
+              -0.3147887159
+            ]
+          },
+          "v2": {
+            "correct": 7,
+            "predictions": [
+              0,
+              1,
+              0,
+              3,
+              0,
+              5,
+              6,
+              0,
+              8,
+              9
+            ],
+            "target_margins": [
+              -0.0981511292,
+              -0.0885777964,
+              0.0290067602
+            ]
+          }
+        }
+      },
+      "parent": {
+        "changed_digits": [],
+        "pcm_sha256": "aa61298db490c14e32567bfdab9ff7370535c4ce14b9848699ec7de833451fb7",
+        "scores": {
+          "v1_attention": {
+            "correct": 6,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              6,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.3005157661,
+              -0.2358524546,
+              -0.271131559
+            ]
+          },
+          "v1_full": {
+            "correct": 5,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              5,
+              5,
+              6,
+              6,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.185602132,
+              -0.217486081,
+              -0.3836304706
+            ]
+          },
+          "v1_raw": {
+            "correct": 6,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              6,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.2534287156,
+              -0.2719257883,
+              -0.2954087339
+            ]
+          },
+          "v2": {
+            "correct": 6,
+            "predictions": [
+              0,
+              1,
+              0,
+              3,
+              0,
+              5,
+              6,
+              0,
+              8,
+              5
+            ],
+            "target_margins": [
+              -0.0670013257,
+              -0.2955114085,
+              -0.0075467083
+            ]
+          }
+        }
+      },
+      "selected": {
+        "changed_digits": [
+          2,
+          7,
+          9
+        ],
+        "pcm_sha256": "7ec9257c18b77f82cbc87e05fe18979648a5196af1649c79728a30e74c31e161",
+        "scores": {
+          "v1_attention": {
+            "correct": 7,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.2830009848,
+              0.1024001933,
+              -0.1215031736
+            ]
+          },
+          "v1_full": {
+            "correct": 6,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              5,
+              5,
+              6,
+              7,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.1915702458,
+              0.0880909499,
+              -0.1960102798
+            ]
+          },
+          "v1_raw": {
+            "correct": 7,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.257795427,
+              0.0731452352,
+              -0.1406837564
+            ]
+          },
+          "v2": {
+            "correct": 8,
+            "predictions": [
+              0,
+              1,
+              0,
+              3,
+              0,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "target_margins": [
+              -0.0609173316,
+              0.0526111106,
+              0.2259034094
+            ]
+          }
+        }
+      }
+    },
+    "normal": {
+      "direct": {
+        "changed_digits": [
+          2,
+          7,
+          9
+        ],
+        "pcm_sha256": "1178f40cd5b3b75e3ba6b06754af305f41ac79be4018c15b550e986564bdb4a7",
+        "scores": {
+          "v1_attention": {
+            "correct": 7,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.2372498011,
+              0.0405212845,
+              -0.3556968112
+            ]
+          },
+          "v1_full": {
+            "correct": 7,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.1462826145,
+              0.0364424393,
+              -0.4256379729
+            ]
+          },
+          "v1_raw": {
+            "correct": 6,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              0,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.2051077509,
+              -0.013539804,
+              -0.3625581011
+            ]
+          },
+          "v2": {
+            "correct": 8,
+            "predictions": [
+              0,
+              1,
+              0,
+              3,
+              4,
+              5,
+              6,
+              0,
+              8,
+              9
+            ],
+            "target_margins": [
+              -0.1427039882,
+              -0.0940429868,
+              0.0365241746
+            ]
+          }
+        }
+      },
+      "parent": {
+        "changed_digits": [],
+        "pcm_sha256": "06dad89df27517581bd56df28289f81a40e7fa4d5cd0aad5b3a1a94e7f2f50ee",
+        "scores": {
+          "v1_attention": {
+            "correct": 6,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              0,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.2351397279,
+              -0.2167969131,
+              -0.361980574
+            ]
+          },
+          "v1_full": {
+            "correct": 6,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              0,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.1082549758,
+              -0.2664461758,
+              -0.4598108076
+            ]
+          },
+          "v1_raw": {
+            "correct": 6,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              0,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.1815866461,
+              -0.290033102,
+              -0.3723880646
+            ]
+          },
+          "v2": {
+            "correct": 7,
+            "predictions": [
+              0,
+              1,
+              0,
+              3,
+              4,
+              5,
+              6,
+              0,
+              8,
+              5
+            ],
+            "target_margins": [
+              -0.1013037518,
+              -0.2967273799,
+              -0.0222792389
+            ]
+          }
+        }
+      },
+      "selected": {
+        "changed_digits": [
+          2,
+          7,
+          9
+        ],
+        "pcm_sha256": "4b1c145e3eb3bc6cca5a6c9f3e3e878628947e75121769fa511092cd628e3bc0",
+        "scores": {
+          "v1_attention": {
+            "correct": 7,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.2277883223,
+              0.0573516384,
+              -0.1817197828
+            ]
+          },
+          "v1_full": {
+            "correct": 7,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.1191717678,
+              0.0444919327,
+              -0.2529779993
+            ]
+          },
+          "v1_raw": {
+            "correct": 7,
+            "predictions": [
+              0,
+              5,
+              2,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              5
+            ],
+            "target_margins": [
+              0.1848260003,
+              0.0403595713,
+              -0.1930454982
+            ]
+          },
+          "v2": {
+            "correct": 9,
+            "predictions": [
+              0,
+              1,
+              0,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "target_margins": [
+              -0.092331003,
+              0.0350177405,
+              0.2272951261
+            ]
+          }
+        }
+      }
+    }
+  },
+  "v1_used_for_selection": false,
+  "verification_sha256": {
+    "AUDIO_LOCK.json": "9ab426fbcd064e432ebdc8c3a9b9f48ee8543e9d0a4f9c751ae710ea5fa68d61",
+    "audio_cell.py": "9d3724b2460fea10a10961926ae39c90811ce82daaa8dcb7f02ce606a6557392",
+    "audio_weights.json": "e1f166207acf5fbe44a047f0bada30e8a35b2bc25dff188b2c6d14bdbe7c4150",
+    "speech_edit/__init__.py": "196233f57db932c38f92f0ef5b5a406b3215dff4bccb4f3583732629979f0649",
+    "speech_edit/check.py": "993c834ecfef0ab4cf5b65096a914c879945e77321dfa080a6e651784de4df30"
+  },
+  "versions": {
+    "direct": [
+      0,
+      0,
+      0
+    ],
+    "parent": [
+      -1,
+      -1,
+      -1
+    ],
+    "selected": [
+      19,
+      9,
+      29
+    ]
+  },
+  "wet_filter": {
+    "cases": 60,
+    "max_dc_error": 0.0,
+    "max_notch_residual": 1.988136643094615e-15,
+    "max_radius": 0.9126340080058666
+  }
+}
