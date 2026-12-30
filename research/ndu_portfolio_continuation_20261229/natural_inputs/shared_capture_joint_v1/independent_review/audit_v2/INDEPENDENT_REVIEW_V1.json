@@ -1,0 +1,109 @@
+{
+  "actual_audit": {
+    "bytes": 835712,
+    "path": "natural_inputs/shared_capture_actual_review_v2/ACTUAL_PUBLIC_AUDIT.json",
+    "sha256": "0fb2e69d398de71754c493985159e4e39722651d69152b4f2dd84470e824c9b8"
+  },
+  "actual_scientific_job": "1a2c4f5c71a-49c7-1c890",
+  "auditor_source_freeze": {
+    "bytes": 739,
+    "path": "natural_inputs/shared_capture_actual_review_source_v2/SOURCE_FREEZE_V2.json",
+    "sha256": "91e7a633768cb9c7a77a8dbbb1646cbda6ea0935783de15a6bf22aa9f50439a2"
+  },
+  "checks": 1869,
+  "failed_checks": 0,
+  "findings": [
+    {
+      "finding": "原始Q、RUN、41科学源、56运输包项、11原输入与9恢复非原始文件逐字核验；输入/源的before/after与原件一致。公开ZIP93成员、私有tensor4/owners2/inputs20成员的CRC、SHA和独立原件都一致。",
+      "id": "S01",
+      "status": "PASS"
+    },
+    {
+      "finding": "四条物理记录段重新相加：direct reference=2,506,240 MAC/10 NN/476 events；normal同量；crash=1,271,296/4/284；resume=1,234,944/6/192。总7,518,720 MAC/30 NN/1,428 events，逻辑输出156,864 B。参考路径10次前向没有owner准入；其余20次有完整pending批观察。",
+      "id": "S02",
+      "status": "PASS"
+    },
+    {
+      "finding": "正常8round/10model动作/20owner操作。根据固定逐动作成本重算全部余额、票据、事件顺序、每批成员、observed与quoted费用；controller管理操作无额外神经费用，单批多动作不能称为H36单动作NDU槽。",
+      "id": "S03",
+      "status": "PASS"
+    },
+    {
+      "finding": "真实exit76在capture-round-01 complete_batch事务提交后、bridge返回前发生。DB round2/p=[2,2]，本地round1/pending=true，owner7操作；未写外部tensor snapshot。normal/crash/resume为三个不同PID3022043/3022050/3022057。",
+      "id": "S04",
+      "status": "PASS"
+    },
+    {
+      "finding": "fresh从已提交DB恢复，controller/image/video全部epoch0→1而revision/state_digest/预算不变，追加13owner操作。两份raw文件实际不存在，raw_attempts/raw_returns均0；两次旧epoch拒绝前后账本与meter不变。",
+      "id": "S05",
+      "status": "PASS"
+    },
+    {
+      "finding": "恢复outbox两次读取为原已提交输出，ack第一次true第二次false。账本事件只增加一次全体restore和两次本地ack，无重付模型费用；序列化outbox实际回收18,578 B，snapshot字节67,543保持。它不是外部送达确认。",
+      "id": "S06",
+      "status": "PASS"
+    },
+    {
+      "finding": "20预声明拒绝原件与两份partial JSONL逐项一致，独立比较每案实际before/after观测（预算、frontier、meter、raw、adapter调用、state等）。完整7阶段partial与最终normal、child结果及归档私有身份一致。",
+      "id": "S07",
+      "status": "PASS"
+    },
+    {
+      "finding": "原资格报告两个payload及恢复后emission的bitwise相等、五项直接参考误差均0。本独审只核完整公开记录与冻结源码的断言链，没有再次反序列化PT或重算tensor。公开规范化controller逐字段相等；原controller字节因运行时间记录不同不主张相等。",
+      "id": "S08",
+      "status": "PUBLIC_ASSERTIONS_SUPPORTED"
+    },
+    {
+      "finding": "image由DAVIS train/bear frame3按固定整数灰度与28×28中心裁剪派生，video输入同capture frames0–3；image输出time3，video输出times4–7。构成共同来源派生视图，不是独立sensor配对、四模态共同语义训练或联合语义收益。text/speech仍unavailable。",
+      "id": "S09",
+      "status": "LIMITED_POSITIVE_FUNCTIONAL_RESULT"
+    },
+    {
+      "finding": "OOD Fashion image模型当前派生帧MSE=0.033012849243057585，复制输入MSE=0且新增NN/MAC=0。原模型成本不能抹去；本次不评分未来video质量、不计算semantic_alignment_score，也不声称NDU最优或新训练提升。",
+      "id": "S10",
+      "status": "ADVERSE_QUALITY_RETAINED"
+    },
+    {
+      "finding": "ROG唯一科学运行authoritative succeeded/0，entry2.9714972249930725s、supervisor4.430474264008808s、driver到manifest前4.758346028989763s。1CPU/torch1/interop1/逐进程AS16GiB；request H2GiB与当前cgroup memory.max=2GiB/own PID观察分列，原entry aggregate_enforcement_established=false不改。ECHILD静止后才归档。",
+      "id": "S11",
+      "status": "PASS_WITH_RESOURCE_SCOPE"
+    },
+    {
+      "finding": "首次collector把fresh输入内两份旧checkpoint额外算作新结果PT导致assert private_count==4失败；V2分类修正保留4新tensor+2fresh checkpoint及全部原字节。本审V1另有terminal readout应为stopped而非succeeded的5个误报、以及不存在provided_input_before字段导致KeyError；V2只按原源码/实际字段修复。两次都不是科学失败或科学重跑。",
+      "id": "S12",
+      "status": "FAILURE_HISTORY_RETAINED"
+    }
+  ],
+  "publication": {
+    "do_not_publish": [
+      "private Tensor/DB/input ZIP bytes",
+      "weights/raw payloads",
+      "raw launch_nonce/session/lease tokens"
+    ],
+    "raw_collection_history_stays_private": "collection_review_history_v1/V1_FAILURE_AND_CORRECTION.json embeds original launch/status payload including launch_nonce; publish safe projection and exact original identity instead",
+    "retain_auditor_v1": "natural_inputs/shared_capture_actual_review_v1/ACTUAL_PUBLIC_AUDIT.json and source_v1, plus V2 exact revision",
+    "safe_collector_failure_projection": "natural_inputs/shared_capture_actual_review_v2/COLLECTION_FAILURE_PUBLIC_V1.json"
+  },
+  "qualification": {
+    "bytes": 424534,
+    "sha256": "9fc64f56373a96540e4202776e989d2a16d8584abe337aa664df9e2f17c7bf7d"
+  },
+  "read_only_audit_job": "1a2c522aaac-49c7-1ce74",
+  "remaining_boundaries": [
+    "未证明四模态共同语义输入/输出。",
+    "未评价或训练共同语义联合效用。",
+    "图片直接复制基线优于当前OOD重建。",
+    "未来视频像素未读取/评分。",
+    "没有证明任意时刻硬杀前未记录物理工作的恢复。",
+    "没有外部exactly-once交付确认。"
+  ],
+  "schema": "hepta.shared-capture-independent-review.v1",
+  "scientific_calls_in_review": {
+    "database_queries": 0,
+    "models": 0,
+    "native": 0,
+    "private_tensor_deserializations": 0,
+    "training": 0
+  },
+  "status": "PASS_WITH_EXPLICIT_SCOPE"
+}

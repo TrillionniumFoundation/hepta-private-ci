@@ -178,7 +178,7 @@ F64 目标最大误差为 3.1033×10⁻¹⁰。隔离写回 F32 后，在原 cap
 
 六配置在两个顺序分别均0/3。child原/循环CE为2.943302246/3.272840012，无保护直接解2.919448832/3.240706055，无保护normalized-SGD seed0为2.919447460/3.240709553。原语义预测[0,5,0]变为[2,2,0]，标签[3,3,1]；2/3语义argmax变化，三个位置argmax均变化。这是在具体输入上观察到顺序敏感性，并非纯位置或文本成因的识别。
 
-四个A3编辑在六输入上的24次比较均改变PRICE→ACT统计量，其中8次ACT logits字节改变、最大差0.000244140625；36次ACT选择均为0。两logit差约2566.73–2681.19，FP64 softmax数值均[1,0]。没有同源ACT真值，此处观察的是模型输出饱和与依赖，不能推断最终下单、ACT正确率或NDU改善。
+四个A3编辑在六输入上的24次比较均改变PRICE→ACT四标量输入向量（至少一个分量）；四分量分别发生24、22、22、0次位变化，k/255保持不变。其中8次ACT logits字节改变、最大差0.000244140625；36次ACT选择均为0。两logit差约2566.73–2681.19，FP64 softmax数值均[1,0]。没有同源ACT真值，此处观察的是模型输出饱和与依赖，不能推断最终下单、ACT正确率或NDU改善。
 
 唯一此次包含的原保护锚为index0原顺序；两保护候选漂移3.0654e−7和1.7030e−7，均通过2e−6门。其他非锚或新顺序不属于原保护域。六配置当前CPU原parent预算通过，共享冻结参数摘要不变，原child因子恢复；原顺序六个历史parent/child argmax一致。历史h1/h3/logit最大差分别约9.060e−6/4.578e−5/1.222e−5，未声明GPU逐位重现，旧h1可达性界不直接转移到新上游。
 
@@ -239,6 +239,14 @@ Rust 正式 guard 对不守恒候选走已有逆工件路径，检查原始全�
 Runtime 工作分支为 [`codex/wsp-first-passage-20261229-c072`](https://github.com/TrillionniumFoundation/hepta-runtime/tree/codex/wsp-first-passage-20261229-c072)。原提交 `e8ca503341bbd4224ba6e02b748084c570d1fad9` 的 GitHub CI 实际执行 all-features nextest：**3,019 运行、3,019 通过、46 跳过**，其中包含全部 5 项 First-Passage helper、13 项 guard 和 11 项 journal 测试。随后原 REA 映射检查发现源码记录过期，完整 job 因而失败，no-default nextest 与后续发布门未执行。此前 sparse 输入缺失和 4 GiB OOM 的尝试记录也保留。
 
 提交 `0d1ca654727a3f1cd9c2ae6bd33239bc0bd22dd3` 使用仓库原生成流程仅刷新 ledger 的两个源码记录和总摘要，共五行变化。原环境、探针、检查器、资格范围都未改变；原 229 项 open / 0 项 qualified 仍保持，严格 parity 门仍返回未闭合。轻量复核 29 项 ledger、9 项 capture 测试以及映射检查通过。该新源的完整 CI [run 52666158966](https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52666158966) 已触发，最终状态必须以独立终态回执为准，不能继承旧运行的通过状态。能力矩阵见固定提交中的 `docs/weight-runtime/WSP_CAPABILITY_AUDIT_20261229.md`。
+
+### 七候选质量的 HIA 分组 argmax 数值核
+
+新增 [分组 argmax 组件与原始日志](price_argmax_native/README_ZH.md)，直接后端生成30,608 B x86-64 ELF，五个u64入口。它按有限F32位模式计算首个最大值、正确数和严格改善判定；支持2–16个连续有效候选、1–64行，拒绝NaN/Inf、非法阶段、越界计数与非规范padding。
+
+冻结后一次资格执行exit0：2,210个单行用例、48个组比较和阶段/格式控制，共9,489次真实外部ABI调用，独立逐日志重算全部匹配。wall1.88535秒、CPU1.73810秒、RSS26,336KiB，单CPU。实际结果SHA为`d2f20276e53d2ea10a54a17c618d4dd516954a6f66a11ede3940249741ce93fe`，ELF为`33729b7830501b2ca66a438543a2224ef48aa9328d481c47bd8e67ba047673bb`。
+
+原完整CPU的child/direct三行输出只作已知结果重放：15次原生调用返回`0000000703000000`，即0/3→0/3，低8位status为0，正确拒绝。必须检查`status == 1`，不能用整个非零word的真值。新增模型/拟合/行情观察均为0。合法伪历史计数能通过的预声明控制也原样保留，说明状态tag不认证模型、标签或执行来源。本组件没有正式MCP质量路由、可信执行回执、稀疏mask或自动artifact恢复资格。
 
 ### HCSN 正收缩余量的第二个 HIA 数值核
 
