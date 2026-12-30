@@ -1,0 +1,92 @@
+{
+  "schema": "pft-independent-qr-review-v1",
+  "reviewer": "research_sources",
+  "review_scope": "Read-only independent review and synthetic probes; no Fashion images or labels read by this review.",
+  "initial_source_sha256": {
+    "tools/parameter_field/distributed_stable.py": "e9d2dfc83db49c02871d69f7f4a3d7570f76ad223c43e643f4f3f96dfe886bed",
+    "research/pft_stable_transport_20261230_9712/check_fashion_qr_equivalence.py": "54d5e682f801f1327a27fcebb6cf71d52a2323dbc0ecc8373ccd00da2757c9a9"
+  },
+  "final_source_sha256": {
+    "tools/parameter_field/distributed_stable.py": "9ef5fb717fcb12da08ef791ede60284eeaccb857f87106603bde44f33a0c6542",
+    "tools/parameter_field/test_distributed_stable.py": "f9674982d71ef65ba502b061f18f8f987986532dc277b3639e3ad7d545ea4261",
+    "tools/parameter_field/mergeable_readout.py": "a57f6dfbc3ab9e6a74a10dbd9d17912e7efb910b56ff8ab34f23b163f355e3f8",
+    "tools/parameter_field/stable_transport.py": "c56efc8fd32870f5a113a4f6b58fe8e30385832d46b7b236ef8c2e4c7f120dcd",
+    "research/pft_stable_transport_20261230_9712/check_fashion_qr_equivalence.py": "49a691e4ded8dd628491c034711a4028813667db9ff8731d43fd9b0e99b1dd62"
+  },
+  "initial_tests_passed": 4,
+  "new_tests_passed": 5,
+  "counterexample": {
+    "h_shape": [
+      100,
+      2
+    ],
+    "h_nonzero": [
+      [
+        0,
+        0,
+        1.0
+      ],
+      [
+        1,
+        1,
+        1e-14
+      ]
+    ],
+    "target_shape": [
+      100,
+      2
+    ],
+    "target_nonzero_row_1": [
+      1.0,
+      -1.0
+    ],
+    "row_weights": 0.01,
+    "prior_all_zero": true,
+    "ridge": 0.0,
+    "radius": null,
+    "initial_direct_outcome": "IllConditionedReadoutError",
+    "initial_compressed_outcome": {
+      "max_abs_field": 100000000000000.0,
+      "undamped_cutoff": 4.4408920985006264e-17,
+      "rank": 2
+    },
+    "repaired_direct_outcome": "IllConditionedReadoutError",
+    "repaired_compressed_outcome": "IllConditionedReadoutError",
+    "radius_0_25_control": "norm <= 0.25 + 1e-12; passed"
+  },
+  "review_findings": [
+    {
+      "topic": "Global weighting",
+      "result": "Explicit q_i embedded by square root; solver uses weight one per compressed row, so it does not normalize by the number of shards or QR rows. Wrong local normalization is a negative control, not automatically authenticated."
+    },
+    {
+      "topic": "Irreducible residual",
+      "result": "Half of the accumulated orthogonal residual is restored to prior, stored and regularized losses and the dual objective. It cancels from objective decrease and primal-minus-dual, which remain unchanged."
+    },
+    {
+      "topic": "Coordinates and duplicate rows",
+      "result": "Declared coordinate/weight-contract identities must match; duplicate int64 observation identities rejected within leaf and across merge. Identity strings do not prove worker honesty or original-data authenticity."
+    },
+    {
+      "topic": "Common logits and pointwise scope",
+      "result": "Targets centered before QR; solver preserves common-logit prior up to disclosed storage diagnostics. Compressed max error is named compressed; original pointwise errors explicitly unavailable."
+    },
+    {
+      "topic": "Undamped rank refusal",
+      "result": "Original observation count now used in an additional no-ridge/no-radius refusal before returning a field. Frozen stable numerical core unchanged."
+    },
+    {
+      "topic": "Cloud qualification boundary",
+      "result": "Reads only existing train-image cache and presealed checkpoints; selects no parameters; uses six positive-ridge fields and four logical shards on one CPU. Failing comparisons persist result and exit one."
+    }
+  ],
+  "additional_claims_not_supported": [
+    "worker authentication",
+    "malicious-summary resistance",
+    "original pointwise protection from a compressed squared objective",
+    "population-quality guarantees",
+    "network communication or distributed speedup"
+  ],
+  "fashion_frozen_six_positive_ridge_fields_affected_by_initial_defect": false,
+  "approved_for_frozen_training_only_cloud_qualification": true
+}
