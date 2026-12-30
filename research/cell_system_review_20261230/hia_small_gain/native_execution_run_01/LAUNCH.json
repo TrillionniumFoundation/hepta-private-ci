@@ -1,0 +1,34 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/0a2cda146d50/hepta-private-ci/research/cell_system_review_20261230/hia_small_gain/native_execution_run_01/inputs/run_native_guard.py",
+    "--child",
+    "--output",
+    "/workspace/scratch/0a2cda146d50/hepta-private-ci/research/cell_system_review_20261230/hia_small_gain/native_execution_run_01",
+    "--expected-native-sha256",
+    "7c9bf66e0c061124534d6a618d0b2798f45c4522fb00dac108da1cfdf7913463",
+    "--runner-sha256",
+    "743dc0349089022dbf6cbb0ba214344d5603b9ad59a4ea6d567595e4cae822e0",
+    "--admission-sha256",
+    "0ea26d1fa4ad63374e608a62308499c663bb2b6a6eb6ff08fb8fc67ba52fa60e",
+    "--timeout-seconds",
+    "20"
+  ],
+  "environment_keys": [
+    "PATH",
+    "LANG",
+    "LC_ALL"
+  ],
+  "resource_limits": {
+    "address_space_bytes": 134217728,
+    "core_bytes": 0,
+    "cpu_seconds": 5,
+    "file_size_bytes": 4194304,
+    "open_files": 64,
+    "stack_bytes": 8388608
+  },
+  "start_new_session": true,
+  "wall_timeout_seconds": 20
+}

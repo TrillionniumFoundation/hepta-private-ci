@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.cell.small-gain-preparation.v1",
+  "entry": "cell_small_gain_guard_q24",
+  "scale": 16777216,
+  "maximum_cross_gain_raw": 4294967295,
+  "return_codes": {
+    "0": "condition_not_met",
+    "1": "strict_positive_margin",
+    "2": "invalid_domain"
+  },
+  "cases": 448,
+  "case_counts": {
+    "0": 168,
+    "1": 271,
+    "2": 9
+  },
+  "files": [
+    {
+      "path": "source.core.json",
+      "bytes": 2384,
+      "sha256": "588cfcad44fec646ad901f1b1e07ee54b1b078ed8112d32d6a2f95172d4a3ceb"
+    },
+    {
+      "path": "WORKLOAD.json",
+      "bytes": 57995,
+      "sha256": "3c4dda2d9d6d0ced4057a4d7d183c9971f59ec4041466b6eb13d04b5c8a707df"
+    },
+    {
+      "path": "OBJECTIVE.json",
+      "bytes": 221,
+      "sha256": "697ec210b521d6a6485d85a263ab7856d80e8bbe72c834ca6aa83ffaa74d6896"
+    },
+    {
+      "path": "COST_POLICY.json",
+      "bytes": 190,
+      "sha256": "7e7a3510f86eb3408e703b5736cca8bc2d8c461b39487050d5670af606543cd7"
+    }
+  ],
+  "model_gains_measured": false,
+  "native_calls": 0,
+  "candidate_adopted": false
+}
