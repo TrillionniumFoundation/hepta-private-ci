@@ -1,0 +1,147 @@
+{
+  "frozen_request": {
+    "bytes": 4433,
+    "file": "EXECUTION_REQUEST.declared.public.json",
+    "sha256": "466af8c10eb6cffa07feafe8bb739901de3d4d4fba1a04d90ca2d875283ec95c"
+  },
+  "launch": {
+    "audit_recorded": true,
+    "backend": "systemd",
+    "job": {
+      "created_unix_ms": 1798622956730,
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2c6484cba-49c7-2003c",
+      "idempotency_key": "c072-speech-stage-a-train-capture-20261230-v1",
+      "launch_state": "launched",
+      "request_digest": "aa5fa4a8f65b1d21856a1b30065d1b0ac175e3cb636acb60475f10146eea012c",
+      "request_fingerprint": 12276712154829888801
+    },
+    "local_record_pending": false,
+    "ok": true,
+    "reused": false
+  },
+  "nonce_or_SSH_target_published": false,
+  "original_stdout_text": "{\"completed_predictors\": 32, \"execution_completed\": true, \"result\": {\"bytes\": 121833, \"file\": \"RESULT.public.json\", \"sha256\": \"a495b127486447294b396d9652980a505ec16accf114ad92c727a58a9cd69eeb\"}, \"status\": \"COMPLETED_CAPTURE_ALL_A64_DOMAINS_PASS\"}\n",
+  "original_terminal_without_launch_nonce": {
+    "at_unix_ms": 1798622961018,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c6484cba-49c7-2003c",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 247,
+        "stored": 247
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "outputs": [
+    {
+      "bytes": 121833,
+      "file": "RESULT.public.json",
+      "sha256": "a495b127486447294b396d9652980a505ec16accf114ad92c727a58a9cd69eeb"
+    },
+    {
+      "bytes": 25558,
+      "file": "PROGRESS.public.ndjson",
+      "sha256": "9f6ac90470d10c900088fbaa74d879a1227867e077fc9b65cdc853f829396e12"
+    }
+  ],
+  "private_retained_transport_commitments": [
+    {
+      "bytes": 3556,
+      "file": "START.json",
+      "sha256": "d2d006848ab7012afeb893abda9be2dea72c48f715d0e40581d2a1cfa621e035"
+    },
+    {
+      "bytes": 4728,
+      "file": "LIFECYCLE.json",
+      "sha256": "0a7aad7390d0e0f98c21e09132365e82d694596373cfbb52f5e01fa222c79071"
+    },
+    {
+      "bytes": 199684,
+      "file": "PUBLIC_OUTPUT_TRANSPORT.json",
+      "sha256": "895fe1c9d99badabc6c90b4d5e10d12bb406ebc40170646e90cf1690614e98be"
+    }
+  ],
+  "protocol": {
+    "bytes": 6629,
+    "file": "PROTOCOL.declared.public.json",
+    "sha256": "c6055b79fff56cf5afbe214bb8620dff2baab5e1a91ae09197cd04445119dd1e"
+  },
+  "raw_receipts_published": false,
+  "request": {
+    "args": [
+      "-c",
+      "0",
+      "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+      "-I",
+      "-B",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_train.py",
+      "--protocol",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/PROTOCOL.declared.public.json",
+      "--protocol-sha256",
+      "c6055b79fff56cf5afbe214bb8620dff2baab5e1a91ae09197cd04445119dd1e",
+      "--output",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/output"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1",
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "executable": "/usr/bin/taskset",
+    "host": "rog",
+    "idempotency_key": "c072-speech-stage-a-train-capture-20261230-v1",
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "timeout_seconds": 180
+  },
+  "schema": "hepta.ndu.speech-stage-a-execution-receipt.v1",
+  "scientific_dispatch_count": 1,
+  "scope": "Actual unchanged model TRAIN capture only; no solve, gradient, parameter edit or candidate.",
+  "single_scientific_dispatch": true,
+  "source_transfer": {
+    "bytes": 18370,
+    "file": "SOURCE_TRANSFER.public.json",
+    "sha256": "f2622bb0cb1d58f50932944f53c344e63262b7fab2988954ec5672ea1e0c8d99"
+  },
+  "source_transfer_failure_retained": {
+    "bytes": 870,
+    "file": "STAGING_FAILURE.public.json",
+    "sha256": "b0e9601ceef7c3157a57308a0242b431013253e3218c94d6281468e103bec363"
+  },
+  "staging_correction_scope": "Same configured ROG host; file-transport alias corrected after two absent-path observations. Original science request unchanged.",
+  "stderr_bytes": 0,
+  "stderr_eof": true,
+  "stderr_text": "",
+  "stdout_eof": true
+}

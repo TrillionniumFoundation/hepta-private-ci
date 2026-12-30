@@ -1,0 +1,206 @@
+{
+  "schema": "hepta.ndu.speech-train-capture-stage-a-protocol.v1",
+  "state_at_declaration": "PREPARED_NOT_EXECUTED_REQUIRES_ROOT_AND_PEER_SOURCE_REVIEW",
+  "upstream_commit": "82655405824dbd8bd56d55fd86ae0d11ae35d849",
+  "sources": [
+    {
+      "file": "capture_train.py",
+      "bytes": 15083,
+      "sha256": "b3efa9468e58100a24b46fd599576a1f21a1ee80270500591c1ea54db3520996"
+    },
+    {
+      "file": "capture_io.py",
+      "bytes": 6766,
+      "sha256": "2988956384ade9ab15f6712fa928c385625dbe0cec040693b790be6c4167d66e"
+    },
+    {
+      "file": "capture_math.py",
+      "bytes": 2510,
+      "sha256": "93683a57bc368eb189272a68cb2c46c5b42fdaeefdb0b3011f9c83e76fd3f609"
+    },
+    {
+      "file": "capture_sources.py",
+      "bytes": 2278,
+      "sha256": "7d39fff457fbac8d231b2f6d50b740fa9fc3a2e1c4cc25c7e8c7b6043e37c1b9"
+    },
+    {
+      "file": "capture_models.py",
+      "bytes": 13469,
+      "sha256": "eb7da0cf9ed887927d9f54740b6517c676c2bbb3093146de93462d1a373941c5"
+    }
+  ],
+  "inputs_declaration": {
+    "file": "INPUTS.declared.json",
+    "bytes": 66380,
+    "sha256": "cc359f17811a38507982ac0855e28ac50414eae3479035c84e84ce5fc35d2d60"
+  },
+  "method_and_scope": {
+    "file": "METHOD_AND_SCOPE_ZH.md",
+    "bytes": 6966,
+    "sha256": "30930083340e88ba9612bf33ecda06b84397a29dcac890e85d0d454fa07f1afa"
+  },
+  "expected_task_directory": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1",
+  "expected_output_directory": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/output",
+  "idempotency_key": "c072-speech-stage-a-train-capture-20261230-v1",
+  "matrix": {
+    "arms": [
+      "original_mean",
+      "original_ndu",
+      "context_mean",
+      "context_ndu"
+    ],
+    "samples_per_arm": 64,
+    "batch_size": 8,
+    "original_predictor_batches_maximum": 32,
+    "weights_only_CURRENT_loads_maximum": 4,
+    "map_location": "cpu",
+    "original_parameter_fingerprints_per_arm": [
+      44,
+      44,
+      48,
+      48
+    ],
+    "accepted_steps_required": 6,
+    "input_split": "train",
+    "unique_speech_inputs": 64,
+    "configuration_sample_records": 256,
+    "image_model_constructions": 0,
+    "image_forwards": 0,
+    "extra_Tanh_evaluations": 0,
+    "backwards": 0,
+    "root_or_solver_calls": 0,
+    "optimizer_steps": 0,
+    "weight_edits": 0,
+    "candidates": 0,
+    "validation_or_test_used": false
+  },
+  "source_import": {
+    "original_source_inventory_count": 33,
+    "original_executed_module_count": 9,
+    "fixed_byte_compile_not_pyc": true,
+    "original_Predictor_and_ContextStream_and_terminal": true,
+    "original_initial_checkpoint_construct_loader_called": false,
+    "all_50_original_identities_before_and_after": true
+  },
+  "gates": {
+    "all_original_CHECKPOINT_tensor_hashes_and_generation_exact": true,
+    "same_config_and_original_eval_no_grad_mode": true,
+    "original_Tanh_input_reference_equals_Linear_output": true,
+    "Predictor_return_reference_equals_original_Tanh_output": true,
+    "baseline_Y_max_abs_tolerance": 2e-12,
+    "baseline_MSE_max_abs_tolerance": 2e-12,
+    "baseline_bit_identity_reported_separately": true,
+    "domain_rule": "every valid exact binary64 abs(z) <= sum(n=0..63,1/((2*n+1)*3**(2*n+1)))",
+    "tail_upper": "A64 + 1/(129*3**129*(1-1/9))",
+    "uncertain_domain_admitted": false,
+    "padding_excluded": true,
+    "maximum_exact_domain_coordinates": 1048576,
+    "actual_scaled_weight_machine_curve_qualified": false
+  },
+  "private_layout": {
+    "bytes_per_binary": 2655360,
+    "four_binary_bytes": 10621440,
+    "fields": [
+      {
+        "name": "h",
+        "offset": 0,
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "f64le",
+        "bytes": 32768
+      },
+      {
+        "name": "z",
+        "offset": 32768,
+        "shape": [
+          64,
+          4096
+        ],
+        "dtype": "f64le",
+        "bytes": 2097152
+      },
+      {
+        "name": "targets",
+        "offset": 2129920,
+        "shape": [
+          64,
+          4096
+        ],
+        "dtype": "i16le",
+        "bytes": 524288
+      },
+      {
+        "name": "lengths",
+        "offset": 2654208,
+        "shape": [
+          64
+        ],
+        "dtype": "u16le",
+        "bytes": 128
+      },
+      {
+        "name": "image_y",
+        "offset": 2654336,
+        "shape": [
+          64
+        ],
+        "dtype": "f64le",
+        "bytes": 512
+      },
+      {
+        "name": "speech_y",
+        "offset": 2654848,
+        "shape": [
+          64
+        ],
+        "dtype": "f64le",
+        "bytes": 512
+      }
+    ],
+    "per_field_and_whole_sha256": true,
+    "four_binary_plus_four_JSON_maximum": 8,
+    "raw_targets_from_original_int16_bytes": true,
+    "no_weight_pickle_or_torch_save": true,
+    "downstream_requires_successful_bound_RESULT": true
+  },
+  "resources": {
+    "host": "rog",
+    "launcher": "/usr/bin/taskset",
+    "affinity_argument": "0",
+    "executable": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+    "python_flags": [
+      "-I",
+      "-B"
+    ],
+    "python_version": "3.12.3",
+    "torch_version": "2.9.1+cpu",
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "CPU_affinity": [
+      0
+    ],
+    "nice": 15,
+    "torch_threads": 1,
+    "torch_interop_threads": 1,
+    "outer_timeout_seconds": 180,
+    "inner_deadline_seconds": 150,
+    "private_total_maximum_bytes": 67108864,
+    "single_output_file_maximum_bytes": 8388608,
+    "public_total_maximum_bytes": 4194304,
+    "minimum_output_free_bytes": 134217728,
+    "self_cgroup_membership_and_hard_limits_required": true,
+    "new_environment_or_GPU_allocation": false,
+    "estimated_original_dense_predictor_MACs_not_observed_execution": 245366784
+  },
+  "failure_policy": "Any identity/config/version/resource/load/finite/hook/baseline error retains original failed terminal and partial output and stops; no retry, alternate seed, threshold, loader or resource increase. Domain failures are retained as NOT QUALIFIED while the remaining predeclared capture-only matrix proceeds; they do not trigger solver/edits. Full output is eligible only with successful final before/after checks.",
+  "planned_remote_runs": 1,
+  "actual_remote_runs_at_declaration": 0,
+  "actual_model_calls_at_declaration": 0,
+  "notes": [
+    "Original unexecuted scalar design remains unchanged.",
+    "This is already-seen TRAIN capture, not new ability or generalization.",
+    "No model constructed during preparation; AST syntax parse only."
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "frozen_request": {
+    "bytes": 5247,
+    "file": "EXECUTION_REQUEST.declared.public.json",
+    "sha256": "e9af6538af54e0c84a331ad407d338ab69c6a248fba9ec16496d826b827f3460"
+  },
+  "launch": {
+    "audit_recorded": true,
+    "backend": "systemd",
+    "job": {
+      "created_unix_ms": 1798623986701,
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2c658040d-49c7-203ad",
+      "idempotency_key": "c072-speech-exact-stage-b-20261230-v1",
+      "launch_state": "launched",
+      "request_digest": "2c2ae3d70444b1ef4564762f32820bc842774802685ca9cdbba223c6d3f85fc1",
+      "request_fingerprint": 3182606599319761391
+    },
+    "local_record_pending": false,
+    "ok": true,
+    "reused": false
+  },
+  "original_stdout_text": "{\"complete\": true, \"result\": {\"bytes\": 2027556, \"file\": \"RESULT.public.json\", \"sha256\": \"25bbdd27de41beb132ce30649b8781344989e53a499634dbc5535893dd9b0424\"}, \"status\": \"COMPLETED_ALL_FOUR_GLOBAL_GAPS\"}\n",
+  "original_terminal_without_launch_nonce": {
+    "at_unix_ms": 1798624010591,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c658040d-49c7-203ad",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 201,
+        "stored": 201
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "output_transfer": {
+    "bytes": 19208,
+    "file": "OUTPUT_TRANSFER.public.json",
+    "sha256": "843bc648c66b7d530838a7b7cf7064b7765b56532a99f956636732557257cd00"
+  },
+  "outputs": [
+    {
+      "bytes": 2027556,
+      "file": "RESULT.public.json",
+      "sha256": "25bbdd27de41beb132ce30649b8781344989e53a499634dbc5535893dd9b0424"
+    },
+    {
+      "bytes": 1890432,
+      "file": "PROGRESS.public.ndjson",
+      "sha256": "f04bb050f19db3472b7fea351aec9113792920ef307f44a38eeb056459772140"
+    }
+  ],
+  "private_retained_transport_commitments": [
+    {
+      "bytes": 3157,
+      "file": "START.json",
+      "sha256": "838f060a9178f054675fdb29c56da46dfac58a9aee50fd08013c3077251d8e66"
+    },
+    {
+      "bytes": 4397,
+      "file": "LIFECYCLE.json",
+      "sha256": "1b24c9cfffbf2e0c5c410ceeb29dd01d92f90c9ef91d0e99fb6390169ec8153e"
+    }
+  ],
+  "protocol": {
+    "bytes": 5185,
+    "file": "PROTOCOL.declared.public.json",
+    "sha256": "fd61d6ed9462fde3ee845d58055e0d7bddb272dfcb8bd7a3d4846b3239343a16"
+  },
+  "raw_H_lifecycle_or_nonce_published": false,
+  "request": {
+    "args": [
+      "-c",
+      "0",
+      "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-exact-stage-b-20261230-v1/solve_train.py",
+      "--protocol",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-exact-stage-b-20261230-v1/PROTOCOL.declared.public.json",
+      "--protocol-sha256",
+      "fd61d6ed9462fde3ee845d58055e0d7bddb272dfcb8bd7a3d4846b3239343a16",
+      "--output",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-exact-stage-b-20261230-v1/output"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-exact-stage-b-20261230-v1",
+    "executable": "/usr/bin/taskset",
+    "host": "rog",
+    "idempotency_key": "c072-speech-exact-stage-b-20261230-v1",
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 360
+  },
+  "schema": "hepta.ndu.speech-stage-b-execution-receipt.v1",
+  "scientific_dispatches": 1,
+  "scope": "Pure-stdlib exact captured-z TRAIN solve; no model, parameter update or native replay.",
+  "source_transfer": {
+    "bytes": 14160,
+    "file": "SOURCE_TRANSFER.public.json",
+    "sha256": "5f08e5a45bdd2bd48c8ca74fa181f2e7538b11002e55e7e3ba64cd4000039aa6"
+  },
+  "stderr_bytes": 0,
+  "stderr_eof": true,
+  "stderr_text": "",
+  "stdout_eof": true
+}

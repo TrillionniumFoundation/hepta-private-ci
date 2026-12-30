@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.speech-exact-scalar.prepared-math-sources.v1",
+  "state": "SOURCE_REVIEW_READY_NOT_EXECUTED",
+  "math_module_count": 6,
+  "model_or_real_TRAIN_data_consumed": false,
+  "stage_B_executions": 0,
+  "public_control_executions": 0,
+  "syntax_check_only": true,
+  "degree": 25,
+  "quantization_bits": 48,
+  "sqrt_bits": 128,
+  "maximum_bisections": 48,
+  "gap_target": {
+    "numerator": "1",
+    "denominator": "1000000000000"
+  },
+  "public_control_count": 28,
+  "public_control_names": [
+    "nearest_even_positive_and_negative_ties",
+    "nearest_even_non_ties",
+    "binary64_zero_subnormal_and_signed_dyadic",
+    "nonfinite_binary64_rejected",
+    "binary64_to_Q48_signed_ties",
+    "strict_A64_outside_rejected",
+    "sqrt_zero_and_exact_squares",
+    "sqrt_adjacent_Q128_square_endpoints",
+    "negative_sqrt_and_reversed_interval_rejected",
+    "outward_Q128_signed_rounding",
+    "reciprocal_interval_uses_numerator_sign",
+    "complete_degree50_ODE_residual",
+    "masked_integer_moments_exclude_padding",
+    "nonzero_target_padding_rejected",
+    "empty_valid_prefix_rejected",
+    "valid_nonfinite_z_rejected",
+    "rational_moment_expansion_matches_direct_P_and_derivative",
+    "negative_derivative_coefficient_sign_rejected",
+    "fixed_law_zero_speech_exact_value_enclosed",
+    "fixed_law_two_group_mean_variance_derivative_identity",
+    "concave_increasing_selects_one",
+    "concave_decreasing_selects_zero",
+    "flat_objective_keeps_original_one",
+    "concave_interior_exact_and_non_dyadic_optimum",
+    "ambiguous_endpoint_interval_not_used_for_direction",
+    "ambiguous_interior_stops_without_float_sign",
+    "fixed_48_bisection_limit_retains_unresolved",
+    "negative_wrong_oracle_exposed_by_known_function_gap"
+  ],
+  "files": [
+    {
+      "file": "scalar_arithmetic.py",
+      "bytes": 4071,
+      "sha256": "e346706215166e19f1cb3d3c2c8660ae79c55e2aeb022e8a8dd517bc32f0904e",
+      "lines": 130
+    },
+    {
+      "file": "scalar_bounds.py",
+      "bytes": 3853,
+      "sha256": "40bb638c044c87a80145bb4cd7a282072fe8c4a676914933ab8a1ae353aeac75",
+      "lines": 82
+    },
+    {
+      "file": "scalar_moments.py",
+      "bytes": 5018,
+      "sha256": "b2b278d0729052a6dbb616b8b29fd6f9f470b67ae198d04a827998ff46df8364",
+      "lines": 104
+    },
+    {
+      "file": "scalar_objective.py",
+      "bytes": 3155,
+      "sha256": "bdfdaa0141945d6ea2e0e769dbe5f20fa005ab708d1d89d8690ba9c652645422",
+      "lines": 60
+    },
+    {
+      "file": "scalar_search.py",
+      "bytes": 4649,
+      "sha256": "895e2c7e982907ed71d6b3f7fe5a3004322c25612e712cf96f2c0e229f2fb4a3",
+      "lines": 96
+    },
+    {
+      "file": "scalar_controls.py",
+      "bytes": 10082,
+      "sha256": "50d27cf12597b745a59a39117348d241f566a572b6f9a3d59c0f4a16d1c76296",
+      "lines": 178
+    },
+    {
+      "file": "SOLVER_THEOREMS_ZH.md",
+      "bytes": 6141,
+      "sha256": "5f4fcda17af556c2606bea0d7ec4e15b4d635e0310456bed721ea6620372e2d7"
+    },
+    {
+      "file": "PREPARATION_EXACT_CONSTANTS.json",
+      "bytes": 10089,
+      "sha256": "40b076c17c5a3e0d9f4fda31af7c0f0b09c273b5b6e1bc0b3a0df1cbae14cdf9"
+    },
+    {
+      "file": "INDEPENDENT_MATHEMATICAL_REVIEW_ZH.md",
+      "bytes": 3502,
+      "sha256": "a9761d996273715a2c12e506ec8dce9ef929a2e9212615c0e8a50db227d20194"
+    },
+    {
+      "file": "IMPLEMENTATION_INTERFACE_ZH.md",
+      "bytes": 5367,
+      "sha256": "d26f895252fe055b8363d8ec3d477af028f7c6dc69acaee45a832c39cc1b9f7b"
+    }
+  ],
+  "runner_and_resource_protocol": "Owned and frozen separately by root before any execution; this file does not authorize a run."
+}

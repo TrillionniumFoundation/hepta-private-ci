@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.speech-stage-a.independent-public-readback.v1",
+  "bindings": {
+    "RESULT.public.json": {
+      "bytes": 121833,
+      "sha256": "a495b127486447294b396d9652980a505ec16accf114ad92c727a58a9cd69eeb"
+    },
+    "PROGRESS.public.ndjson": {
+      "bytes": 25558,
+      "sha256": "9f6ac90470d10c900088fbaa74d879a1227867e077fc9b65cdc853f829396e12"
+    },
+    "EXECUTION.public.json": {
+      "bytes": 5064,
+      "sha256": "325aeea2c12177d512be339f370166b00d0c0ffd9de7b5344b18f89f8b0fde5a"
+    },
+    "SUMMARY.public.json": {
+      "bytes": 8426,
+      "sha256": "98e081f3fda7eb9e93c58725d39ba0496b87e109ed08cc27f11af58ff7b2bf63"
+    },
+    "PRIVATE_ARTIFACT_IDENTITIES.public.json": {
+      "bytes": 2742,
+      "sha256": "47ebde8252726b5dae6279a3d3d0e99526cdd8d3fb635159cf129fce6400aa42"
+    },
+    "PROTOCOL.declared.public.json": {
+      "bytes": 6629,
+      "sha256": "c6055b79fff56cf5afbe214bb8620dff2baab5e1a91ae09197cd04445119dd1e"
+    }
+  },
+  "eligible_arms": [
+    {
+      "arm": "original_mean",
+      "generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+      "eligible_captured_z_family": true,
+      "baseline_Y_MSE_bits_identical": true,
+      "samples": 64,
+      "valid_coordinates": 219723,
+      "padding_excluded": 42421,
+      "maximum_abs_z_exact": {
+        "denominator": "36028797018963968",
+        "numerator": "3416598463869607"
+      },
+      "maximum_abs_z_hex": "0x1.846c1a38ee54ep-4",
+      "parameter_count": 44
+    },
+    {
+      "arm": "original_ndu",
+      "generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+      "eligible_captured_z_family": true,
+      "baseline_Y_MSE_bits_identical": true,
+      "samples": 64,
+      "valid_coordinates": 219723,
+      "padding_excluded": 42421,
+      "maximum_abs_z_exact": {
+        "denominator": "72057594037927936",
+        "numerator": "6833223373101147"
+      },
+      "maximum_abs_z_hex": "0x1.846c7cbd3185bp-4",
+      "parameter_count": 44
+    },
+    {
+      "arm": "context_mean",
+      "generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+      "eligible_captured_z_family": true,
+      "baseline_Y_MSE_bits_identical": true,
+      "samples": 64,
+      "valid_coordinates": 219723,
+      "padding_excluded": 42421,
+      "maximum_abs_z_exact": {
+        "denominator": "2251799813685248",
+        "numerator": "457259733070223"
+      },
+      "maximum_abs_z_hex": "0x1.9fe013f5b18f0p-3",
+      "parameter_count": 48
+    },
+    {
+      "arm": "context_ndu",
+      "generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+      "eligible_captured_z_family": true,
+      "baseline_Y_MSE_bits_identical": true,
+      "samples": 64,
+      "valid_coordinates": 219723,
+      "padding_excluded": 42421,
+      "maximum_abs_z_exact": {
+        "denominator": "18014398509481984",
+        "numerator": "3657699403381379"
+      },
+      "maximum_abs_z_hex": "0x1.9fd5103447506p-3",
+      "parameter_count": 48
+    }
+  ],
+  "unique_TRAIN_inputs": 64,
+  "configuration_sample_records": 256,
+  "valid_coordinate_count": 878892,
+  "padding_excluded": 169684,
+  "progress_events": 36,
+  "actual_predictor_batches": 32,
+  "checkpoint_loads": 4,
+  "original_identities_before_after_equal": 50,
+  "own_sources_current_and_before_after_equal": 5,
+  "private_artifact_identity_records_matched": 8,
+  "actual_job": "1a2c6484cba-49c7-2003c",
+  "actual_exit_code": 0,
+  "durable_terminal": true,
+  "memory_peak_bytes": 320028672,
+  "recorded_OOM_counters_all_zero": true,
+  "raw_private_data_read": false,
+  "model_calls_or_source_imports_by_reviewer": 0,
+  "scope": "Only original public counts, exact extrema, identities, progress and durable receipt reaggregation. RNG/parameter/input assertions rely on the pinned source and original successful execution; no raw tensor or model recomputation, no claim of optimal k or parameter edit."
+}
