@@ -1,0 +1,289 @@
+{
+  "schema": "hepta.research.cell-head-semantic-resolver.source-scope.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "e468c34cfab97c3649c9cfb0082ae7f02823c311",
+  "implementation_commit": "54ba49b057ddc54904b9f5f453ecb7b88889959b",
+  "implementation_tree": "e1c8bf938b9322d67da9b2ed8933df3125566f8f",
+  "branch": "feature/cell-head-semantic-resolver-20261230-b949",
+  "stages": [
+    {
+      "commit": "aef1d07a4ea10e5b04bb1ffdab1d6c26c681a3be",
+      "scope": "current-owner record and unchanged semantic-profile validation"
+    },
+    {
+      "commit": "8bf9cc721c67d9f55e9b11d439094e74d8bde69c",
+      "scope": "independent selected load and per-use current validation"
+    },
+    {
+      "commit": "1af5c3d348e784182b0b4adb931c2184e7d8def8",
+      "scope": "actual-owner positive/new-head fixtures and pre-read byte bound"
+    },
+    {
+      "commit": "54ba49b057ddc54904b9f5f453ecb7b88889959b",
+      "scope": "selection, expiry, withdrawal, bundle and malformed-content controls"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_head_publication.rs",
+      "git_blob_sha": "e2c17365e3b0333077dc68671300daef506951c2",
+      "bytes": 17220,
+      "lines": 455,
+      "test_functions": []
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_head_semantic_owner.rs",
+      "git_blob_sha": "834c23e497d5ca58c7c2b6a763afbc05ee4520b2",
+      "bytes": 8788,
+      "lines": 207,
+      "test_functions": []
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_head_semantic_record.rs",
+      "git_blob_sha": "865327439c67ca912f529e34158fc00bded86c47",
+      "bytes": 10574,
+      "lines": 244,
+      "test_functions": []
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_head_semantics.rs",
+      "git_blob_sha": "91cc1b04a3ae19923419905b3b8e9b26147cd05f",
+      "bytes": 3876,
+      "lines": 90,
+      "test_functions": []
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git_blob_sha": "0601c0186f6eeb670031e7d7087d9911e276b5c8",
+      "bytes": 17802,
+      "lines": 343,
+      "test_functions": []
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/cell_head_semantics/binding_tests.rs",
+      "git_blob_sha": "4fd6983c1a00f30799c50b11d4b774c07a492df7",
+      "bytes": 7653,
+      "lines": 142,
+      "test_functions": [
+        "genuine_wrong_generation_encoder_cell_or_width_batches_are_rejected",
+        "a_legal_bundle_cas_advance_invalidates_the_old_record_and_false_component_pins_fail",
+        "a_different_valid_bundle_scope_does_not_satisfy_the_selected_record",
+        "arbitrary_published_bytes_do_not_gain_a_semantic_capability_on_decode",
+        "a_correctly_signed_manifest_cannot_change_the_record_normalization"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/cell_head_semantics/permission_tests.rs",
+      "git_blob_sha": "bca889add880886455cc1d27bfda8b01170da6ad",
+      "bytes": 5720,
+      "lines": 94,
+      "test_functions": [
+        "publication_ack_cannot_replace_an_independent_valid_selection",
+        "expired_selection_and_changed_revocation_trust_close_the_cached_resolver",
+        "withdrawn_head_source_rejects_use_but_preserves_the_real_publication_ack",
+        "record_expiry_is_checked_at_use_even_with_a_still_valid_selection"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/cell_head_semantics.rs",
+      "git_blob_sha": "71022004e5f2a05148ae7323ed3602ae1a2977e4",
+      "bytes": 6645,
+      "lines": 123,
+      "test_functions": [
+        "selected_actual_head_reanchors_current_generation_without_retagging_statistics",
+        "existing_rows_and_units_cannot_be_relabelled_by_a_new_record",
+        "next_published_head_requires_new_bundle_record_and_actual_new_prior",
+        "semantic_record_cold_load_uses_reopened_real_artifact_owner"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/cell_head_semantic_fixture.rs",
+      "git_blob_sha": "8a2443a52140ef3025342bd5b754caa8f5dca7c7",
+      "bytes": 12961,
+      "lines": 228,
+      "test_functions": []
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/cell_head_semantic_selection.rs",
+      "git_blob_sha": "f40455d16a04db631638de2131821d76dc70a031",
+      "bytes": 3105,
+      "lines": 75,
+      "test_functions": []
+    }
+  ],
+  "verification": {
+    "remote_full_source_readbacks": [
+      {
+        "path": "codex-rs/hepta-agentd/src/cell_head_semantics.rs",
+        "status": "fulfilled",
+        "error": false,
+        "match": true,
+        "sha": "91cc1b04a3ae19923419905b3b8e9b26147cd05f"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/cell_head_semantic_record.rs",
+        "status": "fulfilled",
+        "error": false,
+        "match": true,
+        "sha": "865327439c67ca912f529e34158fc00bded86c47"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/cell_head_semantic_owner.rs",
+        "status": "fulfilled",
+        "error": false,
+        "match": true,
+        "sha": "834c23e497d5ca58c7c2b6a763afbc05ee4520b2"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/cell_head_publication.rs",
+        "status": "fulfilled",
+        "error": false,
+        "match": true,
+        "sha": "e2c17365e3b0333077dc68671300daef506951c2"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/lib.rs",
+        "status": "fulfilled",
+        "error": false,
+        "match": true,
+        "sha": "0601c0186f6eeb670031e7d7087d9911e276b5c8"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/support/cell_head_semantic_selection.rs",
+        "status": "fulfilled",
+        "error": false,
+        "match": true,
+        "sha": "f40455d16a04db631638de2131821d76dc70a031"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/support/cell_head_semantic_fixture.rs",
+        "status": "fulfilled",
+        "error": false,
+        "match": true,
+        "sha": "8a2443a52140ef3025342bd5b754caa8f5dca7c7"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/cell_head_semantics.rs",
+        "status": "fulfilled",
+        "error": false,
+        "match": true,
+        "sha": "71022004e5f2a05148ae7323ed3602ae1a2977e4"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/cell_head_semantics/permission_tests.rs",
+        "status": "fulfilled",
+        "error": false,
+        "match": true,
+        "sha": "bca889add880886455cc1d27bfda8b01170da6ad"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/cell_head_semantics/binding_tests.rs",
+        "status": "fulfilled",
+        "error": false,
+        "match": true,
+        "sha": "4fd6983c1a00f30799c50b11d4b774c07a492df7"
+      }
+    ],
+    "local_git_blob_matches": [
+      {
+        "path": "codex-rs/hepta-agentd/src/cell_head_publication.rs",
+        "local_sha": "e2c17365e3b0333077dc68671300daef506951c2",
+        "remote_blob": "e2c17365e3b0333077dc68671300daef506951c2",
+        "match": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/cell_head_semantic_owner.rs",
+        "local_sha": "834c23e497d5ca58c7c2b6a763afbc05ee4520b2",
+        "remote_blob": "834c23e497d5ca58c7c2b6a763afbc05ee4520b2",
+        "match": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/cell_head_semantic_record.rs",
+        "local_sha": "865327439c67ca912f529e34158fc00bded86c47",
+        "remote_blob": "865327439c67ca912f529e34158fc00bded86c47",
+        "match": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/cell_head_semantics.rs",
+        "local_sha": "91cc1b04a3ae19923419905b3b8e9b26147cd05f",
+        "remote_blob": "91cc1b04a3ae19923419905b3b8e9b26147cd05f",
+        "match": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/lib.rs",
+        "local_sha": "0601c0186f6eeb670031e7d7087d9911e276b5c8",
+        "remote_blob": "0601c0186f6eeb670031e7d7087d9911e276b5c8",
+        "match": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/cell_head_semantics/binding_tests.rs",
+        "local_sha": "4fd6983c1a00f30799c50b11d4b774c07a492df7",
+        "remote_blob": "4fd6983c1a00f30799c50b11d4b774c07a492df7",
+        "match": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/cell_head_semantics/permission_tests.rs",
+        "local_sha": "bca889add880886455cc1d27bfda8b01170da6ad",
+        "remote_blob": "bca889add880886455cc1d27bfda8b01170da6ad",
+        "match": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/cell_head_semantics.rs",
+        "local_sha": "71022004e5f2a05148ae7323ed3602ae1a2977e4",
+        "remote_blob": "71022004e5f2a05148ae7323ed3602ae1a2977e4",
+        "match": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/support/cell_head_semantic_fixture.rs",
+        "local_sha": "8a2443a52140ef3025342bd5b754caa8f5dca7c7",
+        "remote_blob": "8a2443a52140ef3025342bd5b754caa8f5dca7c7",
+        "match": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/support/cell_head_semantic_selection.rs",
+        "local_sha": "f40455d16a04db631638de2131821d76dc70a031",
+        "remote_blob": "f40455d16a04db631638de2131821d76dc70a031",
+        "match": true
+      }
+    ],
+    "diff_whitespace_check": {
+      "command": "git diff --no-index --check base work",
+      "exit_code": 1,
+      "output": "",
+      "interpretation": "no whitespace diagnostics; no-index diff reports changed files"
+    },
+    "rust_execution": {
+      "status": "NOT_RUN",
+      "reason": "cloud executor has no cargo/rustc/rustfmt/just; single authorized Mac queue is managed by provider_integration"
+    },
+    "test_functions_declared": 13,
+    "passed_tests": null,
+    "pending_commands": [
+      "just fix -p codex-hepta-agentd",
+      "just fmt",
+      "just test -p codex-hepta-agentd --test cell_head_semantics",
+      "just test -p codex-hepta-agentd --test cell_head_publication",
+      "just test -p codex-hepta-agentd --test cell_head_campaign_publication"
+    ],
+    "no_new_dependencies": true,
+    "changed_cargo_or_bazel_metadata": false,
+    "model_quality_experiment": false,
+    "original_four_seed_request_resubmitted": false
+  },
+  "semantic_profile": {
+    "feature_projection": "complete unchanged SharedEncoder output in original coordinate order",
+    "normalization": "Q24 identity",
+    "target_units": "Q24 one-hot chosen action = 2^24; other action rows = 0",
+    "maximum_feature_width": 64,
+    "maximum_actions": 16,
+    "maximum_record_bytes": 16384,
+    "row_order": "explicit and equal to the published head's existing declared order",
+    "semantic_authority": "explicit designated host/publisher claim, not established by a digest or selection",
+    "selection_authority": "exact immutable loading only",
+    "training_and_adoption_authority": false,
+    "bundle_scope": "host-supplied live in-process CellParameterBundleOwnerV1 CAS; no durable recovery or activation claim",
+    "manifest_kind": "Parameters",
+    "version_predecessors": [],
+    "fresh_anchoring_only": "contract generation and prior derive from actual current head; no mutation/re-tagging of retained campaign contract or old statistics"
+  }
+}
