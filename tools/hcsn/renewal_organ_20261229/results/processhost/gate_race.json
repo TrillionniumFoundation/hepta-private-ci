@@ -1,0 +1,29 @@
+{
+ "limitation": "Intact manual restore of an older local state can replay selection",
+ "old_copy_restore_accepted": true,
+ "outer_jvms": 17,
+ "parallel": 3,
+ "races": {
+  "init": {
+   "matched": 1,
+   "rejected": 2
+  },
+  "reopen": {
+   "matched": 3,
+   "rejected": 0
+  },
+  "retain": {
+   "matched": 3,
+   "rejected": 0
+  },
+  "select": {
+   "matched": 1,
+   "rejected": 2
+  },
+  "undo": {
+   "matched": 1,
+   "rejected": 2
+  }
+ },
+ "stale_rejected": true
+}
