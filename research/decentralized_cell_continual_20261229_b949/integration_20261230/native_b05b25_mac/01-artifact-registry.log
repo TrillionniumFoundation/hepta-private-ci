@@ -1,0 +1,138 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/Users/qianqi/hepta-continuation-b949-provider-library-20261230/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186` which wasn't produced by cargo metadata
+   Compiling codex-hepta-learning-artifacts v0.0.0 (/Users/qianqi/hepta-continuation-b949-provider-library-20261230/codex-rs/hepta-learning-artifacts)
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.3` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@5.1.0` which wasn't produced by cargo metadata
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.44s
+────────────
+ Nextest run ID 6d753348-4a4b-4d0d-bff8-61fcfa943ad5 with nextest profile: local
+    Starting 12 tests across 1 binary (200 tests skipped)
+        PASS [   0.018s] ( 1/12) codex-hepta-learning-artifacts registry::tests::eligibility_index::rejected_and_historical_events_cannot_restore_index_eligibility
+        PASS [   0.020s] ( 2/12) codex-hepta-learning-artifacts registry::tests::derived_artifact_requires_monotonic_matching_lineage
+        PASS [   0.022s] ( 3/12) codex-hepta-learning-artifacts registry::tests::quarantine_and_revoke_remove_candidate_eligibility
+        PASS [   0.025s] ( 4/12) codex-hepta-learning-artifacts registry::tests::snapshot_replay_preserves_lineage_and_state
+        PASS [   0.025s] ( 5/12) codex-hepta-learning-artifacts registry::tests::eligibility_index::eligibility_index_preserves_branching_lineage_replay_and_direct_states
+        PASS [   0.031s] ( 6/12) codex-hepta-learning-artifacts registry::tests::artifact_producer_cannot_self_evaluate
+        PASS [   0.031s] ( 7/12) codex-hepta-learning-artifacts registry::tests::event_identity_reuse_with_drift_fails
+        PASS [   0.032s] ( 8/12) codex-hepta-learning-artifacts registry::tests::ancestor_revocation_makes_derived_artifacts_ineligible
+        PASS [   0.037s] ( 9/12) codex-hepta-learning-artifacts registry::tests::registration_is_immutable_and_idempotent
+        PASS [   0.017s] (10/12) codex-hepta-learning-artifacts sensor_core_registry::tests::operator_sensor_core_projection_tracks_revocation_without_second_write
+        PASS [   0.019s] (11/12) codex-hepta-learning-artifacts sensor_core_registry::tests::operator_sensor_core_projection_has_one_physical_owner
+        PASS [   0.551s] (12/12) codex-hepta-learning-artifacts registry::tests::eligibility_index::deep_lineage_invalidation_is_iterative_and_survives_full_snapshot_replay
+────────────
+     Summary [   0.554s] 12 tests run: 12 passed, 200 skipped
+        PASS [   0.018s] ( 1/12) codex-hepta-learning-artifacts registry::tests::eligibility_index::rejected_and_historical_events_cannot_restore_index_eligibility
+  stdout ───
+
+    running 1 test
+    test registry::tests::eligibility_index::rejected_and_historical_events_cannot_restore_index_eligibility ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+
+
+        PASS [   0.020s] ( 2/12) codex-hepta-learning-artifacts registry::tests::derived_artifact_requires_monotonic_matching_lineage
+  stdout ───
+
+    running 1 test
+    test registry::tests::derived_artifact_requires_monotonic_matching_lineage ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+
+
+        PASS [   0.022s] ( 3/12) codex-hepta-learning-artifacts registry::tests::quarantine_and_revoke_remove_candidate_eligibility
+  stdout ───
+
+    running 1 test
+    test registry::tests::quarantine_and_revoke_remove_candidate_eligibility ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+
+
+        PASS [   0.025s] ( 4/12) codex-hepta-learning-artifacts registry::tests::snapshot_replay_preserves_lineage_and_state
+  stdout ───
+
+    running 1 test
+    test registry::tests::snapshot_replay_preserves_lineage_and_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+
+
+        PASS [   0.025s] ( 5/12) codex-hepta-learning-artifacts registry::tests::eligibility_index::eligibility_index_preserves_branching_lineage_replay_and_direct_states
+  stdout ───
+
+    running 1 test
+    test registry::tests::eligibility_index::eligibility_index_preserves_branching_lineage_replay_and_direct_states ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+
+
+        PASS [   0.031s] ( 6/12) codex-hepta-learning-artifacts registry::tests::artifact_producer_cannot_self_evaluate
+  stdout ───
+
+    running 1 test
+    test registry::tests::artifact_producer_cannot_self_evaluate ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+
+
+        PASS [   0.031s] ( 7/12) codex-hepta-learning-artifacts registry::tests::event_identity_reuse_with_drift_fails
+  stdout ───
+
+    running 1 test
+    test registry::tests::event_identity_reuse_with_drift_fails ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+
+
+        PASS [   0.032s] ( 8/12) codex-hepta-learning-artifacts registry::tests::ancestor_revocation_makes_derived_artifacts_ineligible
+  stdout ───
+
+    running 1 test
+    test registry::tests::ancestor_revocation_makes_derived_artifacts_ineligible ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+
+
+        PASS [   0.037s] ( 9/12) codex-hepta-learning-artifacts registry::tests::registration_is_immutable_and_idempotent
+  stdout ───
+
+    running 1 test
+    test registry::tests::registration_is_immutable_and_idempotent ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+
+
+        PASS [   0.017s] (10/12) codex-hepta-learning-artifacts sensor_core_registry::tests::operator_sensor_core_projection_tracks_revocation_without_second_write
+  stdout ───
+
+    running 1 test
+    test sensor_core_registry::tests::operator_sensor_core_projection_tracks_revocation_without_second_write ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+
+
+        PASS [   0.019s] (11/12) codex-hepta-learning-artifacts sensor_core_registry::tests::operator_sensor_core_projection_has_one_physical_owner
+  stdout ───
+
+    running 1 test
+    test sensor_core_registry::tests::operator_sensor_core_projection_has_one_physical_owner ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+
+
+        PASS [   0.551s] (12/12) codex-hepta-learning-artifacts registry::tests::eligibility_index::deep_lineage_invalidation_is_iterative_and_survives_full_snapshot_replay
+  stdout ───
+
+    running 1 test
+    test registry::tests::eligibility_index::deep_lineage_invalidation_is_iterative_and_survives_full_snapshot_replay ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.52s
+
+

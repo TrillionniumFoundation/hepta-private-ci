@@ -1,0 +1,67 @@
+{
+  "source": "b05b25b1fd5481637bcc5d2122c0f88c82228bd7",
+  "tree": "07a27b662c6b43e68dc807b2ea6dc5eeb610bada",
+  "checkpoint": "completed stages 01 and 02; later stages are not included in this checkpoint",
+  "original_file_identities": [
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_b05b25_mac/SOURCE.json",
+      "bytes": 21524,
+      "sha256": "579f87279b53ead4b757cb2707d31b5a055c51e203681e7e8960c8938bfe5006",
+      "git_blob": "94f4a5a3bc81b1fd71027d7507e0274c3c440c93"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_b05b25_mac/QUEUE_PLAN.json",
+      "bytes": 2210,
+      "sha256": "0f398ca33410ccb74843ded436b4766244c1c896b1310c633165ea0c15ce229e",
+      "git_blob": "ba2fef72509b9227300926124c4e48506e144ab6"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_b05b25_mac/01-artifact-registry.json",
+      "bytes": 1090,
+      "sha256": "f8777072d19ebe6c9fe6f1badbc1e2b35dbe992247dafc368ad37cb95e5c10ca",
+      "git_blob": "dd6385fb8d512c9dc6092dd4d9752d7b2677852e"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_b05b25_mac/01-artifact-registry.log",
+      "bytes": 8053,
+      "sha256": "fd062ed1e0fbefd9a14cbf1bd1e561f17793765dc44cce66c96a0d101b053031",
+      "git_blob": "eb7677bfec060f31fc8d23aeade3e6f292a71e0f"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_b05b25_mac/02-learning-artifacts.json",
+      "bytes": 1070,
+      "sha256": "08231b905a2d02be5e0a27eed915b5ca996a38f6baad317274302facb6b8098f",
+      "git_blob": "8292de063583492a6b409f743e7d5bb47ad9132c"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_b05b25_mac/02-learning-artifacts.log",
+      "bytes": 118815,
+      "sha256": "389083a437b179d7d4d1ffe8ba62531ce62c68e7079b32f031a58d6d1ca0e5f4",
+      "git_blob": "cc63eefa8c7007645e7ce367aa09e08f87b0f767"
+    }
+  ],
+  "results": [
+    {
+      "stage": "01-artifact-registry",
+      "run": 12,
+      "passed": 12,
+      "filtered": 200,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-learning-artifacts",
+      "run": 210,
+      "passed": 209,
+      "timed_out": 1,
+      "skipped": 2,
+      "exit_code": 100
+    }
+  ],
+  "not_included": [
+    "03-agentd-lib",
+    "04-agentd-owner-publication",
+    "05-neuron-q24",
+    "06-bellman-operator"
+  ],
+  "final_fix_fmt": "not performed; this round has an unresolved native timeout"
+}
