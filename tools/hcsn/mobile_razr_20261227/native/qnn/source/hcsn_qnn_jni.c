@@ -70,17 +70,18 @@ static int final_delivery_guard(NativeHandle *h,const Snapshot *s) {
   pthread_mutex_unlock(&registry_mutex);return ok;
 }
 
-JNIEXPORT jlong JNICALL
-Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeAllocate(
- JNIEnv *env,jclass cls,jstring native_dir,jstring dsp_dir,jfloatArray weights,
- jstring checkpoint,jlong epoch,jint expected_uid,jlong deadline) {
-  (void)cls;
+/* A separate future Java factory/decoder must explicitly request the new
+ * allocator. Strict allocation never changes mode after a failed probe. */
+static jlong allocate_mode(
+ JNIEnv *env,jstring native_dir,jstring dsp_dir,jfloatArray weights,
+ jstring checkpoint,jlong epoch,jint expected_uid,jlong deadline,
+ enum CancellationMode mode,const void *origin_symbol) {
 #ifndef __ANDROID__
-  (void)native_dir;(void)dsp_dir;(void)weights;(void)checkpoint;(void)epoch;(void)expected_uid;(void)deadline;
+  (void)native_dir;(void)dsp_dir;(void)weights;(void)checkpoint;(void)epoch;(void)expected_uid;(void)deadline;(void)mode;(void)origin_symbol;
   throw_java(env,"java/lang/IllegalStateException","ANDROID_APP_PROCESS_REQUIRED");return 0;
 #else
   if(!ensure_registry()){throw_java(env,"java/lang/IllegalStateException","QNN_CONDITION_INITIALIZATION");return 0;}
-  if(sizeof(float)!=4||expected_uid<10000||getuid()!=(uid_t)expected_uid||geteuid()!=(uid_t)expected_uid||
+  if(!cancellation_mode_valid(mode)||sizeof(float)!=4||expected_uid<10000||getuid()!=(uid_t)expected_uid||geteuid()!=(uid_t)expected_uid||
      ((unsigned)expected_uid%100000u)<10000u||epoch!=1||deadline<=0||(uint64_t)deadline<=boot_ms()||
      !weights||(*env)->GetArrayLength(env,weights)!=4092){
     throw_java(env,"java/lang/IllegalArgumentException","QNN_ALLOCATION_IDENTITY_OR_SHAPE");return 0;}
@@ -89,7 +90,7 @@ Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeAllocate(
   char hash[65];int ok=java_text(env,checkpoint,hash,sizeof(hash))&&!strcmp(hash,MODEL_SHA)&&
      directory(env,native_dir,h->native_dir,sizeof(h->native_dir))&&
      directory(env,dsp_dir,h->dsp_dir,sizeof(h->dsp_dir));
-  if(ok)ok=library_origin_matches(h,(const void *)(uintptr_t)&Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeAllocate);
+  if(ok)ok=library_origin_matches(h,origin_symbol);
   float original[4092];
   if(ok){(*env)->GetFloatArrayRegion(env,weights,0,4092,original);ok=!(*env)->ExceptionCheck(env);}
   if(ok)for(unsigned i=0;i<4092;i++){
@@ -97,7 +98,7 @@ Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeAllocate(
     h->half_weights[i]=float_to_half_rne(original[i]);if(!isfinite(half_to_float(h->half_weights[i]))){ok=0;break;}
   }
   if(!ok){free(h);throw_java(env,"java/lang/IllegalArgumentException","QNN_EXACT_CHECKPOINT_OR_APP_LIBRARY_PATH");return 0;}
-  h->uid=getuid();h->pid=getpid();h->owner_tid=this_tid();h->owner=pthread_self();
+  h->cancellation_mode=mode;h->uid=getuid();h->pid=getpid();h->owner_tid=this_tid();h->owner=pthread_self();
   h->deadline=(uint64_t)deadline;h->op_deadline=h->deadline;h->started=boot_ms();h->phase=PH_ALLOCATED;
   selinux_identity(h);
   pthread_mutex_lock(&registry_mutex);
@@ -107,6 +108,21 @@ Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeAllocate(
   h->id=next_handle_id++;registered_handle=h;pthread_mutex_unlock(&registry_mutex);
   return (jlong)h->id;
 #endif
+}
+
+JNIEXPORT jlong JNICALL
+Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeAllocate(
+ JNIEnv *env,jclass cls,jstring native_dir,jstring dsp_dir,jfloatArray weights,
+ jstring checkpoint,jlong epoch,jint expected_uid,jlong deadline) {
+  (void)cls;return allocate_mode(env,native_dir,dsp_dir,weights,checkpoint,epoch,expected_uid,deadline,
+    CM_ABORT_SIGNAL,(const void *)(uintptr_t)&Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeAllocate);
+}
+JNIEXPORT jlong JNICALL
+Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeAllocateRetireAndDrain(
+ JNIEnv *env,jclass cls,jstring native_dir,jstring dsp_dir,jfloatArray weights,
+ jstring checkpoint,jlong epoch,jint expected_uid,jlong deadline) {
+  (void)cls;return allocate_mode(env,native_dir,dsp_dir,weights,checkpoint,epoch,expected_uid,deadline,
+    CM_RETIRE_DRAIN,(const void *)(uintptr_t)&Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeAllocateRetireAndDrain);
 }
 
 JNIEXPORT jstring JNICALL
@@ -217,14 +233,21 @@ Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeCancel(JNIEnv *env,jclass c
   jp(&j,",\"signal_trigger_attempted\":%s,\"signal_trigger_attempts\":%u,"
         "\"signal_trigger_succeeded\":%s,\"active_call_observed\":%s,\"active_qnn_call_observed\":%s,"
         "\"qnn_call_returned\":%s,\"call_returned\":%s,\"cancel_drained\":%s,"
-        "\"in_flight_abort_evidence\":%s,\"permanently_retired\":true}",
+        "\"in_flight_abort_evidence\":%s,\"in_flight_retire_and_drain_evidence\":%s,\"permanently_retired\":true}",
         jb(s.trigger_attempted),s.trigger_attempts,jb(s.trigger_succeeded),jb(observed),jb(observed_qnn),
-        jb(s.qnn_returned),jb(!s.active),jb(drained),jb(observed_qnn&&s.trigger_succeeded&&s.qnn_returned&&drained));
+        jb(s.qnn_returned),jb(!s.active),jb(drained),
+        jb(s.cancellation_mode==CM_ABORT_SIGNAL&&observed_qnn&&s.trigger_succeeded&&s.qnn_returned&&drained),
+        jb(s.cancellation_mode==CM_RETIRE_DRAIN&&observed_qnn&&s.qnn_returned&&drained&&!s.trigger_attempted));
   jstring result=json_to_java(env,&j);free(j.data);drop_reference(h);return result;
 }
 
 typedef struct {int64_t signal,profile,context,device,backend,log,libraries[4],environment;} Cleanup;
 static int cleanup_resources(NativeHandle *h,Cleanup *c) {
+  /* A deadline/retirement never permits release while the original call lives. */
+  pthread_mutex_lock(&registry_mutex);
+  int busy=h->active||h->watchdog_live||h->triggering||h->qnn_active;
+  pthread_mutex_unlock(&registry_mutex);
+  if(busy){set_error(h,"ACTIVE_NATIVE_RESOURCE_RETAINED","cleanup_guard",0);return 0;}
 #define FREE_RES(field,expr) do{if(h->field){Qnn_ErrorHandle_t rc=(expr);c->field=(int64_t)rc; \
   if(rc!=QNN_SUCCESS){set_error(h,"RESOURCE_RELEASE_FAILED",#field,(uint64_t)rc);return 0;}h->field=NULL;}}while(0)
   FREE_RES(profile,h->api.profileFree(h->profile));

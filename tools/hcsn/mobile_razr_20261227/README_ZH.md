@@ -1,82 +1,104 @@
-# Razr HCSN 本地工具控制器：017 源码快照
+# razr HCSN 本地策略与后台执行：018 源码发布
 
-本目录保存冻结 Android 候选 **017** 对应的已拥有源码、严格 NPU 接口、HIA 张量边界程序，以及可复核的增量 JAR 构建和 HOST 测试工具。它仍是开发中的手机工具控制系统。
+本目录记录 018 候选的实际自有源码、权重、精确字节码修补工具和可复跑 HOST 资格入口。生产版本为 `568766018`。它继续使用本机 HCSN 策略及 HIA 检查接口，默认业务推理提供者是 **Adreno GLES 3.1**。
 
-**最新手机验收尚未通过。** 017 的真实 Notes 工作流因 `SocketTimeoutException` 停止，目标未完成；后续确认资源 absence 并恢复控制会话，不构成写入笔记成功。此前的 690 项 HOST 检查通过不能替代这次手机结果。该问题的后续修复必须形成新的隔离候选；本快照不改写 017 的冻结事实。
+**目前的权重仍只有 4092 个参数，输入 / 状态 / 动作头维度为 32 / 64 / 28，编辑轮次为 1。** 018 没有训练新的大规模 foundation model，也没有证明通用 RSI、完整 Cell/Neuron 自主学习或任意 App 操作能力。当前公开权重来自已有自有小模型，不能把研究仓库的更新、HOST 检查数量或 NPU 库的存在等同于新的移动端预训练模型。
 
-Flight017 的首次 cookie 捕获及当前 Binder 匹配已有实际证明，目标、根任务和 VD 也正常回收。工作流仍在 PROFILE_PHYSICAL_AFTER_LAUNCH 阶段以 PUBLIC_SCOPE_POLICY_UNAVAILABLE / PROFILE_MONITOR_READ_DEADLINE 停止，尚未进入业务模型或输入；这次失败没有主屏任务冲突证据。读取窗口问题仍待新的隔离候选修复。
+## 实际状态
 
-本目录不包含手机原始观察、账户数据、完整私有操作回执、机器绑定的部署程序、签名材料或第三方 SDK 二进制。推理权重是已在本分支保存的 16,432 字节 HCSN 文件，没有引入外部大模型或新下载的模型资产。
-
-## 目前的模型和执行能力
-
-当前模型使用 **32 个显式观察特征、64 个状态值、28 个输出头、4,092 个 FP32 参数**，权重 epoch 为 1。中文任务由有限意图解析器转换为结构化字段；HCSN 计算候选动作评分与状态推进；工具执行器再次验证当前窗口、用户、任务、截止时间和权限。模型分数不授予输入权限。
-
-`core/` 中的权重编辑器进行带保护约束的修改，并在 FP32 序列化后重新验证目标误差与保护点误差。这验证的是有限样本上的受约束编辑。017 没有新增通用语义编码器或大规模预训练 checkpoint，也没有完成跨 App 自主学习、完整 RSI foundation 系统或通用购物下单能力。
-
-| 路径 | 017 的实际范围 | 不能据此推出的能力 |
+| 范围 | 已有证据 | 仍未证明 |
 | --- | --- | --- |
-| GLES compute | 已有本地 HCSN 数值推理与工具策略接口 | 任意自然语言任务都能成功执行 |
-| 严格 QNN/Hexagon 接口 | 保留 016 的 JNI、独立 selector、receipt 校验和取消/清理边界；仅显式诊断选择 | 已选作业务推理后端或普通 App NPU 推理已经验收 |
-| HIA | 本地 ARM64 张量形状、有限值、范围和 bias 校验；绑定实际加载代码 | HCSN 权重或整个模型已改写为 HIA，或 HIA 检查授予动作权限 |
-| 后台虚拟显示 | 任务、用户、Binder、显示归属的受约束管理及输入路由 | 所有 App 都支持无干扰后台操作 |
+| 018 安装 | 原安装流程已成功安装 018 | 安装本身不构成业务通过 |
+| 018 后台 Notes | 一次原始任务回执记录 `goal_verified=true`、`tool_workflow_complete=true`，5 次操作、0 物理屏输入、`external_model_used=false`、`cleanup_known=true`；业务 VD、目标任务与 root task 已收回，broker 正常退出，控制 VD 已释放 | 这是一项具体 Notes 任务的历史执行结果，不是所有 App、所有输入或长期并发使用的保证 |
+| 018 NPU | 独立显式模式及严格模式兼容 HOST 检查通过；同一 ARM64 JNI 库可从公开 C 源复现 | 本发布未声称普通 App 命名空间的真实 QNN 前向、NPU 业务选择或购物 / 机票成功 |
+| 018 JD / Flight | 修复已组合入同一最终 JAR，相关 HOST 回归通过 | 新版本完整真机业务验收尚待单独记录 |
+| 主屏并发 | 自有输入只能绑定被拥有的后台 VD；本次 Notes 回执记录 0 物理输入 | 用户同时手动操作主屏时的跨 App、跨旋转稳定性仍需实测 |
 
-在与 017 保持相同严格 NPU 实现的普通 App 探测中，`abort` 与 `execute` 能力可用、`finalize` 能力不可用，因而在 capability gate 停止，尚未执行 graph 或 forward。017 不通过削弱该门来宣称 NPU 成功，也没有接入实验中的 retire-and-drain 模式。
+Notes 清理阶段的 HOST control 观察中 `runtime_verified` 和 `target_verified` 为 false。它不覆盖原历史成功回执，也不应被写成一次新的顶层 live/currentness 验证通过。本仓库不公开该任务的原始 UI、备忘录内容、账号数据或完整操作回执。
 
-## 016/017 修复内容
+017 的 Notes 曾停在 `SocketTimeoutException`；017 的 Flight 在首 cookie 已成功保存、目标任务可正常回收的情况下，停在 `PROFILE_PHYSICAL_AFTER_LAUNCH` 的 `PROFILE_MONITOR_READ_DEADLINE`。这些失败均保留在原任务证据中。没有将它们归因为“主屏已有任务就一律挡住”，也没有用后续 HOST 成功覆写旧失败。
 
-本次同步包括 016 的 JD 派发生命周期和 Session 未调用 claim 回收修复，以及 017 的三个变化：
+## 018 的实际变更
 
-- **Notes preproof 稳定性检查**：在完整观察开始前提供有界、只读的临时 graph 检查，异常路径释放临时资源。原 16 秒工作流窗口、1 秒读取保留量和两次完整稳定观察要求保持不变。HOST 中使用的 225 ms 转换时间是明确的 fixture 假设，不能当成真实手机耗时；最新手机 `SocketTimeoutException` 仍未闭合。
-- **原生目标叶任务清理**：只有已核验的 owner、当前 Binder、UID、目标任务和虚拟显示可进入定向 `removeTask`，拒绝物理显示或外来任务。HOST 回归覆盖真实类入口和拒绝路径；本轮 Flight 的正常目标、根任务和 VD 清理已有实机证明，查询业务仍失败。
-- **首次 launch cookie 保管**：在原 owner 的同步路径中保存真实 cookie 与 Binder，只补首次 claim 的 cookie 证明；其余当前任务、UID、显示、全局快照与历史排除检查保留。它没有注册新的全局 TaskOrganizer，也不凭同 UID 或历史 JSON 接管任务。
+### Notes 观测与恢复后的展示
 
-017 相对最终 016 JAR 编译 5 个声明的源文件家族，产生 17 个类文件；另对两个原类执行固定 preimage/output 的 ASM 变换。最终保留原有 2,704 个类，其中 2,701 个字节不变，最终 JAR 共 2,719 个类。严格 NPU、模型、GPU、selector、checkpoint 和已有原生 payload 的字节保持不变。
+`NotallyPreProofStability` 在调用昂贵的窗口 RPC 前校验当前自有 VD 的几何信息。进入动画中已越出当前 viewport 的窗口提前作为陈旧观测丢弃；正常 inset、IME 缩小窗口和有效旋转场景保留。当前 display、窗口种类、边界与所有权检查继续有效。
 
-## 目录与来源
+原 16 秒 capture 预算和 1 秒 Graph 读取保留量没有放宽。临时 Graph 的关闭责任及原操作所有权保持不变。`GeneralAppRecoveredPresentation` 仅在原恢复结果已确定后更新旧“资源未知”展示，原业务错误仍被保留。
 
-- `source/src/`：54 个已拥有的 Java 源文件，包含 GPU、HIA/NPU 接口、配置、Session、后台任务归属与有限工具工作流。
-- `source/assets/hcsn/`：epoch 1 权重。SHA256 为 `cf801d92029d8d346abf6cd53b22356f80ce48cff913738292f02db0a2a1aced`。
-- `native/qnn/`：017 使用的严格 JNI 和 graph/control 实现源码及 HOST 测试；QNN SDK 头文件和库由授权环境另外提供。
-- `native/hia/`：实际 HIA 张量边界 canonical program、生成器、JNI 包装与链接脚本。它是数值边界校验器。
-- `tools/017/`：本次两个精确 ASM 补丁、反向保存校验器、private lambda 闭包校验器及增量 JAR 重建脚本。
-- `qualification/017/`：Notes、Session、虚拟显示和严格 NPU 的实际类 HOST 回归；默认公开运行 288 项检查。
-- `core/`、`qualification/android/`、`qualification/tests/`：原有数值参考、权重编辑和历史资格源码，保留其自身版本含义。
-- `PUBLIC_SOURCE_MANIFEST.json`：公开文件与冻结源字节的逐文件关系；所有公开化变换单独标识。
-- `ARTIFACTS_017.json`：不含设备私有内容的最终产物、来源和完整 HOST 资格摘要。
-- `BUILD_INPUTS_017.json`、`BUILD_017.md`：精确依赖 digest、构建步骤与可复现范围。
+### JD 认证浮层的一次关闭
 
-`core/SOURCE.json` 保留数值核与编辑器的上游仓库、固定提交和来源说明。本次没有把其他 HIA 研究分支混入 mobile 分支。
+`GeneralAppHcsnJdQuery` 与 `controller/018/ordinary_hcsn_jd_workflow.py` 增加当前认证浮层的受约束关闭路径。只有原身份、当前观测与唯一可点击关闭节点满足条件时，HCSN 的当前建议才进入原 dispatcher。登录绕过、支付授权和新的动作权限没有被加入。需要登录才能完成的业务仍受原拒绝条件约束。
 
-## 验证：各层分别计数
+### Flight 的同事务扫描合并
 
-| 验证 | 结果和范围 |
+`BackgroundDisplayBroker` 在首个 public prepare 请求中去掉三处有边界的重复 wrapper 扫描，保留入口完整检查、dispatchGate 中最终完整检查、原两段 owned pre-dispatch 校验，以及最终 ActivityInfo 一致性比较。任何 guard 异常仍中止，实际 launch / input 前后的观察不会跨边界复用。
+
+prepare 的 9500 ms 请求预算、lease 与 MonitorRead 鲜度要求保持不变。`GeneralAppPrepareStageTiming` 为同次请求留下有界阶段耗时，并在首个失败处冻结。这一优化通过 HOST 控制流回归；它不等于手机上 9500 ms 的性能保证。
+
+### 原 RESULT 的正常终态接合
+
+`GeneralAppUnadmittedPermissionRecovery` 只处理尚未 admit 的 permission 分支：把原 broker 的真实 RESULT 送回原严格恢复验证路径。精确工具保留原 `GeneralAppCompletedRecovery` 控制流并加入窄桥接；没有伪造新终态、重放 Start、修改原 deadline 或替换失败回执。
+
+### 显式 NPU retire-and-drain 诊断
+
+018 使用一份双入口 JNI 库。旧 `nativeAllocate` 和严格 abort-signal 路径继续存在；新入口 `nativeAllocateRetireAndDrain` 只能通过 v2 selector 明确选择。selector 绑定原 owner、runtime、配置、实际签名 APK、checkpoint、nonce、TTL、provider、receipt schema 与取消模式。两个模式共用已有的一次性 nonce 账本；模式冲突或已消耗 selector 被拒绝。
+
+新模式在取消后永久退休该实例，等原 QNN 调用真实返回后再清理，迟到输出不能提交为有效状态。**它不保证 deadline 到达时原生调用已经返回，也不伪装成 abort-signal。** 严格模式失败不会自动转为新模式；默认业务仍是 GLES，NPU selector 只允许 probe / shadow，`selected_for_business=false`。
+
+016 的普通 App 严格探测曾观测到 abort 支持、finalize signal 不支持、execute signal 支持，并在 signal capability 门前拒绝；那次没有创建图或完成前向。它提供了显式新模式的动机，不是 018 的 NPU 推理成功证据。
+
+## 源码与构建边界
+
+`source/src` 有 **65 份自有 Java 原稿**，每份都与冻结 018 源清单逐一核对。MainActivity、GeneralAppSession、GeneralAppToolWorkflowOrigins 三份公开副本仅保留原有 EOF 空白规范化，原摘要和公开摘要均写入 [PUBLIC_SOURCE_MANIFEST.json](PUBLIC_SOURCE_MANIFEST.json)。
+
+本任务仍有 **8 个已列明的缺原稿 family，共 64 个继承 class**：
+
+- GeneralAppActionPolicy、GeneralAppFlightResult；
+- GeneralAppJdHomeProjection、GeneralAppJdReadOnlyRequest、GeneralAppJdSearchBarNavigation；
+- GeneralAppObservation、GeneralAppReadTaskResult、VlmInputDiagnostic。
+
+本目录不能从零编译完整 App。公开增量构建需要合法取得的冻结 017 JAR；它保存所有未声明变更的父类及上述 64 个缺原稿类。没有将反编译结果伪装成 `GeneralAppObservation.java`，也没有声称所有 App 原始源码已恢复。017 已有的观测和首 cookie 修补由父 JAR 保留。
+
+018 的两个精确字节码工具只作用于已固定前像的 `GeneralAppSession$1.class` 与 `GeneralAppCompletedRecovery.class`。源码编译输出按声明的 class delta 逐个选入，不能把整个编译输出目录覆盖到父 JAR。工具会检查前后摘要、非 private 成员 ABI、旧 synthetic accessor 的语义与引用、未声明 class 的字节不变性。
+
+公开构建得到 **2739 个 class、36 个声明 delta、2703 个父 class 字节不变**。额外公开校验确认 113 个旧 accessor 保持，578 个旧 lambda 及其引用零改号且闭合。该 lambda 检查是本次公开构建的附加校验；没有把 017 专用的四处改号断言用于 018。
+
+## 资格结果的口径
+
+完整私有 HOST 冻结记录绑定最终 018 JAR：**1322 项当前检查 + 82 项旧基线对照 = 1404 项**；另列 **98 项运行配置检查**。原 017 的 668 项核心及 22 项对照在最终 018 上已覆盖。已重新执行的 236 项被复用计数，不再重复相加。
+
+这些数量含 Java 断言、字节码检查、selector 案例与合成 callback 格式样本，不是 1404 个真实 Android 业务流程。Flight 的关键方法来自最终 JAR，但 Binder、guard、时钟和 effect 端口是显式 HOST 夹具。完整统计与作用范围见 [ARTIFACTS_018.json](ARTIFACTS_018.json)。
+
+公开入口及结果见 [BUILD_018.md](BUILD_018.md) 和 [PUBLICATION_VALIDATION.json](PUBLICATION_VALIDATION.json)：
+
+| 公开核对 | 范围 |
 | --- | --- |
-| 原完整 017 HOST 资格 | 668 项当前候选检查 + 22 项旧版对照 = **690**；在最终 JAR/APK 上完成 |
-| 本目录公开 HOST 子集 | **288 项**，在同一最终 JAR 上运行；属于上述检查的子集，不能再与 690 相加 |
-| 历史 JD 原始证据回归 | 原有 34 项包含在 690 中；测试源保留，私有原始 fixture 不上传，默认公开 runner 不运行 |
-| CPU 数值资格 | 13 个案例、124 项检查；独立 NumPy 参考与受保护编辑，不执行手机 |
-| 字节复现与 ABI | 原 017 重建 JAR/APK 字节一致；公开重建脚本另核对整个 JAR digest、两个 ASM 的反向保存与 lambda 调用闭包 |
-| 手机业务验收 | Notes 最新失败为 `SocketTimeoutException`；Flight 停于 monitor 读取截止；业务成功与前台隔离必须以各自真实运行证明 |
+| JAR 重建 | 完整输出与冻结 018 逐字节相同，不是只比较方法名 |
+| ARM64 JNI 重建 | 85352 B，8 个导出入口，16 KiB LOAD 对齐，与冻结双模式库逐字节相同；没有加载该库 |
+| Java 默认 HOST 回归 | 626 项当前检查、59 项旧 Flight 对照；其中 Flight 60 项使用明确标注的 HOST 端口，其他正常 runtime 组核对实际 JAR class 来源 |
+| native HOST 回归 | 101 项严格控制 + 24 项 JNI 生命周期 + 399 项退休/清理，共 524 项；合成 QNN callback，不加载 QNN 运行时 |
+| JD Python consumer | 100 项认证路径 + 110 项节点路径；原有测试函数 AST 保持，私有输入以参数提供，不随仓库发布 |
 
-运行数值资格需要 Python 3 和 NumPy，输出目录必须尚不存在：
+这些公开检查是各自资格的可复跑子集或单独原生断言，不与完整 1404 再相加。私有 JD、terminal 和原 NPU 失败回执夹具不发布。历史 CPU 数值结果及 HIA 生成器仍保留原标识，未把本次未执行的历史测试计为新的 018 通过。
 
-```sh
-python3 core/qualify.py --model core/authored_base_v1/weights.bin --output /tmp/hepta-hcsn-cpu-check
-```
+## 主屏并发的具体限制
 
-公开 HOST 回归和增量构建命令见 [BUILD_017.md](BUILD_017.md)。它们不会启动手机、JNI 或 QNN。fixture 中的任务、时钟和 Android 对象用于验证边界，不构成原生 App 任务成功证据。
+稳定存在的无关主屏任务并非一律阻止后台准入，但当前 fence 仍要求读取期间的物理状态一致。旋转、尺寸或屏状态变化可触发 `PUBLIC_AUDIT_PHYSICAL_STATE_CHANGED_DURING_READ`；focus、AM、WM、Recents 读取不一致，也可能经 `PublicOwnGroupPhysicalFence.captureCurrentHistory` 与 `InitializationFocusProbe` 拒绝。
 
-## 源码完整性与构建限制
+“agent 不得向主屏注入输入”已经由自有 VD 绑定来限制；“用户可任意同时改变主屏且后台任务永不中断”尚未被证明。018 没有顺带放宽这些策略，也没有放宽 owned VD、UID、真实 token 或当前观察鲜度。
 
-这仍是现有应用的源码覆盖层。已审计的缺原始源码清单包含 **8 个类家族、64 个类**：`GeneralAppActionPolicy`、`GeneralAppFlightResult`、`GeneralAppJdHomeProjection`、`GeneralAppJdReadOnlyRequest`、`GeneralAppJdSearchBarNavigation`、`GeneralAppObservation`、`GeneralAppReadTaskResult`、`VlmInputDiagnostic`。017 对其中 63 个类保留 016 原字节，对 `GeneralAppObservation.class` 使用声明的精确变换。
+## 目录入口
 
-本次 `ProfileOwnedTask.class` 的变化也只提供原类 ASM 变换，没有声称恢复其 Java 原稿。上述清单是已核对的缺源范围，不能用来证明整个应用的源码已经完备。本目录没有伪造 `GeneralAppObservation.java` 或 `ProfileOwnedTask.java`。
+- [BUILD_018.md](BUILD_018.md)：公开重建与资格命令、外部依赖和私有夹具边界。
+- `source/src/org/trillionnium/hepta/`：HCSN、HIA、策略及 Android 自有源码。
+- `source/assets/hcsn/`：自有 4092 参数权重及 NPU artifact 摘要元数据。
+- `native/qnn/source/`：自有 C 图、JNI、取消与清理代码；`native/qnn/build_arm64.py` 为参数化重建入口。
+- `native/hia/`：已有自有 HIA 程序、JNI 和生成器。
+- `tools/018/`：精确变换、class 闭合检查、源码核对与一次性 selector 生成器。
+- `qualification/018/`：公开测试源码、合成端口与需要外部私有夹具的测试源码。
+- `controller/018/`：与原 API 接合的 JD consumer，不是独立完整手机 controller。
 
-增量重建需要授权环境中的最终 016 JAR、固定 Java/Android 编译依赖。完整 APK 构建还需要未随本目录分发的既有 Android 资源、D8/SDK、依赖与原生 payload。因此不能把本目录描述为完整从源码自举的 APK，也不能仅凭 HOST 通过将其标记为 production ready。
+018 之前的复现应 checkout 017 提交 `67fb8de3137f1a30db3263fd12be750036d8225f` 后使用 [BUILD_017.md](BUILD_017.md)。当前树的共享源码已经更新为 018，不能拿旧 017 配方配新源码声称重建 017。
 
-## 后台执行与结果核验
-
-目标 App 使用明确的用户和虚拟显示。执行前仍核验当前任务、完整最近任务及归属；主屏上的无关任务可在已证明隔离的情况下并存。同一用户、同一目标 App 的物理屏任务不能被自动拉走或重新挂载。新 cookie/清理修复没有取消这条约束。
-
-每次工具效果都需要新观察与归属证明。笔记保存需要重新打开核验，航班与商品查询需要检查真实结果字段。行政恢复、资源清理、模型 forward 和候选动作输出分别记录，均不能代替业务目标完成。下单付款等有实际外部影响的任务还需要具体授权和明确的提交边界。
+本次 fresh main 读到 `8f76f94205906ce70aeb6d8c558cb5b1524d609b`，与此前 HCSN/Cell 核对的同一提交一致；没有新的相关 tree/blob 变化可并入，也没有把 NDU 更新当作移动模型训练。公开范围只在现有 mobile 分支；SDK 第三方二进制、APK、SO、签名材料、原始 phone UI 和完整私有回执均不进入本次提交。

@@ -13,6 +13,14 @@
 
 #define MODEL_SHA "cf801d92029d8d346abf6cd53b22356f80ce48cff913738292f02db0a2a1aced"
 #define QNN_BUILD "v2.37.0.250724175447_124859"
+/* Mode is immutable and chosen by a distinct JNI allocator, never capabilities. */
+enum CancellationMode {CM_ABORT_SIGNAL=0,CM_RETIRE_DRAIN=1};
+static int cancellation_mode_valid(enum CancellationMode m) {
+  return m==CM_ABORT_SIGNAL||m==CM_RETIRE_DRAIN;
+}
+static const char *cancellation_mode_name(enum CancellationMode m) {
+  return m==CM_ABORT_SIGNAL?"abort-signal":m==CM_RETIRE_DRAIN?"retire-and-drain":"invalid";
+}
 enum Phase {PH_ALLOCATED,PH_OPENING,PH_READY,PH_EXECUTING,PH_FAILED,PH_CLOSING,PH_CLOSED};
 static const char *phase_name(enum Phase p) {
   static const char *names[]={"allocated","opening","ready","executing","failed","closing","closed"};
@@ -23,7 +31,7 @@ typedef struct {
   uint64_t id,call_id,deadline,op_deadline,started,finished;
   unsigned refs;
   uid_t uid;pid_t pid,owner_tid;pthread_t owner,watchdog;
-  enum Phase phase;
+  enum Phase phase;enum CancellationMode cancellation_mode;int cancellation_admitted;
   int active,closing,watchdog_live,watchdog_stop,cancel_requested,deadline_expired;
   int qnn_active,triggering,trigger_attempted,trigger_succeeded,qnn_returned,trigger_error;
   unsigned trigger_attempts;uint64_t qnn_sequence,trigger_sequence,trigger_rc;
@@ -39,7 +47,7 @@ typedef struct {
 } NativeHandle;
 typedef struct {
   uint64_t id,call_id,deadline,op_deadline,started,finished;
-  uid_t uid;pid_t pid,owner_tid,caller_tid;enum Phase phase;
+  uid_t uid;pid_t pid,owner_tid,caller_tid;enum Phase phase;enum CancellationMode cancellation_mode;
   int active,cancel_requested,deadline_expired,qnn_returned,trigger_attempted,trigger_succeeded;
   int triggering,trigger_error;unsigned trigger_attempts;uint64_t trigger_rc;
 } Snapshot;
@@ -76,7 +84,7 @@ static void take_snapshot_locked(NativeHandle *h,Snapshot *s,uint64_t finish) {
   s->deadline_expired=h->deadline_expired;s->qnn_returned=h->qnn_returned;
   s->trigger_attempted=h->trigger_attempted;s->trigger_succeeded=h->trigger_succeeded;
   s->triggering=h->triggering;s->trigger_attempts=h->trigger_attempts;s->trigger_rc=h->trigger_rc;
-  s->trigger_error=h->trigger_error;
+  s->trigger_error=h->trigger_error;s->cancellation_mode=h->cancellation_mode;
 }
 static void drop_reference(NativeHandle *h) {
   pthread_mutex_lock(&registry_mutex);
@@ -93,7 +101,7 @@ static void *watch_deadline(void *arg) {
   while(!h->watchdog_stop){
     uint64_t now=boot_ms();
     if(!now||now>=h->op_deadline){h->deadline_expired=1;h->cancel_requested=1;}
-    if(h->cancel_requested&&h->qnn_active&&h->signal&&!h->triggering&&
+    if(h->cancellation_mode==CM_ABORT_SIGNAL&&h->cancel_requested&&h->qnn_active&&h->signal&&!h->triggering&&
        h->trigger_sequence!=h->qnn_sequence){
       Qnn_SignalHandle_t signal=h->signal;uint64_t seq=h->qnn_sequence;
       h->triggering=1;h->trigger_attempted=1;h->trigger_attempts++;
@@ -106,6 +114,13 @@ static void *watch_deadline(void *arg) {
       pthread_cond_broadcast(&registry_changed);
     }
     if(h->watchdog_stop)break;
+    if(h->cancellation_mode==CM_RETIRE_DRAIN&&h->cancel_requested){
+      /* No abort exists here. Only the original call's real return and
+       * finish_operation may stop this watchdog and permit resource release. */
+      pthread_cond_broadcast(&registry_changed);
+      while(!h->watchdog_stop)pthread_cond_wait(&registry_changed,&registry_mutex);
+      continue;
+    }
     struct timespec until;if(clock_gettime(CLOCK_MONOTONIC,&until)){h->cancel_requested=1;break;}
     until.tv_nsec+=1000000;if(until.tv_nsec>=1000000000){until.tv_sec++;until.tv_nsec-=1000000000;}
     (void)pthread_cond_timedwait(&registry_changed,&registry_mutex,&until);
@@ -125,7 +140,7 @@ static int operation_continue(NativeHandle *h) {
 }
 static int begin_operation(NativeHandle *h,uint64_t deadline,enum Phase expected,enum Phase active) {
   pthread_mutex_lock(&registry_mutex);uint64_t now=boot_ms();
-  if(!now||deadline<=now||deadline>h->deadline||h->deadline<=now||h->phase!=expected||
+  if(!cancellation_mode_valid(h->cancellation_mode)||!now||deadline<=now||deadline>h->deadline||h->deadline<=now||h->phase!=expected||
      h->active||h->closing||h->cancel_requested||!pthread_equal(h->owner,pthread_self())){
     pthread_mutex_unlock(&registry_mutex);set_error(h,"ADMISSION_REJECTED","operation_begin",0);return 0;
   }
@@ -142,7 +157,9 @@ static int enter_qnn_call(NativeHandle *h) {
   if(!operation_continue(h))return 0;
   pthread_mutex_lock(&registry_mutex);
   uint64_t now=boot_ms();if(!now||now>=h->op_deadline){h->cancel_requested=1;h->deadline_expired=1;}
-  if(h->cancel_requested||h->qnn_active||h->triggering||!h->signal){
+  int signal_custody=h->cancellation_mode==CM_ABORT_SIGNAL?h->signal!=NULL:
+    h->cancellation_mode==CM_RETIRE_DRAIN&&h->signal==NULL&&h->cancellation_admitted;
+  if(h->cancel_requested||h->qnn_active||h->triggering||!signal_custody){
     pthread_mutex_unlock(&registry_mutex);set_error(h,"SIGNAL_CUSTODY_REJECTED","qnn_enter",0);return 0;}
   h->qnn_sequence++;h->qnn_active=1;h->qnn_returned=0;
   pthread_cond_broadcast(&registry_changed);pthread_mutex_unlock(&registry_mutex);return 1;
@@ -186,7 +203,10 @@ static void failure(const char *stage,const char *why) {
 }
 static int native_graph_continue(void){return building_handle&&operation_continue(building_handle);}
 static void common_json(Json *j,const char *kind,int passed,const char *error,const Snapshot *s) {
-  jp(j,"{\"schema\":\"hepta.hcsn-qnn-native.v1\",\"kind\":");js(j,kind);
+  jp(j,"{\"schema\":");js(j,s->cancellation_mode==CM_RETIRE_DRAIN?
+    "hepta.hcsn-qnn-native-retire-drain.v1":"hepta.hcsn-qnn-native.v1");jp(j,",\"kind\":");js(j,kind);
+  jp(j,",\"cancellation_mode\":");js(j,cancellation_mode_name(s->cancellation_mode));
+  jp(j,",\"signal_abort_enabled\":%s,\"deadline_guarantees_call_return\":false",jb(s->cancellation_mode==CM_ABORT_SIGNAL));
   jp(j,",\"passed\":%s,\"error\":",jb(passed));js(j,error&&error[0]?error:NULL);
   jp(j,",\"handle_id\":%" PRIu64 ",\"call_id\":%" PRIu64 ",\"uid\":%lu,\"euid\":%lu,\"pid\":%ld,"
        "\"owner_tid\":%ld,\"caller_tid\":%ld,\"task_deadline_ms\":%" PRIu64 ","
@@ -195,11 +215,12 @@ static void common_json(Json *j,const char *kind,int passed,const char *error,co
      (long)s->owner_tid,(long)s->caller_tid,s->deadline,s->op_deadline,s->started,s->finished);
   js(j,phase_name(s->phase));
   jp(j,",\"cancel_requested\":%s,\"active_call\":%s,\"deadline_expired\":%s,"
-       "\"compute\":\"npu\",\"provider\":\"qnn-htp-private-2.37\","
+       "\"compute\":\"npu\",\"provider\":\"%s\","
        "\"weights_sha256\":\"" MODEL_SHA "\",\"edit_epoch\":1,\"parameter_count\":4092,"
        "\"quantization\":\"fp32-weights-to-fp16-rne-stable-sigmoid-v1\","
        "\"clock\":\"CLOCK_BOOTTIME-ms\",\"model_state_committed\":false,\"action_dispatched\":false,"
        "\"cpu_fallback\":false,\"production_provider_qualified\":false",
-     jb(s->cancel_requested),jb(s->active),jb(s->deadline_expired));
+     jb(s->cancel_requested),jb(s->active),jb(s->deadline_expired),
+     s->cancellation_mode==CM_RETIRE_DRAIN?"qnn-htp-private-2.37-retire-drain":"qnn-htp-private-2.37");
 }
 #endif

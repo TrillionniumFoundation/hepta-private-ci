@@ -80,6 +80,26 @@ static int acquire_environment(NativeHandle *h) {
   if(setenv("ADSP_LIBRARY_PATH",h->leased_adsp,1))return 0;
   h->environment_held=1;return 1;
 }
+/* Raw capabilities are recorded; unknown/error results are never downgraded. */
+static int admit_cancellation_capabilities(NativeHandle *h) {
+  QNN_INTERFACE_VER_TYPE *a=&h->api;h->cancellation_admitted=0;
+  if(!cancellation_mode_valid(h->cancellation_mode)||!a->propertyHasCapability){
+    set_error(h,"CANCELLATION_MODE_OR_CAPABILITY_API_REJECTED","signal_capability",0);return 0;}
+  if(h->cancellation_mode==CM_ABORT_SIGNAL&&(!a->signalCreate||!a->signalTrigger||!a->signalFree)){
+    set_error(h,"REQUIRED_QNN_FUNCTION_MISSING","function_table",0);return 0;}
+  h->capability_rc[0]=a->propertyHasCapability(QNN_PROPERTY_SIGNAL_SUPPORT_ABORT);
+  h->capability_rc[1]=a->propertyHasCapability(QNN_PROPERTY_GRAPH_SUPPORT_FINALIZE_SIGNAL);
+  h->capability_rc[2]=a->propertyHasCapability(QNN_PROPERTY_GRAPH_SUPPORT_EXECUTE_SIGNAL);
+  h->capabilities_read=1;
+  for(unsigned i=0;i<3;i++){
+    Qnn_ErrorHandle_t rc=h->capability_rc[i];
+    if(h->cancellation_mode==CM_ABORT_SIGNAL&&rc!=QNN_PROPERTY_SUPPORTED){
+      set_error(h,"REQUIRED_ABORT_SIGNAL_UNSUPPORTED","signal_capability",rc);return 0;}
+    if(h->cancellation_mode==CM_RETIRE_DRAIN&&rc!=QNN_PROPERTY_SUPPORTED&&rc!=QNN_PROPERTY_NOT_SUPPORTED){
+      set_error(h,"SIGNAL_CAPABILITY_QUERY_REJECTED","signal_capability",rc);return 0;}
+  }
+  h->cancellation_admitted=1;return 1;
+}
 static int load_backend(NativeHandle *h) {
   if(!acquire_environment(h)){set_error(h,"ENVIRONMENT_LEASE_FAILED","environment",0);return 0;}
   for(unsigned i=0;i<4;i++){
@@ -121,18 +141,12 @@ static int load_backend(NativeHandle *h) {
      !a->backendGetBuildId||!a->deviceCreate||!a->deviceFree||!a->contextCreate||!a->contextFree||
      !a->graphCreate||!a->tensorCreateGraphTensor||!a->backendValidateOpConfig||!a->graphAddNode||
      !a->graphFinalize||!a->graphExecute||!a->profileCreate||!a->profileFree||!a->profileGetEvents||
-     !a->profileGetEventData||!a->profileGetSubEvents||!a->signalCreate||!a->signalTrigger||!a->signalFree){
+     !a->profileGetEventData||!a->profileGetSubEvents){
     set_error(h,"REQUIRED_QNN_FUNCTION_MISSING","function_table",0);return 0;}
   const char *build=NULL;if(!qnn_check(h,"backend_build_id",a->backendGetBuildId(&build))||
       !build||strcmp(build,QNN_BUILD)){set_error(h,"QNN_BUILD_ID_MISMATCH","build_id",0);return 0;}
   snprintf(h->build_id,sizeof(h->build_id),"%s",build);
-  h->capability_rc[0]=a->propertyHasCapability(QNN_PROPERTY_SIGNAL_SUPPORT_ABORT);
-  h->capability_rc[1]=a->propertyHasCapability(QNN_PROPERTY_GRAPH_SUPPORT_FINALIZE_SIGNAL);
-  h->capability_rc[2]=a->propertyHasCapability(QNN_PROPERTY_GRAPH_SUPPORT_EXECUTE_SIGNAL);
-  h->capabilities_read=1;
-  for(unsigned i=0;i<3;i++)if(h->capability_rc[i]!=QNN_PROPERTY_SUPPORTED){
-    set_error(h,"REQUIRED_ABORT_SIGNAL_UNSUPPORTED","signal_capability",h->capability_rc[i]);return 0;}
-  return operation_continue(h);
+  return admit_cancellation_capabilities(h)&&operation_continue(h);
 }
 static int open_graph(NativeHandle *h,ProfileEvidence *p,double *finalize_ms) {
   if(!load_backend(h))return 0;QNN_INTERFACE_VER_TYPE *a=&h->api;
@@ -141,9 +155,13 @@ static int open_graph(NativeHandle *h,ProfileEvidence *p,double *finalize_ms) {
   OPEN_CALL("backend_create",a->backendCreate(h->log,NULL,&h->backend),h->backend);
   OPEN_CALL("device_create",a->deviceCreate(h->log,NULL,&h->device),h->device);
   OPEN_CALL("context_create",a->contextCreate(h->backend,h->device,NULL,&h->context),h->context);
-  QnnSignal_Config_t config=QNN_SIGNAL_CONFIG_INIT;config.option=QNN_SIGNAL_CONFIG_OPTION_ABORT;
-  const QnnSignal_Config_t *configs[]={&config,NULL};
-  OPEN_CALL("signal_create_abort",a->signalCreate(h->backend,configs,&h->signal),h->signal);
+  if(h->cancellation_mode==CM_ABORT_SIGNAL){
+    QnnSignal_Config_t config=QNN_SIGNAL_CONFIG_INIT;config.option=QNN_SIGNAL_CONFIG_OPTION_ABORT;
+    const QnnSignal_Config_t *configs[]={&config,NULL};
+    OPEN_CALL("signal_create_abort",a->signalCreate(h->backend,configs,&h->signal),h->signal);
+  }else if(h->cancellation_mode!=CM_RETIRE_DRAIN||!h->cancellation_admitted||h->signal){
+    set_error(h,"SIGNAL_CUSTODY_REJECTED","signal_create_policy",0);return 0;
+  }
   OPEN_CALL("graph_create",a->graphCreate(h->context,"hepta_hcsn_4092_fp16_r2_stable_sigmoid",NULL,&h->graph),h->graph);
   h->construction=(FullGraph *)calloc(1,sizeof(FullGraph));
   if(!h->construction){set_error(h,"GRAPH_ALLOCATION_FAILED","construction",0);return 0;}

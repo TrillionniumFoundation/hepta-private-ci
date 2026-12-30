@@ -23,7 +23,7 @@ final class GeneralAppHcsnJdQuery {
     private static final long AGE_MS=1500;
     private static final float SCORE=.5f,MARGIN=.1f;
     private GeneralAppHcsnJdQuery(){}
-    private enum Kind { OBSERVE(20),OPEN_SEARCH(21),TYPE_QUERY(22),SEARCH(21);
+    private enum Kind { OBSERVE(20),OPEN_SEARCH(21),TYPE_QUERY(22),SEARCH(21),DISMISS_AUTHENTICATION(21);
         final int head;Kind(int h){head=h;} }
     private static final class Choice {
         final Kind kind;final GeneralAppObservation.Node node;
@@ -60,6 +60,7 @@ final class GeneralAppHcsnJdQuery {
         private long returnedAt;
         private long dispatchPreparationStarted,dispatchPreparationDeadline;
         private boolean initialReadRecoveryUsed;private JSONObject initialReadRecovery;
+        private boolean authenticationDismissAttempted;
         private boolean homeFrameRecoveryUsed;
         private long homeRecoveryDecisionDeadline;
         private HomeReadAttempt originalHomeRead;
@@ -107,6 +108,18 @@ final class GeneralAppHcsnJdQuery {
                 run.hcsnOpen(originalTask,Math.min(originalTask.taskDeadlineElapsedMillis,SystemClock.elapsedRealtime()+20000));
                 need(CHECKPOINT.equals(adapter.modelSha256())&&adapter.editEpoch()==1,"EDITED_GPU_IDENTITY");gpuReady=true;
                 current=entry;
+                if(current.readOnlyLogin.active){
+                    need(!authenticationDismissAttempted&&forwards==0&&decisions==0&&verifiedInputs==0
+                            &&run.actions==0&&run.modelRounds==0&&pending==null&&returned==null,
+                            "ONE_INITIAL_AUTHENTICATION_DISMISS");
+                    authenticationDismissAttempted=true;
+                    List<Choice> dismiss=authenticationDismisses(current);
+                    need(dismiss.size()==1,"CURRENT_UNIQUE_AUTHENTICATION_DISMISS_REQUIRED");
+                    Selected selected=choose(current,Kind.DISMISS_AUTHENTICATION,dismiss);
+                    dispatch(selected);
+                    current=awaitEffect(entry,current,Kind.DISMISS_AUTHENTICATION);
+                    commit(current);
+                }
                 List<Choice> edit=queries(current);
                 if(edit.isEmpty()){
                     need(current.jdHomeProjection!=null&&current.jdHomeProjection.search!=null
@@ -366,7 +379,7 @@ final class GeneralAppHcsnJdQuery {
 
         private GeneralAppObservation admitInitialRead(GeneralAppObservation initial)throws Exception{
             GeneralAppSession.DispatchGate.UnclaimedBoundary boundary=run.dispatchGate.unclaimedBoundary();
-            try{requireObservation(initial);return initial;}
+            try{requireInitialObservation(initial);return initial;}
             catch(Exception stale){
                 if(!GeneralAppObservation.initialRootRefreshStale(stale)||initialReadRecoveryUsed||gpuReady
                         ||forwards!=0||decisions!=0||verifiedInputs!=0||pending!=null||returned!=null||dispatchInFlight
@@ -395,7 +408,7 @@ final class GeneralAppHcsnJdQuery {
                         .put("serialized_evidence_grants_authority",false);
                 initial.close();GeneralAppObservation fresh=null;boolean keep=false;
                 try(GeneralAppSession.Run.HcsnReadLimit limit=run.boundHcsnRead(this,deadline,boundary)){
-                    fresh=GeneralAppObservation.capture(run);requireObservation(fresh);
+                    fresh=GeneralAppObservation.capture(run);requireInitialObservation(fresh);
                     JSONObject now=fresh.evidence.getJSONObject("window_after");
                     for(String key:new String[]{"display_id","window_id","task_id","parent_task_id","user_id","user_serial","full_uid"})
                         need(prior.getInt(key)==now.getInt(key),"INITIAL_READ_OWNERSHIP_CHANGED");
@@ -420,7 +433,8 @@ final class GeneralAppHcsnJdQuery {
                 try{
                     requireObservation(next);need(next.started>=returnedAt&&!next.id.equals(pending.source.id),"FRESH_EFFECT_OBSERVATION");
                     JSONObject progress=next.readResult.optJSONObject("jd_query_progress");boolean verified;
-                    if(effect==Kind.OPEN_SEARCH)verified=!queries(next).isEmpty()&&next.jdHomeProjection==null;
+                    if(effect==Kind.DISMISS_AUTHENTICATION)verified=!next.readOnlyLogin.active&&!next.authenticationSurface.active;
+                    else if(effect==Kind.OPEN_SEARCH)verified=!queries(next).isEmpty()&&next.jdHomeProjection==null;
                     else if(effect==Kind.TYPE_QUERY)verified=progress!=null
                             &&Boolean.TRUE.equals(progress.opt("literal_query_edit_accepted"))
                             &&Boolean.TRUE.equals(progress.opt("literal_query_readback_verified"))
@@ -448,7 +462,7 @@ final class GeneralAppHcsnJdQuery {
                     .put("numeric_state_committed",true));pending=null;returned=null;
         }
         private Selected choose(GeneralAppObservation view,Kind role,List<Choice> actual)throws Exception{
-            requireObservation(view);need(pending==null&&returned==null&&actual!=null&&!actual.isEmpty()
+            requireDecisionObservation(view,role);need(pending==null&&returned==null&&actual!=null&&!actual.isEmpty()
                     &&actual.size()<=16&&run.modelRounds<run.intent.budget.maxRounds,"BOUNDED_NEW_DECISION");
             long now=SystemClock.elapsedRealtime(),deadline=Math.min(originalTask.taskDeadlineElapsedMillis,view.completed+AGE_MS);
             if(homeRecoveryDecisionDeadline>0)deadline=Math.min(deadline,homeRecoveryDecisionDeadline);
@@ -458,12 +472,12 @@ final class GeneralAppHcsnJdQuery {
             float best=-Float.MAX_VALUE,second=-Float.MAX_VALUE;Choice winner=null;HcsnStep next=null;
             JSONObject winnerEvent=null;JSONArray candidates=new JSONArray();
             for(Choice c:options){
-                requireObservation(view);need(c.kind==role||c.kind==Kind.OBSERVE,"ONE_CURRENT_TYPED_ROLE");
+                requireDecisionObservation(view,role);need(c.kind==role||c.kind==Kind.OBSERVE,"ONE_CURRENT_TYPED_ROLE");
                 need(SystemClock.elapsedRealtime()<deadline,"LATE_CANDIDATE");float[] x=features(view,c,role,actual.size(),now);
                 HcsnStep value=run.hcsnForward(originalTask,x.clone(),parent.clone(),deadline);forwards++;
                 HcsnModel.validateState(value.state);need(value.heads!=null&&value.heads.length==28,"HEAD_SHAPE");
                 for(float f:value.heads)need(HcsnModel.finite(f),"NONFINITE_HEAD");
-                requireObservation(view);need(SystemClock.elapsedRealtime()<deadline&&CHECKPOINT.equals(adapter.modelSha256())
+                requireDecisionObservation(view,role);need(SystemClock.elapsedRealtime()<deadline&&CHECKPOINT.equals(adapter.modelSha256())
                         &&adapter.editEpoch()==1,"LATE_OR_REPLACED_CHECKPOINT");
                 float score=value.heads[c.kind.head]-value.heads[27];need(HcsnModel.finite(score),"NONFINITE_SCORE");
                 JSONObject event=new JSONObject().put("kind","actual_hcsn_numeric_candidate").put("model_run_id",modelRun)
@@ -502,7 +516,7 @@ final class GeneralAppHcsnJdQuery {
             return pending;
         }
         private float[] features(GeneralAppObservation view,Choice c,Kind role,int count,long now)throws Exception{
-            float[] x=new float[32];x[0]=1;x[3]=1;x[role==Kind.OPEN_SEARCH?4:5]=1;
+            float[] x=new float[32];x[0]=1;x[3]=1;x[role==Kind.OPEN_SEARCH||role==Kind.DISMISS_AUTHENTICATION?4:5]=1;
             if(c.node!=null){x[8]=c.node.visible?1:0;x[9]=c.node.enabled?1:0;x[10]=c.node.editable?1:0;
                 x[11]=c.node.clickable?1:0;x[12]=c.node.scrollable?1:0;}
             x[13]=view.grammar().actions.contains("back")?1:0;x[14]=x[15]=x[16]=1;
@@ -577,20 +591,85 @@ final class GeneralAppHcsnJdQuery {
             requireScope();requireOriginState(source,action,modelRun,starting);
         }
         private void requireObservation(GeneralAppObservation view)throws Exception{
+            requireObservation(view,false);
+        }
+        private void requireObservation(GeneralAppObservation view,boolean dismissOnly)throws Exception{
             requireScope();need(view!=null&&view.run==run&&view.graph.run==run&&!view.graph.closed
                     &&view.graph.window.display==resource.display&&Boolean.TRUE.equals(view.evidence.opt("complete"))
                     &&run.task.equals(view.evidence.optString("task_id"))&&owner.ownerSha256.equals(view.evidence.optString("owner_sha256"))
                     &&resource.generation.equals(view.evidence.optString("generation"))&&targetSha.equals(view.evidence.optString("target_sha256"))
                     &&authorizationSha.equals(view.evidence.optString("authorization_sha256"))&&PACKAGE.equals(view.evidence.optString("package"))
-                    &&view.evidence.optInt("physical_input_count",-1)==0&&!view.readOnlyLogin.active,"REAL_OWNED_AX_OBSERVATION");
+                    &&view.evidence.optInt("physical_input_count",-1)==0
+                    &&(!view.readOnlyLogin.active||dismissOnly&&view.readOnlyLogin.readOnly&&view.authenticationSurface.active),
+                    "REAL_OWNED_AX_OBSERVATION");
             GeneralAppSession.LastObservation.Snapshot latest=run.lastObservation.snapshot();
             need(latest!=null&&latest.id.equals(view.id),"NEWER_OBSERVATION_REPLACED_FRAME");view.graph.requireWindowCurrent();
         }
+        private void requireInitialObservation(GeneralAppObservation view)throws Exception{
+            if(view!=null&&view.readOnlyLogin!=null&&view.readOnlyLogin.active){
+                need(authenticationDismisses(view).size()==1,"CURRENT_EXPLICIT_LOGIN_CLOSE_UNAVAILABLE");
+            }else requireObservation(view);
+        }
+        private void requireDecisionObservation(GeneralAppObservation view,Kind role)throws Exception{
+            boolean dismiss=role==Kind.DISMISS_AUTHENTICATION;
+            requireObservation(view,dismiss);
+            if(dismiss)need(view.readOnlyLogin.readOnly&&view.readOnlyLogin.active&&view.authenticationSurface.active,
+                    "CURRENT_AUTHENTICATION_DISMISS_SURFACE_REQUIRED");
+        }
+        private List<Choice> authenticationDismisses(GeneralAppObservation view)throws Exception{
+            requireDecisionObservation(view,Kind.DISMISS_AUTHENTICATION);
+            List<Choice> out=new ArrayList<>();
+            for(GeneralAppObservation.Node n:view.clicks.values())
+                if(authenticationDismissNode(view,n))out.add(choice(view,Kind.DISMISS_AUTHENTICATION,n.id));
+            return out;
+        }
+        private boolean authenticationDismissNode(GeneralAppObservation view,GeneralAppObservation.Node n)throws Exception{
+            if(view==null||n==null||view.graph==null||view.graph.closed
+                    ||view.readOnlyLogin==null||view.authenticationSurface==null
+                    ||!view.readOnlyLogin.readOnly||!view.readOnlyLogin.active||!view.authenticationSurface.active
+                    ||n!=view.graph.nodes.get(n.id)||n!=view.clicks.get(n.id)
+                    ||n.window!=view.graph.window.id||!n.visible||!n.enabled||!n.clickable
+                    ||n.editable||n.password||n.checkable||!n.actions.contains(16)||n.actions.contains(2097152)
+                    ||!"android.widget.Button".equals(n.clazz)||!"关闭".equals(n.description)
+                    ||!n.text.isEmpty()||!n.hint.isEmpty()
+                    ||!"com.jd.lib.login.feature:id/fu".equals(n.resource)
+                    ||!"ordinary_local_navigation".equals(view.risks.get(n.id)))return false;
+            // These role lists come from the current in-process policy objects,
+            // not a retained JSON file. They select a candidate only; dispatch
+            // still performs its original complete frame and fresh input proof.
+            JSONObject read=view.readOnlyLogin.evidence(),auth=view.authenticationSurface.evidence();
+            if(!"hepta.read-only-authentication-restriction.v1".equals(read.optString("schema"))
+                    ||!"hepta.ordinary-authentication-surface-restriction.v1".equals(auth.optString("schema"))
+                    ||!Boolean.TRUE.equals(read.opt("original_read_only_task_matched"))
+                    ||!Boolean.TRUE.equals(read.opt("authentication_page"))
+                    ||!Boolean.TRUE.equals(auth.opt("authentication_page"))
+                    ||!owner.ownerSha256.equals(read.optString("owner_sha256"))
+                    ||!owner.ownerSha256.equals(auth.optString("owner_sha256"))
+                    ||!view.graph.sha256.equals(read.optString("graph_sha256"))
+                    ||!view.graph.sha256.equals(auth.optString("graph_sha256"))
+                    ||!view.graph.window.set.sha256.equals(read.optString("window_set_sha256"))
+                    ||!view.graph.window.set.sha256.equals(auth.optString("window_set_sha256"))
+                    ||!run.task.equals(auth.optString("task_id"))||!resource.generation.equals(auth.optString("generation"))
+                    ||!authorizationSha.equals(auth.optString("authorization_sha256"))
+                    ||!targetSha.equals(auth.optString("target_sha256"))||!PACKAGE.equals(auth.optString("package"))
+                    ||auth.optInt("display_id",-1)!=resource.display||auth.optInt("window_id",-1)!=view.graph.window.id
+                    ||auth.optInt("task_id_android",-1)!=view.graph.window.task
+                    ||!onlyDismiss(read,n.id)||!onlyDismiss(auth,n.id))return false;
+            JSONArray denied=read.optJSONArray("denied_authentication_nodes");
+            if(denied==null)return false;
+            for(int i=0;i<denied.length();i++)if(n.id.equals(denied.optString(i)))return false;
+            return true;
+        }
+        private boolean onlyDismiss(JSONObject policy,String node){
+            JSONArray ids=policy.optJSONArray("observed_dismiss_nodes");
+            return ids!=null&&ids.length()==1&&node.equals(ids.optString(0));
+        }
         private Choice choice(GeneralAppObservation view,Kind role,String id)throws Exception{
-            requireObservation(view);GeneralAppObservation.Node n=(role==Kind.TYPE_QUERY?view.edits:view.clicks).get(id);
+            requireDecisionObservation(view,role);GeneralAppObservation.Node n=(role==Kind.TYPE_QUERY?view.edits:view.clicks).get(id);
             need(n!=null&&n==view.graph.nodes.get(id)&&n.visible&&n.enabled&&!n.password&&n.window==view.graph.window.id
                     &&view.labels.labels.containsKey(id)&&n.actions.contains(role==Kind.TYPE_QUERY?2097152:16)
                     &&(role==Kind.TYPE_QUERY?n.editable:"ordinary_local_navigation".equals(view.risks.get(id))),"ACTUAL_ALLOWED_NODE");
+            if(role==Kind.DISMISS_AUTHENTICATION)need(authenticationDismissNode(view,n),"CURRENT_EXPLICIT_AUTHENTICATION_DISMISS_ONLY");
             return new Choice(role,n);
         }
         private List<Choice> queries(GeneralAppObservation view)throws Exception{
@@ -648,6 +727,7 @@ final class GeneralAppHcsnJdQuery {
                     .put("checkpoint_sha256",CHECKPOINT).put("edit_epoch",1)
                     .put("checkpoint_provenance","locally-authored-and-weight-edited; no upstream pretrained checkpoint")
                     .put("actual_gpu_forward_calls",forwards).put("typed_numeric_decisions",decisions)
+                    .put("authentication_dismiss_attempted",authenticationDismissAttempted).put("authentication_performed",false)
                     .put("verified_input_effects",verifiedInputs).put("state_sha256",HcsnModel.floatHash(state))
                     .put("numeric_branch_pending",pending!=null).put("pending_branch_committed",false)
                     .put("initial_read_recovery",initialReadRecovery==null?JSONObject.NULL:initialReadRecovery)
@@ -657,7 +737,9 @@ final class GeneralAppHcsnJdQuery {
                     .put("input_permission_from_original_dispatch",true).put("main_display_input",false)
                     .put("language_model_generated_parameters",false).put("general_language_model_claimed",false)
                     .put("external_model_used",false).put("old_llm_used",false)
-                    .put("error",error==null?JSONObject.NULL:error);
+                    .put("error",error==null?JSONObject.NULL:error)
+                    .put("failure_code",error==null?JSONObject.NULL:failureCode(error))
+                    .put("user_message",failureMessage(failureCode(error))==null?JSONObject.NULL:failureMessage(failureCode(error)));
         }
         JSONObject writeTerminal(String error)throws Exception{
             need(!terminalWritten,"ONE_TERMINAL_RECORD");JSONObject terminal=evidence(error);
@@ -682,5 +764,16 @@ final class GeneralAppHcsnJdQuery {
     }
     private static String hash(String value){return MobiMindContract.sha(value.getBytes(StandardCharsets.UTF_8));}
     private static JSONArray array(float[] values)throws Exception{JSONArray out=new JSONArray();for(float v:values)out.put((double)v);return out;}
-    private static void need(boolean ok,String why){if(!ok)throw new IllegalStateException("HCSN_JD_"+why);}
+    static String failureCode(String error){
+        if(error==null)return null;int split=error.indexOf('\n');
+        return split<0?error:error.substring(0,split);
+    }
+    static String failureMessage(String code){
+        return "HCSN_JD_CURRENT_EXPLICIT_LOGIN_CLOSE_UNAVAILABLE".equals(code)
+                ?"京东后台工作配置停在登录页，无法继续访客搜索。":null;
+    }
+    private static void need(boolean ok,String why){
+        if(!ok){String code="HCSN_JD_"+why,message=failureMessage(code);
+            throw new IllegalStateException(code+(message==null?"":"\n"+message));}
+    }
 }

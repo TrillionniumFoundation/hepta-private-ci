@@ -30,7 +30,8 @@ public final class HcsnLocalInferenceAdapter implements LocalInference {
         CurrentTask original;
         HcsnGpuForward gpu;
         HiaCheckedHcsnProvider.Bound hia;
-        volatile HcsnQnnAppDiagnostic npu;
+        volatile HcsnQnnAppDiagnostic npu; // Retained original binding ABI; aliases the strict producer only.
+        volatile HcsnQnnDiagnosticSelection diagnostic;
         boolean hiaInitializationAttempted,hiaLoaded;
         File directory;
         boolean initializationAttempted,closeAttempted,glCleanupKnown=true,ready;
@@ -182,8 +183,9 @@ public final class HcsnLocalInferenceAdapter implements LocalInference {
         loadNativeHia(new File(context.getApplicationInfo().nativeLibraryDir,"libhepta_hia_tensor.so"));
         value.hiaLoaded=true;
         current(value,exact,absoluteDeadlineElapsedMillis);
-        value.npu=HcsnQnnAppDiagnostic.admitted(context,exact,bindNpuTask(value,exact),model,
+        value.diagnostic=HcsnQnnDiagnosticSelection.admitted(context,exact,bindNpuTask(value,exact),model,
                 value.directory,identity(value),absoluteDeadlineElapsedMillis);
+        value.npu=value.diagnostic==null?null:value.diagnostic.strictDiagnostic();
         current(value,exact,absoluteDeadlineElapsedMillis);
         value.initializationAttempted=true;value.glCleanupKnown=false;
         long began=SystemClock.elapsedRealtime();
@@ -197,9 +199,9 @@ public final class HcsnLocalInferenceAdapter implements LocalInference {
         float[] input=new float[32];input[31]=1.0f;float[] state=HcsnModel.initialState();
         HcsnStep probe=value.hia.step(input,state,absoluteDeadlineElapsedMillis);
         current(value,exact,absoluteDeadlineElapsedMillis);
-        if(value.npu!=null){
-            value.npu.open(absoluteDeadlineElapsedMillis);
-            value.npu.compare(input,state,probe,absoluteDeadlineElapsedMillis,true);
+        if(value.diagnostic!=null){
+            value.diagnostic.open(absoluteDeadlineElapsedMillis);
+            value.diagnostic.compare(input,state,probe,absoluteDeadlineElapsedMillis,true);
             current(value,exact,absoluteDeadlineElapsedMillis);
         }
         JSONObject record=identity(value).put("stage","ready_after_actual_gpu_probe")
@@ -224,7 +226,7 @@ public final class HcsnLocalInferenceAdapter implements LocalInference {
         HcsnModel.validateInput(input);HcsnModel.validateState(parent);long began=SystemClock.elapsedRealtime();
         HcsnStep next=value.hia.step(input,parent,absoluteDeadlineElapsedMillis);
         current(value,exact,absoluteDeadlineElapsedMillis);
-        if(value.npu!=null)value.npu.compare(input,parent,next,absoluteDeadlineElapsedMillis,false);
+        if(value.diagnostic!=null)value.diagnostic.compare(input,parent,next,absoluteDeadlineElapsedMillis,false);
         current(value,exact,absoluteDeadlineElapsedMillis);int sequence=++value.forwards;
         JSONObject record=identity(value).put("stage","gpu_forward_completed").put("sequence",sequence)
                 .put("began_elapsed_ms",began).put("completed_elapsed_ms",SystemClock.elapsedRealtime())
@@ -238,7 +240,7 @@ public final class HcsnLocalInferenceAdapter implements LocalInference {
     @Override public void cancelTask(){
         Binding value=binding;if(value!=null){
             value.cancelled=true;value.lease.cancel();
-            HcsnQnnAppDiagnostic npu=value.npu;
+            HcsnQnnDiagnosticSelection npu=value.diagnostic;
             if(npu!=null)try{npu.cancel();}
             catch(Exception failure){throw new IllegalStateException("original App NPU cancellation did not drain",failure);}
         }
@@ -252,7 +254,7 @@ public final class HcsnLocalInferenceAdapter implements LocalInference {
         try{
             value.lease.endRequests();
             Exception npuCleanupFailure=null;
-            if(value.npu!=null)try{value.npu.close();}catch(Exception failure){npuCleanupFailure=failure;}
+            if(value.diagnostic!=null)try{value.diagnostic.close();}catch(Exception failure){npuCleanupFailure=failure;}
             if(value.gpu!=null&&!value.closeAttempted){value.closeAttempted=true;value.gpu.close();value.glCleanupKnown=true;}
             if(npuCleanupFailure!=null)throw npuCleanupFailure;
             if(!value.glCleanupKnown)throw new IllegalStateException("HCSN EGL/GL cleanup remains unknown");
@@ -263,7 +265,7 @@ public final class HcsnLocalInferenceAdapter implements LocalInference {
                     .put("model_slot_release_permitted_by_cleanup",true)
                     .put("native_hia_tensor_guard",hiaEvidence(value))
                     .put("ended_elapsed_ms",SystemClock.elapsedRealtime());
-                if(value.npu!=null)completed.put("npu_diagnostic_cleanup",value.npu.cleanupEvidence());
+                if(value.diagnostic!=null)completed.put("npu_diagnostic_cleanup",value.diagnostic.cleanupEvidence());
                 value.cleanupReceipt=completed.toString().getBytes(StandardCharsets.UTF_8);
             }
             File receipt=new File(evidenceDirectory(value),"GPU-CLEANUP.json");

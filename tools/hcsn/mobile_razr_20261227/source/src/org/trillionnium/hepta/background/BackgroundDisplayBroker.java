@@ -469,6 +469,9 @@ public final class BackgroundDisplayBroker {
     }
 
     private byte[] perform(BrokerProtocol.Request r) throws Exception {
+        final boolean fusedPrepareGuards=config.generalAppLease&&config.publicOwnGroupScope!=null
+                &&config.profileTarget!=null&&"prepare".equals(r.operation);
+        publicPolicyFailures.beginPrepare(fusedPrepareGuards,r.requestId,r.deadline,SystemClock.elapsedRealtime());
         publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.entryPhase(r.operation));
         boolean dispatched = false;
         if(config.profileTarget!=null){activeProfileRequest=r;profileWindow=null;profileWindowRequest=null;
@@ -501,7 +504,7 @@ public final class BackgroundDisplayBroker {
             if(r.generalVisual!=null&&r.generalVisual.commit())requireGeneralVisualCommitEntry(r);
             else{
                 long entryGuardBegan=generalWindowRpcTiming.beginStage(GeneralAppWindowRpcTiming.ENTRY_GUARD);boolean entryGuardReturned=false;
-                try{guard(r, false);entryGuardReturned=true;}
+                try{guard(r, fusedPrepareGuards);entryGuardReturned=true;}
                 finally{generalWindowRpcTiming.endStage(GeneralAppWindowRpcTiming.ENTRY_GUARD,entryGuardBegan,entryGuardReturned);}
             }
             if(r.generalPermission!=null){
@@ -587,7 +590,9 @@ public final class BackgroundDisplayBroker {
                 }
             } else if(config.profileTarget!=null&&"prepare".equals(r.operation)) {
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_GUARD);
-                guard(r,true);
+                // The same entry already read policy, installation and active VD.
+                // Only pure request-sequence checks intervene; no launch or input.
+                if(!fusedPrepareGuards)guard(r,true);
                 if(profileOwnedTask!=null||profilePreparing)throw new BrokerProtocol.Refusal("PROFILE_LAUNCH_ALREADY_ATTEMPTED");
                 if(r.controllerUi!=null){
                     publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_CONTROLLER_BIND);
@@ -935,7 +940,10 @@ public final class BackgroundDisplayBroker {
             awaitCleanup(Math.max(1, Math.min(cleanupBudgetMs(), r.deadline - SystemClock.elapsedRealtime())));
             serve = false;
             return response(r, false, code(error), dispatched);
-        } finally {if(config.profileTarget!=null)activeProfileRequest=null;}
+        } finally {
+            publicPolicyFailures.finishPrepare(r.requestId,SystemClock.elapsedRealtime());
+            if(config.profileTarget!=null)activeProfileRequest=null;
+        }
     }
 
     private void guard(BrokerProtocol.Request r, boolean active) throws Exception {
@@ -1126,8 +1134,12 @@ public final class BackgroundDisplayBroker {
     private boolean launchProfile(BrokerProtocol.Request r)throws Exception{return launchProfile(r,false);}
     private boolean launchProfile(BrokerProtocol.Request r,boolean initialization)throws Exception {
         if(config.generalAppLease)generalProfileLaunchAttempted=true;
+        final boolean fusedPrepareGuards=initialization&&config.generalAppLease
+                &&config.publicOwnGroupScope!=null&&config.profileTarget!=null;
         publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PROFILE_LAUNCH_GUARD);
-        guard(r,true);
+        // The dispatchGate path below still performs the complete current guard
+        // before any task operation; only in-memory intent/options precede it.
+        if(!fusedPrepareGuards)guard(r,true);
         if(profileOwnedTask!=null||contactsReadOnlyGroup!=null)throw new BrokerProtocol.Refusal("PROFILE_LAUNCH_ALREADY_ATTEMPTED");
         publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PROFILE_INTENT_AND_OPTIONS);
         final ProfileTaskPolicy.Activity initial=profileReadback.activity;
@@ -1165,9 +1177,15 @@ public final class BackgroundDisplayBroker {
             publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PROFILE_BEFORE_DISPATCH);
             if(config.generalAppLease&&!initialization)prepareGeneralProfileDispatch(r,initial);
             else{
-                guard(r,true);
-                if(!initial.same(profileReadback.activity))throw new BrokerProtocol.Refusal("PROFILE_ACTIVITY_INFO_CHANGED");
+                if(!fusedPrepareGuards){
+                    guard(r,true);
+                    if(!initial.same(profileReadback.activity))throw new BrokerProtocol.Refusal("PROFILE_ACTIVITY_INFO_CHANGED");
+                }
+                // beforeDispatch retains both original platform.guard calls.
+                // Check ActivityInfo after its final fresh guard, before launch.
                 profileOwnedTask.beforeDispatch();
+                if(fusedPrepareGuards&&!initial.same(profileReadback.activity))
+                    throw new BrokerProtocol.Refusal("PROFILE_ACTIVITY_INFO_CHANGED");
             }
             profileRequestDispatched=true;effectInFlight=true;
             try{
@@ -4611,6 +4629,13 @@ public final class BackgroundDisplayBroker {
             RESPONSE_ADMISSION_RECHECK,RESPONSE_FIELDS,RESPONSE_PROFILE_FIELDS,RESPONSE_SERIALIZE
         }
         private volatile OperationPhase operationPhase=OperationPhase.NOT_STARTED;
+        private final GeneralAppPrepareStageTiming prepareTiming=GeneralAppPrepareStageTiming.create();
+        void beginPrepare(boolean selected,String request,long deadline,long now){
+            if(prepareTiming!=null)prepareTiming.begin(selected,request,deadline,now);
+        }
+        void finishPrepare(String request,long now){
+            if(prepareTiming!=null)prepareTiming.finish(request,now);
+        }
         private java.util.Map<String,Object> firstOperation;
         private java.util.Map<String,Object> firstOperationSourceLocations;
         private java.util.Map<String,Object> firstOperationOwnedRecent;
@@ -4621,12 +4646,16 @@ public final class BackgroundDisplayBroker {
             if("prepare_done".equals(operation))return OperationPhase.PREPARE_DONE_ENTRY_GUARD;
             return OperationPhase.PERFORM_ENTRY;
         }
-        void operationPhase(OperationPhase value){operationPhase=value==null?OperationPhase.NOT_STARTED:value;}
+        void operationPhase(OperationPhase value){
+            operationPhase=value==null?OperationPhase.NOT_STARTED:value;
+            if(prepareTiming!=null)prepareTiming.phase(operationPhase.name(),SystemClock.elapsedRealtime());
+        }
         static boolean preserveOriginalFailure(Object ok,String error){
             return Boolean.FALSE.equals(ok)&&error!=null&&!error.isEmpty();
         }
         synchronized void recordOperation(String operation,String request,String code,Throwable error,long now){
             if(firstOperation!=null)return;
+            if(prepareTiming!=null)prepareTiming.failure(now);
             java.util.IdentityHashMap<Throwable,Boolean> seen=new java.util.IdentityHashMap<Throwable,Boolean>();
             java.util.List<String> types=new java.util.ArrayList<String>();
             Throwable cause=error,last=error;boolean cycle=false,truncated=false;
@@ -4663,6 +4692,10 @@ public final class BackgroundDisplayBroker {
             java.util.Map<String,Object> out=new java.util.LinkedHashMap<String,Object>();
             out.put("schema","hepta.broker-operation-first-failure.v1");out.put("first_failure",firstOperation);
             out.put("first_failure_source_locations",firstOperationSourceLocations);
+            if(prepareTiming!=null){
+                java.util.Map<String,Object> timing=prepareTiming.evidence();
+                if(!timing.isEmpty())out.put("prepare_stage_timing",timing);
+            }
             if(firstOperationOwnedGlobal!=null)out.put("first_owned_global_pair_read",firstOperationOwnedGlobal);
             out.put("diagnostics_grant_authority",false);out.put("provides_cleanup_proof",false);
             out.put("allows_input_or_model_resumption",false);out.put("exception_messages_recorded",false);

@@ -18,10 +18,13 @@ public final class HcsnQnnNative {
     }
     public static native long nativeAllocate(String nativeLibDir,String dspDir,float[] weights4092,
             String checkpointSha256,long editEpoch,int expectedAppUid,long taskDeadlineElapsedMs);
+    /** Explicit immutable retire-and-drain mode; never a strict-mode fallback. */
+    public static native long nativeAllocateRetireAndDrain(String nativeLibDir,String dspDir,float[] weights4092,
+            String checkpointSha256,long editEpoch,int expectedAppUid,long taskDeadlineElapsedMs);
     public static native String nativeOpen(long id,long operationDeadlineElapsedMs);
     public static native NativeStep nativeStep(long id,float[] features32,float[] parent64,
             long operationDeadlineElapsedMs);
-    /** Must run on the existing cancellation worker; QNN signalTrigger may block. */
+    /** Must run on the existing cancellation worker; signalTrigger or the original call drain may block. */
     public static native String nativeCancel(long id);
     /** Original owner thread; a successful receipt must prove all resources released. */
     public static native String nativeClose(long id);
