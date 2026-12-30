@@ -1,0 +1,345 @@
+{
+  "retrospective": true,
+  "no_new_corpus": true,
+  "joint_lower_bounds": {
+    "regressions": 3,
+    "corrections": 59,
+    "identical_old_and_new_traces": 1,
+    "monotone_same_owner": 2,
+    "winner_ids_only": 24
+  },
+  "vocabulary": {
+    "parent_weight_sha256": "17141cad3c9e4b9b66320d5bd1d52d5f5d9f776fc229c0973037d65486a19acc",
+    "overlay_sha256": "ceb578a0de89c6279f8b10eb80461449983de98f065f297a825e08ee72914b61",
+    "candidate_weight_sha256": "29d0d494994527b3e4bdcc7c5da615d73f7a43c79f2ccbc93f3313e567924e82",
+    "old_terms": 257,
+    "new_terms": 363,
+    "changed_entries": 115,
+    "changed_by_intent": {
+      "AddToPlaylist": 16,
+      "BookRestaurant": 7,
+      "GetWeather": 37,
+      "PlayMusic": 0,
+      "RateBook": 0,
+      "SearchCreativeWork": 27,
+      "SearchScreeningEvent": 28
+    },
+    "prior_single_word_max": {
+      "AddToPlaylist": 21,
+      "BookRestaurant": 21,
+      "GetWeather": 24,
+      "PlayMusic": 14,
+      "RateBook": 21,
+      "SearchCreativeWork": 9,
+      "SearchScreeningEvent": 21
+    }
+  },
+  "splits": {
+    "known": {
+      "structure": {
+        "response_changed": 158,
+        "multiple_intents_gain": 2,
+        "multiple_solo_flips": 0,
+        "solo_flips_by_intent": {
+          "AddToPlaylist": 10,
+          "BookRestaurant": 3,
+          "GetWeather": 9,
+          "PlayMusic": 0,
+          "RateBook": 0,
+          "SearchCreativeWork": 8,
+          "SearchScreeningEvent": 16
+        },
+        "flips": 44,
+        "switches": {
+          "BookRestaurant -> AddToPlaylist": 1,
+          "BookRestaurant -> GetWeather": 1,
+          "GetWeather -> SearchCreativeWork": 2,
+          "PlayMusic -> AddToPlaylist": 6,
+          "PlayMusic -> SearchCreativeWork": 5,
+          "RateBook -> BookRestaurant": 3,
+          "SearchCreativeWork -> AddToPlaylist": 3,
+          "SearchCreativeWork -> GetWeather": 7,
+          "SearchCreativeWork -> SearchScreeningEvent": 15,
+          "SearchScreeningEvent -> SearchCreativeWork": 1
+        },
+        "displaced_unchanged_winner": 44,
+        "positive_music_winners": 102
+      },
+      "reverted_without_gold": {
+        "overlay": 0,
+        "all_positive_music": 11,
+        "no_new_challenger": 4,
+        "music_evidence": 1,
+        "selective": 3,
+        "monotone": 4
+      },
+      "original": 639,
+      "baseline_music": 84,
+      "baseline_pairs": 292,
+      "regressions": [
+        {
+          "original": "PlayMusic",
+          "challenger": "SearchCreativeWork",
+          "incumbent": [
+            17,
+            17
+          ],
+          "challenger_scores": [
+            4,
+            28
+          ],
+          "extra_needed_if_incumbent_fixed": 13,
+          "challenger_wins_tie": true,
+          "changed_symbols": 1,
+          "delta_unigram": 0,
+          "delta_phrase": 24
+        },
+        {
+          "original": "SearchCreativeWork",
+          "challenger": "SearchScreeningEvent",
+          "incumbent": [
+            8,
+            8
+          ],
+          "challenger_scores": [
+            0,
+            17
+          ],
+          "extra_needed_if_incumbent_fixed": 9,
+          "challenger_wins_tie": false,
+          "changed_symbols": 1,
+          "delta_unigram": 0,
+          "delta_phrase": 17
+        }
+      ],
+      "useful_transitions": {
+        "BookRestaurant -> AddToPlaylist": 1,
+        "BookRestaurant -> GetWeather": 1,
+        "GetWeather -> SearchCreativeWork": 2,
+        "PlayMusic -> AddToPlaylist": 6,
+        "PlayMusic -> SearchCreativeWork": 4,
+        "RateBook -> BookRestaurant": 3,
+        "SearchCreativeWork -> AddToPlaylist": 3,
+        "SearchCreativeWork -> GetWeather": 7,
+        "SearchCreativeWork -> SearchScreeningEvent": 14,
+        "SearchScreeningEvent -> SearchCreativeWork": 1
+      },
+      "policies": {
+        "overlay": {
+          "correct": 679,
+          "wins": 42,
+          "losses": 2,
+          "previous_corrections_reverted": 0,
+          "previous_losses_prevented": 0,
+          "reverted": 0,
+          "music_correct": 83,
+          "pairs": 329,
+          "pair_wins": 39,
+          "pair_losses": 2
+        },
+        "all_positive_music": {
+          "correct": 670,
+          "wins": 32,
+          "losses": 1,
+          "previous_corrections_reverted": 10,
+          "previous_losses_prevented": 1,
+          "reverted": 11,
+          "music_correct": 84,
+          "pairs": 320,
+          "pair_wins": 29,
+          "pair_losses": 1
+        },
+        "no_new_challenger": {
+          "correct": 677,
+          "wins": 39,
+          "losses": 1,
+          "previous_corrections_reverted": 3,
+          "previous_losses_prevented": 1,
+          "reverted": 4,
+          "music_correct": 83,
+          "pairs": 327,
+          "pair_wins": 36,
+          "pair_losses": 1
+        },
+        "music_evidence": {
+          "correct": 680,
+          "wins": 42,
+          "losses": 1,
+          "previous_corrections_reverted": 0,
+          "previous_losses_prevented": 1,
+          "reverted": 1,
+          "music_correct": 84,
+          "pairs": 330,
+          "pair_wins": 39,
+          "pair_losses": 1
+        },
+        "selective": {
+          "correct": 680,
+          "wins": 41,
+          "losses": 0,
+          "previous_corrections_reverted": 1,
+          "previous_losses_prevented": 2,
+          "reverted": 3,
+          "music_correct": 84,
+          "pairs": 330,
+          "pair_wins": 38,
+          "pair_losses": 0
+        },
+        "monotone": {
+          "correct": 679,
+          "wins": 40,
+          "losses": 0,
+          "previous_corrections_reverted": 2,
+          "previous_losses_prevented": 2,
+          "reverted": 4,
+          "music_correct": 84,
+          "pairs": 329,
+          "pair_wins": 37,
+          "pair_losses": 0
+        }
+      }
+    },
+    "next": {
+      "structure": {
+        "response_changed": 116,
+        "multiple_intents_gain": 1,
+        "multiple_solo_flips": 0,
+        "solo_flips_by_intent": {
+          "AddToPlaylist": 5,
+          "BookRestaurant": 1,
+          "GetWeather": 4,
+          "PlayMusic": 0,
+          "RateBook": 0,
+          "SearchCreativeWork": 1,
+          "SearchScreeningEvent": 7
+        },
+        "flips": 18,
+        "switches": {
+          "GetWeather -> AddToPlaylist": 1,
+          "GetWeather -> SearchCreativeWork": 1,
+          "PlayMusic -> AddToPlaylist": 4,
+          "PlayMusic -> GetWeather": 1,
+          "RateBook -> BookRestaurant": 1,
+          "RateBook -> SearchScreeningEvent": 1,
+          "SearchCreativeWork -> GetWeather": 3,
+          "SearchCreativeWork -> SearchScreeningEvent": 6
+        },
+        "displaced_unchanged_winner": 18,
+        "positive_music_winners": 102
+      },
+      "reverted_without_gold": {
+        "overlay": 0,
+        "all_positive_music": 5,
+        "no_new_challenger": 1,
+        "music_evidence": 1,
+        "selective": 1,
+        "monotone": 1
+      },
+      "original": 653,
+      "baseline_music": 96,
+      "baseline_pairs": 306,
+      "regressions": [
+        {
+          "original": "PlayMusic",
+          "challenger": "GetWeather",
+          "incumbent": [
+            11,
+            11
+          ],
+          "challenger_scores": [
+            0,
+            26
+          ],
+          "extra_needed_if_incumbent_fixed": 11,
+          "challenger_wins_tie": true,
+          "changed_symbols": 1,
+          "delta_unigram": 26,
+          "delta_phrase": 0
+        }
+      ],
+      "useful_transitions": {
+        "GetWeather -> AddToPlaylist": 1,
+        "GetWeather -> SearchCreativeWork": 1,
+        "PlayMusic -> AddToPlaylist": 4,
+        "RateBook -> BookRestaurant": 1,
+        "RateBook -> SearchScreeningEvent": 1,
+        "SearchCreativeWork -> GetWeather": 3,
+        "SearchCreativeWork -> SearchScreeningEvent": 6
+      },
+      "policies": {
+        "overlay": {
+          "correct": 669,
+          "wins": 17,
+          "losses": 1,
+          "previous_corrections_reverted": 0,
+          "previous_losses_prevented": 0,
+          "reverted": 0,
+          "music_correct": 95,
+          "pairs": 320,
+          "pair_wins": 15,
+          "pair_losses": 1
+        },
+        "all_positive_music": {
+          "correct": 666,
+          "wins": 13,
+          "losses": 0,
+          "previous_corrections_reverted": 4,
+          "previous_losses_prevented": 1,
+          "reverted": 5,
+          "music_correct": 96,
+          "pairs": 318,
+          "pair_wins": 12,
+          "pair_losses": 0
+        },
+        "no_new_challenger": {
+          "correct": 670,
+          "wins": 17,
+          "losses": 0,
+          "previous_corrections_reverted": 0,
+          "previous_losses_prevented": 1,
+          "reverted": 1,
+          "music_correct": 96,
+          "pairs": 321,
+          "pair_wins": 15,
+          "pair_losses": 0
+        },
+        "music_evidence": {
+          "correct": 670,
+          "wins": 17,
+          "losses": 0,
+          "previous_corrections_reverted": 0,
+          "previous_losses_prevented": 1,
+          "reverted": 1,
+          "music_correct": 96,
+          "pairs": 321,
+          "pair_wins": 15,
+          "pair_losses": 0
+        },
+        "selective": {
+          "correct": 670,
+          "wins": 17,
+          "losses": 0,
+          "previous_corrections_reverted": 0,
+          "previous_losses_prevented": 1,
+          "reverted": 1,
+          "music_correct": 96,
+          "pairs": 321,
+          "pair_wins": 15,
+          "pair_losses": 0
+        },
+        "monotone": {
+          "correct": 670,
+          "wins": 17,
+          "losses": 0,
+          "previous_corrections_reverted": 0,
+          "previous_losses_prevented": 1,
+          "reverted": 1,
+          "music_correct": 96,
+          "pairs": 321,
+          "pair_wins": 15,
+          "pair_losses": 0
+        }
+      }
+    }
+  }
+}
