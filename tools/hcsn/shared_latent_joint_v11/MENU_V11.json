@@ -1,0 +1,168 @@
+{
+  "schema": "hepta.shared_latent_joint.tight_link_menu.v1_1",
+  "status": "SOURCE_ONLY_PRE_FROZEN",
+  "parent_source_bundle": "cf2aa35661e9d0a2b18346f3850dfe3f52f69f57",
+  "parent_source_pins_sha256": "8b8dc6d080f2c05df34beed71c60bdfe056097fd5a1b5ca18341fdf35ca24fff",
+  "original_v1_unchanged": true,
+  "parameter_derivative": "same real curve parameter t; no unit-direction relabeling",
+  "pair_cases": [
+    {
+      "id": "B00_structural_zero",
+      "raw": [
+        [
+          "100",
+          "0",
+          "0"
+        ],
+        [
+          "100",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "B01_large_primal",
+      "raw": [
+        [
+          "100",
+          "1",
+          "0"
+        ],
+        [
+          "100",
+          "1",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "B02_asymmetric",
+      "raw": [
+        [
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "100",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "B03_mixed_curvature",
+      "raw": [
+        [
+          "3",
+          "2",
+          "1/2"
+        ],
+        [
+          "2",
+          "3/2",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "B04_pure_acceleration_tube",
+      "raw": [
+        [
+          "1",
+          "1/16",
+          "1"
+        ],
+        [
+          "1",
+          "1/16",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "B05_small_large",
+      "raw": [
+        [
+          "600",
+          "1/32",
+          "1/64"
+        ],
+        [
+          "1/10",
+          "1/4",
+          "1/8"
+        ]
+      ]
+    }
+  ],
+  "controlled_law_step": {
+    "source_case": "C04_gate_only",
+    "t0": "1/4",
+    "t1": "33/128",
+    "step": "1/128",
+    "theta_other": [
+      "0",
+      "0"
+    ],
+    "x": "0",
+    "delta": "1",
+    "beta": "1/8",
+    "portfolio": [
+      "1/2",
+      "1/2"
+    ],
+    "cost": "0",
+    "w0_formula": "1/2+t/(t^2+2)",
+    "mean_formula": "-3/4+w0/2",
+    "variance_formula": "3/32+w0*(1-w0)/4",
+    "expected_mean_increase": "1982/1117281",
+    "scope": "authored one-stage controlled latent law; fixed-law optimal portfolio; not native/body/full recursive STOP qualification"
+  },
+  "analytic_s23": {
+    "same_t": true,
+    "uniform_score_squared": "4",
+    "uniform_density_second": "9",
+    "fixed_payoff_range_width": "1",
+    "second_bound": "611/128",
+    "gradient_estimate": "mu_prime+beta*(-variance_prime)/4",
+    "gradient_error_radius": "beta*(-variance_prime)/4",
+    "certificate": "(ghat-e)*step-L*step^2/2>0",
+    "error_kind": "radical interval error, not a trained critic residual"
+  },
+  "head_operator_theorem": {
+    "fixed_native_features": true,
+    "head_parameters": 90,
+    "c_upper": "9",
+    "beta": "1/8",
+    "delta": "1",
+    "payoff_range_width": "1",
+    "cost_head_second": "0",
+    "bound": "10557/256",
+    "execution_in_this_menu": false
+  },
+  "expected_counts": {
+    "pair_cases": 6,
+    "pair_probabilities": 12,
+    "controlled_law_endpoints": 2,
+    "joint_atoms": 8,
+    "component_atoms": 16,
+    "prescribed_parameter_updates": 1,
+    "optimizer_steps": 0,
+    "training_steps": 0,
+    "native_calls": 0,
+    "samples": 0,
+    "numerical_roots": 0
+  },
+  "artifacts": [
+    "PAIRS.jsonl",
+    "C04_STEP.json",
+    "CHECKS.jsonl",
+    "SOURCE_IDENTITY.json",
+    "SUMMARY.json"
+  ],
+  "max_file_bytes": 4194304,
+  "max_total_bytes": 12582912,
+  "authoring_candidate_executions": 0
+}
