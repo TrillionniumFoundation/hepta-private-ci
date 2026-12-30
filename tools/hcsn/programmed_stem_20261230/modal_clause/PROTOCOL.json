@@ -1,0 +1,129 @@
+{
+  "schema": "Hepta.Clause.1",
+  "scope": "existing 14 candidate names and archived fresh one-utterance transcripts",
+  "first": [
+    [
+      17,
+      100,
+      2,
+      1
+    ],
+    [
+      4,
+      135,
+      3,
+      2
+    ],
+    [
+      3,
+      80,
+      2,
+      2
+    ],
+    [
+      0,
+      95,
+      0,
+      0
+    ],
+    [
+      28,
+      30,
+      1,
+      0
+    ],
+    [
+      2,
+      155,
+      3,
+      2
+    ]
+  ],
+  "last": [
+    [
+      17,
+      95,
+      2,
+      1
+    ],
+    [
+      4,
+      155,
+      3,
+      2
+    ],
+    [
+      3,
+      70,
+      2,
+      2
+    ],
+    [
+      0,
+      110,
+      0,
+      0
+    ],
+    [
+      28,
+      30,
+      1,
+      0
+    ],
+    [
+      2,
+      150,
+      2,
+      2
+    ]
+  ],
+  "detector": {
+    "blockSamples": 160,
+    "activeRmsRatio": 0.11,
+    "mergeOffBlocks": 2,
+    "minGroup": 3,
+    "firstMs": [
+      240,
+      390
+    ],
+    "secondMs": [
+      140,
+      280
+    ],
+    "gapMs": [
+      50,
+      150
+    ],
+    "correlationMin": 0.44,
+    "lagSamples": [
+      70,
+      160
+    ],
+    "vowelWindowMs": [
+      110,
+      30
+    ],
+    "brightHz": [
+      1900,
+      3000
+    ],
+    "lowHz": [
+      800,
+      1750
+    ],
+    "minBrightOverLow": 1
+  },
+  "channel": {
+    "seeds": 32,
+    "rateFactors": [
+      0.92,
+      1,
+      1.08
+    ],
+    "noisePeak": 350,
+    "limit": 17500,
+    "dropTagTests": true
+  },
+  "challenge": "36 other words, 14 old body waves, old joined utterances, substituted onset, substituted vowel, two missing flags and coherent substitution",
+  "rule": "one independent acoustic tag, body transcript, cue status and cue-name agreement; never report confirmed"
+}
