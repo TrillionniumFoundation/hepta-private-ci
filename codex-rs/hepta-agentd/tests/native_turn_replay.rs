@@ -108,6 +108,7 @@ async fn run_fixture() -> TestResult<()> {
             .filter(|request| request.url.path().ends_with("/responses")).count(),
         3,
     );
+    let before_unavailable = replay_support::counts(&store).await?;
     store.clone().close().await;
     let unavailable = partial.save_for_replay(
         &store, &owner, replay_support::seconds()?,
@@ -116,6 +117,7 @@ async fn run_fixture() -> TestResult<()> {
         &unavailable, NativeTurnReplayErrorV1::Store(CognitiveStoreError::Unavailable(_)),
     ));
     assert_eq!(unavailable.acknowledged_source(), None);
+    assert_eq!(replay_support::counts(&store).await?, before_unavailable);
     store.close().await;
     other_store.close().await;
     host.shutdown().await;
