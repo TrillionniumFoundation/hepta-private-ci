@@ -1,0 +1,75 @@
+{
+  "source_head": "b05b25b1fd5481637bcc5d2122c0f88c82228bd7",
+  "source_tree": "07a27b662c6b43e68dc807b2ea6dc5eeb610bada",
+  "stages": [
+    {
+      "name": "01-artifact-registry",
+      "executed": 12,
+      "passed": 12,
+      "failed": 0,
+      "timed_out": 0,
+      "skipped": 0,
+      "filtered": 200,
+      "exit_code": 0,
+      "scope": "registry::tests substring also includes two sensor_core_registry tests"
+    },
+    {
+      "name": "02-learning-artifacts",
+      "executed": 210,
+      "passed": 209,
+      "failed": 0,
+      "timed_out": 1,
+      "skipped": 2,
+      "filtered": 0,
+      "exit_code": 100,
+      "scope": "whole requested crate; original 256-node test exhausted both 60-second attempts during real publish setup"
+    },
+    {
+      "name": "03-agentd-lib",
+      "executed": 321,
+      "passed": 319,
+      "failed": 2,
+      "timed_out": 0,
+      "skipped": 0,
+      "filtered": 0,
+      "exit_code": 100,
+      "scope": "whole Agentd library at b05; later nine bootstrap tests are not in this source"
+    },
+    {
+      "name": "04-agentd-owner-publication",
+      "executed": 25,
+      "passed": 25,
+      "failed": 0,
+      "timed_out": 0,
+      "skipped": 1,
+      "filtered": 0,
+      "exit_code": 0,
+      "scope": "six named integration targets; existing skipped test remains skipped"
+    },
+    {
+      "name": "05-neuron-q24",
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "timed_out": 0,
+      "skipped": null,
+      "filtered": null,
+      "exit_code": 101,
+      "scope": "compilation failed with 12 E0659 ambiguous assert_eq diagnostics; counterexample not executed"
+    },
+    {
+      "name": "06-bellman-operator",
+      "executed": 123,
+      "passed": 123,
+      "failed": 0,
+      "timed_out": 0,
+      "skipped": 0,
+      "filtered": 0,
+      "exit_code": 0,
+      "scope": "whole requested crate, exact audited main source tree f028ef0b4b732b68a82e190ec860cbca239b3a2e"
+    }
+  ],
+  "all_requested_tests_passed": false,
+  "original_timeouts_unchanged": true,
+  "post_test_fix_fmt": false
+}
