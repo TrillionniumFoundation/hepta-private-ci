@@ -8,6 +8,7 @@ from copy import deepcopy
 from pathlib import Path
 import sys
 import tempfile
+import tomllib
 import unittest
 from unittest.mock import Mock, patch
 
@@ -314,6 +315,77 @@ class InferCoreTypesRouteTests(unittest.TestCase):
         cargo.write_text(source.replace(edge, ""))
         with self.assertRaisesRegex(ValueError, "does not enable.*codex-hepta-types"):
             self.select()
+
+
+class TimeConsumerRouteTests(unittest.TestCase):
+    CONSUMERS = {
+        "codex-api": "codex-rs/codex-api",
+        "codex-login": "codex-rs/login",
+        "codex-memories-write": "codex-rs/memories/write",
+        "codex-models-manager": "codex-rs/models-manager",
+    }
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="hia-time-consumer-route-")
+        self.addCleanup(temporary.cleanup)
+        self.repo = Path(temporary.name).resolve()
+        paths = [
+            "codex-rs/Cargo.toml", "codex-rs/core/Cargo.toml", "codex-rs/cli/Cargo.toml",
+            "codex-rs/utils/time/Cargo.toml", "codex-rs/utils/hia-native/Cargo.toml",
+            "codex-rs/utils/hia-native/build.rs",
+            *(path + "/Cargo.toml" for path in self.CONSUMERS.values()),
+        ]
+        for relative in paths:
+            target = self.repo / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((ROOT / relative).read_bytes())
+        roles = json.loads((ROOT / "hia/joint_module_roles.json").read_text())
+        self.row = deepcopy(next(row for row in roles["modules"]
+                                 if row["module"] == "timestamp_validation"))
+        self.owners = {"bridge": {"package": "codex-utils-hia-native",
+                                  "path": "codex-rs/utils/hia-native"}}
+
+    def select(self, consumers):
+        row = deepcopy(self.row)
+        row["consumer_packages"] = consumers
+        return select_consumers(self.repo, [row], self.owners)
+
+    def test_time_consumers_are_selected_independently(self):
+        for package, path in self.CONSUMERS.items():
+            with self.subTest(package=package):
+                consumers = [row for row in self.row["consumer_packages"]
+                             if row["package"] == package]
+                self.assertEqual(self.select(consumers), [{
+                    "package": package, "path": path, "modules": ["timestamp_validation"],
+                }])
+
+    def test_core_and_cli_routes_cannot_supply_a_missing_consumer_forward(self):
+        time_owner = {"package": "codex-utils-time", "path": "codex-rs/utils/time"}
+        core = {"package": "codex-core", "path": "codex-rs/core"}
+        controls = [
+            {**core, "via": [time_owner]},
+            {"package": "codex-cli", "path": "codex-rs/cli", "via": [core, time_owner]},
+        ]
+        expected_controls = self.select(controls)
+        for package, path in self.CONSUMERS.items():
+            with self.subTest(package=package):
+                consumers = [row for row in self.row["consumer_packages"]
+                             if row["package"] == package]
+                self.select(consumers)
+                cargo = self.repo / path / "Cargo.toml"
+                source = cargo.read_text()
+                features = tomllib.loads(source)["features"]["hia-native"]
+                features.remove("codex-utils-time/hia-native")
+                start = source.index("hia-native = ")
+                end = source.index("]", start) + 1
+                replacement = "hia-native = " + json.dumps(features)
+                cargo.write_text(source[:start] + replacement + source[end:])
+                try:
+                    self.assertEqual(self.select(controls), expected_controls)
+                    with self.assertRaisesRegex(ValueError, "does not enable.*codex-utils-time"):
+                        self.select([*controls, *consumers])
+                finally:
+                    cargo.write_text(source)
 
 
 class OracleComponentRouteTests(unittest.TestCase):

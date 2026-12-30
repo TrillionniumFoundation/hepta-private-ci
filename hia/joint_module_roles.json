@@ -5721,6 +5721,46 @@
           "package": "codex-utils-time",
           "path": "codex-rs/utils/time",
           "link_feature": "timestamp-validation"
+        },
+        {
+          "package": "codex-api",
+          "path": "codex-rs/codex-api",
+          "via": [
+            {
+              "package": "codex-utils-time",
+              "path": "codex-rs/utils/time"
+            }
+          ]
+        },
+        {
+          "package": "codex-models-manager",
+          "path": "codex-rs/models-manager",
+          "via": [
+            {
+              "package": "codex-utils-time",
+              "path": "codex-rs/utils/time"
+            }
+          ]
+        },
+        {
+          "package": "codex-login",
+          "path": "codex-rs/login",
+          "via": [
+            {
+              "package": "codex-utils-time",
+              "path": "codex-rs/utils/time"
+            }
+          ]
+        },
+        {
+          "package": "codex-memories-write",
+          "path": "codex-rs/memories/write",
+          "via": [
+            {
+              "package": "codex-utils-time",
+              "path": "codex-rs/utils/time"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_timestamp_validation_abi.py",
