@@ -28,9 +28,9 @@ Agent 应输出可重放的定位与编辑程序：说明哪个输入差异、�
 |---|---|---|
 | Inspect | Runtime REA/session、快照及 worker 干预；本次实际文件与激活身份核对 | 通用因果电路定位、从真实市场轨迹到六模块的映射 |
 | Plan | 本次真零空间、完整父球、可达性界；有限风险/状态数学接口 | 通用非线性编辑域、完整全局 NDU 的可计算充分条件 |
-| Edit | Runtime 工件 patch/restore、现有 F32 路径；本次隔离 Python adapter 写回与精确逆恢复 | 真正调用原生工件路由的同 checkpoint 实验，跨张量事务及目标 dtype 资格 |
+| Edit | 本次真实9988 B adapter已在既有Linux Rust MCP执行768元素patch，完整SHA与冻结候选一致；旧字节错误控制准确拒绝 | 跨张量事务、其他目标dtype与HIA原生编辑组合资格 |
 | Validate | Rust guard/journal；FirstPassageMass HIA 核；1–4 细胞 HCSN 加权列余量 HIA 核；实际 Torch 缓存 PRICE 与前瞻元数据检查 | HIA 组合 guard 路由、真实上下游/Reset/Q/策略执行与新收益数据 |
-| Rollback | 精确原字节逆工件与持久恢复结构 | 所有路由上的中断、进程消失与不确定执行恢复资格 |
+| Rollback | 同一真实候选已通过Rust原生restore，全部9988字节与原child相同；保留持久恢复结构 | 模型质量拒绝、所有路由上的中断、进程消失与不确定执行恢复资格 |
 
 当前源码的 ridge 特征上限为 64、Neuron 仿射编译宽度为 256，而真实 Laya 维数为 768。可选择经过验证的低维编辑基，或扩展求解器并资格验证；将上限常量改为 768 不能自动保证索引、对齐、数值条件与运行成本正确。
 
@@ -46,7 +46,7 @@ HCSN 核要求调用方先给出真实 hazard 的全域下界和影响上界，�
 
 失败恢复写回原字节并验证完整父摘要，不使用浮点减去 delta 作为“逆操作”。新 guard 源码进入 journal 身份后，旧未完事务继续依靠原执行器身份恢复，不能用新版本覆盖旧历史。
 
-本次真实 checkpoint 的逐字逆恢复在隔离 Python 文件实现中完成；HIA mass 内核和 Runtime guard CI 是另外两项证据。只有同一实际候选通过完整原生路由、故障注入与恢复后，才可把这些证据合并为原生闭环资格。
+本次真实checkpoint除早先隔离Python恢复外，现已完成 [Linux Rust原生patch/restore](native_linux_checkpoint_artifact_chain/README_ZH.md)：使用原24臂冻结候选、原配置和真实artifact ID，旧字节负控拒绝、candidate全SHA相等、restore全字节相等。该工件链没有执行新的模型质量判断或生产崩溃恢复；HIA mass内核和新Runtime guard CI仍分别保留证据。实际Linuxbinary为旧2d6源码，其artifact/tensor组件与新0d1相同，不能继承新版本全部资格。完整闭环仍须绑定目标执行器、完整策略验证、真实质量拒绝与故障恢复。
 
 ## 5. 严格比较直接编辑与训练
 
