@@ -81,7 +81,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                     .restart_not_before
                     .is_some_and(|eligible| now >= eligible),
                 ..crate::lifecycle_transition::Request::default()
-            })
+            })?
             .action
                 == crate::lifecycle_transition::Action::StartPendingRestart;
         if restart_ready {

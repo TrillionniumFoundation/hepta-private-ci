@@ -1,4 +1,5 @@
 //! Typed transport for the HIA main-Agent lifecycle decision sequence.
+use crate::SupervisorError;
 use crate::runtime::ReleaseChange;
 use crate::runtime::ReleaseChangePhase;
 use crate::runtime::RuntimePhase;
@@ -156,37 +157,50 @@ fn encode(request: &Request) -> [u8; REQUEST_BYTES] {
     }
     source
 }
+// Boundary failures must return through tick_slot so it can retain the exact
+// runtime owner and with_slot can restore the slot before recording the fault.
 #[cfg(feature = "hia-native")]
-pub(crate) fn transition(request: Request) -> Plan {
+pub(crate) fn transition(request: Request) -> Result<Plan, SupervisorError> {
     let source = encode(&request);
     let mut output = [0xa5; REPLY_BYTES];
     let written = codex_utils_hia_native::supervisor_lifecycle(&source, &mut output, &mut [])
-        .unwrap_or_else(|error| panic!("HIA supervisor lifecycle ABI failed: {error}"));
+        .map_err(|error| {
+            SupervisorError::Invalid(format!("HIA supervisor lifecycle ABI failed: {error}"))
+        })?;
     decode(&request, &source, written, &output)
 }
-fn decode(request: &Request, source: &[u8], written: u32, reply: &[u8]) -> Plan {
-    assert!(
-        source.len() == REQUEST_BYTES
-            && reply.len() == REPLY_BYTES
-            && written as usize == REPLY_BYTES
-            && reply[64..] == *source,
-        "HIA supervisor lifecycle reply framing differs"
-    );
+fn decode(
+    request: &Request,
+    source: &[u8],
+    written: u32,
+    reply: &[u8],
+) -> Result<Plan, SupervisorError> {
+    if !(source.len() == REQUEST_BYTES
+        && reply.len() == REPLY_BYTES
+        && written as usize == REPLY_BYTES
+        && reply[64..] == *source)
+    {
+        return Err(SupervisorError::Invalid(
+            "HIA supervisor lifecycle reply framing differs".to_owned(),
+        ));
+    }
     let word = |index: usize| {
         let mut bytes = [0; 8];
         bytes.copy_from_slice(&reply[index * 8..index * 8 + 8]);
         u64::from_le_bytes(bytes)
     };
-    assert!(
-        word(0) == 1
-            && word(1) == request.stage as u64
-            && word(3) <= 1
-            && word(4) <= 2
-            && word(5) <= 1
-            && word(6) == 0
-            && word(7) == 0,
-        "HIA supervisor lifecycle reply identity or scalar domain differs"
-    );
+    if !(word(0) == 1
+        && word(1) == request.stage as u64
+        && word(3) <= 1
+        && word(4) <= 2
+        && word(5) <= 1
+        && word(6) == 0
+        && word(7) == 0)
+    {
+        return Err(SupervisorError::Invalid(
+            "HIA supervisor lifecycle reply identity or scalar domain differs".to_owned(),
+        ));
+    }
     let action = match word(2) {
         0 => Action::Continue,
         1 => Action::FinalizeObservedExit,
@@ -200,7 +214,11 @@ fn decode(request: &Request, source: &[u8], written: u32, reply: &[u8]) -> Plan 
         9 => Action::ReleaseHealthy,
         10 => Action::RestartHealthy,
         11 => Action::StartPendingRestart,
-        value => panic!("HIA supervisor lifecycle returned an unknown action: {value}"),
+        value => {
+            return Err(SupervisorError::Invalid(format!(
+                "HIA supervisor lifecycle returned an unknown action: {value}"
+            )));
+        }
     };
     let admitted = match request.stage {
         Stage::Entry => matches!(action, Action::Continue | Action::FinalizeObservedExit),
@@ -220,22 +238,27 @@ fn decode(request: &Request, source: &[u8], written: u32, reply: &[u8]) -> Plan 
         Stage::Finalize => action == Action::Continue,
         Stage::PendingRestart => matches!(action, Action::Continue | Action::StartPendingRestart),
     };
-    assert!(
-        admitted,
-        "HIA supervisor lifecycle action belongs to a different stage"
-    );
-    assert!(
-        request.stage == Stage::Observation || word(3) == 0,
-        "HIA supervisor lifecycle changed health outside observation"
-    );
-    assert!(
-        request.stage == Stage::Finalize || (word(4) == 0 && word(5) == 0),
-        "HIA supervisor lifecycle changed exit fields outside finalization"
-    );
-    assert!(
-        !(request.fenced || request.observation != Observation::Running) || word(3) == 0,
-        "HIA supervisor lifecycle admitted readiness without a live unfenced observation"
-    );
+    if !admitted {
+        return Err(SupervisorError::Invalid(
+            "HIA supervisor lifecycle action belongs to a different stage".to_owned(),
+        ));
+    }
+    if request.stage != Stage::Observation && word(3) != 0 {
+        return Err(SupervisorError::Invalid(
+            "HIA supervisor lifecycle changed health outside observation".to_owned(),
+        ));
+    }
+    if request.stage != Stage::Finalize && (word(4) != 0 || word(5) != 0) {
+        return Err(SupervisorError::Invalid(
+            "HIA supervisor lifecycle changed exit fields outside finalization".to_owned(),
+        ));
+    }
+    if (request.fenced || request.observation != Observation::Running) && word(3) != 0 {
+        return Err(SupervisorError::Invalid(
+            "HIA supervisor lifecycle admitted readiness without a live unfenced observation"
+                .to_owned(),
+        ));
+    }
     let exit_lifecycle = match word(4) {
         0 => None,
         1 => Some(AgentLifecycle::Stopped),
@@ -255,15 +278,17 @@ fn decode(request: &Request, source: &[u8], written: u32, reply: &[u8]) -> Plan 
 
 // Validate the returned plan before its caller performs any effect. These
 // predicates reject an inconsistent plan; no alternate action is constructed.
-fn admit(request: &Request, plan: Plan) -> Plan {
-    assert_eq!(
-        plan.healthy,
-        request.stage == Stage::Observation
+fn admit(request: &Request, plan: Plan) -> Result<Plan, SupervisorError> {
+    if plan.healthy
+        != (request.stage == Stage::Observation
             && request.observation == Observation::Running
             && !request.fenced
-            && request.healthy,
-        "HIA supervisor lifecycle readiness differs from the exact observation"
-    );
+            && request.healthy)
+    {
+        return Err(SupervisorError::Invalid(
+            "HIA supervisor lifecycle readiness differs from the exact observation".to_owned(),
+        ));
+    }
     let allowed = match plan.action {
         Action::Continue => match request.stage {
             Stage::Entry => !request.observed_exit,
@@ -369,10 +394,11 @@ fn admit(request: &Request, plan: Plan) -> Plan {
                 && (!request.restart_not_before_present || request.restart_deadline_reached)
         }
     };
-    assert!(
-        allowed,
-        "HIA supervisor lifecycle action lacks its current-state precondition"
-    );
+    if !allowed {
+        return Err(SupervisorError::Invalid(
+            "HIA supervisor lifecycle action lacks its current-state precondition".to_owned(),
+        ));
+    }
     if request.stage == Stage::Finalize {
         let target_allowed = match plan.exit_lifecycle {
             None => {
@@ -398,17 +424,22 @@ fn admit(request: &Request, plan: Plan) -> Plan {
             }
             _ => false,
         };
-        assert!(
-            target_allowed,
-            "HIA supervisor lifecycle exit target violates the current fence or lifecycle"
-        );
-        assert_eq!(
-            plan.emit_generation_fenced,
-            !request.fenced && request.registry_generation != request.runtime_generation,
-            "HIA supervisor lifecycle fence event differs from the exact generations"
-        );
+        if !target_allowed {
+            return Err(SupervisorError::Invalid(
+                "HIA supervisor lifecycle exit target violates the current fence or lifecycle"
+                    .to_owned(),
+            ));
+        }
+        if plan.emit_generation_fenced
+            != (!request.fenced && request.registry_generation != request.runtime_generation)
+        {
+            return Err(SupervisorError::Invalid(
+                "HIA supervisor lifecycle fence event differs from the exact generations"
+                    .to_owned(),
+            ));
+        }
     }
-    plan
+    Ok(plan)
 }
 #[cfg(test)]
 #[path = "lifecycle_transition_tests.rs"]

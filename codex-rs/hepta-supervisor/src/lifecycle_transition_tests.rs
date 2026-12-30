@@ -536,44 +536,35 @@ fn native_reply_admission_rejects_cross_stage_actions_and_noncanonical_frames() 
         let source = encode(&request);
         let valid = reply(&request, [0, 0, 0, 0]);
         assert_eq!(
-            decode(&request, &source, REPLY_BYTES as u32, &valid),
+            decode(&request, &source, REPLY_BYTES as u32, &valid).unwrap(),
             EMPTY_PLAN
         );
         let foreign = reply(&request, [foreign_action, 0, 0, 0]);
-        assert!(
-            std::panic::catch_unwind(|| decode(&request, &source, REPLY_BYTES as u32, &foreign))
-                .is_err()
-        );
+        assert!(matches!(
+            decode(&request, &source, REPLY_BYTES as u32, &foreign),
+            Err(SupervisorError::Invalid(_))
+        ));
         for index in [0, 8, 16, 24, 32, 40, 48, 56, 64, 72, 223] {
             let mut corrupt = valid.clone();
             corrupt[index] = 0xff;
-            assert!(
-                std::panic::catch_unwind(|| decode(
-                    &request,
-                    &source,
-                    REPLY_BYTES as u32,
-                    &corrupt
-                ))
-                .is_err()
-            );
+            assert!(matches!(
+                decode(&request, &source, REPLY_BYTES as u32, &corrupt),
+                Err(SupervisorError::Invalid(_))
+            ));
         }
         for written in [0, 223, 225, u32::MAX] {
-            assert!(
-                std::panic::catch_unwind(|| decode(&request, &source, written, &valid)).is_err()
-            );
+            assert!(matches!(
+                decode(&request, &source, written, &valid),
+                Err(SupervisorError::Invalid(_))
+            ));
         }
         for length in [0, 223, 225] {
             let mut corrupt = valid.clone();
             corrupt.resize(length, /* value */ 0);
-            assert!(
-                std::panic::catch_unwind(|| decode(
-                    &request,
-                    &source,
-                    REPLY_BYTES as u32,
-                    &corrupt
-                ))
-                .is_err()
-            );
+            assert!(matches!(
+                decode(&request, &source, REPLY_BYTES as u32, &corrupt),
+                Err(SupervisorError::Invalid(_))
+            ));
         }
     }
 }
@@ -599,10 +590,10 @@ fn native_reply_cannot_admit_readiness_for_fenced_or_terminal_observations() {
     ] {
         let source = encode(&request);
         let corrupt = reply(&request, [0, 1, 0, 0]);
-        assert!(
-            std::panic::catch_unwind(|| decode(&request, &source, REPLY_BYTES as u32, &corrupt))
-                .is_err()
-        );
+        assert!(matches!(
+            decode(&request, &source, REPLY_BYTES as u32, &corrupt),
+            Err(SupervisorError::Invalid(_))
+        ));
     }
     for stage in [Stage::Entry, Stage::Generation, Stage::PendingRestart] {
         let request = Request {
@@ -612,15 +603,10 @@ fn native_reply_cannot_admit_readiness_for_fenced_or_terminal_observations() {
         let source = encode(&request);
         for header in [[0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]] {
             let corrupt = reply(&request, header);
-            assert!(
-                std::panic::catch_unwind(|| decode(
-                    &request,
-                    &source,
-                    REPLY_BYTES as u32,
-                    &corrupt
-                ))
-                .is_err()
-            );
+            assert!(matches!(
+                decode(&request, &source, REPLY_BYTES as u32, &corrupt),
+                Err(SupervisorError::Invalid(_))
+            ));
         }
     }
 }
@@ -636,14 +622,12 @@ fn every_action_and_result_field_requires_its_exact_state_before_effects() {
                     for fence in 0..=1 {
                         let header = [action, healthy, target, fence];
                         let bytes = reply(&request, header);
-                        let result = std::panic::catch_unwind(|| {
-                            decode(&request, &source, REPLY_BYTES as u32, &bytes)
-                        });
+                        let result = decode(&request, &source, REPLY_BYTES as u32, &bytes);
                         if header == expected_fields {
                             assert_eq!(result.unwrap(), expected, "{name}");
                         } else {
                             assert!(
-                                result.is_err(),
+                                matches!(result, Err(SupervisorError::Invalid(_))),
                                 "{name} admitted inconsistent fields {header:?}"
                             );
                         }
@@ -654,10 +638,27 @@ fn every_action_and_result_field_requires_its_exact_state_before_effects() {
     }
 }
 
+#[test]
+fn rejected_native_frame_returns_without_unwinding() {
+    let request = Request::default();
+    let source = encode(&request);
+    let corrupt = reply(&request, [2, 0, 0, 0]);
+    let observed =
+        std::panic::catch_unwind(|| decode(&request, &source, REPLY_BYTES as u32, &corrupt));
+    assert!(
+        observed.is_ok(),
+        "native rejection unwound past runtime retention"
+    );
+    assert!(matches!(
+        observed.unwrap(),
+        Err(SupervisorError::Invalid(_))
+    ));
+}
+
 #[cfg(feature = "hia-native")]
 #[test]
 fn actual_native_output_passes_strict_admission_for_original_precedence_cases() {
     for (name, request, expected) in cases() {
-        assert_eq!(transition(request), expected, "{name}");
+        assert_eq!(transition(request).unwrap(), expected, "{name}");
     }
 }
