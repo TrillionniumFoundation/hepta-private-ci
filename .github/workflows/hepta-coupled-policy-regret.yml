@@ -1,0 +1,74 @@
+{
+  "name": "Hepta coupled policy-regret qualification",
+  "on": {
+    "push": {
+      "branches": [
+        "research/decentralized-cell-continual-20261229-b949"
+      ],
+      "paths": [
+        ".github/workflows/hepta-coupled-policy-regret.yml",
+        "research/decentralized_cell_continual_20261229_b949/diagnostics/coupled_policy_regret_20261230/SOURCE_MANIFEST.json"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "hepta-coupled-regret-${{ github.ref }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "qualify": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 8,
+      "env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "SOURCE_SHA": "${{ github.sha }}"
+      },
+      "steps": [
+        {
+          "name": "Exact source checkout",
+          "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "with": {
+            "ref": "${{ github.sha }}",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "sparse-checkout": "research/ndu_portfolio_continuation_20261229\nresearch/decentralized_cell_continual_20261229_b949/diagnostics"
+          }
+        },
+        {
+          "name": "Frozen candidate and independent reference",
+          "shell": "bash",
+          "run": "set -euo pipefail\ntest \"$(git rev-parse HEAD)\" = \"$SOURCE_SHA\"\ngit diff --exit-code\npython3 --version\npython3 -B research/decentralized_cell_continual_20261229_b949/diagnostics/coupled_policy_regret_20261230/run.py --repository \"$GITHUB_WORKSPACE\" --output \"$RUNNER_TEMP/coupled-regret-results\" --source-commit \"$SOURCE_SHA\""
+        },
+        {
+          "name": "Full summaries",
+          "if": "always()",
+          "shell": "bash",
+          "run": "python3 - <<'PY'\nimport json,os\nfrom pathlib import Path\np=Path(os.environ[\"RUNNER_TEMP\"])/\"coupled-regret-results\"\nfor n in (\"ENTERED.json\",\"EXECUTION.json\",\"REFERENCE_RESULT.json\"):\n f=p/n\n print(json.dumps({\"file\":n,\"exists\":f.is_file()}))\n if f.is_file(): print(f.read_text())\nPY"
+        },
+        {
+          "name": "Retain raw calls and failures",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "coupled-regret-${{ github.sha }}-${{ github.run_attempt }}",
+            "path": "${{ runner.temp }}/coupled-regret-results/",
+            "if-no-files-found": "error",
+            "retention-days": 30
+          }
+        },
+        {
+          "name": "Unchanged source",
+          "if": "always()",
+          "shell": "bash",
+          "run": "set -euo pipefail\ngit diff --exit-code\ntest \"$(git rev-parse HEAD)\" = \"$SOURCE_SHA\""
+        }
+      ]
+    }
+  }
+}
