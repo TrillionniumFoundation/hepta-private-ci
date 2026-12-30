@@ -198,6 +198,15 @@ def check():
         info = more["all"]["arms"][method]
         require(info["correct"] == sum(z["correct"][method] for z in more["rows"]) == correct and
                 sum(info["inquiry_to_mutation"]) == mistakes, method)
+    preserve = records["field_preserve"]
+    branches = preserve["branches"]
+    require(preserve["identity"]["parent_sha256"] == sha("weights/0.1B.json") and
+            preserve["identity"]["field_sha256"] == e["field_sha256"] and
+            preserve["stream"]["rewrites"] == 64 and not preserve["stream"]["protected_word_changes"] and
+            preserve["stream"]["protected_words_checked"] == 262144 and
+            branches["fp32_out23"]["vision"]["changed_class_scores"] == 10630 and
+            not branches["q24_lanes"]["vision"]["changed_class_scores"] and
+            preserve["witnesses"]["private_traces_separated"] == 21, "cross-head preservation")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and
