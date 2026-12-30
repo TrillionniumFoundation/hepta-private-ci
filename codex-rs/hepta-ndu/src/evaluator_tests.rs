@@ -8,6 +8,7 @@ use pretty_assertions::assert_eq;
 
 use super::canonical_evaluation_policy_digest;
 use super::canonical_scalarization_digest;
+use super::canonical_utility_profile_digest;
 use super::evaluate_candidates_with_policy;
 use super::legacy_evaluation_policy;
 use crate::AggregationOperator;
@@ -16,6 +17,7 @@ use crate::AxisLimit;
 use crate::AxisValue;
 use crate::ContributionSet;
 use crate::EvaluationDisposition;
+use crate::EvaluationPolicyV1;
 use crate::FeasibilityPosture;
 use crate::NduError;
 use crate::NduEvaluationReceipt;
@@ -449,4 +451,278 @@ fn candidate_support_digest_binds_organ_and_contribution_semantics() {
     .support_digest;
 
     assert_ne!(first_support, second_support);
+}
+
+fn at_cap_profile() -> UtilityProfile {
+    let mut result = profile();
+    result.dimensions = (0..super::MAX_UTILITY_DIMENSIONS)
+        .map(|index| (id(&format!("utility-{index:02}")), AxisDirection::Maximize))
+        .collect();
+    result.risk_ceilings = (0..super::MAX_RISK_RESOURCE_DIMENSIONS)
+        .map(|index| AxisLimit {
+            axis: id(&format!("risk-{index:02}")),
+            maximum: FixedQ32::ONE,
+        })
+        .collect();
+    result.resource_ceilings = (0..super::MAX_RISK_RESOURCE_DIMENSIONS)
+        .map(|index| AxisLimit {
+            axis: id(&format!("resource-{index:02}")),
+            maximum: FixedQ32::ONE,
+        })
+        .collect();
+    result.required_organs.organ_ids = (0..super::MAX_REQUIRED_ORGANS)
+        .map(|index| id(&format!("organ-{index:02}")))
+        .collect();
+    result
+}
+
+fn at_cap_scalarization() -> ScalarizationProfile {
+    ScalarizationProfile {
+        profile_id: id("weights-at-cap"),
+        weights: at_cap_profile()
+            .dimensions
+            .into_iter()
+            .map(|(axis, _)| AxisValue {
+                axis,
+                value: FixedQ32::ONE,
+            })
+            .collect(),
+    }
+}
+
+fn assert_profile_cap_rejected(input: UtilityProfile, expected: NduError) {
+    let before = input.clone();
+    let policy = must(legacy_evaluation_policy(&profile()));
+    let policy_before = policy.clone();
+    let contributions = set(vec![contribution(
+        "abstain", /*success*/ 0, /*latency*/ 0,
+    )]);
+    let failures = [
+        canonical_utility_profile_digest(&input).map(|_| ()),
+        canonical_evaluation_policy_digest(&input, &policy).map(|_| ()),
+        legacy_evaluation_policy(&input).map(|_| ()),
+        evaluate_candidates_with_policy(
+            contributions.clone(),
+            input.clone(),
+            /*scalarization*/ None,
+            policy.clone(),
+        )
+        .map(|_| ()),
+        evaluate_candidates(contributions, input.clone(), /*scalarization*/ None).map(|_| ()),
+    ];
+    for failure in failures {
+        assert_eq!(failure, Err(expected.clone()));
+    }
+    assert_eq!(input, before);
+    assert_eq!(policy, policy_before);
+}
+
+fn assert_policy_cap_rejected(input: EvaluationPolicyV1) {
+    let before = input.clone();
+    let bound_profile = at_cap_profile();
+    let profile_before = bound_profile.clone();
+    assert_eq!(
+        canonical_evaluation_policy_digest(&bound_profile, &input),
+        Err(NduError::DimensionLimitExceeded)
+    );
+    assert_eq!(
+        evaluate_candidates_with_policy(
+            set(vec![contribution(
+                "abstain", /*success*/ 0, /*latency*/ 0
+            )]),
+            bound_profile.clone(),
+            /*scalarization*/ None,
+            input.clone(),
+        ),
+        Err(NduError::DimensionLimitExceeded)
+    );
+    assert_eq!(input, before);
+    assert_eq!(bound_profile, profile_before);
+}
+
+#[test]
+fn profile_dimension_cap_plus_one_is_rejected_without_borrowed_mutation() {
+    let mut input = at_cap_profile();
+    input.dimensions.push(input.dimensions[0].clone());
+    assert_profile_cap_rejected(input, NduError::DimensionLimitExceeded);
+}
+
+#[test]
+fn profile_risk_cap_plus_one_is_rejected_without_borrowed_mutation() {
+    let mut input = at_cap_profile();
+    input.risk_ceilings.push(input.risk_ceilings[0].clone());
+    assert_profile_cap_rejected(input, NduError::DimensionLimitExceeded);
+}
+
+#[test]
+fn profile_resource_cap_plus_one_is_rejected_without_borrowed_mutation() {
+    let mut input = at_cap_profile();
+    input
+        .resource_ceilings
+        .push(input.resource_ceilings[0].clone());
+    assert_profile_cap_rejected(input, NduError::DimensionLimitExceeded);
+}
+
+#[test]
+fn profile_organ_cap_plus_one_is_rejected_without_borrowed_mutation() {
+    let mut input = at_cap_profile();
+    input
+        .required_organs
+        .organ_ids
+        .push(input.required_organs.organ_ids[0].clone());
+    assert_profile_cap_rejected(input, NduError::RequiredOrganLimitExceeded);
+}
+
+#[test]
+fn policy_utility_cap_plus_one_is_rejected_before_duplicate_rules() {
+    let mut input = must(legacy_evaluation_policy(&at_cap_profile()));
+    input.utility_rules.push(input.utility_rules[0].clone());
+    assert_policy_cap_rejected(input);
+}
+
+#[test]
+fn policy_risk_cap_plus_one_is_rejected_before_duplicate_rules() {
+    let mut input = must(legacy_evaluation_policy(&at_cap_profile()));
+    input.risk_rules.push(input.risk_rules[0].clone());
+    assert_policy_cap_rejected(input);
+}
+
+#[test]
+fn policy_resource_cap_plus_one_is_rejected_before_duplicate_rules() {
+    let mut input = must(legacy_evaluation_policy(&at_cap_profile()));
+    input.resource_rules.push(input.resource_rules[0].clone());
+    assert_policy_cap_rejected(input);
+}
+
+#[test]
+fn policy_uncertainty_cap_plus_one_is_rejected_before_duplicate_rules() {
+    let mut input = must(legacy_evaluation_policy(&at_cap_profile()));
+    input
+        .uncertainty_rules
+        .push(input.uncertainty_rules[0].clone());
+    assert_policy_cap_rejected(input);
+}
+
+#[test]
+fn policy_tolerance_cap_plus_one_is_rejected_before_duplicate_axes() {
+    let mut input = must(legacy_evaluation_policy(&at_cap_profile()));
+    input
+        .pareto_absolute_tolerances
+        .push(input.pareto_absolute_tolerances[0].clone());
+    assert_policy_cap_rejected(input);
+}
+
+#[test]
+fn scalarization_cap_plus_one_is_rejected_without_borrowed_mutation() {
+    let mut input = at_cap_scalarization();
+    input.weights.push(AxisValue {
+        axis: id("utility-over-cap"),
+        value: FixedQ32::ONE,
+    });
+    let before = input.clone();
+    assert_eq!(
+        canonical_scalarization_digest(&input),
+        Err(NduError::DimensionLimitExceeded)
+    );
+    let bound_profile = profile();
+    let policy = must(legacy_evaluation_policy(&bound_profile));
+    assert_eq!(
+        evaluate_candidates_with_policy(
+            set(vec![contribution(
+                "abstain", /*success*/ 0, /*latency*/ 0
+            )]),
+            bound_profile,
+            Some(input.clone()),
+            policy,
+        ),
+        Err(NduError::DimensionLimitExceeded)
+    );
+    assert_eq!(input, before);
+}
+
+#[test]
+fn exact_caps_accept_reversed_digests_and_leave_all_inputs_unchanged() {
+    let ordered_profile = at_cap_profile();
+    let ordered_policy = must(legacy_evaluation_policy(&ordered_profile));
+    let ordered_scalarization = at_cap_scalarization();
+    let profile_digest = must(canonical_utility_profile_digest(&ordered_profile));
+    let policy_digest = must(canonical_evaluation_policy_digest(
+        &ordered_profile,
+        &ordered_policy,
+    ));
+    let scalarization_digest = must(canonical_scalarization_digest(&ordered_scalarization));
+    let mut reversed_profile = ordered_profile;
+    reversed_profile.dimensions.reverse();
+    reversed_profile.risk_ceilings.reverse();
+    reversed_profile.resource_ceilings.reverse();
+    reversed_profile.required_organs.organ_ids.reverse();
+    let mut reversed_policy = ordered_policy;
+    reversed_policy.utility_rules.reverse();
+    reversed_policy.risk_rules.reverse();
+    reversed_policy.resource_rules.reverse();
+    reversed_policy.uncertainty_rules.reverse();
+    reversed_policy.pareto_absolute_tolerances.reverse();
+    let mut reversed_scalarization = ordered_scalarization;
+    reversed_scalarization.weights.reverse();
+    let profile_before = reversed_profile.clone();
+    let policy_before = reversed_policy.clone();
+    let scalarization_before = reversed_scalarization.clone();
+
+    assert_eq!(
+        must(canonical_utility_profile_digest(&reversed_profile)),
+        profile_digest
+    );
+    assert_eq!(
+        must(canonical_evaluation_policy_digest(
+            &reversed_profile,
+            &reversed_policy
+        )),
+        policy_digest
+    );
+    assert_eq!(
+        must(canonical_scalarization_digest(&reversed_scalarization)),
+        scalarization_digest
+    );
+    assert_eq!(reversed_profile, profile_before);
+    assert_eq!(reversed_policy, policy_before);
+    assert_eq!(reversed_scalarization, scalarization_before);
+}
+
+#[test]
+fn bounded_legacy_empty_vectors_still_generate_the_original_empty_policy() {
+    let mut input = profile();
+    input.dimensions.clear();
+    input.risk_ceilings.clear();
+    input.resource_ceilings.clear();
+    input.required_organs.organ_ids.clear();
+    let before = input.clone();
+    let expected = EvaluationPolicyV1 {
+        policy_id: id("legacy-sum-max-zero-tolerance-v1"),
+        utility_rules: Vec::new(),
+        risk_rules: Vec::new(),
+        resource_rules: Vec::new(),
+        uncertainty_rules: Vec::new(),
+        pareto_absolute_tolerances: Vec::new(),
+    };
+    assert_eq!(must(legacy_evaluation_policy(&input)), expected);
+    assert_eq!(
+        canonical_utility_profile_digest(&input),
+        Err(NduError::DimensionLimitExceeded)
+    );
+    assert_eq!(input, before);
+}
+
+#[test]
+fn bounded_legacy_zero_digests_still_generate_the_original_policy() {
+    let mut input = profile();
+    let expected = must(legacy_evaluation_policy(&input));
+    input.axis_registry_digest = Digest32::ZERO;
+    input.normalization_manifest_digest = Digest32::ZERO;
+    let before = input.clone();
+    assert_eq!(must(legacy_evaluation_policy(&input)), expected);
+    assert_eq!(
+        canonical_utility_profile_digest(&input),
+        Err(NduError::EmptyProfileDigest("axis_registry"))
+    );
+    assert_eq!(input, before);
 }
