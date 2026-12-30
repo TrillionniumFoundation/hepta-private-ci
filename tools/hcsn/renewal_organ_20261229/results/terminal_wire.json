@@ -1,0 +1,147 @@
+{
+  "authorized_for_external_use": false,
+  "counts": {
+    "additional_bit_rejections": 36864,
+    "burst_recovered": 556416,
+    "corruption_rejections": 8832,
+    "header_rejections": 5888,
+    "malformed_rejections": 5888
+  },
+  "image_bound": 1799195.169132674,
+  "original_encoder_calls": 0,
+  "perfect_knowledge_of_erasure_positions": true,
+  "repair_pass": true,
+  "splits": {
+    "image": {
+      "test": {
+        "bytes_written": 49152,
+        "different_words": 0,
+        "packets": 256,
+        "repair": {
+          "1": {
+            "better": 256,
+            "global_mse": 0.021139253994257336,
+            "lower": 0.0004951344656173412,
+            "minimum_slack": 4.166321854888388e-05,
+            "worse": 0
+          },
+          "2": {
+            "better": 256,
+            "global_mse": 0.020562350757896183,
+            "lower": 0.0007960090420434553,
+            "minimum_slack": 7.033585961820595e-05,
+            "worse": 0
+          },
+          "4": {
+            "better": 256,
+            "global_mse": 0.019833428629822583,
+            "lower": 0.0011636884096998714,
+            "minimum_slack": 0.00010931997048679111,
+            "worse": 0
+          },
+          "8": {
+            "better": 256,
+            "global_mse": 0.01899528194070569,
+            "lower": 0.001573449945555007,
+            "minimum_slack": 0.0001595105701256454,
+            "worse": 0
+          },
+          "initial": 0.02205187884596621
+        }
+      },
+      "train": {
+        "bytes_written": 393216,
+        "different_words": 0,
+        "packets": 2048,
+        "repair": {
+          "1": {
+            "better": 2047,
+            "global_mse": 0.02113123721263504,
+            "lower": 0.0004907005631136876,
+            "minimum_slack": 0.0,
+            "worse": 0
+          },
+          "2": {
+            "better": 2047,
+            "global_mse": 0.02055911572238129,
+            "lower": 0.0007892286850002382,
+            "minimum_slack": 0.0,
+            "worse": 0
+          },
+          "4": {
+            "better": 2047,
+            "global_mse": 0.01982872705602274,
+            "lower": 0.001158518453101816,
+            "minimum_slack": 0.0,
+            "worse": 0
+          },
+          "8": {
+            "better": 2047,
+            "global_mse": 0.01897781338854769,
+            "lower": 0.0015772959995405216,
+            "minimum_slack": 0.0,
+            "worse": 0
+          },
+          "initial": 0.02203497149528865
+        }
+      },
+      "validation": {
+        "bytes_written": 49152,
+        "different_words": 0,
+        "packets": 256,
+        "repair": {
+          "1": {
+            "better": 256,
+            "global_mse": 0.021506748005273378,
+            "lower": 0.0005117607551743532,
+            "minimum_slack": 9.727160702582369e-06,
+            "worse": 0
+          },
+          "2": {
+            "better": 256,
+            "global_mse": 0.020901848804723823,
+            "lower": 0.0008268636719244002,
+            "minimum_slack": 1.5728206803140096e-05,
+            "worse": 0
+          },
+          "4": {
+            "better": 256,
+            "global_mse": 0.020119965902219886,
+            "lower": 0.0012217334211418597,
+            "minimum_slack": 2.3054299058866355e-05,
+            "worse": 0
+          },
+          "8": {
+            "better": 256,
+            "global_mse": 0.019186470769994975,
+            "lower": 0.0016821511481018188,
+            "minimum_slack": 3.0415082224000184e-05,
+            "worse": 0
+          },
+          "initial": 0.022453227191890995
+        }
+      }
+    },
+    "speech": {
+      "test": {
+        "bytes_written": 12288,
+        "different_words": 0,
+        "mse": 0.0001040584130084128,
+        "packets": 64
+      },
+      "train": {
+        "bytes_written": 49152,
+        "different_words": 0,
+        "mse": 0.003319632826889747,
+        "packets": 256
+      },
+      "validation": {
+        "bytes_written": 12288,
+        "different_words": 0,
+        "mse": 0.0001742224304207443,
+        "packets": 64
+      }
+    }
+  },
+  "unprotected_swap_detected_by_legacy": false
+}
