@@ -1,0 +1,10 @@
+{
+  "command": "python tools/hcsn/theta_memory_20261229/qualify.py --output evidence/theta_memory_actual.json",
+  "process": {
+    "chunk_id": "75315c",
+    "wall_time_seconds": 0.000031656,
+    "exit_code": 0,
+    "original_token_count": 417,
+    "output": "{\n  \"checked\": 48,\n  \"passed\": 48,\n  \"elapsed_seconds\": 1.2740482079971116,\n  \"frozen_readout_edit\": {\n    \"retained_rank\": 2,\n    \"free_dimensions\": 149,\n    \"incompatible_residual\": 4.4551413713306326e-08,\n    \"affine_retention_error\": 2.318213734067276e-15,\n    \"edit_residual\": 4.4551414813945285e-08,\n    \"update_norm\": 2.502954734426128,\n    \"proposed_delta_norm\": 2.502954734426128,\n    \"linearized_affine_retention_error\": 1.1185671304992473e-15,\n    \"constraints_evaluated_on\": \"materialized F64 candidate\",\n    \"rank_rtol\": 1e-10,\n    \"ridge\": 0.0,\n    \"retention_tolerance\": 1e-10,\n    \"max_update_norm\": 10.0,\n    \"train_count\": 40,\n    \"heldout_count\": 81,\n    \"retained_count\": 2,\n    \"baseline_train_sse\": 0.0004089174662814314,\n    \"edited_train_sse\": 1.9848285619242233e-15,\n    \"baseline_heldout_sse\": 0.000559764022414708,\n    \"edited_heldout_sse\": 0.9458473568062479,\n    \"actual_retained_drift\": 2.220446049250313e-15,\n    \"changed_clock_retained_drift\": 0.0009891243941180239,\n    \"signed_readout_minimum\": -1.291666178779248,\n    \"dynamics_changed\": false,\n    \"semantic_capability_measured\": false,\n    \"heldout_quality_gate_passed\": false,\n    \"candidate_admitted\": false,\n    \"admission_note\": \"pure research proposal; no model activation; heldout gate recorded separately\"\n  },\n  \"kernel_baselines\": {\n    \"comparison_scope\": \"declared scalar kernel approximation, unequal state counts\",\n    \"no_memory_max_error\": 0.9652942200040561,\n    \"single_exponential_rate\": 1.1718787640158812,\n    \"single_exponential_max_error\": 0.2578174088208069,\n    \"positive_memory_modes\": 199,\n    \"positive_memory_max_error\": 1.0879083064962991e-08\n  }\n}\n"
+  }
+}

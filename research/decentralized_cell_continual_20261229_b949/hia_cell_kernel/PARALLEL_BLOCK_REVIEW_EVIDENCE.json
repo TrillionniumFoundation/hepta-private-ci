@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.parallel-block-independent-review.v1",
+  "reviewed_commit": "d983f1c2deceae80d6c3bad716f070b72f5b2662",
+  "files": {
+    "research/decentralized_cell_continual_20261229_b949/hia_cell_kernel/PARALLEL_BLOCK_EDITING_ZH.md": {
+      "blob_sha": "c5e186c64c166b2bee0ed6f9da69f9cfb6814082"
+    },
+    "research/decentralized_cell_continual_20261229_b949/hia_cell_kernel/parallel_block_edit_controls.py": {
+      "blob_sha": "c739249d5ec3f4be035220171f0689667738ea67"
+    },
+    "research/decentralized_cell_continual_20261229_b949/hia_cell_kernel/PARALLEL_BLOCK_EDIT_RESULTS.json": {
+      "blob_sha": "d3a0b967a0b3ef71dacb1d6dc9384704182e310b"
+    }
+  },
+  "native_reference": {
+    "commit": "0d20b798efef7537781ee0dc15c8a0557014375a",
+    "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+    "blob_sha": "43e2259fd71a000c953cad69b85f024e506de1e3"
+  },
+  "review_execution": {
+    "python_ast_parsed": true,
+    "source_sha256": "4f12a02cf5e5fff9b85e66d8f688286c733056398e90790e5d27c4af215c4bad",
+    "source_hash_matches": true,
+    "main_executed": false,
+    "native_build_or_tests_run": false,
+    "model_training_run": false
+  },
+  "provided_results_static_consistency": {
+    "cases": 24,
+    "steps": 240,
+    "strict_steps": 240,
+    "quadratic_checks": 960,
+    "q24_reference_cases": 64,
+    "q24_checks": 128
+  },
+  "conclusion": "proofs valid under the stated frozen quadratic and successful affine output assumptions; no task/HCSN objective substitution found",
+  "clarifications": [
+    "A_JJ <= k D_J on participating support, not full-space when k<m",
+    "successful affine rows, same data/regularizer, no extra nonlinear or discrete objectives",
+    "cyclic convergence is analytic, not an executed serial/native control"
+  ]
+}

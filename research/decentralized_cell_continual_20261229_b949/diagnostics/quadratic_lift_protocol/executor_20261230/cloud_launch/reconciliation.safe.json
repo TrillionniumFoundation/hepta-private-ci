@@ -1,0 +1,231 @@
+{
+  "request_id": "b949-quadratic-frozen-four-seed-20261230-v1",
+  "state": "RECONCILIATION_REQUIRED",
+  "receipt_keys": [
+    "allocate",
+    "bind",
+    "observation",
+    "run",
+    "submit_local"
+  ],
+  "artifact_manifest": {},
+  "event_count": 13,
+  "observations": [
+    {
+      "path": "receipts.observation.cloud_execution_stopped",
+      "value": false
+    },
+    {
+      "path": "receipts.observation.error_code",
+      "value": "ConnectionError"
+    },
+    {
+      "path": "receipts.observation.state",
+      "value": "unknown"
+    },
+    {
+      "path": "receipts.run.cloud_execution_stopped",
+      "value": false
+    },
+    {
+      "path": "receipts.run.error_code",
+      "value": "ConnectionError"
+    },
+    {
+      "path": "receipts.run.state",
+      "value": "unknown"
+    },
+    {
+      "path": "receipts.submit_local.cloud_execution_stopped",
+      "value": false
+    },
+    {
+      "path": "receipts.submit_local.error_code",
+      "value": null
+    },
+    {
+      "path": "receipts.submit_local.state",
+      "value": "queued"
+    },
+    {
+      "path": "effects.allocate.status",
+      "value": "confirmed"
+    },
+    {
+      "path": "effects.bind.status",
+      "value": "confirmed"
+    },
+    {
+      "path": "effects.run.status",
+      "value": "unknown"
+    },
+    {
+      "path": "effects.submit_local.status",
+      "value": "confirmed"
+    },
+    {
+      "path": "events.0.event",
+      "value": "planned"
+    },
+    {
+      "path": "events.1.event",
+      "value": "execution_claimed"
+    },
+    {
+      "path": "events.2.event",
+      "value": "effect_intent_persisted"
+    },
+    {
+      "path": "events.2.stage",
+      "value": "allocate"
+    },
+    {
+      "path": "events.3.event",
+      "value": "effect_response_received"
+    },
+    {
+      "path": "events.3.stage",
+      "value": "allocate"
+    },
+    {
+      "path": "events.4.event",
+      "value": "effect_intent_persisted"
+    },
+    {
+      "path": "events.4.stage",
+      "value": "bind"
+    },
+    {
+      "path": "events.5.event",
+      "value": "effect_response_received"
+    },
+    {
+      "path": "events.5.stage",
+      "value": "bind"
+    },
+    {
+      "path": "events.6.event",
+      "value": "effect_intent_persisted"
+    },
+    {
+      "path": "events.6.stage",
+      "value": "submit_local"
+    },
+    {
+      "path": "events.7.event",
+      "value": "effect_response_received"
+    },
+    {
+      "path": "events.7.stage",
+      "value": "submit_local"
+    },
+    {
+      "path": "events.8.event",
+      "value": "adapter_job_bound"
+    },
+    {
+      "path": "events.9.event",
+      "value": "effect_intent_persisted"
+    },
+    {
+      "path": "events.9.stage",
+      "value": "run"
+    },
+    {
+      "path": "events.10.event",
+      "value": "effect_response_received"
+    },
+    {
+      "path": "events.10.stage",
+      "value": "run"
+    },
+    {
+      "path": "events.11.event",
+      "value": "observed_original_binding"
+    },
+    {
+      "path": "events.12.event",
+      "value": "observed_original_binding"
+    }
+  ],
+  "receipt_structure": {
+    "allocate": [
+      "actual_spec",
+      "endpoint",
+      "kernel_submit_attempts",
+      "key",
+      "owned_kernel",
+      "owned_runtime",
+      "phase",
+      "resource_contract",
+      "runtime_submit_attempts",
+      "updated_at"
+    ],
+    "bind": [
+      "actual_spec",
+      "bound_resource_contract_sha256",
+      "endpoint",
+      "kernel_id",
+      "kernel_submit_attempts",
+      "key",
+      "owned_kernel",
+      "owned_runtime",
+      "phase",
+      "profile_hash",
+      "resource_contract",
+      "runtime_submit_attempts",
+      "updated_at"
+    ],
+    "observation": [
+      "cloud_execution_stopped",
+      "code_sha256",
+      "endpoint",
+      "error_code",
+      "job_id",
+      "kernel_id",
+      "local_only_cancel",
+      "payload_sha256",
+      "private_inputs",
+      "remote_dir",
+      "resource_contract",
+      "session_id",
+      "state",
+      "submit_attempts",
+      "updated_at"
+    ],
+    "run": [
+      "cloud_execution_stopped",
+      "code_sha256",
+      "endpoint",
+      "error_code",
+      "job_id",
+      "kernel_id",
+      "local_only_cancel",
+      "payload_sha256",
+      "private_inputs",
+      "remote_dir",
+      "resource_contract",
+      "session_id",
+      "state",
+      "submit_attempts",
+      "updated_at"
+    ],
+    "submit_local": [
+      "cloud_execution_stopped",
+      "code_sha256",
+      "endpoint",
+      "error_code",
+      "job_id",
+      "kernel_id",
+      "local_only_cancel",
+      "payload_sha256",
+      "private_inputs",
+      "remote_dir",
+      "resource_contract",
+      "session_id",
+      "state",
+      "submit_attempts",
+      "updated_at"
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.hia-cell-kernel-execution-status.v1",
+  "date": "2026-12-30",
+  "source_freeze_commit": "677e8c9b3927d1b13e2242cbf94064998193bced",
+  "target_host": "x230",
+  "core_admission": {
+    "confirmed_count": 4,
+    "subjects": [
+      "part_0_baseline",
+      "part_0_candidate",
+      "part_1_baseline",
+      "part_1_candidate"
+    ]
+  },
+  "native_build": {
+    "confirmed_baseline_count": 1,
+    "baseline_native_sha256": "b61918408e963ec60d81643d3f4090138c631af6e4d8ef2c1416f3f9512fd2bc",
+    "baseline_build_receipt_sha256": "765da44c6e3a69d80b19a5eff0f14679a0c862890376517ff536aec803ae9fd2",
+    "other_outcomes": "unknown",
+    "native_kernel_execution_observed": false
+  },
+  "evaluation": {
+    "requested_count": 0,
+    "confirmed_workload_cases": 0,
+    "latency_result": null,
+    "speedup": null,
+    "net_benefit": null,
+    "adoption": false
+  },
+  "disk_recovery": {
+    "after": {
+      "available_bytes": 111108096,
+      "free_bytes": 12103774208
+    },
+    "allocated_bytes_before": 262582272,
+    "before": {
+      "available_bytes": 0,
+      "free_bytes": 11841441792
+    },
+    "entries_removed": 654,
+    "operation": "remove_regenerable_bazel_repository_download_cache",
+    "target": "/home/qian/.cache/bazel-repo-cache/content_addressable",
+    "time_unix": 1798653789.3881242
+  },
+  "original_operation_observations": {
+    "hia_cell_0_candidate_emit_after_disk": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2c807881a-49c7-25686",
+        "report_artifact": null,
+        "request_sha256": "a8e7b58d2fad414e40e036e32e5b03682665c38e7d11c1a9dc68d42e53b30a60"
+      },
+      "request_id": "hia_a8e7b58d2fad414e40e036e32e5b03682665c38e7d11c1a9dc68d42e53b30a60",
+      "status": "unknown",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "hia_cell_1_baseline_emit_after_disk": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2c8079085-49c7-25687",
+        "report_artifact": null,
+        "request_sha256": "1e382ee5ad322c2229f9031ead2bc323d5da84c36d5e37f232fca94ba7e7ecfc"
+      },
+      "request_id": "hia_1e382ee5ad322c2229f9031ead2bc323d5da84c36d5e37f232fca94ba7e7ecfc",
+      "status": "unknown",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "baseline_encoding_verify_after_disk": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2c80a4324-49c7-2570d",
+        "report_artifact": null,
+        "request_sha256": "b026ae30bb1874a63e6bfad92a116aa70440720b6c5b7c43bd5d4ead37d9ba9d"
+      },
+      "request_id": "hia_b026ae30bb1874a63e6bfad92a116aa70440720b6c5b7c43bd5d4ead37d9ba9d",
+      "status": "unknown",
+      "error_code": "INVALID_ARGUMENT"
+    }
+  },
+  "remaining_unknown": [
+    {
+      "operation": "part_0_candidate_emit",
+      "host": "x230",
+      "job_id": "1a2c807881a-49c7-25686"
+    },
+    {
+      "operation": "part_1_baseline_emit",
+      "host": "x230",
+      "job_id": "1a2c8079085-49c7-25687"
+    },
+    {
+      "operation": "part_1_candidate_emit",
+      "host": "x230",
+      "job_id": "1a2c807a163-49c7-2568d"
+    },
+    {
+      "operation": "part_0_baseline_encoding_verify",
+      "host": "x230",
+      "job_id": "1a2c80a4324-49c7-2570d"
+    },
+    {
+      "operation": "baseline_build_receipt_read",
+      "host": "x230",
+      "job_id": "1a2c80af76f-49c7-25724"
+    }
+  ],
+  "unknown_handling": "Only original operation identities were observed. No replacement key, synthetic terminal receipt or native performance claim."
+}

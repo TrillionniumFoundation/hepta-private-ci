@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.main-reconciliation.theta-memory-gate.v1",
+  "fixed_source_commit": "b05b25b1fd5481637bcc5d2122c0f88c82228bd7",
+  "python": "3.12.16",
+  "source_sha256": {
+    "run_cpu.py": "990dbe995dd446349f501c47801eda17f34cfb799b77c98f86a61c7e20df2923",
+    "qualify.py": "0c50b3831d2ac7099b993b92110455e7c318cf0b157db31971ca77fc360be794",
+    "memory.py": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b",
+    "verify_merged_gate.py": "ecd0aa44787ea4aa8ff2785f97599600a29adab1f7095ae7bc14261ad611abe6"
+  },
+  "actual_result_sha256": "5bcecabf081f8b5313b79a1d2e6d99daf498f68461a457a5afdf482a3da5b738",
+  "actual_qualification_controls": {
+    "checked": 48,
+    "passed": 48
+  },
+  "gate_checks": [
+    {
+      "name": "actual_revision_6_result",
+      "expected_acceptance": true,
+      "actual_acceptance": true,
+      "passed": true
+    },
+    {
+      "name": "older_revision_rejected",
+      "expected_acceptance": false,
+      "actual_acceptance": false,
+      "passed": true
+    },
+    {
+      "name": "older_control_count_rejected",
+      "expected_acceptance": false,
+      "actual_acceptance": false,
+      "passed": true
+    },
+    {
+      "name": "changed_source_identity_rejected",
+      "expected_acceptance": false,
+      "actual_acceptance": false,
+      "passed": true
+    },
+    {
+      "name": "duplicate_check_name_rejected",
+      "expected_acceptance": false,
+      "actual_acceptance": false,
+      "passed": true
+    },
+    {
+      "name": "required_retention_control_rejected",
+      "expected_acceptance": false,
+      "actual_acceptance": false,
+      "passed": true
+    }
+  ],
+  "all_gate_checks_passed": true,
+  "full_cpu_qualification_executed": false,
+  "model_quality_gate_passed": false,
+  "candidate_admitted": false,
+  "elapsed_seconds": 0.08658999500039499,
+  "scope": "Actual numerical result and orchestration merge validation. The synthetic readout fit is not a foundation-model or held-out quality improvement."
+}
