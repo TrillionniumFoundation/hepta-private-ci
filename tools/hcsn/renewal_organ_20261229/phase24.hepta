@@ -1,0 +1,207 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_phase24
+fn phase24(xs:readbuf,ws:readbuf,ys:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(xs:readbuf,ws:readbuf,ys:mutbuf)
+  nx:usize = buffer.len(xs)
+  nw:usize = buffer.len(ws)
+  ny:usize = buffer.len(ys)
+  xbytes:usize = const() {"value":128}
+  wbytes:usize = const() {"value":704}
+  ybytes:usize = const() {"value":6144}
+  xgood:bool = compare.eq(nx,xbytes)
+  wgood:bool = compare.eq(nw,wbytes)
+  ygood:bool = compare.eq(ny,ybytes)
+  first:bool = bool.and(xgood,wgood)
+  valid:bool = bool.and(first,ygood)
+  start:usize = const() {"value":0}
+  branch valid run(xs,ws,ys,start) bad()
+block run(x:readbuf,w:readbuf,y:mutbuf,i:usize)
+  channels:usize = const() {"value":24}
+  width:usize = const() {"value":32}
+  ib:usize = const() {"value":16}
+  ws0:usize = const() {"value":112}
+  lane:usize = int.rem.checked(i,channels)
+  time:usize = int.div.checked(i,channels)
+  xbase:usize = int.mul.checked(time,ib)
+  rowidx:usize = int.mul.checked(lane,channels)
+  wbase:usize = int.add.checked(ws0,rowidx)
+  slot:usize = int.mul.checked(i,width)
+  prev:bool = compare.ge(i,channels)
+  usize0:usize = const() {"value":0}
+  back:usize = select(prev,channels,usize0)
+  oldi:usize = int.sub.checked(i,back)
+  oldbase:usize = int.mul.checked(oldi,width)
+  prevlane:usize = const() {"value":23}
+  left1:usize = int.add.checked(lane,prevlane)
+  left2:usize = int.rem.checked(left1,channels)
+  group:usize = int.sub.checked(oldi,lane)
+  index:usize = int.add.checked(group,left2)
+  neighbor:usize = int.mul.checked(index,width)
+  o8:usize = const() {"value":8}
+  o16:usize = const() {"value":16}
+  o24:usize = const() {"value":24}
+  o688:usize = const() {"value":688}
+  o696:usize = const() {"value":696}
+  zero:i64 = const() {"value":0}
+  two:i64 = const() {"value":2}
+  qscale:i64 = const() {"value":16777216}
+  pscale:i64 = const() {"value":134217728}
+  biasden:i64 = const() {"value":128}
+  x1:usize = int.add.checked(xbase,o8)
+  xraw:u64 = buffer.load.u64.le(x,xbase)
+  yraw:u64 = buffer.load.u64.le(x,x1)
+  xx:i64 = int.cast(xraw) {"mode":"wrap"}
+  xy:i64 = int.cast(yraw) {"mode":"wrap"}
+  w1:usize = int.add.checked(wbase,o8)
+  w2:usize = int.add.checked(wbase,o16)
+  rawu:u64 = buffer.load.u64.le(w,wbase)
+  rawv:u64 = buffer.load.u64.le(w,w1)
+  rawb:u64 = buffer.load.u64.le(w,w2)
+  rawf:u64 = buffer.load.u64.le(w,o688)
+  rawg:u64 = buffer.load.u64.le(w,o696)
+  wu:i64 = int.cast(rawu) {"mode":"wrap"}
+  wv:i64 = int.cast(rawv) {"mode":"wrap"}
+  wb:i64 = int.cast(rawb) {"mode":"wrap"}
+  wf:i64 = int.cast(rawf) {"mode":"wrap"}
+  wg:i64 = int.cast(rawg) {"mode":"wrap"}
+  opq:usize = int.add.checked(oldbase,o8)
+  om:usize = int.add.checked(oldbase,o16)
+  on:usize = int.add.checked(neighbor,o16)
+  up:u64 = buffer.load.u64.le(y,oldbase)
+  uq:u64 = buffer.load.u64.le(y,opq)
+  um:u64 = buffer.load.u64.le(y,om)
+  un:u64 = buffer.load.u64.le(y,on)
+  ip:i64 = int.cast(up) {"mode":"wrap"}
+  iq:i64 = int.cast(uq) {"mode":"wrap"}
+  im:i64 = int.cast(um) {"mode":"wrap"}
+  inb:i64 = int.cast(un) {"mode":"wrap"}
+  p:i64 = select(prev,ip,zero)
+  q:i64 = select(prev,iq,pscale)
+  selfm:i64 = select(prev,im,zero)
+  otherm:i64 = select(prev,inb,zero)
+  ux:i64 = int.mul.checked(wu,xx)
+  vy:i64 = int.mul.checked(wv,xy)
+  bq:i64 = int.mul.checked(wb,qscale)
+  fm:i64 = int.mul.checked(wf,selfm)
+  gn:i64 = int.mul.checked(wg,otherm)
+  drive0:i64 = int.add.checked(ux,vy)
+  drive1:i64 = int.add.checked(drive0,bq)
+  drive2:i64 = int.add.checked(fm,gn)
+  drive3:i64 = int.add.checked(drive1,drive2)
+  drive:i64 = call(drive3,biasden) {"function":"round2"}
+  cbase:usize = const() {"value":48}
+  sbase:usize = const() {"value":104}
+  c:i64 = call(w,cbase,drive) {"function":"horner"}
+  s:i64 = call(w,sbase,drive) {"function":"horner"}
+  ds:i64 = int.mul.checked(drive,s)
+  h:i64 = call(ds,qscale) {"function":"round2"}
+  cp:i64 = int.mul.checked(c,p)
+  hq:i64 = int.mul.checked(h,q)
+  cq:i64 = int.mul.checked(c,q)
+  sp:i64 = int.mul.checked(s,p)
+  ru:i64 = int.add.checked(cp,hq)
+  rv:i64 = int.sub.checked(cq,sp)
+  iu:i64 = int.neg.checked(ru)
+  iv:i64 = int.neg.checked(rv)
+  n0:bool = compare.lt(ru,zero)
+  n1:bool = compare.lt(rv,zero)
+  au:i64 = select(n0,iu,ru)
+  av:i64 = select(n1,iv,rv)
+  dom:bool = compare.gt(au,av)
+  scale:i64 = select(dom,au,av)
+  bp:usize = const() {"value":27}
+  bq24:usize = const() {"value":24}
+  newp:i64 = call(ru,scale,bp) {"function":"qratio"}
+  newq:i64 = call(rv,scale,bp) {"function":"qratio"}
+  pp:i64 = int.mul.checked(newp,newp)
+  qq:i64 = int.mul.checked(newq,newq)
+  pq:i64 = int.mul.checked(newp,newq)
+  den:i64 = int.add.checked(pp,qq)
+  firstmsg:i64 = int.mul.checked(two,pq)
+  twopp:i64 = int.mul.checked(two,pp)
+  secondmsg:i64 = int.neg.checked(twopp)
+  m1:i64 = call(firstmsg,den,bq24) {"function":"qratio"}
+  m2:i64 = call(secondmsg,den,bq24) {"function":"qratio"}
+  ap:u64 = int.cast(newp) {"mode":"wrap"}
+  aq:u64 = int.cast(newq) {"mode":"wrap"}
+  am:u64 = int.cast(m1) {"mode":"wrap"}
+  an:u64 = int.cast(m2) {"mode":"wrap"}
+  addrq:usize = int.add.checked(slot,o8)
+  addrm:usize = int.add.checked(slot,o16)
+  addrn:usize = int.add.checked(slot,o24)
+  _ = buffer.store.u64.le(y,slot,ap)
+  _ = buffer.store.u64.le(y,addrq,aq)
+  _ = buffer.store.u64.le(y,addrm,am)
+  _ = buffer.store.u64.le(y,addrn,an)
+  step:usize = const() {"value":1}
+  total:usize = const() {"value":192}
+  nxt:usize = int.add.checked(i,step)
+  more:bool = compare.lt(nxt,total)
+  branch more run(x,w,y,nxt) done()
+block done()
+  good:u32 = const() {"value":0}
+  ret(good)
+block bad()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+end
+fn round2(a:i64,b:i64) -> (i64) effects(trap) entry(begin)
+block begin(a:i64,b:i64)
+  offset:i64 = const() {"value":1152921504606846976}
+  two:i64 = const() {"value":2}
+  half:i64 = int.div.checked(b,two)
+  shifted:i64 = int.add.checked(a,offset)
+  positive:i64 = int.add.checked(shifted,half)
+  intpart:i64 = int.div.checked(positive,b)
+  integral:i64 = int.div.checked(offset,b)
+  result:i64 = int.sub.checked(intpart,integral)
+  ret(result)
+end
+fn horner(w:readbuf,base:usize,d:i64) -> (i64) effects(read,trap) entry(begin)
+block begin(w:readbuf,base:usize,d:i64)
+  hi:u64 = buffer.load.u64.le(w,base)
+  val:i64 = int.cast(hi) {"mode":"wrap"}
+  six:usize = const() {"value":6}
+  jump tick(w,base,d,val,six)
+block tick(t:readbuf,index:usize,x:i64,v:i64,i:usize)
+  eight:usize = const() {"value":8}
+  one:usize = const() {"value":1}
+  q:i64 = const() {"value":16777216}
+  at:usize = int.sub.checked(index,eight)
+  raw:u64 = buffer.load.u64.le(t,at)
+  c:i64 = int.cast(raw) {"mode":"wrap"}
+  vx:i64 = int.mul.checked(v,x)
+  div:i64 = call(vx,q) {"function":"round2"}
+  nv:i64 = int.add.checked(c,div)
+  next:usize = int.sub.checked(i,one)
+  again:bool = compare.ge(next,one)
+  branch again tick(t,at,x,nv,next) finish(nv)
+block finish(value:i64)
+  ret(value)
+end
+fn qratio(a:i64,b:i64,bits:usize) -> (i64) effects(trap) entry(start)
+block start(a:i64,b:i64,bits:usize)
+  two:i64 = const() {"value":2}
+  bias:i64 = int.mul.checked(two,b)
+  shifted:i64 = int.add.checked(a,bias)
+  quot:i64 = int.div.checked(shifted,b)
+  rem:i64 = int.rem.checked(shifted,b)
+  num:i64 = int.sub.checked(quot,two)
+  jump ratio(b,bits,num,rem)
+block ratio(d:i64,i:usize,u:i64,r:i64)
+  inc:usize = const() {"value":1}
+  r2:i64 = int.add.checked(r,r)
+  dig:i64 = int.div.checked(r2,d)
+  rest:i64 = int.rem.checked(r2,d)
+  u2:i64 = int.add.checked(u,u)
+  z:i64 = int.add.checked(u2,dig)
+  left:usize = int.sub.checked(i,inc)
+  more:bool = compare.ge(left,inc)
+  branch more ratio(d,left,z,rest) finish(z,rest,d)
+block finish(v:i64,f:i64,den:i64)
+  one:i64 = const() {"value":1}
+  test:i64 = int.add.checked(f,f)
+  up:bool = compare.ge(test,den)
+  vp:i64 = int.add.checked(v,one)
+  result:i64 = select(up,vp,v)
+  ret(result)
+end
