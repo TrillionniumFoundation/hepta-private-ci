@@ -1,5 +1,6 @@
 """Admit and compile a complete, versioned Rust source without substituting math."""
 import json
+import sys
 from pathlib import Path
 
 from automation_interval_math_oracle import command, identity
@@ -26,6 +27,8 @@ SIGNATURE = b'pub fn f32_word_to_q24_v1(bits: u32) -> Result<i64, F32Q24InputErr
 
 
 def admit_source(root=ROOT):
+    if sys.flags.optimize:
+        raise RuntimeError("qualification requires unoptimized Python")
     manifest_path = root / FIXTURE / "manifest.json"
     manifest = json.loads(manifest_path.read_bytes())
     assert manifest["schema"] == "codex.hia.neuron-f32-q24-original.v1"

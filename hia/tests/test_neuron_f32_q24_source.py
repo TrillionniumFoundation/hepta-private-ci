@@ -1,7 +1,10 @@
 """Reject altered complete Rust originals, routes and versioned identities."""
 import json
+import os
 from pathlib import Path
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -69,6 +72,31 @@ class SourceAdmissionTests(unittest.TestCase):
         manifest.write_text(json.dumps(data))
         with self.assertRaises(AssertionError):
             admit_source(self.root)
+
+
+    def test_modified_source_refuses_optimized_python(self):
+        path = self.live / "f32_q24_input.rs"
+        path.write_bytes(path.read_bytes().replace(b"exponent == 255", b"exponent == 254"))
+        code = ("from pathlib import Path; from neuron_f32_q24_oracle import admit_source; "
+                "import sys; admit_source(Path(sys.argv[1]))")
+        env = {**os.environ, "PYTHONPATH": str(ROOT / "hia/tests")}
+        for flag in ("-O", "-OO"):
+            with self.subTest(flag=flag):
+                result = subprocess.run(
+                    [sys.executable, flag, "-B", "-c", code, str(self.root)],
+                    env=env, capture_output=True, text=True, timeout=30, check=False)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("qualification requires unoptimized Python", result.stderr)
+
+    def test_abi_entry_refuses_optimized_python(self):
+        path = ROOT / "hia/tests/test_neuron_f32_q24_abi.py"
+        for flag in ("-O", "-OO"):
+            with self.subTest(flag=flag):
+                result = subprocess.run(
+                    [sys.executable, flag, "-B", str(path)],
+                    capture_output=True, text=True, timeout=30, check=False)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("qualification requires unoptimized Python", result.stderr)
 
 
 if __name__ == "__main__":

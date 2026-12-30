@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import struct
+import sys
 import time
 
 from automation_interval_math_oracle import command, identity
@@ -155,6 +156,8 @@ def run(args, report):
 
 
 def main():
+    if sys.flags.optimize:
+        raise RuntimeError("qualification requires unoptimized Python")
     parser = argparse.ArgumentParser()
     parser.add_argument("--library-dir", type=Path, required=True)
     parser.add_argument("--build-profile", choices=["current-locked"], default="current-locked")
