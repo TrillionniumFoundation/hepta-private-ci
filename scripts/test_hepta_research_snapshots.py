@@ -1,0 +1,167 @@
+"""Preserve frozen sources while removing their non-portable checkout paths."""
+
+import copy
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import hepta_research_snapshots as snapshots
+
+
+class SnapshotTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="hepta-snapshots-")
+        self.addCleanup(self.temporary.cleanup)
+        self.directory = Path(self.temporary.name)
+        self.root = self.directory / "repo"
+        self.root.mkdir()
+        self.git("init", "-q")
+        self.git("config", "user.name", "Snapshot fixture")
+        self.git("config", "user.email", "snapshot@example.invalid")
+        self.git("config", "commit.gpgsign", "false")
+        source = self.root / "nested/science_repo/code"
+        source.mkdir(parents=True)
+        self.original = {
+            "code/main.py": b"print('frozen')\n",
+            "code/data.json": b'{"v":1}\n',
+        }
+        for name, data in self.original.items():
+            (source.parent / name).write_bytes(data)
+        self.git("add", "--all")
+        self.git("commit", "-qm", "frozen source")
+        self.commit = self.git("rev-parse", "HEAD")
+        self.snapshot = {
+            "id": "fixture",
+            "source_prefix": "nested/science_repo",
+            "source_tree": self.git("rev-parse", "HEAD:nested/science_repo"),
+            "file_count": len(self.original),
+            "total_bytes": sum(map(len, self.original.values())),
+            "files": [
+                {
+                    "path": name,
+                    "mode": "100644",
+                    "blob": self.git("rev-parse", "HEAD:nested/science_repo/" + name),
+                    "bytes": len(data),
+                    "sha256": hashlib.sha256(data).hexdigest(),
+                }
+                for name, data in self.original.items()
+            ],
+        }
+        self.index = {
+            "schema": "hepta.research-source-snapshots.v1",
+            "source_commit": self.commit,
+            "snapshots": [self.snapshot],
+        }
+        index_path = self.root / snapshots.INDEX
+        index_path.parent.mkdir(parents=True)
+        index_path.write_text(json.dumps(self.index))
+        self.git("rm", "-qr", "nested")
+        self.git("add", "--all")
+        self.git("commit", "-qm", "replace expanded sources with exact snapshot index")
+
+    def git(self, *args):
+        return subprocess.check_output(
+            ["git", "-C", str(self.root), *args], text=True, stderr=subprocess.PIPE
+        ).strip()
+
+    def test_retired_sources_roundtrip_without_touching_checkout(self):
+        before = self.git("status", "--porcelain")
+        index = snapshots.load_index(self.root)
+        payloads = snapshots.source_payloads(self.root, index, index["snapshots"][0])
+        destination = self.directory / "export"
+        snapshots.export(self.root, destination, payloads)
+        self.assertEqual(
+            {
+                str(p.relative_to(destination)): p.read_bytes()
+                for p in destination.rglob("*")
+                if p.is_file()
+            },
+            self.original,
+        )
+        self.assertEqual(self.git("status", "--porcelain"), before)
+        self.assertFalse((self.root / "nested").exists())
+
+    def test_incomplete_or_changed_inventory_is_rejected(self):
+        changes = [
+            lambda s: s["files"].pop(),
+            lambda s: s["files"][0].update(sha256="0" * 64),
+            lambda s: s["files"][0].update(blob="0" * 40),
+            lambda s: s["files"][0].update(mode="100755"),
+            lambda s: s.update(source_tree="0" * 40),
+            lambda s: s.update(total_bytes=0),
+        ]
+        for change in changes:
+            with self.subTest(change=change):
+                candidate = copy.deepcopy(self.snapshot)
+                change(candidate)
+                with self.assertRaises(ValueError):
+                    snapshots.source_payloads(self.root, self.index, candidate)
+
+    def test_export_cannot_replace_or_write_inside_source_checkout(self):
+        payloads = snapshots.source_payloads(self.root, self.index, self.snapshot)
+        for destination in (self.root / "restored", self.directory):
+            with self.subTest(destination=destination), self.assertRaises(ValueError):
+                snapshots.export(self.root, destination, payloads)
+        self.assertFalse((self.root / "restored").exists())
+
+    def test_failed_export_does_not_leave_partial_sources(self):
+        payloads = snapshots.source_payloads(self.root, self.index, self.snapshot)
+        destination = self.directory / "export"
+        with patch.object(Path, "chmod", side_effect=OSError("fixture write failure")):
+            with self.assertRaises(OSError):
+                snapshots.export(self.root, destination, payloads)
+        self.assertFalse(destination.exists())
+
+    def test_nonportable_or_escaping_paths_are_rejected(self):
+        for name in (
+            "../escape",
+            "/absolute",
+            "a/../b",
+            "a\\b",
+            "a//b",
+            ".GIT/config",
+            "nul.txt",
+            "C:drive",
+            "a./b",
+            "a /b",
+            "x?y",
+            "x\x00y",
+        ):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                snapshots.relative_path(name)
+
+    def test_shallow_clone_requires_exact_history_then_fetch_restores_it(self):
+        checkout = self.directory / "shallow"
+        subprocess.run(
+            ["git", "clone", "-q", "--depth=1", self.root.as_uri(), str(checkout)],
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        self.assertTrue((checkout / ".git/shallow").is_file())
+        with self.assertRaisesRegex(ValueError, "rerun with --fetch"):
+            snapshots.source_payloads(checkout, self.index, self.snapshot)
+        # The production helper fetches exactly the indexed commit. Local test
+        # origins need no GitHub token and never access a network host.
+        with patch.dict("os.environ", {"GH_TOKEN": ""}):
+            snapshots.prepare(checkout, [self.commit], with_blobs=True)
+        payloads = snapshots.source_payloads(checkout, self.index, self.snapshot)
+        self.assertEqual({name: data for name, _, data in payloads}, self.original)
+        self.assertFalse((checkout / "nested").exists())
+
+    def test_checkout_path_guard_rejects_new_nested_source_tree(self):
+        path = "nested/" * 26 + "source.py"
+        # Exercise the indexed path without asking Windows to create an
+        # over-budget file before the guard has a chance to inspect it.
+        blob = self.snapshot["files"][0]["blob"]
+        self.git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
+        with self.assertRaisesRegex(ValueError, "checkout budget"):
+            snapshots.check_paths(self.root)
+
+
+if __name__ == "__main__":
+    unittest.main()

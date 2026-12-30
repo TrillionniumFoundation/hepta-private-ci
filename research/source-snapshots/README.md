@@ -1,0 +1,49 @@
+# Frozen research source snapshots
+
+Some retained experiments originally published a repository-shaped source tree below their result directory. Repeating the full repository prefix produced checkout paths up to 252 characters, causing Windows jobs to fail before compilation. These 14 expanded trees are now represented by `INDEX.json`; all 549 original files remain available in the pinned Git commit.
+
+The index records the original prefix, complete Git tree, every file object, file mode, byte count and SHA256. Export verifies the entire tree and every byte before creating a new directory. It does not execute scientific code, alter the checkout, overwrite an existing destination or report an experiment as rerun.
+
+## Verify and restore
+
+From the repository root:
+
+```bash
+python3 scripts/hepta_research_snapshots.py verify --fetch
+python3 scripts/hepta_research_snapshots.py export \
+  --snapshot completion-ndu-control-v1 \
+  --destination /tmp/hepta-completion --fetch
+```
+
+Create the destination parent first. On Windows, use a short parent such as `C:/hs` and a nonexistent child. The tool enforces a 240-character absolute export-path budget. `--fetch` obtains only the exact indexed commit from `origin` when objects are absent, including in a shallow clone. Without it, missing history fails with the pinned commit and recovery instruction. It never changes the checked-out branch.
+
+The export contains the original contents **inside** `source_prefix`, so its directory is the frozen repository root. `content-ndu-gradient-v1` also includes transport metadata: its runtime repository is the `science_repo` child. Source paths in retained publication manifests and freeze records continue to describe their original layout; map their indexed prefix to the export directory. Original result, receipt, manifest and checker bytes remain unchanged. Private inputs and qualified binaries are not supplied by a source export.
+
+For checkers that read an original public bundle, restore this source tree at the bundle’s `sources` location (or its documented science-root prefix) and retain the original result layout. The original checker still validates every pinned identity; the snapshot export does not skip or substitute that verification.
+
+## Inventory
+
+| Snapshot | Files | Bytes | Original source prefix |
+|---|---:|---:|---|
+| `baseline-preserving-memory-v1` | 12 | 68611 | `experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/source_history/v1/science_repo` |
+| `completion-ndu-control-v1` | 32 | 243324 | `research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo` |
+| `content-ndu-gradient-v1` | 31 | 386601 | `research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/frozen_repo` |
+| `durable-real-forward-v1` | 36 | 236750 | `research/ndu_portfolio_continuation_20261229/natural_inputs/durable_real_forward_v1/frozen_repo` |
+| `forward-process-interface-v1` | 18 | 133256 | `research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1/actual_rog_v1/source/science_repo` |
+| `four-modal-baseline-setup-v1` | 96 | 738206 | `research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/frozen_repo` |
+| `four-modal-joint-v1` | 48 | 351683 | `research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/actual_colab_v1/sources` |
+| `four-modal-ndu-joint-v1` | 72 | 542945 | `research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_ndu_joint_v1/frozen_repo` |
+| `four-modal-ndu-tail-calls4-v1` | 72 | 549261 | `research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_ndu_tail_calls4_v1/frozen_repo` |
+| `holding-deployment-v1` | 43 | 288592 | `research/ndu_portfolio_continuation_20261229/natural_inputs/holding_deployment_v1/frozen_repo` |
+| `joint-real-forward-v1` | 41 | 267678 | `research/ndu_portfolio_continuation_20261229/natural_inputs/joint_real_forward_v1/frozen_repo` |
+| `joint-real-forward-v1-history-v1` | 5 | 33749 | `research/ndu_portfolio_continuation_20261229/natural_inputs/joint_real_forward_v1/history/science_v1` |
+| `video-forward-owner-v1` | 39 | 278376 | `research/ndu_portfolio_continuation_20261229/natural_inputs/video_forward_owner_v1/frozen_repo` |
+| `video-forward-owner-v1-history-v1` | 4 | 34040 | `research/ndu_portfolio_continuation_20261229/natural_inputs/video_forward_owner_v1/history/science_v1` |
+
+Source commit: `036e737ce7c5ba3c811ff5eaef6444c1569acd3a`.
+
+## Checkout regression gate
+
+`python3 scripts/hepta_research_snapshots.py check-paths` enforces a 180-character repository-relative path budget. The repository-integrity workflow runs this check together with snapshot identity verification and tests using real temporary Git histories, including shallow-clone recovery. New frozen publications should reference fixed source identities and use short export roots instead of reintroducing nested copies.
+
+Only these indexed source trees were retired. Actual results, failed-run history, protocols, private-input provenance and other evidence retain their existing locations. This organization change preserves reproducibility; it does not claim those research stages are complete or product-qualified.
