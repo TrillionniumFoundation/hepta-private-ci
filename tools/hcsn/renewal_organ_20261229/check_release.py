@@ -1,0 +1,153 @@
+"""Offline receipt consistency, including failures. No model execution or admission."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+
+HERE = Path(__file__).resolve().parent
+SIZES = {"0.1B": (24, 1024), "0.5B": (30, 2048), "1B": (38, 2560)}
+
+
+def require(ok, label):
+    if not ok:
+        raise ValueError(label)
+
+
+def sha(path):
+    return sha256((HERE / path).read_bytes()).hexdigest()
+
+
+def strict(obj):
+    d = dict(obj)
+    require(len(d) == len(obj), "duplicate JSON key")
+    return d
+
+
+def finite(value):
+    raise ValueError("non-finite JSON value " + value)
+
+
+def check():
+    lock = (HERE / "SHA256SUMS").read_text().splitlines()
+    records = {}
+    links = 0
+    tracked = set()
+    for line in lock:
+        digest, name = line.split("  ", 1)
+        path = (HERE / name).resolve()
+        require(path.is_relative_to(HERE) and name not in tracked, name)
+        require(sha(name) == digest, "changed " + name)
+        tracked.add(name)
+        if name.endswith(".json"):
+            records[name[:-5]] = json.loads(path.read_text(), object_pairs_hook=strict,
+                                             parse_constant=finite)
+    require(set(p.relative_to(HERE).as_posix() for p in HERE.glob("**/*.json")
+                if p.parent in (HERE, HERE / "results", HERE / "weights")) == {k + ".json" for k in records},
+            "untracked or missing receipt, write local results outside the source folder")
+    for name in tracked:
+        if name.endswith(".md"):
+            path = HERE / name
+            for link in re.findall(r"\]\(([^)]+)\)", path.read_text()):
+                if link.startswith(("https://", "http://", "#")):
+                    continue
+                dest = (path.parent / link.split("#")[0]).resolve()
+                require(dest.is_file() and (not dest.is_relative_to(HERE)
+                        or dest.relative_to(HERE).as_posix() in tracked), name + " -> " + link)
+                links += 1
+    a = records["coverage"]
+    require(a["scanned_paths"] == 983 and a["scanned_blobs"] == 925 and
+            a["python_ast"]["parsed"] == 415 and not a["python_ast"]["failures"], "census")
+    require(len(records["branch_heads"]["heads"]) == 258, "snapshot")
+    total = 0
+    compact = records["weights/compact"]
+    for size, entry in compact.items():
+        ident = sha("weights/" + size + ".json")
+        m = records["weights/" + size]
+        require(m["preset"] == size and entry["manifest_sha256"] == ident, size)
+        require(m["device"] == "cpu" and all(m[k] == 0 for k in
+                ("fitted_samples", "gradient_steps", "optimizer_steps")), "construction")
+        for source, digest in m["source"].items():
+            path = source + ".py" if source in ("forge", "ink") else "../direct_stem_20261227/" + source
+            require(sha(path) == digest, path)
+        rows = list(m["tensors"].values())
+        require(len(rows) == entry["tensors"] and entry["scalars"] == m["total"]["count"], size)
+        for key, val in m["total"].items():
+            require(sum(t[key] for t in rows) == val, size + " " + key)
+        if size == "smoke":
+            continue
+        layers, width = SIZES[size]
+        require(4*layers*width*(width+1)+537*width == entry["scalars"], "parameter count")
+        total += len(rows)
+        dense = records["results/dense-" + size]
+        edit = records["results/edit-" + size]
+        fast = records["results/fast-" + size]
+        require(dense["manifest_sha256"] == edit["parent_sha256"] == ident and
+                dense["tensors_used"] == edit["parent_tensors_read"] == len(rows), size)
+        require(dense["scores"]["dense"]["correct"] == 1082 and not dense["changed"] and
+                fast["preset"] == size and not fast["changed"], "dense baseline")
+        require({k:v["correct"] for k,v in edit["scores"].items()} ==
+                dict(parent=1082, child=1569, bypass=1569, no_latent=1572, no_edges=1561),
+                "PERC ablations")
+        require(edit["vs_parent"] == dict(won=501,lost=14,changed=622) and
+                edit["vs_bypass"]["changed"] == 0, "PERC changes")
+        rec = next(r for r in records["pft_child"] if r["size"] == size)
+        require(rec["parent"] == ident and rec["rejected"] == 15 and not rec["production_admission"]
+                and rec["parameters"] == 8640*320+32*width
+                and sha256(bytes.fromhex(rec["manifest_hex"])).hexdigest() == rec["manifest_sha256"],
+                "transport")
+        for h in ("hia_forward", "hia_forward_10"):
+            r = records[h]
+            row = next(z for z in r["results"] if z["preset"] == size)
+            require(row["manifest_sha256"] == ident and not row["different_top1"]
+                    and row["verified_active_integer_state_and_carry_words"] ==
+                    8 * layers * width * r["samples"] and
+                    r["runner_sha256"] == sha("hia_forward.py"), "recurrence")
+        split = next(z for z in records["hia_split"]["results"] if z["source"]["preset"] == size)
+        require(split["source"]["manifest_sha256"] == ident and
+                split["tail_digest"] == split["cold_subprocess"]["restored_trace_sha256"], "restart")
+        for control, c in split["comparisons"].items():
+            expected = None if control in ("keep_pairs", "remote_ready") else 65
+            require(c["first_difference_event_1based"] == expected, control)
+    require(set(compact) == set(SIZES) | {"smoke"} and total == 745, "weights")
+    for name, obj in records.items():
+        if isinstance(obj, dict) and "assembly_sha256" in obj:
+            require(obj["assembly_sha256"] == sha("hia_q38.hepta") and
+                    obj["elf_sha256"] == records["hia_check"]["elf_sha256"], name)
+    h = records["hia_readout"]
+    q = h["q24_native"]
+    e = records["results/edit-0.1B"]
+    require(h["runtime"]["runner_sha256"] == sha("hia_readout.py")
+            and h["builds"]["q24"]["source_sha256"] == sha("hia_readout.hepta")
+            and all(h["identity"][k] == e[k] for k in ("parent_sha256","decoder_sha256","field_sha256")),
+            "readout identity")
+    require(q["exact_decisions"] == q["certified_vs_real_input_field"] == 1797 and
+            q["correct"] == 1569 and 2*q["bound_max"] < q["gap_min"] and
+            q["changed_vs_f32"] == q["changed_vs_f64"] == 0, "native readout")
+    tr = records["results/transfer"]
+    blind = records["results/blind"]
+    require(sha("results/blind.json") == tr["blind_sha256"] and
+            sha("unseen.py") == tr["runner_sha256"] and tr["exact_pixel_overlap_rows"] == 0 and
+            tr["scores"]["child_dense"]["correct"] == 3422 and tr["scores"]["edges"]["correct"] == 3428
+            and blind["predictions"]["child_dense"] == blind["predictions"]["spatial_control"]
+            and len(set(blind["accept"])) == tr["selective"]["accepted"] == 1954
+            and tr["selective"]["errors"] == 18, "second cohort")
+    theta = records["theta_edit_results"]
+    require(all(r["stage_errors"][-1] == 0 for r in theta["rows"]) and
+            all(not r["coarse_accepted"] and r["fine_accepted"] and r["fine_replay"] == r["exact"]
+                for r in theta["boundary_stress"]["cases"]), "theta")
+    meta = records["meta_hia"]["revised_endpoint_probe"]["withheld"]
+    require(meta["learned"]["successes"] == meta["fixed_quadratic"]["successes"] == 432 and
+            meta["learned"]["calibration_observations"] == 2632, "policy")
+    for name, target in (("panel_trial",68), ("panel_edited",108)):
+        panel = records[name]
+        require(len(panel["trials"]) == panel["dispatched"] == 120 and not panel["physical_devices"] and
+                sum(t["sent"] == t["expected"] for t in panel["trials"]) == target, "UI")
+    seq = records["sequence"]["results"]["32"]
+    require(seq["correct"]["child"] == 0 and seq["correct"]["oracle_vision"] == seq["total"] == 56,
+            "long-chain failure")
+    return dict(files=len(tracked), json=len(records), local_links=links,
+                parent_tensors_excluding_smoke=total, production_admission=False)
+
+
+if __name__ == "__main__":
+    print(json.dumps(check(), indent=2))
