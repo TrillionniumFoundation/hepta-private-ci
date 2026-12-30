@@ -741,3 +741,6 @@ mod tests;
 #[cfg(test)]
 #[path = "intelligence_evaluation_tests.rs"]
 mod evaluation_tests;
+
+#[cfg(test)]
+pub(crate) use tests::unprepared_invocation_fixture;

@@ -1099,3 +1099,12 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     assert_eq!(prepared.run_snapshot().fence_digest, fence);
     assert_eq!(prepared.context_attachment().fence_digest, fence);
 }
+
+pub(crate) fn unprepared_invocation_fixture() -> crate::AgentdIntelligenceInvocationV1 {
+    let Fixture { request, inputs, .. } = fixture();
+    crate::AgentdIntelligenceInvocationV1 {
+        request,
+        inputs,
+        intuition_product: None,
+    }
+}
