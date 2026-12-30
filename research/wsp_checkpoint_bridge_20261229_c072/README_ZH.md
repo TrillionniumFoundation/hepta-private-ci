@@ -34,6 +34,10 @@ PRICE 训练目标是未来 300 秒 midprice 的七分类交叉熵。ACT 表示 
 
 独立补充的 [身份绑定审计](checkpoint_ablation/BINDING_AUDIT.public.json) 完成 458 项检查：父子 scorer.1/scorer.3 的 A/B 与捕获字节一致，固定层范数通过，32 个标签与原始训练集重建及 forward receipts 一致。它没有重新执行 tokenizer 或完整候选网络，也没有把身份一致扩展为标签语义或新收益证明。第一次审计脚本遇到 manifest 字段 KeyError 的原失败版本与回执保留。
 
+随后独立冻结的 [tokenizer 与选项复演](tokenizer_binding/) 实际运行原 tokenizer 构造路径及固定源码的纯序列函数。32/32 当前固定输入的 row/price_input/标签一致，七个选项、指令与状态没有截断；标记均为 `[49,60,76,91,106,121,137]`，序列长度381–846。原 `dataset.encode_rows` 整体函数和张量整理没有执行，历史 GPU token/marker 张量也未被持久化，因此没有历史 token 逐字节一致性结论。当前序列未发现所检查的顺序、标记或截断错误，但不能据此定位第0类偏置的唯一成因。
+
+tokenizer v1 在逐行检查前因依赖间接导入 Torch 而触发审计程序的范围门，原失败源/协议/回执保留。v2 只放行该依赖导入，保持原样本、科学检查、无模型执行及1GiB资源边界，真实完成wall6.41875秒。cgroup峰值恰为1GiB，`memory.events max=1481`、OOM为0；这表明达到硬上限，不能解释成资源充足或可运行完整encoder。
+
 项目研究基线读取自 `036e737ce7c5ba3c811ff5eaef6444c1569acd3a`。此前 [六模块状态](../wsp_continuation_20261226_29b5/SIX_MODULE_STATUS_20261227_ZH.md) 和 [谱系依赖审计](../wsp_continuation_20261226_29b5/laya_lineage_dependency/FINDINGS_ZH.md) 已经指出部分相关边界，本次将其落实到实际候选对照与新准入程序。最新 [HCSN 总报告](../hcsn_rollover_theta_20261229/FINAL_REPORT_ZH.md) 已包含有限非线性 NDU 与实际 affine HCSN 桥，不能再概括为完全没有接通。
 
 ## 2. 92 臂真实 checkpoint 对照
@@ -189,6 +193,8 @@ Rust 正式 guard 对不守恒候选走已有逆工件路径，检查原始全�
 真实 HIA 核经直接后端编成 22,288 字节 x86-64 ELF。60,250 个边界/随机案例与实际 Rust 1.95 helper、Python F64 参考全部一致；5 项 Rust helper 测试通过。它使用已有整数实现的 binary64 运算，没有借 C/Rust 数值函数替代 HIA 运算。这个组件结果不等于全输入精化证明，也不等于完整公开 MCP 权重路由已原生化。
 
 当前 Runtime 源码已有 REA 模型快照、worker 干预、ridge/trust-region、有限 Bellman、工件编辑、约束评价与持久恢复；本会话实际暴露的工具是其中一部分。ridge 最大 64 个特征、Neuron 仿射编译器最大宽度 256，而实际 Laya 宽度为 768。这需要完整绑定的降维编辑子空间或更大求解器的资格，不能只改维度常量。
+
+针对原24臂已冻结的无保护直接候选，进一步准备了真实 `model.scorer.3.A` 的768项精确字节替换；部署中的目录暂存和 `h_weight_artifact_patch` 实际返回 Linux 平台前置拒绝。源文件未暂存，原生候选/恢复数量为0，操作后原child及原冻结候选完整SHA均未变。该 [真实平台拒绝包](native_checkpoint_artifact_chain/) 保留原回执，没有将先前Python恢复冒称原生恢复，也没有把未执行的旧字节负控标记通过。符合现有合同的Linux执行入口另行检查。
 
 Runtime 工作分支为 [`codex/wsp-first-passage-20261229-c072`](https://github.com/TrillionniumFoundation/hepta-runtime/tree/codex/wsp-first-passage-20261229-c072)。原提交 `e8ca503341bbd4224ba6e02b748084c570d1fad9` 的 GitHub CI 实际执行 all-features nextest：**3,019 运行、3,019 通过、46 跳过**，其中包含全部 5 项 First-Passage helper、13 项 guard 和 11 项 journal 测试。随后原 REA 映射检查发现源码记录过期，完整 job 因而失败，no-default nextest 与后续发布门未执行。此前 sparse 输入缺失和 4 GiB OOM 的尝试记录也保留。
 
