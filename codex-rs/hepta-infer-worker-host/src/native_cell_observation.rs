@@ -31,6 +31,9 @@ use super::NativeReplayTurnV1;
 mod binding;
 #[path = "native_cell_observation_error.rs"]
 mod error;
+#[path = "native_cell_head_proposal.rs"]
+mod proposal;
+pub use proposal::NativeReplayCellProposalV1;
 pub use error::NativeCellEncoderAttemptV1;
 pub use error::NativeCellObservationErrorV1;
 use NativeCellObservationErrorV1 as E;

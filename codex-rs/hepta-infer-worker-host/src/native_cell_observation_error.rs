@@ -25,6 +25,7 @@ pub enum NativeCellObservationErrorV1 {
     Source(CognitiveStoreError),
     Encoder(SharedEncoderError),
     Trajectory(TrajectoryHeadErrorV1),
+    Proposal(codex_hepta_agentd::CellHeadObservationHostErrorV1),
     AfterEncoder {
         cost: NativeCellEncoderAttemptV1,
         source: Box<NativeCellObservationErrorV1>,
@@ -32,6 +33,14 @@ pub enum NativeCellObservationErrorV1 {
 }
 
 impl NativeCellObservationErrorV1 {
+    pub fn update_cost(&self) -> Option<&codex_hepta_neuron::CellHeadUpdateAttemptCostV1> {
+        match self {
+            Self::Proposal(source) => source.update_cost(),
+            Self::AfterEncoder { source, .. } => source.update_cost(),
+            _ => None,
+        }
+    }
+
     pub fn encoder_attempt(&self) -> Option<&NativeCellEncoderAttemptV1> {
         match self {
             Self::AfterEncoder { cost, .. } => Some(cost),
@@ -50,6 +59,7 @@ impl fmt::Display for NativeCellObservationErrorV1 {
             Self::Source(source) => write!(f, "Native Cell source: {source}"),
             Self::Encoder(source) => write!(f, "Native Cell Encoder: {source}"),
             Self::Trajectory(source) => write!(f, "Native Cell trajectory: {source}"),
+            Self::Proposal(source) => write!(f, "Native Cell update owner: {source}"),
             Self::AfterEncoder { source, .. } => write!(f, "Native Cell after Encoder work: {source}"),
         }
     }
@@ -63,6 +73,7 @@ impl std::error::Error for NativeCellObservationErrorV1 {
             Self::Source(source) => Some(source),
             Self::Encoder(source) => Some(source),
             Self::Trajectory(source) => Some(source),
+            Self::Proposal(source) => Some(source),
             Self::AfterEncoder { source, .. } => Some(source.as_ref()),
             Self::Binding(_) | Self::Clock => None,
         }

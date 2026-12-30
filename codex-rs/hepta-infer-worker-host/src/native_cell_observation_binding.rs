@@ -68,6 +68,8 @@ pub(super) fn original_record<'a>(
         || dispatch.codex_deadline_ms != Some(intent.deadline_ms)
         || dispatch.protocol_id.as_deref() != Some(binding.protocol_id.as_str())
         || dispatch.app_server_version.as_deref() != Some(binding.app_server_version.as_str())
+        || record.request.payload_digest != binding.source_admission_digest.to_string()
+        || dispatch.model_provider != output.model_provider
         || record.request.model != output.model
         || output.thread_id != intent.thread_id.as_str()
         || record.turn_id.as_deref() != Some(output.turn_id.as_str())
