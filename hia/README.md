@@ -113,7 +113,7 @@ Remaining boundaries and the next concrete code work are:
 | Boundary still in use | Next implementation and acceptance condition |
 | --- | --- |
 | Python config capture, opaque source transport and the unselected ELF wrapping path | Native ELF naming selects the HIA startup-object emitter, launcher extractor and producer entry packer described below. The explicit source-layout selector also moves package validation, headers and offsets into HIA. Migrate config capture and transport while retaining the existing post-exec limits and complete executable comparison. |
-| GNU as for the fd_sync adapter and unselected adapter routes; GNU ld for B0 and unselected shared fixtures | Selected native naming emits the fixed FD-transfer and startup-budget objects. Selected HIA shared linking emits pure-object libraries and the two closed FD adapter/policy profiles, with whole bytes compared to independent GNU oracles. General linking and the remaining assembler routes require separate implementations and acceptance. |
+| GNU as for unselected adapter routes; GNU ld for B0 and unselected shared fixtures | Selected native naming emits the fixed FD-transfer, FD-sync and startup-budget objects. Selected HIA shared linking emits pure-object libraries and the two closed FD adapter/policy profiles, with whole bytes compared to independent GNU oracles. General linking and the remaining assembler routes require separate implementations and acceptance. |
 | Python JSON receipts, source/cold custody and Cargo admission parsing | Emit and verify one bounded, canonical HIA receipt format with the same source/object/archive bindings and mutation refusals; keep actual process supervision and durable publication explicitly owned until separately migrated. |
 | CPython B0 and official cold replay; Rust Agentd runtime I/O | These remain real dependencies. Producer success does not establish a Python-free cold installer or an HIA-owned Agentd event loop, clock, readiness, UDS listener or durable database. |
 
@@ -209,12 +209,13 @@ unchanged official observer must match the explicit selection. The primary
 naming and archive auxiliaries stay outside the product manifest; a selected
 source CLI batch includes each of those selected auxiliaries exactly once.
 
-Before that component producer starts, the actual B3 compiles five additional
+Before that component producer starts, the actual B3 compiles six additional
 auxiliaries through the ordinary native observer:
 `experimental/native_elf_remainders/fd_rename.hepta`,
 `experimental/native_elf_remainders/launcher_text.hepta`,
 `experimental/native_producer_entry_packing/pack_entry_window.hepta`,
-`experimental/native_fd_adapter/emit_adapter.hepta`, and
+`experimental/native_fd_adapter/emit_adapter.hepta`,
+`experimental/native_fd_adapter/emit_sync_adapter.hepta`, and
 `experimental/native_budget_adapter/emit_adapter.hepta`.
 This explicit `ordinary-native-auxiliary-bootstrap` phase prepares the launcher
 extractor and entry packer before they can launch the source compiler. It is
@@ -235,7 +236,7 @@ output is a selected auxiliary identity, and no shared-linker selector is
 required. The source, contract, compiler and object pins remain unchanged.
 
 Archive selection/backend records are v2 and naming selection/backend records
-are v3. Remainder selection, backend, kernel and emission records are v5;
+are v3. Remainder selection, backend, kernel and emission records are v6;
 the archive and primary naming kernel/emission records remain v2.
 These versions describe the execution transport;
 algorithm modes and top-level build/static-link schemas above stay unchanged.
@@ -259,14 +260,16 @@ limit; capacity is the request length and workspace is empty.
 `native-elf-naming-budget` remains a common stage in every consumer mode,
 including maximum-input and actual scalar GNU oracle comparisons.
 
-The FD object emitter constructs the original nine-section object; the FD
+The FD-transfer object emitter constructs the original nine-section object; the FD
 naming auxiliary admits that exact object and renames both
 declared symbols and preserves every instruction and the real PC-relative
-relocation target, type and addend. The startup-budget emitter constructs the
+relocation target, type and addend. The FD-sync emitter constructs the original
+944-byte object, including both synchronization symbols and their machine code.
+The startup-budget emitter constructs the
 original 960-byte object, preserving all 244 startup instruction bytes and its
-zero entry placeholder. Both object emitters accept only the 16-byte version-1
+zero entry placeholder. All three object emitters accept only the 16-byte version-1
 request with a zero reserved word. The launcher auxiliary admits its exact
-eight-section object and copies its 244-byte `.text`. Both check all fixed
+eight-section object and copies its 244-byte `.text`. These kernels check all fixed
 metadata before writing, preserve unused output bytes and require empty
 workspace. Their production capacity is the expected output size plus a
 23-byte untouched suffix. A changed assembler profile fails closed.
@@ -281,7 +284,7 @@ buffers and guards. Operation evidence binds the complete input/output roles,
 actual observer results and original CPU, memory, stack, file, descriptor,
 core and wall limits. Cargo and Python admission also prove that the admitted
 launcher bytes are the startup code in the actual execution ELF. Source CLI
-receipts use v5 for selected object emission, extraction and entry packing; unselected source
+receipts use v6 for selected object emission, extraction and entry packing; unselected source
 CLI receipts remain v2. Existing build rejection controls remain active.
 
 `native-elf-remainders-budget` is an additional common validation stage in
@@ -301,8 +304,8 @@ extraction. The source producer and archive choices remain independently
 selectable. Python owns Core checking, file I/O, process supervision and JSON
 custody receipts. Package framing uses the explicit HIA source-layout selector
 below or the retained Python path when that selector is omitted. Python observers
-own loading and the FFI boundary. HIA emits both fixed adapter objects on the
-selected path. The retained
+own loading and the FFI boundary. HIA emits the FD-transfer, FD-sync and startup-budget
+adapter objects on the selected path. The retained
 assembly sources remain independent reference inputs; their full object bytes
 are checked with fresh GNU oracles. The separately selected shared linker
 determines whether pure product images use HIA or GNU ld. Unselected routes

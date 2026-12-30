@@ -1,0 +1,9 @@
+# Runtime 完整 CI 与已用数值 profile：根复核
+
+根代理读取两包说明、源身份、完整CI摘要与清单，逐文件核对所有长度和SHA。`github_ci_0d1_attempt2_terminal_public/`清单SHA为6b717dda8639aa9729ffc285478dc14c4970204fd911a96fa9da6f078f93bca1；`selected_hia_numeric_profile_readonly/`清单SHA为26305cc21139079cfd5411046ae64559de61e7c71c30a528306fbdab2dc5d41f。随后逐字复制封存件，没有改写原结果。
+
+实际解压job.log.gz后，1,501,734 B及SHA e267077743fe6d0af7f7b9dd01a2bb492713c193da83b47b2c20a9663a2412a5与原完整日志身份一致。两条nextest原日志汇总均存在于解压字节中；3,019/46与2,974/34分别对应all-features/no-default，两者0 failed，不能当作5,993个互不重叠的测试。原job/run结论为success，30条step均completed/success。guard子集已包含在总数中。
+
+所核CI绑定source 0d1ca654727a3f1cd9c2ae6bd33239bc0bd22dd3、tree f2dc3fbea8c778c7c29e4e30c7f7f3e3fc12da6d、run52666158966 attempt2 job163021320148。main并发cloud router变更及PR762另有集成身份；没有把本成功继承给未完成的合并检查。旧e8 ledger失败与0d1 attempt1 runner失联记录保留。
+
+数值profile结论来源于原build回执和六份固定Hepta源码/文档：已用后端提供整数/布尔/受控资源，没有浮点乘加类型/opcode。PRICE原生位型比较并不构成完整模型前向。根代理核对该只读包的所有摘要与论证，未重新运行编译器实现闭包、读取远端全源码、编译新HIA或重跑CI。
