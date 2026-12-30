@@ -1,0 +1,443 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hepta:neural-s23:evidence-envelope:v1",
+  "title": "Structural envelope; JSON validation does not confer scientific qualification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_kind",
+    "identities",
+    "parameter_map",
+    "objective",
+    "initial_domain",
+    "basepoint_credit",
+    "whole_segment",
+    "law_profile",
+    "hybrid_profile",
+    "probability_ledger",
+    "numeric_ledger",
+    "evidence",
+    "decision"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "hepta.neural-s23.evidence-envelope.v1"
+    },
+    "record_kind": {
+      "enum": [
+        "UNINSTANTIATED_CONTRACT",
+        "SOURCE_ONLY_PROPOSAL",
+        "SAVED_EVIDENCE"
+      ]
+    },
+    "identities": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/pin"
+      },
+      "required": [
+        "model",
+        "objective",
+        "parameters_before",
+        "parameters_after",
+        "actual_delta",
+        "critic_weights",
+        "frozen_features",
+        "input_domain",
+        "graph",
+        "laws",
+        "proof_version"
+      ]
+    },
+    "parameter_map": {
+      "$ref": "#/$defs/evidence_link"
+    },
+    "objective": {
+      "$ref": "#/$defs/evidence_link"
+    },
+    "initial_domain": {
+      "$ref": "#/$defs/evidence_link"
+    },
+    "basepoint_credit": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "initial_state",
+          "physical_parameter_map",
+          "residuals",
+          "EV",
+          "EK",
+          "EG",
+          "encoder_J",
+          "encoder_J_error",
+          "state_alignment",
+          "composed_gradient",
+          "composed_error",
+          "input_id"
+        ],
+        "properties": {
+          "initial_state": {
+            "$ref": "#/$defs/evidence_link"
+          },
+          "physical_parameter_map": {
+            "$ref": "#/$defs/evidence_link"
+          },
+          "residuals": {
+            "$ref": "#/$defs/evidence_link"
+          },
+          "EV": {
+            "$ref": "#/$defs/evidence_link"
+          },
+          "EK": {
+            "$ref": "#/$defs/evidence_link"
+          },
+          "EG": {
+            "$ref": "#/$defs/evidence_link"
+          },
+          "encoder_J": {
+            "$ref": "#/$defs/evidence_link"
+          },
+          "encoder_J_error": {
+            "$ref": "#/$defs/evidence_link"
+          },
+          "state_alignment": {
+            "$ref": "#/$defs/evidence_link"
+          },
+          "composed_gradient": {
+            "$ref": "#/$defs/evidence_link"
+          },
+          "composed_error": {
+            "$ref": "#/$defs/evidence_link"
+          },
+          "input_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "whole_segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enclosure",
+        "reachable_closure",
+        "primitive_jets",
+        "branch_margins",
+        "true_jet_recursion",
+        "encoder_composition",
+        "remainder",
+        "regularity"
+      ],
+      "properties": {
+        "enclosure": {
+          "$ref": "#/$defs/evidence_link"
+        },
+        "reachable_closure": {
+          "$ref": "#/$defs/evidence_link"
+        },
+        "primitive_jets": {
+          "$ref": "#/$defs/evidence_link"
+        },
+        "branch_margins": {
+          "$ref": "#/$defs/evidence_link"
+        },
+        "true_jet_recursion": {
+          "$ref": "#/$defs/evidence_link"
+        },
+        "encoder_composition": {
+          "$ref": "#/$defs/evidence_link"
+        },
+        "remainder": {
+          "$ref": "#/$defs/evidence_link"
+        },
+        "regularity": {
+          "enum": [
+            "C2",
+            "C1_1_WITH_INTERFACE_PROOF",
+            "DIRECTIONAL_AC_WITH_REMAINDER",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "law_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "complete_support",
+        "first_derivatives",
+        "second_derivatives",
+        "normalization",
+        "dominated_differentiation",
+        "representation"
+      ],
+      "properties": {
+        "complete_support": {
+          "$ref": "#/$defs/evidence_link"
+        },
+        "first_derivatives": {
+          "$ref": "#/$defs/evidence_link"
+        },
+        "second_derivatives": {
+          "$ref": "#/$defs/evidence_link"
+        },
+        "normalization": {
+          "$ref": "#/$defs/evidence_link"
+        },
+        "dominated_differentiation": {
+          "$ref": "#/$defs/evidence_link"
+        },
+        "representation": {
+          "enum": [
+            "FINITE_DIRECT_PROBABILITY_JETS",
+            "FIXED_DENSITY_SCORE_JETS",
+            "FIXED_BASE_REPARAMETERIZATION",
+            "MOVING_SUPPORT_WITH_BOUNDARY_FLUX",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "hybrid_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence",
+        "kind"
+      ],
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/evidence_link"
+        },
+        "kind": {
+          "enum": [
+            "NO_HYBRID_EVENT",
+            "DETERMINISTIC_TRANSVERSAL",
+            "DISTRIBUTIONAL_MARKOV",
+            "FULL_LAW_STATE_MAP",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "probability_ledger": {
+      "$ref": "#/$defs/evidence_link"
+    },
+    "numeric_ledger": {
+      "$ref": "#/$defs/evidence_link"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "mathematical_claim",
+        "dependencies",
+        "actual_execution_receipt"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "UNINSTANTIATED_CONTRACT",
+            "UNAVAILABLE",
+            "VALID_BOUNDS_NO_POSITIVE_STEP",
+            "QUALIFIED_LOCAL_STEP",
+            "EXECUTED_LOCAL_STEP"
+          ]
+        },
+        "mathematical_claim": {
+          "$ref": "#/$defs/evidence_link"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "actual_execution_receipt": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/pin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path_or_uri",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path_or_uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "git_blob": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "evidence_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "evidence_ids",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "PROVED",
+            "ASSUMED",
+            "UNKNOWN",
+            "NOT_APPLICABLE_WITH_PROOF"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "claim",
+        "scope",
+        "method",
+        "dependencies",
+        "source",
+        "bound"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "PROVED",
+            "ASSUMED",
+            "UNKNOWN"
+          ]
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "enum": [
+            "ANALYTIC_PROOF",
+            "VALIDATED_INTERVAL",
+            "COMPLETE_FINITE_POPULATION",
+            "UNIFORM_STATISTICAL_EVENT",
+            "INDEPENDENT_SAVED_ARITHMETIC",
+            "ASSUMPTION",
+            "UNKNOWN"
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/pin"
+            }
+          ]
+        },
+        "bound": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "lower",
+                "upper",
+                "norm",
+                "dimension",
+                "units"
+              ],
+              "properties": {
+                "lower": {
+                  "type": "string"
+                },
+                "upper": {
+                  "type": "string"
+                },
+                "norm": {
+                  "type": "string"
+                },
+                "dimension": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "units": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$comment": "Mandatory semantic checks in IMPLEMENTATION_CONTRACT_ZH.md: all references resolve; exact identity joins and unique coordinates; acyclic evidence with scope containment; no UNKNOWN/ASSUMED dependency for actual qualification; complete input/law/action coverage; reliable arithmetic; e_g is point-only and L is whole-segment; actual delta equality; strict positive lower bound; EXECUTED requires actual normal receipt. This schema alone proves none of these."
+}
