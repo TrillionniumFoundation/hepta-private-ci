@@ -1,0 +1,115 @@
+{
+  "Git_immutable_uploaded": false,
+  "active_source_view": {
+    "bytes": 89745,
+    "path": "/workspace/library-files/hepta_private_ci_29c21622_work/repo_audit/ndu_shared_actor_witness_path_v1/_delivery/ACTIVE_SOURCE_VIEW.txt",
+    "sha256": "0271326f8b855fc621a8fe7a138d8c5a30ff2ee50ed0d7f6e03f3a085401ae79"
+  },
+  "actuals": {
+    "actor": null,
+    "extract": null,
+    "gate": null,
+    "parent_producer": null,
+    "parent_saved_reader": null,
+    "route": null,
+    "witness": null
+  },
+  "author_self_review": "SELF_REVIEW_ZH.md",
+  "entry_order": [
+    "source/EXTRACT_DS.py",
+    "source/MAKE_ACTOR.py",
+    "source/MAKE_WITNESS.py",
+    "source/VERIFY_ROUTE.py",
+    "gate/VERIFY_ACTOR_INTERVALS.py"
+  ],
+  "exact_copies": 35,
+  "formal_normals_complete": false,
+  "frozen_gate_source_sha256": "846e5ce819e374c885cea81538affcc3cb4939eb9818d09c3c89f6380710b347",
+  "independent_peer_review": null,
+  "new_Python": 14,
+  "no_training_online_rollout_codec_derivative_or_generalization_claim": true,
+  "original_decoder_ABI": "decode -> (value,typed_report,dense_report); ACK-only entries separately identified",
+  "originals_vs_new": "Original graph, p16, all fees, hard rewards, old choices/envelopes are extracted. New visible-only actor predictions and own-child intervals require bounded future runs.",
+  "parent_manifest_sha256": "bfd3251a1fb672b9f5cb050958ac1d72be603da9eb8ac137340faaf9e2aa6758",
+  "payloads": 70,
+  "resources": {
+    "actor": {
+      "address_space": 536870912,
+      "close": 15,
+      "cpu_hard": 30,
+      "cpu_soft": 20,
+      "files": 32,
+      "output_bytes": 16777216,
+      "work": 30
+    },
+    "extract": {
+      "address_space": 2147483648,
+      "close": 120,
+      "cpu_hard": 300,
+      "cpu_soft": 240,
+      "files": 128,
+      "output_bytes": 134217728,
+      "work": 900
+    },
+    "route": {
+      "address_space": 536870912,
+      "close": 30,
+      "cpu_hard": 60,
+      "cpu_soft": 45,
+      "files": 32,
+      "output_bytes": 16777216,
+      "work": 60
+    },
+    "witness": {
+      "address_space": 536870912,
+      "close": 30,
+      "cpu_hard": 120,
+      "cpu_soft": 90,
+      "files": 128,
+      "output_bytes": 134217728,
+      "work": 120
+    }
+  },
+  "root_review_template": "templates/ROOT_ACTUAL_ADMISSION.template.json",
+  "root_source_approval": null,
+  "schema": "ndu.shared-actor.finite-witness-path.v1.handoff",
+  "scope": {
+    "actor_features": 9,
+    "all_actions_max": 452,
+    "all_three_isqrt_max": 486,
+    "cases": [
+      "identical_stop",
+      "stop_to_uniform",
+      "uniform_to_visible_reset"
+    ],
+    "flow_actions_max": 26,
+    "gate_isqrt": 0,
+    "new_model_native_codec_DS_calls": 0,
+    "nodes_max": 422,
+    "one_case_isqrt_max": 162,
+    "one_case_risk_enclosures_max": 81,
+    "root_mu": [
+      "1/2",
+      "1/2"
+    ],
+    "rows": 2,
+    "shared_parameter_shape": [
+      5,
+      9
+    ]
+  },
+  "source_archive": {
+    "bytes": 613680,
+    "path": "/workspace/library-files/hepta_private_ci_29c21622_work/repo_audit/ndu_shared_actor_witness_path_v1/_delivery/SOURCE_ORIGINALS.zip",
+    "sha256": "103dc0df5b4078a9f47eb91f83d9e6869bc15d651cc5f7e7bf858dbcbd067a14"
+  },
+  "source_manifest": {
+    "bytes": 11086,
+    "sha256": "7787a9b660d7d01c85673dbaebcf7caa72928fb5a76335390b0f8ca5b4e7016c"
+  },
+  "source_root": "/workspace/library-files/hepta_private_ci_29c21622_work/repo_audit/ndu_shared_actor_witness_path_v1",
+  "status": "FROZEN_SOURCE_ONLY_UNEXECUTED",
+  "total_Python_AST": 27,
+  "why_normals_not_dispatchable": "Actual DS producer/reader success, root admission, jobs, original pins, host/interpreter/paths and case output identities are not supplied. No future PASS is filled.",
+  "zip_members": 71
+}

@@ -1,0 +1,63 @@
+{
+  "actual": {
+    "producer": null,
+    "root_admission": null,
+    "saved": null
+  },
+  "decision": "ADMIT_CONDITIONAL_SOURCE_ONLY",
+  "executions": {
+    "Git": 0,
+    "H": 0,
+    "cloud": 0,
+    "models": 0,
+    "native": 0,
+    "project_functions": 0,
+    "science": 0
+  },
+  "metadata_checks": 888,
+  "must_fix": [],
+  "nonblocking": [
+    {
+      "files": [
+        "controls/iv_io.py:23-31",
+        "controls/INSTALL_SOURCE.py:50-58"
+      ],
+      "frozen_source_change_required": false,
+      "id": "JV-N01",
+      "scope": "Generic control JSON parse does not itself reject overflowing 1e999; this fixed mathematical schema rejects floats and accepted metadata is separately constrained. Not a generic finite-JSON qualification."
+    }
+  ],
+  "not_qualified": [
+    "real W/encoder or DS gradient",
+    "hard-codec derivative",
+    "dynamic action or topology changes",
+    "machine VJP error",
+    "global NDU optimization",
+    "actual success or performance"
+  ],
+  "remaining_conditions": [
+    "root source/resource decision and six flags",
+    "actual source installation closure",
+    "unique producer actual with complete original lifecycle and source before/after",
+    "root producer collection admission",
+    "separate whole saved actual and own full closure",
+    "root final actual admission"
+  ],
+  "review": {
+    "bytes": 19827,
+    "sha256": "7b9036b7b379095dd7f3bb6ca992d0eff5283d29be6e60478ffb10e349d489d7"
+  },
+  "schema": "runtime-hia.joint-validation.independent-review.v1",
+  "semantic_review_scope": [
+    "19 full active Python modules",
+    "4 exact original mathematical modules",
+    "8 independent saved modules",
+    "full original math and carrier source closure",
+    "three formal normals and false/null input/review templates",
+    "complete two-phase lifecycle and bounded failure preservation"
+  ],
+  "source_manifest": {
+    "bytes": 6787,
+    "sha256": "d2bece59af5ee9ffa58d9661a88a9f7b9af2dc83c8353616a2b50d3e59fbabe2"
+  }
+}

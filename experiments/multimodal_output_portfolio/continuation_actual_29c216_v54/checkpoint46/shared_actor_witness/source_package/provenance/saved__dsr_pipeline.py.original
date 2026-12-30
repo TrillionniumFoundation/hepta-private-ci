@@ -1,0 +1,153 @@
+"""Full fixed-W DS saved consumer: bytes, sources, physics, codecs and witnesses.
+
+No original model/codec/native/physical/gradient implementation is imported.
+The independent saved interval reader performs its declared finite rational
+root enclosure checks; this is not advertised as a zero-root diagnostic.
+"""
+from reader_io import require,same,pin
+from inert_json import parse_json
+from ow_saved_scope import Phase,endpoint as ordinary_scope
+from ow_saved_pipeline import ordinary_pairs,compact
+import ow_saved_inputs,ow_saved_environment,ow_saved_native,ow_saved_objective,iwt_trust
+import dsr_contract as R
+from dsr_retained import Retained
+import dsr_sources,dsr_origin,dsr_baseline,dsr_storage,dsr_projection
+import dsr_ordinary_generation,dsr_ordinary_reverse,dsr_endpoint,dsr_counts
+
+
+def file_descriptor(archive,value,name):
+    require(value==dict(path=R.OUTPUT_ROOT+'/run/'+name,**archive.hashes[name]),
+        'Complete archived standalone original '+name)
+
+
+def verify(a,binding,receipt,source_raw,root,check,progress,*,source_sha):
+    result=a.json('RESULT.json');process=a.json('PROCESS.json');bsha=a.hashes['BINDING.original.json']['sha256']
+    require(receipt['schema']==R.PROFILE+'.receipt' and receipt['passed'] is True
+        and receipt['error'] is None and receipt['preservation_errors']==[]
+        and receipt['automatic_retry'] is False and receipt['external_adoption'] is False
+        and receipt['full_independent_saved_reader_actual'] is None
+        and receipt['source_manifest_sha256']==source_sha and receipt['binding_sha256']==bsha
+        and receipt['archive']['passed'] is True and receipt['archive']['member_count']==len(a.infos),
+        'Successful actual complete producer receipt; no failed prefix is promoted')
+    require(result['schema']==R.PROFILE+'.result' and result['completed'] is True
+        and result['source_manifest_sha256']==source_sha and result['parent_sources']==R.PARENT_SOURCES
+        and result['starting_W']==R.START_W and result['fixed_head_sha256']==R.HEAD_SHA,
+        'One fixed admitted B W/head and new exposure-comparison identity')
+    require(process['schema']==R.PROFILE+'.process' and process['passed_before_archive'] is True
+        and process['error'] is None and process['preservation_errors']==[] and process['work_expired'] is False
+        and process['source_manifest_sha256']==source_sha and process['binding_sha256']==bsha
+        and same(process['resources'],binding['resources']) and process['native_complete'] is True
+        and process['native_sessions']==1 and process['new_foundation_calls']==0
+        and process['external_adoption'] is False and process['process_success_separate_from_strict_dynamic_share_gain'] is True
+        and process['offline_oracle_not_online_inference'] is True
+        and process['dynamic_reverse_calls']==process['weight_proposals']==0
+        and 0<=process['work_wall_seconds']<=14400 and process['closing_deadline_offset']<=16200
+        and 0<=receipt['wall_seconds']<=16200 and 0<=receipt['closing_seconds']<=1800
+        and all(v['actual_runtime_host']=='desktop' and v['cloud_runtime_attestation'] is None for v in (process,receipt)),
+        'Finite actual execution/closing, no cloud or training claim')
+    resource=a.json('RESOURCE_BEFORE.json');memory=a.raw('MEMINFO_BEFORE.original.txt')
+    rows=[line.split() for line in memory.splitlines() if line.startswith(b'MemAvailable:')]
+    require(len(memory)<=64<<10 and len(rows)==1 and len(rows[0])==3 and rows[0][2]==b'kB'
+        and int(rows[0][1])*1024==resource['mem_available']>=resource['required_mem_available']==10<<30
+        and pin(memory)==resource['meminfo_original'],'Complete actual independent memory gate')
+    storage=dsr_storage.verify(a,binding,resource,source_raw,source_sha=source_sha)
+    ret=Retained(a,bsha,check,endpoint='current')
+    retention=ret.verify_all(a.json('RETENTION_CLOSE.json'),progress);pairs=ordinary_pairs(ret)
+    baseline,old=dsr_baseline.load(root/'dependencies/joint3e/dependencies/W',binding,check)
+    files,parent_files,source=dsr_sources.verify(source_raw,binding,old,a.json('SOURCE_BEFORE.json'),
+        a.json('SOURCE_AFTER.json'),ret,check,source_sha=source_sha)
+    require(same(a.json('OWN_SOURCE_PREFLIGHT.json'),source['own']),
+        'Complete new source preflight before any external numerical bootstrap')
+    expected=parse_json(files['templates/BINDING.template.json'])
+    require(same(binding['resources'],expected['resources']) and same(binding['model_contract'],expected['model_contract']),
+        'The whole frozen resource and finite mathematical contract')
+    raw_W=a.raw('owners/000.START_W.f32le')
+    origin=dsr_origin.verify(ret,a,binding,old,baseline,files,raw_W,source_sha=source_sha)
+    file_descriptor(a,result['fixed_W'],'owners/000.START_W.f32le')
+    reference=baseline['original_reference'];control=baseline['A_control'];owner=baseline['fixed_head']
+    public=ow_saved_inputs.verify(ret,old,reference,result,source)
+    environment=ow_saved_environment.verify(ret,binding,parent_files)
+    current=ordinary_scope(ret,'current');projection=Phase(ret,'current_projection')
+    context,tickets,units=dsr_projection.verify(projection,origin,raw_W,0,'current',
+        previous=origin['tickets'],source_sha=source_sha)
+    entries=iwt_trust.ticket_entries(projection,tickets)
+    require(same(result['projection_tickets'],entries),'All actual eight Linear/pool returns and two complete tickets')
+    ordinary_rows,nodes,fees=dsr_ordinary_generation.generated_rows(current,reference,tickets,'current')
+    hard,seal,release,generation=dsr_ordinary_generation.endpoint(ret,current,reference,control,owner,
+        ordinary_rows,nodes,'current',baseline,source_sha=source_sha)
+    complete=current.one('ow.complete_endpoint_return');ordinary_seq=current.series('ow.complete_endpoint_return',1)[0]
+    require(ret.check_ack(result['ordinary_endpoint']['complete_return_receipt'],'ow.complete_endpoint_return')==ordinary_seq
+        and same(result['ordinary_endpoint'],compact(complete,result['ordinary_endpoint']['complete_return_receipt']))
+        and same(complete['value_words'],R.START_WORDS),'Whole unchanged B-after J and four H before any comparison')
+    sidecars={name:a.raw(name) for name in a.infos if name.startswith(('DYNAMIC_PRIMITIVES.',
+        'DYNAMIC_CODEC_BEFORE.','DYNAMIC_CODEC_COMPLETE.'))}
+    ds=dsr_endpoint.verify(ret,tickets,reference,owner,seal,release,sidecars,R.OUTPUT_ROOT+'/run',source_sha)
+    dsr_endpoint.same_ordinary_roots(current,ordinary_rows,ds['graph'])
+    require(same(result['dynamic_dual_endpoint'],ds['value'])
+        and ret.check_ack(result['dynamic_dual_endpoint_receipt'],'ds.complete_dual_endpoint')==ds['sequence']
+        and same(result['comparison_values'],ds['values']['value'])
+        and ret.check_ack(result['comparison_value_receipt'],'ds.complete_comparison_values')==ds['values']['sequence']
+        and same(result['finite_qualification'],ds['witness']['value'])
+        and ret.check_ack(result['finite_qualification_receipt'],'ds.complete_finite_qualification')==ds['witness']['sequence'],
+        'Complete actual standalone result joins all full independent graph/value/witness returns')
+    scalars,native=ow_saved_native.verify(ret,old,{'current':(ordinary_rows,nodes)},('current',))
+    objective=ow_saved_objective.verify(current,reference,ordinary_rows,nodes,fees,hard,scalars,
+        {'current':seal},result,'current')
+    reverse=dsr_ordinary_reverse.verify(current,ordinary_rows,complete)
+    require(complete['native_sequence_before']==1 and complete['native_sequence_after']==17
+        and complete['native_commands_this_endpoint']==16 and complete['native_contexts_before']==0
+        and complete['native_contexts_after']==8 and complete['native_complete'] is True
+        and complete['worker_closed_here'] is False,'Eight ordinary current LINEARIZE/VJP pairs on one fresh worker')
+    lifecycle={'sessions':1,'commands':18,'contexts':8,'LINEARIZE':8,'VJP':8,'HELLO':1,'QUIT':1,
+        'closed':True,'failed':False,'old_handles_reused':False,
+        'ordinary_regression_reverse_retained':True,'dynamic_exposure_reverse_calls':0}
+    ln=ret.series('ow.complete_native_lifecycle',1)[0]
+    require(same(ret.value(ln),lifecycle) and same(result['native_complete_lifecycle'],lifecycle)
+        and ret.check_ack(result['native_lifecycle_receipt'],'ow.complete_native_lifecycle')==ln
+        and same(process['native_commands'],(18,)) and same(process['native_contexts'],(8,)),
+        'Exactly one real owned ordinary worker reaches QUIT; DS risk adds no native call')
+    targets=dsr_origin.exports(ret,old,{'current':release},result)
+    counts=dsr_counts.verify(ret,result,ds['graph'])
+    prefix=ret.prefix_report['prefix:fixed_w_dynamic']['sequence']
+    require(ln<prefix and ds['sequence']<prefix
+        and ret.check_ack(result['complete_prefix']['receipt'],'ow.complete_prefix_readback')==prefix
+        and same({k:v for k,v in result['complete_prefix'].items() if k!='receipt'},ret.value(prefix))
+        and same(ret.one('ds.complete_loaded_result'),result),'Full closing prefix and whole result, with no missing suffix')
+    zero=('proposal_count','accepted_updates','shared_W_VJP','joint_reverse_calls','new_foundation_calls','fixed_head_parameter_updates')
+    require(all(type(result[k]) is int and result[k]==0 for k in zero)
+        and result['offline_oracle_not_online_inference'] is True and result['continuous_simplex_optimum_claimed'] is False
+        and result['all_own_policy_values_and_nine_static_envelopes_saved'] is True
+        and result['full_independent_saved_reader_actual'] is None and result['external_adoption'] is False
+        and receipt['selected_update_count']==0
+        and receipt['finite_qualification']==ds['witness']['value']['status']
+        and receipt['strict_dynamic_gain'] is ds['witness']['value']['strict_dynamic_gain'],
+        'One finite fixed-W comparison, no training/adoption/continuous optimum or invented gain')
+    complete_contract={'passed':True,'native':{k:lifecycle[k] for k in ('sessions','commands','contexts','LINEARIZE','VJP','HELLO','QUIT')},
+        'combined_graph_counts':counts['combined'],'target_releases':1,'target_body_reads':3,
+        'value_enclosures':ds['values']['risk_enclosures_checked'],
+        'square_root_constructions':2*ds['values']['risk_enclosures_checked'],
+        'new_dynamic_reverse':0,'weight_updates':0,'process_success_is_not_dynamic_gain':True}
+    require(same(process['complete_fixed_W_contract'],complete_contract),'Independent check of the entire outer completion gate')
+    side={'BINDING.original.json','REQUEST.json','OWN_SOURCE_PREFLIGHT.json','ROOT_REVIEW.original.json',
+        'SOURCE_BEFORE.json','SOURCE_AFTER.json','RESOURCE_BEFORE.json','RESOURCE_CLOSE.json','MEMINFO_BEFORE.original.txt',
+        'ADMISSION.json','BASELINE_EXPORT.json','RESULT.json','PROCESS.json','RETENTION_CLOSE.json','owners/000.START_W.f32le',
+        'PREFIX_FULL_READBACK.fixed_w_dynamic.json','PRE_TARGET_FULL_READBACK.current.json',
+        'DYNAMIC_PRE_TARGET_FULL_READBACK.current.json','DYNAMIC_CODEC_BEFORE.current.json','DYNAMIC_CODEC_COMPLETE.current.json',
+        'DYNAMIC_PRIMITIVES.current.row0.json','DYNAMIC_PRIMITIVES.current.row1.json'}
+    require({n for n in a.infos if not n.startswith('evidence/')}==side,
+        'All and only complete successful standalone originals; no dropped ledger or hidden candidate')
+    return {'passed':True,'producer_result':a.hashes['RESULT.json'],'producer_binding':a.hashes['BINDING.original.json'],
+        'source':source,'retention':retention,'original_request_return_pairs':pairs,'storage':storage,
+        'original_B':baseline['B_archive'],'input_checkpoint':public,'environment':environment,
+        'ordinary_generation':generation,'ordinary_objective':objective,'ordinary_reverse':reverse,'native':native,
+        'dynamic_physics':{'rows':2,'mix_result_words':sum(r['mixed_words_checked'] for r in ds['graph']['rows']),
+            'all_original_primitive_calls':sum(r['actual_primitive_calls'] for r in ds['graph']['rows']),
+            'full_selected_and_unselected_raw_output_words_checked':True},
+        'dynamic_codec':{'bundles':ds['graph']['bundles_count'],'payloads':ds['graph']['payloads_count'],
+            'inner_calls':ds['graph']['all_inner_codec_calls_joined'],'target_releases':1},
+        'dynamic_comparison_values':ds['values']['value'],'finite_qualification':ds['witness']['value'],
+        'dynamic_lifecycle':ds['lifecycle'],'counts':counts,'targets':targets,
+        'fixed_W':pin(raw_W),'fixed_head_sha256':R.HEAD_SHA,'ordinary_value_words':list(R.START_WORDS),
+        'all_archive_members':len(a.infos),'all_expanded_bytes':a.expanded_bytes,
+        'new_scientific_calls':0,'external_adoption':False,'offline_oracle_not_online_inference':True,
+        'primitive_transcendental_error_or_hard_codec_derivative_qualified':False}

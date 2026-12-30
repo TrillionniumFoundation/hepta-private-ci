@@ -1,0 +1,47 @@
+"""Complete new source, five exact parents and unchanged external providers.
+
+Only saved-source helpers are imported. No frozen module global is replaced.
+"""
+from reader_io import require, same, pin
+from inert_json import parse_json
+from jwr_sources import full_source, _verify_parent, tree
+import dsr_contract as R
+
+
+def verify(raw,binding,logical,before,after,ret,check,*,source_sha):
+    files,own=full_source(raw,source_sha,check)
+    require(same(before['own'],own) and same(after['own'],own)
+        and before['new_profile_identity_not_parent_identity'] is after['new_profile_identity_not_parent_identity'] is True
+        and before['scientific_calls_here']==after['scientific_calls_here']==0,
+        'Complete independent DS source before/after')
+    parents={};subfiles={}
+    for name,sha in R.PARENT_SOURCES.items():
+        prefix='dependencies/joint3e/' + ('' if name=='joint3e' else 'dependencies/'+name+'/')
+        child={n[len(prefix):]:v for n,v in files.items() if n.startswith(prefix)}
+        rawmf=child['SOURCE_MANIFEST.json'];mf=parse_json(rawmf)
+        require(pin(rawmf)['sha256']==sha and set(child)==set(mf['files'])|{'SOURCE_MANIFEST.json'}
+            and all(pin(child[n])==p for n,p in mf['files'].items()),'Entire unchanged parent '+name)
+        parents[name]={'manifest':pin(rawmf),'members':len(mf['files']),'bytes':sum(len(v) for v in child.values())}
+        subfiles[name]=child
+    require(binding['parent_sources']==R.PARENT_SOURCES and same(before['parents'],parents)
+        and same(after['parents'],parents),'All five exact source closures, not a profile alias')
+    physical=R.ROOT+'/legacy58_source'
+    require(binding['runtime_legacy_root']==physical and logical['legacy_root']!=physical,
+        'Task-private full505 source, with original B binding unchanged')
+    effective=dict(logical,legacy_root=physical)
+    relocation={'schema':R.PROFILE+'.private-legacy-source-binding',
+        'logical_B_binding':binding['B_binding'],'logical_legacy_root':logical['legacy_root'],
+        'physical_legacy_root':physical,'source_manifest_sha256':R.LEGACY_SOURCE,
+        'changed_fields':('legacy_root',),'effective_binding':effective,
+        'historical_B_binding_bytes_changed':False,'new_scientific_calls':0}
+    require(same(before['runtime_legacy_relocation'],relocation)
+        and same(after['runtime_legacy_relocation'],relocation)
+        and same(ret.one('ds.private_legacy_source_binding'),relocation),
+        'Whole source-address-only mapping retained and independently joined')
+    original,summary=_verify_parent(subfiles['W'],parents['W'],binding,effective,
+        before['W_bootstrap_with_private_legacy'],after['W_source_after_with_private_legacy'],ret,check)
+    require(original==subfiles['W'],'No substitutions among complete original numerical dependencies')
+    summary['ordinary_W']=summary.pop('own');summary['own']=own;summary['parents']=parents
+    summary['runtime_legacy_relocation']=relocation
+    summary['complete_DS_source_separate_from_frozen_parents']=True
+    return files,subfiles['W'],summary

@@ -1,0 +1,67 @@
+"""Complete actual joint-profile normal originals; no task dispatch or producer imports."""
+from inert_json import parse_json
+from reader_io import require, same, pin
+import dsr_contract as R
+
+
+def unwrap(raw):
+    value=parse_json(raw)
+    if type(value) is dict and set(value)=={'request','response'}:value=value['response']
+    if type(value) is dict and 'content' in value:
+        require(value.get('isError') is not True,'Successful original tool envelope')
+        texts=[x['text'] for x in value['content'] if x.get('type')=='text']
+        require(len(texts)==1,'One complete normal tool response')
+        value=parse_json(texts[0])
+    elif type(value) is dict and type(value.get('structuredContent')) is dict:
+        value=value['structuredContent']
+    require(type(value) is dict,'Original complete normal JSON object')
+    return value
+
+
+def verify(raws,binding,args,binding_pin,receipt,save):
+    require(set(raws)=={'request','start','status','logs'},'All four complete B normal originals')
+    decoded={}
+    for name,raw in raws.items():
+        save('normal/'+name+'.original.json',raw);decoded[name]=unwrap(raw)
+    request,start,status,logs=(decoded[k] for k in ('request','start','status','logs'))
+    require(set(args)=={'root','source_sha','binding','binding_sha','output'}
+        and args['root']==R.SOURCE_ROOT and args['output']==R.OUTPUT_ROOT
+        and args['source_sha']==binding['source_manifest_sha256']
+        and args['binding_sha']==binding_pin['sha256'],'Actual source entry bound to the whole saved B input')
+    expected=dict(binding['normal_contract'],args=['-I','-B','-u',R.SOURCE_ROOT+'/source/ds_run.py',
+        '--root',R.SOURCE_ROOT,'--source-sha',args['source_sha'],'--binding',args['binding'],
+        '--binding-sha',args['binding_sha'],'--output',R.OUTPUT_ROOT])
+    require(same(request,expected),'Exact independently named original-host joint normal and resource contract')
+    wrapped=parse_json(raws['start'])
+    if set(wrapped)=={'request','response'}:
+        require(same(wrapped['request'],request),'Original START wrapper retains the same complete request')
+    job=start['job'];job_id=job['id']
+    require(type(job_id) is str and job_id==status['job_id']==logs['job_id'],
+        'One actual current B job identity across complete originals')
+    for name in ('host','cwd','executable','args','idempotency_key'):
+        require(same(job[name],request[name]),'Actual launched '+name)
+    require(set(job['env_keys'])==set(request['env']) and len(job['env_keys'])==len(request['env'])
+        and job['launch_error'] is None and job['launch_state']=='launched'
+        and start['launch']['ok'] is True and start['audit_recorded'] is True,
+        'Actual requested original-host launch, not a cloud or historical task identity')
+    require(status['state']=='succeeded' and type(status['exit_code']) is int and status['exit_code']==0
+        and status['output_complete'] is True and status['output_durable'] is True
+        and status['terminal_publication_confirmed'] is True and status['automatic_retry'] is False
+        and status['timed_out'] is False and status['cancelled'] is False
+        and status['audit_recorded'] is True and logs['audit_recorded'] is True,
+        'Actual successful durable process terminal; this does not assert a numerical improvement')
+    streams={}
+    for name in ('stdout','stderr'):
+        s=logs[name];raw=bytes.fromhex(s['bytes_hex'])
+        require(type(s['size']) is int and len(raw)==s['size']==s['next_offset']
+            and s['offset']==0 and s['eof'] is True
+            and status['log_bytes'][name]=={'seen':len(raw),'stored':len(raw)}
+            and status['log_errors'][name] is None and status['log_synced'][name] is True
+            and status['log_truncated'][name] is False,'Complete original '+name+' bytes, EOF and durability')
+        if 'text' in s:require(raw.decode('utf8')==s['text'],'Original text and bytes agree')
+        save('normal/'+name+'.original.bin',raw);streams[name]=raw
+    require(same(parse_json(streams['stdout']),receipt),'Whole stdout is the exact saved final receipt')
+    return {'job_id':job_id,'request_pin':pin(raws['request']),
+        'stdout':pin(streams['stdout']),'stderr':pin(streams['stderr']),
+        'terminal_complete_durable':True,'stderr_preserved':True,
+        'actual_runtime_host':'desktop','cloud_attestation':None,'new_dispatches':0}

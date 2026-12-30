@@ -1,0 +1,238 @@
+"""Independent saved optimal envelopes, selected policies and all static pairs.
+
+API: verify(ret, graph). ret is the complete current-endpoint retained scope;
+graph contains two independently verified physical rows and the complete hard
+table under graph['hard'][(row,key)] = {'value': original, 'sequence': seq}.
+This module does not establish the physical or codec premises itself.
+"""
+from fractions import Fraction as F
+from reader_io import require, same
+import jwr_risk as R
+import dsr_rules as D
+
+NODE_LABEL = 'ds.complete_class_node_value'
+ROW_LABEL = 'ds.complete_class_row_value'
+CANDIDATE_LABEL = 'ds.complete_candidate_value'
+
+
+class RiskWork:
+    def __init__(self, check):
+        self.check, self.count = check, 0
+
+    def verify(self, saved, probabilities, children):
+        self.check(); self.count += 1
+        require(self.count <= 160, 'Complete finite saved risk-enclosure work cap')
+        return R.enclosure(saved, probabilities, children)
+
+
+def child_acks(ret, receipts, keys, records, parent_sequence):
+    require(type(receipts) in (tuple, list) and len(receipts) == len(keys),
+            'Every and only actual child ACK, including empty Stop children')
+    for ack, key in zip(receipts, keys):
+        require(key in records and ret.check_ack(ack, NODE_LABEL)
+                == records[key]['sequence'] < parent_sequence,
+                'Strict child-before-parent original value ordering')
+
+
+def verify(ret, graph):
+    require(type(graph) is dict and {'rows', 'hard'} <= set(graph), 'Complete independently checked graph input')
+    rows, hard = graph['rows'], graph['hard']
+    require(type(rows) in (tuple, list) and len(rows) == 2, 'Exactly two fixed requests')
+    expected_hard = {(i, key) for i, row in enumerate(rows) for key in row['nodes']}
+    require(set(hard) == expected_hard and all(1 <= len(r['nodes']) <= 211 for r in rows),
+            'One complete actual hard return at each finite physical node')
+    known = {(cls, i, key): node['identity'] for cls in D.CLASSES
+             for i, row in enumerate(rows) for key, node in row['nodes'].items()}
+    saved = {}
+    for seq in ret.series(NODE_LABEL, len(known)):
+        value = ret.value(seq)
+        D.fields(value, ('schema', 'class', 'row', 'key', 'node_identity', 'hard_receipt', 'legal',
+            'allowed_shares', 'diagnostic_rule', 'decision_charge', 'envelope_Q', 'envelope_risk',
+            'optimal_envelope', 'choice', 'choice_tie_order', 'selected_Q_from_own_children',
+            'selected_risk', 'own_policy_value', 'true_argmax_from_overlapping_intervals',
+            'envelope_child_receipts', 'own_child_receipts'), 'Complete class-node original fields')
+        require(type(value['row']) is int and type(value['class']) is str and type(value['key']) is str,
+                'Strict value row, policy-class and key types')
+        key = (value['class'], value['row'], value['key'])
+        require(key in known and key not in saved and value['node_identity'] == known[key],
+                'Exactly one original value for every class and actual node')
+        saved[key] = {'value': value, 'sequence': seq}
+    row_saved = {}
+    for seq in ret.series(ROW_LABEL, 10):
+        value = ret.value(seq)
+        D.fields(value, ('schema', 'class', 'row', 'root_identity', 'root_node_identity',
+            'root_value_receipt', 'common_prefix_cost', 'optimal_envelope', 'own_policy_value',
+            'all_node_count', 'chosen_policy', 'online_target_free_controller_claimed',
+            'weights_updated'), 'Complete class-row original fields')
+        require(type(value['row']) is int and value['row'] in (0, 1) and value['class'] in D.CLASSES,
+                'All registered rows and policy classes')
+        key = (value['row'], value['class'])
+        require(key not in row_saved, 'No duplicate class-row value')
+        row_saved[key] = {'value': value, 'sequence': seq}
+    work = RiskWork(ret.check)
+    profiles = []
+    for i, row in enumerate(rows):
+        node_order = tuple(row['nodes'])
+        require(node_order[0] == 'root' and set(row['children']) == set(node_order),
+                'Complete actual tree with its original insertion order')
+        each = {}
+        for cls in D.CLASSES:
+            checked = {}
+            for key in reversed(node_order):
+                ret.check(); node = row['nodes'][key]
+                item = saved[(cls, i, key)]; value, seq = item['value'], item['sequence']
+                hr = hard[(i, key)]; h = D.rat(hr['value']['hard']['joint'])
+                require(0 <= h <= 1 and hr['value']['node_identity'] == node['identity']
+                    and ret.check_ack(value['hard_receipt'], 'ds.bound_hard_return') == hr['sequence'] < seq,
+                    'This node uses its actual ordinary hard return and causal ACK')
+                allowed = D.legal(node, row['fees']); shares, diagnostic = D.choices(row, node, cls)
+                children = row['children'][key]['children']
+                acts = ('stop',) + tuple('flow:' + share for share in shares) + (('reset',) if allowed['reset'] else ())
+                require(value['schema'] == 'ndu.dynamic-share.class-node-value.v1'
+                    and same(value['legal'], allowed) and same(value['allowed_shares'], shares)
+                    and same(value['diagnostic_rule'], diagnostic) and same(value['choice_tie_order'], D.TIE)
+                    and value['true_argmax_from_overlapping_intervals'] is False,
+                    'Exact feasible class, diagnostic and first-action tie convention')
+                for name in ('envelope_Q', 'envelope_risk', 'envelope_child_receipts'):
+                    D.fields(value[name], acts, 'All and only feasible action records')
+
+                def candidate(action, q, risk, kind):
+                    if action == 'stop':
+                        require(risk is None, 'Stop has no conditional risk computation')
+                        R.grid_interval(q, h-row['fees']['emit'], h-row['fees']['emit'])
+                        return ()
+                    if action == 'reset':
+                        child = children['reset']
+                        require(child in checked and risk is None, 'Reset uses an actual prior value without a flow law')
+                        lo, hi = R.interval(checked[child]['value'][kind]['value'])
+                        R.grid_interval(q, lo-D.P, hi-D.P)
+                        return (child,)
+                    require(action.startswith('flow:') and action[5:] in shares, 'Declared actual flow/share')
+                    kids = tuple(children['flows'][action[5:]])
+                    require(len(kids) == len(set(kids)) == 16 and all(k in checked for k in kids),
+                            'All sixteen distinct already checked actual flow children')
+                    signal = row['signals'][node['identity']]
+                    p = R.joint(signal['law'])
+                    lo, hi = work.verify(risk, p, [checked[k]['value'][kind]['value'] for k in kids])
+                    entry = F(0) if node['entry_paid'] else D.P
+                    R.grid_interval(q, (lo-row['fees']['flow'])/F(5,4)-entry,
+                                    (hi-row['fees']['flow'])/F(5,4)-entry)
+                    return kids
+
+                for action in acts:
+                    kids = candidate(action, value['envelope_Q'][action], value['envelope_risk'][action],
+                                     'optimal_envelope')
+                    child_acks(ret, value['envelope_child_receipts'][action], kids, checked, seq)
+                ordered = [a for a in D.TIE if a in acts]
+                chosen = ordered[0]
+                for action in ordered[1:]:
+                    if R.interval(value['envelope_Q'][action])[0] > R.interval(value['envelope_Q'][chosen])[0]:
+                        chosen = action
+                charge = D.P if node['remaining_flows'] else F(0)
+                require(value['choice'] == chosen and R.rational(value['decision_charge']) == charge,
+                        'Same registered maximum-lower-endpoint selection and one decision charge')
+                low = max(R.interval(v)[0] for v in value['envelope_Q'].values()) - charge
+                high = max(R.interval(v)[1] for v in value['envelope_Q'].values()) - charge
+                D.clipped(value['optimal_envelope'], low, high)
+                kids = candidate(chosen, value['selected_Q_from_own_children'], value['selected_risk'],
+                                 'own_policy_value')
+                child_acks(ret, value['own_child_receipts'], kids, checked, seq)
+                low, high = R.interval(value['selected_Q_from_own_children'])
+                D.clipped(value['own_policy_value'], low-charge, high-charge)
+                checked[key] = item
+            item = row_saved[(i, cls)]; value, seq = item['value'], item['sequence']
+            policy = {k: checked[k]['value']['choice'] for k in node_order}
+            require(value['schema'] == 'ndu.dynamic-share.class-row-value.v1'
+                and value['root_identity'] == row['root']['identity']
+                and value['root_node_identity'] == row['nodes']['root']['identity']
+                and ret.check_ack(value['root_value_receipt'], NODE_LABEL) == checked['root']['sequence'] < seq
+                and R.rational(value['common_prefix_cost']) == row['fees']['root']
+                and type(value['all_node_count']) is int and value['all_node_count'] == len(checked)
+                and same(value['chosen_policy'], policy) and value['online_target_free_controller_claimed'] is False
+                and value['weights_updated'] is False, 'Complete same-W policy and common cost paid exactly once')
+            for kind in ('optimal_envelope', 'own_policy_value'):
+                lo, hi = R.interval(checked['root']['value'][kind]['value'])
+                D.clipped(value[kind], lo-row['fees']['root'], hi-row['fees']['root'])
+            each[cls] = dict(item, nodes=checked, chosen_policy=policy)
+        profiles.append(each)
+
+    names = {left+'_'+right: ('static:'+left, 'static:'+right) for left in D.SHARES for right in D.SHARES}
+    names.update(dynamic=('dynamic', 'dynamic'), diagnostic=('diagnostic', 'diagnostic'))
+    candidates = {}
+    ewords = [r['embedding'].raw[:8].hex() for r in rows]
+    for seq in ret.series(CANDIDATE_LABEL, 11):
+        value = ret.value(seq)
+        D.fields(value, ('schema', 'candidate', 'row_classes', 'row_value_receipts', 'row_values',
+            'measures', 'external_mu', 'parent_nu_frozen', 'outer_risk_is_explicit_static_request_risk'),
+            'Complete two-request candidate original')
+        label = value['candidate']
+        require(type(label) is str and label in names and label not in candidates
+                and value['schema'] == 'ndu.dynamic-share.two-request-value.v1'
+                and same(value['row_classes'], names[label])
+                and value['outer_risk_is_explicit_static_request_risk'] is True,
+                'Exactly nine fixed static pairs, one dynamic and one diagnostic')
+        selected = [profiles[i][name] for i, name in enumerate(names[label])]
+        require(type(value['row_values']) in (tuple, list) and len(value['row_values']) == 2
+                and type(value['row_value_receipts']) in (tuple, list) and len(value['row_value_receipts']) == 2,
+                'Both original request rows retained')
+        for v, ack, want in zip(value['row_values'], value['row_value_receipts'], selected):
+            require(same(v, want['value']) and ret.check_ack(ack, ROW_LABEL) == want['sequence'] < seq,
+                    'Whole actual row values and original causal ACKs')
+        mu = (F(1,2), F(1,2))
+        require(tuple(R.rational(v) for v in value['external_mu']) == mu, 'Fixed request weights independent of output choice')
+        nu = R.initial(value['parent_nu_frozen'], ewords)
+        D.fields(value['measures'], ('mu', 'parent_nu'), 'External measure and separate frozen feature diagnostic')
+        for m, p in (('mu', mu), ('parent_nu', nu)):
+            D.fields(value['measures'][m], ('optimal_envelope', 'own_policy_value'), 'Both separate aggregate recursions')
+            for kind in ('optimal_envelope', 'own_policy_value'):
+                work.verify(value['measures'][m][kind], p, [v['value'][kind]['value'] for v in selected])
+        candidates[label] = {'value': value, 'sequence': seq}
+    require(set(candidates) == set(names), 'Complete candidate Cartesian product')
+    cs = ret.series('ds.complete_comparison_values', 1)[0]; comparison = ret.value(cs)
+    D.fields(comparison, ('schema', 'static_pairs', 'uniform_alias', 'global_static_aliases', 'dynamic',
+        'diagnostic', 'dynamic_own_lower_minus_each_static_upper', 'strict_value_separation',
+        'static_own_lower_minus_dynamic_own_upper', 'strict_static_policy_advantage', 'maximum_static_upper',
+        'dynamic_own_interval', 'witness_required_before_strict_dynamic_gain', 'value_enclosures',
+        'square_root_constructions', 'maximum_value_enclosures', 'new_model_calls_during_valuation',
+        'new_hard_target_releases', 'grid_continuous_simplex_optimum_claimed'), 'Complete finite comparison fields')
+    require(comparison['schema'] == 'ndu.dynamic-share.all-comparison-values.v1'
+        and comparison['uniform_alias'] == 'U_U' and same(comparison['global_static_aliases'], ('U_U', 'TA_TA', 'IV_IV')),
+        'Registered uniform and global static aliases')
+    static_names = tuple(left+'_'+right for left in D.SHARES for right in D.SHARES)
+    D.fields(comparison['static_pairs'], static_names, 'Every static pair, without favorable selection')
+    for name in names:
+        entry = comparison[name] if name in ('dynamic', 'diagnostic') else comparison['static_pairs'][name]
+        D.fields(entry, ('value', 'receipt'), 'Complete candidate original and receipt')
+        require(same(entry['value'], candidates[name]['value'])
+                and ret.check_ack(entry['receipt'], CANDIDATE_LABEL) == candidates[name]['sequence'] < cs,
+                'Every comparison refers to its complete actual candidate')
+    dv = candidates['dynamic']['value']['measures']['mu']['own_policy_value']['value']
+    dl, du = R.interval(dv)
+    uppers = {name: R.interval(candidates[name]['value']['measures']['mu']['optimal_envelope']['value'])[1]
+              for name in static_names}
+    lowers = {name: R.interval(candidates[name]['value']['measures']['mu']['own_policy_value']['value'])[0]
+              for name in static_names}
+    D.fields(comparison['dynamic_own_lower_minus_each_static_upper'], static_names, 'All nine dynamic gaps')
+    D.fields(comparison['static_own_lower_minus_dynamic_own_upper'], static_names, 'All nine reverse static gaps')
+    for name in static_names:
+        require(R.rational(comparison['dynamic_own_lower_minus_each_static_upper'][name]) == dl-uppers[name]
+                and R.rational(comparison['static_own_lower_minus_dynamic_own_upper'][name]) == lowers[name]-du,
+                'Independent exact own-versus-envelope and reverse-own differences')
+    static_better = tuple(name for name in static_names if lowers[name] > du)
+    strict = dl > max(uppers.values())
+    require(not (strict and static_better) and comparison['strict_value_separation'] is strict
+        and same(comparison['strict_static_policy_advantage'], static_better)
+        and R.rational(comparison['maximum_static_upper']) == max(uppers.values())
+        and same(comparison['dynamic_own_interval'], dv)
+        and comparison['witness_required_before_strict_dynamic_gain'] is True
+        and type(comparison['value_enclosures']) is int and comparison['value_enclosures'] == work.count
+        and type(comparison['square_root_constructions']) is int and comparison['square_root_constructions'] == 2*work.count
+        and type(comparison['maximum_value_enclosures']) is int and comparison['maximum_value_enclosures'] == 160
+        and type(comparison['new_model_calls_during_valuation']) is int and comparison['new_model_calls_during_valuation'] == 0
+        and type(comparison['new_hard_target_releases']) is int and comparison['new_hard_target_releases'] == 0
+        and comparison['grid_continuous_simplex_optimum_claimed'] is False,
+        'Complete strict/nonseparation result and exact finite work account')
+    return {'value': comparison, 'sequence': cs, 'profiles': tuple(profiles), 'candidates': candidates,
+            'graph': graph, 'scope': ret, 'risk_enclosures_checked': work.count,
+            'class_nodes_checked': len(saved), 'physical_and_codec_premises_checked_here': False,
+            'new_roots_models_codecs_native_calls': 0}

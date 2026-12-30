@@ -1,0 +1,142 @@
+"""Bounded, create-only files and complete archives; stdlib only."""
+import hashlib,json,os,stat,zipfile
+from ds_bounded_archive import CappedFile
+from pathlib import Path,PurePosixPath
+
+def sha(data):return hashlib.sha256(data).hexdigest()
+def pin(data):return {'bytes':len(data),'sha256':sha(data)}
+
+def relative(name):
+    if type(name) is not str or not name or '\\' in name or len(name.encode('utf8'))>512:
+        raise ValueError('Bounded POSIX relative path')
+    p=PurePosixPath(name)
+    if p.is_absolute() or str(p)!=name or any(v in ('','..','.') for v in p.parts):
+        raise ValueError('Canonical relative path')
+    return name
+
+def digest(value):
+    if type(value) is not str or len(value)!=64 or any(c not in '0123456789abcdef' for c in value):
+        raise ValueError('Complete SHA256')
+    return value
+
+def json_bytes(value):
+    return (json.dumps(value,ensure_ascii=True,sort_keys=True,indent=2,allow_nan=False)+'\n').encode('ascii')
+
+def sync_directory(path):
+    fd=os.open(str(path),os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC|os.O_NOFOLLOW)
+    try:os.fsync(fd)
+    finally:os.close(fd)
+
+def directory(path,*,exclusive=False):
+    path=Path(path)
+    if path.exists() or path.is_symlink():
+        if exclusive or path.is_symlink() or not path.is_dir():raise FileExistsError(str(path))
+        return path
+    if not path.parent.exists():directory(path.parent)
+    os.mkdir(path,0o700);sync_directory(path);sync_directory(path.parent)
+    return path
+
+def read_file(path,maximum,expected=None):
+    path=Path(path);fd=os.open(path,os.O_RDONLY|os.O_CLOEXEC|os.O_NOFOLLOW)
+    try:
+        before=os.fstat(fd)
+        if not stat.S_ISREG(before.st_mode) or not 0<=before.st_size<=maximum:
+            raise ValueError('Regular bounded file: '+str(path))
+        data=bytearray()
+        while len(data)<=maximum:
+            part=os.read(fd,min(1024**2,maximum+1-len(data)))
+            if not part:break
+            data.extend(part)
+        after=os.fstat(fd)
+        if (len(data)!=before.st_size or len(data)>maximum or
+            (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)!=
+            (after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns)):
+            raise ValueError('Changed, truncated, or oversized file: '+str(path))
+    finally:os.close(fd)
+    result=bytes(data)
+    if expected is not None and pin(result)!={'bytes':expected['bytes'],'sha256':expected['sha256']}:
+        raise ValueError('Full original identity mismatch: '+str(path))
+    return result
+
+def read_json(path,maximum,expected=None):
+    data=read_file(path,maximum,expected)
+    def pairs(items):
+        result={}
+        for key,value in items:
+            if key in result:raise ValueError('Duplicate JSON key')
+            result[key]=value
+        return result
+    def reject(value):raise ValueError('Nonfinite JSON '+value)
+    return json.loads(data,object_pairs_hook=pairs,parse_constant=reject)
+
+def write_file(path,data,maximum):
+    if type(data) is not bytes or len(data)>maximum:raise ValueError('Bounded exact bytes')
+    path=Path(path);directory(path.parent)
+    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_CLOEXEC|os.O_NOFOLLOW,0o600)
+    try:
+        view=memoryview(data)
+        while view:
+            done=os.write(fd,view)
+            if done<=0:raise OSError('Short write')
+            view=view[done:]
+        os.fsync(fd)
+    finally:os.close(fd)
+    sync_directory(path.parent)
+    if read_file(path,maximum)!=data:raise ValueError('Complete create-only readback')
+    return pin(data)
+
+def inventory(root,*,file_cap,count_cap,total_cap):
+    root=Path(root);result={};total=0
+    for path in sorted(root.rglob('*')):
+        if path.is_symlink():raise ValueError('No symlink in immutable output tree')
+        if path.is_dir():continue
+        if len(result)>=count_cap:raise ValueError('Output file-count cap')
+        name=relative(path.relative_to(root).as_posix());data=read_file(path,file_cap);total+=len(data)
+        if total>total_cap:raise ValueError('Output byte cap')
+        result[name]=pin(data)
+    return result
+
+def source_inventory(root,expected_sha,maximum):
+    root=Path(root).resolve(strict=True);raw=read_file(root/'SOURCE_MANIFEST.json',maximum)
+    if sha(raw)!=digest(expected_sha):raise ValueError('Frozen source manifest')
+    manifest=read_json(root/'SOURCE_MANIFEST.json',maximum);files=manifest['files']
+    if type(files) is not dict or not files or len(files)>768:raise ValueError('Finite source map')
+    total=len(raw)
+    for name,identity in sorted(files.items()):
+        relative(name);data=read_file(root/name,maximum,identity);total+=len(data)
+        if total>maximum:raise ValueError('Whole source packet cap')
+    actual={p.relative_to(root).as_posix() for d in ('source','executor') for p in (root/d).rglob('*.py')}
+    if actual-{name for name in files if name.endswith('.py')}:
+        raise ValueError('Unmanifested executable source')
+    return {'manifest_sha256':sha(raw),'members':len(files),'bytes':total,'files':files}
+
+class Writer:
+    def __init__(self,root,*,file_cap,count_cap,total_cap):
+        self.root=directory(root);self.file_cap=file_cap;self.count_cap=count_cap
+        self.total_cap=total_cap;self.bytes=0;self.files={}
+        self.reserved_bytes=0;self.reserved_files=0;self.reserved_names=set()
+    def raw(self,name,data):
+        relative(name)
+        if (type(data) is not bytes or len(data)>self.file_cap or len(PurePosixPath(name).parts)>8
+            or name in self.reserved_names or self.reserved_files>=self.count_cap
+            or self.reserved_bytes+len(data)>self.total_cap):
+            raise ValueError('Unique bounded side file, including all failed pre-write reservations')
+        self.reserved_names.add(name);self.reserved_files+=1;self.reserved_bytes+=len(data)
+        value=write_file(self.root/name,data,self.file_cap);self.files[name]=value;self.bytes+=len(data)
+        return {'path':str(self.root/name),**value}
+    def json(self,name,value):return self.raw(name,json_bytes(value))
+    def storage_budget(self):
+        return {'reserved_bytes':self.reserved_bytes,'reserved_files':self.reserved_files,
+            'committed_bytes':self.bytes,'committed_files':len(self.files),
+            'byte_cap':self.total_cap,'file_cap':self.count_cap,'refunds':0}
+    def reserve_file(self,maximum):
+        raise RuntimeError('This profile has no untracked helper writes; use the complete raw/json boundary')
+    def adopt(self,name):
+        raise RuntimeError('No post-hoc adoption of an unreserved preexisting side file in this profile')
+
+def make_archive(root,destination,*,file_cap,count_cap,total_cap,archive_cap,check,source_sha,binding_sha,volume_devices):
+    import sys
+    from ds_segmented_close import make_archive as segmented
+    return segmented(sys.modules[__name__],root,destination,file_cap=file_cap,count_cap=count_cap,
+        total_cap=total_cap,archive_cap=archive_cap,check=check,source_sha=source_sha,binding_sha=binding_sha,
+        volume_devices=volume_devices)

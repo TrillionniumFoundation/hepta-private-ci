@@ -1,0 +1,158 @@
+"""Full new/four-parent source ZIP and every inherited external source byte.
+
+The transitive numerical joins below retain the frozen W reader's checks.
+This module imports only inert saved-source helpers, never a producer.
+"""
+import io,zipfile
+from pathlib import Path
+from reader_io import require,same,pin,safe_name,read_file
+from inert_json import parse_json
+import ow_saved_contract as R
+import ow_saved_sources as P
+import jwr_contract as J
+parse=parse_json
+
+def read(path,cap=16<<20,expected=None):return P.read(path,cap,expected)
+def tree(root,expected,check):return P.tree(root,expected,check)
+
+def full_source(raw,expected,check):
+    require(type(raw) is bytes and len(raw)<=16<<20 and raw[-22:-18]==b'PK\x05\x06'
+        and raw[-2:]==b'\0\0','Complete bounded source ZIP, exact end and no comment')
+    files={};total=0
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        infos=archive.infolist()
+        require(len(infos)<=2049 and len({x.filename for x in infos})==len(infos)
+            and not archive.comment,'Complete unique source inventory')
+        for item in infos:
+            check();safe_name(item.filename)
+            require(not item.is_dir() and not item.flag_bits&1 and item.compress_type==zipfile.ZIP_STORED
+                and item.file_size==item.compress_size<=16<<20,'Complete regular stored source member')
+            data=archive.read(item);total+=len(data);require(total<=32<<20,'Whole source expanded byte cap')
+            files[item.filename]=data
+    rawmf=files['SOURCE_MANIFEST.json'];mf=parse_json(rawmf)
+    require(pin(rawmf)['sha256']==expected and type(mf['files']) is dict
+        and set(files)==set(mf['files'])|{'SOURCE_MANIFEST.json'}
+        and all(pin(files[n])==p for n,p in mf['files'].items()),'Every source member, full SHA/CRC/EOF')
+    return files,{'manifest':pin(rawmf),'members':len(mf['files']),'bytes':total}
+
+def verify(raw,binding,old,before,after,ret,check):
+    P.CHECK=check
+    files,own=full_source(raw,J.PRODUCER_SOURCE,check)
+    require(same(before['own'],own) and same(after['own'],own)
+        and before['new_profile_identity_not_parent_identity'] is after['new_profile_identity_not_parent_identity'] is True
+        and before['scientific_calls_here']==after['scientific_calls_here']==0,
+        'New whole source before/after, never a relabeled parent')
+    parents={};subfiles={}
+    for name,sha in J.PARENT_SOURCES.items():
+        prefix='dependencies/'+name+'/'
+        child={n[len(prefix):]:v for n,v in files.items() if n.startswith(prefix)}
+        rawmf=child['SOURCE_MANIFEST.json'];mf=parse_json(rawmf)
+        require(pin(rawmf)['sha256']==sha and set(child)==set(mf['files'])|{'SOURCE_MANIFEST.json'}
+            and all(pin(child[n])==p for n,p in mf['files'].items()),'Whole unchanged frozen parent '+name)
+        parents[name]={'manifest':pin(rawmf),'members':len(mf['files']),'bytes':sum(len(v) for v in child.values())}
+        subfiles[name]=child
+    require(binding['parent_sources']==J.PARENT_SOURCES and same(before['parents'],parents)
+        and same(after['parents'],parents),'All four separate complete original source identities')
+    physical=J.ROOT+'/legacy58_source'
+    require(binding['runtime_legacy_root']==physical and old['legacy_root']!=physical,
+        'Fixed distinct task-private original source, never a historical binding rewrite')
+    effective=dict(old,legacy_root=physical)
+    relocation={'schema':J.PROFILE+'.private-legacy-source-binding',
+        'logical_B_binding':binding['B_binding'],'logical_legacy_root':old['legacy_root'],
+        'physical_legacy_root':physical,'source_manifest_sha256':R.LEGACY_SOURCE,
+        'changed_fields':('legacy_root',),'effective_binding':effective,
+        'historical_B_binding_bytes_changed':False,'new_scientific_calls':0}
+    require(same(before['runtime_legacy_relocation'],relocation)
+        and same(after['runtime_legacy_relocation'],relocation)
+        and same(ret.one('jw.private_legacy_source_binding'),relocation),
+        'Only the physical source-address field changes; all original B fields remain exact')
+    parent_files,parent_summary=_verify_parent(subfiles['W'],parents['W'],binding,effective,
+        before['W_bootstrap_with_private_legacy'],after['W_source_after_with_private_legacy'],ret,check)
+    require(parent_files==subfiles['W'],'No hidden substitution of inherited source files')
+    parent_summary['ordinary_W']=parent_summary.pop('own')
+    parent_summary['own']=own;parent_summary['parents']=parents
+    parent_summary['runtime_legacy_relocation']=relocation
+    parent_summary['complete_joint_source_separate_from_parent']=True
+    return files,subfiles['W'],parent_summary
+
+def _verify_parent(files,own,binding,old,before,after,ret,check):
+    require(same(before['own'],own) and same(after['own'],own),
+        'Complete new producer source both before and after, separate from B')
+    bmf=parse_json(files['dependencies/B/SOURCE_MANIFEST.json'])
+    braw=files['dependencies/B/SOURCE_MANIFEST.json']
+    require(pin(braw)['sha256']==R.B_SOURCE and set(bmf['files'])=={
+        n[len('dependencies/B/'):] for n in files if n.startswith('dependencies/B/') and n!='dependencies/B/SOURCE_MANIFEST.json'},
+        'Exactly the unchanged full B source closure')
+    require(all(pin(files['dependencies/B/'+n])==p for n,p in bmf['files'].items()),
+        'All75 actual B parent payloads, no overwritten parent module')
+    bsummary={'manifest':pin(braw),'members':len(bmf['files']),
+        'bytes':len(braw)+sum(p['bytes'] for p in bmf['files'].values())}
+    prior=before['unchanged_B_source_and_original_provider']
+    require(same(prior['B_source'],bsummary) and same(after['B'],bsummary)
+        and prior['A_manifest_not_relabelled_B_manifest'] is True and prior['new_scientific_calls']==0,
+        'B source used as an unchanged implementation dependency')
+    amf,asummary=tree(old['A_source_root'],R.A_SOURCE,check)
+    require(same(prior['A_math_source'],asummary) and same(after['A'],asummary),
+        'Full actual A source before/after, no A oracle execution in this new profile')
+    omf,osummary=tree(old['legacy_root'],R.LEGACY_SOURCE,check)
+    opins=dict(omf['files'],**{'SOURCE_MANIFEST.json':osummary['manifest']})
+    small={'source_manifest_sha256':R.LEGACY_SOURCE,'members':osummary['members'],'bytes':osummary['bytes']}
+    inherited=prior['complete_original_provider']
+    require(same(inherited['own'],small) and same(after['legacy'],small)
+        and parse_json(files['provenance/LEGACY_SOURCE_LOCK.json'])['files']==opins,
+        'Full505 original58b6 files including all non-Python data dependencies')
+    snapshots=[ret.value(s) for s in ret.series('hq.hard.legacy_source_snapshot',2)]
+    for snapshot in snapshots:
+        require(snapshot['root']==old['legacy_root'] and snapshot['manifest_sha256']==R.LEGACY_SOURCE
+            and snapshot['complete_files']==opins,'Complete actually loaded original generator snapshot')
+        loaded=snapshot['loaded_original_module_paths']
+        require(all(n in opins and n.endswith('.py') for n in loaded.values())
+            and all(k in loaded for k in ('gc_forward','gc_objective','modal_native_adapter','natural400_media','gc_contract')),
+            'All actual original numeric modules come from the unchanged full source')
+    require(all(snapshots[1]['loaded_original_module_paths'].get(k)==v
+        for k,v in snapshots[0]['loaded_original_module_paths'].items()),'No source namespace switch during work')
+    fmf,fsummary=tree(old['projection_root'],R.FORWARD_SOURCE,check)
+    require(inherited['projection_actual_manifest']==fsummary['manifest'] and after['F']==fmf['files']
+        and inherited['projection_reference_not_used_as_actual_provider_identity'] is True,
+        'Actual V5 F provider, not a logical reference substitute')
+    ref=parse_json(read_file(Path(old['legacy_root'])/'dependencies/projection_reference/SOURCE_MANIFEST.json',2<<20,check))
+    for n in inherited['projection_algorithm_members_equal_to_reference']:
+        require(fmf['files'][n]==ref['files'][n],'All inherited original projection algorithm pins')
+    rmf,rsummary=tree(binding['replay_root'],R.REPLAY_SOURCE,check)
+    rsmall={'source_manifest_sha256':R.REPLAY_SOURCE,'members':rsummary['members'],'bytes':rsummary['bytes']}
+    refraw=files['dependencies/w_helpers/dependencies/replay_v6/SOURCE_MANIFEST.json']
+    rbefore=before['replay_provider']
+    require(pin(refraw)==rsummary['manifest'] and parse_json(refraw)==rmf
+        and same(after['R'],rsmall) and same(rbefore['actual_inventory'],rsmall)
+        and same(rbefore['reference_inventory'],rsmall)
+        and rbefore['forward_source']==fsummary['manifest'] and rbefore['replay_source']==rsummary['manifest']
+        and rbefore['forward_source_namespace_replaced'] is False and rbefore['scientific_calls']==0,
+        'Whole separate original replay implementation and same actual helper bridge')
+    for n in rbefore['identical_saved_reader_helpers']:
+        require(fmf['files'][n]==rmf['files'][n],'Every shared boundary/word helper remains exactly original')
+    hard='dependencies/hard_gc';hraw=read_file(Path(old['legacy_root'])/hard/'SOURCE_MANIFEST.json',2<<20,check)
+    hmf=parse_json(hraw);hs={'manifest_sha256':pin(hraw)['sha256'],'members':len(hmf['files']),
+        'bytes':len(hraw)+sum(p['bytes'] for p in hmf['files'].values()),'files':hmf['files']}
+    h=inherited['hard_GC'];require(same(h['own'],hs) and h['candidate_imports_by_bootstrap']==0,
+        'Whole original hard-GC source and its non-numeric bootstrap scope')
+    g=h['inherited'];prefix=Path(old['legacy_root'])/hard/'dependencies/gc'
+    for k,p in (('new',prefix),('active',prefix/'dependencies/active'),
+        ('joint',prefix/'dependencies/active/dependencies/joint'),
+        ('paired',prefix/'dependencies/active/dependencies/joint/dependencies/paired')):
+        body=read_file(p/'SOURCE_MANIFEST.json',2<<20,check);doc=parse_json(body)
+        require(g[k]=={'source_manifest_sha256':pin(body)['sha256'],'members':len(doc['files']),
+            'candidate_imports':0},'Original nested transitive source '+k)
+    require(g['no_candidate_import_by_bootstrap'] is True,'Bootstrap observation is not science')
+    paired='dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/'
+    names={'binding_raw':'metadata/PUBLIC_INPUT_BINDING.original.json',
+        'observed_raw':'dependencies/base/bindings/OBSERVED_MANIFEST.original.json',
+        'embedding_metadata_raw':'dependencies/base/bindings/EMBEDDING_MANIFEST.original.json',
+        'checkpoint_metadata':'metadata/JOINT_CHECKPOINT_METADATA.json',
+        'fee_source':'dependencies/base/bindings/ORIGINAL_T_FEE_CONTRACT.txt'}
+    inputpins={k:opins[paired+v] for k,v in names.items()}
+    checkpoint=parse_json(read_file(Path(old['legacy_root'])/paired/names['checkpoint_metadata'],2<<20,check,inputpins['checkpoint_metadata']))
+    return files,{'own':own,'B':bsummary,'A':asummary,'legacy':osummary,'F':fsummary,'R':rsummary,
+        'input_source_pins':inputpins,'checkpoint_metadata':checkpoint,
+        'all_source_bytes_read':True,'candidate_imports':0}
+
+

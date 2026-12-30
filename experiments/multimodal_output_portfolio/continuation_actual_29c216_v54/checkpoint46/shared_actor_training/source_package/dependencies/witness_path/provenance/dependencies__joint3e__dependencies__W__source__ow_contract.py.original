@@ -1,0 +1,109 @@
+"""One fresh coupled-J shared-W update; declarations are never actual success."""
+PROFILE='ndu.ordinary-hard-J.shared-W.fixed-accepted-head.v1'
+KEY='ndu-ordinary-hard-J-shared-W-29c21622-v1r2'
+ROOT='/data/HeptaRuntimeTasks/'+KEY
+SOURCE_ROOT=ROOT+'/source_package'
+OUTPUT_ROOT=ROOT+'/first_shared_W_v1'
+B_SOURCE='c6aa901659122b76f76962950f61673b53238b1290bb2b70e6f9322972ddc5fb'
+A_SOURCE='ec4b07840044aa3c9a02f0e73f6dee4c330956829c79e82778478be41153d119'
+LEGACY_SOURCE='58b6b8de988f271dcb033c8bfeff6691a044492d196bde5658170118dcf19353'
+FORWARD_SOURCE='08d556f631d689cfe848875113219d45bd98290c4d4d29dea8ea05c7f3c4607a'
+REPLAY_SOURCE='3e7cd4b459033deaa4e36bbb0fe4515db5c2812b175ae1559b289a74458a0553'
+PACKETS=('d5b3e58e7e560371c82bfde44b0154e457820b210aa151cd6ec75db01fecce90',
+         '3236ca1723131ea42faabc1e558de9cce550f4a635e846a9afa50292c360b406')
+PARAMETER='language_model.embedding_projection.weight'
+SHAPE=(768,512)
+START_W={'bytes':1572864,'sha256':'3b564a94559705ba73e4e11808e0d4658b21283893f169d9994446e1849d470b'}
+HEAD_SHA='5eeea514760cff24309f93af68295c206f88c897e8f1cb7cd195df3f9a47aae9'
+START_WORDS=('58319ff06615e83f','a4b85f021e7ae73f','d0cb85d111a6ef3f','95c9ff5d09fbef3f','344498df7f5def3f')
+COLUMNS=('J','H_T','H_I','H_A','H_V')
+ENDPOINTS=('current','trial0','trial1')
+KEYS=(('stop',),)+tuple(('paid',m,s) for m in range(4) for s in (-1,1))
+STEPS=(1.0/512.0,1.0/8192.0)
+STEP_DENOMINATORS=(512,8192)
+UNIT_MAX_COORDINATE_DENOMINATOR_BITS=10
+GENERATION_SCHEMA=PROFILE+'.72-payload-generation'
+GENERATION_ID_DOMAIN='ordinary-hard-J.shared-W.72-payload-generation'
+READBACK_RETENTION_SCHEMA='ndu.ordinary-hard-J.complete-readback-original.v1'
+WORK,CLOSE,TOTAL,NORMAL=3600,900,4500,4800
+CPU=(4200,4500)
+ADDRESS_SPACE=3<<30
+NORMAL_MEMORY=4<<30
+FREE_DISK=64<<30
+META_CAP=16<<20
+ENV={k:'1' for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS',
+    'NUMEXPR_NUM_THREADS','VECLIB_MAXIMUM_THREADS','BLIS_NUM_THREADS','RAYON_NUM_THREADS')}
+ENV.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',HF_HUB_DISABLE_TELEMETRY='1',TOKENIZERS_PARALLELISM='false')
+REVIEW_FLAGS=('new_complete_source_and_independent_reader_reviewed',
+    'actual_B_complete_original_and_independent_reader_admitted',
+    'original_two_F_full_normals_frames_and_preparation_admitted',
+    'original_checkpoint_target_law_native_and_all_external_sources_admitted',
+    'actual_restored_environment_and_current_single_CPU_resources_admitted',
+    'fixed_two_steps_conditional_gradient_and_hard_J_gate_reviewed',
+    'old_exposed_targets_three_releases_authorized',
+    'new_key_attempts_reconciled','resource_preference_assessed_for_original_host_profile')
+
+def resources():
+    return {'work_wall':WORK,'closing_wall':CLOSE,'absolute_total_wall':TOTAL,'normal_wall':NORMAL,
+        'cpu_soft_hard':list(CPU),'address_space':ADDRESS_SPACE,'normal_memory':NORMAL_MEMORY,
+        'one_cpu_affinity':True,'nice':15,'free_disk':FREE_DISK,'native_sessions':1,
+        'native_cpu_soft_hard':[20,25],'native_address_space':128<<20,
+        'native_command_seconds':5,'native_total_IO_seconds':60,
+        'max_native_commands':34,'max_native_contexts':24,'native_VJP':8,
+        'max_N2':3,'max_linear':24,'max_pool':24,'shared_W_VJP':1,
+        'fixed_steps_denominators':[512,8192],'unit_coordinate_bound_denominator':1024,
+        'evidence_cap':24<<30,'raw_cap':23<<30,'archive_cap':25<<30,
+        'max_captures':16384,'max_files':200000,'file_cap':64<<20,'run_metadata_cap':128<<20,
+        'new_foundation_calls':0,'automatic_retry':False,'actual_usage':None}
+
+def counts(projected,evaluated):
+    if type(projected) is not int or type(evaluated) is not int or not 0<=evaluated<=projected<=2:
+        raise ValueError('Actual bounded two-slot matrix')
+    e=1+evaluated
+    return {'complete_N2_forwards':e,'actual_rows':2*e,'actual_root_initializations':2*e,
+        'initial_forwards':2*e,'common_original_actuator_calls':8*e,
+        'actual_active_children':16*e,'active_candidate_calls':16*e,'actual_physical_ticks':256*e,
+        'actual_readout_head_pairs':18*e,'actual_actor_feature_calls':16*e,'actual_event_law_calls':16*e,
+        'critic_forwards':2*e,'policy_forwards':2*e,'terminal_provider_calls':18*e,
+        'CE_cells':47*e,'raw_CE_calls':94*e,'event_log_rows':8*e,
+        'center_active_contexts':16,'active_candidate_raw_pullbacks':80,'active_readout_pullbacks':80,
+        'common_candidate_raw_pullbacks':40,'root_readout_pullbacks':10,'physical_trace_pullbacks':80,
+        'initial_pullbacks':10,'input_pullbacks':10,'critic_pullbacks':10,'event_law_pullbacks':40,
+        'fixed_FD_comparisons':0,'native_command_HELLO':1,'native_command_LINEARIZE':8*e,
+        'native_command_VJP':8,'native_command_QUIT':1,'native_callbacks':71+32*evaluated,
+        'hard_bundles':18*e,'hard_rewards':18*e,'codec_serialize':72*e,
+        'codec_decode':144*e+8,'codec_visible':144*e,'head_returns':18*e,
+        'endpoint_target_releases':e,'projection_linear':8*(1+projected),
+        'projection_pool':8*(1+projected),'projection_shared_J_vjp':1,
+        'proposal_returns':2,'input_gate_returns':projected}
+
+def capture_class():
+    from gc_capture import Capture
+    class SharedCapture(Capture):
+        def __init__(self,store):
+            super().__init__(store);self.J_rows={}
+        def _keys(self,label,value):
+            names={'ow.generated_N2':'complete_N2_forwards',
+                'hq.hard.actual_emit:return':'hard_bundles','hq.hard.actual_reward:return':'hard_rewards',
+                'codec.serialize:return':'codec_serialize','codec.decode:return':'codec_decode',
+                'codec.visible:return':'codec_visible','hq.hard.head.return':'head_returns',
+                'hq.hard.target_cache.return':'endpoint_target_releases',
+                'iw.projection.linear.return':'projection_linear','iw.projection.pool.return':'projection_pool',
+                'iw.projection.shared_J_vjp.return':'projection_shared_J_vjp',
+                'iw.trust.proposal.return':'proposal_returns','iw.trust.complete_input_gate':'input_gate_returns'}
+            keys=list(super()._keys(label,value))
+            if label in names:keys.append(names[label])
+            return tuple(keys)
+        def snapshot(self,label,value):
+            ack=super().snapshot(label,value)
+            for row in (0,1):
+                if label=='gc.J.root.%d.complete_return'%row:
+                    if row in self.J_rows:raise ValueError('One new actual same-point J row return')
+                    self.J_rows[row]={'value':value,'receipt':ack}
+            return ack
+        def qualify(self,projected,evaluated):
+            expected=counts(projected,evaluated)
+            if set(self.returned)-set(expected) or set(self.durable)-set(expected):
+                raise ValueError('Unregistered observable operation category')
+            return self.require_counts(expected)
+    return SharedCapture

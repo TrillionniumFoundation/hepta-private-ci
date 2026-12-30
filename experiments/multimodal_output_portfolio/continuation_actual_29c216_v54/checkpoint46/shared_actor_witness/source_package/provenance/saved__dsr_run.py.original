@@ -1,0 +1,198 @@
+"""One bounded independent complete fixed-W exposure/ordinary saved-only consumer; no subprocess or science."""
+from pathlib import Path
+import argparse
+import hashlib
+import os
+import resource
+import sys
+import time
+import traceback
+sys.dont_write_bytecode=True
+_ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(_ROOT/'saved'),str(_ROOT/'dependencies/joint3e/saved'),
+    str(_ROOT/'dependencies/joint3e/dependencies/W/saved')]
+import dsr_contract as R
+from reader_io import (Deadline,Writer,read_file,require,pin,canonical,
+    directory,sync_dir,json_bytes,seal_output,same)
+from inert_json import parse_json
+from dsr_sources import tree
+from dsr_archive import SegmentedArchive
+
+
+def verify_loaded_paths(root):
+    allowed=(root/'saved',root/'dependencies/joint3e/saved',root/'dependencies/joint3e/dependencies/W/saved');selected={}
+    for name,module in tuple(sys.modules.items()):
+        path=getattr(module,'__file__',None)
+        if not path:continue
+        p=Path(path).resolve()
+        try:relative=p.relative_to(root)
+        except ValueError:continue
+        require(any(p.is_relative_to(a) for a in allowed),
+            'No producer, model, native or original numerical helper imported by saved consumer')
+        selected[name]=relative.as_posix()
+    return selected
+
+
+class Progress:
+    """Durable batches of 64 completed reports; no per-report durability claim."""
+    def __init__(self,writer):self.writer=writer;self.rows=[];self.sequence=0;self.count=0
+    def __call__(self,name,value):
+        self.rows.append({'path':name,'value':value});self.count+=1
+        if len(self.rows)==64:self.flush()
+    def flush(self):
+        if not self.rows:return
+        raw=json_bytes({'batch':self.sequence,'reports':self.rows,'each_original_checked_before_batch':True})
+        require(len(raw)<=4<<20,'Bounded complete report batch')
+        self.writer.write('checked_batches/%04d.json'%self.sequence,raw)
+        self.sequence+=1;self.rows=[]
+
+
+def exclusive(path,raw,check,cap):
+    require(len(raw)<=cap,'Bounded complete terminal metadata');check()
+    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    try:
+        with os.fdopen(fd,'wb',closefd=False) as f:f.write(raw);f.flush();os.fsync(f.fileno())
+    finally:os.close(fd)
+    sync_dir(path.parent)
+    require(read_file(path,cap,check)==raw,'Complete terminal bytes and EOF before receipt')
+
+
+def main():
+    clock=Deadline();resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+    resource.setrlimit(resource.RLIMIT_AS,(R.ADDRESS_SPACE,R.ADDRESS_SPACE))
+    resource.setrlimit(resource.RLIMIT_CPU,(R.CPU_SOFT,R.CPU_HARD))
+    os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
+    parser=argparse.ArgumentParser()
+    for k in ('root','source-sha','input','input-sha','output'):parser.add_argument('--'+k,required=True)
+    args=parser.parse_args();writer=archive=progress=prior=None
+    result=primary=archive_report=output=None;errors=[];loaded=[]
+    try:
+        require((sys.float_info.radix,sys.float_info.mant_dig,sys.float_info.max_exp,
+            sys.float_info.min_exp,sys.float_info.rounds)==(2,53,1024,-1021,1),
+            'Declared binary64 scalar wrappers; no model arithmetic is evaluated')
+        root=Path(args.root)
+        require(str(root)==R.SOURCE_ROOT and root.resolve(strict=True)==root
+            and root/'saved/dsr_run.py'==Path(__file__).resolve(),
+            'Independent current saved-reader source namespace')
+        _,prior=tree(root,args.source_sha,clock.check)
+        verify_loaded_paths(root)
+        output=Path(args.output)
+        require(str(output)==R.READER_OUTPUT and output.resolve()==output,'Independent create-only saved output')
+        directory(output,exclusive=True);writer=Writer(output/'run',clock.check);progress=Progress(writer)
+        raw=read_file(Path(args.input),16<<20,clock.check)
+        require(pin(raw)['sha256']==args.input_sha,'Exact complete root-supplied saved-reader input')
+        writer.write('INPUT.original.json',raw);writer.json('REQUEST.json',vars(args));data=parse_json(raw)
+        require(set(data)=={'schema','producer_source_manifest_sha256','producer_archive','archive_report',
+            'receipt','producer_source_archive','normal_originals','root_review','resources'}
+            and data['schema']==R.READER_PROFILE+'.input'
+            and data['producer_source_manifest_sha256']==args.source_sha
+            and same(data['resources'],R.resources()),'Exact separately reviewed saved-only input profile')
+        def load(desc,name,cap):
+            require(type(desc) is dict and set(desc)=={'path','bytes','sha256'},'Complete descriptor '+name)
+            body=read_file(Path(desc['path']),cap,clock.check)
+            writer.write(name,body)
+            require(pin(body)=={k:desc[k] for k in ('bytes','sha256')},'Complete original descriptor '+name)
+            loaded.append((desc,cap));return body
+        review_raw=load(data['root_review'],'ROOT_REVIEW.original.json',4<<20);review=parse_json(review_raw)
+        identity=hashlib.sha256(canonical({k:v for k,v in data.items() if k!='root_review'})+b'\n').hexdigest()
+        require(type(review) is dict and set(review)=={'schema','passed','source_manifest_sha256','input_identity',
+            'actual_origin_records','actual_new_reader_execution','new_scientific_execution_authorized',*R.REVIEW_FLAGS}
+            and review.get('schema')==R.READER_PROFILE+'.root-review'
+            and review.get('passed') is True and review.get('source_manifest_sha256')==args.source_sha
+            and review.get('input_identity')==identity and all(review.get(k) is True for k in R.REVIEW_FLAGS)
+            and review.get('actual_new_reader_execution') is None
+            and review.get('new_scientific_execution_authorized') is False
+            and type(review.get('actual_origin_records')) is list and 1<=len(review['actual_origin_records'])<=64,
+            'Root must supply actual source/normal/origin review before the new consumer')
+        for i,d in enumerate(review['actual_origin_records']):
+            require(d['path']==R.ROOT+'/reader_originals_v1/origins/%02d.original.json'%i,
+                'Only the explicitly bounded original stage namespace')
+            load(d,'root_origins/%02d.original'%i,16<<20)
+        fs=os.statvfs(output);free=fs.f_bavail*fs.f_frsize
+        writer.json('DISK_BEFORE.json',{'free_bytes':free,'required_free_bytes':7<<30})
+        require(free>=7<<30,'Complete bounded reports/archive reserve')
+        for k,path in (('producer_archive',R.ARCHIVE_PATH),('archive_report',R.OUTPUT_ROOT+'/ARCHIVE_REPORT.json'),
+            ('receipt',R.OUTPUT_ROOT+'/RECEIPT.json')):
+            require(data[k]['path']==path,'Exact current two-volume producer original '+k)
+        receipt=parse_json(load(data['receipt'],'producer/RECEIPT.original.json',2<<20))
+        report=parse_json(load(data['archive_report'],'producer/ARCHIVE_REPORT.original.json',256<<20))
+        source_raw=load(data['producer_source_archive'],'producer/SOURCE_ORIGINALS.zip',16<<20)
+        require(set(data['normal_originals'])=={'request','start','status','logs'},'Four full actual B normals')
+        require(all(d['path']==R.ROOT+'/reader_originals_v1/normal/'+n+'.original.json'
+            for n,d in data['normal_originals'].items()),'Four exact finite staged normal paths')
+        normal={n:load(d,'normal_envelopes/'+n+'.original.json',16<<20) for n,d in data['normal_originals'].items()}
+        expected=data['producer_archive']
+        require(type(expected) is dict and set(expected)=={'format','path','bytes','sha256','manifest'}
+            and expected['format']=='ndu.segmented-logical-zip.v1'
+            and type(expected['bytes']) is int and 22<=expected['bytes']<=51<<30
+            and type(expected['manifest']) is dict and set(expected['manifest'])=={'bytes','sha256'},
+            'Logical descriptor includes a distinct exact physical manifest pin')
+        require(set(receipt['archive'])=={'format','path','bytes','sha256','manifest','member_count','passed'}
+            and same({k:receipt['archive'][k] for k in expected},expected),
+            'Exact new seven-field successful archive receipt')
+        manifest_raw=load(dict(path=expected['path'],**expected['manifest']),
+            'producer/ARCHIVE_MANIFEST.original.json',1<<20)
+        archive=SegmentedArchive(expected['path'],expected,report,clock.check)
+        require(archive.manifest_raw==manifest_raw,'Same complete manifest before and during virtual reading')
+        binding_raw=archive.raw('BINDING.original.json');binding=parse_json(binding_raw)
+        require(binding['source_manifest_sha256']==args.source_sha,'Current B source, not a past producer')
+        from dsr_normal import verify as verify_normal
+        actual_normal=verify_normal(normal,binding,archive.json('REQUEST.json'),pin(binding_raw),receipt,writer.write)
+        from dsr_pipeline import verify
+        result=verify(archive,binding,receipt,source_raw,root,clock.check,progress,source_sha=args.source_sha)
+        progress.flush();archive.stable()
+        result.update(schema=R.READER_PROFILE,reader_source_manifest_sha256=args.source_sha,input_identity=identity,
+            original_archive=expected,logical_zip_tail=archive.logical_tail,actual_normal=actual_normal,
+            every_original_member_SHA_CRC_EOF_checked=True,checked_report_batches=progress.sequence,
+            checked_report_rows=progress.count,producer_success_required=True,
+            no_reexecution_of_exp_log_cubic_codec_native_model_or_targets=True,
+            saved_interval_root_checks_declared_separately=True)
+        writer.json('RESULT.json',result)
+    except BaseException as exc:
+        primary={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}
+    finally:
+        work_end=time.monotonic();clock.close()
+        if writer is not None:
+            if primary is not None:
+                try:writer.json('FAILED_PREFIX.json',primary)
+                except BaseException as exc:errors.append({'phase':'failure','error':repr(exc)})
+            if progress is not None:
+                try:progress.flush()
+                except BaseException as exc:errors.append({'phase':'progress','error':repr(exc)})
+        if archive is not None:
+            try:archive.close()
+            except BaseException as exc:errors.append({'phase':'archive_after','error':repr(exc)})
+        if writer is not None:
+            try:
+                _,after=tree(Path(args.root),args.source_sha,clock.check)
+                require(prior==after,'Complete reader source before/after')
+                module_paths=verify_loaded_paths(Path(args.root))
+                writer.json('LOADED_SAVED_MODULES.json',module_paths)
+                writer.json('SOURCE_BEFORE.json',prior);writer.json('SOURCE_AFTER.json',after)
+                for desc,cap in loaded:read_file(Path(desc['path']),cap,clock.check,desc)
+                passed=primary is None and not errors and result is not None and result.get('passed') is True
+                use=resource.getrusage(resource.RUSAGE_SELF)
+                writer.json('PROCESS.json',{'passed_before_archive':passed,'error':primary,'preservation_errors':errors,
+                    'work_wall_seconds':work_end-clock.start,'absolute_closing_offset':clock.end-clock.start,
+                    'user_cpu_seconds':use.ru_utime,'system_cpu_seconds':use.ru_stime,'max_rss_kib':use.ru_maxrss,
+                    'new_scientific_calls':0,'whole_hard_or_gradient_recomputation':False,'resources':R.resources()})
+                archive_report=seal_output(writer,output/'ORIGINALS.zip',clock.check)
+                exclusive(output/'ARCHIVE_REPORT.json',json_bytes(archive_report),clock.check,128<<20)
+            except BaseException as exc:errors.append({'phase':'source_input_process_archive_close','error':repr(exc)})
+        clock.check()
+        receipt={'schema':R.READER_PROFILE+'.receipt','passed':bool(primary is None and not errors and result and archive_report),
+            'error':primary,'preservation_errors':errors,'archive':None if archive_report is None else
+                {k:archive_report[k] for k in ('path','bytes','sha256','member_count','passed')},
+            'elapsed_seconds':time.monotonic()-clock.start,'new_scientific_calls':0,
+            'deadline_only_guarantees_existing_durable_prefix':True,'automatic_retry':False,
+            'actual_runtime_host':'desktop','cloud_runtime_attestation':None,'external_adoption':False}
+        if output is not None and writer is not None:
+            try:exclusive(output/'RECEIPT.json',json_bytes(receipt),clock.check,2<<20)
+            except BaseException as exc:
+                receipt['passed']=False
+                receipt['preservation_errors'].append({'phase':'terminal_receipt','error':repr(exc)})
+        clock.check();print(__import__('json').dumps(receipt,sort_keys=True,allow_nan=False),flush=True)
+        clock.check();os._exit(0 if receipt['passed'] else 1)
+
+
+if __name__=='__main__':main()

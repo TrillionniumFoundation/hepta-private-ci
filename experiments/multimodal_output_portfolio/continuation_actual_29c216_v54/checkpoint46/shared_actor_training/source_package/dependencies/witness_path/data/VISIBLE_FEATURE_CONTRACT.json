@@ -1,0 +1,50 @@
+{
+  "current_metadata_from": "ds.complete_generation_row_index.nodes.summary",
+  "deployed_model_runtime_qualification": null,
+  "feasible_mask_from": "the original ds_budget.legal before hard target release",
+  "feature_omission_is_not_Markov_sufficiency": true,
+  "fields": [
+    "constant",
+    "flows_over_two",
+    "resets_left",
+    "cash_over_cap",
+    "entry_paid",
+    "physical_ticks_over_32",
+    "first_atom_zero",
+    "first_atom_fifteen",
+    "last_transition_reset"
+  ],
+  "included": [
+    "actual remaining flow/reset counts",
+    "selected-path cash",
+    "entry-paid flag",
+    "physical clock",
+    "already-realized atom/history indicators",
+    "complete legal mask"
+  ],
+  "inference_signature": "nine exact current-state rationals plus mask -> fixed linear scores -> first maximizing feasible action",
+  "new_actor_training": false,
+  "new_shared_W_training": false,
+  "not_used": [
+    "row identity",
+    "input content",
+    "physical state arrays",
+    "current cache features",
+    "persistent raw/head/output content",
+    "law probabilities",
+    "target bytes",
+    "hard rewards",
+    "teacher values/actions",
+    "future descendants"
+  ],
+  "same_params_all_rows_and_nodes": true,
+  "schema": "ndu.shared-actor.finite-witness-path.v1.visible-feature-contract",
+  "small_source_actor_only": true,
+  "tie_order": [
+    "stop",
+    "flow:U",
+    "flow:TA",
+    "flow:IV",
+    "reset"
+  ]
+}

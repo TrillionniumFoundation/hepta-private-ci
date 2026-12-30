@@ -1,0 +1,55 @@
+"""New finite joint profile. Constants are not an execution admission."""
+from fractions import Fraction as F
+
+PROFILE = 'ndu.encoder-shared-W.joint-TIAV.sparse-max2.initial-Gplus.v1'
+SEED_SCHEMA = 'ndu.shared-W.mixed-paid-J-and-joint-U.seed.v1'
+CONTRACT_SOURCE = '5cc537e372fb787190004780a2d638d00fd6de7fe2cea30f87deb8cf06bf2352'
+DERIVATION_SOURCE = '7eb2ebd5e700d79544b39249e19d170d921811d381c9ada889ec9e55eafeb7e0'
+W_PARENT_SOURCE = 'b40d5d93e3138d610e4d5f268eb343ee888605ef69b2f309a8c79d22059eaf0e'
+K = (F(-1, 16), F(1))
+P = F(1, 2000)
+CASH_CAP = F(1, 16)
+FLOW_H, FLOW_BETA, ALPHA = F(1, 4), F(1, 2), F(5, 4)
+INITIAL_H, INITIAL_BETA = F(1, 2), F(1, 4)
+LAW_SOURCE = '39dc0208ec7db964b9ae900bc1b5dd6ed64642dcb06af51006abce7e8a20f467'
+# All probability, event, drive and cotangent columns use law order T,A,I,V.
+# Gains/masks remain in the original packet/ActiveStep order T,I,A,V.
+PORTFOLIO = (F(1, 4),)*4
+MASK, MODES, GAINS, DURATION = 15, (0, 2, 1, 3), (0.0625, 0.1875, 0.125, 0.4375), 1.0
+ATOMS = tuple(tuple(2*((b >> (3-j)) & 1)-1 for j in range(4)) for b in range(16))
+SECOND_LAYER_ATOMS = (0, 15)
+ACTION_RESTRICTION = 'root-flow; second-flow-or-reset-only-after-first-atom-0-or-15; no-root-reset'
+ACTIONS = ('stop', 'flow', 'reset')
+STATE_NAMES = ('boundary', 'active', 'age', 'escape')
+STATE_SHAPES = ((1, 8), (1, 8, 40), (1, 8, 8), (1, 8))
+RAW_SHAPES = ((64, 257), (3072,), (16000,), (12288,))
+TICKS, HORIZON, RESET_LIMIT = 16, 2, 1
+ROWS, ENDPOINTS = 2, ('current', 'trial0', 'trial1')
+STEPS = (F(1, 512), F(1, 8192))
+INPUT_DRIFT = F(1, 1024)
+DYADIC_BITS, MAX_RATIONAL_BITS = 72, 16384
+MAX_ROW_NODES, MAX_ROW_FLOWS, MAX_ROW_RESETS = 83, 5, 2
+MAX_ROW_BRANCHES = 80
+MAX_RECORD_CALLS_PER_ROW = 2304
+MAX_LIVE_ACTIVE = 160
+MAX_RISK_INPUT_DENOMINATOR_BITS = 1200
+
+
+def need(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def endpoint_slot(endpoint):
+    need(endpoint in ENDPOINTS, 'One preregistered endpoint')
+    return {'current': (0, 'current'), 'trial0': (0, 'trial'),
+            'trial1': (1, 'trial')}[endpoint]
+
+
+def row_phase(endpoint, row, suffix):
+    need(endpoint in ENDPOINTS and type(row) is int and row in (0, 1),
+         'Fixed endpoint and row')
+    import re
+    phase = 'jw_%s_r%d_%s' % (endpoint, row, suffix)
+    need(re.fullmatch('[a-z0-9_]{1,64}', phase) is not None, 'Original phase ABI')
+    return phase

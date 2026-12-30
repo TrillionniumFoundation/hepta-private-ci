@@ -1,0 +1,181 @@
+"""Bounded rational arithmetic, outward dyadics and explicit binary64 RNE.
+
+This module does not evaluate a kernel, model, codec or native worker. The
+future producer calls it on actual retained words. The saved reader has a
+separate arithmetic verifier and does not import this implementation.
+"""
+from fractions import Fraction as F
+import math
+import struct
+import jw_contract as C
+
+
+def bounded(x):
+    C.need(type(x) is F, 'Exact Fraction, without float coercion')
+    C.need(abs(x.numerator).bit_length() <= C.MAX_RATIONAL_BITS
+           and x.denominator.bit_length() <= C.MAX_RATIONAL_BITS,
+           'Finite rational word budget')
+    return x
+
+
+def integer_text(n):
+    C.need(type(n) is int and abs(n).bit_length() <= C.MAX_RATIONAL_BITS,
+           'Bounded exact integer serialization')
+    if n == 0:
+        return '0'
+    parts=[];value=abs(n)
+    while value:
+        value,part=divmod(value,1000000000)
+        parts.append(part)
+    return ('-' if n < 0 else '')+str(parts[-1])+''.join('%09d'%p for p in reversed(parts[:-1]))
+
+
+def parse_integer(text):
+    C.need(type(text) is str and 1 <= len(text) <= 5000, 'Bounded integer text')
+    negative=text.startswith('-');body=text[1:] if negative else text
+    C.need(body and body.isascii() and body.isdigit()
+           and (body == '0' or body[0] != '0') and not (negative and body == '0'),
+           'Canonical signed decimal integer')
+    result=0
+    for start in range(0,len(body),9):
+        chunk=body[start:start+9]
+        result=result*(10**len(chunk))+int(chunk)
+        C.need(result.bit_length() <= C.MAX_RATIONAL_BITS, 'Finite parsed integer envelope')
+    return -result if negative else result
+
+
+def pair(x):
+    x = bounded(x)
+    return {'n': integer_text(x.numerator), 'd': integer_text(x.denominator)}
+
+
+def unpair(x):
+    C.need(type(x) is dict and set(x) == {'n', 'd'}, 'Exact rational fields')
+    for k in ('n', 'd'):
+        C.need(type(x[k]) is str and len(x[k]) <= 5000, 'Bounded integer text')
+    n, d = parse_integer(x['n']), parse_integer(x['d'])
+    C.need(d > 0, 'Positive denominator')
+    y = bounded(F(n, d))
+    C.need(y.numerator == n and y.denominator == d, 'Reduced rational')
+    return y
+
+
+def word(x):
+    C.need(type(x) is float and math.isfinite(x), 'Actual finite F64 scalar')
+    return struct.pack('<d', x).hex()
+
+
+def from_word(text):
+    C.need(type(text) is str and len(text) == 16 and text == text.lower(),
+           'One exact little-endian F64 word')
+    raw = bytes.fromhex(text)
+    C.need(raw.hex() == text, 'Canonical F64 hex')
+    x = struct.unpack('<d', raw)[0]
+    C.need(math.isfinite(x), 'Finite F64 word')
+    return bounded(F.from_float(x))
+
+
+def floor_grid(x):
+    x = bounded(x)
+    return F((x.numerator << C.DYADIC_BITS) // x.denominator, 1 << C.DYADIC_BITS)
+
+
+def ceil_grid(x):
+    return -floor_grid(-bounded(x))
+
+
+def interval(lo, hi, *, grid=True):
+    lo, hi = bounded(lo), bounded(hi)
+    C.need(lo <= hi, 'Ordered outward interval')
+    if grid:
+        lo, hi = floor_grid(lo), ceil_grid(hi)
+    return {'lo': pair(lo), 'hi': pair(hi)}
+
+
+def ends(x):
+    C.need(type(x) is dict and set(x) == {'lo', 'hi'}, 'Interval fields')
+    lo, hi = unpair(x['lo']), unpair(x['hi'])
+    C.need(lo <= hi, 'Ordered saved interval')
+    return lo, hi
+
+
+def intersect_box(value):
+    lo, hi = ends(value)
+    out = interval(max(lo, C.K[0]), min(hi, C.K[1]), grid=False)
+    return {'unclipped': value, 'proved_box': [pair(x) for x in C.K],
+            'value': out, 'operation': 'intersection_with_independently_proved_box'}
+
+
+def sqrt_interval(x):
+    x = bounded(x)
+    C.need(x >= 0, 'Real nonnegative square-root operand')
+    scale = 1 << C.DYADIC_BITS
+    k = math.isqrt((x.numerator << (2 * C.DYADIC_BITS)) // x.denominator)
+    lower = F(k, scale)
+    upper = lower if k*k*x.denominator == (x.numerator << (2*C.DYADIC_BITS)) else F(k+1, scale)
+    C.need(lower*lower <= x <= upper*upper, 'Integer square bounds')
+    return {'operand': pair(x), 'lower': pair(lower), 'upper': pair(upper),
+            'grid_bits': C.DYADIC_BITS}
+
+
+def _nearest_even(n, d):
+    q, r = divmod(n, d)
+    return q + int(2*r > d or (2*r == d and q & 1))
+
+
+def rne64(x):
+    """One explicit finite RNE conversion; includes subnormals and ties."""
+    x = bounded(x)
+    sign = int(x < 0)
+    n, d = abs(x.numerator), x.denominator
+    if n == 0:
+        bits = 0
+    else:
+        exponent = n.bit_length() - d.bit_length()
+        if exponent >= 0:
+            exponent -= int(n < (d << exponent))
+        else:
+            exponent -= int((n << -exponent) < d)
+        C.need(exponent <= 1023, 'No binary64 overflow')
+        if exponent < -1022:
+            mantissa = _nearest_even(n << 1074, d)
+            C.need(mantissa <= 1 << 52, 'Subnormal or rounded minimum normal')
+            bits = mantissa
+        else:
+            shift = 52 - exponent
+            mantissa = (_nearest_even(n << shift, d) if shift >= 0
+                        else _nearest_even(n, d << -shift))
+            if mantissa == 1 << 53:
+                exponent += 1
+                mantissa >>= 1
+            C.need(exponent <= 1023 and 1 << 52 <= mantissa < 1 << 53,
+                   'Finite normalized significand')
+            bits = ((exponent + 1023) << 52) | (mantissa - (1 << 52))
+        bits |= sign << 63
+    raw = bits.to_bytes(8, 'little')
+    value = struct.unpack('<d', raw)[0]
+    C.need(math.isfinite(value), 'Finite emitted seed')
+    actual = bounded(F.from_float(value))
+    return value, {'exact': pair(x), 'f64le': raw.hex(), 'actual': pair(actual),
+                   'rounding_error': pair(actual - x), 'rounding': 'nearest_ties_even'}
+
+
+def seed_from_interval(value):
+    lo, hi = ends(value)
+    value64, record = rne64(bounded((lo + hi) / 2))
+    actual = from_word(record['f64le'])
+    record['enclosure'] = value
+    record['absolute_error_to_any_enclosed_value'] = pair(max(abs(actual-lo), abs(actual-hi)))
+    return value64, record
+
+
+def interval_scale(value, scalar):
+    lo, hi = ends(value)
+    a, b = bounded(lo*scalar), bounded(hi*scalar)
+    return interval(min(a, b), max(a, b))
+
+
+def interval_sub(a, b):
+    al, ah = ends(a)
+    bl, bh = ends(b)
+    return interval(bounded(al-bh), bounded(ah-bl))

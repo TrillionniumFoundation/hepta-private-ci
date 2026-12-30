@@ -1,0 +1,114 @@
+"""Actual marginal words -> exact joint law -> bounded G+ and q/g seeds."""
+from fractions import Fraction as F
+import jw_contract as C
+import jw_exact as X
+
+
+def joint_law(input_words):
+    from jw_four_law import joint
+    return joint(input_words)
+
+
+def initial_law(e0_word, e1_word):
+    e = (X.from_word(e0_word), X.from_word(e1_word))
+    s = tuple(X.bounded(x/(1+x*x)) for x in e)
+    nu0 = F(1,2)+(s[0]-s[1])/8
+    nu = (nu0, 1-nu0)
+    ds = tuple(X.bounded((1-x*x)/(1+x*x)**2) for x in e)
+    C.need(min(nu) >= F(3,8) and max(nu) <= F(5,8), 'Reference-input weight support')
+    return {'schema': 'ndu.joint-initial.reference-law.v1',
+            'e_f64le': [e0_word, e1_word], 's': [X.pair(x) for x in s],
+            'nu': [X.pair(x) for x in nu],
+            'dnu0_de': [X.pair(ds[0]/8), X.pair(-ds[1]/8)],
+            'feature': 'actual_promoted_text_unit[0,0,0]',
+            'population_or_semantic_anchor_claim': False}
+
+
+def _parameters(p, h, beta):
+    C.need(len(p) in (2,16) and sum(p) == 1 and min(p) > 0,
+           'Exactly n=2 or n=16 positive probabilities')
+    C.need(all(X.bounded(x).denominator.bit_length() <= C.MAX_RISK_INPUT_DENOMINATOR_BITS
+               for x in p), 'Risk probability denominator cap')
+    C.need((len(p), h, beta) in ((16,C.FLOW_H,C.FLOW_BETA),
+                               (2,C.INITIAL_H,C.INITIAL_BETA)), 'Two fixed risk ABIs')
+
+
+def point(p, values, h, beta):
+    _parameters(p,h,beta)
+    C.need(len(values) == len(p) and all(C.K[0] <= x <= C.K[1] for x in values),
+           'Independently proved complete cash/value box')
+    mu = X.bounded(sum((a*b for a,b in zip(p,values)), F(0)))
+    var = X.bounded(sum((a*(b-mu)**2 for a,b in zip(p,values)), F(0)))
+    sigma = X.sqrt_interval(X.bounded(1+var/h))
+    sl, sh = X.unpair(sigma['lower']), X.unpair(sigma['upper'])
+    raw = X.interval(X.bounded(mu+h*beta*(1-sh)), X.bounded(mu+h*beta*(1-sl)))
+    q, g = [], []
+    for weight, value in zip(p, values):
+        d = value-mu
+        qa, qb = weight*(1-beta*d/sl), weight*(1-beta*d/sh)
+        ga, gb = value-beta*d*d/(2*sl), value-beta*d*d/(2*sh)
+        q.append(X.interval(min(qa,qb), max(qa,qb)))
+        g.append(X.interval(min(ga,gb), max(ga,gb)))
+    C.need(all(X.ends(a)[0] > 0 for a in q), 'Whole-box feasible positive q: G+ equals G0')
+    return {'schema': 'ndu.Gplus.positive-box.point.v1', 'n': len(p),
+            'p': [X.pair(a) for a in p], 'values': [X.pair(a) for a in values],
+            'h': X.pair(h), 'beta': X.pair(beta), 'mu': X.pair(mu),
+            'variance': X.pair(var), 'sigma': sigma, 'G': raw, 'q': q, 'g': g,
+            'g_gauge': 'v_i-beta*(v_i-mu)^2/(2*sigma); used only on sum(dp)=0',
+            'support_clipping_required': False, 'joint_box_proof_required': True}
+
+
+def enclosure(p, values, h, beta):
+    bounds = [X.ends(x) for x in values]
+    lower = point(p, tuple(x[0] for x in bounds), h, beta)
+    upper = point(p, tuple(x[1] for x in bounds), h, beta)
+    lo, hi = X.ends(lower['G'])[0], X.ends(upper['G'])[1]
+    result = X.intersect_box(X.interval(lo,hi))
+    return {'schema': 'ndu.Gplus.positive-box.enclosure.v1', 'children': values,
+            'lower_evaluation': lower, 'upper_evaluation': upper, **result,
+            'monotonicity_used': 'proved positive-box risk, not hard codec or IEEE program'}
+
+
+def adjoint(p, values, h, beta):
+    """Conditional seeds evaluated at saved interval midpoints, with errors."""
+    centers = tuple(sum(X.ends(a), F(0))/2 for a in values)
+    evaluation = point(p, centers, h, beta)
+    q, g, qr, gr = [], [], [], []
+    for interval in evaluation['q']:
+        value, record = X.seed_from_interval(interval)
+        q.append(value); qr.append(record)
+    for interval in evaluation['g']:
+        value, record = X.seed_from_interval(interval)
+        g.append(value); gr.append(record)
+    eta = max((X.ends(a)[1]-X.ends(a)[0])/2 for a in values)
+    cg = F(21809,8192) if len(p)==16 else F(55089,32768)
+    return {'q': tuple(q), 'g': tuple(g), 'record': {
+        'schema': 'ndu.Gplus.conditional-seeds.v1', 'point': evaluation,
+        'value_intervals': values, 'q_seeds': qr, 'g_seeds': gr,
+        'value_center_error': X.pair(eta), 'q_l1_value_error_bound': X.pair(beta*eta),
+        'g_linf_value_error_bound': X.pair(cg*eta),
+        'q_rounding_l1_bound': X.pair(sum((X.unpair(r['absolute_error_to_any_enclosed_value']) for r in qr),F(0))),
+        'g_rounding_linf_bound': X.pair(max(X.unpair(r['absolute_error_to_any_enclosed_value']) for r in gr)),
+        'primitive_VJP_error_qualified': False, 'hard_quality_and_policy_frozen': True,
+        'derivative_of_binary64_or_hard_argmax': False}}
+
+
+def initial_value(law, row_values):
+    p = tuple(X.unpair(x) for x in law['nu'])
+    return enclosure(p, row_values, C.INITIAL_H, C.INITIAL_BETA)
+
+
+def initial_decomposition(old_law, old_rows, new_law, new_rows):
+    """Preregistered equation (25), all rows and both effects always saved."""
+    old = initial_value(old_law, old_rows)
+    fixed_old_nu = initial_value(old_law, new_rows)
+    new = initial_value(new_law, new_rows)
+    return {'schema': 'ndu.initial-U.downstream-and-reweighting.v1',
+            'old_nu': old_law, 'new_nu': new_law, 'old_rows': old_rows, 'new_rows': new_rows,
+            'old_U': old, 'fixed_old_nu_new_rows': fixed_old_nu, 'new_U': new,
+            'downstream_effect': X.interval_sub(fixed_old_nu['value'],old['value']),
+            'initial_reweighting_effect': X.interval_sub(new['value'],fixed_old_nu['value']),
+            'total_change': X.interval_sub(new['value'],old['value']),
+            'identity': 'new-old=(fixed_old_nu_new-old)+(new-fixed_old_nu_new)',
+            'interval_terms_share_the_same_middle_quantity': True,
+            'not_a_claim_of_generation_quality_from_U_alone': True}
