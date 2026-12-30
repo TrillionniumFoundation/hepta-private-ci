@@ -721,3 +721,6 @@ mod current_view;
 
 #[path = "owner_manifest_record_tests.rs"]
 mod manifest_record;
+
+#[path = "owner_dependency_view_tests.rs"]
+mod dependency_view;
