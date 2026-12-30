@@ -270,3 +270,119 @@ block increment(ns:readbuf,no:mutbuf,np:u64,nreason:u64,na:u64,nav:u64,nstatus:u
 # HIA block parameter identifiers in the qualified native source.
 # hia/agent_run_start_cancel.hepta:546 sha256 f3abeefccb2d84fb2ed340f07a4166f42d6b15ce5229362511af17e850bde395
   v320:u32 = call(ns,no,nstatus,np,v319,nreason,na,nav,nd) {"function":"emit"}
+
+# research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md
+# Boston University author URL; preserve the exact citation.
+Duffie and Epstein (1992), *Stochastic Differential Utility*, Econometrica 60(2), 353–394；作者公开刊出稿：https://people.bu.edu/lepstein/files-research/SDU1992.pdf 。文中的递归效用、适定性和连续时间动态规划提供背景，项目新算子的推导单独给出。
+
+# research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/CONDITIONAL_NDU_OPERATOR_V1_ZH.md
+# Boston University author URL; preserve the exact citation.
+递归效用及其Markov条件下的HJB表征具有既有基础：Duffie–Epstein（1992），*Stochastic Differential Utility*, Econometrica 60(2),353–394，[作者公开论文](https://people.bu.edu/lepstein/files-research/SDU1992.pdf)。本文三个命题针对项目平方根方差/log-cosh算子直接推导。当前有限law、持久化、固定模型梯度结果不替代状态充分性、条件核与多阶段学习的实际验证。
+
+# research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/independent_review/INDEPENDENT_REVIEW_V1.json
+# Verbatim independent review with mathematical O(h^2) notation; preserve its recorded text.
+      "detail": "The stated2d atoms have mean0 and covarianceI. Uniform Taylor expansion gives the local drift and variance limits for smooth periodic tests. Nonnegative, value-independent interpolation preserves monotonicity; interpolation perturbations ofO(h^2) yield normalizedO(h^2/delta), so h^2/delta->0 is sufficient. The text correctly does not assert general reset/state-constraint convergence from this example. The eventual full boundary/comparison and scheme-domain hypotheses still have to be checked."
+
+# research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/independent_review/INDEPENDENT_REVIEW_V1.json
+# Boston University author URL; preserve the exact citation.
+      "url": "https://people.bu.edu/lepstein/files-research/SDU1992.pdf",
+
+# research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/actual_colab_v1/sources/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/qualification_negatives.py
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+        ("physical_budget_overflow", lambda: owner.admit_batch("negative-overflow", [(current, "negative:oc", "dispatch", Cost()), (text, "negative:ot", "initialize", Cost(dense_macs=contract.FULL_PHYSICAL_COST[0] + 1))]), None),
+
+# research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/UPSTREAM_README.md
+# Verbatim upstream dataset documentation; preserve the retained source bytes.
+- **C#/.NET.** The FSDD dataset can be used in .NET applications using the [FreeSpokenDigitsDataset class](http://accord-framework.net/docs/html/T_Accord_DataSets_FreeSpokenDigitsDataset.htm) included withing the Accord.NET Framework. A basic example on how to perform spoken digits classification using audio MFCC features can be found [here](http://accord-framework.net/docs/html/T_Accord_Audition_BagOfAudioWords.htm).
+
+# research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_gradients.py
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+                            du,dout,dy,di,_ = forward_value(adapter,kind,source,target,lengths,evidence,label)
+
+# research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_gradients.py
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+                        readouts[suffix] = readout_copy(du,dout,dy,di)
+
+# research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_gradients.py
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+                du,dout,dy,di,_ = forward_value(adapter,kind,modified,target,lengths,evidence,mode+"."+name)
+
+# research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_gradients.py
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+            observed = readout_copy(du,dout,dy,di)
+
+# research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction/ATTRIBUTION.md
+# Author surname in the retained dataset attribution.
+Credit: Federico Perazzi, Jordi Pont-Tuset, Brian McWilliams, Luc Van Gool, Markus Gross and Alexander Sorkine-Hornung, *A Benchmark Dataset and Evaluation Methodology for Video Object Segmentation*, CVPR 2016. The package README is retained unchanged as UPSTREAM_README.md, SHA256 `a99c97a7c801aae2722f18d503baaffaa073c4161138bccbc8d76429f9c0f0a7`.
+
+# research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction/UPSTREAM_README.md
+# Author surname in the retained dataset attribution.
+                   Luc Van Gool and
+
+# research/ndu_portfolio_continuation_20261229/natural_inputs/video_source_inventory/fetch_davis_directory.py
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+        signature,version,needed,flags,method,mtime,mdate,crc,csize,usize,nlen,elen,clen,disk,internal,external,local=fields
+
+# research/ndu_portfolio_continuation_20261229/natural_inputs/video_source_inventory/fetch_davis_directory.py
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+        end=offset+46+nlen+elen+clen
+
+# research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/review/audit_completion_actual_v1.py
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+        nd=summary["full_values_in_declared_cu"]["native_ndu"]
+
+# research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/review/audit_completion_actual_v1.py
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+            bounds=[math.nextafter(nd[0]-other[1],-math.inf), math.nextafter(nd[1]-other[0],math.inf)]
+
+# research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/review/audit_completion_actual_v1.py
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+            full_native_interval=nd,all_comparisons=summary["comparisons"],offline_audit_work=solution["work"]))
+
+# research/hcsn_continuation_20261228/editing/results/pocket4_v1/COLLECTION_LOG.json
+# Verbatim truncated transport diagnostic in a saved observation.
+      "known_error": "Unexpected token 'r': non-JSON tool response began 'remote hel...'. The failed parser did not persist the returned batch; byte identities are unchanged."
+
+# research/hcsn_rollover_theta_20261229/OBSERVABLE_READOUT_REVIEW_ZH.md
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+**成本：** 对 \(n\ge d\)，薄 SVD 的主要规模是 \(O(nd^2)\)，输出乘法是 \(O(nVd)\)，还要持有 \(nV\) 个完整概率观察和 \(Vd\) 个读出参数。特征生成、完整分布获取、数值重算和实际复演都应计入与 BP 比较的成本。
+
+# research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/checkpoint_ablation.py
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+    alo, ahi, ashape = ranges["model.act_head.2.A"]
+
+# research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/checkpoint_ablation.py
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+    act_a = np.frombuffer(raw[alo:ahi], dtype="<f4").reshape(ashape)
+
+# research/cell_system_review_20261229/ARCHITECTURE_AND_RSI.md
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+下面给出数值状态误差影响动作的一个条件性桥梁。对有限动作集合，设真实分数为 `Q(s,a)`，实现分数为 `Qhat(shat,a)`。假设在明确的状态域内，每个动作的 Q 对状态具有共同的无穷范数 Lipschitz 常数 L，且实现近似满足统一误差 δ。若 `||shat-s||_inf <= epsilon`，则三角不等式直接给出
+
+# research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/sharp/SUPPLEMENTARY_ANALYSIS_PLAN.md
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+   `Enew <= ceildiv(Eold + d*F*ceildiv(J,2F), 1+d)`。
+
+# research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/sharp/SUPPLEMENTARY_ANALYSIS_PLAN.md
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+   `max(Enew−S_sharp,0) <= (z+d*F*(z//(2F)))//(1+d)`。
+
+# research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/sharp/SUPPLEMENTARY_ANALYSIS_PLAN.md
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+3. 超额收缩：检查 `4*max(Enew−S_sharp,0) <= 3*z`。
+
+# research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/sharp/SUPPLEMENTARY_ANALYSIS_PLAN.md
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+event 6 的 Enew=7F/2、错误界=3F+1、gap=F/2−1。
+
+# research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/sharp/check_sharp_supplement.py
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+            p.need(min(slacks) >= 0, f"{case.name}: sharp local failure event={event} node={i} dt={d} Eold={E} J={J} Enew={new} slacks={slacks}")
+
+# research/ndu_portfolio_audit_20261228/METHOD_ZH.md
+# Boston University author URL; preserve the exact citation.
+提供连续时间消费与投资控制的经典结构；[Duffie–Epstein，Econometrica，1992](https://people.bu.edu/lepstein/files-research/SDU1992.pdf)
+
+# experiments/multimodal_output_portfolio/dirichlet_joint_20261228/THEORY_ZH.md
+# Mathematical notation, typed identifier or recorded test label; not English prose.
+\log E_n(q)=nD(p\Vert q)+\log E_n(p),\qquad
