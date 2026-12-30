@@ -1,0 +1,43 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_fact_world
+fn support(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(check)
+block check(src:readbuf,dst:mutbuf)
+  sl:usize = buffer.len(src)
+  dl:usize = buffer.len(dst)
+  z:usize = const() {"value":0}
+  mask:usize = const() {"value":7}
+  bits:usize = bit.and(dl,mask)
+  aligned:bool = compare.eq(bits,z)
+  nonzero:bool = compare.gt(dl,z)
+  n:usize = const() {"value":5}
+  size:usize = int.mul.checked(dl,n)
+  equal:bool = compare.eq(size,sl)
+  a:bool = bool.and(aligned,nonzero)
+  ok:bool = bool.and(a,equal)
+  branch ok loop(src,dst,z,z,dl) bad()
+block loop(s:readbuf,d:mutbuf,at:usize,out:usize,limit:usize)
+  stride:usize = const() {"value":8}
+  j:usize = int.add.checked(at,stride)
+  k:usize = int.add.checked(j,stride)
+  l:usize = int.add.checked(k,stride)
+  m:usize = int.add.checked(l,stride)
+  next:usize = int.add.checked(m,stride)
+  one:u64 = buffer.load.u64.le(s,at)
+  two:u64 = buffer.load.u64.le(s,j)
+  three:u64 = buffer.load.u64.le(s,k)
+  four:u64 = buffer.load.u64.le(s,l)
+  guard:u64 = buffer.load.u64.le(s,m)
+  left:u64 = bit.and(one,two)
+  right:u64 = bit.and(three,four)
+  allowed:u64 = bit.and(left,right)
+  hit:u64 = bit.and(allowed,guard)
+  _ = buffer.store.u64.le(d,out,hit)
+  newout:usize = int.add.checked(out,stride)
+  more:bool = compare.lt(newout,limit)
+  branch more loop(s,d,next,newout,limit) done()
+block bad()
+  err:u32 = const() {"value":1}
+  ret(err)
+block done()
+  result:u32 = const() {"value":0}
+  ret(result)
+end
