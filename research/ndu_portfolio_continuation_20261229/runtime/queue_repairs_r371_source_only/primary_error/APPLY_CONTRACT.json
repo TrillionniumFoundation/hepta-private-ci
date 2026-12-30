@@ -1,0 +1,35 @@
+{
+  "schema": "r355.queue-repair-apply-contract.v1",
+  "base_commit": "fc44989916a2832869db235845924ad403825b2d",
+  "prerequisite": "exact fixed source closure; no shared production checkout mutation",
+  "files": [
+    {
+      "path": "codex-rs/ext/queue/src/service.rs",
+      "mode": "100644",
+      "before": {
+        "git_blob": "55a7636525b629027396f1e53e66e9f6095ba428",
+        "bytes": 81745,
+        "sha256": "f2c89ffe27e4b9fa1adb8874ea2a84e6f4c257c163df036272edf319a56ae0bc"
+      },
+      "after": {
+        "bytes": 82276,
+        "sha256": "c9f0124124c2fa1cd2ed35bfb5b5287c0d0293b65e4fd5b1e57d5948d0cd60a7"
+      }
+    },
+    {
+      "path": "codex-rs/ext/queue/tests/queue_service.rs",
+      "mode": "100644",
+      "before": {
+        "git_blob": "b240797319b11a858614656b20f8b80bc58d0330",
+        "bytes": 112770,
+        "sha256": "7cb0aac791ee72994a433da90197518dfe565ecdda87e25ca3dda0ff6e64856a"
+      },
+      "after": {
+        "bytes": 117891,
+        "sha256": "cf04f10dbf15f10eddcfce2434f00836c7aca28635fe4bb37f4959f330e544d3"
+      }
+    }
+  ],
+  "root_is_only_dispatcher": true,
+  "no_dependency_lock_features_or_approval_changes": true
+}

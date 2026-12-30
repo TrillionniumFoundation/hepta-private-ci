@@ -1,0 +1,35 @@
+{
+  "schema": "r355.queue-normal-gates-source-plan.v1",
+  "status": "UNRUN",
+  "working_directory": "Root-selected isolated fixed checkout/codex-rs",
+  "ordered_commands": [
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-queue-extension"
+    ],
+    [
+      "just",
+      "fix",
+      "-p",
+      "codex-queue-extension"
+    ],
+    [
+      "just",
+      "fmt"
+    ]
+  ],
+  "capture_after_fmt": true,
+  "tests_after_fix_or_fmt": false,
+  "normal_test_profile": "local via original justfile; full selected crate without added filters",
+  "rust_toolchain": "1.96.0",
+  "normal_timeouts_retries": "unaltered .config/nextest.toml",
+  "new_test_names": [
+    "exact_dispatch_retains_rollout_and_release_failures",
+    "exact_dispatch_keeps_original_rollout_error_when_release_succeeds"
+  ],
+  "source_only_new_tests": 2,
+  "actual_test_runs": 0,
+  "prior_result_inheritance": false
+}
