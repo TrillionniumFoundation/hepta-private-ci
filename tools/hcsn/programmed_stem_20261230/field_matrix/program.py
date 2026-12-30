@@ -1,0 +1,141 @@
+"""Emit HIA v9, direct checked multi-hop Boolean propagation over three sparse weight arrays."""
+from pathlib import Path
+import hashlib,sys
+D=Path(__file__).resolve().parent
+OLD=D.parent/'policy_native'
+def sha(x):return hashlib.sha256(x).hexdigest()
+if sha((OLD/'emit.py').read_bytes())!='27e730bbdc1a15680a146588702d6608e0ec0569cfcbacdb726d68ee5ac8f5e8':
+    raise ValueError('builder mismatch')
+sys.path.insert(0,str(OLD))
+from emit import H
+MAX=49151
+FIRST=16
+SECOND=FIRST+MAX
+MARK=SECOND+MAX
+BITWORDS=(MAX+64)//64
+OUT=MARK+BITWORDS
+VALID=(1,2,3,4,5,6,7,8,9,11,12,13,17)
+class Program(H):
+    buf=('directory','rows','targets','scratch')
+    common=('root','vertices','nr','ne')
+    scan=('code','depth','front','other','active','index','amount','arcs')
+    shape=dict(init=('root','code'),start=common+('code',),
+               layer=common+('code','depth','front','other','active'),
+               source=common+scan,peek=common+scan+('p','end'),row=common+scan+('p','end'),
+               selectrow=common+scan+('z',),arcs=common+scan+('lo','hi'),arc=common+scan+('lo','hi'),
+               insert=common+scan+('lo','hi','dest'),next=common+scan,
+               finish=common+scan)
+    def ctx(self,block):
+        self.local={k:(k if block=='init' else block+'_'+k) for k in (*self.buf,*self.shape[block])}
+        params=[n+':'+('readbuf' if k in self.buf[:3] else 'mutbuf' if k=='scratch' else 'u64')
+                for k,n in self.local.items()]
+        self.block(block+'('+','.join(params)+')')
+    def j(self,block,**updates):
+        flow={**self.local,**updates}
+        return self.jump(block,*[flow[k] for k in (*self.buf,*self.shape[block])])
+    def param(self,*args):return tuple(self.local[k] for k in args)
+    def size(self,x):return self.conv(self.op('buffer.len',x,kind='usize'),'u64')
+    def move(self,block,**updates):self.push('  jump '+self.j(block,**updates))
+    def legal(self,z):
+        return self.union(self.intersect(self.cond('gt',z,0),self.cond('lt',z,10)),
+              self.union(self.intersect(self.cond('gt',z,10),self.cond('lt',z,14)),self.cond('eq',z,17)))
+    output_bytes=OUT*8
+    def begin(self):self.ctx('start')
+    def initialize_extra(self,w):pass
+    def gate(self,w,root,dest,fresh):return fresh
+    def emit(self):
+        self.lines[0]='hia-asm.v1 hepta.hia.program.v9 sparse_cinema'
+        self.push('fn walk(directory:readbuf,rows:readbuf,targets:readbuf,scratch:mutbuf,root:u64,code:u64) -> (u32) effects(read,write,trap) entry(init)')
+        self.ctx('init')
+        a,b,c,d=self.param(*self.buf)
+        root,z=self.param('root','code')
+        x,y,t,s=[self.size(q) for q in (a,b,c,d)]
+        n=self.minus(self.right(x,3),1)
+        nr=self.right(y,3)
+        ne=self.right(self.minus(t,6),1)
+        v=[self.mask(self.right(z,i*5),31) for i in range(3)]
+        good=self.intersect(self.cond('ge',x,16),self.cond('eq',self.mask(x,7),0),
+            self.cond('ge',y,8),self.cond('eq',self.mask(y,7),0),
+            self.cond('ge',t,8),self.cond('eq',self.mask(t,1),0),
+            self.cond('eq',s,self.output_bytes),self.cond('ge',MAX,n),self.cond('ge',n,root),
+            self.union(self.cond('eq',z,0),self.cond('gt',root,0)),self.cond('lt',z,32768))
+        for i,rel in enumerate(v):
+            good=self.intersect(good,self.union(self.legal(rel),self.cond('eq',self.right(z,i*5),0)))
+        self.branch(good,self.j('start',vertices=n,nr=nr,ne=ne))
+        self.begin()
+        w,root,z=self.param('scratch','root','code')
+        for i in range(11):self.write(w,i,0)
+        self.initialize_extra(w)
+        self.write(w,FIRST,root)
+        self.branch(self.cond('eq',z,0),'ok()',self.j('layer',depth=0,front=FIRST,other=SECOND,active=1))
+        self.ctx('layer')
+        w,depth,active=self.param('scratch','depth','active')
+        self.op('buffer.fill_range',w,self.offset(MARK),self.offset(BITWORDS),self.literal(0,'u8'),kind=None)
+        self.write(w,self.plus(depth,8),active)
+        self.move('source',index=0,amount=0,arcs=0)
+        self.ctx('source')
+        w,front,idx,directory,n,nr=self.param('scratch','front','index','directory','vertices','nr')
+        src=self.read(w,self.plus(front,idx))
+        # src is the input root or a previously checked endpoint.
+        bounds=self.read(directory,src)
+        p=self.mask(bounds,0xffffffff)
+        end=self.right(bounds,32)
+        self.branch(self.intersect(self.cond('ge',end,p),self.cond('ge',nr,end),
+            self.cond('ge',13,self.minus(end,p))),self.j('peek',p=p,end=end))
+        self.ctx('peek')
+        p,end=self.param('p','end')
+        self.branch(self.cond('lt',p,end),self.j('row'),self.j('next'))
+        self.ctx('row')
+        p,b,z=self.param('p','rows','code')
+        r=self.read(b,p)
+        self.branch(self.cond('eq',self.right(r,48),self.mask(z,31)),
+            self.j('selectrow',z=r),self.j('peek',p=self.plus(p,1)))
+        self.ctx('selectrow')
+        z,ne=self.param('z','ne')
+        lo=self.mask(z,0xffffff)
+        hi=self.mask(self.right(z,24),0xffffff)
+        self.branch(self.intersect(self.cond('ge',hi,lo),self.cond('ge',ne,hi)),
+                    self.j('arcs',lo=lo,hi=hi))
+        self.ctx('arcs')
+        lo,hi=self.param('lo','hi')
+        self.branch(self.cond('lt',lo,hi),self.j('arc'),self.j('next'))
+        self.ctx('arc')
+        lo,t,n=self.param('lo','targets','vertices')
+        byte=self.conv(self.times(lo,2),'usize')
+        dest=self.mask(self.op('buffer.load.u64.le',t,byte),65535)
+        self.branch(self.intersect(self.cond('gt',dest,0),self.cond('ge',n,dest)),self.j('insert',dest=dest))
+        self.ctx('insert')
+        root,w,dest,other,k,lo,arcs=self.param('root','scratch','dest','other','amount','lo','arcs')
+        cell=self.plus(MARK,self.right(dest,6))
+        bit=self.op('int.shl.checked',1,self.mask(dest,63))
+        previous=self.read(w,cell)
+        fresh=self.intersect(self.cond('eq',self.mask(previous,bit),0),self.cond('gt',self.xor(root,dest),0))
+        fresh=self.gate(w,root,dest,fresh)
+        self.write(w,cell,self.op('bit.or',previous,bit))
+        # Never overwrite a committed output. A duplicate goes into reserved header word 11.
+        self.write(w,self.select(fresh,self.plus(other,k),11),dest)
+        self.move('arcs',lo=self.plus(lo,1),amount=self.plus(k,self.select(fresh,1,0)),arcs=self.plus(arcs,1))
+        self.ctx('next')
+        idx,active=self.param('index','active')
+        more=self.plus(idx,1)
+        self.branch(self.cond('lt',more,active),self.j('source',index=more),self.j('finish'))
+        self.ctx('finish')
+        w,z,d,f,g,count,arcs=self.param('scratch','code','depth','front','other','amount','arcs')
+        self.write(w,0,count)
+        self.write(w,1,g)
+        self.write(w,self.plus(2,d),count)
+        self.write(w,self.plus(5,d),arcs)
+        after=self.right(z,5)
+        self.branch(self.intersect(self.cond('gt',count,0),self.cond('gt',after,0)),
+                    self.j('layer',code=after,depth=self.plus(d,1),front=g,other=f,active=count),'ok()')
+        self.block('ok()')
+        self.ret(0)
+        self.finish()
+def generate():
+    p=Program()
+    p.emit()
+    return ('\n'.join(p.lines)+'\n').encode('ascii')
+if __name__=='__main__':
+    dest=D/'walk.hepta'
+    if dest.exists():assert dest.read_bytes()==generate()
+    else:dest.write_bytes(generate())
