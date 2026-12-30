@@ -3,6 +3,7 @@ use std::time::Instant;
 use codex_hepta_agentd::{CurrentNativeQ24EncoderV1, NativeQ24EncoderBindingV1};
 use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;
 use codex_hepta_neuron::SharedEncoderRequestV1;
+use codex_hepta_memory::CognitiveStore;
 use codex_hepta_types::Digest32;
 use crate::neuron_microbatch::{NeuronBatchHeadResultV1, NeuronBatchHeadV1, NeuronFrozenFeatureV1,
     NeuronMicrobatchBackendV1, NeuronMicrobatchErrorV1};
@@ -15,6 +16,7 @@ pub(super) struct Backend<'s, 'a> {
     pub session: &'s mut CurrentNativeQ24EncoderV1<'a>,
     pub expected: &'s NativeQ24EncoderBindingV1,
     pub replay: &'s NativeReplayTurnV1,
+    pub source_owner: &'s CognitiveStore,
     pub request: &'s SharedEncoderRequestV1,
     pub kernel: &'s Kernel,
     pub identity: &'s SharedFeatureIdentityV2,
@@ -38,11 +40,12 @@ impl Backend<'_, '_> {
         // dispatch intent. Its waiting time never extends source/artifact expiry.
         self.work.authorized_backend_entries += 1;
         let began = Instant::now();
+        super::source::revalidate(self.source_owner, self.replay, self.deadline, self.work)?;
         let now = unix_ms()?;
-        require_live_source(self.replay, self.deadline, now)?;
         if self.session.current_binding(now)? != *self.expected {
             return Err(E::Binding("selected weights changed before physical projection"));
         }
+        super::source::revalidate(self.source_owner, self.replay, self.deadline, self.work)?;
         let now = unix_ms()?;
         require_live_source(self.replay, self.deadline, now)?;
         let values = self.kernel.evaluate(&self.request.input_features_q24, self.identity,
@@ -51,7 +54,7 @@ impl Backend<'_, '_> {
         if self.session.current_binding(now)? != *self.expected {
             return Err(E::Binding("selected weights changed after physical projection"));
         }
-        require_live_source(self.replay, self.deadline, unix_ms()?)?;
+        super::source::revalidate(self.source_owner, self.replay, self.deadline, self.work)?;
         Ok(vec![NeuronBatchHeadResultV1 {
             request_id: self.request.request_id.clone(), head_digest: self.kernel.digest(),
             // This explicitly declared encoder profile consumes only drive.

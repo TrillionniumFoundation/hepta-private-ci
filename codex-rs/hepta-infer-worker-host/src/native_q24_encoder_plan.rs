@@ -29,6 +29,7 @@ pub struct PreparedNativeQ24EncoderV1<'a> {
     pub(super) session: CurrentNativeQ24EncoderV1<'a>,
     pub(super) material: NativeQ24EncoderMaterialV1,
     pub(super) replay: NativeReplayTurnV1,
+    pub(super) source_owner: CognitiveStore,
     pub(super) request: SharedEncoderRequestV1,
     pub(super) plan: NeuronMicrobatchPlanV1,
     pub(super) runtime: NativeQ24EncoderRuntimeV1,
@@ -109,7 +110,8 @@ impl NativeReplayTurnV1 {
             return Err(E::Binding("material changed during original-source preparation"));
         }
         super::require_live_source(self, context.deadline_unix_ms, unix_ms()?)?;
-        Ok(PreparedNativeQ24EncoderV1 { session, material, replay: self.clone(), request, plan,
+        Ok(PreparedNativeQ24EncoderV1 { session, material, replay: self.clone(),
+            source_owner: source_owner.clone(), request, plan,
             runtime, kernel, identity, snapshot_digest, deadline: context.deadline_unix_ms })
     }
 }

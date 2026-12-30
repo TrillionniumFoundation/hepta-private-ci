@@ -20,6 +20,7 @@ pub enum NativeQ24EncoderErrorV1 {
     Projection(ProjectionErrorV1),
     Worker(NeuronMicrobatchErrorV1),
     Runtime(SequenceRuntimeErrorV1),
+    HostIo(std::io::Error),
 }
 impl fmt::Display for NativeQ24EncoderErrorV1 {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { write!(f, "{self:?}") }
@@ -31,7 +32,7 @@ impl std::error::Error for NativeQ24EncoderErrorV1 {
             Self::Artifact(e) => Some(e), Self::Source(e) => Some(e),
             Self::Replay(e) => Some(e), Self::Original(e) => Some(e),
             Self::Encoder(e) => Some(e), Self::Projection(e) => Some(e),
-            Self::Worker(e) => Some(e), Self::Runtime(e) => Some(e),
+            Self::Worker(e) => Some(e), Self::Runtime(e) => Some(e), Self::HostIo(e) => Some(e),
         }
     }
 }
@@ -54,6 +55,8 @@ conversion!(SequenceRuntimeErrorV1, Runtime);
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct NativeQ24EncoderWorkV1 {
     pub authorized_backend_entries: u64,
+    pub source_owner_checks: u64,
+    pub source_owner_elapsed_micros: u64,
     pub projection_invocations: u64,
     /// Upper bound for complete matrices entered; a rejected row can stop early.
     /// This is deliberately not an exact MAC measurement.

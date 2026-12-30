@@ -25,6 +25,7 @@ impl NativeQ24EncoderRuntimeV1 {
             Digest32::of_bytes(include_bytes!("native_q24_encoder_plan.rs")).as_array(),
             Digest32::of_bytes(include_bytes!("native_q24_encoder_kernel.rs")).as_array(),
             Digest32::of_bytes(include_bytes!("native_q24_encoder_backend.rs")).as_array(),
+            Digest32::of_bytes(include_bytes!("native_q24_encoder_source.rs")).as_array(),
             Digest32::of_bytes(include_bytes!("native_q24_encoder_runtime.rs")).as_array(),
         ]);
         let runtime_digest = Digest32::of_parts(&[

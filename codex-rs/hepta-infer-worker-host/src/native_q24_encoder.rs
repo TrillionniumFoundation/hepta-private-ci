@@ -20,6 +20,8 @@ mod kernel;
 mod plan;
 #[path = "native_q24_encoder_backend.rs"]
 mod backend;
+#[path = "native_q24_encoder_source.rs"]
+mod source;
 pub use error::{NativeQ24EncoderErrorV1, NativeQ24EncoderWorkV1};
 pub use runtime::NativeQ24EncoderRuntimeV1;
 pub use plan::{NativeQ24EncoderPlanContextV1, PreparedNativeQ24EncoderV1};
@@ -62,11 +64,11 @@ impl NativeQ24EncoderDriverV1<'_, '_> {
     pub fn execution_receipt(&self) -> Option<&NeuronMicrobatchExecutionV1> { self.execution.as_ref() }
 
     fn verify_current(&mut self, deadline: u64) -> Result<(), E> {
-        require_live_source(&self.prepared.replay, deadline, unix_ms()?)?;
+        source::revalidate(&self.prepared.source_owner, &self.prepared.replay, deadline, &mut self.work)?;
         if self.prepared.session.current_binding(unix_ms()?)? != *self.prepared.material.binding() {
             return Err(E::Binding("actual current weights/bundle/head changed"));
         }
-        require_live_source(&self.prepared.replay, deadline, unix_ms()?)
+        source::revalidate(&self.prepared.source_owner, &self.prepared.replay, deadline, &mut self.work)
     }
 
     fn execute(&mut self, request: &SharedEncoderRequestV1) -> Result<SharedEncoderOutputV1, E> {
@@ -83,6 +85,7 @@ impl NativeQ24EncoderDriverV1<'_, '_> {
             let p = &mut self.prepared;
             let mut backend = backend::Backend {
                 session: &mut p.session, expected: p.material.binding(), replay: &p.replay,
+                source_owner: &p.source_owner,
                 request: &p.request, kernel: &p.kernel, identity: &p.identity,
                 snapshot_digest: p.snapshot_digest, deadline, work: &mut self.work, failure: None,
             };
