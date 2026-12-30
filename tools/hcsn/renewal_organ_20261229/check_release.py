@@ -123,6 +123,24 @@ def check():
     require(q["exact_decisions"] == q["certified_vs_real_input_field"] == 1797 and
             q["correct"] == 1569 and 2*q["bound_max"] < q["gap_min"] and
             q["changed_vs_f32"] == q["changed_vs_f64"] == 0, "native readout")
+    joint = records["hia_joint"]
+    parent = records["weights/0.1B"]["tensors"]
+    require(all(sha(name) == val for name, val in joint["sources"].items()) and
+            joint["identity"]["tensor_file_sha256"] ==
+            {k:v["sha256"] for k,v in parent.items() if k != "ink.weight"}, "joint sources")
+    require(joint["recurrence"]["legacy_ten_trace_equal"] and
+            joint["recurrence"]["exact_active_words"] == 8 * 24 * 1024 * 1797 and
+            joint["q24_native"]["correct"] == 1569 and
+            joint["bridge"]["changed_q24_components_vs_no_layers"] == 1797*64 and
+            joint["comparisons"]["fp64_no_layers"]["changed_vs_joint"] == 0, "joint ablation")
+    speech = records["temporal_extra_result"]
+    require(speech["files_scored"] == 120 and speech["packets"] == 591 and
+            sha("temporal_extra.py") == speech["source_sha256"] and
+            sha("temporal_extra_index.json") == speech["index_sha256"], "FSDD")
+    redraw = records["redraw"]["arms"]
+    require(redraw["targeted"]["reads"] == redraw["random"]["reads"] == 3603 and
+            [redraw[k]["correct"]["32"] for k in ("single","identical","targeted","random","three")]
+            == [0,0,29,6,28] and records["redraw_variation"]["first_draw_native_check"], "redraw")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and

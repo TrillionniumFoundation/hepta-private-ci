@@ -46,7 +46,7 @@ $$
 按输入标识中的固定提交准备 FSDD 目录，使其下含 `recordings/`。将程序和输入标识放在同一目录，用新结果路径运行。
 
 ```sh
-OPENBLAS_NUM_THREADS=1 python3 temporal_extra.py /path/to/fsdd replay.json
+OPENBLAS_NUM_THREADS=1 python3 temporal_extra.py /path/to/fsdd "$OUT/replay.json"
 ```
 
 冻结程序 SHA-256 为 `27519e7cca911019591f9ede4103b15e9871faab289a3401db92d45c5ef359f8`，输入标识 SHA-256 为 `9852481557faeab150a3e12024b8689f2ca7bbe71d3020c6915c2bf66b783d15`。程序逐项核对音频、计算波形摘要并报告原始误差。不同 NumPy 实现的浮点末位可能变化。

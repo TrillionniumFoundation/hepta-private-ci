@@ -1,0 +1,200 @@
+{
+  "backend": "hia-direct-native-linux-x86_64",
+  "calls": 50216,
+  "aggregation_calls": 14376,
+  "decimal_calls": 35840,
+  "pair_seed": 122930,
+  "random_seed": 122931,
+  "index_sha256": "2a3a930c9a63e15cc5caa791d2275548d1eff86cda76ee9dc58d3d5ea17a42ec",
+  "association": "label-conditioned simulator only",
+  "unique_extra_rows": 3594,
+  "queries": 903,
+  "queried_base_errors": 227,
+  "totals": {
+    "1": 1797,
+    "2": 898,
+    "4": 449,
+    "8": 224,
+    "16": 112,
+    "32": 56
+  },
+  "proof": {
+    "three": {
+      "input_sha256": "fec764bd7cb8c7f084b3670803cb44897284aa0fb708266819c69a35c9b7b69a",
+      "max_abs_err": 2.682209014892578e-07,
+      "certified": 1797,
+      "different": 0
+    },
+    "identical": {
+      "input_sha256": "762756b819eea231df23699c24ff93bf3b470f095dc08069e1dbf62813bf9538",
+      "max_abs_err": 2.086162567138672e-07,
+      "certified": 1797,
+      "different": 0
+    },
+    "spatial": {
+      "input_sha256": "ffce16bc63f1389639851b4ba81e78af21171f1d437cb24524a5032c0d76acfc",
+      "max_abs_err": 2.682209014892578e-07,
+      "certified": 1797,
+      "different": 0
+    },
+    "mispaired": {
+      "input_sha256": "ab81d693fcab154a3a57cc5ee423e01dab9496c0bbf1e09ad3eccbcddd026c55",
+      "max_abs_err": 2.682209014892578e-07,
+      "certified": 1797,
+      "different": 0
+    }
+  },
+  "arms": {
+    "single": {
+      "reads": 1797,
+      "correct": {
+        "1": 1569,
+        "2": 683,
+        "4": 264,
+        "8": 77,
+        "16": 9,
+        "32": 0
+      },
+      "won": 0,
+      "lost": 0,
+      "changed": 0,
+      "prediction_sha256": "e594fa2b97c8d8b5151b9dfefd7c41c555d5abf99388be72ccfb23a7014c3219"
+    },
+    "identical": {
+      "reads": 5391,
+      "correct": {
+        "1": 1569,
+        "2": 683,
+        "4": 264,
+        "8": 77,
+        "16": 9,
+        "32": 0
+      },
+      "won": 0,
+      "lost": 0,
+      "changed": 0,
+      "prediction_sha256": "e594fa2b97c8d8b5151b9dfefd7c41c555d5abf99388be72ccfb23a7014c3219"
+    },
+    "two": {
+      "reads": 3594,
+      "correct": {
+        "1": 1736,
+        "2": 839,
+        "4": 393,
+        "8": 171,
+        "16": 64,
+        "32": 15
+      },
+      "won": 187,
+      "lost": 20,
+      "changed": 222,
+      "prediction_sha256": "308cfcfe621d455bf86f1b5c6127227eadb8c108d269622ec3e12c489cc7d4b1"
+    },
+    "three": {
+      "reads": 5391,
+      "correct": {
+        "1": 1763,
+        "2": 864,
+        "4": 415,
+        "8": 191,
+        "16": 80,
+        "32": 28
+      },
+      "won": 207,
+      "lost": 13,
+      "changed": 225,
+      "prediction_sha256": "b157d97883bd2271ab225051e52035254612cab9c9ad586b62991e05a6a7918f"
+    },
+    "mean": {
+      "reads": 5391,
+      "correct": {
+        "1": 1763,
+        "2": 864,
+        "4": 415,
+        "8": 191,
+        "16": 80,
+        "32": 28
+      },
+      "won": 207,
+      "lost": 13,
+      "changed": 225,
+      "prediction_sha256": "b157d97883bd2271ab225051e52035254612cab9c9ad586b62991e05a6a7918f"
+    },
+    "vote": {
+      "reads": 5391,
+      "correct": {
+        "1": 1721,
+        "2": 823,
+        "4": 376,
+        "8": 156,
+        "16": 55,
+        "32": 13
+      },
+      "won": 165,
+      "lost": 13,
+      "changed": 179,
+      "prediction_sha256": "b155ae4a8643057bcfd99dd249de0db51d60a9467ded4c6d48929d06004c7de5"
+    },
+    "spatial": {
+      "reads": 5391,
+      "correct": {
+        "1": 1763,
+        "2": 864,
+        "4": 415,
+        "8": 191,
+        "16": 80,
+        "32": 28
+      },
+      "won": 207,
+      "lost": 13,
+      "changed": 225,
+      "prediction_sha256": "b157d97883bd2271ab225051e52035254612cab9c9ad586b62991e05a6a7918f"
+    },
+    "targeted": {
+      "reads": 3603,
+      "correct": {
+        "1": 1765,
+        "2": 866,
+        "4": 417,
+        "8": 193,
+        "16": 82,
+        "32": 29
+      },
+      "won": 206,
+      "lost": 10,
+      "changed": 221,
+      "prediction_sha256": "ea2af80e8ce939888c19b2182e0e6957e28de5e09cf998d1862a4cc96f2fea3b"
+    },
+    "random": {
+      "reads": 3603,
+      "correct": {
+        "1": 1673,
+        "2": 777,
+        "4": 339,
+        "8": 130,
+        "16": 38,
+        "32": 6
+      },
+      "won": 111,
+      "lost": 7,
+      "changed": 119,
+      "prediction_sha256": "68a5b33ff00a10a6843f790a69f78d8f1a9d9efc7fe712e70f6a4c24d15f4619"
+    },
+    "mispaired": {
+      "reads": 5391,
+      "correct": {
+        "1": 317,
+        "2": 32,
+        "4": 1,
+        "8": 0,
+        "16": 0,
+        "32": 0
+      },
+      "won": 29,
+      "lost": 1281,
+      "changed": 1481,
+      "prediction_sha256": "4609ba2e410e0953b61531a87e77bee22cb236417ece016969c0c986c1fb71c9"
+    }
+  },
+  "scope": "Reused observations, paired synthetic redraw, no new generalization claim."
+}
