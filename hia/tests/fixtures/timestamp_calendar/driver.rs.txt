@@ -1,0 +1,132 @@
+use std::io::BufRead as CalendarBufRead;
+use std::io::Write as CalendarWrite;
+
+#[cfg(feature = "hia-native")]
+static CALENDAR_NATIVE_CALLS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+#[cfg(feature = "hia-native")]
+unsafe extern "C" {
+    fn __real_codex_hia_timestamp_calendar(
+        source: *const u8,
+        source_len: u64,
+        output: *mut u8,
+        output_len: u64,
+        workspace: *mut u8,
+        workspace_len: u64,
+    ) -> u64;
+}
+
+#[cfg(feature = "hia-native")]
+#[unsafe(no_mangle)]
+unsafe extern "C" fn __wrap_codex_hia_timestamp_calendar(
+    source: *const u8,
+    source_len: u64,
+    output: *mut u8,
+    output_len: u64,
+    workspace: *mut u8,
+    workspace_len: u64,
+) -> u64 {
+    CALENDAR_NATIVE_CALLS.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    // SAFETY: The production borrowed bridge supplied these same six arguments.
+    unsafe {
+        __real_codex_hia_timestamp_calendar(
+            source,
+            source_len,
+            output,
+            output_len,
+            workspace,
+            workspace_len,
+        )
+    }
+}
+
+fn calendar_native_calls() -> u64 {
+    #[cfg(feature = "hia-native")]
+    {
+        CALENDAR_NATIVE_CALLS.load(std::sync::atomic::Ordering::SeqCst)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        0
+    }
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let args: Vec<_> = std::env::args_os().collect();
+    assert_eq!(args.len(), 4, "input, full responses and observations");
+    assert_eq!(usize::BITS, 64);
+    assert!(cfg!(target_os = "linux"));
+    let inputs = std::io::BufReader::new(std::fs::File::open(&args[1])?);
+    let mut results = std::io::BufWriter::new(
+        std::fs::File::options()
+            .write(true)
+            .create_new(true)
+            .open(&args[2])?,
+    );
+    let mut observations = std::io::BufWriter::new(
+        std::fs::File::options()
+            .write(true)
+            .create_new(true)
+            .open(&args[3])?,
+    );
+    let mut cases = 0_u64;
+    let mut accepted = 0_u64;
+    let native = cfg!(feature = "hia-native");
+    for line in inputs.lines() {
+        let line = line?;
+        let columns: Vec<_> = line.split('\t').collect();
+        assert_eq!(columns.len(), 6);
+        let year: i32 = columns[0].parse()?;
+        let values: Vec<u32> = columns[1..]
+            .iter()
+            .map(|value| value.parse())
+            .collect::<Result<_, _>>()?;
+        let before = calendar_native_calls();
+        let value =
+            Timestamp::from_ymd_hms(year, values[0], values[1], values[2], values[3], values[4]);
+        assert_eq!(
+            calendar_native_calls() - before,
+            u64::from(native),
+            "each original constructor request, including None, calls the real native symbol once"
+        );
+        let (present, seconds, nanos) = value.map_or((0_u64, 0_i64, 0_u32), |value| {
+            (1, value.timestamp(), value.timestamp_subsec_nanos())
+        });
+        assert_eq!(nanos, 0);
+        assert_eq!(
+            calendar_native_calls() - before,
+            u64::from(native),
+            "observing the returned original Timestamp does not call calendar again"
+        );
+        let words = [
+            1,
+            1,
+            year as i64 as u64,
+            u64::from(values[0]),
+            u64::from(values[1]),
+            u64::from(values[2]),
+            u64::from(values[3]),
+            u64::from(values[4]),
+            present,
+            seconds as u64,
+            u64::from(nanos),
+            0,
+        ];
+        for word in words {
+            results.write_all(&word.to_le_bytes())?;
+        }
+        writeln!(observations, "{cases}\t{present}\t{seconds}\t{nanos}")?;
+        cases += 1;
+        accepted += present;
+    }
+    results.flush()?;
+    observations.flush()?;
+    let refused = cases - accepted;
+    assert_eq!((cases, accepted, refused), (858205, 422452, 435753));
+    let native_calls = calendar_native_calls();
+    assert_eq!(native_calls, if native { cases } else { 0 });
+    println!(
+        "timestamp_calendar_whole={{\"passed\":true,\"cases\":{cases},\"accepted\":{accepted},\"refused\":{refused},\"actual_constructor_calls\":{cases},\"native_calls\":{native_calls},\"native_counter_installed\":{native}}}"
+    );
+    Ok(())
+}

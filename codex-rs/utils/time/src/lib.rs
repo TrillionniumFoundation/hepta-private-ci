@@ -20,9 +20,13 @@ use time::OffsetDateTime;
 #[cfg(feature = "hia-native")]
 mod hia_native_timestamp_arithmetic;
 #[cfg(feature = "hia-native")]
+mod hia_native_timestamp_calendar;
+#[cfg(feature = "hia-native")]
 mod hia_native_timestamp_deadline;
 #[cfg(feature = "hia-native")]
 mod hia_native_timestamp_epoch;
+#[cfg(feature = "hia-native")]
+mod hia_native_timestamp_format;
 #[cfg(feature = "hia-native")]
 mod hia_native_timestamp_validation;
 
@@ -128,6 +132,7 @@ impl Timestamp {
         }
     }
 
+    #[cfg(not(feature = "hia-native"))]
     pub fn from_ymd_hms(
         year: i32,
         month: u32,
@@ -147,6 +152,18 @@ impl Timestamp {
             time::Date::from_calendar_date(year, time::Month::try_from(month).ok()?, day).ok()?;
         let datetime = date.with_hms(hour, minute, second).ok()?.assume_utc();
         Self::from_datetime(datetime)
+    }
+
+    #[cfg(feature = "hia-native")]
+    pub fn from_ymd_hms(
+        year: i32,
+        month: u32,
+        day: u32,
+        hour: u32,
+        minute: u32,
+        second: u32,
+    ) -> Option<Self> {
+        hia_native_timestamp_calendar::from_ymd_hms(year, month, day, hour, minute, second)
     }
 
     pub fn from_system_time(value: SystemTime) -> Option<Self> {
@@ -320,6 +337,7 @@ impl Timestamp {
 
     /// Format a supported calendar layout without a fallible runtime format
     /// string. Canonical RFC3339 formatting has separate precision controls.
+    #[cfg(not(feature = "hia-native"))]
     pub fn format_utc(&self, layout: UtcFormat) -> String {
         let calendar = self.calendar();
         let year = calendar.year();
@@ -350,6 +368,11 @@ impl Timestamp {
                 format!("{year}-{month:02}-{day:02}T{hour:02}-{minute:02}-{second:02}")
             }
         }
+    }
+
+    #[cfg(feature = "hia-native")]
+    pub fn format_utc(&self, layout: UtcFormat) -> String {
+        hia_native_timestamp_format::format_utc(*self, layout)
     }
 
     pub fn to_rfc3339(&self) -> String {
@@ -433,11 +456,17 @@ impl FromStr for Timestamp {
 }
 
 impl fmt::Display for Timestamp {
+    #[cfg(not(feature = "hia-native"))]
     fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {
         let canonical = self.to_rfc3339_opts(SecondsFormat::AutoSi, /*use_z*/ true);
         let (date, clock) = canonical.split_once('T').ok_or(fmt::Error)?;
         let clock = clock.strip_suffix('Z').ok_or(fmt::Error)?;
         write!(output, "{date} {clock} UTC")
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {
+        output.write_str(&hia_native_timestamp_format::display(*self))
     }
 }
 
@@ -461,6 +490,7 @@ struct Rfc3339 {
 }
 
 impl fmt::Display for Rfc3339 {
+    #[cfg(not(feature = "hia-native"))]
     fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {
         let datetime = self.timestamp.calendar();
         let year = datetime.year();
@@ -496,6 +526,15 @@ impl fmt::Display for Rfc3339 {
             _ => (),
         }
         output.write_str(if self.use_z { "Z" } else { "+00:00" })
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {
+        output.write_str(&hia_native_timestamp_format::rfc3339(
+            self.timestamp,
+            self.precision,
+            self.use_z,
+        ))
     }
 }
 

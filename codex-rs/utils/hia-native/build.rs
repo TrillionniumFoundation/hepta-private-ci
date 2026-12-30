@@ -19,6 +19,12 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_TIMESTAMP_EPOCH").is_some() {
         link_native("timestamp_epoch");
     }
+    if std::env::var_os("CARGO_FEATURE_TIMESTAMP_FORMAT").is_some() {
+        link_native("timestamp_format");
+    }
+    if std::env::var_os("CARGO_FEATURE_TIMESTAMP_CALENDAR").is_some() {
+        link_native("timestamp_calendar");
+    }
     if std::env::var_os("CARGO_FEATURE_MODEL_CACHE_FRESHNESS").is_some() {
         link_native("model_cache_freshness");
     }

@@ -16,6 +16,14 @@ from test_network_host_abi import native_inputs
 
 HERE = Path(__file__).resolve().parent
 EXTRA_SOURCE_PATHS = (
+    "hia/timestamp_calendar.hepta",
+    "codex-rs/utils/time/src/hia_native_timestamp_calendar.rs",
+    "codex-rs/utils/time/src/hia_native_timestamp_calendar_tests.rs",
+    "codex-rs/utils/hia-native/src/timestamp_calendar.rs",
+    "hia/timestamp_format.hepta",
+    "codex-rs/utils/time/src/hia_native_timestamp_format.rs",
+    "codex-rs/utils/time/src/hia_native_timestamp_format_tests.rs",
+    "codex-rs/utils/hia-native/src/timestamp_format.rs",
     "hia/timestamp_epoch.hepta",
     "codex-rs/utils/time/src/hia_native_timestamp_epoch.rs",
     "codex-rs/utils/time/src/hia_native_timestamp_epoch_tests.rs",

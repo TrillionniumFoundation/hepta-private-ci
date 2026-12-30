@@ -121,7 +121,8 @@ class PythonQualificationMode(unittest.TestCase):
         f"hia/tests/{entry}.py"
         for family in ("timestamp_validation", "timestamp_deadline",
                        "model_cache_freshness", "model_metadata_lookup",
-                       "timestamp_arithmetic", "timestamp_epoch")
+                       "timestamp_arithmetic", "timestamp_epoch",
+                       "timestamp_format", "timestamp_calendar")
         for entry in (f"{family}_common", f"{family}_raw", f"test_{family}_abi")
     )
 
