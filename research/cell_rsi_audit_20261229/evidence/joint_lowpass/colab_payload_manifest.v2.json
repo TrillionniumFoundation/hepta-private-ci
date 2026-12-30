@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.hcsn.joint-lowpass-colab-payload.v2",
+  "source_baseline": "14f3088db850d9e957c0adb6a6f9bb6471dfc3f4",
+  "profile": "fixed-hx-binary-readiness-normalized-lowpass-v1",
+  "input_profile": "bounded-lossless-binary64-v2",
+  "files": [
+    {
+      "path": "tools/hcsn/hx_feedback_admission_20261229_r2/model.py",
+      "sha256": "3a9e9b30dd006030c8cc89b680acd5b01426cbab2679bfcb38f09a14ee1594b2",
+      "bytes": 5131
+    },
+    {
+      "path": "tools/hcsn/hx_feedback_admission_20261229_r2/joint_lowpass_admission.py",
+      "sha256": "442183399aca8cc764c7a6ca3285f04ac18c80cee81eb0549409d6744741c563",
+      "bytes": 7251
+    },
+    {
+      "path": "tools/hcsn/hx_feedback_admission_20261229_r2/test_joint_lowpass_admission.py",
+      "sha256": "ca459cbffbacd92bb87be604a5fbaf70af92602f1c0a7c6a3944b0c2b1fb2324",
+      "bytes": 15200
+    },
+    {
+      "path": "tools/hcsn/hx_feedback_admission_20261229_r2/JOINT_LOWPASS_PROTOCOL.v1.json",
+      "sha256": "cb0b4714bf776417945c46090521cd27fae3ac04a3d0f5191af98023114e759e",
+      "bytes": 1602
+    },
+    {
+      "path": "tools/hcsn/hx_feedback_admission_20261229_r2/JOINT_LOWPASS_PROTOCOL.v2.json",
+      "sha256": "f0598ad5cd8355b7a120be21aedbab00879a93ad1d91d770f53c0b981ec4b92e",
+      "bytes": 2982
+    },
+    {
+      "path": "tools/hcsn/memory_feedback_20261229_r2/admission.py",
+      "sha256": "9bf28761f84546900aff5c05349c8b0825fed8ea263522639b8a653c4ae792ff",
+      "bytes": 3627
+    }
+  ],
+  "source_total_bytes": 35793,
+  "dependencies": [
+    "numpy",
+    "scipy"
+  ],
+  "python_argv": [
+    "-B",
+    "-m",
+    "unittest",
+    "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission",
+    "-v"
+  ],
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "expected_tests": 15,
+  "required_skips": 0,
+  "general_theory_dependency": {
+    "path": "tools/hcsn/memory_feedback_20261229_r2/admission.py",
+    "sha256": "9bf28761f84546900aff5c05349c8b0825fed8ea263522639b8a653c4ae792ff",
+    "source_commit": "14f3088db850d9e957c0adb6a6f9bb6471dfc3f4",
+    "scope": "One positive shared-bank acceptance cross-check at identical influence, rates and decay; the two admission domains are not asserted identical."
+  },
+  "local_evidence": {
+    "path": "research/cell_rsi_audit_20261229/evidence/joint_lowpass/local_v2/result.json",
+    "sha256": "1f1ab5a2f32541aab5d8ef992ead7a05035f06d16b8141ff11922058d738d12f",
+    "passed_methods": 15,
+    "skipped": 0,
+    "source_unchanged": true
+  },
+  "historical_v1": {
+    "manifest": "colab_payload_manifest.v1.json",
+    "manifest_sha256": "095e0b2e6f6370ee8acb133196efd5285017454c52106ea7bdd31a57c26dbde3",
+    "status": "Superseded after independent input-boundary failures. Preserved initial nine-test result is not final acceptance. No v1 cloud execution was authorized.",
+    "source_archive": "frozen_source_v1.json.gz",
+    "source_archive_sha256": "d3a17fe7dc556753f4a019508fed06b44447c9b2f746bc113004e3abeda2fa95",
+    "included_v1_protocol_scope": "Historical protocol identity only; execution and acceptance use v2."
+  },
+  "execution_policy": "Use a new runtime request ID after root verification; do not reuse the earlier 39-test execution or any historical qualification result. Record raw stdout/stderr, actual environment, exact test/skip counts and all file hashes before and after.",
+  "input_policy": "Repository source only, no private data or trained model input. Python namespace packages are preserved.",
+  "scope": "Fixed-HX binary-readiness normalized-lowpass common weighted L1 adapter, lossless binary64 input and bounded shape regressions, finite independent matrix/semigroup/generator checks and one upstream acceptance comparison. No rerun of upstream 5040 or historical 965. No raw theta, native HIA, production memory wiring, learning quality or RSI qualification."
+}

@@ -1,6 +1,8 @@
 """Independent numeric and byte-level checks of direct weight construction."""
 
+import copy
 import hashlib
+import importlib.util
 import io
 import json
 from pathlib import Path
@@ -9,7 +11,7 @@ import unittest
 
 import numpy as np
 
-from ..foundation_20261227.artifacts import CheckpointReader, verify_checkpoint, write_checkpoint
+from ..foundation_20261227.artifacts import ArtifactError, CheckpointReader, verify_checkpoint, write_checkpoint
 from .program import DirectProgram, FAMILIES, dct_basis, probe_matrix
 
 
@@ -96,6 +98,30 @@ class DirectConstructionTests(unittest.TestCase):
             METRICS["smoke_checkpoint_counts"] = manifest["counts"]
             METRICS["smoke_independent_stored_f32_hidden_bound"] = hidden_bound
             METRICS["smoke_manifest_sha256"] = hashlib.sha256((path / "manifest.json").read_bytes()).hexdigest()
+
+    @unittest.skipUnless(importlib.util.find_spec("torch"), "Torch unavailable locally")
+    def test_current_source_loads_and_legacy_source_checkpoint_is_rejected(self):
+        from .consumer import load_direct_stem
+
+        program = DirectProgram("smoke")
+        metadata = program.metadata()
+        legacy = copy.deepcopy(metadata)
+        source = legacy["source"]
+        source["normalized_sha256"]["model.py"] = source.pop("prior_normalized_model_sha256")
+        source.pop("consumer_profile")
+        source["normalization"] = "config.py unchanged; model.py only removes the future annotations import"
+        # Keep all tensor bytes and the current compiler identity equal so the
+        # old consumer-source declaration itself must cause rejection.
+        with tempfile.TemporaryDirectory(prefix="hcsn-source-revision-test-") as temp:
+            current_path, legacy_path = Path(temp) / "current", Path(temp) / "legacy"
+            write_checkpoint(current_path, program.specs, program.fill,
+                             metadata=metadata, max_chunk_bytes=4096)
+            write_checkpoint(legacy_path, program.specs, program.fill,
+                             metadata=legacy, max_chunk_bytes=4096)
+            _, receipt = load_direct_stem(current_path)
+            self.assertEqual(receipt["source"], metadata["source"])
+            with self.assertRaisesRegex(ArtifactError, "source or typed contract mismatch"):
+                load_direct_stem(legacy_path)
 
 
 def run_qualification(output):

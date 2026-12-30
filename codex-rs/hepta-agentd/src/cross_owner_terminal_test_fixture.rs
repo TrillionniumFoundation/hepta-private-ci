@@ -32,6 +32,7 @@ use codex_hepta_paths::HeptaFleetRoot;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 use std::collections::BTreeMap;
 use std::fs::File;
 use std::sync::Arc;
@@ -64,13 +65,33 @@ fn populate(
     signing: &Signing,
     label: &str,
     unit: u64,
+    action_ids: &[StableId],
 ) -> DatasetSnapshotReceiptV3 {
     sink.with_writer(|writer| {
         let mut predecessor = Digest32::ZERO;
-        for (action, value) in [("read", FixedQ32::ONE), ("abstain", FixedQ32::ZERO)] {
+        for (index, selected) in action_ids.iter().enumerate() {
+            let action = if selected.as_str() == "abstain" {
+                "abstain"
+            } else if index == 0 {
+                "read"
+            } else {
+                "alternate"
+            };
+            let value = if index == 0 {
+                FixedQ32::ONE
+            } else {
+                FixedQ32::ZERO
+            };
             let name = format!("{label}-{action}");
             let mut decision = owners::decision(&name);
-            decision.selected_candidate_id = id(action);
+            decision.candidate_ids = action_ids.to_vec();
+            decision.selected_candidate_id = selected.clone();
+            decision.completeness.candidates_digest = candidate_ids_digest_v2(action_ids);
+            decision.completeness.canonical_order_digest = candidate_order_digest_v2(action_ids);
+            decision.completeness.candidate_count = action_ids
+                .len()
+                .try_into()
+                .expect("bounded complete candidate set");
             let evidence = signing.sign(
                 LearningEvidenceRoleV1::Generator,
                 &decision_signing_payload_v2(&decision).expect("Decision payload"),
@@ -123,6 +144,16 @@ fn populate(
 
 impl Fixture {
     pub async fn new() -> Self {
+        Self::with_training_ids(id("native-qualified-state"), [id("read"), id("abstain")]).await
+    }
+
+    pub async fn with_training_ids(sensor_id: StableId, action_ids: [StableId; 2]) -> Self {
+        // Production Decision requires an explicit abstain candidate. Custom
+        // ranking actions add to that contract, and all actions get real rows.
+        let mut action_ids = action_ids.to_vec();
+        if !action_ids.contains(&id("abstain")) {
+            action_ids.push(id("abstain"));
+        }
         let temp_root = std::env::temp_dir()
             .canonicalize()
             .expect("canonical temporary root");
@@ -240,8 +271,8 @@ impl Fixture {
                 .1,
             1_000,
         );
-        let dataset_a = populate(&a, &sign_a, "training-a", 1);
-        let dataset_b = populate(&b, &sign_b, "evaluation-b", 1_000);
+        let dataset_a = populate(&a, &sign_a, "training-a", 1, &action_ids);
+        let dataset_b = populate(&b, &sign_b, "evaluation-b", 1_000, &action_ids);
         assert_ne!(
             dataset_a.snapshot.dataset_digest,
             dataset_b.snapshot.dataset_digest
@@ -292,11 +323,11 @@ impl Fixture {
             artifact_id: id("cross-owner-terminal"),
             producer_id: id("generator"),
             generation: Generation::new(2).expect("candidate generation"),
-            sensor_id: id("native-qualified-state"),
+            sensor_id,
             objective_digest: digest("native-objective"),
             run_snapshot_digest: digest("native-run-snapshot"),
             unit_profile_digest: digest("native-reward-units"),
-            action_ids: vec![id("read"), id("abstain")],
+            action_ids: action_ids.to_vec(),
             minimum_samples_per_action: 1,
         };
         let candidate = a

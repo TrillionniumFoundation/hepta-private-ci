@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.recurrent-protection.finite-alphabet.source-freeze.v1",
+  "source_base": "7fe83f1b372419ed3cf69f3e33bc6d4a9599c06c",
+  "expected_tests": 15,
+  "required_skips": 0,
+  "files": [
+    {
+      "path": "DERIVATION_ZH.md",
+      "bytes": 11312,
+      "sha256": "3fb589ed208c34092c26fcc256e9a72c118ab28a792a8977683deccd8b5a5e2e"
+    },
+    {
+      "path": "NEAR_INTEGRAL_SCOPE_ZH.md",
+      "bytes": 6013,
+      "sha256": "c2210b3a7092c6c09b38376751953d7f259a9fea128e22d0e5587d9669faeeed"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 3944,
+      "sha256": "0a71dc85b03db185e8cc48629e2a735d7f2f0851eb2f77da2389ae69d8488ce8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2398,
+      "sha256": "8376ba7e8fd89ae7bc6f748122a75ea239ef287dc71f131584d957ae9bafea32"
+    },
+    {
+      "path": "UPSTREAM_SOURCE_IDENTITY.json",
+      "bytes": 1297,
+      "sha256": "b642a839fec9618747ee63db4cd0085e799ea1f3d2e51f15a1383f2922d71e0d"
+    },
+    {
+      "path": "near_gap_analysis.py",
+      "bytes": 5339,
+      "sha256": "b5050589b2045d1d20f14583907e30ce31e8ea07423bd50ac6ace6f083b65556"
+    },
+    {
+      "path": "qualify.py",
+      "bytes": 5430,
+      "sha256": "64543aef8ce6063f702136068d4d612cb931acbcba68cccf1e07dafe945ec3fd"
+    },
+    {
+      "path": "reference.py",
+      "bytes": 9442,
+      "sha256": "c091e07833a909491faf8a350acf81895fe3a7ce6bf9839fb1cc21b9378df4df"
+    },
+    {
+      "path": "test_near_gap.py",
+      "bytes": 2527,
+      "sha256": "d9cff3b27708575537165191b1be3f26e4394e01673c4e32348cdb14f529010b"
+    },
+    {
+      "path": "test_reference.py",
+      "bytes": 10514,
+      "sha256": "26818a7d8ee00516d5cc3dc663247d83aa8e4c3330397daa20b66cbb0e5583a5"
+    },
+    {
+      "path": "upstream_snapshot/config.py",
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    },
+    {
+      "path": "upstream_snapshot/model.py",
+      "bytes": 13012,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    },
+    {
+      "path": "upstream_snapshot/qualification_reference.py",
+      "bytes": 7968,
+      "sha256": "2706550c967e750a0839fed435619afe2f11e21775b026d6b2a623abe0aab0e2"
+    },
+    {
+      "path": "witnesses.py",
+      "bytes": 1272,
+      "sha256": "751ef57aa5253b94f47c1a424b37a6a1c2d7cbd010583abde217058be8c0d9ca"
+    }
+  ],
+  "file_count": 14,
+  "total_source_bytes": 85322,
+  "requires": [
+    "numpy",
+    "scipy"
+  ],
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "research.cell_rsi_continuation_20261229.recurrent_protection_finite_alphabet_v1.qualify",
+    "--output",
+    "FRESH_OUTPUT_DIRECTORY"
+  ],
+  "scope": "Exact rational proof witnesses, independent short-word numerical checks, and a scalar near-integral scope correction; no actual Torch model, production installation, or RSI result."
+}

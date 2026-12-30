@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.cell-rsi.publication-pattern-review.v1",
+  "scope": "Named patterns over UTF-8 artifacts and standalone gzip payloads, plus explicit runtime receipt allowlists. Not universal secret detection. Inventory parts contain only repository paths, sizes and hashes, already checked before splitting.",
+  "files_checked": 97,
+  "patterns": [
+    "private_key",
+    "github_credential",
+    "aws_access_id",
+    "signed_url_secret",
+    "jwt_like"
+  ],
+  "matches": [],
+  "runtime_private_receipts_excluded": true,
+  "launch_nonce_removed_from_final_format_summary": true
+}

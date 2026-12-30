@@ -5,7 +5,7 @@ use crate::CellCheckpointV1;
 use crate::CellParentFenceReceiptV1;
 use crate::CellTemporalSplitFenceRequestV1;
 use crate::CellTemporalSplitGenesisV1;
-use crate::TemporalTraceConfigV2;
+use crate::CellTemporalSplitKernelV1;
 use crate::cell_fence::ParentFenceRecordV1;
 
 impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
@@ -32,7 +32,7 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
     }
 }
 
-impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
+impl<W: AnchorWitnessStore, K: CellTemporalSplitKernelV1> CellOwnerJournalV1<W, K> {
     /// Freeze one current source partition with one witnessed journal record.
     /// No pending admission may exist for that partition. Other partitions keep
     /// working, subject to the original shared storage/witness failure boundary.
@@ -43,8 +43,8 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
     /// host must inspect/retry the original source before claiming it is fenced.
     pub fn fence_split_genesis(
         &mut self,
-        request: CellTemporalSplitFenceRequestV1,
-    ) -> Result<(CellTemporalSplitGenesisV1, CellParentFenceReceiptV1), CellExecutionError> {
+        request: CellTemporalSplitFenceRequestV1<K>,
+    ) -> Result<(CellTemporalSplitGenesisV1<K>, CellParentFenceReceiptV1), CellExecutionError> {
         self.require_healthy()?;
         if request.expected_genesis_digest.is_zero() {
             return Err(CellExecutionError::InvalidInput);

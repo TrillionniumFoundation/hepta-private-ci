@@ -1,0 +1,239 @@
+{
+  "schema": "hepta.module-docs-existing-rust-scope-readback.v1",
+  "scope": "Read existing receipts/logs and compare saved hashes to current bytes; no Rust execution",
+  "records": [
+    {
+      "path": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/neuron-worker-v2.json",
+      "bytes": 329,
+      "sha256": "31e755ae365117316a0643353069172c63f8415bef6971d8ff8c2ff64d196422",
+      "receipt": {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "test",
+          "-p",
+          "codex-hepta-neuron",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "--test-threads",
+          "4",
+          "--retries",
+          "0"
+        ],
+        "exit_code": 100,
+        "elapsed_seconds": 149.01535352799692,
+        "source_manifest": "source-before-neuron-worker-v2.json"
+      }
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/focused-v1.json",
+      "bytes": 519,
+      "sha256": "848711fb49e821497d5ea3ef4b405c24618c0ec1db8095dbcc58e9a0a5e22f3c",
+      "receipt": {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "test",
+          "-p",
+          "codex-hepta-neuron",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "-p",
+          "codex-hepta-agentd",
+          "-E",
+          "test(cell_temporal_role_split_tests) or test(pending_result_recovers_after_sigkill) or test(cognitive_ranker_admission_tests)"
+        ],
+        "cwd": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source/codex-rs",
+        "source_manifest": "source-before-focused-v1.json",
+        "exit_code": 100,
+        "elapsed_seconds": 622.3273488849954
+      }
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/agentd-v4.json",
+      "bytes": 323,
+      "sha256": "ff77bd3aae91f06df66700a4506b275b2d82536a588b24f84627c714c4046bd3",
+      "receipt": {
+        "name": "agentd-v4",
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "test",
+          "-p",
+          "codex-hepta-agentd",
+          "--test-threads",
+          "4",
+          "--retries",
+          "0"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 155.61794022300455,
+        "source_unchanged": true,
+        "source_manifest": "source-before-final-v4.json"
+      }
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/worker-cli-prerequisite-v3.json",
+      "bytes": 447,
+      "sha256": "5a5f37c4e8c179f7b0e4a7fc48fd819175692e60845fdfd73c62cadaa96b4a80",
+      "receipt": {
+        "name": "worker-cli-prerequisite-v3",
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "test",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "-E",
+          "test(real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone)",
+          "--test-threads",
+          "4",
+          "--retries",
+          "0"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 37.248449954990065,
+        "source_unchanged": true,
+        "source_manifest": "source-before-final-v4.json"
+      }
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/neuron-worker-v2.log",
+      "bytes": 117498,
+      "sha256": "b670805d3207d9fa13d69819acbf278d49c67e1bf6fc2df4d25ec43cc4e47bef",
+      "selected_verification_lines": [
+        {
+          "line": 567,
+          "text": "    Starting 585 tests across 13 binaries"
+        },
+        {
+          "line": 680,
+          "text": "        FAIL [   0.016s] (113/585) codex-hepta-infer-worker-host native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone"
+        },
+        {
+          "line": 691,
+          "text": "    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s"
+        },
+        {
+          "line": 1171,
+          "text": "     Summary [ 113.470s] 585 tests run: 584 passed (2 slow), 1 failed, 0 skipped"
+        },
+        {
+          "line": 1172,
+          "text": "        FAIL [   0.016s] (113/585) codex-hepta-infer-worker-host native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone"
+        },
+        {
+          "line": 1173,
+          "text": "error: test run failed"
+        }
+      ]
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/agentd-v4.log",
+      "bytes": 84910,
+      "sha256": "be263c4506506fb6185469b2c3e0d3d60495fd551738b85a56974bc31fceb537",
+      "selected_verification_lines": [
+        {
+          "line": 718,
+          "text": "    Starting 342 tests across 23 binaries (6 tests skipped)"
+        },
+        {
+          "line": 1062,
+          "text": "     Summary [  40.229s] 342 tests run: 342 passed, 6 skipped"
+        }
+      ]
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/worker-cli-prerequisite-v3.log",
+      "bytes": 28327,
+      "sha256": "6644c708ec123e2ededcec279f3202df7052df12e2ec7387fc8d81e2267a9491",
+      "selected_verification_lines": [
+        {
+          "line": 562,
+          "text": "    Starting 1 test across 6 binaries (190 tests skipped)"
+        },
+        {
+          "line": 565,
+          "text": "     Summary [   0.563s] 1 test run: 1 passed, 190 skipped"
+        }
+      ]
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/source-after-fix-fmt-v1.json",
+      "bytes": 48926,
+      "sha256": "dac399c1bc7012a2cdc0ca2f7e982e54a0c004bfb9afe570268b4f503af2c908",
+      "manifest_path_counts": {
+        "hepta-neuron": 144,
+        "hepta-infer-worker-host": 66,
+        "hepta-agentd": 174
+      },
+      "matches_current_publication_bytes": true,
+      "mismatches": []
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/source-before-final-v4.json",
+      "bytes": 41412,
+      "sha256": "febca3ec9349504b60cb6deea9574c466cff0951cd6e8c886d0ff67236fce6f7",
+      "manifest_path_counts": {
+        "hepta-agentd": 138,
+        "hepta-infer-worker-host": 61,
+        "hepta-neuron": 128
+      },
+      "matches_current_publication_bytes": false,
+      "mismatches": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker_admission.rs",
+          "recorded": "aa144a48eec819b7ae126dcdf8e5a648f51ede9a69c031d715325e1682d405cd",
+          "current": "869ac241cc7891562a07b42bb41d895eedaa74b6a4a5ffe199df484405d60b72"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker_admission_tests.rs",
+          "recorded": "6f92a86b4e5a18d0164b2b875941f3d327ecf6c861d2a6130d9635b65c97cb14",
+          "current": "b7bc3f83c09d7606b86b7095c19f03bfb65bd8f57b4912475323f29ee0a01e6d"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker_currentness_tests.rs",
+          "recorded": "de449a74cdbbac47651e33c49aeaf07040e554e23d792120ca24829bcebeb314",
+          "current": "ddbe95c1e5c9cf1f8bc6696643ca2cc57eebdffda4a1784f8d57fb250966555d"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker_rollback_tests.rs",
+          "recorded": "0fa4b7ce9eb269295b0febcb26765af8b03969252be02649e9f8182daa287ab4",
+          "current": "b806da3032016176f9bba41e0ad4c38ec447d4a5869446e0618a65d2466347be"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+          "recorded": "1df528acb7dc1cae1c7dec872ab641df907691f6433aba0f9e59aa0e60e48576",
+          "current": "d7d236334629b59b0cb26746fee8ec8aafe933cc0e5383982f5038304b0842df"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_test_evaluation.rs",
+          "recorded": "cc881748024deb380f7269f0dd107ebfddf6690200d2de14414527e4a520e1a3",
+          "current": "a9f67e1bb49cba1a27f69bca19c3cc53e265fd1b25084d5e80ba9fc063dda366"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs",
+          "recorded": "d70c8087ea870968dd2c3e66de5853dadfb9858cb7054d76158d8ec4e687d51e",
+          "current": "ff7649e4a127848dd0d7fa677db1aeabe211f5cc1e2a9d09713eec34833f3245"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs",
+          "recorded": "ec87ccd8d9c2f692561753b18aa80571368010fce323e00111d7c00637745a36",
+          "current": "014fe47168f5ccd624b1dff9b6c3617026f4517849c4f300842139146196bc36"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_process_tests.rs",
+          "recorded": "3dd9c2392ca1ba20a7f86b36db7c2826bbf6adef4d4b75ea0e1f14fe0f939a8e",
+          "current": "3423ffb7231655b3af8a9522626199e426a5a45dcb9f993841a88dc692affae7"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_split_typed.rs",
+          "recorded": "7029c2019bf091e58d34ebc90a6653cbd50f8b02c1df72a08015ec53841048f3",
+          "current": "dcd7f3eeb486053b2abacd1af18bdf5866533d0e421da24ee1de9e29cd8c129b"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_temporal_role_split_tests.rs",
+          "recorded": "2ebfd9050f3b823bc31d797f60ca8e09c4c187362b412242d73b5f8929257549",
+          "current": "eabe5aa42a55636e94d37057658c2a6dcf1739ba4033d1416665fd744c4bb9db"
+        }
+      ]
+    }
+  ],
+  "new_Rust_tests": 0
+}

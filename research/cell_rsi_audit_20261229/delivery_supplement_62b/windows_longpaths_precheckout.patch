@@ -1,0 +1,71 @@
+diff --git a/.github/workflows/bazel.yml b/.github/workflows/bazel.yml
+--- a/.github/workflows/bazel.yml
++++ b/.github/workflows/bazel.yml
+@@ -255,6 +255,16 @@
+       deployment: false
+ 
+     steps:
++      - name: Enable Git long paths before checkout (Windows)
++        if: runner.os == 'Windows'
++        shell: pwsh
++        run: |
++          git config --global core.longpaths true
++          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
++          $gitLongPathsEnabled = git config --global --bool --get core.longpaths
++          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
++          if ($gitLongPathsEnabled -ne 'true') { throw 'Git long paths are not enabled' }
++
+       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+         with:
+           persist-credentials: false
+@@ -400,6 +410,16 @@
+       deployment: false
+ 
+     steps:
++      - name: Enable Git long paths before checkout (Windows)
++        if: runner.os == 'Windows'
++        shell: pwsh
++        run: |
++          git config --global core.longpaths true
++          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
++          $gitLongPathsEnabled = git config --global --bool --get core.longpaths
++          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
++          if ($gitLongPathsEnabled -ne 'true') { throw 'Git long paths are not enabled' }
++
+       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+         with:
+           persist-credentials: false
+@@ -504,6 +524,16 @@
+       deployment: false
+ 
+     steps:
++      - name: Enable Git long paths before checkout (Windows)
++        if: runner.os == 'Windows'
++        shell: pwsh
++        run: |
++          git config --global core.longpaths true
++          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
++          $gitLongPathsEnabled = git config --global --bool --get core.longpaths
++          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
++          if ($gitLongPathsEnabled -ne 'true') { throw 'Git long paths are not enabled' }
++
+       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+         with:
+           persist-credentials: false
+@@ -606,6 +636,16 @@
+       deployment: false
+ 
+     steps:
++      - name: Enable Git long paths before checkout (Windows)
++        if: runner.os == 'Windows'
++        shell: pwsh
++        run: |
++          git config --global core.longpaths true
++          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
++          $gitLongPathsEnabled = git config --global --bool --get core.longpaths
++          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
++          if ($gitLongPathsEnabled -ne 'true') { throw 'Git long paths are not enabled' }
++
+       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+         with:
+           persist-credentials: false

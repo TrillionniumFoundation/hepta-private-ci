@@ -1,0 +1,113 @@
+{
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "pull_request": 8852,
+  "head": "d81470eeff49325566d80e3533b829ec1c4b06c6",
+  "run_id": 52676501605,
+  "job_id": 163029648602,
+  "new_log_attempts": 1,
+  "new_log_observation": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+      }
+    ],
+    "isError": true
+  },
+  "steps": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Build EmbarkStudios/cargo-deny-action@82eb9f621fbc699dd0918f3ea06864c14cc84246",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run ./.github/actions/setup-ci-build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install Rust toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Check tracked RustSec advisory policy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run cargo-deny",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 7
+        },
+        {
+          "name": "Check for a clean worktree",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    },
+    "isError": false
+  },
+  "combined_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "statuses": []
+    },
+    "isError": false
+  },
+  "prior_record": {
+    "path": "continuation_ci_review/cargo_deny_log_unavailable.json",
+    "sha256": "24b6a3378115fb3d0d81c4dca78ac217e1d5e6cc372670264d5153ccd87f6c0a",
+    "prior_log_attempts": 3
+  },
+  "dedicated_annotations_reader_available": false,
+  "root_cause": "unknown: dedicated log connector returned Transport closed",
+  "confirmed_failure_step": 7,
+  "confirmed_failure_step_name": "Run cargo-deny",
+  "unsupported_endpoint_or_auth_workarounds": false,
+  "policy_changes_proposed": false
+}

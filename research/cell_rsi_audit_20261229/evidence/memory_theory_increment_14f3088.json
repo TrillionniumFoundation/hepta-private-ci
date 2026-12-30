@@ -1,0 +1,193 @@
+{
+  "schema": "hepta.cell-rsi.memory-theory-increment-readonly-review.v1",
+  "reviewer": "seven_cells_audit",
+  "fixed_upstream_commit": "14f3088db850d9e957c0adb6a6f9bb6471dfc3f4",
+  "method": "Read pinned Git blobs, inspect proof and oracle source, parse stored JSON and compare SHA256 identities. No checkout, model run, stochastic simulation, qualification entry point, or existing scientific grid was executed.",
+  "new_scientific_calls": 0,
+  "new_qualification_runs": 0,
+  "new_model_forward_calls": 0,
+  "new_backward_calls": 0,
+  "new_root_solves": 0,
+  "source_mutations_in_review": 0,
+  "pinned_document_sha256": {
+    "research/hcsn_continuation_20261229_r2/MEMORY_FEEDBACK_ZH.md": "ea9c21d1531197da03b1d8232db54d7b989cea1d779307be1cc892d25513b569",
+    "research/hcsn_continuation_20261229_r2/MEMORY_REGENERATION_ZH.md": "f192b913d592b15d281377bcf139c7bdf33830adc7886339301b29e4553caf35",
+    "research/hcsn_continuation_20261229_r2/MEMORY_REGENERATION_REVIEW_ZH.md": "4a39c2c0a77dadf85eff2ec09c2904905c8efac96fd60486bcf0a55234cef09d"
+  },
+  "preserved_qualification_records": {
+    "memory_feedback_v1": {
+      "path": "tools/hcsn/memory_feedback_20261229_r2/RESULTS.local.v1.json",
+      "sha256": "a3bb1f1f5a29523e4deb3944bd4d1f9743943cb4667942f3000d75226a7ad75b",
+      "recorded_check_count": 5040,
+      "independently_counted_check_rows": 5040,
+      "independently_counted_passed_rows": 5040,
+      "recorded_passed": true,
+      "recorded_elapsed_seconds": 5.20979841100052,
+      "source_identity": {
+        "PROTOCOL.json": {
+          "recorded_sha256": "02eb3cfe4d63d9650b73ccbd8eb37bc105db6f44045439d0b1474e817797471c",
+          "current_path": "tools/hcsn/memory_feedback_20261229_r2/PROTOCOL.json",
+          "current_sha256": "02eb3cfe4d63d9650b73ccbd8eb37bc105db6f44045439d0b1474e817797471c",
+          "matches_current": true
+        },
+        "admission.py": {
+          "recorded_sha256": "9bf28761f84546900aff5c05349c8b0825fed8ea263522639b8a653c4ae792ff",
+          "current_path": "tools/hcsn/memory_feedback_20261229_r2/admission.py",
+          "current_sha256": "9bf28761f84546900aff5c05349c8b0825fed8ea263522639b8a653c4ae792ff",
+          "matches_current": true
+        },
+        "oracles.py": {
+          "recorded_sha256": "6ce3dd4b77b736ec89bc72955ac598f45eac783b0b73ba13c8ffafe87ed55524",
+          "current_path": "tools/hcsn/memory_feedback_20261229_r2/oracles.py",
+          "current_sha256": "6ce3dd4b77b736ec89bc72955ac598f45eac783b0b73ba13c8ffafe87ed55524",
+          "matches_current": true
+        },
+        "qualify.py": {
+          "recorded_sha256": "785d5ed3468916ad6e14318a2df95ae62e76cfdba89a386e086d464086cbc64b",
+          "current_path": "tools/hcsn/memory_feedback_20261229_r2/qualify.py",
+          "current_sha256": "785d5ed3468916ad6e14318a2df95ae62e76cfdba89a386e086d464086cbc64b",
+          "matches_current": true
+        }
+      },
+      "science_execution_in_this_review": false
+    },
+    "memory_regeneration_original_v1": {
+      "path": "tools/hcsn/memory_regeneration_20261229_r2/RESULTS.local.v1.json",
+      "sha256": "85ac9b395c0a5db659a445d4f01c06341e353ca2d8317a9f2ca8f0bcdc02a851",
+      "recorded_check_count": 130,
+      "independently_counted_check_rows": 130,
+      "independently_counted_passed_rows": 130,
+      "recorded_passed": true,
+      "recorded_elapsed_seconds": 17.210441406000427,
+      "source_identity": {
+        "bounds.py": {
+          "recorded_sha256": "e872bf21c9afa65b9a7a20c9b755fb6e701919feaeac9d5ea3fa21c4a29c17cc",
+          "current_path": "tools/hcsn/memory_regeneration_20261229_r2/bounds.py",
+          "current_sha256": "73d8b88693e5a6f76b7c41395ecec38e0b8d80965c8085d3710002bc88e26c6f",
+          "matches_current": false,
+          "archive_path": "tools/hcsn/memory_regeneration_20261229_r2/archive_v1/bounds.py",
+          "archive_sha256": "e872bf21c9afa65b9a7a20c9b755fb6e701919feaeac9d5ea3fa21c4a29c17cc",
+          "matches_archive": true
+        },
+        "qualify.py": {
+          "recorded_sha256": "885e271b45e8992821d98581fd891de3cf48347a3f87b6c8e29230b234df5cd3",
+          "current_path": "tools/hcsn/memory_regeneration_20261229_r2/qualify.py",
+          "current_sha256": "ed3db120febf3c14eb43b8f18e705d23b2b1ff253cc162fc341b2882b1271671",
+          "matches_current": false,
+          "archive_path": "tools/hcsn/memory_regeneration_20261229_r2/archive_v1/qualify.py",
+          "archive_sha256": "885e271b45e8992821d98581fd891de3cf48347a3f87b6c8e29230b234df5cd3",
+          "matches_archive": true
+        },
+        "PROTOCOL.json": {
+          "recorded_sha256": "96931e4ff10c106272ce0786cd305d0a9d07ecc444c866164acda92b26fc33c0",
+          "current_path": "tools/hcsn/memory_regeneration_20261229_r2/PROTOCOL.json",
+          "current_sha256": "96931e4ff10c106272ce0786cd305d0a9d07ecc444c866164acda92b26fc33c0",
+          "matches_current": true
+        }
+      },
+      "science_execution_in_this_review": false
+    },
+    "memory_regeneration_raw_conversion_v2": {
+      "path": "tools/hcsn/memory_regeneration_20261229_r2/RESULTS.raw_conversion.v2.json",
+      "sha256": "141f1885c741d6ff6501684c88a90d3cd016814e2da428f831865f1aa7d3e72a",
+      "recorded_check_count": 19,
+      "independently_counted_check_rows": 19,
+      "independently_counted_passed_rows": 19,
+      "recorded_passed": true,
+      "recorded_elapsed_seconds": 0.09666881900011504,
+      "source_identity": {
+        "bounds.py": {
+          "recorded_sha256": "73d8b88693e5a6f76b7c41395ecec38e0b8d80965c8085d3710002bc88e26c6f",
+          "current_path": "tools/hcsn/memory_regeneration_20261229_r2/bounds.py",
+          "current_sha256": "73d8b88693e5a6f76b7c41395ecec38e0b8d80965c8085d3710002bc88e26c6f",
+          "matches_current": true
+        },
+        "qualify_raw_conversion.py": {
+          "recorded_sha256": "b4b1d47b9e30da788545f9a11b3bdc8f94f9043dc89f9cd57d3693a2cdbc8c5d",
+          "current_path": "tools/hcsn/memory_regeneration_20261229_r2/qualify_raw_conversion.py",
+          "current_sha256": "b4b1d47b9e30da788545f9a11b3bdc8f94f9043dc89f9cd57d3693a2cdbc8c5d",
+          "matches_current": true
+        },
+        "RAW_CONVERSION_PROTOCOL.json": {
+          "recorded_sha256": "9aadc8e66be82f8758cc84d5ac2af9d4d39dcd0a8ad206634951d9efde04002f",
+          "current_path": "tools/hcsn/memory_regeneration_20261229_r2/RAW_CONVERSION_PROTOCOL.json",
+          "current_sha256": "9aadc8e66be82f8758cc84d5ac2af9d4d39dcd0a8ad206634951d9efde04002f",
+          "matches_current": true
+        }
+      },
+      "science_execution_in_this_review": false,
+      "parent_sha256": "85ac9b395c0a5db659a445d4f01c06341e353ca2d8317a9f2ca8f0bcdc02a851",
+      "parent_matches_preserved_v1_result": true
+    }
+  },
+  "qualification_interpretation": {
+    "feedback": "5040 saved check rows all pass and every declared source identity matches the fixed current upstream source.",
+    "regeneration": "130 saved check rows all pass for the preserved v1 implementation. The original bounds.py and qualify.py identities match archive_v1 exactly, not the edited current entry point.",
+    "raw_correction": "19 targeted saved check rows all pass, match current bounds.py and raw-conversion entry point/protocol, and bind the preserved 130-check parent result. The 18 original waiting-integral configurations were not rerun.",
+    "prohibited_summary": "Do not describe the modified current regeneration entry point as having rerun all 130 checks. Do not add this read-only review to scientific test counts."
+  },
+  "mathematical_review": {
+    "status": "No mathematical error found within the explicitly finite and bounded process assumptions; this is source/proof review, not formal verification.",
+    "feedback_scope": "Finite binary readiness PDMP, positive recovery and mode rates, bounded hazards, globally valid memory Lipschitz matrix on the invariant box, and strictly positive shared bank weights.",
+    "feedback_checks": [
+      "The marked-jump generator controls actual readiness mismatch, including lower hazard damping; no factorization of E[R*h] is used.",
+      "Absolute memory differences use a valid right Dini derivative; the comparison matrix is Metzler.",
+      "Rows are affected components and columns are influencing components. Weighted L1 uses positive left weights and weighted column inequalities.",
+      "C_j=sum_i alpha_i L_ij; G(gamma)=sum_k w_k lambda_k/(lambda_k-gamma); positive slack gives strictly positive beta even for a zero influence column.",
+      "For raw q prime=R-lambda*q, the lower-left input is 1 and G_raw=sum_k w_k/(lambda_k-gamma); its larger invariant readout box needs its own hazard bounds.",
+      "The one-epsilon edit forcing is sufficient because readiness-mismatch and jointly-ready cases are disjoint; changed recovery/rates/readout require additional terms."
+    ],
+    "regeneration_scope": "Finite modes with positive rates and recovery; arbitrary bounded discrete-state feedback is allowed, provided a finite memory Lipschitz bound holds when discrete states agree.",
+    "regeneration_constants_checked": {
+      "preparation_probability": "epsilon=exp(-Delta*sum_i H_i)*product_i(1-exp(-rho_i*tau))",
+      "envelope": "A_k=(sum_ij L_ij)*b_k*exp(-lambda_k*(Delta-tau)); C=sum_k A_k/lambda_k; D=sum_k A_k/lambda_k^2",
+      "success_probability": "p=epsilon*exp(-C)",
+      "positive_rate": "eta=min(lambda_min/2, p/(2*(Delta+2*epsilon*D)))",
+      "failure_moment": "M(eta)<=exp(eta*Delta)*(1-p+2*epsilon*eta*D)<=1-p/2",
+      "alignment_moment": "E[exp(eta*S)]<=2*exp(eta*Delta)",
+      "distance_bound": "W1<=D0*min(1,2*exp(eta*Delta-eta*t/2)+exp(-lambda_min*t/2)); D0=2*n"
+    },
+    "regeneration_checks": [
+      "Preparation does not make continuous states exactly equal; it synchronizes readiness and bounds the continuous-state discrepancy.",
+      "Restarting on the first envelope proposal, including a ghost proposal, gives observable stopping-time restarts and preserves correct marginal rates.",
+      "The last permanently successful preparation time S need not be a stopping time. The proof uses conditional geometric expansion at finite failure restarts, not strong Markov at S.",
+      "The result is uniform Wasserstein forgetting, not initial-distance contraction or general total-variation mixing; the h=0 distinct-Dirac counterexample is valid.",
+      "The raw transform Q=lambda*q, b=w/lambda is correct on its actual expanded readout domain. For identical original inputs, C_raw=D_lowpass.",
+      "No uniform positive rate or exchange of infinite-memory and long-time limits follows when lambda_min tends to zero or C/D diverge."
+    ]
+  },
+  "test_independence_review": {
+    "feedback": "The oracle assembles the sparse comparison matrix independently of the margin formulas and evaluates the actual finite affine-hazard marked-jump drift and memory Dini derivative. These finite affine models are not the full deployed HX process. Separate finite spectra and original-bank high-precision gain checks add distinct evidence.",
+    "regeneration": "The first-arrival density integral after z=exp(-lambda_min*t) is independent of substituting into the closed-form moment bound. Comparing the same compiler at 80/160 digits is a precision check, not a second proof. The raw correction also has an independently written 160-digit formula and C_raw=D_lowpass identity.",
+    "numeric_boundary": "High-precision decimal diagnostics are not an end-to-end directed-rounding certificate for a floating-point or native executor."
+  },
+  "common_norm_supplement_review": {
+    "snapshot_scope": "Current working-tree supplement, identified below; it is additional to and does not replace the fixed upstream proofs.",
+    "source_sha256": {
+      "research/hcsn_continuation_20261229_r2/JOINT_LOWPASS_COMMON_NORM_ZH.md": "ec115cf6fefd40eab776ab8e1e0cccc3b9817a94956290025f33bb04ff3ae79d",
+      "tools/hcsn/hx_feedback_admission_20261229_r2/joint_lowpass_admission.py": "442183399aca8cc764c7a6ca3285f04ac18c80cee81eb0549409d6744741c563",
+      "tools/hcsn/hx_feedback_admission_20261229_r2/test_joint_lowpass_admission.py": "ca459cbffbacd92bb87be604a5fbaf70af92602f1c0a7c6a3944b0c2b1fb2324"
+    },
+    "status": "No new blocking issue found in the reviewed v2 mathematics, input boundary source, or independent test design.",
+    "independent_gain": "Fixed actual HX source and lossless binary64 parameter binding, cell-specific mixtures allowing zero coefficients, and one common norm over the entire admitted W class.",
+    "constants_checked": "c=min(1/20,lambda_min/20); lambda/(lambda-c)<=20/19; g_j>=9/20-8/19=11/380; v_jk=b_jk+g_j/(2*m*lambda_k)>0; readiness slack=g_j/2 and memory slack is strictly positive.",
+    "switching_boundary": "The norm remains common only with fixed rates/alpha/mode count and the same exogenous admitted W/bias schedule in both processes. State-dependent learning or changes to memory architecture require another comparison.",
+    "edit_boundary": "At fixed rates/alpha, the boxwise HX edit bound yields forcing sum_i epsilon_i and integrated drift at most (sum_i epsilon_i)*(1-exp(-c*t))/c.",
+    "raw_counterexample_boundary": "A positive eigenvalue of an upper comparison matrix shows failure of that sufficient contraction certificate, not instability of the actual nonlinear process. Raw R=1 forcing leaving [0,1] shows that the normalized box cannot be reused. The renamed document states this distinction.",
+    "test_design": "Independent exact matrix columns, scaled expm and switching products, actual HX hazard generator/Dini pairs, zero-mixture coordinates, subnormal exact rates, lossless/bounded input regressions, and a source-bound positive shared-bank cross-check against the upstream general gate.",
+    "new_tests_executed_by_this_reviewer": 0
+  },
+  "remaining_actual_boundaries": [
+    "The Colab integrated_operator raw z-driven process is not the binary-R normalized-lowpass PDMP; process identity must be established before importing the theorem.",
+    "The actual HX code interface must be qualified on the enlarged raw readout domain; its current [0,1] input contract is insufficient by itself.",
+    "Infinite-spectrum history and useful practical mixing rates are separate research questions.",
+    "Finite-model uniqueness or contraction does not establish training quality, future-task gains, or recursive self-improvement.",
+    "Floating-point/native execution, persistent owner integration, versioned migration, and real runtime composition require their own evidence."
+  ],
+  "nonblocking_document_note": {
+    "path": "research/hcsn_continuation_20261229_r2/MEMORY_REGENERATION_ZH.md",
+    "line": 123,
+    "finding": "The phrase diameter bound 1 refers to normalized_distance_bound, which divides by D0. For the two-cell diagnostic the original metric has D0=4. Prefer normalized bound 1, original-metric diameter 4.",
+    "upstream_file_changed": false
+  }
+}

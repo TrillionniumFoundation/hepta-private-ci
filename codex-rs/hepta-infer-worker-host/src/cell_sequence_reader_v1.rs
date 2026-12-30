@@ -9,6 +9,7 @@ use codex_hepta_infer_core::NeuronFeatureRequestV1;
 use codex_hepta_infer_core::NeuronModelRuntimeTupleV1;
 use codex_hepta_neuron::CellEncodedInputV1;
 use codex_hepta_neuron::CellExecutionError;
+use codex_hepta_neuron::CellKernelV1;
 use codex_hepta_neuron::CellPreparedDispatchV1;
 use codex_hepta_types::Digest32;
 
@@ -123,9 +124,9 @@ impl<'a> CellSequenceReaderV1<'a> {
         self.readout.width
     }
 
-    pub(crate) fn validate_prepared(
+    pub(crate) fn validate_prepared<K: CellKernelV1>(
         &self,
-        prepared: &CellPreparedDispatchV1,
+        prepared: &CellPreparedDispatchV1<K>,
     ) -> Result<(), CellExecutionError> {
         self.validate_request(&prepared.feature_request())
             .map_err(|_| CellExecutionError::ModelBindingMismatch)?;

@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.recurrent-protection.finite-alphabet.reference-protocol.v1",
+  "source_revision": 2,
+  "stage": "exact rational witnesses and independent numerical reference checks",
+  "source_base": "7fe83f1b372419ed3cf69f3e33bc6d4a9599c06c",
+  "expected_tests": 17,
+  "required_skips": 0,
+  "test_modules": ["test_reference", "test_near_gap"],
+  "exact_reference_scope": {
+    "profile": "exact-rational-affine-finite-alphabet-v1",
+    "operator_inputs": "finite declared affine A_u and post-state feature C_u; native int or Fraction only",
+    "initial_state": "complete fixed augmented state with last coordinate one",
+    "head_edit": "fixed downstream augmented linear head delta; no state or input-policy feedback",
+    "max_state_coordinates": 9,
+    "max_feature_coordinates": 9,
+    "max_symbols": 4,
+    "max_explicit_replay_word_length": 64,
+    "max_input_numerator_or_denominator_bits": 256,
+    "max_work_numerator_or_denominator_bits": 4096,
+    "rank_tolerance": "none; exact Fraction elimination",
+    "input_identity_validation": "public evaluation APIs reconstruct canonical bounded system data and verify the identity and declared dimensions",
+    "untrusted_space_handling": "assess_head_delta recomputes the bounded common reachable and feature space; caller-supplied basis/rank/feature columns are not used to decide protection",
+    "closure": "at most N accepted reachable columns and m*N transition images",
+    "protected_features": "span of all C_u A_u V columns"
+  },
+  "witnesses": {
+    "mixed_sequence": "stable dyadic maps; both constant-symbol families have zero head shift; word ab has exact shift 1/8",
+    "positive": "common state and feature relation y=2x; nonzero delta=(1/16,-1/32,0); outside target shift -1/32",
+    "tiny_mode": "feature scaled by 2^-60; exact rank 2 versus numerical rank 1; word ab shift 2^-63",
+    "singular_index": "post-token C_u A_u is required for a reset map",
+    "symbol_feature": "C_u must remain symbol-specific even when A_u coincide"
+  },
+  "independent_checks": {
+    "brute_word_max_length": 6,
+    "main_fixture_count": 2,
+    "asserted_words_in_brute_test": 252,
+    "asserted_token_positions_per_evaluator_in_brute_test": 1284,
+    "independent_evaluators": ["Fraction", "NumPy dense multiplication"],
+    "subspace_reference": "SciPy null_space and NumPy rank on well-separated fixtures only",
+    "subspace_projection_absolute_tolerance": "2e-14",
+    "near_branch_decimal_precision": 110,
+    "near_branch_binary64_formula_vs_expm_tolerance": "2e-14",
+    "near_branch_parameters": "four pinned binary64 drive biases inside/outside both threshold signs; tau=1",
+    "near_branch_semantics": "source expression re-evaluated independently; actual Torch model not invoked"
+  },
+  "execution": {
+    "requires": ["numpy", "scipy"],
+    "cpu_thread_environment": {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+    "fresh_output_directory_required": true,
+    "source_hashes_before_after_required": true,
+    "intended_process_timeout_seconds": 60,
+    "gpu_required": false,
+    "network_required_during_tests": false,
+    "cloud_request_created": false
+  },
+  "claims_not_established": [
+    "actual HCSN mixed-input Torch model parity",
+    "exact rank decisions for all transcendental HCSN coefficients",
+    "unbounded floating-point output equality",
+    "multilayer or feedback parameter editing",
+    "production owner installation or rollback",
+    "task quality improvement or RSI"
+  ],
+  "frozen_v1_scope_correction": "expm(G) is the ideal ODE map; the source near branch includes polynomial truncation and a binary64 1/6 literal; old bytes and original qualification protocol remain unchanged",
+  "finite_reference_revision_history": "The initial 15-test version is preserved in history/development_source_v1.zip with its original manifest and local_v1 result. Independent review reproduced false approval from forged ReachableSpace data. Revision 2 adds canonical system validation, recomputation and two regression methods; only the new 17-test run qualifies revision 2.",
+  "next_actual_model_candidate_not_executed": {
+    "width": 2,
+    "layers": 1,
+    "alphabet": [["0", "0"], ["3/4", "3/4"]],
+    "rms_eps": "7/16",
+    "drive_weight": [["1/2", "1/2"], ["1/2", "1/2"]],
+    "drive_bias": ["0", "0"],
+    "time_weight": [["-1/2", "-1/2"], ["1/2", "1/2"]],
+    "time_bias": ["3/4", "-3/4"],
+    "gate": "1/2",
+    "out_weight": "identity",
+    "out_bias": "zero",
+    "initial_state": "both channels at the first-symbol equilibrium",
+    "requirement": "freeze exact durations and all actual Torch parameters before a separate parity experiment"
+  }
+}

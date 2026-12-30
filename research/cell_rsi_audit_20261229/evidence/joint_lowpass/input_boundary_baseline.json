@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.joint-lowpass.input-boundary-reproduction.v1",
+  "source_sha256": "4469373704717891c762ee33338538f34fe6ed4c2949eda54b1173979f6eec13",
+  "source_unchanged": true,
+  "results": [
+    {
+      "case": "numpy_int64",
+      "input_repr": "np.int64(9007199254740993)",
+      "accepted": true,
+      "stored_rate": "9007199254740992",
+      "warning_types": []
+    },
+    {
+      "case": "numpy_complex64",
+      "input_repr": "np.complex64(1+2j)",
+      "accepted": true,
+      "stored_rate": "1",
+      "warning_types": [
+        "ComplexWarning"
+      ]
+    },
+    {
+      "case": "numpy_bool",
+      "input_repr": "np.True_",
+      "accepted": true,
+      "stored_rate": "1",
+      "warning_types": []
+    }
+  ]
+}

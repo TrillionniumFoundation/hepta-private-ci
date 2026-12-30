@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.compiled-use-owner-independent-audit.v1",
+  "head": "2b59076f64d65e5068fddbbae5590b07c517368f",
+  "cargo_manifests_examined": 220,
+  "cargo_dependency_or_alias_callers": [],
+  "normative_assignment_unique": false,
+  "registry_modified": false,
+  "facts": [
+    "The package only depends on codex-hepta-types.",
+    "Only crate-local example and tests reference its exported types/functions.",
+    "The package contains typed UI action ABI, proposal validation and a process-owned bounded queue.",
+    "No product sandbox implementation or Codex/browser/TaskFlow caller is bound to the crate."
+  ],
+  "source_sha256": {
+    "docs/modules/MODULES.json": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5",
+    "docs/modules/CARGO_BINDINGS.json": "2a7f361a5c701801ae5ec49bfa8dd7152f998f4222dbc77b6a0afca494e1ccb3",
+    "docs/modules/platform.types/TECHNICAL.md": "0e2a6f813ea03f4e702cd0a6247e494c7a29b8f2eb382c7cb9b47ae9d9c940e9",
+    "docs/modules/platform.wire/TECHNICAL.md": "4f2d353802e6f3d2fefa842411f395baa0dc8639b954c137a5cc0ba37ff5903d",
+    "docs/modules/runtime.codex/TECHNICAL.md": "80e62b9bd387889aecec7a44082939dc381455cc6fa1cda3f8188e9b8e40496d",
+    "docs/modules/automation.taskflow/TECHNICAL.md": "2c58e8dc6fcfaf28af35045dcb5c71f6924be685afa0e74d5ea304458b2d4879",
+    "docs/modules/browser.servo/TECHNICAL.md": "5acc9b6326f36b39011acfbca3642be44a33a6cdfa53556d988b07d8aeb11704",
+    "codex-rs/hepta-compiled-use/Cargo.toml": "696b4e139387c64626c86f2d1857b2ae1abc6a40d6714162d05e12b6a2a80fbc",
+    "codex-rs/hepta-compiled-use/README.md": "432b3621fbf7509575d998f4397d2b90db973b9d14f209b9fa0d3fa036f499eb",
+    "codex-rs/hepta-compiled-use/src/lib.rs": "f2a95c611893cbe576a31cf3fa33c4a47e7713726defc40c5c86eacca99439fe",
+    "codex-rs/hepta-compiled-use/src/action.rs": "e5d7c0dde645d12f4ff9e885d4c39434b57e482003a8568af3466050e00dbfe8",
+    "scripts/hepta_module_registry.py": "bf82618b0102fe12f059ac96fd0d870350af50ee179d4389656d5c87dd61cd87"
+  },
+  "conflicts": {
+    "platform.types": "Contract excludes queues and transport; compiled-use owns both a queue and framing.",
+    "platform.wire": "Contract is stateless and domain-runtime neutral; compiled-use includes UI-specific action semantics and mutable queue state.",
+    "runtime.codex": "Owns integration with the Codex thread/turn/tool spine; no such consumer is present.",
+    "automation.taskflow": "Owns durable run/outbox progression; compiled-use contains no durable run binding or TaskFlow caller.",
+    "browser.servo": "Owns browser profiles and concrete browser effects; generic UI frames are not bound to that browser runtime."
+  },
+  "needed_decision": "A versioned product integration contract must name the authoritative execution owner, caller and final-use/reconciliation adapter before a canonical package owner can be inferred."
+}

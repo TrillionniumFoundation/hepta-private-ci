@@ -5,12 +5,12 @@ use crate::CellParentFenceReceiptV1;
 use crate::CellTemporalSplitChildV1;
 use crate::CellTemporalSplitFenceRequestV1;
 use crate::CellTemporalSplitGenesisV1;
+use crate::CellTemporalSplitKernelV1;
 use crate::CellTemporalSplitReceiptV1;
 use crate::MAX_CELL_SPLIT_CHILDREN_V1;
-use crate::TemporalTraceConfigV2;
 
-fn versions(
-    specs: &[CellJournalPartitionV1<TemporalTraceConfigV2>],
+fn versions<K: CellTemporalSplitKernelV1>(
+    specs: &[CellJournalPartitionV1<K>],
 ) -> Result<Vec<(StableId, Digest32)>, CellExecutionError> {
     if !(2..=MAX_CELL_SPLIT_CHILDREN_V1).contains(&specs.len()) {
         return Err(CellExecutionError::CapacityExceeded);
@@ -26,13 +26,13 @@ fn versions(
         .collect()
 }
 
-impl<W: AnchorWitnessStore> CellPopulationRunV1<W, TemporalTraceConfigV2> {
+impl<W: AnchorWitnessStore, K: CellTemporalSplitKernelV1> CellPopulationRunV1<W, K> {
     /// Persist one parent fence through this run's original witnessed journal.
     /// This does not create targets, adopt a version or change a route.
     pub fn fence_split_genesis(
         &mut self,
-        request: CellTemporalSplitFenceRequestV1,
-    ) -> Result<(CellTemporalSplitGenesisV1, CellParentFenceReceiptV1), CellExecutionError> {
+        request: CellTemporalSplitFenceRequestV1<K>,
+    ) -> Result<(CellTemporalSplitGenesisV1<K>, CellParentFenceReceiptV1), CellExecutionError> {
         self.partition_index(&request.scope)?;
         self.journal.fence_split_genesis(request)
     }
@@ -54,8 +54,8 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W, TemporalTraceConfigV2> {
         source_operation: &StableId,
         source_request_digest: Digest32,
         migration_operation: StableId,
-        children: Vec<CellTemporalSplitChildV1>,
-    ) -> Result<CellTemporalSplitGenesisV1, CellExecutionError> {
+        children: Vec<CellTemporalSplitChildV1<K>>,
+    ) -> Result<CellTemporalSplitGenesisV1<K>, CellExecutionError> {
         self.partition_index(scope)?;
         self.journal.prepare_split_genesis(
             scope,
@@ -71,7 +71,7 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W, TemporalTraceConfigV2> {
     pub fn open_with_split_genesis(
         file: File,
         witness: W,
-        genesis: CellTemporalSplitGenesisV1,
+        genesis: CellTemporalSplitGenesisV1<K>,
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {
         let specs = genesis.targets.clone();
@@ -91,8 +91,8 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W, TemporalTraceConfigV2> {
     pub fn reopen_with_split_genesis(
         file: File,
         witness: W,
-        source: CellJournalPartitionV1<TemporalTraceConfigV2>,
-        specs: Vec<CellJournalPartitionV1<TemporalTraceConfigV2>>,
+        source: CellJournalPartitionV1<K>,
+        specs: Vec<CellJournalPartitionV1<K>>,
         identity: Digest32,
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {

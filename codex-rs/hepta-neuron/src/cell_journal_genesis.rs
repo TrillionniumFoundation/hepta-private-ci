@@ -4,8 +4,8 @@ use super::*;
 use crate::CellCheckpointV1;
 use crate::CellTemporalSplitChildV1;
 use crate::CellTemporalSplitGenesisV1;
+use crate::CellTemporalSplitKernelV1;
 use crate::CellTemporalSplitReceiptV1;
-use crate::TemporalTraceConfigV2;
 
 const GENESIS_MAGIC: &[u8; 8] = b"HPTACG01";
 
@@ -28,8 +28,8 @@ pub(super) fn header<K: CellKernelV1>(
     Ok(header)
 }
 
-impl JournalGenesis<TemporalTraceConfigV2> {
-    fn validated(genesis: &CellTemporalSplitGenesisV1) -> Result<Self, CellExecutionError> {
+impl<K: CellTemporalSplitKernelV1> JournalGenesis<K> {
+    fn validated(genesis: &CellTemporalSplitGenesisV1<K>) -> Result<Self, CellExecutionError> {
         let decoded = genesis.validate()?;
         let genesis_digest = genesis.identity();
         let header = header(&genesis.targets, genesis_digest)?;
@@ -57,7 +57,7 @@ impl JournalGenesis<TemporalTraceConfigV2> {
     }
 }
 
-impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
+impl<W: AnchorWitnessStore, K: CellTemporalSplitKernelV1> CellOwnerJournalV1<W, K> {
     /// Freeze this live owner's current committed source, refusing pending or
     /// superseded operations. Public observations cannot construct this material.
     /// This read grants no continuing freshness, quiescence or cutover authority.
@@ -67,8 +67,8 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
         source_operation: &StableId,
         source_request_digest: Digest32,
         migration_operation: StableId,
-        children: Vec<CellTemporalSplitChildV1>,
-    ) -> Result<CellTemporalSplitGenesisV1, CellExecutionError> {
+        children: Vec<CellTemporalSplitChildV1<K>>,
+    ) -> Result<CellTemporalSplitGenesisV1<K>, CellExecutionError> {
         self.require_writable(scope)?;
         let observed = self.witnessed_checkpoint(scope, source_operation, source_request_digest)?;
         CellTemporalSplitGenesisV1::prepare(
@@ -86,7 +86,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
     pub fn open_with_split_genesis(
         file: File,
         witness: W,
-        genesis: CellTemporalSplitGenesisV1,
+        genesis: CellTemporalSplitGenesisV1<K>,
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {
         check_journal_limits(&genesis.targets, max_records)?;
@@ -109,8 +109,8 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
     pub fn reopen_with_split_genesis(
         file: File,
         witness: W,
-        source: CellJournalPartitionV1<TemporalTraceConfigV2>,
-        targets: Vec<CellJournalPartitionV1<TemporalTraceConfigV2>>,
+        source: CellJournalPartitionV1<K>,
+        targets: Vec<CellJournalPartitionV1<K>>,
         identity: Digest32,
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {

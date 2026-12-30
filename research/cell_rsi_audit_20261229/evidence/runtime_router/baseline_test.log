@@ -1,0 +1,54 @@
+test_evaluate_preserves_typed_refresh_failure_without_replay_or_secret_text (diagnostic_regression.ProviderDiagnosticTests.test_evaluate_preserves_typed_refresh_failure_without_replay_or_secret_text) ... ERROR
+test_log_replacement_cursor_still_reaches_original_caller (diagnostic_regression.ProviderDiagnosticTests.test_log_replacement_cursor_still_reaches_original_caller) ... ok
+test_readiness_failure_keeps_observed_authentication_and_closed_scope (diagnostic_regression.ProviderDiagnosticTests.test_readiness_failure_keeps_observed_authentication_and_closed_scope) ... ERROR
+test_unknown_shapes_and_non_typed_diagnostics_do_not_escape (diagnostic_regression.ProviderDiagnosticTests.test_unknown_shapes_and_non_typed_diagnostics_do_not_escape) ... 
+  test_unknown_shapes_and_non_typed_diagnostics_do_not_escape (diagnostic_regression.ProviderDiagnosticTests.test_unknown_shapes_and_non_typed_diagnostics_do_not_escape) (details='SECRET') ... ERROR
+
+======================================================================
+ERROR: test_evaluate_preserves_typed_refresh_failure_without_replay_or_secret_text (diagnostic_regression.ProviderDiagnosticTests.test_evaluate_preserves_typed_refresh_failure_without_replay_or_secret_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/0cac303a3924/runtime-router-diagnostics/candidate/test_hepta_compute.py", line 845, in test_evaluate_preserves_typed_refresh_failure_without_replay_or_secret_text
+    self.assertEqual(candidate["failure_diagnostic"], safe)
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'failure_diagnostic'
+
+======================================================================
+ERROR: test_readiness_failure_keeps_observed_authentication_and_closed_scope (diagnostic_regression.ProviderDiagnosticTests.test_readiness_failure_keeps_observed_authentication_and_closed_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/0cac303a3924/runtime-router-diagnostics/candidate/test_hepta_compute.py", line 880, in test_readiness_failure_keeps_observed_authentication_and_closed_scope
+    self.assertEqual(candidate["failure_diagnostic"], {"http_status": 403, "rpc_action": "list",
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'failure_diagnostic'
+
+======================================================================
+ERROR: test_unknown_shapes_and_non_typed_diagnostics_do_not_escape (diagnostic_regression.ProviderDiagnosticTests.test_unknown_shapes_and_non_typed_diagnostics_do_not_escape) (details='SECRET')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/0cac303a3924/runtime-router-diagnostics/candidate/test_hepta_compute.py", line 859, in test_unknown_shapes_and_non_typed_diagnostics_do_not_escape
+    result = self.router.evaluate(provider="kaggle", account="account-a")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0cac303a3924/runtime-router-diagnostics/original/hepta_compute.py", line 424, in evaluate
+    observations.append(future.result())
+                        ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0cac303a3924/runtime-router-diagnostics/original/hepta_compute.py", line 391, in probe
+    quota = self.launcher.call(provider, account, ["batch", "quota"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0cac303a3924/runtime-router-diagnostics/original/hepta_compute.py", line 211, in call
+    cursor = (error.get("details") or {}).get("next_cursor")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.086s
+
+FAILED (errors=3)

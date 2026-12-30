@@ -40,7 +40,8 @@
           "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
           "symbol": "canonical_generation_from_projection"
         }
-      ]
+      ],
+      "sourceBlob": "1664a8ac7460346170e895d32276df36d8219289"
     },
     {
       "operation": "apply_incremental_delta",
@@ -55,7 +56,8 @@
       "sourcePathExists": true,
       "designOperation": "apply_incremental_delta",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "1664a8ac7460346170e895d32276df36d8219289"
     },
     {
       "operation": "publish_generation",
@@ -84,7 +86,8 @@
           "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
           "symbol": "refresh_scope_projection_tx"
         }
-      ]
+      ],
+      "sourceBlob": "1664a8ac7460346170e895d32276df36d8219289"
     },
     {
       "operation": "query_relations",
@@ -115,7 +118,8 @@
           "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
           "symbol": "optimize_with_factor_graph"
         }
-      ]
+      ],
+      "sourceBlob": "1664a8ac7460346170e895d32276df36d8219289"
     },
     {
       "operation": "build_prompt_factor_projection_v1",
@@ -143,7 +147,8 @@
           "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
           "symbol": "optimize_with_factor_graph"
         }
-      ]
+      ],
+      "sourceBlob": "7b2b4468dc1095a257d2d910569d12c9d282d420"
     }
   ],
   "repositoryControlledGaps": [
@@ -204,8 +209,9 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "04421a85d1a1045b829c0ad9943725492f6b7922",
+    "tree": "4fdffdd3edc2b100aa45f954492cd6b2d3afd6e2",
+    "interpretation": "Read-only current source navigation observation. Historical sourceBase is retained as provenance. No build, product execution, acceptance, activation, or release evidence is renewed."
   },
   "observedSourcePaths": [
     ".github/workflows/hepta-knowledge-graph-qualification.yml",
@@ -223,6 +229,10 @@
     "codex-rs/hepta-contracts/CALLERS.toml",
     "codex-rs/hepta-contracts/src/callers_manifest_tests.rs",
     "codex-rs/hepta-kg",
+    "codex-rs/hepta-kg/src/generation.rs",
+    "codex-rs/hepta-kg/src/generation_tests.rs",
+    "codex-rs/hepta-kg/src/prompt_factor.rs",
+    "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
     "codex-rs/hepta-memory/Cargo.toml",
     "codex-rs/hepta-memory/migrations/0013_kg_generation_semantics.sql",
     "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
@@ -239,7 +249,8 @@
     "codex-rs/hepta-prompt-optimizer/src/lib.rs",
     "codex-rs/hepta-prompt-registry/Cargo.toml",
     "codex-rs/hepta-prompt-registry/src/lib.rs",
-    "codex-rs/hepta-prompt-registry/src/lib_tests.rs"
+    "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+    "docs/modules/knowledge.graph/TECHNICAL.md"
   ],
   "productCallers": [
     {
@@ -260,15 +271,15 @@
     },
     {
       "path": "codex-rs/hepta-kg",
-      "object": "5809ac7ca1dd993e1b2601bf5ce8c34cd1b22ffd"
+      "object": "9a31854a4811b510bf9e81b04ef9ebe0f597b5e6"
     },
     {
       "path": "codex-rs/hepta-kg/src/generation.rs",
-      "object": "bf4d5b20681df6c25da83d09a819a9ec1a37f978"
+      "object": "1664a8ac7460346170e895d32276df36d8219289"
     },
     {
       "path": "codex-rs/hepta-kg/src/generation_tests.rs",
-      "object": "a5d1916619229701e1e004ed54b4c3724870fb15"
+      "object": "a93a214b7c8fb8ef1aaaa47b516cdd4c7607d89e"
     },
     {
       "path": "codex-rs/hepta-kg/src/prompt_factor.rs",
@@ -300,7 +311,7 @@
     },
     {
       "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
-      "object": "ead1df5ef6ec164fdeb4815694a7fdf690b3ddc5"
+      "object": "384b82903fd4eff9b052f91baca2a85023374924"
     },
     {
       "path": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
@@ -318,5 +329,6 @@
       "path": "docs/modules/knowledge.graph/TECHNICAL.md",
       "object": "2e65ace60cd8f19c28b3b77605d7d5cbf7c75fbd"
     }
-  ]
+  ],
+  "mappingSourceIdentityMode": "exact_blob"
 }

@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.hcsn.joint-lowpass-colab-payload.v1",
+  "source_baseline": "07111fcb2be4c72dd75695acb45d32dd5958f318",
+  "files": [
+    {
+      "path": "tools/hcsn/hx_feedback_admission_20261229_r2/model.py",
+      "sha256": "3a9e9b30dd006030c8cc89b680acd5b01426cbab2679bfcb38f09a14ee1594b2",
+      "bytes": 5131
+    },
+    {
+      "path": "tools/hcsn/hx_feedback_admission_20261229_r2/joint_lowpass_admission.py",
+      "sha256": "4469373704717891c762ee33338538f34fe6ed4c2949eda54b1173979f6eec13",
+      "bytes": 5648
+    },
+    {
+      "path": "tools/hcsn/hx_feedback_admission_20261229_r2/test_joint_lowpass_admission.py",
+      "sha256": "1891726f845e39bdb05c98b19ba0bc327061ef84f1e18d474acd3d1dcaa9be7b",
+      "bytes": 9616
+    },
+    {
+      "path": "tools/hcsn/hx_feedback_admission_20261229_r2/JOINT_LOWPASS_PROTOCOL.v1.json",
+      "sha256": "cb0b4714bf776417945c46090521cd27fae3ac04a3d0f5191af98023114e759e",
+      "bytes": 1602
+    }
+  ],
+  "dependencies": [
+    "numpy",
+    "scipy"
+  ],
+  "python_argv": [
+    "-B",
+    "-m",
+    "unittest",
+    "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission",
+    "-v"
+  ],
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "expected_tests": 9,
+  "required_skips": 0,
+  "input_policy": "Repository source only, no private data or trained model input. Python namespace packages are preserved.",
+  "scope": "New fixed-HX binary-readiness normalized-lowpass admission tests; separate from earlier 39-test run and historic 965 HX checks. Not raw theta, native HIA, production integration, learning quality, or RSI qualification."
+}

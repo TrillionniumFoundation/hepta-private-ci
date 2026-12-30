@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.ci.windows-precheckout-longpaths-review.v1",
+  "source_commit": "1601d5cf577c831acc2fba584b31420df6db7bee",
+  "source_path": ".github/workflows/bazel.yml",
+  "source_sha256": "4f62b1a90acf2953ba4f668f5709535a5f1d81b7529212d7039c55d79c6f18b0",
+  "patched_sha256": "eab80860b80c22885f0746d3151b7cb91c0a022a34a7d513a59f241c00d05293",
+  "patch_path": "/workspace/scratch/0cac303a3924/windows_longpaths_precheckout.patch",
+  "patch_sha256": "8808f96f921ff7289128ca4c499593e6a32120a2c169f7ea78a05df29b82c1ec",
+  "changed_jobs": [
+    "test-windows-shard",
+    "test-windows-native-main",
+    "clippy",
+    "verify-release-build"
+  ],
+  "added_lines": 40,
+  "removed_lines": 0,
+  "validation": {
+    "temporary_copy": "/workspace/scratch/0cac303a3924/windows-longpaths-review-hhuh2c4z/.github/workflows/bazel.yml",
+    "patch_check_exit_code": 0,
+    "patch_apply_exit_code": 0,
+    "yaml_parser": "PyYAML 6.0.3 BaseLoader",
+    "yaml_parse_passed": true,
+    "new_step_before_checkout_in_all_four_jobs": true,
+    "removing_only_added_steps_restores_entire_original_yaml": true,
+    "matrix_permissions_targets_and_existing_steps_unchanged": true,
+    "repository_workflow_unchanged": true,
+    "native_windows_execution": false,
+    "powershell_execution": false
+  },
+  "observed_jobs": [
+    {
+      "name": "Architecture convergence (base-merge)",
+      "run_id": 52674059256,
+      "job_id": 163012750290,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52674059256/job/163012750290",
+      "head_sha": "1601d5cf577c831acc2fba584b31420df6db7bee",
+      "first_failure": "Exact prospective merge identity gate rejected event-base drift",
+      "event_base": "4e0379b3f92693ddd21eb90363f334ccbe3b2c02",
+      "live_merge_base_parent": "d6cd52edc8140b7d54de74b2f796982d32b30583",
+      "effect": "Later architecture regression steps skipped; exact-base integration handled separately"
+    },
+    {
+      "name": "Blob size policy",
+      "run_id": 52674059416,
+      "job_id": 163012102577,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52674059416/job/163012102577",
+      "head_sha": "1601d5cf577c831acc2fba584b31420df6db7bee",
+      "first_failure": "Fence local_control_inventory_unavailable before checkout",
+      "fence_pin": "6782d29c6b53c857e5a19ac0cc890169c4513bdf",
+      "fence_version": "v0.15.0",
+      "mode": "audit",
+      "runner_image": "ubuntu-24.04 20261129.29.1",
+      "cloud": "Azure",
+      "startup_check": "initial_inventory",
+      "ownership_detail": "observed_ownership_incomplete,identity_not_reviewed,tcp_socket_check_failed,executable_unverified",
+      "tcp_mismatch": "loopback/service_addon/unreviewed_executable",
+      "effect": "Checkout and changed-blob check skipped; clean-worktree action missing and post-hook failures are downstream"
+    },
+    {
+      "name": "Bazel clippy Windows MSVC",
+      "run_id": 52674059416,
+      "job_id": 163013095662,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52674059416/job/163013095662",
+      "head_sha": "1601d5cf577c831acc2fba584b31420df6db7bee",
+      "checkout_merge_sha": "34bac02d538b168a5641cf7e3db225fe4b21f108",
+      "first_failure": "actions/checkout: Filename too long; Git exit 128",
+      "git_version": "2.56.1.windows.2",
+      "runner_image": "windows-2025-vs2026 20261213.340.1",
+      "effect": "Prepare Bazel CI and Bazel/clippy skipped; git_read_failed and worktree errors follow incomplete checkout"
+    }
+  ],
+  "representative_path": {
+    "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/native_evidence_v1/NATIVE_FINAL_GATE_RECEIPT.json",
+    "relative_characters": 234,
+    "runner_absolute_characters": 273,
+    "git_blob_sha": "fcc85279831eff9ad29b2543368d8dbac1eba93d",
+    "identical_blob_at": [
+      "4e0379b3f92693ddd21eb90363f334ccbe3b2c02",
+      "d6cd52edc8140b7d54de74b2f796982d32b30583",
+      "1601d5cf577c831acc2fba584b31420df6db7bee"
+    ]
+  },
+  "existing_setting_too_late": [
+    "bazel.yml: checkout -> Prepare Bazel CI",
+    "prepare-bazel-ci -> setup-bazel-ci",
+    "setup-bazel-ci -> setup-ci",
+    "setup-ci: Enable Git long paths (Windows)"
+  ],
+  "official_references": [
+    {
+      "url": "https://github.com/git-for-windows/git-for-windows.github.io/blob/3e93f294c2e0050845d4a259ade1cc57acfa1d6c/content/faq.md",
+      "blob_sha": "46610b57371a377b63bd4aa5dc78feb51ecc0404",
+      "supports": "core.longpaths enables supported Git operations on long Windows paths"
+    },
+    {
+      "url": "https://github.com/actions/checkout/blob/de0fac2e4500dabe0009e67214ff5f5447ce83dd/src/git-auth-helper.ts",
+      "blob_sha": "e67db148a2f47c508d5d072ed410ee7056f1760e",
+      "supports": "Original user .gitconfig is copied before temporary HOME override"
+    },
+    {
+      "url": "https://github.com/openai/fence/blob/6782d29c6b53c857e5a19ac0cc890169c4513bdf/docs/troubleshooting.md",
+      "blob_sha": "59a0fcd907a9f5ac49c8efde9be7491070d91197",
+      "supports": "Incomplete local inventory and unreviewed executable remain failures; allowlist changes do not establish identity"
+    },
+    {
+      "url": "https://github.com/openai/fence/releases/tag/v0.18.1",
+      "published_at": "2026-12-21T18:21:44Z",
+      "complete_action_commit": "fa69ef17b95e88d026d46a6a4f5428c375095cfc",
+      "supports": "Newer pin exists; release note alone does not establish an exact-mismatch fix"
+    },
+    {
+      "url": "https://github.com/openai/fence/issues/223#issuecomment-8141889038",
+      "observed_at": "2026-12-28T06:44:59Z",
+      "supports": "Latest recorded canary sample remains unresolved; successful other hosts do not establish the original identity"
+    }
+  ],
+  "access_limits": "Full job logs and steps obtained with dedicated connector tools; allowed commit check-runs confirms exact head and URLs. Direct job metadata and annotation endpoints rejected by connector URL allowlist; no bypass used.",
+  "scope": "Checkout compatibility patch only. Not applied to repository, no native Windows/PowerShell run, no gate weakening or CI rerun. Fence unchanged; no verified exact-mismatch Fence repair or generic network outage claimed."
+}

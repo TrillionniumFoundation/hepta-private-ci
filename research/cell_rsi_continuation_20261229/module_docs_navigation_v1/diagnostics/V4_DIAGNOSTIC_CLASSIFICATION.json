@@ -1,0 +1,415 @@
+{
+  "head": "04421a85d1a1045b829c0ad9943725492f6b7922",
+  "raw_stderr_sha256": "ad489e44dc71434f8b77cfc49bcfa414e2371421594b19a087e82399afbf24ee",
+  "receipt": {
+    "head": "04421a85d1a1045b829c0ad9943725492f6b7922",
+    "command": [
+      "/usr/bin/python3",
+      "scripts/hepta-module-docs.py",
+      "verify"
+    ],
+    "exit_code": 1,
+    "elapsed_seconds": 5.319790075998753,
+    "validator_sha256": "fd1ace48a785b33063869372fdac1672745eec11a41f38b232b5378ce9d676d0",
+    "after_normal_git_tree_materialization": true,
+    "logs": {
+      "stdout.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr.log": {
+        "bytes": 4904,
+        "sha256": "ad489e44dc71434f8b77cfc49bcfa414e2371421594b19a087e82399afbf24ee"
+      }
+    }
+  },
+  "receipt_sha256": "a756308dcc698d97293f0fd72de70540b61c2cbaa4b6a8584cf19ddbb55200c0",
+  "source_qualification_claims_changed": false,
+  "no_git_writes": true,
+  "Rust_tests_or_scientific_calls": 0,
+  "rows": [
+    {
+      "module": "platform.types",
+      "diagnostic": "mapped source/evidence changed after source observation: codex-rs/hepta-types/src/cell_role.rs\ncodex-rs/hepta-types/src/cell_role_gates.rs\ncodex-rs/hepta-types/src/cell_role_gates/metric_kind.rs\ncodex-rs/hepta-types/src/cell_role_gates/metric_receipts.rs\ncodex-rs/hepta-types/src/cell_role_gates/tests.rs\ncodex-rs/hepta-types/src/cell_role_metric_policy.rs\ncodex-rs/hepta-types/src/cell_role_metric_policy_tests.rs\ncodex-rs/hepta-types/src/cell_role_split_admission.rs\ncodex-rs/hepta-types/src/cell_role_split_admission_tests.rs\ncodex-rs/hepta-types/src/cell_role_split_metrics.rs\ncodex-rs/hepta-types/src/cell_role_split_metrics_tests.rs\ncodex-rs/hepta-types/src/cell_split.rs\ncodex-rs/hepta-types/src/cell_split_proposal.rs\ncodex-rs/hepta-types/src/cell_split_proposal_tests.rs\ncodex-rs/hepta-types/src/cell_split_tests.rs\ncodex-rs/hepta-types/src/execution_contract.rs\ncodex-rs/hepta-types/src/lib.rs",
+      "kind": "reported_drift"
+    },
+    {
+      "module": "kernel.operations",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-automation/src/authorized_effect.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+          "labels": [
+            "sourceBase",
+            "observedAtHead"
+          ],
+          "tree_entries": "100644 blob ea83ecd189e6e75a01b32ea7d5fc94a3612501d0\tcodex-rs/hepta-automation/src/authorized_effect.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-automation/src/authorized_effect.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "kernel.evidence",
+      "diagnostic": "mapped source/evidence changed after source observation: codex-rs/hepta-evidence/src/canonical.rs\ncodex-rs/hepta-evidence/src/canonical_tests.rs\ncodex-rs/hepta-evidence/src/frontier_v2.rs\ncodex-rs/hepta-evidence/src/frontier_v2_tests.rs\ncodex-rs/hepta-evidence/src/lib.rs\ncodex-rs/hepta-evidence/src/provider_record.rs\ncodex-rs/hepta-evidence/src/provider_store.rs\ncodex-rs/hepta-evidence/src/provider_turn_tests.rs",
+      "kind": "reported_drift"
+    },
+    {
+      "module": "runtime.supervisor",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-supervisor/src/supervisor.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+          "labels": [
+            "sourceBase",
+            "observedAtHead"
+          ],
+          "tree_entries": "100644 blob 15e5832a642b71c7758bf0916da249b384f06e61\tcodex-rs/hepta-supervisor/src/supervisor.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-supervisor/src/supervisor.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "runtime.fleet",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-fleet/src/lease_ledger.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+          "labels": [
+            "sourceBase"
+          ],
+          "tree_entries": "100644 blob 2b70c835242e817fd51ba6eba9d3f1b812483254\tcodex-rs/hepta-fleet/src/lease_ledger.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-fleet/src/lease_ledger.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "runtime.agentd",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-agentd/src/state.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+          "labels": [
+            "sourceBase"
+          ],
+          "tree_entries": "100644 blob 3f95e32841ce326f80be77dac9e0279d1602351b\tcodex-rs/hepta-agentd/src/state.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-agentd/src/state.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "runtime.codex",
+      "diagnostic": "mapped source/evidence changed after source observation: codex-rs/hepta-codex-adapter/src/execution_contract_tests.rs",
+      "kind": "reported_drift"
+    },
+    {
+      "module": "inference.control",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-infer-core/src/native_control_tests.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-infer-core/src/native_control_tests.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+          "labels": [
+            "sourceBase"
+          ],
+          "tree_entries": "100644 blob 6cff924c6bac7359eec7d7386295275e1932ee07\tcodex-rs/hepta-infer-core/src/native_control_tests.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-infer-core/src/native_control_tests.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "inference.worker",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+          "labels": [
+            "sourceBase"
+          ],
+          "tree_entries": "100644 blob b4112130bad55a3b2c2e1f5b0f411f96bb40c6c7\tcodex-rs/hepta-infer-worker-host/src/model_worker.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-infer-worker-host/src/model_worker.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "utility.ndu",
+      "diagnostic": "mapped source/evidence changed after source observation: codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs\ncodex-rs/hepta-ndu/src/generation_rollout.rs\ncodex-rs/hepta-ndu/src/generation_rollout_tests.rs\ncodex-rs/hepta-ndu/src/lib.rs\ncodex-rs/hepta-ndu/src/modality_portfolio.rs\ncodex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "kind": "reported_drift"
+    },
+    {
+      "module": "neuron.runtime",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-infer-core/src/neuron_feature.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "4c2fe474101d4756202edd6d44e24588de144654",
+          "labels": [
+            "sourceBase"
+          ],
+          "tree_entries": "100644 blob 03fab127ea8daedd4f5b1d332a47c2e78aa5f8b6\tcodex-rs/hepta-infer-core/src/neuron_feature.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-infer-core/src/neuron_feature.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "prompt.optimizer",
+      "diagnostic": "mapped source/evidence changed after source observation: codex-rs/hepta-prompt-optimizer/src/graph.rs",
+      "kind": "reported_drift"
+    },
+    {
+      "module": "intelligence.control",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-agentd/src/state.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "4c2fe474101d4756202edd6d44e24588de144654",
+          "labels": [
+            "sourceBase",
+            "observedAtHead"
+          ],
+          "tree_entries": "100644 blob 3f95e32841ce326f80be77dac9e0279d1602351b\tcodex-rs/hepta-agentd/src/state.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-agentd/src/state.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "cognitive.types",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-cognitive-types/src/lib.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-cognitive-types/src/lib.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+          "labels": [
+            "sourceBase"
+          ],
+          "tree_entries": "100644 blob 2d8726dea9bcc25e98c03c96fb5d18f2f1cccad2\tcodex-rs/hepta-cognitive-types/src/lib.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-cognitive-types/src/lib.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "cognitive.store",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+          "labels": [
+            "sourceBase"
+          ],
+          "tree_entries": "100644 blob 4cc73c0a8eecb2d2e2e20f1c62868a0919b92226\tcodex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "cognitive.read",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-agentd/src/state_isolation_tests.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-agentd/src/state_isolation_tests.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+          "labels": [
+            "sourceBase",
+            "observedAtHead"
+          ],
+          "tree_entries": "100644 blob 42b4ef6dfa6af29790ead393e14071bc73b2a439\tcodex-rs/hepta-agentd/src/state_isolation_tests.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-agentd/src/state_isolation_tests.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "memory.retrieval",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "8024133b32ced62a8c0f64b27892b3b07bd567dc",
+          "labels": [
+            "sourceBase",
+            "observedAtHead"
+          ],
+          "tree_entries": "100644 blob cf8a0604a704c4d55f3ae14347aa9ee051e26ee6\tcodex-rs/hepta-memory-retrieval/src/engram.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '8024133b32ced62a8c0f64b27892b3b07bd567dc:codex-rs/hepta-memory-retrieval/src/engram.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "knowledge.graph",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-kg/src/generation.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-kg/src/generation.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+          "labels": [
+            "sourceBase",
+            "observedAtHead"
+          ],
+          "tree_entries": "100644 blob bf4d5b20681df6c25da83d09a819a9ec1a37f978\tcodex-rs/hepta-kg/src/generation.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-kg/src/generation.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "compact.engine",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-compact-engine/src/qualified.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-compact-engine/src/qualified.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+          "labels": [
+            "sourceBase"
+          ],
+          "tree_entries": "100644 blob e4cda5b81edd20453179369bdee6ba5e1bb41b2c\tcodex-rs/hepta-compact-engine/src/qualified.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-compact-engine/src/qualified.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "learning.ledger",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "4c2fe474101d4756202edd6d44e24588de144654",
+          "labels": [
+            "sourceBase"
+          ],
+          "tree_entries": "100644 blob cb4c49b0a593ed0ed9703f10eaea88efb3a5f456\tcodex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "learning.operator",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-bellman-operator/src/dataset_bound.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-bellman-operator/src/dataset_bound.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "4c2fe474101d4756202edd6d44e24588de144654",
+          "labels": [
+            "sourceBase",
+            "observedAtHead"
+          ],
+          "tree_entries": "100644 blob 7ae41bc0310d08ebb7bfb2913c4da60f805b3615\tcodex-rs/hepta-bellman-operator/src/dataset_bound.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-bellman-operator/src/dataset_bound.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "learning.eval",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "4c2fe474101d4756202edd6d44e24588de144654",
+          "labels": [
+            "sourceBase"
+          ],
+          "tree_entries": "100644 blob 65d71a566c92610b2c8dfd655d66a66d3400d4b7\tcodex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "learning.artifacts",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "4c2fe474101d4756202edd6d44e24588de144654",
+          "labels": [
+            "sourceBase"
+          ],
+          "tree_entries": "100644 blob 644747d123d262c94d62be685b7352d60124cee2\tcodex-rs/hepta-learning-artifacts/src/owner_host.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-learning-artifacts/src/owner_host.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "learning.plasticity",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "4c2fe474101d4756202edd6d44e24588de144654",
+          "labels": [
+            "sourceBase"
+          ],
+          "tree_entries": "100644 blob 6f0cf1eb973dbca69ba191aa282f802f0063ef54\tcodex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "automation.taskflow",
+      "diagnostic": "source/evidence absent at historical anchor: codex-rs/hepta-automation/src/authorized_effect.rs",
+      "kind": "reported_absent",
+      "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
+      "historical_identity_checks": [
+        {
+          "commit": "4c2fe474101d4756202edd6d44e24588de144654",
+          "labels": [
+            "sourceBase",
+            "observedAtHead"
+          ],
+          "tree_entries": "100644 blob ea83ecd189e6e75a01b32ea7d5fc94a3612501d0\tcodex-rs/hepta-automation/src/authorized_effect.rs",
+          "path_in_tree": true,
+          "cat_file_error": "Command '['git', '--literal-pathspecs', '-c', 'core.fsmonitor=false', 'cat-file', '-t', '4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-automation/src/authorized_effect.rs']' returned non-zero exit status 128."
+        }
+      ]
+    },
+    {
+      "module": "channel.matrix",
+      "diagnostic": "mapped source/evidence changed after source observation: codex-rs/hepta-matrixd/src/control.rs\ncodex-rs/hepta-matrixd/src/runtime/recovery_tests.rs\ncodex-rs/hepta-matrixd/tests/fixtures/real_synapse_process_diagnostics.rs\ncodex-rs/hepta-matrixd/tests/fixtures/real_synapse_process_diagnostics_tests.rs\ncodex-rs/hepta-matrixd/tests/real_synapse_e2e.rs",
+      "kind": "reported_drift"
+    },
+    {
+      "module": "control.runtime",
+      "diagnostic": "mapped source/evidence changed after source observation: codex-rs/hepta-control-plane/src/organ_registry_lifecycle_tests.rs\ncodex-rs/hepta-control-plane/src/planner_store.rs\ncodex-rs/hepta-control-plane/src/planner_store_fs.rs",
+      "kind": "reported_drift"
+    }
+  ]
+}

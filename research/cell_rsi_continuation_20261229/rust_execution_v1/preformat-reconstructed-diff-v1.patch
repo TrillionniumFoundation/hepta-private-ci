@@ -1,0 +1,1374 @@
+--- before/codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs
++++ after/codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs
+@@ -77,15 +77,21 @@
+             } else {
+                 "alternate"
+             };
+-            let value = if index == 0 { FixedQ32::ONE } else { FixedQ32::ZERO };
++            let value = if index == 0 {
++                FixedQ32::ONE
++            } else {
++                FixedQ32::ZERO
++            };
+             let name = format!("{label}-{action}");
+             let mut decision = owners::decision(&name);
+             decision.candidate_ids = action_ids.to_vec();
+             decision.selected_candidate_id = selected.clone();
+             decision.completeness.candidates_digest = candidate_ids_digest_v2(action_ids);
+             decision.completeness.canonical_order_digest = candidate_order_digest_v2(action_ids);
+-            decision.completeness.candidate_count =
+-                action_ids.len().try_into().expect("bounded complete candidate set");
++            decision.completeness.candidate_count = action_ids
++                .len()
++                .try_into()
++                .expect("bounded complete candidate set");
+             let evidence = signing.sign(
+                 LearningEvidenceRoleV1::Generator,
+                 &decision_signing_payload_v2(&decision).expect("Decision payload"),
+--- before/codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs
++++ after/codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs
+@@ -11,14 +11,14 @@
+ use codex_hepta_types::FixedQ32;
+ use std::sync::Arc;
+ 
++#[path = "cognitive_ranker_admission_tests.rs"]
++mod cognitive_ranker_admission_tests;
+ #[path = "cross_owner_terminal_test_evaluation.rs"]
+ mod evaluation;
+ #[path = "cross_owner_terminal_test_fixture.rs"]
+ mod fixture;
+ #[path = "cross_owner_terminal_test_owners.rs"]
+ mod owners;
+-#[path = "cognitive_ranker_admission_tests.rs"]
+-mod cognitive_ranker_admission_tests;
+ use fixture::Fixture;
+ use fixture::now_ms;
+ use owners::digest;
+--- before/codex-rs/hepta-agentd/src/cross_owner_terminal_test_evaluation.rs
++++ after/codex-rs/hepta-agentd/src/cross_owner_terminal_test_evaluation.rs
+@@ -404,7 +404,12 @@
+     VerifiedSelfEvolutionSelectionV1,
+ ) {
+     qualify_with_predecessor(
+-        root, candidate, dataset, snapshot, signing, digest("baseline-model"),
++        root,
++        candidate,
++        dataset,
++        snapshot,
++        signing,
++        digest("baseline-model"),
+     )
+ }
+ 
+--- before/codex-rs/hepta-agentd/src/cognitive_ranker_admission.rs
++++ after/codex-rs/hepta-agentd/src/cognitive_ranker_admission.rs
+@@ -81,7 +81,9 @@
+                     || self.dataset.snapshot.ledger_head_digest != receipt.ledger_head_digest
+                     || self.dataset.snapshot.objective_digest != receipt.objective_digest
+                 {
+-                    return Err("ranker evaluation dataset differs from the selected cut".to_string());
++                    return Err(
++                        "ranker evaluation dataset differs from the selected cut".to_string()
++                    );
+                 }
+                 // Compare the original cut to the selection, not to today's
+                 // head: unrelated appends must not invalidate live evidence.
+@@ -116,26 +118,30 @@
+ 
+     pub(super) fn with_current<T>(&self, consume: impl FnOnce() -> T) -> Result<T, String> {
+         match self {
+-            Self::Selection { selection, current, evaluation } => {
+-                evaluation.with_current(selection.receipt(), current.as_ref(), |verifier, now| {
+-                    selection
++            Self::Selection {
++                selection,
++                current,
++                evaluation,
++            } => evaluation.with_current(selection.receipt(), current.as_ref(), |verifier, now| {
++                selection
++                    .revalidate_current(verifier, now)
++                    .map_err(|error| format!("ranker independent selection: {error}"))?;
++                Ok(consume())
++            }),
++            Self::Rollback {
++                rollback,
++                current,
++                evaluation,
++            } => evaluation.with_current(
++                rollback.selection().receipt(),
++                current.as_ref(),
++                |verifier, now| {
++                    rollback
+                         .revalidate_current(verifier, now)
+-                        .map_err(|error| format!("ranker independent selection: {error}"))?;
++                        .map_err(|error| format!("ranker independent rollback: {error}"))?;
+                     Ok(consume())
+-                })
+-            }
+-            Self::Rollback { rollback, current, evaluation } => {
+-                evaluation.with_current(
+-                    rollback.selection().receipt(),
+-                    current.as_ref(),
+-                    |verifier, now| {
+-                        rollback
+-                            .revalidate_current(verifier, now)
+-                            .map_err(|error| format!("ranker independent rollback: {error}"))?;
+-                        Ok(consume())
+-                    },
+-                )
+-            }
++                },
++            ),
+             #[cfg(test)]
+             Self::Fixture => Ok(consume()),
+         }
+--- before/codex-rs/hepta-agentd/src/cognitive_ranker_admission_tests.rs
++++ after/codex-rs/hepta-agentd/src/cognitive_ranker_admission_tests.rs
+@@ -40,7 +40,10 @@
+ struct Registry(Arc<Fixture>);
+ impl CurrentCognitiveRegistry for Registry {
+     fn current(&self) -> Result<VerifiedCurrentRegistryViewV1, String> {
+-        self.0.owner.current_registry_view(now_ms()).map_err(|error| error.to_string())
++        self.0
++            .owner
++            .current_registry_view(now_ms())
++            .map_err(|error| error.to_string())
+     }
+ }
+ 
+@@ -59,7 +62,11 @@
+ impl CurrentCognitiveAdmissionV1 for Admission {
+     fn current(&self) -> Result<CognitiveAdmissionCurrentV1, String> {
+         Ok(CognitiveAdmissionCurrentV1 {
+-            verifier: self.verifier.lock().expect("trust lock").clone()
++            verifier: self
++                .verifier
++                .lock()
++                .expect("trust lock")
++                .clone()
+                 .ok_or("current learning trust unavailable")?,
+             now: self.now.load(Ordering::SeqCst),
+         })
+@@ -72,14 +79,23 @@
+ 
+ fn pins(f: &Fixture) -> (PinnedCandidateSpec, TabularPayloadPinV1) {
+     let artifact = f.request.candidate.artifact();
+-    let view = f.owner.current_registry_view(now_ms()).expect("owner CURRENT");
++    let view = f
++        .owner
++        .current_registry_view(now_ms())
++        .expect("owner CURRENT");
+     (
+         PinnedCandidateSpec {
+             registry_receipt: view.receipt(),
+-            manifest: view.registry().manifest(&artifact.artifact_id).expect("published manifest").clone(),
++            manifest: view
++                .registry()
++                .manifest(&artifact.artifact_id)
++                .expect("published manifest")
++                .clone(),
+         },
+         TabularPayloadPinV1 {
+-            payload_digest: Digest32::of_bytes(&encode_tabular_payload_v1(artifact).expect("payload")),
++            payload_digest: Digest32::of_bytes(
++                &encode_tabular_payload_v1(artifact).expect("payload"),
++            ),
+             artifact_digest: artifact.artifact_digest,
+             objective_digest: artifact.objective_digest,
+             dataset_digest: artifact.dataset_digest,
+@@ -91,9 +107,13 @@
+ }
+ 
+ fn evaluation_owner(f: &Fixture) -> Arc<CognitiveRankerEvaluationOwnerV1> {
+-    Arc::new(CognitiveRankerEvaluationOwnerV1::new(
+-        Arc::clone(&f.b), f.request.evaluation_dataset.clone(),
+-    ).expect("bounded actual evaluation owner"))
++    Arc::new(
++        CognitiveRankerEvaluationOwnerV1::new(
++            Arc::clone(&f.b),
++            f.request.evaluation_dataset.clone(),
++        )
++        .expect("bounded actual evaluation owner"),
++    )
+ }
+ 
+ fn load(
+@@ -104,50 +124,85 @@
+ ) -> Result<PinnedCognitiveRanker, String> {
+     let (snapshot, payload) = f.files();
+     PinnedCognitiveRanker::load_evaluated(
+-        owner(), 2, snapshot, payload, selected, pin,
+-        Arc::new(Registry(Arc::clone(f))), &f.request.selection, admission.clone(), evaluation_owner(f),
++        owner(),
++        2,
++        snapshot,
++        payload,
++        selected,
++        pin,
++        Arc::new(Registry(Arc::clone(f))),
++        &f.request.selection,
++        admission.clone(),
++        evaluation_owner(f),
+     )
+ }
+ 
+ async fn memory() -> (tempfile::TempDir, CognitiveStore, Vec<CognitiveContextItem>) {
+     let directory = tempfile::tempdir().expect("Memory root");
+-    let fleet = directory.path().canonicalize().expect("canonical root").join("fleet");
++    let fleet = directory
++        .path()
++        .canonicalize()
++        .expect("canonical root")
++        .join("fleet");
+     std::fs::create_dir(&fleet).expect("Fleet directory");
+-    let layout = HeptaFleetRoot::parse(fleet).expect("Fleet root").layout().agent(&owner());
++    let layout = HeptaFleetRoot::parse(fleet)
++        .expect("Fleet root")
++        .layout()
++        .agent(&owner());
+     let store = CognitiveStore::open(&layout).await.expect("SQLite owner");
+     let access = CognitiveAccess::agent_private(owner());
+     let scope = CognitiveScope::AgentPrivate;
+-    let citation = store.append_source(&access, &SourceDraft {
+-        scope: scope.clone(),
+-        kind: LedgerSourceKind::ExplicitMemoryDirective,
+-        event_key: "ranker-admission-source".to_owned(),
+-        content: b"verified lemon descriptions".to_vec(),
+-        observed_at_unix_seconds: 100,
+-    }).await.expect("source");
++    let citation = store
++        .append_source(
++            &access,
++            &SourceDraft {
++                scope: scope.clone(),
++                kind: LedgerSourceKind::ExplicitMemoryDirective,
++                event_key: "ranker-admission-source".to_owned(),
++                content: b"verified lemon descriptions".to_vec(),
++                observed_at_unix_seconds: 100,
++            },
++        )
++        .await
++        .expect("source");
+     for name in ["alpha", "beta"] {
+-        store.remember_memory(&access, &MemoryDraft {
+-            stable_key: name.to_owned(),
+-            revision: MemoryRevisionDraft {
+-                scope: scope.clone(), content: format!("verified lemon orchard {name}"),
+-                verification: MemoryVerification::Verified,
+-                lifecycle: MemoryLifecycleState::Active,
+-                valid_from_unix_seconds: 100, valid_to_unix_seconds: None,
+-                citations: vec![citation.clone()],
+-            },
+-        }).await.expect("memory");
++        store
++            .remember_memory(
++                &access,
++                &MemoryDraft {
++                    stable_key: name.to_owned(),
++                    revision: MemoryRevisionDraft {
++                        scope: scope.clone(),
++                        content: format!("verified lemon orchard {name}"),
++                        verification: MemoryVerification::Verified,
++                        lifecycle: MemoryLifecycleState::Active,
++                        valid_from_unix_seconds: 100,
++                        valid_to_unix_seconds: None,
++                        citations: vec![citation.clone()],
++                    },
++                },
++            )
++            .await
++            .expect("memory");
+     }
+     let baseline = crate::cognitive_context::read(&store, &owner(), 2, "lemon", 4, None)
+-        .await.expect("ordinary baseline read");
++        .await
++        .expect("ordinary baseline read");
+     assert_eq!(baseline.items.len(), 2);
+     (directory, store, baseline.items)
+ }
+ 
+ async fn ranking_fixture(items: &[CognitiveContextItem]) -> Arc<Fixture> {
+-    Arc::new(Fixture::with_training_ids(
+-        cognitive_sensor_id("lemon").expect("query"),
+-        [cognitive_action_id(&items[1]).expect("higher-valued action"),
+-         cognitive_action_id(&items[0]).expect("lower-valued action")],
+-    ).await)
++    Arc::new(
++        Fixture::with_training_ids(
++            cognitive_sensor_id("lemon").expect("query"),
++            [
++                cognitive_action_id(&items[1]).expect("higher-valued action"),
++                cognitive_action_id(&items[0]).expect("lower-valued action"),
++            ],
++        )
++        .await,
++    )
+ }
+ 
+ #[tokio::test]
+@@ -156,16 +211,30 @@
+     let f = ranking_fixture(&items).await;
+     let admission = Admission::new(&f);
+     let (selected, pin) = pins(&f);
+-    assert_ne!(pin.artifact_digest, pin.payload_digest, "different identity domains");
+-    assert_ne!(pin.dataset_digest, f.request.selection.receipt().dataset_digest,
+-        "training and held-out evaluation are distinct owner datasets");
+-    assert_eq!(selected.manifest.support_digest,
+-        f.request.original_publication.admission.validated_manifest.manifest_digest,
+-        "V2 registry support binds the validated manifest closure");
++    assert_ne!(
++        pin.artifact_digest, pin.payload_digest,
++        "different identity domains"
++    );
++    assert_ne!(
++        pin.dataset_digest,
++        f.request.selection.receipt().dataset_digest,
++        "training and held-out evaluation are distinct owner datasets"
++    );
++    assert_eq!(
++        selected.manifest.support_digest,
++        f.request
++            .original_publication
++            .admission
++            .validated_manifest
++            .manifest_digest,
++        "V2 registry support binds the validated manifest closure"
++    );
+     let before = encode_tabular_payload_v1(f.request.candidate.artifact()).expect("bytes");
+-    let ranker = Arc::new(load(&f, &admission, selected.clone(), pin.clone()).expect("evaluated loader"));
++    let ranker =
++        Arc::new(load(&f, &admission, selected.clone(), pin.clone()).expect("evaluated loader"));
+     let first = crate::cognitive_context::read(&store, &owner(), 2, "lemon", 1, Some(&ranker))
+-        .await.expect("ordinary selected read");
++        .await
++        .expect("ordinary selected read");
+     assert_eq!(first.items, vec![items[1].clone()]);
+     // Ordinary read ranks admitted items, then authenticates the policy with
+     // the existing empty-item rank probe in cognitive_context.rs.
+@@ -174,11 +243,22 @@
+     // Reopen the same durable publication files, not retained decoded weights.
+     let ranker = Arc::new(load(&f, &admission, selected, pin).expect("successor cold reload"));
+     let second = crate::cognitive_context::read(&store, &owner(), 2, "lemon", 1, Some(&ranker))
+-        .await.expect("reloaded ordinary selected read");
++        .await
++        .expect("reloaded ordinary selected read");
+     assert_eq!(second.items, first.items);
+-    assert_eq!(ranker.metrics().rankings_applied, 2, "fresh cache performs the same read and policy probe");
+-    assert!(ranker.require_identity(&owner(), 1).is_err(), "predecessor generation stays fenced");
+-    assert_eq!(encode_tabular_payload_v1(f.request.candidate.artifact()).expect("bytes"), before);
++    assert_eq!(
++        ranker.metrics().rankings_applied,
++        2,
++        "fresh cache performs the same read and policy probe"
++    );
++    assert!(
++        ranker.require_identity(&owner(), 1).is_err(),
++        "predecessor generation stays fenced"
++    );
++    assert_eq!(
++        encode_tabular_payload_v1(f.request.candidate.artifact()).expect("bytes"),
++        before
++    );
+ }
+ 
+ #[tokio::test]
+@@ -207,7 +287,9 @@
+     let admission = Admission::new(&f);
+     let at_admission = admission.now.load(Ordering::SeqCst);
+     let (selected, pin) = pins(&f);
+-    admission.now.store(f.sign_b.now + 300_000_001, Ordering::SeqCst);
++    admission
++        .now
++        .store(f.sign_b.now + 300_000_001, Ordering::SeqCst);
+     assert!(load(&f, &admission, selected.clone(), pin.clone()).is_err());
+     admission.now.store(at_admission, Ordering::SeqCst);
+     *admission.verifier.lock().expect("trust lock") = None;
+@@ -227,7 +309,10 @@
+     assert_eq!(output, items);
+     assert_eq!(ranker.metrics().revalidation_failures, 1);
+     *admission.verifier.lock().expect("trust lock") = Some(Arc::clone(&f.sign_b.verifier));
+-    assert!(ranker.rank(&owner(), 2, "lemon", &mut output).is_err(), "closed cache needs explicit reload");
++    assert!(
++        ranker.rank(&owner(), 2, "lemon", &mut output).is_err(),
++        "closed cache needs explicit reload"
++    );
+     assert_eq!(ranker.metrics().rankings_applied, 0);
+ }
+ 
+@@ -240,16 +325,31 @@
+     let (selected, pin) = pins(&f);
+     let ranker = Arc::new(load(&f, &admission, selected, pin).expect("evaluated loader"));
+     let read = crate::cognitive_context::read(&store, &owner(), 2, "lemon", 1, Some(&ranker))
+-        .await.expect("ordinary selected read");
+-    admission.now.store(f.sign_b.now + 300_000_001, Ordering::SeqCst);
++        .await
++        .expect("ordinary selected read");
++    admission
++        .now
++        .store(f.sign_b.now + 300_000_001, Ordering::SeqCst);
+     let result = crate::cognitive_context::revalidate_with_retrieval_context(
+-        crate::cognitive_context::test_context_plans(), &store, &owner(),
+-        &read.snapshot_digest, &read.read_digest, read.omitted_records,
+-        &read.items, read.plan.as_ref(), Some(&ranker), 2, None,
+-    ).await;
++        crate::cognitive_context::test_context_plans(),
++        &store,
++        &owner(),
++        &read.snapshot_digest,
++        &read.read_digest,
++        read.omitted_records,
++        &read.items,
++        read.plan.as_ref(),
++        Some(&ranker),
++        2,
++        None,
++    )
++    .await;
+     assert!(result.is_err(), "expired selection cannot reach final use");
+     admission.now.store(original_time, Ordering::SeqCst);
+-    assert!(ranker.revalidate().is_err(), "restoring the clock cannot resurrect a closed cache");
++    assert!(
++        ranker.revalidate().is_err(),
++        "restoring the clock cannot resurrect a closed cache"
++    );
+     // Ordinary read ranks admitted items, then authenticates the policy with
+     // the existing empty-item rank probe in cognitive_context.rs.
+     assert_eq!(ranker.metrics().rankings_applied, 2);
+--- before/codex-rs/hepta-agentd/src/cognitive_ranker_rollback_tests.rs
++++ after/codex-rs/hepta-agentd/src/cognitive_ranker_rollback_tests.rs
+@@ -10,17 +10,20 @@
+ use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
+ use codex_hepta_types::Generation;
+ 
+-use super::*;
+ use super::super::evaluation;
+ use super::super::owners;
+ use super::super::owners::id;
++use super::*;
+ use crate::AgentdSharedReplayHostV1;
+ use crate::shared_terminal_clock::SharedTerminalClockV1;
+ 
+ struct OwnerRegistry(Mutex<LearningArtifactOwnerService>);
+ impl CurrentCognitiveRegistry for OwnerRegistry {
+     fn current(&self) -> Result<VerifiedCurrentRegistryViewV1, String> {
+-        self.0.lock().expect("artifact owner").current_registry_view(now_ms())
++        self.0
++            .lock()
++            .expect("artifact owner")
++            .current_registry_view(now_ms())
+             .map_err(|error| error.to_string())
+     }
+ }
+@@ -29,41 +32,63 @@
+ async fn signed_rollback_restores_published_predecessor_at_fresh_generation_and_expires() {
+     let (_root, store, items) = memory().await;
+     let f = ranking_fixture(&items).await;
+-    let predecessor = f.a.with_writer(|writer| {
+-        AgentdSharedReplayHostV1::fit_bound_from_source(
+-            f.grant_a.clone(), writer, &f.request.training_dataset,
+-            TerminalCellProfileV1 {
+-                artifact_id: id("baseline"), producer_id: id("generator"),
+-                generation: Generation::new(1).expect("predecessor generation"),
+-                sensor_id: cognitive_sensor_id("lemon").expect("query"),
+-                objective_digest: digest("native-objective"),
+-                run_snapshot_digest: digest("native-run-snapshot"),
+-                unit_profile_digest: digest("native-reward-units"),
+-                action_ids: vec![cognitive_action_id(&items[1]).expect("action"),
+-                                 cognitive_action_id(&items[0]).expect("action"),
+-                                 id("abstain")],
+-                minimum_samples_per_action: 1,
+-            },
+-            f.request.training_source_bindings.clone(), now_ms(),
+-        )
+-    }).expect("sole training owner").expect("actual predecessor fit");
++    let predecessor =
++        f.a.with_writer(|writer| {
++            AgentdSharedReplayHostV1::fit_bound_from_source(
++                f.grant_a.clone(),
++                writer,
++                &f.request.training_dataset,
++                TerminalCellProfileV1 {
++                    artifact_id: id("baseline"),
++                    producer_id: id("generator"),
++                    generation: Generation::new(1).expect("predecessor generation"),
++                    sensor_id: cognitive_sensor_id("lemon").expect("query"),
++                    objective_digest: digest("native-objective"),
++                    run_snapshot_digest: digest("native-run-snapshot"),
++                    unit_profile_digest: digest("native-reward-units"),
++                    action_ids: vec![
++                        cognitive_action_id(&items[1]).expect("action"),
++                        cognitive_action_id(&items[0]).expect("action"),
++                        id("abstain"),
++                    ],
++                    minimum_samples_per_action: 1,
++                },
++                f.request.training_source_bindings.clone(),
++                now_ms(),
++            )
++        })
++        .expect("sole training owner")
++        .expect("actual predecessor fit");
+     let artifacts_root = f.root.path().join("rollback-artifacts");
+     let mut artifact_owner = owners::artifact_owner(&artifacts_root, now_ms());
+     let request = owners::publication_request(&predecessor, now_ms());
+-    let published = f.host_a.publish_with_ledger_check(
+-        predecessor.clone(), &mut artifact_owner, request,
+-        SharedTerminalClockV1::NativeMilliseconds,
+-        |candidate, _| f.a.with_writer(|writer| candidate.revalidate_ledger(writer, now_ms()))
+-            .expect("sole training owner"),
+-    ).await.expect("durable predecessor publication");
++    let published = f
++        .host_a
++        .publish_with_ledger_check(
++            predecessor.clone(),
++            &mut artifact_owner,
++            request,
++            SharedTerminalClockV1::NativeMilliseconds,
++            |candidate, _| {
++                f.a.with_writer(|writer| candidate.revalidate_ledger(writer, now_ms()))
++                    .expect("sole training owner")
++            },
++        )
++        .await
++        .expect("durable predecessor publication");
+     let receipt = published.receipt().clone();
+     let evaluation_root = f.root.path().join("rollback-evaluation");
+     std::fs::create_dir(&evaluation_root).expect("separate holdout owner");
+-    let snapshot = f.b.with_writer(|writer| writer.snapshot().expect("evaluation snapshot"))
+-        .expect("sole evaluation owner");
++    let snapshot =
++        f.b.with_writer(|writer| writer.snapshot().expect("evaluation snapshot"))
++            .expect("sole evaluation owner");
+     let (_, selection) = evaluation::qualify_with_predecessor(
+-        &evaluation_root, &f.request.candidate, &f.request.evaluation_dataset,
+-        &snapshot, &f.sign_b, predecessor.artifact().artifact_digest,
++        &evaluation_root,
++        &f.request.candidate,
++        &f.request.evaluation_dataset,
++        &snapshot,
++        &f.sign_b,
++        predecessor.artifact().artifact_digest,
+     );
+     let regression = digest("explicit fixture regression observation");
+     let evidence = f.sign_b.sign(
+@@ -71,59 +96,112 @@
+         &rollback_signing_payload_v1(&selection, regression).expect("rollback payload"),
+     );
+     let rollback = admit_self_evolution_rollback_v1(
+-        &selection, regression, &evidence, &f.sign_b.verifier,
++        &selection,
++        regression,
++        &evidence,
++        &f.sign_b.verifier,
+         super::super::super::now_pair().expect("clock").1,
+-    ).expect("independently signed rollback");
+-    assert_eq!(rollback.rollback_generation(), Generation::new(3).expect("fresh generation"));
++    )
++    .expect("independently signed rollback");
++    assert_eq!(
++        rollback.rollback_generation(),
++        Generation::new(3).expect("fresh generation")
++    );
+     let admission = Admission::new(&f);
+     let original_time = admission.now.load(Ordering::SeqCst);
+     let artifact = predecessor.artifact();
+     let bytes = encode_tabular_payload_v1(artifact).expect("predecessor payload");
+     let pin = TabularPayloadPinV1 {
+-        payload_digest: Digest32::of_bytes(&bytes), artifact_digest: artifact.artifact_digest,
+-        objective_digest: artifact.objective_digest, dataset_digest: artifact.dataset_digest,
++        payload_digest: Digest32::of_bytes(&bytes),
++        artifact_digest: artifact.artifact_digest,
++        objective_digest: artifact.objective_digest,
++        dataset_digest: artifact.dataset_digest,
+         sensor_core_digest: artifact.sensor_core_digest,
+-        training_profile_digest: artifact.training_profile_digest, generation: artifact.generation,
++        training_profile_digest: artifact.training_profile_digest,
++        generation: artifact.generation,
+     };
+     assert_ne!(pin.payload_digest, pin.artifact_digest);
+-    let view = artifact_owner.current_registry_view(now_ms()).expect("CURRENT");
++    let view = artifact_owner
++        .current_registry_view(now_ms())
++        .expect("CURRENT");
+     let selected = PinnedCandidateSpec {
+         registry_receipt: view.receipt(),
+-        manifest: view.registry().manifest(&artifact.artifact_id).expect("published predecessor").clone(),
++        manifest: view
++            .registry()
++            .manifest(&artifact.artifact_id)
++            .expect("published predecessor")
++            .clone(),
+     };
+-    let snapshot_path = std::fs::read_dir(artifacts_root.join("registries")).expect("registries")
++    let snapshot_path = std::fs::read_dir(artifacts_root.join("registries"))
++        .expect("registries")
+         .map(|entry| entry.expect("entry").path())
+-        .find(|path| path.file_name().expect("name").to_string_lossy()
+-            .starts_with(&format!("{}-", receipt.registry_head_digest))).expect("exact snapshot");
+-    let payload_path = artifacts_root.join("payloads")
+-        .join(format!("{}-{}.bin", artifact.artifact_id, pin.payload_digest));
+-    let current: Arc<dyn CurrentCognitiveRegistry> = Arc::new(OwnerRegistry(Mutex::new(artifact_owner)));
+-    let reload = |generation| PinnedCognitiveRanker::load_evaluated_rollback(
+-        owner(), generation, File::open(&snapshot_path).expect("snapshot"),
+-        File::open(&payload_path).expect("payload"), selected.clone(), pin.clone(),
+-        Arc::clone(&current), &rollback, admission.clone(), evaluation_owner(&f),
+-    );
+-    assert!(reload(1).is_err(), "rollback cannot resurrect the predecessor runtime generation");
++        .find(|path| {
++            path.file_name()
++                .expect("name")
++                .to_string_lossy()
++                .starts_with(&format!("{}-", receipt.registry_head_digest))
++        })
++        .expect("exact snapshot");
++    let payload_path = artifacts_root.join("payloads").join(format!(
++        "{}-{}.bin",
++        artifact.artifact_id, pin.payload_digest
++    ));
++    let current: Arc<dyn CurrentCognitiveRegistry> =
++        Arc::new(OwnerRegistry(Mutex::new(artifact_owner)));
++    let reload = |generation| {
++        PinnedCognitiveRanker::load_evaluated_rollback(
++            owner(),
++            generation,
++            File::open(&snapshot_path).expect("snapshot"),
++            File::open(&payload_path).expect("payload"),
++            selected.clone(),
++            pin.clone(),
++            Arc::clone(&current),
++            &rollback,
++            admission.clone(),
++            evaluation_owner(&f),
++        )
++    };
++    assert!(
++        reload(1).is_err(),
++        "rollback cannot resurrect the predecessor runtime generation"
++    );
+     let ranker = Arc::new(reload(3).expect("live exact predecessor loader"));
+     let read = crate::cognitive_context::read(&store, &owner(), 3, "lemon", 1, Some(&ranker))
+-        .await.expect("ordinary rollback read");
++        .await
++        .expect("ordinary rollback read");
+     assert_eq!(read.items, vec![items[1].clone()]);
+     drop(ranker);
+     let ranker = Arc::new(reload(3).expect("reopened predecessor bytes"));
+-    admission.now.store(f.sign_b.now + 300_000_001, Ordering::SeqCst);
+-    assert!(ranker.revalidate().is_err(), "expired rollback closes consumption");
++    admission
++        .now
++        .store(f.sign_b.now + 300_000_001, Ordering::SeqCst);
++    assert!(
++        ranker.revalidate().is_err(),
++        "expired rollback closes consumption"
++    );
+     assert_eq!(ranker.metrics().revalidation_failures, 1);
+-    assert!(reload(3).is_err(), "expired rollback also closes cold loading");
++    assert!(
++        reload(3).is_err(),
++        "expired rollback also closes cold loading"
++    );
+     // A new explicit load after restoring this fixture clock is separate from
+     // the closed cache. It must still reject a subsequently corrected dataset.
+     admission.now.store(original_time, Ordering::SeqCst);
+     let current_ranker = reload(3).expect("fresh live rollback load");
+     let corrected_at = super::currentness::correct_evaluation(&f);
+     admission.now.store(corrected_at, Ordering::SeqCst);
+-    rollback.revalidate_current(&f.sign_b.verifier, corrected_at)
++    rollback
++        .revalidate_current(&f.sign_b.verifier, corrected_at)
+         .expect("rollback role token alone is still live");
+-    assert!(current_ranker.revalidate().is_err(), "rollback shares the current evaluation cut");
++    assert!(
++        current_ranker.revalidate().is_err(),
++        "rollback shares the current evaluation cut"
++    );
+     assert_eq!(current_ranker.metrics().revalidation_failures, 1);
+-    assert!(reload(3).is_err(), "corrected evaluation also closes rollback cold loading");
++    assert!(
++        reload(3).is_err(),
++        "corrected evaluation also closes rollback cold loading"
++    );
+     assert_eq!(std::fs::read(payload_path).expect("stored payload"), bytes);
+ }
+--- before/codex-rs/hepta-agentd/src/cognitive_ranker_currentness_tests.rs
++++ after/codex-rs/hepta-agentd/src/cognitive_ranker_currentness_tests.rs
+@@ -14,8 +14,8 @@
+ use codex_hepta_learning_ledger::outcome_signing_payload_v2;
+ use codex_hepta_types::FixedQ32;
+ 
++use super::super::owners::id;
+ use super::*;
+-use super::super::owners::id;
+ 
+ pub(super) fn correct_evaluation(f: &Fixture) -> u64 {
+     correct_evaluation_with(f, || {})
+@@ -47,11 +47,24 @@
+     );
+     f.b.with_writer(|writer| {
+         while_locked();
+-        let head = writer.witness_frontier().expect("witness").anchor.chain_digest;
+-        writer.append_outcome(head, corrected, &evidence, now).expect("actual B correction");
+-        assert!(writer.revalidate_dataset_snapshot(&f.request.evaluation_dataset, now).is_err());
+-    }).expect("sole B evaluation owner");
+-    f.request.selection.revalidate_current(&f.sign_b.verifier, now_ms() * 1_000)
++        let head = writer
++            .witness_frontier()
++            .expect("witness")
++            .anchor
++            .chain_digest;
++        writer
++            .append_outcome(head, corrected, &evidence, now)
++            .expect("actual B correction");
++        assert!(
++            writer
++                .revalidate_dataset_snapshot(&f.request.evaluation_dataset, now)
++                .is_err()
++        );
++    })
++    .expect("sole B evaluation owner");
++    f.request
++        .selection
++        .revalidate_current(&f.sign_b.verifier, now_ms() * 1_000)
+         .expect("the historical role token alone is still live");
+     now
+ }
+@@ -64,8 +77,16 @@
+     let (selected, pin) = pins(f);
+     let (snapshot, payload) = f.files();
+     PinnedCognitiveRanker::load_evaluated(
+-        owner(), 2, snapshot, payload, selected, pin,
+-        Arc::new(Registry(Arc::clone(f))), &f.request.selection, admission, evaluation,
++        owner(),
++        2,
++        snapshot,
++        payload,
++        selected,
++        pin,
++        Arc::new(Registry(Arc::clone(f))),
++        &f.request.selection,
++        admission,
++        evaluation,
+     )
+ }
+ 
+@@ -76,7 +97,9 @@
+     let (selected, pin) = pins(&f);
+     let now = correct_evaluation(&f);
+     admission.now.store(now, Ordering::SeqCst);
+-    let error = load(&f, &admission, selected, pin).err().expect("corrected dataset rejected");
++    let error = load(&f, &admission, selected, pin)
++        .err()
++        .expect("corrected dataset rejected");
+     assert!(error.contains("current evaluation dataset"), "{error}");
+ }
+ 
+@@ -84,27 +107,36 @@
+ async fn evaluated_loader_requires_actual_owner_and_exact_frozen_evaluation_cut() {
+     let f = Arc::new(Fixture::new().await);
+     let admission = Admission::new(&f);
+-    let wrong_owner = Arc::new(CognitiveRankerEvaluationOwnerV1::new(
+-        Arc::clone(&f.a), f.request.evaluation_dataset.clone(),
+-    ).expect("bounded dataset"));
++    let wrong_owner = Arc::new(
++        CognitiveRankerEvaluationOwnerV1::new(
++            Arc::clone(&f.a),
++            f.request.evaluation_dataset.clone(),
++        )
++        .expect("bounded dataset"),
++    );
+     let error = load_with_owners(&f, admission.clone(), wrong_owner)
+-        .err().expect("training owner cannot replace evaluation owner");
++        .err()
++        .expect("training owner cannot replace evaluation owner");
+     assert!(error.contains("different current trust"), "{error}");
+ 
+-    let wrong_dataset = Arc::new(CognitiveRankerEvaluationOwnerV1::new(
+-        Arc::clone(&f.b), f.request.training_dataset.clone(),
+-    ).expect("bounded dataset"));
++    let wrong_dataset = Arc::new(
++        CognitiveRankerEvaluationOwnerV1::new(Arc::clone(&f.b), f.request.training_dataset.clone())
++            .expect("bounded dataset"),
++    );
+     let error = load_with_owners(&f, admission.clone(), wrong_dataset)
+-        .err().expect("training receipt cannot replace selected evaluation");
++        .err()
++        .expect("training receipt cannot replace selected evaluation");
+     assert!(error.contains("selected cut"), "{error}");
+ 
+     let mut changed_cut = f.request.evaluation_dataset.clone();
+     changed_cut.snapshot.ledger_head_digest = digest("different evaluation cut");
+-    let wrong_cut = Arc::new(CognitiveRankerEvaluationOwnerV1::new(
+-        Arc::clone(&f.b), changed_cut,
+-    ).expect("bounded dataset"));
++    let wrong_cut = Arc::new(
++        CognitiveRankerEvaluationOwnerV1::new(Arc::clone(&f.b), changed_cut)
++            .expect("bounded dataset"),
++    );
+     let error = load_with_owners(&f, admission.clone(), wrong_cut)
+-        .err().expect("original head is part of selected dataset binding");
++        .err()
++        .expect("original head is part of selected dataset binding");
+     assert!(error.contains("selected cut"), "{error}");
+ 
+     let mut oversized = f.request.evaluation_dataset.clone();
+@@ -127,14 +159,23 @@
+     let now = correct_evaluation(&f);
+     admission.now.store(now, Ordering::SeqCst);
+     let read = crate::cognitive_context::read(&store, &owner(), 2, "lemon", 1, Some(&ranker)).await;
+-    assert!(read.is_err(), "ordinary requests cannot consume corrected evaluation");
++    assert!(
++        read.is_err(),
++        "ordinary requests cannot consume corrected evaluation"
++    );
+     assert_eq!(ranker.metrics().rankings_applied, 0);
+     assert_eq!(ranker.metrics().revalidation_failures, 1);
+     let mut output = items.clone();
+     assert!(ranker.rank(&owner(), 2, "lemon", &mut output).is_err());
+     assert_eq!(output, items, "failed admission cannot reorder candidates");
+-    assert!(ranker.revalidate().is_err(), "the failed cache stays closed");
+-    assert!(load(&f, &admission, selected, pin).is_err(), "cold reload still checks the owner");
++    assert!(
++        ranker.revalidate().is_err(),
++        "the failed cache stays closed"
++    );
++    assert!(
++        load(&f, &admission, selected, pin).is_err(),
++        "cold reload still checks the owner"
++    );
+ }
+ 
+ #[tokio::test]
+@@ -145,19 +186,39 @@
+     let (selected, pin) = pins(&f);
+     let ranker = Arc::new(load(&f, &admission, selected, pin).expect("load"));
+     let read = crate::cognitive_context::read(&store, &owner(), 2, "lemon", 1, Some(&ranker))
+-        .await.expect("ordinary admitted read");
++        .await
++        .expect("ordinary admitted read");
+     assert_eq!(read.items, vec![items[1].clone()]);
+     assert_eq!(ranker.metrics().rankings_applied, 2);
+     let now = correct_evaluation(&f);
+     admission.now.store(now, Ordering::SeqCst);
+     let result = crate::cognitive_context::revalidate_with_retrieval_context(
+-        crate::cognitive_context::test_context_plans(), &store, &owner(),
+-        &read.snapshot_digest, &read.read_digest, read.omitted_records,
+-        &read.items, read.plan.as_ref(), Some(&ranker), 2, None,
+-    ).await;
+-    assert!(result.is_err(), "final use must check the current evaluation projection");
+-    assert!(ranker.revalidate().is_err(), "historical role validity cannot reopen the cache");
+-    assert_eq!(ranker.metrics().rankings_applied, 2, "no new ranking after correction");
++        crate::cognitive_context::test_context_plans(),
++        &store,
++        &owner(),
++        &read.snapshot_digest,
++        &read.read_digest,
++        read.omitted_records,
++        &read.items,
++        read.plan.as_ref(),
++        Some(&ranker),
++        2,
++        None,
++    )
++    .await;
++    assert!(
++        result.is_err(),
++        "final use must check the current evaluation projection"
++    );
++    assert!(
++        ranker.revalidate().is_err(),
++        "historical role validity cannot reopen the cache"
++    );
++    assert_eq!(
++        ranker.metrics().rankings_applied,
++        2,
++        "no new ranking after correction"
++    );
+     assert_eq!(ranker.metrics().revalidation_failures, 1);
+ }
+ 
+@@ -172,8 +233,11 @@
+     fn current(&self) -> Result<CognitiveAdmissionCurrentV1, String> {
+         if self.armed.swap(false, Ordering::SeqCst) {
+             self.entered.send(()).map_err(|error| error.to_string())?;
+-            self.resume.lock().map_err(|error| error.to_string())?
+-                .recv_timeout(Duration::from_secs(30)).map_err(|error| error.to_string())?;
++            self.resume
++                .lock()
++                .map_err(|error| error.to_string())?
++                .recv_timeout(Duration::from_secs(30))
++                .map_err(|error| error.to_string())?;
+         }
+         self.inner.current()
+     }
+@@ -192,7 +256,8 @@
+         entered: entered_tx,
+         resume: Mutex::new(resume_rx),
+     });
+-    let ranker = Arc::new(load_with_owners(&f, paused.clone(), evaluation_owner(&f)).expect("load"));
++    let ranker =
++        Arc::new(load_with_owners(&f, paused.clone(), evaluation_owner(&f)).expect("load"));
+     paused.armed.store(true, Ordering::SeqCst);
+     let ranking = Arc::clone(&ranker);
+     let rank_items = items.clone();
+@@ -202,7 +267,9 @@
+         (result, output)
+     });
+     tokio::task::spawn_blocking(move || entered_rx.recv_timeout(Duration::from_secs(30)))
+-        .await.expect("admission barrier task").expect("rank holds evaluation writer");
++        .await
++        .expect("admission barrier task")
++        .expect("rank holds evaluation writer");
+ 
+     let (attempted_tx, attempted_rx) = channel();
+     let corrected_fixture = Arc::clone(&f);
+@@ -216,7 +283,9 @@
+         })
+     });
+     tokio::task::spawn_blocking(move || attempted_rx.recv_timeout(Duration::from_secs(30)))
+-        .await.expect("correction barrier task").expect("correction task started");
++        .await
++        .expect("correction barrier task")
++        .expect("correction task started");
+     resume_tx.send(()).expect("release admitted rank");
+     let (result, output) = rank_job.await.expect("ranking task");
+     result.expect("the model consumption linearizes before correction");
+@@ -229,5 +298,8 @@
+     assert_eq!(later, items);
+     assert_eq!(ranker.metrics().rankings_applied, 1);
+     assert_eq!(ranker.metrics().revalidation_failures, 1);
+-    assert!(ranker.revalidate().is_err(), "a later call cannot reuse the invalidated cache");
+-}
++    assert!(
++        ranker.revalidate().is_err(),
++        "a later call cannot reuse the invalidated cache"
++    );
++}
+--- before/codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_process_tests.rs
++++ after/codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_process_tests.rs
+@@ -16,12 +16,22 @@
+ const READY: &str = "HEPTA_TYPED_PENDING_READY";
+ 
+ #[derive(Clone, Copy)]
+-enum KernelCase { TemporalV2, RoleMixed }
++enum KernelCase {
++    TemporalV2,
++    RoleMixed,
++}
+ #[derive(Clone, Copy)]
+-enum Phase { Produce, Recover }
++enum Phase {
++    Produce,
++    Recover,
++}
+ 
+ fn write_observation(root: &Path, name: &str, value: &Value) -> issuer::Result<()> {
+-    let mut file = OpenOptions::new().write(true).create_new(true).mode(0o600).open(root.join(name))?;
++    let mut file = OpenOptions::new()
++        .write(true)
++        .create_new(true)
++        .mode(0o600)
++        .open(root.join(name))?;
+     file.write_all(&serde_json::to_vec(value)?)?;
+     file.sync_all()?;
+     File::open(root)?.sync_all()?;
+@@ -29,7 +39,8 @@
+ }
+ 
+ async fn worker_phase<K: CellKernelV1>(
+-    root: &Path, phase: Phase,
++    root: &Path,
++    phase: Phase,
+     build: impl FnOnce(&CellSequenceReaderV1<'_>) -> issuer::Result<Vec<CellJournalPartitionV1<K>>>,
+     trace: fn(&K::Checkpoint) -> &[i128],
+ ) -> issuer::Result<()> {
+@@ -38,44 +49,93 @@
+     let expiry = fixture["expiry"].as_u64().ok_or("fixture expiry")?;
+     let mut host = Host {
+         root: HostRoot::Retained(root.to_path_buf()),
+-        key: SigningKey::from_bytes(&[37; 32]), now: unix_ms()?, context: context(expiry),
++        key: SigningKey::from_bytes(&[37; 32]),
++        now: unix_ms()?,
++        context: context(expiry),
+     };
+     let first = reader(expiry);
+-    let second = provider(sequence(identity(FeatureModalityV3::Text), vec![0,Q,Q,0],
+-        vec![1,1], vec![FeatureCoordinatesV3::default();2], expiry), /*cap*/ 3);
+-    let readers = [&first, &second].map(|base| CellSequenceReaderV1::bind(
+-        base, CellSequenceReadoutV1::new(/*width*/ 5, /*drive_index*/ 0)?, d("source-frontier"),
+-    )).into_iter().collect::<Result<Vec<_>, _>>()?;
++    let second = provider(
++        sequence(
++            identity(FeatureModalityV3::Text),
++            vec![0, Q, Q, 0],
++            vec![1, 1],
++            vec![FeatureCoordinatesV3::default(); 2],
++            expiry,
++        ),
++        /*cap*/ 3,
++    );
++    let readers = [&first, &second]
++        .map(|base| {
++            CellSequenceReaderV1::bind(
++                base,
++                CellSequenceReadoutV1::new(/*width*/ 5, /*drive_index*/ 0)?,
++                d("source-frontier"),
++            )
++        })
++        .into_iter()
++        .collect::<Result<Vec<_>, _>>()?;
+     let table = build(&readers[0])?;
+     let make_input = |round: usize| CellStepInputV1 {
+-        operation_id: id(&format!("process-operation-{round}")), scope: table[0].scope.clone(),
+-        source_frontier: table[0].source_frontier, objective_digest: d("objective"),
+-        ndu_snapshot_digest: d("ndu"), monotonic_micros: 10 + round as u64 * 10,
+-        deadline_micros: 1_000_000, observation: readers[round].observation_bytes(),
+-        candidates: table[0].definition.candidates.iter().map(|candidate| CellCandidateMaskV1 {
+-            candidate_id: candidate.candidate_id.clone(), allowed: true,
+-        }).collect(),
++        operation_id: id(&format!("process-operation-{round}")),
++        scope: table[0].scope.clone(),
++        source_frontier: table[0].source_frontier,
++        objective_digest: d("objective"),
++        ndu_snapshot_digest: d("ndu"),
++        monotonic_micros: 10 + round as u64 * 10,
++        deadline_micros: 1_000_000,
++        observation: readers[round].observation_bytes(),
++        candidates: table[0]
++            .definition
++            .candidates
++            .iter()
++            .map(|candidate| CellCandidateMaskV1 {
++                candidate_id: candidate.candidate_id.clone(),
++                allowed: true,
++            })
++            .collect(),
+     };
+     let second_input = make_input(1);
+     match phase {
+         Phase::Produce => {
+             let mut run = open_typed_run(&host, table.clone())?;
+-            dispatch_typed(&mut host, &mut run, &readers[0], make_input(0),
+-                /*round*/ 0, /*final_clock*/ 140).await??;
++            dispatch_typed(
++                &mut host,
++                &mut run,
++                &readers[0],
++                make_input(0),
++                /*round*/ 0,
++                /*final_clock*/ 140,
++            )
++            .await??;
+             let committed = run.snapshot(&second_input.scope)?;
+-            assert_eq!(dispatch_typed(&mut host, &mut run, &readers[1], second_input.clone(),
+-                /*round*/ 1, /*final_clock*/ 0).await?,
+-                Err(CellSequenceBridgeErrorV1::Cell(CellExecutionError::DeadlineExceeded)));
++            assert_eq!(
++                dispatch_typed(
++                    &mut host,
++                    &mut run,
++                    &readers[1],
++                    second_input.clone(),
++                    /*round*/ 1,
++                    /*final_clock*/ 0
++                )
++                .await?,
++                Err(CellSequenceBridgeErrorV1::Cell(
++                    CellExecutionError::DeadlineExceeded
++                ))
++            );
+             assert_eq!(run.snapshot(&second_input.scope)?, committed);
+             assert_eq!(metrics(&host)?.completed_execution_count(), 2);
+-            write_observation(root, "producer.json", &json!({
+-                "pid": std::process::id(), "request_id": host.context.request_id.to_string(),
+-                "snapshot": format!("{committed:?}"), "versions": format!("{:?}",run.version_vector()),
+-                "sibling": format!("{:?}",run.snapshot(&table[1].scope)?),
+-                "control_sha256": Digest32::of_bytes(&fs::read(root.join("control"))?).to_string(),
+-                "metrics_sha256": Digest32::of_bytes(&fs::read(root.join("metrics"))?).to_string(),
+-                "completed_executions": 2,
+-            }))?;
++            write_observation(
++                root,
++                "producer.json",
++                &json!({
++                    "pid": std::process::id(), "request_id": host.context.request_id.to_string(),
++                    "snapshot": format!("{committed:?}"), "versions": format!("{:?}",run.version_vector()),
++                    "sibling": format!("{:?}",run.snapshot(&table[1].scope)?),
++                    "control_sha256": Digest32::of_bytes(&fs::read(root.join("control"))?).to_string(),
++                    "metrics_sha256": Digest32::of_bytes(&fs::read(root.join("metrics"))?).to_string(),
++                    "completed_executions": 2,
++                }),
++            )?;
+             println!("{READY}");
+             std::io::stdout().flush()?;
+             // Keep the Cell owner and its locks alive until the parent kills this process.
+@@ -83,41 +143,80 @@
+             drop(run);
+         }
+         Phase::Recover => {
+-            for name in ["control","metrics","cell-journal","cell-witness"] {
++            for name in ["control", "metrics", "cell-journal", "cell-witness"] {
+                 assert!(root.join(name).is_file(), "missing durable file {name}");
+             }
+             let previous: Value = serde_json::from_slice(&fs::read(root.join("producer.json"))?)?;
+             assert_ne!(previous["pid"], json!(std::process::id()));
+-            host.context.request_id = id(previous["request_id"].as_str().ok_or("request identity")?);
++            host.context.request_id =
++                id(previous["request_id"].as_str().ok_or("request identity")?);
+             host.context.reservation_id = id("typed-reservation-1");
+             host.context.scope_digest = second_input.scope.digest();
+             host.context.ndu_snapshot_digest = second_input.ndu_snapshot_digest;
+             let control_before = fs::read(root.join("control"))?;
+             let metrics_before = fs::read(root.join("metrics"))?;
+-            assert_eq!(previous["control_sha256"], json!(Digest32::of_bytes(&control_before).to_string()));
+-            assert_eq!(previous["metrics_sha256"], json!(Digest32::of_bytes(&metrics_before).to_string()));
++            assert_eq!(
++                previous["control_sha256"],
++                json!(Digest32::of_bytes(&control_before).to_string())
++            );
++            assert_eq!(
++                previous["metrics_sha256"],
++                json!(Digest32::of_bytes(&metrics_before).to_string())
++            );
+             let (authorizer, listener) = issuer::endpoint(root).await?;
+             let caller = open_host(authorizer, &host)?;
+             let control = host.control();
+             let mut run = open_typed_run(&host, table.clone())?;
+-            assert_eq!(previous["snapshot"], json!(format!("{:?}",run.snapshot(&second_input.scope)?)));
+-            assert_eq!(previous["versions"], json!(format!("{:?}",run.version_vector())));
+-            let receipt = caller.recover_cell_step_with_kernel(&mut run, &readers[1], &host.context,
+-                &control, second_input.clone(), || 200)?;
+-            assert_eq!(receipt.representation.drive_q24, vec![5_592_405,0,0,0,0]);
++            assert_eq!(
++                previous["snapshot"],
++                json!(format!("{:?}", run.snapshot(&second_input.scope)?))
++            );
++            assert_eq!(
++                previous["versions"],
++                json!(format!("{:?}", run.version_vector()))
++            );
++            let receipt = caller.recover_cell_step_with_kernel(
++                &mut run,
++                &readers[1],
++                &host.context,
++                &control,
++                second_input.clone(),
++                || 200,
++            )?;
++            assert_eq!(
++                receipt.representation.drive_q24,
++                vec![5_592_405, 0, 0, 0, 0]
++            );
+             assert_eq!(receipt.cost.queue_age_micros, 20);
+             let saved = run.snapshot(&second_input.scope)?;
+             let checkpoint = saved.checkpoint.as_ref().expect("typed checkpoint");
+             let fraction = 1_i128 << 37;
+-            let expected = (86_400_000_000_i128 * 10_485_760 * fraction + 10_i128 * 5_592_405 * fraction)
++            let expected = (86_400_000_000_i128 * 10_485_760 * fraction
++                + 10_i128 * 5_592_405 * fraction)
+                 / (86_400_000_000_i128 + 10);
+             assert_ne!(expected % fraction, 0);
+-            assert_eq!(trace(checkpoint), &[expected,0,0,0,0]);
++            assert_eq!(trace(checkpoint), &[expected, 0, 0, 0, 0]);
+             assert_eq!(checkpoint.sequence(), 2);
+-            assert_eq!(previous["sibling"], json!(format!("{:?}",run.snapshot(&table[1].scope)?)));
+-            assert_eq!(caller.recover_cell_step_with_kernel(&mut run, &readers[1], &host.context,
+-                &control, second_input.clone(), || panic!("completed retry must not sample the clock"))?, receipt);
+-            assert!(tokio::time::timeout(Duration::from_millis(50),listener.accept()).await.is_err());
++            assert_eq!(
++                previous["sibling"],
++                json!(format!("{:?}", run.snapshot(&table[1].scope)?))
++            );
++            assert_eq!(
++                caller.recover_cell_step_with_kernel(
++                    &mut run,
++                    &readers[1],
++                    &host.context,
++                    &control,
++                    second_input.clone(),
++                    || panic!("completed retry must not sample the clock")
++                )?,
++                receipt
++            );
++            assert!(
++                tokio::time::timeout(Duration::from_millis(50), listener.accept())
++                    .await
++                    .is_err()
++            );
+             drop(caller);
+             drop(control);
+             assert_eq!(fs::read(root.join("control"))?, control_before);
+@@ -126,12 +225,16 @@
+             drop(run);
+             let reopened = open_typed_run(&host, table)?;
+             assert_eq!(reopened.snapshot(&second_input.scope)?, saved);
+-            write_observation(root,"consumer.json", &json!({
+-                "pid":std::process::id(),"producer_pid":previous["pid"],"q61":expected.to_string(),
+-                "q61_low_bits":(expected % fraction).to_string(),"sequence":2,"completed_executions":2,
+-                "new_issuer_contacts":0,"control_bytes_unchanged":true,"metrics_bytes_unchanged":true,
+-                "sibling_unchanged":true,
+-            }))?;
++            write_observation(
++                root,
++                "consumer.json",
++                &json!({
++                    "pid":std::process::id(),"producer_pid":previous["pid"],"q61":expected.to_string(),
++                    "q61_low_bits":(expected % fraction).to_string(),"sequence":2,"completed_executions":2,
++                    "new_issuer_contacts":0,"control_bytes_unchanged":true,"metrics_bytes_unchanged":true,
++                    "sibling_unchanged":true,
++                }),
++            )?;
+         }
+     }
+     Ok(())
+@@ -141,65 +244,116 @@
+     if let Ok(phase) = std::env::var(PHASE_ENV) {
+         let root = std::path::PathBuf::from(std::env::var(ROOT_ENV)?);
+         let phase = match phase.as_str() {
+-            "produce" => Phase::Produce, "recover" => Phase::Recover,
++            "produce" => Phase::Produce,
++            "recover" => Phase::Recover,
+             _ => return Err("unknown recovery phase".into()),
+         };
+         return match kind {
+-            KernelCase::TemporalV2 => worker_phase(&root,phase, |reader| Ok(temporal_table(reader)),
+-                |state| state.trace_q61()).await,
+-            KernelCase::RoleMixed => worker_phase(&root,phase,mixed_role_table, |state| {
+-                let CellMixedCheckpointV1::TemporalV2(state) = state else {panic!("expected Temporal V2");};
+-                state.trace_q61()
+-            }).await,
++            KernelCase::TemporalV2 => {
++                worker_phase(
++                    &root,
++                    phase,
++                    |reader| Ok(temporal_table(reader)),
++                    |state| state.trace_q61(),
++                )
++                .await
++            }
++            KernelCase::RoleMixed => {
++                worker_phase(&root, phase, mixed_role_table, |state| {
++                    let CellMixedCheckpointV1::TemporalV2(state) = state else {
++                        panic!("expected Temporal V2");
++                    };
++                    state.trace_q61()
++                })
++                .await
++            }
+         };
+     }
+     let root = tempfile::tempdir()?;
+-    write_observation(root.path(),"fixture.json",&json!({"expiry":unix_ms()? + 300_000}))?;
++    write_observation(
++        root.path(),
++        "fixture.json",
++        &json!({"expiry":unix_ms()? + 300_000}),
++    )?;
+     let executable = std::env::current_exe()?;
+-    let (_, test_name) = qualified_name.split_once("::").ok_or("qualified test name")?;
++    let (_, test_name) = qualified_name
++        .split_once("::")
++        .ok_or("qualified test name")?;
+     let mut producer = Command::new(&executable)
+-        .args(["--exact",test_name,"--nocapture","--test-threads=1"])
+-        .env(PHASE_ENV,"produce").env(ROOT_ENV,root.path()).stdin(Stdio::null())
+-        .stdout(Stdio::piped()).stderr(Stdio::piped()).kill_on_drop(true).spawn()?;
++        .args(["--exact", test_name, "--nocapture", "--test-threads=1"])
++        .env(PHASE_ENV, "produce")
++        .env(ROOT_ENV, root.path())
++        .stdin(Stdio::null())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .kill_on_drop(true)
++        .spawn()?;
+     let producer_pid = producer.id().ok_or("producer process identity")?;
+     let mut lines = BufReader::new(producer.stdout.take().ok_or("producer stdout")?).lines();
+-    tokio::time::timeout(Duration::from_secs(30),async {
++    tokio::time::timeout(Duration::from_secs(30), async {
+         while let Some(line) = lines.next_line().await? {
+-            if line.ends_with(READY) {return Ok::<(),std::io::Error>(());}
++            if line.ends_with(READY) {
++                return Ok::<(), std::io::Error>(());
++            }
+         }
+-        Err(std::io::Error::other("producer exited before durable boundary"))
+-    }).await??;
++        Err(std::io::Error::other(
++            "producer exited before durable boundary",
++        ))
++    })
++    .await??;
+     let producer_bytes = fs::read(root.path().join("producer.json"))?;
+     let observed: Value = serde_json::from_slice(&producer_bytes)?;
+-    assert_eq!(observed["pid"],json!(producer_pid));
++    assert_eq!(observed["pid"], json!(producer_pid));
+     producer.kill().await?;
+-    assert_eq!(producer.wait().await?.signal(),Some(9));
++    assert_eq!(producer.wait().await?.signal(), Some(9));
+     let consumer = Command::new(executable)
+-        .args(["--exact",test_name,"--nocapture","--test-threads=1"])
+-        .env(PHASE_ENV,"recover").env(ROOT_ENV,root.path()).stdin(Stdio::null())
+-        .stdout(Stdio::piped()).stderr(Stdio::piped()).kill_on_drop(true).spawn()?;
++        .args(["--exact", test_name, "--nocapture", "--test-threads=1"])
++        .env(PHASE_ENV, "recover")
++        .env(ROOT_ENV, root.path())
++        .stdin(Stdio::null())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .kill_on_drop(true)
++        .spawn()?;
+     let consumer_pid = consumer.id().ok_or("consumer process identity")?;
+-    let output = tokio::time::timeout(Duration::from_secs(30),consumer.wait_with_output()).await??;
+-    assert!(output.status.success(),"consumer failed: stdout={} stderr={}",
+-        String::from_utf8_lossy(&output.stdout),String::from_utf8_lossy(&output.stderr));
++    let output =
++        tokio::time::timeout(Duration::from_secs(30), consumer.wait_with_output()).await??;
++    assert!(
++        output.status.success(),
++        "consumer failed: stdout={} stderr={}",
++        String::from_utf8_lossy(&output.stdout),
++        String::from_utf8_lossy(&output.stderr)
++    );
+     let result: Value = serde_json::from_slice(&fs::read(root.path().join("consumer.json"))?)?;
+-    assert_eq!(result["pid"],json!(consumer_pid));
+-    assert_eq!(result["producer_pid"],json!(producer_pid));
+-    assert_ne!(producer_pid,consumer_pid);
+-    assert_ne!(consumer_pid,std::process::id());
+-    assert_eq!(fs::read(root.path().join("producer.json"))?,producer_bytes);
++    assert_eq!(result["pid"], json!(consumer_pid));
++    assert_eq!(result["producer_pid"], json!(producer_pid));
++    assert_ne!(producer_pid, consumer_pid);
++    assert_ne!(consumer_pid, std::process::id());
++    assert_eq!(fs::read(root.path().join("producer.json"))?, producer_bytes);
+     println!("HEPTA_TYPED_PROCESS_RECOVERY={result}");
+     Ok(())
+ }
+ 
+ #[tokio::test]
+ async fn temporal_v2_pending_result_recovers_after_sigkill() -> issuer::Result<()> {
+-    process_case(KernelCase::TemporalV2,
+-        concat!(module_path!(),"::temporal_v2_pending_result_recovers_after_sigkill")).await
++    process_case(
++        KernelCase::TemporalV2,
++        concat!(
++            module_path!(),
++            "::temporal_v2_pending_result_recovers_after_sigkill"
++        ),
++    )
++    .await
+ }
+ 
+ #[tokio::test]
+ async fn role_bound_mixed_v2_pending_result_recovers_after_sigkill() -> issuer::Result<()> {
+-    process_case(KernelCase::RoleMixed,
+-        concat!(module_path!(),"::role_bound_mixed_v2_pending_result_recovers_after_sigkill")).await
+-}
++    process_case(
++        KernelCase::RoleMixed,
++        concat!(
++            module_path!(),
++            "::role_bound_mixed_v2_pending_result_recovers_after_sigkill"
++        ),
++    )
++    .await
++}

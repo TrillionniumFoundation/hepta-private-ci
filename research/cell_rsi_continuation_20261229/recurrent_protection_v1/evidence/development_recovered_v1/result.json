@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.hcsn.recurrent-protection.development.v1",
+  "passed": true,
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "complete_qualification": false,
+  "actual_torch_tests_executed": 0,
+  "source_manifest_sha256": "29dc34d5c57c676bb636a5a36c1b5923dade5bf5dc52440785bb833ef6f653b0",
+  "source_before": {
+    "research/cell_rsi_continuation_20261229/recurrent_protection_v1/DERIVATION_ZH.md": "6f8bb77c6fd4ebc9aae24422e3de95810ba06eaff1ffb2c7a3504f07ea84b18f",
+    "research/cell_rsi_continuation_20261229/recurrent_protection_v1/PROTOCOL.json": "4e4cabdb837a6b70952b472d27bd32153db6c9cb4617673b419e1c17c59e0863",
+    "research/cell_rsi_continuation_20261229/recurrent_protection_v1/RECOVERY_HISTORY.json": "36511dbdfd296a49e4711c229cf8458a11015b3ea79e973c550cbdcb6e314272",
+    "research/cell_rsi_continuation_20261229/recurrent_protection_v1/qualify.py": "61a6739449e9367eafbaba60bc5e58914b6abb531c9d77ef91c6174901d1ce33",
+    "research/cell_rsi_continuation_20261229/recurrent_protection_v1/reference.py": "3ae78d878aa58c150794a3fca143dff99576c7e29714e38a0feea402fcedc226",
+    "research/cell_rsi_continuation_20261229/recurrent_protection_v1/test_reference.py": "336d8ca14042532cefe274a517389e70a3e84d8906a4d133a446cc5ebda09847",
+    "tools/hcsn/direct_stem_20261227/__init__.py": "ca75a155f355a7ec3ac6484fc2621089d977007d71f94a23adba49c063a48eeb",
+    "tools/hcsn/direct_stem_20261227/qualification_reference.py": "2706550c967e750a0839fed435619afe2f11e21775b026d6b2a623abe0aab0e2",
+    "tools/hcsn/direct_stem_20261227/upstream/__init__.py": "b52478f9ea218c2334c2a1ecd29cd6fcb87e18d2888985fc7dcce9f3b01f5bc0",
+    "tools/hcsn/direct_stem_20261227/upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "tools/hcsn/direct_stem_20261227/upstream/model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+  },
+  "source_after": {
+    "research/cell_rsi_continuation_20261229/recurrent_protection_v1/DERIVATION_ZH.md": "6f8bb77c6fd4ebc9aae24422e3de95810ba06eaff1ffb2c7a3504f07ea84b18f",
+    "research/cell_rsi_continuation_20261229/recurrent_protection_v1/PROTOCOL.json": "4e4cabdb837a6b70952b472d27bd32153db6c9cb4617673b419e1c17c59e0863",
+    "research/cell_rsi_continuation_20261229/recurrent_protection_v1/RECOVERY_HISTORY.json": "36511dbdfd296a49e4711c229cf8458a11015b3ea79e973c550cbdcb6e314272",
+    "research/cell_rsi_continuation_20261229/recurrent_protection_v1/qualify.py": "61a6739449e9367eafbaba60bc5e58914b6abb531c9d77ef91c6174901d1ce33",
+    "research/cell_rsi_continuation_20261229/recurrent_protection_v1/reference.py": "3ae78d878aa58c150794a3fca143dff99576c7e29714e38a0feea402fcedc226",
+    "research/cell_rsi_continuation_20261229/recurrent_protection_v1/test_reference.py": "336d8ca14042532cefe274a517389e70a3e84d8906a4d133a446cc5ebda09847",
+    "tools/hcsn/direct_stem_20261227/__init__.py": "ca75a155f355a7ec3ac6484fc2621089d977007d71f94a23adba49c063a48eeb",
+    "tools/hcsn/direct_stem_20261227/qualification_reference.py": "2706550c967e750a0839fed435619afe2f11e21775b026d6b2a623abe0aab0e2",
+    "tools/hcsn/direct_stem_20261227/upstream/__init__.py": "b52478f9ea218c2334c2a1ecd29cd6fcb87e18d2888985fc7dcce9f3b01f5bc0",
+    "tools/hcsn/direct_stem_20261227/upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "tools/hcsn/direct_stem_20261227/upstream/model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+  },
+  "source_unchanged": true,
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "observations": {
+    "single_anchor_counterexample": {
+      "profile": "hcsn-single-block-fixed-input-head-continuation-v1",
+      "continuation_identity": "6805c438261b85cb36eda11b57934504aa422ea93b25156a964c2d5f5a3a1261",
+      "checked_horizon": 256,
+      "closure_rows": 9,
+      "numeric_rank": 5,
+      "singular_values": [
+        3.8012773026007736,
+        0.15652051283880175,
+        0.017078750019981284,
+        0.0012397183581655906,
+        0.00025458846182406123
+      ],
+      "rank_threshold": 7.596478051798297e-15,
+      "closure_max_abs_shift": 0.059027397373387996,
+      "replay_max_abs_shift": 0.05942384385138666,
+      "accepted": false,
+      "unbounded_float_protection_established": false,
+      "production_adoption_established": false,
+      "quality_improvement_claimed": false
+    },
+    "single_anchor_first_shift": 3.740287531084352e-09,
+    "capacity_exhaustion": {
+      "accepted": false,
+      "reason": "new key has no qualified edit direction",
+      "numeric_rank": 5,
+      "singular_values": [
+        3.8012773026007736,
+        0.15652051283880175,
+        0.017078750019981284,
+        0.0012397183581655906,
+        0.00025458846182406123
+      ]
+    },
+    "rk4_max_hidden_gap": 2.531308496145357e-14,
+    "nonzero_closure_edit": {
+      "profile": "hcsn-single-block-fixed-input-head-continuation-v1",
+      "continuation_identity": "ef15f530b8339f1f643bc0b94a105f6902c45dafbdf06d9c2b7e14f184e0cb47",
+      "checked_horizon": 256,
+      "closure_rows": 9,
+      "numeric_rank": 2,
+      "singular_values": [
+        3.7463159321953468,
+        0.07123791382517533,
+        1.9789520774332772e-16,
+        3.000454831262694e-17,
+        1.2587878840802954e-17
+      ],
+      "rank_threshold": 7.486643169797995e-15,
+      "closure_max_abs_shift": 2.7303134891853986e-09,
+      "replay_max_abs_shift": 2.7306817345501555e-09,
+      "accepted": true,
+      "unbounded_float_protection_established": false,
+      "production_adoption_established": false,
+      "quality_improvement_claimed": false
+    },
+    "nonzero_target_shift": 0.031249992012359156
+  },
+  "counted_work": {
+    "matrix_compilations": 10,
+    "existing_head_solves": 3,
+    "independent_rk4_token_steps": 16,
+    "actual_torch_forwards": 0,
+    "actual_torch_token_steps": 0
+  },
+  "entry_seconds": 0.15591653500450775
+}

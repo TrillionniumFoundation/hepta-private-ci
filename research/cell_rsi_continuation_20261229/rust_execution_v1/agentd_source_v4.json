@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.agentd.ranker-admission.source.v4",
+  "baseline_commit": "2b59076f64d65e5068fddbbae5590b07c517368f",
+  "reconstructed_after_workspace_transport_failure": true,
+  "tests_executed": 0,
+  "status": "unverified-source",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+      "before_sha256": "31ba564230f41353c4402155c6ea61e9be9f18fe1c1b851f38ba4befabdc920e",
+      "after_sha256": "1dbf13a9c9c6dbdcc3d679de3c18ad8ed510704b7c59376ced711bfeffee77f1",
+      "bytes": 17866,
+      "lines": 451
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs",
+      "before_sha256": "9772dc1da446ff4f654b432ff73fd05611390050a00571ee925ff66e8aa92108",
+      "after_sha256": "d70c8087ea870968dd2c3e66de5853dadfb9858cb7054d76158d8ec4e687d51e",
+      "bytes": 21291,
+      "lines": 507
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs",
+      "before_sha256": "16f87126fb25a61b4a7908b8b9a21f91193f650e7c8a86da082841c626bb95d4",
+      "after_sha256": "ec87ccd8d9c2f692561753b18aa80571368010fce323e00111d7c00637745a36",
+      "bytes": 19620,
+      "lines": 574
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "before_sha256": "7d8ef81ae9df7e94e9d2fa7472411a9cefea96ac0b5f77cfaa0080f8f3b7ee9d",
+      "after_sha256": "8b68362e0b18ba3aecdb2fa889b4dbe046e7e7101c2323ce27fca823ae2d2880",
+      "bytes": 16967,
+      "lines": 327
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_test_evaluation.rs",
+      "before_sha256": "1d325b158e8cb6258c3f4a30849bb315dbbcc2b1dc82f37dd37a979c28b9049e",
+      "after_sha256": "cc881748024deb380f7269f0dd107ebfddf6690200d2de14414527e4a520e1a3",
+      "bytes": 22245,
+      "lines": 592
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker_admission.rs",
+      "before_sha256": null,
+      "after_sha256": "aa144a48eec819b7ae126dcdf8e5a648f51ede9a69c031d715325e1682d405cd",
+      "bytes": 10022,
+      "lines": 235
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker_admission_tests.rs",
+      "before_sha256": null,
+      "after_sha256": "6f92a86b4e5a18d0164b2b875941f3d327ecf6c861d2a6130d9635b65c97cb14",
+      "bytes": 12167,
+      "lines": 263
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker_rollback_tests.rs",
+      "before_sha256": null,
+      "after_sha256": "0fa4b7ce9eb269295b0febcb26765af8b03969252be02649e9f8182daa287ab4",
+      "bytes": 7452,
+      "lines": 129
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker_currentness_tests.rs",
+      "before_sha256": null,
+      "after_sha256": "de449a74cdbbac47651e33c49aeaf07040e554e23d792120ca24829bcebeb314",
+      "bytes": 10876,
+      "lines": 233
+    }
+  ],
+  "predecessor_manifest_sha256": "6825956241e214ad0347e6f0771523a9caa314ad7cb6515539f4f143391dccc7",
+  "change": "typed actual evaluation owner; exact frozen dataset binding; current active dataset and host/owner trust checked while writer is held through bounded model use; real correction and serialization tests",
+  "first_failure": {
+    "job_id": "1a2c5598d18-49c7-1d5cf",
+    "exit_code": 100,
+    "error": "Durable(Semantic(MissingAbstainCandidate))",
+    "log_path": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/focused-v1.log",
+    "log_sha256": "4df0148661d8dcbe7d2ef5cc90f6f62a95d701792597b2b0fc861df821f30cb9"
+  },
+  "second_failure": {
+    "log_path": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/agentd-v2.log",
+    "log_sha256": "c08aaadc34283ce8df13a97337ace3a19132282bc764d2139ce73757372a2797",
+    "assertion_observed": 2,
+    "assertion_expected_v2": 1,
+    "source_explanation": "cognitive_context.rs current_ranker_policy_digest ranks an empty item vector after the ordinary admitted-item ranking"
+  },
+  "new_v4_tests": [
+    "corrected_evaluation_rejects_historical_selection_at_public_load",
+    "evaluated_loader_requires_actual_owner_and_exact_frozen_evaluation_cut",
+    "evaluation_correction_after_load_closes_ordinary_read_before_reordering",
+    "evaluation_correction_after_ordinary_read_rejects_final_use_and_closes_cache",
+    "evaluation_correction_serializes_after_guarded_model_consumption"
+  ],
+  "scope_tests": [
+    "signed_selection_reaches_ordinary_read_and_exact_successor_cold_reload",
+    "evaluated_loader_rejects_canonical_bytes_and_training_pin_substitution",
+    "evaluated_loader_rejects_expired_or_unavailable_independent_authority",
+    "current_trust_change_closes_ranker_before_reordering_and_cache_cannot_revive",
+    "selection_expiry_between_ordinary_read_and_final_use_closes_cache",
+    "signed_rollback_restores_published_predecessor_at_fresh_generation_and_expires",
+    "corrected_evaluation_rejects_historical_selection_at_public_load",
+    "evaluated_loader_requires_actual_owner_and_exact_frozen_evaluation_cut",
+    "evaluation_correction_after_load_closes_ordinary_read_before_reordering",
+    "evaluation_correction_after_ordinary_read_rejects_final_use_and_closes_cache",
+    "evaluation_correction_serializes_after_guarded_model_consumption"
+  ],
+  "linearization": "Within ranker cache lock, obtain and release artifact CURRENT provider; acquire sole evaluation writer; sample independent host clock/trust, bind frozen cut, revalidate active records and signed selection/rollback; consume bounded loaded model before writer unlock.",
+  "callback_contract": "CurrentCognitiveAdmissionV1 uses independent clock/trust and must not reenter learning writer, ranker cache or artifact publication.",
+  "bounds": {
+    "evaluation_records": 4096,
+    "rank_items_existing": 1024,
+    "query_bytes_existing": 2048
+  },
+  "rollback_scope": "Same evaluation cut must still be current; no promise of automatic recovery after correction or withdrawal.",
+  "prior_failures_preserved": true,
+  "delta_sha256": "3c6fe0a50c9a4caf0b1873e2d4807ed44e39964725d665520a804fb1b7a8c5aa",
+  "cumulative_patch_sha256": "ae33f895439ec99aad949fe2a698c86dc810c58a875bf572d73c3ab9bd0e79c6"
+}

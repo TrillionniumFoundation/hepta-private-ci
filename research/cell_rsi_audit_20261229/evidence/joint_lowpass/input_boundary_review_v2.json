@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.hcsn.joint-lowpass-root-boundary-review.v2",
+  "checks": 3,
+  "passed": true,
+  "observations": [
+    {
+      "case": "numpy_int64_rounding",
+      "rejected": true,
+      "error": "lossy binary64 conversion is not permitted",
+      "warnings": 0
+    },
+    {
+      "case": "numpy_complex64_imaginary_loss",
+      "rejected": true,
+      "error": "supported real scalar required; bool and complex are rejected",
+      "warnings": 0
+    },
+    {
+      "case": "numpy_bool_admission",
+      "rejected": true,
+      "error": "supported real scalar required; bool and complex are rejected",
+      "warnings": 0
+    }
+  ],
+  "manifest_sha256": "81c16dadb70717cc8034f3ab20203e03eca7eeedf982a2a2f53b8c46ad15709f",
+  "source_before": {
+    "tools/hcsn/hx_feedback_admission_20261229_r2/model.py": "3a9e9b30dd006030c8cc89b680acd5b01426cbab2679bfcb38f09a14ee1594b2",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/joint_lowpass_admission.py": "442183399aca8cc764c7a6ca3285f04ac18c80cee81eb0549409d6744741c563",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/test_joint_lowpass_admission.py": "ca459cbffbacd92bb87be604a5fbaf70af92602f1c0a7c6a3944b0c2b1fb2324",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/JOINT_LOWPASS_PROTOCOL.v1.json": "cb0b4714bf776417945c46090521cd27fae3ac04a3d0f5191af98023114e759e",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/JOINT_LOWPASS_PROTOCOL.v2.json": "f0598ad5cd8355b7a120be21aedbab00879a93ad1d91d770f53c0b981ec4b92e",
+    "tools/hcsn/memory_feedback_20261229_r2/admission.py": "9bf28761f84546900aff5c05349c8b0825fed8ea263522639b8a653c4ae792ff"
+  },
+  "source_after": {
+    "tools/hcsn/hx_feedback_admission_20261229_r2/model.py": "3a9e9b30dd006030c8cc89b680acd5b01426cbab2679bfcb38f09a14ee1594b2",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/joint_lowpass_admission.py": "442183399aca8cc764c7a6ca3285f04ac18c80cee81eb0549409d6744741c563",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/test_joint_lowpass_admission.py": "ca459cbffbacd92bb87be604a5fbaf70af92602f1c0a7c6a3944b0c2b1fb2324",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/JOINT_LOWPASS_PROTOCOL.v1.json": "cb0b4714bf776417945c46090521cd27fae3ac04a3d0f5191af98023114e759e",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/JOINT_LOWPASS_PROTOCOL.v2.json": "f0598ad5cd8355b7a120be21aedbab00879a93ad1d91d770f53c0b981ec4b92e",
+    "tools/hcsn/memory_feedback_20261229_r2/admission.py": "9bf28761f84546900aff5c05349c8b0825fed8ea263522639b8a653c4ae792ff"
+  },
+  "source_unchanged": true,
+  "scope": "Three targeted reproductions; not a second full 15-test run or a cloud execution."
+}

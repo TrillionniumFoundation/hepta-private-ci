@@ -1,0 +1,27 @@
+{
+  "scope": "read-only source comparison; no formatter execution",
+  "original_sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+  "candidate_sha256": "31c0f7793d95a4bbb997298f7882b49a384b54e6cea98ee1930b526cff2077bb",
+  "rust_functions_unchanged": {
+    "rust_formatter_group": true,
+    "rust_file_command": true,
+    "rust_configuration_scope": true
+  },
+  "source_ranges": {
+    "rust_formatter_group": {
+      "start_line": 49,
+      "end_line": 54
+    },
+    "rust_file_command": {
+      "start_line": 266,
+      "end_line": 347
+    },
+    "rust_configuration_scope": {
+      "start_line": 378,
+      "end_line": 408
+    }
+  },
+  "interpretation": "Scoped changed-path selection includes every .rs input. A source without a Cargo owner defaults to edition 2021 and standalone import granularity, while --all dispatches cargo fmt from codex-rs. The Rust behavior predates and is unchanged by the Bazel/Starlark language classifier patch.",
+  "root_observation": "Parent reported canonical just fmt-check passed in 19.902 seconds with unchanged tracked diff; separate broader --base d814 --check selected frozen external Rust snapshots and failed without mutation. The parent owns the raw command receipts.",
+  "decision": "Record scoped standalone Rust versus frozen research snapshot boundary. Do not expand this patch with research-directory exclusions, source reformatting, or policy changes."
+}

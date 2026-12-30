@@ -1,0 +1,330 @@
+{
+  "schema": "hepta.protected-cell-edit.deterministic-boundary.v2",
+  "target_version": "v2",
+  "target_source": "protected_cell_edit_experiment.py",
+  "target_source_sha256": "389e2be6402dba2e091c67613435f018a244d5275498899c852ada3c1d3ee51c",
+  "boundary_source_sha256": "ea81d6fcd3898616922765e7c6a717fa8cf00d72c3b4ab939cd9f9c095b4a406",
+  "historical_result_sha256": "5b72fd4032b0953a4d74e8337d5a145b631f591dc92158d26a1efb1d08e4b9c3",
+  "source_unchanged_during_run": true,
+  "historical_result_unchanged_during_run": true,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "case_count": 5,
+  "passed_cases": 5,
+  "failed_cases": [],
+  "passed": true,
+  "local_algebra_calls": 5,
+  "random_grid_runs": 0,
+  "real_model_calls": 0,
+  "hia_calls": 0,
+  "scope": "Five exact local linear-algebra cases, including four status combinations and a tiny strictly nonzero residual. No real model editing, trained quality improvement, or RSI claim.",
+  "records": [
+    {
+      "case": "zero_residual_zero_projection",
+      "weight": [
+        [
+          2.0,
+          3.0
+        ]
+      ],
+      "x": [
+        1.0,
+        0.0
+      ],
+      "target": [
+        2.0
+      ],
+      "basis": [
+        [
+          1.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      "eta": 1.0,
+      "expected_state": "already_satisfied",
+      "actual_state": "already_satisfied",
+      "expected_delta": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "actual_delta": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "projected_input": [
+        0.0,
+        0.0
+      ],
+      "residual_before": [
+        0.0
+      ],
+      "residual_after": [
+        0.0
+      ],
+      "counted_as_edit": false,
+      "residual_norm_decrease": 0.0,
+      "checks": {
+        "state": true,
+        "exact_update": true,
+        "exact_projection": true,
+        "exact_final_residual": true,
+        "protected_span_unchanged": true,
+        "input_weight_unchanged": true,
+        "only_nonzero_edits_counted": true,
+        "already_satisfied_has_no_new_gain": true
+      },
+      "passed": true
+    },
+    {
+      "case": "zero_residual_nonzero_projection",
+      "weight": [
+        [
+          2.0,
+          3.0
+        ]
+      ],
+      "x": [
+        0.0,
+        1.0
+      ],
+      "target": [
+        3.0
+      ],
+      "basis": [
+        [
+          1.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      "eta": 1.0,
+      "expected_state": "already_satisfied",
+      "actual_state": "already_satisfied",
+      "expected_delta": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "actual_delta": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "projected_input": [
+        0.0,
+        1.0
+      ],
+      "residual_before": [
+        0.0
+      ],
+      "residual_after": [
+        0.0
+      ],
+      "counted_as_edit": false,
+      "residual_norm_decrease": 0.0,
+      "checks": {
+        "state": true,
+        "exact_update": true,
+        "exact_projection": true,
+        "exact_final_residual": true,
+        "protected_span_unchanged": true,
+        "input_weight_unchanged": true,
+        "only_nonzero_edits_counted": true,
+        "already_satisfied_has_no_new_gain": true
+      },
+      "passed": true
+    },
+    {
+      "case": "nonzero_residual_zero_projection",
+      "weight": [
+        [
+          2.0,
+          3.0
+        ]
+      ],
+      "x": [
+        1.0,
+        0.0
+      ],
+      "target": [
+        4.0
+      ],
+      "basis": [
+        [
+          1.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      "eta": 1.0,
+      "expected_state": "blocked_by_protected_span",
+      "actual_state": "blocked_by_protected_span",
+      "expected_delta": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "actual_delta": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "projected_input": [
+        0.0,
+        0.0
+      ],
+      "residual_before": [
+        2.0
+      ],
+      "residual_after": [
+        2.0
+      ],
+      "counted_as_edit": false,
+      "residual_norm_decrease": 0.0,
+      "checks": {
+        "state": true,
+        "exact_update": true,
+        "exact_projection": true,
+        "exact_final_residual": true,
+        "protected_span_unchanged": true,
+        "input_weight_unchanged": true,
+        "only_nonzero_edits_counted": true
+      },
+      "passed": true
+    },
+    {
+      "case": "ordinary_editable",
+      "weight": [
+        [
+          2.0,
+          3.0
+        ]
+      ],
+      "x": [
+        1.0,
+        1.0
+      ],
+      "target": [
+        7.0
+      ],
+      "basis": [
+        [
+          1.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      "eta": 1.0,
+      "expected_state": "edited",
+      "actual_state": "edited",
+      "expected_delta": [
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "actual_delta": [
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "projected_input": [
+        0.0,
+        1.0
+      ],
+      "residual_before": [
+        2.0
+      ],
+      "residual_after": [
+        1.0
+      ],
+      "counted_as_edit": true,
+      "residual_norm_decrease": 1.0,
+      "checks": {
+        "state": true,
+        "exact_update": true,
+        "exact_projection": true,
+        "exact_final_residual": true,
+        "protected_span_unchanged": true,
+        "input_weight_unchanged": true,
+        "only_nonzero_edits_counted": true
+      },
+      "passed": true
+    },
+    {
+      "case": "tiny_nonzero_residual_is_not_zero",
+      "weight": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "x": [
+        0.0,
+        1.0
+      ],
+      "target": [
+        9.094947017729282e-13
+      ],
+      "basis": [
+        [
+          1.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      "eta": 1.0,
+      "expected_state": "edited",
+      "actual_state": "edited",
+      "expected_delta": [
+        [
+          0.0,
+          4.547473508864641e-13
+        ]
+      ],
+      "actual_delta": [
+        [
+          0.0,
+          4.547473508864641e-13
+        ]
+      ],
+      "projected_input": [
+        0.0,
+        1.0
+      ],
+      "residual_before": [
+        9.094947017729282e-13
+      ],
+      "residual_after": [
+        4.547473508864641e-13
+      ],
+      "counted_as_edit": true,
+      "residual_norm_decrease": 4.547473508864641e-13,
+      "checks": {
+        "state": true,
+        "exact_update": true,
+        "exact_projection": true,
+        "exact_final_residual": true,
+        "protected_span_unchanged": true,
+        "input_weight_unchanged": true,
+        "only_nonzero_edits_counted": true
+      },
+      "passed": true
+    }
+  ]
+}

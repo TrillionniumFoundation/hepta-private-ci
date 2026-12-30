@@ -9,6 +9,7 @@ use codex_hepta_types::StableId;
 use crate::CellCheckpointV1;
 use crate::CellExecutionError;
 use crate::CellJournalPartitionV1;
+use crate::CellKernelV1;
 use crate::CellWitnessedCheckpointV1;
 use crate::JournalAnchor;
 use crate::MAX_CELL_SPLIT_CHILDREN_V1;
@@ -20,22 +21,37 @@ use crate::cell_journal_codec::put_digest;
 use crate::cell_journal_codec::put_id;
 use crate::cell_journal_codec::put_u64;
 
-type Spec = CellJournalPartitionV1<TemporalTraceConfigV2>;
+type Spec<K> = CellJournalPartitionV1<K>;
 const DOMAIN: &[u8] = b"\x05HPTATG01";
+
+/// Built-in kernels whose exact migration state is a full Temporal V2 checkpoint.
+/// The sealed `CellKernelV1` bound excludes arbitrary host implementations.
+/// Implementations expose their original immutable configuration and retain
+/// their own frontier checks, including any role seal; no state conversion occurs.
+pub trait CellTemporalSplitKernelV1: CellKernelV1<Checkpoint = TemporalTraceCheckpointV2> {
+    /// Return the audited transition configuration without removing wrapper checks.
+    fn temporal_split_config(&self) -> &TemporalTraceConfigV2;
+}
+
+impl CellTemporalSplitKernelV1 for TemporalTraceConfigV2 {
+    fn temporal_split_config(&self) -> &TemporalTraceConfigV2 {
+        self
+    }
+}
 
 /// The explicit local-coordinate order for one complete target definition.
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct CellTemporalSplitChildV1 {
-    pub partition: CellJournalPartitionV1<TemporalTraceConfigV2>,
+pub struct CellTemporalSplitChildV1<K: CellTemporalSplitKernelV1 = TemporalTraceConfigV2> {
+    pub partition: CellJournalPartitionV1<K>,
     pub indices: Vec<usize>,
 }
 
 /// Source-owned, validated material; no public constructor or deserializer.
 /// Hosts retain the original source/target definitions and this exact identity.
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct CellTemporalSplitGenesisV1 {
-    pub(crate) source: Spec,
-    pub(crate) targets: Vec<Spec>,
+pub struct CellTemporalSplitGenesisV1<K: CellTemporalSplitKernelV1 = TemporalTraceConfigV2> {
+    pub(crate) source: Spec<K>,
+    pub(crate) targets: Vec<Spec<K>>,
     pub(crate) payload: Vec<u8>,
 }
 
@@ -66,16 +82,16 @@ pub(crate) struct DecodedGenesis {
     pub(crate) checkpoints: Vec<TemporalTraceCheckpointV2>,
 }
 
-impl CellTemporalSplitGenesisV1 {
+impl<K: CellTemporalSplitKernelV1> CellTemporalSplitGenesisV1<K> {
     pub fn identity(&self) -> Digest32 {
         Digest32::of_bytes(&self.payload)
     }
 
     pub(crate) fn prepare(
-        source: Spec,
-        observed: CellWitnessedCheckpointV1<TemporalTraceConfigV2>,
+        source: Spec<K>,
+        observed: CellWitnessedCheckpointV1<K>,
         operation_id: StableId,
-        children: Vec<CellTemporalSplitChildV1>,
+        children: Vec<CellTemporalSplitChildV1<K>>,
     ) -> Result<Self, CellExecutionError> {
         if !(2..=MAX_CELL_SPLIT_CHILDREN_V1).contains(&children.len())
             || operation_id.as_str().len() > 1024
@@ -88,9 +104,10 @@ impl CellTemporalSplitGenesisV1 {
             .as_ref()
             .ok_or(CellExecutionError::CommitConflict)?;
         checkpoint.check_split_source(&source)?;
+        let source_config = source.definition.native.temporal_split_config();
         let count = children.iter().try_fold(0_usize, |sum, child| {
             sum.checked_add(child.indices.len())
-                .filter(|&n| n <= source.definition.native.width)
+                .filter(|&n| n <= source_config.width)
                 .ok_or(CellExecutionError::CapacityExceeded)
         })?;
         // Compute the entire bounded record size before allocating its buffer.
@@ -196,9 +213,8 @@ impl CellTemporalSplitGenesisV1 {
             return Err(CellExecutionError::JournalCorrupt);
         }
         let parent = TemporalTraceCheckpointV2::decode_split_source(&mut read, source)?;
-        let generation = source
-            .definition
-            .native
+        let source_config = source.definition.native.temporal_split_config();
+        let generation = source_config
             .generation
             .get()
             .checked_add(1)
@@ -207,11 +223,12 @@ impl CellTemporalSplitGenesisV1 {
             return Err(CellExecutionError::InvalidInput);
         }
         let mut cells = BTreeSet::new();
-        let mut seen = vec![false; source.definition.native.width];
+        let mut seen = vec![false; source_config.width];
         let mut checkpoints = Vec::with_capacity(self.targets.len());
         let binding = self.identity();
         for child in &self.targets {
             let def = &child.definition;
+            let child_config = def.native.temporal_split_config();
             if read.digest()? != child.scope.digest()
                 || read.digest()? != def.semantic_digest()?
                 || read.digest()? != child.source_frontier
@@ -219,7 +236,21 @@ impl CellTemporalSplitGenesisV1 {
             {
                 return Err(CellExecutionError::IncompatibleBundle);
             }
-            if child.scope.agent_id != source.scope.agent_id
+            // Exact state migration preserves the role's contract. A different
+            // role, capability, port ABI or evaluator requires another protocol.
+            let same_role_contract =
+                match (source.definition.native.role_seal(), def.native.role_seal()) {
+                    (None, None) => true,
+                    (Some(parent), Some(target)) => {
+                        parent.classification() == target.classification()
+                            && parent.role.capability_profile == target.role.capability_profile
+                            && parent.role.port_abi_digest == target.role.port_abi_digest
+                            && parent.role.evidence_owner == target.role.evidence_owner
+                    }
+                    (None, Some(_)) | (Some(_), None) => false,
+                };
+            if !same_role_contract
+                || child.scope.agent_id != source.scope.agent_id
                 || child.scope.run_id != source.scope.run_id
                 || child.scope.principal_digest != source.scope.principal_digest
                 || child.scope.cell_id == source.scope.cell_id
@@ -227,11 +258,11 @@ impl CellTemporalSplitGenesisV1 {
                 || !cells.insert(child.scope.cell_id.clone())
                 || child.source_frontier != frontier
                 || child.writer_epoch != epoch
-                || def.native.generation.get() != generation
+                || child_config.generation.get() != generation
                 || def.state_schema_digest != source.definition.state_schema_digest
-                || def.native.time_constant_micros != source.definition.native.time_constant_micros
-                || def.native.normalization_digest != source.definition.native.normalization_digest
-                || def.native.model_digest != source.definition.native.model_digest
+                || child_config.time_constant_micros != source_config.time_constant_micros
+                || child_config.normalization_digest != source_config.normalization_digest
+                || child_config.model_digest != source_config.model_digest
                 || def.runtime.encoder_digest != source.definition.runtime.encoder_digest
             {
                 return Err(CellExecutionError::IncompatibleBundle);
@@ -242,8 +273,8 @@ impl CellTemporalSplitGenesisV1 {
             {
                 return Err(CellExecutionError::StateTransitionRejected);
             }
-            let count = read.count(source.definition.native.width)?;
-            if count == 0 || count != def.native.width {
+            let count = read.count(source_config.width)?;
+            if count == 0 || count != child_config.width {
                 return Err(CellExecutionError::InvalidInput);
             }
             let mut indices = Vec::with_capacity(count);

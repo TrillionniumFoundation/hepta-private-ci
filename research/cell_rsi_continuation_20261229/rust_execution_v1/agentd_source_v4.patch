@@ -1,0 +1,1205 @@
+--- a/codex-rs/hepta-agentd/src/cognitive_ranker.rs
++++ b/codex-rs/hepta-agentd/src/cognitive_ranker.rs
+@@ -15,8 +15,6 @@
+ use codex_hepta_bellman_operator::TabularPayloadError;
+ use codex_hepta_bellman_operator::TabularPayloadPinV1;
+ use codex_hepta_contracts::AgentId;
+-use codex_hepta_intelligence_eval::VerifiedSelfEvolutionRollbackV1;
+-use codex_hepta_intelligence_eval::VerifiedSelfEvolutionSelectionV1;
+ use codex_hepta_learning_artifacts::PinnedCandidateSpec;
+ #[cfg(test)]
+ use codex_hepta_learning_artifacts::RegistrySnapshotReceipt;
+@@ -28,6 +26,7 @@
+ use codex_hepta_types::StableId;
+ 
+ use crate::CognitiveContextItem;
++use crate::cognitive_ranker_admission::CognitiveRankerAdmissionV1;
+ 
+ /// The artifact authority, not the model or a caller-supplied receipt,
+ /// determines currentness. Implementations must return an opaque view issued
+@@ -163,6 +162,7 @@
+     policy_digest: Digest32,
+     model: LoadedTabularOperatorV1,
+     current: Arc<dyn CurrentCognitiveRegistry>,
++    admission: CognitiveRankerAdmissionV1,
+     cache: Mutex<Option<RevalidatingCandidate>>,
+     metrics: CognitiveRankerCountersV1,
+ }
+@@ -197,6 +197,7 @@
+ }
+ 
+ impl PinnedCognitiveRanker {
++    #[cfg(test)]
+     #[allow(clippy::too_many_arguments)]
+     pub(crate) fn load(
+         owner: AgentId,
+@@ -207,11 +208,34 @@
+         model_pin: TabularPayloadPinV1,
+         current: Arc<dyn CurrentCognitiveRegistry>,
+     ) -> Result<Self, String> {
++        Self::load_admitted(
++            owner,
++            body_generation,
++            snapshot,
++            payload,
++            selected,
++            model_pin,
++            current,
++            CognitiveRankerAdmissionV1::Fixture,
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub(super) fn load_admitted(
++        owner: AgentId,
++        body_generation: u64,
++        snapshot: File,
++        payload: File,
++        selected: PinnedCandidateSpec,
++        model_pin: TabularPayloadPinV1,
++        current: Arc<dyn CurrentCognitiveRegistry>,
++        admission: CognitiveRankerAdmissionV1,
++    ) -> Result<Self, String> {
++        admission.revalidate()?;
+         if selected.manifest.kind != codex_hepta_learning_artifacts::ArtifactKind::Policy
+             || body_generation == 0
+             || selected.manifest.content_digest != model_pin.payload_digest
+             || selected.manifest.objective_digest != model_pin.objective_digest
+-            || selected.manifest.support_digest != model_pin.dataset_digest
+             || selected.manifest.generation != model_pin.generation
+         {
+             return Err("ranker owner/model pin binding mismatch".to_string());
+@@ -229,84 +253,12 @@
+             policy_digest: model_pin.payload_digest,
+             model,
+             current,
++            admission,
+             cache: Mutex::new(Some(RevalidatingCandidate::new(candidate))),
+             metrics: CognitiveRankerCountersV1::default(),
+         };
+         value.revalidate()?;
+         Ok(value)
+-    }
+-
+-    /// Load a candidate only after independent longitudinal evaluation and a
+-    /// separately authenticated selector have admitted the exact artifact.
+-    /// The opaque selection token cannot be fabricated from registry metadata.
+-    #[allow(clippy::too_many_arguments)]
+-    pub fn load_evaluated(
+-        owner: AgentId,
+-        body_generation: u64,
+-        snapshot: File,
+-        payload: File,
+-        selected: PinnedCandidateSpec,
+-        model_pin: TabularPayloadPinV1,
+-        current: Arc<dyn CurrentCognitiveRegistry>,
+-        selection: &VerifiedSelfEvolutionSelectionV1,
+-    ) -> Result<Self, String> {
+-        let receipt = selection.receipt();
+-        if body_generation != receipt.candidate_generation.get()
+-            || selected.manifest.artifact_id != receipt.candidate_id
+-            || selected.manifest.generation != receipt.candidate_generation
+-            || selected.manifest.content_digest != receipt.candidate_artifact_digest
+-            || selected.manifest.objective_digest != receipt.objective_digest
+-            || selected.manifest.support_digest != receipt.dataset_digest
+-        {
+-            return Err(
+-                "selected ranker does not match independently admitted candidate".to_string(),
+-            );
+-        }
+-        Self::load(
+-            owner,
+-            body_generation,
+-            snapshot,
+-            payload,
+-            selected,
+-            model_pin,
+-            current,
+-        )
+-    }
+-
+-    /// Reload the exact predecessor only after an independent evaluator has
+-    /// admitted rollback for the selected candidate. Rollback restores bytes,
+-    /// not the old runtime generation or a revoked current witness.
+-    #[allow(clippy::too_many_arguments)]
+-    pub fn load_evaluated_rollback(
+-        owner: AgentId,
+-        body_generation: u64,
+-        snapshot: File,
+-        payload: File,
+-        selected: PinnedCandidateSpec,
+-        model_pin: TabularPayloadPinV1,
+-        current: Arc<dyn CurrentCognitiveRegistry>,
+-        rollback: &VerifiedSelfEvolutionRollbackV1,
+-    ) -> Result<Self, String> {
+-        let receipt = rollback.selection().receipt();
+-        if body_generation != rollback.rollback_generation().get()
+-            || selected.manifest.artifact_id != receipt.predecessor_id
+-            || selected.manifest.generation != receipt.predecessor_generation
+-            || selected.manifest.content_digest != receipt.predecessor_artifact_digest
+-            || selected.manifest.objective_digest != receipt.objective_digest
+-        {
+-            return Err(
+-                "rollback ranker does not match independently admitted predecessor".to_string(),
+-            );
+-        }
+-        Self::load(
+-            owner,
+-            body_generation,
+-            snapshot,
+-            payload,
+-            selected,
+-            model_pin,
+-            current,
+-        )
+     }
+ 
+     #[must_use]
+@@ -352,8 +304,17 @@
+                 return Err(error);
+             }
+         };
+-        let result = match candidate.with_current(current, |_| consume()) {
+-            Ok(result) => result?,
++        let result = match candidate.with_current(current, |_| {
++            // Keep the actual evaluation writer through bounded consumption.
++            // Admission and model failures both leave the taken cache absent;
++            // only admission failures increment the revalidation counter.
++            self.admission.with_current(consume).inspect_err(|_| {
++                self.metrics
++                    .revalidation_failures
++                    .fetch_add(1, Ordering::Relaxed);
++            })
++        }) {
++            Ok(result) => result??,
+             Err(error) => {
+                 self.metrics
+                     .revalidation_failures
+--- a/codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs
++++ b/codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs
+@@ -32,6 +32,7 @@
+ use codex_hepta_types::Digest32;
+ use codex_hepta_types::FixedQ32;
+ use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
+ use std::collections::BTreeMap;
+ use std::fs::File;
+ use std::sync::Arc;
+@@ -64,13 +65,27 @@
+     signing: &Signing,
+     label: &str,
+     unit: u64,
++    action_ids: &[StableId],
+ ) -> DatasetSnapshotReceiptV3 {
+     sink.with_writer(|writer| {
+         let mut predecessor = Digest32::ZERO;
+-        for (action, value) in [("read", FixedQ32::ONE), ("abstain", FixedQ32::ZERO)] {
++        for (index, selected) in action_ids.iter().enumerate() {
++            let action = if selected.as_str() == "abstain" {
++                "abstain"
++            } else if index == 0 {
++                "read"
++            } else {
++                "alternate"
++            };
++            let value = if index == 0 { FixedQ32::ONE } else { FixedQ32::ZERO };
+             let name = format!("{label}-{action}");
+             let mut decision = owners::decision(&name);
+-            decision.selected_candidate_id = id(action);
++            decision.candidate_ids = action_ids.to_vec();
++            decision.selected_candidate_id = selected.clone();
++            decision.completeness.candidates_digest = candidate_ids_digest_v2(action_ids);
++            decision.completeness.canonical_order_digest = candidate_order_digest_v2(action_ids);
++            decision.completeness.candidate_count =
++                action_ids.len().try_into().expect("bounded complete candidate set");
+             let evidence = signing.sign(
+                 LearningEvidenceRoleV1::Generator,
+                 &decision_signing_payload_v2(&decision).expect("Decision payload"),
+@@ -123,6 +138,16 @@
+ 
+ impl Fixture {
+     pub async fn new() -> Self {
++        Self::with_training_ids(id("native-qualified-state"), [id("read"), id("abstain")]).await
++    }
++
++    pub async fn with_training_ids(sensor_id: StableId, action_ids: [StableId; 2]) -> Self {
++        // Production Decision requires an explicit abstain candidate. Custom
++        // ranking actions add to that contract, and all actions get real rows.
++        let mut action_ids = action_ids.to_vec();
++        if !action_ids.contains(&id("abstain")) {
++            action_ids.push(id("abstain"));
++        }
+         let temp_root = std::env::temp_dir()
+             .canonicalize()
+             .expect("canonical temporary root");
+@@ -240,8 +265,8 @@
+                 .1,
+             1_000,
+         );
+-        let dataset_a = populate(&a, &sign_a, "training-a", 1);
+-        let dataset_b = populate(&b, &sign_b, "evaluation-b", 1_000);
++        let dataset_a = populate(&a, &sign_a, "training-a", 1, &action_ids);
++        let dataset_b = populate(&b, &sign_b, "evaluation-b", 1_000, &action_ids);
+         assert_ne!(
+             dataset_a.snapshot.dataset_digest,
+             dataset_b.snapshot.dataset_digest
+@@ -292,11 +317,11 @@
+             artifact_id: id("cross-owner-terminal"),
+             producer_id: id("generator"),
+             generation: Generation::new(2).expect("candidate generation"),
+-            sensor_id: id("native-qualified-state"),
++            sensor_id,
+             objective_digest: digest("native-objective"),
+             run_snapshot_digest: digest("native-run-snapshot"),
+             unit_profile_digest: digest("native-reward-units"),
+-            action_ids: vec![id("read"), id("abstain")],
++            action_ids: action_ids.to_vec(),
+             minimum_samples_per_action: 1,
+         };
+         let candidate = a
+--- a/codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs
++++ b/codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs
+@@ -17,6 +17,8 @@
+ mod fixture;
+ #[path = "cross_owner_terminal_test_owners.rs"]
+ mod owners;
++#[path = "cognitive_ranker_admission_tests.rs"]
++mod cognitive_ranker_admission_tests;
+ use fixture::Fixture;
+ use fixture::now_ms;
+ use owners::digest;
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -17,6 +17,7 @@
+ mod client;
+ mod cognitive_context;
+ mod cognitive_ranker;
++mod cognitive_ranker_admission;
+ mod cognitive_retrieval_context;
+ mod cognitive_retrieval_learning;
+ pub mod compaction_checkpoint_host;
+@@ -198,6 +199,9 @@
+ pub use cognitive_ranker::PinnedCognitiveRanker;
+ pub use cognitive_ranker::cognitive_action_id;
+ pub use cognitive_ranker::cognitive_sensor_id;
++pub use cognitive_ranker_admission::CognitiveAdmissionCurrentV1;
++pub use cognitive_ranker_admission::CognitiveRankerEvaluationOwnerV1;
++pub use cognitive_ranker_admission::CurrentCognitiveAdmissionV1;
+ pub use cognitive_retrieval_context::CurrentMemoryRetrievalContext;
+ pub use cognitive_retrieval_learning::CognitiveRetrievalLearningSink;
+ pub use config::AgentdConfig;
+--- a/codex-rs/hepta-agentd/src/cross_owner_terminal_test_evaluation.rs
++++ b/codex-rs/hepta-agentd/src/cross_owner_terminal_test_evaluation.rs
+@@ -403,6 +403,22 @@
+     ProductQualificationReceiptV1,
+     VerifiedSelfEvolutionSelectionV1,
+ ) {
++    qualify_with_predecessor(
++        root, candidate, dataset, snapshot, signing, digest("baseline-model"),
++    )
++}
++
++pub(super) fn qualify_with_predecessor(
++    root: &Path,
++    candidate: &crate::SharedTerminalCandidateV1,
++    dataset: &codex_hepta_learning_ledger::DatasetSnapshotReceiptV3,
++    snapshot: &codex_hepta_learning_ledger::LedgerSnapshot,
++    signing: &super::owners::Signing,
++    predecessor_digest: Digest32,
++) -> (
++    ProductQualificationReceiptV1,
++    VerifiedSelfEvolutionSelectionV1,
++) {
+     let additional =
+         additional_observation(root, candidate.artifact(), dataset.snapshot.dataset_digest);
+     let mut fixture = fixture(candidate.artifact(), dataset.snapshot.dataset_digest);
+@@ -533,7 +549,7 @@
+     );
+     let policy = SelfEvolutionSelectionPolicyV1 {
+         no_change_baseline_id: id("baseline"),
+-        no_change_baseline_digest: digest("baseline-model"),
++        no_change_baseline_digest: predecessor_digest,
+         minimum_dataset_records: 2,
+         minimum_future_window_micros: minimum,
+     };
+@@ -541,7 +557,7 @@
+         selection_id: id("recipient-independent-selection"),
+         predecessor_id: id("baseline"),
+         predecessor_generation: codex_hepta_types::Generation::new(1).expect("generation"),
+-        predecessor_artifact_digest: digest("baseline-model"),
++        predecessor_artifact_digest: predecessor_digest,
+         candidate_id: candidate.artifact().artifact_id.clone(),
+         candidate_generation: candidate.artifact().generation,
+         candidate_artifact_digest: candidate.artifact().artifact_digest,
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cognitive_ranker_admission.rs
+@@ -0,0 +1,235 @@
++//! Live independent admission for the ordinary read-only ranker.
++//!
++//! Artifact CURRENT authenticates stored bytes, not the evaluator or selector.
++//! The host supplies current learning trust, its clock and the actual evaluation
++//! owner. A historical receipt cannot stand in for the owner's active ledger.
++
++use std::fs::File;
++use std::sync::Arc;
++
++use codex_hepta_bellman_operator::TabularPayloadPinV1;
++use codex_hepta_contracts::AgentId;
++use codex_hepta_intelligence_eval::SelfEvolutionSelectionReceiptV1;
++use codex_hepta_intelligence_eval::VerifiedSelfEvolutionRollbackV1;
++use codex_hepta_intelligence_eval::VerifiedSelfEvolutionSelectionV1;
++use codex_hepta_learning_artifacts::PinnedCandidateSpec;
++use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
++use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
++
++use crate::CurrentCognitiveRegistry;
++use crate::IntuitionPolicyLearningSink;
++use crate::PinnedCognitiveRanker;
++
++const MAX_EVALUATION_RECORDS: usize = 4096;
++
++/// One host-owned observation of learning trust and time. `now` uses the same
++/// time domain as the independently verified selection and rollback evidence.
++pub struct CognitiveAdmissionCurrentV1 {
++    pub verifier: Arc<LearningEvidenceVerifierV1>,
++    pub now: u64,
++}
++
++/// The trusted host must read its current learning authority and clock on every
++/// call, including after a trust rotation. A candidate's stored trust snapshot
++/// or admission timestamp is not a current observation. Failure closes ranking.
++///
++/// Called synchronously while the evaluation owner's writer is held; model
++/// consumption also holds the ranker cache. Use an independent clock/trust source and
++/// must not reenter that owner, the ranker, or artifact publication.
++pub trait CurrentCognitiveAdmissionV1: Send + Sync {
++    fn current(&self) -> Result<CognitiveAdmissionCurrentV1, String>;
++}
++
++/// Host-selected sole evaluation writer and the complete independently frozen
++/// dataset. Construction stores the binding; every load and consumption still
++/// verifies it against both the selection and the current active ledger.
++/// The host must pass its actual evaluation owner, not a historical replica.
++pub struct CognitiveRankerEvaluationOwnerV1 {
++    learning: Arc<IntuitionPolicyLearningSink>,
++    dataset: DatasetSnapshotReceiptV3,
++}
++
++impl CognitiveRankerEvaluationOwnerV1 {
++    pub fn new(
++        learning: Arc<IntuitionPolicyLearningSink>,
++        dataset: DatasetSnapshotReceiptV3,
++    ) -> Result<Self, String> {
++        if dataset.snapshot.source_record_digests.is_empty()
++            || dataset.snapshot.source_record_digests.len() > MAX_EVALUATION_RECORDS
++        {
++            return Err("ranker evaluation dataset exceeds the bounded owner profile".to_string());
++        }
++        Ok(Self { learning, dataset })
++    }
++
++    fn with_current<T>(
++        &self,
++        receipt: &SelfEvolutionSelectionReceiptV1,
++        current: &dyn CurrentCognitiveAdmissionV1,
++        consume: impl FnOnce(&LearningEvidenceVerifierV1, u64) -> Result<T, String>,
++    ) -> Result<T, String> {
++        self.learning
++            .with_writer(|writer| {
++                // Consumption obtains CURRENT before this lock and retains no
++                // artifact-owner guard. This writer stays live through the private,
++                // bounded model consumer; no async or publication runs here.
++                let observed = current.current()?;
++                if observed.verifier.trust_digest() != writer.verifier().trust_digest() {
++                    return Err("ranker evaluation owner has different current trust".to_string());
++                }
++                if self.dataset.snapshot.dataset_digest != receipt.dataset_digest
++                    || self.dataset.snapshot.ledger_head_digest != receipt.ledger_head_digest
++                    || self.dataset.snapshot.objective_digest != receipt.objective_digest
++                {
++                    return Err("ranker evaluation dataset differs from the selected cut".to_string());
++                }
++                // Compare the original cut to the selection, not to today's
++                // head: unrelated appends must not invalidate live evidence.
++                writer
++                    .revalidate_dataset_snapshot(&self.dataset, observed.now)
++                    .map_err(|error| format!("ranker current evaluation dataset: {error}"))?;
++                consume(writer.verifier(), observed.now)
++            })
++            .map_err(|error| format!("ranker evaluation owner: {error}"))?
++    }
++}
++
++pub(super) enum CognitiveRankerAdmissionV1 {
++    Selection {
++        selection: VerifiedSelfEvolutionSelectionV1,
++        current: Arc<dyn CurrentCognitiveAdmissionV1>,
++        evaluation: Arc<CognitiveRankerEvaluationOwnerV1>,
++    },
++    Rollback {
++        rollback: VerifiedSelfEvolutionRollbackV1,
++        current: Arc<dyn CurrentCognitiveAdmissionV1>,
++        evaluation: Arc<CognitiveRankerEvaluationOwnerV1>,
++    },
++    #[cfg(test)]
++    Fixture,
++}
++
++impl CognitiveRankerAdmissionV1 {
++    pub(super) fn revalidate(&self) -> Result<(), String> {
++        self.with_current(|| ())
++    }
++
++    pub(super) fn with_current<T>(&self, consume: impl FnOnce() -> T) -> Result<T, String> {
++        match self {
++            Self::Selection { selection, current, evaluation } => {
++                evaluation.with_current(selection.receipt(), current.as_ref(), |verifier, now| {
++                    selection
++                        .revalidate_current(verifier, now)
++                        .map_err(|error| format!("ranker independent selection: {error}"))?;
++                    Ok(consume())
++                })
++            }
++            Self::Rollback { rollback, current, evaluation } => {
++                evaluation.with_current(
++                    rollback.selection().receipt(),
++                    current.as_ref(),
++                    |verifier, now| {
++                        rollback
++                            .revalidate_current(verifier, now)
++                            .map_err(|error| format!("ranker independent rollback: {error}"))?;
++                        Ok(consume())
++                    },
++                )
++            }
++            #[cfg(test)]
++            Self::Fixture => Ok(consume()),
++        }
++    }
++}
++
++impl PinnedCognitiveRanker {
++    /// Load a candidate only after independent longitudinal evaluation and a
++    /// separately authenticated selector have admitted the exact artifact.
++    /// Training and held-out evaluation may use different datasets. Selection
++    /// binds the canonical model, while decoding independently binds its training
++    /// dataset and byte digest. Registry support may bind a V2 manifest closure.
++    /// The actual evaluation owner must retain the selected dataset as current.
++    #[allow(clippy::too_many_arguments)]
++    pub fn load_evaluated(
++        owner: AgentId,
++        body_generation: u64,
++        snapshot: File,
++        payload: File,
++        selected: PinnedCandidateSpec,
++        model_pin: TabularPayloadPinV1,
++        current: Arc<dyn CurrentCognitiveRegistry>,
++        selection: &VerifiedSelfEvolutionSelectionV1,
++        admission_current: Arc<dyn CurrentCognitiveAdmissionV1>,
++        evaluation: Arc<CognitiveRankerEvaluationOwnerV1>,
++    ) -> Result<Self, String> {
++        let receipt = selection.receipt();
++        if body_generation != receipt.candidate_generation.get()
++            || selected.manifest.artifact_id != receipt.candidate_id
++            || selected.manifest.generation != receipt.candidate_generation
++            || model_pin.artifact_digest != receipt.candidate_artifact_digest
++            || selected.manifest.objective_digest != receipt.objective_digest
++        {
++            return Err(
++                "selected ranker does not match independently admitted candidate".to_string(),
++            );
++        }
++        Self::load_admitted(
++            owner,
++            body_generation,
++            snapshot,
++            payload,
++            selected,
++            model_pin,
++            current,
++            CognitiveRankerAdmissionV1::Selection {
++                selection: selection.clone(),
++                current: admission_current,
++                evaluation,
++            },
++        )
++    }
++
++    /// Restore the exact independently admitted predecessor in a fresh runtime
++    /// generation. Rollback admission, artifact CURRENT and the same evaluation
++    /// cut remain live requirements. Withdrawn evaluation requires a new owner
++    /// admission; this profile does not promise automatic recovery from it.
++    #[allow(clippy::too_many_arguments)]
++    pub fn load_evaluated_rollback(
++        owner: AgentId,
++        body_generation: u64,
++        snapshot: File,
++        payload: File,
++        selected: PinnedCandidateSpec,
++        model_pin: TabularPayloadPinV1,
++        current: Arc<dyn CurrentCognitiveRegistry>,
++        rollback: &VerifiedSelfEvolutionRollbackV1,
++        admission_current: Arc<dyn CurrentCognitiveAdmissionV1>,
++        evaluation: Arc<CognitiveRankerEvaluationOwnerV1>,
++    ) -> Result<Self, String> {
++        let receipt = rollback.selection().receipt();
++        if body_generation != rollback.rollback_generation().get()
++            || selected.manifest.artifact_id != receipt.predecessor_id
++            || selected.manifest.generation != receipt.predecessor_generation
++            || model_pin.artifact_digest != receipt.predecessor_artifact_digest
++            || selected.manifest.objective_digest != receipt.objective_digest
++        {
++            return Err(
++                "rollback ranker does not match independently admitted predecessor".to_string(),
++            );
++        }
++        Self::load_admitted(
++            owner,
++            body_generation,
++            snapshot,
++            payload,
++            selected,
++            model_pin,
++            current,
++            CognitiveRankerAdmissionV1::Rollback {
++                rollback: rollback.clone(),
++                current: admission_current,
++                evaluation,
++            },
++        )
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cognitive_ranker_admission_tests.rs
+@@ -0,0 +1,263 @@
++//! Engineering tests with explicit fixture keys and observations. Actual owner
++//! ledgers, fitting, publication, sealed selection and ordinary SQLite reads run;
++//! no fixture metric is evidence of independent users or improved task utility.
++
++use std::sync::Arc;
++use std::sync::Mutex;
++use std::sync::atomic::AtomicU64;
++use std::sync::atomic::Ordering;
++
++use codex_hepta_bellman_operator::TabularPayloadPinV1;
++use codex_hepta_bellman_operator::encode_tabular_payload_v1;
++use codex_hepta_contracts::AgentId;
++use codex_hepta_learning_artifacts::PinnedCandidateSpec;
++use codex_hepta_learning_artifacts::VerifiedCurrentRegistryViewV1;
++use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
++use codex_hepta_memory::CognitiveAccess;
++use codex_hepta_memory::CognitiveScope;
++use codex_hepta_memory::CognitiveStore;
++use codex_hepta_memory::LedgerSourceKind;
++use codex_hepta_memory::MemoryDraft;
++use codex_hepta_memory::MemoryLifecycleState;
++use codex_hepta_memory::MemoryRevisionDraft;
++use codex_hepta_memory::MemoryVerification;
++use codex_hepta_memory::SourceDraft;
++use codex_hepta_paths::HeptaFleetRoot;
++use codex_hepta_types::Digest32;
++
++use super::fixture::Fixture;
++use super::fixture::now_ms;
++use super::owners::digest;
++use crate::CognitiveAdmissionCurrentV1;
++use crate::CognitiveContextItem;
++use crate::CognitiveRankerEvaluationOwnerV1;
++use crate::CurrentCognitiveAdmissionV1;
++use crate::CurrentCognitiveRegistry;
++use crate::PinnedCognitiveRanker;
++use crate::cognitive_action_id;
++use crate::cognitive_sensor_id;
++
++struct Registry(Arc<Fixture>);
++impl CurrentCognitiveRegistry for Registry {
++    fn current(&self) -> Result<VerifiedCurrentRegistryViewV1, String> {
++        self.0.owner.current_registry_view(now_ms()).map_err(|error| error.to_string())
++    }
++}
++
++struct Admission {
++    verifier: Mutex<Option<Arc<LearningEvidenceVerifierV1>>>,
++    now: AtomicU64,
++}
++impl Admission {
++    fn new(f: &Fixture) -> Arc<Self> {
++        Arc::new(Self {
++            verifier: Mutex::new(Some(Arc::clone(&f.sign_b.verifier))),
++            now: AtomicU64::new(super::super::now_pair().expect("clock").1),
++        })
++    }
++}
++impl CurrentCognitiveAdmissionV1 for Admission {
++    fn current(&self) -> Result<CognitiveAdmissionCurrentV1, String> {
++        Ok(CognitiveAdmissionCurrentV1 {
++            verifier: self.verifier.lock().expect("trust lock").clone()
++                .ok_or("current learning trust unavailable")?,
++            now: self.now.load(Ordering::SeqCst),
++        })
++    }
++}
++
++fn owner() -> AgentId {
++    AgentId::parse("00000000-0000-4000-8000-000000000119").expect("owner")
++}
++
++fn pins(f: &Fixture) -> (PinnedCandidateSpec, TabularPayloadPinV1) {
++    let artifact = f.request.candidate.artifact();
++    let view = f.owner.current_registry_view(now_ms()).expect("owner CURRENT");
++    (
++        PinnedCandidateSpec {
++            registry_receipt: view.receipt(),
++            manifest: view.registry().manifest(&artifact.artifact_id).expect("published manifest").clone(),
++        },
++        TabularPayloadPinV1 {
++            payload_digest: Digest32::of_bytes(&encode_tabular_payload_v1(artifact).expect("payload")),
++            artifact_digest: artifact.artifact_digest,
++            objective_digest: artifact.objective_digest,
++            dataset_digest: artifact.dataset_digest,
++            sensor_core_digest: artifact.sensor_core_digest,
++            training_profile_digest: artifact.training_profile_digest,
++            generation: artifact.generation,
++        },
++    )
++}
++
++fn evaluation_owner(f: &Fixture) -> Arc<CognitiveRankerEvaluationOwnerV1> {
++    Arc::new(CognitiveRankerEvaluationOwnerV1::new(
++        Arc::clone(&f.b), f.request.evaluation_dataset.clone(),
++    ).expect("bounded actual evaluation owner"))
++}
++
++fn load(
++    f: &Arc<Fixture>,
++    admission: &Arc<Admission>,
++    selected: PinnedCandidateSpec,
++    pin: TabularPayloadPinV1,
++) -> Result<PinnedCognitiveRanker, String> {
++    let (snapshot, payload) = f.files();
++    PinnedCognitiveRanker::load_evaluated(
++        owner(), 2, snapshot, payload, selected, pin,
++        Arc::new(Registry(Arc::clone(f))), &f.request.selection, admission.clone(), evaluation_owner(f),
++    )
++}
++
++async fn memory() -> (tempfile::TempDir, CognitiveStore, Vec<CognitiveContextItem>) {
++    let directory = tempfile::tempdir().expect("Memory root");
++    let fleet = directory.path().canonicalize().expect("canonical root").join("fleet");
++    std::fs::create_dir(&fleet).expect("Fleet directory");
++    let layout = HeptaFleetRoot::parse(fleet).expect("Fleet root").layout().agent(&owner());
++    let store = CognitiveStore::open(&layout).await.expect("SQLite owner");
++    let access = CognitiveAccess::agent_private(owner());
++    let scope = CognitiveScope::AgentPrivate;
++    let citation = store.append_source(&access, &SourceDraft {
++        scope: scope.clone(),
++        kind: LedgerSourceKind::ExplicitMemoryDirective,
++        event_key: "ranker-admission-source".to_owned(),
++        content: b"verified lemon descriptions".to_vec(),
++        observed_at_unix_seconds: 100,
++    }).await.expect("source");
++    for name in ["alpha", "beta"] {
++        store.remember_memory(&access, &MemoryDraft {
++            stable_key: name.to_owned(),
++            revision: MemoryRevisionDraft {
++                scope: scope.clone(), content: format!("verified lemon orchard {name}"),
++                verification: MemoryVerification::Verified,
++                lifecycle: MemoryLifecycleState::Active,
++                valid_from_unix_seconds: 100, valid_to_unix_seconds: None,
++                citations: vec![citation.clone()],
++            },
++        }).await.expect("memory");
++    }
++    let baseline = crate::cognitive_context::read(&store, &owner(), 2, "lemon", 4, None)
++        .await.expect("ordinary baseline read");
++    assert_eq!(baseline.items.len(), 2);
++    (directory, store, baseline.items)
++}
++
++async fn ranking_fixture(items: &[CognitiveContextItem]) -> Arc<Fixture> {
++    Arc::new(Fixture::with_training_ids(
++        cognitive_sensor_id("lemon").expect("query"),
++        [cognitive_action_id(&items[1]).expect("higher-valued action"),
++         cognitive_action_id(&items[0]).expect("lower-valued action")],
++    ).await)
++}
++
++#[tokio::test]
++async fn signed_selection_reaches_ordinary_read_and_exact_successor_cold_reload() {
++    let (_root, store, items) = memory().await;
++    let f = ranking_fixture(&items).await;
++    let admission = Admission::new(&f);
++    let (selected, pin) = pins(&f);
++    assert_ne!(pin.artifact_digest, pin.payload_digest, "different identity domains");
++    assert_ne!(pin.dataset_digest, f.request.selection.receipt().dataset_digest,
++        "training and held-out evaluation are distinct owner datasets");
++    assert_eq!(selected.manifest.support_digest,
++        f.request.original_publication.admission.validated_manifest.manifest_digest,
++        "V2 registry support binds the validated manifest closure");
++    let before = encode_tabular_payload_v1(f.request.candidate.artifact()).expect("bytes");
++    let ranker = Arc::new(load(&f, &admission, selected.clone(), pin.clone()).expect("evaluated loader"));
++    let first = crate::cognitive_context::read(&store, &owner(), 2, "lemon", 1, Some(&ranker))
++        .await.expect("ordinary selected read");
++    assert_eq!(first.items, vec![items[1].clone()]);
++    // Ordinary read ranks admitted items, then authenticates the policy with
++    // the existing empty-item rank probe in cognitive_context.rs.
++    assert_eq!(ranker.metrics().rankings_applied, 2);
++    drop(ranker);
++    // Reopen the same durable publication files, not retained decoded weights.
++    let ranker = Arc::new(load(&f, &admission, selected, pin).expect("successor cold reload"));
++    let second = crate::cognitive_context::read(&store, &owner(), 2, "lemon", 1, Some(&ranker))
++        .await.expect("reloaded ordinary selected read");
++    assert_eq!(second.items, first.items);
++    assert_eq!(ranker.metrics().rankings_applied, 2, "fresh cache performs the same read and policy probe");
++    assert!(ranker.require_identity(&owner(), 1).is_err(), "predecessor generation stays fenced");
++    assert_eq!(encode_tabular_payload_v1(f.request.candidate.artifact()).expect("bytes"), before);
++}
++
++#[tokio::test]
++async fn evaluated_loader_rejects_canonical_bytes_and_training_pin_substitution() {
++    let f = Arc::new(Fixture::new().await);
++    let admission = Admission::new(&f);
++    let (selected, pin) = pins(&f);
++    let mut wrong = pin.clone();
++    wrong.artifact_digest = pin.payload_digest;
++    assert!(load(&f, &admission, selected.clone(), wrong).is_err());
++    let mut wrong = pin.clone();
++    wrong.payload_digest = pin.artifact_digest;
++    assert!(load(&f, &admission, selected.clone(), wrong).is_err());
++    let mut wrong = pin.clone();
++    wrong.dataset_digest = f.request.selection.receipt().dataset_digest;
++    assert!(load(&f, &admission, selected.clone(), wrong).is_err());
++    let mut wrong = pin.clone();
++    wrong.objective_digest = digest("different objective");
++    assert!(load(&f, &admission, selected.clone(), wrong).is_err());
++    load(&f, &admission, selected, pin).expect("unchanged exact bindings accepted");
++}
++
++#[tokio::test]
++async fn evaluated_loader_rejects_expired_or_unavailable_independent_authority() {
++    let f = Arc::new(Fixture::new().await);
++    let admission = Admission::new(&f);
++    let at_admission = admission.now.load(Ordering::SeqCst);
++    let (selected, pin) = pins(&f);
++    admission.now.store(f.sign_b.now + 300_000_001, Ordering::SeqCst);
++    assert!(load(&f, &admission, selected.clone(), pin.clone()).is_err());
++    admission.now.store(at_admission, Ordering::SeqCst);
++    *admission.verifier.lock().expect("trust lock") = None;
++    assert!(load(&f, &admission, selected, pin).is_err());
++}
++
++#[tokio::test]
++async fn current_trust_change_closes_ranker_before_reordering_and_cache_cannot_revive() {
++    let (_root, _store, items) = memory().await;
++    let f = ranking_fixture(&items).await;
++    let admission = Admission::new(&f);
++    let (selected, pin) = pins(&f);
++    let ranker = load(&f, &admission, selected, pin).expect("evaluated loader");
++    *admission.verifier.lock().expect("trust lock") = Some(Arc::clone(&f.sign_a.verifier));
++    let mut output = items.clone();
++    assert!(ranker.rank(&owner(), 2, "lemon", &mut output).is_err());
++    assert_eq!(output, items);
++    assert_eq!(ranker.metrics().revalidation_failures, 1);
++    *admission.verifier.lock().expect("trust lock") = Some(Arc::clone(&f.sign_b.verifier));
++    assert!(ranker.rank(&owner(), 2, "lemon", &mut output).is_err(), "closed cache needs explicit reload");
++    assert_eq!(ranker.metrics().rankings_applied, 0);
++}
++
++#[tokio::test]
++async fn selection_expiry_between_ordinary_read_and_final_use_closes_cache() {
++    let (_root, store, items) = memory().await;
++    let f = ranking_fixture(&items).await;
++    let admission = Admission::new(&f);
++    let original_time = admission.now.load(Ordering::SeqCst);
++    let (selected, pin) = pins(&f);
++    let ranker = Arc::new(load(&f, &admission, selected, pin).expect("evaluated loader"));
++    let read = crate::cognitive_context::read(&store, &owner(), 2, "lemon", 1, Some(&ranker))
++        .await.expect("ordinary selected read");
++    admission.now.store(f.sign_b.now + 300_000_001, Ordering::SeqCst);
++    let result = crate::cognitive_context::revalidate_with_retrieval_context(
++        crate::cognitive_context::test_context_plans(), &store, &owner(),
++        &read.snapshot_digest, &read.read_digest, read.omitted_records,
++        &read.items, read.plan.as_ref(), Some(&ranker), 2, None,
++    ).await;
++    assert!(result.is_err(), "expired selection cannot reach final use");
++    admission.now.store(original_time, Ordering::SeqCst);
++    assert!(ranker.revalidate().is_err(), "restoring the clock cannot resurrect a closed cache");
++    // Ordinary read ranks admitted items, then authenticates the policy with
++    // the existing empty-item rank probe in cognitive_context.rs.
++    assert_eq!(ranker.metrics().rankings_applied, 2);
++    assert_eq!(ranker.metrics().revalidation_failures, 1);
++}
++
++#[path = "cognitive_ranker_rollback_tests.rs"]
++mod rollback;
++
++#[path = "cognitive_ranker_currentness_tests.rs"]
++mod currentness;
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cognitive_ranker_rollback_tests.rs
+@@ -0,0 +1,129 @@
++//! Rollback of real owner-published predecessor bytes under a separately signed
++//! fixture evaluation. These tests establish admission plumbing, not task gains.
++
++use std::fs::File;
++
++use codex_hepta_bellman_operator::TerminalCellProfileV1;
++use codex_hepta_intelligence_eval::admit_self_evolution_rollback_v1;
++use codex_hepta_intelligence_eval::rollback_signing_payload_v1;
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
++use codex_hepta_types::Generation;
++
++use super::*;
++use super::super::evaluation;
++use super::super::owners;
++use super::super::owners::id;
++use crate::AgentdSharedReplayHostV1;
++use crate::shared_terminal_clock::SharedTerminalClockV1;
++
++struct OwnerRegistry(Mutex<LearningArtifactOwnerService>);
++impl CurrentCognitiveRegistry for OwnerRegistry {
++    fn current(&self) -> Result<VerifiedCurrentRegistryViewV1, String> {
++        self.0.lock().expect("artifact owner").current_registry_view(now_ms())
++            .map_err(|error| error.to_string())
++    }
++}
++
++#[tokio::test]
++async fn signed_rollback_restores_published_predecessor_at_fresh_generation_and_expires() {
++    let (_root, store, items) = memory().await;
++    let f = ranking_fixture(&items).await;
++    let predecessor = f.a.with_writer(|writer| {
++        AgentdSharedReplayHostV1::fit_bound_from_source(
++            f.grant_a.clone(), writer, &f.request.training_dataset,
++            TerminalCellProfileV1 {
++                artifact_id: id("baseline"), producer_id: id("generator"),
++                generation: Generation::new(1).expect("predecessor generation"),
++                sensor_id: cognitive_sensor_id("lemon").expect("query"),
++                objective_digest: digest("native-objective"),
++                run_snapshot_digest: digest("native-run-snapshot"),
++                unit_profile_digest: digest("native-reward-units"),
++                action_ids: vec![cognitive_action_id(&items[1]).expect("action"),
++                                 cognitive_action_id(&items[0]).expect("action"),
++                                 id("abstain")],
++                minimum_samples_per_action: 1,
++            },
++            f.request.training_source_bindings.clone(), now_ms(),
++        )
++    }).expect("sole training owner").expect("actual predecessor fit");
++    let artifacts_root = f.root.path().join("rollback-artifacts");
++    let mut artifact_owner = owners::artifact_owner(&artifacts_root, now_ms());
++    let request = owners::publication_request(&predecessor, now_ms());
++    let published = f.host_a.publish_with_ledger_check(
++        predecessor.clone(), &mut artifact_owner, request,
++        SharedTerminalClockV1::NativeMilliseconds,
++        |candidate, _| f.a.with_writer(|writer| candidate.revalidate_ledger(writer, now_ms()))
++            .expect("sole training owner"),
++    ).await.expect("durable predecessor publication");
++    let receipt = published.receipt().clone();
++    let evaluation_root = f.root.path().join("rollback-evaluation");
++    std::fs::create_dir(&evaluation_root).expect("separate holdout owner");
++    let snapshot = f.b.with_writer(|writer| writer.snapshot().expect("evaluation snapshot"))
++        .expect("sole evaluation owner");
++    let (_, selection) = evaluation::qualify_with_predecessor(
++        &evaluation_root, &f.request.candidate, &f.request.evaluation_dataset,
++        &snapshot, &f.sign_b, predecessor.artifact().artifact_digest,
++    );
++    let regression = digest("explicit fixture regression observation");
++    let evidence = f.sign_b.sign(
++        LearningEvidenceRoleV1::Evaluator,
++        &rollback_signing_payload_v1(&selection, regression).expect("rollback payload"),
++    );
++    let rollback = admit_self_evolution_rollback_v1(
++        &selection, regression, &evidence, &f.sign_b.verifier,
++        super::super::super::now_pair().expect("clock").1,
++    ).expect("independently signed rollback");
++    assert_eq!(rollback.rollback_generation(), Generation::new(3).expect("fresh generation"));
++    let admission = Admission::new(&f);
++    let original_time = admission.now.load(Ordering::SeqCst);
++    let artifact = predecessor.artifact();
++    let bytes = encode_tabular_payload_v1(artifact).expect("predecessor payload");
++    let pin = TabularPayloadPinV1 {
++        payload_digest: Digest32::of_bytes(&bytes), artifact_digest: artifact.artifact_digest,
++        objective_digest: artifact.objective_digest, dataset_digest: artifact.dataset_digest,
++        sensor_core_digest: artifact.sensor_core_digest,
++        training_profile_digest: artifact.training_profile_digest, generation: artifact.generation,
++    };
++    assert_ne!(pin.payload_digest, pin.artifact_digest);
++    let view = artifact_owner.current_registry_view(now_ms()).expect("CURRENT");
++    let selected = PinnedCandidateSpec {
++        registry_receipt: view.receipt(),
++        manifest: view.registry().manifest(&artifact.artifact_id).expect("published predecessor").clone(),
++    };
++    let snapshot_path = std::fs::read_dir(artifacts_root.join("registries")).expect("registries")
++        .map(|entry| entry.expect("entry").path())
++        .find(|path| path.file_name().expect("name").to_string_lossy()
++            .starts_with(&format!("{}-", receipt.registry_head_digest))).expect("exact snapshot");
++    let payload_path = artifacts_root.join("payloads")
++        .join(format!("{}-{}.bin", artifact.artifact_id, pin.payload_digest));
++    let current: Arc<dyn CurrentCognitiveRegistry> = Arc::new(OwnerRegistry(Mutex::new(artifact_owner)));
++    let reload = |generation| PinnedCognitiveRanker::load_evaluated_rollback(
++        owner(), generation, File::open(&snapshot_path).expect("snapshot"),
++        File::open(&payload_path).expect("payload"), selected.clone(), pin.clone(),
++        Arc::clone(&current), &rollback, admission.clone(), evaluation_owner(&f),
++    );
++    assert!(reload(1).is_err(), "rollback cannot resurrect the predecessor runtime generation");
++    let ranker = Arc::new(reload(3).expect("live exact predecessor loader"));
++    let read = crate::cognitive_context::read(&store, &owner(), 3, "lemon", 1, Some(&ranker))
++        .await.expect("ordinary rollback read");
++    assert_eq!(read.items, vec![items[1].clone()]);
++    drop(ranker);
++    let ranker = Arc::new(reload(3).expect("reopened predecessor bytes"));
++    admission.now.store(f.sign_b.now + 300_000_001, Ordering::SeqCst);
++    assert!(ranker.revalidate().is_err(), "expired rollback closes consumption");
++    assert_eq!(ranker.metrics().revalidation_failures, 1);
++    assert!(reload(3).is_err(), "expired rollback also closes cold loading");
++    // A new explicit load after restoring this fixture clock is separate from
++    // the closed cache. It must still reject a subsequently corrected dataset.
++    admission.now.store(original_time, Ordering::SeqCst);
++    let current_ranker = reload(3).expect("fresh live rollback load");
++    let corrected_at = super::currentness::correct_evaluation(&f);
++    admission.now.store(corrected_at, Ordering::SeqCst);
++    rollback.revalidate_current(&f.sign_b.verifier, corrected_at)
++        .expect("rollback role token alone is still live");
++    assert!(current_ranker.revalidate().is_err(), "rollback shares the current evaluation cut");
++    assert_eq!(current_ranker.metrics().revalidation_failures, 1);
++    assert!(reload(3).is_err(), "corrected evaluation also closes rollback cold loading");
++    assert_eq!(std::fs::read(payload_path).expect("stored payload"), bytes);
++}
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cognitive_ranker_currentness_tests.rs
+@@ -0,0 +1,233 @@
++//! Currentness of real signed evaluation records, not just historical role
++//! tokens. Fixture observations establish plumbing and ordering, not utility.
++
++use std::sync::atomic::AtomicBool;
++use std::sync::mpsc::Receiver;
++use std::sync::mpsc::Sender;
++use std::sync::mpsc::channel;
++use std::time::Duration;
++
++use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
++use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
++use codex_hepta_learning_ledger::OutcomeTerminalityV1;
++use codex_hepta_learning_ledger::OutcomeWatermarkV1;
++use codex_hepta_learning_ledger::outcome_signing_payload_v2;
++use codex_hepta_types::FixedQ32;
++
++use super::*;
++use super::super::owners::id;
++
++pub(super) fn correct_evaluation(f: &Fixture) -> u64 {
++    correct_evaluation_with(f, || {})
++}
++
++fn correct_evaluation_with(f: &Fixture, while_locked: impl FnOnce()) -> u64 {
++    let now = now_ms() * 1_000;
++    let corrected = AuthenticatedOutcomeV1 {
++        record_id: id("evaluation-b-read.corrected-record"),
++        outcome_id: id("evaluation-b-read.corrected"),
++        episode_id: id("evaluation-b-read.episode"),
++        observer: f.sign_b.principals[1].clone(),
++        observed_at: Some(now - 20_000),
++        value: Some(FixedQ32::ZERO),
++        unit_profile_digest: digest("native-reward-units"),
++        support_digest: digest("corrected-actual-evaluation-support"),
++        watermark: OutcomeWatermarkV1 {
++            latest_observable_at: now - 10_000,
++            expected_delay_profile_digest: digest("native-delay-profile"),
++            terminality: OutcomeTerminalityV1::Terminal,
++            censoring_reason: None,
++            correction_predecessor: Some(id("evaluation-b-read.outcome")),
++            finalized_at: Some(now - 5_000),
++        },
++    };
++    let evidence = f.sign_b.sign(
++        LearningEvidenceRoleV1::Observer,
++        &outcome_signing_payload_v2(&corrected),
++    );
++    f.b.with_writer(|writer| {
++        while_locked();
++        let head = writer.witness_frontier().expect("witness").anchor.chain_digest;
++        writer.append_outcome(head, corrected, &evidence, now).expect("actual B correction");
++        assert!(writer.revalidate_dataset_snapshot(&f.request.evaluation_dataset, now).is_err());
++    }).expect("sole B evaluation owner");
++    f.request.selection.revalidate_current(&f.sign_b.verifier, now_ms() * 1_000)
++        .expect("the historical role token alone is still live");
++    now
++}
++
++fn load_with_owners(
++    f: &Arc<Fixture>,
++    admission: Arc<dyn CurrentCognitiveAdmissionV1>,
++    evaluation: Arc<CognitiveRankerEvaluationOwnerV1>,
++) -> Result<PinnedCognitiveRanker, String> {
++    let (selected, pin) = pins(f);
++    let (snapshot, payload) = f.files();
++    PinnedCognitiveRanker::load_evaluated(
++        owner(), 2, snapshot, payload, selected, pin,
++        Arc::new(Registry(Arc::clone(f))), &f.request.selection, admission, evaluation,
++    )
++}
++
++#[tokio::test]
++async fn corrected_evaluation_rejects_historical_selection_at_public_load() {
++    let f = Arc::new(Fixture::new().await);
++    let admission = Admission::new(&f);
++    let (selected, pin) = pins(&f);
++    let now = correct_evaluation(&f);
++    admission.now.store(now, Ordering::SeqCst);
++    let error = load(&f, &admission, selected, pin).err().expect("corrected dataset rejected");
++    assert!(error.contains("current evaluation dataset"), "{error}");
++}
++
++#[tokio::test]
++async fn evaluated_loader_requires_actual_owner_and_exact_frozen_evaluation_cut() {
++    let f = Arc::new(Fixture::new().await);
++    let admission = Admission::new(&f);
++    let wrong_owner = Arc::new(CognitiveRankerEvaluationOwnerV1::new(
++        Arc::clone(&f.a), f.request.evaluation_dataset.clone(),
++    ).expect("bounded dataset"));
++    let error = load_with_owners(&f, admission.clone(), wrong_owner)
++        .err().expect("training owner cannot replace evaluation owner");
++    assert!(error.contains("different current trust"), "{error}");
++
++    let wrong_dataset = Arc::new(CognitiveRankerEvaluationOwnerV1::new(
++        Arc::clone(&f.b), f.request.training_dataset.clone(),
++    ).expect("bounded dataset"));
++    let error = load_with_owners(&f, admission.clone(), wrong_dataset)
++        .err().expect("training receipt cannot replace selected evaluation");
++    assert!(error.contains("selected cut"), "{error}");
++
++    let mut changed_cut = f.request.evaluation_dataset.clone();
++    changed_cut.snapshot.ledger_head_digest = digest("different evaluation cut");
++    let wrong_cut = Arc::new(CognitiveRankerEvaluationOwnerV1::new(
++        Arc::clone(&f.b), changed_cut,
++    ).expect("bounded dataset"));
++    let error = load_with_owners(&f, admission.clone(), wrong_cut)
++        .err().expect("original head is part of selected dataset binding");
++    assert!(error.contains("selected cut"), "{error}");
++
++    let mut oversized = f.request.evaluation_dataset.clone();
++    oversized.snapshot.source_record_digests = vec![digest("bounded record"); 4097];
++    assert!(CognitiveRankerEvaluationOwnerV1::new(Arc::clone(&f.b), oversized).is_err());
++    let mut empty = f.request.evaluation_dataset.clone();
++    empty.snapshot.source_record_digests.clear();
++    assert!(CognitiveRankerEvaluationOwnerV1::new(Arc::clone(&f.b), empty).is_err());
++
++    load_with_owners(&f, admission, evaluation_owner(&f)).expect("unchanged actual owner admitted");
++}
++
++#[tokio::test]
++async fn evaluation_correction_after_load_closes_ordinary_read_before_reordering() {
++    let (_root, store, items) = memory().await;
++    let f = ranking_fixture(&items).await;
++    let admission = Admission::new(&f);
++    let (selected, pin) = pins(&f);
++    let ranker = Arc::new(load(&f, &admission, selected.clone(), pin.clone()).expect("load"));
++    let now = correct_evaluation(&f);
++    admission.now.store(now, Ordering::SeqCst);
++    let read = crate::cognitive_context::read(&store, &owner(), 2, "lemon", 1, Some(&ranker)).await;
++    assert!(read.is_err(), "ordinary requests cannot consume corrected evaluation");
++    assert_eq!(ranker.metrics().rankings_applied, 0);
++    assert_eq!(ranker.metrics().revalidation_failures, 1);
++    let mut output = items.clone();
++    assert!(ranker.rank(&owner(), 2, "lemon", &mut output).is_err());
++    assert_eq!(output, items, "failed admission cannot reorder candidates");
++    assert!(ranker.revalidate().is_err(), "the failed cache stays closed");
++    assert!(load(&f, &admission, selected, pin).is_err(), "cold reload still checks the owner");
++}
++
++#[tokio::test]
++async fn evaluation_correction_after_ordinary_read_rejects_final_use_and_closes_cache() {
++    let (_root, store, items) = memory().await;
++    let f = ranking_fixture(&items).await;
++    let admission = Admission::new(&f);
++    let (selected, pin) = pins(&f);
++    let ranker = Arc::new(load(&f, &admission, selected, pin).expect("load"));
++    let read = crate::cognitive_context::read(&store, &owner(), 2, "lemon", 1, Some(&ranker))
++        .await.expect("ordinary admitted read");
++    assert_eq!(read.items, vec![items[1].clone()]);
++    assert_eq!(ranker.metrics().rankings_applied, 2);
++    let now = correct_evaluation(&f);
++    admission.now.store(now, Ordering::SeqCst);
++    let result = crate::cognitive_context::revalidate_with_retrieval_context(
++        crate::cognitive_context::test_context_plans(), &store, &owner(),
++        &read.snapshot_digest, &read.read_digest, read.omitted_records,
++        &read.items, read.plan.as_ref(), Some(&ranker), 2, None,
++    ).await;
++    assert!(result.is_err(), "final use must check the current evaluation projection");
++    assert!(ranker.revalidate().is_err(), "historical role validity cannot reopen the cache");
++    assert_eq!(ranker.metrics().rankings_applied, 2, "no new ranking after correction");
++    assert_eq!(ranker.metrics().revalidation_failures, 1);
++}
++
++struct PausingAdmission {
++    inner: Arc<Admission>,
++    armed: AtomicBool,
++    entered: Sender<()>,
++    resume: Mutex<Receiver<()>>,
++}
++
++impl CurrentCognitiveAdmissionV1 for PausingAdmission {
++    fn current(&self) -> Result<CognitiveAdmissionCurrentV1, String> {
++        if self.armed.swap(false, Ordering::SeqCst) {
++            self.entered.send(()).map_err(|error| error.to_string())?;
++            self.resume.lock().map_err(|error| error.to_string())?
++                .recv_timeout(Duration::from_secs(30)).map_err(|error| error.to_string())?;
++        }
++        self.inner.current()
++    }
++}
++
++#[tokio::test]
++async fn evaluation_correction_serializes_after_guarded_model_consumption() {
++    let (_root, _store, items) = memory().await;
++    let f = ranking_fixture(&items).await;
++    let admission = Admission::new(&f);
++    let (entered_tx, entered_rx) = channel();
++    let (resume_tx, resume_rx) = channel();
++    let paused = Arc::new(PausingAdmission {
++        inner: Arc::clone(&admission),
++        armed: AtomicBool::new(false),
++        entered: entered_tx,
++        resume: Mutex::new(resume_rx),
++    });
++    let ranker = Arc::new(load_with_owners(&f, paused.clone(), evaluation_owner(&f)).expect("load"));
++    paused.armed.store(true, Ordering::SeqCst);
++    let ranking = Arc::clone(&ranker);
++    let rank_items = items.clone();
++    let rank_job = tokio::task::spawn_blocking(move || {
++        let mut output = rank_items;
++        let result = ranking.rank(&owner(), 2, "lemon", &mut output);
++        (result, output)
++    });
++    tokio::task::spawn_blocking(move || entered_rx.recv_timeout(Duration::from_secs(30)))
++        .await.expect("admission barrier task").expect("rank holds evaluation writer");
++
++    let (attempted_tx, attempted_rx) = channel();
++    let corrected_fixture = Arc::clone(&f);
++    let observed_ranker = Arc::clone(&ranker);
++    let correction_job = tokio::task::spawn_blocking(move || {
++        attempted_tx.send(()).expect("announce correction attempt");
++        correct_evaluation_with(&corrected_fixture, || {
++            // This assertion runs under the same real writer, not a timing
++            // guess. The guarded model consumption precedes the correction.
++            assert_eq!(observed_ranker.metrics().rankings_applied, 1);
++        })
++    });
++    tokio::task::spawn_blocking(move || attempted_rx.recv_timeout(Duration::from_secs(30)))
++        .await.expect("correction barrier task").expect("correction task started");
++    resume_tx.send(()).expect("release admitted rank");
++    let (result, output) = rank_job.await.expect("ranking task");
++    result.expect("the model consumption linearizes before correction");
++    assert_eq!(output[0], items[1]);
++    let now = correction_job.await.expect("real correction task");
++    admission.now.store(now, Ordering::SeqCst);
++
++    let mut later = items.clone();
++    assert!(ranker.rank(&owner(), 2, "lemon", &mut later).is_err());
++    assert_eq!(later, items);
++    assert_eq!(ranker.metrics().rankings_applied, 1);
++    assert_eq!(ranker.metrics().revalidation_failures, 1);
++    assert!(ranker.revalidate().is_err(), "a later call cannot reuse the invalidated cache");
++}

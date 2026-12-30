@@ -1,0 +1,145 @@
+{
+  "schema": "hepta.hcsn.joint-lowpass-colab-result.v2",
+  "request_id": "cell-rsi-0cac303a-20261229-joint-v2",
+  "started_utc": "2026-12-30T03:35:28.685588+00:00",
+  "passed": true,
+  "status": "passed",
+  "tests": 15,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "expected_tests": 15,
+  "required_skips": 0,
+  "manifest_sha256": "81c16dadb70717cc8034f3ab20203e03eca7eeedf982a2a2f53b8c46ad15709f",
+  "archive_sha256": "14b4aa2c5cd41a5e31eb58f29990c16783b922432518ef4e0ee913691d04f10f",
+  "versions": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3"
+  },
+  "requested_accelerator": "cpu",
+  "scope": "Frozen joint-lowpass v2 finite regression; no v1 run, historical qualification reuse, native HIA or RSI claim",
+  "source_files": 6,
+  "source_bytes": 35793,
+  "source_before": {
+    "tools/hcsn/hx_feedback_admission_20261229_r2/model.py": "3a9e9b30dd006030c8cc89b680acd5b01426cbab2679bfcb38f09a14ee1594b2",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/joint_lowpass_admission.py": "442183399aca8cc764c7a6ca3285f04ac18c80cee81eb0549409d6744741c563",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/test_joint_lowpass_admission.py": "ca459cbffbacd92bb87be604a5fbaf70af92602f1c0a7c6a3944b0c2b1fb2324",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/JOINT_LOWPASS_PROTOCOL.v1.json": "cb0b4714bf776417945c46090521cd27fae3ac04a3d0f5191af98023114e759e",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/JOINT_LOWPASS_PROTOCOL.v2.json": "f0598ad5cd8355b7a120be21aedbab00879a93ad1d91d770f53c0b981ec4b92e",
+    "tools/hcsn/memory_feedback_20261229_r2/admission.py": "9bf28761f84546900aff5c05349c8b0825fed8ea263522639b8a653c4ae792ff"
+  },
+  "source_verified_before": true,
+  "profile": "fixed-hx-binary-readiness-normalized-lowpass-v1",
+  "input_profile": "bounded-lossless-binary64-v2",
+  "python_argv": [
+    "-B",
+    "-m",
+    "unittest",
+    "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission",
+    "-v"
+  ],
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "cpu_thread_observation_before": 1,
+  "discovered_tests": 15,
+  "expected_failures": 0,
+  "unexpected_successes": 0,
+  "test_results": [
+    {
+      "test": "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_actual_hazard_coupled_generator_and_lowpass_dini_bound",
+      "outcome": "passed",
+      "elapsed_seconds": 0.008817130000124962
+    },
+    {
+      "test": "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_actual_hx_weights_have_one_common_norm_across_admitted_updates",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0072955930002081
+    },
+    {
+      "test": "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_all_sizes_and_shapes_are_checked_before_scalar_conversion",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0014900660000876087
+    },
+    {
+      "test": "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_changed_hx_identity_and_float_diagnostics_are_rejected",
+      "outcome": "passed",
+      "elapsed_seconds": 0.00028411999983291025
+    },
+    {
+      "test": "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_independent_exact_matrix_columns_and_comparison_semigroup",
+      "outcome": "passed",
+      "elapsed_seconds": 0.025425759999961883
+    },
+    {
+      "test": "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_invalid_profiles_and_inexact_mixture_normalization_are_rejected",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0027591979999215255
+    },
+    {
+      "test": "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_numpy_bool_and_complex_are_rejected_before_float_coercion",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0023823419999189355
+    },
+    {
+      "test": "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_numpy_integral_parameters_are_lossless_or_rejected",
+      "outcome": "passed",
+      "elapsed_seconds": 0.001054341000099157
+    },
+    {
+      "test": "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_positive_shared_bank_agrees_with_upstream_general_margin",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0018363839999437914
+    },
+    {
+      "test": "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_raw_convolution_is_rejected_and_cannot_reuse_the_bound",
+      "outcome": "passed",
+      "elapsed_seconds": 0.02133728300009352
+    },
+    {
+      "test": "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_slow_mode_reduces_joint_rate_and_defeats_readiness_rate_claim",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0012126950000492798
+    },
+    {
+      "test": "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_subnormal_rate_retains_exact_positive_bound_and_finite_json",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0008415069999045954
+    },
+    {
+      "test": "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_unsized_iterables_are_rejected_without_consuming_them",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0008267050000085874
+    },
+    {
+      "test": "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_wide_floats_must_be_exactly_binary64",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0015719670000180486
+    },
+    {
+      "test": "tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_zero_alpha_and_zero_columns_still_define_a_strict_norm",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0005133419999765465
+    }
+  ],
+  "source_after": {
+    "tools/hcsn/hx_feedback_admission_20261229_r2/model.py": "3a9e9b30dd006030c8cc89b680acd5b01426cbab2679bfcb38f09a14ee1594b2",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/joint_lowpass_admission.py": "442183399aca8cc764c7a6ca3285f04ac18c80cee81eb0549409d6744741c563",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/test_joint_lowpass_admission.py": "ca459cbffbacd92bb87be604a5fbaf70af92602f1c0a7c6a3944b0c2b1fb2324",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/JOINT_LOWPASS_PROTOCOL.v1.json": "cb0b4714bf776417945c46090521cd27fae3ac04a3d0f5191af98023114e759e",
+    "tools/hcsn/hx_feedback_admission_20261229_r2/JOINT_LOWPASS_PROTOCOL.v2.json": "f0598ad5cd8355b7a120be21aedbab00879a93ad1d91d770f53c0b981ec4b92e",
+    "tools/hcsn/memory_feedback_20261229_r2/admission.py": "9bf28761f84546900aff5c05349c8b0825fed8ea263522639b8a653c4ae792ff"
+  },
+  "source_verified_after": true,
+  "cpu_thread_observation_after": 1,
+  "elapsed_seconds": 0.4358884149999085,
+  "finished_utc": "2026-12-30T03:35:29.121427+00:00",
+  "captured_stdout": "",
+  "captured_stderr": "test_actual_hazard_coupled_generator_and_lowpass_dini_bound (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_actual_hazard_coupled_generator_and_lowpass_dini_bound) ... ok\ntest_actual_hx_weights_have_one_common_norm_across_admitted_updates (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_actual_hx_weights_have_one_common_norm_across_admitted_updates) ... ok\ntest_all_sizes_and_shapes_are_checked_before_scalar_conversion (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_all_sizes_and_shapes_are_checked_before_scalar_conversion) ... ok\ntest_changed_hx_identity_and_float_diagnostics_are_rejected (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_changed_hx_identity_and_float_diagnostics_are_rejected) ... ok\ntest_independent_exact_matrix_columns_and_comparison_semigroup (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_independent_exact_matrix_columns_and_comparison_semigroup) ... ok\ntest_invalid_profiles_and_inexact_mixture_normalization_are_rejected (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_invalid_profiles_and_inexact_mixture_normalization_are_rejected) ... ok\ntest_numpy_bool_and_complex_are_rejected_before_float_coercion (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_numpy_bool_and_complex_are_rejected_before_float_coercion) ... ok\ntest_numpy_integral_parameters_are_lossless_or_rejected (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_numpy_integral_parameters_are_lossless_or_rejected) ... ok\ntest_positive_shared_bank_agrees_with_upstream_general_margin (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_positive_shared_bank_agrees_with_upstream_general_margin) ... ok\ntest_raw_convolution_is_rejected_and_cannot_reuse_the_bound (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_raw_convolution_is_rejected_and_cannot_reuse_the_bound) ... ok\ntest_slow_mode_reduces_joint_rate_and_defeats_readiness_rate_claim (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_slow_mode_reduces_joint_rate_and_defeats_readiness_rate_claim) ... ok\ntest_subnormal_rate_retains_exact_positive_bound_and_finite_json (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_subnormal_rate_retains_exact_positive_bound_and_finite_json) ... ok\ntest_unsized_iterables_are_rejected_without_consuming_them (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_unsized_iterables_are_rejected_without_consuming_them) ... ok\ntest_wide_floats_must_be_exactly_binary64 (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_wide_floats_must_be_exactly_binary64) ... ok\ntest_zero_alpha_and_zero_columns_still_define_a_strict_norm (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_zero_alpha_and_zero_columns_still_define_a_strict_norm) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.078s\n\nOK\n",
+  "full_log": "test_actual_hazard_coupled_generator_and_lowpass_dini_bound (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_actual_hazard_coupled_generator_and_lowpass_dini_bound) ... ok\ntest_actual_hx_weights_have_one_common_norm_across_admitted_updates (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_actual_hx_weights_have_one_common_norm_across_admitted_updates) ... ok\ntest_all_sizes_and_shapes_are_checked_before_scalar_conversion (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_all_sizes_and_shapes_are_checked_before_scalar_conversion) ... ok\ntest_changed_hx_identity_and_float_diagnostics_are_rejected (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_changed_hx_identity_and_float_diagnostics_are_rejected) ... ok\ntest_independent_exact_matrix_columns_and_comparison_semigroup (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_independent_exact_matrix_columns_and_comparison_semigroup) ... ok\ntest_invalid_profiles_and_inexact_mixture_normalization_are_rejected (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_invalid_profiles_and_inexact_mixture_normalization_are_rejected) ... ok\ntest_numpy_bool_and_complex_are_rejected_before_float_coercion (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_numpy_bool_and_complex_are_rejected_before_float_coercion) ... ok\ntest_numpy_integral_parameters_are_lossless_or_rejected (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_numpy_integral_parameters_are_lossless_or_rejected) ... ok\ntest_positive_shared_bank_agrees_with_upstream_general_margin (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_positive_shared_bank_agrees_with_upstream_general_margin) ... ok\ntest_raw_convolution_is_rejected_and_cannot_reuse_the_bound (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_raw_convolution_is_rejected_and_cannot_reuse_the_bound) ... ok\ntest_slow_mode_reduces_joint_rate_and_defeats_readiness_rate_claim (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_slow_mode_reduces_joint_rate_and_defeats_readiness_rate_claim) ... ok\ntest_subnormal_rate_retains_exact_positive_bound_and_finite_json (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_subnormal_rate_retains_exact_positive_bound_and_finite_json) ... ok\ntest_unsized_iterables_are_rejected_without_consuming_them (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_unsized_iterables_are_rejected_without_consuming_them) ... ok\ntest_wide_floats_must_be_exactly_binary64 (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_wide_floats_must_be_exactly_binary64) ... ok\ntest_zero_alpha_and_zero_columns_still_define_a_strict_norm (tools.hcsn.hx_feedback_admission_20261229_r2.test_joint_lowpass_admission.JointLowpassAdmissionTests.test_zero_alpha_and_zero_columns_still_define_a_strict_norm) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.078s\n\nOK\n"
+}

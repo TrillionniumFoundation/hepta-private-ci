@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.cell-rsi.post-publication-doc-check.v2",
+  "source_commit": "1601d5cf577c831acc2fba584b31420df6db7bee",
+  "repair": "standard fetch --filter=tree:0 --deepen=1600 origin fixed62b",
+  "ancestry": [
+    {
+      "pin": "4c2fe474101d4756202edd6d44e24588de144654",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "pin": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "pin": "8024133b32ced62a8c0f64b27892b3b07bd567dc",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "pin": "5187c4d3cd8aa987827c59ee2df6d3182062a0f8",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "pin": "e8e81b7d541a81e75635cc1c0a713edaedb999d5",
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "argv": [
+    "python3",
+    "scripts/hepta-module-docs.py",
+    "verify"
+  ],
+  "returncode": 1,
+  "elapsed_seconds": 33.39763452100124,
+  "stdout": "",
+  "stderr": "FAIL_HEPTA_MODULE_DOCS: implementation maps: FAIL_HEPTA_IMPLEMENTATION_MAPS: platform.types: mapped source/evidence changed after source observation: codex-rs/hepta-types/src/cell_role.rs\ncodex-rs/hepta-types/src/cell_role_gates.rs\ncodex-rs/hepta-types/src/cell_role_gates/metric_kind.rs\ncodex-rs/hepta-types/src/cell_role_gates/metric_receipts.rs\ncodex-rs/hepta-types/src/cell_role_gates/tests.rs\ncodex-rs/hepta-types/src/cell_role_metric_policy.rs\ncodex-rs/hepta-types/src/cell_role_metric_policy_tests.rs\ncodex-rs/hepta-types/src/cell_role_split_admission.rs\ncodex-rs/hepta-types/src/cell_role_split_admission_tests.rs\ncodex-rs/hepta-types/src/cell_role_split_metrics.rs\ncodex-rs/hepta-types/src/cell_role_split_metrics_tests.rs\ncodex-rs/hepta-types/src/cell_split.rs\ncodex-rs/hepta-types/src/cell_split_proposal.rs\ncodex-rs/hepta-types/src/cell_split_proposal_tests.rs\ncodex-rs/hepta-types/src/cell_split_tests.rs\ncodex-rs/hepta-types/src/execution_contract.rs\ncodex-rs/hepta-types/src/lib.rs; kernel.operations: source/evidence absent at historical anchor: codex-rs/hepta-automation/src/authorized_effect.rs; kernel.evidence: mapped source/evidence changed after source observation: codex-rs/hepta-evidence/src/canonical.rs\ncodex-rs/hepta-evidence/src/canonical_tests.rs\ncodex-rs/hepta-evidence/src/frontier_v2.rs\ncodex-rs/hepta-evidence/src/frontier_v2_tests.rs\ncodex-rs/hepta-evidence/src/lib.rs\ncodex-rs/hepta-evidence/src/provider_record.rs\ncodex-rs/hepta-evidence/src/provider_store.rs\ncodex-rs/hepta-evidence/src/provider_turn_tests.rs; runtime.supervisor: source/evidence absent at historical anchor: codex-rs/hepta-supervisor/src/supervisor.rs; runtime.fleet: source/evidence absent at historical anchor: codex-rs/hepta-fleet/src/lease_ledger.rs; runtime.agentd: mapped source/evidence changed after source observation: codex-rs/hepta-agentd/src/automation_effect_host.rs\ncodex-rs/hepta-agentd/src/compaction_checkpoint_host.rs\ncodex-rs/hepta-agentd/src/lib.rs\ncodex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs\ncodex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs\ncodex-rs/hepta-agentd/src/research_joint_portfolio.rs\ncodex-rs/hepta-agentd/src/research_joint_portfolio_tests.rs\ncodex-rs/hepta-agentd/src/state.rs\ncodex-rs/hepta-agentd/src/state_control.rs\ncodex-rs/hepta-agentd/src/state_isolation_tests.rs\ncodex-rs/hepta-agentd/src/state_plasticity_admission_test_support.rs\ncodex-rs/hepta-agentd/src/state_run_admission_tests.rs\ncodex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs\ncodex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs\ncodex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs\ncodex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs\ncodex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs; runtime.codex: mapped source/evidence changed after source observation: codex-rs/hepta-codex-adapter/src/execution_contract_tests.rs; inference.control: source/evidence absent at historical anchor: codex-rs/hepta-infer-core/src/native_control_tests.rs; inference.worker: source/evidence absent at historical anchor: codex-rs/hepta-infer-worker-host/src/model_worker.rs; utility.ndu: mapped source/evidence changed after source observation: codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs\ncodex-rs/hepta-ndu/src/generation_rollout.rs\ncodex-rs/hepta-ndu/src/generation_rollout_tests.rs\ncodex-rs/hepta-ndu/src/lib.rs\ncodex-rs/hepta-ndu/src/modality_portfolio.rs\ncodex-rs/hepta-ndu/src/modality_portfolio_protocol.rs; neuron.runtime: source/evidence absent at historical anchor: codex-rs/hepta-infer-core/src/neuron_feature.rs; prompt.optimizer: mapped source/evidence changed after source observation: codex-rs/hepta-prompt-optimizer/src/graph.rs; intelligence.control: source/evidence absent at historical anchor: codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs; cognitive.types: source/evidence absent at historical anchor: codex-rs/hepta-cognitive-types/src/lib.rs; cognitive.store: source/evidence absent at historical anchor: codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs; cognitive.read: source/evidence absent at historical anchor: codex-rs/hepta-infer-core/src/native_control_tests.rs; memory.retrieval: source/evidence absent at historical anchor: codex-rs/hepta-memory-retrieval/src/engram.rs; knowledge.graph: source/evidence absent at historical anchor: codex-rs/hepta-kg/src/generation.rs; compact.engine: source/evidence absent at historical anchor: codex-rs/hepta-compact-engine/src/qualified.rs; learning.ledger: source/evidence absent at historical anchor: codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs; learning.operator: source/evidence absent at historical anchor: codex-rs/hepta-bellman-operator/src/dataset_bound.rs; learning.eval: source/evidence absent at historical anchor: codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs; learning.artifacts: source/evidence absent at historical anchor: codex-rs/hepta-learning-artifacts/src/owner_host.rs; learning.plasticity: source/evidence absent at historical anchor: codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs; automation.taskflow: source/evidence absent at historical anchor: codex-rs/hepta-automation/src/authorized_effect.rs; channel.matrix: mapped source/evidence changed after source observation: codex-rs/hepta-matrixd/src/control.rs\ncodex-rs/hepta-matrixd/src/runtime/recovery_tests.rs\ncodex-rs/hepta-matrixd/tests/fixtures/real_synapse_process_diagnostics.rs\ncodex-rs/hepta-matrixd/tests/fixtures/real_synapse_process_diagnostics_tests.rs\ncodex-rs/hepta-matrixd/tests/real_synapse_e2e.rs; control.runtime: mapped source/evidence changed after source observation: codex-rs/hepta-control-plane/src/organ_registry_lifecycle_tests.rs\ncodex-rs/hepta-control-plane/src/planner_store.rs\ncodex-rs/hepta-control-plane/src/planner_store_fs.rs\n",
+  "clean_before": true,
+  "clean_after": true,
+  "new_scientific_calls": 0
+}

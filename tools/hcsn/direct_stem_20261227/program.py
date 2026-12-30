@@ -25,15 +25,21 @@ UPSTREAM = {
     "branch": "research/hcsn-rsi-stem-20261227-49878",
     "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
     "source_directory": "tools/hcsn/rsi_stem_20261227",
+    "consumer_profile": "stable_duration_affine_v2",
+    "prior_normalized_model_sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
     "original_git_blobs": {
         "config.py": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
         "model.py": "978240b3aeb21d5bc2149ae051bc70ab84251bb5",
     },
     "normalized_sha256": {
         "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
-        "model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+        "model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
     },
-    "normalization": "config.py unchanged; model.py only removes the future annotations import",
+    "normalization": "config.py unchanged; model.py removes the future annotations import "
+                     "and applies stable_duration_affine_v2: scale the affine integral by the "
+                     "slower decay and zero the unused Taylor-branch argument. "
+                     "This consumer revision requires fresh construction and execution qualification; "
+                     "prior checkpoint qualifications do not transfer.",
 }
 INTERPRETATION = ("Fully materialized F32, no padding. Scalar count does not measure independent "
                   "knowledge; analytic initialization and coordinate probes do not establish "

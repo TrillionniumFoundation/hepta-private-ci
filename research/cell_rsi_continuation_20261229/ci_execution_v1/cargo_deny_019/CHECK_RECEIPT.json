@@ -1,0 +1,65 @@
+{
+  "command": [
+    "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_cargo_deny_019_v1/bin/cargo-deny",
+    "--log-level",
+    "warn",
+    "--manifest-path",
+    "./codex-rs/Cargo.toml",
+    "--all-features",
+    "check"
+  ],
+  "cwd": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_cargo_deny_019_v1/snapshot",
+  "observed_exit_code": -15,
+  "stop_reason": "570 second bounded check timeout",
+  "elapsed_seconds": 570.269364420994,
+  "peak_task_allocated_bytes": 2770300928,
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "nice": 15,
+  "virtual_memory_limit_bytes": 4294967296,
+  "source_matches_original_ci_head": "d81470eeff49325566d80e3533b829ec1c4b06c6",
+  "original_ci_graph_policy_identities": {
+    "codex-rs/Cargo.lock": {
+      "git_blob_sha1": "f6e76802cbc4c30923a7324a28086d9860588155",
+      "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a"
+    },
+    "codex-rs/Cargo.toml": {
+      "git_blob_sha1": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d"
+    },
+    "codex-rs/deny.toml": {
+      "git_blob_sha1": "77c98c1343d14e2963de9278c31d2e1b5f183f26",
+      "sha256": "5ca53961a7d44e05471a34ccb62b260e2f304724e9631e039966d4312825c91a"
+    }
+  },
+  "source_lock_and_policy_hashes_unchanged": {
+    "codex-rs/Cargo.lock": {
+      "source": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+      "publication_v2": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+      "snapshot": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a"
+    },
+    "codex-rs/Cargo.toml": {
+      "source": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "publication_v2": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "snapshot": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d"
+    },
+    "codex-rs/deny.toml": {
+      "source": "5ca53961a7d44e05471a34ccb62b260e2f304724e9631e039966d4312825c91a",
+      "publication_v2": "5ca53961a7d44e05471a34ccb62b260e2f304724e9631e039966d4312825c91a",
+      "snapshot": "5ca53961a7d44e05471a34ccb62b260e2f304724e9631e039966d4312825c91a"
+    }
+  },
+  "logs": {
+    "check.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "check.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "scope": "Local dependency-check reproduction with exact official version and arguments. Read-only tested-source snapshot, independent Cargo cache, native ROG host, existing Rust 1.96.0. Not an observation of the original GitHub job cause."
+}

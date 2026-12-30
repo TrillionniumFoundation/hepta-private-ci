@@ -1,0 +1,19 @@
+{
+  "name": "worker-cli-prerequisite-v3",
+  "argv": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "-E",
+    "test(real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone)",
+    "--test-threads",
+    "4",
+    "--retries",
+    "0"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 37.248449954990065,
+  "source_unchanged": true,
+  "source_manifest": "source-before-final-v4.json"
+}

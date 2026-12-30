@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.protected-edit-budget.source-freeze.v1",
+  "scope": "bounded Fraction reference; six sources frozen before sole supervised test run",
+  "file_count": 6,
+  "total_bytes": 41626,
+  "files": [
+    {
+      "path": "reference.py",
+      "bytes": 10754,
+      "sha256": "418d71c3d14ae9e6cd7dd18d045ac1c1005bf01cadafa9dd4a3ad78cabe0ecbf"
+    },
+    {
+      "path": "test_reference.py",
+      "bytes": 11760,
+      "sha256": "888803edf80bdd283c33618552001bdf91f0eb076c532eb08f8580da1fccb144"
+    },
+    {
+      "path": "run_once.py",
+      "bytes": 8211,
+      "sha256": "b44f8449f3bb343298f8588907f14839b964fbd46dbe3af53c327a0e96b33ab2"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 3903,
+      "sha256": "9b0e3b0ba521f7d179b4865460ec096b169042d5f8f3cb96ad5fe8fd8db999ed"
+    },
+    {
+      "path": "PROOF_TO_IMPLEMENTATION_ZH.md",
+      "bytes": 4475,
+      "sha256": "2c89cf86a0d4c8aa47934d1872b72f967c875ae7662b5652c67913746de7477e"
+    },
+    {
+      "path": "README_ZH.md",
+      "bytes": 2523,
+      "sha256": "d489ba8174d089efff2bec1946cc776d9cebe66494c00006a741a12972a0260c"
+    }
+  ],
+  "derivation_basis": {
+    "path": "continuation_delivery/DIFFERENTIATION_BUDGET_ZH.md",
+    "bytes": 5636,
+    "sha256": "ebe40b36df5a84bd66fa9eff8195f7b9ceae697c329fbf94799d54ab1280d340"
+  },
+  "expected_tests": 21,
+  "required_skips": 0,
+  "tests": [
+    "test_full_rank_protection_rejects_nonzero_target",
+    "test_full_rank_zero_target_accepts_unique_zero_at_zero_budget",
+    "test_nonzero_freedom_does_not_help_orthogonal_target",
+    "test_nearly_orthogonal_target_is_exactly_over_budget",
+    "test_budget_equality_accepted_and_strict_excess_rejected",
+    "test_multiple_dependent_targets_are_compatible",
+    "test_multiple_dependent_targets_with_contradiction_reject",
+    "test_independent_targets_and_multiple_outputs_share_total_budget",
+    "test_independent_pythagorean_minimum_and_unique_solution",
+    "test_augmented_bias_coordinate_must_be_freely_editable",
+    "test_empty_protection_and_actual_old_head_output_change",
+    "test_redundant_and_zero_protected_columns_do_not_change_edit",
+    "test_actual_inputs_recomputed_and_forged_projector_not_accepted",
+    "test_old_head_identity_and_input_arrays_are_not_mutated",
+    "test_nonfinite_floats_complex_bool_and_nonbuiltin_containers_reject",
+    "test_dimension_empty_ragged_and_oversized_inputs_reject",
+    "test_input_bits_and_invalid_budgets_reject",
+    "test_fixed_arithmetic_and_intermediate_bit_guards_fail_closed",
+    "test_tiny_exact_reachable_direction_not_discarded_by_tolerance",
+    "test_fraction_data_recanonicalized_and_invalid_denominator_rejected",
+    "test_maximum_declared_dimensions_execute_without_budget_widening"
+  ],
+  "executions_at_freeze": 0,
+  "static_ast_parse_passed": true,
+  "new_model_or_training_or_cloud_executions": 0
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.cell-rsi.first-passage-increment-readonly.v1",
+  "fixed_main": "4e0379b3f92693ddd21eb90363f334ccbe3b2c02",
+  "read_only": true,
+  "new_scientific_calls": 0,
+  "new_test_executions": 0,
+  "observations": [
+    {
+      "path": "tools/hcsn/first_passage_reset_20261229_r2/RESULTS.local.v1.json",
+      "sha256": "a638eba06ca70fd7315ee54b85ae5cc77fa14c317ded00cba0bfbd07c8b8e45b",
+      "check_count": 1602,
+      "passed": true,
+      "elapsed_seconds": 79.19891486600045,
+      "source_identities": [
+        {
+          "declared_path": "PROTOCOL.json",
+          "retained_path": "tools/hcsn/first_passage_reset_20261229_r2/PROTOCOL.json",
+          "sha256": "a77b107b33a7214ff6543fdadd8be41e34695fa96e6da3b7921b125acdde9ec7",
+          "matches": true
+        },
+        {
+          "declared_path": "model.py",
+          "retained_path": "tools/hcsn/first_passage_reset_20261229_r2/archive_v1/model.py",
+          "sha256": "633ccfcf192d9cc92d83a92271759f45a9e52edc71b64b293ab8c1dc7928aa27",
+          "matches": true
+        },
+        {
+          "declared_path": "oracles.py",
+          "retained_path": "tools/hcsn/first_passage_reset_20261229_r2/oracles.py",
+          "sha256": "f3d0d9e70779b8d13bf2e3266fdbb3fcfb0ae741e62243985ed91d54f479fd8b",
+          "matches": true
+        },
+        {
+          "declared_path": "qualify.py",
+          "retained_path": "tools/hcsn/first_passage_reset_20261229_r2/qualify.py",
+          "sha256": "7cc60aa434ca43f73ef7ae5e6c61095312246348b74b656cd526e2b6c9a9a9a1",
+          "matches": true
+        }
+      ],
+      "parent_result_sha256": null
+    },
+    {
+      "path": "tools/hcsn/first_passage_reset_20261229_r2/RESULTS.mills_hardening.v2.json",
+      "sha256": "876ba5a95cfdc1e229dc17c820a2342a0ab6645a8df4849d97c3e32ef8300eba",
+      "check_count": 258,
+      "passed": true,
+      "elapsed_seconds": 0.3827010949999021,
+      "source_identities": [
+        {
+          "declared_path": "model.py",
+          "retained_path": "tools/hcsn/first_passage_reset_20261229_r2/model.py",
+          "sha256": "ac87eb86d67a3ce070a69a66c9a04b922ee0cbf02b6d0312380935a1c8ff29b6",
+          "matches": true
+        },
+        {
+          "declared_path": "qualify_mills.py",
+          "retained_path": "tools/hcsn/first_passage_reset_20261229_r2/qualify_mills.py",
+          "sha256": "26377bb26fd275f844c172f274a1b521d526b95477189a8f04e50e1fd66f7a3b",
+          "matches": true
+        },
+        {
+          "declared_path": "MILLS_HARDENING_PROTOCOL.json",
+          "retained_path": "tools/hcsn/first_passage_reset_20261229_r2/MILLS_HARDENING_PROTOCOL.json",
+          "sha256": "ba20968451e33084f11751ec456570bc6fbf082a3e6fed9a6b0ef38f49f1eab7",
+          "matches": true
+        },
+        {
+          "declared_path": "oracles.py",
+          "retained_path": "tools/hcsn/first_passage_reset_20261229_r2/oracles.py",
+          "sha256": "f3d0d9e70779b8d13bf2e3266fdbb3fcfb0ae741e62243985ed91d54f479fd8b",
+          "matches": true
+        },
+        {
+          "declared_path": "archive_v1/model.py",
+          "retained_path": "tools/hcsn/first_passage_reset_20261229_r2/archive_v1/model.py",
+          "sha256": "633ccfcf192d9cc92d83a92271759f45a9e52edc71b64b293ab8c1dc7928aa27",
+          "matches": true
+        }
+      ],
+      "parent_result_sha256": "a638eba06ca70fd7315ee54b85ae5cc77fa14c317ded00cba0bfbd07c8b8e45b"
+    }
+  ],
+  "findings": [
+    "Old 1602 checks bind archived v1 model; current inverse-Mills repair binds 258 targeted checks, not a fresh 1602-case run.",
+    "Exact count law requires fixed homogeneous Brownian active parameters, positive reset distance, positive deterministic refractory period, and independent restarted increments.",
+    "One-date count marginals cannot be independently sampled to reconstruct an event path or used as a scalar online Markov state.",
+    "For positive drift away from the barrier, cycles are defective and firing eventually stops almost surely; this is a model property, not a numerical failure.",
+    "Mills ratio reformulation is algebraically equivalent and avoids subtracting enormous negative log values; historical stress results retain the original overflow cases.",
+    "Finite-grid checks and high-precision references do not qualify the full floating-point/native domain or the coupled learned network."
+  ],
+  "process_identity_gap": "Brownian reset-count law, binary-readiness memory PDMP, and the current deterministic z-driven HX/theta learning state require explicit mappings; their separate results do not prove one unified production generator."
+}

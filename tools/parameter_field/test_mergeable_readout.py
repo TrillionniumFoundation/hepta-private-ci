@@ -163,6 +163,26 @@ class MergeableReadoutTests(unittest.TestCase):
         np.testing.assert_allclose(got, w, atol=1e-6, rtol=1e-6)
         self.assertGreater(np.linalg.norm(gram_solution-w), 1.)
 
+    def test_unrepresentable_condition_diagnostic_is_rejected(self):
+        # The zero target has a finite exact solution, but retaining this
+        # spectrum would return an infinite condition number in the receipt.
+        h = np.diag([1., 1e-310])
+        s = leaf(h, np.zeros((2, 2)), [0, 1], "c")
+        with self.assertRaisesRegex(ValueError, "diagnostic scale"):
+            recover(s, rcond=0.)
+
+    def test_residual_accumulation_rejects_float64_overflow(self):
+        # Each real leaf has a representable irreducible residual. Its sum
+        # with another leaf or a trial field's error is not representable.
+        h = np.array([[1.], [0.]])
+        d = np.array([[0., 0.], [7e153, -7e153]])
+        left = leaf(h, d, [0, 1], "c")
+        right = leaf(h, d, [2, 3], "c")
+        with self.assertRaisesRegex(ValueError, "summed squared residual"):
+            merge(left, right)
+        with self.assertRaisesRegex(ValueError, "summed squared residual"):
+            objective(left, np.array([[7e153], [-7e153]]))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

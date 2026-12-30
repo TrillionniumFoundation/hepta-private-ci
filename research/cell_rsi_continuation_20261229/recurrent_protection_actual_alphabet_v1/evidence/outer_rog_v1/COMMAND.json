@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+    "-I",
+    "-B",
+    "-c",
+    "import sys,runpy,json; from pathlib import Path; sys.path.insert(0,'/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/actual_alphabet_preparation_v1'); sys.path.append('/home/qian-qi/ndu-work-f75a-20261229/verifyenv/lib/python3.12/site-packages'); import numpy,scipy,torch; info={'python':sys.version,'numpy':numpy.__version__,'scipy':scipy.__version__,'torch':torch.__version__}; Path('/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/actual_alphabet_outer_v1/ENVIRONMENT.json').write_text(json.dumps(info,indent=2)+'\\n'); assert sys.version_info[:2]==(3,12) and numpy.__version__=='2.3.5' and scipy.__version__=='1.17.0' and torch.__version__=='2.9.1+cpu',info; sys.argv=['/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/actual_alphabet_preparation_v1/runner.py','--output','/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/actual_alphabet_preparation_v1/evidence/rog_once_v1']; runpy.run_path(sys.argv[0],run_name='__main__')"
+  ],
+  "cwd": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/actual_alphabet_preparation_v1",
+  "env_overrides": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "source_manifest_sha256": "86287ced10ca9abde593ae75af506e080d5a21b5bfd99a1015fc0f38089ee931"
+}

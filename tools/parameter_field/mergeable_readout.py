@@ -35,6 +35,16 @@ def _norm2(a):
     return value
 
 
+def _sum_residuals(values):
+    try:
+        value = math.fsum(values)
+    except OverflowError as exc:
+        raise ValueError("summed squared residual exceeds the float64 profile") from exc
+    if not math.isfinite(value):
+        raise ValueError("summed squared residual exceeds the float64 profile")
+    return value
+
+
 def _ids(values):
     values = tuple(values)
     if not values:
@@ -119,9 +129,7 @@ def merge(left, right):
     if set(ai).intersection(bi):
         raise ValueError("duplicate observation identity")
     r, rhs, extra = _compress(np.vstack((ar, br)), np.vstack((ag, bg)))
-    residual = math.fsum((ae, be, extra))
-    if not math.isfinite(residual):
-        raise ValueError("nonfinite merged residual")
+    residual = _sum_residuals((ae, be, extra))
     return Summary(_freeze(r), _freeze(rhs), residual,
                    tuple(sorted(ai + bi)), left.coordinate_id)
 
@@ -133,10 +141,7 @@ def objective(summary, field):
     if w.shape != (rhs.shape[1], r.shape[1]):
         raise ValueError("field dimension mismatch")
     centered = w - w.mean(axis=0, keepdims=True)
-    value = math.fsum((residual, _norm2(r @ centered.T - rhs)))
-    if not math.isfinite(value):
-        raise ValueError("nonfinite objective")
-    return value
+    return _sum_residuals((residual, _norm2(r @ centered.T - rhs)))
 
 
 def recover(summary, prior=None, rcond=None):
@@ -182,7 +187,7 @@ def recover(summary, prior=None, rcond=None):
         "singular_threshold": threshold,
         "largest_singular_value": float(singular[0]) if singular.size else 0.0,
         "smallest_retained_singular_value": float(singular[keep][-1]) if rank else None,
-        "condition_number": float(singular[0] / singular[keep][-1]) if rank else None,
+        "condition_number": float(singular[0]) / float(singular[keep][-1]) if rank else None,
         "observable_dimensions": (vocabulary - 1) * rank,
         "remaining_dimensions": vocabulary * feature - (vocabulary - 1) * rank,
         "squared_objective": objective(summary, field),
@@ -193,4 +198,7 @@ def recover(summary, prior=None, rcond=None):
         "quality_generalization_claimed": False,
         "full_model_weight_recovery_claimed": False,
     }
+    if any(isinstance(value, float) and not math.isfinite(value)
+           for value in diagnostics.values()):
+        raise ValueError("diagnostic scale exceeds the float64 solver profile")
     return _freeze(field), diagnostics
