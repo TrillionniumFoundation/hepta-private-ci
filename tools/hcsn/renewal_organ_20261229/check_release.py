@@ -226,6 +226,15 @@ def check():
                 result["proof"]["exact_decisions"] == old["n"] and result["changed"] == changes and
                 result["correct"] == old["tests"]["2^-14"]["correct_upper_bound"] ==
                 old["n"] - old["tests"]["2^-14"]["errors_uncorrectable"], "fixed-input optimum")
+    replay = records["replay_columns"]
+    exact = records["field_preserve_exact"]
+    require(replay["packet_sha256"] == sha("field_column_delta.json") and
+            replay["parent_file_sha256"] == parent["blocks.23.out.weight"]["sha256"] and
+            replay["write"]["after"] == exact["artifact"]["edited_w_sha256"] and
+            replay["write"]["changed"] == exact["artifact"]["changed_coefficients"] == 987840 and
+            replay["byte_restored"] and replay["negative_cases"] == 3 and not replay["activated"] and
+            exact["balanced"]["naive_changed_words"] == 4006 and
+            not exact["balanced"]["balanced_changed_words"], "FP32 field")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and
