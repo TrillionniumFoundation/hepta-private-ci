@@ -447,3 +447,6 @@ async fn legacy_provider_build_delegates_and_cannot_substitute_published_inputs(
     cancellation.cancel();
     task.await.unwrap().unwrap();
 }
+
+#[path = "objective_selected_evaluation_hooks_tests.rs"]
+mod selected_evaluation_hooks;

@@ -682,6 +682,10 @@ impl AgentdState {
             &invocation.inputs.objective_context,
         )?;
         invocation.validate(&self.identity, record)?;
+        // Building inputs may outlive a trust or Fleet update. Revalidate before
+        // opening a new evaluator owner; final admission keeps its own checks.
+        self.require_current_run_start(record)?;
+        let evaluation = provider.selected_evaluation(&self.identity, record)?;
         let crate::AgentdIntelligenceInvocationV1 {
             request,
             inputs,
@@ -694,7 +698,7 @@ impl AgentdState {
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
         let outcome = runner
-            .prepare_for_run_start(record, request, inputs)
+            .prepare_for_run_start_with_evaluation(record, request, inputs, evaluation)
             .await
             .map_err(|error| {
                 AgentdError::Protocol(format!(
