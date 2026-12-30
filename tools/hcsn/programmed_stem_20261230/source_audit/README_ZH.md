@@ -43,6 +43,12 @@
 - [第六组语音](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1602f81f481a6ffb55f9b751929f290f7c4794a5/tools/hcsn/renewal_organ_20261229/results/filmsixth/SIXTH_RESULTS_ZH.md)联合正确 690 到 692，改对 4、改错 2，分母 768。集合正确 681 到 682。块置换双侧尾概率分别为 0.6875 和 1。[五代读头](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1602f81f481a6ffb55f9b751929f290f7c4794a5/tools/hcsn/renewal_organ_20261229/VOICE_NATIVE_ZH.md)有 49×375 的 F32 关系矩阵，还需要原声学权重、主体定位与图，不能把这一小块当作完整语音模型。
 - [编译恢复](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1602f81f481a6ffb55f9b751929f290f7c4794a5/tools/hcsn/renewal_organ_20261229/results/hiarestore/HIA_RESTORE_ZH.md)给出 75 个依赖的范围。已利用这份清单在[独立的动作程序](../action_native/README_ZH.md)上编译、链接、比较原生调用。该复跑不包含外部语音、设备及意图模型。
 
+## 主线后续取样
+
+截至 2026-12-30 19:32 UTC，主线从 [db55ef2](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/db55ef2e792dd03a86b890ce6ad3e177fbaa083f) 前进到 [8f76f94](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8f76f94205906ce70aeb6d8c558cb5b1524d609b)。相同递归差分法只见一棵新增的[三成员计算选择子树](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/8f76f94205906ce70aeb6d8c558cb5b1524d609b/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_three_setup_actual_v1/)。该组共 666 个文件、24,237,822 字节，按标识排重的 [614 个对象](MAINEXT.json)均已按原始字节验证，合计 22,846,453 字节，全部无 NUL 且能解为 UTF-8。HCSN 相关命中 59、HIA 相关 4。没有发现默认执行路径的变化。这里只在增量内部排重，未与所有历史对象做差。
+
+[该组公开记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8f76f94205906ce70aeb6d8c558cb5b1524d609b/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_three_setup_actual_v1/README_ZH.md)有 25 次神经前向、1,600 个事件和 243 个封存后的参考标量。两次原生尝试中，一次在已计工作后发生持久化失败，另一次失败的总工作未知。普通 one_native 分支未覆盖。该记录支持一个固定窗口的功能判定。不能用未测成本为零的假设推导吞吐优势或净值改善。此处未运行上游程序，也未载入原生私有资产。
+
 ## 核对方式
 
 在本目录使用空的临时对象库，Linux 上的 Git、Python 3.12。需要访问固定公开 Git 对象。耗时和空间主要取决于要读的组。脚本拒绝大小变化、重复输入和覆盖不同结果。下列示例使用 Bash。DELTA.tsv 的末列是来源分支编号，首三组的末列是后缀类。增量去重采用最后一个分支的编号，不影响内容核对。
@@ -61,4 +67,7 @@ done
 python3 -B packs.py "$w/blob.git" DELTA.tsv
 python3 -B scan.py "$w/blob.git" "$w/derived/MOVES" DELTA.tsv
 cmp "$w/derived/MOVES.json" MOVES.json
+python3 -B packs.py "$w/blob.git" MAIN1932.tsv
+python3 -B scan.py "$w/blob.git" "$w/derived/MAINEXT" MAIN1932.tsv
+cmp "$w/derived/MAINEXT.json" MAINEXT.json
 ~~~
