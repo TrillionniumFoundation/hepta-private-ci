@@ -4,8 +4,12 @@ from pathlib import Path
 from hashlib import sha256
 import json,gzip,sys
 import numpy as np
-from cell import compare,LABELS,ARMS,HERE
-from split import LANG
+if __package__:
+    from .cell import compare,LABELS,ARMS,HERE
+    from .split import LANG
+else:
+    from cell import compare,LABELS,ARMS,HERE
+    from split import LANG
 
 
 def fail_if(bad):
