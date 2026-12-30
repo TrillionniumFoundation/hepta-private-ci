@@ -1,0 +1,1 @@
+本提交准备新 residual solver、工作计数器、实际调用捕获器和受限执行器。输入与证明冻结于2d3c386bb75508eef975d960c60c7f17d053ad47。云执行器offline，未执行本地AST或候选。独立参考由另一代理实现；完整SOURCE_MANIFEST和回读完成后才能执行。原d9288结果保持。新数值验收pending。
