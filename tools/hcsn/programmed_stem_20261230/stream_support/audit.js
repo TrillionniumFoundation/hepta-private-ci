@@ -1,0 +1,48 @@
+'use strict'
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict')
+const m=require('./PANELS.json'),base=require('../stream_allowance/OPTIMAL.json')
+const local=p=>fs.readFileSync(path.join(__dirname,p))
+const sum=a=>a.reduce((u,v)=>u+v,0)
+const sha=v=>crypto.createHash('sha256').update(v).digest('hex')
+for(const [name,value] of Object.entries(require('./FROZEN.json')))assert.equal(sha(local(name)),value)
+assert.deepEqual(Object.keys(m).sort(),Object.keys(base).sort())
+for(const [key,obj] of Object.entries(m)){
+ const [parent,both,direct,one]=obj.stats,source=base[key].r.source.parent
+ assert.equal(parent.positions,sum(obj.coverage))
+ assert.deepEqual(obj.outside.slice(1),[0,0])
+ for(const x of ['files','hits','file','position'])assert.equal(parent[x],source[x])
+ assert.equal(both.better,obj.atleast[2])
+ assert.equal(both.changed,obj.coverage[2])
+ assert.equal(one.changed,obj.coverage[1]+obj.coverage[2])
+ assert.equal(both.strict,both.changed)
+ assert.equal(one.strict,one.changed)
+ assert.equal(direct.hits,both.hits)
+ assert.equal(direct.top_changes,both.top_changes)
+ assert.equal(direct.worst_gain,0)
+ for(const row of obj.stats){
+  assert.equal(row.files,parent.files)
+  assert.equal(row.positions,parent.positions)
+  assert.equal(row.hits,parent.hits+row.new_hits-row.lost_hits)
+  assert.equal(row.lost_hits,0)
+  assert.equal(row.worse,0)
+  assert.equal(row.peak_prefix,0)
+  assert.equal(row.violation,false)
+  assert.ok(row.evidenced_gain+1e-9>=row.worst_gain)
+  assert.ok(Math.abs((parent.position-row.position)*row.positions-row.evidenced_gain)<1.1e-9*(row.positions+1))
+ }
+}
+const a=require('./CHECK.json'),ledger=require('./BLIND.json')
+const blind=require('./blind.js')
+for(const [k,z] of Object.entries(ledger)){
+ const fresh=blind(m[k].coverage[2])
+ const stable=JSON.parse(JSON.stringify(fresh,(k,x)=>typeof x==='number'&&!Number.isInteger(x)?Number(x.toFixed(9)):x))
+ assert.deepEqual(z,stable)
+ assert.equal(z.top_changes,0)
+ assert.ok(z.immediate_rule_gain>=z.conditional_gain)
+}
+assert.equal(a.optimum.states,13230)
+assert.equal(a.optimum.competitors,1227870)
+assert.equal(a.gates.sequence[20].gate,1048576)
+assert.equal(a.gates.restored,true)
+if(process.argv[2])assert.deepEqual(m,JSON.parse(fs.readFileSync(process.argv[2])))
+console.log('frozen hashes and aggregate checks passed')
