@@ -35,6 +35,36 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      - name: Verify exact sparse NDU adjoint reference
+        if: ${{ hashFiles('research/ndu_portfolio_continuation_20261229/matrix_free_adjoint_reference_29c216_v1/self_check.py') != '' }}
+        timeout-minutes: 2
+        env:
+          NDU_REFERENCE_DIR: research/ndu_portfolio_continuation_20261229/matrix_free_adjoint_reference_29c216_v1
+          NDU_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$NDU_SOURCE_SHA"
+          test "$(git hash-object "$NDU_REFERENCE_DIR/matrix_free_adjoint.py")" = 7efd3b17d60aa1a4d2ea1374c9028442e48703a9
+          test "$(git hash-object "$NDU_REFERENCE_DIR/self_check.py")" = 4a34c446d78951cde9de87378ecde1c7eef44d34
+          git rev-parse HEAD HEAD^{tree}
+          python3 --version
+          sha256sum "$NDU_REFERENCE_DIR/matrix_free_adjoint.py" "$NDU_REFERENCE_DIR/self_check.py" | tee "$RUNNER_TEMP/ndu-matrix-free-source.sha256"
+          timeout --signal=TERM --kill-after=5s 60s python3 -B "$NDU_REFERENCE_DIR/self_check.py" > "$RUNNER_TEMP/ndu-matrix-free-self-check.json"
+          sha256sum --check "$RUNNER_TEMP/ndu-matrix-free-source.sha256"
+          cat "$RUNNER_TEMP/ndu-matrix-free-self-check.json"
+
+      - name: Retain sparse NDU reference check
+        if: always() && hashFiles('research/ndu_portfolio_continuation_20261229/matrix_free_adjoint_reference_29c216_v1/self_check.py') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-matrix-free-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/ndu-matrix-free-source.sha256
+            ${{ runner.temp }}/ndu-matrix-free-self-check.json
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Fetch exact base snapshot for dependency selection
         if: github.event_name == 'pull_request'
         env:
