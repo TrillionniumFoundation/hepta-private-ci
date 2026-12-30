@@ -22,6 +22,8 @@ mod hia_native_timestamp_arithmetic;
 #[cfg(feature = "hia-native")]
 mod hia_native_timestamp_deadline;
 #[cfg(feature = "hia-native")]
+mod hia_native_timestamp_epoch;
+#[cfg(feature = "hia-native")]
 mod hia_native_timestamp_validation;
 
 mod local;
@@ -114,9 +116,16 @@ impl Timestamp {
     }
 
     pub fn from_timestamp_millis(milliseconds: i64) -> Option<Self> {
-        let seconds = milliseconds.div_euclid(1_000);
-        let nanoseconds = u32::try_from(milliseconds.rem_euclid(1_000)).ok()? * 1_000_000;
-        Self::from_timestamp(seconds, nanoseconds)
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_epoch::from_timestamp_millis(milliseconds)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let seconds = milliseconds.div_euclid(1_000);
+            let nanoseconds = u32::try_from(milliseconds.rem_euclid(1_000)).ok()? * 1_000_000;
+            Self::from_timestamp(seconds, nanoseconds)
+        }
     }
 
     pub fn from_ymd_hms(
@@ -141,27 +150,41 @@ impl Timestamp {
     }
 
     pub fn from_system_time(value: SystemTime) -> Option<Self> {
-        let nanos = match value.duration_since(SystemTime::UNIX_EPOCH) {
-            Ok(duration) => i128::try_from(duration.as_nanos()).ok()?,
-            Err(error) => -i128::try_from(error.duration().as_nanos()).ok()?,
-        };
-        let seconds = i64::try_from(nanos.div_euclid(1_000_000_000)).ok()?;
-        let nanoseconds = u32::try_from(nanos.rem_euclid(1_000_000_000)).ok()?;
-        Self::from_timestamp(seconds, nanoseconds)
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_epoch::from_system_time(value)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let nanos = match value.duration_since(SystemTime::UNIX_EPOCH) {
+                Ok(duration) => i128::try_from(duration.as_nanos()).ok()?,
+                Err(error) => -i128::try_from(error.duration().as_nanos()).ok()?,
+            };
+            let seconds = i64::try_from(nanos.div_euclid(1_000_000_000)).ok()?;
+            let nanoseconds = u32::try_from(nanos.rem_euclid(1_000_000_000)).ok()?;
+            Self::from_timestamp(seconds, nanoseconds)
+        }
     }
 
     /// Convert to the platform clock, normalizing an explicit leap second to
     /// the following second. Return `None` outside the platform clock's range.
     pub fn to_system_time(self) -> Option<SystemTime> {
-        let nanos = i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds);
-        let duration = std::time::Duration::new(
-            u64::try_from(nanos.unsigned_abs() / 1_000_000_000).ok()?,
-            u32::try_from(nanos.unsigned_abs() % 1_000_000_000).ok()?,
-        );
-        if nanos < 0 {
-            SystemTime::UNIX_EPOCH.checked_sub(duration)
-        } else {
-            SystemTime::UNIX_EPOCH.checked_add(duration)
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_epoch::to_system_time(self)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let nanos = i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds);
+            let duration = std::time::Duration::new(
+                u64::try_from(nanos.unsigned_abs() / 1_000_000_000).ok()?,
+                u32::try_from(nanos.unsigned_abs() % 1_000_000_000).ok()?,
+            );
+            if nanos < 0 {
+                SystemTime::UNIX_EPOCH.checked_sub(duration)
+            } else {
+                SystemTime::UNIX_EPOCH.checked_add(duration)
+            }
         }
     }
 
@@ -170,11 +193,26 @@ impl Timestamp {
     }
 
     pub fn timestamp_millis(&self) -> i64 {
-        self.seconds * 1_000 + i64::from(self.nanoseconds / 1_000_000)
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_epoch::timestamp_millis(*self)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            self.seconds * 1_000 + i64::from(self.nanoseconds / 1_000_000)
+        }
     }
 
     pub fn timestamp_nanos_opt(&self) -> Option<i64> {
-        i64::try_from(i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds)).ok()
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_epoch::timestamp_nanos_opt(*self)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            i64::try_from(i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds))
+                .ok()
+        }
     }
 
     pub fn timestamp_subsec_nanos(&self) -> u32 {
@@ -331,10 +369,17 @@ impl Timestamp {
 /// Preserve the existing refusal of durations outside the signed-millisecond
 /// range at cache and remote-clock boundaries.
 pub fn duration_from_std(duration: std::time::Duration) -> Option<Duration> {
-    if duration.as_nanos() > i64::MAX as u128 * 1_000_000 {
-        return None;
+    #[cfg(feature = "hia-native")]
+    {
+        hia_native_timestamp_epoch::duration_from_std(duration)
     }
-    Duration::try_from(duration).ok()
+    #[cfg(not(feature = "hia-native"))]
+    {
+        if duration.as_nanos() > i64::MAX as u128 * 1_000_000 {
+            return None;
+        }
+        Duration::try_from(duration).ok()
+    }
 }
 
 /// Parse the date-only spelling used by persisted activity and announcement
@@ -487,3 +532,7 @@ mod tests;
 #[cfg(test)]
 #[path = "timestamp_arithmetic_tests.rs"]
 mod arithmetic_tests;
+
+#[cfg(test)]
+#[path = "timestamp_epoch_tests.rs"]
+mod timestamp_epoch_tests;

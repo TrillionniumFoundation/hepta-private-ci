@@ -155,6 +155,7 @@ impl Error for NativeAbiError {}
     feature = "timestamp-deadline",
     feature = "timestamp-validation",
     feature = "timestamp-arithmetic",
+    feature = "timestamp-epoch",
     feature = "neuron-interval-plan",
     feature = "neuron-calibration",
     feature = "neuron-runtime-config",
@@ -821,3 +822,8 @@ pub use timestamp_validation::timestamp_validation;
 mod timestamp_arithmetic;
 #[cfg(feature = "timestamp-arithmetic")]
 pub use timestamp_arithmetic::timestamp_arithmetic;
+
+#[cfg(feature = "timestamp-epoch")]
+mod timestamp_epoch;
+#[cfg(feature = "timestamp-epoch")]
+pub use timestamp_epoch::timestamp_epoch;

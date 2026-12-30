@@ -1,0 +1,393 @@
+hia-asm.v1 hepta.hia.program.v9 codex_timestamp_epoch
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  source_size:usize = buffer.len(source)
+  output_size:usize = buffer.len(output)
+  workspace_size:usize = buffer.len(workspace)
+  exact:usize = const() {"value":64}
+  maximum:usize = const() {"value":1048576}
+  empty:usize = const() {"value":0}
+  source_valid:bool = compare.eq(source_size,exact)
+  output_valid:bool = compare.le(output_size,maximum)
+  workspace_valid:bool = compare.eq(workspace_size,empty)
+  input_valid:bool = bool.and(source_valid,workspace_valid)
+  buffers_valid:bool = bool.and(input_valid,output_valid)
+  branch buffers_valid header(source,output) invalid()
+block header(h_source:readbuf,h_output:mutbuf)
+  h_at0:usize = const() {"value":0}
+  h_schema:u64 = buffer.load.u64.le(h_source,h_at0)
+  h_at1:usize = const() {"value":8}
+  h_operation:u64 = buffer.load.u64.le(h_source,h_at1)
+  h_at2:usize = const() {"value":16}
+  h_a:u64 = buffer.load.u64.le(h_source,h_at2)
+  h_at3:usize = const() {"value":24}
+  h_b:u64 = buffer.load.u64.le(h_source,h_at3)
+  h_at4:usize = const() {"value":32}
+  h_c:u64 = buffer.load.u64.le(h_source,h_at4)
+  h_at5:usize = const() {"value":40}
+  h_reserved0:u64 = buffer.load.u64.le(h_source,h_at5)
+  h_at6:usize = const() {"value":48}
+  h_reserved1:u64 = buffer.load.u64.le(h_source,h_at6)
+  h_at7:usize = const() {"value":56}
+  h_reserved2:u64 = buffer.load.u64.le(h_source,h_at7)
+  h_one:u64 = const() {"value":1}
+  h_zero:u64 = const() {"value":0}
+  h_schema_valid:bool = compare.eq(h_schema,h_one)
+  h_reserved_first:u64 = bit.or(h_reserved0,h_reserved1)
+  h_reserved_all:u64 = bit.or(h_reserved_first,h_reserved2)
+  h_reserved_valid:bool = compare.eq(h_reserved_all,h_zero)
+  h_operands_valid:bool = call(h_operation,h_a,h_b,h_c) {"function":"operands_valid"}
+  h_tags_valid:bool = bool.and(h_schema_valid,h_reserved_valid)
+  h_valid:bool = bool.and(h_tags_valid,h_operands_valid)
+  branch h_valid capacity(h_source,h_output,h_operation,h_a,h_b,h_c) invalid()
+block capacity(c_source:readbuf,c_output:mutbuf,c_operation:u64,c_a:u64,c_b:u64,c_c:u64)
+  c_available:usize = buffer.len(c_output)
+  c_required:usize = const() {"value":72}
+  c_sufficient:bool = compare.ge(c_available,c_required)
+  branch c_sufficient evaluate(c_source,c_output,c_operation,c_a,c_b,c_c) short()
+block evaluate(e_source:readbuf,e_output:mutbuf,e_operation:u64,e_a:u64,e_b:u64,e_c:u64)
+  e_present:bool,e_result_a:u64,e_result_b:u64,e_result_c:u64 = call(e_operation,e_a,e_b,e_c) {"function":"calculate"}
+  e_written:u32 = call(e_source,e_output,e_present,e_result_a,e_result_b,e_result_c) {"function":"reply"}
+  ret(e_written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn operands_valid(operation:u64,a:u64,b:u64,c:u64) -> (bool) effects(trap) entry(entry)
+block entry(operation:u64,a:u64,b:u64,c:u64)
+  one:u64 = const() {"value":1}
+  is_millis_input:bool = compare.eq(operation,one)
+  branch is_millis_input millis(b,c) remaining(operation,a,b,c)
+block millis(m_b:u64,m_c:u64)
+  m_zero:u64 = const() {"value":0}
+  m_unused:u64 = bit.or(m_b,m_c)
+  m_valid:bool = compare.eq(m_unused,m_zero)
+  ret(m_valid)
+block remaining(r_operation:u64,r_a:u64,r_b:u64,r_c:u64)
+  r_two:u64 = const() {"value":2}
+  r_three:u64 = const() {"value":3}
+  r_six:u64 = const() {"value":6}
+  r_is_millis:bool = compare.eq(r_operation,r_two)
+  r_is_nanos:bool = compare.eq(r_operation,r_three)
+  r_is_clock:bool = compare.eq(r_operation,r_six)
+  r_first:bool = bool.or(r_is_millis,r_is_nanos)
+  r_timestamp:bool = bool.or(r_first,r_is_clock)
+  branch r_timestamp timestamp(r_a,r_b,r_c) durations(r_operation,r_a,r_b,r_c)
+block timestamp(t_a:u64,t_b:u64,t_c:u64)
+  t_zero:u64 = const() {"value":0}
+  t_unused_valid:bool = compare.eq(t_c,t_zero)
+  t_seconds:i64 = int.cast(t_a) {"mode":"wrap"}
+  t_value_valid:bool = call(t_seconds,t_b) {"function":"timestamp_valid"}
+  t_valid:bool = bool.and(t_unused_valid,t_value_valid)
+  ret(t_valid)
+block durations(d_operation:u64,d_a:u64,d_b:u64,d_c:u64)
+  d_four:u64 = const() {"value":4}
+  d_is_std:bool = compare.eq(d_operation,d_four)
+  branch d_is_std standard(d_b,d_c) clock_kind(d_operation,d_a,d_c)
+block standard(s_nanos:u64,s_unused:u64)
+  s_billion:u64 = const() {"value":1000000000}
+  s_zero:u64 = const() {"value":0}
+  s_fraction_valid:bool = compare.lt(s_nanos,s_billion)
+  s_unused_valid:bool = compare.eq(s_unused,s_zero)
+  s_valid:bool = bool.and(s_fraction_valid,s_unused_valid)
+  ret(s_valid)
+block clock_kind(k_operation:u64,k_negative:u64,k_nanos:u64)
+  k_five:u64 = const() {"value":5}
+  k_one:u64 = const() {"value":1}
+  k_billion:u64 = const() {"value":1000000000}
+  k_is_clock:bool = compare.eq(k_operation,k_five)
+  k_sign_valid:bool = compare.le(k_negative,k_one)
+  k_nanos_valid:bool = compare.lt(k_nanos,k_billion)
+  k_parts_valid:bool = bool.and(k_sign_valid,k_nanos_valid)
+  k_valid:bool = bool.and(k_is_clock,k_parts_valid)
+  ret(k_valid)
+end
+fn calculate(operation:u64,a:u64,b:u64,c:u64) -> (bool,u64,u64,u64) effects(trap) entry(entry)
+block entry(operation:u64,a:u64,b:u64,c:u64)
+  q0_tag:u64 = const() {"value":1}
+  q0_matches:bool = compare.eq(operation,q0_tag)
+  branch q0_matches op1(a,b,c) choose1(operation,a,b,c)
+block choose1(q1_operation:u64,q1_a:u64,q1_b:u64,q1_c:u64)
+  q1_tag:u64 = const() {"value":2}
+  q1_matches:bool = compare.eq(q1_operation,q1_tag)
+  branch q1_matches op2(q1_a,q1_b,q1_c) choose2(q1_operation,q1_a,q1_b,q1_c)
+block choose2(q2_operation:u64,q2_a:u64,q2_b:u64,q2_c:u64)
+  q2_tag:u64 = const() {"value":3}
+  q2_matches:bool = compare.eq(q2_operation,q2_tag)
+  branch q2_matches op3(q2_a,q2_b,q2_c) choose3(q2_operation,q2_a,q2_b,q2_c)
+block choose3(q3_operation:u64,q3_a:u64,q3_b:u64,q3_c:u64)
+  q3_tag:u64 = const() {"value":4}
+  q3_matches:bool = compare.eq(q3_operation,q3_tag)
+  branch q3_matches op4(q3_a,q3_b,q3_c) choose4(q3_operation,q3_a,q3_b,q3_c)
+block choose4(q4_operation:u64,q4_a:u64,q4_b:u64,q4_c:u64)
+  q4_tag:u64 = const() {"value":5}
+  q4_matches:bool = compare.eq(q4_operation,q4_tag)
+  branch q4_matches op5(q4_a,q4_b,q4_c) op6(q4_a,q4_b,q4_c)
+block op1(op1_a:u64,op1_b:u64,op1_c:u64)
+  op1_present:bool,op1_result_a:u64,op1_result_b:u64,op1_result_c:u64 = call(op1_a) {"function":"from_millis"}
+  ret(op1_present,op1_result_a,op1_result_b,op1_result_c)
+block op2(op2_a:u64,op2_b:u64,op2_c:u64)
+  op2_present:bool,op2_result_a:u64,op2_result_b:u64,op2_result_c:u64 = call(op2_a,op2_b) {"function":"to_millis"}
+  ret(op2_present,op2_result_a,op2_result_b,op2_result_c)
+block op3(op3_a:u64,op3_b:u64,op3_c:u64)
+  op3_present:bool,op3_result_a:u64,op3_result_b:u64,op3_result_c:u64 = call(op3_a,op3_b) {"function":"to_nanos"}
+  ret(op3_present,op3_result_a,op3_result_b,op3_result_c)
+block op4(op4_a:u64,op4_b:u64,op4_c:u64)
+  op4_present:bool,op4_result_a:u64,op4_result_b:u64,op4_result_c:u64 = call(op4_a,op4_b) {"function":"from_duration"}
+  ret(op4_present,op4_result_a,op4_result_b,op4_result_c)
+block op5(op5_a:u64,op5_b:u64,op5_c:u64)
+  op5_present:bool,op5_result_a:u64,op5_result_b:u64,op5_result_c:u64 = call(op5_a,op5_b,op5_c) {"function":"from_clock"}
+  ret(op5_present,op5_result_a,op5_result_b,op5_result_c)
+block op6(op6_a:u64,op6_b:u64,op6_c:u64)
+  op6_present:bool,op6_result_a:u64,op6_result_b:u64,op6_result_c:u64 = call(op6_a,op6_b) {"function":"to_clock"}
+  ret(op6_present,op6_result_a,op6_result_b,op6_result_c)
+end
+fn from_millis(value:u64) -> (bool,u64,u64,u64) effects(trap) entry(entry)
+block entry(value:u64)
+  signed_value:i64 = int.cast(value) {"mode":"wrap"}
+  thousand:i64 = const() {"value":1000}
+  million:i64 = const() {"value":1000000}
+  zero:i64 = const() {"value":0}
+  seconds:i64 = call(signed_value,thousand) {"function":"floor_div"}
+  remainder:i64 = int.rem.checked(signed_value,thousand)
+  negative:bool = compare.lt(remainder,zero)
+  adjustment:i64 = select(negative,thousand,zero)
+  fraction:i64 = int.add.checked(remainder,adjustment)
+  nanos_signed:i64 = int.mul.checked(fraction,million)
+  nanos:u64 = int.cast(nanos_signed) {"mode":"checked"}
+  valid:bool = call(seconds,nanos) {"function":"timestamp_valid"}
+  branch valid present(seconds,nanos) absent()
+block present(p_seconds:i64,p_nanos:u64)
+  p_yes:bool = const() {"value":true}
+  p_bits:u64 = int.cast(p_seconds) {"mode":"wrap"}
+  p_zero:u64 = const() {"value":0}
+  ret(p_yes,p_bits,p_nanos,p_zero)
+block absent()
+  a_no:bool = const() {"value":false}
+  a_zero:u64 = const() {"value":0}
+  ret(a_no,a_zero,a_zero,a_zero)
+end
+fn to_millis(seconds_bits:u64,nanos:u64) -> (bool,u64,u64,u64) effects(trap) entry(entry)
+block entry(seconds_bits:u64,nanos:u64)
+  seconds:i64 = int.cast(seconds_bits) {"mode":"wrap"}
+  thousand:i64 = const() {"value":1000}
+  million:u64 = const() {"value":1000000}
+  base:i64 = int.mul.checked(seconds,thousand)
+  fraction_unsigned:u64 = int.div.checked(nanos,million)
+  fraction:i64 = int.cast(fraction_unsigned) {"mode":"checked"}
+  value:i64 = int.add.checked(base,fraction)
+  bits:u64 = int.cast(value) {"mode":"wrap"}
+  yes:bool = const() {"value":true}
+  zero:u64 = const() {"value":0}
+  ret(yes,bits,zero,zero)
+end
+fn to_nanos(seconds_bits:u64,nanos:u64) -> (bool,u64,u64,u64) effects(trap) entry(entry)
+block entry(seconds_bits:u64,nanos:u64)
+  seconds:i64 = int.cast(seconds_bits) {"mode":"wrap"}
+  billion:u64 = const() {"value":1000000000}
+  carry_unsigned:u64 = int.div.checked(nanos,billion)
+  carry:i64 = int.cast(carry_unsigned) {"mode":"checked"}
+  base:i64 = int.add.checked(seconds,carry)
+  fraction:u64 = int.rem.checked(nanos,billion)
+  minimum_second:i64 = const() {"value":-9223372037}
+  maximum_second:i64 = const() {"value":9223372036}
+  minimum_fraction:u64 = const() {"value":145224192}
+  maximum_fraction:u64 = const() {"value":854775807}
+  above_minimum:bool = compare.gt(base,minimum_second)
+  at_minimum:bool = compare.eq(base,minimum_second)
+  minimum_fraction_valid:bool = compare.ge(fraction,minimum_fraction)
+  minimum_edge_valid:bool = bool.and(at_minimum,minimum_fraction_valid)
+  lower_valid:bool = bool.or(above_minimum,minimum_edge_valid)
+  below_maximum:bool = compare.lt(base,maximum_second)
+  at_maximum:bool = compare.eq(base,maximum_second)
+  maximum_fraction_valid:bool = compare.le(fraction,maximum_fraction)
+  maximum_edge_valid:bool = bool.and(at_maximum,maximum_fraction_valid)
+  upper_valid:bool = bool.or(below_maximum,maximum_edge_valid)
+  valid:bool = bool.and(lower_valid,upper_valid)
+  branch valid admitted(base,fraction,at_minimum) absent()
+block admitted(a_base:i64,a_fraction:u64,a_at_minimum:bool)
+  branch a_at_minimum minimum(a_fraction) ordinary(a_base,a_fraction)
+block minimum(m_fraction:u64)
+  m_minimum:i64 = const() {"value":-9223372036854775808}
+  m_edge:u64 = const() {"value":145224192}
+  m_delta_unsigned:u64 = int.sub.checked(m_fraction,m_edge)
+  m_delta:i64 = int.cast(m_delta_unsigned) {"mode":"checked"}
+  m_value:i64 = int.add.checked(m_minimum,m_delta)
+  jump present(m_value)
+block ordinary(o_seconds:i64,o_fraction:u64)
+  o_billion:i64 = const() {"value":1000000000}
+  o_base:i64 = int.mul.checked(o_seconds,o_billion)
+  o_nanos:i64 = int.cast(o_fraction) {"mode":"checked"}
+  o_value:i64 = int.add.checked(o_base,o_nanos)
+  jump present(o_value)
+block present(p_value:i64)
+  p_yes:bool = const() {"value":true}
+  p_bits:u64 = int.cast(p_value) {"mode":"wrap"}
+  p_zero:u64 = const() {"value":0}
+  ret(p_yes,p_bits,p_zero,p_zero)
+block absent()
+  x_no:bool = const() {"value":false}
+  x_zero:u64 = const() {"value":0}
+  ret(x_no,x_zero,x_zero,x_zero)
+end
+fn from_duration(seconds:u64,nanos:u64) -> (bool,u64,u64,u64) effects(trap) entry(entry)
+block entry(seconds:u64,nanos:u64)
+  maximum_seconds:u64 = const() {"value":9223372036854775}
+  maximum_fraction:u64 = const() {"value":807000000}
+  before_maximum:bool = compare.lt(seconds,maximum_seconds)
+  at_maximum:bool = compare.eq(seconds,maximum_seconds)
+  fraction_valid:bool = compare.le(nanos,maximum_fraction)
+  edge_valid:bool = bool.and(at_maximum,fraction_valid)
+  valid:bool = bool.or(before_maximum,edge_valid)
+  branch valid present(seconds,nanos) absent()
+block present(p_seconds:u64,p_nanos:u64)
+  p_yes:bool = const() {"value":true}
+  p_zero:u64 = const() {"value":0}
+  ret(p_yes,p_seconds,p_nanos,p_zero)
+block absent()
+  a_no:bool = const() {"value":false}
+  a_zero:u64 = const() {"value":0}
+  ret(a_no,a_zero,a_zero,a_zero)
+end
+fn from_clock(negative:u64,seconds:u64,nanos:u64) -> (bool,u64,u64,u64) effects(trap) entry(entry)
+block entry(negative:u64,seconds:u64,nanos:u64)
+  zero:u64 = const() {"value":0}
+  before_epoch:bool = compare.gt(negative,zero)
+  branch before_epoch negative_bound(seconds,nanos) positive_bound(seconds,nanos)
+block positive_bound(p_seconds:u64,p_nanos:u64)
+  p_maximum:u64 = const() {"value":8210266876799}
+  p_valid:bool = compare.le(p_seconds,p_maximum)
+  branch p_valid positive(p_seconds,p_nanos) absent()
+block positive(y_seconds:u64,y_nanos:u64)
+  y_yes:bool = const() {"value":true}
+  y_zero:u64 = const() {"value":0}
+  ret(y_yes,y_seconds,y_nanos,y_zero)
+block negative_bound(n_seconds:u64,n_nanos:u64)
+  n_maximum:u64 = const() {"value":8334601228800}
+  n_valid:bool = compare.le(n_seconds,n_maximum)
+  branch n_valid negative_value(n_seconds,n_nanos) absent()
+block negative_value(v_seconds:u64,v_nanos:u64)
+  v_zero:u64 = const() {"value":0}
+  v_signed_zero:i64 = const() {"value":0}
+  v_one:i64 = const() {"value":1}
+  v_billion:u64 = const() {"value":1000000000}
+  v_has_fraction:bool = compare.gt(v_nanos,v_zero)
+  v_magnitude:i64 = int.cast(v_seconds) {"mode":"checked"}
+  v_negative_seconds:i64 = int.sub.checked(v_signed_zero,v_magnitude)
+  v_borrow:i64 = select(v_has_fraction,v_one,v_signed_zero)
+  v_result_seconds:i64 = int.sub.checked(v_negative_seconds,v_borrow)
+  v_complement:u64 = int.sub.checked(v_billion,v_nanos)
+  v_result_nanos:u64 = select(v_has_fraction,v_complement,v_zero)
+  v_valid:bool = call(v_result_seconds,v_result_nanos) {"function":"timestamp_valid"}
+  branch v_valid present(v_result_seconds,v_result_nanos) absent()
+block present(r_seconds:i64,r_nanos:u64)
+  r_yes:bool = const() {"value":true}
+  r_bits:u64 = int.cast(r_seconds) {"mode":"wrap"}
+  r_zero:u64 = const() {"value":0}
+  ret(r_yes,r_bits,r_nanos,r_zero)
+block absent()
+  x_no:bool = const() {"value":false}
+  x_zero:u64 = const() {"value":0}
+  ret(x_no,x_zero,x_zero,x_zero)
+end
+fn to_clock(seconds_bits:u64,nanos:u64) -> (bool,u64,u64,u64) effects(trap) entry(entry)
+block entry(seconds_bits:u64,nanos:u64)
+  seconds:i64 = int.cast(seconds_bits) {"mode":"wrap"}
+  billion:u64 = const() {"value":1000000000}
+  carry_unsigned:u64 = int.div.checked(nanos,billion)
+  carry:i64 = int.cast(carry_unsigned) {"mode":"checked"}
+  base:i64 = int.add.checked(seconds,carry)
+  fraction:u64 = int.rem.checked(nanos,billion)
+  zero:i64 = const() {"value":0}
+  before_epoch:bool = compare.lt(base,zero)
+  branch before_epoch negative(base,fraction) positive(base,fraction)
+block positive(p_seconds:i64,p_nanos:u64)
+  p_seconds_unsigned:u64 = int.cast(p_seconds) {"mode":"checked"}
+  p_yes:bool = const() {"value":true}
+  p_zero:u64 = const() {"value":0}
+  ret(p_yes,p_zero,p_seconds_unsigned,p_nanos)
+block negative(n_seconds:i64,n_nanos:u64)
+  n_zero:i64 = const() {"value":0}
+  n_unsigned_zero:u64 = const() {"value":0}
+  n_one:u64 = const() {"value":1}
+  n_billion:u64 = const() {"value":1000000000}
+  n_absolute:i64 = int.sub.checked(n_zero,n_seconds)
+  n_magnitude:u64 = int.cast(n_absolute) {"mode":"checked"}
+  n_has_fraction:bool = compare.gt(n_nanos,n_unsigned_zero)
+  n_borrow:u64 = select(n_has_fraction,n_one,n_unsigned_zero)
+  n_result_seconds:u64 = int.sub.checked(n_magnitude,n_borrow)
+  n_complement:u64 = int.sub.checked(n_billion,n_nanos)
+  n_result_nanos:u64 = select(n_has_fraction,n_complement,n_unsigned_zero)
+  n_yes:bool = const() {"value":true}
+  ret(n_yes,n_one,n_result_seconds,n_result_nanos)
+end
+fn reply(source:readbuf,output:mutbuf,present:bool,a:u64,b:u64,c:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,present:bool,a:u64,b:u64,c:u64)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  decision:u64 = select(present,one,zero)
+  at0:usize = const() {"value":0}
+  at1:usize = const() {"value":8}
+  at2:usize = const() {"value":16}
+  at3:usize = const() {"value":24}
+  at4:usize = const() {"value":32}
+  at5:usize = const() {"value":40}
+  at6:usize = const() {"value":48}
+  at7:usize = const() {"value":56}
+  at8:usize = const() {"value":64}
+  operation:u64 = buffer.load.u64.le(source,at1)
+  echo_a:u64 = buffer.load.u64.le(source,at2)
+  echo_b:u64 = buffer.load.u64.le(source,at3)
+  echo_c:u64 = buffer.load.u64.le(source,at4)
+  _ = buffer.store.u64.le(output,at0,one)
+  _ = buffer.store.u64.le(output,at1,operation)
+  _ = buffer.store.u64.le(output,at2,decision)
+  _ = buffer.store.u64.le(output,at3,a)
+  _ = buffer.store.u64.le(output,at4,b)
+  _ = buffer.store.u64.le(output,at5,c)
+  _ = buffer.store.u64.le(output,at6,echo_a)
+  _ = buffer.store.u64.le(output,at7,echo_b)
+  _ = buffer.store.u64.le(output,at8,echo_c)
+  written:u32 = const() {"value":72}
+  ret(written)
+end
+fn floor_div(numerator:i64,denominator:i64) -> (i64) effects(trap) entry(entry)
+block entry(numerator:i64,denominator:i64)
+  quotient:i64 = int.div.checked(numerator,denominator)
+  remainder:i64 = int.rem.checked(numerator,denominator)
+  zero:i64 = const() {"value":0}
+  one:i64 = const() {"value":1}
+  negative:bool = compare.lt(remainder,zero)
+  adjustment:i64 = select(negative,one,zero)
+  result:i64 = int.sub.checked(quotient,adjustment)
+  ret(result)
+end
+fn timestamp_valid(seconds:i64,nanos:u64) -> (bool) effects(trap) entry(entry)
+block entry(seconds:i64,nanos:u64)
+  minimum:i64 = const() {"value":-8334601228800}
+  maximum:i64 = const() {"value":8210266876799}
+  after_minimum:bool = compare.ge(seconds,minimum)
+  before_maximum:bool = compare.le(seconds,maximum)
+  range_ok:bool = bool.and(after_minimum,before_maximum)
+  branch range_ok fraction(seconds,nanos) invalid()
+block fraction(fraction__fraction_seconds:i64,fraction__fraction_nanos:u64)
+  fraction__minute:i64 = const() {"value":60}
+  fraction__last:i64 = const() {"value":59}
+  fraction__billion:u64 = const() {"value":1000000000}
+  fraction__two_billion:u64 = const() {"value":2000000000}
+  fraction__minute_index:i64 = call(fraction__fraction_seconds,fraction__minute) {"function":"floor_div"}
+  fraction__minute_start:i64 = int.mul.checked(fraction__minute_index,fraction__minute)
+  fraction__within_minute:i64 = int.sub.checked(fraction__fraction_seconds,fraction__minute_start)
+  fraction__leap_position:bool = compare.eq(fraction__within_minute,fraction__last)
+  fraction__ordinary:bool = compare.lt(fraction__fraction_nanos,fraction__billion)
+  fraction__fraction_bound:bool = compare.lt(fraction__fraction_nanos,fraction__two_billion)
+  fraction__position_ok:bool = bool.or(fraction__ordinary,fraction__leap_position)
+  fraction__valid:bool = bool.and(fraction__fraction_bound,fraction__position_ok)
+  ret(fraction__valid)
+block invalid()
+  invalid__no:bool = const() {"value":false}
+  ret(invalid__no)
+end
