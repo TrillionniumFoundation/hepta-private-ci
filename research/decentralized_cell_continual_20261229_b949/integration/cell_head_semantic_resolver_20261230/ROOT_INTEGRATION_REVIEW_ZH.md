@@ -1,0 +1,7 @@
+# 统一源合入复核
+
+合入 d4cce9be2c5c9cfa4b766970a77e988fb06d6ce8（3203语义owner、2e114原trajectory单位兼容修复、44处显式pretty_assertions宏）与1a692c722b425e58c3ccc5fdf62c28bb153fc189两份独立只读审查。root读回全部生产与新增测试源，独立核对最后6文件仅替换宏名；真实units复用原trajectory_head_target_units_v1，旧错误pin继续拒绝。合入没有Cargo/Bazel变更。
+
+实现提供真实CURRENT/full V2/三组件/实际head prior/独立selection/SharedEncoder batch的语义解析；不能把记录、publication ACK或数字声明用作学习和采用权限。当前request_id/input_digest、selected base/backend身份和真实文本encoder仍须宿主实际接线。新Native trajectory控制使用真实Driver/FinalUse/durable record，但响应服务、数值head与Echo是显式夹具。
+
+19项semantic和1项Native trajectory测试源均尚未实际执行。Mac e468原唯一队列状态保持unknown，不能将此合并等同于原队列已测试。计划对精确后继源进行独立Ubuntu资格，记录实际日志和源码；尚未创建/触发此工作流。源码审查未替代native结果，旧SOURCE_SCOPE身份清单保留为历史19项记录。

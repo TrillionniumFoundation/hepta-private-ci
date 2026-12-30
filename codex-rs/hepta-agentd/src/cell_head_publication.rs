@@ -371,6 +371,19 @@ impl LoadedPublishedCellHeadV1 {
         batch: &SharedFeatureBatchV1,
         now: u64,
     ) -> Result<CellHeadOutputV1, CellHeadPublicationErrorV1> {
+        Ok(self.with_current_head(owner, now, |head, _, _| head.evaluate(batch))??)
+    }
+
+    pub(crate) fn with_current_head<T>(
+        &mut self,
+        owner: &LearningArtifactOwnerService,
+        now: u64,
+        consume: impl FnOnce(
+            &CellHeadV1,
+            &CellHeadLearningDeclarationV1,
+            &ValidatedArtifactManifestV2,
+        ) -> T,
+    ) -> Result<T, CellHeadPublicationErrorV1> {
         let mut cache = self
             .cache
             .take()
@@ -385,9 +398,11 @@ impl LoadedPublishedCellHeadV1 {
             ));
         }
         owner.revalidate_current_artifact_view_v2(&current, now)?;
-        let prediction = cache.with_current_v2(current, |_| self.model.head().evaluate(batch))?;
+        let result = cache.with_current_v2(current, |_| {
+            consume(self.model.head(), self.model.declaration(), &self.manifest)
+        })?;
         self.cache = Some(cache);
-        Ok(prediction?)
+        Ok(result)
     }
 }
 
