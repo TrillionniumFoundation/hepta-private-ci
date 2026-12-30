@@ -1,0 +1,367 @@
+{
+  "schema": "hepta.cell-rsi.wsp-increment-review.v1",
+  "pinned_commit": "62b3f0118ef7fbd921f901fb93d4c6ac2f5b3aeb",
+  "increment_base_commit": "4e0379b3f92693ddd21eb90363f334ccbe3b2c02",
+  "review_scope": {
+    "method": "Read fixed Git objects and saved receipts; compare hashes and retained records; recompute summaries using standard-library scalar arithmetic. This file records observations already completed.",
+    "new_model_forwards": 0,
+    "new_tokenizer_executions": 0,
+    "new_native_artifact_executions": 0,
+    "new_scientific_runs": 0,
+    "new_cloud_operations": 0,
+    "new_corpus_acquisitions": 0,
+    "checkout_or_source_modified": false,
+    "private_native_artifacts_retrieved": false,
+    "scientific_results_are_retained_historical_results": true
+  },
+  "manifest_verification": {
+    "passed": true,
+    "files_excluding_manifests": 55,
+    "bytes_excluding_manifests": 406280,
+    "hash_or_length_mismatches": [],
+    "packages": [
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/tokenizer_binding/FILE_MANIFEST.public.json",
+        "sha256": "45a1c3592b84d2d9fdb6f12193b4794692cfafd9194680564096f0ac90d02c29",
+        "listed_files": 15,
+        "listed_bytes": 139582,
+        "all_file_lengths_and_sha256_match": true
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/native_linux_checkpoint_artifact_chain/manifest.json",
+        "sha256": "f9b83c0fc268f870165b2890e0b7414dbd016fe6747fcb4be19aeba992b33e5f",
+        "listed_files": 21,
+        "listed_bytes": 123136,
+        "all_file_lengths_and_sha256_match": true
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/native_checkpoint_artifact_chain/manifest.json",
+        "sha256": "c073ac3f373c4d69e4bec09a54d48fa92916b9daa1e407236ed346659b011d93",
+        "listed_files": 7,
+        "listed_bytes": 16260,
+        "all_file_lengths_and_sha256_match": true
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/top4_support_reachability/FILE_MANIFEST.public.json",
+        "sha256": "e72042909a916e6f57bdb2a778c0d7e02b4f457e34b910f566781c9f78203a8d",
+        "listed_files": 8,
+        "listed_bytes": 101272,
+        "all_file_lengths_and_sha256_match": true
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/laya_cloud_feasibility/FILE_MANIFEST.public.json",
+        "sha256": "15d3129447817557eddceaea73b41794fbc8c79ced353810d895056d2691b6be",
+        "listed_files": 4,
+        "listed_bytes": 26030,
+        "all_file_lengths_and_sha256_match": true
+      }
+    ]
+  },
+  "result_identities": [
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/tokenizer_binding/RESULT.public.json",
+      "bytes": 44940,
+      "sha256": "cba590143d5688210bc7b2ae488cfa65c29760a0e79804ff21d1f2d669bdb646"
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/tokenizer_binding/REPLAY_V1_FAILURE.public.json",
+      "bytes": 2567,
+      "sha256": "9f65dba3f7fa2bd88985b8768d931864732db59480aa98e954babc520b417a72"
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/native_linux_checkpoint_artifact_chain/RESULT.json",
+      "bytes": 9545,
+      "sha256": "163fb8a98d5c51f2d20176f5780db2712ed3455914e511a99d677f9783f15662"
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/native_checkpoint_artifact_chain/RESULT.json",
+      "bytes": 2845,
+      "sha256": "27c1721ef39280092ac6bbe322db3fca67cd9a49838ba25781305af18c1544b5"
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/top4_support_reachability/RESULT.public.json",
+      "bytes": 60057,
+      "sha256": "f939099bf7e882f8dad97663f9b7393a3eb9d27b929e6508e6712bfeb0b42629"
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/laya_cloud_feasibility/EVIDENCE.public.json",
+      "bytes": 8637,
+      "sha256": "8f6a67a1dd4bbe5a0803db9d265b8586bc6d033375f764979447babc28551363"
+    }
+  ],
+  "original_failures_preserved": {
+    "mac_native_preflight": {
+      "original_commit": "4efab146f91f6b2b32e578c461ed4c400967ce78",
+      "compared_files_including_manifest": 8,
+      "changed_files": [],
+      "original_status": "blocked_before_source_staging",
+      "native_patch_completed": false,
+      "native_restore_completed": false,
+      "reason": "Linux-only publication guard rejected the original controller call; later Linux evidence does not overwrite this refusal."
+    },
+    "tokenizer_v1": {
+      "original_commit": "3b481ceae6b1048eae6c8ee2e8b1fd968329a6a6",
+      "compared_files": [
+        "REPLAY_V1_FAILURE.public.json",
+        "PROTOCOL.declared.public.json",
+        "tokenizer_replay.py"
+      ],
+      "changed_files": [],
+      "retained_exit_code": 1,
+      "reason": "Tokenizer dependencies indirectly imported Torch and triggered the v1 NO_TORCH_AFTER_TOKENIZER scope gate before row replay. Separately frozen v2 allows that dependency import while retaining the input/scientific gates."
+    }
+  },
+  "tokenizer_saved_record_reaggregation": {
+    "status": "PASS_CURRENT_PINNED_REPLAY_HISTORICAL_TOKEN_BYTES_UNAVAILABLE",
+    "rows": 32,
+    "distinct_row_indices": 32,
+    "rows_with_failed_gates": 0,
+    "distinct_replayed_input_sha256_values": 32,
+    "sequence_length_min": 381,
+    "sequence_length_max": 846,
+    "head_lengths": [
+      150
+    ],
+    "marker_positions": [
+      49,
+      60,
+      76,
+      91,
+      106,
+      121,
+      137
+    ],
+    "historical_comparison_unavailable_rows": 32,
+    "historical_missing_fields": [
+      "input_ids",
+      "attention_mask",
+      "marker_pos",
+      "qtype"
+    ],
+    "original_target_class_counts": [
+      0,
+      5,
+      8,
+      9,
+      5,
+      4,
+      1
+    ],
+    "original_child_prediction_counts": [
+      20,
+      0,
+      1,
+      0,
+      2,
+      8,
+      1
+    ],
+    "scope": "Original tokenizer constructor and AST-selected unchanged pure sequence functions on pinned inputs. Original dataset.encode_rows as a whole and Torch tensor collation were not executed.",
+    "retained_model_forwards": 0,
+    "retained_gpu_calls": 0,
+    "retained_new_fitting_steps": 0,
+    "retained_new_observations": 0,
+    "all_rows_historical_train_or_selection_exposed": true,
+    "retained_resource_observation": {
+      "cgroup_memory_max_bytes": 1073741824,
+      "cgroup_memory_peak_bytes": 1073741824,
+      "memory_max_events": 1481,
+      "oom": 0,
+      "oom_kill": 0,
+      "process_peak_rss_bytes": 944152576,
+      "memory_headroom_established": false
+    },
+    "limitations": [
+      "Current replay cannot reconstruct missing historical GPU token bytes.",
+      "No full encoder, candidate-position sensitivity, complete PRICE-to-ACT, holdout generalization or unique class-0 bias diagnosis is established.",
+      "Python audit hooks and CUDA initialization observations are scoped observations, not universal system-call or GPU-disable proofs."
+    ]
+  },
+  "native_linux_artifact_chain": {
+    "status": "PASS",
+    "patch_rpc_receipt_exactly_matches_result": true,
+    "restore_rpc_receipt_exactly_matches_result": true,
+    "old_bytes_negative_control": {
+      "isError": true,
+      "message": "tensor element 0 does not match its exact expected bytes"
+    },
+    "retained_native_operations": {
+      "negative_patch_control": 1,
+      "successful_patch": 1,
+      "successful_restore": 1
+    },
+    "file_bytes": 9988,
+    "edited_f32_elements": 768,
+    "changed_bytes": 3022,
+    "source_and_restored_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "candidate_sha256": "39f85685dbdbcc33a4468b330828cdf8a3be81d2176863bc9c752111f4698a68",
+    "runtime_source_commit": "2d6af0fc259986e2a048c1fc783b800fe987805f",
+    "runtime_source_tree": "994a47ad01fb37d274410b7db9d55cb646b5b2c0",
+    "runtime_binary_sha256": "ac9ff7670a861deb3fe1f88c41df8f3bb0f391c43441c83477f618c8ea350664",
+    "runtime_binary_bytes": 29334424,
+    "protocol_sha256": "8deb43a424808fd11a9d4f3240a3aaf5ba7a27f4c5d4252b3039b9214319bb56",
+    "driver_sha256": "dd77cee4d5a83ba735265679d5e7e5b551ec91940ca65fbaf5113bf2659e6d17",
+    "retained_component_bindings": [
+      {
+        "path": "src/mcp/weight_artifact.rs",
+        "sha256": "6822c543eb3fdaef2694162f7ce0b056029bef8dd5424b880a113f0564651049"
+      },
+      {
+        "path": "src/mcp/weight_tensor.rs",
+        "sha256": "8a5b0a154f5cd6236b06585833e4ce6fdc98dcad9428f51c308a0baea18c4e6f"
+      }
+    ],
+    "new_0d1_full_binary_or_ci_qualification_inherited": false,
+    "new_first_passage_guard_qualification_inherited": false,
+    "source_modified": false,
+    "behavior_evaluated": false,
+    "production_eligible": false,
+    "production_activation": false,
+    "inference_or_training": false,
+    "retained_driver_elapsed_seconds": 0.9065127780195326,
+    "retained_process_exit": {
+      "normal_eof": true,
+      "exit_code": 0,
+      "cleanup_signals": []
+    },
+    "scope": "Existing Rust Runtime stdio MCP generated candidate and inverse artifact; Python handled transport and read-only comparisons. Candidate identity connects to previous frozen quality evidence, without adding a quality evaluation.",
+    "limitations": [
+      "Two component source hashes do not qualify the complete newer Runtime binary.",
+      "This does not establish Cell decision integration, new model/NDU evaluation, production transaction crash recovery, or the complete HIA planning/evaluation route.",
+      "Private source/candidate/restored bytes and the full edit request were not retrieved or rerun in this audit."
+    ]
+  },
+  "top4_saved_record_reaggregation": {
+    "status": "PASS_READ_ONLY_BOUND_EVALUATION",
+    "selected_support_rows": [
+      454,
+      467,
+      298,
+      456
+    ],
+    "old_child_difference_rows": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "selection_uses_parent_head_only": true,
+    "fixed_outside_support_and_act_cost_preserved": true,
+    "current_child_in_family_and_original_budget": true,
+    "W1_radius": 0.048608121601621125,
+    "head_radius": 0.0020821878778443555,
+    "remaining_global_squared_budget": 0.0023627494856379863,
+    "triangle": {
+      "wrong_rows": 31,
+      "excluded": 25,
+      "not_excluded": 6,
+      "minimum_margin_to_upper_ratio": 0.33239564934238136,
+      "minimum_remaining_margin": -0.29985146505435817,
+      "summary_exactly_recomputed": true,
+      "term_sum_max_abs_roundoff": 5.551115123125783e-17
+    },
+    "pair_cancellation": {
+      "wrong_rows": 31,
+      "excluded": 31,
+      "not_excluded": 0,
+      "minimum_margin_to_upper_ratio": 8.200517547505667,
+      "minimum_remaining_margin": 0.13593516905442599,
+      "summary_exactly_recomputed": true,
+      "term_sum_max_abs_roundoff": 2.7755575615628914e-17
+    },
+    "retained_candidate_count": 0,
+    "retained_fitting_steps": 0,
+    "retained_encoder_forwards": 0,
+    "retained_act_forwards": 0,
+    "retained_gpu_calls": 0,
+    "retained_new_observations": 0,
+    "weight_artifact_created": false,
+    "scope": "Finite-perturbation bound includes representation, head and cross terms, under fixed captured inputs and unchanged original budgets. The independently bounded radii and relaxed rank are an outer envelope, not a simultaneously saturated feasible candidate.",
+    "limitations": [
+      "F64 evaluation of an ideal real merged model; no directed interval rounding or global F32 certificate.",
+      "All 32 input rows were historically seen TRAIN/selection data.",
+      "Six triangle-unexcluded rows do not establish reachability.",
+      "Does not exclude other supports, budgets, full-encoder changes, ACT policies, or all representation-edit methods."
+    ]
+  },
+  "cloud_feasibility_retained_observation": {
+    "status": "NO_READY_ADMISSIBLE_ROUTE_ESTABLISHED",
+    "deployment": "v23-readiness-diagnostics-29c21622-v2",
+    "colab_cpu": {
+      "observed_at_utc": "2026-12-30T03:27:25.413774+00:00",
+      "ready": true,
+      "eligible": true,
+      "active_runtime_count": 0,
+      "physical_instance_resources_or_dependencies_measured": false
+    },
+    "kaggle_all_configured": {
+      "observed_at_utc": "2026-12-30T03:32:21.902914+00:00",
+      "accounts": 3,
+      "ready_accounts": 0,
+      "error_codes": [
+        "HTTP_ERROR",
+        "HTTP_ERROR",
+        "HTTP_ERROR"
+      ],
+      "specific_authentication_failure_proved": false
+    },
+    "contract_gaps": [
+      "Existing generic private Colab CPU600 work-file/FSIZE limit remains 4 MiB.",
+      "Public ML profile rejects private manifests.",
+      "Existing owned-encoder route pins a different science source and preparation contract.",
+      "Kaggle small private manifest plus fixed public model download is a supported candidate combination, but no configured account was ready in the retained observations."
+    ],
+    "three_sample_design": {
+      "state": "DESIGN_FROZEN_EXECUTION_BLOCKED",
+      "row_indices": [
+        0,
+        15,
+        31
+      ],
+      "maximum_encoder_forwards": 6,
+      "maximum_fresh_pooled_act_forwards": 6,
+      "plan_created": false,
+      "runner_sha_and_complete_private_manifest_frozen": false,
+      "act_weight_and_scalar_construction_identity_complete": false,
+      "cloud_dependency_and_instance_resource_qualification_complete": false
+    },
+    "runtime_allocations": 0,
+    "model_weight_downloads": 0,
+    "private_input_uploads": 0,
+    "encoder_forwards": 0,
+    "readiness_rechecked_by_this_audit": false,
+    "permanent_cloud_unavailability_claimed": false
+  },
+  "remaining_cell_hia_rsi_gaps": [
+    "Historical missing GPU token bytes cannot be retroactively established by current tokenizer replay; new complete forward evidence must be prospective and separately pinned.",
+    "Ordinary Cell decision -> candidate -> complete PRICE -> ACT -> NDU -> accept/reject -> journal -> fault recovery is not established by the artifact-only chain.",
+    "Native checkpoint patch/restore is now evidenced, but complete HIA WSP planning and evaluation, production eligibility, and measured RSI task-quality benefit remain open.",
+    "Top4 exclusion closes one fixed support/budget hypothesis; it neither creates an improved candidate nor establishes generalization."
+  ],
+  "separate_document_qualification_gate": {
+    "source_record": "post_publication_doc_check_v2.json",
+    "checked_commit": "1601d5cf577c831acc2fba584b31420df6db7bee",
+    "standard_bounded_history_fetch_completed_by_root": true,
+    "historical_anchor_ancestry_checks": 5,
+    "ancestry_returncodes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ancestor_errors_remaining": 0,
+    "default_verify_returncode": 1,
+    "affected_modules": 27,
+    "mapped_source_or_evidence_changed_after_observation": 8,
+    "source_or_evidence_absent_at_historical_anchor": 19,
+    "working_tree_clean_before_and_after_recorded_run": true,
+    "new_gate_runs_by_this_review": 0,
+    "interpretation": "After legitimate ancestry repair, separate stale historical qualification failures remain. Do not attribute them to shallow history or merely repin sourceBase to current HEAD. Re-establish relevant source/evidence qualifications with preserved provenance."
+  },
+  "publication": {
+    "raw_private_requests_or_weights_included": false,
+    "private_account_aliases_or_runtime_session_values_included": false,
+    "retained_observations_only": true
+  }
+}

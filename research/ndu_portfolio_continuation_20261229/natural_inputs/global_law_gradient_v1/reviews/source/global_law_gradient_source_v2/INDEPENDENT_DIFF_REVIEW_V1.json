@@ -1,0 +1,69 @@
+{
+  "blocking_findings": [],
+  "closed_findings": [
+    {
+      "id": "G01",
+      "limitations": "This is an independent static closure of the execution-mode bug, not an executed reproduction or proof that replay uses the same model Jacobian. The caller still binds model/input/RNG/parameters and records actual backward completion.",
+      "resolution": "chunk_surrogate rejects inference_mode or disabled grad mode before record verification, Tensor arithmetic, or descriptor creation. The rejection is explicit ValueError; no model, root or backward is added.",
+      "source_delta": "Exactly the reported two inserted source lines (152 bytes); removing them yields the original 8483-byte V1 module byte-for-byte."
+    }
+  ],
+  "pending_qualification": [
+    "Two zero-model/zero-root mode-rejection cases remain to be executed under the approved future qualifier.",
+    "The planned two-modality split replay remains eight model forwards, two whole-law scalar forwards/backwards, and four model backwards; no empirical success is inferred here."
+  ],
+  "prior_review": {
+    "bytes": 7078,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/theory_reviews/global_law_gradient_source_v1/INDEPENDENT_REVIEW_V1.json",
+    "sha256": "ff65c9cfe7b49404abac7c52c36b7521a4a5f49ab157772fc257f0e55e13cc2e"
+  },
+  "reviewed_artifacts": [
+    {
+      "bytes": 1233,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_law_gradient_source_v2/SOURCE_CANDIDATE_V2.json",
+      "sha256": "7c90d5806b5a5044e6fed25ecd611661493620f6335fe675d57f2a00a51d7f34"
+    },
+    {
+      "bytes": 524,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_law_gradient_source_v2/REVISION_V2.patch",
+      "sha256": "bc270748a9379d47d90eb86f180b4dd403c431d25ea684a284aaca4b4190553c"
+    },
+    {
+      "bytes": 1326,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_law_gradient_source_v2/REVISION_V2_ZH.md",
+      "sha256": "bddc16ca08a555b4fe4655228aae0446ef2f2f955064f21e3e2e54a10a2851e7"
+    },
+    {
+      "bytes": 8635,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_law_gradient_source_v2/finite_law_cotangents.py",
+      "sha256": "ef926648041d4103c2ec5f47b843d79b8424c03a878c1151150c98c59ff784bc"
+    },
+    {
+      "bytes": 9572,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_law_gradient_source_v2/THEORY_SOURCE_ONLY_V1_ZH.md",
+      "sha256": "586bcaddea4d20788a71d86c77bb2956c23d081b6b2cb2e763a7f03f958d3ff4"
+    },
+    {
+      "bytes": 1412,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_law_gradient_source_v2/REVIEW_PROTOCOL_V1_ZH.md",
+      "sha256": "1fcd4c0a8b6d78c35b38c1d5a9a0c96ab7f429d690c3b9624e744c103c1e9592"
+    }
+  ],
+  "reviewer": "natural_inputs_decoder",
+  "schema": "hepta.independent-global-law-cotangents-v2-diff-review.v1",
+  "scope": {
+    "backwards": 0,
+    "candidate_imports": 0,
+    "models": 0,
+    "scalar_roots": 0,
+    "scientific_reproductions": 0,
+    "source_changes": 0,
+    "torch_calls": 0
+  },
+  "status": "PASS_SOURCE_REVIEW_NO_EXECUTION",
+  "unchanged": [
+    "The theory and review protocol are byte-identical to the previously reviewed V1 files.",
+    "The NDU formula, fixed-law weights, atom ordering, partition contract, thresholds and existing actual results are unchanged.",
+    "The already reviewed V1 source and blocking review remain historical evidence."
+  ]
+}
