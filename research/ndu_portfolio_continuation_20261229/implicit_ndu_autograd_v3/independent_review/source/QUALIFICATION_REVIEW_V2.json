@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.ndu-implicit-autograd-qualification-independent-review.v2",
+  "reviewer": "general_ndu_solver",
+  "status": "REVISION_REQUIRED",
+  "reviewed_files": [
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/ndu_implicit_autograd_qualification_source_v2/qualification_checks.py",
+      "bytes": 12517,
+      "sha256": "c30271c731d62443a0ac8a2b5068be5dc75e2be8421a574c4f50443433878c57"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/ndu_implicit_autograd_qualification_source_v2/qualify.py",
+      "bytes": 6226,
+      "sha256": "f74de9faef8c593c6c4ba1f15e11fc0214b28a09fbd2fca68ae7a7bbf533769f"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/ndu_implicit_autograd_qualification_source_v2/QUALIFICATION_PROTOCOL_V2_ZH.md",
+      "bytes": 4512,
+      "sha256": "328fdd6288bed10ed38d85915e91e7466eaec43e30e2b101ef6ad64c9fdef1fe"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/ndu_implicit_autograd_qualification_source_v2/QUALIFICATION_CANDIDATE_V2.json",
+      "bytes": 2804,
+      "sha256": "cd1e42a94083fbbb4a7a60298a4cdfe6ed03c9c47ce585961bbcfa2ad8ece199"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/ndu_implicit_autograd_qualification_source_v2/SOURCE_FREEZE_V2.json",
+      "bytes": 928,
+      "sha256": "7ee5a7d871f420462d492c6ec9313d9593bc33430fd77825ca12d7affbb4b2b2"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/ndu_implicit_autograd_qualification_source_v2/decimal_reference.py",
+      "bytes": 3670,
+      "sha256": "ae840c5ce6c0e6898e63c8da6115395108721e08ea999eeabfc4193521f21ff7"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/ndu_implicit_autograd_qualification_source_v2/implicit_ndu.py",
+      "bytes": 6398,
+      "sha256": "74919dc251b441193f877a6b427ad8e4fbe705b445126327033c7d9b87f52535"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/ndu_implicit_autograd_qualification_source_v2/qualification_cases.py",
+      "bytes": 1577,
+      "sha256": "bcf18d400bb72ca73b3580e91c3f7a30d1d6263451007a89dac72e8a9f2b1b9d"
+    }
+  ],
+  "checks": [
+    {
+      "id": "isolated_beta_case",
+      "status": "PASS",
+      "conclusion": "rate_bound=0 makes every independent profile condition valid in rounded_beta_bound except the intended exact beta*M violation. The ten-case count is unchanged."
+    },
+    {
+      "id": "in_progress_comparisons",
+      "status": "PASS",
+      "conclusion": "Single/shared rows enter report before evaluation. Actual values/derivatives, completed reference outputs and comparison records are attached before pass/fail assertions. Non-finite quantities use JSON-safe strings."
+    },
+    {
+      "id": "negative_and_dependence_evidence",
+      "status": "PASS",
+      "conclusion": "Dependence row and negative list belong to report before evaluation. Each negative record is appended before the attempted operation; actual exception, unexpected acceptance and trace delta survive an outer failure. The separate trace uses an actual incrementing attempt counter."
+    },
+    {
+      "id": "unchanged_science",
+      "status": "PASS",
+      "conclusion": "Core, independent Decimal and fixed ordinary cases are unchanged; tolerances, 7 singles,7 gradchecks,172 derivatives,8 values,366 reference roots and10 negative cases remain as previously reviewed. Entry changes only report schema."
+    }
+  ],
+  "findings": [
+    {
+      "id": "QF3_TRACE_REJECTION_PATH_NOT_GATED",
+      "severity": "BLOCKING_NEGATIVE_PATH_COVERAGE",
+      "location": "negative_cases: diagnostic_trace_bound",
+      "description": "rejected_before_second_trace_row is recorded but not required. An unrelated RuntimeError on the first tensor/forward operation satisfies reject while actual attempts can be1 or the first trace unfinished. The overall report can still pass despite not demonstrating the declared second-call trace rejection.",
+      "requested_revision": "Record then require the exact self-owned error 'bounded diagnostic trace exhausted', actual attempts==2, exactly one separate trace row with phase forward/status SUCCEEDED, and the rejected-before-second-row condition. Preserve10 negative cases."
+    }
+  ],
+  "root_followup": "Root independently proposes the analogous exact error/trace-path guard for the finite-upstream overflow case, so a forward ArithmeticError cannot be accepted as a backward overflow. This remains a source-only followup.",
+  "execution_counts": {
+    "candidate_imports": 0,
+    "forward_calls": 0,
+    "backward_calls": 0,
+    "decimal_roots": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "training_updates": 0,
+    "source_mutations": 0
+  }
+}
