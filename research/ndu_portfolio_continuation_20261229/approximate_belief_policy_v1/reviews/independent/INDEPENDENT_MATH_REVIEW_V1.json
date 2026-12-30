@@ -1,0 +1,252 @@
+{
+  "schema": "hepta.approximate-belief-policy-independent-math-review.v1",
+  "reviewer": "/root/natural_inputs_decoder",
+  "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+  "subject": {
+    "path": "/workspace/scratch/ca8ebade3ce1/root_persistent/approximate_belief_policy_source_v1/APPROXIMATE_BELIEF_POLICY_V1_ZH.md",
+    "bytes": 12921,
+    "sha256": "20ca12e6de5945af737d95c3bec2f785282e677f06e247a20d081367f1625127",
+    "lines": 195
+  },
+  "source_freeze": {
+    "path": "/workspace/scratch/ca8ebade3ce1/root_persistent/approximate_belief_policy_source_v1/SOURCE_FREEZE_V1.json",
+    "bytes": 3301,
+    "sha256": "90bf8020b960d2afcd8c41e1f494538ca29e1a642ae186569aced5d0c02b7b97",
+    "lines": 81
+  },
+  "mechanical_review": {
+    "path": "/workspace/scratch/ca8ebade3ce1/natural_persistent/approximate_belief_policy_source_review_v1/MECHANICAL_SOURCE_REVIEW_V1.json",
+    "bytes": 5494,
+    "sha256": "f858016b9b07b9163e21c5680b583e3d8894f0c061022a40d62b99444879958e",
+    "lines": 132
+  },
+  "scope": {
+    "full_read": [
+      "195-line theorem",
+      "44-line author/freezer source"
+    ],
+    "dependency_scope": "Six original basis files byte-checked; existing independent belief/encoder/moment reviews remain separate, not new numerical evidence.",
+    "originals": 8,
+    "ast_modules": 1,
+    "mathematical_checks": 30,
+    "prior_belief_v2_delta": {
+      "path": "/workspace/scratch/ca8ebade3ce1/natural_persistent/belief_ndu_control_source_review_v2/DELTA_REVIEW_V2.json",
+      "bytes": 3235,
+      "sha256": "79137ea26dde607c1985544ebaba8c2fe7a9e1702dbc062a961ef7f524a9a3e7",
+      "lines": 80
+    }
+  },
+  "findings": [
+    {
+      "id": "M01",
+      "location": "§1、§7：任务和命题范围",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "两个有限模型共用可见历史、合法动作、揭示与评分时点、实际算子数。结果是同任务模型比较；不是自然联合核已识别，也不是连续动作或神经全局训练定理。"
+    },
+    {
+      "id": "M02",
+      "location": "§1：完整共同策略类",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "π 是固定的完整历史到动作映射。同一 h 在两模型选择同一动作；两模型各自最优 π 可以不同。用于上确界比较的类必须完全相同，不能把一个模型的受限序列规划与另一个模型的全部反馈比较。"
+    },
+    {
+      "id": "M03",
+      "location": "§1、§4：可见状态与历史费用",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "S 必须保留费用、终值、时钟、版本与合法性所需的可见历史。只保留 hidden belief 而丢失预算或承诺不能调用式 (15)。当前文本已明确 S 的扩充及共同动作/预算条件。"
+    },
+    {
+      "id": "M04",
+      "location": "§1：联合核和随机费用",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "每次 K 输出联合 (x′,s′,o)，不把模态边际相乘。当前证明的 c(h,a) 是确定费用；随机费用若改变净 continuation 的联合律，不能仅代入其均值。正文的随机费用警示不构成已经证明的一般随机费用扩展。"
+    },
+    {
+      "id": "M05",
+      "location": "§1、式 (3)：共同盒和固定时钟",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "终值在 [−M,0]，每次 backup 明确定义 clip，故两模型全递归值均留在盒中。H 是相同的实际 backup 数；额外零费 backup 通常改变目标。支持失配处的终止/fallback 仍受本共同时钟合同约束，不能据 §5 跨到任意提前停止。"
+    },
+    {
+      "id": "M06",
+      "location": "式 (3)–(4)：全局逆和 C",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "h′(u)=1+ρ+λ tanh(u)≥1+ρ−λ>1。h 在实轴严格增且两端分别趋于正负无穷，因此逆全局存在并为 C-Lipschitz；再 clip 保持单调且不增该常数。未把不同 profile 的逆误差算作此 C 界。"
+    },
+    {
+      "id": "M07",
+      "location": "引理1：Φ 的偏导",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "∂ν/∂v_j=2p_j(v_j−μ)，所以 ∂Φ/∂v_j=p_j[1−β(v_j−μ)/√(1+ν)]。βM≤1 给非负，求和为 1；p_j=0 时偏导也为 0，不要求正质量下界。"
+    },
+    {
+      "id": "M08",
+      "location": "式 (5)：加权 l1 常数",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "盒内 |v_j−μ|≤M，故每个偏导至多 (1+βM)p_j=κp_j。沿 v 到 w 的盒内线段积分给 κΣp_j|v_j−w_j|；权重在该比较中固定为同一个 p。"
+    },
+    {
+      "id": "M09",
+      "location": "式 (5)、(8)：sup 常数",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "偏导非负且和为 1，沿同一线段得到 sup 范数常数 1。经 h 的逆为 C。因此同 law 的 continuation/费用比较以及后续反馈传播不必额外乘 κ。"
+    },
+    {
+      "id": "M10",
+      "location": "引理2：均值的 TV 界",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "采用 TV=½l1。值域长度≤M 的函数期望差≤M·TV，不多乘或漏乘 2。这个界对零支持与有重合值的子结果均适用。"
+    },
+    {
+      "id": "M11",
+      "location": "引理2：方差的 TV 界",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "Var_p(v)=min_{t∈[−M,0]}E_p(v−t)²。对每个 t，平方值域长度≤M²，故两期望差≤M²TV；对两个最小值分别代入对方的极小点，得到绝对方差差同界。"
+    },
+    {
+      "id": "M12",
+      "location": "式 (6)：L 的常数",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "sqrt(1+x) 在 x≥0 的导数≤1/2，结合前两项给 L=M+βM²/2。β≥0 已显式假设。此为有限 law 的确定性比较，不是采样置信界。"
+    },
+    {
+      "id": "M13",
+      "location": "式 (7)：加权方向和分解",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "先比较 Φ_p(v) 与 Φ_p(w)，再比较 Φ_p(w) 与 Φ_q(w)，即可保持加权方向为 p。经同费用、逆和 clip 得式 (7)；这正是随后沿真实 P 展开所需的方向。"
+    },
+    {
+      "id": "M14",
+      "location": "引理3：正质量历史",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "记 u=P(h),v=Q(h)，由 u(p−q)=(up−vq)+(v−u)q，取半 l1 并用 Σq=1，得到 uTV(p,q)≤½Σ_y|P(hy)−Q(hy)|+½|u−v|。按 h 求和正好为 D_{k+1}+D_k。"
+    },
+    {
+      "id": "M15",
+      "location": "引理3：零支持处理",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "v=0,u>0 时右侧恰为 u，左侧不超过 u；u=0 时左侧为 0。占位须是预先规定的合法概率分布，不能在真实观察后新增权限。此界不主张逐路径后验稳定。"
+    },
+    {
+      "id": "M16",
+      "location": "引理4：受控耦合",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "先最大耦合初始 hidden state；在 hidden state 和可见历史仍匹配时，完整 π 给同动作，故联合下一步失配条件概率≤η_k。首次失配并合界为 δ0+Ση_i；投影至可见前缀不增加 TV。无需失配后重新耦合。"
+    },
+    {
+      "id": "M17",
+      "location": "式 (10)：m0 与统一性",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "初始可见输入/s0 相同，故 D0=0，不能误把 δ0 加到 m0。k≥1 的 m_k 使用 min(1,δ0+Σ_{i<k}η_i)。核上界对覆盖的所有状态动作统一，故同一个 m_k 同时适用于全部完整策略。"
+    },
+    {
+      "id": "M18",
+      "location": "定理5：逐层展开",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "e(h)≤CL·TV(p_h,q_h)+rΣp_h(y)e(hy)，共同终端令 e(h_H)=0。展开后第 k 层权重正是 P_k^π、系数 CLr^k；用引理3和4得到式 (11)，没有额外初始或终端层。"
+    },
+    {
+      "id": "M19",
+      "location": "定理5：off-support 递归",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "Q-null/P-positive 历史上的比较递归可按预先规定的合法占位延伸；其值不改变 Q 根值，并始终在盒内。式 (9) 对这些分支已收费为其 P 质量。核/策略仍须在实际要比较的支持和后继上定义，未定义状态不能借此补成合法。"
+    },
+    {
+      "id": "M20",
+      "location": "推论6：费用和终值的三角分解",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "插入中间模型 (K,ĉ,Ĝ)：先在固定 K 下改费用/终值，逐层用 C 得 ΣC^{k+1}d_c,k+C^H d_G；再于共同 ĉ/Ĝ 下换 K。中间终值同盒且 backup 自带 clip，故三角分解合法，费用项无需 r。"
+    },
+    {
+      "id": "M21",
+      "location": "式 (13)：两次统一值误差",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "对真实最优 π* 和实际 π̂ 分别使用统一值误差，再插入 Uhat*−Uhat^π̂≤ε_plan，得到 2E+ε_plan；非负来自同一合法完整类的最优性，两值盒宽给最终 min(M,·)。"
+    },
+    {
+      "id": "M22",
+      "location": "§3–4：有限取得与两个 sup",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "有限时域、有限观测与有限非空动作给有限个完整确定策略。单调 backup 允许逐历史 first-max 构造；|sup f−sup g|≤sup|f−g| 不新增因子 2。固定首动作的共同子类亦如此。"
+    },
+    {
+      "id": "M23",
+      "location": "式 (14)–(15)：Λ_m 和终端",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "只改初始 belief、η_i=0 时，第一项 m1+m0≤δ，后续 m_{j+1}+m_j≤2δ，恰得 CL(1+2Σ_{j=1}^{m−1}r^j)δ。m=0 的 Λ0=0 依赖终端 G 仅取可见记录；未揭示 hidden terminal score 不属于该零项。"
+    },
+    {
+      "id": "M24",
+      "location": "式 (15)：belief/Q 的共同接口",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "两个 belief 必须是同一 hidden 空间上的合法概率向量，固定同一可见 s/必要历史、时钟、动作及版本，并使用定义完整的同一 Khat。从统一完整策略界取 V 的最大值或固定首动作后的最大值，得到同一个 Λ_m。"
+    },
+    {
+      "id": "M25",
+      "location": "式 (16)–(17)：选择的两倍 Λ",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "在精确 belief 处的 V−Q(ã)，分别加减近似 belief 处 V 和 Q(ã)：两端各至多 Λ_m δ̄_k，中间至多 ζ_k。因此 g_k=ζ_k+2Λ_mδ̄_k，2 只在这一两端比较及式 (13) 出现。"
+    },
+    {
+      "id": "M26",
+      "location": "式 (18)：完整反馈传播",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "在比较模型的每个需覆盖正质量历史，先付当前所选动作的真实完整 Q 缺口 g_k；同一动作、同一条件 law 下，把最优后继换为实际后继至多再损失 C 倍下一层 sup gap。至共同终值为 0，得到 ΣC^kg_k，而不是 r 或 C^{k+1}g_k。"
+    },
+    {
+      "id": "M27",
+      "location": "§4–5：统一滤波/critic 条件",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "δ̄、ζ 必须沿整张被比较实现反馈同时成立，不是单条已观察轨迹的均值。ζ 针对真实完整 Q；可信 action 区间给 max U−L_selected。一步 critic 点估计或自行输出的置信分数不能替代该条件。"
+    },
+    {
+      "id": "M28",
+      "location": "§5：稀有观察与 r≥1",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "加权条件 TV 小不推出每个 posterior 小，稀有/零支持分支仍可差很大。r=Cκ<1 才可由几何和取得统一长时上界；βM≤1 本身不足以推出 r<1。正文正确保留 r≥1 的有限 H 界与可能退化为 M 的情况。"
+    },
+    {
+      "id": "M29",
+      "location": "§5–6：统计事件与选择",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "本推导为确定的条件命题。若所有误差合同、滤波界和选择界在事先定义的同一有效事件上统一成立，才能继承另证的覆盖概率；训练拟合、自适应挑模型或停止均不自动提供该事件。"
+    },
+    {
+      "id": "M30",
+      "location": "§5–7：实现和未知量",
+      "status": "PASS_SOURCE_MATH",
+      "finding": "自然联合核 TV、真实 learned posterior 误差、统计覆盖和全部物理成本继续 UNKNOWN/NULL。encoder 概率输出、联合预测 loss、HIA 表示能力、旧有限资格通过都不填补这些数值。本 peer 不授权过滤器/数值根/模型/训练运行。"
+    }
+  ],
+  "required_revisions": [],
+  "blockers": [],
+  "limitations": [
+    "All inequalities are paper checks for the declared finite common task; no theorem prover or floating-point/interval evaluator was run.",
+    "The common complete policy class, state/history sufficiency, supported kernel domain and fixed backup clock are preconditions, not inferred from present production code.",
+    "The fixed-model filter theorem requires uniform whole-feedback bounds and actual complete Q; terminal-only loss tables and logged path errors do not establish them.",
+    "No natural-population calibration, event probability, physical net benefit, full HIA integration or neural convergence is claimed.",
+    "The original source freeze still says review pending at its authoring time; it is retained unchanged and this later peer is a separate record."
+  ],
+  "execution": {
+    "candidate_imports": 0,
+    "filter_calls": 0,
+    "root_solves": 0,
+    "model_calls": 0,
+    "fd_calls": 0,
+    "numerical_case_evaluations": 0,
+    "scientific_executions": 0,
+    "training_updates": 0,
+    "media_reads": 0,
+    "provider_calls": 0,
+    "git_writes": 0
+  },
+  "unknowns": {
+    "natural_kernel_error": null,
+    "learned_posterior_error": null,
+    "statistical_coverage": null,
+    "full_physical_cost": null
+  },
+  "source_originals_unchanged": true,
+  "numerical_execution_authorized": false,
+  "publication_decision": "ROOT retains final publication authority."
+}

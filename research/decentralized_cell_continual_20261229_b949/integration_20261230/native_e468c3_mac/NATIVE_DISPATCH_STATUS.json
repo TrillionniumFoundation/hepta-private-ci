@@ -1,0 +1,38 @@
+{
+  "state": "unconfirmed",
+  "source_head": "e468c34cfab97c3649c9cfb0082ae7f02823c311",
+  "idempotency_key": "b949-round6-e468-native-six-stage-queue-20261230",
+  "initial_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "same_request_reconciliation": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "read_only_source_record_probe": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.file_info`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "native_test_results": null,
+  "notes": [
+    "No native job identity has been returned.",
+    "Do not treat request acceptance or timeout as execution.",
+    "Do not start a different native queue while the original identity is unresolved."
+  ]
+}

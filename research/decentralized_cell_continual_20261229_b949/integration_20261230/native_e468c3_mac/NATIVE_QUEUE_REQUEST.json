@@ -1,0 +1,83 @@
+{
+  "head": "e468c34cfab97c3649c9cfb0082ae7f02823c311",
+  "tree": "6e92be8b22190bc53f540d191890473dbb1c4156",
+  "evidence_directory": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_e468c3_mac",
+  "cargo_lock_sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd",
+  "bazel_lock_sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29",
+  "bazel_gate_job_id": "1a2c8d935cc-49c7-27af7",
+  "commands": [
+    {
+      "name": "01-agentd-lib",
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib"
+      ]
+    },
+    {
+      "name": "02-neuron",
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron"
+      ]
+    },
+    {
+      "name": "03-learning-artifacts",
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--success-output",
+        "final"
+      ]
+    },
+    {
+      "name": "04-codex-source-build",
+      "argv": [
+        "/opt/homebrew/opt/rustup/bin/cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex"
+      ],
+      "builds_codex": true
+    },
+    {
+      "name": "05-native-turn-replay",
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "native_turn_replay",
+        "--test-threads=1"
+      ],
+      "requires_codex": true
+    },
+    {
+      "name": "06-worker-native-capture",
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "native_app_server::tests::capture_tests",
+        "--test-threads=1"
+      ]
+    }
+  ]
+}
