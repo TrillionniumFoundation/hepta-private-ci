@@ -58,6 +58,37 @@ impl AutomationStore {
         root: PathBuf,
         owner_agent_id: AgentId,
     ) -> Result<Self, AutomationError> {
+        Self::open_root_inner(
+            root,
+            owner_agent_id,
+            #[cfg(all(test, feature = "qualification-retrieval-choice"))]
+            /*capability*/
+            None,
+        )
+        .await
+    }
+
+    #[cfg(all(test, feature = "qualification-retrieval-choice"))]
+    pub(crate) async fn open_qualification_root(
+        capability: &crate::retrieval_choice_qualification::FixtureRootCapability,
+    ) -> Result<Self, AutomationError> {
+        Self::open_root_inner(
+            capability.root().to_path_buf(),
+            capability.owner().clone(),
+            Some(capability),
+        )
+        .await
+    }
+
+    async fn open_root_inner(
+        root: PathBuf,
+        owner_agent_id: AgentId,
+        #[cfg(all(test, feature = "qualification-retrieval-choice"))] capability: Option<
+            &crate::retrieval_choice_qualification::FixtureRootCapability,
+        >,
+    ) -> Result<Self, AutomationError> {
+        #[cfg(all(test, feature = "qualification-retrieval-choice"))]
+        crate::retrieval_choice_qualification::check_root(&root, &owner_agent_id, capability)?;
         create_private_directory(&root)?;
         let path = root.join(AUTOMATION_DB_FILENAME);
         let sqlite_home = AbsolutePathBuf::try_from(root).map_err(|_| AutomationError::Invalid)?;
@@ -66,6 +97,9 @@ impl AutomationStore {
             .await
             .map_err(unavailable)?;
         let initialization: Result<i64, AutomationError> = async {
+            #[cfg(all(test, feature = "qualification-retrieval-choice"))]
+            crate::retrieval_choice_qualification::check_pool(&pool, &owner_agent_id, capability)
+                .await?;
             store_open::migrate_owner(&pool, &owner_agent_id).await?;
             protect_database_file(&path)?;
             verify_store(&pool, &owner_agent_id).await?;

@@ -16,6 +16,8 @@ use std::time::Instant;
 mod failure;
 #[path = "owner_observability_latency.rs"]
 mod latency;
+#[path = "owner_observability_retry.rs"]
+mod retry;
 
 pub use failure::ArtifactOwnerFailureClassV1;
 pub use latency::ARTIFACT_OWNER_STAGE_COUNT_V1;
@@ -23,6 +25,8 @@ pub use latency::ArtifactOwnerLatencySnapshotV1;
 pub use latency::ArtifactOwnerStageV1;
 use latency::LatencyHistogramV1;
 pub use latency::stage_for_artifact_owner_action;
+pub use retry::ArtifactOwnerErrorClassificationV1;
+pub use retry::ArtifactOwnerRetryDispositionV1;
 
 const NONE_TIMESTAMP: u64 = u64::MAX;
 

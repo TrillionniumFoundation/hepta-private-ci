@@ -17,6 +17,8 @@ default = []
 # taskflow_kernel helpers. The durable production step outbox is default code
 # and remains authority-free by itself.
 taskflow-structural-qualification = []
+# Private prepare/claim fixture; this does not enable a production authority.
+qualification-retrieval-choice = ["taskflow-structural-qualification"]
 
 [lints]
 workspace = true

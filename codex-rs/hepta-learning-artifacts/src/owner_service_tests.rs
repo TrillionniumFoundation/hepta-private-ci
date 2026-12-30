@@ -748,3 +748,7 @@ mod observed;
 
 #[path = "owner_service_retained_identity_tests.rs"]
 mod retained_identity;
+
+#[cfg(unix)]
+#[path = "owner_reference_backup_service_tests.rs"]
+mod reference_backup;

@@ -372,3 +372,66 @@ mod sequence_integration;
 
 #[path = "neuron_feature_control_v2_execution_tests.rs"]
 mod execution;
+
+#[track_caller]
+fn require_step<T, E: std::fmt::Debug>(result: Result<T, E>, label: &str) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("{label}: {error:?}"),
+    }
+}
+
+fn recover_after_two_clean_reopens<B: NeuronFeatureBackendV2>(
+    fixture: &Fixture,
+    backend: &mut B,
+) -> NeuronFeatureReceiptV1 {
+    let read_closed_journals = || {
+        let capture = |name| require_step(fs::read(fixture.root.path().join(name)), name);
+        (capture("control"), capture("metrics"))
+    };
+    let (original, receipt) = {
+        let authority = fixture.authority();
+        let mut worker = fixture.worker(&authority);
+        let mut control = fixture.control();
+        fixture.assign(&mut control);
+        let owner = control.get("request").cloned();
+        let signed = fixture.signed(fixture.plan.final_use_binding());
+        let result = require_step(
+            fixture.run(&mut control, &mut worker, backend, &signed),
+            "completed feature",
+        );
+        assert_eq!(control.get("request").cloned(), owner);
+        assert_eq!(worker.metrics.recorded_sequence(), 2);
+        assert!(!result.authority.grants_any());
+        (owner, result)
+    };
+
+    let committed = read_closed_journals();
+    assert!(!committed.0.is_empty());
+    assert!(!committed.1.is_empty());
+    for _ in 0..2 {
+        {
+            let authority = fixture.authority();
+            let worker = fixture.worker(&authority);
+            let control = fixture.control();
+            let recovered = require_step(
+                recover_neuron_feature_v2(&control, &worker, &fixture.plan),
+                "joint receipt",
+            );
+            assert_eq!(recovered.as_ref(), Some(&receipt));
+            assert_eq!(worker.metrics.recorded_sequence(), 2);
+            assert_eq!(control.get("request").cloned(), original);
+        }
+        assert_eq!(read_closed_journals(), committed);
+    }
+    receipt
+}
+
+#[test]
+fn matrix_receipt_and_metrics_survive_two_clean_reopens() {
+    let fixture = Fixture::new();
+    let mut backend = MatrixBackend::default();
+    let receipt = recover_after_two_clean_reopens(&fixture, &mut backend);
+    assert_eq!(backend.calls, 1);
+    assert_eq!(receipt.drive_q24, vec![3 * Q / 4, -3 * Q / 4]);
+}

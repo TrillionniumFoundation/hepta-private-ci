@@ -50,6 +50,8 @@ mod model;
 mod native_process_wait;
 mod neural_circuit;
 mod operation_destination;
+#[cfg(all(test, feature = "qualification-retrieval-choice"))]
+mod retrieval_choice_qualification;
 mod runtime_policy;
 mod schedule_v2;
 mod scheduler;
