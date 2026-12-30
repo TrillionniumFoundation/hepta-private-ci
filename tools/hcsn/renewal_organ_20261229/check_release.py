@@ -474,6 +474,13 @@ def check():
             ar["margin_calls"] == 35286 and ar["complete_example"] == [541,541] and
             ar["incomplete_example"][0] < 0 < ar["incomplete_example"][1] and not bounded["actions"],
             "bounded fallback margins")
+    tail = records["results/tail_restore"]
+    require(tail["script"] == sha("tail_restore.py") and tail["previous"] == sha("renewal_age.py")
+            and tail["native_calls"] == tail["interpreter_calls"] == tail["cases"] == 1540
+            and tail["prior_nonpositive_denominator"] == 114 and tail["max_forecast_error"] < 1e-12
+            and tail["max_integral_gap"] < 1e-12 and tail["max_restart_gap"] < 1e-14
+            and tail["max_q24_error"] < 3e-8 and all(sum(w["q38"]) == 2**38 for w in tail["q38_examples"]),
+            "tail restoration")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and

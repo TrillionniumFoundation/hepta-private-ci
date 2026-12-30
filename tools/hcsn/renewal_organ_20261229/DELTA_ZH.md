@@ -44,3 +44,11 @@
 2. [直接概率读出](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f93ae73a44f3865c4c55be3d21e2a1bcb64802d5/tools/hcsn/integrated_operator_20261229_r2/probability_revision/REPORT_ZH.md)修正既有标签坐标错配，但在 Alice 和 Oz 上均未超过同训练池 bigram。仓库中有带 BP 的既有对照，本分支没有运行 GPU 训练。与本文的七类路由和两指令顺序保持是不同任务，不能把闭集意图准确率折算为语言模型生成能力。
 
 本次另外独立核对[上游概率报告与反例](probability_gap_ZH.md)，[复核程序](probability_gap.py)对 42 条报告行和 147 条指标记录作一致性检查，[结果](probability_gap.json)保留两个不可辨识反例。[分裂时的时间状态](renewal_age_ZH.md)给出另一个直接影响实现的结论。共享潜在距离再各自演化，与先独立重抽距离再演化，即使条件边缘一样，也会得到不同的联合风险。[复算程序](renewal_age.py)和[实测](renewal_age.json)独立于全宽骨干。
+
+## 第七次主线回读
+
+[f93ae73 至 62b3f01](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/f93ae73a44f3865c4c55be3d21e2a1bcb64802d5...62b3f0118ef7fbd921f901fb93d4c6ac2f5b3aeb)新增 38 个提交，共 186 条变动路径。按目录分为 HCSN 8 条、NDU 115 条和 WSP 63 条。下面引用上游保存的实验，本轮独立计算仅包括新列出的恢复实验。
+
+- [首次触及的逆 Mills 修复](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/62b3f0118ef7fbd921f901fb93d4c6ac2f5b3aeb/research/hcsn_continuation_20261229_r2/FIRST_PASSAGE_MILLS_ZH.md)解决极端梯度比值的有效位丢失。原版保留的 SHA-256 与本轮 count_bridge.py 锁定值相同。对照后，本轮进一步解决了条件生存概率和吸收转移积分中的另两处问题，见[极小概率恢复](TAIL_RESTORE_ZH.md)。
+- [原生补丁审查](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/62b3f0118ef7fbd921f901fb93d4c6ac2f5b3aeb/research/wsp_checkpoint_bridge_20261229_c072/NATIVE_ARTIFACT_CHAIN_INDEPENDENT_REVIEW_ZH.md)已经验证真实 checkpoint 上 Rust 补丁、错误字节拒绝和精确恢复。[选项重放](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/62b3f0118ef7fbd921f901fb93d4c6ac2f5b3aeb/research/wsp_checkpoint_bridge_20261229_c072/tokenizer_binding/TOKENIZER_BINDING_ZH.md)通过 32 行当前版本复核，但历史 GPU 输入字节未存档。[四行可达性](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/62b3f0118ef7fbd921f901fb93d4c6ac2f5b3aeb/research/wsp_checkpoint_bridge_20261229_c072/top4_support_reachability/TOP4_SUPPORT_ZH.md)在指定支持集、固定输入和预算下仍排除 31 条旧错行各自翻转的可能，最小间隔与变化上界之比为 8.20051755。上述结果不能作为新干细胞的语义提升证据。
+- [全律分块梯度](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/62b3f0118ef7fbd921f901fb93d4c6ac2f5b3aeb/research/ndu_portfolio_continuation_20261229/natural_inputs/global_law_gradient_v1/README_ZH.md)在图像、语音各四原子输入上核对一阶梯度连接。它没有实施训练更新。本轮手填权重不依赖这条梯度通路。
