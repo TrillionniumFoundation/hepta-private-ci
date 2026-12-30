@@ -28,7 +28,5 @@ CODE 指锁定研究目录，TRAIN 为三个训练压缩包所在根，BANK 为 
 
 ~~~sh
 node semantic_audit.cjs BANK > audit.replay.json
-python3 -I -B semantic_run.py CODE TRAIN SO BANK > replay.json
+python3 -I -B semantic_train.py CODE TRAIN SO BANK > replay.json
 ~~~
-
-此包首先封存独立 JS 有限域复核以及待执行的语义接入程序。独立实测只包含 semantic_audit.json，不以此声称已执行训练链。训练回执以随后单独给出的文件为准。
