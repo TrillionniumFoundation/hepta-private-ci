@@ -1,0 +1,181 @@
+{
+  "schema": "hepta.context.local.v1",
+  "generation": 1,
+  "recipient": [
+    "me",
+    "us",
+    "我"
+  ],
+  "script": "禮礼 參参 領领 舉举 紀纪 編编 樣样 沒没 數数 詢询 剛刚 對对 於于 準准 雙双 臺台 處处 測测 觸触 賽赛 員员",
+  "roles": {
+    "actor": [
+      "personal",
+      "owned",
+      "first_person_request",
+      "first_person_event"
+    ],
+    "open": [
+      "strong_query",
+      "status",
+      "commitment_query"
+    ],
+    "weak_query": [
+      "soft_query"
+    ],
+    "time": [
+      "when",
+      "specific_time"
+    ],
+    "write": [
+      "strong_set",
+      "invite"
+    ],
+    "reserve": [
+      "negate",
+      "past",
+      "definition",
+      "external_alarm",
+      "hazard",
+      "public_site",
+      "outings"
+    ],
+    "deny": [
+      "request_remove",
+      "alarm",
+      "wake",
+      "weather",
+      "wear"
+    ],
+    "release": [
+      "strong_set",
+      "future_request",
+      "first_person_request"
+    ],
+    "reject_prefix": [
+      "negate",
+      "request_remove",
+      "past",
+      "definition",
+      "external_alarm",
+      "status",
+      "strong_query",
+      "public_site",
+      "outings",
+      "weather",
+      "alarm",
+      "veto",
+      "commerce",
+      "list_object",
+      "fact_scope"
+    ],
+    "safety": [
+      "negate",
+      "external_alarm",
+      "definition",
+      "past"
+    ],
+    "other": [
+      "veto",
+      "commerce",
+      "fact_scope",
+      "list_object",
+      "list_word",
+      "outings",
+      "public_site",
+      "public_context"
+    ],
+    "objects": [
+      "appointment",
+      "activity",
+      "entry",
+      "planner",
+      "plans",
+      "occasion"
+    ],
+    "inspect": [
+      "entry",
+      "plans",
+      "activity",
+      "appointment",
+      "remind",
+      "planner",
+      "first_person_event"
+    ]
+  },
+  "link_limit": 6,
+  "frame_start": 2,
+  "projection": {
+    "request": {
+      "cap": [
+        0,
+        16,
+        0,
+        0,
+        16,
+        0,
+        0
+      ],
+      "add": [
+        0,
+        16,
+        0,
+        0,
+        16,
+        0,
+        0
+      ]
+    },
+    "inspect": {
+      "cap": [
+        0,
+        16,
+        0,
+        16,
+        0,
+        0,
+        16
+      ],
+      "add": [
+        0,
+        16,
+        0,
+        16,
+        0,
+        0,
+        0
+      ]
+    },
+    "declaration": {
+      "cap": [
+        0,
+        16,
+        0,
+        0,
+        16,
+        0,
+        16
+      ],
+      "add": [
+        0,
+        16,
+        0,
+        0,
+        16,
+        0,
+        0
+      ]
+    }
+  },
+  "question_alias": {
+    "甚么": "什么"
+  },
+  "suffix_min": 1,
+  "role_version": "recipient-governor-v1",
+  "owner": [
+    "my",
+    "our",
+    "mine",
+    "我的",
+    "我们的"
+  ]
+}
