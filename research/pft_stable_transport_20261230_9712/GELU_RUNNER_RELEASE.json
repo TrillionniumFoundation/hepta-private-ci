@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.gelu.runner_handoff.v1",
+  "source_root": "frozen_gelu_runner_20261230/",
+  "archive": {
+    "path": "frozen_gelu_runner_20261230.zip",
+    "bytes": 40627,
+    "sha256": "09c4e1d9547d2072c21544f1cd9dbaf681293a9813fa7c5f08938d85bb102d20"
+  },
+  "source_manifest": {
+    "path": "frozen_gelu_runner_20261230/GELU_RUNNER_SOURCE_MANIFEST.json",
+    "sha256": "1f21b834d3476868975c67b3ac4d7e1351ec2142e3d0235e9d2fc4c910c72bab"
+  },
+  "protocol_sha256": "28622cc2c21437353611abbbca595b77364b3d0ed7c89937ab6dc4182ebde9af",
+  "input_manifest_sha256": "d5100e2448079a733856c23e1a584c63e2b8979d19a3f0f1d186a8ce6aaf1fa4",
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "qualification_sha256": "48862ace25e4136be5b74645f2c8c43325416b52d9cb48871d7a8e291b625bab",
+  "runner_sha256": {
+    "run_gelu_protocol.py": "53f2bcb3b8def26b8de09b425399c14e151125fbc10872fb5ab3c0cfb6b4c776",
+    "replay_gelu_candidates.py": "2a47264f02930377c8f61900529ec5c38135ff9053946663b07f4b4932e04a8a",
+    "check_gelu_protocol_synthetic.py": "ddc39d93a66bd52ea0a1357db25cf89c0f5e409206254f65d49c8cc9bdb9ced9"
+  },
+  "fixed_environment": {
+    "torch": "2.13.0+cpu",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "scipy": "1.17.0 task-local prerequisite on original native host"
+  },
+  "fixed_outer_timeout_seconds": 600,
+  "fit_timeout_seconds": 240,
+  "native_timeout_seconds": 240,
+  "fit_outputs": [
+    "GELU_F64_RESULTS.json",
+    "GELU_CANDIDATES.private.npz",
+    "GELU_FIT_SEAL.json"
+  ],
+  "native_outputs": [
+    "GELU_NATIVE_RESULTS.json"
+  ],
+  "manifest_file_count": 13,
+  "total_uncompressed_file_bytes": 112141,
+  "parent_approval_of_final_source_before_actual_fit_required": false,
+  "no_real_optimization_yet": true,
+  "root_review_completed_before_actual_fit": true
+}
