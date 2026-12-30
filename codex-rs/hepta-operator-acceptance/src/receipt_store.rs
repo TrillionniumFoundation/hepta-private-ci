@@ -106,10 +106,39 @@ pub(crate) fn validate_idempotent_replay(
     challenge_sha256: &str,
     expected_signature: &SignatureBinding,
 ) -> Result<SealedAcceptance, AcceptanceError> {
+    validate_idempotent_replay_with_recovery(
+        receipt_path,
+        claim_path,
+        challenge,
+        challenge_sha256,
+        expected_signature,
+        |files| {
+            #[cfg(unix)]
+            {
+                crate::durable::recover_receipt_files(files)
+            }
+            #[cfg(not(unix))]
+            {
+                // The existing Windows write-through publication is unchanged.
+                let _ = files;
+                Ok(())
+            }
+        },
+    )
+}
+
+pub(crate) fn validate_idempotent_replay_with_recovery(
+    receipt_path: &Path,
+    claim_path: &Path,
+    challenge: &AcceptanceChallenge,
+    challenge_sha256: &str,
+    expected_signature: &SignatureBinding,
+    recover: impl FnOnce([(&Path, &[u8]); 2]) -> Result<(), AcceptanceError>,
+) -> Result<SealedAcceptance, AcceptanceError> {
     let (receipt, receipt_bytes) =
         read_canonical::<AcceptanceReceipt>(receipt_path, "acceptance receipt")?;
     validate_receipt(&receipt, challenge, challenge_sha256, expected_signature)?;
-    let (claim, _) = read_canonical::<NonceClaim>(claim_path, "nonce claim")?;
+    let (claim, claim_bytes) = read_canonical::<NonceClaim>(claim_path, "nonce claim")?;
     let expected_claim = NonceClaim {
         accepted_at_unix_seconds: receipt.accepted_at_unix_seconds,
         challenge_sha256: challenge_sha256.to_string(),
@@ -123,6 +152,9 @@ pub(crate) fn validate_idempotent_replay(
             "stored nonce claim conflicts with the exact replay",
         ));
     }
+    // Visibility is not durable publication after a failed parent sync.
+    // Both canonical records and their exact binding must pass before recovery.
+    recover([(claim_path, &claim_bytes), (receipt_path, &receipt_bytes)])?;
     Ok(SealedAcceptance {
         acceptance_receipt_path: path_string(receipt_path)?,
         acceptance_receipt_sha256: sha256(&receipt_bytes),
