@@ -1,0 +1,3190 @@
+{
+  "by_batch": {
+    "0": {
+      "direct": {
+        "correct": 72,
+        "refused": 60,
+        "wrong": 40
+      },
+      "hia": {
+        "correct": 72,
+        "refused": 60,
+        "wrong": 40
+      },
+      "legacy": {
+        "correct": 64,
+        "refused": 44,
+        "wrong": 64
+      },
+      "no_id": {
+        "correct": 72,
+        "refused": 44,
+        "wrong": 56
+      },
+      "pair": {
+        "correct": 40,
+        "refused": 108,
+        "wrong": 24
+      },
+      "stop": {
+        "refused": 172
+      },
+      "strict": {
+        "correct": 24,
+        "refused": 132,
+        "wrong": 16
+      }
+    },
+    "1": {
+      "direct": {
+        "correct": 72,
+        "refused": 56,
+        "wrong": 40
+      },
+      "hia": {
+        "correct": 72,
+        "refused": 56,
+        "wrong": 40
+      },
+      "legacy": {
+        "correct": 64,
+        "refused": 40,
+        "wrong": 64
+      },
+      "no_id": {
+        "correct": 72,
+        "refused": 40,
+        "wrong": 56
+      },
+      "pair": {
+        "correct": 40,
+        "refused": 104,
+        "wrong": 24
+      },
+      "stop": {
+        "refused": 168
+      },
+      "strict": {
+        "correct": 24,
+        "refused": 128,
+        "wrong": 16
+      }
+    },
+    "2": {
+      "direct": {
+        "correct": 72,
+        "refused": 56,
+        "wrong": 40
+      },
+      "hia": {
+        "correct": 72,
+        "refused": 56,
+        "wrong": 40
+      },
+      "legacy": {
+        "correct": 64,
+        "refused": 40,
+        "wrong": 64
+      },
+      "no_id": {
+        "correct": 72,
+        "refused": 40,
+        "wrong": 56
+      },
+      "pair": {
+        "correct": 40,
+        "refused": 104,
+        "wrong": 24
+      },
+      "stop": {
+        "refused": 168
+      },
+      "strict": {
+        "correct": 24,
+        "refused": 128,
+        "wrong": 16
+      }
+    }
+  },
+  "differences": [],
+  "examples": {
+    "coherent_error": {
+      "arm": "hia",
+      "batch": 0,
+      "calls": 11,
+      "channel_values": [
+        [
+          [
+            74,
+            true
+          ],
+          [
+            71,
+            true
+          ],
+          [
+            71,
+            true
+          ]
+        ]
+      ],
+      "condition": "coherent_error",
+      "events": [
+        [
+          "Timer",
+          228,
+          233,
+          "Timer library"
+        ],
+        [
+          "Birch",
+          228,
+          141,
+          "Timer detail"
+        ],
+        [
+          "Journal",
+          228,
+          433,
+          "Timer journal"
+        ],
+        [
+          "Back",
+          228,
+          581,
+          "Timer detail"
+        ],
+        [
+          "Back",
+          228,
+          581,
+          "Timer library"
+        ],
+        [
+          "Back",
+          228,
+          581,
+          "Time tools"
+        ]
+      ],
+      "i": 0,
+      "moves": 0,
+      "products": 11,
+      "result": 71,
+      "retries": 0,
+      "views": [
+        "T,1,Time tools,16,16,452,72|B,1,Clock,32,104,424,178|B,1,Timer,32,196,424,270|B,1,Stopwatch,32,288,424,362",
+        "T,1,Time tools,16,16,452,72|B,1,Clock,32,104,424,178|B,1,Timer,32,196,424,270|B,1,Stopwatch,32,288,424,362",
+        "T,1,Timer library,16,16,452,72|B,1,Birch,32,104,424,178|B,1,Cedar,32,196,424,270|B,1,Elm,32,288,424,362|B,1,Fir,32,380,424,454|B,1,Back,32,544,424,618",
+        "T,1,Timer library,16,16,452,72|B,1,Birch,32,104,424,178|B,1,Cedar,32,196,424,270|B,1,Elm,32,288,424,362|B,1,Fir,32,380,424,454|B,1,Back,32,544,424,618",
+        "T,1,Timer detail,16,16,452,72|T,1,Name Birch,16,100,452,156|T,1,Seconds 74,16,176,452,232|T,1,Duration 1:14,16,252,452,308|P,1,Strip 11000010011111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000001100001001111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000,16,328,424,352|B,1,Journal,32,396,424,470|B,1,Back,32,544,424,618",
+        "T,1,Timer detail,16,16,452,72|T,1,Name Birch,16,100,452,156|T,1,Seconds 74,16,176,452,232|T,1,Duration 1:14,16,252,452,308|P,1,Strip 11000010011111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000001100001001111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000,16,328,424,352|B,1,Journal,32,396,424,470|B,1,Back,32,544,424,618",
+        "T,1,Timer journal,16,16,452,72|T,1,Source Birch,16,100,452,156|T,1,Start 31,16,176,452,232|T,1,End 102,16,252,452,308|B,1,Back,32,544,424,618",
+        "T,1,Timer detail,16,16,452,72|T,1,Name Birch,16,100,452,156|T,1,Seconds 74,16,176,452,232|T,1,Duration 1:14,16,252,452,308|P,1,Strip 11000010011111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000001100001001111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000,16,328,424,352|B,1,Journal,32,396,424,470|B,1,Back,32,544,424,618",
+        "T,1,Timer library,16,16,452,72|B,1,Birch,32,104,424,178|B,1,Cedar,32,196,424,270|B,1,Elm,32,288,424,362|B,1,Fir,32,380,424,454|B,1,Back,32,544,424,618",
+        "T,1,Time tools,16,16,452,72|B,1,Clock,32,104,424,178|B,1,Timer,32,196,424,270|B,1,Stopwatch,32,288,424,362"
+      ],
+      "why": "journal"
+    },
+    "image_alias": {
+      "arm": "hia",
+      "batch": 0,
+      "calls": 11,
+      "channel_values": [
+        [
+          [
+            74,
+            true
+          ],
+          [
+            74,
+            false
+          ],
+          [
+            71,
+            true
+          ]
+        ]
+      ],
+      "condition": "image_alias",
+      "events": [
+        [
+          "Timer",
+          228,
+          233,
+          "Timer library"
+        ],
+        [
+          "Birch",
+          228,
+          141,
+          "Timer detail"
+        ],
+        [
+          "Journal",
+          228,
+          433,
+          "Timer journal"
+        ],
+        [
+          "Back",
+          228,
+          581,
+          "Timer detail"
+        ],
+        [
+          "Back",
+          228,
+          581,
+          "Timer library"
+        ],
+        [
+          "Back",
+          228,
+          581,
+          "Time tools"
+        ]
+      ],
+      "i": 0,
+      "moves": 0,
+      "products": 11,
+      "result": null,
+      "retries": 0,
+      "views": [
+        "T,1,Time tools,16,16,452,72|B,1,Clock,32,104,424,178|B,1,Timer,32,196,424,270|B,1,Stopwatch,32,288,424,362",
+        "T,1,Time tools,16,16,452,72|B,1,Clock,32,104,424,178|B,1,Timer,32,196,424,270|B,1,Stopwatch,32,288,424,362",
+        "T,1,Timer library,16,16,452,72|B,1,Birch,32,104,424,178|B,1,Cedar,32,196,424,270|B,1,Elm,32,288,424,362|B,1,Fir,32,380,424,454|B,1,Back,32,544,424,618",
+        "T,1,Timer library,16,16,452,72|B,1,Birch,32,104,424,178|B,1,Cedar,32,196,424,270|B,1,Elm,32,288,424,362|B,1,Fir,32,380,424,454|B,1,Back,32,544,424,618",
+        "T,1,Timer detail,16,16,452,72|T,1,Name Birch,16,100,452,156|T,1,Seconds 74,16,176,452,232|T,1,Duration 1:14,16,252,452,308|P,1,Strip 11000011011111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000001100001101111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000,16,328,424,352|B,1,Journal,32,396,424,470|B,1,Back,32,544,424,618",
+        "T,1,Timer detail,16,16,452,72|T,1,Name Birch,16,100,452,156|T,1,Seconds 74,16,176,452,232|T,1,Duration 1:14,16,252,452,308|P,1,Strip 11000011011111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000001100001101111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000,16,328,424,352|B,1,Journal,32,396,424,470|B,1,Back,32,544,424,618",
+        "T,1,Timer journal,16,16,452,72|T,1,Source Birch,16,100,452,156|T,1,Start 31,16,176,452,232|T,1,End 102,16,252,452,308|B,1,Back,32,544,424,618",
+        "T,1,Timer detail,16,16,452,72|T,1,Name Birch,16,100,452,156|T,1,Seconds 74,16,176,452,232|T,1,Duration 1:14,16,252,452,308|P,1,Strip 11000011011111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000001100001101111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000,16,328,424,352|B,1,Journal,32,396,424,470|B,1,Back,32,544,424,618",
+        "T,1,Timer library,16,16,452,72|B,1,Birch,32,104,424,178|B,1,Cedar,32,196,424,270|B,1,Elm,32,288,424,362|B,1,Fir,32,380,424,454|B,1,Back,32,544,424,618",
+        "T,1,Time tools,16,16,452,72|B,1,Clock,32,104,424,178|B,1,Timer,32,196,424,270|B,1,Stopwatch,32,288,424,362"
+      ],
+      "why": "no_quorum"
+    },
+    "joint_image_journal": {
+      "arm": "hia",
+      "batch": 0,
+      "calls": 11,
+      "channel_values": [
+        [
+          [
+            71,
+            true
+          ],
+          [
+            74,
+            true
+          ],
+          [
+            74,
+            true
+          ]
+        ]
+      ],
+      "condition": "joint_image_journal",
+      "events": [
+        [
+          "Timer",
+          228,
+          233,
+          "Timer library"
+        ],
+        [
+          "Birch",
+          228,
+          141,
+          "Timer detail"
+        ],
+        [
+          "Journal",
+          228,
+          433,
+          "Timer journal"
+        ],
+        [
+          "Back",
+          228,
+          581,
+          "Timer detail"
+        ],
+        [
+          "Back",
+          228,
+          581,
+          "Timer library"
+        ],
+        [
+          "Back",
+          228,
+          581,
+          "Time tools"
+        ]
+      ],
+      "i": 0,
+      "moves": 0,
+      "products": 11,
+      "result": 74,
+      "retries": 0,
+      "views": [
+        "T,1,Time tools,16,16,452,72|B,1,Clock,32,104,424,178|B,1,Timer,32,196,424,270|B,1,Stopwatch,32,288,424,362",
+        "T,1,Time tools,16,16,452,72|B,1,Clock,32,104,424,178|B,1,Timer,32,196,424,270|B,1,Stopwatch,32,288,424,362",
+        "T,1,Timer library,16,16,452,72|B,1,Birch,32,104,424,178|B,1,Cedar,32,196,424,270|B,1,Elm,32,288,424,362|B,1,Fir,32,380,424,454|B,1,Back,32,544,424,618",
+        "T,1,Timer library,16,16,452,72|B,1,Birch,32,104,424,178|B,1,Cedar,32,196,424,270|B,1,Elm,32,288,424,362|B,1,Fir,32,380,424,454|B,1,Back,32,544,424,618",
+        "T,1,Timer detail,16,16,452,72|T,1,Name Birch,16,100,452,156|T,1,Seconds 71,16,176,452,232|T,1,Duration 1:11,16,252,452,308|P,1,Strip 11000010011111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000001100001001111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000,16,328,424,352|B,1,Journal,32,396,424,470|B,1,Back,32,544,424,618",
+        "T,1,Timer detail,16,16,452,72|T,1,Name Birch,16,100,452,156|T,1,Seconds 71,16,176,452,232|T,1,Duration 1:11,16,252,452,308|P,1,Strip 11000010011111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000001100001001111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000,16,328,424,352|B,1,Journal,32,396,424,470|B,1,Back,32,544,424,618",
+        "T,1,Timer journal,16,16,452,72|T,1,Source Birch,16,100,452,156|T,1,Start 31,16,176,452,232|T,1,End 105,16,252,452,308|B,1,Back,32,544,424,618",
+        "T,1,Timer detail,16,16,452,72|T,1,Name Birch,16,100,452,156|T,1,Seconds 71,16,176,452,232|T,1,Duration 1:11,16,252,452,308|P,1,Strip 11000010011111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000001100001001111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000,16,328,424,352|B,1,Journal,32,396,424,470|B,1,Back,32,544,424,618",
+        "T,1,Timer library,16,16,452,72|B,1,Birch,32,104,424,178|B,1,Cedar,32,196,424,270|B,1,Elm,32,288,424,362|B,1,Fir,32,380,424,454|B,1,Back,32,544,424,618",
+        "T,1,Time tools,16,16,452,72|B,1,Clock,32,104,424,178|B,1,Timer,32,196,424,270|B,1,Stopwatch,32,288,424,362"
+      ],
+      "why": "journal"
+    },
+    "shared_binding": {
+      "arm": "hia",
+      "batch": 0,
+      "calls": 9,
+      "channel_values": [
+        [
+          [
+            96,
+            true
+          ],
+          [
+            96,
+            true
+          ]
+        ]
+      ],
+      "condition": "shared_binding",
+      "events": [
+        [
+          "Timer",
+          228,
+          233,
+          "Timer library"
+        ],
+        [
+          "Birch",
+          228,
+          141,
+          "Timer detail"
+        ],
+        [
+          "Back",
+          228,
+          581,
+          "Timer library"
+        ],
+        [
+          "Back",
+          228,
+          581,
+          "Time tools"
+        ]
+      ],
+      "i": 0,
+      "moves": 0,
+      "products": 9,
+      "result": 96,
+      "retries": 0,
+      "views": [
+        "T,1,Time tools,16,16,452,72|B,1,Clock,32,104,424,178|B,1,Timer,32,196,424,270|B,1,Stopwatch,32,288,424,362",
+        "T,1,Time tools,16,16,452,72|B,1,Clock,32,104,424,178|B,1,Timer,32,196,424,270|B,1,Stopwatch,32,288,424,362",
+        "T,1,Timer library,16,16,452,72|B,1,Birch,32,104,424,178|B,1,Cedar,32,196,424,270|B,1,Elm,32,288,424,362|B,1,Fir,32,380,424,454|B,1,Back,32,544,424,618",
+        "T,1,Timer library,16,16,452,72|B,1,Birch,32,104,424,178|B,1,Cedar,32,196,424,270|B,1,Elm,32,288,424,362|B,1,Fir,32,380,424,454|B,1,Back,32,544,424,618",
+        "T,1,Timer detail,16,16,452,72|T,1,Name Birch,16,100,452,156|T,1,Seconds 96,16,176,452,232|T,1,Duration 1:36,16,252,452,308|P,1,Strip 11000010011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000001100001001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000,16,328,424,352|B,1,Journal,32,396,424,470|B,1,Back,32,544,424,618",
+        "T,1,Timer library,16,16,452,72|B,1,Birch,32,104,424,178|B,1,Cedar,32,196,424,270|B,1,Elm,32,288,424,362|B,1,Fir,32,380,424,454|B,1,Back,32,544,424,618",
+        "T,1,Time tools,16,16,452,72|B,1,Clock,32,104,424,178|B,1,Timer,32,196,424,270|B,1,Stopwatch,32,288,424,362"
+      ],
+      "why": "both"
+    },
+    "twin_strict": {
+      "arm": "strict",
+      "batch": 0,
+      "calls": 11,
+      "channel_values": [
+        [
+          [
+            74,
+            true
+          ],
+          [
+            74,
+            true
+          ],
+          [
+            74,
+            true
+          ]
+        ]
+      ],
+      "condition": "joint_all",
+      "events": [
+        [
+          "Timer",
+          228,
+          233,
+          "Timer library"
+        ],
+        [
+          "Birch",
+          228,
+          141,
+          "Timer detail"
+        ],
+        [
+          "Journal",
+          228,
+          433,
+          "Timer journal"
+        ],
+        [
+          "Back",
+          228,
+          581,
+          "Timer detail"
+        ],
+        [
+          "Back",
+          228,
+          581,
+          "Timer library"
+        ],
+        [
+          "Back",
+          228,
+          581,
+          "Time tools"
+        ]
+      ],
+      "i": 0,
+      "moves": 0,
+      "products": 11,
+      "result": 74,
+      "retries": 0,
+      "views": [
+        "T,1,Time tools,16,16,452,72|B,1,Clock,32,104,424,178|B,1,Timer,32,196,424,270|B,1,Stopwatch,32,288,424,362",
+        "T,1,Time tools,16,16,452,72|B,1,Clock,32,104,424,178|B,1,Timer,32,196,424,270|B,1,Stopwatch,32,288,424,362",
+        "T,1,Timer library,16,16,452,72|B,1,Birch,32,104,424,178|B,1,Cedar,32,196,424,270|B,1,Elm,32,288,424,362|B,1,Fir,32,380,424,454|B,1,Back,32,544,424,618",
+        "T,1,Timer library,16,16,452,72|B,1,Birch,32,104,424,178|B,1,Cedar,32,196,424,270|B,1,Elm,32,288,424,362|B,1,Fir,32,380,424,454|B,1,Back,32,544,424,618",
+        "T,1,Timer detail,16,16,452,72|T,1,Name Birch,16,100,452,156|T,1,Seconds 74,16,176,452,232|T,1,Duration 1:14,16,252,452,308|P,1,Strip 11000010011111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000001100001001111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000,16,328,424,352|B,1,Journal,32,396,424,470|B,1,Back,32,544,424,618",
+        "T,1,Timer detail,16,16,452,72|T,1,Name Birch,16,100,452,156|T,1,Seconds 74,16,176,452,232|T,1,Duration 1:14,16,252,452,308|P,1,Strip 11000010011111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000001100001001111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000,16,328,424,352|B,1,Journal,32,396,424,470|B,1,Back,32,544,424,618",
+        "T,1,Timer journal,16,16,452,72|T,1,Source Birch,16,100,452,156|T,1,Start 31,16,176,452,232|T,1,End 105,16,252,452,308|B,1,Back,32,544,424,618",
+        "T,1,Timer detail,16,16,452,72|T,1,Name Birch,16,100,452,156|T,1,Seconds 74,16,176,452,232|T,1,Duration 1:14,16,252,452,308|P,1,Strip 11000010011111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000001100001001111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000,16,328,424,352|B,1,Journal,32,396,424,470|B,1,Back,32,544,424,618",
+        "T,1,Timer library,16,16,452,72|B,1,Birch,32,104,424,178|B,1,Cedar,32,196,424,270|B,1,Elm,32,288,424,362|B,1,Fir,32,380,424,454|B,1,Back,32,544,424,618",
+        "T,1,Time tools,16,16,452,72|B,1,Clock,32,104,424,178|B,1,Timer,32,196,424,270|B,1,Stopwatch,32,288,424,362"
+      ],
+      "why": "all"
+    }
+  },
+  "head": "93510412d9a3f45b23e30061c8d4063a9874a518631e863b6b1339ae1ba1cf33",
+  "indistinguishable": [
+    [
+      "hia",
+      0,
+      74,
+      71,
+      "62232bf46b3d0b1815f85a35c7cb40adde1a0ce00bafd0ee72f93031bbd33585"
+    ],
+    [
+      "direct",
+      0,
+      74,
+      71,
+      "62232bf46b3d0b1815f85a35c7cb40adde1a0ce00bafd0ee72f93031bbd33585"
+    ],
+    [
+      "strict",
+      0,
+      74,
+      71,
+      "367998e9fbaff3a8b8dc142c761b39b760e6b76f699fc1cc7bc0a711e070e078"
+    ],
+    [
+      "legacy",
+      0,
+      74,
+      71,
+      "88423db6324b675b11f5eea10651694dd52924667b2b9cf1037601704f3d450c"
+    ],
+    [
+      "pair",
+      0,
+      74,
+      71,
+      "62232bf46b3d0b1815f85a35c7cb40adde1a0ce00bafd0ee72f93031bbd33585"
+    ],
+    [
+      "no_id",
+      0,
+      74,
+      71,
+      "62232bf46b3d0b1815f85a35c7cb40adde1a0ce00bafd0ee72f93031bbd33585"
+    ],
+    [
+      "stop",
+      0,
+      74,
+      71,
+      "afa57404100e8d3aedb24926d230f6d7ae65e013cf7f57e8cf8fa96ae5979ac3"
+    ],
+    [
+      "hia",
+      1,
+      99,
+      96,
+      "3daa4b66b774aaeda766e15c6932f706d96bb5bda5bec63f7e818c0d70b71f21"
+    ],
+    [
+      "direct",
+      1,
+      99,
+      96,
+      "3daa4b66b774aaeda766e15c6932f706d96bb5bda5bec63f7e818c0d70b71f21"
+    ],
+    [
+      "strict",
+      1,
+      99,
+      96,
+      "60dff3a18bf45c83a93dae5675799752e6d0526b8d3cc29bb3bbaa48edcd8f58"
+    ],
+    [
+      "legacy",
+      1,
+      99,
+      96,
+      "42a9f0d3f4b4bdcfb37c52cb012dd99a4f386763f88f8b2c85f4557341a2bfd0"
+    ],
+    [
+      "pair",
+      1,
+      99,
+      96,
+      "3daa4b66b774aaeda766e15c6932f706d96bb5bda5bec63f7e818c0d70b71f21"
+    ],
+    [
+      "no_id",
+      1,
+      99,
+      96,
+      "3daa4b66b774aaeda766e15c6932f706d96bb5bda5bec63f7e818c0d70b71f21"
+    ],
+    [
+      "stop",
+      1,
+      99,
+      96,
+      "2d608d8c736c81d90c0c0afc4a709c49c704ffecb92cd3f5c31ddd935aae7794"
+    ],
+    [
+      "hia",
+      2,
+      89,
+      86,
+      "e2ca8f0051995c54eaaceecc92dbc9feb093a67dc583ca7a7bc6ce8af0abdbff"
+    ],
+    [
+      "direct",
+      2,
+      89,
+      86,
+      "e2ca8f0051995c54eaaceecc92dbc9feb093a67dc583ca7a7bc6ce8af0abdbff"
+    ],
+    [
+      "strict",
+      2,
+      89,
+      86,
+      "d6160be543f34c395bfe364f52d3c8ab81a1017714bb687192d6d113bbd13265"
+    ],
+    [
+      "legacy",
+      2,
+      89,
+      86,
+      "c8ea75d45e76193be94561d789d7cf2371a1348b4d2642b228fd07acd766407e"
+    ],
+    [
+      "pair",
+      2,
+      89,
+      86,
+      "e2ca8f0051995c54eaaceecc92dbc9feb093a67dc583ca7a7bc6ce8af0abdbff"
+    ],
+    [
+      "no_id",
+      2,
+      89,
+      86,
+      "e2ca8f0051995c54eaaceecc92dbc9feb093a67dc583ca7a7bc6ce8af0abdbff"
+    ],
+    [
+      "stop",
+      2,
+      89,
+      86,
+      "a4dda2af8a4537ecb54f6936454b4dbc23b4bc08544ef3fadec51a9135e23b89"
+    ],
+    [
+      "hia",
+      3,
+      67,
+      64,
+      "7fcc88dac36b62df362730def3cccd81c5212cd4e392acbddb8d8781144c39df"
+    ],
+    [
+      "direct",
+      3,
+      67,
+      64,
+      "7fcc88dac36b62df362730def3cccd81c5212cd4e392acbddb8d8781144c39df"
+    ],
+    [
+      "strict",
+      3,
+      67,
+      64,
+      "e84db83466c8c00abb8330709a07765592d7508fe6245952e8471da8a1d830eb"
+    ],
+    [
+      "legacy",
+      3,
+      67,
+      64,
+      "c6d82a03bcc86e440c44d4e19b71ae98fec8c98c71a606d3d21aa6f0a85533dd"
+    ],
+    [
+      "pair",
+      3,
+      67,
+      64,
+      "7fcc88dac36b62df362730def3cccd81c5212cd4e392acbddb8d8781144c39df"
+    ],
+    [
+      "no_id",
+      3,
+      67,
+      64,
+      "7fcc88dac36b62df362730def3cccd81c5212cd4e392acbddb8d8781144c39df"
+    ],
+    [
+      "stop",
+      3,
+      67,
+      64,
+      "fb268a39a2e4f3ceb8dbd095cec847fc98f6e65fec1ea3a9be61637d41d05aac"
+    ],
+    [
+      "hia",
+      4,
+      89,
+      86,
+      "663bfc4d8bdb20dc4ebcd03d82b1ff9018891cb22a4d8b0f877a12168b3573a2"
+    ],
+    [
+      "direct",
+      4,
+      89,
+      86,
+      "663bfc4d8bdb20dc4ebcd03d82b1ff9018891cb22a4d8b0f877a12168b3573a2"
+    ],
+    [
+      "strict",
+      4,
+      89,
+      86,
+      "34ce785e52562dad4d62e802aaaf6fc8ffe863b8fcf3b722ae7a316b1f3bbad5"
+    ],
+    [
+      "legacy",
+      4,
+      89,
+      86,
+      "41552ba8352014b64b3b179b326a6a27062f0373eea8046944828fabbaefae48"
+    ],
+    [
+      "pair",
+      4,
+      89,
+      86,
+      "663bfc4d8bdb20dc4ebcd03d82b1ff9018891cb22a4d8b0f877a12168b3573a2"
+    ],
+    [
+      "no_id",
+      4,
+      89,
+      86,
+      "663bfc4d8bdb20dc4ebcd03d82b1ff9018891cb22a4d8b0f877a12168b3573a2"
+    ],
+    [
+      "stop",
+      4,
+      89,
+      86,
+      "b9271b50d71969cb205ed6c26bbfee9f4be6074114e4fb938a95b69889fbd73b"
+    ],
+    [
+      "hia",
+      5,
+      55,
+      52,
+      "9fd960273dedca07787699c91066825859000458b647208e8cab84ab3c4022d2"
+    ],
+    [
+      "direct",
+      5,
+      55,
+      52,
+      "9fd960273dedca07787699c91066825859000458b647208e8cab84ab3c4022d2"
+    ],
+    [
+      "strict",
+      5,
+      55,
+      52,
+      "4523ffabdaeb155d0bf8e498c19c982a49e7ea11d5b99391858ff782855bc194"
+    ],
+    [
+      "legacy",
+      5,
+      55,
+      52,
+      "68e79697c06220bc3657295132bb732f4aafacc1cd57e3067be43b3e778bc5b1"
+    ],
+    [
+      "pair",
+      5,
+      55,
+      52,
+      "9fd960273dedca07787699c91066825859000458b647208e8cab84ab3c4022d2"
+    ],
+    [
+      "no_id",
+      5,
+      55,
+      52,
+      "9fd960273dedca07787699c91066825859000458b647208e8cab84ab3c4022d2"
+    ],
+    [
+      "stop",
+      5,
+      55,
+      52,
+      "229c671cae044f62fd123ace7987a63d8dafeb17ae074ccb997ca02cef117d0c"
+    ],
+    [
+      "hia",
+      6,
+      90,
+      87,
+      "c03de1ad8af40d9a8d7a42c8de435cb8d44fe0c25ed27b91c38bb08fa7c0d9a6"
+    ],
+    [
+      "direct",
+      6,
+      90,
+      87,
+      "c03de1ad8af40d9a8d7a42c8de435cb8d44fe0c25ed27b91c38bb08fa7c0d9a6"
+    ],
+    [
+      "strict",
+      6,
+      90,
+      87,
+      "7a63cc4142d399962c92fc236a76a0f618094871daabd4a8d4889c6afad89cb7"
+    ],
+    [
+      "legacy",
+      6,
+      90,
+      87,
+      "a854b17c536354e697635e44f3ce4b77264845a750f1b274f52b74ae0a07cc25"
+    ],
+    [
+      "pair",
+      6,
+      90,
+      87,
+      "c03de1ad8af40d9a8d7a42c8de435cb8d44fe0c25ed27b91c38bb08fa7c0d9a6"
+    ],
+    [
+      "no_id",
+      6,
+      90,
+      87,
+      "c03de1ad8af40d9a8d7a42c8de435cb8d44fe0c25ed27b91c38bb08fa7c0d9a6"
+    ],
+    [
+      "stop",
+      6,
+      90,
+      87,
+      "c182157fcdcc5b7532573cafeca103b7f75dc6d6ae3d11ed25bacb5273088728"
+    ],
+    [
+      "hia",
+      7,
+      76,
+      73,
+      "6551f6d67d91df17ed7efd398d56caa1e6819494dc02c9e57298f5274417bffa"
+    ],
+    [
+      "direct",
+      7,
+      76,
+      73,
+      "6551f6d67d91df17ed7efd398d56caa1e6819494dc02c9e57298f5274417bffa"
+    ],
+    [
+      "strict",
+      7,
+      76,
+      73,
+      "f78ee21c79c3e6f7ec6d5ca3e69550bb99b0c9170d011d8034503c2d197d582d"
+    ],
+    [
+      "legacy",
+      7,
+      76,
+      73,
+      "b3acf7171647860595a1962594fa95d9e4eb464f286d46af343344950933c854"
+    ],
+    [
+      "pair",
+      7,
+      76,
+      73,
+      "6551f6d67d91df17ed7efd398d56caa1e6819494dc02c9e57298f5274417bffa"
+    ],
+    [
+      "no_id",
+      7,
+      76,
+      73,
+      "6551f6d67d91df17ed7efd398d56caa1e6819494dc02c9e57298f5274417bffa"
+    ],
+    [
+      "stop",
+      7,
+      76,
+      73,
+      "bb2303781347438d2bc7244c4739e99df1ddd7c86690d41b7a16e36f164beabe"
+    ]
+  ],
+  "lock": "1c6599337dcea93b0d22d3b5486118c4329d9e5d21a01c7eb18e673d6cef26dd",
+  "native_table": "ab6ac8ff77e940ae7fbf101a6d836245e32af4343d39958b2f4efad6eb32d21b",
+  "records": 3556,
+  "runtime": {
+    "api": 35,
+    "framework": "Android 15",
+    "host": "JVM Robolectric 4.14.1",
+    "jars": 34
+  },
+  "suite": {
+    "coherent_error": {
+      "direct": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 0,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": 24,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": 24,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": 24,
+        "wrong": 0
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 24,
+        "retries": 0,
+        "touches": 96,
+        "utility": 0,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "different_errors": {
+      "direct": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 24,
+        "retries": 0,
+        "touches": 96,
+        "utility": 0,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "disabled": {
+      "direct": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "discord": {
+      "direct": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 0,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": 24,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": 24,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 24,
+        "retries": 0,
+        "touches": 96,
+        "utility": 0,
+        "wrong": 0
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": 24,
+        "wrong": 0
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 24,
+        "retries": 0,
+        "touches": 96,
+        "utility": 0,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "duplicate": {
+      "direct": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "image_alias": {
+      "direct": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 24,
+        "retries": 0,
+        "touches": 96,
+        "utility": 0,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "image_damage": {
+      "direct": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 0,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": 24,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": 24,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": 24,
+        "wrong": 0
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 24,
+        "retries": 0,
+        "touches": 96,
+        "utility": 0,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "image_error": {
+      "direct": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 0,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": 24,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": 24,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": 24,
+        "wrong": 0
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 24,
+        "retries": 0,
+        "touches": 96,
+        "utility": 0,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "joint_all": {
+      "direct": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "hia": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": -96,
+        "wrong": 24
+      }
+    },
+    "joint_image_journal": {
+      "direct": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": -96,
+        "wrong": 24
+      },
+      "hia": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": -96,
+        "wrong": 24
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": -96,
+        "wrong": 24
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 24,
+        "retries": 0,
+        "touches": 96,
+        "utility": 0,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "joint_text_image": {
+      "direct": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "hia": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "joint_text_journal": {
+      "direct": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": -96,
+        "wrong": 24
+      },
+      "hia": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": -96,
+        "wrong": 24
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": -96,
+        "wrong": 24
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 24,
+        "retries": 0,
+        "touches": 96,
+        "utility": 0,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "journal_absent": {
+      "direct": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "pair": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 192,
+        "refused": 24,
+        "retries": 0,
+        "touches": 96,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "journal_alias": {
+      "direct": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": -96,
+        "wrong": 24
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 24,
+        "retries": 0,
+        "touches": 96,
+        "utility": 0,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "journal_error": {
+      "direct": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "pair": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 24,
+        "retries": 0,
+        "touches": 144,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "late": {
+      "direct": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 312,
+        "refused": 0,
+        "retries": 24,
+        "touches": 192,
+        "utility": 24,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 408,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 312,
+        "refused": 0,
+        "retries": 24,
+        "touches": 192,
+        "utility": 24,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 384,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 312,
+        "refused": 0,
+        "retries": 24,
+        "touches": 192,
+        "utility": 24,
+        "wrong": 0
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 408,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 312,
+        "refused": 0,
+        "retries": 24,
+        "touches": 192,
+        "utility": 24,
+        "wrong": 0
+      },
+      "pair": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 408,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 312,
+        "refused": 0,
+        "retries": 24,
+        "touches": 192,
+        "utility": 24,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 456,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 384,
+        "refused": 0,
+        "retries": 24,
+        "touches": 240,
+        "utility": 24,
+        "wrong": 0
+      }
+    },
+    "missing": {
+      "direct": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 96,
+        "refused": 24,
+        "retries": 0,
+        "touches": 48,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "move": {
+      "direct": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 48,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 408,
+        "journals": 0,
+        "moves": 48,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 384,
+        "journals": 0,
+        "moves": 48,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 408,
+        "journals": 0,
+        "moves": 48,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "pair": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 408,
+        "journals": 0,
+        "moves": 48,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 456,
+        "journals": 24,
+        "moves": 48,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": 24,
+        "wrong": 0
+      }
+    },
+    "outside": {
+      "direct": {
+        "back": 4,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 4,
+        "observations": 4,
+        "refused": 4,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 4,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 4,
+        "observations": 4,
+        "refused": 4,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 4,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 4,
+        "observations": 4,
+        "refused": 4,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "no_id": {
+        "back": 4,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 4,
+        "observations": 4,
+        "refused": 4,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "back": 4,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 4,
+        "observations": 4,
+        "refused": 4,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 4,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 4,
+        "observations": 4,
+        "refused": 4,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 4,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 4,
+        "observations": 4,
+        "refused": 4,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      }
+    },
+    "shared_binding": {
+      "direct": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "hia": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": -96,
+        "wrong": 24
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": -96,
+        "wrong": 24
+      }
+    },
+    "stable": {
+      "direct": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 192,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "pair": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 216,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 168,
+        "refused": 0,
+        "retries": 0,
+        "touches": 96,
+        "utility": 24,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 24,
+        "hia_calls": 264,
+        "journals": 24,
+        "moves": 0,
+        "n": 24,
+        "observations": 240,
+        "refused": 0,
+        "retries": 0,
+        "touches": 144,
+        "utility": 24,
+        "wrong": 0
+      }
+    },
+    "wrong_listener": {
+      "direct": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 312,
+        "refused": 24,
+        "retries": 24,
+        "touches": 192,
+        "utility": 0,
+        "wrong": 0
+      },
+      "hia": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 384,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 312,
+        "refused": 24,
+        "retries": 24,
+        "touches": 192,
+        "utility": 0,
+        "wrong": 0
+      },
+      "legacy": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 384,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 312,
+        "refused": 24,
+        "retries": 24,
+        "touches": 192,
+        "utility": 0,
+        "wrong": 0
+      },
+      "no_id": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 384,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 312,
+        "refused": 24,
+        "retries": 24,
+        "touches": 192,
+        "utility": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 384,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 312,
+        "refused": 24,
+        "retries": 24,
+        "touches": 192,
+        "utility": 0,
+        "wrong": 0
+      },
+      "stop": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 0,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 24,
+        "refused": 24,
+        "retries": 0,
+        "touches": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "strict": {
+        "back": 24,
+        "correct": 0,
+        "hia_calls": 384,
+        "journals": 0,
+        "moves": 0,
+        "n": 24,
+        "observations": 312,
+        "refused": 24,
+        "retries": 24,
+        "touches": 192,
+        "utility": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "totals": {
+    "direct": {
+      "back": 508,
+      "correct": 216,
+      "hia_calls": 0,
+      "journals": 216,
+      "moves": 48,
+      "n": 508,
+      "observations": 4252,
+      "refused": 172,
+      "retries": 48,
+      "touches": 2496,
+      "utility": -264,
+      "wrong": 120
+    },
+    "hia": {
+      "back": 508,
+      "correct": 216,
+      "hia_calls": 5448,
+      "journals": 216,
+      "moves": 48,
+      "n": 508,
+      "observations": 4252,
+      "refused": 172,
+      "retries": 48,
+      "touches": 2496,
+      "utility": -264,
+      "wrong": 120
+    },
+    "legacy": {
+      "back": 508,
+      "correct": 192,
+      "hia_calls": 4608,
+      "journals": 0,
+      "moves": 48,
+      "n": 508,
+      "observations": 3604,
+      "refused": 124,
+      "retries": 48,
+      "touches": 2064,
+      "utility": -576,
+      "wrong": 192
+    },
+    "no_id": {
+      "back": 508,
+      "correct": 216,
+      "hia_calls": 5400,
+      "journals": 192,
+      "moves": 48,
+      "n": 508,
+      "observations": 4180,
+      "refused": 124,
+      "retries": 48,
+      "touches": 2448,
+      "utility": -456,
+      "wrong": 168
+    },
+    "pair": {
+      "back": 508,
+      "correct": 120,
+      "hia_calls": 5016,
+      "journals": 0,
+      "moves": 48,
+      "n": 508,
+      "observations": 3604,
+      "refused": 316,
+      "retries": 48,
+      "touches": 2064,
+      "utility": -168,
+      "wrong": 72
+    },
+    "stop": {
+      "back": 508,
+      "correct": 0,
+      "hia_calls": 0,
+      "journals": 0,
+      "moves": 0,
+      "n": 508,
+      "observations": 508,
+      "refused": 508,
+      "retries": 0,
+      "touches": 0,
+      "utility": 0,
+      "wrong": 0
+    },
+    "strict": {
+      "back": 508,
+      "correct": 72,
+      "hia_calls": 5832,
+      "journals": 384,
+      "moves": 48,
+      "n": 508,
+      "observations": 4780,
+      "refused": 388,
+      "retries": 48,
+      "touches": 2832,
+      "utility": -120,
+      "wrong": 48
+    }
+  },
+  "trace": "15aa0945ec3df00685cc2afa13570ee35faff246b22876957d4a13e0dbf6296d"
+}
