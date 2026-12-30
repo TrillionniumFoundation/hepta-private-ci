@@ -1,0 +1,142 @@
+{
+  "candidate": {
+    "bytes": 1243,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/finite_census_interval_source_v2/SOURCE_CANDIDATE_V2.json",
+    "sha256": "f7e9ec8058f455eda8e327874034eb3aa657996131ee997aa4d8e146bf82c863"
+  },
+  "checks": [
+    {
+      "finding": "V2 PROFILE_WORDS delta/rho/lambda/beta/M/rate match the pinned original choice_contract.py six-word tuple in the same order; the rational V1 is preserved as a distinct unexecuted target.",
+      "id": "D01",
+      "result": "PASS_SOURCE",
+      "scope": "exact target identity"
+    },
+    {
+      "finding": "All six fixed dyadic parameters lie on Q=2^256; imports decode words using the unchanged recorded_binary64 function, require point intervals for rho/lambda/beta and exact delta=1,M=4,rate=1/32. No new floating conversion is inserted into the arithmetic.",
+      "id": "D02",
+      "result": "PASS_SOURCE",
+      "scope": "fixed-grid constants"
+    },
+    {
+      "finding": "h=(1+rho)u+lambda logcosh u, slope [1+rho-lambda,1+rho+lambda] and risk beta share the same exact word constants. Positivity and monotone inverse containment from V1 remain valid. rho=4lambda and rho-lambda>3/200 give the closed-box margin used in the amended proof.",
+      "id": "D03",
+      "result": "PASS_PAPER",
+      "scope": "implicit map and derivative"
+    },
+    {
+      "finding": "Primitive interval arithmetic, binary64 decoding, cosh80/tail, three sqrt range reduction/log128/tail, root iteration/width caps and ordered interval propagation are unchanged except the declared coefficient substitutions.",
+      "id": "D04",
+      "result": "PASS_SOURCE",
+      "scope": "unchanged outward kernels"
+    },
+    {
+      "finding": "After creation of the new output directory the report/primary containers precede source preflight. Source read/hash/JSON/path errors are caught by the same outer try; source-after is best effort in finally and cannot replace an existing primary exception.",
+      "id": "D05",
+      "result": "PASS_SOURCE",
+      "scope": "R2 preflight"
+    },
+    {
+      "finding": "Every case appends its result before PARTIAL retention; stderr failure on an already-failed case is guarded. Final PARTIAL/QUALIFICATION writes and timer/source-after errors are recorded as secondary; an existing primary traceback remains the one re-raised.",
+      "id": "D06",
+      "result": "PASS_SOURCE",
+      "scope": "R2 retention"
+    },
+    {
+      "finding": "Execution source paths are resolved from frozen relative_path fields, rejecting absolute/parent traversal. Every copied row is hash/size checked. The actual core modules f/e/c and qualify __file__ must resolve to the same freeze-parent science_repo/finite_census_interval_v2 package.",
+      "id": "D07",
+      "result": "PASS_SOURCE",
+      "scope": "portable source package"
+    },
+    {
+      "finding": "verify_work_limits reads actual integer counters before the final passed decision: 72 inverse,142 endpoints,18176 iterations,18256 h,18263*80 cosh,18263*128 log,109596 isqrt. Failure prevents passed=True; no cap is raised.",
+      "id": "D08",
+      "result": "PASS_SOURCE",
+      "scope": "R3 actual work gate"
+    },
+    {
+      "finding": "The original run_suite case definitions, data, order, numerical assertions and 48/10/7-reference counts remain unchanged. Only rejection entered evidence and secondary stderr handling change within its nested record helper.",
+      "id": "D09",
+      "result": "PASS_SOURCE",
+      "scope": "unchanged qualification cases"
+    },
+    {
+      "finding": "Fixed source files <=128KiB and JSON reports <=2MiB; observed affinity one and exact AS512MiB gate; internal SIGALRM120s. Science-tree180s/provider300s are outer-transport responsibilities, not enforcement claimed by this package.",
+      "id": "D10",
+      "result": "PASS_SOURCE",
+      "scope": "bounded execution declaration"
+    },
+    {
+      "finding": "Negative-payoff mean/second-moment variance enclosure, positive-beta reversed penalty endpoints, deterministic fee subtraction, eight generation inverses plus one setup, and finite common-catalog regret enclosure are structurally unchanged and remain conditional on the original valid-support/cost/feasibility assumptions.",
+      "id": "D11",
+      "result": "PASS_PAPER",
+      "scope": "moments risk fees regret"
+    },
+    {
+      "finding": "The proof is for normal returns under the declared exact-recorded-score target, not proof-assistant verification or observed execution. Seven Decimal110 point references are not outward proofs. Known-h inverse roundtrips are not independent native interoperability; payoff/random-fee rejection are outside the fixed48 runtime coverage.",
+      "id": "D12",
+      "result": "PASS_SCOPE",
+      "scope": "coverage boundaries retained"
+    }
+  ],
+  "execution": {
+    "candidate_function_calls": 0,
+    "candidate_imports": 0,
+    "decimal_reference_calls": 0,
+    "media_reads": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "qualification_cases_executed": 0,
+    "root_evaluations": 0,
+    "torch_imports": 0,
+    "training_updates": 0
+  },
+  "issues_closed": [
+    {
+      "closure": "Original exact binary64 target used in h, derivative, beta and fee cap; rational V1 preserved.",
+      "id": "R1"
+    },
+    {
+      "closure": "Preflight moved into unified report/try; source-after and final retention protect the primary.",
+      "id": "R2"
+    },
+    {
+      "closure": "Actual recorded WORK upper bounds are enforced before passed.",
+      "id": "R3"
+    }
+  ],
+  "limitations": [
+    "Approval covers source and paper containment, not observed completion of the 48-case qualification. Actual execution remains separately frozen and uniquely dispatched by runtime_compute.",
+    "Cases fail at the first failed assertion and retain partial results; no guarantee that every case completes on a failing run.",
+    "Argument parsing, package import, and failure before output-directory creation remain the outer process-log scope.",
+    "Best-effort writes are not atomic/fsync power-loss or SIGKILL durability. If final storage fails, process status and raw stderr remain authoritative; a previously written PARTIAL can be older than the final failure.",
+    "The four __file__ checks bind the trusted fresh-process package. They are not a defense against arbitrary in-process code or memory monkeypatching.",
+    "Measured WORK categories exclude Python/Fraction/I/O/JSON/source-hash CPU; 180-second tree cleanup, 300-second outer limit and aggregate memory evidence belong to transport.",
+    "No evaluation of original native value interoperability, payoff case coverage or random-cost rejection coverage is added beyond the fixed48; no claim of natural/full-X conditional calibration.",
+    "The deterministic-cost flag is a caller assertion; a future new30 bridge must prove its law/cost scope, retain unknown W/host/failure costs, and must not average random fees into this deterministic recursion."
+  ],
+  "new_blockers": [],
+  "parent_review": {
+    "bytes": 10680,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/finite_census_interval_source_review_v1/INDEPENDENT_SOURCE_REVIEW_V1.json",
+    "sha256": "4f2f5f2f8a483a3031b412c6c49a5b9d3b3d7becd06b373b345eed62713740f8"
+  },
+  "result": "PASS_SOURCE_DELTA",
+  "reviewer": "natural_inputs_decoder",
+  "revision_patch": {
+    "bytes": 22590,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/finite_census_interval_source_v2/REVISION_V2.patch",
+    "sha256": "ff291c37941bb5ef03385aca70f38cf074a6313da3f36eba8ffeba3802d94a73"
+  },
+  "schema": "hepta.independent-finite-census-interval-delta-review.v2",
+  "source_freeze": {
+    "bytes": 5421,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/finite_census_interval_source_v2/SOURCE_FREEZE_V2.json",
+    "sha256": "af1c7f320e0ba178e0bc9bbbc582536318261ae6c216f42f9bed849e4e37e1ce"
+  },
+  "source_locations": {
+    "bytes": 4690,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/finite_census_interval_source_v2/SOURCE_LOCATIONS_V2.json",
+    "sha256": "7b079bbf3a20ac2cd306ee9463ef0d5cb773b93c1063185263cfbab4515984d6"
+  },
+  "state": "SOURCE_ONLY"
+}
