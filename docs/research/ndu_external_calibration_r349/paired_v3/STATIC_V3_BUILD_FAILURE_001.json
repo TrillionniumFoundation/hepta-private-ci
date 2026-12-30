@@ -1,0 +1,13 @@
+{
+  "schema": "hepta.r349.normalized-projection.static-build-error.v1",
+  "stage": "source packaging identity check",
+  "error_type": "AssertionError",
+  "message": "unchanged SOURCE_DELTA.patch",
+  "original_traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 18, in <module>\n  File \"<stdin>\", line 8, in ck\nAssertionError: unchanged SOURCE_DELTA.patch\n",
+  "cause": "Reviewer inventory matched every shared filename, incorrectly classifying the newly generated V3 diff as an inherited unchanged V2 artifact.",
+  "correction": "Use the explicit 16 current source/config/input/document members; check the newly generated patch separately against its three exact before/after pairs.",
+  "candidate_changed_due_to_failure": false,
+  "candidate_imports": 0,
+  "numeric_entries": 0,
+  "H": 0
+}
