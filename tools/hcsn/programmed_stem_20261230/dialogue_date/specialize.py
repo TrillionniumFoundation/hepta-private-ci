@@ -5,9 +5,10 @@ import sys,json
 from pathlib import Path
 ROOT=C.ROOT
 sys.path.insert(0,str(ROOT.parent/'dialogue_answer'))
+import predict as old
+guard(Path(old.__file__).resolve()==ROOT.parent/'dialogue_answer'/'predict.py')
 from observe import Matrix,visible,encode,digest,words,lemma,PULSE,CALLS,ARMS,dot
 from acquire import load
-import predict as old
 HEADS=('field','direct','unit','exp','author','bm25','static','zero','ungated','latest','consensus')
 EXPECTED='4a73cbcaa4285a1beb4ce9f7f23ea6b3a28203ae75ab84f5ab4b36dc93bb1487'
 def lock():
