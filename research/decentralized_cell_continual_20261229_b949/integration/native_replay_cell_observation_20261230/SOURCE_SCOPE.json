@@ -3,8 +3,8 @@
   "repository": "TrillionniumFoundation/hepta-private-ci",
   "branch": "feature/native-replay-cell-observation-20261230-b949",
   "base_commit": "37d9dfa6d032a1a324ead3c2e4ffa88ef61af3b4",
-  "source_commit": "d97e7d577d803d2b1d386da422a81cff567c6f53",
-  "source_tree": "7a8e9d6e6d41b593913536e65a39e7b87f877929",
+  "source_commit": "2f8a1736ebfe3b6e5a06443e437024a9c60ceec7",
+  "source_tree": "17c121e2c76c3d0213848c0bd9de9df425e92ff5",
   "source_file_count": 15,
   "source_files": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/cell_head_observation_host.rs",
-      "blob": "1beac3756825cbd51d2eb077c50e566a9e916dc0",
+      "blob": "0a70e836b9ec9db493a320379a4e2aaa69662a20",
       "lines": 303,
       "full_remote_readback_equal": true
     },
@@ -57,8 +57,8 @@
     },
     {
       "path": "codex-rs/hepta-agentd/tests/support/native_cell_owner_fixture.rs",
-      "blob": "35e21d6a2427639fbaa9e2526bd9b0152d095b85",
-      "lines": 112,
+      "blob": "6f8e4ed8314e52dbb5b1d45ab4d49bd8926f922d",
+      "lines": 113,
       "full_remote_readback_equal": true
     },
     {
@@ -132,6 +132,10 @@
     {
       "commit": "d97e7d577d803d2b1d386da422a81cff567c6f53",
       "scope": "remove unused host import; no behavior change"
+    },
+    {
+      "commit": "2f8a1736ebfe3b6e5a06443e437024a9c60ceec7",
+      "scope": "independent review fix: current() is Option; explicit no-current-bundle errors in production and real-owner fixture"
     }
   ],
   "source_profile": {
@@ -169,5 +173,14 @@
     "Actual source/current/Cell readbacks are not one global cross-owner lock",
     "Independent new-weight qualification, publication, adoption and next FinalUse remain separate",
     "One in-process exact candidate cache is not distributed durable source-exposure deduplication"
+  ],
+  "static_review_findings": [
+    {
+      "finding": "Two Option/Result type mismatches at current bundle reads",
+      "owner_blob": "3d1386a8eeacd7580a955bf365c3e01b5df90792",
+      "source_fix_commit": "2f8a1736ebfe3b6e5a06443e437024a9c60ceec7",
+      "status": "source_fixed_native_not_run",
+      "owner_api_changed": false
+    }
   ]
 }

@@ -2,11 +2,13 @@
 
 ## 固定范围与状态
 
-代码基底为 `37d9dfa6d032a1a324ead3c2e4ffa88ef61af3b4`；完整源码固定在 `d97e7d577d803d2b1d386da422a81cff567c6f53`，tree `7a8e9d6e6d41b593913536e65a39e7b87f877929`，独立分支 `feature/native-replay-cell-observation-20261230-b949`。本目录后继只补文档，源码身份以上述提交与下表 blob 为准。
+代码基底为 `37d9dfa6d032a1a324ead3c2e4ffa88ef61af3b4`；完整源码固定在 `2f8a1736ebfe3b6e5a06443e437024a9c60ceec7`，tree `17c121e2c76c3d0213848c0bd9de9df425e92ff5`，独立分支 `feature/native-replay-cell-observation-20261230-b949`。本目录后继只补文档，源码身份以上述提交与下表 blob 为准。
 
 已完成的是显式宿主入口：原 Native observation 的 opaque Replay、原 durable record、一次真实 SharedEncoder owner 调用和严格 trajectory parser，接入真实 artifact/bundle/semantic/current-head owners 与既有 writable Cell owner 的 ridge candidate 生成。没有更换旧 parser/契约、重贴 generation、安装默认 CLI、授予用户数据许可、发布或采用新权重。
 
 **Rust 编译、该 integration target、just fix/fmt：NOT_RUN。** 源码逐文件远端读回只证明发布内容一致；这里没有新增模型质量实验、训练优势、独立评价或收益结论。原四种子云请求保持原身份，不重新 execute；它的运行状态属于独立科学证据，不能以本接口测试替代。
+
+独立静态审查发现原 `CellParameterBundleOwnerV1::current()` 返回 Option，而初版两处误按 Result 使用：生产 host 的 map_err 与 fixture 的 Option `?`。已按原 API 修正为明确的 empty-bundle 错误；原 owner 返回类型和拒绝条件未变。这是源码类型缺口修复，不是原生编译通过记录。
 
 ## 实际数据和权限链
 
@@ -70,14 +72,14 @@ just test -p codex-hepta-agentd --test native_replay_cell_head
 | 路径（codex-rs 下） | 固定 blob |
 |---|---|
 | `hepta-agentd/src/cell_head_observation_gate.rs` | `512cf02ba85f5bcb88fb79a863b0ef242627908e` |
-| `hepta-agentd/src/cell_head_observation_host.rs` | `1beac3756825cbd51d2eb077c50e566a9e916dc0` |
+| `hepta-agentd/src/cell_head_observation_host.rs` | `0a70e836b9ec9db493a320379a4e2aaa69662a20` |
 | `hepta-agentd/src/cell_head_observation_types.rs` | `e7341392ec7aa059c9a5cc70ea5985479890d134` |
 | `hepta-agentd/src/cell_head_semantic_owner.rs` | `7e57ffcea2e74b380393f212ced44a8355eb6083` |
 | `hepta-agentd/src/lib.rs` | `90a23464d2b32e81e6deb8227a5ecb9f1c398d33` |
 | `hepta-agentd/tests/native_replay_cell_head.rs` | `526c0a09009e225061d15e01aec93913b26e3b05` |
 | `hepta-agentd/tests/support/native_cell_artifact_fixture.rs` | `0540b35e2813a55914eee54b21c1bc5491166880` |
 | `hepta-agentd/tests/support/native_cell_observation_checks.rs` | `f7cf2415d7bca777e5369385890540c02dd9702a` |
-| `hepta-agentd/tests/support/native_cell_owner_fixture.rs` | `35e21d6a2427639fbaa9e2526bd9b0152d095b85` |
+| `hepta-agentd/tests/support/native_cell_owner_fixture.rs` | `6f8e4ed8314e52dbb5b1d45ab4d49bd8926f922d` |
 | `hepta-agentd/tests/support/native_cell_source_window.rs` | `851c1d9007db600015e206eab0f0050df6c288f5` |
 | `hepta-infer-worker-host/src/native_app_server.rs` | `28c4230cb704eb12b1896dc793572d1204d41a49` |
 | `hepta-infer-worker-host/src/native_cell_head_proposal.rs` | `58012a378ba6e7185b0f21694ea3ab95835d7bc9` |

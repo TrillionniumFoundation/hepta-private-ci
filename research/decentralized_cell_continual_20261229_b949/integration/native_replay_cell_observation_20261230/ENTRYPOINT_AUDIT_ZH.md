@@ -28,7 +28,7 @@ projection provenance 额外绑定 actual request bytes、原 observed digest、
 
 ## 已完成的 Cell 更新 owner 接线
 
-固定源码 `d97e7d577d803d2b1d386da422a81cff567c6f53` 已加入具体的 `CellHeadObservationHostV1`。它持有 actual artifact/bundle/semantic/current-head owners、独立 selection 和明确宿主 scope/row 配置；`current_contract` 复用同一真实记录读回路径，不制造旧 batch。原 opaque observation 经过 `NativeReplayCellObservationV1::propose`，以实际 writable CellStateOwner、CellDefinition、完整 CellUpdateRequest 和原 trajectory statistics 调用既有 `propose_cell_update` / `CellHeadRidgeUpdatePortV1`。action row 是明确的完整参数行（含 bias），并与语义记录有序 action IDs 相等；没有使用 activation_index 推断含义。
+固定源码 `2f8a1736ebfe3b6e5a06443e437024a9c60ceec7` 已加入具体的 `CellHeadObservationHostV1`。它持有 actual artifact/bundle/semantic/current-head owners、独立 selection 和明确宿主 scope/row 配置；`current_contract` 复用同一真实记录读回路径，不制造旧 batch。原 opaque observation 经过 `NativeReplayCellObservationV1::propose`，以实际 writable CellStateOwner、CellDefinition、完整 CellUpdateRequest 和原 trajectory statistics 调用既有 `propose_cell_update` / `CellHeadRidgeUpdatePortV1`。action row 是明确的完整参数行（含 bias），并与语义记录有序 action IDs 相等；没有使用 activation_index 推断含义。
 
 同 proposal ID 只复用完整 request/declaration/statistics 均一致的原保留候选；每次仍经过原 source 与 writable Cell owner gates，单宿主只保留一个候选。真实 owner 的同步锁/快照等待结束后，内部 source-window port 在原求解/readback 的入口用真实时钟重新验证许可。完成后再次检查实际 source、current semantic/head 和 Cell scope/definition/frontier/writer epoch。它产生候选和非授权 lineage，不修改 live state、发布或采用。
 
