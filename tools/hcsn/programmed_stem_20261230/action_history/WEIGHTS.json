@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.offline.history.action.v1",
+  "features": [
+    "quoted",
+    "contiguous",
+    "two_words",
+    "specific",
+    "requested",
+    "fresh",
+    "after_transition",
+    "prior_press",
+    "repeat",
+    "recent",
+    "wrong_direction",
+    "text_control"
+  ],
+  "weights": [
+    8,
+    4,
+    3,
+    2,
+    4,
+    2,
+    2,
+    -9,
+    30,
+    -4,
+    -32,
+    -4
+  ],
+  "threshold": 14,
+  "margin": 3,
+  "relaxed": 9,
+  "static": 10,
+  "clock": 8388608,
+  "scale": 16777216,
+  "verbs": "click tap select choose press open access navigate activate change edit turn enable disable add create view show check set launch start play pick find remove delete go visit scroll save send search locate share update read switch",
+  "fill": "the a an to on of and in my from is for at by with or this that into i me you it then are please can could would how",
+  "generic": "ok yes no accept allow done back menu more settings save next continue finish cancel close home open account search add create new app profile edit share start always image icon browse button tab link page",
+  "stop": "app application phone device android use using want need like help should now get take make perform do would",
+  "opposites": [
+    "next previous",
+    "left right",
+    "up down",
+    "enable disable",
+    "allow deny",
+    "increase decrease",
+    "save delete",
+    "accept cancel",
+    "start stop"
+  ]
+}
