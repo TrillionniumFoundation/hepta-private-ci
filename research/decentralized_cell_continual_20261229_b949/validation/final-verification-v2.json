@@ -1,0 +1,61 @@
+{
+  "base": "dd0d046de9ec30a6dbf89d0e2887c33fd618ef69",
+  "test_job": "1a2c4941ef1-49c7-1bd82",
+  "tested_source_sha256": {
+    "codex-rs/hepta-neuron/src/head_statistics_window.rs": "df22e1e0b407b75a4dcda49a08fa9b0ca722a1839f3b39010a757be4d7424a0e",
+    "codex-rs/hepta-neuron/src/head_statistics_window_tests.rs": "3fc1a7a22f71347156b5389054cec770102365e0daed62a2425aa3d1e490a952",
+    "codex-rs/hepta-neuron/src/lib.rs": "6e866cbcf222f928c0b4e478be4e83010bd33cada63e19e7e3ac77386eff03b1"
+  },
+  "final_source_sha256": {
+    "codex-rs/hepta-neuron/src/head_statistics_window.rs": "df22e1e0b407b75a4dcda49a08fa9b0ca722a1839f3b39010a757be4d7424a0e",
+    "codex-rs/hepta-neuron/src/head_statistics_window_tests.rs": "8802d62cff59fba63acfc3780ac4cb16f6edec4cd271ab7c1e3229a911ce5f74",
+    "codex-rs/hepta-neuron/src/lib.rs": "6e866cbcf222f928c0b4e478be4e83010bd33cada63e19e7e3ac77386eff03b1"
+  },
+  "checks": [
+    {
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "exit_code": 0,
+      "log_sha256": "329efa2ae9656626f909aa387b306025b70cb76bf5a8de4b9e108246fc1e0ee4"
+    },
+    {
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "exit_code": 0,
+      "log_sha256": "9d04171430a5362fcca32d3f2e6ac2f905e4579a5c425baf03bf903147539f72"
+    },
+    {
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "tests_repeated_after_fix": false,
+  "post_test_changes": "parameter comments, rustfmt, an automatic redundant-clone removal, and one equivalent std::slice::from_ref replacement in tests; implementation and lib exports unchanged",
+  "test_log": {
+    "original_bytes": 57487,
+    "original_sha256": "76da9b606909992fcba5bd41837219e7da46d042d592a4864a66392b4f04b6f3",
+    "gzip_sha256": "a2645579da06aad838e050510c3504a4256bc34c6048ef0de797f1cfc762358d",
+    "summary": "396 passed, 0 skipped",
+    "job_id": "1a2c4941ef1-49c7-1bd82"
+  }
+}

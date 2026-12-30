@@ -1,0 +1,35 @@
+{
+  "base": "dd0d046de9ec30a6dbf89d0e2887c33fd618ef69",
+  "test_job": "1a2c4941ef1-49c7-1bd82",
+  "tested_source_sha256": {
+    "codex-rs/hepta-neuron/src/head_statistics_window.rs": "df22e1e0b407b75a4dcda49a08fa9b0ca722a1839f3b39010a757be4d7424a0e",
+    "codex-rs/hepta-neuron/src/head_statistics_window_tests.rs": "3fc1a7a22f71347156b5389054cec770102365e0daed62a2425aa3d1e490a952",
+    "codex-rs/hepta-neuron/src/lib.rs": "6e866cbcf222f928c0b4e478be4e83010bd33cada63e19e7e3ac77386eff03b1"
+  },
+  "final_source_sha256": {
+    "codex-rs/hepta-neuron/src/head_statistics_window.rs": "df22e1e0b407b75a4dcda49a08fa9b0ca722a1839f3b39010a757be4d7424a0e",
+    "codex-rs/hepta-neuron/src/head_statistics_window_tests.rs": "c790b0a4f3969424b9e02636ebbde95a936b0d54878d4091520a7a3d62c62581",
+    "codex-rs/hepta-neuron/src/lib.rs": "6e866cbcf222f928c0b4e478be4e83010bd33cada63e19e7e3ac77386eff03b1"
+  },
+  "checks": [
+    {
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "exit_code": 0,
+      "log_sha256": "329efa2ae9656626f909aa387b306025b70cb76bf5a8de4b9e108246fc1e0ee4"
+    },
+    {
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "tests_repeated_after_fix": false
+}
