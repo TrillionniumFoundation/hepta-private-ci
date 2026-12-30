@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.learning-ledger.index-cap.qualification.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "cbb73c85bbee1fc699976cb714ede78dcd5d0a9b",
+  "production_commit": "35153fa6530effa7bb2d6c655e834a66fb1007f3",
+  "production_tree": "623222017121f21715d527e7816a64e6fe5c4942",
+  "branch": "fix/learning-ledger-index-cap-cbb73-282018-v1",
+  "pull_request": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8887",
+  "pull_request_at_read": {
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "base_sha": "ea65d299f50bd84cd75d0a80c7385edaaef4072e",
+    "head_sha": "35153fa6530effa7bb2d6c655e834a66fb1007f3"
+  },
+  "diff": {
+    "files": 2,
+    "additions": 140,
+    "deletions": 1
+  },
+  "source_files": [
+    {
+      "bytes": 63984,
+      "candidate_match": true,
+      "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
+      "sha256": "5893b33b53af58b5aa689ef4223302743aaaa7655541149047c91d9423f4157a"
+    },
+    {
+      "bytes": 33983,
+      "candidate_match": true,
+      "path": "codex-rs/hepta-learning-ledger/src/ledger_tests.rs",
+      "sha256": "058714cd2487cb41e354ee8f55b777492083ff113ba74d3371b809419f448f02"
+    }
+  ],
+  "fixed_inputs_preserved": 17,
+  "cargo_lock_unchanged": true,
+  "normal_test": {
+    "passed": 145,
+    "skipped": 1,
+    "new_regressions": 4,
+    "stderr": {
+      "bytes": 80853,
+      "sha256": "9240c48d8d6fbcbf11193604f1c8efea7e3baa217cb53b9ee56d28bb90694707"
+    },
+    "junit": {
+      "bytes": 30299,
+      "sha256": "0db460775deca70ccfae8baf9dbdeca0852cc04b79459f032fc8e093ede70892",
+      "cases": 145,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "required_sequence": [
+    "TEST",
+    "FIX",
+    "FMT"
+  ],
+  "fix_exit_code": 0,
+  "fmt_exit_code": 0,
+  "source_after_fix_fmt_matches_tested_candidate": true,
+  "tests_after_fix_fmt": 0,
+  "git_diff_check": 0,
+  "full_source_git_readback_verified": true,
+  "force_push": false,
+  "merged_or_deployed": false,
+  "private_evidence": {
+    "file": "Hepta_NDU_R364_Resume_F_282018.private.zip",
+    "bytes": 860665,
+    "sha256": "88c6af0584a9ebdc668a5296edb739ec6782b85c3bcfa0942760d49b29653d28",
+    "library_file_id": "libfile_fde3_f-3eea7977b8fc81918f953a5063301443_8da960a3c0b48191a74898256d846263"
+  }
+}
