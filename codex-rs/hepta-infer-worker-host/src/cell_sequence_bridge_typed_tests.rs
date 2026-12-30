@@ -1,6 +1,9 @@
 //! Typed checkpoints cross the actual worker bridge and both numerical WALs.
 //! Admission, role selection and issuer keys remain explicit test fixtures.
 use super::*;
+
+#[path = "cell_sequence_bridge_process_tests.rs"]
+mod process;
 use codex_hepta_neuron::CellCheckpointV1;
 use codex_hepta_neuron::CellDecisionReceiptV1;
 use codex_hepta_neuron::CellFamilyV1;
