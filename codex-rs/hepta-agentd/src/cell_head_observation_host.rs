@@ -41,6 +41,9 @@ pub use types::CellHeadObservationHostErrorV1;
 pub use types::CellHeadObservedProposalV1;
 pub use types::CellHeadObservedTrainingV1;
 use CellHeadObservationHostErrorV1 as E;
+#[path = "cell_head_observation_gate.rs"]
+mod gate;
+use gate::SourceWindowPort;
 
 /// An explicitly configured host owns this borrowing context. CURRENT and
 /// selection are revalidated at each entry; this is not a global cross-owner
@@ -146,16 +149,22 @@ impl<'a> CellHeadObservationHostV1<'a> {
                 return Err(E::Binding("same proposal identity changed admitted input"));
             }
             let mut replay = RetainedProposal(previous);
+            let mut guarded = SourceWindowPort::new(source, &mut replay);
             let attempted = propose_cell_update(
-                input.definition, input.state_owner, &mut replay, request,
+                input.definition, input.state_owner, &mut guarded, request,
             );
+            let invoked = guarded.invoked();
+            let source_error = guarded.take_error();
             let cost = Some(CellHeadUpdateAttemptCostV1 {
                 proposal_id: request.proposal_id.clone(),
                 solver_invocations: 0,
                 elapsed_micros: u64::try_from(began.elapsed().as_micros()).unwrap_or(u64::MAX),
                 working_bytes_upper_bound: previous.receipt().peak_working_bytes,
-                replayed_receipt: true,
+                replayed_receipt: invoked,
             });
+            if let Some(source) = source_error {
+                return Err(E::AfterUpdate { cost, source: Box::new(source) });
+            }
             let outcome = attempted.map_err(|source| E::AfterUpdate {
                 cost: cost.clone(), source: Box::new(E::Update(source)),
             })?;
@@ -167,10 +176,16 @@ impl<'a> CellHeadObservationHostV1<'a> {
             )?;
             // Original owner/role/mask/frontier/budget path, not a permission
             // inferred from the independent semantic loading selection.
+            let mut guarded = SourceWindowPort::new(source, &mut port);
             let attempted = propose_cell_update(
-                input.definition, input.state_owner, &mut port, request,
+                input.definition, input.state_owner, &mut guarded, request,
             );
+            let source_error = guarded.take_error();
+            drop(guarded);
             let cost = port.last_attempt_cost().cloned();
+            if let Some(source) = source_error {
+                return Err(E::AfterUpdate { cost, source: Box::new(source) });
+            }
             let outcome = attempted.map_err(|source| E::AfterUpdate {
                 cost: cost.clone(), source: Box::new(E::Update(source)),
             })?;

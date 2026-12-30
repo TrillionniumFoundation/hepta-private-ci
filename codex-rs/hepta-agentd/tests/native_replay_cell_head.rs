@@ -42,6 +42,8 @@ mod artifact_support;
 mod state_support;
 #[path = "support/native_cell_observation_checks.rs"]
 mod checks;
+#[path = "support/native_cell_source_window.rs"]
+mod window_support;
 
 use artifact_support::{NativeCellArtifacts, seconds};
 use checks::{EncoderLog, RecordingByteMean};
@@ -166,6 +168,7 @@ async fn run_fixture() -> TestResult<()> {
         NativeCellObservationTargetV1 { contract: &contract, cell_id: &cell }).await.is_err());
     std::assert_eq!(log.calls.load(Ordering::SeqCst), 1);
     drop(update_host);
+    window_support::expiry_after_snapshot(&saved, &store, &consumer, &control, &mut artifacts, &mut state).await?;
     std::assert_eq!(artifacts.artifacts.registry().records().len(), original_registry_len);
     std::assert_eq!(server.received_requests().await.unwrap_or_default().iter()
         .filter(|request| request.url.path().ends_with("/responses")).count(), 2);
