@@ -49,8 +49,9 @@ pub struct CellHeadUpdateSolverV1 {
 }
 
 /// Available after errors and NoUpdate as well as successful proposals.
-/// A step is one invocation of the existing complete ridge solver. Time is
-/// measured with Instant, without claiming hard deadline preemption. Working
+/// A step is one invocation of the existing complete ridge solver. Instant
+/// measures preparation through encoding, before final receipt/cache assignment;
+/// this is not whole-call wall time or hard deadline preemption. Working
 /// bytes charge a conservative incremental storage bound, not measured RSS or
 /// allocator usage. Borrowed input storage and feature generation are excluded.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -72,6 +73,9 @@ pub struct PreparedCellHeadUpdateV1 {
 }
 
 impl PreparedCellHeadUpdateV1 {
+    pub fn request(&self) -> &CellUpdateRequestV1 {
+        &self.request
+    }
     pub fn receipt(&self) -> &CellUpdateCandidateV1 {
         &self.receipt
     }

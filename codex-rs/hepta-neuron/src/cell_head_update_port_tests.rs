@@ -243,3 +243,50 @@ fn mismatched_prior_and_duplicate_parameter_map_are_rejected() {
         CellHeadUpdateSolverV1 { lambda_q24: Q, maximum_delta_l2_q24: 8 * Q as u64 },
     ).is_err());
 }
+
+#[test]
+fn different_admitted_requests_cannot_reuse_one_publication_binding() {
+    enum Change { Frontier, Credit, Mapping, Dataset, Mask }
+    let fixture = fixture(Q);
+    let mut original = fixture.port();
+    let receipt = receipt(must(original.propose(&fixture.request)));
+    let retained = original.retained_candidate(receipt.candidate_artifact_digest).expect("original payload");
+    let original_binding = retained.binding_digest();
+    let original_payload = retained.payload().to_vec();
+    for change in [Change::Frontier, Change::Credit, Change::Mapping, Change::Dataset, Change::Mask] {
+        let mut binding = fixture.binding.clone();
+        let mut request = fixture.request.clone();
+        match change {
+            Change::Frontier => {
+                binding.source_frontier = pin("fixture:other-frontier");
+                request.source_frontier = binding.source_frontier;
+            }
+            Change::Credit => {
+                binding.credit_profile_digest = pin("fixture:other-credit");
+                request.credit_profile_digest = binding.credit_profile_digest;
+            }
+            Change::Mapping => {
+                binding.action_row_parameters[0] = id("fixture:other-parameter-name");
+                request.trainable_parameters = vec![binding.action_row_parameters[0].clone()];
+                request.trainable_mask_digest = mask(&request.trainable_parameters);
+            }
+            Change::Dataset => {
+                binding.dataset_digest = pin("fixture:other-admitted-dataset");
+                request.dataset_digest = binding.dataset_digest;
+            }
+            Change::Mask => {
+                request.trainable_parameters = binding.action_row_parameters.clone();
+                request.trainable_mask_digest = mask(&request.trainable_parameters);
+            }
+        }
+        let mut port = must(CellHeadRidgeUpdatePortV1::new(
+            &fixture.source, &fixture.declaration, &fixture.statistics, binding,
+            CellHeadUpdateSolverV1 { lambda_q24: Q, maximum_delta_l2_q24: 8 * Q as u64 },
+        ));
+        let outcome = must(port.propose(&request));
+        let CellUpdateOutcomeV1::Candidate(candidate) = outcome else { panic!("expected candidate"); };
+        let retained = port.retained_candidate(candidate.candidate_artifact_digest).expect("retained payload");
+        assert_eq!(retained.payload(), original_payload);
+        assert_ne!(retained.binding_digest(), original_binding);
+    }
+}
