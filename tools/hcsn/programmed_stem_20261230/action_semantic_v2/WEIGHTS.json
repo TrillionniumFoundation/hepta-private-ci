@@ -1,0 +1,19 @@
+{
+  "schema": "android.semantic.v2",
+  "roles": {
+    "clock": ["timer", "stopwatch"],
+    "reminder": ["edit"],
+    "recorder": ["record"],
+    "form": ["create"],
+    "confirm": ["yes"],
+    "remove": ["delete", "remove", "erase", "clear", "uninstall"]
+  },
+  "negative": ["no", "not", "without", "never", "avoid", "don't", "except", "cancel"],
+  "axes": ["literal title", "requested operation", "related object", "visible layout", "ready state", "role compatible", "negation", "duplicate control"],
+  "weights": [9, 11, 10, 8, 7, 6, -19, -23],
+  "threshold": 51,
+  "bias": 128,
+  "form_limit": 4,
+  "small_limit": 2,
+  "compact_limit": 4
+}
