@@ -1,0 +1,50 @@
+{
+  "schema": "pft-weightcode-colab-frozen-v1",
+  "observed_at_utc": "2026-12-30T02:18:56.303612+00:00",
+  "upstream_commit": "1f44b6601aeb2d0ec9925ca657f2b51bed5e1c0b",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu_blas_threads": 1,
+  "outer_budget_seconds": 600,
+  "internal_collection_deadline_seconds": 565,
+  "official_program_wall_seconds": 300,
+  "frozen_scripts": {
+    "audit_scan_ablation.py": "58be0ca43e1f09989ffdc9486bc7eb13e848054963a1e14023db806338eac217",
+    "run_reference_single_thread.py": "4dc9e862d1f1f00e8e8f70415e5715d97bb13bf8dea0c81f0c7571386f95a1ee"
+  },
+  "elapsed_seconds": 550.0305990229999,
+  "reference_complete": true,
+  "ablation_complete": false,
+  "stages": [
+    {
+      "name": "clone_pinned_repository",
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 1.0231092810000177
+    },
+    {
+      "name": "checkout_pinned_commit",
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 2.200976719000039
+    },
+    {
+      "name": "unchanged_official_replay",
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 235.63068943999997
+    },
+    {
+      "name": "frozen_ablation_protocol",
+      "observed_owned_process_groups_stopped": 1,
+      "returncode": -9,
+      "timeout": true,
+      "wall_seconds": 311.1680680609999
+    }
+  ],
+  "completed_controls": 8,
+  "official_result": "official_replay.json",
+  "control_result": "scan_controls_first_window.json",
+  "source_summary_sha256": "0ff7c067d739f9d4a577ec6ac82d566e2c67567ac80a76f7036b032ddd763917",
+  "sanitization": "Raw process stdout/stderr and local executable/working-directory paths omitted; numerical results and costs retained."
+}

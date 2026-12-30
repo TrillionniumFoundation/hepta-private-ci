@@ -1,0 +1,43 @@
+{
+  "attempts": [
+    {
+      "exit_code": 2,
+      "wall_seconds": 389.8955165870002,
+      "cpu_user_seconds": 685.018136,
+      "cpu_system_seconds": 28.803653,
+      "max_rss_kib": 484192,
+      "attempt": "default_cli",
+      "threads": 4,
+      "program_wall_limit_seconds": 300,
+      "status": "timeout"
+    },
+    {
+      "exit_code": 1,
+      "wall_seconds": 306.40846151100004,
+      "cpu_user_seconds": 191.63581,
+      "cpu_system_seconds": 33.170968,
+      "max_rss_kib": 483992,
+      "attempt": "single_thread_original_budget",
+      "threads": 1,
+      "program_wall_limit_seconds": 300,
+      "status": "timeout"
+    },
+    {
+      "exit_code": 1,
+      "wall_seconds": 368.550169718,
+      "cpu_user_seconds": 108.673825,
+      "cpu_system_seconds": 29.62466,
+      "max_rss_kib": 483636,
+      "attempt": "single_thread_extended_budget",
+      "threads": 1,
+      "program_wall_limit_seconds": 1200,
+      "status": "killed_without_result",
+      "program_exit_status": -9,
+      "termination_cause": "not established by the runtime output"
+    }
+  ],
+  "total_attempt_wall_seconds": 1064.8541478160002,
+  "all_attempts_produced_official_result": false,
+  "scope": "local CPU attempts only",
+  "completed_official_replays": 0
+}
