@@ -1,0 +1,205 @@
+{
+ "codes": [
+  {
+   "lower": {
+    "candidates": 37,
+    "constraints": 19,
+    "feasible": false,
+    "limit": 4,
+    "nodes": 23
+   },
+   "validation": {
+    "distance": 2,
+    "starts": 5,
+    "trials": 245
+   },
+   "witness": {
+    "candidates": 37,
+    "constraints": 19,
+    "feasible": true,
+    "limit": 5,
+    "nodes": 6
+   }
+  },
+  {
+   "lower": {
+    "candidates": 61,
+    "constraints": 75,
+    "feasible": false,
+    "limit": 7,
+    "nodes": 30450
+   },
+   "validation": {
+    "distance": 3,
+    "single_kb_deletion": {
+     "affected_edges": 1806,
+     "affected_program_edges": 3353,
+     "changed_coordinates": {
+      "1": 3239,
+      "2": 114
+     },
+     "outside_radius": 114,
+     "results_outside": {
+      "refused": 114
+     }
+    },
+    "starts": 8,
+    "trials": 9261,
+    "two_errors_can_misroute": true
+   },
+   "witness": {
+    "candidates": 61,
+    "constraints": 75,
+    "feasible": true,
+    "limit": 8,
+    "nodes": 22
+   }
+  }
+ ],
+ "deletion_decoder": {
+  "five": {
+   "ambiguous_replies": 0,
+   "conflicting_program_pairs": 0,
+   "distinct_replies": 1779,
+   "enumerated_changes_plus_original": 2262
+  },
+  "proof": {
+   "lower": 5,
+   "maximal": 58,
+   "possible_four": 0,
+   "tested_multisets": 521855,
+   "types": 11684
+  },
+  "three": {
+   "ambiguous_replies": 2,
+   "conflicting_program_pairs": 7,
+   "distinct_replies": 1180,
+   "enumerated_changes_plus_original": 1466
+  }
+ },
+ "edits": {
+  "all_traversed_replayed": true,
+  "detected": 799,
+  "invisible": 132783,
+  "joint_only_changed": 1,
+  "packed": {
+   "all_ranges_replayed_both_versions": true,
+   "changed_memberships": 4,
+   "changed_range_headers": 0,
+   "memberships": 267164,
+   "ranges": 112864
+  },
+  "single_effects": 1522,
+  "switch": {
+   "add": 2,
+   "changed_directional_rows": 4,
+   "changed_programs": 16,
+   "changed_roots": 90,
+   "changed_signals": 194,
+   "direct_signals": 4,
+   "full_replay": true,
+   "inverse_transaction": true,
+   "probe_changes": 0,
+   "remove": 2,
+   "rollback": true
+  },
+  "touched_rows": 783,
+  "traversed": 1096,
+  "traversed_invisible": 297,
+  "untraversed": 132486
+ },
+ "entities": 43234,
+ "equivalence": {
+  "active": {
+   "distinct": 5408,
+   "dp_states": 18,
+   "maximal": 22,
+   "minimum": 10,
+   "observable": 1106,
+   "overlap": 1111,
+   "packing": 10,
+   "probe_pair_gains": [
+    681,
+    17,
+    49,
+    25,
+    8,
+    1,
+    135,
+    8,
+    161,
+    21
+   ]
+  },
+  "all": {
+   "adaptive": {
+    "depth_counts": {
+     "1": 29,
+     "2": 17,
+     "3": 3
+    },
+    "total_depth": 72,
+    "visited": 835,
+    "worst": 3
+   },
+   "distinct": 6126,
+   "dp_states": 46,
+   "max_outputs_one": 31,
+   "max_pairs_two": 1175,
+   "maximal": 27,
+   "minimum": 3,
+   "observable": 1176,
+   "overlap": 1176,
+   "packing": 2,
+   "probe_pair_gains": [
+    798,
+    377,
+    1
+   ]
+  },
+  "positive": {
+   "distinct": 6116,
+   "dp_states": 13,
+   "maximal": 23,
+   "minimum": 12,
+   "observable": 955,
+   "overlap": 956,
+   "packing": 12,
+   "probe_pair_gains": [
+    195,
+    324,
+    15,
+    111,
+    68,
+    45,
+    2,
+    6,
+    8,
+    25,
+    155,
+    1
+   ]
+  }
+ },
+ "facts": 133582,
+ "limits": {
+  "invisible_single_deletions": 2,
+  "no_initial_program_edge": 214,
+  "private_insertion_effects": 1,
+  "same_point_edges": 11,
+  "subjects_with_forward": 16427,
+  "subjects_with_rating_or_vote": 427
+ },
+ "nonempty": 404055,
+ "pairs": 1176,
+ "pins": [
+  "9b4d3b3066266075ad1577b4beed68e6e112e76e1a29ed2cb00a2896d2b792af",
+  "4c0a870b2239aac6156fb657871d4b09ac1b27c4edc99dff5d9ee7604abfd0f2",
+  "3ab244abe8703c749407eaacc4a7885f3b04c07a336a1fa92cf62a9380495036"
+ ],
+ "programs": 49,
+ "route_positions": 521,
+ "source_rows": 134741,
+ "total_memberships": 3057737,
+ "total_signals": 2118466
+}
