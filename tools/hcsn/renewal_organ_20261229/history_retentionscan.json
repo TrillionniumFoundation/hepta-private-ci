@@ -1,0 +1,202 @@
+{
+ "analytic_protocol_only": true,
+ "audio": {
+  "input_shape": [
+   480,
+   6,
+   16
+  ],
+  "revision": "630d7dab4c040882834de6fa21baf9a60372accd",
+  "schedule": [
+   3,
+   128,
+   32
+  ],
+  "unique_in_each": [
+   480,
+   480,
+   480
+  ]
+ },
+ "controller": {
+  "held": {
+   "activation": {
+    "diverged": 0,
+    "max": 0
+   },
+   "anchor": {
+    "diverged": 8,
+    "max": 1
+   },
+   "eligibility": {
+    "diverged": 0,
+    "max": 0
+   },
+   "error": {
+    "diverged": 1,
+    "max": 6688157
+   },
+   "prediction": {
+    "diverged": 8,
+    "max": 7834862
+   },
+   "temporal": {
+    "diverged": 0,
+    "max": 0
+   },
+   "threshold": {
+    "diverged": 0,
+    "max": 0
+   }
+  },
+  "reset": {
+   "activation": {
+    "diverged": 8,
+    "max": 1
+   },
+   "anchor": {
+    "diverged": 8,
+    "max": 1
+   },
+   "eligibility": {
+    "diverged": 8,
+    "max": 6655848
+   },
+   "error": {
+    "diverged": 0,
+    "max": 0
+   },
+   "prediction": {
+    "diverged": 0,
+    "max": 0
+   },
+   "temporal": {
+    "diverged": 8,
+    "max": 6488602
+   },
+   "threshold": {
+    "diverged": 8,
+    "max": 2097152
+   }
+  }
+ },
+ "direct_segment_pairs": 12,
+ "edit": {
+  "beta": {
+   "critical_relative_cost": 4.385754695632496,
+   "equal_weight_delta": -0.015853934817843966,
+   "per_group_nll": [
+    -0.0418400764465332,
+    -0.07149410247802734,
+    0.007023811340332031
+   ],
+   "per_group_top1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quality_gate": false
+  },
+  "bp": {
+   "critical_relative_cost": 5.0807626893850735,
+   "equal_weight_delta": -0.013856463962131076,
+   "per_group_nll": [
+    -0.02666330337524414,
+    -0.06430244445800781,
+    0.00509333610534668
+   ],
+   "per_group_top1": [
+    0.0,
+    0.0,
+    0.0277777761220932
+   ],
+   "quality_gate": false
+  }
+ },
+ "event_histogram_total": 20000,
+ "exposure": [
+  {
+   "events": 3862,
+   "input_channels": 1,
+   "length": 19000,
+   "repetitions": 13
+  },
+  {
+   "events": 4251,
+   "input_channels": 1,
+   "length": 19000,
+   "repetitions": 9
+  },
+  {
+   "events": 1796,
+   "input_channels": 2,
+   "length": 19000,
+   "repetitions": 7
+  }
+ ],
+ "first_two_current_arrays_equal": true,
+ "max_numerical_error": 4.583000645652646e-13,
+ "protocol_repeats": 7,
+ "protocol_warmup": 2,
+ "raw_runs": 4,
+ "risk": [
+  {
+   "endpoint_chord": [
+    0.68213606219,
+    0.04647517731
+   ],
+   "frozen_boundary": [
+    0.69259888583,
+    0.08578611017
+   ],
+   "full_polygon": [
+    0.67775498634,
+    0.00610830414
+   ],
+   "logistic_features": [
+    0.67776126217,
+    0.00633283214
+   ]
+  },
+  {
+   "endpoint_chord": [
+    0.68145592594,
+    0.04930286149
+   ],
+   "frozen_boundary": [
+    0.6926184838,
+    0.08925050255
+   ],
+   "full_polygon": [
+    0.67646364578,
+    0.00412115496
+   ],
+   "logistic_features": [
+    0.67656726943,
+    0.00820993522
+   ]
+  },
+  {
+   "endpoint_chord": [
+    0.68196799012,
+    0.04498338678
+   ],
+   "frozen_boundary": [
+    0.69302850161,
+    0.08669117147
+   ],
+   "full_polygon": [
+    0.67782018138,
+    0.00355937561
+   ],
+   "logistic_features": [
+    0.6778821672,
+    0.00652341176
+   ]
+  }
+ ],
+ "trajectory_span": [
+  0.0623426894,
+  4.3441669266
+ ]
+}
