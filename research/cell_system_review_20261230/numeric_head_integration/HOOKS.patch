@@ -1,0 +1,179 @@
+diff --git a/codex-rs/hepta-intelligence/src/lib.rs b/codex-rs/hepta-intelligence/src/lib.rs
+index 6015026bfd..ac671a01d5 100644
+--- a/codex-rs/hepta-intelligence/src/lib.rs
++++ b/codex-rs/hepta-intelligence/src/lib.rs
+@@ -47,6 +47,8 @@ pub use canonical::suspend_after_ndu;
+ pub use canonical::validate_current_snapshot;
+ 
+ mod cell_circuit_route;
++mod cell_head_candidate;
++mod cell_head_coordinate;
+ mod evaluated_shadow;
+ mod ndu_stochastic_admission;
+ mod neuron_observation;
+@@ -57,6 +59,20 @@ pub use cell_circuit_route::CellCircuitBranchV1;
+ pub use cell_circuit_route::CellCircuitDecisionV1;
+ pub use cell_circuit_route::CellCircuitRouteErrorV1;
+ pub use cell_circuit_route::CellCircuitRoutePolicyV1;
++pub use cell_head_candidate::CellHeadCandidateErrorV1;
++pub use cell_head_candidate::CellHeadCandidateV1;
++pub use cell_head_candidate::CellHeadParameterAddressV1;
++pub use cell_head_candidate::CellHeadParameterEditV1;
++pub use cell_head_candidate::CellHeadRowV1;
++pub use cell_head_candidate::materialize_cell_head_candidate_v1;
++pub use cell_head_coordinate::CellHeadCoordinateDecisionV1;
++pub use cell_head_coordinate::CellHeadCoordinateDispositionV1;
++pub use cell_head_coordinate::CellHeadCoordinateErrorV1;
++pub use cell_head_coordinate::CellHeadCoordinateLossV1;
++pub use cell_head_coordinate::CellHeadCoordinateProposalV1;
++pub use cell_head_coordinate::CellHeadCoordinateRequestV1;
++pub use cell_head_coordinate::evaluate_cell_head_coordinate_rows_v1;
++pub use cell_head_coordinate::propose_cell_head_coordinate_v1;
+ pub use evaluated_shadow::EvaluatedShadowError;
+ pub use evaluated_shadow::EvaluatedShadowReceiptV1;
+ pub use evaluated_shadow::EvaluatedShadowRequestV1;
+diff --git a/codex-rs/hepta-neuron/src/cell_head.rs b/codex-rs/hepta-neuron/src/cell_head.rs
+index 43e2259fd7..da1df404c0 100644
+--- a/codex-rs/hepta-neuron/src/cell_head.rs
++++ b/codex-rs/hepta-neuron/src/cell_head.rs
+@@ -8,7 +8,7 @@ use codex_hepta_types::StableId;
+ 
+ use crate::SharedFeatureBatchV1;
+ 
+-const CELL_HEAD_Q24_SCALE: i128 = 1_i128 << 24;
++pub(crate) const CELL_HEAD_Q24_SCALE: i128 = 1_i128 << 24;
+ 
+ /// Maximum magnitude accepted for Q24 inputs, parameters, and outputs.
+ pub const MAX_CELL_HEAD_Q24_V1: i64 = 8 * (1_i64 << 24);
+@@ -135,6 +135,22 @@ impl CellHeadV1 {
+         self.abstain_threshold_q24
+     }
+ 
++    /// Exact preimage of `head_digest`, including identity, shape and parameters.
++    /// These are descriptive head bytes, not an admitted native model artifact.
++    #[must_use]
++    pub fn canonical_bytes(&self) -> Vec<u8> {
++        encode_head(
++            &self.cell_id,
++            self.generation,
++            self.encoder_digest,
++            self.input_width,
++            self.action_width,
++            &self.weights_q24,
++            &self.bias_q24,
++            self.abstain_threshold_q24,
++        )
++    }
++
+     /// Evaluate this Cell against the one immutable feature artifact.
+     ///
+     /// Binding and generation mismatches fail closed before any arithmetic is
+@@ -262,6 +278,29 @@ pub fn canonical_cell_head_digest_v1(
+     bias_q24: &[i64],
+     abstain_threshold_q24: i64,
+ ) -> Digest32 {
++    Digest32::of_bytes(&encode_head(
++        cell_id,
++        generation,
++        encoder_digest,
++        input_width,
++        action_width,
++        weights_q24,
++        bias_q24,
++        abstain_threshold_q24,
++    ))
++}
++
++#[allow(clippy::too_many_arguments)]
++fn encode_head(
++    cell_id: &StableId,
++    generation: Generation,
++    encoder_digest: Digest32,
++    input_width: usize,
++    action_width: usize,
++    weights_q24: &[i64],
++    bias_q24: &[i64],
++    abstain_threshold_q24: i64,
++) -> Vec<u8> {
+     let mut bytes = Vec::new();
+     bytes.extend_from_slice(b"hepta.neuron.cell-head.v1");
+     push_id(&mut bytes, cell_id);
+@@ -272,7 +311,7 @@ pub fn canonical_cell_head_digest_v1(
+     bytes.extend_from_slice(&abstain_threshold_q24.to_be_bytes());
+     push_q24_vector(&mut bytes, weights_q24);
+     push_q24_vector(&mut bytes, bias_q24);
+-    Digest32::of_bytes(&bytes)
++    bytes
+ }
+ 
+ fn canonical_cell_head_action_digest_v1(
+diff --git a/codex-rs/hepta-neuron/src/cell_head_tests.rs b/codex-rs/hepta-neuron/src/cell_head_tests.rs
+index a2b43bd976..7cf00398bb 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_tests.rs
+@@ -1,5 +1,7 @@
+ use std::fmt::Debug;
+ 
++use pretty_assertions::assert_eq;
++
+ use super::*;
+ 
+ use crate::SharedEncoderDriver;
+@@ -123,6 +125,18 @@ fn each_cell_gets_private_head_outputs_from_one_shared_feature_artifact() {
+     assert_eq!(second.cell_id, id("cell:1"));
+ }
+ 
++#[test]
++fn canonical_head_bytes_preserve_the_existing_v1_digest_preimage() {
++    let head = head_for(id("cell:0"));
++    let bytes = head.canonical_bytes();
++    assert_eq!(bytes.len(), 247);
++    assert_eq!(Digest32::of_bytes(&bytes), head.head_digest());
++    assert_eq!(
++        head.head_digest().to_string(),
++        "8d3ba669c568bb8d9588a13b48d4cb6182514d56e4d1490010b36e7f4e0818be"
++    );
++}
++
+ #[test]
+ fn head_definition_is_digest_and_shape_bound() {
+     let cell_id = id("cell:0");
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+index f3993aa409..b604c2ce37 100644
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -21,6 +21,8 @@ mod cell_binding;
+ mod cell_evidence;
+ mod cell_fence;
+ mod cell_head;
++mod cell_head_analysis;
++mod cell_head_codec;
+ mod cell_inference;
+ mod cell_journal;
+ mod cell_journal_codec;
+@@ -83,6 +85,12 @@ pub use cell_head::MAX_CELL_HEAD_INPUT_WIDTH_V1;
+ pub use cell_head::MAX_CELL_HEAD_PARAMS_V1;
+ pub use cell_head::MAX_CELL_HEAD_Q24_V1;
+ pub use cell_head::canonical_cell_head_digest_v1;
++pub use cell_head_analysis::CellHeadAnalysisErrorV1;
++pub use cell_head_analysis::CellHeadPairBoundsV1;
++pub use cell_head_analysis::CellHeadRowBoundsV1;
++pub use cell_head_analysis::analyze_cell_head_pair_v1;
++pub use cell_head_codec::CellHeadDecodeErrorV1;
++pub use cell_head_codec::decode_cell_head_canonical_v1;
+ pub use cell_inference::CellInferenceReadbackPortV1;
+ pub use cell_inference::infer_cell;
+ pub use cell_inference::infer_cell_with_clock;
+diff --git a/codex-rs/hepta-neuron/src/shared_encoder.rs b/codex-rs/hepta-neuron/src/shared_encoder.rs
+index de693d7e60..be0b3f9702 100644
+--- a/codex-rs/hepta-neuron/src/shared_encoder.rs
++++ b/codex-rs/hepta-neuron/src/shared_encoder.rs
+@@ -6,7 +6,7 @@ use codex_hepta_types::Digest32;
+ use codex_hepta_types::Generation;
+ use codex_hepta_types::StableId;
+ 
+-const MAX_SHARED_FEATURE_Q24: i64 = 8 * (1_i64 << 24);
++pub(crate) const MAX_SHARED_FEATURE_Q24: i64 = 8 * (1_i64 << 24);
+ 
+ pub const MAX_SHARED_ENCODER_CELLS_V1: usize = 4_096;
+ pub const MAX_SHARED_ENCODER_FEATURES_V1: usize = 4_096;

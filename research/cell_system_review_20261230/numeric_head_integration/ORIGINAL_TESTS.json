@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.numeric-head-integration.original-tests.v1",
+  "donor_commit": "0cc431a7592f3a6c322dce02d26cbe3b7a8ff785",
+  "new_unit_tests": 29,
+  "new_integration_tests": 1,
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_codec_tests.rs",
+      "new_test_count": 6,
+      "tests": [
+        "canonical_roundtrip_owns_values_and_requires_the_external_pin",
+        "min_and_max_shapes_ids_generations_and_signed_parameters_roundtrip",
+        "all_truncated_prefixes_and_trailing_bytes_are_rejected",
+        "declared_lengths_shape_bounds_and_overflow_are_checked",
+        "version_identity_and_generation_do_not_gain_fallbacks",
+        "original_encoder_threshold_and_parameter_bounds_remain_mandatory"
+      ],
+      "execution_status": "not_run_by_port_agent"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_analysis_tests.rs",
+      "new_test_count": 7,
+      "tests": [
+        "mixed_signed_rows_attain_exact_ranges_and_pair_difference_in_actual_evaluation",
+        "zero_numerical_delta_keeps_distinct_generations_and_batch_fences",
+        "legal_parameter_edits_can_fail_each_output_role_on_legal_endpoints",
+        "truncation_includes_bias_before_one_final_division_and_handles_both_signs",
+        "cell_encoder_and_shape_mismatches_are_not_coerced",
+        "maximum_shape_and_signed_parameters_use_wide_intermediates",
+        "zero_score_difference_does_not_guarantee_the_abstention_bit"
+      ],
+      "execution_status": "not_run_by_port_agent"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs",
+      "new_test_count": 8,
+      "tests": [
+        "exact_signed_edits_produce_a_new_head_consumed_by_existing_evaluation",
+        "each_original_delta_field_and_typed_address_changes_the_request_digest",
+        "wrong_base_wrong_generation_and_exhausted_generation_fail_closed",
+        "duplicate_global_id_and_duplicate_address_are_independently_rejected",
+        "count_and_typed_coordinates_are_bounded_before_indexing",
+        "delta_constraints_and_exact_conversion_are_required",
+        "delta_bounds_do_not_clamp_the_parameter_and_head_range_still_applies",
+        "every_semantic_row_and_parameter_kind_uses_its_declared_coordinate"
+      ],
+      "execution_status": "not_run_by_port_agent"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_coordinate_tests.rs",
+      "new_test_count": 7,
+      "tests": [
+        "identical_moments_cannot_replace_original_rows_or_actual_integer_losses",
+        "exact_optimizer_matches_direct_numerator_enumeration_with_signed_bounds",
+        "zero_signal_zero_step_forced_worsening_and_empty_intersection_are_distinct",
+        "bias_and_weight_proposals_use_actual_single_truncation_and_full_box_limits",
+        "binding_rejects_substitution_and_never_relabels_old_batches",
+        "action_identity_selects_the_correct_rhs_and_keeps_other_rows_unchanged",
+        "maximum_row_count_and_both_coordinate_kinds_fit_checked_i128"
+      ],
+      "execution_status": "not_run_by_port_agent"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/cell_head_codec_allocation_probe.rs",
+      "new_test_count": 1,
+      "tests": [
+        "head_codec_rejects_malformed_extents_without_allocating"
+      ],
+      "execution_status": "not_run_by_port_agent"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+      "new_test_count": 1,
+      "tests": [
+        "canonical_head_bytes_preserve_the_existing_v1_digest_preimage"
+      ],
+      "execution_status": "not_run_by_port_agent"
+    }
+  ]
+}
