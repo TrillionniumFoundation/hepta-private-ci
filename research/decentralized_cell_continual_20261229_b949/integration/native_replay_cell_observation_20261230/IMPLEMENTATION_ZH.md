@@ -56,10 +56,10 @@ dataset_bytes 是原 Memory document 的 exact content bytes，不计入模型�
 复用统一资格环境的真实 CLI 前置及既有 V8/工具链 pins后，最窄新命令为：
 
 ```sh
-cargo test -p codex-hepta-agentd --test native_replay_cell_head -- --nocapture
+just test -p codex-hepta-agentd --test native_replay_cell_head
 ```
 
-运行目录是 `codex-rs`；`HEPTA_COGNITIVE_TEST_CODEX_EXE` 若被设置，必须指向同一固定源码构建的真实 CLI，不能用回显脚本代替。fixture 原有短 socket 路径规则不变。本次没有创建队列或重复投递 e468 Mac 原请求。
+所有仓库原生测试经 `just test` 入口，不直接使用 cargo test。本文件先前的直接 cargo 建议已更正，未按其执行。运行目录是 `codex-rs`；`HEPTA_COGNITIVE_TEST_CODEX_EXE` 若被设置，必须指向同一固定源码构建的真实 CLI，不能用回显脚本代替。fixture 原有短 socket 路径规则不变。本次没有创建队列或重复投递 e468 Mac 原请求。
 
 必要测试完成后再按仓库 AGENTS 执行涉及 crate 的最终 just fix/fmt；最终 fix/fmt 后不再重跑测试。若它们改变源码字节，分别保存受测 SHA 与格式化后 SHA，不把未执行的最终字节记成已测。测试支持均独立文件；宏使用当前 Agentd 直接依赖中可用的 `std::assert_eq!`，没有为风格加入依赖。
 
