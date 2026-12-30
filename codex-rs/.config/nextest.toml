@@ -48,9 +48,22 @@ filter = 'package(codex-app-server-protocol) & (test(typescript_schema_fixtures_
 test-group = 'app_server_protocol_codegen'
 
 [[profile.default.overrides]]
+# This login-crate case reserves the same registered callback ports as the
+# app-server login tests. Coordinate across both test binaries.
+filter = 'package(codex-login) & kind(test) & test(falls_back_to_registered_fallback_port_when_default_port_is_in_use)'
+test-group = 'app_server_integration'
+
+[[profile.default.overrides]]
 # These integration tests spawn a fresh app-server subprocess per case.
 # Keep the library unit tests parallel.
 filter = 'package(codex-app-server) & kind(test)'
+test-group = 'app_server_integration'
+
+[[profile.local.overrides]]
+# Login callbacks use a fixed port. nextest runs each test in its own process,
+# so the in-process serial(login_port) lock does not coordinate these tests.
+# Keep this override before the general local app-server concurrency override.
+filter = 'package(codex-app-server) & kind(test) & test(/^suite::v2::account::(login_account_chatgpt_(start_can_be_cancelled|uses_debug_oauth_overrides|redirects_to_hosted_success_page|includes_forced_workspace(_allowlist)?_query_param)|set_auth_token_cancels_active_chatgpt_login)$/)'
 test-group = 'app_server_integration'
 
 [[profile.local.overrides]]
