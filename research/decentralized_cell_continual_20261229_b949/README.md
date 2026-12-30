@@ -17,20 +17,22 @@
 | [validation/README.md](validation/README.md) | Rust 396 项实际测试、完整日志与整理前后源码身份 |
 | [audit/hcsn_feedback_boundary/README_ZH.md](audit/hcsn_feedback_boundary/README_ZH.md) | 两个独立 Fraction 边界检查及固定上游源码 |
 | [audit/wsp_original95_regression/README_ZH.md](audit/wsp_original95_regression/README_ZH.md) | 原 95 项控制在最新修复源上的独立重放 |
+| [diagnostics/quadratic_lift_protocol/PROTOCOL_ZH.md](diagnostics/quadratic_lift_protocol/PROTOCOL_ZH.md) | 已定稿但未执行的单一二次读出诊断；原件与环境恢复条件 |
 
 ## 发布身份
 
-Hepta 分支为 [research/decentralized-cell-continual-20261229-b949](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/research/decentralized-cell-continual-20261229-b949)，研究父版本为 dd0d046de9ec30a6dbf89d0e2887c33fd618ef69。以下三个阶段已实际推送并逐文件回读：
+Hepta 分支为 [research/decentralized-cell-continual-20261229-b949](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/research/decentralized-cell-continual-20261229-b949)，研究父版本为 dd0d046de9ec30a6dbf89d0e2887c33fd618ef69。以下四个阶段已实际推送并逐文件回读：
 
 | 提交 | 内容 |
 | --- | --- |
 | [a24578f](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a24578ffd8fb025fc6038276fb7156dab601469c) | 诊断实现、原始统计及实际输出 |
 | [f72688c](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f72688c5969d53f2234dddc1cc05c1ec37d6e4cb) | 双仓库审计、持续目标与电路理论、范围清单 |
 | [4b69e67](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/4b69e670969b55d77cdc793cd9a163088b118d27) | 原生来源统计窗口、6 项新增回归与 396 项实际测试记录 |
+| [46b3a1e](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/46b3a1ec57ff483e14ee595e246295e2142c13d3) | 最新主线增量、provider 接入复核、HCSN 边界与完整 95 项控制回归 |
 
-本索引与最新主线附录属于后续文档交付，精确提交可从上述分支查看。前三阶段核对了全部 33 个文件的 Git blob 身份和大小。正常快进发布，没有改变 main 或部署状态。
+第四阶段结束时已核对全部 63 个文件的 Git blob 身份和大小；本索引后续更新登记双仓库实际发布与下一项诊断的输入状态，精确提交可从上述分支查看。正常快进发布，没有改变 main 或部署状态。
 
-Chain 评估分区修复组件基于 main 660e56ddb933c9a30740599d86ea932d07dc6f5e，指定分支为 fix/chain-evaluation-partition-isolation-20261229-b949。发布使用仓库指定的 HeptaRuntime／ProfHepta 通道，最终状态待实际远端回读后写入本节。
+Chain 修复已由仓库指定的 HeptaRuntime／Mac／ProfHepta 通道正常提交并推送：[04a8c60c89644175c3341a8e7015af863f75b568](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/04a8c60c89644175c3341a8e7015af863f75b568)，分支为 [fix/chain-evaluation-partition-isolation-20261229-b949](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/fix/chain-evaluation-partition-isolation-20261229-b949)。远端 parent 为 660e56ddb933c9a30740599d86ea932d07dc6f5e，tree 为 3724ff98f54f89966d586f794252a881ccc7ab81，11 个 blob 全部与已测试组件一致。原 dev、staged、实际 pre-commit 和 pre-push 检查均通过，6 个 guard/hook 文件未变。发布核验见 [CHAIN_PUBLICATION.json](audit/CHAIN_PUBLICATION.json)；测试与原始反例见 [Chain README.md](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/04a8c60c89644175c3341a8e7015af863f75b568/qualification/trajectory-useful-learning/evaluation-partition-isolation-20261229/README.md)。这是组件发布，不是 main 合并或 PR #1120 的新 source qualification。
 
 ## 代码与执行
 
@@ -58,5 +60,7 @@ Rust 测试之后按仓库要求进行了 scoped fix 与 fmt。实现及导出�
 最新主线复核冻结在同日 20:58:25 America/New_York 的 62a978739b5d64685309c4c3f2dfed6d117d64a9。相对第一阶段 main 的完整 806 路径差异见 [audit/MAIN_DELTA_62a978.json](audit/MAIN_DELTA_62a978.json)。此次增量没有 hepta-neuron／hepta-agentd 源码改动。
 
 普通入口 provider、g→g+1→g+2 持续目标与撤回、独立用户新任务收益、表示／路由学习、全成本评估及规模增长下的组合泛化，仍需实际实现与实验。新窗口和校验修复不等于整个研究目标完成。
+
+额外二次读出诊断已固定为原四 seed、原 51,200 次曝光、32 维同一 hidden 的 560 维二次 lift、单一 λ=10⁻⁶、validation-only，当前 **blocked / not executed**。原 8,595,331-byte 实验包的 SHA 和成员清单存在，但本轮定向恢复未取得可用原件 locator，受控任务目录也没有 Torch。四份二阶矩不足以恢复二次读出所需的高阶统计；因此没有生成新 hidden、拟合新头或报告新成绩。完整输入身份和停止条件随协议保存。
 
 日志中的 UTC 身份按原执行保留；面向用户的日期使用 America/New_York。现有 Git 项目是 Library 默认保存规则的例外，完整材料随源码进入 GitHub。本轮没有创建定时续研任务，没有用长后台训练代替研究，也没有声称已经完成 20 小时连续工作。
