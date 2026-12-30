@@ -1,0 +1,189 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_bias_path_v1
+fn bias_add(f:readbuf,s:readbuf,o:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(f:readbuf,s:readbuf,o:mutbuf)
+  fl:usize = buffer.len(f)
+  sl:usize = buffer.len(s)
+  ol:usize = buffer.len(o)
+  fs:usize = const() {"value":968}
+  ss:usize = const() {"value":88}
+  fa:bool = compare.eq(fl,fs)
+  sa:bool = compare.eq(sl,ss)
+  oa:bool = compare.eq(ol,fs)
+  ba:bool = bool.and(fa,sa)
+  ok:bool = bool.and(ba,oa)
+  branch ok identify(f,s,o) invalid()
+block identify(af:readbuf,asr:readbuf,ao:mutbuf)
+  aj:usize = const() {"value":80}
+  au:u64 = buffer.load.u64.le(asr,aj)
+  a:usize = int.cast(au) {"mode":"wrap"}
+  ac:usize = const() {"value":10}
+  av:bool = compare.lt(a,ac)
+  branch av setup(af,asr,ao,a) invalid()
+block setup(bf:readbuf,bs:readbuf,bo:mutbuf,bj:usize)
+  bytes:usize = const() {"value":8}
+  j_at:usize = int.mul.checked(bj,bytes)
+  raw:u64 = buffer.load.u64.le(bs,j_at)
+  anchor:i64 = int.cast(raw) {"mode":"wrap"}
+  size:usize = const() {"value":88}
+  jr:usize = int.mul.checked(bj,size)
+  first:usize = const() {"value":1}
+  jump row(bf,bs,bo,jr,j_at,anchor,jr,first)
+block row(cf:readbuf,cs:readbuf,co:mutbuf,cjr:usize,cj:usize,cv:i64,cr:usize,cm:usize)
+  zero:usize = const() {"value":0}
+  bottom:i64 = const() {"value":-1152921504606846976}
+  jump via(cf,cs,co,cjr,cj,cv,cr,cm,zero,bottom)
+block via(df:readbuf,ds:readbuf,do1:mutbuf,djr:usize,dj:usize,dv:i64,dr:usize,dm:usize,di:usize,db:i64)
+  score_raw:u64 = buffer.load.u64.le(ds,di)
+  score:i64 = int.cast(score_raw) {"mode":"wrap"}
+  tie:bool = compare.lt(di,dj)
+  one:i64 = const() {"value":1}
+  nil:i64 = const() {"value":0}
+  plus:i64 = select(tie,one,nil)
+  diff:i64 = int.sub.checked(score,dv)
+  top:i64 = int.add.checked(diff,plus)
+  scale:i64 = const() {"value":16777216}
+  round:i64 = const() {"value":16777215}
+  positive:bool = compare.gt(top,nil)
+  extra:i64 = select(positive,round,nil)
+  numer:i64 = int.add.checked(top,extra)
+  w:i64 = int.div.checked(numer,scale)
+  fi:usize = int.add.checked(dr,di)
+  prior_raw:u64 = buffer.load.u64.le(df,fi)
+  prior:i64 = int.cast(prior_raw) {"mode":"wrap"}
+  len:i64 = int.add.checked(prior,w)
+  better:bool = compare.gt(len,db)
+  best:i64 = select(better,len,db)
+  inc:usize = const() {"value":8}
+  end:usize = const() {"value":80}
+  next:usize = int.add.checked(di,inc)
+  more:bool = compare.lt(next,end)
+  branch more via(df,ds,do1,djr,dj,dv,dr,dm,next,best) decide(df,ds,do1,djr,dj,dv,dr,dm,best)
+block decide(ef:readbuf,es:readbuf,eo:mutbuf,ejr:usize,ej:usize,ev:i64,er:usize,em:usize,eb:i64)
+  empty:usize = const() {"value":0}
+  trial:bool = compare.gt(em,empty)
+  branch trial cycle(ef,es,eo,ejr,ej,ev,eb) emit(ef,es,eo,ejr,ej,ev,er,eb,empty)
+block cycle(ff:readbuf,fsr:readbuf,fo:mutbuf,fjr:usize,fj:usize,fv:i64,fb:i64)
+  none:i64 = const() {"value":0}
+  bad:bool = compare.gt(fb,none)
+  init:usize = const() {"value":0}
+  branch bad conflict() row(ff,fsr,fo,fjr,fj,fv,init,init)
+block emit(gf:readbuf,gs:readbuf,go:mutbuf,gjr:usize,gj:usize,gv:i64,gr:usize,gb:i64,gi:usize)
+  lo:usize = int.add.checked(gjr,gi)
+  idx:usize = int.add.checked(gr,gi)
+  rest_u:u64 = buffer.load.u64.le(gf,lo)
+  rest:i64 = int.cast(rest_u) {"mode":"wrap"}
+  old_u:u64 = buffer.load.u64.le(gf,idx)
+  old:i64 = int.cast(old_u) {"mode":"wrap"}
+  total:i64 = int.add.checked(gb,rest)
+  longer:bool = compare.gt(total,old)
+  chosen:i64 = select(longer,total,old)
+  bits:u64 = int.cast(chosen) {"mode":"wrap"}
+  _ = buffer.store.u64.le(go,idx,bits)
+  step:usize = const() {"value":8}
+  width:usize = const() {"value":88}
+  later:usize = int.add.checked(gi,step)
+  again:bool = compare.lt(later,width)
+  branch again emit(gf,gs,go,gjr,gj,gv,gr,gb,later) advance(gf,gs,go,gjr,gj,gv,gr)
+block advance(hf:readbuf,hs:readbuf,ho:mutbuf,hjr:usize,hj:usize,hv:i64,hr:usize)
+  skip:usize = const() {"value":88}
+  max:usize = const() {"value":968}
+  following:usize = int.add.checked(hr,skip)
+  repeat:bool = compare.lt(following,max)
+  commit:usize = const() {"value":0}
+  branch repeat row(hf,hs,ho,hjr,hj,hv,following,commit) done()
+block done()
+  result:u32 = const() {"value":0}
+  ret(result)
+block conflict()
+  rejected:u32 = const() {"value":2}
+  ret(rejected)
+block invalid()
+  code:u32 = const() {"value":1}
+  ret(code)
+end
+fn bias_solve(f:readbuf,b:readbuf,o:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(f:readbuf,b:readbuf,o:mutbuf)
+  fl:usize = buffer.len(f)
+  bl:usize = buffer.len(b)
+  ol:usize = buffer.len(o)
+  fs:usize = const() {"value":968}
+  bs:usize = const() {"value":80}
+  os:usize = const() {"value":88}
+  fa:bool = compare.eq(fl,fs)
+  ba:bool = compare.eq(bl,bs)
+  oa:bool = compare.eq(ol,os)
+  both:bool = bool.and(fa,ba)
+  valid:bool = bool.and(both,oa)
+  z:usize = const() {"value":0}
+  nil:i64 = const() {"value":0}
+  branch valid radius(f,b,o,z,z,nil) invalid()
+block radius(rf:readbuf,rb:readbuf,ro:mutbuf,rrow:usize,rcol:usize,mx:i64)
+  at:usize = int.add.checked(rrow,rcol)
+  ur:u64 = buffer.load.u64.le(rf,at)
+  ir:i64 = int.cast(ur) {"mode":"wrap"}
+  lastrow:usize = const() {"value":880}
+  lastcol:usize = const() {"value":80}
+  lrow:bool = compare.eq(rrow,lastrow)
+  lcol:bool = compare.eq(rcol,lastcol)
+  anchor:bool = bool.or(lrow,lcol)
+  doubled:i64 = int.add.checked(ir,ir)
+  value:i64 = select(anchor,doubled,ir)
+  bigger:bool = compare.gt(value,mx)
+  best:i64 = select(bigger,value,mx)
+  next:usize = const() {"value":8}
+  later:usize = int.add.checked(rcol,next)
+  branch lcol nextrow(rf,rb,ro,rrow,best) radius(rf,rb,ro,rrow,later,best)
+block nextrow(nf:readbuf,nb:readbuf,no:mutbuf,nrow:usize,nmx:i64)
+  width:usize = const() {"value":88}
+  full:usize = const() {"value":968}
+  reset:usize = const() {"value":0}
+  skip:usize = int.add.checked(nrow,width)
+  again:bool = compare.lt(skip,full)
+  branch again radius(nf,nb,no,skip,reset,nmx) prepare(nf,nb,no,nmx)
+block prepare(pf:readbuf,pb:readbuf,po:mutbuf,pm:i64)
+  one:i64 = const() {"value":1}
+  two:i64 = const() {"value":2}
+  add:i64 = int.add.checked(pm,one)
+  r:i64 = int.div.checked(add,two)
+  pos:usize = const() {"value":80}
+  bits:u64 = int.cast(r) {"mode":"wrap"}
+  _ = buffer.store.u64.le(po,pos,bits)
+  begin:usize = const() {"value":0}
+  jump column(pf,pb,po,r,begin)
+block column(cf:readbuf,cb:readbuf,co:mutbuf,cr:i64,cj:usize)
+  base:usize = const() {"value":880}
+  cat:usize = int.add.checked(base,cj)
+  seed:u64 = buffer.load.u64.le(cf,cat)
+  seed_i:i64 = int.cast(seed) {"mode":"wrap"}
+  startrow:usize = const() {"value":0}
+  jump least(cf,cb,co,cr,cj,startrow,seed_i)
+block least(df:readbuf,db:readbuf,do1:mutbuf,dr:i64,dj:usize,di:usize,dp:i64)
+  addr:usize = int.add.checked(di,dj)
+  raw:u64 = buffer.load.u64.le(df,addr)
+  weight:i64 = int.cast(raw) {"mode":"wrap"}
+  proposal:i64 = int.sub.checked(weight,dr)
+  larger:bool = compare.gt(proposal,dp)
+  selected:i64 = select(larger,proposal,dp)
+  step:usize = const() {"value":88}
+  stop:usize = const() {"value":880}
+  after:usize = int.add.checked(di,step)
+  more:bool = compare.lt(after,stop)
+  branch more least(df,db,do1,dr,dj,after,selected) emit(df,db,do1,dr,dj,selected)
+block emit(ef:readbuf,eb:readbuf,eo:mutbuf,er:i64,ej:usize,ex:i64)
+  init_u:u64 = buffer.load.u64.le(eb,ej)
+  init:i64 = int.cast(init_u) {"mode":"wrap"}
+  applied:i64 = int.add.checked(init,ex)
+  newbits:u64 = int.cast(applied) {"mode":"wrap"}
+  _ = buffer.store.u64.le(eo,ej,newbits)
+  cap:usize = const() {"value":80}
+  advance:usize = const() {"value":8}
+  move:usize = int.add.checked(ej,advance)
+  active:bool = compare.lt(move,cap)
+  branch active column(ef,eb,eo,er,move) done()
+block done()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block invalid()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+end
