@@ -8,9 +8,9 @@
 
 本稿按固定来源区分源码、条件性数学结论、主线既有实验和本轮新增执行。初始路径清点与 c39 固定源码矩阵不被写成每个历史文件都已逐行认证；历史测试计数不相加。[C1]
 
-主线研究增量已跟进 db05、ef8、bfc、57d，直至 0994c51b266e705eb1a9a6b07e2168c19358c9ea。最新 32 个提交经完整 Git tree 核对，变化仍在 NDU research 子树；compare 返回的 300 文件上限不是完整差异数。57d 的稀有转移与 27 基线由本稿作者实际读取；0994 的 Calls4、隐式导数和计算成本使用主审已经实读原源码与回执的新报告。[C2,C3,C12,C13]
+主线研究增量已跟进 db05、ef8、bfc、57d、0994，并整合到 32d2a1fe6bc3df3c00d387a9cafff9a6657791dd。截至 0994 的 32 个提交已通过完整 Git tree 核对，变化在 NDU research 子树；compare 返回的 300 文件上限不是完整差异数。之后的 6 提交、26 路径新增 CPU 异常证据保留及 17 项故障夹具，并修改一份 run_cpu.py；主审核验 26 项实际 blob 和 12 个三方 tree 对象，独审完整读取这批变更。它们没有重新执行科学入口。[C24] 57d 的稀有转移与 27 基线、0994 的 Calls4、隐式导数和计算成本分别使用已实读的原源码与回执。[C2,C3,C12,C13]
 
-本 PR 的生产接口已独立审到 objective handoff 和 94511c77c6eb6cffea8bc877f3e442018161345a 的指定模型代际消费；另已审完基于 e3a50300889b060d951a11b6919aeb951e90e157 的单 Cell 不可变参数候选物化与原两 crate 测试。[C20]原生 phase、投影、切换、持久 session、affine 商见证和云资格分别保留身份。新 paired v2 与 paired rare 是独立新执行，原 METHOD 按原 SHA 恢复，未恢复的旧结果没有补造。[C4–C9,C11,C14–C18]
+本 PR 的生产接口已独立审到 objective handoff、94511c77 的指定模型代际消费、单 Cell 不可变参数候选物化，以及 76985a64 的严格 canonical 解码与实际消费者测试；修正后两 crate 共 510/510 通过。[C20,C21] 新的固定两层 Colab 轨迹及独立区间验证已随 3ad2b6b7 发布。[C22] 原生 phase、投影、切换、持久 session 和较早云资格仍各自保留身份。paired v2 与 paired rare 是独立新执行，原 METHOD 按原 SHA 恢复，未恢复的旧结果没有补造。[C4–C9,C11,C14–C18]
 
 ### 1.1 Cell 系统能否支持 RSI？
 
@@ -88,7 +88,7 @@ Communication 绑定仍须指定 family；它不是通配符，也不是第八�
 | **CTRL** | Value/Decision/Planner/Router 的身份绑定和决策合同；上游有有限 NDU 规划器及约束。角色名称本身不产生完整规划算法。[C1,C2] | 真实规划/执行/恢复及新 Calls4 TAIL；27 策略保留 NDU 计声明 setup 后输 3 赢 23 的结果，计算成本给出条件性 416,211 工作单位门。双 native 8 图、3,360 transitions 及不收缩反例另有执行。[C6,C12,C13] | 内容质量是否进入收益/成本/后继；真实状态充分性、在线可部署性与全策略 gap；共同幅度界不推出两闭环增量收缩。 | 保持原目标、合法性与计价，实际减少收费规划工作或接入计算—执行控制；同时让真实内容参数改变质量或联合后继，比较强基线与完整策略误差。 |
 | **VERIFY** | typed 身份、当前 witness、预算、OOD/校准与外部评价边界；已有冻结四格消费者及全局尝试预算。[C1,C9] | 原 57 文件原字节保留；薄入口拒绝身份坏类型、未知成本与 final batch 复用，真实写失败无截断最终文件；严格有限概率核验、原生生命周期和错误注入各有回执。[C5,C7,C9,C14–C18] | 真正独立采样、数据未泄漏、完整 costs、跨分支全局尝试账本；schema 合法不等于结果真实。 | 为一次真实候选提供独立新鲜评价批和可追溯费用；注入 identity 替换、holdout 复用、未知成本及失败轨迹，确认拒绝后再评价真实质量。 |
 | **ACT** | ActionProposal 与 DENY_ALL advisory receipt；实际效果属于宿主授权及 driver，不由认知输出自行取得。[C1,C10] | 真实完成、setup 失败和冷恢复；Calls4 保留已准入 native 失败及 null 工作量/效用。数值消费者实际调用 ELF，未借 Python fallback 替代 native 成功。[C3,C5,C6,C13,C15] | 普通请求的实际 driver/outcome 闭环、跨进程外部效果语义和原端到端时限；提议不是已发生效果。 | 将一个普通请求从决策交给真实 driver，保存成功/失败/超时与成本；实际掉电/重试后验证效果与账本对应，再把 outcome 回流 MEM/PRED/LEARN。 |
-| **LEARN** | 三因子统计、精确 Gram/RHS、受限读出与泛型 propose_cell_update<K>；mask、相邻代际、预算和 parent freeze/fence 已有检查。真实 SharedReplay→Ledger→发布/加载/预测链已存在。[C1,C18] | PredictBound 实际消费第二代并拒绝 9 种身份替换，synthetic 输出未改善；新纯参数物化经 503 项测试，g+1 head 对旧 generation batch 真实拒绝，再消费匹配新 batch。隐式 NDU 参考仍为 0 次参数更新。[C13,C18,C20] | 真实内容目标、局部信用与全局收益的联系；已物化 head 尚缺与真实 profile/policy、完整 kernel bundle 和 learner/adoption/普通后继消费的接线；尚无可识别 improver episodes 四格实验证明改进器进步。 | 把已物化 head 绑定到真实授权轨迹、profile/policy 与完整 kernel 制品，交独立 VERIFY 和原 owner；由真实 owner 产生匹配代际 feature，确认普通后继/冷恢复消费，再做同父代四格实验。 |
+| **LEARN** | 三因子统计、精确 Gram/RHS、受限读出与泛型 propose_cell_update<K>；mask、相邻代际、预算和 parent freeze/fence 已有检查。真实 SharedReplay→Ledger→发布/加载/预测链已存在。[C1,C18] | PredictBound 实际消费第二代并拒绝 9 种身份替换，synthetic 输出未改善；参数物化阶段 503 项通过，严格解码阶段修正后 510 项通过，g+1 解码 head 对旧 generation batch 真实拒绝，再消费匹配新 batch。隐式 NDU 参考仍为 0 次参数更新。[C13,C18,C20,C21] | 真实内容目标、局部信用与全局收益的联系；已物化 head 尚缺与真实 profile/policy、完整 kernel bundle 和 learner/adoption/普通后继消费的接线；尚无可识别 improver episodes 四格实验证明改进器进步。 | 把已物化 head 绑定到真实授权轨迹、profile/policy 与完整 kernel 制品，交独立 VERIFY 和原 owner；由真实 owner 产生匹配代际 feature，确认普通后继/冷恢复消费，再做同父代四格实验。 |
 
 ## 4. 四模态与 NDU：必须更新的结论
 
@@ -250,7 +250,7 @@ K_{\rm sharp}=2+3\beta M+
 
 ### 7.6 新的条件性跨层输出误差界
 
-新增推导对应固定 model.py 的 input_conditioned_frozen_erlang_v1，比较**同权重、同配置**的理想实数网络与满足局部数值合同的 Q24 混合实现。它把上一层误差导致的下一层 drive、duration、gate 变化明确计入，已经完成独立源码与解析复核；没有新增云执行或把旧实测重新登记为形式保证。[C19]
+新增推导对应固定 model.py 的 input_conditioned_frozen_erlang_v1，比较**同权重、同配置**的理想实数网络与满足局部数值合同的 Q24 混合实现。它把上一层误差导致的下一层 drive、duration、gate 变化明确计入，已经完成独立源码与解析复核。该解析交付本身没有云执行；后来单独固定和执行的新轨迹见 7.9，旧实测的身份与范围不变。[C19,C22]
 
 局部理想流为
 
@@ -282,7 +282,41 @@ Y_t\le CX_t+HE_t+w_t
 
 **本次实际覆盖了一个重要的代际边界：g+1 head 拒绝旧 generation 的 feature batch。** 真实回归随后创建匹配新代际的 SharedEncoderOwner/batch，才由既有 evaluate 消费候选。synthetic fixture 的 action 由 1/2 变为 5/8，value 由 1/4 变为 0；这些是已运行断言支持的数值变化，stdout 没有逐步轨迹，也没有质量标签或改进结论。
 
-这项完成了单 head 描述性参数候选的数值物化，未创建生产 learner、norm-profile/mutation-policy 资格、独立 selector、durable publication/adoption 或通用 CellUpdatePort。它也没有把现有 population CLI 的另一种 JSON/IdentityEncoder 格式冒称为统一 runtime codec。特别是，单 head 升为 g+1 后，不能直接与仍为 g 的其他 head 共用同一 generation 的 feature batch；生产采用需要整组 bundle 的代际合同，或经版本化的 encoder/head 独立代际设计，不能只改批次标签绕过。下一段工作应复用现有 owner 与真实 learner，把候选、评价、持久化格式/decoder、完整制品和实际消费接在一起。
+这项完成了单 head 描述性参数候选的数值物化，未创建生产 learner、norm-profile/mutation-policy 资格、独立 selector、durable publication/adoption 或通用 CellUpdatePort。后来 canonical decoder 已按 7.8 接入实际 evaluate。单 head 升为 g+1 后，仍不能与 g 代 head 共用同一个受现有 generation 门约束的 feature batch。该局部门不表示整个泛型 population 必须只有一个 generation；后者有逐 Cell 定义及版本向量。实际采用仍须由原 owner 处理完整 bundle、合法 state cutover 和真实后继消费。[C21]
+
+### 7.8 严格 head 解码、实际消费与原 owner 路径
+
+新 decode_cell_head_canonical_v1 使用外部预期内容摘要，恢复原有不可变 CellHead。总长度、V1 domain、ID/generation、维度及乘积、数组声明长度、全部输入范围、无尾随字节均在分配参数向量前检查；之后沿用原构造器的数值/摘要检查，并要求重新编码逐字节相同。没有默认值、版本猜测、舍入或权限升级。[C21]
+
+原材料化回归已改为对 **decoded.evaluate** 执行：202 字节候选解码成 generation 8，拒绝旧代 batch；匹配代际的真实测试 batch 得到 action raw 10485760、value 0、uncertainty 8388608。两个 crate 的修正轮 **510/510、0 skipped**。首次 509/510 的唯一失败是测试把最大合法 wire 长度误写为 590207，生产公式原本正确；修正为 590209 后通过。两轮原始源码、日志和格式差异均保留，计数不相加。隔离 allocator 探针对 207 个结构畸形输入记录每例零分配，合法路径有分配；该观测不泛化为所有语义拒绝路径。[C21]
+
+owner 短审确认已有 LearningArtifactOwnerHost 的 writer fence、不可变 payload、registry、witness 及 acknowledge 顺序，也有独立 selection 和 LearningIteration 的 NextUse 合同。当前精确符号检索尚未在普通 Agentd 中找到 LearningIteration 接线。另一 CellParameterBundleOwnerV1 仍为内存结构，不能冒充上述持久 owner。兼容 bundle 的 Preserve 要求所有组件身份相同；head digest 改变应使用 Reset 或经过真实 qualification 的 Migrate，shape 相同不够。[C21]
+
+### 7.9 新的真实两层轨迹已经完成局部数值合同
+
+事前提交 c2566589 固定新种子、200 个未训练参数的模型配方、全部依赖与区间方法，再由 HeptaRuntime 实际完成一次 Colab 运行。形状为 batch 1、8 token、width 4、2 层；128 次 HIA 调用形成 64 个状态对更新。22 个权重张量、原始输入及中间值都保存精确位模式，两路径权重一致且执行前后未变。作业已 collect/release。[C22]
+
+独立验证器只读取回收轨迹，以 128 位二进制定点网格向外包围有理运算、平方根和指数余项。32 组 state/hidden 加 16 组 head 的完整端点检查全部通过，8 个 token 的理想分类间隔均严格大于其两倍传播界。另一独立只读审阅又核对了 213 项原字节、调用与转换 JSONL、48 组已报告有理数关系及 8 个间隔，没有重跑模型或检查器。[C22]
+
+局部 RMS Jacobian 界使用已经传播的输入半径，对连接实际与理想输入的整段求界；没有使用观察误差回填。第二层末 token 的结果如下。
+
+| 输出误差量 | 全局 RMS 传播界 | 局部 RMS 传播界 | 独立实数区间误差上界 |
+| --- | ---: | ---: | ---: |
+| hidden 二范数 | 8.394595134604 | 0.002988401156 | 4.978375020e-7 |
+| 分类最大坐标 | 5.070090448857 | 0.001804930523 | 2.453464618e-7 |
+| 回归最大坐标 | 4.057278066904 | 0.001444361426 | 4.886713785e-8 |
+
+最小理想分类间隔下界约 0.031906789。相对 float32 参考路径的观察差另列，未被当成理想误差界。采集内部 7.5238 秒、所在子进程 11.6261 秒相互重叠；本地检查器 2.9883 秒、外层 3.1612 秒也相互重叠，没有相加为全成本。本次结论仅覆盖保存的固定输入、权重和有限轨迹；没有训练、未来输入统一保证或任务改善。[C22]
+
+### 7.10 参数编辑的全输入盒精确数值界
+
+另一项新推导直接从实际 signed Q24 CellHead 出发。令 S=2^24、完整合法 feature 盒为 |x_i|≤8S。每行计算一次向零除法：z(x)=trunc0((Sb+Σw_i x_i)/S)。共同尺度截断满足 |T(a)−T(b)|≤ceil(|a−b|/S)，不需要额外叠加两次舍入误差。[C23]
+
+全盒精确行端点为 **L=b−8Σ|w_i|、U=b+8Σ|w_i|**。action/value 行须有 −8S≤L≤U≤8S，uncertainty 须有 0≤L≤U≤8S，才与身份门通过共同构成整个接口盒上 evaluate 成功的充要条件。参数合法本身不够：w 从 S 增至 S+1 时，在合法 x=8S 上，输出从 8S 变为 8S+8，后者被实际接口拒绝。[C23]
+
+相同行语义、共同数值 feature 下，两代参数的最大代数 raw 输出差恰为 **B=|Δb|+8Σ|Δw_i|**，由完整盒顶点取到。只有两 head 都全域成功时，它才是实际输出在全盒上的精确最大差。相同 encoder digest 不证明跨代 feature 相同，分别合法的 generation batch 仍不可省略；uncertainty 数值差也不自动保持严格阈值 abstain 或下游 argmax。完整 continuation value 的 δ 还需要目标含义、所有后继支持、共同 feature 或有界 encoder 耦合，以及剩余项差界。[C23]
+
+这里的定理和反例是解析交付，不能登记为 Rust 测试、训练或收益。对应只读分析接口与统计驱动的实际参数编辑继续按独立源码及执行回执推进。
 
 ## 8. Framework 应保留什么、改变什么
 
@@ -341,6 +375,14 @@ Y_t\le CX_t+HE_t+w_t
 [C19] [输入条件 HCSN 的跨层系数扰动与完整输出误差推导](multilayer_perturbation_v1/THEOREM_ZH.md)。本稿原数学复核绑定 15,082 B、SHA-256 701618a358b0905922928e6e29bf77f8e7c0cbef5f493f32b0c713d9f07ea322；补充范数定义后的最终稿为 15,255 B、SHA-256 7d99a74e0e935d0682252c1124b419a6608eb87c047b080dc2adec1b869d6cda。原独审见 [INDEPENDENT_MATH_REVIEW_NEURO_V1.json](multilayer_perturbation_v1/INDEPENDENT_MATH_REVIEW_NEURO_V1.json)，Git blob 2ac48718bdaee015ba652572702ca5034d954c76；[最终版本绑定补充](multilayer_perturbation_v1/FINAL_SUBJECT_BINDING_NEURO_V1.json) 为 b460ebcf3705401fd5f3fdee040c5ef03f4c11fb。实际 model.py Git blob 36f6c71d0b01cfab16bb28f2d6e22041587444cd，config.py 为 2d8cece354840fc1aa952d3d54ea67e97fe9d892。它是新解析推导；旧数值执行的来源与状态保持不变。新精确常数/包络检查见同目录 RESULT.json（SHA-256 9823c4632b6051b7c81673c976cf70a00a678e8518ad05e785b89d24e41f9f50）与 EXECUTION_RECEIPT.json（d6301ea427e97d8fe99b28b23a7eda5871e5b6a443f503a56317f970887263d0），不是模型运行。
 
 [C20] [单 Cell 参数候选物化的实现、限制与实际验证](cell_head_materializer/MATERIALIZER_REVIEW_ZH.md)，完整原件索引见 [DELIVERY.json](cell_head_materializer/DELIVERY.json)。生产函数 Git blob：3a4ee86d40ba7722c463a5f5ab0ada46292f9139；旧 canonical preimage 提取：4cdaf66c4934cdae98b2d05861565726666f7068；最终测试源码：f752015a796dcf3db3e1edf3de1c89298c86ab7f。原两 crate RESULT SHA-256：fd57f08b0ec541c255398d8435b701d7c5438b3ad09595a8be9fe72304176aad；原 stderr：6fc79e59febd9315aea84e24019779ab21651bd7e80f2bc8cabfc29de8b4caa7；限定独审 SHA-256：6dbc9f35b14dd64910997c7125505102b49de9ac369d9571d363bd63bfaac091。
+
+[C21] [严格 canonical 解码与实际消费者](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/76985a647e30fd2144ee9ae471a1fa606c22fe4c/research/cell_system_review_20261229/cell_head_codec)。完整 DELIVERY SHA-256：bcc567d69069761a0f834a7febe82eed1ccd3ba72e1bf1388f4d96ac5a8e8895；生产 decoder：b799d314dacc6a25477d08957765e99cec40ad4812537ec13d5b339ae60888c9；修正轮 RESULT：c2a724947fdb8bc589d573e0c2f3510ae01317419e118242468224f99eb65505；限定独审：3891f73ad80599467c07ad2770d3b6b58db83372ea2d57951ddcf0c67231c226。原 owner 路径及来源见同目录 owner_paths；首次失败与实际源码仍在该交付内。
+
+[C22] [新 Colab 有限轨迹](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3ad2b6b727bd698e1ea87f4f410a59b0d375a576/research/cell_system_review_20261229/native_multilayer_trace_v1)；[独立局部区间验证与图](numerical_contract_v1/README_ZH.md)。原 ZIP SHA-256：1c2522baff330b3ae093fd7c4d76143e6392ac9d4f39996fcc2a8cceadaf3137；TRACE：ea488816c2f188b498ef11803f9fd7e3cbac873a22d848282512220745b758f4；检查器 RESULT：381cdbe93517c3a97e48cbc53f522afebda2fd7d34f2341923f260d0eead43a3；执行回执：1c0b8a2b921f29c811d88dc6522162e0e192dbc2107c2ccdbbf62f1c6e78065a；结果只读独审：cc0db695b01c6a04f9529de6fc8eee4e48ba9cf55b857d7a1ee085ee71c45d42。公开 COLAB_RECEIPT 是明确去除连接敏感字段后的派生件，原四份 runtime JSON 的大小、摘要和 ROG 路径另行保留。
+
+[C23] [CellHead 完整整数输入盒上的输出范围与参数差定理](cell_head_uniform_bounds_v1/THEOREM_ZH.md)，SHA-256：719bb2425fe5a1432c305d387d2fc058c5a9e4bf08bcaaa7fc85b50b6272db48；[源码绑定](cell_head_uniform_bounds_v1/SOURCE_BINDING.json)；[主审核对](cell_head_uniform_bounds_v1/INDEPENDENT_ROOT_REVIEW.json)。结论绑定实际 cell_head.rs 与 shared_encoder.rs 的一次向零除法及现行接口数值边界，未把解析结论登记成执行。
+
+[C24] [main 32d2a1fe 的 CPU 失败证据保留增量独审](upstream_run_cpu_review_32d2a1fe/REVIEW_ZH.md)；[三方 tree 与 26 路径核验](upstream_run_cpu_review_32d2a1fe/ROOT_MERGE_CHECK.json)。新 run_cpu.py SHA-256：0432f6a12e070219bf42f56504ed99c9d5855d3d00b93d0212a259ff3c041dae；原 17 故障夹具 RESULT：82da05b5ecb55226377382a9673983251dc3c33f74e6ee9865917e0182323057。原科学入口的命令、预算及 gate 保留；这批异常夹具不等于重跑科学 qualification。
 
 ### 原始论文
 

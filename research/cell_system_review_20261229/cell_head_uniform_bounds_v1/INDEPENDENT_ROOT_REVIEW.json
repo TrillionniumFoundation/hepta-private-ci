@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.cell-head-uniform-bound.root-static-review.v1",
+  "reviewer": "/root",
+  "subject_sha256": "719bb2425fe5a1432c305d387d2fc058c5a9e4bf08bcaaa7fc85b50b6272db48",
+  "subject_git_blob": "5da8006acd0e9f5153dc4d3d9c2ce7a4a84373a0",
+  "source_bindings_checked": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "git_blob": "4cdaf66c4934cdae98b2d05861565726666f7068",
+      "bytes": 12383,
+      "sha256": "748382c716f6fccd09d33e4a4b74afa73b21548d028600d11f2eabe23e39a253"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "git_blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+      "bytes": 11146,
+      "sha256": "95695915cc1c71ae9523d8f521e5ad40aeff450846d1d98d55b314295ab7e886"
+    }
+  ],
+  "read_scope": "Complete theorem, complete shared_encoder.rs, CellHead constants/constructor/accessors/evaluate and canonical definition relevant to the proof.",
+  "conclusion": "No blocking mathematical discrepancy found within the declared common-feature full integer box.",
+  "checked": [
+    "Bias multiplies S before one truncation toward zero; no per-product rounding is assumed.",
+    "Current parameter/feature/dimension caps bound all i128 accumulation prefixes and subsequent i64 conversion.",
+    "Same-sign and opposite-sign cases prove the common-scale ceiling difference bound.",
+    "All full-box vertices produce S-divisible numerators, establishing exact row endpoints and attainment of the algebraic maximum parameter-difference bound.",
+    "Whole-interface success additionally requires every action/value row in [-8S,8S] and uncertainty in [0,8S]; constructor validity alone is insufficient.",
+    "Different generations require separately valid batches. The same encoder identity alone does not establish equality of feature values.",
+    "Strict integer abstention conditions, rowwise argmax margins and the explicit full-continuation semantic conditions remain separate."
+  ],
+  "new_execution": {
+    "rust_tests": false,
+    "models": 0,
+    "native_calls": 0,
+    "scientific_experiments": 0
+  },
+  "limits": [
+    "The theorem and counterexamples are analytic, not new execution evidence.",
+    "The full feature box may strictly contain the encoder reachable set.",
+    "The implemented analyzer and its actual tests are a separate delivery.",
+    "This review adds no learner, dataset authenticity, owner authority, adoption or positive task improvement."
+  ]
+}

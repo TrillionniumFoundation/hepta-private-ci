@@ -17,10 +17,11 @@ Cell 架构支持递归改进的条件、干细胞与七个功能族如何划分
 | Objective 材料交接 | 认证并持久读回的原件传给 provider；原 profile/context/envelope 在调用前严格对应 | [production_objective_handoff](production_objective_handoff/)；指定 Agentd 279/279 |
 | 指定模型代际消费 | PredictBound 比较实际 resident 的完整 pin；身份不符后旧句柄不能重新使用 | [production_cell_identity](production_cell_identity/)；280/280，另一次同 case 定向观察 |
 | 不可变 head 参数候选 | typed 坐标、精确 Q32→Q24、基摘要/下一代/范围检查，实际 evaluate 消费 | [cell_head_materializer](cell_head_materializer/MATERIALIZER_REVIEW_ZH.md)；两 crate 503/503 |
+| canonical head 解码 | 严格外部摘要与 wire 边界，回到原构造器；解码结果实际 evaluate，旧代 batch 被拒绝 | [cell_head_codec](cell_head_codec/)；修正轮 510/510，207 个结构畸形输入零分配探针 |
 | 格式识别 | JSON 证据不再送入 Starlark formatter；错误 Starlark 继续失败 | [format_json_evidence_v1](format_json_evidence_v1/README_ZH.md) |
 | Windows checkout | 在 checkout 前启用 Git 长路径，并显式使用 runner.temp 工作目录 | [windows_checkout_longpaths](windows_checkout_longpaths/) |
 
-三个 Rust 计数来自不同固定阶段，不相加为最终树的独有覆盖数。实际测试源码、
+这些 Rust 计数来自不同固定阶段，不相加为最终树的独有覆盖数。实际测试源码、
 原日志、首次失败及规定 fix/fmt 后的差异分别保存。单 head 升到 g+1 仍拒绝 g
 代共享特征批次；完整 bundle 采用和普通请求接线是后续的真实集成边界。
 
@@ -33,6 +34,8 @@ Cell 架构支持递归改进的条件、干细胞与七个功能族如何划分
 | 投影编辑及切换 | 原生投影、生命周期与真实不收缩反例；共同幅度界不冒充闭环增量收缩 | [native_plasticity_integration](native_plasticity_integration/)、[projected_switching_integration](projected_switching_integration/) |
 | b/ready 商见证 | 四项限定 HIA claims、两次 Colab 资格和最终受管 session；官方制品大小指标仍 unchanged | [native_bready_integration](native_bready_integration/README_ZH.md) |
 | 多层扰动 | 从实际 ODE 到不同输入下的完整 residual/head 条件误差界；独立审阅和一次精确有理检查 | [multilayer_perturbation_v1](multilayer_perturbation_v1/README_ZH.md) |
+| 新有限轨迹与局部区间 | 新 Colab 保存 200 个参数、128 次 native 调用；独立向外区间验证通过 48 项包络及 8 项严格分类间隔 | [原轨迹](native_multilayer_trace_v1/README_ZH.md)、[数值合同与图](numerical_contract_v1/README_ZH.md) |
+| head 参数差解析界 | 完整 signed Q24 输入盒的精确行端点及差界；实际输出还须两代 head 全域成功与身份/语义前提 | [cell_head_uniform_bounds_v1](cell_head_uniform_bounds_v1/THEOREM_ZH.md) |
 | 配对风险 | 恢复原方法，新有限整数枚举与稀有转移解析收紧；覆盖通过与正收益分开 | [paired v2](paired_encoder_risk_bridge_v1/independent_finite_verification_v2/README_ZH.md)、[paired rare](paired_rare_transition_verification_v1/README_ZH.md) |
 
 host 系数、量化、商提议、张量编排与学习并未因局部 HIA 核通过而全部成为原生。
@@ -45,6 +48,10 @@ TAIL 提交后恢复、隐式 NDU 的一阶梯度参考及计算成本推导。
 [27 基线审阅](NDU_RARE_TRANSITION_AND_BASELINE_SETUP_INCREMENT_ZH.md) 保留完整 setup
 计价后的负结果：NDU 对 26 个对照赢 23、输 3。条件性 416,211 工作单位门是
 明确的优化目标，尚非已实现节省。新 Calls4 的 TAIL 覆盖不改写旧 H36 的状态。
+
+[32d2a1fe 增量审阅](upstream_run_cpu_review_32d2a1fe/REVIEW_ZH.md) 已整合 CPU
+异常路径的原始日志、结果及 SUMMARY 保留修复。17 项原故障夹具通过；这次整合
+核对 26 个文件与 12 个输入 tree，没有重新运行科学入口。
 
 ## 审计范围与历史记录
 
