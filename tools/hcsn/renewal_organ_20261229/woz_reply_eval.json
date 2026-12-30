@@ -1,0 +1,145 @@
+{
+  "assembly_calls": 126,
+  "assembly_cases": 6,
+  "backend": "hia-direct-native-linux-x86_64",
+  "cases_sha256": "15e243541dfadc838990f6881a66d1be30403436a175627e773be8d4053b56ec",
+  "errors": [],
+  "events": {
+    "added": 640,
+    "changed": 640,
+    "missing": 1280,
+    "present": 1920,
+    "removed": 640
+  },
+  "examples": {
+    "ask_en": "For the restaurant draft, could you provide the dining day?",
+    "ask_zh": "餐厅预订草稿还缺用餐日，能补充一下吗？",
+    "confirm_en": "Does the restaurant draft look right with 1 diner and 23:59 as the dining time?",
+    "confirm_zh": "餐厅预订草稿中，用餐人数为1人，用餐时间为23:59。请核对这些信息。",
+    "correct_en": "Compared with the previous restaurant draft, the dining day is no longer listed, the number of diners was added as 1 and the dining time changed to 23:59.",
+    "correct_zh": "与上一份餐厅预订草稿相比，用餐日不再列出，新增了用餐人数（1人），用餐时间改为23:59。"
+  },
+  "filtered_snapshot": "与上一份酒店入住草稿相比，入住人数不再列出。",
+  "invalid": {
+    "bad_surface": 16,
+    "bad_surface_rejected": 16,
+    "invalid_control": 10,
+    "invalid_control_rejected": 10,
+    "invalid_field": 340,
+    "invalid_field_rejected": 340
+  },
+  "metrics": {
+    "abstain": {
+      "claim_markers": 0,
+      "exact": 412,
+      "invariant": 412,
+      "n": 412
+    },
+    "all": {
+      "claim_markers": 0,
+      "exact": 3300,
+      "invariant": 3300,
+      "n": 3300
+    },
+    "ask": {
+      "claim_markers": 0,
+      "exact": 1100,
+      "invariant": 1100,
+      "n": 1100
+    },
+    "confirm": {
+      "claim_markers": 0,
+      "exact": 1100,
+      "invariant": 1100,
+      "n": 1100
+    },
+    "correct": {
+      "claim_markers": 0,
+      "exact": 1100,
+      "invariant": 1100,
+      "n": 1100
+    },
+    "correct_ablation": {
+      "n": 275,
+      "other_service_exact": 0,
+      "same_comparator_exact": 144
+    },
+    "current_only_correct": {
+      "groups": 80,
+      "max_exact": 80,
+      "trials": 1100
+    },
+    "en": {
+      "claim_markers": 0,
+      "exact": 1650,
+      "invariant": 1650,
+      "n": 1650
+    },
+    "hotel": {
+      "claim_markers": 0,
+      "exact": 1500,
+      "invariant": 1500,
+      "n": 1500
+    },
+    "literal_sets_ask": {
+      "extra_display_pairs": 1200,
+      "outputs": 848,
+      "required_pairs": 0,
+      "required_pairs_visible": 0,
+      "same_current_pairs": 80
+    },
+    "literal_sets_confirm": {
+      "extra_display_pairs": 0,
+      "outputs": 1020,
+      "required_pairs": 1920,
+      "required_pairs_visible": 1920,
+      "same_current_pairs": 1020
+    },
+    "literal_sets_correct": {
+      "extra_display_pairs": 528,
+      "outputs": 1020,
+      "required_pairs": 1280,
+      "required_pairs_visible": 1280,
+      "same_current_pairs": 564
+    },
+    "multi": {
+      "claim_markers": 0,
+      "exact": 1736,
+      "invariant": 1736,
+      "n": 1736
+    },
+    "restaurant": {
+      "claim_markers": 0,
+      "exact": 1500,
+      "invariant": 1500,
+      "n": 1500
+    },
+    "single": {
+      "claim_markers": 0,
+      "exact": 1152,
+      "invariant": 1152,
+      "n": 1152
+    },
+    "train": {
+      "claim_markers": 0,
+      "exact": 300,
+      "invariant": 300,
+      "n": 300
+    },
+    "zh": {
+      "claim_markers": 0,
+      "exact": 1650,
+      "invariant": 1650,
+      "n": 1650
+    }
+  },
+  "native_calls_including_controls": 152139,
+  "rail_pairs": 7199,
+  "source_sha256": "16337f6f8706cacf5c82e2514be569b80fb2933fe5be2201711eb21e897f2355",
+  "transition_patterns": 550,
+  "unsupported_substitution": [
+    "Does the train draft look right with 1 passenger?",
+    "Does the train draft look right with 2 passengers?"
+  ],
+  "weights": "d697435239bb415a694fa071c903985ba0895061355f87b1cc48aa375ce43fca"
+}
