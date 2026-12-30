@@ -22,7 +22,7 @@ MANIFEST_SHA = "5b4c24d05a1f5ebd89e62474cb37e9a9523601c9320bfbda2dfcf6ff2362ba4e
 MAX_TOTAL = 16 << 20
 HERE = Path(__file__).resolve().parent
 
-class NoRecoupled(urllib.request.HTTPRecoupledHandler):
+class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, request, response, code, message, headers, new_url):
         return None
 
@@ -52,7 +52,7 @@ def github_request(suffix):
                  "X-GitHub-Api-Version": "2022-11-28",
                  "User-Agent": "hepta-original-evidence-retention"},
     )
-    return urllib.request.build_opener(NoRecoupled()).open(request, timeout=30)
+    return urllib.request.build_opener(NoRedirect()).open(request, timeout=30)
 
 def obtain():
     with github_request("") as response:
