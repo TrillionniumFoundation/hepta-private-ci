@@ -1,0 +1,51 @@
+--- v2/global_law_run.py
++++ v3/global_law_run.py
+@@ -42,17 +42,30 @@
+ 
+ def rejection_checks(law,descriptors,evidence):
+     y=law.continuation[:2].clone().requires_grad_(True)
+-    keys=law.keys[:2];before=canonical(evidence.trace.records)
+-    rows=[]
++    keys=law.keys[:2]
++    def work_snapshot():
++        return dict(model_meter=evidence.meter.totals(),
++            scalar_trace=json.loads(canonical(evidence.trace.records)),
++            model_backward_attempts=sum(row.get("model_backward_attempts",0)
++                for row in evidence.live.values()),
++            model_backward_completed=sum(row.get("model_backward_completed",0)
++                for row in evidence.live.values()))
++    original=work_snapshot();rows=[]
+     def reject(name,call,mode=None):
++        before=work_snapshot()
+         try:
+             if mode is None:call()
+             else:
+                 with mode:call()
+         except ValueError as error:
+-            rows.append(dict(name=name,passed=True,error=str(error)))
++            row=dict(name=name,rejected=True,error=str(error))
+         else:
+-            rows.append(dict(name=name,passed=False,error="unexpected acceptance"))
++            row=dict(name=name,rejected=False,error="unexpected acceptance")
++        after=work_snapshot()
++        row.update(observed_work_before=before,observed_work_after=after,
++            observed_work_unchanged=canonical(before)==canonical(after))
++        row["passed"]=row["rejected"] and row["observed_work_unchanged"]
++        rows.append(row)
+     normal=lambda:chunk_surrogate(law,0,y,keys=keys,generation=law.generation)
+     reject("no_grad_rejects_surrogate",normal,torch.no_grad())
+     reject("inference_mode_rejects_surrogate",normal,torch.inference_mode())
+@@ -61,9 +74,11 @@
+     reject("atom_order_mismatch",lambda:chunk_surrogate(law,0,y,keys=tuple(reversed(keys)),generation=law.generation))
+     reject("overlapping_partition",lambda:verify_partition(law,[descriptors[0],*descriptors]))
+     reject("incomplete_partition",lambda:verify_partition(law,descriptors[:1]))
++    final=work_snapshot()
+     return dict(records=rows,passed=all(row["passed"] for row in rows),
+-        original_scalar_trace_unchanged=before==canonical(evidence.trace.records),
+-        model_forwards=0,scalar_forwards=0,backwards=0)
++        original_scalar_trace_unchanged=original["scalar_trace"]==final["scalar_trace"],
++        original_model_meter_unchanged=original["model_meter"]==final["model_meter"],
++        observed_work_before=original,observed_work_after=final)
+ 
+ 
+ def run_modality(model,kind,loaded,prior_dir,prior,evidence,metadata,freeze_sha):

@@ -1,0 +1,58 @@
+{
+  "added_files": [
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/global_law_gradient_v1/REJECTION_OBSERVATION_REVISION_V3.md"
+  ],
+  "candidate": {
+    "bytes": 4250,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_law_gradient_qualification_source_v3/QUALIFICATION_CANDIDATE_V3.json",
+    "sha256": "2ba0c48977c66cf31fb27b827ff4dbac0288e95210d17d2233e0f957901ab8a2"
+  },
+  "changed_prior_files": [
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/global_law_gradient_v1/global_law_run.py"
+  ],
+  "changed_source": {
+    "bytes": 12298,
+    "filename": "global_law_run.py",
+    "sha256": "16790ac14ed33d792cb87536237c690fb1267b4187b6c1359b4c23e10656d85d"
+  },
+  "closed_findings": [
+    {
+      "id": "D01",
+      "resolution": "work_snapshot records ForwardMeter.totals, a canonical-JSON deep copy of Trace.records and caller model-backward attempt/completion counters. Every unchanged fixed callback is surrounded by snapshots. A case passes only if it raises ValueError and its full observed work snapshot is unchanged. The hard-coded zero-call fields are removed."
+    }
+  ],
+  "diff": {
+    "bytes": 2649,
+    "sha256": "958d05a8573a2cb79b27cd1974fd8cd1551d9d771e0cbe92cd807bfd7ce4e20d"
+  },
+  "diff_checks": [
+    "The source diff is regenerated from exact retained V2 and current V3 bytes and must equal the declared patch.",
+    "Only global_law_run.py changes among the twenty-one previous scientific files; one explanatory revision document is added. All other source hashes and the original model/core dependencies remain identical.",
+    "The callback execution body, six cases, inputs, model schedule, cotangent construction, first-order replay, tolerances and output tensor schedule are unchanged.",
+    "Canonical JSON copying makes the retained Trace observation independent of later mutation. ForwardMeter.totals returns a fresh aggregate mapping and the two backward counters are integer sums.",
+    "The same entry still requires exactly eight forwards, two scalar forwards/backwards, four model backwards and fourteen private tensor outputs. This metadata revision adds no scientific work.",
+    "Per-case pass implies the observed meter/Trace/caller counters are unchanged; original_model_meter_unchanged is also exposed. These observations do not make the primitive API itself certify that arbitrary callers executed backward.",
+    "Unexpected exceptions still propagate to the entry's failure preservation. This review does not reinterpret failures as successful zero-work cases."
+  ],
+  "freeze": {
+    "bytes": 5392,
+    "count": 22,
+    "sha256": "69bb81e737a7f7594d0b0f18e44944671fad608f675df478d26417a08637768f"
+  },
+  "new_scientific_executions": 0,
+  "patch_exact": true,
+  "reviewer": "natural_inputs_decoder",
+  "schema": "hepta.independent-source-diff-review.v1",
+  "scope_limits": [
+    "Static review only; no candidate module imported and no original private tensor loaded.",
+    "No runtime output, quality improvement, common semantic alignment, higher-order gradient or global training optimum is established.",
+    "The strict source/input/runtime/transport gate and future actual result remain separate."
+  ],
+  "source_identity_review": {
+    "all_exact": true,
+    "bytes": 9320,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/theory_reviews/global_law_gradient_qualification_source_v3/SOURCE_IDENTITY_REVIEW_V1.json",
+    "sha256": "9d067d932bc8bbfc60cb3eb8d4ac46081e24a0d4717a8ab15b690918fde245ba"
+  },
+  "status": "PASS_SOURCE_REVIEW_NO_EXECUTION"
+}

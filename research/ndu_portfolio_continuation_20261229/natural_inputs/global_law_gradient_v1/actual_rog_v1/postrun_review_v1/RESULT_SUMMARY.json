@@ -1,0 +1,154 @@
+{
+  "artifact_manifest": {
+    "bytes": 30212,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_law_gradient_actual_rog_v1/global_law_gradient_work/artifacts/global_law_gradient_artifact_manifest.json",
+    "sha256": "4cc71a7aea8312632cb7ec8fef49f860096b5f60686a4c340220dd67c99371cf"
+  },
+  "qualification": {
+    "bytes": 177713,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_law_gradient_actual_rog_v1/global_law_gradient_work/results/QUALIFICATION.json",
+    "sha256": "a43e90d7ea60ccb04b583d1d7051e33e68a47c33026c1d21d9ee5080eb12fe88"
+  },
+  "run": {
+    "bytes": 31533,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_law_gradient_actual_rog_v1/global_law_gradient_work/RUN_RECEIPT.json",
+    "sha256": "d00e8f246828638faf4671d36a0039e48cb77e350434fe6bf735d0ca9567c6f0"
+  },
+  "schema": "hepta.global-law-gradient-raw-result-summary.v1",
+  "scientific_calls_in_this_readonly_summary": 0,
+  "value": {
+    "actual_forward_counts": {
+      "completed_block_events": 1472,
+      "completed_dense_macs": 9908224,
+      "completed_output_tensor_bytes": 312320,
+      "decoder_entries": 8,
+      "full_forward_completed": 8,
+      "full_forward_entries": 8,
+      "stem_entries": 8
+    },
+    "counts_match": true,
+    "current_evidence_structure": {
+      "keys": [
+        "completed_modalities",
+        "elapsed_seconds",
+        "implicit_trace",
+        "live",
+        "observed_meter",
+        "private_files",
+        "retention_errors",
+        "stage"
+      ],
+      "size": 8,
+      "type": "dict"
+    },
+    "dense_MAC_excludes_backward_nonlinear_root_hashing_and_IO": true,
+    "elapsed_seconds": 0.8102063449914567,
+    "environment": {
+      "affinity": [
+        0
+      ],
+      "cgroup_observation": {
+        "cpu_max": "100000 100000",
+        "memory_max": "2147483648",
+        "own_pid_present": true,
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2c4d0d94d-49c7-1c44c.service"
+      },
+      "executable": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+      "external_H_seconds": 600,
+      "internal_seconds": 180,
+      "interop_threads": 1,
+      "per_process_as_bytes": [
+        17179869184,
+        17179869184
+      ],
+      "python": "3.12.3",
+      "request_and_AS_are_not_aggregate_enforcement": true,
+      "requested_H_memory_max_bytes": 2147483648,
+      "scientific_tree_seconds": 240,
+      "torch": "2.9.1+cpu",
+      "torch_build": "PyTorch built with:\n  - GCC 13.3\n  - C++ Version: 201703\n  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.7.1 (Git Hash 8d263e693366ef8db40acc569cc7d8edf644556d)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX512\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=5811a8d7da873dd699ff6687092c225caffcf1bb, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOCUPTI -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.9.1, USE_CUDA=0, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, \n",
+      "torch_git": "5811a8d7da873dd699ff6687092c225caffcf1bb",
+      "torch_threads": 1
+    },
+    "execution_complete": true,
+    "expected_forward_counts_structure": {
+      "keys": [
+        "completed_block_events",
+        "completed_dense_macs",
+        "completed_output_tensor_bytes",
+        "decoder_entries",
+        "full_forward_completed",
+        "full_forward_entries",
+        "stem_entries"
+      ],
+      "size": 7,
+      "type": "dict"
+    },
+    "first_order_only": true,
+    "first_pass_saved_tensor_loads": 4,
+    "guards_structure": {
+      "keys": [
+        "global_rng_unchanged",
+        "inputs_unchanged",
+        "priors_unchanged",
+        "sources_unchanged"
+      ],
+      "size": 4,
+      "type": "dict"
+    },
+    "implicit_backward_calls": 2,
+    "implicit_forward_calls": 2,
+    "input_manifest_sha256": "3e555ab3b57b123e918a5c1f2b06b1c407fbe97aec383adddc525f208dc08b6b",
+    "interface_rejection_cases": 6,
+    "memory_qualification_scope": "One replay graph at a time; retained oracle and output evidence also use memory.",
+    "missing_or_failed_work_is_not_assumed_zero": true,
+    "model_backward_attempts": 4,
+    "model_backward_completed": 4,
+    "model_forwards": 8,
+    "native_calls": 0,
+    "new_quality_or_generalization_claim": false,
+    "no_automatic_scientific_retry": true,
+    "old_oracle_tensor_loads": 4,
+    "optimizer_steps": 0,
+    "passed": true,
+    "peak_self_rss_kib": 257420,
+    "prior_manifest_sha256": "4a4ee6cb3317dff69ffabe8867bb66775996324e2db948e5a83c2b1cb0edc8b5",
+    "private_artifact_size_gate": true,
+    "private_tensor_files_structure": {
+      "keys": [
+        "image.ACCUMULATED.pt",
+        "image.FIRST.0.pt",
+        "image.FIRST.1.pt",
+        "image.LAW.pt",
+        "image.ORIGINAL_STATE.pt",
+        "image.REPLAY.0.pt",
+        "image.REPLAY.1.pt",
+        "speech.ACCUMULATED.pt",
+        "speech.FIRST.0.pt",
+        "speech.FIRST.1.pt",
+        "speech.LAW.pt",
+        "speech.ORIGINAL_STATE.pt",
+        "speech.REPLAY.0.pt",
+        "speech.REPLAY.1.pt"
+      ],
+      "size": 14,
+      "type": "dict"
+    },
+    "reports_structure": {
+      "keys": null,
+      "size": 2,
+      "type": "list"
+    },
+    "retention_errors_structure": {
+      "keys": null,
+      "size": 0,
+      "type": "list"
+    },
+    "same_semantic_multimodal_claim": false,
+    "scalar_iterations": 160,
+    "schema": "hepta.global-law-chunk-gradient-qualification.v1",
+    "separate_modality_laws": true,
+    "source_freeze_sha256": "69bb81e737a7f7594d0b0f18e44944671fad608f675df478d26417a08637768f",
+    "training_updates": 0
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "schema": "hepta.wsp.external-quality-route-read-only-audit.v1",
+  "observed_at_utc": "2026-12-30T04:28:06.847095+00:00",
+  "result": "BLOCKED_EXISTING_NATIVE_GATE_DOES_NOT_ACCEPT_EXTERNAL_MODEL_EVALUATION",
+  "performed": "Only read fixed source blobs, preexisting Torch result/protocol, and the retained source-pinned tools/list capture",
+  "retained_catalogue": {
+    "bytes": 1942180,
+    "sha256": "d601fb764781310b752f9dc4b931a9a4842306fffafe573589a220a6bc164731",
+    "tool_count": 114,
+    "weight_tools": [
+      "weight_artifact_patch",
+      "weight_artifact_restore",
+      "weight_bellman_plan",
+      "weight_cohort_patch",
+      "weight_cohort_restore",
+      "weight_continuation_certificate",
+      "weight_guarded_linear_patch",
+      "weight_linear_forward",
+      "weight_linear_ridge_plan",
+      "weight_semantic_certificate",
+      "weight_semantic_replay"
+    ],
+    "new_read_job_id": "1a2c532c8e7-49c7-1d033",
+    "read_job_exit_code": 0
+  },
+  "installed_runtime": {
+    "source_commit": "2d6af0fc259986e2a048c1fc783b800fe987805f",
+    "binary_sha256": "ac9ff7670a861deb3fe1f88c41df8f3bb0f391c43441c83477f618c8ea350664",
+    "current_ci_source_not_executed": "0d1ca654727a3f1cd9c2ae6bd33239bc0bd22dd3"
+  },
+  "source_bindings": [
+    {
+      "path": "src/mcp/weight_guard.rs",
+      "installed_source": {
+        "commit": "2d6af0fc259986e2a048c1fc783b800fe987805f",
+        "bytes": 14117,
+        "sha256": "4defa1534a686ec5618b2c28f9cf5bf2e43b30c2835023799bd62e27d188ddde"
+      },
+      "current_ci_equal_tree_local_source": {
+        "commit": "356a09e9cd78cda3365fdec9902c8ec9ca59299f",
+        "bytes": 15006,
+        "sha256": "69c7e66d6e2b0af51a45787561f78f2467f0ff217e8a1aa1b10d54fb99e3298f"
+      },
+      "bytes_equal": false
+    },
+    {
+      "path": "src/mcp/weight_guard_journal.rs",
+      "installed_source": {
+        "commit": "2d6af0fc259986e2a048c1fc783b800fe987805f",
+        "bytes": 30493,
+        "sha256": "5fa9401a36da620e7fb2f2d78c383d8348f7c157739f97ff6a5f116b1f27b78c"
+      },
+      "current_ci_equal_tree_local_source": {
+        "commit": "356a09e9cd78cda3365fdec9902c8ec9ca59299f",
+        "bytes": 30583,
+        "sha256": "ce11528f32d76f8f9b49d1573d6957f641de61b6a55008f45596920495800a6a"
+      },
+      "bytes_equal": false
+    },
+    {
+      "path": "src/mcp/weight_forward.rs",
+      "installed_source": {
+        "commit": "2d6af0fc259986e2a048c1fc783b800fe987805f",
+        "bytes": 9753,
+        "sha256": "dadb00544ecbb080bc1d480b2aa9165900d25c135627dad8b04b02a39037a161"
+      },
+      "current_ci_equal_tree_local_source": {
+        "commit": "356a09e9cd78cda3365fdec9902c8ec9ca59299f",
+        "bytes": 9753,
+        "sha256": "dadb00544ecbb080bc1d480b2aa9165900d25c135627dad8b04b02a39037a161"
+      },
+      "bytes_equal": true
+    },
+    {
+      "path": "src/mcp/weight_artifact.rs",
+      "installed_source": {
+        "commit": "2d6af0fc259986e2a048c1fc783b800fe987805f",
+        "bytes": 19861,
+        "sha256": "6822c543eb3fdaef2694162f7ce0b056029bef8dd5424b880a113f0564651049"
+      },
+      "current_ci_equal_tree_local_source": {
+        "commit": "356a09e9cd78cda3365fdec9902c8ec9ca59299f",
+        "bytes": 19861,
+        "sha256": "6822c543eb3fdaef2694162f7ce0b056029bef8dd5424b880a113f0564651049"
+      },
+      "bytes_equal": true
+    },
+    {
+      "path": "src/mcp/weight_tensor.rs",
+      "installed_source": {
+        "commit": "2d6af0fc259986e2a048c1fc783b800fe987805f",
+        "bytes": 5700,
+        "sha256": "8a5b0a154f5cd6236b06585833e4ce6fdc98dcad9428f51c308a0baea18c4e6f"
+      },
+      "current_ci_equal_tree_local_source": {
+        "commit": "356a09e9cd78cda3365fdec9902c8ec9ca59299f",
+        "bytes": 5700,
+        "sha256": "8a5b0a154f5cd6236b06585833e4ce6fdc98dcad9428f51c308a0baea18c4e6f"
+      },
+      "bytes_equal": true
+    },
+    {
+      "path": "src/mcp/weight.rs",
+      "installed_source": {
+        "commit": "2d6af0fc259986e2a048c1fc783b800fe987805f",
+        "bytes": 27627,
+        "sha256": "6da2c5667469cb76bd8c61bf69b25ba9a39d376bf966b1a30eaddcbb20852f6a"
+      },
+      "current_ci_equal_tree_local_source": {
+        "commit": "356a09e9cd78cda3365fdec9902c8ec9ca59299f",
+        "bytes": 27627,
+        "sha256": "6da2c5667469cb76bd8c61bf69b25ba9a39d376bf966b1a30eaddcbb20852f6a"
+      },
+      "bytes_equal": true
+    },
+    {
+      "path": "src/mcp/weight_native.rs",
+      "installed_source": {
+        "commit": "2d6af0fc259986e2a048c1fc783b800fe987805f",
+        "bytes": 15242,
+        "sha256": "bcb5a50323a6fc32e6ed45bc5536bbd59765cabc7fab11af5b738883a7f84839"
+      },
+      "current_ci_equal_tree_local_source": {
+        "commit": "356a09e9cd78cda3365fdec9902c8ec9ca59299f",
+        "bytes": 15242,
+        "sha256": "bcb5a50323a6fc32e6ed45bc5536bbd59765cabc7fab11af5b738883a7f84839"
+      },
+      "bytes_equal": true
+    }
+  ],
+  "actual_native_gate": {
+    "api": "weight_guarded_linear_patch",
+    "source_path": "src/mcp/weight_guard.rs",
+    "route_path": "src/mcp/server.rs",
+    "journal_path": "src/mcp/weight_guard_journal.rs",
+    "allowed_top_level_fields": [
+      "bias",
+      "constraints",
+      "inputs",
+      "max_update_l2_norm",
+      "minimum_gain",
+      "objective",
+      "patch"
+    ],
+    "required_fields": [
+      "patch",
+      "inputs",
+      "objective",
+      "minimum_gain",
+      "constraints"
+    ],
+    "additional_properties": false,
+    "objective_kinds": [
+      "squared_error",
+      "action_value"
+    ],
+    "computes_predictions_in_Rust": true,
+    "prediction_operation": "one F32 tensor, X times W transpose plus one shared explicit bias; 1..64 rows",
+    "accepts_external_predictions": false,
+    "accepts_external_metrics_or_receipt_digest": false,
+    "accepts_preexisting_artifact_id_as_evaluation_input": false,
+    "acceptance": "finite nonnegative minimum_gain; internally computed gain must be strictly greater; constraints all pass",
+    "failure_path": "Rust automatically calls weight_artifact::restore_with_state on internally created/reused candidate; verifies restored full parent SHA and repeated native linear predictions",
+    "source_and_request_binding": "Exact source SHA and old element bytes; canonical whole request; named-source fingerprint journal. This does not authenticate arbitrary external Torch execution."
+  },
+  "frozen_Torch_evidence": {
+    "result_path": "/workspace/scratch/c072924da547/hepta-private-ci/research/wsp_checkpoint_bridge_20261229_c072/native_cached_price/RESULT.public.json",
+    "result_sha256": "a14301db83cce150c6323f3914e4ce878fd3f4670e5b1ed54cd6fb77205bed66",
+    "protocol_path": "/workspace/scratch/c072924da547/hepta-private-ci/research/wsp_checkpoint_bridge_20261229_c072/native_cached_price/PROTOCOL.declared.public.json",
+    "protocol_sha256": "eec65634fc6bc990adc9665b59657fea9e3503e44328688d43bc13d9b7b3d758",
+    "driver_sha256": "63e959349ea243f4816dd03e7ccb27945f55b97aa191531a25a5d3af7d06381b",
+    "pins": {
+      "base_manifest": "3e5ec6c86be1cfa0bad3835467a7dd4b06f59f76dc956e920a3fcd2de6428701",
+      "binding_audit": "688753e95cc142c765ec938c3de264e3a4fcbba3d410a6421332a31ec15420ab",
+      "child_adapter": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "child_manifest": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+      "cpu_inputs": "b7ef0f463da2d21df42fa0a89a97872f18949afa93450029d8aeb34a9714e5ff",
+      "deployed_model_source": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+      "feature_manifest": "a05a2d95e7f34f256c503294752fb96dfd943d5974cdb6d84b6452730dc50a1e",
+      "original_24_result": "8add76801ad51ce2dae34e3a9ad231a2c6da242b9abbbde0b7a6304ddc783294",
+      "original_job": "22f165d29acf615af26acf361d8b1dbaaa26e6644db443cb1a17ebf04648a1d7",
+      "parent_adapter": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73"
+    },
+    "candidate_sha256": "39f85685dbdbcc33a4468b330828cdf8a3be81d2176863bc9c752111f4698a68",
+    "parent_metrics": {
+      "accuracy": 0.03125,
+      "brier": 0.9836787723056344,
+      "ce": 2.352705808322973,
+      "hits": 1,
+      "n": 32,
+      "prediction_counts": [
+        20,
+        0,
+        1,
+        0,
+        2,
+        8,
+        1
+      ],
+      "probability_and_loss_dtype": "torch.float64_from_CPU_float32_logits"
+    },
+    "child_metrics": {
+      "accuracy": 0.03125,
+      "brier": 0.982978880511895,
+      "ce": 2.3504292292117963,
+      "hits": 1,
+      "n": 32,
+      "prediction_counts": [
+        20,
+        0,
+        1,
+        0,
+        2,
+        8,
+        1
+      ],
+      "probability_and_loss_dtype": "torch.float64_from_CPU_float32_logits"
+    },
+    "candidate_metrics": {
+      "accuracy": 0.03125,
+      "brier": 0.9795937816204285,
+      "ce": 2.3393253032866457,
+      "hits": 1,
+      "n": 32,
+      "prediction_counts": [
+        20,
+        0,
+        1,
+        0,
+        2,
+        8,
+        1
+      ],
+      "probability_and_loss_dtype": "torch.float64_from_CPU_float32_logits"
+    },
+    "child_logits_sha256": "d7ce859b7fc713e12fdc6ea3ac2b89a7d8ffecfa117c0a5dbe8bdabda4132946",
+    "candidate_logits_sha256": "af95bcfacaa5215c0a4f4327cad9aa124bc384007c355b5dc9549950bcf23ef2",
+    "graph_scope": "cached post-LayerNorm h1 -> actual RowLoRA W1 -> GELU -> RowLoRA A3/B3 -> PRICE logits and mask",
+    "row_count": 32,
+    "all_rows_previously_TRAIN_measurement_calibration_selection_exposed": true,
+    "new_observations": 0,
+    "full_encoder_forwards": 0,
+    "ACT_forwards": 0,
+    "NDU_or_return_evaluated": false,
+    "qualification_status_is_not_classification_improvement": true
+  },
+  "binding_gap": [
+    "The actual candidate changes model.scorer.3.A, a rank-one factor with shape [1,768]; the existing guard sees this one tensor, not W1/GELU/base W3/B3/scales/PRICE masks and seven-way classification.",
+    "ActionValue selects output columns within each row. One-column A3 output is not the existing PRICE classification graph.",
+    "No existing request member accepts or validates the frozen Torch result, its row/label/mask identities, graph identity, logits digest, or full-model candidate-to-evaluation lineage.",
+    "Passing Torch output values as synthetic inputs/labels would create a different linear surrogate. A request hash would bind those supplied numbers but would not prove that the native gate evaluated the given checkpoint's actual graph.",
+    "A Python decision followed by artifact_restore would be external orchestration, not the requested existing Rust quality gate."
+  ],
+  "minimum_new_contract_if_future_implementation_is_authorized": [
+    "A native, explicitly versioned immutable evaluation-receipt admission route with closed schema and no arbitrary callbacks.",
+    "Bind parent/candidate complete checkpoint SHA, exact native artifact ID, immutable evaluation bundle bytes, execution source, base/tokenizer/data/row order/labels/masks/dtype and metric semantics.",
+    "Authenticate the trusted original execution lineage; matching a caller-supplied hash alone cannot establish which model produced logits.",
+    "Recompute declared metrics and strict acceptance from authenticated raw outputs in Rust, with missing/mismatched/nonfinite evidence refused before acceptance.",
+    "Durably bind one candidate and one predeclared gate to restore_with_state; verify original full SHA after rejection and preserve failed recovery as unverified.",
+    "Keep this known-outcome integration replay separate from new holdout science and task-return claims."
+  ],
+  "execution_counts": {
+    "new_runtime_instances": 0,
+    "new_quality_gate_calls": 0,
+    "new_model_calls": 0,
+    "new_patch_calls": 0,
+    "new_restore_calls": 0,
+    "new_fit_calls": 0,
+    "readonly_catalogue_parse_processes": 1
+  },
+  "runnable_integration_protocol_frozen": false,
+  "reason_no_protocol": "Existing API cannot perform the requested actual-Torch-quality join; no nominal substitute execution proposed.",
+  "CI_source_or_production_changed": false
+}
