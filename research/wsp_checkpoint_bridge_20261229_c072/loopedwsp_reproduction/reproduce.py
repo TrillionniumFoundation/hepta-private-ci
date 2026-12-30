@@ -1,7 +1,6 @@
 """Replay published LoopedWSP maze/Hanoi weights; independent seeded fixtures.
 No GPT generation, optimizer, GPU, paid API, or market data is used.
 """
-from __future__ import annotations
 import collections, copy, hashlib, importlib.util, json, pathlib, random, sys, time
 import numpy as np
 

@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.inverse-half-clock.qualification.v1",
+  "status": "frozen before this module's scientific execution",
+  "object": "One-time renewal marginals under a jointly independent common inverse-half-stable clock; separately, forced Caputo-half relaxation through the pinned positive lowpass bank.",
+  "source_base": "036e737ce7c5ba3c811ff5eaef6444c1569acd3a",
+  "theta_snapshot": "7d2a1ea9d1ca09ed1bda8a4d90862fc3634acfcc",
+  "memory_git_blob": "b65e4ad9439284301ed2e1b6d898b758874d5517",
+  "numeric_domain": {"hazard": [0,1], "recovery": [0.125,1], "initial_ready": [0,1], "date": [0,10000]},
+  "grid": {"hazards": [0,0.125,1], "recoveries": [0.125,0.5,1], "initial_ready": [0,0.3,1], "dates": [0,1e-24,1e-12,1e-6,0.01,1,10,100,10000]},
+  "mp_dps": 80,
+  "gates": {"scaled_values": 5e-12, "nonzero_count_relative": 5e-12, "scaled_parameter_jacobian": 2e-11, "joint_probability_absolute": 5e-12, "independent_integral_absolute": 2e-10},
+  "positive_bank_tolerance": 1e-6,
+  "forced_inputs": {"boundaries": [0,0.01,0.2,1,5], "values": [0.2,0.8,0.1,0.65,0.3], "initial": 0.4, "maximum_date": 20},
+  "negative_controls": ["Marginal product misses common-clock covariance", "Mean clock changes the law", "Restarting the one-time map falsely imposes a semigroup", "Raw r kernel differs from the -r-prime forcing kernel"],
+  "limits": ["No mechanical derivation from the original recoil source", "No multi-time transition API", "No general nonlinear-feedback or HJB theorem", "Positive-bank uniform bound is real arithmetic; finite F64 errors are recorded separately"]
+}

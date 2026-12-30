@@ -1,0 +1,211 @@
+# HeptaTrader 实际权重、Weight-Space Programming 与 HIA 验证
+
+日期：2026-12-29，America/New_York。实际 checkpoint、旧研究、本文新增实验及 Runtime 组件的身份分别保存，不把不同模型的结果合并成一个收益结论。
+
+## 核心发现
+
+当前最有价值的结果是明确了一条可以停止浪费算力的路径：**在固定编码输入和原历史 parent 预算下，PRICE 头层编辑的实数界排除了 31 个错误分类的翻转；随后把 scorer.1 的四个允许行一起纳入，联合实数界仍排除了全部 31 行。** 这不是仅凭优化器失败作出的判断。固定 h3 的头层间隔/可改动上界最小为 44.06；两层联合的细化界最小为 36.32。它们对应明确的有效算子模型，未覆盖冻结 encoder 以外的编辑，也不是原生 FP32 全域舍入证明。
+
+92 个原实验臂与 24 个完整父球补充臂也支持该机制解释：直接解与 normalized SGD 的平方代理结果几乎相同，分类均未改善。原始概率的温度/先验对照比微小权重编辑更能改善 CE/Brier，说明概率锐度和类别分布必须单独检查。当前证据尚未证明实际交易收益或 NDU 改善。
+
+本次还完成了冻结后配对记录检查器、保护缓存依赖、完整 parent 球数学推导、两组官方 WSP 方法复现，以及 Runtime 三通道首达质量守恒补丁和真实 HIA 数值核。各项结果与接口边界如下。
+
+## 1. 实际驻留模型与研究模型
+
+读取实际 pocket4 后，需要区分三个对象：
+
+| 对象 | 结构与任务 | 与当前问题的关系 |
+| --- | --- | --- |
+| pocket4 驻留 Laya | 约 3.219 亿基座标量，编码器冻结；768 维共享 PRICE 读出与小型 ACT 适配器 | 本次真实 checkpoint 消融的对象 |
+| 仓库 E6 研究 Actor | 4,324 个网络参数加 8 个物理参数；85 维输入；有限任务和风险代理 | 已有六模块、Bellman、保护及原生正逆写研究，不等于 Laya 市场结果 |
+| HCSN 解析单元及有限 NDU 桥 | 有限 renewal 过程、解析系数、U/Z/反馈求解及五参数分配研究 | 已有可执行有限桥接；当前 Laya resident forward 尚未因此变成 HCSN–NDU 网络 |
+
+实际 Laya adapter 共 2,379 个 F32 存储词：scorer.1 的 A 为 2×768、B 为 4×2；scorer.3 的 A 为 1×768、B 为 1×1；ACT 的 A 为 1×64、B 为 2×1。对应有效可编辑坐标为 3,968。七个 PRICE 候选共享同一条 768 维读出，不是七个独立分类头。
+
+PRICE 训练目标是未来 300 秒 midprice 的七分类交叉熵。ACT 表示 ACT/ESCALATE，其数值输入包含 PRICE 的最大概率、概率间距和熵。因此 PRICE 最后读出改变后，旧 ACT 输入缓存失效；`.detach()` 只改变导数传播。
+
+历史 parent adapter SHA-256：`52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73`。
+
+实际 child adapter SHA-256：`94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0`。
+
+基座文件约 643.8 MB；本次实验只在 pocket4 读取固定工件、有限激活与头层，不为每个候选重跑完整编码器。原基座、adapter、特征及候选 manifest 的完整摘要在 [实际运行回执](checkpoint_ablation/RESULT.public.json) 中。
+
+独立补充的 [身份绑定审计](checkpoint_ablation/BINDING_AUDIT.public.json) 完成 458 项检查：父子 scorer.1/scorer.3 的 A/B 与捕获字节一致，固定层范数通过，32 个标签与原始训练集重建及 forward receipts 一致。它没有重新执行 tokenizer 或完整候选网络，也没有把身份一致扩展为标签语义或新收益证明。第一次审计脚本遇到 manifest 字段 KeyError 的原失败版本与回执保留。
+
+项目研究基线读取自 `036e737ce7c5ba3c811ff5eaef6444c1569acd3a`。此前 [六模块状态](../wsp_continuation_20261226_29b5/SIX_MODULE_STATUS_20261227_ZH.md) 和 [谱系依赖审计](../wsp_continuation_20261226_29b5/laya_lineage_dependency/FINDINGS_ZH.md) 已经指出部分相关边界，本次将其落实到实际候选对照与新准入程序。最新 [HCSN 总报告](../hcsn_rollover_theta_20261229/FINAL_REPORT_ZH.md) 已包含有限非线性 NDU 与实际 affine HCSN 桥，不能再概括为完全没有接通。
+
+## 2. 92 臂真实 checkpoint 对照
+
+数据为实际捕获的 32×7×768 个 F32 隐藏输入。32 行均曾参与训练、校准或编辑选择；按前 16 行拟合、后 16 行重放仍然是已见历史诊断。优化 seed 只改变 minibatch 路径，不增加市场样本数。
+
+设计为 2 个数据面板 × 2 种保护条件 × 23 臂。每格包括直接球约束解、平方目标的 Adam/normalized SGD 各 5 seed、CE 的 Adam/normalized SGD 各 5 seed、同范数随机对照和不编辑。梯度方法每臂固定 512 步，每步最多 8 行。另保留 10 个温度、先验、uniform 和 sign-flip 诊断，它们不属于预算内权重臂。
+
+同格的模型、特征、标签、初始化、参数支持及约束相同。直接法优化 centered-logit 平方误差；CE 训练单独比较。实验没有匹配求解时间，也没有把这几种预设优化器称为最强全模型训练基线。
+
+全 32 行、无保护格的结果如下。CE 与 Brier 越低越好，均为未经生产 calibration 的 raw softmax 分数：
+
+| 方法 | CE | Brier | 命中 | 求候选时间 |
+| --- | ---: | ---: | ---: | ---: |
+| 当前 child，不编辑 | 2.350429449 | 0.982979086 | 1/32 | — |
+| 直接球约束平方解 | 2.349602328 | 0.982726988 | 1/32 | 55.48 ms |
+| normalized SGD，平方，5 seed 均值 | 2.349602370 | 0.982727022 | 1/32 | 26.36 ms |
+| Adam，平方，5 seed 均值 | 2.350220141 | 0.982915994 | 1/32 | 33.21 ms |
+| normalized SGD，CE，5 seed 均值 | 2.349602276 | 0.982726852 | 1/32 | 31.45 ms |
+| Adam，CE，5 seed 均值 | 2.350213659 | 0.982914003 | 1/32 | 33.27 ms |
+
+四格中 normalized SGD 与直接解的平方目标写回值最大差仅约 6.66×10⁻⁸。直接法在上述一格更慢、另外三格更快，当前数据不能支持统一的速度优势。总实验 wall 5.8501 秒、CPU 5.4397 秒，GPU 调用和候选完整模型前向均为 0。基线 NumPy F32 与捕获的 native logits 最大差 4.77×10⁻⁷，32/32 argmax 一致，但没有宣称 logits 逐字相等。
+
+保护格保留最早 4 个拟合输入的 centered logits，数值秩为 24。768 维中仍有很大的可用子空间，但直接法 CE 改善从约 8.27×10⁻⁴ 降至 1.37×10⁻⁶：可用维数多，不代表有用修正方向还在。所有 protected 候选的最大 centered-logit 漂移约 3.75×10⁻⁷，是有限精度近似保留。
+
+概率诊断中，温度 2/10 的 CE 分别约 2.094706/1.966934，Brier 约 0.901994/0.863206，命中仍为 1/32。平滑 TRAIN 先验 CE 约 1.667926、Brier 约 0.793593、命中 9/32。它使用了已见标签，且不是同参数预算候选；其意义是识别应检查的校准/分布因素，不能作为新市场提升。uniform 的确定性 argmax 取索引 0，而该组标签恰无 class 0，因此其命中数不能当作均匀随机分类的期望命中率。
+
+全部候选结果、失败限制和不利对照均保留，见 [原始结果](checkpoint_ablation/RESULT.public.json)、[协议](checkpoint_ablation/PROTOCOL.public.json)、[汇总](checkpoint_ablation/SUMMARY.public.json) 和 [独立审查](CHECKPOINT_COMPARISON_REVIEW.md)。私有激活与 checkpoint 没有复制到公开仓库。
+
+## 3. 可达性与完整 parent 球
+
+预算的真实含义是每层相对历史 parent 的 0.005、全局相对 0.0025。当前 child 已用约 93.77% 的 PRICE 头层半径；全局约束尚较宽松。本轮原 92 臂使用 child 周围的保守内接球，没有把 parent 重新定义为 child 来扩大预算。
+
+对当前预测类别 j、真实类别 y、固定候选特征差 d=h_j−h_y，若
+
+\[
+d^T w_{parent}>R\|d\|_2,
+\]
+
+则整个历史 parent 球中的任何共享读出仍使 j 胜过 y。31 个错误行全部满足该排除条件，最小比值为 44.0613007。这只约束固定 h3、共享线性头及实数模型；改变 scorer.1、encoder、输入或允许的编辑族后必须重算，原生舍入的全域界也未由此建立。
+
+为了完整解决优化域差异，新增 [完整父球推导](FULL_PARENT_BALL_DERIVATION_ZH.md)。令 e=w_child−w_parent、P 为允许编辑子空间的正交投影，完整约束可精确写为
+
+\[
+\delta=-Pe+u,\quad Pu=u,\quad
+\|u\|\le\sqrt{R^2-\|(I-P)e\|^2}.
+\]
+
+目标右端也必须平移；同 child 初始化是 u₀=Pe。文稿给出 SVD/KKT 解、欧式投影、不可行与退化边界，并把未收缩连续参考、预先声明的数值余量和实际 F32 候选分开。完整父球中的分类排除界继续有效。
+
+### 完整可行域的 24 臂补充结果
+
+补充实验固定全部 32 条已见记录，保护开/关各 12 臂：直接解 1、平方目标 normalized SGD 5 seed、CE normalized SGD 5 seed、不编辑 1。所有梯度臂从实际 child 开始，使用同一仿射球投影。未收缩连续参考单列；实际候选统一使用预先声明的 10⁻⁶ 相对半径余量，并重新检查真实写回后的原父球。保护门预先设为 centered-logit 最大绝对漂移 2×10⁻⁶。
+
+| 完整父球中的方法，无保护格 | raw CE | Brier | 命中 | 求候选时间 |
+| --- | ---: | ---: | ---: | ---: |
+| 不编辑 | 2.350429449 | 0.982979086 | 1/32 | — |
+| 带统一数值余量的直接解 | 2.339325530 | 0.979593985 | 1/32 | 46.16 ms |
+| normalized SGD，平方，5 seed 均值 | 2.339326023 | 0.979594479 | 1/32 | 28.92 ms |
+| normalized SGD，CE，5 seed 均值 | 2.339324614 | 0.979591771 | 1/32 | 31.88 ms |
+
+24/24 通过实际范数、有限值及适用的保护门，0 拒绝；保护格最大漂移约 3.75×10⁻⁷。总 wall 4.94 秒、CPU 4.69 秒，GPU 和候选完整编码器前向均为 0。直接法未收缩连续参考 MSE=0.5886812893，统一余量下的 F64 提案为 0.5886813091，实际 F32 写回为 0.5886813108，三者分别保存。
+
+原内接球确实低估了完整父球可获得的概率分数改善；扩大求解域后，平方梯度仍几乎追平直接解，命中仍然不变。真实头层研究现有 92+24=116 个预算内实验臂，不是 116 份独立数据。完整 [协议](checkpoint_ablation/full_parent_ball/PROTOCOL.public.json)、[结果](checkpoint_ablation/full_parent_ball/RESULT.public.json) 和 [汇总](checkpoint_ablation/full_parent_ball/SUMMARY.public.json) 保留在单独目录，原 92 臂未被覆盖。
+
+### 表示层与读出层联合的可达性扩展
+
+既有 capture 还包含 32×7×768 的 scorer.1 输入及完整 scorer 权重。新增实验重新计算 scorer.1→GELU→scorer.3 的全部 PRICE 下游；child/parent 的 h3 最大绝对差均为 4.0054×10⁻⁵，logit 最大差分别为 1.9073×10⁻⁶ 和 2.3842×10⁻⁶，双方 32/32 argmax 与原捕获一致，均通过运行前冻结的误差门。GELU 使用 F64 `erf` 后转 F32；这不是原生位级复现。
+
+设 `S` 为四个允许修改的隐藏行，`R1,R3` 是原父模型预算给出的两层半径上界。GELU 全局 Lipschitz 常数取 1.13，对竞争类 j 和真类 y，可用
+
+\[
+|\Delta m_{jy}|\le
+R_3\|h_{p,j}-h_{p,y}\|+
+(\|w_{p,S}\|+R_3)\,1.13R_1(\|x_j\|+\|x_y\|).
+\]
+
+两个半径分别形成真实联合可行域的外包络，未声称可同时用满。更细的成对输入界还利用 `|GELU''|≤0.8`，在运行前写入协议。
+
+| 允许变化 | 被实数界排除的错行 | 最小间隔/上界 |
+|---|---:|---:|
+| 固定当前 h3，仅头层 | 31/31 | 44.0613 |
+| 四个 scorer.1 行，头固定 child | 31/31 | 273.9682 |
+| 四行与头联合，粗三角界 | 31/31 | 5.5558 |
+| 四行与头联合，成对输入细化界 | 31/31 | 36.3171 |
+
+即使粗界也留下至少 0.122427 的实数分类间隔；细化界至少 0.145464。运行 wall 0.304 秒、CPU 0.276 秒，没有 encoder/GPU 调用或参数写入。原协议只在界未排除错误行时启动新的非线性对照，因此没有继续为这组分类修复目标增加训练。
+
+这里的数学命题针对实际存储有效权重所定义的实数合并算子，数值计算使用 F64；没有提供向外舍入证明或任意 LoRA 因子化下的原生 FP32 全域误差界。它不能证明整个 encoder 或另一参数族无效，也没有新增未见数据。原始 [结果](checkpoint_ablation/representation_reachability/RESULT.public.json) 与 [独立审查](checkpoint_ablation/representation_reachability/INDEPENDENT_REVIEW_ZH.md) 分开保存。
+
+## 4. 最新文献与实际复现
+
+截至本次检索，近期 WSP 结果主要是作者博文与预印本。它们支持有结构的局部修复和程序化权重构造，但适用对象、数据访问、优化方式和评价条件不同。
+
+| 来源 | 对本项目最有用的结论 |
+| --- | --- |
+| [Sparks of WSP，11 月 2 日](https://rikiyat.github.io/blog/weight-space-programming/) | 少量定向编辑可以修复特定模型的循环行为；没有同类缺陷的模型未获得可靠同幅提升 |
+| [WeightCode，11 月 26 日 v2](https://arxiv.org/html/2611.25476v2) | 应保存“重新测量并构造修改”的编辑程序，而不只复制数值 delta；主协议排除了标签目标求解器等操作 |
+| [WSP Standard Library，12 月 14 日](https://arxiv.org/html/2612.22773v1) | 把检查、线性编辑、保护与验证封装为可调用原语，可以减少工具执行错误 |
+| [R³，12 月 22 日 v2](https://arxiv.org/html/2612.35479v2) | 求解器、编辑器、编辑器改进器可分层实验；选择面板和新随机种子的提升差异显著 |
+| [Looped WSP，12 月 24 日](https://arxiv.org/html/2612.41432v1) | 已知算法的一步可直接编码为共享 block；适合可规格化的递推 |
+| [独立复现，11 月 16 日](https://arxiv.org/abs/2611.21449) | 算法编译、输入布局识别与任意深层电路理解需要区分 |
+
+本次实际运行了固定官方源码的 56 个原语案例。真零空间条件下，独立背景上的最大漂移不超过 3.88×10⁻⁷；满秩背景采用默认 `null_frac=.35` 时，平均背景输出范数漂移约 5.3210。小特征值方向不是严格零空间，verifier 应检查原矩阵上的真实残差。rank-1 SwiGLU 编辑也呈现目标方向作用和干净样本漂移，不能仅凭低秩或小范数认定保留能力。详见 [文献与原语结果](wsp_literature/literature.md)。
+
+另对官方 LoopedWSP 权重进行了实际回放：9 个新生成迷宫全部通过，1–10 盘 Hanoi 全部通过，独立验证 2,036 步合法最优移动。共享 block 清零后迷宫为 1/9（相邻起终点的平凡例）、Hanoi 为 0/10。此处运行作者权重，没有重新调用外部 GPT 生成权重，也不是原论文完整 benchmark 或交易任务。原 checker 的数据类型问题与输出预算修正均留有记录，见 [LoopedWSP 复现](loopedwsp_reproduction/README.md)。
+
+AlphaEdit 的最终更新有代数结构，但 [官方目标构造代码](https://github.com/jianghoucheng/AlphaEdit/blob/main/AlphaEdit/compute_z.py) 使用 Adam 和 `loss.backward()`，完整方法不能标作纯无梯度。本文的带标签解析拟合也不冒称 WeightCode 的主协议复现。
+
+三组公开入口随后在 HeptaRuntime 分配的 Colab CPU 上实际复验并收回：32 个准入控制、56 个原语案例、38 个 LoopedWSP 案例均完成，三段程序退出码均为 0，源码未变。Python 3.13.18 / NumPy 2.4.6 环境中的总 wall 为 25.4057 秒；公开复验未传输实际交易 checkpoint 或行情数据。原请求已达到 COLLECTED，所拥有的运行资源已释放。原始回执与逐值比较在 [云端目录](cloud_cpu/)。
+
+## 5. 六个模块的修复对象
+
+| 模块 | 当前证据与下一项具体接口 |
+| --- | --- |
+| 状态表示 | 已给出固定真实头的可达性排除；应比较完整上游状态/候选语义与因果成对输入，不能从读出失败直接断言整个 encoder 不可用 |
+| First-Passage/Reset | 同期限首达上侧、首达下侧与存活构成三分区；本次补 Runtime 数值约束。事件时间、reset 坐标及状态传递仍须由真实轨迹检查 |
+| Call/Put | 区分 endpoint、first-hit 与可重叠 ever-hit；Laya ACT 不能当买卖双通道。共享参数修改需要联合检查两侧及存活 |
+| Belief | 校准分数、后验状态与停止策略是不同对象；温度改善不修复错误观测模型。旧研究的终止/继续翻转反例应保留 |
+| Continuation Q | 固定特征闭式拟合可减少求解成本，但小 Bellman/MSE 残差不自动保持 argmax、访问分布或风险；需要真实优势与成本接口 |
+| NDU | 最新有限 HCSN–NDU 桥已有实际执行；一般随机递归目标、当前 resident 策略与真实净收益仍需共同接线和评价 |
+
+GPT/Agent 应把函数、依赖、事件和干预作为定位对象。LoRA 因子重参数化、单元置换等对称性说明任意权重坐标没有唯一自然语言语义。解析结构的价值是提供可检查的编辑族和不变量，而不是免除状态、数据与完整行为验证。
+
+## 6. HIA / Runtime 实际增量
+
+Runtime 新增 `FirstPassageMass`：三列必须不同、概率有限且在 [0,1]，并检查 upper-first + lower-first + survival≈1。调用方仍须绑定同一时域与三事件语义；数值内核本身不能认证列名含义。数值容差仅用于总质量，不放宽单个概率域，也不自动截断或归一化。
+
+Rust 正式 guard 对不守恒候选走已有逆工件路径，检查原始全文件摘要与预测。新 helper 纳入 journal 的源码身份；旧版本未完成事务必须按旧身份恢复，不能由新版本请求冒充完成。
+
+真实 HIA 核经直接后端编成 22,288 字节 x86-64 ELF。60,250 个边界/随机案例与实际 Rust 1.95 helper、Python F64 参考全部一致；5 项 Rust helper 测试通过。它使用已有整数实现的 binary64 运算，没有借 C/Rust 数值函数替代 HIA 运算。这个组件结果不等于全输入精化证明，也不等于完整公开 MCP 权重路由已原生化。
+
+当前 Runtime 源码已有 REA 模型快照、worker 干预、ridge/trust-region、有限 Bellman、工件编辑、约束评价与持久恢复；本会话实际暴露的工具是其中一部分。ridge 最大 64 个特征、Neuron 仿射编译器最大宽度 256，而实际 Laya 宽度为 768。这需要完整绑定的降维编辑子空间或更大求解器的资格，不能只改维度常量。
+
+Runtime 工作分支为 [`codex/wsp-first-passage-20261229-c072`](https://github.com/TrillionniumFoundation/hepta-runtime/tree/codex/wsp-first-passage-20261229-c072)，提交 `e8ca503341bbd4224ba6e02b748084c570d1fad9`。首次完整构建因 sparse checkout 缺两个既有 include 文件而未执行测试；补齐后第二次编译触发 4 GiB cgroup OOM。组件通过与完整 guard/journal 集成门分开记录；后者由工作分支既有 CI 继续验证。准确能力矩阵见该提交的 `docs/weight-runtime/WSP_CAPABILITY_AUDIT_20261229.md`。
+
+### 必须在质量和之外检查什么
+
+新增 [语义与量化控制](semantic_scope/README_ZH.md) 用实际 HIA 内核的 6 次调用验证边界：单个期限质量和正确，仍允许跨期限 CDF 下降、上下通道价值翻转，以及相同首达边际对应不同 Reset 后价值。最后一个例子在相同三事件概率下产生 3/8 与 1/8 的条件剩余期限价值，说明若下游只看边际，缺少命中时间信息；它没有声称实际 Q 必然遗漏这种信息。
+
+另一个两权重参考控制表明，理想编辑严格位于保护零空间时，F32/F16/BF16 存储转换仍可能产生非零输出漂移。该实验使用 Python 数值参考，没有执行 Runtime 或 GPU 全模型。两组控制共同确定 WSP 接口要求：验证最终字节、目标执行器、事件语义、期限一致性、Reset 传递和全局价值；不能把概率和或理想投影残差当作全部验证。
+
+## 7. 局部编辑如何接到全局风险目标
+
+针对有限期 J=E[X]−λCVaR₁₋α(−X)−κE[N]，固定父策略的最优 CVaR 阈值 η₀，可把目标写成终端效用 Uη 的上确界。若候选提高同一 η₀ 下的真实期望效用，则 J 不下降。在共同初始律和环境律、状态充分、期望可积的有限增广 MDP 中，性能差等于候选轨迹上父策略优势之和。
+
+这给出可执行的充分条件：用可信的优势误差界保留非负优势动作，再对真实访问分布和全部成本评价。它不能仅由旧行上的 Q 拟合分数获得。一般非线性递归 NDU 仍需要其 driver 单调性、状态闭合和比较原理。完整证明、真零空间编辑公式、浮点写回与事件边界见 [数学接口](MATHEMATICS_ZH.md)。
+
+### 最新联合 HCSN 结果如何进入编辑预算
+
+本轮进一步审查了并发合入的联合状态收缩与有限网络再生证明，以及 `6761f5787ebd5b86b12fc31ef32dd7326ad73d25` 补发的四状态原始结果。原 1,859 项有理检查与四状态 4,222 项结果的源码摘要均已核对；没有把它们当作本轮重新执行的实验。正恢复率提供有限网络唯一平稳 law，正收缩余量另外提供可计算的扰动和混合界；再生下界可能随规模迅速减小。
+
+在已经验证真实参数到全域风险率误差 `ε(δ)` 的条件下，新增推导把这些误差转换成状态分布与线性期望价值的漂移界，并给出保持正收缩余量的凸充分条件。它们需要与保护子空间及原 parent 球求交；新增约束后，原单球 SVD 解一般不再是整个问题的最优解。实际 Laya 权重到 HCSN 风险率的映射尚未建立，不能直接给其候选套用这些界。详见 [联合动力学桥接审查](HCSN_CONTRACTION_BRIDGE_REVIEW_ZH.md) 与 [原生 WSP 实现合同](WSP_IMPLEMENTATION_CONTRACT_ZH.md)。
+
+## 8. 新数据与冻结后评价
+
+`prospective.py` 逐行绑定模型、目标、输入流、数值profile、完整输入时间窗，以及父子各自的前向开始/结束/预测封存时刻。历史训练暴露、标签后预测、过期行情、改动模型、错误缓存层和 JSON 非有限时间记录均有对应拒绝路径。
+
+32 项本地合成控制通过。独立审查保留原版 44/95、首轮修复 91/95 的结果，以及最终针对剩余问题的 9/9 复验，没有把最后一组改写成完整 95/95。时间和摘要仍需真实采集器提供；检查元数据一致不能认证它们的真实性或产生新市场数据。接口见 [使用说明](PROSPECTIVE_PROTOCOL_ZH.md)。
+
+当前恢复研究评价的第一步是取得同源、可用且足够完整的新事件窗口，冻结父子和全部拟合结束信息，再封存成对预测、等待 300 秒标签成熟。旧 32 行不能通过重新划分变成新留出集。真实市场目标还需扣除费用、滑点、执行及辅助推理成本，并验证完整 PRICE→ACT→策略链。
+
+[现有数据流只读诊断](checkpoint_ablation/FEED_DIAGNOSTIC.public.json) 显示采集器与 feed 都在运行，目录和 period 配置一致，但所读当前段 237 条记录全部为 `SOCKET_CONNECT_FAILED`、有效 QUOTE 为 0。故障位于连接网关阶段，尚未到行情解析。24/24 当前输入探针均不可用，最近有效报价距观测约 56 天；新文件持续写入不代表新行情可用。当前 trainer 资源准入还因可用内存低于 8 GiB 和内存压力拒绝新 worker。以上都是现场快照，不能用交易日历开市状态替代实际报价就绪。
+
+[网关链路回执](checkpoint_ablation/GATEWAY_CHAIN.public.json) 进一步显示：execution 服务因 `IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID` 退出（状态 6），gateway 随后出现 `TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT`（状态 7），现场缺少 `tools.sock`。这与旧 E5 执行恢复阻碍一致：指定订单曾进入 accepted/place_sent/PreSubmitted，但缺完整成交终态或严格零成交撤单终态。需要与实际订单、账户和成交事实绑定的权威恢复记录；伪造终态或跳过检查不能恢复可验证的研究数据源。本次链路诊断没有发出券商调用、订单、撤单或服务重启。
+
+## 9. 复现入口
+
+```bash
+python research/wsp_checkpoint_bridge_20261229_c072/qualify_prospective.py
+python research/wsp_checkpoint_bridge_20261229_c072/wsp_literature/reproduce_primitives.py
+python research/wsp_checkpoint_bridge_20261229_c072/loopedwsp_reproduction/reproduce.py
+```
+
+以上公开入口使用标准库，原语与 LoopedWSP 另需 NumPy；真实 checkpoint 脚本需要 pocket4 上摘要绑定的私有工件，参数为 `--learning-root` 和一个全新的 `--output` 目录。不得以替代数据生成实际 checkpoint 回执。
+
+`cloud_cpu/build_task.py` 构造公开材料的独立 CPU 复验任务，保留完整 source manifest。旧本地执行源码与去掉无用 future-import 后的源码通过 `cloud_cpu/source_transition.json` 区分；新的云端结果必须有自己的实际执行回执。已有本地结果没有因此被重新标记为新源码执行。
