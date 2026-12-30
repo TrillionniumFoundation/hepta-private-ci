@@ -1,0 +1,81 @@
+--- v1/replay_engine.py
++++ v2/replay_engine.py
+@@ -20,6 +20,20 @@
+ 
+ KNOWN_HISTORICAL_REPLAY = True
+ SOURCE = INPUTS / 'SOURCE_ADAPTER.safetensors'
++PARSER_LIMIT_TARGETS = {'RLIMIT_AS': 805306368, 'RLIMIT_CPU': 25,
++                        'RLIMIT_NOFILE': 64, 'RLIMIT_CORE': 0, 'RLIMIT_FSIZE': 67108864}
++
++
++def parser_limit_snapshot():
++    return {name: list(resource.getrlimit(getattr(resource, name)))
++            for name in PARSER_LIMIT_TARGETS}
++
++
++def require_parser_hard_limit_compatibility(snapshot):
++    for name, allowed in PARSER_LIMIT_TARGETS.items():
++        hard = snapshot[name][1]
++        require(hard == resource.RLIM_INFINITY or hard >= allowed,
++                'PARSER_INHERITED_HARD_LIMIT_INCOMPATIBLE_' + name)
+ 
+ 
+ def deadline_handler(_signum, _frame):
+@@ -38,6 +52,9 @@
+             'DECLARED_REMOTE_TASK_AND_ISOLATED_PYTHON_REQUIRED')
+     private_directory(TASK)
+     private_directory(INPUTS)
++    require(protocol['unchanged_native_parser_limits'] == PARSER_LIMIT_TARGETS and
++            protocol['harness_RLIMIT_FSIZE_soft_hard_bytes'] == [16777216, 67108864],
++            'FROZEN_NATIVE_PARSER_COMPATIBILITY_CONTRACT')
+     require(protocol['known_historical_replay'] is True and protocol['replay_attempts'] == 1 and
+             protocol['new_model_calls'] == protocol['new_fitting_steps'] ==
+             protocol['new_observations'] == 0, 'FROZEN_REPLAY_SCOPE')
+@@ -143,7 +160,7 @@
+     journal = Journal()
+     started = time.monotonic()
+     before_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+-    result = {'schema': 'hepta.wsp.controlled-historical-conditional-native-restore.v1',
++    result = {'schema': 'hepta.wsp.controlled-historical-conditional-native-restore.v2',
+               'status': 'STARTED', 'known_historical_replay': True, 'protocol_sha256': protocol_sha,
+               'new_model_calls': 0, 'new_fitting_steps': 0, 'new_observations': 0,
+               'new_HIA_compilations': 0, 'native_patch_completed': False,
+@@ -160,8 +177,17 @@
+     try:
+         signal.signal(signal.SIGALRM, deadline_handler)
+         signal.alarm(150)
++        result['inherited_limits_before_harness'] = parser_limit_snapshot()
++        require_parser_hard_limit_compatibility(result['inherited_limits_before_harness'])
+         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+-        resource.setrlimit(resource.RLIMIT_FSIZE, (16777216, 16777216))
++        resource.setrlimit(resource.RLIMIT_FSIZE, (16777216, 67108864))
++        result['inherited_limits_after_harness'] = parser_limit_snapshot()
++        require_parser_hard_limit_compatibility(result['inherited_limits_after_harness'])
++        require(result['inherited_limits_after_harness']['RLIMIT_CORE'] == [0, 0] and
++                result['inherited_limits_after_harness']['RLIMIT_FSIZE'] == [16777216, 67108864],
++                'EXACT_OUTER_CORE_AND_FSIZE_LIMITS')
++        result['unchanged_native_parser_limits'] = dict(PARSER_LIMIT_TARGETS)
++        result['parser_binary_and_own_limits_modified'] = False
+         allowed = os.sched_getaffinity(0)
+         require(bool(allowed), 'CPU_AFFINITY_UNAVAILABLE')
+         os.sched_setaffinity(0, {min(allowed)})
+@@ -185,7 +211,7 @@
+         result['loaded_runtime'] = client.pin_loaded_binary()
+         require(same_config_processes(exclude=(client.proc.pid,)) == [], 'CONCURRENT_OWNER_OBSERVED')
+         init, init_ref = client.rpc('initialize', {'protocolVersion': '2026-07-28', 'capabilities': {},
+-            'clientInfo': {'name': 'known-historical-conditional-native-restore', 'version': '1'}},
++            'clientInfo': {'name': 'known-historical-conditional-native-restore', 'version': '2'}},
+             'initialize')
+         require('result' in init and 'error' not in init, 'MCP_INITIALIZATION_FAILED')
+         result['initialize_RPC'] = init_ref
+--- v1/replay_support.py
++++ v2/replay_support.py
+@@ -13,7 +13,7 @@
+ CONFIG = BASE / 'binary-readiness-v1/ordinary-stdio/runtime.json'
+ WORKSPACE = BASE / 'binary-readiness-v1/ordinary-stdio/workspace'
+ STATE = BASE / 'binary-readiness-v1/ordinary-stdio/state'
+-TASK = WORKSPACE / 'c072-conditional-native-restore-20261230-v1'
++TASK = WORKSPACE / 'c072-conditional-native-restore-20261230-v2'
+ INPUTS = TASK / 'inputs'
+ OUTPUT = TASK / 'output'
+ BINARY_SHA = 'ac9ff7670a861deb3fe1f88c41df8f3bb0f391c43441c83477f618c8ea350664'

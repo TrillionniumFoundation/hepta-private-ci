@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.wsp.conditional-restore-v2-independent-execution-readback.v1",
+  "original_job_id": "1a2c5739c87-49c7-1d8f7",
+  "private_lifecycle_sha256": "6902bf5255b24dd5fda96225b5f1813784788ed6421ac306bced0cc6ec3394bc",
+  "raw_H_terminal_matches_public_projection": true,
+  "state": "succeeded",
+  "exit_code": 0,
+  "output_durable": true,
+  "automatic_retry": false,
+  "original_protocol_sha256": "d537890d8bd066f48e57dfd0d4e7774e989018ed8e3dff8519d160936b9a9359",
+  "actual_artifact_checks": [
+    {
+      "role": "patch",
+      "actual_native_receipt_path_equals_independent_h_file_info_path": true,
+      "sha256": "39f85685dbdbcc33a4468b330828cdf8a3be81d2176863bc9c752111f4698a68",
+      "bytes": 9988,
+      "mode": 384,
+      "version_matches_execution_inode": true,
+      "public_projection_matches_raw": true
+    },
+    {
+      "role": "restore",
+      "actual_native_receipt_path_equals_independent_h_file_info_path": true,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "bytes": 9988,
+      "mode": 384,
+      "version_matches_execution_inode": true,
+      "public_projection_matches_raw": true
+    }
+  ],
+  "public_file_identities_match_execution": true,
+  "new_runtime_or_HIA_or_model_executions": 0,
+  "new_mutations": 0,
+  "raw_secret_fields_republished": false,
+  "bound_files": {
+    "EXECUTION.public.json": {
+      "bytes": 4400,
+      "sha256": "f52c24c1ee8b51cacb4db00159526e42df2ba723c4e81f71585f580ccd0b520a"
+    },
+    "NATIVE_ARTIFACT_FILE_INFO.public.json": {
+      "bytes": 1423,
+      "sha256": "b5d5bd49d95ed83873a3c624dfc90a3c0719f2dc5164338edb73b132f0c45da9"
+    },
+    "NATIVE_RPCS.public.json": {
+      "bytes": 1812,
+      "sha256": "28ab2cb09f1b87ab7e7dcc5391c26fc1d0cfa753cea2ca58ebd18d4af162a077"
+    }
+  }
+}

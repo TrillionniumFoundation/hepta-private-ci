@@ -6,9 +6,21 @@
 
 当前最有价值的结果是明确了一条可以停止浪费算力的路径：**在固定编码输入和原历史 parent 预算下，PRICE 头层编辑的实数界排除了 31 个错误分类的翻转；随后把 scorer.1 的四个允许行一起纳入，联合实数界仍排除了全部 31 行。** 这不是仅凭优化器失败作出的判断。固定 h3 的头层间隔/可改动上界最小为 44.06；两层联合的细化界最小为 36.32。它们对应明确的有效算子模型，未覆盖冻结 encoder 以外的编辑，也不是原生 FP32 全域舍入证明。
 
+后续放宽到W1全部768行、任意秩扰动与head联合修改，weighted v2仍在原预算、固定h1/bias/LN/encoder及ACT计费条件下排除31/31，最小间隔/上界比1.863912、最小剩余间隔0.075233。原较松全层v1仅排除14/31的结果完整保留。这个更强的实数模型结论将停止重复同域优化的依据推广到整个两层有效算子外包络。
+
 92 个原实验臂与 24 个完整父球补充臂也支持该机制解释：直接解与 normalized SGD 的平方代理结果几乎相同，分类均未改善。原始概率的温度/先验对照比微小权重编辑更能改善 CE/Brier，说明概率锐度和类别分布必须单独检查。当前证据尚未证明实际交易收益或 NDU 改善。
 
 本次还完成了冻结后配对记录检查器、保护缓存依赖、完整 parent 球数学推导、两组官方 WSP 方法复现，以及 Runtime 三通道首达质量守恒补丁和真实 HIA 数值核。各项结果与接口边界如下。
+
+后续[ACT统计盒与预算界](act_price_box_bound/)补上固定六个新CPU pooled状态上的解析定位：把前三个PRICE统计量放宽为整个[0,1]³，12个parent/child间隔下界均严格为正；原parent末层0.005实数预算在first64和all256支持上的12项检查也均排除翻转。三源、协议、24项原整数判据及独立结果复核完整保存。该结果扩展的是统计量变化范围，不新增行情、ACT标签或native F32全域证明，也不把ACT判决变化本身当作质量收益。
+
+同时核对新增[条件NDU与critic定义域推导](NDU_CONDITIONAL_CONTROL_INCREMENT_REVIEW_ZH.md)及[共同捕获恢复证据](ndu_portfolio_shared_capture_audit/)。前者给出明确条件下的单调、收缩、模型误差与策略损失界；后者实际30次图像/视频模型前向和一次提交后fresh恢复，不含NDU标量求根、native调用或Laya权重质量门。原有有限工程恢复进展已纳入，完整原生NDU、可信模型评价和生产WSP恢复仍分别保留未闭合状态。
+
+补充的[旧ACT研究审查](PRIOR_ACT_GEOMETRY_REVIEW_ZH.md)确认，同child的72行旧缓存包含40个已曝光ACT标签，旧full256研究已经排除原0.005预算内的指定分类目标。其校准温度与阈值还使40行全部进入ESCALATE_RESEARCH_ONLY；raw argmax为ACT并不等于实际交易许可。本轮六状态统计盒扩展与旧72行标签问题各自保持身份，未为重复证明已排除的预算再运行QP或训练。
+
+[最新四臂全局NDU训练审查](ndu_global_training_audit/README_ZH.md)绑定主分支82655405及原始结果：四臂共24次真实更新、384次backward、72次回溯试探，未被重新运行。NDU臂在验证/测试的共同NDU值略低于同架构均值臂；原架构语音测试误差较初值恶化，所有末态语音误差仍高于静音/训练均值基线。训练目标改善和模型质量限制同时保留。
+
+新的[固定表示NDU凸编辑推导](NDU_CONVEX_WEIGHT_EDITOR_DERIVATION_ZH.md)给出仿射继续值的精确SOCP形式，以及合法值域内仿射读出/二次误差分支的精确提升；同时推导有效权重域上的KKT充分条件与可核验差距界。它经过[独立数学审查](ndu_convex_math_review/INDEPENDENT_MATH_REVIEW_ZH.md)，但新solver、模型、候选执行均为0。参数相关Belief/Reset、一般非线性decoder、双LoRA因素与离散策略联合优化没有因此变成凸问题。
 
 ## 1. 实际驻留模型与研究模型
 
@@ -26,11 +38,13 @@ PRICE 训练目标是未来 300 秒 midprice 的七分类交叉熵。ACT 表示 
 
 现场采样时梯度 worker 为 0，训练/评价守护进程存活，累计完成作业为 114。已有记录显示每个作业从固定 parent 开始并重置优化器，连续继承限于作业内四个 epoch；不能把完成作业计数解释为一条持续累积的训练轨迹。完整现场身份与限制见 [Checkpoint 报告](checkpoint_ablation/CHECKPOINT_REPORT_ZH.md)。
 
+[末次只读观察](final_pocket4_status/)窗口为纽约时间2026-12-29 23:32:10–23:32:16。调度器仍为RUNNING0、ADMITTED0、COMPLETED114、FAILED2，报告因可用内存不足8GiB与内存压力处于HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE；评价worker为0、promotion为false。当前child完整SHA及manifest均与本轮固定对象相同。两份状态非原子读取，旧NO_FORWARD_TRIAL不是此次新质量拒绝。
+
 历史 parent adapter SHA-256：`52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73`。
 
 实际 child adapter SHA-256：`94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0`。
 
-基座文件约 643.8 MB；本次实验只在 pocket4 读取固定工件、有限激活与头层，不为每个候选重跑完整编码器。原基座、adapter、特征及候选 manifest 的完整摘要在 [实际运行回执](checkpoint_ablation/RESULT.public.json) 中。
+基座文件约 643.8 MB；原116臂诊断在 pocket4 读取固定工件、有限激活与头层，不为每个候选重跑完整编码器。后续单独声明的完整CPU矩阵在AI MAX执行6次encoder，见下节，其输入和调用数独立保存。原基座、adapter、特征及候选 manifest 的完整摘要在 [实际运行回执](checkpoint_ablation/RESULT.public.json) 中。
 
 独立补充的 [身份绑定审计](checkpoint_ablation/BINDING_AUDIT.public.json) 完成 458 项检查：父子 scorer.1/scorer.3 的 A/B 与捕获字节一致，固定层范数通过，32 个标签与原始训练集重建及 forward receipts 一致。它没有重新执行 tokenizer 或完整候选网络，也没有把身份一致扩展为标签语义或新收益证明。第一次审计脚本遇到 manifest 字段 KeyError 的原失败版本与回执保留。
 
@@ -140,6 +154,16 @@ R_3\|h_{p,j}-h_{p,y}\|+
 
 实际wall0.510秒，cgroup峰值105,652,224 B / 512MiB，无OOM；候选/拟合/encoder/ACT/GPU/新观察均为0。更强耦合的四行仍未在原预算内突破该实数模型的排除，说明旧四行耦合弱不是当前失败的唯一解释。详见 [原推导、源码与结果](top4_support_reachability/) 及 [独立审查](top4_support_reachability/INDEPENDENT_REVIEW_ZH.md)。
 
+### 全层放宽与固定选项均值
+
+预先固定允许第一层全部768行变化、继续保留原parent和原预算，ACT固定child并计费。全层v1的R1=0.04898182、R3=0.002082188，三角界与配对界均排除14/31，仍有17行未被该界排除。配对界最小间隔/上界比0.695548、最小剩余间隔−0.348311。它只说明当前充分界不能解决其余17行，尚无可行编辑或可修复证明；不得沿用原四行/top4的31/31结论。详见 [全层v1原始结果与独立审查](full_layer_reachability/)。
+
+单独冻结的 [weighted v2](weighted_full_layer_v2/) 保持全部输入、支持及预算。固定parent head项改为按 `||w⊙(a_j−a_y)||₂` 控制，变量head交叉项仍使用原不加权界；完整上界为 `R1*Cw+R3*||h_j−h_y||+R1*R3*Cu`。实际逐行重现v1的margin与上界，最大差均0；新界不大于旧界并排除31/31，最小比1.863912、最小剩余间隔0.075233。这不是梯度线性化，包含有限扰动交叉项。wall0.303秒、cgroup峰107,085,824 B / 512MiB，无OOM，无候选/拟合/模型前向。结论仍限定固定h1的F64实数模型求值，未证明全部native F32舍入，也不能移用到不同encoder输出。
+
+独立 [固定选项均值与行间变化诊断](option_state_anova/) 对每行七候选先中心化，再按32行分解经验均值与残差。child h3的固定均值能量占68.3662%，logits占67.6762%；均值argmax为类别0，20/32个原预测与它一致。parent及固定child特征换parent head的控制保留相同预测计数。经验均值包含平均状态、文本、位置和交互，没有识别纯文本因果或证明encoder失效。
+
+固定6×768 Helmert对比SVD的六个奇异值全部保留、条件数1745.7400。完全消除当前child h3经验均值对比所需的最小parent-head距离为0.1015233821，达到原head半径的48.7580倍；固定W1/ACT后的global相对距离下界0.00518927，也超过原0.0025门。只计算距离与残差，没有构造或评分投影head；它不是最小分类翻转成本。wall0.0292秒、cgroup峰54,214,656 B，0模型/encoder/ACT前向、拟合或新观察。原始历史数据暴露不变。
+
 ### 真实 Torch CPU 算子、预算与恢复复核
 
 随后冻结六个配置：原 parent、child，以及原 24 臂中的直接解和 normalized-SGD 平方目标 seed 0，各自保护开/关。使用部署源码中的实际 `RowLoRALinear` 双分支运算、Torch exact GELU 和 marker mask，在原缓存的 LayerNorm 输出后逐行执行 PRICE 路径，没有重新拟合或按结果选择 seed。
@@ -157,6 +181,18 @@ R_3\|h_{p,j}-h_{p,y}\|+
 F64 目标最大误差为 3.1033×10⁻¹⁰。隔离写回 F32 后，在原 capture h3 上的实际 Torch head-only 重放为 32/32，CE 为 1.164115372；但 F32 中心化输出误差为 0.02657645，超过预声明 10⁻³ 数值门。实际头层位移为原预算上限的 **192,056,075 倍**，全局为 **8,160,967 倍**，候选明确 `REJECTED_ORIGINAL_PARENT_BUDGET`，未晋级。
 
 这个代价只属于“拟合指定中心化 logit 数值”的最小有效改变量；它不是所有分类翻转所需的最低代价。32/32 只来自旧 h3 的 head-only 路径，没有为巨幅读出重算 h1→GELU→h3；之前小候选的缓存 PRICE 资格不能移用。结果将历史插值容量、数值稳定性和原预算可达性三个问题分开，不能推导泛化或收益改善。原字节和 CPU baseline 恢复通过，SVD 一次约 0.019 秒、总 wall 约 1.907 秒，没有优化器步骤、GPU、新观察或生产写入。详见 [容量诊断与独立审查](linear_capacity_diagnostic/LINEAR_CAPACITY_ZH.md)。
+
+### 完整原模型的encoder、PRICE与ACT
+
+[固定完整CPU回放](full_forward_cpu_v2/) 已完成：使用原32行中的0/15/31，原顺序及预先固定的循环顺序各一次；所有七个完整option token spans、指令/状态及原输入摘要先行验证。实际6次未修改原child完整forward，复用各自同次上游执行其他五配置，共6encoder、30下游、36PRICE、36ACT。所有候选/样本/seed在执行前固定，未增加拟合或独立观察。
+
+六配置在两个顺序分别均0/3。child原/循环CE为2.943302246/3.272840012，无保护直接解2.919448832/3.240706055，无保护normalized-SGD seed0为2.919447460/3.240709553。原语义预测[0,5,0]变为[2,2,0]，标签[3,3,1]；2/3语义argmax变化，三个位置argmax均变化。这是在具体输入上观察到顺序敏感性，并非纯位置或文本成因的识别。
+
+四个A3编辑在六输入上的24次比较均改变PRICE→ACT四标量输入向量（至少一个分量）；四分量分别发生24、22、22、0次位变化，k/255保持不变。其中8次ACT logits字节改变、最大差0.000244140625；36次ACT选择均为0。两logit差约2566.73–2681.19，FP64 softmax数值均[1,0]。没有同源ACT真值，此处观察的是模型输出饱和与依赖，不能推断最终下单、ACT正确率或NDU改善。
+
+唯一此次包含的原保护锚为index0原顺序；两保护候选漂移3.0654e−7和1.7030e−7，均通过2e−6门。其他非锚或新顺序不属于原保护域。六配置当前CPU原parent预算通过，共享冻结参数摘要不变，原child因子恢复；原顺序六个历史parent/child argmax一致。历史h1/h3/logit最大差分别约9.060e−6/4.578e−5/1.222e−5，未声明GPU逐位重现，旧h1可达性界不直接转移到新上游。
+
+结果SHA `ec60840822dc3e0e762f645cb7ea01419332dd1148bc0cb5b86576511c8678bf`。wall17.1933秒、CPU15.2101秒，cgroup峰值2,734,645,248 B / 8GiB，OOM和max事件均0。132个新激活数组保留在私有任务输出；公开结果与两份独立源码/结果审查不含私有张量。完整交易策略、新市场标签及收益评价仍需另行完成。
 
 ## 4. 最新文献与实际复现
 
@@ -210,9 +246,23 @@ Rust 正式 guard 对不守恒候选走已有逆工件路径，检查原始全�
 
 该成功关闭同checkpoint的Rust原生文件编辑/恢复缺口，原Mac拒绝包保持冻结。实际完整binary源为`2d6af0fc`，其artifact/tensor组件与新`0d1ca654`相同；没有继承新版本CI或FirstPassageMass资格，也没有新增模型质量评估、生产激活或HIA全栈资格。完整 [独立审查](NATIVE_ARTIFACT_CHAIN_INDEPENDENT_REVIEW_ZH.md) 区分了这些范围。
 
+随后在单独冻结的[条件恢复v2](conditional_native_restore_replay_v2/README_ZH.md)中，一次真实native patch产生同一候选，15次HIA调用从旧CPU三行输出得到0/3→0/3和status0，外层程序据此将本次真实patch ID送入native restore，全部9,988字节恢复。43条事件、22项前后身份、实际RPC、原H file_info和15条ABI参数/返回经独立只读核对。该次执行wall0.69575秒、峰值51,920,896 B、0 OOM，正常EOF退出。
+
+[v1原失败](conditional_native_restore_replay/)与[旧parser限额诊断](conditional_parser_limit_audit/)保留不变；[当前继承限额快照](conditional_inherited_limits_snapshot/)是另一个只读作业。v2仅使自身FSIZE soft16/hard64MiB与旧parser合同兼容，原binary/config/policy不变。旧公开执行投影曾移除私有launch_nonce，原SHA与新投影的对应关系在[版本说明](CONDITIONAL_EXECUTION_PROJECTION_HISTORY.json)中保存，未改写科学结果或旧输入绑定。
+
+条件链组合为Python控制、HIA质量数值核和Rust工件操作，复用已知历史TRAIN输出，新增模型/拟合/行情为0。Rust receipt仍为behavior_evaluated=false、production_eligible=false；没有切换active pointer、注册正式MCP PRICE图评价或取得生产crash recovery资格。它补齐受控历史条件接线，不改变真实模型质量与完整原生WSP边界。
+
 Runtime 工作分支为 [`codex/wsp-first-passage-20261229-c072`](https://github.com/TrillionniumFoundation/hepta-runtime/tree/codex/wsp-first-passage-20261229-c072)。原提交 `e8ca503341bbd4224ba6e02b748084c570d1fad9` 的 GitHub CI 实际执行 all-features nextest：**3,019 运行、3,019 通过、46 跳过**，其中包含全部 5 项 First-Passage helper、13 项 guard 和 11 项 journal 测试。随后原 REA 映射检查发现源码记录过期，完整 job 因而失败，no-default nextest 与后续发布门未执行。此前 sparse 输入缺失和 4 GiB OOM 的尝试记录也保留。
 
 提交 `0d1ca654727a3f1cd9c2ae6bd33239bc0bd22dd3` 使用仓库原生成流程仅刷新 ledger 的两个源码记录和总摘要，共五行变化。原环境、探针、检查器、资格范围都未改变；原 229 项 open / 0 项 qualified 仍保持，严格 parity 门仍返回未闭合。轻量复核 29 项 ledger、9 项 capture 测试以及映射检查通过。该新源的完整 CI [run 52666158966](https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52666158966) 已触发，最终状态必须以独立终态回执为准，不能继承旧运行的通过状态。能力矩阵见固定提交中的 `docs/weight-runtime/WSP_CAPABILITY_AUDIT_20261229.md`。
+
+### 七候选质量的 HIA 分组 argmax 数值核
+
+新增 [分组 argmax 组件与原始日志](price_argmax_native/README_ZH.md)，直接后端生成30,608 B x86-64 ELF，五个u64入口。它按有限F32位模式计算首个最大值、正确数和严格改善判定；支持2–16个连续有效候选、1–64行，拒绝NaN/Inf、非法阶段、越界计数与非规范padding。
+
+冻结后一次资格执行exit0：2,210个单行用例、48个组比较和阶段/格式控制，共9,489次真实外部ABI调用，独立逐日志重算全部匹配。wall1.88535秒、CPU1.73810秒、RSS26,336KiB，单CPU。实际结果SHA为`d2f20276e53d2ea10a54a17c618d4dd516954a6f66a11ede3940249741ce93fe`，ELF为`33729b7830501b2ca66a438543a2224ef48aa9328d481c47bd8e67ba047673bb`。
+
+原完整CPU的child/direct三行输出只作已知结果重放：15次原生调用返回`0000000703000000`，即0/3→0/3，低8位status为0，正确拒绝。必须检查`status == 1`，不能用整个非零word的真值。新增模型/拟合/行情观察均为0。合法伪历史计数能通过的预声明控制也原样保留，说明状态tag不认证模型、标签或执行来源。本组件没有正式MCP质量路由、可信执行回执、稀疏mask或自动artifact恢复资格。
 
 ### HCSN 正收缩余量的第二个 HIA 数值核
 
@@ -241,6 +291,12 @@ Runtime 工作分支为 [`codex/wsp-first-passage-20261229-c072`](https://github
 针对有限期 J=E[X]−λCVaR₁₋α(−X)−κE[N]，固定父策略的最优 CVaR 阈值 η₀，可把目标写成终端效用 Uη 的上确界。若候选提高同一 η₀ 下的真实期望效用，则 J 不下降。在共同初始律和环境律、状态充分、期望可积的有限增广 MDP 中，性能差等于候选轨迹上父策略优势之和。
 
 这给出可执行的充分条件：用可信的优势误差界保留非负优势动作，再对真实访问分布和全部成本评价。它不能仅由旧行上的 Q 拟合分数获得。一般非线性递归 NDU 仍需要其 driver 单调性、状态闭合和比较原理。完整证明、真零空间编辑公式、浮点写回与事件边界见 [数学接口](MATHEMATICS_ZH.md)。
+
+### 既有递归比较与配对风险界
+
+补充只读核对了仓库已有有限DAG递归NDU安全编辑证明、含Z Euler的非单调反例及成对风险有限样本界。坐标保序的动作算子、固定目标/转移律/终值及覆盖新到达状态的非负parent优势，足以经逆序归纳保持全局值。该条件不能用旧状态Q的低MSE替代；只对generator的y变量证明单调也不足以覆盖Z依赖。
+
+原协议的三份Python科学源与结果SHA一致。原d41e766的recursive.rs和实现说明在固定e5c00fb字节未变，完整NDU规范的文献/工程迁移小节则有变化，真实diff保留。原192策略对、2268/6804 Q32对及729 Euler对均为参考算术，Rust/HIA执行0，本次重跑0。成对风险界要求独立world、精确条件PMF和预先固定的比较族，不能直接用于当前相关旧行情。详细来源、计数和条件见 [独立源码审计](ndu_existing_theory_source_audit/README_ZH.md)。
 
 ### 最新联合 HCSN 结果如何进入编辑预算
 
