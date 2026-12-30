@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.shared-scorer-margin-bound.protocol.v1",
+  "margins": ["0", "log(54)"],
+  "margin_choice": "Fixed before this bound run; no threshold search.",
+  "features": "Captured child_h3; binding group order and slot_to_semantic define target-minus-competitor rows.",
+  "prior": "Ideal real sum of the actual stored base_F32 and B_F32*A_F32; no extra scale.",
+  "metric": "identity",
+  "budget_source_record": "historical_target__radius_10pct",
+  "budget_includes_declared_tolerance": true,
+  "required_input_sha256": "d39444f8d7de6ce91c12d92f35cabd2a826b2cbac713ab18ce3ca57ace6b2850",
+  "required_binding_sha256": "3e7260c2c2166f1c668e6f1143b3e83a52daba7cdc1fd325f0eea9bebf80a54c",
+  "witness_search": {
+    "method": "SLSQP nonnegative dual QP after row norm and right-hand-side scaling",
+    "maximum_iterations": 2000,
+    "ftol": 1e-14,
+    "candidate_selection": "Recompute both QP and best single-row witnesses; retain the larger valid numerical lower bound.",
+    "optimality_required_for_bound": false
+  },
+  "exact_margin_zero": "Interpret finite nonnegative alpha values as exact dyadics; use Fraction on actual F32 features/prior; compare N>0 and N^2>rho_limit^2*D^2.",
+  "log54_status": "Numerical lower bound only; no exact logarithm or interval claim.",
+  "private_outputs": "Alpha arrays and exact rational intermediate values remain in a private directory.",
+  "limits": "Ideal real shared scorer on these captured features only; no native-rounding, new-encoder, unseen-quality or production claim."
+}
