@@ -1,0 +1,1413 @@
+{
+  "schema": "hepta.offline.pressure.q38.v1",
+  "backend": "hia-direct-native-linux-x86_64",
+  "elf_sha256": "15d1b97bc7adc7130ccf23069544a500a2bcd6894083ac5fcc0183c78d5ebcda",
+  "assembly_sha256": "f2416a13149f9db2c482b11ef8094d6c8fdc9938be20255bb4297b12cea1c3f5",
+  "native_calls": 84438,
+  "controller_rows": 8,
+  "field_scale": 274877906944,
+  "signal_scale": 16777216,
+  "tolerance_q24": 167772,
+  "generations_per_seed": 16,
+  "trials": [
+    {
+      "seed": 4713,
+      "reset_verdicts": [
+        "adopted",
+        "adopted",
+        "adopted",
+        "adopted",
+        "adopted",
+        "adopted",
+        "adopted",
+        "adopted",
+        "field_domain",
+        "field_domain",
+        "field_domain",
+        "field_domain",
+        "field_domain",
+        "field_domain",
+        "field_domain",
+        "field_domain"
+      ],
+      "supplemental_routing": {
+        "1": {
+          "episodes": 15,
+          "abstained": 0,
+          "parent_selected": 15,
+          "shifted_selected": 0,
+          "executed_passes": 15,
+          "pilot_errors_q24": [
+            1002,
+            316682
+          ]
+        },
+        "2": {
+          "episodes": 15,
+          "abstained": 15,
+          "parent_selected": 0,
+          "shifted_selected": 0,
+          "executed_passes": 0,
+          "pilot_errors_q24": [
+            159404,
+            158020
+          ]
+        },
+        "3": {
+          "episodes": 15,
+          "abstained": 0,
+          "parent_selected": 0,
+          "shifted_selected": 15,
+          "executed_passes": 15,
+          "pilot_errors_q24": [
+            318066,
+            819
+          ]
+        }
+      },
+      "supplemental_shift_recovery": {
+        "same_coordinate_updates": [
+          {
+            "role": 1,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 0,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 4,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 3,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 6,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 2,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 5,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 7,
+            "expanded": false,
+            "verdict": "field_domain"
+          }
+        ],
+        "adaptive_updates": [
+          {
+            "role": 1,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 0,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 4,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 3,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 6,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 2,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 5,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 7,
+            "expanded": true,
+            "verdict": "adopted"
+          }
+        ],
+        "fresh_sequences": {
+          "original": {
+            "episodes_passed": 0,
+            "episodes_total": 61,
+            "steps_total": 3360,
+            "steps_within_tolerance": 0,
+            "mae_ppm": 65072,
+            "p95_ppm": 115501
+          },
+          "same_coordinates": {
+            "episodes_passed": 0,
+            "episodes_total": 61,
+            "steps_total": 3360,
+            "steps_within_tolerance": 0,
+            "mae_ppm": 65072,
+            "p95_ppm": 115501
+          },
+          "adaptive_coordinates": {
+            "episodes_passed": 61,
+            "episodes_total": 61,
+            "steps_total": 3360,
+            "steps_within_tolerance": 3360,
+            "mae_ppm": 1117,
+            "p95_ppm": 3462
+          },
+          "returned_to_original_load": {
+            "episodes_passed": 0,
+            "episodes_total": 61,
+            "steps_total": 3360,
+            "steps_within_tolerance": 0,
+            "mae_ppm": 62819,
+            "p95_ppm": 110631
+          }
+        },
+        "adaptive_q38_rows": [
+          [
+            220002642957,
+            15775450520,
+            13165722034,
+            43896327060,
+            1
+          ],
+          [
+            215818062468,
+            9200163654,
+            20133603169,
+            43025400452,
+            1
+          ],
+          [
+            216460226411,
+            15814582484,
+            16342281024,
+            32402721176,
+            1
+          ],
+          [
+            209720451701,
+            12298941492,
+            23029391899,
+            39780820724,
+            1
+          ],
+          [
+            224320706378,
+            10060406725,
+            25433836609,
+            43861218537,
+            1
+          ],
+          [
+            212204342650,
+            16248963826,
+            18714124346,
+            27858510578,
+            1
+          ],
+          [
+            219939609924,
+            14184126408,
+            11077197968,
+            38413246244,
+            1
+          ],
+          [
+            220219566647,
+            16150239150,
+            15876375082,
+            24730493076,
+            1
+          ]
+        ]
+      },
+      "adopted": 16,
+      "controls": {
+        "rejected": [
+          "stale_parent",
+          "unrelated_write",
+          "field_domain",
+          "failed_validation",
+          "rank_deficient"
+        ],
+        "parent_episode_replay_exact": true,
+        "reconstruction_from_all_selected_observations_exact": true
+      },
+      "challenge": {
+        "frozen": {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 667,
+          "mae_ppm": 44069,
+          "p95_ppm": 101103
+        },
+        "reset_each_generation": {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 667,
+          "mae_ppm": 44069,
+          "p95_ppm": 101103
+        },
+        "last_role_only": {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 1250,
+          "mae_ppm": 39195,
+          "p95_ppm": 99947
+        },
+        "single_only": {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 0,
+          "mae_ppm": 31474,
+          "p95_ppm": 49159
+        },
+        "inherited": {
+          "episodes_passed": 96,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 5184,
+          "mae_ppm": 938,
+          "p95_ppm": 2321
+        },
+        "inherited_load_shift": {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 0,
+          "mae_ppm": 61158,
+          "p95_ppm": 95915
+        }
+      },
+      "final_q38_rows": [
+        [
+          220002642957,
+          15775450520,
+          13165722034,
+          14818224015
+        ],
+        [
+          215818062468,
+          9200163654,
+          20133603169,
+          14451069510
+        ],
+        [
+          216460226411,
+          15814582484,
+          16342281024,
+          10873545233
+        ],
+        [
+          209720451701,
+          12298941492,
+          23029391899,
+          13268810217
+        ],
+        [
+          224320706378,
+          10060406725,
+          25433836609,
+          14668835781
+        ],
+        [
+          212204342650,
+          16248963826,
+          18714124346,
+          9396338861
+        ],
+        [
+          219939609924,
+          14184126408,
+          11077197968,
+          12991226709
+        ],
+        [
+          220219566647,
+          16150239150,
+          15876375082,
+          8417156851
+        ]
+      ],
+      "edits": [
+        {
+          "generation": 1,
+          "context_size": 1,
+          "role": 6,
+          "probe_mae_ppm": 42006,
+          "row_q38": [
+            219939609924,
+            14184126408,
+            11077197968,
+            0
+          ],
+          "verdict": "adopted",
+          "child_digest": "b75161bffef31fa736b4599d1cda608410ae913963e535c9cf3d6bd0d7c20060"
+        },
+        {
+          "generation": 2,
+          "context_size": 1,
+          "role": 3,
+          "probe_mae_ppm": 40059,
+          "row_q38": [
+            209720451701,
+            12298941492,
+            23029391899,
+            0
+          ],
+          "verdict": "adopted",
+          "child_digest": "cc4c83587f8265f0fbd4201bc798db1ba968593c49e22f47c93e00af7b998e08"
+        },
+        {
+          "generation": 3,
+          "context_size": 1,
+          "role": 1,
+          "probe_mae_ppm": 39271,
+          "row_q38": [
+            215818062468,
+            9200163654,
+            20133603169,
+            0
+          ],
+          "verdict": "adopted",
+          "child_digest": "e0cf3fe89e6f12ce2f531695a568341b7e55428ebc170757de83c346958a4467"
+        },
+        {
+          "generation": 4,
+          "context_size": 1,
+          "role": 5,
+          "probe_mae_ppm": 39089,
+          "row_q38": [
+            212204342650,
+            16248963826,
+            18714124346,
+            0
+          ],
+          "verdict": "adopted",
+          "child_digest": "77142f9f982551b18066a16e2c41bc58943c64d7a910320e2d3467f6bff55f82"
+        },
+        {
+          "generation": 5,
+          "context_size": 1,
+          "role": 4,
+          "probe_mae_ppm": 36487,
+          "row_q38": [
+            224320706378,
+            10060406725,
+            25433836609,
+            0
+          ],
+          "verdict": "adopted",
+          "child_digest": "7368eaa608eb4a36cb9a0ba8fb2bb4a9f02d1d483f8eb347d8986f6abfaa8673"
+        },
+        {
+          "generation": 6,
+          "context_size": 1,
+          "role": 0,
+          "probe_mae_ppm": 36237,
+          "row_q38": [
+            220002642957,
+            15775450520,
+            13165722034,
+            0
+          ],
+          "verdict": "adopted",
+          "child_digest": "d0ad96fca3529e48897182b7cc8691a131c235af956a75c62b467a40686c6bea"
+        },
+        {
+          "generation": 7,
+          "context_size": 1,
+          "role": 2,
+          "probe_mae_ppm": 36034,
+          "row_q38": [
+            216460226411,
+            15814582484,
+            16342281024,
+            0
+          ],
+          "verdict": "adopted",
+          "child_digest": "2392f2bcc5b67cf1ef49816653d66a97832a63800d771480a347c3fa5dbf304e"
+        },
+        {
+          "generation": 8,
+          "context_size": 1,
+          "role": 7,
+          "probe_mae_ppm": 30570,
+          "row_q38": [
+            220219566647,
+            16150239150,
+            15876375082,
+            0
+          ],
+          "verdict": "adopted",
+          "child_digest": "3f18f72e3dcbdb642e9f766145fc7f36970b467048255d004736245bc3d6beda"
+        },
+        {
+          "generation": 9,
+          "context_size": 2,
+          "role": 0,
+          "probe_mae_ppm": 9622,
+          "row_q38": [
+            220002642957,
+            15775450520,
+            13165722034,
+            14818224015
+          ],
+          "verdict": "adopted",
+          "child_digest": "1fa0b7d00dd969201f4be299892c6d6cd55ef7a2cbc972a463814a0375659ce1"
+        },
+        {
+          "generation": 10,
+          "context_size": 2,
+          "role": 1,
+          "probe_mae_ppm": 9566,
+          "row_q38": [
+            215818062468,
+            9200163654,
+            20133603169,
+            14451069510
+          ],
+          "verdict": "adopted",
+          "child_digest": "b21dd1698c34ef28b291c19f174dc09dc931b5842427b26c684e466947a7ecc9"
+        },
+        {
+          "generation": 11,
+          "context_size": 2,
+          "role": 4,
+          "probe_mae_ppm": 9342,
+          "row_q38": [
+            224320706378,
+            10060406725,
+            25433836609,
+            14668835781
+          ],
+          "verdict": "adopted",
+          "child_digest": "316995b111cd994cbece5bb7b80a53cde5837f54d9665c2e756e1325d3ebe5cd"
+        },
+        {
+          "generation": 12,
+          "context_size": 2,
+          "role": 3,
+          "probe_mae_ppm": 9038,
+          "row_q38": [
+            209720451701,
+            12298941492,
+            23029391899,
+            13268810217
+          ],
+          "verdict": "adopted",
+          "child_digest": "0e37138c68615be70150ef177cf75172d21774c56fee125806e45bec799d9f97"
+        },
+        {
+          "generation": 13,
+          "context_size": 2,
+          "role": 6,
+          "probe_mae_ppm": 8438,
+          "row_q38": [
+            219939609924,
+            14184126408,
+            11077197968,
+            12991226709
+          ],
+          "verdict": "adopted",
+          "child_digest": "aa6b4ccbed5323f5935544a10f639d0e406ea8205e0697da5fa62acd91358ede"
+        },
+        {
+          "generation": 14,
+          "context_size": 2,
+          "role": 2,
+          "probe_mae_ppm": 7176,
+          "row_q38": [
+            216460226411,
+            15814582484,
+            16342281024,
+            10873545233
+          ],
+          "verdict": "adopted",
+          "child_digest": "405c62f43ff5b340731fce41ee6b65756a98cfed0fa3c605d0277b7bd698df41"
+        },
+        {
+          "generation": 15,
+          "context_size": 2,
+          "role": 5,
+          "probe_mae_ppm": 6326,
+          "row_q38": [
+            212204342650,
+            16248963826,
+            18714124346,
+            9396338861
+          ],
+          "verdict": "adopted",
+          "child_digest": "b5f3de664bdc57c579af2a8221ed4a994b098cc364bd8828cc5d5b242246cd0e"
+        },
+        {
+          "generation": 16,
+          "context_size": 2,
+          "role": 7,
+          "probe_mae_ppm": 5460,
+          "row_q38": [
+            220219566647,
+            16150239150,
+            15876375082,
+            8417156851
+          ],
+          "verdict": "adopted",
+          "child_digest": "cbb7efe1ce4ad90e41598e7ac7a794365d5312d6234c7d3b3d3b8e85c79c69f7"
+        }
+      ],
+      "frozen_evaluation_by_generation": [
+        {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 667,
+          "mae_ppm": 44069,
+          "p95_ppm": 101103
+        },
+        {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 584,
+          "mae_ppm": 43582,
+          "p95_ppm": 101103
+        },
+        {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 500,
+          "mae_ppm": 42182,
+          "p95_ppm": 97233
+        },
+        {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 408,
+          "mae_ppm": 41402,
+          "p95_ppm": 95330
+        },
+        {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 327,
+          "mae_ppm": 39178,
+          "p95_ppm": 91666
+        },
+        {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 299,
+          "mae_ppm": 35216,
+          "p95_ppm": 71771
+        },
+        {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 201,
+          "mae_ppm": 34972,
+          "p95_ppm": 62667
+        },
+        {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 113,
+          "mae_ppm": 33552,
+          "p95_ppm": 50480
+        },
+        {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 0,
+          "mae_ppm": 31474,
+          "p95_ppm": 49159
+        },
+        {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 624,
+          "mae_ppm": 27105,
+          "p95_ppm": 47561
+        },
+        {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 1296,
+          "mae_ppm": 22564,
+          "p95_ppm": 46288
+        },
+        {
+          "episodes_passed": 1,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 1920,
+          "mae_ppm": 18257,
+          "p95_ppm": 43928
+        },
+        {
+          "episodes_passed": 2,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 2544,
+          "mae_ppm": 14159,
+          "p95_ppm": 37191
+        },
+        {
+          "episodes_passed": 5,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 3204,
+          "mae_ppm": 10093,
+          "p95_ppm": 33945
+        },
+        {
+          "episodes_passed": 16,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 3852,
+          "mae_ppm": 6720,
+          "p95_ppm": 29840
+        },
+        {
+          "episodes_passed": 38,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 4488,
+          "mae_ppm": 3733,
+          "p95_ppm": 23427
+        },
+        {
+          "episodes_passed": 96,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 5184,
+          "mae_ppm": 938,
+          "p95_ppm": 2321
+        }
+      ]
+    },
+    {
+      "seed": 6298,
+      "reset_verdicts": [
+        "adopted",
+        "adopted",
+        "adopted",
+        "adopted",
+        "adopted",
+        "adopted",
+        "adopted",
+        "adopted",
+        "field_domain",
+        "field_domain",
+        "field_domain",
+        "field_domain",
+        "field_domain",
+        "field_domain",
+        "field_domain",
+        "field_domain"
+      ],
+      "supplemental_routing": {
+        "1": {
+          "episodes": 15,
+          "abstained": 0,
+          "parent_selected": 15,
+          "shifted_selected": 0,
+          "executed_passes": 15,
+          "pilot_errors_q24": [
+            968,
+            287044
+          ]
+        },
+        "2": {
+          "episodes": 15,
+          "abstained": 15,
+          "parent_selected": 0,
+          "shifted_selected": 0,
+          "executed_passes": 0,
+          "pilot_errors_q24": [
+            142160,
+            143916
+          ]
+        },
+        "3": {
+          "episodes": 15,
+          "abstained": 0,
+          "parent_selected": 0,
+          "shifted_selected": 15,
+          "executed_passes": 15,
+          "pilot_errors_q24": [
+            285289,
+            787
+          ]
+        }
+      },
+      "supplemental_shift_recovery": {
+        "same_coordinate_updates": [
+          {
+            "role": 2,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 0,
+            "expanded": false,
+            "verdict": "adopted"
+          },
+          {
+            "role": 6,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 1,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 5,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 7,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 3,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 4,
+            "expanded": false,
+            "verdict": "adopted"
+          }
+        ],
+        "adaptive_updates": [
+          {
+            "role": 2,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 0,
+            "expanded": false,
+            "verdict": "adopted"
+          },
+          {
+            "role": 6,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 1,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 5,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 7,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 3,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 4,
+            "expanded": false,
+            "verdict": "adopted"
+          }
+        ],
+        "fresh_sequences": {
+          "original": {
+            "episodes_passed": 0,
+            "episodes_total": 61,
+            "steps_total": 3360,
+            "steps_within_tolerance": 0,
+            "mae_ppm": 60503,
+            "p95_ppm": 106384
+          },
+          "same_coordinates": {
+            "episodes_passed": 0,
+            "episodes_total": 61,
+            "steps_total": 3360,
+            "steps_within_tolerance": 864,
+            "mae_ppm": 46282,
+            "p95_ppm": 103674
+          },
+          "adaptive_coordinates": {
+            "episodes_passed": 61,
+            "episodes_total": 61,
+            "steps_total": 3360,
+            "steps_within_tolerance": 3360,
+            "mae_ppm": 1544,
+            "p95_ppm": 3751
+          },
+          "returned_to_original_load": {
+            "episodes_passed": 0,
+            "episodes_total": 61,
+            "steps_total": 3360,
+            "steps_within_tolerance": 0,
+            "mae_ppm": 57415,
+            "p95_ppm": 98419
+          }
+        },
+        "adaptive_q38_rows": [
+          [
+            204996549579,
+            6075761038,
+            24018339477,
+            36749021344
+          ],
+          [
+            209036769184,
+            10071527088,
+            25510674207,
+            35370048660,
+            1
+          ],
+          [
+            207383332374,
+            6246032990,
+            25205048922,
+            38901393517,
+            1
+          ],
+          [
+            217925507153,
+            15056153715,
+            20795868079,
+            26119533132,
+            1
+          ],
+          [
+            207596020526,
+            9099716449,
+            19889137219,
+            23129802462
+          ],
+          [
+            214072596577,
+            7085004071,
+            27762897748,
+            34842527202,
+            1
+          ],
+          [
+            225856215678,
+            10335127881,
+            17131365162,
+            39917515398,
+            1
+          ],
+          [
+            226183463522,
+            16715647630,
+            17163940521,
+            31407625740,
+            1
+          ]
+        ]
+      },
+      "adopted": 16,
+      "controls": {
+        "rejected": [
+          "stale_parent",
+          "unrelated_write",
+          "field_domain",
+          "failed_validation",
+          "rank_deficient"
+        ],
+        "parent_episode_replay_exact": true,
+        "reconstruction_from_all_selected_observations_exact": true
+      },
+      "challenge": {
+        "frozen": {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 661,
+          "mae_ppm": 47269,
+          "p95_ppm": 104540
+        },
+        "reset_each_generation": {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 661,
+          "mae_ppm": 47269,
+          "p95_ppm": 104540
+        },
+        "last_role_only": {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 1159,
+          "mae_ppm": 42587,
+          "p95_ppm": 104290
+        },
+        "single_only": {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 0,
+          "mae_ppm": 29560,
+          "p95_ppm": 45467
+        },
+        "inherited": {
+          "episodes_passed": 96,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 5184,
+          "mae_ppm": 1277,
+          "p95_ppm": 2499
+        },
+        "inherited_load_shift": {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 0,
+          "mae_ppm": 57085,
+          "p95_ppm": 88035
+        }
+      },
+      "final_q38_rows": [
+        [
+          204996549579,
+          6075761038,
+          24018339477,
+          12267219972
+        ],
+        [
+          209036769184,
+          10071527088,
+          25510674207,
+          11865024840
+        ],
+        [
+          207383332374,
+          6246032990,
+          25205048922,
+          13049730091
+        ],
+        [
+          217925507153,
+          15056153715,
+          20795868079,
+          8847173181
+        ],
+        [
+          207596020526,
+          9099716449,
+          19889137219,
+          7800898870
+        ],
+        [
+          214072596577,
+          7085004071,
+          27762897748,
+          11757386328
+        ],
+        [
+          225856215678,
+          10335127881,
+          17131365162,
+          13452811703
+        ],
+        [
+          226183463522,
+          16715647630,
+          17163940521,
+          10567617753
+        ]
+      ]
+    },
+    {
+      "seed": 8231,
+      "reset_verdicts": [
+        "adopted",
+        "adopted",
+        "adopted",
+        "adopted",
+        "adopted",
+        "adopted",
+        "adopted",
+        "adopted",
+        "field_domain",
+        "field_domain",
+        "field_domain",
+        "field_domain",
+        "field_domain",
+        "field_domain",
+        "field_domain",
+        "field_domain"
+      ],
+      "supplemental_routing": {
+        "1": {
+          "episodes": 15,
+          "abstained": 0,
+          "parent_selected": 15,
+          "shifted_selected": 0,
+          "executed_passes": 15,
+          "pilot_errors_q24": [
+            1139,
+            314641
+          ]
+        },
+        "2": {
+          "episodes": 15,
+          "abstained": 15,
+          "parent_selected": 0,
+          "shifted_selected": 0,
+          "executed_passes": 0,
+          "pilot_errors_q24": [
+            158950,
+            156830
+          ]
+        },
+        "3": {
+          "episodes": 15,
+          "abstained": 0,
+          "parent_selected": 0,
+          "shifted_selected": 15,
+          "executed_passes": 15,
+          "pilot_errors_q24": [
+            316761,
+            982
+          ]
+        }
+      },
+      "supplemental_shift_recovery": {
+        "same_coordinate_updates": [
+          {
+            "role": 1,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 5,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 3,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 6,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 7,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 0,
+            "expanded": false,
+            "verdict": "adopted"
+          },
+          {
+            "role": 2,
+            "expanded": false,
+            "verdict": "field_domain"
+          },
+          {
+            "role": 4,
+            "expanded": false,
+            "verdict": "adopted"
+          }
+        ],
+        "adaptive_updates": [
+          {
+            "role": 1,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 5,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 3,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 6,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 7,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 0,
+            "expanded": false,
+            "verdict": "adopted"
+          },
+          {
+            "role": 2,
+            "expanded": true,
+            "verdict": "adopted"
+          },
+          {
+            "role": 4,
+            "expanded": false,
+            "verdict": "adopted"
+          }
+        ],
+        "fresh_sequences": {
+          "original": {
+            "episodes_passed": 0,
+            "episodes_total": 61,
+            "steps_total": 3360,
+            "steps_within_tolerance": 0,
+            "mae_ppm": 59890,
+            "p95_ppm": 112845
+          },
+          "same_coordinates": {
+            "episodes_passed": 0,
+            "episodes_total": 61,
+            "steps_total": 3360,
+            "steps_within_tolerance": 900,
+            "mae_ppm": 47399,
+            "p95_ppm": 112845
+          },
+          "adaptive_coordinates": {
+            "episodes_passed": 61,
+            "episodes_total": 61,
+            "steps_total": 3360,
+            "steps_within_tolerance": 3360,
+            "mae_ppm": 1042,
+            "p95_ppm": 3830
+          },
+          "returned_to_original_load": {
+            "episodes_passed": 0,
+            "episodes_total": 61,
+            "steps_total": 3360,
+            "steps_within_tolerance": 0,
+            "mae_ppm": 57818,
+            "p95_ppm": 108169
+          }
+        },
+        "adaptive_q38_rows": [
+          [
+            204443897206,
+            15101134102,
+            15331231453,
+            29162339289
+          ],
+          [
+            224780686173,
+            15080988586,
+            17272735349,
+            44531077109,
+            1
+          ],
+          [
+            224775792458,
+            6010748744,
+            29212780848,
+            27240345238,
+            1
+          ],
+          [
+            218050158579,
+            15100725280,
+            18790847354,
+            36949989945,
+            1
+          ],
+          [
+            204358660860,
+            10106482683,
+            19812298595,
+            21512903852
+          ],
+          [
+            212957807577,
+            11257652564,
+            17522314954,
+            41188396017,
+            1
+          ],
+          [
+            215406975156,
+            6276194768,
+            19532190957,
+            35920503414,
+            1
+          ],
+          [
+            219323858954,
+            9419814852,
+            19917456889,
+            31694645717,
+            1
+          ]
+        ]
+      },
+      "adopted": 16,
+      "controls": {
+        "rejected": [
+          "stale_parent",
+          "unrelated_write",
+          "field_domain",
+          "failed_validation",
+          "rank_deficient"
+        ],
+        "parent_episode_replay_exact": true,
+        "reconstruction_from_all_selected_observations_exact": true
+      },
+      "challenge": {
+        "frozen": {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 632,
+          "mae_ppm": 46840,
+          "p95_ppm": 104552
+        },
+        "reset_each_generation": {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 632,
+          "mae_ppm": 46840,
+          "p95_ppm": 104552
+        },
+        "last_role_only": {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 1194,
+          "mae_ppm": 40880,
+          "p95_ppm": 102487
+        },
+        "single_only": {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 0,
+          "mae_ppm": 28961,
+          "p95_ppm": 47648
+        },
+        "inherited": {
+          "episodes_passed": 96,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 5184,
+          "mae_ppm": 879,
+          "p95_ppm": 2601
+        },
+        "inherited_load_shift": {
+          "episodes_passed": 0,
+          "episodes_total": 96,
+          "steps_total": 5184,
+          "steps_within_tolerance": 0,
+          "mae_ppm": 56680,
+          "p95_ppm": 93804
+        }
+      },
+      "final_q38_rows": [
+        [
+          204443897206,
+          15101134102,
+          15331231453,
+          9790209071
+        ],
+        [
+          224780686173,
+          15080988586,
+          17272735349,
+          14931098948
+        ],
+        [
+          224775792458,
+          6010748744,
+          29212780848,
+          9160398742
+        ],
+        [
+          218050158579,
+          15100725280,
+          18790847354,
+          12338435577
+        ],
+        [
+          204358660860,
+          10106482683,
+          19812298595,
+          7198022854
+        ],
+        [
+          212957807577,
+          11257652564,
+          17522314954,
+          13717262963
+        ],
+        [
+          215406975156,
+          6276194768,
+          19532190957,
+          12013841337
+        ],
+        [
+          219323858954,
+          9419814852,
+          19917456889,
+          10643957210
+        ]
+      ]
+    }
+  ],
+  "scope": "Offline simulated feedback. No online deployment or autonomous goal editing."
+}
