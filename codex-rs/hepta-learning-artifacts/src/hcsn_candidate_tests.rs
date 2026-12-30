@@ -77,6 +77,13 @@ impl Drop for Fixture {
 
 impl Fixture {
     fn new() -> Self {
+        Self::with_artifact(b"synthetic tensor checkpoint".to_vec(), |_, _| {})
+    }
+
+    fn with_artifact(
+        payload: Vec<u8>,
+        customize: impl FnOnce(&HcsnTrainingBindingV1, &mut LearningArtifactManifestV2),
+    ) -> Self {
         let root = std::env::temp_dir().join(format!(
             "hepta-hcsn-publication-{}-{}",
             std::process::id(),
@@ -97,7 +104,6 @@ impl Fixture {
             logical_cells: 2,
             trainable_parameters: 40,
         };
-        let payload = b"synthetic tensor checkpoint".to_vec();
         let outcome = HcsnTrainingOutcomeV1 {
             binding: binding.clone(),
             rule: HcsnLearningRuleV1::TaskLossBackpropagation,
@@ -147,7 +153,7 @@ impl Fixture {
             signature: [0; 64],
         };
         lease.signature = key.sign(&lease.signing_bytes()).to_bytes();
-        let manifest = LearningArtifactManifestV2 {
+        let mut manifest = LearningArtifactManifestV2 {
             artifact_id: id("hcsn-candidate"),
             kind: ArtifactKind::Model,
             generation: generation(),
@@ -177,6 +183,7 @@ impl Fixture {
             created_at: 1,
             expires_at: 1000,
         };
+        customize(&binding, &mut manifest);
         let admission = admit_manifest_at_withdrawal_head_v3(
             &withdrawals,
             withdrawals.head_digest(),
@@ -406,3 +413,6 @@ fn withdrawal_after_preparation_blocks_publication() {
     assert!(prepared.publish(&mut owner).is_err());
     assert_eq!(owner.registry().state(&id("hcsn-candidate")), None);
 }
+
+#[path = "hcsn_direct_edit_tests.rs"]
+mod direct_edit_tests;
