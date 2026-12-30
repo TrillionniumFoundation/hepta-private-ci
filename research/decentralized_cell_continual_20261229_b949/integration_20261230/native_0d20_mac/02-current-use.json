@@ -1,0 +1,27 @@
+{
+  "name": "02-current-use",
+  "argv": [
+    "/opt/homebrew/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--lib",
+    "-E",
+    "test(native_capture_) | test(shared_terminal_runtime::source_expiry_tests) | test(shared_terminal_runtime::pen_tests) | test(shared_terminal_runtime::publication_admission_tests) | test(native_original_sink_to_bound_training_publication_load_and_current_use)"
+  ],
+  "source_head": "0d20b798efef7537781ee0dc15c8a0557014375a",
+  "source_tree": "90bfd74c52f909db70acfff7bdfda4d7e3c69be9",
+  "cwd": "/Users/qianqi/hepta-continuation-b949-provider-library-20261230/codex-rs",
+  "started_utc": "2026-12-30T18:36:37.575232+00:00",
+  "cargo_target_dir": "/Users/qianqi/hepta-continuation-b949-cargo-target-20261230",
+  "cargo_build_jobs": 2,
+  "rustup_toolchain": "1.96.0",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "nextest_summary_lines": [
+    "    Starting 26 tests across 1 binary (261 tests skipped)",
+    "     Summary [  23.137s] 26 tests run: 26 passed, 261 skipped"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 48.441481333999995,
+  "completed_utc": "2026-12-30T18:37:26.017471+00:00"
+}
