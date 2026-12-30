@@ -202,3 +202,7 @@ fn wall_clock_micros() -> Result<u64, AgentdIntelligenceProductError> {
         .try_into()
         .map_err(|_| AgentdIntelligenceProductError::Clock)
 }
+
+#[cfg(test)]
+#[path = "intelligence_invocation_budget_tests.rs"]
+mod tests;

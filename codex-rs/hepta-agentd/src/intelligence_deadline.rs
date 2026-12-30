@@ -61,3 +61,7 @@ fn with_clock(
         .ok_or(AgentdIntelligenceProductError::Clock)?;
     Ok((cutoff, deadline_ms))
 }
+
+#[cfg(test)]
+#[path = "intelligence_deadline_tests.rs"]
+mod tests;

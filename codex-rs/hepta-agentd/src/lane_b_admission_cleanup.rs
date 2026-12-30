@@ -64,3 +64,7 @@ impl AgentRunCoordinator {
         Err(RunAdmissionFailure { source, cleanup })
     }
 }
+
+#[cfg(test)]
+#[path = "lane_b_admission_cleanup_tests.rs"]
+mod tests;
