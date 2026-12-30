@@ -1,0 +1,26 @@
+--- V1
++++ V2
+@@ -1,4 +1,4 @@
+-# Sharp conditional moment bounds for output portfolios
++# Sharp conditional moment bounds for output portfolios — V2
+ 
+ SOURCE_ONLY: analytical development only. No numerical solve, model run, training, native call, or modification of the frozen ten-plan experiment.
+ 
+@@ -64,7 +64,7 @@
+ 
+ ## Independent capture calibration
+ 
+-Fix C past-information cells and K plans before inspecting calibration outcomes. For cell c with n_c>0 independent calibration captures, let sample moments be muHat_cp and mHat_cp. The four future frames of one capture remain one joint sample. Different candidate plans may share captures; no independence across plans or modalities is required. The trained model and all score, partition and candidate choices must be independent of these calibration outcomes, or an appropriate uniform selection-aware guarantee must replace the fixed-model argument.
++Fix C past-information cells and K plans before inspecting calibration outcomes. Calibration captures are iid from the same target joint law of past inputs and future outcomes. Conditional on the complete fixed-partition membership vector, the n_c>0 captures in cell c are independent draws from that same cell-conditional law. Let their sample moments be muHat_cp and mHat_cp. The four future frames of one capture remain one joint sample. Different candidate plans may share captures; no independence across plans or modalities is required. The trained model and all score, partition and candidate choices must be independent of these calibration outcomes, or an appropriate uniform selection-aware guarantee must replace the fixed-model argument.
+ 
+ With
+ \[
+@@ -75,7 +75,7 @@
+ |\mu_{cp}-\widehat\mu_{cp}|\le Mt_c,\qquad
+ |m_{cp}-\widehat m_{cp}|\le M^2t_c. \tag{6}
+ \]
+-For completeness, the second derivative of the log moment-generating function is the variance under exponential tilting. The tilted law has the same range of length R; its variance is at most R^2/4 because its mean minimizes squared distance and the midpoint gives squared distance at most R^2/4. Integrating twice from zero gives the centered exponential-moment bound exp(s^2 R^2/8). Multiplication across independent samples and optimizing the Chernoff parameter yields each two-sided failure probability at most 2 exp(-2n t^2). Applying this to Y (R=M) and Y^2 (R=M^2), and summing over at most C*K pairs, gives (6). With random cell counts, condition on the memberships/counts; a partition fixed from past information preserves the required within-cell conditional sampling argument.
++For completeness, the second derivative of the log moment-generating function is the variance under exponential tilting. The tilted law has the same range of length R; its variance is at most R^2/4 because its mean minimizes squared distance and the midpoint gives squared distance at most R^2/4. Integrating twice from zero gives the centered exponential-moment bound exp(s^2 R^2/8). Multiplication across independent samples and optimizing the Chernoff parameter yields each two-sided failure probability at most 2 exp(-2n t^2). Applying this to Y (R=M) and Y^2 (R=M^2), and summing over at most C*K pairs, gives (6). With random cell counts, condition on the complete membership vector. Identically distributed sampling can be weakened to independent captures whose conditional first and second moments are each the same target mu_cp and m_cp. Independence alone with heterogeneous conditional moments only concentrates around their average expectations; it does not identify the claimed target law.
+ 
+ Intersect the intervals in (6) with the support region, then use (2)-(4). These are exact extrema for the resulting moment information rather than a first-order error approximation. The existing 21 training captures also contributed to decoder training; this proof does not assign them independent calibration status. The independence of different captures is a mathematical condition, not a property established merely by a dataset name or by using only one window.
+ 

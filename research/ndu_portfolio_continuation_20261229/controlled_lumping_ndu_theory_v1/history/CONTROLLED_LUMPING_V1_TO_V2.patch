@@ -1,0 +1,17 @@
+--- history/v1/CONTROLLED_LUMPING_NDU_THEOREM_V1_ZH.md
++++ CONTROLLED_LUMPING_NDU_THEOREM_V2_ZH.md
+@@ -1,4 +1,4 @@
+-# 从 encoder/cell 状态到有限跳跃 NDU：精确合并与近似误差 V1
++# 从 encoder/cell 状态到有限跳跃 NDU：精确合并与近似误差 V2
+ 
+ 状态：SOURCE_ONLY 自包含推导，接续有限状态跳跃 NDU V2。本文没有识别实际 HCSN 的转移率，也没有运行模型、拟合、求根或 ODE。目标是给出“压缩状态何时足够、压缩误差如何影响值和有限网格策略”的可核条件。
+ 
+@@ -25,7 +25,7 @@
+ -\rho u_i-\lambda\log\cosh u_i,\qquad
+ H_i(u)=\max_{a\in A_{\phi(i)}}H_i^a(u).
+ \]
+-粗算子\bar H以相同公式定义。值盒分别为K=[-M,0]^I、\bar K=[-M,0]^C。有限状态V2给出盒不变、唯一ODE流及sup范数e^{-\kappa t}收缩；下文另展示所用收缩推理。
++粗算子\bar H以相同公式定义。值盒分别为K=[-M,0]^I、\bar K=[-M,0]^C。本文所有终值明确要求g∈K、\bar g∈\bar K；近似终值也须分别位于各自闭盒内，不能将盒外终值纳入以下收缩与策略误差结论。有限状态V2给出盒不变、唯一ODE流及sup范数e^{-\kappa t}收缩；下文另展示所用收缩推理。
+ 
+ 定义跨类聚合率
+ \[

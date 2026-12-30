@@ -1,0 +1,13 @@
+--- before/qualification_fault.py
++++ after/qualification_fault.py
+@@ -44,7 +44,9 @@
+         write(directory/"FAULT_OBSERVED.json", record)
+         if (caught is None or not session.joint.failed
+                 or not session.joint.members["decision"].adapter.poisoned
+-                or len(records) != 1 or records[0].get("exit_code") == 0
++                or len(records) != 1 or records[0].get("started") is not True
++                or type(records[0].get("returncode")) is not int or records[0]["returncode"] <= 0
++                or caught["error"] != "qualified native returned nonzero"
+                 or after["owner"]["run"]["used_operations"] != 3
+                 or after["owner"]["run"]["remaining"] != before["owner"]["run"]["remaining"]
+                 or any(meter.totals().values())):

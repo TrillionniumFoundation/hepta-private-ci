@@ -1,0 +1,136 @@
+{
+  "schema": "hepta.ndu.finite-rules-independent-public-readback.v1",
+  "reviewer": "checkpoint_audit",
+  "bindings": {
+    "PROTOCOL.json": {
+      "bytes": 16814,
+      "sha256": "f69debce8358dfc53f33983b777f326154a8b7a8a388d2d164d292e6d7e7db40"
+    },
+    "qualification/RESULT.json": {
+      "bytes": 32140,
+      "sha256": "f1489ae8948d62daa061d37482de08f334cb383b862242f21ebf1fbacc3c8cae"
+    },
+    "qualification/DERIVATION.json": {
+      "bytes": 442745,
+      "sha256": "8e69c829dc758d474acb69070ecf4d88455537d4205bf6001d97675fed0007bf"
+    },
+    "qualification/PROGRESS.jsonl": {
+      "bytes": 194,
+      "sha256": "8b12a293b0e5d006a0a11487328ca41d687a973fc75e5e3f9fe97d4ed34e7a8c"
+    },
+    "qualification/OUTPUT_MANIFEST.json": {
+      "bytes": 473,
+      "sha256": "6b05613b819247e632fb56683614013fb022d905550b0fa5213ded679f25dac6"
+    },
+    "EXECUTION_TOOL_RECEIPT.public.json": {
+      "bytes": 840,
+      "sha256": "8dd07d63b16b16877da17c21c8680ffad0d38c671715f583a172a6106a318943"
+    }
+  },
+  "all_42_current_input_identities_match_before_after": true,
+  "six_checks": [
+    {
+      "BDD": 0,
+      "expected_BDD": 0,
+      "name": "simultaneous_let_outer_binding"
+    },
+    {
+      "BDD": 1,
+      "expected_BDD": 1,
+      "name": "reject_sequential_let_claim"
+    },
+    {
+      "BDD": 0,
+      "expected_BDD": 0,
+      "name": "entire_original_fifth_violation"
+    },
+    {
+      "BDD": 65,
+      "changed_return_leaves": 1,
+      "expected": "nonzero; no proof",
+      "name": "negative_invalid_status_two_changed_to_zero"
+    },
+    {
+      "BDD": 3478,
+      "changed_guard_leaves": 2,
+      "expected": "nonzero; no proof",
+      "name": "negative_machine_final_unsigned_comparison_reversed"
+    },
+    {
+      "error": "unsupported SMT operator: bvslt",
+      "expected": "rejection",
+      "name": "unsupported_signed_order_rejected",
+      "rejected": true
+    }
+  ],
+  "original_violation_normalized_map_and_BDD_link_matches": true,
+  "typed_DAG": {
+    "nodes": 577,
+    "all_refs_backward_and_in_range": true,
+    "node_records_unique": true,
+    "normalized_map_sort_identity_matches": true
+  },
+  "ROBDD_table": {
+    "nodes_including_0_1": 3479,
+    "internal_nodes": 3477,
+    "variables": 44,
+    "order_pairs": 22,
+    "all_refs_backward_and_in_range": true,
+    "low_not_equal_high": true,
+    "strict_variable_order_on_each_internal_edge": true,
+    "unique_variable_low_high_tuples": true
+  },
+  "rewrite_trace": {
+    "count": 98,
+    "source_target_refs_and_sorts_valid": true,
+    "rule_counts_match_RESULT": true
+  },
+  "terminal_record_consistency": {
+    "sides": 2,
+    "terminals_each": 17,
+    "reported_coverage_BDD_each": [
+      1,
+      1
+    ],
+    "reported_disjoint_pairs_each": [
+      136,
+      136
+    ],
+    "all_guard_refs_match_DERIVATION": true,
+    "kind_return_word_initial_array_multiset_equal": true,
+    "complete_17_bijection_matches": true,
+    "did_not_recompute_BDD_union_or_intersections": true
+  },
+  "original_progress_and_tool_exit0_consistent": true,
+  "old_four_query_results_reused_exact": true,
+  "old_fifth_unknown_OOM_retained": true,
+  "resources_observed": {
+    "python_version": "3.12.16",
+    "address_space_limit": [
+      536870912,
+      536870912
+    ],
+    "CPU_limit": [
+      90,
+      95
+    ],
+    "CPU_affinity": [
+      0
+    ],
+    "nice": 10,
+    "elapsed_wall_seconds": 0.46604561300046043,
+    "elapsed_CPU_seconds": 0.35237367700000005,
+    "maximum_RSS_KiB": 19264,
+    "cgroup_OOM_counters_observed": false
+  },
+  "reviewer_executions": {
+    "consumer_imports": 0,
+    "normalization": 0,
+    "query_solves": 0,
+    "original_corpus_runs": 0,
+    "control_runs": 0,
+    "model_calls": 0,
+    "native_calls": 0
+  },
+  "scope": "Public recorded table/identity consistency plus prior independent source mathematics; not an independently rerun semantic proof or trusted external receipt."
+}
