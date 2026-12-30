@@ -1,0 +1,650 @@
+diff --git a/codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs b/codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs
+index f752015a796dcf3db3e1edf3de1c89298c86ab7f..a7480cfb26e9340183aa3c2601e620bc46af47af
+--- a/codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs
++++ b/codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs
+@@ -8,6 +8,7 @@
+ use codex_hepta_neuron::SharedEncoderRequestV1;
+ use codex_hepta_neuron::canonical_shared_encoder_feature_digest_v1;
+ use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
++use codex_hepta_neuron::decode_cell_head_canonical_v1;
+ use codex_hepta_types::StableId;
+ use pretty_assertions::assert_eq;
+ 
+@@ -131,6 +132,12 @@
+         Digest32::of_bytes(&result.head().canonical_bytes()),
+         result.head().head_digest()
+     );
++    let encoded = result.head().canonical_bytes();
++    let decoded = must(decode_cell_head_canonical_v1(
++        &encoded,
++        result.head().head_digest(),
++    ));
++    assert_eq!(&decoded, result.head());
+ 
+     let features = vec![Q24 / 2, Q24 / 4];
+     let mut request = SharedEncoderRequestV1 {
+@@ -152,7 +159,7 @@
+         (&[Q24 / 2][..], Q24 / 4)
+     );
+     assert_eq!(
+-        result.head().evaluate(&old_batch),
++        decoded.evaluate(&old_batch),
+         Err(CellHeadError::GenerationMismatch)
+     );
+     request.generation = result.head().generation();
+@@ -162,7 +169,7 @@
+         IdentityEncoder,
+     ));
+     let batch = must(new_encoder.encode_for_cells(&request, &[base.cell_id().clone()]));
+-    let after = must(result.head().evaluate(&batch));
++    let after = must(decoded.evaluate(&batch));
+     assert_eq!(
+         (
+             after.action_logits_q24.as_ref(),
+@@ -174,6 +181,15 @@
+     );
+     assert_eq!(base, frozen);
+     assert_eq!(base.canonical_bytes(), old_bytes);
++    let encoded_hex: String = encoded.iter().map(|byte| format!("{byte:02x}")).collect();
++    eprintln!(
++        "HEPTA_HEAD_CODEC_ROUNDTRIP {{\"generation\":{},\"head_digest\":\"{}\",\"bytes_hex\":\"{encoded_hex}\",\"action_logits_q24\":{:?},\"value_q24\":{},\"uncertainty_q24\":{},\"old_batch_rejected\":true}}",
++        decoded.generation().get(),
++        decoded.head_digest(),
++        after.action_logits_q24.as_ref(),
++        after.value_q24,
++        after.uncertainty_q24,
++    );
+ }
+ 
+ #[test]
+diff --git a/codex-rs/hepta-neuron/src/cell_head_codec.rs b/codex-rs/hepta-neuron/src/cell_head_codec.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..837aa29ce99de402a0cbb1a1150ef9cc54a7487a
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_codec.rs
+@@ -0,0 +1,164 @@
++//! Strict decoding of the existing V1 head digest preimage, without adoption.
++
++use std::error::Error;
++use std::fmt;
++
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++use crate::CellHeadError;
++use crate::CellHeadV1;
++use crate::MAX_CELL_HEAD_ACTION_WIDTH_V1;
++use crate::MAX_CELL_HEAD_INPUT_WIDTH_V1;
++use crate::MAX_CELL_HEAD_PARAMS_V1;
++
++const DOMAIN: &[u8] = b"hepta.neuron.cell-head.v1";
++const MAX_ID_BYTES: usize = 128; // StableId V1's byte bound.
++const MAX_ROWS: usize = MAX_CELL_HEAD_ACTION_WIDTH_V1 + 2;
++const MAX_BYTES: usize = DOMAIN.len()
++    + 8
++    + MAX_ID_BYTES
++    + 8
++    + 32
++    + 16
++    + 8
++    + 16
++    + 8 * MAX_ROWS * (MAX_CELL_HEAD_INPUT_WIDTH_V1 + 1);
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum CellHeadDecodeErrorV1 {
++    SizeLimit,
++    DigestMismatch,
++    UnsupportedVersion,
++    Truncated,
++    InvalidIdentity,
++    InvalidGeneration,
++    InvalidShape,
++    InvalidLength,
++    NonCanonical,
++    Head(CellHeadError),
++}
++
++impl fmt::Display for CellHeadDecodeErrorV1 {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(formatter, "{self:?}")
++    }
++}
++
++impl Error for CellHeadDecodeErrorV1 {}
++
++/// Decode a caller-pinned head, requiring exact V1 bytes and the existing bounds.
++///
++/// All declared lengths, shape products and the complete input extent are
++/// checked before allocating an ID or parameter vector. The returned object
++/// owns its values. The expected digest is a content pin supplied by the caller,
++/// not evidence of publication, currentness, selection or adoption authority.
++pub fn decode_cell_head_canonical_v1(
++    bytes: &[u8],
++    expected_head_digest: Digest32,
++) -> Result<CellHeadV1, CellHeadDecodeErrorV1> {
++    use CellHeadDecodeErrorV1 as E;
++    if bytes.len() > MAX_BYTES {
++        return Err(E::SizeLimit);
++    }
++    if expected_head_digest.is_zero() || Digest32::of_bytes(bytes) != expected_head_digest {
++        return Err(E::DigestMismatch);
++    }
++    let mut read = Reader(bytes);
++    if read.take(DOMAIN.len())? != DOMAIN {
++        return Err(E::UnsupportedVersion);
++    }
++    let id_length = read.usize()?;
++    if !(1..=MAX_ID_BYTES).contains(&id_length) {
++        return Err(E::InvalidIdentity);
++    }
++    let id_bytes = read.take(id_length)?;
++    let generation = Generation::new(read.u64()?).map_err(|_| E::InvalidGeneration)?;
++    let encoder = Digest32::from_array(
++        read.take(/*count*/ 32)?
++            .try_into()
++            .map_err(|_| E::Truncated)?,
++    );
++    let input_width = read.usize()?;
++    let action_width = read.usize()?;
++    let threshold = read.i64()?;
++    if !(1..=MAX_CELL_HEAD_INPUT_WIDTH_V1).contains(&input_width)
++        || !(1..=MAX_CELL_HEAD_ACTION_WIDTH_V1).contains(&action_width)
++    {
++        return Err(E::InvalidShape);
++    }
++    let rows = action_width.checked_add(2).ok_or(E::InvalidShape)?;
++    let count = rows.checked_mul(input_width).ok_or(E::InvalidShape)?;
++    if count > MAX_CELL_HEAD_PARAMS_V1 || read.usize()? != count {
++        return Err(E::InvalidLength);
++    }
++    let weight_bytes = read.take(count.checked_mul(8).ok_or(E::InvalidLength)?)?;
++    if read.usize()? != rows {
++        return Err(E::InvalidLength);
++    }
++    let bias_bytes = read.take(rows.checked_mul(8).ok_or(E::InvalidLength)?)?;
++    if !read.0.is_empty() {
++        return Err(E::NonCanonical);
++    }
++    let cell_id = StableId::new(std::str::from_utf8(id_bytes).map_err(|_| E::InvalidIdentity)?)
++        .map_err(|_| E::InvalidIdentity)?;
++    let head = CellHeadV1::new(
++        cell_id,
++        generation,
++        encoder,
++        expected_head_digest,
++        input_width,
++        action_width,
++        decode_values(weight_bytes)?,
++        decode_values(bias_bytes)?,
++        threshold,
++    )
++    .map_err(E::Head)?;
++    if head.canonical_bytes() != bytes {
++        return Err(E::NonCanonical);
++    }
++    Ok(head)
++}
++
++fn decode_values(bytes: &[u8]) -> Result<Vec<i64>, CellHeadDecodeErrorV1> {
++    let mut read = Reader(bytes);
++    (0..bytes.len() / 8).map(|_| read.i64()).collect()
++}
++
++// Same borrowed-slice approach as the Cell journal codec, with head-specific
++// errors and a separate allocation-free structural preflight.
++struct Reader<'a>(&'a [u8]);
++
++impl<'a> Reader<'a> {
++    fn take(&mut self, count: usize) -> Result<&'a [u8], CellHeadDecodeErrorV1> {
++        if count > self.0.len() {
++            return Err(CellHeadDecodeErrorV1::Truncated);
++        }
++        let (head, tail) = self.0.split_at(count);
++        self.0 = tail;
++        Ok(head)
++    }
++
++    fn word(&mut self) -> Result<[u8; 8], CellHeadDecodeErrorV1> {
++        self.take(/*count*/ 8)?
++            .try_into()
++            .map_err(|_| CellHeadDecodeErrorV1::Truncated)
++    }
++
++    fn u64(&mut self) -> Result<u64, CellHeadDecodeErrorV1> {
++        Ok(u64::from_be_bytes(self.word()?))
++    }
++
++    fn i64(&mut self) -> Result<i64, CellHeadDecodeErrorV1> {
++        Ok(i64::from_be_bytes(self.word()?))
++    }
++
++    fn usize(&mut self) -> Result<usize, CellHeadDecodeErrorV1> {
++        usize::try_from(self.u64()?).map_err(|_| CellHeadDecodeErrorV1::InvalidLength)
++    }
++}
++
++#[cfg(test)]
++#[path = "cell_head_codec_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-neuron/src/cell_head_codec_tests.rs b/codex-rs/hepta-neuron/src/cell_head_codec_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..38bfacbdc7637b792505b87c89f5a02af11d8f13
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_codec_tests.rs
+@@ -0,0 +1,232 @@
++use std::fmt::Debug;
++
++use pretty_assertions::assert_eq;
++
++use super::*;
++use crate::MAX_CELL_HEAD_Q24_V1;
++use crate::canonical_cell_head_digest_v1;
++
++fn must<T, E: Debug>(value: Result<T, E>) -> T {
++    value.unwrap_or_else(|error| panic!("fixture failed: {error:?}"))
++}
++
++fn head(width: usize, actions: usize, id: &str, generation: u64) -> CellHeadV1 {
++    let cell = must(StableId::new(id));
++    let generation = must(Generation::new(generation));
++    let encoder = Digest32::of_bytes(b"codec-test-encoder");
++    let mut weights = vec![0; width * (actions + 2)];
++    weights[0] = MAX_CELL_HEAD_Q24_V1;
++    let last = weights.len() - 1;
++    weights[last] = -MAX_CELL_HEAD_Q24_V1;
++    let mut bias = vec![0; actions + 2];
++    bias[0] = -MAX_CELL_HEAD_Q24_V1;
++    bias[actions + 1] = MAX_CELL_HEAD_Q24_V1;
++    let digest = canonical_cell_head_digest_v1(
++        &cell,
++        generation,
++        encoder,
++        width,
++        actions,
++        &weights,
++        &bias,
++        MAX_CELL_HEAD_Q24_V1,
++    );
++    must(CellHeadV1::new(
++        cell,
++        generation,
++        encoder,
++        digest,
++        width,
++        actions,
++        weights,
++        bias,
++        MAX_CELL_HEAD_Q24_V1,
++    ))
++}
++
++fn fixture() -> CellHeadV1 {
++    head(
++        /*width*/ 2,
++        /*actions*/ 1,
++        "cell:codec",
++        /*generation*/ 7,
++    )
++}
++
++fn refuse(bytes: &[u8]) {
++    // Rehash deliberately: a matching content pin cannot admit malformed data.
++    assert!(decode_cell_head_canonical_v1(bytes, Digest32::of_bytes(bytes)).is_err());
++}
++
++#[test]
++fn canonical_roundtrip_owns_values_and_requires_the_external_pin() {
++    let original = fixture();
++    let mut bytes = original.canonical_bytes();
++    let decoded = must(decode_cell_head_canonical_v1(
++        &bytes,
++        original.head_digest(),
++    ));
++    assert_eq!(decoded, original);
++    assert_eq!(decoded.canonical_bytes(), bytes);
++    for pin in [Digest32::ZERO, Digest32::of_bytes(b"other-head")] {
++        assert_eq!(
++            decode_cell_head_canonical_v1(&bytes, pin),
++            Err(CellHeadDecodeErrorV1::DigestMismatch)
++        );
++    }
++    bytes.fill(0);
++    assert_eq!(decoded, original);
++}
++
++#[test]
++fn min_and_max_shapes_ids_generations_and_signed_parameters_roundtrip() {
++    for original in [
++        head(
++            /*width*/ 1, /*actions*/ 1, "A", /*generation*/ 1,
++        ),
++        head(
++            MAX_CELL_HEAD_INPUT_WIDTH_V1,
++            MAX_CELL_HEAD_ACTION_WIDTH_V1,
++            &"A".repeat(MAX_ID_BYTES),
++            u64::MAX,
++        ),
++    ] {
++        let bytes = original.canonical_bytes();
++        assert_eq!(
++            must(decode_cell_head_canonical_v1(
++                &bytes,
++                original.head_digest()
++            )),
++            original
++        );
++        if original.input_width() == MAX_CELL_HEAD_INPUT_WIDTH_V1 {
++            assert_eq!(bytes.len(), MAX_BYTES);
++            assert_eq!(bytes.len(), 590_209);
++        }
++    }
++    let oversized = vec![0; MAX_BYTES + 1];
++    assert_eq!(
++        decode_cell_head_canonical_v1(&oversized, Digest32::ZERO),
++        Err(CellHeadDecodeErrorV1::SizeLimit)
++    );
++}
++
++#[test]
++fn all_truncated_prefixes_and_trailing_bytes_are_rejected() {
++    let bytes = fixture().canonical_bytes();
++    for length in 0..bytes.len() {
++        refuse(&bytes[..length]);
++    }
++    for suffix in [&[0][..], &[0; 8][..], &[b'\n'][..]] {
++        let mut changed = bytes.clone();
++        changed.extend_from_slice(suffix);
++        assert_eq!(
++            decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
++            Err(CellHeadDecodeErrorV1::NonCanonical)
++        );
++    }
++}
++
++#[test]
++fn declared_lengths_shape_bounds_and_overflow_are_checked() {
++    let original = fixture();
++    let bytes = original.canonical_bytes();
++    let generation = DOMAIN.len() + 8 + original.cell_id().as_str().len();
++    let input = generation + 40;
++    let action = generation + 48;
++    let weights = generation + 64;
++    let bias = generation + 72 + original.weights_q24().len() * 8;
++    for (offset, number) in [
++        (DOMAIN.len(), 0),
++        (DOMAIN.len(), 129),
++        (DOMAIN.len(), u64::MAX),
++        (input, 0),
++        (input, 4097),
++        (input, u64::MAX),
++        (action, 0),
++        (action, 17),
++        (action, u64::MAX),
++        (weights, 0),
++        (weights, 5),
++        (weights, 7),
++        (weights, u64::MAX),
++        (bias, 0),
++        (bias, 2),
++        (bias, 4),
++        (bias, u64::MAX),
++    ] {
++        let mut changed = bytes.clone();
++        changed[offset..offset + 8].copy_from_slice(&number.to_be_bytes());
++        refuse(&changed);
++    }
++}
++
++#[test]
++fn version_identity_and_generation_do_not_gain_fallbacks() {
++    let original = fixture();
++    let bytes = original.canonical_bytes();
++    let mut changed = bytes.clone();
++    changed[DOMAIN.len() - 1] = b'2';
++    assert_eq!(
++        decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
++        Err(CellHeadDecodeErrorV1::UnsupportedVersion)
++    );
++    for byte in [b' ', b'/', 0, 255] {
++        let mut changed = bytes.clone();
++        changed[DOMAIN.len() + 8] = byte;
++        assert_eq!(
++            decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
++            Err(CellHeadDecodeErrorV1::InvalidIdentity)
++        );
++    }
++    let generation = DOMAIN.len() + 8 + original.cell_id().as_str().len();
++    let mut changed = bytes;
++    changed[generation..generation + 8].fill(0);
++    assert_eq!(
++        decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
++        Err(CellHeadDecodeErrorV1::InvalidGeneration)
++    );
++}
++
++#[test]
++fn original_encoder_threshold_and_parameter_bounds_remain_mandatory() {
++    let original = fixture();
++    let bytes = original.canonical_bytes();
++    let generation = DOMAIN.len() + 8 + original.cell_id().as_str().len();
++    let mut changed = bytes.clone();
++    changed[generation + 8..generation + 40].fill(0);
++    assert_eq!(
++        decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
++        Err(CellHeadDecodeErrorV1::Head(CellHeadError::EmptyDigest(
++            "encoder"
++        )))
++    );
++    for number in [-1, MAX_CELL_HEAD_Q24_V1 + 1] {
++        let mut changed = bytes.clone();
++        changed[generation + 56..generation + 64].copy_from_slice(&number.to_be_bytes());
++        assert_eq!(
++            decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
++            Err(CellHeadDecodeErrorV1::Head(
++                CellHeadError::ThresholdRangeViolation
++            ))
++        );
++    }
++    let bias = generation + 80 + original.weights_q24().len() * 8;
++    for offset in [generation + 72, bias] {
++        for number in [
++            i64::MIN,
++            -MAX_CELL_HEAD_Q24_V1 - 1,
++            MAX_CELL_HEAD_Q24_V1 + 1,
++            i64::MAX,
++        ] {
++            let mut changed = bytes.clone();
++            changed[offset..offset + 8].copy_from_slice(&number.to_be_bytes());
++            assert_eq!(
++                decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
++                Err(CellHeadDecodeErrorV1::Head(
++                    CellHeadError::ParameterRangeViolation
++                ))
++            );
++        }
++    }
++}
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+index f3993aa40954e17bd34159393531b00cbcf274ce..460151dbc2521105b5242473e028296b9d4b5c02
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -21,6 +21,7 @@
+ mod cell_evidence;
+ mod cell_fence;
+ mod cell_head;
++mod cell_head_codec;
+ mod cell_inference;
+ mod cell_journal;
+ mod cell_journal_codec;
+@@ -83,6 +84,8 @@
+ pub use cell_head::MAX_CELL_HEAD_PARAMS_V1;
+ pub use cell_head::MAX_CELL_HEAD_Q24_V1;
+ pub use cell_head::canonical_cell_head_digest_v1;
++pub use cell_head_codec::CellHeadDecodeErrorV1;
++pub use cell_head_codec::decode_cell_head_canonical_v1;
+ pub use cell_inference::CellInferenceReadbackPortV1;
+ pub use cell_inference::infer_cell;
+ pub use cell_inference::infer_cell_with_clock;
+diff --git a/codex-rs/hepta-neuron/tests/cell_head_codec_allocation_probe.rs b/codex-rs/hepta-neuron/tests/cell_head_codec_allocation_probe.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..967cfe30674c74be1fd7450203d38f63bda0e1bf
+--- /dev/null
++++ b/codex-rs/hepta-neuron/tests/cell_head_codec_allocation_probe.rs
+@@ -0,0 +1,156 @@
++//! Only this integration-test executable observes its allocator. Malformed
++//! inputs and their digest pins are built before measurement starts.
++
++use std::alloc::GlobalAlloc;
++use std::alloc::Layout;
++use std::alloc::System;
++use std::cell::Cell;
++use std::fmt::Debug;
++
++use codex_hepta_neuron::CellHeadV1;
++use codex_hepta_neuron::canonical_cell_head_digest_v1;
++use codex_hepta_neuron::decode_cell_head_canonical_v1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++use pretty_assertions::assert_eq;
++
++#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
++struct AllocationStats {
++    requests: usize,
++    requested_bytes: usize,
++}
++
++thread_local! {
++    static ALLOCATIONS: Cell<Option<AllocationStats>> = const { Cell::new(None) };
++}
++
++struct ProbeAllocator;
++
++#[global_allocator]
++static ALLOCATOR: ProbeAllocator = ProbeAllocator;
++
++fn record_allocation(bytes: usize) {
++    // The constant-initialized Cell neither allocates nor unwinds. Ignore
++    // other threads and calls after this thread's TLS has been destroyed.
++    let _ = ALLOCATIONS.try_with(|counter| {
++        if let Some(mut stats) = counter.get() {
++            stats.requests = stats.requests.saturating_add(1);
++            stats.requested_bytes = stats.requested_bytes.saturating_add(bytes);
++            counter.set(Some(stats));
++        }
++    });
++}
++
++// SAFETY: all operations forward unchanged pointers/layouts to System. The
++// observational counter does not affect allocation or deallocation.
++unsafe impl GlobalAlloc for ProbeAllocator {
++    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
++        record_allocation(layout.size());
++        // SAFETY: caller supplies the original valid GlobalAlloc layout.
++        unsafe { System.alloc(layout) }
++    }
++
++    unsafe fn alloc_zeroed(&self, layout: Layout) -> *mut u8 {
++        record_allocation(layout.size());
++        // SAFETY: caller supplies the original valid GlobalAlloc layout.
++        unsafe { System.alloc_zeroed(layout) }
++    }
++
++    unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, new_size: usize) -> *mut u8 {
++        record_allocation(new_size);
++        // SAFETY: caller supplies System's allocation and valid new size.
++        unsafe { System.realloc(ptr, layout, new_size) }
++    }
++
++    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
++        // SAFETY: all allocations above originate from System.
++        unsafe { System.dealloc(ptr, layout) }
++    }
++}
++
++struct ResetCounter;
++
++impl Drop for ResetCounter {
++    fn drop(&mut self) {
++        let _ = ALLOCATIONS.try_with(|counter| counter.set(None));
++    }
++}
++
++fn measured<T>(operation: impl FnOnce() -> T) -> (T, AllocationStats) {
++    assert!(ALLOCATIONS.with(Cell::get).is_none());
++    let reset = ResetCounter;
++    ALLOCATIONS.with(|counter| counter.set(Some(AllocationStats::default())));
++    let result = operation();
++    let stats = match ALLOCATIONS.with(Cell::take) {
++        Some(stats) => stats,
++        None => panic!("allocation measurement disappeared"),
++    };
++    drop(reset);
++    (result, stats)
++}
++
++fn must<T, E: Debug>(value: Result<T, E>) -> T {
++    value.unwrap_or_else(|error| panic!("fixture failed: {error:?}"))
++}
++
++#[test]
++fn head_codec_rejects_malformed_extents_without_allocating() {
++    let cell = must(StableId::new("cell:codec-probe"));
++    let generation = must(Generation::new(7));
++    let encoder = Digest32::of_bytes(b"codec-probe-encoder");
++    let weights = vec![0; 6];
++    let bias = vec![0; 3];
++    let digest = canonical_cell_head_digest_v1(
++        &cell, generation, encoder, /*input_width*/ 2, /*action_width*/ 1, &weights,
++        &bias, /*threshold*/ 0,
++    );
++    let head = must(CellHeadV1::new(
++        cell, generation, encoder, digest, /*input_width*/ 2, /*action_width*/ 1,
++        weights, bias, /*threshold*/ 0,
++    ));
++    let bytes = head.canonical_bytes();
++    let id_length_offset = b"hepta.neuron.cell-head.v1".len();
++    let generation_offset = id_length_offset + 8 + head.cell_id().as_str().len();
++    let mut rejected = 0usize;
++    let mut reject = |bytes: &[u8]| {
++        let pin = Digest32::of_bytes(bytes);
++        let (result, stats) = measured(|| decode_cell_head_canonical_v1(bytes, pin));
++        assert!(result.is_err());
++        assert_eq!(stats, AllocationStats::default());
++        rejected += 1;
++    };
++    for length in 0..bytes.len() {
++        reject(&bytes[..length]);
++    }
++    for offset in [
++        id_length_offset,
++        generation_offset + 40,
++        generation_offset + 48,
++        generation_offset + 64,
++        generation_offset + 120,
++    ] {
++        let mut changed = bytes.clone();
++        changed[offset..offset + 8].copy_from_slice(&u64::MAX.to_be_bytes());
++        reject(&changed);
++    }
++    let mut changed = bytes.clone();
++    changed.extend_from_slice(&[0; 8]);
++    reject(&changed);
++    // A legitimate decode must allocate owned values: this checks that the
++    // same instrumentation is active, rather than passing with a dead probe.
++    let (decoded, success_stats) = measured(|| decode_cell_head_canonical_v1(&bytes, digest));
++    assert_eq!(must(decoded), head);
++    assert!(success_stats.requests > 0);
++    assert!(success_stats.requested_bytes > 0);
++    let report = serde_json::json!({
++        "schema": "hepta.cell-head-codec.allocation-probe.v1",
++        "malformed_cases": rejected,
++        "malformed_requested_bytes_each": 0,
++        "malformed_allocations_each": 0,
++        "valid_input_bytes": bytes.len(),
++        "valid_requests": success_stats.requests,
++        "valid_requested_bytes": success_stats.requested_bytes,
++    });
++    println!("HEPTA_HEAD_CODEC_ALLOCATION {report}");
++}

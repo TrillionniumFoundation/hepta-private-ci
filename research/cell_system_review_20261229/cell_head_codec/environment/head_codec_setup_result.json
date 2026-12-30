@@ -1,0 +1,71 @@
+{
+  "base_commit": "db82b5af77c018c494a44560387b2a820bea6e40",
+  "workspace": "/var/tmp/hepta-rsi-1596-recovery/head-codec-db82",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "--detach",
+        "/var/tmp/hepta-rsi-1596-recovery/head-codec-db82",
+        "db82b5af77c018c494a44560387b2a820bea6e40"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/materializer-e3a",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "--cone",
+        "codex-rs",
+        "docs",
+        "scripts"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/head-codec-db82",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/head-codec-db82",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rg",
+        "--files",
+        "codex-rs/hepta-neuron/src",
+        "-g",
+        "*codec*",
+        "-g",
+        "*decode*",
+        "-g",
+        "*cursor*"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/head-codec-db82",
+      "exit_code": 0
+    }
+  ],
+  "status": "",
+  "source_blobs": {
+    "codex-rs/hepta-neuron/src/cell_head.rs": "4cdaf66c4934cdae98b2d05861565726666f7068",
+    "codex-rs/hepta-neuron/src/lib.rs": "f3993aa40954e17bd34159393531b00cbcf274ce",
+    "codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs": "f752015a796dcf3db3e1edf3de1c89298c86ab7f",
+    "AGENTS.md": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+  },
+  "codec_paths": [
+    "codex-rs/hepta-neuron/src/cell_journal_fence_codec.rs",
+    "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+    "codex-rs/hepta-neuron/src/temporal_trace_v2_codec.rs"
+  ],
+  "allocation_probe_exists": true,
+  "bazel_build_exists": true
+}

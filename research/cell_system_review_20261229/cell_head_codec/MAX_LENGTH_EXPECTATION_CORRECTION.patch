@@ -1,0 +1,11 @@
+--- initial/codex-rs/hepta-neuron/src/cell_head_codec_tests.rs
++++ corrected/codex-rs/hepta-neuron/src/cell_head_codec_tests.rs
+@@ -62,7 +62,7 @@
+         assert_eq!(must(decode_cell_head_canonical_v1(&bytes, original.head_digest())), original);
+         if original.input_width() == MAX_CELL_HEAD_INPUT_WIDTH_V1 {
+             assert_eq!(bytes.len(), MAX_BYTES);
+-            assert_eq!(bytes.len(), 590_207);
++            assert_eq!(bytes.len(), 590_209);
+         }
+     }
+     let oversized = vec![0; MAX_BYTES + 1];

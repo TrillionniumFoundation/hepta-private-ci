@@ -1,0 +1,331 @@
+--- pre-format/codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs
++++ final/codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs
+@@ -133,7 +133,10 @@
+         result.head().head_digest()
+     );
+     let encoded = result.head().canonical_bytes();
+-    let decoded = must(decode_cell_head_canonical_v1(&encoded, result.head().head_digest()));
++    let decoded = must(decode_cell_head_canonical_v1(
++        &encoded,
++        result.head().head_digest(),
++    ));
+     assert_eq!(&decoded, result.head());
+ 
+     let features = vec![Q24 / 2, Q24 / 4];
+@@ -181,8 +184,11 @@
+     let encoded_hex: String = encoded.iter().map(|byte| format!("{byte:02x}")).collect();
+     eprintln!(
+         "HEPTA_HEAD_CODEC_ROUNDTRIP {{\"generation\":{},\"head_digest\":\"{}\",\"bytes_hex\":\"{encoded_hex}\",\"action_logits_q24\":{:?},\"value_q24\":{},\"uncertainty_q24\":{},\"old_batch_rejected\":true}}",
+-        decoded.generation().get(), decoded.head_digest(), after.action_logits_q24.as_ref(),
+-        after.value_q24, after.uncertainty_q24,
++        decoded.generation().get(),
++        decoded.head_digest(),
++        after.action_logits_q24.as_ref(),
++        after.value_q24,
++        after.uncertainty_q24,
+     );
+ }
+ 
+--- pre-format/codex-rs/hepta-neuron/src/cell_head_codec.rs
++++ final/codex-rs/hepta-neuron/src/cell_head_codec.rs
+@@ -16,7 +16,14 @@
+ const DOMAIN: &[u8] = b"hepta.neuron.cell-head.v1";
+ const MAX_ID_BYTES: usize = 128; // StableId V1's byte bound.
+ const MAX_ROWS: usize = MAX_CELL_HEAD_ACTION_WIDTH_V1 + 2;
+-const MAX_BYTES: usize = DOMAIN.len() + 8 + MAX_ID_BYTES + 8 + 32 + 16 + 8 + 16
++const MAX_BYTES: usize = DOMAIN.len()
++    + 8
++    + MAX_ID_BYTES
++    + 8
++    + 32
++    + 16
++    + 8
++    + 16
+     + 8 * MAX_ROWS * (MAX_CELL_HEAD_INPUT_WIDTH_V1 + 1);
+ 
+ #[derive(Clone, Debug, Eq, PartialEq)]
+@@ -69,7 +76,9 @@
+     let id_bytes = read.take(id_length)?;
+     let generation = Generation::new(read.u64()?).map_err(|_| E::InvalidGeneration)?;
+     let encoder = Digest32::from_array(
+-        read.take(/*count*/ 32)?.try_into().map_err(|_| E::Truncated)?,
++        read.take(/*count*/ 32)?
++            .try_into()
++            .map_err(|_| E::Truncated)?,
+     );
+     let input_width = read.usize()?;
+     let action_width = read.usize()?;
+@@ -132,7 +141,9 @@
+     }
+ 
+     fn word(&mut self) -> Result<[u8; 8], CellHeadDecodeErrorV1> {
+-        self.take(/*count*/ 8)?.try_into().map_err(|_| CellHeadDecodeErrorV1::Truncated)
++        self.take(/*count*/ 8)?
++            .try_into()
++            .map_err(|_| CellHeadDecodeErrorV1::Truncated)
+     }
+ 
+     fn u64(&mut self) -> Result<u64, CellHeadDecodeErrorV1> {
+--- pre-format/codex-rs/hepta-neuron/src/cell_head_codec_tests.rs
++++ final/codex-rs/hepta-neuron/src/cell_head_codec_tests.rs
+@@ -21,14 +21,36 @@
+     let mut bias = vec![0; actions + 2];
+     bias[0] = -MAX_CELL_HEAD_Q24_V1;
+     bias[actions + 1] = MAX_CELL_HEAD_Q24_V1;
+-    let digest = canonical_cell_head_digest_v1(&cell, generation, encoder, width, actions,
+-        &weights, &bias, MAX_CELL_HEAD_Q24_V1);
+-    must(CellHeadV1::new(cell, generation, encoder, digest, width, actions,
+-        weights, bias, MAX_CELL_HEAD_Q24_V1))
++    let digest = canonical_cell_head_digest_v1(
++        &cell,
++        generation,
++        encoder,
++        width,
++        actions,
++        &weights,
++        &bias,
++        MAX_CELL_HEAD_Q24_V1,
++    );
++    must(CellHeadV1::new(
++        cell,
++        generation,
++        encoder,
++        digest,
++        width,
++        actions,
++        weights,
++        bias,
++        MAX_CELL_HEAD_Q24_V1,
++    ))
+ }
+ 
+ fn fixture() -> CellHeadV1 {
+-    head(/*width*/ 2, /*actions*/ 1, "cell:codec", /*generation*/ 7)
++    head(
++        /*width*/ 2,
++        /*actions*/ 1,
++        "cell:codec",
++        /*generation*/ 7,
++    )
+ }
+ 
+ fn refuse(bytes: &[u8]) {
+@@ -40,12 +62,17 @@
+ fn canonical_roundtrip_owns_values_and_requires_the_external_pin() {
+     let original = fixture();
+     let mut bytes = original.canonical_bytes();
+-    let decoded = must(decode_cell_head_canonical_v1(&bytes, original.head_digest()));
++    let decoded = must(decode_cell_head_canonical_v1(
++        &bytes,
++        original.head_digest(),
++    ));
+     assert_eq!(decoded, original);
+     assert_eq!(decoded.canonical_bytes(), bytes);
+     for pin in [Digest32::ZERO, Digest32::of_bytes(b"other-head")] {
+-        assert_eq!(decode_cell_head_canonical_v1(&bytes, pin),
+-            Err(CellHeadDecodeErrorV1::DigestMismatch));
++        assert_eq!(
++            decode_cell_head_canonical_v1(&bytes, pin),
++            Err(CellHeadDecodeErrorV1::DigestMismatch)
++        );
+     }
+     bytes.fill(0);
+     assert_eq!(decoded, original);
+@@ -54,20 +81,34 @@
+ #[test]
+ fn min_and_max_shapes_ids_generations_and_signed_parameters_roundtrip() {
+     for original in [
+-        head(/*width*/ 1, /*actions*/ 1, "A", /*generation*/ 1),
+-        head(MAX_CELL_HEAD_INPUT_WIDTH_V1, MAX_CELL_HEAD_ACTION_WIDTH_V1,
+-            &"A".repeat(MAX_ID_BYTES), u64::MAX),
++        head(
++            /*width*/ 1, /*actions*/ 1, "A", /*generation*/ 1,
++        ),
++        head(
++            MAX_CELL_HEAD_INPUT_WIDTH_V1,
++            MAX_CELL_HEAD_ACTION_WIDTH_V1,
++            &"A".repeat(MAX_ID_BYTES),
++            u64::MAX,
++        ),
+     ] {
+         let bytes = original.canonical_bytes();
+-        assert_eq!(must(decode_cell_head_canonical_v1(&bytes, original.head_digest())), original);
++        assert_eq!(
++            must(decode_cell_head_canonical_v1(
++                &bytes,
++                original.head_digest()
++            )),
++            original
++        );
+         if original.input_width() == MAX_CELL_HEAD_INPUT_WIDTH_V1 {
+             assert_eq!(bytes.len(), MAX_BYTES);
+             assert_eq!(bytes.len(), 590_209);
+         }
+     }
+     let oversized = vec![0; MAX_BYTES + 1];
+-    assert_eq!(decode_cell_head_canonical_v1(&oversized, Digest32::ZERO),
+-        Err(CellHeadDecodeErrorV1::SizeLimit));
++    assert_eq!(
++        decode_cell_head_canonical_v1(&oversized, Digest32::ZERO),
++        Err(CellHeadDecodeErrorV1::SizeLimit)
++    );
+ }
+ 
+ #[test]
+@@ -79,8 +120,10 @@
+     for suffix in [&[0][..], &[0; 8][..], &[b'\n'][..]] {
+         let mut changed = bytes.clone();
+         changed.extend_from_slice(suffix);
+-        assert_eq!(decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
+-            Err(CellHeadDecodeErrorV1::NonCanonical));
++        assert_eq!(
++            decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
++            Err(CellHeadDecodeErrorV1::NonCanonical)
++        );
+     }
+ }
+ 
+@@ -94,11 +137,23 @@
+     let weights = generation + 64;
+     let bias = generation + 72 + original.weights_q24().len() * 8;
+     for (offset, number) in [
+-        (DOMAIN.len(), 0), (DOMAIN.len(), 129), (DOMAIN.len(), u64::MAX),
+-        (input, 0), (input, 4097), (input, u64::MAX),
+-        (action, 0), (action, 17), (action, u64::MAX),
+-        (weights, 0), (weights, 5), (weights, 7), (weights, u64::MAX),
+-        (bias, 0), (bias, 2), (bias, 4), (bias, u64::MAX),
++        (DOMAIN.len(), 0),
++        (DOMAIN.len(), 129),
++        (DOMAIN.len(), u64::MAX),
++        (input, 0),
++        (input, 4097),
++        (input, u64::MAX),
++        (action, 0),
++        (action, 17),
++        (action, u64::MAX),
++        (weights, 0),
++        (weights, 5),
++        (weights, 7),
++        (weights, u64::MAX),
++        (bias, 0),
++        (bias, 2),
++        (bias, 4),
++        (bias, u64::MAX),
+     ] {
+         let mut changed = bytes.clone();
+         changed[offset..offset + 8].copy_from_slice(&number.to_be_bytes());
+@@ -112,19 +167,25 @@
+     let bytes = original.canonical_bytes();
+     let mut changed = bytes.clone();
+     changed[DOMAIN.len() - 1] = b'2';
+-    assert_eq!(decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
+-        Err(CellHeadDecodeErrorV1::UnsupportedVersion));
++    assert_eq!(
++        decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
++        Err(CellHeadDecodeErrorV1::UnsupportedVersion)
++    );
+     for byte in [b' ', b'/', 0, 255] {
+         let mut changed = bytes.clone();
+         changed[DOMAIN.len() + 8] = byte;
+-        assert_eq!(decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
+-            Err(CellHeadDecodeErrorV1::InvalidIdentity));
++        assert_eq!(
++            decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
++            Err(CellHeadDecodeErrorV1::InvalidIdentity)
++        );
+     }
+     let generation = DOMAIN.len() + 8 + original.cell_id().as_str().len();
+     let mut changed = bytes;
+     changed[generation..generation + 8].fill(0);
+-    assert_eq!(decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
+-        Err(CellHeadDecodeErrorV1::InvalidGeneration));
++    assert_eq!(
++        decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
++        Err(CellHeadDecodeErrorV1::InvalidGeneration)
++    );
+ }
+ 
+ #[test]
+@@ -134,21 +195,38 @@
+     let generation = DOMAIN.len() + 8 + original.cell_id().as_str().len();
+     let mut changed = bytes.clone();
+     changed[generation + 8..generation + 40].fill(0);
+-    assert_eq!(decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
+-        Err(CellHeadDecodeErrorV1::Head(CellHeadError::EmptyDigest("encoder"))));
++    assert_eq!(
++        decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
++        Err(CellHeadDecodeErrorV1::Head(CellHeadError::EmptyDigest(
++            "encoder"
++        )))
++    );
+     for number in [-1, MAX_CELL_HEAD_Q24_V1 + 1] {
+         let mut changed = bytes.clone();
+         changed[generation + 56..generation + 64].copy_from_slice(&number.to_be_bytes());
+-        assert_eq!(decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
+-            Err(CellHeadDecodeErrorV1::Head(CellHeadError::ThresholdRangeViolation)));
++        assert_eq!(
++            decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
++            Err(CellHeadDecodeErrorV1::Head(
++                CellHeadError::ThresholdRangeViolation
++            ))
++        );
+     }
+     let bias = generation + 80 + original.weights_q24().len() * 8;
+     for offset in [generation + 72, bias] {
+-        for number in [i64::MIN, -MAX_CELL_HEAD_Q24_V1 - 1, MAX_CELL_HEAD_Q24_V1 + 1, i64::MAX] {
++        for number in [
++            i64::MIN,
++            -MAX_CELL_HEAD_Q24_V1 - 1,
++            MAX_CELL_HEAD_Q24_V1 + 1,
++            i64::MAX,
++        ] {
+             let mut changed = bytes.clone();
+             changed[offset..offset + 8].copy_from_slice(&number.to_be_bytes());
+-            assert_eq!(decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
+-                Err(CellHeadDecodeErrorV1::Head(CellHeadError::ParameterRangeViolation)));
++            assert_eq!(
++                decode_cell_head_canonical_v1(&changed, Digest32::of_bytes(&changed)),
++                Err(CellHeadDecodeErrorV1::Head(
++                    CellHeadError::ParameterRangeViolation
++                ))
++            );
+         }
+     }
+ }
+--- pre-format/codex-rs/hepta-neuron/tests/cell_head_codec_allocation_probe.rs
++++ final/codex-rs/hepta-neuron/tests/cell_head_codec_allocation_probe.rs
+@@ -101,10 +101,14 @@
+     let encoder = Digest32::of_bytes(b"codec-probe-encoder");
+     let weights = vec![0; 6];
+     let bias = vec![0; 3];
+-    let digest = canonical_cell_head_digest_v1(&cell, generation, encoder,
+-        /*input_width*/ 2, /*action_width*/ 1, &weights, &bias, /*threshold*/ 0);
+-    let head = must(CellHeadV1::new(cell, generation, encoder, digest,
+-        /*input_width*/ 2, /*action_width*/ 1, weights, bias, /*threshold*/ 0));
++    let digest = canonical_cell_head_digest_v1(
++        &cell, generation, encoder, /*input_width*/ 2, /*action_width*/ 1, &weights,
++        &bias, /*threshold*/ 0,
++    );
++    let head = must(CellHeadV1::new(
++        cell, generation, encoder, digest, /*input_width*/ 2, /*action_width*/ 1,
++        weights, bias, /*threshold*/ 0,
++    ));
+     let bytes = head.canonical_bytes();
+     let id_length_offset = b"hepta.neuron.cell-head.v1".len();
+     let generation_offset = id_length_offset + 8 + head.cell_id().as_str().len();
+@@ -119,8 +123,13 @@
+     for length in 0..bytes.len() {
+         reject(&bytes[..length]);
+     }
+-    for offset in [id_length_offset, generation_offset + 40,
+-        generation_offset + 48, generation_offset + 64, generation_offset + 120] {
++    for offset in [
++        id_length_offset,
++        generation_offset + 40,
++        generation_offset + 48,
++        generation_offset + 64,
++        generation_offset + 120,
++    ] {
+         let mut changed = bytes.clone();
+         changed[offset..offset + 8].copy_from_slice(&u64::MAX.to_be_bytes());
+         reject(&changed);

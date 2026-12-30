@@ -8,6 +8,7 @@ use codex_hepta_neuron::SharedEncoderOwnerV1;
 use codex_hepta_neuron::SharedEncoderRequestV1;
 use codex_hepta_neuron::canonical_shared_encoder_feature_digest_v1;
 use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
+use codex_hepta_neuron::decode_cell_head_canonical_v1;
 use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 
@@ -131,6 +132,12 @@ fn exact_signed_edits_produce_a_new_head_consumed_by_existing_evaluation() {
         Digest32::of_bytes(&result.head().canonical_bytes()),
         result.head().head_digest()
     );
+    let encoded = result.head().canonical_bytes();
+    let decoded = must(decode_cell_head_canonical_v1(
+        &encoded,
+        result.head().head_digest(),
+    ));
+    assert_eq!(&decoded, result.head());
 
     let features = vec![Q24 / 2, Q24 / 4];
     let mut request = SharedEncoderRequestV1 {
@@ -152,7 +159,7 @@ fn exact_signed_edits_produce_a_new_head_consumed_by_existing_evaluation() {
         (&[Q24 / 2][..], Q24 / 4)
     );
     assert_eq!(
-        result.head().evaluate(&old_batch),
+        decoded.evaluate(&old_batch),
         Err(CellHeadError::GenerationMismatch)
     );
     request.generation = result.head().generation();
@@ -162,7 +169,7 @@ fn exact_signed_edits_produce_a_new_head_consumed_by_existing_evaluation() {
         IdentityEncoder,
     ));
     let batch = must(new_encoder.encode_for_cells(&request, &[base.cell_id().clone()]));
-    let after = must(result.head().evaluate(&batch));
+    let after = must(decoded.evaluate(&batch));
     assert_eq!(
         (
             after.action_logits_q24.as_ref(),
@@ -174,6 +181,15 @@ fn exact_signed_edits_produce_a_new_head_consumed_by_existing_evaluation() {
     );
     assert_eq!(base, frozen);
     assert_eq!(base.canonical_bytes(), old_bytes);
+    let encoded_hex: String = encoded.iter().map(|byte| format!("{byte:02x}")).collect();
+    eprintln!(
+        "HEPTA_HEAD_CODEC_ROUNDTRIP {{\"generation\":{},\"head_digest\":\"{}\",\"bytes_hex\":\"{encoded_hex}\",\"action_logits_q24\":{:?},\"value_q24\":{},\"uncertainty_q24\":{},\"old_batch_rejected\":true}}",
+        decoded.generation().get(),
+        decoded.head_digest(),
+        after.action_logits_q24.as_ref(),
+        after.value_q24,
+        after.uncertainty_q24,
+    );
 }
 
 #[test]

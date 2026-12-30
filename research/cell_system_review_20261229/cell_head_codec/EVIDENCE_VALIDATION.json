@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.cell-head-codec.evidence-validation.v1",
+  "validator_identity": {
+    "size": 8824,
+    "sha256": "515866f36a52ad2e191db5caecd1a0cf3f93342fa78cdd5455ccb57d231c31f1",
+    "git_blob": "0bcbc196a40053d0a9f5cb8fab2ca2e81fbac735"
+  },
+  "initial_run": {
+    "result_identity": {
+      "size": 3091,
+      "sha256": "513a70b955224c931f7a3171fc72594d99995e1cd97518f695530dabca10f3c4",
+      "git_blob": "8bb5e05ce85c2fe2916b1300a65112e9a2ee0e64"
+    },
+    "summary": "Summary [   9.259s] 510 tests run: 509 passed, 1 failed, 0 skipped",
+    "exit_code": 100,
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "-p",
+      "codex-hepta-intelligence",
+      "--success-output",
+      "immediate"
+    ],
+    "observations": {
+      "roundtrip": {
+        "generation": 8,
+        "head_digest": "9a6ba16af92d60c1c818b7c33911e8f06b1dc7ad66ea26650e9f164cb251c7fe",
+        "bytes_hex": "68657074612e6e6575726f6e2e63656c6c2d686561642e7631000000000000001163656c6c3a6d6174657269616c697a657200000000000000087b686ec9787b9f5fe6a34149d6f457b1793761c6ac871a431a12feb61a2d8f63000000000000000200000000000000010000000001000000000000000000000600000000010000000000000000800000000000000000000000000000010000000000000000000000000000000000000000000000000000030000000000000000ffffffffffc000000000000000800000",
+        "action_logits_q24": [
+          10485760
+        ],
+        "value_q24": 0,
+        "uncertainty_q24": 8388608,
+        "old_batch_rejected": true
+      },
+      "allocation": {
+        "malformed_allocations_each": 0,
+        "malformed_cases": 207,
+        "malformed_requested_bytes_each": 0,
+        "schema": "hepta.cell-head-codec.allocation-probe.v1",
+        "valid_input_bytes": 201,
+        "valid_requested_bytes": 1870,
+        "valid_requests": 18
+      }
+    }
+  },
+  "corrected_run": {
+    "result_identity": {
+      "size": 3089,
+      "sha256": "c2a724947fdb8bc589d573e0c2f3510ae01317419e118242468224f99eb65505",
+      "git_blob": "89748878f06bb26a1cf8e2f8e3182229bec9beb0"
+    },
+    "summary": "Summary [   9.330s] 510 tests run: 510 passed, 0 skipped",
+    "exit_code": 0,
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "-p",
+      "codex-hepta-intelligence",
+      "--success-output",
+      "immediate"
+    ],
+    "observations": {
+      "roundtrip": {
+        "generation": 8,
+        "head_digest": "9a6ba16af92d60c1c818b7c33911e8f06b1dc7ad66ea26650e9f164cb251c7fe",
+        "bytes_hex": "68657074612e6e6575726f6e2e63656c6c2d686561642e7631000000000000001163656c6c3a6d6174657269616c697a657200000000000000087b686ec9787b9f5fe6a34149d6f457b1793761c6ac871a431a12feb61a2d8f63000000000000000200000000000000010000000001000000000000000000000600000000010000000000000000800000000000000000000000000000010000000000000000000000000000000000000000000000000000030000000000000000ffffffffffc000000000000000800000",
+        "action_logits_q24": [
+          10485760
+        ],
+        "value_q24": 0,
+        "uncertainty_q24": 8388608,
+        "old_batch_rejected": true
+      },
+      "allocation": {
+        "malformed_allocations_each": 0,
+        "malformed_cases": 207,
+        "malformed_requested_bytes_each": 0,
+        "schema": "hepta.cell-head-codec.allocation-probe.v1",
+        "valid_input_bytes": 201,
+        "valid_requested_bytes": 1870,
+        "valid_requests": 18
+      }
+    }
+  },
+  "final_sources": [
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs",
+      "size": 16034,
+      "sha256": "48946b24dd65fd14cb3848f2a1230a08e22eca324377e4b57479ba1b782d2233",
+      "git_blob": "a7480cfb26e9340183aa3c2601e620bc46af47af"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_codec.rs",
+      "size": 5181,
+      "sha256": "b799d314dacc6a25477d08957765e99cec40ad4812537ec13d5b339ae60888c9",
+      "git_blob": "837aa29ce99de402a0cbb1a1150ef9cc54a7487a"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_codec_tests.rs",
+      "size": 7203,
+      "sha256": "e317158318d7fdc08a2885c6cc06c4467f6038a9980db50d61eae342374ecef8",
+      "git_blob": "38bfacbdc7637b792505b87c89f5a02af11d8f13"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "size": 18216,
+      "sha256": "d27274f3b4b99a4f1fc9c0659d27c262545560183339c255c8cccbeb767bcfaf",
+      "git_blob": "460151dbc2521105b5242473e028296b9d4b5c02"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/cell_head_codec_allocation_probe.rs",
+      "size": 5641,
+      "sha256": "80f662f27702551eefc5dbb227811b236a2bfd49f108eae921e7e616612f03c5",
+      "git_blob": "967cfe30674c74be1fd7450203d38f63bda0e1bf"
+    }
+  ],
+  "final_sources_compared_to_disk": true,
+  "tested_source_members_each": 7,
+  "final_source_members": 5,
+  "initial_to_successful_change": "Only the hard-coded expected maximum byte count.",
+  "fix_changed_source": false,
+  "format_patch_exactly_reconstructed": true,
+  "rust_reexecuted": false,
+  "tests_rerun_after_fix_or_fmt": false,
+  "maximum_wire_bytes": 590209
+}
