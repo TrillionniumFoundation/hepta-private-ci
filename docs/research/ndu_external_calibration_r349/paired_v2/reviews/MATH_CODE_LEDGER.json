@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.r349.local-paired.review-ledger.v1",
+  "subject_original_blob": "93eca6b6ed32d1d11beaf95f2bc926274e745601",
+  "source_locations_file": "reviews/SOURCE_LOCATIONS.json",
+  "seams": [
+    {
+      "topic": "inverse-H sign",
+      "entry": "paired_bounds.py:inverse_slope",
+      "conclusion": "Real invariant-domain slope bounds; negative side reverses denominator choice."
+    },
+    {
+      "topic": "risk normalization",
+      "entry": "paired_bounds.py:propagate",
+      "conclusion": "Signed weighted relaxation plus independently normalized extrema; full support across interpolation."
+    },
+    {
+      "topic": "same action/lower policy",
+      "entry": "paired_bounds.py:analyze",
+      "conclusion": "Only same STOP/terminal returns zero; same root action propagates child differences."
+    },
+    {
+      "topic": "old moment event to p",
+      "entry": "paired_bounds.py:probability_box",
+      "conclusion": "Both frozen critics mean and raw second moments; no true counts or new concentration event."
+    },
+    {
+      "topic": "negative/zero affine coefficient",
+      "entry": "paired_bounds.py:affine_probability",
+      "conclusion": "Endpoint sorting; constant constraint gives no false probability information."
+    },
+    {
+      "topic": "same-policy C9/local intersection",
+      "entry": "paired_bounds.py:analyze",
+      "conclusion": "Current policy under each anchor; own old C9 exact join and empty-set rejection."
+    },
+    {
+      "topic": "post-observation implication",
+      "entry": "paired_bounds.py:analyze",
+      "conclusion": "Every bound is pointwise on the same E0 and same true target; max adds no event."
+    },
+    {
+      "topic": "first-error member cleanup",
+      "entry": "saved_inputs.py:member_bytes",
+      "conclusion": "Save primary before registered stream close; close errors separate."
+    },
+    {
+      "topic": "failed-constructor archive recheck",
+      "entry": "saved_inputs.py:Saved.__init__",
+      "conclusion": "Publish successful archive read in caller-owned result before later constructor checks."
+    },
+    {
+      "topic": "independent final observations",
+      "entry": "reanalyze.py:main",
+      "conclusion": "Archive-after uses published read even when Saved was not returned; config/source remain independent."
+    }
+  ],
+  "math_defect_found": false,
+  "V1_IO_defects_found": 2,
+  "V2_scope": "SOURCE_ONLY static delta; no actual fault test or numeric entry",
+  "original_formula_tags_preserved": true,
+  "message_L1_to_L11_were_reordered_expository_lemmas": true
+}
