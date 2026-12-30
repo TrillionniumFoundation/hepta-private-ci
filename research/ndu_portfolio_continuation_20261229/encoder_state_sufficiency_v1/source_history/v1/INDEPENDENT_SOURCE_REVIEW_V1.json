@@ -1,0 +1,155 @@
+{
+  "schema": "hepta.encoder-state-sufficiency-independent-source-review.v1",
+  "reviewer": "/root/general_ndu_solver",
+  "status": "V1_REQUIRES_MONOTONICITY_PREMISE_AND_PARTIAL_DERIVATIVE_SCOPE",
+  "scope": "Full mathematical/source review only; original V1 unchanged.",
+  "reviewed_sources": [
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/encoder_state_sufficiency_source_v1/ENCODER_STATE_SUFFICIENCY_V1_ZH.md",
+      "bytes": 7095,
+      "sha256": "a0e4b68d4336fe21e23c3a1760f239fee6925116daba103eec1f0672948ef697"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/encoder_state_sufficiency_source_v1/SOURCE_FREEZE_V1.json",
+      "bytes": 1604,
+      "sha256": "da740cb770e8e9402b06b12d9f2dffd95591589e10e29d8d94b7329d489eb67e"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hcsn_invariant_ndu_state_source_v1/HCSN_INVARIANT_AND_NDU_STATE_V1_ZH.md",
+      "bytes": 7354,
+      "sha256": "19b5a1b096d1392c7697ce3d2a29435ac60aa1010557224d002f662736b465d3"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/structured_context_bundle_v1/public_sources/science_repo/tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "bytes": 13012,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    }
+  ],
+  "counts": {
+    "model_calls": 0,
+    "torch_imports": 0,
+    "native_calls": 0,
+    "numerical_roots": 0,
+    "scientific_experiments": 0,
+    "training_updates": 0,
+    "provider_calls": 0
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "theorem-premise-blocker",
+      "location": "Proposition 4 assumption (iv) and backward induction",
+      "finding": "Unique measurable NDU roots do not imply order preservation in continuation. The proof installs locally optimal next-state values without the required monotonicity step.",
+      "counterexample": {
+        "profile": "delta=1, rho=1, lambda=0, beta=2, r=0, h(u)=2u, reachable values within [-4,0].",
+        "model": "At the final decision A has terminal payoff -4 and local value -2. B chooses terminal payoff 0 or -2, giving local values 0 or -1. The preceding state transitions to A and B with probabilities 1/2 each. All kernels and action sets are finite and Markov.",
+        "locally_best": "For next values (-2,0), m=-1, v=1, U_high=1/2-sqrt(2).",
+        "locally_worse": "For next values (-2,-1), m=-3/2, v=1/4, U_low=1/4-sqrt(5)/2.",
+        "exact_order": "U_low-U_high=sqrt(2)-sqrt(5)/2-1/4>0. Equivalently 4sqrt(2)>1+2sqrt(5); squaring positive sides reduces this to 11>4sqrt(5), which follows from 121>80.",
+        "scope": "This invalidates the unqualified backward-induction step, not the frozen experiment: beta*M=8 lies outside its proved beta*M<=1 monotonicity domain."
+      },
+      "repair": "Require every reachable backup to be coordinatewise nondecreasing on a common invariant admissible continuation domain, and the measurable admissible policy class to be closed under continuation pasting. Bind the actual beta*M<=1/Y in [-M,0] gate together with the declared root/cost closed domain. Root uniqueness must not substitute for continuation monotonicity."
+    },
+    {
+      "id": "C1",
+      "severity": "derivative-scope-clarification",
+      "location": "Proposition 2",
+      "finding": "The displayed D_C z_T holds with z0 fixed as an independent initial coordinate.",
+      "correction": "If z0=z0(C), D_C z_T=e^(-gamma*T)D_C z0+(1-e^(-gamma*T))*G/gamma. For input x and fixed G,gamma, D_x z_T=e^(-gamma*T)D_x z0+(1-e^(-gamma*T))*G D_x C/gamma.",
+      "scope": "This does not change the limiting partial sensitivity G/gamma; null directions and decoder annihilation still exclude a general information-recovery lower bound."
+    }
+  ],
+  "checks": [
+    {
+      "id": "P01",
+      "status": "PASS",
+      "topic": "Same-drive separation",
+      "detail": "Induction of the same step maps/actions/horizons gives D0 product(q); the same decoder gives L times this bound. Different persistent E/C, history readout or feedback actions are excluded by the only-fast-state-difference premise."
+    },
+    {
+      "id": "P02",
+      "status": "PASS",
+      "topic": "Necessary horizon",
+      "detail": "Triangle inequality gives d*-2epsilon<=predicted separation. With gamma>0, nonnegative elapsed durations and the stated positive quantities, the logarithmic bound has the correct orientation; a negative upper bound rules out even time zero. This is necessary, not sufficient."
+    },
+    {
+      "id": "P03",
+      "status": "PASS_WITH_C1",
+      "topic": "Constant-memory flow",
+      "detail": "The integrating-factor solution is exact. Fixed-C fast dynamics contract, but the augmented (z,C) map has an identity memory block; no whole-state contraction follows. Partial versus total derivative needs C1."
+    },
+    {
+      "id": "P04",
+      "status": "PASS",
+      "topic": "Pinned HCSN equilibrium",
+      "detail": "Actual code has lambda=1/2+hit, equilibrium=(1/2)/lambda, steady=(3call+9put+4equilibrium*hit)/16. With q=(3call+9put)/16 the equilibrium and all three displayed partials are exact, holding h/q independent."
+    },
+    {
+      "id": "P05",
+      "status": "PASS",
+      "topic": "Information versus sensitivity",
+      "detail": "G's kernel, a vanishing condition Jacobian, zero head or decoder annihilation can erase signals. The text correctly excludes general nonzero-gradient and recoverability guarantees."
+    },
+    {
+      "id": "P06",
+      "status": "PASS",
+      "topic": "Conditional perturbations",
+      "detail": "On a common solution interval where the same field has gamma>0 and the uniform stated bounds, split the field difference into dissipative state and context terms. The upper Dini norm derivative obeys -gamma*r+K_C*||C-C'|| including r=0. This yields the stated upper bound, not an identifiability lower bound."
+    },
+    {
+      "id": "P07",
+      "status": "REQUIRES_R1",
+      "topic": "Bellman induction",
+      "detail": "The four stated assumptions identify fixed-action backups but do not justify replacing every continuation by its local maximum. R1 supplies an exact finite counterexample and the missing order-preserving/pasting premise."
+    },
+    {
+      "id": "P08",
+      "status": "PASS_CONDITIONAL_ON_R1",
+      "topic": "Feedback selection",
+      "detail": "With measurable kernels/rewards/legal masks, finite values, a nonempty finite legal set or explicit terminal convention, and R1, finite-action maximizers can be chosen measurably. General actions need the separately stated attainment/selection hypotheses."
+    },
+    {
+      "id": "P09",
+      "status": "PASS",
+      "topic": "State aliasing",
+      "detail": "A state-only deterministic policy selects the same action. A state-only randomized policy gives the same distribution; distinct unique correct actions have probabilities p,q with p+q<=1. At least one error is >=1/2. Hidden history-conditioned randomization is outside this premise."
+    },
+    {
+      "id": "P10",
+      "status": "PASS",
+      "topic": "Self-generated observations",
+      "detail": "Conditionally independent noise stays independent of target under measurable transformations with full history fixed. Full history must include all generator information/model version. The statement does not deny helping a lossy internal representation; it denies new external target information beyond full history."
+    },
+    {
+      "id": "P11",
+      "status": "PASS",
+      "topic": "Sufficiency versus identity",
+      "detail": "Budget, commitments, cursor/masks, paid planning state and beliefs determine feasibility/rewards. Epoch/revision/digests ensure consistency but do not prove conditional-law sufficiency."
+    },
+    {
+      "id": "P12",
+      "status": "PASS",
+      "topic": "Content identity and charged utility",
+      "detail": "Zero-head content/original-parameter derivative identities do not imply utility-gradient equality when E/C costs change the NDU root and denominator."
+    },
+    {
+      "id": "P13",
+      "status": "PASS",
+      "topic": "Exact source boundary",
+      "detail": "The complete 13012-byte model and 7354-byte invariant note were read. Same-layer rates depend on current layer input; changed upstream state alters later drives, so same-drive cell contraction cannot be promoted to whole-network contraction."
+    },
+    {
+      "id": "P14",
+      "status": "PASS",
+      "topic": "Empirical boundary",
+      "detail": "This source-only theorem supplies no empirical confidence/error bound, learned critic, arbitrary-scheduling optimum, stochastic internal kernel, HIA execution or new E+C qualification result."
+    }
+  ],
+  "not_performed": [
+    "No model/candidate imports or execution.",
+    "No numerical root evaluation; counterexample comparisons are exact algebra.",
+    "No changes to original V1.",
+    "No provider, resource-control or Git operations."
+  ],
+  "minimal_revision_scope": "Parent approved only the R1 premise/proof/counterexample and C1 derivative scope repairs in independent V2. V1 and its finding record remain unchanged; other propositions are retained."
+}
