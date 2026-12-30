@@ -1,0 +1,35 @@
+{
+  "schema": "ndu.Gplus-Gaussian-consistency.exact-revision.v1",
+  "original": {
+    "filename": "THEORY_ZH.md",
+    "sha": "67e86d7824bddb58d4a5f80c052a2722cd5f595e",
+    "bytes": 24786,
+    "lines": 567,
+    "full_readback_equal": true,
+    "independent_full_peer": null,
+    "actual": null
+  },
+  "finding": "Section 6 share-concavity requires beta fixed with respect to pi at the fixed state.",
+  "authorizing_parent_message": "Root approved narrow correction; retain complete original 67e86.",
+  "changes": [
+    {
+      "removed": "若 \\(\\phi_{ww}\\le0\\)、费用关于 \\(\\pi\\) 凸、份额域非空紧凸，则固定状态的目标是凹且在连续条件下取得最大值；退化情形不保证唯一。",
+      "added": "此处的份额凹性子命题另要求：**在固定状态上 \\(\\beta\\ge0\\) 不随 \\(\\pi\\) 变化**。在这个条件下，若 \\(\\phi_{ww}\\le0\\)、费用关于 \\(\\pi\\) 凸、份额域非空紧凸，则固定状态的目标是凹且在连续条件下取得最大值；退化情形不保证唯一。\n\n这个额外条件不能从前文允许的 \\(\\beta(x,a)\\) 自动得到。反例取 \\(w=1,\\phi_w=1,\\phi_{ww}=0,C=1\\)、drift 和费用均为零、\\(\\pi\\in[0,1]\\)、\\(\\beta(\\pi)=1-\\pi\\)。控制目标为\n\\[\nF(\\pi)=-(1-\\pi)\\{\\sqrt{1+\\pi^2}-1\\}.\n\\]\n它满足 \\(F(0)=F(1)=0\\)，而 \\(F(1/2)=-\\tfrac12(\\sqrt{5/4}-1)<0\\)，违反凹函数的中点不等式。所需 \\(\\phi\\) 可取在 \\(w=1\\) 邻域线性、以光滑紧支撑截断延拓的有界 C³ 函数。因此本例不依赖越出前文测试函数类。此限制只修正份额凹性子命题；(26) 的有界 \\(\\beta(x,a)\\) 一致性以及逐动作 (31)–(33) 不变。",
+      "occurrences": 1
+    }
+  ],
+  "other_text_identical": true,
+  "independent_reviewer": "runtime_hia",
+  "full_math_rerun": false,
+  "actual": null,
+  "revised": {
+    "filename": "THEORY_ZH.md",
+    "sha": "6ffb5483ad22530c38685d0c78b59fc26bff75f1",
+    "bytes": 25535,
+    "lines": 573,
+    "full_readback_equal": true,
+    "original_theory_retained": "67e86d7824bddb58d4a5f80c052a2722cd5f595e",
+    "actual": null
+  },
+  "reconstruction_equal": true
+}

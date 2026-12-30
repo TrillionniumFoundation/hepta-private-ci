@@ -1,0 +1,107 @@
+{
+  "schema": "gaussian-generator-peer.findings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "final_subject": {
+    "git_blob_sha1": "6ffb5483ad22530c38685d0c78b59fc26bff75f1",
+    "bytes": 25535,
+    "sha256": "c127427a16a6a942839740299555ba958e976d8fdcc531250e4be6b440e02c87"
+  },
+  "original_subject": {
+    "name": "THEORY",
+    "git_blob_sha1": "67e86d7824bddb58d4a5f80c052a2722cd5f595e",
+    "bytes": 24786,
+    "sha256": "7cbf1d0a4532c007942780de08e575365ac2478698167b5165717ab5ee4db576",
+    "chars": 16054
+  },
+  "decision": "ADMIT_CONDITIONAL_PAPER_THEOREM",
+  "open_must_fix": [],
+  "historical_findings": [
+    {
+      "id": "GGE-B01",
+      "severity": "must_fix_in_initial_paper",
+      "initial_status": "HOLD",
+      "final_status": "CLOSED_IN_NARROW_SUCCESSOR",
+      "location": "Section 6, paragraph immediately following equation (34); final lines 417-423",
+      "issue": "Earlier assumptions allow beta(x,a); the original fixed-state portfolio concavity claim omitted beta independent of pi.",
+      "counterexample": {
+        "domain": "pi in [0,1]",
+        "w": "1",
+        "phi_w": "1",
+        "phi_ww": "0",
+        "covariance": "1",
+        "drift": "0",
+        "cost": "0",
+        "beta": "1-pi",
+        "objective": "-(1-pi)*(sqrt(1+pi^2)-1)",
+        "endpoints": [
+          "F(0)=0",
+          "F(1)=0"
+        ],
+        "midpoint": "F(1/2)=-(sqrt(5)-2)/4<0",
+        "test_class": "A bounded C^3 smooth compact-support extension can be locally linear near w=1."
+      },
+      "repair": "Final source explicitly fixes beta>=0 independent of pi at the chosen state and preserves the full counterexample. Its general uniformly bounded beta(x,a) consistency and per-action drift dual are unchanged.",
+      "exact_delta_file": "EXACT_REVISION.json"
+    }
+  ],
+  "nonblocking_clarifications": [
+    {
+      "id": "GGE-C01",
+      "location": "Section 7, equation (38)",
+      "topic": "Time Hessian continuity",
+      "status": "PROVED_FROM_STATED_TEST_ASSUMPTIONS",
+      "statement": "For delta(h)=sup||grad phi(t+h)-grad phi(t)|| and uniform spatial third derivative bound L3, ||Hess phi(t+h)-Hess phi(t)|| <= 2 sqrt(2 L3 delta(h)); zero branches handled separately. Uses the complete R^d test-function domain or an explicitly valid interior/extension.",
+      "proof_in": "REVIEW_ZH.md section 10"
+    },
+    {
+      "id": "GGE-C02",
+      "location": "Sections 6-7",
+      "topic": "Local consistency and dual are not full control verification",
+      "status": "AUTHOR_ALREADY_LIMITS_SCOPE",
+      "statement": "No viscosity comparison/value convergence, global robust diffusion game, policy measurability/existence, or native numerical certification is inferred."
+    },
+    {
+      "id": "GGE-C03",
+      "location": "Sections 3, 8",
+      "topic": "Gaussian versus rare jumps",
+      "status": "COUNTEREXAMPLE_CONFIRMED",
+      "statement": "The Bernoulli(h) jump example has limit (Gplus-Gsigned)/h = 2sqrt(2)-sqrt(3)-1>0. Matching first two local moments alone is insufficient."
+    }
+  ],
+  "proof_claims_reviewed": [
+    "L2 weak compactness and signed optimizer with nonnegative tau",
+    "Same-tau positive-part normalization does not increase variance",
+    "Oscillation gap coefficient is exactly one",
+    "Gaussian uniform tail constants and beta/sigma/L zero branches",
+    "Cmu/Czeta/Cv Taylor bounds and generator sign",
+    "Discount and running-cost placement; uniform sup comparison",
+    "Exact bounded-drift dual with sup_a inf_eta order",
+    "Fixed-beta portfolio concavity and attained local maximum",
+    "Finite-fuel Stop/Reset test residual, time Hessian bridge, terminal discontinuity",
+    "Strict positive rare-jump first-order gap"
+  ],
+  "read_scope": {
+    "final_theory_complete": true,
+    "initial_theory_complete": true,
+    "parent_texts": 7,
+    "parent_text_bytes": 46369,
+    "direct_trees": 2,
+    "metadata_checks": 31,
+    "ancestor_whole_tree_reverified": false
+  },
+  "operation_scope": {
+    "mathematical_programs": 0,
+    "project_functions": 0,
+    "local_commands": 0,
+    "H_calls": 0,
+    "cloud_calls": 0,
+    "native_calls": 0,
+    "git_ref_writes": 0,
+    "git_tree_writes": 0,
+    "git_commit_writes": 0,
+    "allowed": "Git READ and immutable blob creation/readback"
+  },
+  "actual": null,
+  "root_execution_approval": null,
+  "numerical_implementation_qualification": null
+}
