@@ -1,0 +1,151 @@
+{
+  "fractions": 60,
+  "sizes": {
+    "0.1B": {
+      "accumulation": {
+        "fp32_balanced": 5.023508921399841e-06,
+        "fp32_sequential": 0.00039751414850315987,
+        "fp64_balanced": 3.7434809466884933e-07,
+        "fp64_balanced_then_fp32": 4.3395276175712517e-07
+      },
+      "control": {
+        "competitor": 0.5000038146972656,
+        "exact": 0.5000114440917969,
+        "lost": 1.1444091796875e-05,
+        "sequential": 0.5,
+        "sequential_gamma": 6.103888176768602e-05,
+        "tree": 0.5000114440917969,
+        "tree_gamma": 6.556515224079339e-07
+      },
+      "edited_scalars": 1048576,
+      "identities": {
+        "additive_weight": true,
+        "base": true,
+        "correction": true,
+        "directions": true,
+        "geometry": true,
+        "l1": true,
+        "linf": true,
+        "palette": true,
+        "quantization": true,
+        "real": true,
+        "simplex": true,
+        "sqrt_upper": true,
+        "word": true
+      },
+      "logical_bytes": 1613185472,
+      "max_output_gap": 0.0,
+      "max_weight_gap": 1.8189894035458565e-12,
+      "original_simplex_upper": 3.7434808673076286e-07,
+      "packed_update": 4132800,
+      "parent_fraction": 0.010400053987096656,
+      "parent_parameters": 100824092,
+      "per_hidden_linf": 5.057619019094607e-07,
+      "recorded_mismatches": 3,
+      "rows": 1008,
+      "width": 1024
+    },
+    "0.5B": {
+      "accumulation": {
+        "fp32_balanced": 5.406186396133315e-06,
+        "fp32_sequential": 0.0007943108631293755,
+        "fp64_balanced": 3.6959099108200667e-07,
+        "fp64_balanced_then_fp32": 4.2919565788673706e-07
+      },
+      "control": {
+        "competitor": 0.5000038146972656,
+        "exact": 0.5000267028808594,
+        "lost": 2.6702880859375e-05,
+        "sequential": 0.5,
+        "sequential_gamma": 0.00012208521548040532,
+        "tree": 0.5000267028808594,
+        "tree_gamma": 7.152562488958232e-07
+      },
+      "edited_scalars": 4194304,
+      "identities": {
+        "additive_weight": true,
+        "base": true,
+        "correction": true,
+        "directions": true,
+        "geometry": true,
+        "l1": true,
+        "linf": true,
+        "palette": true,
+        "quantization": true,
+        "real": true,
+        "simplex": true,
+        "sqrt_upper": true,
+        "word": true
+      },
+      "logical_bytes": 8058995136,
+      "max_output_gap": 0.0,
+      "max_weight_gap": 1.4551915228366852e-11,
+      "original_simplex_upper": 3.6959098242226877e-07,
+      "packed_update": 8261568,
+      "parent_fraction": 0.008327199963208912,
+      "parent_parameters": 503687196,
+      "per_hidden_linf": 5.057623648080723e-07,
+      "recorded_mismatches": 67,
+      "rows": 1008,
+      "width": 2048
+    },
+    "1B": {
+      "accumulation": {
+        "fp32_balanced": 5.796245258728755e-06,
+        "fp32_sequential": 0.0009927323131328125,
+        "fp64_balanced": 3.7221864707572977e-07,
+        "fp64_balanced_then_fp32": 4.3182331403708063e-07
+      },
+      "control": {
+        "competitor": 0.5000038146972656,
+        "exact": 0.5000343322753906,
+        "lost": 3.4332275390625e-05,
+        "sequential": 0.5,
+        "sequential_gamma": 0.00015261117724262125,
+        "tree": 0.5000343322753906,
+        "tree_gamma": 7.748609824891551e-07
+      },
+      "edited_scalars": 6553600,
+      "identities": {
+        "additive_weight": true,
+        "base": true,
+        "correction": true,
+        "directions": true,
+        "geometry": true,
+        "l1": true,
+        "linf": true,
+        "palette": true,
+        "quantization": true,
+        "real": true,
+        "simplex": true,
+        "sqrt_upper": true,
+        "word": true
+      },
+      "logical_bytes": 15947080128,
+      "max_output_gap": 0.0,
+      "max_weight_gap": 1.1368683772161603e-13,
+      "original_simplex_upper": 3.722186376943462e-07,
+      "packed_update": 10325952,
+      "parent_fraction": 0.006575347910611564,
+      "parent_parameters": 996692508,
+      "per_hidden_linf": 5.057624118918267e-07,
+      "recorded_mismatches": 4,
+      "rows": 1008,
+      "width": 2560
+    }
+  },
+  "source": {
+    "13702": "70820878bbca20badce3924f158b5475b904ba99",
+    "13707": "862844a76e71770aadace5f502261cd75b206458"
+  },
+  "total": {
+    "logical_bytes": 25619260736,
+    "mix_calls_base": 1008,
+    "mix_calls_weights": 11354112,
+    "packed_words": 5680080,
+    "physical_values": 4032,
+    "rows": 3024,
+    "updated_bytes": 22720320
+  },
+  "upper_failures": []
+}
