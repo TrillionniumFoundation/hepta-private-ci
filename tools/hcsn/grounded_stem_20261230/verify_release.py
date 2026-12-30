@@ -13,6 +13,8 @@ else:
 
 HERE = Path(__file__).resolve().parent
 PINNED = {
+    "PEN_REPAIR_FROZEN.sha256": "7f2fbe7b8f34020219438d47c98571c57e253d0a95512c624ced6eddb3ad2734",
+    "INTERRUPT_FROZEN.sha256": "2aedd0fa8aa7e61e83bc5716c4a6cd5a29643366c54aad0bbb5fe0a12c708195",
     "vowel_frozen.sha256": "c34e7b7007cf026af0423878cf62496aeb2635b33c2e121b5b6041ff6db772dc",
     "ANDROID_FROZEN.sha256": "0cca1bede86adea8b49c32a0c977ea2c018ef62a34bd82740e431904e5afbc85",
     "BYTE_LAW_FROZEN.sha256": "78124c783e24edb8e9e672ff54110bfad7353f608797be2d2312f38a17dd46e0",
@@ -58,7 +60,9 @@ def verify_manifest(path, root):
         expected, name = row.split()
         require(name not in names and re.fullmatch("[0-9a-f]{64}", expected), str(path))
         names.add(name)
-        if name == "theta_memory/memory.py" and root == HERE:
+        if root == HERE and name.startswith("parent/") and Path(name).parent == Path("parent"):
+            actual = root/Path(name).name
+        elif name == "theta_memory/memory.py" and root == HERE:
             actual = HERE.parent/"theta_memory_20261229"/"memory.py"
         elif root == HERE and name in {"../programmed_stem_20261230/stem.py",
                                          "../programmed_stem_20261230/hia_theta.py"}:
