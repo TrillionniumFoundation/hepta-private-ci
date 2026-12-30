@@ -1,10 +1,10 @@
 # HCSN 连续自由边界网络：审计、增量推导与实测
 
-日期：2026-12-30。本轮固定审计 `hepta-private-ci@8de88fd39f823b7707b6906dbe7892b8855b20dd` 与 `theta-theory@e4b4c6c98d03f48c19346fd45a35422c6e1a1f6f`；初次发布基线为较新的 `hepta-private-ci@c6638a0f5c1438fca7316b7ab20d50e26e0f0961`，三个复用依赖的 blob 与审计基线一致。后续并入 main@0b827fdb5ea2a6873b87e044af68d26e912bcf76 的 69 个新增文件；差量与内容覆盖单列于 [MAIN_ADVANCE_REVIEW.zh.md](MAIN_ADVANCE_REVIEW.zh.md)。
+日期：2026-12-30。本轮固定审计 `hepta-private-ci@8de88fd39f823b7707b6906dbe7892b8855b20dd` 与 `theta-theory@e4b4c6c98d03f48c19346fd45a35422c6e1a1f6f`；初次发布基线为较新的 `hepta-private-ci@c6638a0f5c1438fca7316b7ab20d50e26e0f0961`，三个复用依赖的 blob 与审计基线一致。随后审查并入 main@0b827fdb5ea2a6873b87e044af68d26e912bcf76 的69个新增文件，再核对至 main@f3fcce7363a40f408711cab88a21170b9c1a1712 的920个新增文件；各次固定端点和内容覆盖分别见 [第一次差量](MAIN_ADVANCE_REVIEW.zh.md)与[第二次差量](MAIN_ADVANCE_2_REVIEW.zh.md)。
 
 ## 1. 结论与本次交付
 
-Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记忆能够组成有明确状态与训练条件的 HCSN。有限维概率流可微，固定特征中的部分参数能直接构造或反解。当前证据支持它成为可组合动态 neuron/cell 核心；尚未得到超过强 SNN/Transformer 的全模态质量或总训练成本证据。
+Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记忆能够组成有明确状态与训练条件的 HCSN。在固定状态布局、完整向量场对状态与参数连续可微、解在有限观察时域内保持于声明域等条件下，连续状态流可微。本轮已验证的敏感度接口固定 T、N，覆盖外部仿射生成元的单个方向。部分固定特征参数可直接构造或在明确可达条件下反解。当前证据支持它成为可组合动态 neuron/cell 核心；尚未得到超过强 SNN/Transformer 的全模态质量或总训练成本证据。
 
 这次完成股权、记忆、连续输入传播三项数值研究，扩展了区间初态续算和固定网格敏感度；随后读取真实 checkpoint，在原 NDU 目标下执行末层 ridge/GD 对比，并把候选装回完整模型回放。全仓元数据盘点、关键模块内容审阅和 HeptaRuntime Colab CPU 复核均有独立记录。已有的 CTMC、Erlang 恢复、首达重置和原生静态传播直接复用，全部负面结果保留。
 
@@ -30,8 +30,11 @@ Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记�
 - [FULL_TREE_MANIFEST.json](audit/FULL_TREE_MANIFEST.json)：35,233 项完整清单分块及哈希。
 - [CENSUS_SUMMARY.json](audit/CENSUS_SUMMARY.json)、[REVIEWED_SOURCES.json](audit/REVIEWED_SOURCES.json)、[HCSN_BRANCHES.json](audit/HCSN_BRANCHES.json)：覆盖范围和来源。
 - [BASE_DELTA_REVIEW.zh.md](BASE_DELTA_REVIEW.zh.md)：从固定全树快照到发布基线的全部 35 个新增文件审阅，另核对真实解码器源码绑定；原快照计数与这次差量分开记录。
+- [MAIN_ADVANCE_2_MANIFEST.json](MAIN_ADVANCE_2_MANIFEST.json)：后续51个提交的920件完整新增清单，由17次未截断的精确树读取取得；与本轮路径零交叉。35件专项内容审阅分为28件全文、6件结构化字段及1件源码区段；不把这些数字写成全仓逐行审计。
 
 重要既有结果：R12 完整分布模型已做 8 种子任务比较，收益与成本门没有通过；概率直接读出修复后，Alice 测试 NLL 约 2.995/2.997，仍弱于同池 bigram 的 2.377；PFT R17 的 119 次更新是手工梯度，独立 64 篇留出平均 ΔNLL=+0.01101750、尾部 CVaR ΔNLL=+0.07173769。它们来自已保存的仓库实验，本轮没有重跑或删去这些失败。
+
+后续 main 的 ALTER 复演通过的是固定公开小矩阵，不是真实 Hepta checkpoint 编辑。其 HIA checked multiply 修复 loader 后前四项义务达到预期，第五项 Core→最终映像精化仍为 UNKNOWN（out of memory）；selector 的四项净优势均为负，另一路 Rust required 原失败仍保留。完整来源和范围见[第二次差量审查](MAIN_ADVANCE_2_REVIEW.zh.md)，不把归档成功计作本轮新运行或当前 CI 成功。
 
 ## 3. 本轮数值结果
 
@@ -164,6 +167,8 @@ ROG 的 55 项检查通过。7,003 个独立评价时间点下，Q4 与同状态
 第二阶段读取同一已暴露 validation/test 的六件原输入，严格复现 float32 中间归一化再转 float64，target SHA 与旧运行逐件一致。每步基础运算向外 nextafter，给存储数定义的曲率多项式作包含区间；1,056 个 Fraction 精确点交叉核查全部通过。最大区间宽约 5.00e-15。[统一区间原结果](NDU_DECODER_DOMAIN_RESULT.json)、[目标曲率原结果](NDU_DECODER_TARGET_CURVATURE_RESULT.json)
 
 图像仍有负的逐坐标因子，不等于共享权重 Hessian 必有负特征值；语音通过也不等于训练样本或整个编辑预算已经凸。已保存浮点点、实际实数激活、完整参数预算是不同对象。四臂共用同批已暴露开发数据，不能当作四份新确认集。该结果支持优先检查语音固定特征末层的可行编辑域，并为图像寻找更细的参数支持；它本身尚未带来质量增益。
+
+后续并入 main 的精确 dyadic 整数曲率诊断与这里使用的是同一批16件缓存：SHA、bytes、generation及16组正负计数全部逐件一致。这是同数据的独立算术交叉核对，不能重复计为新的开发样本或独立泛化证据；两边原任务和执行费用分别保留。[去重核查](MAIN_ADVANCE_2_REVIEW.zh.md)
 
 ### 5.2 真实模型恢复与编辑准备
 

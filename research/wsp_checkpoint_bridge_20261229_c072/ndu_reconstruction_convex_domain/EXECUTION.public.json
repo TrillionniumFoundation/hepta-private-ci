@@ -1,0 +1,262 @@
+{
+  "schema": "hepta.ndu.cached-convex-domain-execution.v1",
+  "protocol_sha256": "3e2710bdc9f770ece6dde4bd0a29b1ec51bd4290bfe8e158f957a82903fe2615",
+  "runs": 1,
+  "scientific_reruns": 0,
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/taskset",
+    "args": [
+      "-c",
+      "0",
+      "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+      "-I",
+      "-B",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1/diagnose_cached_domain.py",
+      "--protocol",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1/PROTOCOL.declared.public.json",
+      "--protocol-sha256",
+      "3e2710bdc9f770ece6dde4bd0a29b1ec51bd4290bfe8e158f957a82903fe2615",
+      "--output",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1/output"
+    ],
+    "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1",
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "idempotency_key": "c072-ndu-cached-convex-domain-20261230-v1",
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "timeout_seconds": 180
+  },
+  "launch": {
+    "job_id": "1a2c5ee2aab-49c7-1ef68",
+    "created_unix_ms": 1798617049771,
+    "request_digest": "52ea86cc1864acd92a9dd1ed8501b1c6e408f62da482247d10d6d8b2f60e2f6d",
+    "reused": false,
+    "launch_state": "launched",
+    "launch_error": null,
+    "backend": "systemd"
+  },
+  "authoritative_terminal": {
+    "at_unix_ms": 1798617053725,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c5ee2aab-49c7-1ef68",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 201,
+        "stored": 201
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"completed_caches\": 16, \"execution_completed\": true, \"result\": {\"bytes\": 908890, \"sha256\": \"b9b1e632744a05f6db448c93c66fb80a1093424b21c4b0ca4e855bed98f4b4f4\"}, \"status\": \"COMPLETED_CACHE_DIAGNOSTIC\"}\n",
+  "stderr": "",
+  "streams_complete": true,
+  "outputs": {
+    "result": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1/output/RESULT.public.json",
+      "sha256": "b9b1e632744a05f6db448c93c66fb80a1093424b21c4b0ca4e855bed98f4b4f4",
+      "size": 908890,
+      "version": "66306:50935492:908890:1798617053465922497:1798617053465922497"
+    },
+    "progress": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1/output/PROGRESS.public.ndjson",
+      "sha256": "88596ce384cd4a31a43a3da77547bfbe17f30adfb15131946d2c036f4b6c11ee",
+      "size": 15734,
+      "version": "66306:50935491:15734:1798617053438287248:1798617053438287248"
+    }
+  },
+  "source_transfer": {
+    "all_7_create_only": true,
+    "identities": [
+      {
+        "file": "diagnose_cached_domain.py",
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 432,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 432,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1/diagnose_cached_domain.py",
+        "sha256": "77eaf8f1c35de08d0ec0932963e337c28b244db3314a6c709899a55d4fb651fe",
+        "size": 11749,
+        "version": "66306:50935483:11749:1798616987478686627:1798616987479686621"
+      },
+      {
+        "file": "cache_io.py",
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 432,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 432,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1/cache_io.py",
+        "sha256": "7f1d679ab18f382f48f4c1386f29df21134de1235243f029eb73ec60e1ec7939",
+        "size": 9782,
+        "version": "66306:50935484:9782:1798616990273760426:1798616990275669386"
+      },
+      {
+        "file": "cache_math.py",
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 432,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 432,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1/cache_math.py",
+        "sha256": "5f3725e01b6ec0e0480fdca7a18eab598fdeaa736d2128528cfe07ae8a822894",
+        "size": 6182,
+        "version": "66306:50935485:6182:1798616993095030658:1798616993095652031"
+      },
+      {
+        "file": "INPUTS.declared.json",
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 432,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 432,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1/INPUTS.declared.json",
+        "sha256": "ce35374b21b23ba918c8c1c5fcee464c87ef7b6ca6c1c23342f4c8141b02ac22",
+        "size": 37860,
+        "version": "66306:50935486:37860:1798617001435600872:1798617001438600853"
+      },
+      {
+        "file": "PROTOCOL.declared.public.json",
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 432,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 432,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1/PROTOCOL.declared.public.json",
+        "sha256": "3e2710bdc9f770ece6dde4bd0a29b1ec51bd4290bfe8e158f957a82903fe2615",
+        "size": 5236,
+        "version": "66306:50935487:5236:1798617003326609437:1798617003326609437"
+      },
+      {
+        "file": "MATHEMATICS_AND_SCOPE_ZH.md",
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 432,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 432,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1/MATHEMATICS_AND_SCOPE_ZH.md",
+        "sha256": "1b318f1019ced38a520e645c25f29dd4c16143ee01a81410396b5cee93efc248",
+        "size": 4901,
+        "version": "66306:50935488:4901:1798617011022542365:1798617011025542347"
+      },
+      {
+        "file": "READONLY_INVENTORY.public.json",
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 432,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 432,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1/READONLY_INVENTORY.public.json",
+        "sha256": "60a0bf384856cb49328cdf2674b60515be4ef133d01d29eef4c5bfe604ffdfa8",
+        "size": 14319,
+        "version": "66306:50935489:14319:1798617014079594601:1798617014081523764"
+      }
+    ]
+  },
+  "raw_nonce_and_ssh_target_excluded": true,
+  "private_lifecycle_retained": true,
+  "scope": {
+    "cache_diagnostics": 16,
+    "new_model_constructions": 0,
+    "new_model_forwards": 0,
+    "backwards": 0,
+    "fit_or_candidate": 0
+  },
+  "transport_preparation_note": "Initial local staging serialization exceeded the read output budget before any remote write; retried only bounded local text reads. Remote scientific start was called exactly once."
+}

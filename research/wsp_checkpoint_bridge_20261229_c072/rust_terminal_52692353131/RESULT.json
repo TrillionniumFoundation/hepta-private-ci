@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.runtime.pr762.rust-terminal.v1",
+  "run_id": 52692353131,
+  "run_attempt": 1,
+  "event": "pull_request",
+  "workflow_conclusion": "success",
+  "head": "0d1ca654727a3f1cd9c2ae6bd33239bc0bd22dd3",
+  "base": "41091c355af0eb91dc3d9eff1bc72ef3944e4ac2",
+  "prospective_merge": "d6ffec1b081cfb9109f12699f2daa729e20e01b6",
+  "jobs": [
+    {
+      "id": 163071879646,
+      "name": "Rust exact-head validation",
+      "source": "0d1ca654727a3f1cd9c2ae6bd33239bc0bd22dd3",
+      "started_at": "2026-12-30T06:22:23Z",
+      "completed_at": "2026-12-30T07:38:35Z",
+      "conclusion": "success",
+      "all_listed_steps_succeeded": true,
+      "actual_test_summaries": [
+        {
+          "profile": "all-features",
+          "run": 3019,
+          "passed": 3019,
+          "skipped": 46,
+          "original_line": "2026-12-30T07:05:18.7498633Z      Summary [ 299.842s] 3019 tests run: 3019 passed, 46 skipped"
+        },
+        {
+          "profile": "no-default-features",
+          "run": 2974,
+          "passed": 2974,
+          "skipped": 34,
+          "original_line": "2026-12-30T07:29:57.5295508Z      Summary [ 289.082s] 2974 tests run: 2974 passed, 34 skipped"
+        }
+      ],
+      "log": {
+        "raw_bytes": 1501237,
+        "raw_sha256": "4fea4d047a9014eff1b6dbe1fb4cbafd89ede53921a7f7c0e1ae6ff0a0cfb010",
+        "gzip_bytes": 287405,
+        "gzip_sha256": "5ed57ae370514bf2ef96176eaa4305ccd359273b8205de0515300c1032de0ea4"
+      },
+      "source_identity_lines": [
+        "2026-12-30T06:22:38.0270042Z SOURCE_HEAD_SHA=0d1ca654727a3f1cd9c2ae6bd33239bc0bd22dd3"
+      ]
+    },
+    {
+      "id": 163071880045,
+      "name": "Rust prospective-merge validation",
+      "source": "d6ffec1b081cfb9109f12699f2daa729e20e01b6",
+      "started_at": "2026-12-30T06:27:08Z",
+      "completed_at": "2026-12-30T08:13:24Z",
+      "conclusion": "success",
+      "all_listed_steps_succeeded": true,
+      "actual_test_summaries": [
+        {
+          "profile": "all-features",
+          "run": 3019,
+          "passed": 3019,
+          "skipped": 46,
+          "original_line": "2026-12-30T07:26:53.7091299Z      Summary [ 327.144s] 3019 tests run: 3019 passed, 46 skipped"
+        },
+        {
+          "profile": "no-default-features",
+          "run": 2974,
+          "passed": 2974,
+          "skipped": 34,
+          "original_line": "2026-12-30T07:59:30.2052631Z      Summary [ 323.961s] 2974 tests run: 2974 passed, 34 skipped"
+        }
+      ],
+      "log": {
+        "raw_bytes": 1484158,
+        "raw_sha256": "234d41995a86afc42912a692e26a45c84b40ca6bdc0e6b076ac5aa38ae30fbb7",
+        "gzip_bytes": 285019,
+        "gzip_sha256": "9f0643137aad65589294859a49f34e779a6e3837b7d926d5153af96920d33d9a"
+      },
+      "source_identity_lines": [
+        "2026-12-30T06:27:22.3296425Z PROSPECTIVE_MERGE_SHA=d6ffec1b081cfb9109f12699f2daa729e20e01b6 SOURCE_HEAD_SHA=0d1ca654727a3f1cd9c2ae6bd33239bc0bd22dd3"
+      ]
+    }
+  ],
+  "other_required_workflow_all_passed": false,
+  "known_blocker": {
+    "run_id": 52692353121,
+    "native_job_id": 163071879705,
+    "aggregate_job_id": 163106509576,
+    "cause": "native job exceeded declared 60 minute deadline; aggregate failure retained"
+  },
+  "merge_performed": false,
+  "new_ci_patch_qualified_by_this_run": false
+}
