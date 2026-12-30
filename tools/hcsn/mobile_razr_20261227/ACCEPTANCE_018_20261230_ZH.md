@@ -63,6 +63,8 @@ NPU 原始回执审计完成 130 项检查；最终 018 JAR 上的真实 decoder
 
 已取得 staging wrapper 的 73 项 HOST 资格及 26 项本地字节/AST 检查。额外 HOST deriver 资格请求结果尚未知，最终 HOST shadow freeze 未生成，新的手机 shadow 未开始。这些状态不能合并为“shadow 已通过”。
 
+执行环境离线后，验收器在 functions 的纯 JavaScript 环境完成了一条合成完整链正例和一条真实 probe 负例。合成正例包含 60 份明确标注的协议格式回执，对应 12 次 GPU forward、12 次 NPU shadow 和 1 次 readiness probe；它明确记录 actual_phone_business_shadow_accepted=false。原 13 份真实 probe 文件的字节与摘要保持不变，并以 MODE_NOT_SHADOW 拒绝。全套变异负例、本地 Node/Python CLI 执行和本地文件落盘尚未完成，未调用原 Java decoder，也没有新增手机操作。
+
 ## 3. 京东失败与 019 候选
 
 018 在真实京东后台窗口中关闭登录浮层，并验证关闭后的状态。第二个 OPEN_SEARCH 动作准备时，同一目标窗口中的搜索入口范围发生变化，错误为 GENERAL_APP_ACTION_GENERAL_APP_AX_CONTINUITY_TARGET_STATE_CHANGED。
@@ -91,7 +93,9 @@ NPU 原始回执审计完成 130 项检查；最终 018 JAR 上的真实 decoder
 
 针对现有 018 JAR 的表示审计使用 6 对明确标注的合成输入，完成 24 项检查。它不是手机模型训练。此前 33 个 finish-head 参数编辑仍保留其原有限任务范围。
 
-最后核对的 main 为 `fc44989916a2832869db235845924ad403825b2d`。相对 `8f76f94205906ce70aeb6d8c558cb5b1524d609b` 增加 36 个提交、145 个文件，集中在 encoder/control reduction、belief、continuation 和 HCSN cost/reset 理论。这次比较中的 tools tree 与 hcsn_foundation_20261227 tree 未变化；没有新的手机训练权重可直接部署。
+本轮先核对 main `fc44989916a2832869db235845924ad403825b2d`：相对 `8f76f94205906ce70aeb6d8c558cb5b1524d609b` 增加 36 个提交、145 个文件，集中在 encoder/control reduction、belief、continuation 和 HCSN cost/reset 理论；tools tree 与 hcsn_foundation_20261227 tree 未变化。随后进一步核对 main `ecbec8d2b56780f706d6e0d5b44fc528086f6700`，仅新增 3 个提交、6 个真实生成分布约束下 NDU 训练的理论文件，没有修改手机源码或 foundation 权重。
+
+已阅读全文的 LAW_CONSTRAINED_NDU_TRAINING_V2_ZH.md 区分真实生成条件分布 P 与学习的预测分布 Q：Q 变得更乐观不等于真实生成能力提升。其 WSP 接口要求冻结新旧候选身份、真实轨迹及评价/成本定义，再用有效误差界下的正收益间隔决定采用更新。该稿没有新采样、改变模型权重或执行 provider；当前仍没有新的手机训练权重可直接部署。
 
 新理论要求表示保留动作合法性、条件转移、成本和终值等控制信息，并为近似误差给出条件；它没有把未测量的表示误差置零。当前成本/reset 文稿也区分确定性 frozen-rate mean-flow、预期事件积分和真实随机 spike/reset，不能将不同机制的“事件”混作一次实机证据。
 
