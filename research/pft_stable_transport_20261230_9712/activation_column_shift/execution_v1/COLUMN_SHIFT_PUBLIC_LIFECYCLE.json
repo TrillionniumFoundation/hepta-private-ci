@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.column_shift.public_lifecycle.v1",
+  "provider": "colab",
+  "state": "COLLECTED",
+  "created_at": "2026-12-30T20:12:52.383455+00:00",
+  "updated_at": "2026-12-30T20:17:49.859171+00:00",
+  "profile": "private-ml-cpu600-as16g-art96m-v1",
+  "requested_accelerator": "cpu",
+  "private_input_total_bytes": 2284766,
+  "private_input_manifest_sha256": "22089bf3d815fdc50baeac581245cf8725134b9ce611964c74672bd299b24c30",
+  "transport_source_sha256": "2e63f876b010b90cc9e019462e8d763d1c283cfebbfe1ef2135f0653fcba3b28",
+  "effects": {
+    "allocate": {
+      "at": "2026-12-30T20:13:17.592002+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-30T20:13:32.081814+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2026-12-30T20:17:41.607120+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2026-12-30T20:13:45.717769+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2026-12-30T20:13:43.988632+00:00",
+      "status": "confirmed"
+    }
+  },
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "expected_artifact_count": 14,
+  "collected_artifact_count": 14,
+  "missing_expected_artifacts": [],
+  "release": {
+    "phase": "released",
+    "owned_kernel": true,
+    "owned_runtime": true,
+    "kernel_submit_attempts": 1,
+    "runtime_submit_attempts": 1,
+    "release_submit_attempts": 1,
+    "updated_at": "2026-12-30T20:17:49.700896+00:00"
+  },
+  "original_collect_receipt_sha256": "bf9987c588f61e7960d97a63f9a5b6f18dfbb2959deffa0a16a64b63be6d10b4",
+  "scope": "Private Colab construction lifecycle only; native CPU scorer is a separate bounded phase. No end-to-end speed claim."
+}
