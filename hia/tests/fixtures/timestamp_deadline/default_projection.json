@@ -118,7 +118,7 @@
     },
     "codex-rs/utils/time/src/lib.rs": {
       "original_sha256": "a1e49c21db9ee909b7720c17488b472e2b8d1c55bd6c4c7c016084a3908f689d",
-      "current_sha256": "57bed1274cac29c914bebce7513b1f6fd85bd6b3504922ffa73c1ba634d02fd0",
+      "current_sha256": "7f662672a880be48dba7d79772fd9f743c166a31ac10a518b6c32054c5c9f622",
       "changes": [
         {
           "current_start": 18,
@@ -126,11 +126,11 @@
           "current_lines": [
             "\n",
             "#[cfg(feature = \"hia-native\")]\n",
+            "mod hia_native_timestamp_arithmetic;\n",
+            "#[cfg(feature = \"hia-native\")]\n",
             "mod hia_native_timestamp_deadline;\n",
             "#[cfg(feature = \"hia-native\")]\n",
-            "mod hia_native_timestamp_validation;\n",
-            "#[cfg(feature = \"hia-native\")]\n",
-            "mod hia_native_timestamp_arithmetic;\n"
+            "mod hia_native_timestamp_validation;\n"
           ],
           "original_lines": []
         },
@@ -301,7 +301,7 @@
         },
         {
           "current_start": 253,
-          "current_end": 268,
+          "current_end": 270,
           "current_lines": [
             "        #[cfg(not(feature = \"hia-native\"))]\n",
             "        {\n",
@@ -316,7 +316,9 @@
             "                seconds -= 1;\n",
             "            }\n",
             "            Duration::seconds(seconds)\n",
-            "                + Duration::nanoseconds(i64::from(self.nanoseconds) - i64::from(earlier.nanoseconds))\n",
+            "                + Duration::nanoseconds(\n",
+            "                    i64::from(self.nanoseconds) - i64::from(earlier.nanoseconds),\n",
+            "                )\n",
             "        }\n"
           ],
           "original_lines": [
@@ -325,8 +327,8 @@
           ]
         },
         {
-          "current_start": 483,
-          "current_end": 487,
+          "current_start": 485,
+          "current_end": 489,
           "current_lines": [
             "\n",
             "#[cfg(test)]\n",
