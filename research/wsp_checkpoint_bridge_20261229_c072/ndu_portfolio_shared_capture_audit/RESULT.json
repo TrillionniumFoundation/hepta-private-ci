@@ -1,0 +1,145 @@
+{
+  "schema": "hepta.wsp.new-ndu-evidence-readonly-audit.v1",
+  "source_commit": "025fa5bb456847487f68eaa66f745c7c33a9aa93",
+  "status": "READONLY_SCOPE_RECONCILED",
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "new_compilations": 0,
+  "original_qualification_or_auditor_rerun": false,
+  "source_or_original_result_modified": false,
+  "HIA_contract": {
+    "raw_manifest_sha256": "e9525cc95adda2b6a3600f56c1f710dad75708733dfd114104622cf754a68e53",
+    "observation_sha256": "bc609bbb2aa8b6a14c17b20bb47ec232a4ffc734c3daa6e5f591d503cc1b800c",
+    "observed_compiler_or_native_executions": 0,
+    "backend_implementation_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+    "same_backend_as_WSP_PRICE_component": true,
+    "worker_owner": "hosted-python",
+    "whole_worker_self_hosted": false,
+    "whole_native_delivery_qualified": false,
+    "universal_refinement_proved": false,
+    "full_native_NDU_execution_evidence": false
+  },
+  "shared_capture": {
+    "original_scientific_job": "1a2c4f5c71a-49c7-1c890",
+    "qualification_sha256": "9fc64f56373a96540e4202776e989d2a16d8584abe337aa664df9e2f17c7bf7d",
+    "normal_result_sha256": "35a35bcf83e90dc915ca6f6bda6fa2cb0cf5a47f8f1ed424c0024daa2f09586a",
+    "source_freeze_sha256": "71fdcdf9fd2271e6bd8c0810cb8403aa2dc44fef4bf56eb6bf3cd552eea63ec9",
+    "scope": "Existing DAVIS train/bear frames 0..3; derived image frame3 and existing image/video models. This is not the pocket4 Laya adapter experiment.",
+    "paths": [
+      {
+        "path": "direct_reference",
+        "dense_macs": 2506240,
+        "events": 476,
+        "neural_calls": 10,
+        "owner_operations": 0
+      },
+      {
+        "path": "normal_joint",
+        "dense_macs": 2506240,
+        "events": 476,
+        "neural_calls": 10,
+        "owner_operations": 20
+      },
+      {
+        "path": "committed_crash_prefix",
+        "dense_macs": 1271296,
+        "events": 284,
+        "neural_calls": 4,
+        "owner_operations": 7
+      },
+      {
+        "path": "fresh_resume_suffix",
+        "dense_macs": 1234944,
+        "events": 192,
+        "neural_calls": 6,
+        "owner_operations": 13
+      }
+    ],
+    "total": {
+      "dense_macs": 7518720,
+      "events": 1428,
+      "neural_calls": 30,
+      "owner_operations": 40,
+      "logical_output_bytes": 156864
+    },
+    "native_invocations": 0,
+    "NDU_scalar_roots": 0,
+    "native_solver_used": false,
+    "solver": "none",
+    "training_updates": 0,
+    "model_actions": 10,
+    "coordinating_rounds": 8,
+    "not_equivalent_to_single_model_action_ndu_slots": true,
+    "rejections": 20,
+    "rejection_list_length": 20,
+    "recovery": {
+      "crash_exit_code": 76,
+      "crash_after_commit_before_bridge_return": true,
+      "tensor_snapshot_written": false,
+      "raw_loader_attempts_after_resume": {
+        "image": 0,
+        "video": 0
+      },
+      "raw_loader_returns_after_resume": {
+        "image": 0,
+        "video": 0
+      },
+      "fresh_nonraw_file_count": 9,
+      "restored_epochs": {
+        "controller": 1,
+        "image": 1,
+        "video": 1
+      },
+      "additional_owner_operations": 13,
+      "model_payloads_bitwise_equal": {
+        "image": true,
+        "video": true
+      },
+      "emitted_suffix_bitwise_equal": true,
+      "semantic_controller_equal": true,
+      "controller_raw_byte_equality_claim": false,
+      "external_delivery_acknowledged": false,
+      "reclaimed_serialized_outbox_bytes": 18578,
+      "snapshot_bytes_retained": 67543
+    },
+    "quality": {
+      "copy_additional_dense_macs": 0,
+      "copy_neural_calls": 0,
+      "image_current_view_mse": 0.033012849243057585,
+      "quality_pass_gate": false,
+      "semantic_alignment_score": null,
+      "source_copy_current_view_mse": 0.0,
+      "source_view_ood_for_fashion_model": true,
+      "target": "same derived frame3 image; no future video target",
+      "video_prediction_quality": null
+    },
+    "source_direct_reference_errors": {
+      "image_initial": 0.0,
+      "image_output": 0.0,
+      "video_final": 0.0,
+      "video_initial": 0.0,
+      "video_outputs": 0.0
+    },
+    "ndu_optimality_claim": false,
+    "shared_semantic_training_claim": false,
+    "common_four_modal_semantic_context_claim": false
+  },
+  "existing_independent_audit": {
+    "raw_sha256": "0fb2e69d398de71754c493985159e4e39722651d69152b4f2dd84470e824c9b8",
+    "report_sha256": "92a0bf98b55f7ca9236f30a08cd0757fa5c7bd6d7dbea66a101a122b4fa1d457",
+    "recorded_checks": 1869,
+    "actual_record_array_length": 1869,
+    "recorded_failed_count": 0,
+    "recorded_false_passed_entries": 0,
+    "private_tensors_reloaded_by_this_review": false,
+    "original_auditor_rerun_by_this_review": false
+  },
+  "effect_on_WSP_scope": {
+    "limited_python_torch_functional_recovery_evidence_added": true,
+    "full_native_NDU_closed": false,
+    "trusted_external_quality_receipt_binding_closed": false,
+    "MCP_PRICE_quality_route_closed": false,
+    "production_WSP_crash_recovery_closed": false,
+    "Laya_checkpoint_efficacy_established_by_this_packet": false
+  }
+}

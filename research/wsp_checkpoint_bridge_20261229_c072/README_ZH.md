@@ -12,6 +12,10 @@
 
 本次还完成了冻结后配对记录检查器、保护缓存依赖、完整 parent 球数学推导、两组官方 WSP 方法复现，以及 Runtime 三通道首达质量守恒补丁和真实 HIA 数值核。各项结果与接口边界如下。
 
+后续[ACT统计盒与预算界](act_price_box_bound/)补上固定六个新CPU pooled状态上的解析定位：把前三个PRICE统计量放宽为整个[0,1]³，12个parent/child间隔下界均严格为正；原parent末层0.005实数预算在first64和all256支持上的12项检查也均排除翻转。三源、协议、24项原整数判据及独立结果复核完整保存。该结果扩展的是统计量变化范围，不新增行情、ACT标签或native F32全域证明，也不把ACT判决变化本身当作质量收益。
+
+同时核对新增[条件NDU与critic定义域推导](NDU_CONDITIONAL_CONTROL_INCREMENT_REVIEW_ZH.md)及[共同捕获恢复证据](ndu_portfolio_shared_capture_audit/)。前者给出明确条件下的单调、收缩、模型误差与策略损失界；后者实际30次图像/视频模型前向和一次提交后fresh恢复，不含NDU标量求根、native调用或Laya权重质量门。原有有限工程恢复进展已纳入，完整原生NDU、可信模型评价和生产WSP恢复仍分别保留未闭合状态。
+
 ## 1. 实际驻留模型与研究模型
 
 读取实际 pocket4 后，需要区分三个对象：
