@@ -42,7 +42,7 @@
 
 E1→E2→E3→E4 是最短真实任务闭环。E5/E6/E7 可按已冻结合同并行开发；研究 R1/R2 要使用实际结果决定内核与分化，R3 需要前面的闭环作为对象。记录“没数据→NoUpdate”是合理行为，但不能将其计成已产生新学习收益。
 
-逐族数值机制、HIA 切片和 K 对照见 [CELL_HIA_IMPLEMENTATION_PLAN.md](CELL_HIA_IMPLEMENTATION_PLAN.md)。当前单坐标 solver 保留完整 held 坐标时，严格参数收缩 p<1 一般不是合适的全空间目标；具体条件下界与可用的保持/整数下降分析见 [HEAD_UPDATE_STABILITY_REVIEW.md](HEAD_UPDATE_STABILITY_REVIEW.md)，不因此把 R2 误记为关闭。
+逐族数值机制、HIA 切片和 K 对照见 [CELL_MECHANISMS_AND_HIA_EXPERIMENTS.md](CELL_MECHANISMS_AND_HIA_EXPERIMENTS.md)。当前单坐标 solver 保留完整 held 坐标时，严格参数收缩 p<1 一般不是合适的全空间目标；具体条件下界与可用的保持/整数下降分析见 [HEAD_UPDATE_STABILITY_REVIEW.md](HEAD_UPDATE_STABILITY_REVIEW.md)，不因此把 R2 误记为关闭。
 
 ## 3. 首个完整实验对象
 

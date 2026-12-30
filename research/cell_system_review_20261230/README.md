@@ -55,7 +55,7 @@ Direct Stem V2 来源兼容修复已进入正式 tools 源码，并保存一次 
 | ACT / ActionProposal | 类型化 proposal、decision receipt、推理准入与重放 | 接现有 effect owner 执行动作；幂等、取消与恢复；HIA 只计算受约束候选 | 原始任务—真实环境变化—独立结果一致，重放不重复外部效果 |
 | LEARN / Plasticity | 资格迹/时间信用、受限权重编辑、泛型提案及 ledger | 真实 `CellUpdatePortV1`、稳定/快速参数块、局部更新、重要性/不确定性、再生/分化；原生 head 求解再到更深核 | 新任务学习速度、旧能力保持、全部成本、采用/保持、下一请求实际消费 |
 
-详细实现和调用链见 [IMPLEMENTATION_AUDIT.md](IMPLEMENTATION_AUDIT.md)。逐族研究假说、数值输入、HIA 迁移切片、K 消融和验收顺序见 [CELL_HIA_IMPLEMENTATION_PLAN.md](CELL_HIA_IMPLEMENTATION_PLAN.md)。近期重点是 PRED/MEM/LEARN 与真实 CTRL/ACT 反馈串联，而非给七族分别复制完整模型。Communication 继续作为跨族类型化端口和资源能力。胶质/稳态启示可以由 VERIFY 监测、LEARN 调整、CTRL 分配预算完成，不为生物名词增加无独立职责的第八族。
+详细实现和调用链见 [IMPLEMENTATION_AUDIT.md](IMPLEMENTATION_AUDIT.md)。逐族研究假说、数值输入、HIA 迁移切片、K 消融和验收顺序见 [CELL_MECHANISMS_AND_HIA_EXPERIMENTS.md](CELL_MECHANISMS_AND_HIA_EXPERIMENTS.md)。近期重点是 PRED/MEM/LEARN 与真实 CTRL/ACT 反馈串联，而非给七族分别复制完整模型。Communication 继续作为跨族类型化端口和资源能力。胶质/稳态启示可以由 VERIFY 监测、LEARN 调整、CTRL 分配预算完成，不为生物名词增加无独立职责的第八族。
 
 ### 七族已有任务结果与递归增益
 
