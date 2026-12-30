@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.runtime.current-contract156.actual.v1",
+  "status": "OFFLINE_TESTS_PASSED_NOT_INSTALLED",
+  "source": {
+    "git_blob": "ac82318b00bd22a35f2f05593363ef362eab375e",
+    "bytes": 3221026,
+    "sha256": "27c9ab88890eb25382b70542bdaaa0426e2afe3da3f6205fec7b9f86311d0a9a",
+    "members": 110
+  },
+  "actual": [
+    {
+      "group": "router",
+      "tests": 63,
+      "passed": 63,
+      "skipped": 0,
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 10814,
+        "sha256": "bb8f2ba66d18297095f50ddde4790ca3fe54f4b16d71e83114fdc29b006c3a8e"
+      },
+      "command": [
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_hepta_compute.py",
+        "test_inventory_observation_v1.py"
+      ]
+    },
+    {
+      "group": "colab",
+      "tests": 93,
+      "passed": 93,
+      "skipped": 0,
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 16191,
+        "sha256": "5e2ab01fdb485324512c86fa5538e54a89962980bd5b02b119e5f7b94fb812de"
+      },
+      "command": [
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        ".",
+        "-p",
+        "test_*.py",
+        "-v"
+      ]
+    }
+  ],
+  "production_files": 56,
+  "test_files": 9,
+  "after_test_all65_exact": true,
+  "post_source_artifact": {
+    "bytes": 8902,
+    "sha256": "9094cd1a5e6caf6cfc9a7909df738abfebf4b5d3bfae25a6dc0f50e106b55f1a"
+  },
+  "installed": false,
+  "provider_calls_by_this_gate": 0,
+  "cloud_science_qualification": false,
+  "new_runner_version_qualification": false
+}
