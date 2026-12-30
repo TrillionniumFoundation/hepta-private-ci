@@ -1,0 +1,51 @@
+{
+  "schema": "ndu.probability_law_stability.own_box_counterexample.v1",
+  "status": "EXACT_PAPER_COUNTEREXAMPLE_NOT_EXECUTED",
+  "state_order": ["R", "B", "G"],
+  "actions": ["Stop", "Flow"],
+  "fuel": 0,
+  "reset_actions": [],
+  "h": ["1", "1"],
+  "rho": ["0", "1"],
+  "beta": ["0", "1"],
+  "gamma": ["1", "1"],
+  "terminal_values": ["0", "0", "0"],
+  "stop_values": ["0", "0", "0"],
+  "flow_reward": ["0", "-1", "0"],
+  "true_flow_law": [
+    ["0", "1", "0"],
+    ["0", "1", "0"],
+    ["0", "0", "1"]
+  ],
+  "estimated_flow_law": [
+    ["0", "0", "1"],
+    ["0", "1", "0"],
+    ["0", "0", "1"]
+  ],
+  "common_optimal_box": ["0", "0"],
+  "common_optimal_values_n0_n1_n2": [
+    ["0", "0", "0"],
+    ["0", "0", "0"],
+    ["0", "0", "0"]
+  ],
+  "policy_all_nonterminal_states": "Flow",
+  "true_own_values_n0_n1_n2": [
+    ["0", "0", "0"],
+    ["0", "-1", "0"],
+    ["-1", "-2", "0"]
+  ],
+  "estimated_own_values_n0_n1_n2": [
+    ["0", "0", "0"],
+    ["0", "-1", "0"],
+    ["0", "-2", "0"]
+  ],
+  "root_TV": ["1", "1"],
+  "reward_mismatch": ["0", "1"],
+  "claimed_same_box_C_kappa_E": ["0", "0", "0"],
+  "root_two_step_own_difference": ["1", "1"],
+  "estimated_policy_root_two_step_optimal": true,
+  "estimated_policy_all_state_optimal": false,
+  "derivation": "Beta zero gives expectation. All optimal arrays are zero because Stop is zero and all flow rewards are nonpositive. Forced flow at B has one-step value -1. At the root, true law selects that B child while estimated law selects the zero G child.",
+  "mathematical_program_execution": 0,
+  "actual": null
+}

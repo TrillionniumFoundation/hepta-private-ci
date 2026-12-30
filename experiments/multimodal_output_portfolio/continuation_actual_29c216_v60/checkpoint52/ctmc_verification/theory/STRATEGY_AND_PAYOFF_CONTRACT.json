@@ -1,0 +1,123 @@
+{
+  "Git_calls": 0,
+  "H_calls": 0,
+  "actions": {
+    "flow": "nonempty compact metric A_ki with continuous lambda, ell, beta",
+    "flow_switch_count_bound": null,
+    "reset": "finite R_ki; immediate (k,i)->(k-1,J_ki(r)); c_ki(r)>=0",
+    "shared_parameter_realization_assumed": false,
+    "stop": "immediate fixed g_ki"
+  },
+  "actual": null,
+  "adversary": {
+    "beta_zero": "mu=lambda and penalty=0",
+    "equivalent_change_of_measure_required": false,
+    "feasible": "mu>=0; lambda_j=0 implies mu_j=0; sum_{lambda_j>0}(mu_j-lambda_j)^2/lambda_j<=beta^2",
+    "nominal_intensity_symbol": "lambda",
+    "optimized_response_regularities": [
+      "continuous in action and values",
+      "Borel predictable feedback"
+    ],
+    "outer_action_symbol": "a",
+    "penalty": "beta-sqrt(beta^2-N)",
+    "penalty_global_graph_continuity_assumed": false,
+    "penalty_required_regularities": [
+      "Borel",
+      "bounded between 0 and beta"
+    ],
+    "rectangular": true,
+    "risk_adjusted_intensity_symbol": "mu",
+    "whole_path_divergence_constraint": false,
+    "zero_mu_allowed": true
+  },
+  "candidate_function_calls": 0,
+  "canonical_process": {
+    "actual_jump_count_dominated_by": "Poisson(Q*T)",
+    "construction": "marked Poisson thinning with Q=1+Lambda_bar+beta_bar*sqrt(Lambda_bar)",
+    "mu_before_event_used_for_mark": true,
+    "random_jump_explosion_exclusion": "uniform finite total intensity bound",
+    "reset_count_at_most": "initial fuel k",
+    "reset_zeno_exclusion": "strict fuel decrement",
+    "virtual_marks_observed_by_strategies": false
+  },
+  "cloud_calls": 0,
+  "execution_contract": null,
+  "information_order": [
+    "past physical history, remaining time, independent initial randomization",
+    "controller selects current a without current mu",
+    "adversary observes current a and selects current feasible mu",
+    "future Poisson mark is not observed by either party",
+    "physical jump occurs before any intervention reacting to that jump"
+  ],
+  "limitations": [
+    "not a diffusion verification theorem",
+    "not a finite-switch policy theorem",
+    "not a numerical root or floating-point qualification",
+    "not a model, shared-actor, DS, HIA, or hard-codec actual pass"
+  ],
+  "mathematical_function_calls": 0,
+  "mathematical_object": "finite_state_pure_jump_sequential_robust_control_with_stop_and_strictly_decreasing_fuel",
+  "native_calls": 0,
+  "parent_identity": [
+    {
+      "bytes": 13639,
+      "path": "root/FINITE_FUEL_QVI_ZH.md",
+      "sha256": "91139ea62134e40a4db6ce288d78b55143e646a7fb16500187763e1efe0d51b2"
+    },
+    {
+      "bytes": 9687,
+      "path": "root/THEORY_ZH.md",
+      "sha256": "1b5c251fcf124b61d08bc3443c1c7ad513c34c05971b9e7f3ae7e8ecd46c7d71"
+    }
+  ],
+  "parent_sources_modified": false,
+  "payoff": {
+    "additional_reset_discount_factor": false,
+    "flow": "integral_0^theta exp(-rho*t)*(ell(a_t)+penalty(a_t,mu_t))*dt",
+    "reset": "minus sum over ordered reset events exp(-rho*sigma_m)*c(event_m)",
+    "reset_duration": 0,
+    "rho": "nonnegative fixed rate",
+    "stop": "plus exp(-rho*theta)*g(post-final-reset state)",
+    "terminal_rule": "at zero remaining time allow finite fuel-decreasing reset chain, then stop",
+    "terminal_value": "v0_0=g0; v0_k=O_k(v0_{k-1})",
+    "unregistered_jump_fee": false
+  },
+  "root_flags": null,
+  "schema": "ndu.finite_fuel_robust_ctmc.contract.v1",
+  "source_to_math_bridge_required": [
+    "finite state sufficient statistic for actual model",
+    "true nominal joint transition lambda per action",
+    "running signed reward and beta contract",
+    "uniform bounds and continuity",
+    "fixed terminal Stop/reset semantics",
+    "action realization or shared actor Hamiltonian-gap certificate",
+    "separate hard-codec and ordinary paid-J acceptance"
+  ],
+  "state": {
+    "continuous_encoder_abstraction_qualified": false,
+    "fuel": "integer k in 0..K",
+    "observation": "fully observed sufficient Markov state",
+    "physical_state": "i in a nonempty finite I",
+    "remaining_time": "s in [0,T]"
+  },
+  "status": "PAPER_THEOREM_PENDING_INDEPENDENT_PEER",
+  "value": {
+    "optimal_controller": "Borel maximizing flow in strict continuation; first contact Stop priority then first maximizing reset",
+    "optimal_response": "mu_star(a, V_j(s-t)-V_i(s-t))",
+    "pointwise_max_min_interchange_claimed": false,
+    "policy_stationary_in_physical_time": false,
+    "primary": "sup_controller inf_current-action-observing-response J",
+    "same_strategy_space_saddle": true
+  },
+  "verification": {
+    "identity": "AC chain rule plus compensated Poisson jumps plus each ordered reset increment",
+    "integrability": "bounded horizon/rates/rewards/fuel; no unproved local-martingale optional stopping",
+    "lower_bound": "one constructed contact/maximizer feedback against all allowed responses",
+    "strategy_attainment_inferred_from_grid_convergence": false,
+    "time_regularities": [
+      "bounded AC",
+      "finite deterministic common derivative-null set"
+    ],
+    "upper_bound": "all allowed history controllers against one universal mu_star response"
+  }
+}

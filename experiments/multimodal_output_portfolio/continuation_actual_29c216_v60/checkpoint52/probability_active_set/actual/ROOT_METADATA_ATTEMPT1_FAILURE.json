@@ -1,0 +1,14 @@
+{
+  "schema": "hepta.root-metadata-check-correction.v1",
+  "source_before": {
+    "bytes": 15944,
+    "sha256": "f2158db7beef7b31f20a275660958b07b058c813a8a46d3362d5e2ac9620c18e"
+  },
+  "command": "python VERIFY_READER_TRANSPORT.py",
+  "exit_code": 1,
+  "failure": "Assertion at parsed mutated JSON != parsed original JSON; Python bool False compares equal to integer 0 in dict equality.",
+  "affected_original_negative": "bool_masquerades_as_count",
+  "correction": "Compare canonical JSON encodings, which retain JSON boolean versus integer type.",
+  "project_or_mathematical_rerun": false,
+  "original_H_result_changed": false
+}

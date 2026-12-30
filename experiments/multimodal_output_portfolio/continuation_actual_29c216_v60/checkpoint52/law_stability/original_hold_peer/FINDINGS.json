@@ -1,0 +1,27 @@
+{
+  "schema": "ndu.probability_law_stability.peer_findings.v1",
+  "reviewer": "ndu_theory_resume",
+  "author": "root",
+  "decision": "HOLD_REQUIRES_POLICY_SCOPE_CORRECTION",
+  "reviewed_manifest_sha256": "a5722904f20cf733d01da6d6eb9e3230702acb9b9be2fbf5a275d58b10aec88f",
+  "reviewed_theory_sha256": "e24d55f9b82f6a9b9672bb0656aa1ead78beb0a31afccd331604c2369b34a76d",
+  "must_fix": [
+    {
+      "id": "LS-B01",
+      "scope": "THEORY_ZH.md section 6 arbitrary own-policy assertion, equations (21) policy interpretation, and section 7 policy-uniform reference",
+      "issue": "Invariance of the two optimal max recursions in K does not imply that any fixed policy own children lie in K. Initial-only estimated optimality does not control deployment on states made reachable by model mismatch.",
+      "counterexample_file": "COUNTEREXAMPLE.json",
+      "minimum_correction": "For arbitrary own comparison require one side's full own table in K or use its actual range. For deployment regret use the estimated full-state/full-horizon optimal reference and global same-law Lipschitz, with D_next<=eta+kappa+gamma*D; law mismatch is evaluated only at the in-box reference.",
+      "core_dual_TV_gradient_invalidated": false,
+      "root_acknowledged": true,
+      "successor_reviewed": false
+    }
+  ],
+  "actual": null,
+  "root_admission": null,
+  "mathematical_program_execution": 0,
+  "project_imports": 0,
+  "H_calls": 0,
+  "Git_calls": 0,
+  "source_modified": false
+}

@@ -1,0 +1,31 @@
+{
+  "actual": null,
+  "closures": [
+    {
+      "files": [
+        "source/hj_runtime.py"
+      ],
+      "id": "HJ-B01",
+      "reason": "Complete close_state tuple before handlers; min deadline under same-main-thread reentrancy; hard handlers before unwind.",
+      "status": "SOURCE_FIX_REVIEWED"
+    },
+    {
+      "files": [
+        "source/hj_origin.py",
+        "source/hj_runtime.py"
+      ],
+      "id": "HJ-B02",
+      "reason": "Exact two-role INPUT snapshots join archived/request/current/closing records; PROCESS.source_manifest explicitly joins frozen source.",
+      "status": "SOURCE_FIX_REVIEWED"
+    }
+  ],
+  "decision": "ADMIT_CONDITIONAL_SOURCE_ONLY_HJ_B01_B02_REPAIR",
+  "existing_source_cap_bytes": 2097152,
+  "must_fix": [],
+  "old_peer_status_unchanged": "HOLD",
+  "root_final_admission": null,
+  "schema": "repo_audit.hybrid_incremental_findings.v1",
+  "signal_test_actual": null,
+  "source_expanded_bytes": 1092630,
+  "source_manifest_sha256": "c8ece65274a03cffb5fc595f6d530ebb3afc29edf4c7424cf512214898421640"
+}

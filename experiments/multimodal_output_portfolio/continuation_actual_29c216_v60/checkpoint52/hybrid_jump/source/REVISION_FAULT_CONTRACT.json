@@ -1,0 +1,32 @@
+{
+  "schema": "ndu.hybrid_jump.v1r1.revision_fault_plan.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "actual": null,
+  "root_approved": false,
+  "old_mathematical_negative_registry_changed": false,
+  "control_cases": [
+    {"id":"R01","injection":"work signal before close tuple publication","required":"Every observed state has a defined integer deadline; work cannot resume after close."},
+    {"id":"R02","injection":"work signal immediately after tuple publication, before both hard handlers are installed","required":"Nested close retains or shortens first-close+60 and entry+180; no None access."},
+    {"id":"R03","injection":"two ordered begin_close calls at different sampled times","required":"The second published deadline is no greater than the first."},
+    {"id":"R04","injection":"ordinary exception before error formatting and failure-prefix writes","required":"A complete close state and hard handler protection are installed before error I/O."},
+    {"id":"R05","injection":"closing write blocks until the hard timer","required":"No successful receipt; only already durable prefix may remain; no budget increase."}
+  ],
+  "saved_source_cases": [
+    {"id":"R06","mutation":"both snapshots are empty objects","required":"Reject exact two-role set before saved mathematics."},
+    {"id":"R07","mutation":"both snapshots omit root_review or source_archive","required":"Reject missing role even when before and after are byte-identical."},
+    {"id":"R08","mutation":"a record omits a field or has an extra field","required":"Reject complete five-field record schema."},
+    {"id":"R09","mutation":"wrong fixed path, cap, streaming mode or boolean-as-integer cap","required":"Reject strict type and fixed role contract."},
+    {"id":"R10","mutation":"wrong input bytes or SHA while updating both equal snapshots","required":"Reject against complete archived and current original."},
+    {"id":"R11","mutation":"token is shortened, contains a bool/float, changes owner/mode/link count/size, or differs from current file","required":"Reject exact typed token and current identity."},
+    {"id":"R12","mutation":"REQUEST descriptor has extra fields or a different original pin","required":"Reject complete descriptor join."},
+    {"id":"R13","mutation":"PROCESS.source_manifest differs from the new fixed source SHA","required":"Reject process source identity before saved mathematics."},
+    {"id":"R14","mutation":"producer review current file changes after work read","required":"Input-close loop rejects; overall success remains false."},
+    {"id":"R15","mutation":"producer review is replaced with same bytes but a new token","required":"Reject producer before/after/current token join."},
+    {"id":"R16","mutation":"none; complete future producer originals and all joins are correct","required":"Only after root and lifecycle admission may the unchanged saved mathematics run once."}
+  ],
+  "execution_authorized_here": false,
+  "mathematical_functions_executed": 0,
+  "candidate_functions_executed": 0,
+  "H_calls": 0,
+  "Git_calls": 0
+}

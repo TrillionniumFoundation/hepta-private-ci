@@ -1,0 +1,91 @@
+--- v1/THEORY_ZH.md
++++ v1r1/THEORY_ZH.md
+@@ -301,14 +301,50 @@
+ \le E_N:=\kappa_h\sum_{j=0}^{N-1}\gamma_h^j.\tag{20}
+ \]
+ 
+-同一界也适用于任意固定合法时变 Markov 策略在两个系统里的 own-policy 值，因为去掉 max 后证明完全相同。令 \(\widehat\pi\) 在估计系统里达到最优，则真实系统中的损失为
+-
+-\[
+-0\le V_N^*-V_N^{\widehat\pi}\le2E_N.\tag{21}
+-\]
+-
+-若估计系统中每一步相对于其对应剩余时域最优值的选动作缺口至多 \(\eta\)，递推得估计 own-policy 损失至多
+-\(\eta\sum_{j=0}^{N-1}\gamma_h^j\)。在 (21) 右侧再加这一项即可。这里保留 own-policy children；没有用每个动作的 optimal child 值替代真实部署回报。
++对任意固定合法时变 Markov 策略，若至少一侧系统的全部 own-policy 递推数组处在 \([L,U]\)，同一误差界也适用：把 law 差放在这一侧的盒内数组上比较，另一项使用同一个 law 下全空间的 1-Lipschitz 性。没有这一单侧盒域条件时，不能把两个最优 max 数组的盒宽直接当成任意次优策略的盒宽；可改用该策略实际覆盖的范围。
++
++部署策略结论可以用更强的参考值证明，**不要求其真实 own-policy 值在盒内**。令 \(\widehat V_n^*\) 为估计系统的全状态、各剩余时域最优数组；选择每个状态、每个剩余时域的合法动作 \(\widehat\pi_{n+1}\)，使
++
++\[
++0\le\widehat V_{n+1}^*(s)
++ -(\widehat T_h^{\widehat\pi_{n+1}}\widehat V_n^*)(s)
++\le\eta\quad\text{对所有 }s,n.\tag{21a}
++\]
++
++这里 \(T_h^\pi\) 表示冻结所选动作的单步算子；若该状态选择共同的提前 Stop，其算子返回同一个已知 Stop 收益，不使用下一层数组。\(\eta=0\) 时要求逐状态、逐剩余时域的 Bellman 动作取得，不能仅要求一个给定初态的总值最优。
++
++令真实 own-policy 数组为 \(W_0=g\)、
++\(W_{n+1}=T_h^{\widehat\pi_{n+1}}W_n\)。比较时分成三个明确项：
++
++\[
++\begin{aligned}
++\widehat V_{n+1}^*-W_{n+1}
++={}&[\widehat V_{n+1}^*-
++       \widehat T_h^{\widehat\pi_{n+1}}\widehat V_n^*]\\
++ &+[\widehat T_h^{\widehat\pi_{n+1}}\widehat V_n^*
++       -T_h^{\widehat\pi_{n+1}}\widehat V_n^*]\\
++ &+[T_h^{\widehat\pi_{n+1}}\widehat V_n^*
++       -T_h^{\widehat\pi_{n+1}}W_n].
++\end{aligned}\tag{21b}
++\]
++
++第一项由 (21a) 控制；第二项的 law 误差只在
++\(\widehat V_n^*\in[L,U]\) 处计算，所以至多 \(\kappa_h\)；第三项使用相同真实 law 的全域 1-Lipschitz 性。故
++
++\[
++\|\widehat V_{n+1}^*-W_{n+1}\|_\infty
++\le\eta+\kappa_h+
++\gamma_h\|\widehat V_n^*-W_n\|_\infty.
++\]
++
++与 (20) 合并，即得
++
++\[
++\boxed{0\le V_N^*-V_N^{\widehat\pi}
++\le2E_N+\eta\sum_{j=0}^{N-1}\gamma_h^j.}\tag{21}
++\]
++
++特别地，精确逐状态 Bellman 反馈的损失至多 \(2E_N\)。真实次优数组允许离开 \([L,U]\)：其与参考数组之间只走相同 law 的 Lipschitz 比较，不用它计算盒内 law 常数。全部计算仍保留 own-policy children，没有用 optimal child 值替代真实部署回报。
+ 
+ 若误差 \(\varepsilon_g\) 仅出现在递推的初始终端边界，而所有提前 Stop 读数仍完全相同，(20) 另加 \(\gamma_h^N\varepsilon_g\)。若 Stop 读数也有误差，则须在各层 max 中另计相应边界误差，不能把它统一贴现到第 \(N\) 步。共同区间、合法动作、Stop 定义、owner 状态、成本单位或风险 profile 不同，不能由 (19) 自动消除；这些属于独立接口假设。
+ 
+@@ -322,6 +358,14 @@
+ 
+ 从 \(k=0\) 向上归纳，若所有 \(E_{n,k}\le e_n\)，则所有
+ \(E_{n+1,k}\le e_{n+1}=\gamma_he_n+\kappa_h\)。因此 (20) 仍适用于任意固定有限 fuel 上限，无须把每个零时长 reset 再计一次物理时步。此处不包含误差 reset 映射、重复收费、fuel 不减少或无限次瞬时干预。
++
++### 6.2 保留的三状态反例与修订原因
++
++取 \(\beta=\rho=0,h=1\)，状态为 root、bad、good，终端与 Stop 收益均为零，flow 的运行收益仅在 bad 为 \(-1\)，其他状态为零。真实 root 下一步到 bad，估计 root 下一步到 good；bad/good 的转移在两模型中相同，可各自吸收。
++
++两个系统的最优策略都可立即 Stop，故全部最优数组位于 \(K=[0,0]\)，\(D=C_{\beta,D}=\kappa_h=E_N=0\)。但固定“所有状态都 flow 两步”的 own 值，在真实 root 为 \(-1\)，在估计 root 为零。它在估计 root 这个初态达到最优，仍在真实 root 有损失 1。
++
++这说明原稿中未明确单侧 own 盒域的任意策略比较不能成立，也说明“只在某个初态最优”不足以替代全状态 (21a)。修订后的规则会在 bad 的最后一步选择 Stop；全 flow 策略在该状态的 Bellman gap 为 1，不能被错报成 \(\eta=0\)。原 v1 正文、独立审阅与反例原件保持原字；本例不改变 (1) 的 sharp law 稳定性。
+ 
+ ## 7. 有限样本 law 估计：明确什么条件足够
+ 
+@@ -338,7 +382,7 @@
+ \(\Pr[\widehat p(A)-p(A)\ge\varepsilon]\le e^{-2n\varepsilon^2}\)。有限概率空间上
+ \(\mathrm{TV}(p,\widehat p)=\max_A(\widehat p(A)-p(A))\)；对至多 \(2^d\) 个子集和 \(M\) 个上下文取并集界即得 (22)。若公式根号超过 1，TV 的确定界 1 直接成立。证毕。
+ 
+-在这个同时事件上，对全部 \(V\in[L,U]^d\)、全部已注册策略同时有 (19)–(21)，因此无需再对每一条策略取并集。这种统一性允许在同一估计 law 上做规划或选择有界价值数组。
++在这个同时事件上，对全部 \(V\in[L,U]^d\) 的已注册单步算子同时有 (19)，从而得到 (20)。无需再对每一条策略取并集。任意固定策略的两个 own-policy 值比较，仍须满足第 6 节的单侧 own 盒域条件，或另给它自己的共同范围；不能由两个最优数组的盒域代替。对满足全状态、全剩余时域 (21a) 的选择器，参考值证明直接给 (21)，其真实 own 值可以出盒。这种统一性允许在同一估计 law 上规划与选择有界最优参考数组。
+ 
+ 但如果训练改变了生成器参数、encoder 状态划分、可用动作、类别数或条件 law，旧样本通常不再是新 law 的 iid 样本。不能据此声称对任意未注册神经网络参数族已有统一泛化。可执行流程应逐次冻结模型/source/profile 世代，再对同一 law 收集样本；跨世代复用必须另有正确的校正与误差论证。自然分布漂移、相关视频帧、选择性丢掉失败输出、未注册的结果类别、已看过的 holdout 均不被 iid 假设自动覆盖。
+ 
+@@ -405,4 +449,4 @@
+ 分布鲁棒优化与方差正则化的相关背景可见 Duchi–Namkoong, *Variance-based Regularization with Convex Objectives*, JMLR 20(68):1–55, 2019，官方条目：
+ https://www.jmlr.org/papers/v20/17-750.html 。本文只以该条目的书目信息及摘要作为背景定位，(8)–(24) 的具体平方根惩罚、常数、零概率边界与训练写法均在此独立证明，不归为该文已证明的结论。
+ 
+-本稿初次冻结状态为待独立审阅，未运行数学求解、模型、HIA、H 或 Git；实验与数值采用状态保持 null。
++本 v1r1 保留原 v1 并修复独审指出的 own-policy 盒域与初态最优范围问题；当前待增量独立复核。未运行数学求解、模型、HIA、H 或 Git，实验与数值采用状态保持 null。

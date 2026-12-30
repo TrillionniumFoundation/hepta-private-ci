@@ -1,0 +1,58 @@
+{
+  "schema": "ndu.finite_fuel_robust_ctmc.independent_findings.v1",
+  "author": "runtime_hia",
+  "reviewer": "ndu_theory_resume",
+  "decision": "ADMIT_CONDITIONAL_PAPER_THEOREM",
+  "reviewed_theory": {
+    "bytes": 29419,
+    "sha256": "f91697a4a720263497af6212aed225d31f3437850ba92bb37e492b881c008ee1"
+  },
+  "reviewed_source_manifest": {
+    "bytes": 3968,
+    "sha256": "c679668bf865ee116035e84eacc77a0fc3a99d20fa2ebcd7c37f395700064f75"
+  },
+  "must_fix": [],
+  "nonblocking_clarifications": [
+    {
+      "id": "CTMC-C01",
+      "location": "STRATEGY_AND_PAYOFF_CONTRACT.json:verification.time_regularities and PROOF_REVIEW_MAP.json:P09",
+      "observation": "finite common derivative-null set means one deterministic Lebesgue-null set formed by a finite union across coordinates; it need not have finite cardinality.",
+      "main_theory_correct": true,
+      "frozen_source_change_required": false
+    },
+    {
+      "id": "CTMC-C02",
+      "location": "THEORY_ZH.md equation (25) versus Lemma 2",
+      "observation": "The response is expressed through differences r_j=v_j-v_i. A future API must declare whether it accepts the full vector or the d-1 differences; the paper's mathematical formula is unambiguous through r.",
+      "main_theory_correct": true,
+      "frozen_source_change_required": false
+    },
+    {
+      "id": "CTMC-C03",
+      "location": "THEORY_ZH.md section 10, application beyond exact contact",
+      "observation": "Equation (31) correctly requires exact contact/Stop/reset. An extension with delayed contact must additionally count the time integral of V'-F(V); endpoint and reset gaps alone are insufficient.",
+      "counterexample": "One state, lambda=beta=rho=0, ell=-1, g=0, V=0. Wait s then Stop has zero flow-action gap and zero terminal gap but payoff -s; complementarity slack integrates to s.",
+      "main_theory_correct": true,
+      "frozen_source_change_required": false,
+      "counterexample_evaluated_by_program": false
+    }
+  ],
+  "conditions_retained": [
+    "finite sufficient fully observed state",
+    "nonempty compact metric flow actions and continuous coefficients",
+    "controller chooses current action before the responding intensity adversary",
+    "history/time rectangular uncertainty without an additional whole-path divergence budget",
+    "bounded horizon and uniformly bounded total intensity",
+    "finite reset actions, nonnegative point fees and strictly decreasing finite fuel",
+    "terminal reset chain allowed and followed by Stop",
+    "Borel time feedback is admissible; finite switching is not claimed"
+  ],
+  "actual": null,
+  "root_admission": null,
+  "source_modified": false,
+  "mathematical_or_project_function_calls": 0,
+  "H_calls": 0,
+  "Git_calls": 0,
+  "native_calls": 0,
+  "cloud_calls": 0
+}

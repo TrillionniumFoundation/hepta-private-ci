@@ -1,0 +1,59 @@
+{
+  "source_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/actual/results/RESULT.json",
+  "review_scope": "selected fields; no tensor deserialization or derivative recomputation",
+  "fields": {
+    "schema": "hepta.global-ndu-training-round.v1",
+    "passed": true,
+    "execution_complete": true,
+    "training_started": true,
+    "status": "PASSED_FUNCTIONAL_UPDATE",
+    "native_calls": 0,
+    "whole_network_global_optimum_claim": false,
+    "simultaneous_multimodal_semantic_claim": false,
+    "heldout_kind": "development_heldout",
+    "quality_is_separate_from_functional_update": true,
+    "recorded_accepted_updates": 24,
+    "actual_work": {
+      "block_events": 1601536,
+      "dense_macs": 11105730560,
+      "model_backward_attempts": 384,
+      "model_backward_completed": 384,
+      "output_bytes": 339804160,
+      "prediction_attempts": 2176,
+      "prediction_completed": 2176
+    },
+    "implicit_forward_attempts": 135,
+    "implicit_backward_attempts": 28,
+    "scalar_iterations": 10800,
+    "arm_summaries": [
+      {
+        "arm": "original_mean",
+        "architecture": "original",
+        "beta": 0.0,
+        "accepted_updates": 6,
+        "completed": true
+      },
+      {
+        "arm": "original_ndu",
+        "architecture": "original",
+        "beta": 0.1,
+        "accepted_updates": 6,
+        "completed": true
+      },
+      {
+        "arm": "context_mean",
+        "architecture": "context",
+        "beta": 0.0,
+        "accepted_updates": 6,
+        "completed": true
+      },
+      {
+        "arm": "context_ndu",
+        "architecture": "context",
+        "beta": 0.1,
+        "accepted_updates": 6,
+        "completed": true
+      }
+    ]
+  }
+}
