@@ -68,10 +68,11 @@ class ApplicationHistoryTests(unittest.TestCase):
         subprocess.run(["git", "clone", "--quiet", "--no-checkout", "--depth=1", authority.as_uri(), str(source)],
                        check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         lines = (REPO / ".github/workflows/hia-native.yml").read_text().splitlines()
-        start = next(i for i, line in enumerate(lines) if line.strip() == "fetched = set(privacy_revisions)")
+        start = next(i for i, line in enumerate(lines) if line.strip().startswith("for revision in dict.fromkeys("))
         end = next(i for i in range(start, len(lines)) if lines[i].strip() == "PY")
-        nodes = ast.parse("\n".join(line[10:] for line in lines[start:end])).body
-        self.assertEqual([type(node) for node in nodes], [ast.Assign, ast.For])
+        nodes = [node for node in ast.parse("\n".join(line[10:] for line in lines[start:end])).body
+                 if isinstance(node, ast.For)]
+        self.assertEqual([node.target.id for node in nodes], ["revision", "row"])
         fetched, checked = [], []
         def run(command, **kwargs):
             fetched.append(command[-1])
