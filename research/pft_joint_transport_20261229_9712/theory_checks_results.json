@@ -1,0 +1,255 @@
+{
+  "seed": 2026122918,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scope": "synthetic independent algebra and nonlinear error checks; no model or holdout data",
+  "passed": 36,
+  "total": 36,
+  "checks": [
+    {
+      "name": "joint_repair_independent_pairwise_oracle",
+      "passed": true,
+      "max_parameter_error": 1.8041124150158794e-16
+    },
+    {
+      "name": "joint_repair_protect_and_target",
+      "passed": true,
+      "max_protect_probability_error": 2.220446049250313e-16,
+      "max_target_probability_error": 8.326672684688674e-17
+    },
+    {
+      "name": "joint_repair_minimum_norm",
+      "passed": true,
+      "solved_norm": 0.3251225951719094,
+      "teacher_norm": 0.46300274642574063
+    },
+    {
+      "name": "old_nullspace_does_not_protect_new_hidden",
+      "passed": true,
+      "old_anchor_error": 1.0004881712133197e-14,
+      "actual_centered_drift": 1.3592885439589455
+    },
+    {
+      "name": "collapsed_hidden_incompatible_old_outputs",
+      "passed": true,
+      "range_residual": 2.0102084705114107
+    },
+    {
+      "name": "budget_below_minimum_repair_rejected",
+      "passed": true,
+      "minimum_repair_norm": 0.2834376736809397,
+      "declared_budget": 0.14171883684046985
+    },
+    {
+      "name": "joint_tangent_bound_0.1",
+      "passed": true,
+      "logit_error": 0.019031871061668554,
+      "proven_bound": 0.04025915960328358,
+      "forward_kl": 1.848921173938471e-05
+    },
+    {
+      "name": "joint_tangent_bound_0.05",
+      "passed": true,
+      "logit_error": 0.004803384016998544,
+      "proven_bound": 0.010220617148640563,
+      "forward_kl": 1.1609136217231386e-06
+    },
+    {
+      "name": "joint_tangent_bound_0.025",
+      "passed": true,
+      "logit_error": 0.0012065400053998222,
+      "proven_bound": 0.0025750187693696514,
+      "forward_kl": 7.271932318592464e-08
+    },
+    {
+      "name": "joint_tangent_bound_0.0125",
+      "passed": true,
+      "logit_error": 0.0003023477946359415,
+      "proven_bound": 0.0006462603298130858,
+      "forward_kl": 4.549976998447435e-09
+    },
+    {
+      "name": "joint_tangent_second_order_scaling",
+      "passed": true,
+      "halving_error_ratios": [
+        3.9621797870662157,
+        3.981122876573664,
+        3.990569889397153
+      ]
+    },
+    {
+      "name": "zero_jacobian_second_order_obstruction",
+      "passed": true,
+      "first_order_residual": 0,
+      "protected_value_at_nonzero_step": 2
+    },
+    {
+      "name": "linear_stale_rhs_wrong_sign",
+      "passed": true,
+      "jacobian_lipschitz": 0,
+      "naive_predicted_drop": 0.45454545454545453,
+      "actual_naive_drop": -1.363636363636364,
+      "actual_rebased_drop": 0.45454545454545453
+    },
+    {
+      "name": "stale_rebase_bound_node_0",
+      "passed": true,
+      "jacobian_error": 0.0028796635178021186,
+      "jacobian_bound": 0.006254950446008316,
+      "residual_error": 6.874593842526232e-06,
+      "residual_bound": 2.08500792811863e-05
+    },
+    {
+      "name": "stale_rebase_bound_node_1",
+      "passed": true,
+      "jacobian_error": 0.0015221102575306655,
+      "jacobian_bound": 0.0039824005973324765,
+      "residual_error": 2.5810914561741056e-06,
+      "residual_bound": 8.669872191104317e-06
+    },
+    {
+      "name": "stale_rebase_bound_node_2",
+      "passed": true,
+      "jacobian_error": 0.003514798872515858,
+      "jacobian_bound": 0.006140282860350039,
+      "residual_error": 1.0400302640906199e-05,
+      "residual_bound": 1.980012932121162e-05
+    },
+    {
+      "name": "stale_rebase_bound_node_3",
+      "passed": true,
+      "jacobian_error": 0.0016948695303508445,
+      "jacobian_bound": 0.003152785045611079,
+      "residual_error": 2.6874485388849114e-06,
+      "residual_bound": 6.152419910215491e-06
+    },
+    {
+      "name": "compressed_stale_system_perturbation",
+      "passed": true,
+      "actual_matrix_error": 0.014141971669016493,
+      "matrix_bound": 0.19249885752431453,
+      "actual_rhs_error": 0.000716402507827982,
+      "rhs_bound": 0.012771318755494344
+    },
+    {
+      "name": "posterior_parameter_and_objective_bounds",
+      "passed": true,
+      "parameter_error": 3.192374769445996e-05,
+      "parameter_bound": 0.04896666057831546,
+      "objective_gap": 2.1603617192351835e-08,
+      "objective_gap_bound": 0.00047954676963839064,
+      "solver_residual": 0.001706687610879317
+    },
+    {
+      "name": "nonlinear_actual_descent_bound_1.0",
+      "passed": true,
+      "predicted_drop": 0.015650398228987884,
+      "quadratic_drop": 0.01565933916126195,
+      "actual_nonlinear_drop": 0.015611993393254364,
+      "proven_lower": 0.014448865253856457,
+      "descent_admitted": true
+    },
+    {
+      "name": "nonlinear_actual_descent_bound_0.5",
+      "passed": true,
+      "predicted_drop": 0.011735370251733507,
+      "quadratic_drop": 0.011739246481018676,
+      "actual_nonlinear_drop": 0.011727760051081115,
+      "proven_lower": 0.011349777864945704,
+      "descent_admitted": true
+    },
+    {
+      "name": "nonlinear_actual_descent_bound_0.1",
+      "passed": true,
+      "predicted_drop": 0.0029727014323050324,
+      "quadratic_drop": 0.002973381600265768,
+      "actual_nonlinear_drop": 0.0029729332925204632,
+      "proven_lower": 0.0029301188037424513,
+      "descent_admitted": true
+    },
+    {
+      "name": "stale_compressed_ce_upper_0",
+      "passed": true,
+      "actual": 0.1529096558859273,
+      "upper": 0.7005216292939482
+    },
+    {
+      "name": "stale_compressed_ce_upper_1",
+      "passed": true,
+      "actual": -0.18316805383420065,
+      "upper": 0.736633402788381
+    },
+    {
+      "name": "stale_compressed_ce_upper_2",
+      "passed": true,
+      "actual": -0.4511391751274201,
+      "upper": 0.08035675589858882
+    },
+    {
+      "name": "stale_compressed_ce_upper_3",
+      "passed": true,
+      "actual": -0.518172794865454,
+      "upper": 0.3944183732953208
+    },
+    {
+      "name": "stale_compressed_ce_upper_4",
+      "passed": true,
+      "actual": 0.7708316107878166,
+      "upper": 1.0285546275692046
+    },
+    {
+      "name": "stale_compressed_ce_upper_5",
+      "passed": true,
+      "actual": -0.2681981155451991,
+      "upper": 0.18041095974104615
+    },
+    {
+      "name": "stale_compressed_ce_upper_6",
+      "passed": true,
+      "actual": 0.17797965186138587,
+      "upper": 0.44308947197597
+    },
+    {
+      "name": "stale_compressed_ce_upper_7",
+      "passed": true,
+      "actual": -0.816234736454446,
+      "upper": -0.45338750817728646
+    },
+    {
+      "name": "stale_compressed_ce_upper_8",
+      "passed": true,
+      "actual": -0.10962460682314212,
+      "upper": 0.35127393953935604
+    },
+    {
+      "name": "stale_compressed_ce_upper_9",
+      "passed": true,
+      "actual": -0.43610794132840125,
+      "upper": 0.0927223293028655
+    },
+    {
+      "name": "stale_compressed_ce_upper_10",
+      "passed": true,
+      "actual": 0.5410799967058026,
+      "upper": 1.0960609802586463
+    },
+    {
+      "name": "stale_compressed_ce_upper_11",
+      "passed": true,
+      "actual": -0.1801500488415846,
+      "upper": 0.18471152733277915
+    },
+    {
+      "name": "global_cvar_upper",
+      "passed": true,
+      "actual_upper_quartile": 0.4966304197850017,
+      "conservative_upper": 0.9537496702054106
+    },
+    {
+      "name": "old_active_tail_is_invalid",
+      "passed": true,
+      "stale_active_tail": -1.05,
+      "actual_new_tail": 1.95
+    }
+  ]
+}
