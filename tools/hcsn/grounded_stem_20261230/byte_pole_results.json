@@ -1,0 +1,861 @@
+{
+  "frozen_sha256": "9b9357f6ce0318c8642e2f42a8e98f576565730e32e67a9a37d35ad0ad26fecc",
+  "base_sha256": "78124c783e24edb8e9e672ff54110bfad7353f608797be2d2312f38a17dd46e0",
+  "cpp_sha256": "523c0cc689f9f20bc9af8ed45b50b967f67446b450997f3ff82a2081a620b342",
+  "compiler": "14.2.0",
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "aggregate": {
+    "files": 8,
+    "n": 257901,
+    "arms": {
+      "uniform": {
+        "bits_per_byte": 8.0,
+        "mean_file_bpb": 8.0,
+        "top1": 0.0,
+        "h_beats_this_files": 8
+      },
+      "kt0": {
+        "bits_per_byte": 5.173702845977598,
+        "mean_file_bpb": 5.172107341810118,
+        "top1": 0.1416706410599416,
+        "h_beats_this_files": 8
+      },
+      "kt1": {
+        "bits_per_byte": 4.2313408001533555,
+        "mean_file_bpb": 4.228175845395007,
+        "top1": 0.29687360653894324,
+        "h_beats_this_files": 8
+      },
+      "ppm_c": {
+        "bits_per_byte": 2.925990998699321,
+        "mean_file_bpb": 2.9122967257856804,
+        "top1": 0.5071752339075847,
+        "h_beats_this_files": 7
+      },
+      "ppm_d": {
+        "bits_per_byte": 2.9724024877857618,
+        "mean_file_bpb": 2.958705779385163,
+        "top1": 0.5078072593747213,
+        "h_beats_this_files": 8
+      },
+      "counts": {
+        "bits_per_byte": 2.8631799606573214,
+        "mean_file_bpb": 2.848621225692822,
+        "top1": 0.5046277447547702,
+        "h_beats_this_files": 7
+      },
+      "h": {
+        "bits_per_byte": 2.86043996782985,
+        "mean_file_bpb": 2.8458107764833076,
+        "top1": 0.5046006025567951,
+        "h_beats_this_files": 0
+      },
+      "theta": {
+        "bits_per_byte": 2.8617287946929553,
+        "mean_file_bpb": 2.8471037187677446,
+        "top1": 0.5049767158715941,
+        "h_beats_this_files": 7
+      },
+      "matched": {
+        "bits_per_byte": 2.860610283166127,
+        "mean_file_bpb": 2.8459886219021113,
+        "top1": 0.5048061077700358,
+        "h_beats_this_files": 6
+      },
+      "ema_half": {
+        "bits_per_byte": 2.860799427248162,
+        "mean_file_bpb": 2.846183399904995,
+        "top1": 0.5048022303131822,
+        "h_beats_this_files": 4
+      },
+      "share_matched": {
+        "bits_per_byte": 2.8578604847505495,
+        "mean_file_bpb": 2.843260238298108,
+        "top1": 0.5056048638818772,
+        "h_beats_this_files": 3
+      },
+      "share_h": {
+        "bits_per_byte": 2.857712435045455,
+        "mean_file_bpb": 2.843107705264103,
+        "top1": 0.5054924176331228,
+        "h_beats_this_files": 1
+      },
+      "share_theta": {
+        "bits_per_byte": 2.8581896843187184,
+        "mean_file_bpb": 2.8435940187599127,
+        "top1": 0.5055854765976091,
+        "h_beats_this_files": 3
+      },
+      "share_ema_half": {
+        "bits_per_byte": 2.8580583783293743,
+        "mean_file_bpb": 2.8434614861684437,
+        "top1": 0.5055777216839019,
+        "h_beats_this_files": 2
+      },
+      "share_counts": {
+        "bits_per_byte": 2.859979899150996,
+        "mean_file_bpb": 2.8454164868212084,
+        "top1": 0.5056009864250236,
+        "h_beats_this_files": 5
+      }
+    },
+    "max_mass_error": 1.3655743202889425e-14,
+    "h_matched_mean_tv": 0.0026747488088261643,
+    "matched_minus_h_bits": 43.92449554112682,
+    "matched_minus_h_bpb": 0.0001703153362768148,
+    "preregistered_pass": false
+  },
+  "files": [
+    {
+      "id": "g84",
+      "url": "https://www.gutenberg.org/cache/epub/84/pg84.txt",
+      "source_bytes": 448885,
+      "source_sha256": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+      "sample_sha256": "a497aed18df01fda9eca42ddbe3774188f72b2b53ecd77cc331857d0c2ed709f",
+      "attempts": [],
+      "n": 32768,
+      "model_bytes": 8180312,
+      "contexts": 105508,
+      "transitions": 135527,
+      "max_mass_error": 1.354472090042691e-14,
+      "arms": {
+        "uniform": {
+          "bits": 262144,
+          "correct": 0
+        },
+        "kt0": {
+          "bits": 147401.94402365343,
+          "correct": 5197
+        },
+        "kt1": {
+          "bits": 128660.93201757266,
+          "correct": 9072
+        },
+        "ppm_c": {
+          "bits": 95008.84138312715,
+          "correct": 15260
+        },
+        "ppm_d": {
+          "bits": 96625.61551910845,
+          "correct": 15280
+        },
+        "counts": {
+          "bits": 95237.67753985456,
+          "correct": 15118
+        },
+        "h": {
+          "bits": 95222.84054918024,
+          "correct": 15118
+        },
+        "theta": {
+          "bits": 95170.29397186346,
+          "correct": 15146
+        },
+        "matched": {
+          "bits": 95215.59472033831,
+          "correct": 15119
+        },
+        "ema_half": {
+          "bits": 95220.6533503289,
+          "correct": 15120
+        },
+        "share_matched": {
+          "bits": 94907.77366875057,
+          "correct": 15189,
+          "excess_bits": -101.0677143765788,
+          "bound_bits": 17
+        },
+        "share_h": {
+          "bits": 94907.16902105967,
+          "correct": 15181,
+          "excess_bits": -101.67236206747475,
+          "bound_bits": 17
+        },
+        "share_theta": {
+          "bits": 94904.29688698896,
+          "correct": 15191,
+          "excess_bits": -104.54449613818724,
+          "bound_bits": 17
+        },
+        "share_ema_half": {
+          "bits": 94912.7444743139,
+          "correct": 15184,
+          "excess_bits": -96.09690881324059,
+          "bound_bits": 17
+        },
+        "share_counts": {
+          "bits": 94928.98403392003,
+          "correct": 15195,
+          "excess_bits": -79.85734920711548,
+          "bound_bits": 16.584962500721158
+        }
+      },
+      "h_matched_mean_tv": 0.0032431711417333026,
+      "share_h_mean_weights": [
+        0.6422145314161212,
+        0.003742793818183221,
+        0.1112815450918934,
+        0.24276112967380087
+      ],
+      "matched_minus_h_bits": -7.245828841929324
+    },
+    {
+      "id": "g2701",
+      "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+      "source_bytes": 1276315,
+      "source_sha256": "b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d",
+      "sample_sha256": "e4be5dc150ad243c2f3cdad5301c473e983c42eaa988131e37bd8ac2e0513f79",
+      "attempts": [],
+      "n": 32768,
+      "model_bytes": 8180312,
+      "contexts": 112157,
+      "transitions": 141544,
+      "max_mass_error": 1.354472090042691e-14,
+      "arms": {
+        "uniform": {
+          "bits": 262144,
+          "correct": 0
+        },
+        "kt0": {
+          "bits": 158157.4964749427,
+          "correct": 5507
+        },
+        "kt1": {
+          "bits": 132624.6142623385,
+          "correct": 10002
+        },
+        "ppm_c": {
+          "bits": 101883.42280781141,
+          "correct": 15158
+        },
+        "ppm_d": {
+          "bits": 104092.42723965664,
+          "correct": 15164
+        },
+        "counts": {
+          "bits": 101892.27587801279,
+          "correct": 14933
+        },
+        "h": {
+          "bits": 101758.06797994851,
+          "correct": 14941
+        },
+        "theta": {
+          "bits": 101763.50579280262,
+          "correct": 14956
+        },
+        "matched": {
+          "bits": 101768.44162100491,
+          "correct": 14946
+        },
+        "ema_half": {
+          "bits": 101780.07531819839,
+          "correct": 14945
+        },
+        "share_matched": {
+          "bits": 101476.66327669955,
+          "correct": 15046,
+          "excess_bits": -291.77834430536313,
+          "bound_bits": 17
+        },
+        "share_h": {
+          "bits": 101472.05950277047,
+          "correct": 15045,
+          "excess_bits": -286.00847717803845,
+          "bound_bits": 17
+        },
+        "share_theta": {
+          "bits": 101483.70753709559,
+          "correct": 15042,
+          "excess_bits": -279.7982557070354,
+          "bound_bits": 17
+        },
+        "share_ema_half": {
+          "bits": 101485.79066858439,
+          "correct": 15045,
+          "excess_bits": -294.2846496139973,
+          "bound_bits": 17
+        },
+        "share_counts": {
+          "bits": 101540.29514411697,
+          "correct": 15038,
+          "excess_bits": -343.1276636944385,
+          "bound_bits": 16.584962500721158
+        }
+      },
+      "h_matched_mean_tv": 0.0030622199122055183,
+      "share_h_mean_weights": [
+        0.5425984700836075,
+        0.0038904013820183466,
+        0.1094716459880862,
+        0.34403948254628736
+      ],
+      "matched_minus_h_bits": 10.373641056401539
+    },
+    {
+      "id": "g23950",
+      "url": "https://www.gutenberg.org/cache/epub/23950/pg23950.txt",
+      "source_bytes": 1863656,
+      "source_sha256": "ed422e10c16c19af7ca7b09ca0320012e60776b3d7cb054769b8f7d9a19aea7d",
+      "sample_sha256": "0b43f0f937428064228aabe14dbc5e2a05f16e9d21e3c03017c21b2cf19c3863",
+      "attempts": [],
+      "n": 32768,
+      "model_bytes": 8180312,
+      "contexts": 129901,
+      "transitions": 159874,
+      "max_mass_error": 1.354472090042691e-14,
+      "arms": {
+        "uniform": {
+          "bits": 262144,
+          "correct": 0
+        },
+        "kt0": {
+          "bits": 189086.26502518274,
+          "correct": 2849
+        },
+        "kt1": {
+          "bits": 151255.42628662934,
+          "correct": 8356
+        },
+        "ppm_c": {
+          "bits": 111889.31733733184,
+          "correct": 13499
+        },
+        "ppm_d": {
+          "bits": 113710.00379915553,
+          "correct": 13536
+        },
+        "counts": {
+          "bits": 110378.2418166088,
+          "correct": 13280
+        },
+        "h": {
+          "bits": 110386.42260722574,
+          "correct": 13275
+        },
+        "theta": {
+          "bits": 110460.1085506153,
+          "correct": 13302
+        },
+        "matched": {
+          "bits": 110392.07305474892,
+          "correct": 13289
+        },
+        "ema_half": {
+          "bits": 110385.16155493468,
+          "correct": 13290
+        },
+        "share_matched": {
+          "bits": 110377.8749759509,
+          "correct": 13297,
+          "excess_bits": -0.3668406579090515,
+          "bound_bits": 17
+        },
+        "share_h": {
+          "bits": 110376.32071246089,
+          "correct": 13291,
+          "excess_bits": -1.9211041479138657,
+          "bound_bits": 17
+        },
+        "share_theta": {
+          "bits": 110385.37717016088,
+          "correct": 13299,
+          "excess_bits": 7.135353552075685,
+          "bound_bits": 17
+        },
+        "share_ema_half": {
+          "bits": 110379.81770616812,
+          "correct": 13295,
+          "excess_bits": 1.5758895593171474,
+          "bound_bits": 17
+        },
+        "share_counts": {
+          "bits": 110385.97077615827,
+          "correct": 13296,
+          "excess_bits": 7.728959549465799,
+          "bound_bits": 16.584962500721158
+        }
+      },
+      "h_matched_mean_tv": 0.0028336464699153523,
+      "share_h_mean_weights": [
+        0.0384445633485844,
+        0.0027052864510957913,
+        0.6861857914487048,
+        0.2726643587516167
+      ],
+      "matched_minus_h_bits": 5.650447523177718
+    },
+    {
+      "id": "song_shi",
+      "url": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/master/全唐诗/poet.song.0.json",
+      "source_bytes": 401742,
+      "source_sha256": "182f75fb3ded001e73d2971becd1ebae3aa06e11ce960091c887aed70f3b46b2",
+      "sample_sha256": "6a74a461becf69ad1fc4c6f245e58851b377983f7e3c26a356de9295b6f2ba5a",
+      "attempts": [],
+      "n": 32768,
+      "model_bytes": 8180312,
+      "contexts": 151338,
+      "transitions": 183693,
+      "max_mass_error": 1.354472090042691e-14,
+      "arms": {
+        "uniform": {
+          "bits": 262144,
+          "correct": 0
+        },
+        "kt0": {
+          "bits": 191018.25794261493,
+          "correct": 2280
+        },
+        "kt1": {
+          "bits": 160645.35336389235,
+          "correct": 7028
+        },
+        "ppm_c": {
+          "bits": 130745.6409969513,
+          "correct": 10085
+        },
+        "ppm_d": {
+          "bits": 132176.18790700816,
+          "correct": 10100
+        },
+        "counts": {
+          "bits": 127698.29394618837,
+          "correct": 10092
+        },
+        "h": {
+          "bits": 127680.44533326344,
+          "correct": 10096
+        },
+        "theta": {
+          "bits": 127799.41991580631,
+          "correct": 10101
+        },
+        "matched": {
+          "bits": 127683.89420177943,
+          "correct": 10115
+        },
+        "ema_half": {
+          "bits": 127680.3744332635,
+          "correct": 10112
+        },
+        "share_matched": {
+          "bits": 127685.54118473676,
+          "correct": 10115,
+          "excess_bits": 1.6469829573325114,
+          "bound_bits": 17
+        },
+        "share_h": {
+          "bits": 127679.70668676008,
+          "correct": 10109,
+          "excess_bits": -0.7386465033632703,
+          "bound_bits": 17
+        },
+        "share_theta": {
+          "bits": 127704.83415687273,
+          "correct": 10103,
+          "excess_bits": 6.540210684368503,
+          "bound_bits": 17
+        },
+        "share_ema_half": {
+          "bits": 127684.19591241541,
+          "correct": 10116,
+          "excess_bits": 3.8214791519130813,
+          "bound_bits": 17
+        },
+        "share_counts": {
+          "bits": 127706.28580075533,
+          "correct": 10100,
+          "excess_bits": 7.991854566964321,
+          "bound_bits": 16.584962500721158
+        }
+      },
+      "h_matched_mean_tv": 0.0028287921070101626,
+      "share_h_mean_weights": [
+        0.013511676856717614,
+        0.002080797590729557,
+        0.4631613292431958,
+        0.521246196309358
+      ],
+      "matched_minus_h_bits": 3.448868515988579
+    },
+    {
+      "id": "song_ci",
+      "url": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/master/宋词/ci.song.0.json",
+      "source_bytes": 406936,
+      "source_sha256": "7761bc5ef50305753ea3dcea9e1ef3164e153e3ee366169e9c5a9a7d85b21b22",
+      "sample_sha256": "eabd31ff2e8e8140d83bfa550263d289e60c962a5046b6c63f10759376361b8a",
+      "attempts": [],
+      "n": 32768,
+      "model_bytes": 8180312,
+      "contexts": 142503,
+      "transitions": 174525,
+      "max_mass_error": 1.354472090042691e-14,
+      "arms": {
+        "uniform": {
+          "bits": 262144,
+          "correct": 0
+        },
+        "kt0": {
+          "bits": 189068.3251741605,
+          "correct": 2363
+        },
+        "kt1": {
+          "bits": 154076.7580232577,
+          "correct": 7993
+        },
+        "ppm_c": {
+          "bits": 122904.47852766406,
+          "correct": 11419
+        },
+        "ppm_d": {
+          "bits": 124344.47661048477,
+          "correct": 11452
+        },
+        "counts": {
+          "bits": 121103.84268778637,
+          "correct": 11381
+        },
+        "h": {
+          "bits": 121082.52810248124,
+          "correct": 11385
+        },
+        "theta": {
+          "bits": 121186.3490851038,
+          "correct": 11396
+        },
+        "matched": {
+          "bits": 121082.74934631489,
+          "correct": 11387
+        },
+        "ema_half": {
+          "bits": 121079.24612144753,
+          "correct": 11387
+        },
+        "share_matched": {
+          "bits": 121083.08972931863,
+          "correct": 11379,
+          "excess_bits": 0.34038300374231767,
+          "bound_bits": 17
+        },
+        "share_h": {
+          "bits": 121081.7656619859,
+          "correct": 11374,
+          "excess_bits": -0.7624404953385238,
+          "bound_bits": 17
+        },
+        "share_theta": {
+          "bits": 121109.17277170601,
+          "correct": 11388,
+          "excess_bits": 5.3300839196454035,
+          "bound_bits": 17
+        },
+        "share_ema_half": {
+          "bits": 121082.02999677336,
+          "correct": 11377,
+          "excess_bits": 2.7838753258256475,
+          "bound_bits": 17
+        },
+        "share_counts": {
+          "bits": 121108.01625713582,
+          "correct": 11385,
+          "excess_bits": 4.173569349455647,
+          "bound_bits": 16.584962500721158
+        }
+      },
+      "h_matched_mean_tv": 0.0029016168667056396,
+      "share_h_mean_weights": [
+        0.03533746554825387,
+        0.0048742750473950245,
+        0.31688743642959,
+        0.6429008229747594
+      ],
+      "matched_minus_h_bits": 0.2212438336428022
+    },
+    {
+      "id": "ruby",
+      "url": "https://raw.githubusercontent.com/ruby/ruby/v3_3_0/array.c",
+      "source_bytes": 235052,
+      "source_sha256": "90375087193fbdb06f724c19981b2a0017bb706fb1f95b6c8a039129b9b163e8",
+      "sample_sha256": "7e70037bae97ac3f9e76107426597cec592c941cbd24c8cf82f9b44a4c8a01e8",
+      "attempts": [],
+      "n": 32768,
+      "model_bytes": 8180312,
+      "contexts": 47283,
+      "transitions": 60261,
+      "max_mass_error": 1.354472090042691e-14,
+      "arms": {
+        "uniform": {
+          "bits": 262144,
+          "correct": 0
+        },
+        "kt0": {
+          "bits": 164640.8902099679,
+          "correct": 7523
+        },
+        "kt1": {
+          "bits": 121708.08351130533,
+          "correct": 13856
+        },
+        "ppm_c": {
+          "bits": 57056.070239040964,
+          "correct": 24855
+        },
+        "ppm_d": {
+          "bits": 58022.81795867401,
+          "correct": 24875
+        },
+        "counts": {
+          "bits": 51762.738847757,
+          "correct": 24913
+        },
+        "h": {
+          "bits": 51528.157975857794,
+          "correct": 24906
+        },
+        "theta": {
+          "bits": 51543.715563313,
+          "correct": 24912
+        },
+        "matched": {
+          "bits": 51541.93359308088,
+          "correct": 24908
+        },
+        "ema_half": {
+          "bits": 51563.65644888032,
+          "correct": 24910
+        },
+        "share_matched": {
+          "bits": 51549.66583999493,
+          "correct": 24909,
+          "excess_bits": 7.732246914049028,
+          "bound_bits": 17
+        },
+        "share_h": {
+          "bits": 51535.973825901456,
+          "correct": 24908,
+          "excess_bits": 7.815850043662067,
+          "bound_bits": 17
+        },
+        "share_theta": {
+          "bits": 51535.82944305774,
+          "correct": 24914,
+          "excess_bits": -7.8861202552652685,
+          "bound_bits": 17
+        },
+        "share_ema_half": {
+          "bits": 51570.96055751535,
+          "correct": 24911,
+          "excess_bits": 7.30410863502766,
+          "bound_bits": 17
+        },
+        "share_counts": {
+          "bits": 51765.26996191123,
+          "correct": 24912,
+          "excess_bits": 2.5311141542333644,
+          "bound_bits": 16.584962500721158
+        }
+      },
+      "h_matched_mean_tv": 0.0016903568456389443,
+      "share_h_mean_weights": [
+        0.0176556249628111,
+        0.006206622865478654,
+        0.04476919841702691,
+        0.9313685537546844
+      ],
+      "matched_minus_h_bits": 13.775617223087465
+    },
+    {
+      "id": "go",
+      "url": "https://raw.githubusercontent.com/golang/go/go1.22.0/src/fmt/print.go",
+      "source_bytes": 32621,
+      "source_sha256": "5bbc1526334e45291e14b6cf5124d24885a740bf7e668ddd2d60564d5d53928d",
+      "sample_sha256": "f643237d135ce09cc7740ac0c82f0f0e030c546ab18ce77ef852e69dea629645",
+      "attempts": [],
+      "n": 28525,
+      "model_bytes": 8180312,
+      "contexts": 57268,
+      "transitions": 72885,
+      "max_mass_error": 1.3655743202889425e-14,
+      "arms": {
+        "uniform": {
+          "bits": 228200,
+          "correct": 0
+        },
+        "kt0": {
+          "bits": 144768.034448945,
+          "correct": 3053
+        },
+        "kt1": {
+          "bits": 115121.2334201985,
+          "correct": 9100
+        },
+        "ppm_c": {
+          "bits": 59329.770228432666,
+          "correct": 19768
+        },
+        "ppm_d": {
+          "bits": 60649.36577042359,
+          "correct": 19785
+        },
+        "counts": {
+          "bits": 56014.59933846761,
+          "correct": 19750
+        },
+        "h": {
+          "bits": 55812.2721294052,
+          "correct": 19744
+        },
+        "theta": {
+          "bits": 55856.28873481316,
+          "correct": 19747
+        },
+        "matched": {
+          "bits": 55830.40102693843,
+          "correct": 19746
+        },
+        "ema_half": {
+          "bits": 55845.725310983355,
+          "correct": 19747
+        },
+        "share_matched": {
+          "bits": 55789.70345336981,
+          "correct": 19756,
+          "excess_bits": -40.69757356862101,
+          "bound_bits": 16.799939266063408
+        },
+        "share_h": {
+          "bits": 55777.57913390602,
+          "correct": 19754,
+          "excess_bits": -34.69299549917923,
+          "bound_bits": 16.799939266063408
+        },
+        "share_theta": {
+          "bits": 55807.16701602264,
+          "correct": 19749,
+          "excess_bits": -49.12171879052039,
+          "bound_bits": 16.799939266063408
+        },
+        "share_ema_half": {
+          "bits": 55801.2598085295,
+          "correct": 19757,
+          "excess_bits": -44.465502453851514,
+          "bound_bits": 16.799939266063408
+        },
+        "share_counts": {
+          "bits": 55915.07442206447,
+          "correct": 19763,
+          "excess_bits": -99.5249164031411,
+          "bound_bits": 16.384901766784562
+        }
+      },
+      "h_matched_mean_tv": 0.0021968719718939165,
+      "share_h_mean_weights": [
+        0.1311369331725127,
+        0.003731899253401162,
+        0.07269741204040206,
+        0.7924337555336869
+      ],
+      "matched_minus_h_bits": 18.128897533228155
+    },
+    {
+      "id": "rfc8949",
+      "url": "https://www.rfc-editor.org/rfc/rfc8949.txt",
+      "source_bytes": 185226,
+      "source_sha256": "f1164a5b31a39350ad46abe29b83575eb933ca6c45366989c118b6b1058a214a",
+      "sample_sha256": "1ab159fb3ab99e6a9c927ea18a96c44cfb341ec5991725b89300ed7a2996d75f",
+      "attempts": [],
+      "n": 32768,
+      "model_bytes": 8180312,
+      "contexts": 76219,
+      "transitions": 98178,
+      "max_mass_error": 1.2323475573339238e-14,
+      "arms": {
+        "uniform": {
+          "bits": 262144,
+          "correct": 0
+        },
+        "kt0": {
+          "bits": 150161.92438100112,
+          "correct": 7765
+        },
+        "kt1": {
+          "bits": 127174.62281515595,
+          "correct": 11157
+        },
+        "ppm_c": {
+          "bits": 75798.46303519426,
+          "correct": 20757
+        },
+        "ppm_d": {
+          "bits": 76964.67919792463,
+          "correct": 20772
+        },
+        "counts": {
+          "bits": 74329.30497880832,
+          "correct": 20677
+        },
+        "h": {
+          "bits": 74239.59346592402,
+          "correct": 20672
+        },
+        "theta": {
+          "bits": 74263.03626579019,
+          "correct": 20674
+        },
+        "matched": {
+          "bits": 74239.16507462155,
+          "correct": 20680
+        },
+        "ema_half": {
+          "bits": 74248.1405486915,
+          "correct": 20678
+        },
+        "share_matched": {
+          "bits": 74174.7647488304,
+          "correct": 20705,
+          "excess_bits": -64.40032579113904,
+          "bound_bits": 17
+        },
+        "share_h": {
+          "bits": 74176.32016581342,
+          "correct": 20705,
+          "excess_bits": -63.2733001105953,
+          "bound_bits": 17
+        },
+        "share_theta": {
+          "bits": 74199.59279357725,
+          "correct": 20705,
+          "excess_bits": -63.443472212937195,
+          "bound_bits": 17
+        },
+        "share_ema_half": {
+          "bits": 74179.31470522383,
+          "correct": 20704,
+          "excess_bits": -68.82584346766816,
+          "bound_bits": 17
+        },
+        "share_counts": {
+          "bits": 74241.77957487882,
+          "correct": 20706,
+          "excess_bits": -87.52540392949595,
+          "bound_bits": 16.584962500721158
+        }
+      },
+      "h_matched_mean_tv": 0.0025794367552652844,
+      "share_h_mean_weights": [
+        0.1938803200563121,
+        0.010997421926617311,
+        0.10702661254618537,
+        0.6880956454708823
+      ],
+      "matched_minus_h_bits": -0.4283913024701178
+    }
+  ]
+}
