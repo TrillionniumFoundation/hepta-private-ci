@@ -1,0 +1,22 @@
+--- draft/paid_decision.py
++++ source/paid_decision.py
+@@ -112,7 +112,9 @@
+ 
+     def _paid_query(self):
+         joint = self.joint
+-        if joint is None or joint.pending is None or set(joint.members) != {"image", "video", "decision"}:
++        if (joint is None or joint.pending is None or joint.control["phase"] != "READY"
++                or "conditional_slot" in joint.control
++                or set(joint.members) != {"image", "video", "decision"}):
+             raise ValueError("real four-member owner admission required")
+         batch_id, tickets = joint.pending
+         if (len(tickets) != 2 or tickets[0].frontier.process_id != "controller"
+@@ -145,7 +147,7 @@
+             raise ValueError("only bound past bytes after actual admission")
+         features = features_from_past(raw)
+         run = view["run"]
+-        if run["objective_digest"] != self.binding["objective_digest"] or run["closed"]:
++        if run["objective"] != self.binding["objective_digest"]:
+             raise ValueError("active frozen objective owner")
+         return PaidQuery(run_id, self.capture_id, self.past_sha256, features,
+             self.model_family_generation, self.binding["objective_digest"],
