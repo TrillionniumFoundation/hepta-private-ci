@@ -1,0 +1,71 @@
+{
+  "schema": "ndu.hia.risk-weight7.root-actual-join.v1",
+  "complete": true,
+  "job_id": "1a2c4dcd169-49c7-1c5a7",
+  "files": 41,
+  "bytes": 2457616,
+  "binary_pages": 68,
+  "metadata_calls": 99,
+  "all_source_input_before_after_equal": true,
+  "raw_rows": 43,
+  "complete_raw_pages_reconstructed": 172,
+  "raw_return_and_oracle_bindings": true,
+  "same_forward_id": "93ac48057b1bdb4cb474b03a1040ff7c7a342d41f1d69b5f5891157bf4bf9ba5",
+  "counts": {
+    "native": {
+      "by_kernel": {
+        "division": 1,
+        "residual": 1,
+        "risk_weight7": 45,
+        "scale7": 17,
+        "slope": 1
+      },
+      "image_load_attempts": 6,
+      "image_loads": 6,
+      "mprotect": 130,
+      "native_intents": 65,
+      "native_returns": 65,
+      "shim_get": 224,
+      "shim_mask": 1,
+      "shim_set": 91
+    },
+    "node": {
+      "backward_completed": 1,
+      "backward_started": 1,
+      "forward_completed": 1,
+      "forward_started": 1,
+      "hybrid_root_calls": 1,
+      "ingress_completed": 0,
+      "ingress_started": 0,
+      "leaf_calls": 22,
+      "structural_units_charged": 6363760
+    },
+    "oracle": {
+      "combined": {
+        "additions": 224,
+        "arithmetic_batches": 16,
+        "divisions": 112,
+        "identity_audits": 1,
+        "integer_tracks": 2891,
+        "kernel_checks": 39,
+        "max_bits": 1078,
+        "multiplications": 224,
+        "rne_operations": 560
+      },
+      "integer_count_scope": "explicit oracle track calls; not all Python instructions",
+      "unchanged_addmul": {
+        "binary_operations": 448,
+        "integer_bit_peak": 1078,
+        "oracle_calls": 0,
+        "roundings": 429
+      }
+    },
+    "structural_work_units": 6363760
+  },
+  "elapsed_seconds": 2.7748233359889127,
+  "root_join_attempts": 2,
+  "first_root_join_error": "Serialization key order mismatch; structural canonical comparison used on attempt 2, original scientific bytes unchanged.",
+  "independent_integer_peer_pending": true,
+  "full_domain_refinement_claimed": false,
+  "production_adoption": false
+}
