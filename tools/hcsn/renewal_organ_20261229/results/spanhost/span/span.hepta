@@ -1,0 +1,102 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_span
+fn span(src:readbuf,w:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(src:readbuf,w:readbuf,dst:mutbuf)
+  nx:usize = buffer.len(src)
+  nw:usize = buffer.len(w)
+  ny:usize = buffer.len(dst)
+  empty:usize = const() {"value":0}
+  spanbytes:usize = const() {"value":24}
+  total:usize = const() {"value":5296}
+  rem:usize = int.rem.checked(nx,spanbytes)
+  rows:bool = compare.eq(rem,empty)
+  enough:bool = compare.gt(nx,empty)
+  weights:bool = compare.eq(nw,total)
+  shape:bool = compare.eq(ny,nx)
+  aa:bool = bool.and(weights,enough)
+  ab:bool = bool.and(rows,shape)
+  ok:bool = bool.and(aa,ab)
+  branch ok init(src,w,dst,empty) bad()
+block init(ix:readbuf,iw:readbuf,iy:mutbuf,zero:usize)
+  stride:usize = const() {"value":8}
+  b0:u64 = buffer.load.u64.le(iy,zero)
+  r0:u64 = buffer.load.u64.le(iy,stride)
+  hi0:u64 = buffer.load.u64.le(iw,zero)
+  lo0:u64 = buffer.load.u64.le(iw,stride)
+  jump read(ix,iw,iy,zero,b0,r0,hi0,lo0)
+block read(s:readbuf,v:readbuf,o:mutbuf,i:usize,b:u64,r:u64,hi:u64,lo:u64)
+  step:usize = const() {"value":8}
+  i1:usize = int.add.checked(i,step)
+  i2:usize = int.add.checked(i1,step)
+  next:usize = int.add.checked(i2,step)
+  gap:u64 = buffer.load.u64.le(s,i)
+  code:u64 = buffer.load.u64.le(s,i1)
+  neg:u64 = buffer.load.u64.le(s,i2)
+  nil:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  three:u64 = const() {"value":3}
+  cap:u64 = const() {"value":32}
+  bound:u64 = const() {"value":275152784850}
+  up:bool = compare.le(code,three)
+  nz:bool = compare.le(neg,one)
+  topb:bool = compare.le(b,bound)
+  topr:bool = compare.le(r,bound)
+  tagok:bool = bool.and(up,nz)
+  rangeok:bool = bool.and(topb,topr)
+  valid:bool = bool.and(tagok,rangeok)
+  denied:bool = compare.eq(neg,one)
+  used:u64 = select(denied,nil,code)
+  longgap:bool = compare.gt(gap,cap)
+  delta:u64 = select(longgap,cap,gap)
+  branch valid eval(s,v,o,i,i1,i2,next,b,r,hi,lo,used,delta) bad()
+block eval(x:readbuf,p:readbuf,y:mutbuf,j:usize,j1:usize,j2:usize,k:usize,z:u64,h:u64,high:u64,low:u64,op:u64,d:u64)
+  head:usize = const() {"value":16}
+  pitch:usize = const() {"value":40}
+  rowlen:usize = const() {"value":33}
+  delta8:usize = const() {"value":8}
+  di:usize = int.cast(d) {"mode":"wrap"}
+  stat:usize = int.cast(op) {"mode":"wrap"}
+  base:usize = int.mul.checked(stat,rowlen)
+  table:usize = int.add.checked(base,di)
+  off:usize = int.mul.checked(table,pitch)
+  a0:usize = int.add.checked(head,off)
+  a1:usize = int.add.checked(a0,delta8)
+  a2:usize = int.add.checked(a1,delta8)
+  a3:usize = int.add.checked(a2,delta8)
+  a4:usize = int.add.checked(a3,delta8)
+  db:u64 = buffer.load.u64.le(p,a0)
+  g:u64 = buffer.load.u64.le(p,a1)
+  rb:u64 = buffer.load.u64.le(p,a2)
+  da:u64 = buffer.load.u64.le(p,a3)
+  ra:u64 = buffer.load.u64.le(p,a4)
+  q38:u64 = const() {"value":274877906944}
+  q24:u64 = const() {"value":16777216}
+  bz:u64 = int.mul.checked(z,db)
+  bh:u64 = int.mul.checked(h,g)
+  bc:u64 = int.mul.checked(rb,q38)
+  sub:u64 = int.add.checked(bz,bh)
+  sum:u64 = int.add.checked(sub,bc)
+  newb:u64 = int.div.checked(sum,q24)
+  ar:u64 = int.mul.checked(h,da)
+  ac:u64 = int.mul.checked(ra,q38)
+  accum:u64 = int.add.checked(ar,ac)
+  newr:u64 = int.div.checked(accum,q24)
+  zeroout:u64 = const() {"value":0}
+  oneout:u64 = const() {"value":1}
+  twoout:u64 = const() {"value":2}
+  pos:bool = compare.gt(newb,high)
+  minus:bool = compare.lt(newb,low)
+  rest:u64 = select(minus,twoout,zeroout)
+  answer:u64 = select(pos,oneout,rest)
+  _ = buffer.store.u64.le(y,j,newb)
+  _ = buffer.store.u64.le(y,j1,newr)
+  _ = buffer.store.u64.le(y,j2,answer)
+  end:usize = buffer.len(x)
+  more:bool = compare.lt(k,end)
+  branch more read(x,p,y,k,newb,newr,high,low) done()
+block bad()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+block done()
+  accept:u32 = const() {"value":0}
+  ret(accept)
+end
