@@ -1,0 +1,43 @@
+{
+  "host": "ai395",
+  "executable": "/home/qq/c072-wsp-laya-cpu-20261229-v1/venv/bin/python",
+  "args": [
+    "-I",
+    "-B",
+    "/home/qq/c072-wsp-laya-cpu-20261229-v1/run_full_forward_cpu_v2.py",
+    "--payload",
+    "/home/qq/c072-wsp-laya-cpu-20261229-v1/PRIVATE_FORWARD_PAYLOAD.tar.gz",
+    "--base",
+    "/home/qq/c072-wsp-laya-cpu-20261229-v1/public_base",
+    "--protocol",
+    "/home/qq/c072-wsp-laya-cpu-20261229-v1/PROTOCOL.full_forward_v2.json",
+    "--protocol-sha256",
+    "2f13472b9dfe2212b3e8519e8ee3b09fbf93c84f3a3de27a29a24b9c2e96c9a1",
+    "--lock",
+    "/home/qq/c072-wsp-laya-cpu-20261229-v1/dependency_lock_v2/LOCK.json",
+    "--probe",
+    "/home/qq/c072-wsp-laya-cpu-20261229-v1/dependency_import_probe_v2/RESULT.json",
+    "--prior-native-result",
+    "/home/qq/c072-wsp-laya-cpu-20261229-v1/prior_native_cached_price_result.public.json",
+    "--output",
+    "/home/qq/c072-wsp-laya-cpu-20261229-v1/science_output_v2"
+  ],
+  "cwd": "/home/qq/c072-wsp-laya-cpu-20261229-v1",
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "HIP_VISIBLE_DEVICES": "-1",
+    "ROCR_VISIBLE_DEVICES": "-1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "USE_TF": "0"
+  },
+  "idempotency_key": "wsp-c072-laya-three-rows-six-configs-full-cpu-v2",
+  "timeout_seconds": 600,
+  "memory_max_bytes": 8589934592,
+  "cpu_quota_percent": 100,
+  "nice": 15
+}

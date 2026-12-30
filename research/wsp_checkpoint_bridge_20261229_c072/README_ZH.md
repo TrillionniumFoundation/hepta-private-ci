@@ -28,11 +28,13 @@ PRICE 训练目标是未来 300 秒 midprice 的七分类交叉熵。ACT 表示 
 
 现场采样时梯度 worker 为 0，训练/评价守护进程存活，累计完成作业为 114。已有记录显示每个作业从固定 parent 开始并重置优化器，连续继承限于作业内四个 epoch；不能把完成作业计数解释为一条持续累积的训练轨迹。完整现场身份与限制见 [Checkpoint 报告](checkpoint_ablation/CHECKPOINT_REPORT_ZH.md)。
 
+[末次只读观察](final_pocket4_status/)窗口为纽约时间2026-12-29 23:32:10–23:32:16。调度器仍为RUNNING0、ADMITTED0、COMPLETED114、FAILED2，报告因可用内存不足8GiB与内存压力处于HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE；评价worker为0、promotion为false。当前child完整SHA及manifest均与本轮固定对象相同。两份状态非原子读取，旧NO_FORWARD_TRIAL不是此次新质量拒绝。
+
 历史 parent adapter SHA-256：`52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73`。
 
 实际 child adapter SHA-256：`94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0`。
 
-基座文件约 643.8 MB；本次实验只在 pocket4 读取固定工件、有限激活与头层，不为每个候选重跑完整编码器。原基座、adapter、特征及候选 manifest 的完整摘要在 [实际运行回执](checkpoint_ablation/RESULT.public.json) 中。
+基座文件约 643.8 MB；原116臂诊断在 pocket4 读取固定工件、有限激活与头层，不为每个候选重跑完整编码器。后续单独声明的完整CPU矩阵在AI MAX执行6次encoder，见下节，其输入和调用数独立保存。原基座、adapter、特征及候选 manifest 的完整摘要在 [实际运行回执](checkpoint_ablation/RESULT.public.json) 中。
 
 独立补充的 [身份绑定审计](checkpoint_ablation/BINDING_AUDIT.public.json) 完成 458 项检查：父子 scorer.1/scorer.3 的 A/B 与捕获字节一致，固定层范数通过，32 个标签与原始训练集重建及 forward receipts 一致。它没有重新执行 tokenizer 或完整候选网络，也没有把身份一致扩展为标签语义或新收益证明。第一次审计脚本遇到 manifest 字段 KeyError 的原失败版本与回执保留。
 
@@ -169,6 +171,18 @@ R_3\|h_{p,j}-h_{p,y}\|+
 F64 目标最大误差为 3.1033×10⁻¹⁰。隔离写回 F32 后，在原 capture h3 上的实际 Torch head-only 重放为 32/32，CE 为 1.164115372；但 F32 中心化输出误差为 0.02657645，超过预声明 10⁻³ 数值门。实际头层位移为原预算上限的 **192,056,075 倍**，全局为 **8,160,967 倍**，候选明确 `REJECTED_ORIGINAL_PARENT_BUDGET`，未晋级。
 
 这个代价只属于“拟合指定中心化 logit 数值”的最小有效改变量；它不是所有分类翻转所需的最低代价。32/32 只来自旧 h3 的 head-only 路径，没有为巨幅读出重算 h1→GELU→h3；之前小候选的缓存 PRICE 资格不能移用。结果将历史插值容量、数值稳定性和原预算可达性三个问题分开，不能推导泛化或收益改善。原字节和 CPU baseline 恢复通过，SVD 一次约 0.019 秒、总 wall 约 1.907 秒，没有优化器步骤、GPU、新观察或生产写入。详见 [容量诊断与独立审查](linear_capacity_diagnostic/LINEAR_CAPACITY_ZH.md)。
+
+### 完整原模型的encoder、PRICE与ACT
+
+[固定完整CPU回放](full_forward_cpu_v2/) 已完成：使用原32行中的0/15/31，原顺序及预先固定的循环顺序各一次；所有七个完整option token spans、指令/状态及原输入摘要先行验证。实际6次未修改原child完整forward，复用各自同次上游执行其他五配置，共6encoder、30下游、36PRICE、36ACT。所有候选/样本/seed在执行前固定，未增加拟合或独立观察。
+
+六配置在两个顺序分别均0/3。child原/循环CE为2.943302246/3.272840012，无保护直接解2.919448832/3.240706055，无保护normalized-SGD seed0为2.919447460/3.240709553。原语义预测[0,5,0]变为[2,2,0]，标签[3,3,1]；2/3语义argmax变化，三个位置argmax均变化。这是在具体输入上观察到顺序敏感性，并非纯位置或文本成因的识别。
+
+四个A3编辑在六输入上的24次比较均改变PRICE→ACT统计量，其中8次ACT logits字节改变、最大差0.000244140625；36次ACT选择均为0。两logit差约2566.73–2681.19，FP64 softmax数值均[1,0]。没有同源ACT真值，此处观察的是模型输出饱和与依赖，不能推断最终下单、ACT正确率或NDU改善。
+
+唯一此次包含的原保护锚为index0原顺序；两保护候选漂移3.0654e−7和1.7030e−7，均通过2e−6门。其他非锚或新顺序不属于原保护域。六配置当前CPU原parent预算通过，共享冻结参数摘要不变，原child因子恢复；原顺序六个历史parent/child argmax一致。历史h1/h3/logit最大差分别约9.060e−6/4.578e−5/1.222e−5，未声明GPU逐位重现，旧h1可达性界不直接转移到新上游。
+
+结果SHA `ec60840822dc3e0e762f645cb7ea01419332dd1148bc0cb5b86576511c8678bf`。wall17.1933秒、CPU15.2101秒，cgroup峰值2,734,645,248 B / 8GiB，OOM和max事件均0。132个新激活数组保留在私有任务输出；公开结果与两份独立源码/结果审查不含私有张量。完整交易策略、新市场标签及收益评价仍需另行完成。
 
 ## 4. 最新文献与实际复现
 
