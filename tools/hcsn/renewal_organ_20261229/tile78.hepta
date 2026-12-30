@@ -1,0 +1,106 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_entity_edit
+fn tile78(src:readbuf,tags:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(open)
+block open(src:readbuf,tags:readbuf,dst:mutbuf)
+  sz:usize = buffer.len(src)
+  ns:usize = buffer.len(tags)
+  nd:usize = buffer.len(dst)
+  record:usize = const() {"value":672}
+  row:usize = const() {"value":624}
+  width:usize = const() {"value":638976}
+  limit:usize = const() {"value":344064}
+  nil:usize = const() {"value":0}
+  rest:usize = int.rem.checked(sz,record)
+  a:bool = compare.gt(sz,nil)
+  b:bool = compare.le(sz,limit)
+  c:bool = compare.eq(rest,nil)
+  d:bool = compare.eq(ns,row)
+  e:bool = compare.eq(nd,width)
+  f:bool = bool.and(a,b)
+  g:bool = bool.and(c,d)
+  h:bool = bool.and(f,g)
+  ok:bool = bool.and(h,e)
+  branch ok start(src,tags,dst,nil) bad()
+block start(x:readbuf,t:readbuf,y:mutbuf,i:usize)
+  step:usize = const() {"value":8}
+  p1:usize = int.add.checked(i,step)
+  p2:usize = int.add.checked(p1,step)
+  p3:usize = int.add.checked(p2,step)
+  p4:usize = int.add.checked(p3,step)
+  p5:usize = int.add.checked(p4,step)
+  p6:usize = int.add.checked(p5,step)
+  addr:u64 = buffer.load.u64.le(x,i)
+  prior:u64 = buffer.load.u64.le(x,p1)
+  oldpos:u64 = buffer.load.u64.le(x,p2)
+  here:u64 = buffer.load.u64.le(x,p3)
+  edge:u64 = buffer.load.u64.le(x,p4)
+  live:u64 = buffer.load.u64.le(x,p5)
+  size:u64 = const() {"value":1024}
+  n:u64 = const() {"value":16}
+  cap:u64 = const() {"value":288230376151711744}
+  head:u64 = const() {"value":562949953421312}
+  a0:bool = compare.lt(addr,size)
+  b0:bool = compare.lt(prior,cap)
+  c0:bool = compare.lt(oldpos,n)
+  d0:bool = compare.lt(here,n)
+  e0:bool = compare.lt(edge,cap)
+  f0:bool = compare.lt(live,head)
+  ab:bool = bool.and(a0,b0)
+  cd:bool = bool.and(c0,d0)
+  ef:bool = bool.and(e0,f0)
+  abcd:bool = bool.and(ab,cd)
+  admitted:bool = bool.and(abcd,ef)
+  branch admitted begin(x,t,y,p6,addr,prior,oldpos,here,edge,live) bad()
+block begin(q:readbuf,r:readbuf,s:mutbuf,j:usize,z:u64,v:u64,o:u64,l:u64,bx:u64,m:u64)
+  base:usize = int.cast(z) {"mode":"wrap"}
+  pitch:usize = buffer.len(r)
+  offset:usize = int.mul.checked(base,pitch)
+  clear:usize = const() {"value":0}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  earlier:bool = compare.lt(l,o)
+  epsilon:u64 = select(earlier,one,zero)
+  threshold:u64 = int.add.checked(v,epsilon)
+  jump scan(q,r,s,j,clear,offset,threshold,bx,m)
+block scan(data:readbuf,roles:readbuf,bank:mutbuf,u:usize,k:usize,ix:usize,goal:u64,price:u64,domain:u64)
+  dist:u64 = buffer.load.u64.le(data,u)
+  tag:u64 = buffer.load.u64.le(roles,k)
+  old:u64 = buffer.load.u64.le(bank,ix)
+  maxd:u64 = const() {"value":288230376151711744}
+  maxt:u64 = const() {"value":562949953421312}
+  okd:bool = compare.le(dist,maxd)
+  okt:bool = compare.lt(tag,maxt)
+  okw:bool = compare.le(old,maxd)
+  okdt:bool = bool.and(okd,okt)
+  pass:bool = bool.and(okdt,okw)
+  zeros:u64 = const() {"value":0}
+  bounded:u64 = select(pass,dist,zeros)
+  proposed:u64 = int.add.checked(price,bounded)
+  overlap:u64 = bit.and(domain,tag)
+  match:bool = compare.gt(overlap,zeros)
+  wins:bool = compare.gt(goal,proposed)
+  need:bool = bool.and(match,wins)
+  anchor:u64 = select(need,goal,proposed)
+  diff:u64 = int.sub.checked(anchor,proposed)
+  update:bool = compare.gt(diff,old)
+  next:u64 = select(update,diff,old)
+  branch pass write(data,roles,bank,u,k,ix,goal,price,domain,next) bad()
+block write(buf:readbuf,classes:readbuf,tile:mutbuf,u1:usize,k1:usize,ix1:usize,g1:u64,p01:u64,d01:u64,w1:u64)
+  _ = buffer.store.u64.le(tile,ix1,w1)
+  skip:usize = const() {"value":8}
+  u2:usize = int.add.checked(u1,skip)
+  k2:usize = int.add.checked(k1,skip)
+  ix2:usize = int.add.checked(ix1,skip)
+  stop:usize = buffer.len(classes)
+  more:bool = compare.lt(k2,stop)
+  branch more scan(buf,classes,tile,u2,k2,ix2,g1,p01,d01) check(buf,classes,tile,u2)
+block check(q2:readbuf,r2:readbuf,s2:mutbuf,j2:usize)
+  end:usize = buffer.len(q2)
+  again:bool = compare.lt(j2,end)
+  branch again start(q2,r2,s2,j2) done()
+block bad()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+block done()
+  good:u32 = const() {"value":0}
+  ret(good)
+end
