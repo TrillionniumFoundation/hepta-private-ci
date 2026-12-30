@@ -1,9 +1,5 @@
 # 两位置记忆在桌面与受控 Android 宿主的原生验证
 
-## 验证范围
-
-本次桌面运行成功，Android 部分只确认专用模拟器配置、编译和独立验包。第一次暂存请求在解析载荷时失败，未进入安装阶段。随后 H 隧道失联，重试任务没有返回可核验的执行状态，不能确认是否安装、点击、卸载。下文涉及 Android 运行步骤均为待验证的实验设计。此包含已传回的桌面合成输入、桌面参考收据、平台构建收据和独立复核代码。桌面详细运行日志与控件图尚留在隔离环境，另附聚合摘要。没有设备操作完成的主张。
-
 ## 可见任务
 
 任务是用 15 条合成位置和等待事件回答钥匙最后在哪里。观察地点限定抽屉、托盘，另有未确认。词义来自原 ProcessField 英文角色和位置读出，只支持约定的短句、十进制间隔、Wait.、Clear. 和 Not 前缀。间隔是离散步数，未映射到真实秒数。宿主把单句地点映射到 A/B，负号和间隔交给数值内核。最后一步没有地点。默认对照和撤回态只展示该步直接证据。选择新读出后展示经过受控延时记忆的结果。没有把稿件、服务操作、用户授权或自由语言理解加入任务。
@@ -20,7 +16,7 @@ Swing 通过 JTextArea 读取文本和 JButton.doClick 触发，Droidloom 通过
 
 ## 观测与限制
 
-桌面端以 20 个独立 JVM 验证预设流程，11 个应接受，9 个应拒绝。最后一步的当前证据未给新地点，启用时序记忆后回答抽屉，撤回后恢复未确认。span_reference.json 内为程序在全部断言通过后输出的对照摘要，span_desktop.json 在宿主的 SHA256 为 76e254956029537c94165c1d179d74577a5f53673592be547195a5a5d6674ffe，未从断连宿主回收此明细。span_platform.json 由已收回的构建输出逐键重编码并复核原始摘要。
+桌面端以 20 个独立 JVM 验证预设流程，11 个接受、9 个拒绝。Droidloom 专用 Android 模拟器有 12 次应用内自测，5 次接受、7 次拒绝，12 个公共操作的代号、实验控制与回执摘要均和桌面相同。五次有效显示依次是位置未确认、抽屉、抽屉、位置未确认、位置未确认。另有 17 个不同桌面控件帧摘要、10 个模拟器控件帧摘要。桌面冷 JVM 中位 526.7365 毫秒，模拟器 am instrument 中位 153.690 毫秒、最大 646.209 毫秒，实验全流程约 5.654 秒。首次暂存未能读取载荷，后续上一次启动遇到连接中断。恢复 H 后用原始幂等任务键核对同一作业，未另开新的安装尝试。按原作业回执核验零权限、APK 身份、卸载完成和清理检查。没有触及其他应用或账号。
 
 检验对照覆盖当前证据不足、显式否定、重复初始化、重复选择、变更输入、未知地点和迟到操作。桌面额外检查截断权重、损坏收据和两种地点边界。标签按自身字符串核验，图像只核验可见控件确实绘制，不用于独立 OCR。输出关联的是构造的受控语义，不能外推到陌生文本或设备任务正确率。两平台时延的测量边界不同，桌面计独立 JVM 启动与计算，Android 计 am instrument 进程往返，未把安装耗时摊为推理耗时。
 
@@ -31,4 +27,4 @@ Swing 通过 JTextArea 读取文本和 JButton.doClick 触发，Droidloom 通过
 1. 取得上述 Git 版本的 HIA Python 模块目录 DEPS（其下有 hepta 子包）和包含 core_small.py、mq_synapse.py 的 CORE。运行 python3 -I -B span_platform.py DEPS CORE，在受控目录重建 span.bin 和两端的原生库。Linux x86_64 使用 GNU ld 2.42、JDK、cc、Python 3.12、NumPy 1.26.4。Android 配置 SDK、NDK 及 build-tools/35.0.1。
 2. 运行 python3 -I -B span_native_build.py，然后 python3 -I -B span_desktop.py。进程接口为 java -Djava.awt.headless=true -Djava.library.path=. -cp classes org.hepta.gate.SpanSwing process_gates.bin span.bin span_fixture.txt PRIVATE OP，其中 PRIVATE 必须是自有空目录，按 init、select、retain、undo、reopen 逐次调用。
 3. Android 测试包通过 span_apk_build.build(Path("process_gates.bin").resolve(),Path("span_lab.apk")) 构建，并将返回字典写入 span_build_receipt.json。随机包名及临时证书使 APK 每次不同，须核对本次构建的 SHA256。仅限明确获准的专用 Droidloom。将这两文件与 span_probe.py、span_reference.json、span_fixture.txt 放于该专用宿主的新私有目录，在该目录执行 python3 -I -B span_probe.py。必须只有一台就绪实例，ro.hardware=droidloom、ro.product.model=Droidloom、ABI=x86_64、API=37 一致。只安装随机唯一、无权限、禁备份、testOnly 的自有包，拒绝覆盖，逐次核验包摘要，最后卸载核对。禁止使用个人手机和其他设备。
-4. 取得完整的桌面与模拟器回执后，可在同一目录运行 python3 -I -B span_review.py，不调用任何设备。此工具要求 span_phone.json 与 span_desktop.json，目前未提供这两文件。画面摘要可能随宿主字体和布局变化。合成图可通过第 2 步重新生成。
+4. 仅核对已交付聚合需在本包目录运行 python3 -I -B span_review.py，不调用任何设备。画面摘要可能随宿主字体和布局变化。合成图可通过第 2 步重新生成。
