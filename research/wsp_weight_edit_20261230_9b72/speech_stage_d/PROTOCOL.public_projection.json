@@ -1,0 +1,368 @@
+{
+  "is_original_execution_protocol": false,
+  "original_protocol_bytes": 17529,
+  "original_protocol_sha256": "84fdedb48f79d3ca0fecabb0a8168115fa42bec9d932975bf808256fe7dfcec0",
+  "protocol": {
+    "arm_order": [
+      "original_mean",
+      "original_ndu",
+      "context_mean",
+      "context_ndu"
+    ],
+    "bridge_private_directory": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/output/private",
+    "bridge_protocol": {
+      "bytes": 3498,
+      "file": "PROTOCOL.declared.public.json",
+      "label": "bridge_protocol",
+      "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/PROTOCOL.declared.public.json",
+      "sha256": "f60cf14145560fe9b5b127100c4e27baf5d3a9181f87ddae84681202dec5a330"
+    },
+    "bridge_result": {
+      "bytes": 14222,
+      "file": "RESULT.original.json",
+      "label": "bridge_result",
+      "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/output/RESULT.public.json",
+      "sha256": "830efc7bb9fba93ba14fdbf382e9cc29639c4e0167ea1388bdcd194aac48abb3"
+    },
+    "datasets": {
+      "lineage_unseen": {
+        "exposure": "unseen_by_current_four_checkpoint_lineage_but_previously_exposed_in_other_project_research",
+        "lengths": {
+          "bytes": 256,
+          "label": "lineage_unseen/lengths",
+          "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-stage-d-20261230-v1/private_inputs/speech.lineage_unseen.valid.u32le",
+          "sha256": "e999cdeac835fc9e84f1c65bf9e13f910f40e563527110d715e9d2766aff20a9"
+        },
+        "pcm": {
+          "bytes": 524288,
+          "label": "lineage_unseen/pcm",
+          "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-stage-d-20261230-v1/private_inputs/speech.lineage_unseen.s16le",
+          "sha256": "378a9d7becdda19c9687e3702f493aef109086054392b96c6527257e12b3afc2"
+        }
+      },
+      "test": {
+        "exposure": "original_previously_exposed_development",
+        "lengths": {
+          "bytes": 256,
+          "label": "test/lengths",
+          "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_actual_rog_v1/global_ndu_training_work/private_inputs/speech.test.valid.u32le",
+          "sha256": "db41f662b71428ac10eb45185cae0af13e1586db477b1538a723218f0a3ed55c"
+        },
+        "pcm": {
+          "bytes": 524288,
+          "label": "test/pcm",
+          "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_actual_rog_v1/global_ndu_training_work/private_inputs/speech.test.s16le",
+          "sha256": "69ef40323b7b136057e7c3ed43548c665275094205400417424cd215003b0087"
+        }
+      },
+      "validation": {
+        "exposure": "original_previously_exposed_development",
+        "lengths": {
+          "bytes": 256,
+          "label": "validation/lengths",
+          "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_actual_rog_v1/global_ndu_training_work/private_inputs/speech.validation.valid.u32le",
+          "sha256": "4e9d38fd458fd8e2e93c26e93f81c275cad8c79599025f214bc0f56eb34d20e4"
+        },
+        "pcm": {
+          "bytes": 524288,
+          "label": "validation/pcm",
+          "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_actual_rog_v1/global_ndu_training_work/private_inputs/speech.validation.s16le",
+          "sha256": "cebdf5da1eb9d5bf4064835d51de3e93f326790d2a686e2d2057f066724f8ac3"
+        }
+      }
+    },
+    "expected_output_directory": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-stage-d-20261230-v1/output",
+    "expected_task_directory": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-stage-d-20261230-v1",
+    "failure_policy": "Fail and preserve partial results; restore original in-memory parameters. Never replace original checkpoints, retry science, reselect k, or relabel exposed inputs.",
+    "holdout_rule": {
+      "bytes": 1127,
+      "file": "HOLDOUT_RULE.declared.json",
+      "label": "lineage_rule",
+      "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-stage-d-20261230-v1/HOLDOUT_RULE.declared.json",
+      "sha256": "decab4d5943c39d250271f344769a64d613fa22af75b57ae6aa4f6f2cf0d31e2"
+    },
+    "lineage_manifest": {
+      "bytes": 42455,
+      "file": "MANIFEST.private.json",
+      "label": "lineage_manifest",
+      "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-stage-d-20261230-v1/private_inputs/MANIFEST.private.json",
+      "sha256": "e83e097c75314e567fd91958f8bcfa15af33fa07ff09697f77e73e4e7667c88c"
+    },
+    "matrix": {
+      "CURRENT_loads": 4,
+      "backward_calls": 0,
+      "complete_predictor_batches": 672,
+      "edits_and_restores": 12,
+      "k_reselection": false,
+      "methods": [
+        "unchanged",
+        "direct_B",
+        "projected_gradient_512",
+        "zero_endpoint"
+      ],
+      "native_payload_words_per_candidate": 266240,
+      "restore_batches": 288,
+      "splits": [
+        "validation",
+        "test",
+        "lineage_unseen"
+      ],
+      "weight_scaling_calls": 0
+    },
+    "quality": {
+      "all_restore_output_bit_identity": true,
+      "criterion": "Q128 enclosure of F difference on actual observed binary64 terminal Y words",
+      "input_task_law": "half frozen image marginal and half actual speech rows, 64 atoms each",
+      "lineage_only_image_anchor": "original exposed TEST image Y, no semantic pairing",
+      "no_op_original_development_Y_MSE_bit_identity": true,
+      "production_eligible": false,
+      "upstream_h_unchanged": true
+    },
+    "read_only_inputs": [
+      {
+        "bytes": 524288,
+        "label": "validation/pcm",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_actual_rog_v1/global_ndu_training_work/private_inputs/speech.validation.s16le",
+        "sha256": "cebdf5da1eb9d5bf4064835d51de3e93f326790d2a686e2d2057f066724f8ac3"
+      },
+      {
+        "bytes": 256,
+        "label": "validation/lengths",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_actual_rog_v1/global_ndu_training_work/private_inputs/speech.validation.valid.u32le",
+        "sha256": "4e9d38fd458fd8e2e93c26e93f81c275cad8c79599025f214bc0f56eb34d20e4"
+      },
+      {
+        "bytes": 524288,
+        "label": "test/pcm",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_actual_rog_v1/global_ndu_training_work/private_inputs/speech.test.s16le",
+        "sha256": "69ef40323b7b136057e7c3ed43548c665275094205400417424cd215003b0087"
+      },
+      {
+        "bytes": 256,
+        "label": "test/lengths",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_actual_rog_v1/global_ndu_training_work/private_inputs/speech.test.valid.u32le",
+        "sha256": "db41f662b71428ac10eb45185cae0af13e1586db477b1538a723218f0a3ed55c"
+      },
+      {
+        "bytes": 524288,
+        "label": "lineage_unseen/pcm",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-stage-d-20261230-v1/private_inputs/speech.lineage_unseen.s16le",
+        "sha256": "378a9d7becdda19c9687e3702f493aef109086054392b96c6527257e12b3afc2"
+      },
+      {
+        "bytes": 256,
+        "label": "lineage_unseen/lengths",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-stage-d-20261230-v1/private_inputs/speech.lineage_unseen.valid.u32le",
+        "sha256": "e999cdeac835fc9e84f1c65bf9e13f910f40e563527110d715e9d2766aff20a9"
+      },
+      {
+        "bytes": 201173,
+        "file": "RESULT.original.json",
+        "label": "stage_C_result",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-parameter-stage-c-20261230-v1/output/RESULT.public.json",
+        "sha256": "99228ee260d9053a4627190ff0458946155fe0b302feec7f9469aa8d5fd817bf"
+      },
+      {
+        "bytes": 4699,
+        "file": "PROTOCOL.declared.public.json",
+        "label": "stage_C_protocol",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-parameter-stage-c-20261230-v1/PROTOCOL.declared.public.json",
+        "sha256": "14fc2d0369aa4f908f2a2e913b3d25c5cf801fdeb7f29834b31d44aee24c419e"
+      },
+      {
+        "bytes": 14222,
+        "file": "RESULT.original.json",
+        "label": "bridge_result",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/output/RESULT.public.json",
+        "sha256": "830efc7bb9fba93ba14fdbf382e9cc29639c4e0167ea1388bdcd194aac48abb3"
+      },
+      {
+        "bytes": 3498,
+        "file": "PROTOCOL.declared.public.json",
+        "label": "bridge_protocol",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/PROTOCOL.declared.public.json",
+        "sha256": "f60cf14145560fe9b5b127100c4e27baf5d3a9181f87ddae84681202dec5a330"
+      },
+      {
+        "bytes": 42455,
+        "file": "MANIFEST.private.json",
+        "label": "lineage_manifest",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-stage-d-20261230-v1/private_inputs/MANIFEST.private.json",
+        "sha256": "e83e097c75314e567fd91958f8bcfa15af33fa07ff09697f77e73e4e7667c88c"
+      },
+      {
+        "bytes": 1127,
+        "file": "HOLDOUT_RULE.declared.json",
+        "label": "lineage_rule",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-stage-d-20261230-v1/HOLDOUT_RULE.declared.json",
+        "sha256": "decab4d5943c39d250271f344769a64d613fa22af75b57ae6aa4f6f2cf0d31e2"
+      },
+      {
+        "bytes": 2129920,
+        "file": "original_mean.direct_B.f64le",
+        "label": "native/original_mean.direct_B.f64le",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/output/private/original_mean.direct_B.f64le",
+        "sha256": "85e8e82883ca467bc4d89b7f8b5eb3813fc36c90810195951b1ea013e96b694c"
+      },
+      {
+        "bytes": 2129920,
+        "file": "original_mean.projected_gradient_512.f64le",
+        "label": "native/original_mean.projected_gradient_512.f64le",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/output/private/original_mean.projected_gradient_512.f64le",
+        "sha256": "b2f90ebf6801bb760ecff955caa8933be9fc98c6ae29d69266b8913f877b0adf"
+      },
+      {
+        "bytes": 2129920,
+        "file": "original_mean.zero_endpoint.f64le",
+        "label": "native/original_mean.zero_endpoint.f64le",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/output/private/original_mean.zero_endpoint.f64le",
+        "sha256": "2e2860a1b00c20c4c80936db454e5847e94fb763ac911280e0764e16151ec200"
+      },
+      {
+        "bytes": 2129920,
+        "file": "original_ndu.direct_B.f64le",
+        "label": "native/original_ndu.direct_B.f64le",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/output/private/original_ndu.direct_B.f64le",
+        "sha256": "df6140e1c433af7ba4cd3560ed6f58f7613b2c7f24ec8f5b5c58299602c63b12"
+      },
+      {
+        "bytes": 2129920,
+        "file": "original_ndu.projected_gradient_512.f64le",
+        "label": "native/original_ndu.projected_gradient_512.f64le",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/output/private/original_ndu.projected_gradient_512.f64le",
+        "sha256": "55d18051bbe48e1b6e2d8863c788320fe0d13d3eb167635c30b75a03a3b2483f"
+      },
+      {
+        "bytes": 2129920,
+        "file": "original_ndu.zero_endpoint.f64le",
+        "label": "native/original_ndu.zero_endpoint.f64le",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/output/private/original_ndu.zero_endpoint.f64le",
+        "sha256": "2e2860a1b00c20c4c80936db454e5847e94fb763ac911280e0764e16151ec200"
+      },
+      {
+        "bytes": 2129920,
+        "file": "context_mean.direct_B.f64le",
+        "label": "native/context_mean.direct_B.f64le",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/output/private/context_mean.direct_B.f64le",
+        "sha256": "87477dd2b609826f4adda1f1df7002add269659755ebfb5bc15a5030072b2bc6"
+      },
+      {
+        "bytes": 2129920,
+        "file": "context_mean.projected_gradient_512.f64le",
+        "label": "native/context_mean.projected_gradient_512.f64le",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/output/private/context_mean.projected_gradient_512.f64le",
+        "sha256": "458c948f5aae791553b468a1b85ae85d100cdd01aafa9438e1bad440103af00e"
+      },
+      {
+        "bytes": 2129920,
+        "file": "context_mean.zero_endpoint.f64le",
+        "label": "native/context_mean.zero_endpoint.f64le",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/output/private/context_mean.zero_endpoint.f64le",
+        "sha256": "3d3e68e6e22cd69fcad4d028c35b0f03eb9d4ba396e9c860d00db08a1b47a56c"
+      },
+      {
+        "bytes": 2129920,
+        "file": "context_ndu.direct_B.f64le",
+        "label": "native/context_ndu.direct_B.f64le",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/output/private/context_ndu.direct_B.f64le",
+        "sha256": "56b75bfa5b7adc67bae272e1bfa91b38af1caac73766bc50e31649682c2a3b6a"
+      },
+      {
+        "bytes": 2129920,
+        "file": "context_ndu.projected_gradient_512.f64le",
+        "label": "native/context_ndu.projected_gradient_512.f64le",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/output/private/context_ndu.projected_gradient_512.f64le",
+        "sha256": "ec0e3f6c49ea5259a98c1277dea8d789ef8b7fad0143305ad313455d84352ece"
+      },
+      {
+        "bytes": 2129920,
+        "file": "context_ndu.zero_endpoint.f64le",
+        "label": "native/context_ndu.zero_endpoint.f64le",
+        "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-hia-native-bridge-20261230-v1/output/private/context_ndu.zero_endpoint.f64le",
+        "sha256": "3d3e68e6e22cd69fcad4d028c35b0f03eb9d4ba396e9c860d00db08a1b47a56c"
+      }
+    ],
+    "resources": {
+      "cpu_affinity": [
+        0
+      ],
+      "cpu_quota_percent": 100,
+      "external_timeout_seconds": 180,
+      "internal_deadline_seconds": 150,
+      "memory_max_bytes": 2147483648,
+      "nice": 15
+    },
+    "schema": "hepta.speech-stage-d.protocol.v1",
+    "scope": "Frozen C scalar choices; old validation/test exposed development plus lineage-only unseen, project-exposed 64 speech rows. No pristine holdout or semantic intelligibility claim.",
+    "sources": [
+      {
+        "bytes": 6766,
+        "file": "capture_io.py",
+        "sha256": "2988956384ade9ab15f6712fa928c385625dbe0cec040693b790be6c4167d66e"
+      },
+      {
+        "bytes": 13469,
+        "file": "capture_models.py",
+        "sha256": "eb7da0cf9ed887927d9f54740b6517c676c2bbb3093146de93462d1a373941c5"
+      },
+      {
+        "bytes": 2278,
+        "file": "capture_sources.py",
+        "sha256": "7d39fff457fbac8d231b2f6d50b740fa9fc3a2e1c4cc25c7e8c7b6043e37c1b9"
+      },
+      {
+        "bytes": 4071,
+        "file": "scalar_arithmetic.py",
+        "sha256": "e346706215166e19f1cb3d3c2c8660ae79c55e2aeb022e8a8dd517bc32f0904e"
+      },
+      {
+        "bytes": 8743,
+        "file": "edit_scalar_math.py",
+        "sha256": "8cbae1cab155bab31049c5a04039b311a7dd82460e1bd77863ea2f1735700933"
+      },
+      {
+        "bytes": 4378,
+        "file": "d_data.py",
+        "sha256": "c704d9bf9e01d66e363d7e01968cf00b9a2d26bff8481dda687f9c8a56b4d223"
+      },
+      {
+        "bytes": 6320,
+        "file": "d_model.py",
+        "sha256": "697968dffa44ccbb26c4f74f34070e675cd0efe4c9939879d5824ec5060ffee3"
+      },
+      {
+        "bytes": 17638,
+        "file": "run_stage_d.py",
+        "sha256": "b44e498662391cbf72215e35048f94d6ac6db07f2191943b5fd0e456a00020d1"
+      },
+      {
+        "bytes": 7608,
+        "file": "test_stage_d.py",
+        "sha256": "7b97ac17d0f664bb4b8da5379845734ed94c6026ed45c6520f43dd28ae03bf2d"
+      }
+    ],
+    "stage_A_inputs_copy": {
+      "bytes": 66380,
+      "file": "STAGE_A_INPUTS.json",
+      "sha256": "cc359f17811a38507982ac0855e28ac50414eae3479035c84e84ce5fc35d2d60"
+    },
+    "stage_C_protocol": {
+      "bytes": 4699,
+      "file": "PROTOCOL.declared.public.json",
+      "label": "stage_C_protocol",
+      "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-parameter-stage-c-20261230-v1/PROTOCOL.declared.public.json",
+      "sha256": "14fc2d0369aa4f908f2a2e913b3d25c5cf801fdeb7f29834b31d44aee24c419e"
+    },
+    "stage_C_result": {
+      "bytes": 201173,
+      "file": "RESULT.original.json",
+      "label": "stage_C_result",
+      "path": "${AUTHORIZED_ROG_HOME}/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/9b72-speech-parameter-stage-c-20261230-v1/output/RESULT.public.json",
+      "sha256": "99228ee260d9053a4627190ff0458946155fe0b302feec7f9469aa8d5fd817bf"
+    }
+  },
+  "redactions": [
+    "Absolute authorized ROG home prefix in protocol values and keys"
+  ],
+  "schema": "hepta.speech-stage-d.protocol-public-projection.v1"
+}

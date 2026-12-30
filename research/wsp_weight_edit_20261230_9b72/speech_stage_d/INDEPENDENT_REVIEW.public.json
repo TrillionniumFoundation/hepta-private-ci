@@ -1,0 +1,1040 @@
+{
+  "additional_checkpoint_loads": 0,
+  "additional_gradient_calls": 0,
+  "additional_model_forward_calls": 0,
+  "all_originals_and_restores_pass": true,
+  "counts": {
+    "checkpoint_load_attempts": 4,
+    "checkpoint_loads_completed": 4,
+    "parameter_edit_attempts": 12,
+    "parameter_edits_completed": 12,
+    "predictor_attempts": 672,
+    "predictor_completed": 672,
+    "restore_attempts": 12,
+    "restore_replay_batches": 288,
+    "restores_completed": 12,
+    "speech_model_constructions": 4
+  },
+  "direct_and_PG_strictly_worse_than_zero_comparisons": 24,
+  "exact_quality_differences": [
+    {
+      "PG_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "1532495540865888858358347027150309183618739122183602176",
+            "numerator": "-723014754753379313349624474189179499061166368365"
+          },
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "-2892059019013517253398497896756714393364963577063"
+          }
+        ]
+      },
+      "arm": "original_mean",
+      "direct_vs_PG": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-12353629519666817263196420480551227173019965"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-12353629519666817263196420473345467769227171"
+          }
+        ]
+      },
+      "direct_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "1799249570099030532795337501826662212211270181647545"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "1799249570099030532795337501826662219417029585440339"
+          }
+        ]
+      },
+      "direct_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "1532495540865888858358347027150309183618739122183602176",
+            "numerator": "-723016298957069271701782373741739117604600258811"
+          },
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "-2892065195828277086807129494966952867538699138847"
+          }
+        ]
+      },
+      "split": "validation",
+      "zero_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "3064991081731777716716694054300618367237478244367204352",
+            "numerator": "451258425122671771742237940204149030387306820455409"
+          },
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "902516850245343543484475880408298064377493342807215"
+          }
+        ]
+      }
+    },
+    {
+      "PG_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "3064991081731777716716694054300618367237478244367204352",
+            "numerator": "-1325741238852790785832015346815389572791340710731"
+          },
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "-2651482477705581571664030693630775542702979525065"
+          }
+        ]
+      },
+      "arm": "original_mean",
+      "direct_vs_PG": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "1532495540865888858358347027150309183618739122183602176",
+            "numerator": "-1479983925841447081507365714975680006520945"
+          },
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "-5919935703365788326029462856299840324187383"
+          }
+        ]
+      },
+      "direct_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "3064991081731777716716694054300618367237478244367204352",
+            "numerator": "448969454215115980260937849922131583531627123711617"
+          },
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "897938908430231960521875699844263170666133949319631"
+          }
+        ]
+      },
+      "direct_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-5302976795282569874904713446187274493725713114087"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-5302976795282569874904713446187267287966309321293"
+          }
+        ]
+      },
+      "split": "test",
+      "zero_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "900590396827873245459328056567356802508677253032079"
+          },
+          {
+            "denominator": "1532495540865888858358347027150309183618739122183602176",
+            "numerator": "225147599206968311364832014141839201527889238732119"
+          }
+        ]
+      }
+    },
+    {
+      "PG_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-4291337962673466870770640760565684148036306917029"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-4291337962673466870770640760565676942276903124235"
+          }
+        ]
+      },
+      "arm": "original_mean",
+      "direct_vs_PG": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-10705209911015847312734043998156934484413215"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-10705209911015847312734043990951175080620421"
+          }
+        ]
+      },
+      "direct_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "886630424710790396932271468688402204302251997124115"
+          },
+          {
+            "denominator": "191561942608236107294793378393788647952342390272950272",
+            "numerator": "27707200772212199904133483396512568997035365594391"
+          }
+        ]
+      },
+      "direct_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-4291348667883377886617953494609678702091089433847"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-4291348667883377886617953494609671496331685641053"
+          }
+        ]
+      },
+      "split": "lineage_unseen",
+      "zero_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "766247770432944429179173513575154591809369561091801088",
+            "numerator": "111097012380591510734447555679463380231482211361605"
+          },
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "888776099044732085875580445435707045454737392789237"
+          }
+        ]
+      }
+    },
+    {
+      "PG_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-5784218433733029382192461163521566591136197883757"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-5784218433733029382192461163521559385376794090963"
+          }
+        ]
+      },
+      "arm": "original_ndu",
+      "direct_vs_PG": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "-1765178682175394786385125818522092255910521"
+          },
+          {
+            "denominator": "1532495540865888858358347027150309183618739122183602176",
+            "numerator": "-441294670543848696596281453729803138503531"
+          }
+        ]
+      },
+      "direct_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "1799261662495984553268926828920258721732221146342601"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "1799261662495984553268926828920258728937980550135395"
+          }
+        ]
+      },
+      "direct_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "-2892110982045196866491016966886600016220503904201"
+          },
+          {
+            "denominator": "1532495540865888858358347027150309183618739122183602176",
+            "numerator": "-723027745511299216622754241721649103335200501951"
+          }
+        ]
+      },
+      "split": "validation",
+      "zero_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "902522942230037473500954431427015959080891226127303"
+          },
+          {
+            "denominator": "1532495540865888858358347027150309183618739122183602176",
+            "numerator": "225630735557509368375238607856753990670942732005925"
+          }
+        ]
+      }
+    },
+    {
+      "PG_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "-2651525355355231773081285494080521335037083002505"
+          },
+          {
+            "denominator": "1532495540865888858358347027150309183618739122183602176",
+            "numerator": "-662881338838807943270321373520129433039345276527"
+          }
+        ]
+      },
+      "arm": "original_ndu",
+      "direct_vs_PG": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "-1691758395955912206404691120236687145340775"
+          },
+          {
+            "denominator": "3064991081731777716716694054300618367237478244367204352",
+            "numerator": "-845879197977956103202345558316903721722189"
+          }
+        ]
+      },
+      "direct_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "1795889622382507226095160121294639051813429429559611"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "1795889622382507226095160121294639059019188833352405"
+          }
+        ]
+      },
+      "direct_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-5303054094227255457986983797543279540568754790163"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-5303054094227255457986983797543272334809350997369"
+          }
+        ]
+      },
+      "split": "test",
+      "zero_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "1801192676476734481553147105092182327751118482453377"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "1801192676476734481553147105092182334956877886246171"
+          }
+        ]
+      }
+    },
+    {
+      "PG_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-4291401857350534734005252827792294588152039355595"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-4291401857350534734005252827792287382392635562801"
+          }
+        ]
+      },
+      "arm": "original_ndu",
+      "direct_vs_PG": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-3059290812857906344570361176419199423092313"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-3059290812857906344570361169213440019299519"
+          }
+        ]
+      },
+      "direct_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "3064991081731777716716694054300618367237478244367204352",
+            "numerator": "443318042075625071500948670505423687060513373293847"
+          },
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "886636084151250143001897341010847377723906448484091"
+          }
+        ]
+      },
+      "direct_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-4291404916641347591911597398153467404471760551511"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-4291404916641347591911597398153460198712356758717"
+          }
+        ]
+      },
+      "split": "lineage_unseen",
+      "zero_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "888781786609570816797853139709924106021822775915251"
+          },
+          {
+            "denominator": "95780971304118053647396689196894323976171195136475136",
+            "numerator": "13887215415774544012466455307967564212885976215807"
+          }
+        ]
+      }
+    },
+    {
+      "PG_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-1674096725641356468050680163683596669048710745933"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-1674096725641356468050680163683589463289306953139"
+          }
+        ]
+      },
+      "arm": "context_mean",
+      "direct_vs_PG": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "383123885216472214589586756787577295904684780545900544",
+            "numerator": "6744200346436281358245408639320600143483"
+          },
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "107907205542980501731926541832009304192125"
+          }
+        ]
+      },
+      "direct_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "2882617065378640862916314102137813719698105068718281"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "2882617065378640862916314102137813726903864472511075"
+          }
+        ]
+      },
+      "direct_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "383123885216472214589586756787577295904684780545900544",
+            "numerator": "-52315515932092043190302396869703643997181383065"
+          },
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "-837048254913472691044838349915254701075200232643"
+          }
+        ]
+      },
+      "split": "validation",
+      "zero_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "3064991081731777716716694054300618367237478244367204352",
+            "numerator": "721072790472116952074600944709411058175783792769991"
+          },
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "1442145580944233904149201889418822119954447287436379"
+          }
+        ]
+      }
+    },
+    {
+      "PG_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-1484962189597509581477491833899849589633539801575"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-1484962189597509581477491833899842383874136008781"
+          }
+        ]
+      },
+      "arm": "context_mean",
+      "direct_vs_PG": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "3064991081731777716716694054300618367237478244367204352",
+            "numerator": "51129658883478768818722294773807805715439"
+          },
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "102259317766957537637444593150495313327275"
+          }
+        ]
+      },
+      "direct_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "2922892990483054644038624006605293931015467978772269"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "2922892990483054644038624006605293938221227382565063"
+          }
+        ]
+      },
+      "direct_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "-742480992539437023781208279505333445761307521711"
+          },
+          {
+            "denominator": "3064991081731777716716694054300618367237478244367204352",
+            "numerator": "-371240496269718511890604139752664921440802812657"
+          }
+        ]
+      },
+      "split": "test",
+      "zero_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "1462188976234066759043093211582152297152055445959647"
+          },
+          {
+            "denominator": "1532495540865888858358347027150309183618739122183602176",
+            "numerator": "365547244058516689760773302895538075188733786964011"
+          }
+        ]
+      }
+    },
+    {
+      "PG_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-476016561543997780193301195783926540264781940571"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-476016561543997780193301195783919334505378147777"
+          }
+        ]
+      },
+      "arm": "context_mean",
+      "direct_vs_PG": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "163717735356606584585871065966671323217079"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "163717735356606584585871073172430727009873"
+          }
+        ]
+      },
+      "direct_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "3682343756387562890559311849143726651489017002749023"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "3682343756387562890559311849143726658694776406541817"
+          }
+        ]
+      },
+      "direct_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-476016397826262423586716609912856970713756827095"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-476016397826262423586716609912849764954353034301"
+          }
+        ]
+      },
+      "split": "lineage_unseen",
+      "zero_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "3682819772785389152982898565753639504856851057679721"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "3682819772785389152982898565753639512062610461472515"
+          }
+        ]
+      }
+    },
+    {
+      "PG_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-1674386130137369312091964506824142100977086858223"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-1674386130137369312091964506824134895217683065429"
+          }
+        ]
+      },
+      "arm": "context_ndu",
+      "direct_vs_PG": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-3416139655380631114723214413235942201227451"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-3416139655380631114723214406030182797434657"
+          }
+        ]
+      },
+      "direct_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "1441314640048383842454191739441726817477211755585921"
+          },
+          {
+            "denominator": "3064991081731777716716694054300618367237478244367204352",
+            "numerator": "720657320024191921227095869720863410540045728741159"
+          }
+        ]
+      },
+      "direct_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-1674389546277024692723079230038551734039586189277"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-1674389546277024692723079230038544528280182396483"
+          }
+        ]
+      },
+      "split": "validation",
+      "zero_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "1442151834821522354800553279056746091542791697732361"
+          },
+          {
+            "denominator": "3064991081731777716716694054300618367237478244367204352",
+            "numerator": "721075917410761177400276639528373047572835699814379"
+          }
+        ]
+      }
+    },
+    {
+      "PG_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-1485351624707617080593129037855147804137598432767"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-1485351624707617080593129037855140598378194639973"
+          }
+        ]
+      },
+      "arm": "context_ndu",
+      "direct_vs_PG": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-3237236570955292902664342403251684220006215"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-3237236570955292902664342396045924816213421"
+          }
+        ]
+      },
+      "direct_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "1461493801938684704273451939661167375746182158123083"
+          },
+          {
+            "denominator": "766247770432944429179173513575154591809369561091801088",
+            "numerator": "182686725242335588034181492457645922418632732502435"
+          }
+        ]
+      },
+      "direct_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-1485354861944188035886031702197547452942116542585"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-1485354861944188035886031702197540247182712749791"
+          }
+        ]
+      },
+      "split": "test",
+      "zero_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "1462236479369656798291394955512266147671213365446177"
+          },
+          {
+            "denominator": "3064991081731777716716694054300618367237478244367204352",
+            "numerator": "731118239684828399145697477756133075637046533671287"
+          }
+        ]
+      }
+    },
+    {
+      "PG_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "3064991081731777716716694054300618367237478244367204352",
+            "numerator": "-119073376468250945087904118362685477329160574711"
+          },
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "-238146752936501890175808236725367351778619253025"
+          }
+        ]
+      },
+      "arm": "context_ndu",
+      "direct_vs_PG": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-2591962434834972250091916737672844822261103"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "-2591962434834972250091916730467085418468309"
+          }
+        ]
+      },
+      "direct_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "766247770432944429179173513575154591809369561091801088",
+            "numerator": "230138484235567902963739063173981354208327811418051"
+          },
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "1841107873884543223709912505391850837269502193240805"
+          }
+        ]
+      },
+      "direct_vs_zero": {
+        "decision": "DEGRADING",
+        "interval": [
+          {
+            "denominator": "6129982163463555433433388108601236734474956488734408704",
+            "numerator": "-238148048917719307661933282683737989640881331775"
+          },
+          {
+            "denominator": "3064991081731777716716694054300618367237478244367204352",
+            "numerator": "-119074024458859653830966641341867193380589717689"
+          }
+        ]
+      },
+      "split": "lineage_unseen",
+      "zero_vs_unchanged": {
+        "decision": "NONDEGRADING",
+        "interval": [
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "3682692043866921886035148877349069139709647043455969"
+          },
+          {
+            "denominator": "12259964326927110866866776217202473468949912977468817408",
+            "numerator": "3682692043866921886035148877349069146915406447248763"
+          }
+        ]
+      }
+    }
+  ],
+  "historical_original_unit_execution_cost": "unknown; original request formally fenced, never replayed",
+  "new_remote_unit_test_seconds": 0.114,
+  "new_remote_unit_tests_passed": 6,
+  "objective_intervals_rederived_exactly": 48,
+  "original_image_marginal_rebound": true,
+  "pristine_new_holdout_rows": 0,
+  "production_eligible": false,
+  "protocol_sha256": "84fdedb48f79d3ca0fecabb0a8168115fa42bec9d932975bf808256fe7dfcec0",
+  "result_bytes": 332354,
+  "result_sha256": "4a500b897e73a6332aaeda80274f70c9e18d64656bfc37b0da6ec1d72bcebab0",
+  "review_CPU_seconds": 0.888225359,
+  "review_source_sha256": "36534b1299f240203a6712bd941880634bd6b2d0f74b7bfd4f2fbe9af8bf7d1d",
+  "review_wall_seconds": 1.3501837290023104,
+  "rows_rebuilt_from_pinned_WAV": 192,
+  "schema": "hepta.speech-stage-d.independent-review.v1",
+  "scientific_CPU_seconds": 37.384831043000005,
+  "scientific_peak_memory_bytes": 273866752,
+  "scientific_wall_seconds": 37.54538960498758,
+  "source_and_result_identity_pass": true,
+  "status": "PASS_NEGATIVE_SCIENTIFIC_RESULT_RETAINED",
+  "table": [
+    {
+      "arm": "original_mean",
+      "direct_B_mean_MSE": 0.00030839785665034427,
+      "direct_beats_zero_rows": 0,
+      "direct_global_SNR_db": -0.022892747744879004,
+      "direct_minus_PG_F_mid": -1.0076399237585044e-12,
+      "direct_minus_zero_F_mid": -4.717901486020321e-07,
+      "direct_worse_than_zero_rows": 64,
+      "projected_gradient_512_mean_MSE": 0.0003083978526066463,
+      "split": "validation",
+      "unchanged_mean_MSE": 0.0008973431063187809,
+      "zero_endpoint_mean_MSE": 0.00030650454992974256,
+      "zero_fraction_of_direct_F_gain": 1.0032147460184404
+    },
+    {
+      "arm": "original_mean",
+      "direct_B_mean_MSE": 0.00016439226717665945,
+      "direct_beats_zero_rows": 2,
+      "direct_global_SNR_db": -0.04846876820681057,
+      "direct_minus_PG_F_mid": -9.657345723859192e-13,
+      "direct_minus_zero_F_mid": -4.3254422719937315e-07,
+      "direct_worse_than_zero_rows": 62,
+      "projected_gradient_512_mean_MSE": 0.00016439226330125997,
+      "split": "test",
+      "unchanged_mean_MSE": 0.0007522108317642969,
+      "zero_endpoint_mean_MSE": 0.0001626565077991375,
+      "zero_fraction_of_direct_F_gain": 1.0029528605707447
+    },
+    {
+      "arm": "original_mean",
+      "direct_B_mean_MSE": 0.004347950227498727,
+      "direct_beats_zero_rows": 20,
+      "direct_global_SNR_db": -0.001209343106135709,
+      "direct_minus_PG_F_mid": -8.731844257901724e-13,
+      "direct_minus_zero_F_mid": -3.500294579534865e-07,
+      "direct_worse_than_zero_rows": 44,
+      "projected_gradient_512_mean_MSE": 0.004347950223995313,
+      "split": "lineage_unseen",
+      "unchanged_mean_MSE": 0.004928300475628549,
+      "zero_endpoint_mean_MSE": 0.004346545954325598,
+      "zero_fraction_of_direct_F_gain": 1.002420032376671
+    },
+    {
+      "arm": "original_ndu",
+      "direct_B_mean_MSE": 0.00030839788694063364,
+      "direct_beats_zero_rows": 0,
+      "direct_global_SNR_db": -0.022893141186344425,
+      "direct_minus_PG_F_mid": -2.8795820854037127e-13,
+      "direct_minus_zero_F_mid": -4.717976178271781e-07,
+      "direct_worse_than_zero_rows": 64,
+      "projected_gradient_512_mean_MSE": 0.00030839788578504587,
+      "split": "validation",
+      "unchanged_mean_MSE": 0.0008973471933044434,
+      "zero_endpoint_mean_MSE": 0.00030650454992974256,
+      "zero_fraction_of_direct_F_gain": 1.0032147753073704
+    },
+    {
+      "arm": "original_ndu",
+      "direct_B_mean_MSE": 0.00016439229255845115,
+      "direct_beats_zero_rows": 2,
+      "direct_global_SNR_db": -0.04846947728938674,
+      "direct_minus_PG_F_mid": -2.759809654976283e-13,
+      "direct_minus_zero_F_mid": -4.325505321887372e-07,
+      "direct_worse_than_zero_rows": 62,
+      "projected_gradient_512_mean_MSE": 0.0001643922914509597,
+      "split": "test",
+      "unchanged_mean_MSE": 0.0007522147484893148,
+      "zero_endpoint_mean_MSE": 0.0001626565077991375,
+      "zero_fraction_of_direct_F_gain": 1.0029528842018653
+    },
+    {
+      "arm": "original_ndu",
+      "direct_B_mean_MSE": 0.004347950245975625,
+      "direct_beats_zero_rows": 20,
+      "direct_global_SNR_db": -0.0012093613924428397,
+      "direct_minus_PG_F_mid": -2.495350501256067e-13,
+      "direct_minus_zero_F_mid": -3.5003404595688277e-07,
+      "direct_worse_than_zero_rows": 44,
+      "projected_gradient_512_mean_MSE": 0.004347950244974439,
+      "split": "lineage_unseen",
+      "unchanged_mean_MSE": 0.0049283042255112725,
+      "zero_endpoint_mean_MSE": 0.004346545954325598,
+      "zero_fraction_of_direct_F_gain": 1.0024200486498074
+    },
+    {
+      "arm": "context_mean",
+      "direct_B_mean_MSE": 0.00030705256527643573,
+      "direct_beats_zero_rows": 3,
+      "direct_global_SNR_db": -0.006220287766498597,
+      "direct_minus_PG_F_mid": 1.7603184261471147e-14,
+      "direct_minus_zero_F_mid": -1.3654986794293127e-07,
+      "direct_worse_than_zero_rows": 61,
+      "projected_gradient_512_mean_MSE": 0.00030705256534708326,
+      "split": "validation",
+      "unchanged_mean_MSE": 0.0012507014578009377,
+      "zero_endpoint_mean_MSE": 0.00030650454992974256,
+      "zero_fraction_of_direct_F_gain": 1.000580755775692
+    },
+    {
+      "arm": "context_mean",
+      "direct_B_mean_MSE": 0.00016314260276584574,
+      "direct_beats_zero_rows": 7,
+      "direct_global_SNR_db": -0.01197185757166059,
+      "direct_minus_PG_F_mid": 1.6681829577980223e-14,
+      "direct_minus_zero_F_mid": -1.2112286345053918e-07,
+      "direct_worse_than_zero_rows": 57,
+      "projected_gradient_512_mean_MSE": 0.00016314260283278677,
+      "split": "test",
+      "unchanged_mean_MSE": 0.0011199199358114587,
+      "zero_endpoint_mean_MSE": 0.0001626565077991375,
+      "zero_fraction_of_direct_F_gain": 1.0005080452790827
+    },
+    {
+      "arm": "context_mean",
+      "direct_B_mean_MSE": 0.004346701723561201,
+      "direct_beats_zero_rows": 23,
+      "direct_global_SNR_db": -8.454036575186567e-05,
+      "direct_minus_PG_F_mid": 1.3353850875163311e-14,
+      "direct_minus_zero_F_mid": -3.882689909470342e-08,
+      "direct_worse_than_zero_rows": 41,
+      "projected_gradient_512_mean_MSE": 0.004346701723614786,
+      "split": "lineage_unseen",
+      "unchanged_mean_MSE": 0.0055518360783867295,
+      "zero_endpoint_mean_MSE": 0.004346545954325598,
+      "zero_fraction_of_direct_F_gain": 1.000129269951237
+    },
+    {
+      "arm": "context_ndu",
+      "direct_B_mean_MSE": 0.00030705266173864905,
+      "direct_beats_zero_rows": 3,
+      "direct_global_SNR_db": -0.006221257133157302,
+      "direct_minus_PG_F_mid": -2.7864189195702715e-13,
+      "direct_minus_zero_F_mid": -1.3657376984364365e-07,
+      "direct_worse_than_zero_rows": 61,
+      "projected_gradient_512_mean_MSE": 0.0003070526606203498,
+      "split": "validation",
+      "unchanged_mean_MSE": 0.0012507064646441548,
+      "zero_endpoint_mean_MSE": 0.00030650454992974256,
+      "zero_fraction_of_direct_F_gain": 1.0005808549707857
+    },
+    {
+      "arm": "context_ndu",
+      "direct_B_mean_MSE": 0.00016314273151592093,
+      "direct_beats_zero_rows": 7,
+      "direct_global_SNR_db": -0.011975083126933678,
+      "direct_minus_PG_F_mid": -2.6404942825528493e-13,
+      "direct_minus_zero_F_mid": -1.2115490896509678e-07,
+      "direct_worse_than_zero_rows": 57,
+      "projected_gradient_512_mean_MSE": 0.0001631427304562303,
+      "split": "test",
+      "unchanged_mean_MSE": 0.0011199513179730553,
+      "zero_endpoint_mean_MSE": 0.0001626565077991375,
+      "zero_fraction_of_direct_F_gain": 1.0005081632436532
+    },
+    {
+      "arm": "context_ndu",
+      "direct_B_mean_MSE": 0.00434670181514705,
+      "direct_beats_zero_rows": 23,
+      "direct_global_SNR_db": -8.461294231488856e-05,
+      "direct_minus_PG_F_mid": -2.1141680071141223e-13,
+      "direct_minus_zero_F_mid": -3.8849713191198125e-08,
+      "direct_worse_than_zero_rows": 41,
+      "projected_gradient_512_mean_MSE": 0.004346701814298775,
+      "split": "lineage_unseen",
+      "unchanged_mean_MSE": 0.005551794645876436,
+      "zero_endpoint_mean_MSE": 0.004346545954325598,
+      "zero_fraction_of_direct_F_gain": 1.0001293504048816
+    }
+  ],
+  "zero_per_row_MSE_independently_exact": true
+}

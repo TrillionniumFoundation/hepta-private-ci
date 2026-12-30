@@ -1,0 +1,47 @@
+{
+  "actual_prior_training_and_evaluation": true,
+  "cross_research_exposure_union_count": 3000,
+  "cross_research_unexposed_count": 0,
+  "literal_manifest_query": {
+    "coverage_limit": "Default rg ignores apply; full 3000 exposure independently established by exact pool digest matched to actual old results.",
+    "exit_code": 0,
+    "literal_ID_union": 384,
+    "matched_files": 17
+  },
+  "model_evaluations_during_audit": 0,
+  "pool_root": "/workspace/scratch/4ee13ef21c5c/fsdd/recordings",
+  "pool_source_digest": "a2e8a660492f28d9eed6270b290d26cbc5c81d6077ce87d3c0ad5adf4d4ee696",
+  "prior_quality_file_sha256": "6c1ab6616945cef881e61c15145b3974ee3da735102e62796118d1c05faa8b1e",
+  "prior_quality_path": "/workspace/scratch/131612d1dcfb/quality/speech-11.json",
+  "prior_sizes": [
+    2295,
+    405,
+    300
+  ],
+  "publisher_commit": "26eb9aaf76e81b692f806f9140c2d2777410d7a1",
+  "recording_pins_sha256": "37d95fa941611bea4c083304397551154c9323d16608c335cf23487bd17fbd8d",
+  "schema": "hepta.fsdd-cross-research-exposure-audit.v1",
+  "scope_note": "Full-project exposure, not just current reconstruction checkpoint lineage. No new model evaluation in this audit.",
+  "selected_confirmation_count": 0,
+  "source_digest_rule": "ascending filename, SHA256(filename UTF8 + NUL + SHA256(original WAV) raw digest) concatenation",
+  "source_evidence": [
+    {
+      "bytes": 3501,
+      "path": "/workspace/scratch/4ee13ef21c5c/hxnew/tools/hcsn/hx_strip_20261224/datasets.py",
+      "sha256": "79197ae8bccd14c6213581f2fb161f751e4c36f218ce60f3f275a22396049fef"
+    },
+    {
+      "bytes": 6260,
+      "path": "/workspace/scratch/4ee13ef21c5c/hxnew/tools/hcsn/hx_strip_20261224/quality.py",
+      "sha256": "23d22606bcff40dda052b11d2f768f81b954a87a090200924accf06661a115fd"
+    },
+    {
+      "bytes": 2763,
+      "path": "/workspace/scratch/131612d1dcfb/quality/speech-11.json",
+      "sha256": "6c1ab6616945cef881e61c15145b3974ee3da735102e62796118d1c05faa8b1e"
+    }
+  ],
+  "status": "BLOCKED_NO_CROSS_RESEARCH_UNEXPOSED_RECORDINGS",
+  "unique_length_and_pcm_prefixes": 3000,
+  "unique_pcm_prefixes": 3000
+}
