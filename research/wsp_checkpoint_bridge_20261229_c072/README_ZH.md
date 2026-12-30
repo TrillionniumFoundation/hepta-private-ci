@@ -132,6 +132,14 @@ R_3\|h_{p,j}-h_{p,y}\|+
 
 这里的数学命题针对实际存储有效权重所定义的实数合并算子，数值计算使用 F64；没有提供向外舍入证明或任意 LoRA 因子化下的原生 FP32 全域误差界。它不能证明整个 encoder 或另一参数族无效，也没有新增未见数据。原始 [结果](checkpoint_ablation/representation_reachability/RESULT.public.json) 与 [独立审查](checkpoint_ablation/representation_reachability/INDEPENDENT_REVIEW_ZH.md) 分开保存。
 
+### 按parent读出耦合改选四行的只读界
+
+另在运行前固定选择规则：只按完整历史parent有效head的绝对值取四个最大行，同值按行号，不使用标签、激活或新界的结果。实际得 `[454,467,298,456]`，对应head范数0.1516813。新族在这四行之外完整冻结当前child差分（含旧0..3行），仍扣除旧差分和固定ACT的费用，未重定义parent；变量半径为R1=0.04860812、R3=0.002082188。
+
+三角界排除25/31，六行只表示未被粗界排除；有限扰动配对抵消界进一步排除 **31/31**，最小间隔/上界比8.20052，最小剩余间隔0.135935。该界保留GELU有限扰动与head交叉项，不是仅线性化近似。此新有效算子族的rank限制被放宽、耦合预算被外包络，结论不等于已实现或批准新的RowLoRA profile。
+
+实际wall0.510秒，cgroup峰值105,652,224 B / 512MiB，无OOM；候选/拟合/encoder/ACT/GPU/新观察均为0。更强耦合的四行仍未在原预算内突破该实数模型的排除，说明旧四行耦合弱不是当前失败的唯一解释。详见 [原推导、源码与结果](top4_support_reachability/) 及 [独立审查](top4_support_reachability/INDEPENDENT_REVIEW_ZH.md)。
+
 ### 真实 Torch CPU 算子、预算与恢复复核
 
 随后冻结六个配置：原 parent、child，以及原 24 臂中的直接解和 normalized-SGD 平方目标 seed 0，各自保护开/关。使用部署源码中的实际 `RowLoRALinear` 双分支运算、Torch exact GELU 和 marker mask，在原缓存的 LayerNorm 输出后逐行执行 PRICE 路径，没有重新拟合或按结果选择 seed。
@@ -197,6 +205,10 @@ Rust 正式 guard 对不守恒候选走已有逆工件路径，检查原始全�
 当前 Runtime 源码已有 REA 模型快照、worker 干预、ridge/trust-region、有限 Bellman、工件编辑、约束评价与持久恢复；本会话实际暴露的工具是其中一部分。ridge 最大 64 个特征、Neuron 仿射编译器最大宽度 256，而实际 Laya 宽度为 768。这需要完整绑定的降维编辑子空间或更大求解器的资格，不能只改维度常量。
 
 针对原24臂已冻结的无保护直接候选，进一步准备了真实 `model.scorer.3.A` 的768项精确字节替换；部署中的目录暂存和 `h_weight_artifact_patch` 实际返回 Linux 平台前置拒绝。源文件未暂存，原生候选/恢复数量为0，操作后原child及原冻结候选完整SHA均未变。该 [真实平台拒绝包](native_checkpoint_artifact_chain/) 保留原回执，没有将先前Python恢复冒称原生恢复，也没有把未执行的旧字节负控标记通过。符合现有合同的Linux执行入口另行检查。
+
+随后通过只读检查定位到x230已有Linux release及其原隔离stdio配置，并在保持binary/config/workspace/state合同不变的条件下完成 [真实原生工件链](native_linux_checkpoint_artifact_chain/README_ZH.md)。768元素patch生成9,988 B文件，全SHA精确等于原冻结候选；使用真实artifact ID调用restore，全部字节与原child相同。一次预声明旧字节错误准确触发 `tensor element 0 does not match its exact expected bytes`，源与工件目录不变。内部wall约0.9065秒，正常EOF/exit0，后续7次独立完整SHA核对通过。
+
+该成功关闭同checkpoint的Rust原生文件编辑/恢复缺口，原Mac拒绝包保持冻结。实际完整binary源为`2d6af0fc`，其artifact/tensor组件与新`0d1ca654`相同；没有继承新版本CI或FirstPassageMass资格，也没有新增模型质量评估、生产激活或HIA全栈资格。完整 [独立审查](NATIVE_ARTIFACT_CHAIN_INDEPENDENT_REVIEW_ZH.md) 区分了这些范围。
 
 Runtime 工作分支为 [`codex/wsp-first-passage-20261229-c072`](https://github.com/TrillionniumFoundation/hepta-runtime/tree/codex/wsp-first-passage-20261229-c072)。原提交 `e8ca503341bbd4224ba6e02b748084c570d1fad9` 的 GitHub CI 实际执行 all-features nextest：**3,019 运行、3,019 通过、46 跳过**，其中包含全部 5 项 First-Passage helper、13 项 guard 和 11 项 journal 测试。随后原 REA 映射检查发现源码记录过期，完整 job 因而失败，no-default nextest 与后续发布门未执行。此前 sparse 输入缺失和 4 GiB OOM 的尝试记录也保留。
 
