@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.hcsn.zero-slope-oracle.rog-receipt.v1",
+  "actual_execution": "HeptaRuntime configured ROG operator, CPU",
+  "source_publication_commit": "902d94bbb0cf2cf6c95c3788e619aefadb64d640",
+  "fallback_plan_publication_commit": "a755883ccbb5781e10aa02dadbbd31b07b8d7f0d",
+  "task_sha256": "abe2772be24aff49c571e1520b956cbe5e4302183c932d3291253632b7ca6098",
+  "protocol_sha256": "3dd4c7adcc9d89c11554a2344fbfbcafbecc62897fde327114e9cae78c60631e",
+  "scientific_executions": 1,
+  "scientific_results": 1,
+  "requested_limits": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 10,
+    "supervisor_timeout_seconds": 600,
+    "scientific_child_timeout_seconds": 300
+  },
+  "process": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "automatic_retry": false
+  },
+  "output_files": [
+    {
+      "name": "zero_slope.json",
+      "bytes": 112116,
+      "sha256": "48862b0c94cb29260e2612238852009bbe9243316bbd34f657db5a8292ff4dbb"
+    },
+    {
+      "name": "source_manifest.json",
+      "bytes": 1045,
+      "sha256": "2436e9cd7bb2ecc3368f52ba935971e3c1570b40e222be2d1cd23295ed90ae67"
+    },
+    {
+      "name": "environment.json",
+      "bytes": 494,
+      "sha256": "6fb948f65ce10f258d484338ed1cae05aecdb0a278bc730d108b5176228d2531"
+    },
+    {
+      "name": "result_summary.json",
+      "bytes": 843,
+      "sha256": "4381a3a9e57c45b961206741d4f8b1eaa172ff62e32dc5e2cbb6ed7a675ca589"
+    },
+    {
+      "name": "qualification.stdout.txt",
+      "bytes": 784,
+      "sha256": "32311071462b734a680964c67ca2ab44a6184faaf93ea82a4c9837a7636ff193"
+    },
+    {
+      "name": "qualification.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "prior_cloud_attempts": [
+    {
+      "request_id": "hcsn-fbd3-zero-slope-oracle-20261230-v1",
+      "provider": "colab",
+      "state": "RECONCILIATION_REQUIRED",
+      "last_error": "ALLOCATION_NOT_CONFIRMED",
+      "phase": "allocation_unknown",
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 0,
+      "owned_runtime": false,
+      "owned_kernel": false,
+      "second_observation": "ALLOCATION_NOT_OBSERVED_NO_RESUBMIT",
+      "scientific_results": 0
+    },
+    {
+      "request_id": "hcsn-fbd3-zero-slope-oracle-kaggle-20261230-v1",
+      "provider": "kaggle",
+      "planning_ok": false,
+      "error_code": "NO_READY_ACCOUNT",
+      "scientific_submissions": 0
+    }
+  ],
+  "colab_unknown_allocation_release_confirmed": false,
+  "rog_cloud_runtime_release": "not applicable; bounded operator process finished",
+  "privacy": "No account identity, endpoint, session, kernel token or host address is published.",
+  "scope": "Cloud infrastructure failed before any observed scientific submission. The identical source/protocol ran once on ROG; old grid was not rerun. The driver schema retains cloud naming because the frozen driver bytes were unchanged."
+}

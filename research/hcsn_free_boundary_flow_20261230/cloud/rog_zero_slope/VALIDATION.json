@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.hcsn.zero-slope-oracle.collection-validation.v1",
+  "all_passed": true,
+  "source_files_verified": [
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/NONAUTONOMOUS_ZERO_SLOPE_TANGENT.zh.md",
+      "bytes": 8811,
+      "sha256": "421d2f4217c4d0dda2ecea0568b1a5a3e86d85ab73872f0c4493da275e2010a3",
+      "matches": true
+    },
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/cloud/colab_nonautonomous/nonautonomous.json.gz",
+      "bytes": 97239,
+      "sha256": "20332ec6788cf51dcb1431ccf0bb7564196bc40349f0867b42d76b75e14c9de6",
+      "matches": true
+    },
+    {
+      "path": "tools/hcsn/zero_slope_oracle_20261230/PROTOCOL.json",
+      "bytes": 6183,
+      "sha256": "3dd4c7adcc9d89c11554a2344fbfbcafbecc62897fde327114e9cae78c60631e",
+      "matches": true
+    },
+    {
+      "path": "tools/hcsn/zero_slope_oracle_20261230/README.md",
+      "bytes": 7384,
+      "sha256": "62c814391c461cc6ae30493417f65a44bd5ab21e54b36ae7f5be53eff71c4b8f",
+      "matches": true
+    },
+    {
+      "path": "tools/hcsn/zero_slope_oracle_20261230/oracle.py",
+      "bytes": 6384,
+      "sha256": "9dffde2a4575ba3a60407ff1b4c2c636d0bafbf0345932f8eaba5a7dfc415ab3",
+      "matches": true
+    },
+    {
+      "path": "tools/hcsn/zero_slope_oracle_20261230/qualify.py",
+      "bytes": 21898,
+      "sha256": "5317287e5f60415b48f9fb59599481ee9eb7dbe3f0e4256866b27f388a9febf6",
+      "matches": true
+    }
+  ],
+  "original_outputs_verified": [
+    {
+      "name": "zero_slope.json",
+      "bytes": 112116,
+      "sha256": "48862b0c94cb29260e2612238852009bbe9243316bbd34f657db5a8292ff4dbb"
+    },
+    {
+      "name": "source_manifest.json",
+      "bytes": 1045,
+      "sha256": "2436e9cd7bb2ecc3368f52ba935971e3c1570b40e222be2d1cd23295ed90ae67"
+    },
+    {
+      "name": "environment.json",
+      "bytes": 494,
+      "sha256": "6fb948f65ce10f258d484338ed1cae05aecdb0a278bc730d108b5176228d2531"
+    },
+    {
+      "name": "result_summary.json",
+      "bytes": 843,
+      "sha256": "4381a3a9e57c45b961206741d4f8b1eaa172ff62e32dc5e2cbb6ed7a675ca589"
+    },
+    {
+      "name": "qualification.stdout.txt",
+      "bytes": 784,
+      "sha256": "32311071462b734a680964c67ca2ab44a6184faaf93ea82a4c9837a7636ff193"
+    },
+    {
+      "name": "qualification.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "raw_result_sha256": "48862b0c94cb29260e2612238852009bbe9243316bbd34f657db5a8292ff4dbb",
+  "checks": 151,
+  "failures": 0,
+  "actual_environment": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "mpmath": "1.3.0",
+    "device": "cpu",
+    "scipy_dtype": "float64",
+    "mpmath_working_dps_observed": 80,
+    "torch_imported": false,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "metadata_and_loaded_versions_match": true,
+  "qualification_cost": {
+    "wall_seconds_before_result_write": 3.257571468988317,
+    "cpu_seconds_before_result_write": 3.22946639,
+    "process_peak_RSS_bytes": 91385856,
+    "phase_family_point_and_process_times_are_nested": true
+  },
+  "driver_cost": {
+    "qualification_elapsed_seconds": 3.4014159579965053,
+    "driver_elapsed_seconds_before_summary_write": 3.419124029998784
+  },
+  "scientific_runs": 1,
+  "previous_result_unchanged_and_pinned": true,
+  "scope": "Source/output identity, environment, counts and process completion; saved-number recomputation is separate and no strict quadrature enclosure is inferred."
+}

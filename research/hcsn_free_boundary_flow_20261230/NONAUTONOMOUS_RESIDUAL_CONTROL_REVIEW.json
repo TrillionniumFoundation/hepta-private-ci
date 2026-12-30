@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.nonautonomous-continuous-residual-review.v1",
+  "date": "2026-12-30",
+  "status": "no_must_fix_mathematical_findings_within_stated_conditions",
+  "reviewed_source": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NONAUTONOMOUS_RESIDUAL_CONTROL.zh.md",
+    "bytes": 18664,
+    "lines": 570,
+    "equations": 38,
+    "sha256": "d51ab28713ffa355370782e3c371694349c6a77dea54a17f7071c92e6b03257b",
+    "full_content_read": true
+  },
+  "scope": {
+    "T": "2",
+    "r": "1/4",
+    "x": [
+      "1/4",
+      "1"
+    ],
+    "sigma": [
+      "1/2",
+      "1"
+    ],
+    "a": [
+      "-1/4",
+      "1/4"
+    ],
+    "b": [
+      "-1/4",
+      "1/4"
+    ],
+    "parameter_derivatives": [
+      "x",
+      "sigma",
+      "a",
+      "b"
+    ],
+    "arithmetic": "ideal real",
+    "candidate_space": "bounded Borel functions with specified pointwise representatives",
+    "norms": [
+      "pointwise triangle supremum",
+      "pointwise time supremum",
+      "time L1"
+    ]
+  },
+  "checked_statements": [
+    "pointwise terminal and release-trace conditions exclude essential-supremum counterexamples",
+    "candidate tangents may be independent approximants without acquiring program-derivative identity",
+    "first-passage residual signs, inverse, and Vtheta ef term",
+    "candidate norm plus controlled error gives noncircular true B0/Btheta bounds",
+    "true probability kernel L1 contraction and L1-to-pointwise bound",
+    "R^8=0 including terminal endpoint for function inputs",
+    "finite inverse gives L1 factor 8 and pointwise factor 7B0",
+    "all three update-tangent cross terms and source trace retained",
+    "reported-scalar computation error kept separate",
+    "aligned left-step reconstruction gives exact matrix residual for every time point including T",
+    "strict lower-triangular diagonal cancels the partial terminal integration cell",
+    "first-passage continuous residual remains a whole-domain obligation"
+  ],
+  "independent_cross_check": {
+    "scope": "paper-only finite inverse norms, endpoint representatives, and candidate tangent meaning",
+    "scientific_execution": false
+  },
+  "blocking_findings": [],
+  "not_established": [
+    "computed continuous residual bounds for existing runs",
+    "practical small-error guarantee on current grids",
+    "floating-point enclosure",
+    "finite sampling as a whole-domain residual bound",
+    "autodiff identity for arbitrary independently supplied tangent fields",
+    "general feedback-network error bound or training advantage",
+    "machine-checked formal proof"
+  ],
+  "scientific_activity": {
+    "module_imports": 0,
+    "numerical_experiments": 0,
+    "qualification_runs": 0,
+    "old_source_changes": 0,
+    "archived_result_changes": 0
+  },
+  "report": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NONAUTONOMOUS_RESIDUAL_CONTROL_REVIEW.zh.md",
+    "bytes": 7221,
+    "sha256": "f47287a240f3751add022eedf8fb3a05b7c05a5e82318f96dcc1cc0726f61019"
+  }
+}

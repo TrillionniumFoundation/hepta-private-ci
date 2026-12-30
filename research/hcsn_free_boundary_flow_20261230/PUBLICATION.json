@@ -447,22 +447,96 @@
     "scope": "Continuous b tangent at b=0: first-hit and finite-n event density formulas, finite integrals for M/F1; calendar time retained; new independent mathematical reference, not a retrospective extension of 779 numerical checks."
   },
   "zero_slope_oracle_v1": {
-    "stage": "source published; Colab allocation unconfirmed, Kaggle NO_READY_ACCOUNT; preparing one identical-source ROG execution",
+    "stage": "one identical-source HeptaRuntime ROG CPU qualification completed; preferred cloud infrastructure failures retained",
     "source_directory": "tools/hcsn/zero_slope_oracle_20261230",
     "request_id": "hcsn-fbd3-zero-slope-oracle-20261230-v1",
     "protocol_sha256": "3dd4c7adcc9d89c11554a2344fbfbcafbecc62897fde327114e9cae78c60631e",
     "source_review_sha256": "710d3273e681c46a746ea5087f690b430844901c81694f454dd19f9de42c3960",
     "expected_checks": 151,
-    "numerical_runs": 0,
+    "numerical_runs": 1,
     "scope": "Continuous b=0 tangent oracle for the two frozen reset/refractory families. No nonzero-b continuous oracle, general finite-network closure, strict floating-point enclosure, learning, fitting, checkpoint access, architecture ranking or training advantage. Old 779 qualification remains unchanged.",
     "source_publication_commit": "902d94bbb0cf2cf6c95c3788e619aefadb64d640",
     "infrastructure_fallback_plan": "ZERO_SLOPE_ORACLE_EXECUTION_PLAN.rog.v1.json",
-    "cloud_allocation_release_confirmed": false
+    "cloud_allocation_release_confirmed": false,
+    "numerical_checks": 151,
+    "numerical_failures": 0,
+    "provider": "HeptaRuntime configured operator",
+    "host_alias": "rog",
+    "fallback_plan_publication_commit": "a755883ccbb5781e10aa02dadbbd31b07b8d7f0d",
+    "raw_result": "cloud/rog_zero_slope/zero_slope.json",
+    "raw_result_bytes": 112116,
+    "raw_result_sha256": "48862b0c94cb29260e2612238852009bbe9243316bbd34f657db5a8292ff4dbb",
+    "source_files_verified": 6,
+    "original_outputs_verified": 6,
+    "maximum_numeric_cross_scaled_difference": 7.021229190743216e-17,
+    "scipy_quad_calls": 24,
+    "scipy_integrand_callbacks": 5544,
+    "mpmath_quad_calls": 16,
+    "mpmath_integrand_callbacks": 28476,
+    "independent_saved_result_assertions": 818,
+    "independent_review_new_scientific_runs": 0,
+    "old_grid_forward_calls": 0,
+    "backward_calls": 0,
+    "finite_difference_calls": 0,
+    "fit_calls": 0,
+    "actual_environment": {
+      "python": "3.14.4",
+      "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "mpmath": "1.3.0",
+      "device": "cpu",
+      "scipy_dtype": "float64",
+      "mpmath_working_dps_observed": 80,
+      "torch_imported": false,
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      }
+    },
+    "qualification_cost": {
+      "wall_seconds_before_result_write": 3.257571468988317,
+      "cpu_seconds_before_result_write": 3.22946639,
+      "process_peak_RSS_bytes": 91385856,
+      "phase_family_point_and_process_times_are_nested": true
+    },
+    "report": "ZERO_SLOPE_ORACLE_RESULTS.zh.md",
+    "colab_kernel_submissions_observed": 0,
+    "kaggle_planning_error": "NO_READY_ACCOUNT",
+    "rog_process_succeeded": true,
+    "negative_constant_F1_b_coarse_grid_error_increase_retained": true,
+    "ci_integration": {
+      "workflow": ".github/workflows/hcsn-torch-fixed-flow.yml",
+      "review": "CI_ZERO_SLOPE_REVIEW.json",
+      "review_sha256": "298480de5141b7200f80326f9f7f4eab0473b012c2b8c4fd48ddf71b9f0d3f58",
+      "static_assertions": 55,
+      "shell_blocks_parsed": 8,
+      "python_blocks_parsed": 7,
+      "scientific_executions_in_static_review": 0,
+      "hosted_run_success_claimed": false
+    }
   },
   "nonautonomous_cumulative_tangent_theory": {
     "report": "NONAUTONOMOUS_CUMULATIVE_TANGENT.zh.md",
     "sha256": "b29ce863b4dbf220c63f7e88c5336d70a86e0756c95e17f86127c42848f806ad",
     "scientific_executions": 0,
     "scope": "Finite cumulative b derivative expressions in Phi/erfc, with a separate a=0 formula; near-zero cancellation remains, and the independent oracle continues to use integrals."
+  },
+  "nonautonomous_explicit_error_theory": {
+    "report": "NONAUTONOMOUS_LINEAR_ERROR_BOUND.zh.md",
+    "sha256": "b214992ed5bd5b42afc42079dfd15d16c963d7c2b314e0be1196092824e05878",
+    "review": "NONAUTONOMOUS_LINEAR_ERROR_BOUND_REVIEW.zh.md",
+    "review_sha256": "c28a4d4f7e8a61b02b75e8bfb116fe8cb15e8fb7a3fe0fd3678f95870d9c68c9",
+    "scientific_executions": 0,
+    "scope": "Explicit real-arithmetic O(h) errors for fixed affine-drift F/J/readouts and four tangents, with no unknown derivative supremum. Conservative constants do not provide useful bounds at the current four grids; no floating-point enclosure."
+  },
+  "nonautonomous_residual_control_theory": {
+    "report": "NONAUTONOMOUS_RESIDUAL_CONTROL.zh.md",
+    "sha256": "d51ab28713ffa355370782e3c371694349c6a77dea54a17f7071c92e6b03257b",
+    "review": "NONAUTONOMOUS_RESIDUAL_CONTROL_REVIEW.zh.md",
+    "review_sha256": "f47287a240f3751add022eedf8fb3a05b7c05a5e82318f96dcc1cc0726f61019",
+    "scientific_executions": 0,
+    "scope": "Conditional real-arithmetic residual bounds use the true probability renewal inverse with L1 factor 8 and pointwise factor 7B0; exact staircase update residual identity. Complete continuous first-passage residual control remains an uncomputed input, not supplied by old grid summaries."
   }
 }

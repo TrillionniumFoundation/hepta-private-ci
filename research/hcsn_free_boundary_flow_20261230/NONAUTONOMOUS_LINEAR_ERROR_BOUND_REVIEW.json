@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.nonautonomous-explicit-error-bound-review.v1",
+  "date": "2026-12-30",
+  "status": "no_must_fix_mathematical_findings_within_stated_domain",
+  "reviewed_source": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NONAUTONOMOUS_LINEAR_ERROR_BOUND.zh.md",
+    "bytes": 24072,
+    "lines": 788,
+    "sha256": "b214992ed5bd5b42afc42079dfd15d16c963d7c2b314e0be1196092824e05878",
+    "full_content_read": true
+  },
+  "implementation_pins_observed": [
+    {
+      "path": "tools/hcsn/nonautonomous_linear_20261230/operator.py",
+      "bytes": 5331,
+      "sha256": "2dc81578f95aa8964a986f07a68b824bd03892d09fffa94aa84ee6f62e5d4a91"
+    },
+    {
+      "path": "tools/hcsn/nonautonomous_linear_20261230/reference.py",
+      "bytes": 6095,
+      "sha256": "49db3e7b5eda20d5d6ed9ff68191c29fc22ef5bb8291a3fe70673c7c76ecc24f"
+    },
+    {
+      "path": "tools/hcsn/nonautonomous_linear_20261230/README.md",
+      "bytes": 10138,
+      "sha256": "756c6065fe1f19815f10d1749ba455f92aa3ab1e5bebeb4d1ff279514a4501a8"
+    }
+  ],
+  "domain": {
+    "T": "2",
+    "r": "1/4",
+    "x": [
+      "1/4",
+      "1"
+    ],
+    "sigma": [
+      "1/2",
+      "1"
+    ],
+    "a": [
+      "-1/4",
+      "1/4"
+    ],
+    "b": [
+      "-1/4",
+      "1/4"
+    ],
+    "N_api": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "error_arithmetic": "ideal real",
+    "derivatives": [
+      "x",
+      "sigma",
+      "a",
+      "b"
+    ],
+    "discrete_error_scope": "all arrival/release grid nodes, not unspecified off-grid interpolation"
+  },
+  "checked_sections": [
+    "Gaussian envelope and finite polynomial S constants",
+    "four coordinate log-P mixed derivatives",
+    "kernel q0/qtheta/d0/dtheta constants",
+    "arrival versus release differentiability and diagonal extension",
+    "sqrt product integration and Ktheta eF",
+    "continuous counting mass and L1 inverse",
+    "signed discrete A^8 inverse",
+    "A_theta eJ and Delta A J_theta error terms",
+    "all three readouts and four coordinate tangents",
+    "symbolic lower bound on the supplied upper-bound expression, not on actual error"
+  ],
+  "blocking_findings": [],
+  "no_numerical_pass_used_as_proof": true,
+  "scientific_activity": {
+    "module_imports": 0,
+    "numerical_experiments": 0,
+    "qualification_runs": 0,
+    "old_source_changes": 0,
+    "archived_result_changes": 0
+  },
+  "not_established": [
+    "practical small error guarantee at the four current grids",
+    "floating-point interval enclosure",
+    "uniform-box discrete positivity",
+    "general history-dependent closed-loop error bound",
+    "training or generalization advantage",
+    "machine-checked formal proof"
+  ],
+  "report": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NONAUTONOMOUS_LINEAR_ERROR_BOUND_REVIEW.zh.md",
+    "bytes": 5677,
+    "sha256": "c28a4d4f7e8a61b02b75e8bfb116fe8cb15e8fb7a3fe0fd3678f95870d9c68c9"
+  }
+}

@@ -9,6 +9,8 @@ on:
       - "tools/hcsn/closed_loop_flow_20261230/**"
       - "tools/hcsn/renewal_boundary_20261230/**"
       - "tools/hcsn/nonautonomous_linear_20261230/**"
+      - "tools/hcsn/zero_slope_oracle_20261230/**"
+      - "research/hcsn_free_boundary_flow_20261230/cloud/colab_nonautonomous/nonautonomous.json.gz"
       - "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py"
       - "tools/hcsn/time_ordered_flow_20261230/flow.py"
       - "tools/hcsn/time_ordered_flow_20261230/sensitivity.py"
@@ -20,6 +22,8 @@ on:
       - "tools/hcsn/closed_loop_flow_20261230/**"
       - "tools/hcsn/renewal_boundary_20261230/**"
       - "tools/hcsn/nonautonomous_linear_20261230/**"
+      - "tools/hcsn/zero_slope_oracle_20261230/**"
+      - "research/hcsn_free_boundary_flow_20261230/cloud/colab_nonautonomous/nonautonomous.json.gz"
       - "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py"
       - "tools/hcsn/time_ordered_flow_20261230/flow.py"
       - "tools/hcsn/time_ordered_flow_20261230/sensitivity.py"
@@ -65,6 +69,8 @@ jobs:
             tools/hcsn/closed_loop_flow_20261230
             tools/hcsn/renewal_boundary_20261230
             tools/hcsn/nonautonomous_linear_20261230
+            tools/hcsn/zero_slope_oracle_20261230
+            research/hcsn_free_boundary_flow_20261230/cloud/colab_nonautonomous
             tools/hcsn/calibrated_operator_r11_20261031
             tools/hcsn/time_ordered_flow_20261230
 
@@ -94,14 +100,16 @@ jobs:
           import os
           from pathlib import Path
           sources = {}
-          for directory in ("closed_loop_flow_20261230", "renewal_boundary_20261230", "nonautonomous_linear_20261230"):
+          for directory in ("closed_loop_flow_20261230", "renewal_boundary_20261230", "nonautonomous_linear_20261230", "zero_slope_oracle_20261230"):
               for path in sorted((Path("tools/hcsn") / directory).iterdir()):
                   if path.is_file() and path.suffix in (".py", ".json", ".md"):
                       raw = path.read_bytes()
                       sources[str(path)] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
           kernel = Path("tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py")
-          raw = kernel.read_bytes()
-          sources[str(kernel)] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+          previous = Path("research/hcsn_free_boundary_flow_20261230/cloud/colab_nonautonomous/nonautonomous.json.gz")
+          for path in (kernel, previous):
+              raw = path.read_bytes()
+              sources[str(path)] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
           target = Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "feedback-renewal-source-identities.json"
           target.write_text(json.dumps(sources, indent=2) + "\n")
           PY
@@ -247,6 +255,88 @@ jobs:
               assert actual[name] == preflight["installed_distribution_versions"][name]
           assert actual["device"] == "cpu" and actual["dtype"] == "float64" and actual["torch_threads"] == 1
           print("Affine-drift forward, four-parameter backward, gauge and frozen counts match.")
+          PY
+
+      - name: Qualify continuous zero-slope renewal tangent oracle
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.zero_slope_oracle_20261230.qualify \
+            --output "$HCSN_AUTOGRAD_RESULTS/zero-slope-oracle.json" \
+            2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/zero-slope-oracle.log"
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          output = Path(os.environ["HCSN_AUTOGRAD_RESULTS"])
+          module = Path("tools/hcsn/zero_slope_oracle_20261230")
+          result = json.loads((output / "zero-slope-oracle.json").read_text())
+          protocol_raw = (module / "PROTOCOL.json").read_bytes()
+          protocol = json.loads(protocol_raw)
+          identities = json.loads((output / "feedback-renewal-source-identities.json").read_text())
+          assert result["schema"] == "hepta.hcsn.zero-slope-oracle-result.v1"
+          assert result["all_passed"] is True and not result["failures"]
+          assert result["checks"] == len(result["check_records"]) == protocol["expected_total_checks"] == 151
+          assert all(row["passed"] is True for row in result["check_records"])
+          assert len({(row["name"], row["detail"]) for row in result["check_records"]}) == 151
+          assert result["protocol"] == protocol and protocol["frozen"] is True
+          assert result["source_sha256"]["PROTOCOL.json"] == hashlib.sha256(protocol_raw).hexdigest()
+          assert set(result["source_sha256"]) == {"oracle.py", "qualify.py", "README.md", "PROTOCOL.json"}
+          for name, digest in result["source_sha256"].items():
+              path = module / name
+              raw = path.read_bytes()
+              assert identities[str(path)] == {"bytes": len(raw), "sha256": digest}
+              assert hashlib.sha256(raw).hexdigest() == digest
+          assert {name: digest for name, digest in result["source_sha256"].items()
+                  if name != "PROTOCOL.json"} == protocol["source_sha256"]
+          old = protocol["previous_result"]
+          previous_path = Path(old["repo_relative_path"])
+          assert identities[str(previous_path)] == {"bytes": old["gzip_bytes"], "sha256": old["gzip_sha256"]}
+          assert result["previous_result"] == {
+              "carrier_bytes": old["gzip_bytes"], "carrier_sha256": old["gzip_sha256"],
+              "original_bytes": old["original_bytes"], "original_sha256": old["original_sha256"],
+          }
+          assert len(result["families"]) == len(protocol["families"]) == 2
+          assert [{"family": row["family"], "a": row["a"]} for row in result["families"]] == protocol["families"]
+          assert len(result["volterra_points"]) == 8
+          assert [(row["family"], row["a"], row["s"], row["u"]) for row in result["volterra_points"]] == [
+              (family["family"], family["a"], s, u)
+              for family in protocol["families"] for s, u in protocol["points"]
+          ]
+          assert all(row["status"] == "completed" and row["checks_passed"] is True
+                     for row in result["families"] + result["volterra_points"])
+          assert len(result["rejections"]) == len(protocol["rejection_names"]) == 8
+          assert [row["name"] for row in result["rejections"]] == protocol["rejection_names"]
+          assert all(row["passed"] is True for row in result["rejections"])
+          counts = result["execution_counts"]
+          dynamic = {"oracle": "scipy_integrand_calls", "qualification": "mp_integrand_calls"}
+          assert set(counts) == set(protocol["expected_execution_counts"])
+          for group, expected in protocol["expected_execution_counts"].items():
+              assert set(counts[group]) == set(expected) | {dynamic[group]}
+              assert {name: counts[group][name] for name in expected} == expected
+          scipy_traces = [trace for row in result["families"] + result["volterra_points"] for trace in row["scipy_trace"]]
+          mp_traces = [trace for row in result["families"] for trace in row["mpmath_trace"]]
+          assert len(scipy_traces) == counts["oracle"]["scipy_quad_completed"] == 24
+          assert len(mp_traces) == counts["qualification"]["mp_quad_completed"] == 16
+          assert all(trace["integrand_calls"] == trace["reported_neval"] for trace in scipy_traces)
+          assert sum(trace["integrand_calls"] for trace in scipy_traces) == counts["oracle"]["scipy_integrand_calls"]
+          assert sum(trace["integrand_calls"] for trace in mp_traces) == counts["qualification"]["mp_integrand_calls"]
+          assert result["saved_grid_diagnostics_error"] is None
+          assert [row["family"] for row in result["saved_grid_diagnostics"]] == [row["family"] for row in protocol["families"]]
+          assert all(row["N"] == old["selected_N"] for row in result["saved_grid_diagnostics"])
+          # Saved-grid errors and observed orders remain diagnostics without a new acceptance gate.
+          preflight = json.loads((output / "environment-preflight.json").read_text())
+          actual = result["environment"]
+          assert actual["python"] == preflight["python"]
+          assert actual["platform"] == preflight["platform"]
+          for name in ("numpy", "scipy", "mpmath"):
+              assert actual[name] == preflight["installed_distribution_versions"][name]
+          assert actual["device"] == "cpu" and actual["scipy_dtype"] == "float64"
+          assert actual["mpmath_working_dps_observed"] == protocol["mpmath"]["dps"] == 80
+          assert actual["torch_imported"] is False
+          assert actual["thread_environment"] == {name: "1" for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS")}
+          print("Continuous zero-slope oracle, frozen identities and measured counters match; saved-grid errors remain diagnostics.")
           PY
 
       - name: Preserve results and failures

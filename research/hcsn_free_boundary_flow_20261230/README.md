@@ -278,7 +278,9 @@ Call 朝更大安全距离驱动，不等于把状态拉回静息点。当 A 随
 
 零趋势处另推导了连续b切向：首达密度及第n次reset密度具有有限公式，M/F1切向为有限连续积分。日历时间必须包含全部不应期，且b=0的核虽为零，其b导数不能删去。[独立推导](NONAUTONOMOUS_ZERO_SLOPE_TANGENT.zh.md)目前属于新增数学参照，不计入上述已冻结779项的连续对照。
 
-对零趋势处的连续b切向，已单独冻结[积分oracle](../../tools/hcsn/zero_slope_oracle_20261230/)、[源码审阅](ZERO_SLOPE_ORACLE_SOURCE_REVIEW.zh.md)与[执行计划](ZERO_SLOPE_ORACLE_EXECUTION_PLAN.v1.json)：两常漂移族、8个原Volterra点控制、预声明151项；当前为源码预发布，尚无该次运行结果。它只读取旧8组网格的保存梯度作诊断，不重跑原图。另有[累计导数闭式](NONAUTONOMOUS_CUMULATIVE_TANGENT.zh.md)，近零漂移存在数值相消，未据纸面闭式替换积分路线。
+对零趋势处的连续b切向，[独立积分oracle](../../tools/hcsn/zero_slope_oracle_20261230/)已单次执行151项全部通过，818条保存值复核通过。Colab分配未确认（0 kernel提交），Kaggle无ready account；在先发布替代计划后，同一冻结包经HeptaRuntime于ROG CPU完成，原云状态没有被改写为已释放。24次SciPy/16次高精度积分，0旧图重跑/BP，最大数值交叉差7.03e−17。N256旧网格M_b误差约0.00151/0.00185，负漂移F1_b在32→64反增，完整保留。[实测与成本](ZERO_SLOPE_ORACLE_RESULTS.zh.md)、[只读复核](ZERO_SLOPE_ORACLE_RESULT_REVIEW.zh.md)、[原计划](ZERO_SLOPE_ORACLE_EXECUTION_PLAN.v1.json)、[替代计划](ZERO_SLOPE_ORACLE_EXECUTION_PLAN.rog.v1.json)分别记录。另有[累计导数闭式](NONAUTONOMOUS_CUMULATIVE_TANGENT.zh.md)，近零漂移存在相消，未据纸面闭式替换积分路线。
+
+连续与离散误差另有两条独审证明。[显式O(h)界](NONAUTONOMOUS_LINEAR_ERROR_BOUND.zh.md)覆盖整个紧盒、全三角F/J及四参数切向，没有未知导数上确界，但其通用常数在N256仍可大于10^20；这是上界很松，不是实际误差大。[连续残差控制](NONAUTONOMOUS_RESIDUAL_CONTROL.zh.md)改用真实更新核的L1收缩与有限8次事件，使更新逆常数为8和7B0，并证明对齐阶梯重建的全时间更新残差等于矩阵残差。全三角首达残差仍需严格控制；旧矩阵摘要和有限采样不足以补齐这一条件。两份新证明都没有新增科学运行或宣称现有网格取得严格浮点精度。
 
 ### HIA 增量：一次实际原生功能资格
 
