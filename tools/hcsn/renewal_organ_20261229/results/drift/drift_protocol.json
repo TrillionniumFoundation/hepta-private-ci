@@ -1,0 +1,36 @@
+{
+ "arms": [
+  "noop",
+  "exact",
+  "shrink",
+  "contrast",
+  "template",
+  "plain",
+  "metric"
+ ],
+ "conditional_control": "roll the same held-out logit increments by one image",
+ "data": "UCI index modulo 7 old 0,1 edit 2,3,4 internal 5,6. External USPS 2007 all rows",
+ "input_digests": {
+  "digits.csv.gz": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",
+  "zip.test.RData": "dd652f33aa679d1a71662a0df49b75dac30b616dac1a51c353fd21109301782a"
+ },
+ "limits": {
+  "max": "1/16",
+  "mse_increase": "1/512",
+  "rms": "1/64",
+  "row_l1": "1/2"
+ },
+ "low_precision": "round to Q4 before a fresh validation, no silent acceptance",
+ "note": "UCI had been used in preceding diagnostics. USPS not used for editing.",
+ "parents": "new hand-set FP64 HCSN with Q18 hidden and Q20 last weights",
+ "primary": "metric vs parent on external USPS: MSE, affine-invariant error, cyclic mismatch",
+ "source": {
+  "decoder_factor.py": "1ae76c979b269c701b5474faa78117fb5c8c7dcce0d66f288214ade0b666a252",
+  "decoder_guard.py": "6d8531f2f8eb4b28bddf163311b196d85e29074b2e69d30afce52ad99b70826b",
+  "decoder_hcsn.py": "2e656e4e84daa4e274b5aae3d8c492543d481f332942fc18e72f39aa7c46c741",
+  "decoder_protocol.json": "4069e0a31e83d77652e19c72d0c905c137ed77316e61a1d51d0669a8db4ae349",
+  "drift_guard.py": "ad8c7c1bdc36da6f4f0286bdb68d159948a38c5361631bfb0c0f29b1ee26f2c6",
+  "drift_score.py": "61a7e864d2dbc4ba8630112a7db05bbf532366e653ad7fd77b1ff1714200492f",
+  "drift_world.py": "05b3414205fc910481c796a7a0a6d3807445274f5dc1458bcb9e432fd22448fd"
+ }
+}

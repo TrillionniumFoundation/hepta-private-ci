@@ -1,0 +1,91 @@
+{
+ "budget": 0.5,
+ "compared": [
+  "parent",
+  "guard",
+  "unprotected_bias_copy",
+  "outer_reject",
+  "outer_fallback"
+ ],
+ "dataset": {
+  "encoding": "raw file",
+  "path": "sklearn/datasets/data/digits.csv.gz",
+  "ref": "1.5.2",
+  "repository_full_name": "scikit-learn/scikit-learn",
+  "sha": "e191a13019b607d4477d1031503ab46218e21040",
+  "sha256": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22"
+ },
+ "eps_q": [
+  4,
+  64,
+  1024,
+  16384,
+  262144
+ ],
+ "framework": "NumPy FP64 two-block hand-filled HCSN CPU, no checkpoint, no BP",
+ "grid": 24,
+ "other_blobs": {
+  "NDU_ACTUAL_DECODER_CONVEX_REGION_INDEPENDENT_REVIEW_ZH.md": "048cb35bc61894293cc4beab2c90cfa5f0f8a25c",
+  "NDU_ACTUAL_DECODER_CONVEX_REGION_ZH.md": "b3083bfad6b1954ce9d0c77526e5740cb694058b",
+  "config.py": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+  "model.py": "36f6c71d0b01cfab16bb28f2d6e22041587444cd",
+  "text_models.py": "717c24c4f5c1e4f63715e6a40a14e4a13993f572"
+ },
+ "pins": {
+  "decoder_guard.py": "6d8531f2f8eb4b28bddf163311b196d85e29074b2e69d30afce52ad99b70826b",
+  "decoder_hcsn.py": "2e656e4e84daa4e274b5aae3d8c492543d481f332942fc18e72f39aa7c46c741"
+ },
+ "primary": "uniform convex domain, four Q24 units, protected preactivation bytes, per-cell, per-sample and profile gains",
+ "profile": {
+  "beta": [
+   0,
+   0.1
+  ],
+  "delta": 1,
+  "lambda": 0.005,
+  "n": 128,
+  "p": "1/128",
+  "rho": 0.02
+ },
+ "scenes": {
+  "image": "UCI digits x[:,7] support, protect all zero, edit first 64 active, rest held",
+  "speech": "synthetic PCM lengths 2797..4096, 64 per sine/cosine/frequency change"
+ },
+ "source_bindings": [
+  {
+   "bytes": 5773,
+   "execution_relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/image_models.py",
+   "git_blob_sha": "671fca8e26ddc4e5ae9014d182faf06897263afb",
+   "matches_frozen_source": true,
+   "published_git_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/image_models.py",
+   "sha256": "69cf56194a6272859d07ff8c460075314b20516fe29ccf5694d9f36bfb9b73fa"
+  },
+  {
+   "bytes": 4981,
+   "execution_relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/speech_models.py",
+   "git_blob_sha": "f0593b8691ac9f19da48be929e42623066272914",
+   "matches_frozen_source": true,
+   "published_git_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/speech_models.py",
+   "sha256": "704a024374942aacacaeaa26940291b6e363a587f12d8748d9052ae25317a344"
+  },
+  {
+   "bytes": 8586,
+   "execution_relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_models.py",
+   "git_blob_sha": "77a119db5359172231959ec154464404a806fa60",
+   "matches_frozen_source": true,
+   "published_git_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_models.py",
+   "sha256": "815c5c6cbb34422069b2c81c035b26d57b80ba40ae96cebd6a987dac181b85a8"
+  },
+  {
+   "bytes": 5339,
+   "execution_relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_law.py",
+   "git_blob_sha": "67482e7c0fa2e59d43c9f976e9ff8fb27e6fb3f6",
+   "matches_frozen_source": true,
+   "published_git_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_law.py",
+   "sha256": "ee7afe662a652da78a572a2f752867a5b3e1c7cf82e86c9a978aa596baefe45f"
+  }
+ ],
+ "source_ref": "b8c176b2e2f75cfa544f44a2737b80c6f6e78340",
+ "source_repository": "TrillionniumFoundation/hepta-private-ci",
+ "weight_bits": 18
+}
