@@ -61,7 +61,7 @@ jobs:
           ignore_words_file: .codespellignore
           # Preserve these two exact, hash-bound V6 fixture payloads.
           # The admitted probability audit is checked separately below.
-          skip: ./.git,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704,./research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py,./hia/tests/fixtures/intuition_distribution/original_inputs.bin.zlib
+          skip: ./.git,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704,./research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py,./hia/tests/fixtures/intuition_distribution/original_inputs.bin.zlib,./research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/figures/temporal_tau1_feedback.pdf
 
       - name: Codespell immutable probability audit
         if: steps.probability-audit.outputs.present == 'true'

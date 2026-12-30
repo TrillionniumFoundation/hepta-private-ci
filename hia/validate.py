@@ -28,6 +28,8 @@ import time
 import tomllib
 import xml.etree.ElementTree as ET
 
+if sys.flags.optimize:
+    raise RuntimeError("HIA qualification requires Python assertions; run without -O or PYTHONOPTIMIZE")
 
 from agent_run_context_report import admit_report as admit_agent_run_context_report
 
@@ -56,6 +58,8 @@ import qualification_transport as transport
 import consumer_qualification as qualification
 import sqlite_durable_session_v6_ci as sqlite_v6
 import sqlite_owned_resource_v7_ci as sqlite_v7
+import patch_application_ci as application
+import patch_application_public_ci as application_public
 
 
 def require(condition, message):
@@ -586,6 +590,59 @@ def git_oracles(repo):
                          "path": source_path, "sha256": authority["sha256"],
                          "bytes": authority["bytes"], "git_blob": authority["git_blob"],
                          "ancestor": True})
+    timestamp_validation = repo / "hia/tests/fixtures/timestamp_validation/originals.json"
+    component_paths = (timestamp_validation.parent, repo / "hia/timestamp_validation.hepta")
+    timestamp_validation_required = any(path.exists() or path.is_symlink() for path in component_paths)
+    if not timestamp_validation_required:
+        selection = repo / "hia/toolchain.json"
+        if selection.exists() or selection.is_symlink():
+            selected = json.loads(selection.read_text())
+            require(isinstance(selected, dict)
+                    and selected.get("schema") == "codex.hia.toolchain.v1"
+                    and isinstance(selected.get("modules"), list) and selected["modules"]
+                    and all(isinstance(name, str) and re.fullmatch(r"[a-z0-9_]+", name)
+                            for name in selected["modules"])
+                    and len(selected["modules"]) == len(set(selected["modules"])),
+                    "oracle discovery requires an exact selected module inventory")
+            timestamp_validation_required = "timestamp_validation" in selected["modules"]
+    if timestamp_validation_required:
+        require(sha(timestamp_validation) == "ae7fe3a5551421a24c3da36ae5a7949a8a6ca2138a2ad408c9fa0130d5e07ab7",
+                "original timestamp-validation source manifest differs")
+        manifest = json.loads(timestamp_validation.read_text())
+        require(manifest.get("schema") == "codex.hia.timestamp-validation-originals.v1"
+                and manifest.get("source_revision") == "2a2bdb714d2f6b261f022053ebd83367c81f0760"
+                and manifest.get("source_tree") == "9192becc480b54be35175a3f01215ae63a5ec1b7",
+                "original timestamp-validation commit/tree differs")
+        require(manifest["file_count"] == len(manifest["files"]) == 31
+                and len({row["source_path"] for row in manifest["files"]}) == 31,
+                "original timestamp-validation complete source inventory differs")
+        raw_commit = timestamp_validation.with_name("original-commit.raw").read_bytes()
+        require(hashlib.sha1(b"commit " + str(len(raw_commit)).encode() + b"\0" + raw_commit).hexdigest()
+                == manifest["source_revision"]
+                and raw_commit.startswith(("tree " + manifest["source_tree"] + "\n").encode()),
+                "original timestamp-validation complete commit object differs")
+        for authority in manifest["files"]:
+            source_path = authority["source_path"]
+            relative = Path(authority["fixture_path"])
+            require(set(authority) == {"source_path", "fixture_path", "bytes", "sha256", "git_blob"}
+                    and source_path.startswith(("codex-rs/", "hia/")) and ".." not in Path(source_path).parts
+                    and not relative.is_absolute() and ".." not in relative.parts
+                    and relative.as_posix() == "hia/tests/fixtures/timestamp_validation/originals/" + source_path + ".txt"
+                    and type(authority["bytes"]) is int and authority["bytes"] >= 0
+                    and re.fullmatch(r"[0-9a-f]{64}", authority["sha256"])
+                    and re.fullmatch(r"[0-9a-f]{40}", authority["git_blob"]),
+                    "original timestamp-validation requires exact complete-file identities")
+            retained = (repo / relative).read_bytes()
+            require(len(retained) == authority["bytes"]
+                    and hashlib.sha256(retained).hexdigest() == authority["sha256"]
+                    and hashlib.sha1(b"blob " + str(len(retained)).encode() + b"\0" + retained).hexdigest()
+                    == authority["git_blob"],
+                    "original timestamp-validation retained source differs")
+            rows.append({"revision": manifest["source_revision"], "tree": manifest["source_tree"],
+                         "path": source_path, "sha256": authority["sha256"],
+                         "bytes": authority["bytes"], "git_blob": authority["git_blob"],
+                         "ancestor": True})
+    rows.extend(application.historical_inputs(repo))
     return rows
 
 
@@ -1481,6 +1538,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             domain_modules.append("learning_ledger_envelope")
         for module in domain_modules:
             arguments = ["--library-dir", native, "--build-profile", "current-locked"]
+            if module == "patch_application":
+                arguments = ["--producer", repo, "--library-dir", native]
             if module == "operations_claim_transition" and original_workspace is not None:
                 arguments.extend(["--original-workspace", original_workspace])
             if module == "ndu_fixed" and ndu_original_workspace is not None:
@@ -1524,6 +1583,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_model_cache_freshness_abi.py",
                           "test_model_metadata_lookup_abi.py",
                           "test_timestamp_deadline_abi.py",
+                          "test_timestamp_validation_abi.py",
                           "test_neuron_interval_plan_abi.py",
                           "test_neuron_calibration_abi.py",
                           "test_intuition_calibrated_abi.py",
@@ -1532,6 +1592,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_neuron_output_plan_abi.py",
                           "test_neuron_calibration_profile_abi.py",
                           "test_neuron_tick_input_abi.py",
+                          "test_neuron_f32_q24_abi.py",
                           "test_binary64_affine_abi.py",
                           "test_inference_admission_abi.py",
                           "test_inference_journal_budget_abi.py",
@@ -1594,8 +1655,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                 require("RUSTC" in base, "temporal original requires the actual pinned Rust compiler")
                 command.extend(["--cargo", Path(base["RUSTC"]).resolve().with_name("cargo")])
             if script in ("test_model_cache_freshness_abi.py", "test_timestamp_deadline_abi.py",
-                          "test_model_metadata_lookup_abi.py"):
-                require("RUSTC" in base, "model-cache original requires the actual pinned Rust compiler")
+                          "test_model_metadata_lookup_abi.py", "test_timestamp_validation_abi.py"):
+                require("RUSTC" in base, "complete original crate requires the actual pinned Rust compiler")
                 command.extend(["--cargo", Path(base["RUSTC"]).resolve().with_name("cargo")])
             if script == "test_example_validation_abi.py":
                 command.extend(["--cargo", shutil.which("cargo") or "cargo"])
@@ -1603,7 +1664,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                     ("test_responses_dispatch_abi.py", "test_operations_claim_transition_abi.py",
                      "test_ndu_fixed_abi.py", "test_model_cache_freshness_abi.py",
                      "test_example_validation_abi.py", "test_timestamp_deadline_abi.py",
-                     "test_model_metadata_lookup_abi.py")
+                     "test_model_metadata_lookup_abi.py", "test_timestamp_validation_abi.py")
                     else (build, rust))
             if script == "test_learning_ledger_envelope_abi.py":
                 deps += (checked_gates["learning_ledger_event-abi"],)
@@ -1652,6 +1713,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             )
             if ndu_gate:
                 report_check = lambda _, p=report, d=native: ndu_report(p, "native_calls", live=True, library_dir=d)
+            if name == application.ABI_STAGE:
+                report_check = lambda _, p=report: application.admit_abi(repo, native, p)
             if complete_consumers:
                 raw_report_check = report_check
 
@@ -1705,11 +1768,14 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                         "unexpected policy environment")
                 native_env.update(value["environment"])
                 return {"report": str(policy_report), "actual_compiler_artifacts_qualified": False}
+            application_inputs = ([item for name in application_public.SCRIPTS
+                                   for item in ("--bind-input", repo / "hia/tests" / name)]
+                                  if "patch_application" in lock.get("modules", []) else [])
             prepare = run.stage("policy-prepare", [sys.executable, repo / "hia/prepare_unified_diff_policy.py",
                                 "--repo", repo, "--rustc", base.get("RUSTC", "missing-rustc"),
                                 "--config", output / "policy/config.json",
                                 "--receipt-root", output / "policy/receipts", "--bind-input",
-                                config, "--report", policy_report], cwd=repo, env=base,
+                                config, *application_inputs, "--report", policy_report], cwd=repo, env=base,
                                 depends=(source, rust, configured, *preparation_dependency), check=policy_configuration)
             native_gates = (checked_gates["current-admission"],)
             if "fd_transfer" in data["platform_components"]:
@@ -1741,6 +1807,25 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             admitted = run.stage("policy-admission", [sys.executable, repo / "hia/similar_policy.py",
                                  "--verify-cargo-log", output / "logs/policy-consumer-build.stdout"],
                                  cwd=repo, env=policy_env, depends=(policy_build,), check=policy_admission)
+            if "patch_application" in lock.get("modules", []):
+                caller = application.CALLER_STAGE
+                caller_target = output / "cargo" / caller
+                def fresh_caller_target(_):
+                    caller_target.mkdir(parents=True, exist_ok=False)
+                    require(not any(caller_target.iterdir()), "application caller target must start empty")
+                    return {"target": str(caller_target), "observed_empty": True}
+                prerequisites = (source, source_retained, obligations, rust, oracle, build, admitted,
+                                 checked_gates[application.ABI_STAGE], checked_gates["current-admission"])
+                target_ready = run.stage(caller + "-target", depends=prerequisites, check=fresh_caller_target)
+                report = output / "reports" / (caller + ".json")
+                run.stage(caller, [sys.executable, repo / "hia/tests/test_native_patch_application_v2_caller.py",
+                          "--producer", repo, "--reference-repo", repo, "--library-dir", native,
+                          "--rustc", base.get("RUSTC", "missing-rustc"),
+                          "--work-dir", output / (caller + "-work"), "--report", report],
+                          cwd=repo, env={**native_env, "CARGO_TARGET_DIR": str(caller_target)},
+                          depends=(*prerequisites, target_ready),
+                          check=lambda _: qualification.matrix_formal_report(
+                              run, repo, report, caller, "complete_public_pairs", Path(base["RUSTC"]), lock, positive_report))
             if v7_stage is not None:
                 sqlite_v7.owner_tests(
                     run, repo, config, {**native_env, **v7_environment},

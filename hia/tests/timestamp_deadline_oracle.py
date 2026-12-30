@@ -18,6 +18,8 @@ PACKAGE_PREFIX = "codex-rs/utils/time/"
 NEW_PACKAGE_FILES = {
     PACKAGE_PREFIX + "src/hia_native_timestamp_deadline.rs",
     PACKAGE_PREFIX + "src/hia_native_timestamp_deadline_tests.rs",
+    PACKAGE_PREFIX + "src/hia_native_timestamp_validation.rs",
+    PACKAGE_PREFIX + "src/hia_native_timestamp_validation_tests.rs",
 }
 CASES = 3655
 

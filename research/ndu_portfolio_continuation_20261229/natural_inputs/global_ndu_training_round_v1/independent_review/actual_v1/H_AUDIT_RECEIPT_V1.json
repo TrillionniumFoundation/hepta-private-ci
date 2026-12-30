@@ -1,0 +1,64 @@
+{
+  "audit_resource": {
+    "address_space": [
+      536870912,
+      536870912
+    ],
+    "affinity": [
+      0
+    ],
+    "external_wall_limit_seconds": 120
+  },
+  "audit_seconds": 1.5879225699900417,
+  "authoritative_status": {
+    "at_unix_ms": 1798605673353,
+    "exit_code": 0,
+    "job_id": "1a2c5408a67-49c7-1d279",
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "timed_out": false
+  },
+  "bindings": {
+    "bytes": 585,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_readonly_audit_v1/AFTER_RUN_BINDINGS_V1.json",
+    "sha256": "4d8630de29e2d03d072d586aec51176881aa3d63ed8ef0c1c60286d6c7044c10"
+  },
+  "checks": 208966,
+  "failed_checks": 0,
+  "invocation": {
+    "bytes": 2496,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_readonly_audit_v1/INVOCATION_V1.json",
+    "sha256": "0c35a5540c725820f5877e3ecf7fbfbf759fae2f91d9dbd99ab883947baeea1f"
+  },
+  "limitation": "V1 original report retained unchanged. A separately reviewed V2 may strengthen scalar/trial cross-record linkage; this receipt does not claim that additional check already ran.",
+  "raw_secret_tool_fields_excluded": true,
+  "report": {
+    "bytes": 123366,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_readonly_audit_v1/results/REVIEW.json",
+    "sha256": "20dde423da6c2ad61d002ba5e8fb5e7e14e05203de21a2101e2b9ff096f32f51"
+  },
+  "requested_cpu_quota_percent": 100,
+  "requested_outer_memory_max_bytes": 536870912,
+  "requested_outer_seconds": 120,
+  "schema": "hepta.readonly-audit-authoritative-receipt.v1",
+  "scope": {
+    "database_queries": 0,
+    "model_calls": 0,
+    "native_or_scalar_solver_calls": 0,
+    "private_data_read_as_opaque_bytes_only": true,
+    "private_gradient_values_not_independently_recomputed": true,
+    "public_arithmetic_is_consistency_diagnostics_not_outward_rounding": true,
+    "scientific_retries": 0,
+    "tensor_deserializations": 0,
+    "torch_imports": 0,
+    "training_updates": 0
+  },
+  "source_freeze": {
+    "bytes": 1186,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_actual_review_source_v1/SOURCE_FREEZE_V1.json",
+    "sha256": "4b091bd3956ba230563a2b536cff4607fc5bc64c52f1e153ba125cfdd82fb137"
+  },
+  "stderr": "",
+  "stdout": "{\"source_gate_passed\": true, \"bindings\": {\"path\": \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_readonly_audit_v1/AFTER_RUN_BINDINGS_V1.json\", \"bytes\": 585, \"sha256\": \"4d8630de29e2d03d072d586aec51176881aa3d63ed8ef0c1c60286d6c7044c10\"}, \"audit_argv\": [\"/usr/bin/python3\", \"-I\", \"-S\", \"-B\", \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_actual_review_source_v1/audit_training.py\", \"--source-freeze\", \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_actual_review_source_v1/SOURCE_FREEZE_V1.json\", \"--source-freeze-sha256\", \"4b091bd3956ba230563a2b536cff4607fc5bc64c52f1e153ba125cfdd82fb137\", \"--bindings\", \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_readonly_audit_v1/AFTER_RUN_BINDINGS_V1.json\", \"--bindings-sha256\", \"4d8630de29e2d03d072d586aec51176881aa3d63ed8ef0c1c60286d6c7044c10\", \"--output\", \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_readonly_audit_v1/results\"]}\n{\"bytes\": 123366, \"checks\": 208966, \"failed\": 0, \"passed\": true, \"report\": \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_readonly_audit_v1/results/REVIEW.json\", \"sha256\": \"20dde423da6c2ad61d002ba5e8fb5e7e14e05203de21a2101e2b9ff096f32f51\"}\n"
+}

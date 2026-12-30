@@ -158,6 +158,7 @@ impl Error for NativeAbiError {}
     feature = "neuron-runtime-config",
     feature = "neuron-calibration-profile",
     feature = "neuron-tick-input",
+    feature = "neuron-f32-q24",
     feature = "binary64-affine",
     feature = "memory-cell-q12",
     feature = "supervisor-restart",
@@ -463,6 +464,11 @@ pub use neuron_calibration_profile::neuron_calibration_profile;
 mod neuron_tick_input;
 #[cfg(feature = "neuron-tick-input")]
 pub use neuron_tick_input::neuron_tick_input;
+
+#[cfg(feature = "neuron-f32-q24")]
+mod neuron_f32_q24;
+#[cfg(feature = "neuron-f32-q24")]
+pub use neuron_f32_q24::neuron_f32_q24;
 
 #[cfg(feature = "binary64-affine")]
 mod binary64_affine;
@@ -816,3 +822,8 @@ mod model_metadata_lookup;
 pub use model_metadata_lookup::ModelMetadataLookupAbiError;
 #[cfg(feature = "model-metadata-lookup")]
 pub use model_metadata_lookup::model_metadata_lookup;
+
+#[cfg(feature = "timestamp-validation")]
+mod timestamp_validation;
+#[cfg(feature = "timestamp-validation")]
+pub use timestamp_validation::timestamp_validation;

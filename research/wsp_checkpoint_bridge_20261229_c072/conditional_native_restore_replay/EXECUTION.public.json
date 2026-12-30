@@ -1,0 +1,92 @@
+{
+  "attempts": 1,
+  "automatic_retry": false,
+  "created_unix_ms": 1798608057393,
+  "events": {
+    "bytes": 1800,
+    "filename": "EVENTS.public.ndjson",
+    "sha256": "b2c2e690c7a4ae2fb00f7584598b34562643d3f3d74d9111f30438a98ec6d762"
+  },
+  "job_id": "1a2c564f431-49c7-1d745",
+  "known_historical_replay": true,
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2c564f431-49c7-1d745"
+  },
+  "original_execution_projection_preserved_private": {
+    "bytes": 2592,
+    "published": false,
+    "sha256": "eb97b341426da02d553380f867bee37190574dcc03ceaeed0f85116b69fd9c4d"
+  },
+  "private_original_lifecycle": {
+    "bytes": 45790,
+    "filename": "LIFECYCLE.private.json",
+    "published": false,
+    "sha256": "4ee17716ad2f8d8619ee9e5be9551c2341f4436add680106176ec8b19ee9c56d"
+  },
+  "request": {
+    "args": [
+      "-I",
+      "/home/qian/hepta-hia-release-e8e4620c-270d-r3/binary-readiness-v1/ordinary-stdio/workspace/c072-conditional-native-restore-20261230-v1/run_replay.py",
+      "--protocol-sha256",
+      "d51ce5086a9d0b8b04a1befab1567fefc96ac0a1695c242870fadedb0acb5e21"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian/hepta-hia-release-e8e4620c-270d-r3/binary-readiness-v1/ordinary-stdio/workspace/c072-conditional-native-restore-20261230-v1",
+    "executable": "/usr/bin/python3",
+    "host": "x230",
+    "idempotency_key": "c072-known-historical-conditional-native-restore-20261230-v1",
+    "memory_max_bytes": 536870912,
+    "nice": 10,
+    "timeout_seconds": 180
+  },
+  "request_digest": "de67d215f67b7a6a9138bcff37cfaee34dde10b18df6f984807381ba2c591755",
+  "result": {
+    "bytes": 14467,
+    "filename": "RESULT.public.json",
+    "sha256": "458bd39b2b6d0e07aaa8f1b3d2b27e33204974b30522742d35fbd064816f67f8"
+  },
+  "reused": false,
+  "sanitation": "Original lifecycle responses retained privately; public terminal omits launch_nonce. Exact scientific source/protocol/result/events unchanged.",
+  "schema": "hepta.wsp.conditional-replay.execution.v1",
+  "stderr_bytes": 0,
+  "stdout": "{\"known_historical_replay\":true,\"native_restore_completed\":false,\"result\":{\"bytes\":14467,\"filename\":\"RESULT.public.json\",\"sha256\":\"458bd39b2b6d0e07aaa8f1b3d2b27e33204974b30522742d35fbd064816f67f8\"},\"status\":\"FAIL_OR_BLOCKED\"}\n",
+  "terminal": {
+    "at_unix_ms": 1798608058673,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2c564f431-49c7-1d745",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 226,
+        "stored": 226
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

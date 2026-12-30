@@ -10,6 +10,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_TIMESTAMP_DEADLINE").is_some() {
         link_native("timestamp_deadline");
     }
+    if std::env::var_os("CARGO_FEATURE_TIMESTAMP_VALIDATION").is_some() {
+        link_native("timestamp_validation");
+    }
     if std::env::var_os("CARGO_FEATURE_MODEL_CACHE_FRESHNESS").is_some() {
         link_native("model_cache_freshness");
     }
@@ -157,6 +160,9 @@ fn main() {
     }
     if std::env::var_os("CARGO_FEATURE_NEURON_TICK_INPUT").is_some() {
         link_native("neuron_tick_input");
+    }
+    if std::env::var_os("CARGO_FEATURE_NEURON_F32_Q24").is_some() {
+        link_native("neuron_f32_q24");
     }
     if std::env::var_os("CARGO_FEATURE_BINARY64_AFFINE").is_some() {
         link_native("binary64_affine");

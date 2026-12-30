@@ -225,6 +225,8 @@ mod lease {
         root: PathBuf,
         identity: ProcessIdentity,
     }
+    // This main-Agent regression does not execute the Matrix cleanup owner.
+    pub struct MatrixProcessLeaseRemoval;
     impl ProcessLeaseRemoval {
         pub fn new(root: &Path, lease: &ProcessLease) -> Self {
             Self {
