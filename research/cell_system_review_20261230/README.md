@@ -101,6 +101,8 @@ HCSN 当前主研究候选是输入条件化的两状态 phase-type renewal：
 
 细节与原始记录：[HIA_GRAPH_AUDIT.md](HIA_GRAPH_AUDIT.md)、[POPULATION_UPDATE_REVIEW.md](POPULATION_UPDATE_REVIEW.md)、[COUPLED_PLASTICITY_DERIVATION.md](COUPLED_PLASTICITY_DERIVATION.md)、[GOV_CLASSIFICATION_REVIEW.md](GOV_CLASSIFICATION_REVIEW.md)。失败、诊断和正式通过分别保存，不相加为虚假的总通过数。
 
+集成到 `2d7c12b2` 后，254 个测试源码/包文件仍逐字节相同；完整候选的 development gate 再次返回 PASS，57 个原有输入保持原字节，且 97 个变更文件通过 500 KiB 大小检查。记录见 [publication_checks](publication_checks/)。后续记录提交仅保存验证结果；不将本地检查称为远端 CI 通过或 main 已合并。
+
 严格 module registry 仍因 `codex-hepta-compiled-use` 无明确 owner 返回 1。它目前是 proposal-only scaffold，没有完整产品消费者；存在多个概念交集但缺少唯一归属依据。保留真实失败，不通过任意注册掩盖架构选择。完整依据和三条关闭路线见 [MODULE_OWNERSHIP_REVIEW.md](MODULE_OWNERSHIP_REVIEW.md)。
 
 ## 7. 从理论条件到真实 RSI 的研究路线
