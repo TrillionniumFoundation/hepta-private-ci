@@ -1,0 +1,61 @@
+{
+  "schema": "pft-runtime-hia-exposure-refresh-v1",
+  "observed_at_utc": "2026-12-30T15:25:53Z",
+  "heads": {
+    "runtime": "41091c355af0eb91dc3d9eff1bc72ef3944e4ac2",
+    "Hepta": "809f3523b585a33f2229db941de052cce9b35be8",
+    "private_ci": "82165fa95b6b703256419d9e8ec070bcde0c8c90"
+  },
+  "visible_weight_tools": [
+    "mcp__codex_apps__h_weight_artifact_patch",
+    "mcp__codex_apps__h_weight_artifact_restore",
+    "mcp__codex_apps__h_weight_linear_forward"
+  ],
+  "ridge_plan_visible_in_current_MCP_session": false,
+  "semantic_replay_visible_in_current_MCP_session": false,
+  "scope_of_tool_claim": "Current conversation tool inventory, not every installed host",
+  "HeptaNeuron_affine_limits": {
+    "max_feature_width": 256,
+    "max_outputs": 16,
+    "max_rows": 512,
+    "real_Laya_feature_width": 768,
+    "width_gap_closed": false
+  },
+  "runtime_weight_ridge_limits": {
+    "max_features_including_explicit_intercept": 64,
+    "max_outputs": 8,
+    "max_rows": 2048,
+    "max_work_units": 80000000,
+    "request_byte_limit": 4194304,
+    "cooperative_deadline_seconds": 30
+  },
+  "runtime_linear_forward_limits": {
+    "storage_dtype": "F32",
+    "max_dimension": 4096,
+    "max_weight_elements": 1048576,
+    "max_rows": 64,
+    "max_MACs": 16777216,
+    "max_output_elements": 16384,
+    "one_shared_1x768_head_dimensionally_supported": true,
+    "complete_Laya_model_supported_by_this_primitive": false
+  },
+  "HIA": {
+    "current_manifest_catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "language_version": 8,
+    "backend": "hia-backend-v1",
+    "new_main_numeric_profile_code_change": false,
+    "explicit_SSE2_binary64_source_available": true,
+    "default_profile_is_not_language_wide_float_capability_claim": true
+  },
+  "native_external_quality_gate_status": "BLOCKED_EXISTING_NATIVE_GATE_DOES_NOT_ACCEPT_EXTERNAL_MODEL_EVALUATION",
+  "new_Laya_scope": "Immutable small captured h3/logits plus real shared head and adapter read-only retrieval; no production mutation or new full-model forward",
+  "cloud_discovery": {
+    "observed_at_utc": "2026-12-30T15:27:19.008710+00:00",
+    "Colab_ready_idle_cpu_accounts": 1,
+    "Colab_other_accounts_not_available_for_this_task": 2,
+    "Kaggle_ready_accounts": 0,
+    "Kaggle_blocker": "HTTP_ERROR",
+    "allocation_guaranteed": false,
+    "new_task_allocation_claimed_at_discovery": false
+  }
+}
