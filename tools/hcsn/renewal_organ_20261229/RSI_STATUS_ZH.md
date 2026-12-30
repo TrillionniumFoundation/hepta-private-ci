@@ -4,6 +4,11 @@
 
 ## 优先核对的新增证据
 
+- **文字自编辑和组合错误。** [封存协议](STORY_PLAN_ZH.md)锁定 16 种编辑组合的无标签选择及 12 个预测版本。[双评分](results/babi/BABI_SCORE_ZH.md)确认 20,000 问严格正确由 19,547 提升至 19,993，去重且训练未见仍净增 446。[八项检查](results/babi/babi_gate.json)通过，最后一代的四个变化只涉及排列，主版与直接索引逐题等价。该结果只覆盖人工语法。[新场景解释器](SCENE_ZH.md)修复组合数据下的槽冲突，保留原版反例。[自然语言网格](results/propara/PROPARA_PLAN_ZH.md)单列来源、开发和测试验收。
+- **真实参数与设备历史。** [三档完整读出](LEXICAL_FULL_ZH.md)验证全部 4096 个有序字对地址及旧分支保持。[原生构建恢复](results/hiarestore/HIA_RESTORE_ZH.md)在第二个链接环境按原摘要复现 HIA 事件核。[手机权重](HISTORY_RESETDELTA_ZH.md)给出旧的 33 处改写在新历史上越界的实证，另加 19 项非零、显式布尔输入、冷启动的建议头，不能用作任务完成凭据。
+- **第六组语音。** [原生接口](VOICE_NATIVE_ZH.md)核对 Rust 结构与数值参数。[成对判定](results/filmsixth/SIXTH_GATES_ZH.md)中 768 问联合从 690 到 692，答案集合从 681 到 682。较旧同前端父代净增，但破坏部分旧对，原声学集合也达到 682。参看[距离下界](results/dtw/DTW_CERTIFICATE_ZH.md)和[训练检索](results/retrieve9/TRAIN_EVENT_ZH.md)。在[另一份训练内筛查](results/retrieve9/PRESCREEN_ZH.md)中双路候选由 501 到 510，改对 17、改坏 8，须计算第二路的费用。
+- **历史复核与编辑代价。** [两态控制](results/bayeschain/BAYES_CHAIN_ZH.md)在指定三步问题中需要 43 类。[双价格桥接](HISTORY_PRICEBRIDGE_ZH.md)在指定十六步问题中需要 109 类。两者均为有限问题的可区分历史数。[历史混合](HISTORY_BETAMIX_ZH.md)对已训练父版有效，不能归到新手填权重。[末端证据](HISTORY_TERMINALPROOF_ZH.md)恢复 885 个历史片段。
+
 - **自编辑实际写入。** [第五组 1536 条独立校准](FILM_FIFTH_WRITE_ZH.md)在预测封存后抽一半，另外一半通过 375 条、拒写 393 条。写入 1175460 个整数坐标。伪标签上界只针对这一批，仍须看新问题。参见[累计访问费用](results/replayrisk/REPLAY_SELECT_ZH.md)、[下一组抽样](results/filmsixth/SIXTH_PROTOCOL_ZH.md)和[第四组同名问题](results/filmfourth/FOURTH_GRAPH_ZH.md)。
 - **真实 HIA 与控制算例。** [连续控制](JUMPEDIT_ZH.md)和[余数处理](JUMPCARRY_ZH.md)复核给定假设的 56 种选择，另有[解析判定](results/jumpcheck/JUMP_INDEPENDENT_ZH.md)。[两状态单步 HIA](results/bayes/BAYES_GATE_ZH.md)修复 6 个格点动作，反例限制多步迁移。
 
