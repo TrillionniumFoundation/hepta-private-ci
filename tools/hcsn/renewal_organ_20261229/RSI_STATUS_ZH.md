@@ -4,6 +4,11 @@
 
 ## 优先核对的新增证据
 
+- **电影图迁移。** [初始四臂](results/filmfirst/FILM_CHECK_ZH.md)的脉冲方案答对 73374/78186 份完整集合，高于词袋 140 份，却在改写二跳少 256 份，预定门未通过。[四代自写](results/filmadapt/ADAPT_CHECK_ZH.md)从已标关系的原句和配对训练文本构建新权重，第四代达到 76517/78186，但测试中所有 NTM 词序已见。[五折整组排除](results/filmfold/FOLD_CHECK_ZH.md)后为 74442/78186，NTM 三个跳数均超过父版，改对 1069 条又改坏 1 条。四代文件相同，只有第一代净增。这里有人工路径监督、公开主题和共享外部图。
+- **桌机与 Android 实际消费。** [同一组参数](FILM_DEVICE_ZH.md)交给桌机 JVM 与 Pocket4 的 Droidloom x86_64 API 37，三代与切回父系的全量答案编号相同。LibreOffice 重开核对 312744 个值。Android 应用四个库共核对 312744 条记录，运行后清除。语义保留、路由撤回与执行可靠性分开。没有真实 ARM 手机的个人前台或第三方生产服务验收。
+- **分化和检查成本。** [未知路径分支](results/mqincrement/MQ_INCREMENT_ZH.md)在给定 2400 个上下文、每案已知起点、未来二至四跳保护的范围内，允许重分组时最少 12 支 846 项。原三支固定时再扩展有不同答案。[电影图辨识](results/filmprobe/FILM_PROBE_ZH.md)无故障时仅需三个起点就能区分 49 个候选程序，这三个起点却漏过 132783 个潜在单删。全图不变性不能由程序辨识代替。
+- **额外状态。** [一位](HISTORY_ONEBIT_ZH.md)和[两位](HISTORY_TWOBIT_ZH.md)在指定 33 态全域及 Q24 误差预算内有严格最小位数。原始 33 态必须在压缩前可读。[共同存储成本](HISTORY_FIELDCOST_ZH.md)与[闭式守恒](HISTORY_SUPPLEMENT_ZH.md)不支持把完整 BP 检查点训练改称为局部直接赋权。另有[守恒表的可寻址压缩](HISTORY_FORCE_PACK_ZH.md)。
+
 - **共用版事实与旧承诺。** [固定矩阵](REM_FILLED_RESULT_ZH.md)让 27513 条英文问题逐条访问同一个全局编辑版本，四组实验的原正确损失为 86、75、32、0。最大组命中 15482/19002。[开发修正](REM_GUARD_RESULT_ZH.md)使未编辑请求的原正确损失均回到零，最大组降到 15438/19002，仅测试案命中 5402/6096。[增量二值保护](REM_WITNESS_ZH.md)完成 175 次逐层重建核对和 110052 次逐题复核。见[冲突上界](results/remcounter/MQ_COUNTER_ZH.md)及[面向未知路径的分化](results/mqfuture/MQ_FUTURE_ZH.md)。保留旧路径依赖真实主体能被命中和未修改路径确实存在。
 - **数学复核。** [时序精度](MQ_ROLE_BITS_ZH.md)在固定实现假设下分析 40 位事件组合与读出位宽。[原跳跃控制后验界](JUMP_ENCLOSED_ZH.md)直接检查 3725 次反求、24576 个 Euler 步和两个闭式值，1260 次有竞争的网格动作均有严格首选。没有识别真实 HCSN 的噪声和收益过程。
 - **自编辑的反例。** [全局限幅](HISTORY_FINITE_ZH.md)保住 48600 条校准决策，却只保留三个新域 5.29% 至 6.72% 的原始增益。[按父子首选分开](HISTORY_COMPARTMENT_ZH.md)将增益保留提高到 76.61% 至 86.63%，但六组逐一排除时 1146 项由对变错，1065 项由错变对。依赖历史候选和旧输出，不能计为新模型自主改进。[量化观测碰撞](HISTORY_OBSERVATION_ZH.md)与[补充通道](HISTORY_CHANNELS_ZH.md)给出何时必须预先保留额外信息。
@@ -53,6 +58,6 @@
 
 ## 审计覆盖与复算
 
-[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)及后续三模态、有限编辑与[量化观测清册](HISTORY_OBSERVATION_ZH.md)，累计有 35,880 / 44,762 个不同对象已核，余 8,882 个。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算，本轮已读至 d055b89b582a6d303f315ab3dfe557a8c530f313。没有所有 GitHub 分支的逐文件语义审计声明。
+[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)及后续三模态、有限编辑与[量化观测清册](HISTORY_OBSERVATION_ZH.md)，加上 [field](HISTORY_FIELDCOST_ZH.md)、[补充实物](HISTORY_SUPPLEMENT_ZH.md)与[并行对照](HISTORY_PARALLEL_ZH.md)，累计有 36,257 / 44,762 个不同对象已核，余 8,505 个。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算，本轮已读至 d055b89b582a6d303f315ab3dfe557a8c530f313。没有所有 GitHub 分支的逐文件语义审计声明。
 
 在这一目录运行 `python3 -B check_release.py` 核实收据、内部链接和摘要。它只检验已有文件的一致性。重建张量、生成新预测和控制应用需依每个专题的命令和依赖分别执行。标为有监督对照的结果使用训练标签，人工编写的权重与有监督结果不合计。原机的个体输入和设备授权材料不随研究分支分发。
