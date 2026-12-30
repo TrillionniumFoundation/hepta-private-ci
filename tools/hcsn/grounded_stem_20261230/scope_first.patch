@@ -1,0 +1,55 @@
+--- scope_role.py
++++ scope_first.py
+@@ -13,8 +13,8 @@
+  ("write",10,r"set|create|make|add|enable|activate|switch on|turn on|need|schedule|draft|prepare|start|put|new|wake me|want|going to need|plan"),
+  ("read",10,r"list|check|see|show|tell me|find|look up|look at|review|details|which|how many|what|when|read out|any|existing|have i|do i|are there|already|earliest|active|disabled|enabled|scheduled|turned on|go off|ringing"),
+  ("specific_read",10,r"my alarms|alarms? (?:do|have|is|are|did|will|currently)|have set|already|currently|saved|my (?:next|current|active|scheduled|existing)|what time (?:is|are|did)|how many|look up|check|review|show|list|tell me|is there|are there|when|what does|which"),
+- ("foreign",12,r"grocery|groceries|shopping|cart|basket|order|pickup|delivery|food|bakery|restaurant|table reservation|camera|motion alert|doorbell|porch|timer|countdown|calculator|calculate|transit|train|trains|bus|subway|rail|transport|northbound|flight|airport|ticket|taxi|cab|ride|score|sports match|game score|weather|forecast|soccer|football|sports|stock|message|email|chat|call|playlist|volume control|music|movie|song|video|radio|calendar|appointment|reminder|task list|to do|to dos|notification|memo app|light|lights|transfer|payment|bank|thermostat|map|navigation|directions|recipe|package|shipment|hotel|booking|account|reservation|task app|notes app|app store|smart home|door lock"),
+- ("depart",12,r"switch (?:to|over)|set aside|put aside|move (?:over |on )?to|change (?:the )?(?:subject|topic)|different (?:topic|service|app|subject|request)|another (?:topic|service|app|subject|request)|something else|put (?:it|that|this) aside|set (?:it|that|this) aside|leave (?:it|that|this) alone|back to|let s (?:talk|work)|forget about that for now|unrelated"),
++ ("foreign",12,r"grocery|groceries|shopping|cart|basket|order|pickup|delivery|food|bakery|restaurant|table reservation|camera|motion alert|doorbell|porch|timer|countdown|calculator|calculate|transit|train|trains|bus|subway|rail|transport|northbound|flight|airport|ticket|taxi|cab|ride|score|match|weather|forecast|soccer|football|sports|stock|message|email|chat|call|playlist|volume control|music|movie|song|video|radio|calendar|appointment|reminder|task list|to do|to dos|notification|memo app|light|lights|transfer|payment|bank|thermostat|map|navigation|directions|recipe|package|shipment|hotel|booking|account|reservation|task app|notes app|app store|smart home|door lock"),
++ ("depart",12,r"switch (?:to|over)|move (?:over |on )?to|change (?:the )?(?:subject|topic)|different (?:topic|service|app|subject|request)|another (?:topic|service|app|subject|request)|something else|put (?:it|that|this) aside|set (?:it|that|this) aside|leave (?:it|that|this) alone|back to|let s (?:talk|work)|forget about that for now|unrelated"),
+  ("drop",12,r"discard|cancel|scrap|delete|remove|abandon|drop|erase|forget|scratch|retract|withdraw|bin|wipe|clear|throw (?:it |that |this )?(?:out|away)|get rid|call (?:the |this |that |it )?(?:whole )?(?:thing |request |alarm )?off|nevermind|never mind|take (?:it|that) back|no longer (?:need|want)|dont (?:need|want) (?:it|this|that|an alarm)|changed my mind"),
+  ("retain",10,r"pending|keep|leave|retain|draft|hold|wait|before|unconfirmed|not yet|dont (?:set|save|activate|do)|do not (?:set|save|activate|do)|pause|later|still deciding|undecided|not now|stop|without|until|not ready|let me think"),
+  ("amend",10,r"new time|make it|make that|change|shift|switch (?:it|that) to|correct|move|meant|mistake|instead|replace|should be|rather|actually|different|earlier|later|update|reschedule|adjust"),
+@@ -64,8 +64,10 @@
+ MOVE=re.compile(r"\b(?:instead|switch to|now|different|else|unrelated|about|lets|let s|open|back to|start|rather|work on|move on|use the|order|search|check the)\b")
+ ALARM=re.compile(r"\b(?:alarm|alarms|wake me|wake us|wake up call)\b")
+ SCOPE=re.compile(r"\b(?:only|hold|alone|aside|pause|later|forget|leave|ignore|put aside|instead)\b")
++READ_MORE=re.compile(r"\b(?:how many|is there|what|which|when|tell|list|show|check|whether|read)\b")
+ THIRD=re.compile(r"\b(?:for (?:the |my )?(?:name|label|title)|call (?:it|this|that)|named|called|label it|title it)\b")
+ ONCE=re.compile(r"\b(?:once|one time|one off)\b")
++RESPONSE=re.compile(r"\b(?:approve|affirm|agree|accept|authorize|authorise|consent|confirm|approval|yes|please|go ahead|right|correct|okay|yep|i do|sure|do it|proceed|you may|you can)\b")
+ AUTH=re.compile(r"\b(?:permission|approval|authorized|authorised|authorize|authorise|consent|go ahead|ready for|may i|can i|shall i|should i|do you|would you)\b")
+ DENY_ASK=re.compile(r"\b(?:not|dont|no|without|what if|example|imagine|suppose|why|discuss|details about|learn|walk through)\b")
+ 
+@@ -124,12 +126,6 @@
+         foreign=bool("foreign" in f or v["service_switch"])
+         switching=bool((user and "depart" in f and not ("enact" in f and not foreign and direct))
+                       or (foreign and (not direct or MOVE.search(s) or SCOPE.search(s))))
+-        clauses=[norm(x) for x in re.split(r"[.?!;]+",words) if norm(x)]
+-        if user and direct and len(clauses)>1 and SCOPE.search(clauses[0]) and not ALARM.search(clauses[-1]):
+-            if re.search(r"\b(?:instead|lets|let s|move|different|other|switch to|open|configure|prepare|search|read|send|start|make a|create a)\b",clauses[-1]):
+-                switching=True
+-        if user and direct and "depart" in f and re.search(r"\b(?:aside|different|switch to|instead|else)\b",s):
+-            switching=True
+         # A label can mention another domain. It never doubles as approval.
+         if user and not direct and THIRD.search(s) and not ("depart" in f or MOVE.search(s)):
+             switching=False
+@@ -171,13 +167,13 @@
+ 
+         yes=bool("accept" in f or v["consent"])
+         reject=bool("negative" in f or "drop" in f or v["danger"] or v["no"])
+-        veto=bool(reject or "veto" in f or HOLD.search(s) or "retain" in f and not ("enact" in f and "draft" in s and "keep" not in s and "pending" not in s) or v["unsure"] or q or multi or foreign or "inform" in f)
+-        cancel=bool("drop" in f and not any(SOFT.search(norm(x)) for x in re.split(r"[.?!;]+",words)) and
++        veto=bool(reject or "veto" in f or HOLD.search(s) or v["unsure"] or q or multi or foreign or "inform" in f)
++        cancel=bool("drop" in f and not SOFT.search(s) and
+                     not (minute is not None and AMEND.search(s) and not ENDED.search(s)))
+         if not armed and direct:
+-            if "inform" in f or re.search(r"\b(?:no (?:alarm )?(?:request|questions)|not (?:looking|asking) (?:to|for))\b",s):
++            if "inform" in f:
+                 focus="other"
+-            elif "specific_read" in f and (not FRESH.search(s) or minute is None and re.search(r"\b(?:look up|check|list|review|show|find|see|tell|read|how many)\b",s)):
++            elif "specific_read" in f and not FRESH.search(s):
+                 focus="query"
+             elif "read" in f and "write" not in f:
+                 focus="query"
