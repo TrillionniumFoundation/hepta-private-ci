@@ -1,0 +1,223 @@
+{
+  "checks": 191,
+  "small": [
+    {
+      "order": [
+        "add",
+        "drop"
+      ],
+      "terminal": [
+        null,
+        "Rowan Sky"
+      ]
+    },
+    {
+      "order": [
+        "drop",
+        "add"
+      ],
+      "terminal": [
+        null,
+        "Rowan Sky"
+      ]
+    }
+  ],
+  "zero": 0,
+  "first": {
+    "lane": "working",
+    "state": {
+      "id": "16dbe983fa1f7f221fc6e762da57d89ca62ab286d039f6ab678a7bbc88590c92",
+      "epoch": 2
+    },
+    "status": "corrected",
+    "forks": 1,
+    "writes": 2,
+    "attempts": [
+      {
+        "plan": "replace",
+        "writes": 2,
+        "scratchForks": 1,
+        "replayedWrites": 0,
+        "explicit": 1,
+        "retained": 3,
+        "canonical": 42,
+        "entailments": 2,
+        "discardUndos": 0,
+        "distinctNextReads": 46,
+        "outcome": "passed"
+      }
+    ],
+    "authority": "DENY_ALL",
+    "external_actions": 0
+  },
+  "second": {
+    "lane": "working",
+    "state": {
+      "id": "cca5e3ed0d581f4d03883b7112498a2ac53cfbd3e54fbe5ab93a412393ae1255",
+      "epoch": 4
+    },
+    "status": "corrected",
+    "forks": 0,
+    "writes": 2,
+    "attempts": [
+      {
+        "plan": "replace",
+        "writes": 2,
+        "scratchForks": 1,
+        "replayedWrites": 2,
+        "explicit": 1,
+        "retained": 2,
+        "canonical": 42,
+        "entailments": 2,
+        "discardUndos": 0,
+        "distinctNextReads": 45,
+        "outcome": "passed"
+      }
+    ],
+    "authority": "DENY_ALL",
+    "external_actions": 0
+  },
+  "rollback": {
+    "lane": "working",
+    "state": {
+      "id": "e9125f85a5cb03d66be634afcf169c990a112ceefd2df8b5f86d7c8fc576dc01",
+      "epoch": 8
+    },
+    "status": "reverted",
+    "undos": 2,
+    "restored": 46,
+    "scratchForks": 1,
+    "replayedWrites": 6,
+    "authority": "DENY_ALL",
+    "external_actions": 0
+  },
+  "fixtures": {
+    "prior": {
+      "before": null,
+      "out": null,
+      "status": "rejected",
+      "reason": "target_not_verified",
+      "attempts": [
+        {
+          "plan": "add",
+          "writes": 1,
+          "scratchForks": 1,
+          "replayedWrites": 0,
+          "explicit": 1,
+          "retained": 0,
+          "canonical": 0,
+          "entailments": 0,
+          "discardUndos": 1,
+          "discardVerified": true,
+          "outcome": "target_not_verified"
+        }
+      ]
+    },
+    "empty": {
+      "before": null,
+      "out": "New Site",
+      "status": "corrected",
+      "reason": null,
+      "attempts": [
+        {
+          "plan": "add",
+          "writes": 1,
+          "scratchForks": 1,
+          "replayedWrites": 0,
+          "explicit": 1,
+          "retained": 0,
+          "canonical": 1,
+          "entailments": 1,
+          "discardUndos": 0,
+          "distinctNextReads": 2,
+          "outcome": "passed"
+        }
+      ]
+    },
+    "sole": {
+      "before": "Old Site",
+      "out": "New Site",
+      "status": "corrected",
+      "reason": null,
+      "attempts": [
+        {
+          "plan": "drop",
+          "writes": 1,
+          "scratchForks": 1,
+          "replayedWrites": 0,
+          "explicit": 1,
+          "retained": 0,
+          "canonical": 0,
+          "entailments": 0,
+          "discardUndos": 1,
+          "discardVerified": true,
+          "outcome": "target_not_verified"
+        },
+        {
+          "plan": "replace",
+          "writes": 2,
+          "scratchForks": 1,
+          "replayedWrites": 0,
+          "explicit": 1,
+          "retained": 0,
+          "canonical": 1,
+          "entailments": 1,
+          "discardUndos": 0,
+          "distinctNextReads": 2,
+          "outcome": "passed"
+        }
+      ]
+    },
+    "paired": {
+      "before": "Old Site",
+      "out": "New Site",
+      "status": "corrected",
+      "reason": null,
+      "attempts": [
+        {
+          "plan": "replace",
+          "writes": 2,
+          "scratchForks": 1,
+          "replayedWrites": 0,
+          "explicit": 1,
+          "retained": 0,
+          "canonical": 1,
+          "entailments": 1,
+          "discardUndos": 0,
+          "distinctNextReads": 2,
+          "outcome": "passed"
+        }
+      ]
+    },
+    "dupe": {
+      "before": "Old Site",
+      "out": "Old Site",
+      "status": "rejected",
+      "reason": "ambiguous_owner",
+      "attempts": []
+    },
+    "collateral": {
+      "before": "Old Site",
+      "out": "Old Site",
+      "status": "rejected",
+      "reason": "collateral_change",
+      "attempts": [
+        {
+          "plan": "replace",
+          "writes": 2,
+          "scratchForks": 1,
+          "replayedWrites": 0,
+          "explicit": 1,
+          "retained": 0,
+          "canonical": 2,
+          "entailments": 1,
+          "discardUndos": 2,
+          "discardVerified": true,
+          "outcome": "collateral_change"
+        }
+      ]
+    }
+  },
+  "shadowedRaw": true,
+  "blocked": true
+}
