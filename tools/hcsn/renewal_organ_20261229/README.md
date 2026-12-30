@@ -8,7 +8,7 @@
 
 **近期审计**　[第一批 3,216 份机器回执](history_records_ZH.md)与源码、文档合计覆盖 16,780 个历史对象。另见[双语草稿的字符边界](card_bound_ZH.md)和[重开后重复投递](CARD_JOURNAL_ZH.md)。
 
-**下一分区**　[服务映射和分组规则](dialogue_dev_ZH.md)和[多轮对照](DIALOGUE_MEMORY_PROTOCOL_ZH.md)固定后再读对话，单列首轮识别和聊天状态切换。
+**下一分区**　[预先登记的对照与结果](DIALOGUE_DEV_RESULT_ZH.md)核实首轮保护策略在同源另一分区的收益。多轮中双状态耦合没有胜过简单请求锁存。另见[单轮参数头](argument_head_ZH.md)、[完整请求计分](argument_score_ZH.md)和[评分前摘要](results/argument_seal.json)。
 
 **任务信息和记忆**　[完整参数的承载上界](dialogue_fields_ZH.md)表明只写类别无法复原服务请求。[弱信号的最短区分路径](dialogue_memory_bound_ZH.md)另给出耦合和去耦合的可检验差异。[离线读出原型](ROLE_STREAM_ZH.md)恢复两个决策头需要的数值。
 

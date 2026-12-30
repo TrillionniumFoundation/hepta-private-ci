@@ -1,0 +1,95 @@
+{
+  "kit": "78665453829defb9a959235524dd8cccd77cbfe1d54ab11475225af31833af72",
+  "sample": "three English turns from ROLE_STREAM_ZH.md, example 1",
+  "reference": {
+    "admission": false,
+    "engine": "hia-asm.v1-locked-subset-interpreter",
+    "h_calls": 126,
+    "numeric": {
+      "comparisons": 1008,
+      "latent_symbols": "5db57aba10f94affd8b316868ef42c7d18d711de7fb9fbae9be20b7521c6bdb1",
+      "restart_bytes": 163,
+      "resumed": 3,
+      "symbols": 168,
+      "trajectory": "66bd45dbbac3dd8ea030082cca7e779b55e6583076cb98985481ab3df3351042"
+    },
+    "service_actions": 0,
+    "turns": [
+      {
+        "execution": false,
+        "field": [
+          "weather_relative",
+          "tomorrow"
+        ],
+        "matched": [
+          true,
+          true
+        ],
+        "proposals": {
+          "coupled": [
+            "GetWeather",
+            "weather_query"
+          ],
+          "current": [
+            "GetWeather",
+            "weather_query"
+          ]
+        },
+        "request_event": false,
+        "transition_rejected": false
+      },
+      {
+        "execution": false,
+        "field": [
+          "absent"
+        ],
+        "matched": [
+          false,
+          false
+        ],
+        "proposals": {
+          "coupled": [
+            "GetWeather",
+            "weather_query"
+          ],
+          "current": [
+            "SearchCreativeWork",
+            "qa_factoid"
+          ]
+        },
+        "request_event": false,
+        "transition_rejected": false
+      },
+      {
+        "execution": false,
+        "field": [
+          "absent"
+        ],
+        "matched": [
+          false,
+          true
+        ],
+        "proposals": {
+          "coupled": [
+            "SearchCreativeWork",
+            "recommendation_events"
+          ],
+          "current": [
+            "SearchCreativeWork",
+            "recommendation_events"
+          ]
+        },
+        "request_event": true,
+        "transition_rejected": false
+      }
+    ]
+  },
+  "source_cpu": "local",
+  "byte_equal_process_outputs": [
+    "linux_desktop",
+    "macos",
+    "linux_paired_host"
+  ],
+  "android_sqlite_used": false,
+  "external_services": 0
+}
