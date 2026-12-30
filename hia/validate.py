@@ -56,6 +56,7 @@ import qualification_transport as transport
 import consumer_qualification as qualification
 import sqlite_durable_session_v6_ci as sqlite_v6
 import sqlite_owned_resource_v7_ci as sqlite_v7
+import patch_application_ci as application
 
 
 def require(condition, message):
@@ -1481,6 +1482,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             domain_modules.append("learning_ledger_envelope")
         for module in domain_modules:
             arguments = ["--library-dir", native, "--build-profile", "current-locked"]
+            if module == "patch_application":
+                arguments = ["--producer", repo, "--library-dir", native]
             if module == "operations_claim_transition" and original_workspace is not None:
                 arguments.extend(["--original-workspace", original_workspace])
             if module == "ndu_fixed" and ndu_original_workspace is not None:
@@ -1652,6 +1655,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             )
             if ndu_gate:
                 report_check = lambda _, p=report, d=native: ndu_report(p, "native_calls", live=True, library_dir=d)
+            if name == application.ABI_STAGE:
+                report_check = lambda _, p=report: application.admit_abi(repo, native, p)
             if complete_consumers:
                 raw_report_check = report_check
 

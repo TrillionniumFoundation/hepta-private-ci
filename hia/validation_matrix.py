@@ -10,6 +10,7 @@ import consumer_qualification as qualification
 import qualification_transport as transport
 import sqlite_durable_session_v6_ci as sqlite_v6
 import sqlite_owned_resource_v7_ci as sqlite_v7
+import patch_application_ci as application
 
 import app_server_test_support as app_support
 import core_test_support as core_support
@@ -401,6 +402,10 @@ def check_evidence(repo, root, summary):
                     "runtime fsync evidence did not pass all nine checks")
         require(digest(report) == recorded["sha256"], "ABI report bytes changed: " + name)
         result = validate.positive_report(report, key)
+        if name == application.ABI_STAGE:
+            application.admit_abi(repo, root / "native", report,
+                                  source_root=summary["source_root"],
+                                  native_root=Path(summary["output_root"]) / "native")
         require(result[key] == recorded[key], "ABI report count differs: " + name)
     if expected.get("sqlite_durable_session_v6", False):
         sqlite_v6.replay(repo, root, summary)

@@ -531,6 +531,9 @@ def formal_report(run, repo, path, name, key, rustc, lock, positive_report):
                   "formal evidence changed during this run")
         entries[str(path)] = row
         return row
+    if name == "patch_application-abi":
+        import patch_application_ci
+        return patch_application_ci.admit_abi(repo, run.output / "native", path, record=record)
     if name == "native-source-layout-abi":
         value = json.loads(path.read_bytes())
         C.require(value.get("schema") == "codex.hia.native-source-layout-abi.v1" and value.get("passed") is True
