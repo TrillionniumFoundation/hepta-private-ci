@@ -118,7 +118,7 @@
     },
     "codex-rs/utils/time/src/lib.rs": {
       "original_sha256": "a1e49c21db9ee909b7720c17488b472e2b8d1c55bd6c4c7c016084a3908f689d",
-      "current_sha256": "a5806bc5b63f3e0262c600af10a36ead98137f775ce29f681aea43e944132516",
+      "current_sha256": "affcb58e17af6ad329ca13042170849a7c8c6321895eccb5d98ce6d0c812ccd2",
       "changes": [
         {
           "current_start": 18,
@@ -128,9 +128,9 @@
             "#[cfg(feature = \"hia-native\")]\n",
             "mod hia_native_timestamp_deadline;\n",
             "#[cfg(feature = \"hia-native\")]\n",
-            "mod hia_native_timestamp_validation;\n",
+            "mod hia_native_timestamp_epoch;\n",
             "#[cfg(feature = \"hia-native\")]\n",
-            "mod hia_native_timestamp_epoch;\n"
+            "mod hia_native_timestamp_validation;\n"
           ],
           "original_lines": []
         },
@@ -285,7 +285,7 @@
         },
         {
           "current_start": 204,
-          "current_end": 212,
+          "current_end": 213,
           "current_lines": [
             "        #[cfg(feature = \"hia-native\")]\n",
             "        {\n",
@@ -293,7 +293,8 @@
             "        }\n",
             "        #[cfg(not(feature = \"hia-native\"))]\n",
             "        {\n",
-            "            i64::try_from(i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds)).ok()\n",
+            "            i64::try_from(i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds))\n",
+            "                .ok()\n",
             "        }\n"
           ],
           "original_lines": [
@@ -301,8 +302,8 @@
           ]
         },
         {
-          "current_start": 259,
-          "current_end": 267,
+          "current_start": 260,
+          "current_end": 268,
           "current_lines": [
             "        #[cfg(feature = \"hia-native\")]\n",
             "        {\n",
@@ -318,8 +319,8 @@
           ]
         },
         {
-          "current_start": 345,
-          "current_end": 348,
+          "current_start": 346,
+          "current_end": 349,
           "current_lines": [
             "    #[cfg(feature = \"hia-native\")]\n",
             "    {\n",
@@ -331,8 +332,8 @@
           ]
         },
         {
-          "current_start": 349,
-          "current_end": 356,
+          "current_start": 350,
+          "current_end": 357,
           "current_lines": [
             "    #[cfg(not(feature = \"hia-native\"))]\n",
             "    {\n",
@@ -347,8 +348,8 @@
           ]
         },
         {
-          "current_start": 504,
-          "current_end": 508,
+          "current_start": 505,
+          "current_end": 509,
           "current_lines": [
             "\n",
             "#[cfg(test)]\n",
