@@ -29,7 +29,6 @@ use codex_hepta_neuron::CellUpdateOutcomeV1;
 use codex_hepta_neuron::HeadLearningContractV1;
 use codex_hepta_neuron::SharedFeatureBatchV1;
 use codex_hepta_neuron::propose_cell_update;
-use codex_hepta_types::Digest32;
 
 use crate::LoadedCellHeadSemanticRecordV1;
 use crate::LoadedPublishedCellHeadV1;
