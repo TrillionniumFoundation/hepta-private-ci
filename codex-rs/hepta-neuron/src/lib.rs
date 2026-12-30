@@ -15,6 +15,7 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+mod anchored_head_campaign;
 mod anchored_head_ridge;
 mod cell;
 mod cell_batch;
@@ -77,6 +78,9 @@ pub use trajectory_head::TrajectorySourceV1;
 pub use trajectory_head::trajectory_head_target_units_v1;
 pub use trajectory_head_mcp::trajectory_mcp_exchange_digest_v1;
 
+pub use anchored_head_campaign::AnchoredCellHeadCampaignV1;
+pub use anchored_head_campaign::AnchoredHeadCampaignErrorV1;
+pub use anchored_head_campaign::AnchoredHeadCampaignLimitsV1;
 pub use anchored_head_ridge::AnchoredHeadPriorV1;
 pub use anchored_head_ridge::AnchoredHeadRidgeErrorV1;
 pub use anchored_head_ridge::AnchoredHeadSolutionV1;
