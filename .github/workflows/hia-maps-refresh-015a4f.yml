@@ -19,8 +19,8 @@ jobs:
     permissions:
       contents: write
     env:
-      SOURCE_SHA: "72bb62b74e564cc4a55202ecc236b0f8c983267b"
-      SOURCE_TREE: "204f083a94e10562d6042cf1658caec66bfe7c32"
+      SOURCE_SHA: "218f0da3d61978ad440b1c758fc6ea04bfc954a0"
+      SOURCE_TREE: "8683ca6cbb6f37d6b38a0ed51e9933f703f26bbe"
       PYTHONDONTWRITEBYTECODE: "1"
       RUSTUP_TOOLCHAIN: "1.96.0"
       CARGO_TERM_COLOR: never
@@ -45,7 +45,7 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           repository: TrillionniumFoundation/hepta-private-ci
-          ref: 72bb62b74e564cc4a55202ecc236b0f8c983267b
+          ref: 218f0da3d61978ad440b1c758fc6ea04bfc954a0
           path: source
           fetch-depth: 1
           fetch-tags: false
@@ -104,13 +104,14 @@ jobs:
           from pathlib import Path
           import re
           import signal
+          import shutil
           import subprocess
           import sys
           import time
           import traceback
           
-          SOURCE = "72bb62b74e564cc4a55202ecc236b0f8c983267b"
-          TREE = "204f083a94e10562d6042cf1658caec66bfe7c32"
+          SOURCE = "218f0da3d61978ad440b1c758fc6ea04bfc954a0"
+          TREE = "8683ca6cbb6f37d6b38a0ed51e9933f703f26bbe"
           REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
           DRIVER_REF = "refs/heads/work/hia-maps-runner-015a4f"
           RESULT_REF = "refs/heads/work/hia-maps-result-015a4f"
@@ -119,6 +120,7 @@ jobs:
           RECEIPT = REPORTS / "receipt.json"
           ALLOW = {
               "codex-rs/utils/hia-native/src/lib.rs",
+              "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral_observer_tests.rs",
               "scripts/check_codespell_evidence.py",
               "scripts/test_codespell_evidence.py",
               "scripts/format.py",
@@ -363,11 +365,77 @@ jobs:
               return value
           
           
+          def require_fresh_project_environments():
+              paths = ("scripts/.venv", "sdk/python/.venv")
+              if any(os.path.lexists(ROOT / path) for path in paths):
+                  raise RuntimeError("formatter project environment existed before this run")
+              receipt["project_environment_initial_absent"] = list(paths)
+              save()
+          
+          
+          def remove_created_project_environments():
+              if receipt.get("project_environment_initial_absent") != [
+                  "scripts/.venv", "sdk/python/.venv"
+              ]:
+                  raise RuntimeError("missing fresh project environment baseline")
+              if not shutil.rmtree.avoids_symlink_attacks:
+                  raise RuntimeError("safe directory removal is unavailable")
+              records = []
+              for relative in receipt["project_environment_initial_absent"]:
+                  path = ROOT / relative
+                  cfg = path / "pyvenv.cfg"
+                  if path.is_symlink() or not path.is_dir() or path.resolve(strict=True) != path:
+                      raise RuntimeError("project environment is not an independent directory: " + relative)
+                  if cfg.is_symlink() or not cfg.is_file():
+                      raise RuntimeError("missing ordinary pyvenv.cfg: " + relative)
+                  directory = path.lstat()
+                  config = cfg.lstat()
+                  if directory.st_uid != os.geteuid() or config.st_uid != os.geteuid() or config.st_nlink != 1:
+                      raise RuntimeError("project environment ownership or config link identity differs")
+                  if git("ls-files", "-z", "--", relative):
+                      raise RuntimeError("refusing to remove tracked project environment: " + relative)
+                  for ignored_path in (relative + "/", relative + "/pyvenv.cfg"):
+                      subprocess.run(
+                          ["git", "check-ignore", "--quiet", "--", ignored_path],
+                          cwd=ROOT, check=True, timeout=120,
+                      )
+                  if not 0 < config.st_size <= 65536:
+                      raise RuntimeError("pyvenv.cfg size is invalid: " + relative)
+                  raw = cfg.read_bytes()
+                  if len(raw) != config.st_size or not re.search(r"(?m)^home\s*=\s*\S", raw.decode("utf-8")):
+                      raise RuntimeError("pyvenv.cfg lacks its actual Python home: " + relative)
+                  records.append({
+                      "path": str(path), "relative_path": relative, "tracked_files": 0,
+                      "git_ignored": True,
+                      "directory": {"device": directory.st_dev, "inode": directory.st_ino,
+                                    "mode": directory.st_mode, "uid": directory.st_uid},
+                      "pyvenv_cfg": {"path": str(cfg), "device": config.st_dev, "inode": config.st_ino,
+                                    "mode": config.st_mode, "uid": config.st_uid, "nlink": config.st_nlink,
+                                    "size_bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()},
+                  })
+              receipt["created_project_environment_cleanup"] = records
+              save()
+              print(json.dumps({"validated_created_venvs_before_removal": records}, sort_keys=True), flush=True)
+              for record in records:
+                  path = Path(record["path"])
+                  current = path.lstat()
+                  if (current.st_dev, current.st_ino) != (
+                      record["directory"]["device"], record["directory"]["inode"]
+                  ):
+                      raise RuntimeError("project environment directory identity changed before removal")
+                  shutil.rmtree(path)
+                  if os.path.lexists(path):
+                      raise RuntimeError("project environment remains after removal")
+                  record["removed"] = True
+                  save()
+          
+          
           def prepare():
               context()
               if identity() != {"commit": SOURCE, "tree": TREE}:
                   raise RuntimeError("checkout differs from exact source SHA or tree")
               clean()
+              require_fresh_project_environments()
               git("config", "user.name", "github-actions[bot]")
               git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
               receipt["status"] = "running"
@@ -408,6 +476,7 @@ jobs:
               run("original-just-fmt-check", ["just", "fmt-check"], timeout=900)
               if changed(ALLOW) != format_paths:
                   raise RuntimeError("formatter check changed files")
+              remove_created_project_environments()
               receipt["format_changed_paths"] = format_paths
               receipt["format_source"] = commit_paths(
                   format_paths, "style: apply pinned formatters to HIA closure source"

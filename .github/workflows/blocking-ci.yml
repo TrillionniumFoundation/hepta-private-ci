@@ -216,6 +216,73 @@ jobs:
           PYTHONPATH: scripts
         run: python3 scripts/hepta_ci_v8.py
 
+      - name: Plan this shard before preparing owner inputs
+        id: native_plan
+        env:
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          SHARD_INDEX: ${{ matrix.shard }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA" \
+            --shard-count 4 --shard-index "$SHARD_INDEX" \
+            --output "$RUNNER_TEMP/cargo-impact-selection.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          selected = json.loads(Path(os.environ["RUNNER_TEMP"], "cargo-impact-selection.json").read_text())
+          if selected["tested_sha"] != os.environ["TESTED_SHA"]:
+              raise ValueError("scoped input plan source differs")
+          needed = "codex-hepta-agentd" in selected["execution_shard"]["packages"]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("agentd_inputs=" + str(needed).lower(), file=output)
+          PY
+
+      - name: Prepare actual Agentd qualification inputs for the selected shard
+        if: steps.native_plan.outputs.agentd_inputs == 'true'
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY' 2>&1 | tee "$RUNNER_TEMP/scoped-agentd-preparation.log"
+          import json, os
+          from pathlib import Path
+          import subprocess, sys, tempfile
+          repo = Path.cwd().resolve(strict=True)
+          temporary = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          selected = json.loads((temporary / "cargo-impact-selection.json").read_text())
+          actual = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          if actual != selected["tested_sha"]:
+              raise ValueError("Agentd preparation source differs from the exact shard plan")
+          subprocess.run(["git", "diff", "--no-ext-diff", "--quiet", "HEAD", "--"], check=True)
+          private = Path(tempfile.mkdtemp(prefix="scoped-agentd-", dir=temporary))
+          private.chmod(0o700)
+          environment = dict(os.environ, TMPDIR=str(private), TMP=str(private), TEMP=str(private))
+          name = "hia-scoped-agentd-inputs-" + "-".join(
+              os.environ[key] for key in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "SHARD_INDEX")
+          )
+          subprocess.run(
+              [sys.executable, "-B", str(repo / "hia/prepare_agentd_fixture_inputs.py"),
+               "--repo", str(repo), "--output", str(temporary / name),
+               "--socket-parent", str(temporary), "--github-env", os.environ["GITHUB_ENV"]],
+              env=environment, check=True,
+          )
+          subprocess.run(["git", "diff", "--no-ext-diff", "--quiet", "HEAD", "--"], check=True)
+          with open(os.environ["GITHUB_ENV"], "a") as output:
+              for key in ("TMPDIR", "TMP", "TEMP"):
+                  print(key + "=" + str(private), file=output)
+          (temporary / "scoped-agentd-input-source.json").write_text(json.dumps({
+              "source_sha": actual,
+              "source_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "shard_index": int(os.environ["SHARD_INDEX"]),
+              "preparation_directory": str(temporary / name),
+              "qualification_only": True,
+              "production_model_binding_qualified": False,
+          }, indent=2) + "\n")
+          PY
+
       - name: Test this shard of the exact affected owners and reverse consumers
         env:
           SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -244,6 +311,10 @@ jobs:
           name: hepta-cargo-impact-${{ github.run_id }}-${{ github.run_attempt }}-shard-${{ matrix.shard }}
           path: |
             ${{ runner.temp }}/cargo-impact.json
+            ${{ runner.temp }}/cargo-impact-selection.json
+            ${{ runner.temp }}/scoped-agentd-preparation.log
+            ${{ runner.temp }}/scoped-agentd-input-source.json
+            ${{ runner.temp }}/hia-scoped-agentd-inputs-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.shard }}/
             ${{ runner.temp }}/impact-test.json*
             ${{ runner.temp }}/scoped-disk-*.json
           if-no-files-found: error
