@@ -1,0 +1,9 @@
+# 固定85f检查点041：真实主机时间与外部frontier实现
+
+四件源码全文阅读。HostAnchoredAuthorityClock与FileAuthorityFrontierStore是实际实现；上一批trait不能据此推断仓内缺实现。它们仍依赖可信OS和独立保管/回滚域；记录每次完整history重验成本，不能当免费NDU工作或远程时间认证。
+
+frontier恢复已有同fd+父目录同步；witness仅证据，Windows包装保留严格原owner接口。0运行/测试/H/ref。
+
+累计421新读+385继承=806；hepta/src373+185=558/917，余359。29670中28864仍身份/未读。
+
+从本包起使用独立metadata correction 6f4a10a52e0ec2cfe038dfd485bbcbf9f276ee37的V3打包器；删除错误滚动键，以明确checkpoint041/reading_batch044及真实集合差4记账，旧包不改。
