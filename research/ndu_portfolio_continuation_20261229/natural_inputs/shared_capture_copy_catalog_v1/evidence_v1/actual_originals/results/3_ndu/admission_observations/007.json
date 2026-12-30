@@ -1,0 +1,75 @@
+{
+  "attempted_root_entry": true,
+  "batch_id": "copy.slot.7",
+  "kind": "video",
+  "members": [
+    "controller",
+    "video"
+  ],
+  "process": {
+    "actions": [
+      "advance",
+      "initialize",
+      "readout",
+      "stop"
+    ],
+    "binding": {
+      "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+      "model_generation": "58c6bf071dcf3d499a7040553c10dd1cefe7843657c093d5c49b135e9f76d891",
+      "objective_digest": "588f68f4236ac0c76fc8093f6b62c4e1569c94f3770910c92c1d8203a246f1d0",
+      "resource_profile_digest": "07e262e1c24cd5ed8cbd69cb65449561768d519bbfacd9e58f5f751e8e79056e",
+      "support_digest": "737db02d9e4925066d45f4120b8e65f08f6d9d6049d5d4e7460a5e1b6f12e44a"
+    },
+    "epoch": 0,
+    "pending_operation": "copy.slot.7:video",
+    "process_id": "video",
+    "revision": 8,
+    "run_id": "copy-catalog",
+    "state_digest": "4de3516519781bd07282b68a0252be0c4c4b95bfedc60d082bdb481799570a7f",
+    "status": "pending"
+  },
+  "remaining": {
+    "dense_macs": 312832,
+    "events": 28,
+    "neural_calls": 2,
+    "output_bytes": 0
+  },
+  "tickets": [
+    {
+      "action": "dispatch",
+      "cost": {
+        "dense_macs": 0,
+        "events": 0,
+        "neural_calls": 0,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "controller",
+        "revision": 10,
+        "run_id": "copy-catalog",
+        "state_digest": "d25febf6633b685d56efa0d8a96d20ed00948baae4342a727b7bb9a498eb954b"
+      },
+      "operation_id": "copy.slot.7:controller"
+    },
+    {
+      "action": "readout",
+      "cost": {
+        "dense_macs": 229376,
+        "events": 0,
+        "neural_calls": 1,
+        "output_bytes": 12288
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "video",
+        "revision": 8,
+        "run_id": "copy-catalog",
+        "state_digest": "4de3516519781bd07282b68a0252be0c4c4b95bfedc60d082bdb481799570a7f"
+      },
+      "operation_id": "copy.slot.7:video"
+    }
+  ],
+  "used_operations": 20,
+  "validation_passed": true
+}

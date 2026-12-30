@@ -1,0 +1,178 @@
+{
+  "author_paper": {
+    "bytes": 16459,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hcsn_mean_generator_theory_source_v1/HCSN_MEAN_GENERATOR_THEOREM_V1_ZH.md",
+    "sha256": "4cbcd7dfb31d13eb28cf40618b67a5867d8cc6726eb4fb3bad88b849817ae043"
+  },
+  "blocking_findings": [],
+  "external_bibliography_scope": "The specific derivations were checked from supplied code and paper. The three background publication URLs were not independently reviewed or used as authority for these claims.",
+  "manual_checks": [
+    {
+      "id": "M01",
+      "limit": "仅有限、已裁剪 c,p,h；没有把原渠道经济含义作为证明前提。",
+      "reason": "model.py 中 lam=.5+hit、equilibrium=.5/lam、steady=(3*call+9*put+4*equilibrium*hit)/16，给出 r=1/2、k=3/4、d=(3c+9p)/16、b*=d+ha*/4；b/ready 与 boundary=6*(b-.375) 区分正确。",
+      "status": "通过",
+      "topic": "固定源码与符号映射"
+    },
+    {
+      "id": "M02",
+      "limit": "对应理想连续系数；不自动等于当前浮点代码精确值。",
+      "reason": "代入 a(t)=a*+(a0-a*)exp(-nu*t) 并对 b 使用积分因子，得到 I、g、rb、ra 与正文 (2)–(3)。nu=k 的连续极限 Delta exp(-k Delta) 正确。",
+      "status": "通过",
+      "topic": "连续线性流"
+    },
+    {
+      "id": "M03",
+      "limit": "源码未改、未求指数或执行分支。",
+      "reason": "gap>=0 使用 db；gap<0 使用 da，乘 (1-exp(-abs(gap)))/abs(gap) 及 dt，都代数等于 (exp(-k Delta)-exp(-nu Delta))/(nu-k)。",
+      "status": "通过",
+      "topic": "稳定远共振分支"
+    },
+    {
+      "id": "M04",
+      "limit": "代码近共振多项式和浮点 scan 重排仍有误差，不授予程序严格半群。",
+      "reason": "_compose 的三角仿射五系数与 b2=db2*(db1*b+g1*a+rb1)+g2*(da1*a+ra1)+rb2 相符；固定输入精确流具半群。",
+      "status": "通过",
+      "topic": "仿射复合与固定输入半群"
+    },
+    {
+      "id": "M05",
+      "limit": "初态必须在 [0,1]^2；原 core 接受任意外部 initial_state 并不自动替 caller 检查域。",
+      "reason": "a=0 时 r>=0、a=1 时 -h<=0；b=0 非负，b=1 时 d+ha/4<=3/4+1/4=1。Lipschitz 流的边界条件足够。",
+      "status": "通过",
+      "topic": "方块不变性"
+    },
+    {
+      "id": "M06",
+      "limit": "不同通道内部时间不同；跨层输入、稠密 out、GELU/tanh 和自生反馈不受同一整体收缩保证。",
+      "reason": "差矩阵 Metzler；第一行和 -k+kh/4<=-9/16，第二行和 -nu<=-1/2。最大绝对分量 Dini 导数给 exp(-t/2)，同一分段系数路径可乘积。",
+      "status": "通过",
+      "topic": "单通道条件收缩"
+    },
+    {
+      "id": "M07",
+      "limit": "1/6 等浮点系数、指数/消减、clipping、scan 舍入均不在该实数截断界内。",
+      "reason": "psi(x)=integral_0^1 exp(-xu)du；指数三阶余项积分给 exp(abs(x))*abs(x)^4/120。g 的误差与 rb=-g*a* 的误差合并为 delta_g*(a0-a*)，正文 (6) 因子正确。",
+      "status": "通过",
+      "topic": "近共振 Taylor 余项"
+    },
+    {
+      "id": "M08",
+      "limit": "这是一族兼容机制，不是已识别或已实际抽样的 HCSN 实现。",
+      "reason": "出生率 Kr(1-a)、死亡率 Kha 不越离散边界；总强度有界，b 的线性漂移保持方块，有限时间非爆炸。给定初始联合 law 后逐跳构造确定该模型。",
+      "status": "通过",
+      "topic": "有限 K PDMP 的定义和存在"
+    },
+    {
+      "id": "M09",
+      "limit": "初始均值不确定初始 law 或 covariance；不要求该 Binomial 初态就是现有 encoder 的输出。",
+      "reason": "对 a,b 作用生成元分别为 r-(r+h)a 和 k(d+ha/4-b)；有界 Dynkin 公式给闭合线性均值方程，与 K 无关。任意 a0 可选 Binomial(K,a0)/K 作初始化。",
+      "status": "通过",
+      "topic": "一阶矩闭合"
+    },
+    {
+      "id": "M10",
+      "limit": "每单元期望离开次数，不是采样 spike 数，不是恢复次数，也不是 ledger.events。",
+      "reason": "源码 events=hit*(equilibrium*dt-(previous_ready-equilibrium)*expm1(-lam*dt)/lam)，恰为 h*integral E[A]dt=E[N^-]/K。计数补偿强度 KhA 正确。",
+      "status": "通过",
+      "topic": "events 的实际源码含义"
+    },
+    {
+      "id": "M11",
+      "limit": "这三种同名量有不同对象和单位，不能替换 owner 预算或声称观察到 K 个随机单元。",
+      "reason": "patch_models.events 构造 centered patch+coordinate token；flow_from_preact.events 是解析期望；实际 VideoAdapter._meter.sequence 增加 batch*time 的处理事件数。",
+      "status": "通过",
+      "topic": "三种 events 不混同"
+    },
+    {
+      "id": "M12",
+      "limit": "需要固定模型生成元及相应函数域；不是当前 decoder 的已校准风险。",
+      "reason": "L(f^2)-2fLf 中一阶 b 漂移完全相消，两个离散跳跃给速率乘增量平方；对 f=a-1，每次增量平方 1/K^2，故 Gamma=[r(1-a)+ha]/K。",
+      "status": "通过",
+      "topic": "平方场公式"
+    },
+    {
+      "id": "M13",
+      "limit": "证明生成项/风险不可识别，不把该测试函数说成已训练实际价值或承诺所有效用都不同。",
+      "reason": "共同确定 a=1/2、r=h=1/2 时 Lf=0，Gamma 分别 1/4、1/8，f 在 [-1,0]；beta>0 时两个 sqrt 风险生成项严格不同。",
+      "status": "通过",
+      "topic": "K=2 与 K=4 反例"
+    },
+    {
+      "id": "M14",
+      "limit": "这是连续源码函数的存在论证，未求该 y、未宣称现有数据出现这个输入。",
+      "reason": "非负 y 上 hit=(5/8+y/2)exp(-2y) 从 5/8 降至 0，导数为 (-3/4-y)exp(-2y)<0，故存在唯一 h=1/2；c,p 随同一个输入取值，不需独立调节。",
+      "status": "通过",
+      "topic": "h=1/2 的渠道可达性"
+    },
+    {
+      "id": "M15",
+      "limit": "固定确定系数；不同初始 law 的二阶初值必须给定。",
+      "reason": "L(a^2)=2a(r-nu a)+[r(1-a)+ha]/K；减去均值平方导数得 -2nu Va+[r+(h-r)a(t)]/K。",
+      "status": "通过",
+      "topic": "ready 方差方程"
+    },
+    {
+      "id": "M16",
+      "limit": "没有把非线性输出分布或随机跨层输入误称由这三个量闭合。",
+      "reason": "B 路径在 A 跳跃时连续，Gamma(b,a)=0；乘积法则给 C' =-(k+nu)C+(kh/4)Va、Vb'=-2kVb+(kh/2)C。",
+      "status": "通过",
+      "topic": "协方差与 boundary 方差"
+    },
+    {
+      "id": "M17",
+      "limit": "这是精确 law 表示的必要条件，不是 NDU 最优决策一定要求恢复所有原始信息的充分或最小性定理。",
+      "reason": "若同一 z 的两个原输入在共同合法动作序列下有不同未来回报条件 law，单个只依赖 z 的 law 接口不能同时精确代表它们。",
+      "status": "通过",
+      "topic": "encoder 信息必要条件"
+    },
+    {
+      "id": "M18",
+      "limit": "没有从相同神经均值推断 owner/frontier/输出承诺相同。",
+      "reason": "patch 模型含两层 (b,ready) 与 last；附读 VideoAdapter 明确 phase/pending/history、advance 仅吃自己最近 emission、TERMINAL 无 pending；model/输入/资源版本影响合法继续。",
+      "status": "通过",
+      "topic": "真实 video 状态与反馈边界"
+    },
+    {
+      "id": "M19",
+      "limit": "有限状态定理仅作对照；此稿未证明一般 PDMP HJB 的存在/策略取得，也未实现七 cell 整体。",
+      "reason": "正文 (15) 与剩余时长约定下 L+r-beta(sqrt(1+Gamma)-1)-rho V-ell logcosh V 形式一致；明确连续 B、可测控制、边界与过滤尚待闭合。",
+      "status": "通过",
+      "topic": "PDMP HJB 与有限状态理论范围"
+    },
+    {
+      "id": "M20",
+      "limit": "没有新训练、根或轨迹；舍入上界、整体网络收缩、质量/净效用优势均未建立。",
+      "reason": "源码 dt 是输入条件化的逐通道内部持续时间，配置 dt_min>0 且有限 dt_max；不是 host 时间或现有八槽效用钟。K、二阶初态与外部未来 law 尚未识别。",
+      "status": "通过",
+      "topic": "内在时间、费用与实证范围"
+    }
+  ],
+  "no_execution": {
+    "ODE_evaluations": 0,
+    "candidate_imports": 0,
+    "media_reads": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "numerical_roots": 0,
+    "random_samples": 0,
+    "torch_imports": 0,
+    "training_updates": 0,
+    "weight_loads": 0
+  },
+  "non_claims": [
+    "No full multi-layer HCSN stochastic-generator identification.",
+    "No verified program-level roundoff or exact floating semigroup.",
+    "No observed spikes or replacement of actual token-event resource accounting.",
+    "No global HJB existence/unique optimal policy for continuous state and partial observation.",
+    "No calibrated full-X future law, seven-cell integration, quality improvement or paid net advantage."
+  ],
+  "required_author_revision": false,
+  "reviewer": "/root/natural_inputs_decoder",
+  "schema": "hepta.hcsn-mean-generator-independent-paper-review.v1",
+  "scientific_execution_authorized": false,
+  "source_read_scope": "Complete author paper/pins/scope/freeze/candidate; full pinned model.py/config.py/patch_models.py and actual video_adapter.py; full finite-state theorem for risk/time convention; publication gate identity/scope only.",
+  "source_unchanged": true,
+  "status": "PASS_WITH_EXPLICIT_SOURCE_ONLY_SCOPE",
+  "theorem_scope": "Ideal single-channel frozen exogenous input, separately declared finite-K PDMP family, manual real arithmetic."
+}

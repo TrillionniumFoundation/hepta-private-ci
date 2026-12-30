@@ -1,0 +1,50 @@
+{
+  "catalog": {
+    "all_pages_read": true,
+    "id": "a-f54825c0960347cf8448c158b82373f5",
+    "sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "uri": "hia://artifacts/eea409558b9a4cf98a65a613e5c5c831"
+  },
+  "decision_boundary": "A new explicit immutable-context request is supported as a general API operation. The catalog does not grant automatic renewal/retry authority after this budget error and does not prove zero previous native calls. Keep the old rejected task unchanged; ROOT may authorize the separately frozen finite proposal.",
+  "diagnostics": {
+    "complete": true,
+    "id": "a-56b4dc3e50e64a20ad901e855d49196c",
+    "sha256": "7ea3ceb33212185929eab7f28875231db6a68f630abae9e0365f05fb8c458ccf",
+    "uri": "hia://artifacts/f232f1d68c894337833999c1dc74104a"
+  },
+  "next_plan": "INDEPENDENT_TASK_PROPOSAL_V2.json",
+  "next_request": "CONTEXT_ARGS_V2.json",
+  "no_model_or_native_execution_in_this_review": true,
+  "no_mutating_hia_calls_in_this_review": true,
+  "observations": {
+    "catalog_has_explicit_budget_error_definition": false,
+    "context_is_execution_authority": false,
+    "context_is_immutable": true,
+    "diagnostic_budget_specific_rule": null,
+    "diagnostic_context_stale": "rediscover installed source and create a new context",
+    "existing_context_mutation_or_extension_api_in_catalog": false,
+    "explicit_new_context_total_wall_ms_range": {
+      "maximum": 86400000,
+      "minimum": 1
+    },
+    "old_cases": null,
+    "old_error": {
+      "code": "E_HIA_BUDGET",
+      "details_artifact": null,
+      "message": "context total wall budget has expired",
+      "phase": "context",
+      "retry_action": "correct_input"
+    },
+    "old_measurement_receipt": null,
+    "old_native_invocations": null,
+    "old_terminal_status": "rejected",
+    "old_worker_exit_zero_meaning": "The worker delivered a rejected domain response; this was not a successful qualification.",
+    "rejected_output_schema_guarantees_error_not_measurement_result": true,
+    "rejected_output_schema_guarantees_pre_native_order": false,
+    "resource_reservation": false,
+    "terminal_replay_rule": "Repeat the same HIA tool with the original request_key and identical arguments; the adapter observes the existing durable binding, verifies the terminal domain report, then returns a typed result. It never relaunches an unknown bound operation.",
+    "unknown_rule": "Observe original host/job/request identity; never infer termination from timeout"
+  },
+  "schema": "hepta.hia-expired-context-readonly-contract-review.v1",
+  "status": "READ_ONLY_REVIEW_COMPLETE_NEW_TASK_UNEXECUTED"
+}
