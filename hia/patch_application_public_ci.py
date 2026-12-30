@@ -1,14 +1,22 @@
 """Admit and transport the unchanged complete v2 caller's actual evidence."""
+from collections import Counter
 import hashlib
 import json
 import os
 from pathlib import Path
+import sys
 import tarfile
 
 import patch_application_ci as application
 import patch_application_evidence as evidence
+import patch_application_execution_bindings as execution
 import qualification_custody as custody
 import unified_policy_ci as policy
+
+TESTS = Path(__file__).resolve().parent / "tests"
+if str(TESTS) not in sys.path:
+    sys.path.insert(0, str(TESTS))
+from patch_application_oracle import validation as observation_validation
 
 SCRIPTS = ("test_native_patch_application_v2_caller.py", "patch_application_reference_v2.py",
            "patch_application_dependencies_v2.py")
@@ -74,10 +82,12 @@ def admit_scope(value, source, rust):
 
 def read_members(archive):
     names = {"commands/commands.json"}
+    names.update(execution.MEMBERS)
     names.update("commands/reference-test-" + str(index) + ".stdout" for index in range(14))
     names.update(label + "/" + name for label in COMPARISONS for name in ("report.json", "cases.json"))
-    names.update(f"{label}/{index}/{side}/independent-after-tree.json"
-                 for label, sides in COMPARISONS.items() for side in sides for index in range(1470))
+    names.update(f"{label}/{index}/{side}/{name}"
+                 for label, sides in COMPARISONS.items() for side in sides for index in range(1470)
+                 for name in ("independent-after-tree.json", "stdout.bin", "public.stdout"))
     found = {}
     with tarfile.open(archive, "r|gz") as bundle:
         for member in bundle:
@@ -112,7 +122,66 @@ def check_fixture(tree, prefix, observed, entries):
     custody.require(expected == observed, "application fixture census changed after observation")
 
 
-def check_bindings(repo, native, value, source_root, work, entries, files, record=None):
+def check_pair_outputs(label, case, observations, entries, files, contract):
+    """Recompare public results and derive native statistics from actual frames."""
+    baseline, candidate = COMPARISONS[label]
+    custody.require(set(observations) == {baseline, candidate}, "application output pair is incomplete")
+    public_outputs, trees = {}, {}
+    counts = {"actual_native_calls": 0, "native_action_counts": Counter(), "native_transition_counts": Counter()}
+    for side, observation in observations.items():
+        prefix = f"{label}/{case['id']}/{side}"
+        captured = {}
+        for name in ("stdout.bin", "public.stdout", "independent-after-tree.json"):
+            member = prefix + "/" + name
+            raw, entry = files[member], entries[member]
+            custody.require(entry["kind"] == "file" and len(raw) == entry["bytes"]
+                            and hashlib.sha256(raw).hexdigest() == entry["sha256"],
+                            "application output bytes differ from the complete archive")
+            captured[name] = raw
+        raw, public = captured["stdout.bin"], captured["public.stdout"]
+        custody.require(len(raw) == observation["stdout_bytes"]
+                        and hashlib.sha256(raw).hexdigest() == observation["stdout_sha256"],
+                        "application raw stdout receipt differs")
+        values = observation_validation.parse(raw)
+        custody.require(observation_validation.number(values["entry"]) == case["entry"],
+                        "application observer public entry differs")
+        count = observation_validation.number(values["native_calls"])
+        native_fields = {key for key in values if key.startswith("native_")}
+        custody.require(len(native_fields) == 1 + 3 * count and native_fields == {"native_calls"} | {
+            f"native_{index}_{suffix}" for index in range(count)
+            for suffix in ("request_hex", "response_hex", "status")}, "application native trace field census differs")
+        trace = observation_validation.native_trace(values, case["entry"], side == "native", contract)
+        custody.require(type(observation["actual_native_calls"]) is int
+                        and observation["actual_native_calls"] == count
+                        and isinstance(observation["native_actions"], list)
+                        and all(type(action) is int for action in observation["native_actions"])
+                        and observation["native_actions"] == trace["actions"]
+                        and observation["native_transitions"] == trace["transitions"],
+                        "application native trace receipt differs")
+        counts["actual_native_calls"] += count
+        counts["native_action_counts"].update(str(action) for action in trace["actions"])
+        counts["native_transition_counts"].update(trace["transitions"])
+        custody.require(public == observation_validation.public_bytes(raw)
+                        and hashlib.sha256(public).hexdigest() == observation["public_stdout_sha256"],
+                        "application public stdout projection differs")
+        tree = json.loads(captured["independent-after-tree.json"])
+        custody.require(isinstance(tree, list) and tree and all(isinstance(line, str) for line in tree),
+                        "application retained fixture tree differs")
+        custody.require(values.get("after_entries") == str(len(tree))
+                        and all(values.get(f"after_{index}_hex") == line.encode().hex()
+                                for index, line in enumerate(tree)),
+                        "application stdout does not describe its retained fixture tree")
+        custody.require(hashlib.sha256(json.dumps(tree, separators=(",", ":")).encode()).hexdigest()
+                        == observation["final_tree_sha256"], "application physical tree receipt differs")
+        public_outputs[side], trees[side] = public, tree
+    custody.require(trees[baseline] == trees[candidate], "application compared fixture trees differ")
+    custody.require(public_outputs[baseline] == public_outputs[candidate],
+                    "application compared public outputs differ")
+    return counts
+
+
+def check_bindings(repo, native, value, source_root, work, entries, files, record=None,
+                   *, original_native_root=None):
     source_root, work = Path(source_root), Path(work)
     lock = json.loads((repo / "hia/toolchain.json").read_bytes())
     build = json.loads((native / "build.json").read_bytes())
@@ -171,6 +240,8 @@ def check_bindings(repo, native, value, source_root, work, entries, files, recor
         custody.require(all(row[key] == published[name][key] for key in ("bytes", "sha256", "git_blob")),
                         "application retained reference bytes differ")
         work_file(str(Path(value["source_admission"]["reference_root"]) / name), row)
+    execution.check_bindings(repo, value, source_root, work, entries, files,
+                             native_root=native if original_native_root is None else original_native_root)
     commands = json.loads(files["commands/commands.json"])
     custody.require(len(commands) == len({row["label"] for row in commands}), "duplicate application command")
     for row in commands:
@@ -190,6 +261,7 @@ def check_bindings(repo, native, value, source_root, work, entries, files, recor
         parts = name.split("/")
         if len(parts) >= 4 and parts[0] in COMPARISONS and parts[3] == "fixture":
             fixtures.setdefault("/".join(parts[:4]), set()).add(name)
+    contract = json.loads((repo / "hia/patch_application_buffer_contract.json").read_bytes())
     for label, (baseline, candidate) in COMPARISONS.items():
         full = json.loads(files[label + "/report.json"])
         cases_raw = files[label + "/cases.json"]
@@ -199,6 +271,7 @@ def check_bindings(repo, native, value, source_root, work, entries, files, recor
                                         "report_path": str(work / label / "report.json")}
                         and len(full["cases"]) == len(cases) == 1470, "application full case report differs")
         native_calls = 0
+        action_counts, transition_counts = Counter(), Counter()
         for row, case in zip(full["cases"], cases):
             custody.require(all(row[key] == item for key, item in case.items()) and row["matched"] is True
                             and set(row["observations"]) == {baseline, candidate}, "application case identity or match differs")
@@ -215,7 +288,6 @@ def check_bindings(repo, native, value, source_root, work, entries, files, recor
                                 and observation["actual_native_calls"] >= 0
                                 and (side == "native" or observation["actual_native_calls"] == 0),
                                 "application observer did not complete")
-                native_calls += observation["actual_native_calls"]
                 prefix = f"{label}/{case['id']}/{side}"
                 tree = json.loads(files[prefix + "/independent-after-tree.json"])
                 check_fixture(tree, prefix + "/fixture", fixtures.get(prefix + "/fixture", set()), entries)
@@ -224,9 +296,15 @@ def check_bindings(repo, native, value, source_root, work, entries, files, recor
                 for stream in ("stdout", "stderr"):
                     work_file(str(work / label / str(case["id"]) / side / (stream + ".bin")),
                               {"bytes": observation[stream + "_bytes"], "sha256": observation[stream + "_sha256"]})
-        custody.require(native_calls == full["actual_native_calls"], "application observer population differs")
+            counts = check_pair_outputs(label, case, row["observations"], entries, files, contract)
+            native_calls += counts["actual_native_calls"]
+            action_counts.update(counts["native_action_counts"])
+            transition_counts.update(counts["native_transition_counts"])
+        custody.require(type(full["actual_native_calls"]) is int and native_calls == full["actual_native_calls"]
+                        and dict(action_counts) == full["native_action_counts"]
+                        and dict(transition_counts) == full["native_transition_counts"],
+                        "application observer trace population differs")
         if candidate == "native":
-            contract = json.loads((repo / "hia/patch_application_buffer_contract.json").read_bytes())
             transitions = {":".join(str(row[key]) for key in ("entry", "phase", "event")) for row in contract["transitions"]}
             custody.require(set(full["native_action_counts"]) == {str(n) for n in range(1, 14)}
                             and set(full["native_transition_counts"]) == transitions
@@ -303,4 +381,6 @@ def replay(repo, root, summary, result):
     entries = json.loads(paths["inventory"].read_bytes())
     custody.require(len(entries) == saved["members"], "application evidence member count changed")
     evidence.verify(paths["archive"], entries)
-    check_bindings(repo, root / "native", value, summary["source_root"], work, entries, read_members(paths["archive"]))
+    check_bindings(repo, root / "native", value, summary["source_root"], work, entries,
+                   read_members(paths["archive"]),
+                   original_native_root=Path(summary["output_root"]) / "native")

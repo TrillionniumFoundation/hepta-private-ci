@@ -6,7 +6,9 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import struct
 import sys
+import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -17,6 +19,159 @@ import patch_application_ci as application
 import patch_application_public_ci as public
 import validate
 import validation_matrix as matrix
+
+
+class PublicOutputReplayTests(unittest.TestCase):
+    """Real archive mutations exercise replay only; they claim no owner execution."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="application-output-replay-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.work = self.root / "work"
+        self.label = "published-reference-to-native"
+        self.case = {"id": 0, "entry": 0}
+        self.contract = json.loads((REPO / "hia/patch_application_buffer_contract.json").read_bytes())
+        self.pair = {"matched": True, "observations": {}}
+        self.snapshot_number = 0
+        for side in public.COMPARISONS[self.label]:
+            self.write_side(side)
+
+    def write_side(self, side, *, content=b"original file\n", display=b"original result"):
+        directory = self.work / self.label / "0" / side
+        fixture = directory / "fixture"
+        fixture.mkdir(parents=True, exist_ok=True)
+        (fixture / "file.txt").write_bytes(content)
+        tree = ["path_hex=;kind=directory",
+                "path_hex=66696c652e747874;kind=file;contents_hex=" + content.hex()]
+        lines = [b"protocol=HPAO0001", b"entry=0", b"status=success", b"display_hex=" + display.hex().encode(),
+                 b"after_entries=2"]
+        lines.extend(f"after_{index}_hex=".encode() + line.encode().hex().encode()
+                     for index, line in enumerate(tree))
+        public_bytes = b"\n".join([*lines, b"observation_complete=true"]) + b"\n"
+        transitions = [(0, 0, 1, 1), (1, 1, 4, 2), (4, 6, 5, 5), (5, 4, 8, 8)] if side == "native" else []
+        native = [f"native_calls={len(transitions)}".encode()]
+        for index, (phase, event, next_phase, action) in enumerate(transitions):
+            request = struct.pack("<8Q", 1, 0, phase, event, 0, 0, 0, 0)
+            response = struct.pack("<8Q", 1, 0, next_phase, action, phase, event, 0, 0)
+            native.extend([f"native_{index}_request_hex=".encode() + request.hex().encode(),
+                           f"native_{index}_response_hex=".encode() + response.hex().encode(),
+                           f"native_{index}_status=0".encode()])
+        raw = b"\n".join([*lines, *native, b"observation_complete=true"]) + b"\n"
+        (directory / "stdout.bin").write_bytes(raw)
+        (directory / "public.stdout").write_bytes(public_bytes)
+        (directory / "independent-after-tree.json").write_text(json.dumps(tree) + "\n")
+        self.pair["observations"][side] = {
+            "stdout_bytes": len(raw), "stdout_sha256": hashlib.sha256(raw).hexdigest(),
+            "public_stdout_sha256": hashlib.sha256(public_bytes).hexdigest(),
+            "actual_native_calls": len(transitions), "native_actions": [row[3] for row in transitions],
+            "native_transitions": [f"0:{row[0]}:{row[1]}" for row in transitions],
+            "final_tree_sha256": hashlib.sha256(json.dumps(tree, separators=(",", ":")).encode()).hexdigest()}
+
+    def snapshot(self):
+        self.snapshot_number += 1
+        archive = self.root / f"work-{self.snapshot_number}.tar.gz"
+        manifest = self.root / f"inventory-{self.snapshot_number}.json"
+        (self.work / self.label / "0/pair.json").write_text(json.dumps(self.pair) + "\n")
+        public.evidence.freeze(self.work, archive, manifest, public.custody.identity)
+        entries = json.loads(manifest.read_bytes())
+        # Capture and full archive verification succeed even for the changed
+        # outputs below: each mutation carries its new consistent hashes.
+        public.evidence.verify(archive, entries)
+        with tarfile.open(archive, "r:gz") as bundle:
+            files = {member.name: bundle.extractfile(member).read()
+                     for member in bundle if member.isfile()}
+        for side in public.COMPARISONS[self.label]:
+            prefix = f"{self.label}/0/{side}"
+            tree = json.loads(files[prefix + "/independent-after-tree.json"])
+            observed = {name for name in entries if name == prefix + "/fixture"
+                        or name.startswith(prefix + "/fixture/")}
+            public.check_fixture(tree, prefix + "/fixture", observed, entries)
+        return entries, files
+
+    def test_matching_public_bytes_accept_only_the_separate_native_trace_difference(self):
+        entries, files = self.snapshot()
+        baseline, candidate = public.COMPARISONS[self.label]
+        left, right = (f"{self.label}/0/{side}" for side in (baseline, candidate))
+        self.assertNotEqual(files[left + "/stdout.bin"], files[right + "/stdout.bin"])
+        self.assertEqual(files[left + "/public.stdout"], files[right + "/public.stdout"])
+        counts = public.check_pair_outputs(self.label, self.case, self.pair["observations"], entries, files, self.contract)
+        self.assertEqual(counts, {"actual_native_calls": 4, "native_action_counts": {"1": 1, "2": 1, "5": 1, "8": 1},
+                                  "native_transition_counts": {"0:0:0": 1, "0:1:1": 1, "0:4:6": 1, "0:5:4": 1}})
+
+    def test_consistently_rehashed_public_mismatch_cannot_reuse_matched_true(self):
+        self.write_side("native", display=b"different result")
+        entries, files = self.snapshot()
+        self.assertTrue(self.pair["matched"])
+        with self.assertRaisesRegex(ValueError, "compared public outputs differ"):
+            public.check_pair_outputs(self.label, self.case, self.pair["observations"], entries, files, self.contract)
+
+    def test_consistently_rehashed_fixture_mismatch_cannot_reuse_matched_true(self):
+        self.write_side("native", content=b"different committed file\n")
+        entries, files = self.snapshot()
+        self.assertTrue(self.pair["matched"])
+        with self.assertRaisesRegex(ValueError, "compared fixture trees differ"):
+            public.check_pair_outputs(self.label, self.case, self.pair["observations"], entries, files, self.contract)
+
+    def test_consistent_public_receipt_must_still_come_from_raw_stdout(self):
+        directory = self.work / self.label / "0" / "native"
+        altered = (directory / "public.stdout").read_bytes().replace(b"status=success", b"status=error")
+        (directory / "public.stdout").write_bytes(altered)
+        self.pair["observations"]["native"]["public_stdout_sha256"] = hashlib.sha256(altered).hexdigest()
+        entries, files = self.snapshot()
+        with self.assertRaisesRegex(ValueError, "public stdout projection differs"):
+            public.check_pair_outputs(self.label, self.case, self.pair["observations"], entries, files, self.contract)
+
+    def test_each_observer_must_describe_its_own_complete_physical_tree(self):
+        directory = self.work / self.label / "0" / "native"
+        for name in ("stdout.bin", "public.stdout"):
+            path = directory / name
+            path.write_bytes(path.read_bytes().replace(b"after_entries=2", b"after_entries=1"))
+        raw, common = (directory / "stdout.bin").read_bytes(), (directory / "public.stdout").read_bytes()
+        self.pair["observations"]["native"].update(
+            stdout_bytes=len(raw), stdout_sha256=hashlib.sha256(raw).hexdigest(),
+            public_stdout_sha256=hashlib.sha256(common).hexdigest())
+        entries, files = self.snapshot()
+        with self.assertRaisesRegex(ValueError, "stdout does not describe"):
+            public.check_pair_outputs(self.label, self.case, self.pair["observations"], entries, files, self.contract)
+
+    def test_rehashed_native_receipts_must_match_the_actual_frames(self):
+        for field, value in (("actual_native_calls", 8), ("native_actions", [2, 1, 5, 8]),
+                             ("native_transitions", ["0:0:0", "0:1:2", "0:4:6", "0:5:4"])):
+            with self.subTest(field=field):
+                self.write_side("native")
+                self.pair["observations"]["native"][field] = value
+                entries, files = self.snapshot()
+                with self.assertRaisesRegex(ValueError, "native trace receipt differs"):
+                    public.check_pair_outputs(self.label, self.case, self.pair["observations"],
+                                              entries, files, self.contract)
+
+    def test_rehashed_native_frame_must_match_the_locked_contract(self):
+        path = self.work / self.label / "0/native/stdout.bin"
+        original = struct.pack("<8Q", 1, 0, 1, 1, 0, 0, 0, 0).hex().encode()
+        changed = struct.pack("<8Q", 1, 0, 1, 2, 0, 0, 0, 0).hex().encode()
+        raw = path.read_bytes().replace(b"native_0_response_hex=" + original,
+                                       b"native_0_response_hex=" + changed)
+        path.write_bytes(raw)
+        self.pair["observations"]["native"].update(
+            stdout_bytes=len(raw), stdout_sha256=hashlib.sha256(raw).hexdigest(), native_actions=[2, 2, 5, 8])
+        entries, files = self.snapshot()
+        with self.assertRaisesRegex(RuntimeError, "fixed transport contract"):
+            public.check_pair_outputs(self.label, self.case, self.pair["observations"], entries, files, self.contract)
+
+    def test_rehashed_native_count_cannot_hide_extra_or_missing_frames(self):
+        for count in (0, 5):
+            with self.subTest(count=count):
+                self.write_side("native")
+                path = self.work / self.label / "0/native/stdout.bin"
+                raw = path.read_bytes().replace(b"native_calls=4", f"native_calls={count}".encode())
+                path.write_bytes(raw)
+                self.pair["observations"]["native"].update(
+                    stdout_bytes=len(raw), stdout_sha256=hashlib.sha256(raw).hexdigest(), actual_native_calls=count)
+                entries, files = self.snapshot()
+                with self.assertRaisesRegex(ValueError, "native trace field census differs"):
+                    public.check_pair_outputs(self.label, self.case, self.pair["observations"],
+                                              entries, files, self.contract)
 
 
 class PublicScopeTests(unittest.TestCase):
