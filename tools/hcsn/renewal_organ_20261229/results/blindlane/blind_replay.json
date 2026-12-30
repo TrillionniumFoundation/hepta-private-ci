@@ -1,0 +1,1215 @@
+{
+ "cc": "cc (Debian 14.2.0-19) 14.2.0",
+ "countdown": [
+  {
+   "H": 16,
+   "M": 16,
+   "states": 273,
+   "waits": 13650
+  },
+  {
+   "H": 48,
+   "M": 16,
+   "states": 785,
+   "waits": 39250
+  },
+  {
+   "H": 16,
+   "M": 256,
+   "states": 4353,
+   "waits": 217650
+  },
+  {
+   "H": 48,
+   "M": 256,
+   "states": 12545,
+   "waits": 627250
+  }
+ ],
+ "native": [
+  {
+   "M": 16,
+   "edges": [
+    {
+     "digest": "5e48c226bf1a8ef26c5b84e966da54c570f1b30cf30848c89b9ba1ff370169f5",
+     "edge_reads": 448,
+     "prefix_reads": 8192,
+     "width": 1024
+    },
+    {
+     "digest": "ffaab8608363fd1bf7834a8d9e56977c422d578c45af119441620a755e3101e2",
+     "edge_reads": 448,
+     "prefix_reads": 8192,
+     "width": 2048
+    },
+    {
+     "digest": "ffaab8608363fd1bf7834a8d9e56977c422d578c45af119441620a755e3101e2",
+     "edge_reads": 448,
+     "prefix_reads": 8192,
+     "width": 2560
+    }
+   ],
+   "failure": {
+    "broadcast": [
+     [
+      3,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      5,
+      5
+     ]
+    ],
+    "fp": [
+     [
+      0,
+      3
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "leaky": [
+     [
+      0,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ]
+   },
+   "fast": false,
+   "rows": [
+    {
+     "M": 16,
+     "clears": 1744,
+     "commits": 26854,
+     "errors": {
+      "broadcast": {
+       "final": "6a7302c6dd8adaf9aa71284f3c4544ace26a8f4d26f11cca9f3dff6ec67bc8f4",
+       "reads": 30399,
+       "rows": 30399
+      },
+      "countdown": {
+       "final": "e11b7ae6f2fdd526918f7a328737ade6747fe810fd12c52492157a6aed5c795a",
+       "reads": 0,
+       "rows": 0
+      },
+      "counter": {
+       "final": "48dd7f2f739b640c1e5e8bd1d31c3c4f9efbb99023e2298aaf25abb6103b33a1",
+       "reads": 0,
+       "rows": 0
+      },
+      "fp": {
+       "final": "97e434cbe6954e05fa1ae4b7bdeef71ddfc62e506789945816b27cdace14ee22",
+       "reads": 0,
+       "rows": 0
+      },
+      "leaky": {
+       "final": "066e7a2d0214cc17887744cd4fc4ed16f7ac125fe494f95e06c0ef444dcd612f",
+       "reads": 22659,
+       "rows": 22659
+      },
+      "overwrite_q38": {
+       "final": "262cf11ea4e8bce67e727634555453869cc3b2ea06537582e1d270f07c731936",
+       "reads": 0,
+       "rows": 0
+      }
+     },
+     "events": 32768,
+     "fast": false,
+     "lanes": 2,
+     "nogap": false,
+     "nonempty": 55134,
+     "ns": {
+      "countdown_all": [
+       15.57,
+       15.62
+      ],
+      "countdown_stream": [
+       12.08,
+       12.11
+      ],
+      "counter_all": [
+       14.57,
+       14.66
+      ],
+      "counter_stream": [
+       11.68,
+       11.92
+      ],
+      "fp_all": [
+       127.6,
+       127.67
+      ],
+      "fp_stream": [
+       47.6,
+       47.66
+      ],
+      "overwrite_q38_all": [
+       83.46,
+       83.51
+      ],
+      "overwrite_q38_stream": [
+       20.85,
+       20.91
+      ]
+     },
+     "reference": "3ebcd64733aaa802ba82a895183bdba0a5f5f6900457b496141ba23b4c75fbe0",
+     "seed": 1245317,
+     "steps": 150025,
+     "stream": "3532bd2a241af106471239bd09959bbf515418631fc53346386aceeb68feccec",
+     "total_reads": 65536
+    },
+    {
+     "M": 16,
+     "clears": 1775,
+     "commits": 26867,
+     "errors": {
+      "broadcast": {
+       "final": "48059eeb1dc8d13f8653486a493cdbd78061a72f44d0a6cafc33397a7ffabe84",
+       "reads": 212171,
+       "rows": 32364
+      },
+      "countdown": {
+       "final": "13350f805737c8064c8451c1e22b718120aaac945dd2c66ca367c2e6b4c5852d",
+       "reads": 0,
+       "rows": 0
+      },
+      "counter": {
+       "final": "5eb2f86c2b9a563a9e241a24454727b0ab1596fd5f351dbbabbb57dd1961fed7",
+       "reads": 0,
+       "rows": 0
+      },
+      "fp": {
+       "final": "a57694a934c3554e0db2ca83c9a0c4d613c109405a7e0653d65a32c2d6c33cda",
+       "reads": 0,
+       "rows": 0
+      },
+      "leaky": {
+       "final": "5da119f163fdba05b58ca6e25ffc6a51b7acf08304ef36a30a96b4b7c39caaa8",
+       "reads": 91950,
+       "rows": 29822
+      },
+      "overwrite_q38": {
+       "final": "08817040f47ffcc91e5158fc8fe856c1ed734f84c86a6121611318bd47142318",
+       "reads": 0,
+       "rows": 0
+      }
+     },
+     "events": 32768,
+     "fast": false,
+     "lanes": 8,
+     "nogap": false,
+     "nonempty": 139393,
+     "ns": {
+      "countdown_all": [
+       34.85,
+       34.9
+      ],
+      "countdown_stream": [
+       13.21,
+       13.26
+      ],
+      "counter_all": [
+       30.57,
+       30.63
+      ],
+      "counter_stream": [
+       24.73,
+       24.83
+      ],
+      "fp_all": [
+       389.41,
+       395.48
+      ],
+      "fp_stream": [
+       114.03,
+       114.12
+      ],
+      "overwrite_q38_all": [
+       255.52,
+       264.9
+      ],
+      "overwrite_q38_stream": [
+       48.48,
+       48.56
+      ]
+     },
+     "reference": "11a0b855bc1c9e74225606f906b8bb9a5a395a1e7ca89d871815c221c05e78cd",
+     "seed": 1245323,
+     "steps": 150062,
+     "stream": "e424323bac2e5dc72a9fc9864f8ef7360af5617fdad2a6588d54b1d77527e64b",
+     "total_reads": 262144
+    },
+    {
+     "M": 16,
+     "clears": 1785,
+     "commits": 26812,
+     "errors": {
+      "broadcast": {
+       "final": "a2af12b8a85b11bbc04ccf6102a82eb42a02f69c26cebbe3eae2bb30d9786d0f",
+       "reads": 1900605,
+       "rows": 32373
+      },
+      "countdown": {
+       "final": "fea98112721b2a589b73b6505daedf1d545b945f6bbcc363f2551c4b9a9e3c71",
+       "reads": 0,
+       "rows": 0
+      },
+      "counter": {
+       "final": "0a214dbedea4c7144e2d8532f58580787e80ee79d6bd5defb6c42b3c3d552fd4",
+       "reads": 0,
+       "rows": 0
+      },
+      "fp": {
+       "final": "b6c615d2d48a7f8dc66af3850eca5329ad2e99d05883b17e3d575f7e4c95f2f5",
+       "reads": 0,
+       "rows": 0
+      },
+      "leaky": {
+       "final": "b0fcbe1485b6492d37666bfda680dbc67fb70c2a7b7f711b431224b3a7f1b715",
+       "reads": 181441,
+       "rows": 30366
+      },
+      "overwrite_q38": {
+       "final": "45b56c1e93b37e4f1a9dfa78537072b460b5021932f22e49972df1f14fc7e9b2",
+       "reads": 0,
+       "rows": 0
+      }
+     },
+     "events": 32768,
+     "fast": false,
+     "lanes": 64,
+     "nogap": false,
+     "nonempty": 241081,
+     "ns": {
+      "countdown_all": [
+       154.26,
+       154.35
+      ],
+      "countdown_stream": [
+       27.33,
+       27.37
+      ],
+      "counter_all": [
+       102.83,
+       102.95
+      ],
+      "counter_stream": [
+       59.67,
+       59.75
+      ],
+      "fp_all": [
+       2015.63,
+       2015.83
+      ],
+      "fp_stream": [
+       736.15,
+       736.59
+      ],
+      "overwrite_q38_all": [
+       1380.17,
+       1380.59
+      ],
+      "overwrite_q38_stream": [
+       303.73,
+       303.84
+      ]
+     },
+     "reference": "2a0115d6c503671a435742d0abe4d9ba549109eeec3caf7d5a1daa1715612369",
+     "seed": 1245379,
+     "steps": 147676,
+     "stream": "61d26f687c22203a85b2ee84020a919c9d223d2b8c29cec5edc56ab5a23b8739",
+     "total_reads": 2097152
+    },
+    {
+     "M": 16,
+     "clears": 1742,
+     "commits": 26816,
+     "errors": {
+      "broadcast": {
+       "final": "5ce9f06df2368bf810a492981d2824a06bf135f35990f62cc555b1aff1717a47",
+       "reads": 1943022,
+       "rows": 32766
+      },
+      "countdown": {
+       "final": "766ce977617a18604fc22798fdf02ea84a0248cb4b549b10c14ee7685b9111fb",
+       "reads": 0,
+       "rows": 0
+      },
+      "counter": {
+       "final": "32052a397de8ce19e47754a045d153d4fbc6f33d76710aa7a9b608ccfba53977",
+       "reads": 0,
+       "rows": 0
+      },
+      "fp": {
+       "final": "b5c9a56c86ec83c8db92c5f65ecda9a06a1df0b6af8dc7d7d07371f6322d3c52",
+       "reads": 0,
+       "rows": 0
+      },
+      "leaky": {
+       "final": "25ca421d16a0dc0c49e01649054eb9b861e89615a28a1c986f7726c1525bfab1",
+       "reads": 1851975,
+       "rows": 32765
+      },
+      "overwrite_q38": {
+       "final": "498e031b84397c75bbb3446a9b41bdc15c1def274818b8e123fc74c61ad83320",
+       "reads": 0,
+       "rows": 0
+      }
+     },
+     "events": 32768,
+     "fast": false,
+     "lanes": 64,
+     "nogap": true,
+     "nonempty": 1960170,
+     "ns": {
+      "countdown_all": [
+       125.09,
+       125.17
+      ],
+      "countdown_stream": [
+       8.31,
+       8.35
+      ],
+      "counter_all": [
+       47.33,
+       47.42
+      ],
+      "counter_stream": [
+       6.42,
+       6.57
+      ],
+      "fp_all": [
+       984.37,
+       984.95
+      ],
+      "fp_stream": [
+       14.54,
+       14.61
+      ],
+      "overwrite_q38_all": [
+       838.38,
+       838.53
+      ],
+      "overwrite_q38_stream": [
+       7.55,
+       7.58
+      ]
+     },
+     "reference": "b3f30cc66cf3bf93f9fd3eb8a9004296cfd03dcf7362640d3169a7cab9dad05b",
+     "seed": 1256252,
+     "steps": 0,
+     "stream": "187c1e683f42e3634fb96a833819688e0fca2942edba719f7fe8c7034783dc8c",
+     "total_reads": 2097152
+    }
+   ]
+  },
+  {
+   "M": 256,
+   "edges": [
+    {
+     "digest": "0f9d7a86b3c8b00042adfe137edeb22649a002d33ca28dc314ce4048a28f4e61",
+     "edge_reads": 7168,
+     "prefix_reads": 8192,
+     "width": 1024
+    },
+    {
+     "digest": "b640a9d8aa2ac47b1796cb0afa414dac5c525a1cd37fea5add28d4018ce6818c",
+     "edge_reads": 7168,
+     "prefix_reads": 8192,
+     "width": 2048
+    },
+    {
+     "digest": "ae783a33f23386341371074c8e509ddbf7ea69f8bfc2504d60258120e839a9eb",
+     "edge_reads": 7168,
+     "prefix_reads": 8192,
+     "width": 2560
+    }
+   ],
+   "failure": {
+    "broadcast": [
+     [
+      3,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      5,
+      5
+     ]
+    ],
+    "fp": [
+     [
+      0,
+      3
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "leaky": [
+     [
+      0,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ]
+   },
+   "fast": false,
+   "rows": [
+    {
+     "M": 256,
+     "clears": 1781,
+     "commits": 26790,
+     "errors": {
+      "broadcast": {
+       "final": "bc5f76318c607fbc8e08cf568be0575ce7312b9642ce3bcc3096940b0c2dec4a",
+       "reads": 31676,
+       "rows": 31676
+      },
+      "countdown": {
+       "final": "c1b375d53b4c44935193df5d84916eab391900ffc110c39eee5ea5e88138c8e9",
+       "reads": 0,
+       "rows": 0
+      },
+      "counter": {
+       "final": "2aa7fae61eac895f714c56e6dcb9c6fa438b65bcaf937e06b027d282ed001b65",
+       "reads": 0,
+       "rows": 0
+      },
+      "fp": {
+       "final": "d7fdaa64dff8a15b01620959db4b0a0f62ffdef9081abb4908ed662fed1123c7",
+       "reads": 0,
+       "rows": 0
+      },
+      "leaky": {
+       "final": "511fb9f498c412a819961af455b3d1732ffb6eb1e6f76556663eb34a6334ee34",
+       "reads": 5559,
+       "rows": 5559
+      },
+      "overwrite_q38": {
+       "final": "280fe5b36c622f71cb1ce1c59fe0c15c6cb58e3589f23eb7abe80ac7728cdbb3",
+       "reads": 0,
+       "rows": 0
+      }
+     },
+     "events": 32768,
+     "fast": false,
+     "lanes": 2,
+     "nogap": false,
+     "nonempty": 55007,
+     "ns": {
+      "countdown_all": [
+       15.11,
+       15.13
+      ],
+      "countdown_stream": [
+       10.97,
+       11.0
+      ],
+      "counter_all": [
+       13.7,
+       13.73
+      ],
+      "counter_stream": [
+       10.62,
+       10.65
+      ],
+      "fp_all": [
+       164.97,
+       165.05
+      ],
+      "fp_stream": [
+       44.85,
+       44.89
+      ],
+      "overwrite_q38_all": [
+       126.0,
+       126.06
+      ],
+      "overwrite_q38_stream": [
+       21.0,
+       21.05
+      ]
+     },
+     "reference": "7553cd071836be54ed8aabb41a652646516c3bb44bea89657082828a12b2f616",
+     "seed": 1247237,
+     "steps": 154071,
+     "stream": "a63f65506381f2c373aa83c90546d473d02416250a81df18c4b3bbd18581c4f1",
+     "total_reads": 65536
+    },
+    {
+     "M": 256,
+     "clears": 1803,
+     "commits": 26913,
+     "errors": {
+      "broadcast": {
+       "final": "a0e2c70d63bed9a69ebdf5166017794374cca8ea31ebbcdf501fd42ff0f0fbb2",
+       "reads": 217999,
+       "rows": 32314
+      },
+      "countdown": {
+       "final": "4b2c1f742c749595e40881d43e1ceea502488e64f9cc65a623749754f3169a56",
+       "reads": 0,
+       "rows": 0
+      },
+      "counter": {
+       "final": "f33ab110805f857ec0a5107ade9ff94279613b9784acff10cca77572d9fee185",
+       "reads": 0,
+       "rows": 0
+      },
+      "fp": {
+       "final": "d8eaf3874fbff18b6ebab6ffa0f65a9ed9c3688021c9b8404e1ed7ca1d1b6cea",
+       "reads": 0,
+       "rows": 0
+      },
+      "leaky": {
+       "final": "4dd14eb0710b07997dbd74510db011e7f04b1e8a47464809040198c25b32924e",
+       "reads": 54613,
+       "rows": 22825
+      },
+      "overwrite_q38": {
+       "final": "4517c5f5de4ba4a94e77276332b80abc43a7f7060a80b01fb0cda5ad24097647",
+       "reads": 0,
+       "rows": 0
+      }
+     },
+     "events": 32768,
+     "fast": false,
+     "lanes": 8,
+     "nogap": false,
+     "nonempty": 138498,
+     "ns": {
+      "countdown_all": [
+       38.17,
+       38.21
+      ],
+      "countdown_stream": [
+       14.41,
+       14.44
+      ],
+      "counter_all": [
+       31.42,
+       31.46
+      ],
+      "counter_stream": [
+       25.84,
+       25.97
+      ],
+      "fp_all": [
+       514.67,
+       515.11
+      ],
+      "fp_stream": [
+       105.27,
+       105.4
+      ],
+      "overwrite_q38_all": [
+       407.12,
+       407.27
+      ],
+      "overwrite_q38_stream": [
+       51.02,
+       51.08
+      ]
+     },
+     "reference": "a166829ac5443605be64d5472fb3de36248533a77ffeb7274f255174f6ef755e",
+     "seed": 1247243,
+     "steps": 150018,
+     "stream": "6acc8e9855766296a6e01eb82c923d002bced2b068716bd1148d1cdd6a86ff15",
+     "total_reads": 262144
+    },
+    {
+     "M": 256,
+     "clears": 1850,
+     "commits": 26875,
+     "errors": {
+      "broadcast": {
+       "final": "c34e17038556b1a25510a8b50fd1ed3800596cdfff7ba11182dad0eb4b3e7dd1",
+       "reads": 1907853,
+       "rows": 32373
+      },
+      "countdown": {
+       "final": "7410ceaf54b3aa203fe8e144b6bdb5a7a1e6c7239db70a06ac25d4f29941268e",
+       "reads": 0,
+       "rows": 0
+      },
+      "counter": {
+       "final": "d9fbac19cd6c053de581b6c434a930bf5070f1d7dd49a119cb95ce6efef02593",
+       "reads": 0,
+       "rows": 0
+      },
+      "fp": {
+       "final": "c9d8cf9e15091b0e1fa30fa0c72e4063fc091dc127be2b57fe389d687b8e9dae",
+       "reads": 0,
+       "rows": 0
+      },
+      "leaky": {
+       "final": "fb34401ddcd3f0936e7638123fe49d841820a7ab9c1dbe443ad2e72f383a2233",
+       "reads": 140035,
+       "rows": 25195
+      },
+      "overwrite_q38": {
+       "final": "604eced8baedf49f399706fbdfcb730aa8455d69ac03c536f1a2c99d922da7b1",
+       "reads": 0,
+       "rows": 0
+      }
+     },
+     "events": 32768,
+     "fast": false,
+     "lanes": 64,
+     "nogap": false,
+     "nonempty": 240888,
+     "ns": {
+      "countdown_all": [
+       171.52,
+       171.63
+      ],
+      "countdown_stream": [
+       24.74,
+       24.81
+      ],
+      "counter_all": [
+       97.48,
+       97.61
+      ],
+      "counter_stream": [
+       62.5,
+       62.56
+      ],
+      "fp_all": [
+       2449.66,
+       2449.93
+      ],
+      "fp_stream": [
+       559.32,
+       559.46
+      ],
+      "overwrite_q38_all": [
+       1976.71,
+       1977.5
+      ],
+      "overwrite_q38_stream": [
+       276.74,
+       276.85
+      ]
+     },
+     "reference": "c9e777252d3c0fd87a2e717e769263948295592d8d90533c928d0fed2d51bf18",
+     "seed": 1247299,
+     "steps": 152013,
+     "stream": "26a40ca2f8c7e39cadd035c0f648a7817783d87ebb3050a5cde94f7ca582f025",
+     "total_reads": 2097152
+    },
+    {
+     "M": 256,
+     "clears": 1802,
+     "commits": 26864,
+     "errors": {
+      "broadcast": {
+       "final": "cd3cbd29c9a9575557e40833413a349457fc597bf465ca4e5fe5032c95a69157",
+       "reads": 2048540,
+       "rows": 32768
+      },
+      "countdown": {
+       "final": "d75c735fc911c56a5b73f5e8c12db873a7f745a387590722fa5ac2ddc0535a5d",
+       "reads": 0,
+       "rows": 0
+      },
+      "counter": {
+       "final": "97f42af9b664c927de4c9c4f68895cf414e3b6201e2532bdf9cd880244cf18bf",
+       "reads": 0,
+       "rows": 0
+      },
+      "fp": {
+       "final": "ca2c6b076a829ea5aeb3be40f3eb8f37556bc2195eb6f6e591c9456a114f743d",
+       "reads": 0,
+       "rows": 0
+      },
+      "leaky": {
+       "final": "fe24a75333c48c75234933b0193a7fd22056d377712686b2bc293427ecb89226",
+       "reads": 1813990,
+       "rows": 32762
+      },
+      "overwrite_q38": {
+       "final": "05aa2542b09a00df41d34b531577ef6b6742e28caeee34a03221ad3cf77e62fc",
+       "reads": 0,
+       "rows": 0
+      }
+     },
+     "events": 32768,
+     "fast": false,
+     "lanes": 64,
+     "nogap": true,
+     "nonempty": 1960740,
+     "ns": {
+      "countdown_all": [
+       155.59,
+       155.7
+      ],
+      "countdown_stream": [
+       8.56,
+       8.61
+      ],
+      "counter_all": [
+       45.35,
+       45.4
+      ],
+      "counter_stream": [
+       8.91,
+       8.95
+      ],
+      "fp_all": [
+       1510.76,
+       1510.94
+      ],
+      "fp_stream": [
+       20.42,
+       20.46
+      ],
+      "overwrite_q38_all": [
+       1199.8,
+       1199.95
+      ],
+      "overwrite_q38_stream": [
+       5.91,
+       5.94
+      ]
+     },
+     "reference": "4de61eb051b24c049b928f4cbaa5b6bb85217ea9a55023f6df461b0f34da7db1",
+     "seed": 1258172,
+     "steps": 0,
+     "stream": "0b2eeefb10d4ec9afb78bf2f8f7bca0533bf8c242e7edd3e60814264f02a3075",
+     "total_reads": 2097152
+    }
+   ]
+  },
+  {
+   "M": 256,
+   "edges": [
+    {
+     "digest": "e4db7a9e8d94b51c05267fd6edbc155711395badcab238c9db7f70e3c354e870",
+     "edge_reads": 7168,
+     "prefix_reads": 8192,
+     "width": 1024
+    },
+    {
+     "digest": "77275ca9d8920c018ee5872bc9d653d030181e06a3bd3b85f3f0144f21923c58",
+     "edge_reads": 7168,
+     "prefix_reads": 8192,
+     "width": 2048
+    },
+    {
+     "digest": "e4db7a9e8d94b51c05267fd6edbc155711395badcab238c9db7f70e3c354e870",
+     "edge_reads": 7168,
+     "prefix_reads": 8192,
+     "width": 2560
+    }
+   ],
+   "failure": {
+    "broadcast": [
+     [
+      3,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      5,
+      5
+     ]
+    ],
+    "fp": [
+     [
+      0,
+      3
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "leaky": [
+     [
+      0,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ]
+   },
+   "fast": true,
+   "rows": [
+    {
+     "M": 256,
+     "clears": 1781,
+     "commits": 26790,
+     "errors": {
+      "broadcast": {
+       "final": "bf5edac0edf61e469555f1274a9a38092c99252806c57be8909aab7602f5726e",
+       "reads": 31676,
+       "rows": 31676
+      },
+      "countdown": {
+       "final": "c1b375d53b4c44935193df5d84916eab391900ffc110c39eee5ea5e88138c8e9",
+       "reads": 0,
+       "rows": 0
+      },
+      "counter": {
+       "final": "2aa7fae61eac895f714c56e6dcb9c6fa438b65bcaf937e06b027d282ed001b65",
+       "reads": 0,
+       "rows": 0
+      },
+      "fp": {
+       "final": "1951eea15249921aaab2bf3aac4387561c68c77226e551dc429e71b6588fdb22",
+       "reads": 0,
+       "rows": 0
+      },
+      "leaky": {
+       "final": "dbd76d586d725dcf11caecef34b00f147a6a06b7ba706b99e84d1b37d44b5aaf",
+       "reads": 22240,
+       "rows": 22240
+      },
+      "overwrite_q38": {
+       "final": "280fe5b36c622f71cb1ce1c59fe0c15c6cb58e3589f23eb7abe80ac7728cdbb3",
+       "reads": 0,
+       "rows": 0
+      }
+     },
+     "events": 32768,
+     "fast": true,
+     "lanes": 2,
+     "nogap": false,
+     "nonempty": 55007,
+     "ns": {
+      "countdown_all": [
+       15.9,
+       15.93
+      ],
+      "countdown_stream": [
+       12.31,
+       12.34
+      ],
+      "counter_all": [
+       15.51,
+       15.54
+      ],
+      "counter_stream": [
+       12.62,
+       12.64
+      ],
+      "fp_all": [
+       177.2,
+       177.32
+      ],
+      "fp_stream": [
+       45.14,
+       45.2
+      ],
+      "overwrite_q38_all": [
+       149.58,
+       149.68
+      ],
+      "overwrite_q38_stream": [
+       21.73,
+       21.76
+      ]
+     },
+     "reference": "7553cd071836be54ed8aabb41a652646516c3bb44bea89657082828a12b2f616",
+     "seed": 1247237,
+     "steps": 154071,
+     "stream": "a63f65506381f2c373aa83c90546d473d02416250a81df18c4b3bbd18581c4f1",
+     "total_reads": 65536
+    },
+    {
+     "M": 256,
+     "clears": 1803,
+     "commits": 26913,
+     "errors": {
+      "broadcast": {
+       "final": "3507c53a4beebb817a7f22c8c78422520e4483a3054ca48d1448816b7a7a6b54",
+       "reads": 217999,
+       "rows": 32314
+      },
+      "countdown": {
+       "final": "4b2c1f742c749595e40881d43e1ceea502488e64f9cc65a623749754f3169a56",
+       "reads": 0,
+       "rows": 0
+      },
+      "counter": {
+       "final": "f33ab110805f857ec0a5107ade9ff94279613b9784acff10cca77572d9fee185",
+       "reads": 0,
+       "rows": 0
+      },
+      "fp": {
+       "final": "71164bf833855a2bfdc08e43d0f066ded70a40ce6f3e30e8d15650a02b1b843a",
+       "reads": 0,
+       "rows": 0
+      },
+      "leaky": {
+       "final": "740249bcfde80507ee183efbed3c7d416bdc37e1d25832f6b9b7ca786436d473",
+       "reads": 90123,
+       "rows": 29667
+      },
+      "overwrite_q38": {
+       "final": "4517c5f5de4ba4a94e77276332b80abc43a7f7060a80b01fb0cda5ad24097647",
+       "reads": 0,
+       "rows": 0
+      }
+     },
+     "events": 32768,
+     "fast": true,
+     "lanes": 8,
+     "nogap": false,
+     "nonempty": 138498,
+     "ns": {
+      "countdown_all": [
+       37.21,
+       37.28
+      ],
+      "countdown_stream": [
+       13.29,
+       13.32
+      ],
+      "counter_all": [
+       34.68,
+       34.7
+      ],
+      "counter_stream": [
+       28.12,
+       28.4
+      ],
+      "fp_all": [
+       620.58,
+       620.74
+      ],
+      "fp_stream": [
+       101.68,
+       101.78
+      ],
+      "overwrite_q38_all": [
+       487.81,
+       487.97
+      ],
+      "overwrite_q38_stream": [
+       53.9,
+       53.97
+      ]
+     },
+     "reference": "a166829ac5443605be64d5472fb3de36248533a77ffeb7274f255174f6ef755e",
+     "seed": 1247243,
+     "steps": 150018,
+     "stream": "6acc8e9855766296a6e01eb82c923d002bced2b068716bd1148d1cdd6a86ff15",
+     "total_reads": 262144
+    },
+    {
+     "M": 256,
+     "clears": 1850,
+     "commits": 26875,
+     "errors": {
+      "broadcast": {
+       "final": "e2efa5610b4846176080b45069bcbd182662d68e866b5c182dac29a0c6769db6",
+       "reads": 1907853,
+       "rows": 32373
+      },
+      "countdown": {
+       "final": "7410ceaf54b3aa203fe8e144b6bdb5a7a1e6c7239db70a06ac25d4f29941268e",
+       "reads": 0,
+       "rows": 0
+      },
+      "counter": {
+       "final": "d9fbac19cd6c053de581b6c434a930bf5070f1d7dd49a119cb95ce6efef02593",
+       "reads": 0,
+       "rows": 0
+      },
+      "fp": {
+       "final": "cecc38d8f41b09a44b74ae60a83a11f00b3209e1e5b108a659b3e9685b35fc40",
+       "reads": 0,
+       "rows": 0
+      },
+      "leaky": {
+       "final": "e470b1be6f440616e5781392209f55ffa310d00db2e4938d17673d5a5c03aecb",
+       "reads": 181287,
+       "rows": 30258
+      },
+      "overwrite_q38": {
+       "final": "604eced8baedf49f399706fbdfcb730aa8455d69ac03c536f1a2c99d922da7b1",
+       "reads": 0,
+       "rows": 0
+      }
+     },
+     "events": 32768,
+     "fast": true,
+     "lanes": 64,
+     "nogap": false,
+     "nonempty": 240888,
+     "ns": {
+      "countdown_all": [
+       242.8,
+       242.97
+      ],
+      "countdown_stream": [
+       65.53,
+       65.62
+      ],
+      "counter_all": [
+       124.75,
+       124.86
+      ],
+      "counter_stream": [
+       62.91,
+       62.97
+      ],
+      "fp_all": [
+       3648.86,
+       3649.53
+      ],
+      "fp_stream": [
+       685.81,
+       686.0
+      ],
+      "overwrite_q38_all": [
+       2695.02,
+       2695.53
+      ],
+      "overwrite_q38_stream": [
+       336.32,
+       336.42
+      ]
+     },
+     "reference": "c9e777252d3c0fd87a2e717e769263948295592d8d90533c928d0fed2d51bf18",
+     "seed": 1247299,
+     "steps": 152013,
+     "stream": "26a40ca2f8c7e39cadd035c0f648a7817783d87ebb3050a5cde94f7ca582f025",
+     "total_reads": 2097152
+    },
+    {
+     "M": 256,
+     "clears": 1802,
+     "commits": 26864,
+     "errors": {
+      "broadcast": {
+       "final": "4e059b96fde89569220cb16c754f61f8e25a39748764330f5fba6d143fc4abb6",
+       "reads": 2048540,
+       "rows": 32768
+      },
+      "countdown": {
+       "final": "d75c735fc911c56a5b73f5e8c12db873a7f745a387590722fa5ac2ddc0535a5d",
+       "reads": 0,
+       "rows": 0
+      },
+      "counter": {
+       "final": "97f42af9b664c927de4c9c4f68895cf414e3b6201e2532bdf9cd880244cf18bf",
+       "reads": 0,
+       "rows": 0
+      },
+      "fp": {
+       "final": "a150fb3c91d06ece16b151f0fb007366b2c93465ef43451045b67a6a105ff477",
+       "reads": 0,
+       "rows": 0
+      },
+      "leaky": {
+       "final": "678a7459ed7c6db2fe94b7a64bdbaa979d370368a776ac1f466f9ae2717303ad",
+       "reads": 1861559,
+       "rows": 32767
+      },
+      "overwrite_q38": {
+       "final": "05aa2542b09a00df41d34b531577ef6b6742e28caeee34a03221ad3cf77e62fc",
+       "reads": 0,
+       "rows": 0
+      }
+     },
+     "events": 32768,
+     "fast": true,
+     "lanes": 64,
+     "nogap": true,
+     "nonempty": 1960740,
+     "ns": {
+      "countdown_all": [
+       131.9,
+       131.99
+      ],
+      "countdown_stream": [
+       7.64,
+       7.67
+      ],
+      "counter_all": [
+       46.79,
+       46.92
+      ],
+      "counter_stream": [
+       6.06,
+       6.1
+      ],
+      "fp_all": [
+       1710.13,
+       1710.36
+      ],
+      "fp_stream": [
+       22.74,
+       22.81
+      ],
+      "overwrite_q38_all": [
+       1779.13,
+       1779.28
+      ],
+      "overwrite_q38_stream": [
+       6.74,
+       6.76
+      ]
+     },
+     "reference": "4de61eb051b24c049b928f4cbaa5b6bb85217ea9a55023f6df461b0f34da7db1",
+     "seed": 1258172,
+     "steps": 0,
+     "stream": "0b2eeefb10d4ec9afb78bf2f8f7bca0533bf8c242e7edd3e60814264f02a3075",
+     "total_reads": 2097152
+    }
+   ]
+  }
+ ],
+ "numpy": "2.3.5",
+ "python": "3.12.16"
+}

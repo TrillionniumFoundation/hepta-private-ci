@@ -1,0 +1,47 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_recovery_division
+fn divide_mass(data:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(data:readbuf,out:mutbuf)
+  a0:usize = const() {"value":0}
+  a1:usize = const() {"value":8}
+  a2:usize = const() {"value":16}
+  a3:usize = const() {"value":24}
+  a4:usize = const() {"value":32}
+  q:u64 = const() {"value":16777216}
+  half:u64 = const() {"value":8388608}
+  forty:u64 = const() {"value":40}
+  zero:u64 = const() {"value":0}
+  error:u64 = const() {"value":1}
+  frac:u64 = buffer.load.u64.le(data,a0)
+  oldmain:u64 = buffer.load.u64.le(data,a1)
+  oldclone:u64 = buffer.load.u64.le(data,a2)
+  fvalid:bool = compare.ge(q,frac)
+  mvalid:bool = compare.ge(q,oldmain)
+  cvalid:bool = compare.ge(q,oldclone)
+  both:bool = bool.and(mvalid,cvalid)
+  bounded:bool = bool.and(both,fvalid)
+  a:u64 = select(bounded,oldmain,zero)
+  b:u64 = select(bounded,oldclone,zero)
+  total:u64 = int.add.checked(a,b)
+  fits:bool = compare.ge(q,total)
+  ok:bool = bool.and(fits,bounded)
+  f:u64 = select(ok,frac,zero)
+  rest:u64 = int.sub.checked(q,f)
+  mainrate:u64 = int.mul.checked(rest,forty)
+  clonerate:u64 = int.mul.checked(f,forty)
+  mass:u64 = int.mul.checked(total,f)
+  rounded:u64 = int.add.checked(mass,half)
+  clone:u64 = int.div.checked(rounded,q)
+  main:u64 = int.sub.checked(total,clone)
+  sa:u64 = select(ok,mainrate,zero)
+  sb:u64 = select(ok,clonerate,zero)
+  sc:u64 = select(ok,main,zero)
+  sd:u64 = select(ok,clone,zero)
+  rejected:u64 = select(ok,zero,error)
+  _ = buffer.store.u64.le(out,a0,sa)
+  _ = buffer.store.u64.le(out,a1,sb)
+  _ = buffer.store.u64.le(out,a2,sc)
+  _ = buffer.store.u64.le(out,a3,sd)
+  _ = buffer.store.u64.le(out,a4,rejected)
+  code:u32 = const() {"value":0}
+  ret(code)
+end
