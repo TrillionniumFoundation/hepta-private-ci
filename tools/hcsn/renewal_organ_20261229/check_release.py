@@ -141,6 +141,18 @@ def check():
     require(redraw["targeted"]["reads"] == redraw["random"]["reads"] == 3603 and
             [redraw[k]["correct"]["32"] for k in ("single","identical","targeted","random","three")]
             == [0,0,29,6,28] and records["redraw_variation"]["first_draw_native_check"], "redraw")
+    lang = records["results/language"]
+    blind_text = records["results/language_blind"]
+    require(lang["script"] == sha("language_cell.py") and
+            lang["sealed_sha256"] == sha("results/language_blind.json") and
+            lang["parent"] == sha("weights/0.1B.json") and lang["native_calls"] == 1400 and
+            lang["max_error"] < lang["channel_half_gap"] and not lang["action_authority"] and
+            lang["selective"]["wrong"] == 27 and lang["arms"]["native"]["correct"] == 639 and
+            blind_text["predictions"]["native"] == blind_text["predictions"]["direct"], "language")
+    for arm in lang["arms"].values():
+        cm = arm["confusion"]
+        require(sum(map(sum,cm)) == 700 and
+                sum(row[i] for i,row in enumerate(cm)) == arm["correct"], "language totals")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and
