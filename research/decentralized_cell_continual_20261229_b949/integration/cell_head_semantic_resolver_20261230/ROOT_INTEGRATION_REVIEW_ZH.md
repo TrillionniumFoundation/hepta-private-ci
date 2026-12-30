@@ -5,3 +5,7 @@
 实现提供真实CURRENT/full V2/三组件/实际head prior/独立selection/SharedEncoder batch的语义解析；不能把记录、publication ACK或数字声明用作学习和采用权限。当前request_id/input_digest、selected base/backend身份和真实文本encoder仍须宿主实际接线。新Native trajectory控制使用真实Driver/FinalUse/durable record，但响应服务、数值head与Echo是显式夹具。
 
 19项semantic和1项Native trajectory测试源均尚未实际执行。Mac e468原唯一队列状态保持unknown，不能将此合并等同于原队列已测试。计划对精确后继源进行独立Ubuntu资格，记录实际日志和源码；尚未创建/触发此工作流。源码审查未替代native结果，旧SOURCE_SCOPE身份清单保留为历史19项记录。
+
+## 执行前宏可用性修复
+
+独立review确认Agentd的Cargo.toml并未声明pretty_assertions直接依赖，因此d4中的限定宏会无法解析。37d9dfa6d032a1a324ead3c2e4ffa88ef61af3b4仅把这6个新增测试文件中的44处改为std::assert_eq!，root逐文件证明除此没有变化。沿用Agentd现有依赖，明确限定避免glob歧义；不为should级风格新增Cargo/Bazel依赖。d4未执行，也未被登记为通过。最终Native资格应读取本后继合并后的精确源。

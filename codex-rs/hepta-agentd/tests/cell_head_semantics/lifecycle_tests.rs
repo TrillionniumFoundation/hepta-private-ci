@@ -29,20 +29,20 @@ fn an_old_encoder_owner_cannot_retag_outputs_and_a_new_owner_really_calls_its_dr
     let old_request = SharedEncoderRequestV1 { generation: old.generation(), ..request.clone() };
     let cells = std::slice::from_ref(fixture.candidate.head().cell_id());
     let old_batch = old.encode_for_cells(&old_request, cells).fixture();
-    pretty_assertions::assert_eq!(old_calls.load(Ordering::SeqCst), 1);
-    pretty_assertions::assert_eq!(old.encode_for_cells(&request, cells), Err(SharedEncoderError::GenerationMismatch));
-    pretty_assertions::assert_eq!(old_calls.load(Ordering::SeqCst), 1);
+    std::assert_eq!(old_calls.load(Ordering::SeqCst), 1);
+    std::assert_eq!(old.encode_for_cells(&request, cells), Err(SharedEncoderError::GenerationMismatch));
+    std::assert_eq!(old_calls.load(Ordering::SeqCst), 1);
 
     let new_calls = Arc::new(AtomicUsize::new(0));
     let mut new = SharedEncoderOwnerV1::new(request.encoder_digest, request.generation,
         CountingEcho(Arc::clone(&new_calls))).fixture();
     let batch = new.encode_for_cells(&request, cells).fixture();
-    pretty_assertions::assert_eq!(new_calls.load(Ordering::SeqCst), 1);
-    pretty_assertions::assert_eq!(old_batch.generation().get(), 7);
-    pretty_assertions::assert_eq!(old.generation().get(), 7);
-    pretty_assertions::assert_eq!(batch.generation().get(), 8);
-    pretty_assertions::assert_eq!(batch.encoder_digest(), record.contract().encoder_digest);
-    pretty_assertions::assert_eq!(old_batch.feature_vector_q24(), batch.feature_vector_q24());
+    std::assert_eq!(new_calls.load(Ordering::SeqCst), 1);
+    std::assert_eq!(old_batch.generation().get(), 7);
+    std::assert_eq!(old.generation().get(), 7);
+    std::assert_eq!(batch.generation().get(), 8);
+    std::assert_eq!(batch.encoder_digest(), record.contract().encoder_digest);
+    std::assert_eq!(old_batch.feature_vector_q24(), batch.feature_vector_q24());
     let mut rejected = fixture.load_record(RECORD).fixture();
     assert!(matches!(fixture.resolve(&mut rejected, RECORD, &old_batch),
         Err(CellHeadSemanticErrorV1::Binding("actual feature projection"))));
@@ -99,7 +99,7 @@ fn selector_rotation_requires_a_new_cold_load_under_the_actual_new_trust() {
         &mut fixture.head, (&rotated.verifier, &signed), files, /*now*/ 50).fixture();
     let declaration = reloaded.declaration_for_features(&fixture.artifacts, &fixture.bundles,
         &mut fixture.head, (&rotated.verifier, &signed), &batch, /*now*/ 50).fixture();
-    pretty_assertions::assert_eq!(declaration.contract, *record.contract());
+    std::assert_eq!(declaration.contract, *record.contract());
 }
 
 #[test]
@@ -163,6 +163,6 @@ fn replaced_payload_bytes_never_replace_the_loaded_meaning_and_cold_load_fails()
     // Fresh CURRENT/full manifests/permissions remain mandatory at each use.
     let batch = cell_support::batch(fixture.candidate.head());
     let declaration = fixture.resolve(&mut loaded, RECORD, &batch).fixture();
-    pretty_assertions::assert_eq!(declaration.semantic_owner_record_digest, Digest32::of_bytes(record.payload()));
-    pretty_assertions::assert_eq!(declaration.contract, *record.contract());
+    std::assert_eq!(declaration.semantic_owner_record_digest, Digest32::of_bytes(record.payload()));
+    std::assert_eq!(declaration.contract, *record.contract());
 }

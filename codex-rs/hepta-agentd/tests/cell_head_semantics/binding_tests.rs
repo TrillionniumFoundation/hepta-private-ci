@@ -50,7 +50,7 @@ fn a_legal_bundle_cas_advance_invalidates_the_old_record_and_false_component_pin
         Err(CellHeadSemanticErrorV1::Binding("current record differs"))));
     let refreshed = fixture.declare().fixture();
     assert_ne!(record.payload(), refreshed.payload());
-    pretty_assertions::assert_eq!(record.contract(), refreshed.contract());
+    std::assert_eq!(record.contract(), refreshed.contract());
 
     let mut false_reference = fixture.successor_bundle(reference);
     false_reference.adapter.mode = CellComponentModeV1::Reinitialized;
@@ -60,7 +60,7 @@ fn a_legal_bundle_cas_advance_invalidates_the_old_record_and_false_component_pin
     fixture.bundles.append(fixture.bundles.head_digest(), false_reference).fixture();
     assert!(matches!(fixture.declare(),
         Err(CellHeadSemanticErrorV1::Binding("bundle component readback"))));
-    pretty_assertions::assert_eq!(fixture.artifacts.registry().records().len(), 4);
+    std::assert_eq!(fixture.artifacts.registry().records().len(), 4);
 }
 
 #[test]
@@ -105,7 +105,7 @@ fn arbitrary_published_bytes_do_not_gain_a_semantic_capability_on_decode() {
         assert!(matches!(record.publish(&mut fixture.artifacts, &fixture.bundles,
             &mut fixture.head, request.clone(), /*now*/ 50),
             Err(CellHeadSemanticErrorV1::Binding("publication bytes"))));
-        pretty_assertions::assert_eq!(fixture.artifacts.registry().records().len(), before);
+        std::assert_eq!(fixture.artifacts.registry().records().len(), before);
         // A real content publisher can publish these bytes. Its genuine ACK
         // and a genuine independent selection still do not prove their meaning.
         fixture.artifacts.publish(request).fixture();
@@ -139,5 +139,5 @@ fn a_correctly_signed_manifest_cannot_change_the_record_normalization() {
     assert!(matches!(record.publish(&mut fixture.artifacts, &fixture.bundles, &mut fixture.head,
         request, /*now*/ 50),
         Err(CellHeadSemanticErrorV1::Binding("semantic manifest binding"))));
-    pretty_assertions::assert_eq!(fixture.artifacts.registry().records().len(), 3);
+    std::assert_eq!(fixture.artifacts.registry().records().len(), 3);
 }
