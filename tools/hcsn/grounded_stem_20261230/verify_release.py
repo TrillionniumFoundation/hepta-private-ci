@@ -61,23 +61,38 @@ PINNED = {
     "SPARSE_FROZEN.sha256": "22d5c66e37737e589599c28e7d7ab461ea87317f766fa346402dde4292207c5c",
     "SPATIAL_FROZEN.sha256": "1ef35df3b7b84acabb1eb121516df0f650953aec723934b06cddbcafceedd664",
     "SPATIAL_HOLDOUT.sha256": "5520bf7c02e4f91aa2577b23738d47338c2f067e878852c8d0afb9c45fbf4e19",
+    "TURN_FROZEN.sha256": "c53e6bbcd4b850b8da3bede1be27c2ccde306c79c9803e10f04d5dccc1147959",
     "action_fields.sha256": "28f87d888cd8569ea0285a1d990033c2145081ec809e425ada67f246d9bb969a",
     "alarm_bound.sha256": "6924eacf0d371d48a01bee2df7ab9d3a666ec2cb7eba21883037127106af9127",
     "alarm_release.sha256": "f2e2c7d13621b53016e93f7c4fae0c5e988f33df0f9779107b9e05a8c0796af5",
     "bind_release.sha256": "1decb073b5374b7c5436521c2dcb34d11209e4f53af32b816acfaef3e7080e2a",
     "decision_port_sources.sha256": "5a00ed6b9449f39512883b6e31ce4c373e8f569322cc52d357b3f014e769bfed",
+    "delta97.sha256": "b07689ae2275a37b13d6b95e403731a1ae425ed4a7d40479ef6c2e08331099e6",
     "duet_frozen.sha256": "5490a87b8e4a402b027281e8942abbc0769e92bbb96e958375d123c921277d82",
+    "frozen_math.sha256": "2f3675139ce3b45e3870046902ab622e79f79f210928028eaf31e63d29637778",
     "group_risk_gsc_frozen.sha256": "2092604900ce1c6211f508ff658e010b50ccc95c26943bec2f8a538b5e16f0bd",
     "hia-vm-sources.sha256": "36bd0fbede185258591a3f4e38038729dd88c084b7f0074f9b0cdfcba8a7ba48",
+    "hia_compare.sha256": "c8a13595530ed88bb2a203c8b9b14261f09f93ff99d2235390bb48879809f6e3",
+    "hia_draft.sha256": "f936fa8e107f2f01f3280b6605edc0732f84a0840a81827604c70f221fc687a0",
+    "hia_field.sha256": "1514c20639dda122346ea2137a6e0144d20c9533cb85a77af73eb7d77cf1d173",
+    "hia_generation.sha256": "7c6a021565253a1147cd6f6569aca6f55d87d9e0afcd7696ddb87e7a77e57c85",
+    "hia_joint.sha256": "cd9e5e4f412cd9cf96d0c2ab1eda6cfa87dd22a6827d3f9e5bc4bf364a6dc816",
     "hia_readout.sha256": "1b063dc7767b0912f240ed861fc40a2b8fe47d7ad048fbb3f35901468861655c",
     "hia_readout_ids.sha256": "c183f00b0124c14560a120c60677bf0ee044ecd042678f4e2999d5504ced568d",
+    "hia_turn.sha256": "f04119c9044998a0408d607cc001070439feb94d152abfaab5a90c6880299798",
     "hia_v11_sources.sha256": "110f993f33aafa85cc1108ee44204253820cf668ed65288ff9e7857d5607054f",
+    "main_delta.sha256": "5964f8b34569f894c4d5ff1a3ef70642cb3499910e22af572c294ef55351de33",
     "margin_frozen.sha256": "76e32aee628719cf8e11acf36c59d5733d29f47c86fdf5ac6eb2b3717df4a1fb",
+    "mobile_alarm.sha256": "23df0bc223a70d5975693ea543017fc4fa43338082988daaad56885891dc69eb",
+    "mobile_alarm_bridge.sha256": "4242067a0b46c1c9678880c4ffa936705e30998a4b69e794717d12d9ca4a559b",
+    "mobile_alarm_run.sha256": "1359fd4d7bb01fdbedbaa261a426b72450e6d0f449b75bca0a7d51c253690350",
     "mobile_next_frozen.sha256": "928e3033eed159d64bf1f5e07d5210766c8b48223750ef19855e94efcbb4e9e8",
     "mobile_next_nl_frozen.sha256": "a47aae19a15cc5193c72cdb4bd72ef59264c2e480bfe4e4c14a3d45eaa9fb508",
     "mobile_next_nl_results.sha256": "58ef07df58f6b091dbba98e94d9d66cef6fe25cd6844c548b1468eabac7cfc10",
     "mobile_next_nlx_frozen.sha256": "66a64ac9efbb15287a9d53f8de500d0becb91939baec645fd14b494a065e80f9",
     "mobile_next_nlx_results.sha256": "2762e2927884bad6f2e76de65ce88254d65be1b5386e3cf15b50663332f5fea5",
+    "mobile_next_quantity_frozen.sha256": "1b2f37c8a1d6b45e84920cd6eacfb12f3c7189db2f1c8c33e595b7dd7872e00c",
+    "mobile_next_quantity_results.sha256": "c6468ed1323195d54b9b71b15d9be7387f7b7afadfd605b14cdb890b345b5c78",
     "mobile_next_results.sha256": "b0117bc910f5cb5cd389326f151f0cbca04bdead0fac1eeb538d44f4f9fddc70",
     "morph_frozen.sha256": "f71ecbfe87f2ffa2b115f30870ae2a6ca8b28f5304160afe93b22f9d92bd5236",
     "mw.sha256": "ade06daacc853438fe310a4bf7a8fa5d113ffc7e57405908fd2579be2b310077",
@@ -95,7 +110,15 @@ PINNED = {
     "plastic_v5.sha256": "d4544791e1627e5429d3c6809170bf22907752e6cb6bfcd5e41655443d1685bd",
     "plastic_v5b.sha256": "1ee49251aa3967b5a829cb3e7ec5bbfea03c1441dbce53fb48e4ea95973c9524",
     "role_audit_sources.sha256": "d38b2b98a3a138254df77d6894f9596c13f66989d1a9762c79a7ca044cb0bfb8",
+    "sgd_audit.sha256": "c1fd531f6be42c913cc095539c99a6bf4d084e6758c55f53805e0dbf7e1daf08",
+    "sgd_frozen.sha256": "839366df01a5651dac50a0880fe270d766c4bd4c9fed9e358a4f8f298e01f0ef",
     "speech_gate_frozen.sha256": "049f513b15a0f0269539cff8103c27b1abbb1b30c960338e88e1ce8ec93d91d0",
+    "turn_calendar.sha256": "e3355ccb55564a0a6d38033fd0f130da290e74dfbcaa54e5378c3ff1d213d60c",
+    "turn_dev.sha256": "033c043731e9dfda5f06c64748d48625b61585caa5536cedef89344a8b9d1d9d",
+    "turn_hold.sha256": "e691a216484b7099b5ca20efcb59b790195460381ac0030182db8a4d4c40d7d4",
+    "turn_outcomes.sha256": "f6959469ab6ee0d384e6c2a21af25c6f3fda9bc359e15d731c0dceef5ad29ca1",
+    "turn_patch.sha256": "0f34ab9376d8cf717ffe311c445d4f21ec7d47d56aa8a5094af4d3d15960ff6a",
+    "turn_resolution.sha256": "4d44889f02b0cf46d406bf8db9f729f46d3b639ddf1f6b755b872822b788c33d",
     "unittest_inventory.sha256": "ad589621d305e3cfa3ce370cb0879fbb7f38fe5f39d4adf2cb09e67946398d32",
     "utter_frozen.sha256": "daf047f130829e837a0009bdc979649ceb773c6b17b2e862b69d3c60060752ed",
     "voice_frozen.sha256": "5c917c5badd61f4b659af8a7431c9c6c3b8bced6e4b48f467c280b76603decc9",
@@ -103,7 +126,7 @@ PINNED = {
 }
 EXTERNAL = {"hia-vm-sources.sha256":"vm", "hia_v11_sources.sha256":"v11",
             "role_audit_sources.sha256":"roles", "mw.sha256":"miniwob",
-            "decision_port_sources.sha256":"decision"}
+            "decision_port_sources.sha256":"decision", "frozen_math.sha256":"math"}
 
 
 def require(condition, label):
@@ -181,6 +204,27 @@ def verify(roots):
         counts[path.name] = verify_manifest(path, roots[source] if source else HERE)
     VERIFY_TREES.verify()
     require(verify_related.verify()==16438,"related coverage")
+    sys.path.insert(0,str(HERE))
+    try:
+        import verify_delta97,turn_dev_check,turn_pairs
+        require(verify_delta97.verify()==dict(all=16727,novel=244,hcsn=33,theta=5,pft=0),"later main")
+        require(turn_dev_check.verify()==dict(dev=196,probe=10,passed=False),"dev first")
+        require(turn_pairs.synthetic()==load("turn_pairs.json")["late"],"blind case order")
+        for split in ("dev","test"):
+            record,turn_counts=turn_pairs.at(split)
+            pairs=load("turn_pairs.json")[split]
+            for k,a in pairs["vs"].items():
+                require(a["win"]-a["loss"]==turn_counts["theta"]["exact_target_turn"]-turn_counts[k]["exact_target_turn"],"turn delta")
+        import mobile_alarm_bridge_verify as bridge
+        p=(HERE/"turn_late_theta.json").read_bytes()
+        ref=(HERE/"turn_late_blind.jsonl").read_bytes()
+        outcome=bridge.verify(ref,p,load("mobile_alarm_run_trace.json"))
+        expected=load("mobile_alarm_run_checks.json")
+        require(outcome=={k:v for k,v in expected.items() if k not in {"mutations_rejected","trace_sha256"}} and
+                expected["trace_sha256"]==digest(HERE/"mobile_alarm_run_trace.json") and
+                expected["permit_sha256"]==digest(HERE/"mobile_alarm_run_permits.json"),"device replay")
+    finally:
+        sys.path.pop(0)
     verify_order.verify()
     verify_plastic.verify()
     require(verify_ndu.verify()==16483, "new main delta")
