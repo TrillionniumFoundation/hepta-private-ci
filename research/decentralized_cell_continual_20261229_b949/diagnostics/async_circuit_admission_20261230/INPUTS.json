@@ -1,0 +1,540 @@
+{
+  "schema": "hepta.async-cell-circuit-admission-prospective-input.v1",
+  "source_baseline": "1cb9cb0182a39277d2969f8a238c09103f89ffe4",
+  "mathematical_addendum_baseline": "31c959d1f5e25e6bd8399aba1e321dad7fbd489d",
+  "state": "FROZEN_BEFORE_NEW_CONTROL_EXECUTION",
+  "numeric_method": "exact Fraction and integer Q24 row arithmetic; no random seed or tolerances",
+  "bounds": {
+    "maximum_blocks": 3,
+    "maximum_feedback_slots": 96,
+    "maximum_fraction_integer_bits": 4096,
+    "maximum_result_bytes": 2097152,
+    "maximum_checks": 4096
+  },
+  "expected_case_ids": [
+    "D01",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "R01",
+    "R02",
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "U05"
+  ],
+  "model_forwards": 0,
+  "training_runs": 0,
+  "native_runs": 0,
+  "owner_adoptions": 0,
+  "natural_samples": 0,
+  "cases": [
+    {
+      "id": "D01",
+      "kind": "dag_path_bound",
+      "A": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "5/4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "3/2",
+          "0"
+        ]
+      ],
+      "d": [
+        "1/64",
+        "1/32",
+        "1/16"
+      ],
+      "domain_radii": [
+        "1",
+        "2",
+        "4"
+      ],
+      "expected_errors": [
+        "1/64",
+        "13/256",
+        "71/512"
+      ],
+      "expected_nilpotent_power": 3
+    },
+    {
+      "id": "F01",
+      "kind": "async_affine",
+      "A": [
+        [
+          "1/8",
+          "1/4"
+        ],
+        [
+          "1/4",
+          "1/8"
+        ]
+      ],
+      "v": [
+        "1",
+        "1"
+      ],
+      "q": "3/8",
+      "domain_radius": "2",
+      "D": 2,
+      "B": 3,
+      "schedule": [
+        0,
+        1,
+        0
+      ],
+      "read_delay_rule": "(slot + 2 * coordinate) mod (D + 1)",
+      "initial": [
+        "-1",
+        "1"
+      ],
+      "reference_base": [
+        "1/8",
+        "-1/16"
+      ],
+      "reference_direction": [
+        "1",
+        "-1"
+      ],
+      "reference_speed": "0",
+      "triangle_peak": 8,
+      "perturbation": [
+        "1/1024",
+        "-1/1024"
+      ],
+      "perturbation_sign": "(-1)^slot",
+      "steps": 64,
+      "expected_nu": "0",
+      "expected_beta": "1/1024",
+      "expected_R": "1/640",
+      "expected_E0": "9/8"
+    },
+    {
+      "id": "F02",
+      "kind": "async_affine",
+      "A": [
+        [
+          "1/8",
+          "1/4"
+        ],
+        [
+          "1/4",
+          "1/8"
+        ]
+      ],
+      "v": [
+        "1",
+        "1"
+      ],
+      "q": "3/8",
+      "domain_radius": "2",
+      "D": 2,
+      "B": 3,
+      "schedule": [
+        0,
+        1,
+        0
+      ],
+      "read_delay_rule": "(slot + 2 * coordinate) mod (D + 1)",
+      "initial": [
+        "-1",
+        "1"
+      ],
+      "reference_base": [
+        "1/8",
+        "-1/16"
+      ],
+      "reference_direction": [
+        "1",
+        "-1"
+      ],
+      "reference_speed": "1/128",
+      "triangle_peak": 8,
+      "perturbation": [
+        "1/1024",
+        "-1/1024"
+      ],
+      "perturbation_sign": "(-1)^slot",
+      "steps": 96,
+      "expected_nu": "1/128",
+      "expected_beta": "1/1024",
+      "expected_R": "31/640",
+      "expected_E0": "73/64",
+      "expected_M0": "709/640"
+    },
+    {
+      "id": "F03",
+      "kind": "moving_target_static_bound_counterexample",
+      "A": [
+        [
+          "1/2"
+        ]
+      ],
+      "v": [
+        "1"
+      ],
+      "q": "1/2",
+      "domain_radius": "2",
+      "D": 0,
+      "B": 1,
+      "schedule": [
+        0
+      ],
+      "read_delay_rule": "(slot + 2 * coordinate) mod (D + 1)",
+      "initial": [
+        "0"
+      ],
+      "reference_base": [
+        "0"
+      ],
+      "reference_direction": [
+        "1"
+      ],
+      "reference_speed": "1/16",
+      "triangle_peak": 8,
+      "perturbation": [
+        "0"
+      ],
+      "perturbation_sign": "(-1)^slot",
+      "steps": 16,
+      "expected_nu": "1/16",
+      "expected_beta": "0",
+      "expected_R": "1/8",
+      "expected_E0": "0",
+      "expected_first_error": "1/16",
+      "expected_invalid_static_bound": "0"
+    },
+    {
+      "id": "F04",
+      "kind": "unfair_schedule_counterexample",
+      "A": [
+        [
+          "1/8",
+          "1/4"
+        ],
+        [
+          "1/4",
+          "1/8"
+        ]
+      ],
+      "v": [
+        "1",
+        "1"
+      ],
+      "q": "3/8",
+      "domain_radius": "2",
+      "D": 2,
+      "B": 3,
+      "schedule": [
+        0
+      ],
+      "read_delay_rule": "(slot + 2 * coordinate) mod (D + 1)",
+      "initial": [
+        "0",
+        "1"
+      ],
+      "reference_base": [
+        "0",
+        "0"
+      ],
+      "reference_direction": [
+        "0",
+        "0"
+      ],
+      "reference_speed": "0",
+      "triangle_peak": 8,
+      "perturbation": [
+        "0",
+        "0"
+      ],
+      "perturbation_sign": "(-1)^slot",
+      "steps": 12,
+      "expected_fair": false,
+      "expected_last_error": "1",
+      "expected_invalid_claimed_last_bound": "9/64"
+    },
+    {
+      "id": "F05",
+      "kind": "bounded_mixed_version_counterexample",
+      "A0": [
+        [
+          "0",
+          "3/2"
+        ],
+        [
+          "1/3",
+          "0"
+        ]
+      ],
+      "A1": [
+        [
+          "0",
+          "1/3"
+        ],
+        [
+          "3/2",
+          "0"
+        ]
+      ],
+      "v0": [
+        "2",
+        "1"
+      ],
+      "v1": [
+        "1",
+        "2"
+      ],
+      "q": "3/4",
+      "domain_radius": "1",
+      "mixed_rows": [
+        0,
+        1
+      ],
+      "initial": [
+        "1",
+        "-1"
+      ],
+      "steps": 4,
+      "expected_common_q_squared_lower_bound": "9/4",
+      "expected_mixed_fixed_points": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "-1",
+          "-1"
+        ]
+      ],
+      "expected_period": 2,
+      "operator_semantics": "componentwise clipping to the declared interval; synthetic, not native CellHead output behavior"
+    },
+    {
+      "id": "R01",
+      "kind": "q24_route_after_tracking",
+      "state_case": "F02",
+      "state_index": 96,
+      "scale_bits": 24,
+      "weights": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "reference_bias": [
+        "3/4",
+        "1/4"
+      ],
+      "candidate_bias_delta": [
+        "1/256",
+        "-1/256"
+      ],
+      "uncertainty_weights": [
+        "1/4",
+        "1/4"
+      ],
+      "uncertainty_bias": "1/16",
+      "minimum_margin": "1/8",
+      "abstain_threshold": "1/4",
+      "action_quantization_error_units": 1,
+      "uncertainty_quantization_error_units": 2,
+      "expected_reference_winner": 0,
+      "expected_actual_winner": 0,
+      "expected_action_guard": true,
+      "expected_uncertainty_guard": true,
+      "expected_dispatch": true
+    },
+    {
+      "id": "R02",
+      "kind": "q24_route_after_tracking",
+      "state_case": "F02",
+      "state_index": 96,
+      "scale_bits": 24,
+      "weights": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "reference_bias": [
+        "3/4",
+        "1/4"
+      ],
+      "candidate_bias_delta": [
+        "1/256",
+        "-1/256"
+      ],
+      "uncertainty_weights": [
+        "1/4",
+        "1/4"
+      ],
+      "uncertainty_bias": "1/16",
+      "minimum_margin": "1/8",
+      "abstain_threshold": "1/128",
+      "action_quantization_error_units": 1,
+      "uncertainty_quantization_error_units": 2,
+      "expected_reference_winner": 0,
+      "expected_actual_winner": 0,
+      "expected_action_guard": true,
+      "expected_uncertainty_guard": false,
+      "expected_dispatch": false
+    },
+    {
+      "id": "U01",
+      "kind": "coherent_local_ridge_counterexample",
+      "input": "1",
+      "pipeline_target": "1",
+      "old_weights": [
+        "1",
+        "1"
+      ],
+      "local_targets": [
+        "2",
+        "2"
+      ],
+      "anchors": [
+        "1",
+        "1"
+      ],
+      "ridge_lambda": "1",
+      "ndu_M": "1",
+      "ndu_rho": "1",
+      "ndu_lambda": "0",
+      "ndu_beta": "0",
+      "fee": "0",
+      "terminal_rule": "-min(1,(output-target)^2)",
+      "expected_candidates": [
+        "3/2",
+        "3/2"
+      ],
+      "expected_old_local_loss": [
+        "1",
+        "1"
+      ],
+      "expected_new_local_loss": [
+        "1/2",
+        "1/2"
+      ],
+      "expected_old_output": "1",
+      "expected_new_output": "9/4",
+      "expected_new_global_squared_error": "25/16",
+      "expected_old_J": "0",
+      "expected_new_J": "-1/2"
+    },
+    {
+      "id": "U02",
+      "kind": "fixed_law_policy_and_work_gain",
+      "failure_values": [
+        "-1",
+        "0"
+      ],
+      "old_failure_probability": "3/4",
+      "new_failure_probability": "1/4",
+      "old_fee": "1/16",
+      "new_fee": "3/16",
+      "ndu_rho": "1",
+      "ndu_lambda": "0",
+      "ndu_beta": "0",
+      "old_law_error_bound": "1/32",
+      "new_law_error_bound": "1/32",
+      "setup_cost_upper": "1",
+      "setup_unit_conversion": "1",
+      "declared_uses": [
+        16,
+        4
+      ],
+      "expected_old_J": "-13/32",
+      "expected_new_J": "-7/32",
+      "expected_true_gain": "3/16",
+      "expected_gain_lower": "5/32",
+      "expected_net_lower": [
+        "3/2",
+        "-3/8"
+      ],
+      "expected_strict_net_acceptance": [
+        true,
+        false
+      ],
+      "expected_minimum_integer_uses": 7,
+      "law_scope": "exact supplied finite physical laws; no natural calibration claimed"
+    },
+    {
+      "id": "U03",
+      "kind": "prediction_only_zero_true_gain",
+      "true_failure_probability": "3/4",
+      "old_prediction": "3/4",
+      "new_prediction": "0",
+      "fee": "1/16",
+      "ndu_rho": "1",
+      "expected_old_true_J": "-13/32",
+      "expected_new_true_J": "-13/32",
+      "expected_predicted_gain": "3/8",
+      "expected_true_gain": "0",
+      "mathematical_premise": "same physical generator, complete policy and charged execution",
+      "ndu_M": "1",
+      "ndu_lambda": "0",
+      "ndu_beta": "0"
+    },
+    {
+      "id": "U04",
+      "kind": "tighter_regret_is_not_improvement",
+      "optimal_value": "0",
+      "old_true_value": "-1/8",
+      "new_true_value": "-1/4",
+      "old_regret_upper": "1",
+      "new_regret_upper": "1/2",
+      "expected_true_gain": "-1/8",
+      "expected_both_upper_bounds_valid": true,
+      "expected_upper_bound_reduction": true
+    },
+    {
+      "id": "U05",
+      "kind": "same_action_extra_compute_cost",
+      "failure_probability": "1/4",
+      "early_steps": 96,
+      "late_steps": 128,
+      "fee_per_step": "1/1024",
+      "fee_base": "0",
+      "ndu_rho": "1",
+      "expected_early_J": "-11/64",
+      "expected_late_J": "-3/16",
+      "expected_early_gain": "1/64",
+      "mathematical_premise": "same admitted complete action and physical output law; only declared compute fee differs",
+      "cost_scope": "synthetic objective units, not wall-clock/CPU/GPU measurement",
+      "ndu_M": "1",
+      "ndu_lambda": "0",
+      "ndu_beta": "0"
+    }
+  ],
+  "required_limits": {
+    "population_calibration_verified": false,
+    "production_owner_cas_executed": false,
+    "generation_checks_relaxed": false,
+    "actual_q24_global_contraction_assumed": false,
+    "foundation_model_improvement_claimed": false
+  }
+}

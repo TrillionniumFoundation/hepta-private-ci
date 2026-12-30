@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.async-cell-circuit-admission-source-scope.v1",
+  "status": "PROTOCOL_AND_INPUT_FREEZE_ONLY",
+  "engineering_baseline": "1cb9cb0182a39277d2969f8a238c09103f89ffe4",
+  "mathematical_addendum_baseline": "31c959d1f5e25e6bd8399aba1e321dad7fbd489d",
+  "new_result": "Moving-reference tracking bound with explicit negative-history, delay and last-update drift; numerical-route and true-law utility/work acceptance composition.",
+  "existing_results_reused": [
+    "fixed-reference asynchronous contraction and perturbation envelope",
+    "DAG path error propagation",
+    "Q24 row arithmetic and actual uncertainty/margin behavior",
+    "Law V2 true law versus predictive model and policy distinction",
+    "same-law selected-action regret upper propagation",
+    "continuous missing-label completion outer hull"
+  ],
+  "new_execution": {
+    "controls": 0,
+    "python_ast": 0,
+    "native": 0,
+    "real_model_forward": 0,
+    "training": 0,
+    "natural_samples": 0,
+    "owner_publication_or_adoption": 0
+  },
+  "independent_math_review": {
+    "reviewer": "/root/representation_experiment",
+    "method": "read-only proof check; no execution",
+    "result": "Tracking inequality valid under all stated conditions.",
+    "required_clarifications": [
+      "drift covers negative history -D through -1",
+      "slot u writes state u+1",
+      "every sliding B-slot interval updates each block",
+      "actual delayed states stay in the common product domain",
+      "q=0 initial factor explicitly defined as 1",
+      "Banach existence requires nonempty complete domain and self maps"
+    ]
+  },
+  "sources": [
+    {
+      "commit": "1cb9cb0182a39277d2969f8a238c09103f89ffe4",
+      "path": "research/ndu_portfolio_continuation_20261229/theory_drafts_v1/law_constrained_ndu_training_v2/LAW_CONSTRAINED_NDU_TRAINING_V2_ZH.md",
+      "git_blob": "ae2c7420ad67ad4a83b8a425f5cb4f118e1e786e"
+    },
+    {
+      "commit": "1cb9cb0182a39277d2969f8a238c09103f89ffe4",
+      "path": "research/ndu_portfolio_continuation_20261229/theory_drafts_v1/law_constrained_ndu_training_v2/README.md",
+      "git_blob": "359f4335e98ef255d82d758e4f4bad3f5cd0d00e"
+    },
+    {
+      "commit": "1cb9cb0182a39277d2969f8a238c09103f89ffe4",
+      "path": "research/decentralized_cell_continual_20261229_b949/CONTINUAL_OBJECTIVE_AND_CIRCUIT_THEORY_ZH.md",
+      "git_blob": "e1bca96c9599fe48f46ccf6a831e42899842abb6"
+    },
+    {
+      "commit": "1cb9cb0182a39277d2969f8a238c09103f89ffe4",
+      "path": "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md",
+      "git_blob": "19fca2fe7e490e1f214404d8c849fb681f1ee210"
+    },
+    {
+      "commit": "1cb9cb0182a39277d2969f8a238c09103f89ffe4",
+      "path": "research/decentralized_cell_20261229/circuit_theory/THEOREMS_ZH.md",
+      "git_blob": "1c38133b172ea515c18e5cafa1469b6de86ea3e3"
+    },
+    {
+      "commit": "1cb9cb0182a39277d2969f8a238c09103f89ffe4",
+      "path": "research/decentralized_cell_20261228/CIRCUIT_GROWTH_THEOREMS.md",
+      "git_blob": "222f0356d129b4c56736b275adb709996ec7c794"
+    },
+    {
+      "commit": "1cb9cb0182a39277d2969f8a238c09103f89ffe4",
+      "path": "research/decentralized_cell_continual_20261229_b949/diagnostics/circuit_q24_independent_review_20261230/REVIEW_ZH.md",
+      "git_blob": "7113dd6731085b97796bf49761135caf8d19abb0"
+    },
+    {
+      "commit": "1cb9cb0182a39277d2969f8a238c09103f89ffe4",
+      "path": "codex-rs/hepta-intelligence/src/cell_circuit_route.rs",
+      "git_blob": "fb5986c9de97e1a3f2b24b7363a44b9e8cd76d3e"
+    },
+    {
+      "commit": "1cb9cb0182a39277d2969f8a238c09103f89ffe4",
+      "path": "codex-rs/hepta-automation/src/circuit_v2.rs",
+      "git_blob": "1af219b59df6fdcf75aba2f89ade93fa162520b9"
+    },
+    {
+      "commit": "1cb9cb0182a39277d2969f8a238c09103f89ffe4",
+      "path": "docs/learning/SELF_ITERATION_SPEC.md",
+      "git_blob": "d6203577d9d8c6b073bd8b0fd06402d7461f8523"
+    },
+    {
+      "commit": "1cb9cb0182a39277d2969f8a238c09103f89ffe4",
+      "path": "codex-rs/hepta-agentd/src/cell_head_publication.rs",
+      "git_blob": "e2c17365e3b0333077dc68671300daef506951c2"
+    },
+    {
+      "commit": "31c959d1f5e25e6bd8399aba1e321dad7fbd489d",
+      "path": "research/ndu_portfolio_continuation_20261229/source_drafts_v1/rational_calibration_v2/RATIONAL_CALIBRATION_V2_ZH.md",
+      "git_blob": "ede875af78d20687cdf613ddd2cca25f129388ff"
+    },
+    {
+      "commit": "31c959d1f5e25e6bd8399aba1e321dad7fbd489d",
+      "path": "research/ndu_portfolio_continuation_20261229/source_drafts_v1/rational_calibration_v2/rational_calibration_v2.py",
+      "git_blob": "a4cdf2cfd14213e10e8c76d420fca9ba763a23a8"
+    },
+    {
+      "commit": "31c959d1f5e25e6bd8399aba1e321dad7fbd489d",
+      "path": "research/ndu_portfolio_continuation_20261229/theory_drafts_v1/law_constrained_ndu_training_v2/COMPLETION_GEOMETRY_CLARIFICATION_V1_ZH.md",
+      "git_blob": "2aa51de3e1b9fb10c4563ecc785ec1205b27bc09"
+    },
+    {
+      "commit": "1cb9cb0182a39277d2969f8a238c09103f89ffe4",
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "git_blob": "43e2259fd71a000c953cad69b85f024e506de1e3"
+    },
+    {
+      "commit": "fe982933f3ac36c3f4d5097f01d910756136808b",
+      "path": "research/decentralized_cell_continual_20261229_b949/diagnostics/coupled_policy_regret_20261230/overlay/continuation_moment_ndu_v1/residual_solver.py",
+      "git_blob": "da93167d19519ebdd4fef620e7ec93d4aa5fcc2a"
+    }
+  ]
+}
