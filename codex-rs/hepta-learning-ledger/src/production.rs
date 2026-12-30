@@ -429,6 +429,10 @@ impl LedgerWriter {
         evidence: &SignedLearningEvidenceV1,
         now: u64,
     ) -> Result<AppendReceipt, ProductionLedgerError> {
+        // Admit the borrowed count before sorting or cloning the caller's batch.
+        if batch.allocations.len() > crate::causal_v2::MAX_CREDIT_ALLOCATIONS {
+            return Err(CausalV2Error::CreditLimit.into());
+        }
         batch
             .allocations
             .sort_by_key(|allocation| allocation.target_id.clone());
