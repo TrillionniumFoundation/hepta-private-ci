@@ -1,0 +1,1384 @@
+FILE RUN_RETAINED.py
+BYTES 5327
+SHA256 58165bd02e46de30f5338e0e6883b634d5c88e1612fe598e81736567c6459d7e
+"""One bounded public retained composition; root alone authorizes dispatch."""
+from __future__ import annotations
+import argparse
+from pathlib import Path
+import sys
+import traceback
+
+SOURCE=Path(__file__).resolve().parent
+sys.path.insert(0,str(SOURCE))
+from jr_io import Clock, Writer, canonical, limits, need, parse, encode, pin, pinned, snapshot, archive
+from jr_contract import PREFIX, CLAIMS, CALLS
+from jr_admission import collect_materials, admit, same
+from jr_normal import expected
+from jr_runtime import Runtime
+from jr_execute import Owned
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--source-sha",required=True)
+    parser.add_argument("--task-root",required=True)
+    args=parser.parse_args()
+    clock=Clock()
+    resources=limits()
+    task=canonical(args.task_root,directory=True)
+    need(task.name==PREFIX and SOURCE==task/"source_package","New exact owned namespace/source")
+    outer=Writer(task/"producer_once_v1")
+    writer=Writer(outer.root/"run")
+    errors=[]
+    runtime=owned=None
+    before=None
+    result=None
+    control=None
+    try:
+        writer.json("RESOURCES.json",resources)
+        raw=sys.stdin.buffer.read((1<<20)+1)
+        need(0<len(raw)<=1<<20,"Complete input within formal stdin limit")
+        writer.put("INPUT.original.json",raw)
+        control=parse(raw)
+        need(control["task_root"]==str(task),"Input/executing task namespace")
+        before,source=snapshot(SOURCE,args.source_sha)
+        writer.json("SOURCE_BEFORE.json",before)
+        for name,data in source.items():
+            writer.put("source/"+name,data)
+        r=control["root_review"]
+        review_raw=pinned(r["path"],{k:r[k] for k in ("bytes","sha256")})
+        writer.put("ROOT_REVIEW.original.json",review_raw)
+        materials=collect_materials(control,writer)
+        admitted,fixtures=admit(control,parse(review_raw),materials,source,args.source_sha)
+        writer.json("ADMITTED.json",{"roles":admitted,"fixtures":fixtures,
+            "scope":"exact original relationships; root full proof review remains explicit"})
+        writer.json("NORMAL_EXPECTED.json",expected(control,raw,"RUN_RETAINED.py"))
+        runtime=Runtime(control,source,writer)
+        service=runtime.open()
+        owned=Owned(service,admitted,writer)
+        result=owned.run(fixtures)
+    except BaseException as e:
+        errors.append({"phase":"work","error":type(e).__name__,"message":str(e),"traceback":traceback.format_exc()})
+    finally:
+        clock.close()  # Hard os._exit after the fixed close budget; cannot be swallowed.
+        if owned is not None:
+            owned.release(errors)
+        if runtime is not None:
+            runtime.close(errors)
+        if before is not None:
+            try:
+                after,_=snapshot(SOURCE,args.source_sha)
+                same(after,before,"Complete own source unchanged including tokens")
+                writer.json("SOURCE_AFTER.json",after)
+            except BaseException as e:
+                errors.append({"phase":"source_after","error":type(e).__name__,"message":str(e)})
+        if result is None:
+            result={"schema":"ndu.exact-joint-law.retained-result.v1","work_completed":False,
+                    "planned_counts":CALLS,"claims":CLAIMS}
+        success=(result.get("work_completed") is True and not errors and owned is not None and
+                 len(owned.rows)==77 and len(owned.release_attempts)==4 and runtime is not None and
+                 runtime.service_closed and runtime.scope_closed)
+        try:
+            writer.json("RESULT.json",result)
+            writer.json("ERRORS.json",errors)
+            writer.json("STATE.json",{"schema":"ndu.exact-joint-law.retained-state.v1",
+                "work_and_close_checks_passed":success,"final_archive_admission_not_yet_performed":True,
+                "errors":errors,"clock":clock.record(),"actual_saved_reader":None,"root_admission":None})
+        except BaseException as e:
+            success=False
+            errors.append({"phase":"terminal_save","error":type(e).__name__,"message":str(e)})
+        report=None
+        try:
+            report=archive(writer,outer.root)
+            outer.json("ARCHIVE_REPORT.json",report)
+        except BaseException as e:
+            success=False
+            errors.append({"phase":"complete_archive","error":type(e).__name__,"message":str(e)})
+        receipt={"schema":"ndu.exact-joint-law.retained-receipt.v1","passed":success and not errors,
+                 "source_manifest_sha256":args.source_sha,"archive":None if report is None else report["archive"],
+                 "archive_report":None if report is None else pin(encode(report)),
+                 "errors":errors,"target_scalar_calls_returned":0 if owned is None else len(owned.rows),
+                 "clock":clock.record(),"independent_saved_reader":None,"root_admission":None}
+        try:
+            receipt_raw=encode(receipt)
+            outer.put("RECEIPT.json",receipt_raw)
+        except BaseException as e:
+            print("Receipt preservation failed: "+type(e).__name__+": "+str(e),file=sys.stderr,flush=True)
+            return 1
+        sys.stdout.buffer.write(receipt_raw)
+        sys.stdout.buffer.flush()
+        return 0 if receipt["passed"] else 1
+
+if __name__=="__main__":
+    raise SystemExit(main())
+
+
+FILE READ_SAVED.py
+BYTES 6006
+SHA256 c8d9dbb4120d919109593e768a3c1fbe518ce33ecd0f023deb64060de9008d36
+"""One complete saved-only consumer; never imports producer/runtime/service."""
+from __future__ import annotations
+import argparse
+from pathlib import Path
+import sys
+import traceback
+
+SOURCE=Path(__file__).resolve().parent
+sys.path.insert(0,str(SOURCE))
+from jr_io import Clock, Writer, canonical, limits, need, parse, encode, pin, pinned, snapshot, archive, read_archive
+from jr_contract import PREFIX
+from jr_admission import collect_materials, same
+from jr_normal import expected
+from jr_saved import verify
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--source-sha",required=True)
+    parser.add_argument("--task-root",required=True)
+    args=parser.parse_args()
+    clock=Clock(); resources=limits()
+    task=canonical(args.task_root,directory=True)
+    need(task.name==PREFIX and SOURCE==task/"source_package","Exact independent saved namespace/source")
+    outer=Writer(task/"saved_once_v1")
+    writer=Writer(outer.root/"run")
+    before=None; errors=[]; result=None; control=None
+    try:
+        writer.json("RESOURCES.json",resources)
+        raw=sys.stdin.buffer.read((1<<20)+1)
+        need(0<len(raw)<=1<<20,"Complete saved input bounded by formal stdin cap")
+        writer.put("INPUT.original.json",raw)
+        control=parse(raw)
+        need(control["schema"]=="ndu.exact-joint-law.retained-saved-input.v1" and
+             control["namespace"]==PREFIX+"-saved" and control["task_root"]==str(task) and
+             control["source_manifest_sha256"]==args.source_sha,"Exact independent saved input")
+        before,source=snapshot(SOURCE,args.source_sha)
+        writer.json("SOURCE_BEFORE.json",before)
+        for name,data in source.items():
+            writer.put("source/"+name,data)
+        descriptor=control["root_review"]
+        review_raw=pinned(descriptor["path"],{k:descriptor[k] for k in ("bytes","sha256")})
+        writer.put("ROOT_REVIEW.original.json",review_raw)
+        review=parse(review_raw)
+        need(review["schema"]=="ndu.exact-joint-law.retained-saved-root-review.v1" and
+             review["binding_sha256"]==pin(encode({k:v for k,v in control.items() if k!="root_review"}))["sha256"] and
+             review["source_manifest_sha256"]==args.source_sha and review["source_reviewed"] is True and
+             review["actual_original_paths_and_pins_reviewed"] is True and review["saved_dispatch_authorized"] is True
+             and review["actual"] is None,"Explicit saved-reader source/originals root review, no prefilled actual")
+        materials=collect_materials({"materials":control["execution_materials"]},writer)
+        originals={}
+        for key in ("producer_archive_report","producer_receipt"):
+            desc=control[key]
+            originals[key]=pinned(desc["path"],{k:desc[k] for k in ("bytes","sha256")})
+            writer.put("originals/"+key+".json",originals[key])
+        report=parse(originals["producer_archive_report"])
+        descriptor=control["producer_archive"]
+        expected_archive={k:descriptor[k] for k in ("bytes","sha256")}
+        same(report["archive"],expected_archive,"Actual source archive/report pin")
+        saved=read_archive(descriptor["path"],expected_archive)
+        result=verify(saved,report,originals["producer_receipt"],materials,control["execution"],source,args.source_sha)
+        writer.json("NORMAL_EXPECTED.json",expected(control,raw,"READ_SAVED.py"))
+        writer.json("COMPLETE_ORIGINAL_MEMBER_PINS.json",{k:pin(v) for k,v in saved.items()})
+    except BaseException as e:
+        errors.append({"phase":"saved_work","error":type(e).__name__,"message":str(e),"traceback":traceback.format_exc()})
+    finally:
+        clock.close()
+        if before is not None:
+            try:
+                after,_=snapshot(SOURCE,args.source_sha)
+                same(after,before,"Complete saved-reader source unchanged")
+                writer.json("SOURCE_AFTER.json",after)
+            except BaseException as e:
+                errors.append({"phase":"source_after","error":type(e).__name__,"message":str(e)})
+        success=result is not None and result.get("passed") is True and not errors
+        if result is None:
+            result={"schema":"ndu.exact-joint-law.retained-saved-result.v1","passed":False,
+                    "new_HIA_or_native_calls":0,"root_final_admission":None}
+        try:
+            writer.json("RESULT.json",result)
+            writer.json("ERRORS.json",errors)
+            writer.json("STATE.json",{"schema":"ndu.exact-joint-law.retained-saved-state.v1",
+                "work_and_close_checks_passed":success,"final_archive_admission_not_yet_performed":True,
+                "errors":errors,"clock":clock.record(),"root_admission":None})
+        except BaseException as e:
+            success=False
+            errors.append({"phase":"terminal_save","error":type(e).__name__,"message":str(e)})
+        report=None
+        try:
+            report=archive(writer,outer.root)
+            outer.json("ARCHIVE_REPORT.json",report)
+        except BaseException as e:
+            success=False
+            errors.append({"phase":"complete_archive","error":type(e).__name__,"message":str(e)})
+        receipt={"schema":"ndu.exact-joint-law.retained-saved-receipt.v1","passed":success and not errors,
+                 "source_manifest_sha256":args.source_sha,"archive":None if report is None else report["archive"],
+                 "archive_report":None if report is None else pin(encode(report)),"errors":errors,
+                 "new_HIA_or_native_calls":0,"clock":clock.record(),"root_admission":None}
+        try:
+            receipt_raw=encode(receipt); outer.put("RECEIPT.json",receipt_raw)
+        except BaseException as e:
+            print("Saved receipt preservation failed: "+type(e).__name__+": "+str(e),file=sys.stderr,flush=True)
+            return 1
+        sys.stdout.buffer.write(receipt_raw); sys.stdout.buffer.flush()
+        return 0 if receipt["passed"] else 1
+
+if __name__=="__main__":
+    raise SystemExit(main())
+
+
+FILE jr_contract.py
+BYTES 1853
+SHA256 7ba77334202c0c58db5d64d68e572111928850efcaddd29f27952173d145913b
+"""Fixed experimental contract; these constants are not execution authority."""
+ROLES = ("grid56_decode", "mask_top", "compare128_fold", "cdf_rank_step")
+PREFIX = "ndu-exact-joint-law-hia-retained-29c21622-v1"
+PARENT_PREFIX = "ndu-exact-joint-law-hia-v1"
+PARENT_MF = "5ba56035ce91d71b7afc32e327e77dea1e6db73108cd6c520dad3594a2df00de"
+LAW340_MF = "39dc0208ec7db964b9ae900bc1b5dd6ed64642dcb06af51006abce7e8a20f467"
+CATALOG = "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9"
+PROFILES = {
+ "artifact":{"id":"hia-artifact-v1","sha256":"446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"},
+ "compiler":{"id":"hia-compiler-v1","sha256":"d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"},
+ "target":{"id":"hia-target-v1","sha256":"1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"},
+ "backend":{"id":"hia-backend-v1","sha256":"18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"},
+ "lowering":{"id":"hia-lowering-v1","sha256":"863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"},
+ "validation":{"id":"hia-validation-v1","sha256":"df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"}}
+INSTALLATION = {
+ "worker_sha256":"66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498",
+ "backend_sha256":"b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+ "catalog_sha256":CATALOG,
+ "native_helpers_sha256":"7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc"}
+CALLS = {"decode":6,"225":10,"340":61,"total":77,"acquire":4,"release":4}
+CLAIMS = {"randomness_qualified":False,"native_probability_construction":False,
+          "one_native_sampler":False,"model_or_encoder_training":False,
+          "whole_backend_refinement":False,"all_internal_native_helper_calls_counted":False,"mutable_production_slot_adoption":False}
+
+
+FILE jr_io.py
+BYTES 9633
+SHA256 f08ea8365a67fa5ccac8e80262d73cf9f2005ed3299ef5d86c83df339931fa11
+"""Bounded original-byte I/O only. No HIA, model or candidate imports."""
+from __future__ import annotations
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import resource
+import signal
+import stat
+import time
+import zipfile
+
+MiB = 1 << 20
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def pairs(items):
+    out = {}
+    for key, value in items:
+        need(key not in out, "Duplicate JSON key")
+        out[key] = value
+    return out
+
+def parse(raw):
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=pairs,
+        parse_constant=lambda _: (_ for _ in ()).throw(ValueError("Nonfinite JSON")))
+
+def encode(value):
+    return (json.dumps(value, sort_keys=True, ensure_ascii=False,
+                       allow_nan=False, separators=(",", ":")) + "\n").encode()
+
+def pin(raw):
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+def token(s):
+    return [s.st_dev, s.st_ino, s.st_mode, s.st_nlink, s.st_uid, s.st_gid,
+            s.st_size, s.st_mtime_ns, s.st_ctime_ns]
+
+def canonical(path, *, directory=False):
+    need(type(path) is str and Path(path).is_absolute(), "Explicit absolute path")
+    p = Path(path)
+    need(str(p) == path and p.resolve(strict=True) == p, "Canonical existing path without symlinks")
+    if directory:
+        need(p.is_dir(), "Existing directory")
+    return p
+
+def rel(name):
+    need(type(name) is str and name and "\\" not in name, "Relative POSIX member name")
+    p = PurePosixPath(name)
+    need(not p.is_absolute() and all(x not in ("", ".", "..") for x in p.parts)
+         and str(p) == name, "Canonical safe member path")
+    return name
+
+def read(path, cap=16*MiB):
+    p = canonical(str(path))
+    fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        s = os.fstat(fd)
+        need(stat.S_ISREG(s.st_mode) and s.st_nlink == 1 and 0 <= s.st_size <= cap,
+             "Bounded single-link regular original")
+        out = bytearray()
+        while True:
+            block = os.read(fd, min(65536, cap + 1 - len(out)))
+            if not block:
+                break
+            out.extend(block)
+            need(len(out) <= cap, "Complete original cap")
+        need(len(out) == s.st_size and token(s) == token(os.fstat(fd)) ==
+             token(os.stat(p, follow_symlinks=False)), "Stable original descriptor/path/EOF")
+        return bytes(out)
+    finally:
+        os.close(fd)
+
+def pinned(path, expected, cap=16*MiB):
+    raw = read(path, cap)
+    need(pin(raw) == expected, "Complete expected original bytes and SHA256")
+    return raw
+
+def syncdir(p):
+    fd = os.open(p, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+class Writer:
+    def __init__(self, root):
+        self.root = Path(root)
+        canonical(str(self.root.parent), directory=True)
+        self.root.mkdir(exist_ok=False)
+        syncdir(self.root.parent)
+        self.files = {}
+
+    def put(self, name, raw):
+        rel(name)
+        need(type(raw) is bytes and len(raw) <= 16*MiB, "Bounded complete output bytes")
+        p = self.root / name
+        missing = []
+        q = p.parent
+        while not q.exists():
+            missing.append(q)
+            q = q.parent
+        for q in reversed(missing):
+            q.mkdir(exist_ok=False)
+            syncdir(q.parent)
+        fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        try:
+            with os.fdopen(os.dup(fd), "wb") as f:
+                f.write(raw)
+                f.flush()
+                os.fsync(f.fileno())
+        finally:
+            os.close(fd)
+        syncdir(p.parent)
+        need(read(p) == raw, "Complete durable output readback")
+        self.files[name] = pin(raw)
+        return self.files[name]
+
+    def json(self, name, value):
+        return self.put(name, encode(value))
+
+def snapshot(root, expected_sha=None):
+    root = canonical(str(root), directory=True)
+    manifest_raw = read(root / "SOURCE_MANIFEST.json", 2*MiB)
+    if expected_sha is not None:
+        need(pin(manifest_raw)["sha256"] == expected_sha, "Exact complete source manifest")
+    m = parse(manifest_raw)
+    rows = m["files"]
+    need(type(rows) is list and len(rows) <= 128, "Finite complete source list")
+    names = [rel(x["path"]) for x in rows]
+    need(len(names) == len(set(names)) and "SOURCE_MANIFEST.json" not in names, "Source namespace unique")
+    entries=list(root.rglob("*"))
+    need(all(not x.is_symlink() for x in entries),"No source symlink entries or directories")
+    allnames = sorted(str(x.relative_to(root)) for x in entries if not x.is_dir())
+    need(allnames == sorted(names + ["SOURCE_MANIFEST.json"]), "Complete source namespace including no extras")
+    expected_dirs={str(p) for name in allnames for p in PurePosixPath(name).parents if str(p)!="."}
+    actual_dirs={str(p.relative_to(root)) for p in entries if p.is_dir()}
+    need(actual_dirs==expected_dirs,"No unexplained source directories")
+    directories={name:token(os.stat(root/name,follow_symlinks=False)) for name in sorted(actual_dirs)}
+    directories["."]=token(os.stat(root,follow_symlinks=False))
+    captured = {"SOURCE_MANIFEST.json": manifest_raw}
+    tokens = {}
+    for name in names + ["SOURCE_MANIFEST.json"]:
+        p = root / name
+        raw = read(p)
+        if name != "SOURCE_MANIFEST.json":
+            x = rows[names.index(name)]
+            need(pin(raw) == {"bytes": x["bytes"], "sha256": x["sha256"]}, "All source bytes pinned")
+        captured[name] = raw
+        tokens[name] = token(os.stat(p, follow_symlinks=False))
+    need(sum(map(len, captured.values())) <= 16*MiB, "Whole source size bound")
+    return {"manifest": pin(manifest_raw), "files": {n: pin(b) for n,b in captured.items()},
+            "tokens": tokens,"directories":directories}, captured
+
+def read_archive(path, expected):
+    raw = pinned(path, expected, 100*MiB)
+    import io
+    result = {}
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        infos = z.infolist()
+        need(0 < len(infos) <= 1024 and sum(x.file_size for x in infos) <= 96*MiB,
+             "Finite complete archive expanded caps")
+        for x in infos:
+            rel(x.filename)
+            mode = x.external_attr >> 16
+            need(not x.is_dir() and x.filename not in result and not stat.S_ISLNK(mode)
+                 and not (x.flag_bits & 1) and x.file_size <= 16*MiB, "Unique bounded regular ZIP member")
+            with z.open(x) as f:
+                data = f.read(16*MiB+1)
+                need(not f.read(1) and len(data) == x.file_size, "Full ZIP member EOF and CRC")
+            result[x.filename] = data
+    return result
+
+def archive(writer, task_root):
+    # Failure prefixes can include a created file whose final readback failed.
+    # Inventory every extant regular output, not merely successful put() calls.
+    existing={str(p.relative_to(writer.root)):pin(read(p)) for p in writer.root.rglob("*") if not p.is_dir()}
+    need(all(existing.get(n)==v for n,v in writer.files.items()), "Prior acknowledged output bytes unchanged")
+    writer.files=existing
+    # OUTPUT_MANIFEST covers every preceding run file, not its own bytes.
+    writer.json("OUTPUT_MANIFEST.json", {"schema":"ndu.retained.output-manifest.v1",
+                                          "files": dict(writer.files)})
+    target = Path(task_root) / "ORIGINALS.zip"
+    with zipfile.ZipFile(target, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for name in sorted(writer.files):
+            z.writestr(name, pinned(writer.root/name, writer.files[name]))
+    with target.open("rb") as f:
+        os.fsync(f.fileno())
+    syncdir(target.parent)
+    expected = pin(read(target, 100*MiB))
+    saved = read_archive(target, expected)
+    need({n:pin(b) for n,b in saved.items()} == writer.files, "Complete own archive members/CRC/SHA")
+    report = {"schema":"ndu.retained.archive-report.v1", "archive":expected,
+              "files": dict(writer.files), "members":len(saved), "expanded_bytes":sum(map(len,saved.values()))}
+    return report
+
+class Clock:
+    def __init__(self):
+        self.start = time.monotonic()
+        self.close_deadline = None
+        signal.signal(signal.SIGALRM, self.expired)
+        signal.setitimer(signal.ITIMER_REAL, 240.0)
+
+    def expired(self, *_):
+        raise TimeoutError("Absolute retained work deadline")
+
+    def close(self):
+        self.close_deadline = min(self.start+300, time.monotonic()+60)
+        signal.signal(signal.SIGALRM, lambda *_: os._exit(124))
+        signal.setitimer(signal.ITIMER_REAL, max(0.001, self.close_deadline-time.monotonic()))
+
+    def record(self):
+        return {"elapsed_seconds":time.monotonic()-self.start, "work_seconds":240,
+                "close_seconds":60, "absolute_seconds":300,
+                "hard_close_guarantee":"already-fsynced prefix only; complete archive/release not promised"}
+
+def limits():
+    resource.setrlimit(resource.RLIMIT_CORE, (0,0))
+    resource.setrlimit(resource.RLIMIT_AS, (512*MiB,512*MiB))
+    resource.setrlimit(resource.RLIMIT_CPU, (240,270))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (128*MiB,128*MiB))
+    resource.setrlimit(resource.RLIMIT_NOFILE, (64,64))
+    cpu = min(os.sched_getaffinity(0))
+    os.sched_setaffinity(0,{cpu})
+    if os.getpriority(os.PRIO_PROCESS,0) < 15:
+        os.setpriority(os.PRIO_PROCESS,0,15)
+    return {"cpu_affinity":sorted(os.sched_getaffinity(0)), "nice":os.getpriority(os.PRIO_PROCESS,0),
+            "AS_bytes":512*MiB, "CPU_soft_hard_seconds":[240,270],
+            "FSIZE_bytes":128*MiB, "NOFILE":64, "CORE":0}
+
+
+FILE jr_admission.py
+BYTES 23144
+SHA256 3fcfaf60f5c5355a95c91a1a87f6b2b36f885273dc3c81d4c4ee881f94c6d44d
+"""Original-byte qualification joins, shared by outer and saved reader.
+
+No official service, native library, candidate or reference checker is imported.
+This checks complete saved evidence relationships, not the proof solver again.
+"""
+from __future__ import annotations
+import re
+from jr_io import need, parse, encode, pin, pinned, canonical, MiB
+from jr_contract import ROLES, PREFIX, PARENT_PREFIX, PARENT_MF, LAW340_MF, CATALOG, PROFILES, INSTALLATION
+from minimum_source.abi import SIGNATURES, words, validate_thresholds
+
+SHA = re.compile(r"[0-9a-f]{64}\Z")
+KEY = re.compile(r"[a-zA-Z0-9_-]{1,96}\Z")
+
+def same(left, right, label):
+    # JSON canonical bytes preserve bool versus int, unlike Python equality.
+    need(encode(left) == encode(right), label)
+
+def ref(value, context=False):
+    keys = {"id","sha256"} if context else {"id","sha256","uri"}
+    need(type(value) is dict and set(value) == keys and type(value["id"]) is str
+         and 0 < len(value["id"]) <= 192 and SHA.fullmatch(value["sha256"]), "Complete actual reference")
+    if not context:
+        need(type(value["uri"]) is str and value["uri"].startswith("hia://artifacts/")
+             and len(value["uri"]) <= 256, "Actual artifact URI")
+    return value
+
+def select(raw, path):
+    value = parse(raw)
+    need(type(path) is list and len(path) <= 16, "Finite explicit original-envelope selector")
+    for key in path:
+        if key == "$json":
+            need(type(value) is str, "Explicit embedded JSON string")
+            value = parse(value.encode())
+        elif type(key) is int:
+            need(type(value) is list and 0 <= key < len(value), "Original array index")
+            value = value[key]
+        else:
+            need(type(key) is str and type(value) is dict and key in value, "Original object key")
+            value = value[key]
+    return value
+
+def document(materials, locator):
+    need(type(locator) is dict and set(locator) == {"key","path"}, "Complete document locator")
+    need(locator["key"] in materials, "Bound saved original")
+    return select(materials[locator["key"]], locator["path"])
+
+def collect_materials(control, writer=None):
+    specs = control["materials"]
+    need(type(specs) is dict and 1 <= len(specs) <= 256, "Finite original input inventory")
+    values = {}
+    total = 0
+    for key, desc in specs.items():
+        need(type(key) is str and KEY.fullmatch(key), "Safe original key")
+        need(type(desc) is dict and set(desc) == {"path","bytes","sha256"}, "Exact original descriptor")
+        raw = pinned(desc["path"], {k:desc[k] for k in ("bytes","sha256")})
+        total += len(raw)
+        need(total <= 64*MiB, "All original inputs bounded by 64 MiB")
+        values[key] = raw
+        if writer is not None:
+            writer.put("evidence/"+key+".bin", raw)
+    return values
+
+def artifact(materials, bodies, reference, *, context=False, json=True):
+    ref(reference, context)
+    digest = reference["sha256"]
+    need(digest in bodies and bodies[digest] in materials, "Complete original artifact body retained")
+    raw = materials[bodies[digest]]
+    need(pin(raw)["sha256"] == digest, "Actual ref SHA binds complete raw artifact bytes")
+    return parse(raw) if json else raw
+
+def original_source(source, name):
+    return source["provenance/parent/"+name]
+
+def expected_normal(step, role, row, source_refs, context_budget):
+    p = PROFILES
+    key=row["operations"][step]["request_key"]
+    need(type(key) is str and key.startswith(PARENT_PREFIX+"/"+role+"/") and
+         re.fullmatch(r"[A-Za-z0-9_./-]{1,192}",key),"Explicit original role-scoped operation key")
+    base = {"catalog_sha256":CATALOG,"request_key":key}
+    if step == "context":
+        base.update(compiler_profile=p["compiler"],target_profile=p["target"],baseline_program=None,
+                    workload=source_refs[role+"_workload"],objective=source_refs["objective"],budget=context_budget)
+        return {"tool":"hia_context","arguments":base}
+    base["context"] = row["context"]
+    if step == "candidate":
+        base["change"]={"kind":"import","format":"core-json","source":source_refs[role+"_core"]}
+        return {"tool":"hia_candidate","arguments":base}
+    if step in ("core","native"):
+        subject = ({"kind":"core"} if step=="core" else {"kind":"native_artifact",
+            "backend_profile":p["backend"],"native_artifact":row["native_artifact"],"build_receipt":row["build_receipt"]})
+        base.update(candidate=row["candidate"],base_program=None,validation_profile=p["validation"],
+                    subject=subject,claims=(["core_admission"] if step=="core" else ["encoding_check","lowering_refinement"]))
+        return {"tool":"hia_verify","arguments":base}
+    if step=="emit":
+        base.update(candidate=row["candidate"],backend_profile=p["backend"],output_kind="shared",
+                    codegen={"kind":"canonical","lowering_profile":p["lowering"]},
+                    verification_receipts=[row["core_receipt"]])
+        return {"tool":"hia_emit","arguments":base}
+    if step=="evaluate":
+        base.update(baseline_artifact=row["native_artifact"],candidate_artifact=row["native_artifact"],
+                    build_receipt=row["build_receipt"],verification_receipts=[row["core_receipt"],row["native_receipt"]])
+        return {"tool":"hia_evaluate","arguments":base}
+    need(step=="adopt", "Seven original qualification operations")
+    base.update(target_slot=row["slot"],expected_current=row["previous"],candidate_artifact=row["native_artifact"],
+                evaluation_receipt=row["evaluation_receipt"],verification_receipts=[row["core_receipt"],row["native_receipt"]])
+    return {"tool":"hia_adopt","arguments":base}
+
+def qualification(control, materials, source):
+    need(control["profiles"] == PROFILES and control["installation"] == INSTALLATION,
+         "Only the reviewed actual ordinary profile and installation")
+    fresh = document(materials, control["discovery_manifest"])
+    same(fresh["installation"], INSTALLATION, "Complete actual installation original")
+    need(fresh["consumer_api"]=="HIAAgentService.acquire_slot/invoke_lease/release_slot"
+         and fresh["execution_authority"]=="administrator-installed runtime provider, never supplied context",
+         "Actual provider public API and authority boundary")
+    for name, p in PROFILES.items():
+        same(fresh["profiles"][name],p,"All six original profiles")
+    bodies = control["artifact_bodies"]
+    source_refs = control["source_artifacts"]
+    required = {"objective","cost"} | {r+s for r in ROLES for s in ("_core","_workload")}
+    need(set(source_refs)==required, "Exact ten original qualification source artifacts")
+    for key, value in source_refs.items():
+        path = ("data/OBJECTIVE.json" if key=="objective" else "data/COST_POLICY.json" if key=="cost" else
+                "cores/"+key[:-5]+".json" if key.endswith("_core") else "workloads/"+key[:-9]+".json")
+        need(ref(value)["sha256"]==pin(original_source(source,path))["sha256"], "Original source artifact bytes")
+    need(type(control["roles"]) is dict and set(control["roles"])==set(ROLES), "All and only four roles")
+    result = {}
+    for role in ROLES:
+        row = control["roles"][role]
+        budget={"max_candidates":1,"max_model_tokens":0,"max_total_wall_ms":7200000,
+                "max_native_wall_ms":30000,"max_memory_bytes":"536870912","cost_policy":source_refs["cost"]}
+        need(row["slot"]=="nonproduction/"+PARENT_PREFIX+"/"+role, "Exact role's previously adopted nonproduction slot")
+        for version in (row["previous"],row["current"]):
+            need(type(version) is dict and set(version)=={"generation","epoch"}, "Complete actual slot version")
+            for v in version.values():
+                need(type(v) is str and re.fullmatch(r"0|[1-9][0-9]*",v) and int(v)<1<<64,"Exact u64 version string")
+        refs={name:row[name] for name in ("context","candidate","core_receipt","native_artifact",
+             "build_receipt","native_receipt","evaluation_receipt","adoption_receipt")}
+        data={name:artifact(materials,bodies,r,context=name=="context",json=name!="native_artifact") for name,r in refs.items()}
+        need(data["native_artifact"].startswith(b"\x7fELF"), "Complete retained ELF bytes")
+        same(data["candidate"],parse(original_source(source,"cores/"+role+".json")), "Canonical candidate equals original authored Core")
+        context=data["context"]
+        need(context["schema"]=="hepta.hia.agent.context.v1", "Actual context schema")
+        for key, expected in {"installation":INSTALLATION,"compiler_profile":PROFILES["compiler"],
+             "target_profile":PROFILES["target"],"baseline_program":None,"baseline_core_sha256":None,
+             "workload":source_refs[role+"_workload"],"objective":source_refs["objective"],"budget":budget}.items():
+            same(context[key],expected,"Actual full context "+key)
+        operations=row["operations"]
+        need(set(operations)=={"context","candidate","core","emit","native","evaluate","adopt"},"Complete seven-stage normal/result original chain")
+        need(len({o["request_key"] for o in operations.values()})==7,"Distinct original operation keys, no replay relabeling")
+        responses={}
+        for step, op in operations.items():
+            actual_normal=document(materials,op["normal"])
+            same(actual_normal, expected_normal(step,role,row,source_refs,budget),"Exact original "+step+" normal")
+            responses[step]=document(materials,op["result"])
+            need(type(responses[step]) is dict,"Complete actual operation result")
+        same(responses["context"]["context"],row["context"],"Context response identity")
+        same(responses["candidate"]["candidate"],row["candidate"],"Candidate response identity")
+        need(responses["candidate"]["core_admitted"] is True and responses["candidate"]["base_program"] is None,
+             "Actual admitted unmodified import")
+        diagnostic=artifact(materials,bodies,responses["candidate"]["diagnostics"])
+        need(diagnostic["whole_program_checked"] is True and diagnostic["core_sha256"]==row["candidate"]["sha256"],
+             "Canonical Core diagnostic")
+        for step, key in (("core","core_receipt"),("native","native_receipt")):
+            receipt=data[key]
+            need(receipt["schema"]=="hepta.hia.agent.verification.v1","Original verification schema")
+            expected=expected_normal(step,role,row,source_refs,budget)["arguments"]
+            for k in ("context","candidate","base_program","validation_profile","subject"):
+                same(receipt[k],expected[k],"Proof subject/context/source join")
+            same(receipt["installation"],INSTALLATION,"Proof installation")
+            need(receipt["candidate_core_sha256"]==row["candidate"]["sha256"] and receipt["base_core_sha256"] is None,
+                 "Proof exact Core digest")
+            same(responses[step]["verification_receipt"],row[key],"Proof response ref")
+            same(responses[step]["checks"],receipt["checks"],"Complete proof checks returned")
+            need([c["claim"] for c in receipt["checks"]]==expected["claims"],"All original requested claims")
+            for check in receipt["checks"]:
+                need(check["status"]=="proved","Actual proof has proved status")
+                assumptions=artifact(materials,bodies,check["assumptions_artifact"])
+                evidence=artifact(materials,bodies,check["evidence_artifact"])
+                need(type(assumptions) is dict and type(evidence) is dict,"Full original proof assumptions/evidence retained")
+                same(evidence["proof_binding"],{k:v for k,v in check.items() if k not in ("assumptions_artifact","evidence_artifact")},
+                     "Complete original scoped proof binding")
+        build=data["build_receipt"]
+        need(build["schema"]=="hepta.hia.agent.build.v1", "Ordinary direct build receipt")
+        for k,v in {"context":row["context"],"candidate":row["candidate"],"installation":INSTALLATION,
+                    "core_sha256":row["candidate"]["sha256"],"native_artifact":row["native_artifact"],
+                    "output_kind":"shared","codegen":{"kind":"canonical","lowering_profile":PROFILES["lowering"]},
+                    "machine_plan":None,"verification_receipts":[row["core_receipt"]],
+                    "backend_profile":PROFILES["backend"],"target_profile":PROFILES["target"],
+                    "foreign_buffer_exports":[]}.items():
+            same(build[k],v,"Actual complete ELF build "+k)
+        same(build["signatures"],{role:{"params":list(SIGNATURES[role][0]),"returns":[SIGNATURES[role][1]]}},"Exact public scalar ABI")
+        artifact(materials,bodies,build["object_artifact"],json=False)
+        need(build["object_sha256"]==build["object_artifact"]["sha256"],"Retained object digest")
+        same(responses["emit"]["native_artifact"],row["native_artifact"],"Emitted ELF ref")
+        same(responses["emit"]["build_receipt"],row["build_receipt"],"Original build response")
+        evaluation=data["evaluation_receipt"]
+        need(evaluation["schema"]=="hepta.hia.agent.evaluation.v1","Evaluation receipt schema")
+        for k,v in {"context":row["context"],"installation":INSTALLATION,"baseline_artifact":row["native_artifact"],
+                    "candidate_artifact":row["native_artifact"],"baseline_core_sha256":row["candidate"]["sha256"],
+                    "candidate_core_sha256":row["candidate"]["sha256"],"build_receipt":row["build_receipt"],
+                    "verification_receipts":[row["core_receipt"],row["native_receipt"]],"report_complete":True,
+                    "planned_workload_complete":True,"termination_confirmed":True,"outcome":"unchanged"}.items():
+            same(evaluation[k],v,"Complete fixed qualification "+k)
+        same(responses["evaluate"]["evaluation_receipt"],row["evaluation_receipt"],"Actual evaluation return")
+        measurements=artifact(materials,bodies,evaluation["measurements"])
+        artifact(materials,bodies,evaluation["full_cost_ledger"])
+        workload=parse(original_source(source,"workloads/"+role+".json"))
+        need(measurements["schema"]=="hepta.hia.agent.measurements.v1" and
+             measurements["planned_cases"]==len(workload["cases"]) and
+             len(measurements["observations"])==len(workload["cases"]) and
+             measurements["planned_workload_complete"] is True,"Full actual fixed-case measurements")
+        for k,v in {"context":row["context"],"workload":source_refs[role+"_workload"],"objective":source_refs["objective"],
+                    "baseline_artifact":row["native_artifact"],"candidate_artifact":row["native_artifact"],"outcome":"unchanged"}.items():
+            same(measurements[k],v,"Measurements actual identity")
+        for index,(case, observed) in enumerate(zip(workload["cases"],measurements["observations"])):
+            same({k:observed[k] for k in ("index","function","arguments")},
+                 {"index":index,"function":case["function"],"arguments":case["arguments"]},"Every qualification case original order")
+            for field in ("baseline_vm","candidate_vm","baseline_native","candidate_native"):
+                same({k:observed[field][k] for k in ("status","values")},case["expected"],"All actual VM/native original observations")
+        adoption=data["adoption_receipt"]
+        need(adoption["schema"]=="hepta.hia.agent.adoption.v1","Original adoption receipt")
+        for k,v in {"context":row["context"],"target_slot":row["slot"],"previous":row["previous"],"current":row["current"],
+                    "active_artifact":row["native_artifact"],"retained_baseline":row["native_artifact"],
+                    "evaluation_receipt":row["evaluation_receipt"],"verification_receipts":[row["core_receipt"],row["native_receipt"]],
+                    "future_calls_only":True,"in_flight_versions_retained":True,
+                    "consumer_api":"acquire_slot -> invoke_lease -> release_slot"}.items():
+            same(adoption[k],v,"Original explicit adoption "+k)
+        for k in ("target_slot","previous","current","active_artifact","future_calls_only"):
+            same(responses["adopt"][k],adoption[k],"Adoption response and receipt agree")
+        same(responses["adopt"]["adoption_receipt"],row["adoption_receipt"],"Original adoption ref")
+        result[role]={"slot":row["slot"],"generation":row["current"]["generation"],"artifact":row["native_artifact"]}
+    return result
+
+def fixture(raw, bits, boundary_index):
+    row=parse(raw)
+    law=row["law"]
+    need(type(row["case"]) is int and row["case"]>=0 and law["denominator_bits"]==bits,"Exact saved fixture record")
+    if bits==225:
+        need(law["schema"]=="ndu.joint-four-atom.exact-225-bit-law.v1", "Original 225 law schema")
+        hexes=[law["u_f64le"],law["v_f64le"]]
+        grid=[law["u_grid"],law["v_grid"]]
+    else:
+        need(bits==340 and law["schema"]=="ndu.four-modal-joint-law.ta-preserving.v1","Original 340 law schema")
+        hexes=law["input_f64le"]
+        grid=law["grid_decimal"]
+    count,cuts,variables=(4,3,2) if bits==225 else (6,15,4)
+    need(len(hexes)==len(grid)==variables,"All original probability words")
+    probability=[]
+    for value in hexes:
+        need(type(value) is str and re.fullmatch(r"[0-9a-f]{16}",value),"Complete raw F64LE word")
+        probability.append(int.from_bytes(bytes.fromhex(value),"little"))
+    grids=[]
+    for value in grid:
+        need(type(value) is str and re.fullmatch(r"[1-9][0-9]*",value),"Exact saved positive grid integer")
+        grids.append(int(value))
+    thresholds=[]
+    for group in law["threshold_u64le_hex"]:
+        need(type(group) is list and len(group)==count and all(type(x) is str and re.fullmatch(r"[0-9a-f]{16}",x) for x in group),
+             "Complete original threshold limbs")
+        thresholds.append([int(x,16) for x in group])
+    validate_thresholds(thresholds,bits)
+    need(type(law["weights_decimal"]) is list and
+         all(type(x) is str and re.fullmatch(r"[1-9][0-9]{0,110}",x) for x in law["weights_decimal"]),
+         "Original weights are complete positive decimal strings")
+    masses=[int(x) for x in law["weights_decimal"]]
+    need(len(masses)==cuts+1 and all(x>0 for x in masses) and sum(masses)==1<<bits,"Saved positive complete denominator")
+    acc=0
+    for m,t in zip(masses[:-1],thresholds):
+        acc+=m
+        need(acc==sum(x<<(64*j) for j,x in enumerate(t)),"Saved weight/threshold relation")
+    rows=row["boundary_classifications"]
+    need(type(boundary_index) is int and 0<=boundary_index<len(rows),"One explicitly selected original boundary")
+    point=rows[boundary_index]
+    need(type(point["R"]) is str and re.fullmatch(r"0|[1-9][0-9]*",point["R"]),"Original exact integer point")
+    integer=int(point["R"])
+    need(0<=integer<1<<bits and type(point["atom"]) is int and 0<=point["atom"]<=cuts,"Original classification point/atom domain")
+    need(point["atom"]==sum(integer>=sum(x<<(64*j) for j,x in enumerate(t)) for t in thresholds),"Original saved boundary classification")
+    return {"bits":bits,"probability_words":probability,"expected_grid":grids,"threshold_words":thresholds,
+            "input_words":[(integer>>(64*j))&((1<<64)-1) for j in range(count)],"expected_atom":point["atom"],
+            "case":row["case"],"boundary_index":boundary_index,"raw_pin":pin(raw)}
+
+def admit(control, review, materials, source, source_sha):
+    need(control["schema"]=="ndu.exact-joint-law.retained-input.v1" and control["namespace"]==PREFIX,
+         "Exact retained execution input")
+    need(control["source_manifest_sha256"]==source_sha,"New complete outer source identity")
+    need(control["parent_manifest_sha256"]==PARENT_MF and
+         pin(source["provenance/parent/SOURCE_MANIFEST.original.json"])["sha256"]==PARENT_MF,
+         "Unchanged original minimum source identity")
+    parent_rows=parse(source["provenance/parent/SOURCE_MANIFEST.original.json"])["files"]
+    parent={r["path"]:{"bytes":r["bytes"],"sha256":r["sha256"]} for r in parent_rows}
+    need(len(parent)==len(parent_rows),"Original parent manifest unique paths")
+    for name,raw in source.items():
+        if name.startswith("provenance/parent/") and name!="provenance/parent/SOURCE_MANIFEST.original.json":
+            original=name[len("provenance/parent/"):]
+            need(original in parent and pin(raw)==parent[original],"All copied parent original bytes")
+    for name in ("__init__.py","abi.py","composition.py","saved_consumer.py"):
+        need(pin(source["minimum_source/"+name])==parent["source/"+name],"Original mathematical/composition consumer unchanged")
+    need(review["schema"]=="ndu.exact-joint-law.retained-root-review.v1" and
+         review["binding_sha256"]==pin(encode({k:v for k,v in control.items() if k!="root_review"}))["sha256"] and
+         review["source_manifest_sha256"]==source_sha,"Root review covers the complete exact control")
+    for flag in ("source_reviewed","current_authority_explicit","complete_four_role_qualification_reviewed",
+                 "complete_fixture_origins_reviewed","actual_dispatch_authorized"):
+        need(review[flag] is True,"Root must explicitly complete "+flag)
+    need(review["actual"] is None, "This review cannot prefill retained actual")
+    roles=qualification(control,materials,source)
+    fixtures=[]
+    for bits in (225,340):
+        spec=control["fixtures"][str(bits)]
+        raw=materials[spec["case_key"]]
+        origin=document(materials,spec["origin_review"])
+        # This is a new, root-authored exact source mapping, not an invented old receipt.
+        need(origin["schema"]=="ndu.exact-law.saved-fixture-origin-review.v1" and origin["passed"] is True
+             and origin["law_bits"]==bits and origin["case_pin"]==pin(raw)
+             and origin["complete_original_functional_and_saved_admission"] is True,
+             "Complete actual fixture origin admitted by root")
+        need(origin["archive"]["bytes"]>0 and SHA.fullmatch(origin["archive"]["sha256"])
+             and origin["member"]["bytes"]>0 and SHA.fullmatch(origin["member"]["sha256"]),"Exact original archive/member source pins")
+        if bits==225:
+            need(raw==source["fixtures/225_CASE.original.jsonl"] and spec["boundary_index"]==2,
+                 "Frozen actual 225 case45 first-threshold equality")
+        else:
+            need(origin["reference_manifest_sha256"]==LAW340_MF,"Fixed original 340 source")
+        fixtures.append(fixture(raw,bits,spec["boundary_index"]))
+    runtime=control["runtime"]
+    for key in ("hepta_root","state_root"):
+        need(type(runtime[key]) is str and runtime[key].startswith("/"),"Root must give actual runtime "+key)
+    need(runtime["native_helpers_manifest"]["sha256"]==INSTALLATION["native_helpers_sha256"],
+         "Root-supplied current helper manifest pin")
+    need(control["host"] in ("x230","rog","desktop") and type(control["task_root"]) is str and
+         control["task_root"].endswith("/"+PREFIX),"Explicit host and independent owned namespace")
+    return roles,fixtures
+
+
+FILE jr_runtime.py
+BYTES 6784
+SHA256 7493e157d23e19ab8757071ad3616c3ce5a0daa63c3fc72c7b1f4d2e9f5c1fb6
+"""Producer-only official public service adapter. Never imported by READ_SAVED."""
+from __future__ import annotations
+import importlib
+from pathlib import Path
+import sys
+from jr_io import canonical, pinned, pin, need
+from jr_contract import PROFILES, INSTALLATION
+from jr_admission import same
+
+class Runtime:
+    def __init__(self, control, source, writer):
+        self.spec=control["runtime"]
+        self.python_executable=control["python_executable"]
+        self.task_root=Path(control["task_root"])
+        self.source=source
+        self.writer=writer
+        self.scope=None
+        self.scope_entered=False
+        self.service=None
+        self.installation_manifest=None
+        self.helpers_identity=None
+        self.modules={}
+        self.scope_closed=False
+        self.service_closed=False
+
+    def source_check(self):
+        need(type(self.python_executable) is str and Path(self.python_executable).is_absolute() and
+             str(Path(sys.executable).absolute())==self.python_executable,"Exact root-selected actual Python argv path")
+        root=canonical(self.spec["hepta_root"],directory=True)
+        paths={
+          "hia_agent_service.py":"provenance/parent/provenance/upstream/Hepta/hepta/hia_agent_service.py",
+          "hia_agent_contract.py":"provenance/parent/provenance/upstream/Hepta/hepta/hia_agent_contract.py",
+          "hia_agent_runner.py":"provenance/parent/provenance/upstream/Hepta/hepta/hia_agent_runner.py",
+          "hia_native_helpers.py":"provenance/upstream/Hepta/hepta/hia_native_helpers.py",
+          "hia_agent_worker.py":"provenance/upstream/Hepta/hepta/hia_agent_worker.py"}
+        found={}
+        for name,origin in paths.items():
+            expected=pin(self.source[origin])
+            pinned(root/"hepta"/name,expected)
+            found["hepta/"+name]=expected
+        helper=self.spec["native_helpers_manifest"]
+        pinned(helper["path"],{k:helper[k] for k in ("bytes","sha256")})
+        return {"hepta_root":str(root),"python_executable":self.python_executable,
+                "resolved_interpreter":str(Path(sys.executable).resolve(strict=True)),"checked_original_modules":found,
+                "native_helpers_manifest":helper}
+
+    def open(self):
+        before=self.source_check()
+        self.writer.json("runtime/SOURCE_BEFORE.json",before)
+        helper=self.spec["native_helpers_manifest"]
+        self.writer.put("runtime/NATIVE_HELPERS_MANIFEST.original.json",
+                        pinned(helper["path"],{k:helper[k] for k in ("bytes","sha256")}))
+        state=canonical(self.spec["state_root"],directory=True)
+        installation=canonical(self.spec["hepta_root"],directory=True)
+        for left,right in ((state,installation),(state,self.task_root),(installation,self.task_root)):
+            need(not left.is_relative_to(right) and not right.is_relative_to(left),"Independent installation/state/task namespaces")
+        need(not Path(helper["path"]).is_relative_to(state) and not Path(helper["path"]).is_relative_to(self.task_root),
+             "Pinned helper manifest outside mutable state and experiment output")
+        roots=self.spec["artifact_roots"]
+        need(type(roots) is list and len(roots)<=8,"Explicit finite administrator artifact roots")
+        roots=[canonical(p,directory=True) for p in roots]
+        need("hepta" not in sys.modules,"Fresh process without a prior Hepta selection")
+        sys.path.insert(0,self.spec["hepta_root"])
+        helpers=importlib.import_module("hepta.hia_native_helpers")
+        self.helpers_identity=helpers.native_helpers_identity
+        self.scope=helpers.native_helpers_scope(self.spec["native_helpers_manifest"]["path"],
+                                               self.spec["native_helpers_manifest"]["sha256"])
+        self.scope.__enter__()
+        self.scope_entered=True
+        service_module=importlib.import_module("hepta.hia_agent_service")
+        contract=importlib.import_module("hepta.hia_agent_contract")
+        self.installation_manifest=contract.installation_manifest
+        self.service=service_module.HIAAgentService(state,artifact_roots=tuple(roots))
+        for label in ("producer","scalar_call_execution","hosted_scalar","typed_workspace","complete_pipeline_source"):
+            need(getattr(self.service,label) is None,"Exact ordinary direct route: "+label)
+        same(self.service.identities,INSTALLATION,"Current service exact installation")
+        same(self.installation_manifest(),INSTALLATION,"Actual full installed source hash")
+        for name,expected in PROFILES.items():
+            same(self.service.profiles[name],expected,"Actual formal profile "+name)
+        need(self.helpers_identity()=={"native_helpers_sha256":INSTALLATION["native_helpers_sha256"]},
+             "Exact current scoped helper owner")
+        actual={"installation":self.service.identities,"profiles":{k:self.service.profiles[k] for k in PROFILES},
+                "state_root":str(state),"artifact_roots":[str(p) for p in roots],
+                "public_api":"HIAAgentService.acquire_slot/invoke_lease/release_slot",
+                "service_source":before,"official_scope_entered":True}
+        self.writer.json("runtime/OPEN.json",actual)
+        return self.service
+
+    def close(self, errors):
+        if self.scope_entered:
+            try:
+                after=self.source_check()
+                actual=self.installation_manifest() if self.installation_manifest is not None else None
+                same(actual,INSTALLATION,"Installed source/selected helpers unchanged after owned calls")
+                self.writer.json("runtime/SOURCE_AFTER.json",after)
+                self.writer.json("runtime/INSTALLATION_AFTER.json",actual)
+            except BaseException as e:
+                errors.append({"phase":"runtime_after","error":type(e).__name__,"message":str(e)})
+        if self.service is not None:
+            try:
+                self.service.close()
+                self.service_closed=True
+            except BaseException as e:
+                errors.append({"phase":"service_close","error":type(e).__name__,"message":str(e)})
+        if self.scope_entered:
+            try:
+                self.scope.__exit__(None,None,None)
+                self.scope_closed=True
+            except BaseException as e:
+                errors.append({"phase":"helper_scope_close","error":type(e).__name__,"message":str(e)})
+        try:
+            self.writer.json("runtime/CLOSE.json",{"service_constructed":self.service is not None,
+                "service_closed":self.service_closed,"scope_entered":self.scope_entered,"scope_closed":self.scope_closed})
+        except BaseException as e:
+            errors.append({"phase":"preserve_runtime_close","error":type(e).__name__,"message":str(e)})
+
+
+FILE jr_execute.py
+BYTES 7697
+SHA256 bf1c9c1daec5e833f1127d7f33aa0ef72652138e57c991ab5b88d9cfebafdc86
+"""Fixed four-lease, 77-call outer. Original composition bytes are unchanged."""
+from __future__ import annotations
+from jr_io import need, encode, parse
+from jr_admission import same
+from jr_contract import ROLES, CALLS, CLAIMS
+from minimum_source.composition import Kernels
+from minimum_source.abi import arguments, scalar_return
+
+class Owned:
+    def __init__(self, service, admitted, writer):
+        self.service,self.admitted,self.writer=service,admitted,writer
+        self.owned=[]
+        self.rows=[]
+        self.operations=[]
+        self.leases={}
+        self.release_attempts=[]
+
+    def intent(self, kind, role, request):
+        number=len(self.operations)
+        record={"operation":number,"kind":kind,"role":role,"request":request}
+        self.writer.json("operations/%03d.REQUEST.json"%number,record)
+        self.operations.append(record)
+        return number
+
+    def returned(self, number, actual):
+        # This is a canonical encoding of the direct public API return, not an MCP envelope.
+        self.writer.json("operations/%03d.RETURN.json"%number,actual)
+
+    def acquire(self):
+        for role in ROLES:
+            wanted=self.admitted[role]
+            number=self.intent("acquire",role,{"target_slot":wanted["slot"]})
+            actual=self.service.acquire_slot(wanted["slot"])
+            self.owned.append((role,actual))  # ownership before encode/write/validation
+            self.returned(number,actual)
+            need(type(actual) is dict and set(actual)=={"id","slot","generation","artifact"},"Exact public lease shape")
+            need(type(actual["id"]) is str and 0<len(actual["id"])<=192,"Actual fresh opaque lease id")
+            same({k:actual[k] for k in ("slot","generation","artifact")},wanted,"Fresh acquired generation equals original adopted generation")
+            need(all(actual["id"]!=v["id"] for v in self.leases.values()),"Four distinct acquired lease ids")
+            self.leases[role]=actual
+
+    def invoke(self, role, function, values):
+        need(role in ROLES and function==role and role in self.leases,"Only admitted own public exports")
+        need(len(self.rows)<77,"No extra native call")
+        values=arguments(role,values)
+        seq=len(self.rows)
+        lease=self.leases[role]
+        request={"lease":lease,"function":function,"arguments":values}
+        number=self.intent("invoke",role,request)
+        actual=self.service.invoke_lease(lease,function,values)
+        row={"sequence":seq,"operation":number,"role":role,"function":function,"arguments":values,"return":actual}
+        self.rows.append(row)
+        self.returned(number,actual)
+        self.writer.json("calls/%03d.json"%seq,row)
+        same(actual.get("artifact"),lease["artifact"],"Returned ELF is the owned retained artifact")
+        same(actual.get("generation"),lease["generation"],"Returned generation is the owned retained generation")
+        scalar_return(role,actual)
+        return actual
+
+    def run(self, fixtures):
+        self.acquire()
+        kernels=Kernels(self.invoke)
+        decoded=[]
+        for f in fixtures:
+            for index,(raw,expected) in enumerate(zip(f["probability_words"],f["expected_grid"])):
+                actual=kernels.grid56(raw)
+                need(actual!=0,"Decoder sentinel zero rejected before any classification")
+                need(actual==expected,"Native grid equals the complete saved original grid")
+                decoded.append({"bits":f["bits"],"probability_index":index,"raw_word":raw,"grid":actual,
+                                "global_call":len(self.rows)-1})
+        need(len(decoded)==6 and len(self.rows)==6,"Six complete native decoded inputs")
+        self.writer.json("DECODE.json",decoded)
+        classifications=[]
+        mapping=[]
+        for f in fixtures:
+            begin=len(self.rows)
+            result=kernels.classify(f["bits"],f["input_words"],f["threshold_words"])
+            end=len(self.rows)
+            need(result["atom"]==f["expected_atom"],"Retained actual result equals the original fixed boundary")
+            local=[]
+            indices=list(range(begin,end))
+            for i,global_index in enumerate(indices):
+                # Original global record remains untouched. This is an explicit derived reader view.
+                row=parse(encode(self.rows[global_index]))
+                row["sequence"]=i
+                local.append(row)
+            classifications.append({"summary":result,"consumer_view":{
+                "bits":f["bits"],"probability_words":f["probability_words"],"threshold_words":f["threshold_words"],
+                "input_words":result["input_words"],"masked_words":result["masked_words"],"atom":result["atom"],"calls":local}})
+            mapping.append({"bits":f["bits"],"global_indices":indices,
+                            "local_indices":list(range(end-begin)),"rule":"local sequence is global index minus begin; all other fields unchanged"})
+        need(kernels.calls==77 and len(self.rows)==77,"Exactly 6+10+61 native scalar observations")
+        self.writer.json("CLASSIFICATIONS.json",classifications)
+        self.writer.json("TRACE_MAP.json",mapping)
+        self.writer.json("CALLS.json",self.rows)
+        return {"schema":"ndu.exact-joint-law.retained-result.v1","work_completed":True,
+                "planned_counts":CALLS,"target_scalar_call_count":len(self.rows),"decode_count":len(decoded),
+                "classifications":[c["summary"] for c in classifications],"claims":CLAIMS,
+                "acceptance":"finite retained original calls only; complete saved reader and root admission still separate"}
+
+    def release(self, errors):
+        attempted_ids=set()
+        for role,lease in reversed(self.owned):
+            identity=lease.get("id") if type(lease) is dict else None
+            if identity is not None and identity in attempted_ids:
+                errors.append({"phase":"release","role":role,"error":"DuplicateReturnedLease","message":"No automatic repeat release of the same returned id"})
+                continue
+            if identity is not None:
+                attempted_ids.add(identity)
+            attempt={"role":role,"lease":lease,"attempted":False,"returned":None}
+            self.release_attempts.append(attempt)
+            number=None
+            try:
+                number=self.intent("release",role,{"lease":lease})
+            except BaseException as e:
+                errors.append({"phase":"release_intent_save","role":role,"error":type(e).__name__,"message":str(e)})
+            # A failed request-prefix write must not suppress the one owned release attempt.
+            try:
+                attempt["attempted"]=True
+                actual=self.service.release_slot(lease)
+                attempt["returned"]=actual
+                if number is not None:
+                    self.returned(number,actual)
+                need(type(actual) is dict and actual.get("released") is True and
+                     actual.get("artifact_retained") is True,"Actual public release confirmed")
+                same(actual.get("generation"),lease["generation"],"Release confirms owned generation")
+            except BaseException as e:
+                errors.append({"phase":"release","role":role,"error":type(e).__name__,"message":str(e)})
+        try:
+            self.writer.json("OWNERSHIP.json",{"acquired":[{"role":r,"lease":l} for r,l in self.owned],
+                "release_attempts":self.release_attempts,"public_operation_count":len(self.operations),
+                "no_unknown_effect_replay":True})
+        except BaseException as e:
+            errors.append({"phase":"ownership_save","error":type(e).__name__,"message":str(e)})
+
+
+FILE jr_normal.py
+BYTES 697
+SHA256 c61109d70d65f4281be65a94f18b608a9dc3a866e5e2efcbb3711b6e96525448
+"""One explicit normal; no dispatch or environment discovery."""
+from pathlib import Path
+from jr_contract import PREFIX
+
+def expected(control, raw_stdin, entry):
+    root=control["task_root"]
+    return {"host":control["host"],"executable":control["python_executable"],
+            "args":["-I","-B","-u",str(Path(root)/"source_package"/entry),
+                    "--source-sha",control["source_manifest_sha256"],"--task-root",root],
+            "cwd":root,"stdin":raw_stdin.decode("utf-8"),"timeout_seconds":360,
+            "cpu_quota_percent":100,"memory_max_bytes":1073741824,"nice":15,
+            "idempotency_key":PREFIX+("-producer-once" if entry=="RUN_RETAINED.py" else "-saved-once")}
+
+
+FILE jr_saved.py
+BYTES 14556
+SHA256 9b1171a631bc638ac55e35cc9aefb5f4cb29c1407f20d5b9e81b8ff95622af05
+"""Independent saved complete joins. No producer, service, VM or Core imports."""
+from __future__ import annotations
+from jr_io import need, parse, encode, pin
+from jr_contract import ROLES, CALLS, CLAIMS, PROFILES, INSTALLATION
+from jr_admission import same, admit, document
+from jr_normal import expected
+from minimum_source.saved_consumer import verify_scalar_record, verify_cdf
+
+def verify(saved, report, receipt_raw, execution_materials, execution, current_source, source_sha):
+    receipt=parse(receipt_raw)
+    need(receipt["schema"]=="ndu.exact-joint-law.retained-receipt.v1" and receipt["passed"] is True
+         and receipt["errors"]==[] and receipt["target_scalar_calls_returned"]==77,
+         "Actual producer complete receipt success with no preservation/closure errors")
+    need(receipt["source_manifest_sha256"]==source_sha and report["archive"]==receipt["archive"]
+         and pin(encode(report))==receipt["archive_report"],"Exact original archive/report/receipt binding")
+    actualpins={name:pin(raw) for name,raw in saved.items()}
+    same(report["files"],actualpins,"Whole current archive member pins")
+    need(report["members"]==len(saved) and report["expanded_bytes"]==sum(map(len,saved.values())),"Complete archive inventory count/size")
+    manifest=parse(saved["OUTPUT_MANIFEST.json"])
+    same(manifest["files"],{k:v for k,v in actualpins.items() if k!="OUTPUT_MANIFEST.json"},"All original output members; self-hash not invented")
+    source={n[7:]:b for n,b in saved.items() if n.startswith("source/")}
+    same({n:pin(b) for n,b in source.items()},{n:pin(b) for n,b in current_source.items()},"Every original producer/saved source byte equals this reviewed source")
+    raw=saved["INPUT.original.json"]
+    control=parse(raw)
+    review=parse(saved["ROOT_REVIEW.original.json"])
+    need(pin(saved["ROOT_REVIEW.original.json"])=={k:control["root_review"][k] for k in ("bytes","sha256")},"Original root review full pin")
+    materials={key:saved["evidence/"+key+".bin"] for key in control["materials"]}
+    need(set(n for n in saved if n.startswith("evidence/"))=={"evidence/"+k+".bin" for k in materials},"All original input evidence, no missing or substituted file")
+    for key,raw_input in materials.items():
+        same(pin(raw_input),{k:control["materials"][key][k] for k in ("bytes","sha256")},"Complete original input pin")
+    fixed={"INPUT.original.json","ROOT_REVIEW.original.json","RESOURCES.json","SOURCE_BEFORE.json","SOURCE_AFTER.json",
+           "ADMITTED.json","NORMAL_EXPECTED.json","DECODE.json","CLASSIFICATIONS.json","TRACE_MAP.json","CALLS.json",
+           "OWNERSHIP.json","RESULT.json","ERRORS.json","STATE.json","OUTPUT_MANIFEST.json"}
+    fixed|={"runtime/"+n for n in ("SOURCE_BEFORE.json","SOURCE_AFTER.json","OPEN.json","INSTALLATION_AFTER.json",
+                                    "CLOSE.json","NATIVE_HELPERS_MANIFEST.original.json")}
+    expected_members=fixed|{"source/"+n for n in source}|{"evidence/"+k+".bin" for k in materials}
+    expected_members|={"operations/%03d.%s.json"%(i,s) for i in range(85) for s in ("REQUEST","RETURN")}
+    expected_members|={"calls/%03d.json"%i for i in range(77)}
+    need(set(saved)==expected_members,"Complete success archive namespace including no unexplained outputs")
+    admitted,fixtures=admit(control,review,materials,source,source_sha)
+    same(parse(saved["ADMITTED.json"])["roles"],admitted,"Saved admitted lease subjects")
+    same(parse(saved["ADMITTED.json"])["fixtures"],fixtures,"Saved actual fixture source interpretation")
+    normal=document(execution_materials,execution["normal"])
+    expected_normal=expected(control,raw,"RUN_RETAINED.py")
+    same(normal,expected_normal,"Actual original producer normal including exact raw stdin")
+    same(parse(saved["NORMAL_EXPECTED.json"]),expected_normal,"In-process expected normal is not a substitute for actual normal")
+    for key,value in (("exit_code",0),("stdout_complete",True),("stderr_complete",True),("output_durable",True)):
+        same(document(execution_materials,execution[key]),value,"Actual terminal/log gate "+key)
+    stdout=document(execution_materials,execution["stdout_hex"])
+    stderr=document(execution_materials,execution["stderr_hex"])
+    need(type(stdout) is str and type(stderr) is str and bytes.fromhex(stdout)==receipt_raw and bytes.fromhex(stderr)==b"",
+         "Complete actual stdout equals saved original receipt; empty complete stderr")
+    source_before=parse(saved["SOURCE_BEFORE.json"])
+    same(source_before,parse(saved["SOURCE_AFTER.json"]),"Full source identity/tokens unchanged")
+    same(source_before["files"],{n:pin(b) for n,b in source.items()},"Actual source snapshot covers every archived source")
+    same(source_before["manifest"],pin(source["SOURCE_MANIFEST.json"]),"Actual original complete source MF")
+    need(set(source_before["tokens"])==set(source),"Complete original source token namespace")
+    for name,t in source_before["tokens"].items():
+        need(type(t) is list and len(t)==9 and all(type(x) is int for x in t) and t[3]==1 and t[6]==len(source[name]),
+             "Stable regular source token sizes/link counts")
+    actual_source=parse(saved["runtime/SOURCE_BEFORE.json"])
+    same(actual_source,parse(saved["runtime/SOURCE_AFTER.json"]),"Actual official source and explicit helper pin unchanged")
+    same(actual_source["hepta_root"],control["runtime"]["hepta_root"],"Explicit official source root")
+    same(actual_source["native_helpers_manifest"],control["runtime"]["native_helpers_manifest"],"Explicit current helper bundle descriptor")
+    same(pin(saved["runtime/NATIVE_HELPERS_MANIFEST.original.json"]),
+         {k:control["runtime"]["native_helpers_manifest"][k] for k in ("bytes","sha256")},"Complete original helper manifest retained")
+    official={"hia_agent_service.py":"provenance/parent/provenance/upstream/Hepta/hepta/hia_agent_service.py",
+              "hia_agent_contract.py":"provenance/parent/provenance/upstream/Hepta/hepta/hia_agent_contract.py",
+              "hia_agent_runner.py":"provenance/parent/provenance/upstream/Hepta/hepta/hia_agent_runner.py",
+              "hia_native_helpers.py":"provenance/upstream/Hepta/hepta/hia_native_helpers.py",
+              "hia_agent_worker.py":"provenance/upstream/Hepta/hepta/hia_agent_worker.py"}
+    same(actual_source["checked_original_modules"],{"hepta/"+n:pin(source[o]) for n,o in official.items()},
+         "Actual service/public scope/runner source equals exact original bytes")
+    runtime=parse(saved["runtime/OPEN.json"])
+    same(runtime["service_source"],actual_source,"Service opened on the captured exact source")
+    same(runtime["installation"],INSTALLATION,"Actual service installed identities")
+    same(runtime["profiles"],PROFILES,"Actual six service profile identities")
+    same(parse(saved["runtime/INSTALLATION_AFTER.json"]),INSTALLATION,"After-call whole installation identity")
+    same(runtime["state_root"],control["runtime"]["state_root"],"Explicit actual authorized state root")
+    same(runtime["service_source"]["python_executable"],control["python_executable"],"Actual interpreter path agrees with original normal")
+    same(runtime["artifact_roots"],control["runtime"]["artifact_roots"],"Explicit actual administrator roots")
+    close=parse(saved["runtime/CLOSE.json"])
+    same(close,{"service_constructed":True,"service_closed":True,"scope_entered":True,"scope_closed":True},"Complete service and scope closure")
+    state=parse(saved["STATE.json"])
+    need(state["work_and_close_checks_passed"] is True and state["errors"]==[] and parse(saved["ERRORS.json"])==[],
+         "Every original success gate; no swallowed error or partial archive")
+    resource=parse(saved["RESOURCES.json"])
+    need(type(resource["cpu_affinity"]) is list and len(resource["cpu_affinity"])==1 and resource["nice"]>=15,
+         "Actual single CPU and nice bound")
+    for k,v in {"AS_bytes":512*(1<<20),"CPU_soft_hard_seconds":[240,270],"FSIZE_bytes":128*(1<<20),"NOFILE":64,"CORE":0}.items():
+        same(resource[k],v,"Actual declared hard resource limit "+k)
+    result=parse(saved["RESULT.json"])
+    need(result["work_completed"] is True and result["target_scalar_call_count"]==77 and result["decode_count"]==6,"Actual fixed retained experiment complete")
+    same(result["planned_counts"],CALLS,"Exact finite invocation budget")
+    same(result["claims"],CLAIMS,"No enlargement of native/entropy/model scope")
+    ownership=parse(saved["OWNERSHIP.json"])
+    need(ownership["public_operation_count"]==85 and len(ownership["acquired"])==4
+         and len(ownership["release_attempts"])==4 and ownership["no_unknown_effect_replay"] is True,"All acquire/invoke/release operations accounted")
+    expectednames={"operations/%03d.%s.json"%(i,s) for i in range(85) for s in ("REQUEST","RETURN")}
+    need(set(n for n in saved if n.startswith("operations/"))==expectednames,"Every and only public operation request/return original")
+    leases={}
+    for i,role in enumerate(ROLES):
+        request=parse(saved["operations/%03d.REQUEST.json"%i]); actual=parse(saved["operations/%03d.RETURN.json"%i])
+        same(request,{"operation":i,"kind":"acquire","role":role,"request":{"target_slot":admitted[role]["slot"]}},"Actual acquisition order/subject")
+        need(type(actual) is dict and set(actual)=={"id","slot","generation","artifact"} and type(actual["id"]) is str and actual["id"],"Full original fresh lease")
+        same({k:actual[k] for k in ("slot","generation","artifact")},admitted[role],"Actual acquired slot/generation/ELF")
+        same(ownership["acquired"][i],{"role":role,"lease":actual},"Owned registration records actual acquisition")
+        leases[role]=actual
+    need(len({x["id"] for x in leases.values()})==4,"All four unique owned leases")
+    calls=parse(saved["CALLS.json"])
+    need(type(calls) is list and len(calls)==77,"Whole global call vector")
+    need(set(n for n in saved if n.startswith("calls/"))=={"calls/%03d.json"%i for i in range(77)},"Whole call-original namespace")
+    for i,row in enumerate(calls):
+        same(parse(saved["calls/%03d.json"%i]),row,"Per-call raw original equals whole trace")
+        op=i+4
+        need(row["operation"]==op and row["sequence"]==i and row["role"] in ROLES and row["function"]==row["role"],"Exact global invocation numbering")
+        lease=leases[row["role"]]
+        same(parse(saved["operations/%03d.REQUEST.json"%op]),{"operation":op,"kind":"invoke","role":row["role"],
+             "request":{"lease":lease,"function":row["function"],"arguments":row["arguments"]}},"Actual full public invoke request")
+        same(parse(saved["operations/%03d.RETURN.json"%op]),row["return"],"Actual API result not a reconstructed native observation")
+        same(row["return"]["artifact"],lease["artifact"],"Every invocation retained ELF")
+        same(row["return"]["generation"],lease["generation"],"Every invocation retained generation")
+        verify_scalar_record(row,i)
+    for i,role in enumerate(reversed(ROLES)):
+        op=81+i
+        actual=parse(saved["operations/%03d.RETURN.json"%op])
+        same(parse(saved["operations/%03d.REQUEST.json"%op]),{"operation":op,"kind":"release","role":role,"request":{"lease":leases[role]}},"Reverse-order release of owned leases only")
+        need(actual["released"] is True and actual["artifact_retained"] is True,"Actual successful release")
+        same(actual["generation"],leases[role]["generation"],"Actual released generation")
+        same(ownership["release_attempts"][i],{"role":role,"lease":leases[role],"attempted":True,"returned":actual},"One and only actual release attempt")
+    decoded=parse(saved["DECODE.json"])
+    need(len(decoded)==6,"Six decoded probabilities")
+    cursor=0
+    for f in fixtures:
+        for index,(raw_word,grid) in enumerate(zip(f["probability_words"],f["expected_grid"])):
+            row=calls[cursor]
+            need(row["role"]=="grid56_decode" and row["arguments"]==[raw_word],"Every input raw probability is actually decoded")
+            value=verify_scalar_record(row,cursor)
+            need(type(value) is int and value>0 and value==grid,"All decoder sentinel zeros rejected, exact grid words")
+            same(decoded[cursor],{"bits":f["bits"],"probability_index":index,"raw_word":raw_word,"grid":value,"global_call":cursor},"Complete decoder fixture map")
+            cursor+=1
+    maps=parse(saved["TRACE_MAP.json"])
+    classes=parse(saved["CLASSIFICATIONS.json"])
+    need(len(maps)==len(classes)==2,"Both fixed classifications")
+    checks=[]
+    for f,m,c in zip(fixtures,maps,classes):
+        count=10 if f["bits"]==225 else 61
+        indices=list(range(cursor,cursor+count))
+        same(m,{"bits":f["bits"],"global_indices":indices,"local_indices":list(range(count)),
+                "rule":"local sequence is global index minus begin; all other fields unchanged"},"One-to-one global/local trace mapping")
+        view=c["consumer_view"]
+        for key in ("bits","probability_words","threshold_words","input_words"):
+            same(view[key],f[key],"Complete source operands in saved consumer view")
+        for local,global_i in enumerate(indices):
+            mapped=dict(calls[global_i]); mapped["sequence"]=local
+            same(view["calls"][local],mapped,"Original global record fully preserved under local sequence mapping")
+        checked=verify_cdf(view)
+        need(view["atom"]==f["expected_atom"],"Original fixed boundary atom")
+        same(c["summary"],{"bits":f["bits"],"input_words":view["input_words"],"masked_words":view["masked_words"],
+             "atom":view["atom"],"calls":count,"weight_construction":"external exact-law source; not performed by this native composition"},"Original composition summary separate from trace")
+        checks.append(checked); cursor+=count
+    need(cursor==77,"All and only global observations consumed once")
+    same(result["classifications"],[c["summary"] for c in classes],"Terminal classifications equal actual original observations")
+    return {"schema":"ndu.exact-joint-law.retained-saved-result.v1","passed":True,
+            "source_manifest_sha256":source_sha,"archive":report["archive"],"members_checked":len(saved),
+            "public_operations_checked":85,"native_calls_checked":77,"decode_sentinel_rejections_required":6,
+            "classification_checks":checks,"complete_four_role_qualification_relations_checked":True,
+            "proof_solver_reexecuted":False,"new_HIA_or_native_calls":0,"claims":CLAIMS,
+            "root_final_admission":None}
+
+
+FILE delivery/INSTALL_SOURCE.py
+"""Create-only source installation; no project import or candidate execution."""
+import ast
+import base64
+import hashlib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import resource
+import signal
+import stat
+import sys
+import zipfile
+
+PREFIX="ndu-exact-joint-law-hia-retained-29c21622-v1"
+
+def need(ok,message):
+    if not ok: raise ValueError(message)
+
+def pairs(rows):
+    out={}
+    for k,v in rows:
+        need(k not in out,"Duplicate JSON key")
+        out[k]=v
+    return out
+
+def parse(raw):
+    return json.loads(raw.decode(),object_pairs_hook=pairs,
+        parse_constant=lambda _: (_ for _ in ()).throw(ValueError("Nonfinite JSON")))
+
+def encode(value):
+    return (json.dumps(value,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+
+def pin(raw):
+    return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+
+def sync(p):
+    fd=os.open(p,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try: os.fsync(fd)
+    finally: os.close(fd)
+
+def put(p,raw):
+    missing=[]; q=p.parent
+    while not q.exists(): missing.append(q); q=q.parent
+    for q in reversed(missing): q.mkdir(exist_ok=False); sync(q.parent)
+    with p.open("xb") as f: f.write(raw); f.flush(); os.fsync(f.fileno())
+    os.chmod(p,0o444)
+    with p.open("rb") as f: os.fsync(f.fileno())
+    sync(p.parent)
+    need(p.read_bytes()==raw,"Complete installed source readback")
+
+def main():
+    signal.signal(signal.SIGALRM,lambda *_:os._exit(124));signal.setitimer(signal.ITIMER_REAL,60)
+    resource.setrlimit(resource.RLIMIT_CPU,(30,45));resource.setrlimit(resource.RLIMIT_AS,(256<<20,256<<20))
+    resource.setrlimit(resource.RLIMIT_FSIZE,(32<<20,32<<20));resource.setrlimit(resource.RLIMIT_NOFILE,(64,64))
+    resource.setrlimit(resource.RLIMIT_CORE,(0,0));os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
+    if os.getpriority(os.PRIO_PROCESS,0)<15: os.setpriority(os.PRIO_PROCESS,0,15)
+    raw=sys.stdin.buffer.read((1<<20)+1);need(0<len(raw)<=1<<20,"Formal stdin cap")
+    request=parse(raw)
+    need(request["schema"]=="ndu.exact-joint-law.retained-source-install.v1" and
+         request["root_source_installation_reviewed"] is True,"Explicit root source-install review")
+    dst=Path(request["destination"])
+    need(dst.is_absolute() and dst.name==PREFIX and str(dst)==request["destination"] and
+         dst.parent.resolve(strict=True)==dst.parent and not dst.exists(),"One new exact namespace under explicit existing parent")
+    zraw=base64.b64decode(request["source_zip_base64"],validate=True)
+    need(pin(zraw)==request["source_zip"] and len(zraw)<=700000,"Exact bounded complete source ZIP")
+    data={}
+    with zipfile.ZipFile(io.BytesIO(zraw)) as z:
+        infos=z.infolist();need(0<len(infos)<=128 and sum(x.file_size for x in infos)<=16<<20,"Finite full source inventory")
+        for x in infos:
+            p=PurePosixPath(x.filename)
+            need(not x.is_dir() and not p.is_absolute() and str(p)==x.filename and "\\" not in x.filename
+                 and all(y not in ("", ".", "..") for y in p.parts) and x.filename not in data
+                 and not stat.S_ISLNK(x.external_attr>>16) and not(x.flag_bits&1),"Safe unique regular source member")
+            with z.open(x) as f:
+                b=f.read((16<<20)+1);need(not f.read(1) and len(b)==x.file_size,"Full member EOF/CRC")
+            data[x.filename]=b
+    mf=data["SOURCE_MANIFEST.json"]
+    need(pin(mf)["sha256"]==request["source_manifest_sha256"],"Full original source manifest")
+    rows=parse(mf)["files"]; expected={r["path"]:{"bytes":r["bytes"],"sha256":r["sha256"]} for r in rows}
+    need(len(expected)==len(rows) and set(data)==set(expected)|{"SOURCE_MANIFEST.json"},"Complete original source namespace")
+    ast_count=0
+    for name,b in data.items():
+        if name!="SOURCE_MANIFEST.json":need(pin(b)==expected[name],"Every source byte matches manifest")
+        if name.endswith(".py"):ast.parse(b,filename=name);ast_count+=1
+    dst.mkdir(exist_ok=False);sync(dst.parent)
+    source=dst/"source_package";source.mkdir(exist_ok=False);sync(dst)
+    for name,b in sorted(data.items()):put(source/name,b)
+    for p in sorted((x for x in source.rglob("*") if x.is_dir()),key=lambda x:len(x.parts),reverse=True):sync(p)
+    sync(source);sync(dst);sync(dst.parent)
+    need({str(p.relative_to(source)) for p in source.rglob("*") if not p.is_dir()}==set(data),"No installation extras")
+    for name,b in data.items():need(pin((source/name).read_bytes())==pin(b),"Final complete installed bytes")
+    result={"schema":"ndu.exact-joint-law.retained-source-installed.v1","passed":True,
+        "source_manifest_sha256":request["source_manifest_sha256"],"source_zip":pin(zraw),
+        "source_root":str(source),"members":len(data),"bytes":sum(map(len,data.values())),
+        "AST_parsed":ast_count,"project_functions_called":0,"HIA_native_calls":0,"actual_retained":None}
+    out=encode(result);put(dst/"SOURCE_INSTALL_RESULT.json",out)
+    sys.stdout.buffer.write(out);sys.stdout.buffer.flush()
+
+if __name__=="__main__":
+    try: main()
+    except BaseException as e:
+        print(type(e).__name__+": "+str(e),file=sys.stderr,flush=True)
+        raise
+

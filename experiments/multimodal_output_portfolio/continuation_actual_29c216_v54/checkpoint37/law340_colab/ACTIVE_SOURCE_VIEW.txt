@@ -1,0 +1,1763 @@
+
+# ===== COLAB_ENTRY.py {"bytes": 18535, "sha256": "f00f4be43ab55200d89b55da679d63d9c2248718a91931160c8162d0be1bc963"} =====
+"""One unchanged four-modal functional call under the existing owned private CPU600 carrier."""
+import time
+STARTED = time.monotonic()
+import os
+import signal
+signal.signal(signal.SIGALRM, lambda *_: os._exit(124))
+signal.setitimer(signal.ITIMER_REAL, max(.001, STARTED + 240 - time.monotonic()))
+import hashlib
+import json
+from pathlib import Path
+import resource
+import stat
+import sys
+import traceback
+
+PROFILE = 'ndu.four-modal-law.private-colab.whole-functional.v1'
+TASK = 'ndu-four-modal-law-colab-29c21622-v1'
+PRIVATE_INPUTS = {'FUNCTIONAL_RUN_CONTRACT.json': {'bytes': 798, 'sha256': 'a3c8274da85cda6b25afe817fc3c10531b03537860679029d6a77863c8c9cc45'}, 'INTERFACE_CONTRACT.json': {'bytes': 978, 'sha256': 'c51dabc9fe768b45687da58de3d3fb821d9de19ff2bb9eb73c24d2f0ee3831be'}, 'SOURCE_MANIFEST.json': {'bytes': 1130, 'sha256': '39dc0208ec7db964b9ae900bc1b5dd6ed64642dcb06af51006abce7e8a20f467'}, 'STATUS.json': {'bytes': 1908, 'sha256': 'd131e9cfb15a141cc7ff985b6be41a3111f7a701da90576fb236d55bd806459a'}, 'THEORY_ZH.md': {'bytes': 12669, 'sha256': '3ef728274d232c92a180228499625e36ab1fd67b6b5b7a468be41d129ed587c9'}, 'check_four_modal_law.py': {'bytes': 9247, 'sha256': 'e4403c05470232f5d2cdeb2a220c3f597d951b359ae5bc0e4a745b5724d2fd08'}, 'four_modal_law.py': {'bytes': 6310, 'sha256': '50b2ac1171f4e9f2ab2df3126ba889e9c85776c77074c84b60f5585975061e93'}, 'jc_budget.py': {'bytes': 2874, 'sha256': 'ab2c6994c10d90e988fa6716cfcaf21e66d9cc237e11a83b56313ab8f61d9163'}, 'jc_export.py': {'bytes': 3057, 'sha256': 'f14744b10c068b6118c2c51d1fb19bad2958bc1aa14e83c200030e2d73be6561'}, 'jc_io.py': {'bytes': 3033, 'sha256': 'fa2ed1334d68584eedd74349e805be045fc548e740f9e07ae5ce0f041b6db5e3'}}
+PARENT_ORIGINALS = {'FUNCTIONAL_RUN_CONTRACT.json': {'bytes': 798, 'sha256': 'a3c8274da85cda6b25afe817fc3c10531b03537860679029d6a77863c8c9cc45'}, 'SOURCE_MANIFEST.json': {'bytes': 1130, 'sha256': '39dc0208ec7db964b9ae900bc1b5dd6ed64642dcb06af51006abce7e8a20f467'}, 'STATUS.json': {'bytes': 1908, 'sha256': 'd131e9cfb15a141cc7ff985b6be41a3111f7a701da90576fb236d55bd806459a'}, 'INTERFACE_CONTRACT.json': {'bytes': 978, 'sha256': 'c51dabc9fe768b45687da58de3d3fb821d9de19ff2bb9eb73c24d2f0ee3831be'}, 'four_modal_law.py': {'bytes': 6310, 'sha256': '50b2ac1171f4e9f2ab2df3126ba889e9c85776c77074c84b60f5585975061e93'}, 'THEORY_ZH.md': {'bytes': 12669, 'sha256': '3ef728274d232c92a180228499625e36ab1fd67b6b5b7a468be41d129ed587c9'}, 'check_four_modal_law.py': {'bytes': 9247, 'sha256': 'e4403c05470232f5d2cdeb2a220c3f597d951b359ae5bc0e4a745b5724d2fd08'}}
+PROCESS_PROFILE = {'name': 'private-cpu-process-600-as16g-v1', 'wall_seconds': 600,
+    'cpu_soft_seconds': 550, 'cpu_hard_seconds': 560, 'address_space_bytes': 16 << 30,
+    'file_bytes': 4 << 20, 'nofile': 64, 'core_bytes': 0, 'nice': 15, 'affinity_count': 1,
+    'scope': 'scientific-child-process', 'cgroup_enforced': False,
+    'aggregate_memory_or_CPU_quota_claimed': False}
+FLAGS = ('original_math_and_checker_reviewed', 'whole_unsharded_cases_reviewed', 'complete_saved_moments_reviewed', 'current_owned_profile_reviewed')
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def pin(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, separators=(',', ':'),
+                       ensure_ascii=True, allow_nan=False) + '\n').encode()
+
+
+def parse(raw):
+    def pairs(rows):
+        out = {}
+        for key, value in rows:
+            need(key not in out, 'Unique complete JSON key'); out[key] = value
+        return out
+    def fail(_):
+        raise ValueError('Finite JSON only')
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=fail)
+
+
+def early_check():
+    if time.monotonic() >= STARTED + 180:
+        raise TimeoutError('Original work budget includes bootstrap')
+
+
+def boot_read(path, cap, expected=None):
+    early_check(); path = Path(path)
+    need(path.is_absolute() and '..' not in path.parts and all(
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in path.parents), 'Real source parents')
+    before = os.lstat(path)
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and 0 <= before.st_size <= cap,
+         'Bounded original file')
+    fields = ('st_dev', 'st_ino', 'st_mode', 'st_nlink', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+    tok = lambda s: tuple(getattr(s, k) for k in fields)
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), 'rb') as f:
+        need(tok(before) == tok(os.fstat(f.fileno())), 'Opened exact source')
+        raw = f.read(cap + 1)
+        need(len(raw) == before.st_size and f.read(1) == b'' and
+             tok(before) == tok(os.fstat(f.fileno())) == tok(os.lstat(path)), 'Full source EOF/stability')
+    if expected is not None:
+        need(pin(raw) == expected, 'Exact original source bytes')
+    early_check(); return raw
+
+
+def bootstrap(locations):
+    need(sys.version_info >= (3, 10), 'Original Python integer/Fraction interface')
+    private = Path(os.environ['HEPTA_PRIVATE_INPUT_ROOT'])
+    att_path = Path(os.environ['HEPTA_PRIVATE_INPUT_ATTESTATION'])
+    out = att_path.parent
+    need(att_path.name == 'hepta-input-attestation.json' and private.is_absolute()
+         and out.is_absolute() and stat.S_ISDIR(os.lstat(private).st_mode)
+         and stat.S_ISDIR(os.lstat(out).st_mode), 'Actual private carrier paths')
+    locations['out'] = out
+    att_raw = boot_read(att_path, 128 << 10)
+    resource_raw = boot_read(out / 'hepta-process-resources.json', 128 << 10)
+    att, resources = parse(att_raw), parse(resource_raw)
+    code = pin(boot_read(Path(__file__).absolute(), 128 << 10))
+    identity = {k: att[k] for k in ('job_id', 'payload_sha256', 'endpoint', 'kernel_id', 'session_id')}
+    need(att['schema'] == 'hepta-colab-private-input-attestation-cpu600-v1'
+         and att['all_file_bytes_verified_before_child'] is True
+         and att['all_file_bytes_unchanged_after_child'] is None and att['input_root'] == str(private),
+         'Real before-child private attestation')
+    need(att['router_binding']['task_id'] == TASK and set(att['router_binding']) ==
+         {'task_id', 'intent_sha256', 'account_identity_sha256'}, 'This exact owned router request')
+    need(resources['schema'] == 'hepta-colab-private-process-resource-cpu600-v1'
+         and resources['profile'] == PROCESS_PROFILE and resources['identity'] == identity
+         and resources['code_sha256'] == code['sha256'] and resources['cgroup_enforced'] is False
+         and resources['source_imports_before_limits'] is False, 'Real process/code/private identity')
+    expected_limits = {'CPU': [550, 560], 'AS': [16 << 30, 16 << 30], 'FSIZE': [4 << 20, 4 << 20],
+                       'NOFILE': [64, 64], 'CORE': [0, 0]}
+    actual_limits = {k: list(resource.getrlimit(getattr(resource, 'RLIMIT_' + k))) for k in expected_limits}
+    need(actual_limits == expected_limits == resources['actual_rlimits'] and
+         len(os.sched_getaffinity(0)) == 1 and sorted(os.sched_getaffinity(0)) == resources['affinity']
+         and os.nice(0) == resources['nice'] >= 15, 'Exact inherited CPU600 before lowering')
+    rows = {}
+    for row in att['files']:
+        need(type(row) is dict and set(row) == {'name', 'bytes', 'sha256'} and row['name'] not in rows,
+             'Unique private descriptor')
+        rows[row['name']] = {k: row[k] for k in ('bytes', 'sha256')}
+    need(1 <= len(rows) <= 16 and
+         set(rows) == set(PRIVATE_INPUTS) | {'ROOT_REVIEW.json'} == {p.name for p in private.iterdir()}
+         and {n: rows[n] for n in PRIVATE_INPUTS} == PRIVATE_INPUTS
+         and att['total_bytes'] == sum(x['bytes'] for x in rows.values()) <= 8 << 20,
+         'Complete frozen private inputs plus exact separately reviewed root file')
+    bodies = {n: boot_read(private / n, 128 << 10, p) for n, p in rows.items()}
+    review = parse(bodies['ROOT_REVIEW.json'])
+    need(set(review) == {'schema', 'passed', 'flags', 'carrier_entry', 'private_sources',
+         'parent_originals', 'carrier_source_manifest', 'actual_execution'}, 'Exact root review schema')
+    need(review['schema'] == PROFILE + '.root-review' and review['passed'] is True and
+         review['flags'] == {k: True for k in FLAGS} and review['carrier_entry'] == code and
+         review['private_sources'] == PRIVATE_INPUTS and review['parent_originals'] == PARENT_ORIGINALS
+         and review['actual_execution'] is None, 'Root review is source/protocol admission only')
+    need(type(review['carrier_source_manifest']) is dict and
+         set(review['carrier_source_manifest']) == {'bytes', 'sha256'} and
+         type(review['carrier_source_manifest']['bytes']) is int and review['carrier_source_manifest']['bytes'] > 0
+         and type(review['carrier_source_manifest']['sha256']) is str
+         and len(review['carrier_source_manifest']['sha256']) == 64
+         and all(c in '0123456789abcdef' for c in review['carrier_source_manifest']['sha256']),
+         'Explicit whole carrier manifest identity, independently joined by root')
+    return private, out, identity, code, bodies, att_raw, resource_raw
+
+
+def main():
+    os.umask(0o077); sys.dont_write_bytecode = True
+    locations, errors, outputs = {}, [], {}
+    budget = out = private = identity = code = result = before = None
+    attempted = returned = False
+    bodies = {}; evidence = {}; primary = None
+    try:
+        private, out, identity, code, bodies, att_raw, resources_raw = bootstrap(locations)
+        names = {'jc_budget', 'jc_io', 'jc_export', 'four_modal_law', 'check_four_modal_law'}
+        need(not names.intersection(sys.modules), 'Fresh explicitly pinned private module namespace')
+        sys.path.insert(0, str(private))
+        from jc_budget import Budget, lower_limits
+        budget = Budget(STARTED)
+        lowered = lower_limits()
+        import jc_io as I
+        from jc_export import export_cases, archive_bytes
+        evidence = {'platform/INPUT_BEFORE.original.json': att_raw,
+                    'platform/PROCESS_BEFORE.original.json': resources_raw,
+                    'LOWERED_RESOURCE.json': encoded(lowered),
+                    'source/COLAB_ENTRY.py': I.read(Path(__file__).absolute(), 128 << 10, budget.check, code)}
+        evidence.update({'private/' + name: raw for name, raw in bodies.items()})
+        before = {'schema': PROFILE + '.source-before', 'identity': identity, 'entry': code,
+                  'private_inputs': {n: pin(b) for n, b in sorted(bodies.items())},
+                  'lowered_resources': lowered, 'candidate_imported': False}
+        outputs['CARRIER_SOURCE_BEFORE.json'] = I.put(out / 'CARRIER_SOURCE_BEFORE.json', encoded(before), budget.check, 128 << 10)
+        work = out / 'functional_work_v1'; I.mkdir(work, budget.check)
+        import check_four_modal_law as checker
+        need(Path(checker.__file__).absolute() == private / 'check_four_modal_law.py'
+             and Path(sys.modules['four_modal_law'].__file__).absolute() == private / 'four_modal_law.py',
+             'Both unchanged original reference module paths')
+        budget.begin_function(); attempted = True
+        result = checker.run(work / 'functional')
+        returned = True; budget.end_function()
+        need(type(result) is dict and result['passed'] is True and result['model_native_codec_target_calls'] == 0
+             and result['new_random_draws'] == 0 and result['HIA_execution'] is False
+             and result['four_modal_training_execution'] is False and result['global_W_optimality_claim'] is False,
+             'Original finite checker return, no broader claim')
+        original_result = I.read(work / 'functional/RESULT.json', 128 << 10, budget.check)
+        need(parse(original_result) == parse(encoded(result)), 'Exact declared JSON projection of original return')
+        evidence['functional/RESULT.original.json'] = original_result
+    except BaseException as exc:
+        primary = {'type': type(exc).__name__, 'message': str(exc)[:4096],
+                   'traceback': traceback.format_exc()[-16384:]}
+    finally:
+        out = out or locations.get('out')
+        if budget is None:
+            failed = {'schema': PROFILE + '.bootstrap-failure', 'passed': False,
+                      'bootstrap_error': primary, 'functional_call_attempted': False,
+                      'actual_result': None, 'complete_artifact_set': False}
+            if out is not None:
+                try:
+                    closing = min(STARTED + 240, time.monotonic() + 60)
+                    signal.setitimer(signal.ITIMER_REAL, max(.001, closing - time.monotonic()))
+                    body = encoded(failed)
+                    fd = os.open(out / 'EXECUTION_STATE.json', os.O_WRONLY | os.O_CREAT | os.O_EXCL
+                                 | os.O_NOFOLLOW, 0o600)
+                    try:
+                        view = memoryview(body)
+                        while view:
+                            count = os.write(fd, view); need(count > 0, 'Bootstrap report write'); view = view[count:]
+                        os.fsync(fd)
+                    finally:
+                        os.close(fd)
+                    fd = os.open(out, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+                    try:
+                        os.fsync(fd)
+                    finally:
+                        os.close(fd)
+                except BaseException as exc:
+                    failed['preservation_error'] = {'type': type(exc).__name__, 'message': str(exc)[:4096]}
+            print(json.dumps(failed), flush=True)
+            os._exit(1)
+        budget.close()
+        for phase in ('original_result_prefix', 'source_after', 'case_export', 'return', 'evidence'):
+            try:
+                budget.check()
+                if phase == 'original_result_prefix':
+                    path = out / 'functional_work_v1/functional/RESULT.json'
+                    if path.exists() and 'functional/RESULT.original.json' not in evidence:
+                        evidence['functional/RESULT.partial.json'] = I.read(path, 128 << 10, budget.check)
+                elif phase == 'source_after':
+                    actual = {n: pin(I.read(private / n, 128 << 10, budget.check, pin(raw)))
+                              for n, raw in sorted(bodies.items())}
+                    current_code = pin(I.read(Path(__file__).absolute(), 128 << 10, budget.check, code))
+                    loaded = {}
+                    for name in names.intersection(sys.modules):
+                        module = sys.modules[name]; path = private / (name + '.py')
+                        need(Path(module.__file__).absolute() == path, 'Exact loaded private source origin')
+                        loaded[name] = PRIVATE_INPUTS[name + '.py']
+                    need(actual == before['private_inputs'] and current_code == before['entry'],
+                         'Whole private and entry source before/after unchanged')
+                    after = {'schema': PROFILE + '.source-after', 'identity': identity,
+                             'entry': current_code, 'private_inputs': actual,
+                             'loaded_private_modules': loaded, 'same_as_before': True}
+                    outputs['CARRIER_SOURCE_AFTER.json'] = I.put(out / 'CARRIER_SOURCE_AFTER.json', encoded(after), budget.check, 128 << 10)
+                elif phase == 'case_export':
+                    full = result if returned and primary is None else None
+                    descriptor, index = export_cases(out / 'functional_work_v1/functional/EXACT_FOUR_MODAL_CASES.jsonl', out, full, budget.check)
+                    outputs['CASE_INDEX.json'] = descriptor
+                    outputs['CASES_ORIGINAL.zip'] = index['saved_zip']
+                elif phase == 'return':
+                    value = {'schema': PROFILE + '.functional-return', 'attempted': attempted,
+                             'returned': returned, 'functional_passed': returned and primary is None,
+                             'return': result if returned else None, 'error': primary,
+                             'original_result': pin(evidence['functional/RESULT.original.json'])
+                                 if 'functional/RESULT.original.json' in evidence else None,
+                             'logical_case_file': 'EXACT_FOUR_MODAL_CASES.jsonl',
+                             'original_checker_unmodified': True,
+                             'physical_output_is_explicitly_sharded': False}
+                    outputs['FUNCTIONAL_RETURN.json'] = I.put(out / 'FUNCTIONAL_RETURN.json', encoded(value), budget.check, 128 << 10)
+                else:
+                    packed = archive_bytes(sorted(evidence.items()))
+                    outputs['PARENT_EVIDENCE.zip'] = I.put(out / 'PARENT_EVIDENCE.zip', packed, budget.check, 2 << 20)
+            except BaseException as exc:
+                errors.append({'phase': phase, 'type': type(exc).__name__, 'message': str(exc)[:4096]})
+        passed = returned and primary is None and not errors
+        state = {'schema': PROFILE + '.state', 'passed': passed, 'identity': identity,
+                 'functional_call_attempts': int(attempted), 'returned': returned,
+                 'primary_error': primary, 'preservation_errors': errors, 'outputs': outputs,
+                 'wall_seconds_hex': (time.monotonic() - STARTED).hex(),
+                 'CPU_seconds_hex': time.process_time().hex(), 'automatic_retry': False,
+                 'new_random_draws': 0, 'model_native_codec_target_calls': 0,
+                 'HIA_execution': False, 'empirical_frequency_claim': False,
+                 'parent_after_child_and_owned_release_require_root_admission': True,
+                 'only_already_durable_prefix_promised_at_hard_deadline': True}
+        try:
+            state_pin = I.put(out / 'EXECUTION_STATE.json', encoded(state), budget.check, 128 << 10)
+        except BaseException as exc:
+            passed = False; state_pin = None
+            errors.append({'phase': 'terminal_state', 'type': type(exc).__name__, 'message': str(exc)[:4096]})
+        budget.check()
+        print(json.dumps({'schema': PROFILE, 'passed': passed, 'state': state_pin,
+                          'functional_attempts': int(attempted), 'returned': returned,
+                          'primary_error': primary, 'preservation_errors': errors},
+                         sort_keys=True, separators=(',', ':')), flush=True)
+        budget.check(); os._exit(0 if passed else 1)
+
+
+if __name__ == '__main__':
+    main()
+
+# ===== controls/MAKE_PRIVATE.py {"bytes": 6492, "sha256": "793a60ccdb324aca8ae5cca14c6231e3d08fe5ac51a8bb4476446f54817a0e84"} =====
+"""Metadata-only: preserve root-reviewed bytes and prepare the exact private manifest."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import resource
+import signal
+import stat
+import sys
+import time
+
+ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-law-colab-29c21622-v1')
+TASK = 'ndu-four-modal-law-colab-29c21622-v1'
+PROFILE = 'ndu.four-modal-law.private-colab.whole-functional.v1'
+START = time.monotonic()
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def check():
+    if time.monotonic() >= START + 60:
+        raise TimeoutError('Finite metadata work')
+
+
+def pin(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, indent=2, ensure_ascii=True, allow_nan=False) + '\n').encode()
+
+
+def parse(raw):
+    def pairs(items):
+        out = {}
+        for k, v in items:
+            need(k not in out, 'Unique metadata field'); out[k] = v
+        return out
+    return json.loads(raw, object_pairs_hook=pairs,
+                      parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Finite JSON')))
+
+
+def read(path, cap):
+    check(); path = Path(path)
+    need(path.is_absolute() and '..' not in path.parts and all(
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in path.parents), 'Real metadata parents')
+    before = os.lstat(path)
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and 0 <= before.st_size <= cap,
+         'Bounded complete regular metadata')
+    tok = lambda s: (s.st_dev, s.st_ino, s.st_mode, s.st_nlink, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), 'rb') as f:
+        need(tok(before) == tok(os.fstat(f.fileno())), 'Exact metadata fd')
+        raw = f.read(cap + 1)
+        need(len(raw) == before.st_size and f.read(1) == b'' and
+             tok(before) == tok(os.fstat(f.fileno())) == tok(os.lstat(path)), 'Whole stable metadata EOF')
+    return raw
+
+
+def sync(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def put(path, raw):
+    check(); need(len(raw) <= 128 << 10, 'Small complete metadata result')
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'wb') as f:
+        f.write(raw); f.flush(); os.fsync(f.fileno())
+    sync(path.parent); need(read(path, 128 << 10) == raw, 'Durable metadata full readback')
+    return pin(raw)
+
+
+def inventory(source, expected_sha):
+    raw = read(source / 'SOURCE_MANIFEST.json', 128 << 10)
+    need(pin(raw)['sha256'] == expected_sha, 'Exact complete installed source manifest')
+    value = parse(raw)
+    paths = list(source.rglob('*'))
+    need(len(paths) <= 256 and all(stat.S_ISREG(os.lstat(p).st_mode) or
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in paths), 'Finite real installed tree')
+    need(set(str(p.relative_to(source)) for p in paths if p.is_file()) ==
+         set(value['files']) | {'SOURCE_MANIFEST.json'}, 'Complete installed namespace')
+    for name, expected in sorted(value['files'].items()):
+        relative = Path(name)
+        need(not relative.is_absolute() and '..' not in relative.parts and str(relative) == name,
+             'Safe complete source name')
+        need(pin(read(source / name, 4 << 20)) == expected, 'All source bytes before metadata')
+    return value, pin(raw)
+
+
+def main():
+    parser = argparse.ArgumentParser(); parser.add_argument('--source-manifest-sha256', required=True)
+    args = parser.parse_args(); os.umask(0o077)
+    resource.setrlimit(resource.RLIMIT_CPU, (60, 75)); resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (4 << 20, 4 << 20)); resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    signal.signal(signal.SIGALRM, lambda *_: os._exit(124)); signal.setitimer(signal.ITIMER_REAL, 75)
+    source = ROOT / 'source_package'
+    manifest, mf_pin = inventory(source, args.source_manifest_sha256)
+    raw_review = sys.stdin.buffer.read((128 << 10) + 1)
+    need(len(raw_review) <= 128 << 10, 'Full exact root review stdin, no truncation')
+    review = parse(raw_review)
+    template = parse(read(source / 'templates/ROOT_REVIEW.template.json', 128 << 10))
+    expected = dict(template)
+    expected['passed'] = True; expected['flags'] = {k: True for k in template['flags']}
+    expected['carrier_source_manifest'] = mf_pin
+    need(review == expected, 'Only root flags and this exact manifest may fill the template')
+    mapping = parse(read(source / 'data/PRIVATE_SOURCE_MAPPING.json', 128 << 10))
+    for name, relative in mapping.items():
+        need(pin(read(source / relative, 128 << 10)) == review['private_sources'][name],
+             'Each source mapping complete before any input publication')
+    output = ROOT / 'metadata_v1'
+    need(not output.exists() and not output.is_symlink(), 'New create-only metadata namespace')
+    output.mkdir(mode=0o700); sync(ROOT)
+    review_pin = put(output / 'ROOT_REVIEW.json', raw_review)
+    rows = [{'name': n, 'path': str(source / p), **review['private_sources'][n]}
+            for n, p in sorted(mapping.items())]
+    rows.append({'name': 'ROOT_REVIEW.json', 'path': str(output / 'ROOT_REVIEW.json'), **review_pin})
+    private = {'schema': 'hepta-private-input-manifest-v1', 'is_private': True,
+               'license_name': 'Task-Owned-Private', 'owning_task': TASK,
+               'total_bytes': sum(r['bytes'] for r in rows), 'files': rows}
+    need(len(rows) <= 16 and private['total_bytes'] <= 8 << 20, 'Original private CPU600 input cap')
+    private_pin = put(output / 'PRIVATE_MANIFEST.json', encoded(private))
+    _, after = inventory(source, args.source_manifest_sha256)
+    need(after == mf_pin, 'Whole installed source remains unchanged')
+    result = {'schema': PROFILE + '.private-input-metadata', 'passed': True,
+              'source_manifest': mf_pin, 'root_review': review_pin, 'private_manifest': private_pin,
+              'private_files': rows, 'private_bytes': sum(r['bytes'] for r in rows),
+              'new_sampler_checker_model_or_cloud_calls': 0, 'actual_execution': None}
+    result_pin = put(output / 'RESULT.json', encoded(result))
+    check(); print(json.dumps({'passed': True, 'result': result_pin, 'private_manifest': private_pin}), flush=True)
+    check(); os._exit(0)
+
+
+if __name__ == '__main__':
+    main()
+
+# ===== source/jc_budget.py {"bytes": 2874, "sha256": "ab2c6994c10d90e988fa6716cfcaf21e66d9cc237e11a83b56313ab8f61d9163"} =====
+"""One 180-second work epoch, at most 60 seconds of close, absolute 240."""
+import os
+import resource
+import signal
+import time
+
+
+class WorkExpired(BaseException):
+    pass
+
+
+class Budget:
+    def __init__(self, started):
+        self.started = started
+        self.closing = False
+        self.close_end = None
+        self.function_end = None
+        self.absolute = started + 240.0
+        signal.signal(signal.SIGALRM, self._signal)
+        signal.signal(signal.SIGXCPU, self._signal)
+        self._arm(started + 180.0)
+
+    def _arm(self, deadline):
+        signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - time.monotonic()))
+
+    def _signal(self, *_):
+        if self.closing:
+            os._exit(124)
+        self.close()
+        raise WorkExpired('Fixed outer work/CPU deadline; closing cannot extend absolute wall')
+
+    def close(self):
+        if not self.closing:
+            self.closing = True
+            self.close_end = min(self.absolute, time.monotonic() + 60.0)
+            self._arm(self.close_end)
+
+    def check(self):
+        now = time.monotonic()
+        if self.closing:
+            if now >= self.close_end:
+                os._exit(124)
+        elif now >= min(self.started + 180.0, self.function_end or self.absolute):
+            self._signal()
+
+    def begin_function(self):
+        self.check()
+        if self.closing or self.function_end is not None:
+            raise ValueError('Exactly one bounded original functional call')
+        self.function_end = min(self.started + 180.0, time.monotonic() + 120.0)
+        self._arm(self.function_end)
+
+    def end_function(self):
+        self.check()
+        self.function_end = None
+        self._arm(self.started + 180.0)
+
+    def absolute_check(self):
+        if time.monotonic() >= self.absolute:
+            os._exit(124)
+
+
+def lower_limits():
+    wanted = {'CPU': (180, 210), 'AS': (256 << 20, 256 << 20),
+              'FSIZE': (4 << 20, 4 << 20), 'NOFILE': (64, 64), 'CORE': (0, 0)}
+    actual = {}
+    for name, limits in wanted.items():
+        kind = getattr(resource, 'RLIMIT_' + name)
+        old = resource.getrlimit(kind)
+        if any(v != resource.RLIM_INFINITY and v < n for v, n in zip(old, limits)):
+            raise ValueError('Inherited resource below the explicit new profile: ' + name)
+        resource.setrlimit(kind, limits)
+        actual[name] = list(resource.getrlimit(kind))
+    if len(os.sched_getaffinity(0)) != 1 or os.nice(0) < 15:
+        raise ValueError('Actual one CPU and nice15 inherited from private CPU600')
+    return {'schema': 'ndu.four-modal-law.lowered-process.v1', 'actual_rlimits': actual,
+            'affinity': sorted(os.sched_getaffinity(0)), 'nice': os.nice(0),
+            'work_close_absolute': [180, 60, 240], 'functional_work_wall': 120,
+            'cgroup_enforced': False, 'aggregate_memory_or_CPU_quota_claimed': False}
+
+# ===== source/jc_io.py {"bytes": 3033, "sha256": "fa2ed1334d68584eedd74349e805be045fc548e740f9e07ae5ce0f041b6db5e3"} =====
+"""Bounded original byte I/O, only standard library; no project imports."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def pin(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, separators=(',', ':'),
+                       ensure_ascii=True, allow_nan=False) + '\n').encode('ascii')
+
+
+def parse(raw):
+    def pairs(items):
+        result = {}
+        for name, value in items:
+            need(name not in result, 'Unique JSON keys'); result[name] = value
+        return result
+    def fail(_):
+        raise ValueError('Finite JSON only')
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=fail)
+
+
+def token(st):
+    return (st.st_dev, st.st_ino, st.st_mode, st.st_uid, st.st_gid,
+            st.st_nlink, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+
+
+def real(path):
+    path = Path(path)
+    need(path.is_absolute() and '..' not in path.parts and all(
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in path.parents), 'Real absolute parent directories')
+    return path
+
+
+def read(path, cap, check, expected=None):
+    check(); path = real(path); before = os.lstat(path)
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and
+         0 <= before.st_size <= cap, 'Bounded regular original, no link')
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        need(token(os.fstat(fd)) == token(before), 'Exact opened original')
+        pieces, total = [], 0
+        while True:
+            check(); part = os.read(fd, min(65536, cap - total + 1))
+            if not part:
+                break
+            total += len(part); need(total <= cap, 'Whole original cap'); pieces.append(part)
+        need(total == before.st_size and token(os.fstat(fd)) == token(before) ==
+             token(os.lstat(path)), 'Whole EOF and stable path/fd')
+    finally:
+        os.close(fd)
+    raw = b''.join(pieces)
+    if expected is not None:
+        need(pin(raw) == expected, 'Exact complete original bytes/SHA')
+    check(); return raw
+
+
+def sync(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def mkdir(path, check):
+    check(); path = real(path); path.mkdir(mode=0o700); sync(path.parent); check()
+
+
+def put(path, raw, check, cap=4 << 20):
+    check(); path = real(path)
+    need(type(raw) is bytes and len(raw) <= cap, 'Finite complete artifact')
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    try:
+        os.fchmod(fd, 0o600); view = memoryview(raw)
+        while view:
+            check(); count = os.write(fd, view); need(count > 0, 'Write progress'); view = view[count:]
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    sync(path.parent); need(read(path, cap, check) == raw, 'Full durable artifact readback')
+    return pin(raw)
+
+# ===== source/jc_export.py {"bytes": 3057, "sha256": "f14744b10c068b6118c2c51d1fb19bad2958bc1aa14e83c200030e2d73be6561"} =====
+"""One whole original case stream; no checker adapter and no sharding."""
+import io
+from pathlib import Path
+import zipfile
+from jc_io import need, read, put, pin, encoded, parse
+
+CASE_CAP = 114 * 32768
+
+
+def archive_bytes(members):
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, 'w', compression=zipfile.ZIP_STORED) as archive:
+        for name, raw in members:
+            info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100600 << 16
+            archive.writestr(info, raw)
+    body = out.getvalue()
+    need(len(body) <= 4 << 20, 'Whole published ZIP below inherited file hard cap')
+    with zipfile.ZipFile(io.BytesIO(body)) as saved:
+        need(saved.namelist() == [n for n, _ in members], 'Exact whole ZIP namespace and order')
+        for name, raw in members:
+            need(saved.read(name) == raw, 'Every original member CRC/EOF')
+    return body
+
+
+def export_cases(path, output, functional_result, check):
+    path, output = Path(path), Path(output)
+    observed = path.exists()
+    raw = read(path, CASE_CAP, check) if observed else b''
+    complete = functional_result is not None
+    if complete:
+        need(observed and functional_result['passed'] is True
+             and functional_result['complete_cases'] == pin(raw)
+             and 0 < len(raw) <= CASE_CAP and raw.endswith(b'\n'), 'Exact original whole successful stream')
+        rows = raw.splitlines(keepends=True)
+        need(len(rows) == functional_result['full_cases'] == 114, 'All original fixed cases')
+        for i, line in enumerate(rows):
+            check()
+            need(len(line) <= 32768 and parse(line)['case'] == i, 'Whole original row order')
+    # A failed stream is kept byte-for-byte, including a possible partial last
+    # line. observed=False does not manufacture an original empty file.
+    descriptor = {'schema': 'ndu.four-modal-law.original-case-payload.v1',
+                  'original_name': 'EXACT_FOUR_MODAL_CASES.jsonl',
+                  'observed_original_file': observed, 'functional_complete': complete,
+                  'payload': pin(raw), 'original_checker_unmodified': True,
+                  'eof_of_observed_file': True, 'failed_prefix_is_not_full_qualification': not complete}
+    meta = encoded(descriptor)
+    need(len(meta) <= 4096, 'Whole bounded original descriptor')
+    packed = archive_bytes([('CASE_DESCRIPTOR.json', meta), ('EXACT_FOUR_MODAL_CASES.jsonl', raw)])
+    need(len(packed) <= len(raw) + 5120 <= CASE_CAP + 5120 < 4 << 20, 'Exact original full file fits CPU600')
+    saved = put(output / 'CASES_ORIGINAL.zip', packed, check)
+    index = {'schema': 'ndu.four-modal-law.whole-case-transport.v1', 'complete': complete,
+             'all_observed_original_bytes_retained': True, 'logical_stream': pin(raw),
+             'saved_zip': saved, 'descriptor': descriptor, 'eof': True,
+             'failed_prefix_is_not_full_qualification': not complete}
+    return put(output / 'CASE_INDEX.json', encoded(index), check, 128 << 10), index
+
+# ===== saved/READ_COLLECTED.py {"bytes": 22189, "sha256": "489834399350d20da980835e0e762a0f0f7345dee6e9a15fd7a7c56e1ace5ca5"} =====
+"""Saved bytes only; no sampler/checker/reference/cloud/native/model/RNG calls.
+
+Root separately admits the original normal/status/collection and owned release.
+"""
+import time
+STARTED = time.monotonic()
+import os
+import signal
+signal.signal(signal.SIGALRM, lambda *_: os._exit(124))
+signal.setitimer(signal.ITIMER_REAL, max(.001, STARTED + 75 - time.monotonic()))
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+import resource
+import stat
+import sys
+import struct
+import traceback
+import zipfile
+
+DEADLINE = STARTED + 60
+PROFILE = 'ndu.four-modal-law.private-colab.whole-functional.v1'
+CASE_CAP = 114 * 32768
+AUTHOR_MF = {'bytes': 1130, 'sha256': '39dc0208ec7db964b9ae900bc1b5dd6ed64642dcb06af51006abce7e8a20f467'}
+READ_ORIGINALS = {}
+CAPTURE_ACTIVE = True
+PROCESS_PROFILE = {'name': 'private-cpu-process-600-as16g-v1', 'wall_seconds': 600,
+    'cpu_soft_seconds': 550, 'cpu_hard_seconds': 560, 'address_space_bytes': 16 << 30,
+    'file_bytes': 4 << 20, 'nofile': 64, 'core_bytes': 0, 'nice': 15, 'affinity_count': 1,
+    'scope': 'scientific-child-process', 'cgroup_enforced': False,
+    'aggregate_memory_or_CPU_quota_claimed': False}
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def check():
+    if time.monotonic() >= DEADLINE:
+        raise TimeoutError('Fixed saved-read work/closing deadline')
+
+
+def pin(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def parse(raw):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            need(key not in result, 'Unique saved JSON keys'); result[key] = value
+        return result
+    def bad(_):
+        raise ValueError('Finite JSON metadata')
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=bad)
+
+
+def read(path, cap):
+    check(); path = Path(path)
+    need(path.is_absolute() and '..' not in path.parts and all(
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in path.parents), 'Real input parents')
+    before = os.lstat(path)
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and 0 <= before.st_size <= cap,
+         'Bounded complete saved regular file')
+    fields = ('st_dev', 'st_ino', 'st_mode', 'st_nlink', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+    token = lambda s: tuple(getattr(s, k) for k in fields)
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), 'rb') as f:
+        need(token(os.fstat(f.fileno())) == token(before), 'Opened exact saved descriptor')
+        raw = f.read(cap + 1)
+        need(len(raw) == before.st_size and f.read(1) == b'' and
+             token(os.fstat(f.fileno())) == token(before) == token(os.lstat(path)), 'Whole saved EOF/stability')
+    check()
+    if CAPTURE_ACTIVE:
+        old = READ_ORIGINALS.get(str(path))
+        need(old is None or old == raw, 'Every reread original unchanged')
+        READ_ORIGINALS[str(path)] = raw
+        need(len(READ_ORIGINALS) <= 288 and sum(len(x) for x in READ_ORIGINALS.values()) <= 16 << 20,
+             'Full saved source and artifact byte cap')
+    return raw
+
+
+def original_sources(root, expected_sha):
+    raw = read(root / 'SOURCE_MANIFEST.json', 128 << 10)
+    need(pin(raw)['sha256'] == expected_sha, 'Root-pinned full reader/carrier source identity')
+    manifest = parse(raw); wanted = manifest['files']; paths = list(root.rglob('*'))
+    need(len(paths) <= 256 and all(stat.S_ISREG(os.lstat(p).st_mode) or
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in paths), 'Only bounded real source tree')
+    need(set(str(p.relative_to(root)) for p in paths if p.is_file()) ==
+         set(wanted) | {'SOURCE_MANIFEST.json'}, 'All source members, no hidden helper')
+    for name, expected in sorted(wanted.items()):
+        path = Path(name)
+        need(not path.is_absolute() and '..' not in path.parts and str(path) == name,
+             'Safe source member name')
+        need(pin(read(root / name, 4 << 20)) == expected, 'Every source complete original byte')
+    return manifest, pin(raw)
+
+
+def saved_zip(raw, max_members, max_total, member_cap):
+    need(len(raw) >= 22, 'Whole ZIP end record')
+    end = struct.unpack('<4s4H2LH', raw[-22:])
+    need(end[0] == b'PK\x05\x06' and end[1:3] == (0, 0) and end[3] == end[4]
+         and end[7] == 0 and end[5] + end[6] == len(raw) - 22,
+         'Single disk complete ZIP, no comment or trailing bytes')
+    found, cursor = {}, 0
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        rows = z.infolist()
+        need(len(rows) == end[4] <= max_members and sum(r.file_size for r in rows) <= max_total,
+             'Finite complete ZIP member inventory')
+        for row in rows:
+            check(); p = Path(row.filename)
+            need(not p.is_absolute() and '..' not in p.parts and str(p) == row.filename
+                 and row.filename not in found and not row.is_dir()
+                 and stat.S_ISREG(row.external_attr >> 16)
+                 and row.compress_type == zipfile.ZIP_STORED and row.flag_bits == 0
+                 and row.extra == row.comment == b'' and row.header_offset == cursor
+                 and row.file_size == row.compress_size <= member_cap,
+                 'Exact regular ZIP_STORED original, no gap or hidden entry')
+            local = struct.unpack('<4s5H3L2H', raw[cursor:cursor + 30])
+            need(local[0] == b'PK\x03\x04' and local[2] == local[3] == 0
+                 and local[6] == row.CRC and local[7] == local[8] == row.file_size
+                 and local[10] == 0, 'Local header matches complete central original')
+            start = cursor + 30 + local[9]
+            need(raw[cursor + 30:start] == row.filename.encode('ascii'), 'Exact local ZIP name')
+            value = z.read(row)
+            need(len(value) == row.file_size and raw[start:start + row.file_size] == value,
+                 'Every member full CRC/EOF and physical original bytes')
+            found[row.filename] = value; cursor = start + row.file_size
+    need(cursor == end[6], 'All local bytes reach the exact central-directory boundary')
+    return found
+
+
+def inspect(directory, source, source_sha, state_sha, progress):
+    manifest, mf_pin = original_sources(source, source_sha)
+    names = ['CASES_ORIGINAL.zip', 'CASE_INDEX.json', 'FUNCTIONAL_RETURN.json',
+        'CARRIER_SOURCE_BEFORE.json', 'CARRIER_SOURCE_AFTER.json', 'PARENT_EVIDENCE.zip',
+        'EXECUTION_STATE.json', 'hepta-input-attestation.json', 'hepta-process-resources.json']
+    originals = {}; progress['artifact_pins'] = {}
+    for name in names:
+        cap = (4 << 20) if name.endswith('.zip') else (128 << 10)
+        originals[name] = read(directory / name, cap)
+        progress['artifact_pins'][name] = pin(originals[name])
+    need(pin(originals['EXECUTION_STATE.json'])['sha256'] == state_sha, 'Exact root-pinned terminal state')
+    state, index, ret, before, after, att, process = [parse(originals[n]) for n in
+        ['EXECUTION_STATE.json', 'CASE_INDEX.json', 'FUNCTIONAL_RETURN.json',
+         'CARRIER_SOURCE_BEFORE.json', 'CARRIER_SOURCE_AFTER.json',
+         'hepta-input-attestation.json', 'hepta-process-resources.json']]
+    need(state['schema'] == PROFILE + '.state' and before['schema'] == PROFILE + '.source-before'
+         and after['schema'] == PROFILE + '.source-after' and ret['schema'] == PROFILE + '.functional-return',
+         'Explicit independent whole-original profile')
+    identity = {k: att[k] for k in ('job_id', 'payload_sha256', 'endpoint', 'kernel_id', 'session_id')}
+    need(identity == state['identity'] == before['identity'] == after['identity'] == process['identity'],
+         'One actual parent/child/private identity')
+    need(att['schema'] == 'hepta-colab-private-input-attestation-cpu600-v1'
+         and att['all_file_bytes_verified_before_child'] is True
+         and att['all_file_bytes_unchanged_after_child'] is True
+         and att['router_binding']['task_id'] == 'ndu-four-modal-law-colab-29c21622-v1'
+         and process['schema'] == 'hepta-colab-private-process-resource-cpu600-v1',
+         'Real parent before/after byte attestation')
+    need(before['entry'] == after['entry'] == manifest['files']['COLAB_ENTRY.py']
+         and process['code_sha256'] == before['entry']['sha256'] and after['same_as_before'] is True
+         and before['private_inputs'] == after['private_inputs'] and before['candidate_imported'] is False,
+         'Entry and private full source close')
+    need(process['source_imports_before_limits'] is False and process['cgroup_enforced'] is False
+         and process['profile'] == PROCESS_PROFILE
+         and process['actual_rlimits'] == {'CPU': [550, 560], 'AS': [16 << 30, 16 << 30],
+             'FSIZE': [4 << 20, 4 << 20], 'NOFILE': [64, 64], 'CORE': [0, 0]}
+         and len(process['affinity']) == 1 and process['nice'] >= 15, 'Original unchanged CPU600 parent')
+    low = before['lowered_resources']
+    need(low['actual_rlimits'] == {'CPU': [180, 210], 'AS': [256 << 20, 256 << 20],
+         'FSIZE': [4 << 20, 4 << 20], 'NOFILE': [64, 64], 'CORE': [0, 0]}
+         and low['affinity'] == process['affinity'] and low['nice'] == process['nice']
+         and low['work_close_absolute'] == [180, 60, 240] and low['functional_work_wall'] == 120,
+         'Actual narrower execution envelope')
+    need(set(state['outputs']) == set(names) - {'EXECUTION_STATE.json',
+         'hepta-input-attestation.json', 'hepta-process-resources.json'}, 'All original self-indexed outputs')
+    for name, expected in state['outputs'].items():
+        need(name in originals and pin(originals[name]) == expected, 'Every state output original')
+    need(len(originals['PARENT_EVIDENCE.zip']) <= 2 << 20, 'Complete provenance ZIP byte cap')
+    evidence = saved_zip(originals['PARENT_EVIDENCE.zip'], 32, 2 << 20, 128 << 10)
+    private = {n[8:]: b for n, b in evidence.items() if n.startswith('private/')}
+    need({n: pin(b) for n, b in private.items()} == before['private_inputs']
+         == {r['name']: {k: r[k] for k in ('bytes', 'sha256')} for r in att['files']},
+         'Every attested private original recovered')
+    need(sum(len(b) for b in private.values()) == att['total_bytes']
+         and pin(private['SOURCE_MANIFEST.json']) == AUTHOR_MF
+         and evidence['source/COLAB_ENTRY.py'] == read(source / 'COLAB_ENTRY.py', 128 << 10),
+         'Original four-modal manifest and complete entry bytes')
+    mapping = parse(read(source / 'data/PRIVATE_SOURCE_MAPPING.json', 128 << 10))
+    need(set(private) == set(mapping) | {'ROOT_REVIEW.json'} and len(private) <= 16
+         and len(att['files']) == len(private), 'Exact original private count/namespace')
+    obligatory = {'platform/INPUT_BEFORE.original.json', 'platform/PROCESS_BEFORE.original.json',
+                  'LOWERED_RESOURCE.json', 'source/COLAB_ENTRY.py'} | {'private/' + n for n in private}
+    need(obligatory <= set(evidence) <= obligatory | {'functional/RESULT.original.json',
+         'functional/RESULT.partial.json'}, 'All and only complete source/parent/result evidence')
+    for name, relative in mapping.items():
+        need(private[name] == read(source / relative, 128 << 10), 'Every private member to frozen source map')
+    review = parse(private['ROOT_REVIEW.json'])
+    need(review['schema'] == PROFILE + '.root-review' and review['passed'] is True
+         and review['flags'] == {k: True for k in (
+         'original_math_and_checker_reviewed', 'whole_unsharded_cases_reviewed',
+         'complete_saved_moments_reviewed', 'current_owned_profile_reviewed')}
+         and review['carrier_source_manifest'] == mf_pin
+         and review['carrier_entry'] == before['entry']
+         and review['private_sources'] == {n: pin(private[n]) for n in mapping}
+         and review['actual_execution'] is None, 'Explicit root source review identity')
+    author_mf = parse(private['SOURCE_MANIFEST.json'])
+    names_ref = set(author_mf['files']) | {'SOURCE_MANIFEST.json'}
+    need(len(names_ref) == 7 and names_ref <= set(private)
+         and {n: pin(private[n]) for n in names_ref} == review['parent_originals']
+         and all(pin(private[n]) == p for n, p in author_mf['files'].items()),
+         'All seven exact original author bodies and source-only root admission')
+    need(author_mf['schema'] == 'ndu.four-modal.exact-law.source-manifest.v1'
+         and author_mf['status'] == 'FROZEN_PEER_REVIEWED_REFERENCE_SOURCE_ONLY'
+         and author_mf['functional_actual'] is None, 'Reference status is not a fabricated old actual')
+    old_att = parse(evidence['platform/INPUT_BEFORE.original.json'])
+    need(old_att['all_file_bytes_unchanged_after_child'] is None, 'Actual retained before-child attestation')
+    old_att['all_file_bytes_unchanged_after_child'] = True
+    need(old_att == att and parse(evidence['platform/PROCESS_BEFORE.original.json']) == process
+         and parse(evidence['LOWERED_RESOURCE.json']) == low, 'Whole before/final parent joins')
+    need(index['schema'] == 'ndu.four-modal-law.whole-case-transport.v1'
+         and index['eof'] is True and index['all_observed_original_bytes_retained'] is True
+         and index['saved_zip'] == pin(originals['CASES_ORIGINAL.zip']),
+         'Whole unchanged original-case transport')
+    need(len(originals['CASES_ORIGINAL.zip']) <= CASE_CAP + 5120, 'Single whole case artifact cap')
+    cm = saved_zip(originals['CASES_ORIGINAL.zip'], 2, CASE_CAP + 4096, CASE_CAP)
+    need(list(cm) == ['CASE_DESCRIPTOR.json', 'EXACT_FOUR_MODAL_CASES.jsonl']
+         and len(cm['CASE_DESCRIPTOR.json']) <= 4096, 'All and only original whole case payload')
+    descriptor = parse(cm['CASE_DESCRIPTOR.json'])
+    logical = cm['EXACT_FOUR_MODAL_CASES.jsonl']
+    need(descriptor == index['descriptor'] and descriptor == {
+         'schema': 'ndu.four-modal-law.original-case-payload.v1',
+         'original_name': 'EXACT_FOUR_MODAL_CASES.jsonl',
+         'observed_original_file': descriptor['observed_original_file'],
+         'functional_complete': index['complete'], 'payload': pin(logical),
+         'original_checker_unmodified': True, 'eof_of_observed_file': True,
+         'failed_prefix_is_not_full_qualification': not index['complete']}
+         and type(descriptor['observed_original_file']) is bool
+         and index['logical_stream'] == pin(logical)
+         and len(logical) <= CASE_CAP
+         and (descriptor['observed_original_file'] or logical == b''),
+         'Full original bytes, actual presence and failure-prefix identity')
+    progress['logical_case_stream'] = pin(logical)
+    detail = None
+    qualified = state['passed'] is True
+    if qualified:
+        need(state['primary_error'] is None and state['preservation_errors'] == []
+             and state['functional_call_attempts'] == 1 and state['returned'] is True
+             and ret['attempted'] is True and ret['returned'] is True and ret['functional_passed'] is True
+             and ret['error'] is None and index['complete'] is True
+             and index['failed_prefix_is_not_full_qualification'] is False
+             and descriptor['observed_original_file'] is True
+             and ret['logical_case_file'] == 'EXACT_FOUR_MODAL_CASES.jsonl'
+             and ret['original_checker_unmodified'] is True
+             and ret['physical_output_is_explicitly_sharded'] is False, 'A real complete qualification')
+        expected_loaded = {n[:-3]: pin(private[n]) for n in ('jc_budget.py', 'jc_io.py', 'jc_export.py', 'four_modal_law.py', 'check_four_modal_law.py')}
+        need(after['loaded_private_modules'] == expected_loaded, 'Every used private module original')
+        result = ret['return']; original = evidence['functional/RESULT.original.json']
+        need(pin(original) == ret['original_result'] and parse(original) == result
+             and result['passed'] is True and result['complete_cases'] == pin(logical), 'Original result all bytes')
+        need('jc_saved_moments' not in sys.modules and 'jc_io' not in sys.modules,
+             'Fresh saved-only helper namespace')
+        sys.path[:0] = [str(source / 'saved'), str(source / 'source')]
+        import jc_saved_moments as moments
+        import jc_io
+        for module, relative in [(moments, 'saved/jc_saved_moments.py'), (jc_io, 'source/jc_io.py')]:
+            need(Path(module.__file__).absolute() == source / relative
+                 and pin(read(source / relative, 128 << 10)) == manifest['files'][relative],
+                 'Exact pinned saved-only helper, no reference import')
+        detail = moments.cases(logical, result, check, progress)
+        need(not {'four_modal_law', 'check_four_modal_law'}.intersection(sys.modules),
+             'No producer math or checker loaded during saved consumption')
+    else:
+        need(ret['functional_passed'] is False or state['preservation_errors'],
+             'Failed outer or functional result remains failed')
+    _, after_mf = original_sources(source, source_sha)
+    need(after_mf == mf_pin, 'Full saved-reader source before/after')
+    return {'schema': PROFILE + '.saved-byte-readback', 'passed': qualified,
+            'saved_transport_verified': True, 'functional_qualification_complete': qualified,
+            'artifact_count': len(names), 'source_manifest': mf_pin,
+            'logical_stream': pin(logical), 'actual_identity': identity,
+            'case_count': len(logical.splitlines()) if qualified else None, 'saved_integer_relations': detail,
+            'normal_status_owned_release_root_admission': None,
+            'sampler_checker_or_reference_calls': 0, 'new_random_draws': 0,
+            'HIA_execution': False, 'empirical_frequency_claim': False}
+
+
+def main():
+    global DEADLINE, CAPTURE_ACTIVE
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--artifacts', required=True); parser.add_argument('--source', required=True)
+    parser.add_argument('--source-manifest-sha256', required=True); parser.add_argument('--state-sha256', required=True)
+    parser.add_argument('--output', required=True); args = parser.parse_args()
+    os.umask(0o077)
+    resource.setrlimit(resource.RLIMIT_CPU, (60, 75))
+    resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (32 << 20, 32 << 20))
+    resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    allowed = sorted(os.sched_getaffinity(0)); need(allowed, 'Saved-reader allowed CPU')
+    os.sched_setaffinity(0, {allowed[0]})
+    if os.nice(0) < 15: os.nice(15 - os.nice(0))
+    out = Path(args.output).absolute()
+    need(not out.exists() and out.parent.resolve(strict=True) == out.parent, 'New saved-only output')
+    out.mkdir(mode=0o700)
+    fd = os.open(out.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try: os.fsync(fd)
+    finally: os.close(fd)
+    progress = {}; result = None; error = None; preservation_errors = []; archive_pin = None
+    try:
+        result = inspect(Path(args.artifacts).absolute(), Path(args.source).absolute(),
+                         args.source_manifest_sha256, args.state_sha256, progress)
+    except BaseException as exc:
+        error = {'type': type(exc).__name__, 'message': str(exc), 'traceback': traceback.format_exc()}
+    finally:
+        DEADLINE = min(STARTED + 75, time.monotonic() + 15)
+        signal.setitimer(signal.ITIMER_REAL, max(.001, DEADLINE - time.monotonic()))
+        CAPTURE_ACTIVE = False
+        try:
+            check(); members = {}; index = {}
+            for i, (path, raw) in enumerate(sorted(READ_ORIGINALS.items())):
+                check(); name = 'originals/' + format(i, '04d') + '.bin'
+                members[name] = raw; index[name] = {'path': path, **pin(raw)}
+            members['INDEX.json'] = (json.dumps({'schema': PROFILE + '.read-input-index', 'files': index},
+                                      sort_keys=True, indent=2) + '\n').encode()
+            memory = io.BytesIO()
+            with zipfile.ZipFile(memory, 'w', compression=zipfile.ZIP_STORED) as z:
+                for name, raw in members.items():
+                    check(); zi = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+                    zi.create_system = 3; zi.external_attr = 0o100600 << 16; z.writestr(zi, raw)
+            raw = memory.getvalue(); need(len(raw) <= 20 << 20, 'Complete saved input-prefix archive cap')
+            need(saved_zip(raw, 289, 17 << 20, 4 << 20) == members, 'Every saved input/archive member CRC/EOF')
+            with (out / 'READ_ORIGINALS.zip').open('xb') as f:
+                f.write(raw); f.flush(); os.fsync(f.fileno())
+            fd = os.open(out, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            try: os.fsync(fd)
+            finally: os.close(fd)
+            need(read(out / 'READ_ORIGINALS.zip', 20 << 20) == raw, 'Whole input archive durable readback')
+            archive_pin = pin(raw)
+        except BaseException as exc:
+            preservation_errors.append({'phase': 'read-originals', 'type': type(exc).__name__, 'message': str(exc)})
+        passed = error is None and result is not None and result['passed'] and not preservation_errors
+        body = (json.dumps({'passed': passed, 'error': error, 'result': result,
+                'complete_read_prefix': progress, 'read_originals': archive_pin,
+                'preservation_errors': preservation_errors, 'wall_seconds': time.monotonic() - STARTED,
+                'no_new_reference_checker_or_science_calls': True,
+                'root_normal_collection_owned_release_admission': None}, sort_keys=True, indent=2) + '\n').encode()
+        check(); need(len(body) <= 4 << 20, 'Complete bounded saved report')
+        path = out / 'RESULT.json'
+        with path.open('xb') as f:
+            f.write(body); f.flush(); os.fsync(f.fileno())
+        fd = os.open(out, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try: os.fsync(fd)
+        finally: os.close(fd)
+        need(read(path, 4 << 20) == body, 'Saved report full durable readback')
+        check(); print(json.dumps({'passed': passed, 'result': pin(body), 'read_originals': archive_pin},
+                                  sort_keys=True), flush=True)
+        check(); os._exit(0 if passed else 1)
+
+
+if __name__ == '__main__':
+    main()
+
+# ===== saved/jc_saved_moments.py {"bytes": 11032, "sha256": "45feef1508efab24239d086c02a7415c790889428f3a343ec922fe1a2b3a1acc"} =====
+"""Original complete saved 16-moment/64-derivative equations; no reference imports."""
+import re
+import jc_io as H
+
+# Independent saved 16-moment basis, never the producer probability polynomial.
+from fractions import Fraction as F
+
+DEN=1<<340
+ATOMS=tuple(tuple((i//(2**(3-j)))%2 for j in range(4)) for i in range(16))
+PAIRS=((0,1),(0,2),(0,3),(1,2),(1,3),(2,3))
+COEFF=(-8,-1,-1,-1,-1,-1)
+
+def number(value,bits):
+    H.need(type(value) is str and re.fullmatch('0|[1-9][0-9]{0,103}',value) is not None,
+           'Canonical bounded saved unsigned decimal')
+    n=int(value);H.need(0<=n<1<<bits,'Saved unsigned integer bit cap');return n
+
+def rational(value):
+    H.need(type(value) is str and re.fullmatch('-?(0|[1-9][0-9]{0,199})(/[1-9][0-9]{0,199})?',value) is not None,
+           'Canonical signed rational text')
+    fields=value.split('/');n=int(fields[0]);d=1 if len(fields)==1 else int(fields[1])
+    H.need(abs(n).bit_length()<=1024 and d.bit_length()<=1024,'Saved rational word cap')
+    r=F(n,d);H.need(str(r)==value,'Original reduced rational ABI');return r
+
+def grid(rawhex):
+    H.need(type(rawhex) is str and re.fullmatch('[0-9a-f]{16}',rawhex) is not None,'Whole probability word')
+    bits=int.from_bytes(bytes.fromhex(rawhex),'little')
+    H.need(0x3fb0000000000000<=bits<=0x3fee000000000000,'Positive bounded binary64 order')
+    # Independent exponent-bin multiplication, not the reference decoder call.
+    factor=8 if bits>=0x3fe0000000000000 else 4 if bits>=0x3fd0000000000000 else 2 if bits>=0x3fc0000000000000 else 1
+    return ((bits&((1<<52)-1))|(1<<52))*factor
+
+def law(record,check):
+    H.need(set(record)=={'schema','modalities','input_f64le','grid_decimal','atoms','pair_indices',
+        'coefficient_numerators','coefficient_denominator','denominator_bits','weights_decimal',
+        'threshold_u64le_hex','original_text_audio_marginal_preserved','randomness_created',
+        'physical_transition_executed','full_multimodal_training_claim','HIA_execution_claim'},
+        'Whole original four-modality descriptor schema')
+    H.need(record['schema']=='ndu.four-modal-joint-law.ta-preserving.v1'
+        and record['modalities']==['text','audio','image','video']
+        and record['atoms']==[list(a) for a in ATOMS]
+        and all(type(bit) is int for atom in record['atoms'] for bit in atom)
+        and record['pair_indices']==[list(p) for p in PAIRS]
+        and all(type(j) is int for pair in record['pair_indices'] for j in pair)
+        and record['coefficient_numerators']==list(COEFF) and record['coefficient_denominator']==16
+        and record['denominator_bits']==340 and record['original_text_audio_marginal_preserved'] is True
+        and all(record[k] is False for k in ('randomness_created','physical_transition_executed',
+            'full_multimodal_training_claim','HIA_execution_claim')),'Exact finite scope and modal order')
+    H.need(type(record['input_f64le']) is list and type(record['grid_decimal']) is list
+        and len(record['input_f64le'])==len(record['grid_decimal'])==4,'Four original input words')
+    g=tuple(number(s,57) for s in record['grid_decimal'])
+    H.need(g==tuple(grid(s) for s in record['input_f64le']),'Complete original word to grid identity')
+    u=tuple(F(n,1<<56) for n in g);var=tuple(x*(1-x) for x in u)
+    H.need(type(record['weights_decimal']) is list and len(record['weights_decimal'])==16,'Sixteen saved masses')
+    w=tuple(number(s,340) for s in record['weights_decimal'])
+    H.need(min(w)>0 and sum(w)==DEN and min(w)*268435456>=1171*DEN,
+           'Exact total and complete positive support lower bound')
+    t=tuple(sum(w[:i]) for i in range(1,16))
+    limbs=[[format((x//(1<<(64*i)))% (1<<64),'016x') for i in range(6)] for x in t]
+    H.need(record['threshold_u64le_hex']==limbs,'All fifteen cumulative thresholds and all six limbs')
+    for j in range(4):
+        H.need(sum(v for a,v in zip(ATOMS,w) if a[j])==g[j]*(1<<284),'Each exact saved marginal')
+    basis=[[F(1) for a in ATOMS]]
+    for mask in range(1,16):
+        check();j=next(j for j in range(4) if mask&(1<<j));prev=mask^(1<<j)
+        basis.append([basis[prev][i]*(a[j]-u[j]) for i,a in enumerate(ATOMS)])
+    moments=[];expected=[F(0)]*16;expected[0]=F(1)
+    for (a,b),c in zip(PAIRS,COEFF):expected[(1<<a)|(1<<b)]=F(c,16)*var[a]*var[b]
+    for mask in range(16):
+        check();m=sum((v*z for v,z in zip(w,basis[mask])),F(0))/DEN
+        H.need(m==expected[mask],'Saved complete centered moment '+str(mask));moments.append(m)
+    for (a,b),c in zip(PAIRS,COEFF):
+        # Complete pair marginals reconstructed from their already joined moments.
+        joint11=u[a]*u[b]+expected[(1<<a)|(1<<b)]
+        want=(1-u[a]-u[b]+joint11,u[b]-joint11,u[a]-joint11,joint11)
+        actual=tuple(F(sum(v for atom,v in zip(ATOMS,w) if (atom[a],atom[b])==pair),DEN)
+                     for pair in ((0,0),(0,1),(1,0),(1,1)))
+        H.need(actual==want,'Every complete pair marginal; original TA included')
+    return t,w,u,var,basis,moments
+
+def derivative_rows(raw,u,var,basis,moments,check):
+    H.need(type(raw) is list and len(raw)==4 and all(type(row) is list and len(row)==16 for row in raw),
+           'All four saved derivative rows')
+    for j,texts in enumerate(raw):
+        d=tuple(rational(v) for v in texts)
+        for mask in range(16):
+            check();target=F(0)
+            for (a,b),c in zip(PAIRS,COEFF):
+                if mask==((1<<a)|(1<<b)):
+                    if j==a:target=F(c,16)*(1-2*u[a])*var[b]
+                    elif j==b:target=F(c,16)*var[a]*(1-2*u[b])
+            if mask&(1<<j):target+=moments[mask^(1<<j)]
+            actual=sum((v*z for v,z in zip(d,basis[mask])),F(0))
+            H.need(actual==target,'Complete saved derivative moment '+str((j,mask)))
+
+def case_family(words):
+    canonical={'000000000000b03f','000000000000e03f','000000000000ee3f'}
+    if all(w in canonical for w in words):return ('grid',tuple(words))
+    near='010000000000b03f'
+    if words==[near]*4:return ('near',)
+    base=['000000000000c03f','000000000000d03f','000000000000e03f','000000000000e83f']
+    changed=[j for j in range(4) if words[j]!=base[j]]
+    H.need(len(changed)==1,'Each remaining original case changes exactly one base coordinate')
+    j=changed[0];v=int.from_bytes(bytes.fromhex(words[j]),'little');e=v//(1<<52);m=v% (1<<52)
+    H.need(e in (1019,1020,1021,1022) and m in (1,(1<<51)-1),'Whole fixed exponent/mantissa family')
+    return ('vary',j,e,m)
+
+def cases(raw,result,check,progress):
+    H.need(set(result)=={'schema','passed','full_cases','exact_assertions','complete_cases',
+        'invalid_words_rejected','worst_case','wall_seconds','new_random_draws','model_native_codec_target_calls',
+        'HIA_execution','four_modal_training_execution','global_W_optimality_claim'},'Full original result schema')
+    H.need(result['schema']=='ndu.four-modal-joint-law.functional-result.v1' and result['passed'] is True
+        and type(result['full_cases']) is int and result['full_cases']==114
+        and type(result['exact_assertions']) is int and result['exact_assertions']==178*114+9
+        and type(result['new_random_draws']) is int and type(result['model_native_codec_target_calls']) is int
+        and result['new_random_draws']==result['model_native_codec_target_calls']==0
+        and type(result['wall_seconds']) in (int,float) and 0<=result['wall_seconds']<=120
+        and all(result[k] is False for k in ('HIA_execution','four_modal_training_execution','global_W_optimality_claim')),
+        'Actual fixed checker count and no broader execution claim')
+    H.need(result['complete_cases']==H.pin(raw) and len(raw)<=3735552 and raw.endswith(b'\n'),
+           'Full original cases byte stream and EOF')
+    rows=raw.splitlines(keepends=True);H.need(len(rows)==114,'All original functional cases')
+    seen=set();families=set();previous=None;counts={'grid':0,'near':0,'vary':0};worst=None
+    for i,line in enumerate(rows):
+        check();progress['current_case_original_hex']=line.hex()
+        H.need(0<len(line)<=32768 and line.endswith(b'\n'),'Whole bounded original row')
+        row=H.parse(line)
+        H.need(set(row)=={'case','law','exact_derivative_rows','boundary_classifications'}
+            and type(row['case']) is int and row['case']==i,'Complete contiguous original row identity')
+        t,w,u,var,basis,moments=law(row['law'],check)
+        derivative_rows(row['exact_derivative_rows'],u,var,basis,moments,check)
+        words=row['law']['input_f64le'];ordered=tuple(bytes.fromhex(x) for x in words)
+        H.need(ordered not in seen and (previous is None or previous<ordered),'Original sorted tuple-of-bytes input order')
+        seen.add(ordered);previous=ordered;family=case_family(words)
+        H.need(family not in families,'Each original input-family member once');families.add(family);counts[family[0]]+=1
+        points={0,DEN-1}
+        for x in t:points.update((x-1,x,x+1))
+        H.need(len(points)==47,'All nonoverlapping exact threshold boundaries')
+        saved=row['boundary_classifications']
+        H.need(type(saved) is list and len(saved)==47 and all(type(v) is dict and set(v)=={'R','atom'}
+            and type(v['atom']) is int for v in saved),'Full saved boundary table')
+        H.need(saved==[{'R':str(x),'atom':sum(x>=a for a in t)} for x in sorted(points)],
+               'Saved half-open CDF identity, including endpoints')
+        if family==('near',):worst=row['law'];H.need(all(x&1 for x in w),'All actual worst-case numerators odd')
+        progress['completed_cases']=i+1
+    H.need(counts=={'grid':81,'near':1,'vary':32},'Complete 3^4+1+4x4x2 input coverage without regenerating laws')
+    H.need(result['worst_case']==worst and worst is not None,'Worst-case report is the same actual saved law')
+    rejected=result['invalid_words_rejected']
+    fixed=['','00'*7,'00'*9,'0000000000000000','0000000000000080','000000000000f0bf',
+           '000000000000f03f','000000000000f07f','000000000000f0ff']
+    H.need(type(rejected) is list and len(rejected)==10 and rejected[:9]==fixed
+        and type(rejected[9]) is str and re.fullmatch('[0-9a-f]{16}',rejected[9]) is not None,'All original invalid-word outcomes')
+    nan=int.from_bytes(bytes.fromhex(rejected[9]),'little')
+    H.need((nan//(1<<52))%2048==2047 and nan% (1<<52)!=0,'Final original invalid word is NaN')
+    progress.pop('current_case_original_hex',None)
+    return {'full_cases':114,'case_families':counts,'cases':H.pin(raw),'original_exact_assertions':result['exact_assertions'],
+        'saved_weight_words':16*114,'saved_threshold_words':15*6*114,'saved_boundary_rows':47*114,
+        'centered_moment_equations':16*114,'derivative_moment_equations':4*16*114,
+        'complete_pair_marginal_cells':6*4*114,'sampler_checker_or_reference_calls':0,
+        'new_probability_polynomials':0,'new_derivative_endpoints_or_FD':0,
+        'centered_basis_uniquely_identifies_saved_law_and_derivatives':True,
+        'negative_outcomes_joined_to_original_function_not_reexecuted':True}
+
+
+# ===== provenance/reference/four_modal_law.py {"bytes": 6310, "sha256": "50b2ac1171f4e9f2ab2df3126ba889e9c85776c77074c84b60f5585975061e93"} =====
+"""Exact four-modality joint event law; source-only until separately executed.
+
+The text/audio two-coordinate marginal is exactly the original kappa=-1/2
+law. The five additional pair coefficients are -1/16. This module supplies
+integer probabilities and deterministic classification, not a learned actor,
+physical transition, entropy source, or HIA implementation.
+"""
+from dataclasses import dataclass
+
+MODALITIES = ('text', 'audio', 'image', 'video')
+PAIRS = ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3))
+COEFFICIENT_NUMERATORS = (-8, -1, -1, -1, -1, -1)
+COEFFICIENT_DENOMINATOR = 16
+M = 1 << 56
+LOW = 1 << 52
+HIGH = 15 << 52
+DENOMINATOR_BITS = 340
+DENOMINATOR = 1 << DENOMINATOR_BITS
+MASK64 = (1 << 64) - 1
+# Lexicographic bit order: text first, then audio, image, video.
+ATOMS = tuple(tuple((index >> (3-j)) & 1 for j in range(4)) for index in range(16))
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def decode_word(word):
+    require(type(word) is bytes and len(word) == 8, 'One complete binary64 little-endian word')
+    bits = int.from_bytes(word, 'little')
+    exponent = (bits >> 52) & 0x7ff
+    require(bits >> 63 == 0 and 1019 <= exponent <= 1022, 'Positive bounded probability exponent')
+    m = ((1 << 52) | (bits & ((1 << 52)-1))) << (exponent-1019)
+    require(LOW <= m <= HIGH, 'Probability in [1/16,15/16]')
+    return m
+
+
+def limbs384(value):
+    require(type(value) is int and 0 <= value < (1 << 384), 'Unsigned 384-bit integer')
+    return tuple((value >> (64*j)) & MASK64 for j in range(6))
+
+
+def words384(words):
+    require(type(words) is tuple and len(words) == 6
+            and all(type(x) is int and 0 <= x <= MASK64 for x in words), 'Six unsigned 64-bit words')
+    return sum(x << (64*j) for j, x in enumerate(words))
+
+
+def less384(left, right):
+    require(type(left) is tuple and type(right) is tuple and len(left) == len(right) == 6,
+            'Six-limb comparison operands')
+    require(all(type(x) is int and 0 <= x <= MASK64 for x in left+right), 'Unsigned comparison limbs')
+    for j in (5, 4, 3, 2, 1, 0):
+        if left[j] != right[j]:
+            return left[j] < right[j]
+    return False
+
+
+def _integer_weights(grid):
+    require(type(grid) is tuple and len(grid) == 4
+            and all(type(x) is int and LOW <= x <= HIGH for x in grid), 'Four admitted integer grid points')
+    result = []
+    for atom in ATOMS:
+        base = 1
+        centered = []
+        for bit, m in zip(atom, grid):
+            base *= m if bit else M-m
+            centered.append(bit*M-m)
+        correction = 16*M*M
+        for (i, j), coefficient in zip(PAIRS, COEFFICIENT_NUMERATORS):
+            correction += coefficient*centered[i]*centered[j]
+        require(0 < correction < (1 << 117), 'Positive signed-128 correction bound')
+        weight = base*correction
+        require(0 < weight < DENOMINATOR, 'Strict atom probability support')
+        result.append(weight)
+    weights = tuple(result)
+    require(sum(weights) == DENOMINATOR, 'Exact total probability')
+    for j in range(4):
+        require(sum(w for atom, w in zip(ATOMS, weights) if atom[j]) == grid[j]*(1 << 284),
+                'Exact single-modality marginal')
+    return weights
+
+
+@dataclass(frozen=True)
+class FourModalLaw:
+    input_words: tuple
+    grid: tuple
+    weights: tuple
+    thresholds: tuple
+
+    def check(self):
+        require(type(self.input_words) is tuple and len(self.input_words) == 4, 'Four original words')
+        require(type(self.grid) is tuple and len(self.grid) == 4
+                and all(type(x) is int for x in self.grid), 'Exact integer grid fields')
+        require(tuple(decode_word(w) for w in self.input_words) == self.grid, 'Original-word/grid identity')
+        expected = _integer_weights(self.grid)
+        require(type(self.weights) is tuple and all(type(w) is int for w in self.weights)
+                and self.weights == expected, 'Exact complete integer weights')
+        total = 0
+        thresholds = []
+        for w in expected[:-1]:
+            total += w
+            thresholds.append(limbs384(total))
+        require(type(self.thresholds) is tuple and self.thresholds == tuple(thresholds), 'Exact 15 thresholds')
+        # Reject equality tricks from Python numeric subtypes in stored limbs.
+        for row in self.thresholds:
+            words384(row)
+        return self
+
+
+def from_words(input_words):
+    require(type(input_words) is tuple and len(input_words) == 4, 'Four ordered probability words')
+    grid = tuple(decode_word(w) for w in input_words)
+    weights = _integer_weights(grid)
+    total = 0
+    thresholds = []
+    for w in weights[:-1]:
+        total += w
+        thresholds.append(limbs384(total))
+    return FourModalLaw(input_words, grid, weights, tuple(thresholds)).check()
+
+
+def classify_uniform340(law, integer):
+    require(type(law) is FourModalLaw, 'Exact four-modality law')
+    law.check()
+    require(type(integer) is int and 0 <= integer < DENOMINATOR, 'A supplied bounded 340-bit integer')
+    value = limbs384(integer)
+    for j, threshold in enumerate(law.thresholds):
+        if less384(value, threshold):
+            return j
+    return 15
+
+
+def classify_six_words(law, words):
+    # The tuple must be jointly uniform conditional on visible history and
+    # current law; six separately uniform marginals are not enough.
+    return classify_uniform340(law, words384(words) & (DENOMINATOR-1))
+
+
+def descriptor(law):
+    law.check()
+    return {'schema': 'ndu.four-modal-joint-law.ta-preserving.v1',
+            'modalities': MODALITIES, 'input_f64le': tuple(w.hex() for w in law.input_words),
+            'grid_decimal': tuple(str(x) for x in law.grid), 'atoms': ATOMS,
+            'pair_indices': PAIRS, 'coefficient_numerators': COEFFICIENT_NUMERATORS,
+            'coefficient_denominator': COEFFICIENT_DENOMINATOR,
+            'denominator_bits': DENOMINATOR_BITS,
+            'weights_decimal': tuple(str(w) for w in law.weights),
+            'threshold_u64le_hex': tuple(tuple(format(x, '016x') for x in row) for row in law.thresholds),
+            'original_text_audio_marginal_preserved': True,
+            'randomness_created': False, 'physical_transition_executed': False,
+            'full_multimodal_training_claim': False, 'HIA_execution_claim': False}
+
+# ===== provenance/reference/check_four_modal_law.py {"bytes": 9247, "sha256": "e4403c05470232f5d2cdeb2a220c3f597d951b359ae5bc0e4a745b5724d2fd08"} =====
+"""Bounded independent rational oracle; this file does not auto-execute.
+
+Derivative references use exact three-point differences of the degree-two
+coordinate polynomial, independently of the displayed analytic derivative.
+"""
+from fractions import Fraction as F
+from pathlib import Path
+import hashlib
+import itertools
+import json
+import os
+import struct
+import time
+import four_modal_law as K
+
+
+def reference(probabilities):
+    if type(probabilities) is not tuple or len(probabilities) != 4:
+        raise ValueError('Four reference probabilities')
+    if not all(F(1, 16) <= u <= F(15, 16) for u in probabilities):
+        raise ValueError('Reference probability support')
+    coeff = {(0, 1): -F(1, 2), (0, 2): -F(1, 16), (0, 3): -F(1, 16),
+             (1, 2): -F(1, 16), (1, 3): -F(1, 16), (2, 3): -F(1, 16)}
+    masses, bases, zs = [], [], []
+    for atom in itertools.product((0, 1), repeat=4):
+        base = F(1)
+        z = tuple(F(bit)-u for bit, u in zip(atom, probabilities))
+        for bit, u in zip(atom, probabilities):
+            base *= u if bit else 1-u
+        masses.append(base*(1+sum(c*z[i]*z[j] for (i, j), c in coeff.items())))
+        bases.append(base)
+        zs.append(z)
+    return tuple(masses), tuple(bases), tuple(zs), coeff
+
+
+def input_cases():
+    encode = lambda x: struct.pack('<d', x)
+    cases = set(itertools.product(tuple(encode(x) for x in (1/16, 1/2, 15/16)), repeat=4))
+    near = (int.from_bytes(encode(1/16), 'little')+1).to_bytes(8, 'little')
+    cases.add((near,)*4)
+    base = (encode(1/8), encode(1/4), encode(1/2), encode(3/4))
+    for coordinate in range(4):
+        for exponent in range(1019, 1023):
+            for mantissa in (1, (1 << 51)-1):
+                row = list(base)
+                row[coordinate] = ((exponent << 52) | mantissa).to_bytes(8, 'little')
+                cases.add(tuple(row))
+    return tuple(sorted(cases))
+
+
+def run(output):
+    output = Path(output)
+    if output.exists():
+        raise ValueError('Create-only output directory')
+    output.mkdir(parents=False)
+    started = time.monotonic()
+    assertions = 0
+    cases = input_cases()
+    if len(cases) > 114:
+        raise ValueError('81+1+32 fixed input-case cap')
+    digest = hashlib.sha256()
+    complete_bytes = 0
+    output_file = output/'EXACT_FOUR_MODAL_CASES.jsonl'
+
+    def check(condition, label):
+        nonlocal assertions
+        assertions += 1
+        if not condition:
+            raise AssertionError(label)
+
+    with output_file.open('xb') as stream:
+        for case, words in enumerate(cases):
+            if time.monotonic()-started >= 120:
+                raise TimeoutError('Full functional work wall cap')
+            law = K.from_words(words)
+            u = tuple(F.from_float(struct.unpack('<d', w)[0]) for w in words)
+            masses, bases, centered, coefficients = reference(u)
+            check(tuple(F(m, K.M) for m in law.grid) == u, 'Four original-word decodings')
+            check(tuple(F(w, K.DENOMINATOR) for w in law.weights) == masses, 'Independent centered-product law')
+            check(sum(masses) == 1 and min(masses) >= F(1171, 268435456), 'Total and full positive support')
+            for j in range(4):
+                check(sum(p for atom, p in zip(K.ATOMS, masses) if atom[j]) == u[j], 'Single-coordinate marginal')
+            for (i, j), coefficient in coefficients.items():
+                actual = tuple(sum(p for atom, p in zip(K.ATOMS, masses) if (atom[i], atom[j]) == pair)
+                               for pair in itertools.product((0, 1), repeat=2))
+                c = coefficient*u[i]*(1-u[i])*u[j]*(1-u[j])
+                expected = ((1-u[i])*(1-u[j])+c, (1-u[i])*u[j]-c,
+                            u[i]*(1-u[j])-c, u[i]*u[j]+c)
+                check(actual == expected, 'Whole exact pair marginal')
+            delta = F(1, 1 << 60)
+            derivative_rows = []
+            for j in range(4):
+                direction = 1 if u[j] == F(1, 16) else -1 if u[j] == F(15, 16) else 0
+                if direction:
+                    first, second = list(u), list(u)
+                    first[j] += direction*delta
+                    second[j] += direction*2*delta
+                    p1 = reference(tuple(first))[0]
+                    p2 = reference(tuple(second))[0]
+                    independent = tuple(direction*(-3*p0+4*a-b)/(2*delta)
+                                        for p0, a, b in zip(masses, p1, p2))
+                else:
+                    left, right = list(u), list(u)
+                    left[j] -= delta
+                    right[j] += delta
+                    pl = reference(tuple(left))[0]
+                    pr = reference(tuple(right))[0]
+                    independent = tuple((b-a)/(2*delta) for a, b in zip(pl, pr))
+                derived = []
+                for p, base, z in zip(masses, bases, centered):
+                    dq = -sum(coefficient*z[b if a == j else a]
+                              for (a, b), coefficient in coefficients.items() if j in (a, b))
+                    derived.append(p*z[j]/(u[j]*(1-u[j]))+base*dq)
+                derived = tuple(derived)
+                check(derived == independent, 'Analytic derivative versus exact quadratic difference')
+                check(sum(derived) == 0, 'Derivative of total mass')
+                for k in range(4):
+                    check(sum(d for atom, d in zip(K.ATOMS, derived) if atom[k]) == int(j == k),
+                          'Derivative of each original marginal')
+                derivative_rows.append(tuple(str(x) for x in derived))
+            thresholds = tuple(sum(law.weights[:i]) for i in range(1, 16))
+            points = {0, K.DENOMINATOR-1}
+            for threshold in thresholds:
+                points.update((threshold-1, threshold, threshold+1))
+            classified = []
+            for integer in sorted(points):
+                expected = sum(integer >= t for t in thresholds)
+                check(K.classify_uniform340(law, integer) == expected, 'Exact threshold boundary')
+                words_r = K.limbs384(integer)
+                check(K.classify_six_words(law, words_r) == expected, 'Six-word classification')
+                high = words_r[:-1]+(words_r[-1] | (((1 << 44)-1) << 20),)
+                check(K.classify_six_words(law, high) == expected, 'All 44 discarded high bits')
+                classified.append({'R': str(integer), 'atom': expected})
+            record = {'case': case, 'law': K.descriptor(law), 'exact_derivative_rows': derivative_rows,
+                      'boundary_classifications': classified}
+            raw = (json.dumps(record, sort_keys=True, separators=(',', ':'))+'\n').encode()
+            if len(raw) > 32768 or complete_bytes+len(raw) > 114*32768:
+                raise ValueError('Full 3,735,552-byte output cap; preserve complete prior prefix')
+            stream.write(raw)
+            digest.update(raw)
+            complete_bytes += len(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+    near = (int.from_bytes(struct.pack('<d', 1/16), 'little')+1).to_bytes(8, 'little')
+    worst = K.from_words((near,)*4)
+    check(all(w & 1 for w in worst.weights), 'All 16 worst-case weights odd')
+    check(all(F(w, K.DENOMINATOR).denominator == K.DENOMINATOR for w in worst.weights),
+          'Worst-case minimal denominator 2^340')
+    rejected = []
+    for raw in (b'', b'\x00'*7, b'\x00'*9)+tuple(struct.pack('<d', v) for v in
+             (0.0, -0.0, -1.0, 1.0, float('inf'), -float('inf'), float('nan'))):
+        try:
+            K.decode_word(raw)
+        except ValueError:
+            rejected.append(raw.hex())
+        else:
+            raise AssertionError('Invalid word accepted')
+    for bad in (-1, K.DENOMINATOR, True, 0.0):
+        try:
+            K.classify_uniform340(worst, bad)
+        except ValueError:
+            assertions += 1
+        else:
+            raise AssertionError('Invalid random input accepted')
+    for left, right in (((-1, 0, 0, 0, 0, 1), (0, 0, 0, 0, 0, 0)),
+                        ((0, 0, 0, 0, 0, 0), (True, 0, 0, 0, 0, 1))):
+        try:
+            K.less384(left, right)
+        except ValueError:
+            assertions += 1
+        else:
+            raise AssertionError('Unvisited invalid lower limb accepted')
+    check(output_file.stat().st_size == complete_bytes
+          and hashlib.sha256(output_file.read_bytes()).hexdigest() == digest.hexdigest(), 'Full case readback')
+    report = {'schema': 'ndu.four-modal-joint-law.functional-result.v1', 'passed': True,
+              'full_cases': len(cases), 'exact_assertions': assertions,
+              'complete_cases': {'bytes': complete_bytes, 'sha256': digest.hexdigest()},
+              'invalid_words_rejected': rejected, 'worst_case': K.descriptor(worst),
+              'wall_seconds': time.monotonic()-started, 'new_random_draws': 0,
+              'model_native_codec_target_calls': 0, 'HIA_execution': False,
+              'four_modal_training_execution': False, 'global_W_optimality_claim': False}
+    raw = (json.dumps(report, sort_keys=True, indent=2)+'\n').encode()
+    with (output/'RESULT.json').open('xb') as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    return report
+
+# ===== external INSTALL_SOURCE.py =====
+"""Create-only bounded source/AST installation. Never import a candidate."""
+import time
+STARTED = time.monotonic()
+import ast
+import base64
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import resource
+import signal
+import stat
+import sys
+import traceback
+import zipfile
+
+ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-law-colab-29c21622-v1')
+ZIP_PIN = {'bytes': 310728, 'sha256': '1b3bd45bcf0e92abc48da66d89691d4ceecfc60db53873de29d5268e5aa6095b'}
+MANIFEST_PIN = {'bytes': 7517, 'sha256': '4b9587a148fd59c9303adeb8b4df519236415ad2f9b0ef605bed9bd08cae5d74'}
+MEMBER_COUNT = 44
+DEADLINE = STARTED + 90
+CLOSING = False
+WRITTEN = []
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def close():
+    global CLOSING, DEADLINE
+    if not CLOSING:
+        CLOSING = True
+        DEADLINE = min(STARTED + 120, time.monotonic() + 30)
+        signal.setitimer(signal.ITIMER_REAL, max(.001, DEADLINE - time.monotonic()))
+
+
+def alarm(*_):
+    if CLOSING:
+        os._exit(124)
+    close()
+    raise TimeoutError('Fixed source-install work deadline')
+
+
+def check():
+    if time.monotonic() >= DEADLINE:
+        alarm()
+
+
+def pin(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, indent=2, ensure_ascii=True, allow_nan=False) + '\n').encode()
+
+
+def parse(raw):
+    def pairs(items):
+        out = {}
+        for name, value in items:
+            need(name not in out, 'Unique complete JSON fields'); out[name] = value
+        return out
+    def bad(_):
+        raise ValueError('Finite JSON only')
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=bad)
+
+
+def token(st):
+    return (st.st_dev, st.st_ino, st.st_mode, st.st_uid, st.st_gid,
+            st.st_nlink, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+
+
+def parents(path):
+    need(path.is_absolute() and '..' not in path.parts and all(
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in path.parents), 'Real absolute parents')
+
+
+def read(path, cap):
+    check(); parents(path); before = os.lstat(path)
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and
+         before.st_uid == os.geteuid() and 0 <= before.st_size <= cap, 'Owned complete bounded original')
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        need(token(before) == token(os.fstat(fd)), 'Exact opened descriptor')
+        pieces, count = [], 0
+        while True:
+            check(); body = os.read(fd, min(65536, cap - count + 1))
+            if not body:
+                break
+            count += len(body); need(count <= cap, 'Whole original byte cap'); pieces.append(body)
+        need(count == before.st_size and token(before) == token(os.fstat(fd)) == token(os.lstat(path)),
+             'Whole original EOF and stable fd/path')
+    finally:
+        os.close(fd)
+    return b''.join(pieces)
+
+
+def sync(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def put(path, body, mode, record=True):
+    check(); parents(path); need(len(body) <= 4 << 20, 'Whole finite installation file')
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    try:
+        os.fchmod(fd, mode); view = memoryview(body)
+        while view:
+            check(); count = os.write(fd, view); need(count > 0, 'Full original write'); view = view[count:]
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    sync(path.parent)
+    need(read(path, 4 << 20) == body and stat.S_IMODE(os.lstat(path).st_mode) == mode,
+         'Complete installed exact bytes and explicit final mode')
+    result = {'path': str(path.relative_to(ROOT)), **pin(body), 'mode': oct(mode)}
+    if record:
+        WRITTEN.append(result)
+    return result
+
+
+def main():
+    os.umask(0o077); sys.dont_write_bytecode = True
+    resource.setrlimit(resource.RLIMIT_CPU, (90, 120))
+    resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (4 << 20, 4 << 20))
+    resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    signal.signal(signal.SIGALRM, alarm); signal.signal(signal.SIGXCPU, alarm)
+    signal.setitimer(signal.ITIMER_REAL, max(.001, DEADLINE - time.monotonic()))
+    created = False; error = None; closing_errors = []; final = None
+    try:
+        allowed = sorted(os.sched_getaffinity(0)); need(allowed, 'Actual CPU available')
+        os.sched_setaffinity(0, {allowed[0]})
+        if os.nice(0) < 15:
+            os.nice(15 - os.nice(0))
+        raw = sys.stdin.buffer.read((1 << 20) + 1)
+        need(len(raw) <= 1 << 20 and sys.stdin.buffer.read(1) == b'', 'Complete <=1MiB original stdin')
+        packet = parse(raw)
+        need(set(packet) == {'schema', 'source_zip', 'source_manifest', 'archive_base64'} and
+             packet['schema'] == 'ndu.four-modal-law.colab.source-install-packet.v1' and
+             packet['source_zip'] == ZIP_PIN and packet['source_manifest'] == MANIFEST_PIN,
+             'Exact frozen original source transport')
+        archive = base64.b64decode(packet['archive_base64'], validate=True)
+        need(pin(archive) == ZIP_PIN, 'Complete source ZIP original SHA/length')
+        files = {}
+        with zipfile.ZipFile(io.BytesIO(archive)) as z:
+            rows = z.infolist()
+            need(len(rows) == MEMBER_COUNT and not z.comment and len({r.filename for r in rows}) == len(rows)
+                 and sum(r.file_size for r in rows) <= 16 << 20, 'Finite full source ZIP')
+            for row in rows:
+                check(); path = Path(row.filename)
+                need(not path.is_absolute() and '..' not in path.parts and str(path) == row.filename
+                     and not row.is_dir() and stat.S_ISREG(row.external_attr >> 16)
+                     and not row.flag_bits & 1 and row.compress_type == zipfile.ZIP_DEFLATED
+                     and row.file_size <= 4 << 20, 'Exact safe original source member')
+                body = z.read(row); need(len(body) == row.file_size, 'Whole source member CRC/EOF')
+                files[row.filename] = body
+        mf = files['SOURCE_MANIFEST.json']; need(pin(mf) == MANIFEST_PIN, 'Whole frozen manifest')
+        expected = parse(mf)['files']
+        need(set(files) == set(expected) | {'SOURCE_MANIFEST.json'}, 'All and only frozen source members')
+        ast_count = 0
+        for name, body in sorted(files.items()):
+            check()
+            if name != 'SOURCE_MANIFEST.json':
+                need(pin(body) == expected[name], 'Every complete original source pin')
+            if name.endswith('.py'):
+                ast.parse(body, filename=name); ast_count += 1
+        parents(ROOT)
+        need(not os.path.lexists(ROOT), 'New create-only namespace; never resume a failed install in place')
+        ROOT.mkdir(mode=0o700); created = True; sync(ROOT.parent)
+        source = ROOT / 'source_package'; source.mkdir(mode=0o700); sync(ROOT)
+        directories = {ROOT, source}
+        for name, body in sorted(files.items()):
+            destination = source / name; chain = []
+            for directory in destination.parents:
+                if directory == source:
+                    break
+                chain.append(directory)
+            for directory in reversed(chain):
+                if directory not in directories:
+                    check(); directory.mkdir(mode=0o700); directories.add(directory)
+            put(destination, body, 0o400)
+        for directory in sorted(directories, key=lambda p: len(p.parts), reverse=True):
+            check(); sync(directory)
+        sync(ROOT.parent)
+        put(ROOT / 'SOURCE_ORIGINALS.zip', archive, 0o400)
+        put(ROOT / 'INSTALL_PACKET.original.json', raw, 0o400)
+        need({str(p.relative_to(source)) for p in source.rglob('*') if p.is_file()} == set(files),
+             'Complete installed namespace')
+        for name, body in sorted(files.items()):
+            need(read(source / name, 4 << 20) == body and stat.S_IMODE(os.lstat(source / name).st_mode) == 0o400,
+                 'Final whole installed original bytes/mode')
+        final = {'source_files': len(files), 'python_AST_files': ast_count,
+                 'source_zip': ZIP_PIN, 'source_manifest': MANIFEST_PIN,
+                 'source_root': str(source), 'candidate_imports_or_functions': 0,
+                 'cloud_calls': 0, 'HIA_calls': 0, 'scientific_actual': None}
+    except BaseException as exc:
+        error = {'type': type(exc).__name__, 'message': str(exc)[:4096],
+                 'traceback': traceback.format_exc()[-16384:]}
+    finally:
+        close()
+        result = {'schema': 'ndu.four-modal-law.colab.source-install-result.v1',
+                  'passed': error is None and final is not None, 'error': error,
+                  'closing_errors': closing_errors, 'result': final,
+                  'durable_written': WRITTEN.copy(), 'work_close_absolute': [90, 30, 120],
+                  'wall_seconds': time.monotonic() - STARTED, 'automatic_retry': False}
+        result_pin = None
+        if created:
+            try:
+                data = encoded(result); need(len(data) <= 128 << 10, 'Complete finite install prefix')
+                info = put(ROOT / 'INSTALL_RESULT.json', data, 0o400, record=False)
+                result_pin = {k: info[k] for k in ('bytes', 'sha256')}
+                sync(ROOT); sync(ROOT.parent)
+            except BaseException as exc:
+                closing_errors.append({'type': type(exc).__name__, 'message': str(exc)[:4096]})
+        passed = result['passed'] and not closing_errors and result_pin is not None
+        check(); print(json.dumps({'passed': passed, 'result': result_pin, 'error': error,
+                     'closing_errors': closing_errors, 'source': final},
+                     sort_keys=True, separators=(',', ':')), flush=True)
+        check(); os._exit(0 if passed else 1)
+
+
+if __name__ == '__main__':
+    main()
