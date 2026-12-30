@@ -115,6 +115,21 @@ greedy 的 m=0 分支使用最小索引打破平局，不能直接把上一式�
 
 HCSN 的阈值、reset、first-passage 事件与硬 argmax 进一步可能使简单全局 Lipschitz 假设失效。要使用固定点界，应先取得覆盖实际量化、事件和路由的耦合界与不变域，或为有限执行轨迹另作误差分析。解析神经算子本身不自动提供所需 M、不变域及统一误差界。F' 的固定点存在性仍须单独假设或另证；小参数扰动本身并不提供存在性。
 
+### 4.1 实际量化反馈的有限时域预算
+
+令 G(h)=trunc0(Ah+b)、G'(h)=trunc0(A'h+b')，其中 A=W/Q；两条轨迹以相同外部输入和各自冻结的完整参数版本，在共同合法不变域 |h|≤H 中执行。取 M=|A|、β=|b'−b|+|A'−A|H，则逐坐标
+\[
+ e_{t+1}\le\lceil M e_t+\beta\rceil .
+\]
+因此 E0≥e0 时，E_(t+1)=ceil(M E_t+β) 上界每一步真实误差。这里 M 仅控制连续 affine 部分，没有假定它是实际量化 Lipschitz 矩阵。递推对输入上界保序，不表示 E_t 随时间递增；β=0、E0=0 时精确递推保持0。
+
+若 Mv≤qv，v>0、0≤q<1，使用 ceil(x)≤x+1 可得
+\[
+ \|e_t\|_v\le q^t\|e_0\|_v+
+ \frac{1-q^t}{1-q}\|\beta+\mathbf1\|_v.
+\]
+每坐标的1是一个 raw Q24 格点，归一化后为1/Q。这是有限时域或渐近邻域界，仍允许二周期，不推出固定点存在、唯一或收敛。完整证明及五组八步 Fraction 轨迹控制见 [有限时域补充](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/22dbb70086f171fa16f74835260eac1456bc6b55/research/decentralized_cell_continual_20261229_b949/diagnostics/quantized_finite_horizon_20261230/FINITE_HORIZON_ZH.md)。这些控制没有执行 native host 或训练模型。
+
 ## 5. 并发训练与实际 epoch
 
 并发 Cell 的局部版本应保留独立身份，同时一次实际电路运行必须固定一致的 parameter bundle。使用 raw Q24 单位的精确反例：两段串联行的 bias 均为 0，旧权重为 (−Q,−Q)，新权重为 (Q,Q)，输入 z=Q。两个完整版本均输出 Q，混用 (Q,−Q) 则输出 −Q。目标为 Q 时，完整版本平方误差均为 0，混合版本 raw 平方误差为 4Q²，归一化实数平方误差为 4。所有行参数、输入和输出均在合法域内；该算术反例没有构造 SharedEncoder 来源许可或绕过 Generation 检查。
