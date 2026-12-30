@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.root.native-head-owner-v21.source-review.v1",
+  "status": "SOURCE_REVIEWED_NORMAL_GATES_UNRUN",
+  "source_bundle": {
+    "blob": "33c399f42676a568333c6f91f427404c0c6d09ac",
+    "bytes": 117573,
+    "sha256": "14969766c921a39f460414c6311c7778c8c71e681d93a4cb4b525e46e47388b0"
+  },
+  "parent_v2": "be7d6520bd9a4f21facfee8d0f0655e8daa12afc",
+  "original_v1": "a96a81b8dbc8d072940fb431f822449d47b2c53b",
+  "root_full_member_readbacks": 16,
+  "root_pin_failures": 0,
+  "scope": {
+    "source_semantic_review": true,
+    "python_ast": 0,
+    "python_import": 0,
+    "rust_compile": 0,
+    "normal_provider_dispatch": 0,
+    "native_forward": 0,
+    "native_backward": 0,
+    "scientific_root_solves": 0,
+    "training_updates": 0,
+    "failure_injections": 0
+  },
+  "findings": [
+    "Completed head writes now count only after write, close and full readback; unsealed partial files and unknown observations remain separately visible.",
+    "Final RESULT creation/readback failures retain original scientific and integrity errors plus a separate final-receipt failure in bounded stdout, with nonzero exit.",
+    "The pre-existing 12MiB cap is partitioned into 11MiB ordinary outputs, 960KiB RESULT and 64KiB emergency stdout.",
+    "Fixed source/menu checks, post-failure identity inspection, no retries and one shared model are preserved.",
+    "Outer owner must retain stdout/exit/EOF and physical termination; candidate RESULT is not normal-provider qualification."
+  ],
+  "limitations": [
+    "Full error objects are retained up to 12288 serialized ASCII bytes; oversized objects retain an explicit pinned 4096-byte prefix and must not be called complete originals.",
+    "Hard kill or unwritable stdout requires outer owner evidence.",
+    "Single frozen-head authored payoff with four unique input sequences at six positions does not establish semantic multimodal quality or complete encoder/body training.",
+    "Normal resource admission, original fixture access, complete compiler provenance and one real fixed-menu execution remain open."
+  ],
+  "fixed_if_success": {
+    "native_forward_calls": 12,
+    "native_ticks": 704,
+    "finite_laws": 24,
+    "gradient_laws": 6,
+    "integer_brackets": 24,
+    "head_update_binary_operations": 180,
+    "head_gradient_rne": 90,
+    "saved_contract_negatives": 16,
+    "head_proposals": 1,
+    "full_body_optimizer_steps": 0
+  },
+  "member_pins": [
+    {
+      "filename": "THEOREM_ZH.md",
+      "bytes": 11385,
+      "sha256": "64d83f853e71e4be635d23e12e10607a9d55ea78280c31486f9c02ee19f2c53e"
+    },
+    {
+      "filename": "IMPLEMENTATION_ZH.md",
+      "bytes": 5738,
+      "sha256": "86fc4b7ce5a669b340f33797fef8ebc3b6b1b9bda0ae17168a2764570c9330a4"
+    },
+    {
+      "filename": "HEAD_MENU.json",
+      "bytes": 4101,
+      "sha256": "d585a67877db3642ca7966d644492d51049ffccac71da87b52146a5fb3ecf155"
+    },
+    {
+      "filename": "README.md",
+      "bytes": 2422,
+      "sha256": "77a5b0e4ee021cdb49fc685674d3dd8847dea0f775a88dde750fa4839485d7f3"
+    },
+    {
+      "filename": "COMMIT_PLAN.md",
+      "bytes": 1053,
+      "sha256": "bbff5ddc87a6cb13e3d6dad545872d269498d2d4a53709a755d3509166d0481a"
+    },
+    {
+      "filename": "UPSTREAM_PINS.json",
+      "bytes": 392,
+      "sha256": "4f0eacedb9ea1238e45d221d7de93391ab4311a4509064034c1dd375cff4e920"
+    },
+    {
+      "filename": "head_math.py",
+      "bytes": 6224,
+      "sha256": "da2963466911f8050248b26fd79d51be5aeb54f71a0cc8fbff72d40fc5265e85"
+    },
+    {
+      "filename": "head_contract.py",
+      "bytes": 5336,
+      "sha256": "edb35a47dbe1123df6fc606404d187152ad64eb4bf8932b6a75417feb1bf23fc"
+    },
+    {
+      "filename": "head_certificate.py",
+      "bytes": 6742,
+      "sha256": "4e1adc6c4f9530fc6e20baf77cde5fca01da25780aa1718e1d71213157c6f117"
+    },
+    {
+      "filename": "head_negatives.py",
+      "bytes": 2999,
+      "sha256": "12b84f19787c00416288a81e8b3c74e1e388114aa2cd2340b2143174a03cd72a"
+    },
+    {
+      "filename": "capture.rs",
+      "bytes": 4294,
+      "sha256": "7ca3708252675605cde915aaafbf8e3f40b42ab6db64da697c651d5ff72555c4"
+    },
+    {
+      "filename": "run_head.py",
+      "bytes": 19272,
+      "sha256": "c556978ae181826a2c6b23329d215d9a38d164499e941492099c908489e1ec05"
+    },
+    {
+      "filename": "hcsn_qvi.rs",
+      "bytes": 18313,
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+    },
+    {
+      "filename": "OWNER_V2_ADDENDUM_ZH.md",
+      "bytes": 2456,
+      "sha256": "d193850d76d70d8d76ac7a569987db760928d9d892acc18203d19165434d14c8"
+    },
+    {
+      "filename": "OWNER_V21_ADDENDUM_ZH.md",
+      "bytes": 2682,
+      "sha256": "005c59e5c8d7452038f31cb5285b788c41a2e59a668fca4defd7a75911b702a6"
+    },
+    {
+      "filename": "SOURCE_PINS.json",
+      "bytes": 2116,
+      "sha256": "c1542381e12a33d57269227eb1c228d3f7b05c9d28340a1869101443f4e4c218"
+    }
+  ]
+}
