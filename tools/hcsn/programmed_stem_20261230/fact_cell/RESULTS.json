@@ -1,0 +1,727 @@
+{
+ "actions": 0,
+ "authority": "DENY_ALL",
+ "controls": {
+  "base_restored": true,
+  "rejected": [
+   "repeated_insert",
+   "stale_after_restore",
+   "other_branch",
+   "wrong_destination",
+   "bad_source",
+   "incorrect_expected",
+   "duplicate_evidence",
+   "wrong_retraction"
+  ],
+  "same_revision_siblings": [
+   [
+    "ok",
+    17
+   ],
+   [
+    "ok",
+    18
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "answers": [
+    {
+     "answer": "Circle Card",
+     "status": "ok"
+    },
+    {
+     "answer": "圆环卡",
+     "status": "ok"
+    },
+    {
+     "answer": "Kite Terminal",
+     "status": "ok"
+    },
+    {
+     "answer": null,
+     "status": "unknown_fact"
+    }
+   ],
+   "version": 0
+  },
+  {
+   "answers": [
+    {
+     "answer": "Circle Card",
+     "status": "ok"
+    },
+    {
+     "answer": "圆环卡",
+     "status": "ok"
+    },
+    {
+     "answer": "Kite Terminal",
+     "status": "ok"
+    },
+    {
+     "answer": "六边卡",
+     "status": "ok"
+    }
+   ],
+   "version": 1
+  },
+  {
+   "answers": [
+    {
+     "answer": "Square Card",
+     "status": "ok"
+    },
+    {
+     "answer": "方形卡",
+     "status": "ok"
+    },
+    {
+     "answer": "Kite Terminal",
+     "status": "ok"
+    },
+    {
+     "answer": "六边卡",
+     "status": "ok"
+    }
+   ],
+   "version": 2
+  },
+  {
+   "answers": [
+    {
+     "answer": "Square Card",
+     "status": "ok"
+    },
+    {
+     "answer": "方形卡",
+     "status": "ok"
+    },
+    {
+     "answer": "Leaf Terminal",
+     "status": "ok"
+    },
+    {
+     "answer": "六边卡",
+     "status": "ok"
+    }
+   ],
+   "version": 3
+  },
+  {
+   "answers": [
+    {
+     "answer": "Triangle Card",
+     "status": "ok"
+    },
+    {
+     "answer": "三角卡",
+     "status": "ok"
+    },
+    {
+     "answer": "Leaf Terminal",
+     "status": "ok"
+    },
+    {
+     "answer": "六边卡",
+     "status": "ok"
+    }
+   ],
+   "version": 4
+  },
+  {
+   "answers": [
+    {
+     "answer": null,
+     "status": "conflict"
+    },
+    {
+     "answer": null,
+     "status": "conflict"
+    },
+    {
+     "answer": null,
+     "status": "conflict"
+    },
+    {
+     "answer": "六边卡",
+     "status": "ok"
+    }
+   ],
+   "version": 5
+  },
+  {
+   "answers": [
+    {
+     "answer": "Triangle Card",
+     "status": "ok"
+    },
+    {
+     "answer": "三角卡",
+     "status": "ok"
+    },
+    {
+     "answer": "Leaf Terminal",
+     "status": "ok"
+    },
+    {
+     "answer": "六边卡",
+     "status": "ok"
+    }
+   ],
+   "version": 6
+  },
+  {
+   "answers": [
+    {
+     "answer": "Triangle Card",
+     "status": "ok"
+    },
+    {
+     "answer": "三角卡",
+     "status": "ok"
+    },
+    {
+     "answer": "Leaf Terminal",
+     "status": "ok"
+    },
+    {
+     "answer": null,
+     "status": "unknown_fact"
+    }
+   ],
+   "version": 7
+  },
+  {
+   "answers": [
+    {
+     "answer": "Triangle Card",
+     "status": "ok"
+    },
+    {
+     "answer": "三角卡",
+     "status": "ok"
+    },
+    {
+     "answer": "Leaf Terminal",
+     "status": "ok"
+    },
+    {
+     "answer": "六边卡",
+     "status": "ok"
+    }
+   ],
+   "version": 8
+  },
+  {
+   "answers": [
+    {
+     "answer": "Square Card",
+     "status": "ok"
+    },
+    {
+     "answer": "方形卡",
+     "status": "ok"
+    },
+    {
+     "answer": "Kite Terminal",
+     "status": "ok"
+    },
+    {
+     "answer": "六边卡",
+     "status": "ok"
+    }
+   ],
+   "version": 9
+  },
+  {
+   "answers": [
+    {
+     "answer": "Square Card",
+     "status": "ok"
+    },
+    {
+     "answer": "方形卡",
+     "status": "ok"
+    },
+    {
+     "answer": "Kite Terminal",
+     "status": "ok"
+    },
+    {
+     "answer": "六边卡",
+     "status": "ok"
+    }
+   ],
+   "version": 10
+  },
+  {
+   "answers": [
+    {
+     "answer": "Circle Card",
+     "status": "ok"
+    },
+    {
+     "answer": "圆环卡",
+     "status": "ok"
+    },
+    {
+     "answer": "Kite Terminal",
+     "status": "ok"
+    },
+    {
+     "answer": "六边卡",
+     "status": "ok"
+    }
+   ],
+   "version": 11
+  },
+  {
+   "answers": [
+    {
+     "answer": "Circle Card",
+     "status": "ok"
+    },
+    {
+     "answer": "圆环卡",
+     "status": "ok"
+    },
+    {
+     "answer": "Kite Terminal",
+     "status": "ok"
+    },
+    {
+     "answer": null,
+     "status": "unknown_fact"
+    }
+   ],
+   "version": 12
+  }
+ ],
+ "questions": [
+  "What card is issued for Dawn?",
+  "服务拂晓的终端输出哪种卡？",
+  "Which terminal serves Dawn?",
+  "星轨会拿到哪种卡？"
+ ],
+ "replayed_versions": 13,
+ "scope": "synthetic only",
+ "split_equal": 36,
+ "syntax": {
+  "aliases": 82,
+  "ambiguous": 2,
+  "colliding_questions": 48,
+  "gap_cosine_units": 0.005074519991023152,
+  "hcsn_min_logit_gap": 1428350396291,
+  "no_literal_guard": {
+   "ambiguous_alias": 1,
+   "ok": 245
+  },
+  "normalization": 3,
+  "parser_exact": 576,
+  "resolved": 80,
+  "unknown_questions": 24,
+  "unknown_rejected": 246,
+  "unknown_variants": 246,
+  "unsupported_paraphrases": {
+   "unparsed": 8
+  },
+  "unsupported_semantic_success": 0,
+  "wrong_type": 24,
+  "zero_address_ok": 0,
+  "zero_relation_ok": 0
+ },
+ "versions": [
+  {
+   "by_hops": {
+    "1": 256,
+    "2": 192,
+    "3": 128
+   },
+   "correct_dispositions": 576,
+   "frozen_mismatches": 0,
+   "frozen_mismatches_by_hops": {},
+   "matches_live_table": 576,
+   "resolved": 512,
+   "semantic": 36,
+   "status": {
+    "ok": 32,
+    "unknown_fact": 4
+   },
+   "surface_count": 576,
+   "version": 0
+  },
+  {
+   "by_hops": {
+    "1": 256,
+    "2": 192,
+    "3": 128
+   },
+   "changed": 4,
+   "child": 1,
+   "correct_dispositions": 576,
+   "edit": "insert_wave",
+   "entries": 1,
+   "equal_after_invalidation": 0,
+   "frozen_mismatches": 64,
+   "frozen_mismatches_by_hops": {
+    "1": 16,
+    "2": 16,
+    "3": 32
+   },
+   "invalidated": 4,
+   "matches_live_table": 576,
+   "positive_cache_missed_insert": 4,
+   "resolved": 576,
+   "root_only_stale": 3,
+   "semantic": 36,
+   "status": {
+    "ok": 36
+   },
+   "surface_count": 576,
+   "version": 1,
+   "weak_stale": 0
+  },
+  {
+   "by_hops": {
+    "1": 256,
+    "2": 192,
+    "3": 128
+   },
+   "changed": 7,
+   "child": 0,
+   "correct_dispositions": 576,
+   "edit": "correct_kite",
+   "entries": 2,
+   "equal_after_invalidation": 0,
+   "frozen_mismatches": 176,
+   "frozen_mismatches_by_hops": {
+    "1": 32,
+    "2": 48,
+    "3": 96
+   },
+   "invalidated": 7,
+   "matches_live_table": 576,
+   "positive_cache_missed_insert": 0,
+   "resolved": 576,
+   "root_only_stale": 6,
+   "semantic": 36,
+   "status": {
+    "ok": 36
+   },
+   "surface_count": 576,
+   "version": 2,
+   "weak_stale": 0
+  },
+  {
+   "by_hops": {
+    "1": 256,
+    "2": 192,
+    "3": 128
+   },
+   "changed": 3,
+   "child": 0,
+   "correct_dispositions": 576,
+   "edit": "reroute_oak_same_card",
+   "entries": 2,
+   "equal_after_invalidation": 3,
+   "frozen_mismatches": 224,
+   "frozen_mismatches_by_hops": {
+    "1": 48,
+    "2": 80,
+    "3": 96
+   },
+   "invalidated": 6,
+   "matches_live_table": 576,
+   "positive_cache_missed_insert": 0,
+   "resolved": 576,
+   "root_only_stale": 2,
+   "semantic": 36,
+   "status": {
+    "ok": 36
+   },
+   "surface_count": 576,
+   "version": 3,
+   "weak_stale": 0
+  },
+  {
+   "by_hops": {
+    "1": 256,
+    "2": 192,
+    "3": 128
+   },
+   "changed": 4,
+   "child": 0,
+   "correct_dispositions": 576,
+   "edit": "correct_leaf",
+   "entries": 2,
+   "equal_after_invalidation": 0,
+   "frozen_mismatches": 240,
+   "frozen_mismatches_by_hops": {
+    "1": 64,
+    "2": 80,
+    "3": 96
+   },
+   "invalidated": 4,
+   "matches_live_table": 576,
+   "positive_cache_missed_insert": 0,
+   "resolved": 576,
+   "root_only_stale": 3,
+   "semantic": 36,
+   "status": {
+    "ok": 36
+   },
+   "surface_count": 576,
+   "version": 4,
+   "weak_stale": 3
+  },
+  {
+   "by_hops": {
+    "1": 256,
+    "2": 192,
+    "3": 128
+   },
+   "changed": 6,
+   "child": 0,
+   "correct_dispositions": 576,
+   "edit": "conflicting_oak",
+   "entries": 1,
+   "equal_after_invalidation": 0,
+   "frozen_mismatches": 240,
+   "frozen_mismatches_by_hops": {
+    "1": 64,
+    "2": 80,
+    "3": 96
+   },
+   "invalidated": 6,
+   "matches_live_table": 576,
+   "positive_cache_missed_insert": 0,
+   "resolved": 480,
+   "root_only_stale": 4,
+   "semantic": 36,
+   "status": {
+    "conflict": 6,
+    "ok": 30
+   },
+   "surface_count": 576,
+   "version": 5,
+   "weak_stale": 0
+  },
+  {
+   "by_hops": {
+    "1": 256,
+    "2": 192,
+    "3": 128
+   },
+   "changed": 6,
+   "child": 0,
+   "correct_dispositions": 576,
+   "edit": "retract_oak_evidence",
+   "entries": 1,
+   "equal_after_invalidation": 0,
+   "frozen_mismatches": 240,
+   "frozen_mismatches_by_hops": {
+    "1": 64,
+    "2": 80,
+    "3": 96
+   },
+   "invalidated": 6,
+   "matches_live_table": 576,
+   "positive_cache_missed_insert": 0,
+   "resolved": 576,
+   "root_only_stale": 4,
+   "semantic": 36,
+   "status": {
+    "ok": 36
+   },
+   "surface_count": 576,
+   "version": 6,
+   "weak_stale": 0
+  },
+  {
+   "by_hops": {
+    "1": 256,
+    "2": 192,
+    "3": 128
+   },
+   "changed": 3,
+   "child": 1,
+   "correct_dispositions": 576,
+   "edit": "revoke_orbit",
+   "entries": 1,
+   "equal_after_invalidation": 0,
+   "frozen_mismatches": 256,
+   "frozen_mismatches_by_hops": {
+    "1": 80,
+    "2": 96,
+    "3": 80
+   },
+   "invalidated": 3,
+   "matches_live_table": 576,
+   "positive_cache_missed_insert": 0,
+   "resolved": 528,
+   "root_only_stale": 0,
+   "semantic": 36,
+   "status": {
+    "ok": 33,
+    "unknown_fact": 3
+   },
+   "surface_count": 576,
+   "version": 7,
+   "weak_stale": 0
+  },
+  {
+   "by_hops": {
+    "1": 256,
+    "2": 192,
+    "3": 128
+   },
+   "changed": 3,
+   "child": 1,
+   "correct_dispositions": 576,
+   "edit": "restore_orbit",
+   "entries": 1,
+   "equal_after_invalidation": 0,
+   "frozen_mismatches": 240,
+   "frozen_mismatches_by_hops": {
+    "1": 64,
+    "2": 80,
+    "3": 96
+   },
+   "invalidated": 3,
+   "matches_live_table": 576,
+   "positive_cache_missed_insert": 3,
+   "resolved": 576,
+   "root_only_stale": 0,
+   "semantic": 36,
+   "status": {
+    "ok": 36
+   },
+   "surface_count": 576,
+   "version": 8,
+   "weak_stale": 0
+  },
+  {
+   "by_hops": {
+    "1": 256,
+    "2": 192,
+    "3": 128
+   },
+   "changed": 6,
+   "child": 0,
+   "correct_dispositions": 576,
+   "edit": "restore_oak",
+   "entries": 2,
+   "equal_after_invalidation": 0,
+   "frozen_mismatches": 192,
+   "frozen_mismatches_by_hops": {
+    "1": 48,
+    "2": 48,
+    "3": 96
+   },
+   "invalidated": 6,
+   "matches_live_table": 576,
+   "positive_cache_missed_insert": 0,
+   "resolved": 576,
+   "root_only_stale": 4,
+   "semantic": 36,
+   "status": {
+    "ok": 36
+   },
+   "surface_count": 576,
+   "version": 9,
+   "weak_stale": 0
+  },
+  {
+   "by_hops": {
+    "1": 256,
+    "2": 192,
+    "3": 128
+   },
+   "changed": 1,
+   "child": 0,
+   "correct_dispositions": 576,
+   "edit": "restore_leaf",
+   "entries": 2,
+   "equal_after_invalidation": 0,
+   "frozen_mismatches": 176,
+   "frozen_mismatches_by_hops": {
+    "1": 32,
+    "2": 48,
+    "3": 96
+   },
+   "invalidated": 1,
+   "matches_live_table": 576,
+   "positive_cache_missed_insert": 0,
+   "resolved": 576,
+   "root_only_stale": 0,
+   "semantic": 36,
+   "status": {
+    "ok": 36
+   },
+   "surface_count": 576,
+   "version": 10,
+   "weak_stale": 0
+  },
+  {
+   "by_hops": {
+    "1": 256,
+    "2": 192,
+    "3": 128
+   },
+   "changed": 7,
+   "child": 0,
+   "correct_dispositions": 576,
+   "edit": "restore_kite",
+   "entries": 2,
+   "equal_after_invalidation": 0,
+   "frozen_mismatches": 64,
+   "frozen_mismatches_by_hops": {
+    "1": 16,
+    "2": 16,
+    "3": 32
+   },
+   "invalidated": 7,
+   "matches_live_table": 576,
+   "positive_cache_missed_insert": 0,
+   "resolved": 576,
+   "root_only_stale": 6,
+   "semantic": 36,
+   "status": {
+    "ok": 36
+   },
+   "surface_count": 576,
+   "version": 11,
+   "weak_stale": 0
+  },
+  {
+   "by_hops": {
+    "1": 256,
+    "2": 192,
+    "3": 128
+   },
+   "changed": 4,
+   "child": 1,
+   "correct_dispositions": 576,
+   "edit": "revoke_wave",
+   "entries": 1,
+   "equal_after_invalidation": 0,
+   "frozen_mismatches": 0,
+   "frozen_mismatches_by_hops": {},
+   "invalidated": 4,
+   "matches_live_table": 576,
+   "positive_cache_missed_insert": 0,
+   "resolved": 512,
+   "root_only_stale": 3,
+   "semantic": 36,
+   "status": {
+    "ok": 32,
+    "unknown_fact": 4
+   },
+   "surface_count": 576,
+   "version": 12,
+   "weak_stale": 0
+  }
+ ]
+}
