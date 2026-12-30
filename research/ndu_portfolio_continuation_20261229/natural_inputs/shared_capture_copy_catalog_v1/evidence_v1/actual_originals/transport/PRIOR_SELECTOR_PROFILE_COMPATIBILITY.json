@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.conditional-selector-resource-compatibility.v1",
+  "status": "SOURCE_ONLY_ROUTE_CONTRACT_COMPARISON",
+  "new_provider_calls": 0,
+  "new_environment_observers": 0,
+  "scientific_execution_started": false,
+  "selected_candidate_route": "rog",
+  "no_provider_rejection_invented": true,
+  "original_metric_request_remains_separate_and_unknown": true,
+  "evidence": [
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/root_global_metric_final_run_review_v3/ROOT_FINAL_EXECUTION_GATE_V3.json",
+      "bytes": 3329,
+      "sha256": "7fef584b11b7f79be767bdee2075fd8b3c0612bec31a46dfd7a986b14ad37222",
+      "scope": "Root-reviewed ordinary private CPU600 actual contract and environment binding; not selector execution"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_metric_training_final_binding_v3/ROUTE_BINDING_V3.json",
+      "bytes": 5674,
+      "sha256": "c06d63f6a8500076e2e3eab156713d119d8d19bcd2608fcc2d64b8b45e985416",
+      "scope": "Existing metric final route binding; not an authorization to reuse its lease"
+    }
+  ],
+  "existing_formal_contract": {
+    "profile": "private-ml-cpu600-as16g-art96m-v1",
+    "external_task_seconds": 600,
+    "per_process_AS_bytes": 17179869184,
+    "aggregate_memory_guarantee": false,
+    "RLIMIT_FSIZE_bytes": 4194304,
+    "source_bytes_cap": 262144,
+    "artifact_file_bytes_cap": 4194304,
+    "artifacts_inclusive_bytes_cap": 100663296,
+    "expected_environment": {
+      "python": "3.13.18",
+      "torch": "2.14.1+cpu",
+      "cuda": null
+    }
+  },
+  "frozen_selector_requirements": {
+    "source_files": 94,
+    "private_input_files": 35,
+    "private_input_bytes": 25458304,
+    "unchanged_native_ELF_bytes": 23738064,
+    "required_environment": {
+      "python": "3.12.3",
+      "torch": "2.9.1+cpu",
+      "cuda": null
+    },
+    "actual_aggregate_cgroup_bytes": 2147483648,
+    "whole_scientific_tree_seconds": 600,
+    "outer_transport_seconds": 900,
+    "normal_native_output_per_file_bytes": 8388608
+  },
+  "incompatibilities": [
+    "Existing image/speech FP64 Torch2.14 migration does not qualify frozen video FP32/native/owner combination or change exact Python/Torch assertions",
+    "Formal AS-only contract does not establish the required observed aggregate cgroup2GiB",
+    "600s scientific tree plus mandatory bounded cleanup/retention does not fit the same 600s outer task",
+    "Ordinary file-output limit4MiB is below the original normal native stdout bound8MiB; retain original unmodified finite native artifacts"
+  ],
+  "input_transport_note": "35 actual input identities including the original 23738064B ELF remain intact. No binary stripping, splitting across jobs, or replacement provider profile is attempted.",
+  "no_runtime_availability_conclusion": true,
+  "no_quota_or_admission_override": true
+}
