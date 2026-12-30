@@ -6,6 +6,7 @@ from collections import Counter
 import json
 import hia_q38 as h
 import woz_cell as cell
+import woz_pin as gate
 
 ROOT=Path(__file__).resolve().parent
 INDEX="a4964eb2f5d9242de76f022cca9cfaaed3b6396f805aa6d72c2b01dc6b510d1b"
@@ -47,18 +48,25 @@ def messages(split,root):
 def predict(split,root):
     e=h.CarryNative()
     ids=sha256()
-    arms={k:[] for k in cell.ARMS}
+    arms={k:[] for k in cell.ARMS+('explicit',)}
+    switches=0
     n=0
     for u,first,line,earlier in messages(split,root):
         ids.update(u.encode())
         if first:
             agent=cell.Circuit(e)
+            second=gate.paired(e)
             n+=1
         row=agent.turn(line,earlier)
+        old=second.clock['coupled'].overrides
+        witness=second.turn(line,earlier)
+        need(all(row[k]==witness[k] for k in cell.ARMS if k!='coupled'),'unmodified arms')
+        row['explicit']=witness['coupled']
+        switches+=second.clock['coupled'].overrides-old
         for name,r in row.items():
             arms[name].append(r)
     need(n>0,"no dialogues")
-    summary=dict(dialogues=n,users=len(arms['latch']),uids_sha256=ids.hexdigest(),
+    summary=dict(explicit_overrides=switches,dialogues=n,users=len(arms['latch']),uids_sha256=ids.hexdigest(),
                  engine=e.backend,h_steps=e.calls,service_actions=0,
                  arms={k:dict(hash=sha256(chars(r)).hexdigest(),nonempty=sum(map(bool,r)),
                        fields=sum(map(len,r))) for k,r in arms.items()})
@@ -85,12 +93,13 @@ def synthetic():
         need(not any(new.turn("for three people","").values()),"cold reset")
         result.append(dict(hash=sha256(chars(rows)).hexdigest(),n=len(rows),calls=engine.calls))
     need(result[0]==result[1],"HIA parity")
+    need(gate.test(h.CarryAssembly())==gate.test(h.CarryNative())==1,'pin contrast')
     return result[0]
 
 def main(a):
     if a.smoke:
         return synthetic()
-    names=("woz_meta.json","woz_cell.py","woz_predict.py","woz_grade.py","argument_field.py",
+    names=("woz_meta.json","woz_pin.py","woz_cell.py","woz_predict.py","woz_grade.py","argument_field.py",
            "hia_q38.py","hia_q38.hepta")
     report=dict(pins={n:sha256((ROOT/n).read_bytes()).hexdigest() for n in names},synthetic=synthetic())
     outputs={}
