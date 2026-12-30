@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.hcsn.hia-pair-edit-protocol.v1",
+  "frozen": true,
+  "source_identities": {
+    "pair_edit.core.json": {
+      "bytes": 9243,
+      "sha256": "0ed2d080470ac2d2d102ce110ad25a368dd94b799664b598f73df7c38a566284"
+    },
+    "WORKLOAD.json": {
+      "bytes": 9295,
+      "sha256": "debb3df5ecff04b6905a6445e5355b286272404f64a14c988f95dee96720ff4f"
+    },
+    "EXPECTED_BYTES.json": {
+      "bytes": 7155,
+      "sha256": "a411ae60d8142d027bd7a6f8115f7247055e6785c3976131f34668410f9fe264"
+    },
+    "OBJECTIVE.json": {
+      "bytes": 239,
+      "sha256": "0a0933699f41654994bb05a829b8989a6522c1cdcc12357648dab8bb48d430d0"
+    },
+    "COST_POLICY.json": {
+      "bytes": 226,
+      "sha256": "9f74b13040a7876cb489b56611e766ec1330327970f50bb7be1b5b83215ad644"
+    },
+    "DISCOVERY.json": {
+      "bytes": 8817,
+      "sha256": "7f65b9037a8e412c6c8ff83a22077132cda7700903b8e618d929a802fb7e9551"
+    }
+  },
+  "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+  "profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "23e98ccecd37d9fa2884fb20baca238f91e6699a948c6b3b186dea5e1803aa94"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    },
+    "validation_scalar_calls": {
+      "id": "hia-validation_scalar_calls-v1",
+      "sha256": "a5e07e3bd9813c1d3672268f82eee911c61f89ea5ddcf743fd909afd4b5c3426"
+    }
+  },
+  "function": "replace_pair",
+  "core_schema": "hepta.hia.program.v9",
+  "parameter_order": [
+    "buf:mutbuf",
+    "expected0:u64",
+    "expected1:u64",
+    "replacement0:u64",
+    "replacement1:u64"
+  ],
+  "expanded_abi_words": 6,
+  "result_type": "u32",
+  "return_codes": {
+    "0": "both expected words matched; both exact replacement words stored",
+    "1": "one or both expected words mismatched; all bytes unchanged",
+    "2": "extent is not exactly 16; all bytes unchanged"
+  },
+  "workload_cases": 16,
+  "expected_status_counts": {
+    "0": 5,
+    "1": 3,
+    "2": 8
+  },
+  "warmup_iterations": 0,
+  "repetitions": 1,
+  "all_buffer_bytes_compared": true,
+  "caller_contract": [
+    "live initialized buffer of declared length",
+    "exclusive synchronous mutable access and no external aliases during call",
+    "buffer disjoint from live stack and executable image",
+    "conforming SysV AMD64 caller and loader",
+    "no concurrent readers/writers, signals, hardware faults or crash-consistency claim"
+  ],
+  "baseline_policy": "Use the exact same task-owned admitted Core/native artifact for both evaluation arms; functional qualification, no optimization or independent-implementation claim. Full expected bytes are frozen independently.",
+  "execution_budget": {
+    "max_candidates": 1,
+    "max_model_tokens": 200000,
+    "max_total_wall_ms": 3600000,
+    "max_native_wall_ms": 120000,
+    "max_memory_bytes": "134217728"
+  },
+  "required_tool_steps": [
+    "retain four data artifacts",
+    "context",
+    "candidate Core admission",
+    "core verification",
+    "canonical shared emission",
+    "encoding check",
+    "single native evaluation with complete-byte expected observations"
+  ],
+  "unknown_outcome_policy": "Observe the original keyed operation; never relaunch under a new identity.",
+  "failure_policy": "Keep original rejection/unsupported/failed outcomes; stop at unsupported capability. Do not substitute Rust/Python execution, alter cases or relax gates.",
+  "non_claims": [
+    "F64 arithmetic or special functions",
+    "neural forward or training",
+    "new weights inferred from knowledge",
+    "actual checkpoint editing",
+    "concurrent atomic compare-and-swap",
+    "crash-consistent transaction",
+    "universal Core-to-machine refinement",
+    "optimization or net-benefit proof",
+    "adoption or production replacement"
+  ]
+}

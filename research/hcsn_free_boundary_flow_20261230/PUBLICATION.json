@@ -179,7 +179,7 @@
     "scope": "CPU float64 fixed-N fixed-T external affine conservative rates. First-derivative numerical approximation of the ideal fixed discrete product only; two-state Taylor branch has a tiny real approximation seam and mass defect. No adaptive grid, state feedback, moving boundary, T derivative, arbitrary cross-call probability composition, strict floating gradient envelope, training or architecture advantage.",
     "github_actions_outcome": "not established by local or ROG qualification"
   },
-  "previous_integration_stage": "8fcf9150b497e5f64d83f1705602acefbc352e1e",
+  "previous_integration_stage": "d48c5fdc11355ca9e9d4ed03386d383efef45698",
   "closed_loop_v1": {
     "stage": "one completed Colab qualification; source published before execution; six outputs and ten inputs verified",
     "source_directory": "tools/hcsn/closed_loop_flow_20261230",
@@ -322,5 +322,39 @@
     "metadata_preflight_and_loaded_version_comparisons": true,
     "delta_static_checks": 12,
     "actual_github_numeric_outcome": "pending; local static checks and prior Colab results do not establish it"
+  },
+  "main4_ndu_independent_review": {
+    "report_sha256": "09f28cb0fb8da6d76b6c8137e7c3cef80a8d08c3749f7cd11f75cfc1b3bb2959",
+    "source_documents": 3,
+    "must_fix_mathematical_findings": 0,
+    "scientific_executions": 0,
+    "scope": "Conditional SOURCE_ONLY NDU theorems; assumptions about data, calibration, state sufficiency and actual costs are not supplied by review."
+  },
+  "nonautonomous_renewal_theory": {
+    "theory_sha256": "a187b67c385db8e8c8bc0249b99c50b6d9d5b59f8a509879dec880e4efe3dae7",
+    "review_sha256": "a7f2064d6369675c8b80b0e2480e7b50179c3463a413e0b34e54810748933db5",
+    "numerical_runs": 0,
+    "scope": "Fixed positive x/sigma/r; deterministic calendar drift, finite-window Volterra/renewal definitions and Frechet derivatives; C1 kernels with k(0)=0 yield a specified deterministic population feedback. No finite-random-cell closure, implemented solver or new training result.",
+    "document_status_records_author_freeze_not_live_publication_state": true,
+    "nonmonotonic_time_varying_drift_counterexample_retained": true
+  },
+  "hia_pair_edit_v1": {
+    "manifest_sha256": "1ed11eb2c945bd7b189e5e47098881b33e26f1dd146ac6ca0155b0a1a571fb7b",
+    "protocol_sha256": "25aca069ee2dc9ffa4672567082cb4340b0c18e968e1cada8ec9fb33481c29c6",
+    "result_summary_sha256": "7b6b4b5e9335d83de2cf69062c7e0dfc71bf9f21cf48dc14f34af7e51800fae5",
+    "public_files": 24,
+    "public_bytes": 294168,
+    "original_evaluations": 1,
+    "unique_cases": 16,
+    "native_calls": 32,
+    "vm_cases": 32,
+    "matching_observations": 64,
+    "unchanged_rejection_native_calls": 22,
+    "same_artifact_both_arms": true,
+    "native_elf_bytes": 13720,
+    "native_elf_sha256": "88336b8b505219feb498f0f7d08d9eefd6e9f7a19a922a0957571bc4ca0055cd",
+    "checkpoint_edits": 0,
+    "adopted": false,
+    "scope": "Synchronous exclusive 16-byte pair replacement after both old words match. Full-span lengths/hashes observed, not returned raw after-bytes. No concurrent CAS, crash transaction, F64 arithmetic, universal native refinement or speedup claim."
   }
 }

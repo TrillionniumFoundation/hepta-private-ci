@@ -1,0 +1,429 @@
+{
+  "schema": "hepta.hia.agent.workload.v2",
+  "foreign_buffer_exports": [
+    {
+      "function": "replace_pair",
+      "max_buffer_bytes": 32
+    }
+  ],
+  "cases": [
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": "00000000000000000000000000000000"
+        },
+        0,
+        0,
+        81985529216486895,
+        18364758544493064720
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 16,
+            "sha256": "6ef50e6bcfea81c142f3a3f7de3a4f9ca4d274b9ddf2d048e274bd6541119de3"
+          }
+        ]
+      }
+    },
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": "ffffffffffffffffffffffffffffffff"
+        },
+        18446744073709551615,
+        18446744073709551615,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 16,
+            "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          }
+        ]
+      }
+    },
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": "08070605040302011817161514131211"
+        },
+        72623859790382856,
+        1230066625199609624,
+        72623859790382856,
+        1230066625199609624
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 16,
+            "sha256": "a7b38a5c8b63e78a6adc7d84f1dfca93535cb6104f5a783cff8ae3e3bea79213"
+          }
+        ]
+      }
+    },
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": "01000000000000000200000000000000"
+        },
+        1,
+        2,
+        9223372036854775808,
+        9221120237041090561
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 16,
+            "sha256": "f26bebea5423549e909706c9aca8656e0e4182022aa77931c2713ca7b61b575b"
+          }
+        ]
+      }
+    },
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": "07000000000000000900000000000000"
+        },
+        7,
+        9,
+        7,
+        18446744073709551615
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 16,
+            "sha256": "57e4397ccfb34c2040f50ff90f7850667aac626e0959bd3a4c92ec8ed62dc888"
+          }
+        ]
+      }
+    },
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": "07000000000000000900000000000000"
+        },
+        8,
+        9,
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 16,
+            "sha256": "74016392e57338104fe7fc1567b42ed563c8fac16fa80708b6bccaec062ed2d3"
+          }
+        ]
+      }
+    },
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": "07000000000000000900000000000000"
+        },
+        7,
+        10,
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 16,
+            "sha256": "74016392e57338104fe7fc1567b42ed563c8fac16fa80708b6bccaec062ed2d3"
+          }
+        ]
+      }
+    },
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": "07000000000000000900000000000000"
+        },
+        8,
+        10,
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 16,
+            "sha256": "74016392e57338104fe7fc1567b42ed563c8fac16fa80708b6bccaec062ed2d3"
+          }
+        ]
+      }
+    },
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": ""
+        },
+        0,
+        0,
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          2
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      }
+    },
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": "03"
+        },
+        0,
+        0,
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          2
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 1,
+            "sha256": "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5"
+          }
+        ]
+      }
+    },
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": "03142536475869"
+        },
+        0,
+        0,
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          2
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 7,
+            "sha256": "5397075ee3e8ca731f5ef6db3b44aabc29dc748f6d511e517c236711dd218c3d"
+          }
+        ]
+      }
+    },
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": "031425364758697a"
+        },
+        0,
+        0,
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          2
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 8,
+            "sha256": "9b75dffd35d4ab45c210f55d4427b5ce3e0a700edc2b776c279f8c7ecc87c086"
+          }
+        ]
+      }
+    },
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": "031425364758697a8b9cadbecfe0f1"
+        },
+        0,
+        0,
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          2
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 15,
+            "sha256": "c2b69624aba36e89f007bbec68559ca1b7ad663769c1009734b507b693a8cd6a"
+          }
+        ]
+      }
+    },
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": "031425364758697a8b9cadbecfe0f10213"
+        },
+        0,
+        0,
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          2
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 17,
+            "sha256": "64831322941654f9a49f82cf60515ee15e663aa160e28fe61677cbcb95ab8464"
+          }
+        ]
+      }
+    },
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": "031425364758697a8b9cadbecfe0f102132435465768798a"
+        },
+        0,
+        0,
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          2
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 24,
+            "sha256": "dc773623beb02c7b27aeaa98ee03d6a65edf6846fa4af86258fe55eb0bce4234"
+          }
+        ]
+      }
+    },
+    {
+      "function": "replace_pair",
+      "arguments": [
+        {
+          "bytes_hex": "031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112"
+        },
+        0,
+        0,
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          2
+        ],
+        "buffers": [
+          {
+            "argument": 0,
+            "kind": "mutbuf",
+            "byte_length": 32,
+            "sha256": "ba6cd1a2ce6f9e35b43c2b1df39404331d3c3bbececef613d02fcfacec8a0dee"
+          }
+        ]
+      }
+    }
+  ],
+  "warmup_iterations": 0,
+  "repetitions": 1
+}

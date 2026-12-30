@@ -1,0 +1,414 @@
+{
+  "schema": "hepta.hia.program.v9",
+  "module": "hcsn_pair_edit_v1",
+  "functions": [
+    {
+      "name": "replace_pair",
+      "params": [
+        {
+          "name": "buf",
+          "type": "mutbuf"
+        },
+        {
+          "name": "expected0",
+          "type": "u64"
+        },
+        {
+          "name": "expected1",
+          "type": "u64"
+        },
+        {
+          "name": "replacement0",
+          "type": "u64"
+        },
+        {
+          "name": "replacement1",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [
+            {
+              "name": "buf",
+              "type": "mutbuf"
+            },
+            {
+              "name": "expected0",
+              "type": "u64"
+            },
+            {
+              "name": "expected1",
+              "type": "u64"
+            },
+            {
+              "name": "replacement0",
+              "type": "u64"
+            },
+            {
+              "name": "replacement1",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "buffer.len",
+              "args": [
+                "buf"
+              ],
+              "out": [
+                {
+                  "name": "extent",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "required_extent",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 16
+              }
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "extent",
+                "required_extent"
+              ],
+              "out": [
+                {
+                  "name": "extent_ok",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "extent_ok",
+            "then": {
+              "target": "scan",
+              "args": [
+                "buf",
+                "expected0",
+                "expected1",
+                "replacement0",
+                "replacement1"
+              ]
+            },
+            "else": {
+              "target": "bad_extent",
+              "args": [
+                "buf"
+              ]
+            }
+          }
+        },
+        {
+          "id": "scan",
+          "params": [
+            {
+              "name": "scan_buf",
+              "type": "mutbuf"
+            },
+            {
+              "name": "scan_expected0",
+              "type": "u64"
+            },
+            {
+              "name": "scan_expected1",
+              "type": "u64"
+            },
+            {
+              "name": "scan_new0",
+              "type": "u64"
+            },
+            {
+              "name": "scan_new1",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "read_offset0",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "read_offset8",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "scan_buf",
+                "read_offset0"
+              ],
+              "out": [
+                {
+                  "name": "old0",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "scan_buf",
+                "read_offset8"
+              ],
+              "out": [
+                {
+                  "name": "old1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "old0",
+                "scan_expected0"
+              ],
+              "out": [
+                {
+                  "name": "match0",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "old1",
+                "scan_expected1"
+              ],
+              "out": [
+                {
+                  "name": "match1",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "match0",
+                "match1"
+              ],
+              "out": [
+                {
+                  "name": "both_match",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "both_match",
+            "then": {
+              "target": "commit",
+              "args": [
+                "scan_buf",
+                "scan_new0",
+                "scan_new1"
+              ]
+            },
+            "else": {
+              "target": "mismatch",
+              "args": [
+                "scan_buf"
+              ]
+            }
+          }
+        },
+        {
+          "id": "commit",
+          "params": [
+            {
+              "name": "commit_buf",
+              "type": "mutbuf"
+            },
+            {
+              "name": "commit_new0",
+              "type": "u64"
+            },
+            {
+              "name": "commit_new1",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "write_offset0",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "write_offset8",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "commit_buf",
+                "write_offset0",
+                "commit_new0"
+              ],
+              "out": [],
+              "attrs": {}
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "commit_buf",
+                "write_offset8",
+                "commit_new1"
+              ],
+              "out": [],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "return_applied",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "return_applied"
+            ]
+          }
+        },
+        {
+          "id": "mismatch",
+          "params": [
+            {
+              "name": "mismatch_buf",
+              "type": "mutbuf"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "return_mismatch",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "return_mismatch"
+            ]
+          }
+        },
+        {
+          "id": "bad_extent",
+          "params": [
+            {
+              "name": "extent_buf",
+              "type": "mutbuf"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "return_bad_extent",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "return_bad_extent"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

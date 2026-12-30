@@ -1,0 +1,307 @@
+{
+  "schema": "hepta.hcsn.hia-pair-discovery.v1",
+  "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+  "manifest": {
+    "id": "a-6a52baa79b384478a0a4db9c9b1d823d",
+    "sha256": "e9525cc95adda2b6a3600f56c1f710dad75708733dfd114104622cf754a68e53",
+    "uri": "hia://artifacts/193156da8c4046f38b30e2793ea213f2"
+  },
+  "profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "23e98ccecd37d9fa2884fb20baca238f91e6699a948c6b3b186dea5e1803aa94"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    },
+    "validation_scalar_calls": {
+      "id": "hia-validation_scalar_calls-v1",
+      "sha256": "a5e07e3bd9813c1d3672268f82eee911c61f89ea5ddcf743fd909afd4b5c3426"
+    }
+  },
+  "source_resources": {
+    "language_registry": {
+      "id": "a-ec8e90fa08bc46109e38d60906ceaeed",
+      "sha256": "91801442f1ebe39842f378a18dcee5520a31ccf360530ab5e5fbd68f37e65c41",
+      "uri": "hia://artifacts/8e0b395b3017438ba1cc0d6e4adbf4b7"
+    },
+    "core_language": {
+      "id": "a-a30e87aa72b2409a88575a2a6b714c48",
+      "sha256": "3fd6e880812e0367aa8a4868c35f078ffdd3c94e451a380b04e7918f8af3bd94",
+      "uri": "hia://artifacts/c5a0a8faef4340419d036786727cc4af"
+    },
+    "buffer_lifecycle_guide": {
+      "id": "a-9cf229e8660d480da5ed76476c6499f9",
+      "sha256": "19da24a8bd3480cc169e9eceeb065b4ca7b94bb381708cb0c28795738e065aa2",
+      "uri": "hia://artifacts/3711408d81b34f93b692b03959bff702"
+    },
+    "machine_validation_guide": {
+      "id": "a-b9d5e189a7bb44ff81146d22f6eeaf48",
+      "sha256": "a3907ed1290fdea13e9803514d74617a68d7732671406029c4a87b9e81236d7e",
+      "uri": "hia://artifacts/854c3eff277c46a5bf87fdfd81a38c16"
+    },
+    "tool_catalog": {
+      "id": "a-f54825c0960347cf8448c158b82373f5",
+      "sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+      "uri": "hia://artifacts/eea409558b9a4cf98a65a613e5c5c831"
+    },
+    "workload_schema": {
+      "id": "a-7c36a82db952422b97bc40e807491c42",
+      "sha256": "53b877e2c946727c3a95baccdf74eda8bcc32674626fb85fc2113cfbd665a48f",
+      "uri": "hia://artifacts/81d319566f23470496e35f5ce414b201"
+    },
+    "verification_examples": {
+      "id": "a-e0ee059fa40140f994bcfa5bb67ddc35",
+      "sha256": "1b149a71b520f638bafc530ad4576828b0700487db25fec85e7c3194cd934dbb",
+      "uri": "hia://artifacts/c5df63be20234ad0ab082ab18cdc1083"
+    }
+  },
+  "backend_profile": {
+    "borrowed_byte_snapshots": {
+      "independent_native_refinement": "unsupported",
+      "max_buffer_bytes": 1048576,
+      "max_workload_buffer_bytes": 33554432,
+      "observation": "all external bytes on return and confirmed abort; fresh initial bytes on every repetition",
+      "pointer_authority": "child-owned distinct synchronous allocations; caller supplies bytes only",
+      "profile": "hepta.hia.agent.borrowed-byte-snapshots.v1",
+      "reference_limits": {
+        "max_call_depth": 256,
+        "max_heap_bytes": 16777216,
+        "max_steps": 10000000
+      },
+      "workload_schema": "hepta.hia.agent.workload.v2"
+    },
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "core_schemas": [
+      "hepta.hia.program.v1",
+      "hepta.hia.program.v2",
+      "hepta.hia.program.v3",
+      "hepta.hia.program.v4",
+      "hepta.hia.program.v5",
+      "hepta.hia.program.v6",
+      "hepta.hia.program.v7",
+      "hepta.hia.program.v8",
+      "hepta.hia.program.v9"
+    ],
+    "external_abi": "v1 integer/bool scalar inputs and at most one scalar/unit result; v2 explicit readbuf/mutbuf snapshots and one u32 result",
+    "implementation": {
+      "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+      "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+      "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+    },
+    "max_exports": 128,
+    "max_stack_frame_bytes": 65536,
+    "native_resource_limits": "disposable child wall/CPU/address-space limits; no VM tick guarantee",
+    "object_emission_external_tool": false,
+    "opcodes": [
+      "bit.and",
+      "bit.not",
+      "bit.or",
+      "bit.xor",
+      "bool.and",
+      "bool.not",
+      "bool.or",
+      "borrow.mut",
+      "borrow.read",
+      "buffer.copy",
+      "buffer.copy_range",
+      "buffer.fill",
+      "buffer.fill_range",
+      "buffer.len",
+      "buffer.load",
+      "buffer.load.u64.be",
+      "buffer.load.u64.le",
+      "buffer.move_within",
+      "buffer.new",
+      "buffer.store",
+      "buffer.store.u64.be",
+      "buffer.store.u64.le",
+      "buffer.swap",
+      "buffer.try_new",
+      "call",
+      "chain.empty",
+      "chain.head_mut",
+      "chain.head_read",
+      "chain.is_empty",
+      "chain.pop",
+      "chain.try_push",
+      "compare.eq",
+      "compare.ge",
+      "compare.gt",
+      "compare.le",
+      "compare.lt",
+      "compare.ne",
+      "const",
+      "int.add.checked",
+      "int.add.wrap",
+      "int.cast",
+      "int.div.checked",
+      "int.mul.checked",
+      "int.mul.wrap",
+      "int.neg.checked",
+      "int.rem.checked",
+      "int.shl.checked",
+      "int.shr.checked",
+      "int.sub.checked",
+      "int.sub.wrap",
+      "loan.end",
+      "owner.drop",
+      "owner.move",
+      "select"
+    ],
+    "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+    "runtime_imports": [
+      "abort",
+      "calloc",
+      "free",
+      "malloc",
+      "memcpy",
+      "memmove",
+      "memset"
+    ],
+    "schema": "hepta.hia.agent.backend-profile.v1",
+    "self_hosted": false,
+    "shared_linker": "GNU ld only",
+    "target": "x86_64-unknown-linux-gnu",
+    "universal_backend_refinement_proved": false
+  },
+  "primitive_types": [
+    "bool",
+    "buffer",
+    "chain",
+    "i16",
+    "i32",
+    "i64",
+    "i8",
+    "isize",
+    "mutbuf",
+    "readbuf",
+    "u16",
+    "u32",
+    "u64",
+    "u8",
+    "unit",
+    "usize"
+  ],
+  "word_memory_ops": [
+    {
+      "attributes": [],
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "guards": [
+        "read:0"
+      ],
+      "name": "buffer.load.u64.le",
+      "operands": [
+        "view",
+        "usize"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "u64"
+      ],
+      "semantic_rule": "checked_unaligned_u64_little_load",
+      "since": 9,
+      "traps": [
+        "bounds"
+      ]
+    },
+    {
+      "attributes": [],
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "guards": [
+        "read:0"
+      ],
+      "name": "buffer.load.u64.be",
+      "operands": [
+        "view",
+        "usize"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "u64"
+      ],
+      "semantic_rule": "checked_unaligned_u64_big_load",
+      "since": 9,
+      "traps": [
+        "bounds"
+      ]
+    },
+    {
+      "attributes": [],
+      "effects": [
+        "write",
+        "trap"
+      ],
+      "guards": [
+        "write:0"
+      ],
+      "name": "buffer.store.u64.le",
+      "operands": [
+        "mutbuf",
+        "usize",
+        "u64"
+      ],
+      "resource_transition": "none",
+      "results": [],
+      "semantic_rule": "check_complete_range_before_u64_little_store",
+      "since": 9,
+      "traps": [
+        "bounds"
+      ]
+    },
+    {
+      "attributes": [],
+      "effects": [
+        "write",
+        "trap"
+      ],
+      "guards": [
+        "write:0"
+      ],
+      "name": "buffer.store.u64.be",
+      "operands": [
+        "mutbuf",
+        "usize",
+        "u64"
+      ],
+      "resource_transition": "none",
+      "results": [],
+      "semantic_rule": "check_complete_range_before_u64_big_store",
+      "since": 9,
+      "traps": [
+        "bounds"
+      ]
+    }
+  ],
+  "discovery_executed_target": false,
+  "execution_authority_source": "explicit parent task authorization; discovery is not authority",
+  "scope": "Read-only installed discovery, no target reachability or whole-native-delivery assertion"
+}

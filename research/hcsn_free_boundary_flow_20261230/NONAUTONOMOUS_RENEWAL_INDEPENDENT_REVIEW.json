@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.hcsn.nonautonomous-renewal-independent-static-review.v1",
+  "status": "NO_REQUIRED_MATHEMATICAL_FIX_FOUND_UNDER_STATED_CONTRACT",
+  "source": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NONAUTONOMOUS_RENEWAL.zh.md",
+    "bytes": 24406,
+    "sha256": "a187b67c385db8e8c8bc0249b99c50b6d9d5b59f8a509879dec880e4efe3dae7",
+    "read_scope": "Complete 44-equation manuscript",
+    "identity_verification": "Read-only full text plus independent configured-host file_info full size/SHA; no process or scientific execution."
+  },
+  "review_method": "Independent symbolic derivation, manuscript comparison and explicit scope analysis; not numerical qualification or machine-checked formal proof.",
+  "contract": {
+    "time": "fixed finite T>0",
+    "parameters": "fixed sigma>0, x>0, refractory r>0",
+    "drift": "deterministic L2[0,T] for expectation/measure derivatives; continuous input topology for the stronger Volterra density derivative",
+    "path_rule": "From x, hit zero, wait exactly r, then reset to x; no initial refractory interval. Same canonical zero-drift path functional for every drift law."
+  },
+  "reviewed_core": [
+    {
+      "topic": "finite count",
+      "finding": "Each free excursion is strictly positive in time, so tau_k>(k-1)r and N_T<=ceil(T/r), including integer T/r."
+    },
+    {
+      "topic": "whole-calendar measure change",
+      "finding": "Girsanov shifts the canonical path; increments ignored during refractory cancel on release. The full-calendar deterministic score remains valid."
+    },
+    {
+      "topic": "Frechet remainder",
+      "finding": "For v=||h||_2^2/sigma^2, E(exp(I-v/2)-1-I)^2=exp(v)-1-v. The count remainder is bounded by (K/2)*sqrt(exp(v)-1-v)."
+    },
+    {
+      "topic": "count derivative",
+      "finding": "DM[h]=E_mu[N_T I_h], bounded by K||h||_2/(2 sigma) through score centering and Var(N_T)<=K^2/4."
+    },
+    {
+      "topic": "expected event measure",
+      "finding": "Setwise/kernel construction gives a countably additive signed derivative and a TV-uniform remainder; no Bochner strong measurability of random atomic measures is assumed."
+    },
+    {
+      "topic": "TV convention",
+      "finding": "sup over measurable |f|<=1; no extra factor 1/2. Derivative norm <=K||h||_2/sigma."
+    },
+    {
+      "topic": "C1 derivative continuity",
+      "finding": "Score shift under a changed base law and the exponential L2 moment give operator-norm continuity of the derivative."
+    },
+    {
+      "topic": "density versus intensity",
+      "finding": "Equivalence gives an L1 mean-flux density; L2/TV alone gives no pointwise density derivative or full-state conditional intensity. The manuscript separately proves stronger density derivatives in the continuous input topology."
+    },
+    {
+      "topic": "Volterra and renewal",
+      "finding": "Fortet-to-second-kind signs and factors, weighted weakly singular kernel, finite nilpotent renewal sum and initial-cohort mass conservation are consistent."
+    },
+    {
+      "topic": "global deterministic population gain",
+      "finding": "In max-cell C sup norm, L_T=max_i sum_j |W_ij| B_ij,T K_j(T) sqrt(T)/sigma_j is a sufficient global contraction constant."
+    },
+    {
+      "topic": "short-segment continuation",
+      "finding": "Identical prefixes and delta<min r_j give at most one new event per path; L_delta<=max_i sum_j |W_ij| B_ij,delta sqrt(delta)/sigma_j. C1 kernels with k(0)=0 permit uniform finite-segment continuation."
+    },
+    {
+      "topic": "fixed-point parameter tangent",
+      "finding": "For jointly C1 a/W with fixed kernel,x,sigma,r, a causal block inverse retains already-solved prefix tangents as nonzero forcing. It does not imply a segment-count-independent condition number."
+    },
+    {
+      "topic": "loss of general drift monotonicity",
+      "finding": "The manuscript counterexample is valid after common order-preserving smoothing and sufficiently small common strictly positive noise; it is an existence proof, not a numerical run."
+    }
+  ],
+  "counterexample_review": {
+    "parameters_as_exact_strings": {
+      "x": "1",
+      "r": "1",
+      "T": "21/10"
+    },
+    "zero_noise_skeleton": {
+      "lower_drift_first_event": "1/10",
+      "lower_drift_release": "11/10",
+      "lower_drift_final_active_distance": "7",
+      "lower_drift_count": 1,
+      "higher_drift_first_event": "9/10",
+      "higher_drift_release": "19/10",
+      "higher_drift_second_event": "2",
+      "higher_drift_count": 2
+    },
+    "positive_noise_conclusion": "A common strictly positive sigma exists for fixed smoothed ordered drifts with E_mu_minus N_T < E_mu_plus N_T. No numerical sigma was selected or tested.",
+    "uniform_domination": "N_T<=3 for bounded-convergence step"
+  },
+  "required_mathematical_fixes": [],
+  "remaining_boundaries": [
+    "No single-path classical gradient or autograd-through-hitting implementation follows from the score formula.",
+    "No numerical solver, discretization/rounding enclosure, low-variance estimator or training advantage was executed.",
+    "Drift-only Girsanov differentiation does not automatically differentiate reset x, noise sigma, refractory r or a moving boundary.",
+    "The deterministic expected-event population model is not an exact marginal closure for a finite randomly coupled network.",
+    "Unfiltered instantaneous-density feedback and infinite-time stability/tail classification need separate assumptions and proofs.",
+    "General time-input count is not pointwise antitone; target reachability, unique inversion and protected weight editing remain separate problems."
+  ],
+  "execution": {
+    "scientific_imports": 0,
+    "scientific_processes": 0,
+    "simulations": 0,
+    "numerical_qualifications": 0,
+    "autograd_calls": 0,
+    "training_runs": 0,
+    "new_data_samples": 0,
+    "frozen_source_modifications": 0
+  },
+  "report": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NONAUTONOMOUS_RENEWAL_INDEPENDENT_REVIEW.zh.md",
+    "bytes": 16884,
+    "sha256": "a7f2064d6369675c8b80b0e2480e7b50179c3463a413e0b34e54810748933db5"
+  },
+  "publication_scope": "Theory-only independent review. Does not add cases to or alter the existing 568-check renewal qualification."
+}
