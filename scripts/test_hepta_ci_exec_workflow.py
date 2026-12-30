@@ -91,9 +91,7 @@ class ArchitecturePreflightTests(unittest.TestCase):
             timeout=60,
             check=False,
         )
-        record_path = (
-            runner_temp / "hepta-command-records/prospective-merge-tests.json"
-        )
+        record_path = runner_temp / "hepta-command-records/prospective-merge-tests.json"
         self.assertTrue(record_path.is_file(), result.stdout + result.stderr)
         record = json.loads(record_path.read_text())
         self.assertEqual(github_env.read_text(), "UNCHANGED=original\n")
