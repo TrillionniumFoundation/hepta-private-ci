@@ -1,0 +1,128 @@
+{
+  "balanced": [
+    {
+      "N": 768,
+      "after_max": 20,
+      "at_max": 19,
+      "max_e": 7,
+      "n": 384,
+      "u": 384
+    },
+    {
+      "N": 1152,
+      "after_max": 29,
+      "at_max": 27,
+      "max_e": 13,
+      "n": 576,
+      "u": 576
+    },
+    {
+      "N": 1344,
+      "after_max": 34,
+      "at_max": 33,
+      "max_e": 17,
+      "n": 672,
+      "u": 672
+    },
+    {
+      "N": 1536,
+      "after_max": 40,
+      "at_max": 38,
+      "max_e": 21,
+      "n": 768,
+      "u": 768
+    }
+  ],
+  "concentrated": {
+    "cumulative": [
+      {
+        "R": 6,
+        "average_below_or_equal_5pct": true,
+        "e": 0,
+        "n": 384,
+        "prefix_size": 768,
+        "u": 384
+      },
+      {
+        "R": 6,
+        "average_below_or_equal_5pct": true,
+        "e": 0,
+        "n": 576,
+        "prefix_size": 1152,
+        "u": 576
+      },
+      {
+        "R": 6,
+        "average_below_or_equal_5pct": true,
+        "e": 0,
+        "n": 672,
+        "prefix_size": 1344,
+        "u": 672
+      },
+      {
+        "R": 38,
+        "average_below_or_equal_5pct": true,
+        "e": 21,
+        "n": 768,
+        "prefix_size": 1536,
+        "u": 768
+      }
+    ],
+    "diagnostic_only": true,
+    "per_prefix_alpha": "1/80",
+    "separate_family_alpha": "1/20"
+  },
+  "exhaustive": {
+    "5": {
+      "masks": 924,
+      "patterns": 240,
+      "worst_family_failure": "4/21"
+    },
+    "80": {
+      "masks": 924,
+      "patterns": 240,
+      "worst_family_failure": "1/132"
+    }
+  },
+  "not_nested": {
+    "cumulative": [
+      {
+        "R": 20,
+        "average_below_or_equal_5pct": false,
+        "e": 8,
+        "n": 384,
+        "prefix_size": 768,
+        "u": 384
+      },
+      {
+        "R": 20,
+        "average_below_or_equal_5pct": true,
+        "e": 8,
+        "n": 576,
+        "prefix_size": 1152,
+        "u": 576
+      },
+      {
+        "R": 20,
+        "average_below_or_equal_5pct": true,
+        "e": 8,
+        "n": 672,
+        "prefix_size": 1344,
+        "u": 672
+      },
+      {
+        "R": 20,
+        "average_below_or_equal_5pct": true,
+        "e": 8,
+        "n": 768,
+        "prefix_size": 1536,
+        "u": 768
+      }
+    ],
+    "diagnostic_only": true,
+    "per_prefix_alpha": "1/80",
+    "separate_family_alpha": "1/20"
+  },
+  "separate_family_budget": true,
+  "synthetic_only": true
+}

@@ -1,0 +1,103 @@
+{
+  "family": {
+    "5": {
+      "any_failure_count": 3360,
+      "error_configurations": 240,
+      "splits": 924,
+      "worst_any_failure": "5/66"
+    },
+    "80": {
+      "any_failure_count": 0,
+      "error_configurations": 240,
+      "splits": 924,
+      "worst_any_failure": "0"
+    }
+  },
+  "individual": {
+    "distributions": 2020,
+    "equality_at_one_over_80_correct": true,
+    "maximum_budget_ratio": "1",
+    "subsets": 81920,
+    "undercovered_outcomes": 5142
+  },
+  "interface": {
+    "accepted_count": 576,
+    "bad_at_most": 27,
+    "bad_cases_rejected": 14,
+    "no_candidates_when_no_unlabelled_or_no_calibration": true,
+    "synthetic_balanced": [
+      {
+        "R": 19,
+        "accept": true,
+        "cell": 0,
+        "e": 7,
+        "n": 384,
+        "size": 768,
+        "start": 0,
+        "stop": 768,
+        "u": 384
+      },
+      {
+        "R": 8,
+        "accept": true,
+        "cell": 1,
+        "e": 1,
+        "n": 192,
+        "size": 384,
+        "start": 768,
+        "stop": 1152,
+        "u": 192
+      },
+      {
+        "R": 6,
+        "accept": false,
+        "cell": 2,
+        "e": 0,
+        "n": 96,
+        "size": 192,
+        "start": 1152,
+        "stop": 1344,
+        "u": 96
+      },
+      {
+        "R": 6,
+        "accept": false,
+        "cell": 3,
+        "e": 0,
+        "n": 96,
+        "size": 192,
+        "start": 1344,
+        "stop": 1536,
+        "u": 96
+      }
+    ]
+  },
+  "power": {
+    "both_small_pass_upper_ppb": 20195,
+    "either_small_pass_upper_ppb": 14295914,
+    "one_small_pass_upper_ppb": 7158054,
+    "small_cell_zero_error_calibration_intervals": [
+      [
+        111,
+        112
+      ],
+      [
+        127,
+        132
+      ],
+      [
+        147,
+        152
+      ],
+      [
+        171,
+        172
+      ],
+      [
+        190,
+        191
+      ]
+    ]
+  },
+  "synthetic_only": true
+}
