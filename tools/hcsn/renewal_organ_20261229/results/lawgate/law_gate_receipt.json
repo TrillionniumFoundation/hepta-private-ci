@@ -1,0 +1,3808 @@
+{
+ "bound": {
+  "M": "1",
+  "actions": [
+   "root",
+   "rE",
+   "rV",
+   "cE",
+   "cV"
+  ],
+  "beta": "1/2",
+  "bound": "1/32",
+  "budget": [
+   "1/20",
+   1,
+   "1/80",
+   "1/80",
+   15
+  ],
+  "clock": "two-decisions",
+  "counts": 65536,
+  "decoder": "strict-lt",
+  "encoder": "observed-rare-or-common",
+  "endpoint": [
+   -1,
+   0
+  ],
+  "generation": "Q38-common-uniform8-v1",
+  "lam": 0,
+  "meter": "bounded-conditional-mean-v1",
+  "missing": "keep-all-confirmed",
+  "policies": [
+   "EE",
+   "EV",
+   "VE",
+   "VV"
+  ],
+  "radix": 18446744073709551616,
+  "rho": 1,
+  "support": [
+   "11",
+   "10",
+   "01",
+   "00"
+  ],
+  "upstream": "ecbec8d2b56780f706d6e0d5b44fc528086f6700",
+  "weights": {
+   "new": {
+    "cE": 61203283968,
+    "cV": 85899345920,
+    "rE": 164282499072,
+    "rV": 188978561024,
+    "root": 17179869184
+   },
+   "old": {
+    "cE": 68719476736,
+    "cV": 120259084288,
+    "rE": 171798691840,
+    "rV": 223338299392,
+    "root": 17179869184
+   }
+  }
+ },
+ "checks": [
+  {
+   "name": "same-law-and-wrong-gain",
+   "pass_test": true
+  },
+  {
+   "name": "regularizer-identity",
+   "pass_test": true
+  },
+  {
+   "name": "all-finite-positive-gamma",
+   "pass_test": true
+  },
+  {
+   "name": "pending-geometry",
+   "pass_test": true
+  },
+  {
+   "name": "hidden-shared-bit",
+   "pass_test": true
+  },
+  {
+   "name": "terminal-domain",
+   "pass_test": true
+  },
+  {
+   "name": "structural-nesting-all-symbols",
+   "pass_test": true
+  },
+  {
+   "name": "structural-common-root",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rootold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rEold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rVold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cEold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cVold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rootnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rEnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rVnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cEnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cVnew",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEErE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEVrE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEVroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVErV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVVrV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVVroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEErE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEVrE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEVroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVErV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVVrV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVVroot",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-EE",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-EE",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-EE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-EV",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-EV",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-EV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-VE",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-VE",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-VE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-VV",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-VV",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-VV",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rootold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rEold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rVold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cEold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cVold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rootnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rEnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rVnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cEnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cVnew",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEErE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEVrE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEVroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVErV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVVrV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVVroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEErE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEVrE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEVroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVErV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVVrV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVVroot",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-EE",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-EE",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-EE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-EV",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-EV",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-EV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-VE",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-VE",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-VE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-VV",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-VV",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-VV",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rootold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rEold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rVold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cEold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cVold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rootnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rEnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rVnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cEnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cVnew",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEErE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEVrE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEVroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVErV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVVrV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVVroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEErE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEVrE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEVroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVErV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVVrV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVVroot",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-EE",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-EE",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-EE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-EV",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-EV",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-EV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-VE",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-VE",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-VE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-VV",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-VV",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-VV",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rootold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rEold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rVold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cEold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cVold",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rootnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rEnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-rVnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cEnew",
+   "pass_test": true
+  },
+  {
+   "name": "true-law-in-row-cVnew",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEErE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEVrE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldEVroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVErV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVVrV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-oldVVroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEErE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEVrE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newEVroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVErV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVEcE",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVEroot",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVVrV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVVcV",
+   "pass_test": true
+  },
+  {
+   "name": "value-enclosure-newVVroot",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-EE",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-EE",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-EE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-EV",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-EV",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-EV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cE",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-VE",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-VE",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-VE",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-rV",
+   "pass_test": true
+  },
+  {
+   "name": "paired-effect-support-cV",
+   "pass_test": true
+  },
+  {
+   "name": "never-weaker-than-minimum",
+   "pass_test": true
+  },
+  {
+   "name": "gain-contained-VV",
+   "pass_test": true
+  },
+  {
+   "name": "true-sign-VV",
+   "pass_test": true
+  },
+  {
+   "name": "new-optimality-band-VV",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-oldEErare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-oldEEcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-oldEEroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-oldEVrare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-oldEVcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-oldEVroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-oldVErare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-oldVEcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-oldVEroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-oldVVrare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-oldVVcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-oldVVroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-newEErare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-newEEcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-newEEroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-newEVrare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-newEVcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-newEVroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-newVErare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-newVEcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-newVEroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-newVVrare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-newVVcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-complete-newVVroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-oldEErare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-oldEEcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-oldEEroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-oldEVrare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-oldEVcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-oldEVroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-oldVErare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-oldVEcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-oldVEroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-oldVVrare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-oldVVcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-oldVVroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-newEErare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-newEEcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-newEEroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-newEVrare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-newEVcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-newEVroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-newVErare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-newVEcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-newVEroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-newVVrare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-newVVcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-rare-newVVroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-oldEErare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-oldEEcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-oldEEroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-oldEVrare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-oldEVcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-oldEVroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-oldVErare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-oldVEcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-oldVEroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-oldVVrare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-oldVVcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-oldVVroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-newEErare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-newEEcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-newEEroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-newEVrare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-newEVcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-newEVroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-newVErare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-newVEcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-newVEroot",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-newVVrare",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-newVVcommon",
+   "pass_test": true
+  },
+  {
+   "name": "nested-pending-newVVroot",
+   "pass_test": true
+  },
+  {
+   "name": "weak-edit-separate-inconclusive",
+   "pass_test": true
+  },
+  {
+   "name": "weak-edit-supported",
+   "pass_test": true
+  },
+  {
+   "name": "removing-structural-evidence",
+   "pass_test": true
+  },
+  {
+   "name": "larger-edit-certified",
+   "pass_test": true
+  },
+  {
+   "name": "rare-branch-matters",
+   "pass_test": true
+  },
+  {
+   "name": "abstain-pending",
+   "pass_test": true
+  },
+  {
+   "name": "abstain-none",
+   "pass_test": true
+  },
+  {
+   "name": "zero-data-simplex",
+   "pass_test": true
+  },
+  {
+   "name": "break-even-is-not-positive",
+   "pass_test": true
+  },
+  {
+   "name": "refuse-different-checkpoint",
+   "pass_test": true
+  },
+  {
+   "name": "refuse-unknown-membership",
+   "pass_test": true
+  },
+  {
+   "name": "refuse-duplicate-blocks",
+   "pass_test": true
+  },
+  {
+   "name": "refuse-unknown-cost",
+   "pass_test": true
+  },
+  {
+   "name": "refuse-outside-cost",
+   "pass_test": true
+  },
+  {
+   "name": "refuse-new-result",
+   "pass_test": true
+  },
+  {
+   "name": "refuse-reverse-on-nested-pair",
+   "pass_test": true
+  },
+  {
+   "name": "refuse-absent-action",
+   "pass_test": true
+  },
+  {
+   "name": "refuse-wrong-history",
+   "pass_test": true
+  },
+  {
+   "name": "refuse-broken-count",
+   "pass_test": true
+  }
+ ],
+ "examples": {
+  "algebraic": [
+   "-10312043428088987147/36893488147419103232",
+   "-41248173712355948587/147573952589676412928"
+  ],
+  "appendix": [
+   [
+    "-2228320226145520387/4611686018427387904",
+    "-17826561809164163095/36893488147419103232"
+   ],
+   [
+    "-11253692476581326757/18446744073709551616",
+    "-22507384953162653513/36893488147419103232"
+   ],
+   [
+    "-2228320226145520387/4611686018427387904",
+    "-17826561809164163095/36893488147419103232"
+   ]
+  ],
+  "derivative_affine_gamma": [
+   "1/2",
+   "0"
+  ],
+  "missing": [
+   "1/10",
+   "2/5",
+   "3/5"
+  ],
+  "optimistic": [
+   "0",
+   "0"
+  ],
+  "true_gain": 0,
+  "unchanged": [
+   "-10312043428088987147/36893488147419103232",
+   "-20624086856177974293/73786976294838206464"
+  ]
+ },
+ "passed": true,
+ "pins": {
+  "absent-action": "rows",
+  "broken-count": "totals",
+  "different-checkpoint": "identity",
+  "duplicate-blocks": "membership",
+  "new-result": "support",
+  "outside-cost": "cost-bound",
+  "reverse-on-nested-pair": "nesting",
+  "unknown-cost": "cost-contract",
+  "unknown-membership": "membership",
+  "wrong-history": "row-key"
+ },
+ "source_sha256": "dd3eb2e5ee7fa8eabf749a876d798af5160bc40e2e42e6cfd4401c81779f125c",
+ "stages": {
+  "complete": {
+   "comparison": {
+    "EE": {
+     "coupled": {
+      "accept": true,
+      "extra_root_fee_break_even": "740637869120599029/295147905179352825856",
+      "leaves": [
+       "1095469881417032707/295147905179352825856",
+       "1095469881417032707/295147905179352825856"
+      ],
+      "simple": "740637869120599029/590295810358705651712",
+      "weighted": "740637869120599029/590295810358705651712"
+     },
+     "model": "-6606340127320008063/295147905179352825856",
+     "separate": "-6876700533802226779084144699248613415/1361129467683753853853498429727072845824",
+     "true_interval": [
+      "4369664023568450187/590295810358705651712",
+      "4369664023568450211/590295810358705651712"
+     ],
+     "unrestricted": {
+      "accept": false,
+      "extra_root_fee_break_even": "-1333326642548774217/295147905179352825856",
+      "leaves": [
+       "-978494630252340539/295147905179352825856",
+       "-978494630252340539/295147905179352825856"
+      ],
+      "simple": "-1333326642548774217/590295810358705651712",
+      "weighted": "-1333326642548774217/590295810358705651712"
+     }
+    },
+    "EV": {
+     "coupled": {
+      "accept": true,
+      "extra_root_fee_break_even": "2632864382074187870349/75557863725914323419136",
+      "leaves": [
+       "1095469881417032707/295147905179352825856",
+       "11904108987106223107/295147905179352825856"
+      ],
+      "simple": "740637869120599029/590295810358705651712",
+      "weighted": "2632864382074187870349/151115727451828646838272"
+     },
+     "model": "1529307376765797139/1180591620717411303424",
+     "separate": "55535906297541588300366478343407415111/2722258935367507707706996859454145691648",
+     "true_interval": [
+      "36693995933182729765/1180591620717411303424",
+      "36693995933182729813/1180591620717411303424"
+     ],
+     "unrestricted": {
+      "accept": true,
+      "extra_root_fee_break_even": "39169824545835342455775287029124470047/1361129467683753853853498429727072845824",
+      "leaves": [
+       "-978494630252340539/295147905179352825856",
+       "10150575925078499341/295147905179352825856"
+      ],
+      "simple": "-1333326642548774217/590295810358705651712",
+      "weighted": "39169824545835342455775287029124470047/2722258935367507707706996859454145691648"
+     }
+    },
+    "VE": {
+     "coupled": {
+      "accept": true,
+      "extra_root_fee_break_even": "254624679026860989999/75557863725914323419136",
+      "leaves": [
+       "11904108987106223107/295147905179352825856",
+       "1095469881417032707/295147905179352825856"
+      ],
+      "simple": "740637869120599029/590295810358705651712",
+      "weighted": "254624679026860989999/151115727451828646838272"
+     },
+     "model": "-6168896880156600953/295147905179352825856",
+     "separate": "-12742746139758379303671986671749070689/2722258935367507707706996859454145691648",
+     "true_interval": [
+      "5244550517895264407/590295810358705651712",
+      "5244550517895264431/590295810358705651712"
+     ],
+     "unrestricted": {
+      "accept": false,
+      "extra_root_fee_break_even": "-4942837875335934033442390226985143883/1361129467683753853853498429727072845824",
+      "leaves": [
+       "10150575925078499341/295147905179352825856",
+       "-978494630252340539/295147905179352825856"
+      ],
+      "simple": "-1333326642548774217/590295810358705651712",
+      "weighted": "-4942837875335934033442390226985143883/2722258935367507707706996859454145691648"
+     }
+    },
+    "VV": {
+     "coupled": {
+      "accept": true,
+      "extra_root_fee_break_even": "11549276974809789429/295147905179352825856",
+      "leaves": [
+       "11904108987106223107/295147905179352825856",
+       "11904108987106223107/295147905179352825856"
+      ],
+      "simple": "11549276974809789429/590295810358705651712",
+      "weighted": "11549276974809789429/590295810358705651712"
+     },
+     "model": "3162818703407021227/1180591620717411303424",
+     "separate": "14095274174900331846255862009551484941/680564733841876926926749214863536422912",
+     "true_interval": [
+      "38327507259823953853/1180591620717411303424",
+      "38327507259823953901/1180591620717411303424"
+     ],
+     "unrestricted": {
+      "accept": true,
+      "extra_root_fee_break_even": "9795743912782065663/295147905179352825856",
+      "leaves": [
+       "10150575925078499341/295147905179352825856",
+       "10150575925078499341/295147905179352825856"
+      ],
+      "simple": "9795743912782065663/590295810358705651712",
+      "weighted": "9795743912782065663/590295810358705651712"
+     }
+    }
+   },
+   "optima": {
+    "new": {
+     "known_lower": "-180671361446495748061/2361183241434822606848",
+     "known_upper": "-180671361446495748013/2361183241434822606848",
+     "lower": "-28159492879339552089726238496750410019/340282366920938463463374607431768211456",
+     "upper": "-47794153741592647115301851930845365635/680564733841876926926749214863536422912"
+    },
+    "old": {
+     "known_lower": "-198150017540769548857/2361183241434822606848",
+     "known_upper": "-198150017540769548809/2361183241434822606848",
+     "lower": "-245234907825680281433702894898354661475/2722258935367507707706996859454145691648",
+     "upper": "-105761270983555981579820809287753026661/1361129467683753853853498429727072845824"
+    }
+   },
+   "paths": {
+    "new": {
+     "EE": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-85641447049702874831/590295810358705651712",
+        "-75035873127828873321/590295810358705651712"
+       ],
+       "known": [
+        "-2511128355864298967/18446744073709551616",
+        "-10044513423457195867/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-200063274847378995983/590295810358705651712",
+        "-191030697011658141257/590295810358705651712"
+       ],
+       "known": [
+        "-24445378850585113593/73786976294838206464",
+        "-3055672356323139199/9223372036854775808"
+       ]
+      },
+      "root": {
+       "D": "17582344278208466313/1180591620717411303424",
+       "bounds": [
+        "-28159492879339552089726238496750410019/340282366920938463463374607431768211456",
+        "-47794153741592647115301851930845365635/680564733841876926926749214863536422912"
+       ],
+       "known": [
+        "-180671361446495748061/2361183241434822606848",
+        "-180671361446495748013/2361183241434822606848"
+       ]
+      }
+     },
+     "EV": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-117089016478368312703/590295810358705651712",
+        "-106876771061941429337/590295810358705651712"
+       ],
+       "known": [
+        "-3499982780169266389/18446744073709551616",
+        "-13999931120677065555/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-200063274847378995983/590295810358705651712",
+        "-191030697011658141257/590295810358705651712"
+       ],
+       "known": [
+        "-24445378850585113593/73786976294838206464",
+        "-3055672356323139199/9223372036854775808"
+       ]
+      },
+      "root": {
+       "D": "17582344278208466313/1180591620717411303424",
+       "bounds": [
+        "-145848684412904500913133438983917363675/1361129467683753853853498429727072845824",
+        "-130433799971521302440010868372587494387/1361129467683753853853498429727072845824"
+       ],
+       "known": [
+        "-239690726170415134085/2361183241434822606848",
+        "-239690726170415134037/2361183241434822606848"
+       ]
+      }
+     },
+     "VE": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-85641447049702874831/590295810358705651712",
+        "-75035873127828873321/590295810358705651712"
+       ],
+       "known": [
+        "-2511128355864298967/18446744073709551616",
+        "-10044513423457195867/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-226991040669561622223/590295810358705651712",
+        "-218335675755262739209/590295810358705651712"
+       ],
+       "known": [
+        "-6958747293989807317/18446744073709551616",
+        "-27834989175959229267/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "17582344278208466313/1180591620717411303424",
+       "bounds": [
+        "-450394729223846243573191451030125253/5316911983139663491615228241121378304",
+        "-48611240939708381998230450150171609265/680564733841876926926749214863536422912"
+       ],
+       "known": [
+        "-23050884723946048911/295147905179352825856",
+        "-23050884723946048905/295147905179352825856"
+       ]
+      }
+     },
+     "VV": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-117089016478368312703/590295810358705651712",
+        "-106876771061941429337/590295810358705651712"
+       ],
+       "known": [
+        "-3499982780169266389/18446744073709551616",
+        "-13999931120677065555/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-226991040669561622223/590295810358705651712",
+        "-218335675755262739209/590295810358705651712"
+       ],
+       "known": [
+        "-6958747293989807317/18446744073709551616",
+        "-27834989175959229267/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "17582344278208466313/1180591620717411303424",
+       "bounds": [
+        "-148452523274167273556566150086791119439/1361129467683753853853498429727072845824",
+        "-132030042679402281687650907052206572111/1361129467683753853853498429727072845824"
+       ],
+       "known": [
+        "-7604423298417035385/73786976294838206464",
+        "-15208846596834070767/147573952589676412928"
+       ]
+      }
+     }
+    },
+    "old": {
+     "EE": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-94558528921855071455/590295810358705651712",
+        "-84074916711208966841/590295810358705651712"
+       ],
+       "known": [
+        "-11166731652961372255/73786976294838206464",
+        "-5583365826480686127/36893488147419103232"
+       ]
+      },
+      "rare": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-207600899454889119335/590295810358705651712",
+        "-198681930743178337353/590295810358705651712"
+       ],
+       "known": [
+        "-3174337169534804017/9223372036854775808",
+        "-25394697356278432135/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "17582344278208466313/1180591620717411303424",
+       "bounds": [
+        "-245234907825680281433702894898354661475/2722258935367507707706996859454145691648",
+        "-105761270983555981579820809287753026661/1361129467683753853853498429727072845824"
+       ],
+       "known": [
+        "-198150017540769548857/2361183241434822606848",
+        "-198150017540769548809/2361183241434822606848"
+       ]
+      }
+     },
+     "EV": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-155728702572258779375/590295810358705651712",
+        "-146038692942854339521/590295810358705651712"
+       ],
+       "known": [
+        "-18862454248253327097/73786976294838206464",
+        "-2357806781031665887/9223372036854775808"
+       ]
+      },
+      "rare": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-207600899454889119335/590295810358705651712",
+        "-198681930743178337353/590295810358705651712"
+       ],
+       "known": [
+        "-3174337169534804017/9223372036854775808",
+        "-25394697356278432135/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "17582344278208466313/1180591620717411303424",
+       "bounds": [
+        "-374573641677718065546663434693489880125/2722258935367507707706996859454145691648",
+        "-347233275123350590126633356311242142461/2722258935367507707706996859454145691648"
+       ],
+       "known": [
+        "-313078718036780593663/2361183241434822606848",
+        "-313078718036780593615/2361183241434822606848"
+       ]
+      }
+     },
+     "VE": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-94558528921855071455/590295810358705651712",
+        "-84074916711208966841/590295810358705651712"
+       ],
+       "known": [
+        "-11166731652961372255/73786976294838206464",
+        "-5583365826480686127/36893488147419103232"
+       ]
+      },
+      "rare": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-259294938195294954279/590295810358705651712",
+        "-251193267746339997329/590295810358705651712"
+       ],
+       "known": [
+        "-31907752930747430547/73786976294838206464",
+        "-15953876465373715273/36893488147419103232"
+       ]
+      },
+      "root": {
+       "D": "17582344278208466313/1180591620717411303424",
+       "bounds": [
+        "-255539103505966933574479757578396548011/2722258935367507707706996859454145691648",
+        "-217859355222850897405802036255675058847/2722258935367507707706996859454145691648"
+       ],
+       "known": [
+        "-51346319965787362241/590295810358705651712",
+        "-51346319965787362229/590295810358705651712"
+       ]
+      }
+     },
+     "VV": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-155728702572258779375/590295810358705651712",
+        "-146038692942854339521/590295810358705651712"
+       ],
+       "known": [
+        "-18862454248253327097/73786976294838206464",
+        "-2357806781031665887/9223372036854775808"
+       ]
+      },
+      "rare": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-259294938195294954279/590295810358705651712",
+        "-251193267746339997329/590295810358705651712"
+       ],
+       "known": [
+        "-31907752930747430547/73786976294838206464",
+        "-15953876465373715273/36893488147419103232"
+       ]
+      },
+      "root": {
+       "D": "17582344278208466313/1180591620717411303424",
+       "bounds": [
+        "-384435348647058747613477477997802028933/2722258935367507707706996859454145691648",
+        "-176643071623967937249077874105894089321/1361129467683753853853498429727072845824"
+       ],
+       "known": [
+        "-159998280034496520037/1180591620717411303424",
+        "-159998280034496520013/1180591620717411303424"
+       ]
+      }
+     }
+    }
+   },
+   "rows": {
+    "new": {
+     "cE": {
+      "c": [
+       "2236513394122369017/295147905179352825856",
+       "2519287812380874759/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "3821313149314880557/18446744073709551616",
+       "4393252571008904147/18446744073709551616"
+      ]
+     },
+     "cV": {
+      "c": [
+       "4542356403336062969/295147905179352825856",
+       "4825130821594568711/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "5478637812187223085/18446744073709551616",
+       "6050577233881246675/18446744073709551616"
+      ]
+     },
+     "rE": {
+      "c": [
+       "2236513394122369017/295147905179352825856",
+       "2519287812380874759/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "10738842176955962413/18446744073709551616",
+       "11310781598649986003/18446744073709551616"
+      ]
+     },
+     "rV": {
+      "c": [
+       "4542356403336062969/295147905179352825856",
+       "4825130821594568711/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "12396166839828304941/18446744073709551616",
+       "12968106261522328531/18446744073709551616"
+      ]
+     },
+     "root": {
+      "c": [
+       "1083591889515522041/295147905179352825856",
+       "1366366307774027783/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "866951793759835181/18446744073709551616",
+       "1438891215453858771/18446744073709551616"
+      ]
+     }
+    },
+    "old": {
+     "cE": {
+      "c": [
+       "2164455800084441081/295147905179352825856",
+       "2447230218342946823/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "4325716307580376109/18446744073709551616",
+       "4897655729274399699/18446744073709551616"
+      ]
+     },
+     "cV": {
+      "c": [
+       "4470298809298135033/295147905179352825856",
+       "4753073227556640775/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "7784480821400917037/18446744073709551616",
+       "8356420243094940627/18446744073709551616"
+      ]
+     },
+     "rE": {
+      "c": [
+       "2164455800084441081/295147905179352825856",
+       "2447230218342946823/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "11243245335221457965/18446744073709551616",
+       "11815184756915481555/18446744073709551616"
+      ]
+     },
+     "rV": {
+      "c": [
+       "4470298809298135033/295147905179352825856",
+       "4753073227556640775/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "14702009849041998893/18446744073709551616",
+       "15273949270736022483/18446744073709551616"
+      ]
+     },
+     "root": {
+      "c": [
+       "1011534295477594105/295147905179352825856",
+       "1294308713736099847/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "866951793759835181/18446744073709551616",
+       "1438891215453858771/18446744073709551616"
+      ]
+     }
+    }
+   },
+   "trace": "83add83b6a00202a6cbcf7d19bd938a4669af935e5337cfdbb241fd9acc3d978"
+  },
+  "none": {
+   "comparison": {
+    "EE": {
+     "coupled": {
+      "accept": false,
+      "extra_root_fee_break_even": "-3/64",
+      "leaves": [
+       "-1/64",
+       "-1/64"
+      ],
+      "simple": "-3/128",
+      "weighted": "-3/128"
+     },
+     "model": "-1125385324100084694389/590295810358705651712",
+     "separate": "-35/128",
+     "true_interval": [
+      "4369664023568450187/590295810358705651712",
+      "4369664023568450211/590295810358705651712"
+     ],
+     "unrestricted": {
+      "accept": false,
+      "extra_root_fee_break_even": "-43/64",
+      "leaves": [
+       "-41/64",
+       "-41/64"
+      ],
+      "simple": "-43/128",
+      "weighted": "-43/128"
+     }
+    },
+    "EV": {
+     "coupled": {
+      "accept": false,
+      "extra_root_fee_break_even": "-3/64",
+      "leaves": [
+       "-1/64",
+       "-1/64"
+      ],
+      "simple": "-3/128",
+      "weighted": "-3/128"
+     },
+     "model": "-2222815980314123559387/1180591620717411303424",
+     "separate": "-35/128",
+     "true_interval": [
+      "36693995933182729765/1180591620717411303424",
+      "36693995933182729813/1180591620717411303424"
+     ],
+     "unrestricted": {
+      "accept": false,
+      "extra_root_fee_break_even": "-43/64",
+      "leaves": [
+       "-41/64",
+       "-41/64"
+      ],
+      "simple": "-43/128",
+      "weighted": "-43/128"
+     }
+    },
+    "VE": {
+     "coupled": {
+      "accept": false,
+      "extra_root_fee_break_even": "-3/64",
+      "leaves": [
+       "-1/64",
+       "-1/64"
+      ],
+      "simple": "-3/128",
+      "weighted": "-3/128"
+     },
+     "model": "-1124510437605757880169/590295810358705651712",
+     "separate": "-35/128",
+     "true_interval": [
+      "5244550517895264407/590295810358705651712",
+      "5244550517895264431/590295810358705651712"
+     ],
+     "unrestricted": {
+      "accept": false,
+      "extra_root_fee_break_even": "-43/64",
+      "leaves": [
+       "-41/64",
+       "-41/64"
+      ],
+      "simple": "-43/128",
+      "weighted": "-43/128"
+     }
+    },
+    "VV": {
+     "coupled": {
+      "accept": false,
+      "extra_root_fee_break_even": "-3/64",
+      "leaves": [
+       "-1/64",
+       "-1/64"
+      ],
+      "simple": "-3/128",
+      "weighted": "-3/128"
+     },
+     "model": "-2216714898157130803267/1180591620717411303424",
+     "separate": "-35/128",
+     "true_interval": [
+      "38327507259823953853/1180591620717411303424",
+      "38327507259823953901/1180591620717411303424"
+     ],
+     "unrestricted": {
+      "accept": false,
+      "extra_root_fee_break_even": "-43/64",
+      "leaves": [
+       "-41/64",
+       "-41/64"
+      ],
+      "simple": "-43/128",
+      "weighted": "-43/128"
+     }
+    }
+   },
+   "optima": {
+    "new": {
+     "known_lower": "-180671361446495748061/2361183241434822606848",
+     "known_upper": "-180671361446495748013/2361183241434822606848",
+     "lower": "-35/128",
+     "upper": "0"
+    },
+    "old": {
+     "known_lower": "-198150017540769548857/2361183241434822606848",
+     "known_upper": "-198150017540769548809/2361183241434822606848",
+     "lower": "-35/128",
+     "upper": "0"
+    }
+   },
+   "paths": {
+    "new": {
+     "EE": {
+      "common": {
+       "D": "5215/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-2511128355864298967/18446744073709551616",
+        "-10044513423457195867/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "5215/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-24445378850585113593/73786976294838206464",
+        "-3055672356323139199/9223372036854775808"
+       ]
+      },
+      "root": {
+       "D": "15677/16384",
+       "bounds": [
+        "-35/128",
+        "0"
+       ],
+       "known": [
+        "-180671361446495748061/2361183241434822606848",
+        "-180671361446495748013/2361183241434822606848"
+       ]
+      }
+     },
+     "EV": {
+      "common": {
+       "D": "5185/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-3499982780169266389/18446744073709551616",
+        "-13999931120677065555/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "5215/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-24445378850585113593/73786976294838206464",
+        "-3055672356323139199/9223372036854775808"
+       ]
+      },
+      "root": {
+       "D": "15677/16384",
+       "bounds": [
+        "-35/128",
+        "0"
+       ],
+       "known": [
+        "-239690726170415134085/2361183241434822606848",
+        "-239690726170415134037/2361183241434822606848"
+       ]
+      }
+     },
+     "VE": {
+      "common": {
+       "D": "5215/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-2511128355864298967/18446744073709551616",
+        "-10044513423457195867/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "5185/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-6958747293989807317/18446744073709551616",
+        "-27834989175959229267/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "15677/16384",
+       "bounds": [
+        "-35/128",
+        "0"
+       ],
+       "known": [
+        "-23050884723946048911/295147905179352825856",
+        "-23050884723946048905/295147905179352825856"
+       ]
+      }
+     },
+     "VV": {
+      "common": {
+       "D": "5185/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-3499982780169266389/18446744073709551616",
+        "-13999931120677065555/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "5185/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-6958747293989807317/18446744073709551616",
+        "-27834989175959229267/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "15647/16384",
+       "bounds": [
+        "-35/128",
+        "0"
+       ],
+       "known": [
+        "-7604423298417035385/73786976294838206464",
+        "-15208846596834070767/147573952589676412928"
+       ]
+      }
+     }
+    },
+    "old": {
+     "EE": {
+      "common": {
+       "D": "163/256",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-11166731652961372255/73786976294838206464",
+        "-5583365826480686127/36893488147419103232"
+       ]
+      },
+      "rare": {
+       "D": "163/256",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-3174337169534804017/9223372036854775808",
+        "-25394697356278432135/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "245/256",
+       "bounds": [
+        "-35/128",
+        "0"
+       ],
+       "known": [
+        "-198150017540769548857/2361183241434822606848",
+        "-198150017540769548809/2361183241434822606848"
+       ]
+      }
+     },
+     "EV": {
+      "common": {
+       "D": "81/128",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-18862454248253327097/73786976294838206464",
+        "-2357806781031665887/9223372036854775808"
+       ]
+      },
+      "rare": {
+       "D": "163/256",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-3174337169534804017/9223372036854775808",
+        "-25394697356278432135/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "245/256",
+       "bounds": [
+        "-35/128",
+        "0"
+       ],
+       "known": [
+        "-313078718036780593663/2361183241434822606848",
+        "-313078718036780593615/2361183241434822606848"
+       ]
+      }
+     },
+     "VE": {
+      "common": {
+       "D": "163/256",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-11166731652961372255/73786976294838206464",
+        "-5583365826480686127/36893488147419103232"
+       ]
+      },
+      "rare": {
+       "D": "81/128",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-31907752930747430547/73786976294838206464",
+        "-15953876465373715273/36893488147419103232"
+       ]
+      },
+      "root": {
+       "D": "245/256",
+       "bounds": [
+        "-35/128",
+        "0"
+       ],
+       "known": [
+        "-51346319965787362241/590295810358705651712",
+        "-51346319965787362229/590295810358705651712"
+       ]
+      }
+     },
+     "VV": {
+      "common": {
+       "D": "81/128",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-18862454248253327097/73786976294838206464",
+        "-2357806781031665887/9223372036854775808"
+       ]
+      },
+      "rare": {
+       "D": "81/128",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-31907752930747430547/73786976294838206464",
+        "-15953876465373715273/36893488147419103232"
+       ]
+      },
+      "root": {
+       "D": "489/512",
+       "bounds": [
+        "-35/128",
+        "0"
+       ],
+       "known": [
+        "-159998280034496520037/1180591620717411303424",
+        "-159998280034496520013/1180591620717411303424"
+       ]
+      }
+     }
+    }
+   },
+   "rows": {
+    "new": {
+     "cE": {
+      "c": [
+       0,
+       "1/32"
+      ],
+      "dc": "95/4096",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "cV": {
+      "c": [
+       0,
+       "1/32"
+      ],
+      "dc": "65/4096",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "rE": {
+      "c": [
+       0,
+       "1/32"
+      ],
+      "dc": "95/4096",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "rV": {
+      "c": [
+       0,
+       "1/32"
+      ],
+      "dc": "65/4096",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "root": {
+      "c": [
+       0,
+       "1/32"
+      ],
+      "dc": "111/4096",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     }
+    },
+    "old": {
+     "cE": {
+      "c": [
+       0,
+       "1/32"
+      ],
+      "dc": "3/128",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "cV": {
+      "c": [
+       0,
+       "1/32"
+      ],
+      "dc": "1/64",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "rE": {
+      "c": [
+       0,
+       "1/32"
+      ],
+      "dc": "3/128",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "rV": {
+      "c": [
+       0,
+       "1/32"
+      ],
+      "dc": "1/64",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "root": {
+      "c": [
+       0,
+       "1/32"
+      ],
+      "dc": "7/256",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     }
+    }
+   },
+   "trace": "7790ae85908531038872ba07921a8a9c96e75cfc92e5ec6d380513a61658cc34"
+  },
+  "pending": {
+   "comparison": {
+    "EE": {
+     "coupled": {
+      "accept": false,
+      "extra_root_fee_break_even": "-2483259015361910791/147573952589676412928",
+      "leaves": [
+       "-1/64",
+       "-1/64"
+      ],
+      "simple": "-2483259015361910791/295147905179352825856",
+      "weighted": "-2483259015361910791/295147905179352825856"
+     },
+     "model": "-383168280533383677563/590295810358705651712",
+     "separate": "-76270235310200117255/295147905179352825856",
+     "true_interval": [
+      "4369664023568450187/590295810358705651712",
+      "4369664023568450211/590295810358705651712"
+     ],
+     "unrestricted": {
+      "accept": false,
+      "extra_root_fee_break_even": "-94716979383909668871/147573952589676412928",
+      "leaves": [
+       "-41/64",
+       "-41/64"
+      ],
+      "simple": "-94716979383909668871/295147905179352825856",
+      "weighted": "-94716979383909668871/295147905179352825856"
+     }
+    },
+    "EV": {
+     "coupled": {
+      "accept": false,
+      "extra_root_fee_break_even": "-2483259015361910791/147573952589676412928",
+      "leaves": [
+       "-1/64",
+       "-1/64"
+      ],
+      "simple": "-2483259015361910791/295147905179352825856",
+      "weighted": "-2483259015361910791/295147905179352825856"
+     },
+     "model": "-738381893180721525735/1180591620717411303424",
+     "separate": "-76270235310200117255/295147905179352825856",
+     "true_interval": [
+      "36693995933182729765/1180591620717411303424",
+      "36693995933182729813/1180591620717411303424"
+     ],
+     "unrestricted": {
+      "accept": false,
+      "extra_root_fee_break_even": "-94716979383909668871/147573952589676412928",
+      "leaves": [
+       "-41/64",
+       "-41/64"
+      ],
+      "simple": "-94716979383909668871/295147905179352825856",
+      "weighted": "-94716979383909668871/295147905179352825856"
+     }
+    },
+    "VE": {
+     "coupled": {
+      "accept": false,
+      "extra_root_fee_break_even": "-2483259015361910791/147573952589676412928",
+      "leaves": [
+       "-1/64",
+       "-1/64"
+      ],
+      "simple": "-2483259015361910791/295147905179352825856",
+      "weighted": "-2483259015361910791/295147905179352825856"
+     },
+     "model": "-382293394039056863343/590295810358705651712",
+     "separate": "-76270235310200117255/295147905179352825856",
+     "true_interval": [
+      "5244550517895264407/590295810358705651712",
+      "5244550517895264431/590295810358705651712"
+     ],
+     "unrestricted": {
+      "accept": false,
+      "extra_root_fee_break_even": "-94716979383909668871/147573952589676412928",
+      "leaves": [
+       "-41/64",
+       "-41/64"
+      ],
+      "simple": "-94716979383909668871/295147905179352825856",
+      "weighted": "-94716979383909668871/295147905179352825856"
+     }
+    },
+    "VV": {
+     "coupled": {
+      "accept": false,
+      "extra_root_fee_break_even": "-2483259015361910791/147573952589676412928",
+      "leaves": [
+       "-1/64",
+       "-1/64"
+      ],
+      "simple": "-2483259015361910791/295147905179352825856",
+      "weighted": "-2483259015361910791/295147905179352825856"
+     },
+     "model": "-732280811023728769615/1180591620717411303424",
+     "separate": "-76270235310200117255/295147905179352825856",
+     "true_interval": [
+      "38327507259823953853/1180591620717411303424",
+      "38327507259823953901/1180591620717411303424"
+     ],
+     "unrestricted": {
+      "accept": false,
+      "extra_root_fee_break_even": "-94716979383909668871/147573952589676412928",
+      "leaves": [
+       "-41/64",
+       "-41/64"
+      ],
+      "simple": "-94716979383909668871/295147905179352825856",
+      "weighted": "-94716979383909668871/295147905179352825856"
+     }
+    }
+   },
+   "optima": {
+    "new": {
+     "known_lower": "-180671361446495748061/2361183241434822606848",
+     "known_upper": "-180671361446495748013/2361183241434822606848",
+     "lower": "-153552004915877828615/590295810358705651712",
+     "upper": "-1083591889515522041/590295810358705651712"
+    },
+    "old": {
+     "known_lower": "-198150017540769548857/2361183241434822606848",
+     "known_upper": "-198150017540769548809/2361183241434822606848",
+     "lower": "-153479947321839900679/590295810358705651712",
+     "upper": "-1011534295477594105/590295810358705651712"
+    }
+   },
+   "paths": {
+    "new": {
+     "EE": {
+      "common": {
+       "D": "5215/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-2511128355864298967/18446744073709551616",
+        "-10044513423457195867/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "5215/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-24445378850585113593/73786976294838206464",
+        "-3055672356323139199/9223372036854775808"
+       ]
+      },
+      "root": {
+       "D": "193750957879966581891/590295810358705651712",
+       "bounds": [
+        "-153552004915877828615/590295810358705651712",
+        "-1083591889515522041/590295810358705651712"
+       ],
+       "known": [
+        "-180671361446495748061/2361183241434822606848",
+        "-180671361446495748013/2361183241434822606848"
+       ]
+      }
+     },
+     "EV": {
+      "common": {
+       "D": "5185/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-3499982780169266389/18446744073709551616",
+        "-13999931120677065555/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "5215/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-24445378850585113593/73786976294838206464",
+        "-3055672356323139199/9223372036854775808"
+       ]
+      },
+      "root": {
+       "D": "193750957879966581891/590295810358705651712",
+       "bounds": [
+        "-153552004915877828615/590295810358705651712",
+        "-1083591889515522041/590295810358705651712"
+       ],
+       "known": [
+        "-239690726170415134085/2361183241434822606848",
+        "-239690726170415134037/2361183241434822606848"
+       ]
+      }
+     },
+     "VE": {
+      "common": {
+       "D": "5215/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-2511128355864298967/18446744073709551616",
+        "-10044513423457195867/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "5185/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-6958747293989807317/18446744073709551616",
+        "-27834989175959229267/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "193750957879966581891/590295810358705651712",
+       "bounds": [
+        "-153552004915877828615/590295810358705651712",
+        "-1083591889515522041/590295810358705651712"
+       ],
+       "known": [
+        "-23050884723946048911/295147905179352825856",
+        "-23050884723946048905/295147905179352825856"
+       ]
+      }
+     },
+     "VV": {
+      "common": {
+       "D": "5185/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-3499982780169266389/18446744073709551616",
+        "-13999931120677065555/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "5185/8192",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-6958747293989807317/18446744073709551616",
+        "-27834989175959229267/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "192670093969397662851/590295810358705651712",
+       "bounds": [
+        "-153552004915877828615/590295810358705651712",
+        "-1083591889515522041/590295810358705651712"
+       ],
+       "known": [
+        "-7604423298417035385/73786976294838206464",
+        "-15208846596834070767/147573952589676412928"
+       ]
+      }
+     }
+    },
+    "old": {
+     "EE": {
+      "common": {
+       "D": "163/256",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-11166731652961372255/73786976294838206464",
+        "-5583365826480686127/36893488147419103232"
+       ]
+      },
+      "rare": {
+       "D": "163/256",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-3174337169534804017/9223372036854775808",
+        "-25394697356278432135/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "193786986676985545859/590295810358705651712",
+       "bounds": [
+        "-153479947321839900679/590295810358705651712",
+        "-1011534295477594105/590295810358705651712"
+       ],
+       "known": [
+        "-198150017540769548857/2361183241434822606848",
+        "-198150017540769548809/2361183241434822606848"
+       ]
+      }
+     },
+     "EV": {
+      "common": {
+       "D": "81/128",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-18862454248253327097/73786976294838206464",
+        "-2357806781031665887/9223372036854775808"
+       ]
+      },
+      "rare": {
+       "D": "163/256",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-3174337169534804017/9223372036854775808",
+        "-25394697356278432135/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "193786986676985545859/590295810358705651712",
+       "bounds": [
+        "-153479947321839900679/590295810358705651712",
+        "-1011534295477594105/590295810358705651712"
+       ],
+       "known": [
+        "-313078718036780593663/2361183241434822606848",
+        "-313078718036780593615/2361183241434822606848"
+       ]
+      }
+     },
+     "VE": {
+      "common": {
+       "D": "163/256",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-11166731652961372255/73786976294838206464",
+        "-5583365826480686127/36893488147419103232"
+       ]
+      },
+      "rare": {
+       "D": "81/128",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-31907752930747430547/73786976294838206464",
+        "-15953876465373715273/36893488147419103232"
+       ]
+      },
+      "root": {
+       "D": "193786986676985545859/590295810358705651712",
+       "bounds": [
+        "-153479947321839900679/590295810358705651712",
+        "-1011534295477594105/590295810358705651712"
+       ],
+       "known": [
+        "-51346319965787362241/590295810358705651712",
+        "-51346319965787362229/590295810358705651712"
+       ]
+      }
+     },
+     "VV": {
+      "common": {
+       "D": "81/128",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-18862454248253327097/73786976294838206464",
+        "-2357806781031665887/9223372036854775808"
+       ]
+      },
+      "rare": {
+       "D": "81/128",
+       "bounds": [
+        "-33/64",
+        "0"
+       ],
+       "known": [
+        "-31907752930747430547/73786976294838206464",
+        "-15953876465373715273/36893488147419103232"
+       ]
+      },
+      "root": {
+       "D": "192634065172378698883/590295810358705651712",
+       "bounds": [
+        "-153479947321839900679/590295810358705651712",
+        "-1011534295477594105/590295810358705651712"
+       ],
+       "known": [
+        "-159998280034496520037/1180591620717411303424",
+        "-159998280034496520013/1180591620717411303424"
+       ]
+      }
+     }
+    }
+   },
+   "rows": {
+    "new": {
+     "cE": {
+      "c": [
+       "0",
+       "1/32"
+      ],
+      "dc": "95/4096",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "cV": {
+      "c": [
+       "0",
+       "1/32"
+      ],
+      "dc": "65/4096",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "rE": {
+      "c": [
+       "0",
+       "1/32"
+      ],
+      "dc": "95/4096",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "rV": {
+      "c": [
+       "0",
+       "1/32"
+      ],
+      "dc": "65/4096",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "root": {
+      "c": [
+       "1083591889515522041/295147905179352825856",
+       "1366366307774027783/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "866951793759835181/18446744073709551616",
+       "1438891215453858771/18446744073709551616"
+      ]
+     }
+    },
+    "old": {
+     "cE": {
+      "c": [
+       "0",
+       "1/32"
+      ],
+      "dc": "3/128",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "cV": {
+      "c": [
+       "0",
+       "1/32"
+      ],
+      "dc": "1/64",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "rE": {
+      "c": [
+       "0",
+       "1/32"
+      ],
+      "dc": "3/128",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "rV": {
+      "c": [
+       "0",
+       "1/32"
+      ],
+      "dc": "1/64",
+      "eta": "1",
+      "p": [
+       "0",
+       "1"
+      ]
+     },
+     "root": {
+      "c": [
+       "1011534295477594105/295147905179352825856",
+       "1294308713736099847/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "866951793759835181/18446744073709551616",
+       "1438891215453858771/18446744073709551616"
+      ]
+     }
+    }
+   },
+   "trace": "10f1a6bc512e3fd261de278d9e31917ab466071ce96fe5dfd2adddc8c22c3003"
+  },
+  "rare": {
+   "comparison": {
+    "EE": {
+     "coupled": {
+      "accept": true,
+      "extra_root_fee_break_even": "10644999074897400532234017574192431267/5444517870735015415413993718908291383296",
+      "leaves": [
+       "-302531633296103431/295147905179352825856",
+       "1095469881417032707/295147905179352825856"
+      ],
+      "simple": "-657363645592537109/590295810358705651712",
+      "weighted": "10644999074897400532234017574192431267/10889035741470030830827987437816582766592"
+     },
+     "model": "-11744454720940500351/295147905179352825856",
+     "separate": "-16204300940864780036051461152269716031/2722258935367507707706996859454145691648",
+     "true_interval": [
+      "4369664023568450187/590295810358705651712",
+      "4369664023568450211/590295810358705651712"
+     ],
+     "unrestricted": {
+      "accept": false,
+      "extra_root_fee_break_even": "-662780269227119099799345/77371252455336267181195264",
+      "leaves": [
+       "-11191673422710138171/295147905179352825856",
+       "-978494630252340539/295147905179352825856"
+      ],
+      "simple": "-11546505435006571849/590295810358705651712",
+      "weighted": "-662780269227119099799345/154742504910672534362390528"
+     }
+    },
+    "EV": {
+     "coupled": {
+      "accept": true,
+      "extra_root_fee_break_even": "186700514652353939096235620021850620067/5444517870735015415413993718908291383296",
+      "leaves": [
+       "-302531633296103431/295147905179352825856",
+       "11904108987106223107/295147905179352825856"
+      ],
+      "simple": "-657363645592537109/590295810358705651712",
+      "weighted": "186700514652353939096235620021850620067/10889035741470030830827987437816582766592"
+     },
+     "model": "-19023150997716172013/1180591620717411303424",
+     "separate": "26580742931904141204688670414526859947/1361129467683753853853498429727072845824",
+     "true_interval": [
+      "36693995933182729765/1180591620717411303424",
+      "36693995933182729813/1180591620717411303424"
+     ],
+     "unrestricted": {
+      "accept": true,
+      "extra_root_fee_break_even": "33658954578462652188645000910639633695/1361129467683753853853498429727072845824",
+      "leaves": [
+       "-11191673422710138171/295147905179352825856",
+       "10150575925078499341/295147905179352825856"
+      ],
+      "simple": "-11546505435006571849/590295810358705651712",
+      "weighted": "33658954578462652188645000910639633695/2722258935367507707706996859454145691648"
+     }
+    },
+    "VE": {
+     "coupled": {
+      "accept": true,
+      "extra_root_fee_break_even": "254624679026860989999/75557863725914323419136",
+      "leaves": [
+       "11904108987106223107/295147905179352825856",
+       "1095469881417032707/295147905179352825856"
+      ],
+      "simple": "740637869120599029/590295810358705651712",
+      "weighted": "254624679026860989999/151115727451828646838272"
+     },
+     "model": "-6168896880156600953/295147905179352825856",
+     "separate": "-12742746139758379303671986671749070689/2722258935367507707706996859454145691648",
+     "true_interval": [
+      "5244550517895264407/590295810358705651712",
+      "5244550517895264431/590295810358705651712"
+     ],
+     "unrestricted": {
+      "accept": false,
+      "extra_root_fee_break_even": "-4942837875335934033442390226985143883/1361129467683753853853498429727072845824",
+      "leaves": [
+       "10150575925078499341/295147905179352825856",
+       "-978494630252340539/295147905179352825856"
+      ],
+      "simple": "-1333326642548774217/590295810358705651712",
+      "weighted": "-4942837875335934033442390226985143883/2722258935367507707706996859454145691648"
+     }
+    },
+    "VV": {
+     "coupled": {
+      "accept": true,
+      "extra_root_fee_break_even": "11549276974809789429/295147905179352825856",
+      "leaves": [
+       "11904108987106223107/295147905179352825856",
+       "11904108987106223107/295147905179352825856"
+      ],
+      "simple": "11549276974809789429/590295810358705651712",
+      "weighted": "11549276974809789429/590295810358705651712"
+     },
+     "model": "3162818703407021227/1180591620717411303424",
+     "separate": "14095274174900331846255862009551484941/680564733841876926926749214863536422912",
+     "true_interval": [
+      "38327507259823953853/1180591620717411303424",
+      "38327507259823953901/1180591620717411303424"
+     ],
+     "unrestricted": {
+      "accept": true,
+      "extra_root_fee_break_even": "9795743912782065663/295147905179352825856",
+      "leaves": [
+       "10150575925078499341/295147905179352825856",
+       "10150575925078499341/295147905179352825856"
+      ],
+      "simple": "9795743912782065663/590295810358705651712",
+      "weighted": "9795743912782065663/590295810358705651712"
+     }
+    }
+   },
+   "optima": {
+    "new": {
+     "known_lower": "-180671361446495748061/2361183241434822606848",
+     "known_upper": "-180671361446495748013/2361183241434822606848",
+     "lower": "-226807693458331514557811099320053504073/2722258935367507707706996859454145691648",
+     "upper": "-47792227431574988942050806919679559043/680564733841876926926749214863536422912"
+    },
+    "old": {
+     "known_lower": "-198150017540769548857/2361183241434822606848",
+     "known_upper": "-198150017540769548809/2361183241434822606848",
+     "lower": "-245271930808776142880790285387684718691/2722258935367507707706996859454145691648",
+     "upper": "-105301696258733367260879819083891894021/1361129467683753853853498429727072845824"
+    }
+   },
+   "paths": {
+    "new": {
+     "EE": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-85641447049702874831/590295810358705651712",
+        "-75035873127828873321/590295810358705651712"
+       ],
+       "known": [
+        "-2511128355864298967/18446744073709551616",
+        "-10044513423457195867/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "16136025450891986051/590295810358705651712",
+       "bounds": [
+        "-207860137908439633511/590295810358705651712",
+        "-190965676292037979721/590295810358705651712"
+       ],
+       "known": [
+        "-24445378850585113593/73786976294838206464",
+        "-3055672356323139199/9223372036854775808"
+       ]
+      },
+      "root": {
+       "D": "27857588303030963593/1180591620717411303424",
+       "bounds": [
+        "-226807693458331514557811099320053504073/2722258935367507707706996859454145691648",
+        "-47792227431574988942050806919679559043/680564733841876926926749214863536422912"
+       ],
+       "known": [
+        "-180671361446495748061/2361183241434822606848",
+        "-180671361446495748013/2361183241434822606848"
+       ]
+      }
+     },
+     "EV": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-117089016478368312703/590295810358705651712",
+        "-106876771061941429337/590295810358705651712"
+       ],
+       "known": [
+        "-3499982780169266389/18446744073709551616",
+        "-13999931120677065555/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "16136025450891986051/590295810358705651712",
+       "bounds": [
+        "-207860137908439633511/590295810358705651712",
+        "-190965676292037979721/590295810358705651712"
+       ],
+       "known": [
+        "-24445378850585113593/73786976294838206464",
+        "-3055672356323139199/9223372036854775808"
+       ]
+      },
+      "root": {
+       "D": "27857588303030963593/1180591620717411303424",
+       "bounds": [
+        "-293194791155201058912164425912892494567/2722258935367507707706996859454145691648",
+        "-130430037729300677485927637501066689523/1361129467683753853853498429727072845824"
+       ],
+       "known": [
+        "-239690726170415134085/2361183241434822606848",
+        "-239690726170415134037/2361183241434822606848"
+       ]
+      }
+     },
+     "VE": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-85641447049702874831/590295810358705651712",
+        "-75035873127828873321/590295810358705651712"
+       ],
+       "known": [
+        "-2511128355864298967/18446744073709551616",
+        "-10044513423457195867/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-226991040669561622223/590295810358705651712",
+        "-218335675755262739209/590295810358705651712"
+       ],
+       "known": [
+        "-6958747293989807317/18446744073709551616",
+        "-27834989175959229267/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "17582344278208466313/1180591620717411303424",
+       "bounds": [
+        "-450394729223846243573191451030125253/5316911983139663491615228241121378304",
+        "-48611240939708381998230450150171609265/680564733841876926926749214863536422912"
+       ],
+       "known": [
+        "-23050884723946048911/295147905179352825856",
+        "-23050884723946048905/295147905179352825856"
+       ]
+      }
+     },
+     "VV": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-117089016478368312703/590295810358705651712",
+        "-106876771061941429337/590295810358705651712"
+       ],
+       "known": [
+        "-3499982780169266389/18446744073709551616",
+        "-13999931120677065555/73786976294838206464"
+       ]
+      },
+      "rare": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-226991040669561622223/590295810358705651712",
+        "-218335675755262739209/590295810358705651712"
+       ],
+       "known": [
+        "-6958747293989807317/18446744073709551616",
+        "-27834989175959229267/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "17582344278208466313/1180591620717411303424",
+       "bounds": [
+        "-148452523274167273556566150086791119439/1361129467683753853853498429727072845824",
+        "-132030042679402281687650907052206572111/1361129467683753853853498429727072845824"
+       ],
+       "known": [
+        "-7604423298417035385/73786976294838206464",
+        "-15208846596834070767/147573952589676412928"
+       ]
+      }
+     }
+    },
+    "old": {
+     "EE": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-94558528921855071455/590295810358705651712",
+        "-84074916711208966841/590295810358705651712"
+       ],
+       "known": [
+        "-11166731652961372255/73786976294838206464",
+        "-5583365826480686127/36893488147419103232"
+       ]
+      },
+      "rare": {
+       "D": "16137995775728960643/590295810358705651712",
+       "bounds": [
+        "-207790050639238680167/590295810358705651712",
+        "-190895589022837026377/590295810358705651712"
+       ],
+       "known": [
+        "-3174337169534804017/9223372036854775808",
+        "-25394697356278432135/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "27859558627867938185/1180591620717411303424",
+       "bounds": [
+        "-245271930808776142880790285387684718691/2722258935367507707706996859454145691648",
+        "-105301696258733367260879819083891894021/1361129467683753853853498429727072845824"
+       ],
+       "known": [
+        "-198150017540769548857/2361183241434822606848",
+        "-198150017540769548809/2361183241434822606848"
+       ]
+      }
+     },
+     "EV": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-155728702572258779375/590295810358705651712",
+        "-146038692942854339521/590295810358705651712"
+       ],
+       "known": [
+        "-18862454248253327097/73786976294838206464",
+        "-2357806781031665887/9223372036854775808"
+       ]
+      },
+      "rare": {
+       "D": "16137995775728960643/590295810358705651712",
+       "bounds": [
+        "-207790050639238680167/590295810358705651712",
+        "-190895589022837026377/590295810358705651712"
+       ],
+       "known": [
+        "-3174337169534804017/9223372036854775808",
+        "-25394697356278432135/73786976294838206464"
+       ]
+      },
+      "root": {
+       "D": "27859558627867938185/1180591620717411303424",
+       "bounds": [
+        "-374609043001504915171170723122228390973/2722258935367507707706996859454145691648",
+        "-346356277019009341321541766741946214461/2722258935367507707706996859454145691648"
+       ],
+       "known": [
+        "-313078718036780593663/2361183241434822606848",
+        "-313078718036780593615/2361183241434822606848"
+       ]
+      }
+     },
+     "VE": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-94558528921855071455/590295810358705651712",
+        "-84074916711208966841/590295810358705651712"
+       ],
+       "known": [
+        "-11166731652961372255/73786976294838206464",
+        "-5583365826480686127/36893488147419103232"
+       ]
+      },
+      "rare": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-259294938195294954279/590295810358705651712",
+        "-251193267746339997329/590295810358705651712"
+       ],
+       "known": [
+        "-31907752930747430547/73786976294838206464",
+        "-15953876465373715273/36893488147419103232"
+       ]
+      },
+      "root": {
+       "D": "17582344278208466313/1180591620717411303424",
+       "bounds": [
+        "-255539103505966933574479757578396548011/2722258935367507707706996859454145691648",
+        "-217859355222850897405802036255675058847/2722258935367507707706996859454145691648"
+       ],
+       "known": [
+        "-51346319965787362241/590295810358705651712",
+        "-51346319965787362229/590295810358705651712"
+       ]
+      }
+     },
+     "VV": {
+      "common": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-155728702572258779375/590295810358705651712",
+        "-146038692942854339521/590295810358705651712"
+       ],
+       "known": [
+        "-18862454248253327097/73786976294838206464",
+        "-2357806781031665887/9223372036854775808"
+       ]
+      },
+      "rare": {
+       "D": "5860781426069488771/590295810358705651712",
+       "bounds": [
+        "-259294938195294954279/590295810358705651712",
+        "-251193267746339997329/590295810358705651712"
+       ],
+       "known": [
+        "-31907752930747430547/73786976294838206464",
+        "-15953876465373715273/36893488147419103232"
+       ]
+      },
+      "root": {
+       "D": "17582344278208466313/1180591620717411303424",
+       "bounds": [
+        "-384435348647058747613477477997802028933/2722258935367507707706996859454145691648",
+        "-176643071623967937249077874105894089321/1361129467683753853853498429727072845824"
+       ],
+       "known": [
+        "-159998280034496520037/1180591620717411303424",
+        "-159998280034496520013/1180591620717411303424"
+       ]
+      }
+     }
+    }
+   },
+   "rows": {
+    "new": {
+     "cE": {
+      "c": [
+       "2236513394122369017/295147905179352825856",
+       "2519287812380874759/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "3821313149314880557/18446744073709551616",
+       "4393252571008904147/18446744073709551616"
+      ]
+     },
+     "cV": {
+      "c": [
+       "4542356403336062969/295147905179352825856",
+       "4825130821594568711/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "5478637812187223085/18446744073709551616",
+       "6050577233881246675/18446744073709551616"
+      ]
+     },
+     "rE": {
+      "c": [
+       "2171492674502207481/295147905179352825856",
+       "2706468671893460999/295147905179352825856"
+      ],
+      "dc": "328568068641839111/295147905179352825856",
+      "eta": "790372869112507347/18446744073709551616",
+      "p": [
+       "10738842176955962413/18446744073709551616",
+       "11815184756915481555/18446744073709551616"
+      ]
+     },
+     "rV": {
+      "c": [
+       "4542356403336062969/295147905179352825856",
+       "4825130821594568711/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "12396166839828304941/18446744073709551616",
+       "12968106261522328531/18446744073709551616"
+      ]
+     },
+     "root": {
+      "c": [
+       "1083591889515522041/295147905179352825856",
+       "1366366307774027783/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "866951793759835181/18446744073709551616",
+       "1438891215453858771/18446744073709551616"
+      ]
+     }
+    },
+    "old": {
+     "cE": {
+      "c": [
+       "2164455800084441081/295147905179352825856",
+       "2447230218342946823/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "4325716307580376109/18446744073709551616",
+       "4897655729274399699/18446744073709551616"
+      ]
+     },
+     "cV": {
+      "c": [
+       "4470298809298135033/295147905179352825856",
+       "4753073227556640775/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "7784480821400917037/18446744073709551616",
+       "8356420243094940627/18446744073709551616"
+      ]
+     },
+     "rE": {
+      "c": [
+       "2101405405301254137/295147905179352825856",
+       "2636381402692507655/295147905179352825856"
+      ],
+      "dc": "330538393478813703/295147905179352825856",
+      "eta": "790372869112507347/18446744073709551616",
+      "p": [
+       "10738842176955962413/18446744073709551616",
+       "11815184756915481555/18446744073709551616"
+      ]
+     },
+     "rV": {
+      "c": [
+       "4470298809298135033/295147905179352825856",
+       "4753073227556640775/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "14702009849041998893/18446744073709551616",
+       "15273949270736022483/18446744073709551616"
+      ]
+     },
+     "root": {
+      "c": [
+       "1011534295477594105/295147905179352825856",
+       "1294308713736099847/295147905179352825856"
+      ],
+      "dc": "141387209129252871/295147905179352825856",
+      "eta": "285969710847011795/18446744073709551616",
+      "p": [
+       "866951793759835181/18446744073709551616",
+       "1438891215453858771/18446744073709551616"
+      ]
+     }
+    }
+   },
+   "trace": "987880fa2ed372779b344ecacd9d8d13c4b8bf1431a86b26b47feda04955dad3"
+  }
+ }
+}
