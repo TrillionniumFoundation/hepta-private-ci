@@ -2,6 +2,8 @@
 
 日期：2026-12-30。本轮固定审计 `hepta-private-ci@8de88fd39f823b7707b6906dbe7892b8855b20dd` 与 `theta-theory@e4b4c6c98d03f48c19346fd45a35422c6e1a1f6f`；初次发布基线为较新的 `hepta-private-ci@c6638a0f5c1438fca7316b7ab20d50e26e0f0961`，三个复用依赖的 blob 与审计基线一致。随后审查并入 main@0b827fdb5ea2a6873b87e044af68d26e912bcf76 的69个新增文件，再核对至 main@f3fcce7363a40f408711cab88a21170b9c1a1712 的920个新增文件；再审查至 main@7435d71a6b4ddadefcfc86b7418a1c4568552e59 的167个新增文件。再固定审查至 main@cbb73c85bbee1fc699976cb714ede78dcd5d0a9b 的192件新增和3件修改。再固定审查并合入 main@f5b7b54de08d62d6868f820bd35f1e54392d781a 的862件新增。各次固定端点和内容覆盖分别见 [第一次差量](MAIN_ADVANCE_REVIEW.zh.md)、[第二次差量](MAIN_ADVANCE_2_REVIEW.zh.md)、[第三次差量](MAIN_ADVANCE_3_REVIEW.zh.md)、[第四次差量](MAIN_ADVANCE_4_REVIEW.zh.md)与[第五次差量](MAIN_ADVANCE_5_REVIEW.zh.md)。
 
+最后再固定审查 main@`82165fa95b6b703256419d9e8ec070bcde0c8c90`：相对上述 f5b7b54d 为311件新增，旧文件无修改或删除，与本轮381件既有交付没有路径或文件/目录前缀冲突；完整未截断树差量及实际内容覆盖见[第六次差量](MAIN_ADVANCE_6_REVIEW.zh.md)和[逐件清单](MAIN_ADVANCE_6_MANIFEST.json)。同步采用普通双父合并；不把持续推进中的 main 自动视为已审阅。
+
 theta-theory 另固定审读至 `2b18bd0872dbaff354e18c80c4a599be6c37a8e7`：115个提交的比较列表触及300项上限，相关clock子树完全未变；四篇增量全文审读及参数尺度零方向见[最新增量](THETA_LATEST_INCREMENT.zh.md)。
 
 ## 1. 结论与本次交付
@@ -54,6 +56,8 @@ Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记�
 第四次增量中的三份NDU稿件另有[独立数学审阅](MAIN4_NDU_INDEPENDENT_REVIEW.zh.md)：单调域、负值闭盒、N+1层误差和copy条件支配成立。内部每单位时间风险生成元仍可非零；趋零的是固定偏好下零物理耗时的强制边界重置罚项，两者已明确分开。没有重跑旧实验。
 
 第五次增量的300条比较列表已截断，另通过未截断的Git树差分取得完整862件新增、23,588,953字节清单，并重建152个树对象核对身份。18件内容审阅为17全文与1结构化，其余844件只计元数据。固定六个u64入参的HIA准入谓词新增条件性全输入精化；不扩展为借用缓冲区或浮点网络。15方案copy基线资格继续保留全部四项setup后净优势为负、一次已计费失败和恢复初段6次前向。没有把同一开发集改称新测试集。[完整审阅](MAIN_ADVANCE_5_REVIEW.zh.md)、[逐件身份](MAIN_ADVANCE_5_MANIFEST.json)
+
+第六次差量完整覆盖311件新增、17,465,184字节，未改动任何旧路径。新增有限状态跳跃NDU资格支持固定1–3状态模型的数值备份和拒绝行为，其 `roundoff_bound=null`，尚无累计舍入误差证明。Copy retained storage V2支持三个隔离owner及有限位往返，但producer guard、decoder execution与selector采用权限仍未开放，`authority=DENY_ALL`；旧Copy15四项完整净差为负的结论仍保留。此次仅审阅原保存材料，未重跑这些科学资格，也未把其检查数并入本轮新实验计数。详见[第六次审阅](MAIN_ADVANCE_6_REVIEW.zh.md)。
 
 ## 3. 本轮数值结果
 
@@ -198,6 +202,8 @@ Call 朝更大安全距离驱动，不等于把状态拉回静息点。当 A 随
 新完成的[确定漂移权重编程](CONTINUOUS_DRIFT_WEIGHT_PROGRAMMING.zh.md)已通过[全文独立数学审查](CONTINUOUS_DRIFT_WEIGHT_PROGRAMMING_REVIEW.zh.md)。固定相对reset距离、噪声、不应期与窗口，并把冻结确定时间特征的系数作为权重时，期望计数具有统一有限修改余项 Kφ(1)‖h‖²/σ²。由精确Gram得到最小能量线性响应提案，并给出盒内可行步长与真实标量目标误差减少条件。保护一般非线性读出的梯度，只提供一阶保护；实际写入量还须纳入严格基值、梯度与舍入误差。仿射提案可精确编译为 ΔlogB(t)=−δa·t−δb·t²/(2T)，每次释放须同步保持相对gap。此稿为纯理论，未宣称数值部署或任务收益；严格区间与Q32写入实例另行冻结和执行。
 
 直接赋权具有实际价值。可按公式构造正谱与解析核，利用已识别状态反解控制，在固定特征和可达残差上求保留约束的最小范数更新。最新 WeightCode 报告的安装新计算也值得复用其“保存构造程序、重新适配 checkpoint”的方法，而不是仅保存一个 delta。证据及新旧方法边界见 [THETA_PFT_REVIEW.zh.md](THETA_PFT_REVIEW.zh.md)。
+
+比较时还需区分外部方法的协议。[WeightCode v2](https://arxiv.org/html/2611.25476v2)的主协议排除针对标签导出目标的求解器与迭代标签驱动更新；本轮真实语音ridge是明确的监督拟合，不能计作该严格协议的整套复现。2026年12月的[WSP标准库预印本](https://arxiv.org/html/2612.22773v1)同时报告了工具收益和稀疏化、定位失败等负控；静态代数可执行不等于所有能力可定位。作为另一类方法，[AlphaEdit的官方compute_z.py](https://github.com/jianghoucheng/AlphaEdit/blob/main/AlphaEdit/compute_z.py)包含Adam和loss.backward，不能统称为全过程无梯度。本轮没有重跑这些外部完整benchmark。
 
 已有表示、目标信息、保留子空间、状态迁移和独立回放仍决定编辑是否可行。未知语义能力不能由不可辨识参数反演恢复；“不调用 backward”的手工梯度仍属梯度优化。端到端比较必须纳入特征生成、目标构造、编辑器推理、QR/SVD、候选搜索、回放和部署。
 

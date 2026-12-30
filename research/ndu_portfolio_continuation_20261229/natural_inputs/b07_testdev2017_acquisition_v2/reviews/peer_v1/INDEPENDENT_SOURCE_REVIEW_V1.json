@@ -1,0 +1,220 @@
+{
+  "candidate_sha256": "790b6bbaa13346598142bb744ad0d6024ef1d9924709b8c1c7ef06bdd3f84db1",
+  "checks": [
+    {
+      "details": "Fixed fresh root, checked ancestors, 0700 directories, exclusive O_NOFOLLOW 0600 files, no deletion or overwrite.",
+      "id": "S01",
+      "result": "PASS_SOURCE",
+      "topic": "Private creation"
+    },
+    {
+      "details": "Per-write requested size is checked before write. Every successful os.write return updates file bytes/digest and total bytes; later ordinary errors leave partial data and its record.",
+      "id": "S02",
+      "result": "PASS_SOURCE",
+      "topic": "Retained bytes"
+    },
+    {
+      "details": "PrivateFile.__exit__ separately attempts fsync/close/parent fsync; secondary failures do not replace an existing exception. A failed final save cannot itself justify passed.",
+      "id": "S03",
+      "result": "PASS_SOURCE",
+      "topic": "Close preservation"
+    },
+    {
+      "details": "Method order, exact frozen URL/Range/If-Match, capped real logical attempts, no redirect, no environment proxy and no automatic retry. Error/redirect body is not consumed.",
+      "id": "H01",
+      "result": "PASS_SOURCE",
+      "topic": "One HEAD and thirty GETs"
+    },
+    {
+      "details": "Rendered headers are charged before validation. Bounded prefix/status/url retained. Unique ETag/Last-Modified/Content-Length/Range and identity encoding/no Transfer-Encoding required.",
+      "id": "H02",
+      "result": "PASS_SOURCE",
+      "topic": "Header charging and identity"
+    },
+    {
+      "details": "Actually returned body bytes, including available IncompleteRead.partial, enter counters before caps/write. Refused invalid-response bodies are zero application-read bytes, not zero network wire cost.",
+      "id": "H03",
+      "result": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Body charging"
+    },
+    {
+      "details": "Unprotected _append can replace the initial IncompleteRead.",
+      "id": "H04",
+      "result": "BLOCKED_R1",
+      "topic": "Partial-read retention error"
+    },
+    {
+      "details": "Contract independently compares full-directory entries inside frame0 offset through frame8 offset-1. Parser checks exact local offsets/names/CRC/sizes/span and consumes all bytes. The ninth header is excluded.",
+      "id": "Z01",
+      "result": "PASS_SOURCE",
+      "topic": "Exactly eight members"
+    },
+    {
+      "details": "Contract caps expected plain/compressed bytes, local fields must equal those expectations, max_length is plain_size+1, exact length/eof/no extra tails/CRC required. No unbounded flush or JPEG decode.",
+      "id": "Z02",
+      "result": "PASS_SOURCE",
+      "topic": "Bounded deflate"
+    },
+    {
+      "details": "Raw range persists before parsing. A JPEG is added to all_members only after successful fsync. Earlier members and failed-file records remain; fixed denominator is retained.",
+      "id": "Z03",
+      "result": "PASS_SOURCE",
+      "topic": "Partial extraction"
+    },
+    {
+      "details": "Frames0-3 past,4-7 future; raw range contains both and is disallowed as policy input. Role manifests have thirty fixed-weight rows, no missing-value zero fill.",
+      "id": "I01",
+      "result": "PASS_SOURCE",
+      "topic": "Information separation"
+    },
+    {
+      "details": "Receipt precedes final cancellation/printing. Require authoritative successful exit, terminal passed, valid receipt,240 members and independent actual file inventory; an earlier passed receipt alone is insufficient.",
+      "id": "I02",
+      "result": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Final acceptance"
+    },
+    {
+      "details": "Actual affinity/AS/FSIZE are read back. Cgroup memory request is not labelled observed aggregate enforcement; no hidden subprocesses. External600s remains final bound.",
+      "id": "I03",
+      "result": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Resource statement"
+    }
+  ],
+  "findings": [
+    {
+      "condition": "IncompleteRead has nonempty partial bytes and _append of those bytes raises a retention/write error.",
+      "function": "BoundedFetcher.fetch",
+      "id": "R1",
+      "line": 132,
+      "minimal_fix": "Preserve original exception/traceback, attempt appending inside an inner try/except, collect the retention failure in the existing secondary list, and re-raise the original IncompleteRead. Count actually received partial bytes and retain all already-written bytes.",
+      "no_actual_failure_claim": true,
+      "path": "b07_http.py",
+      "severity": "blocking source-level failure-evidence defect",
+      "source_behavior": "The new append exception replaces the original IncompleteRead before the outer primary-error capture. The HTTP row records the write error as primary."
+    }
+  ],
+  "full_read_sources": [
+    {
+      "bytes": 6356,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/b07_io.py",
+      "scope": "complete assigned independent review",
+      "sha256": "ed42367df005e407ac9cecf880dc317c2b0a8e6cc1608bf699c8dfdce7f03274"
+    },
+    {
+      "bytes": 9521,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/b07_http.py",
+      "scope": "complete assigned independent review",
+      "sha256": "c1a7ce181b89d8acf6260e2038996abe367ac38e81570d0f54345679e61b347f"
+    },
+    {
+      "bytes": 5248,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/b07_zip.py",
+      "scope": "complete assigned independent review",
+      "sha256": "89ed6daa9b3ae02bd4be7f6381059eb60d1f4e811b0c8ace689f4e0cc58aa4d3"
+    },
+    {
+      "bytes": 8996,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/b07_contract.py",
+      "scope": "complete integration cross-read",
+      "sha256": "ba450707ec5bc495c2e82dc51603fd24c08311d9d3fbec658fb0d9a99e987305"
+    },
+    {
+      "bytes": 13964,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/acquire_testdev.py",
+      "scope": "complete integration cross-read",
+      "sha256": "cb5bd6e596c308e85b7054d3609691ae6997b3049ac3c86621b229d770b44a8b"
+    },
+    {
+      "bytes": 11222,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/PROTOCOL_V1_ZH.md",
+      "scope": "complete integration cross-read",
+      "sha256": "1ebba63fe0cb03803f208e36c1fccb7468a754e657b429eba21780cd49decca1"
+    }
+  ],
+  "limitations": [
+    "No network/candidate import/decompression/JPEG decode/Torch/model/native/scientific execution by this review.",
+    "Frozen remote metadata and payload correctness require actual acquisition; CRC is not semantic JPEG decoding.",
+    "Header limits apply after HTTP parsing; wire/buffered/unreturned bytes remain unknown. Content-Length defines the library-visible message body.",
+    "Trusted single worker/private tree is assumed; no hostile concurrent filesystem guarantee.",
+    "Independent final byte inventory remains necessary after asynchronous interruption and final-retention errors.",
+    "ROOT independently reviews metadata/entry and controls execution authorization."
+  ],
+  "mechanical_source_identity": {
+    "ast_only_python": 6,
+    "candidate_imports": 0,
+    "files": [
+      {
+        "bytes": 8996,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/b07_contract.py",
+        "sha256": "ba450707ec5bc495c2e82dc51603fd24c08311d9d3fbec658fb0d9a99e987305"
+      },
+      {
+        "bytes": 6356,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/b07_io.py",
+        "sha256": "ed42367df005e407ac9cecf880dc317c2b0a8e6cc1608bf699c8dfdce7f03274"
+      },
+      {
+        "bytes": 9521,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/b07_http.py",
+        "sha256": "c1a7ce181b89d8acf6260e2038996abe367ac38e81570d0f54345679e61b347f"
+      },
+      {
+        "bytes": 5248,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/b07_zip.py",
+        "sha256": "89ed6daa9b3ae02bd4be7f6381059eb60d1f4e811b0c8ace689f4e0cc58aa4d3"
+      },
+      {
+        "bytes": 13964,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/acquire_testdev.py",
+        "sha256": "cb5bd6e596c308e85b7054d3609691ae6997b3049ac3c86621b229d770b44a8b"
+      },
+      {
+        "bytes": 10105,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/WRITE_AND_FREEZE_V1.py",
+        "sha256": "342fae0da103f26f6b5bf86a1dffbb50c0f72cff25042cc14881483b179e9407"
+      },
+      {
+        "bytes": 11222,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/PROTOCOL_V1_ZH.md",
+        "sha256": "1ebba63fe0cb03803f208e36c1fccb7468a754e657b429eba21780cd49decca1"
+      },
+      {
+        "bytes": 105212,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/RANGE_PLAN_V1.json",
+        "sha256": "45bea1ff01ac5b5ca943d8b604431fcf4645281f710590958d61716fed890a3e"
+      },
+      {
+        "bytes": 2466,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/SOURCE_PINS_V1.json",
+        "sha256": "5768b3b4380cfc8b55bd9336296c412aee535d3592d4e5017d3b7bb66cdcc3a9"
+      },
+      {
+        "bytes": 7602,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/b07_testdev2017_acquisition_source_v1/METADATA_LAYOUT_REVIEW_V1.json",
+        "sha256": "4b3aa3fd09d9c8675e2b6283ae155132f7b72bb9d6a2bbfd8bb09c5aa1c55b83"
+      }
+    ]
+  },
+  "operations": {
+    "candidate_imports": 0,
+    "decompression_calls": 0,
+    "jpeg_decodes": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "network_calls": 0,
+    "numeric_roots": 0,
+    "scientific_runs": 0,
+    "torch_imports": 0
+  },
+  "reviewer": "general_ndu_solver",
+  "schema": "hepta.b07-acquisition-independent-source-review.v1",
+  "source_freeze_sha256": "446958a9b61d7d61f8dd11a9f652abb603721cde5f320d1c6ab5cc2c37def956",
+  "source_mutations": 0,
+  "static_normal_path_counts": {
+    "derivation": "12 initial records +93 HTTP records +30 raw +240 JPEG +30 progress +6 final records; root +6 shared directories +60 capture directories.",
+    "directories_including_root": 67,
+    "not_actual_observations": true,
+    "regular_files": 411
+  },
+  "status": "SOURCE_BLOCKED_R1"
+}

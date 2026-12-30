@@ -1,0 +1,224 @@
+{
+  "algebraic_blockers_under_declared_whole_law_interpretation": [],
+  "authority": "DENY_ALL",
+  "counterexamples_to_unsupported_extensions": [
+    {
+      "construction": "Take trivial I, beta0=0, F=s0=0 and Vb=Lb=Uc=0. Let R=0 with probability 1-zeta and R=M>0 otherwise. The event E={R=0} has probability 1-zeta and the realized bound holds there, yet Jc=g0(zeta*M)>0=Jstop even on E.",
+      "id": "C01",
+      "scope": "Symbolic counterexample only. It violates the manuscript's intended all-terminal bound; it motivates making that meaning explicit, not a rejection of Proposition2 under its strong assumptions.",
+      "unsupported_claim": "A bound only on the observed outcome event E can be moved inside the conditional expectation."
+    },
+    {
+      "construction": "A single replacement group can contain a larger graph or more work, and analytic/storage validation can add charged work. Group count alone orders neither W nor wall time nor complete setup value.",
+      "id": "C02",
+      "scope": "No new implementation or runtime measurement. Proposition1's hypothetical W=0 statement remains valid.",
+      "unsupported_claim": "Fewer native groups alone proves smaller completed_operations or total cost."
+    },
+    {
+      "construction": "A later allowed new observation or updated model can produce continuation outside the old U. The premise must cover every permitted terminal of the complete computation policy, including failures.",
+      "id": "C03",
+      "scope": "Boundary already excluded by Sections4–5; no additional scientific example executed.",
+      "unsupported_claim": "All future computation can be dominated after checking only the next attempt or old pre-information candidate bounds."
+    }
+  ],
+  "current_true_conditional_bound": null,
+  "evidence_audit": {
+    "authoritative_state": "succeeded",
+    "check_count": 170,
+    "exit_code": 0,
+    "failed_count": 0,
+    "files": [
+      {
+        "bytes": 7786,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/compute_choice_ndu_source_review_v1/AUDIT_METADATA_V1.py",
+        "sha256": "db3bf62ac68001fa2eb31350e6454d53967f2fb59fd790cc96628d269859dc5a"
+      },
+      {
+        "bytes": 35663,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/compute_choice_ndu_source_review_v1/MECHANICAL_EVIDENCE_REVIEW_V1.json",
+        "sha256": "75fda47f2144726d103010b4df5666a35b550ab19f5e783100a506dbdd4b9e28"
+      }
+    ],
+    "job_id": "1a2c6ca21d2-49c7-21bac"
+  },
+  "failed_native_work": null,
+  "manual_item_count": 22,
+  "manuscript": {
+    "bytes": 9947,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/compute_choice_ndu_theory_source_v1/COMPUTE_CHOICE_NDU_THEOREM_V1_ZH.md",
+    "sha256": "400d7d723ab7a23e57e221d2832589512e3d1535ee3c53104c1d0f9c6b65b45d"
+  },
+  "mathematical_items": [
+    {
+      "finding": "h'_j=1+Δ_j(ρ_j+λ_j tanh u) 位于两个严格正界之间。积分下界同时保证严格递增和向正、负无穷发散，因此全实数逆存在。",
+      "id": "M01",
+      "status": "PASS",
+      "subject": "§2 h 的全局可逆性"
+    },
+    {
+      "finding": "g'_j=1/h'_j(g_j) 位于[d_j,C_j]；对两输入之间积分得(1)。这是实数分析界，不是 binary64 运算的逐次外包。",
+      "id": "M02",
+      "status": "PASS",
+      "subject": "§2 逆映射斜率包围"
+    },
+    {
+      "finding": "共同 A 下最内差为 g_N(x)-g_N(x-q_N)；向外输入差恰为 E_(j+1)+q_j。逐层应用(1)产生乘积界，最后 setup 再乘 d_0/C_0。",
+      "id": "M03",
+      "status": "PASS",
+      "subject": "§2 非负分层费用归纳"
+    },
+    {
+      "finding": "每层可有独立 Δ/ρ/λ；乘积都严格正。任一 q_j>0 时下界严格正。未将带符号费用差或不同 law 偷换为本命题。",
+      "id": "M04",
+      "status": "PASS",
+      "subject": "§2 非齐次参数及严格性"
+    },
+    {
+      "finding": "终端风险只在共同 A 中取一次；本费用比较不需证明一般随机风险算子单调。若随机费用改变与终端的联合 law，则不再具有共同 A，原式不能直接套用。",
+      "id": "M05",
+      "status": "PASS",
+      "subject": "§2 共同终端 law 的作用"
+    },
+    {
+      "finding": "相同 payoff、时钟、偏好、动作效果和分别可行才可比较；各路线绑定保持真实不同。此数学比较不把另一请求的 receipt 当执行授权。",
+      "id": "M06",
+      "status": "PASS",
+      "subject": "§2 可比性与身份"
+    },
+    {
+      "finding": "四对 RESULT 均 copy_video4、完整、非 forced；共同问题、输入请求、模型参数摘要、输出各段身份及物理计数逐项相同。setup 差为 200000+W，前七槽差0，末槽差100000，证据核对170项全部通过。",
+      "id": "M07",
+      "status": "PASS",
+      "subject": "§3 原费用记录"
+    },
+    {
+      "finding": "源码 slot7 是数学 j=8；它经历八次 generation 逆和一次 setup 逆，总指数9。setup 差只过 g_0 一次；不能写8或再添第十层。",
+      "id": "M08",
+      "status": "PASS",
+      "subject": "§3 1/9 指数"
+    },
+    {
+      "finding": "若固定费用差、相同 law、所选 copy_video4 及可行性保持，则 q0=200000/S>0 且 q8=100000/S>0，严格劣于 direct。该反事实无需另算数值根。",
+      "id": "M09",
+      "status": "PASS",
+      "subject": "§3 W=0 条件推论"
+    },
+    {
+      "finding": "原文『三组求解改为一组能减少部分开销』比证明和现有证据更强。改组可伴随新的图、核验或不同 completed_operations；未测 W 不能保证减少。建议改为『即使三组改为一组确实减少部分开销，组数减少仍不足以证明完整净值占优』。",
+      "id": "M10",
+      "status": "CLARIFY",
+      "subject": "§3 求解组数与实际费用"
+    },
+    {
+      "finding": "在文中明确新定义的共同 setup 目标下，使用 Z=R_c-F_c 的完整条件均值与方差，风险 β0Δ0(sqrt(1+Var(Z|I)/Δ0)-1) 非负。无需 R、F 独立；不能拆掉其相关项。",
+      "id": "M11",
+      "status": "PASS",
+      "subject": "§4 净量及风险时间尺度"
+    },
+    {
+      "finding": "若 U_c、f_lower、L_b 是当前信息已知的界，且整个条件终态支持上 R_c<=U_c、F_c>=f_lower，则 E[Z|I]<=U_c-f_lower<=L_b<=V_b；减去非负风险并经单调 g0 得 Jc<=Jstop。",
+      "id": "M12",
+      "status": "PASS",
+      "subject": "§4 停止充分条件"
+    },
+    {
+      "finding": "两 setup 输入至少相差 m，积分逆斜率下界直接给 d0*m。beta=0 或零方差不破坏结论；m=0 只能保证非劣，不能强称严格。",
+      "id": "M13",
+      "status": "PASS",
+      "subject": "§4 严格 margin"
+    },
+    {
+      "finding": "成功、失败及允许的后续选择必须同时满足界。只检查成功样本或下一轮不能推出任意继续搜索/更新策略的全局停止最优性；文稿已明确。",
+      "id": "M14",
+      "status": "PASS",
+      "subject": "§4 失败和全后续策略"
+    },
+    {
+      "finding": "max_a U_a 可用于仅从固定目录选择的计算动作，前提是所有候选值同时有效且失败终态也受该上界覆盖。新的模型/动作族或信息后继不能借用原目录 U。",
+      "id": "M15",
+      "status": "PASS",
+      "subject": "§5 有限目录区间"
+    },
+    {
+      "finding": "建议显式写 U_c、f_lower、L_b、s0 为 I-可测有限量；共同事件 E 应是当前数据给出的完整条件律/全部允许终态覆盖事件。若 E 只指一次未来实际结果满足不等式，不能把 on-E 路径界移入 E[·|I]。现§4『所有这些终态』的强读法足够，§5应明确继承它。",
+      "id": "M16",
+      "status": "CLARIFY",
+      "subject": "§4–5 条件可测性和统计事件"
+    },
+    {
+      "finding": "固定试验的 P(E)>=1-zeta 只给无条件错误报告概率上界。数据相关 H 不自动维持条件覆盖；文稿边界正确，不把未公布失败删去后重新宣称相同覆盖。",
+      "id": "M17",
+      "status": "PASS",
+      "subject": "§5 报告选择"
+    },
+    {
+      "finding": "获得新世界信息时条件 continuation 可越过信息前各计划值上界；对所有信息后继覆盖才可延用 stop 判据。文件名、同cell、同接口不能替代该证明。",
+      "id": "M18",
+      "status": "PASS",
+      "subject": "§5 新信息限制"
+    },
+    {
+      "finding": "命题2是明确提出的同 setup 时钟目标，不是旧代码已具备的新风险层。R_c须包含原 generation 槽内费用；F_c只含此共同 setup 位置的新增费，不能将末槽费用不折现地搬入 F_c。",
+      "id": "M19",
+      "status": "PASS",
+      "subject": "§4/6 共同时间和费用位置"
+    },
+    {
+      "finding": "同已付费可作为共同项；实际 ledger 不再次扣费、不退款。未知 W 可保留 null 并另用已证明固定/非负费用下界，不能把未知完整净值写0。",
+      "id": "M20",
+      "status": "PASS",
+      "subject": "§6 沉没成本和失败支出"
+    },
+    {
+      "finding": "没有新控制器、上下界资格、全条件标定或新实际工作量。4请求均开发观察；此次只读报告不复用事后 Decimal 作在线输入，不加载模型或媒体。",
+      "id": "M21",
+      "status": "PASS",
+      "subject": "§7 未实现与科学边界"
+    },
+    {
+      "finding": "原失败 native W 仍 null，true_conditional_bound 仍 null，strict_full_setup_float_interval=false。现有四负差原十进制字符串保留；本审不重求根或声称严格浮点舍入证据。",
+      "id": "M22",
+      "status": "PASS",
+      "subject": "既有失败/数值边界"
+    }
+  ],
+  "new_controller_implemented": false,
+  "prohibited_operations_performed": {
+    "candidate_imports": 0,
+    "decimal_evaluation": 0,
+    "git_mutations": 0,
+    "media_decode": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "roots": 0,
+    "tensor_deserialization": 0,
+    "training_updates": 0,
+    "vm_calls": 0
+  },
+  "proof_synopsis": {
+    "fee": "E_j is bounded by products of d/C applied to nonnegative q; setup adds one outer factor.",
+    "stop": "Current-information whole-law upper and fee lower imply an upper on conditional net mean; risk subtracts a nonnegative term; g0 monotonicity and lower slope yield the margin."
+  },
+  "requested_clarifications": [
+    "M10 conditional wording for 3-to-1 work saving",
+    "M16 I-measurability and entire conditional-law coverage for event E"
+  ],
+  "review_is_not_execution_authorization": true,
+  "reviewed_scope": {
+    "full_metadata_pairs": 4,
+    "original_pins": 12,
+    "private_output_tensor_values_read": false,
+    "source_and_json_before_after_exact": true,
+    "source_files": 6,
+    "stored_outputs_identity_only": true
+  },
+  "reviewer": "natural_inputs_decoder",
+  "schema": "hepta.compute-choice-ndu.independent-source-review.v1",
+  "source_candidate": {
+    "bytes": 1711,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/compute_choice_ndu_theory_source_v1/SOURCE_CANDIDATE_V1.json",
+    "sha256": "2926fed196a605b1a7cf812dc7578a83e2c8fe92987372de4f7a5af619efbad6"
+  },
+  "source_modifications": [],
+  "status": "MATHEMATICAL_ARGUMENTS_PASSED_WITH_TWO_SCOPE_CLARIFICATIONS"
+}

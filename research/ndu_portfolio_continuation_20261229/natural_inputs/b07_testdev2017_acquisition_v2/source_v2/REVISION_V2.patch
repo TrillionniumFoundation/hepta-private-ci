@@ -1,0 +1,69 @@
+--- v1/b07_contract.py
++++ v2/b07_contract.py
+@@ -7,7 +7,7 @@
+ 
+ BASE = Path("/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust")
+ C = BASE / "continuation-20261229"
+-OUTPUT = BASE / "private-inputs/b07-testdev2017-selected-jpegs-20261229-v1"
++OUTPUT = BASE / "private-inputs/b07-testdev2017-selected-jpegs-20261229-v2"
+ URL = "https://data.vision.ee.ethz.ch/csergi/share/davis/DAVIS-2017-test-dev-480p.zip"
+ ARCHIVE_BYTES = 316305600
+ ETAG = '"12da70c0-54ce418d3c6e8"'
+--- v1/b07_http.py
++++ v2/b07_http.py
+@@ -130,9 +130,13 @@
+                         try:
+                             chunk = response.read(maximum)
+                         except http.client.IncompleteRead as error:
++                            original_tb = error.__traceback__
+                             if error.partial:
+-                                self._append(output, error.partial, row)
+-                            raise
++                                try:
++                                    self._append(output, error.partial, row)
++                                except BaseException as retention_error:
++                                    secondary.append(retention_error)
++                            raise error.with_traceback(original_tb)
+                         if not chunk:
+                             break
+                         self._append(output, chunk, row)
+--- v1/acquire_testdev.py
++++ v2/acquire_testdev.py
+@@ -39,7 +39,7 @@
+ 
+ def verify_source(path, expected):
+     path = Path(path)
+-    require(path == HERE/"SOURCE_FREEZE_V1.json" and re.fullmatch("[0-9a-f]{64}", expected),
++    require(path == HERE/"SOURCE_FREEZE_V2.json" and re.fullmatch("[0-9a-f]{64}", expected),
+             "fixed source-freeze location/digest")
+     raw, freeze_pin = raw_identity(path, 65536)
+     require(freeze_pin["sha256"] == expected, "source-freeze identity")
+--- v1/PROTOCOL_V1_ZH.md
++++ v2/PROTOCOL_V2_ZH.md
+@@ -1,4 +1,4 @@
+-# B07 官方 Test-Dev 2017：固定 30×8 JPEG 获取协议 V1
++# B07 官方 Test-Dev 2017：固定 30×8 JPEG 获取协议 V2
+ 
+ 状态：SOURCE_ONLY。本文和代码第一次冻结只授权审阅；实际 HTTP 与 ZIP 解压必须由 runtime 在 ROOT 对最终源码、调用和资源门通过后唯一执行。没有执行获取器，没有读取 JPEG、解码像素、导入 Torch、调用模型、原生 NDU、评分或训练。
+ 
+@@ -71,7 +71,7 @@
+ ## 5. 私有布局与输入信息隔离
+ 
+ 新根固定为：
+-\`/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/private-inputs/b07-testdev2017-selected-jpegs-20261229-v1\`。
++\`/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/private-inputs/b07-testdev2017-selected-jpegs-20261229-v2\`。
+ 
+ 它必须不存在；原数据、旧 acquisition、旧模型/结果不动。目录 0700，文件 0600；所有写入为独占创建，不覆写、不在失败后复用同目录。
+ 
+@@ -105,3 +105,11 @@
+ 本版本给完整可执行脚本、固定 Range plan、source freeze 和精确 invocation；目前只有 AST/hash 和 central-directory 结构计算。源码写入器不导入任何候选模块、不执行获取或解压。ROOT 审 entry/合同/协议，独立 peer 审 HTTP/ZIP/存储边界后，runtime 才能以冻结 invocation 单次启动。
+ 
+ 正常成功必须观察 31 次 HTTP open / 30 GET、30 完整 capture / 240 JPEG、31 个 response 的身份门、全部 CRC、固定输入前后相同和最终资源/容量门。任何实际值只在真正运行后生成；SOURCE_ONLY 字段是历史标签，不在复现时改写旧冻结源或伪造成功。
++
++## 9. V2 最小修订和最终接受条件
++
++V1 全部源码、计划和静态独审原件保留在原 `b07_testdev2017_acquisition_source_v1`。本版本使用新 `b07_testdev2017_acquisition_source_v2`、`SOURCE_FREEZE_V2.json`、`ACQUISITION_INVOCATION_V2.json` 与独立唯一 key `ndu-b07-testdev2017-jpeg-acquire-20261229-v2`；只准备源码，不因此发起网络。source-freeze 的 JSON 格式仍为原 v1 schema；文件版本与内容摘要更新。保留的 `WRITE_AND_FREEZE_V1.py` 是 V1 作者流程的原始历史源码，V2 获取入口不会调用它。
++
++唯一 HTTP 行为修订是 R1：若 `response.read` 抛出带 partial 的 `IncompleteRead`，保存 partial 又失败，将保存异常加入现有 secondary 列表，并保留、重抛最初的 `IncompleteRead` 及其原 traceback。已返回 partial 字节仍先进入应用 body 计数，实际已写部分保留且不退计量。无新请求、重试、URL、Range、解压逻辑或预算变化；全部八份原元数据、RANGE_PLAN_V1.json、冻结 31 次请求及 240 成员范围逐字保留。
++
++接受真实获取必须同时满足：H authoritative succeeded/exit0；最终 terminal passed 为 true 且 receipt 身份吻合；receipt passed 及全部成员门成立；独立枚举实际私有目录确认 bytes/files/directories 与终端记录一致且在原上限内。receipt 在最后保留完成前写入，不能单独作为成功依据。任何后续 stdout、fsync、保留或外层失败都保留失败，不因较早 receipt 为 true 而改称成功。
