@@ -17,6 +17,8 @@ on:
       - "scripts/hepta-lane-b-*.py"
       - "scripts/test_hepta_lane_b_*.py"
       - "scripts/hepta_ci_runtime_binaries.py"
+      - "scripts/hepta_ci_v8.py"
+      - "scripts/codex_package/**"
       - ".github/workflows/hepta-lane-b-truth.yml"
       - ".github/workflows/automation-taskflow-focused.yml"
       - ".github/actions/hepta-synthetic-merge/action.yml"
@@ -38,6 +40,8 @@ on:
       - "scripts/hepta-lane-b-*.py"
       - "scripts/test_hepta_lane_b_*.py"
       - "scripts/hepta_ci_runtime_binaries.py"
+      - "scripts/hepta_ci_v8.py"
+      - "scripts/codex_package/**"
       - ".github/workflows/hepta-lane-b-truth.yml"
       - ".github/workflows/automation-taskflow-focused.yml"
       - ".github/actions/hepta-synthetic-merge/action.yml"
@@ -108,6 +112,15 @@ jobs:
       - name: Verify Rust formatting
         working-directory: codex-rs
         run: cargo fmt --all -- --check
+
+      - name: Resolve the original checksum-verified V8 archive and binding
+        env:
+          PYTHONPATH: scripts
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          V8_FROM_SOURCE: "0"
+          RUSTY_V8_ARCHIVE: ""
+          RUSTY_V8_SRC_BINDING_PATH: ""
+        run: python3 scripts/hepta_ci_v8.py
 
       - name: Build and bind native test runtime executables
         working-directory: codex-rs
@@ -202,6 +215,15 @@ jobs:
           author-name: Hepta Lane B CI
           author-email: hepta-lane-b-ci@users.noreply.github.com
           message: Synthetic Lane B merge
+
+      - name: Resolve the original checksum-verified V8 archive and binding
+        env:
+          PYTHONPATH: scripts
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          V8_FROM_SOURCE: "0"
+          RUSTY_V8_ARCHIVE: ""
+          RUSTY_V8_SRC_BINDING_PATH: ""
+        run: python3 scripts/hepta_ci_v8.py
 
       - name: Verify synthetic merge truth and tests
         env:
