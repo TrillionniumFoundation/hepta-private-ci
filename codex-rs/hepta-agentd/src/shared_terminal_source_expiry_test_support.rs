@@ -43,6 +43,10 @@ pub(super) struct SourceWindowFixture {
 
 impl SourceWindowFixture {
     pub async fn new() -> Self {
+        Self::new_with_source_lifetime(std::time::Duration::from_secs(/*secs*/ 5)).await
+    }
+
+    pub async fn new_with_source_lifetime(source_lifetime: std::time::Duration) -> Self {
         let mut capture = Capture::new().await;
         let initial = capture.records();
         let head = initial.last().expect("original Decision").chain_digest;
@@ -83,10 +87,11 @@ impl SourceWindowFixture {
             })
             .expect("sole writer");
 
-        // Establish the short lease only after the owner/data fixture is ready.
-        // The tests wait for its real boundary; they never change system time.
-        capture.grant.expires_at_unix_seconds =
-            i64::try_from(now_ms() / 1_000).expect("Unix seconds") + 5;
+        // Establish the requested lease only after the owner/data fixture is
+        // ready. Expiry tests retain their real five-second boundary.
+        capture.grant.expires_at_unix_seconds = i64::try_from(now_ms() / 1_000)
+            .expect("Unix seconds")
+            + i64::try_from(source_lifetime.as_secs()).expect("source lifetime seconds");
         capture.source = capture
             .fixture
             .source
