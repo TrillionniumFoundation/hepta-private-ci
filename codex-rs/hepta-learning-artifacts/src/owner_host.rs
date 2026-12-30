@@ -30,7 +30,6 @@ use ed25519_dalek::Signature;
 use ed25519_dalek::VerifyingKey;
 
 use crate::ArtifactEvent;
-use crate::ArtifactManifest;
 use crate::ArtifactPublicationError;
 use crate::ArtifactPublicationPhaseV1;
 use crate::ArtifactPublicationTransactionSnapshotV1;
@@ -63,6 +62,8 @@ mod drain_control;
 
 #[path = "owner_manifest_codec.rs"]
 mod manifest_codec;
+#[path = "owner_manifest_record.rs"]
+mod manifest_record;
 
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
@@ -442,6 +443,7 @@ impl LearningArtifactOwnerHost {
         for directory in [
             "writer",
             "transactions",
+            "manifests",
             "payloads",
             "registries",
             "witnesses",
@@ -520,6 +522,7 @@ impl LearningArtifactOwnerHost {
             now,
         )?;
         self.persist_checkpoint(&transaction)?;
+        self.retain_manifest_record(&transaction)?;
         Ok(transaction)
     }
 
@@ -547,25 +550,9 @@ impl LearningArtifactOwnerHost {
             transaction.intent().intent_digest
         ))
         .map_err(|_| ArtifactOwnerHostError::InternalInvariant)?;
-        let predecessor_id = if v2.predecessor_ids.len() == 1 {
-            v2.predecessor_ids.first().cloned()
-        } else {
-            None
-        };
         Ok(registry.append(ArtifactEvent::Register {
             event_id,
-            manifest: ArtifactManifest {
-                artifact_id: v2.artifact_id.clone(),
-                kind: v2.kind,
-                generation: v2.generation,
-                predecessor_id,
-                content_digest: v2.bytes_digest,
-                objective_digest: v2.objective_class_digest,
-                support_digest: admission.validated_manifest.manifest_digest,
-                producer_id: v2.producer_id.clone(),
-                compatibility_digest: v2.compatibility_digest,
-                encoded_size_bytes: v2.encoded_size_bytes,
-            },
+            manifest: manifest_record::compatibility_manifest(&admission.validated_manifest),
         })?)
     }
 
@@ -1042,7 +1029,11 @@ impl LearningArtifactOwnerHost {
         if expected != recovery.checkpoint {
             return Err(ArtifactOwnerHostError::CheckpointMismatch);
         }
-        Ok(ArtifactPublicationTransactionV1::from_snapshot(snapshot)?)
+        let transaction = ArtifactPublicationTransactionV1::from_snapshot(snapshot)?;
+        if transaction.phase() != ArtifactPublicationPhaseV1::Acknowledged {
+            self.retain_manifest_record(&transaction)?;
+        }
+        Ok(transaction)
     }
 
     pub fn discover_current_head(
