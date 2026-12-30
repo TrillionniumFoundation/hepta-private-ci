@@ -21,6 +21,7 @@ Cell 架构支持递归改进的条件、干细胞与七个功能族如何划分
 | 两代 head 数值分析 | 保留真实双方身份，返回全盒精确行端点、参数差界与输出范围合取；实际解码候选被分析 | [cell_head_numeric_analysis_v1](cell_head_numeric_analysis_v1/HEAD_NUMERIC_REVIEW_ZH.md)；两 crate 517/517 |
 | 统计驱动坐标候选 | 原始有序行→精确 Gram/RHS→整数最优步→物化/解码；真实 evaluate 保留损失上升与不变结果 | [cell_head_coordinate_learning_v1](cell_head_coordinate_learning_v1/HEAD_COORDINATE_REVIEW_ZH.md)；两 crate 524/524 |
 | 无候选训练流程 | 保留原模型仍经过独立评价、选择和下一次使用；冻结规则与预算在实时/恢复时检查 | [retained_training_v1](retained_training_v1/README_ZH.md)；195 通过、2 个原 worker 跳过，其父测试通过 |
+| 归档读取快照 | 对外部摘要验证过的同一份 bytes 做 ZIP 校验和提取；确定性路径替换回归从失败到通过 | [archive_snapshot_v1](archive_snapshot_v1/README_ZH.md)；修复后4/4，原失败完整保留 |
 | 格式识别 | JSON 证据不再送入 Starlark formatter；错误 Starlark 继续失败 | [format_json_evidence_v1](format_json_evidence_v1/README_ZH.md) |
 | Windows checkout | 在 checkout 前启用 Git 长路径，并显式使用 runner.temp 工作目录 | [windows_checkout_longpaths](windows_checkout_longpaths/) |
 

@@ -1,0 +1,17 @@
+test_corrupt_manifest_creates_no_output (test_verify_archive.ArchiveSnapshotTests.test_corrupt_manifest_creates_no_output) ... ok
+test_existing_output_is_not_overwritten (test_verify_archive.ArchiveSnapshotTests.test_existing_output_is_not_overwritten) ... ok
+test_extraction_uses_the_verified_bytes_after_path_replacement (test_verify_archive.ArchiveSnapshotTests.test_extraction_uses_the_verified_bytes_after_path_replacement) ... FAIL
+test_wrong_external_pin_creates_no_output (test_verify_archive.ArchiveSnapshotTests.test_wrong_external_pin_creates_no_output) ... ok
+
+======================================================================
+FAIL: test_extraction_uses_the_verified_bytes_after_path_replacement (test_verify_archive.ArchiveSnapshotTests.test_extraction_uses_the_verified_bytes_after_path_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta_rsi_1596/root_worktree/hepta-private-ci/tools/hcsn/native_multilayer_trace_20261229/test_verify_archive.py", line 61, in test_extraction_uses_the_verified_bytes_after_path_replacement
+    self.assertEqual((output / "capture/TRACE.json").read_bytes(), payload)
+AssertionError: b'{"fixture": "replacement"}' != b'{"fixture": "original"}'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+FAILED (failures=1)

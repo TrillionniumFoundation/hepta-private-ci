@@ -1,5 +1,6 @@
 """Read-only validation and extraction of the original collected trace archive."""
 import hashlib
+import io
 import json
 from pathlib import Path, PurePosixPath
 import zipfile
@@ -9,7 +10,7 @@ def verify_archive(path, output, expected_sha256):
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != expected_sha256:
         raise ValueError("original archive identity mismatch")
-    with zipfile.ZipFile(path) as archive:
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         names = archive.namelist()
         if len(names) != len(set(names)):
             raise ValueError("duplicate archive paths")
