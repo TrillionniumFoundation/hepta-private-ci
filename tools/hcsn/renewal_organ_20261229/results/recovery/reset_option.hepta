@@ -1,0 +1,65 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_reset_boundary
+fn write_barrier(data:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(data:readbuf,out:mutbuf)
+  at0:usize = const() {"value":0}
+  at1:usize = const() {"value":8}
+  a:u64 = buffer.load.u64.le(data,at0)
+  b:u64 = buffer.load.u64.le(data,at1)
+  x:i64 = int.cast(a) {"mode":"wrap"}
+  y:i64 = int.cast(b) {"mode":"wrap"}
+  scale:i64 = const() {"value":1000}
+  roundoff:i64 = const() {"value":500}
+  cost0:i64 = const() {"value":654311424}
+  cost1:i64 = const() {"value":486539264}
+  m00:i64 = const() {"value":900}
+  m01:i64 = const() {"value":100}
+  m10:i64 = const() {"value":250}
+  m11:i64 = const() {"value":750}
+  a0:i64 = int.mul.checked(x,m00)
+  a1:i64 = int.mul.checked(y,m01)
+  a2:i64 = int.add.checked(a0,a1)
+  a3:i64 = int.sub.checked(a2,cost0)
+  a4:i64 = int.add.checked(a3,roundoff)
+  val0:i64 = int.div.checked(a4,scale)
+  b0:i64 = int.mul.checked(x,m10)
+  b1:i64 = int.mul.checked(y,m11)
+  b2:i64 = int.add.checked(b0,b1)
+  b3:i64 = int.sub.checked(b2,cost1)
+  b4:i64 = int.add.checked(b3,roundoff)
+  val1:i64 = int.div.checked(b4,scale)
+  p0:u64 = int.cast(val0) {"mode":"wrap"}
+  p1:u64 = int.cast(val1) {"mode":"wrap"}
+  _ = buffer.store.u64.le(out,at0,p0)
+  _ = buffer.store.u64.le(out,at1,p1)
+  code:u32 = const() {"value":0}
+  ret(code)
+end
+fn finite_choice(data:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(data:readbuf,out:mutbuf)
+  a0:usize = const() {"value":0}
+  a1:usize = const() {"value":8}
+  a2:usize = const() {"value":16}
+  a3:usize = const() {"value":24}
+  a4:usize = const() {"value":32}
+  stop:u64 = buffer.load.u64.le(data,a0)
+  reset:u64 = buffer.load.u64.le(data,a1)
+  wait:u64 = buffer.load.u64.le(data,a2)
+  stages:u64 = buffer.load.u64.le(data,a3)
+  canwait:u64 = buffer.load.u64.le(data,a4)
+  z:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  remains:bool = compare.gt(stages,z)
+  validw:bool = compare.eq(canwait,one)
+  shouldr:bool = compare.gt(reset,stop)
+  taker:bool = bool.and(remains,shouldr)
+  base:u64 = select(taker,one,z)
+  best:u64 = select(taker,reset,stop)
+  better:bool = compare.gt(wait,best)
+  valtime:bool = bool.and(remains,validw)
+  takew:bool = bool.and(valtime,better)
+  move:u64 = select(takew,two,base)
+  _ = buffer.store.u64.le(out,a0,move)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
