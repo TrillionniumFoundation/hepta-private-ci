@@ -1,0 +1,204 @@
+--- a/source/saved_inputs.py
++++ b/source/saved_inputs.py
+@@ -91,18 +91,53 @@
+     return json.loads(data, object_pairs_hook=pairs, parse_constant=no_constant)
+ 
+ 
++def member_bytes(archive, member, late):
++    close_stage = "member-close:" + member.name
++    stream, primary, body = None, None, None
++    try:
++        stream = archive.extractfile(member)
++        if stream is None:
++            raise ValueError("regular archive member stream unavailable")
++        body = stream.read(member.size + 1)
++    except BaseException as exc:
++        primary = exc
++    finally:
++        if stream is not None:
++            try:
++                stream.close()
++            except BaseException as exc:
++                if primary is None:
++                    primary = exc
++                record_late(late, close_stage, exc)
++    if primary is not None:
++        raise primary.with_traceback(primary.__traceback__)
++    return body
++
++
++def verify_archive_after(config, original_read, late):
++    data, after = read_regular(config["archive_path"], 512000, late)
++    if pin(data) != config["archive_pin"] or after["before"] != original_read["before"]:
++        raise ValueError("original archive changed across postprocess")
++    return after
++
++
+ class Saved:
+-    def __init__(self, config, meter, late):
++    def __init__(self, config, meter, late, progress):
+         self.config, self.meter, self.late = config, meter, late
+         self.members, self.histograms, self.audit_rows = {}, {}, []
+         data, self.archive_read = read_regular(config["archive_path"], 512000, late)
++        # Publish the successful read even if this constructor later raises.
++        progress["archive_before"] = self.archive_read
+         if pin(data) != config["archive_pin"]:
+             raise ValueError("original archive whole pin")
+         expected = {r["name"]: r for r in config["archive_members"]}
+         if len(expected) != 500:
+             raise ValueError("fixed complete member set")
+         expanded = 0
+-        with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
++        archive, buffer, primary = None, None, None
++        try:
++            buffer = io.BytesIO(data)
++            archive = tarfile.open(fileobj=buffer, mode="r:gz")
+             for member in archive:
+                 meter.hit("archive_member")
+                 name = member.name
+@@ -110,13 +145,26 @@
+                         or str(PurePosixPath(name)) != name or ".." in PurePosixPath(name).parts
+                         or PurePosixPath(name).is_absolute() or not 0 <= member.size <= 1024 * 1024):
+                     raise ValueError("fixed regular archive member")
+-                body = archive.extractfile(member).read(member.size + 1)
++                body = member_bytes(archive, member, late)
+                 if pin(body) != {k: expected[name][k] for k in ("bytes", "sha256")}:
+                     raise ValueError("member pin mismatch: " + name)
+                 expanded += len(body)
+                 if expanded > 3 * 1024 * 1024:
+                     raise ValueError("archive expanded byte cap")
+                 self.members[name] = body
++        except BaseException as exc:
++            primary = exc
++        finally:
++            for label, handle in (("archive-close", archive), ("archive-buffer-close", buffer)):
++                if handle is not None:
++                    try:
++                        handle.close()
++                    except BaseException as exc:
++                        if primary is None:
++                            primary = exc
++                        record_late(late, label, exc)
++        if primary is not None:
++            raise primary.with_traceback(primary.__traceback__)
+         if set(self.members) != set(expected) or expanded != config["archive_expanded_bytes"]:
+             raise ValueError("whole member inventory")
+         index = self.get("ARCHIVE_INDEX.json")
+@@ -286,7 +334,4 @@
+         return frame, critics, bounds, moments
+ 
+     def verify_archive_after(self):
+-        data, after = read_regular(self.config["archive_path"], 512000, self.late)
+-        if pin(data) != self.config["archive_pin"] or after["before"] != self.archive_read["before"]:
+-            raise ValueError("original archive changed across postprocess")
+-        return after
++        return verify_archive_after(self.config, self.archive_read, self.late)
+--- a/source/reanalyze.py
++++ b/source/reanalyze.py
+@@ -15,7 +15,8 @@
+ sys.path.insert(0, str(HERE))
+ from paired_bounds import (BoundInconsistency, KINDS, Meter, ROOTS, STATES,
+                            analyze, interval, rational, wire)
+-from saved_inputs import (Saved, error_record, json_value, pin, read_regular, record_late)
++from saved_inputs import (Saved, error_record, json_value, pin, read_regular, record_late,
++                          verify_archive_after)
+ 
+ 
+ def canonical(value):
+@@ -174,7 +175,7 @@
+         output = Output(sys.argv[2], late)
+         output.save("RUN_STARTED.json", {"config": pin(config_bytes), "source": result["source_before"],
+                                          "no_prior_job_observation": True, "new_postprocess": True})
+-        saved = Saved(config, meter, late)
++        saved = Saved(config, meter, late, result)
+         result["archive_before"] = saved.archive_read
+         result["raw_inventory"] = saved.raw_inventory
+         batches = []
+@@ -204,7 +205,8 @@
+     finally:
+         # Each independent final read is attempted; later failure never replaces the first object.
+         for name, action in (
+-                ("archive-after", lambda: saved.verify_archive_after() if saved else None),
++                ("archive-after", lambda: verify_archive_after(config, result["archive_before"], late)
++                 if config is not None and "archive_before" in result else None),
+                 ("config-after", lambda: config_after(sys.argv[1], result["config_input"], late)
+                  if "config_input" in result else None),
+                 ("source-after", lambda: source_snapshot(config, late) if config else None)):
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -8,7 +8,7 @@
+ 
+ CONFIG 包含原 archive 路径、whole pin、500 个明确 member 名称/大小/hash、三源码 pins。archive 只读，全部成员常规文件、单件≤1MiB、总解压≤3MiB；程序不 extract 到文件系统。逐个核对新固定清单和原 ARCHIVE_INDEX；不同归档或缺件即失败。
+ 
+-完整108个 raw 文件只用于读取原 indices，不生成新 draw。36个 train raw 仅核 shape/hash；72个 calibration raw 各做一次直方图；144个已保存 critic/action 组合重构原精确 sample sums/second moments/mean/variance，与原字逐项接合。每个 critic 既核 binary64 word，又核 exact rational。baseline 必须是 train 冻结的同一固定 action。
++完整108个 raw 文件只用于读取原 indices，不生成新 draw。全部108个 raw 均做完整 shape/hash 与一次直方图；其中36个 train 直方图随后不用于拟合；72个 calibration 直方图用于原矩接合；144个已保存 critic/action 组合重构原精确 sample sums/second moments/mean/variance，与原字逐项接合。每个 critic 既核 binary64 word，又核 exact rational。baseline 必须是 train 冻结的同一固定 action。
+ 
+ 完整支持和费用读取原 LAW 的 outcomes/cost/terminal，true count 字段显式丢弃，不进入新概率集合。原任务 full-support 原义不变。后继概率集合只来自旧两个 critic 的保存均值/二阶矩置信约束。读取归档字节时当然覆盖历史真值文件；新界形成阶段不解析这些真值，四个 BOUND 及 ALL_NEW_BOUNDS_FROZEN 落盘后才解析旧 true-comparison 进行独立保存结果核对。这是已观察结果之后的新方法，不能据此声称历史盲测。
+ 
+--- a/THEORY_ZH.md
++++ b/THEORY_ZH.md
+@@ -151,7 +151,7 @@
+ 
+ 只读输入原 tar.gz：401397 B / 9d915f4099672a9bd8f7ab3c74d96ecbc902c8298c8749c99b22d5f47f37f501，500成员；499原件共2373984B，加310732B的ARCHIVE_INDEX后展开总计2684716B。原 RESULT728487B / eea6ad56ddc6f4af4e7dff36d20057694e2c84893230e906ddef9ba257006182。程序逐成员核固定清单与 ARCHIVE_INDEX，不导入 archive 的 Python。
+ 
+-菜单是 seeds39001/39002×n64/4096 全四份策略，每份两个 root；保留108个 raw 文件与158976原 indices。144校准行的精确矩可用 raw-index 直方图和原 critic words 重建，无新抽样。训练 raw 仅核全字节/形状，不重拟合。terminal outcome 保持冻结 assessor 的8个完整 joint outcomes，不因某 index 未出现而减支持。
++菜单是 seeds39001/39002×n64/4096 全四份策略，每份两个 root；保留108个 raw 文件与158976原 indices。144校准行的精确矩可用 raw-index 直方图和原 critic words 重建，无新抽样。训练 raw 也构造直方图以核完整索引域，但该直方图不用于拟合。terminal outcome 保持冻结 assessor 的8个完整 joint outcomes，不因某 index 未出现而减支持。
+ 
+ 四菜单 root.1 均为两方 quality，子策略不同；root.0 为 candidate cheap 对 baseline quality，按 L7。程序按实际文件核，不填预计新数值。
+ 
+--- a/CONFIG.json
++++ b/CONFIG.json
+@@ -2515,12 +2515,12 @@
+       "sha256": "c6ac6cda518a6389472198890de58b10cf3b93cc3e99864fb3e371e2b96861f5"
+     },
+     "reanalyze.py": {
+-      "bytes": 12346,
+-      "sha256": "11a379447ec0d2f3d340c693932e029028ef7ec44e59000ed96b6d9b736129d5"
++      "bytes": 12495,
++      "sha256": "9c40fe88af2003f58f63beab607f39b1884c69274f4b6118b9c872eaaa9a846e"
+     },
+     "saved_inputs.py": {
+-      "bytes": 14349,
+-      "sha256": "08443466bd9bd7bea0080befa24330ce97ce2760b374b5ea1caaf9c2eb2cc3ab"
++      "bytes": 15982,
++      "sha256": "33a3f0bdbee86368eeb122bf0aa923f1f3dbd129c5e8ccca20671cd2cd76f95e"
+     }
+   },
+   "profile": {
+@@ -2530,5 +2530,5 @@
+     "beta": "1/4",
+     "M": "1"
+   },
+-  "output_path": "/tmp/ndu_r349_local_paired_actual_282018_v1"
++  "output_path": "/tmp/ndu_r349_local_paired_actual_282018_v2"
+ }
+--- a/LOCAL_INVOCATION.json
++++ b/LOCAL_INVOCATION.json
+@@ -6,9 +6,9 @@
+     "-I",
+     "-S",
+     "-B",
+-    "/tmp/ndu_r349_local_paired_reanalysis_282018_v1/source/reanalyze.py",
+-    "/tmp/ndu_r349_local_paired_reanalysis_282018_v1/CONFIG.json",
+-    "/tmp/ndu_r349_local_paired_actual_282018_v1"
++    "/tmp/ndu_r349_local_paired_reanalysis_282018_v2/source/reanalyze.py",
++    "/tmp/ndu_r349_local_paired_reanalysis_282018_v2/CONFIG.json",
++    "/tmp/ndu_r349_local_paired_actual_282018_v2"
+   ],
+   "environment_changes": {},
+   "external_wall_seconds_max": 60,
+@@ -16,11 +16,11 @@
+   "memory_bytes_max": 536870912,
+   "input_config": {
+     "bytes": 95090,
+-    "sha256": "e37a25b2aca002b58e869cba56ead75f95c5c80269110d805016510c9bb0100f"
++    "sha256": "bbb42c89fde2320eb62a9edd2e22143630928142ef23a488fbc00227cb121a2c"
+   },
+   "entry": {
+-    "bytes": 12346,
+-    "sha256": "11a379447ec0d2f3d340c693932e029028ef7ec44e59000ed96b6d9b736129d5"
++    "bytes": 12495,
++    "sha256": "9c40fe88af2003f58f63beab607f39b1884c69274f4b6118b9c872eaaa9a846e"
+   },
+   "H_request": null,
+   "root_sole_dispatcher": true,
