@@ -1,0 +1,142 @@
+{
+  "schema": "hepta.native_head.fixed_menu.v2",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "native_source": {
+    "git_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+    "bytes": 18313,
+    "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+  },
+  "shared_model": {
+    "name": "trained_raw.hcsnq",
+    "bytes": 1526,
+    "sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299"
+  },
+  "fixture_pins": {
+    "development_inputs.bin": {
+      "bytes": 240715,
+      "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6"
+    },
+    "holdout16.golden": {
+      "bytes": 116400,
+      "sha256": "e6d801736a500968ce56614589357055295d47011ea5cc9ec6c7beed1f13fb86"
+    }
+  },
+  "cases": [
+    {
+      "id": "dev_0000_a",
+      "source": "development_inputs.bin",
+      "sample": 0,
+      "ticks": 80,
+      "repeat_each_of_8_rows": 10
+    },
+    {
+      "id": "dev_1494_a",
+      "source": "development_inputs.bin",
+      "sample": 1494,
+      "ticks": 80,
+      "repeat_each_of_8_rows": 10
+    },
+    {
+      "id": "dev_0000_b",
+      "source": "development_inputs.bin",
+      "sample": 0,
+      "ticks": 80,
+      "repeat_each_of_8_rows": 10
+    },
+    {
+      "id": "dev_1494_b",
+      "source": "development_inputs.bin",
+      "sample": 1494,
+      "ticks": 80,
+      "repeat_each_of_8_rows": 10
+    },
+    {
+      "id": "teacher_input_0",
+      "source": "holdout16.golden",
+      "sample": 0,
+      "ticks": 16
+    },
+    {
+      "id": "teacher_input_1",
+      "source": "holdout16.golden",
+      "sample": 1,
+      "ticks": 16
+    }
+  ],
+  "declared_duplicate_pairs": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "unique_input_contents": "count from actual pinned input bits; do not assume six unique inputs",
+  "weights": [
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6"
+  ],
+  "authored_target_for_every_input": [
+    0,
+    0
+  ],
+  "fixed_payoff_outcome_order": [
+    "00",
+    "01",
+    "10",
+    "11"
+  ],
+  "fixed_payoff": [
+    "0",
+    "-1/2",
+    "-1/2",
+    "-1"
+  ],
+  "repository_oracle_labels_used": 0,
+  "semantic_holdout_claim": false,
+  "beta": "1/8",
+  "delta": "1",
+  "fixed_cost": "0",
+  "joint_model": "gate(0,1), H0 decoder(2,3)/(4,5), H1 decoder(6,7)/(8,9); positive-square pairs; conditional independence",
+  "parameter_dimension": 90,
+  "parameter_order": "native indices76..165; 80 feature-major weights then10 biases",
+  "step": "1/128",
+  "step_binary64_bits": "3f80000000000000",
+  "updates": 1,
+  "rounding_order": [
+    "g64=RNE(ghat exact rational)",
+    "step64=RNE(g64 * alpha)",
+    "theta1=RNE(theta0 + step64)"
+  ],
+  "head_binary_operations": 180,
+  "head_gradient_RNE_conversions": 90,
+  "inverse_root_precision_bits": 128,
+  "operator_L": "(1173/256)*max_x(1+sum_j captured_f64_feature_xj^2)",
+  "endpoint_logit_lipschitz": "17/64",
+  "acceptance": "B_native > 0 after all exact identity, finite, feature and source checks",
+  "native_forward_calls_if_complete": 12,
+  "native_ticks_if_complete": 704,
+  "native_backward_calls": 0,
+  "analytic_joint_law_evaluations_if_complete": 24,
+  "analytic_gradient_laws_if_complete": 6,
+  "integer_root_brackets_if_complete": 24,
+  "negative_contract_rejections": 16,
+  "full_body_optimizer_steps": 0,
+  "head_gradient_ascent_steps_if_complete": 1,
+  "artifact_file_limit_bytes": 4194304,
+  "artifact_total_limit_bytes": 12582912,
+  "rational_bit_limit": 262144,
+  "normal_provider_status": "external runtime receipt required; not asserted by candidate",
+  "failure_contract": "preserve complete outputs and partial failures; no retries, alternate labels, model swaps or step search",
+  "previous_source_bundle": "a96a81b8dbc8d072940fb431f822449d47b2c53b",
+  "outer_profile": "identity_h_explicit_frozen_payoff; no implicit-h recursive qualification",
+  "final_receipt_reserved_bytes": 1048576,
+  "ordinary_artifact_budget_bytes": 11534336,
+  "owner_integrity": "all requested inputs, sources, sealed outputs and capture streams inspected in finally; preserve primary failure and separate integrity errors"
+}
