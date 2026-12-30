@@ -369,23 +369,23 @@ pub(crate) fn apply_record<K: CellKernelV1>(
     Ok(())
 }
 
-fn put_u64(bytes: &mut Vec<u8>, number: u64) {
+pub(crate) fn put_u64(bytes: &mut Vec<u8>, number: u64) {
     bytes.extend_from_slice(&number.to_be_bytes());
 }
 
-fn put_digest(bytes: &mut Vec<u8>, digest: Digest32) {
+pub(crate) fn put_digest(bytes: &mut Vec<u8>, digest: Digest32) {
     bytes.extend_from_slice(digest.as_array());
 }
 
-fn put_id(bytes: &mut Vec<u8>, id: &StableId) {
+pub(crate) fn put_id(bytes: &mut Vec<u8>, id: &StableId) {
     put_u64(bytes, id.as_str().len() as u64);
     bytes.extend_from_slice(id.as_str().as_bytes());
 }
 
-struct Reader<'a>(&'a [u8]);
+pub(crate) struct Reader<'a>(pub(crate) &'a [u8]);
 
 impl Reader<'_> {
-    fn take<const N: usize>(&mut self) -> Result<[u8; N], CellExecutionError> {
+    pub(crate) fn take<const N: usize>(&mut self) -> Result<[u8; N], CellExecutionError> {
         if self.0.len() < N {
             return Err(CellExecutionError::JournalCorrupt);
         }
@@ -395,15 +395,15 @@ impl Reader<'_> {
             .map_err(|_| CellExecutionError::JournalCorrupt)
     }
 
-    fn byte(&mut self) -> Result<u8, CellExecutionError> {
+    pub(crate) fn byte(&mut self) -> Result<u8, CellExecutionError> {
         Ok(self.take::<1>()?[0])
     }
 
-    fn u64(&mut self) -> Result<u64, CellExecutionError> {
+    pub(crate) fn u64(&mut self) -> Result<u64, CellExecutionError> {
         Ok(u64::from_be_bytes(self.take()?))
     }
 
-    fn usize(&mut self) -> Result<usize, CellExecutionError> {
+    pub(crate) fn usize(&mut self) -> Result<usize, CellExecutionError> {
         usize::try_from(self.u64()?).map_err(|_| CellExecutionError::JournalCorrupt)
     }
 
@@ -415,7 +415,7 @@ impl Reader<'_> {
         Ok(value as u32)
     }
 
-    fn count(&mut self, bound: usize) -> Result<usize, CellExecutionError> {
+    pub(crate) fn count(&mut self, bound: usize) -> Result<usize, CellExecutionError> {
         let n = self.usize()?;
         if n > bound {
             return Err(CellExecutionError::JournalCorrupt);
@@ -423,7 +423,7 @@ impl Reader<'_> {
         Ok(n)
     }
 
-    fn digest(&mut self) -> Result<Digest32, CellExecutionError> {
+    pub(crate) fn digest(&mut self) -> Result<Digest32, CellExecutionError> {
         Ok(Digest32::from_array(self.take()?))
     }
 
@@ -435,7 +435,7 @@ impl Reader<'_> {
         }
     }
 
-    fn id(&mut self) -> Result<StableId, CellExecutionError> {
+    pub(crate) fn id(&mut self) -> Result<StableId, CellExecutionError> {
         let n = self.count(/*bound*/ 1024)?;
         if self.0.len() < n {
             return Err(CellExecutionError::JournalCorrupt);
@@ -457,7 +457,7 @@ impl Reader<'_> {
             .collect()
     }
 
-    fn finish(self) -> Result<(), CellExecutionError> {
+    pub(crate) fn finish(self) -> Result<(), CellExecutionError> {
         if self.0.is_empty() {
             Ok(())
         } else {
