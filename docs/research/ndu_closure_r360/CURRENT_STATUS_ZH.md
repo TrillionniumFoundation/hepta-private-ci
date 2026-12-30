@@ -76,6 +76,12 @@ R358/R359保留complete_dynamic_runtime_closure=false。R359 Work5643、最大34
 7. **全仓与实时main。** 未读源码、实际owner、当前main适用性、合并与平台资格继续审计。R359独立保存审核2029项已经闭合；前三阶段原START缺失仍按原件保留。
 8. **嵌入式停机与Exec预留。** 停机选择器的3文件409行候选已正常stage，22项固定输入核同；完整app-server测试尚未开始。同基点CLI/code-mode-host前置构建因v8 150.4.0要求的sandbox预编译URL404退出101，完整53801B日志保留，正在核同版本正常源构建，不换ABI、不减测试。Exec process-id准入顺序的2文件147行候选已封存，Root尚未完成源码/实际core及全workspace资格，不能计已修闭合。
 
+## 当前运行路径的新发现
+
+V24 R2的261项离线资格及active identity保持其原结果；正常CPU600关闭计划的两次尝试均在`private_directory`返回`authorize_colab.AuthFailure`，provider调用为0，尚无close/unassign。原账户正常非交互授权另已成功。源码显示目录创建后再次进入时，把已有目录传给只接受普通文件叶子的`_open_status_parent`，构成实际API合同冲突；正在补真实文件系统回归与独立control后继，不修改原科学runner或原失败记录。
+
+正常资源评估的一次观测中，三个Colab账户均ready且两路数量读数为0；它不是分配或释放保证。typed-Z0第十次及R363第五次inspect各取得一份新的scope-bound三读缺席观测，后一次inspect又遇`ALLOCATION_ABSENCE_INVENTORY_CONFLICT`并清除该链，因此两个原请求仍未retire、kernel提交仍0。Kaggle三账户当前均HTTP401。详见`runtime/v24_r2_actual_v1/POST_ACTIVATION_FINDINGS.json`。
+
 ## 源码覆盖与更正
 
 固定main85f378d4738b655294ff3b31647a2817ba87232c、tree eee74624a5298d89daeb1000a3ded54535275ee8，29670路径/26801不同blob。hepta/src917全部完成，732新全文+185精确继承。checkpoint159累计支持账780新全文+385独占继承=1165，112→159的136新增及原112全部记录已独立接合并发布。
