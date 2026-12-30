@@ -1,0 +1,607 @@
+{
+  "schema": "hepta.wsp.original95-regression-plan.v1",
+  "created_utc": "2026-12-30T02:12:24.145941+00:00",
+  "upstream_commit": "62a978739b5d64685309c4c3f2dfed6d117d64a9",
+  "files": [
+    {
+      "path": "prospective.py",
+      "upstream_path": "research/wsp_checkpoint_bridge_20261229_c072/prospective.py",
+      "bytes": 10049,
+      "sha256": "31da38f816ee1808c18af1f631a6bd1a42d29e85cbf8af28d22c82dcac8cc3ec",
+      "git_blob": "e0d0843eda1f6cc6c45fbcce2a029fc042490716"
+    },
+    {
+      "path": "independent_prospective_review.py",
+      "upstream_path": "research/wsp_checkpoint_bridge_20261229_c072/independent_prospective_review.py",
+      "bytes": 7857,
+      "sha256": "0cd0accb652e3a746896b861ab18611d8273a68a3d091e3790c50733626dd2b6",
+      "git_blob": "68be35eb51639d38f40935dc6ccd45b62362c4d0"
+    },
+    {
+      "path": "qualify_prospective.py",
+      "upstream_path": "research/wsp_checkpoint_bridge_20261229_c072/qualify_prospective.py",
+      "bytes": 8817,
+      "sha256": "cb139cbc5156fff71aa0f878ad7e3caf5ed48a043651769c6272492c2cb253a9",
+      "git_blob": "91f99fd3303440fe9081ce599eaeecd299563908"
+    },
+    {
+      "path": "review_evidence/final_targeted_review.py",
+      "upstream_path": "research/wsp_checkpoint_bridge_20261229_c072/review_evidence/final_targeted_review.py",
+      "bytes": 3855,
+      "sha256": "9bd4241cca464d75df89219d332678126753852885f1f68c111276aa3ebcbd72",
+      "git_blob": "4916a6e471281aaeef087527ca6c857b813da3a5"
+    },
+    {
+      "path": "review_evidence/original_adversarial_results.json",
+      "upstream_path": "research/wsp_checkpoint_bridge_20261229_c072/review_evidence/original_adversarial_results.json",
+      "bytes": 17981,
+      "sha256": "f7e20ccd5136954272ab8ea6b2a00ce65b047b23705b0857bf1487b67eced91f",
+      "git_blob": "ccde09d4d559217a89b00cb82d3d49a3622f47c7"
+    },
+    {
+      "path": "review_evidence/repaired_adversarial_results.json",
+      "upstream_path": "research/wsp_checkpoint_bridge_20261229_c072/review_evidence/repaired_adversarial_results.json",
+      "bytes": 20379,
+      "sha256": "681b3b1ba127ab9019a304be61aafd814e022210384dfc2d3f4bb4b427b10026",
+      "git_blob": "761f3d66f15bc1f2114eb53697559882474c9ce2"
+    },
+    {
+      "path": "review_evidence/final_targeted_results.json",
+      "upstream_path": "research/wsp_checkpoint_bridge_20261229_c072/review_evidence/final_targeted_results.json",
+      "bytes": 3684,
+      "sha256": "bb8a8801e5b584671b1ec92f5a41095a7363d076b59fa5e9fee8f89f63f8c7c4",
+      "git_blob": "16230d19847c0fbb31a67b9fd20bb40dd2e1d394"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW.md",
+      "upstream_path": "research/wsp_checkpoint_bridge_20261229_c072/INDEPENDENT_REVIEW.md",
+      "bytes": 11698,
+      "sha256": "ff5eca21652f369a379e7b9ee34337dfa4d0510793960187bdb17c343b939d03",
+      "git_blob": "936526f9de112dcc41e78fcb0eebc1be907ea144"
+    }
+  ],
+  "command_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "/home/agent/wsp-regression-review-62a9787-v1/inputs/independent_prospective_review.py",
+    "--source",
+    "/home/agent/wsp-regression-review-62a9787-v1/inputs/prospective.py",
+    "--output",
+    "/home/agent/wsp-regression-review-62a9787-v1/outputs/full95.current.results.json"
+  ],
+  "working_directory": "/home/agent/wsp-regression-review-62a9787-v1",
+  "execution_environment_overrides": {
+    "TMPDIR": "/home/agent/wsp-regression-review-62a9787-v1/tmp"
+  },
+  "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "expected_case_count": 95,
+  "historical_original_matched": 44,
+  "historical_repaired_matched": 91,
+  "historical_targeted_case_count": 9,
+  "subject_matches_final_targeted_sha256": true,
+  "probe_matches_both_historical95_sha256": true,
+  "original_and_repaired_case_names_expectations_identical": true,
+  "case_names_expectations": [
+    {
+      "case": "valid_metadata_baseline",
+      "expected": 1,
+      "expected_type": "int"
+    },
+    {
+      "case": "historical_input",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "previous_training",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "changed_candidate",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "future_input",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_prediction_after_label",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_commit_after_decision",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_forward_before_input",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_forward_reversed",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_forward_started_ms_missing",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_forward_completed_ms_missing",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_prediction_committed_ms_missing",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_prediction_after_label",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_commit_after_decision",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_forward_before_input",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_forward_reversed",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_forward_started_ms_missing",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_forward_completed_ms_missing",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_prediction_committed_ms_missing",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "oldest_input_event_ms_bool",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "oldest_input_event_ms_float",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "oldest_input_event_ms_string",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "oldest_input_event_ms_negative",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "oldest_input_event_ms_large",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "newest_input_event_ms_bool",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "newest_input_event_ms_float",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "newest_input_event_ms_string",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "newest_input_event_ms_negative",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "newest_input_event_ms_large",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "input_available_ms_bool",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "input_available_ms_float",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "input_available_ms_string",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "input_available_ms_negative",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "input_available_ms_large",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "decision_ms_bool",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "decision_ms_float",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "decision_ms_string",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "decision_ms_negative",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "decision_ms_large",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "outcome_end_ms_bool",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "outcome_end_ms_float",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "outcome_end_ms_string",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "outcome_end_ms_negative",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "outcome_end_ms_large",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "label_available_ms_bool",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "label_available_ms_float",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "label_available_ms_string",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "label_available_ms_negative",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "label_available_ms_large",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "evaluated_ms_bool",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "evaluated_ms_float",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "evaluated_ms_string",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "evaluated_ms_negative",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "evaluated_ms_large",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_forward_started_ms_bool",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_forward_started_ms_float",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_forward_started_ms_string",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_forward_started_ms_negative",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_forward_started_ms_large",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_forward_completed_ms_bool",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_forward_completed_ms_float",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_forward_completed_ms_string",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_forward_completed_ms_negative",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_forward_completed_ms_large",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_prediction_committed_ms_bool",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_prediction_committed_ms_float",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_prediction_committed_ms_string",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_prediction_committed_ms_negative",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "parent_prediction_committed_ms_large",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_forward_started_ms_bool",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_forward_started_ms_float",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_forward_started_ms_string",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_forward_started_ms_negative",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_forward_started_ms_large",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_forward_completed_ms_bool",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_forward_completed_ms_float",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_forward_completed_ms_string",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_forward_completed_ms_negative",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_forward_completed_ms_large",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_prediction_committed_ms_bool",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_prediction_committed_ms_float",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_prediction_committed_ms_string",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_prediction_committed_ms_negative",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "candidate_prediction_committed_ms_large",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "row_model_fit_time_float",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "row_model_fit_time_bool",
+      "expected": 0,
+      "expected_type": "int"
+    },
+    {
+      "case": "price_edit_scorer.3_input",
+      "expected": true,
+      "expected_type": "bool"
+    },
+    {
+      "case": "price_edit_act_head.2_input",
+      "expected": false,
+      "expected_type": "bool"
+    },
+    {
+      "case": "valid_cache",
+      "expected": true,
+      "expected_type": "bool"
+    },
+    {
+      "case": "stage_disagreement",
+      "expected": false,
+      "expected_type": "bool"
+    },
+    {
+      "case": "feature_digest_disagreement",
+      "expected": false,
+      "expected_type": "bool"
+    },
+    {
+      "case": "inference_config_disagreement",
+      "expected": false,
+      "expected_type": "bool"
+    },
+    {
+      "case": "optional_requested_feature_hash",
+      "expected": true,
+      "expected_type": "bool"
+    },
+    {
+      "case": "invalid_duplicate_preempts_valid",
+      "expected": 1,
+      "expected_type": "int"
+    },
+    {
+      "case": "json_overflow",
+      "expected": "rejected",
+      "expected_type": "str"
+    }
+  ],
+  "case_names_expectations_sha256": "61bcaa5a9a6fc9006ad956581717ce0561f49e628e2f78f4d9883ecfc2d0cb9a",
+  "subject_fixture_constants": {
+    "SCHEMA": "hepta.wsp.prospective-comparison.v1",
+    "MODEL_PINS": [
+      "base_sha256",
+      "adapter_sha256",
+      "source_sha256",
+      "numeric_sha256"
+    ],
+    "CAPTURE_PINS": [
+      "base_sha256",
+      "source_sha256",
+      "numeric_sha256",
+      "input_sha256",
+      "inference_config_sha256"
+    ],
+    "STAGE_DEPENDENCIES": {
+      "scorer.1_input": [],
+      "scorer.3_input": [
+        "model.scorer.1.A",
+        "model.scorer.1.B"
+      ],
+      "act_head.2_input": [
+        "model.scorer.1.A",
+        "model.scorer.1.B",
+        "model.scorer.3.A",
+        "model.scorer.3.B"
+      ]
+    },
+    "TIME_FIELDS": [
+      "oldest_input_event_ms",
+      "newest_input_event_ms",
+      "input_available_ms",
+      "decision_ms",
+      "outcome_end_ms",
+      "label_available_ms",
+      "evaluated_ms"
+    ]
+  },
+  "subject_fixture_constants_sha256": "56d91fd2ce47d1fa11efe6c6f12ad26a72afb807da0b2b7826f23b0c831e91f9",
+  "inputs": "Deterministic fixture and mutation code inside the unchanged probe, with the fixed subject constants; no market/model data or random samples. The overflow JSON literal is unchanged source-defined input.",
+  "execution_scope": "Only the unchanged 95-case probe will execute. qualify_prospective.py is read for its hash only; the 9-case targeted script is inspected but not run. No model, training, network, external service or upstream file write.",
+  "pass_rule": "Require process exit 0, exactly the original 95 case names/typed expectations, and all matched_expectation true; exit 0 alone is insufficient.",
+  "frozen_inputs_manifest_sha256": "8e9e427b8620d3039634797d8ecdad652bb202b6f741f3a5aaf0384977760fb8"
+}

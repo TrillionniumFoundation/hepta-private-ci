@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.wsp.original95-regression-execution.v1",
+  "upstream_commit": "62a978739b5d64685309c4c3f2dfed6d117d64a9",
+  "started_utc": "2026-12-30T02:13:08.263524+00:00",
+  "finished_utc": "2026-12-30T02:13:08.376228+00:00",
+  "elapsed_wall_seconds": 0.11167222499989293,
+  "command_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "/home/agent/wsp-regression-review-62a9787-v1/inputs/independent_prospective_review.py",
+    "--source",
+    "/home/agent/wsp-regression-review-62a9787-v1/inputs/prospective.py",
+    "--output",
+    "/home/agent/wsp-regression-review-62a9787-v1/outputs/full95.current.results.json"
+  ],
+  "working_directory": "/home/agent/wsp-regression-review-62a9787-v1",
+  "execution_environment_overrides": {
+    "TMPDIR": "/home/agent/wsp-regression-review-62a9787-v1/tmp"
+  },
+  "plan_sha256": "8dbcba1443b74369b28efe6b7636d24b4f868e23263ec47413944696da845ec1",
+  "execution_script_sha256": "e47f23b7f3eaf2ad807da2354d54bda70d05223ad812e47d0cf4ac977460adc3",
+  "process_exit_code": 0,
+  "passed": true,
+  "case_count": 95,
+  "matched_expectations": 95,
+  "original_case_names_and_typed_expectations_match": true,
+  "frozen_inputs_unchanged_after_run": true,
+  "failures": [],
+  "actual_market_rows": 0,
+  "outputs": {
+    "full95.current.results.json": {
+      "bytes": 20410,
+      "sha256": "98876f7f7f00f917112d56d86e9dc2944db467f7f77294028863c79b177a5a7d"
+    },
+    "stdout.log": {
+      "bytes": 125,
+      "sha256": "b07622c7c01227ad4e0ffc50b53b29803952298bfaac4f6b4b11ba52891ed3b3"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "scope": "Current-source regression of the unchanged historical 95 synthetic controls. No model execution, training, actual market data, upstream edits or scientific performance inference."
+}
