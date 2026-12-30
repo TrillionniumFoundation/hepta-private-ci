@@ -40,15 +40,37 @@ fn hia_admit_elf_remainders(
         &hia_json_hash(naming_backend, "remainder_backend_receipt_sha256"),
     );
     let cli = link.mode == HIA_PRODUCER_MODE;
+    let lock = hia_archive_json(
+        &root.join("toolchain.json"),
+        link.value("toolchain_lock_sha256"),
+    );
+    let mut operations = if cli {
+        vec![
+            "budget_object",
+            "launcher_text",
+            "producer_entry_packing",
+            "fd_object",
+            "fd_adapter",
+        ]
+    } else {
+        vec!["fd_object", "fd_adapter"]
+    };
+    if hia_naming_names(&lock, "platform_components")
+        .iter()
+        .any(|name| name == "fd_sync")
+    {
+        operations.push("fd_sync_object");
+    }
+    let operation_count = operations.len().to_string();
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-remainders-backend.v5\""),
+        ("schema", "\"codex.hia.native-elf-remainders-backend.v6\""),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-remainders-v1\""),
         ("phase", "\"ordinary-native-auxiliary-bootstrap\""),
         ("compile_mode", "\"native-selfhost\""),
-        ("kernel_count", "5"),
+        ("kernel_count", "6"),
         ("source_cli_selected", if cli { "true" } else { "false" }),
-        ("operation_count", if cli { "5" } else { "2" }),
+        ("operation_count", operation_count.as_str()),
         ("inputs_unchanged", "true"),
         ("runtime_python", "true"),
         ("runtime_objcopy", "false"),
@@ -85,20 +107,10 @@ fn hia_admit_elf_remainders(
             "launcher_text",
             "producer_entry_packing",
             "fd_object",
-            "budget_object"
+            "budget_object",
+            "fd_sync_object",
         ]
     );
-    let operations = if cli {
-        vec![
-            "budget_object",
-            "launcher_text",
-            "producer_entry_packing",
-            "fd_object",
-            "fd_adapter",
-        ]
-    } else {
-        vec!["fd_object", "fd_adapter"]
-    };
     assert_eq!(hia_naming_names(&backend, "operations"), operations);
     assert_eq!(
         backend
@@ -112,7 +124,7 @@ fn hia_admit_elf_remainders(
             .lines()
             .filter(|line| line.starts_with("  \"kernel_") && line.contains("_sha256\""))
             .count(),
-        5
+        6
     );
     for (key, path) in [
         (
@@ -136,6 +148,15 @@ fn hia_admit_elf_remainders(
             "experimental/native_fd_adapter/adapter.contract.json",
         ),
         ("fd_adapter_assembly_sha256", "fd_transfer_syscalls.S"),
+        (
+            "fd_sync_object_source_sha256",
+            "experimental/native_fd_adapter/emit_sync_adapter.hepta",
+        ),
+        (
+            "fd_sync_object_contract_sha256",
+            "experimental/native_fd_adapter/sync_adapter.contract.json",
+        ),
+        ("fd_sync_adapter_assembly_sha256", "fd_sync_syscalls.S"),
         (
             "budget_object_source_sha256",
             "experimental/native_budget_adapter/emit_adapter.hepta",
@@ -197,11 +218,11 @@ fn hia_admit_elf_remainders(
     hia_archive_expect(
         selection,
         "schema",
-        "\"codex.hia.native-elf-remainders-selection.v5\"",
+        "\"codex.hia.native-elf-remainders-selection.v6\"",
     );
     assert_eq!(
         hia_shared_fields(selection),
-        29,
+        33,
         "ELF remainder selection fields"
     );
     hia_archive_expect(selection, "backend", "\"native-hia-elf-remainders-v1\"");
@@ -237,6 +258,16 @@ fn hia_admit_elf_remainders(
         &root.join("fd_transfer_syscalls.S"),
         &hia_json_hash(&fd_contract, "adapter_source_sha256"),
     );
+    let fd_sync_contract = hia_archive_json(
+        &root.join("experimental/native_fd_adapter/sync_adapter.contract.json"),
+        &hia_json_hash(selection, "fd_sync_object_contract_sha256"),
+    );
+    hia_archive_expect(&fd_sync_contract, "input_bytes", "16");
+    hia_archive_expect(&fd_sync_contract, "output_bytes", "944");
+    hia_checked(
+        &root.join("fd_sync_syscalls.S"),
+        &hia_json_hash(&fd_sync_contract, "adapter_source_sha256"),
+    );
     let budget_contract = hia_archive_json(
         &root.join("experimental/native_budget_adapter/adapter.contract.json"),
         &hia_json_hash(selection, "budget_object_contract_sha256"),
@@ -256,6 +287,7 @@ fn hia_admit_elf_remainders(
             "codex_native_producer_entry_packing",
         ),
         ("budget_object", "codex_native_budget_adapter_object"),
+        ("fd_sync_object", "codex_native_fd_sync_adapter_object"),
     ] {
         hia_remainder_kernel(root, dir, link, &backend, selection, name, module);
     }
@@ -284,7 +316,7 @@ fn hia_remainder_kernel(
         &hia_json_hash(backend, &format!("kernel_{name}_sha256")),
     );
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-remainder-kernel.v5\""),
+        ("schema", "\"codex.hia.native-elf-remainder-kernel.v6\""),
         ("image_format", "\"flat-x86-64\""),
         ("ld_invoked", "false"),
         ("status", "\"built\""),
@@ -324,6 +356,8 @@ fn hia_remainder_kernel(
         root.join("experimental/native_producer_entry_packing/pack_entry_window.hepta")
     } else if name == "fd_object" {
         root.join("experimental/native_fd_adapter/emit_adapter.hepta")
+    } else if name == "fd_sync_object" {
+        root.join("experimental/native_fd_adapter/emit_sync_adapter.hepta")
     } else if name == "budget_object" {
         root.join("experimental/native_budget_adapter/emit_adapter.hepta")
     } else {
@@ -451,6 +485,13 @@ fn hia_remainder_operation(
             16usize,
             1168usize,
         ),
+        "fd_sync_object" => (
+            "fd_sync_object",
+            "fd_sync.adapter.request.bin",
+            "fd_sync.adapter.raw.o",
+            16usize,
+            944usize,
+        ),
         "fd_adapter" => (
             "fd_rename",
             "fd_transfer.adapter.raw.o",
@@ -471,7 +512,7 @@ fn hia_remainder_operation(
     let digest = hia_json_hash(backend, &format!("recipe_{operation}_sha256"));
     let recipe = hia_archive_json(&parent.join(format!("{operation}.json")), &digest);
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-remainder-emission.v5\""),
+        ("schema", "\"codex.hia.native-elf-remainder-emission.v6\""),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-remainders-v1\""),
         ("workspace_bytes", "0"),
@@ -605,10 +646,25 @@ fn hia_remainder_operation(
             hia_json_hash(&producer, "budget_object_sha256"),
             hia_sha256(&product)
         );
-    } else if operation == "fd_object" {
+    } else if matches!(operation, "fd_object" | "fd_sync_object") {
+        let (module, contract_file, contract_key) = if operation == "fd_object" {
+            (
+                "fd_transfer",
+                "adapter.contract.json",
+                "fd_object_contract_sha256",
+            )
+        } else {
+            (
+                "fd_sync",
+                "sync_adapter.contract.json",
+                "fd_sync_object_contract_sha256",
+            )
+        };
         let contract = hia_archive_json(
-            &root.join("experimental/native_fd_adapter/adapter.contract.json"),
-            &hia_json_hash(selection, "fd_object_contract_sha256"),
+            &root
+                .join("experimental/native_fd_adapter")
+                .join(contract_file),
+            &hia_json_hash(selection, contract_key),
         );
         assert_eq!(original.as_slice(), b"\x01\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0");
         assert_eq!(
@@ -616,9 +672,19 @@ fn hia_remainder_operation(
             hia_json_hash(&contract, "original_object_sha256")
         );
         let platform = hia_shared_nested(report, "platform_components", "{", "}");
-        let fd = hia_shared_nested(&platform, "fd_transfer", "{", "}");
+        let fd = hia_shared_nested(&platform, module, "{", "}");
         assert_eq!(hia_json_hash(&fd, "adapter_object_recipe_sha256"), digest);
         let abi = hia_shared_nested(&fd, "fd_link_abi", "{", "}");
+        if operation == "fd_sync_object" {
+            assert_eq!(
+                hia_checked(
+                    &dir.join("fd_sync.adapter.o"),
+                    &hia_json_hash(&abi, "adapter_object_sha256")
+                ),
+                product,
+                "FD sync adapter differs from the original native object"
+            );
+        }
         if link.schema == "codex.hia.native-build.v6" {
             hia_archive_expect(report, "shared_linking", &format!("\"{HIA_SHARED_MODE}\""));
             hia_archive_expect(&abi, "platform_commands", "[]");
@@ -816,7 +882,7 @@ fn hia_remainder_entry_packing(
     let output_hash = hia_sha256(&product);
     let observer_hash = hia_json_hash(selection, "packing_observer_sha256");
     for (key, value) in [
-        ("schema", "\"codex.hia.native-elf-remainder-emission.v5\""),
+        ("schema", "\"codex.hia.native-elf-remainder-emission.v6\""),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-remainders-v1\""),
         ("operation", "\"producer_entry_packing\""),
