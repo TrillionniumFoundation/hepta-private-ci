@@ -107,7 +107,7 @@ impl SemanticFixture {
         let request = self.record_request(record, artifact, record.payload().to_vec());
         let receipt = record.publish(&mut self.artifacts, &self.bundles, &mut self.head,
             request.clone(), /*now*/ 50).fixture();
-        assert_eq!(receipt.authority, AuthorityPosture::DENY_ALL);
+        pretty_assertions::assert_eq!(receipt.authority, AuthorityPosture::DENY_ALL);
         assert!(self.artifacts.acknowledged_publication_receipt(&request).fixture().is_some());
         request
     }
