@@ -1,0 +1,85 @@
+{
+  "schema": "matrix-free-fuel-adjoint-self-check-v1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "actual": null,
+  "command": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "self_check.py"
+    ],
+    "cwd": "new reviewed directory containing the two pinned Python files",
+    "dispatch": false,
+    "workflow_created": false
+  },
+  "registration": {
+    "positive_graphs": 8,
+    "recorded_positive_solve_calls": 21,
+    "additional_tiny_setup_solves": 2,
+    "negative_requests": 44,
+    "maximum_positive_nodes": 5,
+    "positive_n_values": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      2147483647
+    ],
+    "large_n_only_zero_Flow": true
+  },
+  "independence": [
+    "dense A from raw edges",
+    "independent Gauss-Jordan of I-A and transpose",
+    "each exact solution rechecked in its original equation",
+    "independent dense layer Neumann iterations",
+    "raw-matrix full residual",
+    "shared two-parameter signed b primal/adjoint equality"
+  ],
+  "positives": [
+    "stop_only",
+    "zero_flow_multiple_fuel",
+    "sharp_flow_tail",
+    "sharp_reset_propagation",
+    "duplicates_and_multiple_fuel_seed",
+    "gapped_fuel",
+    "same_layer_cycle",
+    "kappa_zero_n_one"
+  ],
+  "extra_checks": [
+    "deep copy of mutable raw rows/pairs",
+    "frozen assignment rejection",
+    "single identical frozen callback argument",
+    "callback exception propagation without retry",
+    "arbitrary signed residual bound",
+    "sharp zero-candidate reset bound"
+  ],
+  "stdout": {
+    "encoding": "UTF-8 JSON plus newline",
+    "maximum_bytes": 2097152,
+    "full_inputs_results_rejections": true,
+    "assertions_passed": "runtime counter, emitted only after checks",
+    "maximum_residual": "runtime exact Fraction",
+    "partial_is_PASS": false
+  },
+  "external_runner": {
+    "owner": "root",
+    "resource_limits_enforced_by_these_files": false,
+    "no_network": true,
+    "no_subprocess": true,
+    "third_party_dependencies": [],
+    "actual_source_manifest_stays_null": true
+  },
+  "active_lines": {
+    "implementation": 314,
+    "self_check": 383,
+    "total": 697
+  },
+  "preserved_draft_tests": [
+    "03cad430e06a746f6bba2ed7f7abdeab7c994467",
+    "8b3904859bf3ef1b339ff0ab83a080f2074e6c09"
+  ],
+  "test_execution": false,
+  "Python_AST_parsed": false,
+  "root_approval": false
+}

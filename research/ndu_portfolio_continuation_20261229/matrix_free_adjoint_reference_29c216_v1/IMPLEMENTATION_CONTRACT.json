@@ -1,0 +1,86 @@
+{
+  "schema": "matrix-free-fuel-adjoint-reference-v1",
+  "status": "SOURCE_ONLY",
+  "actual": null,
+  "root_approval": false,
+  "active_files": [
+    "matrix_free_adjoint.py",
+    "self_check.py"
+  ],
+  "parent_theories": [
+    {
+      "path": "parents/MAIN_THEORY.original.md",
+      "bytes": 7864,
+      "sha256": "13113dd0064d8ce172eaca7d4cc0604336ab877bc4206894b03007cf0e9b2aa6",
+      "git_blob_sha1": "aa7acb2f35a74c48f6967e1b75e46d6db494c536"
+    },
+    {
+      "path": "parents/STRONG_TAIL.original.md",
+      "bytes": 3093,
+      "sha256": "4f50221526a2e383f35f813bc6029f740abef8062180c14714288179d3b65ae1",
+      "git_blob_sha1": "e39043a7981694961564a912f4cae6a0b47bc97e"
+    }
+  ],
+  "scalar_contract": "type exactly Fraction or int; reject bool/float",
+  "integers": {
+    "minimum": 0,
+    "maximum": 2147483647,
+    "n_minimum": 1,
+    "N_minimum": 1,
+    "child_maximum": "actual N-1",
+    "operational_resource_guarantee": false
+  },
+  "graph": {
+    "deep_immutable_copy": true,
+    "duplicate_edges": "exact sum, remove zero, preserve first-child order",
+    "Flow": "nonnegative same-fuel normalized row sum <= kappa < 1",
+    "Reset": "normalized one unit child strictly lower fuel",
+    "Stop": "reject any explicit edge, even zero",
+    "nu": "global nonnegative exact unit mass; no layer renormalization"
+  },
+  "algorithm": {
+    "nonempty_layers": "descending",
+    "uniform_n": true,
+    "lower_inflow": "completed truncated higher-layer values",
+    "increments": "Flow target set only",
+    "zero_Flow": "skip rounds and power; exact zero tail",
+    "residual": "nu + full A^T lambda_hat - lambda_hat"
+  },
+  "bounds": {
+    "C_K": "max(fuel)+1/(1-kappa)",
+    "posterior": "C_K * actual residual l1",
+    "uniform": "C_K * kappa^n, or exact zero for no positive Flow",
+    "gradient": "state bound * externally justified complete B_b"
+  },
+  "callback": {
+    "invocations": 1,
+    "frozen_argument": true,
+    "retry": false,
+    "same_V_theta_and_complete_b": "external responsibility",
+    "B_b_validated": false,
+    "output": "exact dimension and scalar check only"
+  },
+  "complexity": {
+    "N": "nodes",
+    "L": "nonempty fuel layers",
+    "E_raw": "raw edge slots",
+    "E_F": "normalized positive Flow edges",
+    "E_R": "normalized Reset edges",
+    "indexing": "O(N+E_raw+L log L) expected dictionary costs",
+    "state_arithmetic": "O(nE_F+E_R+N)",
+    "graph_space": "O(N+E_F+E_R)",
+    "additional_state_space": "O(N)",
+    "parameter_VJP": "full external cost",
+    "bit_complexity_or_performance_claim": false
+  },
+  "execution": {
+    "Python_imported": false,
+    "Python_AST_parsed": false,
+    "mathematics_executed": false,
+    "selfcheck_executed": false,
+    "H_calls": 0,
+    "cloud_jobs": 0,
+    "model_calls": 0,
+    "Git_tree_commit_ref_PR_mutations": 0
+  }
+}
