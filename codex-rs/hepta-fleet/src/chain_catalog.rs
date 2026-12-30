@@ -166,7 +166,10 @@ mod tests {
             retirement_height: None,
         })?;
         Ok(ContentContextV1::new(
-            &profile, ContentKind::ReleaseArtifact, [7; 64], generation,
+            &profile,
+            ContentKind::ReleaseArtifact,
+            [7; 64],
+            generation,
         )?)
     }
 
@@ -189,7 +192,8 @@ mod tests {
     ) -> Result<ContentClaimV1, Box<dyn std::error::Error>> {
         // This test observation exercises the pinned library's complete read.
         // It is not a publisher signature or production authorization.
-        let mut producer_budget = ContentReadBudget::new(/*max_reads*/ 1, /*max_bytes*/ u64::MAX)?;
+        let mut producer_budget =
+            ContentReadBudget::new(/*max_reads*/ 1, /*max_bytes*/ u64::MAX)?;
         let observed = trnm_release_bundle::content_v1::observe_release_artifact_v1(
             context,
             &mut producer_budget,
@@ -197,19 +201,25 @@ mod tests {
             &mut Cursor::new(CATALOG.as_bytes()),
         )?;
         assert_eq!(
-            (producer_budget.reads_reserved(), producer_budget.bytes_reserved()),
+            (
+                producer_budget.reads_reserved(),
+                producer_budget.bytes_reserved()
+            ),
             (1, observed.claim().content_len() + 1),
         );
         Ok(observed.claim().clone())
     }
 
     #[test]
-    fn fleet_verifies_current_catalog_and_consumes_the_existing_budget(
-    ) -> Result<(), Box<dyn std::error::Error>> {
+    fn fleet_verifies_current_catalog_and_consumes_the_existing_budget()
+    -> Result<(), Box<dyn std::error::Error>> {
         let context = independent_context(/*generation*/ 1)?;
         let entry = entry_for(CATALOG, b"fleet-current-catalog-test");
         let claim = observe_current_claim(&context, &entry)?;
-        let reserved = claim.content_len().checked_add(1).ok_or("reservation overflow")?;
+        let reserved = claim
+            .content_len()
+            .checked_add(1)
+            .ok_or("reservation overflow")?;
         let mut budget = ContentReadBudget::new(/*max_reads*/ 1, reserved)?;
         let catalog = RuntimeModuleCatalogV1::canonical_with_release_claim_v1(
             &context,
@@ -223,47 +233,64 @@ mod tests {
         for id in baseline.module_ids() {
             assert_eq!(catalog.module(id), baseline.module(id));
         }
-        assert_eq!((budget.reads_reserved(), budget.bytes_reserved()), (1, reserved));
+        assert_eq!(
+            (budget.reads_reserved(), budget.bytes_reserved()),
+            (1, reserved)
+        );
         assert!(matches!(
             RuntimeModuleCatalogV1::canonical_with_release_claim_v1(
-                &context, &claim.encode(), &entry, &mut budget,
+                &context,
+                &claim.encode(),
+                &entry,
+                &mut budget,
             ),
-            Err(CatalogContentErrorV1::Artifact(ReleaseContentError::Content(
-                ContentCommitmentError::Budget,
-            ))),
+            Err(CatalogContentErrorV1::Artifact(
+                ReleaseContentError::Content(ContentCommitmentError::Budget,)
+            )),
         ));
         assert!(budget.exhausted());
         Ok(())
     }
 
     #[test]
-    fn fleet_does_not_accept_the_old_catalog_claim_for_the_current_catalog(
-    ) -> Result<(), Box<dyn std::error::Error>> {
+    fn fleet_does_not_accept_the_old_catalog_claim_for_the_current_catalog()
+    -> Result<(), Box<dyn std::error::Error>> {
         let context = independent_context(/*generation*/ 1)?;
         let old_entry = entry_for(
             REVIEWED_A09_CATALOG,
             b"a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
         );
         assert_ne!(old_entry.size_bytes, CATALOG.len() as u64);
-        let mut before_read = ContentReadBudget::new(/*max_reads*/ 1, /*max_bytes*/ u64::MAX)?;
+        let mut before_read =
+            ContentReadBudget::new(/*max_reads*/ 1, /*max_bytes*/ u64::MAX)?;
         assert!(matches!(
             RuntimeModuleCatalogV1::canonical_with_release_claim_v1(
-                &context, OBSERVED, &old_entry, &mut before_read,
+                &context,
+                OBSERVED,
+                &old_entry,
+                &mut before_read,
             ),
             Err(CatalogContentErrorV1::Context),
         ));
-        assert_eq!((before_read.reads_reserved(), before_read.bytes_reserved()), (0, 0));
+        assert_eq!(
+            (before_read.reads_reserved(), before_read.bytes_reserved()),
+            (0, 0)
+        );
 
         let current_entry = entry_for(CATALOG, b"fleet-current-catalog-test");
         let current_claim = observe_current_claim(&context, &current_entry)?;
-        let mut after_read = ContentReadBudget::new(/*max_reads*/ 1, /*max_bytes*/ u64::MAX)?;
+        let mut after_read =
+            ContentReadBudget::new(/*max_reads*/ 1, /*max_bytes*/ u64::MAX)?;
         assert!(matches!(
             RuntimeModuleCatalogV1::canonical_with_release_claim_v1(
-                &context, OBSERVED, &current_entry, &mut after_read,
+                &context,
+                OBSERVED,
+                &current_entry,
+                &mut after_read,
             ),
-            Err(CatalogContentErrorV1::Artifact(ReleaseContentError::Content(
-                ContentCommitmentError::Mismatch,
-            ))),
+            Err(CatalogContentErrorV1::Artifact(
+                ReleaseContentError::Content(ContentCommitmentError::Mismatch,)
+            )),
         ));
         assert_eq!(
             (after_read.reads_reserved(), after_read.bytes_reserved()),
@@ -273,8 +300,8 @@ mod tests {
     }
 
     #[test]
-    fn fleet_preserves_decode_context_and_complete_content_rejection_order(
-    ) -> Result<(), Box<dyn std::error::Error>> {
+    fn fleet_preserves_decode_context_and_complete_content_rejection_order()
+    -> Result<(), Box<dyn std::error::Error>> {
         let context = independent_context(/*generation*/ 1)?;
         let other_context = independent_context(/*generation*/ 2)?;
         let entry = entry_for(CATALOG, b"fleet-current-catalog-test");
@@ -283,13 +310,21 @@ mod tests {
         let mut budget = ContentReadBudget::new(/*max_reads*/ 1, /*max_bytes*/ u64::MAX)?;
         assert!(matches!(
             RuntimeModuleCatalogV1::canonical_with_release_claim_v1(
-                &other_context, &encoded[..encoded.len() - 1], &entry, &mut budget,
+                &other_context,
+                &encoded[..encoded.len() - 1],
+                &entry,
+                &mut budget,
             ),
-            Err(CatalogContentErrorV1::Claim(ContentCommitmentError::Encoding)),
+            Err(CatalogContentErrorV1::Claim(
+                ContentCommitmentError::Encoding
+            )),
         ));
         assert!(matches!(
             RuntimeModuleCatalogV1::canonical_with_release_claim_v1(
-                &other_context, &encoded, &entry, &mut budget,
+                &other_context,
+                &encoded,
+                &entry,
+                &mut budget,
             ),
             Err(CatalogContentErrorV1::Context),
         ));
@@ -301,7 +336,10 @@ mod tests {
         for changed in wrong_metadata {
             assert!(matches!(
                 RuntimeModuleCatalogV1::canonical_with_release_claim_v1(
-                    &context, &encoded, &changed, &mut budget,
+                    &context,
+                    &encoded,
+                    &changed,
+                    &mut budget,
                 ),
                 Err(CatalogContentErrorV1::Context),
             ));
@@ -312,14 +350,18 @@ mod tests {
         changed_aliases[0].platform_digest.0[0] ^= 1;
         changed_aliases[1].source_path_digest.0[0] ^= 1;
         for changed in changed_aliases {
-            let mut charged = ContentReadBudget::new(/*max_reads*/ 1, /*max_bytes*/ u64::MAX)?;
+            let mut charged =
+                ContentReadBudget::new(/*max_reads*/ 1, /*max_bytes*/ u64::MAX)?;
             assert!(matches!(
                 RuntimeModuleCatalogV1::canonical_with_release_claim_v1(
-                    &context, &encoded, &changed, &mut charged,
+                    &context,
+                    &encoded,
+                    &changed,
+                    &mut charged,
                 ),
-                Err(CatalogContentErrorV1::Artifact(ReleaseContentError::Content(
-                    ContentCommitmentError::Mismatch,
-                ))),
+                Err(CatalogContentErrorV1::Artifact(
+                    ReleaseContentError::Content(ContentCommitmentError::Mismatch,)
+                )),
             ));
             assert_eq!(
                 (charged.reads_reserved(), charged.bytes_reserved()),
@@ -329,14 +371,18 @@ mod tests {
         let mut corrupted_claim = encoded;
         let last = corrupted_claim.len() - 1;
         corrupted_claim[last] ^= 1;
-        let mut charged = ContentReadBudget::new(/*max_reads*/ 1, /*max_bytes*/ u64::MAX)?;
+        let mut charged =
+            ContentReadBudget::new(/*max_reads*/ 1, /*max_bytes*/ u64::MAX)?;
         assert!(matches!(
             RuntimeModuleCatalogV1::canonical_with_release_claim_v1(
-                &context, &corrupted_claim, &entry, &mut charged,
+                &context,
+                &corrupted_claim,
+                &entry,
+                &mut charged,
             ),
-            Err(CatalogContentErrorV1::Artifact(ReleaseContentError::Content(
-                ContentCommitmentError::Mismatch,
-            ))),
+            Err(CatalogContentErrorV1::Artifact(
+                ReleaseContentError::Content(ContentCommitmentError::Mismatch,)
+            )),
         ));
         assert_eq!(
             (charged.reads_reserved(), charged.bytes_reserved()),
@@ -344,5 +390,4 @@ mod tests {
         );
         Ok(())
     }
-
 }
