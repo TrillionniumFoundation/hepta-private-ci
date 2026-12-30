@@ -33,9 +33,11 @@ fn model() -> FrozenMomentNduModelV1 {
 }
 
 fn control() -> WorkControlV1 {
-    WorkControlV1::new(1_000, 100_000)
-        .unwrap_or_else(|error| panic!("{error:?}"))
-        .0
+    WorkControlV1::new(
+        /*max_duration_millis*/ 1_000, /*max_operations*/ 100_000,
+    )
+    .unwrap_or_else(|error| panic!("{error:?}"))
+    .0
 }
 
 #[test]
@@ -104,8 +106,11 @@ fn shared_counter_covers_all_point_and_interval_backups() {
             .unwrap_or_else(|error| panic!("{error:?}"));
     let one = enclose_stationary_moment_ndu_controlled_v1(&single, &[-0.03], &[0], &control())
         .unwrap_or_else(|error| panic!("{error:?}"));
-    let (limited, _) = WorkControlV1::new(1_000, one.completed_operations + 5)
-        .unwrap_or_else(|error| panic!("{error:?}"));
+    let (limited, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 1_000,
+        one.completed_operations + 5,
+    )
+    .unwrap_or_else(|error| panic!("{error:?}"));
     assert_eq!(
         enclose_stationary_moment_ndu_controlled_v1(&full, &[-0.03, -0.04], &[1, 0], &limited,),
         Err(StationaryNduError::Backup(MomentNduError::WorkControl(

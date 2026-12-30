@@ -19,6 +19,28 @@ platform = 'cfg(windows)'
 filter = '(package(=codex-hepta-evidence) & test(=qualification_tests::claim_query_rejects_more_than_512_references)) | (package(=codex-hepta-memory) & test(=logical_turn_registry::capacity_tests::full_registry_refuses_two_row_takeover_but_keeps_physical_terminal_path))'
 threads-required = "num-test-threads"
 
+[[profile.default.overrides]]
+# Preserve all 256 same-fleet registrations and the original 60-second watchdog.
+# Reserve the Windows pool while this durable recovery case performs real scans.
+platform = 'cfg(windows)'
+filter = 'package(=codex-hepta-supervisor) & test(=supervisor::tests::recovery_empty_tests::new_empty_owners_recover_without_processes_or_durable_writes)'
+test-group = 'hepta_durable_capacity'
+threads-required = "num-test-threads"
+
+[[profile.default.overrides]]
+# Keep this resume case's existing Windows-heavy timeout and retry settings.
+# Its real cleanup runs after all child commands have exited.
+platform = 'cfg(windows)'
+filter = 'package(=codex-exec) & binary(=all) & test(=suite::resume::exec_resume_last_respects_cwd_filter_and_all_flag)'
+threads-required = "num-test-threads"
+
+[[profile.default.overrides]]
+# Retain real Python startup, owner reads, and their original 5s/2s deadlines.
+# Queue these observed Windows failures outside concurrent test filesystem load.
+platform = 'cfg(windows)'
+filter = 'package(=codex-hepta-agentd) & (test(=inventory_cell_encoder_worker::tests::inventory_semantic_worker_rejects_substitution_and_restarts_without_reusing_a_tail) | test(=inventory_cell_encoder_worker::tests::inventory_semantic_worker_cancellation_and_changed_pins_do_not_reuse_child) | test(=inventory_cell_runtime_tests::inventory_release_restart_requires_selection_and_control_rechecks_lifecycle_after_read))'
+threads-required = "num-test-threads"
+
 [profile.default.junit]
 path = "junit.xml"
 
