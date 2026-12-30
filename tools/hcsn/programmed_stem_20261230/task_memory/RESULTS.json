@@ -1,0 +1,109 @@
+{
+  "authority": "DENY_ALL",
+  "boundaries": {
+    "reasons": {
+      "bad_child": 1,
+      "bad_clock": 4,
+      "bad_expected": 1,
+      "bad_expiry": 1,
+      "bad_header": 8,
+      "bad_json": 6,
+      "bad_shape": 4,
+      "bad_slot": 6,
+      "bad_source": 1,
+      "bad_task": 6,
+      "bad_value": 14,
+      "branch_limit": 1,
+      "old_request": 1,
+      "revision_limit": 1,
+      "stale_revision": 1
+    },
+    "rejected": 56
+  },
+  "executed": false,
+  "isolation": {
+    "order_preserving_interleavings": 90,
+    "reads": 1890,
+    "scope_count": 3
+  },
+  "locality": {
+    "all_pair_reads": 961,
+    "columns": 31,
+    "complete_task_reads": 7,
+    "dense_reference_queries": 31,
+    "max_unsigned_product": 71776119061217280,
+    "q24_components_per_occupied_column": 97
+  },
+  "neural_advantage_established": false,
+  "offline": true,
+  "replay": {
+    "byte_variation_detected": true,
+    "count": 59,
+    "statuses": {
+      "bad_clock": 1,
+      "bad_shape": 1,
+      "bad_slot": 1,
+      "bad_task": 1,
+      "conflict": 2,
+      "exists": 1,
+      "forked": 2,
+      "found": 9,
+      "missing": 5,
+      "old_request": 2,
+      "opened": 1,
+      "recalled": 11,
+      "restored": 4,
+      "stale_revision": 1,
+      "stored": 14,
+      "unknown_scope": 1,
+      "withdrawn": 2
+    },
+    "terminal_chain": "6116b02504b52a04e4a01c9213523b179bb97d1604801700fec660a9ebc8d0c2"
+  },
+  "shared_policy_backends": [
+    "weights",
+    "dict"
+  ],
+  "small_model": {
+    "alphabet": [
+      "insert_A",
+      "insert_B",
+      "replace_A",
+      "withdraw",
+      "restore_2",
+      "advance"
+    ],
+    "depth": 5,
+    "paths": 7776,
+    "post_transition_read_checks": 38880,
+    "reference": "plain strings; purge history on withdrawal",
+    "statuses": {
+      "bad_source": 5147,
+      "conflict": 10529,
+      "found": 2191,
+      "missing": 4289,
+      "restored": 1333,
+      "stored": 8911,
+      "withdrawn": 6480
+    },
+    "transitions": 38880
+  },
+  "source_sha256": {
+    "EVENTS.jsonl": "0aa64dadab3efaeab61d73561b51b26ec2de4ebc5a00ded5a59074744019f4a4",
+    "LOG.jsonl": "99e39a1dc0b071d81e2b16d0245587485b1d0efd01a4eff371c306ae629a7250",
+    "__init__.py": "5ca272165678b9b5056f8e000655dfff4b0d2461f34c9385cfa046c96f5abe09",
+    "check.py": "412e35c570a15008b98df978b2429c4876f0b91db32a50155e74073b2d4e724f",
+    "memory.py": "16b6cfd88e1201455686786dacb8f2eba1e766313c2f83c9a4a401f98a6839c3",
+    "replay.py": "9cb2e41ede39371397530b62579053f36eac628bea877f1d4e06a637c710d6d0"
+  },
+  "synthetic_inputs": true,
+  "task_names": [
+    "AddToPlaylist",
+    "BookRestaurant",
+    "GetWeather",
+    "PlayMusic",
+    "RateBook",
+    "SearchCreativeWork",
+    "SearchScreeningEvent"
+  ]
+}
