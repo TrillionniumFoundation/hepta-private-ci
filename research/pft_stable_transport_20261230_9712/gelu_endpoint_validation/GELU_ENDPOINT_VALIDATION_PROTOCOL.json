@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.gelu.fixed_endpoint_validation_protocol.v1",
+  "frozen_utc": "2026-12-30T17:58:46.730222+00:00",
+  "validation_source_sha256": "0c4171c02789cb585be5c7a60f8598f7e2fd4161b981c33ed668321854a88143",
+  "helper_sha256": {
+    "rational_gelu_intervals.py": "68b6d5e3aabb6a446dfbd5adad132055331586df2c176f4e53cde4563f6a7dd6",
+    "audit_gelu_results.py": "756b5f93dc0aedba6690df799e90e30bfab52aef235114e2e5de1994d4655c86"
+  },
+  "old_protocol_sha256": "28622cc2c21437353611abbbca595b77364b3d0ed7c89937ab6dc4182ebde9af",
+  "fit_seal_sha256": "1a498c2e0e62ebafc91fed6dbe3dcc15e323d7928548128e42243772f1c847c9",
+  "candidate_archive_sha256": "118dc2a22d8999a01a24503d285f7ba4db6585fa4385cf97f8a819350ca82da6",
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "previous_audit_sha256": "3fcbffbe37be4379905030179462de99df5fe34b8354cd16e9572ae73609ceb3",
+  "maximum_wall_seconds": 600,
+  "profiles_in_order": [
+    "original_stored_real_head",
+    "f64_head_anchor"
+  ],
+  "profile_definitions": {
+    "original_stored_real_head": "Primary: baseline head equals exact base_W3+B3*A3_original; candidate adds exact B3*(A3_stored_new-A3_original). Shared hidden graph remains anchored.",
+    "f64_head_anchor": "Secondary: baseline head is exact dyadic interpretation of frozen input head F64 bits; candidate adds the same exact B3*delta_A3. Each profile has its own baseline."
+  },
+  "anchor_input_keys": {
+    "H1": "h1: frozen captured F32 values stored exactly as F64",
+    "Z4": "z4: frozen consistent-reference F64 bits",
+    "H3": "h3: frozen consistent-reference F64 bits, not captured_h3",
+    "bias": "bias: original frozen scalar"
+  },
+  "body_rule": "H3_new=H3_anchor+E4*(GELU(z4_ref+exact H1*delta_A1^T*B1^T)-GELU(z4_ref)); exact zero delta_z yields exact zero GELU difference.",
+  "weight_rule": "Group masses are frozen F64 dyadics; group means divide by exact candidate_count=7; row weight is exact group_mass/7, without re-normalization.",
+  "ridge_rule": "lambda is sealed per-candidate F64 ridge interpreted exactly. Penalty=lambda/2*(||B1 delta_A1||F^2/body_scale^2+||B3 delta_A3||F^2/head_scale^2) with original stored factors and frozen F64 dyadic scales. This differs from optimizer floating QR-coordinate norm penalty.",
+  "intermediate_outward_dyadic_bits": 160,
+  "public_decimal_places": 18,
+  "all_12_original_candidates_reported": true,
+  "new_optimization_or_native_replay": false,
+  "prior_68_of_70_recorded_step_result_unchanged": true,
+  "private_fraction_witnesses_separate": true
+}

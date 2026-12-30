@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.gelu.endpoint_interval_synthetic_controls.v1",
+  "source_sha256": "0c4171c02789cb585be5c7a60f8598f7e2fd4161b981c33ed668321854a88143",
+  "helper_sha256": {
+    "rational_gelu_intervals.py": "68b6d5e3aabb6a446dfbd5adad132055331586df2c176f4e53cde4563f6a7dd6",
+    "audit_gelu_results.py": "756b5f93dc0aedba6690df799e90e30bfab52aef235114e2e5de1994d4655c86"
+  },
+  "controls": {
+    "passed": true,
+    "endpoint_products_and_additions": true,
+    "negative_scale_order_control": true,
+    "cross_zero_square_negative_control": true,
+    "inward_upper_rounding_negative_control": true,
+    "square_root_squared_checks": true,
+    "gelu_zero_symmetry_and_independent_coarse_bounds": true,
+    "group_centering_shift_invariance_and_wrong_uncentered_negative_control": true,
+    "integer_dyadic_dot_matches_fraction_oracle": true,
+    "signed_decimal_and_binary64_outward_conversions": true
+  },
+  "wall_seconds": 0.007292913003766444,
+  "real_inputs_read": false,
+  "real_endpoint_evaluations": 0
+}
