@@ -159,6 +159,7 @@ impl Error for NativeAbiError {}
     feature = "neuron-calibration-profile",
     feature = "neuron-tick-input",
     feature = "neuron-f32-q24",
+    feature = "neuron-f32le-q24",
     feature = "binary64-affine",
     feature = "memory-cell-q12",
     feature = "supervisor-restart",
@@ -469,6 +470,11 @@ pub use neuron_tick_input::neuron_tick_input;
 mod neuron_f32_q24;
 #[cfg(feature = "neuron-f32-q24")]
 pub use neuron_f32_q24::neuron_f32_q24;
+
+#[cfg(feature = "neuron-f32le-q24")]
+mod neuron_f32le_q24;
+#[cfg(feature = "neuron-f32le-q24")]
+pub use neuron_f32le_q24::neuron_f32le_q24;
 
 #[cfg(feature = "binary64-affine")]
 mod binary64_affine;
