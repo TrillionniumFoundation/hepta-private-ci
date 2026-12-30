@@ -1,0 +1,261 @@
+{
+  "schema": "hepta.original-training-exposure-diagnostic.v1",
+  "script_sha256": "c432f2c6e56e0b649c3456cffff828ec21aafd20873aeb3b3a5e30a36d3b0c90",
+  "input_manifest_sha256": "285e1d092a2aefcbfa0b41fad9695f0313ef8d1a683127a5e93a0dc62f18e9c5",
+  "input_files": [
+    {
+      "path": "inputs/run/windows_2941.npz",
+      "bytes": 71352,
+      "sha256": "422040733d4408394e0d92e4b4ace815b05c81018ebc07328b385d6ccbec3c06"
+    },
+    {
+      "path": "inputs/run/window_ledger_2941.json",
+      "bytes": 192377,
+      "sha256": "52bf802a30da6877eae7a7971ec5f6f4eb7bfeeb1cb6c1171ba108b5a1f806e0"
+    },
+    {
+      "path": "inputs/run/windows_2942.npz",
+      "bytes": 71595,
+      "sha256": "cb05b0c80435d292c9c9a21b8cbe393c8b1100eec1284b910e9cd4137bbbb254"
+    },
+    {
+      "path": "inputs/run/window_ledger_2942.json",
+      "bytes": 192394,
+      "sha256": "5dcde42b11a015eab4f1e3f6597da88f996d97912101f70f052d6d82fad99cb2"
+    },
+    {
+      "path": "inputs/run/windows_2943.npz",
+      "bytes": 70583,
+      "sha256": "eaf7458fe930176a9298057c72ec3fe21746b1eaaf38d104699cfe6b9c727a8c"
+    },
+    {
+      "path": "inputs/run/window_ledger_2943.json",
+      "bytes": 192416,
+      "sha256": "ddff1f9075e7f0435e3ae7b03946efbce104d60d918ad5382a2506a1bc7f1830"
+    },
+    {
+      "path": "inputs/run/windows_2944.npz",
+      "bytes": 71197,
+      "sha256": "268fa2697127e098b88d20042f97a0d0f2d056a0529a416bcb800cfb8ec8b785"
+    },
+    {
+      "path": "inputs/run/window_ledger_2944.json",
+      "bytes": 192381,
+      "sha256": "e3a9e4b9b6c3d92ae61dd45209b6c5f37f42ae6d13acc30bd48d77dd97f4a7a8"
+    }
+  ],
+  "per_seed": [
+    {
+      "seed": 2941,
+      "exposures": 51200,
+      "distinct_source_positions": 40784,
+      "repeated_position_occurrences": 10416,
+      "maximum_position_multiplicity": 5,
+      "windows": 800,
+      "distinct_windows": 799,
+      "context_minimum": {
+        "exposures": 51200,
+        "distinct_prefixes": 49175,
+        "conflicting_prefixes": 350,
+        "empirical_brier_infimum_exact": "30255536295351209/1199415803249664000",
+        "empirical_brier_infimum": 0.025225227325984614,
+        "empirical_nll_infimum_nats": 0.05459338443840234
+      }
+    },
+    {
+      "seed": 2942,
+      "exposures": 51200,
+      "distinct_source_positions": 40709,
+      "repeated_position_occurrences": 10491,
+      "maximum_position_multiplicity": 5,
+      "windows": 800,
+      "distinct_windows": 796,
+      "context_minimum": {
+        "exposures": 51200,
+        "distinct_prefixes": 48993,
+        "conflicting_prefixes": 347,
+        "empirical_brier_infimum_exact": "21949593488849539/871068788029440000",
+        "empirical_brier_infimum": 0.025198461694976606,
+        "empirical_nll_infimum_nats": 0.05410353566955261
+      }
+    },
+    {
+      "seed": 2943,
+      "exposures": 51200,
+      "distinct_source_positions": 40150,
+      "repeated_position_occurrences": 11050,
+      "maximum_position_multiplicity": 5,
+      "windows": 800,
+      "distinct_windows": 799,
+      "context_minimum": {
+        "exposures": 51200,
+        "distinct_prefixes": 49207,
+        "conflicting_prefixes": 342,
+        "empirical_brier_infimum_exact": "61711334057057/2459165829120000",
+        "empirical_brier_infimum": 0.025094417516016026,
+        "empirical_nll_infimum_nats": 0.054405071093818466
+      }
+    },
+    {
+      "seed": 2944,
+      "exposures": 51200,
+      "distinct_source_positions": 39782,
+      "repeated_position_occurrences": 11418,
+      "maximum_position_multiplicity": 4,
+      "windows": 800,
+      "distinct_windows": 799,
+      "context_minimum": {
+        "exposures": 51200,
+        "distinct_prefixes": 49248,
+        "conflicting_prefixes": 333,
+        "empirical_brier_infimum_exact": "458657483195259832823/18167296750288637952000",
+        "empirical_brier_infimum": 0.02524632527885431,
+        "empirical_nll_infimum_nats": 0.05505401326569612
+      }
+    }
+  ],
+  "pairwise_overlap": [
+    {
+      "seeds": [
+        2941,
+        2942
+      ],
+      "position_intersection": 15886,
+      "position_union": 65607,
+      "position_jaccard": 0.24213879616504336,
+      "identical_window_intersection": 8
+    },
+    {
+      "seeds": [
+        2941,
+        2943
+      ],
+      "position_intersection": 15250,
+      "position_union": 65684,
+      "position_jaccard": 0.23217221850070033,
+      "identical_window_intersection": 3
+    },
+    {
+      "seeds": [
+        2941,
+        2944
+      ],
+      "position_intersection": 15755,
+      "position_union": 64811,
+      "position_jaccard": 0.2430914505253738,
+      "identical_window_intersection": 7
+    },
+    {
+      "seeds": [
+        2942,
+        2943
+      ],
+      "position_intersection": 16586,
+      "position_union": 64273,
+      "position_jaccard": 0.25805548208423446,
+      "identical_window_intersection": 9
+    },
+    {
+      "seeds": [
+        2942,
+        2944
+      ],
+      "position_intersection": 15906,
+      "position_union": 64585,
+      "position_jaccard": 0.24628009599752265,
+      "identical_window_intersection": 6
+    },
+    {
+      "seeds": [
+        2943,
+        2944
+      ],
+      "position_intersection": 15145,
+      "position_union": 64787,
+      "position_jaccard": 0.23376603330915152,
+      "identical_window_intersection": 10
+    }
+  ],
+  "cumulative_coverage": [
+    {
+      "seeds": [
+        2941
+      ],
+      "exposures": 51200,
+      "new_source_positions": 40784,
+      "union_source_positions": 40784
+    },
+    {
+      "seeds": [
+        2941,
+        2942
+      ],
+      "exposures": 102400,
+      "new_source_positions": 24823,
+      "union_source_positions": 65607
+    },
+    {
+      "seeds": [
+        2941,
+        2942,
+        2943
+      ],
+      "exposures": 153600,
+      "new_source_positions": 14505,
+      "union_source_positions": 80112
+    },
+    {
+      "seeds": [
+        2941,
+        2942,
+        2943,
+        2944
+      ],
+      "exposures": 204800,
+      "new_source_positions": 9206,
+      "union_source_positions": 89318
+    }
+  ],
+  "combined": {
+    "exposures": 204800,
+    "distinct_source_positions": 89318,
+    "source_count": 1,
+    "distinct_windows": 3150,
+    "window_occurrences": 3200,
+    "position_multiplicity_histogram": {
+      "1": 28595,
+      "2": 28317,
+      "3": 17967,
+      "4": 9066,
+      "5": 3413,
+      "6": 1506,
+      "7": 328,
+      "8": 125,
+      "9": 1
+    },
+    "context_minimum": {
+      "exposures": 204800,
+      "distinct_prefixes": 190649,
+      "conflicting_prefixes": 1444,
+      "empirical_brier_infimum_exact": "1137628834846766935847923901282495501/34088630200673918458506310677892608000",
+      "empirical_brier_infimum": 0.03337267670040542,
+      "empirical_nll_infimum_nats": 0.07542007810743652
+    }
+  },
+  "scope": {
+    "descriptive_training_audit": true,
+    "model_forward_calls": 0,
+    "neural_parameter_optimizations": 0,
+    "checkpoint_loads": 0,
+    "label_conditioned_count_statistics": true,
+    "unrestricted_empirical_infimum_computed": true,
+    "heldout_prediction_or_metric_calls": 0,
+    "effective_iid_sample_size_estimated": false,
+    "new_model_quality_result": false,
+    "same_target_can_have_different_reset_context": true,
+    "empirical_context_infimum_is_not_heldout_quality": true,
+    "source_positions_are_ledger_coordinates_not_new_source_authentication": true,
+    "pooled_seed_features_are_not_a_shared_encoder_contract": true
+  },
+  "wall_seconds": 6.545965792000061
+}
