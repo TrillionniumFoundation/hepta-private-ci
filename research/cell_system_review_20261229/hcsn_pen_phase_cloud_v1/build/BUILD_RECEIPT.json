@@ -1,0 +1,267 @@
+{
+  "schema": "hepta.hcsn-pen-phase.static-gnu-build.v1",
+  "status": "built_static_binary",
+  "base_commit": "22e2aa9fac5d6c4aa230210d52a49c5645db86cc",
+  "example_sources": [
+    {
+      "path": "/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation.rs",
+      "bytes": 9215,
+      "sha256": "8fc2b4740c26ec4a2a6628421c581363eca31774845eeb313aea90a12389d54d",
+      "git_sha": "5afd6e4907b7e84cec561c3e48faf5cef76c19d2"
+    },
+    {
+      "path": "/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/model.rs",
+      "bytes": 10048,
+      "sha256": "4dbbc78cb7ede174150c14cca838d3647d44dc4173716d63decaf68099d6fcad",
+      "git_sha": "df47693f97347b2338eb64f2ca19469611357c32"
+    },
+    {
+      "path": "/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/ablation_tests.rs",
+      "bytes": 2112,
+      "sha256": "c60b0cf774f5cf911e15b17d8377fb73abcdb0ced9e6f4aedb7ed34aae16da3a",
+      "git_sha": "1e7f2f11c2f2663088a336e92ab47d908c6cd036"
+    },
+    {
+      "path": "/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/trace_parts.rs",
+      "bytes": 4301,
+      "sha256": "efe7f18c212d5c62735b5589fffd32cc5708426b55f7ab54c133b4b8fca25edc",
+      "git_sha": "57efa9da6dd2041fac40b615b42d569a576a9045"
+    },
+    {
+      "path": "/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/trace_parts_tests.rs",
+      "bytes": 5845,
+      "sha256": "fad2dbfbeb1221fc4d0d5ee0fa4b34d1c15949af3417cd8e61735f09f2af4043",
+      "git_sha": "1c3268caadf502c067a6cb632cb7aa8f919dee8e"
+    }
+  ],
+  "workspace_inputs": [
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23519,
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 419825,
+      "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "bytes": 495,
+      "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48"
+    },
+    {
+      "path": "codex-rs/hepta-types/Cargo.toml",
+      "bytes": 268,
+      "sha256": "0df592ec8d8b63b9c8e7f9ca9f74feca802ffbd3b71dd0959c4127b4ad3109b0"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/Cargo.toml",
+      "bytes": 384,
+      "sha256": "7ca860f039344b7629db786ccb069d150ee87838ff8f1211e9a89935da00c16e"
+    },
+    {
+      "path": "codex-rs/.cargo/config.toml",
+      "bytes": 634,
+      "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80"
+    }
+  ],
+  "environment_overrides": {
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_TARGET_DIR": "/var/tmp/hepta-rsi-1596-recovery/rust-cloud-route-1596-v1/static_build_v1/target",
+    "CARGO_BUILD_JOBS": "2",
+    "RUSTFLAGS": "-C target-cpu=x86-64 -C target-feature=+crt-static",
+    "CARGO_PROFILE_RELEASE_OPT_LEVEL": "3",
+    "CARGO_PROFILE_RELEASE_LTO": "thin",
+    "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "1",
+    "CARGO_PROFILE_RELEASE_STRIP": "symbols",
+    "CARGO_PROFILE_RELEASE_DEBUG": "0",
+    "CARGO_PROFILE_RELEASE_INCREMENTAL": "false",
+    "RUSTC_WRAPPER": ""
+  },
+  "path_prefix": "/home/qian-qi/.cargo/bin",
+  "removed_competing_environment_keys": [
+    "CARGO_ENCODED_RUSTFLAGS"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "-Vv"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.012575297994771972,
+      "stdout": {
+        "path": "rustc_version.stdout",
+        "bytes": 196,
+        "sha256": "f64c55ed9f210d80a9b248206104a47175faf5ec94a093e4ad132549209089fc"
+      },
+      "stderr": {
+        "path": "rustc_version.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "-Vv"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.020544530998449773,
+      "stdout": {
+        "path": "cargo_version.stdout",
+        "bytes": 339,
+        "sha256": "247bc3947154a1f2789d98a4886db9b3ab1f3d3787eea2aaf78cc3bd02fd40a3"
+      },
+      "stderr": {
+        "path": "cargo_version.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--release",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "hcsn_pen_phase_ablation"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 15.678876981997746,
+      "stdout": {
+        "path": "build.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "build.stderr",
+        "bytes": 1607,
+        "sha256": "48f357775b174b0f4692c204a2dd8098c28e17b39fe03df6f31e1b025779763c"
+      }
+    },
+    {
+      "argv": [
+        "readelf",
+        "-h",
+        "/var/tmp/hepta-rsi-1596-recovery/rust-cloud-route-1596-v1/static_build_v1/target/x86_64-unknown-linux-gnu/release/examples/hcsn_pen_phase_ablation"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.005395119995228015,
+      "stdout": {
+        "path": "elf_header.stdout",
+        "bytes": 982,
+        "sha256": "41f831e76a8f0aa20ee13f2536388f67448eb868553b174edf02a311521a79df"
+      },
+      "stderr": {
+        "path": "elf_header.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "readelf",
+        "-l",
+        "/var/tmp/hepta-rsi-1596-recovery/rust-cloud-route-1596-v1/static_build_v1/target/x86_64-unknown-linux-gnu/release/examples/hcsn_pen_phase_ablation"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0007833750132704154,
+      "stdout": {
+        "path": "elf_program_headers.stdout",
+        "bytes": 2436,
+        "sha256": "27ce10b1e738c68b481de054c76e3845be23cd806f10bb2b06e1a27d5a958745"
+      },
+      "stderr": {
+        "path": "elf_program_headers.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "readelf",
+        "-d",
+        "/var/tmp/hepta-rsi-1596-recovery/rust-cloud-route-1596-v1/static_build_v1/target/x86_64-unknown-linux-gnu/release/examples/hcsn_pen_phase_ablation"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0009644740057410672,
+      "stdout": {
+        "path": "elf_dynamic.stdout",
+        "bytes": 1054,
+        "sha256": "ae3023d48dcda6d2c0e39f65c261580799a6b3841fa5c1008f3c3548e175b74c"
+      },
+      "stderr": {
+        "path": "elf_dynamic.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "readelf",
+        "--version-info",
+        "/var/tmp/hepta-rsi-1596-recovery/rust-cloud-route-1596-v1/static_build_v1/target/x86_64-unknown-linux-gnu/release/examples/hcsn_pen_phase_ablation"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0008332180004799739,
+      "stdout": {
+        "path": "elf_versions.stdout",
+        "bytes": 44,
+        "sha256": "cf2ded89ffb6823969c850408064e501136b8b261c8e2e62a271865d023cd6e7"
+      },
+      "stderr": {
+        "path": "elf_versions.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "binary": {
+    "bytes": 1410336,
+    "sha256": "1c2a8f4584371e503539d2d6374fdec26af18003c4c753f461b7c347ec8ac66f",
+    "path": "/var/tmp/hepta-rsi-1596-recovery/rust-cloud-route-1596-v1/static_build_v1/program.bin",
+    "checks": {
+      "binary_under_private_per_file_limit": true,
+      "no_interpreter": true,
+      "no_needed_shared_library": true,
+      "no_symbol_versions": true
+    }
+  },
+  "source_after": [
+    {
+      "path": "/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation.rs",
+      "sha256": "8fc2b4740c26ec4a2a6628421c581363eca31774845eeb313aea90a12389d54d",
+      "matches": true
+    },
+    {
+      "path": "/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/model.rs",
+      "sha256": "4dbbc78cb7ede174150c14cca838d3647d44dc4173716d63decaf68099d6fcad",
+      "matches": true
+    },
+    {
+      "path": "/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/ablation_tests.rs",
+      "sha256": "c60b0cf774f5cf911e15b17d8377fb73abcdb0ced9e6f4aedb7ed34aae16da3a",
+      "matches": true
+    },
+    {
+      "path": "/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/trace_parts.rs",
+      "sha256": "efe7f18c212d5c62735b5589fffd32cc5708426b55f7ab54c133b4b8fca25edc",
+      "matches": true
+    },
+    {
+      "path": "/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/trace_parts_tests.rs",
+      "sha256": "fad2dbfbeb1221fc4d0d5ee0fa4b34d1c15949af3417cd8e61735f09f2af4043",
+      "matches": true
+    }
+  ],
+  "formal_data_executions": 0,
+  "scope": "Release build and static ELF inspection only; no execution of the project program or dataset."
+}

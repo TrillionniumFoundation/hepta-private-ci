@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.hcsn-pen-phase.prepared-package.v1",
+  "request_id": "cell-rsi-pen-phase-ablation-1596-v1",
+  "formal_data_executions": 0,
+  "cloud_plan_executions": 0,
+  "scope": "Input materialization and plan arguments only; the program was not run.",
+  "source": {
+    "bytes": 13825,
+    "sha256": "43b7e0ebaf808ccb0ff7f05f7c7fb475252128bc9942d860d6789279248ef2ea"
+  },
+  "loader": {
+    "bytes": 12693,
+    "sha256": "2a2e8fdd4dbc2b7d07c6a2c05346c88fabf41869ae13b4492e7231f522949292"
+  },
+  "private_input_manifest": {
+    "bytes": 1524,
+    "sha256": "05332c25ba442fccd7a23ab28a892af3240b54ec5b818d7b6827586bad3dbba7"
+  },
+  "inputs": {
+    "program.bin": {
+      "bytes": 1410336,
+      "sha256": "1c2a8f4584371e503539d2d6374fdec26af18003c4c753f461b7c347ec8ac66f"
+    },
+    "model.bin": {
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    "pendigits.tes": {
+      "bytes": 234366,
+      "sha256": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015"
+    },
+    "INPUT_PROVENANCE.json": {
+      "bytes": 4242,
+      "sha256": "52481675d32f91e6a3c171cb175e66ddc9892eefbb41a7a56ebeac393bcf4bad"
+    },
+    "BUILD_RECEIPT.json": {
+      "bytes": 9655,
+      "sha256": "ae3a712619a68382c6ca4b52720ef246ca06e77e9bb2187bcd96209c882760c2"
+    }
+  },
+  "total_input_bytes": 1669263,
+  "elf": {
+    "class": "ELF64",
+    "machine": "x86_64",
+    "little_endian": true,
+    "interpreter": false,
+    "needed_shared_libraries": false,
+    "symbol_version_sections": false,
+    "kind": 3
+  },
+  "artifacts": [
+    "EXECUTION.json",
+    "program.stdout.txt",
+    "program.stderr.txt",
+    "results/RESULT.json",
+    "results/PREDICTIONS.bin",
+    "results/TRACES.part000.bin",
+    "results/TRACES.part001.bin",
+    "results/TRACES.part002.bin",
+    "results/TRACES.part003.bin",
+    "results/TRACES.part004.bin",
+    "results/TRACES.part005.bin",
+    "results/TRACES.part006.bin"
+  ],
+  "automatically_added_artifacts": [
+    "hepta-input-attestation.json",
+    "hepta-process-resources.json"
+  ],
+  "maximum_scientific_output_file_bytes": 2754572,
+  "declared_binary_output_bytes": 21288924,
+  "runtime_profile": "private-ml-cpu600-as16g-art96m-v1",
+  "origin_note": "The dataset retains its public source classification. is_private describes the task bundle containing project program and model bytes."
+}
