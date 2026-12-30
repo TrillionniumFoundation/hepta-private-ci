@@ -1,0 +1,260 @@
+{
+ "census": {
+  "full": {
+   "arms": {
+    "carry": {
+     "exact": 10697,
+     "n": 12000,
+     "only_order": 38,
+     "rejected": 543,
+     "wrong": 722
+    },
+    "direct": {
+     "exact": 11960,
+     "n": 12000,
+     "only_order": 38,
+     "wrong": 2
+    },
+    "history": {
+     "exact": 10960,
+     "n": 12000,
+     "only_order": 38,
+     "rejected": 1000,
+     "wrong": 2
+    },
+    "main": {
+     "exact": 11960,
+     "n": 12000,
+     "only_order": 38,
+     "wrong": 2
+    },
+    "no_coref": {
+     "exact": 9960,
+     "n": 12000,
+     "only_order": 38,
+     "rejected": 2000,
+     "wrong": 2
+    },
+    "no_writes": {
+     "exact": 804,
+     "n": 12000,
+     "rejected": 10000,
+     "wrong": 1196
+    },
+    "time": {
+     "exact": 11502,
+     "n": 12000,
+     "only_order": 38,
+     "rejected": 264,
+     "wrong": 196
+    }
+   },
+   "duplicate": 0,
+   "failures": {
+    "only_order": 38,
+    "wrong_answer": 2
+   },
+   "train_overlap": 0
+  },
+  "raw_novel": {
+   "arms": {
+    "carry": {
+     "exact": 10687,
+     "n": 11990,
+     "only_order": 38,
+     "rejected": 543,
+     "wrong": 722
+    },
+    "direct": {
+     "exact": 11950,
+     "n": 11990,
+     "only_order": 38,
+     "wrong": 2
+    },
+    "history": {
+     "exact": 10950,
+     "n": 11990,
+     "only_order": 38,
+     "rejected": 1000,
+     "wrong": 2
+    },
+    "main": {
+     "exact": 11950,
+     "n": 11990,
+     "only_order": 38,
+     "wrong": 2
+    },
+    "no_coref": {
+     "exact": 9954,
+     "n": 11990,
+     "only_order": 38,
+     "rejected": 1996,
+     "wrong": 2
+    },
+    "no_writes": {
+     "exact": 804,
+     "n": 11990,
+     "rejected": 9992,
+     "wrong": 1194
+    },
+    "time": {
+     "exact": 11492,
+     "n": 11990,
+     "only_order": 38,
+     "rejected": 264,
+     "wrong": 196
+    }
+   },
+   "duplicate": 6,
+   "failures": {
+    "only_order": 38,
+    "wrong_answer": 2
+   },
+   "train_overlap": 4
+  },
+  "shape_novel": {
+   "arms": {
+    "carry": {
+     "exact": 9739,
+     "n": 11040,
+     "only_order": 38,
+     "rejected": 541,
+     "wrong": 722
+    },
+    "direct": {
+     "exact": 11000,
+     "n": 11040,
+     "only_order": 38,
+     "wrong": 2
+    },
+    "history": {
+     "exact": 10000,
+     "n": 11040,
+     "only_order": 38,
+     "rejected": 1000,
+     "wrong": 2
+    },
+    "main": {
+     "exact": 11000,
+     "n": 11040,
+     "only_order": 38,
+     "wrong": 2
+    },
+    "no_coref": {
+     "exact": 9307,
+     "n": 11040,
+     "only_order": 38,
+     "rejected": 1693,
+     "wrong": 2
+    },
+    "no_writes": {
+     "exact": 794,
+     "n": 11040,
+     "rejected": 9186,
+     "wrong": 1060
+    },
+    "time": {
+     "exact": 10554,
+     "n": 11040,
+     "only_order": 38,
+     "rejected": 252,
+     "wrong": 196
+    }
+   },
+   "duplicate": 181,
+   "failures": {
+    "only_order": 38,
+    "wrong_answer": 2
+   },
+   "train_overlap": 779
+  }
+ },
+ "diagnostics": {
+  "test": {
+   "gift_errors": [
+    {
+     "distinct": 2,
+     "events": 2,
+     "index": 312,
+     "predicts_last": true,
+     "prior_support_for_label": true,
+     "query": "gift"
+    },
+    {
+     "distinct": 2,
+     "events": 2,
+     "index": 928,
+     "predicts_last": true,
+     "prior_support_for_label": true,
+     "query": "gift"
+    }
+   ],
+   "masked_question_columns": 12000
+  },
+  "train": {
+   "gift_errors": [
+    {
+     "distinct": 2,
+     "events": 4,
+     "index": 38,
+     "predicts_last": true,
+     "prior_support_for_label": true,
+     "query": "gift"
+    },
+    {
+     "distinct": 2,
+     "events": 4,
+     "index": 39,
+     "predicts_last": true,
+     "prior_support_for_label": true,
+     "query": "gift"
+    }
+   ],
+   "masked_question_columns": 12000
+  }
+ },
+ "negative": {
+  "new_story": [
+   "garden",
+   "ok"
+  ],
+  "same_name": {
+   "first": [
+    "kitchen",
+    "ok"
+   ],
+   "index_disambiguates": false,
+   "last": [
+    "office",
+    "ok"
+   ],
+   "latent_different_people": [
+    "kitchen",
+    "office"
+   ],
+   "missing_after_reset": [
+    null,
+    "missing"
+   ]
+  },
+  "stale_cache": {
+   "after_drop": [
+    "bedroom",
+    "ok"
+   ],
+   "before": [
+    "hallway",
+    "ok"
+   ],
+   "carried": [
+    "bedroom",
+    "ok"
+   ]
+  },
+  "unrecognized_context": [
+   null,
+   "context_unknown_token"
+  ]
+ },
+ "protocol": "91d648639f5c6cec222accb6cdff846757a5aa0f783c93ac3ce8645ba8d245ae"
+}
