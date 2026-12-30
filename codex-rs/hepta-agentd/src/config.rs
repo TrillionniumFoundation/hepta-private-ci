@@ -525,6 +525,34 @@ impl AgentdConfig {
         self.intuition_policy_host.clone()
     }
 
+    /// Commit a fully checked owner group without exposing a partial installation.
+    pub(crate) fn install_intelligence_bootstrap(
+        &mut self,
+        runner: std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>,
+        provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
+        host: std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>,
+        terminal: crate::SharedTerminalRuntimeBootstrapV1,
+    ) -> Result<(), AgentdError> {
+        if self.intelligence_product_runner.is_some()
+            || self.intelligence_invocation_provider.is_some()
+            || self.intuition_policy_host.is_some()
+            || self.shared_terminal_bootstrap.is_some()
+        {
+            return Err(AgentdError::Invalid(
+                "intelligence bootstrap requires empty owner slots".to_string(),
+            ));
+        }
+        host.require_identity(&self.identity.agent_id, self.identity.spawn_generation)
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        terminal.require_identity(&self.identity)?;
+        terminal.require_policy_host(&host)?;
+        self.intelligence_product_runner = Some(runner);
+        self.intelligence_invocation_provider = Some(provider);
+        self.intuition_policy_host = Some(host);
+        self.shared_terminal_bootstrap = Some(terminal);
+        Ok(())
+    }
+
     /// Compose the canonical intelligence product caller into this daemon.
     /// No authority file, signer identity, or verifying key is inferred.
     pub fn with_intelligence_product_runner(
