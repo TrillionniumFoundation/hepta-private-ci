@@ -1,0 +1,116 @@
+{
+ "authored": {
+  "ablations": {
+   "average_only": {
+    "changed_rows": 540,
+    "leaders_changed": 3
+   },
+   "replay": {
+    "changed_rows": 0
+   },
+   "reset_boundary": {
+    "changed_rows": 540,
+    "leaders_changed": 13
+   },
+   "reset_tap": {
+    "changed_rows": 540,
+    "leaders_changed": 4
+   },
+   "reset_theta": {
+    "changed_rows": 540,
+    "leaders_changed": 1
+   },
+   "stale_update": {
+    "changed_rows": 534,
+    "leaders_changed": 313
+   }
+  },
+  "n": 540,
+  "rejected": {
+   "bad_clock": "clock",
+   "consumed": "consumed role needs replay",
+   "early_read": "incomplete transaction",
+   "invalid_mask": "target",
+   "missing_tag": "single role",
+   "overlap": "single role",
+   "pending": "pending or wrong frozen head",
+   "too_large": "Q24 event",
+   "wrong_head": "pending or wrong frozen head",
+   "wrong_key": "frozen head",
+   "wrong_profile": "Q24 event"
+  }
+ },
+ "controls": {
+  "expected_q24": 1,
+  "maximum_absolute_combined_dot": 18014398509481984,
+  "maximum_absolute_partial_dot": 9007199254740992,
+  "new_entries_by_daughter_role": {
+   "1": [
+    [
+     0,
+     13,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "2": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     32
+    ]
+   ],
+   "3": [
+    [
+     0,
+     13,
+     0
+    ],
+    [
+     0,
+     0,
+     32
+    ]
+   ]
+  },
+  "nonlinear_mismatch": 0.032814441691063234,
+  "round_before_sum": 0
+ },
+ "migrations": {
+  "dt": [
+   0.0,
+   0.001,
+   2.0,
+   3.25,
+   0.5,
+   1e-09,
+   1.0,
+   2.0
+  ],
+  "indexed_continuations": 2048,
+  "masks": 4,
+  "n": 32,
+  "profiles": 2,
+  "seed": 803152,
+  "split_times": 8
+ },
+ "theta": {
+  "coeff": [
+   0.6640935994227345,
+   0.08097990551979815,
+   0.04082594298663444
+  ],
+  "det": 0.02055450232982597,
+  "equal_now": 5.551115123125783e-17,
+  "future_difference": 0.007737803205637363
+ }
+}

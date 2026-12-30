@@ -1,0 +1,58 @@
+{
+ "observations": "same panels, no new validation",
+ "optical": {
+  "scalar_count": 256000,
+  "tests": {
+   "native": {
+    "changed_vs_native": 0,
+    "correct": 1293,
+    "profile": "native_f64_input",
+    "rows": 2000,
+    "score_digest": "47f612c69fe5060522ae0bbea85f5d34122ce6ab1d7079047675b8c4aa0eb517"
+   },
+   "split": {
+    "changed_vs_native": 0,
+    "correct": 1293,
+    "profile": "native_f64_input",
+    "rows": 2000,
+    "score_digest": "47f612c69fe5060522ae0bbea85f5d34122ce6ab1d7079047675b8c4aa0eb517"
+   }
+  },
+  "unfused_legacy_float_scalar_changes": 0
+ },
+ "pen": {
+  "scalar_count": 447744,
+  "tests": {
+   "f64_raw_repair": {
+    "changed_vs_native": 0,
+    "correct": 2463,
+    "profile": "native_f64_input",
+    "rows": 3498,
+    "score_digest": "a277d6390eb8edd42954d613be628d2c551a92d979234c66a00317e2d6ca6114"
+   },
+   "native": {
+    "changed_vs_native": 0,
+    "correct": 2463,
+    "profile": "native_f64_input",
+    "rows": 3498,
+    "score_digest": "a277d6390eb8edd42954d613be628d2c551a92d979234c66a00317e2d6ca6114"
+   },
+   "q24_raw_repair": {
+    "changed_vs_native": 3486,
+    "correct": 2463,
+    "profile": "parent",
+    "rows": 3498,
+    "score_digest": "51626b114e46fa7e9c62e29f8acb4fd5b6c7fdadadda009b96ebf36d56a203cf"
+   },
+   "split": {
+    "changed_vs_native": 0,
+    "correct": 2463,
+    "profile": "native_f64_input",
+    "rows": 3498,
+    "score_digest": "a277d6390eb8edd42954d613be628d2c551a92d979234c66a00317e2d6ca6114"
+   }
+  },
+  "unfused_legacy_float_scalar_changes": 8272
+ },
+ "post_diagnostic": true
+}
