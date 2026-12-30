@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.sparse_head.constraints.controls.v1",
+  "checks": [
+    {
+      "name": "proper_subset_exact_slack_and_feasibility",
+      "passed": true,
+      "update_assignments": 81,
+      "observations": 3
+    },
+    {
+      "name": "constraint_count",
+      "passed": true
+    },
+    {
+      "name": "repeated_target_uses_shared_physical_row",
+      "passed": true
+    },
+    {
+      "name": "whole_vocabulary_has_no_outside_constraint",
+      "passed": true,
+      "update_assignments": 20
+    },
+    {
+      "name": "single_edited_token",
+      "passed": true
+    },
+    {
+      "name": "full_oracle_observation_length_rejected",
+      "passed": true
+    },
+    {
+      "name": "full_oracle_update_width_rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate_token_rejected",
+      "passed": true
+    },
+    {
+      "name": "uncovered_target_rejected",
+      "passed": true
+    },
+    {
+      "name": "zero_margin_rejected",
+      "passed": true
+    },
+    {
+      "name": "opposite_targets_exact_infeasibility_witness",
+      "passed": true
+    },
+    {
+      "name": "local_protection_does_not_imply_merged_protection",
+      "passed": true
+    },
+    {
+      "name": "rank_deficient_system_can_still_satisfy_margins",
+      "passed": true,
+      "incompatible_prescribed_scores": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "nonorthogonal_coordinates_need_physical_metric",
+      "passed": true
+    },
+    {
+      "name": "declared_payload_arithmetic",
+      "passed": true
+    }
+  ],
+  "passed": 15,
+  "total": 15,
+  "exact_arithmetic": "integers and Fraction; no model or numerical solver",
+  "array_layout_example": {
+    "full_logit_array_bytes": 2414592,
+    "hidden_array_bytes": 6144,
+    "selected_original_logits_bytes": 144,
+    "outside_maximum_bytes": 48,
+    "target_int32_bytes": 48,
+    "summary_array_bytes": 6384,
+    "physical_sparse_update_bytes": 1536,
+    "full_head_bytes": 25755648,
+    "metadata_basis_projection_capture_and_transport_overhead_included": false
+  },
+  "wall_seconds": 0.04823460899933707,
+  "source_sha256": {
+    "compressed_token_margin.py": "f5cfccf452071361dba17dd410593ef4ad05e2ce43a4ba03f34891e5efd7d7c4",
+    "test_compressed_token_margin.py": "79a59164ae06a488ce5835ddded12549dc7457895b109a09a355c61bde32ceba",
+    "SPARSE_VOCABULARY_AND_MERGE_ZH.md": "cf06ffd4f626fdaca8467048c5292eea791156716b2b36461da5d89ff25e3da3"
+  },
+  "real_model_reads": 0,
+  "native_forwards": 0,
+  "network_measurements": 0,
+  "scope": "Finite algebraic controls and hypothetical array sizes; no actual model or distributed speed claim."
+}

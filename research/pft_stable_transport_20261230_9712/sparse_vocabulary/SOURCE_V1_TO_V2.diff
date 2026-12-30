@@ -1,0 +1,44 @@
+--- v1/compressed_token_margin.py
++++ v2/compressed_token_margin.py
+@@ -61,8 +61,21 @@
+ 
+ 
+ def full_vocabulary_slacks(hidden, logits, targets, edited_tokens, updates, margin):
+-    if len(edited_tokens) != len(updates) or len(set(edited_tokens)) != len(edited_tokens):
+-        raise ValueError('distinct token-to-physical-row assignment required')
++    if not hidden or len(hidden) != len(logits) or len(hidden) != len(targets):
++        raise ValueError('matching nonempty observations required')
++    width, vocab = len(hidden[0]), len(logits[0])
++    if width < 1 or vocab < 2 or F(margin) <= 0:
++        raise ValueError('positive dimensions and strict margin required')
++    if not edited_tokens or list(edited_tokens) != sorted(set(edited_tokens)):
++        raise ValueError('sorted distinct token-to-physical-row assignment required')
++    if any(type(v) is not int or v < 0 or v >= vocab for v in edited_tokens):
++        raise ValueError('invalid edited token ID')
++    if len(edited_tokens) != len(updates) or any(len(row) != width for row in updates):
++        raise ValueError('sparse update shape mismatch')
++    if any(len(row) != width for row in hidden) or any(len(row) != vocab for row in logits):
++        raise ValueError('inconsistent observation shape')
++    if any(type(t) is not int or t not in edited_tokens for t in targets):
++        raise ValueError('uncovered target')
+     index = dict(zip(edited_tokens, updates))
+     result = []
+     for h, original, target in zip(hidden, logits, targets):
+--- v1/test_compressed_token_margin.py
++++ v2/test_compressed_token_margin.py
+@@ -45,6 +45,15 @@
+           update_assignments=20)
+     single = compile_constraints([[1]], [[0, 0, 0]], [1], [1], 1)
+     check('single_edited_token', compressed_slacks(single, [[1]]) == [0])
++    for name, bad_h, bad_logits, bad_targets, bad_update in [
++            ('observation_length', [[1], [1]], [[0, 0]], [1, 1], [[1]]),
++            ('update_width', [[1]], [[0, 0]], [1], [[1, 2]])]:
++        try:
++            full_vocabulary_slacks(bad_h, bad_logits, bad_targets, [1], bad_update, 1)
++            rejected = False
++        except ValueError:
++            rejected = True
++        check('full_oracle_'+name+'_rejected', rejected)
+     for name, tokens, ts, margin in [('duplicate_token', [1, 1], [1], 1),
+                                     ('uncovered_target', [0], [1], 1),
+                                     ('zero_margin', [1], [1], 0)]:
