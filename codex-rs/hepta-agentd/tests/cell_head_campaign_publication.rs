@@ -612,3 +612,57 @@ fn campaign_manifest_requires_real_datasets_and_complete_revision_lineage() {
     }
     assert!(owner.registry().records().is_empty());
 }
+
+#[test]
+fn campaign_cold_load_refuses_multi_parent_graph_while_retaining_all_source_datasets() {
+    let case = CampaignFixture::new();
+    let fixture = PublicationFixture::new(id("fixture:producer"));
+    let mut owner = LearningArtifactOwnerService::open(fixture.config.clone()).fixture();
+    let (mut sidecar, payload) = manifest(&case.both, &case.both_sources, /*now*/ 50);
+    let datasets = sidecar.source_dataset_digests.clone();
+    assert_eq!(datasets.len(), 3);
+    let parents = vec![
+        id("artifact:declared-parent-a"),
+        id("artifact:declared-parent-b"),
+    ];
+    sidecar.predecessor_ids = parents.clone();
+    let publish = fixture.request_payload_at(
+        &owner,
+        sidecar,
+        payload,
+        attempt(case.both.head().generation(), /*now*/ 50),
+    );
+    let manifest = publish.admission.validated_manifest.clone();
+    let prepared = PreparedCellHeadPublicationV1::prepare_campaign(
+        &case.both,
+        &case.both_sources,
+        publish.clone(),
+    )
+    .fixture();
+    let ack = prepared.publish(&mut owner, /*now*/ 50).fixture();
+    assert_eq!(manifest.manifest.predecessor_ids, parents);
+    assert_eq!(manifest.manifest.source_dataset_digests, datasets);
+    assert_eq!(
+        owner
+            .registry()
+            .manifest(&manifest.manifest.artifact_id)
+            .fixture()
+            .predecessor_id,
+        None
+    );
+    owner = reopen(&fixture, owner, &publish);
+    assert!(matches!(
+        load(
+            &fixture,
+            &owner,
+            &manifest,
+            &case.both_sources,
+            /*now*/ 50
+        ),
+        Err(CellHeadPublicationErrorV1::Binding(
+            "compatibility predecessor graph"
+        ))
+    ));
+    assert_eq!(prepared.acknowledged_receipt(&owner).fixture(), Some(ack));
+    assert_eq!(owner.registry().records().len(), 1);
+}
