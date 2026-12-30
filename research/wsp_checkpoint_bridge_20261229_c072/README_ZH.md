@@ -24,6 +24,8 @@
 
 PRICE 训练目标是未来 300 秒 midprice 的七分类交叉熵。ACT 表示 ACT/ESCALATE，其数值输入包含 PRICE 的最大概率、概率间距和熵。因此 PRICE 最后读出改变后，旧 ACT 输入缓存失效；`.detach()` 只改变导数传播。
 
+现场采样时梯度 worker 为 0，训练/评价守护进程存活，累计完成作业为 114。已有记录显示每个作业从固定 parent 开始并重置优化器，连续继承限于作业内四个 epoch；不能把完成作业计数解释为一条持续累积的训练轨迹。完整现场身份与限制见 [Checkpoint 报告](checkpoint_ablation/CHECKPOINT_REPORT_ZH.md)。
+
 历史 parent adapter SHA-256：`52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73`。
 
 实际 child adapter SHA-256：`94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0`。
@@ -56,6 +58,8 @@ PRICE 训练目标是未来 300 秒 midprice 的七分类交叉熵。ACT 表示 
 四格中 normalized SGD 与直接解的平方目标写回值最大差仅约 6.66×10⁻⁸。直接法在上述一格更慢、另外三格更快，当前数据不能支持统一的速度优势。总实验 wall 5.8501 秒、CPU 5.4397 秒，GPU 调用和候选完整模型前向均为 0。基线 NumPy F32 与捕获的 native logits 最大差 4.77×10⁻⁷，32/32 argmax 一致，但没有宣称 logits 逐字相等。
 
 保护格保留最早 4 个拟合输入的 centered logits，数值秩为 24。768 维中仍有很大的可用子空间，但直接法 CE 改善从约 8.27×10⁻⁴ 降至 1.37×10⁻⁶：可用维数多，不代表有用修正方向还在。所有 protected 候选的最大 centered-logit 漂移约 3.75×10⁻⁷，是有限精度近似保留。
+
+这四个保护行也都属于当前预测错误的行。因此它们构成保留与修正冲突的控制实验，不能被当成四份已经证明正确的背景能力。真正的能力保持评价仍需要独立定义的正确背景任务。
 
 概率诊断中，温度 2/10 的 CE 分别约 2.094706/1.966934，Brier 约 0.901994/0.863206，命中仍为 1/32。平滑 TRAIN 先验 CE 约 1.667926、Brier 约 0.793593、命中 9/32。它使用了已见标签，且不是同参数预算候选；其意义是识别应检查的校准/分布因素，不能作为新市场提升。uniform 的确定性 argmax 取索引 0，而该组标签恰无 class 0，因此其命中数不能当作均匀随机分类的期望命中率。
 
@@ -120,7 +124,27 @@ R_3\|h_{p,j}-h_{p,y}\|+
 
 即使粗界也留下至少 0.122427 的实数分类间隔；细化界至少 0.145464。运行 wall 0.304 秒、CPU 0.276 秒，没有 encoder/GPU 调用或参数写入。原协议只在界未排除错误行时启动新的非线性对照，因此没有继续为这组分类修复目标增加训练。
 
+具体结构原因也可定位：当前允许改动的是 W1 的第 0–3 行，对应 parent 读出权重的范数为 0.0059903，而完整读出范数为 0.4164376；前者约占后者的 1.438%，平方范数占比约 0.02069%。这组隐藏坐标与最终打分的耦合较弱。它与原全局预算共同进入上述排除界；挑选其他行是否更有效，需要重新建立相应的保护、预算和真实前向评价。
+
 这里的数学命题针对实际存储有效权重所定义的实数合并算子，数值计算使用 F64；没有提供向外舍入证明或任意 LoRA 因子化下的原生 FP32 全域误差界。它不能证明整个 encoder 或另一参数族无效，也没有新增未见数据。原始 [结果](checkpoint_ablation/representation_reachability/RESULT.public.json) 与 [独立审查](checkpoint_ablation/representation_reachability/INDEPENDENT_REVIEW_ZH.md) 分开保存。
+
+### 真实 Torch CPU 算子、预算与恢复复核
+
+随后冻结六个配置：原 parent、child，以及原 24 臂中的直接解和 normalized-SGD 平方目标 seed 0，各自保护开/关。使用部署源码中的实际 `RowLoRALinear` 双分支运算、Torch exact GELU 和 marker mask，在原缓存的 LayerNorm 输出后逐行执行 PRICE 路径，没有重新拟合或按结果选择 seed。
+
+六个配置都通过声明的缓存验证门，四个候选都通过原 parent 的层/全局预算及逆恢复检查。两条基线的 h3 最大误差为 2.670288×10⁻⁵，logit 最大误差为 7.390976×10⁻⁶，各自 32/32 argmax 与原 capture 相同；有保护候选最大中心化 logit 漂移为 3.065382×10⁻⁷。四次恢复都回到原 child adapter 身份和 CPU logits 摘要。
+
+实际 CPU 下，无保护直接解 CE 为 2.339325303、Brier 为 0.979593782；相同支持和预算的 NSGD 平方 seed 0 为 2.339326302、0.979594798。六配置仍均为 **1/32 命中**。这补上了实际 Torch 算子验证，没有使概率微小改善变成分类修复。
+
+实际执行为 320 次缓存后 PRICE 行前向（包含四次恢复），另 192 次 head-only 对照；cgroup 峰值 867,074,048 B，低于 1 GiB，OOM 为 0，未初始化 GPU。它没有重跑 encoder、LayerNorm、ACT、完整模型或新行情。完整结果、声明协议、原源码和独立审查见 [Torch CPU 验证](native_cached_price/NATIVE_CACHED_PRICE_ZH.md)。
+
+### 一次无约束容量诊断：有历史插值方向，但候选拒绝
+
+在同一个固定 h3、相同 one-hot-centered 数值目标和相同 A3/B3 支持上，另冻结一次 SVD 最小 L2 有效改变量诊断。224×768 的中心化设计矩阵保留数值秩为 192，恰好达到 32×(7−1) 的结构上限；不能将 192<224 本身叫作表示缺陷。保留谱条件数为 4.762588×10⁷。
+
+F64 目标最大误差为 3.1033×10⁻¹⁰。隔离写回 F32 后，在原 capture h3 上的实际 Torch head-only 重放为 32/32，CE 为 1.164115372；但 F32 中心化输出误差为 0.02657645，超过预声明 10⁻³ 数值门。实际头层位移为原预算上限的 **192,056,075 倍**，全局为 **8,160,967 倍**，候选明确 `REJECTED_ORIGINAL_PARENT_BUDGET`，未晋级。
+
+这个代价只属于“拟合指定中心化 logit 数值”的最小有效改变量；它不是所有分类翻转所需的最低代价。32/32 只来自旧 h3 的 head-only 路径，没有为巨幅读出重算 h1→GELU→h3；之前小候选的缓存 PRICE 资格不能移用。结果将历史插值容量、数值稳定性和原预算可达性三个问题分开，不能推导泛化或收益改善。原字节和 CPU baseline 恢复通过，SVD 一次约 0.019 秒、总 wall 约 1.907 秒，没有优化器步骤、GPU、新观察或生产写入。详见 [容量诊断与独立审查](linear_capacity_diagnostic/LINEAR_CAPACITY_ZH.md)。
 
 ## 4. 最新文献与实际复现
 
@@ -166,7 +190,17 @@ Rust 正式 guard 对不守恒候选走已有逆工件路径，检查原始全�
 
 当前 Runtime 源码已有 REA 模型快照、worker 干预、ridge/trust-region、有限 Bellman、工件编辑、约束评价与持久恢复；本会话实际暴露的工具是其中一部分。ridge 最大 64 个特征、Neuron 仿射编译器最大宽度 256，而实际 Laya 宽度为 768。这需要完整绑定的降维编辑子空间或更大求解器的资格，不能只改维度常量。
 
-Runtime 工作分支为 [`codex/wsp-first-passage-20261229-c072`](https://github.com/TrillionniumFoundation/hepta-runtime/tree/codex/wsp-first-passage-20261229-c072)，提交 `e8ca503341bbd4224ba6e02b748084c570d1fad9`。首次完整构建因 sparse checkout 缺两个既有 include 文件而未执行测试；补齐后第二次编译触发 4 GiB cgroup OOM。组件通过与完整 guard/journal 集成门分开记录；后者由工作分支既有 CI 继续验证。准确能力矩阵见该提交的 `docs/weight-runtime/WSP_CAPABILITY_AUDIT_20261229.md`。
+Runtime 工作分支为 [`codex/wsp-first-passage-20261229-c072`](https://github.com/TrillionniumFoundation/hepta-runtime/tree/codex/wsp-first-passage-20261229-c072)。原提交 `e8ca503341bbd4224ba6e02b748084c570d1fad9` 的 GitHub CI 实际执行 all-features nextest：**3,019 运行、3,019 通过、46 跳过**，其中包含全部 5 项 First-Passage helper、13 项 guard 和 11 项 journal 测试。随后原 REA 映射检查发现源码记录过期，完整 job 因而失败，no-default nextest 与后续发布门未执行。此前 sparse 输入缺失和 4 GiB OOM 的尝试记录也保留。
+
+提交 `0d1ca654727a3f1cd9c2ae6bd33239bc0bd22dd3` 使用仓库原生成流程仅刷新 ledger 的两个源码记录和总摘要，共五行变化。原环境、探针、检查器、资格范围都未改变；原 229 项 open / 0 项 qualified 仍保持，严格 parity 门仍返回未闭合。轻量复核 29 项 ledger、9 项 capture 测试以及映射检查通过。该新源的完整 CI [run 52666158966](https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52666158966) 已触发，最终状态必须以独立终态回执为准，不能继承旧运行的通过状态。能力矩阵见固定提交中的 `docs/weight-runtime/WSP_CAPABILITY_AUDIT_20261229.md`。
+
+### HCSN 正收缩余量的第二个 HIA 数值核
+
+新增 [加权列余量 HIA 组件](hcsn_margin_native/PACKAGE_SCOPE_ZH.md)：在 1–4 个细胞、精确可编码正权重和已证明的全域 hazard 边界下，以 `S=32768` 的定点整数比较逐列验证正阈值。源码直接编成 17,824 B x86-64 ELF；10,439 次差分原生调用全部一致，其中 8,239 个有效例另与原 `Fraction` 门一致，该子集不重复累计。两个非对称行/列负控又执行 12 次原生调用，验证转置方向不能混用。
+
+所有列必须绑定同一模型、域、权重、时间单位和阈值；n>4 拒绝，不能拆块后忽略跨块影响。返回 1 才通过，返回 2 表示无效输入，调用方须使用 `status == 1`。恢复率与 hazard 下界向下取整，影响上界和目标阈值向上取整；范围不合法就拒绝，不做饱和处理。该组件仍需真实参数到 hazard 全域界的映射、公共 MCP 路由以及整笔编辑事务接入；它不证明实际 Laya 候选质量、NDU 或交易收益。
+
+新增 [定点预算推导](hcsn_margin_native/QUANTIZATION_BUDGET_ZH.md) 进一步给出固定权重下转换损耗的准确分解及充分余量。权重比会放大 influence 上取整误差，不能只用维数除以尺度估计。复用原 ELF 的两个定向调用返回 `[0,1]`：原有理输入通过目标 1/2，量化后第一列余量降为 1/32768，因此按指定目标正确拒绝。原组件源和旧 10,439 例未重跑或改写。
 
 ### 必须在质量和之外检查什么
 
