@@ -1,0 +1,57 @@
+{
+  "version": "hepta.ask.1",
+  "authority": "DENY_ALL",
+  "fields": [
+    "date",
+    "time",
+    "title",
+    "location"
+  ],
+  "required": {
+    "1": [
+      1
+    ],
+    "4": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "ask": [
+    "Which date should I use?",
+    "What time should it start?",
+    "What title should I use?",
+    "Where will it be held?"
+  ],
+  "order": [
+    2,
+    0,
+    3,
+    1
+  ],
+  "q": 16777216,
+  "limits": {
+    "max_questions": 5,
+    "max_tries": 2,
+    "max_turns": 64,
+    "max_wait": 2
+  },
+  "question": {
+    "bias": [
+      14,
+      16,
+      12,
+      10
+    ],
+    "retry": -7,
+    "uncertain": 3
+  },
+  "write": {
+    "bound": 16,
+    "literal": 13,
+    "marked": 11,
+    "prior": 5,
+    "cutoff": 10
+  }
+}
