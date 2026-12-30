@@ -1,0 +1,641 @@
+{
+  "schema": "codex.hia.timestamp-epoch-buffer-contract.v1",
+  "module": "timestamp_epoch",
+  "entry": "f0",
+  "native_symbol": "codex_hia_timestamp_epoch",
+  "baseline": {
+    "commit": "faeaaa0a547b3cbaa9962f65a6d2649db497f6ae",
+    "tree": "064aa956e6d18f1e0ba6021ede8daf084396daaa"
+  },
+  "operations": [
+    {
+      "inputs": [
+        "i64 milliseconds bits",
+        0,
+        0
+      ],
+      "name": "Timestamp::from_timestamp_millis",
+      "opcode": 1,
+      "result": [
+        "i64 seconds bits",
+        "u32 nanoseconds",
+        0
+      ]
+    },
+    {
+      "inputs": [
+        "i64 seconds bits",
+        "u32 timestamp nanoseconds",
+        0
+      ],
+      "name": "Timestamp::timestamp_millis",
+      "opcode": 2,
+      "result": [
+        "i64 milliseconds bits",
+        0,
+        0
+      ]
+    },
+    {
+      "inputs": [
+        "i64 seconds bits",
+        "u32 timestamp nanoseconds",
+        0
+      ],
+      "name": "Timestamp::timestamp_nanos_opt",
+      "opcode": 3,
+      "result": [
+        "optional i64 nanoseconds bits",
+        0,
+        0
+      ]
+    },
+    {
+      "inputs": [
+        "u64 seconds",
+        "u32 canonical nanoseconds",
+        0
+      ],
+      "name": "duration_from_std",
+      "opcode": 4,
+      "result": [
+        "admitted nonnegative time::Duration seconds",
+        "canonical nanoseconds",
+        0
+      ]
+    },
+    {
+      "inputs": [
+        "negative flag 0|1",
+        "u64 magnitude seconds",
+        "u32 canonical nanoseconds"
+      ],
+      "name": "Timestamp::from_system_time numeric normalization",
+      "opcode": 5,
+      "result": [
+        "i64 timestamp seconds bits",
+        "u32 timestamp nanoseconds",
+        0
+      ]
+    },
+    {
+      "inputs": [
+        "i64 seconds bits",
+        "u32 timestamp nanoseconds",
+        0
+      ],
+      "name": "Timestamp::to_system_time numeric preparation",
+      "opcode": 6,
+      "result": [
+        "negative flag 0|1",
+        "u64 magnitude seconds",
+        "u32 canonical nanoseconds"
+      ]
+    }
+  ],
+  "operation_codes": {
+    "from_timestamp_millis": 1,
+    "timestamp_millis": 2,
+    "timestamp_nanos_opt": 3,
+    "duration_from_std": 4,
+    "from_system_time": 5,
+    "to_system_time": 6
+  },
+  "request": {
+    "bytes": 64,
+    "maximum_output_extent": 1048576,
+    "words": [
+      "schema=1",
+      "operation=1..6",
+      "input_a",
+      "input_b",
+      "input_c",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0"
+    ],
+    "workspace_bytes": 0
+  },
+  "reply": {
+    "absent_result_words": [
+      0,
+      0,
+      0
+    ],
+    "bytes": 72,
+    "statuses": {
+      "invalid": 4294967295,
+      "short": 4294967294,
+      "success": 72
+    },
+    "words": [
+      "schema=1",
+      "operation",
+      "present=0|1",
+      "result_a",
+      "result_b",
+      "result_c",
+      "echo_input_a",
+      "echo_input_b",
+      "echo_input_c"
+    ]
+  },
+  "semantic_requirements": [
+    "Validate complete buffer extents, schema, all reserved fields, operation and typed operands before output capacity; malformed beats SHORT; errors write nothing.",
+    "Semantic range refusal returns present=0 with zero result words and complete input echoes.",
+    "Negative milliseconds use Euclidean seconds and remainder without multiplying the negative floor quotient at i64::MIN.",
+    "Optional nanoseconds normalize represented leaps before checking exact i64 lower (-9223372037,145224192) and upper (9223372036,854775807) endpoints; the lower endpoint is formed relative to i64::MIN to avoid intermediate overflow.",
+    "Std duration retains the original i64::MAX milliseconds threshold including its 807000000ns final fraction.",
+    "SystemTime conversion uses actual platform duration_since and actual checked_add/checked_sub. Only numeric normalization and range decisions move to HIA; platform overflow remains the original platform result.",
+    "Original full Rust methods and tests are retained under cfg and compared using complete typed results and six original/current/native checked/optimized profiles."
+  ],
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "source_revision": "5568d4b9ee599d4aeff8a9905c0437f95df451a1",
+  "semantic_reference": "faeaaa0a547b3cbaa9962f65a6d2649db497f6ae:codex-rs/utils/time/src/lib.rs complete six epoch/clock conversion methods and duration_from_std",
+  "request_bytes": 64,
+  "response_bytes": 72,
+  "workspace_bytes": 0,
+  "abi": {
+    "maximum_output_extent": 1048576,
+    "invalid": 4294967295,
+    "short_output": 4294967294,
+    "success": 72,
+    "failure_writes": false,
+    "source_mutated": false,
+    "validation_order": [
+      "extents",
+      "schema_reserved_operation",
+      "complete_typed_operands",
+      "output_capacity",
+      "numeric_decision"
+    ]
+  },
+  "timestamp": {
+    "minimum_seconds": -8334601228800,
+    "maximum_seconds": 8210266876799,
+    "maximum_nanoseconds_exclusive": 2000000000,
+    "represented_leap_rule": "nanoseconds >= 1000000000 requires seconds.rem_euclid(60) == 59"
+  },
+  "native_host": {
+    "role": "Encode typed parts, call native HIA once for each actual epoch method invocation, validate full response and echoes, construct the exact typed result.",
+    "runtime_fallback": false,
+    "platform_boundary": "SystemTime duration_since and checked_add/checked_sub remain actual platform operations; raw parts that cannot construct a SystemTime are recorded separately and do not call Timestamp::from_system_time."
+  },
+  "original_source_manifest_sha256": "8d90a1b43134f1e2384d3ec78234aabb2cd3a4ba776dd73118c8c2c4e14d6b0e",
+  "qualification_requirements": {
+    "profiles": [
+      "original-checked",
+      "original-optimized",
+      "current-default-checked",
+      "current-default-optimized",
+      "current-native-checked",
+      "current-native-optimized"
+    ],
+    "actual_symbols": [
+      "f0",
+      "codex_hia_timestamp_epoch"
+    ],
+    "complete_original_time_crate": true,
+    "original_cases": 26459,
+    "original_operations": {
+      "1": 5373,
+      "2": 4738,
+      "3": 4738,
+      "4": 2632,
+      "5": 4240,
+      "6": 4738
+    },
+    "typed_call_requirement": {
+      "actual_method_calls_plus_platform_unconstructible_clock_inputs": 26459,
+      "native_calls_each_native_profile": "actual_method_calls",
+      "native_calls_total": "2 * actual_method_calls",
+      "non_native_calls": 0,
+      "platform_clock_scope": "linux-actual"
+    },
+    "raw_calls": 56042,
+    "malformed_source_frames": 131,
+    "full_default_and_native_owner_tests_required": true,
+    "actual_runtime_fallback_allowed": false,
+    "cargo_seconds": 1800,
+    "compile_seconds": 300,
+    "execution_seconds": 60,
+    "symbol_seconds": 30,
+    "cleanup_seconds": 3
+  },
+  "historical_qualification_transferred": false,
+  "whole_owner_complete": false,
+  "scope": "Complete original millis/nanos, standard Duration admission and SystemTime numeric normalization; actual platform constructors and clock effects remain Rust.",
+  "source_bytes": 20459,
+  "source_sha256": "5b2ff97e52076cdfcf65c0f760767139b2de0601668479e0662593ffcfcaf086",
+  "source_git_blob": "865abdcb1876bee9db24389762dc13d63441e81c",
+  "qualification_sources": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 423987,
+      "sha256": "fcddf9bad7499553b49d2f83d269c93948f90de1121be1e583bfb958156f2f1c",
+      "git_blob": "8e6db899b92eb94897be584238c1740d80764bc0"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23649,
+      "sha256": "5533a8acc4e2f2fd43b69c476f5a3f0e384c906a96b1e89c5f04c6be1546d0a2",
+      "git_blob": "a52b4ceaebe12f5b681e9d1b78cef7840b691aef"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 5339,
+      "sha256": "609f666b79637f6bb67c3528688ba5775e79d96299de9308f08a69f6116f9d5f",
+      "git_blob": "9cf79c64b464fde04cb0401b3da5258922d7e13d"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 16475,
+      "sha256": "a1ac118baa89aa88912b4a37eeaa9e70198d668bf3c8fae6a479147e761f0c08",
+      "git_blob": "303ab4d3e35b0e219e771b45345bbeaba4f5569a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228",
+      "git_blob": "2f93b71eaea6ed258360c0963553820531b8998a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 28036,
+      "sha256": "96826d4e2b9854355e60069960265b7133a7f521d26ac724ce5af4440dcfee8f",
+      "git_blob": "141fe6654b3464feabce1d7b4b6ff094413cb984"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/timestamp_arithmetic.rs",
+      "bytes": 570,
+      "sha256": "52782a060cd99fae5b79fad2ad131467bb60caa648e5c00c7be6f2d0aa33d5b3",
+      "git_blob": "40c764ccc716316fbbb7bde6c68da9f1496832e8"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/timestamp_deadline.rs",
+      "bytes": 562,
+      "sha256": "056390e39e0be710b3335bf6efd1da88f40b0471ce1e54a8af3fa5b40da0e14c",
+      "git_blob": "f1e4221c6872d16010be7ece5bff892db635dbda"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/timestamp_epoch.rs",
+      "bytes": 543,
+      "sha256": "4f557a98e9104f046407c8160de9f61ea500ad9a996d6e18f54b2f8df5f9e85f",
+      "git_blob": "17d0c1698bcb1c7cefbce167f4653ef60afb2382"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/timestamp_validation.rs",
+      "bytes": 563,
+      "sha256": "2a8b562b8c43394f35b7435b2818d79d5cc2f032f13cffa7f0b8325d19003630",
+      "git_blob": "f96c34c771b2217fef51241d77ca1797e6acac85"
+    },
+    {
+      "path": "codex-rs/utils/time/BUILD.bazel",
+      "bytes": 117,
+      "sha256": "c1dd95f2ed759f0b5014b59ef109867d2e4bb27bc7ef870a3294709e7972916f",
+      "git_blob": "b725da93b52392313965396f58c617d68275b00b"
+    },
+    {
+      "path": "codex-rs/utils/time/Cargo.toml",
+      "bytes": 1078,
+      "sha256": "3c295a8c399416f4ef5012fb6adf5fbe2e64e7965807ef8276902c386456e0c5",
+      "git_blob": "02977d84988ac4b0394c3dd2803aa2a6623743a4"
+    },
+    {
+      "path": "codex-rs/utils/time/src/hia_native_timestamp_arithmetic.rs",
+      "bytes": 4648,
+      "sha256": "7732485b17569b7b3f92ddde686416cf6e28b941a55d9e8e177a6136144fda84",
+      "git_blob": "d216fadd51bb256241feb9c0029f511f3ed76aee"
+    },
+    {
+      "path": "codex-rs/utils/time/src/hia_native_timestamp_arithmetic_tests.rs",
+      "bytes": 3960,
+      "sha256": "eda2b4e983a8adbc79a0a41b91e9a912ff6e6a6b8c2125e564ec1762947f812e",
+      "git_blob": "5ff0939671b4a38b5bcaf9d5a4344db2756095d2"
+    },
+    {
+      "path": "codex-rs/utils/time/src/hia_native_timestamp_deadline.rs",
+      "bytes": 2867,
+      "sha256": "377331f8012c33e45d89d4a4552bb46cba3e3255201f7afbd42422f5ae7fbe0d",
+      "git_blob": "5060fc06b91a717acad4e98a3c80174d66c3795a"
+    },
+    {
+      "path": "codex-rs/utils/time/src/hia_native_timestamp_deadline_tests.rs",
+      "bytes": 5821,
+      "sha256": "c4d0a323b83764cb761b63aec74cd29cf333b393569bb528080f793a1daec2fd",
+      "git_blob": "1a1d9b0a568801b78cd68f43ec3dcd3489bb4b67"
+    },
+    {
+      "path": "codex-rs/utils/time/src/hia_native_timestamp_epoch.rs",
+      "bytes": 7029,
+      "sha256": "030fe010e37438ad67928b09bcea66770996d367ddab8384bde78ac7257c4f1b",
+      "git_blob": "921a381c577adedc9703771c82df22a6b9acbc9b"
+    },
+    {
+      "path": "codex-rs/utils/time/src/hia_native_timestamp_epoch_tests.rs",
+      "bytes": 4555,
+      "sha256": "6048e118e3e2218c5a9318012a29495000cff0643abb8065661cb52f0114fcf8",
+      "git_blob": "88a3a79f251fc4c8fb923cd94d29f974b3739d80"
+    },
+    {
+      "path": "codex-rs/utils/time/src/hia_native_timestamp_validation.rs",
+      "bytes": 2708,
+      "sha256": "da1719fab159ff304863528c4f990257f923295d7e86003b4f0a7ecef90ff2ec",
+      "git_blob": "969036d43cf7f7355aa6daceaaa01c5f08338cec"
+    },
+    {
+      "path": "codex-rs/utils/time/src/hia_native_timestamp_validation_tests.rs",
+      "bytes": 5803,
+      "sha256": "2e5db22f8e6ef42efcdfa53455fe366d8186554c54cbb542f81d0bced63b7a05",
+      "git_blob": "c084b6b46233436cf5068984039e0732756fa3d8"
+    },
+    {
+      "path": "codex-rs/utils/time/src/lib.rs",
+      "bytes": 18335,
+      "sha256": "bb5a69e23da7c34c9d5c3b4031a17c67748eea7869caa37e3c9bb253ad176a34",
+      "git_blob": "158aee9de62e73095392181b01f47bc8b14d47b6"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local.rs",
+      "bytes": 6962,
+      "sha256": "ed14c53ca771b38eff5c666c16a80034620fc386a67df42aea0c4bea11dc546f",
+      "git_blob": "5efe3d870a42cd5cc6d7f0c033e75b0dc23c5973"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_mobile.rs",
+      "bytes": 2809,
+      "sha256": "204a61d21c03adb9318d140065a9259de5bbe9a66e6871e39d689fb5ee1684c2",
+      "git_blob": "7c7ef6ad010937c5d0cedef694a793e64a63ba28"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_mobile_tests.rs",
+      "bytes": 1936,
+      "sha256": "28b6ff175b61cfb7816720e30fb00b9e2849b48a17fd883f7087128922d16cc6",
+      "git_blob": "12e08df036fad99033ac2e51d2b41a7edf029a0b"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_posix_compat.rs",
+      "bytes": 10098,
+      "sha256": "1a022d9277606a9dc8fd047d283f2e7f97b3484e4b1940b226e86e009b5e9d8a",
+      "git_blob": "a82181baa21f0d9ddb6ea3b4c41369eecfac5544"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_tests.rs",
+      "bytes": 7352,
+      "sha256": "c197ec143538b4e89bd380ae5878e231872a2911fe604c6146e2908d7925bc14",
+      "git_blob": "1d5f5ee533244df72ae7d6e22ee52a5748aa9e83"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_unix.rs",
+      "bytes": 5436,
+      "sha256": "a2b9c395ef5ef1dc37c40a017b9f47e6b118d5ca9c02f7c1129e5b3441969a7d",
+      "git_blob": "5e4e5c9dc21f41a4dddbed178ff0c2198a0727fc"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_unix_tests.rs",
+      "bytes": 2698,
+      "sha256": "e25e5f8cfbc3dcce38a1d5d358c8c6178116105f400545e904e2f48e3a5deaad",
+      "git_blob": "0eafba456a9d407355f4f6683c09c86159789884"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_wasm.rs",
+      "bytes": 553,
+      "sha256": "13dea3ef0ee8c9ea8e3fdbb6ca0e06f91b40a53b9037b971ec5db31cd7e06ecb",
+      "git_blob": "bb628b1602392d2069df5a3bb18430770ad957ae"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_windows.rs",
+      "bytes": 1843,
+      "sha256": "d4e74a6b71f81fc309b56fbc419242f32c75f81e005a4d44c0ec0cc41293f956",
+      "git_blob": "2e5c85182af7e4f6d56fa25c77831085e2ff6774"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_windows_rules.rs",
+      "bytes": 4941,
+      "sha256": "8637eba29c2ff3c6faf7c9283967d2d26e606dda4b9bfc81e17f0fd23d17b4d2",
+      "git_blob": "6b6610bf17d8aa8c583e1db58352947de2a4f699"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_windows_rules_tests.rs",
+      "bytes": 5373,
+      "sha256": "1d9c307c1424f3f9fb96f8907e9783ad7c157f0245776f2926b8d68639a08f67",
+      "git_blob": "ef96f5c7da767b8e75de5c974a5c68848fa26e78"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_zone.rs",
+      "bytes": 11318,
+      "sha256": "d018a9435da7719e84541587e4da173d33c05a3d21322d35c2150e44da7f0ed8",
+      "git_blob": "4eb870db8b4a2ac6257a5e55b7713309d320b336"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_zone_tests.rs",
+      "bytes": 5698,
+      "sha256": "d4f261f622d8f54a3ed526214da2be839aac6af5f0ed71bf771438af2d1023ab",
+      "git_blob": "a8172804e4507a0ef0eadd72587ba6f80ac720fc"
+    },
+    {
+      "path": "codex-rs/utils/time/src/parse.rs",
+      "bytes": 6931,
+      "sha256": "e591cf39739a65fafe50999595c94f1c7372e327c307b61eba37ab5d642f6914",
+      "git_blob": "05517af1fdfdbe024ba24b5fd8485e4e4e067f51"
+    },
+    {
+      "path": "codex-rs/utils/time/src/timestamp_arithmetic_tests.rs",
+      "bytes": 4692,
+      "sha256": "f911204042ca9df72acb70b5749042b0b605447ded85a301afc455375c4fc800",
+      "git_blob": "59aaf0b57f8f5ead9e99b3bdddcab8d728f7fc25"
+    },
+    {
+      "path": "codex-rs/utils/time/src/timestamp_epoch_tests.rs",
+      "bytes": 4691,
+      "sha256": "fd61f25343f48cdf7b3a7dffb7353274ae43a87ebc2bdf51d3dff17287c3bcff",
+      "git_blob": "2b82f4e44c783f866938890f4964b6eea75c58ec"
+    },
+    {
+      "path": "codex-rs/utils/time/src/timestamp_tests.rs",
+      "bytes": 13866,
+      "sha256": "15b7fc839cca0972e9884bb9ae9eec0646082bfc3d8ece7f1559e0f6cc02985a",
+      "git_blob": "7bbd2f2d88ef9ec7dc475bee6f7f5a99f8d15bfb"
+    },
+    {
+      "path": "hia/BUILD.bazel",
+      "bytes": 22959,
+      "sha256": "681f6ba4e9fba9a1210d66595344ca2829488891ab655cacf5fd2ce884fc13f4",
+      "git_blob": "7857d731113fd67332f384d8a7833c5f45b3f116"
+    },
+    {
+      "path": "hia/build.py",
+      "bytes": 35549,
+      "sha256": "5bde9b00febcc142f8fbcdd37db2e60228bfafe5240e1a0b3fa2d20c7634b79e",
+      "git_blob": "f3ac5844f4da38b9fc991bc8eb5b09feb29cece9"
+    },
+    {
+      "path": "hia/cargo_build.rs",
+      "bytes": 18452,
+      "sha256": "5b2e282912c98d0aaf478f009f5a44dab854d5f78a30aaae1eb50554bbf50288",
+      "git_blob": "0e349b41e4e3c01f75dd0ac340224143d170c8fc"
+    },
+    {
+      "path": "hia/consumer_manifest.py",
+      "bytes": 12708,
+      "sha256": "9df61627da769d270246cc0668ac546c2a198bb13620f27d89cfe723686a3347",
+      "git_blob": "5c8bbc2c9d2f0f984f64282e8678b778c12d9401"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 271928,
+      "sha256": "a7dc662495dee2f550bc0b211fd12df7ae62a47a0eb7e71791c7eb8bf0a5d97c",
+      "git_blob": "93828751ee1440cc31ad2f6436f52e7d8e9c7d5b"
+    },
+    {
+      "path": "hia/tests/automation_interval_math_cases.py",
+      "bytes": 2598,
+      "sha256": "b1e26ef2bcee6223d12f16d4937da9c5b6c42b64683c5271e9d55c8761088337",
+      "git_blob": "00785eebdfcaff0ed01a526453baa979f35879bf"
+    },
+    {
+      "path": "hia/tests/automation_interval_math_oracle.py",
+      "bytes": 7288,
+      "sha256": "86c128a5e024f62f8df3b4772f0553adecd0acac822405817c65fc0e17408cb0",
+      "git_blob": "df71d6935a051a3803703ccc03d0d35c336e321d"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_epoch/cases.py",
+      "bytes": 5705,
+      "sha256": "6707fbca2e583a89e98f4620265ef249d64d8726bfb3a4f672502a8468d5ccc1",
+      "git_blob": "4e65d2245ecda4627688e53c825446a947879059"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_epoch/default_projection.json",
+      "bytes": 41705,
+      "sha256": "d9acdf19462872338484bf5a55b1c7e4c4c0b92837580ef68e682e63bf79e863",
+      "git_blob": "1c8ba4c02cc666f1a22ac636ae6c48b1598ff325"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_epoch/driver.rs.txt",
+      "bytes": 9377,
+      "sha256": "f09ddb705888264e98a2064e4aa484d752b4ddc0352a4be3c8dd757159c8fb66",
+      "git_blob": "db06853dce2876204affd3587b5fad371d925d82"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_epoch/input-manifest.json",
+      "bytes": 459,
+      "sha256": "f6870e50d884ca23c609f23169ab0f5a93cae422be27df69ca60c8f5678ba0a0",
+      "git_blob": "eb80014df8c218fecc033ac74e90156bcc1eebb9"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_epoch/inputs.tsv",
+      "bytes": 1187056,
+      "sha256": "4af30c82824ebbc221a3ff6c12d4a1511aa1fd4576fe00c11624bff6c1975483",
+      "git_blob": "590aa95622baf4e346e374a789e89bc05fd3f288"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_epoch/original-commit.raw",
+      "bytes": 318,
+      "sha256": "3dde9dd28b50dbfc37a9fa5c66f5ba59fe9cc9ef85b34d4dd3511c8557690fc1",
+      "git_blob": "380f8ef9f1478fcc70ca98c95d2843fce5cbf018"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_epoch/originals.json",
+      "bytes": 12921,
+      "sha256": "8d90a1b43134f1e2384d3ec78234aabb2cd3a4ba776dd73118c8c2c4e14d6b0e",
+      "git_blob": "e97ef934e9ec054e851595fc7a42fe8110674447"
+    },
+    {
+      "path": "hia/tests/test_automation_interval_math_abi.py",
+      "bytes": 10344,
+      "sha256": "016239fe3c300c0825090803d58502e78cca3a9d12791db6829ea0a05d9fee87",
+      "git_blob": "f42ff9dbab1d8d1cca29bf0571664cba46025c1a"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30316,
+      "sha256": "cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257",
+      "git_blob": "2254bc916700a8dc05b00a21443c531c8178a9ca"
+    },
+    {
+      "path": "hia/tests/test_timestamp_epoch_abi.py",
+      "bytes": 12201,
+      "sha256": "579abc777b79a662383cd9163a1c78938bcc5141be3120200d273f5347f4704e",
+      "git_blob": "08a531ae4fa72cefc9ed5d7de80b1fdc579b99d2"
+    },
+    {
+      "path": "hia/tests/test_timestamp_epoch_discovery.py",
+      "bytes": 4651,
+      "sha256": "77a6d952418d12b9ef0e9d9909c0bf2182bf370b06f0933991c97c2abcfc15db",
+      "git_blob": "e60abc854f18f32a3c5ed3509fac4facfb3ee2b7"
+    },
+    {
+      "path": "hia/tests/timestamp_epoch_common.py",
+      "bytes": 4892,
+      "sha256": "7f29ff8bf6859bce1e8163177aad316e73e810e625ce8fd095a1eda207056a1d",
+      "git_blob": "d4a1634c06c6e0b8d6e620acd8f8003f08e3e085"
+    },
+    {
+      "path": "hia/tests/timestamp_epoch_oracle.py",
+      "bytes": 14473,
+      "sha256": "42f700ce54d0fc6a2795cdaba2f217cabb81e6b2f040e517608c3be2fc53c2b2",
+      "git_blob": "3459960415ae29de2a8ab5c0e7ed26fce82aa419"
+    },
+    {
+      "path": "hia/tests/timestamp_epoch_raw.py",
+      "bytes": 16043,
+      "sha256": "e0e432859ee3d3d15d073de28ffbe49ae4675584f03924fc34e23e8c2240382c",
+      "git_blob": "b64604bb442fbcc4667490fae86ab10ef00a5826"
+    },
+    {
+      "path": "hia/tests/timestamp_epoch_sources.py",
+      "bytes": 4394,
+      "sha256": "601854b82bbde70f954ca6f0c52ec3818b77432d09eb20849e27869fbfb79c7a",
+      "git_blob": "5490918ee6d0b57fa2a76b0dfaed324f6eaf2a9a"
+    },
+    {
+      "path": "hia/timestamp_arithmetic.hepta",
+      "bytes": 19486,
+      "sha256": "236ff704a195a9893ed738c06ff84e7ae151b1df3d3c48ed6206e7cf51638121",
+      "git_blob": "174bd5461066a44eab17bee92753dd7adcaee23a"
+    },
+    {
+      "path": "hia/timestamp_deadline.buffer_contract.json",
+      "bytes": 19722,
+      "sha256": "b1fc1e74d6a6bbddcf0b9fbe950c96b07d7635a7df9a3b12f3a749e22b3920d1",
+      "git_blob": "5edd62525b356184785493a70e242680b6673e7b"
+    },
+    {
+      "path": "hia/timestamp_deadline.hepta",
+      "bytes": 10726,
+      "sha256": "6091933f4563dbe22cb191a0b5891152ee58ebc222ad7f0ab2064f806031df41",
+      "git_blob": "b3ba2e86b4b27b97b9fafddf39b6329f1243d514"
+    },
+    {
+      "path": "hia/timestamp_epoch.hepta",
+      "bytes": 20459,
+      "sha256": "5b2ff97e52076cdfcf65c0f760767139b2de0601668479e0662593ffcfcaf086",
+      "git_blob": "865abdcb1876bee9db24389762dc13d63441e81c"
+    },
+    {
+      "path": "hia/timestamp_validation.buffer_contract.json",
+      "bytes": 18780,
+      "sha256": "0c2472a0f474488125c7b38dfe0cdd747097c1e70bf98ad45edc0e307f801e8b",
+      "git_blob": "f95f76d2f26315c56939519af9d3bc9aef36f8b2"
+    },
+    {
+      "path": "hia/timestamp_validation.hepta",
+      "bytes": 6287,
+      "sha256": "a51a5ccdd6d7a74006724b1624c8e4da6a957d3a2d0bed8ed9fa5e6810e9d88b",
+      "git_blob": "51ecf57e2a4ab60ad3905820c061e72feeaaf2fc"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 5514,
+      "sha256": "140510c4337ac828d021b6c0d4b40dbfd8f06ae4b7d0869ed3cc209a297b19e3",
+      "git_blob": "c5bbbc90a6bf3cc3dcf8d43813e3af608cf6c927"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 126306,
+      "sha256": "12a67f2be613b2360457b3fa4d20ec09bcd40ab3b08dbc0b70d62ee5a020ff03",
+      "git_blob": "7cfc655265278fb6aea30044243910ee6f30a444"
+    }
+  ]
+}

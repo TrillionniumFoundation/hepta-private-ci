@@ -120,7 +120,8 @@ class PythonQualificationMode(unittest.TestCase):
     ENTRIES = ("hia/validate.py",) + tuple(
         f"hia/tests/{entry}.py"
         for family in ("timestamp_validation", "timestamp_deadline",
-                       "model_cache_freshness", "model_metadata_lookup")
+                       "model_cache_freshness", "model_metadata_lookup",
+                       "timestamp_arithmetic", "timestamp_epoch")
         for entry in (f"{family}_common", f"{family}_raw", f"test_{family}_abi")
     )
 
