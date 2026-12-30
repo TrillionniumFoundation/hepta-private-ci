@@ -153,6 +153,11 @@ impl Error for NativeAbiError {}
     feature = "neuron-temporal-trace",
     feature = "model-cache-freshness",
     feature = "timestamp-deadline",
+    feature = "timestamp-validation",
+    feature = "timestamp-arithmetic",
+    feature = "timestamp-epoch",
+    feature = "timestamp-format",
+    feature = "timestamp-calendar",
     feature = "neuron-interval-plan",
     feature = "neuron-calibration",
     feature = "neuron-runtime-config",
@@ -833,3 +838,23 @@ pub use model_metadata_lookup::model_metadata_lookup;
 mod timestamp_validation;
 #[cfg(feature = "timestamp-validation")]
 pub use timestamp_validation::timestamp_validation;
+
+#[cfg(feature = "timestamp-arithmetic")]
+mod timestamp_arithmetic;
+#[cfg(feature = "timestamp-arithmetic")]
+pub use timestamp_arithmetic::timestamp_arithmetic;
+
+#[cfg(feature = "timestamp-epoch")]
+mod timestamp_epoch;
+#[cfg(feature = "timestamp-epoch")]
+pub use timestamp_epoch::timestamp_epoch;
+
+#[cfg(feature = "timestamp-format")]
+mod timestamp_format;
+#[cfg(feature = "timestamp-format")]
+pub use timestamp_format::timestamp_format;
+
+#[cfg(feature = "timestamp-calendar")]
+mod timestamp_calendar;
+#[cfg(feature = "timestamp-calendar")]
+pub use timestamp_calendar::timestamp_calendar;

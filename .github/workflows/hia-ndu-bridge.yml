@@ -180,12 +180,21 @@ jobs:
           metadata = json.loads(Path(os.environ["RUNNER_TEMP"], "hia-ndu-cargo-metadata.json").read_bytes())
           packages = {row["id"]: row["name"] for row in metadata["packages"]}
           features = {packages[row["id"]]: set(row["features"]) for row in metadata["resolve"]["nodes"]}
-          for package in ("codex-hepta-ndu", "codex-hepta-types"):
+          for package in ("codex-hepta-ndu", "codex-hepta-types",
+                          "codex-hepta-bellman-operator", "codex-hepta-neuron"):
               if "hia-native" not in features[package]:
                   raise ValueError("bridge omitted native owner feature: " + package)
-          expected = {"default", "hia-native", "ndu-pareto", "ndu-scalarization", "ndu-preference",
-                      "ndu-aggregation", "ndu-candidate-admission", "ndu-recursive",
-                      "types-fixed", "types-identity", "numeric-rescale"}
+          expected = {
+              "binary64-affine", "default", "hia-native", "memory-cell-q12",
+              "ndu-aggregation", "ndu-candidate-admission", "ndu-pareto",
+              "ndu-preference", "ndu-recursive", "ndu-scalarization",
+              "neuron-calibration", "neuron-calibration-profile", "neuron-f32-q24",
+              "neuron-f32le-q24", "neuron-interval-plan", "neuron-output-plan",
+              "neuron-plasticity", "neuron-runtime-config", "neuron-sparse",
+              "neuron-temporal-credit", "neuron-temporal-trace", "neuron-tick-input",
+              "numeric-rescale", "tabular-cell-bounds", "tabular-grid-lookup",
+              "tabular-statistics", "types-fixed", "types-identity",
+          }
           if features["codex-utils-hia-native"] != expected:
               raise ValueError("bridge native module closure changed and requires review")
           PY

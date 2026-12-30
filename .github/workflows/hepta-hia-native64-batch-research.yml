@@ -1,0 +1,80 @@
+name: Hepta native64 HIA batch research
+
+on:
+  pull_request:
+    paths:
+      - 'qualification/hia-native64-batch-20261130/**'
+      - '.github/workflows/hepta-hia-native64-batch-research.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-hia-native64-batch-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  frozen-native64-batch:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout research protocol
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: research
+          persist-credentials: false
+          sparse-checkout: qualification/hia-native64-batch-20261130
+      - name: Checkout exact original Rust subject
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 3d33174a7d2d50c80b666f86000c10c3aec736f3
+          path: subject
+          persist-credentials: false
+      - name: Checkout exact previously qualified Rust caller
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 115d42f85b4a8f9d5ad4312446ebf2c6fe18e2dd
+          path: reference
+          persist-credentials: false
+          sparse-checkout: qualification/hia-rust-boundary-20261130
+      - name: Bind research source
+        env:
+          EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git -C research rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          git -C research diff --exit-code
+          git -C research diff --cached --exit-code
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "1.96.0"
+          components: rustfmt
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.59.0,nextest@0.9.152
+      - name: Execute fixed 64D original Rust and HIA batch cases
+        run: >-
+          python3 research/qualification/hia-native64-batch-20261130/run_native64.py
+          --subject subject --reference reference
+          --output "$RUNNER_TEMP/hepta-hia-native64-batch"
+      - name: Retain every success and failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-hia-native64-batch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hepta-hia-native64-batch/*.json
+            ${{ runner.temp }}/hepta-hia-native64-batch/*.so
+            ${{ runner.temp }}/hepta-hia-native64-batch/logs/
+            ${{ runner.temp }}/hepta-hia-native64-batch/parent/
+            ${{ runner.temp }}/hepta-hia-native64-batch/child/
+          if-no-files-found: error
+          retention-days: 30

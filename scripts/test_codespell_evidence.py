@@ -400,5 +400,98 @@ class FrozenAddendumTests(unittest.TestCase):
                 gate.verify_reviewed_findings(rows, expected, frozen_expected)
 
 
+class CurrentScanReviewTests(unittest.TestCase):
+    def data(self):
+        return (
+            Path(__file__).with_name("codespell_current_scan_review.json").read_bytes()
+        )
+
+    def load_changed(self, value):
+        data = json.dumps(value).encode()
+        return gate.load_current_review(data, hashlib.sha256(data).hexdigest())
+
+    def test_current_scan_binds_every_configuration_input(self):
+        files, expected, warnings = gate.load_current_review(
+            self.data(), gate.CURRENT_REVIEW_DIGEST
+        )
+        self.assertEqual(len({path for path, _, _ in expected}), 14)
+        self.assertEqual(sum(expected.values()), 111)
+        self.assertEqual(sum(warnings.values()), 3)
+        for path in (".codespellrc", ".codespellignore", ".codespell-exclude-lines"):
+            self.assertIn(path, files)
+
+    def test_original_scanner_inputs_retain_exact_git_blob_identities(self):
+        root = Path(__file__).resolve().parents[1]
+        for path, expected in (
+            (gate.REVIEWED_CONFIG_PATH, gate.CONFIG_BLOB),
+            (gate.REVIEWED_IGNORE_PATH, gate.IGNORE_BLOB),
+        ):
+            data = (root / path).read_bytes()
+            blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+            with self.subTest(path=path):
+                self.assertEqual(blob, expected)
+
+    def test_changed_review_bytes_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "current scan review changed"):
+            gate.load_current_review(self.data() + b" ", gate.CURRENT_REVIEW_DIGEST)
+
+    def test_missing_configuration_and_wrong_review_identity_are_rejected(self):
+        for change in ("exclusions", "state", "scanner"):
+            value = json.loads(self.data())
+            if change == "exclusions":
+                del value["configuration"][".codespell-exclude-lines"]
+            elif change == "state":
+                value["review_state"] = "proposal"
+            else:
+                value["scanner_version"] = "0.0.0"
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load_changed(value)
+
+    def test_changed_diagnostic_scope_is_rejected_even_with_a_new_digest(self):
+        for change in ("missing file", "missing finding", "extra finding", "duplicate"):
+            value = json.loads(self.data())
+            if change == "missing file":
+                value["entries"].pop()
+            elif change == "missing finding":
+                value["entries"][0]["diagnostics"].pop()
+            elif change == "extra finding":
+                value["entries"][0]["diagnostics"][0]["count"] += 1
+            else:
+                value["entries"][1] = dict(value["entries"][0])
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load_changed(value)
+
+    def test_invalid_and_duplicate_diagnostic_coordinates_are_rejected(self):
+        for change in ("path", "line", "count", "digest", "duplicate"):
+            value = json.loads(self.data())
+            entry = value["entries"][0]
+            if change == "path":
+                entry["path"] = "../outside.txt"
+            elif change == "duplicate":
+                entry["diagnostics"].append(dict(entry["diagnostics"][0]))
+            else:
+                key = "diagnostic_sha256" if change == "digest" else change
+                entry["diagnostics"][0][key] = "invalid" if change == "digest" else True
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load_changed(value)
+
+    def test_binary_warnings_require_exact_matching_identity_and_count(self):
+        for change in ("bytes", "count", "duplicate", "missing"):
+            value = json.loads(self.data())
+            warnings = value["existing_encoding_warnings"]
+            if change == "missing":
+                warnings.pop()
+            elif change == "duplicate":
+                warnings[1] = dict(warnings[0])
+            elif change == "count":
+                warnings[0]["count"] = 2
+            else:
+                paths = {entry["path"] for entry in value["entries"]}
+                warning = next(entry for entry in warnings if entry["path"] in paths)
+                warning["blob"] = "0" * 40
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load_changed(value)
+
+
 if __name__ == "__main__":
     unittest.main()

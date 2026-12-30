@@ -53,7 +53,14 @@ pub fn validate(input: &str) -> Result<(), Error> {
 /// key tags are transparent, as in the previous Value accessors. Application
 /// tags on values are retained as non-scalar values, rather than silently lost.
 pub fn scalar_mapping(input: &str) -> Result<Option<ScalarMapping>, Error> {
-    let root: Node = from_str(input)?;
+    scalar_mapping_with_options(input, options())
+}
+
+fn scalar_mapping_with_options(
+    input: &str,
+    options: Options,
+) -> Result<Option<ScalarMapping>, Error> {
+    let root: Node = serde_saphyr::from_str_with_options(input, options)?;
     let Kind::Mapping(entries) = root.kind else {
         return Ok(None);
     };
@@ -76,6 +83,52 @@ pub fn scalar_mapping(input: &str) -> Result<Option<ScalarMapping>, Error> {
         })
         .collect();
     Ok(Some(fields))
+}
+
+fn untrusted_options() -> Options {
+    let mut options = options();
+    options.reject_unsupported_tags = true;
+    options
+}
+
+/// Deserialize untrusted metadata while rejecting unsupported explicit tags.
+/// Scalar resolution and merge handling otherwise match the compatibility parser.
+pub fn from_str_untrusted<'de, T: Deserialize<'de>>(input: &'de str) -> Result<T, Error> {
+    serde_saphyr::from_str_with_options(input, untrusted_options())
+}
+
+/// Deserialize untrusted UTF-8 metadata while rejecting unsupported explicit tags.
+pub fn from_slice_untrusted<'de, T: Deserialize<'de>>(input: &'de [u8]) -> Result<T, Error> {
+    serde_saphyr::from_slice_with_options(input, untrusted_options())
+}
+
+/// Validate all metadata nodes, including tags and duplicate keys in ignored fields.
+pub fn validate_untrusted(input: &str) -> Result<(), Error> {
+    from_str_untrusted::<Node>(input).map(|_| ())
+}
+
+/// Extract untrusted scalar metadata while rejecting unsupported tags on any node.
+pub fn scalar_mapping_untrusted(input: &str) -> Result<Option<ScalarMapping>, Error> {
+    scalar_mapping_with_options(input, untrusted_options())
+}
+
+/// Return whether an error originated in the YAML parser, including wrapped errors.
+/// Tag policy, typed deserialization, and duplicate-key errors are not prose syntax.
+pub fn is_parser_error(mut error: &Error) -> bool {
+    loop {
+        match error {
+            Error::WithSnippet { error: inner, .. } | Error::AliasError { error: inner, .. } => {
+                error = inner;
+            }
+            Error::ExternalMessage { source, .. } => {
+                return matches!(
+                    source.as_ref(),
+                    serde_saphyr::ExternalMessageSource::Parser(_)
+                );
+            }
+            _ => return false,
+        }
+    }
 }
 
 struct Node {

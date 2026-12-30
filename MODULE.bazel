@@ -482,6 +482,21 @@ crate.annotation(
 inject_repo(crate, "openssl")
 
 crate.annotation(
+    crate = "trnm-crypto-primitives",
+    strip_prefix = "crates/trnm-crypto-primitives",
+    workspace_cargo_toml = "trillionnium/Cargo.toml",
+)
+crate.annotation(
+    crate = "trnm-protocol",
+    strip_prefix = "crates/trnm-protocol",
+    workspace_cargo_toml = "trillionnium/Cargo.toml",
+)
+crate.annotation(
+    crate = "trnm-release-bundle",
+    strip_prefix = "crates/trnm-release-bundle",
+    workspace_cargo_toml = "trillionnium/Cargo.toml",
+)
+crate.annotation(
     crate = "runfiles",
     workspace_cargo_toml = "rust/runfiles/Cargo.toml",
 )

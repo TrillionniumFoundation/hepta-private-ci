@@ -23,22 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def is_buildifier_input(path: Path | str) -> bool:
-    """Return whether a path is Starlark that buildifier should format.
-
-    `BUILD.json` and other non-Starlark files can share the BUILD prefix; only
-    real Bazel/Starlark sources belong in the formatter set.
-    """
-    name = Path(path).name
-    return (
-        name in {"BUILD", "WORKSPACE", "MODULE.bazel", "BUILD.bazel", "WORKSPACE.bazel"}
-        or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
-        or ".bzl." in name
-        or ".sky." in name
-        or (
-            name.startswith(("BUILD.", "WORKSPACE."))
-            and name.endswith((".bazel", ".bzl", ".sky"))
-        )
-    )
+    return is_bazel_source(path)
 
 
 @dataclass(frozen=True)
@@ -73,6 +58,21 @@ def rust_formatter_group(*, check: bool) -> FormatterGroup:
         args.append("--check")
     command = Command(tuple(args), REPO_ROOT / "codex-rs")
     return FormatterGroup("Rust", (command,))
+
+
+def is_bazel_source(path: Path | str) -> bool:
+    """Select build-language files without treating records or logs as Starlark."""
+    path = Path(path)
+    name = path.name
+    if path.suffix.lower() in {".json", ".log"}:
+        return False
+    return (
+        name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
+        or name.startswith(("BUILD.", "WORKSPACE."))
+        or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
+        or ".bzl." in name
+        or ".sky." in name
+    )
 
 
 def buildifier_formatter_group(

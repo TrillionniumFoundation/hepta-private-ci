@@ -10,6 +10,7 @@ ORIGINAL_MANIFEST_SHA256 = "e8d087a0272add4b5d18b7cb22438b1baaa5b82746abe91869e7
 REFERENCE_REVISION = "550ceb4bb925a9704f2d26bfef1199dcf87460ab"
 REFERENCE_TREE = "11c16e89b1f18b8a8c43a8c685265f31fe2ec2a0"
 PROJECTED_PATHS = {
+    "codex-rs/Cargo.toml",
     "codex-rs/utils/time/Cargo.toml",
     "codex-rs/utils/time/src/lib.rs",
     "codex-rs/utils/hia-native/Cargo.toml",
@@ -81,7 +82,7 @@ def default_projection(report, original):
         assert raw == frozen, ("complete original source changed", path)
     report["default_full_file_projection"] = {
         "all_original_files_equal": True, "files": len(original),
-        "exact_nine_current_file_inverse": restored,
+        "exact_ten_current_file_inverse": restored,
         "projection": record, "all_original_tests_preserved": True,
         "complete_time_calendar_parse_local_and_original_tests": True,
     }

@@ -251,6 +251,10 @@ jobs:
           - 4
     runs-on: windows-latest
     name: Bazel test on windows-latest for x86_64-pc-windows-msvc shard ${{ matrix.shard }}/4
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: "true"
     environment:
       name: bazel
       deployment: false
@@ -408,6 +412,10 @@ jobs:
     timeout-minutes: 90
     runs-on: windows-latest
     name: Bazel test on windows-latest for x86_64-pc-windows-msvc (native main)
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: "true"
     environment:
       name: bazel
       deployment: false
@@ -512,6 +520,10 @@ jobs:
             target: x86_64-pc-windows-msvc
     runs-on: ${{ matrix.runs_on || matrix.os }}
     name: Bazel clippy on ${{ matrix.os }} for ${{ matrix.target }}
+    env:
+      GIT_CONFIG_COUNT: ${{ startsWith(matrix.os, 'windows') && '1' || '0' }}
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: "true"
     environment:
       name: bazel
       deployment: false
@@ -614,6 +626,10 @@ jobs:
             target: x86_64-pc-windows-msvc
     runs-on: ${{ matrix.runs_on || matrix.os }}
     name: Verify release build on ${{ matrix.os }} for ${{ matrix.target }}
+    env:
+      GIT_CONFIG_COUNT: ${{ startsWith(matrix.os, 'windows') && '1' || '0' }}
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: "true"
     environment:
       name: bazel
       deployment: false

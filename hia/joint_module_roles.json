@@ -5782,6 +5782,110 @@
       "authored_from_revision": "be4d6c1def35f59c0cac7a989c9842b21e891674",
       "historical_qualification_transferred": false,
       "abi_contract": "hia/neuron_f32le_q24.buffer_contract.json"
+    },
+    {
+      "module": "timestamp_arithmetic",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/timestamp_arithmetic.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "codex_utils_time::Timestamp::{checked_add,checked_sub,signed_duration_since} -> typed timestamp_arithmetic bridge -> native HIA full arithmetic decision",
+      "consumer_packages": [
+        {
+          "package": "codex-utils-time",
+          "path": "codex-rs/utils/time",
+          "link_feature": "timestamp-arithmetic"
+        }
+      ],
+      "raw_abi_gate": "test_timestamp_arithmetic_abi.py",
+      "abi_contract": "hia/timestamp_arithmetic.buffer_contract.json",
+      "source_revision": "da0ccdfbca47a656d3f2ea186f8fdea580b73185",
+      "source_git_blob": "174bd5461066a44eab17bee92753dd7adcaee23a",
+      "source_sha256": "236ff704a195a9893ed738c06ff84e7ae151b1df3d3c48ed6206e7cf51638121",
+      "authored_from_revision": "faeaaa0a547b3cbaa9962f65a6d2649db497f6ae",
+      "historical_qualification_transferred": false
+    },
+    {
+      "module": "timestamp_epoch",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/timestamp_epoch.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "codex_utils_time::{Timestamp::from_timestamp_millis,Timestamp::timestamp_millis,Timestamp::timestamp_nanos_opt,duration_from_std,Timestamp::from_system_time,Timestamp::to_system_time} -> typed timestamp_epoch bridge -> native HIA full numeric decision; platform SystemTime operations remain Rust",
+      "consumer_packages": [
+        {
+          "package": "codex-utils-time",
+          "path": "codex-rs/utils/time",
+          "link_feature": "timestamp-epoch"
+        }
+      ],
+      "raw_abi_gate": "test_timestamp_epoch_abi.py",
+      "abi_contract": "hia/timestamp_epoch.buffer_contract.json",
+      "source_revision": "5568d4b9ee599d4aeff8a9905c0437f95df451a1",
+      "source_git_blob": "865abdcb1876bee9db24389762dc13d63441e81c",
+      "source_sha256": "5b2ff97e52076cdfcf65c0f760767139b2de0601668479e0662593ffcfcaf086",
+      "authored_from_revision": "faeaaa0a547b3cbaa9962f65a6d2649db497f6ae",
+      "historical_qualification_transferred": false
+    },
+    {
+      "module": "timestamp_format",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/timestamp_format.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "codex_utils_time::Timestamp::format_utc, Rfc3339::fmt and Timestamp::fmt -> one typed timestamp_format call; Debug and Serialize keep the original Rfc3339 route",
+      "consumer_packages": [
+        {
+          "package": "codex-utils-time",
+          "path": "codex-rs/utils/time",
+          "link_feature": "timestamp-format"
+        }
+      ],
+      "raw_abi_gate": "test_timestamp_format_abi.py",
+      "abi_contract": "hia/timestamp_format.buffer_contract.json",
+      "source_revision": "6254326c8a1f8a3a65604dc72c5677b7975dee22",
+      "source_git_blob": "6163f0ecdc250d0f4f90c11c56da7e27c3d7b8db",
+      "source_sha256": "52b7e60d48d88ca4bdbcab0df09775d6fb2e16564adaa8360edfd3bf756c01af",
+      "authored_from_revision": "faeaaa0a547b3cbaa9962f65a6d2649db497f6ae",
+      "historical_qualification_transferred": false
+    },
+    {
+      "module": "timestamp_calendar",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/timestamp_calendar.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "codex_utils_time::Timestamp::from_ymd_hms -> one typed timestamp_calendar call for every request, including calendar absence",
+      "consumer_packages": [
+        {
+          "package": "codex-utils-time",
+          "path": "codex-rs/utils/time",
+          "link_feature": "timestamp-calendar"
+        }
+      ],
+      "raw_abi_gate": "test_timestamp_calendar_abi.py",
+      "abi_contract": "hia/timestamp_calendar.buffer_contract.json",
+      "source_revision": "6254326c8a1f8a3a65604dc72c5677b7975dee22",
+      "source_git_blob": "624913fb03af202148d6e779e37f3de21fc260b7",
+      "source_sha256": "66fa1358cacafcbff22ca7c7c1d68197f1762180981a98a182678be0fc542a5e",
+      "authored_from_revision": "faeaaa0a547b3cbaa9962f65a6d2649db497f6ae",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

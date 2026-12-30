@@ -18,7 +18,11 @@ use pretty_assertions::assert_eq;
 
 use crate::AdoptSpec;
 use crate::Adoption;
+use crate::AgentCommand;
+use crate::AgentRelease;
 use crate::ManagedProcess;
+use crate::MatrixAdoptSpec;
+use crate::MatrixSpawnSpec;
 use crate::ProcessDriver;
 use crate::ProcessDriverError;
 use crate::ProcessExit;
@@ -58,6 +62,7 @@ struct Calls {
     healthy: bool,
     exit: Option<ProcessExit>,
     delivered_exit: bool,
+    pending_exit_logs: usize,
 }
 
 struct Process(Arc<Mutex<Calls>>);
@@ -76,8 +81,13 @@ impl ManagedProcess for Process {
             ));
         }
         let state = if let Some(exit) = calls.exit {
-            calls.delivered_exit = true;
-            ProcessState::Exited(exit)
+            if calls.pending_exit_logs != 0 {
+                calls.pending_exit_logs -= 1;
+                ProcessState::ExitedPendingLogs(exit)
+            } else {
+                calls.delivered_exit = true;
+                ProcessState::Exited(exit)
+            }
         } else {
             ProcessState::Running {
                 healthy: calls.healthy,
@@ -127,7 +137,13 @@ impl Drop for Process {
     }
 }
 
-struct Driver;
+#[derive(Default)]
+struct Driver {
+    matrix_calls: Option<Arc<Mutex<Calls>>>,
+    matrix_identity: Option<ProcessIdentity>,
+    matrix_spawns: usize,
+    matrix_adoptions: usize,
+}
 
 impl ProcessDriver for Driver {
     type Process = Process;
@@ -138,6 +154,40 @@ impl ProcessDriver for Driver {
 
     fn adopt(&mut self, _spec: &AdoptSpec) -> Result<Adoption<Process>, ProcessDriverError> {
         Err(ProcessDriverError::new("unexpected second adoption"))
+    }
+
+    fn spawn_matrixd(
+        &mut self,
+        _spec: &MatrixSpawnSpec,
+    ) -> Result<SpawnedProcess<Process>, ProcessDriverError> {
+        self.matrix_spawns += 1;
+        let calls = self
+            .matrix_calls
+            .as_ref()
+            .ok_or_else(|| ProcessDriverError::new("unexpected Matrix spawn"))?;
+        let identity = self
+            .matrix_identity
+            .clone()
+            .ok_or_else(|| ProcessDriverError::new("missing constructed Matrix identity"))?;
+        Ok(SpawnedProcess {
+            identity,
+            process: Process(Arc::clone(calls)),
+        })
+    }
+
+    fn adopt_matrixd(
+        &mut self,
+        spec: &MatrixAdoptSpec,
+    ) -> Result<Adoption<Process>, ProcessDriverError> {
+        self.matrix_adoptions += 1;
+        let calls = self
+            .matrix_calls
+            .as_ref()
+            .ok_or_else(|| ProcessDriverError::new("unexpected Matrix adoption"))?;
+        if self.matrix_identity.as_ref() != Some(&spec.identity) {
+            return Err(ProcessDriverError::new("Matrix adoption identity differs"));
+        }
+        Ok(Adoption::Adopted(Process(Arc::clone(calls))))
     }
 }
 
@@ -168,7 +218,7 @@ impl Fixture {
         let now = Instant::now();
         let config = SupervisorConfig::local_default();
         let (supervisor, report) =
-            Supervisor::recover(registry.clone(), Driver, config.clone(), now)?;
+            Supervisor::recover(registry.clone(), Driver::default(), config.clone(), now)?;
         assert!(report.faults.is_empty());
         let stopped = registry.load()?.agents[&agent].lifecycle.generation;
         let starting =
@@ -232,6 +282,72 @@ impl Fixture {
             lease,
             calls,
         })
+    }
+
+    fn prepare_companion_creation(&mut self) -> Result<()> {
+        let layout = self.registry.layout().agent(&self.agent);
+        remove_matrix_lease(layout.matrixd_process_lease(), &self.lease)?;
+        // Retire the fixture's initial constructed handle before creating the
+        // independently counted handle used by spawn/adoption regressions.
+        self.slot.matrix.runtime = None;
+        self.calls = Arc::new(Mutex::new(Calls {
+            healthy: true,
+            ..Calls::default()
+        }));
+        self.supervisor.driver = Driver {
+            matrix_calls: Some(Arc::clone(&self.calls)),
+            matrix_identity: Some(self.lease.identity.clone()),
+            ..Driver::default()
+        };
+        let binding = serde_json::json!({
+            "schema_version": 1,
+            "agent_id": self.agent,
+            "revision": 1,
+            "homeserver": "https://matrix.example.test",
+            "expected_mxid": format!("@{}:example.test", &self.agent.as_str()[..8]),
+            "expected_device_id": "HEPTA1",
+            "allowed_rooms": ["!room:example.test"],
+            "allowed_senders": ["@operator:example.test"],
+            "require_explicit_mention": true
+        });
+        std::fs::write(
+            layout.matrix_public_binding(),
+            serde_json::to_vec(&binding)?,
+        )?;
+        let record = self.supervisor.record(&self.agent)?;
+        let binding = super::load_binding(&record, &self.agent)?.expect("public binding");
+        self.lease.binding_digest = codex_hepta_matrix_protocol::matrix_binding_digest(&binding)?;
+        let command = AgentCommand::new(std::env::current_exe()?.canonicalize()?, Vec::new())?;
+        self.slot.active_release = Some(AgentRelease::with_matrixd(
+            self.lease.release_id.as_str(),
+            command.clone(),
+            command,
+        )?);
+        self.slot.matrix.configured = true;
+        Ok(())
+    }
+
+    fn fail_publication_with_rejected_kill(&mut self, point: &str) {
+        self.calls.lock().expect("calls").kill_failures = 1;
+        crate::durability::with_qualification_fault(point, std::io::ErrorKind::Other, || {
+            self.supervisor
+                .start_matrix_companion(&self.agent, &mut self.slot, self.now);
+        });
+    }
+
+    fn owned_lease(&self) -> MatrixProcessLease {
+        let runtime = self.slot.matrix.runtime.as_ref().expect("retained owner");
+        MatrixProcessLease {
+            schema_version: MATRIX_PROCESS_LEASE_SCHEMA_VERSION,
+            agent_id: self.agent.clone(),
+            attached_agent_generation: runtime.attached_agent_generation,
+            release_id: runtime.release_id.clone(),
+            binding_revision: runtime.binding_revision,
+            binding_digest: runtime.binding_digest.clone(),
+            process_incarnation: runtime.process_incarnation.clone(),
+            plane_epoch: runtime.plane_epoch,
+            identity: runtime.identity.clone(),
+        }
     }
 
     fn tick(&mut self, now: Instant) -> Result<(), SupervisorError> {
@@ -509,3 +625,6 @@ fn matrix_exit_cleanup_retains_one_terminal_observation_and_strict_lease_identit
     }
     Ok(())
 }
+
+#[path = "matrix_start_recovery_tests.rs"]
+mod start_recovery_tests;

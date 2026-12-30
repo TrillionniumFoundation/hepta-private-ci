@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run Codespell unchanged and account for exact reviewed historical diagnostics."""
+"""Verify historical diagnostics and the current full-repository Codespell scan."""
 
 import argparse
 from collections import Counter
@@ -10,6 +10,7 @@ import re
 import stat
 import subprocess
 import sys
+import tempfile
 
 LEDGER_DIGEST = "aa6cbe13daffea32abf024e84af559e68ce47375aa73d6ec2dffbe24aa6e1dc8"
 ADDENDUM_PATH = "scripts/codespell_frozen_evidence_addendum.json"
@@ -26,6 +27,12 @@ FROZEN_NAMES = {
 SCANNER_VERSION = "2.4.3"
 CONFIG_BLOB = "a5ead6554ef995d6561ec33f8c064f4473b72462"
 IGNORE_BLOB = "0da447f000de188776a33e770c2d2d77b37f97ee"
+REVIEWED_CONFIG_PATH = "scripts/codespell_reviewed/.codespellrc"
+REVIEWED_IGNORE_PATH = "scripts/codespell_reviewed/.codespellignore"
+CURRENT_REVIEW_PATH = "scripts/codespell_current_scan_review.json"
+CURRENT_REVIEW_DIGEST = (
+    "c7d4a64b80d4553dec719d053775b41f722e705fb22f89f2109fd284c7d769f8"
+)
 SKIP = (
     "./.git,"
     "./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,"
@@ -147,6 +154,90 @@ def actual_blob(root, path):
     if indexed != worktree or not HEX40.fullmatch(worktree):
         raise ValueError(f"index and worktree bytes differ: {path}")
     return worktree
+
+
+def load_current_review(data, expected_digest):
+    """Bind the current scan to exact source, configuration and diagnostic bytes."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("current scan review changed")
+    review = json.loads(data)
+    if (
+        review.get("schema") != 1
+        or review.get("review_state") != "task-authorized-current-scan-review"
+        or review.get("scanner_version") != SCANNER_VERSION
+    ):
+        raise ValueError("unreviewed current scan or scanner identity")
+    configuration = review["configuration"]
+    if set(configuration) != {
+        ".codespellrc",
+        ".codespellignore",
+        ".codespell-exclude-lines",
+    } or any(
+        not isinstance(blob, str) or not HEX40.fullmatch(blob)
+        for blob in configuration.values()
+    ):
+        raise ValueError("incomplete current scanner configuration")
+    files = dict(configuration)
+    expected = Counter()
+    paths = set()
+    for entry in review["entries"]:
+        path = canonical_path(entry["path"])
+        blob = entry["blob"]
+        if (
+            path in files
+            or not isinstance(blob, str)
+            or not HEX40.fullmatch(blob)
+            or entry.get("review_basis")
+            not in {
+                "preserved binary evidence",
+                "encoded source payload",
+                "mathematical identifier or published author address",
+            }
+            or not entry["diagnostics"]
+        ):
+            raise ValueError("duplicate or invalid current review file")
+        files[path] = blob
+        paths.add(path)
+        for item in entry["diagnostics"]:
+            line, digest, count = (
+                item["line"],
+                item["diagnostic_sha256"],
+                item["count"],
+            )
+            key = (path, line, digest)
+            if (
+                type(line) is not int
+                or line < 1
+                or not isinstance(digest, str)
+                or not HEX64.fullmatch(digest)
+                or type(count) is not int
+                or count < 1
+                or key in expected
+            ):
+                raise ValueError("invalid or duplicate current diagnostic")
+            expected[key] = count
+    if len(paths) != 14 or sum(expected.values()) != 111:
+        raise ValueError("current review scope must remain 14 files and 111 findings")
+    warnings = Counter()
+    for entry in review["existing_encoding_warnings"]:
+        path = canonical_path(entry["path"])
+        blob = entry["blob"]
+        if (
+            path in warnings
+            or (path in files and files[path] != blob)
+            or not isinstance(blob, str)
+            or not HEX40.fullmatch(blob)
+            or entry["from_encoding"] != "utf-8"
+            or entry["to_encoding"] != "iso-8859-1"
+            or type(entry["count"]) is not int
+            or entry["count"] != 1
+        ):
+            raise ValueError("invalid current scanner warning")
+        files[path] = blob
+        warnings[path] = 1
+    if len(warnings) != 3:
+        raise ValueError("current encoding fallback scope changed")
+    return files, expected, warnings
 
 
 def load_frozen_addendum(data, expected_digest):
@@ -331,15 +422,60 @@ def main():
         if files.keys() & frozen_files.keys():
             raise ValueError("frozen addendum overlaps the original reviewed ledger")
         files.update(frozen_files)
+        historical_inputs = sorted(files)
+        files.update(
+            {REVIEWED_CONFIG_PATH: CONFIG_BLOB, REVIEWED_IGNORE_PATH: IGNORE_BLOB}
+        )
+        current_path = root / CURRENT_REVIEW_PATH
+        current_files, current_expected, current_warnings = load_current_review(
+            current_path.read_bytes(), CURRENT_REVIEW_DIGEST
+        )
+        current_blob = actual_blob(root, CURRENT_REVIEW_PATH)
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
-        files.update({".codespellrc": CONFIG_BLOB, ".codespellignore": IGNORE_BLOB})
         verify_files(root, files)
+        verify_files(root, current_files)
         verify_frozen_bindings(root, addendum)
         version = subprocess.check_output([*scanner, "--version"], text=True)
         if version.strip() != SCANNER_VERSION:
             raise ValueError("scanner version changed")
+        # The original configuration predates the current exact-line exclusions.
+        # Override that later option with an empty list while replaying the exact
+        # original inputs. Both original configuration files remain byte-bound.
+        with tempfile.TemporaryDirectory(prefix="hepta-codespell-reviewed-") as tmp:
+            historical_config = Path(tmp) / "reviewed.ini"
+            historical_config.write_bytes(
+                (root / REVIEWED_CONFIG_PATH).read_bytes() + b"\nexclude-file = ,\n"
+            )
+            historical_run = subprocess.run(
+                [
+                    *scanner,
+                    "--config",
+                    str(historical_config),
+                    "--count",
+                    "--ignore-words",
+                    str(root / REVIEWED_IGNORE_PATH),
+                    "--skip",
+                    SKIP,
+                    *historical_inputs,
+                ],
+                cwd=root,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="strict",
+                check=False,
+            )
+        sys.stdout.write(historical_run.stdout)
+        sys.stderr.write(historical_run.stderr)
+        historical_findings = parse_output(
+            historical_run.stdout,
+            historical_run.stderr,
+            historical_run.returncode,
+            warnings,
+        )
+        verify_reviewed_findings(historical_findings, expected, frozen_expected)
         run = subprocess.run(
             [
                 *scanner,
@@ -359,21 +495,30 @@ def main():
         # Preserve the scanner diagnostics and warnings in the normal job output.
         sys.stdout.write(run.stdout)
         sys.stderr.write(run.stderr)
-        findings = parse_output(run.stdout, run.stderr, run.returncode, warnings)
+        findings = parse_output(
+            run.stdout, run.stderr, run.returncode, current_warnings
+        )
         if actual_blob(root, "scripts/codespell_evidence_ledger.json") != ledger_blob:
             raise ValueError("reviewed ledger changed during scan")
         if actual_blob(root, ADDENDUM_PATH) != addendum_blob:
             raise ValueError("frozen evidence addendum changed during scan")
+        if actual_blob(root, CURRENT_REVIEW_PATH) != current_blob:
+            raise ValueError("current scan review changed during scan")
         verify_files(root, files)
+        verify_files(root, current_files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
         load_frozen_addendum(addendum_path.read_bytes(), ADDENDUM_DIGEST)
+        load_current_review(current_path.read_bytes(), CURRENT_REVIEW_DIGEST)
         verify_frozen_bindings(root, addendum)
-        verify_reviewed_findings(findings, expected, frozen_expected)
+        verify_findings(findings, current_expected)
         print(
-            "All 220 reviewed diagnostics match the exact "
-            "path, bytes, line, token, suggestion and count ledger. "
-            "The separate 4 frozen publication diagnostics also match their "
-            "exact source, freeze and manifest bindings. "
+            "The original 220 diagnostics and 16 encoding warnings match their "
+            "original source, configuration and ignore-file bytes. "
+            "The separate 4 frozen publication diagnostics match their "
+            "source, freeze and manifest bindings. "
+            "The current full-repository scan matches exactly 111 diagnostics "
+            "and 3 encoding warnings, with all configuration and exact-line "
+            "exclusions bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."
         )
         return 0

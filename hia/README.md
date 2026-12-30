@@ -431,8 +431,9 @@ to the actual v6 build. The common Bazel build-helper group includes the new
 Rust helper at compile time as well as the builder's runtime inputs.
 
 The selected pure and closed FD shared paths no longer execute GNU ld. B0
-seed creation remains an explicit GNU linking boundary. The fd_sync adapter
-still uses GNU as, and general ELF/multiobject linkage is unsupported. Python
+seed creation remains an explicit GNU linking boundary. With native ELF naming
+selected, HIA emits the fd_sync adapter; unselected adapter routes retain GNU as.
+General ELF/multiobject linkage remains unsupported. Python
 still owns selection/custody,
 bounded input/output transport, process supervision and JSON receipts. It also
 copies the already admitted auxiliary object's text unchanged into a flat

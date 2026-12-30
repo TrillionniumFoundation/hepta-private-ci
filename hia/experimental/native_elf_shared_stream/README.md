@@ -59,8 +59,9 @@ linker to emit both SysV and GNU hash tables by default. Whole-file equality
 remains required; no section is stripped or ignored during comparison.
 
 The compiler's B0 seed and auxiliary bootstrap remain separate boundaries.
-The `fd_sync` adapter still uses GNU `as`; this change replaces FD shared
-linking, not that assembler boundary. This change does not modify the locked compiler checkout
+Native ELF naming emits the `fd_sync` adapter when selected; unselected
+adapter routes retain GNU `as`. FD shared linking remains an independent
+selection. This change does not modify the locked compiler checkout
 or claim that every GNU version has been qualified.
 
 ## Closed FD two-object profile

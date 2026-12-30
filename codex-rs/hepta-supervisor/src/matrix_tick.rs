@@ -118,17 +118,22 @@ impl<D: ProcessDriver> Supervisor<D> {
         if !exact_agent {
             runtime.fenced = true;
         }
-        if runtime.fenced && !matches!(runtime.phase, MatrixRuntimePhase::Killing) {
-            runtime
-                .process
-                .kill()
-                .map_err(|error| driver_error(agent_id, error))?;
-            runtime.phase = MatrixRuntimePhase::Killing;
-            slot.event(
-                runtime.attached_agent_generation,
-                SupervisorEventKind::MatrixKillRequested,
-            );
-        }
+        let termination_fault =
+            if runtime.fenced && !matches!(runtime.phase, MatrixRuntimePhase::Killing) {
+                match runtime.process.kill() {
+                    Ok(()) => {
+                        runtime.phase = MatrixRuntimePhase::Killing;
+                        slot.event(
+                            runtime.attached_agent_generation,
+                            SupervisorEventKind::MatrixKillRequested,
+                        );
+                        None
+                    }
+                    Err(error) => Some(driver_error(agent_id, error)),
+                }
+            } else {
+                None
+            };
         let observation = runtime
             .process
             .poll(self.config.driver_poll_batch)
@@ -142,6 +147,10 @@ impl<D: ProcessDriver> Supervisor<D> {
             slot.logs.push(log);
         }
         if matches!(&observation.state, ProcessState::ExitedPendingLogs(_)) {
+            // The OS exit is already known. Await bounded log capture without
+            // another termination request, including after a failed signal.
+            runtime.fenced = true;
+            runtime.phase = MatrixRuntimePhase::Killing;
             return Ok(MatrixTickOutcome::Keep);
         }
         if let ProcessState::Exited(exit) = observation.state {
@@ -153,6 +162,12 @@ impl<D: ProcessDriver> Supervisor<D> {
         let ProcessState::Running { healthy, .. } = observation.state else {
             unreachable!("Matrix exited state returned above")
         };
+        // A rejected signal may mean the process already exited. A terminal
+        // observation closes ownership; only a still-running process requires
+        // retrying the failed termination on a later tick.
+        if let Some(error) = termination_fault {
+            return Err(error);
+        }
         if runtime.fenced {
             return Ok(MatrixTickOutcome::Keep);
         }

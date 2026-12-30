@@ -129,6 +129,10 @@ jobs:
             runner: macos-15
           - name: Windows
             runner: windows-latest
+    env:
+      GIT_CONFIG_COUNT: ${{ startsWith(matrix.runner, 'windows') && '1' || '0' }}
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: "true"
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -178,6 +182,9 @@ jobs:
       run:
         working-directory: codex-rs
     env:
+      GIT_CONFIG_COUNT: ${{ startsWith(matrix.runner, 'windows') && '1' || '0' }}
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: "true"
       # Speed up repeated builds across CI runs by caching compiled objects, except on
       # arm64 macOS runners cross-targeting x86_64 where ring/cc-rs can produce
       # mixed-architecture archives under sccache.
