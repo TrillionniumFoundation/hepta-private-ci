@@ -1,0 +1,23 @@
+hia-asm.v1 hepta.hia.program.v7 ndu_generation_admission_v1
+fn admit_generation(request_mask:u64,available_mask:u64,cost:u64,remaining_budget:u64,expected_revision:u64,current_revision:u64) -> (u64) effects() entry(entry)
+block entry(request_mask:u64,available_mask:u64,cost:u64,remaining_budget:u64,expected_revision:u64,current_revision:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  mask_limit:u64 = const() {"value":15}
+  request_bounded:bool = compare.le(request_mask,mask_limit)
+  available_bounded:bool = compare.le(available_mask,mask_limit)
+  request_nonempty:bool = compare.gt(request_mask,zero)
+  available_requested:u64 = bit.and(request_mask,available_mask)
+  requested_available:bool = compare.eq(available_requested,request_mask)
+  cost_positive:bool = compare.gt(cost,zero)
+  affordable:bool = compare.le(cost,remaining_budget)
+  revision_equal:bool = compare.eq(expected_revision,current_revision)
+  admit_1:bool = bool.and(request_bounded,available_bounded)
+  admit_2:bool = bool.and(admit_1,request_nonempty)
+  admit_3:bool = bool.and(admit_2,requested_available)
+  admit_4:bool = bool.and(admit_3,cost_positive)
+  admit_5:bool = bool.and(admit_4,affordable)
+  admit_6:bool = bool.and(admit_5,revision_equal)
+  admission:u64 = select(admit_6,one,zero)
+  ret(admission)
+end

@@ -1,0 +1,21 @@
+{
+  "authoritative_state": "failed",
+  "correction": "Remove only that invocation from the parent-source list; all eight active source texts and original eight parent identities unchanged.",
+  "exit_code": 1,
+  "original_error": "Traceback (most recent call last):\n  File \"<string>\", line 18, in <module>\n    if len(p[\"files\"])!=8 or len(old)!=8:raise ValueError(\"eight active and eight parent transport files\")\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: eight active and eight parent transport files\n",
+  "original_job_id": "1a2c69157e8-49c7-20f40",
+  "original_parent_list": [
+    "BUILD_CONFIG_V1.json",
+    "BUILD_RUN.py",
+    "RUN_SELECTOR.py",
+    "retention_io.py",
+    "public_paths.py",
+    "baseline_setup_supervisor_v1.py",
+    "TRANSPORT_PROTOCOL_V1_ZH.md",
+    "ROG_INVOCATION_V1.json",
+    "PROFILE_COMPATIBILITY.json"
+  ],
+  "reason": "Source preparation payload included final_binding_v1/ROG_INVOCATION_V1.json as a ninth parent; the expected-eight guard rejected before creating the candidate directory.",
+  "schema": "hepta.copy-catalog-transport-preparation-history.v1",
+  "scientific_calls": 0
+}

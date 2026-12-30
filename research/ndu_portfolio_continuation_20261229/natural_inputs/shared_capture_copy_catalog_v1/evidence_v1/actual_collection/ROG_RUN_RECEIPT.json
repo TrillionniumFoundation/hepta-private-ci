@@ -1,0 +1,104 @@
+{
+  "actual_resources_after": {
+    "affinity": [
+      0
+    ],
+    "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2c69eb8f4-49c7-21210.service",
+    "cpu_max": "100000 100000",
+    "cpu_quota_exact_one_cpu": true,
+    "memory_max": "2147483648",
+    "own_pid_present": true,
+    "per_file_fsize": [
+      268435456,
+      268435456
+    ],
+    "per_process_as": [
+      17179869184,
+      17179869184
+    ],
+    "pid": 374695
+  },
+  "actual_resources_before": {
+    "affinity": [
+      0
+    ],
+    "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2c69eb8f4-49c7-21210.service",
+    "cpu_max": "100000 100000",
+    "cpu_quota_exact_one_cpu": true,
+    "memory_max": "2147483648",
+    "own_pid_present": true,
+    "per_file_fsize": [
+      268435456,
+      268435456
+    ],
+    "per_process_as": [
+      17179869184,
+      17179869184
+    ],
+    "pid": 374695
+  },
+  "authoritative": {
+    "exit_code": 0,
+    "output_complete": true,
+    "state": "succeeded",
+    "timed_out": false
+  },
+  "driver_original": {
+    "bytes": 47061,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/shared_capture_copy_catalog_actual_rog_v1/RUN_RECEIPT.json",
+    "sha256": "9abcfb544e891e2953f676d36a9f370a41e89e82184dd2372e1ce6a75c276a66"
+  },
+  "full_private_status_retained_separately": true,
+  "job": {
+    "host": "rog",
+    "id": "1a2c69eb8f4-49c7-21210"
+  },
+  "no_second_scientific_execution": true,
+  "requested_resources": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "nice": 10,
+    "timeout_seconds": 900
+  },
+  "run_freeze": {
+    "bytes": 78392,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_copy_catalog_transport_source_v1/bundle_v1/RUN_FREEZE_V1.json",
+    "sha256": "0cd1b6580c1f38b79e65382e60f0776670b2db2936bced4bf55711db21cbdd33"
+  },
+  "schema": "hepta.copy-catalog-authoritative-run-receipt.v1",
+  "stable_key": "ndu-shared-capture-copy-catalog-actual-rog-ca8ebade3ce1-v2",
+  "supervisor": {
+    "adopted_descendants": [],
+    "affinity": [
+      0
+    ],
+    "all_reaped": [
+      {
+        "pid": 374729,
+        "returncode": 0
+      }
+    ],
+    "cleanup": {
+      "complete": true,
+      "killed_pids": [],
+      "seconds": 9.31799877434969e-06
+    },
+    "complete_tree_quiescent": true,
+    "error": null,
+    "leader_left_descendants": false,
+    "passed": true,
+    "per_process_rlimit_as": [
+      17179869184,
+      17179869184
+    ],
+    "schema": "hepta.completion-scientific-supervision.v1",
+    "scientific_deadline_seconds": 600,
+    "scientific_exit_code": 0,
+    "scientific_leader_pid": 374729,
+    "scientific_seconds": 84.4344015300012,
+    "scientific_timeout": false,
+    "subreaper_readback": true,
+    "supervisor_pid": 374727,
+    "whole_tree_memory_enforcement": "requires separate authoritative runtime receipt"
+  }
+}
