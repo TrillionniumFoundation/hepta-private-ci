@@ -47,14 +47,21 @@ pub fn parse_skill_frontmatter_metadata(
 ) -> Result<ParsedSkillFrontmatter, SkillParseError> {
     let frontmatter = extract_frontmatter(contents).ok_or(SkillParseError::MissingFrontmatter)?;
 
-    let parsed: SkillFrontmatter = match codex_utils_yaml::from_str(&frontmatter) {
+    let parsed: SkillFrontmatter = match codex_utils_yaml::from_str_untrusted(&frontmatter) {
         Ok(parsed) => Ok(parsed),
+        // Preserve the original typed error for valid YAML and non-parser failures.
+        Err(original_error)
+            if !codex_utils_yaml::validate_untrusted(&frontmatter)
+                .is_err_and(|error| codex_utils_yaml::is_parser_error(&error)) =>
+        {
+            Err(original_error)
+        }
         Err(original_error) => match repair_frontmatter_scalar_fields(&frontmatter) {
             // Some third-party skills use prose like `description: Build for AWS: ECS`
             // or `argument-hint: <duration: e.g. 7d>`. Keep the repair line-oriented
             // so unrelated invalid YAML still surfaces.
             Some(repaired_frontmatter) => {
-                codex_utils_yaml::from_str(&repaired_frontmatter).map_err(|_| original_error)
+                codex_utils_yaml::from_str_untrusted(&repaired_frontmatter).map_err(|_| original_error)
             }
             None => Err(original_error),
         },
@@ -150,7 +157,21 @@ fn repair_frontmatter_scalar_fields(frontmatter: &str) -> Option<String> {
             repaired_lines.push(line.to_string());
             continue;
         }
-        if matches!(first_char, '\'' | '"') {
+        // Keep explicit node properties visible to the strict metadata parser.
+        // Quoting a tag or anchor here would turn it into ordinary trusted text.
+        if matches!(first_char, '\'' | '"' | '!' | '&') {
+            repaired_lines.push(line.to_string());
+            continue;
+        }
+        // A valid collection must retain its structure. Only malformed flow-like
+        // prose without node properties keeps the legacy quoting repair. The
+        // explicit property check also covers a parser error before a later tag.
+        if matches!(first_char, '[' | '{')
+            && (scalar.contains('!')
+                || scalar.contains('&')
+                || !codex_utils_yaml::validate_untrusted(scalar)
+                    .is_err_and(|error| codex_utils_yaml::is_parser_error(&error)))
+        {
             repaired_lines.push(line.to_string());
             continue;
         }

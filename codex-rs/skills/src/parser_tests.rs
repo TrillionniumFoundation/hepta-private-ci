@@ -149,3 +149,82 @@ fn safe_yaml_compat_fails_closed_on_duplicate_security_relevant_metadata() {
         "duplicate Skill description must not shadow its preceding value",
     );
 }
+
+#[test]
+fn rejects_unsupported_yaml_tags_in_skill_frontmatter() {
+    for source in [
+        "---\nname: !secret delegated\ndescription: Review\n---\n",
+        "---\nname: reviewer\ndescription: !secret instructions\n---\n",
+        "---\nname: reviewer\ndescription: Review\nmetadata:\n  short-description: !secret hidden\n---\n",
+    ] {
+        let error = parse_skill_frontmatter_metadata(source, || "fallback".to_string())
+            .expect_err("custom YAML tags must not become trusted skill metadata");
+        assert!(
+            matches!(error, super::SkillParseError::InvalidYaml(_)),
+            "{source}"
+        );
+    }
+}
+
+#[test]
+fn frontmatter_repair_does_not_quote_application_tags_or_anchors() {
+    for description in [
+        "!secret Build for AWS: ECS",
+        "&instructions !secret Build for AWS: ECS",
+    ] {
+        let source = format!("---\nname: reviewer\ndescription: {description}\n---\n");
+        let error = parse_skill_frontmatter_metadata(&source, || "fallback".to_string())
+            .expect_err("repair must preserve explicit YAML node properties");
+        assert!(matches!(error, super::SkillParseError::InvalidYaml(_)), "{source}");
+    }
+    let literal = parse_skill_frontmatter_metadata(
+        "---\nname: reviewer\ndescription: '!secret Build for AWS: ECS'\n---\n",
+        || "fallback".to_string(),
+    )
+    .expect("quoted text is not a YAML tag");
+    assert_eq!(literal.description, "!secret Build for AWS: ECS");
+}
+
+#[test]
+fn frontmatter_repair_preserves_flow_structure_and_original_rejection() {
+    for frontmatter in [
+        "name: reviewer\ndescription: [!secret key: value]",
+        "name: reviewer\ndescription: Review\nextra: [!secret key: value]",
+        "name: reviewer\ndescription: AWS: ECS\nextra: [!secret key: value]",
+        "name: reviewer\nargument-hint: <duration: e.g. 7d>\ndescription: [!secret key: value]",
+        "name: reviewer\ndescription: AWS: ECS\nextra: {outer: !secret hidden}",
+        "name: reviewer\ndescription: AWS: ECS\nextra: [{key: first, key: second}, !secret key: value]",
+        "name: reviewer\ndescription: AWS: ECS\nextra: [@broken, !secret key: value]",
+        "name: reviewer\ndescription: AWS: ECS\nextra: [@broken, &hidden !secret key: value]",
+        "name: reviewer\ndescription: [key: value]",
+        "name: reviewer\nargument-hint: <duration: e.g. 7d>\ndescription: [key: value]",
+    ] {
+        let original_error = codex_utils_yaml::from_str_untrusted::<super::SkillFrontmatter>(
+            frontmatter,
+        )
+        .expect_err("original metadata must be rejected");
+        let source = format!("---\n{frontmatter}\n---\n");
+        let error = parse_skill_frontmatter_metadata(&source, || "fallback".to_string())
+            .expect_err("prose repair must not turn a rejected collection into trusted text");
+        let super::SkillParseError::InvalidYaml(error) = error else {
+            panic!("expected the original YAML error");
+        };
+        assert_eq!(error.to_string(), original_error.to_string(), "{frontmatter}");
+    }
+}
+
+#[test]
+fn prose_repair_keeps_literal_flow_values_and_legacy_invalid_flow_text() {
+    let frontmatter = "name: reviewer\ndescription: AWS: ECS\nextra: ['!secret key: value']\ntags: [next,@supabase/ssr]";
+    let repaired = super::repair_frontmatter_scalar_fields(frontmatter)
+        .expect("the ordinary prose requires quoting");
+    assert!(repaired.contains("extra: ['!secret key: value']"));
+    assert!(repaired.contains("tags: '[next,@supabase/ssr]'"));
+    let parsed = parse_skill_frontmatter_metadata(
+        &format!("---\n{frontmatter}\n---\n"),
+        || "fallback".to_string(),
+    )
+    .expect("literal tag text is not a YAML node property");
+    assert_eq!(parsed.name, "reviewer");
+    assert_eq!(parsed.description, "AWS: ECS");
+}
