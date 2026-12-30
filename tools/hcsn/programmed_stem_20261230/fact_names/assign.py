@@ -1,5 +1,5 @@
 """Direct sparse hypotheses on a sorted lexicon of public question terms."""
-import sys,json,random
+import sys,json,random,tempfile
 from pathlib import Path
 from collections import Counter,defaultdict
 D=Path(__file__).resolve().parent
