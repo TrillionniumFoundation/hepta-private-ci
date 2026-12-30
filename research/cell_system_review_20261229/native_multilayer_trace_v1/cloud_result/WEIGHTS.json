@@ -1,0 +1,402 @@
+{
+  "config": {
+    "bias": true,
+    "dt_max": 1.0,
+    "dt_min": 0.05,
+    "heads": {
+      "audit_logits": {
+        "dim": 3,
+        "kind": "ce"
+      },
+      "audit_regression": {
+        "dim": 1,
+        "kind": "mse"
+      }
+    },
+    "initial_boundary": 0.5,
+    "initial_ready": 0.5,
+    "input_dim": 4,
+    "layers": 2,
+    "residual_scale": null,
+    "rms_eps": 1e-06,
+    "scan_mode": "sequential",
+    "vocab_size": 8192,
+    "width": 4
+  },
+  "config_float64": {
+    "dt_max": {
+      "bytes": 8,
+      "dtype": "float64",
+      "finite": true,
+      "python_hex": "0x1.0000000000000p+0",
+      "raw_file": "tensor_bytes/config/dt_max.bin",
+      "raw_little_endian_hex": "000000000000f03f",
+      "sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712",
+      "shape": []
+    },
+    "dt_min": {
+      "bytes": 8,
+      "dtype": "float64",
+      "finite": true,
+      "python_hex": "0x1.999999999999ap-5",
+      "raw_file": "tensor_bytes/config/dt_min.bin",
+      "raw_little_endian_hex": "9a9999999999a93f",
+      "sha256": "7f925b2036e92fe2f1f0697c3aedfff74d719c1ee2cb6b739d7c30484e75972c",
+      "shape": []
+    },
+    "effective_residual_scale": {
+      "bytes": 8,
+      "dtype": "float64",
+      "finite": true,
+      "python_hex": "0x1.6a09e667f3bcdp-1",
+      "raw_file": "tensor_bytes/config/effective_residual_scale.bin",
+      "raw_little_endian_hex": "cd3b7f669ea0e63f",
+      "sha256": "0e9ede2409ce2a463b6130ca196885129f8d3d4302e5608f635ae87efef76712",
+      "shape": []
+    },
+    "initial_boundary": {
+      "bytes": 8,
+      "dtype": "float64",
+      "finite": true,
+      "python_hex": "0x1.0000000000000p-1",
+      "raw_file": "tensor_bytes/config/initial_boundary.bin",
+      "raw_little_endian_hex": "000000000000e03f",
+      "sha256": "4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed",
+      "shape": []
+    },
+    "initial_ready": {
+      "bytes": 8,
+      "dtype": "float64",
+      "finite": true,
+      "python_hex": "0x1.0000000000000p-1",
+      "raw_file": "tensor_bytes/config/initial_ready.bin",
+      "raw_little_endian_hex": "000000000000e03f",
+      "sha256": "4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed",
+      "shape": []
+    },
+    "rms_eps": {
+      "bytes": 8,
+      "dtype": "float64",
+      "finite": true,
+      "python_hex": "0x1.0c6f7a0b5ed8dp-20",
+      "raw_file": "tensor_bytes/config/rms_eps.bin",
+      "raw_little_endian_hex": "8dedb5a0f7c6b03e",
+      "sha256": "7b0355ed5a68124501a73561e1be6ccc44d9d9920beea11896f7f1dd926b2012",
+      "shape": []
+    }
+  },
+  "constants_float64": {
+    "BOUNDARY_RATE": {
+      "bytes": 8,
+      "dtype": "float64",
+      "finite": true,
+      "python_hex": "0x1.8000000000000p-1",
+      "raw_file": "tensor_bytes/constants/BOUNDARY_RATE.bin",
+      "raw_little_endian_hex": "000000000000e83f",
+      "sha256": "e4319a2d73934f7c5fcec97280687f50b66a4335ae57a4ae90f3920400c8f976",
+      "shape": []
+    },
+    "CALL_A": {
+      "bytes": 8,
+      "dtype": "float64",
+      "finite": true,
+      "python_hex": "0x1.843e15efdb939p-3",
+      "raw_file": "tensor_bytes/constants/CALL_A.bin",
+      "raw_little_endian_hex": "39b9fd5ee143c83f",
+      "sha256": "50d85356b26ed8f8a1764f91e723f90e8a39e76b8bfbf318f1c6f8354ee7644d",
+      "shape": []
+    },
+    "CALL_U": {
+      "bytes": 8,
+      "dtype": "float64",
+      "finite": true,
+      "python_hex": "0x1.0ec91c9518fedp-2",
+      "raw_file": "tensor_bytes/constants/CALL_U.bin",
+      "raw_little_endian_hex": "ed8f51c991ecd03f",
+      "sha256": "6af05364097fe81ce46504ffae999266616418c9e1837ef15592e1f4670a4d3b",
+      "shape": []
+    },
+    "CALL_W": {
+      "bytes": 8,
+      "dtype": "float64",
+      "finite": true,
+      "python_hex": "0x1.6132d75e4d1fdp-3",
+      "raw_file": "tensor_bytes/constants/CALL_W.bin",
+      "raw_little_endian_hex": "fdd1e4752d13c63f",
+      "sha256": "8f2fd043a9cc6066aebfb5c4984efc95110902729de590fdf52022f349b52501",
+      "shape": []
+    },
+    "CHANNEL_BIAS": {
+      "bytes": 8,
+      "dtype": "float64",
+      "finite": true,
+      "python_hex": "0x1.a666666666666p-1",
+      "raw_file": "tensor_bytes/constants/CHANNEL_BIAS.bin",
+      "raw_little_endian_hex": "666666666666ea3f",
+      "sha256": "6e728bc02738fba7e58099fa5e6cc481712eb1c9a50a207d0dbdba4c87908202",
+      "shape": []
+    }
+  },
+  "input_seed": 2026122902,
+  "model_seed": 2026122901,
+  "parameter_count": 200,
+  "source_sha256": {
+    "config_py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "model_py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+  },
+  "state_dict": {
+    "blocks.0.drive.bias": {
+      "bytes": 16,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.0.drive.bias.bin",
+      "raw_little_endian_hex": "0011953c6021b93ed4d4013ee05dbabe",
+      "sha256": "7e158ee547d9e11e57e6a0660e6ad4473864dc26a0e4995a4486499d23ff7061",
+      "shape": [
+        4
+      ]
+    },
+    "blocks.0.drive.weight": {
+      "bytes": 64,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.0.drive.weight.bin",
+      "raw_little_endian_hex": "cc7a15be901c22bd801cd1bb1071edbe8e01d3be24ebda3e4883f7be2cedf7be32edfdbe406820bdd81bfabd50285a3ed665f6be306df13e5888843ed6f0f3be",
+      "sha256": "52b1239d069dd486f2b6bc62825f4af91dd237911d07ceffd7767209114606e8",
+      "shape": [
+        4,
+        4
+      ]
+    },
+    "blocks.0.gate.bias": {
+      "bytes": 16,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.0.gate.bias.bin",
+      "raw_little_endian_hex": "6c619dbe9c91333e80dbcbbe50c7aabe",
+      "sha256": "9424157a703993947a12f221266664d0240f8cd8663d8e2dc64dc38a0decbd51",
+      "shape": [
+        4
+      ]
+    },
+    "blocks.0.gate.weight": {
+      "bytes": 64,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.0.gate.weight.bin",
+      "raw_little_endian_hex": "dca691be00fff43b9867a3bdd4f653be58e9183e4c0a50bef80bafbe24b5d2beeeeb97be08eca13e64d94cbe482dd9bdf8498cbde0849d3e8039f9bd10a166be",
+      "sha256": "132566ca4a60e6822c414288fed8fb0d1eedbd953557ebdbb3e4f00e73943107",
+      "shape": [
+        4,
+        4
+      ]
+    },
+    "blocks.0.out.bias": {
+      "bytes": 16,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.0.out.bias.bin",
+      "raw_little_endian_hex": "207cb13d5a8bfbbeb06bd9bd6862ef3d",
+      "sha256": "ebf2877ca53159c07a560315a4d3d697dadabd35fc199658216c1cc3b746ab4e",
+      "shape": [
+        4
+      ]
+    },
+    "blocks.0.out.weight": {
+      "bytes": 64,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.0.out.weight.bin",
+      "raw_little_endian_hex": "ece1653eb434b9be00f60d3ea8b81ebe78bf2fbed2c5f63ed05097be5811b0bdf881c03d0aedb2bed4ef16be00dd6dbb48d76ebe48e0a2be60f86b3d1454423e",
+      "sha256": "f60eaacbe1127843068fffafbc866ec48b5e42f54d38d04a6b68593ebe3b336e",
+      "shape": [
+        4,
+        4
+      ]
+    },
+    "blocks.0.time.bias": {
+      "bytes": 16,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.0.time.bias.bin",
+      "raw_little_endian_hex": "30fc1fbee68293bed8d4d73dc8b48d3e",
+      "sha256": "98b648161abf58c1576743e69faa80f140184ff195869eaa8b01ed2410cc9d9d",
+      "shape": [
+        4
+      ]
+    },
+    "blocks.0.time.weight": {
+      "bytes": 64,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.0.time.weight.bin",
+      "raw_little_endian_hex": "f8bd94bd801fba3d60f73ebdd05484bd2c75d2be7a35e6bea02ef13d408ad33e80b1113c2860dd3d68da423e18f9513e46f28fbed8e28ebde8adda3e5ccb73be",
+      "sha256": "9bc3e38e3f44d8aaebf71e5e1a5c93f2282daabefbbc53cefb6449d3531f94b4",
+      "shape": [
+        4,
+        4
+      ]
+    },
+    "blocks.1.drive.bias": {
+      "bytes": 16,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.1.drive.bias.bin",
+      "raw_little_endian_hex": "9c36223e1af3f1be40ffe2bcaaa8a7be",
+      "sha256": "dd11e1c76e0beee41114355b1c831c689e243dc0e319eba34a9aad96630b6c7b",
+      "shape": [
+        4
+      ]
+    },
+    "blocks.1.drive.weight": {
+      "bytes": 64,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.1.drive.weight.bin",
+      "raw_little_endian_hex": "8e43e9bec00b513cec11d23e8a14a93ef47e7abe0807283e7220f4be804a7a3ef89bdbbefa38f13e0040d73ee4d52a3e10ecfd3d3ea6f4be58dcce3d40e3abbd",
+      "sha256": "086d7096b9fa3199d17c97f93d8533ba2e08b793214d87c350618282b6c74108",
+      "shape": [
+        4,
+        4
+      ]
+    },
+    "blocks.1.gate.bias": {
+      "bytes": 16,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.1.gate.bias.bin",
+      "raw_little_endian_hex": "3038df3d0c67233ec045c9be941d2d3e",
+      "sha256": "0d4684a49f07ad3566e3ed6336523baad9010fdecb9d1c7858e893bdb7d520bf",
+      "shape": [
+        4
+      ]
+    },
+    "blocks.1.gate.weight": {
+      "bytes": 64,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.1.gate.weight.bin",
+      "raw_little_endian_hex": "8079bd3b204a313d68141f3ea21fbb3e8279ff3eaab1973eb0fdb83ef0b525bd8667dbbe460ea53e6ce6653e40d1983de40753be9c1f783e0065943d1206a5be",
+      "sha256": "7480092dc8ae13e4b18f2e345121d0bbdf5bc0bc52e89f79cb397e89d110b565",
+      "shape": [
+        4,
+        4
+      ]
+    },
+    "blocks.1.out.bias": {
+      "bytes": 16,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.1.out.bias.bin",
+      "raw_little_endian_hex": "ba4dbbbe266fe0bea08be0bc98669bbd",
+      "sha256": "526e7ad2b9715c9fb4e97d339d75d10a9b35f958e4a1289409bbf67c09da818f",
+      "shape": [
+        4
+      ]
+    },
+    "blocks.1.out.weight": {
+      "bytes": 64,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.1.out.weight.bin",
+      "raw_little_endian_hex": "a09fd63c2836813e00a6623cd8fdcc3e20cc56bda82902be4a98ecbe800de53bd0b08a3d00a0acbdbae3bbbe84d53f3e0c99ba3e6028a73cd42584bec871bf3e",
+      "sha256": "223e9c2b252c5cfdbe10fa1d122605a22160bd45775d5c869bc50577cc3dfd13",
+      "shape": [
+        4,
+        4
+      ]
+    },
+    "blocks.1.time.bias": {
+      "bytes": 16,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.1.time.bias.bin",
+      "raw_little_endian_hex": "02439fbef84e65beb01cd53e8c1eb83e",
+      "sha256": "1674645413d93fe1937de7e6b20db4ecc86a5c0638ef0fe5548c2cc1c2739240",
+      "shape": [
+        4
+      ]
+    },
+    "blocks.1.time.weight": {
+      "bytes": 64,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/blocks.1.time.weight.bin",
+      "raw_little_endian_hex": "5ca437be709470bdbc6ba33e90ce79bd226ab43ef0e6fcbd9e999bbe7086f63e6e45cb3e38bc9d3e18ce4dbe46cbb4beccbdfa3efcdf023e289f803d08a9bd3d",
+      "sha256": "a654ccbfd14070086a339f80bdf3c1c117303219fd4c198076c66eff91ae6a28",
+      "shape": [
+        4,
+        4
+      ]
+    },
+    "heads.audit_logits.bias": {
+      "bytes": 12,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/heads.audit_logits.bias.bin",
+      "raw_little_endian_hex": "069dd3be561d9abea0ef5dbd",
+      "sha256": "1b0ae62ead9c473f97ce440ea07fdaa03b14e6bbd9421890809a7b33682f843f",
+      "shape": [
+        3
+      ]
+    },
+    "heads.audit_logits.weight": {
+      "bytes": 48,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/heads.audit_logits.weight.bin",
+      "raw_little_endian_hex": "a0fdf93ca064e3be60623ebdccb2143ef8dcba3d3a4bd73e7009523d4269d7be1c1996be0059d5bc342c443e40de473d",
+      "sha256": "2b42cc2c5c85705e60c330a99ed1690c2f1c2b69cf7671f90471a90040aea6c3",
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "heads.audit_regression.bias": {
+      "bytes": 4,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/heads.audit_regression.bias.bin",
+      "raw_little_endian_hex": "788815be",
+      "sha256": "30e6efe465e982693c1ea9eebd3dbfb5e52c61d75b4ecfd609b992377170fc1f",
+      "shape": [
+        1
+      ]
+    },
+    "heads.audit_regression.weight": {
+      "bytes": 16,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/heads.audit_regression.weight.bin",
+      "raw_little_endian_hex": "88710dbee0c67e3eb0b6bf3dc230c23e",
+      "sha256": "ee0df85f4426f0437e6616a8db3f1764370bd1d16b7b883bf94aa655aa5ff025",
+      "shape": [
+        1,
+        4
+      ]
+    },
+    "input_projection.bias": {
+      "bytes": 16,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/input_projection.bias.bin",
+      "raw_little_endian_hex": "3e70de3eee1b8a3eda98c03e8029c7bb",
+      "sha256": "4d6b286c18bb40c464d83015afdc6377744f3c64450dbf0f660a452e2ff0dde2",
+      "shape": [
+        4
+      ]
+    },
+    "input_projection.weight": {
+      "bytes": 64,
+      "dtype": "float32",
+      "finite": true,
+      "raw_file": "tensor_bytes/weights/input_projection.weight.bin",
+      "raw_little_endian_hex": "0c12bbbea80ec9bda0bc5f3d00a5133c8601a93e90dfa83d7c8ea23e7479673ea63e883ea4ada33e02f6fb3ece49cf3e68de4fbe987899bd10e079bd2cf0a2be",
+      "sha256": "f0a44b35b458990d1c3eb928cf954e694b82866d977a245e732a26dcd8ecf0b1",
+      "shape": [
+        4,
+        4
+      ]
+    }
+  }
+}

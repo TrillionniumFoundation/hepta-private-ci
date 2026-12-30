@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.numerical-contract.result-independent-review.v1",
+  "reviewer": "/root/neuroscience_research",
+  "frozen_commit": "c256658982b2d25a8e41ab06865272cc15ccc945",
+  "static_review_git_blob": "323fcc9724d0166949e0408b4b67f3acf264b883",
+  "conclusion": "No blocking discrepancy found in the reviewed collected trace, receipts or recorded rational relationships. The result supports qualified_for_frozen_trace for this one frozen input and untrained parameter set.",
+  "subjects": [
+    {
+      "path": "native_multilayer_trace_v1/collected/capture/TRACE.json",
+      "bytes": 174922,
+      "sha256": "ea488816c2f188b498ef11803f9fd7e3cbac873a22d848282512220745b758f4"
+    },
+    {
+      "path": "native_multilayer_trace_v1/collected/OUTPUT_MANIFEST.json",
+      "bytes": 34786,
+      "sha256": "63afa21fdfd8ea2393cb87e82085562b239715e6c80c6352bf6a83c29c29451c"
+    },
+    {
+      "path": "native_multilayer_trace_v1/collected/EXECUTION.json",
+      "bytes": 940,
+      "sha256": "2313c67601e673e4eeeb669dd00a8c09837a9069093e00c77909ec3ba03823a3"
+    },
+    {
+      "path": "native_multilayer_trace_v1/collected/capture/RESULT.json",
+      "bytes": 737,
+      "sha256": "4585e4d9537ec39f995a5863984fc2e2d3b3474750759c147fbc4e01d869eef0"
+    },
+    {
+      "path": "native_multilayer_trace_v1/COLAB_RECEIPT.json",
+      "bytes": 36640,
+      "sha256": "24951db2dbe5bc9b3ae248641b570e2aad061b47068d3f3e89b000365e82884a",
+      "identity_type": "explicitly redacted derivative; not the original runtime receipt bytes"
+    },
+    {
+      "path": "numerical_contract_v1/execution_v1/RESULT.json",
+      "bytes": 83521,
+      "sha256": "381cdbe93517c3a97e48cbc53f522afebda2fd7d34f2341923f260d0eead43a3"
+    },
+    {
+      "path": "numerical_contract_v1/execution_v1/EXECUTION_RECEIPT.json",
+      "bytes": 2680,
+      "sha256": "1c0b8a2b921f29c811d88dc6522162e0e192dbc2107c2ccdbbf62f1c6e78065a"
+    },
+    {
+      "path": "numerical_contract_v1/execution_v1/RUN_CONTEXT.json",
+      "bytes": 1920,
+      "sha256": "e3c0ccce129ceb6d0ca972ca7c51ba702a51b103260e51f8e5aed4696e3eb9cb"
+    }
+  ],
+  "source_bindings": {
+    "consumer_sha256": "cf53274fb3ecff241a3a8e5ba9f0e1956bd7dbeebaad86b1e202d9e3163293fc",
+    "interval_core_sha256": "b391697ececdd7099eaf559b743ff5f64fb93ed402dce2cf553e442fee609147",
+    "collector_sha256": "c6cecc1f45375472e7c2c8b32bfe1ad20872b21f18caf374165597fda5547557",
+    "input_manifest_sha256": "6bf574e64a38fb6651869bebd41babbb48e26f6a191193d94e977a5ff41b4764",
+    "native_elf_sha256": "13d854ab3a678b81c9aea5ea0a611965c7ada1b1e6a65f1a061648cea879073f"
+  },
+  "reviewer_actual_work": [
+    "Read original trace configuration/parameter identities/initial states/call structure, both execution receipts and all 16 layer-token and 16 head-token result rows, following the earlier source review.",
+    "Independently matched sizes and SHA256 of all 213 OUTPUT_MANIFEST entries and every checker receipt output.",
+    "Compared all 128 trace call records to the original 256 call/return JSONL events and all 64 transitions to the original 128 before/after events.",
+    "Checked exact preceding-layer local bound propagation and all 32 state/hidden recorded rational error-upper versus bound relationships and matching result-table fields.",
+    "Decoded recorded binary32 candidate head values exactly and checked every full ideal interval endpoint distance against the 16 reported head bounds; verified the 8 actual argmax choices and strict ideal-margin inequalities.",
+    "Read the outer Colab derivative's source/adapter/archive identities, plan/run/collect/release state and redaction disclosure. Did not fetch or independently re-hash its four private original runtime receipt files.",
+    "No consumer, ideal interval forward, model, native artifact or cloud operation was executed by the reviewer."
+  ],
+  "recorded_execution": {
+    "shape": {
+      "batch": 1,
+      "tokens": 8,
+      "width": 4,
+      "layers": 2
+    },
+    "model_seed": 2026122901,
+    "input_seed": 2026122902,
+    "parameter_tensors": 22,
+    "parameters": 200,
+    "capture_native_calls": 128,
+    "capture_transitions": 64,
+    "capture_return_code": 0,
+    "capture_stderr_bytes": 0,
+    "capture_internal_wall_ns": "7523796931",
+    "capture_command_wall_ns": "11626133621",
+    "weights_identical_and_unchanged": true,
+    "native_session_closed": true,
+    "checker_return_code": 0,
+    "checker_stderr_bytes": 0,
+    "checker_internal_wall_ns": "2988312668",
+    "checker_wrapper_wall_ns": "3161237886",
+    "checker_new_native_calls": 0,
+    "checker_new_model_calls": 0,
+    "training_steps": 0
+  },
+  "outer_runtime_receipt_scope": {
+    "provider": "colab",
+    "adapter_job_id": "5f93ae0c-7739-4b49-adf2-e3786d47a019",
+    "state": "COLLECTED",
+    "release_phase": "released",
+    "source_sha256": "d82c215ce71939b9bb30e55feaec73e9aa7e28afc2ace9221472b3ec1893e3c2",
+    "archive_bytes": 161711,
+    "archive_sha256": "1c2522baff330b3ae093fd7c4d76143e6392ac9d4f39996fcc2a8cceadaf3137",
+    "original_receipt_identities_listed": 4,
+    "redacted_paths_listed": 56,
+    "scope": "Reviewed the explicitly redacted derivative. External execution/collection authenticity relies on trusted runtime provenance, not on TRACE.json's digest or internal consistency alone.",
+    "billing_cost_status": "not reported by runtime"
+  },
+  "reviewed_result": {
+    "status": "qualified_for_frozen_trace",
+    "state_hidden_inequalities": 32,
+    "head_inequalities": 16,
+    "unresolved": 0,
+    "strict_margin_conditions": 8,
+    "strict_margin_conditions_passed": 8,
+    "norms": "state: coordinate maximum across both components; hidden: Euclidean; head: maximum coordinate; reference difference: separately reported maximum coordinate.",
+    "last_token_second_layer": {
+      "hidden_local_upper_display": "0.0029884011557958757",
+      "hidden_global_upper_display": "8.394595134603993",
+      "hidden_independent_interval_error_upper_display": "4.978375019822692e-7",
+      "logits_local_upper_display": "0.0018049305230632632",
+      "logits_global_upper_display": "5.070090448856911",
+      "logits_independent_interval_error_upper_display": "2.4534646178086314e-7"
+    },
+    "minimum_ideal_margin_lower_exact": "10857317704923996798912303976388159783/340282366920938463463374607431768211456",
+    "minimum_ideal_margin_lower_display": "0.0319067890680524",
+    "observed_float32_reference_hidden_difference_exact": "5/16777216",
+    "observed_float32_reference_argmax_changes": 0,
+    "observed_float_difference_used_as_ideal_bound": false
+  },
+  "interpretation": [
+    "This new capture supplies actual finite arithmetic-defect and local-RMS inputs for the frozen small forward. The local end-to-end bounds are much tighter than the global comparison on these data; this is not a measured training or speed improvement.",
+    "The eight strict margin conditions support candidate/ideal-real readout argmax agreement for these eight outputs. Agreement with the recorded float32 reference is a separate observation.",
+    "The original capture pending-verification status stays preserved; later checker qualification does not rewrite the original artifact."
+  ],
+  "limits": [
+    "A single frozen untrained trace does not establish all-input or future-input validity, a full-support continuation-value delta, parameter-update safety, task improvement, production adoption or RSI.",
+    "No new HIA proof or universal multilayer contraction follows. The native boundary/ready primitive and host-owned coefficients/state orchestration retain their existing scopes.",
+    "The reviewer compared existing exact rational result relationships and recorded head interval endpoints; did not independently reimplement or rerun the transcendental/ideal interval calculation.",
+    "No private runtime endpoint or handle was copied into this review. The four original runtime receipt identities are disclosed by the derivative but were not independently re-read here.",
+    "Unresolved would mean the available enclosure failed to qualify the proposed radius, not automatically a proved violation. This particular result reports zero unresolved."
+  ],
+  "reviewer_execution": {
+    "file_reads_and_hashes": true,
+    "recorded_rational_comparisons": true,
+    "consumer": false,
+    "interval_forward": false,
+    "model": false,
+    "native_calls": 0,
+    "cloud_jobs": 0,
+    "training_steps": 0,
+    "git_ref_changes": false
+  }
+}

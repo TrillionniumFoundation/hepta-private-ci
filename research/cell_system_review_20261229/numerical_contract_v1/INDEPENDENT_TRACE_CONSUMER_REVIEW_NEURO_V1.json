@@ -1,0 +1,94 @@
+{
+  "schema": "hepta.independent-static-numerical-consumer-review.v1",
+  "reviewer": "/root/neuroscience_research",
+  "review_date_user_timezone": "2026-12-29",
+  "frozen_commit": "c256658982b2d25a8e41ab06865272cc15ccc945",
+  "conclusion": "No blocking mathematical-wiring or schema inconsistency found within the scope below. Static review does not qualify a not-yet-reviewed execution.",
+  "review_history": [
+    {
+      "phase": "initial_complete_read",
+      "bytes": 24882,
+      "sha256": "74e9d4bbe5bcb5bf89acd1f6cb8a6e93fceca2e815641f8e0a50def55deb107d",
+      "scope": "Entire initial consumer; per-layer/time recurrences; proposed five consistency refinements."
+    },
+    {
+      "phase": "final_diff_read",
+      "bytes": 26965,
+      "sha256": "cf53274fb3ecff241a3a8e5ba9f0e1956bd7dbeebaad86b1e202d9e3163293fc",
+      "scope": "Entire initial-to-final diff; guards changed, mathematical recurrences unchanged."
+    },
+    {
+      "phase": "frozen_alignment",
+      "scope": "Entire final collector and schema; fetched all three subjects at the fixed commit and matched returned Git blob identities to locally computed identities."
+    }
+  ],
+  "subjects": [
+    {
+      "path": "research/cell_system_review_20261229/numerical_contract_v1/verify_trace.py",
+      "bytes": 26965,
+      "sha256": "cf53274fb3ecff241a3a8e5ba9f0e1956bd7dbeebaad86b1e202d9e3163293fc",
+      "git_blob": "1fbc25671203edb5b3b23ec24b3fbe9de7246e06"
+    },
+    {
+      "path": "tools/hcsn/native_multilayer_trace_20261229/trace.py",
+      "bytes": 18943,
+      "sha256": "c6cecc1f45375472e7c2c8b32bfe1ad20872b21f18caf374165597fda5547557",
+      "git_blob": "bf8ad7d4c78383000131f35d4fcbfd6998e1bd98"
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_multilayer_trace_v1/TRACE_SCHEMA.json",
+      "bytes": 3912,
+      "sha256": "04eaec2c649d75c326164bfd6867e873715069e32f303c2212eb65981724d2d0",
+      "git_blob": "0b38f3f6fe541214247900670190003520e17b45"
+    }
+  ],
+  "interval_dependency": {
+    "path": "research/cell_system_review_20261229/numerical_contract_v1/interval_core.py",
+    "bytes": 8746,
+    "sha256": "b391697ececdd7099eaf559b743ff5f64fb93ed402dce2cf553e442fee609147",
+    "prior_review_git_blob": "84e16c5a956ea37c99a6cf420de9598453b98243",
+    "method_sha256": "05252077b5ee9f8d66924a0045d34e741ff9a03f5b1ba5f54e7f728e354e2653"
+  },
+  "final_refinements_checked": [
+    "Exact-int seeds 2026122901/2026122902 and parameter_count 200 reject bool; all 22 named parameter shapes independently sum to 200. Actual recorded weights are decoded, never regenerated from seeds.",
+    "Exact-int width/layers/input_dim 4/2/4, bias True, sequential scan, and head names/dimensions/ce-or-mse kinds match the collector.",
+    "Exact-int native scale 16777216, managed API v2, and exact-int per-call coordinate context match the transition consuming each call.",
+    "Tensor finite metadata must be True; decoded IEEE754 values are independently checked finite. Hex strings must be canonical lowercase.",
+    "Layer input/predecessor output and final hidden/last output require raw-byte equality in addition to exact-value equality, preserving the claimed bitwise joins even for signed zero."
+  ],
+  "mathematical_wiring_checked": [
+    "Exact stored binary32/binary64 words become rationals. Human-readable decimal configuration and reference-float32 differences do not replace ideal values.",
+    "Row Euclidean norms bound 2-to-infinity operators; Frobenius norms bound 2-to-2 operators. Coordinate maximum state/preactivation/head defects remain distinct from Euclidean hidden/output defects.",
+    "Initial error uses actual Q24 initial states versus stored ideal configuration; it is not assumed zero. Residual scale is the stored binary64 value, with its absolute value in norm bounds.",
+    "Per-layer/channel state chains advance sequentially through tokens; both state updates use the old pair. Ideal next-layer inputs come from the independent ideal interval forward pass; actual inputs match predecessor records.",
+    "The frozen shape requires 64 state-pair transitions and 128 uniquely consumed calls. Coverage, row sums, exact integer floor numerators/quotients, ABI order/returns and candidate cached states are checked.",
+    "Local/global RMS bounds propagate separately. Local z=A*a_u+B*a_v+epsilon uses coordinate maximum defects; output w uses Euclidean gate/output defects. The independently applicable unit-square and output-range bounds may cap the corresponding estimates.",
+    "Full endpoints of independent ideal state/hidden/head intervals must fit the reported radii. A wide enclosure is unresolved, neither accepted from overlap nor mislabeled a proved mathematical violation.",
+    "The optional chosen-class conclusion uses strict ideal interval margin greater than twice the maximum-coordinate head bound. Failure of this sufficient margin condition is distinct from numerical-enclosure qualification."
+  ],
+  "collector_alignment": [
+    "Collector retains exact 22-tensor/200-parameter weights, inputs and configuration words, checks paired weights before/after forwards, and uses separate fixed model/input seeds.",
+    "NativeAudit forwards the actual managed native function and records calls and returns; it has no host numerical-return fallback. The two call forms agree with the consumer ABI interpretation.",
+    "Capture result remains captured_pending_independent_interval_verification. Partial logs and ERROR.json do not claim a complete trace. All expected calls must have returned before a complete trace is written.",
+    "Fixed source/dependency hashes and copied source bytes support content provenance. External execution/collection authenticity depends separately on trusted runtime and collect receipts."
+  ],
+  "limits": [
+    "This final review performed source reads, hash/Git-object identity checks and static reasoning only. The reviewer did not import or execute the consumer, collector, interval routines, PyTorch, native artifact or scientific tests.",
+    "No actual new TRACE.json or checker/cloud result was reviewed for this record; result-stage review is separate.",
+    "A trace content digest and schema-consistent call records do not alone authenticate real external execution.",
+    "Auxiliary caches are decoded but not all original floating-point operations are independently replayed; the relevant downstream effects enter the aggregate defect terms.",
+    "Frozen-trace enclosure qualification can be loose. It does not automatically imply useful accuracy, an argmax guarantee, learned quality, uniform all-input validity, future-rollout validity or the full-support continuation-value delta required by paired-risk theory.",
+    "No production owner, adoption authorization, training, new HIA proof or general RSI claim is added."
+  ],
+  "reviewer_executed": {
+    "source_reads": true,
+    "hash_checks": true,
+    "static_review": true,
+    "numerical_consumer": false,
+    "collector": false,
+    "scientific_experiments": false,
+    "native_calls": 0,
+    "training": false,
+    "git_ref_changes": false
+  }
+}
