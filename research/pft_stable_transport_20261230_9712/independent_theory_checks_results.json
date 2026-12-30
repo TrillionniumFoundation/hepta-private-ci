@@ -1,0 +1,708 @@
+{
+  "schema": "hepta.stable-transport.independent-theory-checks.v1",
+  "seed": 202612309712,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "source_sha256": "18e1534134f39d67b818d126e289fe03735548fb9d094c1b9c6b1ed6afccc6c8",
+  "cases": {
+    "path_and_kkt": {
+      "alphas": [
+        0.001,
+        0.01,
+        0.03,
+        0.2,
+        1.0,
+        10.0
+      ],
+      "norms": [
+        1.906427510659632,
+        1.89507460466609,
+        1.870531191405062,
+        1.6919854147610889,
+        1.207366677449417,
+        0.38299228137006935
+      ],
+      "residuals": [
+        2.946167577238223,
+        2.9462077326649507,
+        2.9465200900225645,
+        2.958347886651388,
+        3.080178206134136,
+        3.6394389079944762
+      ],
+      "radius": 0.4644609143774592,
+      "multiplier": 7.142538266167865
+    },
+    "independent_circle_oracle": {
+      "points": 32768,
+      "kkt": 1.8212996395408232,
+      "grid": 1.8212996412820959,
+      "multiplier": 3.2168768833578345,
+      "update": [
+        [
+          0.27712818610111156
+        ],
+        [
+          0.2884440473788768
+        ]
+      ]
+    },
+    "exact_anchor_instability_counterexample": {
+      "feature_singular_value": 9.5367431640625e-07,
+      "target_noise": 0.0009765625,
+      "pseudoinverse_norm": 1024.0,
+      "pseudoinverse_anchor_error": 0.0,
+      "ridge": 9.5367431640625e-07,
+      "ridge_norm": 0.0009765615686783136,
+      "radius": 0.125,
+      "bounded_anchor_error": 0.0009764432907104492,
+      "unseen_feature": [
+        0.0,
+        1.0
+      ]
+    },
+    "quality_weights": {
+      "weights": [
+        100.0,
+        1.0
+      ],
+      "weighted": [
+        [
+          0.009900990099009903
+        ]
+      ],
+      "uniform": [
+        [
+          0.4999999999999999
+        ]
+      ],
+      "low_weight_error": 0.9900990099009901
+    },
+    "rank_deficiency": {
+      "minimum_norm": 2.8284271247461903,
+      "alternative_norm": 2.842534080710379,
+      "zero_radius_multiplier": null
+    },
+    "fixed_design_noise": [
+      {
+        "radius": null,
+        "distance": 0.4688778071982574,
+        "upper": 1.287504044644761,
+        "multipliers": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "radius": 0.1,
+        "distance": 0.022767925640927656,
+        "upper": 1.287504044644761,
+        "multipliers": [
+          77.53314252618694,
+          73.98076237824836
+        ]
+      },
+      {
+        "radius": 0.7,
+        "distance": 0.18143826237637695,
+        "upper": 1.287504044644761,
+        "multipliers": [
+          5.457477415384937,
+          4.947077318764781
+        ]
+      }
+    ],
+    "posterior_with_feature_and_target_error": [
+      {
+        "ridge": 0.08,
+        "radius": null,
+        "multiplier": 0.0,
+        "feature_error_bound": 0.028029158392283027,
+        "target_error_bound": 0.11154016506698916,
+        "gradient_error_bound": 0.5885009486693232,
+        "eta": 0.7308956767304358,
+        "curvature": 1.6688220425467297,
+        "complementarity_slack": 0.0,
+        "actual_gap": 0.002395848568144565,
+        "gap_upper": 0.16005555914398314,
+        "actual_distance": 0.03392177957581085,
+        "distance_upper": 0.43797101074662337
+      },
+      {
+        "ridge": 0.08,
+        "radius": 0.25,
+        "multiplier": 20.471527475502416,
+        "feature_error_bound": 0.04059979505779738,
+        "target_error_bound": 0.08157788973070718,
+        "gradient_error_bound": 0.4254558880357024,
+        "eta": 0.5988725260864026,
+        "curvature": 5.116282340932125,
+        "complementarity_slack": 0.028960443299462107,
+        "actual_gap": 0.029765008807182802,
+        "gap_upper": 0.03596863010939291,
+        "actual_distance": 0.00728445171111477,
+        "distance_upper": 0.0671161355334684
+      },
+      {
+        "ridge": 0.0,
+        "radius": 0.3,
+        "multiplier": 6.4535599249993,
+        "feature_error_bound": 0.028400727478608504,
+        "target_error_bound": 0.05888055079243863,
+        "gradient_error_bound": 0.1545122714186047,
+        "eta": 0.22523571290161637,
+        "curvature": 0.0,
+        "complementarity_slack": 0.01795416133654095,
+        "actual_gap": 0.01850126945372388,
+        "gap_upper": 0.021884637457927927,
+        "actual_distance": 0.013945391758587205,
+        "distance_upper": 0.11725506051899509
+      }
+    ],
+    "coordinate_metric": {
+      "correct_prediction_error": 3.67843194384993e-16,
+      "naive_ridge_prediction": 0.8333333333333334,
+      "correct_ridge_prediction": 0.6666666666666667,
+      "naive_ball_physical_norm": 0.9901485136139232,
+      "correct_ball_physical_norm": 0.5
+    },
+    "finite_anchor_no_unseen_guarantee": [
+      {
+        "anchor_error": 0.0,
+        "unseen_error": 1.0,
+        "target_parameter_norm": 1.0
+      },
+      {
+        "anchor_error": 0.0,
+        "unseen_error": 10.0,
+        "target_parameter_norm": 10.0
+      },
+      {
+        "anchor_error": 0.0,
+        "unseen_error": 100.0,
+        "target_parameter_norm": 100.0
+      }
+    ],
+    "conditional_coverage": {
+      "pointwise": [
+        {
+          "case": "row_span",
+          "actual": 4.582243802267709,
+          "upper": 13.141562299288703
+        },
+        {
+          "case": "outside_span",
+          "actual": 3.3500334265291984,
+          "upper": 8.458001855519523
+        }
+      ],
+      "population_rms": 5.817556401191935,
+      "population_upper": 5.864263751603097,
+      "covariance_condition": "constructed equality"
+    },
+    "storage_rounding": {
+      "nominal_radius": 0.4714045207910317,
+      "stored_radius": 0.4714045348399812,
+      "overshoot": 1.4048949503742136e-08,
+      "zero_radius_cast_error": 1.4048949529799552e-08,
+      "native_matmul_tested": false
+    },
+    "common_logit_curvature": {
+      "actual_gap": 2e-07,
+      "invalid_full_column_curvature_bound": 3.3333333333333334e-08,
+      "correct_ridge_curvature_bound": 2e-07
+    }
+  },
+  "checks": [
+    {
+      "name": "svd_matches_dense_normal_equations",
+      "passed": true,
+      "error": 3.1245986409589016e-15,
+      "tolerance": 3.440451217610808e-11
+    },
+    {
+      "name": "path_norm_strictly_decreases",
+      "passed": true
+    },
+    {
+      "name": "path_residual_increases",
+      "passed": true
+    },
+    {
+      "name": "spectral_norm_identity",
+      "passed": true,
+      "error": 5.6365690570230395e-15,
+      "tolerance": 1.3955824036717942e-10
+    },
+    {
+      "name": "active_constraint_radius",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "active_constraint_stationarity",
+      "passed": true,
+      "error": 1.2670655869532562e-15,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "active_constraint_matches_svd_path",
+      "passed": true,
+      "error": 3.84690331783101e-16,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "active_constraint_strong_duality",
+      "passed": true,
+      "error": 1.7763568394002505e-15,
+      "tolerance": 1.2694383248338074e-10
+    },
+    {
+      "name": "active_solution_beats_feasible_challenges",
+      "passed": true,
+      "minimum_margin": 1.3750262401614544
+    },
+    {
+      "name": "dense_circle_no_better_than_kkt",
+      "passed": true,
+      "value": 1.8212996395408232,
+      "bound": 1.8212996412820959,
+      "numerical_slack": 3.642599282564192e-11
+    },
+    {
+      "name": "dense_circle_approaches_kkt",
+      "passed": true,
+      "value": 1.7412726815990709e-09,
+      "bound": 3e-08,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "ill_conditioned_exact_anchor_fit",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "ill_conditioned_unseen_amplification",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 2.048e-08
+    },
+    {
+      "name": "ridge_limits_ill_conditioned_parameter_noise",
+      "passed": true,
+      "value": 0.0009765615686783136,
+      "bound": 0.5,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "bounded_ill_conditioned_kkt",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "quality_weighted_closed_solution",
+      "passed": true,
+      "error": 1.734723475976807e-18,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "quality_weighted_objective_improves",
+      "passed": true
+    },
+    {
+      "name": "low_weight_row_not_protected",
+      "passed": true
+    },
+    {
+      "name": "weighted_fit_can_worsen_unweighted_objective",
+      "passed": true
+    },
+    {
+      "name": "total_weight_scales_effective_ridge",
+      "passed": true,
+      "error": 1.734723475976807e-18,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "rank_deficient_same_fit",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 5.65685424949238e-11
+    },
+    {
+      "name": "rank_deficient_nonunique_larger_norm",
+      "passed": true
+    },
+    {
+      "name": "zero_radius_returns_zero",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "zero_radius_has_no_regular_finite_multiplier",
+      "passed": true
+    },
+    {
+      "name": "zero_information_minimum",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "fixed_design_noise_bound_None",
+      "passed": true,
+      "value": 0.4688778071982574,
+      "bound": 1.287504044644761,
+      "numerical_slack": 2.575008089289522e-11
+    },
+    {
+      "name": "variational_noise_inequality_None",
+      "passed": true,
+      "value": 0.763384222182838,
+      "bound": 0.7633842221828377,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "fixed_design_noise_bound_0.1",
+      "passed": true,
+      "value": 0.022767925640927656,
+      "bound": 1.287504044644761,
+      "numerical_slack": 2.575008089289522e-11
+    },
+    {
+      "name": "variational_noise_inequality_0.1",
+      "passed": true,
+      "value": 0.003346345563249305,
+      "bound": 0.04261711624237403,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "fixed_design_noise_bound_0.7",
+      "passed": true,
+      "value": 0.18143826237637695,
+      "bound": 1.287504044644761,
+      "numerical_slack": 2.575008089289522e-11
+    },
+    {
+      "name": "variational_noise_inequality_0.7",
+      "passed": true,
+      "value": 0.1539445096122258,
+      "bound": 0.32520266406053366,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "fixed_design_noise_constant_is_attained",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "correlated_right_hand_side_error_0",
+      "passed": true,
+      "value": 0.07341856332534487,
+      "bound": 0.11154016506698916,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "true_anchor_residual_0",
+      "passed": true,
+      "value": 2.162492494321341,
+      "bound": 2.3279588400836455,
+      "numerical_slack": 4.655917680167291e-11
+    },
+    {
+      "name": "posterior_gradient_error_0",
+      "passed": true,
+      "value": 0.1286325723890515,
+      "bound": 0.5885009486693232,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "weyl_curvature_lower_bound_0",
+      "passed": true,
+      "value": 1.6688220425467297,
+      "bound": 1.749881925179081,
+      "numerical_slack": 3.4997638503581614e-11
+    },
+    {
+      "name": "posterior_optimality_gap_0",
+      "passed": true,
+      "value": 0.002395848568144565,
+      "bound": 0.16005555914398314,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "posterior_parameter_distance_0",
+      "passed": true,
+      "value": 0.03392177957581085,
+      "bound": 0.43797101074662337,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "true_candidate_gap_nonnegative_0",
+      "passed": true,
+      "gap": 0.002395848568144565
+    },
+    {
+      "name": "correlated_right_hand_side_error_1",
+      "passed": true,
+      "value": 0.04775755384065902,
+      "bound": 0.08157788973070718,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "true_anchor_residual_1",
+      "passed": true,
+      "value": 2.8643053820848583,
+      "bound": 2.9651738010834072,
+      "numerical_slack": 5.930347602166815e-11
+    },
+    {
+      "name": "posterior_gradient_error_1",
+      "passed": true,
+      "value": 0.12465982161746533,
+      "bound": 0.4254558880357024,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "weyl_curvature_lower_bound_1",
+      "passed": true,
+      "value": 5.116282340932125,
+      "bound": 5.311811145958197,
+      "numerical_slack": 1.0623622291916394e-10
+    },
+    {
+      "name": "posterior_optimality_gap_1",
+      "passed": true,
+      "value": 0.029765008807182802,
+      "bound": 0.03596863010939291,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "posterior_parameter_distance_1",
+      "passed": true,
+      "value": 0.00728445171111477,
+      "bound": 0.0671161355334684,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "true_candidate_gap_nonnegative_1",
+      "passed": true,
+      "gap": 0.029765008807182802
+    },
+    {
+      "name": "correlated_right_hand_side_error_2",
+      "passed": true,
+      "value": 0.043740494611599776,
+      "bound": 0.05888055079243863,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "true_anchor_residual_2",
+      "passed": true,
+      "value": 3.0378431466390667,
+      "bound": 3.076649311348765,
+      "numerical_slack": 6.15329862269753e-11
+    },
+    {
+      "name": "posterior_gradient_error_2",
+      "passed": true,
+      "value": 0.07402895065805437,
+      "bound": 0.1545122714186047,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "weyl_curvature_lower_bound_2",
+      "passed": true,
+      "value": 0.0,
+      "bound": -1.679244279110062e-19,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "posterior_optimality_gap_2",
+      "passed": true,
+      "value": 0.01850126945372388,
+      "bound": 0.021884637457927927,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "posterior_parameter_distance_2",
+      "passed": true,
+      "value": 0.013945391758587205,
+      "bound": 0.11725506051899509,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "true_candidate_gap_nonnegative_2",
+      "passed": true,
+      "gap": 0.01850126945372388
+    },
+    {
+      "name": "general_coordinate_metric_update",
+      "passed": true,
+      "error": 1.8107721364984798e-16,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "general_coordinate_predictions",
+      "passed": true,
+      "error": 3.67843194384993e-16,
+      "tolerance": 2.1209451572099192e-11
+    },
+    {
+      "name": "general_coordinate_multiplier",
+      "passed": true,
+      "error": 4.440892098500626e-16,
+      "tolerance": 5.1947494281862976e-11
+    },
+    {
+      "name": "general_coordinate_norm",
+      "passed": true,
+      "error": 1.1102230246251565e-16,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "naive_euclidean_coordinate_change_differs",
+      "passed": true
+    },
+    {
+      "name": "scaling_original_prediction_two_thirds",
+      "passed": true,
+      "error": 1.1102230246251565e-16,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "scaling_naive_prediction_five_sixths",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "scaling_correct_metric_prediction",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "naive_coordinate_ball_breaks_physical_budget",
+      "passed": true
+    },
+    {
+      "name": "transformed_metric_ball_preserves_physical_budget",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "unobserved_direction_anchor_fit_1.0",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "unobserved_direction_error_1.0",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "unobserved_direction_anchor_fit_10.0",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "unobserved_direction_error_10.0",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 1.9999999999999998e-10
+    },
+    {
+      "name": "unobserved_direction_anchor_fit_100.0",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "unobserved_direction_error_100.0",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 1.9999999999999997e-09
+    },
+    {
+      "name": "deterministic_coverage_row_span",
+      "passed": true,
+      "value": 4.582243802267709,
+      "bound": 13.141562299288703,
+      "numerical_slack": 2.62831245985774e-10
+    },
+    {
+      "name": "deterministic_coverage_outside_span",
+      "passed": true,
+      "value": 3.3500334265291984,
+      "bound": 8.458001855519523,
+      "numerical_slack": 1.6916003711039046e-10
+    },
+    {
+      "name": "finite_population_covariance",
+      "passed": true,
+      "error": 8.266922599285053e-15,
+      "tolerance": 2.184642579947166e-10
+    },
+    {
+      "name": "population_coverage_conditional_bound",
+      "passed": true,
+      "value": 5.817556401191935,
+      "bound": 5.864263751603097,
+      "numerical_slack": 1.1728527503206194e-10
+    },
+    {
+      "name": "stored_rounding_can_exceed_radius",
+      "passed": true,
+      "nominal": 0.4714045207910317,
+      "stored": 0.4714045348399812
+    },
+    {
+      "name": "storage_norm_bound",
+      "passed": true,
+      "value": 0.4714045348399812,
+      "bound": 0.4714045348399812,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "storage_prediction_bound",
+      "passed": true,
+      "value": 3.1414406161095505e-08,
+      "bound": 3.1414406161095505e-08,
+      "numerical_slack": 2e-11
+    },
+    {
+      "name": "zero_radius_cast_is_not_zero_update",
+      "passed": true,
+      "actual_update_norm": 1.4048949529799552e-08
+    },
+    {
+      "name": "common_logit_invalid_data_curvature_counterexample",
+      "passed": true
+    },
+    {
+      "name": "common_logit_ridge_only_curvature_bound",
+      "passed": true,
+      "error": 0.0,
+      "tolerance": 2e-11
+    }
+  ],
+  "check_count": 79,
+  "failed": [],
+  "all_passed": true,
+  "absolute_tolerance": 2e-11,
+  "root_solver_imported": false,
+  "uses_only_synthetic_small_matrices": true,
+  "interval_rounding_verified": false,
+  "wall_seconds": 0.07253767799556954,
+  "limits": "Conditional finite quadratic and coverage checks; no model, task-quality or NDU claim."
+}
