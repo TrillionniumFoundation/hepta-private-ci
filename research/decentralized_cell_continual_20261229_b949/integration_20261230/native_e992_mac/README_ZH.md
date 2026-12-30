@@ -12,8 +12,10 @@
 
 `MODULES_RESTORE.json` 记录按同一 e992 原始 blob `e4a5965a06b0af917130bd929158e714684a91bc` 恢复的文件（60,117 bytes，SHA256 `be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5`）。恢复前后 tracked source clean，HEAD/tree 和 Cargo.lock 不变。没有修改 include、源码、依赖或 feature 绕开编译输入。
 
-## 仍待结果：恢复后的两个 Agentd 阶段
+## 已确认源码编译失败，后继待测
 
-新作业 `1a2c8270cf9-49c7-25d32` 于 2026-12-30T18:12:12.926150Z 开始相同 e992 的 `02-publication-restored`，随后才运行 `03-capture`。本 checkpoint 尚不声明这两阶段通过。目标仍为 cell_head_publication、cell_head_update_publication、cell_head_trajectory_publication、cell_head_campaign_publication 和 native_capture_ lib 组。
+恢复后的作业 `1a2c8270cf9-49c7-25d32` 在 2026-12-30T18:13:35.722127Z 退出 101，耗时 82.7948385 秒。`hepta-agentd/tests/cell_head_campaign_publication.rs:15` 的 `use pretty_assertions::assert_eq;` 触发 E0432；Agentd 没有声明该依赖。原始文档输入已恢复，因此这是固定源码中的测试编译缺口。完整记录在 `02-publication-restored.json` 和同名 log；日志 47,637 bytes，SHA256 `5d02a14da3fcb36d111a43a5e99d868f2537a2f0ffe5a9869c2be554848c5e94`。
 
-后继源码必须另记实际定向测试，不能沿用 e992 结果。下载、恢复及编译时长不是训练或推理收益；测试采用明确的 synthetic source/owner fixture，不表示普通 CLI/MCP、多用户授权、独立真实任务收益或通用 foundation model 已闭合。
+四个 publication integration targets 未进入测试，03-capture 未执行。不能将编译、零项测试或失败记为通过。后继将使用标准断言修复未声明导入，保持 Cargo.toml/Cargo.lock 不变；后继须单独测试，不能沿用 e992 的 416 项结果。
+
+下载、恢复及编译时长不是训练或推理收益；synthetic source/owner fixture 不证明普通 CLI/MCP、多用户授权、独立真实任务收益或通用 foundation model 闭合。
