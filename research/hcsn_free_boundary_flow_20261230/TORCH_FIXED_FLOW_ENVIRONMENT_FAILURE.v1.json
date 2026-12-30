@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.hcsn.torch-fixed-flow-environment-failure.v1",
+  "status": "IMPORT_FAILED_BEFORE_QUALIFICATION",
+  "job_id": "1a2c657b06d-49c7-20394",
+  "request_sha256": "065c2fb9e5b645d0e0430de86a4d5a7fdccb4875fd1ac1fc0b6f9b075aaeb65e",
+  "host_alias": "ROG",
+  "exit_code": 1,
+  "output_complete": true,
+  "automatic_retry": false,
+  "source_sha256": {
+    "tools/hcsn/torch_fixed_flow_20261230/operator.py": "1129c252432b552489a0a6721cbffcada1b2b9f8aacf473cae035e0c7c2729c6",
+    "tools/hcsn/torch_fixed_flow_20261230/qualify.py": "16de93827355fa0e98ca3b7ce02d370e35e961d68a71127998c33575ce3b7584",
+    "tools/hcsn/torch_fixed_flow_20261230/PROTOCOL.json": "090f625c7c280e80b5b702d0e0f6d7e06393aaf6bfd9b7c747be240d6722c79f",
+    "tools/hcsn/torch_fixed_flow_20261230/README.md": "40b364f047e03649541dfa9dd5c73aa8fbc74df073ea8898d7873dbe81e8e346",
+    "tools/hcsn/time_ordered_flow_20261230/flow.py": "37e729829a22e2fe783ee804ac5afd6bc5f62bf68e66ab823aa0e4ea31347f90",
+    "tools/hcsn/time_ordered_flow_20261230/sensitivity.py": "596a722eefd14e598a4e1eef93db54af6caf0509fb4d3b36598739cbb74a27cd"
+  },
+  "failure": {
+    "type": "ModuleNotFoundError",
+    "message": "No module named 'scipy'",
+    "phase": "qualify.py module import"
+  },
+  "stderr_redacted": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"<runtime_workspace>/tools/hcsn/torch_fixed_flow_20261230/qualify.py\", line 19, in <module>\n    import scipy\nModuleNotFoundError: No module named 'scipy'\n",
+  "stdout": "",
+  "qualification_cases_started": 0,
+  "qualification_autograd_calls": 0,
+  "qualification_result_created": false,
+  "dependencies_installed": false,
+  "scope": "Preserved environment launch failure; main and numerical qualification were not reached. No test passed or failed on numerical grounds."
+}

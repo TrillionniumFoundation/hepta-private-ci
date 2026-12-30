@@ -1,0 +1,104 @@
+# Optional CPU numerical qualification; existing required checks still apply.
+name: HCSN fixed-grid Torch autograd
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/hcsn-torch-fixed-flow.yml"
+      - "tools/hcsn/torch_fixed_flow_20261230/**"
+      - "tools/hcsn/time_ordered_flow_20261230/flow.py"
+      - "tools/hcsn/time_ordered_flow_20261230/sensitivity.py"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/hcsn-torch-fixed-flow.yml"
+      - "tools/hcsn/torch_fixed_flow_20261230/**"
+      - "tools/hcsn/time_ordered_flow_20261230/flow.py"
+      - "tools/hcsn/time_ordered_flow_20261230/sensitivity.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hcsn-torch-fixed-flow-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  autograd:
+    name: HCSN fixed-grid Torch and Frechet comparison
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Initialize result directory on the runner
+        run: |
+          set -euo pipefail
+          HCSN_AUTOGRAD_RESULTS="$RUNNER_TEMP/hcsn-torch-results"
+          mkdir -p "$HCSN_AUTOGRAD_RESULTS"
+          printf 'HCSN_AUTOGRAD_RESULTS=%s\n' "$HCSN_AUTOGRAD_RESULTS" >> "$GITHUB_ENV"
+
+      - name: Checkout exact candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/torch_fixed_flow_20261230
+            tools/hcsn/time_ordered_flow_20261230
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Record exact source identity
+        id: identity
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git rev-parse HEAD > "$HCSN_AUTOGRAD_RESULTS/tested-sha.txt"
+          python --version > "$HCSN_AUTOGRAD_RESULTS/python-version.txt"
+          sha256sum \
+            tools/hcsn/torch_fixed_flow_20261230/operator.py \
+            tools/hcsn/torch_fixed_flow_20261230/qualify.py \
+            tools/hcsn/torch_fixed_flow_20261230/PROTOCOL.json \
+            tools/hcsn/time_ordered_flow_20261230/flow.py \
+            tools/hcsn/time_ordered_flow_20261230/sensitivity.py \
+            > "$HCSN_AUTOGRAD_RESULTS/SHA256SUMS"
+
+      - name: Install pinned CPU qualification dependencies
+        id: dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.16.3 mpmath==1.3.0 \
+            2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/install-numerics.log"
+          python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu \
+            2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/install-torch.log"
+          python -m pip freeze > "$HCSN_AUTOGRAD_RESULTS/installed-packages.txt"
+
+      - name: Qualify forward propagation and fixed-grid backward
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.torch_fixed_flow_20261230.qualify \
+            --output "$HCSN_AUTOGRAD_RESULTS/torch-fixed-flow.json" \
+            2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/qualification.log"
+
+      - name: Preserve results and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: hcsn-torch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hcsn-torch-results/
+          if-no-files-found: warn
+          retention-days: 30
