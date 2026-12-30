@@ -1,0 +1,10 @@
+# 生产回归闭合与最终字节
+
+正常 Bellman 全crate：120 passed、0 skipped；新增完整产物等价测试实际PASS。
+随后正常 just fix 与 just fmt 均H0成功，完整双流与第二次EOF保留。
+最终capture 567012B，SHA256 0818f5fb40cd6b7532e8b5a08cd66eb7bf3303b97268fd8487299c9a6f90e463；完整20文件和106825B seed差异可从原gzip传输解出。
+
+唯一相对已测index的变化是 learned_strict.rs 中新增测试两个参数的换行。Root用原完整8316B文件的唯一精确文本替换核得最终8300B，SHA256 83d850459fc1ab81dd1c5b98d75e74bcf34a4f7c58bfe461d29489548d951d5b，全部其他字节相同。
+已推送生产分支提交8b7ff5a6054a2468959df9dde3993e998a56d948（3 changed lines）；最终整个codex-rs tree为79f9a17ec6f6a8dd7517fd2ec0c5d73f4ec0e181。原测试的tree仍准确记录为f314c16d18531bf83b7e8c1bc4f6a7ee93588f27。
+
+遵守仓库合同，fix/fmt后没有重测。此处只是本七文件生产修复的指定回归闭合，不是全仓或NDU多模态目标已完成；旧304 passed/2 skipped按原精确源码范围单列，不叠加成424项独立测试。

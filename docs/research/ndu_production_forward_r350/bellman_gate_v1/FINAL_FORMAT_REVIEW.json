@@ -1,0 +1,13 @@
+{
+  "scope": "exact whitespace-only join of two arguments in the new regression test; whole remaining source identical",
+  "before": {
+    "bytes": 8316,
+    "sha256": "7ad3098e90880319a301f277f7e097b249158e2a965017f35a6bdfa4101475c8"
+  },
+  "after": {
+    "bytes": 8300,
+    "sha256": "83d850459fc1ab81dd1c5b98d75e74bcf34a4f7c58bfe461d29489548d951d5b"
+  },
+  "diff": "diff --git a/codex-rs/hepta-bellman-operator/src/learned_strict.rs b/codex-rs/hepta-bellman-operator/src/learned_strict.rs\nindex 7927ac1..d1b0ec3 100644\n--- a/codex-rs/hepta-bellman-operator/src/learned_strict.rs\n+++ b/codex-rs/hepta-bellman-operator/src/learned_strict.rs\n@@ -209,8 +209,7 @@ mod tests {\n                 Ok(expected.clone())\n             );\n             let (control, _cancellation) = WorkControlV1::new(\n-                /*max_duration_millis*/ 10_000,\n-                /*max_operations*/ 100,\n+                /*max_duration_millis*/ 10_000, /*max_operations*/ 100,\n             )\n             .expect(\"valid live control\");\n             assert_eq!(\n",
+  "no_post_fix_fmt_retest": true
+}

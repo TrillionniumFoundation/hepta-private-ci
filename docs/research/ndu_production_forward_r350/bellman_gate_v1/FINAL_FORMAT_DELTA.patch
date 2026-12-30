@@ -1,0 +1,14 @@
+diff --git a/codex-rs/hepta-bellman-operator/src/learned_strict.rs b/codex-rs/hepta-bellman-operator/src/learned_strict.rs
+index 7927ac1..d1b0ec3 100644
+--- a/codex-rs/hepta-bellman-operator/src/learned_strict.rs
++++ b/codex-rs/hepta-bellman-operator/src/learned_strict.rs
+@@ -209,8 +209,7 @@ mod tests {
+                 Ok(expected.clone())
+             );
+             let (control, _cancellation) = WorkControlV1::new(
+-                /*max_duration_millis*/ 10_000,
+-                /*max_operations*/ 100,
++                /*max_duration_millis*/ 10_000, /*max_operations*/ 100,
+             )
+             .expect("valid live control");
+             assert_eq!(
