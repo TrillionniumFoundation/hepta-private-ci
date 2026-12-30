@@ -1,0 +1,128 @@
+{
+  "aliases": {
+    "after_relocation_failures": 0,
+    "alias_failures": [
+      {
+        "actual": "Julie",
+        "addr": 481,
+        "current": "kitchen",
+        "j": 1,
+        "u": 6
+      },
+      {
+        "actual": "Julie",
+        "addr": 482,
+        "current": "office",
+        "j": 2,
+        "u": 6
+      }
+    ],
+    "cases": 64,
+    "minimal_distinct_pair_examples": 2
+  },
+  "edge_cases": {
+    "away": "garden",
+    "choice": "garden",
+    "compound": "kitchen",
+    "concurrent1": "kitchen",
+    "concurrent2": "garden",
+    "depart_then_gift": "garden",
+    "gift_then_depart": "office",
+    "initial": "",
+    "maybe": "maybe",
+    "multiroom": "",
+    "repeat": "garden",
+    "return": "office",
+    "stale_negative": "",
+    "unknown": "garden"
+  },
+  "elf": "85148899de56700ff5514c75276a2836d515a099dd0be2476b4c224bcee6e5e8",
+  "event_rows": 189923,
+  "finite": {
+    "actions": {
+      "give": 18,
+      "leave": 72,
+      "move": 1728,
+      "take": 96,
+      "unknown": 408
+    },
+    "largest_event_buffer": 90,
+    "max_prefix": 7,
+    "states": 288,
+    "transitions": 2322
+  },
+  "gifts": {
+    "after_leave_and_move": 100,
+    "after_receiver_move": 100,
+    "mismatch_with_immediate_receiver": 90,
+    "nonowner_drop_accepted": true,
+    "past_even_after_move": [
+      "garden",
+      "kitchen"
+    ],
+    "receiver_sync_equal": 100,
+    "states": {
+      "both_unknown": 1,
+      "different_known": 72,
+      "one_unknown": 18,
+      "same_known": 9
+    }
+  },
+  "helpers": {
+    "room_memory.py": "6c7b16f2eab69a7bfba35ab32d894033cdd96a6f6cbca4efc0d53db8258ae26c",
+    "story_check.py": "0290c6550b935a137fb72b982f2bb7947c65701831e019bb7249abc77fcb8f5a"
+  },
+  "integer_codebook_identity": true,
+  "memory": {
+    "bits": {
+      "each": 34,
+      "fixed": 7,
+      "online_any": 31,
+      "online_any_current": 32,
+      "reset": 32,
+      "snapshot_any": 28
+    },
+    "exhaustive": {
+      "3": {
+        "each": 256,
+        "reset": 108,
+        "skip": 46
+      },
+      "4": {
+        "each": 3125,
+        "reset": 1280,
+        "skip": 521
+      },
+      "5": {
+        "each": 46656,
+        "reset": 18750,
+        "skip": 8046
+      }
+    },
+    "random_rank": 2048,
+    "rooms": 9,
+    "states": {
+      "each": 10000000000,
+      "fixed": 73,
+      "online_any": 1995394186,
+      "online_any_current": 3990788371,
+      "reset": 3874204890,
+      "snapshot_any": 247333536
+    },
+    "stream_checks": 18432,
+    "stream_steps": 2048
+  },
+  "native_calls": 3341,
+  "perceptual_head_loaded": false,
+  "scope": "Synthetic derivations and generated input only",
+  "source": {
+    "eventfield.hepta": "002d4eebfae516ae6e3bf41d257881b0455ce0c91ca3bc56d5299e783d808505",
+    "eventfield_build.py": "451c9ad2fe18ba701ffc76d13b54c6793446eaeb69bc380bb816ba53ccdfef7b",
+    "eventfield_native.py": "8eb88a3b6b84d733a541a887ff248377e9dc1d5978801f34a1ad09b9cd93a61a",
+    "story_cell.py": "364e34b45c157390b7a4804b13453de42b9ccdd0c1c168f88ff7620d2025ec40",
+    "story_organ.py": "be88ebf2466a78fb6b29bfc73266119a226a2c69099e2ae07f434999a6da7269",
+    "story_self.py": "7e72f75038682656550838ea4456f361df742f402ac7c61c74ca95f6331be04b",
+    "story_weights.py": "81cb78131249a0fbd65a1c1a821272487dd004cca4455de3056b366f83a4ff52"
+  },
+  "weights": "986c9bf637086e18ab026f9b6bd8d1ffffe1009050397a8ba29caa85281d3d13"
+}
