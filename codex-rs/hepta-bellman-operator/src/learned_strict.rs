@@ -209,8 +209,7 @@ mod tests {
                 Ok(expected.clone())
             );
             let (control, _cancellation) = WorkControlV1::new(
-                /*max_duration_millis*/ 10_000,
-                /*max_operations*/ 100,
+                /*max_duration_millis*/ 10_000, /*max_operations*/ 100,
             )
             .expect("valid live control");
             assert_eq!(
