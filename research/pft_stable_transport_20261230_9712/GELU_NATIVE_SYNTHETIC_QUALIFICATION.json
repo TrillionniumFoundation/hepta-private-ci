@@ -1,0 +1,50 @@
+{
+  "schema": "pft-gelu-native-synthetic-qualification-v1",
+  "scope": "frozen synthetic tests only; no private model data and no fitting",
+  "bundle_sha256": "4a39992664a5b0a453cb287a480a4e60df43be8513fa8d089e682a21b5ee4119",
+  "import_torch_before_suite": true,
+  "native_gate_passed": true,
+  "error": null,
+  "source_files": [
+    {
+      "path": "tools/parameter_field/gelu_scorer.py",
+      "bytes": 11107,
+      "sha256": "75cdce8259112766a83bf6854e26c7008c3b584e3415a59b80363b6f06cae24a"
+    },
+    {
+      "path": "tools/parameter_field/test_gelu_scorer.py",
+      "bytes": 8092,
+      "sha256": "2754c1f2fced168721376cda7345f1a54bc6cea9b9f98b32453e95bbe6577ba5"
+    }
+  ],
+  "isolated_dependency": {
+    "name": "scipy",
+    "version": "1.17.0",
+    "wheel_sha256": "00fb5f8ec8398ad90215008d8b6009c9db9fa924fd4c7d6be307c6f945f9cd73",
+    "install_report_sha256": "875add2caab23a519558eb1529fb87b2989ba278beb81d42109ba5db139f30cb",
+    "original_environment_modified": false
+  },
+  "versions": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "numpy": "2.4.1",
+    "scipy": "1.17.0",
+    "torch": "2.13.0+cpu"
+  },
+  "device": "cpu",
+  "torch_threads": 1,
+  "torch_interop_threads": 1,
+  "GPU_initialized": false,
+  "discovered": 8,
+  "run": 8,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "test_log": "test_actual_width_has_at_most_130_coordinates_for_42_rows (tools.parameter_field.test_gelu_scorer.GeluScorerTests.test_actual_width_has_at_most_130_coordinates_for_42_rows) ... ok\ntest_analytic_jacobian_at_zero_and_random_point (tools.parameter_field.test_gelu_scorer.GeluScorerTests.test_analytic_jacobian_at_zero_and_random_point) ... ok\ntest_b_gauge_preserves_physical_field_and_budget_not_adapter_norm (tools.parameter_field.test_gelu_scorer.GeluScorerTests.test_b_gauge_preserves_physical_field_and_budget_not_adapter_norm) ... ok\ntest_consistency_rank_and_stored_float32_physical_accounting (tools.parameter_field.test_gelu_scorer.GeluScorerTests.test_consistency_rank_and_stored_float32_physical_accounting) ... ok\ntest_head_body_cross_term_survives_zero_current_head (tools.parameter_field.test_gelu_scorer.GeluScorerTests.test_head_body_cross_term_survives_zero_current_head) ... ok\ntest_native_float32_torch_graph_separate_qualification (tools.parameter_field.test_gelu_scorer.GeluScorerTests.test_native_float32_torch_graph_separate_qualification) ... ok\ntest_random_taylor_bound_and_non_affine_negative_control (tools.parameter_field.test_gelu_scorer.GeluScorerTests.test_random_taylor_bound_and_non_affine_negative_control) ... ok\ntest_zero_and_nonzero_match_independent_dense_graph (tools.parameter_field.test_gelu_scorer.GeluScorerTests.test_zero_and_nonzero_match_independent_dense_graph) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.058s\n\nOK\n",
+  "source_files_unchanged": true,
+  "cost": {
+    "wall_seconds_including_import": 0.9902998869656585,
+    "cpu_user_seconds": 0.513626,
+    "cpu_system_seconds": 0.083797,
+    "peak_rss_kib": 249396
+  }
+}
