@@ -1,0 +1,529 @@
+{
+  "ablation": {
+    "default_restored": true,
+    "phrase_crossing": true,
+    "time_field_crossing": true
+  },
+  "actual_upstream_measured": false,
+  "agreement": {
+    "pairs": [
+      {
+        "draft": {
+          "action": "query",
+          "object": "alarm",
+          "timezone": "Asia/Shanghai"
+        },
+        "en": "Show my alarms.",
+        "task": "alarm_query",
+        "zh": "查询所有闹钟"
+      },
+      {
+        "draft": {
+          "action": "set",
+          "date": "2027-01-05",
+          "object": "alarm",
+          "start_utc": "2027-01-04T23:00:00Z",
+          "time": "07:00",
+          "timezone": "Asia/Shanghai"
+        },
+        "en": "Set an alarm at 7 AM tomorrow.",
+        "task": "alarm_set",
+        "zh": "请帮我设明天早上七点的闹钟"
+      },
+      {
+        "draft": {
+          "action": "set",
+          "date": "2027-01-15",
+          "object": "alarm",
+          "start_utc": "2027-01-15T00:00:00Z",
+          "time": "08:00",
+          "timezone": "Asia/Shanghai"
+        },
+        "en": "Set an alarm for next Friday at 8 am.",
+        "task": "alarm_set",
+        "zh": "下周五上午八点设置闹钟"
+      },
+      {
+        "draft": {
+          "action": "set",
+          "date": "2027-01-04",
+          "delay_minutes": 15,
+          "object": "alarm",
+          "start_utc": "2027-01-04T02:15:00Z",
+          "time": "10:15:00",
+          "timezone": "Asia/Shanghai"
+        },
+        "en": "Wake me in 15 minutes.",
+        "task": "alarm_set",
+        "zh": "设置十五分钟后的闹钟"
+      },
+      {
+        "draft": {
+          "action": "remove",
+          "id": "A1",
+          "object": "alarm",
+          "timezone": "Asia/Shanghai"
+        },
+        "en": "Cancel alarm #A1.",
+        "task": "alarm_remove",
+        "zh": "删除闹钟#A1"
+      },
+      {
+        "draft": {
+          "action": "query",
+          "date": "2027-01-05",
+          "object": "calendar",
+          "timezone": "Asia/Shanghai"
+        },
+        "en": "Show my calendar tomorrow.",
+        "task": "calendar_query",
+        "zh": "查看明天的日程"
+      },
+      {
+        "draft": {
+          "action": "set",
+          "date": "2027-01-05",
+          "duration_minutes": 60,
+          "end_utc": "2027-01-05T05:00:00Z",
+          "object": "calendar",
+          "start_utc": "2027-01-05T04:00:00Z",
+          "time": "12:00",
+          "timezone": "Asia/Shanghai",
+          "title": "Check"
+        },
+        "en": "Add “Check” to my calendar at 12 pm tomorrow for an hour.",
+        "task": "calendar_set",
+        "zh": "明天中午十二点添加“Check”日程，持续一小时"
+      },
+      {
+        "draft": {
+          "action": "set",
+          "date": "2027-01-05",
+          "duration_minutes": 60,
+          "end_time": "16:00",
+          "end_utc": "2027-01-05T08:00:00Z",
+          "object": "calendar",
+          "start_utc": "2027-01-05T07:00:00Z",
+          "time": "15:00",
+          "timezone": "Asia/Shanghai",
+          "title": "Test"
+        },
+        "en": "Set calendar event “Test” tomorrow from 3 pm to 4 pm.",
+        "task": "calendar_set",
+        "zh": "在日历上添加“Test”明天下午三点到四点"
+      },
+      {
+        "draft": {
+          "action": "remove",
+          "object": "calendar",
+          "timezone": "Asia/Shanghai",
+          "title": "Check"
+        },
+        "en": "Delete calendar event “Check”.",
+        "task": "calendar_remove",
+        "zh": "删除日程“Check”"
+      }
+    ],
+    "synthetic_clock_grid": 240
+  },
+  "authority": "DENY_ALL",
+  "examples_only": true,
+  "executed": false,
+  "guard": {
+    "counts": {
+      "draft": 1,
+      "review": 17,
+      "veto": 15
+    },
+    "extra_generic_denials": 4,
+    "frozen_failures": [
+      {
+        "expected": "title_required",
+        "input": "Create an event tomorrow at 9 am for an hour.",
+        "observed": {
+          "action": "set",
+          "date": "2027-01-05",
+          "duration_minutes": 60,
+          "end_utc": "2027-01-05T02:00:00Z",
+          "object": "calendar",
+          "start_utc": "2027-01-05T01:00:00Z",
+          "time": "09:00",
+          "timezone": "Asia/Shanghai",
+          "title": "an event"
+        },
+        "task": "calendar_set"
+      }
+    ],
+    "frozen_passed": 32,
+    "invalid_draft_envelopes": 5,
+    "literal_quote_preserved": true,
+    "post_freeze_passed": 33,
+    "typed_checks": [
+      {
+        "expected": "timezone_required",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "reference_required",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "invalid_reference",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "unknown_timezone",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "conflicting_timezone",
+        "passed": true,
+        "post_freeze_status": "veto",
+        "status": "veto"
+      },
+      {
+        "expected": "negation",
+        "passed": true,
+        "post_freeze_status": "veto",
+        "status": "veto"
+      },
+      {
+        "expected": "bulk_mutation",
+        "passed": true,
+        "post_freeze_status": "veto",
+        "status": "veto"
+      },
+      {
+        "expected": "bulk_mutation",
+        "passed": true,
+        "post_freeze_status": "veto",
+        "status": "veto"
+      },
+      {
+        "expected": "alternative",
+        "passed": true,
+        "post_freeze_status": "veto",
+        "status": "veto"
+      },
+      {
+        "expected": "conflicting_time",
+        "passed": true,
+        "post_freeze_status": "veto",
+        "status": "veto"
+      },
+      {
+        "expected": "conflicting_action",
+        "passed": true,
+        "post_freeze_status": "veto",
+        "status": "veto"
+      },
+      {
+        "expected": "conflicting_object",
+        "passed": true,
+        "post_freeze_status": "veto",
+        "status": "veto"
+      },
+      {
+        "expected": "not_future",
+        "passed": true,
+        "post_freeze_status": "veto",
+        "status": "veto"
+      },
+      {
+        "expected": "unsupported_repeat",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "invalid_time",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "invalid_date",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "meridiem_required",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "date_required",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "time_required",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "title_required",
+        "passed": false,
+        "post_freeze_status": "review",
+        "status": "draft"
+      },
+      {
+        "expected": "duration_required",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "invalid_interval",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "conflicting_duration",
+        "passed": true,
+        "post_freeze_status": "veto",
+        "status": "veto"
+      },
+      {
+        "expected": "conflicting_duration",
+        "passed": true,
+        "post_freeze_status": "veto",
+        "status": "veto"
+      },
+      {
+        "expected": "other",
+        "passed": true,
+        "post_freeze_status": "veto",
+        "status": "veto"
+      },
+      {
+        "expected": "precise_target_required",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "invalid_target_id",
+        "passed": true,
+        "post_freeze_status": "veto",
+        "status": "veto"
+      },
+      {
+        "expected": "conflicting_id",
+        "passed": true,
+        "post_freeze_status": "veto",
+        "status": "veto"
+      },
+      {
+        "expected": "dst_gap",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "dst_fold",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "dst_gap",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "dst_fold",
+        "passed": true,
+        "post_freeze_status": "review",
+        "status": "review"
+      },
+      {
+        "expected": "unsupported_task",
+        "passed": true,
+        "post_freeze_status": "veto",
+        "status": "veto"
+      }
+    ]
+  },
+  "lock_sha256": "5c76ea7cb19d30a93a7a3cb7bf3f3ec04c0128b75664189b9e78b0b009c7f10d",
+  "model": {
+    "outcomes": {
+      "ambiguous_target": 34,
+      "conflict": 896,
+      "no_history": 451,
+      "not_found": 494,
+      "simulated_add": 1696,
+      "simulated_query": 864,
+      "simulated_remove": 336,
+      "undone": 413
+    },
+    "paths": 1296,
+    "transitions": 5184
+  },
+  "strict_sha256": "d27285a9e60af493faa1a2cf887d76511cb8d0c73ea1e2730f0c3d1ef9a403c6",
+  "test_sha256": "77dfbe5dd30525ad8ef04929a46cfeb5a8ff68832b43910dd7356491f7e331ec",
+  "trace": [
+    {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "record": {
+        "end_utc": "2027-03-05T02:00:00Z",
+        "id": "C1",
+        "object": "calendar",
+        "start_utc": "2027-03-05T01:00:00Z",
+        "timezone": "Asia/Shanghai",
+        "title": "Demo"
+      },
+      "rev": 1,
+      "sandbox": true,
+      "status": "simulated_add"
+    },
+    {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "rev": 1,
+      "sandbox": true,
+      "status": "conflict"
+    },
+    {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "record": {
+        "end_utc": "2027-03-05T03:00:00Z",
+        "id": "C2",
+        "object": "calendar",
+        "start_utc": "2027-03-05T02:00:00Z",
+        "timezone": "Asia/Shanghai",
+        "title": "Demo"
+      },
+      "rev": 2,
+      "sandbox": true,
+      "status": "simulated_add"
+    },
+    {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "rev": 2,
+      "sandbox": true,
+      "status": "ambiguous_target"
+    },
+    {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "id": "C1",
+      "rev": 3,
+      "sandbox": true,
+      "status": "simulated_remove"
+    },
+    {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "rev": 3,
+      "sandbox": true,
+      "status": "old_request"
+    },
+    {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "rev": 3,
+      "sandbox": true,
+      "status": "stale_revision"
+    },
+    {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "rev": 4,
+      "sandbox": true,
+      "status": "undone"
+    },
+    {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "records": [
+        {
+          "end_utc": "2027-03-05T02:00:00Z",
+          "id": "C1",
+          "object": "calendar",
+          "start_utc": "2027-03-05T01:00:00Z",
+          "timezone": "Asia/Shanghai",
+          "title": "Demo"
+        },
+        {
+          "end_utc": "2027-03-05T03:00:00Z",
+          "id": "C2",
+          "object": "calendar",
+          "start_utc": "2027-03-05T02:00:00Z",
+          "timezone": "Asia/Shanghai",
+          "title": "Demo"
+        }
+      ],
+      "rev": 4,
+      "sandbox": true,
+      "status": "simulated_query"
+    },
+    {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "record": {
+        "end_utc": null,
+        "id": "A3",
+        "object": "alarm",
+        "start_utc": "2027-03-05T01:00:00Z",
+        "timezone": "UTC+08:00",
+        "title": null
+      },
+      "rev": 5,
+      "sandbox": true,
+      "status": "simulated_add"
+    },
+    {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "rev": 5,
+      "sandbox": true,
+      "status": "conflict"
+    },
+    {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "rev": 5,
+      "review": [
+        "precise_target_required"
+      ],
+      "sandbox": true,
+      "status": "veto",
+      "veto": [
+        "bulk_mutation"
+      ]
+    },
+    {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "id": "A3",
+      "rev": 6,
+      "sandbox": true,
+      "status": "simulated_remove"
+    },
+    {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "rev": 6,
+      "sandbox": true,
+      "status": "not_found"
+    }
+  ]
+}

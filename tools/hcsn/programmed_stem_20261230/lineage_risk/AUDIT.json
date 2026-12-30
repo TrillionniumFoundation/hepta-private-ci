@@ -1,0 +1,142 @@
+{
+  "arithmetic": {
+    "exact_account_bounds_checked": 4096,
+    "integer_grid_exponent": 80
+  },
+  "ascending": {
+    "consumed_after_withdrawal": "1/25",
+    "events": 580,
+    "generation_1": "revoked",
+    "generation_3": "invalid_ancestor",
+    "generation_4_budget": "1/400",
+    "journal_replayed": true,
+    "qualification_head": "root",
+    "sibling": "superseded",
+    "stale_anchor_rejected": true,
+    "working_heads": [
+      "root",
+      "w1",
+      "w3",
+      "root"
+    ]
+  },
+  "delay": {
+    "buffered_correct": 160,
+    "early_prefix": 0,
+    "first_adverse_prefix": 3,
+    "incomplete_tail_not_eligible": true,
+    "issued": 170,
+    "losses": 10,
+    "naive_filtered_path_would_pass": true,
+    "same_final_state_as_ordered": true
+  },
+  "paired": {
+    "all_both": {
+      "crossed": {
+        "error_above": false,
+        "error_below": true,
+        "gain_above": false,
+        "gain_below": false
+      },
+      "errors": 0,
+      "gain_floor": "0",
+      "net_improvements": 0,
+      "would_pass": false
+    },
+    "identical_prefix_possible_future_error_rates": [
+      0,
+      1
+    ],
+    "known_200_favorable_ineligible": true,
+    "neither_correct": {
+      "crossed": {
+        "error_above": true,
+        "error_below": false,
+        "gain_above": true,
+        "gain_below": false
+      },
+      "errors": 180,
+      "gain_floor": "-1/10",
+      "net_improvements": 0,
+      "would_pass": false
+    },
+    "noninferior": {
+      "crossed": {
+        "error_above": false,
+        "error_below": true,
+        "gain_above": true,
+        "gain_below": false
+      },
+      "errors": 0,
+      "gain_floor": "-1/10",
+      "net_improvements": 0,
+      "would_pass": true
+    },
+    "one_loss_at_second_position": {
+      "correct_changes": 274,
+      "errors": 1,
+      "first_synthetic_pass": 275,
+      "qualification_head": "root"
+    }
+  },
+  "profile": {
+    "attested": [],
+    "context": "controlled changes",
+    "error_cap": "1/20",
+    "family": "1/20",
+    "gain_floor": "0",
+    "mode": "synthetic",
+    "validator": "trusted-oracle"
+  },
+  "rejected": [
+    "no_evidence",
+    "stale_time",
+    "unchanged",
+    "withdrawal_not_draft",
+    "duplicate_case",
+    "wrong_branch",
+    "bad_class",
+    "early",
+    "unissued",
+    "wrong_source",
+    "missing_truth",
+    "duplicate_receipt_case",
+    "duplicate_receipt_id",
+    "wrong_parent",
+    "repeat_generation",
+    "repeat_revocation",
+    "revoked_generation",
+    "missing_attestation",
+    "missing_verifier",
+    "rejected_by_host"
+  ],
+  "selection": {
+    "all_generations_error_endpoint_budget": "1/80",
+    "fixed_59_zero_error_probability_at_null": 0.048494525249423236,
+    "independent_best_of_100_wrong_pass_probability": 0.993063679588981,
+    "perfect_rows_needed": {
+      "1": 125,
+      "2": 147,
+      "3": 161,
+      "4": 171,
+      "8": 196,
+      "32": 249,
+      "100": 293
+    },
+    "sum_first_eight_upper_approx": 0.0028613500063224915,
+    "unrounded_error_test_any_prefix_256": [
+      0.0016422930730838005,
+      0.0005313368998205691,
+      0.0002591197115233064,
+      0.00015514454297379618,
+      0.00010292605961182036,
+      7.187710616690276e-05,
+      5.561713459461304e-05,
+      4.3035478547683363e-05
+    ]
+  },
+  "source": {
+    "audit.py": "4df677f81b2033331f4d277e5a75b416d32376e143f8a51ecfce4693eb2a8175",
+    "lineage.py": "aa07a8f5bb51986877ba6fa37f7910a7827a2f78896bcec705a254bc274fda16"
+  }
+}
