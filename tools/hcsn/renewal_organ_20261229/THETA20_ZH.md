@@ -1,6 +1,6 @@
 # 将 Theta 正谱记忆直接写入 HIA 听觉通道
 
-原始双状态细胞与原始声学特征保留为两个对照。本通道使用仓库 [Theta 正谱构造器](../theta_memory_20261229/memory.py) 的同一张对数网格。模式数 151，容差 10⁻⁶，ρ=1/2。时间单位是一帧。将当前特征和历史加权和各占一半。以 K(k)=exp(k/4) erfc(√k/2) 为边界核，预期的每路离散系数为
+原始双状态细胞与原始声学特征保留为两个对照。本通道使用仓库 [Theta 正谱构造器](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b5b4cf1fe2305c1c620dc2a8c77754936e439fae/tools/hcsn/theta_memory_20261229/memory.py) 的同一张对数网格。模式数 151，容差 10⁻⁶，ρ=1/2。时间单位是一帧。将当前特征和历史加权和各占一半。以 K(k)=exp(k/4) erfc(√k/2) 为边界核，预期的每路离散系数为
 
 $$
 h_k=\tfrac12 [k=0]+\tfrac12 (K(k)-K(k+1)),\quad 0\le k<4096.
