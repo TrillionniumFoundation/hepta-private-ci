@@ -207,6 +207,25 @@ def check():
             branches["fp32_out23"]["vision"]["changed_class_scores"] == 10630 and
             not branches["q24_lanes"]["vision"]["changed_class_scores"] and
             preserve["witnesses"]["private_traces_separated"] == 21, "cross-head preservation")
+    risks = records["home_risk"]
+    chosen = risks["by_policy"]["selective"]["scopes"]["core"]
+    require(risks["script_sha256"] == sha("home_risk.py") and
+            risks["checked"]["n"] == more["all"]["n"] and
+            (chosen["proposed"],chosen["wrong"],chosen["wrong_from_queries"]) == (1964,124,78) and
+            risks["declared_action_count"] == 0, "risk review")
+    cross = records["results/cross"]
+    shift = records["results/translation"]
+    require(cross["edit_sha256"] == sha("results/translation.json") and not cross["production_admission"]
+            and shift["coordinate_scale"] == 1<<24 and (shift["old"],shift["new"]) == (4,1) and
+            sum(x*x for x in shift["delta"]) == 221681 < 2**18 and
+            shift["modified_q24"] == records["results/radius"]["original"]["grid_witness"][0]["edited_q24_bank_sha256"],
+            "committed change")
+    for cohort,old,changes in (("original",r0,[227]),("second",r1,[])):
+        result = cross["cohorts"][cohort]
+        require(result["rollback_exact"] and result["repeated_write_and_reversal_rejected"] and
+                result["proof"]["exact_decisions"] == old["n"] and result["changed"] == changes and
+                result["correct"] == old["tests"]["2^-14"]["correct_upper_bound"] ==
+                old["n"] - old["tests"]["2^-14"]["errors_uncorrectable"], "fixed-input optimum")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and

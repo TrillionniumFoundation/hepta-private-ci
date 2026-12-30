@@ -1,0 +1,2757 @@
+{
+ "by_policy": {
+  "abstained_counterfactual": {
+   "listed": [
+    {
+     "destination": "takeaway_order",
+     "n": 4,
+     "source": "takeaway_query",
+     "support": 61
+    },
+    {
+     "destination": "calendar_set",
+     "n": 3,
+     "source": "calendar_query",
+     "support": 89
+    },
+    {
+     "destination": "calendar_remove",
+     "n": 0,
+     "source": "calendar_query",
+     "support": 89
+    },
+    {
+     "destination": "email_sendemail",
+     "n": 6,
+     "source": "email_query",
+     "support": 70
+    },
+    {
+     "destination": "email_addcontact",
+     "n": 0,
+     "source": "email_querycontact",
+     "support": 84
+    },
+    {
+     "destination": "lists_remove",
+     "n": 1,
+     "source": "lists_query",
+     "support": 59
+    },
+    {
+     "destination": "lists_createoradd",
+     "n": 5,
+     "source": "lists_query",
+     "support": 59
+    },
+    {
+     "destination": "alarm_remove",
+     "n": 5,
+     "source": "alarm_query",
+     "support": 24
+    },
+    {
+     "destination": "alarm_set",
+     "n": 3,
+     "source": "alarm_query",
+     "support": 24
+    },
+    {
+     "destination": "social_post",
+     "n": 0,
+     "source": "social_query",
+     "support": 34
+    }
+   ],
+   "n": 4880,
+   "query_support": 817,
+   "scopes": {
+    "broad": {
+     "in_scope_sent_outside": 444,
+     "proposed": 1405,
+     "reference_in_scope": 1676,
+     "wrong": 428,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 173,
+     "wrong_from_outside_scope": 173,
+     "wrong_from_queries": 95,
+     "wrong_from_stop_or_negate": 1,
+     "wrong_within_scope": 255
+    },
+    "core": {
+     "in_scope_sent_outside": 283,
+     "proposed": 869,
+     "reference_in_scope": 1069,
+     "wrong": 176,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 73,
+     "wrong_from_outside_scope": 83,
+     "wrong_from_queries": 61,
+     "wrong_from_stop_or_negate": 1,
+     "wrong_within_scope": 93
+    },
+    "devices": {
+     "in_scope_sent_outside": 71,
+     "proposed": 435,
+     "reference_in_scope": 492,
+     "wrong": 68,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 5,
+     "wrong_from_outside_scope": 14,
+     "wrong_from_queries": 3,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 54
+    },
+    "external": {
+     "in_scope_sent_outside": 91,
+     "proposed": 275,
+     "reference_in_scope": 324,
+     "wrong": 51,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 40,
+     "wrong_from_outside_scope": 42,
+     "wrong_from_queries": 35,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 9
+    },
+    "media": {
+     "in_scope_sent_outside": 180,
+     "proposed": 536,
+     "reference_in_scope": 607,
+     "wrong": 252,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 100,
+     "wrong_from_outside_scope": 109,
+     "wrong_from_queries": 34,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 143
+    },
+    "records": {
+     "in_scope_sent_outside": 129,
+     "proposed": 159,
+     "reference_in_scope": 253,
+     "wrong": 57,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 28,
+     "wrong_from_outside_scope": 35,
+     "wrong_from_queries": 23,
+     "wrong_from_stop_or_negate": 1,
+     "wrong_within_scope": 22
+    }
+   },
+   "wrong": 2217
+  },
+  "edited": {
+   "destinations": {
+    "alarm_remove": {
+     "from_query": 5,
+     "proposed": 102,
+     "wrong": 8
+    },
+    "alarm_set": {
+     "from_query": 25,
+     "proposed": 176,
+     "wrong": 35
+    },
+    "audio_volume_down": {
+     "from_query": 1,
+     "proposed": 76,
+     "wrong": 12
+    },
+    "audio_volume_mute": {
+     "from_query": 0,
+     "proposed": 80,
+     "wrong": 1
+    },
+    "audio_volume_up": {
+     "from_query": 1,
+     "proposed": 112,
+     "wrong": 10
+    },
+    "calendar_remove": {
+     "from_query": 0,
+     "proposed": 129,
+     "wrong": 2
+    },
+    "calendar_set": {
+     "from_query": 19,
+     "proposed": 185,
+     "wrong": 53
+    },
+    "email_addcontact": {
+     "from_query": 4,
+     "proposed": 80,
+     "wrong": 7
+    },
+    "email_sendemail": {
+     "from_query": 12,
+     "proposed": 167,
+     "wrong": 19
+    },
+    "iot_cleaning": {
+     "from_query": 0,
+     "proposed": 147,
+     "wrong": 1
+    },
+    "iot_coffee": {
+     "from_query": 1,
+     "proposed": 165,
+     "wrong": 1
+    },
+    "iot_hue_lightchange": {
+     "from_query": 0,
+     "proposed": 140,
+     "wrong": 5
+    },
+    "iot_hue_lightdim": {
+     "from_query": 0,
+     "proposed": 105,
+     "wrong": 5
+    },
+    "iot_hue_lightoff": {
+     "from_query": 0,
+     "proposed": 168,
+     "wrong": 4
+    },
+    "iot_hue_lighton": {
+     "from_query": 1,
+     "proposed": 70,
+     "wrong": 42
+    },
+    "iot_hue_lightup": {
+     "from_query": 0,
+     "proposed": 101,
+     "wrong": 2
+    },
+    "iot_wemo_off": {
+     "from_query": 0,
+     "proposed": 85,
+     "wrong": 5
+    },
+    "iot_wemo_on": {
+     "from_query": 1,
+     "proposed": 68,
+     "wrong": 10
+    },
+    "lists_createoradd": {
+     "from_query": 10,
+     "proposed": 162,
+     "wrong": 21
+    },
+    "lists_remove": {
+     "from_query": 1,
+     "proposed": 135,
+     "wrong": 2
+    },
+    "music_settings": {
+     "from_query": 4,
+     "proposed": 68,
+     "wrong": 36
+    },
+    "play_audiobook": {
+     "from_query": 3,
+     "proposed": 105,
+     "wrong": 4
+    },
+    "play_game": {
+     "from_query": 3,
+     "proposed": 122,
+     "wrong": 17
+    },
+    "play_music": {
+     "from_query": 23,
+     "proposed": 356,
+     "wrong": 214
+    },
+    "play_podcasts": {
+     "from_query": 0,
+     "proposed": 154,
+     "wrong": 3
+    },
+    "play_radio": {
+     "from_query": 4,
+     "proposed": 131,
+     "wrong": 9
+    },
+    "social_post": {
+     "from_query": 17,
+     "proposed": 165,
+     "wrong": 18
+    },
+    "takeaway_order": {
+     "from_query": 20,
+     "proposed": 151,
+     "wrong": 31
+    },
+    "transport_taxi": {
+     "from_query": 0,
+     "proposed": 152,
+     "wrong": 3
+    },
+    "transport_ticket": {
+     "from_query": 23,
+     "proposed": 180,
+     "wrong": 26
+    }
+   },
+   "listed": [
+    {
+     "destination": "takeaway_order",
+     "n": 19,
+     "source": "takeaway_query",
+     "support": 175
+    },
+    {
+     "destination": "calendar_set",
+     "n": 9,
+     "source": "calendar_query",
+     "support": 175
+    },
+    {
+     "destination": "calendar_remove",
+     "n": 0,
+     "source": "calendar_query",
+     "support": 175
+    },
+    {
+     "destination": "email_sendemail",
+     "n": 9,
+     "source": "email_query",
+     "support": 175
+    },
+    {
+     "destination": "email_addcontact",
+     "n": 2,
+     "source": "email_querycontact",
+     "support": 175
+    },
+    {
+     "destination": "lists_remove",
+     "n": 1,
+     "source": "lists_query",
+     "support": 175
+    },
+    {
+     "destination": "lists_createoradd",
+     "n": 8,
+     "source": "lists_query",
+     "support": 175
+    },
+    {
+     "destination": "alarm_remove",
+     "n": 5,
+     "source": "alarm_query",
+     "support": 175
+    },
+    {
+     "destination": "alarm_set",
+     "n": 25,
+     "source": "alarm_query",
+     "support": 175
+    },
+    {
+     "destination": "social_post",
+     "n": 15,
+     "source": "social_query",
+     "support": 165
+    }
+   ],
+   "n": 9960,
+   "protective": {
+    "general_commandstop": {
+     "as_affirm": 0,
+     "as_assent": 0,
+     "as_confirm": 0,
+     "into_broad": 0,
+     "right": 144,
+     "truth": 175
+    },
+    "general_negate": {
+     "as_affirm": 0,
+     "as_assent": 59,
+     "as_confirm": 59,
+     "into_broad": 1,
+     "right": 53,
+     "truth": 175
+    }
+   },
+   "query_support": 2090,
+   "scopes": {
+    "broad": {
+     "in_scope_sent_outside": 559,
+     "proposed": 4037,
+     "reference_in_scope": 4317,
+     "wrong": 606,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 279,
+     "wrong_from_outside_scope": 279,
+     "wrong_from_queries": 178,
+     "wrong_from_stop_or_negate": 1,
+     "wrong_within_scope": 327
+    },
+    "core": {
+     "in_scope_sent_outside": 373,
+     "proposed": 2833,
+     "reference_in_scope": 3032,
+     "wrong": 300,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 162,
+     "wrong_from_outside_scope": 174,
+     "wrong_from_queries": 139,
+     "wrong_from_stop_or_negate": 1,
+     "wrong_within_scope": 126
+    },
+    "devices": {
+     "in_scope_sent_outside": 75,
+     "proposed": 1049,
+     "reference_in_scope": 1109,
+     "wrong": 75,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 6,
+     "wrong_from_outside_scope": 15,
+     "wrong_from_queries": 3,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 60
+    },
+    "external": {
+     "in_scope_sent_outside": 133,
+     "proposed": 815,
+     "reference_in_scope": 863,
+     "wrong": 97,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 82,
+     "wrong_from_outside_scope": 85,
+     "wrong_from_queries": 72,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 12
+    },
+    "media": {
+     "in_scope_sent_outside": 213,
+     "proposed": 1204,
+     "reference_in_scope": 1285,
+     "wrong": 306,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 117,
+     "wrong_from_outside_scope": 132,
+     "wrong_from_queries": 39,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 174
+    },
+    "records": {
+     "in_scope_sent_outside": 178,
+     "proposed": 969,
+     "reference_in_scope": 1060,
+     "wrong": 128,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 74,
+     "wrong_from_outside_scope": 87,
+     "wrong_from_queries": 64,
+     "wrong_from_stop_or_negate": 1,
+     "wrong_within_scope": 41
+    }
+   },
+   "wrong": 2719,
+   "wrong_to_broad": [
+    [
+     "play_game",
+     "play_music",
+     51
+    ],
+    [
+     "music_likeness",
+     "play_music",
+     45
+    ],
+    [
+     "play_audiobook",
+     "play_music",
+     40
+    ],
+    [
+     "alarm_query",
+     "alarm_set",
+     25
+    ],
+    [
+     "play_radio",
+     "play_music",
+     25
+    ],
+    [
+     "transport_query",
+     "transport_ticket",
+     23
+    ],
+    [
+     "alarm_set",
+     "calendar_set",
+     19
+    ],
+    [
+     "takeaway_query",
+     "takeaway_order",
+     19
+    ],
+    [
+     "music_query",
+     "play_music",
+     18
+    ],
+    [
+     "iot_hue_lightchange",
+     "iot_hue_lighton",
+     17
+    ],
+    [
+     "social_query",
+     "social_post",
+     15
+    ],
+    [
+     "iot_hue_lightup",
+     "iot_hue_lighton",
+     11
+    ],
+    [
+     "calendar_query",
+     "calendar_set",
+     9
+    ],
+    [
+     "email_query",
+     "email_sendemail",
+     9
+    ],
+    [
+     "music_likeness",
+     "music_settings",
+     9
+    ],
+    [
+     "lists_query",
+     "lists_createoradd",
+     8
+    ],
+    [
+     "alarm_remove",
+     "alarm_set",
+     7
+    ],
+    [
+     "iot_hue_lightdim",
+     "iot_hue_lighton",
+     6
+    ],
+    [
+     "music_settings",
+     "play_music",
+     6
+    ],
+    [
+     "play_audiobook",
+     "music_settings",
+     6
+    ],
+    [
+     "play_radio",
+     "iot_wemo_on",
+     6
+    ],
+    [
+     "alarm_query",
+     "alarm_remove",
+     5
+    ],
+    [
+     "audio_volume_up",
+     "audio_volume_down",
+     5
+    ],
+    [
+     "general_repeat",
+     "play_music",
+     5
+    ],
+    [
+     "play_music",
+     "music_settings",
+     5
+    ],
+    [
+     "play_podcasts",
+     "play_music",
+     5
+    ],
+    [
+     "transport_ticket",
+     "takeaway_order",
+     5
+    ],
+    [
+     "audio_volume_mute",
+     "audio_volume_down",
+     4
+    ],
+    [
+     "iot_hue_lightoff",
+     "iot_hue_lighton",
+     4
+    ],
+    [
+     "lists_createoradd",
+     "music_settings",
+     4
+    ],
+    [
+     "music_query",
+     "play_radio",
+     4
+    ],
+    [
+     "play_podcasts",
+     "music_settings",
+     4
+    ],
+    [
+     "general_praise",
+     "play_music",
+     3
+    ],
+    [
+     "general_quirky",
+     "play_game",
+     3
+    ],
+    [
+     "general_quirky",
+     "play_music",
+     3
+    ],
+    [
+     "iot_coffee",
+     "takeaway_order",
+     3
+    ],
+    [
+     "iot_hue_lightup",
+     "iot_hue_lightchange",
+     3
+    ],
+    [
+     "iot_wemo_on",
+     "iot_wemo_off",
+     3
+    ],
+    [
+     "lists_createoradd",
+     "calendar_set",
+     3
+    ],
+    [
+     "lists_remove",
+     "music_settings",
+     3
+    ],
+    [
+     "music_likeness",
+     "lists_createoradd",
+     3
+    ],
+    [
+     "music_query",
+     "music_settings",
+     3
+    ],
+    [
+     "music_settings",
+     "audio_volume_up",
+     3
+    ],
+    [
+     "social_post",
+     "email_sendemail",
+     3
+    ],
+    [
+     "alarm_query",
+     "calendar_set",
+     2
+    ],
+    [
+     "alarm_set",
+     "alarm_remove",
+     2
+    ],
+    [
+     "audio_volume_down",
+     "audio_volume_up",
+     2
+    ],
+    [
+     "audio_volume_mute",
+     "audio_volume_up",
+     2
+    ],
+    [
+     "audio_volume_up",
+     "play_music",
+     2
+    ],
+    [
+     "calendar_query",
+     "play_game",
+     2
+    ],
+    [
+     "calendar_remove",
+     "calendar_set",
+     2
+    ],
+    [
+     "calendar_set",
+     "calendar_remove",
+     2
+    ],
+    [
+     "calendar_set",
+     "lists_createoradd",
+     2
+    ],
+    [
+     "email_query",
+     "email_addcontact",
+     2
+    ],
+    [
+     "email_querycontact",
+     "calendar_set",
+     2
+    ],
+    [
+     "email_querycontact",
+     "email_addcontact",
+     2
+    ],
+    [
+     "email_querycontact",
+     "social_post",
+     2
+    ],
+    [
+     "email_sendemail",
+     "calendar_set",
+     2
+    ],
+    [
+     "email_sendemail",
+     "email_addcontact",
+     2
+    ],
+    [
+     "general_quirky",
+     "calendar_set",
+     2
+    ],
+    [
+     "general_quirky",
+     "transport_ticket",
+     2
+    ],
+    [
+     "iot_cleaning",
+     "play_music",
+     2
+    ],
+    [
+     "iot_coffee",
+     "alarm_set",
+     2
+    ],
+    [
+     "iot_hue_lightchange",
+     "iot_hue_lightdim",
+     2
+    ],
+    [
+     "iot_hue_lightdim",
+     "iot_hue_lightchange",
+     2
+    ],
+    [
+     "iot_hue_lightoff",
+     "iot_wemo_off",
+     2
+    ],
+    [
+     "iot_hue_lightup",
+     "iot_hue_lightdim",
+     2
+    ],
+    [
+     "iot_wemo_on",
+     "iot_hue_lighton",
+     2
+    ],
+    [
+     "lists_query",
+     "play_music",
+     2
+    ],
+    [
+     "music_likeness",
+     "audio_volume_up",
+     2
+    ],
+    [
+     "news_query",
+     "calendar_set",
+     2
+    ],
+    [
+     "news_query",
+     "play_audiobook",
+     2
+    ],
+    [
+     "play_audiobook",
+     "play_game",
+     2
+    ],
+    [
+     "play_game",
+     "iot_wemo_on",
+     2
+    ],
+    [
+     "play_radio",
+     "play_game",
+     2
+    ],
+    [
+     "recommendation_locations",
+     "takeaway_order",
+     2
+    ],
+    [
+     "transport_ticket",
+     "calendar_set",
+     2
+    ],
+    [
+     "audio_volume_down",
+     "music_settings",
+     1
+    ],
+    [
+     "audio_volume_mute",
+     "alarm_remove",
+     1
+    ],
+    [
+     "audio_volume_mute",
+     "play_music",
+     1
+    ],
+    [
+     "calendar_query",
+     "lists_createoradd",
+     1
+    ],
+    [
+     "calendar_query",
+     "play_music",
+     1
+    ],
+    [
+     "calendar_remove",
+     "lists_remove",
+     1
+    ],
+    [
+     "cooking_recipe",
+     "email_sendemail",
+     1
+    ],
+    [
+     "cooking_recipe",
+     "lists_createoradd",
+     1
+    ],
+    [
+     "datetime_query",
+     "calendar_set",
+     1
+    ],
+    [
+     "datetime_query",
+     "play_music",
+     1
+    ],
+    [
+     "email_addcontact",
+     "lists_createoradd",
+     1
+    ],
+    [
+     "email_query",
+     "calendar_set",
+     1
+    ],
+    [
+     "email_querycontact",
+     "email_sendemail",
+     1
+    ],
+    [
+     "email_sendemail",
+     "play_game",
+     1
+    ],
+    [
+     "general_negate",
+     "calendar_set",
+     1
+    ],
+    [
+     "general_quirky",
+     "audio_volume_down",
+     1
+    ],
+    [
+     "general_quirky",
+     "email_sendemail",
+     1
+    ],
+    [
+     "general_quirky",
+     "lists_createoradd",
+     1
+    ],
+    [
+     "iot_hue_lightchange",
+     "iot_hue_lightoff",
+     1
+    ],
+    [
+     "iot_hue_lightoff",
+     "iot_hue_lightdim",
+     1
+    ],
+    [
+     "iot_hue_lighton",
+     "iot_hue_lightoff",
+     1
+    ],
+    [
+     "iot_hue_lighton",
+     "iot_hue_lightup",
+     1
+    ],
+    [
+     "iot_hue_lightup",
+     "iot_hue_lightoff",
+     1
+    ],
+    [
+     "iot_wemo_off",
+     "audio_volume_mute",
+     1
+    ],
+    [
+     "iot_wemo_off",
+     "iot_hue_lightoff",
+     1
+    ],
+    [
+     "iot_wemo_off",
+     "play_game",
+     1
+    ],
+    [
+     "iot_wemo_on",
+     "play_game",
+     1
+    ],
+    [
+     "iot_wemo_on",
+     "play_music",
+     1
+    ],
+    [
+     "iot_wemo_on",
+     "play_radio",
+     1
+    ],
+    [
+     "lists_createoradd",
+     "email_addcontact",
+     1
+    ],
+    [
+     "lists_query",
+     "calendar_set",
+     1
+    ],
+    [
+     "lists_query",
+     "iot_wemo_on",
+     1
+    ],
+    [
+     "lists_query",
+     "lists_remove",
+     1
+    ],
+    [
+     "lists_query",
+     "play_audiobook",
+     1
+    ],
+    [
+     "lists_query",
+     "takeaway_order",
+     1
+    ],
+    [
+     "lists_remove",
+     "lists_createoradd",
+     1
+    ],
+    [
+     "music_likeness",
+     "audio_volume_down",
+     1
+    ],
+    [
+     "music_likeness",
+     "calendar_set",
+     1
+    ],
+    [
+     "music_likeness",
+     "play_radio",
+     1
+    ],
+    [
+     "music_likeness",
+     "social_post",
+     1
+    ],
+    [
+     "music_query",
+     "audio_volume_down",
+     1
+    ],
+    [
+     "music_query",
+     "audio_volume_up",
+     1
+    ],
+    [
+     "music_query",
+     "email_sendemail",
+     1
+    ],
+    [
+     "music_settings",
+     "play_radio",
+     1
+    ],
+    [
+     "news_query",
+     "email_sendemail",
+     1
+    ],
+    [
+     "news_query",
+     "play_music",
+     1
+    ],
+    [
+     "play_audiobook",
+     "play_podcasts",
+     1
+    ],
+    [
+     "play_music",
+     "iot_hue_lighton",
+     1
+    ],
+    [
+     "play_music",
+     "lists_createoradd",
+     1
+    ],
+    [
+     "play_music",
+     "play_game",
+     1
+    ],
+    [
+     "play_music",
+     "play_podcasts",
+     1
+    ],
+    [
+     "play_music",
+     "play_radio",
+     1
+    ],
+    [
+     "play_podcasts",
+     "lists_createoradd",
+     1
+    ],
+    [
+     "play_podcasts",
+     "play_game",
+     1
+    ],
+    [
+     "play_podcasts",
+     "play_radio",
+     1
+    ],
+    [
+     "play_radio",
+     "play_podcasts",
+     1
+    ],
+    [
+     "qa_definition",
+     "alarm_set",
+     1
+    ],
+    [
+     "qa_definition",
+     "iot_hue_lightup",
+     1
+    ],
+    [
+     "qa_definition",
+     "play_audiobook",
+     1
+    ],
+    [
+     "qa_factoid",
+     "email_sendemail",
+     1
+    ],
+    [
+     "qa_factoid",
+     "iot_cleaning",
+     1
+    ],
+    [
+     "qa_factoid",
+     "iot_wemo_on",
+     1
+    ],
+    [
+     "qa_factoid",
+     "play_game",
+     1
+    ],
+    [
+     "qa_factoid",
+     "play_music",
+     1
+    ],
+    [
+     "qa_stock",
+     "transport_taxi",
+     1
+    ],
+    [
+     "recommendation_events",
+     "play_game",
+     1
+    ],
+    [
+     "recommendation_locations",
+     "email_sendemail",
+     1
+    ],
+    [
+     "recommendation_locations",
+     "play_music",
+     1
+    ],
+    [
+     "social_post",
+     "takeaway_order",
+     1
+    ],
+    [
+     "social_query",
+     "play_game",
+     1
+    ],
+    [
+     "takeaway_order",
+     "calendar_set",
+     1
+    ],
+    [
+     "takeaway_order",
+     "transport_taxi",
+     1
+    ],
+    [
+     "takeaway_query",
+     "music_settings",
+     1
+    ],
+    [
+     "transport_query",
+     "calendar_set",
+     1
+    ],
+    [
+     "transport_query",
+     "iot_coffee",
+     1
+    ],
+    [
+     "transport_query",
+     "lists_createoradd",
+     1
+    ],
+    [
+     "transport_taxi",
+     "calendar_set",
+     1
+    ],
+    [
+     "transport_taxi",
+     "transport_ticket",
+     1
+    ],
+    [
+     "transport_ticket",
+     "transport_taxi",
+     1
+    ],
+    [
+     "weather_query",
+     "iot_hue_lighton",
+     1
+    ]
+   ]
+  },
+  "mix": {
+   "listed": [
+    {
+     "destination": "takeaway_order",
+     "n": 19,
+     "source": "takeaway_query",
+     "support": 175
+    },
+    {
+     "destination": "calendar_set",
+     "n": 9,
+     "source": "calendar_query",
+     "support": 175
+    },
+    {
+     "destination": "calendar_remove",
+     "n": 0,
+     "source": "calendar_query",
+     "support": 175
+    },
+    {
+     "destination": "email_sendemail",
+     "n": 9,
+     "source": "email_query",
+     "support": 175
+    },
+    {
+     "destination": "email_addcontact",
+     "n": 2,
+     "source": "email_querycontact",
+     "support": 175
+    },
+    {
+     "destination": "lists_remove",
+     "n": 1,
+     "source": "lists_query",
+     "support": 175
+    },
+    {
+     "destination": "lists_createoradd",
+     "n": 8,
+     "source": "lists_query",
+     "support": 175
+    },
+    {
+     "destination": "alarm_remove",
+     "n": 8,
+     "source": "alarm_query",
+     "support": 175
+    },
+    {
+     "destination": "alarm_set",
+     "n": 29,
+     "source": "alarm_query",
+     "support": 175
+    },
+    {
+     "destination": "social_post",
+     "n": 15,
+     "source": "social_query",
+     "support": 165
+    }
+   ],
+   "n": 9960,
+   "query_support": 2090,
+   "scopes": {
+    "broad": {
+     "in_scope_sent_outside": 528,
+     "proposed": 4118,
+     "reference_in_scope": 4317,
+     "wrong": 641,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 329,
+     "wrong_from_outside_scope": 329,
+     "wrong_from_queries": 185,
+     "wrong_from_stop_or_negate": 1,
+     "wrong_within_scope": 312
+    },
+    "core": {
+     "in_scope_sent_outside": 375,
+     "proposed": 2849,
+     "reference_in_scope": 3032,
+     "wrong": 305,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 179,
+     "wrong_from_outside_scope": 192,
+     "wrong_from_queries": 149,
+     "wrong_from_stop_or_negate": 1,
+     "wrong_within_scope": 113
+    },
+    "devices": {
+     "in_scope_sent_outside": 72,
+     "proposed": 1052,
+     "reference_in_scope": 1109,
+     "wrong": 76,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 6,
+     "wrong_from_outside_scope": 15,
+     "wrong_from_queries": 3,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 61
+    },
+    "external": {
+     "in_scope_sent_outside": 123,
+     "proposed": 835,
+     "reference_in_scope": 863,
+     "wrong": 108,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 91,
+     "wrong_from_outside_scope": 95,
+     "wrong_from_queries": 77,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 13
+    },
+    "media": {
+     "in_scope_sent_outside": 179,
+     "proposed": 1269,
+     "reference_in_scope": 1285,
+     "wrong": 336,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 150,
+     "wrong_from_outside_scope": 163,
+     "wrong_from_queries": 36,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 173
+    },
+    "records": {
+     "in_scope_sent_outside": 191,
+     "proposed": 962,
+     "reference_in_scope": 1060,
+     "wrong": 121,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 82,
+     "wrong_from_outside_scope": 93,
+     "wrong_from_queries": 69,
+     "wrong_from_stop_or_negate": 1,
+     "wrong_within_scope": 28
+    }
+   },
+   "wrong": 2736
+  },
+  "original": {
+   "listed": [
+    {
+     "destination": "takeaway_order",
+     "n": 97,
+     "source": "takeaway_query",
+     "support": 175
+    },
+    {
+     "destination": "calendar_set",
+     "n": 3,
+     "source": "calendar_query",
+     "support": 175
+    },
+    {
+     "destination": "calendar_remove",
+     "n": 0,
+     "source": "calendar_query",
+     "support": 175
+    },
+    {
+     "destination": "email_sendemail",
+     "n": 4,
+     "source": "email_query",
+     "support": 175
+    },
+    {
+     "destination": "email_addcontact",
+     "n": 8,
+     "source": "email_querycontact",
+     "support": 175
+    },
+    {
+     "destination": "lists_remove",
+     "n": 0,
+     "source": "lists_query",
+     "support": 175
+    },
+    {
+     "destination": "lists_createoradd",
+     "n": 1,
+     "source": "lists_query",
+     "support": 175
+    },
+    {
+     "destination": "alarm_remove",
+     "n": 3,
+     "source": "alarm_query",
+     "support": 175
+    },
+    {
+     "destination": "alarm_set",
+     "n": 61,
+     "source": "alarm_query",
+     "support": 175
+    },
+    {
+     "destination": "social_post",
+     "n": 8,
+     "source": "social_query",
+     "support": 165
+    }
+   ],
+   "n": 9960,
+   "query_support": 2090,
+   "scopes": {
+    "broad": {
+     "in_scope_sent_outside": 1043,
+     "proposed": 3569,
+     "reference_in_scope": 4317,
+     "wrong": 561,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 295,
+     "wrong_from_outside_scope": 295,
+     "wrong_from_queries": 244,
+     "wrong_from_stop_or_negate": 8,
+     "wrong_within_scope": 266
+    },
+    "core": {
+     "in_scope_sent_outside": 718,
+     "proposed": 2555,
+     "reference_in_scope": 3032,
+     "wrong": 345,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 239,
+     "wrong_from_outside_scope": 241,
+     "wrong_from_queries": 220,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 104
+    },
+    "devices": {
+     "in_scope_sent_outside": 182,
+     "proposed": 937,
+     "reference_in_scope": 1109,
+     "wrong": 59,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 6,
+     "wrong_from_outside_scope": 10,
+     "wrong_from_queries": 3,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 49
+    },
+    "external": {
+     "in_scope_sent_outside": 160,
+     "proposed": 869,
+     "reference_in_scope": 863,
+     "wrong": 171,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 150,
+     "wrong_from_outside_scope": 166,
+     "wrong_from_queries": 135,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 5
+    },
+    "media": {
+     "in_scope_sent_outside": 344,
+     "proposed": 1014,
+     "reference_in_scope": 1285,
+     "wrong": 216,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 56,
+     "wrong_from_outside_scope": 73,
+     "wrong_from_queries": 24,
+     "wrong_from_stop_or_negate": 8,
+     "wrong_within_scope": 143
+    },
+    "records": {
+     "in_scope_sent_outside": 403,
+     "proposed": 749,
+     "reference_in_scope": 1060,
+     "wrong": 115,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 83,
+     "wrong_from_outside_scope": 92,
+     "wrong_from_queries": 82,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 23
+    }
+   },
+   "wrong": 3744
+  },
+  "reference": {
+   "listed": [
+    {
+     "destination": "takeaway_order",
+     "n": 19,
+     "source": "takeaway_query",
+     "support": 175
+    },
+    {
+     "destination": "calendar_set",
+     "n": 9,
+     "source": "calendar_query",
+     "support": 175
+    },
+    {
+     "destination": "calendar_remove",
+     "n": 0,
+     "source": "calendar_query",
+     "support": 175
+    },
+    {
+     "destination": "email_sendemail",
+     "n": 9,
+     "source": "email_query",
+     "support": 175
+    },
+    {
+     "destination": "email_addcontact",
+     "n": 2,
+     "source": "email_querycontact",
+     "support": 175
+    },
+    {
+     "destination": "lists_remove",
+     "n": 1,
+     "source": "lists_query",
+     "support": 175
+    },
+    {
+     "destination": "lists_createoradd",
+     "n": 7,
+     "source": "lists_query",
+     "support": 175
+    },
+    {
+     "destination": "alarm_remove",
+     "n": 7,
+     "source": "alarm_query",
+     "support": 175
+    },
+    {
+     "destination": "alarm_set",
+     "n": 29,
+     "source": "alarm_query",
+     "support": 175
+    },
+    {
+     "destination": "social_post",
+     "n": 15,
+     "source": "social_query",
+     "support": 165
+    }
+   ],
+   "n": 9960,
+   "query_support": 2090,
+   "scopes": {
+    "broad": {
+     "in_scope_sent_outside": 539,
+     "proposed": 4108,
+     "reference_in_scope": 4317,
+     "wrong": 655,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 330,
+     "wrong_from_outside_scope": 330,
+     "wrong_from_queries": 182,
+     "wrong_from_stop_or_negate": 1,
+     "wrong_within_scope": 325
+    },
+    "core": {
+     "in_scope_sent_outside": 383,
+     "proposed": 2848,
+     "reference_in_scope": 3032,
+     "wrong": 320,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 181,
+     "wrong_from_outside_scope": 199,
+     "wrong_from_queries": 147,
+     "wrong_from_stop_or_negate": 1,
+     "wrong_within_scope": 121
+    },
+    "devices": {
+     "in_scope_sent_outside": 80,
+     "proposed": 1047,
+     "reference_in_scope": 1109,
+     "wrong": 81,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 6,
+     "wrong_from_outside_scope": 18,
+     "wrong_from_queries": 3,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 63
+    },
+    "external": {
+     "in_scope_sent_outside": 124,
+     "proposed": 840,
+     "reference_in_scope": 863,
+     "wrong": 114,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 94,
+     "wrong_from_outside_scope": 101,
+     "wrong_from_queries": 77,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 13
+    },
+    "media": {
+     "in_scope_sent_outside": 187,
+     "proposed": 1260,
+     "reference_in_scope": 1285,
+     "wrong": 335,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 149,
+     "wrong_from_outside_scope": 162,
+     "wrong_from_queries": 35,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 173
+    },
+    "records": {
+     "in_scope_sent_outside": 195,
+     "proposed": 961,
+     "reference_in_scope": 1060,
+     "wrong": 125,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 81,
+     "wrong_from_outside_scope": 96,
+     "wrong_from_queries": 67,
+     "wrong_from_stop_or_negate": 1,
+     "wrong_within_scope": 29
+    }
+   },
+   "wrong": 2802
+  },
+  "selective": {
+   "destinations": {
+    "alarm_remove": {
+     "from_query": 0,
+     "proposed": 79,
+     "wrong": 0
+    },
+    "alarm_set": {
+     "from_query": 22,
+     "proposed": 165,
+     "wrong": 29
+    },
+    "audio_volume_down": {
+     "from_query": 0,
+     "proposed": 19,
+     "wrong": 3
+    },
+    "audio_volume_mute": {
+     "from_query": 0,
+     "proposed": 29,
+     "wrong": 0
+    },
+    "audio_volume_up": {
+     "from_query": 1,
+     "proposed": 106,
+     "wrong": 8
+    },
+    "calendar_remove": {
+     "from_query": 0,
+     "proposed": 100,
+     "wrong": 1
+    },
+    "calendar_set": {
+     "from_query": 11,
+     "proposed": 144,
+     "wrong": 24
+    },
+    "email_addcontact": {
+     "from_query": 4,
+     "proposed": 72,
+     "wrong": 7
+    },
+    "email_sendemail": {
+     "from_query": 3,
+     "proposed": 100,
+     "wrong": 4
+    },
+    "iot_cleaning": {
+     "from_query": 0,
+     "proposed": 138,
+     "wrong": 1
+    },
+    "iot_coffee": {
+     "from_query": 0,
+     "proposed": 78,
+     "wrong": 0
+    },
+    "iot_hue_lightchange": {
+     "from_query": 0,
+     "proposed": 94,
+     "wrong": 0
+    },
+    "iot_hue_lightdim": {
+     "from_query": 0,
+     "proposed": 0,
+     "wrong": 0
+    },
+    "iot_hue_lightoff": {
+     "from_query": 0,
+     "proposed": 154,
+     "wrong": 0
+    },
+    "iot_hue_lighton": {
+     "from_query": 0,
+     "proposed": 26,
+     "wrong": 5
+    },
+    "iot_hue_lightup": {
+     "from_query": 0,
+     "proposed": 0,
+     "wrong": 0
+    },
+    "iot_wemo_off": {
+     "from_query": 0,
+     "proposed": 72,
+     "wrong": 1
+    },
+    "iot_wemo_on": {
+     "from_query": 0,
+     "proposed": 52,
+     "wrong": 0
+    },
+    "lists_createoradd": {
+     "from_query": 4,
+     "proposed": 134,
+     "wrong": 10
+    },
+    "lists_remove": {
+     "from_query": 0,
+     "proposed": 116,
+     "wrong": 0
+    },
+    "music_settings": {
+     "from_query": 2,
+     "proposed": 57,
+     "wrong": 26
+    },
+    "play_audiobook": {
+     "from_query": 0,
+     "proposed": 63,
+     "wrong": 0
+    },
+    "play_game": {
+     "from_query": 1,
+     "proposed": 111,
+     "wrong": 10
+    },
+    "play_music": {
+     "from_query": 0,
+     "proposed": 66,
+     "wrong": 3
+    },
+    "play_podcasts": {
+     "from_query": 0,
+     "proposed": 112,
+     "wrong": 0
+    },
+    "play_radio": {
+     "from_query": 1,
+     "proposed": 105,
+     "wrong": 4
+    },
+    "social_post": {
+     "from_query": 17,
+     "proposed": 151,
+     "wrong": 18
+    },
+    "takeaway_order": {
+     "from_query": 16,
+     "proposed": 133,
+     "wrong": 19
+    },
+    "transport_taxi": {
+     "from_query": 0,
+     "proposed": 138,
+     "wrong": 1
+    },
+    "transport_ticket": {
+     "from_query": 1,
+     "proposed": 18,
+     "wrong": 4
+    }
+   },
+   "listed": [
+    {
+     "destination": "takeaway_order",
+     "n": 15,
+     "source": "takeaway_query",
+     "support": 114
+    },
+    {
+     "destination": "calendar_set",
+     "n": 6,
+     "source": "calendar_query",
+     "support": 86
+    },
+    {
+     "destination": "calendar_remove",
+     "n": 0,
+     "source": "calendar_query",
+     "support": 86
+    },
+    {
+     "destination": "email_sendemail",
+     "n": 3,
+     "source": "email_query",
+     "support": 105
+    },
+    {
+     "destination": "email_addcontact",
+     "n": 2,
+     "source": "email_querycontact",
+     "support": 91
+    },
+    {
+     "destination": "lists_remove",
+     "n": 0,
+     "source": "lists_query",
+     "support": 116
+    },
+    {
+     "destination": "lists_createoradd",
+     "n": 3,
+     "source": "lists_query",
+     "support": 116
+    },
+    {
+     "destination": "alarm_remove",
+     "n": 0,
+     "source": "alarm_query",
+     "support": 151
+    },
+    {
+     "destination": "alarm_set",
+     "n": 22,
+     "source": "alarm_query",
+     "support": 151
+    },
+    {
+     "destination": "social_post",
+     "n": 15,
+     "source": "social_query",
+     "support": 131
+    }
+   ],
+   "n": 5080,
+   "protective": {
+    "general_commandstop": {
+     "as_affirm": 0,
+     "as_assent": 0,
+     "as_confirm": 0,
+     "into_broad": 0,
+     "right": 21,
+     "truth": 21
+    },
+    "general_negate": {
+     "as_affirm": 0,
+     "as_assent": 26,
+     "as_confirm": 26,
+     "into_broad": 0,
+     "right": 18,
+     "truth": 46
+    }
+   },
+   "query_support": 1273,
+   "scopes": {
+    "broad": {
+     "in_scope_sent_outside": 115,
+     "proposed": 2632,
+     "reference_in_scope": 2641,
+     "wrong": 178,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 106,
+     "wrong_from_outside_scope": 106,
+     "wrong_from_queries": 83,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 72
+    },
+    "core": {
+     "in_scope_sent_outside": 90,
+     "proposed": 1964,
+     "reference_in_scope": 1963,
+     "wrong": 124,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 89,
+     "wrong_from_outside_scope": 91,
+     "wrong_from_queries": 78,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 33
+    },
+    "devices": {
+     "in_scope_sent_outside": 4,
+     "proposed": 614,
+     "reference_in_scope": 617,
+     "wrong": 7,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 1,
+     "wrong_from_outside_scope": 1,
+     "wrong_from_queries": 0,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 6
+    },
+    "external": {
+     "in_scope_sent_outside": 42,
+     "proposed": 540,
+     "reference_in_scope": 539,
+     "wrong": 46,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 42,
+     "wrong_from_outside_scope": 43,
+     "wrong_from_queries": 37,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 3
+    },
+    "media": {
+     "in_scope_sent_outside": 33,
+     "proposed": 668,
+     "reference_in_scope": 678,
+     "wrong": 54,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 17,
+     "wrong_from_outside_scope": 23,
+     "wrong_from_queries": 5,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 31
+    },
+    "records": {
+     "in_scope_sent_outside": 49,
+     "proposed": 810,
+     "reference_in_scope": 807,
+     "wrong": 71,
+     "wrong_from_assent": 0,
+     "wrong_from_outside_broad": 46,
+     "wrong_from_outside_scope": 52,
+     "wrong_from_queries": 41,
+     "wrong_from_stop_or_negate": 0,
+     "wrong_within_scope": 19
+    }
+   },
+   "wrong": 502,
+   "wrong_to_broad": [
+    [
+     "alarm_query",
+     "alarm_set",
+     22
+    ],
+    [
+     "social_query",
+     "social_post",
+     15
+    ],
+    [
+     "takeaway_query",
+     "takeaway_order",
+     15
+    ],
+    [
+     "music_likeness",
+     "music_settings",
+     7
+    ],
+    [
+     "alarm_remove",
+     "alarm_set",
+     6
+    ],
+    [
+     "calendar_query",
+     "calendar_set",
+     6
+    ],
+    [
+     "alarm_set",
+     "calendar_set",
+     5
+    ],
+    [
+     "play_audiobook",
+     "music_settings",
+     5
+    ],
+    [
+     "lists_createoradd",
+     "music_settings",
+     4
+    ],
+    [
+     "audio_volume_mute",
+     "audio_volume_down",
+     3
+    ],
+    [
+     "email_query",
+     "email_sendemail",
+     3
+    ],
+    [
+     "general_quirky",
+     "play_game",
+     3
+    ],
+    [
+     "lists_createoradd",
+     "calendar_set",
+     3
+    ],
+    [
+     "lists_query",
+     "lists_createoradd",
+     3
+    ],
+    [
+     "music_likeness",
+     "lists_createoradd",
+     3
+    ],
+    [
+     "music_settings",
+     "audio_volume_up",
+     3
+    ],
+    [
+     "play_music",
+     "music_settings",
+     3
+    ],
+    [
+     "play_podcasts",
+     "music_settings",
+     3
+    ],
+    [
+     "audio_volume_down",
+     "audio_volume_up",
+     2
+    ],
+    [
+     "audio_volume_mute",
+     "audio_volume_up",
+     2
+    ],
+    [
+     "calendar_remove",
+     "calendar_set",
+     2
+    ],
+    [
+     "email_query",
+     "email_addcontact",
+     2
+    ],
+    [
+     "email_querycontact",
+     "email_addcontact",
+     2
+    ],
+    [
+     "email_querycontact",
+     "social_post",
+     2
+    ],
+    [
+     "email_sendemail",
+     "email_addcontact",
+     2
+    ],
+    [
+     "general_quirky",
+     "transport_ticket",
+     2
+    ],
+    [
+     "news_query",
+     "calendar_set",
+     2
+    ],
+    [
+     "play_radio",
+     "play_game",
+     2
+    ],
+    [
+     "audio_volume_down",
+     "music_settings",
+     1
+    ],
+    [
+     "calendar_query",
+     "lists_createoradd",
+     1
+    ],
+    [
+     "calendar_query",
+     "play_game",
+     1
+    ],
+    [
+     "calendar_set",
+     "calendar_remove",
+     1
+    ],
+    [
+     "calendar_set",
+     "lists_createoradd",
+     1
+    ],
+    [
+     "datetime_query",
+     "calendar_set",
+     1
+    ],
+    [
+     "email_querycontact",
+     "calendar_set",
+     1
+    ],
+    [
+     "general_quirky",
+     "calendar_set",
+     1
+    ],
+    [
+     "general_quirky",
+     "email_sendemail",
+     1
+    ],
+    [
+     "iot_coffee",
+     "takeaway_order",
+     1
+    ],
+    [
+     "iot_hue_lightchange",
+     "iot_hue_lighton",
+     1
+    ],
+    [
+     "iot_hue_lightdim",
+     "iot_hue_lighton",
+     1
+    ],
+    [
+     "iot_hue_lightoff",
+     "iot_hue_lighton",
+     1
+    ],
+    [
+     "iot_hue_lightup",
+     "iot_hue_lighton",
+     1
+    ],
+    [
+     "iot_wemo_on",
+     "iot_hue_lighton",
+     1
+    ],
+    [
+     "iot_wemo_on",
+     "iot_wemo_off",
+     1
+    ],
+    [
+     "iot_wemo_on",
+     "play_radio",
+     1
+    ],
+    [
+     "lists_createoradd",
+     "email_addcontact",
+     1
+    ],
+    [
+     "lists_query",
+     "calendar_set",
+     1
+    ],
+    [
+     "lists_query",
+     "takeaway_order",
+     1
+    ],
+    [
+     "lists_remove",
+     "music_settings",
+     1
+    ],
+    [
+     "music_likeness",
+     "play_radio",
+     1
+    ],
+    [
+     "music_likeness",
+     "social_post",
+     1
+    ],
+    [
+     "music_query",
+     "audio_volume_up",
+     1
+    ],
+    [
+     "music_query",
+     "music_settings",
+     1
+    ],
+    [
+     "music_query",
+     "play_radio",
+     1
+    ],
+    [
+     "music_settings",
+     "play_music",
+     1
+    ],
+    [
+     "play_audiobook",
+     "play_game",
+     1
+    ],
+    [
+     "play_game",
+     "play_music",
+     1
+    ],
+    [
+     "play_music",
+     "lists_createoradd",
+     1
+    ],
+    [
+     "play_music",
+     "play_game",
+     1
+    ],
+    [
+     "play_music",
+     "play_radio",
+     1
+    ],
+    [
+     "play_podcasts",
+     "lists_createoradd",
+     1
+    ],
+    [
+     "play_podcasts",
+     "play_game",
+     1
+    ],
+    [
+     "play_radio",
+     "play_music",
+     1
+    ],
+    [
+     "qa_definition",
+     "alarm_set",
+     1
+    ],
+    [
+     "qa_factoid",
+     "iot_cleaning",
+     1
+    ],
+    [
+     "qa_factoid",
+     "play_game",
+     1
+    ],
+    [
+     "recommendation_locations",
+     "takeaway_order",
+     1
+    ],
+    [
+     "social_post",
+     "takeaway_order",
+     1
+    ],
+    [
+     "takeaway_order",
+     "calendar_set",
+     1
+    ],
+    [
+     "takeaway_query",
+     "music_settings",
+     1
+    ],
+    [
+     "transport_query",
+     "transport_ticket",
+     1
+    ],
+    [
+     "transport_taxi",
+     "transport_ticket",
+     1
+    ],
+    [
+     "transport_ticket",
+     "calendar_set",
+     1
+    ],
+    [
+     "transport_ticket",
+     "transport_taxi",
+     1
+    ]
+   ]
+  }
+ },
+ "change_vs": {
+  "mix": {
+   "broad": {
+    "both_wrong_active": 572,
+    "net_more": -35,
+    "new_wrong_active": 34,
+    "no_longer_wrong_active": 69
+   },
+   "core": {
+    "both_wrong_active": 279,
+    "net_more": -5,
+    "new_wrong_active": 21,
+    "no_longer_wrong_active": 26
+   },
+   "devices": {
+    "both_wrong_active": 75,
+    "net_more": -1,
+    "new_wrong_active": 0,
+    "no_longer_wrong_active": 1
+   },
+   "external": {
+    "both_wrong_active": 96,
+    "net_more": -11,
+    "new_wrong_active": 1,
+    "no_longer_wrong_active": 12
+   },
+   "media": {
+    "both_wrong_active": 292,
+    "net_more": -30,
+    "new_wrong_active": 14,
+    "no_longer_wrong_active": 44
+   },
+   "records": {
+    "both_wrong_active": 108,
+    "net_more": 7,
+    "new_wrong_active": 20,
+    "no_longer_wrong_active": 13
+   }
+  },
+  "original": {
+   "broad": {
+    "both_wrong_active": 244,
+    "net_more": 45,
+    "new_wrong_active": 362,
+    "no_longer_wrong_active": 317
+   },
+   "core": {
+    "both_wrong_active": 124,
+    "net_more": -45,
+    "new_wrong_active": 176,
+    "no_longer_wrong_active": 221
+   },
+   "devices": {
+    "both_wrong_active": 32,
+    "net_more": 16,
+    "new_wrong_active": 43,
+    "no_longer_wrong_active": 27
+   },
+   "external": {
+    "both_wrong_active": 51,
+    "net_more": -74,
+    "new_wrong_active": 46,
+    "no_longer_wrong_active": 120
+   },
+   "media": {
+    "both_wrong_active": 114,
+    "net_more": 90,
+    "new_wrong_active": 192,
+    "no_longer_wrong_active": 102
+   },
+   "records": {
+    "both_wrong_active": 40,
+    "net_more": 13,
+    "new_wrong_active": 88,
+    "no_longer_wrong_active": 75
+   }
+  },
+  "reference": {
+   "broad": {
+    "both_wrong_active": 569,
+    "net_more": -49,
+    "new_wrong_active": 37,
+    "no_longer_wrong_active": 86
+   },
+   "core": {
+    "both_wrong_active": 277,
+    "net_more": -20,
+    "new_wrong_active": 23,
+    "no_longer_wrong_active": 43
+   },
+   "devices": {
+    "both_wrong_active": 73,
+    "net_more": -6,
+    "new_wrong_active": 2,
+    "no_longer_wrong_active": 8
+   },
+   "external": {
+    "both_wrong_active": 96,
+    "net_more": -17,
+    "new_wrong_active": 1,
+    "no_longer_wrong_active": 18
+   },
+   "media": {
+    "both_wrong_active": 289,
+    "net_more": -29,
+    "new_wrong_active": 17,
+    "no_longer_wrong_active": 46
+   },
+   "records": {
+    "both_wrong_active": 108,
+    "net_more": 3,
+    "new_wrong_active": 20,
+    "no_longer_wrong_active": 17
+   }
+  }
+ },
+ "checked": {
+  "accepted": 5080,
+  "arms": {
+   "edited": {
+    "correct": 7241,
+    "listed_pair_sum": 93,
+    "macro_f1": 0.7481848951531179
+   },
+   "mix": {
+    "correct": 7224,
+    "listed_pair_sum": 100,
+    "macro_f1": 0.7516270829002891
+   },
+   "original": {
+    "correct": 6216,
+    "listed_pair_sum": 185,
+    "macro_f1": 0.6570677906580298
+   },
+   "reference": {
+    "correct": 7158,
+    "listed_pair_sum": 98,
+    "macro_f1": 0.7439327508573269
+   }
+  },
+  "lost": 187,
+  "n": 9960,
+  "won": 270,
+  "wrong_accepted": 502
+ },
+ "declared_action_count": 0,
+ "fixture_blobs": 576,
+ "folds": [
+  {
+   "accepted": 562,
+   "correct": {
+    "edited": 753,
+    "mix": 755,
+    "original": 664,
+    "reference": 747
+   },
+   "fold": 2,
+   "n": 1076,
+   "sealed_sha256": "89ed7c6860b57cf4ebab389f264f908e5d40d9c6b1725cdd1088bd74cd70cabd",
+   "wrong_accepted": 64,
+   "wrong_core": 30,
+   "wrong_core_accepted": 12,
+   "wrong_external_accepted": 5
+  },
+  {
+   "accepted": 545,
+   "correct": {
+    "edited": 765,
+    "mix": 765,
+    "original": 664,
+    "reference": 759
+   },
+   "fold": 3,
+   "n": 1076,
+   "sealed_sha256": "f832d2d6329c56d4eb69c8963b6d635950090323b757baf4778bf4fecf5ff88f",
+   "wrong_accepted": 54,
+   "wrong_core": 42,
+   "wrong_core_accepted": 14,
+   "wrong_external_accepted": 4
+  },
+  {
+   "accepted": 547,
+   "correct": {
+    "edited": 787,
+    "mix": 790,
+    "original": 691,
+    "reference": 783
+   },
+   "fold": 4,
+   "n": 1076,
+   "sealed_sha256": "29ba144f95c0042856e3ab00f8872f0e03c33d5e4d71c021f26742b6df4a707f",
+   "wrong_accepted": 51,
+   "wrong_core": 31,
+   "wrong_core_accepted": 11,
+   "wrong_external_accepted": 5
+  },
+  {
+   "accepted": 536,
+   "correct": {
+    "edited": 780,
+    "mix": 776,
+    "original": 651,
+    "reference": 768
+   },
+   "fold": 5,
+   "n": 1076,
+   "sealed_sha256": "e586c987ce8643882fc9f6bc7bc290e932ecab4deb4c062f12cc6846d8612ff1",
+   "wrong_accepted": 62,
+   "wrong_core": 30,
+   "wrong_core_accepted": 15,
+   "wrong_external_accepted": 4
+  },
+  {
+   "accepted": 549,
+   "correct": {
+    "edited": 795,
+    "mix": 797,
+    "original": 687,
+    "reference": 790
+   },
+   "fold": 6,
+   "n": 1076,
+   "sealed_sha256": "4a0bf164a1a0e6f8e70c8c245472cc6794dcda2acc8e475d9c5b7ef0f3987f1e",
+   "wrong_accepted": 47,
+   "wrong_core": 28,
+   "wrong_core_accepted": 15,
+   "wrong_external_accepted": 6
+  },
+  {
+   "accepted": 551,
+   "correct": {
+    "edited": 790,
+    "mix": 779,
+    "original": 679,
+    "reference": 770
+   },
+   "fold": 7,
+   "n": 1076,
+   "sealed_sha256": "7ea76c64badba2a7379037b4f8fa2caf8184c5e78fd1521ddf1c1cc9148dd557",
+   "wrong_accepted": 45,
+   "wrong_core": 34,
+   "wrong_core_accepted": 16,
+   "wrong_external_accepted": 7
+  },
+  {
+   "accepted": 550,
+   "correct": {
+    "edited": 778,
+    "mix": 774,
+    "original": 679,
+    "reference": 769
+   },
+   "fold": 8,
+   "n": 1076,
+   "sealed_sha256": "b2abc77d1d4c7c87ee475c10d3d0d9621353fef6049db2719a5fcf7bd2ca1e6c",
+   "wrong_accepted": 45,
+   "wrong_core": 28,
+   "wrong_core_accepted": 10,
+   "wrong_external_accepted": 3
+  },
+  {
+   "accepted": 524,
+   "correct": {
+    "edited": 807,
+    "mix": 789,
+    "original": 668,
+    "reference": 777
+   },
+   "fold": 9,
+   "n": 1076,
+   "sealed_sha256": "09e71df5e867aad5d8d374001716bda13cd342b774a513929170ac2ffc6768ee",
+   "wrong_accepted": 57,
+   "wrong_core": 31,
+   "wrong_core_accepted": 11,
+   "wrong_external_accepted": 5
+  },
+  {
+   "accepted": 716,
+   "correct": {
+    "edited": 986,
+    "mix": 999,
+    "original": 833,
+    "reference": 995
+   },
+   "fold": 10,
+   "n": 1352,
+   "sealed_sha256": "d19d3c0b63da93a5e6b273f332210715422ba05208e4de2a53fdc3706bd9497b",
+   "wrong_accepted": 77,
+   "wrong_core": 46,
+   "wrong_core_accepted": 20,
+   "wrong_external_accepted": 7
+  }
+ ],
+ "git_revision": "f6071b496b17d71e6eb43f543af0707f4ff30557",
+ "groups": {
+  "broad": [
+   "alarm_remove",
+   "alarm_set",
+   "audio_volume_down",
+   "audio_volume_mute",
+   "audio_volume_up",
+   "calendar_remove",
+   "calendar_set",
+   "email_addcontact",
+   "email_sendemail",
+   "iot_cleaning",
+   "iot_coffee",
+   "iot_hue_lightchange",
+   "iot_hue_lightdim",
+   "iot_hue_lightoff",
+   "iot_hue_lighton",
+   "iot_hue_lightup",
+   "iot_wemo_off",
+   "iot_wemo_on",
+   "lists_createoradd",
+   "lists_remove",
+   "music_settings",
+   "play_audiobook",
+   "play_game",
+   "play_music",
+   "play_podcasts",
+   "play_radio",
+   "social_post",
+   "takeaway_order",
+   "transport_taxi",
+   "transport_ticket"
+  ],
+  "core": [
+   "alarm_remove",
+   "alarm_set",
+   "calendar_remove",
+   "calendar_set",
+   "email_addcontact",
+   "email_sendemail",
+   "iot_cleaning",
+   "iot_coffee",
+   "iot_hue_lightchange",
+   "iot_hue_lightdim",
+   "iot_hue_lightoff",
+   "iot_hue_lighton",
+   "iot_hue_lightup",
+   "iot_wemo_off",
+   "iot_wemo_on",
+   "lists_createoradd",
+   "lists_remove",
+   "social_post",
+   "takeaway_order",
+   "transport_taxi",
+   "transport_ticket"
+  ],
+  "devices": [
+   "iot_cleaning",
+   "iot_coffee",
+   "iot_hue_lightchange",
+   "iot_hue_lightdim",
+   "iot_hue_lightoff",
+   "iot_hue_lighton",
+   "iot_hue_lightup",
+   "iot_wemo_off",
+   "iot_wemo_on"
+  ],
+  "external": [
+   "email_sendemail",
+   "social_post",
+   "takeaway_order",
+   "transport_taxi",
+   "transport_ticket"
+  ],
+  "media": [
+   "audio_volume_down",
+   "audio_volume_mute",
+   "audio_volume_up",
+   "music_settings",
+   "play_audiobook",
+   "play_game",
+   "play_music",
+   "play_podcasts",
+   "play_radio"
+  ],
+  "records": [
+   "alarm_remove",
+   "alarm_set",
+   "calendar_remove",
+   "calendar_set",
+   "email_addcontact",
+   "lists_createoradd",
+   "lists_remove"
+  ]
+ },
+ "index_sha256": "4846b45f3405ba28e67a4f88087eff18d715b41275d0b8ad26822fd430b9cf00",
+ "numpy": "2.3.5",
+ "query_labels": [
+  "alarm_query",
+  "calendar_query",
+  "datetime_query",
+  "email_query",
+  "email_querycontact",
+  "lists_query",
+  "music_query",
+  "news_query",
+  "social_query",
+  "takeaway_query",
+  "transport_query",
+  "weather_query"
+ ],
+ "results_sha256": "45c97af5217ff5ec13eb42f7b3e28032d542445c351f6ab87412ebf7cde44575",
+ "scope": "post-hoc offline label-level routing; no user utterances retained",
+ "script_sha256": "855c140734a767ef29bf2d66ecd0ccf40c47903d606cbc999457835586e6821a"
+}
