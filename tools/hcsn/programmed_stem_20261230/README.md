@@ -2,6 +2,10 @@
 
 本目录保存可运行的研究模型、原始结果摘要、对照和失败记录。使用 CPU 直接写入权重。感知和语言任务分别标明额外数据。**尚未得到通用基础模型，未开放设备动作或生产自修改。** 研究分支没有改变主干默认运行路径。
 
+## 第五阶段的结论与复验
+
+[阶段报告](PHASE5_ZH.md)区分[首次跨来源 113 对](fact_time/README_ZH.md)和[按问题词表手填后 2,618 对](fact_names/README_ZH.md)。两者分母均为 5,604 问。包含[原生浮点头写入](policy_head_v9/README_ZH.md)、[角色和版本](neuron_world/README_ZH.md)、[历史保护](fact_retention/README_ZH.md)、[跨应用读回](action_relay/README_ZH.md)和[安卓共同错误](action_mobile_state/README_ZH.md)。旧任务保护不能推出未来无损。
+
 ## 第四阶段的结论与复验
 
 [阶段报告](PHASE4_ZH.md)汇合[历史对象核验](source_audit/README_ZH.md)、[手填事实与 9,000 问](fact_path/README_ZH.md)、[交叉注意力等价测试](fact_attention/README_ZH.md)、[HIA 全域调用](action_native/README_ZH.md)、[原像素接入](neuron_perception/README_ZH.md)、[独立计算器](action_live/README_ZH.md)及[跨代提问策略](policy_teacher/README_ZH.md)。MQuAKE 的 3,000 题中至少一种问法答对 1,279 题，三种都对 972 题。手填关系有增益，时钟未超过静态对照。真实窗口内的行动仍限于隔离运行和已知任务。
