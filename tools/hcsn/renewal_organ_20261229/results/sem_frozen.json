@@ -1,0 +1,1599 @@
+{
+  "adopted": false,
+  "capture_seal": "0f0beaff0730a5e5f933834146bca36e8a75f930b1b0f0406c326a4c1a2af910",
+  "evaluation_labels_in_predictor": false,
+  "fitted": {
+    "image": {
+      "dimension": 784,
+      "used_train": 2048,
+      "weights": "4eb5c2c012b120846af83623887633ca378f31a2afb826fd88bc6021b2fe4361",
+      "written": {
+        "label_roll": 7840,
+        "prototype": 7840,
+        "raw": 7840,
+        "ridge": 7840
+      }
+    },
+    "speech": {
+      "dimension": 116,
+      "used_train": 256,
+      "weights": "2161a9b6d3d6a27bd26129619631ab41e984ee147e6714c8b139c746eb7b266e",
+      "written": {
+        "label_roll": 1160,
+        "prototype": 1160,
+        "raw": 21120,
+        "ridge": 1160
+      }
+    }
+  },
+  "gradients": 0,
+  "independent_new_splits": false,
+  "manual_digest": "5a70ad3027e881616328f4b808aab8a5f5bf8cbf53c3e8a3f7ccaa29bc2e1fc8",
+  "numpy": "2.3.5",
+  "results": {
+    "image": {
+      "passes": {
+        "hand": true,
+        "prototype": true
+      },
+      "splits": {
+        "test": {
+          "class_size": [
+            22,
+            20,
+            32,
+            20,
+            23,
+            41,
+            22,
+            25,
+            26,
+            25
+          ],
+          "comparisons": {
+            "hand_vs_majority": {
+              "descriptive_sign_p": 9.022943270855312e-29,
+              "losses": 3,
+              "ties": 144,
+              "wins": 109
+            },
+            "prototype_vs_hand": {
+              "descriptive_sign_p": 0.002667262382859803,
+              "losses": 16,
+              "ties": 201,
+              "wins": 39
+            },
+            "prototype_vs_input_roll": {
+              "descriptive_sign_p": 5.44409368472581e-34,
+              "losses": 6,
+              "ties": 111,
+              "wins": 139
+            },
+            "prototype_vs_label_roll": {
+              "descriptive_sign_p": 1.8643680069333046e-30,
+              "losses": 7,
+              "ties": 119,
+              "wins": 130
+            },
+            "prototype_vs_majority": {
+              "descriptive_sign_p": 1.6368758835200354e-36,
+              "losses": 2,
+              "ties": 123,
+              "wins": 131
+            },
+            "prototype_vs_raw": {
+              "descriptive_sign_p": 0.021270751953125,
+              "losses": 13,
+              "ties": 240,
+              "wins": 3
+            },
+            "ridge_vs_prototype": {
+              "descriptive_sign_p": 5.631591193377972e-09,
+              "losses": 3,
+              "ties": 214,
+              "wins": 39
+            }
+          },
+          "scores": {
+            "hand": {
+              "accuracy": 0.5,
+              "class_correct": [
+                19,
+                13,
+                12,
+                14,
+                6,
+                6,
+                0,
+                20,
+                15,
+                23
+              ],
+              "correct": 128,
+              "macro": 0.5292770469191466,
+              "total": 256,
+              "wilson95": [
+                0.43920555858906296,
+                0.560794441410937
+              ]
+            },
+            "input_roll": {
+              "accuracy": 0.0703125,
+              "class_correct": [
+                1,
+                1,
+                1,
+                2,
+                0,
+                2,
+                2,
+                5,
+                1,
+                3
+              ],
+              "correct": 18,
+              "macro": 0.07248556626300529,
+              "total": 256,
+              "wilson95": [
+                0.04493554746197091,
+                0.10839432915401236
+              ]
+            },
+            "label_roll": {
+              "accuracy": 0.109375,
+              "class_correct": [
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                1,
+                25,
+                0,
+                0
+              ],
+              "correct": 28,
+              "macro": 0.11324110671936757,
+              "total": 256,
+              "wilson95": [
+                0.07676405306596229,
+                0.15353583476674978
+              ]
+            },
+            "majority": {
+              "accuracy": 0.0859375,
+              "class_correct": [
+                22,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "correct": 22,
+              "macro": 0.1,
+              "total": 256,
+              "wilson95": [
+                0.05743557903626671,
+                0.12668230206640807
+              ]
+            },
+            "prototype": {
+              "accuracy": 0.58984375,
+              "class_correct": [
+                20,
+                19,
+                17,
+                13,
+                10,
+                7,
+                4,
+                20,
+                19,
+                22
+              ],
+              "correct": 151,
+              "macro": 0.6238442637691046,
+              "total": 256,
+              "wilson95": [
+                0.5286958295312854,
+                0.6483351962671908
+              ]
+            },
+            "random": {
+              "accuracy": 0.1015625,
+              "class_correct": [
+                2,
+                2,
+                2,
+                3,
+                4,
+                3,
+                1,
+                3,
+                2,
+                4
+              ],
+              "correct": 26,
+              "macro": 0.10528704884722913,
+              "total": 256,
+              "wilson95": [
+                0.07025498422463894,
+                0.14465090136472736
+              ]
+            },
+            "raw": {
+              "accuracy": 0.62890625,
+              "class_correct": [
+                20,
+                19,
+                19,
+                15,
+                13,
+                6,
+                6,
+                21,
+                19,
+                23
+              ],
+              "correct": 161,
+              "macro": 0.6677896267306395,
+              "total": 256,
+              "wilson95": [
+                0.5682303286253407,
+                0.6857707083898643
+              ]
+            },
+            "ridge": {
+              "accuracy": 0.73046875,
+              "class_correct": [
+                21,
+                20,
+                19,
+                14,
+                15,
+                23,
+                4,
+                21,
+                25,
+                25
+              ],
+              "correct": 187,
+              "macro": 0.7444801620701673,
+              "total": 256,
+              "wilson95": [
+                0.6730030812879184,
+                0.7811199848907815
+              ]
+            },
+            "zero": {
+              "accuracy": 0.0859375,
+              "class_correct": [
+                22,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "correct": 22,
+              "macro": 0.1,
+              "total": 256,
+              "wilson95": [
+                0.05743557903626671,
+                0.12668230206640807
+              ]
+            }
+          }
+        },
+        "train": {
+          "class_size": [
+            230,
+            182,
+            211,
+            205,
+            213,
+            188,
+            192,
+            206,
+            225,
+            196
+          ],
+          "comparisons": {
+            "hand_vs_majority": {
+              "descriptive_sign_p": 4.1051834020772985e-193,
+              "losses": 70,
+              "ties": 1046,
+              "wins": 932
+            },
+            "prototype_vs_hand": {
+              "descriptive_sign_p": 5.969188408890556e-47,
+              "losses": 79,
+              "ties": 1595,
+              "wins": 374
+            },
+            "prototype_vs_input_roll": {
+              "descriptive_sign_p": 4.357915974794173e-297,
+              "losses": 53,
+              "ties": 747,
+              "wins": 1248
+            },
+            "prototype_vs_label_roll": {
+              "descriptive_sign_p": 1.1194141611233766e-298,
+              "losses": 41,
+              "ties": 801,
+              "wins": 1206
+            },
+            "prototype_vs_majority": {
+              "descriptive_sign_p": 2.18678168401052e-290,
+              "losses": 48,
+              "ties": 795,
+              "wins": 1205
+            },
+            "prototype_vs_raw": {
+              "descriptive_sign_p": 0.00011857946685526051,
+              "losses": 89,
+              "ties": 1915,
+              "wins": 44
+            },
+            "ridge_vs_prototype": {
+              "descriptive_sign_p": 9.64121485402059e-28,
+              "losses": 81,
+              "ties": 1682,
+              "wins": 285
+            }
+          },
+          "scores": {
+            "hand": {
+              "accuracy": 0.533203125,
+              "class_correct": [
+                160,
+                102,
+                112,
+                174,
+                29,
+                20,
+                2,
+                169,
+                145,
+                179
+              ],
+              "correct": 1092,
+              "macro": 0.5266725889574586,
+              "total": 2048,
+              "wilson95": [
+                0.5115541602743339,
+                0.5547277639042363
+              ]
+            },
+            "input_roll": {
+              "accuracy": 0.09375,
+              "class_correct": [
+                29,
+                10,
+                16,
+                27,
+                19,
+                5,
+                16,
+                28,
+                14,
+                28
+              ],
+              "correct": 192,
+              "macro": 0.09287013635511299,
+              "total": 2048,
+              "wilson95": [
+                0.08187561403222146,
+                0.10714554895939091
+              ]
+            },
+            "label_roll": {
+              "accuracy": 0.1083984375,
+              "class_correct": [
+                0,
+                0,
+                0,
+                0,
+                14,
+                1,
+                8,
+                197,
+                2,
+                0
+              ],
+              "correct": 222,
+              "macro": 0.10779130836338928,
+              "total": 2048,
+              "wilson95": [
+                0.09566005501044894,
+                0.122603133354062
+              ]
+            },
+            "majority": {
+              "accuracy": 0.1123046875,
+              "class_correct": [
+                230,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "correct": 230,
+              "macro": 0.1,
+              "total": 2048,
+              "wilson95": [
+                0.09934948866341223,
+                0.12671157313387169
+              ]
+            },
+            "prototype": {
+              "accuracy": 0.67724609375,
+              "class_correct": [
+                182,
+                164,
+                138,
+                182,
+                109,
+                45,
+                49,
+                178,
+                176,
+                164
+              ],
+              "correct": 1387,
+              "macro": 0.6723578273658282,
+              "total": 2048,
+              "wilson95": [
+                0.6566820296485048,
+                0.6971464773635683
+              ]
+            },
+            "random": {
+              "accuracy": 0.1025390625,
+              "class_correct": [
+                25,
+                15,
+                20,
+                16,
+                32,
+                17,
+                18,
+                20,
+                20,
+                27
+              ],
+              "correct": 210,
+              "macro": 0.10220903882065335,
+              "total": 2048,
+              "wilson95": [
+                0.09013622685139418,
+                0.11643015136395733
+              ]
+            },
+            "raw": {
+              "accuracy": 0.69921875,
+              "class_correct": [
+                192,
+                162,
+                138,
+                183,
+                123,
+                60,
+                42,
+                179,
+                184,
+                169
+              ],
+              "correct": 1432,
+              "macro": 0.6935922301128288,
+              "total": 2048,
+              "wilson95": [
+                0.6789992323022018,
+                0.7186923127692191
+              ]
+            },
+            "ridge": {
+              "accuracy": 0.77685546875,
+              "class_correct": [
+                187,
+                164,
+                147,
+                174,
+                170,
+                128,
+                43,
+                180,
+                217,
+                181
+              ],
+              "correct": 1591,
+              "macro": 0.7724237034476981,
+              "total": 2048,
+              "wilson95": [
+                0.7583144705890665,
+                0.7943598089587169
+              ]
+            },
+            "zero": {
+              "accuracy": 0.1123046875,
+              "class_correct": [
+                230,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "correct": 230,
+              "macro": 0.1,
+              "total": 2048,
+              "wilson95": [
+                0.09934948866341223,
+                0.12671157313387169
+              ]
+            }
+          }
+        },
+        "validation": {
+          "class_size": [
+            31,
+            29,
+            32,
+            25,
+            33,
+            20,
+            14,
+            24,
+            20,
+            28
+          ],
+          "comparisons": {
+            "hand_vs_majority": {
+              "descriptive_sign_p": 8.548137373828939e-23,
+              "losses": 12,
+              "ties": 127,
+              "wins": 117
+            },
+            "prototype_vs_hand": {
+              "descriptive_sign_p": 7.459722282164658e-07,
+              "losses": 12,
+              "ties": 193,
+              "wins": 51
+            },
+            "prototype_vs_input_roll": {
+              "descriptive_sign_p": 3.4918388675773617e-37,
+              "losses": 7,
+              "ties": 95,
+              "wins": 154
+            },
+            "prototype_vs_label_roll": {
+              "descriptive_sign_p": 5.336228192150993e-40,
+              "losses": 4,
+              "ties": 100,
+              "wins": 152
+            },
+            "prototype_vs_majority": {
+              "descriptive_sign_p": 1.2870808563539783e-35,
+              "losses": 8,
+              "ties": 96,
+              "wins": 152
+            },
+            "prototype_vs_raw": {
+              "descriptive_sign_p": 0.0308837890625,
+              "losses": 14,
+              "ties": 238,
+              "wins": 4
+            },
+            "ridge_vs_prototype": {
+              "descriptive_sign_p": 1.0843941709026694e-06,
+              "losses": 4,
+              "ties": 219,
+              "wins": 33
+            }
+          },
+          "scores": {
+            "hand": {
+              "accuracy": 0.53125,
+              "class_correct": [
+                19,
+                17,
+                17,
+                18,
+                3,
+                5,
+                0,
+                21,
+                12,
+                24
+              ],
+              "correct": 136,
+              "macro": 0.5123412070410123,
+              "total": 256,
+              "wilson95": [
+                0.4701106595667687,
+                0.5914653494066143
+              ]
+            },
+            "input_roll": {
+              "accuracy": 0.109375,
+              "class_correct": [
+                4,
+                6,
+                3,
+                1,
+                6,
+                0,
+                2,
+                1,
+                0,
+                5
+              ],
+              "correct": 28,
+              "macro": 0.1014592229702074,
+              "total": 256,
+              "wilson95": [
+                0.07676405306596229,
+                0.15353583476674978
+              ]
+            },
+            "label_roll": {
+              "accuracy": 0.10546875,
+              "class_correct": [
+                0,
+                0,
+                0,
+                0,
+                2,
+                1,
+                1,
+                23,
+                0,
+                0
+              ],
+              "correct": 27,
+              "macro": 0.11403679653679655,
+              "total": 256,
+              "wilson95": [
+                0.07350191137657121,
+                0.14910097533446798
+              ]
+            },
+            "majority": {
+              "accuracy": 0.12109375,
+              "class_correct": [
+                31,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "correct": 31,
+              "macro": 0.1,
+              "total": 256,
+              "wilson95": [
+                0.08663517067416432,
+                0.1667557205235664
+              ]
+            },
+            "prototype": {
+              "accuracy": 0.68359375,
+              "class_correct": [
+                23,
+                28,
+                22,
+                17,
+                18,
+                4,
+                1,
+                22,
+                15,
+                25
+              ],
+              "correct": 175,
+              "macro": 0.6451359651657205,
+              "total": 256,
+              "wilson95": [
+                0.6242666601546496,
+                0.7374923925639758
+              ]
+            },
+            "random": {
+              "accuracy": 0.13671875,
+              "class_correct": [
+                5,
+                1,
+                3,
+                1,
+                4,
+                5,
+                3,
+                7,
+                2,
+                4
+              ],
+              "correct": 35,
+              "macro": 0.144954472622298,
+              "total": 256,
+              "wilson95": [
+                0.09997371828318014,
+                0.1842051774012421
+              ]
+            },
+            "raw": {
+              "accuracy": 0.72265625,
+              "class_correct": [
+                25,
+                28,
+                20,
+                19,
+                21,
+                6,
+                2,
+                22,
+                16,
+                26
+              ],
+              "correct": 185,
+              "macro": 0.688142772874141,
+              "total": 256,
+              "wilson95": [
+                0.6648312584464792,
+                0.7738978054888749
+              ]
+            },
+            "ridge": {
+              "accuracy": 0.796875,
+              "class_correct": [
+                25,
+                27,
+                23,
+                22,
+                26,
+                12,
+                1,
+                21,
+                19,
+                28
+              ],
+              "correct": 204,
+              "macro": 0.7620543454969206,
+              "total": 256,
+              "wilson95": [
+                0.7433713265784556,
+                0.8416007586686831
+              ]
+            },
+            "zero": {
+              "accuracy": 0.12109375,
+              "class_correct": [
+                31,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "correct": 31,
+              "macro": 0.1,
+              "total": 256,
+              "wilson95": [
+                0.08663517067416432,
+                0.1667557205235664
+              ]
+            }
+          }
+        }
+      }
+    },
+    "speech": {
+      "passes": {
+        "hand": true,
+        "prototype": true
+      },
+      "splits": {
+        "test": {
+          "class_size": [
+            4,
+            6,
+            4,
+            8,
+            5,
+            8,
+            8,
+            5,
+            6,
+            10
+          ],
+          "comparisons": {
+            "hand_vs_majority": {
+              "descriptive_sign_p": 0.007197380065917969,
+              "losses": 4,
+              "ties": 43,
+              "wins": 17
+            },
+            "prototype_vs_hand": {
+              "descriptive_sign_p": 0.001878225477412343,
+              "losses": 8,
+              "ties": 29,
+              "wins": 27
+            },
+            "prototype_vs_input_roll": {
+              "descriptive_sign_p": 7.916241884231567e-09,
+              "losses": 1,
+              "ties": 31,
+              "wins": 32
+            },
+            "prototype_vs_label_roll": {
+              "descriptive_sign_p": 1.941225491464138e-08,
+              "losses": 2,
+              "ties": 28,
+              "wins": 34
+            },
+            "prototype_vs_majority": {
+              "descriptive_sign_p": 4.656612873077393e-10,
+              "losses": 0,
+              "ties": 32,
+              "wins": 32
+            },
+            "prototype_vs_raw": {
+              "descriptive_sign_p": 6.618769839406013e-05,
+              "losses": 5,
+              "ties": 31,
+              "wins": 28
+            },
+            "ridge_vs_prototype": {
+              "descriptive_sign_p": 1.0,
+              "losses": 7,
+              "ties": 51,
+              "wins": 6
+            }
+          },
+          "scores": {
+            "hand": {
+              "accuracy": 0.28125,
+              "class_correct": [
+                0,
+                4,
+                0,
+                0,
+                0,
+                2,
+                0,
+                1,
+                2,
+                9
+              ],
+              "correct": 18,
+              "macro": 0.23500000000000001,
+              "total": 64,
+              "wilson95": [
+                0.18593372333727837,
+                0.40133930282207403
+              ]
+            },
+            "input_roll": {
+              "accuracy": 0.09375,
+              "class_correct": [
+                0,
+                1,
+                0,
+                0,
+                1,
+                2,
+                1,
+                0,
+                1,
+                0
+              ],
+              "correct": 6,
+              "macro": 0.09083333333333332,
+              "total": 64,
+              "wilson95": [
+                0.04367825258519838,
+                0.18982879599645597
+              ]
+            },
+            "label_roll": {
+              "accuracy": 0.078125,
+              "class_correct": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0
+              ],
+              "correct": 5,
+              "macro": 0.08333333333333334,
+              "total": 64,
+              "wilson95": [
+                0.03383117690855046,
+                0.17019537354162906
+              ]
+            },
+            "majority": {
+              "accuracy": 0.078125,
+              "class_correct": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0
+              ],
+              "correct": 5,
+              "macro": 0.1,
+              "total": 64,
+              "wilson95": [
+                0.03383117690855046,
+                0.17019537354162906
+              ]
+            },
+            "prototype": {
+              "accuracy": 0.578125,
+              "class_correct": [
+                1,
+                4,
+                1,
+                1,
+                5,
+                5,
+                8,
+                5,
+                3,
+                4
+              ],
+              "correct": 37,
+              "macro": 0.5816666666666667,
+              "total": 64,
+              "wilson95": [
+                0.456100315400829,
+                0.6913021752565451
+              ]
+            },
+            "random": {
+              "accuracy": 0.09375,
+              "class_correct": [
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "correct": 6,
+              "macro": 0.10583333333333333,
+              "total": 64,
+              "wilson95": [
+                0.04367825258519838,
+                0.18982879599645597
+              ]
+            },
+            "raw": {
+              "accuracy": 0.21875,
+              "class_correct": [
+                0,
+                4,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                6,
+                2
+              ],
+              "correct": 14,
+              "macro": 0.21916666666666668,
+              "total": 64,
+              "wilson95": [
+                0.13502319406719474,
+                0.3343278395662582
+              ]
+            },
+            "ridge": {
+              "accuracy": 0.5625,
+              "class_correct": [
+                3,
+                5,
+                3,
+                1,
+                4,
+                5,
+                8,
+                5,
+                2,
+                0
+              ],
+              "correct": 36,
+              "macro": 0.6216666666666666,
+              "total": 64,
+              "wilson95": [
+                0.4408620895699301,
+                0.6770599029559693
+              ]
+            },
+            "zero": {
+              "accuracy": 0.0625,
+              "class_correct": [
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "correct": 4,
+              "macro": 0.1,
+              "total": 64,
+              "wilson95": [
+                0.024571201396618017,
+                0.14997485092208662
+              ]
+            }
+          }
+        },
+        "train": {
+          "class_size": [
+            26,
+            26,
+            27,
+            22,
+            29,
+            27,
+            23,
+            30,
+            20,
+            26
+          ],
+          "comparisons": {
+            "hand_vs_majority": {
+              "descriptive_sign_p": 0.034415913668175036,
+              "losses": 27,
+              "ties": 183,
+              "wins": 46
+            },
+            "prototype_vs_hand": {
+              "descriptive_sign_p": 2.2203836627081591e-29,
+              "losses": 13,
+              "ties": 98,
+              "wins": 145
+            },
+            "prototype_vs_input_roll": {
+              "descriptive_sign_p": 3.207080147549087e-36,
+              "losses": 10,
+              "ties": 85,
+              "wins": 161
+            },
+            "prototype_vs_label_roll": {
+              "descriptive_sign_p": 5.467581280326024e-38,
+              "losses": 9,
+              "ties": 83,
+              "wins": 164
+            },
+            "prototype_vs_majority": {
+              "descriptive_sign_p": 3.207080147549087e-36,
+              "losses": 10,
+              "ties": 85,
+              "wins": 161
+            },
+            "prototype_vs_raw": {
+              "descriptive_sign_p": 6.528097537856779e-08,
+              "losses": 32,
+              "ties": 132,
+              "wins": 92
+            },
+            "ridge_vs_prototype": {
+              "descriptive_sign_p": 2.7168525665310916e-08,
+              "losses": 8,
+              "ties": 199,
+              "wins": 49
+            }
+          },
+          "scores": {
+            "hand": {
+              "accuracy": 0.19140625,
+              "class_correct": [
+                10,
+                10,
+                6,
+                2,
+                1,
+                0,
+                5,
+                3,
+                1,
+                11
+              ],
+              "correct": 49,
+              "macro": 0.19073130684075212,
+              "total": 256,
+              "wilson95": [
+                0.14791734057779737,
+                0.24401957081004516
+              ]
+            },
+            "input_roll": {
+              "accuracy": 0.1171875,
+              "class_correct": [
+                1,
+                1,
+                4,
+                1,
+                6,
+                3,
+                2,
+                2,
+                5,
+                5
+              ],
+              "correct": 30,
+              "macro": 0.1184464314074509,
+              "total": 256,
+              "wilson95": [
+                0.08333128838163656,
+                0.16236260169442127
+              ]
+            },
+            "label_roll": {
+              "accuracy": 0.1015625,
+              "class_correct": [
+                4,
+                4,
+                0,
+                1,
+                1,
+                0,
+                3,
+                2,
+                10,
+                1
+              ],
+              "correct": 26,
+              "macro": 0.11231925995044437,
+              "total": 256,
+              "wilson95": [
+                0.07025498422463894,
+                0.14465090136472736
+              ]
+            },
+            "majority": {
+              "accuracy": 0.1171875,
+              "class_correct": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                30,
+                0,
+                0
+              ],
+              "correct": 30,
+              "macro": 0.1,
+              "total": 256,
+              "wilson95": [
+                0.08333128838163656,
+                0.16236260169442127
+              ]
+            },
+            "prototype": {
+              "accuracy": 0.70703125,
+              "class_correct": [
+                21,
+                16,
+                24,
+                10,
+                27,
+                24,
+                9,
+                20,
+                11,
+                19
+              ],
+              "correct": 181,
+              "macro": 0.692517488342076,
+              "total": 256,
+              "wilson95": [
+                0.6485479046466456,
+                0.759393154802017
+              ]
+            },
+            "random": {
+              "accuracy": 0.0859375,
+              "class_correct": [
+                3,
+                6,
+                3,
+                1,
+                1,
+                3,
+                1,
+                1,
+                2,
+                1
+              ],
+              "correct": 22,
+              "macro": 0.08635865051157404,
+              "total": 256,
+              "wilson95": [
+                0.05743557903626671,
+                0.12668230206640807
+              ]
+            },
+            "raw": {
+              "accuracy": 0.47265625,
+              "class_correct": [
+                21,
+                14,
+                8,
+                2,
+                11,
+                14,
+                13,
+                5,
+                18,
+                15
+              ],
+              "correct": 121,
+              "macro": 0.48399952315994293,
+              "total": 256,
+              "wilson95": [
+                0.4123556863984164,
+                0.5337653057498734
+              ]
+            },
+            "ridge": {
+              "accuracy": 0.8671875,
+              "class_correct": [
+                25,
+                23,
+                27,
+                12,
+                26,
+                27,
+                15,
+                27,
+                16,
+                24
+              ],
+              "correct": 222,
+              "macro": 0.8563410951866723,
+              "total": 256,
+              "wilson95": [
+                0.8201396562762842,
+                0.9033784491609664
+              ]
+            },
+            "zero": {
+              "accuracy": 0.1015625,
+              "class_correct": [
+                26,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "correct": 26,
+              "macro": 0.1,
+              "total": 256,
+              "wilson95": [
+                0.07025498422463894,
+                0.14465090136472736
+              ]
+            }
+          }
+        },
+        "validation": {
+          "class_size": [
+            4,
+            7,
+            8,
+            8,
+            3,
+            4,
+            8,
+            6,
+            7,
+            9
+          ],
+          "comparisons": {
+            "hand_vs_majority": {
+              "descriptive_sign_p": 0.00019219517707824707,
+              "losses": 5,
+              "ties": 33,
+              "wins": 26
+            },
+            "prototype_vs_hand": {
+              "descriptive_sign_p": 0.32693958282470703,
+              "losses": 10,
+              "ties": 38,
+              "wins": 16
+            },
+            "prototype_vs_input_roll": {
+              "descriptive_sign_p": 8.67992639541626e-07,
+              "losses": 2,
+              "ties": 34,
+              "wins": 28
+            },
+            "prototype_vs_label_roll": {
+              "descriptive_sign_p": 4.628673195838928e-07,
+              "losses": 2,
+              "ties": 33,
+              "wins": 29
+            },
+            "prototype_vs_majority": {
+              "descriptive_sign_p": 7.427530363202095e-06,
+              "losses": 5,
+              "ties": 27,
+              "wins": 32
+            },
+            "prototype_vs_raw": {
+              "descriptive_sign_p": 0.052478790283203125,
+              "losses": 6,
+              "ties": 42,
+              "wins": 16
+            },
+            "ridge_vs_prototype": {
+              "descriptive_sign_p": 1.0,
+              "losses": 7,
+              "ties": 49,
+              "wins": 8
+            }
+          },
+          "scores": {
+            "hand": {
+              "accuracy": 0.421875,
+              "class_correct": [
+                2,
+                6,
+                5,
+                0,
+                1,
+                1,
+                7,
+                1,
+                0,
+                4
+              ],
+              "correct": 27,
+              "macro": 0.40515873015873016,
+              "total": 64,
+              "wilson95": [
+                0.30869782474345486,
+                0.5438996845991709
+              ]
+            },
+            "input_roll": {
+              "accuracy": 0.109375,
+              "class_correct": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                2,
+                0,
+                0,
+                3
+              ],
+              "correct": 7,
+              "macro": 0.08333333333333333,
+              "total": 64,
+              "wilson95": [
+                0.05400113344416797,
+                0.20898641326896122
+              ]
+            },
+            "label_roll": {
+              "accuracy": 0.09375,
+              "class_correct": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0
+              ],
+              "correct": 6,
+              "macro": 0.09285714285714286,
+              "total": 64,
+              "wilson95": [
+                0.04367825258519838,
+                0.18982879599645597
+              ]
+            },
+            "majority": {
+              "accuracy": 0.09375,
+              "class_correct": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6,
+                0,
+                0
+              ],
+              "correct": 6,
+              "macro": 0.1,
+              "total": 64,
+              "wilson95": [
+                0.04367825258519838,
+                0.18982879599645597
+              ]
+            },
+            "prototype": {
+              "accuracy": 0.515625,
+              "class_correct": [
+                4,
+                1,
+                5,
+                2,
+                0,
+                3,
+                6,
+                1,
+                2,
+                9
+              ],
+              "correct": 33,
+              "macro": 0.4970238095238095,
+              "total": 64,
+              "wilson95": [
+                0.39581601478580125,
+                0.6336644833456737
+              ]
+            },
+            "random": {
+              "accuracy": 0.140625,
+              "class_correct": [
+                2,
+                1,
+                1,
+                2,
+                0,
+                0,
+                2,
+                0,
+                0,
+                1
+              ],
+              "correct": 9,
+              "macro": 0.1378968253968254,
+              "total": 64,
+              "wilson95": [
+                0.0757857255603086,
+                0.24616281741577023
+              ]
+            },
+            "raw": {
+              "accuracy": 0.359375,
+              "class_correct": [
+                2,
+                0,
+                1,
+                0,
+                0,
+                2,
+                6,
+                0,
+                6,
+                6
+              ],
+              "correct": 23,
+              "macro": 0.3398809523809524,
+              "total": 64,
+              "wilson95": [
+                0.25288402291451745,
+                0.48179149390220904
+              ]
+            },
+            "ridge": {
+              "accuracy": 0.53125,
+              "class_correct": [
+                4,
+                2,
+                7,
+                0,
+                0,
+                4,
+                8,
+                2,
+                0,
+                7
+              ],
+              "correct": 34,
+              "macro": 0.5271825396825396,
+              "total": 64,
+              "wilson95": [
+                0.41072087051471007,
+                0.6482401257482395
+              ]
+            },
+            "zero": {
+              "accuracy": 0.0625,
+              "class_correct": [
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "correct": 4,
+              "macro": 0.1,
+              "total": 64,
+              "wilson95": [
+                0.024571201396618017,
+                0.14997485092208662
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
