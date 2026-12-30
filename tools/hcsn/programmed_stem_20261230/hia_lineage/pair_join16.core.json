@@ -1,0 +1,119 @@
+{
+  "functions": [
+    {
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 16
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "limit",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "limit",
+                "old"
+              ],
+              "attrs": {},
+              "op": "int.sub.checked",
+              "out": [
+                {
+                  "name": "guard_old",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "limit",
+                "proposed"
+              ],
+              "attrs": {},
+              "op": "int.sub.checked",
+              "out": [
+                {
+                  "name": "guard_proposed",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "proposed",
+                "old"
+              ],
+              "attrs": {},
+              "op": "compare.gt",
+              "out": [
+                {
+                  "name": "larger",
+                  "type": "bool"
+                }
+              ]
+            },
+            {
+              "args": [
+                "larger",
+                "proposed",
+                "old"
+              ],
+              "attrs": {},
+              "op": "select",
+              "out": [
+                {
+                  "name": "answer",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "old",
+              "type": "u64"
+            },
+            {
+              "name": "proposed",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "answer"
+            ]
+          }
+        }
+      ],
+      "effects": [
+        "trap"
+      ],
+      "entry": "entry",
+      "name": "pair_join16",
+      "params": [
+        {
+          "name": "old",
+          "type": "u64"
+        },
+        {
+          "name": "proposed",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ]
+    }
+  ],
+  "module": "hcsn_lineage_pair_join16",
+  "schema": "hepta.hia.program.v8"
+}

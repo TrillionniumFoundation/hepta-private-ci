@@ -1,0 +1,238 @@
+{
+  "functions": [
+    {
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 4294967295
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "limit",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "limit",
+                "dev"
+              ],
+              "attrs": {},
+              "op": "int.sub.checked",
+              "out": [
+                {
+                  "name": "guard_dev",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "limit",
+                "confirm"
+              ],
+              "attrs": {},
+              "op": "int.sub.checked",
+              "out": [
+                {
+                  "name": "guard_confirm",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "limit",
+                "failures"
+              ],
+              "attrs": {},
+              "op": "int.sub.checked",
+              "out": [
+                {
+                  "name": "guard_failures",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 2147483648
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "bias",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 0
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "zero",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "one",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "dev",
+                "bias"
+              ],
+              "attrs": {},
+              "op": "compare.gt",
+              "out": [
+                {
+                  "name": "gain_a",
+                  "type": "bool"
+                }
+              ]
+            },
+            {
+              "args": [
+                "confirm",
+                "bias"
+              ],
+              "attrs": {},
+              "op": "compare.gt",
+              "out": [
+                {
+                  "name": "gain_b",
+                  "type": "bool"
+                }
+              ]
+            },
+            {
+              "args": [
+                "failures",
+                "zero"
+              ],
+              "attrs": {},
+              "op": "compare.gt",
+              "out": [
+                {
+                  "name": "loss",
+                  "type": "bool"
+                }
+              ]
+            },
+            {
+              "args": [
+                "gain_a",
+                "one",
+                "zero"
+              ],
+              "attrs": {},
+              "op": "select",
+              "out": [
+                {
+                  "name": "a",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "gain_b",
+                "a",
+                "zero"
+              ],
+              "attrs": {},
+              "op": "select",
+              "out": [
+                {
+                  "name": "both",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "loss",
+                "zero",
+                "both"
+              ],
+              "attrs": {},
+              "op": "select",
+              "out": [
+                {
+                  "name": "answer",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "dev",
+              "type": "u64"
+            },
+            {
+              "name": "confirm",
+              "type": "u64"
+            },
+            {
+              "name": "failures",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "answer"
+            ]
+          }
+        }
+      ],
+      "effects": [
+        "trap"
+      ],
+      "entry": "entry",
+      "name": "pair_pass3",
+      "params": [
+        {
+          "name": "dev",
+          "type": "u64"
+        },
+        {
+          "name": "confirm",
+          "type": "u64"
+        },
+        {
+          "name": "failures",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ]
+    }
+  ],
+  "module": "hcsn_lineage_pair_pass3",
+  "schema": "hepta.hia.program.v8"
+}

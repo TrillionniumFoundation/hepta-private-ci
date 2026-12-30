@@ -1,0 +1,40 @@
+{
+  "adopted": false,
+  "calls": {
+    "accept": 12295,
+    "join": 20440
+  },
+  "copy_checks": {
+    "empty_replay": true,
+    "orders": 6,
+    "parent_unchanged": true
+  },
+  "decisions": {
+    "boundary_tuples": 245,
+    "random_tuples": 12000
+  },
+  "fixtures": {
+    "pair_join16": {
+      "core_traps_not_run_in_process": 2,
+      "returned_correct": 25,
+      "workload_sha256": "f7861b32ce273e4ea874350d45407ab76bb6820e6bad70cde611e2e4041e621c"
+    },
+    "pair_pass3": {
+      "core_traps_not_run_in_process": 3,
+      "returned_correct": 50,
+      "workload_sha256": "f7295c9987470bd1255df213af1987dbe0fb9509d6bfa03fec7f98a77fd7545d"
+    }
+  },
+  "receipt_consistency": true,
+  "rejected_before_ffi": 35,
+  "source_hashes": {
+    "HIA_RECEIPT.json": "e2a0068c4169d6c946b968fb69104a7310ef9c54b21f853cf3affec3fa903b9f",
+    "check.py": "3649cbc5bc5b296d3ecfb7ee15be0a0ff4c949bab211c2757c4c439fd11e57a9",
+    "native.py": "c672f8bd260ceae4593a9aa5ef8387996c42d22fb03c9e3f56b67dbdda26c0b2"
+  },
+  "weights": {
+    "exhaustive_pairs": 289,
+    "exhaustive_triples": 4913,
+    "idempotent": 17
+  }
+}

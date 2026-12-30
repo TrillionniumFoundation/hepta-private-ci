@@ -1,0 +1,203 @@
+{
+  "contract": "hepta.hia.agent-native.v1",
+  "installation": {
+    "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+    "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+  },
+  "profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    }
+  },
+  "objective_sha256": "0fc28ff3da36b2abb6c0febeba4dcdcaba2a979067a71fa4b72283f99b99e646",
+  "cost_policy_sha256": "3328f66d01cd28c1e51444dcc69c7e4750c431dbd64765c3401c526172d323ef",
+  "budget": {
+    "max_candidates": 2,
+    "max_memory_bytes": "268435456",
+    "max_model_tokens": 0,
+    "max_native_wall_ms": 120000,
+    "max_total_wall_ms": 300000
+  },
+  "core_comparison": "Reflexivity for the exact admitted canonical Core bytes, including resources and traps",
+  "native_scope": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1: exact retained Core/object/final ELF; one unsigned scalar acyclic function, no borrowed or foreign entries. All-input return/abort refinement, modeled memory bounds, SysV saved state and termination under explicit caller/loader assumptions.",
+  "assumptions": [
+    "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully.",
+    "The caller obeys SysV AMD64, provides a live nonwrapping stack with 16 KiB available below RSP, and uses a conforming return address.",
+    "For ABI-admitted nonempty borrowed ranges the caller supplies a live initialized allocation disjoint from the active stack; mutable ranges are exclusive for the synchronous call.",
+    "The loader maps the inspected file bytes with the checked permissions and resolves the immediately bound abort slot to a nonreturning libc abort; hostile interposition is outside the contract.",
+    "The independent Python Core/x86/ELF models, canonical Core verifier and the identified Z3 implementation are trusted; their refinement to the complete hardware ISA is not kernel-proved.",
+    "Native traps are observed as nonreturning abort, with preceding caller-memory effects retained; distinct HIA trap codes are not promised by the existing native ABI.",
+    "No concurrency, signals, hardware faults, stack exhaustion, timing, side-channel or arbitrary native-caller safety claim is made.",
+    "The Agent path admits only the final shared ELF of one unsigned scalar acyclic function and an empty foreign export manifest; the broader raw checker's borrowed-range support is not exposed here."
+  ],
+  "unproved_obligations": [
+    "checker_soundness",
+    "whole_language_soundness",
+    "termination_outside_profile",
+    "concurrency_and_side_channels",
+    "complete_hardware_isa_refinement",
+    "caller_ffi_loader_validity",
+    "resources_outside_machine_model",
+    "distinct_native_trap_codes"
+  ],
+  "production_changes": false,
+  "pair_join16": {
+    "source_sha256": "306894b475967ee386f3b35c012d62f5c6a68486be79b7d38d6c73492ff920cc",
+    "canonical_core_sha256": "e4da1bc680ab4fa0bbff041a85cc4f6b9f404acbeb6416d973145392b4a2fbc8",
+    "elf_sha256": "fa03268f64e77574e92bc6f1ce676fc495e3c188d33c4987edc380f6c3dad6aa",
+    "workload_sha256": "f7861b32ce273e4ea874350d45407ab76bb6820e6bad70cde611e2e4041e621c",
+    "context_sha256": "493f8a35d7213dfef62edcb187c587bf57c78a33072e5148f8fc5e768063ffd1",
+    "receipt_sha256": {
+      "core_verification": "e60c6bedafbdf4225c66ff5d9aa29575b1551c3327fb26e4900f1fd92e3d65b9",
+      "build": "f41a40f10013f66e111d02e0f75c1654f6c9b778db4e0b67884bc8da16077a74",
+      "native_verification": "ba563a8ea7809adbb4e2c08a038a1dff017edf39765bdcf0b6bad1b513945335",
+      "lowering_evidence": "3eb481070d623844681c8beac0f0ef42c920cd0fa3bf1adeceaaecbc997646ff",
+      "evaluation": "a917445fdd918ddcd471e0d4bc83c33174b1c5ca611feba399fd4dcc8821ec4c",
+      "measurements": "c8b463c9831912f33f2221120837e7c8378d1db8b005f3262c6095b3bf20be23",
+      "full_cost_ledger": "05700be3192b3a364db79ebd51e78518efe94e8d1d441666c77671c533eb29ac"
+    },
+    "claims": {
+      "core_admission": "proved",
+      "behavior_equivalence": "proved",
+      "encoding_check": "proved",
+      "lowering_refinement": "proved"
+    },
+    "profile": "hia.safe-core.unsigned-acyclic-single-borrow.supplied-elf.x86_64.v1",
+    "method": "independent_safe_core_machine_validation",
+    "solver": "4.15.4",
+    "deadline_met": true,
+    "proof_checks": [
+      {
+        "id": "caller_contract_nonvacuous",
+        "result": "sat",
+        "query_sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f"
+      },
+      {
+        "id": "machine_memory_access_bounds",
+        "result": "unsat",
+        "query_sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83"
+      },
+      {
+        "id": "sysv_stack_alignment_and_preservation",
+        "result": "unsat",
+        "query_sha256": "f33b4bf19a8585f302a34ff9e84461fae5a56587fbf1a80e5017555fab05c8e7"
+      },
+      {
+        "id": "all_inputs_reach_a_terminal_model_outcome",
+        "result": "unsat",
+        "query_sha256": "18b692a9c9a0ca098b6347911987e4bf1d1dce4778d6dfc10c943a4fd1bbbd77"
+      },
+      {
+        "id": "core_to_final_image_return_abort_and_caller_bytes",
+        "result": "unsat",
+        "query_sha256": "a9829dcdd798b0e373351eb9b48ff9b93ea3ed876a4cf4d85601cf9dcdc4a430"
+      }
+    ],
+    "backend": "hia-direct",
+    "llvm_codegen_used": false,
+    "external_assembler_used": false,
+    "linker_used": true,
+    "object_sha256": "2f1ed41271f1325e3b36040231162753c788d71798b04c0eb6c52015c5e7672a",
+    "elf_bytes": 13720,
+    "outcome": "unchanged",
+    "identical_baseline_and_candidate": true,
+    "planned_workload_complete": true,
+    "exact_fixture_matches": 27,
+    "native_returns": 25,
+    "native_traps": 2,
+    "termination_confirmed": true,
+    "net_optimization_benefit_proved": false,
+    "adopted": false
+  },
+  "pair_pass3": {
+    "source_sha256": "d22d2db4c2ec921972609455c1261c8c80e5710db4c46eced6b24138454b5528",
+    "canonical_core_sha256": "6af63cf0e8e794c606741630dd9692f5efe24efb316a2d57acda6770f061059c",
+    "elf_sha256": "8df8d0e1b36f24a53272cc0eae5ccf959ef3f07c2123db62207ded365369886e",
+    "workload_sha256": "f7295c9987470bd1255df213af1987dbe0fb9509d6bfa03fec7f98a77fd7545d",
+    "context_sha256": "56037a5a2c015e201ec00092675a162ed0333a52dc5ed84aa1e72ef3f1f16ec2",
+    "receipt_sha256": {
+      "core_verification": "458875287a8217063a5f82c35fe98692b0ca3795ab697fad802005e668072e4f",
+      "build": "7fe09a5ce4b8c68cc9810b5b0fda6508dd542da4305928bc6af8da977210bb05",
+      "native_verification": "207d8338c68a2113cc4814a2f5e0a3db22ecdc721fa4b9f89978241c1cd8956c",
+      "lowering_evidence": "f632351dfa22398e350d7660fe34327ac39c4ec27e6f62bb4e7f68465ea3112e",
+      "evaluation": "e79a735ee6002c04db4f842cd5931f9f1c1289a5b2fdda0664877d7d7978082b",
+      "measurements": "9fdcc69cf36b908b8c2fbd267331b09b0d6ce748979e0968780f153e752119db",
+      "full_cost_ledger": "1df0ac2744a2ae83328b0586c0d342af3a78eea78363a47d52dda9f1b4f2a5d4"
+    },
+    "claims": {
+      "core_admission": "proved",
+      "behavior_equivalence": "proved",
+      "encoding_check": "proved",
+      "lowering_refinement": "proved"
+    },
+    "profile": "hia.safe-core.unsigned-acyclic-single-borrow.supplied-elf.x86_64.v1",
+    "method": "independent_safe_core_machine_validation",
+    "solver": "4.15.4",
+    "deadline_met": true,
+    "proof_checks": [
+      {
+        "id": "caller_contract_nonvacuous",
+        "result": "sat",
+        "query_sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f"
+      },
+      {
+        "id": "machine_memory_access_bounds",
+        "result": "unsat",
+        "query_sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83"
+      },
+      {
+        "id": "sysv_stack_alignment_and_preservation",
+        "result": "unsat",
+        "query_sha256": "0d3868d4080396dac58e17f2dfb8fca56287850c624d6d20281056eebaf5363c"
+      },
+      {
+        "id": "all_inputs_reach_a_terminal_model_outcome",
+        "result": "unsat",
+        "query_sha256": "fdddffcf7c742ec7e82847fdd1f527acef18ac8dfa32985d52669e192d255e63"
+      },
+      {
+        "id": "core_to_final_image_return_abort_and_caller_bytes",
+        "result": "unsat",
+        "query_sha256": "65ab562dc893d0b7fb9fe4fd1bf71ffdd7a320c9d221099ced2dc7c3641955f8"
+      }
+    ],
+    "backend": "hia-direct",
+    "llvm_codegen_used": false,
+    "external_assembler_used": false,
+    "linker_used": true,
+    "object_sha256": "b3ec0d90ad8d7dcafd561aaf4df3471e2fea4cee6af6a3299c4c961b7787e0a7",
+    "elf_bytes": 13720,
+    "outcome": "unchanged",
+    "identical_baseline_and_candidate": true,
+    "planned_workload_complete": true,
+    "exact_fixture_matches": 53,
+    "native_returns": 50,
+    "native_traps": 3,
+    "termination_confirmed": true,
+    "net_optimization_benefit_proved": false,
+    "adopted": false
+  }
+}
