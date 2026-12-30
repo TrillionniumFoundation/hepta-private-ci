@@ -65,6 +65,14 @@
 - 时序器官从 e374ddf6 到 418674ba。[六路全张量读出](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/418674ba6372d4b5aafc58d0eb06e56f475350bb/tools/hcsn/renewal_organ_20261229/PROCESS_SIX_ZH.md)三档每列在同一组 4,096 个地址上均重现整数语义，丢失历史导致两路新增列各错 62 次。不同语义门各自的输入仍需选择。[独立 ProPara 测试](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/418674ba6372d4b5aafc58d0eb06e56f475350bb/tools/hcsn/renewal_organ_20261229/results/propara/PROPARA_TEST_SCORE_ZH.md)的 causal_live 对 1,483 格中的 788 格作对，214 条轨迹仅 7 条全对。相较 short 额外答对 6 格、丢掉 4 格。该分支的联合门未通过。
 - 主线的[压缩与策略损失](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/encoder_control_reduction_v1/ENCODER_CONTROL_REDUCTION_V1_ZH.md)要求同一编码保留可行动作、转移、终值和费用。只保留平均动态不足以保证最优控制。[状态与费用灵敏度](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/hcsn_cost_reset_sensitivity_v1/HCSN_COST_RESET_SENSITIVITY_V1_ZH.md)区分确定的平均事件计数、输入工作量、图像特征，给出固定分支和横截重置等条件下的导数。本研究的事件时长也不当作宿主耗时，编辑后的真实任务收益另计。这些新稿属于推导范围，不能换算成已通过的设备和模型评测。
 
+## 12 月 30 日 21:58 UTC 分支复查
+
+重新枚举并读取 [265 个研究分支](HEADS2158.tsv)，旧分支名无缺失。主线仍为 fc44989。排除当前实验分支后，相对 21:04，三支共有 [521 条变化路径](CHANGED2158.tsv)，505 项新增、16 项修改。不同路径的内容复用后共 502 个对象、5,797,818 字节。逐项按 Git 原始字节读回并存入独立空对象库，所有长度和内容标识吻合。相同检索程序的 [22 个主题命中 254 个对象](MOVES4.json)，只有 1 个同时命中直接编辑、θ、参数场、Neuron 或 Cell、RSI 这五组词。全体可以解码不代表文件都是自然语言。历史分支的结果从对应报告读取，本轮没有独立确认那些宿主上的全部实测。下列三项影响了基座的验收方法。
+
+- 0 号分支从 67fb8de3 到 63eaf703，新增 59、修改 11。[移动端 018](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/63eaf70380de813e1f229815273d5f68a5910ea5/tools/hcsn/mobile_razr_20261227/README_ZH.md) 报告的是 4,092 个参数，输入 32、状态 64、动作 28。移动端运行时和模型能力要分开记。该小策略无法证明已部署十亿参数的基座或任意应用通用策略。
+- 1 号分支从 16e13cc0 到 d683e5e1，新增 192、修改 2。[五个角色](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d683e5e154691f896c0d337d4aebc636ddfa5066/tools/hcsn/grounded_stem_20261230/HIA_STACK_ZH.md)在 100,824,092 个标量上事先扩出 15 列，再改 31 个位置，1,017 个冷启动地址的 955 列均经核对。实际未受保护区域另有 8,056 项变化。[跨服务题](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d683e5e154691f896c0d337d4aebc636ddfa5066/tools/hcsn/grounded_stem_20261230/SCOPE_RESULTS_ZH.md) 72 条中只有 47 条五个字段均对，[Android 框架重放](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d683e5e154691f896c0d337d4aebc636ddfa5066/tools/hcsn/grounded_stem_20261230/mobile_scope_report.md) 在 12 项模拟许可中创建 9 件并撤回。更难的[跨轮预订](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d683e5e154691f896c0d337d4aebc636ddfa5066/tools/hcsn/grounded_stem_20261230/BOOKING_NEXT_RESULTS_ZH.md) 144 题中动作位对 98 题，联合只对 36 题。64 个获准场景实际只提议 18 次，其中 8 次错参。只判是否动作不能验证语义。
+- 2 号分支从 418674ba 到 2c073a03，新增 254、修改 3。[事实状态覆盖](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2c073a03f46461212fcaa3fa3bbd9fea2e395007/tools/hcsn/renewal_organ_20261229/results/propara/PROPARA_TEST_COVERAGE_ZH.md) 检查 42 个版本，697 个错误里 370 个在该格的所有输出里都没有正确值。[编辑中途](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2c073a03f46461212fcaa3fa3bbd9fea2e395007/tools/hcsn/renewal_organ_20261229/results/openpi/OPENPI_BOUNDARY_ZH.md)存在 31 个先打开后又关闭的地址。仅核对起点和终点漏看改变。沿用本实验的逐版观察、在途请求固定版本和每个合法候选的独立检查。[原生表读出](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2c073a03f46461212fcaa3fa3bbd9fea2e395007/tools/hcsn/renewal_organ_20261229/results/openpi/OPENPI_NATIVE_ZH.md) 有 28,672 项相同，但不能把这种离散等价核算成全部稠密张量都执行过。
+
 ## 核对方式
 
 在本目录使用空的临时对象库，Linux 上的 Git、Python 3.12。需要访问固定公开 Git 对象。耗时和空间主要取决于要读的组。脚本拒绝大小变化、重复输入和覆盖不同结果。下列示例使用 Bash。DELTA.tsv 的末列是来源分支编号，首三组的末列是后缀类。增量去重采用最后一个分支的编号，不影响内容核对。
@@ -96,4 +104,7 @@ cmp "$w/derived/MOVES3.json" MOVES3.json
 python3 -B packs.py "$w/blob.git" MAIN2107.tsv
 python3 -B scan.py "$w/blob.git" "$w/derived/MAINEXT2" MAIN2107.tsv
 cmp "$w/derived/MAINEXT2.json" MAINEXT2.json
+python3 -B packs.py "$w/blob.git" DELTA4.tsv
+python3 -B scan.py "$w/blob.git" "$w/derived/MOVES4" DELTA4.tsv
+cmp "$w/derived/MOVES4.json" MOVES4.json
 ~~~
