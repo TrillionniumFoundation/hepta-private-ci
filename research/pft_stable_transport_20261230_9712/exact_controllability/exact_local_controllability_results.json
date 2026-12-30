@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.exact_local_controllability.v1",
+  "source_sha256": "54cbaf03a03b479867d69295458b017a7c3f9270532542ef15ee7365fd487ca4",
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "fixed_direction": "Original stored B1 first column; edit only A1 first row at 42 selected input columns.",
+  "exact_H1_row_rank": 42,
+  "F32_dyadic_input_verified": true,
+  "rank_method": "Floating pivoted QR selects columns only; integer fraction-free Gauss-Jordan with exact divisions and independent right-inverse product.",
+  "fraction_free_exact_divisions": 142926,
+  "row_swaps": 0,
+  "integer_scale_nonzero": true,
+  "independent_integer_right_inverse_identity_verified": true,
+  "selected_submatrix_inverse_frobenius_upper": 2057.9204757556254,
+  "derivative_method": "Exact Machin arctangent pi bounds, rational alternating exp/integral series, outward dyadic endpoints; no SciPy derivative approximation.",
+  "max_series_terms": 88,
+  "real_linear_preactivation_drift_upper": 8.618746459953041e-16,
+  "normal_constant_bounds_checked": true,
+  "derivative_zero_and_symmetry_checks": true,
+  "original_real_preactivation_extension": "Exact dyadic linear block recomputation; derivative drift bounded using global |GELU second derivative| < 1.",
+  "profiles": [
+    {
+      "name": "f64_anchored_reference",
+      "all_42_directional_derivatives_strictly_nonzero": true,
+      "positive_intervals": 0,
+      "negative_intervals": 42,
+      "minimum_abs_derivative_lower": 3.603100377632774e-05,
+      "maximum_interval_width_upper": 4.521731779971825e-41,
+      "raw_score_jacobian_rank_exact": 42,
+      "group_relative_jacobian_rank_exact": 36,
+      "physical_coordinate_sigma_lower": 1.4838608713724094e-06,
+      "jacobian_lipschitz_upper": 0.9131992024963008,
+      "guaranteed_logit_change_radius_lower": 6.027827990790996e-13,
+      "sufficient_physical_radius_at_guaranteed_threshold_upper": 8.124519093513009e-07
+    },
+    {
+      "name": "original_stored_real_block_at_captured_H1",
+      "all_42_directional_derivatives_strictly_nonzero": true,
+      "positive_intervals": 0,
+      "negative_intervals": 42,
+      "minimum_abs_derivative_lower": 3.603100377632773e-05,
+      "maximum_interval_width_upper": 4.6629001798691335e-20,
+      "raw_score_jacobian_rank_exact": 42,
+      "group_relative_jacobian_rank_exact": 36,
+      "physical_coordinate_sigma_lower": 1.4838608713724088e-06,
+      "jacobian_lipschitz_upper": 0.9131992024963008,
+      "guaranteed_logit_change_radius_lower": 6.027827990790991e-13,
+      "sufficient_physical_radius_at_guaranteed_threshold_upper": 8.124519093513006e-07
+    }
+  ],
+  "private_receipts": [
+    {
+      "file": "exact_rank_right_inverse.private.json",
+      "sha256": "bb328895581ce2b5377a813a1c29a466c8fc0e3c07c98fdc00340a3b517adf82"
+    },
+    {
+      "file": "exact_gelu_direction.private.json",
+      "sha256": "a0ce12558c240a68702a61fe86382893bac19a45bb6ee07229b2ed111ee1cc2e"
+    }
+  ],
+  "private_matrix_weights_columns_or_exact_intermediates_published": false,
+  "new_model_or_native_forward": false,
+  "candidate_optimization": false,
+  "original_12_config_protocol_modified": false,
+  "head_only_obstruction_overruled": false,
+  "finite_large_target_feasibility_claimed": false,
+  "scope": "Strict local controllability on the fixed captured features and stated real block maps; not native floating arithmetic, unseen generalization, or full weight identification.",
+  "input_bytes_unchanged": true,
+  "elapsed_seconds": 4.609454968995124
+}
