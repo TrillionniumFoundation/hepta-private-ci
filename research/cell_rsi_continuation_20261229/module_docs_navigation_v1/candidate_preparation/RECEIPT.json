@@ -1,0 +1,82 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/independent_module_docs_review_v1/prepare_navigation_candidate.py",
+    "--repository",
+    "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/publication_v2",
+    "--inventory",
+    "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/independent_module_docs_review_v1/SOURCE_INVENTORY.json",
+    "--failure-log",
+    "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/module_docs_default_v5/stderr.log",
+    "--failure-sha256",
+    "ed51601fdb5dd7db974d2622d72d13a985c27017bfd05133e1eb776728ed5516",
+    "--expected-head",
+    "04421a85d1a1045b829c0ad9943725492f6b7922",
+    "--output",
+    "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/independent_module_docs_review_v1/navigation_candidate_v1"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 6.577960698996321,
+  "candidate": {
+    "commit": "04421a85d1a1045b829c0ad9943725492f6b7922",
+    "tree": "4fdffdd3edc2b100aa45f954492cd6b2d3afd6e2"
+  },
+  "generator_sha256": "62f6ee01da389a319c8145a404d727b4b69cda34044a38c1c187e145886acd56",
+  "generator_unchanged": true,
+  "validator_unchanged": true,
+  "publication_HEAD_unchanged": true,
+  "historical_precondition": {
+    "candidate": {
+      "commit": "04421a85d1a1045b829c0ad9943725492f6b7922",
+      "tree": "4fdffdd3edc2b100aa45f954492cd6b2d3afd6e2"
+    },
+    "all_historical_direct_paths_available": true,
+    "verified_direct_paths": 586,
+    "anchors": [
+      {
+        "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+        "verified_direct_paths": 285,
+        "unavailable": 0
+      },
+      {
+        "anchor": "5187c4d3cd8aa987827c59ee2df6d3182062a0f8",
+        "verified_direct_paths": 6,
+        "unavailable": 0
+      },
+      {
+        "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+        "verified_direct_paths": 221,
+        "unavailable": 0
+      },
+      {
+        "anchor": "8024133b32ced62a8c0f64b27892b3b07bd567dc",
+        "verified_direct_paths": 43,
+        "unavailable": 0
+      },
+      {
+        "anchor": "e8e81b7d541a81e75635cc1c0a713edaedb999d5",
+        "verified_direct_paths": 31,
+        "unavailable": 0
+      }
+    ],
+    "generator_sha256": "62f6ee01da389a319c8145a404d727b4b69cda34044a38c1c187e145886acd56",
+    "validator_sha256": "97fa00e45589a71f7901a6b27772108f25d5d070157e6b0b54d0ef74ee4fb7fa",
+    "original_default_failure_sha256": "ed51601fdb5dd7db974d2622d72d13a985c27017bfd05133e1eb776728ed5516",
+    "Git_fetch_or_ref_mutations": false,
+    "Rust_tests_or_scientific_calls": 0
+  },
+  "logs": {
+    "stdout.log": {
+      "bytes": 223,
+      "sha256": "3de48761ffdee90078531430b3584f817e1031c2e9ff6cf215d08e650a650396"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "only_candidate_written": true,
+  "default_gate_rerun": false,
+  "Rust_tests_or_scientific_calls": 0
+}

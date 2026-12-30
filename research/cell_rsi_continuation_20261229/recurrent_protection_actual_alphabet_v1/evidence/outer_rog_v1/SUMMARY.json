@@ -1,0 +1,74 @@
+{
+  "success": true,
+  "checks": {
+    "actual_call_budget": true,
+    "all_recorded_arrays_finite": true,
+    "full_state_parity": true,
+    "hidden_parity": true,
+    "stored_head_output_parity": true,
+    "body_unchanged_by_head_edit": true,
+    "constant_a_protected": true,
+    "constant_b_protected": true,
+    "ab_negative_control": true,
+    "ba_exposes_mixed_failure": true,
+    "short_actual_feature_full_rank": true,
+    "common_feature_full_rank": true,
+    "common_closure_rejects_stored_edit": true,
+    "common_state_space_residual": true,
+    "source_unchanged": true
+  },
+  "counted_work": {
+    "actual_stem_forwards": 8,
+    "actual_stem_token_steps": 264,
+    "actual_stem_forward_attempts": 8,
+    "actual_stem_requested_token_steps": 264,
+    "direct_affine_coefficients_calls": 2,
+    "closure_transition_images": 10
+  },
+  "comparison_metrics": {
+    "state_max_abs": 0.0,
+    "hidden_max_abs": 1.1102230246251565e-16,
+    "head_max_abs": 3.469446951953614e-17,
+    "body_change_max_abs": 0.0
+  },
+  "numeric_common_space": {
+    "state_dimension": 5,
+    "feature_rank": 3,
+    "feature_singular_values": [
+      3.0241938607251737,
+      2.6118794920595834,
+      1.3782126781598643
+    ],
+    "feature_rank_threshold": 3.024193860725174e-12,
+    "state_invariance_residual": 2.220446049250313e-16,
+    "stored_edit_feature_residual": 0.06117382895728645,
+    "short_actual_feature_rank": 3,
+    "short_actual_singular_values": [
+      1.8215131866415133,
+      1.164393346582865,
+      0.029481863262643897
+    ],
+    "exact_rank_proof_claimed_by_numeric_code": false
+  },
+  "elapsed_seconds": 0.15339756399043836,
+  "max_rss_kib_linux": 243852,
+  "errors": 0,
+  "head_shift_summary": {
+    "a64": {
+      "maximum_absolute": 0.0,
+      "final": 0.0
+    },
+    "b64": {
+      "maximum_absolute": 2.7755575615628914e-17,
+      "final": 0.0
+    },
+    "ab": {
+      "maximum_absolute": 0.0,
+      "final": 0.0
+    },
+    "ba": {
+      "maximum_absolute": 0.0016776405739327982,
+      "final": -0.0016776405739327982
+    }
+  }
+}

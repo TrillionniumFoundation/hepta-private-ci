@@ -1,0 +1,27 @@
+{
+  "command": [
+    "git",
+    "--no-replace-objects",
+    "-c",
+    "core.fsmonitor=false",
+    "-c",
+    "fetch.negotiationAlgorithm=noop",
+    "fetch",
+    "--no-tags",
+    "--no-write-fetch-head",
+    "--recurse-submodules=no",
+    "--filter=blob:none",
+    "origin",
+    "--stdin"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 4.273758328999975,
+  "requested_objects": 41,
+  "source_sha256": "76a845ca8971fc42a0004adb7a06f6fc3d5b9abb83a5251ee3f3f69a402d7284",
+  "head_before": "04421a85d1a1045b829c0ad9943725492f6b7922",
+  "manual_shallow_edits": false,
+  "git_refs_changed": false,
+  "offline_object_check": true,
+  "total_blob_bytes": 1270153,
+  "head_after": "04421a85d1a1045b829c0ad9943725492f6b7922"
+}

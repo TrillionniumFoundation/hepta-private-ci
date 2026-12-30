@@ -1,0 +1,43 @@
+{
+  "conclusion": "Original CI root cause remains unknown; exact-version online local dependency check did not finish within its bounded budget and produced no diagnostics.",
+  "official_action_commit": "82eb9f621fbc699dd0918f3ea06864c14cc84246",
+  "official_version": "0.19.0",
+  "observed_local_exit_code": -15,
+  "wrapper_exit_code": 0,
+  "wrapper_exit_code_meaning": "Receipt publication succeeded; this is not a cargo-deny pass.",
+  "duration_seconds": 570.269364420994,
+  "original_ci_job": 163029648602,
+  "original_ci_run": 52676501605,
+  "new_scientific_executions": 0,
+  "new_rust_tests": 0,
+  "dependency_check_attempts": 1,
+  "altered_argument_or_offline_attempts": 0,
+  "source_manifests_matching_original_ci": 220,
+  "source_files_rechecked_per_tree": 10586,
+  "source_mutations_observed": 0,
+  "configuration_or_policy_mutations": 0,
+  "repo_ref_or_index_mutations": 0,
+  "peak_task_allocated_bytes": 2770300928,
+  "runtime_limits": {
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "nice": 15,
+    "inherited_per_process_address_space_bytes": 4294967296,
+    "check_deadline_seconds": 570,
+    "step_timeout_seconds_maximum": 600
+  },
+  "advisory_snapshot": [
+    {
+      "path": "cargo-home/advisory-dbs/advisory-db-3157b0e258782691",
+      "head_command_exit": 128,
+      "head": "",
+      "stderr": "fatal: Needed a single revision\n"
+    }
+  ],
+  "advisory_snapshot_interpretation": "The retained advisory database had no resolvable HEAD after the deadline. This is an incomplete local dependency-data snapshot, not proof of the original GitHub failure cause.",
+  "source_identity_scope": "All 220 Cargo.toml manifests and named Cargo.lock/deny policy anchors match the original CI commit. The full Rust implementation is the updated tested source, identified by the snapshot manifest; it is not claimed byte-identical to the old CI commit.",
+  "remote_evidence_directory": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_cargo_deny_019_v1",
+  "local_receipt_transport": "CHECK_RECEIPT and POST_TIMEOUT_STATE are exact stdout JSON printed immediately after writing their corresponding remote files; empty checker streams are bound by the completed receipt. INSTALL bytes additionally match direct remote file_info SHA256."
+}

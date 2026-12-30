@@ -1,0 +1,154 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2005,
+      "path": "STARTED.json",
+      "sha256": "50274b5557ee544d17956f0668be7d5788cc793a22b31201f2ad63e2c640f61a"
+    },
+    {
+      "bytes": 70,
+      "path": "stdout.log",
+      "sha256": "d8b8779f088a066e09593ce671bd45182bcfcdbad25976fffbb7688e886f857f"
+    },
+    {
+      "bytes": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3480,
+      "path": "test_log.txt",
+      "sha256": "e31cd347364d6f93d40e1162676a519a36b2481783b122beef794abe30e82cfc"
+    },
+    {
+      "bytes": 3125,
+      "path": "tests.json",
+      "sha256": "45b48b9e5c2526e326cfe8d1423012667ce3d893b0e0edfe73125869857ea4c9"
+    }
+  ],
+  "automatic_retry": false,
+  "child_max_rss_bytes_linux": 16908288,
+  "child_system_cpu_seconds": 0.171183,
+  "child_user_cpu_seconds": 0.484014,
+  "cloud_requests": 0,
+  "gpu_calls": 0,
+  "launches": 1,
+  "limits": {
+    "address_space_bytes": [
+      536870912,
+      536870912
+    ],
+    "cpu_seconds": [
+      20,
+      25
+    ],
+    "worker_wall_seconds": 25
+  },
+  "passed": true,
+  "production_adoption_claimed": false,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "schema": "hepta.protected-edit-budget.local-result.v1",
+  "scientific_model_calls": 0,
+  "source_after": {
+    "files": [
+      {
+        "bytes": 10754,
+        "path": "reference.py",
+        "sha256": "418d71c3d14ae9e6cd7dd18d045ac1c1005bf01cadafa9dd4a3ad78cabe0ecbf"
+      },
+      {
+        "bytes": 11760,
+        "path": "test_reference.py",
+        "sha256": "888803edf80bdd283c33618552001bdf91f0eb076c532eb08f8580da1fccb144"
+      },
+      {
+        "bytes": 8211,
+        "path": "run_once.py",
+        "sha256": "b44f8449f3bb343298f8588907f14839b964fbd46dbe3af53c327a0e96b33ab2"
+      },
+      {
+        "bytes": 3903,
+        "path": "PROTOCOL.json",
+        "sha256": "9b0e3b0ba521f7d179b4865460ec096b169042d5f8f3cb96ad5fe8fd8db999ed"
+      },
+      {
+        "bytes": 4475,
+        "path": "PROOF_TO_IMPLEMENTATION_ZH.md",
+        "sha256": "2c89cf86a0d4c8aa47934d1872b72f967c875ae7662b5652c67913746de7477e"
+      },
+      {
+        "bytes": 2523,
+        "path": "README_ZH.md",
+        "sha256": "d489ba8174d089efff2bec1946cc776d9cebe66494c00006a741a12972a0260c"
+      }
+    ],
+    "manifest_sha256": "0b021f1ca1585298b4e4dbdeb64f6cfeca321aedeec3d55a33a8b5bcf89ce2f6"
+  },
+  "source_after_error": null,
+  "source_before": {
+    "files": [
+      {
+        "bytes": 10754,
+        "path": "reference.py",
+        "sha256": "418d71c3d14ae9e6cd7dd18d045ac1c1005bf01cadafa9dd4a3ad78cabe0ecbf"
+      },
+      {
+        "bytes": 11760,
+        "path": "test_reference.py",
+        "sha256": "888803edf80bdd283c33618552001bdf91f0eb076c532eb08f8580da1fccb144"
+      },
+      {
+        "bytes": 8211,
+        "path": "run_once.py",
+        "sha256": "b44f8449f3bb343298f8588907f14839b964fbd46dbe3af53c327a0e96b33ab2"
+      },
+      {
+        "bytes": 3903,
+        "path": "PROTOCOL.json",
+        "sha256": "9b0e3b0ba521f7d179b4865460ec096b169042d5f8f3cb96ad5fe8fd8db999ed"
+      },
+      {
+        "bytes": 4475,
+        "path": "PROOF_TO_IMPLEMENTATION_ZH.md",
+        "sha256": "2c89cf86a0d4c8aa47934d1872b72f967c875ae7662b5652c67913746de7477e"
+      },
+      {
+        "bytes": 2523,
+        "path": "README_ZH.md",
+        "sha256": "d489ba8174d089efff2bec1946cc776d9cebe66494c00006a741a12972a0260c"
+      }
+    ],
+    "manifest_sha256": "0b021f1ca1585298b4e4dbdeb64f6cfeca321aedeec3d55a33a8b5bcf89ce2f6"
+  },
+  "source_unchanged": true,
+  "status": "PASS_BOUNDED_EXACT_REFERENCE",
+  "tests_summary": {
+    "errors": 0,
+    "failures": 0,
+    "maximum_recorded_rational_operations": 7721,
+    "maximum_recorded_work_bits": 101,
+    "outcome_counts": {
+      "ACCEPTED_EXACT_PARAMETER_BUDGET": 16,
+      "InputRejected": 57,
+      "REJECTED_INCOMPATIBLE_TARGETS": 4,
+      "REJECTED_PARAMETER_BUDGET": 3,
+      "TypeError": 1
+    },
+    "reference_calls": 81,
+    "skips": 0,
+    "tests": 21
+  },
+  "timed_out": false,
+  "torch_calls": 0,
+  "training_steps": 0,
+  "wall_seconds_including_worker_startup": 0.8080870929989032,
+  "worker_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/0cac303a3924/research/cell_rsi_continuation_20261229/protected_edit_budget_v1/run_once.py",
+    "--worker",
+    "/workspace/scratch/0cac303a3924/research/cell_rsi_continuation_20261229/protected_edit_budget_v1/local_v1"
+  ],
+  "worker_exit_code": 0
+}

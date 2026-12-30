@@ -1,0 +1,63 @@
+{
+  "kind": "deterministic_source_and_retained_stream_validation_only",
+  "new_full_repository_scans": 0,
+  "new_scientific_runs": 0,
+  "rust_commands": 0,
+  "remote_source_mutations": 0,
+  "git_ref_or_index_mutations": 0,
+  "observed_full_scan": {
+    "command": [
+      "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_ci_environment_v1/bin/python",
+      "scripts/check_codespell.py"
+    ],
+    "head": "40e9e44d5fbc3a41b3d3a59feab4603d2e333e0d",
+    "exit_code": 2,
+    "elapsed_seconds": 26.009933420005837,
+    "stdout_bytes": 33190,
+    "stdout_sha256": "d286e0021a4c681eb1a58f16630018b661cd0e6d577f91e471a3b7a864105e1e",
+    "stderr_bytes": 3300,
+    "stderr_sha256": "f5db786eb056f6afdec3964dab722404a246323c63b7f989a77f617152e8bc64"
+  },
+  "replay_gate_sha256": "a7b9b63871cbc654a0f355016653b16a5d9061707245d2a880fdd539295f8ad0",
+  "formatted_gate_ast_equal_to_tested_v2_candidate": true,
+  "old_ledger_sha256": "c7858802f95e3930c85d73fc28bc40eca4d91f9cc28f00866ba10870201b4c10",
+  "new_ledger_sha256": "8edd7b10b359e40357319c3276cb8d13d478a7efbe483b017295bee3790185ec",
+  "old_ledger_expected_failure": "Unreviewed occurrences: 28; stale occurrences: 0",
+  "replay_scanner_return_code_input": 65,
+  "replay_scanner_return_code_note": "Contract input consistent with 284 retained diagnostics; not a newly observed scanner subprocess exit.",
+  "replay_stderr_derivation": "Remove only the exact terminal gate failure message only; retain all scanner warning pairs and final count. Original stderr.log remains byte-exact.",
+  "candidate_accepts_retained_diagnostics": 284,
+  "reviewed_sources": 108,
+  "reviewed_source_and_config_hashes_verified": 110,
+  "encoding_fallback_pairs": 16,
+  "unreviewed": 0,
+  "stale": 0,
+  "existing_review_entries_unchanged": true,
+  "review_source_tree_metadata_unchanged": "a272d3529e234176dd139dc06e05f5e39014d406",
+  "source_tree_metadata_note": "Existing baseline metadata is retained; it does not assert that newly appended logs existed in that tree. Their observed scan head and exact blob identities are recorded separately.",
+  "patch_validation": [
+    {
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "/workspace/scratch/0cac303a3924/continuation_codespell_finalscan_triage_v1/codespell_reviewed_raw_logs_delta.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "apply",
+        "/workspace/scratch/0cac303a3924/continuation_codespell_finalscan_triage_v1/codespell_reviewed_raw_logs_delta.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "final_tree_gate_pass_claimed": false,
+  "remaining_scope": "Later main merge, alphabet experiment, HIA plan, and any further published evidence require a new complete final-tree scan and review of any changed source identity."
+}

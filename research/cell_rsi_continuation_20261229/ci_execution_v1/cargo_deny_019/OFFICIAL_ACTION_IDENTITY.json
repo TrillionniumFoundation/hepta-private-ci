@@ -1,0 +1,54 @@
+{
+  "action_commit": "82eb9f621fbc699dd0918f3ea06864c14cc84246",
+  "sources": [
+    {
+      "path": "action.yml",
+      "git_blob_sha1": "fc4dd3b2553105b018e08d987b06a85a31fc2bf7",
+      "sha256": "3dff843bdbd6593a189ec7a5c23cd19e53e6fbf95e4e1ec298c7fd5b249535f3",
+      "bytes": 1764,
+      "url": "https://github.com/EmbarkStudios/cargo-deny-action/blob/82eb9f621fbc699dd0918f3ea06864c14cc84246/action.yml"
+    },
+    {
+      "path": "Dockerfile",
+      "git_blob_sha1": "94f38ebce29aa536404c614879576defbb272c15",
+      "sha256": "4b9a4bda5227d5f52c991a01ef6fe5e4c2dd4f0b882ede3b8ba62190d4ae549b",
+      "bytes": 469,
+      "url": "https://github.com/EmbarkStudios/cargo-deny-action/blob/82eb9f621fbc699dd0918f3ea06864c14cc84246/Dockerfile"
+    },
+    {
+      "path": "entrypoint.sh",
+      "git_blob_sha1": "ba9fa82bb74e75bbf14ab3aa1852e2c601d5234e",
+      "sha256": "362b7ea8164622ffa7861cc459e27ce67caaea38f32f9bdf12b6eff441cc5868",
+      "bytes": 1151,
+      "url": "https://github.com/EmbarkStudios/cargo-deny-action/blob/82eb9f621fbc699dd0918f3ea06864c14cc84246/entrypoint.sh"
+    }
+  ],
+  "cargo_deny_version": "0.19.0",
+  "official_release": {
+    "url": "https://github.com/EmbarkStudios/cargo-deny/releases/tag/0.19.0",
+    "published_at": "2026-01-08T12:12:51Z",
+    "immutable": false,
+    "asset": {
+      "name": "cargo-deny-0.19.0-x86_64-unknown-linux-musl.tar.gz",
+      "size": 8265108,
+      "digest": "sha256:0e8c2aa59128612c90d9e09c02204e912f29a5b8d9a64671b94608cbe09e064f",
+      "browser_download_url": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.19.0/cargo-deny-0.19.0-x86_64-unknown-linux-musl.tar.gz"
+    }
+  },
+  "resolved_argv": [
+    "cargo-deny",
+    "--log-level",
+    "warn",
+    "--manifest-path",
+    "./codex-rs/Cargo.toml",
+    "--all-features",
+    "check"
+  ],
+  "working_directory": "repository root for Docker action; workflow run defaults do not set action cwd",
+  "toolchain": "1.96.0",
+  "environment": {
+    "CARGO_TERM_COLOR": "always",
+    "CARGO_NET_GIT_FETCH_WITH_CLI": "false"
+  },
+  "checksum_scope": "The action Dockerfile pins version but does not verify a release checksum. Local download will verify the currently published official asset digest; original job binary identity cannot be established without its logs or artifact."
+}

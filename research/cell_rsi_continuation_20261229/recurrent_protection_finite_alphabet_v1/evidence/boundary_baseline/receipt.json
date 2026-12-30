@@ -1,0 +1,22 @@
+{
+  "scope": "original reference v1 plus the new candidate boundary tests; expected negative regression",
+  "source_archive_sha256": "56cc082df8071a6a489bba2aa7504a2e3dd035a177eebbaa5a0a0ed1a535241f",
+  "candidate_test_reference_sha256": "dd877abba91a95695c96ae21d6c1ed3608672435f7b2043745698a748aeddf0b",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "baselinepkg.test_reference",
+    "baselinepkg.test_near_gap",
+    "-v"
+  ],
+  "exit_code": 1,
+  "tests_run": 17,
+  "failures": 6,
+  "errors": 0,
+  "skips": 0,
+  "process_wall_seconds": 1.8271471299995028,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "355d2e7e9e75bad2cdc4c1f0d78871c196f3947dd80becae7e9754a2a8f73f79"
+}

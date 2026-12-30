@@ -1,0 +1,256 @@
+{
+  "schema": "hepta.actual-alphabet.protocol.v1",
+  "source_base": "7fe83f1b372419ed3cf69f3e33bc6d4a9599c06c",
+  "expected_checks": 15,
+  "actual_execution_not_yet_run": true,
+  "scenarios": [
+    {
+      "name": "a64",
+      "word": [
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a"
+      ]
+    },
+    {
+      "name": "b64",
+      "word": [
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b"
+      ]
+    },
+    {
+      "name": "ab",
+      "word": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "name": "ba",
+      "word": [
+        "b",
+        "a"
+      ]
+    }
+  ],
+  "fixture": {
+    "width": 2,
+    "layers": 1,
+    "input_projection": "identity; zero bias",
+    "alphabet": {
+      "a": [
+        "0",
+        "0"
+      ],
+      "b": [
+        "3/4",
+        "3/4"
+      ]
+    },
+    "rms_eps": "7/16",
+    "drive_weight": [
+      [
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1/2"
+      ]
+    ],
+    "drive_bias": [
+      "0",
+      "0"
+    ],
+    "time_weight": [
+      [
+        "-1/2",
+        "-1/2"
+      ],
+      [
+        "1/2",
+        "1/2"
+      ]
+    ],
+    "time_bias": [
+      "3/4",
+      "-3/4"
+    ],
+    "dt_min": "1/4",
+    "dt_max": "1",
+    "gate_weight_and_bias": "all zero; gate=1/2",
+    "out_weight": "identity",
+    "out_bias": "zero",
+    "residual_scale": "1",
+    "initial_state": "For symbol a, b=(3*call+9*put+4*equilibrium*hit)/16 and readiness=equilibrium, computed with original actual source tensors. Full b/readiness cloned for every forward.",
+    "old_head_weight": [
+      "1/8",
+      "-1/4"
+    ],
+    "old_head_bias": "1/16",
+    "eta": "1/32",
+    "requested_head_delta": [
+      "eta",
+      "-eta"
+    ],
+    "head_storage": "Old weight/bias F32; candidate=cast_F32(old_F64+delta); check actual candidate_F64-old_F64. Execution F64 after lossless promotion."
+  },
+  "parity_absolute_tolerance": 2e-12,
+  "mixed_signed_minimum": 1e-06,
+  "rank_and_basis_relative_threshold": 1e-12,
+  "actual_call_budget": {
+    "stem_forward_attempts": 8,
+    "successful_stem_forwards_expected": 8,
+    "requested_token_steps": 264,
+    "successful_token_steps_expected": 264,
+    "direct_affine_coefficients_calls": 2,
+    "common_state_transition_images_max": 10,
+    "model_instances": 1,
+    "optimizer_steps": 0,
+    "training_updates": 0
+  },
+  "resources": {
+    "cpu_threads": 1,
+    "recommended_memory_bytes": 2147483648,
+    "timeout_seconds": 180,
+    "gpu": false,
+    "network_required": false
+  },
+  "hypotheses": [
+    "constant a64 and b64 head shifts within 2e-12",
+    "ab is a negative control within 2e-12",
+    "ba final signed head shift < -1e-6",
+    "common numeric feature rank 3 and candidate residual >1e-6",
+    "state/hidden/stored-head actual model versus direct-source matrix recurrence within2e-12"
+  ],
+  "failure_policy": "Run fixed observations once; write all available traces and failed checks; do not search parameters, change thresholds or silently retry. Exceptions are recorded. No actual execution has been performed during source preparation.",
+  "scope": "One actual pinned single-block HCSNStem; downstream head only; external fixed words; no expm substitution, no infinite-float guarantee, no HIA or task gain claim.",
+  "dependencies": {
+    "model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+    "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+  }
+}

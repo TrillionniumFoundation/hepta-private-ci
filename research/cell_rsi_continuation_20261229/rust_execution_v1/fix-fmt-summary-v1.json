@@ -1,0 +1,42 @@
+{
+  "commands": [
+    {
+      "name": "clippy-fix-v1",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-agentd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 256.2892216080072
+    },
+    {
+      "name": "rust-fmt-v1",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.658735960998456
+    }
+  ],
+  "changed_files": [
+    "codex-rs/hepta-agentd/src/cognitive_ranker_admission.rs",
+    "codex-rs/hepta-agentd/src/cognitive_ranker_admission_tests.rs",
+    "codex-rs/hepta-agentd/src/cognitive_ranker_currentness_tests.rs",
+    "codex-rs/hepta-agentd/src/cognitive_ranker_rollback_tests.rs",
+    "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_test_evaluation.rs",
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs",
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_process_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_split_typed.rs",
+    "codex-rs/hepta-neuron/src/cell_temporal_role_split_tests.rs"
+  ],
+  "tests_rerun_after_fix_or_fmt": false
+}

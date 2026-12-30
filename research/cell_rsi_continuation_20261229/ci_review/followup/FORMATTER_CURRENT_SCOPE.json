@@ -1,0 +1,60 @@
+{
+  "inventory": {
+    "scope": "current tracked plus non-ignored untracked publication paths",
+    "inventory_path_count": 30622,
+    "previous_selected": 249,
+    "candidate_selected": 243,
+    "removed": [
+      {
+        "path": "research/hcsn_continuation_20261228/editing/native_bridge/build_1/BUILD.json",
+        "bytes": 43472,
+        "sha256": "d584283ee8dd6a677bb9479090473f19b66470a3b06c009d31200709ca8ffcab"
+      },
+      {
+        "path": "research/hcsn_continuation_20261228/editing/native_bridge/build_2/BUILD.json",
+        "bytes": 3058,
+        "sha256": "91328e859e00e6a4c0001a64a16c7c656d171713ac7e15e16bf0f990a55933d6"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/history/persistent_context_transport_source_v1/BUILD.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/history/persistent_context_transport_source_v1/BUILD.stdout.log",
+        "bytes": 694,
+        "sha256": "531cec836f1f57647296af388e03dc8a07df349acf565fced339ad12e71daa73"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/history/persistent_context_transport_source_v2/BUILD.stdout.log",
+        "bytes": 694,
+        "sha256": "9012adb996c2b289bc1134c92137b72956eb095700a4dca200795235236d879e"
+      },
+      {
+        "path": "tools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json",
+        "bytes": 300,
+        "sha256": "454cd71fdbca08f121b89989a23ab101830eba0bbbaa8d8188c4ed23dd589086"
+      }
+    ],
+    "added": [],
+    "source_mutations": 0
+  },
+  "inventory_command_exit_code": 0,
+  "inventory_output_complete": true,
+  "reviewed_candidate_files": {
+    "candidate/scripts/format.py": {
+      "bytes": 17966,
+      "sha256": "31c0f7793d95a4bbb997298f7882b49a384b54e6cea98ee1930b526cff2077bb"
+    },
+    "candidate/scripts/test_hepta_format_scope.py": {
+      "bytes": 27242,
+      "sha256": "04e168a686472695d0d9c7bc3b8aa3d46e568f32e2367b4aa00202fa366ef2d4"
+    },
+    "formatter_language_classification.patch": {
+      "bytes": 4900,
+      "sha256": "d8cbd462608952cd393703efcc7a0997d54df802f034fd3ab4745b5211e1947a"
+    }
+  },
+  "new_formatter_or_regression_executions": 0,
+  "assessment": "No new substantive defect found. Full and scoped selection share one language predicate; observed changes remove exactly six JSON or log files, retaining all 243 Starlark candidates. The inventory predates subsequent main merges."
+}

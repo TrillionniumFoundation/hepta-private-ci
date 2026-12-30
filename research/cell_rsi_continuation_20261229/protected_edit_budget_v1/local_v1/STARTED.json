@@ -1,0 +1,68 @@
+{
+  "cwd": "/workspace/scratch/0cac303a3924/research/cell_rsi_continuation_20261229/protected_edit_budget_v1",
+  "launches": 1,
+  "limits": {
+    "address_space_bytes": [
+      536870912,
+      536870912
+    ],
+    "cpu_seconds": [
+      20,
+      25
+    ],
+    "worker_wall_seconds": 25
+  },
+  "retry_policy": "no automatic retry; preserve this directory",
+  "schema": "hepta.protected-edit-budget.local-start.v1",
+  "source_before": {
+    "files": [
+      {
+        "bytes": 10754,
+        "path": "reference.py",
+        "sha256": "418d71c3d14ae9e6cd7dd18d045ac1c1005bf01cadafa9dd4a3ad78cabe0ecbf"
+      },
+      {
+        "bytes": 11760,
+        "path": "test_reference.py",
+        "sha256": "888803edf80bdd283c33618552001bdf91f0eb076c532eb08f8580da1fccb144"
+      },
+      {
+        "bytes": 8211,
+        "path": "run_once.py",
+        "sha256": "b44f8449f3bb343298f8588907f14839b964fbd46dbe3af53c327a0e96b33ab2"
+      },
+      {
+        "bytes": 3903,
+        "path": "PROTOCOL.json",
+        "sha256": "9b0e3b0ba521f7d179b4865460ec096b169042d5f8f3cb96ad5fe8fd8db999ed"
+      },
+      {
+        "bytes": 4475,
+        "path": "PROOF_TO_IMPLEMENTATION_ZH.md",
+        "sha256": "2c89cf86a0d4c8aa47934d1872b72f967c875ae7662b5652c67913746de7477e"
+      },
+      {
+        "bytes": 2523,
+        "path": "README_ZH.md",
+        "sha256": "d489ba8174d089efff2bec1946cc776d9cebe66494c00006a741a12972a0260c"
+      }
+    ],
+    "manifest_sha256": "0b021f1ca1585298b4e4dbdeb64f6cfeca321aedeec3d55a33a8b5bcf89ce2f6"
+  },
+  "supervisor_argv": [
+    "python3",
+    "-I",
+    "-B",
+    "run_once.py",
+    "--output",
+    "local_v1"
+  ],
+  "worker_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/0cac303a3924/research/cell_rsi_continuation_20261229/protected_edit_budget_v1/run_once.py",
+    "--worker",
+    "/workspace/scratch/0cac303a3924/research/cell_rsi_continuation_20261229/protected_edit_budget_v1/local_v1"
+  ]
+}

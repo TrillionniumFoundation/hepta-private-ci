@@ -1,0 +1,801 @@
+{
+  "schema": "hepta.all-mapped-historical-object-availability.v1",
+  "candidate": {
+    "commit": "04421a85d1a1045b829c0ad9943725492f6b7922",
+    "tree": "4fdffdd3edc2b100aa45f954492cd6b2d3afd6e2"
+  },
+  "inventory_sha256": "1005da6a60cd196b2ebf75044d92446c1b293ae5ad0850405aceff1fa31619fc",
+  "source": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_tests/independent_module_docs_review_v1/SOURCE_INVENTORY.json",
+  "scope": "All historical direct paths required by existing path_only and observedAtHead identity checks; directory descendants are not indiscriminately fetched. Every command disables lazy fetch.",
+  "anchor_summaries": [
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "queried_paths": 285,
+      "available": 261,
+      "unavailable": 24
+    },
+    {
+      "anchor": "5187c4d3cd8aa987827c59ee2df6d3182062a0f8",
+      "queried_paths": 6,
+      "available": 6,
+      "unavailable": 0
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "queried_paths": 221,
+      "available": 202,
+      "unavailable": 19
+    },
+    {
+      "anchor": "8024133b32ced62a8c0f64b27892b3b07bd567dc",
+      "queried_paths": 43,
+      "available": 41,
+      "unavailable": 2
+    },
+    {
+      "anchor": "e8e81b7d541a81e75635cc1c0a713edaedb999d5",
+      "queried_paths": 31,
+      "available": 31,
+      "unavailable": 0
+    }
+  ],
+  "queried_anchor_path_count": 586,
+  "missing_blob_anchor_paths": [
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-agentd/src/lib.rs",
+      "modules": [
+        "automation.taskflow"
+      ],
+      "expected_git_blob": "bc691719ebbd1af7747814e41fc3cd668a647624",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+      "modules": [
+        "learning.plasticity"
+      ],
+      "expected_git_blob": "6f0cf1eb973dbca69ba191aa282f802f0063ef54",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-agentd/src/state.rs",
+      "modules": [
+        "intelligence.control"
+      ],
+      "expected_git_blob": "3f95e32841ce326f80be77dac9e0279d1602351b",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-agentd/src/state_control.rs",
+      "modules": [
+        "automation.taskflow"
+      ],
+      "expected_git_blob": "d66cd28af2febb3dffd8ccdfba71bc607fce3ab8",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-automation/src/authorized_effect.rs",
+      "modules": [
+        "automation.taskflow"
+      ],
+      "expected_git_blob": "ea83ecd189e6e75a01b32ea7d5fc94a3612501d0",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-automation/tests/authorized_effect.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-automation/tests/authorized_effect.rs",
+      "modules": [
+        "automation.taskflow"
+      ],
+      "expected_git_blob": "cd38411236e725b4c81e40af5e034dfcc40d2071",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-automation/tests/durable_causal_chain.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-automation/tests/durable_causal_chain.rs",
+      "modules": [
+        "automation.taskflow"
+      ],
+      "expected_git_blob": "da1bbf09fb31b3d1422020b129ee2333eb8824a6",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-bellman-operator/src/dataset_bound.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-bellman-operator/src/dataset_bound.rs",
+      "modules": [
+        "learning.operator"
+      ],
+      "expected_git_blob": "7ae41bc0310d08ebb7bfb2913c4da60f805b3615",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-bellman-operator/src/lib.rs",
+      "modules": [
+        "learning.operator"
+      ],
+      "expected_git_blob": "84a4e816121e2534a000906ba3a2c56993284bf1",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-infer-core/src/neuron_feature.rs",
+      "modules": [
+        "neuron.runtime"
+      ],
+      "expected_git_blob": "03fab127ea8daedd4f5b1d332a47c2e78aa5f8b6",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
+      "modules": [
+        "learning.eval"
+      ],
+      "expected_git_blob": "65d71a566c92610b2c8dfd655d66a66d3400d4b7",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout_file.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-intelligence-eval/src/fenced_holdout_file.rs",
+      "modules": [
+        "learning.eval"
+      ],
+      "expected_git_blob": "6ac0616799eca4fd6948f1cf859093fb2495c616",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_tests.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-intelligence-eval/src/product_runner_tests.rs",
+      "modules": [
+        "learning.eval"
+      ],
+      "expected_git_blob": "71de57078be9fa94539e8ba65094db048b770f4e",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+      "modules": [
+        "intelligence.control",
+        "learning.eval",
+        "learning.ledger"
+      ],
+      "expected_git_blob": "cb4c49b0a593ed0ed9703f10eaea88efb3a5f456",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+      "modules": [
+        "intelligence.control"
+      ],
+      "expected_git_blob": "1a19ce51253e5f3a7bdfe0b4573d6b1f7d4d54a8",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+      "modules": [
+        "intelligence.control"
+      ],
+      "expected_git_blob": "f1c0ef930d9b95c16ee0c17d54df18e53b414c41",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "modules": [
+        "learning.artifacts"
+      ],
+      "expected_git_blob": "644747d123d262c94d62be685b7352d60124cee2",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "modules": [
+        "learning.artifacts"
+      ],
+      "expected_git_blob": "b20bd96b5756f1b0dfd37636b68299d0c2d764d6",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-learning-ledger/src/causal_v2.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-learning-ledger/src/causal_v2.rs",
+      "modules": [
+        "learning.ledger"
+      ],
+      "expected_git_blob": "2bd6de5896b2cf1db2a65d82aeb3046dfa1a36af",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-neuron/src/population_v2.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-neuron/src/population_v2.rs",
+      "modules": [
+        "neuron.runtime"
+      ],
+      "expected_git_blob": "641633af99c0ea5e9a9df390c3330d788487ee95",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-neuron/src/population_v2_tests.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-neuron/src/population_v2_tests.rs",
+      "modules": [
+        "neuron.runtime"
+      ],
+      "expected_git_blob": "c4643e9c01c36b05863e3ec16bad12ead26a4e23",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-neuron/src/runtime_types.rs",
+      "modules": [
+        "neuron.runtime"
+      ],
+      "expected_git_blob": "79eb64c6dbbcb8cf09f6178352fc73c626eae2f4",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-plasticity/src/generator_v3.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-plasticity/src/generator_v3.rs",
+      "modules": [
+        "learning.plasticity"
+      ],
+      "expected_git_blob": "afb384276cc0b0deeed6d160e7c1390535d482ad",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "4c2fe474101d4756202edd6d44e24588de144654",
+      "path": "codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs",
+      "anchor_path": "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs",
+      "modules": [
+        "learning.plasticity"
+      ],
+      "expected_git_blob": "263844f4dc23082ffa2d521ed281402c256db00a",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-agentd/src/state.rs",
+      "modules": [
+        "runtime.agentd"
+      ],
+      "expected_git_blob": "3f95e32841ce326f80be77dac9e0279d1602351b",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-agentd/src/state_control.rs",
+      "modules": [
+        "runtime.agentd"
+      ],
+      "expected_git_blob": "d66cd28af2febb3dffd8ccdfba71bc607fce3ab8",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-agentd/src/state_isolation_tests.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-agentd/src/state_isolation_tests.rs",
+      "modules": [
+        "cognitive.read",
+        "runtime.agentd"
+      ],
+      "expected_git_blob": "42b4ef6dfa6af29790ead393e14071bc73b2a439",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs",
+      "modules": [
+        "cognitive.store"
+      ],
+      "expected_git_blob": "4cc73c0a8eecb2d2e2e20f1c62868a0919b92226",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-automation/src/authorized_effect.rs",
+      "modules": [
+        "kernel.operations"
+      ],
+      "expected_git_blob": "ea83ecd189e6e75a01b32ea7d5fc94a3612501d0",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-automation/tests/authorized_effect.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-automation/tests/authorized_effect.rs",
+      "modules": [
+        "kernel.operations"
+      ],
+      "expected_git_blob": "cd38411236e725b4c81e40af5e034dfcc40d2071",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-cognitive-types/src/lib.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-cognitive-types/src/lib.rs",
+      "modules": [
+        "cognitive.types"
+      ],
+      "expected_git_blob": "2d8726dea9bcc25e98c03c96fb5d18f2f1cccad2",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-compact-engine/src/qualified.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-compact-engine/src/qualified.rs",
+      "modules": [
+        "compact.engine"
+      ],
+      "expected_git_blob": "e4cda5b81edd20453179369bdee6ba5e1bb41b2c",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-fleet/src/lease_ledger.rs",
+      "modules": [
+        "runtime.fleet"
+      ],
+      "expected_git_blob": "2b70c835242e817fd51ba6eba9d3f1b812483254",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+      "modules": [
+        "runtime.fleet"
+      ],
+      "expected_git_blob": "27fa9bbbfde2fa936f35da0e4d90a9b9bb272e82",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-infer-core/src/native_control_tests.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-infer-core/src/native_control_tests.rs",
+      "modules": [
+        "cognitive.read",
+        "inference.control"
+      ],
+      "expected_git_blob": "6cff924c6bac7359eec7d7386295275e1932ee07",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "modules": [
+        "inference.worker"
+      ],
+      "expected_git_blob": "b4112130bad55a3b2c2e1f5b0f411f96bb40c6c7",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+      "modules": [
+        "inference.worker"
+      ],
+      "expected_git_blob": "15a14aa6490680759a0b010903e64abf859eccfc",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-kg/src/generation.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-kg/src/generation.rs",
+      "modules": [
+        "knowledge.graph"
+      ],
+      "expected_git_blob": "bf4d5b20681df6c25da83d09a819a9ec1a37f978",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-kg/src/generation_tests.rs",
+      "modules": [
+        "knowledge.graph"
+      ],
+      "expected_git_blob": "a5d1916619229701e1e004ed54b4c3724870fb15",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+      "modules": [
+        "cognitive.store"
+      ],
+      "expected_git_blob": "de6299899119f748aa78a005052e0e51e2ce1e90",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-memory/src/production_writer.rs",
+      "modules": [
+        "cognitive.store",
+        "kernel.operations"
+      ],
+      "expected_git_blob": "79739c53d2a9975a563dd8320bc6207653b5a0ed",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-prompt-optimizer/src/graph.rs",
+      "modules": [
+        "knowledge.graph"
+      ],
+      "expected_git_blob": "ead1df5ef6ec164fdeb4815694a7fdf690b3ddc5",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+      "anchor_path": "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-supervisor/src/supervisor.rs",
+      "modules": [
+        "runtime.supervisor"
+      ],
+      "expected_git_blob": "15e5832a642b71c7758bf0916da249b384f06e61",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "8024133b32ced62a8c0f64b27892b3b07bd567dc",
+      "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "anchor_path": "8024133b32ced62a8c0f64b27892b3b07bd567dc:codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "modules": [
+        "memory.retrieval"
+      ],
+      "expected_git_blob": "cf8a0604a704c4d55f3ae14347aa9ee051e26ee6",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    },
+    {
+      "anchor": "8024133b32ced62a8c0f64b27892b3b07bd567dc",
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+      "anchor_path": "8024133b32ced62a8c0f64b27892b3b07bd567dc:codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+      "modules": [
+        "memory.retrieval"
+      ],
+      "expected_git_blob": "4b8fa692ba2605f89e900d670bc18afca67ce561",
+      "expected_type": "blob",
+      "tree_entry_mode": "100644"
+    }
+  ],
+  "unique_missing_blobs": [
+    {
+      "blob": "03fab127ea8daedd4f5b1d332a47c2e78aa5f8b6",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-infer-core/src/neuron_feature.rs"
+      ]
+    },
+    {
+      "blob": "15a14aa6490680759a0b010903e64abf859eccfc",
+      "anchor_paths": [
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs"
+      ]
+    },
+    {
+      "blob": "15e5832a642b71c7758bf0916da249b384f06e61",
+      "anchor_paths": [
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-supervisor/src/supervisor.rs"
+      ]
+    },
+    {
+      "blob": "1a19ce51253e5f3a7bdfe0b4573d6b1f7d4d54a8",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-intelligence/src/prompt_delivery.rs"
+      ]
+    },
+    {
+      "blob": "263844f4dc23082ffa2d521ed281402c256db00a",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs"
+      ]
+    },
+    {
+      "blob": "27fa9bbbfde2fa936f35da0e4d90a9b9bb272e82",
+      "anchor_paths": [
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-fleet/src/lease_ledger_tests.rs"
+      ]
+    },
+    {
+      "blob": "2b70c835242e817fd51ba6eba9d3f1b812483254",
+      "anchor_paths": [
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-fleet/src/lease_ledger.rs"
+      ]
+    },
+    {
+      "blob": "2bd6de5896b2cf1db2a65d82aeb3046dfa1a36af",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-learning-ledger/src/causal_v2.rs"
+      ]
+    },
+    {
+      "blob": "2d8726dea9bcc25e98c03c96fb5d18f2f1cccad2",
+      "anchor_paths": [
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-cognitive-types/src/lib.rs"
+      ]
+    },
+    {
+      "blob": "3f95e32841ce326f80be77dac9e0279d1602351b",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-agentd/src/state.rs",
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-agentd/src/state.rs"
+      ]
+    },
+    {
+      "blob": "42b4ef6dfa6af29790ead393e14071bc73b2a439",
+      "anchor_paths": [
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-agentd/src/state_isolation_tests.rs"
+      ]
+    },
+    {
+      "blob": "4b8fa692ba2605f89e900d670bc18afca67ce561",
+      "anchor_paths": [
+        "8024133b32ced62a8c0f64b27892b3b07bd567dc:codex-rs/hepta-memory-retrieval/src/engram_tests.rs"
+      ]
+    },
+    {
+      "blob": "4cc73c0a8eecb2d2e2e20f1c62868a0919b92226",
+      "anchor_paths": [
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs"
+      ]
+    },
+    {
+      "blob": "641633af99c0ea5e9a9df390c3330d788487ee95",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-neuron/src/population_v2.rs"
+      ]
+    },
+    {
+      "blob": "644747d123d262c94d62be685b7352d60124cee2",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-learning-artifacts/src/owner_host.rs"
+      ]
+    },
+    {
+      "blob": "65d71a566c92610b2c8dfd655d66a66d3400d4b7",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs"
+      ]
+    },
+    {
+      "blob": "6ac0616799eca4fd6948f1cf859093fb2495c616",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-intelligence-eval/src/fenced_holdout_file.rs"
+      ]
+    },
+    {
+      "blob": "6cff924c6bac7359eec7d7386295275e1932ee07",
+      "anchor_paths": [
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-infer-core/src/native_control_tests.rs"
+      ]
+    },
+    {
+      "blob": "6f0cf1eb973dbca69ba191aa282f802f0063ef54",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs"
+      ]
+    },
+    {
+      "blob": "71de57078be9fa94539e8ba65094db048b770f4e",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-intelligence-eval/src/product_runner_tests.rs"
+      ]
+    },
+    {
+      "blob": "79739c53d2a9975a563dd8320bc6207653b5a0ed",
+      "anchor_paths": [
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-memory/src/production_writer.rs"
+      ]
+    },
+    {
+      "blob": "79eb64c6dbbcb8cf09f6178352fc73c626eae2f4",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-neuron/src/runtime_types.rs"
+      ]
+    },
+    {
+      "blob": "7ae41bc0310d08ebb7bfb2913c4da60f805b3615",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-bellman-operator/src/dataset_bound.rs"
+      ]
+    },
+    {
+      "blob": "84a4e816121e2534a000906ba3a2c56993284bf1",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-bellman-operator/src/lib.rs"
+      ]
+    },
+    {
+      "blob": "a5d1916619229701e1e004ed54b4c3724870fb15",
+      "anchor_paths": [
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-kg/src/generation_tests.rs"
+      ]
+    },
+    {
+      "blob": "afb384276cc0b0deeed6d160e7c1390535d482ad",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-plasticity/src/generator_v3.rs"
+      ]
+    },
+    {
+      "blob": "b20bd96b5756f1b0dfd37636b68299d0c2d764d6",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-learning-artifacts/src/owner_service.rs"
+      ]
+    },
+    {
+      "blob": "b4112130bad55a3b2c2e1f5b0f411f96bb40c6c7",
+      "anchor_paths": [
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-infer-worker-host/src/model_worker.rs"
+      ]
+    },
+    {
+      "blob": "bc691719ebbd1af7747814e41fc3cd668a647624",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-agentd/src/lib.rs"
+      ]
+    },
+    {
+      "blob": "bf4d5b20681df6c25da83d09a819a9ec1a37f978",
+      "anchor_paths": [
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-kg/src/generation.rs"
+      ]
+    },
+    {
+      "blob": "c4643e9c01c36b05863e3ec16bad12ead26a4e23",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-neuron/src/population_v2_tests.rs"
+      ]
+    },
+    {
+      "blob": "cb4c49b0a593ed0ed9703f10eaea88efb3a5f456",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs"
+      ]
+    },
+    {
+      "blob": "cd38411236e725b4c81e40af5e034dfcc40d2071",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-automation/tests/authorized_effect.rs",
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-automation/tests/authorized_effect.rs"
+      ]
+    },
+    {
+      "blob": "cf8a0604a704c4d55f3ae14347aa9ee051e26ee6",
+      "anchor_paths": [
+        "8024133b32ced62a8c0f64b27892b3b07bd567dc:codex-rs/hepta-memory-retrieval/src/engram.rs"
+      ]
+    },
+    {
+      "blob": "d66cd28af2febb3dffd8ccdfba71bc607fce3ab8",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-agentd/src/state_control.rs",
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-agentd/src/state_control.rs"
+      ]
+    },
+    {
+      "blob": "da1bbf09fb31b3d1422020b129ee2333eb8824a6",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-automation/tests/durable_causal_chain.rs"
+      ]
+    },
+    {
+      "blob": "de6299899119f748aa78a005052e0e51e2ce1e90",
+      "anchor_paths": [
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs"
+      ]
+    },
+    {
+      "blob": "e4cda5b81edd20453179369bdee6ba5e1bb41b2c",
+      "anchor_paths": [
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-compact-engine/src/qualified.rs"
+      ]
+    },
+    {
+      "blob": "ea83ecd189e6e75a01b32ea7d5fc94a3612501d0",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-automation/src/authorized_effect.rs",
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-automation/src/authorized_effect.rs"
+      ]
+    },
+    {
+      "blob": "ead1df5ef6ec164fdeb4815694a7fdf690b3ddc5",
+      "anchor_paths": [
+        "7d38360fd3fcb80cb565e42c97fa84e5aa181576:codex-rs/hepta-prompt-optimizer/src/graph.rs"
+      ]
+    },
+    {
+      "blob": "f1c0ef930d9b95c16ee0c17d54df18e53b414c41",
+      "anchor_paths": [
+        "4c2fe474101d4756202edd6d44e24588de144654:codex-rs/hepta-intelligence/src/prompt_pipeline.rs"
+      ]
+    }
+  ],
+  "actually_absent_paths": [],
+  "unexpected_tree_objects": [],
+  "Git_cache_or_ref_mutations": false,
+  "Rust_tests_or_scientific_calls": 0
+}

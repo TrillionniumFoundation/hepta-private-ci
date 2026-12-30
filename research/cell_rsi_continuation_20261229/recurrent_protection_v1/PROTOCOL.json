@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.hcsn.recurrent-protection.protocol.v1",
+  "scientific_source_base": "7fe83f1b372419ed3cf69f3e33bc6d4a9599c06c",
+  "profile": "hcsn-single-block-fixed-input-head-continuation-v1",
+  "existing_model_profile": "input_conditioned_frozen_erlang_v1",
+  "scope": "Fixed-input one-block HCSN: real-arithmetic observability theorem and bounded floating-point checks of stored finite-anchor head edits. No production installation, no training and no task-quality claim.",
+  "expected_tests": 12,
+  "required_skips": 0,
+  "test_partition": {
+    "numpy_scipy": 8,
+    "actual_existing_torch_model": 4
+  },
+  "numeric_profile": {
+    "reference_state_and_arithmetic": "binary64",
+    "existing_candidate_storage": "binary32; actual stored deltas promoted losslessly for analysis",
+    "maximum_width": 8,
+    "fixture_width": 4,
+    "fixture_layers": 1,
+    "head_outputs": 2,
+    "maximum_horizon": 256,
+    "krylov_rows": "2 * width + 1, starting with the first post-token state",
+    "input_and_parameter_magnitude_limit": 16,
+    "preactivation_magnitude_limit": 8,
+    "maximum_duration": 2,
+    "head_retention_absolute_tolerance": 0.00002,
+    "requested_target_shift": 0.03125,
+    "target_shift_absolute_tolerance": 0.0002,
+    "reference_state_and_feature_absolute_tolerance": 2e-12
+  },
+  "required_findings": [
+    "Existing finite-anchor solver accepts a nonzero edit with first-step retention but later head drift greater than 0.02.",
+    "Full numerical rank of the five-dimensional augmented head feature space exhausts the requested edit capacity.",
+    "An exact dyadic rank-one out-weight fixture retains a nonzero target direction and passes a 256-token numerical continuation check.",
+    "Independent continuous-ODE RK4 and matrix exponential agree on complete b/readiness state and head features.",
+    "Actual unchanged Torch HCSNStem agrees on state/features and confirms both the counterexample and bounded closure edit.",
+    "Omitting readiness changes continuation despite preserving the saved boundary component.",
+    "Unsupported multilayer, variable-input, feedback edit, altered source, stale identity, invalid types/shapes and excessive sizes reject."
+  ],
+  "resource_request": {
+    "preferred_provider": "heptaruntime Colab",
+    "device": "CPU",
+    "cpu_threads": 1,
+    "memory_limit_bytes": 2147483648,
+    "execution_timeout_seconds": 180,
+    "gpu_required": false,
+    "private_data_required": false,
+    "network_after_source_delivery_required": false
+  },
+  "command": [
+    "python3",
+    "-m",
+    "research.cell_rsi_continuation_20261229.recurrent_protection_v1.qualify",
+    "--output",
+    "FRESH_OUTPUT_DIRECTORY"
+  ],
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "nonclaims": [
+    "No exact infinite-horizon numerical guarantee follows from SVD rank or tolerance checks.",
+    "The head edit does not alter the HCSN fast state; the failure is future readout retention.",
+    "The model is the existing input-conditioned Erlang specialization, not raw-theta HX, Brownian reset or TemporalV2 Q61.",
+    "No external owner, native HIA execution, learning update, useful task gain, multi-generation RSI or biological advantage is established."
+  ]
+}

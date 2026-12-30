@@ -1,0 +1,264 @@
+{
+  "schema": "hepta.module-docs-default-v6-independent-readback.v1",
+  "commit": "3cb5e2098221eb322155f185717aa64657df05fa",
+  "parent": "04421a85d1a1045b829c0ad9943725492f6b7922",
+  "tree": "56359064e0f9ea2349be39cd35252760eb2b2d36",
+  "actual_gate_receipt": {
+    "head": "3cb5e2098221eb322155f185717aa64657df05fa",
+    "command": [
+      "/usr/bin/python3",
+      "scripts/hepta-module-docs.py",
+      "verify"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 5.826651541006868,
+    "validator_sha256": "fd1ace48a785b33063869372fdac1672745eec11a41f38b232b5378ce9d676d0",
+    "logs": {
+      "stdout.log": {
+        "bytes": 323,
+        "sha256": "db8def5c9333745c8aa3af8688d7d9e2b67b9041e6b005a45d15db8eecbf3e10"
+      },
+      "stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "raw_logs": [
+    {
+      "name": "stdout.log",
+      "bytes": 323,
+      "sha256": "db8def5c9333745c8aa3af8688d7d9e2b67b9041e6b005a45d15db8eecbf3e10",
+      "text": "{\"authorityGranted\": false, \"historicalEvidenceRevalidated\": true, \"modules\": 40, \"productExecutionProved\": false, \"sourceBindings\": 40, \"status\": \"PASS_HEPTA_MODULE_DOCS_CLOSED_WORLD\", \"technicalDocuments\": 40, \"validationScope\": \"registry_ownership_paths_and_document_navigation\", \"verificationProfile\": \"qualification\"}\n"
+    },
+    {
+      "name": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "name": "RECEIPT.json",
+      "bytes": 572,
+      "sha256": "a23ebbdd18f167e435d81d5d6369608b4b9432c1e402cb0de5aef9ab023aea65",
+      "text": "{\n  \"head\": \"3cb5e2098221eb322155f185717aa64657df05fa\",\n  \"command\": [\n    \"/usr/bin/python3\",\n    \"scripts/hepta-module-docs.py\",\n    \"verify\"\n  ],\n  \"exit_code\": 0,\n  \"elapsed_seconds\": 5.826651541006868,\n  \"validator_sha256\": \"fd1ace48a785b33063869372fdac1672745eec11a41f38b232b5378ce9d676d0\",\n  \"logs\": {\n    \"stdout.log\": {\n      \"bytes\": 323,\n      \"sha256\": \"db8def5c9333745c8aa3af8688d7d9e2b67b9041e6b005a45d15db8eecbf3e10\"\n    },\n    \"stderr.log\": {\n      \"bytes\": 0,\n      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n    }\n  }\n}\n"
+    }
+  ],
+  "candidate_applied_exactly": true,
+  "actual_changed_paths": [
+    "docs/modules/automation.taskflow/IMPLEMENTATION_MAP.json",
+    "docs/modules/channel.matrix/IMPLEMENTATION_MAP.json",
+    "docs/modules/cognitive.read/IMPLEMENTATION_MAP.json",
+    "docs/modules/cognitive.store/IMPLEMENTATION_MAP.json",
+    "docs/modules/cognitive.types/IMPLEMENTATION_MAP.json",
+    "docs/modules/compact.engine/IMPLEMENTATION_MAP.json",
+    "docs/modules/control.runtime/IMPLEMENTATION_MAP.json",
+    "docs/modules/inference.control/IMPLEMENTATION_MAP.json",
+    "docs/modules/inference.worker/IMPLEMENTATION_MAP.json",
+    "docs/modules/intelligence.control/IMPLEMENTATION_MAP.json",
+    "docs/modules/kernel.evidence/IMPLEMENTATION_MAP.json",
+    "docs/modules/kernel.operations/IMPLEMENTATION_MAP.json",
+    "docs/modules/knowledge.graph/IMPLEMENTATION_MAP.json",
+    "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+    "docs/modules/learning.eval/IMPLEMENTATION_MAP.json",
+    "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+    "docs/modules/learning.operator/IMPLEMENTATION_MAP.json",
+    "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+    "docs/modules/memory.retrieval/IMPLEMENTATION_MAP.json",
+    "docs/modules/neuron.runtime/IMPLEMENTATION_MAP.json",
+    "docs/modules/platform.types/IMPLEMENTATION_MAP.json",
+    "docs/modules/prompt.optimizer/IMPLEMENTATION_MAP.json",
+    "docs/modules/runtime.agentd/IMPLEMENTATION_MAP.json",
+    "docs/modules/runtime.codex/IMPLEMENTATION_MAP.json",
+    "docs/modules/runtime.fleet/IMPLEMENTATION_MAP.json",
+    "docs/modules/runtime.supervisor/IMPLEMENTATION_MAP.json",
+    "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json"
+  ],
+  "per_map_committed_identity": [
+    {
+      "module": "automation.taskflow",
+      "path": "docs/modules/automation.taskflow/IMPLEMENTATION_MAP.json",
+      "sha256": "d93e2d01e6fc33d83a91083583737e696d4488ef513b2cfc4d344325e1504a66",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "channel.matrix",
+      "path": "docs/modules/channel.matrix/IMPLEMENTATION_MAP.json",
+      "sha256": "7be9abe61f9e37dfcce5ae0a63b38621db862cc7f5d88742d54354f645ba2ef6",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "cognitive.read",
+      "path": "docs/modules/cognitive.read/IMPLEMENTATION_MAP.json",
+      "sha256": "e5e0cdb8fdb56bfd0dde7cbe3f11f3a5a38d4a920619b573cd8065531f9d24a2",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "cognitive.store",
+      "path": "docs/modules/cognitive.store/IMPLEMENTATION_MAP.json",
+      "sha256": "f08639e23afb4948bc97e67c49bdb2211407d7b4136ba7f9e7c7bacccaa36e3a",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "cognitive.types",
+      "path": "docs/modules/cognitive.types/IMPLEMENTATION_MAP.json",
+      "sha256": "fb7e3f0dd36086c19a6951b94e8245674d52274665fd6aba8d726baac9c1859e",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "compact.engine",
+      "path": "docs/modules/compact.engine/IMPLEMENTATION_MAP.json",
+      "sha256": "9db477d858852deb59521d1cf0f40bdd9214185fb32027f2299f120e2a8eac33",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "control.runtime",
+      "path": "docs/modules/control.runtime/IMPLEMENTATION_MAP.json",
+      "sha256": "51b2e4ba46d4c4843a70fa96aef85e7eab0a907bc7c9350c2d06a9863c166530",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "inference.control",
+      "path": "docs/modules/inference.control/IMPLEMENTATION_MAP.json",
+      "sha256": "769d0f2ee885dde32a057b96bfabf72f36bcce451295582b5feac7fe195fb982",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "inference.worker",
+      "path": "docs/modules/inference.worker/IMPLEMENTATION_MAP.json",
+      "sha256": "5a09b04a2c5b018bf0c017d9792dd25e98a69f7841c046ebec8217a8d57edb2c",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "intelligence.control",
+      "path": "docs/modules/intelligence.control/IMPLEMENTATION_MAP.json",
+      "sha256": "9a67227834b81cbd3ead43eba7bbc1a821b9f2137057b41abb7786cefb5514e2",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "kernel.evidence",
+      "path": "docs/modules/kernel.evidence/IMPLEMENTATION_MAP.json",
+      "sha256": "df83cc3a1537001c96172cf7b5363247010bb33f2661a999cd391a9a75345357",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "kernel.operations",
+      "path": "docs/modules/kernel.operations/IMPLEMENTATION_MAP.json",
+      "sha256": "cf7407cd776b1cbee4b96f856132145e96f6f182763fcb3f75d300dae6f9aec0",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "knowledge.graph",
+      "path": "docs/modules/knowledge.graph/IMPLEMENTATION_MAP.json",
+      "sha256": "f9a79350cd3ecc5cd6089f45040656c780114cbaf5caa0aa0af5068b9c39f37e",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "learning.artifacts",
+      "path": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+      "sha256": "851feb80380757658276fc7c8c50a95f427694d2e79fa0e781528507196d41e9",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "learning.eval",
+      "path": "docs/modules/learning.eval/IMPLEMENTATION_MAP.json",
+      "sha256": "4eea46cb64debe0095645f209cfeb06a56c4fc12aa4338de73fee0783bf0725a",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "learning.ledger",
+      "path": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+      "sha256": "8c9b534b70b41ccfc8bf161e4caab22da2b84c2d36a507785fb3d24ab2db3d87",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "learning.operator",
+      "path": "docs/modules/learning.operator/IMPLEMENTATION_MAP.json",
+      "sha256": "f66a7b385ce2b59d82e517cf6b8b3dfae2c2d829f9e2302412953af522be5845",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "learning.plasticity",
+      "path": "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+      "sha256": "e3cf4d0c36d65d5c6ed939be5fd71f2915ad7e4586b247a2b526ab2df37c1c7e",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "memory.retrieval",
+      "path": "docs/modules/memory.retrieval/IMPLEMENTATION_MAP.json",
+      "sha256": "896e0fd94e5a7d300d1d4e4ea9a8bc1c3b9e5930b35dd5dd50ea25b417960c87",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "neuron.runtime",
+      "path": "docs/modules/neuron.runtime/IMPLEMENTATION_MAP.json",
+      "sha256": "ddc018e5b65d7055bb87ee74d470bcdd210b681d5ac8c3127f9cfc6fcfe74520",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "platform.types",
+      "path": "docs/modules/platform.types/IMPLEMENTATION_MAP.json",
+      "sha256": "4e05a0fda95ac3b273e45813c8e84f91896a7052f03868e396133abb9e5b1934",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "prompt.optimizer",
+      "path": "docs/modules/prompt.optimizer/IMPLEMENTATION_MAP.json",
+      "sha256": "b1c140bec914f73ebee9360beaf84b2509181d3a93fbea685c74db39def135e1",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "runtime.agentd",
+      "path": "docs/modules/runtime.agentd/IMPLEMENTATION_MAP.json",
+      "sha256": "e2ce7a890ee32180d194e060275f079255b0e4717120997fc73cbc373e235a90",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "runtime.codex",
+      "path": "docs/modules/runtime.codex/IMPLEMENTATION_MAP.json",
+      "sha256": "4dbe031a2877ec3ae479418b61f414723c295eaa5324f9fd4d3f9d60d2fda4ee",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "runtime.fleet",
+      "path": "docs/modules/runtime.fleet/IMPLEMENTATION_MAP.json",
+      "sha256": "51ed5fabaa5b8359ceeb3b27221094b70b4ff90092717329b9f0007e0c072a2b",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "runtime.supervisor",
+      "path": "docs/modules/runtime.supervisor/IMPLEMENTATION_MAP.json",
+      "sha256": "7a907def3c94847673156e01e8570803ee83f39132adf9e1cc8a74968653a333",
+      "sourceBase_retained": true
+    },
+    {
+      "module": "utility.ndu",
+      "path": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+      "sha256": "a0ed0373db3fb507046153104bc8aab430fd3937c2143ce73b3382ddb7724d45",
+      "sourceBase_retained": true
+    }
+  ],
+  "production_and_gate_tree_ids": [
+    {
+      "path": "codex-rs",
+      "before": "2b411485ff894a51b256c1616ca832838ec5d745",
+      "after": "2b411485ff894a51b256c1616ca832838ec5d745",
+      "unchanged": true
+    },
+    {
+      "path": ".github",
+      "before": "668a39ca4779c52b482e3c2b5914d81ca6fa8286",
+      "after": "668a39ca4779c52b482e3c2b5914d81ca6fa8286",
+      "unchanged": true
+    },
+    {
+      "path": "scripts",
+      "before": "14d1347cdeac312538062a9d8304d30000b36f55",
+      "after": "14d1347cdeac312538062a9d8304d30000b36f55",
+      "unchanged": true
+    }
+  ],
+  "default_gate_rerun_by_reviewer": false,
+  "Rust_tests_or_scientific_calls": 0,
+  "Git_or_source_mutations_by_reviewer": false
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.protected-edit-budget.reference-protocol.v1",
+  "stage": "bounded exact Fraction mathematical reference; no production adoption",
+  "source_basis": "continuation_delivery/DIFFERENTIATION_BUDGET_ZH.md",
+  "expected_tests": 21,
+  "required_skips": 0,
+  "inputs": {
+    "F": "p x k protected feature columns",
+    "X": "p x q target feature columns",
+    "Y": "m x q requested output changes",
+    "old_head": "m x p exact pre-edit head",
+    "budget": "nonnegative exact Frobenius PARAMETER increment limit; not MAC or compute cost",
+    "numbers": "native int (excluding bool) or exactly fractions.Fraction; finite floats, NaN, Inf, complex, strings, subclasses and nonbuiltin containers rejected",
+    "bias": "if augmented, included in p and fully editable; no silent augmentation"
+  },
+  "fixed_limits": {
+    "max_features": 8,
+    "max_outputs": 4,
+    "max_protected_columns": 12,
+    "max_target_columns": 8,
+    "max_input_numerator_or_denominator_bits": 128,
+    "max_work_numerator_or_denominator_bits": 4096,
+    "max_rational_arithmetic_operations": 100000
+  },
+  "algorithm": {
+    "projection": "exact row-space basis of F transpose; P = I - R transpose (R R transpose)^-1 R; zero/full rank handled",
+    "target": "Z=P X; exact row reduction of [Z transpose | Y transpose]; inconsistent zero coefficient row rejects",
+    "minimum": "independent reduced rows T and transformed right sides U; Delta transpose = T transpose (T T transpose)^-1 U",
+    "budget": "compare exact sum Delta_ij^2 <= B^2, including equality",
+    "rechecks": [
+      "P symmetric and idempotent",
+      "P F=0",
+      "Delta F=0",
+      "Delta X=Y",
+      "Delta P=Delta",
+      "proposed_head-old_head=Delta"
+    ],
+    "caller_trust": "no caller projector, rank, witness, callback or cached input identity accepted"
+  },
+  "tests": [
+    "full rank nonzero rejection",
+    "full rank zero target at zero budget",
+    "nonzero freedom but target orthogonal to it",
+    "near orthogonality over budget",
+    "exact budget equality and strict excess",
+    "compatible dependent targets",
+    "contradictory dependent targets",
+    "independent targets and shared multioutput Frobenius budget",
+    "independent Pythagorean minimum and uniqueness",
+    "augmented editable bias",
+    "empty protection and old-head-relative target",
+    "redundant protected columns",
+    "mutated actual inputs and forged projector rejection",
+    "no input mutation and old head identity",
+    "invalid numeric types including all nonfinite floats",
+    "empty ragged mismatched oversized dimensions",
+    "oversized integer/rational and invalid budgets",
+    "arithmetic and intermediate bit guard unit cases",
+    "tiny exact nonzero direction retained",
+    "Fraction recanonicalization and invalid internal representation",
+    "maximum declared dimensions"
+  ],
+  "execution": {
+    "dependencies": "Python standard library only; Linux resource accounting",
+    "sole_command": "python3 -I -B run_once.py --output local_v1",
+    "worker_launches": 1,
+    "automatic_retry": false,
+    "worker_wall_timeout_seconds": 25,
+    "cpu_soft_seconds": 20,
+    "cpu_hard_seconds": 25,
+    "address_space_limit_bytes": 536870912,
+    "expected_total_seconds_upper": 30,
+    "create_only_output": true,
+    "source_hashes_before_after": true,
+    "record_failures_without_overwriting": true,
+    "torch_calls": 0,
+    "training_steps": 0,
+    "cloud_requests": 0,
+    "model_executions": 0
+  },
+  "claims_not_established": [
+    "actual F32/F64 storage conversion or runtime output equivalence",
+    "completeness of caller F for all inputs or recurrent dynamics",
+    "partially frozen heads, masks, sparse support or LoRA factor feasibility",
+    "production authorization, independent evaluation, adoption or durable successor activation",
+    "large-model performance, task quality, generalization or RSI"
+  ]
+}

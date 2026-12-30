@@ -1,0 +1,262 @@
+{
+  "schema": "hepta.agentd-v4-independent-readonly-review.v1",
+  "review_date": "2026-12-29",
+  "timezone": "America/New_York",
+  "scope": "Frozen Agentd v4 host-supplied, read-only cognitive ranker admission; source-level functional review, not a cryptographic or scientific audit.",
+  "manifest_sha256": "3efe60d0f7fc59946b2b60a08441f69cc13ad8b8dd517a820775598a28c36235",
+  "release_blockers": [],
+  "conclusion": "No newly introduced release-blocking source defect found within the declared opt-in read-only ranker scope and trusted-host callback contract.",
+  "activity": {
+    "source_mutations": 0,
+    "git_ref_mutations": 0,
+    "rust_tests_executed": 0,
+    "formatter_executions": 0,
+    "scientific_calls": 0,
+    "read_only_rg_jobs": 2
+  },
+  "verified_observations": [
+    {
+      "id": "evaluation-binding",
+      "finding": "Every load and bounded consumption checks the independent host trust against the actual supplied writer, binds dataset/objective/original cut to the sealed selection, validates the complete receipt identity and requires every frozen record to remain active. Unrelated appends do not incorrectly force equality with the latest ledger head.",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker_admission.rs",
+          "start_line": 47,
+          "end_line": 94
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "start_line": 585,
+          "end_line": 605
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/dataset_receipt_v3.rs",
+          "start_line": 57,
+          "end_line": 103
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/dataset_receipt_v3.rs",
+          "start_line": 159,
+          "end_line": 181
+        }
+      ]
+    },
+    {
+      "id": "writer-serialization",
+      "finding": "The concrete owner writer Mutex is held for the synchronous closure, covering trust/time observation, active-dataset validation, selection or rollback revalidation, scoring and reordering. A correction using this same owner cannot interleave within that closure.",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+          "start_line": 99,
+          "end_line": 109
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker_admission.rs",
+          "start_line": 65,
+          "end_line": 142
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+          "start_line": 279,
+          "end_line": 326
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+          "start_line": 333,
+          "end_line": 405
+        }
+      ]
+    },
+    {
+      "id": "cache-failure",
+      "finding": "The candidate is removed from the cache before external CURRENT and admission calls. Both nested admission and model errors propagate before restoration. Successful unsupported-cell abstention leaves ordering unchanged; prediction/action failure occurs before the final permutation. Poisoned locks and failed refreshes cannot revive the same cache.",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+          "start_line": 279,
+          "end_line": 326
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+          "start_line": 356,
+          "end_line": 405
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/pinned.rs",
+          "start_line": 258,
+          "end_line": 295
+        }
+      ]
+    },
+    {
+      "id": "bounded-consumption",
+      "finding": "Evaluation sources are limited to 1..4096 records; ranking limits 1024 items and a 2048-byte query. Active records use replay-built indexes without a full history scan. The decoded model uses binary lookup; ordinary ranking items have no materialized text content at this point. These are structural bounds, not a wall-clock deadline.",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker_admission.rs",
+          "start_line": 23,
+          "end_line": 62
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+          "start_line": 179,
+          "end_line": 185
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+          "start_line": 340,
+          "end_line": 355
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
+          "start_line": 253,
+          "end_line": 269
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
+          "start_line": 883,
+          "end_line": 938
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+          "start_line": 100,
+          "end_line": 121
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+          "start_line": 267,
+          "end_line": 289
+        }
+      ]
+    },
+    {
+      "id": "rollback",
+      "finding": "Rollback loads the exact selected predecessor artifact and canonical payload under the separately admitted fresh rollback runtime generation. It still checks artifact CURRENT, current independent rollback authorization and the same active evaluation cut. A corrected or unavailable evaluation cut closes rollback too.",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker_admission.rs",
+          "start_line": 127,
+          "end_line": 137
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker_admission.rs",
+          "start_line": 192,
+          "end_line": 234
+        },
+        {
+          "path": "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs",
+          "start_line": 182,
+          "end_line": 196
+        },
+        {
+          "path": "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs",
+          "start_line": 461,
+          "end_line": 491
+        }
+      ]
+    }
+  ],
+  "scope_limits": [
+    {
+      "id": "trusted-host-owner-selection",
+      "release_blocker": false,
+      "finding": "The public constructor cannot discover that the supplied sink is the deployment current owner instead of a historical replica. The host must supply its actual authoritative owner and fresh independent clock/trust; this is an explicit API precondition, not automatic owner discovery.",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker_admission.rs",
+          "start_line": 32,
+          "end_line": 49
+        }
+      ]
+    },
+    {
+      "id": "no-cross-authority-effect-lock",
+      "release_blocker": false,
+      "finding": "Artifact CURRENT is an owned verified view; its provider guard is not held while the evaluation writer is acquired. The generic artifact consumer explicitly does not provide a global publication/use lock. Final-use revalidation checks the ranker again, but then releases the writer and awaits owner-cut validation before returning; it does not serialize future async dispatch or effects. Do not claim atomic cross-owner effect admission.",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+          "start_line": 298,
+          "end_line": 317
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/pinned.rs",
+          "start_line": 225,
+          "end_line": 235
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+          "start_line": 272,
+          "end_line": 300
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+          "start_line": 620,
+          "end_line": 639
+        }
+      ]
+    },
+    {
+      "id": "callback-lock-contract",
+      "release_blocker": false,
+      "finding": "Current admission callbacks run while writer/cache locks are held and must not reenter those owners or artifact publication. The callback and mutex waits have no hard timeout in this API; structural input bounds are not hard latency guarantees. No reverse-lock acquisition was found in the reviewed implementation under the documented callback contract.",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker_admission.rs",
+          "start_line": 32,
+          "end_line": 40
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker_admission.rs",
+          "start_line": 71,
+          "end_line": 93
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+          "start_line": 101,
+          "end_line": 109
+        }
+      ]
+    },
+    {
+      "id": "metrics-and-scope",
+      "release_blocker": false,
+      "finding": "The existing empty-item policy revalidation calls rank and increases rankings_applied. That counter is not the number of nonempty reorderings or evidence of improved utility. Tests use engineering fixtures; the default CLI does not supply this independent admission/owner automatically.",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+          "start_line": 1,
+          "end_line": 6
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+          "start_line": 494,
+          "end_line": 516
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+          "start_line": 391,
+          "end_line": 403
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_ranker_currentness_tests.rs",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    }
+  ],
+  "test_review": {
+    "executed_by_this_review": false,
+    "checks_read": "The five new v4 tests exercise historical-token/live-ledger distinction, owner/cut substitutions, post-load correction, final-use correction and writer serialization. This review follows the actual lock and ledger code rather than treating those assertions as proof.",
+    "sources": [
+      {
+        "path": "codex-rs/hepta-agentd/src/cognitive_ranker_currentness_tests.rs",
+        "start_line": 20,
+        "end_line": 233
+      }
+    ]
+  },
+  "requested_release_changes": [],
+  "post_format_requirement": "If final formatter changes source bytes, publish a separate post-format identity and keep test evidence attached to its actually tested identity; do not overwrite the frozen v4 manifest."
+}
