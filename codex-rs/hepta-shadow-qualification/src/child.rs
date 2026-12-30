@@ -6,6 +6,7 @@ use serde::Serialize;
 use serde_json::Value;
 use sha2::Digest;
 use sha2::Sha256;
+use tokio::io::AsyncBufRead;
 use tokio::io::AsyncBufReadExt;
 use tokio::io::AsyncRead;
 use tokio::io::AsyncReadExt;
@@ -26,7 +27,7 @@ use crate::durable::sync_directory;
 use crate::durable::write_private_new;
 use crate::request::canonical_json;
 
-const MAX_PROTOCOL_LINE_BYTES: usize = 1024 * 1024;
+pub(crate) const MAX_PROTOCOL_LINE_BYTES: usize = 1024 * 1024;
 const MAX_STORED_STDERR_BYTES: usize = 1024 * 1024;
 
 pub struct ProductChild {
@@ -208,15 +209,14 @@ impl ProductChild {
     }
 
     async fn read_message(&mut self) -> Result<Value, QualificationError> {
-        let mut wire = Vec::new();
         let stdout = self
             .stdout
             .as_mut()
             .ok_or_else(|| state("child stdout pipe is unavailable"))?;
-        let count = tokio::time::timeout(self.timeout, stdout.read_until(b'\n', &mut wire))
+        let wire = tokio::time::timeout(self.timeout, read_protocol_line(stdout))
             .await
             .map_err(|_| state("timed out reading child protocol line"))??;
-        if count == 0 {
+        if wire.is_empty() {
             return Err(state(
                 "child stdout closed before expected protocol message",
             ));
@@ -231,6 +231,35 @@ impl ProductChild {
     }
 }
 
+// Stop at the first newline, EOF, or the first byte above the accepted limit.
+// The caller persists this bounded observation before rejecting an invalid line.
+// BufReader may retain its own fixed prefetch buffer; this Vec never grows past
+// the accepted limit plus the single oversize witness byte.
+pub(crate) async fn read_protocol_line<R>(reader: &mut R) -> std::io::Result<Vec<u8>>
+where
+    R: AsyncBufRead + Unpin,
+{
+    let limit = MAX_PROTOCOL_LINE_BYTES + 1;
+    let mut wire = Vec::with_capacity(limit);
+    loop {
+        let available = reader.fill_buf().await?;
+        if available.is_empty() {
+            return Ok(wire);
+        }
+        let width = available.len().min(limit - wire.len());
+        let prefix = &available[..width];
+        let consumed = prefix
+            .iter()
+            .position(|byte| *byte == b'\n')
+            .map_or(width, |index| index + 1);
+        wire.extend_from_slice(&prefix[..consumed]);
+        reader.consume(consumed);
+        if wire.last() == Some(&b'\n') || wire.len() == limit {
+            return Ok(wire);
+        }
+    }
+}
+
 async fn drain_stdout(
     mut stdout: BufReader<ChildStdout>,
     protocol_root: std::path::PathBuf,
@@ -239,8 +268,8 @@ async fn drain_stdout(
 ) -> Result<u64, QualificationError> {
     let initial_sequence = sequence;
     loop {
-        let mut wire = Vec::new();
-        if stdout.read_until(b'\n', &mut wire).await? == 0 {
+        let wire = read_protocol_line(&mut stdout).await?;
+        if wire.is_empty() {
             return Ok(sequence.saturating_sub(initial_sequence));
         }
         sequence = sequence.saturating_add(1);
@@ -301,6 +330,15 @@ struct InboundReceipt<'a> {
     schema_version: u32,
     sequence: u64,
     surface: Surface,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    bounded_prefix: Option<BoundedPrefixReceipt>,
+}
+
+#[derive(Serialize)]
+struct BoundedPrefixReceipt {
+    accepted_line_limit_bytes: usize,
+    full_message_claimed: bool,
+    retained_prefix_bytes: usize,
 }
 
 pub(crate) fn persist_inbound(
@@ -309,6 +347,14 @@ pub(crate) fn persist_inbound(
     sequence: u64,
     wire: &[u8],
 ) -> Result<Value, QualificationError> {
+    // Keep direct callers bounded too. An oversize record is a prefix witness,
+    // never a claim that the complete invalid child frame has been collected.
+    let bounded_prefix = (wire.len() > MAX_PROTOCOL_LINE_BYTES).then_some(BoundedPrefixReceipt {
+        accepted_line_limit_bytes: MAX_PROTOCOL_LINE_BYTES,
+        full_message_claimed: false,
+        retained_prefix_bytes: wire.len().min(MAX_PROTOCOL_LINE_BYTES + 1),
+    });
+    let wire = &wire[..wire.len().min(MAX_PROTOCOL_LINE_BYTES + 1)];
     let stem = format!("{}-inbound-{sequence:06}", surface.as_str());
     write_private_new(&protocol_root.join(format!("{stem}.raw.jsonl")), wire)?;
     let raw_sha256 = sha256(wire);
@@ -324,6 +370,7 @@ pub(crate) fn persist_inbound(
         schema_version: 2,
         sequence,
         surface,
+        bounded_prefix,
     };
     write_private_new(
         &protocol_root.join(format!("{stem}.receipt.json")),
