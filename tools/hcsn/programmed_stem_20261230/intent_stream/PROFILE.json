@@ -1,0 +1,552 @@
+{
+  "accounting": {
+    "attention_tensor_factor_n2": 24,
+    "dense_transformer_parameters": 129632,
+    "flat_arrays": 112,
+    "hia_arrays": 3576,
+    "hia_snapshot": 3677,
+    "input_bytes_per_token": 56
+  },
+  "environment": {
+    "cpu": "x86_64",
+    "openblas_threads_env": "1",
+    "os": "Linux",
+    "python": "3.12.16"
+  },
+  "numpy": "2.3.5",
+  "passes": 3,
+  "profile": "c5fe4c23d18a13ff498ab438569e58f38553efbbdc418b45e2f9dfd1124b0be2",
+  "real": {
+    "hia_stream": {
+      "median_ns": 5032175,
+      "median_total_ns": 3720437685,
+      "p95_ns": 10898952,
+      "predictions": "ab183a901829e23d6c0bd49816fea9485372b957394dc512da9c02c49a167d4d",
+      "recorded_correct": 648,
+      "total_ns_per_700": [
+        3646618084,
+        3720437685,
+        4657067105
+      ]
+    },
+    "host_q48_diagnostic": {
+      "median_ns": 1687594,
+      "median_total_ns": 1236303326,
+      "p95_ns": 3477447,
+      "predictions": "ab183a901829e23d6c0bd49816fea9485372b957394dc512da9c02c49a167d4d",
+      "recorded_correct": 648,
+      "total_ns_per_700": [
+        1217234627,
+        1236303326,
+        1525161200
+      ]
+    },
+    "static_batch": {
+      "median_ns": 22724,
+      "median_total_ns": 17781437,
+      "p95_ns": 43323,
+      "predictions": "e3dad5ba6c58b54491e1951cfb30bf1cdc4e129719b69ce1e6c88c98158468ab",
+      "recorded_correct": 657,
+      "total_ns_per_700": [
+        17781437,
+        16841995,
+        21109308
+      ]
+    },
+    "static_stream": {
+      "median_ns": 75915,
+      "median_total_ns": 62138588,
+      "p95_ns": 167876,
+      "predictions": "e3dad5ba6c58b54491e1951cfb30bf1cdc4e129719b69ce1e6c88c98158468ab",
+      "recorded_correct": 657,
+      "total_ns_per_700": [
+        62138588,
+        57668981,
+        65571760
+      ]
+    },
+    "transformer": {
+      "median_ns": 123182,
+      "median_total_ns": 93579125,
+      "p95_ns": 241499,
+      "predictions": "067421c9b5b6d19aa116add01fcc06b0f7fb0ab18fba9e809f3b6d548726038e",
+      "recorded_correct": 642,
+      "total_ns_per_700": [
+        93579125,
+        92768386,
+        112171125
+      ]
+    }
+  },
+  "real_memory": [
+    {
+      "n": 3,
+      "traced_bytes": {
+        "hia_stream": [
+          41412,
+          41299
+        ],
+        "host_q48_diagnostic": [
+          40898,
+          40898
+        ],
+        "static_batch": [
+          1872,
+          1872
+        ],
+        "static_stream": [
+          1425,
+          1425
+        ],
+        "transformer": [
+          7880,
+          7880
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "traced_bytes": {
+        "hia_stream": [
+          41331,
+          41331
+        ],
+        "host_q48_diagnostic": [
+          40930,
+          40930
+        ],
+        "static_batch": [
+          2928,
+          2928
+        ],
+        "static_stream": [
+          1425,
+          1425
+        ],
+        "transformer": [
+          20552,
+          20552
+        ]
+      }
+    },
+    {
+      "n": 22,
+      "traced_bytes": {
+        "hia_stream": [
+          41331,
+          41331
+        ],
+        "host_q48_diagnostic": [
+          40930,
+          40930
+        ],
+        "static_batch": [
+          5216,
+          5216
+        ],
+        "static_stream": [
+          1425,
+          1425
+        ],
+        "transformer": [
+          48008,
+          48008
+        ]
+      }
+    }
+  ],
+  "rows": 700,
+  "source": {
+    "benchmark.py": "e1272ebcb290f3d46a2e59bd62a5ecb4bdaa26008a4112b2a8a4cb9f3ecc3429",
+    "online.py": "c8dd8e665abc2a4d56186d9e90b13bffe8b05cc861009cd14fc9d093b4ab9118",
+    "verify.py": "fd75e032a3e9a4cb373764f73c8be13be7fb0c9de32ff5f7de326aaf0ec9ada2"
+  },
+  "synthetic": {
+    "1": {
+      "hia_stream": {
+        "median_ns": 585709,
+        "ns": [
+          646483,
+          558543,
+          555828,
+          831971,
+          585709
+        ],
+        "p95_ns": 831971,
+        "traced_bytes": [
+          40811,
+          40811
+        ]
+      },
+      "host_q48_diagnostic": {
+        "median_ns": 185981,
+        "ns": [
+          254845,
+          200538,
+          181305,
+          167792,
+          185981
+        ],
+        "p95_ns": 254845,
+        "traced_bytes": [
+          40442,
+          40442
+        ]
+      },
+      "static_batch": {
+        "median_ns": 13490,
+        "ns": [
+          25713,
+          15739,
+          13490,
+          13125,
+          12873
+        ],
+        "p95_ns": 25713,
+        "traced_bytes": [
+          1464,
+          1464
+        ]
+      },
+      "static_stream": {
+        "median_ns": 11059,
+        "ns": [
+          26044,
+          13815,
+          11059,
+          10478,
+          9989
+        ],
+        "p95_ns": 26044,
+        "traced_bytes": [
+          1425,
+          1425
+        ]
+      },
+      "transformer": {
+        "median_ns": 59861,
+        "ns": [
+          201151,
+          69165,
+          59861,
+          57387,
+          55847
+        ],
+        "p95_ns": 201151,
+        "traced_bytes": [
+          3080,
+          3080
+        ]
+      }
+    },
+    "128": {
+      "hia_stream": {
+        "median_ns": 82750980,
+        "ns": [
+          84953318,
+          84958486,
+          79486984,
+          82750980,
+          79521143
+        ],
+        "p95_ns": 84958486,
+        "traced_bytes": [
+          42066,
+          41331
+        ]
+      },
+      "host_q48_diagnostic": {
+        "median_ns": 29092646,
+        "ns": [
+          29092646,
+          29127450,
+          26366702,
+          24931512,
+          39651120
+        ],
+        "p95_ns": 39651120,
+        "traced_bytes": [
+          40930,
+          40930
+        ]
+      },
+      "static_batch": {
+        "median_ns": 22272,
+        "ns": [
+          41340,
+          26044,
+          22272,
+          21925,
+          21891
+        ],
+        "p95_ns": 41340,
+        "traced_bytes": [
+          23872,
+          23872
+        ]
+      },
+      "static_stream": {
+        "median_ns": 918726,
+        "ns": [
+          974906,
+          918726,
+          911019,
+          911605,
+          938656
+        ],
+        "p95_ns": 974906,
+        "traced_bytes": [
+          1425,
+          1425
+        ]
+      },
+      "transformer": {
+        "median_ns": 708678,
+        "ns": [
+          899831,
+          915293,
+          415533,
+          708678,
+          411044
+        ],
+        "p95_ns": 915293,
+        "traced_bytes": [
+          586680,
+          586680
+        ]
+      }
+    },
+    "32": {
+      "hia_stream": {
+        "median_ns": 20455372,
+        "ns": [
+          18913331,
+          17379325,
+          21203027,
+          20455372,
+          22815424
+        ],
+        "p95_ns": 22815424,
+        "traced_bytes": [
+          41821,
+          41380
+        ]
+      },
+      "host_q48_diagnostic": {
+        "median_ns": 5527302,
+        "ns": [
+          5563344,
+          5050631,
+          5527302,
+          5144430,
+          5720647
+        ],
+        "p95_ns": 5720647,
+        "traced_bytes": [
+          40930,
+          40930
+        ]
+      },
+      "static_batch": {
+        "median_ns": 17826,
+        "ns": [
+          36337,
+          106162,
+          17826,
+          16091,
+          15572
+        ],
+        "p95_ns": 106162,
+        "traced_bytes": [
+          6976,
+          6976
+        ]
+      },
+      "static_stream": {
+        "median_ns": 278358,
+        "ns": [
+          278358,
+          265540,
+          225294,
+          319592,
+          343063
+        ],
+        "p95_ns": 343063,
+        "traced_bytes": [
+          1425,
+          1425
+        ]
+      },
+      "transformer": {
+        "median_ns": 131536,
+        "ns": [
+          495842,
+          131536,
+          106296,
+          100844,
+          224223
+        ],
+        "p95_ns": 495842,
+        "traced_bytes": [
+          82616,
+          82616
+        ]
+      }
+    },
+    "512": {
+      "hia_stream": {
+        "median_ns": 274941990,
+        "ns": [
+          276692315,
+          287681557,
+          272229266,
+          274941990,
+          262340976
+        ],
+        "p95_ns": 287681557,
+        "traced_bytes": [
+          42245,
+          41510
+        ]
+      },
+      "host_q48_diagnostic": {
+        "median_ns": 87900912,
+        "ns": [
+          86603155,
+          88124884,
+          90300443,
+          87410590,
+          87900912
+        ],
+        "p95_ns": 90300443,
+        "traced_bytes": [
+          40962,
+          40962
+        ]
+      },
+      "static_batch": {
+        "median_ns": 69517,
+        "ns": [
+          111882,
+          76519,
+          47567,
+          44122,
+          69517
+        ],
+        "p95_ns": 111882,
+        "traced_bytes": [
+          91456,
+          91456
+        ]
+      },
+      "static_stream": {
+        "median_ns": 3512758,
+        "ns": [
+          3743876,
+          3421645,
+          3501629,
+          3512758,
+          3919116
+        ],
+        "p95_ns": 3919116,
+        "traced_bytes": [
+          1457,
+          1457
+        ]
+      },
+      "transformer": {
+        "median_ns": 4604613,
+        "ns": [
+          8238022,
+          4937305,
+          4604613,
+          4457775,
+          4271070
+        ],
+        "p95_ns": 8238022,
+        "traced_bytes": [
+          6980868,
+          6980868
+        ]
+      }
+    },
+    "8": {
+      "hia_stream": {
+        "median_ns": 4550322,
+        "ns": [
+          4550322,
+          4355217,
+          4549357,
+          7620137,
+          4680434
+        ],
+        "p95_ns": 7620137,
+        "traced_bytes": [
+          41576,
+          41331
+        ]
+      },
+      "host_q48_diagnostic": {
+        "median_ns": 1771000,
+        "ns": [
+          1771000,
+          1837097,
+          1467274,
+          1942857,
+          1728344
+        ],
+        "p95_ns": 1942857,
+        "traced_bytes": [
+          40930,
+          40930
+        ]
+      },
+      "static_batch": {
+        "median_ns": 15455,
+        "ns": [
+          26515,
+          15455,
+          23541,
+          13321,
+          12899
+        ],
+        "p95_ns": 26515,
+        "traced_bytes": [
+          2752,
+          2752
+        ]
+      },
+      "static_stream": {
+        "median_ns": 59012,
+        "ns": [
+          76275,
+          59943,
+          59012,
+          56088,
+          55875
+        ],
+        "p95_ns": 76275,
+        "traced_bytes": [
+          1425,
+          1425
+        ]
+      },
+      "transformer": {
+        "median_ns": 67230,
+        "ns": [
+          177679,
+          80890,
+          67230,
+          64191,
+          62313
+        ],
+        "p95_ns": 177679,
+        "traced_bytes": [
+          18440,
+          18440
+        ]
+      }
+    }
+  },
+  "tokens": 6414
+}
