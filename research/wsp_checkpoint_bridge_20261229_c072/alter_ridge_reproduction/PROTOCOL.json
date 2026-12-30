@@ -1,0 +1,166 @@
+{
+  "failure_policy": "Preserve original terminal, error and partial output; no threshold relaxation, library replacement, new seed, fallback or automatic rerun.",
+  "input_files": {
+    "PORTABILITY_THEOREMS_ZH.md": {
+      "bytes": 4818,
+      "sha256": "7d4f2212f273c15a101f7f818b1ee0810752f16931920824bf978742252ed1a5"
+    },
+    "PREPARATION_HISTORY.json": {
+      "bytes": 599,
+      "sha256": "9fca1a87c045530a785aa379e27cad0d0e913278534d29fa9c76d5465074cb3c"
+    },
+    "SOURCE_IDENTITIES.json": {
+      "bytes": 3148,
+      "sha256": "f0a769ea4e4b47ad5b362f75e1458ebb7097dd82d79ed204c430b36546f26fea"
+    },
+    "UPSTREAM_BINDINGS.declared.json": {
+      "bytes": 2527,
+      "sha256": "145a8c1a478b680c7148f061ca898d8683b275c249627bd02684e3d99b578496"
+    },
+    "preparation_v1/PROTOCOL.json.source": {
+      "bytes": 5307,
+      "sha256": "429abdcc8faa27dca38a6bfebf34bf489e3a657a0caae147bb90c75670f887e2"
+    },
+    "preparation_v1/run_reproduction.py.source": {
+      "bytes": 9727,
+      "sha256": "fe2e54f5a6fabec23a5556b2a263c9f06181b1f0f3e82cc837e485b422c2c73f"
+    },
+    "replay/examples/minimal_ridge.py": {
+      "bytes": 6006,
+      "sha256": "94d537b7fe4ad6d08f4aa120630c6a67c236fadfadb81929e977054baf5122b3"
+    },
+    "replay/wsp_cl/__init__.py": {
+      "bytes": 774,
+      "sha256": "7815a8781106e59ee7991eda4eb6dbb06d75c2078850af94ec6ac91adfd67379"
+    },
+    "replay/wsp_cl/guard_mix.py": {
+      "bytes": 2500,
+      "sha256": "46148f8bbbc9dddfa762619ec4af29cc68c20ef492960701a93af86393e24da5"
+    },
+    "replay/wsp_cl/lora.py": {
+      "bytes": 31850,
+      "sha256": "75ffb64e14c4be936d4fcc6f53e430330a39350620ba2d7ef4643bf03f60b90a"
+    },
+    "replay/wsp_cl/moments.py": {
+      "bytes": 7789,
+      "sha256": "32a775299aa7191072d37b4f6dc01d2239065b8794586c4bba4986b900255c09"
+    },
+    "replay/wsp_cl/operators.py": {
+      "bytes": 17714,
+      "sha256": "997d3054a310863ee160f1bc5f518dcc1e494197c3ded6717da25654272ba4e1"
+    },
+    "replay/wsp_cl/ridge_path.py": {
+      "bytes": 4058,
+      "sha256": "b1081ac17f35ea802dc7dd1bf31dd1d723e39ada62e193265984b8caaf86be03"
+    },
+    "run_reproduction.py": {
+      "bytes": 10294,
+      "sha256": "73cb02abc44c3f08a833c55a9c9fca2e5592ea2d6de239049dcb5612216f6769"
+    },
+    "upstream/LICENSE": {
+      "bytes": 1074,
+      "sha256": "2cbbf074185c6f9c9faba89a0a7e90dc0b98b4b5de71a9a43e306567a6589790"
+    },
+    "upstream/examples/minimal_ridge.py.source": {
+      "bytes": 6041,
+      "sha256": "fa381ab411cca693c1dbd732af3028131d861ee232e0b446735aa38f8289479b"
+    },
+    "upstream/wsp_cl/__init__.py.source": {
+      "bytes": 774,
+      "sha256": "7815a8781106e59ee7991eda4eb6dbb06d75c2078850af94ec6ac91adfd67379"
+    },
+    "upstream/wsp_cl/guard_mix.py.source": {
+      "bytes": 2535,
+      "sha256": "c1792df0bb1995e68828f1b06dcd783663310c7fd97e3a0c9d5d9100ffd7d1fa"
+    },
+    "upstream/wsp_cl/lora.py.source": {
+      "bytes": 31885,
+      "sha256": "4606bd35cb9b8a8cf6fc86332f31b0758c2a00fd6e93a94ac4864be3e8e16558"
+    },
+    "upstream/wsp_cl/moments.py.source": {
+      "bytes": 7824,
+      "sha256": "3cd5b51b21dcdc4915d79d36da4e9021c758c6cfe0dd7228992464e4a500696c"
+    },
+    "upstream/wsp_cl/operators.py.source": {
+      "bytes": 17749,
+      "sha256": "17449b9ece3a08d3b1150ad80bb331b2b01466be14579e836477dc340efba548"
+    },
+    "upstream/wsp_cl/ridge_path.py.source": {
+      "bytes": 4093,
+      "sha256": "8d39e21f79dacda4fcf882880e925bb52c1dcc31801b0d49948f374a12c92af2"
+    }
+  },
+  "limits": {
+    "BLAS_threads": 1,
+    "CPU_hard_seconds": 25,
+    "CPU_soft_seconds": 20,
+    "address_space_bytes": 536870912,
+    "file_size_bytes": 4194304,
+    "minimum_nice": 10,
+    "new_output_directory": "qualification",
+    "one_CPU_affinity": true,
+    "wall_seconds": 60
+  },
+  "outputs": [
+    "author_stdout.txt",
+    "author_stderr.txt",
+    "RESULT.json",
+    "OUTPUT_MANIFEST.json"
+  ],
+  "preparation_revision": 2,
+  "replay": {
+    "author_checks": [
+      "p1",
+      "p2",
+      "ge",
+      "fam",
+      "ok"
+    ],
+    "author_tolerances_unchanged": true,
+    "entry": "replay/examples/minimal_ridge.py",
+    "factor_width": 4,
+    "guard_input_rows": 200,
+    "input_dimension": 24,
+    "maximum_attempts": 1,
+    "new_input_rows": 40,
+    "no_new_seeds_or_retries": true,
+    "numpy_fallback_allowed": false,
+    "output_dimension": 16,
+    "required_numeric_libraries_and_ModulePath_preloaded": true,
+    "scipy_generalized_path_required": true,
+    "seed": 0,
+    "source_change": "Only remove single future annotations import, keep executable AST body identical; preserve original files as source data",
+    "strengths": "geomspace(0.01,100,41)"
+  },
+  "runtime": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "schema": "hepta.wsp.alter-public-replay.protocol.v1",
+  "scope": {
+    "AlphaEdit_metrics_are_not_separate_equivalence_gate": true,
+    "GPT_weight_edit_planning_reproduced": false,
+    "HIA_calls": 0,
+    "author_public_small_matrix_example": true,
+    "external_model_calls": 0,
+    "full_VLA_replication": false,
+    "gradient_training_steps": 0,
+    "matrix_normal_equation_residual_is_not_gradient_training": true,
+    "model_forwards": 0,
+    "no_cgroup_OOM_counter_claim": true,
+    "no_parameter_or_production_promotion": true,
+    "private_checkpoint_loads": 0,
+    "rank_test_is_one_example_not_general_rank_preservation": true,
+    "robot_rollouts": 0,
+    "trusted_numeric_runtime_versions_not_complete_dependency_byte_pinning": true
+  },
+  "state_at_freeze": "PREPARED_NOT_EXECUTED",
+  "upstream": {
+    "commit": "770e482888011db216801645a3971f4627831254",
+    "license": "MIT",
+    "repository": "https://github.com/lzrbit/ALTER",
+    "source_receipt": "UPSTREAM_BINDINGS.declared.json"
+  }
+}
