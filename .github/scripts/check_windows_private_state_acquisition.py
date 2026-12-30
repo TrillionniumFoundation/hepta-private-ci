@@ -14,10 +14,10 @@ FIXTURES = ROOT / ".github/fixtures/windows-private-state-acquisition"
 PREFIX = "private_state_windows::directory::tests::"
 CREATION = PREFIX + "rejects_junction_before_creating_private_leaf"
 SUBSTITUTION = PREFIX + "rejects_ancestor_substitution_at_retained_open"
-SOURCE_SHA256 = "daee3d4bbc565346bbcc1b6e73a731816ba8f0b2cb33924b3d6de23358f88232"
+SOURCE_SHA256 = "a12c1b06e3e72dd3749efab6e31e872ddf1a6802b0f8cb988f348ea97597a543"
 PATCHES = {
-    "unchecked-create": "1aaa031306a428ccfe8de916df7c4da31b2fb989df1a225d7ab66d057c146157",
-    "path-check-open": "9505dabd668429db4544db0060b0a90e5b2e22cc7bf05837b41d55e502500d7f",
+    "unchecked-create": "89ba6693ead5a5586cb024e43cad8313a010791788e40c885dbc1d5df277cf55",
+    "path-check-open": "07fa8bf297b63b0a4d29b998801146bc6358eaa9894bcfc3e40f74255b9393f7",
 }
 COMMAND = [
     "just",

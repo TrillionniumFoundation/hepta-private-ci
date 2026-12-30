@@ -256,7 +256,8 @@ jobs:
                   log_raw, log_identity = read_evidence(records / log_name)
                   if log_identity['bytes'] != record.get('log_bytes') or log_identity['sha256'] != record.get('log_sha256'):
                       raise ValueError('execution log differs from its recorded bytes')
-                  run_ids = re.findall(r'Nextest run ID ([0-9a-f-]{36})', log_raw.decode('utf-8', errors='replace'))
+                  log_text = re.sub(r'\x1b\[[0-9;]*m', '', log_raw.decode('utf-8', errors='replace'))
+                  run_ids = re.findall(r'Nextest run ID ([0-9a-f-]{36})', log_text)
                   report.update({'execution_record_identity': record_identity, 'log': log_identity, 'log_run_ids': run_ids})
                   if run_ids != [summary['run_id']]:
                       raise ValueError('complete execution log and JUnit run UUID differ')

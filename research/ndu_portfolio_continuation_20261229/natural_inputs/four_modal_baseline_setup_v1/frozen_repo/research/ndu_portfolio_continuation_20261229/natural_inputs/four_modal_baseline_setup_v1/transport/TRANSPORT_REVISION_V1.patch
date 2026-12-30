@@ -1,0 +1,219 @@
+--- qualified_parent/driver.py
++++ TRANSPORT_DRIVER.py
+@@ -1,7 +1,7 @@
+-"""Transport only: one frozen four-modal NDU joint qualification.
+-
+-This dedicated OS process reads its exact packet by filename. The unchanged
+-qualified Linux subreaper owns the scientific tree. Notebook limits are untouched.
++"""Transport only: one frozen full-setup baseline comparison.
++
++This dedicated OS process reads its exact packet by filename. The versioned
++Linux subreaper preserves the qualified cleanup mechanism. Notebook limits are untouched.
+ """
+ import base64
+ import hashlib
+@@ -75,15 +75,15 @@
+     joined = b"".join((artifacts/row["file"]).read_bytes() for row in parts)
+     if dict(bytes=len(joined),sha256=hashlib.sha256(joined).hexdigest()) != original:
+         raise ValueError("mechanical artifact parts do not reassemble exactly")
+-    return dict(group=group,visibility="public" if group=="four_modal_ndu_joint_public" else "private",
++    return dict(group=group,visibility="public" if group=="four_modal_baseline_setup_public" else "private",
+                 original_private_archive=dict(file=target.name,**original),parts=parts)
+ 
+ 
+ def run(packet):
+     began = time.perf_counter()
+-    if packet["schema"] != "hepta.four-modal-ndu-joint-transport-packet.v1":
++    if packet["schema"] != "hepta.four-modal-baseline-setup-transport-packet.v1":
+         raise ValueError("transport packet schema")
+-    base = Path.cwd()/"four_modal_ndu_joint_work"
++    base = Path.cwd()/"four_modal_baseline_setup_work"
+     base.mkdir(mode=0o700,exist_ok=False)
+     repo,inputs,logs,archives,artifacts,prerequisites = [base/name for name in
+         ("science_repo","private_inputs","logs","private_archives","artifacts","prerequisites")]
+@@ -127,7 +127,7 @@
+         destination = prerequisites/name
+         with destination.open("xb") as stream:
+             stream.write(source.read_bytes())
+-        os.chmod(destination,0o500 if name=="native_binary" else 0o400)
++        os.chmod(destination,0o500 if name=="finite_binary" else 0o400)
+         require_identity(destination,record["identity"])
+         prerequisite_before[name] = record
+     dependency_manifest = repo/packet["execution_dependency_manifest_path"]
+@@ -141,7 +141,7 @@
+     run_freeze = repo/packet["run_freeze_path"]
+     require_identity(run_freeze,packet["run_freeze_identity"])
+     frozen_run = json.loads(run_freeze.read_text())
+-    if (frozen_run["schema"] != "hepta.four-modal-ndu-joint-run-freeze.v1"
++    if (frozen_run["schema"] != "hepta.four-modal-baseline-setup-run-freeze.v1"
+             or frozen_run["private_inputs"] != packet["private_inputs"]
+             or frozen_run["public_result_paths"] != packet["public_result_paths"]
+             or frozen_run["prerequisite_inputs"] != packet["prerequisite_inputs"]
+@@ -158,12 +158,12 @@
+     write_json(tree_limit_path,actual_tree_limit)
+     stdout,stderr = logs/"qualify.stdout.log",logs/"qualify.stderr.log"
+     results = base/"results"
+-    command = [sys.executable,"-B",str(scientific/"qualify_ndu_joint.py"),"--mode","full",
++    command = [sys.executable,"-B",str(scientific/"evaluate_baselines.py"),"--mode","full",
+         "--repo",str(repo),"--three-inputs",str(inputs/"old"),"--video-inputs",str(inputs/"video"),
+         "--output",str(results),"--source-freeze",str(source_freeze),
+         "--freeze-sha256",packet["source_freeze_identity"]["sha256"],
+-        "--dependency-inputs",str(dependency_manifest),
+-        "--dependency-inputs-sha256",packet["execution_dependency_manifest_identity"]["sha256"]]
++        "--actual-inputs",str(dependency_manifest),
++        "--actual-inputs-sha256",packet["execution_dependency_manifest_identity"]["sha256"]]
+     allowed = sorted(os.sched_getaffinity(0))
+     os.sched_setaffinity(0,allowed[:min(2,len(allowed))])
+     soft,hard = resource.getrlimit(resource.RLIMIT_AS)
+@@ -182,7 +182,7 @@
+     supervisor_config = base/"SUPERVISOR_COMMAND.json"
+     supervisor_receipt = base/"SUPERVISOR_RECEIPT.json"
+     write_json(supervisor_config,dict(schema="hepta.completion-supervisor-command.v1",argv=command,
+-        deadline_seconds=240,stdout=str(stdout),stderr=str(stderr)))
++        deadline_seconds=600,stdout=str(stdout),stderr=str(stderr)))
+     supervisory_command = [sys.executable,"-B",str(supervisor_path),"--config",str(supervisor_config),
+                            "--receipt",str(supervisor_receipt)]
+     supervisor_stdout,supervisor_stderr = logs/"supervisor.stdout.log",logs/"supervisor.stderr.log"
+@@ -192,9 +192,9 @@
+         try:
+             process = subprocess.Popen(supervisory_command,stdout=out,stderr=err,env=environment,
+                                        cwd=base,start_new_session=True)
+-            process.wait(timeout=248)
++            process.wait(timeout=608)
+         except subprocess.TimeoutExpired:
+-            launch_error = dict(type="SupervisorDeadline",message="240s scientific + bounded cleanup envelope expired")
++            launch_error = dict(type="SupervisorDeadline",message="600s scientific + bounded cleanup envelope expired")
+             process.terminate()
+             try:
+                 process.wait(timeout=7)
+@@ -216,11 +216,11 @@
+         pass
+     if not isinstance(supervision,dict) or supervision.get("complete_tree_quiescent") is not True:
+         # No artifact/log reads, hashes or archives while an owned descendant may write.
+-        failure = dict(schema="hepta.four-modal-ndu-joint-artifact-manifest.v1",passed=False,groups=[],
++        failure = dict(schema="hepta.four-modal-baseline-setup-artifact-manifest.v1",passed=False,groups=[],
+             reason="owned scientific tree quiescence unconfirmed; artifact I/O refused",
+             supervisor_returncode=supervisor_code,launch_error=launch_error,
+             original_work_directory_retained=True,scientific_reexecution=False)
+-        write_json(artifacts/"four_modal_ndu_joint_artifact_manifest.json",failure)
++        write_json(artifacts/"four_modal_baseline_setup_artifact_manifest.json",failure)
+         print(json.dumps(failure))
+         raise SystemExit(1)
+     exit_code = supervision["scientific_exit_code"]
+@@ -254,23 +254,28 @@
+     qualification = results/"QUALIFICATION.json"
+     qualification_read_error, report = None,None
+     try:
+-        if qualification.is_file() and qualification.stat().st_size<=8*1024*1024:
++        if qualification.is_file() and qualification.stat().st_size<=16*1024*1024:
+             report = json.loads(qualification.read_text())
+         scientific_passed = (isinstance(report,dict)
+-            and report.get("schema")=="hepta.four-modal-ndu-joint-qualification.v1"
+-            and report.get("execution_complete") is True and report.get("core_functional_passed") is True
+-            and report.get("native_launches")==3 and report.get("successful_native_launches")==2
+-            and report.get("charged_failed_native_launches")==1 and report.get("training_updates")==0
+-            and report.get("actual_model_paths")==2 and report.get("parameters_unchanged") is True
+-            and report.get("global_rng_unchanged") is True
++            and report.get("schema")=="hepta.four-baseline-complete-setup-evaluation.v1"
++            and report.get("passed") is True and report.get("execution_complete") is True
++            and report.get("original_A_rerun") is False and report.get("new_actual_baseline_paths")==26
++            and report.get("policies")==27 and len(report.get("child_processes",[]))==26
++            and all(row.get("returncode")==0 and row.get("timed_out") is False
++                    for row in report["child_processes"])
++            and report.get("native_deployment_calls")==0 and report.get("offline_native_calls")==3
++            and report.get("training_updates")==0 and report.get("prefix_checks",{}).get("all_passed") is True
++            and report.get("values",{}).get("passed") is True
++            and report["values"].get("policy_count")==27
++            and report["values"].get("decimal_lookup_count")==999
+             and report.get("source_freeze_sha256")==packet["source_freeze_identity"]["sha256"]
+-            and report.get("dependency_inputs_sha256")==packet["execution_dependency_manifest_identity"]["sha256"])
++            and report.get("actual_inputs_sha256")==packet["execution_dependency_manifest_identity"]["sha256"])
+     except (OSError,ValueError) as error:
+         scientific_passed = False
+         qualification_read_error = dict(type=type(error).__name__,message=str(error)[:1024])
+-    receipt = dict(schema="hepta.four-modal-ndu-joint-transport-receipt.v1",command=command,
++    receipt = dict(schema="hepta.four-modal-baseline-setup-transport-receipt.v1",command=command,
+         run_freeze=packet["run_freeze_identity"],scientific_exit_code=exit_code,launch_error=launch_error,
+-        scientific_timeout=timeout,scientific_deadline_seconds=240,scientific_seconds=scientific_seconds,
++        scientific_timeout=timeout,scientific_deadline_seconds=600,scientific_seconds=scientific_seconds,
+         killed_owned_processes=killed,scientific_passed=scientific_passed,
+         source_before=source_before,input_before=input_before,sources_unchanged=sources_unchanged,
+         prerequisite_before=prerequisite_before,prerequisites_unchanged=prerequisites_unchanged,
+@@ -284,29 +289,31 @@
+         private_tensor_content_in_public_archive=False,
+         scientific_launch_count=int(supervision["scientific_leader_pid"] is not None),
+         training_updates=None if report is None else report.get("training_updates"),
+-        native_ndu_invocations=None if report is None else report.get("native_launches"),
+-        tail_recovery_observed=None if report is None else report.get("tail_recovery_observed"),
+-        tail_recovery_coverage_complete=None if report is None else report.get("coverage_complete"),
+-        tail_coverage_is_separate_from_core_functional_gate=True)
++        native_deployment_invocations=None if report is None else report.get("native_deployment_calls"),
++        offline_native_invocations=None if report is None else report.get("offline_native_calls"),
++        new_actual_baseline_paths=None if report is None else report.get("new_actual_baseline_paths"),
++        original_A_rerun=None if report is None else report.get("original_A_rerun"),
++        old_tail_coverage_is_not_reclassified=True,
++        outcome_superiority_is_not_a_transport_pass_gate=True)
+     receipt_path = base/"RUN_RECEIPT.json"
+     write_json(receipt_path,receipt)
+     public_files.append((receipt_path.name,receipt_path))
+-    groups = [archive("four_modal_ndu_joint_public",public_files,archives,artifacts)]
++    groups = [archive("four_modal_baseline_setup_public",public_files,archives,artifacts)]
+     tensor_files = [(name,path) for name,path in private_files if path.suffix==".pt"]
+     owner_files = [(name,path) for name,path in private_files if path.suffix!=".pt"]
+     if tensor_files:
+-        groups.append(archive("four_modal_ndu_joint_private_tensors",tensor_files,archives,artifacts))
++        groups.append(archive("four_modal_baseline_setup_private_tensors",tensor_files,archives,artifacts))
+     if owner_files:
+-        groups.append(archive("four_modal_ndu_joint_private_state",owner_files,archives,artifacts))
++        groups.append(archive("four_modal_baseline_setup_private_state",owner_files,archives,artifacts))
+     all_artifact_bytes = sum(row["bytes"] for group in groups for row in group["parts"])
+     success = (supervisor_code==0 and supervision["passed"] and launch_error is None
+                and exit_code==0 and not timeout and scientific_passed and sources_unchanged
+                and inputs_unchanged and prerequisites_unchanged and all_artifact_bytes<=96*1024*1024)
+-    outer = dict(schema="hepta.four-modal-ndu-joint-artifact-manifest.v1",passed=success,groups=groups,
++    outer = dict(schema="hepta.four-modal-baseline-setup-artifact-manifest.v1",passed=success,groups=groups,
+         all_artifact_bytes=all_artifact_bytes,total_transport_seconds=time.perf_counter()-began,
+         original_archives_retained_in_private_work_directory=True,
+         scientific_reexecution_on_packaging_failure=False)
+-    write_json(artifacts/"four_modal_ndu_joint_artifact_manifest.json",outer)
++    write_json(artifacts/"four_modal_baseline_setup_artifact_manifest.json",outer)
+     print(json.dumps(dict(passed=success,scientific_exit_code=exit_code,
+         scientific_seconds=scientific_seconds,artifact_directory=str(artifacts),groups=groups)))
+     raise SystemExit(0 if success else 1)
+--- qualified_parent/entry.py
++++ PUBLIC_ENTRY_TEMPLATE.py
+@@ -10,7 +10,7 @@
+ 
+ def main():
+     root = Path.cwd().resolve()
+-    bootstrap = root / "four_modal_ndu_joint_ca8ebade3ce1_bootstrap_v1"
++    bootstrap = root / "four_modal_baseline_setup_ca8ebade3ce1_bootstrap_v1"
+     bootstrap.mkdir(exist_ok=False)
+     packet = zlib.decompress(base64.b64decode("__PACKET_B64__", validate=True))
+     driver = zlib.decompress(base64.b64decode("__DRIVER_B64__", validate=True))
+@@ -29,9 +29,9 @@
+         raise ValueError("explicit Python executable required")
+     command = [sys.executable, "-I", "-S", "-B", str(driver_path),
+                "--packet", str(packet_path), "--output-root", str(root)]
+-    # The provider envelope is 600 seconds. The dedicated subreaper enforces
+-    # the scientific 240-second process-tree bound and gates artifact access.
+-    # This notebook process does not become a subreaper or inspect outputs.
++    # The operator bounds this ROG envelope to 900 seconds.
++    # A versioned subreaper bounds the scientific tree to 600 seconds.
++    # This launcher does not inspect outputs or change resource limits.
+     completed = subprocess.run(command, check=False, start_new_session=True)
+     return completed.returncode
+ 
+--- qualified_parent/supervisor.py
++++ baseline_setup_supervisor_v1.py
+@@ -91,8 +91,8 @@
+             or sum(map(len,argv))>32768 or not Path(argv[0]).is_absolute()):
+         raise ValueError("bounded explicit scientific argv")
+     seconds = config["deadline_seconds"]
+-    if type(seconds) not in (int,float) or not math.isfinite(seconds) or not 0<seconds<=240:
+-        raise ValueError("scientific deadline must not exceed 240 seconds")
++    if type(seconds) not in (int,float) or not math.isfinite(seconds) or not 0<seconds<=600:
++        raise ValueError("scientific deadline must not exceed 600 seconds")
+     rows,leader,cleanup,error = [],None,None,None
+     timed_out,escaped,subreaper = False,False,False
+     began = time.perf_counter()

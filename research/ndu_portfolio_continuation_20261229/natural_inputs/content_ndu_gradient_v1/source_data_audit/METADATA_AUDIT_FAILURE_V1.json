@@ -1,0 +1,296 @@
+{
+  "original_job": {
+    "at_unix_ms": 1798581997144,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2c3d74b74-49c7-1a82d",
+    "launch_nonce": "47fe1e056af79e81bc598faf5888d4f4",
+    "log_bytes": {
+      "stderr": {
+        "seen": 351,
+        "stored": 351
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "original_private_container_inventory": [
+    {
+      "bytes": 1148663,
+      "compressed_bytes": 1148620,
+      "crc32": "2b36a31f",
+      "name": "data/fashion_subset.zip"
+    },
+    {
+      "bytes": 282357,
+      "compressed_bytes": 256456,
+      "crc32": "5455943c",
+      "name": "results/hcsn_state.pt"
+    },
+    {
+      "bytes": 3213979,
+      "compressed_bytes": 1619098,
+      "crc32": "049b776e",
+      "name": "results/hcsn_state.reconstructions.pt"
+    },
+    {
+      "bytes": 26933,
+      "compressed_bytes": 23261,
+      "crc32": "03c6f544",
+      "name": "results/hcsn_state.reload_reference.pt"
+    },
+    {
+      "bytes": 269989,
+      "compressed_bytes": 249403,
+      "crc32": "4dce44e0",
+      "name": "results/mlp.pt"
+    },
+    {
+      "bytes": 3213781,
+      "compressed_bytes": 1614876,
+      "crc32": "968b62f9",
+      "name": "results/mlp.reconstructions.pt"
+    },
+    {
+      "bytes": 26820,
+      "compressed_bytes": 23194,
+      "crc32": "64526986",
+      "name": "results/mlp.reload_reference.pt"
+    }
+  ],
+  "revision": "Use original sealed nested data/fashion_subset.zip; no data resampling, regeneration, extraction to disk or altered identity",
+  "schema": "hepta.metadata-only-locator-failure.v1",
+  "scope": "read-only audit, no model/native/data decode or scientific failure",
+  "standalone_location_observation": {
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/private-inputs/fashion-20261229-v1": {
+      "bytes": 4096,
+      "children": [
+        "PREPARE_RESULT.json",
+        "SUBSET_MANIFEST.json"
+      ],
+      "directory": true,
+      "regular": false,
+      "symlink": false
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/private-inputs/fashion-20261229-v1/fashion_subset.zip": {
+      "errno": 2,
+      "error_type": "FileNotFoundError"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/private-inputs/fsdd-20261229-v3/prepared_subset_v1/fsdd_subset.zip": {
+      "bytes": 1944999,
+      "directory": false,
+      "regular": true,
+      "symlink": false
+    },
+    "ARTIFACT_REVIEW.json": {
+      "all_scientific_child_exit_codes_zero": true,
+      "both_qualifications_passed": true,
+      "original_archives_unchanged": true,
+      "original_transport_exit_code": 1,
+      "original_transport_failure": "Private archive 4935850 bytes exceeded 4 MiB packaging assertion after science and public archive completed",
+      "private_fragments_created": 3,
+      "private_reassembled_sha256": "4013e3658c21cf8fe0aaffcfa248cee5e13375852ad555eaff37f3e803cf3e0b",
+      "public_archive": {
+        "bytes": 48668,
+        "sha256": "48d7c001e32521164f55c0419cbbd35919b8492d2254f712aa44b44814f91e6a"
+      },
+      "public_files": {
+        "RUN_RECEIPT.json": {
+          "bytes": 4998,
+          "sha256": "073fc27e2ec0a65267603bdeb02a9a8f438ff320e41d331747b297f27f384f83"
+        },
+        "logs/qualify_hcsn_state.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/qualify_hcsn_state.stdout.log": {
+          "bytes": 79,
+          "sha256": "2ad1b44598ae048aa6496563374ee03e6521e1c020c7cf71e8fc00ac74ac7a34"
+        },
+        "logs/qualify_mlp.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/qualify_mlp.stdout.log": {
+          "bytes": 72,
+          "sha256": "0172ae62ab6f1826c5d4224ee69d1172c6f0a65293b429f3e375c6c95161c9cb"
+        },
+        "logs/train.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/train.stdout.log": {
+          "bytes": 69,
+          "sha256": "448246354309dd60e577ec26af2f635c8ecfd903b1edebdc5dcae644d2ab98f6"
+        },
+        "results/AGGREGATE.json": {
+          "bytes": 33619,
+          "sha256": "56749877f6eabee65b3172a97145a60f93828201df6dc87bc4acdc6e9121fcb3"
+        },
+        "results/AGGREGATE.partial.json": {
+          "bytes": 33191,
+          "sha256": "7839a835bfe8861fda5581c9fb3d3287f6d6205ea0d8a3769d1cccddee2df9f9"
+        },
+        "results/hcsn_state.QUALIFICATION.json": {
+          "bytes": 3128,
+          "sha256": "32fd30c1f844dd015798abcff8f6d2ebd0483a6fba1117eafce5f16dd722512d"
+        },
+        "results/hcsn_state.config.json": {
+          "bytes": 1267,
+          "sha256": "15e1ea37abf65fdcc5bbb32b3e5d9a0fcb989b5845bf4f97e950f5932520c6d9"
+        },
+        "results/mlp.QUALIFICATION.json": {
+          "bytes": 2789,
+          "sha256": "8dfa987cd4dc56709ab23b937e4a68f5fc3417e0902e1c05152509ebcf9c1d32"
+        },
+        "results/mlp.config.json": {
+          "bytes": 684,
+          "sha256": "51d51aa039542d99553896348cb011e5a99e4965ede9ad9e24b4e92043002e63"
+        },
+        "source/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/EXISTING_SOURCE_RECEIPT.json": {
+          "bytes": 2021,
+          "sha256": "93733174fbaf3073a16f025e8731a4ec908998cb58b447250984eb9084e78352"
+        },
+        "source/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/FASHION_MNIST_LICENSE.txt": {
+          "bytes": 1109,
+          "sha256": "13ef4788476d292858fa60eb9a5f74aeca5c65770bc885ccaa05823a17ef7be1"
+        },
+        "source/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/IMAGE_PRE_RUN_PROTOCOL.md": {
+          "bytes": 6102,
+          "sha256": "9a181028e03b7b4a05a53916db3c0b6fb4e9ff9734a039333567ce1b94881e19"
+        },
+        "source/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/IMAGE_SOURCE_CANDIDATE.json": {
+          "bytes": 2170,
+          "sha256": "8bc0cb7cba790b460458a1371e1cbde8d75fc36735e76a5b2bbf4858b2833dfa"
+        },
+        "source/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/fashion_data.py": {
+          "bytes": 8483,
+          "sha256": "d2a1dcf81a7f7bcfe0fc8658f366b95f16719c557c44600c018730c586e21f72"
+        },
+        "source/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/image_models.py": {
+          "bytes": 5773,
+          "sha256": "69cf56194a6272859d07ff8c460075314b20516fe29ccf5694d9f36bfb9b73fa"
+        },
+        "source/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/qualify_image.py": {
+          "bytes": 7350,
+          "sha256": "08250c6b4d58e6b10657cf092fc1b782ffceb6fcf92809466cd486141f8eb166"
+        },
+        "source/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/train_image.py": {
+          "bytes": 9726,
+          "sha256": "e68e173a3a726a7a74ade156fd67a1f8b8940c354c779add60b17d13c7debdb0"
+        },
+        "source/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py": {
+          "bytes": 2994,
+          "sha256": "a2f3f7593ef6db19eb5e5da38350c163e1d6111eb28fdd8ff3ddebe044b5d699"
+        },
+        "source/science_repo/tools/hcsn/direct_stem_20261227/upstream/config.py": {
+          "bytes": 4854,
+          "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+        },
+        "source/science_repo/tools/hcsn/direct_stem_20261227/upstream/model.py": {
+          "bytes": 13012,
+          "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+        }
+      },
+      "public_review": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/image_state_actual_rog_v1/public_review",
+      "schema": "hepta.image-pilot-artifact-review.v1",
+      "scientific_elapsed_seconds": 8.549191955000424,
+      "scientific_rerun": false,
+      "scope": "Functional reconstruction/reload qualification only; all quality comparisons remain raw observations",
+      "source_changed": false,
+      "source_inputs_verified": 11,
+      "source_sha256": "ec2e35616460fcceb7656d5b637466c30ef470933f5c044214aea71dadba3711"
+    },
+    "ROG_RUN_RECEIPT.json": {
+      "child_peak_rss_kib": 331280,
+      "cpu_affinity_count": 2,
+      "cpu_only": true,
+      "elapsed_seconds": 8.837097024003015,
+      "environment": {
+        "all_passed": true,
+        "cuda_build": null,
+        "environment_modified": false,
+        "executable": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "numpy": "2.3.5",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "schema": "hepta.readonly-torch-hcsn-api-health.v1",
+        "shape": [
+          1,
+          28,
+          28
+        ],
+        "state_count": 4,
+        "threads": 2,
+        "torch": "2.9.1+cpu",
+        "training_steps": 0,
+        "upstream_model_sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+      },
+      "environment_modified": false,
+      "exit_code": 1,
+      "memory_max_bytes": 2147483648,
+      "outputs": {
+        "image_state_private_results.zip": {
+          "bytes": 4935850,
+          "is_private": true,
+          "sha256": "4013e3658c21cf8fe0aaffcfa248cee5e13375852ad555eaff37f3e803cf3e0b"
+        },
+        "image_state_public_results.zip": {
+          "bytes": 48668,
+          "is_private": false,
+          "sha256": "48d7c001e32521164f55c0419cbbd35919b8492d2254f712aa44b44814f91e6a"
+        },
+        "process.stderr.log": {
+          "bytes": 509,
+          "is_private": false,
+          "sha256": "ca8fb0a887753001612f0101c3c4ae834b62f516bbaf8d959f2460333579e756"
+        },
+        "process.stdout.log": {
+          "bytes": 978,
+          "is_private": false,
+          "sha256": "8e7411705a736dee34568d9522947a2a895afe4507341ac7f82d9ce9ddb8654a"
+        }
+      },
+      "private_inputs": {
+        "fashion_subset.zip": {
+          "bytes": 1148663,
+          "sha256": "db5c13d3e8b857dce0afca031f3d981497070391b4dc88077aabc9f363189a84"
+        }
+      },
+      "provider": "rog",
+      "schema": "hepta.frozen-image-pilot-rog-receipt.v1",
+      "science_source_unchanged": true,
+      "scientific_budget_seconds": 240,
+      "scope": "Fixed real FashionMNIST pilot 100 steps, two arms and fresh reload qualifications; all actual negative quality results retained",
+      "source_sha256": "ec2e35616460fcceb7656d5b637466c30ef470933f5c044214aea71dadba3711",
+      "threads": 2,
+      "timed_out": false,
+      "transport_timeout_seconds": 300
+    },
+    "exact_parent_fashion_children": [
+      "fashion-20261229-v1"
+    ]
+  },
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 23, in <module>\n    actual=identity(path)\n  File \"<string>\", line 10, in identity\n    raise ValueError('bounded regular source required: '+str(p))\nValueError: bounded regular source required: /home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/private-inputs/fashion-20261229-v1/fashion_subset.zip\n"
+}

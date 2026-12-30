@@ -1,0 +1,45 @@
+--- V1/implicit_ndu.py
++++ V2/implicit_ndu.py
+@@ -4,6 +4,7 @@
+ """
+ from dataclasses import dataclass, field
+ import math
++from fractions import Fraction
+ import torch
+ from torch.autograd.function import once_differentiable
+ 
+@@ -22,12 +23,14 @@
+                   self.bound, self.rate_bound)
+         if any(type(v) is not float or not math.isfinite(v) for v in values):
+             raise ValueError("profile requires finite Python floats")
++        exact = tuple(Fraction.from_float(v) for v in values)
++        delta, rho, lam, beta, bound, rate_bound = exact
+         if not (0.001 <= self.delta <= 4.0 and
+                 0.0 <= self.lam < self.rho <= 1.0 and
+-                self.rho - self.lam >= 1e-6 and
++                rho - lam >= Fraction(1, 1000000) and
+                 0.001 <= self.bound <= 4.0 and
+-                0.0 <= self.beta and self.beta * self.bound <= 1.0 and
+-                0.0 <= self.rate_bound <= (self.rho - self.lam) * self.bound):
++                0.0 <= self.beta and beta * bound <= 1 and
++                0 <= rate_bound <= (rho - lam) * bound):
+             raise ValueError("unsupported invariant monotone profile")
+ 
+ 
+@@ -124,12 +127,14 @@
+             tangent = (y - 0.5 * profile.beta * (y - mean).square() / scale) / denominator
+             logits = p * (tangent - torch.sum(p * tangent))
+             rate = profile.delta / denominator
++            gradients = (upstream * continuation, upstream * logits, upstream * rate)
++            if any(not bool(torch.isfinite(item).all()) for item in gradients):
++                raise ArithmeticError("non-finite input gradient")
+             if row is not None:
+                 row.update(status="SUCCEEDED", atoms=y.numel(),
+                            continuation_mass=float(continuation.sum()),
+                            logit_gradient_sum=float(logits.sum()))
+-            return (upstream * continuation, upstream * logits,
+-                    upstream * rate, None, None)
++            return (*gradients, None, None)
+         except Exception as error:
+             if row is not None:
+                 row.update(status="FAILED", error_type=type(error).__name__)

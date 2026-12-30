@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.root-initial-content-source-review.v1",
+  "decision": "SOURCE_APPROVED_FOR_FROZEN_TRANSPORT_REVIEW",
+  "scientific_execution_authorized_by_this_record": false,
+  "source_candidate_sha256": "0dd762c2017bdfe281a78679eba0f9558fdd9865f8f7a28e354c54a0acf900e6",
+  "source_freeze_sha256": "aed7c763ffbbbb589bd2f47b21e57e364820daacc30a810ed628b611b2e9dcbb",
+  "source_files": 24,
+  "source_bytes": 206273,
+  "source_locations_sha256": "00227ef1ff15be8e9875aea5847127b479bdbb44e5879ded5e59c7e99fb5f1e0",
+  "root_complete_source_reads": [
+    [
+      "qualify_initial_state.py",
+      "50423ae569fd4e5ec1afd328c528050ed741f1b1012190da23b28ec4e5339e0d"
+    ],
+    [
+      "initial_dependencies.py",
+      "1766ea7271265e19d5dad57f485bacf5d30c1c2f37897cfe3234c0496288ec8c"
+    ],
+    [
+      "initial_negative_cases.py",
+      "eee3cc70d1301c4e7f6ae76aa8b51556fac94935b2672eba0d358958081af736"
+    ],
+    [
+      "initial_meter.py",
+      "6207bff7c171617fb4aba0ccde4d251db75e99fc16910ff1aa8e9495335bcbd8"
+    ],
+    [
+      "PRE_RUN_PROTOCOL_V1_ZH.md",
+      "6079aa11cfa00825da0299b2fdc1c42c28973720ad58d6cec66f7a0bee4642f7"
+    ]
+  ],
+  "peer_common_gradient_baseline_sha256": "98f6cc461af3ceb9a7d4ee5787224b2a04d21a2405aca273d47992390f6d211f",
+  "prior_root_conditioner_sha256": "f2364067c57d806326a9888c8ce4f90132c8659c2d8cec668d65653bd9c513a9",
+  "prior_root_modal_adapter_sha256": "d0a3a26b0b3e54759f9ae72d67fa1c484f54d096d60a4ecfdb1b0670e28a9f8c",
+  "prerequisite_manifest_sha256": "0ed4941568edf99639dafaf68200aee9430bd53dbe8681d71a1e6cff4cc67215",
+  "input_bindings_sha256": "0c1c93c378337ca0e916e5164a2663bde7f1e82168dd92718b15208f68a76209",
+  "checks": [
+    {
+      "area": "nominal_entry",
+      "finding": "Exact evidence-helper bytes are checked before import; complete 24-file source freeze and canonical root are checked before model construction."
+    },
+    {
+      "area": "prerequisites",
+      "finding": "Existing six scalar records and completed 28-forward, 994-check and 3331-check content evidence are pinned and read without replay."
+    },
+    {
+      "area": "actual_decoder",
+      "finding": "The closed pre-execution R1 compares the actual Sequential argument with 2*latent-1; original decoder and latent-only data route remain unchanged."
+    },
+    {
+      "area": "fixed_inventory",
+      "finding": "Two modalities and two learned modes retain the fixed 54 full forwards, 35 refusals, 14 autograd traversals, 54 scalar forwards and four scalar backwards; no optimizer/native call."
+    },
+    {
+      "area": "weak_signals",
+      "finding": "All predeclared finite-difference endpoints continue after a weak diagnostic; unresolved terminal signal makes the final gate fail with full evidence retained."
+    },
+    {
+      "area": "refusals",
+      "finding": "Root independently read all 35 refusal definitions and restoration/meter observation paths; expected wrapper-only entries are seven image and ten speech."
+    },
+    {
+      "area": "meter",
+      "finding": "Hooks observe actual model/adapter entries, original stem/projection/decoder and real Linear heads; completed Linear MACs do not claim nonlinear, backward, host or unknown failed-kernel costs."
+    },
+    {
+      "area": "restoration",
+      "finding": "Parameter perturbations restore in finally; complete input/source/prerequisite/RNG and parameter-buffer guards precede a successful receipt."
+    },
+    {
+      "area": "privacy",
+      "finding": "Original inputs, outputs, intermediate state and derivative tensors stay private; public artifacts contain scalar diagnostics and identities."
+    },
+    {
+      "area": "transport_remaining",
+      "finding": "A frozen supervision and artifact plan must retain weak/failing runs and verify actual resource enforcement. Raw source bytes fit 256 KiB, but serialized provider acceptance is not inferred."
+    }
+  ],
+  "expected_execution": {
+    "model_forwards": 54,
+    "autograd_grad_calls": 14,
+    "negative_interfaces": 35,
+    "implicit_forward_calls": 54,
+    "implicit_backward_calls": 4,
+    "scalar_iterations": 4320,
+    "training_updates": 0,
+    "native_calls": 0,
+    "actual_counts_not_yet_observed": true
+  },
+  "scope": "Source qualification of two separate existing training batch4 laws. No new heldout quality, shared multimodal semantics, training success or global network optimum follows.",
+  "review_execution": {
+    "candidate_imports": 0,
+    "models": 0,
+    "backwards": 0,
+    "roots": 0,
+    "optimizer_steps": 0
+  }
+}

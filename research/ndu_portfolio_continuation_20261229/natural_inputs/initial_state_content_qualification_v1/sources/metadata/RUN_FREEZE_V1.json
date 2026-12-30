@@ -1,0 +1,530 @@
+{
+  "archive_original_group_count": 19,
+  "artifact_io_only_after_supervisor_ECHILD": true,
+  "automatic_scientific_retry": false,
+  "byte_part_size": 2097152,
+  "cloud_scientific_execution_count": 0,
+  "content_originals": {
+    "content_public_review": {
+      "bytes": 9421,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/content_ndu_gradient_actual_review_v1/INDEPENDENT_REVIEW_V1.json",
+      "sha256": "ccf1d7cce26fd2de8bd044dbc9fabd8255140d8f26ea07a1be7bae9df19008ae"
+    },
+    "content_qualification": {
+      "bytes": 67358,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/content_ndu_gradient_actual_rog_v1/public_review/results/QUALIFICATION.json",
+      "sha256": "f353c465399270c6466348a18eb3d23d6b2f5fd6516d7ffd5155e5ffc49c5dc9"
+    },
+    "content_run": {
+      "bytes": 21190,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/content_ndu_gradient_actual_rog_v1/public_review/RUN_RECEIPT.json",
+      "sha256": "a7d8f4e98ad393cfa5c55276eb7eadaf9c7ab4aa9aeb46080a294bd6121e9d13"
+    },
+    "content_tensor_review": {
+      "bytes": 288539,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/content_ndu_gradient_tensor_audit_v1/results/REVIEW.json",
+      "sha256": "8287be695944970d501e69701384667410c8d5679c266d4806d799251d4ae9e2"
+    }
+  },
+  "delivery_manifest": "initial_gradient_work/artifacts/initial_gradient_artifact_manifest.json",
+  "expected_counts": {
+    "actual_forward_counts": {
+      "completed_block_events": 20160,
+      "completed_dense_macs": 192657408,
+      "completed_output_tensor_bytes": 4322304,
+      "decoder_entries": 54,
+      "full_forward_completed": 54,
+      "full_forward_entries": 71,
+      "head_entries": 52,
+      "input_projection_entries": 106,
+      "stem_entries": 54
+    },
+    "autograd_grad_calls": 14,
+    "counts_match": true,
+    "implicit_backward_calls": 4,
+    "implicit_forward_calls": 54,
+    "initial_head_training_updates": 0,
+    "initializer_parameter_perturbations": 32,
+    "local_direction_checks": 16,
+    "model_forwards": 54,
+    "native_calls": 0,
+    "negative_interface_checks": 35,
+    "original_model_parameter_perturbations": 0,
+    "scalar_iterations": 4320,
+    "terminal_direction_checks": 16,
+    "training_updates": 0
+  },
+  "expected_cuda_version": null,
+  "expected_private_tensor_names": [
+    "image.ORIGINAL_MODEL.pt",
+    "image.legacy.ORIGINAL_HEAD.pt",
+    "image.learned.ORIGINAL_HEAD.pt",
+    "image.DIRECTIONS.pt",
+    "image.TRAIN_BATCH.pt",
+    "speech.ORIGINAL_MODEL.pt",
+    "speech.legacy.ORIGINAL_HEAD.pt",
+    "speech.learned.ORIGINAL_HEAD.pt",
+    "speech.DIRECTIONS.pt",
+    "speech.TRAIN_BATCH.pt",
+    "image.original.pt",
+    "image.legacy_stream.pt",
+    "image.legacy_only_base.pt",
+    "image.legacy_only_changed.pt",
+    "image.legacy_only.INPUT_LOCAL_GRADIENT.pt",
+    "speech.original.pt",
+    "speech.legacy_stream.pt",
+    "speech.legacy_only_base.pt",
+    "speech.legacy_only_changed.pt",
+    "speech.legacy_only.INPUT_LOCAL_GRADIENT.pt",
+    "image.RESTORED_MODEL.pt",
+    "image.legacy.FINAL_HEAD.pt",
+    "image.learned.FINAL_HEAD.pt",
+    "speech.RESTORED_MODEL.pt",
+    "speech.legacy.FINAL_HEAD.pt",
+    "speech.learned.FINAL_HEAD.pt",
+    "image.initial_only.AD.head.pt",
+    "image.initial_only.AD.model.pt",
+    "image.initial_only.AD.paths.pt",
+    "speech.initial_only.AD.head.pt",
+    "speech.initial_only.AD.model.pt",
+    "speech.initial_only.AD.paths.pt",
+    "image.initial_only.CHAIN.head.pt",
+    "image.initial_only.CHAIN.model.pt",
+    "speech.initial_only.CHAIN.head.pt",
+    "speech.initial_only.CHAIN.model.pt",
+    "image.initial_only.LOCAL.head.pt",
+    "image.initial_only.LOCAL.paths.pt",
+    "speech.initial_only.LOCAL.head.pt",
+    "speech.initial_only.LOCAL.paths.pt",
+    "image.initial_only.RESTORED_HEAD.pt",
+    "image.initial_only.restored.pt",
+    "speech.initial_only.RESTORED_HEAD.pt",
+    "speech.initial_only.restored.pt",
+    "image.initial_only.base.pt",
+    "image.initial_only.row_reverse.pt",
+    "speech.initial_only.base.pt",
+    "speech.initial_only.valid_sign_flip.pt",
+    "speech.initial_only.padding_only.pt",
+    "image.initial_only.fd_0_0_plus.pt",
+    "image.initial_only.fd_0_0_minus.pt",
+    "image.initial_only.fd_0_1_plus.pt",
+    "image.initial_only.fd_0_1_minus.pt",
+    "speech.initial_only.fd_0_0_plus.pt",
+    "speech.initial_only.fd_0_0_minus.pt",
+    "speech.initial_only.fd_0_1_plus.pt",
+    "speech.initial_only.fd_0_1_minus.pt",
+    "image.initial_only.fd_1_0_plus.pt",
+    "image.initial_only.fd_1_0_minus.pt",
+    "image.initial_only.fd_1_1_plus.pt",
+    "image.initial_only.fd_1_1_minus.pt",
+    "speech.initial_only.fd_1_0_plus.pt",
+    "speech.initial_only.fd_1_0_minus.pt",
+    "speech.initial_only.fd_1_1_plus.pt",
+    "speech.initial_only.fd_1_1_minus.pt",
+    "image.initial_and_stream.AD.head.pt",
+    "image.initial_and_stream.AD.model.pt",
+    "image.initial_and_stream.AD.paths.pt",
+    "speech.initial_and_stream.AD.head.pt",
+    "speech.initial_and_stream.AD.model.pt",
+    "speech.initial_and_stream.AD.paths.pt",
+    "image.initial_and_stream.CHAIN.head.pt",
+    "image.initial_and_stream.CHAIN.model.pt",
+    "speech.initial_and_stream.CHAIN.head.pt",
+    "speech.initial_and_stream.CHAIN.model.pt",
+    "image.initial_and_stream.LOCAL.head.pt",
+    "image.initial_and_stream.LOCAL.paths.pt",
+    "speech.initial_and_stream.LOCAL.head.pt",
+    "speech.initial_and_stream.LOCAL.paths.pt",
+    "image.initial_and_stream.RESTORED_HEAD.pt",
+    "image.initial_and_stream.restored.pt",
+    "speech.initial_and_stream.RESTORED_HEAD.pt",
+    "speech.initial_and_stream.restored.pt",
+    "image.initial_and_stream.base.pt",
+    "image.initial_and_stream.row_reverse.pt",
+    "speech.initial_and_stream.base.pt",
+    "speech.initial_and_stream.valid_sign_flip.pt",
+    "speech.initial_and_stream.padding_only.pt",
+    "image.initial_and_stream.fd_0_0_plus.pt",
+    "image.initial_and_stream.fd_0_0_minus.pt",
+    "image.initial_and_stream.fd_0_1_plus.pt",
+    "image.initial_and_stream.fd_0_1_minus.pt",
+    "speech.initial_and_stream.fd_0_0_plus.pt",
+    "speech.initial_and_stream.fd_0_0_minus.pt",
+    "speech.initial_and_stream.fd_0_1_plus.pt",
+    "speech.initial_and_stream.fd_0_1_minus.pt",
+    "image.initial_and_stream.fd_1_0_plus.pt",
+    "image.initial_and_stream.fd_1_0_minus.pt",
+    "image.initial_and_stream.fd_1_1_plus.pt",
+    "image.initial_and_stream.fd_1_1_minus.pt",
+    "speech.initial_and_stream.fd_1_0_plus.pt",
+    "speech.initial_and_stream.fd_1_0_minus.pt",
+    "speech.initial_and_stream.fd_1_1_plus.pt",
+    "speech.initial_and_stream.fd_1_1_minus.pt"
+  ],
+  "expected_public_results": [
+    "SOURCE_BEFORE.json",
+    "SOURCE_AFTER.json",
+    "ACTUAL_DEPENDENCIES_BEFORE.json",
+    "ACTUAL_DEPENDENCIES_AFTER.json",
+    "ENVIRONMENT.json",
+    "INPUT_BEFORE.json",
+    "INPUT_AFTER.json",
+    "FORWARD_METER.json",
+    "IMPLICIT_TRACE.json",
+    "QUALIFICATION.json",
+    "ENTRY_RECEIPT.json",
+    "PARTIAL.jsonl",
+    "image.QUALIFICATION.json",
+    "image.LEGACY_CONTROLS.json",
+    "image.initial_only.BASE_GRADIENTS.json",
+    "image.initial_only.QUALIFICATION.json",
+    "image.initial_and_stream.BASE_GRADIENTS.json",
+    "image.initial_and_stream.QUALIFICATION.json",
+    "speech.QUALIFICATION.json",
+    "speech.LEGACY_CONTROLS.json",
+    "speech.initial_only.BASE_GRADIENTS.json",
+    "speech.initial_only.QUALIFICATION.json",
+    "speech.initial_and_stream.BASE_GRADIENTS.json",
+    "speech.initial_and_stream.QUALIFICATION.json"
+  ],
+  "expected_torch_version": "2.9.1+cpu",
+  "extra_inputs_are_four_previously_public_JSON_not_new_samples": true,
+  "formal_input_count": 12,
+  "fresh_official_environment_evidence": {
+    "ENVIRONMENT_COMPATIBILITY_V1.json": {
+      "bytes": 1145,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_cloud_environment_v1/observed_public/ENVIRONMENT_COMPATIBILITY_V1.json",
+      "sha256": "04d1b40f976da5d39d8025fce659faaeeaa29d369f25974a914727fc42078b8d"
+    },
+    "INITIAL_ENVIRONMENT.json": {
+      "bytes": 2819,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_cloud_environment_v1/observed_public/INITIAL_ENVIRONMENT.json",
+      "sha256": "8d8c705b701c88f9bebd1c3063b4878a8175c8e2f4a422ace0b8bf23603f5b83"
+    },
+    "PUBLIC_LIFECYCLE_V1.json": {
+      "bytes": 7200,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_cloud_environment_v1/observed_public/PUBLIC_LIFECYCLE_V1.json",
+      "sha256": "1de959ea025afccc833cb807d4d56feef3f47d60b22dd0e72be20d2217124213"
+    }
+  },
+  "input_copy_receipt": {
+    "bytes": 10214,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_bundle_v1/ORIGINAL_INPUT_IDENTITIES.json",
+    "sha256": "91dab5e403e052e0df90bb9cc46be84280e604605360a7b80f99c28e092d95dc"
+  },
+  "inputs": {
+    "INPUT_MANIFEST.json": {
+      "bytes": 4665,
+      "sha256": "3e555ab3b57b123e918a5c1f2b06b1c407fbe97aec383adddc525f208dc08b6b"
+    },
+    "content_public_review.json": {
+      "bytes": 9421,
+      "sha256": "ccf1d7cce26fd2de8bd044dbc9fabd8255140d8f26ea07a1be7bae9df19008ae"
+    },
+    "content_qualification.json": {
+      "bytes": 67358,
+      "sha256": "f353c465399270c6466348a18eb3d23d6b2f5fd6516d7ffd5155e5ffc49c5dc9"
+    },
+    "content_run.json": {
+      "bytes": 21190,
+      "sha256": "a7d8f4e98ad393cfa5c55276eb7eadaf9c7ab4aa9aeb46080a294bd6121e9d13"
+    },
+    "content_tensor_review.json": {
+      "bytes": 288539,
+      "sha256": "8287be695944970d501e69701384667410c8d5679c266d4806d799251d4ae9e2"
+    },
+    "image.batch.u8": {
+      "bytes": 3136,
+      "sha256": "75cced877dd34e780edf7e6b4250720a84a016f8cfed07ce1c707d1aedc86e4c"
+    },
+    "image.config.json": {
+      "bytes": 1267,
+      "sha256": "15e1ea37abf65fdcc5bbb32b3e5d9a0fcb989b5845bf4f97e950f5932520c6d9"
+    },
+    "image.pt": {
+      "bytes": 282357,
+      "sha256": "d15731bcec16ef98f802b2a0f996966b5b7064917d1a5113c723ac5710c73185"
+    },
+    "speech.batch.s16le": {
+      "bytes": 32768,
+      "sha256": "a19f284632e02a8626a27e651ee28578e6554252958882acde147a8c09b15362"
+    },
+    "speech.config.json": {
+      "bytes": 1388,
+      "sha256": "d066de8b22d6d6865e252a40343853c46ca3a5cdaab3f860814af934181bb5a1"
+    },
+    "speech.pt": {
+      "bytes": 1148085,
+      "sha256": "3ec3adad97fc8c462ba53115d631481f27079d483b7c2a8a9ef5589d4deee018"
+    },
+    "speech.valid.u32le": {
+      "bytes": 16,
+      "sha256": "6f6194fecb2841ca17bea965e572143c93ec4339675c4fd3841bd697a1e4cdad"
+    }
+  },
+  "model_input_count": 8,
+  "old_38_tensor_inventory_not_reused": true,
+  "optional_public_results": [
+    "FAILURE.json"
+  ],
+  "original_ZIPs_retained_outside_delivery_directory": true,
+  "original_actual_dependencies": {
+    "bytes": 1584,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_content_qualification_source_v1/ACTUAL_DEPENDENCIES_V1.json",
+    "sha256": "0ed4941568edf99639dafaf68200aee9430bd53dbe8681d71a1e6cff4cc67215"
+  },
+  "original_input_binding": {
+    "bytes": 2476,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_content_qualification_source_v1/INPUT_BINDINGS_V1.json",
+    "sha256": "0c1c93c378337ca0e916e5164a2663bde7f1e82168dd92718b15208f68a76209"
+  },
+  "original_model_input_directory": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/private-inputs/content-ndu-batch4-20261229-v1",
+  "original_scalar_manifest": {
+    "bytes": 1936,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/content_ndu_gradient_qualification_source_v1/ACTUAL_DEPENDENCIES_V1.json",
+    "sha256": "2dd342d1af1f69d319b0c69cc6d2c296afe29096e1b59cbb922141e59bf0c8a9"
+  },
+  "original_scientific_sources_or_models_modified": false,
+  "part_count_determined_from_actual_byte_sizes_not_additional_scientific_jobs": true,
+  "partial_failure_outputs_retained": true,
+  "private_groups": {
+    "final_models": [
+      "image.RESTORED_MODEL.pt",
+      "image.legacy.FINAL_HEAD.pt",
+      "image.learned.FINAL_HEAD.pt",
+      "speech.RESTORED_MODEL.pt",
+      "speech.legacy.FINAL_HEAD.pt",
+      "speech.learned.FINAL_HEAD.pt"
+    ],
+    "initial_and_stream_ad": [
+      "image.initial_and_stream.AD.head.pt",
+      "image.initial_and_stream.AD.model.pt",
+      "image.initial_and_stream.AD.paths.pt",
+      "speech.initial_and_stream.AD.head.pt",
+      "speech.initial_and_stream.AD.model.pt",
+      "speech.initial_and_stream.AD.paths.pt"
+    ],
+    "initial_and_stream_base_and_interventions": [
+      "image.initial_and_stream.base.pt",
+      "image.initial_and_stream.row_reverse.pt",
+      "speech.initial_and_stream.base.pt",
+      "speech.initial_and_stream.valid_sign_flip.pt",
+      "speech.initial_and_stream.padding_only.pt"
+    ],
+    "initial_and_stream_chain": [
+      "image.initial_and_stream.CHAIN.head.pt",
+      "image.initial_and_stream.CHAIN.model.pt",
+      "speech.initial_and_stream.CHAIN.head.pt",
+      "speech.initial_and_stream.CHAIN.model.pt"
+    ],
+    "initial_and_stream_fd_0": [
+      "image.initial_and_stream.fd_0_0_plus.pt",
+      "image.initial_and_stream.fd_0_0_minus.pt",
+      "image.initial_and_stream.fd_0_1_plus.pt",
+      "image.initial_and_stream.fd_0_1_minus.pt",
+      "speech.initial_and_stream.fd_0_0_plus.pt",
+      "speech.initial_and_stream.fd_0_0_minus.pt",
+      "speech.initial_and_stream.fd_0_1_plus.pt",
+      "speech.initial_and_stream.fd_0_1_minus.pt"
+    ],
+    "initial_and_stream_fd_1": [
+      "image.initial_and_stream.fd_1_0_plus.pt",
+      "image.initial_and_stream.fd_1_0_minus.pt",
+      "image.initial_and_stream.fd_1_1_plus.pt",
+      "image.initial_and_stream.fd_1_1_minus.pt",
+      "speech.initial_and_stream.fd_1_0_plus.pt",
+      "speech.initial_and_stream.fd_1_0_minus.pt",
+      "speech.initial_and_stream.fd_1_1_plus.pt",
+      "speech.initial_and_stream.fd_1_1_minus.pt"
+    ],
+    "initial_and_stream_local": [
+      "image.initial_and_stream.LOCAL.head.pt",
+      "image.initial_and_stream.LOCAL.paths.pt",
+      "speech.initial_and_stream.LOCAL.head.pt",
+      "speech.initial_and_stream.LOCAL.paths.pt"
+    ],
+    "initial_and_stream_restored": [
+      "image.initial_and_stream.RESTORED_HEAD.pt",
+      "image.initial_and_stream.restored.pt",
+      "speech.initial_and_stream.RESTORED_HEAD.pt",
+      "speech.initial_and_stream.restored.pt"
+    ],
+    "initial_only_ad": [
+      "image.initial_only.AD.head.pt",
+      "image.initial_only.AD.model.pt",
+      "image.initial_only.AD.paths.pt",
+      "speech.initial_only.AD.head.pt",
+      "speech.initial_only.AD.model.pt",
+      "speech.initial_only.AD.paths.pt"
+    ],
+    "initial_only_base_and_interventions": [
+      "image.initial_only.base.pt",
+      "image.initial_only.row_reverse.pt",
+      "speech.initial_only.base.pt",
+      "speech.initial_only.valid_sign_flip.pt",
+      "speech.initial_only.padding_only.pt"
+    ],
+    "initial_only_chain": [
+      "image.initial_only.CHAIN.head.pt",
+      "image.initial_only.CHAIN.model.pt",
+      "speech.initial_only.CHAIN.head.pt",
+      "speech.initial_only.CHAIN.model.pt"
+    ],
+    "initial_only_fd_0": [
+      "image.initial_only.fd_0_0_plus.pt",
+      "image.initial_only.fd_0_0_minus.pt",
+      "image.initial_only.fd_0_1_plus.pt",
+      "image.initial_only.fd_0_1_minus.pt",
+      "speech.initial_only.fd_0_0_plus.pt",
+      "speech.initial_only.fd_0_0_minus.pt",
+      "speech.initial_only.fd_0_1_plus.pt",
+      "speech.initial_only.fd_0_1_minus.pt"
+    ],
+    "initial_only_fd_1": [
+      "image.initial_only.fd_1_0_plus.pt",
+      "image.initial_only.fd_1_0_minus.pt",
+      "image.initial_only.fd_1_1_plus.pt",
+      "image.initial_only.fd_1_1_minus.pt",
+      "speech.initial_only.fd_1_0_plus.pt",
+      "speech.initial_only.fd_1_0_minus.pt",
+      "speech.initial_only.fd_1_1_plus.pt",
+      "speech.initial_only.fd_1_1_minus.pt"
+    ],
+    "initial_only_local": [
+      "image.initial_only.LOCAL.head.pt",
+      "image.initial_only.LOCAL.paths.pt",
+      "speech.initial_only.LOCAL.head.pt",
+      "speech.initial_only.LOCAL.paths.pt"
+    ],
+    "initial_only_restored": [
+      "image.initial_only.RESTORED_HEAD.pt",
+      "image.initial_only.restored.pt",
+      "speech.initial_only.RESTORED_HEAD.pt",
+      "speech.initial_only.restored.pt"
+    ],
+    "legacy": [
+      "image.original.pt",
+      "image.legacy_stream.pt",
+      "image.legacy_only_base.pt",
+      "image.legacy_only_changed.pt",
+      "image.legacy_only.INPUT_LOCAL_GRADIENT.pt",
+      "speech.original.pt",
+      "speech.legacy_stream.pt",
+      "speech.legacy_only_base.pt",
+      "speech.legacy_only_changed.pt",
+      "speech.legacy_only.INPUT_LOCAL_GRADIENT.pt"
+    ],
+    "originals": [
+      "image.ORIGINAL_MODEL.pt",
+      "image.legacy.ORIGINAL_HEAD.pt",
+      "image.learned.ORIGINAL_HEAD.pt",
+      "image.DIRECTIONS.pt",
+      "image.TRAIN_BATCH.pt",
+      "speech.ORIGINAL_MODEL.pt",
+      "speech.legacy.ORIGINAL_HEAD.pt",
+      "speech.learned.ORIGINAL_HEAD.pt",
+      "speech.DIRECTIONS.pt",
+      "speech.TRAIN_BATCH.pt"
+    ]
+  },
+  "private_tensor_count": 104,
+  "resources": {
+    "H_requested_memory_bytes": 2147483648,
+    "H_timeout_seconds": 600,
+    "aggregate_cap_needs_actual_independent_observation": true,
+    "aggregate_cap_required": false,
+    "cpu_affinity": 1,
+    "internal_seconds": 180,
+    "interop_threads": 1,
+    "per_process_as_bytes": 17179869184,
+    "scientific_tree_seconds": 240,
+    "torch_threads": 1
+  },
+  "scalar_originals": {
+    "implicit_environment": {
+      "bytes": 2106,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/implicit_autograd_qualification_actual_rog_v3/public_review/results/ENVIRONMENT.json",
+      "sha256": "292aac786e46a9339296cfdbb2588c531deb7fea17bd4c68bd6fb7980a5b1cef"
+    },
+    "implicit_gates": {
+      "bytes": 246,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/implicit_autograd_qualification_actual_rog_v3/public_review/results/GATES.json",
+      "sha256": "3be8f7f4bee518531ec4f513a4d8c580d1c6827661a831d10a313cb32713bcd3"
+    },
+    "implicit_independent_review": {
+      "bytes": 6179,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/general_solver_reviews_v1/implicit_autograd_actual_v3/REVIEW.json",
+      "sha256": "39a30bc3fce097e018e400b47a02313e35bdf4fbae133f2b1239e780bf4f4b72"
+    },
+    "implicit_qualification": {
+      "bytes": 191377,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/implicit_autograd_qualification_actual_rog_v3/public_review/results/QUALIFICATION.json",
+      "sha256": "b580de4e265756a287c263e58bf8a8599ccf1e3bb7c4550acae0c0e8e5d1c3b4"
+    },
+    "implicit_run": {
+      "bytes": 7245,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/implicit_autograd_qualification_actual_rog_v3/public_review/RUN_RECEIPT.json",
+      "sha256": "c3571021019a4d99f84dcf6e011f45f1df64c49692f4ec746e752209a675bb0b"
+    },
+    "implicit_source_freeze": {
+      "bytes": 928,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/ndu_implicit_autograd_qualification_source_v3/SOURCE_FREEZE_V3.json",
+      "sha256": "05897b266551f644742b2bd8fa36ef3d8cc7d8363d1f8b6f117c04183f12b6da"
+    }
+  },
+  "schema": "hepta.initial-content-run-freeze.v1",
+  "scientific_candidate": {
+    "bytes": 5395,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_content_qualification_source_v1/QUALIFICATION_CANDIDATE_V1.json",
+    "sha256": "0dd762c2017bdfe281a78679eba0f9558fdd9865f8f7a28e354c54a0acf900e6"
+  },
+  "scientific_execution_attempts_allowed": 1,
+  "scientific_freeze": {
+    "bytes": 6124,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_content_qualification_source_v1/SOURCE_FREEZE_V1.json",
+    "sha256": "aed7c763ffbbbb589bd2f47b21e57e364820daacc30a810ed628b611b2e9dcbb"
+  },
+  "selected_route": "ROG after owned official observer completed and released with incompatible Torch2.14.1+cpu",
+  "single_delivery_cap_bytes": 4194304,
+  "source_locations": {
+    "bytes": 10260,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_content_qualification_source_v1/SOURCE_LOCATIONS_V1.json",
+    "sha256": "00227ef1ff15be8e9875aea5847127b479bdbb44e5879ded5e59c7e99fb5f1e0"
+  },
+  "source_only_builder": {
+    "bytes": 15321,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_gradient_transport_source_v1/BUILD_BUNDLE_V1.py",
+    "sha256": "2f501b8405d5c87425a20aa2de07803e217429b65a6c45d15a24e7fcb74a5245"
+  },
+  "status": "FROZEN_PENDING_ROOT_TRANSPORT_REVIEW",
+  "total_delivery_cap_bytes": 100663296,
+  "transport_sources": {
+    "PUBLIC_ENTRY_TEMPLATE.py": {
+      "bytes": 948,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_gradient_transport_source_v1/PUBLIC_ENTRY_TEMPLATE.py",
+      "sha256": "d31629ff730d2dc2a632db34546f4429dfc3e660e09cd396f3fee36661284851"
+    },
+    "TRANSPORT_DRIVER.py": {
+      "bytes": 18310,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_gradient_transport_source_v1/TRANSPORT_DRIVER.py",
+      "sha256": "6f0902ce539d0f34322dfd94b40f7a13c1e479c7777d3d2899fb0b9988e0b24a"
+    },
+    "TRANSPORT_PROTOCOL_V1_ZH.md": {
+      "bytes": 4712,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_gradient_transport_source_v1/TRANSPORT_PROTOCOL_V1_ZH.md",
+      "sha256": "5e8dc780c224f2e4b66faa0f830b34f7b514945f047aab4ab2b2215bcc24e2f2"
+    },
+    "completion_control_supervisor_v1.py": {
+      "bytes": 7348,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_gradient_transport_source_v1/completion_control_supervisor_v1.py",
+      "sha256": "ff8dcce924dcb68d73e586d6c1f66b09059407e494f6e37f8f8a95b8fb81d403"
+    },
+    "transport_io.py": {
+      "bytes": 10904,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_gradient_transport_source_v1/transport_io.py",
+      "sha256": "2bf47dedebd1878c5175ed9f1184728f3dd807d68cc7846b4e72ee5046450602"
+    }
+  },
+  "two_level_execution_manifests_change_paths_only": true,
+  "weak_signal_exit1_preserves_full_results_and_scientific_passed_false": true
+}

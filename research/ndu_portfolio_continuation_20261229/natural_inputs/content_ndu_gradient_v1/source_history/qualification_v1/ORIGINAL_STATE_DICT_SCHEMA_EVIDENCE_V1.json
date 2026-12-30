@@ -1,0 +1,30 @@
+{
+  "checkpoint_deserialized": false,
+  "config_wrapper": "schema/model/checkpoint/subset_sha256/seed/selected_step",
+  "image_save_statement": "checkpoint = save_tensors(output / (kind + \".pt\"), model.state_dict())",
+  "qualified_expected_tensor_count": 22,
+  "reviewed_source_files": [
+    {
+      "bytes": 1267,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_ndu_tail_calls4_actual_rog_v1/four_modal_ndu_tail_calls4_work/private_inputs/old/image.config.json",
+      "sha256": "15e1ea37abf65fdcc5bbb32b3e5d9a0fcb989b5845bf4f97e950f5932520c6d9"
+    },
+    {
+      "bytes": 1388,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_ndu_tail_calls4_actual_rog_v1/four_modal_ndu_tail_calls4_work/private_inputs/old/speech.config.json",
+      "sha256": "d066de8b22d6d6865e252a40343853c46ca3a5cdaab3f860814af934181bb5a1"
+    },
+    {
+      "bytes": 9726,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/image_state_actual_rog_v1/public_review/source/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/train_image.py",
+      "sha256": "e68e173a3a726a7a74ade156fd67a1f8b8940c354c779add60b17d13c7debdb0"
+    },
+    {
+      "bytes": 10983,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/speech_state_actual_rog_v2/public_review/source/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/train_speech.py",
+      "sha256": "a84297b984982faef0979377909730f8c252194cc950b4473db627e213a32d8d"
+    }
+  ],
+  "schema": "hepta.content-gradient-original-state-schema.v1",
+  "speech_save_statement": "checkpoint = save_tensors(output/(kind+\".pt\"), model.state_dict())"
+}

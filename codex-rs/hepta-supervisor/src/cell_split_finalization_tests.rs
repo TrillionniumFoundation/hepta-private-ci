@@ -126,6 +126,7 @@ fn file(root: &tempfile::TempDir) -> File {
         .read(true)
         .write(true)
         .create(true)
+        .truncate(/*truncate*/ false)
         .open(root.path().join("writer-handoff.log"))
         .expect("journal file")
 }

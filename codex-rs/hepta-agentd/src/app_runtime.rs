@@ -140,7 +140,7 @@ pub(crate) async fn run_app_server_with_provider(
     runtime_options.borrowed_provider_auth_store = borrowed_provider_auth_store;
     let result = match socket {
         AppServerSocket::Bind => {
-            codex_app_server::run_main_with_transport_options(
+            Box::pin(codex_app_server::run_main_with_transport_options(
                 arg0_paths,
                 config_overrides,
                 LoaderOverrides::default(),
@@ -150,7 +150,7 @@ pub(crate) async fn run_app_server_with_provider(
                 SessionSource::Custom("hepta-agentd".to_string()),
                 AppServerWebsocketAuthSettings::default(),
                 runtime_options,
-            )
+            ))
             .await
         }
         #[cfg(target_os = "linux")]
@@ -159,7 +159,7 @@ pub(crate) async fn run_app_server_with_provider(
                 .map_err(std::io::Error::other)?;
             let listener =
                 codex_app_server::InheritedControlSocket::from_inherited(socket, socket_path)?;
-            codex_app_server::run_main_with_inherited_unix_listener(
+            Box::pin(codex_app_server::run_main_with_inherited_unix_listener(
                 codex_app_server::AppServerLaunchOptions {
                     arg0_paths,
                     cli_config_overrides: config_overrides,
@@ -171,7 +171,7 @@ pub(crate) async fn run_app_server_with_provider(
                     runtime_options,
                 },
                 listener,
-            )
+            ))
             .await
         }
     };

@@ -522,6 +522,75 @@ QUALIFICATION_SOURCE_SHA256 = {
     ): "509ec9da0701d14ea623b7c4617e8326769235c18c0187809974d8144b282e47",
     # Preserve original COCO caption spellings and their per-caption text digests.
     "qa/stem-bakeoff/coco_caption_sample_v1.json": "bdcd27245d5435820ddd6ef305b42bdeca236e4411839f1d209d314547567b23",
+    # Preserve inspected records, source captures, and upstream attributions.
+    # Exact bytes remain required; these entries grant no execution credit.
+    (
+        "research/cell_system_review_20261229/ARCHITECTURE_AND_RSI.md"
+    ): "fc4eb961e4fb00cdd734efef81f70be9b05061b7e2caaf47b200b08a4356a914",
+    (
+        "research/cell_system_review_20261229/continuation_7ecbb/"
+        "genesis_validation/v1/PROCESS_REQUEST.json"
+    ): "9f6900576de9aed3d268f90dc7fe69289f22bf9166a09a3f95eefe21e454407e",
+    (
+        "research/cell_system_review_20261229/continuation_7ecbb/"
+        "genesis_validation/v2/PROCESS_REQUEST.json"
+    ): "6bb14bb40766747f4ea755220de4b7013f2bbc1f2ebe9c483f15b8af4356974d",
+    (
+        "research/cell_system_review_20261229/continuation_7ecbb/"
+        "temporal_tau1_native/figures/temporal_tau1_feedback.pdf"
+    ): "b9b1c5842f00cf9ca632ee0f0083c39f7a7637e1ebf341920a7fe65899b4c5a6",
+    (
+        "research/cell_system_review_20261229/continuation_7ecbb/"
+        "temporal_tau1_native/sharp/check_sharp_supplement.py"
+    ): "ccd896322477d4a238a7fadaffbfccaa381a2d10e7a50b4df7696cb594fe1a25",
+    (
+        "research/cell_system_review_20261229/continuation_7ecbb/"
+        "temporal_tau1_native/sharp/SUPPLEMENTARY_ANALYSIS_PLAN.md"
+    ): "db45cd68192887befb2e218f1a02879e0c749017dd1083c07f0d149debde2ad3",
+    (
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/"
+        "forward_process_interface_v1/transport_v1/source.py"
+    ): "5574a9e7bafd07882ec2b4400161b60b41108533d53c15c17e00fa16008c2fcb",
+    (
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/"
+        "four_modal_joint_v1/actual_colab_v1/sources/research/"
+        "ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/"
+        "qualification_negatives.py"
+    ): "4c8647dbce07e65a6b63e80c09c9f571e937e97ac73ad441ffe42b6cc619c14f",
+    (
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/"
+        "four_modal_ndu_joint_v1/frozen_repo/research/"
+        "ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/"
+        "qualification_negatives.py"
+    ): "4c8647dbce07e65a6b63e80c09c9f571e937e97ac73ad441ffe42b6cc619c14f",
+    (
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/"
+        "speech_reconstruction/UPSTREAM_README.md"
+    ): "523de3cafa0f54707a0ab2760a2d32b640ccfe834a081d7d35c894f1fb6d79f5",
+    (
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/"
+        "video_prediction/ATTRIBUTION.md"
+    ): "c1df8fdd0bc5ffb453972e650990537c2bee240e120aab7ce7c4f70dda13f4fc",
+    (
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/"
+        "video_prediction/UPSTREAM_README.md"
+    ): "a99c97a7c801aae2722f18d503baaffaa073c4161138bccbc8d76429f9c0f0a7",
+    (
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/"
+        "video_source_inventory/fetch_davis_directory.py"
+    ): "2995a501ec90e0d5c8952d9be85bf057133c673d615ba9ba3836851c7a05090b",
+    (
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/"
+        "four_modal_baseline_setup_v1/frozen_repo/research/"
+        "ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/"
+        "qualification_negatives.py"
+    ): "4c8647dbce07e65a6b63e80c09c9f571e937e97ac73ad441ffe42b6cc619c14f",
+    (
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/"
+        "four_modal_ndu_tail_calls4_v1/frozen_repo/research/"
+        "ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/"
+        "qualification_negatives.py"
+    ): "4c8647dbce07e65a6b63e80c09c9f571e937e97ac73ad441ffe42b6cc619c14f",
 }
 
 

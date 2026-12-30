@@ -246,7 +246,7 @@ fn distinct_process_load_changes_prediction_and_rolls_back_without_retraining() 
         let observed = stdout
             .lines()
             .find(|line| line.starts_with("tabular-observation:"))
-            .expect("observed prediction");
+            .unwrap_or_else(|| panic!("observed prediction missing from child stdout: {stdout:?}"));
         let pid: u32 = observed
             .split(':')
             .nth(1)

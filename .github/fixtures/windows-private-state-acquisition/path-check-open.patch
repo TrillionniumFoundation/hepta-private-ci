@@ -3,7 +3,7 @@ diff --git a/codex-rs/utils/path-utils/src/private_state_windows_directory.rs b/
 +++ b/codex-rs/utils/path-utils/src/private_state_windows_directory.rs
 @@ -27 +26,0 @@
 -use windows_sys::Win32::System::Kernel::OBJ_DONT_REPARSE;
-@@ -104,0 +104,11 @@
+@@ -119,0 +119,11 @@
 +    use std::os::windows::fs::MetadataExt;
 +
 +    for ancestor in std::path::absolute(root)?.ancestors() {
@@ -15,6 +15,6 @@ diff --git a/codex-rs/utils/path-utils/src/private_state_windows_directory.rs b/
 +            return Err(unsafe_state("private state ancestry contains a reparse point"));
 +        }
 +    }
-@@ -130 +140 @@
+@@ -145 +155 @@
 -            attributes: OBJ_CASE_INSENSITIVE as u32 | OBJ_DONT_REPARSE as u32,
 +            attributes: OBJ_CASE_INSENSITIVE as u32,
