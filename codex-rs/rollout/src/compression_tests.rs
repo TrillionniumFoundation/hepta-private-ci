@@ -782,3 +782,66 @@ fn set_old_mtime(path: &std::path::Path) -> anyhow::Result<()> {
         .set_times(times)?;
     Ok(())
 }
+
+#[tokio::test]
+async fn worker_skips_cold_live_recorder_and_retains_later_appends() -> anyhow::Result<()> {
+    let home = TempDir::new()?;
+    let config = RolloutConfig {
+        codex_home: home.path().to_path_buf(),
+        sqlite: codex_state::SqliteConfig::new_for_testing(home.path().abs()),
+        cwd: home.path().to_path_buf(),
+        model_provider_id: "test-provider".to_string(),
+        generate_memories: true,
+    };
+    let fixture_id = 27;
+    let uuid = Uuid::from_u128(fixture_id);
+    let thread_id = ThreadId::from_string(&uuid.to_string())?;
+    let path = rollout_path(home.path(), "2025-01-03T12-00-00", uuid);
+    write_rollout(&path, thread_id, "before resume")?;
+    set_old_mtime(&path)?;
+    let original = fs::read(&path)?;
+    let modified = fs::metadata(&path)?.modified()?;
+    let (mut expected, _, _) = RolloutRecorder::load_rollout_items(&path).await?;
+    let recorder =
+        RolloutRecorder::new(&config, RolloutRecorderParams::resume(path.clone())).await?;
+    assert_eq!(fs::metadata(&path)?.modified()?, modified);
+
+    // The real writer has opened a cold file before the real worker starts.
+    worker::run(home.path().to_path_buf()).await?;
+    assert_eq!(fs::read(&path)?, original);
+    assert!(!compressed_rollout_path(&path).exists());
+
+    // Legacy metadata callers append directly after persisting a live recorder.
+    // A lifetime exclusive writer lease would deadlock this existing path.
+    let mut metadata = read_session_meta_line(&path).await?;
+    metadata.meta.memory_mode = Some("disabled".to_string());
+    let metadata_item = RolloutItem::SessionMeta(metadata);
+    tokio::time::timeout(
+        Duration::from_secs(/*secs*/ 5),
+        append_rollout_item_to_path(&path, &metadata_item),
+    )
+    .await??;
+    expected.push(metadata_item);
+    let item = RolloutItem::EventMsg(EventMsg::UserMessage(UserMessageEvent {
+        message: "after compression was skipped".to_string(),
+        ..Default::default()
+    }));
+    recorder.record_canonical_items(std::slice::from_ref(&item)).await?;
+    recorder.flush().await?;
+    expected.push(item);
+    recorder.shutdown().await?;
+    drop(recorder);
+
+    // Once the writer finishes, a later normal worker may compress every item.
+    set_old_mtime(&path)?;
+    fs::remove_file(home.path().join(".tmp").join("rollout-compression.lock"))?;
+    worker::run(home.path().to_path_buf()).await?;
+    assert!(!path.exists());
+    assert!(compressed_rollout_path(&path).exists());
+    let (actual, actual_id, parse_errors) = RolloutRecorder::load_rollout_items(&path).await?;
+    assert_eq!(
+        (actual_id, parse_errors, serde_json::to_value(actual)?),
+        (Some(thread_id), 0, serde_json::to_value(expected)?)
+    );
+    Ok(())
+}

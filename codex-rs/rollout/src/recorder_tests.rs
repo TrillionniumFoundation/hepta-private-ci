@@ -929,7 +929,7 @@ async fn writer_state_retries_write_error_before_reporting_flush_success() -> st
     let read_only_file = std::fs::OpenOptions::new().read(true).open(&rollout_path)?;
     let mut state = RolloutWriterState {
         writer: Some(JsonlWriter {
-            file: tokio::fs::File::from_std(read_only_file),
+            file: AppendFile::new(read_only_file, RolloutFileLease::shared(&rollout_path)?),
         }),
         deferred_creation: false,
         pending_items: Vec::new(),

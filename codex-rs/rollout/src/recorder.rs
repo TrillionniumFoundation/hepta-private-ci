@@ -25,7 +25,6 @@ use time::OffsetDateTime;
 use time::format_description::FormatItem;
 use time::format_description::well_known::Rfc3339;
 use time::macros::format_description;
-use tokio::io::AsyncWriteExt;
 use tokio::sync::mpsc;
 use tokio::sync::mpsc::Sender;
 use tokio::sync::oneshot;
@@ -38,6 +37,8 @@ use tracing::warn;
 use super::ARCHIVED_SESSIONS_SUBDIR;
 use super::SESSIONS_SUBDIR;
 use super::compression;
+use super::file_access::AppendFile;
+use super::file_access::RolloutFileLease;
 use super::list::Cursor;
 use super::list::SortDirection;
 use super::list::ThreadItem;
@@ -917,9 +918,9 @@ impl RolloutRecorder {
         // future will yield, which is fine – we only need to ensure we do not
         // perform *blocking* I/O on the caller's thread.
         let (tx, rx) = mpsc::channel::<RolloutCmd>(256);
-        // Spawn a Tokio task that owns the file handle and performs async
-        // writes. Using `tokio::fs::File` keeps everything on the async I/O
-        // driver instead of blocking the runtime.
+        // The writer owns the append handle. Each blocking I/O operation also
+        // owns its lease, so cancelling an async waiter cannot expose an
+        // in-flight write to compression.
         let writer_task = Arc::new(RolloutWriterTask::new());
         let writer_task_for_spawn = Arc::clone(&writer_task);
         let rollout_path_for_spawn = rollout_path.clone();
@@ -1628,9 +1629,10 @@ fn precompute_new_rollout_path(
     Ok((path, timestamp))
 }
 
-fn open_log_file(path: &Path) -> std::io::Result<File> {
-    let refresh_modified_time = !compression::plain_rollout_path(path).try_exists()?;
-    let path = compression::materialize_rollout_for_append_blocking(path)?;
+fn open_log_file(path: &Path) -> std::io::Result<AppendFile> {
+    let lease = RolloutFileLease::shared(path)?;
+    let refresh_modified_time = !lease.plain_path().try_exists()?;
+    let path = compression::materialize_rollout_for_append_blocking(&lease)?;
     let Some(parent) = path.parent() else {
         return Err(IoError::other(format!(
             "rollout path has no parent: {}",
@@ -1647,7 +1649,7 @@ fn open_log_file(path: &Path) -> std::io::Result<File> {
         file.set_times(std::fs::FileTimes::new().set_modified(std::time::SystemTime::now()))?;
     }
     ensure_rollout_is_newline_terminated(&mut file)?;
-    Ok(file)
+    Ok(AppendFile::new(file, lease))
 }
 
 /// Mutable state owned by the background rollout writer.
@@ -1750,10 +1752,11 @@ impl RolloutWriterState {
             return Ok(());
         }
 
-        let file = open_log_file(self.rollout_path.as_path())?;
-        self.writer = Some(JsonlWriter {
-            file: tokio::fs::File::from_std(file),
-        });
+        let path = self.rollout_path.clone();
+        let file = tokio::task::spawn_blocking(move || open_log_file(path.as_path()))
+            .await
+            .map_err(IoError::other)??;
+        self.writer = Some(JsonlWriter { file });
         self.deferred_creation = false;
         Ok(())
     }
@@ -1895,26 +1898,25 @@ pub async fn append_rollout_item_to_path(
 
 async fn open_rollout_for_append(
     path: &Path,
-) -> std::io::Result<(PathBuf, tokio::fs::File, RolloutOrdinalState)> {
-    let refresh_modified_time =
-        !tokio::fs::try_exists(compression::plain_rollout_path(path)).await?;
-    let path = compression::materialize_rollout_for_append(path).await?;
-    let path_for_open = path.clone();
-    let (file, ordinal_state) = tokio::task::spawn_blocking(move || {
+) -> std::io::Result<(PathBuf, AppendFile, RolloutOrdinalState)> {
+    let path = path.to_path_buf();
+    tokio::task::spawn_blocking(move || {
+        let lease = RolloutFileLease::shared(path.as_path())?;
+        let refresh_modified_time = !lease.plain_path().try_exists()?;
+        let path = compression::materialize_rollout_for_append_blocking(&lease)?;
         let mut file = File::options()
             .read(true)
             .append(true)
-            .open(path_for_open.as_path())?;
+            .open(path.as_path())?;
         if refresh_modified_time {
             file.set_times(std::fs::FileTimes::new().set_modified(std::time::SystemTime::now()))?;
         }
         ensure_rollout_is_newline_terminated(&mut file)?;
-        let ordinal_state = ordinal_state_for_rollout(&mut file, path_for_open.as_path())?;
-        Ok::<_, std::io::Error>((file, ordinal_state))
+        let ordinal_state = ordinal_state_for_rollout(&mut file, path.as_path())?;
+        Ok((path, AppendFile::new(file, lease), ordinal_state))
     })
     .await
-    .map_err(IoError::other)??;
-    Ok((path, tokio::fs::File::from_std(file), ordinal_state))
+    .map_err(IoError::other)?
 }
 
 fn ensure_rollout_is_newline_terminated(file: &mut File) -> std::io::Result<()> {
@@ -1933,7 +1935,7 @@ fn ensure_rollout_is_newline_terminated(file: &mut File) -> std::io::Result<()> 
 }
 
 struct JsonlWriter {
-    file: tokio::fs::File,
+    file: AppendFile,
 }
 
 #[derive(serde::Serialize)]
@@ -1968,9 +1970,7 @@ impl JsonlWriter {
     async fn write_line(&mut self, item: &impl serde::Serialize) -> std::io::Result<()> {
         let mut json = serde_json::to_string(item)?;
         json.push('\n');
-        self.file.write_all(json.as_bytes()).await?;
-        self.file.flush().await?;
-        Ok(())
+        self.file.write_line(json.into_bytes()).await
     }
 }
 

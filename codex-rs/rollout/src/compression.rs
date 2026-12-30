@@ -10,6 +10,8 @@ use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
 
+use crate::file_access::RolloutFileLease;
+
 #[cfg(unix)]
 use std::os::unix::fs::OpenOptionsExt;
 #[cfg(unix)]
@@ -64,14 +66,19 @@ pub(crate) fn compressed_rollout_path(path: &Path) -> PathBuf {
 /// Materializes a compressed rollout back to plain `.jsonl` for async append paths.
 pub(crate) async fn materialize_rollout_for_append(path: &Path) -> io::Result<PathBuf> {
     let path = path.to_path_buf();
-    tokio::task::spawn_blocking(move || materialize_rollout_for_append_blocking(path.as_path()))
+    tokio::task::spawn_blocking(move || {
+        let lease = RolloutFileLease::shared(path.as_path())?;
+        materialize_rollout_for_append_blocking(&lease)
+    })
         .await
         .map_err(io::Error::other)?
 }
 
 /// Materializes a compressed rollout back to plain `.jsonl` for blocking append paths.
-pub(crate) fn materialize_rollout_for_append_blocking(path: &Path) -> io::Result<PathBuf> {
-    let plain_path = plain_rollout_path(path);
+pub(crate) fn materialize_rollout_for_append_blocking(
+    lease: &RolloutFileLease,
+) -> io::Result<PathBuf> {
+    let plain_path = lease.plain_path().to_path_buf();
     if plain_path.exists() {
         metrics::materialize("plain_exists");
         return Ok(plain_path);
@@ -536,6 +543,7 @@ mod worker {
         SkippedNotCold,
         SkippedChanged,
         SkippedAlreadyCompressed,
+        SkippedInUse,
     }
 
     impl CompressionOutcome {
@@ -545,6 +553,7 @@ mod worker {
                 CompressionOutcome::SkippedNotCold => "skipped_not_cold",
                 CompressionOutcome::SkippedChanged => "skipped_changed",
                 CompressionOutcome::SkippedAlreadyCompressed => "skipped_already_compressed",
+                CompressionOutcome::SkippedInUse => "skipped_in_use",
             }
         }
     }
@@ -599,7 +608,8 @@ mod worker {
                     }
                     CompressionOutcome::SkippedNotCold
                     | CompressionOutcome::SkippedChanged
-                    | CompressionOutcome::SkippedAlreadyCompressed => {
+                    | CompressionOutcome::SkippedAlreadyCompressed
+                    | CompressionOutcome::SkippedInUse => {
                         stats.skipped = stats.skipped.saturating_add(1);
                     }
                 }
@@ -630,6 +640,13 @@ mod worker {
     }
 
     fn compress_rollout_if_cold_blocking(path: &Path) -> io::Result<CompressionMeasurement> {
+        let Some(_lease) = super::RolloutFileLease::try_exclusive(path)? else {
+            return Ok(CompressionMeasurement::new(
+                CompressionOutcome::SkippedInUse,
+                /*source_bytes*/ None,
+                /*compressed_bytes*/ None,
+            ));
+        };
         let before = match cold_file_state(path)? {
             ColdFileState::Cold(state) => state,
             ColdFileState::NotCold(state) => {

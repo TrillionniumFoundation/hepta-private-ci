@@ -9,6 +9,7 @@ use serde_json::Value;
 pub(crate) mod compression;
 pub(crate) mod config;
 pub(crate) mod list;
+mod file_access;
 mod maintenance;
 pub(crate) mod metadata;
 mod model_context;
