@@ -1,0 +1,93 @@
+{
+ "schema": "hepta.optical-transfer.protocol.v1",
+ "pins": {
+  "mnist_replay/geometry.py": "a4f7ce7c89464565450f264626bf1166f2946850a5140ba4c0d1786f67b57793",
+  "sensor_tiers/onescan.py": "5a9204300d9b0af365fa64cb3a9d69fa3160af07070d3d8f3c2b0e8ea5d9b0ff",
+  "mnist_replay/replay.py": "a176dff2b17190f9ef299dfd47d6ee6e9f448c0a0a49add2c9863ee9b843cb63",
+  "mnist_replay/compare.py": "f9b2e426e237f54cfe3cb548c0e81fa59e504844c1771f302ce04b3efcac6680",
+  "sensor_tiers/selective.py": "3245864c5fb9bc2927b5c353a7e18d3798bc6331b64a5547c248c7e999f28faf",
+  "sensor_tiers/BANK.json": "dfdffc15c1cecb07df6a7a4e93cc2619d9b28aa49b892cdb43c03555322cdf6c",
+  "sensor_tiers/bank.py": "05ec8a856762218e974e1dff49c8d78c6a57be034cc3171d503e6d0f609ee84d",
+  "qmnist-test-labels-idx2-int.gz": "9fbcbe594c3766fdf4f0b15c5165dc0d1e57ac604e01422608bb72c906030d06",
+  "qmnist-test-images-idx3-ubyte.gz": "43fc22bf7498b8fc98de98369d72f752d0deabc280a43a7bcc364ab19e57b375",
+  "knowledge_distill/compress.py": "84391dc1c2e2d1d297c65b44ddb8d696b36ab8dedf179ddf6cba1737c41f0fbf",
+  "knowledge_distill/LOCK.json": "17a93ec55ffdb3a55d7091f4dd1e7c0c9ada1a9e6434a5eeebd896cef47ee133",
+  "knowledge_distill/readout.py": "6adde61b06d7826ab0e3dee686808d4e9ac282684c4050261d31d996ec6ba6e8",
+  "knowledge_stem/WEIGHTS.json": "224b575342696dc9e5855e40869e12f908c2dfe243d56da19df83d94385ef5fb",
+  "knowledge_stem/direct.py": "c97494319f6197538c55c6b77d989a81e19f427b5fb58a19688ced9712562718"
+ },
+ "USPS": {
+  "rows": 2007,
+  "counts": [
+   359,
+   264,
+   198,
+   166,
+   200,
+   160,
+   170,
+   147,
+   166,
+   177
+  ],
+  "url": "https://hastie.su.domains/ElemStatLearn/datasets/zip.test.gz",
+  "sha256": "8dacc3c6e136af6c3488de9e5113a7daf140c8c2f1f0b61c54ee02f03f1a962f",
+  "fallback_url": "https://raw.githubusercontent.com/cran/ElemStatLearn/253e54016d004ac67879b594311651be3debbed4/data/zip.test.RData",
+  "fallback_md5": "213610705fb453b9dfe916a02f6c7be6"
+ },
+ "QMNIST": {
+  "rows": 2000,
+  "start": 10000,
+  "stop": 12000
+ },
+ "fronts": [
+  "whole",
+  "height"
+ ],
+ "models": [
+  "four_Q24",
+  "full_Q24",
+  "identity",
+  "0.1B",
+  "0.5B",
+  "1B"
+ ],
+ "comparisons": [
+  [
+   "four_Q24",
+   "full_Q24"
+  ],
+  [
+   "full_Q24",
+   "identity"
+  ],
+  [
+   "identity",
+   "0.1B"
+  ],
+  [
+   "0.1B",
+   "0.5B"
+  ],
+  [
+   "0.5B",
+   "1B"
+  ],
+  [
+   "identity",
+   "0.5B"
+  ],
+  [
+   "identity",
+   "1B"
+  ],
+  [
+   "four_Q24",
+   "1B"
+  ],
+  [
+   "full_Q24",
+   "1B"
+  ]
+ ]
+}
