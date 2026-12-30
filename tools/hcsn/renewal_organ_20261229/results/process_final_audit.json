@@ -1,0 +1,98 @@
+{
+ "checks": {
+  "coupling": {
+   "live/alternate post up": false,
+   "live/isolated post up": false,
+   "live/isolated terminal hold": false,
+   "live/isolated trajectory hold": false,
+   "live/relayed post up": false
+  },
+  "donor": {
+   "window/delayed post up": false,
+   "window/local post up": false,
+   "window/owner named_location up": true,
+   "window/owner post up": false,
+   "window/owner terminal hold": false,
+   "window/owner trajectory hold": false,
+   "window/shuffle post up": false
+  },
+  "local": {
+   "guarded/bare post up": true,
+   "guarded/causal post up": true,
+   "guarded/online changed_event up": false,
+   "guarded/online named_location up": true,
+   "guarded/online post up": false
+  },
+  "local_retention": {
+   "guarded/online post retain": false
+  },
+  "oldonline": {
+   "online/causal post up": true,
+   "online/short post up": false
+  },
+  "paragraph": {
+   "live/blend post up": true,
+   "live/initial post up": true,
+   "live/policy changed_event up": false,
+   "live/policy named_location up": false,
+   "live/policy post up": true,
+   "live/retrieval post up": true,
+   "live/selfedit post up": true,
+   "live/short post up": false
+  },
+  "paragraph_retention": {
+   "live/policy post retain": false,
+   "live/seed post retain": false
+  },
+  "prefix": {
+   "causal_live/causal post up": true,
+   "causal_live/guarded post up": true,
+   "causal_live/short post up": true
+  },
+  "prefix_retention": {
+   "causal_live/short post retain": false
+  },
+  "previous": {
+   "policy/blend post up": true,
+   "policy/retrieval post up": true,
+   "policy/seed changed_event up": true,
+   "policy/seed named_location up": true,
+   "policy/seed post up": true,
+   "policy/selfedit post up": true,
+   "policy/short post up": false
+  },
+  "previous_retention": {
+   "policy/seed post retain": false
+  },
+  "self": {
+   "selfedit/greedy post up": false,
+   "selfedit/seed changed_event up": true,
+   "selfedit/seed named_location up": true,
+   "selfedit/seed post up": false
+  },
+  "self_retention": {
+   "selfedit/seed post retain": false
+  }
+ },
+ "code": "bb55046fb33e564081fb3273f8e286dbb56dd278cd2160252a8d76f97b74a6bf",
+ "identity": true,
+ "new_model_conditions": false,
+ "pair_checks": 1122,
+ "passed": {
+  "coupling": false,
+  "donor": false,
+  "local": false,
+  "local_retention": false,
+  "oldonline": false,
+  "paragraph": false,
+  "paragraph_retention": false,
+  "prefix": true,
+  "prefix_retention": false,
+  "previous": false,
+  "previous_retention": false,
+  "self": false,
+  "self_retention": false
+ },
+ "seal": "f354e5302162ce66e79011acd235ca337946c3e839b658282fbf569753df708a",
+ "unique_predictions": 37
+}

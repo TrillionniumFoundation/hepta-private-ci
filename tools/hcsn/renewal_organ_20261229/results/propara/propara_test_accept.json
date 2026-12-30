@@ -1,0 +1,357 @@
+{
+ "checks": {
+  "causal": {
+   "counts": {
+    "causal_live/causal/post": {
+     "pass_": true,
+     "source": 165
+    },
+    "causal_live/guarded/post": {
+     "pass_": true,
+     "source": 44
+    },
+    "causal_live/short/post": {
+     "pass_": true,
+     "source": 2
+    }
+   },
+   "mode": "positive",
+   "pass_": true
+  },
+  "causal_keep": {
+   "counts": {
+    "causal_live/short/post": {
+     "pass_": false,
+     "source": 4
+    }
+   },
+   "mode": "zero_loss",
+   "pass_": false
+  },
+  "context_diagnostic": {
+   "counts": {
+    "context/policy/post": {
+     "pass_": false,
+     "source": -48
+    },
+    "context/selfedit/post": {
+     "pass_": true,
+     "source": 125
+    }
+   },
+   "mode": "positive",
+   "pass_": false
+  },
+  "legacy_online": {
+   "counts": {
+    "online/causal/post": {
+     "pass_": true,
+     "source": 163
+    },
+    "online/short/post": {
+     "pass_": false,
+     "source": 0
+    }
+   },
+   "mode": "positive",
+   "pass_": false
+  },
+  "legacy_policy": {
+   "counts": {
+    "policy/blend/post": {
+     "pass_": true,
+     "source": 6
+    },
+    "policy/retrieval/post": {
+     "pass_": true,
+     "source": 38
+    },
+    "policy/seed/post": {
+     "pass_": true,
+     "source": 2
+    },
+    "policy/selfedit/post": {
+     "pass_": true,
+     "source": 173
+    },
+    "policy/short/post": {
+     "pass_": false,
+     "source": -24
+    }
+   },
+   "mode": "positive",
+   "pass_": false
+  },
+  "legacy_policy_aux": {
+   "counts": {
+    "policy/seed/changed_event": {
+     "pass_": true,
+     "source": 25
+    },
+    "policy/seed/named_location": {
+     "pass_": true,
+     "source": 42
+    }
+   },
+   "mode": "positive",
+   "pass_": true
+  },
+  "legacy_policy_keep": {
+   "counts": {
+    "policy/seed/post": {
+     "pass_": false,
+     "source": 56
+    }
+   },
+   "mode": "zero_loss",
+   "pass_": false
+  },
+  "legacy_self": {
+   "counts": {
+    "selfedit/greedy/post": {
+     "pass_": false,
+     "source": -158
+    },
+    "selfedit/seed/post": {
+     "pass_": false,
+     "source": -171
+    }
+   },
+   "mode": "positive",
+   "pass_": false
+  },
+  "legacy_self_aux": {
+   "counts": {
+    "selfedit/seed/changed_event": {
+     "pass_": true,
+     "source": 3
+    },
+    "selfedit/seed/named_location": {
+     "pass_": true,
+     "source": 68
+    }
+   },
+   "mode": "positive",
+   "pass_": true
+  },
+  "legacy_self_keep": {
+   "counts": {
+    "selfedit/seed/post": {
+     "pass_": false,
+     "source": 317
+    }
+   },
+   "mode": "zero_loss",
+   "pass_": false
+  },
+  "live": {
+   "counts": {
+    "live/blend/post": {
+     "pass_": true,
+     "source": 30
+    },
+    "live/initial/post": {
+     "pass_": true,
+     "source": 73
+    },
+    "live/policy/post": {
+     "pass_": true,
+     "source": 24
+    },
+    "live/retrieval/post": {
+     "pass_": true,
+     "source": 62
+    },
+    "live/selfedit/post": {
+     "pass_": true,
+     "source": 197
+    },
+    "live/short/post": {
+     "pass_": false,
+     "source": 0
+    }
+   },
+   "mode": "positive",
+   "pass_": false
+  },
+  "live_aux": {
+   "counts": {
+    "live/policy/changed_event": {
+     "pass_": false,
+     "source": 0
+    },
+    "live/policy/named_location": {
+     "pass_": false,
+     "source": -7
+    }
+   },
+   "mode": "positive",
+   "pass_": false
+  },
+  "live_external": {
+   "counts": {
+    "live/alternate/post": {
+     "pass_": false,
+     "source": 0
+    },
+    "live/isolated/post": {
+     "pass_": false,
+     "source": -4
+    },
+    "live/relayed/post": {
+     "pass_": false,
+     "source": 0
+    }
+   },
+   "mode": "positive",
+   "pass_": false
+  },
+  "live_keep": {
+   "counts": {
+    "live/policy/post": {
+     "pass_": false,
+     "source": 52
+    },
+    "live/seed/post": {
+     "pass_": false,
+     "source": 57
+    }
+   },
+   "mode": "zero_loss",
+   "pass_": false
+  },
+  "live_nonloss": {
+   "counts": {
+    "live/isolated/terminal": {
+     "pass_": false,
+     "source": -2
+    },
+    "live/isolated/trajectory": {
+     "pass_": false,
+     "source": -1
+    }
+   },
+   "mode": "nonnegative",
+   "pass_": false
+  },
+  "proposal": {
+   "counts": {
+    "guarded/bare/post": {
+     "pass_": true,
+     "source": 18
+    },
+    "guarded/causal/post": {
+     "pass_": true,
+     "source": 121
+    },
+    "guarded/online/post": {
+     "pass_": false,
+     "source": -42
+    }
+   },
+   "mode": "positive",
+   "pass_": false
+  },
+  "proposal_aux": {
+   "counts": {
+    "guarded/online/changed_event": {
+     "pass_": false,
+     "source": -3
+    },
+    "guarded/online/named_location": {
+     "pass_": true,
+     "source": 17
+    }
+   },
+   "mode": "positive",
+   "pass_": false
+  },
+  "proposal_keep": {
+   "counts": {
+    "guarded/online/post": {
+     "pass_": false,
+     "source": 59
+    }
+   },
+   "mode": "zero_loss",
+   "pass_": false
+  },
+  "window": {
+   "counts": {
+    "window/delayed/post": {
+     "pass_": false,
+     "source": -4
+    },
+    "window/local/post": {
+     "pass_": false,
+     "source": -5
+    },
+    "window/owner/post": {
+     "pass_": false,
+     "source": -5
+    },
+    "window/shuffle/post": {
+     "pass_": false,
+     "source": -4
+    }
+   },
+   "mode": "positive",
+   "pass_": false
+  },
+  "window_location": {
+   "counts": {
+    "window/owner/named_location": {
+     "pass_": true,
+     "source": 1
+    }
+   },
+   "mode": "positive",
+   "pass_": true
+  },
+  "window_nonloss": {
+   "counts": {
+    "window/owner/terminal": {
+     "pass_": false,
+     "source": -1
+    },
+    "window/owner/trajectory": {
+     "pass_": false,
+     "source": -1
+    }
+   },
+   "mode": "nonnegative",
+   "pass_": false
+  }
+ },
+ "forecast_revision": "0fbb7bcd796819fa72fb13a384d1da38caa705be",
+ "joint": false,
+ "plan_revision": "b57b09b89caf91262af85965eca045bf2c82ea4d",
+ "rechecked": {
+  "additional_files": [
+   "eventfield.hepta",
+   "eventfield_build.py",
+   "process_test.py"
+  ],
+  "groups": 119,
+  "paired_scores": 1122,
+  "prior_cross": 33,
+  "records": 1483,
+  "scores": 714,
+  "source": "receipt for prefix checks, not rerun",
+  "source_files_attested": 29,
+  "triples": 7
+ },
+ "required_equivalences": {
+  "directguard/guarded": true,
+  "directlive/live": true,
+  "host/policy": true,
+  "muted/short": true,
+  "online/short": true
+ },
+ "sections": {
+  "2": false,
+  "3": false,
+  "4": false,
+  "5": true
+ }
+}
