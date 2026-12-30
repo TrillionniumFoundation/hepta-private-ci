@@ -1,0 +1,218 @@
+{
+  "differences": {
+    "1B": {
+      "heads": {
+        "absolute_max": 5.960464477539063e-08,
+        "elements": 392,
+        "unequal": 6
+      },
+      "hidden": {
+        "absolute_max": 1.1920928955078125e-07,
+        "elements": 35840,
+        "unequal": 372
+      },
+      "state": {
+        "absolute_max": 1.1920928955078125e-07,
+        "elements": 389120,
+        "unequal": 14440
+      }
+    }
+  },
+  "export": true,
+  "inputs": [
+    2,
+    7,
+    32
+  ],
+  "optimization_steps": 0,
+  "profiles": {
+    "v1": {
+      "cross_profile_rejected": true,
+      "cuda": null,
+      "extended_duration": {
+        "torch.float32": {
+          "duration": 1024.0,
+          "nonfinite": [
+            "g",
+            "rb"
+          ]
+        },
+        "torch.float64": {
+          "duration": 8192.0,
+          "nonfinite": [
+            "g",
+            "rb"
+          ]
+        }
+      },
+      "hia": {
+        "cpu_rng_unchanged": true,
+        "device": "cpu",
+        "results": {
+          "torch.float32": {
+            "coefficient_adjustment": "floor only; no clamp or projection; exact native guards retained",
+            "coefficient_max_error": 6.267209673449514e-08,
+            "explicit_preparation_roundoff_budget": 1.1920928955078125e-07,
+            "native_upstream_sequential_state_max_error": 2.980232238769531e-07,
+            "points": 77,
+            "raw_coefficient_budget_overshoot": 2.9802322387695312e-08,
+            "raw_coefficient_overbox_rows": 1
+          },
+          "torch.float64": {
+            "coefficient_adjustment": "floor only; no clamp or projection; exact native guards retained",
+            "coefficient_max_error": 1.1102230246251565e-16,
+            "explicit_preparation_roundoff_budget": 0.0,
+            "native_upstream_sequential_state_max_error": 3.8596588486372596e-07,
+            "points": 77,
+            "raw_coefficient_budget_overshoot": 0.0,
+            "raw_coefficient_overbox_rows": 0
+          }
+        },
+        "scope": "pinned coefficient preparation and sequential scan; no dense-network native claim",
+        "source_sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+        "torch_version": "2.9.1+cpu"
+      },
+      "hia_calls": 308,
+      "model": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+      "numpy": "2.3.5",
+      "profiles": {
+        "1B": {
+          "assigned": 996692508,
+          "assigned_payload": "49986656caf60561710823f0b4edc949bce865823887c17985b8af8a45f9e48f",
+          "boundary_sha": "43e020b2ad1262d88ab70dbba85b709231e57e445fef50081bf7c48a69cb383b",
+          "continuation_max_abs": {
+            "heads": 5.960464477539063e-08,
+            "hidden": 5.960464477539063e-08,
+            "state": 2.384185791015625e-07
+          },
+          "export_max_abs": {
+            "heads": 0.0,
+            "hidden": 0.0,
+            "state": 0.0
+          },
+          "export_nodes": 8804,
+          "exported_parameters": 996692508,
+          "heads": [
+            "ACT",
+            "CTRL",
+            "LEARN",
+            "MEM",
+            "PERC",
+            "PRED",
+            "VERIFY"
+          ],
+          "output_sha": {
+            "heads": "a99e3e58f7c85c952d1456528f70103510736234b7c462b353363c6715b8aa7b",
+            "hidden": "cc5635dd77c02b75894ab7a48de74edd5359542bfeeb40aeeef199206c8ae73e",
+            "state": "a9bada3820a727742c0880abf40fdd4dd1c166d082d267548b2e4e5c7ae1770d"
+          },
+          "parallel_max_abs": {
+            "heads": 5.960464477539063e-08,
+            "hidden": 1.1920928955078125e-07,
+            "state": 3.5762786865234375e-07
+          },
+          "rejected_states": 3,
+          "reset_max_abs": {
+            "heads": 7.554888725280762e-05,
+            "hidden": 0.016969330608844757,
+            "state": 0.38966721296310425
+          },
+          "rng_unchanged": true,
+          "tensors": 320
+        }
+      },
+      "torch": "2.9.1+cpu"
+    },
+    "v2": {
+      "cross_profile_rejected": true,
+      "cuda": null,
+      "extended_duration": {
+        "torch.float32": {
+          "duration": 1024.0,
+          "nonfinite": []
+        },
+        "torch.float64": {
+          "duration": 8192.0,
+          "nonfinite": []
+        }
+      },
+      "hia": {
+        "cpu_rng_unchanged": true,
+        "device": "cpu",
+        "results": {
+          "torch.float32": {
+            "coefficient_adjustment": "floor only; no clamp or projection; exact native guards retained",
+            "coefficient_max_error": 6.267209673449514e-08,
+            "explicit_preparation_roundoff_budget": 1.1920928955078125e-07,
+            "native_upstream_sequential_state_max_error": 2.980232238769531e-07,
+            "points": 77,
+            "raw_coefficient_budget_overshoot": 2.9802322387695312e-08,
+            "raw_coefficient_overbox_rows": 1
+          },
+          "torch.float64": {
+            "coefficient_adjustment": "floor only; no clamp or projection; exact native guards retained",
+            "coefficient_max_error": 1.1102230246251565e-16,
+            "explicit_preparation_roundoff_budget": 0.0,
+            "native_upstream_sequential_state_max_error": 3.8596588486372596e-07,
+            "points": 77,
+            "raw_coefficient_budget_overshoot": 0.0,
+            "raw_coefficient_overbox_rows": 0
+          }
+        },
+        "scope": "pinned coefficient preparation and sequential scan; no dense-network native claim",
+        "source_sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+        "torch_version": "2.9.1+cpu"
+      },
+      "hia_calls": 308,
+      "model": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+      "numpy": "2.3.5",
+      "profiles": {
+        "1B": {
+          "assigned": 996692508,
+          "assigned_payload": "49986656caf60561710823f0b4edc949bce865823887c17985b8af8a45f9e48f",
+          "boundary_sha": "e4dee71cf4c3e72850ef85b15169c4e9d9395f2516f66c02cdbd05abd0ba7751",
+          "continuation_max_abs": {
+            "heads": 2.9802322387695312e-08,
+            "hidden": 5.960464477539063e-08,
+            "state": 2.384185791015625e-07
+          },
+          "export_max_abs": {
+            "heads": 0.0,
+            "hidden": 0.0,
+            "state": 0.0
+          },
+          "export_nodes": 9032,
+          "exported_parameters": 996692508,
+          "heads": [
+            "ACT",
+            "CTRL",
+            "LEARN",
+            "MEM",
+            "PERC",
+            "PRED",
+            "VERIFY"
+          ],
+          "output_sha": {
+            "heads": "535126d65ba33745d3999d0d1a7daa64ba5b40bfa2cb48cb92cd110c1588aa1f",
+            "hidden": "fdc8f2fb9542c9c19c0f681041925916eb3bf31e05dd193dde534ede4a28134a",
+            "state": "36ee8266a4f51600822b22fc333db0ff4fcd0306262049f84aa5794195cd6911"
+          },
+          "parallel_max_abs": {
+            "heads": 5.960464477539063e-08,
+            "hidden": 1.1920928955078125e-07,
+            "state": 3.5762786865234375e-07
+          },
+          "rejected_states": 3,
+          "reset_max_abs": {
+            "heads": 7.554888725280762e-05,
+            "hidden": 0.016969330608844757,
+            "state": 0.38966721296310425
+          },
+          "rng_unchanged": true,
+          "tensors": 320
+        }
+      },
+      "torch": "2.9.1+cpu"
+    }
+  }
+}
