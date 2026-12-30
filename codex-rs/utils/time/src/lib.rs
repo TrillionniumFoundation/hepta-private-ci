@@ -20,9 +20,9 @@ use time::OffsetDateTime;
 #[cfg(feature = "hia-native")]
 mod hia_native_timestamp_deadline;
 #[cfg(feature = "hia-native")]
-mod hia_native_timestamp_validation;
-#[cfg(feature = "hia-native")]
 mod hia_native_timestamp_epoch;
+#[cfg(feature = "hia-native")]
+mod hia_native_timestamp_validation;
 
 mod local;
 mod parse;
@@ -208,7 +208,8 @@ impl Timestamp {
         }
         #[cfg(not(feature = "hia-native"))]
         {
-            i64::try_from(i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds)).ok()
+            i64::try_from(i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds))
+                .ok()
         }
     }
 

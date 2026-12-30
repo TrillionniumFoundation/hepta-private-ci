@@ -51,7 +51,8 @@ pub(super) fn timestamp_millis(value: Timestamp) -> i64 {
         Operation::Millis,
         [value.seconds as u64, u64::from(value.nanoseconds), 0],
     )
-    .unwrap_or_else(|| unreachable!("admitted timestamp millisecond reading is present"))[0] as i64
+    .unwrap_or_else(|| unreachable!("admitted timestamp millisecond reading is present"))[0]
+        as i64
 }
 
 pub(super) fn timestamp_nanos_opt(value: Timestamp) -> Option<i64> {
@@ -69,10 +70,8 @@ pub(super) fn duration_from_std(value: std::time::Duration) -> Option<Duration> 
     )
     .map(|[seconds, nanos, _]| {
         Duration::new(
-            i64::try_from(seconds)
-                .unwrap_or_else(|_| unreachable!("admitted Duration seconds")),
-            i32::try_from(nanos)
-                .unwrap_or_else(|_| unreachable!("admitted Duration nanoseconds")),
+            i64::try_from(seconds).unwrap_or_else(|_| unreachable!("admitted Duration seconds")),
+            i32::try_from(nanos).unwrap_or_else(|_| unreachable!("admitted Duration nanoseconds")),
         )
     })
 }
@@ -101,8 +100,7 @@ pub(super) fn to_system_time(value: Timestamp) -> Option<SystemTime> {
     .unwrap_or_else(|| unreachable!("admitted timestamp clock parts are present"));
     let duration = std::time::Duration::new(
         seconds,
-        u32::try_from(nanos)
-            .unwrap_or_else(|_| unreachable!("admitted clock fraction")),
+        u32::try_from(nanos).unwrap_or_else(|_| unreachable!("admitted clock fraction")),
     );
     if direction == ClockDirection::BeforeEpoch as u64 {
         SystemTime::UNIX_EPOCH.checked_sub(duration)
@@ -120,7 +118,16 @@ fn timestamp_result([seconds, nanos, _]: [u64; 3]) -> Timestamp {
 }
 
 fn invoke(operation: Operation, operands: [u64; 3]) -> Option<[u64; 3]> {
-    let words = [1, operation as u64, operands[0], operands[1], operands[2], 0, 0, 0];
+    let words = [
+        1,
+        operation as u64,
+        operands[0],
+        operands[1],
+        operands[2],
+        0,
+        0,
+        0,
+    ];
     let mut request = [0_u8; REQUEST_BYTES];
     for (slot, word) in request.chunks_exact_mut(/*chunk_size*/ 8).zip(words) {
         slot.copy_from_slice(&word.to_le_bytes());
@@ -161,7 +168,11 @@ fn admit(
         }
     }
     let present = word(reply, /*at*/ 16);
-    let result = [word(reply, /*at*/ 24), word(reply, /*at*/ 32), word(reply, /*at*/ 40)];
+    let result = [
+        word(reply, /*at*/ 24),
+        word(reply, /*at*/ 32),
+        word(reply, /*at*/ 40),
+    ];
     if present == 0 {
         if matches!(operation, Operation::Millis | Operation::ToClock) || result != [0; 3] {
             return Err(ReplyError::Decision);

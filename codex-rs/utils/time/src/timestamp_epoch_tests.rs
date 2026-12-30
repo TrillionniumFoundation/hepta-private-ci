@@ -71,7 +71,10 @@ fn standard_duration_keeps_the_original_last_signed_millisecond() {
     let one_more = last + std::time::Duration::from_nanos(1);
     assert_eq!(duration_from_std(one_more), None);
     assert_eq!(
-        duration_from_std(std::time::Duration::new(/*secs*/ u64::MAX, /*nanos*/ 999_999_999)),
+        duration_from_std(std::time::Duration::new(
+            /*secs*/ u64::MAX,
+            /*nanos*/ 999_999_999
+        )),
         None
     );
     for value in [
@@ -123,8 +126,9 @@ fn clock_projection_normalizes_leaps_and_preserves_the_platform_range_result() {
             SystemTime::UNIX_EPOCH.checked_add(offset)
         );
     }
-    let timestamp = Timestamp::from_timestamp(/*seconds*/ -1, /*nanoseconds*/ 750_000_000)
-        .expect("before epoch");
+    let timestamp =
+        Timestamp::from_timestamp(/*seconds*/ -1, /*nanoseconds*/ 750_000_000)
+            .expect("before epoch");
     assert_eq!(
         timestamp.to_system_time(),
         SystemTime::UNIX_EPOCH.checked_sub(std::time::Duration::from_millis(250))
