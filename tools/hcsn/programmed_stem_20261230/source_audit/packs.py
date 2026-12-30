@@ -9,7 +9,7 @@ def run(root,ids):
         return subprocess.run(['git',*args],cwd=root,env=env,text=True,input=''.join(k+'\n' for k in names),
              timeout=timeout,capture_output=True,check=True).stdout.splitlines()
     def absent(names):
-        z=git(['cat-file','--batch-check'],names,120)
+        z=git(['cat-file','--batch-check'],names,1800)
         out=[]
         for k,r in zip(names,z,strict=True):
             if r==k+' missing':out.append(k)
