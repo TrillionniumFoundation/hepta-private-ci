@@ -29,6 +29,7 @@ use codex_hepta_neuron::CellHeadPayloadErrorV1;
 use codex_hepta_neuron::CellHeadRidgeCandidateV1;
 use codex_hepta_neuron::HeadLearningErrorV1;
 use codex_hepta_neuron::LoadedCellHeadPayloadV1;
+use codex_hepta_neuron::PreparedCellHeadUpdateV1;
 use codex_hepta_neuron::SharedFeatureBatchV1;
 use codex_hepta_neuron::TrajectoryHeadBatchV1;
 use codex_hepta_neuron::cell_head_ridge_payload_schema_v1;
@@ -78,6 +79,25 @@ pub struct PreparedCellHeadPublicationV1 {
 }
 
 impl PreparedCellHeadPublicationV1 {
+    /// Preserve the concrete update request's dataset and parameter bindings
+    /// when entering the existing durable publication path. The host still
+    /// authenticates the source, semantic record and independent evaluation.
+    pub fn prepare_update(
+        update: &PreparedCellHeadUpdateV1,
+        source: &CellHeadPublicationSourceV1,
+        request: LearningArtifactPublishRequestV1,
+    ) -> Result<Self, CellHeadPublicationErrorV1> {
+        let manifest = &request.admission.validated_manifest.manifest;
+        if source.dataset_digest != update.receipt().dataset_digest
+            || request.payload != update.payload()
+            || manifest.bytes_digest != update.receipt().candidate_artifact_digest
+            || !manifest.lineage_digests.contains(&update.binding_digest())
+        {
+            return Err(CellHeadPublicationErrorV1::Binding("update request"));
+        }
+        Self::prepare(update.candidate(), source, request)
+    }
+
     pub fn prepare(
         candidate: &CellHeadRidgeCandidateV1,
         source: &CellHeadPublicationSourceV1,

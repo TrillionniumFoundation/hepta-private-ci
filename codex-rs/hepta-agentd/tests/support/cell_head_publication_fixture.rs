@@ -19,7 +19,7 @@ pub fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-pub fn candidate() -> CellHeadRidgeCandidateV1 {
+pub fn learning_inputs() -> (CellHeadV1, CellHeadLearningDeclarationV1, HeadStatisticsV1) {
     let cell = id("cell:durable-ridge");
     let generation = Generation::new(7).fixture();
     let encoder = digest("fixture:encoder");
@@ -75,6 +75,11 @@ pub fn candidate() -> CellHeadRidgeCandidateV1 {
         source_head_digest: source.head_digest(),
         contract,
     };
+    (source, declaration, statistics)
+}
+
+pub fn candidate() -> CellHeadRidgeCandidateV1 {
+    let (source, declaration, statistics) = learning_inputs();
     propose_cell_head_ridge_v1(&source, &declaration, &statistics, Q, 8 * Q as u64).fixture()
 }
 

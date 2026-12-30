@@ -1,6 +1,6 @@
 # 固定锚点跨代读出：目标、撤回与数值界
 
-日期：2026-12-30（America/New_York）。适用于本分支的有限 action-head campaign；不涉及密码分析。
+日期：2026-12-30（America/New_York）。适用于本分支的有限 action-head campaign。
 
 ## 1. 对象与代际语义
 

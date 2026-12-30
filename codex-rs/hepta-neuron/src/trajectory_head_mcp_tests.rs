@@ -8,7 +8,7 @@ use crate::trajectory_head::tests::fixture;
 use crate::trajectory_head::tests::must;
 use crate::*;
 
-fn mcp_fixture(tag: &str, x: i64) -> (Fixture, String, String) {
+pub(crate) fn mcp_fixture(tag: &str, x: i64) -> (Fixture, String, String) {
     let mut value = fixture(tag, x, "right");
     value.source.namespace_digest = digest("fixture:mcp-capture-owner");
     value.source.schema_digest = digest("fixture:mcp-2026-07-28");
