@@ -115,6 +115,8 @@ pub use shared_terminal_runtime::SharedTerminalRuntimeReplyV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeRequestV1;
 pub use shared_terminal_runtime::SignedNativeTerminalOutcomeV1;
 pub use shared_terminal_runtime::decode_native_terminal_capture_payload_v1;
+pub use shared_terminal_runtime::decode_native_terminal_decision_v1;
+pub use shared_terminal_runtime::encode_native_terminal_decision_v1;
 pub use shared_terminal_runtime::native_terminal_capture_payload_v1;
 pub use shared_terminal_runtime::native_terminal_outcome_relation_payload_v1;
 #[doc(hidden)]

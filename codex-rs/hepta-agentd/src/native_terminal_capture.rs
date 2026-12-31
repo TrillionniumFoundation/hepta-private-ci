@@ -32,6 +32,11 @@ mod wire;
 pub use wire::NativeTerminalSignedOutcomeWireV1;
 pub use wire::decode_native_terminal_capture_payload_v1;
 
+#[path = "native_terminal_decision_wire.rs"]
+mod decision_wire;
+pub use decision_wire::decode_native_terminal_decision_v1;
+pub use decision_wire::encode_native_terminal_decision_v1;
+
 impl SharedTerminalRuntimeOwnerV1 {
     pub(super) async fn prepare_native_terminal(
         &self,

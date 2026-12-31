@@ -1,0 +1,70 @@
+{
+  "schema": "hcsn.original-decision-handoff.qualification.v1",
+  "source_base": "6a6ef94461c6f4aa7bc694c00521f30b291fbe32",
+  "workspace_checkout_base": "f25c2162f232cf465fdef2f5d3611442e92595ec",
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/native_terminal_decision_wire.rs",
+      "sha256": "daeb4a224daa37d5bccacd73fb5c3498350ee669d4969da91d962d9dcb9aca06",
+      "bytes": 8103
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_terminal_capture.rs",
+      "sha256": "048ffe4be64f23bf67f50838dd75151504f3439e28f3a385fde83c4ff723c2fd",
+      "bytes": 9658
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "798a629e7ac9f551a26f2535cf8c5830126cae739a739c239621fc3f7efe404b",
+      "bytes": 17461
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_terminal_decision_wire_tests.rs",
+      "sha256": "525cfadbcda5b5acb4e337d990def38ab9bdc4a06737ccb6debd9d8ddbdf07c1",
+      "bytes": 4283
+    }
+  ],
+  "workspace_members": 190,
+  "toolchain": "1.96.0",
+  "test_command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--lib",
+    "--offline",
+    "--locked",
+    "--test-threads=1",
+    "-E",
+    "test(plasticity_runtime) | test(plasticity_host) | test(plasticity_owner_evidence) | test(shared_terminal_runtime_tests) | test(shared_terminal_process_) | test(decision_wire)"
+  ],
+  "tests": {
+    "passed": 54,
+    "failed": 0,
+    "skipped": 246,
+    "binaries": 1,
+    "nextest_run_id": "20b4128d-4ddd-4daa-bbf3-749d7e0f005a"
+  },
+  "fix_command": [
+    "just",
+    "fix",
+    "-p",
+    "codex-hepta-agentd",
+    "--offline",
+    "--locked",
+    "--bin",
+    "codex-hepta-agentd"
+  ],
+  "candidate_unchanged": true,
+  "manifests_unchanged": true,
+  "prior_unchanged": true,
+  "log_hashes": {
+    "test": "8cafa4fff8319e28c533712422f68759428ebe48816905d66016f5c381c10855",
+    "fix": "58ad79a7f970a3ec79690a629a769d5de2313b78045b1af6136f71f9a33e0c62"
+  },
+  "boundaries": [
+    "The complete original Generator intent is preserved; no signer, nonce, snapshot reconstruction or new evidence is supplied.",
+    "Shape decoding is not authority. The original historical owner rejects substituted signature bytes even when the JSON shape is valid.",
+    "Ordinary worker CLI invocation, live task admission, independent Observer outcome and HCSN model adoption remain subsequent work."
+  ]
+}
