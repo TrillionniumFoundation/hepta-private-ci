@@ -2,7 +2,7 @@
   "schema": "hepta.hcsn.blocker-ledger.r2.v1",
   "task_date": "2026-12-30",
   "user_timezone": "America/New_York",
-  "observed_at_utc": "2026-12-31 11:49:33 UTC",
+  "observed_at_utc": "2026-12-31 12:11:55 UTC",
   "scope_document": "R2_RESEARCH_ZH.md",
   "all_original_goals_closed": false,
   "continuous_twenty_hour_claim": false,
@@ -240,12 +240,14 @@
     },
     {
       "id": "positive_barycentric_state_projection",
-      "status": "single_execution_scientific_gate_failed_archive_pending",
-      "evidence_commit": "c55e33d0433666cfbec1573bfe14aba8e971b7a1",
-      "scope": "One fixed run completed. Preliminary saved results: split gates 21/36, all 12 complete cases rejected; original full archive and exact lower-error review pending. No retuning or replay; exit0 is not acceptance.",
+      "status": "original_fixed_scientific_gate_failed_full_archive_and_saved_review_complete",
+      "evidence_commit": "9ce173ce79e0dc88171858e138f1937c68f43a9e",
+      "scope": "Unique actual fixed panel: 21/36 split gates pass, 12/12 complete cases rejected. Five fine final-time exact lower error bounds exceed 0.01. All original data retained; 9/9 independent saved-data checks reconstruct 432 integer steps and full request ledger. No retuning or scientific replay.",
       "science_execution_id": "e6475acb-cef9-4c54-8ea8-dd6218b12ff5",
       "durable_job_id": "1a2cbe48e53-13a23-405f",
-      "provider": "HeptaRuntime ROG CPU fallback"
+      "provider": "HeptaRuntime ROG CPU fallback",
+      "independent_review_execution_id": "0ae06726-bd6b-4e6e-8cfe-05e91f33a524",
+      "source_archive_sha256": "77b84f5a8690d2f9cc562f15b4000121c26c9e46b7535da951ab1be3cad50ccd"
     },
     {
       "id": "posterior_nonnegative_residual",
@@ -290,10 +292,17 @@
     },
     {
       "id": "stationary_rate_direct_scalar_edit",
-      "status": "theory_reviewed_core_and_qualifier_in_progress",
-      "evidence_commit": "54db047a3af2a68b1782b7a5a7893cd7dbb71e66",
+      "status": "complete_source_package_statically_reviewed_actual_pending",
+      "evidence_commit": "5830abce4b50514bbc2a75135d0a7c0e565a80d5",
       "theory_commit": "d4ab74e64a443e74ebee14c4c6ca33d96704a0db",
-      "scope": "Exact saturated-tail boundary for backward mean ODE and c derivative, stable residual propagation and relative field-error enclosure. Fixed scalar rate target and F64/F32 write protocol planned. Zero numerical qualifications or candidate adoption."
+      "scope": "Core, 377-line qualifier and 437-line owned worker wrapper fully reviewed. Unique 180s science, fixed 256+768MiB same CPU, target0.5/F64 and F32 gates. Actual successful result not yet received.",
+      "manifest_sha256": "5bd8eb6cab8ae73568569a1bf16df2b3a0fab377a6d1372e75178d46ea13c0c2"
+    },
+    {
+      "id": "coupled_stationary_bias_field",
+      "status": "new_proof_and_compiler_frozen_independent_review_and_input_pending",
+      "evidence_commit": "0515e0751ddec6eed06be6f039176be0a2e95b52",
+      "scope": "Invariant rate/drive box plus small-gain gives unique deterministic population stationary fixed point. Explicit target-to-local-drive-to-bias inverse, actual byte error propagation, protected multi-context affine subspace. Two-cell source frozen; no network simulation or field adoption."
     }
   ],
   "cross_branch": {
@@ -321,5 +330,36 @@
     "new_root_graph_runs": 0,
     "new_root_cloud_runs": 0,
     "root_saved_arithmetic_groups": 6
+  },
+  "hcsn_subtree_delta": {
+    "commit": "e326be8173e8dc0aab240d0985a31f6d6fd2bcef",
+    "blobs": 2329,
+    "modules": 141,
+    "bytes": 159613761,
+    "added": 370,
+    "modified": 3,
+    "removed": 0,
+    "new_modules": 21,
+    "all_source_lines_reviewed": false
+  },
+  "concurrent_stem_recovery": {
+    "review_commit": "99bb560883b5e8c28a1430e431260d272726b212",
+    "read_only": true,
+    "reexecuted": false,
+    "belief_correct": 1362,
+    "episodes": 1536,
+    "task_gate": false,
+    "native_new_calls": 95,
+    "historical_native_calls_not_inherited": 438,
+    "full_native_timing_available": false
+  },
+  "concurrent_ndu_residual32": {
+    "commit": "e5154dbdb88721c963cffaeee6a6f36f57ce0ede",
+    "status": "original_actual_failed",
+    "frozen_inputs": 32,
+    "attempted": 8,
+    "returned": 7,
+    "postchecker_run": false,
+    "new_root_scientific_runs": 0
   }
 }
