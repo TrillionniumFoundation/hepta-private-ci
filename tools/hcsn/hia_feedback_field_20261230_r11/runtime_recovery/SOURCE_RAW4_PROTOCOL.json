@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.hcsn.observer.raw4-compile-source-preparation-protocol.v1",
+  "purpose": "Prepare exact already-reviewed runtime recovery patch in an isolated source snapshot. No installed service, scientific workload or live original job observation.",
+  "runtime_ref": "ee6104c5008e589a57405c9857360b9ac10e8391",
+  "proposal_ref": "eb8c9cf2433fe8215f0ed5b1c7bf38005a231356",
+  "original_patch_sha256": "3085b97fc353a3faec9ca573000203bba7dacc1505ef826bbcff2d557f933825",
+  "source": {
+    "bytes": 545726,
+    "sha256": "5197aa41e864539d13f62cbf80e30a893f983f946fcc1bddea9ae397d9c731da",
+    "lines": 270
+  },
+  "preceding_authoritative_failed_job": "1a2ccd88a6b-13a23-5016",
+  "preceding_complete_record_sha256": "2fbd0f38c1c0779c9463ffe0136711808809350e4ae0b7868b608f4637df6e89",
+  "source_catalog_sha256": "21f38db8fdac620393193d7bc9d1c29f42c958df2d7c3e27bcd5adc4b16259d3",
+  "expected_initial_files": 843,
+  "expected_initial_bytes": 18921478,
+  "source_identity_checks": "Pinned Git tree metadata plus exact file Git blob and SHA256. Original four baseline paths, exact seven unformatted paths, actual formatting scope bound to those same seven paths.",
+  "transfer": "Reuse exact verified raw3/raw2/runtime bytes; exclude integration data unless named by a literal Rust include. All Rust integration source files remain for the all-target compile/lint gate. No full integration-test or release qualification claim.",
+  "curl_version_observed": "8.18.0",
+  "rust_version_observed": "1.95.0 (59807616e 2026-04-14)",
+  "nextest_version": "0.9.137",
+  "limits": {
+    "preparation_wall_seconds": 600,
+    "external_seconds": 630,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "download_connections": 8,
+    "transfer_seconds_per_file": 90,
+    "connect_timeout_seconds": 10,
+    "curl_command_seconds": 360,
+    "max_source_files": 2000,
+    "max_source_bytes": 67108864,
+    "min_free_space_bytes": 268435456
+  },
+  "failure_contract": "Archive all stages, partial source identities, logs and child cleanup. Popen attempted without returned handle stays unknown, not false zero. A failed preceding source preparation is never called a patch test failure.",
+  "actual_before_execution": {
+    "patch_apply": 0,
+    "format": 0,
+    "compile": 0,
+    "tests": 0,
+    "deployments": 0,
+    "original_hia_replays": 0
+  },
+  "original_hia_status": "UNKNOWN",
+  "source_scope": "All root files and .agents/.github/config/deploy/examples/src/vendor/workers, every .rs under tests, plus every recognized literal include_str/include_bytes target found across that source snapshot. Missing inputs in later check/lint remain an ordinary preparation failure, not successful qualification."
+}
