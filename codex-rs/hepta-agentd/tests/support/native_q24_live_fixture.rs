@@ -14,6 +14,9 @@ use crate::q24_publication::milliseconds;
 
 #[path = "native_q24_next_turn.rs"]
 mod next_turn;
+#[path = "native_q24_mcp_live_fixture.rs"]
+mod mcp_turn;
+pub use mcp_turn::McpScenario;
 
 pub struct Live {
     pub host: host::DriverHost,
