@@ -721,12 +721,21 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
     if not selected["full_workspace"]:
         for package in selected["packages"]:
             packages.extend(["-p", package])
+    # hepta_ci_v8.py stages the production ptrcomp_sandbox_release pair.
+    # Keep the Rust feature in agreement with that native library; the
+    # dedicated V8 canary separately exercises both feature variants.
+    features = (
+        ["--features", "codex-v8-poc/sandbox"]
+        if "codex-v8-poc" in selected["packages"]
+        else []
+    )
     if action == "test":
         return [
             "just",
             "test",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
         ]
     if action == "fmt":
         return [
@@ -742,6 +751,7 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
             "clippy",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
             "--all-targets",
             "--",
             "-D",

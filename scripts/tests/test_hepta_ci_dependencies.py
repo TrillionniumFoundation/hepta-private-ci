@@ -484,6 +484,37 @@ class ExecutionShardTests(unittest.TestCase):
                     ci.execution_shard({**selected, "packages": packages}, 0, 4)
 
 
+class V8ArtifactProfileTests(unittest.TestCase):
+    def test_production_v8_profile_is_preserved_in_native_shards(self):
+        # Native CI stages ptrcomp_sandbox_release through hepta_ci_v8.py.
+        # The Rust feature must agree with the linked library, including when
+        # an impact plan falls back to the full workspace.
+        for full in (False, True):
+            selected = {
+                "packages": ["codex-hepta-neuron", "codex-v8-poc"],
+                "full_workspace": full,
+            }
+            for index in range(4):
+                shard = ci.execution_shard(selected, index, 4)
+                plan = {**selected, "packages": shard["packages"]}
+                for action in ("test", "clippy"):
+                    with self.subTest(full=full, index=index, action=action):
+                        command = ci.execution_command(plan, action)
+                        if not shard["packages"]:
+                            self.assertIsNone(command)
+                        elif "codex-v8-poc" in shard["packages"]:
+                            self.assertIn("--features", command)
+                            self.assertEqual(
+                                command[command.index("--features") + 1],
+                                "codex-v8-poc/sandbox",
+                            )
+                        else:
+                            self.assertNotIn("--features", command)
+                fmt = ci.execution_command(plan, "fmt")
+                if fmt:
+                    self.assertNotIn("--features", fmt)
+
+
 class RuntimeBinaryTests(unittest.TestCase):
     def setUp(self):
         self.fixture = GitGraphTests()
