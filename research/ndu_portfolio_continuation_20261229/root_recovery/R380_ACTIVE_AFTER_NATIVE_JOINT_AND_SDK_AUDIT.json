@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.r380.active-state-after-native-joint-and-sdk-audit.v1",
+  "task": "Continue autonomous multimodal NDU proofs, implementation, experiments and whole-repository audit; push completed work. No hourly automation.",
+  "observed_branch_head_before_checkpoint": "8d82a8e92dd7ac664f1b61b61438c4c3129a8d07",
+  "branch": "research/ndu-shape52-qualified-f607-282018-v1",
+  "normal_training_continuation": {
+    "state": "not executed",
+    "request_id": "ndu-r378-stratified-continue-g001-282018-colab-sunfo-v2",
+    "source": "/home/qian-qi/ndu-r380-accepted-g001-v2-OWNER.py",
+    "source_sha256": "35573126a50e7f50376916d70525792da16bb2a455c5e67b9d074df7726bbd4c",
+    "source_bytes": 193928,
+    "manifest": "/home/qian-qi/ndu-r379-g001-v2-inputs-282018-v1/NORMAL15_PRIVATE_INPUT_MANIFEST.json",
+    "manifest_sha256": "ae07a94beae58103980e03d0805e483dd0d2385d926b1e525697138b7b9cceae",
+    "private_input_files": 15,
+    "private_input_bytes": 6098768,
+    "provider": "colab",
+    "account": "sunfo",
+    "profile": "private-ml-cpu600-as16g-art96m-v1",
+    "timeout_seconds": 600,
+    "plan_attempts": 2,
+    "plan_error": "NO_READY_ACCOUNT / PROVIDER_RESPONSE_INVALID",
+    "reason_observed": "normal SDK imports failed: missing cryptography native, then _cffi_backend",
+    "normal_plan_arguments_unchanged": true,
+    "heldout_forward_calls": 0,
+    "planned_science_forward_cap": 256,
+    "planned_science_backward_cap": 112,
+    "original_preparation": {
+      "job": "rog/1a2cc707cc3-13a23-4ccc",
+      "state": "H0/full/durable with complete result",
+      "result_sha256": "fdbf00bdacb0971b65512fcd7a9175389c825f03ac1a65ef175d62d6e4b2a719",
+      "original_44_files_exact_metadata_unchanged": true
+    }
+  },
+  "native_joint": {
+    "source_commit": "6ee0def6c17481b809486d53a38b7e9081a13abc",
+    "complete_packet_commit": "8d82a8e92dd7ac664f1b61b61438c4c3129a8d07",
+    "actual_packet_blob": "8a234991575476621a342959392247ff579d2e78",
+    "actual_packet_bytes": 979108,
+    "actual_packet_sha256": "63c479b58b49d98dfcb0da65f02f5f1fcee6a247c66253e7b3858797da2489c3",
+    "actual_calls": 28,
+    "valid": 16,
+    "core_rejections": 10,
+    "abi_rejections": 2,
+    "root_saved_evidence_checks": 266,
+    "owner_exit": 0,
+    "worker_exit": 0,
+    "native_risk_calls": 0,
+    "library_id": "libfile_fde3_f-e2c44e7cebc08191a0d27d982bd2411c_8da960a3c0b48191a74898256d846263"
+  },
+  "full_theta_exact_gradient": {
+    "source_commits": [
+      "04e6c9cd3eac0c8ccd81d2de42da4919cea159f5",
+      "5575ad9e2f9db2b2d0c59dcd157dcb4b55e8e9b7"
+    ],
+    "actual_commit": "5fb73efe64a0bf19b258776358431cc956ac9731",
+    "checks_passed": 218,
+    "result_sha256": "ce1256abd3530374145752eb4ef3dd35cdaa8dc8777fce7cd503f86480db7aea",
+    "scope": "nine exact finite parameters, original F, lambda_H=0 subfamily, shared joint atoms; no neural global optimum",
+    "library_id": "libfile_fde3_f-981d933ce5d48191be2606839431392d_8da960a3c0b48191a74898256d846263"
+  },
+  "end_to_end_error": {
+    "commits": [
+      "c14e455aa09bb6dc5b2a36ea6c0ecec08f434126",
+      "7b22c0a81b7a0e42bfd5b627f907dd9b8b2449a7"
+    ],
+    "counterexample_checks": 40,
+    "stdout_sha256": "08e9cb1221968a870cb594e8c9e8c8756d41cf9a8c15a871426eb7c28451ba12",
+    "library_id": "libfile_fde3_f-da26c6b1a80c81918f254413b93b6cc2_8da960a3c0b48191a74898256d846263",
+    "library_zip": "NDU_R380_End_To_End_Error_Proof_And_Actual.zip",
+    "library_zip_sha256": "cdad7035978fa232c2976ea2c1ba7ee0459ebfad01b8f358aefea3e79ae2e656",
+    "scope": "conditional finite/global error theorem; real encoder/joint/cost error constants still unknown"
+  },
+  "sdk_maintenance": {
+    "cryptography_original_native_restored": true,
+    "cryptography_result_sha256": "b21622c7f357f9647dd7f50adfbd512327722d545d43da78771656d22e0688a6",
+    "expanded_audit": {
+      "session": "dpty-557d6bd0b860379414d500719c18404f814339d1375c65b2fac9d11cc012f4bc",
+      "exit": 0,
+      "result_path": "/home/qian-qi/ndu-r380-sdk-native-restoration-282018-v1/AUDIT_WHEELS.json",
+      "bytes": 27846,
+      "sha256": "e1b5ccad7d79c1e7eac5242ee1b4d7f8f797511e157f33d8a1e708f2eba09856",
+      "native_rows": 49,
+      "present_verified": 1,
+      "missing": 48,
+      "missing_bytes": 171503715,
+      "official_wheels": 8,
+      "wheel_bytes": 60347802
+    },
+    "restore": {
+      "state": "running at last original PTY observation; no result yet",
+      "key": "ndu-r380-sdk-native-restore-original-282018-v1",
+      "session": "dpty-f0131977e5eb9f37a7a40892da5baebb840fc8e0591e9dd7609aeff7f4c34912",
+      "source": "/home/qian-qi/ndu-r380-sdk-native-restore-original-v1.py",
+      "source_bytes": 7521,
+      "source_sha256": "ca7d9aca9b8b29e74c8d9c86fbefc86c3673c80dd1f2f30c874726ef6277be24",
+      "result_path": "/home/qian-qi/ndu-r380-sdk-native-restoration-282018-v1/RESTORE_NATIVE/RESULT.json",
+      "journal_path": "/home/qian-qi/ndu-r380-sdk-native-restoration-282018-v1/RESTORE_NATIVE/JOURNAL.jsonl",
+      "original_version_and_RECORD_pins_required": true,
+      "all_stage_hashes_before_create_only_publication": true,
+      "package_upgrades": 0,
+      "normal_account_or_profile_gate_changes": 0
+    }
+  },
+  "next_risk_node": {
+    "state": "source only, zero actual new runs",
+    "D": 1024,
+    "math_proof_blob": "70078ad791dfeff9bb45a73132556601641deb5e",
+    "math_proof_sha256": "3cb87ef694d19b39aa9da5d44c56e8cc01dc666a02372df48f205d371c7226eb",
+    "integer_sqrt_iterations": 31,
+    "F_interval_width": "2^-32",
+    "fixed_four_atom_quantization_bound": "441/131072",
+    "full_frozen_source_review_pending": true
+  },
+  "repository": {
+    "normal_helper_job": "desktop/1a2cc97bbe2-13a23-4e95",
+    "normal_helper_state": "H0/full/durable, child0; full RESULT/archive collection pending",
+    "core_full_gates": "not started at latest reported state",
+    "SSE_source_fix_commit": "15669799eca2d9583b9b442196fcc28c16cf7b58",
+    "SSE_normal_gate": "pending",
+    "websocket_fix": "V3 source under peer/root review, no tests claimed",
+    "semantic_audit_baseline_count": 1557,
+    "semantic_audit_baseline_total": 3898,
+    "additional_join": "pending root full review"
+  },
+  "unknown_originals": [
+    {
+      "key": "ndu-r379-policy-source-282018-v1",
+      "job": "x230/1a2cc4b8837-13a23-4a2c",
+      "state": "UNKNOWN; local HIA results do not resolve it"
+    },
+    {
+      "key": "ndu-r380-colab-sdk-native-diagnostic-282018-v1",
+      "state": "read-only original process_start timed out twice under same key; no job ID recovered"
+    }
+  ],
+  "next_steps": [
+    "Collect original SDK restore result and full original bytes without replay; retry normal plan only after verified repair.",
+    "Complete next native F source/root review, then one original qualification.",
+    "Execute/collect the existing accepted-g001 continuation under normal Colab gates.",
+    "Continue repository fixes and independently bound normal tests.",
+    "Do not repeat existing R355/R373/R376 coupling proofs/actuals as new progress; close the data-to-joint-law interface and native integration."
+  ]
+}
