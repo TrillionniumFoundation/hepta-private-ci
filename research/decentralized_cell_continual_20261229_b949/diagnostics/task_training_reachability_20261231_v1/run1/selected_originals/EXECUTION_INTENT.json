@@ -1,0 +1,90 @@
+{
+  "source_commit": "518ae5f7e6c01d6f90ea25b8da983ef1c75a133a",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/home/agent/hepta-task-reachability-b949/run_diagnostic.py",
+    "--r2-archive",
+    "/home/agent/hepta-task-reachability-b949/inputs/TASK_EDIT_RESULTS.zip",
+    "--r3-archive",
+    "/home/agent/hepta-task-reachability-b949/inputs/DEVELOPMENT_V1.zip",
+    "--output-directory",
+    "/home/agent/hepta-task-reachability-b949/run1/diagnostic"
+  ],
+  "source_before": {
+    "exact_check.py": {
+      "bytes": 5145,
+      "sha256": "319a20cc8e47fb75ec983f8eb4dc94080436ecee98f4ad2ba727ba02c1bf863d"
+    },
+    "input_contract.py": {
+      "bytes": 5896,
+      "sha256": "ff567fef9110f36bb45608c82d946feb2ccb121e9471cf35fe8b5547c1a9d5f0"
+    },
+    "run_diagnostic.py": {
+      "bytes": 10964,
+      "sha256": "9e193ef46e77f2436ad1bbf6de5d9bc05320a0b8afea4ac3bac35b2a91c4a96b"
+    },
+    "run_once.py": {
+      "bytes": 6590,
+      "sha256": "9dd923387e39310046162387704b16d8785c96377d89c9fe5596779aea240478"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 3477,
+      "sha256": "3b0042db63e27cc323c3849ece4ae09b64fbd414292a7dff0e1fc7586e93bf97"
+    },
+    "EXECUTION_INTENT.json": {
+      "bytes": 1549,
+      "sha256": "7b9ef04712f13d3c65b6ab6ac552535b6340dda4a69a1845144956b6ed9eb908"
+    },
+    "RUNTIME_PIN.json": {
+      "bytes": 1911,
+      "sha256": "8fc51ef14e5e7fb0c47a09bb524cd0014f42a58929c35aef5fbbfc8365b619fc"
+    }
+  },
+  "input_before": {
+    "r2": {
+      "bytes": 1369222,
+      "sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9"
+    },
+    "r3": {
+      "bytes": 15046,
+      "sha256": "03080d3d096b081f8f79547ebce5b83a63d8d31b82f4b2170f96758f1cea0982"
+    }
+  },
+  "runtime_before": {
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 10808937,
+      "sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_highspy/_core.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 6344272,
+      "sha256": "7661f5a0433c6ab11b6612393f2e8100c7e9e4a05baf724aa861ff051343eb5e"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_highspy/_highs_options.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 362344,
+      "sha256": "cd13ba876a122ebc366b2ff6712e913bec5132f34d84d3220e0776db154f1bdf"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_highspy/_highs_wrapper.py": {
+      "bytes": 11294,
+      "sha256": "c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_linprog.py": {
+      "bytes": 30262,
+      "sha256": "4c697d93d22887e8601d882d9dd37904d714e2fa9fa599bcc2144ad9fe1e8504"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_linprog_highs.py": {
+      "bytes": 17142,
+      "sha256": "e3dd49b7bf9809018a3346109d681d32961854a67cb4100f0c509d5fdfb5bc63"
+    }
+  },
+  "source_manifest": {
+    "bytes": 1375,
+    "sha256": "84d72da2493c13f9edd4d9e4d66804c34e15ba05f1f77a9a9ce4c0b76c82d359"
+  },
+  "maximum_child_and_preparation_seconds": 60,
+  "maximum_lp_calls": 2,
+  "per_lp_time_limit_seconds": 10,
+  "per_lp_maxiter": 10000,
+  "no_model_forward": true,
+  "no_validation_or_test_selection": true
+}
