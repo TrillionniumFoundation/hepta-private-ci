@@ -1,0 +1,59 @@
+{
+  "schema": "pcross.v1",
+  "source": "ed4f1560d36096b3ac267fb2eba2be6024b90d4e",
+  "fit": "USPS+A0 only",
+  "legacy_reanalyses": [
+    "USPS",
+    "UCI",
+    "A0",
+    "A1",
+    "Speech Commands validation"
+  ],
+  "levels": [
+    "base",
+    "vote",
+    "loose",
+    "medium",
+    "main",
+    "high",
+    "strict",
+    "reserve"
+  ],
+  "image": [
+    -1,
+    0,
+    250,
+    400,
+    500,
+    700,
+    800,
+    900
+  ],
+  "audio": [
+    -1,
+    0,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300
+  ],
+  "loss": 10,
+  "contamination": [
+    1,
+    4
+  ],
+  "coverage_per_thousand": 50,
+  "variants": [
+    "main",
+    "vote",
+    "medium",
+    "uniform",
+    "product",
+    "unconstrained",
+    "robust"
+  ],
+  "primary": "robust",
+  "criterion": "On UCI+A1 cover all 10, reduce balanced conflict rate relative to vote and raise contamination-robust utility relative to main. Preserve all three individual checks; show independent and all-dependence bounds. GSC validation is stress only. No production eligibility."
+}
