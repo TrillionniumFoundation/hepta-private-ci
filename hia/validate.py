@@ -995,6 +995,70 @@ def positive_report(path, count):
                         for name in ("retries", "skipped")),
                 f"control execution evidence did not pass without skips or retries: {path}")
         observed = total
+    numeric_groups = {"concurrent", "full-capacity", "malformed", "output-extent",
+                      "short-output", "source-extent", "workspace-extent"}
+    digest_groups = {"boundary-setup", "capacity", "concurrent-original",
+                     "count-prefix", "over-capacity", "rejection"}
+    counted_schemas = {
+        "codex.hia.compact-loss-accounting-abi.v1":
+            ("whole_object_cases", "original-whole-object",
+             numeric_groups | {"malformed-durable"}, ()),
+        "codex.hia.control-state-apply-abi.v1":
+            ("whole_object_cases", "original-whole-object",
+             numeric_groups | {"capacity-before-domain", "widest-id-grammar"},
+             ("raw_frame_cases",)),
+        "codex.hia.control-owner-set-digest-abi.v1":
+            ("raw_frame_cases", "original-whole-owner-set",
+             digest_groups | {"original-usize-prefix"}, ("original_case_count",)),
+        "codex.hia.control-grant-request-digest-abi.v1":
+            ("raw_frame_cases", "original-grant-requests",
+             digest_groups | {"original-count-projection"}, ("original_case_count",)),
+        "codex.hia.control-prepared-plan-digest-abi.v1":
+            ("raw_frame_cases", "original-prepared-plan",
+             digest_groups | {"original-count-projection"}, ("original_case_count",)),
+        "codex.hia.control-ndu-evaluation-digest-abi.v1":
+            ("raw_frame_cases", "original-ndu-evaluation",
+             digest_groups | {"original-count-projection"}, ("original_case_count",)),
+        "codex.hia.control-snapshot-digest-abi.v1":
+            ("raw_frame_cases", "original-snapshot",
+             digest_groups | {"original-count-projection"}, ("original_case_count",)),
+        "codex.hia.control-plan-receipt-digest-abi.v1":
+            ("raw_frame_cases", "original-receipt",
+             digest_groups | {"original-count-projection"}, ("original_case_count",)),
+        "codex.hia.control-candidate-digest-abi.v1":
+            ("whole_object_cases", "complete-original-candidate",
+             {"candidate", "concurrent", "declared-extent-rejection", "exact-capacity",
+              "identifier-byte", "rejection"}, ("raw_frame_cases", "original_case_count")),
+    }
+    if (count == "native_calls" and type(value.get("schema")) is str
+            and value["schema"] in counted_schemas):
+        # These producers retain per-domain attempts and a verified total.
+        # Frame populations can exceed whole-object populations; keep both
+        # identities and require the original frames on both native exports.
+        cases_field, original_group, groups, equal_cases = counted_schemas[value["schema"]]
+        require(type(observed) is dict and set(observed) == groups | {original_group},
+                f"counted native call groups differ: {path}")
+        require(all(type(number) is int and number > 0 for number in observed.values()),
+                f"counted native call counts must be positive integers: {path}")
+        total, verified = value.get("native_call_total"), value.get("verified_native_calls")
+        require(type(total) is int and type(verified) is int
+                and total == verified == sum(observed.values()),
+                f"counted total, verified calls and complete grouped counts differ: {path}")
+        cases = value.get(cases_field)
+        require(type(cases) is int and cases > 0 and observed[original_group] == 2 * cases,
+                f"counted original frames do not cover both native exports: {path}")
+        object_counts = [value.get(key) for key in
+                         ("whole_object_cases", "typed_cases", *equal_cases)]
+        require(all(type(number) is int and number > 0 for number in object_counts)
+                and len(set(object_counts)) == 1,
+                f"counted whole-object, typed and original case counts differ: {path}")
+        require(all(value.get(key) is True for key in
+                    ("raw_abi_passed", "machine_code_execution", "original_profiles_equal",
+                     "original_rust_oracle_executed"))
+                and all(type(value.get(key)) is int and value[key] == 0
+                        for key in ("retries", "skipped")),
+                f"counted execution evidence did not pass without skips or retries: {path}")
+        observed = total
     if count == "checks" and isinstance(observed, list):
         # Current build admission records both accepted inputs and successful
         # rejection cases. accepted=False is an expected outcome, not a failure.

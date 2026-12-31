@@ -325,6 +325,163 @@ class ValidationTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         validate.positive_report(report, "native_calls")
 
+    def counted_original_report_projections(self):
+        # Exact consumed-field projections of the immutable D750 v5 reports.
+        # Each tuple retains its original report SHA256; replaying these fields
+        # tests admission and never claims a new native execution.
+        rows = (
+            ("codex.hia.compact-loss-accounting-abi.v1",
+             "1ee57668a9955a0097f4f845420db91779263b6d96feca12dac8fa630422a2eb",
+             3318, None, None,
+             8122, 8122,
+             {"concurrent": 512, "full-capacity": 12, "malformed": 72, "malformed-durable": 24, "original-whole-object": 6636, "output-extent": 2, "short-output": 320, "source-extent": 524, "workspace-extent": 20}),
+            ("codex.hia.control-state-apply-abi.v1",
+             "6615f7de5fdcde203f4b4d86e9705ac9b4cc30142149276eaa20c057b8b54ae6",
+             6208, 6208, None,
+             18730, 18730,
+             {"capacity-before-domain": 28, "concurrent": 512, "full-capacity": 36, "malformed": 720, "original-whole-object": 12416, "output-extent": 2, "short-output": 1152, "source-extent": 1164, "widest-id-grammar": 256, "workspace-extent": 2444}),
+            ("codex.hia.control-owner-set-digest-abi.v1",
+             "9f1e9b4e6bdba69a5dd6f93efedc76886d84f23a904d42b5124bf98bc6e3b8a2",
+             833, 60011, 833,
+             122868, 122868,
+             {"boundary-setup": 8, "capacity": 2, "concurrent-original": 188, "count-prefix": 10, "original-usize-prefix": 30, "original-whole-owner-set": 120022, "over-capacity": 10, "rejection": 2598}),
+            ("codex.hia.control-grant-request-digest-abi.v1",
+             "f7a7ac5798007793600f6f10d916d569ab03460d6c9dbea49be1666f645d44e0",
+             1355, 43579, 1355,
+             91170, 91170,
+             {"boundary-setup": 8, "capacity": 2, "concurrent-original": 188, "count-prefix": 10, "original-count-projection": 30, "original-grant-requests": 87158, "over-capacity": 10, "rejection": 3764}),
+            ("codex.hia.control-prepared-plan-digest-abi.v1",
+             "cce8acae36c3935e0bd04483a096e499d8477ae4aa0b989a107b2fe1321a1eba",
+             1533, 69091, 1533,
+             142140, 142140,
+             {"boundary-setup": 8, "capacity": 2, "concurrent-original": 128, "count-prefix": 10, "original-count-projection": 30, "original-prepared-plan": 138182, "over-capacity": 10, "rejection": 3770}),
+            ("codex.hia.control-ndu-evaluation-digest-abi.v1",
+             "fbebdd05d3e0979317a1c9825516d1acc1b519e85a32e24f11308342f80f61cf",
+             2261, 278833, 2261,
+             563122, 563122,
+             {"boundary-setup": 14, "capacity": 2, "concurrent-original": 556, "count-prefix": 60, "original-count-projection": 180, "original-ndu-evaluation": 557666, "over-capacity": 16, "rejection": 4628}),
+            ("codex.hia.control-snapshot-digest-abi.v1",
+             "40ed542f3f9757b4b6037c60d1a81673674be5dba3f66997aecea9719259fc39",
+             3827, 346563, 3827,
+             698604, 698604,
+             {"boundary-setup": 20, "capacity": 2, "concurrent-original": 800, "count-prefix": 100, "original-count-projection": 300, "original-snapshot": 693126, "over-capacity": 14, "rejection": 4242}),
+            ("codex.hia.control-plan-receipt-digest-abi.v1",
+             "4b847a5c3352d31d8350afb8f2b9490f6a80e10931b4289a22f0586a90ad19db",
+             2400, 83670, 2400,
+             172748, 172748,
+             {"boundary-setup": 8, "capacity": 4, "concurrent-original": 308, "count-prefix": 10, "original-count-projection": 30, "original-receipt": 167340, "over-capacity": 10, "rejection": 5038}),
+            ("codex.hia.control-candidate-digest-abi.v1",
+             "60052cc5282137468486c432df5dac8bc7d9dd55e1c1a89697becca178f2714c",
+             3261, 3261, 3261,
+             12634, 12634,
+             {"candidate": 1068, "complete-original-candidate": 6522, "concurrent": 64, "declared-extent-rejection": 12, "exact-capacity": 6, "identifier-byte": 528, "rejection": 4434}),
+        )
+        for schema, digest, whole, frames, original, total, verified, counts in rows:
+            value = {"schema": schema, "passed": True, "native_calls": counts,
+                     "native_call_total": total, "verified_native_calls": verified,
+                     "whole_object_cases": whole, "typed_cases": whole,
+                     "raw_abi_passed": True, "machine_code_execution": True,
+                     "original_profiles_equal": True, "original_rust_oracle_executed": True,
+                     "skipped": 0, "retries": 0}
+            if frames is not None:
+                value["raw_frame_cases"] = frames
+            if original is not None:
+                value["original_case_count"] = original
+            yield digest, value
+
+    def test_counted_original_reports_preserve_all_bytes_and_verified_total(self):
+        report = self.root / "counted-native.json"
+        for digest, value in self.counted_original_report_projections():
+            with self.subTest(schema=value["schema"], original_report_sha256=digest):
+                raw = json.dumps(value).encode()
+                report.write_bytes(raw)
+                self.assertEqual(validate.positive_report(report, "native_calls"),
+                                 {"report": str(report), "sha256": validate.sha(report),
+                                  "native_calls": value["verified_native_calls"]})
+                self.assertEqual(report.read_bytes(), raw)
+
+    def test_counted_original_reports_reject_group_and_total_mutations(self):
+        report = self.root / "counted-native-invalid.json"
+        for digest, value in self.counted_original_report_projections():
+            counts, total = value["native_calls"], value["native_call_total"]
+            mutations = []
+            for key in ("native_calls", "native_call_total", "verified_native_calls"):
+                mutations.append(("missing " + key, {k: v for k, v in value.items() if k != key}))
+            for group in counts:
+                missing = {k: v for k, v in counts.items() if k != group}
+                mutations.append(("missing " + group, {**value, "native_calls": missing,
+                    "native_call_total": sum(missing.values()), "verified_native_calls": sum(missing.values())}))
+                for number in (None, True, False, -1, 0, 2.0, "2", [], {}):
+                    changed = {**value, "native_calls": {**counts, group: number}}
+                    if isinstance(number, (int, float)):
+                        changed.update(native_call_total=total - counts[group] + number,
+                                       verified_native_calls=total - counts[group] + number)
+                    mutations.append((f"{group} {number!r}", changed))
+            mutations.append(("unexpected group", {**value, "native_calls": {**counts, "unknown": 2},
+                              "native_call_total": total + 2, "verified_native_calls": total + 2}))
+            for key in ("native_call_total", "verified_native_calls"):
+                for number in (None, True, False, -1, 0, total - 1, total + 1,
+                               float(total), str(total), [], {}):
+                    mutations.append((f"{key} {number!r}", {**value, key: number}))
+            for shape in (None, True, False, total, [], [total], str(total), {}):
+                mutations.append((f"counts {shape!r}", {**value, "native_calls": shape}))
+            for label, changed in mutations:
+                with self.subTest(schema=value["schema"], original_report_sha256=digest, mutation=label):
+                    raw = json.dumps(changed).encode()
+                    report.write_bytes(raw)
+                    with self.assertRaises(ValueError):
+                        validate.positive_report(report, "native_calls")
+                    self.assertEqual(report.read_bytes(), raw)
+
+    def test_counted_original_reports_require_complete_original_and_typed_populations(self):
+        report = self.root / "counted-populations.json"
+        for digest, value in self.counted_original_report_projections():
+            mutations = []
+            for key in ("whole_object_cases", "typed_cases", "raw_frame_cases", "original_case_count"):
+                if key not in value:
+                    continue
+                mutations.append(("missing " + key, {k: v for k, v in value.items() if k != key}))
+                for number in (None, True, False, -1, 0, value[key] - 1, value[key] + 1,
+                               float(value[key]), str(value[key]), [], {}):
+                    mutations.append((f"{key} {number!r}", {**value, key: number}))
+            # A positive, arithmetically consistent total cannot replace a
+            # missing observation from one of the two actual native exports.
+            group = next(k for k in value["native_calls"]
+                         if k.startswith("original-") and k not in
+                         ("original-usize-prefix", "original-count-projection")
+                         or k == "complete-original-candidate")
+            counts = {**value["native_calls"], group: value["native_calls"][group] // 2}
+            mutations.append(("one native export", {**value, "native_calls": counts,
+                "native_call_total": sum(counts.values()), "verified_native_calls": sum(counts.values())}))
+            for label, changed in mutations:
+                with self.subTest(schema=value["schema"], original_report_sha256=digest, mutation=label):
+                    report.write_text(json.dumps(changed))
+                    with self.assertRaises(ValueError):
+                        validate.positive_report(report, "native_calls")
+
+    def test_counted_original_reports_require_exact_schema_execution_and_zero_retries(self):
+        report = self.root / "counted-execution.json"
+        for digest, value in self.counted_original_report_projections():
+            mutations = []
+            for key in ("raw_abi_passed", "machine_code_execution", "original_profiles_equal",
+                        "original_rust_oracle_executed"):
+                mutations.append(("missing " + key, {k: v for k, v in value.items() if k != key}))
+                for flag in (None, False, 0, 1, "true"):
+                    mutations.append((f"{key} {flag!r}", {**value, key: flag}))
+            for key in ("retries", "skipped"):
+                mutations.append(("missing " + key, {k: v for k, v in value.items() if k != key}))
+                for number in (None, True, False, -1, 1, 0.0, "0", [], {}):
+                    mutations.append((f"{key} {number!r}", {**value, key: number}))
+            for schema in (None, [], {}, "unreviewed-schema", value["schema"].replace(".v1", ".v2")):
+                mutations.append(("schema " + repr(schema), {**value, "schema": schema}))
+            mutations.extend((("failed report", {**value, "passed": False}),
+                              ("failed status", {**value, "status": "failed"})))
+            for label, changed in mutations:
+                with self.subTest(schema=value["schema"], original_report_sha256=digest, mutation=label):
+                    report.write_text(json.dumps(changed))
+                    with self.assertRaises(ValueError):
+                        validate.positive_report(report, "native_calls")
+
     def test_junit_rejects_zero_skip_failures_and_missing_case_records(self):
         log = self.root / "stderr"
         log.write_text("Summary: 1 test run, 1 passed, 0 skipped\n")
