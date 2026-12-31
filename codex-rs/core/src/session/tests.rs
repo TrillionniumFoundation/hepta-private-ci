@@ -13897,3 +13897,6 @@ async fn normal_completion_observer_excludes_start_abort_and_suspend_owners() {
         "normal completion must never wait on a start, explicit abort or suspension owner"
     );
 }
+
+#[path = "compact_completion_budget_tests.rs"]
+mod compact_completion_budget_tests;

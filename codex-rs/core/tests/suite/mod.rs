@@ -143,6 +143,7 @@ mod retry_after;
 mod review;
 mod rmcp_client;
 mod rollout_budget;
+mod rollout_budget_compaction;
 mod rollout_list_find;
 mod safety_buffering;
 mod safety_check_downgrade;

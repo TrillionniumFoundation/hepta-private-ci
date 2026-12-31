@@ -18,6 +18,7 @@ use codex_protocol::protocol::RawResponseCompletedEvent;
 use codex_protocol::protocol::TokenUsage;
 use codex_rollout_trace::CompactionTraceContext;
 use tracing::info;
+use tracing::warn;
 
 pub(super) struct RemoteCompactV2Attempt {
     pub(super) trace_input_history: Option<Vec<ResponseItem>>,
@@ -112,15 +113,28 @@ pub(super) async fn run_remote_compact_v2_attempt(
     trace_attempt.record_result(
         compaction_output_result
             .as_ref()
-            .map(|output| std::slice::from_ref(&output.compaction_output)),
+            .and_then(|output| output.compaction_output.as_ref())
+            .map(std::slice::from_ref),
     );
     let RemoteCompactionV2Output {
         compaction_output,
         response_id,
         token_usage,
     } = compaction_output_result?;
-    // TODO: Emit this before compaction output validation so malformed completed
-    // responses still surface their raw upstream usage.
+    // Charge observed completion before any cancellable event delivery. Keep
+    // the original shape error primary if accounting also rejects the usage.
+    let budget_result = token_usage
+        .as_ref()
+        .map_or(Ok(()), |usage| sess.record_rollout_budget_usage(usage));
+    if compaction_output.is_err()
+        && let Err(budget_error) = &budget_result
+    {
+        warn!(
+            %response_id,
+            error = %budget_error,
+            "rollout budget rejected completed remote compaction v2 with invalid output"
+        );
+    }
     sess.send_event(
         turn_context,
         EventMsg::RawResponseCompleted(RawResponseCompletedEvent {
@@ -129,6 +143,8 @@ pub(super) async fn run_remote_compact_v2_attempt(
         }),
     )
     .await;
+    let compaction_output = compaction_output?;
+    budget_result?;
     let mut prompt_input = prompt.input;
     prompt_input.pop();
     Ok(RemoteCompactV2Attempt {
