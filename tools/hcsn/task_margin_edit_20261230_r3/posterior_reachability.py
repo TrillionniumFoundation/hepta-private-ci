@@ -126,9 +126,10 @@ def probe(name, rows, prior24, old_plan, joint, new_rms, result_tree, fields, sa
         info.update(reported_minimum_buffered_lp_cost=float(result.fun),
             normalized_coefficients=beta.tolist(), absolute_update_epigraph=result.x[48:].tolist(),
             maximum_buffered_lp_violation=max(0., float(np.max(a@result.x-rhs))))
+        info["solver_inequality_marginals"] = np.asarray(result.ineqlin.marginals).tolist()
         save()
         info["exact_required_margin_dual"] = exact_dual_bound(signs[:, None]*h[ids], required,
-            prior, rms, -np.asarray(result.ineqlin.marginals[:len(ids)]))
+            prior, rms, -np.asarray(info["solver_inequality_marginals"][:len(ids)]))
         save()
         try:
             candidate = materialize(beta, rms)
