@@ -1,4 +1,4 @@
-"""Explicit HIA source-package layout; Python transports captured opaque bytes."""
+"""Explicit HIA layout and complete bounded native opaque source transport."""
 import hashlib
 import json
 from pathlib import Path
@@ -13,6 +13,10 @@ INPUTS = {
     "layout_selection_sha256": "native_source_layout.selection.json",
     "layout_source_sha256": "experimental/native_source_package_layout/layout.hepta",
     "layout_contract_sha256": "experimental/native_source_package_layout/contract.json",
+    "layout_transport_driver_sha256": "experimental/native_source_package_layout/transport_execute.py",
+    "layout_transport_observer_sha256": "experimental/native_source_package_layout/transport_child.py",
+    "layout_transport_admission_sha256": "native_source_transport_admission.py",
+    "layout_transport_cargo_helper_sha256": "cargo_native_source_transport.rs",
 }
 ERRORS = {
     0xfffffff0: "requires 1..128 modules",
@@ -53,7 +57,8 @@ class NativeSourceLayout:
         self.config = json.loads(selected)
         fields = {"schema", "backend", "revision", "compiler_sha256", "source_sha256",
                   "contract_sha256", "kernel_object_sha256", "kernel_image_sha256",
-                  "image_format", "observer_sha256", "observer_driver_sha256"}
+                  "image_format", "observer_sha256", "observer_driver_sha256",
+                  "transport_driver_sha256", "transport_observer_sha256"}
         if (set(self.config) != fields
                 or self.config["schema"] != "codex.hia.native-source-layout-selection.v1"
                 or self.config["backend"] != MODE or self.config["image_format"] != IMAGE_FORMAT
@@ -75,6 +80,14 @@ class NativeSourceLayout:
             if sha(raw) != self.config[field]:
                 raise ValueError("source layout requires the unchanged pinned observer")
             self.inputs[path] = raw
+        for field, key in (("transport_driver_sha256", "layout_transport_driver_sha256"),
+                           ("transport_observer_sha256", "layout_transport_observer_sha256")):
+            if sha(self.inputs[self.root / INPUTS[key]]) != self.config[field]:
+                raise ValueError("source layout requires its exact native transport programs")
+        transport_path = self.root / INPUTS["layout_transport_driver_sha256"]
+        transport = {"__file__": str(transport_path), "__name__": "fixed_source_transport"}
+        exec(compile(self.inputs[transport_path], str(transport_path), "exec"), transport)
+        self.transport_invoke = transport["invoke"]
         checked = assemble(self.source)
         self.core_sha256 = checked.sha256
         profile({"modules": [AUXILIARY]}, AUXILIARY, checked.as_dict())
@@ -103,7 +116,9 @@ class NativeSourceLayout:
         (self.directory / "calls").mkdir(mode=0o700)
         for name, raw in (("selection.json", self.inputs[self.selection]),
                           ("observer.py", self.inputs[self.observer]),
-                          ("observer-driver.py", self.inputs[self.observer_driver])):
+                          ("observer-driver.py", self.inputs[self.observer_driver]),
+                          ("transport-execute.py", self.inputs[self.root / INPUTS["layout_transport_driver_sha256"]]),
+                          ("transport-child.py", self.inputs[self.root / INPUTS["layout_transport_observer_sha256"]])):
             (self.directory / name).write_bytes(raw)
         obj, compilation = compile_stage(self.directory, "bootstrap-kernel", compiler,
                                          self.prepared, output_extension=".o")
@@ -187,6 +202,22 @@ class NativeSourceLayout:
         self.unchanged()
 
     def _package(self, sources, directory):
+        import resource
+        import time
+
+        started = time.monotonic()
+        deadline = started + LIMITS["wall_seconds"]
+        usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+        initial_cpu = usage.ru_utime + usage.ru_stime
+
+        def package_budget():
+            usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+            cpu = usage.ru_utime + usage.ru_stime - initial_cpu
+            wall = time.monotonic() - started
+            if cpu < 0 or cpu > LIMITS["cpu_seconds"] or time.monotonic() >= deadline:
+                raise TimeoutError("complete metadata and opaque source package budget exceeded")
+            return cpu, wall
+
         count = len(sources)
         packet = bytearray(struct.pack("<QQQQ", 1, count, 0, 0))
         captured = []
@@ -229,8 +260,12 @@ class NativeSourceLayout:
         total, = struct.unpack_from("<Q", output, 24)
         if not 24 <= total <= LIMITS["maximum_package_bytes"]:
             raise ValueError("source layout total is outside original transport bounds")
-        wire = bytearray(total)
-        wire[:24] = output[:24]
+        opaque = b"".join(raw for _, raw in captured)
+        transport, wire = self.transport_invoke(self.image, self.config["kernel_image_sha256"],
+                                                 opaque, output, directory / "transport",
+                                                 deadline=deadline)
+        if type(wire) is not bytes or len(wire) != total or wire[:24] != output[:24]:
+            raise ValueError("native source transport returned another complete package")
         covered = 24
         for i, (_, raw) in enumerate(captured):
             row = output[32 + i * 192:32 + (i + 1) * 192]
@@ -241,12 +276,11 @@ class NativeSourceLayout:
             header_label = row[32:56 + label_bytes]
             if len(header_label) != start - at:
                 raise ValueError("source layout header transport coverage differs")
-            wire[at:start] = header_label
-            wire[start:start + extent] = raw
+            if wire[at:start] != header_label or wire[start:start + extent] != raw:
+                raise ValueError("native source transport altered an ordered header or opaque member")
             covered = start + extent
         if covered != total or list(sources.items()) != captured:
             raise ValueError("source layout ordered input or complete coverage differs")
-        wire = bytes(wire)
         (directory / "layout.bin").write_bytes(output)
         recipe = {
             "schema": "codex.hia.native-source-layout-emission.v1", "status": "built",
@@ -260,10 +294,27 @@ class NativeSourceLayout:
             "invocation_sha256": sha((directory / "calls/package.receipt.json").read_bytes()),
             "request_sha256": sha((directory / "calls/package.request.json").read_bytes()),
             "source_unchanged": True, "abi_status": 0, "workspace_bytes": 0,
-            "framing_owner": "HIA validation, ordered errors, wire headers, labels and offsets",
-            "host_owner": "capture object types and opaque bytes; bounded allocation and copying",
+            "framing_owner": "HIA validation, ordered errors, headers, labels, offsets and complete byte emission",
+            "host_owner": "capture immutable opaque bytes and enforce one cumulative package budget",
+            "transport_backend": "native-hia-source-package-window-v1",
+            "transport_driver_receipt_sha256": sha((directory / "transport/driver.json").read_bytes()),
+            "transport_invocation_sha256": transport["invocation_sha256"],
+            "transport_request_sha256": transport["request_sha256"],
+            "transport_source_sha256": sha(opaque), "transport_source_bytes": len(opaque),
+            "transport_window_count": transport["chunks"],
+            "transport_input_unchanged": transport["input_unchanged"],
+            "transport_output_complete": transport["ordered_coverage"],
+            "package_budget_cpu_seconds": LIMITS["cpu_seconds"],
+            "package_budget_wall_seconds": LIMITS["wall_seconds"],
             "legacy_package_called": False,
         }
+        from native_source_transport_admission import FILES
+        for name in FILES:
+            path = directory / "transport" / name
+            self.inputs[path] = path.read_bytes()
+        self.unchanged()
+        cpu, wall = package_budget()
+        recipe.update(package_cpu_seconds=cpu, package_wall_seconds=wall)
         recipe_raw = rendered(recipe)
         (directory / "package.json").write_bytes(recipe_raw)
         for name in ("package.json", "layout.bin", "calls/package.input.bin", "calls/package.output.bin",
@@ -271,6 +322,8 @@ class NativeSourceLayout:
             path = directory / name
             self.inputs[path] = path.read_bytes()
         self.recipe, self.recipe_sha256 = recipe, sha(recipe_raw)
+        self.unchanged()
+        package_budget()
         return wire
 
     def accept_batch(self, output, compiler, stage, producer_receipt):

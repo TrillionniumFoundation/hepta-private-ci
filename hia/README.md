@@ -114,7 +114,7 @@ Remaining boundaries and the next concrete code work are:
 | --- | --- |
 | Python config capture, opaque source transport and the unselected ELF wrapping path | Native ELF naming selects the HIA startup-object emitter, launcher extractor and producer entry packer described below. The explicit source-layout selector also moves package validation, headers and offsets into HIA. Migrate config capture and transport while retaining the existing post-exec limits and complete executable comparison. |
 | GNU as for unselected adapter routes; GNU ld for B0 and unselected shared fixtures | Selected native naming emits the fixed FD-transfer, FD-sync and startup-budget objects. Selected HIA shared linking emits pure-object libraries and the two closed FD adapter/policy profiles, with whole bytes compared to independent GNU oracles. General linking and the remaining assembler routes require separate implementations and acceptance. |
-| Python JSON receipts, source/cold custody and Cargo admission parsing | Emit and verify one bounded, canonical HIA receipt format with the same source/object/archive bindings and mutation refusals; keep actual process supervision and durable publication explicitly owned until separately migrated. |
+| Python JSON evidence, source/cold custody and Cargo admission parsing | The explicit static-link receipt selector below emits the original bounded canonical text in HIA and binds it through Python/Cargo admission. Other receipt formats, actual process supervision and durable publication retain their existing owners. |
 | CPython B0 and official cold replay; Rust Agentd runtime I/O | These remain real dependencies. Producer success does not establish a Python-free cold installer or an HIA-owned Agentd event loop, clock, readiness, UDS listener or durable database. |
 
 ## Explicit HIA archive backend
@@ -330,7 +330,7 @@ limits. These checks accompany the independent component and original wrapping
 oracles; component fixtures alone do not qualify an integrated product.
 
 The remaining migrations include config capture, opaque source transport,
-canonical receipt emission, upstream bootstrap assembly, general linking and
+other receipt formats, upstream bootstrap assembly, general linking and
 the default CLI/cold installer. The source-layout selector below owns the
 selected package framing. Agentd's event loop and durable writers retain their
 existing owners.
@@ -487,6 +487,56 @@ The unselected route keeps its original package implementation. Python still
 owns configuration capture, opaque-byte transport, process supervision and JSON
 receipts; source layout alone does not replace the cold installer or the product
 state owners.
+
+## Explicit HIA static-link receipt emission
+
+Build and validation accept
+`--native-link-receipt /absolute/native_link_receipt.selection.json`.
+The selected file must equal `hia/native_link_receipt.selection.json` exactly.
+The selector is independent of the source producer, archive, naming, shared-link
+and source-layout selections. It requires the original native B1/B2/B3 build;
+seed-only builds reject it.
+
+```sh
+python3 -B hia/build.py \
+  --hepta-root /absolute/locked-hepta \
+  --output /absolute/new-build \
+  --native-link-receipt hia/native_link_receipt.selection.json
+```
+
+The auxiliary `experimental/native_link_receipt/emit.hepta` validates and emits
+the original ordered `codex.hia.static-link.v1` through `v6` text. The existing
+field names, order, source/object/archive identities and final LF stay intact.
+Python captures the already selected fields; the HIA kernel validates the
+bounded field frame and writes the actual receipt bytes. The unselected path
+keeps its existing writer. A selected failure rejects the build without a host
+emission fallback.
+
+The frame has a 32-byte header, 17 to 64 unique fields, keys of 1 to 64 bytes and
+values of 1 to 1024 bytes. Input and output extents are at most 65536 bytes, and
+workspace is exactly zero. The kernel validates the complete frame before
+checking output capacity or writing output. Rejections preserve the complete
+output buffer; successful calls preserve the unused output tail.
+
+Each selected build compiles the auxiliary with its actual locked B3 and checks
+the exact object and unchanged flat text image. A selected source producer
+compiles it in the same complete source batch. The auxiliary is separate from
+the product module inventory. Calls retain the original observer's 10-second
+CPU, 20-second wall, 256 MiB address-space and 8 MiB stack limits, with the
+original file, descriptor, core-dump and nondumpability restrictions.
+
+The build retains the field frame, observer request and result, complete output
+buffer, per-module emission record and canonical binding to the original build
+report. Python and Cargo admission recheck these inputs and all original link
+fields. The unified validator adds `native-link-receipt-abi` for the selected
+path, and matrix admission requires its complete locked-module inventory and
+resource/refusal results. The existing Cargo receipt test also exercises
+coherently rehashed invalid emission evidence.
+
+This selector owns static-link text emission. Configuration capture, observer
+supervision, JSON evidence, file I/O, durable publication, FD receipt formats,
+upstream bootstrap and the default cold installer retain their existing owners.
+Its records do not claim whole-product qualification.
 
 ## Validation and migration
 

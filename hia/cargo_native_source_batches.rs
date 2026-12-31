@@ -159,6 +159,7 @@ fn hia_admit_shared_source_startup(
 }
 
 fn hia_admit_source_layout_batches(
+    root: &std::path::Path,
     dir: &std::path::Path,
     producer: &str,
     backend: &str,
@@ -348,6 +349,7 @@ fn hia_admit_source_layout_batches(
             hia_json_hash(selection, "observer_sha256")
         );
         hia_archive_limits(&invocation, layout.len(), 0);
+        hia_admit_source_transport(root, dir, &relative, selection, &recipe, &layout, &wire);
     }
     assert_eq!(observed, expected, "complete native layout source order");
 }

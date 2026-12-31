@@ -5,6 +5,8 @@ import re
 from pathlib import Path
 import subprocess
 
+from consumer_cargo_artifacts import select_libraries
+
 from ndu_pareto_original import ROOT, frozen_sources, require, sha
 
 DRIVER = r'''
@@ -125,7 +127,12 @@ def compare_preference_consumers(work, directory, report, dependencies, bridge):
     require(authority["git_blob"] == "e26a97ba4b9063bc85e5daa491a917b7fcc608b2",
             "retained complete preference solver differs")
     work.mkdir(parents=True, exist_ok=False)
-    libraries = list(dependencies.glob("libcodex_hepta_types-*.rlib"))
+    original_build = report["consumer_oracle"]["commands"][0]
+    manifest_index = original_build["argv"].index("--manifest-path") + 1
+    original = Path(original_build["argv"][manifest_index]).parent
+    libraries = list(select_libraries(
+        original_build, original, dependencies, ("codex_hepta_types",), inputs,
+        "ambiguous real frozen primitive types").values())
     require(len(libraries) == 1, "ambiguous real frozen primitive types")
     paths = [Path(__file__).resolve(), libraries[0], bridge,
              directory / "libcodex_hia_types_fixed.a", directory / "libcodex_hia_ndu_pareto.a",

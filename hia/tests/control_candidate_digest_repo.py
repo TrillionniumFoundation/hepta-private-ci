@@ -54,6 +54,7 @@ SUPPORT = (
     "control_candidate_digest_protocol.py",
     "control_candidate_digest_raw.py",
     "control_candidate_digest_repo.py",
+    "test_control_candidate_profile_admission.py",
     "control_candidate_digest_reply_mutations.py",
     "control_candidate_digest_native_probe.py",
     "test_control_candidate_digest_abi.py",
@@ -86,6 +87,22 @@ def frozen_sources(work, report):
     admit_default_projection(report)
     return result
 
+def admit_memory_profile(build, contract, lock):
+    """Bind the candidate ABI to its profile and the complete canonical profile map."""
+    profile = "candidate-owned-slice-extents-v1"
+    assert contract["memory_profile"]["name"] == profile
+    assert contract["memory_profile"]["maximum_buffer_extent"] == (1 << 63) - 1
+    assert contract["native_calling_convention"] == "borrowed-buffers-u32-v1"
+    expected_profiles = lock.get("memory_profiles")
+    assert isinstance(expected_profiles, dict)
+    assert build["toolchain"].get("memory_profiles") == expected_profiles
+    assert set(expected_profiles) <= set(build["modules"])
+    assert expected_profiles.get(MODULE) == profile
+    assert build["toolchain"]["borrowed_buffer_capacity"] == 1_048_576
+    assert build["modules"][MODULE]["memory_profile"] == profile
+    assert build["modules"][MODULE]["entry_profile"] == "borrowed-buffers-u32-v1"
+    assert build["build_mode"] != "seed-only"
+
 def prepare(args, work, report):
     native = args.library_dir.resolve(strict=True)
     native_inputs(native / "network_host.so", ROOT / "hia/network_host.hepta",
@@ -97,18 +114,10 @@ def prepare(args, work, report):
     contract = json.loads(contract_path.read_bytes())
     assert contract["schema"] == "codex.hia.control-candidate-digest-buffer-contract.v1"
     assert contract["module"] == MODULE
-    profile = "candidate-owned-slice-extents-v1"
-    assert contract["memory_profile"]["name"] == profile
-    assert contract["memory_profile"]["maximum_buffer_extent"] == (1 << 63) - 1
-    assert contract["native_calling_convention"] == "borrowed-buffers-u32-v1"
-    locked_profiles = json.loads((ROOT / "hia/toolchain.json").read_bytes())["memory_profiles"]
-    assert build["toolchain"].get("memory_profiles") == locked_profiles
-    assert set(locked_profiles) <= set(build["modules"])
-    assert locked_profiles.get(MODULE) == profile
-    assert build["toolchain"]["borrowed_buffer_capacity"] == 1_048_576
-    assert build["modules"][MODULE]["memory_profile"] == profile
-    assert build["modules"][MODULE]["entry_profile"] == "borrowed-buffers-u32-v1"
-    assert build["build_mode"] != "seed-only"
+    lock_path = ROOT / "hia/toolchain.json"
+    track(report, lock_path)
+    lock = json.loads(lock_path.read_bytes())
+    admit_memory_profile(build, contract, lock)
     assert (contract["reference"]["revision"], contract["reference"]["tree"]) == (REVISION, TREE)
     assert contract["reference"]["manifest_sha256"] == MANIFEST_SHA
     kernel = track(report, ROOT / ("hia/" + MODULE + ".hepta"))

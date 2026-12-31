@@ -272,6 +272,7 @@ def mutation_paths(paths, module):
         name = path.name.split(".", 1)[0]
         if name in names and name != module and (
                 "native-archive" in path.parts or "native-elf-naming" in path.parts or
+                "native-link-receipt" in path.parts or
                 path.name == name + ".o"):
             continue
         yield path

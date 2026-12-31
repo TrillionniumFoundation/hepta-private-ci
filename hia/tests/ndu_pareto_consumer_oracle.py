@@ -5,6 +5,8 @@ from pathlib import Path
 import shutil
 import subprocess
 
+from consumer_cargo_artifacts import select_libraries
+
 from ndu_pareto_original import FIXTURES, ROOT, frozen_sources, require, sha
 
 
@@ -59,6 +61,7 @@ def build_consumers(work, directory, report):
         (types / "src" / (name + ".rs")).write_text(sources["types_" + name + ".rs.txt"])
     target = original / "target"
     command([os.environ.get("CARGO", "cargo"), "build", "--locked",
+                         "--message-format=json-render-diagnostics",
              "--manifest-path", str(original / "Cargo.toml"),
              "--target-dir", str(target)], work, "original-build", commands)
     old_binary = target / "debug/hia-ndu-pareto-original"
@@ -97,7 +100,9 @@ def build_consumers(work, directory, report):
          "--cfg", 'feature="hia-native"',
          str(ROOT / "codex-rs/utils/hia-native/src/lib.rs"), "-o", str(bridge)],
         work, "bridge-build", commands)
-    libraries = list(dependencies.glob("libcodex_hepta_types-*.rlib"))
+    libraries = list(select_libraries(
+        commands[0], original, dependencies, ("codex_hepta_types",), inputs,
+        "ambiguous frozen NDU primitive library").values())
     require(len(libraries) == 1, "ambiguous frozen NDU primitive library")
     bind(inputs, libraries[0])
     binary = current / "consumer"

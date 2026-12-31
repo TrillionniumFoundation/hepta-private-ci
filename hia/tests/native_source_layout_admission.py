@@ -6,11 +6,14 @@ import struct
 
 from native_source_layout_backend import AUXILIARY, INPUTS, LIMITS, MODE
 from native_source_producer import package, unpack
+from native_source_transport_admission import FILES as TRANSPORT_FILES, admit_transport
 
 FILES = ("backend.json", "selection.json", "observer.py", "observer-driver.py", "kernel.json",
          "bootstrap-kernel.o", "bootstrap-kernel.input.bin", "kernel.image.bin", "bootstrap-compilation.json",
          "batch.json", "batch-compilation.json", "package.json", "layout.bin", "calls/package.input.bin",
-         "calls/package.output.bin", "calls/package.request.json", "calls/package.receipt.json")
+         "calls/package.output.bin", "calls/package.request.json", "calls/package.receipt.json",
+         "transport-execute.py", "transport-child.py",
+         *("transport/" + name for name in TRANSPORT_FILES))
 
 
 def sha(raw):
@@ -160,6 +163,7 @@ def admit(directory, build, producer, source_root):
                 "return_encoding": "zero-extended-u32"}
     require(all(type(invocation.get(k)) is type(v) and invocation[k] == v for k, v in expected.items()),
             "source layout original observer result differs")
+    inputs.update(admit_transport(selected, selected, selection, recipe, wire, source_root))
     return inputs
 
 

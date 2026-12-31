@@ -118,12 +118,17 @@ def expected_names(build):
         require(build["source_package_framing"] == layout_mode and build["object_naming"] == naming_mode,
                 "native batch layout requires its explicit native startup selection")
         names.append(layout)
+    if "link_receipt_backend" in build:
+        from native_link_receipt_backend import AUXILIARY as receipt, MODE as receipt_mode
+        require(build["link_receipt_backend"] == receipt_mode, "unknown native link receipt selection")
+        names.append(receipt)
     require(len(names) == len(set(names)), "duplicate locked source batch member")
     return names
 
 
 def source_path(name):
-    return {"native_archive_kernel": "experimental/native_archive/archive_emit.hepta",
+    return {"native_link_receipt_kernel": "experimental/native_link_receipt/emit.hepta",
+            "native_archive_kernel": "experimental/native_archive/archive_emit.hepta",
             "native_elf_naming_kernel": "experimental/native_elf_naming/normalize.hepta",
             "native_source_layout_kernel": "experimental/native_source_package_layout/layout.hepta",
             "native_elf_shared_kernel": "experimental/native_elf_shared_stream/link_shared_stream.hepta"}.get(
