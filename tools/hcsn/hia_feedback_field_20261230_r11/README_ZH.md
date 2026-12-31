@@ -1,19 +1,30 @@
-# R11 固定金融反馈场：紧凑 Q58 表与 HIA 消费者源码
+# 金融反馈值场的 HIA 原生消费者（R11）
 
-当前为**源码和表示阶段**，尚无本模块的实际表、ELF 或数值通过结果。原 R8 的真实频率编辑成功不自动给本模块机器消费资格。
+本目录把原已冻结的 157 叶金融反馈 FIELD 转换为 Q58 共享端点表，交给 HIA v9 的 readbuf/mutbuf 数值消费者。全部公式、样本、误差门和阶段预算已经固定；截至这次源码提交，仅完成源码审阅、AST 和字节身份检查，尚未构造实际表或执行本算子原生面板。
 
-本方案把固定 157 叶 FIELD 的端点+s(1-s)q 分解转为 26,456 字节 Q58 表；全部 158 端点共享。通用 HIA v9 消费者实际读取这个表、8 轮二分选叶、21 次准确宽乘积/截向零、最后编码为 binary64。它不是只回传字段身份，也不在运行时调用宿主金融函数。
+## 固定流程
 
-## 代码与准入
+1. 依据 EXECUTION_MANIFEST.json 核对 source commit 与全部文件 SHA。run_isolated.py 不带 --execute 时只检查输入和环境。
+2. construct 阶段只执行一次 compile_field.construct 和一次独立 actual-byte audit，共用 60 秒科学截止、90 秒含归档总门。成功后保留实际 FIELD_Q58.bin、CONSTRUCTION、INDEPENDENT_CHECK、WORKLOAD、RESULTS 和最终资源收据。
+3. 按 HIA_PLAN.json，用真实准备结果和固定源创建单个 context/candidate，执行 Core admission、一次 canonical shared emit、同实现 encoding check 和固定两案例 workload。全部真实请求、响应、保留回执、测量和完整费用账本另行保存；不采用生产 slot。
+4. bind_build.py 只验证完整工具目录模式、固定原请求、原始 scoped checks、实际 ELF/表/回执字节与准备结果身份，生成 SERVICE_BUILD.json；它不重新构造字段或执行 native。
+5. native 阶段对同一表/ELF执行固定有效点、12 个隔离 Core trap 负对照、宿主输入/制品身份负对照及四条实现路径计时。180 秒科学、240 秒含归档总门，失败保留，不改点集补考。
 
-- compile_field.py：严格绑定原 FIELD SHA，按实际保存值作精确有理转换；逐叶检查溢出、Bernstein 输出域和统一额外误差 <=1e-14。
-- emit.py：生成 v9 readbuf/mutbuf 原生消费者。数学目标为有限 x>=0 的饱和反馈 g；-0 按 0 处理，x>=16 返回末端。
-- THEORY_ZH.md：共享端点 C0、系数舍入、输入量化、21 次乘积误差、扩大后的宽乘法域、输出编码与支持范围。
-- PROTOCOL_ZH.md：固定后续样本、失败/费用保留及分阶段资源框架。独立 checker、实际消费者包装与最终执行 manifest 尚待完成并审阅。
-- HIA_DISCOVERY.json：固定 Gaussian 源和实时能力来源，及尚未取得终态的只读资源读取。它们不是科学提交，不能用 UNKNOWN 推断已执行或已失败的数值结果。
+包装器的完整参数由 --help 给出；两个可复现入口为：
 
-当前后端是只含整数/布尔操作的 direct x86-64 后端。v9 字节 ABI 支持不等于全程序 refinement；数学统一界依赖声明的整数语义，实际 Core 准入、编码核查和 ELF 样本必须另做。输入量化后的机器映射并非连续/处处可微；此处的 C0 是共享端点的实多项式性质。
+```text
+python run_isolated.py --stage construct --execute --root SOURCE_ROOT --manifest MANIFEST --manifest-sha256 EXACT_SHA --field EXACT_FIELD --work NEW_WORK --archive NEW_ARCHIVE --provider-label ACTUAL_PROVIDER
+python run_isolated.py --stage native --execute --root SOURCE_ROOT --manifest MANIFEST --manifest-sha256 EXACT_SHA --field EXACT_FIELD --build ACTUAL_BOUND_BUILD --build-manifest-sha256 EXACT_BUILD_SHA --work NEW_WORK --archive NEW_ARCHIVE --provider-label ACTUAL_PROVIDER
+```
 
-本单位不修改 FIELD、R8 原件、原 posterior 编辑约束或既有生产代码。PRIOR_REQUEST_OBSERVATION.json 只记录对原 UNKNOWN 请求的一次正式只读观察，仍不声称其已终止、取消成功或释放。
+build_payload.py 只无损压缩这些冻结字节，供 HeptaRuntime 云端或已记录拒绝后的同源 CPU 回退使用。任何 UNKNOWN 只恢复原请求；已有工作目录拒绝重放。
 
-所有阶段冻结后，根代理完成数学和资源静审才执行唯一固定面板；出现拒绝保留失败，不改精度或重选公式补考。
+## 可声称和不可声称的范围
+
+THEORY_ZH.md 给出条件于所声明整数语义的系数量化、输入量化、Horner 舍入和 binary64 输出编码误差；independent_check.py 从实际二进制字段独立重算。原生有限点执行与这些数学界分别报告。完整多函数/缓冲区编译器精化仍不在当前 HIA 独立证明支持范围内。
+
+这是值核。量化整数程序本身的 AD 不代表连续 g 的导数；片间和饱和端点不默认 C1；值误差不推出导数误差。本轮不增加梯度或 Itô 观测资格。详细边界见 EXECUTION_CONTRACT_ZH.md。
+
+26,456 字节表与相同布局的 F64 数值表一样大。相对原 6,858,811 字节 FIELD JSON 的缩小主要来自移除文本/证明记录，不是同比例模型权重压缩。四条标量实现路径的计时也不代表强向量宿主基线或整网训练速度。
+
+R8 的频率直接写入原件、旧任务编辑的失败，以及原 UNKNOWN posterior 请求均保留原身份。本目录不替代或重试它们。
