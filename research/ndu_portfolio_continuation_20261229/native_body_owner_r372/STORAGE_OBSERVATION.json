@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.native-body.owner-storage.observed-result-with-reset-gap.v1",
+  "source": {
+    "bytes": 142024,
+    "sha256": "624bb8705b2192ec8d40bd7878e59ab2786ae33749147cd4c921794aeae00ded"
+  },
+  "harness": {
+    "bytes": 11104,
+    "sha256": "318f7df72c1ec0aa2f0d759f9fc293058b3dae87ce8a41148000a5cb53456d9e"
+  },
+  "owner": {
+    "bytes": 7728,
+    "sha256": "4f47b040636873144fd2e060a7b1f4fa8794dba772394eec20504d905401de5a"
+  },
+  "retained_dispatch_tool_result": {
+    "chunk_id": "80b9eb",
+    "wall_time_seconds": 1.001464279,
+    "session_id": 39498,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "retained_completion_tool_result": {
+    "chunk_id": "78ace1",
+    "wall_time_seconds": 0.000030036,
+    "exit_code": 0,
+    "original_token_count": 55,
+    "output": "{\"child_dispatch_attempted\": true, \"errors\": [], \"owner_receipt\": {\"bytes\": 9842, \"sha256\": \"ca0ec221cafe95dbd8c233d9abfaafd9813c1e232edc94900a2dce447991a76d\"}, \"passed\": true, \"returncode\": 0, \"source_unchanged\": true}\n"
+  },
+  "observed_readback": {
+    "methods": 6,
+    "failures": 0,
+    "errors": 0,
+    "source_inputs_unchanged": 23,
+    "test_seconds": 0.313,
+    "owner_elapsed_seconds": 0.9676253920006275,
+    "returncode": 0,
+    "new_native_calls": 0,
+    "new_model_calls": 0,
+    "new_provider_operations": 0,
+    "result": {
+      "bytes": 1369,
+      "sha256": "0510c27e494e7b18f11698d5249f708ee1dd3d51168f48d13919eea60b3893b0"
+    },
+    "owner_receipt": {
+      "bytes": 9842,
+      "sha256": "ca0ec221cafe95dbd8c233d9abfaafd9813c1e232edc94900a2dce447991a76d"
+    },
+    "stderr": {
+      "bytes": 878,
+      "sha256": "06cfb83dd92a110988774f9dc34939e67eeb786ca5957f9b024c8e47e5de647a"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "output_bytes_before_owner_receipt": 39853291
+  },
+  "retention_gap": {
+    "cause": "executor disconnected and restarted; /dev/shm and /tmp were observed empty",
+    "original_full_owner_receipt_retained": false,
+    "original_artificial_fixture_files_retained": false,
+    "unit_result_text_was_fully_observed_in_completed_tool_output": true,
+    "execution_not_replayed": true,
+    "normal_provider_qualification": false,
+    "scientific_body_menu_qualification": false
+  },
+  "scope": "Observed six storage/completion unit tests only. The loss of local original files is disclosed; this note is not a replacement original owner receipt."
+}
