@@ -1,0 +1,54 @@
+{
+  "AST_module_parses": 14,
+  "Hessian_calls": 0,
+  "TRUTHS_reads": 0,
+  "actual_planned_graph_upper": 28,
+  "actual_planned_logical_observation_upper": 141,
+  "actual_runtime_source_generated": false,
+  "cloud_runs": 0,
+  "colab_executable_hard_cap_bytes": 262144,
+  "cost_this_metadata_pass_only": {
+    "cpu_seconds": 0.004495752999999998,
+    "wall_seconds": 0.021251975998893613
+  },
+  "extra_protocol_AST_parse": 1,
+  "frozen_bytes": 399353,
+  "frozen_files": 36,
+  "new_qualification_runs": 0,
+  "notes": [
+    "No baseline actual trajectory read or used to tune this version",
+    "Only two core text changes, full-byte diff preserved",
+    "All new qualification cases target cache/common-snapshot behavior; no old eight-group execution",
+    "The one new qualification uses f_j=.8*x_j+.05*x_(j+1 mod7), A=I and a fixed manufactured tiny rational root; this is only synthetic and does not alter actual clean_d2",
+    "Counters separate core logical oracle requests from actual underlying graph point/asset methods",
+    "Final runtime source has not been built; exact size gate is mandatory after results and root review exist"
+  ],
+  "old_suite_runs": 0,
+  "qualification_cache_instances": 9,
+  "qualification_command": [
+    "python",
+    "-I",
+    "-B",
+    "/workspace/scratch/9712401570d1/hcsn_coalesced_cells_v2/qualify_cache_stub.py",
+    "--freeze",
+    "/workspace/scratch/9712401570d1/hcsn_coalesced_cells_v2/SOURCE_FREEZE_V2.json",
+    "--freeze-sha256",
+    "4ddc1df6abf4fe689d85c2d97f2f4eee4f13e53ca4b9502f6dda490c1d1eab29",
+    "--out",
+    "/workspace/scratch/9712401570d1/hcsn_coalesced_cells_v2/qualification_v2"
+  ],
+  "qualification_core_runs": 1,
+  "qualification_groups": 6,
+  "qualification_logical_cache_request_upper": 190,
+  "qualification_stub_oracle_upper": 68,
+  "real_graph_calls": 0,
+  "real_graph_imports": 0,
+  "schema": "hepta.hcsn.coalesced.prepared-handoff.v2",
+  "shared_files_byte_identical": 17,
+  "source_freeze": {
+    "bytes": 6258,
+    "sha256": "4ddc1df6abf4fe689d85c2d97f2f4eee4f13e53ca4b9502f6dda490c1d1eab29"
+  },
+  "source_imports": 0,
+  "status": "frozen_for_root_static_review"
+}

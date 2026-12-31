@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.hcsn.formatter-static-source.v1",
+  "source": "installed mpmath 1.3.0; source reads only",
+  "historical_library_bytes_were_not_pinned": true,
+  "files": {
+    "__init__.py": {
+      "whole_source_sha256": "b241584d2c1fc0304b0a1015ea923749d7b0800411dd406dcab7c82bf25d9fe8",
+      "whole_source_bytes": 8765,
+      "selected_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "selected_lines": [
+        {
+          "start": 1,
+          "end": 1,
+          "text": "__version__ = '1.3.0'"
+        }
+      ]
+    },
+    "ctx_iv.py": {
+      "whole_source_sha256": "b6a74cafe1837e4664d4486819e0806a3cbba50bfe456b6b56a8588df23caf88",
+      "whole_source_bytes": 17211,
+      "selected_ranges": [
+        [
+          7,
+          21
+        ],
+        [
+          114,
+          115
+        ]
+      ],
+      "selected_lines": [
+        {
+          "start": 7,
+          "end": 21,
+          "text": "from .libmp import (\n    int_types, MPZ_ONE,\n    prec_to_dps, dps_to_prec, repr_dps,\n    round_floor, round_ceiling,\n    fzero, finf, fninf, fnan,\n    mpf_le, mpf_neg,\n    from_int, from_float, from_str, from_rational,\n    mpi_mid, mpi_delta, mpi_str,\n    mpi_abs, mpi_pos, mpi_neg, mpi_add, mpi_sub,\n    mpi_mul, mpi_div, mpi_pow_int, mpi_pow,\n    mpi_from_str,\n    mpci_pos, mpci_neg, mpci_add, mpci_sub, mpci_mul, mpci_div, mpci_pow,\n    mpci_abs, mpci_pow, mpci_exp, mpci_log,\n    ComplexResult,\n    mpf_hash, mpc_hash)"
+        },
+        {
+          "start": 114,
+          "end": 115,
+          "text": "    def __str__(self):\n        return mpi_str(self._mpi_, self.ctx.prec)"
+        }
+      ]
+    },
+    "libmp/libmpi.py": {
+      "whole_source_sha256": "bb4239122c24a9afb8f9d5c44e2e64eccb9ac417996ef0803c5b65f7753d605d",
+      "whole_source_bytes": 27622,
+      "selected_ranges": [
+        [
+          29,
+          32
+        ]
+      ],
+      "selected_lines": [
+        {
+          "start": 29,
+          "end": 32,
+          "text": "def mpi_str(s, prec):\n    sa, sb = s\n    dps = prec_to_dps(prec) + 5\n    return \"[%s, %s]\" % (to_str(sa, dps), to_str(sb, dps))"
+        }
+      ]
+    },
+    "libmp/libmpf.py": {
+      "whole_source_sha256": "be93f490d56449c6c2568668809e166ad97823b09ed1de1dcc75637d57b9eeca",
+      "whole_source_bytes": 45021,
+      "selected_ranges": [
+        [
+          1153,
+          1203
+        ],
+        [
+          1205,
+          1288
+        ]
+      ],
+      "selected_lines": [
+        {
+          "start": 1153,
+          "end": 1203,
+          "text": "def to_digits_exp(s, dps):\n    \"\"\"Helper function for representing the floating-point number s as\n    a decimal with dps digits. Returns (sign, string, exponent) where\n    sign is '' or '-', string is the digit string, and exponent is\n    the decimal exponent as an int.\n\n    If inexact, the decimal representation is rounded toward zero.\"\"\"\n\n    # Extract sign first so it doesn't mess up the string digit count\n    if s[0]:\n        sign = '-'\n        s = mpf_neg(s)\n    else:\n        sign = ''\n    _sign, man, exp, bc = s\n\n    if not man:\n        return '', '0', 0\n\n    bitprec = int(dps * math.log(10,2)) + 10\n\n    # Cut down to size\n    # TODO: account for precision when doing this\n    exp_from_1 = exp + bc\n    if abs(exp_from_1) > 3500:\n        from .libelefun import mpf_ln2, mpf_ln10\n        # Set b = int(exp * log(2)/log(10))\n        # If exp is huge, we must use high-precision arithmetic to\n        # find the nearest power of ten\n        expprec = bitcount(abs(exp)) + 5\n        tmp = from_int(exp)\n        tmp = mpf_mul(tmp, mpf_ln2(expprec))\n        tmp = mpf_div(tmp, mpf_ln10(expprec), expprec)\n        b = to_int(tmp)\n        s = mpf_div(s, mpf_pow_int(ften, b, bitprec), bitprec)\n        _sign, man, exp, bc = s\n        exponent = b\n    else:\n        exponent = 0\n\n    # First, calculate mantissa digits by converting to a binary\n    # fixed-point number and then converting that number to\n    # a decimal fixed-point number.\n    fixprec = max(bitprec - exp - bc, 0)\n    fixdps = int(fixprec / math.log(10,2) + 0.5)\n    sf = to_fixed(s, fixprec)\n    sd = bin_to_radix(sf, fixprec, 10, fixdps)\n    digits = numeral(sd, base=10, size=dps)\n\n    exponent += len(digits) - fixdps - 1\n    return sign, digits, exponent"
+        },
+        {
+          "start": 1205,
+          "end": 1288,
+          "text": "def to_str(s, dps, strip_zeros=True, min_fixed=None, max_fixed=None,\n    show_zero_exponent=False):\n    \"\"\"\n    Convert a raw mpf to a decimal floating-point literal with at\n    most `dps` decimal digits in the mantissa (not counting extra zeros\n    that may be inserted for visual purposes).\n\n    The number will be printed in fixed-point format if the position\n    of the leading digit is strictly between min_fixed\n    (default = min(-dps/3,-5)) and max_fixed (default = dps).\n\n    To force fixed-point format always, set min_fixed = -inf,\n    max_fixed = +inf. To force floating-point format, set\n    min_fixed >= max_fixed.\n\n    The literal is formatted so that it can be parsed back to a number\n    by to_str, float() or Decimal().\n    \"\"\"\n\n    # Special numbers\n    if not s[1]:\n        if s == fzero:\n            if dps: t = '0.0'\n            else:   t = '.0'\n            if show_zero_exponent:\n                t += 'e+0'\n            return t\n        if s == finf: return '+inf'\n        if s == fninf: return '-inf'\n        if s == fnan: return 'nan'\n        raise ValueError\n\n    if min_fixed is None: min_fixed = min(-(dps//3), -5)\n    if max_fixed is None: max_fixed = dps\n\n    # to_digits_exp rounds to floor.\n    # This sometimes kills some instances of \"...00001\"\n    sign, digits, exponent = to_digits_exp(s, dps+3)\n\n    # No digits: show only .0; round exponent to nearest\n    if not dps:\n        if digits[0] in '56789':\n            exponent += 1\n        digits = \".0\"\n\n    else:\n        # Rounding up kills some instances of \"...99999\"\n        if len(digits) > dps and digits[dps] in '56789':\n            digits = digits[:dps]\n            i = dps - 1\n            while i >= 0 and digits[i] == '9':\n                i -= 1\n            if i >= 0:\n                digits = digits[:i] + str(int(digits[i]) + 1) + '0' * (dps - i - 1)\n            else:\n                digits = '1' + '0' * (dps - 1)\n                exponent += 1\n        else:\n            digits = digits[:dps]\n\n        # Prettify numbers close to unit magnitude\n        if min_fixed < exponent < max_fixed:\n            if exponent < 0:\n                digits = (\"0\"*int(-exponent)) + digits\n                split = 1\n            else:\n                split = exponent + 1\n                if split > dps:\n                    digits += \"0\"*(split-dps)\n            exponent = 0\n        else:\n            split = 1\n\n        digits = (digits[:split] + \".\" + digits[split:])\n\n        if strip_zeros:\n            # Clean up trailing zeros\n            digits = digits.rstrip('0')\n            if digits[-1] == \".\":\n                digits += \"0\"\n\n    if exponent == 0 and dps and not show_zero_exponent: return sign + digits\n    if exponent >= 0: return sign + digits + \"e+\" + str(exponent)\n    if exponent < 0: return sign + digits + \"e\" + str(exponent)"
+        }
+      ]
+    }
+  }
+}

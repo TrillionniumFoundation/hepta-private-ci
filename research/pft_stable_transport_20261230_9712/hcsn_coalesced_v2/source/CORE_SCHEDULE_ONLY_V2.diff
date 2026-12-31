@@ -1,0 +1,20 @@
+--- baseline/exact_async_core.py
++++ coalesced/exact_async_core.py
+@@ -104,7 +104,7 @@
+         profile=dict(schema='hepta.hcsn.async.context.v1',sources=source_context,
+                      matrix=matrix,target=target,rho=RHO,q=Q,epsilon=EPS,grid_bits=BITS,
+                      B=B,tau=TAU,initial_state=history[0],ownership=list(range(N)),
+-                     schedule='owner=k%7; stamps[j]=max(0,k-((k+j)%7))',
++                     schedule='owner=k%7; stamps[j]=7*(k//7)',
+                      max_events=MAX_EVENTS,max_observations=MAX_OBSERVATIONS,
+                      root_tolerance=ROOT_TOL,initial_envelope=E0,internal_wall_seconds=180)
+         context=digest(profile);progress.update(context=context,profile=profile)
+@@ -159,7 +159,7 @@
+         envelope=E0
+         for k in range(MAX_EVENTS):
+             deadline();counts['events_attempted']+=1;owner=k%N
+-            stamps=[max(0,k-((k+j)%N))for j in range(N)]
++            stamps=[N*(k//N)for j in range(N)]
+             query=canonical(dict(schema='hepta.hcsn.async.query.v1',context=context,event=k,owner=owner,
+                 reads=[dict(coordinate=j,state_index=stamps[j],value=history[stamps[j]][j])for j in range(N)]))
+             counts['query_bytes']+=len(query)

@@ -1,0 +1,179 @@
+{
+  "cloud_execution_stopped": true,
+  "controller_effect_elapsed_seconds_not_compute_or_billing": {
+    "allocate": 14.128542,
+    "bind": 13.722904,
+    "release": 8.510643,
+    "run": 37.6533,
+    "submit_local": 1.215941
+  },
+  "events": [
+    {
+      "at": "2026-12-31T09:34:06.540735+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-31T09:35:29.334907+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-31T09:35:34.231604+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-31T09:35:48.360146+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-31T09:35:48.372545+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-31T09:36:02.095449+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-31T09:36:02.103438+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-31T09:36:03.319379+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-31T09:36:03.324400+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-31T09:36:03.328226+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-31T09:36:40.981526+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-31T09:36:47.044910+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-31T09:38:07.573112+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-31T09:38:21.623453+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-31T09:38:21.627347+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-31T09:38:30.137990+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-31T09:38:30.142758+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "first_plan": {
+    "busy_candidates": 3,
+    "complete_wall_seconds": null,
+    "cpu_seconds": null,
+    "normal_account_evaluation_elapsed_seconds": 0.002,
+    "reason_code": "NO_READY_ACCOUNT",
+    "science_submitted_in_bound_record": false,
+    "scope": "failed planning; evaluation elapsed is not whole plan wall or scientific cost",
+    "terminal_exit_code": 2
+  },
+  "kernel_submit_attempts": 1,
+  "materialization_scope": "recorded local byte-writing command only, not all remote transfer or recovery cost",
+  "original_materialization_dispatch_wall_seconds": 0.479287132,
+  "original_receipts": {
+    "FIRST_PLAN_ATTEMPT_V2.private.json": {
+      "bytes": 9206,
+      "sha256": "8191256787a1128da17795a5e5e968d859e0b67a98f4df8ae672618495a94c39"
+    },
+    "LOCAL_MATERIALIZATION_V2.json": {
+      "bytes": 3125,
+      "sha256": "2524b3c9ab2929410651a202be4a4fc7e9b36a87d47da4ceaebe637081fe397c"
+    },
+    "PLAN_AND_EXECUTE_INTENT_V2.private.json": {
+      "bytes": 11951,
+      "sha256": "b07f8af0a1647829dbfe7619800a57cd605637e3c9aca7f69c1992386a16f858"
+    },
+    "RECOVERED_ROOT_STORES_SUPPLEMENT.private.json": {
+      "bytes": 96386,
+      "sha256": "5475d6825398bd4173eca1d00021ff057927f353532f5c77f8b4d19143d3da7b"
+    },
+    "RECOVERY_READONLY_OBSERVATIONS_V2.private.json": {
+      "bytes": 3940,
+      "sha256": "ec2b1e37cb261a833d1ec1880b9fee78cc0c2abff52c3c9909da9e28dcaf7d3a"
+    },
+    "REMOTE_RECEIPTS_RECOVERED.private.json": {
+      "bytes": 486778,
+      "sha256": "bd3db0a9e5da08f8f9b9ab0d5668ae9a7759e3c771eeeb8a4028d8c5d055bb3e"
+    },
+    "TRANSFER.private.json": {
+      "bytes": 749081,
+      "sha256": "90c6b70bf12898eb8fdd36880b883932f20821616571b90dc93ac7ac766a8051"
+    }
+  },
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "provider": "colab",
+  "provider_billing_cost": null,
+  "provider_total_cpu_seconds": null,
+  "readiness_full_original_receipt_in_this_input_set": false,
+  "recovery": {
+    "actual_artifacts_restored_from_original_stored_chunks": true,
+    "collect_tail": "new readonly tail of original job, exactly equal to suffix of retained original full stdout",
+    "execute_original_full_raw_stdout_recovered": false,
+    "execute_original_parsed_result_recovered": true,
+    "execute_terminal_status": "new readonly observation of original job after executor reset",
+    "executor_tmpfs_lost": true,
+    "new_readonly_requests_by_root": 2,
+    "new_runtime_requests_by_this_audit": 0,
+    "scientific_reexecution_for_recovery": false
+  },
+  "release_phase": "released",
+  "release_submit_attempts": 1,
+  "request_digest": "d44483384d55f71a09afd127487bc945c946b3557912ca4c3645d847e3a4557d",
+  "request_id": "pft971240-hcsn-coalesced-colab-v2",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "runtime_submit_attempts": 1,
+  "schema": "pft.hcsn.coalesced.provider-public-projection.v2",
+  "scientific_submit_attempts": 1,
+  "second_plan_after_new_readiness_record": true,
+  "source": {
+    "bytes": 261298,
+    "sha256": "ae1be020b0cac80aa31b03e25e40ff0ab1651a766e657b0edc553693cf7fd02d"
+  },
+  "state": "COLLECTED",
+  "unrelated_or_preexisting_unknown_jobs_closed": false
+}
