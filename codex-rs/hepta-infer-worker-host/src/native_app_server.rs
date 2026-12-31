@@ -79,8 +79,13 @@ pub use capture::NativeObservedTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
+#[path = "native_mcp_capture.rs"]
+mod mcp_capture;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
+pub use mcp_capture::NativeMcpCaptureScopeV1;
+pub use mcp_capture::NativeObservedMcpTurnV1;
+use mcp_capture::PendingMcpCapture;
 
 #[path = "native_terminal_learning.rs"]
 mod learning;
@@ -668,6 +673,10 @@ impl AppServerModelDriver {
                 connection_id,
             }),
         };
+        let mut pending_mcp = self
+            .observation_owner
+            .as_ref()
+            .and_then(|owner| owner.begin_mcp_capture(&adapter_intent, &turn_payload));
         let request_receipt = adapt_request(adapted_at_ms, adapter_intent.clone())?;
         let authority_binding = final_use_binding(
             &self.config.agent_id,
@@ -979,6 +988,7 @@ impl AppServerModelDriver {
                 cancellation,
                 Some(&owner),
                 &binding,
+                pending_mcp.as_mut(),
             )
             .await;
         if let Err(reason) = &result {
@@ -1018,6 +1028,7 @@ impl AppServerModelDriver {
                     &grace,
                     /*owner*/ None,
                     &binding,
+                    /*pending_mcp*/ None,
                 )
                 .await;
             loss_recorded?;
@@ -1074,6 +1085,7 @@ impl AppServerModelDriver {
                 payload: turn_payload,
                 binding,
                 event,
+                mcp: pending_mcp,
             });
         }
         Ok(output)
@@ -1087,6 +1099,7 @@ impl AppServerModelDriver {
         cancellation: &CancellationToken,
         owner: Option<&AgentdClient>,
         binding: &CodexTurnBinding,
+        mut pending_mcp: Option<&mut PendingMcpCapture>,
     ) -> std::result::Result<Option<RemoteAppServerObservedEvent>, String> {
         let mut health_tick = tokio::time::interval(Duration::from_millis(500));
         loop {
@@ -1102,6 +1115,9 @@ impl AppServerModelDriver {
                     .map_err(|_| LOCAL_DEADLINE_ELAPSED.to_string())?
                     .ok_or_else(|| "provider event stream ended".to_string())?,
             };
+            if let Some(capture) = pending_mcp.as_mut() {
+                capture.observe(binding, &event);
+            }
             match event.event() {
                 AppServerEvent::ServerNotification(_) => {
                     if observe_event(output, &event, binding)? {
