@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.r379.hia-joint-moments-contract.v1",
+  "status": "SOURCE_ONLY",
+  "repository_commit": "a2bc7dd6d479ca667098b83bc4c9fcce87e92580",
+  "native_f64": false,
+  "native_sqrt": false,
+  "native_model_or_risk_kernel": false,
+  "atoms": 4,
+  "modalities": 4,
+  "probability_denominator": 16,
+  "portfolio_denominator": 16,
+  "payoff_grid_denominator": 16,
+  "input_bytes": 224,
+  "output_bytes": 56,
+  "word_order": {
+    "p": [
+      0,
+      4
+    ],
+    "alpha": [
+      4,
+      8
+    ],
+    "row_major_loss": [
+      8,
+      24
+    ],
+    "random_cost": [
+      24,
+      28
+    ]
+  },
+  "bounds": {
+    "p": [
+      0,
+      16
+    ],
+    "alpha": [
+      0,
+      16
+    ],
+    "loss": [
+      0,
+      16
+    ],
+    "random_cost": [
+      0,
+      4
+    ]
+  },
+  "normalizations": {
+    "sum_p": 16,
+    "sum_alpha": 16
+  },
+  "definitions": {
+    "joint": "T_j=sum_m alpha_m*L_jm+16*C_j",
+    "payoff": "Y_j=-T_j/256",
+    "probability": "p_j/16",
+    "portfolio": "alpha_m/16",
+    "moment_one": "M1=sum_j p_j*T_j",
+    "moment_two": "M2=sum_j p_j*T_j*T_j",
+    "variance_numerator": "V=16*M2-M1*M1",
+    "mean": "-M1/4096",
+    "second_moment": "M2/1048576",
+    "variance": "V/16777216"
+  },
+  "output_words": [
+    "T0",
+    "T1",
+    "T2",
+    "T3",
+    "M1",
+    "M2",
+    "V"
+  ],
+  "checked_intermediate_bounds": {
+    "T": 320,
+    "M1": 5120,
+    "M2": 1638400,
+    "weighted_second": 26214400,
+    "squared_first": 26214400,
+    "variance_numerator_loose": 26214400
+  },
+  "variance_nonnegative_identity": "V=sum_{i<j} p_i*p_j*(T_i-T_j)^2",
+  "scope": "same-event joint four-modality loss portfolio with atom-dependent cost; exact bounded rational grid, not a modality-selection mixture",
+  "optional_external_risk": {
+    "beta": "1/4",
+    "delta": "1",
+    "formula": "F=mu-(sqrt(1+variance)-1)/4",
+    "executed_here": false,
+    "H_inverse": false,
+    "root_or_interval_evaluation": false,
+    "common_payoff_box": [
+      "-5/4",
+      "0"
+    ],
+    "density_lower_bound": "11/16 on this box"
+  },
+  "native_abi": {
+    "function": "ndu_joint_moments",
+    "core_schema": "hepta.hia.program.v9",
+    "core_returns": [
+      "u32"
+    ],
+    "foreign_buffer_exports": [
+      [
+        "ndu_joint_moments",
+        224
+      ]
+    ],
+    "ctypes_arguments": [
+      "void*",
+      "uint64",
+      "void*",
+      "uint64"
+    ],
+    "ctypes_return": "uint64",
+    "upper32": "ABI status",
+    "lower32": "Core status",
+    "core_statuses": {
+      "success": 0,
+      "bad_length": 10,
+      "bad_field": 11,
+      "bad_mass": 12
+    },
+    "caller_owns_live_disjoint_buffers": true,
+    "explicit_scalar_exports_field_forbidden": true
+  },
+  "authoring_inventory": {
+    "functions": 1,
+    "blocks": 7,
+    "operations": 206,
+    "word_loads": 28,
+    "word_stores": 7,
+    "core_allocations": 0,
+    "loops": 0
+  },
+  "planned_counts": {
+    "public_assemble": 1,
+    "public_emit": 1,
+    "public_compile": 1,
+    "compile_internal_reemit": true,
+    "native_calls": 28,
+    "worker_fraction_reference_cases": 16,
+    "owner_saved_row_reference_rechecks": 16,
+    "risk_calls": 0,
+    "H_inverse_calls": 0,
+    "isqrt_calls": 0,
+    "model_calls": 0,
+    "SMT_calls": 0
+  },
+  "scope_not_claimed": [
+    "general f64 input support",
+    "native sqrt",
+    "full NDU/H aggregation",
+    "native q/ell gradients",
+    "model generation",
+    "continuous portfolio optimum",
+    "semantic refinement",
+    "installed HIA",
+    "performance"
+  ],
+  "parent_local_policy_actual": {
+    "git_blob": "3dfaf92d7fe968dc72349679410d257986c14a05",
+    "bytes": 893416,
+    "sha256": "59fadafcb7ce94b6c2795abc1fb5c3c498f083848bb5ce2e59432e5f63b92357",
+    "does_not_qualify_this_new_kernel": true
+  }
+}
