@@ -659,6 +659,7 @@ impl AgentdState {
     pub(crate) async fn start_canonical_intelligence(
         &self,
         record: &RunStartRecordV1,
+        objective: &crate::AgentdCanonicalObjectiveMaterialV1<'_>,
     ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError>
     {
         // This check precedes every early return, including an entirely absent
@@ -682,7 +683,15 @@ impl AgentdState {
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)?;
-        let invocation = provider.build(&self.identity, record)?;
+        objective.require_record(record)?;
+        let invocation = provider.build_published(&self.identity, record, objective)?;
+        // Check the complete original inputs before invoking any canonical owner.
+        // An overridden provider method cannot bypass this host-side guard.
+        objective.require_inputs(
+            &invocation.inputs.objective_envelope,
+            &invocation.inputs.objective_profile,
+            &invocation.inputs.objective_context,
+        )?;
         invocation.validate(&self.identity, record)?;
         let crate::AgentdIntelligenceInvocationV1 {
             request,
