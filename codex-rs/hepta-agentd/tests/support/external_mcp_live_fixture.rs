@@ -24,7 +24,7 @@ use crate::cell_support::{digest, id};
 use crate::q24_publication::milliseconds;
 
 #[derive(Clone, Copy, Debug)]
-pub enum Scenario { Single, Empty, Multiple, Failed }
+pub enum Scenario { Single, Empty, Multiple, Failed, Pair }
 
 pub struct ExternalLive {
     pub host: host::DriverHost,
@@ -45,7 +45,7 @@ impl ExternalLive {
         let model = responses::start_mock_server().await;
         let (mcp, service) = mcp_support::McpFixture::start().await;
         let calls = match scenario {
-            Scenario::Single => vec![call("external-single", /*left*/ 3)],
+            Scenario::Single | Scenario::Pair => vec![call("external-single", /*left*/ 3)],
             Scenario::Empty => vec![],
             Scenario::Multiple => vec![call("external-first", /*left*/ 3), call("external-second", /*left*/ 5)],
             Scenario::Failed => vec![call("external-failed", /*left*/ -1)],
@@ -64,6 +64,20 @@ impl ExternalLive {
             responses::ev_assistant_message("external-mcp-message", "The public fixture call has finished."),
             responses::ev_completed("external-mcp-final"),
         ]));
+        if matches!(scenario, Scenario::Pair) {
+            sequence.push(responses::sse(vec![
+                responses::ev_response_created("external-next-mcp-call"),
+                call("external-next-independent", /*left*/ 5),
+                responses::ev_completed("external-next-mcp-call"),
+            ]));
+            sequence.push(responses::sse(vec![
+                responses::ev_response_created("external-next-mcp-final"),
+                responses::ev_message_item_added("external-next-message", ""),
+                responses::ev_output_text_delta("The second public call has finished."),
+                responses::ev_assistant_message("external-next-message", "The second public call has finished."),
+                responses::ev_completed("external-next-mcp-final"),
+            ]));
+        }
         let response = responses::mount_sse_sequence(&model, sequence).await;
         let host = host::DriverHost::start_with_mcp_fixture(&model.uri(), &mcp.uri()).await?;
         let owner_client = AgentdClient::new(host.identity.control_socket.clone(),
@@ -110,6 +124,28 @@ impl ExternalLive {
 
     pub async fn capture(&mut self) -> Result<ExternalObservedMcpTurnV1, ExternalMcpCaptureErrorV1> {
         let params = self.params();
+        self.capture_params(RequestId::Integer(2), params).await
+    }
+
+    /// A genuinely new teacher turn on a new observed thread of the same
+    /// ordinary connection. No second home override or Native driver is used.
+    pub async fn next_original(&mut self) -> TestResult<ExternalObservedMcpTurnV1> {
+        self.thread = self.client.request_typed_observed_response::<ThreadStartResponse>(ClientRequest::ThreadStart {
+            request_id: RequestId::Integer(3), params: ThreadStartParams {
+                model: Some("mock-model".into()), cwd: self.host.identity.workspace.to_str().map(str::to_owned),
+                ephemeral: Some(true), environments: Some(Vec::new()), ..Default::default()
+            },
+        }).await?;
+        let mut params = self.params();
+        params.client_user_message_id = Some("external-mcp.next-independent".into());
+        params.input = vec![UserInput::Text { text: "Use the public addition fixture for this separate second request.".into(),
+            text_elements: Vec::new() }];
+        Ok(self.capture_params(RequestId::Integer(4), params).await?)
+    }
+
+    async fn capture_params(&mut self, request_id: RequestId, params: TurnStartParams)
+        -> Result<ExternalObservedMcpTurnV1, ExternalMcpCaptureErrorV1>
+    {
         ExternalMcpCaptureProfileV1 {
             owner: self.host.identity.agent_id.clone(), namespace: digest("fixture:external-mcp-capture"),
             public_tools: vec![ExternalMcpPublicToolV1 {
@@ -118,7 +154,7 @@ impl ExternalLive {
                 governed_tool_name: "mcp__native_projectionvisible_add".into(),
             }], maximum_events: 1024, maximum_payload_bytes: 16 * 1024,
             timeout: Duration::from_secs(/*secs*/ 20),
-        }.capture(&mut self.client, &self.thread, RequestId::Integer(2), params, &self.evidence).await
+        }.capture(&mut self.client, &self.thread, request_id, params, &self.evidence).await
     }
 
     pub async fn grant(&self, observed: &ExternalObservedMcpTurnV1, scope: &str)
