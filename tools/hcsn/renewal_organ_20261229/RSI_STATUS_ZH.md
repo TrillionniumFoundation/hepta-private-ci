@@ -2,6 +2,21 @@
 
 截至 2026-12-31 这一批，研究分支有可复算的手填模型、子代参数、HIA 数值通路、受控的软件任务和反例。**通用基础模型与持续 RSI 仍未通过。** 主仓默认配置保持原状。各报告的有效范围以固定提交、试验协议、数据来源和实际运行的程序为准。
 
+## 截至 12 月 31 日 08:35 UTC 的交叉验证
+
+本批默认分支[逐件核验](results/clock/MAIN_41_ZH.md)截止 83a71aa。以下更新覆盖同一主题较早的状态，研究仍在独立分支。
+
+| 原目标 | 实际结果 | 剩余限制 |
+|---|---|---|
+| 跨来源直接赋权 | [中英意图](results/large/massive/MASS_RESULT_ZH.md) 对 2,683 个严格留出对，双语同时命中 1,487→1,512，修复 27、损失 2。三档均有可重载读出和 [HIA](results/large/massive/INTENT_NATIVE_ZH.md) 对照 | 1,171 对仍未双语同时正确。量化结果与简单词表相同，新增别名语义由人工给出，不能证明规模优势 |
+| 移动端任务 | [Android 复测](results/large/massive/android/DEVICE_ZH.md) 在同一零权限 APK 内运行三个头。受控草稿 12→16→12，五次进程启动检查数据库，失败尝试和修正一同保留 | 模拟器、已给定的槽位与许可、测试专用数据库，尚无真机独立用户的端到端效果 |
+| 跨代保留 | [第二步](results/clock/direct24/order/R8_ZH.md) 后，[第三步](results/clock/direct24/order/R9_ZH.md) 在 6,664 字节内重新分配状态，通过六个主法则的有限检查 | 新增 16 条法则相对前一版九正七负。不存在对一般新任务始终改善的证据 |
+| 逆解与保持 | [三参数排除](results/clock/window/WINDOW_ZH.md) 对 12 个请求给出整个连续盒不可达证据。改用 [按命中时间切换](results/clock/window/TAIL_ZH.md) 后，144 个条件子体均能保持前缀并改变尾部 | 原窗口读出也因此不会得到收益。对应的任务增益必须另测 |
+| 表格 | [第二组留出](results/large/sheet/relational/role/R2Q_REPORT_ZH.md) 在 35,856 项上 27,143→28,000。另有[保留全部旧命中时的上界](results/large/sheet/relational/role/R2Q_CEILING_ZH.md) | 修复 1,126 伴随 269 处损失，未证明无损迁移 |
+| 时间计算与音画 | [缩放](results/clock/direct24/belief/POWER_ZH.md) 消除限定域冲零反例。[条件 04](results/capsule/HISTORY_AV_CLOCK_FLOW_RESULT_ZH.md) 由 20/40 到 28/40，[32 位校正](results/capsule/HISTORY_AV_CROSS_ZH.md) 在定义域复现旧整数读出 | 无状态重置对照 32/40，未建立 HCSN 特有优势。新[跨句预案](results/capsule/HISTORY_AV_TAP_LOCK_ZH.md) 单独处理 |
+
+在这些证据下保留可切换状态与直接赋权读出。时钟有条件保留证明，表格和意图有真实数据留出，设备执行有指定软件的实际事务。三种证据覆盖不同系统。仍缺少同一个可部署模型在未见来源上的多代自主提升、开放多模态任务和真实用户的独立消费。
+
 ## 截至 12 月 31 日 07:50 UTC 的新增结论
 
 最近一次[默认分支增量核验](results/clock/main_39.json)至 7a242b9，后续变化另列。以下结论优先于后面的旧记录。
