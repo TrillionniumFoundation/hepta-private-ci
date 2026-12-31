@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.hcsn.sparse-preconditioner-binary-q.v1",
+  "scope": "Exact preconditioner perturbation candidate; no graph calls or runtime speed measurement.",
+  "source_design_sha256": "1c80b68c78dfb54f61999145d2a0f0b5628d274101d30935ad8e0c5f316e8ff7",
+  "source_binary_q_sha256": "c66e22ede3e225b8c3cf578524d4994b6d1ad0273e7f01014c200c3eceabe507",
+  "zero_based_row": 2,
+  "columns_set_to_exact_zero": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "retained_observations": [
+    {
+      "asset": "80",
+      "channel": "F"
+    },
+    {
+      "asset": "90",
+      "channel": "F"
+    },
+    {
+      "asset": "100",
+      "channel": "F"
+    }
+  ],
+  "exact_relative_perturbation": [
+    "9232300958650553974638695881199454881213829586316834366469001157955128401053341823949701977967300958243588164961976358398329694382045581137230938675908932780346982766795831",
+    "7719251434406728592598068810038508725055823988939854261886117369139233043762997700287849692163638780947413115034917081388653451874391351998053050420163219892416545101129471391035044749742906192362825039355353791212176988151745410319541808202198083760573006300"
+  ],
+  "relative_perturbation_strict_upper": [
+    "1",
+    "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "q_uniform_candidate_strict_upper": [
+    "3",
+    "10"
+  ],
+  "exact_q_bound_is_below_three_tenths": true,
+  "coarse_q_bound_is_below_three_tenths": true,
+  "proof": "For J=Df, Atilde=A+Delta, I-Atilde J=(I-AJ)-Delta A^{-1}(AJ). Thus norm<=q+norm(Delta A^{-1})(1+q).",
+  "printed_bound_guard_used": false,
+  "candidate_center_admission": "Must re-evaluate Atilde(y-f(0)); old target admission is not silently inherited.",
+  "native_hia_run": false,
+  "graph_evaluations": 0,
+  "trajectory_runs": 0,
+  "speedup_measured": false
+}
