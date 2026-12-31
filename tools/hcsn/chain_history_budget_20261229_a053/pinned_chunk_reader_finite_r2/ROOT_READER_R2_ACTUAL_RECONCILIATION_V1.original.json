@@ -1,0 +1,2612 @@
+{
+  "schema": "a053.root.reader-r2.actual-readonly-review.v1",
+  "scope": "Independent saved-byte and call-record reconciliation; zero candidate, qualifier, model, native or network executions.",
+  "archive": {
+    "bytes": 291730,
+    "sha256": "42cf54d0960ebd918634bbd31b49e9b180ad136934f5c0c8f0d66891fef6894c"
+  },
+  "manifest_file_pins": 135,
+  "manifest_body_bytes": 911777,
+  "actual_files": 114,
+  "actual_bytes": 356408,
+  "original_tool": {
+    "chunk_id": "b18ce8",
+    "wall_time_seconds": 0.539496004,
+    "exit_code": 0,
+    "original_token_count": 115,
+    "output": "{\"attempt_dir\": \"/tmp/a053-pinned-reader-r2-qualification-v1/actual-r2-once\", \"candidate_retry_count\": 0, \"elapsed_ns_after_final_stores\": 400328804, \"final_output_bytes\": 356408, \"final_output_files\": 114, \"post_final_observation\": {\"bytes\": 20339, \"sha256\": \"7fcebe0de604c80e0d657472b5c1a19d31967c5648c919eacd00bfb433444ba8\"}, \"returncode\": 0, \"runner_result\": {\"bytes\": 21355, \"sha256\": \"824287dc00fcb1e44ee9166e1a14f9492aca43853402e9fc0c205651e8ab733e\"}}\n"
+  },
+  "original_summary": {
+    "checks": 138,
+    "cleanup_errors": [],
+    "counts": {
+      "close_calls": 20,
+      "constructor_attempts": 20,
+      "constructor_successes": 18,
+      "explicit_full_verifications": 1,
+      "original_reader_constructors": 1,
+      "read_attempts": 35,
+      "read_successes": 15,
+      "software_fetch_calls": 66,
+      "statistics_calls": 23,
+      "writer_calls": 3
+    },
+    "failure": null,
+    "groups_passed": 8,
+    "model_calls": 0,
+    "real_network_provider_calls": 0,
+    "remaining_python_threads": [],
+    "schema": "a053.pinned-reader.qualification.r2",
+    "subprocesses_started": 0
+  },
+  "event_derived_counters": {
+    "constructor_attempts": 20,
+    "constructor_successes": 18,
+    "read_attempts": 35,
+    "read_successes": 15,
+    "software_fetch_calls": 66,
+    "statistics_calls": 23,
+    "close_calls": 20
+  },
+  "logs_byte_or_object_equal": false,
+  "original_log_differences": [
+    {
+      "sequence": 5,
+      "final_json": {
+        "kind": "statistics_returned",
+        "label": "g1 initial",
+        "sequence": 5,
+        "value": {
+          "accepted_requests": 0,
+          "cache_hit_bytes": 0,
+          "cached_bytes": 0,
+          "closed": false,
+          "failed_requests": 0,
+          "newly_verified_bytes": 0,
+          "provider_calls": 999,
+          "received_immutable_bytes": 0,
+          "successful_requests": 0
+        }
+      },
+      "immediate_jsonl": {
+        "kind": "statistics_returned",
+        "label": "g1 initial",
+        "sequence": 5,
+        "value": {
+          "accepted_requests": 0,
+          "cache_hit_bytes": 0,
+          "cached_bytes": 0,
+          "closed": false,
+          "failed_requests": 0,
+          "newly_verified_bytes": 0,
+          "provider_calls": 0,
+          "received_immutable_bytes": 0,
+          "successful_requests": 0
+        }
+      }
+    }
+  ],
+  "difference_interpretation": "The returned statistics copy is mutated by the existing test. Immediate JSONL preserves 0; the final list holds the same mutable reference and serializes 999. Neither original was rewritten.",
+  "qualification_reexecutions": 0,
+  "reader_invocations": 0,
+  "network_calls": 0,
+  "native_calls": 0,
+  "model_calls": 0,
+  "checked_returned_payloads": 15,
+  "independent_expected_bytes_method": "Root standard-library struct plus direct NPY/NPZ parsing; no imports from candidate, qualifier, original artifact writer, or original oracle.",
+  "production_qualification": false,
+  "full_model_adoption": false,
+  "public_network_availability": false,
+  "chain_throughput_measurement": false,
+  "checks": [
+    {
+      "name": "fixed complete archive identity",
+      "passed": true
+    },
+    {
+      "name": "archive 136 unique complete members",
+      "passed": true
+    },
+    {
+      "name": "archive members exactly manifest plus itself",
+      "passed": true
+    },
+    {
+      "name": "archive all CRCs valid",
+      "passed": true
+    },
+    {
+      "name": "safe original path: ACTUAL_READBACK_SUMMARY_R2.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: ACTUAL_READBACK_SUMMARY_R2.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: ACTUAL_READBACK_SUMMARY_R2.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: CALL_SCHEDULE_R2.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: CALL_SCHEDULE_R2.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: CALL_SCHEDULE_R2.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: EXECUTION_TOOL_TERMINAL.original.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: EXECUTION_TOOL_TERMINAL.original.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: EXECUTION_TOOL_TERMINAL.original.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: FROZEN_DISPATCH_ARGUMENTS_R2.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: FROZEN_DISPATCH_ARGUMENTS_R2.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: FROZEN_DISPATCH_ARGUMENTS_R2.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: FROZEN_LIBRARY_RECEIPT.original.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: FROZEN_LIBRARY_RECEIPT.original.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: FROZEN_LIBRARY_RECEIPT.original.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: FROZEN_LIBRARY_XATTR_VERIFICATION.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: FROZEN_LIBRARY_XATTR_VERIFICATION.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: FROZEN_LIBRARY_XATTR_VERIFICATION.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: FROZEN_MANIFEST_R2.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: FROZEN_MANIFEST_R2.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: FROZEN_MANIFEST_R2.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: PREPARATION_IDENTITIES_V1.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: PREPARATION_IDENTITIES_V1.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: PREPARATION_IDENTITIES_V1.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: PRE_FREEZE_SOURCE_VALIDATION_R2.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: PRE_FREEZE_SOURCE_VALIDATION_R2.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: PRE_FREEZE_SOURCE_VALIDATION_R2.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: PROTOCOL_R2_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "original member pin: PROTOCOL_R2_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: PROTOCOL_R2_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "safe original path: ROOT_R2_FROZEN_ONCE_REVIEW.original.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: ROOT_R2_FROZEN_ONCE_REVIEW.original.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: ROOT_R2_FROZEN_ONCE_REVIEW.original.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: RUN_PLAN.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: RUN_PLAN.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: RUN_PLAN.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: SOURCE_RESTORATION_PAYLOAD_V1.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: SOURCE_RESTORATION_PAYLOAD_V1.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: SOURCE_RESTORATION_PAYLOAD_V1.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: STATIC_REVIEW_ORIGINALS_V1.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: STATIC_REVIEW_ORIGINALS_V1.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: STATIC_REVIEW_ORIGINALS_V1.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/ENVIRONMENT.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/ENVIRONMENT.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/ENVIRONMENT.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/INPUTS_AFTER.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/INPUTS_AFTER.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/INPUTS_AFTER.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/INPUTS_BEFORE.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/INPUTS_BEFORE.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/INPUTS_BEFORE.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/INTENT.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/INTENT.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/INTENT.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/POST_FINAL_OBSERVATION.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/POST_FINAL_OBSERVATION.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/POST_FINAL_OBSERVATION.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/RUNNER_RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/RUNNER_RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/RUNNER_RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/STDERR.txt",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/STDERR.txt",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/STDERR.txt",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/STDOUT.txt",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/STDOUT.txt",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/STDOUT.txt",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/CALLS.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/CALLS.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/CALLS.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/CALLS.jsonl",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/CALLS.jsonl",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/CALLS.jsonl",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/ORIGINAL_CONSTRUCTOR_READ_OBSERVATION.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/ORIGINAL_CONSTRUCTOR_READ_OBSERVATION.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/ORIGINAL_CONSTRUCTOR_READ_OBSERVATION.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/READ_001.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/READ_001.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/READ_001.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/READ_002.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/READ_002.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/READ_002.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/READ_004.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/READ_004.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/READ_004.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/READ_005.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/READ_005.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/READ_005.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/READ_006.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/READ_006.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/READ_006.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/READ_007.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/READ_007.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/READ_007.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/READ_008.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/READ_008.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/READ_008.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/READ_009.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/READ_009.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/READ_009.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/READ_010.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/READ_010.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/READ_010.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/READ_026.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/READ_026.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/READ_026.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/READ_028.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/READ_028.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/READ_028.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/READ_029.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/READ_029.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/READ_029.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/READ_031.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/READ_031.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/READ_031.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/READ_033.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/READ_033.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/READ_033.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/READ_034.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/READ_034.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/READ_034.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/RETAINED_PARAMETER_IDENTITIES.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/RETAINED_PARAMETER_IDENTITIES.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/RETAINED_PARAMETER_IDENTITIES.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/SUMMARY.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/SUMMARY.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/SUMMARY.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000009.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000009.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000009.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000010.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000010.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000010.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000011.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000011.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000011.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000012.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000012.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000012.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000013.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000013.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000013.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000014.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000014.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000014.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000015.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000015.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000015.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000016.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000016.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000016.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000017.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000017.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000017.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000018.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000018.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000018.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000019.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000019.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000019.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000020.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000020.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000020.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000021.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000021.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000021.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000022.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000022.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000022.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000023.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000023.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000023.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000024.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000024.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000024.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000025.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000025.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000025.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000026.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000026.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000026.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000027.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000027.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000027.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/chunk_00000028.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/chunk_00000028.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/chunk_00000028.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/aggregate-negative/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/aggregate-negative/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/aggregate-negative/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/cold128_EXPECTED_F32.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/cold128_EXPECTED_F32.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/cold128_EXPECTED_F32.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout0/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout0/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout0/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout0/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout0/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout0/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout0/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout0/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout0/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout0/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout0/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout0/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout0/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout0/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout0/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout0/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout0/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout0/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout0/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout0/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout0/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout0/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout0/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout0/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout0/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout0/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout0/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout0/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout0/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout0/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout0_ORACLE.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout0_ORACLE.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout0_ORACLE.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout1/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout1/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout1/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout1/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout1/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout1/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout1/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout1/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout1/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout1/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout1/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout1/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout1/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout1/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout1/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout1/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout1/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout1/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout1/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout1/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout1/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout1/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout1/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout1/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout1/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout1/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout1/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout1/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout1/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout1/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/readout1_ORACLE.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/readout1_ORACLE.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/readout1_ORACLE.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/small64_EXPECTED_F32.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/small64_EXPECTED_F32.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/small64_EXPECTED_F32.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/span6000_EXPECTED_F32.bin",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/span6000_EXPECTED_F32.bin",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/span6000_EXPECTED_F32.bin",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000009.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000009.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000009.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000010.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000010.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000010.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000011.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000011.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000011.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000012.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000012.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000012.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000013.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000013.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000013.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000014.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000014.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000014.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000015.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000015.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000015.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000016.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000016.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000016.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000017.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000017.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000017.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000018.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000018.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000018.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000019.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000019.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000019.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000020.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000020.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000020.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000021.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000021.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000021.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000022.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000022.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000022.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000023.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000023.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000023.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000024.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000024.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000024.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000025.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000025.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000025.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000026.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000026.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000026.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000027.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000027.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000027.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/chunk_00000028.npy",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/chunk_00000028.npy",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/chunk_00000028.npy",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: actual-r2-once/outputs/synthetic_ORACLE.json",
+      "passed": true
+    },
+    {
+      "name": "original member pin: actual-r2-once/outputs/synthetic_ORACLE.json",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: actual-r2-once/outputs/synthetic_ORACLE.json",
+      "passed": true
+    },
+    {
+      "name": "safe original path: independent_byte_oracle_r2.py",
+      "passed": true
+    },
+    {
+      "name": "original member pin: independent_byte_oracle_r2.py",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: independent_byte_oracle_r2.py",
+      "passed": true
+    },
+    {
+      "name": "safe original path: inputs/MODEL0.npz",
+      "passed": true
+    },
+    {
+      "name": "original member pin: inputs/MODEL0.npz",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: inputs/MODEL0.npz",
+      "passed": true
+    },
+    {
+      "name": "safe original path: inputs/MODEL1.npz",
+      "passed": true
+    },
+    {
+      "name": "original member pin: inputs/MODEL1.npz",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: inputs/MODEL1.npz",
+      "passed": true
+    },
+    {
+      "name": "safe original path: qualify_reader_r2.py",
+      "passed": true
+    },
+    {
+      "name": "original member pin: qualify_reader_r2.py",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: qualify_reader_r2.py",
+      "passed": true
+    },
+    {
+      "name": "safe original path: run_once_r2.py",
+      "passed": true
+    },
+    {
+      "name": "original member pin: run_once_r2.py",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: run_once_r2.py",
+      "passed": true
+    },
+    {
+      "name": "safe original path: source/artifacts.py",
+      "passed": true
+    },
+    {
+      "name": "original member pin: source/artifacts.py",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: source/artifacts.py",
+      "passed": true
+    },
+    {
+      "name": "safe original path: source/reader.py",
+      "passed": true
+    },
+    {
+      "name": "original member pin: source/reader.py",
+      "passed": true
+    },
+    {
+      "name": "saved body equals archive: source/reader.py",
+      "passed": true
+    },
+    {
+      "name": "archive manifest exact local bytes",
+      "passed": true
+    },
+    {
+      "name": "frozen plan identity",
+      "passed": true
+    },
+    {
+      "name": "seven before and after guards equal frozen input plan",
+      "passed": true
+    },
+    {
+      "name": "current frozen input source/reader.py",
+      "passed": true
+    },
+    {
+      "name": "current frozen input source/artifacts.py",
+      "passed": true
+    },
+    {
+      "name": "current frozen input independent_byte_oracle_r2.py",
+      "passed": true
+    },
+    {
+      "name": "current frozen input qualify_reader_r2.py",
+      "passed": true
+    },
+    {
+      "name": "current frozen input run_once_r2.py",
+      "passed": true
+    },
+    {
+      "name": "current frozen input inputs/MODEL0.npz",
+      "passed": true
+    },
+    {
+      "name": "current frozen input inputs/MODEL1.npz",
+      "passed": true
+    },
+    {
+      "name": "original tool completed exit zero",
+      "passed": true
+    },
+    {
+      "name": "actual result reports zero without retries",
+      "passed": true
+    },
+    {
+      "name": "original terminal pin RUNNER_RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "original terminal pin POST_FINAL_OBSERVATION.json",
+      "passed": true
+    },
+    {
+      "name": "actual final 114 files 356408 bytes",
+      "passed": true
+    },
+    {
+      "name": "runner and output summary exact object equality",
+      "passed": true
+    },
+    {
+      "name": "runner cleanup and execution scope",
+      "passed": true
+    },
+    {
+      "name": "eight group success and no cleanup errors",
+      "passed": true
+    },
+    {
+      "name": "both logs have 441 ordered events",
+      "passed": true
+    },
+    {
+      "name": "one explicitly disclosed mutable-statistics log difference",
+      "passed": true
+    },
+    {
+      "name": "subsequent statistics copy reports actual zero",
+      "passed": true
+    },
+    {
+      "name": "event-derived counter constructor_attempts",
+      "passed": true,
+      "observed": 20
+    },
+    {
+      "name": "event-derived counter constructor_successes",
+      "passed": true,
+      "observed": 18
+    },
+    {
+      "name": "event-derived counter read_attempts",
+      "passed": true,
+      "observed": 35
+    },
+    {
+      "name": "event-derived counter read_successes",
+      "passed": true,
+      "observed": 15
+    },
+    {
+      "name": "event-derived counter software_fetch_calls",
+      "passed": true,
+      "observed": 66
+    },
+    {
+      "name": "event-derived counter statistics_calls",
+      "passed": true,
+      "observed": 23
+    },
+    {
+      "name": "event-derived counter close_calls",
+      "passed": true,
+      "observed": 20
+    },
+    {
+      "name": "all 138 recorded qualification checks true",
+      "passed": true
+    },
+    {
+      "name": "frozen direct schedule group 1",
+      "passed": true
+    },
+    {
+      "name": "frozen direct schedule group 2",
+      "passed": true
+    },
+    {
+      "name": "frozen direct schedule group 3",
+      "passed": true
+    },
+    {
+      "name": "frozen direct schedule group 4",
+      "passed": true
+    },
+    {
+      "name": "frozen direct schedule group 5",
+      "passed": true
+    },
+    {
+      "name": "frozen direct schedule group 6",
+      "passed": true
+    },
+    {
+      "name": "frozen direct schedule group 7",
+      "passed": true
+    },
+    {
+      "name": "frozen direct schedule group 8",
+      "passed": true
+    },
+    {
+      "name": "literal synthetic expectation small64",
+      "passed": true
+    },
+    {
+      "name": "literal synthetic expectation span6000",
+      "passed": true
+    },
+    {
+      "name": "literal synthetic expectation cold128",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "tensor exact independently obtained bytes synthetic/small64",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000009.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000009.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000009.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000010.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000010.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000010.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000011.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000011.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000011.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000012.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000012.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000012.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000013.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000013.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000013.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000014.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000014.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000014.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000015.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000015.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000015.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000016.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000016.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000016.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000017.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000017.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000017.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000018.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000018.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000018.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000019.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000019.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000019.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000020.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000020.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000020.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000021.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000021.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000021.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000022.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000022.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000022.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000023.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000023.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000023.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000024.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000024.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000024.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000025.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000025.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000025.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000026.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000026.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000026.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000027.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000027.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000027.npy",
+      "passed": true
+    },
+    {
+      "name": "tensor exact independently obtained bytes synthetic/span6000",
+      "passed": true
+    },
+    {
+      "name": "chunk layout synthetic/chunk_00000028.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity synthetic/chunk_00000028.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata synthetic/chunk_00000028.npy",
+      "passed": true
+    },
+    {
+      "name": "tensor exact independently obtained bytes synthetic/cold128",
+      "passed": true
+    },
+    {
+      "name": "manifest physical bytes synthetic",
+      "passed": true
+    },
+    {
+      "name": "NPZ member and CRC completeness 0",
+      "passed": true
+    },
+    {
+      "name": "complete retained mixed dtypes 0",
+      "passed": true
+    },
+    {
+      "name": "readout exact shape 0",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout0/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout0/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout0/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout0/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout0/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout0/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout0/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout0/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout0/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout0/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout0/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout0/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout0/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout0/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout0/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout0/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout0/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout0/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout0/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout0/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout0/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout0/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout0/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout0/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout0/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout0/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout0/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "tensor exact independently obtained bytes readout0/readout",
+      "passed": true
+    },
+    {
+      "name": "manifest physical bytes readout0",
+      "passed": true
+    },
+    {
+      "name": "NPZ member and CRC completeness 1",
+      "passed": true
+    },
+    {
+      "name": "complete retained mixed dtypes 1",
+      "passed": true
+    },
+    {
+      "name": "readout exact shape 1",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout1/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout1/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout1/chunk_00000000.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout1/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout1/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout1/chunk_00000001.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout1/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout1/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout1/chunk_00000002.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout1/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout1/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout1/chunk_00000003.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout1/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout1/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout1/chunk_00000004.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout1/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout1/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout1/chunk_00000005.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout1/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout1/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout1/chunk_00000006.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout1/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout1/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout1/chunk_00000007.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk layout readout1/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk identity readout1/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "chunk numeric metadata readout1/chunk_00000008.npy",
+      "passed": true
+    },
+    {
+      "name": "tensor exact independently obtained bytes readout1/readout",
+      "passed": true
+    },
+    {
+      "name": "manifest physical bytes readout1",
+      "passed": true
+    },
+    {
+      "name": "retained 20 other numerical parameters unchanged",
+      "passed": true
+    },
+    {
+      "name": "single F32 element substitution zero to one-sixteenth",
+      "passed": true
+    },
+    {
+      "name": "returned literal bytes call 1",
+      "passed": true
+    },
+    {
+      "name": "returned literal bytes call 2",
+      "passed": true
+    },
+    {
+      "name": "returned literal bytes call 4",
+      "passed": true
+    },
+    {
+      "name": "returned literal bytes call 5",
+      "passed": true
+    },
+    {
+      "name": "returned literal bytes call 6",
+      "passed": true
+    },
+    {
+      "name": "returned literal bytes call 7",
+      "passed": true
+    },
+    {
+      "name": "returned literal bytes call 8",
+      "passed": true
+    },
+    {
+      "name": "returned literal bytes call 9",
+      "passed": true
+    },
+    {
+      "name": "returned literal bytes call 10",
+      "passed": true
+    },
+    {
+      "name": "returned literal bytes call 26",
+      "passed": true
+    },
+    {
+      "name": "returned literal bytes call 28",
+      "passed": true
+    },
+    {
+      "name": "returned literal bytes call 29",
+      "passed": true
+    },
+    {
+      "name": "returned literal bytes call 31",
+      "passed": true
+    },
+    {
+      "name": "returned literal bytes call 33",
+      "passed": true
+    },
+    {
+      "name": "returned literal bytes call 34",
+      "passed": true
+    },
+    {
+      "name": "exact successful output file set",
+      "passed": true
+    },
+    {
+      "name": "first slice and cache cost observations",
+      "passed": true
+    },
+    {
+      "name": "late failure explicit repair observation",
+      "passed": true
+    },
+    {
+      "name": "original constructor software-read accounting",
+      "passed": true
+    }
+  ],
+  "passed": 625,
+  "failed": 0
+}

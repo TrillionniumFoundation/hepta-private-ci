@@ -1,0 +1,3359 @@
+[
+  {
+    "group": 1,
+    "kind": "group_started",
+    "sequence": 1
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g1",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "sequence": 2
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g1",
+    "sequence": 3
+  },
+  {
+    "kind": "check",
+    "name": "g1 fixed identity",
+    "passed": true,
+    "sequence": 4
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g1 initial",
+    "sequence": 5,
+    "value": {
+      "accepted_requests": 0,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 0,
+      "closed": false,
+      "failed_requests": 0,
+      "newly_verified_bytes": 0,
+      "provider_calls": 999,
+      "received_immutable_bytes": 0,
+      "successful_requests": 0
+    }
+  },
+  {
+    "kind": "check",
+    "name": "constructor zero fetch",
+    "passed": true,
+    "sequence": 6
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g1 stats copy",
+    "sequence": 7,
+    "value": {
+      "accepted_requests": 0,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 0,
+      "closed": false,
+      "failed_requests": 0,
+      "newly_verified_bytes": 0,
+      "provider_calls": 0,
+      "received_immutable_bytes": 0,
+      "successful_requests": 0
+    }
+  },
+  {
+    "kind": "check",
+    "name": "statistics copy",
+    "passed": true,
+    "sequence": 8
+  },
+  {
+    "call": 1,
+    "count": 16,
+    "kind": "read_started",
+    "label": "g1 first",
+    "sequence": 9,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "exact_bytes": 384,
+    "kind": "fetch_started",
+    "reader": "g1",
+    "sequence": 10,
+    "sha256": "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+  },
+  {
+    "bytes": 384,
+    "kind": "fetch_returned",
+    "reader": "g1",
+    "sequence": 11,
+    "type": "bytes"
+  },
+  {
+    "actual_sha256": "6fc75b5c81210cf228aa61b43e324c32af503aa37c7be388f5b837ea1455dad8",
+    "expected_sha256": "6fc75b5c81210cf228aa61b43e324c32af503aa37c7be388f5b837ea1455dad8",
+    "kind": "check",
+    "name": "g1 first bytes",
+    "passed": true,
+    "sequence": 12
+  },
+  {
+    "kind": "check",
+    "name": "g1 first receipt",
+    "passed": true,
+    "sequence": 13
+  },
+  {
+    "bytes": 64,
+    "call": 1,
+    "hits": 0,
+    "kind": "read_returned",
+    "label": "g1 first",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "provider_calls": 1,
+    "selected": [
+      "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+    ],
+    "sequence": 14,
+    "verified": 384
+  },
+  {
+    "kind": "check",
+    "name": "selected only",
+    "passed": true,
+    "sequence": 15
+  },
+  {
+    "call": 2,
+    "count": 16,
+    "kind": "read_started",
+    "label": "g1 cached",
+    "sequence": 16,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "actual_sha256": "6fc75b5c81210cf228aa61b43e324c32af503aa37c7be388f5b837ea1455dad8",
+    "expected_sha256": "6fc75b5c81210cf228aa61b43e324c32af503aa37c7be388f5b837ea1455dad8",
+    "kind": "check",
+    "name": "g1 cached bytes",
+    "passed": true,
+    "sequence": 17
+  },
+  {
+    "kind": "check",
+    "name": "g1 cached receipt",
+    "passed": true,
+    "sequence": 18
+  },
+  {
+    "bytes": 64,
+    "call": 2,
+    "hits": 384,
+    "kind": "read_returned",
+    "label": "g1 cached",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "provider_calls": 0,
+    "selected": [
+      "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+    ],
+    "sequence": 19,
+    "verified": 0
+  },
+  {
+    "kind": "check",
+    "name": "cache hit",
+    "passed": true,
+    "sequence": 20
+  },
+  {
+    "exception_type": "AttributeError",
+    "kind": "check",
+    "message": "property 'manifest_sha256' of 'PinnedSliceReader' object has no setter",
+    "name": "identity readonly",
+    "passed": true,
+    "sequence": 21
+  },
+  {
+    "kind": "close_returned",
+    "label": "g1 close",
+    "sequence": 22
+  },
+  {
+    "call": 3,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g1 closed",
+    "sequence": 23,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "call": 3,
+    "kind": "read_failed",
+    "label": "g1 closed",
+    "message": "reader is closed",
+    "sequence": 24,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "reader is closed",
+    "name": "closed read",
+    "passed": true,
+    "sequence": 25
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g1 closed stats",
+    "sequence": 26,
+    "value": {
+      "accepted_requests": 2,
+      "cache_hit_bytes": 384,
+      "cached_bytes": 0,
+      "closed": true,
+      "failed_requests": 0,
+      "newly_verified_bytes": 384,
+      "provider_calls": 1,
+      "received_immutable_bytes": 384,
+      "successful_requests": 2
+    }
+  },
+  {
+    "kind": "check",
+    "name": "closed cache empty",
+    "passed": true,
+    "sequence": 27
+  },
+  {
+    "group": 1,
+    "kind": "group_passed",
+    "sequence": 28
+  },
+  {
+    "group": 2,
+    "kind": "group_started",
+    "sequence": 29
+  },
+  {
+    "kind": "check",
+    "name": "fixed writer partition",
+    "passed": true,
+    "sequence": 30
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g2",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "sequence": 31
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g2",
+    "sequence": 32
+  },
+  {
+    "kind": "check",
+    "name": "g2 fixed identity",
+    "passed": true,
+    "sequence": 33
+  },
+  {
+    "call": 4,
+    "count": 10,
+    "kind": "read_started",
+    "label": "g2 cross",
+    "sequence": 34,
+    "start": 220,
+    "tensor": "span6000"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 35,
+    "sha256": "b8391d08a1bdd94bd2367348c3b3fa16006ed4d92a8e18f9e3b6eb1f6de7644a"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 36,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 37,
+    "sha256": "c9960d64b2527dcfe7d20fdd517cca1c2176a9d181dd3baf1afc11eac3d239b4"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 38,
+    "type": "bytes"
+  },
+  {
+    "actual_sha256": "5d0b219a8b56e782fee3588e047e56377e154e800116190ddcff5bade200088a",
+    "expected_sha256": "5d0b219a8b56e782fee3588e047e56377e154e800116190ddcff5bade200088a",
+    "kind": "check",
+    "name": "g2 cross bytes",
+    "passed": true,
+    "sequence": 39
+  },
+  {
+    "kind": "check",
+    "name": "g2 cross receipt",
+    "passed": true,
+    "sequence": 40
+  },
+  {
+    "bytes": 40,
+    "call": 4,
+    "hits": 0,
+    "kind": "read_returned",
+    "label": "g2 cross",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "provider_calls": 2,
+    "selected": [
+      "b8391d08a1bdd94bd2367348c3b3fa16006ed4d92a8e18f9e3b6eb1f6de7644a",
+      "c9960d64b2527dcfe7d20fdd517cca1c2176a9d181dd3baf1afc11eac3d239b4"
+    ],
+    "sequence": 41,
+    "verified": 2048
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g2 cross",
+    "sequence": 42,
+    "value": {
+      "accepted_requests": 1,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 1024,
+      "closed": false,
+      "failed_requests": 0,
+      "newly_verified_bytes": 2048,
+      "provider_calls": 2,
+      "received_immutable_bytes": 2048,
+      "successful_requests": 1
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g2 cache cap cross",
+    "passed": true,
+    "sequence": 43
+  },
+  {
+    "call": 5,
+    "count": 6000,
+    "kind": "read_started",
+    "label": "g2 full",
+    "sequence": 44,
+    "start": 0,
+    "tensor": "span6000"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 45,
+    "sha256": "b8391d08a1bdd94bd2367348c3b3fa16006ed4d92a8e18f9e3b6eb1f6de7644a"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 46,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 47,
+    "sha256": "c9960d64b2527dcfe7d20fdd517cca1c2176a9d181dd3baf1afc11eac3d239b4"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 48,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 49,
+    "sha256": "889270815a66d9cdff1ebe839359f7ea0f503c33c7291f3edc36ea088ef50f70"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 50,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 51,
+    "sha256": "a72375b22c763eae155c4b68273dea86aa405ca34c07f0d0cd1f8439ac220394"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 52,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 53,
+    "sha256": "2f0abba9577a86f2df8e05451e3b87aa50c3445bfaa8cf7366623bd3291881ff"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 54,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 55,
+    "sha256": "8d8e7a5dbe587eef715cbc036504e4323303dd38f0fdbe9c3f45a3b9c1d25cf3"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 56,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 57,
+    "sha256": "069a600b1a8e84323f493341312d31108f40a39e20e353c1603927a331c1d8d9"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 58,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 59,
+    "sha256": "635f6d4b21059e6975f56d7aa01808363836d278b0282f39dbe4a330bd855978"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 60,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 61,
+    "sha256": "651a1a109b4a7df12b49bdb5a572e3b2c3db2923cab259fd62e98eef09aab6da"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 62,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 63,
+    "sha256": "6e5a4eef00ee43700433ef379add93fee5caa9f95ac3a1c938ba2a23a3937dd0"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 64,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 65,
+    "sha256": "d8b528de5e16d77bc02ddacba99e79f13e4042abf81018297dfa468b3b96e8e6"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 66,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 67,
+    "sha256": "e9a9dc5d1e5029b4c1d83d3e1539784c58233dd7793e5d9f70b7061c12bc23ba"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 68,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 69,
+    "sha256": "859d3fa44b7ace8acb32a74e0515415661977e002d8a87641458bc2c53e2f39f"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 70,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 71,
+    "sha256": "d991a3adbd79d6dc5f7fdc8e5a2f01597e34d5893700dc3ba93d059906d97297"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 72,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 73,
+    "sha256": "5d6bcbcf6b46802bf07964ab628ab4a6c973a6b06dc1bb9d88a7d51d65f10e2f"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 74,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 75,
+    "sha256": "2a0ded82089d93afefaa9a04fdd77b6fb4289828a2a1f8b7e4b1ff064a2fddb5"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 76,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 77,
+    "sha256": "e4c8e57984487b6907f4e6212882123a884e69957df194bb472aab394d039c33"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 78,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 79,
+    "sha256": "318e450a0f6cfa7a05fa6dd98071398b41bcdd310b77c0da492159a44e4f23f4"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 80,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 81,
+    "sha256": "6075c47bdf040914c66935325aa48c82010ec5ff4a19c9c47279625ede7d13ba"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 82,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 83,
+    "sha256": "ae15b692ca674ad2526e1d00bc995a21da538f9d10de4b77af3e900b8dc72fc7"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 84,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 85,
+    "sha256": "7f2705c95e8a0eff61a73e3c5eeb54f848800f789800b7756cb39fc5b3f15307"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 86,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 87,
+    "sha256": "7663f324d6f55d96ef75b92613a09fdc1ef29aa0e38a30e5174ec8a89810e037"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 88,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 89,
+    "sha256": "2c0e37e8b1d27043b7d5a900e5348b4e08f86f15fbfaa37e4e48218bcc66c282"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 90,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 91,
+    "sha256": "80eb16bb1624861e15ede5beb7fcfe3673465cfa320f7577b22b4f890b891447"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 92,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 93,
+    "sha256": "39035218cc00038514faba348f12bf1f7d9cf5db4effa0d0a4400b5e9382af10"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 94,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 95,
+    "sha256": "f2efbd79b46c2b1679ed5b75f9d96f70468466df9464584a0d269c7e463744f3"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 96,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 832,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 97,
+    "sha256": "82365f40930170e8187ba73de03ae598dfe0b65198c350a09e5813882450ec29"
+  },
+  {
+    "bytes": 832,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 98,
+    "type": "bytes"
+  },
+  {
+    "actual_sha256": "f061d44ff3e01fb3d65170945842a55c96673d0a215e505abf1a7485c2ac95fb",
+    "expected_sha256": "f061d44ff3e01fb3d65170945842a55c96673d0a215e505abf1a7485c2ac95fb",
+    "kind": "check",
+    "name": "g2 full bytes",
+    "passed": true,
+    "sequence": 99
+  },
+  {
+    "kind": "check",
+    "name": "g2 full receipt",
+    "passed": true,
+    "sequence": 100
+  },
+  {
+    "bytes": 24000,
+    "call": 5,
+    "hits": 0,
+    "kind": "read_returned",
+    "label": "g2 full",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "provider_calls": 27,
+    "selected": [
+      "b8391d08a1bdd94bd2367348c3b3fa16006ed4d92a8e18f9e3b6eb1f6de7644a",
+      "c9960d64b2527dcfe7d20fdd517cca1c2176a9d181dd3baf1afc11eac3d239b4",
+      "889270815a66d9cdff1ebe839359f7ea0f503c33c7291f3edc36ea088ef50f70",
+      "a72375b22c763eae155c4b68273dea86aa405ca34c07f0d0cd1f8439ac220394",
+      "2f0abba9577a86f2df8e05451e3b87aa50c3445bfaa8cf7366623bd3291881ff",
+      "8d8e7a5dbe587eef715cbc036504e4323303dd38f0fdbe9c3f45a3b9c1d25cf3",
+      "069a600b1a8e84323f493341312d31108f40a39e20e353c1603927a331c1d8d9",
+      "635f6d4b21059e6975f56d7aa01808363836d278b0282f39dbe4a330bd855978",
+      "651a1a109b4a7df12b49bdb5a572e3b2c3db2923cab259fd62e98eef09aab6da",
+      "6e5a4eef00ee43700433ef379add93fee5caa9f95ac3a1c938ba2a23a3937dd0",
+      "d8b528de5e16d77bc02ddacba99e79f13e4042abf81018297dfa468b3b96e8e6",
+      "e9a9dc5d1e5029b4c1d83d3e1539784c58233dd7793e5d9f70b7061c12bc23ba",
+      "859d3fa44b7ace8acb32a74e0515415661977e002d8a87641458bc2c53e2f39f",
+      "d991a3adbd79d6dc5f7fdc8e5a2f01597e34d5893700dc3ba93d059906d97297",
+      "5d6bcbcf6b46802bf07964ab628ab4a6c973a6b06dc1bb9d88a7d51d65f10e2f",
+      "2a0ded82089d93afefaa9a04fdd77b6fb4289828a2a1f8b7e4b1ff064a2fddb5",
+      "e4c8e57984487b6907f4e6212882123a884e69957df194bb472aab394d039c33",
+      "318e450a0f6cfa7a05fa6dd98071398b41bcdd310b77c0da492159a44e4f23f4",
+      "6075c47bdf040914c66935325aa48c82010ec5ff4a19c9c47279625ede7d13ba",
+      "ae15b692ca674ad2526e1d00bc995a21da538f9d10de4b77af3e900b8dc72fc7",
+      "7f2705c95e8a0eff61a73e3c5eeb54f848800f789800b7756cb39fc5b3f15307",
+      "7663f324d6f55d96ef75b92613a09fdc1ef29aa0e38a30e5174ec8a89810e037",
+      "2c0e37e8b1d27043b7d5a900e5348b4e08f86f15fbfaa37e4e48218bcc66c282",
+      "80eb16bb1624861e15ede5beb7fcfe3673465cfa320f7577b22b4f890b891447",
+      "39035218cc00038514faba348f12bf1f7d9cf5db4effa0d0a4400b5e9382af10",
+      "f2efbd79b46c2b1679ed5b75f9d96f70468466df9464584a0d269c7e463744f3",
+      "82365f40930170e8187ba73de03ae598dfe0b65198c350a09e5813882450ec29"
+    ],
+    "sequence": 101,
+    "verified": 27456
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g2 full",
+    "sequence": 102,
+    "value": {
+      "accepted_requests": 2,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 832,
+      "closed": false,
+      "failed_requests": 0,
+      "newly_verified_bytes": 29504,
+      "provider_calls": 29,
+      "received_immutable_bytes": 29504,
+      "successful_requests": 2
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g2 cache cap full",
+    "passed": true,
+    "sequence": 103
+  },
+  {
+    "call": 6,
+    "count": 0,
+    "kind": "read_started",
+    "label": "g2 empty-end",
+    "sequence": 104,
+    "start": 6000,
+    "tensor": "span6000"
+  },
+  {
+    "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "check",
+    "name": "g2 empty-end bytes",
+    "passed": true,
+    "sequence": 105
+  },
+  {
+    "kind": "check",
+    "name": "g2 empty-end receipt",
+    "passed": true,
+    "sequence": 106
+  },
+  {
+    "bytes": 0,
+    "call": 6,
+    "hits": 0,
+    "kind": "read_returned",
+    "label": "g2 empty-end",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "provider_calls": 0,
+    "selected": [],
+    "sequence": 107,
+    "verified": 0
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g2 empty-end",
+    "sequence": 108,
+    "value": {
+      "accepted_requests": 3,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 832,
+      "closed": false,
+      "failed_requests": 0,
+      "newly_verified_bytes": 29504,
+      "provider_calls": 29,
+      "received_immutable_bytes": 29504,
+      "successful_requests": 3
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g2 cache cap empty-end",
+    "passed": true,
+    "sequence": 109
+  },
+  {
+    "kind": "check",
+    "name": "g2 zero fetch empty-end",
+    "passed": true,
+    "sequence": 110
+  },
+  {
+    "call": 7,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g2 small",
+    "sequence": 111,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "exact_bytes": 384,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 112,
+    "sha256": "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+  },
+  {
+    "bytes": 384,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 113,
+    "type": "bytes"
+  },
+  {
+    "actual_sha256": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b",
+    "expected_sha256": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b",
+    "kind": "check",
+    "name": "g2 small bytes",
+    "passed": true,
+    "sequence": 114
+  },
+  {
+    "kind": "check",
+    "name": "g2 small receipt",
+    "passed": true,
+    "sequence": 115
+  },
+  {
+    "bytes": 4,
+    "call": 7,
+    "hits": 0,
+    "kind": "read_returned",
+    "label": "g2 small",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "provider_calls": 1,
+    "selected": [
+      "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+    ],
+    "sequence": 116,
+    "verified": 384
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g2 small",
+    "sequence": 117,
+    "value": {
+      "accepted_requests": 4,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 384,
+      "closed": false,
+      "failed_requests": 0,
+      "newly_verified_bytes": 29888,
+      "provider_calls": 30,
+      "received_immutable_bytes": 29888,
+      "successful_requests": 4
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g2 cache cap small",
+    "passed": true,
+    "sequence": 118
+  },
+  {
+    "call": 8,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g2 cold",
+    "sequence": 119,
+    "start": 0,
+    "tensor": "cold128"
+  },
+  {
+    "exact_bytes": 640,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 120,
+    "sha256": "c6270ad888d260996a9d6f8a73a6279dc09975021e7e7751b1623c295b8d8248"
+  },
+  {
+    "bytes": 640,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 121,
+    "type": "bytes"
+  },
+  {
+    "actual_sha256": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b",
+    "expected_sha256": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b",
+    "kind": "check",
+    "name": "g2 cold bytes",
+    "passed": true,
+    "sequence": 122
+  },
+  {
+    "kind": "check",
+    "name": "g2 cold receipt",
+    "passed": true,
+    "sequence": 123
+  },
+  {
+    "bytes": 4,
+    "call": 8,
+    "hits": 0,
+    "kind": "read_returned",
+    "label": "g2 cold",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "provider_calls": 1,
+    "selected": [
+      "c6270ad888d260996a9d6f8a73a6279dc09975021e7e7751b1623c295b8d8248"
+    ],
+    "sequence": 124,
+    "verified": 640
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g2 cold",
+    "sequence": 125,
+    "value": {
+      "accepted_requests": 5,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 1024,
+      "closed": false,
+      "failed_requests": 0,
+      "newly_verified_bytes": 30528,
+      "provider_calls": 31,
+      "received_immutable_bytes": 30528,
+      "successful_requests": 5
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g2 cache cap cold",
+    "passed": true,
+    "sequence": 126
+  },
+  {
+    "call": 9,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g2 small-hit",
+    "sequence": 127,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "actual_sha256": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b",
+    "expected_sha256": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b",
+    "kind": "check",
+    "name": "g2 small-hit bytes",
+    "passed": true,
+    "sequence": 128
+  },
+  {
+    "kind": "check",
+    "name": "g2 small-hit receipt",
+    "passed": true,
+    "sequence": 129
+  },
+  {
+    "bytes": 4,
+    "call": 9,
+    "hits": 384,
+    "kind": "read_returned",
+    "label": "g2 small-hit",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "provider_calls": 0,
+    "selected": [
+      "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+    ],
+    "sequence": 130,
+    "verified": 0
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g2 small-hit",
+    "sequence": 131,
+    "value": {
+      "accepted_requests": 6,
+      "cache_hit_bytes": 384,
+      "cached_bytes": 1024,
+      "closed": false,
+      "failed_requests": 0,
+      "newly_verified_bytes": 30528,
+      "provider_calls": 31,
+      "received_immutable_bytes": 30528,
+      "successful_requests": 6
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g2 cache cap small-hit",
+    "passed": true,
+    "sequence": 132
+  },
+  {
+    "kind": "check",
+    "name": "g2 zero fetch small-hit",
+    "passed": true,
+    "sequence": 133
+  },
+  {
+    "call": 10,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g2 evict",
+    "sequence": 134,
+    "start": 0,
+    "tensor": "span6000"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g2",
+    "sequence": 135,
+    "sha256": "b8391d08a1bdd94bd2367348c3b3fa16006ed4d92a8e18f9e3b6eb1f6de7644a"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g2",
+    "sequence": 136,
+    "type": "bytes"
+  },
+  {
+    "actual_sha256": "053ac09e0109c6d84088a0106d301d00ebe129455cb7889c911000d6f462271f",
+    "expected_sha256": "053ac09e0109c6d84088a0106d301d00ebe129455cb7889c911000d6f462271f",
+    "kind": "check",
+    "name": "g2 evict bytes",
+    "passed": true,
+    "sequence": 137
+  },
+  {
+    "kind": "check",
+    "name": "g2 evict receipt",
+    "passed": true,
+    "sequence": 138
+  },
+  {
+    "bytes": 4,
+    "call": 10,
+    "hits": 0,
+    "kind": "read_returned",
+    "label": "g2 evict",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "provider_calls": 1,
+    "selected": [
+      "b8391d08a1bdd94bd2367348c3b3fa16006ed4d92a8e18f9e3b6eb1f6de7644a"
+    ],
+    "sequence": 139,
+    "verified": 1024
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g2 evict",
+    "sequence": 140,
+    "value": {
+      "accepted_requests": 7,
+      "cache_hit_bytes": 384,
+      "cached_bytes": 1024,
+      "closed": false,
+      "failed_requests": 0,
+      "newly_verified_bytes": 31552,
+      "provider_calls": 32,
+      "received_immutable_bytes": 31552,
+      "successful_requests": 7
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g2 cache cap evict",
+    "passed": true,
+    "sequence": 141
+  },
+  {
+    "kind": "close_returned",
+    "label": "g2 close",
+    "sequence": 142
+  },
+  {
+    "kind": "check",
+    "name": "original scans all members",
+    "passed": true,
+    "sequence": 143
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000028.npy",
+    "passed": true,
+    "sequence": 144
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000023.npy",
+    "passed": true,
+    "sequence": 145
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000009.npy",
+    "passed": true,
+    "sequence": 146
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000011.npy",
+    "passed": true,
+    "sequence": 147
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000012.npy",
+    "passed": true,
+    "sequence": 148
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000007.npy",
+    "passed": true,
+    "sequence": 149
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000004.npy",
+    "passed": true,
+    "sequence": 150
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000014.npy",
+    "passed": true,
+    "sequence": 151
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000018.npy",
+    "passed": true,
+    "sequence": 152
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000020.npy",
+    "passed": true,
+    "sequence": 153
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000024.npy",
+    "passed": true,
+    "sequence": 154
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000022.npy",
+    "passed": true,
+    "sequence": 155
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000025.npy",
+    "passed": true,
+    "sequence": 156
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000003.npy",
+    "passed": true,
+    "sequence": 157
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000006.npy",
+    "passed": true,
+    "sequence": 158
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes manifest.json",
+    "passed": true,
+    "sequence": 159
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000017.npy",
+    "passed": true,
+    "sequence": 160
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000016.npy",
+    "passed": true,
+    "sequence": 161
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000000.npy",
+    "passed": true,
+    "sequence": 162
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000005.npy",
+    "passed": true,
+    "sequence": 163
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000019.npy",
+    "passed": true,
+    "sequence": 164
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000002.npy",
+    "passed": true,
+    "sequence": 165
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000015.npy",
+    "passed": true,
+    "sequence": 166
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000008.npy",
+    "passed": true,
+    "sequence": 167
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000021.npy",
+    "passed": true,
+    "sequence": 168
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000027.npy",
+    "passed": true,
+    "sequence": 169
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000001.npy",
+    "passed": true,
+    "sequence": 170
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000013.npy",
+    "passed": true,
+    "sequence": 171
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000026.npy",
+    "passed": true,
+    "sequence": 172
+  },
+  {
+    "kind": "check",
+    "name": "original returned all bytes chunk_00000010.npy",
+    "passed": true,
+    "sequence": 173
+  },
+  {
+    "group": 2,
+    "kind": "group_passed",
+    "sequence": 174
+  },
+  {
+    "group": 3,
+    "kind": "group_started",
+    "sequence": 175
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g3 pin",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "sequence": 176
+  },
+  {
+    "kind": "constructor_failed",
+    "label": "g3 pin",
+    "message": "manifest identity mismatch",
+    "sequence": 177,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "manifest identity mismatch",
+    "name": "wrong manifest pin",
+    "passed": true,
+    "sequence": 178
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g3 duplicate",
+    "manifest_sha256": "86b66bdf2d274155de076f89dd68a39eb1dd7218e636671921ccbe42d354f684",
+    "sequence": 179
+  },
+  {
+    "kind": "constructor_failed",
+    "label": "g3 duplicate",
+    "message": "invalid original v2 manifest",
+    "sequence": 180,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "invalid original v2 manifest",
+    "name": "duplicate JSON",
+    "passed": true,
+    "sequence": 181
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g3 range",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "sequence": 182
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g3 range",
+    "sequence": 183
+  },
+  {
+    "kind": "check",
+    "name": "g3 range fixed identity",
+    "passed": true,
+    "sequence": 184
+  },
+  {
+    "call": 11,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g3 bool-start",
+    "sequence": 185,
+    "start": true,
+    "tensor": "small64"
+  },
+  {
+    "call": 11,
+    "kind": "read_failed",
+    "label": "g3 bool-start",
+    "message": "slice start",
+    "sequence": 186,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "slice start",
+    "name": "g3 bool-start",
+    "passed": true,
+    "sequence": 187
+  },
+  {
+    "call": 12,
+    "count": false,
+    "kind": "read_started",
+    "label": "g3 bool-count",
+    "sequence": 188,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "call": 12,
+    "kind": "read_failed",
+    "label": "g3 bool-count",
+    "message": "slice count",
+    "sequence": 189,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "slice count",
+    "name": "g3 bool-count",
+    "passed": true,
+    "sequence": 190
+  },
+  {
+    "call": 13,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g3 negative-start",
+    "sequence": 191,
+    "start": -1,
+    "tensor": "small64"
+  },
+  {
+    "call": 13,
+    "kind": "read_failed",
+    "label": "g3 negative-start",
+    "message": "slice start",
+    "sequence": 192,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "slice start",
+    "name": "g3 negative-start",
+    "passed": true,
+    "sequence": 193
+  },
+  {
+    "call": 14,
+    "count": -1,
+    "kind": "read_started",
+    "label": "g3 negative-count",
+    "sequence": 194,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "call": 14,
+    "kind": "read_failed",
+    "label": "g3 negative-count",
+    "message": "slice count",
+    "sequence": 195,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "slice count",
+    "name": "g3 negative-count",
+    "passed": true,
+    "sequence": 196
+  },
+  {
+    "call": 15,
+    "count": 0,
+    "kind": "read_started",
+    "label": "g3 start-past",
+    "sequence": 197,
+    "start": 65,
+    "tensor": "small64"
+  },
+  {
+    "call": 15,
+    "kind": "read_failed",
+    "label": "g3 start-past",
+    "message": "slice start",
+    "sequence": 198,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "slice start",
+    "name": "g3 start-past",
+    "passed": true,
+    "sequence": 199
+  },
+  {
+    "call": 16,
+    "count": 2,
+    "kind": "read_started",
+    "label": "g3 end-past",
+    "sequence": 200,
+    "start": 63,
+    "tensor": "small64"
+  },
+  {
+    "call": 16,
+    "kind": "read_failed",
+    "label": "g3 end-past",
+    "message": "slice exceeds tensor",
+    "sequence": 201,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "slice exceeds tensor",
+    "name": "g3 end-past",
+    "passed": true,
+    "sequence": 202
+  },
+  {
+    "call": 17,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g3 unknown-name",
+    "sequence": 203,
+    "start": 0,
+    "tensor": "missing"
+  },
+  {
+    "call": 17,
+    "kind": "read_failed",
+    "label": "g3 unknown-name",
+    "message": "unknown tensor",
+    "sequence": 204,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "unknown tensor",
+    "name": "g3 unknown-name",
+    "passed": true,
+    "sequence": 205
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g3 rejected",
+    "sequence": 206,
+    "value": {
+      "accepted_requests": 0,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 0,
+      "closed": false,
+      "failed_requests": 0,
+      "newly_verified_bytes": 0,
+      "provider_calls": 0,
+      "received_immutable_bytes": 0,
+      "successful_requests": 0
+    }
+  },
+  {
+    "kind": "check",
+    "name": "bad ranges unaccepted",
+    "passed": true,
+    "sequence": 207
+  },
+  {
+    "kind": "close_returned",
+    "label": "g3 close",
+    "sequence": 208
+  },
+  {
+    "group": 3,
+    "kind": "group_passed",
+    "sequence": 209
+  },
+  {
+    "group": 4,
+    "kind": "group_started",
+    "sequence": 210
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g4 missing",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "sequence": 211
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g4 missing",
+    "sequence": 212
+  },
+  {
+    "kind": "check",
+    "name": "g4 missing fixed identity",
+    "passed": true,
+    "sequence": 213
+  },
+  {
+    "call": 18,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g4 missing",
+    "sequence": 214,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "exact_bytes": 384,
+    "kind": "fetch_started",
+    "reader": "g4 missing",
+    "sequence": 215,
+    "sha256": "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+  },
+  {
+    "kind": "fetch_failed",
+    "message": "fixed software missing chunk",
+    "reader": "g4 missing",
+    "sequence": 216,
+    "type": "OSError"
+  },
+  {
+    "call": 18,
+    "kind": "read_failed",
+    "label": "g4 missing",
+    "message": "fixed software missing chunk",
+    "sequence": 217,
+    "type": "OSError"
+  },
+  {
+    "exception_type": "OSError",
+    "kind": "check",
+    "message": "fixed software missing chunk",
+    "name": "g4 missing",
+    "passed": true,
+    "sequence": 218
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g4 missing",
+    "sequence": 219,
+    "value": {
+      "accepted_requests": 1,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 0,
+      "closed": false,
+      "failed_requests": 1,
+      "newly_verified_bytes": 0,
+      "provider_calls": 1,
+      "received_immutable_bytes": 0,
+      "successful_requests": 0
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g4 costs missing",
+    "passed": true,
+    "sequence": 220
+  },
+  {
+    "kind": "close_returned",
+    "label": "g4 missing",
+    "sequence": 221
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g4 short",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "sequence": 222
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g4 short",
+    "sequence": 223
+  },
+  {
+    "kind": "check",
+    "name": "g4 short fixed identity",
+    "passed": true,
+    "sequence": 224
+  },
+  {
+    "call": 19,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g4 short",
+    "sequence": 225,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "exact_bytes": 384,
+    "kind": "fetch_started",
+    "reader": "g4 short",
+    "sequence": 226,
+    "sha256": "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+  },
+  {
+    "bytes": 383,
+    "kind": "fetch_returned",
+    "reader": "g4 short",
+    "sequence": 227,
+    "type": "bytes"
+  },
+  {
+    "call": 19,
+    "kind": "read_failed",
+    "label": "g4 short",
+    "message": "chunk length mismatch",
+    "sequence": 228,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "chunk length mismatch",
+    "name": "g4 short",
+    "passed": true,
+    "sequence": 229
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g4 short",
+    "sequence": 230,
+    "value": {
+      "accepted_requests": 1,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 0,
+      "closed": false,
+      "failed_requests": 1,
+      "newly_verified_bytes": 0,
+      "provider_calls": 1,
+      "received_immutable_bytes": 383,
+      "successful_requests": 0
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g4 costs short",
+    "passed": true,
+    "sequence": 231
+  },
+  {
+    "kind": "close_returned",
+    "label": "g4 short",
+    "sequence": 232
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g4 long",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "sequence": 233
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g4 long",
+    "sequence": 234
+  },
+  {
+    "kind": "check",
+    "name": "g4 long fixed identity",
+    "passed": true,
+    "sequence": 235
+  },
+  {
+    "call": 20,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g4 long",
+    "sequence": 236,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "exact_bytes": 384,
+    "kind": "fetch_started",
+    "reader": "g4 long",
+    "sequence": 237,
+    "sha256": "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+  },
+  {
+    "bytes": 385,
+    "kind": "fetch_returned",
+    "reader": "g4 long",
+    "sequence": 238,
+    "type": "bytes"
+  },
+  {
+    "call": 20,
+    "kind": "read_failed",
+    "label": "g4 long",
+    "message": "chunk length mismatch",
+    "sequence": 239,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "chunk length mismatch",
+    "name": "g4 long",
+    "passed": true,
+    "sequence": 240
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g4 long",
+    "sequence": 241,
+    "value": {
+      "accepted_requests": 1,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 0,
+      "closed": false,
+      "failed_requests": 1,
+      "newly_verified_bytes": 0,
+      "provider_calls": 1,
+      "received_immutable_bytes": 385,
+      "successful_requests": 0
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g4 costs long",
+    "passed": true,
+    "sequence": 242
+  },
+  {
+    "kind": "close_returned",
+    "label": "g4 long",
+    "sequence": 243
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g4 wrong",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "sequence": 244
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g4 wrong",
+    "sequence": 245
+  },
+  {
+    "kind": "check",
+    "name": "g4 wrong fixed identity",
+    "passed": true,
+    "sequence": 246
+  },
+  {
+    "call": 21,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g4 wrong",
+    "sequence": 247,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "exact_bytes": 384,
+    "kind": "fetch_started",
+    "reader": "g4 wrong",
+    "sequence": 248,
+    "sha256": "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+  },
+  {
+    "bytes": 384,
+    "kind": "fetch_returned",
+    "reader": "g4 wrong",
+    "sequence": 249,
+    "type": "bytes"
+  },
+  {
+    "call": 21,
+    "kind": "read_failed",
+    "label": "g4 wrong",
+    "message": "chunk identity mismatch",
+    "sequence": 250,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "chunk identity mismatch",
+    "name": "g4 wrong",
+    "passed": true,
+    "sequence": 251
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g4 wrong",
+    "sequence": 252,
+    "value": {
+      "accepted_requests": 1,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 0,
+      "closed": false,
+      "failed_requests": 1,
+      "newly_verified_bytes": 0,
+      "provider_calls": 1,
+      "received_immutable_bytes": 384,
+      "successful_requests": 0
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g4 costs wrong",
+    "passed": true,
+    "sequence": 253
+  },
+  {
+    "kind": "close_returned",
+    "label": "g4 wrong",
+    "sequence": 254
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g4 mutable",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "sequence": 255
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g4 mutable",
+    "sequence": 256
+  },
+  {
+    "kind": "check",
+    "name": "g4 mutable fixed identity",
+    "passed": true,
+    "sequence": 257
+  },
+  {
+    "call": 22,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g4 mutable",
+    "sequence": 258,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "exact_bytes": 384,
+    "kind": "fetch_started",
+    "reader": "g4 mutable",
+    "sequence": 259,
+    "sha256": "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+  },
+  {
+    "bytes": 384,
+    "kind": "fetch_returned",
+    "reader": "g4 mutable",
+    "sequence": 260,
+    "type": "bytearray"
+  },
+  {
+    "call": 22,
+    "kind": "read_failed",
+    "label": "g4 mutable",
+    "message": "provider must return immutable bytes",
+    "sequence": 261,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "provider must return immutable bytes",
+    "name": "g4 mutable",
+    "passed": true,
+    "sequence": 262
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g4 mutable",
+    "sequence": 263,
+    "value": {
+      "accepted_requests": 1,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 0,
+      "closed": false,
+      "failed_requests": 1,
+      "newly_verified_bytes": 0,
+      "provider_calls": 1,
+      "received_immutable_bytes": 0,
+      "successful_requests": 0
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g4 costs mutable",
+    "passed": true,
+    "sequence": 264
+  },
+  {
+    "kind": "close_returned",
+    "label": "g4 mutable",
+    "sequence": 265
+  },
+  {
+    "group": 4,
+    "kind": "group_passed",
+    "sequence": 266
+  },
+  {
+    "group": 5,
+    "kind": "group_started",
+    "sequence": 267
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g5 header",
+    "manifest_sha256": "d6fa13aa12bc2c21bf77141ba444003d206d47d40a8e66873d8301cd7ebe678e",
+    "sequence": 268
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g5 header",
+    "sequence": 269
+  },
+  {
+    "kind": "check",
+    "name": "g5 header fixed identity",
+    "passed": true,
+    "sequence": 270
+  },
+  {
+    "call": 23,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g5 header",
+    "sequence": 271,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "exact_bytes": 384,
+    "kind": "fetch_started",
+    "reader": "g5 header",
+    "sequence": 272,
+    "sha256": "27dae44033142eb164978d8dc903faef865e46b3213ac7b23666bf81d6628287"
+  },
+  {
+    "bytes": 384,
+    "kind": "fetch_returned",
+    "reader": "g5 header",
+    "sequence": 273,
+    "type": "bytes"
+  },
+  {
+    "call": 23,
+    "kind": "read_failed",
+    "label": "g5 header",
+    "message": "invalid chunk header",
+    "sequence": 274,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "invalid chunk header",
+    "name": "g5 header",
+    "passed": true,
+    "sequence": 275
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g5 header",
+    "sequence": 276,
+    "value": {
+      "accepted_requests": 1,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 0,
+      "closed": false,
+      "failed_requests": 1,
+      "newly_verified_bytes": 0,
+      "provider_calls": 1,
+      "received_immutable_bytes": 384,
+      "successful_requests": 0
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g5 not verified header",
+    "passed": true,
+    "sequence": 277
+  },
+  {
+    "kind": "close_returned",
+    "label": "g5 header",
+    "sequence": 278
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g5 finite",
+    "manifest_sha256": "795016cdd410b6454637ecdbaaad4629eedd0bc095639823c4524d6b086f557d",
+    "sequence": 279
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g5 finite",
+    "sequence": 280
+  },
+  {
+    "kind": "check",
+    "name": "g5 finite fixed identity",
+    "passed": true,
+    "sequence": 281
+  },
+  {
+    "call": 24,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g5 finite",
+    "sequence": 282,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "exact_bytes": 384,
+    "kind": "fetch_started",
+    "reader": "g5 finite",
+    "sequence": 283,
+    "sha256": "5c7edafa892cb9753109b043b1b35979daeb1c5a398214c6475dafc57eb85100"
+  },
+  {
+    "bytes": 384,
+    "kind": "fetch_returned",
+    "reader": "g5 finite",
+    "sequence": 284,
+    "type": "bytes"
+  },
+  {
+    "call": 24,
+    "kind": "read_failed",
+    "label": "g5 finite",
+    "message": "nonfinite chunk values",
+    "sequence": 285,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "nonfinite chunk values",
+    "name": "g5 finite",
+    "passed": true,
+    "sequence": 286
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g5 finite",
+    "sequence": 287,
+    "value": {
+      "accepted_requests": 1,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 0,
+      "closed": false,
+      "failed_requests": 1,
+      "newly_verified_bytes": 0,
+      "provider_calls": 1,
+      "received_immutable_bytes": 384,
+      "successful_requests": 0
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g5 not verified finite",
+    "passed": true,
+    "sequence": 288
+  },
+  {
+    "kind": "close_returned",
+    "label": "g5 finite",
+    "sequence": 289
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g5 nonzero",
+    "manifest_sha256": "e974c32b708618c0c9e97406bb42ddcfc6f68741791e2d1c894f966494f3388b",
+    "sequence": 290
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g5 nonzero",
+    "sequence": 291
+  },
+  {
+    "kind": "check",
+    "name": "g5 nonzero fixed identity",
+    "passed": true,
+    "sequence": 292
+  },
+  {
+    "call": 25,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g5 nonzero",
+    "sequence": 293,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "exact_bytes": 384,
+    "kind": "fetch_started",
+    "reader": "g5 nonzero",
+    "sequence": 294,
+    "sha256": "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+  },
+  {
+    "bytes": 384,
+    "kind": "fetch_returned",
+    "reader": "g5 nonzero",
+    "sequence": 295,
+    "type": "bytes"
+  },
+  {
+    "call": 25,
+    "kind": "read_failed",
+    "label": "g5 nonzero",
+    "message": "chunk nonzero count mismatch",
+    "sequence": 296,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "chunk nonzero count mismatch",
+    "name": "g5 nonzero",
+    "passed": true,
+    "sequence": 297
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g5 nonzero",
+    "sequence": 298,
+    "value": {
+      "accepted_requests": 1,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 0,
+      "closed": false,
+      "failed_requests": 1,
+      "newly_verified_bytes": 0,
+      "provider_calls": 1,
+      "received_immutable_bytes": 384,
+      "successful_requests": 0
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g5 not verified nonzero",
+    "passed": true,
+    "sequence": 299
+  },
+  {
+    "kind": "close_returned",
+    "label": "g5 nonzero",
+    "sequence": 300
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g5 aggregate",
+    "manifest_sha256": "dd31ce4e00294171515926aed88904c0500909fa218800d36c9f87683701695e",
+    "sequence": 301
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g5 aggregate",
+    "sequence": 302
+  },
+  {
+    "kind": "check",
+    "name": "g5 aggregate fixed identity",
+    "passed": true,
+    "sequence": 303
+  },
+  {
+    "call": 26,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g5 partial aggregate",
+    "sequence": 304,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "exact_bytes": 384,
+    "kind": "fetch_started",
+    "reader": "g5 aggregate",
+    "sequence": 305,
+    "sha256": "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+  },
+  {
+    "bytes": 384,
+    "kind": "fetch_returned",
+    "reader": "g5 aggregate",
+    "sequence": 306,
+    "type": "bytes"
+  },
+  {
+    "actual_sha256": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b",
+    "expected_sha256": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b",
+    "kind": "check",
+    "name": "g5 partial aggregate bytes",
+    "passed": true,
+    "sequence": 307
+  },
+  {
+    "kind": "check",
+    "name": "g5 partial aggregate receipt",
+    "passed": true,
+    "sequence": 308
+  },
+  {
+    "bytes": 4,
+    "call": 26,
+    "hits": 0,
+    "kind": "read_returned",
+    "label": "g5 partial aggregate",
+    "manifest_sha256": "dd31ce4e00294171515926aed88904c0500909fa218800d36c9f87683701695e",
+    "provider_calls": 1,
+    "selected": [
+      "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+    ],
+    "sequence": 309,
+    "verified": 384
+  },
+  {
+    "exception_type": "ArtifactError",
+    "kind": "check",
+    "message": "tensor payload SHA256 mismatch",
+    "name": "full verifier rejects bad aggregate",
+    "passed": true,
+    "sequence": 310
+  },
+  {
+    "kind": "close_returned",
+    "label": "g5 aggregate",
+    "sequence": 311
+  },
+  {
+    "group": 5,
+    "kind": "group_passed",
+    "sequence": 312
+  },
+  {
+    "group": 6,
+    "kind": "group_started",
+    "sequence": 313
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g6",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "sequence": 314
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g6",
+    "sequence": 315
+  },
+  {
+    "kind": "check",
+    "name": "g6 fixed identity",
+    "passed": true,
+    "sequence": 316
+  },
+  {
+    "call": 27,
+    "count": 10,
+    "kind": "read_started",
+    "label": "g6 first",
+    "sequence": 317,
+    "start": 220,
+    "tensor": "span6000"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g6",
+    "sequence": 318,
+    "sha256": "b8391d08a1bdd94bd2367348c3b3fa16006ed4d92a8e18f9e3b6eb1f6de7644a"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g6",
+    "sequence": 319,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g6",
+    "sequence": 320,
+    "sha256": "c9960d64b2527dcfe7d20fdd517cca1c2176a9d181dd3baf1afc11eac3d239b4"
+  },
+  {
+    "kind": "fetch_failed",
+    "message": "fixed second chunk missing",
+    "reader": "g6",
+    "sequence": 321,
+    "type": "OSError"
+  },
+  {
+    "call": 27,
+    "kind": "read_failed",
+    "label": "g6 first",
+    "message": "fixed second chunk missing",
+    "sequence": 322,
+    "type": "OSError"
+  },
+  {
+    "exception_type": "OSError",
+    "kind": "check",
+    "message": "fixed second chunk missing",
+    "name": "g6 late failure",
+    "passed": true,
+    "sequence": 323
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g6 failed",
+    "sequence": 324,
+    "value": {
+      "accepted_requests": 1,
+      "cache_hit_bytes": 0,
+      "cached_bytes": 1024,
+      "closed": false,
+      "failed_requests": 1,
+      "newly_verified_bytes": 1024,
+      "provider_calls": 2,
+      "received_immutable_bytes": 1024,
+      "successful_requests": 0
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g6 retained first",
+    "passed": true,
+    "sequence": 325
+  },
+  {
+    "call": 28,
+    "count": 10,
+    "kind": "read_started",
+    "label": "g6 explicit repaired call",
+    "sequence": 326,
+    "start": 220,
+    "tensor": "span6000"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g6",
+    "sequence": 327,
+    "sha256": "c9960d64b2527dcfe7d20fdd517cca1c2176a9d181dd3baf1afc11eac3d239b4"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g6",
+    "sequence": 328,
+    "type": "bytes"
+  },
+  {
+    "actual_sha256": "5d0b219a8b56e782fee3588e047e56377e154e800116190ddcff5bade200088a",
+    "expected_sha256": "5d0b219a8b56e782fee3588e047e56377e154e800116190ddcff5bade200088a",
+    "kind": "check",
+    "name": "g6 explicit repaired call bytes",
+    "passed": true,
+    "sequence": 329
+  },
+  {
+    "kind": "check",
+    "name": "g6 explicit repaired call receipt",
+    "passed": true,
+    "sequence": 330
+  },
+  {
+    "bytes": 40,
+    "call": 28,
+    "hits": 1024,
+    "kind": "read_returned",
+    "label": "g6 explicit repaired call",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "provider_calls": 1,
+    "selected": [
+      "b8391d08a1bdd94bd2367348c3b3fa16006ed4d92a8e18f9e3b6eb1f6de7644a",
+      "c9960d64b2527dcfe7d20fdd517cca1c2176a9d181dd3baf1afc11eac3d239b4"
+    ],
+    "sequence": 331,
+    "verified": 1024
+  },
+  {
+    "kind": "statistics_returned",
+    "label": "g6 success",
+    "sequence": 332,
+    "value": {
+      "accepted_requests": 2,
+      "cache_hit_bytes": 1024,
+      "cached_bytes": 2048,
+      "closed": false,
+      "failed_requests": 1,
+      "newly_verified_bytes": 2048,
+      "provider_calls": 3,
+      "received_immutable_bytes": 2048,
+      "successful_requests": 1
+    }
+  },
+  {
+    "kind": "check",
+    "name": "g6 only missing fetched",
+    "passed": true,
+    "sequence": 333
+  },
+  {
+    "kind": "close_returned",
+    "label": "g6 close",
+    "sequence": 334
+  },
+  {
+    "group": 6,
+    "kind": "group_passed",
+    "sequence": 335
+  },
+  {
+    "group": 7,
+    "kind": "group_started",
+    "sequence": 336
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g7 same-thread",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "sequence": 337
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g7 same-thread",
+    "sequence": 338
+  },
+  {
+    "kind": "check",
+    "name": "g7 same-thread fixed identity",
+    "passed": true,
+    "sequence": 339
+  },
+  {
+    "call": 29,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g7 outer same-thread",
+    "sequence": 340,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "exact_bytes": 384,
+    "kind": "fetch_started",
+    "reader": "g7 same-thread",
+    "sequence": 341,
+    "sha256": "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+  },
+  {
+    "call": 30,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g7 nested same-thread",
+    "sequence": 342,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "call": 30,
+    "kind": "read_failed",
+    "label": "g7 nested same-thread",
+    "message": "reader already in use",
+    "sequence": 343,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "reader already in use",
+    "name": "g7 same-thread read",
+    "passed": true,
+    "sequence": 344
+  },
+  {
+    "kind": "statistics_failed",
+    "label": "g7 nested same-thread",
+    "sequence": 345,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "reader already in use",
+    "name": "g7 same-thread statistics",
+    "passed": true,
+    "sequence": 346
+  },
+  {
+    "kind": "close_failed",
+    "label": "g7 nested same-thread",
+    "sequence": 347,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "reader already in use",
+    "name": "g7 same-thread close",
+    "passed": true,
+    "sequence": 348
+  },
+  {
+    "bytes": 384,
+    "kind": "fetch_returned",
+    "reader": "g7 same-thread",
+    "sequence": 349,
+    "type": "bytes"
+  },
+  {
+    "actual_sha256": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b",
+    "expected_sha256": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b",
+    "kind": "check",
+    "name": "g7 outer same-thread bytes",
+    "passed": true,
+    "sequence": 350
+  },
+  {
+    "kind": "check",
+    "name": "g7 outer same-thread receipt",
+    "passed": true,
+    "sequence": 351
+  },
+  {
+    "bytes": 4,
+    "call": 29,
+    "hits": 0,
+    "kind": "read_returned",
+    "label": "g7 outer same-thread",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "provider_calls": 1,
+    "selected": [
+      "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+    ],
+    "sequence": 352,
+    "verified": 384
+  },
+  {
+    "created": 0,
+    "errors": [],
+    "kind": "test_threads",
+    "mode": "same-thread",
+    "remaining": [],
+    "sequence": 353
+  },
+  {
+    "kind": "check",
+    "name": "g7 complete same-thread",
+    "passed": true,
+    "sequence": 354
+  },
+  {
+    "kind": "close_returned",
+    "label": "g7 same-thread",
+    "sequence": 355
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g7 cross-thread",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "sequence": 356
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g7 cross-thread",
+    "sequence": 357
+  },
+  {
+    "kind": "check",
+    "name": "g7 cross-thread fixed identity",
+    "passed": true,
+    "sequence": 358
+  },
+  {
+    "call": 31,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g7 outer cross-thread",
+    "sequence": 359,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "exact_bytes": 384,
+    "kind": "fetch_started",
+    "reader": "g7 cross-thread",
+    "sequence": 360,
+    "sha256": "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+  },
+  {
+    "call": 32,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g7 nested cross-thread",
+    "sequence": 361,
+    "start": 0,
+    "tensor": "small64"
+  },
+  {
+    "call": 32,
+    "kind": "read_failed",
+    "label": "g7 nested cross-thread",
+    "message": "reader already in use",
+    "sequence": 362,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "reader already in use",
+    "name": "g7 cross-thread read",
+    "passed": true,
+    "sequence": 363
+  },
+  {
+    "kind": "statistics_failed",
+    "label": "g7 nested cross-thread",
+    "sequence": 364,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "reader already in use",
+    "name": "g7 cross-thread statistics",
+    "passed": true,
+    "sequence": 365
+  },
+  {
+    "kind": "close_failed",
+    "label": "g7 nested cross-thread",
+    "sequence": 366,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "reader already in use",
+    "name": "g7 cross-thread close",
+    "passed": true,
+    "sequence": 367
+  },
+  {
+    "bytes": 384,
+    "kind": "fetch_returned",
+    "reader": "g7 cross-thread",
+    "sequence": 368,
+    "type": "bytes"
+  },
+  {
+    "actual_sha256": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b",
+    "expected_sha256": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b",
+    "kind": "check",
+    "name": "g7 outer cross-thread bytes",
+    "passed": true,
+    "sequence": 369
+  },
+  {
+    "kind": "check",
+    "name": "g7 outer cross-thread receipt",
+    "passed": true,
+    "sequence": 370
+  },
+  {
+    "bytes": 4,
+    "call": 31,
+    "hits": 0,
+    "kind": "read_returned",
+    "label": "g7 outer cross-thread",
+    "manifest_sha256": "826d52c84c544bc7763e5700b5ea725bd7d22f621a7be6a98b4f9b87a06fda86",
+    "provider_calls": 1,
+    "selected": [
+      "e5ca803dc8f0607f4c41b24e6945d5aedae15fe9fe0e1eb412c1a0a1ccb6b122"
+    ],
+    "sequence": 371,
+    "verified": 384
+  },
+  {
+    "created": 1,
+    "errors": [],
+    "kind": "test_threads",
+    "mode": "cross-thread",
+    "remaining": [],
+    "sequence": 372
+  },
+  {
+    "kind": "check",
+    "name": "g7 complete cross-thread",
+    "passed": true,
+    "sequence": 373
+  },
+  {
+    "kind": "close_returned",
+    "label": "g7 cross-thread",
+    "sequence": 374
+  },
+  {
+    "group": 7,
+    "kind": "group_passed",
+    "sequence": 375
+  },
+  {
+    "group": 8,
+    "kind": "group_started",
+    "sequence": 376
+  },
+  {
+    "kind": "check",
+    "name": "readout0 nine chunks",
+    "passed": true,
+    "sequence": 377
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g8 readout0",
+    "manifest_sha256": "271703b80c6f8d6883953c17c7253d3e80556b65e58a61f1aabb15e0458d3990",
+    "sequence": 378
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g8 readout0",
+    "sequence": 379
+  },
+  {
+    "kind": "check",
+    "name": "g8 readout0 fixed identity",
+    "passed": true,
+    "sequence": 380
+  },
+  {
+    "call": 33,
+    "count": 1988,
+    "kind": "read_started",
+    "label": "g8 readout0",
+    "sequence": 381,
+    "start": 0,
+    "tensor": "readout"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout0",
+    "sequence": 382,
+    "sha256": "7be5a1faa2cf3c9bfd94be3aab4db6997fe57df39d647cd6e1b538b1e65eb01c"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout0",
+    "sequence": 383,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout0",
+    "sequence": 384,
+    "sha256": "6e5ebab83ed3ad43c0926f52dc1cd692a287bad5cfc09893195051f21bc2d873"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout0",
+    "sequence": 385,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout0",
+    "sequence": 386,
+    "sha256": "49bff4d81c60922f2f64831a138b0e2cf0f0b1852be127f95d9ea9d09215619d"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout0",
+    "sequence": 387,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout0",
+    "sequence": 388,
+    "sha256": "c3edc36ae74d38d037d1aa0b3532db5a83a8979981993ef7ddb99d9c17971859"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout0",
+    "sequence": 389,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout0",
+    "sequence": 390,
+    "sha256": "7aa59e621b5d19887e4beb3acd368724ba7c950863b9b7fd39746a78381d5427"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout0",
+    "sequence": 391,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout0",
+    "sequence": 392,
+    "sha256": "9b94c5e86138f9bb0ec640314f77af555aaf63e85675b0c485f08a37b6be42d3"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout0",
+    "sequence": 393,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout0",
+    "sequence": 394,
+    "sha256": "4404b443ac72545229e9c77bcac694e6f02216f1bf9a826905fd894d5cdc9f10"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout0",
+    "sequence": 395,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout0",
+    "sequence": 396,
+    "sha256": "f1a14964a1f4866a3ddd8a8a1636188d1a262854f7afbadfb1a63aca99dc93e9"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout0",
+    "sequence": 397,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 912,
+    "kind": "fetch_started",
+    "reader": "g8 readout0",
+    "sequence": 398,
+    "sha256": "4c0ee1f262489c75c8bc86368dc2d5400dfc8bb338ef8eeaa06c8f53e64f58ed"
+  },
+  {
+    "bytes": 912,
+    "kind": "fetch_returned",
+    "reader": "g8 readout0",
+    "sequence": 399,
+    "type": "bytes"
+  },
+  {
+    "actual_sha256": "7e80039b802bd806edb46e9807a8d747b9ccb16794eee9e57e21c4a6f93c62dc",
+    "expected_sha256": "7e80039b802bd806edb46e9807a8d747b9ccb16794eee9e57e21c4a6f93c62dc",
+    "kind": "check",
+    "name": "g8 readout0 bytes",
+    "passed": true,
+    "sequence": 400
+  },
+  {
+    "kind": "check",
+    "name": "g8 readout0 receipt",
+    "passed": true,
+    "sequence": 401
+  },
+  {
+    "bytes": 7952,
+    "call": 33,
+    "hits": 0,
+    "kind": "read_returned",
+    "label": "g8 readout0",
+    "manifest_sha256": "271703b80c6f8d6883953c17c7253d3e80556b65e58a61f1aabb15e0458d3990",
+    "provider_calls": 9,
+    "selected": [
+      "7be5a1faa2cf3c9bfd94be3aab4db6997fe57df39d647cd6e1b538b1e65eb01c",
+      "6e5ebab83ed3ad43c0926f52dc1cd692a287bad5cfc09893195051f21bc2d873",
+      "49bff4d81c60922f2f64831a138b0e2cf0f0b1852be127f95d9ea9d09215619d",
+      "c3edc36ae74d38d037d1aa0b3532db5a83a8979981993ef7ddb99d9c17971859",
+      "7aa59e621b5d19887e4beb3acd368724ba7c950863b9b7fd39746a78381d5427",
+      "9b94c5e86138f9bb0ec640314f77af555aaf63e85675b0c485f08a37b6be42d3",
+      "4404b443ac72545229e9c77bcac694e6f02216f1bf9a826905fd894d5cdc9f10",
+      "f1a14964a1f4866a3ddd8a8a1636188d1a262854f7afbadfb1a63aca99dc93e9",
+      "4c0ee1f262489c75c8bc86368dc2d5400dfc8bb338ef8eeaa06c8f53e64f58ed"
+    ],
+    "sequence": 402,
+    "verified": 9104
+  },
+  {
+    "kind": "close_returned",
+    "label": "g8 readout0",
+    "sequence": 403
+  },
+  {
+    "kind": "check",
+    "name": "readout1 nine chunks",
+    "passed": true,
+    "sequence": 404
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g8 readout1",
+    "manifest_sha256": "0945bd173062ac5c9742f3199e7df84b06ec012f3b975b7d88b1d795e5fa8792",
+    "sequence": 405
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g8 readout1",
+    "sequence": 406
+  },
+  {
+    "kind": "check",
+    "name": "g8 readout1 fixed identity",
+    "passed": true,
+    "sequence": 407
+  },
+  {
+    "call": 34,
+    "count": 1988,
+    "kind": "read_started",
+    "label": "g8 readout1",
+    "sequence": 408,
+    "start": 0,
+    "tensor": "readout"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout1",
+    "sequence": 409,
+    "sha256": "7be5a1faa2cf3c9bfd94be3aab4db6997fe57df39d647cd6e1b538b1e65eb01c"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout1",
+    "sequence": 410,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout1",
+    "sequence": 411,
+    "sha256": "6e5ebab83ed3ad43c0926f52dc1cd692a287bad5cfc09893195051f21bc2d873"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout1",
+    "sequence": 412,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout1",
+    "sequence": 413,
+    "sha256": "0d190cd1d24d8af079c66bd3c9d0a10c0e9223eda3965b68ca425354c4b524eb"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout1",
+    "sequence": 414,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout1",
+    "sequence": 415,
+    "sha256": "c3edc36ae74d38d037d1aa0b3532db5a83a8979981993ef7ddb99d9c17971859"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout1",
+    "sequence": 416,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout1",
+    "sequence": 417,
+    "sha256": "7aa59e621b5d19887e4beb3acd368724ba7c950863b9b7fd39746a78381d5427"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout1",
+    "sequence": 418,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout1",
+    "sequence": 419,
+    "sha256": "9b94c5e86138f9bb0ec640314f77af555aaf63e85675b0c485f08a37b6be42d3"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout1",
+    "sequence": 420,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout1",
+    "sequence": 421,
+    "sha256": "4404b443ac72545229e9c77bcac694e6f02216f1bf9a826905fd894d5cdc9f10"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout1",
+    "sequence": 422,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 readout1",
+    "sequence": 423,
+    "sha256": "f1a14964a1f4866a3ddd8a8a1636188d1a262854f7afbadfb1a63aca99dc93e9"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 readout1",
+    "sequence": 424,
+    "type": "bytes"
+  },
+  {
+    "exact_bytes": 912,
+    "kind": "fetch_started",
+    "reader": "g8 readout1",
+    "sequence": 425,
+    "sha256": "4c0ee1f262489c75c8bc86368dc2d5400dfc8bb338ef8eeaa06c8f53e64f58ed"
+  },
+  {
+    "bytes": 912,
+    "kind": "fetch_returned",
+    "reader": "g8 readout1",
+    "sequence": 426,
+    "type": "bytes"
+  },
+  {
+    "actual_sha256": "7f1bc4bf4c64e05439cac4f270cc624c8a090faebe2ea417f5bbf5a2ab920aa7",
+    "expected_sha256": "7f1bc4bf4c64e05439cac4f270cc624c8a090faebe2ea417f5bbf5a2ab920aa7",
+    "kind": "check",
+    "name": "g8 readout1 bytes",
+    "passed": true,
+    "sequence": 427
+  },
+  {
+    "kind": "check",
+    "name": "g8 readout1 receipt",
+    "passed": true,
+    "sequence": 428
+  },
+  {
+    "bytes": 7952,
+    "call": 34,
+    "hits": 0,
+    "kind": "read_returned",
+    "label": "g8 readout1",
+    "manifest_sha256": "0945bd173062ac5c9742f3199e7df84b06ec012f3b975b7d88b1d795e5fa8792",
+    "provider_calls": 9,
+    "selected": [
+      "7be5a1faa2cf3c9bfd94be3aab4db6997fe57df39d647cd6e1b538b1e65eb01c",
+      "6e5ebab83ed3ad43c0926f52dc1cd692a287bad5cfc09893195051f21bc2d873",
+      "0d190cd1d24d8af079c66bd3c9d0a10c0e9223eda3965b68ca425354c4b524eb",
+      "c3edc36ae74d38d037d1aa0b3532db5a83a8979981993ef7ddb99d9c17971859",
+      "7aa59e621b5d19887e4beb3acd368724ba7c950863b9b7fd39746a78381d5427",
+      "9b94c5e86138f9bb0ec640314f77af555aaf63e85675b0c485f08a37b6be42d3",
+      "4404b443ac72545229e9c77bcac694e6f02216f1bf9a826905fd894d5cdc9f10",
+      "f1a14964a1f4866a3ddd8a8a1636188d1a262854f7afbadfb1a63aca99dc93e9",
+      "4c0ee1f262489c75c8bc86368dc2d5400dfc8bb338ef8eeaa06c8f53e64f58ed"
+    ],
+    "sequence": 429,
+    "verified": 9104
+  },
+  {
+    "kind": "close_returned",
+    "label": "g8 readout1",
+    "sequence": 430
+  },
+  {
+    "kind": "constructor_started",
+    "label": "g8 old bytes new manifest",
+    "manifest_sha256": "0945bd173062ac5c9742f3199e7df84b06ec012f3b975b7d88b1d795e5fa8792",
+    "sequence": 431
+  },
+  {
+    "kind": "constructor_returned",
+    "label": "g8 old bytes new manifest",
+    "sequence": 432
+  },
+  {
+    "kind": "check",
+    "name": "g8 old bytes new manifest fixed identity",
+    "passed": true,
+    "sequence": 433
+  },
+  {
+    "call": 35,
+    "count": 1,
+    "kind": "read_started",
+    "label": "g8 wrong version",
+    "sequence": 434,
+    "start": 638,
+    "tensor": "readout"
+  },
+  {
+    "exact_bytes": 1024,
+    "kind": "fetch_started",
+    "reader": "g8 old bytes new manifest",
+    "sequence": 435,
+    "sha256": "0d190cd1d24d8af079c66bd3c9d0a10c0e9223eda3965b68ca425354c4b524eb"
+  },
+  {
+    "bytes": 1024,
+    "kind": "fetch_returned",
+    "reader": "g8 old bytes new manifest",
+    "sequence": 436,
+    "type": "bytes"
+  },
+  {
+    "call": 35,
+    "kind": "read_failed",
+    "label": "g8 wrong version",
+    "message": "chunk identity mismatch",
+    "sequence": 437,
+    "type": "SliceError"
+  },
+  {
+    "exception_type": "SliceError",
+    "kind": "check",
+    "message": "chunk identity mismatch",
+    "name": "old bytes rejected by new manifest",
+    "passed": true,
+    "sequence": 438
+  },
+  {
+    "kind": "close_returned",
+    "label": "g8 wrong version",
+    "sequence": 439
+  },
+  {
+    "group": 8,
+    "kind": "group_passed",
+    "sequence": 440
+  },
+  {
+    "actual": {
+      "close_calls": 20,
+      "constructor_attempts": 20,
+      "constructor_successes": 18,
+      "explicit_full_verifications": 1,
+      "original_reader_constructors": 1,
+      "read_attempts": 35,
+      "read_successes": 15,
+      "software_fetch_calls": 66,
+      "statistics_calls": 23,
+      "writer_calls": 3
+    },
+    "expected": {
+      "constructor_attempts": 20,
+      "constructor_successes": 18,
+      "explicit_full_verifications": 1,
+      "original_reader_constructors": 1,
+      "read_attempts": 35,
+      "read_successes": 15,
+      "software_fetch_calls": 66,
+      "writer_calls": 3
+    },
+    "kind": "check",
+    "name": "fixed direct call counts",
+    "passed": true,
+    "sequence": 441
+  }
+]

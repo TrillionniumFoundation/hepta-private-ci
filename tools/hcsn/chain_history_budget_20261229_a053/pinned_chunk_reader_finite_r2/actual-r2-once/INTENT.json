@@ -1,0 +1,28 @@
+{
+  "schema": "a053.pinned-reader.r2-once.intent.v1",
+  "argv": [
+    "/tmp/a053-pinned-reader-r2-qualification-v1/run_once_r2.py",
+    "--plan",
+    "/tmp/a053-pinned-reader-r2-qualification-v1/RUN_PLAN.json",
+    "--plan-sha256",
+    "708d68d1cc70943752c7fadf392f2908b0a8d2276e6e6410379a37e81f0f3be6",
+    "--attempt-dir",
+    "/tmp/a053-pinned-reader-r2-qualification-v1/actual-r2-once"
+  ],
+  "pid": 2,
+  "plan_sha256": "708d68d1cc70943752c7fadf392f2908b0a8d2276e6e6410379a37e81f0f3be6",
+  "candidate_executions_at_intent": 0,
+  "limits": {
+    "cpu_seconds": [
+      15,
+      18
+    ],
+    "address_space_per_process_bytes": 1073741824,
+    "wall_signal_seconds": 30,
+    "single_file_bytes": 16777216,
+    "directory_postwrite_acceptance_bytes": 16777216,
+    "cpu_count": 1
+  },
+  "scope": "One process; one bounded daemon test thread; no network or subprocess.",
+  "timeout_rule": "SIGALRM uses the OS default. Hard timeout may leave only partial evidence; authoritative tool exit is separate."
+}

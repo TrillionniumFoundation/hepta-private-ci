@@ -1,0 +1,182 @@
+{
+  "schema": "a053.pinned-reader.r2.one-frozen-qualification.v1",
+  "status_at_freeze": "SOURCE_ONLY_PENDING_ROOT_EXPLICIT_ONCE_APPROVAL",
+  "root": "/tmp/a053-pinned-reader-r2-qualification-v1",
+  "attempt_dir": "/tmp/a053-pinned-reader-r2-qualification-v1/actual-r2-once",
+  "inputs": [
+    {
+      "path": "source/reader.py",
+      "bytes": 8636,
+      "sha256": "d03a306535a53fdeefa999fdb7126a12210b41717b5495e80caaddecfa789812"
+    },
+    {
+      "path": "source/artifacts.py",
+      "bytes": 18253,
+      "sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f"
+    },
+    {
+      "path": "independent_byte_oracle_r2.py",
+      "bytes": 5087,
+      "sha256": "fa1c15b3a5be36a9a59635cbd731f574e7974099f02749fb0672fed69f5af287"
+    },
+    {
+      "path": "qualify_reader_r2.py",
+      "bytes": 21472,
+      "sha256": "c2233d7c5aacffe5fafdd3300d9edb0d8a99ced98624ccbbc4c16d6ac48a9f64"
+    },
+    {
+      "path": "run_once_r2.py",
+      "bytes": 8969,
+      "sha256": "ebd32cadab2024e57bbd42d55725e5e9ecf884ae6efd2a72cbc4bb391151ae9a"
+    },
+    {
+      "path": "inputs/MODEL0.npz",
+      "bytes": 156744,
+      "sha256": "04574b932add5c475461c54cb873df410a9cf73c3c6962adcb1e61ad13601d05"
+    },
+    {
+      "path": "inputs/MODEL1.npz",
+      "bytes": 156744,
+      "sha256": "759766690b83bbfb42032e7a2cb7a406ad1a47ee7eacfa1a455ac80cb2b5b4b2"
+    }
+  ],
+  "runtime": {
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "bytes": 13363368,
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "python_version": "3.12.16",
+    "numpy_version": "2.3.5",
+    "scope": "observed interpreter pin and distribution version; not a machine execution measurement"
+  },
+  "entry_function": "qualify_reader_r2.run(root, attempt/outputs, plan)",
+  "limits": {
+    "processes_started_by_runner": 0,
+    "test_threads_max": 1,
+    "cpu_count": 1,
+    "blas_threads": 1,
+    "rlimit_as_bytes": 1073741824,
+    "rlimit_cpu_seconds": [
+      15,
+      18
+    ],
+    "hard_sigalrm_seconds": 30,
+    "rlimit_fsize_bytes": 16777216,
+    "output_directory_postwrite_acceptance_bytes": 16777216
+  },
+  "planned_calls": {
+    "constructor_attempts": 20,
+    "constructor_successes": 18,
+    "read_attempts": 35,
+    "read_successes": 15,
+    "software_fetch_calls": 66,
+    "writer_calls": 3,
+    "original_reader_constructors": 1,
+    "explicit_full_verifications": 1,
+    "test_threads": 1
+  },
+  "groups": [
+    {
+      "id": 1,
+      "constructors": 1,
+      "read_attempts": 3,
+      "read_returns": 2,
+      "software_fetches": 1
+    },
+    {
+      "id": 2,
+      "constructors": 1,
+      "read_attempts": 7,
+      "read_returns": 7,
+      "software_fetches": 32
+    },
+    {
+      "id": 3,
+      "constructors": 3,
+      "read_attempts": 7,
+      "read_returns": 0,
+      "software_fetches": 0
+    },
+    {
+      "id": 4,
+      "constructors": 5,
+      "read_attempts": 5,
+      "read_returns": 0,
+      "software_fetches": 5
+    },
+    {
+      "id": 5,
+      "constructors": 4,
+      "read_attempts": 4,
+      "read_returns": 1,
+      "software_fetches": 4
+    },
+    {
+      "id": 6,
+      "constructors": 1,
+      "read_attempts": 2,
+      "read_returns": 1,
+      "software_fetches": 3
+    },
+    {
+      "id": 7,
+      "constructors": 2,
+      "read_attempts": 4,
+      "read_returns": 2,
+      "software_fetches": 2,
+      "test_threads": 1
+    },
+    {
+      "id": 8,
+      "constructors": 3,
+      "read_attempts": 3,
+      "read_returns": 2,
+      "software_fetches": 19
+    }
+  ],
+  "software_fixture_scope": {
+    "F32_arrays": 19,
+    "F64_arrays": 2,
+    "readout_only_shape": [
+      28,
+      71
+    ],
+    "retained_changed_index": [
+      8,
+      70
+    ],
+    "full_model_conversion": false,
+    "synthetic_scalars": [
+      64,
+      6000,
+      128
+    ],
+    "chunk_cap_bytes": 1024
+  },
+  "success_gate": [
+    "original tool exit 0",
+    "runner actual returncode 0",
+    "all eight groups complete",
+    "fixed call counts equal",
+    "all seven input bytes unchanged",
+    "all checks pass",
+    "no remaining threads or cleanup errors",
+    "output directory acceptance bound holds"
+  ],
+  "failure_policy": "Stop and retain actual originals; no retry, no new attempt namespace, no automatic reapplication of unknown work",
+  "nonclaims": [
+    "No natural quality or training evidence",
+    "No whole checkpoint availability or authorization",
+    "No production Owner integration",
+    "No network wire or Chain TPS",
+    "Per-read metadata scan is O(m), including empty range",
+    "No total RAM bound equal to cache limit"
+  ],
+  "forbidden_calls": {
+    "model": 0,
+    "network": 0,
+    "remote_provider": 0,
+    "subprocess": 0,
+    "Rust": 0,
+    "old_RunStart": 0
+  }
+}

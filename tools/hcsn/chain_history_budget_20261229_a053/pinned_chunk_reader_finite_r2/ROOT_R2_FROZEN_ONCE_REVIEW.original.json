@@ -1,0 +1,194 @@
+{
+  "schema": "a053.root.r2-frozen-once-review.v1",
+  "checks": [
+    {
+      "name": "plan_identity",
+      "pass": true
+    },
+    {
+      "name": "input:source/reader.py",
+      "pass": true
+    },
+    {
+      "name": "input:source/artifacts.py",
+      "pass": true
+    },
+    {
+      "name": "input:independent_byte_oracle_r2.py",
+      "pass": true
+    },
+    {
+      "name": "input:qualify_reader_r2.py",
+      "pass": true
+    },
+    {
+      "name": "input:run_once_r2.py",
+      "pass": true
+    },
+    {
+      "name": "input:inputs/MODEL0.npz",
+      "pass": true
+    },
+    {
+      "name": "input:inputs/MODEL1.npz",
+      "pass": true
+    },
+    {
+      "name": "exact_input_count",
+      "pass": true
+    },
+    {
+      "name": "exact_input_bytes",
+      "pass": true
+    },
+    {
+      "name": "python_identity",
+      "pass": true
+    },
+    {
+      "name": "attempt_absent",
+      "pass": true
+    },
+    {
+      "name": "archive_identity",
+      "pass": true
+    },
+    {
+      "name": "library_success",
+      "pass": true
+    },
+    {
+      "name": "library_local_identity",
+      "pass": true
+    },
+    {
+      "name": "archive_crc",
+      "pass": true
+    },
+    {
+      "name": "exact_archive_members",
+      "pass": true
+    },
+    {
+      "name": "archive_member:CALL_SCHEDULE_R2.json",
+      "pass": true
+    },
+    {
+      "name": "archive_member:FROZEN_DISPATCH_ARGUMENTS_R2.json",
+      "pass": true
+    },
+    {
+      "name": "archive_member:PREPARATION_IDENTITIES_V1.json",
+      "pass": true
+    },
+    {
+      "name": "archive_member:PRE_FREEZE_SOURCE_VALIDATION_R2.json",
+      "pass": true
+    },
+    {
+      "name": "archive_member:PROTOCOL_R2_ZH.md",
+      "pass": true
+    },
+    {
+      "name": "archive_member:RUN_PLAN.json",
+      "pass": true
+    },
+    {
+      "name": "archive_member:SOURCE_RESTORATION_PAYLOAD_V1.json",
+      "pass": true
+    },
+    {
+      "name": "archive_member:STATIC_REVIEW_ORIGINALS_V1.json",
+      "pass": true
+    },
+    {
+      "name": "archive_member:independent_byte_oracle_r2.py",
+      "pass": true
+    },
+    {
+      "name": "archive_member:inputs/MODEL0.npz",
+      "pass": true
+    },
+    {
+      "name": "archive_member:inputs/MODEL1.npz",
+      "pass": true
+    },
+    {
+      "name": "archive_member:qualify_reader_r2.py",
+      "pass": true
+    },
+    {
+      "name": "archive_member:run_once_r2.py",
+      "pass": true
+    },
+    {
+      "name": "archive_member:source/artifacts.py",
+      "pass": true
+    },
+    {
+      "name": "archive_member:source/reader.py",
+      "pass": true
+    },
+    {
+      "name": "exact_manifest",
+      "pass": true
+    },
+    {
+      "name": "planned_groups:constructor_attempts",
+      "pass": true
+    },
+    {
+      "name": "planned_groups:read_attempts",
+      "pass": true
+    },
+    {
+      "name": "planned_groups:read_successes",
+      "pass": true
+    },
+    {
+      "name": "planned_groups:software_fetch_calls",
+      "pass": true
+    },
+    {
+      "name": "dispatch_plan",
+      "pass": true
+    },
+    {
+      "name": "dispatch_path",
+      "pass": true
+    },
+    {
+      "name": "fixed_caps",
+      "pass": true
+    }
+  ],
+  "failed": 0,
+  "root_source_review": "Full R2, original artifacts, qualifier and independent standard-library oracle read; exact 8-group call counts independently counted.",
+  "candidate_calls_by_review": 0,
+  "new_model_calls": 0,
+  "new_network_calls": 0,
+  "approved_once": true,
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "/tmp/a053-pinned-reader-r2-qualification-v1/run_once_r2.py",
+    "--plan",
+    "/tmp/a053-pinned-reader-r2-qualification-v1/RUN_PLAN.json",
+    "--plan-sha256",
+    "708d68d1cc70943752c7fadf392f2908b0a8d2276e6e6410379a37e81f0f3be6",
+    "--attempt-dir",
+    "/tmp/a053-pinned-reader-r2-qualification-v1/actual-r2-once"
+  ],
+  "cwd": "/tmp/a053-pinned-reader-r2-qualification-v1",
+  "frozen_plan": {
+    "bytes": 4802,
+    "sha256": "708d68d1cc70943752c7fadf392f2908b0a8d2276e6e6410379a37e81f0f3be6"
+  },
+  "frozen_library_id": "libfile_fde3_f-83aeec1027d881918c61d67018733d49_8da960a3c0b48191a74898256d846263",
+  "boundaries": [
+    "Finite software functionality only; no natural quality, full model conversion, production adoption, network throughput or B27 claim.",
+    "Hard SIGALRM may leave partial outputs; a success requires original tool exit 0 and all actual gates.",
+    "No repeat on failure or uncertain dispatch; retain originals and inspect the original attempt."
+  ],
+  "execution_status_at_review": "NOT_DISPATCHED"
+}
