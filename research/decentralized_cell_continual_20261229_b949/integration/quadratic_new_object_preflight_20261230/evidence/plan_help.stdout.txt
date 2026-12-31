@@ -1,0 +1,45 @@
+usage: bootstrap_fixed.py plan [-h] [--provider {kaggle,colab}]
+                               [--account ACCOUNT] [--accelerator {T4,cpu}]
+                               [--timeout TIMEOUT] [--json]
+                               --request-id REQUEST_ID --source SOURCE
+                               [--artifact ARTIFACT] [--internet]
+                               [--dataset-source DATASET_SOURCE]
+                               [--kernel-source KERNEL_SOURCE]
+                               [--model-source MODEL_SOURCE]
+                               [--competition-source COMPETITION_SOURCE]
+                               [--private-input-manifest PRIVATE_INPUT_MANIFEST]
+                               [--colab-resource-profile {public-ml-600s-work1g-art32m-v1,private-ml-cpu600-as16g-art96m-v1,private-owned-encoder-cpu1560-as16g-art96m-v1}]
+                               [--colab-private-inputs-v1]
+                               [--colab-private-inputs-cpu600-v1]
+                               [--colab-private-owned-encoder-v1]
+
+options:
+  -h, --help            show this help message and exit
+  --provider {kaggle,colab}
+  --account ACCOUNT
+  --accelerator {T4,cpu}
+  --timeout TIMEOUT
+  --json                JSON is always emitted
+  --request-id REQUEST_ID
+  --source SOURCE
+  --artifact ARTIFACT
+  --internet            Explicitly allow network access for this frozen Kaggle
+                        task
+  --dataset-source DATASET_SOURCE
+  --kernel-source KERNEL_SOURCE
+  --model-source MODEL_SOURCE
+  --competition-source COMPETITION_SOURCE
+  --private-input-manifest PRIVATE_INPUT_MANIFEST
+                        Complete task-owned private dataset declaration
+  --colab-resource-profile {public-ml-600s-work1g-art32m-v1,private-ml-cpu600-as16g-art96m-v1,private-owned-encoder-cpu1560-as16g-art96m-v1}
+                        Closed public-ML, private CPU600 or independent owned-
+                        provider1560 resource contract
+  --colab-private-inputs-v1
+                        Explicit versioned CPU/60s private-file and child-
+                        process contract
+  --colab-private-inputs-cpu600-v1
+                        Independent private CPU600/16GiB-AS contract; requires
+                        its named resource profile
+  --colab-private-owned-encoder-v1
+                        Independent owned preparation900 + private science600;
+                        parent1560
