@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.provider.drift-review.v1",
+  "review_kind": "independent_static_read_only",
+  "main_source": "63013c416ce53a464de2d071e6891b1d03b87e1d",
+  "implementation_after_fix": "dda22492fbf09716310c5bd915d485ec9eeb4e22",
+  "original_issue_observed_in_source": true,
+  "original_issue_observed_in_execution": false,
+  "correction_full_readback": true,
+  "rust_tests_executed_by_reviewer": 0,
+  "python_controls_executed_by_reviewer": 0,
+  "new_model_calls": 0,
+  "source_hashes": {
+    "rust": "49063055adb17ee8cf83cb8358665a309b665ee1407cafcdda53123984ce737d",
+    "rust_tests": "e4262c3b0b7325a5e52497e361f1afc99e36212d9f174454aeebe20653ddbebd",
+    "reference": "0d7d9fa43440836617906b88e1a98e6fb40f5edd958b11ddf3f0966f07cdfbe4",
+    "check_before": "2972b7d0bcc0de58253c4d34536fb47ba1364e815ec712c4ba578c02a01c1412",
+    "runner_before": "f460e6715b292939765ca90dc1d95e31a0c39d3b30289b4edb0ca73c4c02fa2c",
+    "check_after": "80ac3101b301f633952e7526dda06a1c249212d51e0666878043ed263aa54e0d",
+    "runner_after": "75ddd1cd5506b751dc05d4034af1e5e2efdfe967cd5a8b2ee3a8a8785177c9ea"
+  },
+  "decision": "No static mathematical blocker in stated scope; execution is separately owned by root",
+  "external_premises_not_certified": [
+    "complete actual model row registry",
+    "real true-law drift upper bounds",
+    "pre-result row semantics and version",
+    "shared global clock and confidence budget",
+    "opaque durable owner lifecycle"
+  ]
+}

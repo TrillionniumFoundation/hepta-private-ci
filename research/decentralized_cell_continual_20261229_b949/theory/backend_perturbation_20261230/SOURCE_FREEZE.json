@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.backend-perturbation.source-freeze.v1",
+  "files": [
+    {
+      "path": "backend_perturbation.py",
+      "bytes": 11296,
+      "sha256": "3541e6fe7c91d8fd9771fc9b2cdc15e52f9cfd7a1148f6d1c2f8da6e112fd748",
+      "git_blob": "203396365cb4670d4aa9035b3b42258c5f2865f7"
+    },
+    {
+      "path": "observed_hidden_bound.py",
+      "bytes": 4701,
+      "sha256": "a01a7b172f0ace315d763501e9c7ce4b3c395a0a0899f4114c676873b6bd3d54",
+      "git_blob": "fb8da59d550421f359446bcd4ba28b376343360e"
+    },
+    {
+      "path": "test_backend_perturbation.py",
+      "bytes": 18020,
+      "sha256": "8c53fef19ff83ebd8742f6c1f379fd3f3a8d112c736b73b4feb754a22a013426",
+      "git_blob": "b4477f58d37f2c14cfdc6a597645d93d346822f3"
+    },
+    {
+      "path": "run_controls_once.py",
+      "bytes": 5196,
+      "sha256": "295462806d969646ce64d34df950dcc7e9a278356882fe82f2a779be4e53f79a",
+      "git_blob": "a6364d14ea5d9e987e178f42a936305b8951836a"
+    },
+    {
+      "path": "PROOF_AND_SCOPE_ZH.md",
+      "bytes": 24064,
+      "sha256": "36697a92e88b5d2d9b1aed1eb0c8765a275ee4114a922521208cd7ec3a87e199",
+      "git_blob": "e14151f948a58c294865523ef069046cc29760c3"
+    },
+    {
+      "path": "CONTROL_INTENT.json",
+      "bytes": 1103,
+      "sha256": "ac04331fa3bb61ffc18de14c8aa5d21ba4bdae8ec289187ccdb789440c75d518",
+      "git_blob": "8b6c13ed1d3ad77caf01ac80996710effc95c8a6"
+    },
+    {
+      "path": "SOURCE_BASIS.json",
+      "bytes": 1266,
+      "sha256": "7db28fa7ae8bc0259eadbacd366d8199f00064ceeaeffbe7c2876d483a86057d",
+      "git_blob": "0db692f54f0fd9fd1949837c65f4c628c2b9ffd4"
+    },
+    {
+      "path": "inputs/COMPARISON.original.json",
+      "bytes": 74335,
+      "sha256": "43497af057b9e4c7830069c8cfd93d9e585c0e2c33417961689550d5af562fc9",
+      "git_blob": "67a242cd29bc958f7e12c88fb44824316605dca5"
+    }
+  ],
+  "test_functions": [
+    "test_01_exact_input_and_outward_square_root",
+    "test_02_shared_two_normalizers_32_to_560",
+    "test_03_explicit_elementwise_roundoff_and_gradual_underflow",
+    "test_04_separately_reestimated_normalizers_need_extra_terms",
+    "test_05_exact_ridge_residual_identity_and_original_objective",
+    "test_06_stored_systems_need_residual_and_spectral_evidence",
+    "test_07_prediction_simplex_brier_nll_and_action_utility",
+    "test_08_projection_gap_is_not_a_probability_mass_check",
+    "test_09_rounded_probability_residuals_and_missing_positive_floor",
+    "test_10_conditioning_and_argmax_counterexamples",
+    "test_11_retained_report_only_and_old_identity_gate"
+  ],
+  "runtime": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "float_radix": 2,
+    "float_mant_dig": 53
+  },
+  "new_models": 0,
+  "scientific_fits": 0,
+  "execution_status": "NOT_RUN",
+  "format_status": "NOT_RUN"
+}
