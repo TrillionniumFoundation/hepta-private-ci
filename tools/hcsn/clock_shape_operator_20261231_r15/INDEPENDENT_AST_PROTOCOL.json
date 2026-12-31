@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.hcsn.independent-ast-protocol.v1",
+  "host": "rog",
+  "executable": "/usr/bin/taskset",
+  "args_prefix": [
+    "-c",
+    "1",
+    "/usr/bin/python3",
+    "-c"
+  ],
+  "source_argument": "exact independent_source_ast.py",
+  "stdin_schema": "JSON keyed by filename containing frozen source text and these metadata",
+  "sources": {
+    "jet_core.py": {
+      "commit": "e9686aec7e92a004a3611088bd2eb4a24b40bce8",
+      "git_blob": "237ed80fe445a7d4e49d6f9d70fb8b2af02f9468",
+      "expected_bytes": 20001,
+      "expected_sha256": "915d3008fc1988923dd9b302350d5dd6dbe93bf5976016969e48e3fbc6b4009d"
+    },
+    "clock_shape.py": {
+      "commit": "08e8f5ae8dd2dcd3ce76ac8011af8d931c9927b3",
+      "git_blob": "4b76dff5371d5002be1c90e7e8b3dc2e10d04991",
+      "expected_bytes": 11134
+    }
+  },
+  "budget": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 134217728,
+    "affinity": [
+      1
+    ],
+    "accepted_elapsed_seconds_at_most": 10,
+    "supervisor_timeout_seconds": 20
+  },
+  "intended_key": "hcsn-r14-r15-independent-ast-e968-08e8-20261231-v1",
+  "model_imports": 0,
+  "scientific_calls": 0,
+  "program_execution_of_reviewed_modules": false
+}
