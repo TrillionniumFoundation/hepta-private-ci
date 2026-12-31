@@ -199,8 +199,9 @@ class FirstPassage:
                                duration=str(duration), boundary_limit=boundary_limit) as event:
             if (not isinstance(distance, Fraction) or not isinstance(duration, Fraction)
                     or not 0 <= duration <= TMAX or not 0 <= distance <= 4
+                    or (duration/MIN_TIME).denominator != 1
                     or (distance == 0 and not boundary_limit)):
-                raise ValueError("Positive state point, or explicit right boundary limit")
+                raise ValueError("Grid time multiple of 1/40 and positive state, or explicit right boundary limit")
             if duration == 0:
                 return mp.iv.mpf(0)
             if duration < MIN_TIME:
