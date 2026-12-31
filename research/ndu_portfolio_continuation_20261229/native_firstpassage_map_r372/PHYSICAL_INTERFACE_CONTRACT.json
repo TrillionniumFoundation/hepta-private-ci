@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.hcsn.physical_interface.contract.source_only.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "native_identity": {
+    "format": "HCSNQ001",
+    "source_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+    "bytes": 18313,
+    "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+  },
+  "semantics": {
+    "forward": "deterministic_f64_distribution_evolution",
+    "law_scope": "eight_per_cell_marginals_no_unique_joint_path_law",
+    "single_cell_law_states": 49,
+    "state_scalar_count": 400,
+    "clock_expression": "TAU / AGE",
+    "intended_real_dt": "1/80",
+    "actual_dt": "capture native DT.to_bits; do not substitute exact 1/80",
+    "boundary_guard": "explicit_euler_lower_edge_flux",
+    "events": "expected_mass_not_integer_spikes",
+    "age": "remaining_age_fifo_mass",
+    "reset": "old_age0_to_B3_at_new_boundary_frame_after_active_transport",
+    "new_event_remaining_tick_flow": false,
+    "actual_first_hit_time_available": false,
+    "event_quota": "not_modelled",
+    "STOP_policy": "not_modelled",
+    "h_inverse_recursive_ndu": "not_modelled_in_native",
+    "native_output": "ten_class_logits",
+    "external_joint_link": "must be declared separately"
+  },
+  "full_forward_context": {
+    "native_state_fields": [
+      "boundary[8]",
+      "active[8][40]",
+      "age[8][8]",
+      "escape[8]"
+    ],
+    "additional_readout_fields": [
+      "next_input_index",
+      "accumulated_upper_boundary[4]",
+      "accumulated_tick_count"
+    ],
+    "conditional_objective_fields_if_used": [
+      "event_fee_ledger",
+      "running_cost_ledger",
+      "remaining_compute_budget",
+      "explicit_terminal_or_STOP_contract"
+    ]
+  },
+  "proposed_additive_observation": {
+    "operation": "separate exporter using public initial_state/step; preserve production arithmetic",
+    "required_header": [
+      "source_sha256",
+      "model_sha256",
+      "model_parameters_bits[166]",
+      "input_payload_sha256",
+      "dt_bits",
+      "sequence_length",
+      "law_semantics_tag"
+    ],
+    "required_initial": [
+      "state_bits[400]",
+      "initial_readout_accumulator_bits[4]",
+      "tick_index=0"
+    ],
+    "required_per_tick": [
+      "tick_index",
+      "input_bits[5]",
+      "old_state_or_previous_state_identity",
+      "next_state_bits[400]",
+      "observations_bits[8][2]",
+      "drive_bits[8]",
+      "target_bits[8]",
+      "velocity_bits[8]",
+      "events_bits[8]"
+    ],
+    "required_end": [
+      "features_bits[8]",
+      "logits_bits[10]",
+      "event_count_bits[8]",
+      "minimum_probability_existing_scope=active_and_age",
+      "min_full_marginal_including_escape",
+      "maximum_mass_error",
+      "source_before_after"
+    ],
+    "optional_derived_fields_with_separate_identity": [
+      "captured_phase_fields",
+      "left_right_kill_stay_bits",
+      "new_frame_B3_weights_bits",
+      "outward_numerical_error_bounds"
+    ],
+    "unavailable_fields_must_remain_null": [
+      "continuous_first_hit_time",
+      "within_tick_release_time",
+      "sample_path_identifier",
+      "reset_quota_remaining",
+      "unique_eight_cell_copula"
+    ]
+  },
+  "new_model_requirements": {
+    "finite_quota": [
+      "state law stratified by remaining quota",
+      "guard branch changes when quota exhausted",
+      "terminal payoff and event fee at original stage",
+      "initial quota and actual decrement law",
+      "full readout/encoder/actor state credit"
+    ],
+    "continuous_first_passage": [
+      "positive joint hit-time/reset/remaining-step transition kernel",
+      "moving-boundary and control regularity",
+      "uniform kernel/quadrature/tail error",
+      "refractory physical clock and release location",
+      "boundary-terminal compatibility",
+      "nonexplosion guarantee",
+      "separate model/version and source identities"
+    ],
+    "forbidden_shortcuts": [
+      "relabel event_count as quota",
+      "infer hit_time from end_tick event mass",
+      "reuse PD01 deterministic ODE theorem as QVI Brownian proof",
+      "silently repair negative probabilities",
+      "claim finite dt source is a dt-to-zero family",
+      "swap anchored training coordinates for native folded edits"
+    ]
+  },
+  "resource_notes": {
+    "per_file_max_bytes": 4194304,
+    "total_output_max_bytes": 12582912,
+    "current_body_endpoint_menu_unchanged": true,
+    "no_new_full_trace_body_poll_authorized": true,
+    "scientific_execution_in_this_package": 0
+  }
+}
