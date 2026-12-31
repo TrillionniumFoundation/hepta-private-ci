@@ -1,0 +1,386 @@
+{
+  "before": {
+    "schemas": [
+      [
+        "index",
+        "sqlite_autoindex_active_cell_leases_v1_1",
+        "active_cell_leases_v1",
+        null
+      ],
+      [
+        "index",
+        "sqlite_autoindex_cells_1",
+        "cells",
+        null
+      ],
+      [
+        "index",
+        "sqlite_autoindex_events_1",
+        "events",
+        null
+      ],
+      [
+        "index",
+        "sqlite_autoindex_lineage_1",
+        "lineage",
+        null
+      ],
+      [
+        "index",
+        "sqlite_autoindex_models_1",
+        "models",
+        null
+      ],
+      [
+        "index",
+        "sqlite_autoindex_native_events_v1_1",
+        "native_events_v1",
+        null
+      ],
+      [
+        "index",
+        "sqlite_autoindex_sessions_1",
+        "sessions",
+        null
+      ],
+      [
+        "table",
+        "active_cell_leases_v1",
+        "active_cell_leases_v1",
+        "CREATE TABLE active_cell_leases_v1(\n                      session TEXT PRIMARY KEY NOT NULL REFERENCES sessions(id),\n                      payload BLOB NOT NULL, payload_sha TEXT NOT NULL)"
+      ],
+      [
+        "table",
+        "cells",
+        "cells",
+        "CREATE TABLE cells(\n          id TEXT PRIMARY KEY, role TEXT NOT NULL, epoch INTEGER NOT NULL,\n          model TEXT NOT NULL REFERENCES models(id))"
+      ],
+      [
+        "table",
+        "events",
+        "events",
+        "CREATE TABLE events(\n          session TEXT NOT NULL REFERENCES sessions(id), seq INTEGER NOT NULL,\n          input_sha TEXT NOT NULL, result TEXT NOT NULL, input BLOB NOT NULL, elapsed REAL NOT NULL,\n          PRIMARY KEY(session,seq))"
+      ],
+      [
+        "table",
+        "lineage",
+        "lineage",
+        "CREATE TABLE lineage(\n          cell TEXT NOT NULL REFERENCES cells(id), epoch INTEGER NOT NULL,\n          model TEXT NOT NULL REFERENCES models(id), reason TEXT NOT NULL,\n          PRIMARY KEY(cell,epoch))"
+      ],
+      [
+        "table",
+        "models",
+        "models",
+        "CREATE TABLE models(\n          id TEXT PRIMARY KEY, core TEXT NOT NULL, payload BLOB NOT NULL,\n          payload_sha TEXT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0)"
+      ],
+      [
+        "table",
+        "native_events_v1",
+        "native_events_v1",
+        "CREATE TABLE native_events_v1(\n                      session TEXT NOT NULL, seq INTEGER NOT NULL,\n                      payload BLOB NOT NULL, payload_sha TEXT NOT NULL,\n                      PRIMARY KEY(session,seq),\n                      FOREIGN KEY(session,seq) REFERENCES events(session,seq))"
+      ],
+      [
+        "table",
+        "sessions",
+        "sessions",
+        "CREATE TABLE sessions(\n          id TEXT PRIMARY KEY, cell TEXT NOT NULL REFERENCES cells(id),\n          epoch INTEGER NOT NULL, model TEXT NOT NULL REFERENCES models(id),\n          cursor INTEGER NOT NULL, state BLOB NOT NULL, state_sha TEXT NOT NULL,\n          closed INTEGER NOT NULL DEFAULT 0,\n          parent_session TEXT REFERENCES sessions(id), start_cursor INTEGER NOT NULL DEFAULT 0)"
+      ]
+    ],
+    "tables": {
+      "models": [
+        [
+          "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+          "9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965",
+          {
+            "blob": {
+              "bytes": 156744,
+              "sha256": "04574b932add5c475461c54cb873df410a9cf73c3c6962adcb1e61ad13601d05"
+            }
+          },
+          "04574b932add5c475461c54cb873df410a9cf73c3c6962adcb1e61ad13601d05",
+          0
+        ]
+      ],
+      "cells": [
+        [
+          "fixture-cell",
+          "native-event-software-fixture",
+          0,
+          "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf"
+        ]
+      ],
+      "lineage": [
+        [
+          "fixture-cell",
+          0,
+          "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+          "direct"
+        ]
+      ],
+      "sessions": [
+        [
+          "fixture-lease",
+          "fixture-cell",
+          0,
+          "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+          1,
+          {
+            "blob": {
+              "bytes": 3681,
+              "sha256": "7f8e6b5438d86a0de80d1408fd86518980550aed000b07f31b7ed7d128e9f39e"
+            }
+          },
+          "7f8e6b5438d86a0de80d1408fd86518980550aed000b07f31b7ed7d128e9f39e",
+          0,
+          null,
+          0
+        ]
+      ],
+      "events": [
+        [
+          "fixture-lease",
+          0,
+          "ff9fd433a2c5b4bd48358e765a71adb43578801fc02e980476aea56b20ad12f7",
+          "{\"core\": \"9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965\", \"epoch\": 0, \"model\": \"18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf\", \"sequence\": 0, \"session\": \"fixture-lease\", \"values\": [0.7502323552057646, 0.3750043941620197, -0.24990929788975783, 0.00014024233216126947, 0.06733033569347024, -0.13437134737110934, -0.02570276096969748, -0.034665092004609765, 0.00012966252125875231, 3.508507353169833e-06, 0.00010957242118422514, 0.00010583259438443071, 0.00011168763330620182, 1.971935800725293e-06, 9.84610575811111e-05, 9.421232472588137e-05, 9.556567837678762e-05, 4.915309178317039e-07, 8.914560086759234e-05, 8.417934781872194e-05, -1.0, 1.0, 0.0, -1.0, 7.152515379342007e-05, 7.469068595022423e-07, 7.967141094859277e-05, 9.868479723469659e-05]}",
+          {
+            "blob": {
+              "bytes": 256,
+              "sha256": "e82b8bf2b8314cc497bbfb4e543e2bd6101ec6ae00c407cf4989c7be44a4c562"
+            }
+          },
+          0.5
+        ]
+      ],
+      "native_events_v1": [
+        [
+          "fixture-lease",
+          0,
+          {
+            "blob": {
+              "bytes": 19840,
+              "sha256": "9257a1e4aab33621d3d37f58a439a5ce89016cbc9a887f7929c7d2ecc4f129e0"
+            }
+          },
+          "9257a1e4aab33621d3d37f58a439a5ce89016cbc9a887f7929c7d2ecc4f129e0"
+        ]
+      ],
+      "active_cell_leases_v1": []
+    }
+  },
+  "after": {
+    "schemas": [
+      [
+        "index",
+        "sqlite_autoindex_active_cell_leases_v1_1",
+        "active_cell_leases_v1",
+        null
+      ],
+      [
+        "index",
+        "sqlite_autoindex_cells_1",
+        "cells",
+        null
+      ],
+      [
+        "index",
+        "sqlite_autoindex_events_1",
+        "events",
+        null
+      ],
+      [
+        "index",
+        "sqlite_autoindex_lineage_1",
+        "lineage",
+        null
+      ],
+      [
+        "index",
+        "sqlite_autoindex_models_1",
+        "models",
+        null
+      ],
+      [
+        "index",
+        "sqlite_autoindex_native_events_v1_1",
+        "native_events_v1",
+        null
+      ],
+      [
+        "index",
+        "sqlite_autoindex_sessions_1",
+        "sessions",
+        null
+      ],
+      [
+        "table",
+        "active_cell_leases_v1",
+        "active_cell_leases_v1",
+        "CREATE TABLE active_cell_leases_v1(\n                      session TEXT PRIMARY KEY NOT NULL REFERENCES sessions(id),\n                      payload BLOB NOT NULL, payload_sha TEXT NOT NULL)"
+      ],
+      [
+        "table",
+        "cells",
+        "cells",
+        "CREATE TABLE cells(\n          id TEXT PRIMARY KEY, role TEXT NOT NULL, epoch INTEGER NOT NULL,\n          model TEXT NOT NULL REFERENCES models(id))"
+      ],
+      [
+        "table",
+        "events",
+        "events",
+        "CREATE TABLE events(\n          session TEXT NOT NULL REFERENCES sessions(id), seq INTEGER NOT NULL,\n          input_sha TEXT NOT NULL, result TEXT NOT NULL, input BLOB NOT NULL, elapsed REAL NOT NULL,\n          PRIMARY KEY(session,seq))"
+      ],
+      [
+        "table",
+        "lineage",
+        "lineage",
+        "CREATE TABLE lineage(\n          cell TEXT NOT NULL REFERENCES cells(id), epoch INTEGER NOT NULL,\n          model TEXT NOT NULL REFERENCES models(id), reason TEXT NOT NULL,\n          PRIMARY KEY(cell,epoch))"
+      ],
+      [
+        "table",
+        "models",
+        "models",
+        "CREATE TABLE models(\n          id TEXT PRIMARY KEY, core TEXT NOT NULL, payload BLOB NOT NULL,\n          payload_sha TEXT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0)"
+      ],
+      [
+        "table",
+        "native_events_v1",
+        "native_events_v1",
+        "CREATE TABLE native_events_v1(\n                      session TEXT NOT NULL, seq INTEGER NOT NULL,\n                      payload BLOB NOT NULL, payload_sha TEXT NOT NULL,\n                      PRIMARY KEY(session,seq),\n                      FOREIGN KEY(session,seq) REFERENCES events(session,seq))"
+      ],
+      [
+        "table",
+        "sessions",
+        "sessions",
+        "CREATE TABLE sessions(\n          id TEXT PRIMARY KEY, cell TEXT NOT NULL REFERENCES cells(id),\n          epoch INTEGER NOT NULL, model TEXT NOT NULL REFERENCES models(id),\n          cursor INTEGER NOT NULL, state BLOB NOT NULL, state_sha TEXT NOT NULL,\n          closed INTEGER NOT NULL DEFAULT 0,\n          parent_session TEXT REFERENCES sessions(id), start_cursor INTEGER NOT NULL DEFAULT 0)"
+      ]
+    ],
+    "tables": {
+      "models": [
+        [
+          "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+          "9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965",
+          {
+            "blob": {
+              "bytes": 156744,
+              "sha256": "04574b932add5c475461c54cb873df410a9cf73c3c6962adcb1e61ad13601d05"
+            }
+          },
+          "04574b932add5c475461c54cb873df410a9cf73c3c6962adcb1e61ad13601d05",
+          0
+        ],
+        [
+          "ad480fa7f4a8cf2d7e999ef2b803da65a866f31ec5b1a16217bc5eee91c87fd1",
+          "9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965",
+          {
+            "blob": {
+              "bytes": 156744,
+              "sha256": "759766690b83bbfb42032e7a2cb7a406ad1a47ee7eacfa1a455ac80cb2b5b4b2"
+            }
+          },
+          "759766690b83bbfb42032e7a2cb7a406ad1a47ee7eacfa1a455ac80cb2b5b4b2",
+          0
+        ]
+      ],
+      "cells": [
+        [
+          "fixture-cell",
+          "native-event-software-fixture",
+          1,
+          "ad480fa7f4a8cf2d7e999ef2b803da65a866f31ec5b1a16217bc5eee91c87fd1"
+        ]
+      ],
+      "lineage": [
+        [
+          "fixture-cell",
+          0,
+          "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+          "direct"
+        ],
+        [
+          "fixture-cell",
+          1,
+          "ad480fa7f4a8cf2d7e999ef2b803da65a866f31ec5b1a16217bc5eee91c87fd1",
+          "authored-native-readout-bias_shift-software-control-v1"
+        ]
+      ],
+      "sessions": [
+        [
+          "fixture-lease",
+          "fixture-cell",
+          0,
+          "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+          1,
+          {
+            "blob": {
+              "bytes": 3681,
+              "sha256": "7f8e6b5438d86a0de80d1408fd86518980550aed000b07f31b7ed7d128e9f39e"
+            }
+          },
+          "7f8e6b5438d86a0de80d1408fd86518980550aed000b07f31b7ed7d128e9f39e",
+          0,
+          null,
+          0
+        ]
+      ],
+      "events": [
+        [
+          "fixture-lease",
+          0,
+          "ff9fd433a2c5b4bd48358e765a71adb43578801fc02e980476aea56b20ad12f7",
+          "{\"core\": \"9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965\", \"epoch\": 0, \"model\": \"18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf\", \"sequence\": 0, \"session\": \"fixture-lease\", \"values\": [0.7502323552057646, 0.3750043941620197, -0.24990929788975783, 0.00014024233216126947, 0.06733033569347024, -0.13437134737110934, -0.02570276096969748, -0.034665092004609765, 0.00012966252125875231, 3.508507353169833e-06, 0.00010957242118422514, 0.00010583259438443071, 0.00011168763330620182, 1.971935800725293e-06, 9.84610575811111e-05, 9.421232472588137e-05, 9.556567837678762e-05, 4.915309178317039e-07, 8.914560086759234e-05, 8.417934781872194e-05, -1.0, 1.0, 0.0, -1.0, 7.152515379342007e-05, 7.469068595022423e-07, 7.967141094859277e-05, 9.868479723469659e-05]}",
+          {
+            "blob": {
+              "bytes": 256,
+              "sha256": "e82b8bf2b8314cc497bbfb4e543e2bd6101ec6ae00c407cf4989c7be44a4c562"
+            }
+          },
+          0.5
+        ]
+      ],
+      "native_events_v1": [
+        [
+          "fixture-lease",
+          0,
+          {
+            "blob": {
+              "bytes": 19840,
+              "sha256": "9257a1e4aab33621d3d37f58a439a5ce89016cbc9a887f7929c7d2ecc4f129e0"
+            }
+          },
+          "9257a1e4aab33621d3d37f58a439a5ce89016cbc9a887f7929c7d2ecc4f129e0"
+        ]
+      ],
+      "active_cell_leases_v1": []
+    }
+  },
+  "active": {
+    "epoch": 1,
+    "model": "ad480fa7f4a8cf2d7e999ef2b803da65a866f31ec5b1a16217bc5eee91c87fd1",
+    "role": "native-event-software-fixture"
+  },
+  "evaluator": {
+    "mode": "bias_shift",
+    "parent": "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+    "candidate": "ad480fa7f4a8cf2d7e999ef2b803da65a866f31ec5b1a16217bc5eee91c87fd1",
+    "observations": {
+      "bytes": 39974,
+      "sha256": "5e58182586b71d4513fa26007f4251f3af3131f25548e14de97e28c48691fd1d"
+    },
+    "targets": [
+      0.06262744759356077,
+      0.06262684138074441
+    ],
+    "old_loss": 0.00390625,
+    "new_loss": 0.0,
+    "retained_error": 0.0,
+    "independent_cases": 2,
+    "protocol": "authored-native-readout-bias_shift-software-control-v1",
+    "scope": "two authored software probes, not natural-task or heldout quality"
+  },
+  "counts": {
+    "Stem_step_entries": 5,
+    "Stem_step_completed": 5,
+    "solver_entries": 3,
+    "solver_completed": 3
+  }
+}

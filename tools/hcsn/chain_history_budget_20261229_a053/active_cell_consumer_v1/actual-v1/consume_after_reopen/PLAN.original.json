@@ -1,0 +1,607 @@
+{
+  "schema": "a053.active-cell.fixed-qualification-plan.v1",
+  "scope": "one fixed explicit active-Cell edit/adopt/lease and cold-consumption software qualification",
+  "upstream_profile_ref": "b4f42878a20de6822085c27014262e7e42d4ca0b",
+  "cwd": "/workspace/scratch/a05362eb1284/active_cell_persistent_v1",
+  "interpreter": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "pin": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    }
+  },
+  "runtime": {
+    "python": [
+      3,
+      12,
+      16
+    ],
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "machine": "x86_64",
+    "byteorder": "little"
+  },
+  "interpreter_pin_check_stage": "before each child; not machine execution attestation",
+  "Stem_step_entries": 7,
+  "Stem_step_completed": 7,
+  "real_solver_entries": 3,
+  "real_solver_completed": 3,
+  "native_event_forwards": 3,
+  "software_evaluator_probe_forwards": 4,
+  "software_case_groups": 18,
+  "actual_adopt_entries": 4,
+  "actual_evaluator_callbacks": 2,
+  "new_random_trajectories": 0,
+  "training_calls": 0,
+  "historical_readout_calls": 0,
+  "external_actions": 0,
+  "natural_task_quality": false,
+  "heldout_quality": false,
+  "automatic_retry": false,
+  "automatic_adoption": false,
+  "complete_original_byte_identity_required": true,
+  "input_count": 67,
+  "post_phase_guard_count_including_plan": 68,
+  "inputs": [
+    {
+      "path": "FROZEN_PROTOCOL_V1_ZH.md",
+      "pin": {
+        "bytes": 8941,
+        "sha256": "ef6f27fc23065b23ee783a7837f4debc066d1e76e9af20d40dc6638b9ea48fa2"
+      }
+    },
+    {
+      "path": "RUNTIME_PIN_V1.json",
+      "pin": {
+        "bytes": 532,
+        "sha256": "d9bed1af76ce899c55ba213869bb27f6588fb1dcfdb967363eb1c0dee48d89e8"
+      }
+    },
+    {
+      "path": "SOFTWARE_ORACLE_V1.json",
+      "pin": {
+        "bytes": 2376,
+        "sha256": "2abab92ee5608fd5799b19f2631c3a62386e4a8832c3b8db8871e25602dedc54"
+      }
+    },
+    {
+      "path": "SOURCE_BINDING_V1.json",
+      "pin": {
+        "bytes": 12472,
+        "sha256": "80230c69fc136c4255bfdfe8a1205adba8b624629dc86eed5fac85f03a39d3dd"
+      }
+    },
+    {
+      "path": "active_cell.py",
+      "pin": {
+        "bytes": 14407,
+        "sha256": "4dfc2d7e95c59144f9ff351f03c836d1bbac8a039b463a8c174fddeca489f731"
+      }
+    },
+    {
+      "path": "consume_after_reopen_v1.py",
+      "pin": {
+        "bytes": 7925,
+        "sha256": "874362f1ffdb7318ea5ae3ebf1fbb04948df4f8da0894d1457466cd2f91e6c0c"
+      }
+    },
+    {
+      "path": "edit_adopt_lease_v1.py",
+      "pin": {
+        "bytes": 15340,
+        "sha256": "f6087b765d75a7595f8b0bb59c010825a090cb47a9c189afdf20b38a635be8ad"
+      }
+    },
+    {
+      "path": "qualification_support_v1.py",
+      "pin": {
+        "bytes": 8467,
+        "sha256": "85f3425c02a1ffda0e6f2fdc2c2694e801ebe28e70ed0db04137cff1e213bea1"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/actual/fixture/BASE_OWNER.sqlite",
+      "pin": {
+        "bytes": 200704,
+        "sha256": "d1ca15ad6ef064d417f559e7e95805b53656f27be613389d0cd7c6c8aa638f37"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/actual/fixture/CURRENT_NUMPY_FIXTURE.npz",
+      "pin": {
+        "bytes": 156744,
+        "sha256": "04574b932add5c475461c54cb873df410a9cf73c3c6962adcb1e61ad13601d05"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/actual/fixture/RESULTS.json",
+      "pin": {
+        "bytes": 8752,
+        "sha256": "a54942b95fe3790f0069af5f74010af2e610ad538e9364857223d89c0c9918b1"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/actual/fixture/TERMINAL.json",
+      "pin": {
+        "bytes": 14337,
+        "sha256": "d66813133151313e0a8e526a90516d3ef80ff76d3627cbf1b842a030c41f12b7"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/FROZEN_PROTOCOL_V1_ZH.md",
+      "pin": {
+        "bytes": 8676,
+        "sha256": "31e04cab8fa8aad4693b06ac544b22fccaf00ac860f3cc8304adf10cf2cedb80"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/RUNTIME_PIN_V1.json",
+      "pin": {
+        "bytes": 386,
+        "sha256": "2fd7658abd8ca3903ead883035afb6f5d329956c95fecca443d2578c645aa6d8"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/RUN_PLAN_V1.json",
+      "pin": {
+        "bytes": 10547,
+        "sha256": "bbe66e92be3b8b45341f13fdb71c436a522a93728b061b3e68be50f8979f81b7"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/SOFTWARE_EVENTS_V1.json",
+      "pin": {
+        "bytes": 2307,
+        "sha256": "b0fde9f5a73a2ec04957aa1bf572602fff2a3575d5fc1e8624ad658df5a398c6"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/SOURCE_CLOSURE_V1.original.json",
+      "pin": {
+        "bytes": 5630,
+        "sha256": "15bda5147564f48d5edee99311ce2bdba16a9dd9595c9b68d948fe7749556676"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/SOURCE_MANIFEST_V1.json",
+      "pin": {
+        "bytes": 1724,
+        "sha256": "6f562d608ebc48947121532b7c684447e07e844f7b3208fcd08cf5e976f1b73b"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/SOURCE_MAPPING_AND_DESIGN_V1_ZH.md",
+      "pin": {
+        "bytes": 2607,
+        "sha256": "3355a7cb68fccefcf0664f7eb1ad39fed74ac2e1a94af2870d848e1aea5aa587"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/create_fixture_v1.py",
+      "pin": {
+        "bytes": 5549,
+        "sha256": "f75cc7a3703243c9edc48fdb08ed06d171b28226fd460d9630eb6e8595c18652"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/new-head-identity-v1/IDENTITY_RESULT_V1.json",
+      "pin": {
+        "bytes": 5065,
+        "sha256": "2a0359de50bb3cf9a7b054c99f84b51248deaafd87097f0c498c02ad4420dc16"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/qualify_native_event_v1.py",
+      "pin": {
+        "bytes": 21393,
+        "sha256": "8156e6eb6f9de149ec55129c6af0644ff36119b0f225f22483d164d316ef0d69"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/run_phase_v1.py",
+      "pin": {
+        "bytes": 10864,
+        "sha256": "6fdfb70845735a491cbc57ddaea85814dfad753895bfee44cb07ce13fe4136a8"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/runtime-source/tools/hcsn/chain_history_budget_20261229_a053/native_owner_event_v1/native_event.py",
+      "pin": {
+        "bytes": 16945,
+        "sha256": "34021482f22fd303a009388f8487ec1c13a30ae4a3b8c83549fd847721d6f952"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/runtime-source/tools/hcsn/direct_stem_20261227/__init__.py",
+      "pin": {
+        "bytes": 67,
+        "sha256": "ca75a155f355a7ec3ac6484fc2621089d977007d71f94a23adba49c063a48eeb"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/runtime-source/tools/hcsn/direct_stem_20261227/program.py",
+      "pin": {
+        "bytes": 11578,
+        "sha256": "5de6d87a9d38700edb65766c1f2129bbd8a47b405b276b5b78191dea9f67f081"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/runtime-source/tools/hcsn/direct_stem_20261227/source_profiles.py",
+      "pin": {
+        "bytes": 4831,
+        "sha256": "5b43bbe8785e649ae18f1d6cd159436fcb3c3e4af18d574c8d439d58055c53ff"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/runtime-source/tools/hcsn/direct_stem_20261227/upstream/__init__.py",
+      "pin": {
+        "bytes": 68,
+        "sha256": "b52478f9ea218c2334c2a1ecd29cd6fcb87e18d2888985fc7dcce9f3b01f5bc0"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/runtime-source/tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "pin": {
+        "bytes": 4854,
+        "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/runtime-source/tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "pin": {
+        "bytes": 13012,
+        "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/runtime-source/tools/hcsn/foundation_20261227/__init__.py",
+      "pin": {
+        "bytes": 73,
+        "sha256": "fb3c4d1ae090bf803fbd0dbc105a764b99337713556f10012ad49199161c56a8"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/runtime-source/tools/hcsn/foundation_20261227/artifacts.py",
+      "pin": {
+        "bytes": 18253,
+        "sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/runtime-source/tools/hcsn/leased_stem_20261230/__init__.py",
+      "pin": {
+        "bytes": 76,
+        "sha256": "aceff935024e2c36458fe33e85494fea80a60dc7da805dc5e42c56134f9fbae9"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/runtime-source/tools/hcsn/leased_stem_20261230/affine_step.hepta",
+      "pin": {
+        "bytes": 14721,
+        "sha256": "f5bd27856831b3f09643ed2897585c1ba13e3f96a7589b8220411c8e249d945f"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/runtime-source/tools/hcsn/leased_stem_20261230/hia_kernel.py",
+      "pin": {
+        "bytes": 8916,
+        "sha256": "1401a4eec111d49e335221090e362cff11a616df32ffe3b7f948d4d9d36650ad"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/runtime-source/tools/hcsn/leased_stem_20261230/model.py",
+      "pin": {
+        "bytes": 15886,
+        "sha256": "886f48b9295c16763c3c0e8caa8dd3df5caf86171bf16a3cfc2c595787d9f9b1"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/runtime-source/tools/hcsn/leased_stem_20261230/owner.py",
+      "pin": {
+        "bytes": 15179,
+        "sha256": "12e4e8d9ec0290c92b10179a89e8d7d2d5911aa23ce01d8e035443464b3005bd"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/runtime-source/tools/hcsn/theta_memory_20261229/memory.py",
+      "pin": {
+        "bytes": 13747,
+        "sha256": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/source-baseline/AGENTS.md",
+      "pin": {
+        "bytes": 22519,
+        "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/source-baseline/SOURCE_PINS.json",
+      "pin": {
+        "bytes": 1284,
+        "sha256": "1ae0ffbb9b9203b56d167a528f3c2445d2345f33c3ebb4a40960f428fec411cd"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/source-baseline/hepta_hcsn_leased_stem_v1.npz",
+      "pin": {
+        "bytes": 156746,
+        "sha256": "a6033e935f82dbb06b7c54c66f9ec9e7103404314e0f5670a09ebcc216f5614e"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/source/clock_model.py",
+      "pin": {
+        "bytes": 12441,
+        "sha256": "8b1412f6ad9de1c63eaf61ded07ab0e4e0d06fbb045865c326e036b47e9d49f6"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/source/owner_task.py",
+      "pin": {
+        "bytes": 5131,
+        "sha256": "5f561eb201e86283d7de9deec13854a44d455acad9fc77b6d41bec0187069483"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/source/owner_tests.py",
+      "pin": {
+        "bytes": 18084,
+        "sha256": "05a9f7ee6bade1f29e709e02e524376bc800a6db74a4db618424d7bb738cd6db"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/source/r2_model.py",
+      "pin": {
+        "bytes": 8823,
+        "sha256": "5271d78e737546038f73feb27693d1cd2df09102d45fa79e86ee27894ab2a599"
+      }
+    },
+    {
+      "path": "retained-inputs/native-event-v1/preparation/verify_native_event_v1.py",
+      "pin": {
+        "bytes": 26957,
+        "sha256": "0ae8e78b0273e601f49a8da176cc82f22c285a5d7b9e0686d2dfaff39c21f56f"
+      }
+    },
+    {
+      "path": "run_phase_v1.py",
+      "pin": {
+        "bytes": 11175,
+        "sha256": "4d75f6bd271ca848a8852c3420b89aab5a211d2c60c5e60a3698019c1731e122"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/chain_history_budget_20261229_a053/active_cell_consumer_v1/active_cell.py",
+      "pin": {
+        "bytes": 14407,
+        "sha256": "4dfc2d7e95c59144f9ff351f03c836d1bbac8a039b463a8c174fddeca489f731"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/chain_history_budget_20261229_a053/native_owner_event_v1/native_event.py",
+      "pin": {
+        "bytes": 16945,
+        "sha256": "34021482f22fd303a009388f8487ec1c13a30ae4a3b8c83549fd847721d6f952"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/direct_stem_20261227/__init__.py",
+      "pin": {
+        "bytes": 67,
+        "sha256": "ca75a155f355a7ec3ac6484fc2621089d977007d71f94a23adba49c063a48eeb"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/direct_stem_20261227/program.py",
+      "pin": {
+        "bytes": 11578,
+        "sha256": "5de6d87a9d38700edb65766c1f2129bbd8a47b405b276b5b78191dea9f67f081"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/direct_stem_20261227/source_profiles.py",
+      "pin": {
+        "bytes": 4831,
+        "sha256": "5b43bbe8785e649ae18f1d6cd159436fcb3c3e4af18d574c8d439d58055c53ff"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/direct_stem_20261227/upstream/__init__.py",
+      "pin": {
+        "bytes": 68,
+        "sha256": "b52478f9ea218c2334c2a1ecd29cd6fcb87e18d2888985fc7dcce9f3b01f5bc0"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "pin": {
+        "bytes": 4854,
+        "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "pin": {
+        "bytes": 13012,
+        "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/foundation_20261227/__init__.py",
+      "pin": {
+        "bytes": 73,
+        "sha256": "fb3c4d1ae090bf803fbd0dbc105a764b99337713556f10012ad49199161c56a8"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/foundation_20261227/artifacts.py",
+      "pin": {
+        "bytes": 18253,
+        "sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/leased_stem_20261230/__init__.py",
+      "pin": {
+        "bytes": 76,
+        "sha256": "aceff935024e2c36458fe33e85494fea80a60dc7da805dc5e42c56134f9fbae9"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/leased_stem_20261230/affine_step.hepta",
+      "pin": {
+        "bytes": 14721,
+        "sha256": "f5bd27856831b3f09643ed2897585c1ba13e3f96a7589b8220411c8e249d945f"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/leased_stem_20261230/hia_kernel.py",
+      "pin": {
+        "bytes": 8916,
+        "sha256": "1401a4eec111d49e335221090e362cff11a616df32ffe3b7f948d4d9d36650ad"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/leased_stem_20261230/model.py",
+      "pin": {
+        "bytes": 15886,
+        "sha256": "886f48b9295c16763c3c0e8caa8dd3df5caf86171bf16a3cfc2c595787d9f9b1"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/leased_stem_20261230/owner.py",
+      "pin": {
+        "bytes": 15179,
+        "sha256": "12e4e8d9ec0290c92b10179a89e8d7d2d5911aa23ce01d8e035443464b3005bd"
+      }
+    },
+    {
+      "path": "runtime-source/tools/hcsn/theta_memory_20261229/memory.py",
+      "pin": {
+        "bytes": 13747,
+        "sha256": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b"
+      }
+    },
+    {
+      "path": "verification_codec_v1.py",
+      "pin": {
+        "bytes": 7629,
+        "sha256": "60a3c76ecd9043264cc0dd97affdfa9fd4bb38963ae04c01471a51155fe73bd4"
+      }
+    },
+    {
+      "path": "verification_lifecycle_v1.py",
+      "pin": {
+        "bytes": 15688,
+        "sha256": "b4f72f8d24967cd829631d167ad7c313a1850ab07a30218ffd8226270892ddf0"
+      }
+    },
+    {
+      "path": "verification_models_v1.py",
+      "pin": {
+        "bytes": 17238,
+        "sha256": "131032bfa74800f813ed4ef08ce88a94bd28a12389bf4e2d35e18171e2780877"
+      }
+    },
+    {
+      "path": "verify_active_cell_v1.py",
+      "pin": {
+        "bytes": 9350,
+        "sha256": "289acc9ad5f7621e7b1cf78e0c14df3b2e438647e2f955c860fcb63e6f388217"
+      }
+    }
+  ],
+  "resources": {
+    "child_wall_timeout_seconds": 60,
+    "cpu_soft_hard_seconds": [
+      40,
+      45
+    ],
+    "address_space_bytes": 1073741824,
+    "one_cpu_affinity": true,
+    "blas_threads": 1,
+    "nice": 15,
+    "file_size_bytes": 16777216,
+    "descriptor_limit": 256,
+    "core_dump_bytes": 0,
+    "minimum_free_output_bytes": 33554432,
+    "strict_end_to_end_wall_bound_claimed": false,
+    "aggregate_cgroup_memory_claimed": false
+  },
+  "phases": {
+    "edit_adopt_lease": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/edit_adopt_lease_v1.py"
+      ],
+      "cwd": "/workspace/scratch/a05362eb1284/active_cell_persistent_v1",
+      "parent_argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/run_phase_v1.py",
+        "edit_adopt_lease"
+      ],
+      "output_directory": "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/actual-v1/edit_adopt_lease",
+      "prerequisites": [],
+      "maximum_dispatch_count": 1,
+      "complete_parent_and_numeric_success_required": true
+    },
+    "consume_after_reopen": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/consume_after_reopen_v1.py"
+      ],
+      "cwd": "/workspace/scratch/a05362eb1284/active_cell_persistent_v1",
+      "parent_argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/run_phase_v1.py",
+        "consume_after_reopen"
+      ],
+      "output_directory": "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/actual-v1/consume_after_reopen",
+      "prerequisites": [
+        "edit_adopt_lease"
+      ],
+      "maximum_dispatch_count": 1,
+      "complete_parent_and_numeric_success_required": true
+    },
+    "verify": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/verify_active_cell_v1.py"
+      ],
+      "cwd": "/workspace/scratch/a05362eb1284/active_cell_persistent_v1",
+      "parent_argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/run_phase_v1.py",
+        "verify"
+      ],
+      "output_directory": "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/actual-v1/verify",
+      "prerequisites": [
+        "edit_adopt_lease",
+        "consume_after_reopen"
+      ],
+      "maximum_dispatch_count": 1,
+      "complete_parent_and_numeric_success_required": true
+    }
+  },
+  "state_before_approval": {
+    "candidate_imports": 0,
+    "Stem_calls": 0,
+    "solver_calls": 0,
+    "old_qualification_reruns": 0,
+    "execution_authorized": false
+  }
+}

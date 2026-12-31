@@ -1,0 +1,131 @@
+{
+  "schema": "a053.active-cell.root-one-run-approval.v1",
+  "plan": {
+    "bytes": 20066,
+    "sha256": "bfa466bd79cfaf80f8e98dd4361b51e84146b9eba3150af9121867fa26497cd7"
+  },
+  "plan_path": "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/RUN_PLAN_V1.json",
+  "source_review": {
+    "bytes": 21505,
+    "sha256": "a369f2da31fe01241489e378c10dbeb10e55d80cc9fca83610e2ca7bf3691d43"
+  },
+  "source_review_checks": 155,
+  "frozen_library_file_id": "libfile_fde3_f-2a6f3856d52881919b48f3ec23b99360_8da960a3c0b48191a74898256d846263",
+  "frozen_archive_pin": {
+    "bytes": 404840,
+    "sha256": "fc99bba31529fb5454c1630644152af40c1e05441ac5c4c7131ef6037180cbfb"
+  },
+  "execution_authorized": true,
+  "phase_order": [
+    "edit_adopt_lease",
+    "consume_after_reopen",
+    "verify"
+  ],
+  "phases": {
+    "edit_adopt_lease": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/edit_adopt_lease_v1.py"
+      ],
+      "cwd": "/workspace/scratch/a05362eb1284/active_cell_persistent_v1",
+      "parent_argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/run_phase_v1.py",
+        "edit_adopt_lease"
+      ],
+      "output_directory": "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/actual-v1/edit_adopt_lease",
+      "prerequisites": [],
+      "maximum_dispatch_count": 1,
+      "complete_parent_and_numeric_success_required": true
+    },
+    "consume_after_reopen": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/consume_after_reopen_v1.py"
+      ],
+      "cwd": "/workspace/scratch/a05362eb1284/active_cell_persistent_v1",
+      "parent_argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/run_phase_v1.py",
+        "consume_after_reopen"
+      ],
+      "output_directory": "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/actual-v1/consume_after_reopen",
+      "prerequisites": [
+        "edit_adopt_lease"
+      ],
+      "maximum_dispatch_count": 1,
+      "complete_parent_and_numeric_success_required": true
+    },
+    "verify": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/verify_active_cell_v1.py"
+      ],
+      "cwd": "/workspace/scratch/a05362eb1284/active_cell_persistent_v1",
+      "parent_argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/run_phase_v1.py",
+        "verify"
+      ],
+      "output_directory": "/workspace/scratch/a05362eb1284/active_cell_persistent_v1/actual-v1/verify",
+      "prerequisites": [
+        "edit_adopt_lease",
+        "consume_after_reopen"
+      ],
+      "maximum_dispatch_count": 1,
+      "complete_parent_and_numeric_success_required": true
+    }
+  },
+  "resources": {
+    "child_wall_timeout_seconds": 60,
+    "cpu_soft_hard_seconds": [
+      40,
+      45
+    ],
+    "address_space_bytes": 1073741824,
+    "one_cpu_affinity": true,
+    "blas_threads": 1,
+    "nice": 15,
+    "file_size_bytes": 16777216,
+    "descriptor_limit": 256,
+    "core_dump_bytes": 0,
+    "minimum_free_output_bytes": 33554432,
+    "strict_end_to_end_wall_bound_claimed": false,
+    "aggregate_cgroup_memory_claimed": false
+  },
+  "available_bytes_at_review": 56623104,
+  "entry_gate_must_be_rechecked_without_modification": true,
+  "only_after_this_approval_is_saved_to_Library": true,
+  "maximum_dispatch_per_phase": 1,
+  "on_failed_or_unknown_dispatch": "Retain original identity and complete logs; collect or poll only; no retry or replacement directory. Later phases require full original terminal exit0, numeric success, unchanged guards and empty owned group.",
+  "candidate_imports_before_approval": 0,
+  "Stem_calls_before_approval": 0,
+  "solver_calls_before_approval": 0,
+  "numerical_scope": {
+    "software_case_groups": 18,
+    "Stem_normal_returns_expected": 7,
+    "solver_normal_returns_expected": 3,
+    "actual_adopt_entries": 4,
+    "evaluator_callbacks": 2
+  },
+  "limits_of_result": [
+    "Fixed NumPy profile; two authored software probes, no natural heldout quality",
+    "Only continued identical-core-contract lease mode",
+    "Normal close and cold reopen; no process-crash recovery",
+    "No HIA, external action, distributed consensus or production throughput qualification"
+  ],
+  "source_mutations_permitted": false,
+  "automatic_retries": false
+}

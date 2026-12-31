@@ -1,0 +1,193 @@
+{
+  "schema": "a053.active-cell.source-only-static.v1",
+  "source_only": true,
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "original_qualifications_replayed": 0,
+  "plan": {
+    "bytes": 20066,
+    "sha256": "bfa466bd79cfaf80f8e98dd4361b51e84146b9eba3150af9121867fa26497cd7"
+  },
+  "input_count": 67,
+  "guard_count": 68,
+  "all_input_pins_equal": true,
+  "retained_codec_functions_AST_equal": [
+    "need",
+    "sha",
+    "pin",
+    "canon",
+    "read",
+    "arrays",
+    "array_digest",
+    "numbers",
+    "state",
+    "dot"
+  ],
+  "sources": [
+    {
+      "path": "active_cell.py",
+      "pin": {
+        "bytes": 14407,
+        "sha256": "4dfc2d7e95c59144f9ff351f03c836d1bbac8a039b463a8c174fddeca489f731"
+      },
+      "lines": 281,
+      "AST_parse_only": true,
+      "imports": [
+        "from dataclasses import dataclass",
+        "from pathlib import Path",
+        "import json",
+        "from ..native_owner_event_v1 import native_event as native"
+      ]
+    },
+    {
+      "path": "qualification_support_v1.py",
+      "pin": {
+        "bytes": 8467,
+        "sha256": "85f3425c02a1ffda0e6f2fdc2c2694e801ebe28e70ed0db04137cff1e213bea1"
+      },
+      "lines": 211,
+      "AST_parse_only": true,
+      "imports": [
+        "from pathlib import Path",
+        "import hashlib",
+        "import json",
+        "import os",
+        "import sys",
+        "import numpy as np",
+        "from tools.hcsn.leased_stem_20261230 import model, owner",
+        "from tools.hcsn.theta_memory_20261229 import memory",
+        "from tools.hcsn.chain_history_budget_20261229_a053.native_owner_event_v1 import native_event",
+        "from tools.hcsn.chain_history_budget_20261229_a053.active_cell_consumer_v1 import active_cell"
+      ]
+    },
+    {
+      "path": "edit_adopt_lease_v1.py",
+      "pin": {
+        "bytes": 15340,
+        "sha256": "f6087b765d75a7595f8b0bb59c010825a090cb47a9c189afdf20b38a635be8ad"
+      },
+      "lines": 257,
+      "AST_parse_only": true,
+      "imports": [
+        "from pathlib import Path",
+        "import json",
+        "import sys",
+        "from qualification_support_v1 import BASE_PIN, CURRENT_PIN, ORIGINAL_PIN, Evidence, FIXTURE, RETAINED, Trace, array_record, digest, libraries, pin, pinned, save, snapshot, state_record, write"
+      ]
+    },
+    {
+      "path": "consume_after_reopen_v1.py",
+      "pin": {
+        "bytes": 7925,
+        "sha256": "874362f1ffdb7318ea5ae3ebf1fbb04948df4f8da0894d1457466cd2f91e6c0c"
+      },
+      "lines": 140,
+      "AST_parse_only": true,
+      "imports": [
+        "from pathlib import Path",
+        "import json",
+        "import sys",
+        "from qualification_support_v1 import Evidence, Trace, canonical, libraries, pin, pinned, save, snapshot, write"
+      ]
+    },
+    {
+      "path": "verification_codec_v1.py",
+      "pin": {
+        "bytes": 7629,
+        "sha256": "60a3c76ecd9043264cc0dd97affdfa9fd4bb38963ae04c01471a51155fe73bd4"
+      },
+      "lines": 176,
+      "AST_parse_only": true,
+      "imports": [
+        "from pathlib import Path",
+        "from fractions import Fraction as F",
+        "import ast",
+        "import hashlib",
+        "import io",
+        "import json",
+        "import math",
+        "import sqlite3",
+        "import struct",
+        "import zipfile"
+      ]
+    },
+    {
+      "path": "verification_models_v1.py",
+      "pin": {
+        "bytes": 17238,
+        "sha256": "131032bfa74800f813ed4ef08ce88a94bd28a12389bf4e2d35e18171e2780877"
+      },
+      "lines": 265,
+      "AST_parse_only": true,
+      "imports": [
+        "import json",
+        "import math",
+        "import struct",
+        "from fractions import Fraction as F",
+        "from verification_codec_v1 import TINY, array_digest, array_record, arrays, canon, finite_dot, need, numbers, pin, read, sha, state_record"
+      ]
+    },
+    {
+      "path": "verification_lifecycle_v1.py",
+      "pin": {
+        "bytes": 15688,
+        "sha256": "b4f72f8d24967cd829631d167ad7c313a1850ab07a30218ffd8226270892ddf0"
+      },
+      "lines": 238,
+      "AST_parse_only": true,
+      "imports": [
+        "import copy",
+        "import json",
+        "import struct",
+        "from verification_codec_v1 import array_record, canon, database, need, pin, read, sha, snapshot, state",
+        "from verification_models_v1 import PHASE1, PHASE2"
+      ]
+    },
+    {
+      "path": "verify_active_cell_v1.py",
+      "pin": {
+        "bytes": 9350,
+        "sha256": "289acc9ad5f7621e7b1cf78e0c14df3b2e438647e2f955c860fcb63e6f388217"
+      },
+      "lines": 145,
+      "AST_parse_only": true,
+      "imports": [
+        "from pathlib import Path",
+        "import json",
+        "import os",
+        "import sys",
+        "import verification_codec_v1 as codec",
+        "from verification_codec_v1 import need, pin, read",
+        "from verification_models_v1 import PHASE1, PHASE2, UPSTREAM, evaluator, models, real_solvers, real_steps",
+        "from verification_lifecycle_v1 import CASES1, CASES2, base_database, counts, lifecycle"
+      ]
+    },
+    {
+      "path": "run_phase_v1.py",
+      "pin": {
+        "bytes": 11175,
+        "sha256": "4d75f6bd271ca848a8852c3420b89aab5a211d2c60c5e60a3698019c1731e122"
+      },
+      "lines": 237,
+      "AST_parse_only": true,
+      "imports": [
+        "from pathlib import Path",
+        "import hashlib",
+        "import json",
+        "import os",
+        "import resource",
+        "import signal",
+        "import subprocess",
+        "import sys",
+        "import time",
+        "import traceback",
+        "import importlib.metadata",
+        "import platform"
+      ]
+    }
+  ],
+  "actual_directory_absent": true,
+  "workspace_all_logical_bytes": 5112323,
+  "workspace_all_allocated_bytes": 5492736,
+  "free_bytes_observation": 1662976
+}

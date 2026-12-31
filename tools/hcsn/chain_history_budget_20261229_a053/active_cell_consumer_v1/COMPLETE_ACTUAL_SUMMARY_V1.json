@@ -1,0 +1,96 @@
+{
+  "schema": "a053.active-cell.complete-actual-summary.v1",
+  "unique_dispatches": 3,
+  "all_phases_full_exit0": true,
+  "source_plan": {
+    "bytes": 20066,
+    "sha256": "bfa466bd79cfaf80f8e98dd4361b51e84146b9eba3150af9121867fa26497cd7"
+  },
+  "root_approval": {
+    "bytes": 5004,
+    "sha256": "c0384e6897b0dd0b4fa1517e24e6d37fe571871de2be43a942b327ca989617c3"
+  },
+  "root_source_review": {
+    "bytes": 21505,
+    "sha256": "a369f2da31fe01241489e378c10dbeb10e55d80cc9fca83610e2ca7bf3691d43"
+  },
+  "phases": [
+    {
+      "phase": "edit_adopt_lease",
+      "terminal": {
+        "bytes": 32927,
+        "sha256": "147269c5b22e22b78888d3fb7e0aa3173444dd62cad2ebccee22117abe6e401e"
+      },
+      "results": {
+        "bytes": 1627,
+        "sha256": "e683c84116b0c7a13dc9587457a29426cba8b1efa9f1722399d6ae02e23dc34b"
+      },
+      "elapsed_seconds": 2.783362999,
+      "input_guards": 68,
+      "output_count_before_terminal": 32,
+      "full_exit0": true,
+      "owned_group_empty": true
+    },
+    {
+      "phase": "consume_after_reopen",
+      "terminal": {
+        "bytes": 31432,
+        "sha256": "73c98b017e09b3e3d8e738ff5f3ab33a03aacfb9421965050c16fa6a615378cc"
+      },
+      "results": {
+        "bytes": 1570,
+        "sha256": "3dc7229edb2ecbc57a9c6d44618897e9d3adf005cc58d4e6cde29b30127916e8"
+      },
+      "elapsed_seconds": 1.891872252,
+      "input_guards": 68,
+      "output_count_before_terminal": 24,
+      "full_exit0": true,
+      "owned_group_empty": true
+    },
+    {
+      "phase": "verify",
+      "terminal": {
+        "bytes": 28095,
+        "sha256": "71d6d38d8b01f85a93a68063baad501555c183d20f47ccf7dd99d14cd3199b78"
+      },
+      "results": {
+        "bytes": 6779,
+        "sha256": "aabcb1ffd48bc013388162a55d3cefd4503e464053390dd341a15c0187388caa"
+      },
+      "elapsed_seconds": 0.536825425,
+      "input_guards": 68,
+      "output_count_before_terminal": 6,
+      "full_exit0": true,
+      "owned_group_empty": true
+    }
+  ],
+  "software_case_groups": 18,
+  "qualifier_predicates": 80,
+  "independent_verifier_predicates": 1883,
+  "actual_Stem_normal_returns": 7,
+  "real_solver_normal_returns": 3,
+  "actual_adopt_entries": 4,
+  "evaluator_callbacks": 2,
+  "normal_F64_returns_before_both_F32_refusals": true,
+  "model1": "ad480fa7f4a8cf2d7e999ef2b803da65a866f31ec5b1a16217bc5eee91c87fd1",
+  "old_lease_keeps_model0": true,
+  "cold_reopen_next_event_uses_model1": true,
+  "rollback_duplicate_new_Stem_calls": 0,
+  "revoked_new_model_refusal": true,
+  "closed_old_session_refusal": true,
+  "no_source_changes_after_freeze": true,
+  "costs": {
+    "bytes": 6339,
+    "sha256": "1505e35b83bb58b00290a34c353aa4ba62c5ed505d006e297cbb919aed893484"
+  },
+  "normal_close_cold_reopen_only": true,
+  "initial_mode_dynamically_qualified": false,
+  "natural_task_quality": false,
+  "heldout_quality": false,
+  "HIA_execution_qualified": false,
+  "distributed_consensus_qualified": false,
+  "production_throughput_qualified": false,
+  "automatic_retries": 0,
+  "old_qualification_reruns": 0,
+  "phase_elapsed_is_not_sustained_TPS": true
+}

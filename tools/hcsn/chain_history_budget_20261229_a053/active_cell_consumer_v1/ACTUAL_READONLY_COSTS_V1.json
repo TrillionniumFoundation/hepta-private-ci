@@ -1,0 +1,126 @@
+{
+  "schema": "a053.active-cell.read-only-costs.v1",
+  "new_candidate_calls": 0,
+  "new_solver_calls": 0,
+  "native_receipts": [
+    {
+      "path": "actual-v1/edit_adopt_lease/OLD_PREFIX_RECEIPT.json",
+      "bytes": 19840,
+      "sha256": "9257a1e4aab33621d3d37f58a439a5ce89016cbc9a887f7929c7d2ecc4f129e0",
+      "states": {
+        "before": {
+          "raw_bytes": 3682,
+          "hex_characters": 7364,
+          "sha256": "69137a3a12ab6f0d3934f3cf609b03f5955c67637469c1ba9c00d61ddfc9ddf5"
+        },
+        "after": {
+          "raw_bytes": 3681,
+          "hex_characters": 7362,
+          "sha256": "7f8e6b5438d86a0de80d1408fd86518980550aed000b07f31b7ed7d128e9f39e"
+        }
+      },
+      "input_raw_bytes": 256,
+      "feature_raw_bytes": 568,
+      "output_F64_bytes": 224
+    },
+    {
+      "path": "actual-v1/consume_after_reopen/NEW_LEASE_NEXT_RECEIPT.json",
+      "bytes": 19841,
+      "sha256": "90a0028d53cfcd14793f28db087da2c28b31cf06d1ad4a26dcf625f06a86b502",
+      "states": {
+        "before": {
+          "raw_bytes": 3681,
+          "hex_characters": 7362,
+          "sha256": "7f8e6b5438d86a0de80d1408fd86518980550aed000b07f31b7ed7d128e9f39e"
+        },
+        "after": {
+          "raw_bytes": 3681,
+          "hex_characters": 7362,
+          "sha256": "c8c56121d28607638a832df89e6e4cd551cfd8f234d911093db54e9dc1f993cd"
+        }
+      },
+      "input_raw_bytes": 256,
+      "feature_raw_bytes": 568,
+      "output_F64_bytes": 224
+    },
+    {
+      "path": "actual-v1/consume_after_reopen/OLD_LEASE_NEXT_RECEIPT.json",
+      "bytes": 19843,
+      "sha256": "65a064cbe31bc68fa7676c1481abb16105c822c6d3ac861aef7de42df1d59a70",
+      "states": {
+        "before": {
+          "raw_bytes": 3681,
+          "hex_characters": 7362,
+          "sha256": "7f8e6b5438d86a0de80d1408fd86518980550aed000b07f31b7ed7d128e9f39e"
+        },
+        "after": {
+          "raw_bytes": 3681,
+          "hex_characters": 7362,
+          "sha256": "c8c56121d28607638a832df89e6e4cd551cfd8f234d911093db54e9dc1f993cd"
+        }
+      },
+      "input_raw_bytes": 256,
+      "feature_raw_bytes": 568,
+      "output_F64_bytes": 224
+    }
+  ],
+  "total_receipt_json_bytes": 59524,
+  "pre_and_post_state_raw_occurrence_bytes": 22087,
+  "pre_and_post_state_hex_characters": 44174,
+  "unique_state_blobs": 3,
+  "database_files": [
+    {
+      "path": "retained-inputs/native-event-v1/actual/fixture/BASE_OWNER.sqlite",
+      "bytes": 200704,
+      "allocated_bytes": 200704,
+      "sha256": "d1ca15ad6ef064d417f559e7e95805b53656f27be613389d0cd7c6c8aa638f37"
+    },
+    {
+      "path": "actual-v1/edit_adopt_lease/AFTER_ACTIVATION.sqlite",
+      "bytes": 397312,
+      "allocated_bytes": 397312,
+      "sha256": "aa75079118b40727cdac4a0d5677a56220465a92106229445b652cf7e39ff2fa"
+    },
+    {
+      "path": "actual-v1/consume_after_reopen/CONSUMPTION.sqlite",
+      "bytes": 442368,
+      "allocated_bytes": 442368,
+      "sha256": "ad85b8d9baf56bde3237e832bd47cb617f750780b5ae974732619f80de702f16"
+    }
+  ],
+  "phase1_growth_over_retained_base_bytes": 196608,
+  "phase2_growth_over_phase1_copy_bytes": 45056,
+  "model1_full_NPZ_bytes": 156744,
+  "changed_F32_parameter_bytes": 4,
+  "lease_bytes": 1352,
+  "rollback_duplicate_additional_Stem_calls": 0,
+  "readout_shift_bounds": [
+    {
+      "old_trace": 1,
+      "new_trace": 2,
+      "observed_difference_exact": "1152921504606846937/18446744073709551616",
+      "exact_parameter_effect": "1/16",
+      "absolute_output_error_bound_exact": "28427174214000326755066964068260817457158073453115865368838526150066380473209815952012300047929676138663923330547596467704764043032653668973643403047420034341815584407045890554075689378080211933217661226802837775876411098217084847481995716184919571910787420753846876907703872103219511307597147775201941874031417276430809849/28485584767929324083302227504702049076028418199948080606802758469044523129485595475614790178479690387277815102735143014322341330473831708254971204135901149392294680106699004406584229152699574793142147845341627529464261677636631314410311367765258279602019367483271070944519686377275836520784885979614745229896834341128009427109047900831744",
+      "actual_error_exact": "39/18446744073709551616"
+    },
+    {
+      "old_trace": 3,
+      "new_trace": 4,
+      "observed_difference_exact": "36028797018963971/576460752303423488",
+      "exact_parameter_effect": "1/16",
+      "absolute_output_error_bound_exact": "659334868174414096981812318785879956266798684750960155690189595142408483601403640554165521674324573582480542217562939127568851183257962261117955305286952072593766407066549944585218781623678540469021469805923102197310862189312605124793021365071104735026447931883139115031506535254814428833867625355683325301783322088458681081/28485584767929324083302227504702049076028418199948080606802758469044523129485595475614790178479690387277815102735143014322341330473831708254971204135901149392294680106699004406584229152699574793142147845341627529464261677636631314410311367765258279602019367483271070944519686377275836520784885979614745229896834341128009427109047900831744",
+      "actual_error_exact": "3/576460752303423488"
+    },
+    {
+      "old_trace": 6,
+      "new_trace": 5,
+      "observed_difference_exact": "72057594037927941/1152921504606846976",
+      "exact_parameter_effect": "1/16",
+      "absolute_output_error_bound_exact": "33027837311222082439714299102377418797709742878691977614578331162112026087671171854106039940113695244656979019264261694654362292426889906641640434193098709099052178564248919474897875646321923367738020133314285694844406595628586925700600388271561576757863388370741782612095875382677679472326074671686728302627950346756947539/9495194922643108027767409168234016358676139399982693535600919489681507709828531825204930059493230129092605034245047671440780443491277236084990401378633716464098226702233001468861409717566524931047382615113875843154753892545543771470103789255086093200673122494423690314839895459091945506928295326538248409965611447042669809036349300277248",
+      "actual_error_exact": "5/1152921504606846976"
+    }
+  ],
+  "engineering_scope": "normal close/cold reopen with full snapshots and repeated local hashes; these byte counts are not network traffic or sustained throughput",
+  "production_throughput_qualification": false,
+  "process_crash_durability": false
+}
