@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.r383.full64-DAG.root-source-review.v1",
+  "status": "SOURCE_REVIEW_COMPLETE_EXECUTION_WAIT_INPUT",
+  "source_packets": {
+    "baseline": {
+      "blob": "b1243128cf4280259fb374695ff13e1cca93bed9",
+      "bytes": 181942,
+      "sha256": "9fb008df48c9ac4da79f996c2ac600760d10746814f7bec2d8b5f8862d30ef7a"
+    },
+    "retention_v1_1": {
+      "blob": "f72b7bb7442d3178d8d9dfe1ba38c3bb700400b7",
+      "bytes": 205619,
+      "sha256": "a79f9563a0c8f726c2de2e3b59b142e5485ef735cb9811efdaa12348b035c7b9"
+    }
+  },
+  "full_member_pins_verified": 22,
+  "baseline_complete_read_in_previous_root_review": true,
+  "v1_1_full_changed_code_and_patch_read": true,
+  "difference": {
+    "changed": [
+      "QUALIFY_SAVED_JOINT_DAG.py",
+      "dag_inputs.py",
+      "dag_io.py",
+      "EXECUTION_CONTRACT_ZH.md",
+      "SOURCE_MAP.json",
+      "SOURCE_FREEZE.json"
+    ],
+    "unchanged": [
+      "saved_joint_dag.py",
+      "dag_interval_kernel.py",
+      "seeded_h.py",
+      "strict_h.py",
+      "dyadic_interval.py",
+      "deterministic_bellman_table.py",
+      "FULL_DAG_INTERVAL_ZH.md",
+      "FIXED_MENU.json",
+      "INPUTS.WAIT_INPUT.json",
+      "PARENT_SOURCE_IDENTITY.json",
+      "SEEDED_H_AND_DAG_ZH.md",
+      "ORIGINAL_DAG_THEORY_ZH.md",
+      "D8_STOP_RATE_ERRATUM_ZH.md"
+    ],
+    "added": [
+      "V1_TO_V1_1_RETENTION.patch",
+      "TEXT_DIFF_CHECKS.json",
+      "RETENTION_V1_1_ZH.md"
+    ],
+    "science_core_exact_unchanged": true
+  },
+  "mathematical_contracts_reviewed": [
+    "fixed64 mean of conditional recursive original NDU, not pooled unconditional F",
+    "11 states / 4 learned nodes / 14 deterministic edges; direct STOP, sticky same-event costs, separate common setup",
+    "exact rational normalization of saved binary64 nominal weights; child intervals minus same-event fees",
+    "variance interval endpoint isqrt at p104; whole payoff box beta*span<=1",
+    "seeded q80 point inversion, two endpoint inversions where RHS width requires; original domain gate retained",
+    "max-lower feasible action and max-upper oracle; coherent selected-policy recursive enclosure",
+    "finite global caps 512 risk/isqrt and 2560 point inverses; declared rational and retained output budgets"
+  ],
+  "seeded_runtime_evidence": {
+    "source_sha256": "550a73087d64190bdabc638fd4d2104aaceefae058dec3c65302ce50f18d83ed",
+    "actual_commit": "b06a7cd03a9d06b92411ea14b9d86f2d8403854d",
+    "root_independent_review_commit": "1025d30f82dd4791c0fce4eef852680bb13383ba",
+    "fixed_cases": 36,
+    "accepted": 24,
+    "refused": 12,
+    "root_saved_predicates": 18394,
+    "does_not_substitute_for_DAG_execution": true
+  },
+  "three_retention_changes_reviewed": [
+    "new output directory and parent fsync plus file-entry fsync; failure prefix retained",
+    "checked complete control-stream writes and flush; sealed science RESULT preserved if delivery later fails",
+    "last fully read input pin retained before cumulative input-cap refusal"
+  ],
+  "required_before_DAG_execution": [
+    "complete original64 source-bound joint outputs and immutable input manifest",
+    "external bounded owner frozen and full source readback",
+    "original scientific source/parameter/clock/fee identity maintained"
+  ],
+  "actual_DAG_contexts": 0,
+  "new_DAG_H_calls": 0,
+  "new_DAG_risk_calls": 0,
+  "new_model_calls": 0,
+  "provider_calls": 0,
+  "python_AST_or_IO_fault_tests_in_this_review": 0,
+  "remaining_IO_fault_qualification_not_claimed": true,
+  "whole_repository_semantic_coverage_not_incremented": true
+}
