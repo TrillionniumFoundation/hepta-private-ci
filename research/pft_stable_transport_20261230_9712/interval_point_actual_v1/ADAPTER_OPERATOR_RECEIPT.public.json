@@ -1,0 +1,282 @@
+{
+  "actual_bound_instantiations": 0,
+  "actual_candidate_constructions": 0,
+  "artifact_absent": [],
+  "artifact_inventory_completed": true,
+  "artifact_inventory_errors": [],
+  "artifacts": {
+    "CONTROLS.json": {
+      "bytes": 18893,
+      "sha256": "1473425f65cd21088d595522e1d1e31263a75c1a67be978f71feba703d381dd8"
+    },
+    "STDERR.private.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "automatic_science_retry": false,
+  "child_handle_available": true,
+  "child_terminal_confirmed": true,
+  "cleanup_attempted": true,
+  "cleanup_completed": true,
+  "cleanup_errors": [],
+  "cleanup_exit_code": 0,
+  "cleanup_kill_attempted": 0,
+  "cleanup_kill_sent": 0,
+  "cleanup_poll_attempted": 1,
+  "cleanup_poll_completed": 1,
+  "cleanup_process_group_missing": false,
+  "cleanup_timeout_seconds": 5,
+  "cleanup_wait_attempted": 1,
+  "cleanup_wait_completed": 1,
+  "control_status": "passed",
+  "counts": {
+    "cases_attempted": 8,
+    "cases_passed": 8,
+    "expected_rejections": 19,
+    "operator_CLI_attempted": 3,
+    "operator_CLI_completed": 3,
+    "operator_CLI_timed_out": 0,
+    "source_read_bytes": 1047213,
+    "source_reads_attempted": 97,
+    "source_reads_completed": 97
+  },
+  "exit_code": 0,
+  "file_bytes_read": 353034,
+  "file_reads_attempted": 33,
+  "file_reads_completed": 33,
+  "hard_termination_confirmed": false,
+  "initial_distribution_measured": false,
+  "model_forwards": 0,
+  "nested_terminal_unknown": false,
+  "nested_tree_state": "reported_reconciled",
+  "operator_CLI_lifecycle": [
+    {
+      "cleanup_errors": [],
+      "kind": "success",
+      "nested_terminal_unknown": false,
+      "observed_reaped_usage": {
+        "cpu_system_seconds": 0.051241999999999996,
+        "cpu_user_seconds": 0.12656,
+        "peak_rss_kib": 26532
+      },
+      "operator_exit_code": 0,
+      "operator_started": true,
+      "operator_terminal_confirmed": true,
+      "reap_seconds": 5,
+      "timeout_seconds": 30,
+      "whole_tree_cost": {
+        "complete_cost_available": true,
+        "cpu_system_seconds": 0.051241999999999996,
+        "cpu_user_seconds": 0.12656,
+        "peak_rss_kib": 26532,
+        "scope": "reaped sequential operator tree; peak RSS is cumulative child maximum",
+        "wall_seconds": 0.18093844200029707
+      }
+    },
+    {
+      "cleanup_errors": [],
+      "kind": "identity_reject",
+      "nested_terminal_unknown": false,
+      "observed_reaped_usage": {
+        "cpu_system_seconds": 0.007219000000000003,
+        "cpu_user_seconds": 0.04625499999999999,
+        "peak_rss_kib": 26532
+      },
+      "operator_exit_code": 1,
+      "operator_started": true,
+      "operator_terminal_confirmed": true,
+      "reap_seconds": 5,
+      "timeout_seconds": 30,
+      "whole_tree_cost": {
+        "complete_cost_available": true,
+        "cpu_system_seconds": 0.007219000000000003,
+        "cpu_user_seconds": 0.04625499999999999,
+        "peak_rss_kib": 26532,
+        "scope": "reaped sequential operator tree; peak RSS is cumulative child maximum",
+        "wall_seconds": 0.054325017999872216
+      }
+    },
+    {
+      "cleanup_errors": [],
+      "kind": "artifact_inventory_reject",
+      "nested_terminal_unknown": false,
+      "observed_reaped_usage": {
+        "cpu_system_seconds": 0.020265999999999992,
+        "cpu_user_seconds": 0.088337,
+        "peak_rss_kib": 26532
+      },
+      "operator_exit_code": 1,
+      "operator_started": true,
+      "operator_terminal_confirmed": true,
+      "reap_seconds": 5,
+      "timeout_seconds": 30,
+      "whole_tree_cost": {
+        "complete_cost_available": true,
+        "cpu_system_seconds": 0.020265999999999992,
+        "cpu_user_seconds": 0.088337,
+        "peak_rss_kib": 26532,
+        "scope": "reaped sequential operator tree; peak RSS is cumulative child maximum",
+        "wall_seconds": 0.12658155799999804
+      }
+    }
+  ],
+  "operator_main_cost": {
+    "cpu_system_seconds": 0.025526,
+    "cpu_user_seconds": 0.009509999999999998,
+    "scope": "operator main excluding own interpreter startup; child CPU excluded",
+    "wall_seconds": 0.8635244990000501
+  },
+  "physical_network_measured": false,
+  "profile": {
+    "address_space_bytes": 536870912,
+    "cpu_seconds": 120,
+    "cpus": 1,
+    "file_bytes": 67108864,
+    "threads": 1,
+    "wall_seconds": 180
+  },
+  "protocol_identity": {
+    "bytes": 2825,
+    "sha256": "0006365c570dbe4fb8ab2d6bd62f4086fec68af85eb9069d311c162affef3b15"
+  },
+  "qualification_identity": "pft971240-interval-actual-boundary-20261231-v1",
+  "real_NPZ_reads": 0,
+  "receipt_write_errors": [],
+  "schema": "hepta.interval-point.adapter-qualification-operator.v1",
+  "source_after": {
+    "OPERATOR_DERIVATION_V1.json": {
+      "bytes": 812,
+      "sha256": "63a679df5c6db9779c81686cd9dbbe11095479faee6bbf022c909bf2b2f53414"
+    },
+    "boundary_qualification_operator.py": {
+      "bytes": 10060,
+      "sha256": "d9a21c4df2b6666e757b27125a8cad90ee4902f76b55f7b0de90e8ed6af92adf"
+    },
+    "cli_stub.py": {
+      "bytes": 1168,
+      "sha256": "8155566eca0d68c934a1363e98f923f088899ca8a0865048c3dd1487152d64c8"
+    },
+    "frozen_cleanup_helper.py": {
+      "bytes": 9913,
+      "sha256": "64ca23e486dfe3ab7c3f23d34f7324a830064b22beb50149d6af1ea61bdc601c"
+    },
+    "inherited_cleanup_helper": {
+      "bytes": 9913,
+      "sha256": "64ca23e486dfe3ab7c3f23d34f7324a830064b22beb50149d6af1ea61bdc601c"
+    },
+    "interval_actual_binding.py": {
+      "bytes": 20669,
+      "sha256": "be423dc3ade756431fa45008ca6cc5639bafb8739a2ed2ebb524e497c9bb010c"
+    },
+    "interval_actual_operator.py": {
+      "bytes": 12404,
+      "sha256": "fd5ffcced949ed7081d5ce7a8d67e5e6c1d1a3df8894eeba7f3fe7bb9aeac2ee"
+    },
+    "interval_actual_runner.py": {
+      "bytes": 14274,
+      "sha256": "b35c2543a70f4231f036d6425c0f873604be410caee9750e349609031b13ff49"
+    },
+    "interval_arithmetic.py": {
+      "bytes": 9539,
+      "sha256": "a7a773cdc8b0fd52af189f4d9c539eff9a7b3c64967684810d666dd358f71483"
+    },
+    "interval_point_oracle.py": {
+      "bytes": 14584,
+      "sha256": "d244566179d80e67c8779a083d78dabeff091b484aa6f2634a59996bebd27f71"
+    },
+    "interval_solver.py": {
+      "bytes": 5384,
+      "sha256": "371f816fc208ad0def7e7479f0fb0772db462577f85f25c8e1aff305bbed535a"
+    },
+    "parent_point_binding.py": {
+      "bytes": 19879,
+      "sha256": "5fbbe94d91db50974ac4366c4d415d90aa7e0102114a0fb734b7897d6c1c2a5b"
+    },
+    "synthetic_metadata.py": {
+      "bytes": 10185,
+      "sha256": "23c667389233b29af7ad7164f1c7b567e5b02050ccb78f42bc936eff0150d3f8"
+    },
+    "test_interval_actual_binding.py": {
+      "bytes": 16015,
+      "sha256": "e16c27a73f280c423b793df68d9a5dc657c1cfcd61ec9be1739de0404166d212"
+    }
+  },
+  "source_before": {
+    "OPERATOR_DERIVATION_V1.json": {
+      "bytes": 812,
+      "sha256": "63a679df5c6db9779c81686cd9dbbe11095479faee6bbf022c909bf2b2f53414"
+    },
+    "boundary_qualification_operator.py": {
+      "bytes": 10060,
+      "sha256": "d9a21c4df2b6666e757b27125a8cad90ee4902f76b55f7b0de90e8ed6af92adf"
+    },
+    "cli_stub.py": {
+      "bytes": 1168,
+      "sha256": "8155566eca0d68c934a1363e98f923f088899ca8a0865048c3dd1487152d64c8"
+    },
+    "frozen_cleanup_helper.py": {
+      "bytes": 9913,
+      "sha256": "64ca23e486dfe3ab7c3f23d34f7324a830064b22beb50149d6af1ea61bdc601c"
+    },
+    "inherited_cleanup_helper": {
+      "bytes": 9913,
+      "sha256": "64ca23e486dfe3ab7c3f23d34f7324a830064b22beb50149d6af1ea61bdc601c"
+    },
+    "interval_actual_binding.py": {
+      "bytes": 20669,
+      "sha256": "be423dc3ade756431fa45008ca6cc5639bafb8739a2ed2ebb524e497c9bb010c"
+    },
+    "interval_actual_operator.py": {
+      "bytes": 12404,
+      "sha256": "fd5ffcced949ed7081d5ce7a8d67e5e6c1d1a3df8894eeba7f3fe7bb9aeac2ee"
+    },
+    "interval_actual_runner.py": {
+      "bytes": 14274,
+      "sha256": "b35c2543a70f4231f036d6425c0f873604be410caee9750e349609031b13ff49"
+    },
+    "interval_arithmetic.py": {
+      "bytes": 9539,
+      "sha256": "a7a773cdc8b0fd52af189f4d9c539eff9a7b3c64967684810d666dd358f71483"
+    },
+    "interval_point_oracle.py": {
+      "bytes": 14584,
+      "sha256": "d244566179d80e67c8779a083d78dabeff091b484aa6f2634a59996bebd27f71"
+    },
+    "interval_solver.py": {
+      "bytes": 5384,
+      "sha256": "371f816fc208ad0def7e7479f0fb0772db462577f85f25c8e1aff305bbed535a"
+    },
+    "parent_point_binding.py": {
+      "bytes": 19879,
+      "sha256": "5fbbe94d91db50974ac4366c4d415d90aa7e0102114a0fb734b7897d6c1c2a5b"
+    },
+    "synthetic_metadata.py": {
+      "bytes": 10185,
+      "sha256": "23c667389233b29af7ad7164f1c7b567e5b02050ccb78f42bc936eff0150d3f8"
+    },
+    "test_interval_actual_binding.py": {
+      "bytes": 16015,
+      "sha256": "e16c27a73f280c423b793df68d9a5dc657c1cfcd61ec9be1739de0404166d212"
+    }
+  },
+  "sources_unchanged": true,
+  "status": "passed",
+  "subprocess_attempted": 1,
+  "subprocess_completed": 1,
+  "subprocess_started": 1,
+  "terminal_unknown": false,
+  "whole_child_cost": {
+    "complete_child_cost_available": true,
+    "cpu_system_seconds": 0.177502,
+    "cpu_user_seconds": 0.5948599999999999,
+    "observed_reaped_child_usage": {
+      "cpu_system_seconds": 0.177502,
+      "cpu_user_seconds": 0.5948599999999999,
+      "peak_rss_kib": 26660
+    },
+    "peak_rss_kib": 26660,
+    "scope": "entire controls tree only when direct child and all nested operator children are reconciled; otherwise totals null",
+    "wall_seconds": 0.8387690139998085
+  }
+}

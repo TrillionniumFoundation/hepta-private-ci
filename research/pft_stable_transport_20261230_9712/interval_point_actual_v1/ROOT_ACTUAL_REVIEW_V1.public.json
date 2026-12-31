@@ -1,0 +1,137 @@
+{
+  "accepted_for_one_actual": true,
+  "input_identities": {
+    "coefficients": {
+      "bytes": 24984,
+      "sha256": "83e4d6cc6551fceec8a5f02c6bdafb9367764f89aea1097470c273d503061241"
+    },
+    "exact_cost": {
+      "bytes": 2732,
+      "sha256": "8a3404a89b5f6762c8bc553811bcf8aae1d49949e1c75840661d69c95bf03802"
+    },
+    "exact_protocol": {
+      "bytes": 9133,
+      "sha256": "42120b8e212e8006338e5d9f9600036a631b2d52997fef68836aad6d72da05af"
+    },
+    "exact_public": {
+      "bytes": 38881,
+      "sha256": "42cf3964f5c24d91ebe2128af787af4a92a5d452a5b7d785bcf0ed6e8f6f03bf"
+    },
+    "exact_request": {
+      "bytes": 435,
+      "sha256": "947800b88ba85d65d1da65e38e7b2c116e2c494a1f33c9531c97ae6305702934"
+    },
+    "forward": {
+      "bytes": 2699363,
+      "sha256": "f12a4f29d145b1fef5708637fbc48008a96c6fc244e936803aa79ac13228424f"
+    },
+    "global_freeze": {
+      "bytes": 5784,
+      "sha256": "c3dc7e2f3fcec8e61c1a37c14bab3b1a90846e2fee50cef81acaf4c9ca4964fa"
+    },
+    "global_manifest": {
+      "bytes": 8414,
+      "sha256": "d2eaf6aa2b13d90d4059d2f8b394729ae619469a9d51886fbf4c4d3240db276c"
+    },
+    "input_manifest": {
+      "bytes": 7513,
+      "sha256": "d5100e2448079a733856c23e1a584c63e2b8979d19a3f0f1d186a8ce6aaf1fa4"
+    },
+    "joint_freeze": {
+      "bytes": 7890,
+      "sha256": "2e654867cb3f6ddb8ee573721a5fc5a0c5df4792aa0e87f454c86c300f14f130"
+    },
+    "joint_public": {
+      "bytes": 64540,
+      "sha256": "f916db0947d2575de43471fcc40244d48b780e9ac99dce21001a3f45fa6e1d0c"
+    },
+    "joint_request": {
+      "bytes": 2878,
+      "sha256": "7ce62c80df49d0bc1c730f397fda9e9b9f8fc33f642bd55167af491366c2232d"
+    },
+    "joint_witness": {
+      "bytes": 17198,
+      "sha256": "9d87323ecd366eb8f8b1a56b29dc9146218e00bcfad74ffc9e8fdd601ab31681"
+    },
+    "ledger_context": {
+      "bytes": 4265,
+      "sha256": "10cce968608ca1507e18ea82f5a38a8ce8d643634c2eff5037e9156eb5911f72"
+    },
+    "ledger_freeze": {
+      "bytes": 5697,
+      "sha256": "b393d473b2feaecf4c2fc836971a4aa3b911514010cd843cc538d4411663a6dc"
+    },
+    "ledger_profile": {
+      "bytes": 35373,
+      "sha256": "85c0f6fee31999e06b5e558976c1ad31d1735ba9b80bbb8dfc96b6cd606eef55"
+    },
+    "ledger_public": {
+      "bytes": 114096,
+      "sha256": "16abd9a0168df005284d9f1bd95811dde16fb61bacbb8a7b8f90ac4cd803a66c"
+    },
+    "ledger_seal": {
+      "bytes": 2178,
+      "sha256": "f0ebbb241ecc8356beb01b14332f7331256bb171e2e37a6c037b2daeff04d40f"
+    },
+    "original_manifest": {
+      "bytes": 5675,
+      "sha256": "6616a9e00a3eae306dd9ffbf357574f88650264e69018e0ed488caac68f75733"
+    },
+    "original_protocol": {
+      "bytes": 3215,
+      "sha256": "0609046a97db2bb0aff7c5ab42ff213382f828871a74ff0614d53d3cd6c1b239"
+    }
+  },
+  "numeric_profile": {
+    "endpoint_policy": "u=1 left derivative only; right=null",
+    "execution_model": "binary64 RN-even; adjacent nextafter; gradual underflow; no fused arithmetic",
+    "limits": {
+      "columns": 768,
+      "exact_ops": 5000000,
+      "float_endpoint_ops": 50000000,
+      "fraction_bits": 8192,
+      "initial_bytes": 16777216,
+      "input_lines": 8192,
+      "message_bytes": 32768,
+      "rounds": 96,
+      "workers": 8
+    },
+    "max_rounds": 96,
+    "summation": "explicit outward pairwise tree; exact aggregate head/support",
+    "target_gap": {
+      "denominator_hex": "0xf4240",
+      "numerator_hex": "0x1"
+    },
+    "uncertain_policy": "retain bracket and valid bounds; no exact fallback",
+    "worker_execution": "single-process logical workers; no physical network"
+  },
+  "projection": {
+    "original": {
+      "bytes": 4950,
+      "sha256": "fec92cc2c20b77f97f43fb6711954ea393fe44f51a79ecb8a776707f47969fe6"
+    },
+    "removed": [
+      "request_id",
+      "review_status"
+    ]
+  },
+  "runtime_required": {
+    "byteorder": "little",
+    "implementation": "cpython",
+    "mantissa_bits": 53,
+    "numpy_distribution": "2.3.5",
+    "python": "3.12.16",
+    "radix": 2
+  },
+  "schema": "hepta.interval-point.actual-root-review.v1",
+  "source_sha256": {
+    "adapter_binding": "be423dc3ade756431fa45008ca6cc5639bafb8739a2ed2ebb524e497c9bb010c",
+    "arithmetic": "a7a773cdc8b0fd52af189f4d9c539eff9a7b3c64967684810d666dd358f71483",
+    "operator": "fd5ffcced949ed7081d5ce7a8d67e5e6c1d1a3df8894eeba7f3fe7bb9aeac2ee",
+    "operator_helpers": "64ca23e486dfe3ab7c3f23d34f7324a830064b22beb50149d6af1ea61bdc601c",
+    "parent_binding": "5fbbe94d91db50974ac4366c4d415d90aa7e0102114a0fb734b7897d6c1c2a5b",
+    "point": "d244566179d80e67c8779a083d78dabeff091b484aa6f2634a59996bebd27f71",
+    "runner": "b35c2543a70f4231f036d6425c0f873604be410caee9750e349609031b13ff49",
+    "solver": "371f816fc208ad0def7e7479f0fb0772db462577f85f25c8e1aff305bbed535a"
+  }
+}

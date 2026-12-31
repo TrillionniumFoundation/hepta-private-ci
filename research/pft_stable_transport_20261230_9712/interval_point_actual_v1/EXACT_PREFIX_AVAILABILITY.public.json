@@ -1,0 +1,37 @@
+{
+  "all_query_records_read": 62,
+  "all_response_records_read": 248,
+  "first_prefix_meeting_1e_minus_6": null,
+  "matched_accuracy_comparison_available": false,
+  "old_solver_rerun": false,
+  "per_record_fields": {
+    "queries": [
+      "bytes_per_recipient",
+      "recipients",
+      "round",
+      "sha256",
+      "u"
+    ],
+    "received_responses": [
+      "bytes",
+      "sha256"
+    ],
+    "responses": [
+      "bytes",
+      "round",
+      "sha256",
+      "u",
+      "worker"
+    ]
+  },
+  "per_round_LB_UB_stored": false,
+  "per_round_cumulative_arithmetic_stored": false,
+  "per_round_time_stored": false,
+  "reason": "Only final enclosure and final aggregate work are stored; per-query u/bytes/SHA and per-response bytes/SHA do not identify the first target-gap prefix. No bounds, work or timing were reconstructed.",
+  "schema": "hepta.exact-point.prefix-availability.v1",
+  "solver_trace_equals_core_trace": true,
+  "source": {
+    "bytes": 262563,
+    "sha256": "0b914963ccb62d1e81eaa81b1d3570b9b57383b6d6406fe7453752bbc6f16acc"
+  }
+}
