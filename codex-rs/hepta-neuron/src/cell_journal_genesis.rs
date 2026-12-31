@@ -9,10 +9,24 @@ use crate::TemporalTraceConfigV2;
 
 const GENESIS_MAGIC: &[u8; 8] = b"HPTACG01";
 
+pub(super) enum GenesisReceiptV1 {
+    TemporalSplit(CellTemporalSplitReceiptV1),
+    HcsnReadout(crate::CellHcsnReadoutReceiptV1),
+}
+
+impl GenesisReceiptV1 {
+    pub(super) fn identity(&self) -> Digest32 {
+        match self {
+            Self::TemporalSplit(receipt) => receipt.genesis_digest,
+            Self::HcsnReadout(receipt) => receipt.genesis_digest,
+        }
+    }
+}
+
 pub(super) struct JournalGenesis<K: CellKernelV1> {
     pub(super) payload: Vec<u8>,
     pub(super) checkpoints: Vec<K::Checkpoint>,
-    pub(super) receipt: CellTemporalSplitReceiptV1,
+    pub(super) receipt: GenesisReceiptV1,
 }
 
 pub(super) fn header<K: CellKernelV1>(
@@ -52,7 +66,7 @@ impl JournalGenesis<TemporalTraceConfigV2> {
         Ok(Self {
             payload: genesis.payload.clone(),
             checkpoints: decoded.checkpoints,
-            receipt,
+            receipt: GenesisReceiptV1::TemporalSplit(receipt),
         })
     }
 }
@@ -205,9 +219,9 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
         {
             return Err(CellExecutionError::CommitUncertain);
         }
-        self.genesis
-            .as_ref()
-            .map(|g| g.receipt.clone())
-            .ok_or(CellExecutionError::OperationConflict)
+        match self.genesis.as_ref().map(|g| &g.receipt) {
+            Some(GenesisReceiptV1::TemporalSplit(receipt)) => Ok(receipt.clone()),
+            Some(GenesisReceiptV1::HcsnReadout(_)) | None => Err(CellExecutionError::OperationConflict),
+        }
     }
 }

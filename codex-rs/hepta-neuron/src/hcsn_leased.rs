@@ -23,6 +23,8 @@ mod checkpoint;
 mod math;
 #[path = "hcsn_leased_model.rs"]
 mod model;
+#[path = "hcsn_leased_readout_state.rs"]
+mod readout_state;
 pub use checkpoint::HcsnLeasedCheckpointV1;
 pub use math::HcsnLeasedStateV1;
 pub use math::HcsnLeasedStepV1;
