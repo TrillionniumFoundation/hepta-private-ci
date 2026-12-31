@@ -301,8 +301,8 @@ def environment():
             "Actual 192-MiB address-space limit")
     require(resource.getrlimit(resource.RLIMIT_CPU) == (45, 50),
             "Actual CPU limits")
-    require(resource.getrlimit(resource.RLIMIT_FSIZE) == (16 << 20, 16 << 20),
-            "Actual file limit")
+    require(resource.getrlimit(resource.RLIMIT_FSIZE) == (4 << 20, 4 << 20),
+            "Actual formal-profile 4-MiB file limit")
     libc = ctypes.CDLL(None)
     libc.fegetround.restype = ctypes.c_int
     require(libc.fegetround() == 0, "FE_TONEAREST")
