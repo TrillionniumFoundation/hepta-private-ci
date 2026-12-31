@@ -1049,7 +1049,15 @@ class MatrixTests(unittest.TestCase):
         self.assertIn("--native-elf-naming source/hia/native_elf_naming.selection.json", source)
         self.assertIn("--native-elf-shared source/hia/native_elf_shared.selection.json", source)
         self.assertIn("--native-source-layout source/hia/native_source_layout.selection.json", source)
-        aggregate = source.split("  native:\n", 1)[1]
+        consumers, aggregate = source.split("  native:\n", 1)
+        for section, expected in (
+                (consumers, ["--native-fd-link-receipt", "source/hia/native_fd_link_receipt.selection.json"]),
+                (aggregate, ["--native-fd-link-receipt"])):
+            with self.subTest(fd_receipt_arguments=expected):
+                arguments = [line.strip().removesuffix("\\").split()
+                             for line in section.splitlines()
+                             if line.strip().startswith("--native-fd-link-receipt")]
+                self.assertEqual(arguments, [expected])
         self.assertIn("--native-source-producer", aggregate)
         self.assertIn("--native-archive", aggregate)
         self.assertIn("--native-elf-naming", aggregate)
