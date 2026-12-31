@@ -1,0 +1,12 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_event
+fn pair(x:i64,y:i64,a:i64,b:i64) -> (i64) effects(trap) entry(start)
+block start(x:i64,y:i64,a:i64,b:i64)
+  v:i64 = int.sub.checked(x,y)
+  w:i64 = int.sub.checked(a,b)
+  p:i64 = int.add.checked(v,w)
+  n:i64 = int.sub.checked(v,w)
+  r:i64 = int.mul.checked(p,p)
+  s:i64 = int.mul.checked(n,n)
+  t:i64 = int.sub.checked(r,s)
+  ret(t)
+end
