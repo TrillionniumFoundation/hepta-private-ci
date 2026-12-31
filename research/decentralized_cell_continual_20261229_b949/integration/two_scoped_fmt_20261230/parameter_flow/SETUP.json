@@ -1,0 +1,260 @@
+{
+  "base": "b33629dd4317cc12ca359cb4fa611385dc905b7d",
+  "changed_paths": [
+    "tools/hcsn/parameter_flow_20261230/model.py",
+    "tools/hcsn/parameter_flow_20261230/test_real_inputs.py"
+  ],
+  "commands": [
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "original_head_before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e83cc16ed923118efc3825891a1509e545c252919c0db682c282b5aaa1bc70d0",
+      "wall_seconds": 0.004002606001449749
+    },
+    {
+      "args": [
+        "git",
+        "-c",
+        "http.sslVerify=true",
+        "fetch",
+        "--no-tags",
+        "--no-write-fetch-head",
+        "origin",
+        "refs/heads/fix/hcsn-real-input-20261230-b949"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "fetch",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 23.283325850992696
+    },
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "b0d0a40e65fd3ad8640fbdf51b5cc0b180e2e45b^{commit}"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "head_identity",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7d1348414b061eb6c6977af5a72eaeb5b9b348e77f663cc14d3570ae17037b74",
+      "wall_seconds": 0.002061449980828911
+    },
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "b33629dd4317cc12ca359cb4fa611385dc905b7d^{commit}"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "base_identity",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "01d99c1b40b59ab97d5e94d2fd22f3b691c14b203953b9c36a68fd044bfe5e50",
+      "wall_seconds": 0.0010995589836966246
+    },
+    {
+      "args": [
+        "git",
+        "rev-list",
+        "--parents",
+        "-n",
+        "1",
+        "b0d0a40e65fd3ad8640fbdf51b5cc0b180e2e45b"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "head_parent",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6a13808fc0cd32eec14ca6b6ec1bb227b04211e4b34efccb39bafe9e464eb4d6",
+      "wall_seconds": 0.0012478870048653334
+    },
+    {
+      "args": [
+        "git",
+        "diff",
+        "--name-only",
+        "--no-renames",
+        "b33629dd4317cc12ca359cb4fa611385dc905b7d",
+        "b0d0a40e65fd3ad8640fbdf51b5cc0b180e2e45b",
+        "--"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "changed_paths",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "106a46c3958a509a28761ee5403862eab46b2d38a2f3eb9ba0d6aeb75f5df40a",
+      "wall_seconds": 0.0015300860104616731
+    },
+    {
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--name-only",
+        "b0d0a40e65fd3ad8640fbdf51b5cc0b180e2e45b",
+        "--",
+        "AGENTS.md",
+        "tools/AGENTS.md",
+        "tools/hcsn/AGENTS.md",
+        "tools/hcsn/parameter_flow_20261230/AGENTS.md",
+        "scripts/AGENTS.md",
+        "codex-rs/AGENTS.md"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "instruction_paths",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "954ec5dad7eaf581ad4bfa090369b244ac0120b43722ef2efff5ba89fc52046f",
+      "wall_seconds": 0.0013506700051948428
+    },
+    {
+      "args": [
+        "git",
+        "show",
+        "b0d0a40e65fd3ad8640fbdf51b5cc0b180e2e45b:AGENTS.md"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "instruction_0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "wall_seconds": 0.0022779660066589713
+    },
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "b0d0a40e65fd3ad8640fbdf51b5cc0b180e2e45b:tools/hcsn/parameter_flow_20261230/model.py"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "blob_0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "71d01fba41019f1462f9135dbea2e50ffc4b1ce657ecb129e969c1e360261db6",
+      "wall_seconds": 0.0008756500028539449
+    },
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "b0d0a40e65fd3ad8640fbdf51b5cc0b180e2e45b:tools/hcsn/parameter_flow_20261230/test_real_inputs.py"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "blob_1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "04d16b6adbe15f4e01d302b01c96565b91396815ff25f9b6bffb054289d8b199",
+      "wall_seconds": 0.0008298440079670399
+    },
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "b0d0a40e65fd3ad8640fbdf51b5cc0b180e2e45b:justfile"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "blob_2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8b4304ff52cf2cd129149c5cab9d7cfb1cff4b585b81a3d900373300079048bb",
+      "wall_seconds": 0.0007367789803538471
+    },
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "b0d0a40e65fd3ad8640fbdf51b5cc0b180e2e45b:scripts/format.py"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "blob_3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "41f5f8787873d66fb17e5aba827b2b84ace0a05ab2f8279b3e68ac4566646e90",
+      "wall_seconds": 0.0009286490094382316
+    },
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "b0d0a40e65fd3ad8640fbdf51b5cc0b180e2e45b:scripts/just-shell.py"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "blob_4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f21af16e3b37bc28ef17c32ca870d07dbc3c65a5b3d2d085d2cbc6b5c66bf0bc",
+      "wall_seconds": 0.0009324460115749389
+    },
+    {
+      "args": [
+        "git",
+        "worktree",
+        "add",
+        "--detach",
+        "--no-checkout",
+        "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1",
+        "b0d0a40e65fd3ad8640fbdf51b5cc0b180e2e45b"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "worktree_add",
+      "stderr_sha256": "1d5c71b55ef941567a41de98207be5c2f6c7bc4a53af0935293ed9cc19cf976a",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.0017407289997208863
+    },
+    {
+      "args": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "cwd": "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "sparse_checkout",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.0011826749832835048
+    },
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "worktree_head",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7d1348414b061eb6c6977af5a72eaeb5b9b348e77f663cc14d3570ae17037b74",
+      "wall_seconds": 0.000686996994772926
+    }
+  ],
+  "error": "[Errno 2] No such file or directory: '/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1/AGENTS.md'",
+  "error_type": "FileNotFoundError",
+  "evidence": "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1-evidence",
+  "format_executed": false,
+  "head": "b0d0a40e65fd3ad8640fbdf51b5cc0b180e2e45b",
+  "instruction_paths": [
+    "AGENTS.md"
+  ],
+  "original_head_before": "dd0d046de9ec30a6dbf89d0e2887c33fd618ef69",
+  "repo": "/home/qian-qi/hepta-decentralized-b949-20261229",
+  "schema": "hepta.parameter-flow.format-setup.v1",
+  "scientific_execution": false,
+  "status": "SETUP_FAILED",
+  "tests_reexecuted": false,
+  "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 49, in <module>\n    raw=(work/path).read_bytes()\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 778, in read_bytes\n    with self.open(mode='rb', buffering=0) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 772, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1/AGENTS.md'\n",
+  "worktree": "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1"
+}
