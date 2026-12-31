@@ -1,0 +1,55 @@
+{
+  "schema": "wsp-runtime-attribution-reader-execution-v1",
+  "scope": "Pure reader tests and retained-artifact consistency, not native runtime or scheduler experiment",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "test_existing_phase_edges",
+    "-v"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.18618124699969485,
+  "tests_run": 11,
+  "skipped": 0,
+  "source_before": {
+    "analyze_existing_phase_edges.py": "99c9222beb1d845aca65cfb552cfacda367e8ea16fcd90c22a66000e03ac7c03",
+    "test_existing_phase_edges.py": "152a0af5106f8a800b29e99ee055084fbf79303f0ffa7a80dddc5faa15488ff5"
+  },
+  "source_after": {
+    "analyze_existing_phase_edges.py": "99c9222beb1d845aca65cfb552cfacda367e8ea16fcd90c22a66000e03ac7c03",
+    "test_existing_phase_edges.py": "152a0af5106f8a800b29e99ee055084fbf79303f0ffa7a80dddc5faa15488ff5"
+  },
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "ef8376e8e1dd2c09888be0eb52c014946e5381dfa7a6815fcda65149001944d1",
+  "retained_pages": 22,
+  "retained_selected_phase_edges": 87,
+  "largest_tails": [
+    {
+      "lane": "enabled",
+      "mode": "from-zero-pressure",
+      "page": 0,
+      "packet": null,
+      "phase": "cpu_wait",
+      "tail_ns": 95098574
+    },
+    {
+      "lane": "enabled",
+      "mode": "attack-free-baseline",
+      "page": 6,
+      "packet": 0,
+      "phase": "work",
+      "tail_ns": 78357927
+    }
+  ],
+  "prior_audited_artifacts_unchanged": {
+    "CONFIRMATION_DIAGNOSIS_ZH.md": true,
+    "confirmation_timeline.json": true,
+    "source_correspondence.json": true,
+    "extract_confirmation_timeline.py": true,
+    "extractor_validation.json": true
+  },
+  "new_pressure_run": false,
+  "runtime_source_modified": false,
+  "qualification_granted": false
+}
