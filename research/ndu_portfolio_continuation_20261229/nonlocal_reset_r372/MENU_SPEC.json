@@ -1,0 +1,262 @@
+{
+  "schema": "ndu.r372.nonlocal-reset.fixed-menu.v1",
+  "state": "SOURCE_ONLY_NOT_EXECUTED",
+  "nu": [
+    "1/2",
+    "1/2"
+  ],
+  "xi": [
+    "-1",
+    "1"
+  ],
+  "beta": "1",
+  "k_values": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "step_formula": "delta=4^(-k); sqrt_delta=2^(-k); risk_delta=delta",
+  "families": [
+    {
+      "id": "reset_zero",
+      "z": "0",
+      "lambdas": [
+        "7/16"
+      ],
+      "jumps": [
+        "4"
+      ],
+      "limit": "1/4",
+      "limit_u": "0"
+    },
+    {
+      "id": "reset_diffusion",
+      "z": "3/4",
+      "lambdas": [
+        "7/16"
+      ],
+      "jumps": [
+        "4"
+      ],
+      "limit": "1/16",
+      "limit_u": "-9/20"
+    },
+    {
+      "id": "local",
+      "z": "3/4",
+      "lambdas": [],
+      "jumps": [],
+      "limit": "-1/4",
+      "limit_u": "-3/5"
+    }
+  ],
+  "closed_cases": [
+    {
+      "id": "limit_reset_zero",
+      "z": [
+        "0"
+      ],
+      "lambdas": [
+        "7/16"
+      ],
+      "jumps": [
+        "4"
+      ],
+      "beta": "1",
+      "s": "3/4",
+      "value": "1/4",
+      "active": [
+        0
+      ]
+    },
+    {
+      "id": "limit_reset_diffusion",
+      "z": [
+        "3/4"
+      ],
+      "lambdas": [
+        "7/16"
+      ],
+      "jumps": [
+        "4"
+      ],
+      "beta": "1",
+      "s": "3/5",
+      "value": "1/16",
+      "active": [
+        0
+      ]
+    },
+    {
+      "id": "limit_local",
+      "z": [
+        "3/4"
+      ],
+      "lambdas": [],
+      "jumps": [],
+      "beta": "1",
+      "s": "4/5",
+      "value": "-1/4",
+      "active": []
+    },
+    {
+      "id": "tie_one",
+      "z": [
+        "0"
+      ],
+      "lambdas": [
+        "3/4"
+      ],
+      "jumps": [
+        "2"
+      ],
+      "beta": "1",
+      "s": "1/2",
+      "value": "1/2",
+      "active": [
+        0
+      ],
+      "ties": [
+        0
+      ]
+    },
+    {
+      "id": "negative_jump",
+      "z": [
+        "0"
+      ],
+      "lambdas": [
+        "3/4"
+      ],
+      "jumps": [
+        "-2"
+      ],
+      "beta": "1",
+      "s": "1/2",
+      "value": "-5/2",
+      "active": []
+    },
+    {
+      "id": "tie_group",
+      "z": [
+        "0"
+      ],
+      "lambdas": [
+        "1/4",
+        "1/2"
+      ],
+      "jumps": [
+        "2",
+        "2"
+      ],
+      "beta": "1",
+      "s": "1/2",
+      "value": "1/2",
+      "active": [
+        0,
+        1
+      ],
+      "ties": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "zero_payoff",
+      "z": [
+        "0"
+      ],
+      "lambdas": [
+        "7/16"
+      ],
+      "jumps": [
+        "0"
+      ],
+      "beta": "1",
+      "s": "1",
+      "value": "0",
+      "active": []
+    },
+    {
+      "id": "zero_beta",
+      "z": [
+        "3/4"
+      ],
+      "lambdas": [
+        "7/16"
+      ],
+      "jumps": [
+        "4"
+      ],
+      "beta": "0",
+      "s": "0",
+      "value": "7/4",
+      "active": []
+    },
+    {
+      "id": "irrational_active",
+      "z": [
+        "1"
+      ],
+      "lambdas": [
+        "1/4"
+      ],
+      "jumps": [
+        "3"
+      ],
+      "beta": "1",
+      "irrational": true,
+      "s_squared": "3/8",
+      "active": [
+        0
+      ]
+    }
+  ],
+  "solver_parameters": {
+    "root_bits": 80,
+    "sqrt_bits": 112,
+    "maximum_iterations": 512
+  },
+  "closed_sqrt_bits": 112,
+  "planned_work": {
+    "risk_calls": 36,
+    "closed_calls": 9,
+    "negative_contracts": 8,
+    "mathematical_checks": 516,
+    "solver_sqrt_enclosures": 72,
+    "closed_sqrt_enclosures": 6,
+    "closed_root_bisections": 0,
+    "native_model_training_calls": 0
+  },
+  "original_v2_solver": {
+    "bytes": 7557,
+    "sha256": "97ac934fe3d3b5e9e3f1b58a27cf881d312a710dc2d9995f1931448a6faedafc"
+  },
+  "negative_contracts": [
+    "nonpositive-regular-weight",
+    "nonzero-regular-mean",
+    "incorrect-regular-covariance",
+    "undeleted-zero-intensity",
+    "nonpositive-regular-mass",
+    "wrong-step-square-root",
+    "risk-clock-mismatch",
+    "zero-beta-in-positive-beta-profile"
+  ],
+  "finite_original_sign_exception": "reset_zero_k01 original value is positive; reset_zero k>=2 and reset_diffusion all k are negative. Their original jump optimum is negative in every reset row.",
+  "scope": {
+    "operator_consistency": true,
+    "external_finite_intensity_jumps": true,
+    "physical_hcsn_first_passage_qualified": false,
+    "global_neural_training_qualified": false,
+    "normal_provider_qualification_claimed": false
+  }
+}
