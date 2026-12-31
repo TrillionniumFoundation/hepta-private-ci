@@ -129,6 +129,8 @@ impl VerifiedSelfEvolutionSelectionV1 {
         Ok(())
     }
 
+    /// `now` is Unix microseconds, like every retained evaluation/selector
+    /// principal and signature; it is never the native dataset's millisecond time.
     /// Cached selection cannot outlive its evidence or a host trust rotation.
     /// This grants no model effect: consumers still need their final-use token.
     pub fn revalidate_current(
@@ -221,6 +223,9 @@ impl VerifiedSelfEvolutionRollbackV1 {
     }
 }
 
+/// Legacy same-domain admission: the dataset producer and all evaluation actors
+/// must already use the longitudinal Unix-microsecond clock. No signed field is
+/// converted. Native millisecond ledgers use the explicit dual-unit entrypoint.
 #[allow(clippy::too_many_arguments)]
 pub fn prepare_self_evolution_selection_v1(
     policy: &SelfEvolutionSelectionPolicyV1,
@@ -234,9 +239,42 @@ pub fn prepare_self_evolution_selection_v1(
     verifier: &LearningEvidenceVerifierV1,
     now: u64,
 ) -> Result<PreparedSelfEvolutionSelectionV1, SelfEvolutionSelectionError> {
+    prepare_self_evolution_selection_with_times_v1(
+        policy,
+        request,
+        evaluation_bundle,
+        metric_roles,
+        evaluation_evidence,
+        longitudinal_time,
+        dataset_receipt,
+        ledger_snapshot,
+        verifier,
+        now,
+        now,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn prepare_self_evolution_selection_with_times_v1(
+    policy: &SelfEvolutionSelectionPolicyV1,
+    request: SelfEvolutionSelectionRequestV1,
+    evaluation_bundle: IndependentEvaluationBundleV1,
+    metric_roles: Vec<MetricRoleContractV2>,
+    evaluation_evidence: &SignedEvaluationEvidenceV1,
+    longitudinal_time: &LongitudinalTimeEvidenceV1,
+    dataset_receipt: &DatasetSnapshotReceiptV3,
+    ledger_snapshot: &LedgerSnapshot,
+    verifier: &LearningEvidenceVerifierV1,
+    dataset_now: u64,
+    now: u64,
+) -> Result<PreparedSelfEvolutionSelectionV1, SelfEvolutionSelectionError> {
     validate_policy(policy)?;
     validate_request(policy, &request)?;
-    verify_dataset_snapshot_receipt_against_ledger_v3(dataset_receipt, ledger_snapshot, now)?;
+    verify_dataset_snapshot_receipt_against_ledger_v3(
+        dataset_receipt,
+        ledger_snapshot,
+        dataset_now,
+    )?;
     if dataset_receipt.snapshot.source_record_digests.len()
         < policy.minimum_dataset_records as usize
     {
@@ -369,6 +407,8 @@ pub fn selection_signing_payload_v1(
     Ok(bytes)
 }
 
+/// `now` uses the evaluation trust's Unix-microsecond domain, including every
+/// selector/evaluator/observer signature and principal lifetime.
 pub fn admit_self_evolution_selection_v1(
     prepared: PreparedSelfEvolutionSelectionV1,
     selector_evidence: &SignedLearningEvidenceV1,
@@ -421,6 +461,7 @@ pub fn rollback_signing_payload_v1(
     Ok(bytes)
 }
 
+/// `now` uses the selection's Unix-microsecond evaluation domain.
 pub fn admit_self_evolution_rollback_v1(
     selection: &VerifiedSelfEvolutionSelectionV1,
     regression_evidence_digest: Digest32,

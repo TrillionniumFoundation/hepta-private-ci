@@ -3,6 +3,9 @@
 //! The host supplies a trusted Unix-microsecond clock, preregistered duration
 //! policy, and current signer configuration. Signatures authenticate the
 //! observer's attestation, not empirical truth or reliable clocks by themselves.
+//! All participating principal lifetimes, signature issued_at/expires_at and
+//! scheduled revocations must use the same Unix-microsecond domain as windows.
+//! A native millisecond dataset keeps its own separate immutable time domain.
 use std::collections::BTreeSet;
 
 use crate::EvaluationClaimScopeV1;
