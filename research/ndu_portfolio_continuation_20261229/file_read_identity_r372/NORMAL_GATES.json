@@ -1,0 +1,83 @@
+{
+  "schema": "ndu.file-read-identity.normal-gates.source-only.v1",
+  "status": "UNRUN",
+  "dispatcher": "/root",
+  "base": "4aa4c1411d19313149cc4f67e4ec3a8383fe1ce8",
+  "scope": "codex-exec-server full normal crate tests",
+  "preconditions": [
+    "isolated checkout from fixed Git commit; no unobserved process writes",
+    "file_read.rs exact before and new sibling file absent",
+    "all final source pins equal SOURCE_MANIFEST",
+    "original Cargo.lock, Cargo.toml, justfile, scripts and nextest config retained; no feature/timeout/runner override"
+  ],
+  "working_directory": "<isolated-checkout>/codex-rs",
+  "stages": [
+    {
+      "id": "TEST",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-exec-server"
+      ],
+      "must_follow": null,
+      "gate": "original terminal exit0 + complete original stdout/stderr and JUnit; preserve all failures/skips"
+    },
+    {
+      "id": "FIX",
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-exec-server"
+      ],
+      "must_follow": "TEST",
+      "gate": "original terminal exit0; preserve complete diff and streams"
+    },
+    {
+      "id": "FMT",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "must_follow": "FIX",
+      "gate": "original terminal exit0; preserve complete diff and streams"
+    },
+    {
+      "id": "CAPTURE",
+      "argv": null,
+      "must_follow": "FMT",
+      "gate": "read back exact final two sources, manifest/lock/config and all gate evidence; no post-FIX/FMT test"
+    }
+  ],
+  "expected_new_tests": [
+    "file_read::tests::failed_old_read_keeps_reopened_handle",
+    "file_read::tests::failed_current_read_still_closes_its_handle"
+  ],
+  "test_fixture_bounds": {
+    "blocking_workers": 1,
+    "phase_timeout_seconds": 5,
+    "blocking_release_timeout_seconds": 5,
+    "temporary_files_per_test_max": 2,
+    "read_lengths": [
+      1,
+      4
+    ]
+  },
+  "normal_nextest": {
+    "profile": "local",
+    "inherits": "default",
+    "slow_timeout_period_seconds": 30,
+    "terminate_after": 2,
+    "retries": 1,
+    "unchanged": true
+  },
+  "no_dependency_changes": true,
+  "no_cargo_test_direct": true,
+  "no_hidden_filters": true,
+  "no_timeout_change": true,
+  "H": 0,
+  "Rust_compile": 0,
+  "Rust_tests": 0,
+  "ordinary_refs": 0
+}
