@@ -1,0 +1,33 @@
+{
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"from pathlib import Path\\nimport hashlib,json,sys\\nroot=Path('/Users/qianqi/hepta-decentral-ed6d-publish/joint-target-geometry-ed6d-v1')\\nroot.mkdir(exist_ok=False);(root/'source').mkdir()\\nrows=json.loads(sys.stdin.read());receipts=[]\\nfor a in rows:\\n b=a['content'].encode('utf-8')\\n digest=hashlib.sha256(b).hexdigest()\\n assert a['sha256'] is None or digest==a['sha256']\\n blob=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\\\\\\\\0'+b).hexdigest()\\n assert blob==a['sha'],(a['name'],blob,a['sha'])\\n p=root/'source'/a['name'];p.write_bytes(b)\\n receipts.append({'path':'source/'+a['name'],'bytes':len(b),'sha256':digest,'git_blob':blob,'github_url':a['display_url']})\\n(root/'SOURCE_TRANSFER_01.json').write_text(json.dumps(receipts,indent=2)+'\\\\\\\\n')\\nprint(json.dumps({'root':str(root),'written':len(receipts),'bytes':sum(x['bytes'] for x in receipts)}))\\n\"\n    ],\n    \"created_unix_ms\": 1798735597710,\n    \"cwd\": \"/Users/qianqi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"mac\",\n    \"id\": \"1a2ccff108e-13a23-512b\",\n    \"idempotency_key\": \"joint-target-geometry-source-transfer-01-ed6d-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2ccff108e-13a23-512b\",\n    \"request_digest\": \"f5e1624147c08ec8c5d21c015669910221607501f78756af4998967e5f87eaee\",\n    \"request_fingerprint\": 17717550441568440008,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2ccff108e-13a23-512b\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 56992,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a2ccff108e-13a23-512b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2ccff108e-13a23-512b\",\n  \"stderr\": {\n    \"bytes_hex\": \"54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520223c737472696e673e222c206c696e652031312c20696e203c6d6f64756c653e0a417373657274696f6e4572726f723a20282776617269616e63655f636f72652e7079272c202766666165326665396336396662393362616530623166383331653631613438353165653562356234272c20276138643238633261613561616133363237326634616163666461636439623161306663353533616227290a\",\n    \"eof\": true,\n    \"next_offset\": 200,\n    \"offset\": 0,\n    \"size\": 200,\n    \"text\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 11, in <module>\\nAssertionError: ('variance_core.py', 'ffae2fe9c69fb93bae0b1f831e61a4851ee5b5b4', 'a8d28c2aa5aaa36272f4aacfdacd9b1a0fc553ab')\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798735598309,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a2ccff108e-13a23-512b\",\n  \"launch_nonce\": \"5923c0a85b665dc969c09c43e898f2a6\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 200,\n      \"stored\": 200\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "explanation": "Receiver's first Git object framing used a literal backslash-zero instead of a NUL byte; SHA256 source check passed, Git blob check failed before any source file write. Repaired framing below; no scientific code was run."
+}

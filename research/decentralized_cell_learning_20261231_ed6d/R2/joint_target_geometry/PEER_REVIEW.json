@@ -1,0 +1,19 @@
+{
+  "schema": "joint-target-geometry-peer-review-v1",
+  "reviewer_agent": "/root/weight_editing_research",
+  "review_kind": "same-team read-only formulas; no new execution or external-operator evidence",
+  "findings": "Jacobian determinant, inverse coordinates, coupled Fano bound and cycle-to-rate bound checked correct. Uniform derivative consequences valid under the same covered interval and strictly positive mean.",
+  "conditions_requested": [
+    "r_star>0 and q_star>0",
+    "normalized target in selected monotone branch image",
+    "E_C is absolute error",
+    "encoded clock nonnegative or use its absolute value",
+    "mean midpoint positive and enclosure applies to encoded c",
+    "h fixed exactly",
+    "uniform denominator lower bound; pointwise s>0 is insufficient for a uniform h=0 bound",
+    "all uniform source bounds cover the same interval"
+  ],
+  "conditions_applied": true,
+  "additional_author_clarification": "Global uniqueness necessity is proved only for connected I times a fixed nonzero-width clock open interval; not for singleton or c-dependent clocks.",
+  "document_sha256": "72abf01e062877399cc689404bf1d120442b3fb4ea65339772cc51e608ec1fa9"
+}

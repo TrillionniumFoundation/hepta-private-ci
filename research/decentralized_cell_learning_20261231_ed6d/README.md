@@ -1,3 +1,20 @@
+# R2 completed research and engineering update
+
+The current [Chinese audit](Hepta_Decentralized_Learning_Audit_20261231_ZH.md) and [R2 status](R2/CURRENT_STATUS.json) distinguish actual source changes, executed tests, saved-result review and open system goals. The older sections below remain a record of their original stages.
+
+- [Participant scaling](R2/participant_scaling/PARTICIPANT_SCALING_THEOREM_ZH.md): conditional Gaussian information/risk proof and 18 exact arithmetic controls. More independent informative observations can reduce a specified Bayesian risk; more copies or Cell names do not supply information.
+- [Moving Circuit targets](R2/circuit_audit/MOVING_TARGET_TRACKING_ZH.md): complete transient and asymptotic bounds with separate message age, parameter age and full-map drift; exact finite controls and a separate mathematical review.
+- [Selective action feedback](R2/masked_value/METHOD_ZH.md): masked per-action sufficient statistics, exact shard merge and missing-versus-zero controls. No real-policy benefit is claimed.
+- [Joint rate/Fano geometry](R2/joint_target_geometry/JOINT_TARGET_GEOMETRY_ZH.md): Jacobian, branchwise exact inverse and reachable image, safe rational inner domain, encoded-point error propagation; 11 exact controls and rechecks of two saved domains/two saved points.
+- [Actual Newton completion](R2/newton_completion/README_ZH.md): PR #8910, fixed F64/F32 two-point run, 18 execution checks, 31 independent saved-run checks; all 42 remote objects read back. Complete science is on its own published branch, not duplicated as a new run here.
+- MCP projection PR #8909 passed 43 native tests. Same-owner HTTP integration and historical-parameter query are separate ongoing changes and are not predeclared as passed.
+- Cell operation provenance PR #8907 and ordinary scorer provenance PR #8908 retain exact native tests and final source identities. Chain C29 source/metadata pair is published with 287 functional controls and scoped Clippy; production remains disabled.
+- [CI raw readback](R2/ci_readback/STATUS_ZH.md) retains actual successful source-head execution and the distinct merge-base identity rejection; queued/skipped work is not a pass.
+
+[Publication manifest](R2/AUDIT_UPDATE_MANIFEST.json) binds every file in this update. [Evidence locations](R2/EVIDENCE_LOCATIONS.json) links full original archives kept in Library and their published source. Current complete Hepta inventory is the fixed 8bf tree; a later moving-main identity is separately recorded without claiming its contents were all audited.
+
+## Earlier delivery record
+
 # Decentralized Cell Learning: audit and execution evidence
 
 The main [Chinese audit](Hepta_Decentralized_Learning_Audit_20261231_ZH.md) connects the repository findings, mathematical scope, native fixes and all measured outcomes. [AUDIT_STATE.json](AUDIT_STATE.json) separates completed local verification from remaining system goals.

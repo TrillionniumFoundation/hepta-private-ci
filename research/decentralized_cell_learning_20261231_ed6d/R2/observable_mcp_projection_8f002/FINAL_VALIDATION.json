@@ -1,0 +1,60 @@
+{
+  "base": "8f002e40209b849d55f56a33a35f3e006a63bf70",
+  "repository": "/home/qian-qi/work/hepta-observable-mcp-8f002-ed6d/verified-worktree",
+  "steps": [
+    {
+      "step": "just_test_002",
+      "exit_code": 0,
+      "wall_seconds": 381.8132805789937,
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-codex-adapter"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-observable-mcp-8f002-ed6d/verified-worktree/codex-rs"
+    },
+    {
+      "step": "just_fix",
+      "exit_code": 0,
+      "wall_seconds": 186.11851328099146,
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-codex-adapter"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-observable-mcp-8f002-ed6d/verified-worktree/codex-rs"
+    },
+    {
+      "step": "just_fmt",
+      "exit_code": 0,
+      "wall_seconds": 1.2778214939753525,
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-observable-mcp-8f002-ed6d/verified-worktree/codex-rs"
+    }
+  ],
+  "files": [
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/lib.rs",
+      "bytes": 28437,
+      "sha256": "2f251be89749b3c009b88c223b45725c00a677e986e4a26aa686ec667636f8d0"
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/observable_mcp.rs",
+      "bytes": 8974,
+      "sha256": "48b7f2e29549f7ebabdf4d44fc6d79729285ceb0287348b9e7c51d7d200058cc"
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/observable_mcp_tests.rs",
+      "bytes": 12132,
+      "sha256": "c1d80b811cf6f996d1d18dbb65c8e432688a1801f5257c4614280809165b9216"
+    }
+  ],
+  "host_wiring": false,
+  "prior_test_attempt": "just_test.log:101 dependency /tmp quota failure, retained",
+  "TMPDIR": "/home/qian-qi/work/hepta-observable-mcp-8f002-ed6d/build-tmp"
+}

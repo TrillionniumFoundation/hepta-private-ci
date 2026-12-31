@@ -1,0 +1,139 @@
+{
+  "started_utc": "2026-12-31T16:08:24.580450+00:00",
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "branch": "feature/chain-native-cluster-review-20261227-f83",
+  "expected_parent": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+  "source": "3a73a665400a33dfbb79c9168b548c4dbb6cc405",
+  "metadata": "f47dd87a23cb8ab9793c5afcb94f21e2d468a70f",
+  "source_tree": "145addba39e0c1cdfda6fd4b250992facba7da62",
+  "metadata_tree": "6b477441670820c5623ecda432df8595e67f5286",
+  "preparation_sha256": "e4f95e7fec6dd410892167c7d1ce03c05a3061721b3daa2c3f9f661da99f458c",
+  "pre_push_guard_sha256": "8506980b93f35f1dabb61034e58de50fee6def793c1a3f3b2f00ccfe8624c541",
+  "original_api_failure_retained": "/Users/qianqi/hepta-decentral-ed6d-publish/chain-c29-exact-pair-v1.json",
+  "force": false,
+  "stages": [
+    {
+      "name": "native-push-recheck-source",
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "--git-dir=/Users/qianqi/hepta-decentral-ed6d-publish/chain-c29-exact-pair-v1/native-objects.git",
+        "cat-file",
+        "commit",
+        "3a73a665400a33dfbb79c9168b548c4dbb6cc405"
+      ],
+      "exit": 0,
+      "seconds": 0.03034725000000002,
+      "stdout_sha256": "a2094c5ec55a6a55335dfd7c864e549e2f18571271c2fb146a7832ce66370b5c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native-push-recheck-metadata",
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "--git-dir=/Users/qianqi/hepta-decentral-ed6d-publish/chain-c29-exact-pair-v1/native-objects.git",
+        "cat-file",
+        "commit",
+        "f47dd87a23cb8ab9793c5afcb94f21e2d468a70f"
+      ],
+      "exit": 0,
+      "seconds": 0.02126283399999998,
+      "stdout_sha256": "d192723973899105b5c6a276b38764b9cf3ad634ab07b584f18587c3d2273985",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native-push-ancestry",
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "--git-dir=/Users/qianqi/hepta-decentral-ed6d-publish/chain-c29-exact-pair-v1/native-objects.git",
+        "merge-base",
+        "--is-ancestor",
+        "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+        "f47dd87a23cb8ab9793c5afcb94f21e2d468a70f"
+      ],
+      "exit": 0,
+      "seconds": 0.029492040999999997,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native-push-ref-before",
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "--git-dir=/Users/qianqi/hepta-decentral-ed6d-publish/chain-c29-exact-pair-v1/native-objects.git",
+        "ls-remote",
+        "--exit-code",
+        "origin",
+        "refs/heads/feature/chain-native-cluster-review-20261227-f83"
+      ],
+      "exit": 0,
+      "seconds": 6.266157,
+      "stdout_sha256": "01db7f32c2a65235356d538206baec349d22e00b7817d4ebb4ab1deed0f83e10",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native-exact-ff-push",
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/Users/qianqi/hepta-decentral-ed6d-publish/chain-c29-exact-pair-v1/native-objects.git/hooks",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "--git-dir=/Users/qianqi/hepta-decentral-ed6d-publish/chain-c29-exact-pair-v1/native-objects.git",
+        "push",
+        "--porcelain",
+        "--no-follow-tags",
+        "origin",
+        "f47dd87a23cb8ab9793c5afcb94f21e2d468a70f:refs/heads/feature/chain-native-cluster-review-20261227-f83"
+      ],
+      "exit": 0,
+      "seconds": 65.296836959,
+      "stdout_sha256": "93ceedd0448ed50c36f7f92bceda89d4f3014f5b0186be5e39493f1f3acda083",
+      "stderr_sha256": "f597c4d40e7ad8f2f9f982f6c178aaf918e01ede30856ade7a6983cd6e6d7946"
+    },
+    {
+      "name": "native-push-ref-after",
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "--git-dir=/Users/qianqi/hepta-decentral-ed6d-publish/chain-c29-exact-pair-v1/native-objects.git",
+        "ls-remote",
+        "--exit-code",
+        "origin",
+        "refs/heads/feature/chain-native-cluster-review-20261227-f83"
+      ],
+      "exit": 0,
+      "seconds": 14.179519374999998,
+      "stdout_sha256": "74f2feebbc34e46ecf777ce819872ff33d588f13b974a566c99ec8918747aa7f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "remote_update_attempted": true,
+  "push_exit": 0,
+  "status": "PUBLISHED_EXACT_FAST_FORWARD",
+  "remote_head": "f47dd87a23cb8ab9793c5afcb94f21e2d468a70f",
+  "completed_utc": "2026-12-31T16:09:50.442383+00:00",
+  "raw_commit_identity_preserved": true,
+  "source_qualification": "PASS_STRUCTURAL_CURRENT_SOURCE_HOLD_NO_GO",
+  "production_activation": false
+}
