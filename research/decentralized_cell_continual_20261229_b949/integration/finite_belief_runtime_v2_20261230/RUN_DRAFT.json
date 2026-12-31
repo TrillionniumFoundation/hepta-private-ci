@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.finite-belief.runtime-run.v1",
+  "run_admitted": false,
+  "review_status": "PENDING_ROOT_FINAL_RUN_REVIEW",
+  "run_id": "finite-belief-v2-f6e3-b949-20261230-r1",
+  "root": "/home/qian-qi/hepta-decentralized-b949-20261229/research/decentralized_cell_continual_20261229_b949/integration/finite_belief_runtime_v2_20261230",
+  "host": "rog",
+  "execution_channel": "HeptaRuntime operator host; no assistant-local scientific execution",
+  "original_source_commit": "f6e3c9529bd8f1e450b5b7be42dfb9327211b1cc",
+  "source_integrated_commit": "71231af427613920a21bb38c3706fa1266bf5830",
+  "archive_sha256": "4999ab087c4801469df363dba0666cd872550891d16fa20a2760bd2857ccf359",
+  "freeze_sha256": "2b1a24363ef39d49be046b4e9a3e0388d740b3a8e0aa361f1109e16d32bce201",
+  "transport_manifest_sha256": "8f15f7455e9bc1d1e65f65f2cf1dd2f5b41f92ab583120b2fbf4ae9930e6ace9",
+  "allowlist_sha256": "d37d95ec97fd55c94de9d9e9831388cfe112b25fb0ddaa65ba7b28120bb49b2a",
+  "transport_sources": {
+    "finite_runtime_common.py": "08a1957d90cb52596d18b07a54e34259066d0a621757bc7ebbf6ecdb99955114",
+    "finite_runtime_guard.py": "f1dab876210b42fedb5a4adcd3686faa938c32a67bf4408fa65f50380561176e"
+  },
+  "interpreter": {
+    "entry": "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python",
+    "actual": "/usr/bin/python3.14",
+    "version": "3.14.4",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "scientific_argv": [
+    "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python",
+    "-I",
+    "-B",
+    "/home/qian-qi/hepta-decentralized-b949-20261229/research/decentralized_cell_continual_20261229_b949/integration/finite_belief_runtime_v2_20261230/source/science_repo/exact_finite_belief_qualification_v1/qualify_belief.py",
+    "--output",
+    "/home/qian-qi/hepta-decentralized-b949-20261229/research/decentralized_cell_continual_20261229_b949/integration/finite_belief_runtime_v2_20261230/science-output-r1",
+    "--source-freeze",
+    "/home/qian-qi/hepta-decentralized-b949-20261229/research/decentralized_cell_continual_20261229_b949/integration/finite_belief_runtime_v2_20261230/source/SOURCE_FREEZE_V2.json",
+    "--freeze-sha256",
+    "2b1a24363ef39d49be046b4e9a3e0388d740b3a8e0aa361f1109e16d32bce201"
+  ],
+  "scientific_environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8"
+  },
+  "scientific_limits": {
+    "affinity_count": 1,
+    "address_space_soft_hard_bytes": [
+      268435456,
+      268435456
+    ],
+    "cpu_soft_hard_seconds": [
+      60,
+      65
+    ],
+    "file_size_soft_hard_bytes": [
+      2097152,
+      2097152
+    ],
+    "internal_seconds": 60
+  },
+  "whole_tree_seconds": 90,
+  "provider_outer_budget_seconds": 120,
+  "runtime_timeout_seconds": 110,
+  "native_termination_grace_seconds": 8,
+  "outer_runtime_limits": {
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10
+  },
+  "runtime_idempotency_key": "b949-finite-v2-scientific-28case-20261230-r1",
+  "fixed_scientific_contract": {
+    "update_calls_on_complete": 28,
+    "integer_reference_cases_on_complete": 8,
+    "expected_rejections": 20,
+    "extra_P07_update_calls": 0,
+    "candidate_retry_allowed": false,
+    "cases_may_be_changed": false,
+    "physical_cost": null
+  },
+  "actual_before_activation": {
+    "qualification_runs": 0,
+    "update_calls": 0,
+    "integer_reference_cases": 0
+  },
+  "qualification_output_limits": {
+    "normal_literal_names": 111,
+    "all_allowed_literal_names": 141,
+    "maximum_files": 128,
+    "maximum_file_bytes": 2097152,
+    "maximum_total_bytes_including_manifest": 33554432
+  },
+  "transport_retention": {
+    "source_members": 47,
+    "source_originals": 43,
+    "metadata_outputs": 4,
+    "original_output_zip": "SCIENCE_OUTPUT_ORIGINALS.zip",
+    "zip_maximum_bytes": 33619968,
+    "zip_bound_includes_container_overhead": true,
+    "original_stdout": "RAW_STDOUT.log",
+    "original_stderr": "RAW_STDERR.log",
+    "no_original_output_overwrite": true,
+    "all_scientific_output_files_retained_in_place_on_failure": true
+  },
+  "required_acceptance": [
+    "Actual original Runtime job exit0 and output_complete/output_durable",
+    "Original child exit0",
+    "Exact unchanged 47 staged files before and after",
+    "QUALIFICATION.passed true and TERMINAL_GATE.passed true",
+    "Complete inclusive ARTIFACT_MANIFEST matches every retained original",
+    "Exact normal 111-file roster; no RETENTION_FAILURE",
+    "ZIP CRC and all member identities match the original output bytes",
+    "Supervisor post-archive and post-report monotonic checks below 90 seconds",
+    "Independent readback of original output and source identities"
+  ],
+  "timing_scope": "90s monotonic guard begins at Python guard module START; Runtime starts TERM at110s and its reviewed8s grace reaches KILL at118s nominally. OS scheduling and terminal publication are observed separately; no zero-latency hard realtime claim.",
+  "preflight_evidence": {
+    "environment_job": "1a2c9ae5c12-13a23-7b",
+    "source_staging_job": "1a2c9afc059-13a23-86",
+    "source_staging_readback_sha256": "dde7e2526eda025526fe4c9342ec6803d0b143d87f697f8c62178e81a458c6c2",
+    "environment_readback_sha256": "46eec3a17fa6070ea8acab0713ef0e7b3dbd538afa41547e498b671798eb14de",
+    "group90_control_job": "1a2c9b6ed72-13a23-d5",
+    "group90_observed_alarm_elapsed_seconds": 90.00010350800585,
+    "group90_exit_code": -9,
+    "outer_control_job": "1a2c9b70220-13a23-d6",
+    "outer_exit_code": 124,
+    "outer_timed_out": true,
+    "outer_created_to_terminal_recorded_timestamp_difference_seconds": 118.757,
+    "survivor_check_job": "1a2c9b9c3aa-13a23-fe",
+    "all_six_original_processes_absent": true,
+    "original_runtime_runner_sha256": "0af32c1592056e9e8eae1ad6b6a20e78dfd5d44fd22a35cc0fa53fedc736710f",
+    "original_runtime_runner_bytes": 47411
+  }
+}

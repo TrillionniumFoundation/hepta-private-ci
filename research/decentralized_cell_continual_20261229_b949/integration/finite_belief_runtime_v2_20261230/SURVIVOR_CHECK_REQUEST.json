@@ -1,0 +1,16 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport os,json,time,hashlib\nroot=Path(\"/home/qian-qi/hepta-decentralized-b949-20261229/research/decentralized_cell_continual_20261229_b949/integration/finite_belief_runtime_v2_20261230\")\nboot=Path('/proc/sys/kernel/random/boot_id').read_text().strip()\nexpected=[(3088075,'17266993'),(3088078,'17266998'),(3088079,'17266999'),(3088104,'17267519'),(3088107,'17267523'),(3088108,'17267524')]\nrows=[]\nfor pid,ticks in expected:\n try:\n  parts=Path(f'/proc/{pid}/stat').read_text().rsplit(')',1)[1].split(); same=boot=='69c5abfe-76b9-49a0-8802-2aa64b936aa4' and parts[19]==ticks\n  rows.append({'pid':pid,'expected_start_ticks':ticks,'present':True,'actual_start_ticks':parts[19],'state':parts[0],'original_identity_matches':same,'original_running':same and parts[0] not in ('Z','X')})\n except FileNotFoundError:\n  rows.append({'pid':pid,'expected_start_ticks':ticks,'present':False,'original_running':False})\nhelpers={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (root/'transport').glob('*.py')}\nrecord={'schema':'hepta.finite-belief.supervision-post-control-check.v1','boot_id':boot,'observed_unix_ns':time.time_ns(),'observed_monotonic':time.monotonic(),'processes':rows,'all_original_processes_not_running':all(not r['original_running'] for r in rows),'transport_sources':helpers,'unactivated_paths_absent':{name:not (root/name).exists() for name in ('APPROVED_RUN.json','SCIENCE_LAUNCH_INTENT.json','science-output-r1','SCIENCE_OUTPUT_ORIGINALS.zip')},'candidate_imports':0,'update_calls':0,'integer_reference_cases':0}\nraw=(json.dumps(record,sort_keys=True,indent=2)+'\\n').encode()\nwith (root/'CONTROL_SURVIVOR_CHECK.json').open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())\nprint(raw.decode(),end='')\nassert record['all_original_processes_not_running'] and all(record['unactivated_paths_absent'].values())\n"
+  ],
+  "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229/research/decentralized_cell_continual_20261229_b949/integration/finite_belief_runtime_v2_20261230",
+  "timeout_seconds": 30,
+  "memory_max_bytes": 536870912,
+  "cpu_quota_percent": 100,
+  "nice": 10,
+  "idempotency_key": "b949-finite-v2-post-control-survivor-check-20261230-r1"
+}
