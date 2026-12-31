@@ -1,0 +1,209 @@
+{
+  "schema": "hepta.controlled-belief.root-acceptance.v1",
+  "status": "accepted_fixed_original_forward_roundtrip",
+  "checks": {
+    "one_dispatch": true,
+    "exit_zero": true,
+    "status_passed": true,
+    "all_cases_passed": true,
+    "fixed_positives": true,
+    "four_rejections": true,
+    "counts": true,
+    "checks_complete": true,
+    "no_unexpected_errors": true,
+    "all_recorded_errors_pass": true,
+    "source_unchanged": true,
+    "stderr_empty": true,
+    "artifact_identities": true,
+    "no_model_or_old_suite_or_paths_or_retry": true
+  },
+  "calls": {
+    "Parameters": {
+      "attempted": 4,
+      "returned": 4
+    },
+    "compile": {
+      "attempted": 8,
+      "returned": 4
+    },
+    "evaluate": {
+      "attempted": 4,
+      "returned": 4
+    },
+    "solve": {
+      "attempted": 4,
+      "returned": 4
+    }
+  },
+  "checks_passed": 328,
+  "max_recorded_absolute_roundtrip_error": 1.5543122344752192e-15,
+  "expected_rejection_names": [
+    "fixed_cost_exceeds_boundary_cost",
+    "duration_requires_excess_rate",
+    "prior_on_stopping_boundary",
+    "zero_signal_outside_inverse_domain"
+  ],
+  "cross_case_relations": [
+    {
+      "errors": [
+        {
+          "absolute_error": 0,
+          "actual": 0.02823388295386652,
+          "expected": 0.02823388295386652,
+          "field": "eta_B_half_A",
+          "passed": true,
+          "relative_error": 0,
+          "tolerance": 1e-9
+        },
+        {
+          "absolute_error": 0,
+          "actual": 0.1871421832774634,
+          "expected": 0.1871421832774634,
+          "field": "r_B_twice_A",
+          "passed": true,
+          "relative_error": 0,
+          "tolerance": 1e-9
+        },
+        {
+          "absolute_error": 0,
+          "actual": 0.03016476612236844,
+          "expected": 0.03016476612236844,
+          "field": "symmetric_eta",
+          "passed": true,
+          "relative_error": 0,
+          "tolerance": 1e-9
+        },
+        {
+          "absolute_error": 0,
+          "actual": 0.08485341026443051,
+          "expected": 0.08485341026443051,
+          "field": "symmetric_r",
+          "passed": true,
+          "relative_error": 0,
+          "tolerance": 1e-9
+        },
+        {
+          "absolute_error": 0,
+          "actual": 0.8431994767851142,
+          "expected": 0.8431994767851142,
+          "field": "symmetric_rate",
+          "passed": true,
+          "relative_error": 0,
+          "tolerance": 1e-9
+        },
+        {
+          "absolute_error": 0,
+          "actual": 0.999999999999999,
+          "expected": 0.999999999999999,
+          "field": "symmetric_expected_time",
+          "passed": true,
+          "relative_error": 0,
+          "tolerance": 1e-9
+        },
+        {
+          "absolute_error": 0,
+          "actual": 0.8431994767851133,
+          "expected": 0.8431994767851133,
+          "field": "symmetric_expected_effort",
+          "passed": true,
+          "relative_error": 0,
+          "tolerance": 1e-9
+        },
+        {
+          "absolute_error": 0,
+          "actual": 0.08667951589427161,
+          "expected": 0.08667951589427161,
+          "field": "symmetric_expected_cost",
+          "passed": true,
+          "relative_error": 0,
+          "tolerance": 1e-9
+        },
+        {
+          "absolute_error": 0,
+          "actual": 0.6633204841057283,
+          "expected": 0.6633204841057283,
+          "field": "symmetric_value",
+          "passed": true,
+          "relative_error": 0,
+          "tolerance": 1e-9
+        }
+      ],
+      "name": "predeclared_cross_case_relations",
+      "status": "passed"
+    }
+  ],
+  "coverage": {
+    "positive_cases": 4,
+    "expected_rejections": 4,
+    "original_forward_pipelines_completed": 4,
+    "history_recovery": false,
+    "full_llm_inverse": false,
+    "stochastic_trajectory_validation": false,
+    "decentralized_runtime_validation": false,
+    "twenty_hours_completed": false
+  },
+  "source_before": [
+    {
+      "bytes": 4753,
+      "path": "THEORY_ZH.md",
+      "sha256": "8287871514e950d4623e44736179e1848ae049662510cf9b559d4f5326a33423"
+    },
+    {
+      "bytes": 3968,
+      "path": "inverse.py",
+      "sha256": "c92ef97966bf83d099e194b4f5ae1820fd05c93c3c7bc19a012a9da362b3be73"
+    },
+    {
+      "bytes": 7297,
+      "path": "forward_model.py",
+      "sha256": "d2830e4b21420b3f432e9ecfe3baa4715f9458d6619b33c1c87b5802ea91cdab"
+    },
+    {
+      "bytes": 13360,
+      "path": "check_forward_roundtrip.py",
+      "sha256": "23d02a63fae846bc3a72143f1c2990bf5e6b63550768cf6cad31de57babbc538"
+    },
+    {
+      "bytes": 2867,
+      "path": "PROTOCOL_V1_ZH.md",
+      "sha256": "1c748bc1c98c017189831d589236f35be3022febb1f4916d1c81bf5c47876290"
+    },
+    {
+      "bytes": 2146,
+      "path": "SOURCE_FREEZE_V1.json",
+      "sha256": "0255f5aa8054ba09e1c48f77f49dc037868dd133c3890b6fd7d34f5550f755b6"
+    }
+  ],
+  "source_after": [
+    {
+      "bytes": 4753,
+      "path": "THEORY_ZH.md",
+      "sha256": "8287871514e950d4623e44736179e1848ae049662510cf9b559d4f5326a33423"
+    },
+    {
+      "bytes": 3968,
+      "path": "inverse.py",
+      "sha256": "c92ef97966bf83d099e194b4f5ae1820fd05c93c3c7bc19a012a9da362b3be73"
+    },
+    {
+      "bytes": 7297,
+      "path": "forward_model.py",
+      "sha256": "d2830e4b21420b3f432e9ecfe3baa4715f9458d6619b33c1c87b5802ea91cdab"
+    },
+    {
+      "bytes": 13360,
+      "path": "check_forward_roundtrip.py",
+      "sha256": "23d02a63fae846bc3a72143f1c2990bf5e6b63550768cf6cad31de57babbc538"
+    },
+    {
+      "bytes": 2867,
+      "path": "PROTOCOL_V1_ZH.md",
+      "sha256": "1c748bc1c98c017189831d589236f35be3022febb1f4916d1c81bf5c47876290"
+    },
+    {
+      "bytes": 2146,
+      "path": "SOURCE_FREEZE_V1.json",
+      "sha256": "0255f5aa8054ba09e1c48f77f49dc037868dd133c3890b6fd7d34f5550f755b6"
+    }
+  ]
+}

@@ -6,6 +6,6 @@
 
 inverse.py 返回原 Parameters 完整字段和预测量。forward_model.py 是 main118762f1ce142d7b20e46d75e4a69f7a3bc25b55 的原文件逐字副本，原阈值、控制投影与 value 门保持。Root 和 peer 已全文静态审阅理论、逆编译及原前向；Root 还全文审阅最终 checker、协议与 freeze，无声明内部域的静态数学或接线阻断。
 
-四个正例覆盖同边界不同 T、正 c、正速率下界、对称先验；四个拒绝例覆盖成本不可达、速率越界、停止边界和零信号。最多八次 compile、四次 Parameters/solve/evaluate，保存每次完整输出、误差和异常。当前新 roundtrip 尚未执行：本地 executor offline，HeptaRuntime tunnel_client_not_seen。准备状态不会因静态审阅而改成通过。
+四个正例覆盖同边界不同 T、正 c、正速率下界、对称先验；四个拒绝例覆盖成本不可达、速率越界、停止边界和零信号。最多八次 compile、四次 Parameters/solve/evaluate，保存每次完整输出、误差和异常。实际 roundtrip 已执行并保存于 actual_result_v1/：4 条原前向管线完成、4 个预期拒绝、328/328 项检查通过，最大已记录往返绝对误差 1.5543122344752192e-15。唯一执行退出 0，六份冻结文件运行前后哈希一致；原始完整结果、stderr、独立外层退出/资源记录与 Root 验收一并保留。初始准备文件仍反映当时状态，完成情况以实际结果目录为准。
 
 该构造可以把目标编译为两个 Cell 设计参数，但不识别未知网络历史全权重。设计成本可编辑不等于外部实际费用下降。多 Cell 共享参数、一般观察律、真实任务收益和去中心化效率仍需相应的兼容性与执行验证。
