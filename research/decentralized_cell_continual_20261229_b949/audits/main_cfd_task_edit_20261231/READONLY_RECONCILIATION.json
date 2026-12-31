@@ -1,0 +1,1658 @@
+{
+  "schema": "hepta.main-cfd-task-readonly-reconciliation.v1",
+  "source_commit": "cfd765bee95f5beff7a4985ab5b9d11f890d0e39",
+  "archive_sha256": {
+    "r2": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9",
+    "r3": "03080d3d096b081f8f79547ebce5b83a63d8d31b82f4b2170f96758f1cea0982"
+  },
+  "input_archives_unchanged": true,
+  "original_r2_protocol": "cd00163976b05174ff207b935dad3917942df479",
+  "original_r2_execution": "d6c22ae2-9710-4c4a-9920-fa63140a259b",
+  "original_r3_execution": "0e8b5b9f-447a-4def-bca9-a599c88cb873",
+  "original25_source_pins": {
+    "tools/hcsn/direct_stem_20261227/program.py": {
+      "sha256": "5de6d87a9d38700edb65766c1f2129bbd8a47b405b276b5b78191dea9f67f081",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/direct_stem_20261227/program.py"
+    },
+    "tools/hcsn/direct_stem_20261227/upstream/config.py": {
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/direct_stem_20261227/upstream/config.py"
+    },
+    "tools/hcsn/direct_stem_20261227/upstream/model.py": {
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/direct_stem_20261227/upstream/model.py"
+    },
+    "tools/hcsn/theta_memory_20261229/memory.py": {
+      "sha256": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/theta_memory_20261229/memory.py"
+    },
+    "tools/hcsn/direct_stem_20261227/source_profiles.py": {
+      "sha256": "5b43bbe8785e649ae18f1d6cd159436fcb3c3e4af18d574c8d439d58055c53ff",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/direct_stem_20261227/source_profiles.py"
+    },
+    "tools/hcsn/foundation_20261227/artifacts.py": {
+      "sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/foundation_20261227/artifacts.py"
+    },
+    "tools/hcsn/direct_stem_20261227/__init__.py": {
+      "sha256": "ca75a155f355a7ec3ac6484fc2621089d977007d71f94a23adba49c063a48eeb",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/direct_stem_20261227/__init__.py"
+    },
+    "tools/hcsn/direct_stem_20261227/upstream/__init__.py": {
+      "sha256": "b52478f9ea218c2334c2a1ecd29cd6fcb87e18d2888985fc7dcce9f3b01f5bc0",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/direct_stem_20261227/upstream/__init__.py"
+    },
+    "tools/hcsn/leased_stem_20261230/hia_kernel.py": {
+      "sha256": "1401a4eec111d49e335221090e362cff11a616df32ffe3b7f948d4d9d36650ad",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/leased_stem_20261230/hia_kernel.py"
+    },
+    "tools/hcsn/leased_stem_20261230/affine_step.hepta": {
+      "sha256": "f5bd27856831b3f09643ed2897585c1ba13e3f96a7589b8220411c8e249d945f",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/leased_stem_20261230/affine_step.hepta"
+    },
+    "tools/hcsn/leased_stem_20261230/model.py": {
+      "sha256": "9a43c839ee50747c1157ec40f3a5eb969a3ab822f1e8d7de2ee4f64bd91f484b",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/leased_stem_20261230/model.py"
+    },
+    "tools/hcsn/evidence_cell_20261230/model.py": {
+      "sha256": "4304283fe9676da23cd362b2ba62e96672cb505b95c3a696665a03f55b4e61d7",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/evidence_cell_20261230/model.py"
+    },
+    "tools/hcsn/clock_organ_20261230/model.py": {
+      "sha256": "8b1412f6ad9de1c63eaf61ded07ab0e4e0d06fbb045865c326e036b47e9d49f6",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/clock_organ_20261230/model.py"
+    },
+    "tools/parameter_field/mergeable_readout.py": {
+      "sha256": "f5c411891252fefcfd92bcfc1de9ace67123e0fb2e8ce8ad68ade0730091c7d9",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/parameter_field/mergeable_readout.py"
+    },
+    "tools/parameter_field/summary_transport.py": {
+      "sha256": "6af2dbf452d6e2f81ec947b970160b3207368404532717830608d75ac30e18cf",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/parameter_field/summary_transport.py"
+    },
+    "tools/hcsn/evidence_cell_20261230/results/evidence_fast.npz": {
+      "sha256": "2a6eb28a552bd271ba29e3ef900fb633ddc42a9fa2ccd104740c776025f66187",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/evidence_cell_20261230/results/evidence_fast.npz"
+    },
+    "tools/hcsn/evidence_cell_20261230/results/evidence_slow.npz": {
+      "sha256": "7ddbc98a68bbb62259c8e8c4e1810e382b0ef2b9505729e82855ed96b580d316",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/evidence_cell_20261230/results/evidence_slow.npz"
+    },
+    "tools/hcsn/task_edit_20261230_r2/model.py": {
+      "sha256": "5271d78e737546038f73feb27693d1cd2df09102d45fa79e86ee27894ab2a599",
+      "read_from": "/home/agent/hepta-main-cfd-task-audit-b949/upstream/tools/hcsn/task_edit_20261230_r2/model.py"
+    },
+    "tools/hcsn/task_edit_20261230_r2/editing.py": {
+      "sha256": "df0949a08f535265ce72b59cfee097e5e41615a4f25f05f821804300df2c7926",
+      "read_from": "/home/agent/hepta-main-cfd-task-audit-b949/upstream/tools/hcsn/task_edit_20261230_r2/editing.py"
+    },
+    "tools/hcsn/task_edit_20261230_r2/tasks.py": {
+      "sha256": "6cd2d355c6d5da21ca315413d9822a61ca8506686eb26dca902d3a18a2f51db4",
+      "read_from": "/home/agent/hepta-main-cfd-task-audit-b949/upstream/tools/hcsn/task_edit_20261230_r2/tasks.py"
+    },
+    "tools/hcsn/task_edit_20261230_r2/qualify.py": {
+      "sha256": "20a2098e40a961018b0988c6af57fd1c502fce6221d59f067eb68d53279ea9fe",
+      "read_from": "/home/agent/hepta-main-cfd-task-audit-b949/upstream/tools/hcsn/task_edit_20261230_r2/qualify.py"
+    },
+    "tools/hcsn/task_edit_20261230_r2/test_protocol.py": {
+      "sha256": "67c2182b09e3f69c8759f1d4969f3398c2e13aea1a33201a852b57ce9c493a39",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/task_edit_20261230_r2/test_protocol.py"
+    },
+    "tools/hcsn/task_edit_20261230_r2/PROTOCOL_ZH.md": {
+      "sha256": "1c1414e2e4d3223897245860d355ab1ac916cae1653d9ad85b07f0a8430256dd",
+      "read_from": "/home/agent/hepta-main-cfd-task-audit-b949/upstream/tools/hcsn/task_edit_20261230_r2/PROTOCOL_ZH.md"
+    },
+    "tools/hcsn/task_edit_20261230_r2/MATHEMATICS_ZH.md": {
+      "sha256": "a5605c7273e409cf76f81fe3488eea7efce5a293abcf5cff6aefea3330645eab",
+      "read_from": "/home/agent/hepta-main-cfd-task-audit-b949/upstream/tools/hcsn/task_edit_20261230_r2/MATHEMATICS_ZH.md"
+    },
+    "tools/hcsn/task_edit_20261230_r2/SOURCE_DEPENDENCIES.json": {
+      "sha256": "b99df5453051634133fcd92f3e0810b7efdf8630814d56edee4580bfc49e892b",
+      "read_from": "/home/agent/hepta-task-edit-zero-fit-16bc-b949/repo/tools/hcsn/task_edit_20261230_r2/SOURCE_DEPENDENCIES.json"
+    }
+  },
+  "r3_four_archived_sources_equal_main": {
+    "development.py": "3a4e58a1eae97a2dae6d107401d1337e1c8ec7e990182efb745ab92fc80ec177",
+    "guard.py": "659271be82a7ffb67e86a9c332b2a18900e68e75233b1192e484e3db4cc82563",
+    "lp.py": "cbd7846103b65d5b4708de1fc4caeb870f5c5e4af2dfb8d29451fa4c8cf74d0e",
+    "test_margin.py": "189a3b239c0caf2fd9d91127a7f160111ebb04d3b091187df231cf255a805aaa"
+  },
+  "r3_compact_original_object_equal": true,
+  "split_rows": {
+    "train": 384,
+    "calibration": 384,
+    "heldout": 1536
+  },
+  "independent_pairs": {
+    "train": 192,
+    "calibration": 192,
+    "heldout": 768
+  },
+  "original_r2_core_calls": {
+    "training": 49920,
+    "calibration": 49920,
+    "heldout_and_erasures": 251904,
+    "cold_process": 130,
+    "total": 351874
+  },
+  "original_r3_development_lp_calls": 8,
+  "original_r3_mechanical_lp_calls": 5,
+  "calibration_from_exact_saved_fields": {
+    "hcsn": {
+      "p0": {
+        "static": "7/32",
+        "markov": "-17/64",
+        "forced": "-27/32"
+      },
+      "p1": {
+        "static": "7/32",
+        "markov": "-3/32",
+        "forced": "-15/64"
+      },
+      "p16": {
+        "static": "3/64",
+        "markov": "0",
+        "forced": "-1/32"
+      },
+      "p256": {
+        "static": "0",
+        "markov": "0",
+        "forced": "0"
+      }
+    },
+    "ewma": {
+      "p0": {
+        "static": "7/32",
+        "markov": "-9/32",
+        "forced": "-59/64"
+      },
+      "p1": {
+        "static": "7/32",
+        "markov": "-3/32",
+        "forced": "-7/32"
+      },
+      "p16": {
+        "static": "3/64",
+        "markov": "0",
+        "forced": "-1/32"
+      },
+      "p256": {
+        "static": "0",
+        "markov": "0",
+        "forced": "0"
+      }
+    }
+  },
+  "heldout_from_original_saved_scores": {
+    "static_iid": {
+      "clock_gate": {
+        "episodes": 256,
+        "correct": 244,
+        "changes": 64,
+        "repairs": 64,
+        "losses": 0
+      },
+      "ewma_erase_both": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 39,
+        "losses": 89
+      },
+      "ewma_erase_fast": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 39,
+        "losses": 89
+      },
+      "ewma_erase_slow": {
+        "episodes": 256,
+        "correct": 178,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_fast": {
+        "episodes": 256,
+        "correct": 178,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_p0": {
+        "episodes": 256,
+        "correct": 256,
+        "changes": 78,
+        "repairs": 78,
+        "losses": 0
+      },
+      "ewma_p1": {
+        "episodes": 256,
+        "correct": 244,
+        "changes": 66,
+        "repairs": 66,
+        "losses": 0
+      },
+      "ewma_p16": {
+        "episodes": 256,
+        "correct": 196,
+        "changes": 18,
+        "repairs": 18,
+        "losses": 0
+      },
+      "ewma_p256": {
+        "episodes": 256,
+        "correct": 182,
+        "changes": 4,
+        "repairs": 4,
+        "losses": 0
+      },
+      "ewma_prior": {
+        "episodes": 256,
+        "correct": 178,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_selected": {
+        "episodes": 256,
+        "correct": 178,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_slow": {
+        "episodes": 256,
+        "correct": 254,
+        "changes": 76,
+        "repairs": 76,
+        "losses": 0
+      },
+      "hcsn_equal": {
+        "episodes": 256,
+        "correct": 222,
+        "changes": 42,
+        "repairs": 42,
+        "losses": 0
+      },
+      "hcsn_erase_both": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 38,
+        "losses": 90
+      },
+      "hcsn_erase_fast": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 38,
+        "losses": 90
+      },
+      "hcsn_erase_slow": {
+        "episodes": 256,
+        "correct": 180,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_fast": {
+        "episodes": 256,
+        "correct": 180,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_p0": {
+        "episodes": 256,
+        "correct": 256,
+        "changes": 76,
+        "repairs": 76,
+        "losses": 0
+      },
+      "hcsn_p1": {
+        "episodes": 256,
+        "correct": 242,
+        "changes": 62,
+        "repairs": 62,
+        "losses": 0
+      },
+      "hcsn_p16": {
+        "episodes": 256,
+        "correct": 196,
+        "changes": 16,
+        "repairs": 16,
+        "losses": 0
+      },
+      "hcsn_p256": {
+        "episodes": 256,
+        "correct": 182,
+        "changes": 2,
+        "repairs": 2,
+        "losses": 0
+      },
+      "hcsn_prior": {
+        "episodes": 256,
+        "correct": 180,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_selected": {
+        "episodes": 256,
+        "correct": 180,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_slow": {
+        "episodes": 256,
+        "correct": 254,
+        "changes": 74,
+        "repairs": 74,
+        "losses": 0
+      },
+      "known_process_bayes": {
+        "episodes": 256,
+        "correct": 256,
+        "changes": 76,
+        "repairs": 76,
+        "losses": 0
+      },
+      "last": {
+        "episodes": 256,
+        "correct": 172,
+        "changes": 36,
+        "repairs": 14,
+        "losses": 22
+      },
+      "majority": {
+        "episodes": 256,
+        "correct": 256,
+        "changes": 76,
+        "repairs": 76,
+        "losses": 0
+      },
+      "uniform": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 38,
+        "losses": 90
+      },
+      "unknown_bayes": {
+        "episodes": 256,
+        "correct": 232,
+        "changes": 56,
+        "repairs": 54,
+        "losses": 2
+      }
+    },
+    "markov_iid": {
+      "clock_gate": {
+        "episodes": 256,
+        "correct": 200,
+        "changes": 14,
+        "repairs": 6,
+        "losses": 8
+      },
+      "ewma_erase_both": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 29,
+        "losses": 99
+      },
+      "ewma_erase_fast": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 29,
+        "losses": 99
+      },
+      "ewma_erase_slow": {
+        "episodes": 256,
+        "correct": 198,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_fast": {
+        "episodes": 256,
+        "correct": 198,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_p0": {
+        "episodes": 256,
+        "correct": 158,
+        "changes": 76,
+        "repairs": 18,
+        "losses": 58
+      },
+      "ewma_p1": {
+        "episodes": 256,
+        "correct": 202,
+        "changes": 32,
+        "repairs": 18,
+        "losses": 14
+      },
+      "ewma_p16": {
+        "episodes": 256,
+        "correct": 196,
+        "changes": 14,
+        "repairs": 6,
+        "losses": 8
+      },
+      "ewma_p256": {
+        "episodes": 256,
+        "correct": 198,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_prior": {
+        "episodes": 256,
+        "correct": 198,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_selected": {
+        "episodes": 256,
+        "correct": 198,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_slow": {
+        "episodes": 256,
+        "correct": 186,
+        "changes": 48,
+        "repairs": 18,
+        "losses": 30
+      },
+      "hcsn_equal": {
+        "episodes": 256,
+        "correct": 200,
+        "changes": 30,
+        "repairs": 14,
+        "losses": 16
+      },
+      "hcsn_erase_both": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 27,
+        "losses": 101
+      },
+      "hcsn_erase_fast": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 27,
+        "losses": 101
+      },
+      "hcsn_erase_slow": {
+        "episodes": 256,
+        "correct": 202,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_fast": {
+        "episodes": 256,
+        "correct": 202,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_p0": {
+        "episodes": 256,
+        "correct": 160,
+        "changes": 82,
+        "repairs": 20,
+        "losses": 62
+      },
+      "hcsn_p1": {
+        "episodes": 256,
+        "correct": 202,
+        "changes": 40,
+        "repairs": 20,
+        "losses": 20
+      },
+      "hcsn_p16": {
+        "episodes": 256,
+        "correct": 200,
+        "changes": 22,
+        "repairs": 10,
+        "losses": 12
+      },
+      "hcsn_p256": {
+        "episodes": 256,
+        "correct": 202,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_prior": {
+        "episodes": 256,
+        "correct": 202,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_selected": {
+        "episodes": 256,
+        "correct": 202,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_slow": {
+        "episodes": 256,
+        "correct": 188,
+        "changes": 54,
+        "repairs": 20,
+        "losses": 34
+      },
+      "known_process_bayes": {
+        "episodes": 256,
+        "correct": 200,
+        "changes": 10,
+        "repairs": 4,
+        "losses": 6
+      },
+      "last": {
+        "episodes": 256,
+        "correct": 212,
+        "changes": 46,
+        "repairs": 28,
+        "losses": 18
+      },
+      "majority": {
+        "episodes": 256,
+        "correct": 160,
+        "changes": 92,
+        "repairs": 25,
+        "losses": 67
+      },
+      "uniform": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 27,
+        "losses": 101
+      },
+      "unknown_bayes": {
+        "episodes": 256,
+        "correct": 200,
+        "changes": 30,
+        "repairs": 14,
+        "losses": 16
+      }
+    },
+    "forced_iid": {
+      "clock_gate": {
+        "episodes": 256,
+        "correct": 238,
+        "changes": 2,
+        "repairs": 0,
+        "losses": 2
+      },
+      "ewma_erase_both": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 7,
+        "losses": 121
+      },
+      "ewma_erase_fast": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 7,
+        "losses": 121
+      },
+      "ewma_erase_slow": {
+        "episodes": 256,
+        "correct": 242,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_fast": {
+        "episodes": 256,
+        "correct": 242,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_p0": {
+        "episodes": 256,
+        "correct": 36,
+        "changes": 210,
+        "repairs": 2,
+        "losses": 208
+      },
+      "ewma_p1": {
+        "episodes": 256,
+        "correct": 210,
+        "changes": 36,
+        "repairs": 2,
+        "losses": 34
+      },
+      "ewma_p16": {
+        "episodes": 256,
+        "correct": 236,
+        "changes": 6,
+        "repairs": 0,
+        "losses": 6
+      },
+      "ewma_p256": {
+        "episodes": 256,
+        "correct": 242,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_prior": {
+        "episodes": 256,
+        "correct": 242,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_selected": {
+        "episodes": 256,
+        "correct": 242,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_slow": {
+        "episodes": 256,
+        "correct": 144,
+        "changes": 102,
+        "repairs": 2,
+        "losses": 100
+      },
+      "hcsn_equal": {
+        "episodes": 256,
+        "correct": 230,
+        "changes": 10,
+        "repairs": 0,
+        "losses": 10
+      },
+      "hcsn_erase_both": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 8,
+        "losses": 120
+      },
+      "hcsn_erase_fast": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 8,
+        "losses": 120
+      },
+      "hcsn_erase_slow": {
+        "episodes": 256,
+        "correct": 240,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_fast": {
+        "episodes": 256,
+        "correct": 240,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_p0": {
+        "episodes": 256,
+        "correct": 50,
+        "changes": 194,
+        "repairs": 2,
+        "losses": 192
+      },
+      "hcsn_p1": {
+        "episodes": 256,
+        "correct": 212,
+        "changes": 32,
+        "repairs": 2,
+        "losses": 30
+      },
+      "hcsn_p16": {
+        "episodes": 256,
+        "correct": 236,
+        "changes": 4,
+        "repairs": 0,
+        "losses": 4
+      },
+      "hcsn_p256": {
+        "episodes": 256,
+        "correct": 240,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_prior": {
+        "episodes": 256,
+        "correct": 240,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_selected": {
+        "episodes": 256,
+        "correct": 240,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_slow": {
+        "episodes": 256,
+        "correct": 152,
+        "changes": 92,
+        "repairs": 2,
+        "losses": 90
+      },
+      "known_process_bayes": {
+        "episodes": 256,
+        "correct": 256,
+        "changes": 16,
+        "repairs": 16,
+        "losses": 0
+      },
+      "last": {
+        "episodes": 256,
+        "correct": 214,
+        "changes": 30,
+        "repairs": 2,
+        "losses": 28
+      },
+      "majority": {
+        "episodes": 256,
+        "correct": 0,
+        "changes": 240,
+        "repairs": 0,
+        "losses": 240
+      },
+      "uniform": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 8,
+        "losses": 120
+      },
+      "unknown_bayes": {
+        "episodes": 256,
+        "correct": 238,
+        "changes": 2,
+        "repairs": 0,
+        "losses": 2
+      }
+    },
+    "static_long_shift": {
+      "clock_gate": {
+        "episodes": 256,
+        "correct": 234,
+        "changes": 60,
+        "repairs": 56,
+        "losses": 4
+      },
+      "ewma_erase_both": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 36,
+        "losses": 92
+      },
+      "ewma_erase_fast": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 36,
+        "losses": 92
+      },
+      "ewma_erase_slow": {
+        "episodes": 256,
+        "correct": 184,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_fast": {
+        "episodes": 256,
+        "correct": 184,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_p0": {
+        "episodes": 256,
+        "correct": 234,
+        "changes": 74,
+        "repairs": 62,
+        "losses": 12
+      },
+      "ewma_p1": {
+        "episodes": 256,
+        "correct": 224,
+        "changes": 48,
+        "repairs": 44,
+        "losses": 4
+      },
+      "ewma_p16": {
+        "episodes": 256,
+        "correct": 196,
+        "changes": 12,
+        "repairs": 12,
+        "losses": 0
+      },
+      "ewma_p256": {
+        "episodes": 256,
+        "correct": 186,
+        "changes": 2,
+        "repairs": 2,
+        "losses": 0
+      },
+      "ewma_prior": {
+        "episodes": 256,
+        "correct": 184,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_selected": {
+        "episodes": 256,
+        "correct": 184,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_slow": {
+        "episodes": 256,
+        "correct": 234,
+        "changes": 58,
+        "repairs": 54,
+        "losses": 4
+      },
+      "hcsn_equal": {
+        "episodes": 256,
+        "correct": 212,
+        "changes": 30,
+        "repairs": 30,
+        "losses": 0
+      },
+      "hcsn_erase_both": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 37,
+        "losses": 91
+      },
+      "hcsn_erase_fast": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 37,
+        "losses": 91
+      },
+      "hcsn_erase_slow": {
+        "episodes": 256,
+        "correct": 182,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_fast": {
+        "episodes": 256,
+        "correct": 182,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_p0": {
+        "episodes": 256,
+        "correct": 234,
+        "changes": 76,
+        "repairs": 64,
+        "losses": 12
+      },
+      "hcsn_p1": {
+        "episodes": 256,
+        "correct": 224,
+        "changes": 50,
+        "repairs": 46,
+        "losses": 4
+      },
+      "hcsn_p16": {
+        "episodes": 256,
+        "correct": 188,
+        "changes": 10,
+        "repairs": 8,
+        "losses": 2
+      },
+      "hcsn_p256": {
+        "episodes": 256,
+        "correct": 180,
+        "changes": 2,
+        "repairs": 0,
+        "losses": 2
+      },
+      "hcsn_prior": {
+        "episodes": 256,
+        "correct": 182,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_selected": {
+        "episodes": 256,
+        "correct": 182,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_slow": {
+        "episodes": 256,
+        "correct": 234,
+        "changes": 60,
+        "repairs": 56,
+        "losses": 4
+      },
+      "known_process_bayes": {
+        "episodes": 256,
+        "correct": 253,
+        "changes": 77,
+        "repairs": 74,
+        "losses": 3
+      },
+      "last": {
+        "episodes": 256,
+        "correct": 154,
+        "changes": 44,
+        "repairs": 8,
+        "losses": 36
+      },
+      "majority": {
+        "episodes": 256,
+        "correct": 253,
+        "changes": 77,
+        "repairs": 74,
+        "losses": 3
+      },
+      "uniform": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 37,
+        "losses": 91
+      },
+      "unknown_bayes": {
+        "episodes": 256,
+        "correct": 228,
+        "changes": 46,
+        "repairs": 46,
+        "losses": 0
+      }
+    },
+    "markov_high_hazard": {
+      "clock_gate": {
+        "episodes": 256,
+        "correct": 188,
+        "changes": 38,
+        "repairs": 22,
+        "losses": 16
+      },
+      "ewma_erase_both": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 36,
+        "losses": 92
+      },
+      "ewma_erase_fast": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 36,
+        "losses": 92
+      },
+      "ewma_erase_slow": {
+        "episodes": 256,
+        "correct": 184,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_fast": {
+        "episodes": 256,
+        "correct": 184,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_p0": {
+        "episodes": 256,
+        "correct": 146,
+        "changes": 102,
+        "repairs": 32,
+        "losses": 70
+      },
+      "ewma_p1": {
+        "episodes": 256,
+        "correct": 178,
+        "changes": 58,
+        "repairs": 26,
+        "losses": 32
+      },
+      "ewma_p16": {
+        "episodes": 256,
+        "correct": 184,
+        "changes": 16,
+        "repairs": 8,
+        "losses": 8
+      },
+      "ewma_p256": {
+        "episodes": 256,
+        "correct": 182,
+        "changes": 2,
+        "repairs": 0,
+        "losses": 2
+      },
+      "ewma_prior": {
+        "episodes": 256,
+        "correct": 184,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_selected": {
+        "episodes": 256,
+        "correct": 184,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_slow": {
+        "episodes": 256,
+        "correct": 162,
+        "changes": 86,
+        "repairs": 32,
+        "losses": 54
+      },
+      "hcsn_equal": {
+        "episodes": 256,
+        "correct": 184,
+        "changes": 26,
+        "repairs": 14,
+        "losses": 12
+      },
+      "hcsn_erase_both": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 37,
+        "losses": 91
+      },
+      "hcsn_erase_fast": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 37,
+        "losses": 91
+      },
+      "hcsn_erase_slow": {
+        "episodes": 256,
+        "correct": 182,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_fast": {
+        "episodes": 256,
+        "correct": 182,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_p0": {
+        "episodes": 256,
+        "correct": 142,
+        "changes": 104,
+        "repairs": 32,
+        "losses": 72
+      },
+      "hcsn_p1": {
+        "episodes": 256,
+        "correct": 176,
+        "changes": 58,
+        "repairs": 26,
+        "losses": 32
+      },
+      "hcsn_p16": {
+        "episodes": 256,
+        "correct": 182,
+        "changes": 16,
+        "repairs": 8,
+        "losses": 8
+      },
+      "hcsn_p256": {
+        "episodes": 256,
+        "correct": 182,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_prior": {
+        "episodes": 256,
+        "correct": 182,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_selected": {
+        "episodes": 256,
+        "correct": 182,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_slow": {
+        "episodes": 256,
+        "correct": 164,
+        "changes": 82,
+        "repairs": 32,
+        "losses": 50
+      },
+      "known_process_bayes": {
+        "episodes": 256,
+        "correct": 200,
+        "changes": 42,
+        "repairs": 30,
+        "losses": 12
+      },
+      "last": {
+        "episodes": 256,
+        "correct": 200,
+        "changes": 42,
+        "repairs": 30,
+        "losses": 12
+      },
+      "majority": {
+        "episodes": 256,
+        "correct": 147,
+        "changes": 97,
+        "repairs": 31,
+        "losses": 66
+      },
+      "uniform": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 37,
+        "losses": 91
+      },
+      "unknown_bayes": {
+        "episodes": 256,
+        "correct": 194,
+        "changes": 44,
+        "repairs": 28,
+        "losses": 16
+      }
+    },
+    "double_switch": {
+      "clock_gate": {
+        "episodes": 256,
+        "correct": 222,
+        "changes": 8,
+        "repairs": 0,
+        "losses": 8
+      },
+      "ewma_erase_both": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 13,
+        "losses": 115
+      },
+      "ewma_erase_fast": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 13,
+        "losses": 115
+      },
+      "ewma_erase_slow": {
+        "episodes": 256,
+        "correct": 230,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_fast": {
+        "episodes": 256,
+        "correct": 230,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_p0": {
+        "episodes": 256,
+        "correct": 62,
+        "changes": 180,
+        "repairs": 6,
+        "losses": 174
+      },
+      "ewma_p1": {
+        "episodes": 256,
+        "correct": 202,
+        "changes": 40,
+        "repairs": 6,
+        "losses": 34
+      },
+      "ewma_p16": {
+        "episodes": 256,
+        "correct": 228,
+        "changes": 2,
+        "repairs": 0,
+        "losses": 2
+      },
+      "ewma_p256": {
+        "episodes": 256,
+        "correct": 230,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_prior": {
+        "episodes": 256,
+        "correct": 230,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_selected": {
+        "episodes": 256,
+        "correct": 230,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "ewma_slow": {
+        "episodes": 256,
+        "correct": 162,
+        "changes": 80,
+        "repairs": 6,
+        "losses": 74
+      },
+      "hcsn_equal": {
+        "episodes": 256,
+        "correct": 218,
+        "changes": 16,
+        "repairs": 2,
+        "losses": 14
+      },
+      "hcsn_erase_both": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 13,
+        "losses": 115
+      },
+      "hcsn_erase_fast": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 13,
+        "losses": 115
+      },
+      "hcsn_erase_slow": {
+        "episodes": 256,
+        "correct": 230,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_fast": {
+        "episodes": 256,
+        "correct": 230,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_p0": {
+        "episodes": 256,
+        "correct": 74,
+        "changes": 168,
+        "repairs": 6,
+        "losses": 162
+      },
+      "hcsn_p1": {
+        "episodes": 256,
+        "correct": 204,
+        "changes": 38,
+        "repairs": 6,
+        "losses": 32
+      },
+      "hcsn_p16": {
+        "episodes": 256,
+        "correct": 228,
+        "changes": 2,
+        "repairs": 0,
+        "losses": 2
+      },
+      "hcsn_p256": {
+        "episodes": 256,
+        "correct": 230,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_prior": {
+        "episodes": 256,
+        "correct": 230,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_selected": {
+        "episodes": 256,
+        "correct": 230,
+        "changes": 0,
+        "repairs": 0,
+        "losses": 0
+      },
+      "hcsn_slow": {
+        "episodes": 256,
+        "correct": 164,
+        "changes": 78,
+        "repairs": 6,
+        "losses": 72
+      },
+      "known_process_bayes": {
+        "episodes": 256,
+        "correct": 256,
+        "changes": 26,
+        "repairs": 26,
+        "losses": 0
+      },
+      "last": {
+        "episodes": 256,
+        "correct": 200,
+        "changes": 34,
+        "repairs": 2,
+        "losses": 32
+      },
+      "majority": {
+        "episodes": 256,
+        "correct": 126,
+        "changes": 118,
+        "repairs": 7,
+        "losses": 111
+      },
+      "uniform": {
+        "episodes": 256,
+        "correct": 128,
+        "changes": 128,
+        "repairs": 13,
+        "losses": 115
+      },
+      "unknown_bayes": {
+        "episodes": 256,
+        "correct": 242,
+        "changes": 16,
+        "repairs": 14,
+        "losses": 2
+      }
+    }
+  },
+  "margin_training_from_exact_saved_fields": {
+    "hcsn": {
+      "prior": {
+        "static": {
+          "episodes": 128,
+          "correct": 90,
+          "changes": 0,
+          "repairs": 0,
+          "losses": 0
+        },
+        "protected": {
+          "episodes": 256,
+          "correct": 234,
+          "changes": 0,
+          "repairs": 0,
+          "losses": 0
+        }
+      },
+      "first_four_wrong_static_pairs": [
+        12010000,
+        12010004,
+        12010007,
+        12010010
+      ],
+      "wrong_static_pairs": 19,
+      "candidates": {
+        "p0": {
+          "static": {
+            "episodes": 128,
+            "correct": 126,
+            "changes": 40,
+            "repairs": 38,
+            "losses": 2
+          },
+          "protected": {
+            "episodes": 256,
+            "correct": 104,
+            "changes": 158,
+            "repairs": 14,
+            "losses": 144
+          },
+          "exact_rms_l1": "598418277796925684315311/151115727451828646838272",
+          "rms_l1_rounded": 3.959999980727911,
+          "metric_within_four": true,
+          "exact_stored_hinge_rounded": 0.03133464835515878,
+          "original_static_hinge": 0.031334648355158784,
+          "hinge_absolute_difference": 6.938893903907228e-18
+        },
+        "p5": {
+          "static": {
+            "episodes": 128,
+            "correct": 90,
+            "changes": 0,
+            "repairs": 0,
+            "losses": 0
+          },
+          "protected": {
+            "episodes": 256,
+            "correct": 234,
+            "changes": 0,
+            "repairs": 0,
+            "losses": 0
+          },
+          "exact_rms_l1": "9574692732819898507741829/2417851639229258349412352",
+          "rms_l1_rounded": 3.960000099870493,
+          "metric_within_four": true,
+          "exact_stored_hinge_rounded": 0.4620020511145484,
+          "original_static_hinge": 0.46200205111454845,
+          "hinge_absolute_difference": 5.551115123125783e-17
+        },
+        "p25": {
+          "static": {
+            "episodes": 128,
+            "correct": 90,
+            "changes": 0,
+            "repairs": 0,
+            "losses": 0
+          },
+          "protected": {
+            "episodes": 256,
+            "correct": 234,
+            "changes": 0,
+            "repairs": 0,
+            "losses": 0
+          },
+          "exact_rms_l1": "9574692696147735019513387/2417851639229258349412352",
+          "rms_l1_rounded": 3.9600000847032417,
+          "metric_within_four": true,
+          "exact_stored_hinge_rounded": 0.47116106017377957,
+          "original_static_hinge": 0.47116106017377957,
+          "hinge_absolute_difference": 0.0
+        },
+        "p100": {
+          "static": {
+            "episodes": 128,
+            "correct": 90,
+            "changes": 0,
+            "repairs": 0,
+            "losses": 0
+          },
+          "protected": {
+            "episodes": 256,
+            "correct": 234,
+            "changes": 0,
+            "repairs": 0,
+            "losses": 0
+          },
+          "exact_rms_l1": "6981326391391440207467491/2417851639229258349412352",
+          "rms_l1_rounded": 2.887408920431895,
+          "metric_within_four": true,
+          "exact_stored_hinge_rounded": 0.5191542707607515,
+          "original_static_hinge": 0.5191542707607515,
+          "hinge_absolute_difference": 0.0
+        }
+      }
+    },
+    "ewma": {
+      "prior": {
+        "static": {
+          "episodes": 128,
+          "correct": 90,
+          "changes": 0,
+          "repairs": 0,
+          "losses": 0
+        },
+        "protected": {
+          "episodes": 256,
+          "correct": 234,
+          "changes": 0,
+          "repairs": 0,
+          "losses": 0
+        }
+      },
+      "first_four_wrong_static_pairs": [
+        12010000,
+        12010004,
+        12010007,
+        12010010
+      ],
+      "wrong_static_pairs": 19,
+      "candidates": {
+        "p0": {
+          "static": {
+            "episodes": 128,
+            "correct": 126,
+            "changes": 40,
+            "repairs": 38,
+            "losses": 2
+          },
+          "protected": {
+            "episodes": 256,
+            "correct": 100,
+            "changes": 158,
+            "repairs": 12,
+            "losses": 146
+          },
+          "exact_rms_l1": "37401143046922154064763/9444732965739290427392",
+          "rms_l1_rounded": 3.9600000532142694,
+          "metric_within_four": true,
+          "exact_stored_hinge_rounded": 0.026931769284828093,
+          "original_static_hinge": 0.026931769284828093,
+          "hinge_absolute_difference": 0.0
+        },
+        "p5": {
+          "static": {
+            "episodes": 128,
+            "correct": 90,
+            "changes": 0,
+            "repairs": 0,
+            "losses": 0
+          },
+          "protected": {
+            "episodes": 256,
+            "correct": 234,
+            "changes": 0,
+            "repairs": 0,
+            "losses": 0
+          },
+          "exact_rms_l1": "38298769531411955188878341/9671406556917033397649408",
+          "rms_l1_rounded": 3.9599999551275715,
+          "metric_within_four": true,
+          "exact_stored_hinge_rounded": 0.4587526131722864,
+          "original_static_hinge": 0.4587526131722864,
+          "hinge_absolute_difference": 0.0
+        },
+        "p25": {
+          "static": {
+            "episodes": 128,
+            "correct": 90,
+            "changes": 0,
+            "repairs": 0,
+            "losses": 0
+          },
+          "protected": {
+            "episodes": 256,
+            "correct": 234,
+            "changes": 0,
+            "repairs": 0,
+            "losses": 0
+          },
+          "exact_rms_l1": "38298770011961167102621209/9671406556917033397649408",
+          "rms_l1_rounded": 3.9600000048151958,
+          "metric_within_four": true,
+          "exact_stored_hinge_rounded": 0.4670013292947788,
+          "original_static_hinge": 0.4670013292947787,
+          "hinge_absolute_difference": 5.551115123125783e-17
+        },
+        "p100": {
+          "static": {
+            "episodes": 128,
+            "correct": 90,
+            "changes": 0,
+            "repairs": 0,
+            "losses": 0
+          },
+          "protected": {
+            "episodes": 256,
+            "correct": 234,
+            "changes": 0,
+            "repairs": 0,
+            "losses": 0
+          },
+          "exact_rms_l1": "55377642417195965434246455/19342813113834066795298816",
+          "rms_l1_rounded": 2.862957011024918,
+          "metric_within_four": true,
+          "exact_stored_hinge_rounded": 0.5134771022231049,
+          "original_static_hinge": 0.513477102223105,
+          "hinge_absolute_difference": 1.1102230246251565e-16
+        }
+      }
+    }
+  },
+  "all_examined_stored_signs_certified": true,
+  "reconciliation_seconds": 3.3279097880003974,
+  "review_numpy": "2.3.5",
+  "new_core_calls": 0,
+  "new_lp_calls": 0,
+  "new_fitting_calls": 0,
+  "heldout_reselection": false,
+  "scope": "Stored data arithmetic only; no repository import, model trajectory, fit, solver, random sampling or suite."
+}

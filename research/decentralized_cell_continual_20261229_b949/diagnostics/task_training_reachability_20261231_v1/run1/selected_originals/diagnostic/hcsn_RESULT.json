@@ -1,0 +1,65 @@
+{
+  "representation": "hcsn",
+  "lp_started": true,
+  "lp_returned": true,
+  "exact_budget_infeasibility_proved": true,
+  "stored_f32_witness_accepted": false,
+  "status": "completed_fixed_diagnostic",
+  "errors": [],
+  "solver_seconds": 0.013916257000346377,
+  "warnings": [
+    {
+      "category": "OptimizeWarning",
+      "message": "Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim."
+    }
+  ],
+  "expected_thread_forwarding_warning_only": true,
+  "solver_status": 0,
+  "solver_success": true,
+  "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "simplex_iterations": 104,
+  "dual_certificate": {
+    "status": "exact_combination_checked",
+    "weighted_rhs": "11474411347318298850151568670985435600419/830767497365572420564879412675215360000",
+    "support_infinity": "202094007493984332778572762211789/202094007488245649496006883016704",
+    "budget": "4",
+    "contradiction_gap": "22861396683986467003074452342689481186417097038676837641/2329985271853755738503563255037781338366885798871040000",
+    "nonnegative_weights": true,
+    "lower_bound_l1": "2475487520897395385513278914116743779739306622052261357/179229636301532173242272568092849768272959404769280000",
+    "exact_unbounded_halfspaces_infeasible": false,
+    "proved_budget_infeasible": true,
+    "scope": "Only the frozen 354 halfspaces, exact stored H/prior/RMS and L1<=4."
+  },
+  "floating_objective": 13.811820255014975,
+  "floating_maximum_inequality_violation": 2.6978419498391304e-14,
+  "materialization_warnings": [],
+  "candidate_file_sha256": "bf5a09265f6cb9970e03c7e37ab726eaf3df46eea7c973076d76a8d130361eba",
+  "stored_check": {
+    "stored_metric": "1068637827490925649194505211/77371252455336267181195264",
+    "budget": "4",
+    "metric_pass": false,
+    "all_margin_rows_pass": false,
+    "accepted": false,
+    "arithmetic": "Stored F64 H and F32 weights; binary64 nearest dot/subtraction, no overflow, gradual underflow. No feature-generation enclosure."
+  },
+  "training_classification": {
+    "static": {
+      "rows": 128,
+      "correct_before": 90,
+      "correct_after": 110,
+      "repairs": 20,
+      "losses": 0,
+      "prediction_changes": 20
+    },
+    "dynamic": {
+      "rows": 256,
+      "correct_before": 234,
+      "correct_after": 234,
+      "repairs": 0,
+      "losses": 0,
+      "prediction_changes": 0
+    },
+    "target_rows_correct": 8
+  },
+  "candidate_total_seconds": 0.13930636900022364
+}

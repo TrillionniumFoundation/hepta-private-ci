@@ -1,0 +1,183 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: in config file .config/nextest.toml, ignoring unknown configuration keys:  profile.local.inherits
+    Updating git repository `https://github.com/openai-oss-forks/crossterm`
+From https://github.com/openai-oss-forks/crossterm
+ * [new ref]         45fecb9508105988f42fe6ff0441783ed3717f92 -> refs/commit/45fecb9508105988f42fe6ff0441783ed3717f92
+    Updating git repository `https://github.com/openai-oss-forks/tokio-tungstenite`
+From https://github.com/openai-oss-forks/tokio-tungstenite
+ * [new ref]         0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186 -> refs/commit/0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186
+    Updating git repository `https://github.com/openai-oss-forks/tungstenite-rs`
+From https://github.com/openai-oss-forks/tungstenite-rs
+ * [new ref]         4fffad30fe373adbdcffab9545e9e9bf4f2fc19f -> refs/commit/4fffad30fe373adbdcffab9545e9e9bf4f2fc19f
+    Updating crates.io index
+    Updating git repository `https://github.com/dzbarsky/rules_rust`
+From https://github.com/dzbarsky/rules_rust
+ * [new ref]             b56cbaa8465e74127f1ea216f813cd377295ad81 -> refs/commit/b56cbaa8465e74127f1ea216f813cd377295ad81
+    Updating git repository `https://github.com/helix-editor/nucleo.git`
+From https://github.com/helix-editor/nucleo
+ * [new ref]         4253de9faabb4e5c6d81d946a5e35a90f87347ee -> refs/commit/4253de9faabb4e5c6d81d946a5e35a90f87347ee
+warning: patch `imbl v6.1.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+ Downloading crates ...
+  Downloaded block-buffer v0.12.0
+  Downloaded block-buffer v0.10.4
+  Downloaded cfg-if v1.0.4
+  Downloaded bitflags v2.13.2
+  Downloaded base64ct v1.8.3
+  Downloaded rustc_version v0.4.1
+  Downloaded version_check v0.9.5
+  Downloaded getrandom v0.4.3
+  Downloaded crypto-common v0.1.7
+  Downloaded errno v0.3.14
+  Downloaded digest v0.10.7
+  Downloaded digest v0.11.3
+  Downloaded curve25519-dalek-derive v0.1.1
+  Downloaded cpufeatures v0.3.0
+  Downloaded signature v3.0.0
+  Downloaded crypto-common v0.2.2
+  Downloaded sha2 v0.11.0
+  Downloaded generic-array v0.14.7
+  Downloaded subtle v2.6.1
+  Downloaded semver v1.0.27
+  Downloaded pkcs8 v0.11.0
+  Downloaded zeroize v1.9.1
+  Downloaded spki v0.8.1
+  Downloaded tempfile v3.27.0
+  Downloaded serde_core v1.0.229
+  Downloaded yansi v1.0.1
+  Downloaded serde v1.0.229
+  Downloaded typenum v1.20.0
+  Downloaded proc-macro2 v1.0.106
+  Downloaded ed25519-dalek v3.0.0
+  Downloaded der v0.8.2
+  Downloaded once_cell v1.21.4
+  Downloaded pretty_assertions v1.4.1
+  Downloaded sha2 v0.10.9
+  Downloaded diff v0.1.13
+  Downloaded const-oid v0.10.2
+  Downloaded hybrid-array v0.4.15
+  Downloaded unicode-ident v1.0.22
+  Downloaded syn v2.0.117
+  Downloaded quote v1.0.45
+  Downloaded ed25519 v3.0.0
+  Downloaded rustix v1.1.6
+  Downloaded cpufeatures v0.2.17
+  Downloaded fastrand v2.5.0
+  Downloaded curve25519-dalek v5.1.0
+  Downloaded libc v0.2.186
+  Downloaded linux-raw-sys v0.12.1
+   Compiling typenum v1.20.0
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling proc-macro2 v1.0.106
+   Compiling cfg-if v1.0.4
+   Compiling unicode-ident v1.0.22
+   Compiling zeroize v1.9.1
+   Compiling hybrid-array v0.4.15
+   Compiling quote v1.0.45
+   Compiling semver v1.0.27
+   Compiling const-oid v0.10.2
+   Compiling der v0.8.2
+   Compiling rustc_version v0.4.1
+   Compiling block-buffer v0.12.0
+   Compiling crypto-common v0.2.2
+   Compiling libc v0.2.186
+   Compiling digest v0.11.3
+   Compiling spki v0.8.1
+   Compiling curve25519-dalek v5.1.0
+   Compiling syn v2.0.117
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling cpufeatures v0.3.0
+   Compiling rustix v1.1.6
+   Compiling getrandom v0.4.3
+   Compiling digest v0.10.7
+   Compiling pkcs8 v0.11.0
+   Compiling signature v3.0.0
+   Compiling subtle v2.6.1
+   Compiling cpufeatures v0.2.17
+   Compiling linux-raw-sys v0.12.1
+   Compiling bitflags v2.13.2
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling sha2 v0.10.9
+   Compiling ed25519 v3.0.0
+   Compiling sha2 v0.11.0
+   Compiling fastrand v2.5.0
+   Compiling yansi v1.0.1
+   Compiling once_cell v1.21.4
+   Compiling diff v0.1.13
+   Compiling tempfile v3.27.0
+   Compiling pretty_assertions v1.4.1
+   Compiling ed25519-dalek v3.0.0
+   Compiling codex-hepta-types v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/hepta-types)
+   Compiling codex-hepta-learning-artifacts v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/hepta-learning-artifacts)
+    Finished `test` profile [unoptimized] target(s) in 16.52s
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.3` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@5.1.0` which wasn't produced by cargo metadata
+────────────
+ Nextest run ID 2de9bfb0-68b6-437d-b8cc-1941f8673479 with nextest profile: local
+    Starting 13 tests across 1 binary (221 tests skipped)
+        PASS [   0.009s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::cold_replay_rejects_tampered_body_and_independently_rehashed_wrong_receipt
+        PASS [   0.006s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::incomplete_unwitnessed_tail_is_trimmed_only_after_original_ack_is_proved
+  TRY 1 FAIL [   0.006s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::invalid_requests_and_capacity_leave_both_durable_files_unchanged
+  stdout ───
+
+    running 1 test
+    test cell_parameter_bundle_journal::tests::invalid_requests_and_capacity_leave_both_durable_files_unchanged ... FAILED
+
+    failures:
+
+    failures:
+        cell_parameter_bundle_journal::tests::invalid_requests_and_capacity_leave_both_durable_files_unchanged
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 233 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'cell_parameter_bundle_journal::tests::invalid_requests_and_capacity_leave_both_durable_files_unchanged' (3859) panicked at hepta-learning-artifacts/src/cell_parameter_bundle_journal_test_support.rs:7:66:
+    fixture ID: InvalidCharacter
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+   RETRY 2/2 [         ] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::invalid_requests_and_capacity_leave_both_durable_files_unchanged
+  TRY 2 FAIL [   0.006s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::invalid_requests_and_capacity_leave_both_durable_files_unchanged
+  stdout ───
+
+    running 1 test
+    test cell_parameter_bundle_journal::tests::invalid_requests_and_capacity_leave_both_durable_files_unchanged ... FAILED
+
+    failures:
+
+    failures:
+        cell_parameter_bundle_journal::tests::invalid_requests_and_capacity_leave_both_durable_files_unchanged
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 233 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'cell_parameter_bundle_journal::tests::invalid_requests_and_capacity_leave_both_durable_files_unchanged' (3862) panicked at hepta-learning-artifacts/src/cell_parameter_bundle_journal_test_support.rs:7:66:
+    fixture ID: InvalidCharacter
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        PASS [   0.006s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::lost_ack_after_actual_durable_witness_is_cold_recovered_once
+        PASS [   0.006s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::missing_witnessed_history_is_rejected_without_repair
+        PASS [   0.008s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::original_file_cold_open_replays_full_requests_and_historical_ack
+        PASS [   0.004s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::original_journal_and_witness_files_exclude_second_writers
+        PASS [   0.006s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::synced_frame_before_witness_failure_is_cold_recovered_once
+        PASS [   0.006s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::wrong_identity_empty_or_torn_witness_and_oversized_journal_are_refused
+        PASS [   0.003s] codex-hepta-learning-artifacts cell_parameter_bundle_journal_codec::tests::canonical_records_preserve_full_requests_and_distinct_operation_ids
+        PASS [   0.009s] codex-hepta-learning-artifacts cell_parameter_bundle_journal_codec::tests::malformed_version_length_tail_and_truncations_are_rejected
+        PASS [   0.003s] codex-hepta-learning-artifacts cell_parameter_bundle_journal_codec::tests::receipt_and_original_cas_identity_must_match_before_storage
+        PASS [   0.003s] codex-hepta-learning-artifacts cell_parameter_bundle_journal_codec::tests::rollback_full_body_and_historical_receipts_remain_distinct
+────────────
+     Summary [   0.086s] 13 tests run: 12 passed, 1 failed, 221 skipped
+  TRY 2 FAIL [   0.006s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::invalid_requests_and_capacity_leave_both_durable_files_unchanged
+error: test run failed
+error: recipe `test` failed on line 89 with exit code 100
