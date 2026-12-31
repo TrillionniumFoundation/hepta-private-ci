@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.hcsn.fbsde-boundary-matching-repair.v1",
+  "state": "completed_static_review_and_replacement_prepared",
+  "target": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "118762f1ce142d7b20e46d75e4a69f7a3bc25b55",
+    "path": "research/hcsn_fbsde_review_20261231/FBSDE_RECONSTRUCTION_REVIEW_ZH.md",
+    "blob": "4b827abe0d571892e1878e27947e0a4bf7104432",
+    "bytes": 13545,
+    "sha256": "d7845f6602e6eeceaecd77a7ea43b028f95039278468cb526f00fa8f7a1dfbb3",
+    "physical_lines": 137
+  },
+  "target_read_scope": "Entire fixed manuscript read; substantive mathematical review scoped to section 5 reset paragraph. Other historical numerical claims not independently recomputed.",
+  "fixed_path_and_blob_text_identical": true,
+  "replacement_anchor": {
+    "section": "5. reset、首达与 call/put 通道",
+    "first_line": 83,
+    "last_line": 85,
+    "occurrences": 1,
+    "exact_old_paragraph": {
+      "bytes": 316,
+      "sha256": "37f587d17801cea471f5fa6f52bc397ef71ff1856d69f576ac982a18e1955c30"
+    },
+    "replacement_file": "SECTION5_RESET_REPLACEMENT_V1_ZH.md"
+  },
+  "deliverables": [
+    {
+      "path": "SECTION5_RESET_REPLACEMENT_V1_ZH.md",
+      "bytes": 2873,
+      "sha256": "85062436258fd7fccfa06c27b28fc3493f47e322a786279a73bb25656fb1d47f"
+    },
+    {
+      "path": "REVIEW_COUNTEREXAMPLE_AND_LOCATION_V1_ZH.md",
+      "bytes": 5470,
+      "sha256": "9734269aa7f6a14051c78b2cc21d14f594f516e791b5419bb72df93f61407fee"
+    }
+  ],
+  "finding": "Boundary-only value matching plus differentiability does not imply the full spatial gradient pullback; retain guard-normal multiplier or specify neighborhood/zero-normal condition.",
+  "counterexample": "One-dimensional deterministic f_minus=1, f_plus=2, guard q=1, identity reset, zero running/junction cost, terminal cost q: boundary values match, pre gradient 2 and post gradient 1.",
+  "reviewed_prior_interfaces": [
+    {
+      "blob": "2b88c52b53eee88074fd75e4ad172a81c8ac571c",
+      "bytes": 22118,
+      "sha256": "8c58f8e13127478c08e2691027e2175f356411a6e01e4e31affef3f0c0bb900c",
+      "scope": "Already fully read reset theorem; current repair consistent with its sections 3 and 7"
+    },
+    {
+      "blob": "98acf528915b828a455665cdf5c9109ee6f4c10e",
+      "bytes": 6642,
+      "sha256": "69a14b1e78d12a3fc32baa2db324725ce552f309c9ea58eb3409f81a63941917",
+      "scope": "Already fully read theta addendum; sign conversion retained"
+    },
+    {
+      "blob": "c957840bbc4b5a79616af6c2928661d1fe167443",
+      "bytes": 11537,
+      "sha256": "698c281540a3933184b19bf1a6af8614f9911bf7ac951837677a73ad07d275a9",
+      "scope": "Already fully read exact supplied-jet event core; lambda=-p and mu=-nu, no execution acceptance transferred"
+    }
+  ],
+  "primary_sources": [
+    {
+      "title": "Pakniyat and Caines, The minimum principle of hybrid optimal control theory, MCSS 36 (2024)",
+      "url": "https://pakniyat.github.io/Publications/Pakniyat-MCSS2024.pdf",
+      "read_scope": "Theorem 2 statement, Hamiltonian convention, equations 19-22; PDF page index 8 / journal page 29 screenshot examined",
+      "web_refs": [
+        "turn641112637view0",
+        "turn827990274view0",
+        "turn827990274view1",
+        "turn809094634view1"
+      ],
+      "not_claimed": "Full 50-page proof or all applicability assumptions revalidated"
+    },
+    {
+      "title": "Bect, Baili, Fleury, arXiv:math/0504583v1 (2005)",
+      "url": "https://arxiv.org/html/math/0504583v1",
+      "read_scope": "Section 2 model, lifetime/no-Zeno condition, Proposition 3 random chain rule and generator formulas 9-13",
+      "web_refs": [
+        "turn641112637view1",
+        "turn827990274view2",
+        "turn809094634view0"
+      ],
+      "not_claimed": "Complete forward-density theorem or a theorem proving the repaired full-gradient/value conclusion"
+    }
+  ],
+  "execution": {
+    "source_imports": 0,
+    "python_or_other_processes": 0,
+    "models": 0,
+    "arrays": 0,
+    "solver_calls": 0,
+    "qualification_runs": 0,
+    "cloud_HIA": 0,
+    "old_unknown_operations": 0,
+    "offline_executor_probes": 0,
+    "git_commits": 0,
+    "git_ref_updates": 0
+  },
+  "original_modified": false,
+  "storage": "Unreferenced immutable Git tree in existing project; root controls merge/publication. Library Git-project exception.",
+  "metadata_activity": "Pure text reads, hand derivation, UTF-8/SHA256 and immutable Git object/readback only."
+}
