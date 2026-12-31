@@ -4,7 +4,7 @@
 
 本次直接核查的一手论文为 Ahmed Bahloul 的 [Weight-Space Programming as Compilation](https://arxiv.org/abs/2612.46094)，2026-12-29 提交。官方源码为 [ahmedehabb/wsp-compiler](https://github.com/ahmedehabb/wsp-compiler)。固定 commit 为 `90f9f4aa60c087e9e13657a148a26fc40fb9c918`，提交时间 2026-12-30 07:50:44 UTC，tree 为 `4b13129b77a9f181a025971686c0e8cc640536b5`。
 
-环境重连后原 `/tmp/a9c0_wsp_literature` 已不可见。本包重新取得 27 个官方文件，逐一验证 Git blob SHA 与长度，并保存 SHA-256。该固定 tree 未截断，未发现 AGENTS.md。原始源码和 MIT LICENSE 保存在 `upstream`，隔离修复副本在 `fixed_upstream`；原始文件未被修改。
+环境重连后原 `${FORMER_TEMP_ROOT}` 已不可见。本包重新取得 27 个官方文件，逐一验证 Git blob SHA 与长度，并保存 SHA-256。该固定 tree 未截断，未发现 AGENTS.md。原始源码和 MIT LICENSE 保存在 `upstream`，隔离修复副本在 `fixed_upstream`；原始文件未被修改。
 
 旧完整运行文件与 ZIP 没有伪造或重建为历史证据。本包使用新运行编号 `recovery_r1`。新 patch 与旧修复语义一致，但不是旧 patch 的逐字恢复；以本包新 SHA 和新结果为准。
 
@@ -69,3 +69,7 @@ python -B reproduce_recovery_r1.py
 ```
 
 驱动会核对所需 27 个原始源码文件的 SHA-256；执行范围仍限定于本包登记的函数和有限样本。
+
+## 公开环境路径导出说明
+
+本文件及 `COMMAND_RECEIPT.json`、`RECOVERY_HISTORY.json`、`recovery_r1/RESULT.json` 是明确标注的公开导出副本：本机执行路径已替换为逻辑占位符，未重跑实验，也未修改执行源码、数值结果或来源固定信息。原始字节与摘要保存在私有审计归档。`RECOVERY_HISTORY.json` 中 `new_result_sha256` 继续指向原始运行结果；公开导出副本具有独立摘要，见 `PUBLIC_PATH_EXPORTS.json`。这个前向提交不声称改写已存在的 Git 历史。

@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.wsp.compiler.public-path-exports.v1",
+  "source_commit": "9874c296af6ff273fa457aaaf0f1f1777575814e",
+  "scope": "Only public execution-path redaction; original private receipts and scientific results remain unchanged. Existing Git history is not rewritten.",
+  "placeholder_roles": {
+    "${PYTHON_EXECUTABLE}": "qualified interpreter selected by the reproducer",
+    "${AUDIT_ROOT}": "new isolated audit working directory",
+    "${FORMER_TEMP_ROOT}": "unavailable former temporary directory"
+  },
+  "exports": [
+    {
+      "path": "COMMAND_RECEIPT.json",
+      "original_raw_sha256": "6f0416b2a5e4b4b094d311d6de6493351ce779d0bd32c0b5c14fa932e995086a",
+      "public_export_sha256": "32969f4d06ed106c6f82161c42517fc7ce6e9cb5a753633be8ed66b03ef33092",
+      "placeholder_replacements": {
+        "${PYTHON_EXECUTABLE}": 1,
+        "${AUDIT_ROOT}": 2
+      }
+    },
+    {
+      "path": "README_RECOVERY_ZH.md",
+      "original_raw_sha256": "870a13dd71f8ca23af46cd9abe50106a29843e0e197e1933235189df2d5cbcbe",
+      "public_export_sha256": "7cc90cad865e59371adabefe367bd3e6b6dc3f9329dc751c06ad183c736df815",
+      "placeholder_replacements": {
+        "${FORMER_TEMP_ROOT}": 1
+      }
+    },
+    {
+      "path": "RECOVERY_HISTORY.json",
+      "original_raw_sha256": "dc56c4cfcc96d7c67d507e832a1155240846d6ab5a027d1d4fcb7dd9d34e650b",
+      "public_export_sha256": "53ebe710bc9ac1bb2dd1cdb74da3e0ef4d2395e280023ca815ec46a88b880c5b",
+      "placeholder_replacements": {
+        "${FORMER_TEMP_ROOT}": 1
+      }
+    },
+    {
+      "path": "recovery_r1/RESULT.json",
+      "original_raw_sha256": "44466dd7c564a3b864164d3afc224aff3cf95f3d073574b937a6bf27bd970ebc",
+      "public_export_sha256": "dc6d3bef0db24d76b296d1759f373219ac87535f6a7ee0ec5377ddd804748d9a",
+      "placeholder_replacements": {
+        "${PYTHON_EXECUTABLE}": 1
+      }
+    }
+  ]
+}
