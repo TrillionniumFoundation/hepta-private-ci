@@ -10,20 +10,10 @@ import numpy as np
 
 if __package__:
     from .mergeable_readout import Summary, _compress, _freeze, _matrix, _norm2, _validate, leaf
+    from .scalar_inputs import _nonnegative, _positive
 else:
     from mergeable_readout import Summary, _compress, _freeze, _matrix, _norm2, _validate, leaf
-
-
-def _positive(value, name):
-    if isinstance(value, (bool, np.bool_)):
-        raise ValueError(name + " must be positive and finite")
-    try:
-        value = float(value)
-    except (TypeError, ValueError, OverflowError) as exc:
-        raise ValueError(name + " must be positive and finite") from exc
-    if not math.isfinite(value) or value <= 0:
-        raise ValueError(name + " must be positive and finite")
-    return value
+    from scalar_inputs import _nonnegative, _positive
 
 
 def _centered(value, shape, name):
@@ -154,14 +144,7 @@ def perturbation_bound(summary, field, *, ridge, drift_spectral_bound,
     """
     r, rhs, _, residual = _validate(summary)
     lam = _positive(ridge, "ridge")
-    if isinstance(drift_spectral_bound, (bool, np.bool_)):
-        raise ValueError("invalid drift bound")
-    try:
-        eps = float(drift_spectral_bound)
-    except (TypeError, ValueError, OverflowError) as exc:
-        raise ValueError("invalid drift bound") from exc
-    if not math.isfinite(eps) or eps < 0:
-        raise ValueError("drift bound must be finite and nonnegative")
+    eps = _nonnegative(drift_spectral_bound, "drift bound")
     if not isinstance(evidence_scope, str) or not evidence_scope:
         raise ValueError("the drift bound requires an explicit evidence scope")
     shape = (rhs.shape[1], r.shape[1])

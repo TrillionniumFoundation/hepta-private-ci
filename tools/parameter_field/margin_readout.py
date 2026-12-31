@@ -7,6 +7,11 @@ import hashlib
 import math
 import numpy as np
 
+if __package__:
+    from .scalar_inputs import _positive
+else:
+    from scalar_inputs import _positive
+
 
 def _real(value, ndim, name):
     original = np.asarray(value)
@@ -23,18 +28,6 @@ def _freeze(a):
     result = np.array(a, dtype=np.float64, copy=True, order="C")
     result.flags.writeable = False
     return result
-
-
-def _positive(value, name):
-    if isinstance(value, (bool, np.bool_)):
-        raise ValueError(name + " must be positive and finite")
-    try:
-        value = float(value)
-    except (ValueError, TypeError, OverflowError) as exc:
-        raise ValueError(name + " must be positive and finite") from exc
-    if not math.isfinite(value) or value <= 0:
-        raise ValueError(name + " must be positive and finite")
-    return value
 
 
 def _norm(a):

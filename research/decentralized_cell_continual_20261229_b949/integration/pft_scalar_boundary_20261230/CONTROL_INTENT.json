@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.pft.scalar-boundary.controls.v1",
+  "source_status": "FROZEN_BEFORE_EXECUTION",
+  "source_commit": null,
+  "base_source": "cfd765bee95f5beff7a4985ab5b9d11f890d0e39",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-c",
+    "import os,sys,unittest; os.environ[\"OPENBLAS_NUM_THREADS\"]=\"1\"; os.environ[\"OMP_NUM_THREADS\"]=\"1\"; os.environ[\"MKL_NUM_THREADS\"]=\"1\"; sys.path.insert(0,sys.argv[1]); suite=unittest.defaultTestLoader.loadTestsFromName(\"tools.parameter_field.test_scalar_inputs\"); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(0 if result.wasSuccessful() else 1)",
+    "/home/agent/hepta-continuation-20261230/provider/pft_scalar_boundaries/work"
+  ],
+  "cwd": "/home/agent/hepta-continuation-20261230/provider/pft_scalar_boundaries/work",
+  "timeout_seconds": 30,
+  "maximum_output_bytes": 262144,
+  "expected_test_functions": 8,
+  "model_forwards": 0,
+  "fits": 0,
+  "scientific_panels": 0,
+  "source_files": [
+    {
+      "path": "tools/parameter_field/scalar_inputs.py",
+      "bytes": 1319,
+      "git_blob": "e7204353dfacb1ad9d806ba3f0f115b92883f8d9",
+      "sha256": "b9c06b2fedbe3b186ba649e1b79757f3109a2a9ef6d9d006730a8711becd3be4"
+    },
+    {
+      "path": "tools/parameter_field/test_scalar_inputs.py",
+      "bytes": 11175,
+      "git_blob": "a714f889c05a3eb22669920543b2a949d7bcfba1",
+      "sha256": "229d609ab28978eb002c67c0943091dcaa5f46924a79d31810a0b6ab0c66927d"
+    },
+    {
+      "path": "tools/parameter_field/margin_readout.py",
+      "bytes": 9513,
+      "git_blob": "bb1ca7a361d06c66534f8eb020ad2dc2394f922f",
+      "sha256": "e0ec1903bdf0d0e86e7d3b46c6a371c4432a98cff5517be0d8038c76007458a9"
+    },
+    {
+      "path": "tools/parameter_field/mergeable_readout.py",
+      "bytes": 7725,
+      "git_blob": "e4f2da8f26b39720f03dbdc6aaed01f509803615",
+      "sha256": "20e0ef6d08630a6f98b2d1d3c4e12dfbf40b9a9f8e1a9c39882b1ccd4e4ac1b8"
+    },
+    {
+      "path": "tools/parameter_field/summary_transport.py",
+      "bytes": 8496,
+      "git_blob": "e2867b023a945ab923178e61052e4f869e665803",
+      "sha256": "37695cf3ab346ce36c0de6654a5c4d34e4bf785eda630b9984486a95f43c2aff"
+    },
+    {
+      "path": "tools/parameter_field/observable_readout.py",
+      "bytes": 6782,
+      "git_blob": "bd3bdd677c7e5135f20a811935a1c40bf11b80f6",
+      "sha256": "095c212dfa7fc79ab90a044e6dda66296a1038a6da4d86ee21ef9014d622df54"
+    },
+    {
+      "path": "tools/parameter_field/completion_readout.py",
+      "bytes": 8195,
+      "git_blob": "366848b504c3fe3e674046089cd5aaaea44dcdbe",
+      "sha256": "31ff5e0a4cc02f3bd280d2cb0bfb4a344d0f635c04c4c069b85b3004d6e20862"
+    }
+  ],
+  "source_commit_bound_by_execution_receipt": true
+}

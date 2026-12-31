@@ -4,7 +4,6 @@ This is a finite fixed-feature construction. It minimizes the Frobenius
 change for the selected score displacements, not over all margin-feasible
 displacements. Full row rank outside the protected span is required.
 """
-import math
 import time
 import numpy as np
 from .margin_readout import (
@@ -12,6 +11,7 @@ from .margin_readout import (
     project_target_margin,
 )
 from .mergeable_readout import _ids
+from .scalar_inputs import _nonnegative
 
 
 def completion_margin_patch(field, hidden, targets, margin, *,
@@ -37,11 +37,7 @@ def completion_margin_patch(field, hidden, targets, margin, *,
     budget = None if max_update_norm is None else _positive(max_update_norm, "update budget")
     drift_budget = None
     if max_protected_drift is not None:
-        if isinstance(max_protected_drift, (bool, np.bool_)):
-            raise ValueError("invalid protected drift budget")
-        drift_budget = float(max_protected_drift)
-        if not math.isfinite(drift_budget) or drift_budget < 0:
-            raise ValueError("invalid protected drift budget")
+        drift_budget = _nonnegative(max_protected_drift, "protected drift budget")
     q = np.empty((d, 0)) if protected_basis is None else _real(protected_basis, 2, "protected basis")
     if q.shape[0] != d or q.shape[1] > d:
         raise ValueError("protected basis dimensions disagree")

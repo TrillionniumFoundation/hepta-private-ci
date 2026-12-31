@@ -7,6 +7,11 @@ from dataclasses import dataclass
 import math
 import numpy as np
 
+if __package__:
+    from .scalar_inputs import _nonnegative
+else:
+    from scalar_inputs import _nonnegative
+
 
 class ObservationMismatchError(ValueError):
     """The selected edit subspace cannot fit observations to tolerance."""
@@ -25,18 +30,6 @@ def _matrix(value, name):
     if array.ndim != 2 or min(array.shape) < 1 or not np.isfinite(array).all():
         raise ValueError(name + " must be a nonempty finite matrix")
     return array
-
-
-def _nonnegative(value, name):
-    if isinstance(value, (bool, np.bool_)):
-        raise ValueError(name + " must be a real tolerance")
-    try:
-        result = float(value)
-    except (TypeError, ValueError, OverflowError) as error:
-        raise ValueError(name + " must be a finite nonnegative scalar") from error
-    if not math.isfinite(result) or result < 0:
-        raise ValueError(name + " must be a finite nonnegative scalar")
-    return result
 
 
 def solve_observable_readout(hidden, log_probabilities, *, prior=None,

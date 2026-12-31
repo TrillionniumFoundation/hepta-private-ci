@@ -7,6 +7,11 @@ from dataclasses import dataclass
 import math
 import numpy as np
 
+if __package__:
+    from .scalar_inputs import _nonnegative
+else:
+    from scalar_inputs import _nonnegative
+
 _MAX_ROW_ID = int(np.iinfo(np.int64).max)
 
 
@@ -88,14 +93,7 @@ def _validate(summary):
         raise ValueError("summary right-hand side dimension")
     if not isinstance(summary.coordinate_id, str) or not summary.coordinate_id:
         raise ValueError("missing coordinate identity")
-    if isinstance(summary.residual_squared, (bool, np.bool_)):
-        raise ValueError("invalid orthogonal residual")
-    try:
-        residual = float(summary.residual_squared)
-    except (TypeError, ValueError, OverflowError) as exc:
-        raise ValueError("invalid orthogonal residual") from exc
-    if not math.isfinite(residual) or residual < 0.0:
-        raise ValueError("invalid orthogonal residual")
+    residual = _nonnegative(summary.residual_squared, "orthogonal residual")
     return r, rhs, ids, residual
 
 
@@ -155,13 +153,8 @@ def recover(summary, prior=None, rcond=None):
     vocabulary = rhs.shape[1]
     if rcond is None:
         rcond = max(n, feature) * np.finfo(np.float64).eps
-    if isinstance(rcond, (bool, np.bool_)):
-        raise ValueError("rcond must be a finite real number in [0,1)")
-    try:
-        rcond = float(rcond)
-    except (TypeError, ValueError, OverflowError) as exc:
-        raise ValueError("invalid rcond") from exc
-    if not math.isfinite(rcond) or not 0.0 <= rcond < 1.0:
+    rcond = _nonnegative(rcond, "rcond")
+    if rcond >= 1.0:
         raise ValueError("rcond must be a finite real number in [0,1)")
     if prior is None:
         before = np.zeros((vocabulary, feature), dtype=np.float64)
