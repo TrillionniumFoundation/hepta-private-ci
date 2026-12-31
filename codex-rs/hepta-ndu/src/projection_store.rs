@@ -13,6 +13,7 @@ use std::fs::OpenOptions;
 use std::fs::TryLockError;
 use std::io;
 use std::io::Read;
+#[cfg(not(feature = "hia-native"))]
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
@@ -95,7 +96,14 @@ fn sync_descriptor(file: &File) -> io::Result<()> {
 impl ProjectionPersistenceV1 for FsProjectionPersistenceV1 {
     fn write_temp(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
         let mut file = OpenOptions::new().write(true).create_new(true).open(path)?;
-        file.write_all(bytes)
+        #[cfg(feature = "hia-native")]
+        {
+            codex_utils_hia_native::fd_transfer::write_all(&mut file, bytes)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            file.write_all(bytes)
+        }
     }
 
     fn sync_temp(&self, path: &Path) -> io::Result<()> {

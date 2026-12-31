@@ -6018,7 +6018,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "ExecServer descriptor forwarding, Supervisor restart-journal staging writes, ordinary and segmented Ledger journal plus independent witness exact reads and encoded writes, run-start journal reads and writes, and durable inference-control journal reads and appends call the strict inherited-fd-transfer-v1 HIA implementation. Feature-gated Ledger recovery nonce reservations use the same native write implementation at the original target-before-nonce points. The explicit LedgerWriter::read_current_durable_snapshot entry revalidates the retained ledger and independent witness through those same original handles. Rust retains descriptor admission, locking, leases, seek, replay validation, synchronization ordering, poisoning, publication and lifecycle.",
+      "production_entry": "ExecServer descriptor forwarding, Supervisor restart-journal staging writes, ordinary and segmented Ledger journal plus independent witness exact reads and encoded writes, run-start journal reads and writes, and durable inference-control journal reads and appends call the strict inherited-fd-transfer-v1 HIA implementation. Feature-gated Ledger recovery nonce reservations use the same native write implementation at the original target-before-nonce points. The explicit LedgerWriter::read_current_durable_snapshot entry revalidates the retained ledger and independent witness through those same original handles. Feature-gated NDU projection staging writes use the same native write implementation before the existing file-sync, rename and directory-sync boundaries. Rust retains descriptor admission, locking, leases, seek, replay validation, synchronization ordering, poisoning, publication and lifecycle.",
       "consumer_packages": [
         {
           "package": "codex-exec-server",
@@ -6038,6 +6038,11 @@
         {
           "package": "codex-hepta-infer-core",
           "path": "codex-rs/hepta-infer-core",
+          "link_feature": "fd-transfer"
+        },
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu",
           "link_feature": "fd-transfer"
         }
       ],
