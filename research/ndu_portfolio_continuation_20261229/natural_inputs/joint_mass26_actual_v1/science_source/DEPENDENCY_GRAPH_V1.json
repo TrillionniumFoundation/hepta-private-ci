@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.joint-mass-qualification.dependency-graph.v1",
+  "status": "AUTHOR_SOURCE_READ_NOT_AST_OR_IMPORT",
+  "entry": "RUN_QUALIFICATION.py",
+  "imports": {
+    "RUN_QUALIFICATION.py": [
+      "pathlib",
+      "sys",
+      "joint_mass_qualification_v1.qualify"
+    ],
+    "joint_mass_qualification_v1.qualify": [
+      "argparse",
+      "json",
+      "os",
+      "resource",
+      "sys",
+      "time",
+      "q_clock",
+      "q_contract",
+      "q_evidence",
+      "q_run",
+      "q_wire"
+    ],
+    "q_clock": [
+      "signal",
+      "time",
+      "q_contract"
+    ],
+    "q_contract": [],
+    "q_wire": [
+      "dataclasses",
+      "fractions",
+      "hashlib",
+      "json",
+      "q_contract"
+    ],
+    "q_evidence": [
+      "hashlib",
+      "os",
+      "pathlib",
+      "re",
+      "stat",
+      "traceback",
+      "q_contract",
+      "q_wire"
+    ],
+    "q_admission": [
+      "hashlib",
+      "importlib.util",
+      "json",
+      "pathlib",
+      "re",
+      "sys",
+      "types",
+      "q_contract",
+      "q_evidence",
+      "q_wire"
+    ],
+    "q_collect": [
+      "time",
+      "q_checks",
+      "q_contract",
+      "q_evidence",
+      "q_wire"
+    ],
+    "q_checks": [
+      "fractions",
+      "q_contract"
+    ],
+    "q_oracle": [
+      "time",
+      "q_checks",
+      "q_contract",
+      "q_evidence",
+      "q_wire"
+    ],
+    "q_run": [
+      "time",
+      "q_admission",
+      "q_collect",
+      "q_contract",
+      "q_oracle",
+      "q_wire"
+    ],
+    "joint_mass_sensitivity_v1.__init__": [
+      "contract",
+      "core",
+      "work"
+    ],
+    "joint_mass_sensitivity_v1.contract": [
+      "dataclasses",
+      "fractions",
+      "work"
+    ],
+    "joint_mass_sensitivity_v1.core": [
+      "fractions",
+      "contract",
+      "work"
+    ],
+    "joint_mass_sensitivity_v1.work": [
+      "dataclasses",
+      "fractions",
+      "math",
+      "time"
+    ],
+    "qualification_reference.fixtures": [
+      "fractions"
+    ],
+    "qualification_reference.polynomial_reference": [
+      "fractions",
+      "time"
+    ]
+  },
+  "dynamic_loading": {
+    "core": "Fixed package, only after source admission; all pre-existing names rejected.",
+    "fixtures": "Exact original source; before cases.",
+    "reference": "Exact original source; only after all 26 candidate cases and 80-file seal readback."
+  },
+  "no_third_party_dependencies": true,
+  "ast_runs": 0,
+  "imports_executed_by_author": 0,
+  "scientific_runs": 0
+}
