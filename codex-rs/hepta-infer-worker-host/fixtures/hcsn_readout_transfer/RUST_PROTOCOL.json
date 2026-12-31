@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.hcsn.readout-transfer.qualification.v1",
+  "source_status": "frozen-before-first-run",
+  "baseline_head": "316a1cec1138fc8b7c60185b7216331bcc122071",
+  "provider_baseline": {
+    "name": "numeric-provider-normalized-16",
+    "archive_sha256": "9dd1ee1fa110f46d514c1d9877a248b68910dd0a5e3bcf01c4ebf0c218179a95",
+    "test_status": "4-neuron-plus-5-worker-passed-before-normalization"
+  },
+  "profile": {
+    "kernel": "HcsnProjectedNumeric32KernelV1",
+    "width": 4,
+    "layers": 1,
+    "memory_modes": 15,
+    "head_selection": "explicit-manual-fixture-candidate",
+    "issuer": "test-only-independent-Unix-issuer",
+    "authority_directory": "original-shared-fixture-owner-no-replacement",
+    "expected_new_affine_executions": 8
+  },
+  "new_tests": [
+    "readout_fence_carries_full_state_and_successor_consumes_events_after_cold_reopen",
+    "readout_transfer_rejects_changed_core_schema_transport_budget_and_stale_parent",
+    "readout_genesis_preserves_first_sequence_and_refuses_acknowledged_missing_state"
+  ],
+  "shared_hook_regressions": [
+    "exact_genesis_preserves_reachable_low_bits_and_population_cold_successors",
+    "legacy_target_is_preserved_and_exact_genesis_retry_keeps_original_receipt",
+    "incomplete_or_corrupted_genesis_and_witness_ahead_never_repair_away_evidence"
+  ],
+  "commands": [
+    "CARGO_INCREMENTAL=0 just test -p codex-hepta-infer-worker-host -E 'test(hcsn_readout_tests::)' --success-output immediate",
+    "CARGO_INCREMENTAL=0 just test -p codex-hepta-neuron -E 'test(exact_genesis_preserves_reachable_low_bits_and_population_cold_successors) | test(legacy_target_is_preserved_and_exact_genesis_retry_keeps_original_receipt) | test(incomplete_or_corrupted_genesis_and_witness_ahead_never_repair_away_evidence)' --success-output immediate"
+  ],
+  "predeclared_assertions": {
+    "state_carry": "all-F64-bits-and-numeric-u64-fields-exact-equality",
+    "continuation": "full-state-equality-to-original-unmodified-step_numeric32",
+    "first_numeric_sequence": "one-remains-one-at-genesis",
+    "clocks": "original-u64-origin-and-monotonic-retained; equal-time-allowed; rollback-rejected",
+    "source_fence": "old-prepared-token-and-new-admission-rejected-before-and-after-cold-reopen",
+    "recovery": "original-parent-and-target-journal-witness-reopen; no-new-process-claim",
+    "completed_retry": "same-receipt; panic-if-clock-sampled; unserved-issuer-accept-timeout",
+    "incompatible_target_cases": 11,
+    "rejection_mutation_checks": "snapshot-plus-all-regular-fixture-file-bytes",
+    "acknowledged_loss": "AcknowledgedHistoryMissing-without-repair",
+    "legacy_bytes": "original-Temporal-serialization-unchanged"
+  },
+  "measurement_scope": "print-real-existing-provider-latency-rss-queue; other-costs-unmeasured",
+  "failures": "preserve-first-run-errors-and-every-fix; no-relaxed-tolerances",
+  "post_test": "scoped-fix-and-final-fmt; retain-normalization-diff; no-tests-after-final-normalization",
+  "not_claimed": [
+    "production-issuer-or-calibration-acceptance",
+    "agentd-route-activation-or-automatic-deployment",
+    "globally-single-use-genesis-authority",
+    "whole-model-HIA-or-HIA-ELF-provider-integration",
+    "F64-strict-contraction-or-cross-environment-execution-identity",
+    "learned-head-quality-or-RSI"
+  ]
+}
