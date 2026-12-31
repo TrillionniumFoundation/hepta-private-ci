@@ -1,0 +1,146 @@
+{
+  "control_case_attempts": 18,
+  "core_runner_operator_unchanged_across_repair": true,
+  "distinct_cases_passed": 17,
+  "distinct_cases_total": 17,
+  "forwards": 0,
+  "old_math_API_qualification": {
+    "controls": {
+      "bytes": 33147,
+      "name": "SYNTHETIC_CONTROLS.json",
+      "sha256": "43f4fe1fea4bb902856a74cdf0ea00376d5cd5b9ad4da76dea4df05ef3f0e34c"
+    },
+    "passed": 31,
+    "rerun": false,
+    "tested_core_sha256": "42910e77f792efb4fd58ea82c6be95989be87309bf2ecccc4dfea756d5ce9f60"
+  },
+  "original_binding_suite": {
+    "bytes": 27992,
+    "name": "BINDING_CONTROLS.json",
+    "sha256": "dd4142a15fe9674de01f05a254176443ec0288db5febdf9b4a472c34f04f828d"
+  },
+  "original_failed_control_source": {
+    "bytes": 12457,
+    "name": "test_native_probability_v1_failed.py",
+    "sha256": "467e5206b87d30d2742a90ce63ddf3e974bea21120c9ec743a968dfe5fca1b48"
+  },
+  "original_operator": {
+    "bytes": 1478,
+    "name": "OPERATOR_RECEIPT.json",
+    "sha256": "b72f903f79db6ca42d6829e507620db2d5f492281f722e0c977520f3db2d51b3"
+  },
+  "original_suite_failure_retained": true,
+  "original_suite_passed": 16,
+  "original_suite_total": 17,
+  "passed_cases": [
+    {
+      "mode": "API",
+      "variant": "array_archive_binding"
+    },
+    {
+      "mode": "API",
+      "variant": "field_hash_mismatch"
+    },
+    {
+      "mode": "API",
+      "variant": "input_digest"
+    },
+    {
+      "mode": "API",
+      "variant": "native_count_mismatch"
+    },
+    {
+      "mode": "API",
+      "variant": "native_field_gate"
+    },
+    {
+      "mode": "API",
+      "variant": "native_gate_wrong_type"
+    },
+    {
+      "mode": "API",
+      "variant": "native_protocol_candidate"
+    },
+    {
+      "mode": "API",
+      "variant": "native_protocol_source"
+    },
+    {
+      "mode": "API",
+      "variant": "operator_artifact_binding"
+    },
+    {
+      "mode": "API",
+      "variant": "operator_failed"
+    },
+    {
+      "mode": "API",
+      "variant": "partial_argmax_tie"
+    },
+    {
+      "mode": "API",
+      "variant": "partial_exp_cap"
+    },
+    {
+      "mode": "API",
+      "variant": "protocol_missing_fields"
+    },
+    {
+      "mode": "API",
+      "variant": "success"
+    },
+    {
+      "mode": "API",
+      "variant": "target_digest"
+    },
+    {
+      "mode": "CLI",
+      "variant": "input_digest"
+    },
+    {
+      "mode": "CLI",
+      "variant": "success"
+    }
+  ],
+  "previous_sixteen_passed_cases_rerun": false,
+  "real_data_NPZ_reads": 0,
+  "real_data_audits": 0,
+  "repair_case": {
+    "mode": "API",
+    "variant": "partial_argmax_tie"
+  },
+  "repair_control": {
+    "bytes": 2845,
+    "name": "BINDING_CONTROLS.json",
+    "sha256": "ca5f9dbd40af8bfac50f32f82a1e9c0a9b489c2c328ad85c7e2c29b89fb4be27"
+  },
+  "repair_operator": {
+    "bytes": 1488,
+    "name": "OPERATOR_RECEIPT.json",
+    "sha256": "bfa933c6a26d7aa8f388cf0efd4124f0ab0d95fdd05637ac34f12a77080c65ef"
+  },
+  "repair_reason": "tie at competitor slot 3 occurs after two additional exponent evaluations in group 2; expected completed exponent count is 14, not 12; retain trace before any assertion",
+  "schema": "hepta.optimized_native_probability.qualification_union.v1",
+  "source_files": {
+    "controls": {
+      "bytes": 12647,
+      "name": "test_native_probability.py",
+      "sha256": "22dc47910acfb0a0f44a489e2003dc50f198bff666bd9f7c35d432219323249f"
+    },
+    "core": {
+      "bytes": 6579,
+      "name": "native_probability_core.py",
+      "sha256": "42910e77f792efb4fd58ea82c6be95989be87309bf2ecccc4dfea756d5ce9f60"
+    },
+    "operator": {
+      "bytes": 5365,
+      "name": "native_probability_operator.py",
+      "sha256": "912110a6defb6f990f75442151d764bf9f05cfe4cf63a800cf8078b2986b613d"
+    },
+    "runner": {
+      "bytes": 17711,
+      "name": "native_probability_audit.py",
+      "sha256": "e642b17eedbbfe725dc181b46d67e3e0cd8517c7df6dd6904adbb42b5793a796"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "all_passed": true,
+  "cases": [
+    {
+      "mode": "API",
+      "passed": true,
+      "result_status": "failed",
+      "returncode": 1,
+      "trace": {
+        "cost": {
+          "cpu_system_seconds": 0.0049929999999999974,
+          "cpu_user_seconds": 0.006295999999999996,
+          "excludes_final_artifact_serialization": true,
+          "includes_lazy_numpy_import": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 25884,
+          "wall_seconds": 0.011335942001096555
+        },
+        "error_type": "ValueError",
+        "phase": "rational_probability_bounds",
+        "status": "failed",
+        "work": {
+          "array_loads_attempted": 2,
+          "array_loads_completed": 2,
+          "canonical_fraction_checks_attempted": 1454,
+          "canonical_fraction_checks_completed": 1454,
+          "differences_attempted": 15,
+          "differences_completed": 14,
+          "exp_attempted": 14,
+          "exp_completed": 14,
+          "file_bytes_read": 100753,
+          "file_reads_attempted": 15,
+          "file_reads_completed": 15,
+          "groups_attempted": 3,
+          "groups_completed": 2,
+          "logits_promoted_attempted": 42,
+          "logits_promoted_completed": 42,
+          "max_canonical_fraction_bits_accepted": 317,
+          "max_canonical_fraction_bits_observed": 317,
+          "range_halves_attempted": 56,
+          "range_halves_completed": 56,
+          "series_terms_attempted": 462,
+          "series_terms_completed": 462,
+          "squares_attempted": 56,
+          "squares_completed": 56
+        }
+      },
+      "variant": "partial_argmax_tie"
+    }
+  ],
+  "cost": {
+    "cpu_system_self_seconds": 0.005609999999999997,
+    "cpu_user_self_seconds": 0.009256000000000014,
+    "peak_rss_self_kib": 25884,
+    "wall_seconds_after_imports": 0.015356194000560208
+  },
+  "math_core_controls_rerun": 0,
+  "math_core_controls_reused": 31,
+  "nested_costs_do_not_sum": true,
+  "passed": 1,
+  "real_data_NPZ_reads": 0,
+  "real_data_audit_executions": 0,
+  "schema": "hepta.optimized_native_probability.binding_controls.v1",
+  "scientific_forwards": 0,
+  "source_identities": [
+    {
+      "bytes": 17711,
+      "name": "native_probability_audit.py",
+      "sha256": "e642b17eedbbfe725dc181b46d67e3e0cd8517c7df6dd6904adbb42b5793a796"
+    },
+    {
+      "bytes": 6579,
+      "name": "native_probability_core.py",
+      "sha256": "42910e77f792efb4fd58ea82c6be95989be87309bf2ecccc4dfea756d5ce9f60"
+    },
+    {
+      "bytes": 5365,
+      "name": "native_probability_operator.py",
+      "sha256": "912110a6defb6f990f75442151d764bf9f05cfe4cf63a800cf8078b2986b613d"
+    },
+    {
+      "bytes": 12647,
+      "name": "test_native_probability.py",
+      "sha256": "22dc47910acfb0a0f44a489e2003dc50f198bff666bd9f7c35d432219323249f"
+    }
+  ],
+  "total": 1,
+  "weight_writes": 0
+}

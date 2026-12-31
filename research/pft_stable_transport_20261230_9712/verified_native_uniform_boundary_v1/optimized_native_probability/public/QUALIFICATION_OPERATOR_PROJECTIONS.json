@@ -1,0 +1,121 @@
+{
+  "is_projection": true,
+  "omitted": [
+    "request_id"
+  ],
+  "rows": [
+    {
+      "label": "controls_v1",
+      "operator_projection": {
+        "artifacts": [
+          {
+            "bytes": 27992,
+            "name": "BINDING_CONTROLS.json",
+            "sha256": "dd4142a15fe9674de01f05a254176443ec0288db5febdf9b4a472c34f04f828d"
+          },
+          {
+            "bytes": 295,
+            "name": "CHILD_RESOURCE.json",
+            "sha256": "7eed0bf6263f75e8b35887a6e1ed5d7713cd09b6a76c3e95057f5771ea9aa842"
+          },
+          {
+            "bytes": 0,
+            "name": "operator.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 49,
+            "name": "operator.stdout",
+            "sha256": "02570fea54b5846ae24a30e91974d40f8580ed63f29fc15ae6e786ce2e9fcca7"
+          }
+        ],
+        "cost": {
+          "child_cpu_system_seconds": 0.262859,
+          "child_cpu_user_seconds": 1.094061,
+          "child_peak_rss_kib": 26400,
+          "excludes_operator_final_serialization": true,
+          "includes_child_imports_and_final_artifacts": true,
+          "wall_seconds": 1.487926604999302
+        },
+        "entry_sha256": "467e5206b87d30d2742a90ce63ddf3e974bea21120c9ec743a968dfe5fca1b48",
+        "entry_unchanged_after_execution": true,
+        "mode": "synthetic",
+        "monetary_cost": null,
+        "returncode": 1,
+        "schema": "hepta.native_probability.operator.v1",
+        "scientific_forwards": 0,
+        "scientific_retry": false,
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "timed_out": false,
+        "timeout_seconds": 40,
+        "weight_writes": 0
+      },
+      "original": {
+        "bytes": 1478,
+        "name": "OPERATOR_RECEIPT.json",
+        "sha256": "b72f903f79db6ca42d6829e507620db2d5f492281f722e0c977520f3db2d51b3"
+      }
+    },
+    {
+      "label": "controls_repair_v2",
+      "operator_projection": {
+        "artifacts": [
+          {
+            "bytes": 2845,
+            "name": "BINDING_CONTROLS.json",
+            "sha256": "ca5f9dbd40af8bfac50f32f82a1e9c0a9b489c2c328ad85c7e2c29b89fb4be27"
+          },
+          {
+            "bytes": 284,
+            "name": "CHILD_RESOURCE.json",
+            "sha256": "f97398bac312e7dbe782644de1d3bccef64de0b46045fabcfc964da195b00748"
+          },
+          {
+            "bytes": 0,
+            "name": "operator.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 46,
+            "name": "operator.stdout",
+            "sha256": "de6dab2f9bfb894a7fd1503a0593fcb87606e4cdceb217079c66b1d902d7ac1f"
+          }
+        ],
+        "cost": {
+          "child_cpu_system_seconds": 0.055958,
+          "child_cpu_user_seconds": 0.245851,
+          "child_peak_rss_kib": 25884,
+          "excludes_operator_final_serialization": true,
+          "includes_child_imports_and_final_artifacts": true,
+          "wall_seconds": 0.3209485479983414
+        },
+        "entry_sha256": "22dc47910acfb0a0f44a489e2003dc50f198bff666bd9f7c35d432219323249f",
+        "entry_unchanged_after_execution": true,
+        "mode": "synthetic",
+        "monetary_cost": null,
+        "returncode": 0,
+        "schema": "hepta.native_probability.operator.v1",
+        "scientific_forwards": 0,
+        "scientific_retry": false,
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "timed_out": false,
+        "timeout_seconds": 40,
+        "weight_writes": 0
+      },
+      "original": {
+        "bytes": 1488,
+        "name": "OPERATOR_RECEIPT.json",
+        "sha256": "bfa933c6a26d7aa8f388cf0efd4124f0ab0d95fdd05637ac34f12a77080c65ef"
+      }
+    }
+  ],
+  "schema": "hepta.qualification_operator_projections.v1"
+}

@@ -1,0 +1,249 @@
+{
+  "all_groups_passed": true,
+  "all_targets_strict_argmax": true,
+  "cost": {
+    "cpu_system_seconds": 0.038696999999999995,
+    "cpu_user_seconds": 0.081439,
+    "excludes_final_artifact_serialization": true,
+    "includes_lazy_numpy_import": true,
+    "monetary_cost": null,
+    "peak_rss_kib": 26752,
+    "wall_seconds": 0.12062824200074829
+  },
+  "exact_promotion": true,
+  "group_count": 6,
+  "holdout_generalization_claim": false,
+  "input_snapshots": {
+    "native_arrays": {
+      "bytes": 671168,
+      "name": "OPTIMIZED_NATIVE_ARRAYS.private.npz",
+      "sha256": "b4d501a82b91a4bab20cafa9c898bf15f5b32c1164354954bfc72e149e5b767c"
+    },
+    "native_operator": {
+      "bytes": 2253,
+      "name": "OPERATOR_RECEIPT.json",
+      "sha256": "3f51b49c86cecb88dc38a76caf9c3c35df1c1eb7a750015b13d3786b8c1e0a01"
+    },
+    "native_parameter_manifest": {
+      "bytes": 4021,
+      "name": "OPTIMIZED_NATIVE_PARAMETER_MANIFEST.json",
+      "sha256": "a213abd07979a2370f0afed04971ed293ebbfbc4486fad3650d50eb681a59273"
+    },
+    "native_protocol": {
+      "bytes": 5016,
+      "name": "OPTIMIZED_NATIVE_PROTOCOL_V1.json",
+      "sha256": "79946049b833df70d2a769b5ca0cc3e06a8c0edbb9020e408fd925c7ca5f5be7"
+    },
+    "native_result": {
+      "bytes": 8862,
+      "name": "OPTIMIZED_NATIVE_RESULTS.public.json",
+      "sha256": "fb63be9edee665f7dcf4221fe72100d4b80bf05a9edc7d03d6ccd66ca43a0455"
+    },
+    "original_input": {
+      "bytes": 2284766,
+      "name": "LAYA_GELU_INPUTS.private.npz",
+      "sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592"
+    }
+  },
+  "logits_dtype": "float32",
+  "method": {
+    "groups": 6,
+    "max_difference": 64,
+    "max_fraction_bits": 8192,
+    "max_reduced_argument": "1/2",
+    "precision_bits": 128,
+    "slots": 7,
+    "taylor_lower_degree": 33,
+    "taylor_upper_degree": 32,
+    "threshold": "9/10"
+  },
+  "model_parameter_arrays_loaded": 0,
+  "native_parent_binding": {
+    "all_native_observation_gates_passed": true,
+    "all_native_structural_gates_passed": true,
+    "all_ten_applied_fields_match_expected": true,
+    "baseline_all_bitwise_equal": true,
+    "calls": {
+      "baseline_scorer_forwards": 6,
+      "candidate_scorer_forwards": 6
+    },
+    "candidate_sha256": "579ea3716bd21974a1d8eda2fe368993b689ffb63ba7f76bf966ed35a75c8a13",
+    "captured_h1_bitwise_unchanged": true,
+    "complete_final_field_roster_archived": true,
+    "encoder_forwards": 0,
+    "f64_reference_forwards": 0,
+    "fields_archived_from_actual_parameter_tensors": true,
+    "input_bindings_verified_after_execution": true,
+    "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+    "native_logits_sha256": "1f100e812a6bf4b4ac9d55511705a9a1f8119eb20e99a1614c9bbe70f28be61a",
+    "new_candidates_constructed": 0,
+    "nonselected_body_and_head_words_unchanged": true,
+    "original_parameter_buffers_unchanged": true,
+    "parent_id": "ef47f59bc310b85d4c999108669dd2b8a861370708cffdc4e90db2bcbaacfa6e",
+    "production_writes": 0,
+    "protocol_identity": {
+      "bytes": 5016,
+      "name": "OPTIMIZED_NATIVE_PROTOCOL_V1.json",
+      "sha256": "79946049b833df70d2a769b5ca0cc3e06a8c0edbb9020e408fd925c7ca5f5be7"
+    },
+    "schema": "hepta.optimized_native.result.v1",
+    "scientific_retry": false,
+    "source_bindings_verified_after_execution": true,
+    "source_bindings_verified_before_execution": true,
+    "status": "replayed"
+  },
+  "numpy": "2.3.5",
+  "probability_bounds": [
+    {
+      "group": 0,
+      "lower_ge_9_over_10": true,
+      "probability_lower": {
+        "denominator": "377668172222028872929399889824695993575",
+        "numerator": "340282366920938463463374607431768211456"
+      },
+      "probability_upper": {
+        "denominator": "377668172222028872929399889824695993563",
+        "numerator": "340282366920938463463374607431768211456"
+      }
+    },
+    {
+      "group": 1,
+      "lower_ge_9_over_10": true,
+      "probability_lower": {
+        "denominator": "94420086146958916054410943822800080345",
+        "numerator": "85070591730234615865843651857942052864"
+      },
+      "probability_upper": {
+        "denominator": "47210043073479458027205471911400040171",
+        "numerator": "42535295865117307932921825928971026432"
+      }
+    },
+    {
+      "group": 2,
+      "lower_ge_9_over_10": true,
+      "probability_lower": {
+        "denominator": "377670454209769934676228219811042330193",
+        "numerator": "340282366920938463463374607431768211456"
+      },
+      "probability_upper": {
+        "denominator": "377670454209769934676228219811042330181",
+        "numerator": "340282366920938463463374607431768211456"
+      }
+    },
+    {
+      "group": 3,
+      "lower_ge_9_over_10": true,
+      "probability_lower": {
+        "denominator": "188835227151314960587781141510516404593",
+        "numerator": "170141183460469231731687303715884105728"
+      },
+      "probability_upper": {
+        "denominator": "188835227151314960587781141510516404587",
+        "numerator": "170141183460469231731687303715884105728"
+      }
+    },
+    {
+      "group": 4,
+      "lower_ge_9_over_10": true,
+      "probability_lower": {
+        "denominator": "94418184142240569639963122129439977689",
+        "numerator": "85070591730234615865843651857942052864"
+      },
+      "probability_upper": {
+        "denominator": "47209092071120284819981561064719988843",
+        "numerator": "42535295865117307932921825928971026432"
+      }
+    },
+    {
+      "group": 5,
+      "lower_ge_9_over_10": true,
+      "probability_lower": {
+        "denominator": "377684910699505626656249785260306344801",
+        "numerator": "340282366920938463463374607431768211456"
+      },
+      "probability_upper": {
+        "denominator": "188842455349752813328124892630153172395",
+        "numerator": "170141183460469231731687303715884105728"
+      }
+    }
+  ],
+  "protocol_identity": {
+    "bytes": 9251,
+    "name": "OPTIMIZED_NATIVE_PROBABILITY_PROTOCOL_V1.json",
+    "sha256": "e2a4b6b52dc89d80d36b5f011a131a154c8f73f78f081f0b2e6b7a427133c1f3"
+  },
+  "schema": "hepta.optimized_native_probability.audit.v1",
+  "scientific_forwards": 0,
+  "scientific_retry": false,
+  "scope": "real_softmax_of_exactly_promoted_sealed_native_F32_logits",
+  "source_bindings_verified_after_execution": true,
+  "source_bindings_verified_before_execution": true,
+  "source_files": {
+    "controls": {
+      "bytes": 12647,
+      "name": "test_native_probability.py",
+      "sha256": "22dc47910acfb0a0f44a489e2003dc50f198bff666bd9f7c35d432219323249f"
+    },
+    "core": {
+      "bytes": 6579,
+      "name": "native_probability_core.py",
+      "sha256": "42910e77f792efb4fd58ea82c6be95989be87309bf2ecccc4dfea756d5ce9f60"
+    },
+    "operator": {
+      "bytes": 5365,
+      "name": "native_probability_operator.py",
+      "sha256": "912110a6defb6f990f75442151d764bf9f05cfe4cf63a800cf8078b2986b613d"
+    },
+    "runner": {
+      "bytes": 17711,
+      "name": "native_probability_audit.py",
+      "sha256": "e642b17eedbbfe725dc181b46d67e3e0cd8517c7df6dd6904adbb42b5793a796"
+    }
+  },
+  "status": "passed",
+  "strict_bound_for_complete_floating_point_graph": false,
+  "trace": {
+    "cost": {
+      "cpu_system_seconds": 0.038696999999999995,
+      "cpu_user_seconds": 0.081439,
+      "excludes_final_artifact_serialization": true,
+      "includes_lazy_numpy_import": true,
+      "monetary_cost": null,
+      "peak_rss_kib": 26752,
+      "wall_seconds": 0.12062824200074829
+    },
+    "phase": "completed",
+    "status": "completed",
+    "work": {
+      "array_loads_attempted": 2,
+      "array_loads_completed": 2,
+      "canonical_fraction_checks_attempted": 3642,
+      "canonical_fraction_checks_completed": 3642,
+      "differences_attempted": 36,
+      "differences_completed": 36,
+      "exp_attempted": 36,
+      "exp_completed": 36,
+      "file_bytes_read": 3069941,
+      "file_reads_attempted": 15,
+      "file_reads_completed": 15,
+      "groups_attempted": 6,
+      "groups_completed": 6,
+      "logits_promoted_attempted": 42,
+      "logits_promoted_completed": 42,
+      "max_canonical_fraction_bits_accepted": 684,
+      "max_canonical_fraction_bits_observed": 684,
+      "range_halves_attempted": 132,
+      "range_halves_completed": 132,
+      "series_terms_attempted": 1188,
+      "series_terms_completed": 1188,
+      "squares_attempted": 132,
+      "squares_completed": 132
+    }
+  },
+  "weight_writes": 0,
+  "witness": {
+    "bytes": 118154,
+    "name": "NATIVE_PROBABILITY_WITNESS.private.json",
+    "sha256": "6da70073f5c92a48d90449a64c9a383e999d744266b592c23d1e0b71b5d22dda"
+  }
+}

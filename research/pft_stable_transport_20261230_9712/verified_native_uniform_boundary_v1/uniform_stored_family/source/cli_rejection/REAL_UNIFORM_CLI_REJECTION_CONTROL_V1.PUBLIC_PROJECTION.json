@@ -1,0 +1,129 @@
+{
+  "omitted_fields": [
+    "command"
+  ],
+  "original_identity": {
+    "bytes": 4717,
+    "sha256": "5999bfdd86655736c62706bd4c96f76631cd3e3db0f4f220c6608a74e81e0753"
+  },
+  "record_except_omitted_fields": {
+    "actual_model_forwards": 0,
+    "actual_npz_reads": 0,
+    "actual_uniform_audits": 0,
+    "checks": {
+      "eight_sources_unchanged": true,
+      "failed_trace_persisted": true,
+      "failure_at_file_validation": true,
+      "file_audit_attempted_once_not_completed": true,
+      "operator_no_timeout": true,
+      "outer_expected_exit_2": true,
+      "outer_no_timeout": true,
+      "real_child_expected_exit_2": true,
+      "real_child_started_once": true,
+      "real_profile_passed": true,
+      "source_request_bindings_retained": true,
+      "zero_file_loader_reference_reads": true,
+      "zero_geometry": true,
+      "zero_npz_processing_and_calls": true,
+      "zero_uniform_math": true
+    },
+    "child_partial_result_identity": {
+      "bytes": 2356,
+      "sha256": "9f08a9ff7c75beb960f8eb06d50aeee50743e90709a813e29d681a63a1372c28"
+    },
+    "cost_scope": "Whole real operator process and its child; do not add the nested child receipt cost.",
+    "file_io_scope": "No adapter file-reference read; source/freeze/request/import reads did occur. Total I/O bytes not measured.",
+    "freeze_identity": {
+      "bytes": 2229,
+      "sha256": "e706ef3c58dbcdf4264a1272dbed250613aa1ee5ff3bb46df88a32ff65adb98d"
+    },
+    "operator_invocations": 1,
+    "operator_receipt_identity": {
+      "bytes": 1570,
+      "sha256": "a2588e973b736289f6ce314e81460f15ab1eabe9e12e513d3d10f336b3c1ac57"
+    },
+    "request_identity": {
+      "bytes": 74,
+      "sha256": "05d1d66fc4bb1e9cf4f8ba2869ceec343d6904bfe867609b8272c0aa2e1ea298"
+    },
+    "schema": "hepta.uniform-storage.real-cli-rejection-control.v1",
+    "source_after": {
+      "run_uniform_audit.py": {
+        "bytes": 3025,
+        "sha256": "f3a1ee0d1dd47a90aebb0adcc2fc50414ec1ed0a2e58015fbee3a2da7b098dd5"
+      },
+      "run_uniform_operator.py": {
+        "bytes": 6427,
+        "sha256": "38259b8b7dd6ddaa1a275796324105aff0ee6152d043585b3cfc3f7e2b885c53"
+      },
+      "uniform_adapter.py": {
+        "bytes": 8737,
+        "sha256": "55d72e522039b75aa24ec67676c1a28e60730c775cf06f7e2d33c132bae888b4"
+      },
+      "uniform_bounds.py": {
+        "bytes": 10534,
+        "sha256": "9bcc4428b6159c719c839bbdaabd5bf8d284f434f2fee6149aba0c92e34694dd"
+      },
+      "uniform_evidence.py": {
+        "bytes": 10207,
+        "sha256": "6f76dce88ee04b3aa95d2ff809a02fa24319c68b94c0e71eaf2127fe1576fbe0"
+      },
+      "uniform_exact.py": {
+        "bytes": 5187,
+        "sha256": "2b80f8490bf7890c108975b5d7d91d0cf5728d64ab9fec5721524f69fba9dcf3"
+      },
+      "uniform_io.py": {
+        "bytes": 7613,
+        "sha256": "189c562d3b65e11a86d746196ce9eb2cfc80e175c43924de8d15d31644bf0751"
+      },
+      "uniform_runtime.py": {
+        "bytes": 4780,
+        "sha256": "b922b8676acd77acd0fca770877d378eb33ce113623d5ec9d1204e4df49990c1"
+      }
+    },
+    "source_before": {
+      "run_uniform_audit.py": {
+        "bytes": 3025,
+        "sha256": "f3a1ee0d1dd47a90aebb0adcc2fc50414ec1ed0a2e58015fbee3a2da7b098dd5"
+      },
+      "run_uniform_operator.py": {
+        "bytes": 6427,
+        "sha256": "38259b8b7dd6ddaa1a275796324105aff0ee6152d043585b3cfc3f7e2b885c53"
+      },
+      "uniform_adapter.py": {
+        "bytes": 8737,
+        "sha256": "55d72e522039b75aa24ec67676c1a28e60730c775cf06f7e2d33c132bae888b4"
+      },
+      "uniform_bounds.py": {
+        "bytes": 10534,
+        "sha256": "9bcc4428b6159c719c839bbdaabd5bf8d284f434f2fee6149aba0c92e34694dd"
+      },
+      "uniform_evidence.py": {
+        "bytes": 10207,
+        "sha256": "6f76dce88ee04b3aa95d2ff809a02fa24319c68b94c0e71eaf2127fe1576fbe0"
+      },
+      "uniform_exact.py": {
+        "bytes": 5187,
+        "sha256": "2b80f8490bf7890c108975b5d7d91d0cf5728d64ab9fec5721524f69fba9dcf3"
+      },
+      "uniform_io.py": {
+        "bytes": 7613,
+        "sha256": "189c562d3b65e11a86d746196ce9eb2cfc80e175c43924de8d15d31644bf0751"
+      },
+      "uniform_runtime.py": {
+        "bytes": 4780,
+        "sha256": "b922b8676acd77acd0fca770877d378eb33ce113623d5ec9d1204e4df49990c1"
+      }
+    },
+    "status": "PASS",
+    "subprocess_mocked": false,
+    "synthetic_invalid_schema": true,
+    "whole_operator_process_cost": {
+      "peak_rss_kib": 26868,
+      "system_cpu_seconds": 0.168905,
+      "user_cpu_seconds": 0.548959,
+      "wall_seconds": 0.7300993220014789
+    }
+  },
+  "schema": "hepta.uniform.cli-public-projection.v1"
+}

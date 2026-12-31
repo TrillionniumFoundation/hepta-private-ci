@@ -1,0 +1,1282 @@
+{
+  "actual_Torch_forwards": 0,
+  "all_passed": true,
+  "cases": [
+    {
+      "CLI": false,
+      "case": "success",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.15000000000000002,
+          "cpu_user_seconds": 0.226117,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.38105457999881764
+        },
+        "error": null,
+        "status": "replayed",
+        "work": {
+          "baseline_groups_verified": 6,
+          "baseline_scorer_forwards_returned": 6,
+          "baseline_scorer_forwards_started": 6,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 6,
+          "candidate_scorer_forwards_returned": 6,
+          "candidate_scorer_forwards_started": 6,
+          "field_checks_attempted": 70,
+          "field_checks_completed": 70,
+          "file_bytes_read": 183378,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 20,
+          "parameter_tensor_copies_completed": 20,
+          "parent_conversions_attempted": 10,
+          "parent_conversions_completed": 10,
+          "torch_imports_attempted": 1,
+          "torch_imports_completed": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "bad_row",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.015424999999999967,
+          "cpu_user_seconds": 0.14161800000000002,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.15705406099914399
+        },
+        "error": {
+          "message": "selected_rows_not_unique_ascending_4_to_767",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 0,
+          "baseline_scorer_forwards_returned": 0,
+          "baseline_scorer_forwards_started": 0,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 0,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "field_checks_attempted": 0,
+          "field_checks_completed": 0,
+          "file_bytes_read": 183366,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 0,
+          "parameter_tensor_copies_completed": 0,
+          "parent_conversions_attempted": 0,
+          "parent_conversions_completed": 0,
+          "torch_imports_attempted": 0,
+          "torch_imports_completed": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "duplicate_row",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.0,
+          "cpu_user_seconds": 0.09065400000000001,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.09066646099927311
+        },
+        "error": {
+          "message": "selected_rows_not_unique_ascending_4_to_767",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 0,
+          "baseline_scorer_forwards_returned": 0,
+          "baseline_scorer_forwards_started": 0,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 0,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "field_checks_attempted": 0,
+          "field_checks_completed": 0,
+          "file_bytes_read": 183404,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 0,
+          "parameter_tensor_copies_completed": 0,
+          "parent_conversions_attempted": 0,
+          "parent_conversions_completed": 0,
+          "torch_imports_attempted": 0,
+          "torch_imports_completed": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "nonselected_body_signed_zero",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.0,
+          "cpu_user_seconds": 0.05763699999999994,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.05765830999916943
+        },
+        "error": {
+          "message": "nonselected_body_words_changed",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 0,
+          "baseline_scorer_forwards_returned": 0,
+          "baseline_scorer_forwards_started": 0,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 0,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "field_checks_attempted": 20,
+          "field_checks_completed": 20,
+          "file_bytes_read": 183468,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 0,
+          "parameter_tensor_copies_completed": 0,
+          "parent_conversions_attempted": 10,
+          "parent_conversions_completed": 10,
+          "torch_imports_attempted": 0,
+          "torch_imports_completed": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "nonselected_head",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.0,
+          "cpu_user_seconds": 0.05602799999999997,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.05603823800083774
+        },
+        "error": {
+          "message": "nonselected_head_words_changed",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 0,
+          "baseline_scorer_forwards_returned": 0,
+          "baseline_scorer_forwards_started": 0,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 0,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "field_checks_attempted": 20,
+          "field_checks_completed": 20,
+          "file_bytes_read": 183422,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 0,
+          "parameter_tensor_copies_completed": 0,
+          "parent_conversions_attempted": 10,
+          "parent_conversions_completed": 10,
+          "torch_imports_attempted": 0,
+          "torch_imports_completed": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "other_field",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.0,
+          "cpu_user_seconds": 0.06343199999999971,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.06349131699971622
+        },
+        "error": {
+          "message": "other_eight_fields_changed",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 0,
+          "baseline_scorer_forwards_returned": 0,
+          "baseline_scorer_forwards_started": 0,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 0,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "field_checks_attempted": 20,
+          "field_checks_completed": 20,
+          "file_bytes_read": 183404,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 0,
+          "parameter_tensor_copies_completed": 0,
+          "parent_conversions_attempted": 10,
+          "parent_conversions_completed": 10,
+          "torch_imports_attempted": 0,
+          "torch_imports_completed": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "nonfinite_candidate",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.0,
+          "cpu_user_seconds": 0.045857999999999954,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.04592536800009839
+        },
+        "error": {
+          "message": "loaded_array_not_bound_or_nonfinite:candidate:base_w1",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 0,
+          "baseline_scorer_forwards_returned": 0,
+          "baseline_scorer_forwards_started": 0,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 9,
+          "candidate_array_decodes_completed": 9,
+          "candidate_arrays_checked_attempted": 0,
+          "candidate_arrays_checked_completed": 0,
+          "candidate_arrays_verified": 8,
+          "candidate_groups_verified": 0,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "field_checks_attempted": 0,
+          "field_checks_completed": 0,
+          "file_bytes_read": 183430,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 0,
+          "parameter_tensor_copies_completed": 0,
+          "parent_conversions_attempted": 0,
+          "parent_conversions_completed": 0,
+          "torch_imports_attempted": 0,
+          "torch_imports_completed": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "bad_u",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.0,
+          "cpu_user_seconds": 0.096638,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.09664852100104326
+        },
+        "error": {
+          "message": "frozen_scale_u_outside_domain",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 0,
+          "baseline_scorer_forwards_returned": 0,
+          "baseline_scorer_forwards_started": 0,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 0,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "field_checks_attempted": 0,
+          "field_checks_completed": 0,
+          "file_bytes_read": 183366,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 0,
+          "parameter_tensor_copies_completed": 0,
+          "parent_conversions_attempted": 0,
+          "parent_conversions_completed": 0,
+          "torch_imports_attempted": 0,
+          "torch_imports_completed": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "wrong_candidate_dtype",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.01958199999999999,
+          "cpu_user_seconds": 0.14398199999999983,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.16833955500078446
+        },
+        "error": {
+          "message": "candidate_array_shape_dtype_or_finiteness_invalid:base_w1",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 0,
+          "baseline_scorer_forwards_returned": 0,
+          "baseline_scorer_forwards_started": 0,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 3,
+          "candidate_arrays_checked_completed": 2,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 0,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "field_checks_attempted": 0,
+          "field_checks_completed": 0,
+          "file_bytes_read": 188038,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 0,
+          "parameter_tensor_copies_completed": 0,
+          "parent_conversions_attempted": 0,
+          "parent_conversions_completed": 0,
+          "torch_imports_attempted": 0,
+          "torch_imports_completed": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "stale_parent",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.04054000000000002,
+          "cpu_user_seconds": 0.08360499999999993,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.1267108090014517
+        },
+        "error": {
+          "message": "field_bytes_not_expected:base_w1",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 0,
+          "baseline_scorer_forwards_returned": 0,
+          "baseline_scorer_forwards_started": 0,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 0,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "field_checks_attempted": 3,
+          "field_checks_completed": 2,
+          "file_bytes_read": 183398,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 0,
+          "parameter_tensor_copies_completed": 0,
+          "parent_conversions_attempted": 10,
+          "parent_conversions_completed": 10,
+          "torch_imports_attempted": 0,
+          "torch_imports_completed": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "strict_reject",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 4.900000000007676e-05,
+          "cpu_user_seconds": 0.007066000000000017,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.007129493998945691
+        },
+        "error": {
+          "message": "strict_prerequisite_not_passed:all_six_probability_admissions",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_scorer_forwards_returned": 0,
+          "baseline_scorer_forwards_started": 0,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "file_bytes_read": 183404,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "torch_imports_attempted": 0,
+          "torch_imports_completed": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "u_strict_mismatch",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.010942000000000007,
+          "cpu_user_seconds": 0.07067999999999985,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.08189745100025903
+        },
+        "error": {
+          "message": "candidate_u_not_same_as_strict_head_rule",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 0,
+          "baseline_scorer_forwards_returned": 0,
+          "baseline_scorer_forwards_started": 0,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 0,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "field_checks_attempted": 20,
+          "field_checks_completed": 20,
+          "file_bytes_read": 183420,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 0,
+          "parameter_tensor_copies_completed": 0,
+          "parent_conversions_attempted": 10,
+          "parent_conversions_completed": 10,
+          "torch_imports_attempted": 0,
+          "torch_imports_completed": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "bad_input_digest",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.0005330000000000057,
+          "cpu_user_seconds": 0.014419000000000182,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.014962571000069147
+        },
+        "error": {
+          "message": "file_bytes_or_version_changed",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_scorer_forwards_returned": 0,
+          "baseline_scorer_forwards_started": 0,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "file_bytes_read": 136174,
+          "file_reads_attempted": 16,
+          "file_reads_completed": 15,
+          "torch_imports_attempted": 0,
+          "torch_imports_completed": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "bad_source_digest",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.005407999999999968,
+          "cpu_user_seconds": 0.018278000000000016,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.02369622299920593
+        },
+        "error": {
+          "message": "file_bytes_or_version_changed",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_scorer_forwards_returned": 0,
+          "baseline_scorer_forwards_started": 0,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "file_bytes_read": 36150,
+          "file_reads_attempted": 3,
+          "file_reads_completed": 2,
+          "torch_imports_attempted": 0,
+          "torch_imports_completed": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "bad_protocol",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 7.699999999999374e-05,
+          "cpu_user_seconds": 0.00040499999999976666,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.0004896400005236501
+        },
+        "error": {
+          "message": "'source_files'",
+          "type": "KeyError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_scorer_forwards_returned": 0,
+          "baseline_scorer_forwards_started": 0,
+          "bootstrap_file_bytes_read": 24,
+          "bootstrap_file_reads_attempted": 1,
+          "bootstrap_file_reads_completed": 1,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "torch_imports_attempted": 0,
+          "torch_imports_completed": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "baseline_exception",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.03705599999999998,
+          "cpu_user_seconds": 0.14369499999999968,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.18194682399916928
+        },
+        "error": {
+          "message": "mock_baseline_failure",
+          "type": "RuntimeError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 2,
+          "baseline_scorer_forwards_returned": 2,
+          "baseline_scorer_forwards_started": 3,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 0,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "field_checks_attempted": 30,
+          "field_checks_completed": 30,
+          "file_bytes_read": 183422,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 10,
+          "parameter_tensor_copies_completed": 10,
+          "parent_conversions_attempted": 10,
+          "parent_conversions_completed": 10,
+          "torch_imports_attempted": 1,
+          "torch_imports_completed": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "candidate_exception",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.045425999999999966,
+          "cpu_user_seconds": 0.17643499999999968,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.22208591300113767
+        },
+        "error": {
+          "message": "mock_candidate_failure",
+          "type": "RuntimeError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 6,
+          "baseline_scorer_forwards_returned": 6,
+          "baseline_scorer_forwards_started": 6,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 3,
+          "candidate_scorer_forwards_returned": 3,
+          "candidate_scorer_forwards_started": 4,
+          "field_checks_attempted": 50,
+          "field_checks_completed": 50,
+          "file_bytes_read": 183426,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 20,
+          "parameter_tensor_copies_completed": 20,
+          "parent_conversions_attempted": 10,
+          "parent_conversions_completed": 10,
+          "torch_imports_attempted": 1,
+          "torch_imports_completed": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "baseline_mismatch",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.02956599999999998,
+          "cpu_user_seconds": 0.1696200000000001,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.199750720999873
+        },
+        "error": {
+          "message": "baseline_not_bitwise_equal:z",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 0,
+          "baseline_scorer_forwards_returned": 1,
+          "baseline_scorer_forwards_started": 1,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 0,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "field_checks_attempted": 30,
+          "field_checks_completed": 30,
+          "file_bytes_read": 183418,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 10,
+          "parameter_tensor_copies_completed": 10,
+          "parent_conversions_attempted": 10,
+          "parent_conversions_completed": 10,
+          "torch_imports_attempted": 1,
+          "torch_imports_completed": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "candidate_nonfinite",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.025652000000000008,
+          "cpu_user_seconds": 0.06914700000000007,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.09481034799864574
+        },
+        "error": {
+          "message": "native_output_nonfinite:logits",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 6,
+          "baseline_scorer_forwards_returned": 6,
+          "baseline_scorer_forwards_started": 6,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 0,
+          "candidate_scorer_forwards_returned": 1,
+          "candidate_scorer_forwards_started": 1,
+          "field_checks_attempted": 50,
+          "field_checks_completed": 50,
+          "file_bytes_read": 183426,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 20,
+          "parameter_tensor_copies_completed": 20,
+          "parent_conversions_attempted": 10,
+          "parent_conversions_completed": 10,
+          "torch_imports_attempted": 1,
+          "torch_imports_completed": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "candidate_h1",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.007942000000000005,
+          "cpu_user_seconds": 0.08841500000000035,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.09671512900058588
+        },
+        "error": {
+          "message": "candidate_LayerNorm_h1_changed",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 6,
+          "baseline_scorer_forwards_returned": 6,
+          "baseline_scorer_forwards_started": 6,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 0,
+          "candidate_scorer_forwards_returned": 1,
+          "candidate_scorer_forwards_started": 1,
+          "field_checks_attempted": 50,
+          "field_checks_completed": 50,
+          "file_bytes_read": 183398,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 20,
+          "parameter_tensor_copies_completed": 20,
+          "parent_conversions_attempted": 10,
+          "parent_conversions_completed": 10,
+          "torch_imports_attempted": 1,
+          "torch_imports_completed": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "applied_field_mutation",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.015889000000000042,
+          "cpu_user_seconds": 0.09631899999999938,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.11222819899921888
+        },
+        "error": {
+          "message": "field_bytes_not_expected:base_w1",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 6,
+          "baseline_scorer_forwards_returned": 6,
+          "baseline_scorer_forwards_started": 6,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 6,
+          "candidate_scorer_forwards_returned": 6,
+          "candidate_scorer_forwards_started": 6,
+          "field_checks_attempted": 63,
+          "field_checks_completed": 62,
+          "file_bytes_read": 183438,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 20,
+          "parameter_tensor_copies_completed": 20,
+          "parent_conversions_attempted": 10,
+          "parent_conversions_completed": 10,
+          "torch_imports_attempted": 1,
+          "torch_imports_completed": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": false,
+      "case": "extra_counter",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.0,
+          "cpu_user_seconds": 0.07211099999999959,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.07212102599987702
+        },
+        "error": {
+          "message": "native_function_return_or_counter_contract_changed",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_groups_verified": 0,
+          "baseline_scorer_forwards_returned": 1,
+          "baseline_scorer_forwards_started": 2,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 0,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "field_checks_attempted": 30,
+          "field_checks_completed": 30,
+          "file_bytes_read": 183402,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 10,
+          "parameter_tensor_copies_completed": 10,
+          "parent_conversions_attempted": 10,
+          "parent_conversions_completed": 10,
+          "torch_imports_attempted": 1,
+          "torch_imports_completed": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": true,
+      "case": "success",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.016232000000000003,
+          "cpu_user_seconds": 0.09757700000000001,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.11712329699912516
+        },
+        "error": null,
+        "status": "replayed",
+        "work": {
+          "baseline_groups_verified": 6,
+          "baseline_scorer_forwards_returned": 6,
+          "baseline_scorer_forwards_started": 6,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_NPZ_opens_attempted": 1,
+          "candidate_NPZ_opens_completed": 1,
+          "candidate_array_decodes_attempted": 15,
+          "candidate_array_decodes_completed": 15,
+          "candidate_arrays_checked_attempted": 15,
+          "candidate_arrays_checked_completed": 15,
+          "candidate_arrays_verified": 15,
+          "candidate_groups_verified": 6,
+          "candidate_scorer_forwards_returned": 6,
+          "candidate_scorer_forwards_started": 6,
+          "field_checks_attempted": 70,
+          "field_checks_completed": 70,
+          "file_bytes_read": 183378,
+          "file_reads_attempted": 34,
+          "file_reads_completed": 34,
+          "input_NPZ_opens_attempted": 1,
+          "input_NPZ_opens_completed": 1,
+          "input_array_decodes_attempted": 16,
+          "input_array_decodes_completed": 16,
+          "input_arrays_verified": 16,
+          "parameter_tensor_copies_attempted": 20,
+          "parameter_tensor_copies_completed": 20,
+          "parent_conversions_attempted": 10,
+          "parent_conversions_completed": 10,
+          "torch_imports_attempted": 1,
+          "torch_imports_completed": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "CLI": true,
+      "case": "bad_input_digest",
+      "detail": {
+        "cost": {
+          "cpu_system_seconds": 0.00018800000000000067,
+          "cpu_user_seconds": 0.0046469999999999845,
+          "excludes_final_JSON_serialization": true,
+          "includes_lazy_numpy_and_torch_imports": true,
+          "includes_parameter_and_array_archives": true,
+          "monetary_cost": null,
+          "peak_rss_kib": 53776,
+          "wall_seconds": 0.004976247000740841
+        },
+        "error": {
+          "message": "file_bytes_or_version_changed",
+          "type": "ValueError"
+        },
+        "status": "failed",
+        "work": {
+          "baseline_scorer_forwards_returned": 0,
+          "baseline_scorer_forwards_started": 0,
+          "bootstrap_file_bytes_read": 12990,
+          "bootstrap_file_reads_attempted": 2,
+          "bootstrap_file_reads_completed": 2,
+          "candidate_scorer_forwards_returned": 0,
+          "candidate_scorer_forwards_started": 0,
+          "file_bytes_read": 136174,
+          "file_reads_attempted": 16,
+          "file_reads_completed": 15,
+          "torch_imports_attempted": 0,
+          "torch_imports_completed": 0
+        }
+      },
+      "passed": true
+    }
+  ],
+  "cost": {
+    "cpu_system_seconds_self": 0.862147,
+    "cpu_user_seconds_self": 5.299278,
+    "peak_rss_self_kib": 53776,
+    "wall_seconds_after_imports": 6.771987201000229
+  },
+  "mock_backend_only": true,
+  "new_candidate_constructions": 0,
+  "original_native_function_not_executed_in_controls": true,
+  "passed": 24,
+  "real_candidate_NPZ_reads": 0,
+  "real_input_NPZ_reads": 0,
+  "schema": "hepta.optimized_native.mock_controls.v1",
+  "source_identities": [
+    {
+      "bytes": 9516,
+      "name": "optimized_native_binding.py",
+      "sha256": "b1d30b07a3c8f0ee8b5bcdf2707d91f9ecf8d6a106aa4c3b6d9160b60582ba9c"
+    },
+    {
+      "bytes": 11137,
+      "name": "optimized_native_core.py",
+      "sha256": "9b5f023f246c9ce8ddbe063bb460769cd68efb19efd08f7d38a414a5a6c82b81"
+    },
+    {
+      "bytes": 6781,
+      "name": "optimized_native_operator.py",
+      "sha256": "fbaaad71106552e843357b2f50cc9dc9d43b9ef7752d8ebe0d1748a9d4428630"
+    },
+    {
+      "bytes": 13548,
+      "name": "optimized_native_run.py",
+      "sha256": "9bff71127bff24a16ec6284712e401b6ef2e86e2cc919154f1c06ac4d284d9a9"
+    },
+    {
+      "bytes": 15497,
+      "name": "test_optimized_native.py",
+      "sha256": "9f01b5ea23706d95866ec14d28931aa6b245c892836efd42f8fbcb14de4e8024"
+    }
+  ],
+  "total": 24
+}

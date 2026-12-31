@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.boundary-energy.independent-review.v1",
+  "status": "accepted_mathematical_claims_under_stated_assumptions",
+  "reviewer": "greedy_and_frontier",
+  "source_before": {
+    "filename": "BOUNDARY_ENERGY_THEORY_ZH.md",
+    "bytes": 8044,
+    "lines": 128,
+    "sha256": "fc957248d57602c34c46a81b905170b3395ebc254ce5c63c66099b2bfed929bd"
+  },
+  "source_after": {
+    "filename": "BOUNDARY_ENERGY_THEORY_ZH.md",
+    "bytes": 8044,
+    "lines": 128,
+    "sha256": "fc957248d57602c34c46a81b905170b3395ebc254ce5c63c66099b2bfed929bd"
+  },
+  "source_unchanged": true,
+  "source_read": "entire 128-line document",
+  "mathematical_sections_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "bibliographic_section_independently_reverified": false,
+  "review_document": {
+    "filename": "BOUNDARY_ENERGY_INDEPENDENT_REVIEW_V1_ZH.md",
+    "bytes": 6692,
+    "lines": 119,
+    "sha256": "0b1a2af1a5d69645673cc44582d507d51bc97ba48eeb7b8a9a426c75985da17b"
+  },
+  "blocking_findings": [],
+  "checks": {
+    "tail_increment_Fubini_integrability": "passed",
+    "Brownian_conditional_expectation_and_causality": "passed",
+    "tail_energy_constant_2_sigma_squared": "passed",
+    "tail_energy_MSE_necessary_bound": "passed",
+    "HJB_derivatives_and_terminal_condition": "passed",
+    "Ito_completion_of_squares_and_martingale_integrability": "passed",
+    "explicit_state_mean_variance": "passed",
+    "terminal_MSE_control_energy_optimal_value": "passed",
+    "optimal_explicit_FBSDE": "passed",
+    "lambda_zero_nonzero_noise_and_deterministic_limits": "passed",
+    "strict_budget_monotonicity_and_unique_multiplier": "passed",
+    "global_budget_Pareto_frontier": "passed",
+    "decoder_and_parameter_identification_scope": "passed"
+  },
+  "required_scope_preserved": [
+    "Brownian motion relative to the stated filtration",
+    "progressively measurable controls",
+    "finite expected integral of squared control",
+    "deterministic hard point endpoint",
+    "constant nonzero additive noise for the impossibility claim",
+    "fixed dynamics/cost for the solved LQ field",
+    "control energy is not parameter-edit norm or CPU/communication cost"
+  ],
+  "new_npz_reads": 0,
+  "new_model_forwards": 0,
+  "new_candidates": 0,
+  "Monte_Carlo_runs": 0,
+  "numeric_experiments": 0
+}

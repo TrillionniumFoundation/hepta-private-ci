@@ -1,0 +1,89 @@
+{
+  "child_resource": {
+    "address_space_limit_bytes": [
+      536870912,
+      536870912
+    ],
+    "affinity_cpu_count": 1,
+    "cpu_limit_seconds": [
+      30,
+      30
+    ],
+    "cpu_system_seconds": 0.053924,
+    "cpu_user_seconds": 0.12842599999999998,
+    "peak_rss_kib": 27392,
+    "per_file_limit_bytes": [
+      16777216,
+      16777216
+    ],
+    "scientific_imports_before_limits": false
+  },
+  "is_projection": true,
+  "omitted": [
+    "request_id"
+  ],
+  "operator": {
+    "artifacts": [
+      {
+        "bytes": 295,
+        "name": "CHILD_RESOURCE.json",
+        "sha256": "833594f0d940c439e652aa064d4a30e06c4c9341f08756e3d72e6f7ec18a14d3"
+      },
+      {
+        "bytes": 1016,
+        "name": "NATIVE_PROBABILITY_PROGRESS.private.json",
+        "sha256": "7b45da454630590cb85794fb6a5aae2565b362c2341811b3721fc3080cf02b17"
+      },
+      {
+        "bytes": 8588,
+        "name": "NATIVE_PROBABILITY_RESULTS.public.json",
+        "sha256": "7930edc543047158dd2fa8f4cecf1ac72b4948f6b513fef25cb95600f1f2a73a"
+      },
+      {
+        "bytes": 118154,
+        "name": "NATIVE_PROBABILITY_WITNESS.private.json",
+        "sha256": "6da70073f5c92a48d90449a64c9a383e999d744266b592c23d1e0b71b5d22dda"
+      },
+      {
+        "bytes": 0,
+        "name": "operator.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 344,
+        "name": "operator.stdout",
+        "sha256": "f9c7dd85e1dd4cefadaa5b49cc4bcbf97b7c92ee8d6bb32918905bcacd3d5b16"
+      }
+    ],
+    "cost": {
+      "child_cpu_system_seconds": 0.057866,
+      "child_cpu_user_seconds": 0.174755,
+      "child_peak_rss_kib": 27392,
+      "excludes_operator_final_serialization": true,
+      "includes_child_imports_and_final_artifacts": true,
+      "wall_seconds": 0.26604442999996536
+    },
+    "entry_sha256": "e642b17eedbbfe725dc181b46d67e3e0cd8517c7df6dd6904adbb42b5793a796",
+    "entry_unchanged_after_execution": true,
+    "mode": "audit",
+    "monetary_cost": null,
+    "returncode": 0,
+    "schema": "hepta.native_probability.operator.v1",
+    "scientific_forwards": 0,
+    "scientific_retry": false,
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "timed_out": false,
+    "timeout_seconds": 40,
+    "weight_writes": 0
+  },
+  "raw_operator": {
+    "bytes": 1841,
+    "name": "OPERATOR_RECEIPT.json",
+    "sha256": "c1505f67c1864028f92650ec2c26bc71d64520a8545f9eb1be62b064bb74ac8b"
+  },
+  "schema": "hepta.optimized_native_probability.operator_projection.v1"
+}
