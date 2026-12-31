@@ -21,10 +21,15 @@ mod profile;
 mod encoder;
 #[path = "external_mcp_cell_proposal.rs"]
 mod proposal;
+#[path = "external_mcp_cell_prediction.rs"]
+mod prediction;
 pub use error::ExternalMcpCellErrorV1;
 pub use profile::ExternalMcpCellProfileV1;
 pub use encoder::{ExternalMcpQ24EncoderV1, PreparedExternalMcpQ24EncoderV1};
-pub use proposal::ExternalMcpCellProposalV1;
+pub use proposal::{ExternalMcpAdoptedCellHeadV1, ExternalMcpCellAdoptionErrorV1,
+    ExternalMcpCellProposalV1};
+pub use prediction::{ExternalMcpCellPredictionAttemptV1, ExternalMcpCellPredictionErrorV1,
+    ExternalMcpCellPredictionV1};
 use ExternalMcpCellErrorV1 as E;
 
 pub struct ExternalMcpCellReplayV1 {

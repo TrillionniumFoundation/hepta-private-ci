@@ -1,0 +1,153 @@
+{
+  "schema": "hepta.independent-external-adoption-static-review.v1",
+  "review_agent": "chain_continuation",
+  "production_commit": "2cd353d147a07db1baf788a6f531cdbaf1e4143d",
+  "fixture_commit": "ae0885854e40994cc88211fe8679aad289150cb9",
+  "regression_commit": "116abe9e745ff4e32190670f0e1403898a00d67a",
+  "tree": "6f723bfe2084c566d81b38e88c71940f51627154",
+  "expected_sources": {
+    "codex-rs/hepta-infer-worker-host/src/external_mcp_cell.rs": "5f7494aa9817894c745526f4424671b8edcf81bf",
+    "codex-rs/hepta-infer-worker-host/src/external_mcp_cell_adoption.rs": "5a5f2b2fb7e42bb05967d3e94a44671a5d45013e",
+    "codex-rs/hepta-infer-worker-host/src/external_mcp_cell_prediction.rs": "2263fcd38e21f9ec8aa48ff02344190a11173178",
+    "codex-rs/hepta-infer-worker-host/src/external_mcp_cell_proposal.rs": "cfb7927467814f37b8632310ee7b5b383f608d11",
+    "codex-rs/hepta-infer-worker-host/src/lib.rs": "3072ae8ff869912b870174daf17946c00e0c531e",
+    "research/decentralized_cell_continual_20261229_b949/integration/external_mcp_observation_20261230/PHASE5_ADOPTION_SOURCE_SCOPE_ZH.md": "44be79110f8ef84c53b99a2c61cae4006a278297",
+    "codex-rs/hepta-agentd/tests/support/external_mcp_adoption_controls.rs": "465e3a06a2bbed96c02f0ef494c3d000257fc1d1",
+    "codex-rs/hepta-agentd/tests/support/external_mcp_adoption_fixture.rs": "30d2974b721b13f899e58241b8400198d5bd44fd",
+    "codex-rs/hepta-agentd/tests/support/external_mcp_adoption_publication.rs": "1828de3d769256b394897e85b616687fa5242032",
+    "codex-rs/hepta-agentd/tests/support/external_mcp_live_fixture.rs": "ae28d3a3f666c352b8f933b8dd6356ff2c870712",
+    "research/decentralized_cell_continual_20261229_b949/integration/external_mcp_observation_20261230/PHASE6_ADOPTION_FIXTURE_SCOPE_ZH.md": "79c3cb01bc794b372a28e0c9e2f6451b6022e483",
+    "codex-rs/hepta-agentd/tests/external_mcp_cell_adoption.rs": "b7df4d762a257221bbf073c3d6eea89ac8a9842e",
+    "codex-rs/hepta-agentd/tests/support/external_mcp_adoption_next.rs": "361b64725615035cf2db70e275a723c1d1118d06",
+    "research/decentralized_cell_continual_20261229_b949/integration/external_mcp_observation_20261230/PHASE7_ADOPTION_REGRESSION_SCOPE_ZH.md": "c15e9c6596557d839180e675d6e65d2d6d41e9c6"
+  },
+  "read_dependency_blobs": {
+    "codex-rs/hepta-agentd/src/cell_head_adoption.rs": "fdf204df2b8b3c482b112c981bc8f13f7fa18475",
+    "codex-rs/hepta-agentd/src/cell_head_adoption_session.rs": "d0e9d08e2dbc6d2cca0b24ff48d8358f97d1beab",
+    "codex-rs/hepta-agentd/src/cell_head_adoption_use.rs": "590ec416f92f2f18223f14ab85a64a13dd86353a",
+    "codex-rs/hepta-agentd/src/cell_head_adoption_binding.rs": "50700e46bc6f1cd0368d552e34b6bf408d1fd529",
+    "codex-rs/hepta-agentd/tests/support/native_q24_artifact_fixture.rs": "328b2a92d7c098638f4d3d8c668f1acff69fe0d3",
+    "codex-rs/hepta-agentd/tests/support/native_q24_learning_fixture.rs": "0b500fbf755a086166e7358ce84ef8f87af924f5",
+    "codex-rs/hepta-agentd/tests/support/native_cell_owner_fixture.rs": "c270290bc406e638815c2a69e92af3304e31f582",
+    "codex-rs/hepta-agentd/tests/support/native_q24_publication_fixture.rs": "acd2f12dcb497fe560095451a1983c03810231d5",
+    "codex-rs/hepta-agentd/tests/support/native_q24_final_use_fixture.rs": "59f16fdfaa53cc5957124d78c6cec916e6f4779f",
+    "codex-rs/app-server-client/src/remote.rs": "7935dbe2ce86c2f3760e39380b389f637246e0e3"
+  },
+  "fixed_agents_git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+  "rust_executions": 0,
+  "model_forwards": 0,
+  "mcp_calls": 0,
+  "source_mutations": 0,
+  "tests_executed": 0,
+  "qualification": "STATIC_REVIEW_ONLY_NOT_COMPILED_NOT_TESTED",
+  "definite_new_blocking_defects_found": [],
+  "bounds": [
+    "sequential source reads are not a joint atomic revocation transaction",
+    "source hashes are identities, not permission",
+    "four test functions are unexecuted source, not passing tests",
+    "fixture trusted withdrawal frontier install is not a production withdrawal publisher",
+    "same Memory owner, two grants; no cross-operator qualification",
+    "actual already-completed external turns; prediction is advisory, no MCP dispatch",
+    "no cross-process bundle/state recovery"
+  ],
+  "target_top_level_test_count": 4,
+  "source_readback": [
+    {
+      "path": "codex-rs/hepta-agentd/tests/external_mcp_cell_adoption.rs",
+      "bytes": 11932,
+      "sha256": "28cf52ed1c11f97742fc29399c7a3d81941979b9b00476d5f1112d0243d96512",
+      "git_blob": "b7df4d762a257221bbf073c3d6eea89ac8a9842e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/external_mcp_adoption_controls.rs",
+      "bytes": 4167,
+      "sha256": "2abd694726d016a18da0cce2753ce10a57d4a2c53709c854f93eb4cf306a6872",
+      "git_blob": "465e3a06a2bbed96c02f0ef494c3d000257fc1d1"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/external_mcp_adoption_fixture.rs",
+      "bytes": 6925,
+      "sha256": "efb9f742ef0bed7db1c02ede7cf0f3351b9ce4d07d4b0c5cec6ffb3122934998",
+      "git_blob": "30d2974b721b13f899e58241b8400198d5bd44fd"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/external_mcp_adoption_next.rs",
+      "bytes": 6083,
+      "sha256": "1be9e69391a976fef120f7f31ab72392b02cc29570204d32705a164a1136279c",
+      "git_blob": "361b64725615035cf2db70e275a723c1d1118d06"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/external_mcp_adoption_publication.rs",
+      "bytes": 5234,
+      "sha256": "e1e290647d4bbf4d83110e9b64cbe5aba9d9ad7df1af4719767a9c6debeb6397",
+      "git_blob": "1828de3d769256b394897e85b616687fa5242032"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/external_mcp_live_fixture.rs",
+      "bytes": 11753,
+      "sha256": "2c536ea3503e5d6fdcd3ae4a8a2da643b1537fc0e1d99cfa47eea2f913b1160c",
+      "git_blob": "ae28d3a3f666c352b8f933b8dd6356ff2c870712"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/external_mcp_cell.rs",
+      "bytes": 10902,
+      "sha256": "7fc80b21d5b6fa1cce12a398cb400638e95abcf7c53f78bd913558a8cda005cd",
+      "git_blob": "5f7494aa9817894c745526f4424671b8edcf81bf"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/external_mcp_cell_adoption.rs",
+      "bytes": 5245,
+      "sha256": "169f0c6a7d3caff3e772064a59717f19080a1828a94cb689e2896935371948b5",
+      "git_blob": "5a5f2b2fb7e42bb05967d3e94a44671a5d45013e"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/external_mcp_cell_prediction.rs",
+      "bytes": 6990,
+      "sha256": "c02144f0c9e522b860fa13e779bca201c3bb7c6383e67fdf4402846e6a5a1629",
+      "git_blob": "2263fcd38e21f9ec8aa48ff02344190a11173178"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/external_mcp_cell_proposal.rs",
+      "bytes": 4422,
+      "sha256": "e2829e5435cca5f8a65b679d32a5e00c952140070d4c7bbe6ede15bf840f4400",
+      "git_blob": "cfb7927467814f37b8632310ee7b5b383f608d11"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "bytes": 10081,
+      "sha256": "0f7808761905f72a71c1ae664e78876a639ba75b5bf1734f95c8108edb38fc09",
+      "git_blob": "3072ae8ff869912b870174daf17946c00e0c531e"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration/external_mcp_observation_20261230/PHASE5_ADOPTION_SOURCE_SCOPE_ZH.md",
+      "bytes": 3363,
+      "sha256": "b3faae6cf858b290a33965b84f337de26fe28a4ba9bcef5e1975dc29517005ca",
+      "git_blob": "44be79110f8ef84c53b99a2c61cae4006a278297"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration/external_mcp_observation_20261230/PHASE6_ADOPTION_FIXTURE_SCOPE_ZH.md",
+      "bytes": 2020,
+      "sha256": "ef172b7c76216d572dd99dbf3bc4f2edfc87833bcb9fcf03ce1e7b21b4339387",
+      "git_blob": "79c3cb01bc794b372a28e0c9e2f6451b6022e483"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/integration/external_mcp_observation_20261230/PHASE7_ADOPTION_REGRESSION_SCOPE_ZH.md",
+      "bytes": 3196,
+      "sha256": "e853c59088064fd8f89c3911adec328200487a1afbba714de8d60b43752e7aef",
+      "git_blob": "c15e9c6596557d839180e675d6e65d2d6d41e9c6"
+    }
+  ],
+  "source_count": 14,
+  "agents_cache_note": {
+    "fixed_bytes": 22519,
+    "local_bytes": 22520,
+    "local_is_exact_fixed_plus_newline": true,
+    "formal_changed_source_paths_unaffected": true
+  },
+  "review": {
+    "name": "INDEPENDENT_ADOPTION_REVIEW_ZH.md",
+    "bytes": 10726,
+    "sha256": "b63f94585cbc10cd118129d61e274625437853ccdc2364f6b3870b0efffd8ea7",
+    "git_blob": "8c3f20e6d8bb49febd75dac391299fdd12a52bc8"
+  }
+}
