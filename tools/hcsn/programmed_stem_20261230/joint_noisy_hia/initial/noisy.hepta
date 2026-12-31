@@ -1,0 +1,520 @@
+hia-asm.v2 hepta.hia.program.v9 noisy_expiry
+
+# Host supplies one verified 1536-word read-only model with a six-word header.
+fn weight(src:readbuf,k:u64) -> (u64) effects(read,trap) entry(init)
+block init(*)
+  h:usize = const 48
+  stride:usize = const 8
+  index:usize = int.cast(k) {"mode":"checked"}
+  skip:usize = int.mul.checked(stride,index)
+  pos:usize = int.add.checked(h,skip)
+  result:u64 = buffer.load.u64.le(src,pos)
+  ret(result)
+end
+
+# Enclosing [lo,hi] of nonempty masks. Sparse interior holes are preserved by z and o.
+fn cover(possible:u64) -> (u64) effects(trap) entry(init)
+block init(*)
+  first:u64 = const 16
+  zero:u64 = const 0
+  jump scan(possible,zero,first,zero)
+block scan(bits:u64,i:u64,lo:u64,hi:u64)
+  one:u64 = const 1
+  none:u64 = const 0
+  endmark:u64 = const 16
+  test:u64 = int.shl.checked(one,i)
+  live:u64 = bit.and(bits,test)
+  hit:bool = compare.ne(live,none)
+  empty:bool = compare.eq(lo,endmark)
+  head:bool = bool.and(hit,empty)
+  bottom:u64 = select(head,i,lo)
+  top:u64 = select(hit,i,hi)
+  j:u64 = int.add.checked(i,one)
+  more:bool = compare.lt(j,endmark)
+  branch more scan(bits,j,bottom,top) done(bottom,top)
+block done(x:u64,y:u64)
+  four:u64 = const 4
+  upper:u64 = int.shl.checked(y,four)
+  merged:u64 = bit.or(upper,x)
+  ret(merged)
+end
+
+# Operation 0 query, 1 feedback, 2 observed receipt or explicit clock advance.
+fn noisy(w:readbuf,r:readbuf,d:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(*)
+  m:usize = buffer.len(d)
+  required:usize = const 136
+  writable:bool = compare.eq(m,required)
+  branch writable ready(w,r,d) bad()
+block ready(mw:readbuf,mr:readbuf,md:mutbuf)
+  clear:u8 = const 0
+  _ = buffer.fill(md,clear)
+  n:usize = buffer.len(mw)
+  q:usize = buffer.len(mr)
+  wn:usize = const 12336
+  qn:usize = const 112
+  lenw:bool = compare.eq(n,wn)
+  lenr:bool = compare.eq(q,qn)
+  framed:bool = bool.and(lenw,lenr)
+  branch framed bind(mw,mr,md) bad()
+block bind(w1:readbuf,r2:readbuf,d3:mutbuf)
+  # Both generation and full version bytes must match. Context and operation are independent.
+  k4:usize = const 0
+  t5:u64 = buffer.load.u64.le(w1,k4)
+  k6:u64 = const 4120868766434676296
+  t7:bool = compare.eq(t5,k6)
+  k8:usize = const 0
+  t9:u64 = buffer.load.u64.le(r2,k8)
+  k10:u64 = const 4120883017219657288
+  t11:bool = compare.eq(t9,k10)
+  k12:usize = const 8
+  t13:u64 = buffer.load.u64.le(w1,k12)
+  k14:usize = const 8
+  t15:u64 = buffer.load.u64.le(r2,k14)
+  t16:bool = compare.eq(t13,t15)
+  k17:usize = const 16
+  t18:u64 = buffer.load.u64.le(w1,k17)
+  k19:usize = const 16
+  t20:u64 = buffer.load.u64.le(r2,k19)
+  t21:bool = compare.eq(t18,t20)
+  k22:usize = const 24
+  t23:u64 = buffer.load.u64.le(w1,k22)
+  k24:usize = const 24
+  t25:u64 = buffer.load.u64.le(r2,k24)
+  t26:bool = compare.eq(t23,t25)
+  k27:usize = const 32
+  t28:u64 = buffer.load.u64.le(w1,k27)
+  k29:usize = const 32
+  t30:u64 = buffer.load.u64.le(r2,k29)
+  t31:bool = compare.eq(t28,t30)
+  k32:usize = const 40
+  t33:u64 = buffer.load.u64.le(w1,k32)
+  k34:usize = const 40
+  t35:u64 = buffer.load.u64.le(r2,k34)
+  t36:bool = compare.eq(t33,t35)
+  k37:usize = const 48
+  t38:u64 = buffer.load.u64.le(r2,k37)
+  k39:usize = const 56
+  t40:u64 = buffer.load.u64.le(r2,k39)
+  k41:u64 = const 32
+  t42:bool = compare.lt(t38,k41)
+  k43:u64 = const 3
+  t44:bool = compare.lt(t40,k43)
+  t45:bool = bool.and(t7,t11)
+  t46:bool = bool.and(t45,t16)
+  t47:bool = bool.and(t46,t21)
+  t48:bool = bool.and(t47,t26)
+  t49:bool = bool.and(t48,t31)
+  t50:bool = bool.and(t49,t36)
+  t51:bool = bool.and(t50,t42)
+  t52:bool = bool.and(t51,t44)
+  branch t52 state(w1,r2,d3,t38,t40) bad()
+block state(w53:readbuf,r54:readbuf,d55:mutbuf,ctx56:u64,mode57:u64)
+  # Check the two typed addresses before any indexed state or policy lookup.
+  k58:u64 = const 1260
+  t59:u64 = int.add.checked(ctx56,k58)
+  t60:u64 = call weight(w53,t59)
+  k61:u64 = const 800
+  t62:u64 = int.add.checked(ctx56,k61)
+  t63:u64 = call weight(w53,t62)
+  k64:u64 = const 255
+  t65:u64 = bit.and(t60,k64)
+  k66:u64 = const 255
+  t67:u64 = bit.and(t63,k66)
+  k68:u64 = const 8
+  t69:u64 = int.shr.checked(t60,k68)
+  k70:u64 = const 65536
+  t71:u64 = int.add.checked(ctx56,k70)
+  t72:bool = compare.eq(t69,t71)
+  k73:u64 = const 8
+  t74:u64 = int.shr.checked(t63,k73)
+  k75:u64 = const 4096
+  t76:u64 = int.add.checked(ctx56,k75)
+  t77:bool = compare.eq(t74,t76)
+  k78:u64 = const 135
+  t79:bool = compare.lt(t65,k78)
+  t80:bool = bool.and(t72,t77)
+  t81:bool = bool.and(t80,t79)
+  branch t81 decode(w53,r54,d55,ctx56,mode57,t65,t67) bad()
+block decode(w82:readbuf,r83:readbuf,d84:mutbuf,ctx85:u64,mode86:u64,node87:u64,index88:u64)
+  k89:u64 = const 3
+  t90:u64 = int.mul.checked(node87,k89)
+  k91:u64 = const 832
+  t92:u64 = int.add.checked(k91,t90)
+  t93:u64 = call weight(w82,t92)
+  k94:u64 = const 1
+  t95:u64 = int.add.checked(t92,k94)
+  t96:u64 = call weight(w82,t95)
+  k97:u64 = const 2
+  t98:u64 = int.add.checked(t92,k97)
+  t99:u64 = call weight(w82,t98)
+  t100:u64 = bit.or(t96,t99)
+  k101:u64 = const 15
+  t102:u64 = bit.and(t93,k101)
+  k103:u64 = const 20
+  t104:u64 = int.shr.checked(t93,k103)
+  t105:u64 = bit.and(t96,t99)
+  k106:u64 = const 0
+  t107:bool = compare.eq(t105,k106)
+  k108:u64 = const 0
+  t109:bool = compare.ne(t100,k108)
+  k110:u64 = const 65536
+  t111:bool = compare.lt(t100,k110)
+  k112:u64 = const 8
+  t113:bool = compare.le(t104,k112)
+  t114:u64 = call weight(w82,index88)
+  k115:u64 = const 21
+  t116:u64 = int.shr.checked(t114,k115)
+  k117:u64 = const 1
+  t118:bool = compare.eq(t116,k117)
+  t119:bool = bool.and(t107,t109)
+  t120:bool = bool.and(t119,t111)
+  t121:bool = bool.and(t120,t113)
+  t122:bool = bool.and(t121,t118)
+  branch t122 posterior(w82,r83,d84,ctx85,mode86,node87,index88,t93,t96,t99,t102,t104,t100) bad()
+block posterior(w123:readbuf,r124:readbuf,d125:mutbuf,ctx126:u64,mode127:u64,node128:u64,index129:u64,cmd130:u64,z131:u64,o132:u64,query133:u64,remaining134:u64,bits135:u64)
+  k136:u64 = const 1
+  t137:u64 = int.sub.checked(bits135,k136)
+  t138:u64 = bit.and(bits135,t137)
+  k139:u64 = const 0
+  t140:bool = compare.eq(t138,k139)
+  k141:u64 = const 0
+  t142:bool = compare.eq(query133,k141)
+  t143:u64 = call cover(bits135)
+  t144:bool = compare.eq(t143,index129)
+  k145:u64 = const 1
+  k146:u64 = const 0
+  t147:u64 = select(t140,k145,k146)
+  k148:u64 = const 1
+  k149:u64 = const 0
+  t150:u64 = select(t142,k148,k149)
+  t151:bool = compare.eq(t147,t150)
+  t152:bool = bool.and(t144,t151)
+  branch t152 control(w123,r124,d125,ctx126,mode127,node128,index129,cmd130,z131,o132,query133,remaining134,bits135) bad()
+block control(w153:readbuf,r154:readbuf,d155:mutbuf,ctx156:u64,mode157:u64,node158:u64,index159:u64,cmd160:u64,z161:u64,o162:u64,query163:u64,remaining164:u64,bits165:u64)
+  k166:u64 = const 8
+  t167:u64 = int.sub.checked(k166,remaining164)
+  k168:u64 = const 2
+  t169:bool = compare.eq(mode157,k168)
+  branch t169 clock(w153,r154,d155,ctx156,mode157,node158,index159,cmd160,z161,o162,query163,remaining164,bits165,t167) probe(w153,r154,d155,ctx156,mode157,node158,index159,cmd160,z161,o162,query163,remaining164,bits165,t167)
+block probe(w170:readbuf,r171:readbuf,d172:mutbuf,ctx173:u64,mode174:u64,node175:u64,index176:u64,cmd177:u64,z178:u64,o179:u64,query180:u64,remaining181:u64,bits182:u64,ordinal183:u64)
+  k184:usize = const 88
+  t185:u64 = buffer.load.u64.le(r171,k184)
+  k186:u64 = const 0
+  t187:bool = compare.eq(t185,k186)
+  k188:usize = const 96
+  t189:u64 = buffer.load.u64.le(r171,k188)
+  k190:u64 = const 0
+  t191:bool = compare.eq(t189,k190)
+  k192:usize = const 104
+  t193:u64 = buffer.load.u64.le(r171,k192)
+  k194:u64 = const 0
+  t195:bool = compare.eq(t193,k194)
+  t196:bool = bool.and(t187,t191)
+  t197:bool = bool.and(t196,t195)
+  k198:u64 = const 1
+  t199:bool = compare.eq(mode174,k198)
+  k200:u64 = const 0
+  t201:bool = compare.ne(query180,k200)
+  k202:usize = const 64
+  t203:u64 = buffer.load.u64.le(r171,k202)
+  t204:bool = compare.eq(t203,query180)
+  k205:usize = const 72
+  t206:u64 = buffer.load.u64.le(r171,k205)
+  k207:u64 = const 1
+  t208:bool = compare.le(t206,k207)
+  k209:usize = const 80
+  t210:u64 = buffer.load.u64.le(r171,k209)
+  t211:bool = compare.eq(t210,ordinal183)
+  k212:u64 = const 0
+  t213:bool = compare.gt(remaining181,k212)
+  t214:bool = bool.and(t199,t201)
+  t215:bool = bool.and(t214,t204)
+  t216:bool = bool.and(t215,t208)
+  t217:bool = bool.and(t216,t211)
+  t218:bool = bool.and(t217,t213)
+  k219:u64 = const 0
+  t220:bool = compare.eq(mode174,k219)
+  k221:usize = const 64
+  t222:u64 = buffer.load.u64.le(r171,k221)
+  k223:u64 = const 0
+  t224:bool = compare.eq(t222,k223)
+  k225:usize = const 72
+  t226:u64 = buffer.load.u64.le(r171,k225)
+  k227:u64 = const 0
+  t228:bool = compare.eq(t226,k227)
+  k229:usize = const 80
+  t230:u64 = buffer.load.u64.le(r171,k229)
+  k231:u64 = const 0
+  t232:bool = compare.eq(t230,k231)
+  t233:bool = bool.and(t220,t224)
+  t234:bool = bool.and(t233,t228)
+  t235:bool = bool.and(t234,t232)
+  t236:bool = bool.or(t218,t235)
+  t237:bool = bool.and(t197,t236)
+  branch t237 proposal(w170,r171,d172,ctx173,mode174,node175,index176,cmd177,z178,o179,query180,remaining181,bits182,ordinal183) bad()
+block proposal(w238:readbuf,r239:readbuf,d240:mutbuf,ctx241:u64,mode242:u64,node243:u64,index244:u64,cmd245:u64,z246:u64,o247:u64,query248:u64,remaining249:u64,bits250:u64,ordinal251:u64)
+  k252:u64 = const 1
+  t253:bool = compare.eq(mode242,k252)
+  branch t253 next(w238,r239,d240,ctx241,mode242,node243,index244,cmd245,z246,o247,query248,remaining249,bits250,ordinal251) asked(w238,r239,d240,ctx241,mode242,node243,index244,cmd245,z246,o247,query248,remaining249,bits250,ordinal251)
+block asked(w254:readbuf,r255:readbuf,d256:mutbuf,ctx257:u64,mode258:u64,node259:u64,index260:u64,cmd261:u64,z262:u64,o263:u64,query264:u64,remaining265:u64,bits266:u64,ordinal267:u64)
+  k268:usize = const 0
+  _ = buffer.store.u64.le(d256,k268,node259)
+  k269:usize = const 8
+  _ = buffer.store.u64.le(d256,k269,index260)
+  k270:usize = const 16
+  _ = buffer.store.u64.le(d256,k270,cmd261)
+  k271:usize = const 24
+  _ = buffer.store.u64.le(d256,k271,z262)
+  k272:usize = const 32
+  _ = buffer.store.u64.le(d256,k272,o263)
+  k273:usize = const 40
+  _ = buffer.store.u64.le(d256,k273,query264)
+  k274:usize = const 48
+  _ = buffer.store.u64.le(d256,k274,ordinal267)
+  jump done()
+block next(w275:readbuf,r276:readbuf,d277:mutbuf,ctx278:u64,mode279:u64,node280:u64,index281:u64,cmd282:u64,z283:u64,o284:u64,query285:u64,remaining286:u64,bits287:u64,ordinal288:u64)
+  k289:usize = const 72
+  t290:u64 = buffer.load.u64.le(r276,k289)
+  k291:u64 = const 1
+  t292:bool = compare.eq(t290,k291)
+  k293:u64 = const 12
+  k294:u64 = const 4
+  t295:u64 = select(t292,k293,k294)
+  t296:u64 = int.shr.checked(cmd282,t295)
+  k297:u64 = const 255
+  t298:u64 = bit.and(t296,k297)
+  k299:u64 = const 0
+  t300:bool = compare.gt(t298,k299)
+  k301:u64 = const 135
+  t302:bool = compare.le(t298,k301)
+  t303:bool = bool.and(t300,t302)
+  branch t303 child(w275,r276,d277,ctx278,mode279,node280,index281,cmd282,z283,o284,query285,remaining286,bits287,ordinal288,t298) bad()
+block child(w304:readbuf,r305:readbuf,d306:mutbuf,ctx307:u64,mode308:u64,node309:u64,index310:u64,cmd311:u64,z312:u64,o313:u64,query314:u64,remaining315:u64,bits316:u64,ordinal317:u64,biased318:u64)
+  # Read the selected child, then derive its expected two masks independently.
+  k319:u64 = const 1
+  t320:u64 = int.sub.checked(biased318,k319)
+  k321:u64 = const 3
+  t322:u64 = int.mul.checked(t320,k321)
+  k323:u64 = const 832
+  t324:u64 = int.add.checked(k323,t322)
+  t325:u64 = call weight(w304,t324)
+  k326:u64 = const 1
+  t327:u64 = int.add.checked(t324,k326)
+  t328:u64 = call weight(w304,t327)
+  k329:u64 = const 2
+  t330:u64 = int.add.checked(t324,k329)
+  t331:u64 = call weight(w304,t330)
+  k332:u64 = const 1
+  t333:u64 = int.shl.checked(k332,query314)
+  k334:u64 = const 1
+  t335:u64 = int.sub.checked(t333,k334)
+  k336:u64 = const 65535
+  t337:u64 = bit.xor(t335,k336)
+  k338:usize = const 72
+  t339:u64 = buffer.load.u64.le(r305,k338)
+  k340:u64 = const 1
+  t341:bool = compare.eq(t339,k340)
+  t342:u64 = select(t341,t337,t335)
+  t343:u64 = bit.and(z312,t342)
+  t344:u64 = bit.and(o313,t342)
+  k345:u64 = const 65535
+  t346:u64 = bit.xor(t342,k345)
+  t347:u64 = bit.and(z312,t346)
+  t348:u64 = bit.or(t344,t347)
+  t349:u64 = bit.or(t328,t331)
+  t350:bool = compare.eq(t328,t343)
+  t351:bool = compare.eq(t331,t348)
+  k352:u64 = const 0
+  t353:bool = compare.ne(t349,k352)
+  k354:u64 = const 20
+  t355:u64 = int.shr.checked(t325,k354)
+  k356:u64 = const 1
+  t357:u64 = int.add.checked(t355,k356)
+  t358:bool = compare.eq(t357,remaining315)
+  t359:bool = bool.and(t350,t351)
+  t360:bool = bool.and(t359,t353)
+  t361:bool = bool.and(t360,t358)
+  branch t361 write(w304,r305,d306,ctx307,mode308,node309,index310,cmd311,z312,o313,query314,remaining315,bits316,ordinal317,biased318,t320,t349) bad()
+block write(w362:readbuf,r363:readbuf,d364:mutbuf,ctx365:u64,mode366:u64,node367:u64,index368:u64,cmd369:u64,z370:u64,o371:u64,query372:u64,remaining373:u64,bits374:u64,ordinal375:u64,biased376:u64,id377:u64,union378:u64)
+  k379:usize = const 0
+  _ = buffer.store.u64.le(d364,k379,node367)
+  k380:usize = const 8
+  _ = buffer.store.u64.le(d364,k380,index368)
+  k381:usize = const 16
+  _ = buffer.store.u64.le(d364,k381,cmd369)
+  k382:usize = const 24
+  _ = buffer.store.u64.le(d364,k382,z370)
+  k383:usize = const 32
+  _ = buffer.store.u64.le(d364,k383,o371)
+  k384:usize = const 40
+  _ = buffer.store.u64.le(d364,k384,query372)
+  k385:usize = const 48
+  _ = buffer.store.u64.le(d364,k385,ordinal375)
+  k386:u64 = const 65536
+  t387:u64 = int.add.checked(k386,ctx365)
+  k388:u64 = const 8
+  t389:u64 = int.shl.checked(t387,k388)
+  t390:u64 = bit.or(t389,id377)
+  k391:usize = const 56
+  _ = buffer.store.u64.le(d364,k391,t390)
+  k392:u64 = const 4096
+  t393:u64 = int.add.checked(k392,ctx365)
+  k394:u64 = const 8
+  t395:u64 = int.shl.checked(t393,k394)
+  t396:u64 = call cover(union378)
+  t397:u64 = bit.or(t395,t396)
+  k398:usize = const 64
+  _ = buffer.store.u64.le(d364,k398,t397)
+  jump done()
+block clock(w399:readbuf,r400:readbuf,d401:mutbuf,ctx402:u64,mode403:u64,node404:u64,index405:u64,cmd406:u64,z407:u64,o408:u64,query409:u64,remaining410:u64,bits411:u64,ordinal412:u64)
+  # An external receipt resets age. Without an event the existing pulse decays.
+  k413:usize = const 64
+  t414:u64 = buffer.load.u64.le(r400,k413)
+  k415:usize = const 72
+  t416:u64 = buffer.load.u64.le(r400,k415)
+  k417:usize = const 80
+  t418:u64 = buffer.load.u64.le(r400,k417)
+  k419:usize = const 88
+  t420:u64 = buffer.load.u64.le(r400,k419)
+  k421:usize = const 96
+  t422:u64 = buffer.load.u64.le(r400,k421)
+  k423:usize = const 104
+  t424:u64 = buffer.load.u64.le(r400,k423)
+  k425:u64 = const 774
+  t426:u64 = call weight(w399,k425)
+  k427:u64 = const 2
+  t428:bool = compare.le(t414,k427)
+  k429:u64 = const 1000000
+  t430:bool = compare.le(t416,k429)
+  k431:u64 = const 4294967294
+  t432:bool = compare.le(t420,k431)
+  k433:u64 = const 21
+  t434:bool = compare.le(t422,k433)
+  k435:u64 = const 2
+  t436:bool = compare.le(t424,k435)
+  k437:u64 = const 1
+  t438:bool = compare.eq(t426,k437)
+  k439:u64 = const 0
+  t440:bool = compare.ne(t424,k439)
+  k441:u64 = const 0
+  t442:bool = compare.eq(t422,k441)
+  t443:bool = bool.or(t440,t442)
+  t444:bool = bool.and(t428,t430)
+  t445:bool = bool.and(t444,t432)
+  t446:bool = bool.and(t445,t434)
+  t447:bool = bool.and(t446,t436)
+  t448:bool = bool.and(t447,t438)
+  t449:bool = bool.and(t448,t443)
+  branch t449 serial(w399,r400,d401,ctx402,mode403,node404,index405,cmd406,z407,o408,query409,remaining410,bits411,ordinal412,t414,t416,t418,t420,t422,t424,t426) bad()
+block serial(w450:readbuf,r451:readbuf,d452:mutbuf,ctx453:u64,mode454:u64,node455:u64,index456:u64,cmd457:u64,z458:u64,o459:u64,query460:u64,remaining461:u64,bits462:u64,ordinal463:u64,obs464:u64,delta465:u64,seq466:u64,prev467:u64,age468:u64,pulse469:u64,rate470:u64)
+  k471:u64 = const 1
+  t472:u64 = int.add.checked(prev467,k471)
+  t473:bool = compare.eq(seq466,t472)
+  branch t473 classify(w450,r451,d452,ctx453,mode454,node455,index456,cmd457,z458,o459,query460,remaining461,bits462,ordinal463,obs464,delta465,seq466,prev467,age468,pulse469,rate470) bad()
+block classify(w474:readbuf,r475:readbuf,d476:mutbuf,ctx477:u64,mode478:u64,node479:u64,index480:u64,cmd481:u64,z482:u64,o483:u64,query484:u64,remaining485:u64,bits486:u64,ordinal487:u64,obs488:u64,delta489:u64,seq490:u64,prev491:u64,age492:u64,pulse493:u64,rate494:u64)
+  k495:u64 = const 0
+  t496:bool = compare.eq(obs488,k495)
+  t497:u64 = select(t496,pulse493,obs488)
+  t498:u64 = int.mul.checked(delta489,rate494)
+  t499:u64 = int.add.checked(age492,t498)
+  k500:u64 = const 21
+  t501:bool = compare.gt(t499,k500)
+  k502:u64 = const 21
+  t503:u64 = select(t501,k502,t499)
+  k504:u64 = const 0
+  t505:u64 = select(t496,t503,k504)
+  k506:u64 = const 0
+  t507:bool = compare.eq(t497,k506)
+  k508:u64 = const 0
+  t509:u64 = select(t507,k508,t505)
+  k510:u64 = const 1
+  t511:bool = compare.eq(t497,k510)
+  k512:u64 = const 772
+  t513:u64 = call weight(w474,k512)
+  t514:u64 = int.shr.checked(t513,t509)
+  k515:u64 = const 0
+  t516:u64 = select(t511,t514,k515)
+  k517:u64 = const 2
+  t518:bool = compare.eq(t497,k517)
+  k519:u64 = const 773
+  t520:u64 = call weight(w474,k519)
+  t521:u64 = int.shr.checked(t520,t509)
+  k522:u64 = const 0
+  t523:u64 = select(t518,t521,k522)
+  # Four Q40 scores from the exact integer Q20 readback. First maximum wins.
+  k524:u64 = const 768
+  t525:u64 = call weight(w474,k524)
+  t526:u64 = int.mul.checked(t525,t516)
+  k527:u64 = const 769
+  t528:u64 = call weight(w474,k527)
+  t529:u64 = int.mul.checked(t528,t523)
+  k530:u64 = const 256
+  t531:u64 = int.add.checked(k530,index480)
+  t532:u64 = call weight(w474,t531)
+  k533:u64 = const 1048576
+  t534:u64 = int.mul.checked(t532,k533)
+  k535:u64 = const 770
+  t536:u64 = call weight(w474,k535)
+  t537:u64 = int.mul.checked(t536,t516)
+  k538:u64 = const 771
+  t539:u64 = call weight(w474,k538)
+  t540:u64 = int.mul.checked(t539,t523)
+  t541:u64 = int.add.checked(t537,t540)
+  k542:u64 = const 512
+  t543:u64 = int.add.checked(k542,index480)
+  t544:u64 = call weight(w474,t543)
+  k545:u64 = const 1048576
+  t546:u64 = int.mul.checked(t544,k545)
+  t547:u64 = int.add.checked(t541,t546)
+  t548:bool = compare.gt(t529,t526)
+  k549:u64 = const 1
+  k550:u64 = const 0
+  t551:u64 = select(t548,k549,k550)
+  t552:u64 = select(t548,t529,t526)
+  t553:bool = compare.gt(t534,t552)
+  k554:u64 = const 2
+  t555:u64 = select(t553,k554,t551)
+  t556:u64 = select(t553,t534,t552)
+  t557:bool = compare.gt(t547,t556)
+  k558:u64 = const 3
+  t559:u64 = select(t557,k558,t555)
+  t560:u64 = select(t557,t547,t556)
+  k561:usize = const 0
+  _ = buffer.store.u64.le(d476,k561,node479)
+  k562:usize = const 8
+  _ = buffer.store.u64.le(d476,k562,index480)
+  k563:usize = const 16
+  _ = buffer.store.u64.le(d476,k563,cmd481)
+  k564:usize = const 24
+  _ = buffer.store.u64.le(d476,k564,z482)
+  k565:usize = const 32
+  _ = buffer.store.u64.le(d476,k565,o483)
+  k566:usize = const 40
+  _ = buffer.store.u64.le(d476,k566,query484)
+  k567:usize = const 48
+  _ = buffer.store.u64.le(d476,k567,ordinal487)
+  k568:usize = const 72
+  _ = buffer.store.u64.le(d476,k568,t509)
+  k569:usize = const 80
+  _ = buffer.store.u64.le(d476,k569,t497)
+  k570:usize = const 88
+  _ = buffer.store.u64.le(d476,k570,seq490)
+  k571:usize = const 96
+  _ = buffer.store.u64.le(d476,k571,t559)
+  k572:usize = const 104
+  _ = buffer.store.u64.le(d476,k572,t526)
+  k573:usize = const 112
+  _ = buffer.store.u64.le(d476,k573,t529)
+  k574:usize = const 120
+  _ = buffer.store.u64.le(d476,k574,t534)
+  k575:usize = const 128
+  _ = buffer.store.u64.le(d476,k575,t547)
+  jump done()
+block done()
+  yes:u32 = const 0
+  ret(yes)
+block bad()
+  refused:u32 = const 1
+  ret(refused)
+end
