@@ -1,0 +1,20 @@
+--- preexecution_r0/qualify_prior_host.py
++++ qualify_prior_host.py
+@@ -212,6 +212,7 @@
+ def main():
+  import argparse,importlib.metadata,os,platform,resource
+  p=argparse.ArgumentParser();p.add_argument("--protocol",required=True);p.add_argument("--output",required=True)
++ p.add_argument("--protocol-sha256",required=True)
+  args=p.parse_args();started=time.monotonic();cpu=time.process_time()
+  output=Path(args.output);result={"schema":"pft.physical-prior-host-small-qualification.v1",
+   "status":"STARTED","observed_verified_records":0,"flushed_verified_records":0,"events_flushed":0,
+@@ -219,7 +220,8 @@
+  ledger=None;ledger_hash=hashlib.sha256();ledger_bytes=0;exit_code=1
+  try:
+   raw=Path(args.protocol).read_bytes();need(len(raw)<=131072,"Protocol byte cap")
+-  protocol=json.loads(raw);need(canonical(protocol)==raw,"Canonical protocol")
++  protocol=json.loads(raw);need(canonical(protocol)==raw and hashlib.sha256(raw).hexdigest()==args.protocol_sha256,
++                                   "Externally pinned canonical protocol")
+   need(protocol["schema"]=="pft.physical-prior-host-qualification-admission.v1","Dedicated small profile")
+   need(resource.getrlimit(resource.RLIMIT_CPU)==(30,35)
+        and resource.getrlimit(resource.RLIMIT_AS)==(536870912,536870912)

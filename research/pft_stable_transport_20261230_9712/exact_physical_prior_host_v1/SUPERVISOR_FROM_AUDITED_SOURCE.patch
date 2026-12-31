@@ -1,0 +1,111 @@
+--- audited_source_dual/run_source_once.py
++++ run_prior_qualification_once.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Single create-only bounded source-dual qualification; no automatic retries."""
++"""Small physical-prior qualification; audited source-dual lifecycle reused."""
+ import ctypes
+ import hashlib
+ import json
+@@ -27,7 +27,7 @@
+     return (int(tail[1]), int(tail[2]), int(tail[3]), int(tail[19]))
+ 
+ def main():
+-    protocol_raw = (ROOT / "PROTOCOL.json").read_bytes()
++    protocol_raw = (ROOT / "QUALIFICATION_PROTOCOL.private.json").read_bytes()
+     protocol = json.loads(protocol_raw)
+     if len(sys.argv) != 2 or hashlib.sha256(protocol_raw).hexdigest() != sys.argv[1]:
+         raise ValueError("Externally frozen protocol required")
+@@ -35,6 +35,9 @@
+         raw = (ROOT / name).read_bytes()
+         if len(raw) != pin["bytes"] or hashlib.sha256(raw).hexdigest() != pin["sha256"]:
+             raise ValueError("source changed before launch: " + name)
++    declared = {row["name"]: {"bytes": row["bytes"], "sha256": row["sha256"]} for row in protocol["files"]}
++    if declared != protocol["sources"]:
++        raise ValueError("Duplicated source rosters differ")
+     if signal.getsignal(signal.SIGCHLD) != signal.SIG_DFL:
+         raise ValueError("external SIGCHLD reaper disallowed")
+     OUT.mkdir(mode=0o700, exist_ok=False)
+@@ -48,32 +51,36 @@
+         libc.prctl.restype = ctypes.c_int
+         if libc.prctl(1, int(signal.SIGKILL), 0, 0, 0) != 0 or os.getppid() != parent:
+             os._exit(121)
+-        resource.setrlimit(resource.RLIMIT_CPU, (20, 25))
+-        resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
+-        resource.setrlimit(resource.RLIMIT_FSIZE, (1 << 20, 1 << 20))
++        resource.setrlimit(resource.RLIMIT_CPU, (30, 35))
++        resource.setrlimit(resource.RLIMIT_AS, (512 << 20, 512 << 20))
++        resource.setrlimit(resource.RLIMIT_FSIZE, (2 << 20, 2 << 20))
+         resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+         os.sched_setaffinity(0, {cpu})
+         os.setpriority(os.PRIO_PROCESS, 0, 15)
+-    command = [sys.executable, "-B", str(ROOT / "check_source_dual_gap.py"),
+-               "--output", str(OUT / "RESULT.json")]
++    command = [sys.executable, "-I", "-B", str(ROOT / "qualify_prior_host.py"),
++               "--protocol", str(ROOT / "QUALIFICATION_PROTOCOL.private.json"),
++               "--protocol-sha256", sys.argv[1], "--output", str(OUT)]
+     usage0 = resource.getrusage(resource.RUSAGE_CHILDREN)
+     started = time.monotonic()
+     terminal = {"status": "TERMINAL_UNCONFIRMED", "protocol_sha256": hashlib.sha256(protocol_raw).hexdigest()}
+     with (OUT / "STDOUT.txt").open("xb") as stdout, (OUT / "STDERR.txt").open("xb") as stderr:
+         child = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr,
+                                  start_new_session=True, preexec_fn=preexec,
+-                                 env={"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "PYTHONDONTWRITEBYTECODE": "1"})
++                                 env={"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "PYTHONDONTWRITEBYTECODE": "1",
++                                      "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1",
++                                      "MKL_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1",
++                                      "NUMEXPR_NUM_THREADS": "1"})
+         ident = identity(child.pid)
+         if ident[:3] != (parent, child.pid, child.pid):
+             raise RuntimeError("new child session identity mismatch")
+         record(OUT / "PROCESS_START.private.json", {
+             "pid": child.pid, "identity": ident, "command": command,
+             "protocol_sha256": terminal["protocol_sha256"], "affinity": [cpu],
+-            "limits": {"cpu": [20, 25], "address_space": 256 << 20,
+-                       "file_size": 1 << 20, "file_descriptors": 64,
++            "limits": {"cpu": [30, 35], "address_space": 512 << 20,
++                       "file_size": 2 << 20, "file_descriptors": 64,
+                        "core_dump": 0, "nice": 15, "parent_death_signal": 9,
+-                       "wall_seconds": 40}})
++                       "wall_seconds": 60}})
+         timed_out = False
+         try:
+             while True:
+@@ -82,7 +89,7 @@
+                 event = os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+                 if event is not None:
+                     break
+-                if time.monotonic() - started >= 40:
++                if time.monotonic() - started >= 60:
+                     timed_out = True
+                     os.killpg(child.pid, signal.SIGKILL)
+                     break
+@@ -111,7 +118,7 @@
+         "supervisor_wall_seconds": time.monotonic() - started,
+         "os_child_user_cpu_seconds": usage1.ru_utime - usage0.ru_utime,
+         "os_child_system_cpu_seconds": usage1.ru_stime - usage0.ru_stime,
+-        "result_present": (OUT / "RESULT.json").is_file(),
++        "result_present": (OUT / "RESULT.private.json").is_file(),
+         "stdout_bytes": (OUT / "STDOUT.txt").stat().st_size,
+         "stderr_bytes": (OUT / "STDERR.txt").stat().st_size,
+     })
+@@ -120,12 +127,15 @@
+         raw=(ROOT/name).read_bytes()
+         if len(raw)!=pin["bytes"] or hashlib.sha256(raw).hexdigest()!=pin["sha256"]:
+             terminal["source_bookends_match"]=False
+-    if (OUT/"RESULT.json").is_file():
+-        raw=(OUT/"RESULT.json").read_bytes()
++    if (OUT/"RESULT.private.json").is_file():
++        raw=(OUT/"RESULT.private.json").read_bytes()
+         terminal["result_identity"]={"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
++    terminal["protocol_bookends_match"] = (ROOT / "QUALIFICATION_PROTOCOL.private.json").read_bytes() == protocol_raw
+     record(OUT / "PROCESS_STATUS.private.json", terminal)
+     print(json.dumps(terminal, sort_keys=True))
+-    return 0 if terminal.get("exit_code") == 0 and terminal["result_present"] and terminal["source_bookends_match"] else 1
++    return 0 if (terminal.get("status") == "PROCESS_REAPED" and terminal.get("exit_code") == 0
++                 and not terminal.get("timed_out", True) and terminal["result_present"]
++                 and terminal["source_bookends_match"] and terminal["protocol_bookends_match"]) else 1
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main())
