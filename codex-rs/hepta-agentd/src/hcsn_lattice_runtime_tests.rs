@@ -187,3 +187,6 @@ mod lifecycle;
 
 #[path = "hcsn_stopping_pair_tests.rs"]
 mod comparison;
+
+#[path = "hcsn_authored_stopping_tests.rs"]
+mod authored;
