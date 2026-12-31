@@ -1,0 +1,8 @@
+{
+  "node_sha256": "8e5f4349e861bf76e34ff34e28ec2abbd342aea6176bac35bf5c7fb4667756a5",
+  "returncode": 1,
+  "script": "pf_saturation_physical.py",
+  "assertion": "field norm",
+  "stderr": ", in run\n    check(abs(norms[name] - data[\"bank\"][rep][arm][\"storedNorm\"]) < 1e-10, \"field norm\")\n  File \"pf_saturation_physical.py\", line 23, in check\n    raise RuntimeError(message)\nRuntimeError: field norm",
+  "threshold": 1e-10
+}
