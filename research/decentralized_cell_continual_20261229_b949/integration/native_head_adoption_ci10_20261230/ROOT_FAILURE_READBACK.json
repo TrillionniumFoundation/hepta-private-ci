@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.native-ci10.root-original-review.v1",
+  "verified_at_utc": "2026-12-31T02:11:07.441648+00:00",
+  "original_workflow_result": "failure",
+  "evidence_verified": true,
+  "tested_source": {
+    "commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+    "dirty": false,
+    "parents": [
+      "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db"
+    ],
+    "tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120"
+  },
+  "artifact_bytes": 95333,
+  "artifact_sha256": "feaa928d75c9e4d037dc608607218fcc43223c794e4af46679eedcececed5139",
+  "all_seven_stage_logs_verified": true,
+  "actual_passed_rust_tests": 695,
+  "actual_python_controls": 13,
+  "stages": [
+    {
+      "stage": "01-semantic-publication",
+      "status": "failed",
+      "exit_code": 101,
+      "passed_tests": 0,
+      "failed_tests": 0,
+      "log_sha256": "4ac8ac792bf1d1f1a51d97c26f771a4335888e11387d7994861478813a8e3bc9"
+    },
+    {
+      "stage": "02-neuron",
+      "status": "passed",
+      "exit_code": 0,
+      "passed_tests": 476,
+      "failed_tests": 0,
+      "log_sha256": "8d1caafed7ae641577da2f146c4a15f3b14666c999a63d27d3107ce6bb597117"
+    },
+    {
+      "stage": "03-artifacts",
+      "status": "passed",
+      "exit_code": 0,
+      "passed_tests": 219,
+      "failed_tests": 0,
+      "log_sha256": "e025a89d9fc5fa7ad0b8eca965a4bbd4cbc3040900c1cb730c9324c17ea13312"
+    },
+    {
+      "stage": "04-agentd-lib",
+      "status": "failed",
+      "exit_code": 101,
+      "passed_tests": 0,
+      "failed_tests": 0,
+      "log_sha256": "a98742b9f6b05cd7dde40c5699ed2222526aeab31c44509c7bba8876eb82ccfc"
+    },
+    {
+      "stage": "05-cli-build",
+      "status": "passed",
+      "exit_code": 0,
+      "passed_tests": 0,
+      "failed_tests": 0,
+      "log_sha256": "434b5d69dfd8c97903590113ab9e0f1c0de6e4921fcc4b4d2876d8b0db6f6a43"
+    },
+    {
+      "stage": "06-native-trajectory-replay",
+      "status": "failed",
+      "exit_code": 101,
+      "passed_tests": 0,
+      "failed_tests": 0,
+      "log_sha256": "cfe7728725b15735ebf9535f4bf836e2151f31548bc5aa78ea81325588f3e4d3"
+    },
+    {
+      "stage": "07-worker-capture",
+      "status": "failed",
+      "exit_code": 101,
+      "passed_tests": 0,
+      "failed_tests": 0,
+      "log_sha256": "fc0223d7b2fe716554cb87e653bc317e5cf0f22f4cfe435ff0630eb1d26c18a0"
+    }
+  ],
+  "locks_unchanged": true,
+  "postprocess_not_started": true,
+  "source_or_test_rerun": false,
+  "first_failure": "undeclared thiserror derives in two new Worker error types"
+}
