@@ -1,0 +1,142 @@
+{
+  "actual_delta_bytes_verified": [
+    {
+      "after_sha256": "8f614eff2141e28b14ba82b7fdf5f1ed5a8c2d5fdffb43f120b683074cdc09d1",
+      "before_sha256": null,
+      "bytes": 2118,
+      "path": "org/trillionnium/hepta/local/HcsnBackendPresentation.class"
+    },
+    {
+      "after_sha256": "c9816eb12d341b08912352110bd834143b48d3d95141a9bbe44edf9e30e3e7aa",
+      "before_sha256": "262a860a27c63bbf3d7f5e9ad0ab035aa05615968c2865bb29d4d3da1f97cfc6",
+      "bytes": 178991,
+      "path": "org/trillionnium/hepta/local/MainActivity.class"
+    }
+  ],
+  "actual_final_jar": {
+    "bytes": 8183240,
+    "path": "/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar",
+    "sha256": "4deb2717dffc446b62c1548795231a70a702639b38528182fa6e93327979cfd5"
+  },
+  "bytecode_checks": {
+    "checks": 162,
+    "inverse_comparison_checks": 3009,
+    "negative_controls": 6,
+    "passed": true,
+    "phone_operations": 0
+  },
+  "bytecode_test": {
+    "argv": [
+      "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+      "--add-exports",
+      "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+      "--add-exports",
+      "java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+      "-Xverify:all",
+      "-cp",
+      "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/qualification-combined021-r1/tool-classes",
+      "BackendPresentationBytecodeRegression",
+      "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/qualification-combined021-r1/MainActivity.original.class",
+      "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/qualification-combined021-r1/actual-classes/org/trillionnium/hepta/local/MainActivity.class",
+      "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/qualification-combined021-r1/actual-classes/org/trillionnium/hepta/local/HcsnBackendPresentation.class"
+    ],
+    "returncode": 0,
+    "stderr": {
+      "bytes": 0,
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/qualification-combined021-r1/bytecode-test.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 105,
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/qualification-combined021-r1/bytecode-test.stdout",
+      "sha256": "ab4e9fde8de663689d1ca40460f74a3d4242fe9042a3994bcfc9ed1daa8cf1a6"
+    }
+  },
+  "frozen_component_build": {
+    "bytes": 15756,
+    "path": "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/build-r1/RESULT.json",
+    "sha256": "ff26a382c9f12e40d523ca79fb15ca67935ffa26fac4a537b959227a8dcf867e"
+  },
+  "native_operations": 0,
+  "passed": true,
+  "phone_operations": 0,
+  "runtime_checks": {
+    "actual_helper_source": "/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar",
+    "checks": 36,
+    "native_operations": 0,
+    "passed": true,
+    "phone_operations": 0
+  },
+  "runtime_test": {
+    "argv": [
+      "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+      "-Xverify:all",
+      "-cp",
+      "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/qualification-combined021-r1/test-classes:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/qualification-final-r3/runtime/aosp-android16-json.jar:/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/kotlin-stdlib-2.1.0.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/annotations-23.0.0.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/onnxruntime-android-1.21.1.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/compile-only-window-infos.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/ocr-dex-derived-host-only.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/opencv-dex-derived-host-only.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+      "org.trillionnium.hepta.local.BackendPresentationRegression",
+      "/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar",
+      "/home/qq/hepta-razr-final-e20-20261229/controller568766020-r1/controller/source/sessions/npu-notes020-a1/entry-1798689958919180333-tap/before-tap-runtime-config.json",
+      "/home/qq/hepta-razr-final-e20-20261229/controller568766020-r1/controller/source/sessions/npu-notes020-a1/entry-1798689966625832499-capture/after-capture-runtime-config.json"
+    ],
+    "returncode": 0,
+    "stderr": {
+      "bytes": 0,
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/qualification-combined021-r1/runtime-test.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 175,
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/qualification-combined021-r1/runtime-test.stdout",
+      "sha256": "7bf9ec57c5b31594bfb2299ad0b4f4f2f9c236144e735ae039cf29186ebd7ab3"
+    }
+  },
+  "schema": "hepta021.backend-presentation-final-jar.v1",
+  "test_compile": {
+    "argv": [
+      "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+      "--release",
+      "8",
+      "-cp",
+      "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar:/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/kotlin-stdlib-2.1.0.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/annotations-23.0.0.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/onnxruntime-android-1.21.1.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/compile-only-window-infos.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/ocr-dex-derived-host-only.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/opencv-dex-derived-host-only.jar",
+      "-d",
+      "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/qualification-combined021-r1/test-classes",
+      "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/tests/org/trillionnium/hepta/local/BackendPresentationRegression.java"
+    ],
+    "returncode": 0,
+    "stderr": {
+      "bytes": 0,
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/qualification-combined021-r1/test-javac.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/qualification-combined021-r1/test-javac.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "tools_compile": {
+    "argv": [
+      "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+      "--add-exports",
+      "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+      "--add-exports",
+      "java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+      "-d",
+      "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/qualification-combined021-r1/tool-classes",
+      "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/tools/VerifyNpuBusinessBytecode.java",
+      "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/tools/PatchHcsnBackendPresentation.java",
+      "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/tools/BackendPresentationBytecodeRegression.java"
+    ],
+    "returncode": 0,
+    "stderr": {
+      "bytes": 0,
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/qualification-combined021-r1/tools-javac.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu021-backend-presentation-r1/qualification-combined021-r1/tools-javac.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

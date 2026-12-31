@@ -1,0 +1,133 @@
+{
+  "schema": "hepta021.identity-diagnostic-actual-jar-qualification.v1",
+  "pass": true,
+  "actual_final_jar": {
+    "path": "/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar",
+    "bytes": 8183240,
+    "sha256": "4deb2717dffc446b62c1548795231a70a702639b38528182fa6e93327979cfd5"
+  },
+  "base": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/combined020-r1/build-r1/combined-app.jar",
+    "bytes": 8163445,
+    "sha256": "e77ec93aaf71abdac6536a4a18e757cde15df49f2823152a202835a749a56731"
+  },
+  "inputs": {
+    "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic/INPUTS.json",
+    "bytes": 4844,
+    "sha256": "26d11fafaf199e9dcd51039e3f074cc97bb80861812b5c65b04fe1cd98788e35"
+  },
+  "groups": {
+    "guard-preservation": {
+      "pass": true,
+      "checks": 61,
+      "results": "[all original nonprivate members unchanged / org/trillionnium/hepta/background/ProfileRecoveryProcesses, exact diagnostic descriptor / verifyRow/0, exact original guard phase / verifyRow/0, unchanged error/PID producer / verifyRow/0, PID from exact original predicate / verifyRow/0, exact diagnostic descriptor / verifyRow/1, exact original guard phase / verifyRow/1, unchanged error/PID producer / verifyRow/1, PID from exact original predicate / verifyRow/1, exact diagnostic descriptor / verifyRow/2, exact original guard phase / verifyRow/2, unchanged error/PID producer / verifyRow/2, PID from exact original predicate / verifyRow/2, exact diagnostic descriptor / verifyRow/3, exact original guard phase / verifyRow/3, unchanged error/PID producer / verifyRow/3, PID from exact original predicate / verifyRow/3, exact diagnostic descriptor / captureBusiness/0, exact original guard phase / captureBusiness/0, unchanged error/PID producer / captureBusiness/0, PID from exact original predicate / captureBusiness/0, exact diagnostic descriptor / captureBusiness/1, exact original guard phase / captureBusiness/1, unchanged error/PID producer / captureBusiness/1, PID from exact original predicate / captureBusiness/1, exact diagnostic descriptor / captureBusiness/2, exact original guard phase / captureBusiness/2, unchanged error/PID producer / captureBusiness/2, PID from exact original predicate / captureBusiness/2, exact diagnostic descriptor / captureBusiness/3, exact original guard phase / captureBusiness/3, unchanged error/PID producer / captureBusiness/3, PID from exact original predicate / captureBusiness/3, exact diagnostic descriptor / presentDefunct/0, exact original guard phase / presentDefunct/0, unchanged error/PID producer / presentDefunct/0, PID from exact original predicate / presentDefunct/0, all nine guards classified with no extra predicate, all original fields unchanged / org/trillionnium/hepta/background/ProfileRecoveryProcesses, no original methods added/removed / org/trillionnium/hepta/background/ProfileRecoveryProcesses, all original instructions/exception tables after diagnostic inverse / org/trillionnium/hepta/background/ProfileRecoveryProcesses, all original nonprivate members unchanged / org/trillionnium/hepta/background/GeneralAppRecoveryMain, checker class identity, exact original throwable failure overload, formatting failure retains original fallback, all original fields unchanged / org/trillionnium/hepta/background/GeneralAppRecoveryMain, no original methods added/removed / org/trillionnium/hepta/background/GeneralAppRecoveryMain, all original instructions/exception tables after diagnostic inverse / org/trillionnium/hepta/background/GeneralAppRecoveryMain, original nested class unchanged / org/trillionnium/hepta/background/GeneralAppRecoveryMain$AndroidProc.class, original nested class unchanged / org/trillionnium/hepta/background/ProfileRecoveryProcesses$1.class, original nested class unchanged / org/trillionnium/hepta/background/ProfileRecoveryProcesses$CensusScope.class, original nested class unchanged / org/trillionnium/hepta/background/ProfileRecoveryProcesses$CmdlineUnknown.class, original nested class unchanged / org/trillionnium/hepta/background/ProfileRecoveryProcesses$Directory.class, original nested class unchanged / org/trillionnium/hepta/background/ProfileRecoveryProcesses$EmptyCommandRow.class, original nested class unchanged / org/trillionnium/hepta/background/ProfileRecoveryProcesses$Identity.class, original nested class unchanged / org/trillionnium/hepta/background/ProfileRecoveryProcesses$MobiScope.class, original nested class unchanged / org/trillionnium/hepta/background/ProfileRecoveryProcesses$Proc.class, original nested class unchanged / org/trillionnium/hepta/background/ProfileRecoveryProcesses$ProcessGone.class, original nested class unchanged / org/trillionnium/hepta/background/ProfileRecoveryProcesses$SelfPin.class, original nested class unchanged / org/trillionnium/hepta/background/ProfileRecoveryProcesses$VerifiedRow.class, original native proc adapter/selfpin/row/parser classes retained]",
+      "original_conflict_predicates_unchanged": true,
+      "new_retry_logic": false,
+      "new_proc_reads": 0,
+      "phone_operations": 0
+    },
+    "actual-census": {
+      "pass": true,
+      "checks": 61,
+      "results": "[stable full census unchanged, native-confirmed exit handling unchanged, unchanged refusal RETRY_DIRECTORY, exact phase/PID RETRY_DIRECTORY, failure not absence RETRY_DIRECTORY, no raw identity/command RETRY_DIRECTORY, unchanged refusal RETRY_IDENTITY, exact phase/PID RETRY_IDENTITY, failure not absence RETRY_IDENTITY, no raw identity/command RETRY_IDENTITY, unchanged refusal ROW_IDENTITY, exact phase/PID ROW_IDENTITY, failure not absence ROW_IDENTITY, no raw identity/command ROW_IDENTITY, unchanged refusal ROW_DIRECTORY, exact phase/PID ROW_DIRECTORY, failure not absence ROW_DIRECTORY, no raw identity/command ROW_DIRECTORY, unchanged refusal WAVE, exact phase/PID WAVE, failure not absence WAVE, no raw identity/command WAVE, unchanged refusal CLOSING, exact phase/PID CLOSING, failure not absence CLOSING, no raw identity/command CLOSING, unchanged refusal FINAL_DIRECTORY, exact phase/PID FINAL_DIRECTORY, failure not absence FINAL_DIRECTORY, no raw identity/command FINAL_DIRECTORY, unchanged refusal DEFUNCT, exact phase/PID DEFUNCT, failure not absence DEFUNCT, no raw identity/command DEFUNCT, positive broker original hard refusal, no resample after positive broker, checker failure remains unchanged, actual checker emits classified failure, atomic single emission unchanged, old generic error is not assigned a guessed phase, true predicate no-op / RETRY_DIRECTORY_CHANGED, exact classified constant / RETRY_DIRECTORY_CHANGED, true predicate no-op / RETRY_KERNEL_IDENTITY_CHANGED, exact classified constant / RETRY_KERNEL_IDENTITY_CHANGED, true predicate no-op / ROW_KERNEL_IDENTITY_CHANGED, exact classified constant / ROW_KERNEL_IDENTITY_CHANGED, true predicate no-op / ROW_DIRECTORY_CHANGED, exact classified constant / ROW_DIRECTORY_CHANGED, true predicate no-op / VANISHED_PID_PRESENT_AT_WAVE, exact classified constant / VANISHED_PID_PRESENT_AT_WAVE, true predicate no-op / VANISHED_PID_PRESENT_AT_CLOSING_LIST, exact classified constant / VANISHED_PID_PRESENT_AT_CLOSING_LIST, true predicate no-op / VANISHED_PID_PRESENT_AT_CLOSING_READ, exact classified constant / VANISHED_PID_PRESENT_AT_CLOSING_READ, true predicate no-op / CLOSING_DIRECTORY_CHANGED, exact classified constant / CLOSING_DIRECTORY_CHANGED, true predicate no-op / DEFUNCT_ROW_CHANGED, exact classified constant / DEFUNCT_ROW_CHANGED, unknown phase keeps original refusal, unknown phase keeps original refusal, private diagnostic constructor]",
+      "actual_process_class_source": "file:/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar",
+      "actual_checker_class_source": "file:/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar",
+      "synthetic_proc_fixture": true,
+      "observed020_phase_known": false,
+      "observed020_failure_unchanged": true,
+      "nine_guard_structural_mapping_checked_separately": true,
+      "phone_operations": 0,
+      "signals_sent": 0
+    }
+  },
+  "calls": [
+    {
+      "name": "tools-javac",
+      "argv": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic/tools-javac.ARGV.json",
+        "bytes": 1692,
+        "sha256": "232109fa6ed4985428447696bff1b5f47bdcab55ed3e9bd7db83e3a46a98d4cf"
+      },
+      "exit_code": 0,
+      "seconds": 0.5520076939719729,
+      "stdout": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic/tools-javac.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic/tools-javac.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "guard-preservation",
+      "argv": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic/guard-preservation.ARGV.json",
+        "bytes": 1501,
+        "sha256": "e19da494ec979251f2a040616ecfc85255046d85dfc1088fba2e177a46603a7d"
+      },
+      "exit_code": 0,
+      "seconds": 0.08510948199545965,
+      "stdout": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic/guard-preservation.stdout",
+        "bytes": 4443,
+        "sha256": "302c952f58e4c9ab2de0391d52a14dbb3c122d24108afc5ab0e2003f61b35edd"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic/guard-preservation.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "tests-javac",
+      "argv": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic/tests-javac.ARGV.json",
+        "bytes": 1428,
+        "sha256": "685b9978e1cb3c329532f3eca1526843b2857ebcc0bdefb257291a7356e9d41f"
+      },
+      "exit_code": 0,
+      "seconds": 0.4608622200321406,
+      "stdout": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic/tests-javac.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic/tests-javac.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "actual-census",
+      "argv": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic/actual-census.ARGV.json",
+        "bytes": 1221,
+        "sha256": "18c510754ef9851359a9085a79a8d0d0a4818cc012858e18e839ad8126792a3a"
+      },
+      "exit_code": 0,
+      "seconds": 0.06900211598258466,
+      "stdout": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic/actual-census.stdout",
+        "bytes": 2942,
+        "sha256": "4bbecf912381e3daf9b1d56ff91284c66f7815c99a14aad9b61cb3bbffcf5375"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic/actual-census.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "phone_operations": 0,
+  "new_retries": 0,
+  "real020_specific_conflict_phase_known": false,
+  "original020_failure_rewritten": false,
+  "counts": {
+    "guard-preservation": 61,
+    "actual-census": 61
+  }
+}

@@ -1,0 +1,225 @@
+--- parent020/ordinary_hcsn_jd_workflow.py
++++ candidate021/ordinary_hcsn_jd_workflow.py
+@@ -80,6 +80,7 @@
+         oid(recovery['original_observation_id']);oid(recovery['fresh_observation_id'])
+     for e in w['events']:
+         oid(e.get('observation_id'))
++        if e.get('kind')=='home_prepared_before_model':oid(e.get('source_observation_id'))
+         if e.get('kind') in ('unclaimed_home_frame_rejection_discarded','unclaimed_home_node_rejection_discarded',
+           'unclaimed_home_proposal_retired_for_new_round'):
+             oid(e.get('failed_observation_id'))
+@@ -167,7 +168,8 @@
+       'display_id':identity['display_id'],'target_sha256':target['wire_bytes_sha256'],'target_uid':target['uid'],
+       'authorization_sha256':journal['authorization_sha256'],'runtime_generation':terminal['runtime_generation'],
+       'runtime_config_sha256':owner['runtime_config_sha256'],'package':PACKAGE,'owner_uid':10481,
+-      'original_work_deadline_elapsed_ms':journal['expires_elapsed_ms']-30000}
++      'original_work_deadline_elapsed_ms':journal['expires_elapsed_ms']-30000,
++       'original_lease_deadline_elapsed_ms':journal['expires_elapsed_ms']}
+     need(match(UUID,b['generation']) and integer(b['display_id']) and b['display_id']>1
+       and exact_id(b['runtime_generation']) and digest(b['runtime_config_sha256']) and digest(b['authorization_sha256']),
+       'JD_OWNED_GENERATIONS_AND_VD')
+@@ -962,12 +964,130 @@
+     round['stage']='returned'
+ 
+ 
++# A single full preparation before the HOME model proposal. Legacy recovery
++# functions above keep their original 16s contract and rejection rules.
++def _prepared_home_common(p,event):
++    fields(event,p['common'],'JD_PREPARED_HOME_IMMUTABLE_PREPARATION')
++
++def _prepared_home_start(event,b,observe,request,state,decisions,actions,commits,last_commit):
++    need(actions==commits and actions in (0,1) and decisions==actions,
++      'JD_PREPARED_HOME_UNSELECTED_PREFIX')
++    pid=event.get('preparation_id');need(match(UUID,pid),'JD_PREPARED_HOME_PREPARATION_ID')
++    anchor=observe(event.get('source_observation_id'));current=observe(event.get('observation_id'))
++    _home_new_round_scope(anchor,current)
++    need(anchor['observation_id']!=current['observation_id'],'JD_PREPARED_HOME_DISTINCT_FULL_READ')
++    start=event.get('preparation_started_elapsed_ms');work=b['original_work_deadline_elapsed_ms']
++    lease=b['original_lease_deadline_elapsed_ms']
++    need(integer(lease) and lease>=work,'JD_PREPARED_HOME_ORIGINAL_LEASE')
++    deadline=min(_home_new_round_prepare(start,anchor,work),lease)
++    before=current['window_before'];after=current['window_after']
++    expiry=before.get('expires_elapsed_ms');observed=after.get('observed_elapsed_ms');end=after.get('expires_elapsed_ms')
++    need(all(integer(v) for v in (expiry,observed,end))
++      and start<=observed<=current['finished_elapsed_ms']<expiry
++      and 0<end-observed<=10000,'JD_PREPARED_HOME_ORIGINAL_PROOF_CLOCK')
++    input_deadline=min(deadline,expiry,end)
++    need(start<=current['started_elapsed_ms']<=current['finished_elapsed_ms']<input_deadline,
++      'JD_PREPARED_HOME_FULL_READ_INSIDE_ORIGINAL_WINDOW')
++    common={'preparation_id':pid,
++      'source_observation_id':anchor['observation_id'],'source_graph_sha256':anchor['graph_sha256'],
++      'observation_id':current['observation_id'],'graph_sha256':current['graph_sha256'],
++      'preparation_started_elapsed_ms':start,'preparation_deadline_elapsed_ms':deadline,
++      'input_deadline_elapsed_ms':input_deadline,'original_work_deadline_elapsed_ms':work,
++      'original_lease_deadline_elapsed_ms':lease,'before_proof_sha256':before['proof_sha256'],
++      'after_proof_sha256':after['proof_sha256'],'proof_observed_elapsed_ms':observed,
++      'proof_expires_elapsed_ms':end,'before_proof_expires_elapsed_ms':expiry,
++      'window_id':current['window_id'],'task_id_android':current['task_id_android'],
++      'display_id':current['display_id'],'window_set_sha256':current['window_set_sha256'],
++      'numeric_state_sha256':float_hash(state),'action_attempts':actions,'consumed_attempts':actions,
++      'typed_numeric_decisions_before':decisions,'actual_gpu_forward_calls_before':decisions*2,
++      'verified_effects_before':commits,'complete_preparation_before_model':True,'new_proposal_only':True,
++      'same_live_proof_objects':True,'serialized_evidence_grants_authority':False,
++      'numeric_state_committed':False,'input_replayed':False,'proof_deadline_extended':False,
++      'preparation_deadline_extended':False}
++    fields(event,dict(common,kind='home_prepared_before_model'),'JD_PREPARED_HOME_ORIGINAL_COMPLETE_READ')
++    prior={'prior_verified_effect_role':None,'prior_verified_effect_attempt_id':None,
++      'prior_verified_effect_observation_id':None,'prior_verified_effect_state_sha256':None}
++    if actions:
++        need(last_commit is not None and last_commit['annotated']
++          and last_commit['role']=='DISMISS_AUTHENTICATION'
++          and last_commit['observation_id']==anchor['observation_id']
++          and last_commit['state_sha256']==float_hash(state),'JD_PREPARED_HOME_VERIFIED_PREFIX')
++        prior=dict(zip(prior,('DISMISS_AUTHENTICATION',last_commit['attempt_id'],
++          anchor['observation_id'],last_commit['state_sha256'])))
++    else:need(last_commit is None,'JD_PREPARED_HOME_NO_UNDECLARED_EFFECT')
++    fields(event,prior,'JD_PREPARED_HOME_EXACT_PRIOR_EFFECT')
++    ready=current.get('jd_home_observed_roles') is not None and not _queries(current)
++    if ready:_home(current,request)
++    need(type(event.get('home_ready')) is bool and event['home_ready'] is ready,
++      'JD_PREPARED_HOME_INDEPENDENT_READY')
++    return {'common':common,'source':current,'anchor':anchor,'stage':'read','ready':ready,
++      'decisions':decisions,'actions':actions,'commits':commits,'state':float_hash(state),
++      'deadline':input_deadline,'preparation_deadline':deadline}
++
++def _prepared_home_numeric(p,block,source,b):
++    need(p['stage']=='read' and p['ready'] and block[0].get('role')=='OPEN_SEARCH'
++      and source['observation_id']==p['source']['observation_id'],
++      'JD_PREPARED_HOME_MODEL_USES_PREPARED_LIVE_SOURCE')
++    selection=min(source['finished_elapsed_ms']+1500,b['original_work_deadline_elapsed_ms'],p['deadline'])
++    need(source['finished_elapsed_ms']<selection
++      and all(integer(e.get('original_deadline_elapsed_ms'))
++        and e['original_deadline_elapsed_ms']==selection for e in block),
++      'JD_PREPARED_HOME_NO_SELECTION_OR_PROOF_RENEWAL')
++
++def _prepared_home_selected(p,event,pending,b,state,decisions,actions,commits):
++    need(p is not None and p['stage']=='read' and p['ready'] and pending is not None
++      and pending[0]['role']=='OPEN_SEARCH' and decisions==p['decisions']+1
++      and actions==p['actions'] and commits==p['commits'] and float_hash(state)==p['state'],
++      'JD_PREPARED_HOME_ONE_SELECTION_NO_COMMIT')
++    _prepared_home_common(p,event);winner,packet,packetsha=pending;source=p['source']
++    selection=min(source['finished_elapsed_ms']+1500,b['original_work_deadline_elapsed_ms'],p['deadline'])
++    fields(event,{'kind':'prepared_home_proposal_selected','model_run_id':winner['model_run_id'],
++      'numeric_proposal_sha256':packetsha,'model_rounds':decisions,'selection_deadline_elapsed_ms':selection},
++      'JD_PREPARED_HOME_PROPOSAL_JOIN')
++    need(winner['observation_id']==source['observation_id'],'JD_PREPARED_HOME_NO_SOURCE_SUBSTITUTION')
++    p.update(stage='selected',model=winner['model_run_id'],proposal_sha256=packetsha,selection=selection)
++
++def _prepared_home_admitted(p,event,pending):
++    need(p is not None and p['stage']=='selected' and pending is not None
++      and pending[0]['model_run_id']==p['model'] and pending[2]==p['proposal_sha256'],
++      'JD_PREPARED_HOME_ONE_SELECTED_ADMISSION')
++    _prepared_home_common(p,event);start=event.get('dispatch_started_elapsed_ms')
++    need(integer(start) and p['source']['finished_elapsed_ms']<=start<p['selection'],
++      'JD_PREPARED_HOME_ADMISSION_CLOCK')
++    fields(event,{'kind':'prepared_home_dispatch_admitted','model_run_id':p['model'],
++      'numeric_proposal_sha256':p['proposal_sha256'],'selection_deadline_elapsed_ms':p['selection'],
++      'dispatch_deadline_elapsed_ms':p['deadline']},'JD_PREPARED_HOME_DEADLINE_NOT_RESTARTED')
++    p.update(stage='admitted',admitted=start)
++
++def _prepared_home_returned(p,pending,returned,observe):
++    if p is None or pending[0]['role']!='OPEN_SEARCH':return
++    need(p['stage']=='admitted' and pending[0]['model_run_id']==p['model']
++      and pending[2]==p['proposal_sha256'],'JD_PREPARED_HOME_RETURN_AFTER_ADMISSION')
++    source=p['source'];receipt=returned[1];fresh=observe(receipt.get('fresh_observation_id'))
++    _home_new_round_scope(source,fresh)
++    need(fresh['observation_id']!=source['observation_id']
++      and p['admitted']<=fresh['started_elapsed_ms']<=fresh['finished_elapsed_ms']
++      <=receipt['finished_elapsed_ms']<p['deadline'],'JD_PREPARED_HOME_UNEXTENDED_INPUT_WINDOW')
++    for side in ('window_before','window_after'):
++        need(same(fresh[side],source[side]),'JD_PREPARED_HOME_ORIGINAL_PROOF_NOT_REPLACED')
++    detail=fresh.get('hcsn_jd_prepared_home');_prepared_home_common(p,detail)
++    fields(detail,{'phase':'new_complete_ax_under_original_live_preparation'},
++      'JD_PREPARED_HOME_NEW_AX_NOT_SERIALIZED_AUTHORITY')
++    read=receipt.get('final_input_read')
++    need(type(read) is dict,'JD_PREPARED_HOME_ORIGINAL_FINAL_INPUT')
++    fields(read,{'original_preparation_deadline_elapsed_ms':p['deadline'],'proof_renewed':False},
++      'JD_PREPARED_HOME_ORIGINAL_FINAL_INPUT_CLOCK')
++    need(integer(read.get('started_elapsed_ms')) and integer(read.get('finished_elapsed_ms'))
++      and fresh['finished_elapsed_ms']<=read['started_elapsed_ms']<=read['finished_elapsed_ms']
++      <=receipt['finished_elapsed_ms']<p['deadline'],'JD_PREPARED_HOME_FINAL_READ_WITHIN_PREPARATION')
++    p['stage']='returned'
++
+ def _policy(data,base,b,terminal,w,query,observe):
+     events=w['events'];state=[.5]*64;pending=None;returned=None;last_read=None
+     typed_source=None;typed_return=None;decisions=0;commits=0;actions=0;read_count=0
+     seen_models=set();seen_attempts=set();seen_roles=set();next_role=None;result_ax=None;index=0
+     home_recovery=None;home_discards=0;authentication_attempts=0;authentication_commits=0
+-    new_home_round=None;home_retirements=0;last_commit=None
++    new_home_round=None;home_retirements=0;last_commit=None;prepared_home=None
+     while index<len(events):
+         e=events[index];kind=e.get('kind')
+         if kind=='actual_hcsn_numeric_candidate':
+@@ -991,6 +1111,8 @@
+                 home_recovery['replacement_selected']=True
+             if new_home_round is not None and new_home_round['stage'] in ('retired','read'):
+                 _home_new_round_numeric(new_home_round,block,ax,b)
++            if prepared_home is not None and prepared_home['stage']=='read':
++                _prepared_home_numeric(prepared_home,block,ax,b)
+             winner=_group(block,state,ax,query,w['owner_request'],terminal.get('max_model_rounds'),actions,commits,w.get('error'))
+             if winner is None:need(index==len(events),'JD_ABSTENTION_TERMINATES');break
+             role=winner['role'];need(role not in seen_roles and ((next_role is None and role in ('DISMISS_AUTHENTICATION','OPEN_SEARCH','TYPE_QUERY'))
+@@ -999,7 +1121,21 @@
+             packet,packetsha=_proposal(data,base,b,block,winner,query);pending=(winner,packet,packetsha);decisions+=1
+             continue
+         index+=1
+-        if kind=='unclaimed_home_proposal_retired_for_new_round':
++        if kind=='home_prepared_before_model':
++            need(prepared_home is None and home_recovery is None and new_home_round is None
++              and home_discards==home_retirements==0 and pending is None and returned is None,
++              'JD_PREPARED_HOME_ONE_NEW_UNSELECTED_PREPARATION')
++            prepared_home=_prepared_home_start(e,b,observe,w['owner_request'],state,decisions,actions,commits,last_commit)
++            if not prepared_home['ready']:
++                need(index==len(events) and w.get('error') is not None,'JD_PREPARED_HOME_UNREADY_STOPS')
++        elif kind=='prepared_home_proposal_selected':
++            need(returned is None,'JD_PREPARED_HOME_SELECTION_BEFORE_INPUT')
++            _prepared_home_selected(prepared_home,e,pending,b,state,decisions,actions,commits)
++        elif kind=='prepared_home_dispatch_admitted':
++            need(returned is None,'JD_PREPARED_HOME_ADMISSION_BEFORE_INPUT')
++            _prepared_home_admitted(prepared_home,e,pending)
++        elif kind=='unclaimed_home_proposal_retired_for_new_round':
++            need(prepared_home is None,'JD_PREPARED_HOME_NO_LEGACY_RETIREMENT_MIXING')
+             need(home_recovery is None and home_discards==0 and home_retirements==0 and returned is None,
+               'JD_HOME_ONE_DISTINCT_RETIREMENT')
+             need(integer(terminal.get('max_model_rounds')) and decisions<terminal['max_model_rounds'],
+@@ -1018,6 +1154,7 @@
+             need(returned is None,'JD_NEW_HOME_ADMISSION_BEFORE_RETURN')
+             _home_new_round_admitted(new_home_round,e,pending,b)
+         elif kind in ('unclaimed_home_frame_rejection_discarded','unclaimed_home_node_rejection_discarded'):
++            need(prepared_home is None,'JD_PREPARED_HOME_NO_LEGACY_RECOVERY_MIXING')
+             need(new_home_round is None and home_discards==0 and returned is None,'JD_HOME_ONE_UNCLAIMED_DISCARD')
+             if kind=='unclaimed_home_node_rejection_discarded':
+                 home_recovery=_home_node_unclaimed_discard(data,base,b,pending,e,observe,state,decisions,actions,commits)
+@@ -1037,6 +1174,7 @@
+             returned=_returned(data,base,b,e,pending,observe,query)
+             _home_return_deadline(home_recovery,pending[0]['role'],returned[1])
+             _home_new_round_returned(new_home_round,pending,returned)
++            _prepared_home_returned(prepared_home,pending,returned,observe)
+             need(returned[1]['attempt_id'] not in seen_attempts,'JD_NO_INPUT_REPLAY');seen_attempts.add(returned[1]['attempt_id'])
+             actions+=1;last_read=None;read_count=0
+         elif kind=='fresh_effect_read':
+@@ -1064,6 +1202,9 @@
+             if new_home_round is not None and winner['role']=='OPEN_SEARCH':
+                 need(new_home_round['stage']=='returned','JD_NEW_HOME_COMMIT_AFTER_ORIGINAL_RETURN')
+                 new_home_round['stage']='committed'
++            if prepared_home is not None and winner['role']=='OPEN_SEARCH':
++                need(prepared_home['stage']=='returned','JD_PREPARED_HOME_COMMIT_AFTER_INPUT')
++                prepared_home['stage']='committed'
+             if winner['role']=='DISMISS_AUTHENTICATION':
+                 need(authentication_attempts==1 and authentication_commits==0,'JD_ONE_VERIFIED_AUTHENTICATION_DISMISS')
+                 authentication_commits=1;next_role=None
+@@ -1098,7 +1239,13 @@
+     else:need(w.get('result_candidate') is None,'JD_NO_UNJOINED_RESULT_CANDIDATE')
+     if new_home_round is not None and result_ax is None:
+         need(w.get('error') is not None,'JD_NEW_HOME_INCOMPLETE_SEQUENCE_REQUIRES_FAILURE')
+-    return {'typed_decisions':decisions,'accepted_inputs':actions,'verified_input_effects':commits,
++    if prepared_home is not None:
++        if result_ax is not None:need(prepared_home['stage']=='committed','JD_PREPARED_HOME_RESULT_REQUIRES_COMMIT')
++        else:need(w.get('error') is not None,'JD_PREPARED_HOME_INCOMPLETE_REQUIRES_FAILURE')
++    return {'prepared_home_before_model_count':0 if prepared_home is None else 1,
++      'prepared_home_original_deadline_elapsed_ms':None if prepared_home is None else prepared_home['preparation_deadline'],
++      'prepared_home_input_deadline_elapsed_ms':None if prepared_home is None else prepared_home['deadline'],
++      'typed_decisions':decisions,'accepted_inputs':actions,'verified_input_effects':commits,
+       'authentication_dismiss_attempts':authentication_attempts,'verified_authentication_dismisses':authentication_commits,
+       'authentication_performed':False,'unclaimed_home_discard_count':home_discards,'home_recovery_reads':0 if home_recovery is None else home_recovery['reads'],
+       'original_home_read_deadline_elapsed_ms':None if home_recovery is None else home_recovery['deadline'],

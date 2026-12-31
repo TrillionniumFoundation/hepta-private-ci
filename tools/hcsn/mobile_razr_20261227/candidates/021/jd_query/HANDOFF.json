@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.jd021.prepared-home.handoff.v1",
+  "freeze": {
+    "path": "/tmp/hepta-jd021-final-e20-20261231/FREEZE-JD021.json",
+    "bytes": 5064,
+    "sha256": "c71483ab99f876c33c1d01ca76c72e8c422c0709adef16316ebbe3ea6d45ed6b"
+  },
+  "jar": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/jd021-dynamic-home-candidate-r1/build-r4/compiled-app.jar",
+    "bytes": 8186781,
+    "sha256": "1c15520954702dfdd9d64122cfc149b7c7703a8d8b9338d56984ecaba24d354b"
+  },
+  "overlay": {
+    "path": "/tmp/hepta-jd021-final-e20-20261231/jd021-qualified-class-overlay.zip",
+    "bytes": 106889,
+    "sha256": "94266478a1ee194514d3780fed28a9ed6ebf4acf363fbb430a89fa3662b7febc"
+  },
+  "source_manifest": {
+    "path": "/tmp/hepta-jd021-final-e20-20261231/SOURCE-MANIFEST-JD021.json",
+    "bytes": 7218,
+    "sha256": "7a997bf23ddf9a257f2f50bca771fd3deeb0485051493a924db0568a38378ca0"
+  },
+  "consumer": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/jd021-dynamic-home-candidate-r1/source/ordinary_hcsn_jd_workflow.py",
+    "bytes": 97714,
+    "sha256": "ab86f0283a1094951ca501a253d38d1b55fccb4c100c0a8561628dbbd0917fca"
+  },
+  "actual_final_jar_argv": [
+    "python3",
+    "-I",
+    "-B",
+    "/tmp/hepta-jd021-final-e20-20261231/qualify_final_jar_tmp_r1.py",
+    "--jar",
+    "<FINAL_COMBINED_JAR>",
+    "--jar-sha256",
+    "<ACTUAL_FINAL_JAR_SHA256>",
+    "--out",
+    "<NEW_HOST_QUALIFICATION_DIRECTORY>"
+  ],
+  "consumer_argv": [
+    "python3",
+    "-I",
+    "-B",
+    "/tmp/hepta-jd021-final-e20-20261231/test_prepared_home_tmp_r1.py",
+    "--out",
+    "/tmp/hepta-jd021-final-e20-20261231/<NEW_CONSUMER_QUALIFICATION_DIRECTORY>"
+  ],
+  "class_delta": {
+    "changed": [
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request$HomeProposalRetirement.class",
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request$HomeReadAttempt.class",
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request.class",
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery.class",
+      "org/trillionnium/hepta/local/GeneralAppObservation.class"
+    ],
+    "added": [
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdPreparedInput$Lease.class",
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdPreparedInput.class"
+    ]
+  },
+  "phone_calls": 0,
+  "device_acceptance": "pending; preserve original input/proof windows",
+  "integration_note": "No MainActivity, Ctrip, NPU, JNI, checkpoint, HIA or other controller source is modified."
+}
