@@ -1,0 +1,1037 @@
+{
+  "actual_limits": {
+    "RLIMIT_AS": [
+      536870912,
+      536870912
+    ],
+    "RLIMIT_CORE": [
+      0,
+      0
+    ],
+    "RLIMIT_CPU": [
+      15,
+      16
+    ],
+    "RLIMIT_FSIZE": [
+      4194304,
+      4194304
+    ]
+  },
+  "affinity": [
+    0
+  ],
+  "checker_sha256": "316496f15395615947084a07df6d57f5447830aeeeb65bcb06b4da1687e6e515",
+  "kernel_sha256": "0ff9e7038f4f1c5f4f79752f48c005c6f7d300e3810af5fa670054d67d704341",
+  "native_hia_calls": 0,
+  "new_encoder_forwards": 0,
+  "new_model_forwards": 0,
+  "new_model_loads": 0,
+  "new_q224_execution": false,
+  "observed_counts": {
+    "direct_attempts": 6,
+    "direct_returns": 6,
+    "fixed_probe_attempts": 566,
+    "fixed_probe_returns": 561,
+    "fresh_attempts": 2,
+    "fresh_returns": 2,
+    "phase": "complete"
+  },
+  "old_typed_admission_replaced": false,
+  "parents": {
+    "configured_parent": {
+      "augmented_columns": 33,
+      "direct_over_probe_cpu_ratio": null,
+      "fixed_vector_benchmark_trials": [
+        {
+          "direct_arithmetic": {
+            "completed_integer_additions": 15708,
+            "completed_integer_multiplications": 16632,
+            "counts_interpretation": "Fixed loop counts after complete return; not machine instructions."
+          },
+          "direct_cost": {
+            "cpu_seconds": 0.003988580999999991,
+            "wall_seconds": 0.0029793409994454123
+          },
+          "first": "probe",
+          "index": 0,
+          "probe_arithmetic": {
+            "arithmetic_pass": true,
+            "augmented_columns": 33,
+            "completed_integer_additions": 2937,
+            "completed_integer_multiplications": 2965,
+            "coordinate_equalities_checked": 33,
+            "counts_interpretation": "Fixed loop counts after complete return; not machine instructions.",
+            "largest_final_dot_bits": 189,
+            "largest_final_lhs_bits": 304,
+            "largest_final_rhs_bits": 304,
+            "largest_final_weighted_dot_bits": 241,
+            "mismatching_coordinates": [],
+            "native_hia_execution": false,
+            "rows": 28
+          },
+          "probe_cost": {
+            "cpu_seconds": 0.0,
+            "wall_seconds": 0.0004999550001230091
+          }
+        },
+        {
+          "direct_arithmetic": {
+            "completed_integer_additions": 15708,
+            "completed_integer_multiplications": 16632,
+            "counts_interpretation": "Fixed loop counts after complete return; not machine instructions."
+          },
+          "direct_cost": {
+            "cpu_seconds": 0.0039954500000000115,
+            "wall_seconds": 0.0034343310035183094
+          },
+          "first": "direct",
+          "index": 1,
+          "probe_arithmetic": {
+            "arithmetic_pass": true,
+            "augmented_columns": 33,
+            "completed_integer_additions": 2937,
+            "completed_integer_multiplications": 2965,
+            "coordinate_equalities_checked": 33,
+            "counts_interpretation": "Fixed loop counts after complete return; not machine instructions.",
+            "largest_final_dot_bits": 189,
+            "largest_final_lhs_bits": 304,
+            "largest_final_rhs_bits": 304,
+            "largest_final_weighted_dot_bits": 241,
+            "mismatching_coordinates": [],
+            "native_hia_execution": false,
+            "rows": 28
+          },
+          "probe_cost": {
+            "cpu_seconds": 0.0,
+            "wall_seconds": 0.000529087999893818
+          }
+        },
+        {
+          "direct_arithmetic": {
+            "completed_integer_additions": 15708,
+            "completed_integer_multiplications": 16632,
+            "counts_interpretation": "Fixed loop counts after complete return; not machine instructions."
+          },
+          "direct_cost": {
+            "cpu_seconds": 0.004062259999999998,
+            "wall_seconds": 0.0031066090014064685
+          },
+          "first": "probe",
+          "index": 2,
+          "probe_arithmetic": {
+            "arithmetic_pass": true,
+            "augmented_columns": 33,
+            "completed_integer_additions": 2937,
+            "completed_integer_multiplications": 2965,
+            "coordinate_equalities_checked": 33,
+            "counts_interpretation": "Fixed loop counts after complete return; not machine instructions.",
+            "largest_final_dot_bits": 189,
+            "largest_final_lhs_bits": 304,
+            "largest_final_rhs_bits": 304,
+            "largest_final_weighted_dot_bits": 241,
+            "mismatching_coordinates": [],
+            "native_hia_execution": false,
+            "rows": 28
+          },
+          "probe_cost": {
+            "cpu_seconds": 0.0,
+            "wall_seconds": 0.0004691299982368946
+          }
+        }
+      ],
+      "fresh": {
+        "arithmetic_cost": {
+          "cpu_seconds": 0.0,
+          "wall_seconds": 0.00045694199798163027
+        },
+        "arithmetic_pass": true,
+        "augmented_columns": 33,
+        "challenge_generated_after_freeze": true,
+        "challenge_sha256": "8983cac5af8b4c4390bcdbef21f12223727f2f8ae8bd8ed1dc180deadce7f1f4",
+        "claim_sha256": "8b259639c4925256415b7b4f6dd44c0d6168b35386d49621a8d75a05e2fce9ec",
+        "completed_integer_additions": 2937,
+        "completed_integer_multiplications": 2965,
+        "coordinate_equalities_checked": 33,
+        "counts_interpretation": "Fixed loop counts after complete return; not machine instructions.",
+        "entropy_cost": {
+          "bytes_returned": 528,
+          "cpu_seconds": 0.0,
+          "provider": "os.urandom",
+          "wall_seconds": 0.0002179000002797693
+        },
+        "false_pass_bound_if_assumptions_hold": {
+          "denominator": "340282366920938463463374607431768211456",
+          "numerator": "1"
+        },
+        "largest_final_dot_bits": 189,
+        "largest_final_lhs_bits": 304,
+        "largest_final_rhs_bits": 304,
+        "largest_final_weighted_dot_bits": 241,
+        "mismatching_coordinates": [],
+        "native_hia_execution": false,
+        "preparation_cost": {
+          "cpu_seconds": 0.0,
+          "wall_seconds": 0.0006083640037104487
+        },
+        "probability_measured_by_this_run": false,
+        "profile": "pft.local-dyadic-gram.random-vector.reference.v1",
+        "rows": 28,
+        "source_identity": "ea5eb9b9bc03c780060a3a6141bae7efb9b7a7561b02001ca7a86d3373bb7149",
+        "source_provenance_verified_by_this_module": false,
+        "typed_deterministic_acceptance": false
+      },
+      "fresh_total_cost": {
+        "cpu_seconds": 0.0,
+        "wall_seconds": 0.0013059509947197512
+      },
+      "median_direct_cpu_seconds": 0.0039954500000000115,
+      "median_probe_cpu_seconds": 0.0,
+      "original_source_pins": {
+        "context.private.json": {
+          "bytes": 14275,
+          "sha256": "8e4a27b9a5b82df8df720e50a7da6245fc25fa266a8abe10bae822e5e7519f05"
+        },
+        "projected_raw.private.npz": {
+          "bytes": 8396,
+          "sha256": "c024c3b2ebdd8009401fcbabc53c5c82a38127fbbf5e01943beca7bbeab2a8b1"
+        },
+        "stat.private.json": {
+          "bytes": 105563,
+          "sha256": "6192842094c7d8312b5b6ff1e1be8e602bc3e1301b24f0e0f5edb8b3de72b872"
+        }
+      },
+      "original_stat_entries_rechecked_per_direct_call": 561,
+      "ratio_scope": "Three in-process fixed-vector arithmetic samples; excludes admission, wire, network and native.",
+      "rows": 28,
+      "source_identity": "ea5eb9b9bc03c780060a3a6141bae7efb9b7a7561b02001ca7a86d3373bb7149",
+      "tamper_checks": [
+        {
+          "pair": [
+            0,
+            0
+          ],
+          "rejected": true
+        },
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "rejected": true
+        },
+        {
+          "pair": [
+            0,
+            32
+          ],
+          "rejected": true
+        },
+        {
+          "pair": [
+            16,
+            17
+          ],
+          "rejected": true
+        },
+        {
+          "pair": [
+            31,
+            32
+          ],
+          "rejected": true
+        },
+        {
+          "pair": [
+            32,
+            32
+          ],
+          "rejected": true
+        }
+      ]
+    },
+    "latest_retained": {
+      "augmented_columns": 33,
+      "direct_over_probe_cpu_ratio": null,
+      "fixed_vector_benchmark_trials": [
+        {
+          "direct_arithmetic": {
+            "completed_integer_additions": 15708,
+            "completed_integer_multiplications": 16632,
+            "counts_interpretation": "Fixed loop counts after complete return; not machine instructions."
+          },
+          "direct_cost": {
+            "cpu_seconds": 0.003990753999999985,
+            "wall_seconds": 0.0027387580048525706
+          },
+          "first": "probe",
+          "index": 0,
+          "probe_arithmetic": {
+            "arithmetic_pass": true,
+            "augmented_columns": 33,
+            "completed_integer_additions": 2937,
+            "completed_integer_multiplications": 2965,
+            "coordinate_equalities_checked": 33,
+            "counts_interpretation": "Fixed loop counts after complete return; not machine instructions.",
+            "largest_final_dot_bits": 189,
+            "largest_final_lhs_bits": 303,
+            "largest_final_rhs_bits": 303,
+            "largest_final_weighted_dot_bits": 240,
+            "mismatching_coordinates": [],
+            "native_hia_execution": false,
+            "rows": 28
+          },
+          "probe_cost": {
+            "cpu_seconds": 0.0,
+            "wall_seconds": 0.0005596629998763092
+          }
+        },
+        {
+          "direct_arithmetic": {
+            "completed_integer_additions": 15708,
+            "completed_integer_multiplications": 16632,
+            "counts_interpretation": "Fixed loop counts after complete return; not machine instructions."
+          },
+          "direct_cost": {
+            "cpu_seconds": 0.004240965000000013,
+            "wall_seconds": 0.0029807639948558062
+          },
+          "first": "direct",
+          "index": 1,
+          "probe_arithmetic": {
+            "arithmetic_pass": true,
+            "augmented_columns": 33,
+            "completed_integer_additions": 2937,
+            "completed_integer_multiplications": 2965,
+            "coordinate_equalities_checked": 33,
+            "counts_interpretation": "Fixed loop counts after complete return; not machine instructions.",
+            "largest_final_dot_bits": 189,
+            "largest_final_lhs_bits": 303,
+            "largest_final_rhs_bits": 303,
+            "largest_final_weighted_dot_bits": 240,
+            "mismatching_coordinates": [],
+            "native_hia_execution": false,
+            "rows": 28
+          },
+          "probe_cost": {
+            "cpu_seconds": 0.0,
+            "wall_seconds": 0.0005100399939692579
+          }
+        },
+        {
+          "direct_arithmetic": {
+            "completed_integer_additions": 15708,
+            "completed_integer_multiplications": 16632,
+            "counts_interpretation": "Fixed loop counts after complete return; not machine instructions."
+          },
+          "direct_cost": {
+            "cpu_seconds": 0.005596102999999991,
+            "wall_seconds": 0.0034802579975803383
+          },
+          "first": "probe",
+          "index": 2,
+          "probe_arithmetic": {
+            "arithmetic_pass": true,
+            "augmented_columns": 33,
+            "completed_integer_additions": 2937,
+            "completed_integer_multiplications": 2965,
+            "coordinate_equalities_checked": 33,
+            "counts_interpretation": "Fixed loop counts after complete return; not machine instructions.",
+            "largest_final_dot_bits": 189,
+            "largest_final_lhs_bits": 303,
+            "largest_final_rhs_bits": 303,
+            "largest_final_weighted_dot_bits": 240,
+            "mismatching_coordinates": [],
+            "native_hia_execution": false,
+            "rows": 28
+          },
+          "probe_cost": {
+            "cpu_seconds": 0.0,
+            "wall_seconds": 0.001315665002039168
+          }
+        }
+      ],
+      "fresh": {
+        "arithmetic_cost": {
+          "cpu_seconds": 0.0,
+          "wall_seconds": 0.00046503399789799005
+        },
+        "arithmetic_pass": true,
+        "augmented_columns": 33,
+        "challenge_generated_after_freeze": true,
+        "challenge_sha256": "123aa80f57fd16be91672b8a6d637949201ce3768754c4f3b370dc18797e7a28",
+        "claim_sha256": "2524f2980029b62531bf700d584ae128c7700587b9cad141747ab103cd53bc1d",
+        "completed_integer_additions": 2937,
+        "completed_integer_multiplications": 2965,
+        "coordinate_equalities_checked": 33,
+        "counts_interpretation": "Fixed loop counts after complete return; not machine instructions.",
+        "entropy_cost": {
+          "bytes_returned": 528,
+          "cpu_seconds": 0.0,
+          "provider": "os.urandom",
+          "wall_seconds": 2.5157001800835133e-05
+        },
+        "false_pass_bound_if_assumptions_hold": {
+          "denominator": "340282366920938463463374607431768211456",
+          "numerator": "1"
+        },
+        "largest_final_dot_bits": 189,
+        "largest_final_lhs_bits": 303,
+        "largest_final_rhs_bits": 303,
+        "largest_final_weighted_dot_bits": 240,
+        "mismatching_coordinates": [],
+        "native_hia_execution": false,
+        "preparation_cost": {
+          "cpu_seconds": 0.0,
+          "wall_seconds": 0.0005032799963373691
+        },
+        "probability_measured_by_this_run": false,
+        "profile": "pft.local-dyadic-gram.random-vector.reference.v1",
+        "rows": 28,
+        "source_identity": "447aba23123ec56da880236513b0f83d3edbe1b808f5bf59c9e1ddf353cad007",
+        "source_provenance_verified_by_this_module": false,
+        "typed_deterministic_acceptance": false
+      },
+      "fresh_total_cost": {
+        "cpu_seconds": 0.0,
+        "wall_seconds": 0.001014061999740079
+      },
+      "median_direct_cpu_seconds": 0.004240965000000013,
+      "median_probe_cpu_seconds": 0.0,
+      "original_source_pins": {
+        "context.private.json": {
+          "bytes": 14275,
+          "sha256": "d93fc48c67642af68715f541a3030c97f620574bd3c2407446f2ecd636333e86"
+        },
+        "projected_raw.private.npz": {
+          "bytes": 8396,
+          "sha256": "000b843cf630e44b58651d19d1b7c6037f95065a6ffe9b58fc328215c591517f"
+        },
+        "stat.private.json": {
+          "bytes": 105615,
+          "sha256": "81c8389f48fb73ffa8a5f5af9286c31da3ba45004383c35650e13cb526155ddb"
+        }
+      },
+      "original_stat_entries_rechecked_per_direct_call": 561,
+      "ratio_scope": "Three in-process fixed-vector arithmetic samples; excludes admission, wire, network and native.",
+      "rows": 28,
+      "source_identity": "447aba23123ec56da880236513b0f83d3edbe1b808f5bf59c9e1ddf353cad007",
+      "tamper_checks": [
+        {
+          "pair": [
+            0,
+            0
+          ],
+          "rejected": true
+        },
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "rejected": true
+        },
+        {
+          "pair": [
+            0,
+            32
+          ],
+          "rejected": true
+        },
+        {
+          "pair": [
+            16,
+            17
+          ],
+          "rejected": true
+        },
+        {
+          "pair": [
+            31,
+            32
+          ],
+          "rejected": true
+        },
+        {
+          "pair": [
+            32,
+            32
+          ],
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "passed": true,
+  "payload_sha256": "7850c3846593ea1512b0412c5e928be88abe64a156dbab521df105a2fd276e3b",
+  "physical_distributed_workers": 0,
+  "protocol_sha256": "6dd8ec40f035528e59b515092306121f8f5818da9c1e3a5caceada09f32136e2",
+  "public_projection": {
+    "first_CPU_median_zero_and_null_ratio_preserved": true,
+    "original_result_bytes": 29688,
+    "original_result_sha256": "1780506fcb23c96437c67fec1f930b31d5482c00b53bf363bc7664ed824e240e",
+    "raw_challenges_removed": true
+  },
+  "qualification": {
+    "enumerated_vector_checks": 540,
+    "enumeration": [
+      {
+        "all_vectors": 4,
+        "alphabet": 2,
+        "bound_attained": true,
+        "cases": [
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              -1,
+              -1,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              -1,
+              -1,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              -1,
+              -1,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              -1,
+              0,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 2,
+            "symmetric_error_upper": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 2,
+            "symmetric_error_upper": [
+              -1,
+              1,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              -1,
+              1,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              -1,
+              1,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              0,
+              -1,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              0,
+              -1,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 2,
+            "symmetric_error_upper": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 2,
+            "symmetric_error_upper": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              0,
+              1,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              1,
+              -1,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 2,
+            "symmetric_error_upper": [
+              1,
+              -1,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              1,
+              0,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 2,
+            "symmetric_error_upper": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              1,
+              1,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "maximum_passing_vectors": 2,
+        "nonzero_errors": 26
+      },
+      {
+        "all_vectors": 16,
+        "alphabet": 4,
+        "bound_attained": true,
+        "cases": [
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              -1,
+              -1,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              -1,
+              -1,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              -1,
+              -1,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              -1,
+              0,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 4,
+            "symmetric_error_upper": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 4,
+            "symmetric_error_upper": [
+              -1,
+              1,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              -1,
+              1,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              -1,
+              1,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              0,
+              -1,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              0,
+              -1,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 4,
+            "symmetric_error_upper": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 4,
+            "symmetric_error_upper": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              0,
+              1,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              1,
+              -1,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 4,
+            "symmetric_error_upper": [
+              1,
+              -1,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              1,
+              0,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 4,
+            "symmetric_error_upper": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              1,
+              1,
+              -1
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "passing_vectors": 1,
+            "symmetric_error_upper": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "maximum_passing_vectors": 4,
+        "nonzero_errors": 26
+      }
+    ],
+    "expected_rejections": [
+      {
+        "name": "empty",
+        "rejected": true
+      },
+      {
+        "name": "33rows",
+        "rejected": true
+      },
+      {
+        "name": "zero_columns",
+        "rejected": true
+      },
+      {
+        "name": "34columns",
+        "rejected": true
+      },
+      {
+        "name": "ragged",
+        "rejected": true
+      },
+      {
+        "name": "mismatched_rows",
+        "rejected": true
+      },
+      {
+        "name": "negative_weight",
+        "rejected": true
+      },
+      {
+        "name": "weight_bound",
+        "rejected": true
+      },
+      {
+        "name": "bool_weight",
+        "rejected": true
+      },
+      {
+        "name": "source_upper",
+        "rejected": true
+      },
+      {
+        "name": "source_lower",
+        "rejected": true
+      },
+      {
+        "name": "float_source",
+        "rejected": true
+      },
+      {
+        "name": "bool_source",
+        "rejected": true
+      },
+      {
+        "name": "Gram_bound",
+        "rejected": true
+      },
+      {
+        "name": "bool_Gram",
+        "rejected": true
+      },
+      {
+        "name": "negative_diagonal",
+        "rejected": true
+      },
+      {
+        "name": "wrong_upper_length",
+        "rejected": true
+      },
+      {
+        "name": "identity",
+        "rejected": true
+      },
+      {
+        "name": "negative_challenge",
+        "rejected": true
+      },
+      {
+        "name": "large_challenge",
+        "rejected": true
+      },
+      {
+        "name": "bool_challenge",
+        "rejected": true
+      },
+      {
+        "name": "short_challenge",
+        "rejected": true
+      },
+      {
+        "name": "list_challenge",
+        "rejected": true
+      }
+    ],
+    "frozen_instance": true,
+    "immutable_input_copy": true,
+    "maximum_domain": {
+      "arithmetic_pass": true,
+      "augmented_columns": 33,
+      "completed_integer_additions": 3201,
+      "completed_integer_multiplications": 3233,
+      "coordinate_equalities_checked": 33,
+      "counts_interpretation": "Fixed loop counts after complete return; not machine instructions.",
+      "largest_final_dot_bits": 196,
+      "largest_final_lhs_bits": 315,
+      "largest_final_rhs_bits": 315,
+      "largest_final_weighted_dot_bits": 248,
+      "mismatching_coordinates": [],
+      "native_hia_execution": false,
+      "rows": 32
+    },
+    "post_challenge_wrong_psd_claim_passes_fixed_vector": true,
+    "probability_estimated_from_sampling": false
+  },
+  "schema": "pft.random-gram-probe.result.v1",
+  "source_admission_cost": {
+    "cpu_seconds": 0.011989056999999997,
+    "wall_seconds": 0.01147900200157892
+  },
+  "source_scope": "Pinned previous qualified lifted payload; no repeated V3 admission",
+  "total_cost": {
+    "cpu_seconds": 0.062003093999999995,
+    "peak_rss_bytes": 16777216,
+    "wall_seconds": 0.06401697900582803
+  }
+}

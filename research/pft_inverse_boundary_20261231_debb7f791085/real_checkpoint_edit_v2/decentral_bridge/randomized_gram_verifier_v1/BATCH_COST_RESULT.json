@@ -1,0 +1,190 @@
+{
+  "affinity": [
+    0
+  ],
+  "benchmark_sha256": "f2ee7e8e13bede323822ed321b73c7e326b782816d7845ecd20830937ef11dbf",
+  "fresh_random_draws": 0,
+  "kernel_sha256": "0ff9e7038f4f1c5f4f79752f48c005c6f7d300e3810af5fa670054d67d704341",
+  "limits": {
+    "RLIMIT_AS": [
+      536870912,
+      536870912
+    ],
+    "RLIMIT_CORE": [
+      0,
+      0
+    ],
+    "RLIMIT_CPU": [
+      15,
+      16
+    ],
+    "RLIMIT_FSIZE": [
+      4194304,
+      4194304
+    ]
+  },
+  "native_hia_calls": 0,
+  "new_model_forwards": 0,
+  "new_probabilistic_admissions": 0,
+  "observed_counts": {
+    "direct_attempts": 384,
+    "direct_returns": 384,
+    "phase": "complete",
+    "probe_attempts": 384,
+    "probe_returns": 384
+  },
+  "parents": {
+    "configured_parent": {
+      "challenge_sha256": "8983cac5af8b4c4390bcdbef21f12223727f2f8ae8bd8ed1dc180deadce7f1f4",
+      "claim_sha256": "8b259639c4925256415b7b4f6dd44c0d6168b35386d49621a8d75a05e2fce9ec",
+      "direct_multiplications_per_call": 16632,
+      "direct_over_probe_cpu_ratio": 9.561633931275761,
+      "direct_over_probe_wall_ratio": 10.638512358537746,
+      "median_direct_batch_cpu_seconds": 0.6319127149999999,
+      "median_direct_cpu_seconds_per_call": 0.009873636171874998,
+      "median_direct_wall_seconds_per_call": 0.011096182656274323,
+      "median_probe_batch_cpu_seconds": 0.06608836099999982,
+      "median_probe_cpu_seconds_per_call": 0.0010326306406249972,
+      "median_probe_wall_seconds_per_call": 0.0010430201406279593,
+      "positive_cpu_resolution_observed": true,
+      "probe_multiplications_per_call": 2965,
+      "reused_challenge_from_completed_probe": true,
+      "samples": [
+        {
+          "direct": {
+            "cpu_seconds": 0.6319127149999999,
+            "repetitions": 64,
+            "wall_seconds": 0.7101556900015566
+          },
+          "order": [
+            "probe",
+            "direct"
+          ],
+          "probe": {
+            "cpu_seconds": 0.05881578200000004,
+            "repetitions": 64,
+            "wall_seconds": 0.06297837899910519
+          },
+          "sample": 0
+        },
+        {
+          "direct": {
+            "cpu_seconds": 0.9325992189999999,
+            "repetitions": 64,
+            "wall_seconds": 1.2020026729951496
+          },
+          "order": [
+            "direct",
+            "probe"
+          ],
+          "probe": {
+            "cpu_seconds": 0.12412845300000042,
+            "repetitions": 64,
+            "wall_seconds": 0.20408096500614192
+          },
+          "sample": 1
+        },
+        {
+          "direct": {
+            "cpu_seconds": 0.4944502960000001,
+            "repetitions": 64,
+            "wall_seconds": 0.5603837629969348
+          },
+          "order": [
+            "probe",
+            "direct"
+          ],
+          "probe": {
+            "cpu_seconds": 0.06608836099999982,
+            "repetitions": 64,
+            "wall_seconds": 0.0667532890001894
+          },
+          "sample": 2
+        }
+      ]
+    },
+    "latest_retained": {
+      "challenge_sha256": "123aa80f57fd16be91672b8a6d637949201ce3768754c4f3b370dc18797e7a28",
+      "claim_sha256": "2524f2980029b62531bf700d584ae128c7700587b9cad141747ab103cd53bc1d",
+      "direct_multiplications_per_call": 16632,
+      "direct_over_probe_cpu_ratio": 4.11295795064654,
+      "direct_over_probe_wall_ratio": 4.4702896060559185,
+      "median_direct_batch_cpu_seconds": 0.21351998799999983,
+      "median_direct_cpu_seconds_per_call": 0.0033362498124999973,
+      "median_direct_wall_seconds_per_call": 0.0034383162656013155,
+      "median_probe_batch_cpu_seconds": 0.051913973,
+      "median_probe_cpu_seconds_per_call": 0.000811155828125,
+      "median_probe_wall_seconds_per_call": 0.0007691484374845459,
+      "positive_cpu_resolution_observed": true,
+      "probe_multiplications_per_call": 2965,
+      "reused_challenge_from_completed_probe": true,
+      "samples": [
+        {
+          "direct": {
+            "cpu_seconds": 0.21351998799999983,
+            "repetitions": 64,
+            "wall_seconds": 0.2200522409984842
+          },
+          "order": [
+            "probe",
+            "direct"
+          ],
+          "probe": {
+            "cpu_seconds": 0.051913973,
+            "repetitions": 64,
+            "wall_seconds": 0.049225499999010935
+          },
+          "sample": 0
+        },
+        {
+          "direct": {
+            "cpu_seconds": 0.19561776900000005,
+            "repetitions": 64,
+            "wall_seconds": 0.21189184799732175
+          },
+          "order": [
+            "direct",
+            "probe"
+          ],
+          "probe": {
+            "cpu_seconds": 0.025278070000000152,
+            "repetitions": 64,
+            "wall_seconds": 0.026334643000154756
+          },
+          "sample": 1
+        },
+        {
+          "direct": {
+            "cpu_seconds": 0.25806600300000015,
+            "repetitions": 64,
+            "wall_seconds": 0.27735352799936663
+          },
+          "order": [
+            "probe",
+            "direct"
+          ],
+          "probe": {
+            "cpu_seconds": 0.06917187799999969,
+            "repetitions": 64,
+            "wall_seconds": 0.07343185300123878
+          },
+          "sample": 2
+        }
+      ]
+    }
+  },
+  "passed": true,
+  "physical_workers": 0,
+  "previous_result_sha256": "1780506fcb23c96437c67fec1f930b31d5482c00b53bf363bc7664ed824e240e",
+  "probability_estimated": false,
+  "protocol_sha256": "6d7d706fe9957f90cfac856fd2936d3b7fd856c8c6b0ee2111caeb8bc9ff134a",
+  "repetitions_per_sample_per_method": 64,
+  "samples": 3,
+  "schema": "pft.random-gram-batched-cost.result.v1",
+  "timing_scope": "Same admitted integers; each method includes returned-result equality. No wire, admission or network.",
+  "total_cost": {
+    "cpu_seconds": 3.194138243,
+    "peak_rss_bytes": 15466496,
+    "wall_seconds": 3.751421044995368
+  }
+}
