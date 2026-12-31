@@ -1,0 +1,35 @@
+{
+  "schema": "current448-prepare-launch-unknown-after-one-status-v1",
+  "job_id": "1a2cd8dd560-13a23-56ec",
+  "request_digest": "256187def8a2aeef4eff5e36a9a3e7ff5845ae08eb7b6733db5864dd0d4f1887",
+  "state": "launch_unknown; original status query returned FileNotFoundError; no terminal established",
+  "start_calls": 1,
+  "status_calls": 1,
+  "normal_Rust_starts": 0,
+  "replayed": false,
+  "files": {
+    "START.original.private.json": {
+      "bytes": 5413,
+      "sha256": "bd3c6cf1da4b2f37588283446f023c93173b2537ad0095fc8597ac8f35d32f47"
+    },
+    "STATUS_QUERY1_ERROR.original.json": {
+      "bytes": 505,
+      "sha256": "5c31fa7a879cea3b385039eb0361cbe730f1ffcad34ecce0e30d7549701d190f"
+    },
+    "H_REQUEST.PREPARE.original.json": {
+      "bytes": 74554,
+      "sha256": "cf1588986434ee3aa1fa3d59b78a8f53c0959cb9e170eaa16b699dbd67996745"
+    }
+  },
+  "library": {
+    "library_file_id": "libfile_fde3_f-c58c6e9854e0819199eee9ce5f925f01_8da960a3c0b48191a74898256d846263",
+    "file_name": "CURRENT448_PREPARE_UNKNOWN_PRIVATE.zip",
+    "bytes": 20308,
+    "sha256": "496047b4bd389987ec4d245b27274b0d7f14c5fe730aaba2b318952d6c617799",
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-c58c6e9854e0819199eee9ce5f925f01_8da960a3c0b48191a74898256d846263&account_id=personal"
+  },
+  "normal_gate_status": "UNRUN",
+  "historical_prepare_effects": "unknown",
+  "interpretation": "Original process_status returned a missing job directory; no terminal status, no proof of nonexecution, no request replay.",
+  "retirement": "Normal retire_unobserved contract read only; not invoked. Parent currently restricts this job to observation."
+}
