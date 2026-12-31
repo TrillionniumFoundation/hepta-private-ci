@@ -126,6 +126,10 @@ def verify(directory,output_file):
     with gzip.open(directory/"EPISODES.jsonl.gz","rb") as stream:
         rows=[json.loads(line) for line in stream]
     assert len(rows)==1536
+    cold_inputs=np.load(directory/"COLD_INPUTS.npy",allow_pickle=False)
+    assert cold_inputs.dtype==np.dtype("<f8") and cold_inputs.shape==(C.SCENARIOS[0][2],32)
+    cold_input_sha256=hashlib.sha256(cold_inputs.tobytes(order="C")).hexdigest()
+    assert cold_input_sha256==cold["input_sha256"]==rows[0]["observation_input_f64le_sha256"]
     counters=dict(reference_event_updates=0,reference_hypothesis_updates=0,
                   reference_histories_completed=0,maximum_mass_sum_bit_length=0,deterministic_generator_replays=0)
     report=dict(schema="hepta.hcsn.posterior-validation-independent.v1",status="running",
