@@ -1,0 +1,145 @@
+{
+  "combined_readonly_child_cost": {
+    "cpu_seconds": 0.437764,
+    "cpu_seconds_decimal": "0.437764",
+    "scope": "two new readonly child processes only; excludes parent prefixes, authoring, tools, source reads, recovery, packaging and upload",
+    "wall_seconds_sum": 0.4838111690005462,
+    "wall_seconds_sum_decimal": "0.48381116900054624"
+  },
+  "external_comparison_source": {
+    "bytes": 20180,
+    "sha256": "2d8b1c2a48a136afe77dc6acdcbbfb355b6495b2dff0011bbcd3e845f3d45747"
+  },
+  "initial_full_audit": {
+    "checks_attempted": 766,
+    "checks_passed": 749,
+    "complete_owned_child": {
+      "cpu_seconds": 0.359963,
+      "cpu_system_seconds": 0.056341999999999996,
+      "cpu_user_seconds": 0.303621,
+      "exit_code": 1,
+      "kill_attempted": 0,
+      "kill_sent": 0,
+      "peak_rss_kib": 26848,
+      "profile": {
+        "address_space_bytes": 536870912,
+        "cleanup_seconds": 5,
+        "cpu_affinity_count": 1,
+        "cpu_hard_seconds": 31,
+        "cpu_soft_seconds": 30,
+        "file_bytes": 8388608,
+        "wall_seconds": 60
+      },
+      "reap_attempts": 19,
+      "terminal_received": true,
+      "terminal_unknown": false,
+      "timed_out": false,
+      "wall_seconds": 0.369218820000242
+    },
+    "distinct_input_paths": 80,
+    "input_bindings_unchanged": 84,
+    "operator": {
+      "bytes": 3939,
+      "sha256": "e68e9b375f5d5cab7afaced98f8c5dd1cb371233b1b90cd5a0800d0c4987d530"
+    },
+    "result": {
+      "bytes": 106689,
+      "sha256": "a223cac8b865908c11d6787c16489c48b8f81ea15af4350727a7ac77c5b14098"
+    },
+    "source_unchanged": true,
+    "status": "failed"
+  },
+  "limits": [
+    "fixed seven-parameter clean_d2 target",
+    "original graph and interval-library semantics are trusted assumptions",
+    "original displayed-bound q provenance retained; separate external raw-binary strengthening is posthoc",
+    "combined schedule and cache change, not cache-only attribution",
+    "no LLM weights, forward, training or physical multi-host measurement"
+  ],
+  "metadata_addendum": {
+    "checks_attempted": 62,
+    "checks_passed": 62,
+    "complete_owned_child": {
+      "cpu_seconds": 0.077801,
+      "cpu_system_seconds": 0.020746999999999998,
+      "cpu_user_seconds": 0.057054,
+      "exit_code": 0,
+      "kill_attempted": 0,
+      "kill_sent": 0,
+      "peak_rss_kib": 12460,
+      "profile": {
+        "address_space_bytes": 268435456,
+        "cleanup_seconds": 5,
+        "cpu_affinity_count": 1,
+        "cpu_hard_seconds": 11,
+        "cpu_soft_seconds": 10,
+        "file_bytes": 8388608,
+        "wall_seconds": 20
+      },
+      "reap_attempts": 6,
+      "terminal_received": true,
+      "terminal_unknown": false,
+      "timed_out": false,
+      "wall_seconds": 0.11459234900030424
+    },
+    "content_checks": 17,
+    "operator": {
+      "bytes": 3064,
+      "sha256": "2733841ea432babeafc8bac80e70b5a945b621db4ddfde37fd9ea65d6b50431b"
+    },
+    "path_binding_checks": 17,
+    "result": {
+      "bytes": 8014,
+      "sha256": "50792f4cd6ad219e74f166bc84cccdaa21701a643a294155a581fddc98e9248d"
+    },
+    "source_unchanged": true,
+    "status": "passed"
+  },
+  "old_audit_or_suite_replays": 0,
+  "original_failed_status_must_not_be_rewritten": true,
+  "recovery": {
+    "actual_artifacts_restored_from_original_stored_chunks": true,
+    "collect_tail": "new readonly tail of original job, exactly equal to suffix of retained original full stdout",
+    "execute_original_full_raw_stdout_recovered": false,
+    "execute_original_parsed_result_recovered": true,
+    "execute_terminal_status": "new readonly observation of original job after executor reset",
+    "executor_tmpfs_lost": true,
+    "new_readonly_requests_by_root": 2,
+    "new_runtime_requests_by_this_audit": 0,
+    "scientific_reexecution_for_recovery": false
+  },
+  "review_conclusion": "accepted_with_preserved_initial_audit_failure",
+  "schema": "pft.hcsn.coalesced.independent-review-summary.v2",
+  "scientific_actual": {
+    "actual_state_changes": 20,
+    "child_cpu_seconds": 2.466895,
+    "child_wall_seconds": 2.569048127999963,
+    "events_committed": 26,
+    "final_posterior": [
+      "3326554547934247902304233501642210450556499444009326207238013621611614577955643606552817071575542046501498383595968455689",
+      "1474372083359800613770852387571386052464531335607687557560353685504000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "logical_encoded_bytes": 172826,
+    "logical_observations": 29,
+    "logical_owners": 7,
+    "observer_counts": {
+      "constructors_attempted": 5,
+      "constructors_completed": 5,
+      "entries": 5,
+      "equity_attempted": 20,
+      "equity_completed": 20,
+      "first_hit_attempted": 20,
+      "first_hit_completed": 20,
+      "observer_returned": 5,
+      "point_attempted": 5,
+      "point_returned": 5,
+      "selected_intervals_decoded": 35
+    },
+    "physical_network_measured": false,
+    "physical_workers": 1,
+    "real_points": 5,
+    "source_freeze_sha256": "4ddc1df6abf4fe689d85c2d97f2f4eee4f13e53ca4b9502f6dda490c1d1eab29",
+    "whole_point_cache_hits": 24
+  },
+  "scientific_runs_added_by_review": 0
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.cell.cost-frontier-arithmetic.v1",
+  "source_commit": "68a6f39cd8a5d10e9096daafd0817079a3ba4662",
+  "inputs": {
+    "FINAL_REVIEW_STATUS_V2.json": {
+      "bytes": 5146,
+      "sha256": "22ac49c5fa7c145b629fad8289f5e2014636015aba73c8b9de5255d4a5c5e9b2"
+    },
+    "original_public/result/HCSN_COST.json": {
+      "bytes": 847,
+      "sha256": "569c2e11e83c4a7a3365af628183f83c185ff4a4e35cff6580313b4f641b343b"
+    }
+  },
+  "complete_child_cpu_seconds": "2.466895",
+  "components": [
+    {
+      "component": "core_excluding_cache",
+      "observed_cpu_seconds": "0.0438243660000012",
+      "fraction_of_complete_child_cpu": "0.0177649904029158922451097432197154722839845231",
+      "ideal_zero_component_speed_ratio_if_all_other_work_fixed": "1.01808629322854532258903678094527520358044054"
+    },
+    {
+      "component": "cache_excluding_oracle",
+      "observed_cpu_seconds": "0.0219642289999991",
+      "fraction_of_complete_child_cpu": "0.00890359297821719205722173015065497315451204855",
+      "ideal_zero_component_speed_ratio_if_all_other_work_fixed": "1.00898357911010114728306914539993224423194482"
+    },
+    {
+      "component": "core_and_cache_excluding_oracle",
+      "observed_cpu_seconds": "0.0657885950000003",
+      "fraction_of_complete_child_cpu": "0.0266685833811330843023314733703704454384965716",
+      "ideal_zero_component_speed_ratio_if_all_other_work_fixed": "1.02739928345657813870176446302613632423730047"
+    },
+    {
+      "component": "oracle",
+      "observed_cpu_seconds": "1.9026433499999997",
+      "fraction_of_complete_child_cpu": "0.771270504014155324811149238212408716220187726",
+      "ideal_zero_component_speed_ratio_if_all_other_work_fixed": "4.37197658172554513293319653090329486859460797"
+    },
+    {
+      "component": "numeric_import",
+      "observed_cpu_seconds": "0.329323822",
+      "fraction_of_complete_child_cpu": "0.133497300047225358193194278637720697475976886",
+      "ideal_zero_component_speed_ratio_if_all_other_work_fixed": "1.15406449403389176872593479551491220565100640"
+    }
+  ],
+  "communication_example": {
+    "residual_rows_per_head": 44,
+    "edited_rows": 3,
+    "feature_columns_per_physical_block": 32,
+    "upper_triangle_f64_bytes": 7920,
+    "shared_dual_f64_bytes": 1056,
+    "local_candidate_f32_bytes": 384,
+    "statistic_plus_dual_bytes": 8976,
+    "ratio_to_candidate_payload": "23.375",
+    "feature_columns_needed_for_strict_payload_reduction": "748",
+    "physical_blocks": 4,
+    "metadata_or_feature_distribution_included": false,
+    "new_physical_network_measurement": false,
+    "format": "Uncompressed shared symmetric Gramian upper triangle in F64 plus F64 common dual; candidate shard F32; not an information-theoretic lower bound."
+  },
+  "new_scientific_experiments": 0,
+  "scope": "Arithmetic on saved observations plus an explicitly hypothetical wire layout; no compiler/model/network benchmark."
+}
