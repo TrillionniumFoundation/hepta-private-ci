@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.root.bundle_journal_qualification_review.v1",
+  "ci_source": "525e873a94920ab010920fb9d6cf92e0e11fcc18",
+  "ci_tree": "d22c8a97073460c0958b77ec85da4b078f486bd0",
+  "production": "d18ca70d53e19ff87f9942ba70e70a3058dc5885",
+  "production_root_review_commit": "aca2c6993fef1ada4bf31562dfdd40577ed52190",
+  "source_delta": "exactly five additions, one direct parent",
+  "review": "Full orchestration source, exact scope/commands, 27 preserved blobs, original local profile, 12 original control log and before/after identities read and checked; no control rerun.",
+  "verdict": "APPROVE_ONE_IMMUTABLE_13_CASE_QUALIFICATION",
+  "maximum_shared_seconds": 6600,
+  "job_maximum_minutes": 120,
+  "postprocess": "all 13 named tests then scoped just fix; only if fix succeeds just fmt; no tests after either",
+  "new_native_execution_by_root": 0,
+  "boundaries": [
+    "bundle only",
+    "cold reopen is not power loss",
+    "incomplete witness may require host reconciliation",
+    "dual-owner/state/opaque observation recovery remain open"
+  ]
+}

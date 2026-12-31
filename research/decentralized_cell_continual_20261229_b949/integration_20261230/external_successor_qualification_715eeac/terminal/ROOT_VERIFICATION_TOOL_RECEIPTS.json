@@ -1,0 +1,17 @@
+{
+  "readonly_first_reader": {
+    "chunk_id": "4c9abe",
+    "wall_time_seconds": 0.054367533,
+    "exit_code": 1,
+    "original_token_count": 61,
+    "output": "Traceback (most recent call last):\n  File \"/home/agent/hepta-root-review-b949/verify715.py\", line 54, in <module>\n    assert json.loads(path.read_text()) == cli['binary']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "readonly_corrected_reader": {
+    "chunk_id": "410869",
+    "wall_time_seconds": 0.128608567,
+    "exit_code": 0,
+    "original_token_count": 489,
+    "output": "{\"status\": \"ROOT_READONLY_ORIGINAL_VERIFICATION_PASSED\", \"source\": \"715eeac661dd2f7ecabdb610117ea41c7b3f591c\", \"files\": 43, \"bytes\": 1002311, \"zip_members_identical\": 35, \"zip_sha256\": \"d25a780d5e7b651bcd401920b845541786f93ab2fef0bc35bc5f7ba85a30c981\", \"stages\": [{\"stage\": \"00-controls\", \"exit_code\": 0, \"passed\": 14, \"raw_log_sha256\": \"ee69406e134ff4b4353c473a5c0e8faaea30319455dda645bba67e6a44b93fc6\"}, {\"stage\": \"01-external-parser\", \"exit_code\": 0, \"passed\": 4, \"raw_log_sha256\": \"6bab9e8153bd3ba40c11fa578dd376f3ecb2d847f031775a58ee5146d2dfb2f4\"}, {\"stage\": \"02-same-source-cli-build\", \"exit_code\": 0, \"passed\": 0, \"raw_log_sha256\": \"5067cd6d57abd68fff73adec05dcf86d013811c09cd37d497727f0a39f816ce5\"}, {\"stage\": \"03-external-owner\", \"exit_code\": 101, \"passed\": 0, \"raw_log_sha256\": \"f2340244f12922a3db654fe87c9d01b4ef5daf087ae7b07a6162437a052ec20e\"}, {\"stage\": \"04-native-regression\", \"exit_code\": 101, \"passed\": 0, \"raw_log_sha256\": \"0dd8c40f2a0ee5c89a1669de7dc6fb61148da40bdcffff869d714722a7d2b68b\"}, {\"stage\": \"05-external-adoption\", \"exit_code\": 101, \"passed\": 0, \"raw_log_sha256\": \"a335119fae4ca8a8c95863103bc1b793a6f58cb3430cb47e6e92664e9e2d12d8\"}, {\"stage\": \"06-native-model-only\", \"exit_code\": 101, \"passed\": 0, \"raw_log_sha256\": \"113737b15d53e54718cd12ecb2e28841100280f6653244ea74e0ed8384d5c394\"}], \"rust_actual_passed\": 4, \"agentd_planned_not_executed\": 27, \"python_actual_passed\": 14, \"cli_binary\": {\"bytes\": 563576608, \"device\": 66305, \"inode\": 4798844, \"mtime_ns\": 1798695342703870354, \"path\": \"/home/runner/work/_temp/hepta-external-successor-target/debug/codex\", \"sha256\": \"cbb1d055532effd0b0dfc11aba59d98ce7ae7a9960d77b1f1f0e7f164d70d22e\"}, \"source_unchanged\": true, \"locks_unchanged\": true, \"just_fix_executed\": false, \"just_fmt_executed\": false, \"new_test_or_model_calls\": 0, \"verification_scope\": \"Original archive, CRC, member bytes, Git identities, receipts, raw logs, run source and terminal failure; no qualification rerun.\"}\n"
+  },
+  "correction": "Reader originally compared a wrapped CLI_AFTER object with its nested binary. Corrected to compare after.binary and require after.unchanged. No source/original artifact/test execution changed."
+}

@@ -1,0 +1,396 @@
+{
+  "admissions": {
+    "component_stages": {
+      "01-external-parser": true,
+      "02-same-source-cli-build": true,
+      "03-external-owner": false,
+      "04-native-regression": false,
+      "05-external-adoption": false,
+      "06-native-model-only": false
+    },
+    "default_full_qualification_executed": false,
+    "no_tests_after_fix_or_fmt": true,
+    "postprocess": {}
+  },
+  "after_head_identity": {
+    "commit": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+    "dirty": false,
+    "parents": [
+      "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+    ],
+    "tree": "f92908ee0e695864320bbeb0ba1f9d2f929b5543"
+  },
+  "default_full_qualification_executed": false,
+  "derivative_identity": {
+    "base_commit": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+    "base_tree": "f92908ee0e695864320bbeb0ba1f9d2f929b5543",
+    "changed_files": {},
+    "patch": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "untracked_files": []
+  },
+  "independent_linux_result_not_a_mac_job_receipt": true,
+  "locks_after": {
+    "MODULE.bazel.lock": {
+      "bytes": 1750757,
+      "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+    },
+    "codex-rs/Cargo.lock": {
+      "bytes": 419848,
+      "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd"
+    }
+  },
+  "locks_before": {
+    "MODULE.bazel.lock": {
+      "bytes": 1750757,
+      "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+    },
+    "codex-rs/Cargo.lock": {
+      "bytes": 419848,
+      "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd"
+    }
+  },
+  "no_automatic_git_commit_or_push": true,
+  "postprocess_changes_retested": false,
+  "previous_mcp_failures_reclassified": false,
+  "production_base": "1c8fd07d2ebb044cb909b44277afbf24723068c4",
+  "schema": "hepta.external-successor-component-qualification.v1",
+  "scope": "external-parser-4-external-owner-4-complete-native-q24-18-external-adoption-4-native-model-only-1",
+  "setup_outcomes": "",
+  "stages": {
+    "01-external-parser": {
+      "after": {
+        "commit": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+        "dirty": false,
+        "parents": [
+          "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+        ],
+        "tree": "f92908ee0e695864320bbeb0ba1f9d2f929b5543"
+      },
+      "base_sha": "cd2e213602ab13db218fd2ca5eb43e29c934fc1c",
+      "before": {
+        "commit": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+        "dirty": false,
+        "parents": [
+          "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+        ],
+        "tree": "f92908ee0e695864320bbeb0ba1f9d2f929b5543"
+      },
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "--lib",
+        "trajectory_external_mcp::tests::",
+        "--test-threads=1"
+      ],
+      "command_exit_code": 0,
+      "elapsed_seconds": 19.904188420999986,
+      "exit_code": 0,
+      "finished_at": "2026-12-31T05:28:52.000738+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 5621,
+      "log_file": "01-external-parser.json.20e03ecea1974132b4f76fc889e1e5ed.log",
+      "log_sha256": "6bab9e8153bd3ba40c11fa578dd376f3ecb2d847f031775a58ee5146d2dfb2f4",
+      "minimum_tests": 4,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 4,
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "run_attempt": "1",
+      "run_id": "52906582492",
+      "schema_version": 1,
+      "source_sha": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+      "started_at": "2026-12-31T05:28:32.096105+00:00",
+      "status": "passed",
+      "tested_sha": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    },
+    "02-same-source-cli-build": {
+      "after": {
+        "commit": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+        "dirty": false,
+        "parents": [
+          "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+        ],
+        "tree": "f92908ee0e695864320bbeb0ba1f9d2f929b5543"
+      },
+      "base_sha": "cd2e213602ab13db218fd2ca5eb43e29c934fc1c",
+      "before": {
+        "commit": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+        "dirty": false,
+        "parents": [
+          "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+        ],
+        "tree": "f92908ee0e695864320bbeb0ba1f9d2f929b5543"
+      },
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex"
+      ],
+      "command_exit_code": 0,
+      "elapsed_seconds": 411.11432446599997,
+      "exit_code": 0,
+      "finished_at": "2026-12-31T05:35:43.119939+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 107598,
+      "log_file": "02-same-source-cli-build.json.108e58c1918f450ca69c6a2ab7189532.log",
+      "log_sha256": "5067cd6d57abd68fff73adec05dcf86d013811c09cd37d497727f0a39f816ce5",
+      "minimum_tests": 0,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 0,
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "run_attempt": "1",
+      "run_id": "52906582492",
+      "schema_version": 1,
+      "source_sha": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+      "started_at": "2026-12-31T05:28:52.005267+00:00",
+      "status": "passed",
+      "tested_sha": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    },
+    "03-external-owner": {
+      "after": {
+        "commit": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+        "dirty": false,
+        "parents": [
+          "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+        ],
+        "tree": "f92908ee0e695864320bbeb0ba1f9d2f929b5543"
+      },
+      "base_sha": "cd2e213602ab13db218fd2ca5eb43e29c934fc1c",
+      "before": {
+        "commit": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+        "dirty": false,
+        "parents": [
+          "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+        ],
+        "tree": "f92908ee0e695864320bbeb0ba1f9d2f929b5543"
+      },
+      "command": [
+        "env",
+        "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/runner/work/_temp/hepta-external-successor-target/debug/codex",
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "external_mcp_cell",
+        "--test-threads=1"
+      ],
+      "command_exit_code": 101,
+      "elapsed_seconds": 241.43958263399998,
+      "error": "required tests were not observed passing",
+      "exit_code": 101,
+      "finished_at": "2026-12-31T05:39:45.152952+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 53492,
+      "log_file": "03-external-owner.json.767fd25ed655467ba8626d432f66d1d2.log",
+      "log_sha256": "f2340244f12922a3db654fe87c9d01b4ef5daf087ae7b07a6162437a052ec20e",
+      "minimum_tests": 4,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 0,
+      "output_limit_exceeded": false,
+      "returncode": 101,
+      "run_attempt": "1",
+      "run_id": "52906582492",
+      "schema_version": 1,
+      "source_sha": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+      "started_at": "2026-12-31T05:35:43.712900+00:00",
+      "status": "failed",
+      "tested_sha": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    },
+    "04-native-regression": {
+      "after": {
+        "commit": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+        "dirty": false,
+        "parents": [
+          "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+        ],
+        "tree": "f92908ee0e695864320bbeb0ba1f9d2f929b5543"
+      },
+      "base_sha": "cd2e213602ab13db218fd2ca5eb43e29c934fc1c",
+      "before": {
+        "commit": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+        "dirty": false,
+        "parents": [
+          "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+        ],
+        "tree": "f92908ee0e695864320bbeb0ba1f9d2f929b5543"
+      },
+      "command": [
+        "env",
+        "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/runner/work/_temp/hepta-external-successor-target/debug/codex",
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "native_q24_encoder",
+        "--test-threads=1"
+      ],
+      "command_exit_code": 101,
+      "elapsed_seconds": 5.86090325300006,
+      "error": "required tests were not observed passing",
+      "exit_code": 101,
+      "finished_at": "2026-12-31T05:39:51.609356+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 32382,
+      "log_file": "04-native-regression.json.8b759bff43be41469404c38c9c5c1bb7.log",
+      "log_sha256": "0dd8c40f2a0ee5c89a1669de7dc6fb61148da40bdcffff869d714722a7d2b68b",
+      "minimum_tests": 18,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 0,
+      "output_limit_exceeded": false,
+      "returncode": 101,
+      "run_attempt": "1",
+      "run_id": "52906582492",
+      "schema_version": 1,
+      "source_sha": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+      "started_at": "2026-12-31T05:39:45.747983+00:00",
+      "status": "failed",
+      "tested_sha": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    },
+    "05-external-adoption": {
+      "after": {
+        "commit": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+        "dirty": false,
+        "parents": [
+          "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+        ],
+        "tree": "f92908ee0e695864320bbeb0ba1f9d2f929b5543"
+      },
+      "base_sha": "cd2e213602ab13db218fd2ca5eb43e29c934fc1c",
+      "before": {
+        "commit": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+        "dirty": false,
+        "parents": [
+          "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+        ],
+        "tree": "f92908ee0e695864320bbeb0ba1f9d2f929b5543"
+      },
+      "command": [
+        "env",
+        "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/runner/work/_temp/hepta-external-successor-target/debug/codex",
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "external_mcp_cell_adoption",
+        "--test-threads=1"
+      ],
+      "command_exit_code": 101,
+      "elapsed_seconds": 5.304764113000033,
+      "error": "required tests were not observed passing",
+      "exit_code": 101,
+      "finished_at": "2026-12-31T05:39:57.515242+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 32331,
+      "log_file": "05-external-adoption.json.8fb22d9bab6f4f14be6f788c20f8a2d9.log",
+      "log_sha256": "a335119fae4ca8a8c95863103bc1b793a6f58cb3430cb47e6e92664e9e2d12d8",
+      "minimum_tests": 4,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 0,
+      "output_limit_exceeded": false,
+      "returncode": 101,
+      "run_attempt": "1",
+      "run_id": "52906582492",
+      "schema_version": 1,
+      "source_sha": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+      "started_at": "2026-12-31T05:39:52.209983+00:00",
+      "status": "failed",
+      "tested_sha": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    },
+    "06-native-model-only": {
+      "after": {
+        "commit": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+        "dirty": false,
+        "parents": [
+          "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+        ],
+        "tree": "f92908ee0e695864320bbeb0ba1f9d2f929b5543"
+      },
+      "base_sha": "cd2e213602ab13db218fd2ca5eb43e29c934fc1c",
+      "before": {
+        "commit": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+        "dirty": false,
+        "parents": [
+          "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+        ],
+        "tree": "f92908ee0e695864320bbeb0ba1f9d2f929b5543"
+      },
+      "command": [
+        "env",
+        "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/runner/work/_temp/hepta-external-successor-target/debug/codex",
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "native_public_mcp_projection",
+        "--test-threads=1"
+      ],
+      "command_exit_code": 101,
+      "elapsed_seconds": 5.428311514000029,
+      "error": "required tests were not observed passing",
+      "exit_code": 101,
+      "finished_at": "2026-12-31T05:40:03.576574+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 32210,
+      "log_file": "06-native-model-only.json.5c6f30cd08cb4e5893b4cfe61b783151.log",
+      "log_sha256": "113737b15d53e54718cd12ecb2e28841100280f6653244ea74e0ed8384d5c394",
+      "minimum_tests": 1,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 0,
+      "output_limit_exceeded": false,
+      "returncode": 101,
+      "run_attempt": "1",
+      "run_id": "52906582492",
+      "schema_version": 1,
+      "source_sha": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+      "started_at": "2026-12-31T05:39:58.119177+00:00",
+      "status": "failed",
+      "tested_sha": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    }
+  },
+  "status": "failed_or_incomplete",
+  "tested_source": {
+    "commit": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+    "dirty": false,
+    "parents": [
+      "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+    ],
+    "tree": "f92908ee0e695864320bbeb0ba1f9d2f929b5543"
+  }
+}
