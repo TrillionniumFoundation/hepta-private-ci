@@ -1,0 +1,58 @@
+{
+  "schema": "root-gate15-pre-execution-review-v2",
+  "status": "SOURCE_ACCEPTED_FOR_SINGLE_FROZEN_LOCAL_RUN",
+  "packet_blob": "f816d2e5b67af3de82ca60c0c9181abf995fb45f",
+  "packet_pin": {
+    "bytes": 184429,
+    "sha256": "92ce68cd19df600d0420736a1fc832d7100b7f9aba81f8ba40f67e577c393269"
+  },
+  "prior14": "SUPERSEDED_UNRUN; full prior source reviewed; new diff and G9 fully read",
+  "checks": [
+    "unchanged:allocation_control.py",
+    "unchanged:gate_vertex_law.py",
+    "unchanged:gate_symmetry.py",
+    "original14case objects",
+    "reference original243line prefix",
+    "source-freeze:allocation_control.py",
+    "source-freeze:gate_vertex_law.py",
+    "source-freeze:gate_symmetry.py",
+    "source-freeze:gate_vertex_reference.py",
+    "source-freeze:GATE_VERTEX_SPEC.json",
+    "source-freeze:QUALIFY_GATE_VERTEX15.py",
+    "source-freeze:EXECUTION_CONTRACT_ZH.md",
+    "run-freeze:allocation_control.py",
+    "run-freeze:gate_vertex_law.py",
+    "run-freeze:gate_symmetry.py",
+    "run-freeze:gate_vertex_reference.py",
+    "run-freeze:GATE_VERTEX_SPEC.json",
+    "run-freeze:QUALIFY_GATE_VERTEX15.py",
+    "run-freeze:EXECUTION_CONTRACT_ZH.md",
+    "run-freeze:SOURCE_FREEZE.json",
+    "owner pin",
+    "run freeze external pin",
+    "source-menu/spec counts",
+    "no new future import",
+    "old14 verbatim body"
+  ],
+  "independent_symmetry_review_blob": "34dbbae1077782ef9881e61ca2f1a2e1ff2847c6",
+  "coverage_addition": "fixed w=1/2, 16 corners, four fixed points plus six pairs gives ten classes",
+  "owner_id": "ndu-r385-gate-vertex-fixed15-282018-local-v2-once",
+  "run_freeze": {
+    "bytes": 2018,
+    "sha256": "23bcdd4386aeb70c7020d05cc65f464368520aa8b139342fb21d419cbd82f2a6"
+  },
+  "physical_limits": {
+    "child_cpu_soft_seconds": 25,
+    "child_cpu_hard_seconds": 30,
+    "as_bytes": 268435456,
+    "per_stream_bytes": 2097152,
+    "open_files": 64,
+    "core_bytes": 0,
+    "allowed_cpu_count": 1,
+    "child_soft_wall_seconds": 35,
+    "owner_supervision_seconds": 45,
+    "total_retention_bytes": 6291456
+  },
+  "source_review_scope": "exact law decomposition and symbolic symmetry only",
+  "risk_H_model_provider_calls_before_execution": 0
+}
