@@ -1,6 +1,8 @@
 use std::fs;
 use std::fs::File;
 use std::io;
+use std::io::Read;
+use std::io::Seek;
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
@@ -16,11 +18,14 @@ use codex_hepta_types::Digest32;
 use super::FsProjectionPersistenceV1;
 use super::JOURNAL_FILE;
 use super::LOCK_FILE;
+use super::MAX_BACKUP_BYTES;
 use super::NduProjectionStoreError;
 use super::NduProjectionStoreV1;
 use super::ProjectionPersistenceV1;
 use super::TEMP_FILE;
+use super::read_projection_image;
 use crate::NduProjectionJournalError;
+use crate::NduProjectionJournalV1;
 use crate::NduProjectionKindV1;
 
 static NONCE: AtomicU64 = AtomicU64::new(1);
@@ -90,6 +95,110 @@ impl Drop for TempRoot {
     fn drop(&mut self) {
         let _ = fs::remove_dir_all(&self.0);
     }
+}
+
+#[test]
+fn oversized_projection_read_stops_at_the_capacity_sentinel()
+-> Result<(), Box<dyn std::error::Error>> {
+    let root = TempRoot::new("oversized-image")?;
+    let path = root.0.join(JOURNAL_FILE);
+    let sparse_length = 64 * 1024 * 1024;
+    let mut file = File::options()
+        .read(true)
+        .write(true)
+        .create_new(true)
+        .open(&path)?;
+    file.set_len(sparse_length)?;
+
+    let bytes = read_projection_image(&mut file)?;
+    let sentinel_end = MAX_BACKUP_BYTES as u64 + 1;
+    assert_eq!(
+        (bytes.len() as u64, file.stream_position()?),
+        (sentinel_end, sentinel_end)
+    );
+    assert_eq!(file.metadata()?.len(), sparse_length);
+    drop(file);
+
+    let error = NduProjectionStoreV1::open(&root.0)
+        .err()
+        .expect("oversized image must reject before decoding");
+    assert_eq!(error, NduProjectionStoreError::BackupTooLarge);
+    assert_eq!(fs::metadata(&path)?.len(), sparse_length);
+
+    fs::write(&path, NduProjectionJournalV1::new().export_bytes())?;
+    let reopened = NduProjectionStoreV1::open(&root.0)?;
+    assert!(reopened.entries()?.is_empty());
+    Ok(())
+}
+
+#[test]
+fn maximum_projection_image_and_truncated_eof_preserve_reopen_semantics()
+-> Result<(), Box<dyn std::error::Error>> {
+    let root = TempRoot::new("maximum-image")?;
+    let path = root.0.join(JOURNAL_FILE);
+    let objective = digest("objective");
+    let subject = digest("subject");
+    let projection = digest("projection");
+    let mut journal = NduProjectionJournalV1::new();
+    for index in 0..4096_u64 {
+        journal.append_projection(
+            NduProjectionKindV1::Preference,
+            Digest32::of_bytes(&index.to_be_bytes()),
+            objective,
+            subject,
+            projection,
+        )?;
+    }
+    let bytes = journal.export_bytes();
+    assert_eq!(bytes.len(), MAX_BACKUP_BYTES);
+    fs::write(&path, &bytes)?;
+    let store = NduProjectionStoreV1::open(&root.0)?;
+    assert_eq!(store.entries()?, journal.entries());
+    drop(store);
+
+    fs::write(&path, &bytes[..bytes.len() - 1])?;
+    let error = NduProjectionStoreV1::open(&root.0)
+        .err()
+        .expect("an early EOF must retain the journal truncation error");
+    assert_eq!(
+        error,
+        NduProjectionStoreError::Journal(NduProjectionJournalError::Truncated)
+    );
+    Ok(())
+}
+
+#[test]
+fn projection_image_read_preserves_errors_before_the_capacity_limit() {
+    struct FailingRead {
+        prefix: &'static [u8],
+        error_code: i32,
+    }
+
+    impl Read for FailingRead {
+        fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
+            if self.prefix.is_empty() {
+                return Err(io::Error::from_raw_os_error(self.error_code));
+            }
+            self.prefix.read(buffer)
+        }
+    }
+
+    let mut reader = FailingRead {
+        prefix: b"partial projection image",
+        error_code: 5,
+    };
+    let error = read_projection_image(&mut reader)
+        .expect_err("an I/O error must not return a partially read image");
+    let expected = io::Error::from_raw_os_error(reader.error_code);
+    assert_eq!(
+        (error.kind(), error.raw_os_error(), error.to_string()),
+        (
+            expected.kind(),
+            expected.raw_os_error(),
+            expected.to_string()
+        )
+    );
+    assert!(reader.prefix.is_empty());
 }
 
 #[test]

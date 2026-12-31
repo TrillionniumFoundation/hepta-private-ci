@@ -13,9 +13,20 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+hia-native = [
+    "codex-hepta-types/hia-native",
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/tabular-statistics",
+    "codex-utils-hia-native/tabular-cell-bounds",
+    "codex-utils-hia-native/tabular-grid-lookup",
+]
+
 [dependencies]
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
 codex-hepta-types = { path = "../hepta-types" }
+codex-utils-hia-native = { workspace = true, optional = true }
 
 [dev-dependencies]
+pretty_assertions = { workspace = true }
 ed25519-dalek = { workspace = true }

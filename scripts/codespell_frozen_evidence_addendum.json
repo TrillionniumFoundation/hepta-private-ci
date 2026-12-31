@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "review_state": "task-authorized-frozen-evidence-review",
+  "source_commit": "82655405824dbd8bd56d55fd86ae0d11ae35d849",
+  "scope": "Three immutable publication files and four exact diagnostics; the existing 220-finding ledger, scanner configuration and skips are unchanged.",
+  "bindings": {
+    "source_freeze": {
+      "path": "research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/SOURCE_FREEZE_V2.json",
+      "blob": "e8d52612ec17ba2b4b7a6c948ebc09f33c0e5b14"
+    },
+    "publication_manifest": {
+      "path": "research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/PUBLICATION_MANIFEST_V2.json",
+      "blob": "c9c5658df91e52d241c0b74b3f3b2059f27b8152"
+    }
+  },
+  "entries": [
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/CONDITIONAL_NDU_OPERATOR_V1_ZH.md",
+      "blob": "e608e75cf48b3a3c2fc66b3b4a4b3321d9980c83",
+      "bytes": 4264,
+      "sha256": "919c23cb1107304da3ebabf25b68305f4d67be7a38d8daab92eaa8aa1dbd5361",
+      "diagnostics": [
+        {
+          "line": 52,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1,
+          "review_reason": "The unchanged academic URL contains an institution domain abbreviation."
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/independent_review/INDEPENDENT_REVIEW_V1.json",
+      "blob": "e1eda2bdd69cbff0877e076e668c9f025a9ba53f",
+      "bytes": 11666,
+      "sha256": "eab64f787c0a6fe5b003f07ec17c5c639f5b99c5fe6a9b5d6bb1e1c226614a5e",
+      "diagnostics": [
+        {
+          "line": 101,
+          "diagnostic_sha256": "31cc1727bfd845443cfcf6ebac4e0c0b12164732581cb0bb68415d243be4dfbf",
+          "count": 1,
+          "review_reason": "The frozen reviewer prose joins a preposition to asymptotic notation. This exception retains the original wording; it does not endorse that spelling."
+        },
+        {
+          "line": 136,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1,
+          "review_reason": "The unchanged academic URL contains an institution domain abbreviation."
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/source_history/v1/CONDITIONAL_NDU_OPERATOR_V1_ZH.md",
+      "blob": "127bba2c51f0816917282f23ec8224c4cb799b24",
+      "bytes": 3940,
+      "sha256": "ee88ae945f748701e95f527f309335173125f50ddcd2a48354c53717febcb02d",
+      "diagnostics": [
+        {
+          "line": 52,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1,
+          "review_reason": "The unchanged academic URL contains an institution domain abbreviation."
+        }
+      ]
+    }
+  ]
+}

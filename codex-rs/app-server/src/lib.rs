@@ -126,6 +126,7 @@ mod mcp_refresh;
 mod message_processor;
 mod models;
 mod models_refresh_worker;
+mod objective_turn;
 mod otel_reloader;
 mod outgoing_message;
 mod request_processors;
@@ -153,6 +154,9 @@ pub use crate::hepta_local_lifecycle::HEPTA_LOCAL_LIFECYCLE_OWNER_PRODUCTION_CAL
 pub use crate::hepta_local_lifecycle::HEPTA_LOCAL_LIFECYCLE_OWNER_RUNTIME_REGISTERED;
 pub use crate::hepta_local_lifecycle::HeptaLocalDevelopmentLifecycleOwner;
 pub use crate::hepta_local_lifecycle::HeptaLocalDevelopmentLifecycleOwnerError;
+pub use crate::objective_turn::AppServerObjectiveThreadV1;
+pub use crate::objective_turn::AppServerObjectiveTurnHostV1;
+pub use crate::objective_turn::AppServerObjectiveTurnOwnerV1;
 pub use crate::transport::AppServerTransport;
 pub use crate::transport::RemoteControlStartupMode;
 pub use crate::transport::app_server_control_socket_path;
@@ -576,6 +580,13 @@ pub struct AppServerRuntimeOptions {
     /// this absent; only an embedding that already owns an exercise-bound
     /// attachment may install the runtime.codex delivery bridge.
     pub hepta_prompt_runtime_host: Option<codex_hepta_prompt_extension::PromptRuntimeHost>,
+    /// Optional weak route for an original Objective Memory source staged
+    /// against actual thread/turn IDs. It supplies no model-provider authority.
+    pub hepta_objective_memory_input_host: Option<codex_extension_api::ObjectiveMemoryInputHostV1>,
+    /// Optional weak route to this runtime's real ThreadManager. An embedding
+    /// must supply the identical original Memory host; this route selects the
+    /// existing enforcing provider governance and grants no new permission.
+    pub hepta_objective_turn_host: Option<AppServerObjectiveTurnHostV1>,
     /// Embedding-owned feature states applied after ordinary config layers
     /// and per-request overrides. Empty for ordinary Codex runtimes; a local
     /// embedding can use this to keep a capability boundary fail-closed.
@@ -629,6 +640,11 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
                 &self.hepta_qualification_turn_writer,
             )
             .field("hepta_prompt_runtime_host", &self.hepta_prompt_runtime_host)
+            .field(
+                "hepta_objective_memory_input_host",
+                &self.hepta_objective_memory_input_host,
+            )
+            .field("hepta_objective_turn_host", &self.hepta_objective_turn_host)
             .field("required_feature_states", &self.required_feature_states)
             .finish()
     }
@@ -667,6 +683,8 @@ impl PartialEq for AppServerRuntimeOptions {
                 == other.hepta_qualification_turn_writer_enabled
             && self.hepta_qualification_turn_writer == other.hepta_qualification_turn_writer
             && self.hepta_prompt_runtime_host == other.hepta_prompt_runtime_host
+            && self.hepta_objective_memory_input_host == other.hepta_objective_memory_input_host
+            && self.hepta_objective_turn_host == other.hepta_objective_turn_host
             && self.required_feature_states == other.required_feature_states
     }
 }
@@ -692,6 +710,8 @@ impl Default for AppServerRuntimeOptions {
             hepta_qualification_turn_writer_enabled: false,
             hepta_qualification_turn_writer: None,
             hepta_prompt_runtime_host: None,
+            hepta_objective_memory_input_host: None,
+            hepta_objective_turn_host: None,
             required_feature_states: BTreeMap::new(),
         }
     }
@@ -1154,7 +1174,9 @@ pub async fn run_main_with_transport_options(
         info!("outbound router task exited (channel closed)");
     });
 
-    let processor_handle = tokio::spawn({
+    // Keep the processor future inside this runtime owner. Dropping an outer
+    // runtime must not detach a task that still holds embedded capabilities.
+    let processor_future = {
         let auth_manager = Arc::clone(&auth_manager);
         let analytics_events_client =
             analytics_events_client_from_config(Arc::clone(&auth_manager), &config);
@@ -1165,6 +1187,7 @@ pub async fn run_main_with_transport_options(
         let graceful_drain = runtime_options.graceful_drain.clone();
         let initialize_notification_sender = outgoing_message_sender.clone();
         let outbound_control_tx = outbound_control_tx;
+        let objective_turn_host = runtime_options.hepta_objective_turn_host;
         let processor = Arc::new(MessageProcessor::new(MessageProcessorArgs {
             outgoing: outgoing_message_sender,
             analytics_events_client,
@@ -1196,8 +1219,17 @@ pub async fn run_main_with_transport_options(
                     .hepta_qualification_turn_writer_enabled,
                 qualification_turn_writer: runtime_options.hepta_qualification_turn_writer,
                 prompt_runtime_host: runtime_options.hepta_prompt_runtime_host,
+                objective_memory_input_host: runtime_options.hepta_objective_memory_input_host,
+                objective_turn_required: objective_turn_host.is_some(),
             },
         }));
+        let objective_turn_runtime = objective_turn_host
+            .as_ref()
+            .map(|host| processor.bind_objective_turn_host(host))
+            .transpose()
+            .map_err(|error| {
+                std::io::Error::other(format!("{}: {}", error.reason_code(), error.detail(),))
+            })?;
         let mut thread_created_rx = processor.thread_created_receiver();
         let mut running_turn_count_rx = processor.subscribe_running_assistant_turn_count();
         let mut connections = HashMap::<ConnectionId, ConnectionState>::new();
@@ -1206,6 +1238,9 @@ pub async fn run_main_with_transport_options(
         let mut remote_control_status = remote_control_status_rx.borrow().clone();
         let transport_shutdown_token = transport_shutdown_token.clone();
         async move {
+            // Retire the weak Objective route when this actual runtime exits
+            // or is cancelled, even if a previously resolved scope survives.
+            let _objective_turn_runtime = objective_turn_runtime;
             let mut listen_for_threads = true;
             let mut shutdown_state = ShutdownState::default();
             let exit_reason = loop {
@@ -1224,9 +1259,6 @@ pub async fn run_main_with_transport_options(
                     let _ = outbound_control_tx
                         .send(OutboundControlEvent::DisconnectAll)
                         .await;
-                    if let Some(handle) = graceful_drain.as_ref() {
-                        handle.mark_drained();
-                    }
                     break "shutdown_requested";
                 }
 
@@ -1474,7 +1506,9 @@ pub async fn run_main_with_transport_options(
                 }
             };
 
-            if !shutdown_state.forced() {
+            let listener_result = if !shutdown_state.forced() {
+                processor.clear_runtime_references();
+                processor.cancel_active_login().await;
                 futures::future::join_all(connections.iter().map(
                     |(&connection_id, connection_state)| {
                         processor.connection_closed(connection_id, &connection_state.session)
@@ -1482,23 +1516,41 @@ pub async fn run_main_with_transport_options(
                 ))
                 .await;
                 connection_cleanup_tasks.drain().await;
+                // Disconnecting a client leaves its thread listener alive.
+                // Release those listeners and their retained host owners.
+                let listener_result = processor.clear_all_thread_listeners().await;
                 processor.drain_background_tasks().await;
                 processor.shutdown_threads().await;
+                listener_result
             } else {
                 connection_cleanup_tasks.abort();
-            }
+                Ok(())
+            };
             info!(
                 exit_reason,
                 remaining_connection_count = connections.len(),
                 shutdown_forced = shutdown_state.forced(),
                 "processor task exited"
             );
+            // The embedding may stop and fence its owner on this ACK.
+            // Finish cleanup and release processor capabilities first.
+            drop(processor);
+            if exit_reason == "shutdown_requested"
+                && !shutdown_state.forced()
+                && listener_result.is_ok()
+                && let Some(handle) = graceful_drain.as_ref()
+            {
+                handle.mark_drained();
+            }
+            listener_result.map_err(|error| {
+                std::io::Error::other(format!("thread listener shutdown drain failed: {error}"))
+            })
         }
-    });
+    };
 
     drop(transport_event_tx);
 
-    let _ = processor_handle.await;
+    let processor_result = processor_future.await;
     let _ = outbound_handle.await;
 
     transport_shutdown_token.cancel();
@@ -1507,7 +1559,7 @@ pub async fn run_main_with_transport_options(
         let _ = handle.await;
     }
 
-    Ok(())
+    processor_result
 }
 
 fn validate_hepta_local_lifecycle_runtime_options(
@@ -1758,6 +1810,7 @@ mod tests {
     use codex_core::config::ThreadStoreConfig;
     use codex_utils_absolute_path::AbsolutePathBuf;
     use pretty_assertions::assert_eq;
+    use pretty_assertions::assert_ne;
     use std::io::ErrorKind;
 
     #[test]
@@ -1808,6 +1861,29 @@ mod tests {
         let owner = HeptaLocalDevelopmentLifecycleOwner::qualification_only();
         assert!(!owner.runtime_registered());
         assert!(!owner.production_caller());
+    }
+
+    #[test]
+    fn objective_memory_runtime_binding_is_explicit_and_weak() {
+        let original = codex_extension_api::ObjectiveMemoryInputOwnerV1::new(1).expect("owner");
+        let replacement =
+            codex_extension_api::ObjectiveMemoryInputOwnerV1::new(1).expect("replacement");
+        let mut options = AppServerRuntimeOptions::default();
+        assert!(options.hepta_objective_memory_input_host.is_none());
+        options.hepta_objective_memory_input_host = Some(original.host());
+        assert_eq!(options, options.clone());
+        let mut different = options.clone();
+        different.hepta_objective_memory_input_host = Some(replacement.host());
+        assert_ne!(options, different);
+        drop(original);
+        assert!(
+            options
+                .hepta_objective_memory_input_host
+                .as_ref()
+                .expect("retained weak host")
+                .require_available()
+                .is_err()
+        );
     }
 
     #[test]

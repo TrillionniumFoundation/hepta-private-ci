@@ -1,0 +1,103 @@
+{
+  "budgets": {
+    "build_command_timeout_seconds": 1200,
+    "native_address_space_bytes": 268435456,
+    "native_child_timeout_ms": 3000,
+    "workflow_minutes": 35
+  },
+  "compiler_repository": "TrillionniumFoundation/Hepta",
+  "compiler_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "cost_scope": "Record source preparation, builds and links, buffer packing and expected-byte hashing, first child wall, repeated child wall and FFI-only timing, Rust codec/encoder/full-head timing, output snapshot checks and total runner wall/CPU. Times are finite diagnostic observations; no statistical speedup or training advantage claim.",
+  "criteria": "All positive values, native cold bytes, input/feature/action digest and abstain must equal actual original Rust output; exact case cardinality and source pins required; read-only buffers unchanged; all named negative cases must refuse/trap and termination confirmed. No candidate selection or speed threshold.",
+  "expected": {
+    "buffer_output_values_each_phase": 2520,
+    "first_buffer_calls": 8,
+    "first_scalar_returns": 2520,
+    "rust_complete_heads": 128,
+    "rust_measured_repeat_heads": 640,
+    "warm_measured_buffer_calls": 40,
+    "warm_measured_scalar_calls": 12600
+  },
+  "frozen_before_execution": true,
+  "ingress_refusals": [
+    "wrong_head_digest",
+    "wrong_encoder",
+    "wrong_generation",
+    "wrong_layout"
+  ],
+  "input_archive": {
+    "bytes": 601200,
+    "run_id": 46534932207,
+    "sha256": "b3a48c084ab9bd2e196d20141fddd9328c7d7bb826664edd8636344baab08d58"
+  },
+  "inputs": {
+    "child": {
+      "bytes": 5480,
+      "relative": "retention-replay/fits/weight-0/artifact.json",
+      "sha256": "b2a34d0f0230c94601a9755a5979e59c11f9d078be176102f917232b453dd3c2"
+    },
+    "parent": {
+      "bytes": 3664,
+      "relative": "retention-replay/fits/parent/artifact.json",
+      "sha256": "0f818635e2ecdc63f7cdd180564eed7f0d929335a9cba3480d889d031d7ff500"
+    },
+    "parent_training_source": {
+      "bytes": 45185,
+      "relative": "retention-replay/parent-input.json",
+      "sha256": "903357d085c7278b239d9bd29c55c35f98dcd313354c9af7e0d9c833f5408848"
+    }
+  },
+  "model_selection": false,
+  "negative_cases": [
+    "scalar_feature_above_bound",
+    "buffer_feature_above_bound",
+    "buffer_weight_above_bound",
+    "buffer_negative_uncertainty",
+    "buffer_short_features",
+    "buffer_short_output",
+    "buffer_zero_batch",
+    "buffer_batch_above64"
+  ],
+  "negative_count": 8,
+  "partial_output_rule": "A failed or trapped native call rejects the whole batch; partial output bytes are retained as diagnostics and cannot be used as success.",
+  "paths": [
+    {
+      "description": "12 checked signed-i64 scalar row functions; 64 scalar arguments each; constants rebuilt separately for the two exact heads; own qualified width extends 3 to exactly64 after static ABI/bound audit",
+      "name": "scalar_rows"
+    },
+    {
+      "description": "One reusable HIA program with weights,bias,features as three readbufs and output as mutbuf; one usize batch argument; fixed64x12 shape, maximum64 rows; real byte loads/stores reassemble little-endian signedi64, checked arithmetic and one toward-zero Q24 division; same ELF reused for parent and child",
+      "name": "borrowed_batch"
+    }
+  ],
+  "production_authority": "DENY_ALL",
+  "reference_caller_commit": "115d42f85b4a8f9d5ad4312446ebf2c6fe18e2dd",
+  "reference_caller_path": "qualification/hia-rust-boundary-20261130/hia_q24_boundary.rs",
+  "reference_caller_sha256": "126d021855ce34b3d515ab3f10d14563b1bc8d67fb8c6d379952ec6e99ee09e1",
+  "repetitions": 5,
+  "runtime_adoption": false,
+  "scalar_base_commit": "844f2272620510b06f08fdc9d5551bb8a65e6fc9",
+  "scalar_base_sha256": "af1a8644f6f8bd9d2fa7e773ed401b5ade69b4bf8ca8c156998ae3ca2bfc1fc9",
+  "schema": "hepta.research.native64-q24-abi-batch.v1",
+  "selection": {
+    "action_rows": 10,
+    "all_output_rows": 12,
+    "batch_sizes": [
+      1,
+      8,
+      32,
+      64
+    ],
+    "dimension": 64,
+    "features": "64 row-major pixels, each integer pixel multiplied by 2^24/16; same fixed identity encoder as original source",
+    "labels_used": false,
+    "role": "parent",
+    "rows": 64,
+    "rule": "first 64 of the pre-existing parent125 training rows, in original array order"
+  },
+  "subject_commit": "3d33174a7d2d50c80b666f86000c10c3aec736f3",
+  "training_executed": false,
+  "uci_final_read_or_scored": false,
+  "warmup": 1,
+  "whole_model_equivalence": false
+}

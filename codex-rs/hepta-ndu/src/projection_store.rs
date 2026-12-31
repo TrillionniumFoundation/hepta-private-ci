@@ -13,6 +13,7 @@ use std::fs::OpenOptions;
 use std::fs::TryLockError;
 use std::io;
 use std::io::Read;
+#[cfg(not(feature = "hia-native"))]
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
@@ -81,18 +82,43 @@ trait ProjectionPersistenceV1: Send + Sync {
 #[derive(Clone, Copy, Debug, Default)]
 struct FsProjectionPersistenceV1;
 
+fn sync_descriptor(file: &File) -> io::Result<()> {
+    #[cfg(feature = "hia-native")]
+    {
+        codex_utils_hia_native::fd_sync::sync_all(file)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        file.sync_all()
+    }
+}
+
+fn read_projection_image(reader: &mut impl Read) -> io::Result<Vec<u8>> {
+    // One extra byte distinguishes an oversized image without draining the
+    // file or allocating in proportion to its full length.
+    let mut bytes = Vec::new();
+    reader
+        .take(MAX_BACKUP_BYTES as u64 + 1)
+        .read_to_end(&mut bytes)?;
+    Ok(bytes)
+}
+
 impl ProjectionPersistenceV1 for FsProjectionPersistenceV1 {
     fn write_temp(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
         let mut file = OpenOptions::new().write(true).create_new(true).open(path)?;
-        file.write_all(bytes)
+        #[cfg(feature = "hia-native")]
+        {
+            codex_utils_hia_native::fd_transfer::write_all(&mut file, bytes)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            file.write_all(bytes)
+        }
     }
 
     fn sync_temp(&self, path: &Path) -> io::Result<()> {
-        OpenOptions::new()
-            .read(true)
-            .write(true)
-            .open(path)?
-            .sync_all()
+        let file = OpenOptions::new().read(true).write(true).open(path)?;
+        sync_descriptor(&file)
     }
 
     fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
@@ -102,7 +128,8 @@ impl ProjectionPersistenceV1 for FsProjectionPersistenceV1 {
     fn sync_parent(&self, root: &Path) -> io::Result<()> {
         #[cfg(unix)]
         {
-            File::open(root)?.sync_all()
+            let directory = File::open(root)?;
+            sync_descriptor(&directory)
         }
         #[cfg(not(unix))]
         {
@@ -185,8 +212,7 @@ impl NduProjectionStoreV1 {
                 if !file.metadata()?.is_file() {
                     return Err(NduProjectionStoreError::NotRegular);
                 }
-                let mut bytes = Vec::new();
-                file.read_to_end(&mut bytes)?;
+                let bytes = read_projection_image(&mut file)?;
                 if bytes.len() > MAX_BACKUP_BYTES {
                     return Err(NduProjectionStoreError::BackupTooLarge);
                 }

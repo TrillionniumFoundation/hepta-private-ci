@@ -4,6 +4,7 @@
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -85,17 +86,78 @@ def prepare_mirror(
         raise ValueError("the pinned Clippy commit uses a different nightly")
 
 
+
+def prepare_locked_driver(
+    directory: Path, channel: str, output: Path, environment: dict[str, str]
+) -> Path:
+    """Build Dylint's original driver with the repository's bootstrap lock."""
+    manifest = directory / "driver-bootstrap" / "Cargo.toml"
+    lockfile = manifest.with_name("Cargo.lock")
+    if not lockfile.is_file():
+        raise ValueError("the Dylint driver bootstrap requires its committed Cargo.lock")
+    driver_version = tomllib.loads(manifest.read_text(encoding="utf-8"))[
+        "dependencies"
+    ]["dylint_driver"]
+    if re.fullmatch(r"=[0-9]+\.[0-9]+\.[0-9]+", driver_version) is None:
+        raise ValueError("the Dylint driver must remain an exact version")
+
+    child = environment.copy()
+    for name in ("CARGO", "RUSTC", "RUSTUP_TOOLCHAIN"):
+        child.pop(name, None)
+
+    def rustup(*args: str) -> str:
+        return subprocess.run(
+            ["rustup", "run", channel, *args], env=child, check=True,
+            capture_output=True, text=True,
+        ).stdout.strip()
+
+    verbose = rustup("rustc", "-vV")
+    host = re.search(r"^host: ([A-Za-z0-9_.-]+)$", verbose, re.MULTILINE)
+    if host is None:
+        raise ValueError("the pinned rustc did not report its host")
+    toolchain = channel + "-" + host.group(1)
+    sysroot = Path(rustup("rustc", "--print", "sysroot")).resolve(strict=True)
+    # Match Dylint 5.0.0's driver_builder rpath and environment sanitization.
+    # The build cwd is outside the lint package, so its dylint-link config does
+    # not change this compiler-driver executable.
+    child["RUSTFLAGS"] = (
+        child.get("RUSTFLAGS", "") + f" -C link-args=-Wl,-rpath,{sysroot}/lib "
+    )
+    target = output / "driver-target"
+    subprocess.run(
+        ["rustup", "run", channel, "cargo", "build", "--locked",
+         "--manifest-path", str(manifest), "--target-dir", str(target)],
+        cwd=output, env=child, check=True,
+    )
+    suffix = ".exe" if sys.platform == "win32" else ""
+    binary = target / "debug" / ("argument-comment-lint-driver" + suffix)
+    actual_version = rustup(str(binary), "-V").rsplit(" ", 1)[-1]
+    if actual_version != driver_version.removeprefix("="):
+        raise ValueError("the built Dylint driver reports a different version")
+    drivers = output / "drivers"
+    destination = drivers / toolchain
+    destination.mkdir(parents=True)
+    shutil.copy2(binary, destination / "dylint-driver")
+    return drivers
+
+
 def main(argv: list[str]) -> int:
     if not argv or argv[0] != "--" or len(argv) == 1:
         raise ValueError("usage: with_pinned_clippy.py -- ORIGINAL_COMMAND [ARG ...]")
-    revision, channel = pinned_inputs(Path(__file__).resolve().parent)
-    # Keep the mirror alive until the original command and its Dylint build
-    # finish. No checkout, lockfile, Rust flags, test selector or tool is changed.
+    directory = Path(__file__).resolve().parent
+    revision, channel = pinned_inputs(directory)
+    # Keep the pinned mirror and freshly built locked driver alive until the
+    # unchanged original command finishes. The UI fixtures and toolchain stay fixed.
     with tempfile.TemporaryDirectory(prefix="dylint-pinned-clippy-") as temporary:
         mirror = Path(temporary) / "clippy.git"
         prepare_mirror(CLIPPY_URL, revision, channel, mirror, dict(os.environ))
         print(f"Dylint Clippy input: {revision} ({channel})", flush=True)
-        completed = subprocess.run(argv[1:], env=git_environment(dict(os.environ), mirror))
+        child = git_environment(dict(os.environ), mirror)
+        child.setdefault("CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS", "fallback")
+        child["DYLINT_DRIVER_PATH"] = str(
+            prepare_locked_driver(directory, channel, Path(temporary), child)
+        )
+        completed = subprocess.run(argv[1:], env=child)
         return completed.returncode
 
 

@@ -97,6 +97,8 @@ class SourceIdentityTests(unittest.TestCase):
             "deputy": "reviewer",
             "rootBindings": [{"path": f"src/{name}"}],
             "technicalDocument": f"docs/modules/{name}/TECHNICAL.md",
+            "source_root_present": True,
+            "production_implementation": False,
         }
 
     def row(self, name, anchor):

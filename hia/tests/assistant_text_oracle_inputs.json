@@ -1,0 +1,4957 @@
+{
+  "schema": "codex.hia.assistant-text-inputs.v1",
+  "streams": [
+    {
+      "id": "empty-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": ""
+        },
+        {
+          "finish": true
+        },
+        {
+          "finish": true
+        },
+        {
+          "push": ""
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "empty-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": ""
+        },
+        {
+          "finish": true
+        },
+        {
+          "finish": true
+        },
+        {
+          "push": ""
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "citation-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "hello <oai-mem-citation>doc"
+        },
+        {
+          "push": "1</oai-mem-citation> world"
+        },
+        {
+          "finish": true
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "citation-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "hello <oai-mem-citation>doc"
+        },
+        {
+          "push": "1</oai-mem-citation> world"
+        },
+        {
+          "finish": true
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "partial-citation-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "hello <oai-mem-"
+        },
+        {
+          "finish": true
+        },
+        {
+          "push": "citation>x</oai-mem-citation>"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "partial-citation-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "hello <oai-mem-"
+        },
+        {
+          "finish": true
+        },
+        {
+          "push": "citation>x</oai-mem-citation>"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "empty-citation-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "<oai-mem-citation>"
+        },
+        {
+          "push": "</oai-mem-citation>"
+        },
+        {
+          "push": ""
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "empty-citation-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "<oai-mem-citation>"
+        },
+        {
+          "push": "</oai-mem-citation>"
+        },
+        {
+          "push": ""
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "citation-eof-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "x<oai-mem-citation>doc"
+        },
+        {
+          "finish": true
+        },
+        {
+          "finish": true
+        },
+        {
+          "push": "after"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "citation-eof-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "x<oai-mem-citation>doc"
+        },
+        {
+          "finish": true
+        },
+        {
+          "finish": true
+        },
+        {
+          "push": "after"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "plan-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "Intro\n<proposed"
+        },
+        {
+          "push": "_plan>\n- step <oai-mem-citation>doc</oai-mem-citation>\n"
+        },
+        {
+          "push": "</proposed_plan>\nOutro"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "plan-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "Intro\n<proposed"
+        },
+        {
+          "push": "_plan>\n- step <oai-mem-citation>doc</oai-mem-citation>\n"
+        },
+        {
+          "push": "</proposed_plan>\nOutro"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "plan-eof-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "<proposed_plan>\n"
+        },
+        {
+          "finish": true
+        },
+        {
+          "finish": true
+        },
+        {
+          "push": "after\n"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "plan-eof-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "<proposed_plan>\n"
+        },
+        {
+          "finish": true
+        },
+        {
+          "finish": true
+        },
+        {
+          "push": "after\n"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "tail-only-end-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "<proposed_plan>\nbody\n"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "tail-only-end-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "<proposed_plan>\nbody\n"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "plan-empty-lines-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "<proposed_plan>\n"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "\n"
+        },
+        {
+          "push": "</proposed_plan>"
+        },
+        {
+          "finish": true
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "plan-empty-lines-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "<proposed_plan>\n"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "\n"
+        },
+        {
+          "push": "</proposed_plan>"
+        },
+        {
+          "finish": true
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "citation-makes-tag-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "<pro<oai-mem-citation>x</oai-mem-citation>posed_plan>\nbody\n</proposed_plan>"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "citation-makes-tag-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "<pro<oai-mem-citation>x</oai-mem-citation>posed_plan>\nbody\n</proposed_plan>"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "plan-in-citation-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "<oai-mem-citation><proposed_plan>\nsecret\n</proposed_plan></oai-mem-citation>"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "plan-in-citation-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "<oai-mem-citation><proposed_plan>\nsecret\n</proposed_plan></oai-mem-citation>"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "unicode-nul-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "中🦀\u0000<oai-mem-citation>é\u0000</oai-mem-citation>\n<proposed_plan>\n案🦀\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "unicode-nul-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "中🦀\u0000<oai-mem-citation>é\u0000</oai-mem-citation>\n<proposed_plan>\n案🦀\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "nested-and-quoted-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "<proposed_plan> extra\n<oai-mem-citation>x<oai-mem-citation>y</oai-mem-citation>z</oai-mem-citation>"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "nested-and-quoted-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "<proposed_plan> extra\n<oai-mem-citation>x<oai-mem-citation>y</oai-mem-citation>z</oai-mem-citation>"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "multiple-plans-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "a\n<proposed_plan>\n1\n</proposed_plan>\nb\n<proposed_plan>\n2\n</proposed_plan>\nc"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "multiple-plans-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "a\n<proposed_plan>\n1\n</proposed_plan>\nb\n<proposed_plan>\n2\n</proposed_plan>\nc"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "whitespace-tags-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": " \t<proposed_plan>\r\nstep\r\n \t</proposed_plan>\r\n"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "whitespace-tags-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": " \t<proposed_plan>\r\nstep\r\n \t</proposed_plan>\r\n"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-0-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": ""
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-0-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": ""
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-1-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-1-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-2-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-2-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-3-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-3-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-4-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<p"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "roposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-4-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<p"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "roposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-5-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<pr"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "oposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-5-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<pr"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "oposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-6-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<pro"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "posed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-6-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<pro"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "posed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-7-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<prop"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "osed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-7-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<prop"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "osed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-8-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<propo"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "sed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-8-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<propo"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "sed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-9-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<propos"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-9-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<propos"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-10-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<propose"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "d_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-10-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<propose"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "d_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-11-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-11-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-12-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-12-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-13-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_p"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "lan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-13-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_p"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "lan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-14-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_pl"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "an>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-14-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_pl"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "an>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-15-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_pla"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "n>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-15-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_pla"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "n>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-16-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": ">\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-16-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": ">\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-17-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-17-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-18-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\n"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "x<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-18-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\n"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "x<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-19-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-19-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-20-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-20-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-21-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<o"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-21-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<o"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-22-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oa"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "i-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-22-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oa"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "i-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-23-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-23-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-24-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-24-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-25-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-m"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "em-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-25-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-m"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "em-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-26-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-me"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "m-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-26-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-me"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "m-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-27-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-27-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-28-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-28-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-29-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-c"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "itation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-29-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-c"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "itation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-30-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-ci"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "tation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-30-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-ci"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "tation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-31-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-cit"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-31-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-cit"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-32-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-cita"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "tion>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-32-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-cita"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "tion>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-33-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citat"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ion>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-33-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citat"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ion>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-34-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citati"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "on>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-34-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citati"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "on>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-35-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citatio"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "n>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-35-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citatio"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "n>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-36-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": ">文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-36-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": ">文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-37-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-37-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-38-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-38-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-39-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文<"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "/oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-39-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文<"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "/oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-40-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-40-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-41-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</o"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-41-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</o"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-42-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oa"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "i-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-42-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oa"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "i-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-43-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-43-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-44-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-44-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-45-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-m"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "em-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-45-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-m"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "em-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-46-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-me"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "m-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-46-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-me"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "m-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-47-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-47-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-48-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-48-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-49-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-c"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "itation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-49-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-c"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "itation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-50-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-ci"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "tation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-50-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-ci"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "tation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-51-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-cit"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-51-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-cit"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-52-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-cita"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "tion>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-52-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-cita"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "tion>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-53-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citat"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ion>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-53-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citat"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ion>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-54-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citati"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "on>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-54-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citati"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "on>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-55-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citatio"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "n>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-55-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citatio"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "n>y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-56-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": ">y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-56-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": ">y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-57-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-57-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "y\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-58-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-58-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "\n</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-59-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-59-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "</proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-60-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n<"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "/proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-60-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n<"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "/proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-61-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-61-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "proposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-62-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</p"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "roposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-62-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</p"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "roposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-63-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</pr"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "oposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-63-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</pr"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "oposed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-64-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</pro"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "posed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-64-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</pro"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "posed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-65-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</prop"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "osed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-65-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</prop"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "osed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-66-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</propo"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "sed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-66-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</propo"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "sed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-67-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</propos"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-67-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</propos"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "ed_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-68-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</propose"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "d_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-68-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</propose"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "d_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-69-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-69-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "_plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-70-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-70-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "plan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-71-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_p"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "lan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-71-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_p"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "lan>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-72-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_pl"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "an>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-72-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_pl"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "an>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-73-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_pla"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "n>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-73-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_pla"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "n>\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-74-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": ">\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-74-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": ">\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-75-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-75-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "\n尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-76-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-76-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": "尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-77-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": ""
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "split-77-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头\n<proposed_plan>\nx<oai-mem-citation>文</oai-mem-citation>y\n</proposed_plan>\n尾"
+        },
+        {
+          "push": ""
+        },
+        {
+          "push": ""
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "all-scalars-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": "头"
+        },
+        {
+          "push": "\n"
+        },
+        {
+          "push": "<"
+        },
+        {
+          "push": "p"
+        },
+        {
+          "push": "r"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "p"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "s"
+        },
+        {
+          "push": "e"
+        },
+        {
+          "push": "d"
+        },
+        {
+          "push": "_"
+        },
+        {
+          "push": "p"
+        },
+        {
+          "push": "l"
+        },
+        {
+          "push": "a"
+        },
+        {
+          "push": "n"
+        },
+        {
+          "push": ">"
+        },
+        {
+          "push": "\n"
+        },
+        {
+          "push": "x"
+        },
+        {
+          "push": "<"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "a"
+        },
+        {
+          "push": "i"
+        },
+        {
+          "push": "-"
+        },
+        {
+          "push": "m"
+        },
+        {
+          "push": "e"
+        },
+        {
+          "push": "m"
+        },
+        {
+          "push": "-"
+        },
+        {
+          "push": "c"
+        },
+        {
+          "push": "i"
+        },
+        {
+          "push": "t"
+        },
+        {
+          "push": "a"
+        },
+        {
+          "push": "t"
+        },
+        {
+          "push": "i"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "n"
+        },
+        {
+          "push": ">"
+        },
+        {
+          "push": "文"
+        },
+        {
+          "push": "<"
+        },
+        {
+          "push": "/"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "a"
+        },
+        {
+          "push": "i"
+        },
+        {
+          "push": "-"
+        },
+        {
+          "push": "m"
+        },
+        {
+          "push": "e"
+        },
+        {
+          "push": "m"
+        },
+        {
+          "push": "-"
+        },
+        {
+          "push": "c"
+        },
+        {
+          "push": "i"
+        },
+        {
+          "push": "t"
+        },
+        {
+          "push": "a"
+        },
+        {
+          "push": "t"
+        },
+        {
+          "push": "i"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "n"
+        },
+        {
+          "push": ">"
+        },
+        {
+          "push": "y"
+        },
+        {
+          "push": "\n"
+        },
+        {
+          "push": "<"
+        },
+        {
+          "push": "/"
+        },
+        {
+          "push": "p"
+        },
+        {
+          "push": "r"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "p"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "s"
+        },
+        {
+          "push": "e"
+        },
+        {
+          "push": "d"
+        },
+        {
+          "push": "_"
+        },
+        {
+          "push": "p"
+        },
+        {
+          "push": "l"
+        },
+        {
+          "push": "a"
+        },
+        {
+          "push": "n"
+        },
+        {
+          "push": ">"
+        },
+        {
+          "push": "\n"
+        },
+        {
+          "push": "尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "all-scalars-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": "头"
+        },
+        {
+          "push": "\n"
+        },
+        {
+          "push": "<"
+        },
+        {
+          "push": "p"
+        },
+        {
+          "push": "r"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "p"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "s"
+        },
+        {
+          "push": "e"
+        },
+        {
+          "push": "d"
+        },
+        {
+          "push": "_"
+        },
+        {
+          "push": "p"
+        },
+        {
+          "push": "l"
+        },
+        {
+          "push": "a"
+        },
+        {
+          "push": "n"
+        },
+        {
+          "push": ">"
+        },
+        {
+          "push": "\n"
+        },
+        {
+          "push": "x"
+        },
+        {
+          "push": "<"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "a"
+        },
+        {
+          "push": "i"
+        },
+        {
+          "push": "-"
+        },
+        {
+          "push": "m"
+        },
+        {
+          "push": "e"
+        },
+        {
+          "push": "m"
+        },
+        {
+          "push": "-"
+        },
+        {
+          "push": "c"
+        },
+        {
+          "push": "i"
+        },
+        {
+          "push": "t"
+        },
+        {
+          "push": "a"
+        },
+        {
+          "push": "t"
+        },
+        {
+          "push": "i"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "n"
+        },
+        {
+          "push": ">"
+        },
+        {
+          "push": "文"
+        },
+        {
+          "push": "<"
+        },
+        {
+          "push": "/"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "a"
+        },
+        {
+          "push": "i"
+        },
+        {
+          "push": "-"
+        },
+        {
+          "push": "m"
+        },
+        {
+          "push": "e"
+        },
+        {
+          "push": "m"
+        },
+        {
+          "push": "-"
+        },
+        {
+          "push": "c"
+        },
+        {
+          "push": "i"
+        },
+        {
+          "push": "t"
+        },
+        {
+          "push": "a"
+        },
+        {
+          "push": "t"
+        },
+        {
+          "push": "i"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "n"
+        },
+        {
+          "push": ">"
+        },
+        {
+          "push": "y"
+        },
+        {
+          "push": "\n"
+        },
+        {
+          "push": "<"
+        },
+        {
+          "push": "/"
+        },
+        {
+          "push": "p"
+        },
+        {
+          "push": "r"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "p"
+        },
+        {
+          "push": "o"
+        },
+        {
+          "push": "s"
+        },
+        {
+          "push": "e"
+        },
+        {
+          "push": "d"
+        },
+        {
+          "push": "_"
+        },
+        {
+          "push": "p"
+        },
+        {
+          "push": "l"
+        },
+        {
+          "push": "a"
+        },
+        {
+          "push": "n"
+        },
+        {
+          "push": ">"
+        },
+        {
+          "push": "\n"
+        },
+        {
+          "push": "尾"
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "large-unbounded-ordinary",
+      "plan_mode": false,
+      "calls": [
+        {
+          "push": {
+            "repeat": "a",
+            "count": 1048577,
+            "suffix": "<oai-mem-citation>doc</oai-mem-citation>\n"
+          }
+        },
+        {
+          "finish": true
+        }
+      ]
+    },
+    {
+      "id": "large-unbounded-plan",
+      "plan_mode": true,
+      "calls": [
+        {
+          "push": {
+            "repeat": "a",
+            "count": 1048577,
+            "suffix": "<oai-mem-citation>doc</oai-mem-citation>\n"
+          }
+        },
+        {
+          "finish": true
+        }
+      ]
+    }
+  ],
+  "is_empty": [
+    {
+      "visible": "",
+      "citations": [],
+      "segments": []
+    },
+    {
+      "visible": "",
+      "citations": [],
+      "segments": [
+        "s"
+      ]
+    },
+    {
+      "visible": "",
+      "citations": [],
+      "segments": [
+        "e"
+      ]
+    },
+    {
+      "visible": "",
+      "citations": [],
+      "segments": [
+        "n"
+      ]
+    },
+    {
+      "visible": "",
+      "citations": [],
+      "segments": [
+        "d"
+      ]
+    },
+    {
+      "visible": "",
+      "citations": [
+        ""
+      ],
+      "segments": []
+    },
+    {
+      "visible": "",
+      "citations": [
+        ""
+      ],
+      "segments": [
+        "s"
+      ]
+    },
+    {
+      "visible": "",
+      "citations": [
+        ""
+      ],
+      "segments": [
+        "e"
+      ]
+    },
+    {
+      "visible": "",
+      "citations": [
+        ""
+      ],
+      "segments": [
+        "n"
+      ]
+    },
+    {
+      "visible": "",
+      "citations": [
+        ""
+      ],
+      "segments": [
+        "d"
+      ]
+    },
+    {
+      "visible": "",
+      "citations": [
+        "x"
+      ],
+      "segments": []
+    },
+    {
+      "visible": "",
+      "citations": [
+        "x"
+      ],
+      "segments": [
+        "s"
+      ]
+    },
+    {
+      "visible": "",
+      "citations": [
+        "x"
+      ],
+      "segments": [
+        "e"
+      ]
+    },
+    {
+      "visible": "",
+      "citations": [
+        "x"
+      ],
+      "segments": [
+        "n"
+      ]
+    },
+    {
+      "visible": "",
+      "citations": [
+        "x"
+      ],
+      "segments": [
+        "d"
+      ]
+    },
+    {
+      "visible": "x",
+      "citations": [],
+      "segments": []
+    },
+    {
+      "visible": "x",
+      "citations": [],
+      "segments": [
+        "s"
+      ]
+    },
+    {
+      "visible": "x",
+      "citations": [],
+      "segments": [
+        "e"
+      ]
+    },
+    {
+      "visible": "x",
+      "citations": [],
+      "segments": [
+        "n"
+      ]
+    },
+    {
+      "visible": "x",
+      "citations": [],
+      "segments": [
+        "d"
+      ]
+    },
+    {
+      "visible": "x",
+      "citations": [
+        ""
+      ],
+      "segments": []
+    },
+    {
+      "visible": "x",
+      "citations": [
+        ""
+      ],
+      "segments": [
+        "s"
+      ]
+    },
+    {
+      "visible": "x",
+      "citations": [
+        ""
+      ],
+      "segments": [
+        "e"
+      ]
+    },
+    {
+      "visible": "x",
+      "citations": [
+        ""
+      ],
+      "segments": [
+        "n"
+      ]
+    },
+    {
+      "visible": "x",
+      "citations": [
+        ""
+      ],
+      "segments": [
+        "d"
+      ]
+    },
+    {
+      "visible": "x",
+      "citations": [
+        "x"
+      ],
+      "segments": []
+    },
+    {
+      "visible": "x",
+      "citations": [
+        "x"
+      ],
+      "segments": [
+        "s"
+      ]
+    },
+    {
+      "visible": "x",
+      "citations": [
+        "x"
+      ],
+      "segments": [
+        "e"
+      ]
+    },
+    {
+      "visible": "x",
+      "citations": [
+        "x"
+      ],
+      "segments": [
+        "n"
+      ]
+    },
+    {
+      "visible": "x",
+      "citations": [
+        "x"
+      ],
+      "segments": [
+        "d"
+      ]
+    }
+  ],
+  "valid_frames": [
+    {
+      "id": "begin-0-0",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "1",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "citation-0-0-0",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "3",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "citation-0-0-18446744073709551615",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "1",
+        "18446744073709551615",
+        "18446744073709551615",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "3",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "begin-0-1",
+      "words": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "1",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "citation-0-1-0",
+      "words": [
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "4",
+        "2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "citation-0-1-18446744073709551615",
+      "words": [
+        "1",
+        "0",
+        "1",
+        "1",
+        "18446744073709551615",
+        "18446744073709551615",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "4",
+        "2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "begin-1-0",
+      "words": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "2",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "citation-1-0-0",
+      "words": [
+        "1",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "3",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "citation-1-0-18446744073709551615",
+      "words": [
+        "1",
+        "1",
+        "0",
+        "1",
+        "18446744073709551615",
+        "18446744073709551615",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "3",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "begin-1-1",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "2",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "citation-1-1-0",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "4",
+        "2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "citation-1-1-18446744073709551615",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "18446744073709551615",
+        "18446744073709551615",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "4",
+        "2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "plan-0-0",
+      "words": [
+        "1",
+        "0",
+        "1",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "5",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "plan-0-18446744073709551615",
+      "words": [
+        "1",
+        "0",
+        "1",
+        "2",
+        "18446744073709551615",
+        "0",
+        "18446744073709551615",
+        "0"
+      ],
+      "reply_suffix": [
+        "5",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "plan-1-0",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "6",
+        "3",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "plan-1-18446744073709551615",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "2",
+        "18446744073709551615",
+        "0",
+        "18446744073709551615",
+        "0"
+      ],
+      "reply_suffix": [
+        "6",
+        "3",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "tail-0-0",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "8",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "tail-1-0",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "3",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "7",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "tail-0-1",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "3",
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      "reply_suffix": [
+        "7",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "tail-18446744073709551615-18446744073709551615",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "3",
+        "18446744073709551615",
+        "0",
+        "18446744073709551615",
+        "0"
+      ],
+      "reply_suffix": [
+        "7",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "tail-0-18446744073709551615",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "3",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0"
+      ],
+      "reply_suffix": [
+        "7",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "empty-0-0-0",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "9",
+        "4",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "empty-0-0-18446744073709551615",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0"
+      ],
+      "reply_suffix": [
+        "9",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "empty-0-18446744073709551615-0",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "9",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "empty-0-18446744073709551615-18446744073709551615",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "0",
+        "18446744073709551615",
+        "18446744073709551615",
+        "0"
+      ],
+      "reply_suffix": [
+        "9",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "empty-18446744073709551615-0-0",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "9",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "empty-18446744073709551615-0-18446744073709551615",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0",
+        "18446744073709551615",
+        "0"
+      ],
+      "reply_suffix": [
+        "9",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "empty-18446744073709551615-18446744073709551615-0",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "18446744073709551615",
+        "18446744073709551615",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "9",
+        "4",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "empty-18446744073709551615-18446744073709551615-18446744073709551615",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "18446744073709551615",
+        "18446744073709551615",
+        "18446744073709551615",
+        "0"
+      ],
+      "reply_suffix": [
+        "9",
+        "4",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "invalid_frames": [
+    {
+      "id": "bad-field-0-0",
+      "words": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "bad-field-0-2",
+      "words": [
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "bad-field-0-18446744073709551615",
+      "words": [
+        "18446744073709551615",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "bad-field-1-3",
+      "words": [
+        "1",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "bad-field-1-18446744073709551615",
+      "words": [
+        "1",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "bad-field-2-2",
+      "words": [
+        "1",
+        "0",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "bad-field-2-18446744073709551615",
+      "words": [
+        "1",
+        "0",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "bad-field-3-4",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "bad-field-3-18446744073709551615",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "bad-field-7-1",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "bad-field-7-18446744073709551615",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "18446744073709551615"
+      ]
+    },
+    {
+      "id": "bad-field-4-1",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "bad-field-4-18446744073709551615",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "bad-field-5-1",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "bad-field-5-18446744073709551615",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "bad-field-6-1",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "bad-field-6-18446744073709551615",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0"
+      ]
+    },
+    {
+      "id": "citation-segments",
+      "words": [
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "plan-disabled",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "plan-citations",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "2",
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "tail-not-finish",
+      "words": [
+        "1",
+        "0",
+        "1",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "tail-disabled",
+      "words": [
+        "1",
+        "1",
+        "0",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "tail-citations",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "3",
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "empty-mode",
+      "words": [
+        "1",
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "empty-phase-1",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "empty-phase-2",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "empty-phase-3",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ]
+}

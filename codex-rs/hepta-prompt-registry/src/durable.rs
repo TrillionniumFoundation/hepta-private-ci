@@ -1250,6 +1250,14 @@ struct Store {
     fail_storage_full_before_rename_once: Cell<bool>,
 }
 
+impl Drop for Store {
+    fn drop(&mut self) {
+        // A concurrent fork may retain this file description until exec.
+        // The lock belongs to this owner, not to the inherited descriptor.
+        let _ = self._lock.unlock();
+    }
+}
+
 impl Store {
     fn open(
         directory: &Path,
@@ -1329,7 +1337,7 @@ impl Store {
         let mut file = open_private(&self.root, "registry.next", Access::Create)?;
         file.set_len(0).map_err(map_precommit_io)?;
         file.write_all(&bytes)
-            .and_then(|()| file.sync_all())
+            .and_then(|()| sync_all(&file))
             .map_err(map_precommit_io)?;
         replace_state(&self.root)?;
         // After rename succeeds the durable outcome is unknown if directory
@@ -1340,9 +1348,7 @@ impl Store {
         if self.fail_directory_sync_after_rename_once.replace(false) {
             return Err(DurableRegistryError::IndeterminateDurability);
         }
-        self.root
-            .sync_all()
-            .map_err(|_| DurableRegistryError::IndeterminateDurability)?;
+        sync_all(&self.root).map_err(|_| DurableRegistryError::IndeterminateDurability)?;
         self.payloads = successor;
         Ok(())
     }
@@ -1480,6 +1486,17 @@ fn replace_state(directory: &File) -> Result<(), DurableRegistryError> {
 #[cfg(all(not(unix), not(windows)))]
 fn replace_state(_directory: &File) -> Result<(), DurableRegistryError> {
     Err(DurableRegistryError::UnsafeStateDirectory)
+}
+
+fn sync_all(file: &File) -> std::io::Result<()> {
+    #[cfg(feature = "hia-native")]
+    {
+        codex_utils_hia_native::fd_sync::sync_all(file)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        file.sync_all()
+    }
 }
 
 fn map_precommit_io(error: std::io::Error) -> DurableRegistryError {
@@ -2545,6 +2562,33 @@ mod tests {
         ));
         drop(first);
         DurablePromptRegistry::open_state_dir(&root, 64).must("reopen after owner exit");
+    }
+
+    #[test]
+    fn owner_drop_releases_retained_descriptor_without_releasing_successor_lock() {
+        let temporary = tempfile::tempdir().must("tempdir");
+        let root = temporary.path().join("registry-retained-descriptor");
+        let first = DurablePromptRegistry::open_state_dir(&root, 64).must("first owner");
+        let before = first.registry().must("first registry").snapshot_digest();
+        // A duplicate retains the same open file description as a forked child.
+        let retained = first.store._lock.try_clone().must("retain descriptor");
+        assert!(matches!(
+            DurablePromptRegistry::open_state_dir(&root, 64),
+            Err(DurableRegistryError::StateLocked)
+        ));
+        drop(first);
+        let successor = DurablePromptRegistry::open_state_dir(&root, 64).must("successor owner");
+        assert_eq!(
+            successor.registry().must("registry").snapshot_digest(),
+            before
+        );
+        drop(retained);
+        assert!(matches!(
+            DurablePromptRegistry::open_state_dir(&root, 64),
+            Err(DurableRegistryError::StateLocked)
+        ));
+        drop(successor);
+        DurablePromptRegistry::open_state_dir(&root, 64).must("reopen after successor exit");
     }
 
     #[test]

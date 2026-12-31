@@ -27,6 +27,11 @@ use codex_hepta_types::StableId;
 use ed25519_dalek::Signature;
 use ed25519_dalek::VerifyingKey;
 
+#[path = "qualified_input_validation.rs"]
+mod input_validation;
+#[path = "retention.rs"]
+mod retention;
+
 pub const MAX_QUALIFIED_COMPACTION_INPUTS: usize = 65_536;
 pub const MAX_PROTECTED_COMPACTION_REFS: usize = 4_096;
 pub const MAX_QUALIFIED_COMPACTION_BYTES: u64 =
@@ -401,6 +406,7 @@ pub struct CompactionLossReportV2 {
 }
 
 impl CompactionLossReportV2 {
+    #[cfg(not(feature = "hia-native"))]
     pub fn validate(&self) -> Result<(), QualifiedCompactionError> {
         if self.live_source_heads.checked_add(self.deleted_records)
             != Some(self.source_current_heads)
@@ -424,6 +430,44 @@ impl CompactionLossReportV2 {
         {
             return Err(QualifiedCompactionError::ProtectedReferenceLost);
         }
+        if self.authority.grants_any() {
+            return Err(QualifiedCompactionError::AuthorityGranted);
+        }
+        if self.loss_report_digest != self.compute_digest() {
+            return Err(QualifiedCompactionError::DigestMismatch("loss_report"));
+        }
+        Ok(())
+    }
+
+    #[cfg(feature = "hia-native")]
+    pub fn validate(&self) -> Result<(), QualifiedCompactionError> {
+        use crate::loss_accounting_native::AccountingError;
+        use crate::loss_accounting_native::Counts;
+
+        crate::loss_accounting_native::validate(Counts::Durable([
+            self.source_current_heads,
+            self.live_source_heads,
+            self.retained_records,
+            self.omitted_live_records,
+            self.deleted_records,
+            self.protected_live_records,
+            self.protected_retained_records,
+            self.protected_deleted_records,
+            self.live_source_bytes,
+            self.retained_bytes,
+            self.omitted_live_bytes,
+            self.live_source_tokens,
+            self.retained_tokens,
+            self.omitted_live_tokens,
+        ]))
+        .map_err(|error| match error {
+            AccountingError::InvalidLossAccounting => {
+                QualifiedCompactionError::InvalidLossAccounting
+            }
+            AccountingError::ProtectedReferenceLost => {
+                QualifiedCompactionError::ProtectedReferenceLost
+            }
+        })?;
         if self.authority.grants_any() {
             return Err(QualifiedCompactionError::AuthorityGranted);
         }
@@ -775,10 +819,10 @@ pub fn build_qualified_candidate(
         return Err(QualifiedCompactionError::InputLimitExceeded);
     }
 
-    let mut snapshot_heads = BTreeMap::<StableId, MemoryRecord>::new();
+    let mut snapshot_heads = BTreeMap::<StableId, &MemoryRecord>::new();
     for record in &source_memory_snapshot.records {
         if snapshot_heads
-            .insert(record.record_id.clone(), record.clone())
+            .insert(record.record_id.clone(), record)
             .is_some()
         {
             return Err(QualifiedCompactionError::SourceSnapshotNotHeadOnly(
@@ -787,9 +831,9 @@ pub fn build_qualified_candidate(
         }
     }
 
+    input_validation::validate(&inputs, trusted_tokenizer)?;
     let mut by_record = BTreeMap::<StableId, Vec<CompactionInputRecordV2>>::new();
     for input in inputs {
-        input.validate(trusted_tokenizer)?;
         by_record
             .entry(input.record.record_id.clone())
             .or_default()
@@ -828,17 +872,18 @@ pub fn build_qualified_candidate(
         let Some(head) = lineage.pop() else {
             return Err(QualifiedCompactionError::EmptyLineage);
         };
-        if snapshot_heads.get(&record_id) != Some(&head.record) {
+        if snapshot_heads.get(&record_id).copied() != Some(&head.record) {
             return Err(QualifiedCompactionError::SourceSnapshotRecordMismatch(
                 record_id.to_string(),
             ));
         }
-        source_current_heads = checked_add(source_current_heads, 1)?;
+        source_current_heads = checked_add(source_current_heads, /*right*/ 1)?;
         if head.record.state == RecordState::Tombstone {
             deleted_input_digests.push(head.digest());
-            deleted_records = checked_add(deleted_records, 1)?;
+            deleted_records = checked_add(deleted_records, /*right*/ 1)?;
             if protected.contains(&record_id) {
-                protected_deleted_records = checked_add(protected_deleted_records, 1)?;
+                protected_deleted_records =
+                    checked_add(protected_deleted_records, /*right*/ 1)?;
             }
         } else {
             live_heads.push(head);
@@ -858,35 +903,14 @@ pub fn build_qualified_candidate(
         .iter()
         .filter(|input| protected.contains(&input.record.record_id))
         .count();
-    let maximum_records = usize::try_from(policy.maximum_retained_records).unwrap_or(usize::MAX);
-
-    let mut retained_inputs = Vec::new();
-    let mut omitted_inputs = Vec::new();
-    let mut retained_bytes = 0_u64;
-    let mut retained_tokens = 0_u64;
-    let mut live_source_bytes = 0_u64;
-    let mut live_source_tokens = 0_u64;
-
-    for input in live_heads {
-        live_source_bytes = checked_add(live_source_bytes, input.encoded_bytes)?;
-        live_source_tokens = checked_add(live_source_tokens, input.token_count)?;
-
-        let next_bytes = retained_bytes.checked_add(input.encoded_bytes);
-        let next_tokens = retained_tokens.checked_add(input.token_count);
-        let fits = retained_inputs.len() < maximum_records
-            && next_bytes.is_some_and(|value| value <= policy.maximum_retained_bytes)
-            && next_tokens.is_some_and(|value| value <= policy.maximum_retained_tokens);
-
-        if fits {
-            retained_bytes = next_bytes.ok_or(QualifiedCompactionError::Arithmetic)?;
-            retained_tokens = next_tokens.ok_or(QualifiedCompactionError::Arithmetic)?;
-            retained_inputs.push(input);
-        } else if protected.contains(&input.record.record_id) {
-            return Err(QualifiedCompactionError::ProtectedReferencesExceedCapacity);
-        } else {
-            omitted_inputs.push(input);
-        }
-    }
+    let retention::Selection {
+        retained_inputs,
+        omitted_inputs,
+        retained_bytes,
+        retained_tokens,
+        live_source_bytes,
+        live_source_tokens,
+    } = retention::select(live_heads, policy, &protected)?;
 
     if retained_inputs
         .iter()

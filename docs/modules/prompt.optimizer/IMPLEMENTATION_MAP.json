@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "5f3eada9e7e51494187d451a13f0a648dec097c7",
+    "tree": "65dfa235e6546522ef74f3e1dcbf9018433d14eb"
   },
   "laneId": "LANE-F-ADAPTIVE-POLICY",
   "module": "prompt.optimizer",
@@ -27,11 +27,45 @@
       "sourcePath": "codex-rs/hepta-prompt-optimizer/src/lib.rs",
       "state": "source_implemented_not_product_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-prompt-optimizer/src/lib_tests.rs",
+        "codex-rs/hepta-prompt-optimizer/src/portfolio_step_native_tests.rs",
+        "hia/tests/test_prompt_portfolio_step_abi.py",
+        "codex-rs/hepta-prompt-optimizer/src/request_admission_tests.rs",
+        "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+        "hia/tests/test_prompt_portfolio_selection_abi.py",
+        "hia/tests/test_prompt_request_admission_abi.py"
+      ],
       "sourcePathExists": true,
       "designOperation": "optimize",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-prompt-optimizer/src/native_portfolio_selection.rs",
+          "symbol": "execute_public"
+        },
+        {
+          "path": "codex-rs/hepta-prompt-optimizer/src/request_admission.rs",
+          "symbol": "validate"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/prompt_portfolio_selection.rs",
+          "symbol": "prompt_portfolio_selection"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/prompt_request_admission.rs",
+          "symbol": "prompt_request_admission"
+        },
+        {
+          "path": "hia/prompt_portfolio_selection.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "hia/prompt_request_admission.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "With hia-native selected, the existing optimize entry delegates original request-header admission to prompt_request_admission and complete candidate/graph portfolio execution to prompt_portfolio_selection through the real typed borrowed-buffer bridge. The typed owner transports original identities and graph pairs, validates returned frames and records, and constructs the original receipt and digest. The original default validation, ordering and selection branch remains. portfolio_step_native is retained only under test plus hia-oracle-components, rather than being the current production selection path. Existing factor-graph validation and receipt construction remain in Rust. This authority-free computation introduces no writer, configured-product qualification, activation or release claim."
     },
     {
       "operation": "calculate_local_shadow",
@@ -39,16 +73,46 @@
       "sourcePath": "codex-rs/hepta-prompt-optimizer/src/local_shadow.rs",
       "state": "source_implemented_not_product_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-prompt-optimizer/src/local_shadow_tests.rs",
+        "codex-rs/hepta-prompt-optimizer/src/local_shadow_native_tests.rs",
+        "codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs",
+        "hia/tests/test_prompt_local_shadow_abi.py",
+        "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_tests.rs",
+        "hia/tests/test_prompt_local_shadow_encoding_abi.py"
+      ],
       "sourcePathExists": true,
       "designOperation": "calculate_local_shadow",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_native.rs",
+          "symbol": "calculate"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/prompt_local_shadow.rs",
+          "symbol": "prompt_local_shadow"
+        },
+        {
+          "path": "hia/prompt_local_shadow.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/prompt_local_shadow_encoding.rs",
+          "symbol": "prompt_local_shadow_encoding"
+        },
+        {
+          "path": "hia/prompt_local_shadow_encoding.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "With hia-native selected, the existing public calculate_local_shadow entry executes complete ordered input validation, pair completeness, Conflict/Requires decisions and all greedy marginal rounds in prompt_local_shadow.hepta. The original 127-factor, 16-selected, 512-pair, 512-hard-constraint and 1000000-token domains remain; u64 costs and limits and every i64 gain bit pattern are retained. HIA preserves canonical candidate order, selected-peer order for each checked addition, gain/cost/ID tie breaking and the original first-error sequence. Typed Rust checks full source echo, original-domain consistency, selected-index uniqueness, accounting, every supplied candidate/constraint/pair witness and winner/stop constraints before constructing a proposal from original objects. It does not sort, choose an alternative or use a host selection fallback. All four canonical digest byte streams are encoded by prompt_local_shadow_encoding.hepta through the existing digest helpers and independent typed inverse validation. Digest32Builder retains the original hashing operations and exact domains. The default implementation preserves the original Rust encoding. The complete original default implementation, types, tests and historical Git identity are retained as the differential oracle. The existing Intelligence lane_f_shadow_vertical integration test calls this public API; no configured Agentd runtime call is claimed for this separate LocalShadow path. No persistence, authority, activation or whole-owner qualification is introduced."
     }
   ],
   "repositoryControlledGaps": [
     "Bind every operation to an authenticated consumer callsite and owner store.",
-    "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
+    "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary.",
+    "Migrate remaining Rust-only prompt policy, canonical encoding and typed construction paths, and prove configured product composition and exact target execution under the original gates before changing claim flags."
   ],
   "externalEvidenceGates": [
     "independent semantic review",
@@ -67,5 +131,65 @@
   },
   "sourceRoot": [
     "codex-rs/hepta-prompt-optimizer"
+  ],
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "5f3eada9e7e51494187d451a13f0a648dec097c7",
+    "tree": "65dfa235e6546522ef74f3e1dcbf9018433d14eb"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/Cargo.toml",
+    "codex-rs/hepta-intelligence/Cargo.toml",
+    "codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs",
+    "codex-rs/hepta-prompt-optimizer",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding.rs",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_inverse.rs",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_tests.rs",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_transport.rs",
+    "codex-rs/utils/hia-native/Cargo.toml",
+    "codex-rs/utils/hia-native/build.rs",
+    "codex-rs/utils/hia-native/src/borrowed.rs",
+    "codex-rs/utils/hia-native/src/lib.rs",
+    "codex-rs/utils/hia-native/src/prompt_local_shadow.rs",
+    "codex-rs/utils/hia-native/src/prompt_local_shadow_encoding.rs",
+    "codex-rs/utils/hia-native/src/prompt_portfolio_selection.rs",
+    "codex-rs/utils/hia-native/src/prompt_portfolio_step.rs",
+    "codex-rs/utils/hia-native/src/prompt_request_admission.rs",
+    "hia/BUILD.bazel",
+    "hia/joint_module_roles.json",
+    "hia/oracles/prompt_local_shadow_encoding",
+    "hia/prompt_local_shadow.buffer_contract.json",
+    "hia/prompt_local_shadow.hepta",
+    "hia/prompt_local_shadow_encoding.buffer_contract.json",
+    "hia/prompt_local_shadow_encoding.hepta",
+    "hia/prompt_portfolio_selection.buffer_contract.json",
+    "hia/prompt_portfolio_selection.hepta",
+    "hia/prompt_portfolio_step.buffer_contract.json",
+    "hia/prompt_portfolio_step.hepta",
+    "hia/prompt_request_admission.buffer_contract.json",
+    "hia/prompt_request_admission.hepta",
+    "hia/tests/fixtures/prompt_local_shadow",
+    "hia/tests/fixtures/prompt_portfolio_step/fixed.rs.txt",
+    "hia/tests/fixtures/prompt_portfolio_step/optimizer.rs.txt",
+    "hia/tests/intuition_request_admission_cases.py",
+    "hia/tests/intuition_request_admission_dependencies.py",
+    "hia/tests/intuition_request_admission_oracle.py",
+    "hia/tests/prompt_local_shadow_cases.py",
+    "hia/tests/prompt_local_shadow_encoding_cases.py",
+    "hia/tests/prompt_local_shadow_encoding_dependencies.py",
+    "hia/tests/prompt_local_shadow_encoding_dependency_custody.py",
+    "hia/tests/prompt_local_shadow_encoding_oracle.py",
+    "hia/tests/prompt_local_shadow_protocol.py",
+    "hia/tests/prompt_local_shadow_repo.py",
+    "hia/tests/prompt_portfolio_step_oracle.py",
+    "hia/tests/test_prompt_local_shadow_abi.py",
+    "hia/tests/test_prompt_local_shadow_encoding_abi.py",
+    "hia/tests/test_prompt_portfolio_selection_abi.py",
+    "hia/tests/test_prompt_portfolio_step_abi.py",
+    "hia/tests/test_prompt_request_admission_abi.py",
+    "hia/toolchain.json",
+    "hia/validate.py"
   ]
 }

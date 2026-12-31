@@ -4,6 +4,7 @@ use std::num::NonZeroUsize;
 use std::pin::Pin;
 use std::sync::Arc;
 use std::sync::OnceLock;
+use std::sync::Weak;
 use std::sync::atomic::AtomicBool;
 
 use crate::attestation::app_server_attestation_provider;
@@ -158,6 +159,9 @@ fn reject_removed_permission_profile(request: &JSONRPCRequest) -> Result<(), JSO
 }
 
 pub(crate) struct MessageProcessor {
+    objective_thread_manager: Weak<ThreadManager>,
+    objective_memory_input_host: Option<codex_extension_api::ObjectiveMemoryInputHostV1>,
+    objective_turn_enforcing: bool,
     outgoing: Arc<OutgoingMessageSender>,
     models_refresh_worker: ModelsRefreshWorker,
     turn_cost_worker: Option<TurnCostWorker>,
@@ -178,6 +182,7 @@ pub(crate) struct MessageProcessor {
     marketplace_processor: MarketplaceRequestProcessor,
     mcp_processor: McpRequestProcessor,
     plugin_processor: PluginRequestProcessor,
+    effective_plugin_change_worker: crate::effective_plugin_change::EffectivePluginChangeWorker,
     project_processor: ProjectRequestProcessor,
     remote_control_processor: RemoteControlRequestProcessor,
     search_processor: SearchRequestProcessor,
@@ -317,6 +322,12 @@ impl MessageProcessor {
             hepta,
         } = args;
         let hepta = hepta.validated();
+        let objective_memory_input_host = hepta.objective_memory_input_host.clone();
+        let objective_turn_enforcing = hepta.objective_turn_required
+            && state_db.is_some()
+            && config
+                .features
+                .enabled(codex_features::Feature::HeptaGovernance);
         let thread_state_manager = ThreadStateManager::new();
         // The thread store is intentionally process-scoped. Config reloads can
         // affect per-thread behavior, but they must not move newly started,
@@ -428,7 +439,7 @@ impl MessageProcessor {
             thread_manager.clone(),
             analytics_events_client.clone(),
         );
-        let on_effective_plugins_changed =
+        let (effective_plugin_change_worker, on_effective_plugins_changed) =
             crate::effective_plugin_change::effective_plugins_changed_callback(
                 auth_manager.clone(),
                 Arc::clone(&thread_manager),
@@ -604,6 +615,9 @@ impl MessageProcessor {
         );
 
         Self {
+            objective_thread_manager: Arc::downgrade(&thread_manager),
+            objective_memory_input_host,
+            objective_turn_enforcing,
             outgoing,
             models_refresh_worker,
             turn_cost_worker,
@@ -624,6 +638,7 @@ impl MessageProcessor {
             marketplace_processor,
             mcp_processor,
             plugin_processor,
+            effective_plugin_change_worker,
             project_processor,
             remote_control_processor,
             search_processor,
@@ -636,7 +651,20 @@ impl MessageProcessor {
         }
     }
 
+    pub(crate) fn bind_objective_turn_host(
+        &self,
+        host: &crate::AppServerObjectiveTurnHostV1,
+    ) -> Result<crate::objective_turn::RuntimeLease, codex_extension_api::ModelProviderPolicyError>
+    {
+        host.bind(
+            self.objective_thread_manager.clone(),
+            self.objective_memory_input_host.as_ref(),
+            self.objective_turn_enforcing,
+        )
+    }
+
     pub(crate) fn clear_runtime_references(&self) {
+        self.effective_plugin_change_worker.stop();
         self.account_processor.clear_external_auth();
         self.apps_processor.shutdown();
         self.models_refresh_worker.shutdown();
@@ -816,6 +844,7 @@ impl MessageProcessor {
     }
 
     pub(crate) async fn drain_background_tasks(&self) {
+        self.effective_plugin_change_worker.shutdown().await;
         self.models_refresh_worker.shutdown();
         if let Some(worker) = &self.turn_cost_worker {
             worker.shutdown();
@@ -827,8 +856,10 @@ impl MessageProcessor {
         self.account_processor.cancel_active_login().await;
     }
 
-    pub(crate) async fn clear_all_thread_listeners(&self) {
-        self.thread_processor.clear_all_thread_listeners().await;
+    pub(crate) async fn clear_all_thread_listeners(
+        &self,
+    ) -> std::result::Result<(), tokio::sync::watch::error::RecvError> {
+        self.thread_processor.clear_all_thread_listeners().await
     }
 
     pub(crate) async fn shutdown_threads(&self) {

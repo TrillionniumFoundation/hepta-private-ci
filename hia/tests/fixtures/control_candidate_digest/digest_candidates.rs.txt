@@ -1,0 +1,22 @@
+fn digest_candidates(candidates: &[PlanCandidateV1]) -> Digest32 {
+    let mut normalized = candidates.to_vec();
+    normalized.sort_by(|left, right| left.candidate_id.cmp(&right.candidate_id));
+    let mut bytes = Vec::new();
+    bytes.extend_from_slice(b"hepta.control.plan-candidate-set.v1");
+    push_len(&mut bytes, normalized.len());
+    for mut candidate in normalized {
+        push_id(&mut bytes, &candidate.candidate_id);
+        push_id(&mut bytes, &candidate.operation_id);
+        push_digest(&mut bytes, candidate.plan_digest);
+        candidate.required_owner_ids.sort();
+        push_ids(&mut bytes, &candidate.required_owner_ids);
+        candidate.final_payload_digests.sort();
+        push_len(&mut bytes, candidate.final_payload_digests.len());
+        for payload in candidate.final_payload_digests {
+            push_digest(&mut bytes, payload);
+        }
+        candidate.resource_costs.sort();
+        push_axis_values(&mut bytes, &candidate.resource_costs);
+    }
+    Digest32::of_bytes(&bytes)
+}

@@ -181,7 +181,7 @@ impl StoreFiles {
         let active = self.active.as_mut().ok_or(PlannerStoreError::Poisoned)?;
         active.seek(SeekFrom::End(0))?;
         active.write_all(frame)?;
-        active.sync_all()?;
+        crate::durable_io::sync_all(active)?;
         Ok(())
     }
 
@@ -204,7 +204,7 @@ impl StoreFiles {
         atomic_create(&path, tail)?;
         let active = self.active.as_ref().ok_or(PlannerStoreError::Poisoned)?;
         active.set_len(u64::try_from(end).map_err(|_| PlannerStoreError::LimitExceeded)?)?;
-        active.sync_all()?;
+        crate::durable_io::sync_all(active)?;
         #[cfg(unix)]
         sync_directory(&self.root)?;
         Ok(Some(digest))
@@ -335,7 +335,7 @@ fn atomic_replace(path: &Path, bytes: &[u8]) -> Result<(), PlannerStoreError> {
     }
     let mut file = open_options().create_new(true).open(&temporary)?;
     file.write_all(bytes)?;
-    file.sync_all()?;
+    crate::durable_io::sync_all(&file)?;
     drop(file);
     publish_replacement(&temporary, path)?;
     Ok(())
@@ -351,7 +351,7 @@ fn publish_replacement(temporary: &Path, path: &Path) -> Result<(), PlannerStore
 
 #[cfg(unix)]
 fn sync_directory(path: &Path) -> Result<(), PlannerStoreError> {
-    File::open(path)?.sync_all()?;
+    crate::durable_io::sync_all(&File::open(path)?)?;
     Ok(())
 }
 

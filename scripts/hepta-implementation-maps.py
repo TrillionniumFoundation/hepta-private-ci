@@ -21,6 +21,7 @@ from pathlib import Path
 
 from hepta_module_source_roots import _path as checked_source_path
 from hepta_module_source_roots import resolve_source_roots
+from hepta_module_status_facts import validate_module_status_facts
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -547,7 +548,7 @@ def map_for(module: dict, source_base: dict, lanes: dict):
         "technicalGuide": module["technicalDocument"],
         "declaredRoots": roots,
         "resolvedRoots": resolve_source_roots(ROOT, module),
-        "sourceRootPresent": all((ROOT / x).exists() for x in roots),
+        "sourceRootPresent": any((ROOT / x).exists() for x in roots),
         "productionImplementation": False,
         "productCallerState": "not_composed",
         "productionWriterState": "not_established",
@@ -564,7 +565,7 @@ def map_for(module: dict, source_base: dict, lanes: dict):
         "claimBoundary": {
             # Navigation cannot prove a closed public API or executable tests.
             "nativeSourceMappingComplete": False,
-            "sourceRootPresent": all((ROOT / x).exists() for x in roots),
+            "sourceRootPresent": any((ROOT / x).exists() for x in roots),
             "productionImplementation": False,
             "productExecutionProved": False,
             "independentAcceptance": False,
@@ -651,7 +652,9 @@ def migrate_map(row: dict, module: dict, lanes: dict, source_base: dict) -> dict
     v3 keeps every legacy field for compatibility while adding one stable
     operation vocabulary and top-level status/claim fields.
     """
-    if validate_claim_types(row):
+    execution_claimed = validate_claim_types(row)
+    validate_module_status_facts(module, row)
+    if execution_claimed:
         # Rebinding navigation cannot transfer old executable evidence to new code.
         verify_source_identity(
             row, resolve_source_roots(ROOT, module), current_source_base()
@@ -715,7 +718,7 @@ def migrate_map(row: dict, module: dict, lanes: dict, source_base: dict) -> dict
             "technicalGuide": row.get("technicalGuide", module["technicalDocument"]),
             "declaredRoots": declared,
             "resolvedRoots": resolve_source_roots(ROOT, module),
-            "sourceRootPresent": all((ROOT / x).exists() for x in declared),
+            "sourceRootPresent": any((ROOT / x).exists() for x in declared),
             "productionImplementation": bool(
                 row.get("productionImplementation", False)
             ),
@@ -1056,6 +1059,17 @@ def plasticity_current_state_projection(row: dict) -> dict:
     }
 
 
+def write_if_changed(path: Path, text: str, *, encoding: str | None = None) -> bool:
+    try:
+        with path.open("r", encoding=encoding, newline="") as stream:
+            unchanged = stream.read() == text
+    except (FileNotFoundError, UnicodeDecodeError):
+        unchanged = False
+    if not unchanged:
+        path.write_text(text, encoding=encoding)
+    return not unchanged
+
+
 def sync_plasticity_status() -> None:
     map_path = ROOT / "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json"
     doc_path = ROOT / "docs/modules/learning.plasticity/CURRENT_IMPLEMENTATION.md"
@@ -1072,8 +1086,9 @@ def sync_plasticity_status() -> None:
                 "learning.plasticity current implementation is missing Status matrix"
             )
         text = text.replace(marker, "\n" + expected + "\n" + marker, 1)
-    doc_path.write_text(text, encoding="utf-8")
-    (ROOT / "docs/modules/learning.plasticity/CURRENT_STATE.json").write_text(
+    write_if_changed(doc_path, text, encoding="utf-8")
+    write_if_changed(
+        ROOT / "docs/modules/learning.plasticity/CURRENT_STATE.json",
         json.dumps(
             plasticity_current_state_projection(row),
             indent=2,
@@ -1354,6 +1369,7 @@ def verify(
         try:
             row = load(f"docs/modules/{mid}/IMPLEMENTATION_MAP.json")
             validate_claim_types(row)
+            validate_module_status_facts(module, row)
             validate_closed_world_bindings(row)
             if (
                 row.get("schema") != "hepta.module-implementation-map.v3"

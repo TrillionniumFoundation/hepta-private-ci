@@ -1,15 +1,21 @@
 //! Invoke existing native consumer types. Auxiliary value/uncertainty rows are
 //! explicit numeric qualification fixtures, never learned/calibrated policy.
-use crate::{
-    EventStemDriver,
-    wire::{Q24, Result, require},
-};
-use codex_hepta_infer_core::{
-    SharedStemQ24BufferV1, StemAccessContextV1, StemFeatureRefV1, StemHeadBindingV1,
-    stem_encoder_pipeline_digest_v1, stem_feature_vector_digest_v1,
-};
-use codex_hepta_neuron::{CellHeadV1, SharedEncoderOwnerV1, canonical_cell_head_digest_v1};
-use codex_hepta_types::{AuthorityPosture, Digest32, StableId};
+use crate::EventStemDriver;
+use crate::wire::Q24;
+use crate::wire::Result;
+use crate::wire::require;
+use codex_hepta_infer_core::SharedStemQ24BufferV1;
+use codex_hepta_infer_core::StemAccessContextV1;
+use codex_hepta_infer_core::StemFeatureRefV1;
+use codex_hepta_infer_core::StemHeadBindingV1;
+use codex_hepta_infer_core::stem_encoder_pipeline_digest_v1;
+use codex_hepta_infer_core::stem_feature_vector_digest_v1;
+use codex_hepta_neuron::CellHeadV1;
+use codex_hepta_neuron::SharedEncoderOwnerV1;
+use codex_hepta_neuron::canonical_cell_head_digest_v1;
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
 use serde::Serialize;
 
 #[derive(Serialize)]

@@ -369,13 +369,13 @@ impl Decoder<'_> {
     }
 
     fn byte(&mut self) -> Result<u8> {
-        Ok(self.take(1)?[0])
+        Ok(self.take(/*length*/ 1)?[0])
     }
     fn number(&mut self) -> Result<u64> {
-        Ok(u64::from_be_bytes(self.take(8)?.try_into()?))
+        Ok(u64::from_be_bytes(self.take(/*length*/ 8)?.try_into()?))
     }
     fn digest(&mut self) -> Result<Digest32> {
-        Ok(Digest32::from_array(self.take(32)?.try_into()?))
+        Ok(Digest32::from_array(self.take(/*length*/ 32)?.try_into()?))
     }
 
     fn string(&mut self) -> Result<String> {

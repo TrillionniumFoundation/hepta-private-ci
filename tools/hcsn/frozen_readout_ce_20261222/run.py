@@ -192,6 +192,8 @@ def postprocess(head, endpoint, protocol, trace, blobs, decoder, saved_fit, bag)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", type=Path, required=True,
+                        help="Restored original RAW_RESULTS.zip outside the source tree")
     parser.add_argument("--out", type=Path, default=HERE)
     args = parser.parse_args()
     ensure(not any((args.out / name).exists() for name in OUTPUTS), "use a fresh output directory")
@@ -207,7 +209,7 @@ def main():
     spec = importlib.util.spec_from_file_location("frozen_readout_decoder", parent / "run.py")
     decoder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(decoder)
-    archive_bytes = (HERE.parent / "reflected_comparison_20261221/RAW_RESULTS.zip").read_bytes()
+    archive_bytes = args.archive.read_bytes()
     ensure(sha(archive_bytes) == protocol["archive_sha256"], "archive identity mismatch")
     with zipfile.ZipFile(io.BytesIO(archive_bytes)) as archive:
         blobs = {role: archive.read(name) for role, name in prior_protocol["members"].items()}

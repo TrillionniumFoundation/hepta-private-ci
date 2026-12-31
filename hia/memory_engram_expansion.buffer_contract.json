@@ -1,0 +1,72 @@
+{
+  "schema": "codex.hia.memory-engram-expansion-buffer-contract.v1",
+  "semantic_reference_revision": "aa76d309903ba14918963855d06795622dceeb3d",
+  "semantic_reference_tree": "9a58ec5ea74241a344ed69bfdf6b00328b11d722",
+  "original_source_manifest": "hia/tests/fixtures/memory_engram_expansion/manifest.json",
+  "source_bytes": 13846,
+  "source_sha256": "e70ce6224528eec951b48690f0400cd9b33ebbb6e3f02f5b09199486af7f3421",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "maximum_nodes": 4096,
+  "maximum_synapses": 32768,
+  "request": {
+    "header_bytes": 64,
+    "header_words": [
+      "schema=1",
+      "node_count<=4096",
+      "synapse_count<=32768",
+      "hops<=255",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0"
+    ],
+    "distance_row_bytes": 8,
+    "distance_rows": "node_count little-endian u64 values, each 0..255; 255 is unreachable.",
+    "synapse_row_bytes": 16,
+    "synapse_row_words": [
+      "source_u16 | target_u16<<16 | relation_u3<<32",
+      "complete signed i64 weight bit pattern"
+    ],
+    "endpoint_domain": "Both endpoint indices are below node_count. Packed bits 35..63 are zero.",
+    "extent": "Exactly 64 + 8*node_count + 16*synapse_count bytes.",
+    "workspace": "Exactly zero bytes."
+  },
+  "reply": {
+    "header_echo_bytes": 64,
+    "distance_row_bytes": 8,
+    "distance_rows": "One resulting distance in 0..255 per original node, in the same order.",
+    "extent": "64 + 8*node_count",
+    "tail": "Every byte after the returned extent remains untouched."
+  },
+  "returns": {
+    "invalid": 4294967295,
+    "short": 4294967294,
+    "written": "64 + 8*node_count",
+    "precedence": "Complete input/workspace extent, schema, reserved fields, distance rows and endpoint preflight precede output capacity. Invalid and short never write."
+  },
+  "relations": {
+    "0": "Associative",
+    "1": "Temporal",
+    "2": "Causal",
+    "3": "Procedural",
+    "4": "Predictive",
+    "5": "Supports",
+    "6": "Inhibitory",
+    "7": "Contradicts"
+  },
+  "semantic_order": "Keep finite input distances. If every node is finite, return immediately. For hops 0..hops, scan all original edges in order, skipping only weight == 0. Propagate source at this hop to unreachable target with hop+1; then propagate in reverse only for Associative or Contradicts. Stop after a hop with no writes. Zero-drive supported nodes remain seeds. Duplicate and self edges retain the private original behavior.",
+  "numeric_domain": "Complete signed i64 weight bit patterns; private expand accepts all u8 hops and distances. Existing public policy still rejects graph hops above 2 and retains its original snapshot validations.",
+  "transport_capacity": {
+    "original_per_buffer_cap": 1048576,
+    "maximum_source_bytes": 557120,
+    "maximum_output_bytes": 32832,
+    "workspace_bytes": 0,
+    "source_formula": "64 + 8*4096 + 16*32768",
+    "output_formula": "64 + 8*4096"
+  },
+  "host_scope": "Typed framing and full reply consistency checks (exact extent/header, u8 distance range, preservation of every finite input including all seeds, bounded newly reached distances, and no changes with zero hops/nonzero edges/seeds) precede atomic distance publication. No host graph traversal or Rust fallback.",
+  "caller_scope": "Only IndexedSnapshot::expand, reached by settle_engram_with_path_order after original snapshot, cue, candidate-union, index and policy validation. Agentd execute_owner_observation reaches this path through Memory recall_generated_with_engram and Retrieval recall_with_engram. HIA owns ordered bounded graph expansion. Rust retains seed construction, recurrence, resource accounting, receipt/digest construction, identity validation and all effect owners. No whole owner migration or target deployment is established.",
+  "error_mapping": "Native transport refusal or malformed replies map to existing EngramErrorV1::Arithmetic.",
+  "historical_qualification_transferred": false,
+  "external_effects": "None; input and workspace are never modified."
+}

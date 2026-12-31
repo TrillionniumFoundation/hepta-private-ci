@@ -100,6 +100,7 @@ impl From<CalibratedError> for QualifiedCalibratedError {
 /// Canonical identity of the current-generation policy profile. The digest is
 /// stable over exact model/scorer lineage, frozen qualification data, thresholds
 /// and risk routing semantics.
+#[cfg(not(feature = "hia-native"))]
 pub fn canonical_policy_profile_digest_v1(
     profile: &CanonicalPolicyProfileV1,
 ) -> Result<Digest32, QualifiedCalibratedError> {
@@ -134,6 +135,14 @@ pub fn canonical_policy_profile_digest_v1(
     bytes.extend_from_slice(&profile.maximum_in_domain_score.raw().to_be_bytes());
     bytes.push(risk_rule_code(profile.risk_rule));
     Ok(Digest32::of_bytes(&bytes))
+}
+
+#[cfg(feature = "hia-native")]
+pub fn canonical_policy_profile_digest_v1(
+    profile: &CanonicalPolicyProfileV1,
+) -> Result<Digest32, QualifiedCalibratedError> {
+    validate_profile_shape(profile)?;
+    Ok(crate::profile_encoding_native::profile_digest(profile))
 }
 
 /// Payload signed by the legal-set generator. It binds the exact state and the
@@ -210,12 +219,26 @@ pub fn decide_calibrated_v3(
         effective.risk_class = RiskClass::High;
     }
     let mut receipt = decide_calibrated_v2(effective)?;
-    let mut bytes = b"hepta.intuition.calibrated-decision.v3\0".to_vec();
-    bytes.extend_from_slice(original_request_digest.as_array());
-    bytes.extend_from_slice(profile_digest.as_array());
-    bytes.extend_from_slice(receipt.receipt_digest.as_array());
-    bytes.push(u8::from(force_slow_path));
-    receipt.receipt_digest = Digest32::of_bytes(&bytes);
+    receipt.receipt_digest = {
+        #[cfg(feature = "hia-native")]
+        {
+            crate::calibrated::encoding_native::receipt_v3(
+                original_request_digest,
+                profile_digest,
+                receipt.receipt_digest,
+                force_slow_path,
+            )
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let mut bytes = b"hepta.intuition.calibrated-decision.v3\0".to_vec();
+            bytes.extend_from_slice(original_request_digest.as_array());
+            bytes.extend_from_slice(profile_digest.as_array());
+            bytes.extend_from_slice(receipt.receipt_digest.as_array());
+            bytes.push(u8::from(force_slow_path));
+            Digest32::of_bytes(&bytes)
+        }
+    };
     Ok(receipt)
 }
 
@@ -308,6 +331,7 @@ const fn risk_requires_slow_path(rule: CanonicalRiskRuleV1, risk: RiskClass) -> 
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 const fn risk_rule_code(rule: CanonicalRiskRuleV1) -> u8 {
     match rule {
         CanonicalRiskRuleV1::HighOnlySlowPath => 0,

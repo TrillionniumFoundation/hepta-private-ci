@@ -349,7 +349,10 @@ async fn run_compact_task_inner_impl(
                     continue;
                 } else {
                     sess.track_turn_codex_error(turn_context.as_ref(), &e);
-                    let event = EventMsg::Error(e.to_error_event(/*message_prefix*/ None));
+                    let message_prefix =
+                        matches!(compaction_metadata.trigger(), CompactionTrigger::Manual)
+                            .then(|| "Error running local compact task".to_string());
+                    let event = EventMsg::Error(e.to_error_event(message_prefix));
                     sess.send_event(&turn_context, event).await;
                     return Err(e);
                 }

@@ -1,0 +1,59 @@
+pub const MAX_COMPACTION_SEMANTIC_PAYLOAD_BYTES_V2: usize = 64 * 1024 * 1024;
+pub const MAX_COMPACTION_SOURCE_METADATA_BYTES_V2: usize = 128 * 1024 * 1024;
+pub const MAX_COMPACTION_RECEIPTS_AND_PROOF_BYTES_V2: usize = 128 * 1024 * 1024;
+pub const MAX_COMPACTION_ARCHIVE_BYTES_V2: usize = 64 * 1024 * 1024;
+pub const MAX_COMPACTION_DURABLE_TRANSACTION_BYTES_V2: usize = 320 * 1024 * 1024;
+pub const MAX_COMPACTION_TRANSIENT_MEMORY_BYTES_V2: usize = 448 * 1024 * 1024;
+
+/// Separate capacity domains. Passing the pure kernel payload ceiling does not
+/// imply that metadata, proof/archive encoding, one SQLite transaction or peak
+/// process memory is within its own limit.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct CompactionCapacityUsageV2 {
+    pub semantic_payload_bytes: usize,
+    pub source_metadata_bytes: usize,
+    pub receipts_and_proof_bytes: usize,
+    pub archive_bytes: usize,
+    pub durable_transaction_bytes: usize,
+    pub transient_memory_bytes: usize,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, thiserror::Error)]
+pub enum CompactionCapacityViolationV2 {
+    #[error("semantic payload capacity exceeded")]
+    SemanticPayload,
+    #[error("source metadata capacity exceeded")]
+    SourceMetadata,
+    #[error("receipt/proof capacity exceeded")]
+    ReceiptsAndProof,
+    #[error("archive capacity exceeded")]
+    Archive,
+    #[error("durable transaction capacity exceeded")]
+    DurableTransaction,
+    #[error("transient memory capacity exceeded")]
+    TransientMemory,
+}
+
+impl CompactionCapacityUsageV2 {
+    pub fn validate(self) -> Result<(), CompactionCapacityViolationV2> {
+        if self.semantic_payload_bytes > MAX_COMPACTION_SEMANTIC_PAYLOAD_BYTES_V2 {
+            return Err(CompactionCapacityViolationV2::SemanticPayload);
+        }
+        if self.source_metadata_bytes > MAX_COMPACTION_SOURCE_METADATA_BYTES_V2 {
+            return Err(CompactionCapacityViolationV2::SourceMetadata);
+        }
+        if self.receipts_and_proof_bytes > MAX_COMPACTION_RECEIPTS_AND_PROOF_BYTES_V2 {
+            return Err(CompactionCapacityViolationV2::ReceiptsAndProof);
+        }
+        if self.archive_bytes > MAX_COMPACTION_ARCHIVE_BYTES_V2 {
+            return Err(CompactionCapacityViolationV2::Archive);
+        }
+        if self.durable_transaction_bytes > MAX_COMPACTION_DURABLE_TRANSACTION_BYTES_V2 {
+            return Err(CompactionCapacityViolationV2::DurableTransaction);
+        }
+        if self.transient_memory_bytes > MAX_COMPACTION_TRANSIENT_MEMORY_BYTES_V2 {
+            return Err(CompactionCapacityViolationV2::TransientMemory);
+        }
+        Ok(())
+    }
+}

@@ -11,7 +11,9 @@ permissions:
 
 concurrency:
   group: hepta-architecture-convergence-${{ github.event.pull_request.head.ref || github.ref_name }}
-  cancel-in-progress: true
+  # Preserve an active full integration run while new commits accumulate.
+  # Other branches continue to cancel superseded qualification runs.
+  cancel-in-progress: ${{ (github.event.pull_request.head.ref || github.ref_name) != 'source/hia-product-integration-7b2979' && (github.event.pull_request.head.ref || github.ref_name) != 'rewrite/hia-native' }}
 
 env:
   SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -38,6 +40,34 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 1
           persist-credentials: false
+      - name: Freeze pull-request base from the exact event merge
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT_MERGE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hepta-command-records"
+          identity_log="$RUNNER_TEMP/hepta-command-records/event-merge-identity.txt"
+          printf 'evidence_type=diagnostic_only\nsource_sha=%s\npr_declared_base_sha=%s\nevent_merge_sha=%s\n' \
+            "$SOURCE_SHA" "$BASE_SHA" "$EVENT_MERGE_SHA" > "$identity_log"
+          [[ "$EVENT_MERGE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          event_json="$(gh api "repos/$REPO/git/commits/$EVENT_MERGE_SHA")"
+          test "$(jq -er '.sha' <<<"$event_json")" = "$EVENT_MERGE_SHA"
+          mapfile -t event_parents < <(jq -r '.parents[].sha' <<<"$event_json")
+          if ! test "${#event_parents[@]}" -eq 2 || ! test "${event_parents[1]}" = "$SOURCE_SHA"; then
+            echo "::error title=Architecture event merge identity mismatch::Expected exactly two event merge parents ending at the frozen source"
+            exit 1
+          fi
+          [[ "${event_parents[0]}" =~ ^[0-9a-f]{40}$ ]]
+          printf 'event_base_sha=%s\nevent_source_sha=%s\n' \
+            "${event_parents[0]}" "${event_parents[1]}" >> "$identity_log"
+          # Freeze the base of the immutable event merge before history fetch.
+          # The subsequent live-ref parent and deterministic-tree checks remain.
+          printf 'BASE_SHA=%s\n' "${event_parents[0]}" >> "$GITHUB_ENV"
       - name: Fetch exact qualification history
         env:
           GH_TOKEN: ${{ github.token }}
@@ -49,62 +79,37 @@ jobs:
             args+=(--commit "$BASE_SHA")
           fi
           python3 scripts/hepta_ci_history.py "${args[@]}"
+      - name: Prospective merge identity regressions
+        env:
+          TESTED_SHA: ${{ env.SOURCE_SHA }}
+          HEPTA_CI_LANE: source-head
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hepta-command-records"
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/prospective-merge-tests.json" --minimum-tests 1 -- python3 -m unittest -v scripts.tests.test_hepta_ci_merge
       - name: Verify GitHub prospective merge ref matches this exact candidate
+        id: merge_identity
         if: matrix.lane == 'base-merge'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          EVENT_MERGE_SHA: ${{ github.sha }}
         shell: bash
         run: |
           set -euo pipefail
-          test -n "$PR_NUMBER"
-          # Record the exact event identity before any network call: even
-          # stale/missing GitHub merge refs must leave a non-authorizing
-          # diagnostic artifact instead of an opaque exit 1 / empty upload.
-          mkdir -p "$RUNNER_TEMP/hepta-command-records"
-          identity_log="$RUNNER_TEMP/hepta-command-records/prospective-merge-identity.txt"
-          printf 'evidence_type=diagnostic_only\npr_number=%s\nsource_sha=%s\nbase_sha=%s\n' \
-            "$PR_NUMBER" "$SOURCE_SHA" "$BASE_SHA" > "$identity_log"
-          ref_json="$(gh api "repos/$REPO/git/ref/pull/$PR_NUMBER/merge")"
-          actual_sha="$(jq -er '.object.sha' <<<"$ref_json")"
-          commit_json="$(gh api "repos/$REPO/git/commits/$actual_sha")"
-          mapfile -t parents < <(jq -r '.parents[].sha' <<<"$commit_json")
-          printf 'actual_merge_sha=%s\nactual_parent_count=%s\n' \
-            "$actual_sha" "${#parents[@]}" >> "$identity_log"
-          if ! test "${#parents[@]}" -eq 2; then
-            echo "::error title=Architecture merge-ref parent mismatch::Expected exactly 2 parents; found ${#parents[@]} for $actual_sha"
-            exit 1
-          fi
-          printf 'actual_base_sha=%s\nactual_source_sha=%s\n' \
-            "${parents[0]}" "${parents[1]}" >> "$identity_log"
-          if ! test "${parents[0]}" = "$BASE_SHA"; then
-            echo "::error title=Architecture base SHA drift::Frozen event base $BASE_SHA differs from live GitHub merge base ${parents[0]}; reject this event and requalify the new exact base"
-            exit 1
-          fi
-          if ! test "${parents[1]}" = "$SOURCE_SHA"; then
-            echo "::error title=Architecture source SHA drift::Frozen event source $SOURCE_SHA differs from live GitHub merge source ${parents[1]}; reject this event and requalify the new exact source"
-            exit 1
-          fi
-          actual_tree="$(jq -er '.tree.sha' <<<"$commit_json")"
-          if ! expected_tree="$(git merge-tree --write-tree "$BASE_SHA" "$SOURCE_SHA")"; then
-            echo "::error title=Architecture merge tree computation failed::Cannot construct the frozen source/base merge; keep this gate failed"
-            exit 1
-          fi
-          printf 'actual_tree=%s\nexpected_tree=%s\n' "$actual_tree" "$expected_tree" >> "$identity_log"
-          if ! test "$actual_tree" = "$expected_tree"; then
-            echo "::error title=Architecture merge tree mismatch::GitHub merge tree is not the deterministic frozen source/base merge; keep this gate failed"
-            exit 1
-          fi
-          printf 'exact_merge_identity_match=true\n' >> "$identity_log"
-          printf 'GITHUB_PROSPECTIVE_MERGE_SHA=%s\n' "$actual_sha" >> "$GITHUB_ENV"
-          printf 'GITHUB_PROSPECTIVE_MERGE_TREE=%s\n' "$actual_tree" >> "$GITHUB_ENV"
+          python3 scripts/hepta_ci_merge.py --repository "$REPO" --pr-number "$PR_NUMBER" \
+            --source "$SOURCE_SHA" --event-base "$BASE_SHA" --base-ref "$BASE_REF" \
+            --event-merge "$EVENT_MERGE_SHA" \
+            --record "$RUNNER_TEMP/hepta-command-records/prospective-merge-identity.json" \
+            --github-env "$GITHUB_ENV" --github-output "$GITHUB_OUTPUT"
       - name: Construct the canonical prospective merge
         id: synthetic
         if: matrix.lane == 'base-merge'
         uses: ./.github/actions/hepta-synthetic-merge
         with:
-          base-sha: ${{ env.BASE_SHA }}
+          base-sha: ${{ steps.merge_identity.outputs.base_sha }}
           source-sha: ${{ env.SOURCE_SHA }}
           pr-number: ${{ github.event.pull_request.number }}
           author-name: Hepta Docs CI
@@ -114,9 +119,13 @@ jobs:
         env:
           CANDIDATE: ${{ steps.synthetic.outputs.sha || env.SOURCE_SHA }}
           LANE: ${{ matrix.lane }}
+          EXPECTED_TREE: ${{ steps.merge_identity.outputs.expected_tree }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          if [ "$LANE" = "base-merge" ]; then
+            test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          fi
           git diff --check
           printf 'TESTED_SHA=%s\n' "$CANDIDATE" >> "$GITHUB_ENV"
           printf 'HEPTA_CI_LANE=%s\n' "$LANE" >> "$GITHUB_ENV"
@@ -133,7 +142,7 @@ jobs:
       - name: Select affected architecture boundaries
         id: scope
         env:
-          FULL_SCOPE: ${{ github.event_name != 'pull_request' }}
+          FULL_SCOPE: ${{ github.event_name != 'pull_request' || env.HEPTA_CI_BASE_REFRESHED == 'true' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -311,7 +320,7 @@ jobs:
 
   required:
     name: Architecture required
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     needs: qualification
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 5

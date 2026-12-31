@@ -12,6 +12,7 @@ mod state;
 mod terminal;
 mod terminal_observation;
 
+pub use codex_hepta_contracts::GovernanceMode;
 pub use install::install;
 pub use install::install_with_mode;
 pub use install::install_with_terminal_observations_v1;

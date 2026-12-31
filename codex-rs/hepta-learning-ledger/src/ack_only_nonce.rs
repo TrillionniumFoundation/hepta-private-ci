@@ -8,7 +8,6 @@
 #[cfg(unix)]
 use std::fs;
 use std::fs::File;
-use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
 
@@ -68,8 +67,7 @@ impl AckOnlyGrantNonceJournalV1 {
             {
                 return Err(AckOnlyRecoveryError::NonceStoreUnavailable);
             }
-            directory
-                .sync_all()
+            crate::durable_io::sync_all(&directory)
                 .map_err(|_| AckOnlyRecoveryError::NonceStoreUnavailable)?;
             Ok(Self {
                 directory,
@@ -80,8 +78,7 @@ impl AckOnlyGrantNonceJournalV1 {
         {
             let directory = codex_utils_path::open_existing_private_state_directory(path)
                 .map_err(|_| AckOnlyRecoveryError::NonceStoreUnavailable)?;
-            directory
-                .sync_all()
+            crate::durable_io::sync_all(&directory)
                 .map_err(|_| AckOnlyRecoveryError::NonceStoreUnavailable)?;
             Ok(Self {
                 directory,
@@ -217,9 +214,9 @@ impl AckOnlyGrantNonceJournalV1 {
     fn persist_one(&self, mut file: File, data: &[u8]) -> Result<(), AckOnlyRecoveryError> {
         // Every partial reservation is permanent HOLD. Even if sync fails,
         // no filename is removed or rewritten by this component.
-        file.write_all(data)
-            .and_then(|_| file.sync_all())
-            .and_then(|_| self.directory.sync_all())
+        crate::durable_io::write_all(&mut file, data)
+            .and_then(|()| crate::durable_io::sync_all(&file))
+            .and_then(|()| crate::durable_io::sync_all(&self.directory))
             .map_err(|_| AckOnlyRecoveryError::NonceStoreUnavailable)
     }
 

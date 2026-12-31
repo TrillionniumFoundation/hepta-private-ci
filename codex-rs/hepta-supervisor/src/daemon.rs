@@ -1347,7 +1347,7 @@ impl SingleInstanceLock {
         file.set_len(0)?;
         file.seek(SeekFrom::Start(0))?;
         writeln!(file, "{}", std::process::id())?;
-        file.sync_all()?;
+        crate::durability::sync_descriptor(&file)?;
         Ok(Self { file })
     }
 }

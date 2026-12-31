@@ -10,9 +10,16 @@ name = "codex_hepta_kg"
 path = "src/lib.rs"
 doctest = false
 
+[features]
+hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/knowledge-query-rules"]
+
 [lints]
 workspace = true
 
 [dependencies]
 codex-hepta-prompt-registry = { path = "../hepta-prompt-registry" }
 codex-hepta-types = { path = "../hepta-types" }
+codex-utils-hia-native = { workspace = true, optional = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

@@ -8,6 +8,8 @@
 // Retain the historical module path as well as explicit root exports.
 pub mod calibrated;
 mod production;
+#[cfg(feature = "hia-native")]
+mod profile_encoding_native;
 mod qualified;
 mod runtime_commitment;
 
@@ -266,3 +268,7 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "profile_encoding_tests.rs"]
+mod profile_encoding_tests;

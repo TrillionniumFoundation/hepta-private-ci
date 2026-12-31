@@ -1,0 +1,82 @@
+{
+  "abi": "borrowed-buffers-u32-v1",
+  "input": {
+    "header": "three little-endian u64: protocol=1, profile, original UTF-8 byte length",
+    "payload": "first min(original length, 128) bytes; exact extent 24 + min(length,128)",
+    "profile_order": [
+      "Stable",
+      "Module",
+      "Namespaced",
+      "Execution",
+      "Schema",
+      "Normalization",
+      "Receipt",
+      "Artifact"
+    ]
+  },
+  "mutation": "source and workspace unchanged; write only the first 32 output bytes on a domain decision; rejected framing or capacity leaves all output unchanged",
+  "output": {
+    "bytes": 32,
+    "status": {
+      "0": "valid",
+      "1": "Empty",
+      "2": "TooLarge { actual: original length, maximum: 128 }",
+      "3": "Nul",
+      "4": "InvalidCharacter",
+      "5": "NonCanonical"
+    },
+    "words": [
+      "protocol=1",
+      "profile echo",
+      "status",
+      "original length echo"
+    ]
+  },
+  "outside_scope": [
+    "IdProfileV1::from_id lookup",
+    "monotonic Generation, Revision and LogicalSequence",
+    "authority postures",
+    "UTF-8 decoding: public Rust source is already str"
+  ],
+  "priority": [
+    "source framing",
+    "output capacity",
+    "Empty",
+    "TooLarge",
+    "Nul",
+    "original profile grammar order"
+  ],
+  "return": {
+    "32": "complete domain decision",
+    "4294967294": "valid source frame but output capacity below 32",
+    "4294967295": "invalid protocol, profile or exact source extent"
+  },
+  "schema": "codex.hia.types-identity-buffer-contract.v1",
+  "scope": [
+    "validate_id_profile_raw and existing public callers",
+    "8 profile grammars with original error precedence"
+  ],
+  "source_authorities": {
+    "bounded": {
+      "blob": "5b8afd7be362d5383283d03b785b57b6128fa28d",
+      "bytes": 3413,
+      "fixture": "hia/tests/fixtures/types_identity_bounded_original.rs.gz",
+      "fixture_sha256": "2d26ca3fc73ec20253fee06077429cc19852c41737eb97189dd2782f0ef69d0c",
+      "path": "codex-rs/hepta-types/src/bounded.rs",
+      "revision": "610b531379edd499c81a93ba0e5365e55a668bb2",
+      "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9"
+    },
+    "identity": {
+      "blob": "5dd1c69efc956909c17662932ce08daf973c178c",
+      "bytes": 13353,
+      "fixture": "hia/tests/fixtures/types_identity_identity_original.rs.gz",
+      "fixture_sha256": "b56b5a821a8ea134985fab210b6501482471799dba010755a5a6d3454ac2df0b",
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "revision": "610b531379edd499c81a93ba0e5365e55a668bb2",
+      "sha256": "b3a20bdfa31e21380c29b3061a77c9aa552fa0d4ac8a1f7b5f51f2854d31cc9d"
+    }
+  },
+  "source_bytes": 19111,
+  "source_sha256": "294c2773b1ae2eec06bec17c16418327a013f05d7245dcf8fbd4676b034da0ab",
+  "symbol": "codex_hia_types_identity"
+}

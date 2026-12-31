@@ -50,6 +50,9 @@ jobs:
       - name: Verify V8 range selection regressions
         run: python3 -B -m unittest discover -s .github/scripts -p 'test_v8_canary_changes.py' -v
 
+      - name: Verify V8 action-cache identity regressions
+        run: python3 -B -m unittest discover -s .github/scripts -p 'test_v8_action_cache.py' -v
+
       - name: Detect V8 canary changes
         id: changes
         env:
@@ -77,7 +80,9 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build:
-    timeout-minutes: 30
+    # Cold V8 builds use the upstream source-build budget:
+    # https://github.com/denoland/rusty_v8/blob/v150.4.0/.github/workflows/ci.yml
+    timeout-minutes: 180
     name: Build ${{ matrix.variant }} ${{ matrix.target }}
     needs: metadata
     # Metadata always runs; only relevant changes pay for the large matrix.
@@ -94,84 +99,84 @@ jobs:
       matrix:
         include:
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64
             sandbox: false
             target: x86_64-unknown-linux-gnu
             v8_cpu: x64
             variant: release
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64
             sandbox: true
             target: x86_64-unknown-linux-gnu
             v8_cpu: x64
             variant: ptrcomp-sandbox
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64
             sandbox: false
             target: aarch64-unknown-linux-gnu
             v8_cpu: arm64
             variant: release
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64
             sandbox: true
             target: aarch64-unknown-linux-gnu
             v8_cpu: arm64
             variant: ptrcomp-sandbox
           - runner: macos-15-intel
-            bazel_config: ci-macos
+            bazel_config: ci-macos-native
             platform: macos_amd64
             sandbox: false
             target: x86_64-apple-darwin
             v8_cpu: x64
             variant: release
           - runner: macos-15-intel
-            bazel_config: ci-macos
+            bazel_config: ci-macos-native
             platform: macos_amd64
             sandbox: true
             target: x86_64-apple-darwin
             v8_cpu: x64
             variant: ptrcomp-sandbox
           - runner: macos-15
-            bazel_config: ci-macos
+            bazel_config: ci-macos-native
             platform: macos_arm64
             sandbox: false
             target: aarch64-apple-darwin
             v8_cpu: arm64
             variant: release
           - runner: macos-15
-            bazel_config: ci-macos
+            bazel_config: ci-macos-native
             platform: macos_arm64
             sandbox: true
             target: aarch64-apple-darwin
             v8_cpu: arm64
             variant: ptrcomp-sandbox
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64_musl
             sandbox: false
             target: x86_64-unknown-linux-musl
             v8_cpu: x64
             variant: release
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64_musl
             sandbox: true
             target: x86_64-unknown-linux-musl
             v8_cpu: x64
             variant: ptrcomp-sandbox
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64_musl
             sandbox: false
             target: aarch64-unknown-linux-musl
             v8_cpu: arm64
             variant: release
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64_musl
             sandbox: true
             target: aarch64-unknown-linux-musl
@@ -209,8 +214,54 @@ jobs:
           fi
           echo "CARGO_1_95=${cargo_bin}" >> "${GITHUB_ENV}"
 
+      - name: Select native V8 snapshot generator
+        env:
+          TARGET: ${{ matrix.target }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${TARGET}:$(uname -s):$(uname -m)" in
+            x86_64-unknown-linux-gnu:Linux:x86_64|aarch64-unknown-linux-gnu:Linux:aarch64)
+              getconf GNU_LIBC_VERSION
+              echo "V8_MKSNAPSHOT_CONFIG=v8-native-mksnapshot" >> "$GITHUB_ENV"
+              ;;
+            x86_64-apple-darwin:Darwin:x86_64|aarch64-apple-darwin:Darwin:arm64)
+              echo "V8_MKSNAPSHOT_CONFIG=v8-native-mksnapshot" >> "$GITHUB_ENV"
+              ;;
+            x86_64-unknown-linux-musl:Linux:x86_64|aarch64-unknown-linux-musl:Linux:aarch64)
+              # The host uses glibc; retain the exec-configured generator.
+              echo "V8_MKSNAPSHOT_CONFIG=" >> "$GITHUB_ENV"
+              ;;
+            *)
+              echo "V8 canary target does not match this native runner." >&2
+              exit 1
+              ;;
+          esac
+
+      - name: Bind V8 action-cache inputs
+        id: v8_cache_identity
+        env:
+          V8_CACHE_MATRIX: ${{ toJSON(matrix) }}
+        run: python3 .github/scripts/v8_action_cache.py prepare
+
+      - name: Restore V8 action cache for these exact inputs
+        id: v8_cache_restore
+        uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ steps.v8_cache_identity.outputs.cache_path }}
+          key: ${{ steps.v8_cache_identity.outputs.key }}
+          restore-keys: ${{ steps.v8_cache_identity.outputs.restore_prefix }}
+
+      - name: Admit restored V8 compilation inputs
+        id: v8_cache_admit
+        env:
+          V8_CACHE_MATRIX: ${{ toJSON(matrix) }}
+          V8_CACHE_MATCHED_KEY: ${{ steps.v8_cache_restore.outputs.cache-matched-key }}
+        run: python3 .github/scripts/v8_action_cache.py admit
+
       - name: Build Bazel V8 release pair
         env:
+          V8_ACTION_CACHE: ${{ steps.v8_cache_identity.outputs.cache_path }}
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
           PLATFORM: ${{ matrix.platform }}
           SANDBOX: ${{ matrix.sandbox }}
@@ -238,12 +289,16 @@ jobs:
           if [[ "${SANDBOX}" != "true" ]]; then
             bazel_args+=(--config=v8-release-compat)
           fi
+          if [[ -n "${V8_MKSNAPSHOT_CONFIG}" ]]; then
+            bazel_args+=("--config=${V8_MKSNAPSHOT_CONFIG}")
+          fi
 
           run_v8_bazel() {
             ./.github/scripts/run_bazel_with_buildbuddy.py \
               --noexperimental_remote_repo_contents_cache \
               "${bazel_args[@]}" \
-              "--config=${{ matrix.bazel_config }}"
+              "--config=${{ matrix.bazel_config }}" \
+              "--disk_cache=${V8_ACTION_CACHE}"
           }
 
           set +e
@@ -262,6 +317,21 @@ jobs:
             --noexperimental_remote_repo_contents_cache \
             shutdown || true
           run_v8_bazel
+
+      - name: Verify V8 cache inputs before saving
+        id: v8_cache_check
+        if: always() && steps.v8_cache_admit.outcome == 'success'
+        env:
+          V8_CACHE_MATRIX: ${{ toJSON(matrix) }}
+        run: python3 .github/scripts/v8_action_cache.py check
+
+      - name: Save V8 action cache after this attempt
+        if: always() && steps.v8_cache_check.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ steps.v8_cache_identity.outputs.cache_path }}
+          key: ${{ steps.v8_cache_restore.outputs.cache-primary-key }}
 
       - name: Stage release pair
         env:
@@ -287,10 +357,14 @@ jobs:
           else
             stage_args+=(--bazel-config v8-release-compat)
           fi
+          if [[ -n "${V8_MKSNAPSHOT_CONFIG}" ]]; then
+            stage_args+=(--bazel-config "${V8_MKSNAPSHOT_CONFIG}")
+          fi
 
           python3 .github/scripts/rusty_v8_bazel.py stage-release-pair "${stage_args[@]}"
 
       - name: Smoke test staged artifact with Cargo
+        timeout-minutes: 30
         env:
           SANDBOX: ${{ matrix.sandbox }}
           TARGET: ${{ matrix.target }}
@@ -315,7 +389,8 @@ jobs:
             exit 1
           fi
 
-          cargo_args=(test -p codex-v8-poc)
+          # Select the staged artifact variant independently of product defaults.
+          cargo_args=(test -p codex-v8-poc --no-default-features)
           if [[ "${SANDBOX}" == "true" ]]; then
             cargo_args+=(--features sandbox)
           fi
@@ -342,7 +417,7 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build-windows-source:
-    timeout-minutes: 30
+    timeout-minutes: 180
     name: Build ptrcomp-sandbox ${{ matrix.target }} from source
     needs: metadata
     if: ${{ needs.metadata.outputs.windows_source_required == 'true' }}
@@ -358,7 +433,15 @@ jobs:
           - runner: windows-2025
             target: aarch64-pc-windows-msvc
 
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: "true"
     steps:
+      - name: Enable Git long paths before checkout
+        shell: pwsh
+        run: git config --global core.longpaths true
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
           persist-credentials: false
@@ -445,7 +528,7 @@ jobs:
           V8_FROM_SOURCE: "1"
         shell: bash
         working-directory: upstream-rusty-v8
-        run: cargo +1.91.0 build --locked --release --target "${TARGET}" --features v8_enable_sandbox
+        run: cargo +1.91.0 build --locked --release --target "${TARGET}" --features v8_enable_sandbox --verbose --verbose
 
       - name: Stage upstream sandbox release pair
         env:
@@ -460,6 +543,7 @@ jobs:
             --sandbox
 
       - name: Smoke link staged artifact with Cargo
+        timeout-minutes: 30
         env:
           TARGET: ${{ matrix.target }}
         shell: bash

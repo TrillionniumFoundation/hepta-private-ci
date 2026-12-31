@@ -1,0 +1,11 @@
+impl PlanningEvaluationDispositionV1 {
+    const fn tag(self) -> u8 {
+        match self {
+            Self::InfeasibleExplicitAbstain => 0,
+            Self::UniqueParetoRecommendation => 1,
+            Self::ParetoSetRequiresSlowPath => 2,
+            Self::ScalarizedRecommendation => 3,
+            Self::ScalarizationTieRequiresSlowPath => 4,
+        }
+    }
+}

@@ -279,7 +279,9 @@ pub(super) async fn ensure_listener_task_running(
         ..
     } = listener_task_context;
     let outgoing_for_task = Arc::clone(&outgoing);
-    tokio::spawn(async move {
+    let listener_task_owner = thread_state_manager.clone();
+    let rejected_thread_state = Arc::clone(&thread_state);
+    let listener = async move {
         loop {
             tokio::select! {
                 biased;
@@ -416,7 +418,17 @@ pub(super) async fn ensure_listener_task_running(
             thread_state_manager.unregister_listener_command_tx(conversation_id);
             thread_state.clear_listener();
         }
-    });
+    };
+    if !listener_task_owner.spawn_listener_task(listener) {
+        let mut state = rejected_thread_state.lock().await;
+        if state.listener_generation == listener_generation {
+            listener_task_owner.unregister_listener_command_tx(conversation_id);
+            state.clear_listener();
+        }
+        return Err(invalid_request(format!(
+            "thread {conversation_id} is closing; retry after the thread is closed"
+        )));
+    }
     Ok(())
 }
 
@@ -446,7 +458,8 @@ pub(super) async fn unload_thread_without_subscribers(
         .await;
     thread_state_manager.remove_thread_state(thread_id).await;
 
-    tokio::spawn(async move {
+    let pending_after_shutdown = Arc::clone(&pending_thread_unloads);
+    let unload = async move {
         match wait_for_thread_shutdown(&thread).await {
             ThreadShutdownResult::Complete => {
                 // A delayed unload can finish after thread/revert replaces this runtime under
@@ -480,7 +493,10 @@ pub(super) async fn unload_thread_without_subscribers(
                 warn!("thread {thread_id} shutdown timed out; leaving thread loaded");
             }
         }
-    });
+    };
+    if !thread_state_manager.spawn_listener_task(unload) {
+        pending_after_shutdown.lock().await.remove(&thread_id);
+    }
 }
 
 #[allow(clippy::too_many_arguments)]

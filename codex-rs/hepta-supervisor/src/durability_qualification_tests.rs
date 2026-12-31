@@ -1,3 +1,4 @@
+use std::error::Error;
 use std::io::ErrorKind;
 use std::time::Duration;
 
@@ -27,14 +28,14 @@ use crate::restart_journal::RESTART_JOURNAL_FILE;
 use crate::signed_intent::read_intent;
 use crate::signed_intent::write_intent;
 
-fn agent() -> AgentId {
-    AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("fixed AgentId")
+fn agent() -> Result<AgentId, Box<dyn Error>> {
+    Ok(AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")?)
 }
 
-fn intent(status: SignedIntentStatus) -> SignedSupervisorIntent {
-    SignedSupervisorIntent::new(
+fn intent(status: SignedIntentStatus) -> Result<SignedSupervisorIntent, Box<dyn Error>> {
+    Ok(SignedSupervisorIntent::new(
         Sha256Digest::for_bytes(b"durability-grant"),
-        agent().to_string(),
+        agent()?.to_string(),
         H7H89ProductionTransition::Upgrade,
         "release-v1",
         "release-v2",
@@ -42,13 +43,14 @@ fn intent(status: SignedIntentStatus) -> SignedSupervisorIntent {
         2,
         3,
         status,
-    )
-    .expect("intent")
+    )?)
 }
 
-fn transaction(phase: ReleaseTransactionPhase) -> DurableReleaseTransaction {
-    DurableReleaseTransaction::new(
-        agent().to_string(),
+fn transaction(
+    phase: ReleaseTransactionPhase,
+) -> Result<DurableReleaseTransaction, Box<dyn Error>> {
+    Ok(DurableReleaseTransaction::new(
+        agent()?.to_string(),
         ReleaseTransactionKind::Upgrade,
         "release-v1",
         "release-v2",
@@ -57,34 +59,30 @@ fn transaction(phase: ReleaseTransactionPhase) -> DurableReleaseTransaction {
         None,
         1,
         2,
-    )
-    .expect("transaction")
-    .with_authority(Sha256Digest::for_bytes(b"durability-grant"), 3)
-    .expect("authority")
-    .with_phase(phase)
-    .expect("phase")
+    )?
+    .with_authority(Sha256Digest::for_bytes(b"durability-grant"), 3)?
+    .with_phase(phase)?)
 }
 
-fn lease() -> ProcessLease {
-    ProcessLease {
+fn lease() -> Result<ProcessLease, Box<dyn Error>> {
+    Ok(ProcessLease {
         schema_version: PROCESS_LEASE_SCHEMA_VERSION,
-        agent_id: agent(),
+        agent_id: agent()?,
         spawn_generation: 1,
-        release_id: ReleaseId::parse("release-v1").expect("release"),
-        identity: ProcessIdentity::new(55, "durability-process").expect("identity"),
-    }
+        release_id: ReleaseId::parse("release-v1")?,
+        identity: ProcessIdentity::new(55, "durability-process")?,
+    })
 }
 
 #[test]
-fn disk_full_and_fsync_fail_before_signed_intent_publication() {
+fn disk_full_and_fsync_fail_before_signed_intent_publication() -> Result<(), Box<dyn Error>> {
     for (point, kind) in [
         ("signed_intent.file_write", ErrorKind::StorageFull),
         ("signed_intent.file_sync", ErrorKind::Other),
     ] {
         let dir = tempfile::tempdir().expect("temporary directory");
-        let result = with_qualification_fault(point, kind, || {
-            write_intent(dir.path(), &intent(SignedIntentStatus::Prepared))
-        });
+        let prepared = intent(SignedIntentStatus::Prepared)?;
+        let result = with_qualification_fault(point, kind, || write_intent(dir.path(), &prepared));
         assert!(result.is_err(), "{point} must fail");
         assert!(
             read_intent(dir.path())
@@ -101,12 +99,14 @@ fn disk_full_and_fsync_fail_before_signed_intent_publication() {
                     .ends_with(".tmp"))
         );
     }
+    Ok(())
 }
 
 #[test]
-fn rename_failure_preserves_predecessor_and_directory_sync_is_ambiguous_but_valid() {
+fn rename_failure_preserves_predecessor_and_directory_sync_is_ambiguous_but_valid()
+-> Result<(), Box<dyn Error>> {
     let dir = tempfile::tempdir().expect("temporary directory");
-    let prepared = intent(SignedIntentStatus::Prepared);
+    let prepared = intent(SignedIntentStatus::Prepared)?;
     write_intent(dir.path(), &prepared).expect("write predecessor");
     let queued = prepared
         .with_status(SignedIntentStatus::Queued)
@@ -129,12 +129,14 @@ fn rename_failure_preserves_predecessor_and_directory_sync_is_ambiguous_but_vali
         read_intent(dir.path()).expect("read valid head"),
         Some(queued)
     );
+    Ok(())
 }
 
 #[test]
-fn release_transaction_and_restart_record_never_report_success_without_durability() {
+fn release_transaction_and_restart_record_never_report_success_without_durability()
+-> Result<(), Box<dyn Error>> {
     let transaction_dir = tempfile::tempdir().expect("temporary transaction directory");
-    let prepared = transaction(ReleaseTransactionPhase::Prepared);
+    let prepared = transaction(ReleaseTransactionPhase::Prepared)?;
     write_release_transaction(transaction_dir.path(), &prepared).expect("write predecessor");
     let draining = prepared
         .with_phase(ReleaseTransactionPhase::Draining)
@@ -200,17 +202,19 @@ fn release_transaction_and_restart_record_never_report_success_without_durabilit
             .count(),
         1
     );
+    Ok(())
 }
 
 #[test]
-fn release_transaction_write_failures_preserve_predecessor_and_remove_staging() {
+fn release_transaction_write_failures_preserve_predecessor_and_remove_staging()
+-> Result<(), Box<dyn Error>> {
     for (point, kind) in [
         ("release_transaction.file_write", ErrorKind::StorageFull),
         ("release_transaction.file_sync", ErrorKind::Other),
         ("release_transaction.rename", ErrorKind::Other),
     ] {
         let dir = tempfile::tempdir().expect("temporary transaction directory");
-        let prepared = transaction(ReleaseTransactionPhase::Prepared);
+        let prepared = transaction(ReleaseTransactionPhase::Prepared)?;
         write_release_transaction(dir.path(), &prepared).expect("write predecessor");
         let draining = prepared
             .with_phase(ReleaseTransactionPhase::Draining)
@@ -230,10 +234,11 @@ fn release_transaction_write_failures_preserve_predecessor_and_remove_staging() 
             1
         );
     }
+    Ok(())
 }
 
 #[test]
-fn lease_write_hard_link_and_directory_sync_faults_are_fail_closed() {
+fn lease_write_hard_link_and_directory_sync_faults_are_fail_closed() -> Result<(), Box<dyn Error>> {
     for point in [
         "process_lease.file_write",
         "process_lease.file_sync",
@@ -245,17 +250,20 @@ fn lease_write_hard_link_and_directory_sync_faults_are_fail_closed() {
         } else {
             ErrorKind::Other
         };
-        let result = with_qualification_fault(point, kind, || write_lease(dir.path(), &lease()));
+        let prepared = lease()?;
+        let result = with_qualification_fault(point, kind, || write_lease(dir.path(), &prepared));
         assert!(result.is_err(), "{point} must fail");
         assert!(read_lease(dir.path()).expect("read failed lease").is_none());
     }
 
     let dir = tempfile::tempdir().expect("temporary directory");
+    let prepared = lease()?;
     let result = with_qualification_fault("process_lease.directory_sync", ErrorKind::Other, || {
-        write_lease(dir.path(), &lease())
+        write_lease(dir.path(), &prepared)
     });
     assert!(result.is_err());
     assert!(read_lease(dir.path()).expect("read linked lease").is_some());
+    Ok(())
 }
 
 #[test]

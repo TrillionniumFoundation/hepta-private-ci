@@ -1,0 +1,29 @@
+fn push_production_disposition(
+    bytes: &mut Vec<u8>,
+    disposition: &ProductionDispositionV1,
+) -> Result<(), ProductionPolicyError> {
+    match disposition {
+        ProductionDispositionV1::Selected(candidate_id) => {
+            bytes.push(0);
+            push_id(bytes, candidate_id)?;
+        }
+        ProductionDispositionV1::SlowPath(reason) => {
+            bytes.push(1);
+            bytes.push(match reason {
+                ProductionSlowPathReasonV1::RequestHighRisk => 0,
+                ProductionSlowPathReasonV1::ProfileRiskRule => 1,
+                ProductionSlowPathReasonV1::OutOfDistribution => 2,
+                ProductionSlowPathReasonV1::LowConfidence => 3,
+                ProductionSlowPathReasonV1::Unsupported => 4,
+            });
+        }
+        ProductionDispositionV1::Abstained(reason) => {
+            bytes.push(2);
+            bytes.push(match reason {
+                AbstentionReasonV1::NoLegalCandidate => 0,
+                AbstentionReasonV1::RandomizedAbstain => 1,
+            });
+        }
+    }
+    Ok(())
+}

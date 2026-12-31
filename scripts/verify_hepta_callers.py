@@ -483,6 +483,7 @@ def _verify_boundary(
     boundary: Boundary,
     source_index: dict[str, str],
     ignored_fragments: tuple[str, ...],
+    field_cache: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     definition = root / boundary.definition_path
     if not definition.is_file():
@@ -499,11 +500,15 @@ def _verify_boundary(
     else:
         call_pattern = re.compile(boundary.call_pattern)
     try:
-        fields = (
-            authority_fields(source_index, boundary.receiver_type)
-            if boundary.receiver_type
-            else {}
-        )
+        fields = {}
+        if boundary.receiver_type:
+            if field_cache is None:
+                fields = authority_fields(source_index, boundary.receiver_type)
+            elif boundary.receiver_type in field_cache:
+                fields = field_cache[boundary.receiver_type]
+            else:
+                fields = authority_fields(source_index, boundary.receiver_type)
+                field_cache[boundary.receiver_type] = fields
     except UnresolvedTypedReceiver as error:
         raise VerificationFailure(f"{boundary.identifier}: {error}") from error
     observed: set[str] = set()
@@ -606,8 +611,9 @@ def verify(root: Path = ROOT, manifest_path: Path | None = None) -> dict[str, An
         source_index[source_path.relative_to(root).as_posix()] = _strip_cfg_test_items(
             code
         )
+    field_cache: dict[str, Any] = {}
     results = [
-        _verify_boundary(root, boundary, source_index, ignored)
+        _verify_boundary(root, boundary, source_index, ignored, field_cache)
         for boundary in boundaries
     ]
     protected = _verify_protected_files(root, data)

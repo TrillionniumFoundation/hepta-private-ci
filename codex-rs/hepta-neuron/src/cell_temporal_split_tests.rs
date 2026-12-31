@@ -215,7 +215,7 @@ fn actual_source_clock_must_leave_room_for_a_tick_and_its_deadline() {
             time,
         ));
         source.last = input;
-        let before = checked(std::fs::read(source.fixture.0.join("source")));
+        let before = journal_bytes(&mut source.journal);
         if time == u64::MAX - 1 {
             assert!(matches!(
                 source.prepare(children()),
@@ -236,24 +236,18 @@ fn actual_source_clock_must_leave_room_for_a_tick_and_its_deadline() {
             next.deadline_micros = u64::MAX;
             let encoder = RawEncoder::default();
             let mut model = Echo::default();
-            let journal_before = checked(std::fs::read(fixture.0.join("children")));
+            let journal_before = journal_bytes(run.journal_for_test());
             assert!(matches!(
                 run.step(&encoder, &mut model, next.clone(), || time),
                 Err(CellExecutionError::StateTransitionRejected)
             ));
             assert_eq!((encoder.0.borrow().len(), model.0), (0, 0));
-            assert_eq!(
-                checked(std::fs::read(fixture.0.join("children"))),
-                journal_before
-            );
+            assert_eq!(journal_bytes(run.journal_for_test()), journal_before);
             next.monotonic_micros = time + 1;
             checked(run.step(&encoder, &mut model, next, || time + 1));
             assert_eq!(model.0, 1);
         }
-        assert_eq!(
-            checked(std::fs::read(source.fixture.0.join("source"))),
-            before
-        );
+        assert_eq!(journal_bytes(&mut source.journal), before);
     }
     let source = Source::at_generation(u64::MAX);
     assert!(matches!(
@@ -264,7 +258,7 @@ fn actual_source_clock_must_leave_room_for_a_tick_and_its_deadline() {
 
 #[test]
 fn exact_genesis_preserves_reachable_low_bits_and_population_cold_successors() {
-    let source = Source::new();
+    let mut source = Source::new();
     let original = checked(source.journal.snapshot(&source.spec.scope));
     let parent = original
         .checkpoint
@@ -277,8 +271,8 @@ fn exact_genesis_preserves_reachable_low_bits_and_population_cold_successors() {
         .collect();
     assert_eq!(q24_roundtrip, vec![0; 4]);
     assert_ne!(q24_roundtrip, parent.trace_q61());
-    let source_bytes = checked(std::fs::read(source.fixture.0.join("source")));
-    let source_witness = checked(std::fs::read(source.fixture.0.join("witness")));
+    let source_bytes = journal_bytes(&mut source.journal);
+    let source_witness = checked(source.journal.witness.snapshot_bytes());
     let children = children();
     let specs: Vec<_> = children.iter().map(|c| c.partition.clone()).collect();
     let genesis = checked(source.prepare(children.clone()));
@@ -420,12 +414,9 @@ fn exact_genesis_preserves_reachable_low_bits_and_population_cold_successors() {
         checked(source.journal.snapshot(&source.spec.scope)),
         original
     );
+    assert_eq!(journal_bytes(&mut source.journal), source_bytes);
     assert_eq!(
-        checked(std::fs::read(source.fixture.0.join("source"))),
-        source_bytes
-    );
-    assert_eq!(
-        checked(std::fs::read(source.fixture.0.join("witness"))),
+        checked(source.journal.witness.snapshot_bytes()),
         source_witness
     );
 }

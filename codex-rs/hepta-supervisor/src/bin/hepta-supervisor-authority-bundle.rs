@@ -131,11 +131,22 @@ fn write_new_file(path: &Path, bytes: &[u8]) -> anyhow::Result<()> {
     let mut file = options.open(path)?;
     file.write_all(bytes)?;
     file.write_all(b"\n")?;
-    file.sync_all()?;
+    sync_descriptor(&file)?;
     drop(file);
     #[cfg(unix)]
-    std::fs::File::open(parent)?.sync_all()?;
+    sync_descriptor(&std::fs::File::open(parent)?)?;
     Ok(())
+}
+
+fn sync_descriptor(file: &std::fs::File) -> std::io::Result<()> {
+    #[cfg(feature = "hia-native")]
+    {
+        codex_utils_hia_native::fd_sync::sync_all(file)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        file.sync_all()
+    }
 }
 
 fn parse_epoch(value: std::ffi::OsString, label: &str) -> anyhow::Result<u64> {
