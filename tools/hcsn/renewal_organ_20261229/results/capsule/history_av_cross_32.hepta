@@ -1,0 +1,237 @@
+hia-asm.v1 hepta.hia.program.v8 av_cross_32
+exports(fast,slow,boundary,q12)
+fn fast(v0:u64,v1:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:u64,v1:u64)
+  v2:u64 = const() {"value":2}
+  v3:u64 = int.sub.checked(v2,v0)
+  v4:u64 = int.sub.checked(v2,v3)
+  v5:u64 = const() {"value":4294967296}
+  v6:u64 = int.sub.checked(v5,v1)
+  v7:u64 = int.sub.checked(v5,v6)
+  v8:u64 = const() {"value":3158040288}
+  v9:u64 = const() {"value":3027744797}
+  v10:u64 = const() {"value":2828703457}
+  v11:u64 = const() {"value":1}
+  v12:bool = compare.lt(v4,v11)
+  v13:bool = compare.lt(v4,v2)
+  v14:u64 = select(v13,v9,v10)
+  v15:u64 = select(v12,v8,v14)
+  v16:u64 = int.mul.checked(v7,v15)
+  v17:u64 = const() {"value":32}
+  v18:u64 = int.shr.checked(v16,v17)
+  v19:u64 = const() {"value":924354144}
+  v20:u64 = const() {"value":906127474}
+  v21:u64 = const() {"value":877738500}
+  v22:bool = compare.lt(v4,v11)
+  v23:bool = compare.lt(v4,v2)
+  v24:u64 = select(v23,v20,v21)
+  v25:u64 = select(v22,v19,v24)
+  v26:u64 = int.add.checked(v18,v25)
+  v27:u64 = const() {"value":4294967295}
+  v28:u64 = bit.and(v16,v27)
+  v29:u64 = const() {"value":2147483647}
+  v30:u64 = int.add.checked(v28,v29)
+  v31:u64 = bit.and(v26,v11)
+  v32:u64 = int.add.checked(v30,v31)
+  v33:u64 = int.shr.checked(v32,v17)
+  v34:u64 = int.add.checked(v26,v33)
+  ret(v34)
+end
+fn slow(v0:u64,v1:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:u64,v1:u64)
+  v2:u64 = const() {"value":2}
+  v3:u64 = int.sub.checked(v2,v0)
+  v4:u64 = int.sub.checked(v2,v3)
+  v5:u64 = const() {"value":4294967296}
+  v6:u64 = int.sub.checked(v5,v1)
+  v7:u64 = int.sub.checked(v5,v6)
+  v8:u64 = const() {"value":4164910195}
+  v9:u64 = const() {"value":4147398836}
+  v10:u64 = const() {"value":4119292365}
+  v11:u64 = const() {"value":1}
+  v12:bool = compare.lt(v4,v11)
+  v13:bool = compare.lt(v4,v2)
+  v14:u64 = select(v13,v9,v10)
+  v15:u64 = select(v12,v8,v14)
+  v16:u64 = int.mul.checked(v7,v15)
+  v17:u64 = const() {"value":32}
+  v18:u64 = int.shr.checked(v16,v17)
+  v19:u64 = const() {"value":105740139}
+  v20:u64 = const() {"value":105518830}
+  v21:u64 = const() {"value":105162964}
+  v22:bool = compare.lt(v4,v11)
+  v23:bool = compare.lt(v4,v2)
+  v24:u64 = select(v23,v20,v21)
+  v25:u64 = select(v22,v19,v24)
+  v26:u64 = int.add.checked(v18,v25)
+  v27:u64 = const() {"value":4294967295}
+  v28:u64 = bit.and(v16,v27)
+  v29:u64 = const() {"value":2147483647}
+  v30:u64 = int.add.checked(v28,v29)
+  v31:u64 = bit.and(v26,v11)
+  v32:u64 = int.add.checked(v30,v31)
+  v33:u64 = int.shr.checked(v32,v17)
+  v34:u64 = int.add.checked(v26,v33)
+  ret(v34)
+end
+fn boundary(v0:u64,v1:u64,v2:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:u64,v1:u64,v2:u64)
+  v3:u64 = const() {"value":2}
+  v4:u64 = int.sub.checked(v3,v0)
+  v5:u64 = int.sub.checked(v3,v4)
+  v6:u64 = const() {"value":4294967296}
+  v7:u64 = int.sub.checked(v6,v1)
+  v8:u64 = int.sub.checked(v6,v7)
+  v9:u64 = const() {"value":4136888521}
+  v10:u64 = const() {"value":1}
+  v11:bool = compare.lt(v5,v10)
+  v12:bool = compare.lt(v5,v3)
+  v13:u64 = select(v12,v9,v9)
+  v14:u64 = select(v11,v9,v13)
+  v15:u64 = int.mul.checked(v8,v14)
+  v16:u64 = int.sub.checked(v6,v2)
+  v17:u64 = int.sub.checked(v6,v16)
+  v18:u64 = const() {"value":4474570}
+  v19:u64 = const() {"value":7737460}
+  v20:u64 = const() {"value":12974477}
+  v21:bool = compare.lt(v5,v10)
+  v22:bool = compare.lt(v5,v3)
+  v23:u64 = select(v22,v19,v20)
+  v24:u64 = select(v21,v18,v23)
+  v25:u64 = int.mul.checked(v17,v24)
+  v26:u64 = int.add.checked(v15,v25)
+  v27:u64 = const() {"value":32}
+  v28:u64 = int.shr.checked(v26,v27)
+  v29:u64 = const() {"value":28474753}
+  v30:u64 = const() {"value":37774694}
+  v31:u64 = const() {"value":58014206}
+  v32:bool = compare.lt(v5,v10)
+  v33:bool = compare.lt(v5,v3)
+  v34:u64 = select(v33,v30,v31)
+  v35:u64 = select(v32,v29,v34)
+  v36:u64 = int.add.checked(v28,v35)
+  v37:u64 = const() {"value":4294967295}
+  v38:u64 = bit.and(v26,v37)
+  v39:u64 = const() {"value":2147483647}
+  v40:u64 = int.add.checked(v38,v39)
+  v41:u64 = bit.and(v36,v10)
+  v42:u64 = int.add.checked(v40,v41)
+  v43:u64 = int.shr.checked(v42,v27)
+  v44:u64 = int.add.checked(v36,v43)
+  ret(v44)
+end
+fn q12(v0:u64,v1:u64,v2:u64,v3:u64,v4:u64,v5:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:u64,v1:u64,v2:u64,v3:u64,v4:u64,v5:u64)
+  v6:u64 = const() {"value":4294967296}
+  v7:u64 = int.sub.checked(v6,v0)
+  v8:u64 = int.sub.checked(v6,v7)
+  v9:u64 = const() {"value":3}
+  v10:u64 = int.shl.checked(v8,v9)
+  v11:u64 = int.sub.checked(v6,v2)
+  v12:u64 = int.sub.checked(v6,v11)
+  v13:u64 = const() {"value":6}
+  v14:u64 = int.mul.checked(v12,v13)
+  v15:u64 = int.sub.checked(v6,v4)
+  v16:u64 = int.sub.checked(v6,v15)
+  v17:u64 = int.mul.checked(v16,v9)
+  v18:u64 = int.add.checked(v10,v14)
+  v19:u64 = int.add.checked(v18,v17)
+  v20:u64 = int.sub.checked(v6,v1)
+  v21:u64 = int.sub.checked(v6,v20)
+  v22:u64 = int.shl.checked(v21,v9)
+  v23:u64 = int.sub.checked(v6,v3)
+  v24:u64 = int.sub.checked(v6,v23)
+  v25:u64 = int.mul.checked(v24,v13)
+  v26:u64 = int.sub.checked(v6,v5)
+  v27:u64 = int.sub.checked(v6,v26)
+  v28:u64 = int.mul.checked(v27,v9)
+  v29:u64 = int.add.checked(v22,v25)
+  v30:u64 = int.add.checked(v29,v28)
+  v31:bool = compare.lt(v30,v19)
+  v32:u64 = select(v31,v19,v30)
+  v33:u64 = select(v31,v30,v19)
+  v34:u64 = int.sub.checked(v32,v33)
+  v35:u64 = const() {"value":21}
+  v36:u64 = int.shr.checked(v34,v35)
+  v37:u64 = const() {"value":2097151}
+  v38:u64 = bit.and(v34,v37)
+  v39:u64 = const() {"value":1048575}
+  v40:u64 = int.add.checked(v38,v39)
+  v41:u64 = const() {"value":1}
+  v42:u64 = bit.and(v36,v41)
+  v43:u64 = int.add.checked(v40,v42)
+  v44:u64 = int.shr.checked(v43,v35)
+  v45:u64 = int.add.checked(v36,v44)
+  v46:u64 = const() {"value":16384}
+  v47:bool = compare.lt(v45,v46)
+  v48:u64 = select(v47,v45,v46)
+  v49:u64 = int.sub.checked(v46,v48)
+  v50:u64 = int.add.checked(v46,v48)
+  v51:u64 = select(v31,v49,v50)
+  v52:u64 = const() {"value":1048602}
+  v53:u64 = int.add.checked(v34,v52)
+  v54:u64 = bit.and(v53,v37)
+  v55:u64 = const() {"value":44}
+  v56:bool = compare.lt(v54,v55)
+  branch v56 check(v54,v36,v45,v31) done(v51)
+block done(plain:u64)
+  ret(plain)
+block check(row:u64,col:u64,q:u64,sign:bool)
+  v57:u64 = const() {"value":163}
+  v58:u64 = int.mul.checked(col,v57)
+  v59:u64 = const() {"value":183}
+  v60:u64 = int.mul.checked(row,v59)
+  v61:u64 = int.add.checked(v58,v60)
+  v62:u64 = const() {"value":2}
+  v63:u64 = int.shr.checked(v61,v62)
+  v64:u64 = const() {"value":63}
+  v65:u64 = bit.and(v63,v64)
+  v66:u64 = const() {"value":72505424536367504}
+  v67:u64 = int.shr.checked(v66,v65)
+  v68:u64 = const() {"value":61}
+  v69:u64 = int.mul.checked(col,v68)
+  v70:u64 = const() {"value":207}
+  v71:u64 = int.mul.checked(row,v70)
+  v72:u64 = int.add.checked(v69,v71)
+  v73:u64 = const() {"value":3}
+  v74:u64 = int.shr.checked(v72,v73)
+  v75:u64 = bit.and(v74,v64)
+  v76:u64 = const() {"value":1764295631444055052}
+  v77:u64 = int.shr.checked(v76,v75)
+  v78:u64 = const() {"value":211}
+  v79:u64 = int.mul.checked(col,v78)
+  v80:u64 = const() {"value":27}
+  v81:u64 = int.mul.checked(row,v80)
+  v82:u64 = int.add.checked(v79,v81)
+  v83:u64 = const() {"value":4}
+  v84:u64 = int.shr.checked(v82,v83)
+  v85:u64 = bit.and(v84,v64)
+  v86:u64 = const() {"value":8190777577736560850}
+  v87:u64 = int.shr.checked(v86,v85)
+  v88:u64 = bit.xor(v77,v87)
+  v89:u64 = bit.xor(v67,v88)
+  v90:u64 = const() {"value":1}
+  v91:u64 = bit.and(v89,v90)
+  v92:u64 = const() {"value":0}
+  v93:bool = compare.eq(row,v92)
+  v94:u64 = const() {"value":8}
+  v95:bool = compare.eq(row,v94)
+  v96:bool = bool.or(v93,v95)
+  v97:u64 = const() {"value":9}
+  v98:bool = compare.eq(row,v97)
+  v99:u64 = const() {"value":13}
+  v100:bool = compare.lt(v99,row)
+  v101:bool = bool.or(v98,v100)
+  v102:bool = bool.or(v96,v101)
+  v103:u64 = select(v102,v91,v92)
+  v104:u64 = int.sub.checked(q,col)
+  v105:u64 = bit.xor(v104,v103)
+  v106:u64 = int.add.checked(col,v105)
+  v107:u64 = const() {"value":16384}
+  v108:bool = compare.lt(v106,v107)
+  v109:u64 = select(v108,v106,v107)
+  v110:u64 = int.sub.checked(v107,v109)
+  v111:u64 = int.add.checked(v107,v109)
+  v112:u64 = select(sign,v110,v111)
+  ret(v112)
+end
