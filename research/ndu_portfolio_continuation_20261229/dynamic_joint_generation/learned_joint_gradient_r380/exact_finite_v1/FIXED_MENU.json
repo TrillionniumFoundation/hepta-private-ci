@@ -1,0 +1,94 @@
+{
+  "schema": "ndu.learned-joint-adjoint.fixed-menu.v1",
+  "status": "SOURCE_ONLY_UNRUN",
+  "parameter_dimension": 9,
+  "parameters": [
+    "encoder",
+    "nominal_latent_and_lower_law",
+    "conditional_decoder_and_transition",
+    "event_cost",
+    "terminal_path",
+    "root_H_slope",
+    "lower_H_slope",
+    "continuation_discount",
+    "outside_risk_reward"
+  ],
+  "point": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "recursive_nodes": 3,
+  "terminal_nodes": 2,
+  "root_joint_components": 8,
+  "root_observable_outputs": 4,
+  "finite_event_edges": 12,
+  "expected_root_gradient": [
+    "20705/1572864",
+    "9771/524288",
+    "129147/16777216",
+    "-2399/131072",
+    "-7/4096",
+    "683/12288",
+    "891/65536",
+    "-2011/131072",
+    "1/128"
+  ],
+  "expected_values": {
+    "G0": "-5/2",
+    "G1": "-1/2",
+    "U0": "-1",
+    "U1": "-3/4",
+    "R": "-683/768"
+  },
+  "expected_value_adjoints": {
+    "R": "1",
+    "U0": "123/512",
+    "U1": "133/512",
+    "G0": "19/256",
+    "G1": "45/256"
+  },
+  "negative_ids": [
+    "OMIT_LAW",
+    "OMIT_COST",
+    "OMIT_H_DIRECT",
+    "OMIT_ENCODER",
+    "MIX_DELTA_PARAMETERIZATION",
+    "UNWEIGHTED_LATENT_SCORE",
+    "SCORE_AT_ZERO_SUPPORT",
+    "CLASSICAL_GRADIENT_AT_TIE",
+    "IGNORE_MOVING_CONSTRAINT"
+  ],
+  "portfolio_allocations": [
+    "0",
+    "1/4",
+    "1/2",
+    "3/4",
+    "1"
+  ],
+  "expected_independent_predicates": 218,
+  "planned_finite_F_base_evaluations": 6,
+  "planned_linear_H_divisions": 6,
+  "planned_declared_radical_derivatives": 3,
+  "planned_numerical_root_solves": 0,
+  "planned_isqrt_calls": 0,
+  "planned_neural_model_calls": 0,
+  "planned_provider_calls": 0,
+  "limits": {
+    "jet_constructions": 20000,
+    "rational_bits": 4096,
+    "independent_predicates": 512,
+    "soft_seconds": 10,
+    "file_bytes": 131072,
+    "total_artifact_bytes": 524288,
+    "result_reserved_bytes": 131072,
+    "artifact_files": 3
+  },
+  "source_only_actual_calls": 0
+}
