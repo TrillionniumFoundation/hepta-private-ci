@@ -90,24 +90,40 @@ class AdmissionTests(unittest.TestCase):
         test_record["observed_passed_tests"] = 0
         self.assertFalse(qualification.passed(test_record, stages[0], FROZEN))
 
-    def test_native_receipt_cannot_omit_new_encoder_or_dual_gate_coverage(self):
+    def test_native_receipt_cannot_omit_adoption_mcp_encoder_or_dual_gate_coverage(self):
         stage = next(
             item for item in qualification.plan(Path("/tmp/fixture-codex"))
             if item[0] == "06-native-trajectory-replay"
         )
         original = terminal_record(stage)
         self.assertTrue(qualification.passed(original, stage, FROZEN))
-        for passed_tests in (0, 3, 14):
+        for passed_tests in (0, 3, 14, 15, 17):
             with self.subTest(passed_tests=passed_tests):
                 record = {**copy.deepcopy(original), "observed_passed_tests": passed_tests}
                 self.assertFalse(qualification.passed(record, stage, FROZEN))
-        old_command = list(original["command"])
-        index = old_command.index("native_q24_encoder")
-        del old_command[index - 1:index + 1]
-        for change in ({"command": old_command}, {"minimum_tests": 3}):
-            with self.subTest(change=change):
-                record = {**copy.deepcopy(original), **change}
+        for omitted_target in ("native_q24_encoder", "native_public_mcp_projection"):
+            old_command = list(original["command"])
+            index = old_command.index(omitted_target)
+            del old_command[index - 1:index + 1]
+            with self.subTest(omitted_target=omitted_target):
+                record = {**copy.deepcopy(original), "command": old_command}
                 self.assertFalse(qualification.passed(record, stage, FROZEN))
+        for old_minimum in (3, 15):
+            record = {**copy.deepcopy(original), "minimum_tests": old_minimum}
+            self.assertFalse(qualification.passed(record, stage, FROZEN))
+
+    def test_legacy_worker_capture_cannot_cover_public_mcp_regressions(self):
+        stage = next(item for item in qualification.plan(Path("/tmp/fixture-codex"))
+                     if item[0] == "07-worker-capture")
+        original = terminal_record(stage)
+        self.assertTrue(qualification.passed(original, stage, FROZEN))
+        for passed_tests in (0, 1, 2, 5):
+            with self.subTest(passed_tests=passed_tests):
+                record = {**copy.deepcopy(original), "observed_passed_tests": passed_tests}
+                self.assertFalse(qualification.passed(record, stage, FROZEN))
+        for old_minimum in (1, 2):
+            record = {**copy.deepcopy(original), "minimum_tests": old_minimum}
+            self.assertFalse(qualification.passed(record, stage, FROZEN))
 
     def test_postprocess_needs_every_actual_admission_not_truthy_values(self):
         stages = qualification.plan(Path("/tmp/fixture-codex"))
