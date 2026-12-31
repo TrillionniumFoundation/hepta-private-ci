@@ -10,7 +10,6 @@ use std::fs::File;
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
-use std::io::Write;
 
 use serde::Deserialize;
 use serde::Serialize;
@@ -23,6 +22,7 @@ use super::map_precommit_io;
 use super::open_private;
 use super::sync_all;
 use super::validate_stored_v2_header;
+use super::write_all;
 use crate::PromptRegistry;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
@@ -226,7 +226,7 @@ impl PayloadState {
             // Only legacy V1/V2 or first initialization selects this case.
             // Any old extent file is unreferenced by that selected snapshot.
             file.set_len(0).map_err(map_precommit_io)?;
-            file.write_all(MAGIC).map_err(map_precommit_io)?;
+            write_all(&mut file, MAGIC).map_err(map_precommit_io)?;
         }
         file.set_len(self.committed_end).map_err(map_precommit_io)?;
         let mut appended: Vec<_> = successor
@@ -244,7 +244,7 @@ impl PayloadState {
                 .ok_or(DurableRegistryError::Corrupt)?;
             file.seek(SeekFrom::Start(reference.offset))
                 .map_err(map_precommit_io)?;
-            file.write_all(payload).map_err(map_precommit_io)?;
+            write_all(&mut file, payload).map_err(map_precommit_io)?;
         }
         sync_all(&file).map_err(map_precommit_io)?;
         sync_all(directory).map_err(map_precommit_io)?;

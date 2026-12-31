@@ -13,6 +13,7 @@ use std::collections::BTreeSet;
 use std::fmt;
 use std::fs::File;
 use std::io::Read;
+#[cfg(any(not(feature = "hia-native"), test))]
 use std::io::Write;
 use std::path::Path;
 
@@ -1336,7 +1337,7 @@ impl Store {
         self.payloads.stage(&successor, registry, &self.root)?;
         let mut file = open_private(&self.root, "registry.next", Access::Create)?;
         file.set_len(0).map_err(map_precommit_io)?;
-        file.write_all(&bytes)
+        write_all(&mut file, &bytes)
             .and_then(|()| sync_all(&file))
             .map_err(map_precommit_io)?;
         replace_state(&self.root)?;
@@ -1486,6 +1487,17 @@ fn replace_state(directory: &File) -> Result<(), DurableRegistryError> {
 #[cfg(all(not(unix), not(windows)))]
 fn replace_state(_directory: &File) -> Result<(), DurableRegistryError> {
     Err(DurableRegistryError::UnsafeStateDirectory)
+}
+
+fn write_all(file: &mut File, bytes: &[u8]) -> std::io::Result<()> {
+    #[cfg(feature = "hia-native")]
+    {
+        codex_utils_hia_native::fd_transfer::write_all(file, bytes)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        file.write_all(bytes)
+    }
 }
 
 fn sync_all(file: &File) -> std::io::Result<()> {
