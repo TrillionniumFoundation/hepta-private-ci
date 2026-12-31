@@ -123,10 +123,11 @@ def run(training_archive, fit_archive, output_directory, source_commit):
                         solver_exception=type(error).__name__+": "+str(error), phase="solver_exception")
                     save()
                     raise
-                info.update(solver_seconds=time.perf_counter()-solver_start,
+                solver_elapsed = time.perf_counter()-solver_start
+                info.update(solver_seconds=solver_elapsed,
                     solver_raw=plain(dict(solved)), phase="solver_returned")
                 save()
-                info.update(solver_seconds=time.perf_counter()-solver_start,
+                info.update(solver_seconds=solver_elapsed,
                     solver_status=int(solved.status), solver_success=bool(solved.success),
                     solver_message=str(solved.message), simplex_iterations=None if solved.nit is None else int(solved.nit),
                     solver_objective=plain(solved.fun), solver_coefficients=plain(solved.x),
