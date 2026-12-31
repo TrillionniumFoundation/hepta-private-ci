@@ -62,19 +62,20 @@ class Catalog:
     def key(self,r):
         return r['SPKR']+'_'+r['COND']+'_'+r['UTTERANCE']
     def data(self,n,k):return self.z[n].read(self.index[n][k])
-    def cases(self):
+    def cases(self,*,with_targets=True):
         for who,r in self.rows:
             k=self.key(r)
             plain=r['STATUS']=='CORRECT'
             text=r['UTTERANCE']if plain else r['TRANSCRIPTION']
-            y='bgrw'.index(text[1])if standard(text)else -1
+            good=standard(text)
+            y='bgrw'.index(text[1])if with_targets and good else -1
             if not plain:
                 # Only unambiguous re-recording with actual word alignment sharing exactly the same key.
                 k=k+'_WRONG_'+text
             ref=(who,r['COND'],y)
             if r['COND']not in ('p','l'):raise ValueError('condition')
             if self.duplicates[self.key(r)]>1:yield ref,'ambiguous',None;continue
-            if y<0:yield ref,'transcript',None;continue
+            if not good:yield ref,'transcript',None;continue
             if k not in self.index['audio']:yield ref,'audio',None;continue
             if self.front and k not in self.index['front']:yield ref,'front',None;continue
             if k not in self.index['alignment']:yield ref,'alignment',None;continue
