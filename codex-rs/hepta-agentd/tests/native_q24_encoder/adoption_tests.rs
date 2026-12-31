@@ -1,6 +1,6 @@
 //! Explicit in-process adoption plus a second source-built original request.
-//! Two small fixture runs cover functional use and independent revocation paths;
-//! neither run is a held-out quality evaluation or a default CLI deployment.
+//! Two top-level regressions use three independent paired-turn fixtures;
+//! neither regression is a held-out quality evaluation or a default CLI deployment.
 use codex_hepta_agentd::CellHeadAdoptionErrorV1;
 use codex_hepta_infer_worker_host::native_app_server::*;
 use codex_hepta_neuron::CellStateOwnerV1;
