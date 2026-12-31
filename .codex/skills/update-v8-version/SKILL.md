@@ -56,7 +56,6 @@ Enter this path only when the canary or local build path fails.
    - `third_party/v8/BUILD.bazel`
    - `.github/scripts/rusty_v8_bazel.py`
    - `.github/workflows/v8-canary.yml`
-   - `.github/workflows/rusty-v8-release.yml`
 5. Update only the pieces required to restore the target version's build and
    artifact contract. Keep patch explanations and doc changes close to the
    affected files.

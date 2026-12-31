@@ -66,6 +66,19 @@ REQUIRED_SAFE_WORKFLOW_TOKENS = (
     "contents: read",
     "persist-credentials: false",
 )
+# Manual hygiene is the only workflow allowed to request contents: write.
+# It must stay workflow_dispatch-only and still persist no checkout credentials.
+HYGIENE_CLEANUP_WORKFLOW = ".github/workflows/hepta-repo-hygiene-cleanup.yml"
+HYGIENE_REQUIRED_TOKENS = (
+    "permissions:",
+    "contents: write",
+    "pull-requests: write",
+    "workflow_dispatch:",
+    "persist-credentials: false",
+)
+HYGIENE_FORBIDDEN_TRIGGERS = re.compile(
+    r"(?mi)^\s*(push|pull_request|pull_request_target|schedule|workflow_call)\s*:"
+)
 
 
 @dataclass(frozen=True)
@@ -139,7 +152,12 @@ def scan_path(path: str, text: str) -> list[Violation]:
 
     patterns = list(EXECUTABLE_TEXT_PATTERNS)
     if is_workflow_code(path):
-        patterns.extend(WORKFLOW_ONLY_TEXT_PATTERNS)
+        workflow_patterns = list(WORKFLOW_ONLY_TEXT_PATTERNS)
+        if path == HYGIENE_CLEANUP_WORKFLOW:
+            workflow_patterns = [
+                item for item in workflow_patterns if item[0] != "contents-write"
+            ]
+        patterns.extend(workflow_patterns)
 
     for name, pattern in patterns:
         for match in pattern.finditer(text):
@@ -147,11 +165,20 @@ def scan_path(path: str, text: str) -> list[Violation]:
             violations.append(Violation(path, name, line, excerpt_for(text, line)))
 
     if path.startswith(".github/workflows/"):
-        for token in REQUIRED_SAFE_WORKFLOW_TOKENS:
+        required = (
+            HYGIENE_REQUIRED_TOKENS
+            if path == HYGIENE_CLEANUP_WORKFLOW
+            else REQUIRED_SAFE_WORKFLOW_TOKENS
+        )
+        for token in required:
             if token not in text:
                 violations.append(
                     Violation(path, "missing-safe-workflow-token", 1, token)
                 )
+        if path == HYGIENE_CLEANUP_WORKFLOW and HYGIENE_FORBIDDEN_TRIGGERS.search(text):
+            violations.append(
+                Violation(path, "hygiene-workflow-trigger", 1, "workflow_dispatch-only")
+            )
     return violations
 
 
@@ -228,6 +255,25 @@ jobs:
         "encoded-python-payload": "permissions:\n  contents: read\npersist-credentials: false\nx = base64.b64decode(v); exec(x)\n",
     }
     assert not scan_path(".github/workflows/good.yml", good)
+    hygiene = """name: hygiene
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  cleanup:
+    steps:
+      - uses: actions/checkout@example
+        with:
+          persist-credentials: false
+"""
+    assert not scan_path(HYGIENE_CLEANUP_WORKFLOW, hygiene)
+    hygiene_with_push = hygiene + "on:\n  push:\n"
+    assert any(
+        violation.rule == "hygiene-workflow-trigger"
+        for violation in scan_path(HYGIENE_CLEANUP_WORKFLOW, hygiene_with_push)
+    )
     for expected, body in bad_cases.items():
         rules = {v.rule for v in scan_path(".github/workflows/bad.yml", body)}
         assert expected in rules, (expected, rules)
