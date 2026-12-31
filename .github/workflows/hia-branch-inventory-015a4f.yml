@@ -1,0 +1,638 @@
+name: HIA branch inventory 015a4f
+on:
+  push:
+    branches:
+      - work/hia-maps-runner-015a4f
+    paths:
+      - .github/workflows/hia-branch-inventory-015a4f.yml
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: hia-branch-inventory-015a4f
+  cancel-in-progress: false
+jobs:
+  inventory:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Collect read-only complete heads and ancestry evidence
+        timeout-minutes: 25
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          hia_audit_output="${RUNNER_TEMP}/hia-branch-inventory-015a4f-evidence"
+          hia_audit_program="${hia_audit_output}/audit-program.py"
+          mkdir -p "${hia_audit_output}"
+          cat > "${hia_audit_program}" <<'PY_INVENTORY_015A4F'
+          #!/usr/bin/env python3
+          """Collect a complete, read-only heads/DAG audit; never merge or delete refs."""
+
+          from __future__ import annotations
+
+          import argparse
+          import base64
+          from collections import Counter, defaultdict, deque
+          from datetime import datetime, timezone
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import shutil
+          import signal
+          import subprocess
+          import sys
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          import uuid
+
+
+          REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+          TRIGGER_REF = "refs/heads/work/hia-maps-runner-015a4f"
+          MAIN_REF = "refs/heads/main"
+          FETCH_PREFIX = "refs/audit/heads/"
+          OID_PATTERN = re.compile(r"[0-9a-f]{40}\Z")
+          # Work branches are conservatively retained, including active work not yet in a PR.
+          ACTIVE_PREFIXES = ("refs/heads/work/", "refs/heads/rewrite/hia-native")
+          MAX_PR_PAGES = 1000
+          TOTAL_SECONDS = 24 * 60
+
+
+          class AuditError(RuntimeError):
+              pass
+
+
+          def require(condition: bool, message: str) -> None:
+              if not condition:
+                  raise AuditError(message)
+
+
+          def utc_now() -> str:
+              return datetime.now(timezone.utc).isoformat()
+
+
+          def oid(value: object) -> bool:
+              return type(value) is str and OID_PATTERN.fullmatch(value) is not None
+
+
+          def valid_head_ref(value: object) -> bool:
+              return (type(value) is str and value.startswith("refs/heads/")
+                      and len(value) > len("refs/heads/")
+                      and not any(ord(char) < 33 or ord(char) == 127 for char in value)
+                      and not any(token in value for token in ("..", "@{", "//", "\\", "~", "^", ":", "?", "*", "["))
+                      and not value.endswith(("/", "."))
+                      and all(not part.startswith(".") and not part.endswith(".lock")
+                              for part in value.split("/")))
+
+
+          def parse_refs(raw: bytes, prefix: str = "refs/heads/") -> dict[str, str]:
+              result = {}
+              for line in raw.split(b"\n"):
+                  if not line:
+                      continue
+                  pieces = line.split(b"\t")
+                  require(len(pieces) == 2, "malformed ref record")
+                  sha = pieces[0].decode("ascii")
+                  fetched_ref = pieces[1].decode("utf-8")
+                  require(oid(sha) and fetched_ref.startswith(prefix), "unexpected ref identity or namespace")
+                  ref = "refs/heads/" + fetched_ref[len(prefix):]
+                  require(valid_head_ref(ref) and ref not in result, "invalid or duplicate head ref")
+                  result[ref] = sha
+              require(bool(result), "empty head inventory")
+              return result
+
+
+          def parse_graph(raw: bytes) -> dict[str, dict]:
+              graph = {}
+              for line in raw.split(b"\n"):
+                  if not line:
+                      continue
+                  pieces = line.decode("ascii").split("\t")
+                  require(len(pieces) == 3, "malformed commit/tree/parent record")
+                  commit, tree, parents_text = pieces
+                  parents = parents_text.split()
+                  require(oid(commit) and oid(tree) and all(oid(parent) for parent in parents),
+                          "invalid commit, tree or parent identity")
+                  require(commit not in graph, "duplicate graph commit")
+                  graph[commit] = {"commit": commit, "tree": tree, "parents": parents}
+              require(bool(graph), "empty commit graph")
+              return graph
+
+
+          def reachable(graph: dict[str, dict], starts) -> set[str]:
+              pending = list(starts)
+              seen = set()
+              while pending:
+                  commit = pending.pop()
+                  if commit in seen:
+                      continue
+                  require(commit in graph, "missing commit or parent in complete graph: " + commit)
+                  seen.add(commit)
+                  pending.extend(graph[commit]["parents"])
+              return seen
+
+
+          def validate_graph(graph: dict[str, dict], tips) -> None:
+              children = defaultdict(list)
+              parent_counts = {}
+              for commit, row in graph.items():
+                  parents = set(row["parents"])
+                  parent_counts[commit] = len(parents)
+                  for parent in parents:
+                      require(parent in graph, "missing parent in non-shallow graph: " + parent)
+                      children[parent].append(commit)
+              ready = deque(commit for commit, count in parent_counts.items() if count == 0)
+              visited = 0
+              while ready:
+                  commit = ready.popleft()
+                  visited += 1
+                  for child in children[commit]:
+                      parent_counts[child] -= 1
+                      if parent_counts[child] == 0:
+                          ready.append(child)
+              require(visited == len(graph), "commit graph is not acyclic")
+              require(reachable(graph, tips) == set(graph), "graph differs from the complete fetched-head closure")
+
+
+          def normalized_pr_heads(rows: list[dict]) -> dict[int, tuple]:
+              result = {}
+              for row in rows:
+                  number = row["number"]
+                  require(type(number) is int and number > 0 and number not in result, "duplicate or invalid PR number")
+                  require(oid(row["head_sha"]), "invalid open PR head SHA")
+                  result[number] = (row["head_repository"], row["head_ref"], row["head_sha"])
+              return result
+
+
+          def normalized_pr_bases(rows: list[dict]) -> dict[int, tuple]:
+              result = {}
+              for row in rows:
+                  number = row["number"]
+                  require(type(number) is int and number > 0 and number not in result, "duplicate or invalid PR number")
+                  require(row["base_repository"] == REPOSITORY, "PR base repository differs from audited repository")
+                  require(valid_head_ref("refs/heads/" + row["base_ref"]) and oid(row["base_sha"]),
+                          "invalid open PR base identity")
+                  result[number] = (row["base_repository"], row["base_ref"], row["base_sha"])
+              return result
+
+
+          def classify(before, fetched, after, graph, prs_before, prs_after, default_branch="main"):
+              require(MAIN_REF in fetched, "main missing from fetched heads")
+              main_sha = fetched[MAIN_REF]
+              main_set = reachable(graph, [main_sha])
+              pr_before = normalized_pr_heads(prs_before)
+              pr_after = normalized_pr_heads(prs_after)
+              bases_before = normalized_pr_bases(prs_before)
+              bases_after = normalized_pr_bases(prs_after)
+              observed_pr_heads = set(pr_before.values()) | set(pr_after.values())
+              observed_pr_bases = set(bases_before.values()) | set(bases_after.values())
+              protected_sha = {value[2] for value in observed_pr_heads}
+              protected_base_sha = {value[2] for value in observed_pr_bases}
+              protected_pr_refs = {"refs/heads/" + value[1] for value in observed_pr_heads
+                                   if value[0] == REPOSITORY}
+              protected_base_refs = {"refs/heads/" + value[1] for value in observed_pr_bases}
+              main_raced = not (before.get(MAIN_REF) == main_sha == after.get(MAIN_REF))
+              pr_raced = pr_before != pr_after
+              bases_raced = bases_before != bases_after
+              global_holds = ((["main_ref_raced"] if main_raced else [])
+                              + (["open_pr_heads_raced"] if pr_raced else [])
+                              + (["open_pr_bases_raced"] if bases_raced else []))
+              branches = []
+              races = []
+              candidates = []
+              held_matches = []
+              duplicates = defaultdict(list)
+              for ref, sha in fetched.items():
+                  duplicates[sha].append(ref)
+              for ref in sorted(set(before) | set(fetched) | set(after)):
+                  initial, tip, final = before.get(ref), fetched.get(ref), after.get(ref)
+                  raced = not (initial == tip == final)
+                  protected = []
+                  if ref == MAIN_REF:
+                      protected.append("main")
+                  if ref == "refs/heads/" + default_branch:
+                      protected.append("repository_default_branch")
+                  if any(ref.startswith(prefix) for prefix in ACTIVE_PREFIXES) or "015a4f" in ref:
+                      protected.append("active_work_family_conservative")
+                  if ref in protected_pr_refs:
+                      protected.append("open_pr_head_ref")
+                  if protected_sha.intersection(value for value in (initial, tip, final) if value):
+                      protected.append("open_pr_head_sha")
+                  if ref in protected_base_refs:
+                      protected.append("open_pr_base_ref")
+                  if protected_base_sha.intersection(value for value in (initial, tip, final) if value):
+                      protected.append("open_pr_base_sha")
+                  ancestor = tip in main_set if tip is not None else None
+                  match = ancestor is True and not raced and not protected
+                  candidate = match and not global_holds
+                  row = {
+                      "ref": ref, "name": ref[len("refs/heads/"):],
+                      "before_tip": initial, "fetched_tip": tip, "after_tip": final,
+                      "fetched_tree": graph[tip]["tree"] if tip is not None else None,
+                      "is_ancestor_of_fetched_main": ancestor, "fetched_main": main_sha,
+                      "ref_raced": raced, "protected_reasons": protected,
+                      "ancestry_only_candidate": candidate,
+                      "ancestry_match_held_by_snapshot_race": match and bool(global_holds),
+                      "snapshot_hold_reasons": global_holds if match else [],
+                      "path_review_complete": False, "whole_hia_complete": False,
+                      "merge_authorized": False, "delete_authorized": False,
+                  }
+                  branches.append(row)
+                  if candidate:
+                      candidates.append({"ref": ref, "tip": tip, "tree": row["fetched_tree"], "main": main_sha})
+                  elif match:
+                      held_matches.append({"ref": ref, "tip": tip, "main": main_sha, "hold_reasons": global_holds})
+                  if raced:
+                      races.append({"ref": ref, "before": initial, "fetched": tip, "after": final})
+              groups = [{"tip": sha, "tree": graph[sha]["tree"], "refs": sorted(refs)}
+                        for sha, refs in sorted(duplicates.items()) if len(refs) > 1]
+              pr_changes = [{"number": number, "before": pr_before.get(number), "after": pr_after.get(number)}
+                            for number in sorted(set(pr_before) | set(pr_after))
+                            if pr_before.get(number) != pr_after.get(number)]
+              base_changes = [{"number": number, "before": bases_before.get(number), "after": bases_after.get(number)}
+                              for number in sorted(set(bases_before) | set(bases_after))
+                              if bases_before.get(number) != bases_after.get(number)]
+              return {
+                  "schema": "hia.all-heads.ancestry-classification.v1",
+                  "fetched_main": main_sha, "main_reachable_commits": len(main_set),
+                  "heads_before": len(before), "heads_fetched": len(fetched), "heads_after": len(after),
+                  "unique_fetched_tips": len(set(fetched.values())),
+                  "unique_fetched_trees": len({graph[tip]["tree"] for tip in fetched.values()}),
+                  "graph_commits": len(graph), "branches": branches,
+                  "same_tip_groups": groups, "raced_refs": races, "open_pr_head_changes": pr_changes,
+                  "open_pr_base_changes": base_changes,
+                  "snapshot_global_holds": global_holds,
+                  "ancestry_only_candidates": candidates, "held_ancestry_matches": held_matches,
+                  "cleanup_ready_candidates": [],
+                  "protected_policy": {"always": [MAIN_REF, "refs/heads/" + default_branch],
+                                       "prefixes": list(ACTIVE_PREFIXES), "task_marker": "015a4f",
+                                       "all_observed_open_pr_heads": True, "all_observed_open_pr_bases": True},
+                  "branch_prefix_counts": dict(sorted(Counter(ref[len("refs/heads/"):].split("/")[0]
+                                                               for ref in fetched).items())),
+                  "hia_named_heads": sum("hia" in ref.lower() for ref in fetched),
+                  "path_review_complete": False, "whole_hia_complete": False,
+                  "merge_count": 0, "delete_count": 0,
+                  "candidate_scope": "Stable, unprotected ancestors of the exact fetched main only. No semantic merge or deletion approval; future mutations require a fresh audit.",
+              }
+
+
+          class Auditor:
+              def __init__(self, output: Path, token: str):
+                  self.output = output.resolve()
+                  self.output.mkdir(parents=True, exist_ok=True)
+                  require(not (self.output / "execution.json").exists(), "audit output already contains an execution")
+                  (self.output / "logs").mkdir(exist_ok=True)
+                  (self.output / "api").mkdir(exist_ok=True)
+                  (self.output / "inputs").mkdir(exist_ok=True)
+                  self.token = token
+                  self.commands = []
+                  self.requests = []
+                  self.deadline = time.monotonic() + TOTAL_SECONDS
+                  self.bare = self.output.parent / ("hia-branch-inventory-015a4f-" + uuid.uuid4().hex + ".git")
+                  self.execution = {
+                      "schema": "hia.all-heads.read-only-execution.v1", "started_at": utc_now(),
+                      "repository": REPOSITORY, "status": "RUNNING", "complete_ancestry_audit": False,
+                      "isolated_bare_repository": str(self.bare), "filter": "blob:none",
+                      "context": {key: os.environ.get(key) for key in (
+                          "GITHUB_REPOSITORY", "GITHUB_REF", "GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
+                          "GITHUB_EVENT_NAME", "GITHUB_WORKFLOW", "GITHUB_WORKFLOW_REF")},
+                      "python": sys.version, "execution_budget_seconds": TOTAL_SECONDS,
+                      "disk_before": shutil.disk_usage(self.output)._asdict(),
+                      "remote_ref_writes": 0, "merges": 0, "deletes": 0,
+                      "repository_code_executed": False, "path_review_complete": False, "whole_hia_complete": False,
+                  }
+                  self.git_env = {key: value for key, value in os.environ.items()
+                                  if not key.startswith("GIT_") and key != "GITHUB_TOKEN"}
+                  auth = base64.b64encode(("x-access-token:" + token).encode()).decode()
+                  settings = [("http.https://github.com/.extraheader", "AUTHORIZATION: basic " + auth),
+                              ("credential.helper", ""), ("core.hooksPath", "/dev/null"),
+                              ("protocol.version", "2"), ("http.sslVerify", "true"), ("gc.auto", "0")]
+                  if os.environ.get("SSL_CERT_FILE"):
+                      settings.append(("http.sslCAInfo", os.environ["SSL_CERT_FILE"]))
+                  self.git_env.update({"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull,
+                                       "GIT_TERMINAL_PROMPT": "0", "GIT_NO_LAZY_FETCH": "1",
+                                       "GIT_NO_REPLACE_OBJECTS": "1", "GIT_OPTIONAL_LOCKS": "0",
+                                       "GIT_CONFIG_COUNT": str(len(settings)), "LC_ALL": "C.UTF-8"})
+                  for number, (key, value) in enumerate(settings):
+                      self.git_env["GIT_CONFIG_KEY_" + str(number)] = key
+                      self.git_env["GIT_CONFIG_VALUE_" + str(number)] = value
+                  program = Path(__file__).read_bytes()
+                  (self.output / "audit-program.py").write_bytes(program)
+                  self.execution["program_sha256"] = hashlib.sha256(program).hexdigest()
+                  self.save()
+
+              def write_json(self, name, value):
+                  (self.output / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+              def save(self):
+                  self.write_json("execution.json", self.execution)
+                  self.write_json("commands.json", self.commands)
+                  self.write_json("requests.json", self.requests)
+
+              def remaining(self):
+                  left = self.deadline - time.monotonic()
+                  require(left > 0, "audit execution budget exhausted; partial evidence only")
+                  return left
+
+              def command(self, label, argv, *, stdin=None, extra_env=None, max_seconds=300):
+                  require(type(argv) is list and all(type(part) is str for part in argv), "command must be an argument array")
+                  require(self.token not in "\n".join(argv), "secret must not appear in command arguments")
+                  timeout = min(max_seconds, self.remaining())
+                  number = len(self.commands) + 1
+                  base = f"logs/{number:03d}-{label}"
+                  stdout, stderr = self.output / (base + ".stdout"), self.output / (base + ".stderr")
+                  item = {"number": number, "label": label, "argv": argv,
+                          "started_at": utc_now(), "stdout": str(stdout.relative_to(self.output)),
+                          "stderr": str(stderr.relative_to(self.output)), "stdin": stdin,
+                          "status": "RUNNING"}
+                  self.commands.append(item)
+                  self.save()
+                  started = time.monotonic()
+                  timed_out = False
+                  env = dict(self.git_env)
+                  if extra_env:
+                      env.update(extra_env)
+                  input_file = open(self.output / stdin, "rb") if stdin else subprocess.DEVNULL
+                  try:
+                      with stdout.open("wb") as out, stderr.open("wb") as err:
+                          process = subprocess.Popen(argv, stdin=input_file, stdout=out, stderr=err,
+                                                     env=env, start_new_session=True)
+                          try:
+                              code = process.wait(timeout=timeout)
+                          except subprocess.TimeoutExpired:
+                              timed_out = True
+                              os.killpg(process.pid, signal.SIGTERM)
+                              try:
+                                  code = process.wait(timeout=5)
+                              except subprocess.TimeoutExpired:
+                                  os.killpg(process.pid, signal.SIGKILL)
+                                  code = process.wait()
+                      item.update(returncode=code, timed_out=timed_out,
+                                  seconds=round(time.monotonic() - started, 3),
+                                  status="PASS" if code == 0 and not timed_out else "FAIL")
+                  except Exception as error:
+                      item.update(status="FAIL", error_type=type(error).__name__,
+                                  seconds=round(time.monotonic() - started, 3))
+                      raise
+                  finally:
+                      if stdin:
+                          input_file.close()
+                      self.save()
+                  require(item.get("status") == "PASS", "command failed; see preserved logs: " + label)
+                  return stdout
+
+              def git(self, label, args, **kwargs):
+                  return self.command(label, ["git", "--no-pager", "-C", str(self.bare), *args], **kwargs)
+
+              def api(self, label, path, parameters=()):
+                  prefix = "/repos/" + REPOSITORY
+                  require(path == prefix or path.startswith(prefix + "/"), "API request outside audited repository")
+                  require(all(type(pair) is tuple and len(pair) == 2 for pair in parameters), "API parameters must be pairs")
+                  url = "https://api.github.com" + path
+                  if parameters:
+                      url += "?" + urllib.parse.urlencode(parameters)
+                  number = len(self.requests) + 1
+                  body_name = f"api/{number:03d}-{label}.json"
+                  item = {"number": number, "method": "GET", "path": path, "parameters": list(parameters),
+                          "url": url, "started_at": utc_now(), "body": body_name, "status": "RUNNING"}
+                  self.requests.append(item)
+                  self.save()
+                  request = urllib.request.Request(url, headers={
+                      "Authorization": "Bearer " + self.token, "Accept": "application/vnd.github+json",
+                      "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "hia-read-only-branch-inventory-015a4f",
+                  }, method="GET")
+                  started = time.monotonic()
+                  try:
+                      try:
+                          response = urllib.request.urlopen(request, timeout=min(30, self.remaining()))
+                      except urllib.error.HTTPError as error:
+                          response = error
+                      with response:
+                          raw = response.read()
+                          status = response.status
+                          item["http_status"] = status
+                          item["headers"] = {key: response.headers.get(key) for key in (
+                              "Content-Type", "ETag", "Link", "X-RateLimit-Remaining", "X-RateLimit-Reset")}
+                      (self.output / body_name).write_bytes(raw)
+                      require(status == 200, f"GitHub read request failed ({status}); raw response preserved")
+                      value = json.loads(raw)
+                      item["status"] = "PASS"
+                      return value
+                  finally:
+                      if item["status"] == "RUNNING":
+                          item["status"] = "FAIL"
+                      item["seconds"] = round(time.monotonic() - started, 3)
+                      self.save()
+
+              def open_prs(self, label):
+                  rows = []
+                  seen = set()
+                  pages = 0
+                  for page in range(1, MAX_PR_PAGES + 1):
+                      values = self.api(label + f"-{page:04d}", "/repos/" + REPOSITORY + "/pulls",
+                                        (("state", "open"), ("sort", "created"), ("direction", "asc"),
+                                         ("per_page", "100"), ("page", str(page))))
+                      require(type(values) is list and len(values) <= 100, "malformed PR page")
+                      pages += 1
+                      for value in values:
+                          require(value.get("state") == "open" and value["number"] not in seen,
+                                  "PR pagination changed or returned duplicate/non-open entries")
+                          seen.add(value["number"])
+                          head, base = value["head"], value["base"]
+                          head_repo = head.get("repo")
+                          base_repo = base.get("repo")
+                          require(type(head["ref"]) is str and valid_head_ref("refs/heads/" + head["ref"]),
+                                  "invalid PR head ref")
+                          rows.append({"number": value["number"], "url": value["html_url"],
+                                       "draft": value.get("draft"), "updated_at": value["updated_at"],
+                                       "head_repository": head_repo.get("full_name") if head_repo else None,
+                                       "head_ref": head["ref"], "head_sha": head["sha"],
+                                       "base_repository": base_repo.get("full_name") if base_repo else None,
+                                       "base_ref": base["ref"], "base_sha": base["sha"]})
+                      if len(values) < 100:
+                          normalized_pr_heads(rows)
+                          normalized_pr_bases(rows)
+                          self.write_json("open-pr-heads-" + label + ".json",
+                                          {"pagination_complete": True, "pages": pages, "rows": rows,
+                                           "atomic_snapshot": False})
+                          return rows
+                  raise AuditError("PR pagination bound exhausted; inventory is incomplete")
+
+              def remote_refs(self, label, capability_check=False):
+                  extra = None
+                  packet_path = self.output / "logs/git-protocol-before.packet.log"
+                  if capability_check:
+                      extra = {"GIT_TRACE_PACKET": str(packet_path)}
+                  path = self.git(label + "-remote-heads", ["ls-remote", "--heads", "--refs", "origin"],
+                                  extra_env=extra, max_seconds=120)
+                  refs = parse_refs(path.read_bytes())
+                  self.write_json("refs-" + label + ".json", refs)
+                  if capability_check:
+                      trace = packet_path.read_text(encoding="utf-8")
+                      require("< version 2" in trace and re.search(r"< fetch=[^\r\n]*\bfilter\b", trace) is not None,
+                              "remote did not advertise protocol-v2 filtering; full-blob fallback refused before fetch")
+                  return refs
+
+              def audit(self):
+                  self.command("git-version", ["git", "--version"], max_seconds=30)
+                  self.command("init-isolated-bare", ["git", "init", "--bare", "--quiet", str(self.bare)], max_seconds=30)
+                  self.git("set-remote", ["remote", "add", "origin", "https://github.com/" + REPOSITORY + ".git"])
+                  self.git("set-promisor", ["config", "remote.origin.promisor", "true"])
+                  self.git("set-filter", ["config", "remote.origin.partialclonefilter", "blob:none"])
+                  metadata = self.api("repository", "/repos/" + REPOSITORY)
+                  require(metadata.get("full_name") == REPOSITORY, "repository identity differs")
+                  default_branch = metadata["default_branch"]
+                  require(valid_head_ref("refs/heads/" + default_branch), "invalid default branch")
+                  self.execution["repository_visibility"] = metadata.get("visibility")
+                  self.execution["repository_default_branch"] = default_branch
+                  workflow_path = ".github/workflows/hia-branch-inventory-015a4f.yml"
+                  workflow_revision = os.environ.get("GITHUB_SHA")
+                  require(oid(workflow_revision), "invalid workflow revision")
+                  workflow = self.api("executing-workflow", "/repos/" + REPOSITORY + "/contents/" + workflow_path,
+                                      (("ref", workflow_revision),))
+                  require(workflow.get("type") == "file" and workflow.get("encoding") == "base64"
+                          and workflow.get("path") == workflow_path and oid(workflow.get("sha")),
+                          "executing workflow source was not returned as an exact blob")
+                  workflow_bytes = base64.b64decode(workflow["content"])
+                  workflow_blob = hashlib.sha1(b"blob " + str(len(workflow_bytes)).encode() + b"\0" + workflow_bytes).hexdigest()
+                  require(workflow_blob == workflow["sha"], "executing workflow blob identity differs")
+                  (self.output / "executing-workflow.yml").write_bytes(workflow_bytes)
+                  self.execution["workflow_source"] = {"revision": workflow_revision, "path": workflow_path,
+                                                        "git_blob": workflow_blob,
+                                                        "sha256": hashlib.sha256(workflow_bytes).hexdigest()}
+                  before = self.remote_refs("before", capability_check=True)
+                  prs_before = self.open_prs("before")
+                  self.git("fetch-all-heads-blob-none", [
+                      "fetch", "--no-tags", "--no-write-fetch-head", "--no-auto-maintenance",
+                      "--no-recurse-submodules", "--filter=blob:none", "origin",
+                      "refs/heads/*:" + FETCH_PREFIX + "*"], max_seconds=18 * 60)
+                  shallow = self.git("check-non-shallow", ["rev-parse", "--is-shallow-repository"]).read_text().strip()
+                  require(shallow == "false" and not (self.bare / "shallow").exists(), "shallow history cannot be audited as complete")
+                  refs_file = self.git("fetched-heads", ["for-each-ref", "--format=%(objectname)%09%(refname)", FETCH_PREFIX])
+                  fetched = parse_refs(refs_file.read_bytes(), FETCH_PREFIX)
+                  self.write_json("refs-fetched.json", fetched)
+                  graph_file = self.git("complete-commit-tree-parent-dag", [
+                      "log", "--all", "--no-color", "--no-decorate", "--no-show-signature",
+                      "--format=%H%x09%T%x09%P"], max_seconds=240)
+                  graph = parse_graph(graph_file.read_bytes())
+                  validate_graph(graph, fetched.values())
+                  counted = int(self.git("independent-commit-count", ["rev-list", "--all", "--count"]).read_text())
+                  require(counted == len(graph), "independent Git commit count differs")
+                  self.write_json("commit-graph.json", {"schema": "hia.complete-heads-commit-dag.v1",
+                                                         "shallow": False, "nodes": [graph[key] for key in sorted(graph)]})
+                  types_file = self.git("physical-object-types", ["cat-file", "--batch-all-objects", "--unordered",
+                                                                  "--batch-check=%(objecttype)"], max_seconds=180)
+                  types = Counter(types_file.read_text().splitlines())
+                  require(not (set(types) - {"commit", "tree", "tag"}) and types["blob"] == 0,
+                          "unexpected object type or blob fetched; filtered audit refused")
+                  self.write_json("object-types.json", dict(types))
+                  trees = sorted({row["tree"] for row in graph.values()})
+                  (self.output / "inputs/root-trees.txt").write_text("\n".join(trees) + "\n")
+                  tree_check = self.git("verify-all-commit-root-trees", [
+                      "cat-file", "--batch-check=%(objectname) %(objecttype) %(objectsize)"],
+                      stdin="inputs/root-trees.txt", max_seconds=180)
+                  tree_rows = tree_check.read_text().splitlines()
+                  require(len(tree_rows) == len(trees), "root-tree object check is incomplete")
+                  for wanted, line in zip(trees, tree_rows, strict=True):
+                      parts = line.split()
+                      require(len(parts) == 3 and parts[0] == wanted and parts[1] == "tree" and parts[2].isdigit(),
+                              "missing or invalid commit root tree")
+                  require(MAIN_REF in fetched, "fetched main branch missing")
+                  main_sha = fetched[MAIN_REF]
+                  main_git = self.git("main-reachable-commits", ["rev-list", main_sha]).read_text().splitlines()
+                  main_set = reachable(graph, [main_sha])
+                  require(len(main_git) == len(set(main_git)) and set(main_git) == main_set,
+                          "main reachable set differs from independent Git traversal")
+                  self.write_json("main-reachable.json", {"main_ref": MAIN_REF, "main_tip": main_sha,
+                                                           "commits": sorted(main_set)})
+                  prs_after = self.open_prs("after")
+                  after = self.remote_refs("after")
+                  result = classify(before, fetched, after, graph, prs_before, prs_after, default_branch)
+                  self.write_json("branches.json", result)
+                  self.write_json("raced-refs.json", {"refs": result["raced_refs"],
+                                                      "open_pr_head_changes": result["open_pr_head_changes"],
+                                                      "open_pr_base_changes": result["open_pr_base_changes"],
+                                                      "global_holds": result["snapshot_global_holds"]})
+                  self.write_json("same-tip-groups.json", result["same_tip_groups"])
+                  self.write_json("ancestry-only-candidates.json", {
+                      "fetched_main": main_sha, "candidates": result["ancestry_only_candidates"],
+                      "held_ancestry_matches": result["held_ancestry_matches"],
+                      "path_review_complete": False, "whole_hia_complete": False,
+                      "cleanup_ready_candidates": [], "merge_authorized": False, "delete_authorized": False})
+                  self.execution.update(status="PASS_COMPLETE_ANCESTRY_AUDIT", complete_ancestry_audit=True,
+                                        fetched_heads=len(fetched), graph_commits=len(graph), root_trees=len(trees),
+                                        physical_object_counts=dict(types), fetched_blobs=0,
+                                        main_tip=main_sha, main_reachable_commits=len(main_set),
+                                        raced_refs=len(result["raced_refs"]),
+                                        open_prs_before=len(prs_before), open_prs_after=len(prs_after),
+                                        ancestry_only_candidates=len(result["ancestry_only_candidates"]),
+                                        held_ancestry_matches=len(result["held_ancestry_matches"]),
+                                        snapshot_global_holds=result["snapshot_global_holds"])
+
+              def finish(self):
+                  self.execution["finished_at"] = utc_now()
+                  self.execution["disk_after"] = shutil.disk_usage(self.output)._asdict()
+                  self.save()
+                  files = []
+                  for path in sorted(self.output.rglob("*")):
+                      if not path.is_file() or path.name == "manifest.json":
+                          continue
+                      digest = hashlib.sha256()
+                      with path.open("rb") as stream:
+                          while block := stream.read(1024 * 1024):
+                              digest.update(block)
+                      files.append({"path": str(path.relative_to(self.output)), "bytes": path.stat().st_size,
+                                    "sha256": digest.hexdigest()})
+                  self.write_json("manifest.json", {"schema": "hia.branch-inventory-artifact-manifest.v1",
+                                                    "execution_status": self.execution["status"],
+                                                    "self_excluded": True, "files": files})
+                  summary_keys = ("status", "complete_ancestry_audit", "fetched_heads", "graph_commits",
+                                  "main_reachable_commits", "raced_refs", "ancestry_only_candidates",
+                                  "held_ancestry_matches", "snapshot_global_holds", "fetched_blobs",
+                                  "remote_ref_writes", "merges", "deletes", "path_review_complete", "whole_hia_complete")
+                  print(json.dumps({key: self.execution.get(key) for key in summary_keys}, sort_keys=True))
+
+
+          def main():
+              parser = argparse.ArgumentParser()
+              parser.add_argument("--output", type=Path, required=True)
+              args = parser.parse_args()
+              token = os.environ.get("GITHUB_TOKEN", "")
+              auditor = Auditor(args.output, token)
+              code = 1
+              try:
+                  require(os.environ.get("GITHUB_REPOSITORY") == REPOSITORY, "unexpected workflow repository")
+                  require(os.environ.get("GITHUB_REF") == TRIGGER_REF and os.environ.get("GITHUB_EVENT_NAME") == "push",
+                          "only the approved existing runner-branch push may execute this audit")
+                  require(bool(token), "read-only GitHub token missing")
+                  auditor.audit()
+                  code = 0
+              except Exception as error:
+                  auditor.execution.update(status="FAIL_INCOMPLETE_ANCESTRY_AUDIT", complete_ancestry_audit=False,
+                                           error={"type": type(error).__name__, "message": str(error)})
+              finally:
+                  auditor.finish()
+              return code
+
+
+          if __name__ == "__main__":
+              sys.exit(main())
+          PY_INVENTORY_015A4F
+          python3 "${hia_audit_program}" --output "${hia_audit_output}"
+      - name: Preserve complete read-only inventory evidence
+        if: always()
+        timeout-minutes: 4
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hia-branch-inventory-015a4f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-branch-inventory-015a4f-evidence
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
