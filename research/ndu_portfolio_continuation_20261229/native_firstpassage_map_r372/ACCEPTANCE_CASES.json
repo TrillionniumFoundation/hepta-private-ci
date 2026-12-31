@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.hcsn.physical_interface.acceptance.source_only.v1",
+  "status": "NOT_RUN",
+  "purpose": "source-backed admission and later saved-data/interface checks, not a new physics implementation",
+  "cases": [
+    {
+      "id": "A01_source_identity",
+      "mode": "READ_ONLY_SOURCE",
+      "input": "frozen hcsn_qvi.rs plus UPSTREAM_PINS/SOURCE_PINS",
+      "accept": "full bytes and identities equal A1; no replacement"
+    },
+    {
+      "id": "A02_full_forward_context",
+      "mode": "INTERFACE_REQUIRED",
+      "input": "State plus proposed resumable/readout header",
+      "accept": "400 scalars plus input index/4 accumulated values/count; reject State-alone mean readout"
+    },
+    {
+      "id": "A03_clock_and_budget",
+      "mode": "INTERFACE_REQUIRED",
+      "input": "dt_bits, tick_index, sequence length, quota tag",
+      "accept": "clock explicit; quota not_modelled until transition changes; sequence cap is not reset quota"
+    },
+    {
+      "id": "A04_event_semantics",
+      "mode": "SAVED_TRACE_ONLY",
+      "input": "old active[0], next events/age7 and complete saved step",
+      "accept": "record expected mass and original rounding; no integer-spike or exact hit-time claim"
+    },
+    {
+      "id": "A05_new_frame_release",
+      "mode": "SAVED_TRACE_ONLY_OR_NEW_REVIEWED_QUALIFICATION",
+      "input": "existing pinned trace or old age0=1,b=-1/4,v=3/10",
+      "accept": "deposit(b_new) follows old active transport; no same-step drift of released mass"
+    },
+    {
+      "id": "A06_fifo_cohort",
+      "mode": "SAVED_TRACE_ONLY_OR_NEW_REVIEWED_QUALIFICATION",
+      "input": "old age7 unit cohort with complete finite trace",
+      "accept": "seven shifts to age0 then eighth subsequent step releases; retain end-tick convention"
+    },
+    {
+      "id": "A07_float_probability_scope",
+      "mode": "SAVED_TRACE_ONLY",
+      "input": "all 49 marginal entries including escape",
+      "accept": "separate tolerant machine admission and exact probability; min_full includes escape; explicit projection only"
+    },
+    {
+      "id": "A08_trace_omit_limit",
+      "mode": "READ_ONLY_CAPTURE",
+      "input": "capture.rs / endpoint receipt schema",
+      "accept": "parameters/input/features/logits only; hit time and full-state qualification remain unavailable"
+    },
+    {
+      "id": "A09_joint_output_objective",
+      "mode": "SOURCE_AND_INPUT_IDENTITY",
+      "input": "HEAD_MENU and model/input pins",
+      "accept": "one trained_raw, fixed weights/duplicates/authored payoff/shared-latent link; no mixed-law replacement"
+    },
+    {
+      "id": "A10_anchor_map",
+      "mode": "READ_ONLY_SOURCE",
+      "input": "TRAINED_EXPORT and proposed edit contract",
+      "accept": "native folded edit distinguished from W_prime/scale and phi_theta(anchor) derivative"
+    },
+    {
+      "id": "A11_PD01_remainder",
+      "mode": "READ_ONLY_SOURCE_AND_PAPER",
+      "input": "hcsn_pen_phase.rs lines140-218",
+      "accept": "recognize ODE hit/remainder and real <=1 hit/step; keep f32/libm and QVI scope separate"
+    },
+    {
+      "id": "A12_proof_applicability",
+      "mode": "DOCUMENT_ADMISSION",
+      "input": "first-passage theorem and exact native semantics",
+      "accept": "Euler/FIFO does not imply continuous first-passage theorem; upgrade is separate model/task"
+    }
+  ],
+  "no_execution_claims": {
+    "model": 0,
+    "native": 0,
+    "compile": 0,
+    "provider": 0,
+    "tests": 0
+  }
+}
