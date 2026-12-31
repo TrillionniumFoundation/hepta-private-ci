@@ -20,6 +20,10 @@ else:
     import hepta_ci_history as history
 
 
+class LiveReferencesChanged(ValueError):
+    """A fully read final snapshot differs from the prepared input identities."""
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -288,10 +292,10 @@ def qualify_merge(
         ),
     }
     record["live_references_after"] = live_after
-    require(
-        live_after == live_before,
-        "live references changed during merge preparation; a fresh snapshot is required",
-    )
+    if live_after != live_before:
+        raise LiveReferencesChanged(
+            "live references changed during merge preparation; a fresh snapshot is required"
+        )
     record.update(
         phase="verified",
         exact_merge_identity_match=current_merge,
@@ -303,6 +307,99 @@ def qualify_merge(
         ),
     )
     return record
+
+
+def qualify_with_base_retries(repository, *, record, record_path, **inputs):
+    """Retry a moving base with fresh qualification, retaining rejected attempts."""
+    failed_attempts = []
+    previous_bases = []
+    prepare_history = inputs.pop("prepare_history", history.prepare)
+    for attempt in range(1, 4):
+        current = {"retry_base_ancestors": list(previous_bases)}
+
+        def prepare(repository, commits, *, full_history):
+            prepare_history(
+                repository,
+                list(dict.fromkeys([*commits, *previous_bases])),
+                full_history=full_history,
+            )
+            for previous_base in previous_bases:
+                ancestry = subprocess.run(
+                    [
+                        "git",
+                        "--no-replace-objects",
+                        "merge-base",
+                        "--is-ancestor",
+                        previous_base,
+                        current["base_sha"],
+                    ],
+                    cwd=repository,
+                    capture_output=True,
+                    check=False,
+                )
+                require(
+                    ancestry.returncode == 0,
+                    "base rewound across qualification attempts",
+                )
+
+        try:
+            qualify_merge(repository, record=current, prepare_history=prepare, **inputs)
+        except (
+            ValueError,
+            KeyError,
+            TypeError,
+            OSError,
+            subprocess.SubprocessError,
+        ) as error:
+            current["error_type"] = type(error).__name__
+            directory = record_path.parent / (record_path.name + ".attempts")
+            directory.mkdir(parents=True, exist_ok=True)
+            receipt = directory / f"attempt-{attempt}.json"
+            diagnostic = {
+                "schema_version": 1,
+                "evidence_type": "diagnostic_only",
+                "diagnostic_kind": "rejected_prospective_merge_attempt",
+                "attempt": attempt,
+                "native_tests_executed": False,
+                "merge_authority": False,
+                "identity_record": current,
+            }
+            with receipt.open("x", encoding="utf-8") as stream:
+                stream.write(json.dumps(diagnostic, indent=2) + "\n")
+            failed_attempts.append(
+                {
+                    "attempt": attempt,
+                    "receipt": receipt.relative_to(record_path.parent).as_posix(),
+                    "identity_record": dict(current),
+                }
+            )
+            record.clear()
+            record.update(
+                current,
+                qualification_attempt_count=attempt,
+                failed_qualification_attempts=list(failed_attempts),
+            )
+            before = current.get("live_references_before", {})
+            after = current.get("live_references_after", {})
+            if not (
+                isinstance(error, LiveReferencesChanged)
+                and attempt < 3
+                and before.get("source_sha") == inputs["source"]
+                and after.get("source_sha") == inputs["source"]
+                and before.get("base_sha") != after.get("base_sha")
+            ):
+                raise
+            previous_bases = list(
+                dict.fromkeys([*previous_bases, before["base_sha"], after["base_sha"]])
+            )
+        else:
+            record.clear()
+            record.update(
+                current,
+                qualification_attempt_count=attempt,
+                failed_qualification_attempts=list(failed_attempts),
+            )
+            return record
 
 
 def main():
@@ -319,8 +416,9 @@ def main():
     args = parser.parse_args()
     record = {}
     try:
-        qualify_merge(
+        qualify_with_base_retries(
             Path.cwd(),
+            record_path=args.record,
             repository_name=args.repository,
             pr_number=args.pr_number,
             source=args.source,

@@ -369,14 +369,18 @@ class ProspectiveMergeTests(unittest.TestCase):
         self.assertEqual(self.git("rev-parse", "--is-shallow-repository"), "false")
         self.assertEqual(self.git("rev-parse", "HEAD"), self.source)
 
-    def run_cli(self, *, bad_source=False, optimized=False, event_merge=None):
+    def run_cli(
+        self, *, bad_source=False, optimized=False, event_merge=None, api_sequences=None
+    ):
         self.prepare_origin()
         if bad_source:
             self.responses["repos/example/repo/git/ref/pull/7/head"]["object"][
                 "sha"
             ] = self.advanced
         fixture = self.parent / "api.json"
-        fixture.write_text(json.dumps(self.responses))
+        fixture.write_text(
+            json.dumps({"responses": self.responses, "sequences": api_sequences or {}})
+        )
         binary = self.parent / "bin"
         binary.mkdir()
         gh = binary / "gh"
@@ -387,7 +391,16 @@ class ProspectiveMergeTests(unittest.TestCase):
             "    raise SystemExit(93)\n"
             "with open(os.environ['MERGE_API_FIXTURE']) as stream:\n"
             "    data=json.load(stream)\n"
-            "print(json.dumps(data[sys.argv[4]]))\n"
+            "path=sys.argv[4]\n"
+            "if path in data['sequences']:\n"
+            "    if not data['sequences'][path]:\n"
+            "        raise SystemExit(94)\n"
+            "    result=data['sequences'][path].pop(0)\n"
+            "    with open(os.environ['MERGE_API_FIXTURE'],'w') as stream:\n"
+            "        json.dump(data,stream)\n"
+            "else:\n"
+            "    result=data['responses'][path]\n"
+            "print(json.dumps(result))\n"
         )
         gh.chmod(0o700)
         record = self.parent / "record.json"
@@ -487,6 +500,168 @@ class ProspectiveMergeTests(unittest.TestCase):
         result, record, env, output = self.run_cli(bad_source=True, optimized=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse(record["exact_merge_identity_match"])
+        self.assertEqual(env, "sentinel=retained\n")
+        self.assertEqual(output, "sentinel=retained\n")
+
+    def advance_base(self, base, name, *, conflict=False):
+        self.git("checkout", "--detach", "-q", base)
+        path = self.repo / ("base" if conflict else name)
+        path.write_text(name + "\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", name)
+        result = self.git("rev-parse", "HEAD")
+        self.git("checkout", "--detach", "-q", self.source)
+        return result
+
+    def ref_sequence(self, path, values):
+        reference = self.responses["repos/example/repo/git/" + path]
+        return [
+            {**reference, "object": {"type": "commit", "sha": value}}
+            for value in values
+        ]
+
+    def test_cli_requalifies_moving_base_and_retains_failed_tree(self):
+        newer = self.advance_base(self.advanced, "later-base")
+        self.set_current_base(self.base)
+        event_merge = self.merge
+        result, record, env, output = self.run_cli(
+            event_merge=event_merge,
+            api_sequences={
+                "repos/example/repo/git/ref/heads/main": self.ref_sequence(
+                    "ref/heads/main", [self.advanced, newer, newer, newer]
+                )
+            },
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(record["qualification_attempt_count"], 2)
+        self.assertTrue(record["prospective_identity_verified"])
+        self.assertEqual(record["event_base_sha"], self.base)
+        self.assertEqual(record["event_merge_sha"], event_merge)
+        self.assertEqual(record["base_sha"], newer)
+        self.assertEqual(
+            record["live_references_before"], record["live_references_after"]
+        )
+        self.assertEqual(
+            record["expected_tree"],
+            self.git("merge-tree", "--write-tree", newer, self.source),
+        )
+        failed = record["failed_qualification_attempts"][0]
+        self.assertFalse(failed["identity_record"]["prospective_identity_verified"])
+        self.assertNotEqual(
+            failed["identity_record"]["expected_tree"], record["expected_tree"]
+        )
+        receipt = json.loads((self.parent / failed["receipt"]).read_text())
+        self.assertEqual(receipt["evidence_type"], "diagnostic_only")
+        self.assertEqual(receipt["identity_record"], failed["identity_record"])
+        self.assertFalse(receipt["native_tests_executed"])
+        self.assertEqual(
+            [line for line in env.splitlines() if line.startswith("BASE_SHA=")],
+            ["BASE_SHA=" + newer],
+        )
+        self.assertIn("expected_tree=" + record["expected_tree"] + "\n", output)
+        self.assertNotIn(failed["identity_record"]["expected_tree"], output)
+
+    def test_cli_source_movement_does_not_retry_even_when_base_moves(self):
+        result, record, env, output = self.run_cli(
+            api_sequences={
+                "repos/example/repo/git/ref/pull/7/head": self.ref_sequence(
+                    "ref/pull/7/head", [self.source, self.advanced]
+                ),
+                "repos/example/repo/git/ref/heads/main": self.ref_sequence(
+                    "ref/heads/main", [self.advanced, self.base]
+                ),
+            }
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(record["qualification_attempt_count"], 1)
+        self.assertFalse(record["prospective_identity_verified"])
+        self.assertEqual(env, "sentinel=retained\n")
+        self.assertEqual(output, "sentinel=retained\n")
+
+    def test_cli_merge_only_movement_does_not_retry(self):
+        result, record, env, output = self.run_cli(
+            api_sequences={
+                "repos/example/repo/git/ref/pull/7/merge": self.ref_sequence(
+                    "ref/pull/7/merge", [self.merge, self.source]
+                )
+            }
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(record["qualification_attempt_count"], 1)
+        self.assertFalse(record["prospective_identity_verified"])
+        self.assertEqual(env, "sentinel=retained\n")
+        self.assertEqual(output, "sentinel=retained\n")
+
+    def test_cli_rejects_base_rewind_across_attempts(self):
+        self.set_current_base(self.base)
+        result, record, env, output = self.run_cli(
+            event_merge=self.merge,
+            api_sequences={
+                "repos/example/repo/git/ref/heads/main": self.ref_sequence(
+                    "ref/heads/main", [self.advanced, self.base, self.base]
+                )
+            },
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(record["qualification_attempt_count"], 2)
+        self.assertEqual(record["phase"], "history")
+        self.assertFalse(record["prospective_identity_verified"])
+        self.assertEqual(env, "sentinel=retained\n")
+        self.assertEqual(output, "sentinel=retained\n")
+
+    def test_cli_bounds_requalification_and_preserves_every_failure(self):
+        bases = [self.advanced]
+        for index in range(3):
+            bases.append(self.advance_base(bases[-1], f"advance-{index}"))
+        self.set_current_base(self.base)
+        result, record, env, output = self.run_cli(
+            event_merge=self.merge,
+            api_sequences={
+                "repos/example/repo/git/ref/heads/main": self.ref_sequence(
+                    "ref/heads/main",
+                    [bases[0], bases[1], bases[1], bases[2], bases[2], bases[3]],
+                )
+            },
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(record["qualification_attempt_count"], 3)
+        self.assertFalse(record["prospective_identity_verified"])
+        self.assertEqual(len(record["failed_qualification_attempts"]), 3)
+        for attempt in record["failed_qualification_attempts"]:
+            receipt = json.loads((self.parent / attempt["receipt"]).read_text())
+            self.assertEqual(receipt["identity_record"], attempt["identity_record"])
+            self.assertFalse(
+                receipt["identity_record"]["prospective_identity_verified"]
+            )
+            self.assertFalse(receipt["native_tests_executed"])
+        self.assertEqual(env, "sentinel=retained\n")
+        self.assertEqual(output, "sentinel=retained\n")
+
+    def test_cli_retry_rejects_new_conflict_without_reusing_previous_tree(self):
+        (self.repo / "base").write_text("source-side change\n")
+        self.git("commit", "-qam", "conflicting source")
+        self.source = self.git("rev-parse", "HEAD")
+        conflicting = self.advance_base(
+            self.advanced, "later-conflicting-base", conflict=True
+        )
+        self.set_current_base(self.base)
+        result, record, env, output = self.run_cli(
+            event_merge=self.merge,
+            api_sequences={
+                "repos/example/repo/git/ref/heads/main": self.ref_sequence(
+                    "ref/heads/main", [self.advanced, conflicting, conflicting]
+                )
+            },
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(record["qualification_attempt_count"], 2)
+        self.assertEqual(record["phase"], "deterministic_tree")
+        self.assertFalse(record["prospective_identity_verified"])
+        self.assertNotIn("expected_tree", record)
+        self.assertIn(
+            "expected_tree",
+            record["failed_qualification_attempts"][0]["identity_record"],
+        )
         self.assertEqual(env, "sentinel=retained\n")
         self.assertEqual(output, "sentinel=retained\n")
 
