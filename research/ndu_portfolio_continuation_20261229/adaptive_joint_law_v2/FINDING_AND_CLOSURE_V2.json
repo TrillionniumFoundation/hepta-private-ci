@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.adaptive-joint-tv.finding-and-closure.v2",
+  "reviewer": "/root/restart_ledger",
+  "author": "ROOT",
+  "before": {
+    "git_blob": "2e2a66a7ec3b7eb67cd1695c50f23946f5951e5a",
+    "bytes": 9513,
+    "sha256": "f0244ce09cd303579029f009ae818d177953e7472985ce8fbc079f419f46d5de"
+  },
+  "after": {
+    "git_blob": "e23de63ea6e4e8a8f7eff682e102b7b30cb63489",
+    "bytes": 9990,
+    "sha256": "7517d0eddb9095d30385f80cda52fc29d62d9e41f3a40f6d568ab229ab87d787"
+  },
+  "code_unchanged": "4a8b6152d3d9ada3cd9a63da8edd56bfa171b380",
+  "finding": {
+    "id": "R1",
+    "status": "CLOSED_IN_V2",
+    "issue": "The V1 explicit NDU condition list omitted beta>=0 from the inherited closed-box model.",
+    "counterexample": {
+      "M": "1",
+      "rho": "1",
+      "lambda": "0",
+      "beta": "-3",
+      "children": [
+        "-1",
+        "0"
+      ],
+      "law_p": [
+        "1",
+        "0"
+      ],
+      "law_q": [
+        "0",
+        "1"
+      ],
+      "fees": [
+        "0",
+        "0"
+      ],
+      "root_values": [
+        "-1/2",
+        "0"
+      ],
+      "actual_difference": "1/2",
+      "a": "1/2",
+      "C_M": "-1/2",
+      "invalid_displayed_bound": "-1/4"
+    },
+    "repair": "V2 explicitly states M>0 and beta>=0; the existing law/fee Profile already rejected the counterexample."
+  },
+  "scope_precisions": [
+    "Pathwise drift/leaf/fee bounds or an explicit common event E with failure alpha_E; combine without independence as1-alpha-alpha_E.",
+    "The probability theorem ranges over finite N; this implementation rejects N>2^40 and confers no unlimited runtime budget."
+  ],
+  "edits": [
+    {
+      "before": "建议首版实现帽：R<=4096，2<=L_r<=256，0<=N<=2^40，alpha分子分母各<=64bit。A至多159bit；k和m是有界整数，mD^2至多58bit。循环只遍历声明行轴与本行计数，绝不枚举2^L个子集。真实CPU时间与持久化容量由执行入口另记。",
+      "after": "建议首版实现帽：R<=4096，2<=L_r<=256，0<=N<=2^40，alpha分子分母各<=64bit。A至多159bit；k和m是有界整数，mD^2至多58bit。循环只遍历声明行轴与本行计数，绝不枚举2^L个子集。真实CPU时间与持久化容量由执行入口另记。 时间一致概率结论覆盖任意有限N；当前整数实现只接受N<=2^40，超过即拒绝，不能将理论时间范围解释成无限执行资源。"
+    },
+    {
+      "before": "条件为rho>lambda>=0，beta M<=1，子值和真实/声明根均在[-M,0]，两个实际费用各在[0,(rho-lambda)M]。记",
+      "after": "条件为M>0，rho>lambda>=0，beta>=0，beta M<=1，子值和真实/声明根均在[-M,0]，两个实际费用各在[0,(rho-lambda)M]。记"
+    },
+    {
+      "before": "共享DAG仍用同一子节点的已证明误差；无需独立性，不将共享路径费用或误差重复相加。所有r_v在事件(T)同时成立，所以(N)也在该同一事件成立。量化叶误差、有限算术区间及统计律误差分别沿各自来源进入，不重复加同一数值区间宽度。",
+      "after": "叶误差、费用差f_v及未来漂移差d_r须为路径上成立的有效界；在此前提下所有r_v在事件(T)同时成立，故(N)也在同一事件成立。如果这些外部界仅在另一个共同事件E上成立，且P(E^c)<=alpha_E，则改在(T)∩E上传播，联合覆盖至少1-alpha-alpha_E；不要求E与(T)独立，相关置信预算必须一并记入。\n\n共享DAG仍用同一子节点的已证明误差；无需独立性，不将共享路径费用或误差重复相加。量化叶误差、有限算术区间及统计律误差分别沿各自来源进入，不重复加同一数值区间宽度。"
+    }
+  ],
+  "full_rebuild_exact": true,
+  "execution": {
+    "candidate": 0,
+    "reference": 0,
+    "fixture": 0,
+    "ast": 0,
+    "imports": 0,
+    "provider": 0,
+    "git_refs_modified": 0
+  }
+}
