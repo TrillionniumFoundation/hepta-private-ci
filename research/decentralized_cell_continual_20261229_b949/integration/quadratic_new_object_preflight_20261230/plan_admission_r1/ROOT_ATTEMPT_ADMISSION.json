@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.root-quadratic-new-object-complete-attempt-admission.v1",
+  "observed_utc": "2026-12-31T03:05:49.078341+00:00",
+  "request_id": "b949-quadratic-independent-colab-20261230-r1",
+  "plan_digest": "b2ec2d693109ddb003e47af4d9f6c4c1ae51b70532257abd67c99e7c1cf77ed8",
+  "provider_request_id": "hc-65b3cf5849eb9a389edd2f3ffee1ea1d769dd06b",
+  "plan_stdout_sha256": "063c6ffc20312ac8fa0ede19519b8d455f9014e10bbf8577a80bbdbb8746a00f",
+  "complete_attempt_authorized": true,
+  "max_execute_attempts": 1,
+  "target_dependency_imports_already_observed": false,
+  "numerical_qualification_already_passed": false,
+  "natural_text_fit_admitted_before_runtime_gates": false,
+  "formal_route_only": true,
+  "old_request_retry_authorized": false,
+  "dependency_installation_authorized": false,
+  "source_sha256": "9249d347012d2a13a6cea0a94344ed1ecdc1836331ef8c11da87d27ca63cf88a",
+  "private_input_manifest_sha256": "d8ab4b8172a108f07f99376fdf996469bb694cdfc7e14499a0ea3d9a1456150b",
+  "private_input_files": [
+    {
+      "bytes": 1098016,
+      "name": "original_whitelist.tar.gz",
+      "sha256": "50bf6b6b8ef7161bf80dae32786bd80b0b2b6d4fe31f75cca3551f4f43ed8b24"
+    },
+    {
+      "bytes": 35463,
+      "name": "quadratic_executor.tar.gz",
+      "sha256": "0ab552a2c3216c8aef1c2fb9cb81543e6ab71400ee0dd61a4d83a4e80346b534"
+    }
+  ],
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 100663296,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 4194304
+    },
+    "name": "private-ml-cpu600-as16g-art96m-v1",
+    "schema": "hepta-colab-resource-private-v1",
+    "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+  },
+  "process_profile": {
+    "address_space_bytes": 17179869184,
+    "affinity_count": 1,
+    "aggregate_memory_or_CPU_quota_claimed": false,
+    "cgroup_enforced": false,
+    "core_bytes": 0,
+    "cpu_hard_seconds": 560,
+    "cpu_soft_seconds": 550,
+    "file_bytes": 4194304,
+    "name": "private-cpu-process-600-as16g-v1",
+    "nice": 15,
+    "nofile": 64,
+    "scope": "scientific-child-process",
+    "wall_seconds": 600
+  },
+  "lease_until": 1798687143.251064,
+  "original_science_limits_unchanged": true,
+  "conditions": [
+    "Use exact planned identity once through normal execute; respect original account lock and all original admission.",
+    "No automatic new request, resume, account rotation, tolerance change, dependency installation or extended budget after any failure.",
+    "All 18 bounded controls and four seed forward/cache preflight consume this same complete attempt budget; four seed barrier precedes natural-text quadratic fit, not first forward.",
+    "If imports or preflight fail, retain original failure and available partials; do not claim a model or solve was called from dispatch counters alone.",
+    "Receive actual terminal owner/provider status, immutable artifacts and attestation binding; unresolved outcomes remain unresolved."
+  ],
+  "authorization_basis": "User explicitly authorized sustained research, controlled experiments and direct GitHub publication; root now admits this concrete reviewed independent attempt."
+}
