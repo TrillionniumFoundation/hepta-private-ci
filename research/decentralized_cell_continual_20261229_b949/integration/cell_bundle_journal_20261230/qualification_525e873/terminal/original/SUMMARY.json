@@ -1,0 +1,123 @@
+{
+  "admissions": {
+    "component_stages": {
+      "01-bundle-journal": false
+    },
+    "default_full_qualification_executed": false,
+    "no_tests_after_fix_or_fmt": true,
+    "postprocess": {},
+    "whole_adoption_recovery_qualified": false
+  },
+  "after_head_identity": {
+    "commit": "525e873a94920ab010920fb9d6cf92e0e11fcc18",
+    "dirty": false,
+    "parents": [
+      "d18ca70d53e19ff87f9942ba70e70a3058dc5885"
+    ],
+    "tree": "d22c8a97073460c0958b77ec85da4b078f486bd0"
+  },
+  "default_full_qualification_executed": false,
+  "derivative_identity": {
+    "base_commit": "525e873a94920ab010920fb9d6cf92e0e11fcc18",
+    "base_tree": "d22c8a97073460c0958b77ec85da4b078f486bd0",
+    "changed_files": {},
+    "patch": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "untracked_files": []
+  },
+  "independent_linux_result_not_a_mac_job_receipt": true,
+  "locks_after": {
+    "MODULE.bazel.lock": {
+      "bytes": 1750757,
+      "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+    },
+    "codex-rs/Cargo.lock": {
+      "bytes": 419848,
+      "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd"
+    }
+  },
+  "locks_before": {
+    "MODULE.bazel.lock": {
+      "bytes": 1750757,
+      "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+    },
+    "codex-rs/Cargo.lock": {
+      "bytes": 419848,
+      "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd"
+    }
+  },
+  "no_automatic_git_commit_or_push": true,
+  "postprocess_changes_retested": false,
+  "production_base": "d18ca70d53e19ff87f9942ba70e70a3058dc5885",
+  "real_power_loss_experiment_performed": false,
+  "schema": "hepta.cell-bundle-journal-qualification.v1",
+  "scope": "bundle-owner-file-witness-canonical-replay-13",
+  "setup_outcomes": "",
+  "stages": {
+    "01-bundle-journal": {
+      "after": {
+        "commit": "525e873a94920ab010920fb9d6cf92e0e11fcc18",
+        "dirty": false,
+        "parents": [
+          "d18ca70d53e19ff87f9942ba70e70a3058dc5885"
+        ],
+        "tree": "d22c8a97073460c0958b77ec85da4b078f486bd0"
+      },
+      "base_sha": "1c8fd07d2ebb044cb909b44277afbf24723068c4",
+      "before": {
+        "commit": "525e873a94920ab010920fb9d6cf92e0e11fcc18",
+        "dirty": false,
+        "parents": [
+          "d18ca70d53e19ff87f9942ba70e70a3058dc5885"
+        ],
+        "tree": "d22c8a97073460c0958b77ec85da4b078f486bd0"
+      },
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--lib",
+        "cell_parameter_bundle_journal",
+        "--test-threads=1"
+      ],
+      "command_exit_code": 100,
+      "elapsed_seconds": 17.05399797999999,
+      "error": "required tests were not observed passing",
+      "exit_code": 100,
+      "finished_at": "2026-12-31T06:20:57.196697+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 10472,
+      "log_file": "01-bundle-journal.json.21724edc5a3b470da65ff3226cbecf60.log",
+      "log_sha256": "94ac4be6d15735db1a7d4e0421d8f5693351f4a697e735bcdda978b9fcfd7caf",
+      "minimum_tests": 13,
+      "observed_failed_tests": 1,
+      "observed_passed_tests": 12,
+      "output_limit_exceeded": false,
+      "returncode": 100,
+      "run_attempt": "1",
+      "run_id": "52912415100",
+      "schema_version": 1,
+      "source_sha": "525e873a94920ab010920fb9d6cf92e0e11fcc18",
+      "started_at": "2026-12-31T06:20:40.142145+00:00",
+      "status": "failed",
+      "tested_sha": "525e873a94920ab010920fb9d6cf92e0e11fcc18",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    }
+  },
+  "status": "failed_or_incomplete",
+  "tested_source": {
+    "commit": "525e873a94920ab010920fb9d6cf92e0e11fcc18",
+    "dirty": false,
+    "parents": [
+      "d18ca70d53e19ff87f9942ba70e70a3058dc5885"
+    ],
+    "tree": "d22c8a97073460c0958b77ec85da4b078f486bd0"
+  },
+  "whole_adoption_recovery_qualified": false
+}
