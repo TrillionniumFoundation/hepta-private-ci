@@ -1,0 +1,75 @@
+{
+  "error": {
+    "changed": [
+      {
+        "op": "add",
+        "x": 7,
+        "y": 5,
+        "c": 0,
+        "before": {
+          "digit": "2",
+          "carry": "1",
+          "minMargin": 0.9999992251396179
+        },
+        "after": {
+          "digit": "3",
+          "carry": "1",
+          "minMargin": 0.9999992251396179
+        }
+      }
+    ],
+    "coefficients": 1262,
+    "offTarget": 0.0000013709068298339844,
+    "minimum": 0.9999945163726807,
+    "maxUnused": 2.265191056949334e-8
+  },
+  "repair": {
+    "changed": [],
+    "coefficients": 141,
+    "offTarget": 2.384185791015625e-7,
+    "minimum": 0.9999945163726807,
+    "maxUnused": 2.265191056949334e-8
+  },
+  "propagated": {
+    "add": {
+      "n": 10000,
+      "wrong": 155,
+      "rejected": 0,
+      "first": {
+        "inputs": [
+          "add",
+          "7",
+          "5"
+        ],
+        "expected": "12",
+        "read": "13",
+        "margin": 0.9999994039535522
+      }
+    },
+    "sub": {
+      "n": 10000,
+      "wrong": 0,
+      "rejected": 0,
+      "first": null
+    },
+    "mul": {
+      "n": 10000,
+      "wrong": 100,
+      "rejected": 0,
+      "first": {
+        "inputs": [
+          "mul",
+          "11",
+          "57"
+        ],
+        "expected": "627",
+        "read": "637",
+        "margin": 0.9999990463256836
+      }
+    }
+  },
+  "initial": "0be0ce6d4cfa0cfb6242db5cc5ed469f65275ec991c52a401752f198b542548d",
+  "corrected": "25459047d9ac39eaf539ca2400f93a370d66ddc1f8d3af8bfbaef49cb495895a",
+  "afterJournalUndo": "0be0ce6d4cfa0cfb6242db5cc5ed469f65275ec991c52a401752f198b542548d",
+  "journalBytes": 5120
+}

@@ -1,0 +1,206 @@
+{
+  "unit": "microseconds per call",
+  "repeats": 9,
+  "results": {
+    "HCSN": {
+      "build": {
+        "batch": 14,
+        "min": 911.08593,
+        "median": 924.695,
+        "max": 1047.85636
+      },
+      "digitAdd": {
+        "batch": 394,
+        "min": 27.42392,
+        "median": 27.92223,
+        "max": 31.34046
+      },
+      "digitSub": {
+        "batch": 544,
+        "min": 27.0187,
+        "median": 27.66152,
+        "max": 31.41403
+      },
+      "digitMul": {
+        "batch": 401,
+        "min": 37.16234,
+        "median": 37.90653,
+        "max": 41.0465
+      },
+      "mul2": {
+        "batch": 41,
+        "min": 372.99849,
+        "median": 402.21129,
+        "max": 458.6539
+      },
+      "add32": {
+        "batch": 16,
+        "min": 878.76306,
+        "median": 962.06744,
+        "max": 1164.505
+      },
+      "sub32negative": {
+        "batch": 9,
+        "min": 1781.10756,
+        "median": 1897.68056,
+        "max": 2359.684
+      },
+      "mul32": {
+        "batch": 1,
+        "min": 95608.409,
+        "median": 98745.095,
+        "max": 152510.755
+      }
+    },
+    "factored": {
+      "build": {
+        "batch": 14,
+        "min": 955.66171,
+        "median": 983.20536,
+        "max": 1318.48779
+      },
+      "digitAdd": {
+        "batch": 461,
+        "min": 11.03479,
+        "median": 11.3315,
+        "max": 13.51347
+      },
+      "digitSub": {
+        "batch": 483,
+        "min": 11.50512,
+        "median": 12.70154,
+        "max": 19.25523
+      },
+      "digitMul": {
+        "batch": 1011,
+        "min": 12.67892,
+        "median": 13.62046,
+        "max": 16.13291
+      },
+      "mul2": {
+        "batch": 105,
+        "min": 138.17509,
+        "median": 154.43985,
+        "max": 198.39112
+      },
+      "add32": {
+        "batch": 37,
+        "min": 374.77776,
+        "median": 408.01895,
+        "max": 444.13905
+      },
+      "sub32negative": {
+        "batch": 20,
+        "min": 760.98835,
+        "median": 805.0207,
+        "max": 989.37005
+      },
+      "mul32": {
+        "batch": 1,
+        "min": 36076.719,
+        "median": 37961.099,
+        "max": 49691.898
+      }
+    },
+    "table": {
+      "build": {
+        "batch": 94,
+        "min": 119.09789,
+        "median": 122.68639,
+        "max": 150.54752
+      },
+      "digitAdd": {
+        "batch": 19061,
+        "min": 0.07896,
+        "median": 0.08307,
+        "max": 0.1773
+      },
+      "digitSub": {
+        "batch": 50000,
+        "min": 0.08508,
+        "median": 0.08846,
+        "max": 0.12198
+      },
+      "digitMul": {
+        "batch": 50000,
+        "min": 0.07898,
+        "median": 0.08303,
+        "max": 0.09214
+      },
+      "mul2": {
+        "batch": 11946,
+        "min": 1.16358,
+        "median": 1.20773,
+        "max": 1.3037
+      },
+      "add32": {
+        "batch": 2916,
+        "min": 3.26163,
+        "median": 3.35645,
+        "max": 3.65791
+      },
+      "sub32negative": {
+        "batch": 2674,
+        "min": 5.80862,
+        "median": 5.85198,
+        "max": 6.11146
+      },
+      "mul32": {
+        "batch": 60,
+        "min": 219.12825,
+        "median": 222.21607,
+        "max": 231.96977
+      }
+    },
+    "attention": {
+      "build": {
+        "batch": 33,
+        "min": 181.08473,
+        "median": 195.58839,
+        "max": 258.95452
+      },
+      "digitAdd": {
+        "batch": 529,
+        "min": 8.56911,
+        "median": 8.66845,
+        "max": 9.55561
+      },
+      "digitSub": {
+        "batch": 1693,
+        "min": 8.6451,
+        "median": 8.80784,
+        "max": 11.07837
+      },
+      "digitMul": {
+        "batch": 287,
+        "min": 45.48461,
+        "median": 47.19524,
+        "max": 49.57077
+      },
+      "mul2": {
+        "batch": 56,
+        "min": 257.11248,
+        "median": 282.97093,
+        "max": 335.41996
+      },
+      "add32": {
+        "batch": 39,
+        "min": 292.80385,
+        "median": 299.5499,
+        "max": 325.12818
+      },
+      "sub32negative": {
+        "batch": 25,
+        "min": 579.13676,
+        "median": 586.45864,
+        "max": 644.06924
+      },
+      "mul32": {
+        "batch": 1,
+        "min": 63746.931,
+        "median": 65713.374,
+        "max": 81228.197
+      }
+    }
+  }
+}

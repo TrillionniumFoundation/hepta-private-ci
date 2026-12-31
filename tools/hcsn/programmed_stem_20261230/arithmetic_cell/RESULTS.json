@@ -1,0 +1,539 @@
+{
+  "schema": "Arithmetic.1",
+  "identity": "0be0ce6d4cfa0cfb6242db5cc5ed469f65275ec991c52a401752f198b542548d",
+  "weightCount": 23040,
+  "nonzero": 23040,
+  "bytes": {
+    "HCSN": 92160,
+    "factored": 101376,
+    "table": 1400,
+    "attention": 107200
+  },
+  "peakError": 0.0000054836273193359375,
+  "idle": {
+    "count": 2440,
+    "answers": 0,
+    "maxAbs": 2.265191056949334e-8
+  },
+  "factorDelta": 0.000005245208740234375,
+  "factorError": 0.0000011324882507324219,
+  "idleFast": 2.0354788077270314e-8,
+  "units": {
+    "HCSN": {
+      "add": {
+        "n": 200,
+        "ok": 200,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9999966025352478,
+        "first": null
+      },
+      "sub": {
+        "n": 200,
+        "ok": 200,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.999996542930603,
+        "first": null
+      },
+      "mul": {
+        "n": 1000,
+        "ok": 1000,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9999945163726807,
+        "first": null
+      }
+    },
+    "factored": {
+      "add": {
+        "n": 200,
+        "ok": 200,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9999989867210388,
+        "first": null
+      },
+      "sub": {
+        "n": 200,
+        "ok": 200,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9999990463256836,
+        "first": null
+      },
+      "mul": {
+        "n": 1000,
+        "ok": 1000,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9999988675117493,
+        "first": null
+      }
+    },
+    "table": {
+      "add": {
+        "n": 200,
+        "ok": 200,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 1,
+        "first": null
+      },
+      "sub": {
+        "n": 200,
+        "ok": 200,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 1,
+        "first": null
+      },
+      "mul": {
+        "n": 1000,
+        "ok": 1000,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 1,
+        "first": null
+      }
+    },
+    "attention": {
+      "add": {
+        "n": 200,
+        "ok": 200,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9991456866264343,
+        "first": null
+      },
+      "sub": {
+        "n": 200,
+        "ok": 200,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9990240931510925,
+        "first": null
+      },
+      "mul": {
+        "n": 1000,
+        "ok": 1000,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9986580610275269,
+        "first": null
+      }
+    }
+  },
+  "failures": {
+    "reset": {
+      "add": {
+        "n": 200,
+        "ok": 0,
+        "wrong": 0,
+        "declined": 200,
+        "minMargin": null,
+        "first": {
+          "args": [
+            "add",
+            "0",
+            "0",
+            "0"
+          ],
+          "expected": "00",
+          "result": null
+        }
+      },
+      "sub": {
+        "n": 200,
+        "ok": 0,
+        "wrong": 0,
+        "declined": 200,
+        "minMargin": null,
+        "first": {
+          "args": [
+            "sub",
+            "0",
+            "0",
+            "0"
+          ],
+          "expected": "00",
+          "result": null
+        }
+      },
+      "mul": {
+        "n": 1000,
+        "ok": 100,
+        "wrong": 0,
+        "declined": 900,
+        "minMargin": 1.9720304012298584,
+        "first": {
+          "args": [
+            "mul",
+            "0",
+            "1",
+            "0"
+          ],
+          "expected": "00",
+          "result": null
+        }
+      }
+    },
+    "noWord": {
+      "add": {
+        "n": 200,
+        "ok": 0,
+        "wrong": 0,
+        "declined": 200,
+        "minMargin": null,
+        "first": {
+          "args": [
+            "add",
+            "0",
+            "0",
+            "0"
+          ],
+          "expected": "00",
+          "result": null
+        }
+      },
+      "sub": {
+        "n": 200,
+        "ok": 0,
+        "wrong": 0,
+        "declined": 200,
+        "minMargin": null,
+        "first": {
+          "args": [
+            "sub",
+            "0",
+            "0",
+            "0"
+          ],
+          "expected": "00",
+          "result": null
+        }
+      },
+      "mul": {
+        "n": 1000,
+        "ok": 0,
+        "wrong": 0,
+        "declined": 1000,
+        "minMargin": null,
+        "first": {
+          "args": [
+            "mul",
+            "0",
+            "0",
+            "0"
+          ],
+          "expected": "00",
+          "result": null
+        }
+      }
+    },
+    "resetReady": {
+      "add": {
+        "n": 200,
+        "ok": 200,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9885339140892029,
+        "first": null
+      },
+      "sub": {
+        "n": 200,
+        "ok": 200,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9885338544845581,
+        "first": null
+      },
+      "mul": {
+        "n": 1000,
+        "ok": 1000,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.988531231880188,
+        "first": null
+      }
+    },
+    "uncoupled": {
+      "add": {
+        "n": 200,
+        "ok": 200,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.8708304166793823,
+        "first": null
+      },
+      "sub": {
+        "n": 200,
+        "ok": 200,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.8708304166793823,
+        "first": null
+      },
+      "mul": {
+        "n": 1000,
+        "ok": 1000,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.8708305358886719,
+        "first": null
+      }
+    },
+    "blank": {
+      "add": {
+        "n": 200,
+        "ok": 0,
+        "wrong": 0,
+        "declined": 200,
+        "minMargin": null,
+        "first": {
+          "args": [
+            "add",
+            "0",
+            "0",
+            "0"
+          ],
+          "expected": "00",
+          "result": null
+        }
+      },
+      "sub": {
+        "n": 200,
+        "ok": 0,
+        "wrong": 0,
+        "declined": 200,
+        "minMargin": null,
+        "first": {
+          "args": [
+            "sub",
+            "0",
+            "0",
+            "0"
+          ],
+          "expected": "00",
+          "result": null
+        }
+      },
+      "mul": {
+        "n": 1000,
+        "ok": 0,
+        "wrong": 0,
+        "declined": 1000,
+        "minMargin": null,
+        "first": {
+          "args": [
+            "mul",
+            "0",
+            "0",
+            "0"
+          ],
+          "expected": "00",
+          "result": null
+        }
+      }
+    },
+    "flipLowAdd": {
+      "add": {
+        "n": 200,
+        "ok": 0,
+        "wrong": 200,
+        "declined": 0,
+        "minMargin": 0.9999966025352478,
+        "first": {
+          "args": [
+            "add",
+            "0",
+            "0",
+            "0"
+          ],
+          "expected": "00",
+          "result": {
+            "digit": "1",
+            "carry": "0",
+            "minMargin": 0.9999991655349731
+          }
+        }
+      },
+      "sub": {
+        "n": 200,
+        "ok": 200,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.999996542930603,
+        "first": null
+      },
+      "mul": {
+        "n": 1000,
+        "ok": 1000,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9999945163726807,
+        "first": null
+      }
+    }
+  },
+  "invalid": 17,
+  "whole": {
+    "HCSN": {
+      "add": {
+        "n": 10448,
+        "ok": 10448,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9999966025352478,
+        "first": null
+      },
+      "sub": {
+        "n": 10448,
+        "ok": 10448,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.999996542930603,
+        "first": null
+      },
+      "mul": {
+        "n": 10448,
+        "ok": 10448,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9999945163726807,
+        "first": null
+      }
+    },
+    "factored": {
+      "add": {
+        "n": 10448,
+        "ok": 10448,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9999989867210388,
+        "first": null
+      },
+      "sub": {
+        "n": 10448,
+        "ok": 10448,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9999990463256836,
+        "first": null
+      },
+      "mul": {
+        "n": 10448,
+        "ok": 10448,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9999988675117493,
+        "first": null
+      }
+    },
+    "table": {
+      "add": {
+        "n": 10448,
+        "ok": 10448,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 1,
+        "first": null
+      },
+      "sub": {
+        "n": 10448,
+        "ok": 10448,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 1,
+        "first": null
+      },
+      "mul": {
+        "n": 10448,
+        "ok": 10448,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 1,
+        "first": null
+      }
+    },
+    "attention": {
+      "add": {
+        "n": 10448,
+        "ok": 10448,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9991456866264343,
+        "first": null
+      },
+      "sub": {
+        "n": 10448,
+        "ok": 10448,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9990240931510925,
+        "first": null
+      },
+      "mul": {
+        "n": 10448,
+        "ok": 10448,
+        "wrong": 0,
+        "declined": 0,
+        "minMargin": 0.9986580610275269,
+        "first": null
+      }
+    }
+  },
+  "scopes": {
+    "cartesian": 10000,
+    "boundary": 288,
+    "generated": 160
+  },
+  "primitiveCalls": {
+    "HCSN": 485381,
+    "factored": 485381,
+    "table": 485381,
+    "attention": 485381
+  },
+  "examples": [
+    {
+      "args": [
+        "add",
+        "13",
+        "57"
+      ],
+      "answer": "70",
+      "steps": 2,
+      "minMargin": 0.9999989867210388
+    },
+    {
+      "args": [
+        "sub",
+        "13",
+        "57"
+      ],
+      "answer": "-44",
+      "steps": 4,
+      "minMargin": 0.9999982118606567
+    },
+    {
+      "args": [
+        "mul",
+        "13",
+        "57"
+      ],
+      "answer": "741",
+      "steps": 12,
+      "minMargin": 0.9999963045120239
+    },
+    {
+      "args": [
+        "mul",
+        "99999999999999999999999999999999",
+        "99999999999999999999999999999999"
+      ],
+      "answer": "9999999999999999999999999999999800000000000000000000000000000001",
+      "steps": 3072,
+      "minMargin": 0.9999966025352478
+    }
+  ]
+}
