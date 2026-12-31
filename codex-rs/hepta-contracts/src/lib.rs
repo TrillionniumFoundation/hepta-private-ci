@@ -21,6 +21,7 @@ mod callers_manifest_tests;
 mod canonical;
 mod final_use;
 mod final_use_control;
+mod hcsn_pen_task_result;
 mod identity;
 mod memory;
 mod provider;
@@ -81,6 +82,10 @@ pub use verified_use_witness::VerifiedUseAuthorityRefV1;
 pub use verified_use_witness::VerifiedUseBoundaryV1;
 pub use verified_use_witness::VerifiedUseTokenWitnessV1;
 pub use verified_use_witness::VerifiedUseWitnessError;
+
+pub use hcsn_pen_task_result::HCSN_PEN_TASK_RESULT_BYTES_V1;
+pub use hcsn_pen_task_result::HcsnPenTaskResultErrorV1;
+pub use hcsn_pen_task_result::HcsnPenTaskResultV1;
 
 pub use agent_id::AgentId;
 pub use agent_id::AgentIdParseError;

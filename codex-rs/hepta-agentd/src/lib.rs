@@ -124,6 +124,8 @@ pub use browser_servo::ChildBrowserTransport;
 pub use client::AgentdClient;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT;
+pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_EXACT_PACKET_V1;
+pub use codex_hepta_agent_protocol::AutomationEffectWireProfile;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_CANONICAL_INTELLIGENCE_V1;
 pub use codex_hepta_agent_protocol::AGENTD_CONTROL_OVERLOAD_FRAME;
 pub use codex_hepta_agent_protocol::AGENTD_CONTROL_SCHEMA_VERSION;
