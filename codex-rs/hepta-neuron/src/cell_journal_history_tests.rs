@@ -347,3 +347,6 @@ fn unavailable_final_witness_fences_without_a_recovery_cas() {
 
 #[path = "cell_journal_history_capacity_tests.rs"]
 mod capacity;
+
+#[path = "cell_journal_operation_history_tests.rs"]
+mod operation_history;

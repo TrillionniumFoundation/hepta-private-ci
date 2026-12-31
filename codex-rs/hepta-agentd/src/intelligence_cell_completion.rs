@@ -141,8 +141,9 @@ impl<'a, W: AnchorWitnessStore, N: CellKernelV1> AgentdCellStepBindingV1<'a, W, 
     }
 
     /// Accept only an exact committed replay from the original population,
-    /// followed by its current independently witnessed checkpoint. No arbitrary
-    /// caller checkpoint or proposed output can construct a completion token.
+    /// followed by its original commit frame and current independently witnessed
+    /// checkpoint. History never bypasses the existing current-state gate.
+    /// No caller checkpoint or proposed output can construct a completion token.
     pub fn finish(
         self,
         receipt: CellDecisionReceiptV1,
@@ -151,7 +152,7 @@ impl<'a, W: AnchorWitnessStore, N: CellKernelV1> AgentdCellStepBindingV1<'a, W, 
     ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1> {
         let replayed = match self
             .run
-            .prepare_deferred_step(&CommittedOnlyEncoder, self.step, now_micros)
+            .prepare_deferred_step(&CommittedOnlyEncoder, self.step.clone(), now_micros)
             .map_err(cell_failure)?
         {
             CellDeferredPreparationV1::Replayed(receipt) => *receipt,
@@ -174,6 +175,14 @@ impl<'a, W: AnchorWitnessStore, N: CellKernelV1> AgentdCellStepBindingV1<'a, W, 
                 CanonicalPortFailureClassV1::TimedOut,
             ));
         }
+        let mut history = self
+            .run
+            .witnessed_step_history(&self.step)
+            .map_err(cell_failure)?;
+        let original = history
+            .checkpoints
+            .pop()
+            .ok_or_else(|| cell_failure(CellExecutionError::OperationConflict))?;
         let checkpoint = self
             .run
             .witnessed_checkpoint(
@@ -182,7 +191,12 @@ impl<'a, W: AnchorWitnessStore, N: CellKernelV1> AgentdCellStepBindingV1<'a, W, 
                 receipt.semantic_request_digest,
             )
             .map_err(cell_failure)?;
-        if checkpoint.receipt != receipt {
+        if checkpoint.receipt != receipt
+            || original.receipt != receipt
+            || original.partition_snapshot != checkpoint.partition_snapshot
+            || history.journal_header_digest != checkpoint.journal_header_digest
+            || history.observed_current_head != checkpoint.shared_frame_anchor
+        {
             return Err(failure(
                 "Cell current receipt",
                 CanonicalPortFailureClassV1::Indeterminate,
@@ -195,8 +209,13 @@ impl<'a, W: AnchorWitnessStore, N: CellKernelV1> AgentdCellStepBindingV1<'a, W, 
         let checkpoint = sparse_view(checkpoint).map_err(cell_failure)?;
         let features = AgentdCommittedCellFeaturesV1 {
             role,
-            feature_snapshot_digest: feature_digest(&self.input, &checkpoint),
+            feature_snapshot_digest: feature_digest(
+                &self.input,
+                &checkpoint,
+                original.commit_frame_anchor,
+            ),
             checkpoint,
+            commit_frame_anchor: original.commit_frame_anchor,
         };
         let original = self.template.clone();
         let policy = scorer.score_committed(&features, self.template)?;

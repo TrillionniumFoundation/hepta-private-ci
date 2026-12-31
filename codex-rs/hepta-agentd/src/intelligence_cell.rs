@@ -20,6 +20,7 @@ use codex_hepta_neuron::CellPopulationRunV1;
 use codex_hepta_neuron::CellScopeV1;
 use codex_hepta_neuron::CellStepInputV1;
 use codex_hepta_neuron::CellWitnessedCheckpointV1;
+use codex_hepta_neuron::JournalAnchor;
 use codex_hepta_neuron::NeuronInferenceControlPort;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
@@ -41,6 +42,7 @@ pub struct AgentdCommittedCellFeaturesV1 {
         codex_hepta_types::CellRoleV1,
     )>,
     checkpoint: CellWitnessedCheckpointV1,
+    commit_frame_anchor: JournalAnchor,
     feature_snapshot_digest: Digest32,
 }
 
@@ -59,13 +61,20 @@ impl AgentdCommittedCellFeaturesV1 {
         &self.checkpoint
     }
 
+    /// Original execution frame, separate from the current shared-head observation.
+    pub fn commit_frame_anchor(&self) -> JournalAnchor {
+        self.commit_frame_anchor
+    }
+
+    /// V2 binds the original frame; scorers need evidence over this exact value.
     pub fn feature_snapshot_digest(&self) -> Digest32 {
         self.feature_snapshot_digest
     }
 
     pub(crate) fn binds(&self, input: &CanonicalPortInputV1) -> bool {
         input.stage == CanonicalStageV1::NeuralSignalCollected
-            && self.feature_snapshot_digest == feature_digest(input, &self.checkpoint)
+            && self.feature_snapshot_digest
+                == feature_digest(input, &self.checkpoint, self.commit_frame_anchor)
     }
 }
 
@@ -382,9 +391,11 @@ where
 fn feature_digest(
     input: &CanonicalPortInputV1,
     checkpoint: &CellWitnessedCheckpointV1,
+    commit_frame_anchor: JournalAnchor,
 ) -> Digest32 {
-    let mut bytes = b"hepta.agentd.committed-cell-features.v1\0".to_vec();
+    let mut bytes = b"hepta.agentd.committed-cell-features.v2\0".to_vec();
     bytes.extend_from_slice(input.run_id.as_str().as_bytes());
+    bytes.extend_from_slice(&commit_frame_anchor.sequence.to_be_bytes());
     let receipt = &checkpoint.receipt;
     for digest in [
         input.snapshot_digest,
@@ -392,7 +403,7 @@ fn feature_digest(
         input.candidate_set_digest,
         input.predecessor_digest,
         checkpoint.journal_header_digest,
-        checkpoint.shared_frame_anchor.checkpoint_digest,
+        commit_frame_anchor.checkpoint_digest,
         checkpoint.partition_snapshot.definition_digest,
         receipt.scope.digest(),
         receipt.source_frontier,

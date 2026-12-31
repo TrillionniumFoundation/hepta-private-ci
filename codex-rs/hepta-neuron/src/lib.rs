@@ -153,6 +153,7 @@ pub use cell_journal::CELL_SPARSE_MEM_QUERY_MAX_BYTES_V1;
 pub use cell_journal::CELL_SPARSE_MEM_READSET_MAX_BYTES_V1;
 pub use cell_journal::CellHistoricalCheckpointQueryV1;
 pub use cell_journal::CellHistoricalCheckpointV1;
+pub use cell_journal::CellHistoricalOperationQueryV1;
 pub use cell_journal::CellJournalPartitionV1;
 pub use cell_journal::CellJournalPartitionV2;
 pub use cell_journal::CellMemCurrentCommitKeyV1;
