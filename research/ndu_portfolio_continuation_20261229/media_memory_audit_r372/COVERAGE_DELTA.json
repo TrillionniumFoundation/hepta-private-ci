@@ -1,0 +1,227 @@
+{
+  "schema": "hepta.fixed85.canonical-new-semantic-coverage.v1",
+  "fixed_commit": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "fixed_tree": "eee74624a5298d89daeb1000a3ded54535275ee8",
+  "joined_input": {
+    "bytes": 68168,
+    "path": "/workspace/scratch/282018167c22/ndu_r372_repository_audit_recovered/ROOT_JOINED_COVERAGE/JOINED_COVERAGE.json",
+    "sha256": "59dcdae76033c7fb954fd78101304023a3a85e6303f5dc6822c2269fc5de8b77"
+  },
+  "remaining_input": {
+    "bytes": 445585,
+    "count": 2626,
+    "path": "/workspace/scratch/282018167c22/ndu_r372_repository_audit_recovered/ROOT_JOINED_COVERAGE/CANONICAL_REMAINING.json",
+    "sha256": "f637d67d6e16e2f9b41302fe960d167e6ec03ca0e4b3288714ad26dd8cb3f8d4"
+  },
+  "existing_canonical": 1272,
+  "canonical_denominator": 3898,
+  "new_canonical": 20,
+  "proposed_joined_canonical": 1292,
+  "proposed_remaining": 2606,
+  "parent_ledger_modified": false,
+  "complete_repository_audit": false,
+  "latest_main_full_audit": false,
+  "missing_231_to_297_not_reconstructed": true,
+  "rows": [
+    {
+      "path": "codex-rs/hepta-intelligence-eval/examples/memory_cell_lab.rs",
+      "git_blob": "d916063a39a3443ce62313d0f7b3e371ce0f9a6f",
+      "bytes": 4576,
+      "sha256": "424bc92398537c732fae3e203165f32a87f0ed417e21663d47162efa1309ce39",
+      "line_count": 124,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取124行。smoke/run/build-smoke先创建独占输出目录，校验语料，训练7臂，逐bundle编码/解码相等后导出dynamic_equal_capacity，再生成完整报告和存储字节收据。infer-transfer是单独读模型并预测的CLI分支。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/examples/memory_cell_lab/build_observations.rs",
+      "git_blob": "719ab1a58011e1bb3c596eb56ccc3ae5fb54b4b9",
+      "bytes": 6045,
+      "sha256": "ffef230e33cf524fba2531e6056f463842282c5207e3b9d8b38bc0a0e903b779",
+      "line_count": 143,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取143行。80个生成程序按5个记录窗口分组，每个实际尝试original及4个修复编译；唯一成功修复给procedure标签，预定错误类别给semantic标签；保留source/stderr/status/compiler version。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/examples/memory_cell_lab/controls.rs",
+      "git_blob": "2651154929ac37dbced2346d64f5248899178f70",
+      "bytes": 8030,
+      "sha256": "4bac4f04de360c67d26c6c0cb95172c7c94c50989218424dfc252adb2f0a1aad",
+      "line_count": 227,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取227行。4个固定容量神经臂、1个等容量动态臂、2个检索臂。候选以scope、generation+1、参数数相等、train roots包含关系准入；select上两domain各至少8条且joint accuracy不低于parent的98%，然后含固定序列化/路由惩罚的loss改善才采用。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/examples/memory_cell_lab/data.rs",
+      "git_blob": "c6ef666a1d54d737c959d99f4f07e9267703763a",
+      "bytes": 6485,
+      "sha256": "c72168dda9ee771d43fcfa4f484052407ff3d1ab7af006b57a2b190daccf752a",
+      "line_count": 204,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取204行。TSV有12字段，5个split、单scope、唯一episode、root和相同query不能跨split；train/select/future-a/future-b时间区间严格有序。编码是32维冻结hashed words（偏置、domain、30词hash桶L2归一），最多512词；两目标各4类。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/examples/memory_cell_lab/faults.rs",
+      "git_blob": "43db30ce454daacde63d840fe7766f5d653b6ece",
+      "bytes": 14999,
+      "sha256": "21dcfb9a85ea7b20eefde147d1a1c6a428772f6e9c0f534db82bbebaa9a02fcc",
+      "line_count": 420,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取420行。独立control保存epoch/撤销frontier；snapshot有generation、active/pending、lineage和idempotent op receipts；apply核epoch、同ID语义、CAS、容量和revocation，split先prepare后commit；发布temp/fsync/rename/dir fsync，迁移先升control fence，失败恢复只能追到下一epoch。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/examples/memory_cell_lab/model.rs",
+      "git_blob": "2f45f6a9305da9a6e349ae603200012ac213134e",
+      "bytes": 8853,
+      "sha256": "5a6b0943509f73789ff8094e99406c079211111b9f521b1584869b27e4154f97",
+      "line_count": 270,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取270行。rank1..32的tanh hidden+两个4类softmax头，固定0.08训练步；只train split更新，256round轮转样本，单cell或按domain路由；bundle保scope/generation/training roots和全部f64 hex words并严格decode。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/examples/memory_cell_lab/report.rs",
+      "git_blob": "7e910d553155db7025df7273e61100117dbf497d",
+      "bytes": 10184,
+      "sha256": "38f9f71e841ffd213d0f81c468c3e64a2413f1c7c736a768523993d8651e1f2e",
+      "line_count": 260,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取260行。按source root等权joint accuracy、21项Bonferroni Hoeffding，另报按row NLL/Brier/ECE、latency、read估计；7臂×3报告窗口，dynamic vs static的两future严格区间门和2%retention回归屏。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/examples/memory_cell_lab/retrieval.rs",
+      "git_blob": "013f0bd7e18d6db1d0e16b282fe6157022f89eca",
+      "bytes": 3591,
+      "sha256": "a23a175b9b002a9e23425113021b502d7a5c1984c96c459a1a0defa0247a23b1",
+      "line_count": 98,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取98行。限定same-scope train文档，按ID排序截断scan_limit；BM25和32维冻结features cosine分别排名，再RRF合并，top4的标签加平滑得到两头概率并保留evidence字符串。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/examples/memory_cell_lab/transfer.rs",
+      "git_blob": "c6b64f923d94cbbc6846e36d2a20684a2962d669",
+      "bytes": 3552,
+      "sha256": "e1844a9d48a6bd61d5dbabc3f30e9dc73055fa219cf694a3f6c13c756fac1d94",
+      "line_count": 98,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取98行。导出model.bundle与future-a无标签query，再从保存bundle独立预测；当前revocation view与权重分离，若明确提供则检查全部training roots；全部query有效后create_new输出+sync_all。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/examples/mem1_fast_memory.rs",
+      "git_blob": "d8d31b33ae29b4250d7877c4fc4824319dd9fba3",
+      "bytes": 7833,
+      "sha256": "17f13eb54d25f2b5ffc083b9151bab5132fabf6084e80184d139c6e1a41d6acc",
+      "line_count": 212,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取212行。70,000B行协议接真实FastMemoryV1 create/predict/update/checkpoint/restore/reset；固定scope/snapshot vector、model/adapter身份，update使用当前state_digest及外部support digest，restore核anchor。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/examples/intuition_authenticated_fast_gate.rs",
+      "git_blob": "d9b1f75424a131b73a89cd88e506f6377777de62",
+      "bytes": 14256,
+      "sha256": "997e81f2dd36c23cdd4b04d4a7d5b43d5502546f9a142617875c1ecc8ceb3d3b",
+      "line_count": 374,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取374行。固定三角色签名fixture分别绑定completeness/profile/runtime canonical payload与scoring/assignment，调用decide_authenticated_intuition_v2；4种candidate counts，每种16warmup+200samples，p99≤50ms/throughput≥20门。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/hepta-intuition/examples/fast_gate.rs",
+      "git_blob": "b4afc347705666ad795910e1c4d98b10dba95086",
+      "bytes": 11396,
+      "sha256": "3b28ac5e0c5b7da40cccaa946dd924bf79b7d15ae0a550ddb20e54e9b344b183",
+      "line_count": 311,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取311行。真实decide_calibrated_v3调用，四种候选大小、100warmup后2000/1000/500/300个计时样本；统计分配总量除iterations、p50/p95/p99和计时总和吞吐，断言各固定门。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/core/src/image_preparation.rs",
+      "git_blob": "d90106929f984bddd010337edb65544a8acc3d7f",
+      "bytes": 12649,
+      "sha256": "18ff4906d3bd658501ceff21494502fdf87cf92d774ed55f4d7970f943c8245e",
+      "line_count": 328,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取328行。统一处理message/tool image，HTTP(S)拒绝，非data非remote保留交下游；data URL由共用图像工具解码并用2048dimension/2500patch或6000/10000limits，记录source/prepared尺寸。错误换明确placeholder，按开关加入resize notice；UnifiedBudget设置Original兼容hint。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/view_image.rs",
+      "git_blob": "22ed3415908aaf3bfd539055973ac34ee0881aac",
+      "bytes": 18477,
+      "sha256": "da68d14493de3f529cb08e4c010c4615ab584db51855a5fff478a10f7689a29a",
+      "line_count": 504,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取504行。检查图像输入能力，解析high/original及environment_id，从turn选定环境cwd解析PathUri，metadata和read均传sandbox，确认文件/实际图像解码后返回raw data URL，由history集中准备；发ImageView start/complete，日志省略图片字节。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/view_image_spec.rs",
+      "git_blob": "f28d9f8b1ab5a2f62be97e04c044699198039e95",
+      "bytes": 2705,
+      "sha256": "58eecba655498ca81d5acd908cc9ae62622d7dea9004abd487d5d0940f771f83",
+      "line_count": 74,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取74行。按能力与unified模式显示detail字段，environment_id可选，path必填/禁止其他属性；输出unified只image_url，其余要求image_url+detail。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/core/src/context/image_resize_notice.rs",
+      "git_blob": "53f98d4a0429bef81ecf127618bc6d5e5660710b",
+      "bytes": 2196,
+      "sha256": "ab8523d446825faa86c117fd31e9c0e41bc874d4d6268990adbcbb0274e7d458",
+      "line_count": 79,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取79行。保存原/准备后尺寸和image序号；渲染独立developer message、专属kind和markers，分别注明前条用户输入或tool output。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/core/src/context/unsupported_media.rs",
+      "git_blob": "8b225649c0e993249dd5aa9af5df4ec6b6daef5d",
+      "bytes": 1052,
+      "sha256": "e42a0a8c430a6086a299301240bde271d84065e2ed7cf3f7cb8fa6d33067aa47",
+      "line_count": 42,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取42行。固定image/audio unsupported文本、内容kind和user role；无markers，仅向模型保留缺失媒体事实。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/protocol/src/local_media.rs",
+      "git_blob": "7e4cbd9dfdc90d2370569d55aa0d2131da91a0b9",
+      "bytes": 3301,
+      "sha256": "ed8bddd5ceb21199df5ceb69ee698c52ab5b6256ae4bbef67fd61bbd983c0f7f",
+      "line_count": 93,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取93行。LocalImage/LocalAudio快照到可携带data URL；同fd metadata长度先核，再take(max+1)读取并核增长；图片走load_for_prompt_bytes，音频按wav/mp3/m4a/webm/ogg后缀选MIME。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/utils/audio/src/lib.rs",
+      "git_blob": "a2adf86f72082042fb33d8fc4e7154edd77ce610",
+      "bytes": 9627,
+      "sha256": "4dce6c117da5b76f84f599c3d3e78bb3f2b8f04d7bca244253d4650aa9f4b1f4",
+      "line_count": 259,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取259行。音频data URL/MIME别名/base64规范化，encoded与decoded长度门，错误换placeholder；32entry缓存，symphonia探测容器track/media duration后按10tokens/s估算，失败回退字符串近似token。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    },
+    {
+      "path": "codex-rs/ext/items/src/image_generation.rs",
+      "git_blob": "b7e6f15e580ae7955578a2a8d81cfcb8dfaf28bb",
+      "bytes": 1403,
+      "sha256": "720680b10d8d13c7f532fb83b412c0d211486a8911377d25db599039a5d1f3a9",
+      "line_count": 41,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "finding": "完整读取41行。serde/TS/JsonSchema定义image extension owned item及usage limit failure，暴露id/status/revised_prompt/result/transparent/saved_path；core和rollout只通过ExtensionItem envelope携带。",
+      "retained_package": "ndu_r372_repository_media_memory_batch_282018_v1"
+    }
+  ]
+}
