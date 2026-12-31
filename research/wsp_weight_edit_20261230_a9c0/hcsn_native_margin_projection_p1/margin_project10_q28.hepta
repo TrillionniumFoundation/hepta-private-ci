@@ -1,0 +1,184 @@
+hia-asm.v1 hepta.hia.program.v9 margin_projection10
+fn round_ratio(num:i64,den:i64) -> (i64,bool) effects(trap) entry(rr)
+block rr(num:i64,den:i64)
+  z:i64 = const() {"value":0}
+  one:i64 = const() {"value":1}
+  two:i64 = const() {"value":2}
+  neg:bool = compare.lt(num,z)
+  negative:i64 = int.neg.checked(num)
+  mag:i64 = select(neg,negative,num)
+  quot:i64 = int.div.checked(mag,den)
+  rem:i64 = int.rem.checked(mag,den)
+  rem2:i64 = int.mul.checked(rem,two)
+  above:bool = compare.gt(rem2,den)
+  tie:bool = compare.eq(rem2,den)
+  odd_word:i64 = bit.and(quot,one)
+  odd:bool = compare.eq(odd_word,one)
+  tie_up:bool = bool.and(tie,odd)
+  up:bool = bool.or(above,tie_up)
+  inc:i64 = select(up,one,z)
+  rounded:i64 = int.add.checked(quot,inc)
+  rounded_neg:i64 = int.neg.checked(rounded)
+  answer:i64 = select(neg,rounded_neg,rounded)
+  rounded_ok:bool = const() {"value":true}
+  ret(answer,rounded_ok)
+end
+
+fn projection_sum10(source:readbuf,base:usize,label:usize) -> (i64,i64) effects(read,trap) entry(ps)
+block ps(source:readbuf,base:usize,label:usize)
+  ps_width:usize = const() {"value":8}
+  ps_label_off:usize = int.mul.checked(label,ps_width)
+  ps_off:usize = int.add.checked(base,ps_label_off)
+  ps_word:u64 = buffer.load.u64.le(source,ps_off)
+  ps_total:i64 = int.cast(ps_word) {"mode":"wrap"}
+  ps_y:u64 = int.cast(label) {"mode":"checked"}
+  ps_one:u64 = const() {"value":1}
+  ps_mask:u64 = int.shl.checked(ps_one,ps_y)
+  ps_count:i64 = const() {"value":1}
+  jump outer(source,base,ps_mask,ps_total,ps_count)
+block outer(o_s:readbuf,o_base:usize,o_mask:u64,o_total:i64,o_count:i64)
+  o_ten:i64 = const() {"value":10}
+  o_more:bool = compare.lt(o_count,o_ten)
+  o_zero:usize = const() {"value":0}
+  o_low:i64 = const() {"value":-1099511627777}
+  branch o_more scan(o_s,o_base,o_mask,o_total,o_count,o_zero,o_low,o_zero) done(o_total,o_count)
+block scan(s_s:readbuf,s_base:usize,s_mask:u64,s_total:i64,s_count:i64,s_j:usize,s_best:i64,s_index:usize)
+  s_ten:usize = const() {"value":10}
+  s_more:bool = compare.lt(s_j,s_ten)
+  branch s_more inspect(s_s,s_base,s_mask,s_total,s_count,s_j,s_best,s_index) decide(s_s,s_base,s_mask,s_total,s_count,s_best,s_index)
+block inspect(i_s:readbuf,i_base:usize,i_mask:u64,i_total:i64,i_count:i64,i_j:usize,i_best:i64,i_index:usize)
+  i_width:usize = const() {"value":8}
+  i_rel:usize = int.mul.checked(i_j,i_width)
+  i_off:usize = int.add.checked(i_base,i_rel)
+  i_word:u64 = buffer.load.u64.le(i_s,i_off)
+  i_score:i64 = int.cast(i_word) {"mode":"wrap"}
+  i_gap:i64 = const() {"value":1179625963}
+  i_point:i64 = int.add.checked(i_score,i_gap)
+  i_bitno:u64 = int.cast(i_j) {"mode":"checked"}
+  i_one:u64 = const() {"value":1}
+  i_bit:u64 = int.shl.checked(i_one,i_bitno)
+  i_selected:u64 = bit.and(i_mask,i_bit)
+  i_zero:u64 = const() {"value":0}
+  i_free:bool = compare.eq(i_selected,i_zero)
+  i_better:bool = compare.gt(i_point,i_best)
+  i_choose:bool = bool.and(i_free,i_better)
+  i_newbest:i64 = select(i_choose,i_point,i_best)
+  i_newindex:usize = select(i_choose,i_j,i_index)
+  i_step:usize = const() {"value":1}
+  i_next:usize = int.add.checked(i_j,i_step)
+  jump scan(i_s,i_base,i_mask,i_total,i_count,i_next,i_newbest,i_newindex)
+block decide(d_s:readbuf,d_base:usize,d_mask:u64,d_total:i64,d_count:i64,d_best:i64,d_index:usize)
+  d_product:i64 = int.mul.checked(d_best,d_count)
+  d_active:bool = compare.gt(d_product,d_total)
+  branch d_active include(d_s,d_base,d_mask,d_total,d_count,d_best,d_index) done(d_total,d_count)
+block include(a_s:readbuf,a_base:usize,a_mask:u64,a_total:i64,a_count:i64,a_best:i64,a_index:usize)
+  a_total2:i64 = int.add.checked(a_total,a_best)
+  a_step:i64 = const() {"value":1}
+  a_count2:i64 = int.add.checked(a_count,a_step)
+  a_bitno:u64 = int.cast(a_index) {"mode":"checked"}
+  a_one:u64 = const() {"value":1}
+  a_bit:u64 = int.shl.checked(a_one,a_bitno)
+  a_mask2:u64 = bit.or(a_mask,a_bit)
+  jump outer(a_s,a_base,a_mask2,a_total2,a_count2)
+block done(f_total:i64,f_count:i64)
+  ret(f_total,f_count)
+end
+
+fn margin_project10_q28(scores:readbuf,labels:readbuf,destination:mutbuf,rows:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(scores:readbuf,labels:readbuf,destination:mutbuf,rows:usize)
+  maximum:usize = const() {"value":819}
+  bounded:bool = compare.le(rows,maximum)
+  branch bounded shape(scores,labels,destination,rows) reject_shape()
+block shape(sh_s:readbuf,sh_l:readbuf,sh_d:mutbuf,sh_n:usize)
+  sh_width:usize = const() {"value":80}
+  sh_lwidth:usize = const() {"value":8}
+  sh_need:usize = int.mul.checked(sh_n,sh_width)
+  sh_label_need:usize = int.mul.checked(sh_n,sh_lwidth)
+  sh_slen:usize = buffer.len(sh_s)
+  sh_llen:usize = buffer.len(sh_l)
+  sh_dlen:usize = buffer.len(sh_d)
+  sh_sok:bool = compare.eq(sh_slen,sh_need)
+  sh_lok:bool = compare.eq(sh_llen,sh_label_need)
+  sh_dok:bool = compare.eq(sh_dlen,sh_need)
+  sh_pair:bool = bool.and(sh_sok,sh_lok)
+  sh_ok:bool = bool.and(sh_pair,sh_dok)
+  sh_zero:usize = const() {"value":0}
+  branch sh_ok validate_label(sh_s,sh_l,sh_d,sh_n,sh_need,sh_zero) reject_shape()
+block validate_label(vl_s:readbuf,vl_l:readbuf,vl_d:mutbuf,vl_n:usize,vl_bytes:usize,vl_i:usize)
+  vl_more:bool = compare.lt(vl_i,vl_n)
+  vl_zero:usize = const() {"value":0}
+  branch vl_more inspect_label(vl_s,vl_l,vl_d,vl_n,vl_bytes,vl_i) validate_score(vl_s,vl_l,vl_d,vl_n,vl_bytes,vl_zero)
+block inspect_label(il_s:readbuf,il_l:readbuf,il_d:mutbuf,il_n:usize,il_bytes:usize,il_i:usize)
+  il_width:usize = const() {"value":8}
+  il_off:usize = int.mul.checked(il_i,il_width)
+  il_y:u64 = buffer.load.u64.le(il_l,il_off)
+  il_ten:u64 = const() {"value":10}
+  il_good:bool = compare.lt(il_y,il_ten)
+  il_one:usize = const() {"value":1}
+  il_next:usize = int.add.checked(il_i,il_one)
+  branch il_good validate_label(il_s,il_l,il_d,il_n,il_bytes,il_next) reject_label()
+block validate_score(vs_s:readbuf,vs_l:readbuf,vs_d:mutbuf,vs_n:usize,vs_bytes:usize,vs_off:usize)
+  vs_more:bool = compare.lt(vs_off,vs_bytes)
+  vs_zero:usize = const() {"value":0}
+  branch vs_more inspect_score(vs_s,vs_l,vs_d,vs_n,vs_bytes,vs_off) row(vs_s,vs_l,vs_d,vs_n,vs_zero)
+block inspect_score(is_s:readbuf,is_l:readbuf,is_d:mutbuf,is_n:usize,is_bytes:usize,is_off:usize)
+  is_word:u64 = buffer.load.u64.le(is_s,is_off)
+  is_value:i64 = int.cast(is_word) {"mode":"wrap"}
+  is_lo:i64 = const() {"value":-1099511627776}
+  is_hi:i64 = const() {"value":1099511627776}
+  is_lower:bool = compare.ge(is_value,is_lo)
+  is_upper:bool = compare.le(is_value,is_hi)
+  is_good:bool = bool.and(is_lower,is_upper)
+  is_width:usize = const() {"value":8}
+  is_next:usize = int.add.checked(is_off,is_width)
+  branch is_good validate_score(is_s,is_l,is_d,is_n,is_bytes,is_next) reject_range()
+block row(r_s:readbuf,r_l:readbuf,r_d:mutbuf,r_n:usize,r_i:usize)
+  r_more:bool = compare.lt(r_i,r_n)
+  branch r_more solve_row(r_s,r_l,r_d,r_n,r_i) finish()
+block solve_row(sr_s:readbuf,sr_l:readbuf,sr_d:mutbuf,sr_n:usize,sr_i:usize)
+  sr_width:usize = const() {"value":80}
+  sr_lwidth:usize = const() {"value":8}
+  sr_base:usize = int.mul.checked(sr_i,sr_width)
+  sr_loff:usize = int.mul.checked(sr_i,sr_lwidth)
+  sr_yword:u64 = buffer.load.u64.le(sr_l,sr_loff)
+  sr_y:usize = int.cast(sr_yword) {"mode":"checked"}
+  sr_total:i64,sr_count:i64 = call(sr_s,sr_base,sr_y) {"function":"projection_sum10"}
+  sr_level:i64,sr_round_ok:bool = call(sr_total,sr_count) {"function":"round_ratio"}
+  sr_gap:i64 = const() {"value":1179625963}
+  sr_boundary:i64 = int.sub.checked(sr_level,sr_gap)
+  sr_zero:usize = const() {"value":0}
+  jump column(sr_s,sr_l,sr_d,sr_n,sr_i,sr_base,sr_y,sr_level,sr_boundary,sr_zero)
+block column(c_s:readbuf,c_l:readbuf,c_d:mutbuf,c_n:usize,c_i:usize,c_base:usize,c_y:usize,c_level:i64,c_boundary:i64,c_j:usize)
+  c_ten:usize = const() {"value":10}
+  c_more:bool = compare.lt(c_j,c_ten)
+  c_one:usize = const() {"value":1}
+  c_nextrow:usize = int.add.checked(c_i,c_one)
+  branch c_more write(c_s,c_l,c_d,c_n,c_i,c_base,c_y,c_level,c_boundary,c_j) row(c_s,c_l,c_d,c_n,c_nextrow)
+block write(w_s:readbuf,w_l:readbuf,w_d:mutbuf,w_n:usize,w_i:usize,w_base:usize,w_y:usize,w_level:i64,w_boundary:i64,w_j:usize)
+  w_width:usize = const() {"value":8}
+  w_rel:usize = int.mul.checked(w_j,w_width)
+  w_off:usize = int.add.checked(w_base,w_rel)
+  w_word:u64 = buffer.load.u64.le(w_s,w_off)
+  w_score:i64 = int.cast(w_word) {"mode":"wrap"}
+  w_below:bool = compare.lt(w_score,w_boundary)
+  w_wrong:i64 = select(w_below,w_score,w_boundary)
+  w_correct:bool = compare.eq(w_j,w_y)
+  w_answer:i64 = select(w_correct,w_level,w_wrong)
+  w_out:u64 = int.cast(w_answer) {"mode":"wrap"}
+  _ = buffer.store.u64.le(w_d,w_off,w_out)
+  w_one:usize = const() {"value":1}
+  w_next:usize = int.add.checked(w_j,w_one)
+  jump column(w_s,w_l,w_d,w_n,w_i,w_base,w_y,w_level,w_boundary,w_next)
+block reject_shape()
+  shape_status:u32 = const() {"value":2}
+  ret(shape_status)
+block reject_label()
+  label_status:u32 = const() {"value":3}
+  ret(label_status)
+block reject_range()
+  range_status:u32 = const() {"value":4}
+  ret(range_status)
+block finish()
+  ok_status:u32 = const() {"value":1}
+  ret(ok_status)
+end

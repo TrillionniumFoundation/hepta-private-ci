@@ -1,0 +1,161 @@
+--- original/alternating_projection.py
++++ control/alternating_projection_shuffled.py
+@@ -1,4 +1,4 @@
+-"""Fixed-budget analytic alternating projections on actual HCSN weights."""
++"""Frozen label-permutation control for analytic HCSN alternating optimization."""
+ import argparse
+ import hashlib
+ import importlib.util
+@@ -13,6 +13,7 @@
+ 
+ ROOT = Path(__file__).resolve().parent
+ ITERATIONS = 128
++PERMUTATION_PREFIX = "hcsn-ap-shuffled-r3-20261230:"
+ 
+ def sha(raw):
+     return hashlib.sha256(raw).hexdigest()
+@@ -46,7 +47,7 @@
+     with np.load(io.BytesIO(raw),allow_pickle=False) as z:
+         return {k:z[k].copy() for k in z.files}
+ 
+-def prepare(reference):
++def prepare(reference, r2_reference):
+     import numpy as np
+     import scipy
+     original=reference/'FIT_PROTOCOL.private.json'
+@@ -59,9 +60,14 @@
+         'reference_driver':reference/'analytic_projection.py','reference_protocol':original,
+         'reference_selection':reference/'fit_r1/FROZEN_SELECTION.private.json',
+         'reference_historical_result':reference/'eval_r1/RESULT.private.json'}.items()}
++    records.update({k:pin(r2_reference/v) for k,v in {
++        'original_r2_driver':'alternating_projection.py','original_r2_method':'METHOD_ZH.md',
++        'original_r2_protocol':'PROTOCOL.private.json',
++        'r2_historical_result':'eval_r2/RESULT.private.json',
++        'r2_historical_quality':'eval_r2/selected.quality.private.json'}.items()})
+     for name in ['parent','old_direct','old_CE','old_NDU','margin_projection','balanced_margin_projection']:
+         records['reference_quality_'+name]=pin(reference/('eval_r1/'+name+'.quality.private.json'))
+-    protocol={'schema':'hepta.wsp.alternating-projection.r2','records':records,
++    protocol={'schema':'hepta.wsp.alternating-projection-shuffled.r3','records':records,
+         'inputs':p['inputs'],'compiler_root':p['compiler_root'],'split_prefix':p['split_prefix'],
+         'lambdas':p['lambdas'],'iterations_per_candidate':ITERATIONS,'candidate_count':4,
+         'support':[161,10],'training_rows':1000,'validation_rows':495,
+@@ -75,6 +81,10 @@
+         'historical_test_exposed':True,'fit_test_reads':0,'test_file':p['test_file'],
+         'test_identity':p['old_test'],'fit_wall_seconds_limit':300,
+         'historical_reference_hashes_read_in_prepare':True,
++        'label_null_control':{'kind':'one deterministic TRAIN label permutation',
++            'prefix':PERMUTATION_PREFIX,'algorithm':'sort 0..999 by SHA256(prefix+decimal-index)',
++            'original_label_counts_preserved':True,'validation_labels_unchanged':True,
++            'historical_labels_unchanged':True,'runs':1,'posthoc_control_for_exposed_R2':True},
+         'numpy':np.__version__,'scipy':scipy.__version__}
+     save(ROOT/'PROTOCOL.private.json',protocol)
+     print(json.dumps({'status':'FROZEN','protocol_sha256':sha((ROOT/'PROTOCOL.private.json').read_bytes()),'dense_MAC_charge':charge}))
+@@ -85,14 +95,14 @@
+     raw=(ROOT/'PROTOCOL.private.json').read_bytes()
+     if sha(raw)!=expected:raise ValueError('fit protocol differs')
+     p=json.loads(raw);refs=p['records'];inputs=p['inputs']
+-    fit_refs={k:v for k,v in refs.items() if not k.startswith('reference_quality_') and k!='reference_historical_result'}
++    fit_refs={k:v for k,v in refs.items() if not k.startswith('reference_quality_') and k not in ['reference_historical_result','r2_historical_result','r2_historical_quality']}
+     for r in list(fit_refs.values())+list(inputs.values()):checked(r)
+     ref=module('alt_projection_reference',refs['reference_driver']);ref.environment()
+     core=module('alt_projection_core',inputs['core']);pen=module('alt_projection_pen',inputs['pen'])
+     sys.path.insert(0,str(Path(inputs['wrapper']['path']).parent))
+     from native_chunks import NativeF64Chunks
+-    out=ROOT/'fit_r2';out.mkdir(exist_ok=False)
+-    result={'schema':'hepta.wsp.alternating-fit.r2','status':'FAILED_OR_PARTIAL',
++    out=ROOT/'fit_r3';out.mkdir(exist_ok=False)
++    result={'schema':'hepta.wsp.alternating-fit-shuffled.r3','status':'FAILED_OR_PARTIAL',
+         'protocol_sha256':expected,'rows':[],'analytic_block_updates':0,'native_calls':0,
+         'new_encoder_calls':0,'new_gpu_calls':0,'gradient_updates':0,'test_reads':0,
+         'full_forward_batches':0,'projection_calls':0,'stationarity_evaluations':0}
+@@ -116,10 +126,18 @@
+         for value,key in [(features,'features'),(x,'training_design'),(mean,'normalizer_mean'),
+                           (scale,'normalizer_scale'),(train,'train_row_identity'),(val,'validation_row_identity')]:
+             if core.identity(value)!=old[key]:raise ValueError('original data/feature identity differs')
+-        s0,y=baseline[train],labels[train];n=len(x)
++        s0,y_true=baseline[train],labels[train];n=len(x)
++        permutation=np.asarray(sorted(range(n),key=lambda i:sha((PERMUTATION_PREFIX+str(i)).encode())),dtype=np.int64)
++        y=y_true[permutation].copy()
++        if not np.array_equal(np.bincount(y,minlength=10),np.bincount(y_true,minlength=10)):
++            raise ValueError('permutation changed label counts')
++        save(out/'train_permutation.private.i64le',permutation.astype('<i8').tobytes())
++        result['label_null_control']={**p['label_null_control'],'permutation_sha256':sha(permutation.astype('<i8').tobytes()),
++            'changed_labels':int(np.sum(y!=y_true)),'row_count':n}
+         gram=x.T@x/n;largest=float(np.linalg.eigvalsh(gram)[-1])
+         baseline_val=core.quality(baseline[val],labels[val])
+-        result['baseline']={'train':compact(core.quality(s0,y)),'validation':compact(baseline_val)}
++        result['baseline']={'train_fit_labels':compact(core.quality(s0,y)),
++            'train_original_labels':compact(core.quality(s0,y_true)),'validation':compact(baseline_val)}
+         with NativeF64Chunks(compiler_root=p['compiler_root']) as native:
+             result['runtime_identity']=native.runtime_identity
+             for index,lam in enumerate(p['lambdas']):
+@@ -163,7 +181,8 @@
+                     'final_step_A_norm':step_norm,'stationarity_F':float(np.linalg.norm(stationarity)),
+                     'numerical_strong_convexity_gap':float(np.sum(stationarity*stationarity)/(2*lam)),
+                     'max_projection_KKT_error':maximum_kkt,'theta_norm_F':float(np.linalg.norm(theta)),
+-                    'train':compact(core.quality(actual_scores[train],y)),
++                    'train_fit_labels':compact(core.quality(actual_scores[train],y)),
++                    'train_original_labels':compact(core.quality(actual_scores[train],y_true)),
+                     'validation':compact(core.quality(actual_scores[val],labels[val])),
+                     'candidate':candidate,'native_calls':10,'other_11_tensors_unchanged':True,
+                     'materialization_max_abs_logit_error':parity}
+@@ -172,7 +191,7 @@
+                 save(out/('lambda_'+str(index)+'.result.private.json'),row)
+             result['native_receipts']=native.receipts;result['native_calls']=len(native.receipts)
+         chosen=core.choose_validation(result['rows'],baseline_val)
+-        selection={'schema':'hepta.wsp.alternating-selection.r2','protocol_sha256':expected,
++        selection={'schema':'hepta.wsp.alternating-selection-shuffled.r3','protocol_sha256':expected,
+             'fallback_to_parent':chosen is None,'lambda':None if chosen is None else chosen['lambda'],
+             'candidate':inputs['parent'] if chosen is None else chosen['candidate'],
+             'test_reads':0,'historical_test_exposed':True,'test_may_not_reselect':True,'production_adoption':False}
+@@ -195,7 +214,7 @@
+ 
+ def evaluate(expected):
+     import numpy as np
+-    raw=(ROOT/'fit_r2/FROZEN_SELECTION.private.json').read_bytes()
++    raw=(ROOT/'fit_r3/FROZEN_SELECTION.private.json').read_bytes()
+     if sha(raw)!=expected:raise ValueError('frozen selection differs')
+     selection=json.loads(raw);protocol_raw=(ROOT/'PROTOCOL.private.json').read_bytes()
+     if sha(protocol_raw)!=selection['protocol_sha256']:raise ValueError('protocol differs')
+@@ -203,7 +222,7 @@
+     for record in list(refs.values())+list(inputs.values()):checked(record)
+     ref=module('alt_reference_eval',refs['reference_driver']);ref.environment()
+     core=module('alt_core_eval',inputs['core']);pen=module('alt_pen_eval',inputs['pen'])
+-    out=ROOT/'eval_r2';out.mkdir(exist_ok=False)
++    out=ROOT/'eval_r3';out.mkdir(exist_ok=False)
+     started,cpu=time.monotonic(),time.process_time()
+     raw=Path(p['test_file']).read_bytes()
+     if sha(raw)!=p['test_identity']['sha256'] or len(raw)!=p['test_identity']['bytes']:
+@@ -214,7 +233,7 @@
+     q=core.quality(scores,data[:,16]);predictions=np.asarray(q['predictions'])
+     save(out/'selected.logits.private.f64le',scores.astype('<f8').tobytes())
+     save(out/'selected.quality.private.json',q)
+-    result={'schema':'hepta.wsp.alternating-historical-eval.r2','selection_sha256':expected,
++    result={'schema':'hepta.wsp.alternating-historical-eval-shuffled.r3','selection_sha256':expected,
+         'candidate_sha256':selection['candidate']['sha256'],'selected_lambda':selection['lambda'],
+         'historical_test_exposed':True,'post_test_selection':False,'new_fit_calls':0,
+         'new_full_forward_batches':1,'feature_passes':1,'selected':compact(q),'comparators':{},'paired':{}}
+@@ -225,6 +244,12 @@
+         before=np.asarray(old['predictions'])==data[:,16];after=predictions==data[:,16]
+         result['comparators'][name]=compact(old)
+         result['paired'][name]={'fixed':int((~before&after).sum()),'regressed':int((before&~after).sum())}
++    r2q=json.loads(checked(refs['r2_historical_quality']));r2result=json.loads(checked(refs['r2_historical_result']))
++    if compact(r2q)!=r2result['selected']:raise ValueError('frozen true-label R2 metrics differ')
++    before=np.asarray(r2q['predictions'])==data[:,16];after=predictions==data[:,16]
++    result['comparators']['true_label_R2']=compact(r2q)
++    result['paired']['true_label_R2']={'fixed':int((~before&after).sum()),'regressed':int((before&~after).sum())}
++    result['label_null_control']=p['label_null_control']
+     if pin(selection['candidate']['path'])!=selection['candidate']:raise ValueError('selected artifact changed')
+     result.update(status='COMPLETED_HISTORICAL_REPLAY_NO_RESELECTION',
+         wall_seconds=time.monotonic()-started,cpu_seconds=time.process_time()-cpu,
+@@ -233,8 +258,8 @@
+ 
+ if __name__=='__main__':
+     parser=argparse.ArgumentParser();parser.add_argument('action',choices=['prepare','fit','evaluate'])
+-    parser.add_argument('--reference',type=Path);parser.add_argument('--sha256')
++    parser.add_argument('--reference',type=Path);parser.add_argument('--r2-reference',type=Path);parser.add_argument('--sha256')
+     args=parser.parse_args()
+-    if args.action=='prepare':prepare(args.reference.resolve())
++    if args.action=='prepare':prepare(args.reference.resolve(),args.r2_reference.resolve())
+     elif args.action=='fit':fit(args.sha256)
+     else:evaluate(args.sha256)

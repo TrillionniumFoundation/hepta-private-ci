@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "command": "\"$POCKET_PYTHON\" -B pocket_fit.py --help",
+      "exit_code": 0,
+      "file": "pocket_fit.py",
+      "output": "usage: pocket_fit.py [-h] --capture CAPTURE --binding BINDING --parent PARENT\n                     --child CHILD --output OUTPUT\n\noptions:\n  -h, --help         show this help message and exit\n  --capture CAPTURE\n  --binding BINDING\n  --parent PARENT\n  --child CHILD\n  --output OUTPUT\n",
+      "output_sha256": "37d6ffbca61de9ffa01d0a9fac2bbf377ac6754490f6e9e4f02e44a44bc49d3a"
+    },
+    {
+      "command": "\"$POCKET_PYTHON\" -B pocket_diagnose.py --help",
+      "exit_code": 0,
+      "file": "pocket_diagnose.py",
+      "output": "usage: pocket_diagnose.py [-h] --capture CAPTURE --binding BINDING --parent\n                          PARENT --child CHILD --output OUTPUT --fit FIT\n\noptions:\n  -h, --help         show this help message and exit\n  --capture CAPTURE\n  --binding BINDING\n  --parent PARENT\n  --child CHILD\n  --output OUTPUT\n  --fit FIT\n",
+      "output_sha256": "2884b3b80b4d7f9e5d27340814aaa85844beb23aebc50d0fca12af03f3b3aab4"
+    },
+    {
+      "command": "\"$POCKET_PYTHON\" -B pocket_replay.py --help",
+      "exit_code": 0,
+      "file": "pocket_replay.py",
+      "output": "usage: pocket_replay.py [-h] --capture CAPTURE --binding BINDING --parent\n                        PARENT --child CHILD --output OUTPUT --fit FIT\n                        --native NATIVE --compiler COMPILER\n\noptions:\n  -h, --help           show this help message and exit\n  --capture CAPTURE\n  --binding BINDING\n  --parent PARENT\n  --child CHILD\n  --output OUTPUT\n  --fit FIT\n  --native NATIVE\n  --compiler COMPILER\n",
+      "output_sha256": "76aea9b5bbceb349ab84414abbe9dc2b8c7b8a384cb5f185fd042c74c6ce42a1"
+    },
+    {
+      "command": "\"$POCKET_PYTHON\" -B pocket_prior_baseline.py --help",
+      "exit_code": 0,
+      "file": "pocket_prior_baseline.py",
+      "output": "usage: pocket_prior_baseline.py [-h] --targets TARGETS --output OUTPUT\n\noptions:\n  -h, --help         show this help message and exit\n  --targets TARGETS\n  --output OUTPUT\n",
+      "output_sha256": "6199ac9983d1676ab7a10d16c4e287310c2d1a859ad775e6978b7620b3ab2bd2"
+    }
+  ],
+  "environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "torch": "2.10.0+cpu"
+  },
+  "history": "Initial missing-Torch observation remains in VALIDATION.public.json. R2 was interrupted by exec-server disconnection and has no recovered receipt; outcome unknown. This R3 help-only check is new.",
+  "new_fit_candidates": 0,
+  "new_gradient_steps": 0,
+  "new_model_forward_calls": 0,
+  "new_native_calls": 0,
+  "private_input_read": false,
+  "schema": "hepta.wsp.pocket-publication-cli-validation.r3",
+  "scope": "Four actual CLI help executions in the supplied matching Torch environment; no fitting, model/native execution or data evaluation.",
+  "source_sha256": {
+    "pocket_core.py": "f6c045e7a8ac0d94b5b6f2f2df07043e0d4c4255a18912a4fb39ce8ff722c952",
+    "pocket_diagnose.py": "7ca10771cc5670b40a1abe6248f6f0dca6c4a0f28e6d79a5fcd38f9d3cef8444",
+    "pocket_fit.py": "4966159dfc954ddd135cccf2537a0186eb8c396cfbf20fb15921ac2f9b700642",
+    "pocket_optimizers.py": "9534fae39849ca1bf4a904372828ad867487b40d086e95609320137ae60970a5",
+    "pocket_prior_baseline.py": "305825c7bd273b048ff5832bebf20234e3eb8687343a7b32e9f2cd761f59524c",
+    "pocket_replay.py": "4f8856db2a0a46dbc4a7eaffcafe8285c86b8fd7970e52bdec7fa174c31cd319",
+    "weight_artifact.py": "f7a49cebc7c8394f3ec237c8b49fb04eddc3a6fd678e84c161f3b88ac5b46cd3"
+  },
+  "source_unchanged": true,
+  "status": "PASS"
+}

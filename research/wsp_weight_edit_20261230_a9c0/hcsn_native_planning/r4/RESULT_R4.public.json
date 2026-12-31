@@ -1,0 +1,120 @@
+{
+  "A_scale": 1.00048828125,
+  "B_scale": 8.0,
+  "FP64_alignment_gate": 0.006212226866795345,
+  "actual_candidate_sha256": "bfccc35a2f5b419152ff470f5d30a4282868515b70d4cbdbe172aab3231e1c8e",
+  "copy_calls": 10,
+  "cpu_seconds": 2.3302718679999996,
+  "feature_passes": 2,
+  "frozen_inputs_unchanged": true,
+  "full_forward_batches": 4,
+  "full_owner_reference_match": true,
+  "gradient_calls": 0,
+  "historical_replay_not_new_blind": true,
+  "input_abs_A_max": 268369952,
+  "input_abs_B_max": 27081120,
+  "loan_count": 6,
+  "max_abs_FP64_solution_error": 0.0012323349670997352,
+  "maximum_bounded_operand_abs": 1479937978,
+  "maximum_integer_residual": 18,
+  "minimum_integer_pivot": 111509,
+  "model_replays": {
+    "development": {
+      "argmax_disagreements": 0,
+      "max_abs_logit_difference": 0.00028964663633246346,
+      "quality": {
+        "frozen_FP64": {
+          "accuracy": 0.9411371237458194,
+          "correct": 1407,
+          "mean_Brier": 0.08550930596261634,
+          "mean_CE": 0.18436702441818806,
+          "samples": 1495,
+          "terminal_NDU": -0.2978103602562375
+        },
+        "native": {
+          "accuracy": 0.9411371237458194,
+          "correct": 1407,
+          "mean_Brier": 0.08550918729531702,
+          "mean_CE": 0.18436670277518127,
+          "samples": 1495,
+          "terminal_NDU": -0.2978099902455498
+        }
+      }
+    },
+    "historical": {
+      "argmax_disagreements": 0,
+      "max_abs_logit_difference": 0.000360921269816572,
+      "quality": {
+        "frozen_FP64": {
+          "accuracy": 0.922527158376215,
+          "correct": 3227,
+          "mean_Brier": 0.11381386186050074,
+          "mean_CE": 0.28258003603122017,
+          "samples": 3498,
+          "terminal_NDU": -0.4258146542730924
+        },
+        "native": {
+          "accuracy": 0.922527158376215,
+          "correct": 3227,
+          "mean_Brier": 0.11381359993669442,
+          "mean_CE": 0.2825798657209986,
+          "samples": 3498,
+          "terminal_NDU": -0.4258145510834855
+        }
+      }
+    }
+  },
+  "native_cpu_seconds": 0.33920931,
+  "native_dispatches": 1,
+  "native_returns": 1,
+  "native_verified": 1,
+  "native_wall_seconds": 0.3964930390002337,
+  "new_fits": 0,
+  "numerical_quadratic_gap_from_FP64": 3.240675067322968e-08,
+  "original_coordinate_theta_norm_F": 30.064775838419827,
+  "original_stationarity_max_abs": 5.217274455029952e-07,
+  "original_stationarity_scaled_inf": 1.8419719228403747e-09,
+  "other_11_tensors_unchanged": true,
+  "post_test_selection": false,
+  "production_changes": 0,
+  "read_owners_unchanged": true,
+  "ready_sha256": "2756f2afcc177f926631a8f728a403bcecf3f48574ed25ced2abb56e15464507",
+  "reference_calls": 1,
+  "reference_cpu_seconds": 30.454709899,
+  "reference_pivots": 161,
+  "reference_residual_rows": 1610,
+  "reference_wall_seconds": 35.75916579600016,
+  "restoration": {
+    "additional_audit_record_kind": "explicit tool-output transcription; not original fractions/receipt",
+    "additional_exact_audit_original_json_lost": true,
+    "audit_reruns": 0,
+    "audit_source_exact_sha256": "471c7138b5fd50d4367b696620640e8b9dd114627f735959cd1e281f552022b2",
+    "fit_reruns": 0,
+    "native_reruns": 0,
+    "primary_original_file_identities_verified": true,
+    "primary_raw_archive_sha256": "dfc4c1007b7deb7094bb4daa0c4eda78466003eb5e2a9c90c3c7666a42b2dcc5"
+  },
+  "returned": 1,
+  "schema": "hepta.wsp.native-r4.public-result.recovered.v1",
+  "source_identities": {
+    "METHOD_R4_ZH.md": "7d5a628859127f44112505ec8dec3f60907277cfc577a15e9f1cd2171244c92f",
+    "NATIVE_READY.private.json": "2756f2afcc177f926631a8f728a403bcecf3f48574ed25ced2abb56e15464507",
+    "PROTOCOL.private.json": "5ac66712fb052d12cac5c09ea9aafcb4894fc9a959997a818d595ecc168bc667",
+    "equilibrated_native.py": "9e7a8de650e242478e18e7778bfd9e7584c3a4e431c30e5bea4269430778945e",
+    "native_run_r4/RESULT.private.json": "91f7f3df35ca633ac01e4180b0a23b2fe96ceaa97cb50bc6de597eaa5def50ef",
+    "reference_r4/RESULT.private.json": "1b3bce59ecde34014afa4df804f93fc836160e20b9667c2194500792604d005a",
+    "reference_r4/TRACE.private.json": "6e9b03def190704faddf1ba5bb9ce64350b23ad27cbfd1f615577a7fbfcdb76a"
+  },
+  "status": "NATIVE_SAME_OBJECTIVE_SOLVE_FULL_ARTIFACT_AND_HISTORICAL_REPLAY_COMPLETED",
+  "test_reads": 1,
+  "total_actual_native_calls": 11,
+  "view_bytes": [
+    65536,
+    38792,
+    12880,
+    65536,
+    51672,
+    12880
+  ],
+  "wall_seconds": 5.220803953000086
+}

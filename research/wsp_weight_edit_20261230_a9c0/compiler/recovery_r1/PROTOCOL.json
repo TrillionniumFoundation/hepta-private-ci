@@ -1,0 +1,40 @@
+{
+  "data_seed": 20261230,
+  "driver_sha256": "5d154b9ead66216a5b1475257ed268886e06ee3207e67d2afb02469217201c18",
+  "external_model_calls": 0,
+  "fixed_static_sha256": "210353aa3b2c37d12e1002c196d66c54cb77e4dca8db43164583f2489ded801b",
+  "full_pytest_suite": false,
+  "gradient_calls": 0,
+  "historical_raw_receipts_restored": false,
+  "model_weight_seed": 123,
+  "off_trigger_samples": 512,
+  "on_trigger_samples": 128,
+  "original_static_sha256": "65411cf41d6fc248bcd34d6a10a982a22ac4494a528413174fb51b91c37d1eb0",
+  "positive_biases": [
+    -1e-09,
+    -1e-12,
+    0,
+    1e-12,
+    5e-10,
+    1e-09,
+    2e-09
+  ],
+  "prune_boolean_corners": 64,
+  "prune_uniform_samples": 512,
+  "real_checkpoint": false,
+  "run_id": "recovery_r1",
+  "schema": "hepta.wsp-compiler.finite-recovery.protocol.v1",
+  "selected_official_tests": {
+    "tests/test_use_cases.py": [
+      "test_usecase_thermostat_hvac_controller",
+      "test_usecase_prune_then_zero_collateral_splice",
+      "test_usecase_ibp_prune_nn_sequential_and_continuous_domain"
+    ],
+    "tests/test_wsp_compiler.py": [
+      "test_plain_python_mlp_and_general_splice",
+      "test_unified_framework_prune_dict_splice_and_fingerprint"
+    ]
+  },
+  "source_manifest_sha256": "3d5538e40ca50bf94365c8f19a519b6aebe65b4fd2fe80d4e99df2d3be45a915",
+  "upstream_commit": "90f9f4aa60c087e9e13657a148a26fc40fb9c918"
+}

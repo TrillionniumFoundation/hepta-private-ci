@@ -1,0 +1,66 @@
+{
+  "A_scale": 2.0,
+  "B_scale": 8.0,
+  "D_changed_count": 10,
+  "D_changed_values": [
+    64.0
+  ],
+  "congruence_roundtrip_exact": true,
+  "copy_calls": 0,
+  "exact_prefix_LDL_factorizations": 2,
+  "feature_relation": "raw_feature_22=.75*(raw_feature_20-raw_feature_0)",
+  "feature_relation_max_abs_residual": 4.440892098500626e-16,
+  "feature_relation_residual_norm_F": 5.386308012594819e-15,
+  "first_refused_pivot": {
+    "Q28_value": 59776,
+    "index": 22
+  },
+  "full_forward_batches": 0,
+  "maximum_bounded_operand_abs": 923145460,
+  "minimum_pivot_gate": 65536,
+  "native_calls": 0,
+  "new_candidate_selection": false,
+  "new_fits": 0,
+  "original_regularization": 0.000244140625,
+  "pivots_reached": 23,
+  "prefix_diagnosis": {
+    "exact_quantized_system": {
+      "Q28_exact_ceil": 59774,
+      "Q28_exact_floor": 59773,
+      "exactly_below_65536": true,
+      "last_index": 22,
+      "last_pivot_times_Q_float": 59773.98838663193,
+      "positive_pivots": 23
+    },
+    "original_binary64_system": {
+      "Q28_exact_ceil": 59774,
+      "Q28_exact_floor": 59773,
+      "exactly_below_65536": true,
+      "last_index": 22,
+      "last_pivot_times_Q_float": 59773.5872502333,
+      "positive_pivots": 23
+    }
+  },
+  "prefix_diagnosis_wall_seconds": 0.05382612099992912,
+  "production_changes": 0,
+  "public_source_plan_lines": 771,
+  "reference_calls": 1,
+  "reference_cpu_seconds": 1.3854246979999998,
+  "reference_status": 5,
+  "reference_wall_seconds": 1.3960020609997628,
+  "residual_rows_checked": 0,
+  "schema": "hepta.wsp.equilibration-r2.public-result.v1",
+  "source_identities": {
+    "EXACT_PREFIX_DIAGNOSIS.private.json": "7b6700a3237723784a51dc615553589ba3bd1d273917ee437181924c3ae37421",
+    "FEATURE_DEPENDENCE.private.json": "ef9e239fa166d0e85e84cba2b1cfdb4287284d728270f304f0ffd0d7798b7319",
+    "METHOD_R2_ZH.md": "e7dce6c4e4772d51eea678a7dde33b5170356ec0e9ac9464a6b193949e612ab5",
+    "PROTOCOL.private.json": "facd9fa72b070106ce41bd3890823b0165f8e8d6228178ab355d29d3c35885b4",
+    "diagnose_feature_relation.py": "c40c1a65e2943717131249aab7f45e4c9cdc7a51403ab851430fae9c0c1e80ea",
+    "diagnose_prefix.py": "4a6fe56b9b5f462416d6d24b820cbfa7ce1c62445a01185eec217348b38a74c2",
+    "equilibrated_native.py": "c202382a99a899b4432470fbc623ff4690f5ad26f9aa7ef121f1f7def0d6786f",
+    "reference_r2/RESULT.private.json": "6c650b963e21ad515c993f4f0c1fdca4a5777d1b9a0b487ba418c61d0d43fd86",
+    "reference_r2/TRACE.private.json": "681bebc8705e1cf6f79d735a3281af33d41c2195d42d91e26542561fca376f2c"
+  },
+  "status": "REFERENCE_REFUSAL_NATIVE_NOT_AUTHORIZED",
+  "test_reads": 0
+}

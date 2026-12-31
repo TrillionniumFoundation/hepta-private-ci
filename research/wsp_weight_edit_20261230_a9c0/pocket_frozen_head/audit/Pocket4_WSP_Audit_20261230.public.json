@@ -1,0 +1,201 @@
+{
+  "schema": "hepta.wsp.pocket4.actual-checkpoint-source-audit.v2",
+  "timezone": "America/New_York",
+  "evidence_date": "2026-12-30",
+  "scope": "READ_ONLY_ACTUAL_CHECKPOINT_SOURCE_TRACE_AND_EXISTING_CACHE_IDENTITY",
+  "new_encoder_forwards": 0,
+  "new_gradient_steps": 0,
+  "production_weight_edits": 0,
+  "production_configuration_edits": 0,
+  "broker_requests_issued": 0,
+  "orders_issued": 0,
+  "base": {
+    "bytes": 643835514,
+    "sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "tensor_count": 170,
+    "f16_parameter_elements": 321908995,
+    "f32_buffer_elements": 3
+  },
+  "adapters": {
+    "parent": {
+      "bytes": 9572,
+      "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73"
+    },
+    "child": {
+      "bytes": 9988,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+    }
+  },
+  "control": {
+    "observed_at": "2026-12-30T23:51:28.737000-05:00",
+    "state": "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE",
+    "job_counts": {
+      "ADMITTED": 0,
+      "COMPLETED": 114,
+      "FAILED": 2,
+      "RUNNING": 0
+    },
+    "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "canonical_owner_connected": false
+  },
+  "resource_admission": {
+    "observed_at": "2026-12-30T23:51:28.550000-05:00",
+    "admit_new_worker": false,
+    "available_bytes": 5062709248,
+    "minimum_available_bytes": 8589934592,
+    "full_memory_psi": {
+      "avg10": 1.31,
+      "avg60": 0.62
+    },
+    "reasons": [
+      "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+      "HOST_FULL_MEMORY_PSI_PRESSURE"
+    ]
+  },
+  "source_readiness": {
+    "observed_at": "2026-12-30T23:51:49.694000-05:00",
+    "state": "HOLD_NEW_FUSION_WINDOW",
+    "counts": {
+      "INPUT_UNAVAILABLE": 24
+    },
+    "latest_source_quote_ms": 1793768352990,
+    "latest_source_quote_at": "2026-11-03T23:59:12.990000-05:00",
+    "latest_quote_age_ms": 4924356704,
+    "reasons": [
+      "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+      "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+      "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+    ]
+  },
+  "collector_snapshot": {
+    "observed_at": "2026-12-30T23:33:26.714-05:00",
+    "quotes": 0,
+    "failures": 289,
+    "failure_reason": "SOCKET_CONNECT_FAILED"
+  },
+  "gateway_snapshot": {
+    "observed_at": "2026-12-30T23:36:39.588-05:00",
+    "startup_error": "TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT:connect failed",
+    "exit_status": 7,
+    "tools_listener_present": false,
+    "restart_counter_observed": 1445
+  },
+  "execution_snapshot": {
+    "observed_at": "2026-12-30T23:37:08.986-05:00",
+    "state": "activating/auto-restart",
+    "main_pid": 0,
+    "exit_status": 6,
+    "restart_counter_observed": 11425,
+    "startup_error": "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID",
+    "execution_listener_queue": {
+      "queued": 4097,
+      "backlog": 4096
+    }
+  },
+  "catchup_identity_revalidation": {
+    "observed_at": "2026-12-30T23:40:02.096000-05:00",
+    "all_four_inputs_match_20261225": true,
+    "matching_inputs": {
+      "baseline": true,
+      "checkpoint": true,
+      "journal": true,
+      "environment": true
+    },
+    "journal_bytes": 53092563,
+    "journal_lines": 47519,
+    "prior_projection_first_rejection": "E5_ACCEPTED_WITHOUT_TERMINAL_EVIDENCE",
+    "new_native_evaluator_execution": false,
+    "current_daemon_invocation_environment_bound": false,
+    "atomic_cross_file_snapshot": false,
+    "deployment_execution_binary_sha256": "b18eb6e57e421803442927c0f81312d13bf5c13423f50dfd3b38c753e29b3370"
+  },
+  "capture32": {
+    "verified_files": 103,
+    "bytes": 3064580,
+    "row_count": 32,
+    "original_order_verified_strictly_chronological": true,
+    "all_rows_previously_training_selection_exposed": true,
+    "new_holdout_claimed": false,
+    "dataset_sha256": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9"
+  },
+  "price480": {
+    "observed_at": "2026-12-30T23:58:31.792000-05:00",
+    "rows": 480,
+    "verified_files": 6241,
+    "bytes_including_row_receipts": 30615774,
+    "manifest_sha256": "137ffc6f3bc65253f8e7bcec0f9206c2f1f94f555fc771336d4989cceee23cb5",
+    "role": "RETROSPECTIVE_SELECTION_EXPOSED_NOT_FRESH_HOLDOUT",
+    "remote_original_manifest_present": false,
+    "manifest_restored_from_existing_library": true
+  },
+  "future226": {
+    "observed_at": "2026-12-30T23:56:37.748000-05:00",
+    "rows": 226,
+    "verified_tensor_files": 1130,
+    "tensor_bytes": 10425832,
+    "manifest_sha256": "e6bc65cc9c8b344907c306f20c8b4e52aa826588b920fea7ee3684c78e543974",
+    "role": "SEALED_FUTURE_EVALUATION_ONLY_ALREADY_EVALUATED",
+    "remote_original_manifest_present": false,
+    "manifest_restored_from_existing_library": true,
+    "tensor_shapes": {
+      "scorer1_input": [
+        1,
+        7,
+        768
+      ],
+      "scorer3_input": [
+        1,
+        7,
+        768
+      ],
+      "act_input": [
+        1,
+        772
+      ],
+      "price_logits": [
+        1,
+        7
+      ],
+      "action_logits": [
+        1,
+        2
+      ]
+    }
+  },
+  "existing_watch_route": {
+    "prepared_scope_observation_only": true,
+    "prepared_scope_paper": true,
+    "prepared_scope_trade_disabled": true,
+    "prepared_scope_watch_only": true,
+    "old_runtime_directory_present": false,
+    "old_capture_directory_empty": false,
+    "old_cycle_relaunch_allowed_by_original_exclusive_guards": false,
+    "new_session_started": false
+  },
+  "compute_discovery": {
+    "registered_host_alias_count": 7,
+    "registered_colab_or_kaggle_host_found": false,
+    "cloud_account_or_quota_absence_claimed": false
+  },
+  "patch_status": "NO_NEW_PRODUCTION_FIX_OR_GUARD_BYPASS; EXISTING_SIX_BRANCH_DIAGNOSTIC_PATCH_NOT_A_NEW_RESULT",
+  "historical_quality_only": {
+    "price480": {
+      "distinct_artifacts": 14,
+      "correct_each": 28,
+      "rows": 480,
+      "current_CE": 2.337625876913,
+      "direct_ridge_CE": 2.326759601903,
+      "permuted_ridge_CE": 2.326759847563
+    },
+    "future226": {
+      "comparison_objects": 16,
+      "correct_each": 10,
+      "rows": 226,
+      "current_CE": 2.5369640011,
+      "direct_ridge_CE": 2.5220983875,
+      "permuted_ridge_CE": 2.5220984702
+    },
+    "new_quality_improvement_claimed": false,
+    "ndu_or_pnl_improvement_claimed": false
+  }
+}

@@ -1,0 +1,98 @@
+--- a/wsp_compiler/static_analysis.py
++++ b/wsp_compiler/static_analysis.py
+@@ -1,10 +1,10 @@
+ """
+ Static Weight-Space Analysis & Certification (`wsp.prune`, `wsp.fingerprint`, `wsp.identify`).
+ 
+-Zero-forward-pass, 100% deterministic static analysis tools:
+-  1. `prune(net_or_weights, domain=(0.0, 1.0))` — Sound Interval Bound Propagation (IBP)
+-     dead-neuron certification and zeroing for arbitrary-depth ReLU MLPs (PyTorch
+-     `nn.Sequential` or NumPy weight dicts). Guarantees zero interference identically on `domain`.
++Zero-forward-pass, deterministic static analysis tools:
++  1. `prune(net_or_weights, domain=(0.0, 1.0))` — Numerical interval propagation
++     and dead-neuron zeroing for supported standard ReLU MLPs. NumPy float64
++     arithmetic does not use outward rounding and is not a strict certificate.
+   2. `fingerprint(weights)` & `identify(target_weights, library)` — Structural
+      channel/spatial/action-bias weight-space fingerprinting from raw `(W1, W3)` with
+      zero forward passes.
+@@ -18,7 +18,7 @@
+ 
+ 
+ # ---------------------------------------------------------------------------
+-# 1. Sound IBP Dead-Neuron Pruner (`wsp.prune`)
++# 1. Numerical ReLU Dead-Neuron Pruner (`wsp.prune`)
+ # ---------------------------------------------------------------------------
+ 
+ def _detect_weight_keys(weights: Mapping[str, np.ndarray]) -> Tuple[List[str], List[str], bool]:
+@@ -43,25 +43,45 @@
+     raise ValueError(f"Unrecognized weight dict keys: {keys}")
+ 
+ 
++def _validate_standard_relu_mlp(net: nn.Module) -> None:
++    """Reject architectures for which the ReLU propagation equations do not apply."""
++    if type(net) is not nn.Sequential:
++        raise ValueError("prune requires an exact nn.Sequential ReLU MLP")
++    layers = list(net)
++    if not layers or len(layers) % 2 != 1:
++        raise ValueError("prune requires alternating Linear/ReLU layers ending in Linear")
++    for index, layer in enumerate(layers):
++        required = nn.Linear if index % 2 == 0 else nn.ReLU
++        if type(layer) is not required:
++            raise ValueError("prune only supports exact Linear/ReLU modules; unsupported architecture")
++        if required is nn.Linear and layer.bias is None:
++            raise ValueError("prune requires an explicit bias for every Linear layer")
++
++
+ def prune(
+     net_or_weights: Union[nn.Sequential, Mapping[str, np.ndarray]],
+     domain: Tuple[float, float] = (0.0, 1.0),
+     return_delta: bool = False,
+ ) -> Tuple[Any, Dict[str, Any]]:
+     """
+-    Sound Interval Bound Propagation (IBP) dead-neuron pruner for arbitrary-depth ReLU MLPs.
+-
+-    For any input box `x in [domain[0], domain[1]]^d_in`, computes exact layer-wise
+-    pre-activation bounds `[pre_lo, pre_hi]`. Any hidden neuron with `pre_hi <= 1e-9` is
+-    provably dead on the entire domain (`ReLU(z) == 0`), so zeroing its incoming weights,
+-    bias, and outgoing weights guarantees **exact zero interference** on untouched inputs.
++    Numerical interval-propagation dead-neuron pruner for supported ReLU MLPs.
++
++    Uses NumPy float64 interval endpoints without outward rounding. Only a computed
++    `pre_hi <= 0.0` is eligible: positive values must never be treated as dead using
++    a positive tolerance. This numerical criterion is not a rigorous real-arithmetic
++    certificate; independent forward validation is required before adoption.
++
++    PyTorch input must be an exact, flat nn.Sequential with alternating exact
++    nn.Linear/nn.ReLU modules, ending in Linear, and explicit biases. Weight dicts
++    have no activation metadata and are interpreted as ReLU MLPs by caller contract.
+ 
+     Accepts either:
+       - `torch.nn.Sequential` (returns `(pruned_net, report)`)
+       - `dict[str, np.ndarray]` (returns `(pruned_or_delta_dict, report)`)
+     """
+-    is_torch = isinstance(net_or_weights, nn.Sequential)
++    is_torch = isinstance(net_or_weights, nn.Module)
+     if is_torch:
++        _validate_standard_relu_mlp(net_or_weights)
+         orig_dtype = next(net_or_weights.parameters()).dtype
+         lin_mods = [m for m in net_or_weights if isinstance(m, nn.Linear)]
+         weights = {}
+@@ -88,7 +108,7 @@
+         total_hid += W.shape[0]
+         pre_lo = np.maximum(0.0, W) @ lo + np.minimum(0.0, W) @ hi + b
+         pre_hi = np.maximum(0.0, W) @ hi + np.minimum(0.0, W) @ lo + b
+-        dead = pre_hi <= 1e-9
++        dead = pre_hi <= 0.0
+         dead_per_layer.append(int(dead.sum()))
+ 
+         delta[w_keys[L]][dead, :] = -W[dead, :]
+@@ -105,6 +125,9 @@
+         "total_dead": sum(dead_per_layer),
+         "total_hidden": total_hid,
+         "pct_neurons_pruned": 100.0 * sum(dead_per_layer) / max(1, total_hid),
++        "bound_arithmetic": "numpy_float64_without_outward_rounding",
++        "dead_upper_threshold": 0.0,
++        "preservation_scope": "numerical_criterion_requires_independent_forward_validation",
+     }
+ 
+     if is_torch:

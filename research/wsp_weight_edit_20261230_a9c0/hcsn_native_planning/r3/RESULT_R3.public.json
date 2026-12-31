@@ -1,0 +1,68 @@
+{
+  "R2_protocol_sha256": "facd9fa72b070106ce41bd3890823b0165f8e8d6228178ab355d29d3c35885b4",
+  "actual_A_prime_max_abs": 1.0002441406250056,
+  "actual_core_status": null,
+  "actual_input_abs_max_Q28": 268435456,
+  "copy_calls": 0,
+  "dense_out_of_domain_entries": 151,
+  "expected_first_core_status_from_source": 3,
+  "first_packed_out_of_domain": {
+    "column": 0,
+    "row": 0,
+    "value": 268500992
+  },
+  "intermediate_abs_max_Q28": 2147483648,
+  "joined_build": {
+    "canonical_core_sha256": "2e64a725e1712df7e871d2121c4ce8df22eb05978dd5164ac958904d2ac8c148",
+    "elf_sha256": "7a25ffa081454d4a104a7323b605a3cecde939dd124e33a97b691604ff254fad",
+    "exports": [
+      "ridge_q28_packed161"
+    ],
+    "function_frames": {
+      "packed_read": 320,
+      "packed_write": 336,
+      "q28_div": 256,
+      "q28_mul": 256,
+      "q28_round": 320,
+      "q28_to_f64": 480,
+      "ridge_q28_packed161": 11504
+    },
+    "loan_count": 6,
+    "maximum_buffer_bytes": 65536,
+    "object_sha256": "5398fd05a36c7fdaffb3b757f867426a13f8555d1770189732d6d466ba50e7d6",
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "signature": {
+      "params": [
+        "readbuf",
+        "readbuf",
+        "readbuf",
+        "mutbuf",
+        "mutbuf",
+        "mutbuf",
+        "usize",
+        "usize",
+        "usize"
+      ],
+      "returns": [
+        "u32"
+      ]
+    },
+    "source_sha256": "3084dda2bab1fc5b6e6ccaf4d1f111d8bd93e209d3efaa43b1a9761970771b73"
+  },
+  "lambda_changed": false,
+  "model_forwards": 0,
+  "native_calls": 0,
+  "new_fits": 0,
+  "ordering_changed": false,
+  "packed_out_of_domain_entries": 151,
+  "production_changes": 0,
+  "quantized_A_prime_max_abs": 268500992,
+  "reference_calls": 0,
+  "requested_A_scale": 1,
+  "schema": "hepta.wsp.equilibration-r3.input-domain-audit.v1",
+  "source_bound_checked_in_HIA_and_Core": true,
+  "source_gate_changed": false,
+  "source_sha256": "d9d8b90cdabd1042ae4bbfb5ed8c533836e06d03bd62309623f98588dd3e01e6",
+  "status": "BLOCKED_BEFORE_REFERENCE_OR_NATIVE_BY_ACTUAL_INPUT_DOMAIN",
+  "test_reads": 0
+}

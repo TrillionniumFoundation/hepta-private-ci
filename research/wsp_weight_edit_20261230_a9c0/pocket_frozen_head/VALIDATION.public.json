@@ -1,0 +1,107 @@
+{
+  "ast_cli_flags": {
+    "pocket_diagnose.py": [
+      "--binding",
+      "--capture",
+      "--child",
+      "--fit",
+      "--output",
+      "--parent"
+    ],
+    "pocket_fit.py": [
+      "--binding",
+      "--capture",
+      "--child",
+      "--output",
+      "--parent"
+    ],
+    "pocket_prior_baseline.py": [
+      "--output",
+      "--targets"
+    ],
+    "pocket_replay.py": [
+      "--binding",
+      "--capture",
+      "--child",
+      "--compiler",
+      "--fit",
+      "--native",
+      "--output",
+      "--parent"
+    ]
+  },
+  "candidate_families": {
+    "CE_Adam": 4,
+    "CE_PGD": 4,
+    "NDU_Adam": 4,
+    "NDU_PGD": 4,
+    "direct": 4,
+    "norm_matched_random": 4,
+    "permuted_labels": 4,
+    "retained_direct": 4,
+    "unconstrained_diagnostic": 4
+  },
+  "candidate_records": 36,
+  "checks": {
+    "all_python_ast_parse": true,
+    "all_relative_markdown_links_resolve": true,
+    "audit_public_copies_unchanged": true,
+    "complete_36_candidate_records": true,
+    "documented_bash_blocks_syntax": true,
+    "documented_cli_flags_exist_in_actual_ast": true,
+    "immutable_pocket_sources_match_result": true,
+    "nine_native_eight_offline_recoveries": true,
+    "no_adoption_gpu_encoder_financial_claim": true,
+    "no_local_absolute_path_in_public_materials": true,
+    "pocket_sources_match_root": true,
+    "prior_copy_exact_and_post_hoc": true,
+    "publisher_exact_sha_and_root_unchanged": true,
+    "publisher_import_without_native_root": true,
+    "review_public_copies_unchanged": true,
+    "selected_eight_only_full32": true,
+    "source_identity_record_matches_results": true
+  },
+  "cli_help_attempts": {
+    "pocket_diagnose.py": {
+      "exit_code": 1,
+      "last_error": "ModuleNotFoundError: No module named 'torch'",
+      "stderr_sha256": "e998385d2a2cade711b2b8e2464dba50bff29baf058d68ffa6abc0f3b0ff1f98",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pocket_fit.py": {
+      "exit_code": 1,
+      "last_error": "ModuleNotFoundError: No module named 'torch'",
+      "stderr_sha256": "a73ae80dce1413a55a190c2750c03fd1e5874f4630467a0a0ad7a61bba32dcc0",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pocket_prior_baseline.py": {
+      "exit_code": 1,
+      "last_error": "ModuleNotFoundError: No module named 'torch'",
+      "stderr_sha256": "a227c262d67948ac9d6573abcf671d67b3e966c549a960a94126ac93f1bf5f02",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pocket_replay.py": {
+      "exit_code": 1,
+      "last_error": "ModuleNotFoundError: No module named 'torch'",
+      "stderr_sha256": "c563a4be8f7a2e7d0658993409781ed2f5eef92a7b8dfc03cfd0b3259e850ca0",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "current_verification_environment": {
+    "python": "3.12.16",
+    "torch_available": false
+  },
+  "github_mutations": 0,
+  "missing_local_links": [],
+  "new_gradient_steps": 0,
+  "new_model_forward_calls": 0,
+  "new_native_calls": 0,
+  "recorded_experiment_environment": {
+    "python": "3.12.16",
+    "torch": "2.10.0+cpu"
+  },
+  "schema": "hepta.wsp.pocket-publication-validation.v1",
+  "scope": "Documentation, AST, shell syntax, publisher import and content checks only. Runtime CLI help was attempted but cannot pass in this current session without Torch; original fit/native results remain historical evidence and were not rerun.",
+  "shared_parser_validation": "Executed only the inspected input_arguments AST function with argparse; did not import or stub Torch/model modules. The first static extractor omitted this shared function and reported a false missing-flag failure, retained separately.",
+  "status": "PASS_STATIC_RUNTIME_CLI_DEPENDENCY_UNAVAILABLE"
+}
