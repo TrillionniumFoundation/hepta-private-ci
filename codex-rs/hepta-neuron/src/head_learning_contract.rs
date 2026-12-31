@@ -18,6 +18,14 @@ const MAX_WIDTH: usize = 64;
 const MAX_ROWS: usize = 65_536;
 const Q24: i64 = 1 << 24;
 
+#[path = "head_masked_statistics.rs"]
+mod masked;
+pub use masked::HeadActionMomentsV1;
+pub use masked::HeadActionObservationStatusV1;
+pub use masked::HeadActionTargetV1;
+pub use masked::HeadSelectedActionRowV1;
+pub use masked::MaskedHeadStatisticsV1;
+
 /// The immutable meanings required before combining local training statistics.
 /// Objective/prior identities use action IDs, independently of their wire order.
 #[derive(Clone, Debug, Eq, PartialEq)]
