@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.hcsn.ctmc-signed-time.source-model-static-review.v1",
+  "reviewed_commit": "8d03cdcf8291ac8ad764dfc6e8ce825e3eff530b",
+  "reviewed_theory_path": "tools/hcsn/ctmc_signed_time_bound_20261231_r8/THEORY_ZH.md",
+  "reviewed_theory_git_blob": "0c50dfec6cf1e7830967c3dc273b338858fef19e",
+  "source_crosscheck_commit": "fbbbf511ddacd43750ce9a0f9e725f3c6130258a",
+  "source_crosscheck": "model.py panel saves unscaled frequency integral node.local, Z_at_center, Z_s_at_center and ordinary second derivative M2_upper",
+  "mathematical_blocker_found": false,
+  "checks": {
+    "signed_linear_term": "Z_omega=i Z_s, so the term is w*d[2sin(vt)/t]/dt = 2w(vt*cos(vt)-sin(vt))/t^2; sign correct",
+    "taylor_integral": "Integral of H*y^2/2 over [-v,v] equals H*v^3/3",
+    "center_uncertainty": "Complex center rectangles stay in P; S only covers the Taylor remainder",
+    "finite_frequency_derivative": "A'=Re integral s*exp(s*t)*Z/pi, so each right endpoint sqrt(q^2+b^2)*U_k gives a valid K",
+    "full_time_coverage": "128 closed cells have centers distance at most Delta/2 from every point in [0,T], including both endpoints",
+    "separate_tail": "Only low-frequency A is differentiated; existing tail and upper-escape costs are added separately",
+    "same_scientific_object": "Original ideal spatial CTMC with fixed h and original two initial distributions; hybrid is separate",
+    "source_field_semantics": "Saved M2_upper is an upper bound on ordinary Z_ss and local.upper is not prefactor-scaled",
+    "no_pass_promise": "S/K/phase widths may fail; bound failure is not a true-error lower bound"
+  },
+  "implementation_requirement": {
+    "input_terminal_node_status": "Every selected leaf must have status=completed and a verified complete covering tree",
+    "coarse_case_input_status": "Must explicitly accept bound_method_rejected and original top-level acceptance=false; these are known valid source data statuses, not incomplete nodes",
+    "new_output_gate": "Only the new six signed-time bounds <=1/50 qualify the new panel"
+  },
+  "scope": "Static mathematical and stored-field semantic review only; new implementation and actual signed-center arithmetic not reviewed or run",
+  "scientific_runs": 0,
+  "source_imports": 0,
+  "new_transform_jets": 0,
+  "new_gaussian_reference_calls": 0,
+  "new_ode_calls": 0
+}
