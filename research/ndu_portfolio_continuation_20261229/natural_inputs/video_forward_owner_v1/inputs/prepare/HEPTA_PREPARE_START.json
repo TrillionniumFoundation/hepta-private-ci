@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-c",
+      "import hashlib,json,os,pathlib,resource,subprocess,sys,time\nroot=pathlib.Path('/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust');stage=root/'continuation-20261229/natural_inputs/video_forward_owner_v1';source=stage/'science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/video_forward_owner_v1/prepare_video_inputs.py'\nassert hashlib.sha256(source.read_bytes()).hexdigest()=='9ff26737f282e54906bc02483c7d49bf2b27d1b5f042ee3ea5378e515955049d'\nlogs=stage/'prepare_execution_v1';logs.mkdir(mode=0o700);os.umask(0o077)\na=sorted(os.sched_getaffinity(0));os.sched_setaffinity(0,{a[0]});resource.setrlimit(resource.RLIMIT_AS,(268435456,268435456));start=time.monotonic()\nactual=root/'continuation-20261229/execution/video_v2_causal_actual_rog_v1';output=root/'private-inputs/video-forward-20261229-v1'\ncommand=[sys.executable,'-I','-S',str(source),'--dataset',str(root/'private-inputs/davis-video-v2-20261229-rgb32-v1'),'--selection',str(actual/'public_review/results/SEALED_SELECTION.json'),'--weight-archive',str(actual/'artifacts/video_v2_private_hcsn_2993.zip'),'--output',str(output)]\ntimed=False\nwith (logs/'stdout.log').open('xb') as out,(logs/'stderr.log').open('xb') as err:\n p=subprocess.Popen(command,stdout=out,stderr=err)\n try:code=p.wait(timeout=15)\n except subprocess.TimeoutExpired:timed=True;p.kill();code=p.wait(timeout=2)\ndef ident(path):\n b=path.read_bytes();return dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())\nrec=dict(schema='hepta.video-forward-prepare-run.v1',command=command,pid=p.pid,exit_code=code,timed_out=timed,wall_seconds=time.monotonic()-start,affinity=sorted(os.sched_getaffinity(0)),per_process_as=list(resource.getrlimit(resource.RLIMIT_AS)),stdout=ident(logs/'stdout.log'),stderr=ident(logs/'stderr.log'),source=ident(source),model_calls=0,output_path=str(output))\nif code==0:\n rec['input_manifest']=ident(output/'VIDEO_INPUT_MANIFEST.json');rec['prepare_receipt']=ident(output/'PREPARE_RECEIPT.json')\nb=(json.dumps(rec,sort_keys=True,indent=2)+'\\n').encode();(logs/'PREPARE_RUN_RECEIPT.json').write_bytes(b)\nprint(json.dumps(dict(passed=code==0,exit_code=code,timed_out=timed,receipt=dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest()),input_manifest=rec.get('input_manifest'),prepare_receipt=rec.get('prepare_receipt'),model_calls=0)),flush=True)\nsys.exit(code if not timed else 124)"
+    ],
+    "created_unix_ms": 1798560038896,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2c2883ff0-49c7-17cff",
+    "idempotency_key": "ndu-video-forward-private-prepare-20261229-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c2883ff0-49c7-17cff",
+    "request_digest": "45a8b7172537512e5e041df64cad6130b641c9422132ff3f7cfd26639ff5ed92",
+    "request_fingerprint": 5019463094740931000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2c2883ff0-49c7-17cff"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2c2883ff0-49c7-17cff"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

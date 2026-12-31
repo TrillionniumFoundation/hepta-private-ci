@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.cell.T8.resource-selection.v1",
+  "scientific_attempts_started": 0,
+  "allocation_requests": 0,
+  "kernel_submissions": 0,
+  "existing_runtime_binding_attempts": 0,
+  "ownership_overrides": 0,
+  "evaluations": [
+    {
+      "provider": "colab",
+      "job_id": "1a2b7b44eef-d253-3dfd9",
+      "observed_at": "2026-12-27T13:33:14.577453+00:00",
+      "elapsed_seconds": 17.165,
+      "candidates": [
+        {
+          "candidate_index": 1,
+          "ready": false,
+          "authenticated": true,
+          "blockers": [
+            "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+          ],
+          "active_runtime_count": 1,
+          "accelerator": "cpu"
+        },
+        {
+          "candidate_index": 2,
+          "ready": false,
+          "authenticated": false,
+          "blockers": [
+            "ACCOUNT_OR_REQUEST_BUSY"
+          ],
+          "active_runtime_count": 0,
+          "accelerator": "cpu"
+        },
+        {
+          "candidate_index": 3,
+          "ready": false,
+          "authenticated": false,
+          "blockers": [
+            "ACCOUNT_OR_REQUEST_BUSY"
+          ],
+          "active_runtime_count": 0,
+          "accelerator": "cpu"
+        }
+      ],
+      "automatic_account_rotation": false,
+      "quota_is_allocation_guarantee": false
+    },
+    {
+      "provider": "kaggle",
+      "job_id": "1a2b7b4751a-d253-3dfe1",
+      "observed_at": "2026-12-27T13:33:11.693742+00:00",
+      "elapsed_seconds": 4.499,
+      "candidates": [
+        {
+          "candidate_index": 1,
+          "ready": false,
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "active_runtime_count": 0,
+          "accelerator": "cpu"
+        },
+        {
+          "candidate_index": 2,
+          "ready": false,
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "active_runtime_count": 0,
+          "accelerator": "cpu"
+        },
+        {
+          "candidate_index": 3,
+          "ready": false,
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "active_runtime_count": 0,
+          "accelerator": "cpu"
+        }
+      ],
+      "automatic_account_rotation": false,
+      "quota_is_allocation_guarantee": false
+    }
+  ],
+  "decision": "Use an explicitly owned bounded ROG process after source freeze and coordination with the Rust validation gate. No ready cloud candidate was observed.",
+  "scientific_run_status": "not_started",
+  "readiness_is_time_specific": true
+}

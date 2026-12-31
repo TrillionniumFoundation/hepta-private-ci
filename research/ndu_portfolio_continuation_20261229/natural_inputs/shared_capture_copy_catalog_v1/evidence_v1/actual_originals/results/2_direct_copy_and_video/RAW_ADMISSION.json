@@ -1,0 +1,130 @@
+{
+  "all_reads_pending": true,
+  "records": [
+    {
+      "batch_id": "fixed.slot.0",
+      "index": 0,
+      "kind": "video",
+      "original_reader_entered": true,
+      "owner_checked": true,
+      "remaining": {
+        "dense_macs": 1777152,
+        "events": 220,
+        "neural_calls": 9,
+        "output_bytes": 52288
+      },
+      "request_id": "davis:test:bmx-trees:w0000",
+      "returned": true,
+      "returned_bytes": 12288,
+      "tickets": [
+        {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 2,
+            "run_id": "copy-fixed",
+            "state_digest": "ef9a63ae66cc6f80b38fb3e734c8cfa5ddf46b056d626933eeb6351e4a377abc"
+          },
+          "operation_id": "fixed.slot.0:controller"
+        },
+        {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 729088,
+            "events": 256,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 1,
+            "run_id": "copy-fixed",
+            "state_digest": "105f9ff1df469cbaed943571dc8d8a2a138b2dc01a3507c8bb3fa66060fe50bf"
+          },
+          "operation_id": "fixed.slot.0:video"
+        }
+      ],
+      "used_operations": 3,
+      "wall_seconds": 0.0034112739958800375
+    },
+    {
+      "batch_id": "fixed.slot.1",
+      "index": 1,
+      "kind": "image",
+      "original_reader_entered": true,
+      "owner_checked": true,
+      "remaining": {
+        "dense_macs": 1547776,
+        "events": 220,
+        "neural_calls": 8,
+        "output_bytes": 36864
+      },
+      "request_id": "davis:test:bmx-trees:w0000",
+      "returned": true,
+      "returned_bytes": 784,
+      "tickets": [
+        {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 3,
+            "run_id": "copy-fixed",
+            "state_digest": "1113ba25b8968c6446d20a2456ab1544154362b9ff76e94738e7bac9ff2519c2"
+          },
+          "operation_id": "fixed.slot.1:controller"
+        },
+        {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 3136
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 1,
+            "run_id": "copy-fixed",
+            "state_digest": "3cd463292356ecc21081e03ab7074946d10ace5f72a9366dbbe9e1d7c78e1be3"
+          },
+          "operation_id": "fixed.slot.1:image"
+        },
+        {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 229376,
+            "events": 0,
+            "neural_calls": 1,
+            "output_bytes": 12288
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 2,
+            "run_id": "copy-fixed",
+            "state_digest": "2f0d52e097964e92648411c7a7fe6bcc7cc776706ff2d93f5cd8870963475fe2"
+          },
+          "operation_id": "fixed.slot.1:video"
+        }
+      ],
+      "used_operations": 6,
+      "wall_seconds": 0.0015784839924890548
+    }
+  ]
+}

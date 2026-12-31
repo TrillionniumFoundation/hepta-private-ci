@@ -1,0 +1,80 @@
+{
+  "before_close_operations": 22,
+  "checks": {
+    "catalog_generation_intervals_f64_bits": true,
+    "costs": true,
+    "law": true,
+    "native_completed_work": true,
+    "operations": true,
+    "outputs": true,
+    "physical": true,
+    "remaining": true,
+    "selected_generation_interval_f64_bits": true,
+    "selected_key": true,
+    "selected_plan": true,
+    "setup_fee_ticks": true
+  },
+  "copy_slot1_actual": {
+    "acknowledged_before_final_export": false,
+    "actual_frame": 3,
+    "actual_tensor_sha256": "2e0252e7d5ea08bdfccff8bc8f1da2c6ea10182413cb9f0ad72705b843559ad8",
+    "copy_neural_calls_observed": 0,
+    "covered": true,
+    "external_delivery_acknowledged": false,
+    "image_physical_by_actual_hooks": {
+      "dense_macs": 0,
+      "events": 0,
+      "neural_calls": 0
+    },
+    "logical_bytes": 3136,
+    "operation_id": "copy.slot.1:image",
+    "owner_and_meter_unchanged": true,
+    "read_twice": true,
+    "serialized_outbox": {
+      "bytes": 4713,
+      "sha256": "c840fe1a960718e7e2434f0c26b8306322ca3c56cc67041be33424b8e1f5537f"
+    }
+  },
+  "coverage_complete": true,
+  "crash_pid": 375123,
+  "final_epochs": {
+    "controller": 2,
+    "decision": 2,
+    "image": 2,
+    "video": 2
+  },
+  "final_operations": 23,
+  "first_resume_native_calls": 0,
+  "first_resume_physical": {
+    "dense_macs": 1234944,
+    "events": 192,
+    "neural_calls": 6
+  },
+  "first_resume_raw_calls": 0,
+  "logical_output_bytes": 52288,
+  "native_calls": 3,
+  "no_native_replanning": true,
+  "passed": true,
+  "physical": {
+    "dense_macs": 2193408,
+    "events": 448,
+    "neural_calls": 8
+  },
+  "raw_input_paths_not_supplied": true,
+  "result": {
+    "bytes": 31792,
+    "sha256": "4f15b8b4e4a1ac448ce3024c149c24ca5f3024fe087c81145dfd9a12d481629e"
+  },
+  "resume_cleanup_pid": 375197,
+  "resume_close_pid": 375273,
+  "root_directory": "recovery",
+  "schema": "hepta.copy-catalog-double-recovery.v1",
+  "second_resume_native_calls": 0,
+  "second_resume_physical": {
+    "dense_macs": 0,
+    "events": 0,
+    "neural_calls": 0
+  },
+  "second_resume_raw_calls": 0,
+  "three_distinct_processes": true
+}

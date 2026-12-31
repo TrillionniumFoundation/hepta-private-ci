@@ -1,0 +1,217 @@
+{
+  "schema": "hepta.general-ndu.local-cloud-comparison.v1",
+  "local": {
+    "bytes": 30004,
+    "sha256": "08357c8a3c534f59bb578f05a361eae79ad00b9137c11be0179096f2da709fd7"
+  },
+  "colab": {
+    "bytes": 30006,
+    "sha256": "46031dfb57935dadba13d9100565c4493aa0e2a656adebca153a6e7c39d796d0"
+  },
+  "tolerance": {
+    "absolute": 2e-12,
+    "relative": 2e-12,
+    "rule": "math.isclose: abs(a-b) <= max(abs_tol, rel_tol*max(abs(a),abs(b)))"
+  },
+  "source_identity_equal": true,
+  "all_scientific_differences_within_tolerance": true,
+  "scientific_numeric_difference_count": 25,
+  "max_scientific_absolute_difference": 1.4799272918253337e-13,
+  "environment_differences": [
+    {
+      "path": "/runtime/python",
+      "local": "3.12.16",
+      "colab": "3.13.18",
+      "category": "environment_or_elapsed"
+    },
+    {
+      "path": "/runtime/numpy",
+      "local": "2.3.5",
+      "colab": "2.4.6",
+      "category": "environment_or_elapsed"
+    },
+    {
+      "path": "/elapsed_seconds",
+      "local": 1.1854570389987202,
+      "colab": 1.0541640900000004,
+      "category": "environment_or_elapsed"
+    }
+  ],
+  "scientific_differences": [
+    {
+      "path": "/max_adjoint_error_by_parameter/1",
+      "local": 3.3306690738754696e-16,
+      "colab": 5.551115123125783e-16,
+      "absolute_difference": 2.220446049250313e-16,
+      "within_tolerance": true
+    },
+    {
+      "path": "/max_adjoint_error_by_parameter/2",
+      "local": 5.551115123125783e-16,
+      "colab": 6.661338147750939e-16,
+      "absolute_difference": 1.1102230246251565e-16,
+      "within_tolerance": true
+    },
+    {
+      "path": "/max_adjoint_error_by_parameter/3",
+      "local": 3.608224830031759e-16,
+      "colab": 3.469446951953614e-16,
+      "absolute_difference": 1.3877787807814457e-17,
+      "within_tolerance": true
+    },
+    {
+      "path": "/linear_input_average_max_error",
+      "local": 5.551115123125783e-16,
+      "colab": 6.661338147750939e-16,
+      "absolute_difference": 1.1102230246251565e-16,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/13/finite_difference_errors_by_input/0",
+      "local": 1.6133622215974697e-13,
+      "colab": 3.858025010572419e-14,
+      "absolute_difference": 1.2275597205402278e-13,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/16/finite_difference_errors_by_input/0",
+      "local": 9.643674747650266e-14,
+      "colab": 1.0802470029602773e-13,
+      "absolute_difference": 1.1587952819525071e-14,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/17/quadrature_errors_by_input/0",
+      "local": 2.220446049250313e-16,
+      "colab": 1.1102230246251565e-16,
+      "absolute_difference": 1.1102230246251565e-16,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/19/finite_difference_errors_by_input/0",
+      "local": 8.576472865229334e-14,
+      "colab": 7.205347429817266e-14,
+      "absolute_difference": 1.3711254354120683e-14,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/22/finite_difference_errors_by_input/0",
+      "local": 4.9682480351975755e-14,
+      "colab": 4.5075054799781356e-14,
+      "absolute_difference": 4.6074255521944e-15,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/22/finite_difference_errors_by_input/1",
+      "local": 6.27831120425526e-14,
+      "colab": 8.770761894538737e-14,
+      "absolute_difference": 2.4924506902834764e-14,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/27/quadrature_errors_by_input/1",
+      "local": 4.440892098500626e-16,
+      "colab": 5.551115123125783e-16,
+      "absolute_difference": 1.1102230246251565e-16,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/30/finite_difference_errors_by_input/0",
+      "local": 5.6094018319186034e-14,
+      "colab": 8.815170815523743e-14,
+      "absolute_difference": 3.2057689836051395e-14,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/30/finite_difference_errors_by_input/1",
+      "local": 1.031952301389083e-13,
+      "colab": 6.661338147750939e-14,
+      "absolute_difference": 3.658184866139891e-14,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/39/finite_difference_errors_by_input/0",
+      "local": 7.05546732149287e-14,
+      "colab": 1.0758061108617767e-13,
+      "absolute_difference": 3.702593787124897e-14,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/39/finite_difference_errors_by_input/1",
+      "local": 3.5083047578154947e-14,
+      "colab": 9.614531393253856e-14,
+      "absolute_difference": 6.106226635438361e-14,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/41/finite_difference_errors_by_input/0",
+      "local": 7.971401316808624e-14,
+      "colab": 7.466249840604178e-14,
+      "absolute_difference": 5.051514762044462e-15,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/41/finite_difference_errors_by_input/1",
+      "local": 6.963873921961294e-14,
+      "colab": 4.6906922790412864e-14,
+      "absolute_difference": 2.273181642920008e-14,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/42/quadrature_errors_by_input/1",
+      "local": 5.551115123125783e-16,
+      "colab": 6.661338147750939e-16,
+      "absolute_difference": 1.1102230246251565e-16,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/43/finite_difference_errors_by_input/1",
+      "local": 1.361133428190442e-13,
+      "colab": 1.6786572132332367e-13,
+      "absolute_difference": 3.175237850427948e-14,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/47/quadrature_errors_by_input/0",
+      "local": 4.440892098500626e-16,
+      "colab": 5.551115123125783e-16,
+      "absolute_difference": 1.1102230246251565e-16,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/47/finite_difference_errors_by_input/0",
+      "local": 1.9018120411828932e-13,
+      "colab": 2.6412205755832474e-13,
+      "absolute_difference": 7.394085344003543e-14,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/47/finite_difference_errors_by_input/1",
+      "local": 2.0816681711721685e-13,
+      "colab": 3.561595462997502e-13,
+      "absolute_difference": 1.4799272918253337e-13,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/48/finite_difference_errors_by_input/0",
+      "local": 2.6778579353958776e-13,
+      "colab": 2.7700064464397656e-13,
+      "absolute_difference": 9.2148511043888e-15,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/49/finite_difference_errors_by_input/0",
+      "local": 6.920020112488601e-13,
+      "colab": 7.012168623532489e-13,
+      "absolute_difference": 9.2148511043888e-15,
+      "within_tolerance": true
+    },
+    {
+      "path": "/cases/49/finite_difference_errors_by_input/1",
+      "local": 2.312594560294201e-13,
+      "colab": 2.404743071338089e-13,
+      "absolute_difference": 9.2148511043888e-15,
+      "within_tolerance": true
+    }
+  ]
+}

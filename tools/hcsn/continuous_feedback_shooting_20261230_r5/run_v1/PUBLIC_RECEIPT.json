@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.hcsn.shooting-constants.public-receipt.v1",
+  "request_id": "hcsn-shooting-constants-20261230-v1",
+  "actual_provider": "HeptaRuntime ROG CPU fallback",
+  "science_source_commit": "22d8988d0e3186328a0d6f5919c100c4e7e69e35",
+  "wrapper_commit": "d0f8cecf0ccebeb3aef8804a840e43d0361fab9c",
+  "manifest_sha256": "8d594a8eb3ca08ed486f51576edfdfa6b9a3767dd92eba24c93fa073cb8fdbb0",
+  "source_sha256": {
+    "core.py": "2e6a16d3f010b821b8bdeb5af568edcdc0bf2d7af7ce64d519b67daac24201f6",
+    "qualify_constants.py": "dfdee3e45cf0aeb9137409223e90500b02303c1efda1b3a2104639db939ff805"
+  },
+  "transport": {
+    "original_colab_payload": {
+      "bytes": 89367,
+      "sha256": "e9702027c5ae9efcd72ee134036b7c730072c648cd76810549163768061adf73",
+      "science_submitted": false
+    },
+    "actual_rog_payload": {
+      "bytes": 89374,
+      "sha256": "c612d51f1fdc4af6d64287fd7d8490d4153204e7dd1fcf4cf614d002e137e271"
+    },
+    "only_payload_change": "PROVIDER label changed from HeptaRuntime Colab CPU to HeptaRuntime ROG CPU fallback; embedded source and hashes unchanged",
+    "readiness": {
+      "colab_utc": "2026-12-31T11:23:43Z",
+      "kaggle_utc": "2026-12-31T11:23:26Z",
+      "colab_available_authorized_accounts": 0,
+      "colab_reasons": [
+        "busy inventory",
+        "otherwise-ready account excluded because another request remained unknown/cancel-pending"
+      ],
+      "kaggle_reasons": [
+        "three account checks returned HTTP 401"
+      ]
+    },
+    "formal_colab_plan": {
+      "job_id": "1a2cbd8e490-13a23-3f1f",
+      "exit_code": 2,
+      "reason": "NO_READY_ACCOUNT",
+      "science_submitted": false
+    },
+    "aborted_before_dispatch_additional_plan": 1,
+    "colab_science_submissions": 0,
+    "kaggle_science_submissions": 0,
+    "rog_science_submissions": 1,
+    "fallback_authorized_after_explicit_cloud_unavailability": true
+  },
+  "durable_job": {
+    "host": "rog",
+    "job_id": "1a2cbdc8a80-13a23-3f92",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "automatic_retry": false
+  },
+  "science_execution_id": "4b976621-112a-4185-9073-f4da2328fef5",
+  "science_gate_writes": 1,
+  "accepted": true,
+  "checks": [
+    {
+      "name": "three_constants_twelve_value_derivative_gates",
+      "passed": true
+    },
+    {
+      "name": "exact_integral_C1_connections",
+      "passed": true
+    },
+    {
+      "name": "owned_immutable_representation",
+      "passed": true
+    },
+    {
+      "name": "invalid_inputs_before_count",
+      "passed": true
+    },
+    {
+      "name": "fixed_step_query_counts",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "steps": 384,
+    "field_transform_terms": 88704,
+    "rounded_s_coefficients": 18432,
+    "integrated_r_coefficients": 18816,
+    "recurrence_convolution_terms": 306432,
+    "residual_convolution_terms": 395136,
+    "queries": 14
+  },
+  "reference_call_attempts": 12,
+  "reference_calls_completed": 12,
+  "valid_query_attempts": 14,
+  "valid_queries_completed": 14,
+  "invalid_query_attempts": 6,
+  "financial_calls": 0,
+  "training_calls": 0,
+  "monte_carlo_paths": 0,
+  "timing_seconds": {
+    "science_before_final_artifacts": 2.792831525002839,
+    "child_through_artifacts": 2.9733098139986396,
+    "wrapper_before_zip": 3.21751911501633,
+    "standard_library_archive_inspection": 0.0731098149844911
+  },
+  "resources": {
+    "logical_cpu": 0,
+    "parent_rlimit_as_bytes": 268435456,
+    "worker_rlimit_as_bytes": 536870912,
+    "actual_total_address_space_limit_bytes": 805306368,
+    "worker_rlimit_cpu_seconds": [
+      200,
+      210
+    ],
+    "worker_rlimit_fsize_bytes": 67108864,
+    "outer_worker_wall_seconds": 240,
+    "internal_shared_budget_seconds": 180,
+    "rog_supervisor_wall_seconds": 360,
+    "rog_systemd_cpu_quota_percent": 100,
+    "rog_systemd_memory_max_bytes": 4831838208,
+    "systemd_memory_max_is_admission_ceiling_not_observed_allocation": true,
+    "worker_rss_before_final_serialization_bytes": 42905600,
+    "worker_peak_rss_through_artifacts_bytes": 73908224,
+    "worker_vm_peak_bytes": 87609344,
+    "parent_vm_peak_bytes": 40308736,
+    "parent_and_worker_affinities_verified_before_science": true,
+    "numeric_library_imported_before_gate": false
+  },
+  "release": {
+    "owned_worker_reaped": true,
+    "cleanup_signals": [],
+    "cloud_allocation_created": false,
+    "cloud_release_claimed": false,
+    "provider_terminal_confirmed": true
+  },
+  "versions": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "mpmath": "1.3.0"
+  },
+  "archive": {
+    "bytes": 3959276,
+    "sha256": "78303e82b8f01e53994016c91d8f6c696df9f18e0d9ffc94eb6a2b682232a50d",
+    "git_blob_sha1": "57f25fdecec86ad3d31e2f9e243f296cb7d74781"
+  },
+  "saved_error_maxima": {
+    "numeric_value_error": "604105462344845819215152272296916482652469308317171289293718535019792951802962042776412683251226993465143945147/5441298270217457668333570405801065121601462233315890101792585873653433272248405905882890156268757454701991649768967608712822784",
+    "numeric_derivative_error": "618641430189345240513181811282062393288816472135846515985829034489916994323593715890510995266652218499599410557/2720649135108728834166785202900532560800731116657945050896292936826716636124202952941445078134378727350995824884483804356411392",
+    "reference_value_error_upper": "452312848583266388373324160190187140051835877600158453279131187530910662673/4074071952668972172536891376818756322102936787331872501272280898708762599526673412366794752",
+    "reference_derivative_error_upper": "926392774051221341663896932485380543798655650661562265280574006216767729903/4074071952668972172536891376818756322102936787331872501272280898708762599526673412366794752"
+  },
+  "saved_arithmetic_review": {
+    "execution_id": "292f5fc1-4d14-4c0a-83d1-2712d89e4727",
+    "job_id": "1a2cbe2d872-13a23-4029",
+    "raw_manifest_matches": true,
+    "science_receipt_matches": true,
+    "twelve_saved_query_gates": true,
+    "saved_numeric_bounds_le_1e_13": true,
+    "new_science_calls": 0
+  },
+  "limitations": [
+    "No financial field consumed",
+    "No parameter gradients",
+    "No reset or half-line value qualified",
+    "No speed advantage, training or new data claim",
+    "No real differentiability claim for a discrete binary64 mapping"
+  ]
+}

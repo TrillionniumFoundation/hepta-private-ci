@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.hcsn.hybrid-corner-proof.v1",
+  "existing_theory_commit": "eb8c9cf2433fe8215f0ed5b1c7bf38005a231356",
+  "existing_theory_root_review_commit": "f51ea3a1647c65c5e98db6de00784f14e757a8ac",
+  "status": "pure_proof_draft_ready_for_independent_review",
+  "theorem": "For boundary-mode fresh x=delta in {1/8,1/16}, mu=-1/5,0,1/5, D=8/25, h=1/5, beta=1/4, t=3delta^2/(100D), cumulative-mean difference <1/256",
+  "interpretation": "Different hybrid candidate repairs only the specified corner family; original pure-CTMC counterexample remains valid",
+  "numerical_qualification": false,
+  "new_scientific_calls": 0,
+  "new_gaussian_calls": 0,
+  "new_ode_calls": 0,
+  "original_sources_modified": false,
+  "original_results_modified": false,
+  "core_assumptions": [
+    "shared exact Brownian boundary mode",
+    "fresh initial mode explicitly boundary",
+    "no spikes on mode switches",
+    "deterministic refractory h",
+    "t<h hence at most one spike",
+    "internal upper exit is not a lower event"
+  ],
+  "unclosed": [
+    "full-state/full-time hybrid approximation",
+    "numerical two-exit kernel",
+    "derivatives",
+    "implementation cost",
+    "repeated reset propagation"
+  ]
+}

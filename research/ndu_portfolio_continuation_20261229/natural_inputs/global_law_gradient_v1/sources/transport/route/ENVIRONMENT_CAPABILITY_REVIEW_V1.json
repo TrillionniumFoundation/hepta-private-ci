@@ -1,0 +1,142 @@
+{
+  "admission_sources": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/compute_environment_capability_audit_v1/ADMISSION_AND_NETWORK_SOURCE.json",
+    "sha256": "074152a7a8b1fd4fa2e34e418a48d1dd00d2f72c288febbfddeb46900c281053"
+  },
+  "evidence_root": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/compute_environment_capability_audit_v1",
+  "findings": [
+    {
+      "evidence": [
+        "plan-help.stdout",
+        "hepta_compute_adoption.py.section0.txt",
+        "hepta_compute_base.py.section1.txt"
+      ],
+      "finding": "The installed normal plan API has no generic Python, Torch, package lock, requirements file, or environment image selector.",
+      "id": "F1"
+    },
+    {
+      "evidence": [
+        "INSTALLED_SOURCE_EVIDENCE.json"
+      ],
+      "finding": "The formal private Colab CPU600 profile uses the provider notebook interpreter in a child process. It fixes one CPU affinity and per-process AS16GiB, and does not establish aggregate cgroup memory enforcement.",
+      "id": "F2",
+      "limits": {
+        "artifact_file_bytes": 4194304,
+        "artifact_names_including_platform": 32,
+        "artifact_total_bytes": 100663296,
+        "private_input_file_bytes": 4194304,
+        "private_input_files": 16,
+        "private_input_total_bytes": 8388608,
+        "source_bytes": 262144
+      }
+    },
+    {
+      "aggregate_cgroup_enforced": false,
+      "applicable_to_current_task": false,
+      "evidence": [
+        "OWNED_ENCODER_READABLE_SOURCE.txt",
+        "OWNED_RECIPE_FACTS.json",
+        "ADMISSION_AND_NETWORK_SOURCE.json"
+      ],
+      "finding": "A dedicated owned-encoder profile can prepare an isolated environment but is bound to one exact source SHA, six input names, an immutable recipe, and required artifacts. It is not a generic environment-selection API. Its recipe currently pins Torch2.14.1+cpu and Python3.12.3, not Torch2.9.1.",
+      "id": "F3",
+      "input_names": [
+        "SCIENCE_SOURCES.json",
+        "CURRENT.f32",
+        "BANK_ORIGINALS.tar.gz",
+        "QUALIFIED_COHORT.json",
+        "ROOT_QUALIFICATION.json",
+        "ENCODER_REQUEST.json"
+      ],
+      "science_source_sha256": "7cbb6e016b0294cb69d280ef90cc17c74405490ecd051b7b7acd6b3c4ace8db5"
+    },
+    {
+      "evidence": [
+        "hepta_compute_adoption.py.section1.txt",
+        "ADMISSION_AND_NETWORK_SOURCE.json"
+      ],
+      "finding": "Ordinary Kaggle submission exposes a frozen internet flag and declared input references, not an environment-image/version selector. SaveKernel receives enable_internet. The completed-target adoption route explicitly disallows internet and external/private references.",
+      "id": "F4",
+      "ordinary_networked_route_not_tested_in_this_review": true
+    },
+    {
+      "evidence": [
+        "OWNED_ENCODER_READABLE_SOURCE.txt",
+        "INSTALLED_SOURCE_EVIDENCE.json"
+      ],
+      "finding": "The current persistent-C scientific contract requires actual aggregate2GiB. Existing Colab AS-only profiles cannot establish that requirement merely by a request or MemAvailable observation. Existing frozen experiments must retain their original version and resource claims.",
+      "id": "F5"
+    }
+  ],
+  "installed_release": "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2",
+  "limitations": [
+    "No live readiness or new account lifecycle was performed.",
+    "A prior full-module small-file read exceeded64KiB; bounded source extraction was used and the original read failure retained.",
+    "No provider safety review or scientific rejection occurred in this static review."
+  ],
+  "minimal_paths": [
+    {
+      "details": "For future work with an explicitly AS-only contract, freeze a new qualification against the officially observed Torch2.14.1+cpu. First qualify the small scalar implicit operator with unchanged numerical thresholds, then the necessary fixed HCSN forward/gradient interfaces and fresh-process state reload. Keep all existing2.9.1 experiments and failures immutable; only claim cross-version compatibility after the new results pass.",
+      "name": "Separate bounded version-migration qualification",
+      "priority": 1,
+      "status": "proposal_not_executed"
+    },
+    {
+      "details": "If exact2.9.1 remains necessary, the normal internet-enabled Kaggle route could be reviewed for a fresh, task-owned interpreter/venv and pinned wheels under one finite setup+science budget. Internet flag support alone does not prove setup permission, readiness, compatible Python/wheels, filesystem capacity, or aggregate memory enforcement. New source/manifest/normal admission and bounded preparation must be separately frozen and reviewed. Do not use the adoption route or the closed owned-encoder contract as substitutes.",
+      "name": "Task-owned environment preparation on ordinary Kaggle",
+      "priority": 2,
+      "status": "capability_candidate_not_admitted_or_qualified"
+    }
+  ],
+  "not_performed": {
+    "environment_install": 0,
+    "model_backward": 0,
+    "model_forward": 0,
+    "native_solver": 0,
+    "observer": 0,
+    "provider_allocate": 0,
+    "provider_config_edits": 0,
+    "science_rerun": 0
+  },
+  "observed_environment": {
+    "new_observer_calls": 0,
+    "observation_is_prior_completed_owned_request": true,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_cloud_environment_v1/observed_public/INITIAL_ENVIRONMENT.json",
+    "python": "3.13.18",
+    "sha256": "8d8c705b701c88f9bebd1c3063b4878a8175c8e2f4a422ace0b8bf23603f5b83",
+    "torch": "2.14.1+cpu"
+  },
+  "recipe_facts": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/compute_environment_capability_audit_v1/OWNED_RECIPE_FACTS.json",
+    "sha256": "7b97018f4fb15e43c52eedea2bd1089a545d140cf17ce5288f4892194beff0cc"
+  },
+  "review_events": [
+    {
+      "job_id": "1a2c49894ea-49c7-1bdda",
+      "purpose": "installed source identity and actual --help read",
+      "result": "succeeded0"
+    },
+    {
+      "job_id": "1a2c49b4ca2-49c7-1be04",
+      "purpose": "focused source extraction; initial MCP timeout reconciled with the same key and reused job",
+      "result": "succeeded0"
+    },
+    {
+      "job_id": "1a2c4a22b12-49c7-1be83",
+      "purpose": "AST literal extraction without importing or executing provider preparer",
+      "result": "succeeded0"
+    },
+    {
+      "job_id": "1a2c4a4be59-49c7-1bec0",
+      "purpose": "recipe and exact admission functions read",
+      "result": "succeeded0"
+    }
+  ],
+  "schema": "hepta.installed-compute-environment-review.v1",
+  "scope": "Installed normal routing and immutable profiles only; no provider allocation, observer, dependency installation, model call, or scientific rerun in this review.",
+  "source_evidence": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/compute_environment_capability_audit_v1/INSTALLED_SOURCE_EVIDENCE.json",
+    "sha256": "61aa9a019f34d348540e00bdc0591f318307bffde285da1040c8286c12b2f3a3"
+  },
+  "status": "read_only_review_complete"
+}

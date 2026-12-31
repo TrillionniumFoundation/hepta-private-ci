@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.hcsn.preserved-admission-review.v1",
+  "baseline_commit": "6f9c1d5adba582098378573a56cee66a112c15ec",
+  "scope": "Synthetic CPU replay of existing MovingImplicit; no dataset, GPU or production owner.",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "wall_seconds": 0.10365636299684411,
+  "checks": [
+    {
+      "name": "replacement_rejected_without_replay",
+      "passed": true,
+      "reason": "unissued_or_replaced_candidate",
+      "state_unchanged": true
+    },
+    {
+      "name": "genuine_candidate_replays_and_commits",
+      "passed": true,
+      "metrics": {
+        "actual_update_norm": 0.1802775637551689,
+        "issued_trust_radius": 1.0,
+        "retained_action_leakage": 0.0,
+        "anchor_pair_error": 5.693223670277803e-13,
+        "anchor_forward_steps": 1,
+        "loss_before": 0.0004883994173816179,
+        "loss_after": 4.878077770267786e-24,
+        "replay_steps": 32,
+        "retained_replay_drift": 0.0
+      }
+    },
+    {
+      "name": "already_consumed_candidate_rejected",
+      "passed": true
+    },
+    {
+      "name": "same_object_weight_replacement_rejected",
+      "passed": true
+    },
+    {
+      "name": "failed_replay_preserves_state_and_allows_retry",
+      "passed": true
+    },
+    {
+      "name": "discarded_candidate_rejected",
+      "passed": true
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "sources": {
+    "research/hcsn_rollover_review_20261228/check_preserved_admission.py": "c966df1816cf56e4ce000c59ec784f1f9201b8d85561184a8958f65272fb9662",
+    "tools/hcsn/sequential_preserved_edit_20261227/preserved.py": "b5cb44cf9b136431d75dc81197d5161274d3e180762336d988a62dacc86b1e68",
+    "tools/hcsn/sequential_preserved_edit_20261227/test_preserved.py": "b88b4e256e2010b7dd589fee77bdfe3bf41ff6c603ec5842d244fab6e12f703c"
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "after_pins_matched": 372,
+  "base_commit": "b46b15eb8009597e4dda0f06fd6603537869bed5",
+  "base_tree": "ffe9a3ccd20aa854107941954ede7a2dab4b53f8",
+  "before_after_identity_equal": true,
+  "before_pins_matched": 372,
+  "candidate_diff_sha256": "1583afff65a1f4b6b6a55bc2a3cb4b58be9b248462218b31a38790f8f177acee",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "label": "04_initial_head",
+      "seconds": 0.0035289430015836842,
+      "stderr": {
+        "bytes": 0,
+        "file": "04_initial_head.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "file": "04_initial_head.stdout",
+        "sha256": "7528ecc00d592d86fedcf3bfe9e44c4689d6611647b2b5aab3f8c900e56aa667"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "reset",
+        "--",
+        "scripts/hepta-docs.py",
+        "scripts/hepta_legacy_documents.py",
+        "scripts/test_hepta_legacy_documents.py"
+      ],
+      "exit_code": 0,
+      "label": "04_baseline_index",
+      "seconds": 0.1681905369987362,
+      "stderr": {
+        "bytes": 0,
+        "file": "04_baseline_index.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 54,
+        "file": "04_baseline_index.stdout",
+        "sha256": "344552138607b044d189875140467ce2a11bf754e2eef419865db366bdafc2cf"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "b46b15eb8009597e4dda0f06fd6603537869bed5:scripts/hepta-docs.py"
+      ],
+      "exit_code": 0,
+      "label": "04_baseline_checker",
+      "seconds": 0.003917039997759275,
+      "stderr": {
+        "bytes": 0,
+        "file": "04_baseline_checker.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 78882,
+        "file": "04_baseline_checker.stdout",
+        "sha256": "63adeefe7231e970b21b8d6a3014986fcb8cf16f1741f4a36b9dd4717196e33d"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "label": "04_baseline_clean",
+      "seconds": 0.1640742899980978,
+      "stderr": {
+        "bytes": 0,
+        "file": "04_baseline_clean.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "file": "04_baseline_clean.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_hepta_cognitive_migration_checkout.CognitiveMigrationCheckoutTests.test_unpinned_windows_checkout_reproduces_the_native_ci_failure",
+        "test_hepta_lane_d_scope.LaneDTruthBoundaryTests.test_descriptive_caller_wording_does_not_mint_execution_or_block_read_only_source",
+        "test_hepta_module_registry.ModuleRegistryTests.test_repository_drift_is_machine_readable"
+      ],
+      "exit_code": 1,
+      "label": "04_baseline_three_cases",
+      "seconds": 0.21438872400176479,
+      "skipped": 0,
+      "stderr": {
+        "bytes": 3269,
+        "file": "04_baseline_three_cases.stderr",
+        "sha256": "abafc3c15f76d9e16d84bda9ce27fec18543c4d9adddc5134948972f070cc0c5"
+      },
+      "stdout": {
+        "bytes": 0,
+        "file": "04_baseline_three_cases.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tests": 3,
+      "unittest_seconds": 0.098
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "label": "04_baseline_clean_after",
+      "seconds": 0.06428176200279268,
+      "stderr": {
+        "bytes": 0,
+        "file": "04_baseline_clean_after.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "file": "04_baseline_clean_after.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "--intent-to-add",
+        "scripts/hepta_legacy_documents.py",
+        "scripts/test_hepta_legacy_documents.py"
+      ],
+      "exit_code": 0,
+      "label": "04_intent",
+      "seconds": 0.015925965999485925,
+      "stderr": {
+        "bytes": 0,
+        "file": "04_intent.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "file": "04_intent.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "scripts",
+        "-p",
+        "test_hepta_*.py"
+      ],
+      "exit_code": 1,
+      "label": "04_full_python_ci",
+      "seconds": 30.279048096002953,
+      "skipped": 4,
+      "stderr": {
+        "bytes": 135520,
+        "file": "04_full_python_ci.stderr",
+        "sha256": "4386e74ab629cbfa0762c9d3d96634ddf9447e353712b302222264a616616059"
+      },
+      "stdout": {
+        "bytes": 73,
+        "file": "04_full_python_ci.stdout",
+        "sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752"
+      },
+      "tests": 806,
+      "unittest_seconds": 29.909
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "scripts/hepta-docs.py",
+        "verify",
+        "--profile",
+        "development"
+      ],
+      "exit_code": 0,
+      "label": "04_development",
+      "seconds": 2.6189787589974003,
+      "stderr": {
+        "bytes": 0,
+        "file": "04_development.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 683,
+        "file": "04_development.stdout",
+        "sha256": "079e958668a861388c9af0daaf22c4b2cc90f112ba6d715178b3d8955aa3e934"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "label": "04_diff_check",
+      "seconds": 0.007910437001555692,
+      "stderr": {
+        "bytes": 0,
+        "file": "04_diff_check.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "file": "04_diff_check.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--binary",
+        "--full-index"
+      ],
+      "exit_code": 0,
+      "label": "04_candidate_diff",
+      "seconds": 0.016070745994511526,
+      "stderr": {
+        "bytes": 0,
+        "file": "04_candidate_diff.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 18202,
+        "file": "04_candidate_diff.stdout",
+        "sha256": "1583afff65a1f4b6b6a55bc2a3cb4b58be9b248462218b31a38790f8f177acee"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only"
+      ],
+      "exit_code": 0,
+      "label": "04_changed_paths",
+      "seconds": 0.03244830000039656,
+      "stderr": {
+        "bytes": 0,
+        "file": "04_changed_paths.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 95,
+        "file": "04_changed_paths.stdout",
+        "sha256": "0972c3d58cfe239a61a6df4d207fbc6b3b023c704a81b525bbcdcc8c1931069e"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "--others",
+        "--exclude-standard"
+      ],
+      "exit_code": 0,
+      "label": "04_untracked",
+      "seconds": 0.032430006001959555,
+      "stderr": {
+        "bytes": 0,
+        "file": "04_untracked.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "file": "04_untracked.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "label": "04_head_after",
+      "seconds": 0.0017218060020240955,
+      "stderr": {
+        "bytes": 0,
+        "file": "04_head_after.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "file": "04_head_after.stdout",
+        "sha256": "7528ecc00d592d86fedcf3bfe9e44c4689d6611647b2b5aab3f8c900e56aa667"
+      }
+    }
+  ],
+  "commits_created": 0,
+  "format_ast_identity": [
+    {
+      "ast_equal": true,
+      "formatted_sha256": "63a97753f58571c66d947e6389332a6c82711d420f5e680400567ff74ed76924",
+      "old_sha256": "63a97753f58571c66d947e6389332a6c82711d420f5e680400567ff74ed76924",
+      "path": "scripts/hepta-docs.py"
+    },
+    {
+      "ast_equal": true,
+      "formatted_sha256": "05007532bf7cd9dbb2edf5424a85239287d013622bd300dac01dcfbefbf1726e",
+      "old_sha256": "f75012a6d7c2a630e51b54ea7e27678702f84114984551c97e891ac4c2281bf5",
+      "path": "scripts/hepta_legacy_documents.py"
+    },
+    {
+      "ast_equal": true,
+      "formatted_sha256": "d198fe2238611450c4160880b781a7c4f27df4d691d6153242f89aea9fb140c4",
+      "old_sha256": "7e6ae430425b20d458da452fb92016a8470da438ed960fb8cd834c2527c86bfe",
+      "path": "scripts/test_hepta_legacy_documents.py"
+    }
+  ],
+  "formatter_runs": 0,
+  "github_refs_updated": 0,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "requested_unavailable_base": "8062c188d558b116635b6491d886f3ea558ce719",
+  "rust_test_runs": 0,
+  "schema": "hepta.gov02-validation.v1",
+  "scientific_runs": 0,
+  "success": false,
+  "untracked_paths": []
+}

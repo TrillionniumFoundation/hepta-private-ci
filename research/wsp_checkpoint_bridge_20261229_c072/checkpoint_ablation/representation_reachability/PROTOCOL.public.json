@@ -1,0 +1,26 @@
+{
+  "ACT_evaluated": false,
+  "baseline_h3_absolute_tolerance": 5e-05,
+  "baseline_logit_absolute_tolerance": 2e-05,
+  "baseline_required_argmax_matches": 32,
+  "budget_reference": "original historical parent; per layer 0.005/global0.0025; fixed child ACT cost deducted",
+  "conditional_next_step": "Only if bounds leave wrong rows not excluded: bounded same-subspace local-Jacobian direct vs 512-step nonlinear gradient study; separate protocol and results",
+  "cpu_arithmetic": "separate NumPy F32 linear branches; GELU via F64 math.erf rounded to F32",
+  "data": "same 32 historical TRAIN and selection-exposed PRICE rows",
+  "first_phase": "Verify complete scorer.1 -> exact-erf GELU -> scorer.3 CPU baseline, then evaluate real-arithmetic reachability bounds",
+  "gelu_derivative_global_lipschitz": 0.8,
+  "gelu_global_lipschitz": 1.13,
+  "joint_independent_radii_are": "outer rectangular envelope, not a jointly feasible candidate",
+  "joint_pair_logit_bound": "(norm(wparentS)+R3)*pair_bound + R3*norm(hparentj-hparenty)",
+  "new_encoder_forwards": 0,
+  "new_observations": 0,
+  "pair_bound": "min(1.13*R1*(norm(xj)+norm(xy)), R1*(1.13*norm(xj-xy)+0.8*maxabs(ajS-ayS)*min(norm(xj),norm(xy))))",
+  "reachability_domains": [
+    "head only with current captured h3",
+    "four W1 rows with child head fixed",
+    "four W1 rows and head jointly"
+  ],
+  "real_arithmetic_proof_not_native_F32_error_proof": true,
+  "schema": "hepta.actual-laya-scorer1-reachability.declared.v1",
+  "selection": "No outcome-driven threshold or budget change; no production activation"
+}

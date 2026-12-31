@@ -442,7 +442,7 @@ impl AgentdState {
                 }
             }
             crate::AgentdMethod::RunStart { snapshot } => {
-                require_run_admission_ready(lifecycle, app_server_ready, fenced)?;
+                require_run_admission_ready(self)?;
                 require_current_run_identity(
                     &self.identity,
                     current_generation,
@@ -461,7 +461,7 @@ impl AgentdState {
                 expected_revision,
                 attachment,
             } => {
-                require_run_admission_ready(lifecycle, app_server_ready, fenced)?;
+                require_run_admission_ready(self)?;
                 require_current_run_identity(
                     &self.identity,
                     current_generation,
@@ -484,7 +484,7 @@ impl AgentdState {
                 run_id,
                 expected_revision,
             } => {
-                require_run_admission_ready(lifecycle, app_server_ready, fenced)?;
+                require_run_admission_ready(self)?;
                 let receipt = self
                     .runs
                     .lock()
@@ -1229,12 +1229,10 @@ fn federation_snapshot(
     })
 }
 
-fn require_run_admission_ready(
-    lifecycle: AgentLifecycle,
-    app_server_ready: bool,
-    fenced: bool,
-) -> Result<(), AgentdError> {
-    if lifecycle == AgentLifecycle::Running && app_server_ready && !fenced {
+fn require_run_admission_ready(state: &AgentdState) -> Result<(), AgentdError> {
+    // New work shares the full runtime boundary. Reconciliation below remains
+    // available when admission closes so existing work can still be resolved.
+    if state.automation_admission_ready()? {
         Ok(())
     } else {
         Err(AgentdError::Protocol(

@@ -1,0 +1,93 @@
+{
+  "attempted_root_entry": true,
+  "batch_id": "fixed.slot0",
+  "kind": "video",
+  "members": [
+    "controller",
+    "image",
+    "video"
+  ],
+  "process": {
+    "actions": [
+      "advance",
+      "initialize",
+      "readout",
+      "stop"
+    ],
+    "binding": {
+      "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+      "model_generation": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+      "objective_digest": "da93b76392e48b491efc944ae749d06550594fa12dc2a34714e7e04f875511a3",
+      "resource_profile_digest": "18f125b98311ca3e6f97397b647a9b67d9b02b2491219d8274b9da664ca0c92b",
+      "support_digest": "09b0d33fb6a16b5fa6fb93d9dc0aabe8f940d64419a8fa1f158061db8c382817"
+    },
+    "epoch": 0,
+    "pending_operation": "fixed.slot0:video",
+    "process_id": "video",
+    "revision": 1,
+    "run_id": "conditional",
+    "state_digest": "f24efd23dfc5af76d4834e72fd8d23290df3832d403574422e385f4acfab282e",
+    "status": "pending"
+  },
+  "remaining": {
+    "dense_macs": 1522688,
+    "events": 192,
+    "neural_calls": 8,
+    "output_bytes": 52288
+  },
+  "tickets": [
+    {
+      "action": "dispatch",
+      "cost": {
+        "dense_macs": 0,
+        "events": 0,
+        "neural_calls": 0,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "controller",
+        "revision": 2,
+        "run_id": "conditional",
+        "state_digest": "f3b76fcdd33dc6038524b8e47fcae86f86afc48ba5f1022958cd15a7ef0f8a2b"
+      },
+      "operation_id": "fixed.slot0:controller"
+    },
+    {
+      "action": "initialize",
+      "cost": {
+        "dense_macs": 254464,
+        "events": 28,
+        "neural_calls": 1,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "image",
+        "revision": 1,
+        "run_id": "conditional",
+        "state_digest": "8169264cef803418c4027f38541b678603a655a6f83e66f9cbdc0443a4292fbf"
+      },
+      "operation_id": "fixed.slot0:image"
+    },
+    {
+      "action": "initialize",
+      "cost": {
+        "dense_macs": 729088,
+        "events": 256,
+        "neural_calls": 1,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "video",
+        "revision": 1,
+        "run_id": "conditional",
+        "state_digest": "f24efd23dfc5af76d4834e72fd8d23290df3832d403574422e385f4acfab282e"
+      },
+      "operation_id": "fixed.slot0:video"
+    }
+  ],
+  "used_operations": 4,
+  "validation_passed": true
+}

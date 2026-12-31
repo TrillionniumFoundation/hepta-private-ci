@@ -1,0 +1,153 @@
+{
+  "schema": "hepta.hcsn.research-progress.v1",
+  "client_date": "2026-12-27",
+  "baseline_commit": "c56c787266bb3f56fc28bab0330014bd4688e9c8",
+  "latest_scientific_stage": "be02ff2c7531e4d6d78022974bfcceecf5b89b91",
+  "all_original_goals_closed": false,
+  "twenty_hours_of_continuous_research_claimed": false,
+  "items": [
+    {
+      "id": "repository_census",
+      "status": "completed_with_explicit_scope",
+      "result": "21103 paths, 20106 distinct blobs, 5914 remote heads, 11648 fully scanned selected-suffix files and 580 HCSN matches at the fixed baseline",
+      "scope": "Complete path and selected-text census; targeted substantive HCSN review. Not execution or semantic review of every branch and crate.",
+      "evidence": "inventory/INVENTORY.json"
+    },
+    {
+      "id": "stable_encoder_profile",
+      "status": "conditionally_closed",
+      "result": "Global continuous difference bounds and actual RK4 stage-vertex contraction, configuration-bound constrained trainable cascade",
+      "scope": "Qualified B=1 encoder, stated metric/clock/field bounds and coupling budget; not autonomous oscillatory stability or arbitrary recurrent feedback",
+      "evidence": "../../tools/hcsn/moving_contraction_20261227/results/final_verified/QUALIFICATION.json"
+    },
+    {
+      "id": "finite_cascade_coupling",
+      "status": "conditionally_closed",
+      "result": "Exact positive layer scaling removes the small coupling budget for the fixed finite old-state feedforward clock; 24 checks",
+      "scope": "Qualified cell and fixed finite parameters. Q=0.9990005, norm condition 1.2796351119e10, actual original-norm transient amplification 18654.77. No arbitrary-feedback or small-transient claim.",
+      "evidence": "../../tools/hcsn/scaled_cascade_20261227/results/local/QUALIFICATION.json"
+    },
+    {
+      "id": "nonfinite_interval_endpoints",
+      "status": "closed",
+      "result": "Nonfinite interval endpoints reject before rational conversion; explicit NaN and both infinities qualified locally and on Colab",
+      "evidence": "runtime/cloud_v2/colab/qualification.json"
+    },
+    {
+      "id": "preserved_sequential_edits",
+      "status": "conditionally_closed",
+      "result": "Rank-aware nullspace edits plus actual task/retained recurrence replay and atomic in-process adoption; nine tests",
+      "scope": "Caller-owned fixed replay panel and versions; persistent multi-process publication remains open",
+      "evidence": "../../tools/hcsn/sequential_preserved_edit_20261227/QUALIFICATION.json"
+    },
+    {
+      "id": "external_one_step_targets",
+      "status": "conditionally_closed",
+      "result": "Fixed-head supervised projected loss decrease, physical inverse, shared-weight fit and actual admission; 12 checks",
+      "scope": "Two synthetic examples, one cell and one body step; not general representation learning",
+      "evidence": "../../tools/hcsn/supervised_target_edit_20261227/QUALIFICATION_current.json"
+    },
+    {
+      "id": "finite_causal_trajectory_targets",
+      "status": "conditionally_closed",
+      "result": "Causal target reconstruction, planned-state feature evaluation, shared-control range conditions and actual free replay; 30 fresh post-recovery checks",
+      "scope": "One cell, fixed head, six-step feasible fixture with six independent time inputs and 14 affine controls; includes incompatible shared-control and stale-feature negative controls",
+      "evidence": "../../tools/hcsn/temporal_target_edit_20261227/QUALIFICATION_recovered.json"
+    },
+    {
+      "id": "fixed_dimensional_temporal_learning",
+      "status": "conditionally_closed",
+      "result": "Fixed two-dimensional inputs, six shared controls/four free directions and 64 actual implicit steps; 35 final checks, eight accepted forward-sensitivity Gauss-Newton updates reduce SSE 4.115007701 to 0.629692798",
+      "scope": "One cell, fixed head and physical coefficients, fixed external inputs, stateless suggestion and separately measured retained replay. Derivative-based without reverse VJP; no arbitrary trajectory, large-model or speed claim.",
+      "evidence": "../../tools/hcsn/forward_tangent_edit_20261227/results/final_verified/QUALIFICATION.json"
+    },
+    {
+      "id": "colab_v2_execution_and_collection",
+      "status": "closed",
+      "result": "Actual source-bound Colab CPU qualification, 31 identity checks, all expected artifacts collected and verified, owned runtime released",
+      "scope": "Three initial synthetic qualification groups; no real dataset or training-speed claim",
+      "evidence": "runtime/cloud_v2/colab/VERIFICATION.json"
+    },
+    {
+      "id": "colab_v3_temporal_execution",
+      "status": "closed",
+      "result": "Independent frozen temporal qualification on Colab: 30 scientific and 21 identity/scope checks; originals collected and verified; owned runtime released",
+      "scope": "Single-cell six-step conditional target realization, not speed or multimodal generalization",
+      "evidence": "runtime/cloud_v3/colab/VERIFICATION.json"
+    },
+    {
+      "id": "q30_public_receipt_identity",
+      "status": "partially_closed",
+      "result": "41 retained files audited; complete original/public comparisons prove build, capture metadata and task-cost projections; exact original identities preserved",
+      "remaining": "FORMAT_RECEIPT and SUPPLEMENTAL_EXECUTION complete originals remain unavailable. Existing successful logs do not prove their wrapper byte identity; preserve original manifest and native binding.",
+      "evidence": "runtime/q30_remaining/README.zh.md",
+      "verified_projection_count": 3,
+      "unresolved_projection_count": 2
+    },
+    {
+      "id": "general_deep_temporal_credit",
+      "status": "open",
+      "exit": "Extend the fixed-six-parameter temporal baseline to useful learned representations, state-dependent features, deep shared parameters and long recurrence; validate actual end-to-end task quality and complete costs."
+    },
+    {
+      "id": "oscillatory_phase_learning",
+      "status": "open",
+      "exit": "Analyze and test actual orbit stability, phase sensitivities, reset/contact behavior and long-horizon learning for the oscillatory subclass"
+    },
+    {
+      "id": "multimodal_quality_and_total_training_time",
+      "status": "open",
+      "exit": "Independent held-out tasks, fixed matched data/cost/quality, multiple seeds and strong SNN/Transformer/SSM/MLP/reservoir baselines; include complete editing cost and checkpointed BP"
+    },
+    {
+      "id": "full_hia_numerical_training_backend",
+      "status": "open",
+      "exit": "Actual native floating-point or bounded-approximation Call/Risk kernels, special functions, matrix ABI, discrete adjoints, cross-target validation and end-to-end costs"
+    },
+    {
+      "id": "production_edit_publication",
+      "status": "open",
+      "exit": "Explicit truthful edit learning rule, persistent generation/version transactions, recovery and concurrency; never label direct editing as TaskLossBackpropagation"
+    },
+    {
+      "id": "global_ndu_link",
+      "status": "open",
+      "exit": "Prove a relation between local edit objectives and global NDU or evaluate actual closed-loop NDU under explicit distribution, horizon and control assumptions"
+    },
+    {
+      "id": "fixed_target_geometry_obstruction",
+      "status": "closed_with_explicit_scope",
+      "result": "All 64 original target pairs fall below the declared pointwise geometry image in the retained numerical diagnostic. Total SSE improves while Risk SSE worsens. An exact-real joint-loss lower-bound formula evaluates to approximately 0.08451644 in binary64.",
+      "scope": "The original fixed identity-head task only; numerical endpoint values are not new interval enclosures. No training goal replacement, trained-optimum proof or NDU claim.",
+      "evidence": "FIXED_TARGET_DIAGNOSTICS.json"
+    },
+    {
+      "id": "matched_forward_reverse_cost",
+      "status": "completed_with_explicit_scope",
+      "result": "Same fixed task and identical projected-GD/Armijo paths; 20 checks and 13 source bindings. Five-sample complete-gradient medians 50.269 ms forward and 45.555 ms reverse; opposite single-optimization timing also retained.",
+      "scope": "Two current local CPU implementations and one synthetic task. Full Step tape on both routes, separate root counts and all candidates; no general training-time advantage.",
+      "evidence": "../../tools/hcsn/forward_reverse_cost_20261227/results/local/QUALIFICATION.json"
+    },
+    {
+      "id": "physically_reachable_shared_targets",
+      "status": "completed_with_explicit_scope",
+      "result": "One prespecified 64-step trial, 24 checks and 15 identities: per-time physical free replay within 3.33e-16; fixed-six-parameter total SSE 3.935174259 to 0.293059355 while Risk SSE rises 0.040424373 to 0.071342307. Exact zero-SSE shared-control range equivalence proved for the stated injective identity-head class.",
+      "scope": "Synthetic target construction, fixed physical coefficients and retained shared affine controls. Numerical raw-control fit residual 3.48843498 is not an output-loss bound, exact nonmembership proof or global optimum. All original targets and negative outcomes retained.",
+      "evidence": "../../tools/hcsn/feasible_target_control_20261227/results/prespecified/QUALIFICATION.json"
+    },
+    {
+      "id": "actual_two_channel_descent",
+      "status": "conditionally_closed",
+      "result": "Known MGDA in the retained subspace with two separate actual free-run Armijo/resolved-decrease gates. One prespecified 24-check trial, 22 identities, eight accepted updates: margin SSE 3.894749886 to 3.892693340 and Risk SSE 0.040424373 to 0.035746145. All 17 wrong-derivative candidates rejected.",
+      "scope": "Fixed synthetic task and gradients. Margin improves only 0.0528%; 61 main candidates include 53 rejections. Zero minimum-norm combination gives only an exact-arithmetic first-order condition in the retained subspace; finite search failure is not stationarity. No global Pareto/NDU, fitting or speed superiority.",
+      "evidence": "../../tools/hcsn/pareto_shared_control_20261227/results/prespecified/QUALIFICATION.json"
+    },
+    {
+      "id": "common_curvature_two_channel_update",
+      "status": "conditionally_closed",
+      "result": "One fixed follow-up, 32 checks and 23 sources: both actual SSEs decrease across eight alpha=1 updates; margin 3.894749886 to 3.442388019 and Risk 0.040424373 to 0.030166789. Main candidate count is eight; eight Cholesky and sixteen two-RHS triangular solves are counted.",
+      "scope": "Same single synthetic target and initialization. Every mixing coefficient is zero: this fixture selects the preconditioned Risk endpoint while actual Margin decreases. No interior-mixture evidence, global Pareto/NDU guarantee, arbitrary-task preservation or matched-quality speed advantage. All earlier adverse outcomes remain unchanged.",
+      "evidence": "../../tools/hcsn/curvature_pareto_control_20261227/results/prespecified/QUALIFICATION.json"
+    }
+  ]
+}

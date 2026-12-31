@@ -23,6 +23,10 @@ path = "src/bin/test_final_use_issuer.rs"
 workspace = true
 
 [dependencies]
+anyhow = { workspace = true }
+codex-arg0 = { workspace = true }
+codex-utils-home-dir = { workspace = true }
+codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
 codex-hepta-types = { path = "../hepta-types" }
 codex-app-server-client = { workspace = true }
 codex-app-server-protocol = { workspace = true }
@@ -33,7 +37,7 @@ codex-hepta-neuron = { path = "../hepta-neuron" }
 codex-utils-absolute-path = { workspace = true }
 ed25519-dalek = { workspace = true }
 libc = { workspace = true }
-rustix = { workspace = true, features = ["process"] }
+rustix = { workspace = true, features = ["process", "fs"] }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 tempfile = { workspace = true }

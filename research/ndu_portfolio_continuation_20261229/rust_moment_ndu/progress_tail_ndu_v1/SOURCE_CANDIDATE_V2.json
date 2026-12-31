@@ -1,0 +1,313 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/progress_tail_qualification_source_v1/qualify_tail.py",
+    "--binary",
+    "ABS_RETAINED_PROGRESS_TAIL_PROBE",
+    "--prior-root",
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/holding_deployment_actual_rog_v1/public_review",
+    "--output",
+    "NEW_EMPTY_OUTPUT_DIRECTORY"
+  ],
+  "case_partitions": {
+    "lambda_nonzero": {
+      "case_count": 22,
+      "large_dp_names": [
+        "holding_reduction_1000000",
+        "holding_reduction_1300000",
+        "holding_reduction_1610000",
+        "four_modal_full_capacity"
+      ],
+      "names": [
+        "forced_low_n0_lambda1",
+        "forced_low_n1_lambda1",
+        "forced_low_n2_lambda1",
+        "forced_low_n8_lambda1",
+        "forced_low_n20_lambda1",
+        "forced_low_n39_lambda1",
+        "forced_high_n0_lambda1",
+        "forced_high_n1_lambda1",
+        "forced_high_n2_lambda1",
+        "forced_high_n8_lambda1",
+        "forced_high_n20_lambda1",
+        "forced_high_n39_lambda1",
+        "branches_0_lambda1",
+        "branches_1_lambda1",
+        "branches_2_lambda1",
+        "branches_3_lambda1",
+        "exact_boundary_lambda1",
+        "strict_nonlinear_tail_pruning",
+        "holding_reduction_1000000",
+        "holding_reduction_1300000",
+        "holding_reduction_1610000",
+        "four_modal_full_capacity"
+      ],
+      "reference": "100-digit Decimal safeguarded Newton after native raw seal",
+      "small_full_policy_evaluations": 87
+    },
+    "lambda_zero": {
+      "case_count": 17,
+      "full_policy_evaluations": 85,
+      "names": [
+        "forced_low_n0_lambda0",
+        "forced_low_n1_lambda0",
+        "forced_low_n2_lambda0",
+        "forced_low_n8_lambda0",
+        "forced_low_n20_lambda0",
+        "forced_low_n39_lambda0",
+        "forced_high_n0_lambda0",
+        "forced_high_n1_lambda0",
+        "forced_high_n2_lambda0",
+        "forced_high_n8_lambda0",
+        "forced_high_n20_lambda0",
+        "forced_high_n39_lambda0",
+        "branches_0_lambda0",
+        "branches_1_lambda0",
+        "branches_2_lambda0",
+        "branches_3_lambda0",
+        "exact_boundary_lambda0"
+      ],
+      "reference": "Fraction of exact binary64 words"
+    }
+  },
+  "files": [
+    {
+      "bytes": 7654,
+      "group": "structural_and_prior",
+      "lines": 153,
+      "path": "portfolio_declarations.py",
+      "sha256": "6bb040b31b428c9a919da354f3e0e9f66c8e68e044387bcd6a8d161db73d6b02"
+    },
+    {
+      "bytes": 7351,
+      "group": "structural_and_prior",
+      "lines": 131,
+      "path": "case_graphs.py",
+      "sha256": "b6d2a31fb046c97ef06d2503460bd4119e206f0e300b9710b851ee5b30bad0e8"
+    },
+    {
+      "bytes": 6412,
+      "group": "structural_and_prior",
+      "lines": 106,
+      "path": "prior_checks.py",
+      "sha256": "9f2fe12b48f84deb72b31508eb2d89e8240c26bb7c9ab058ed66fc03cb299142"
+    },
+    {
+      "bytes": 6895,
+      "group": "independent_numeric",
+      "lines": 133,
+      "path": "tail_codec.py",
+      "sha256": "0217ca6517df7004b62c6edc40d19a72ff2092b3172a476cf815147f3316a0b3"
+    },
+    {
+      "bytes": 7238,
+      "group": "independent_numeric",
+      "lines": 143,
+      "path": "tail_reference.py",
+      "sha256": "4f21b119a4ed02a592b2bbc12e68265a95bf18d96fba858da0fbadccafae0d95"
+    },
+    {
+      "bytes": 9860,
+      "group": "execution_supervision",
+      "lines": 167,
+      "path": "qualify_tail.py",
+      "sha256": "264578f8a84348e9f1ceb279a1a2fdb27336d85170e4a9b4912672de4efa3ecb"
+    },
+    {
+      "bytes": 7204,
+      "group": "protocol_and_identity",
+      "lines": 43,
+      "path": "PRE_RUN_PROTOCOL.md",
+      "sha256": "b469548a2ce0c8199b46f2dd2a8c172e8832e07703b7034a4c719308f27cd09e"
+    },
+    {
+      "bytes": 2435,
+      "group": "protocol_and_identity",
+      "lines": 59,
+      "path": "PRIOR_HOLDING_IDENTITIES.json",
+      "sha256": "531e81177e077f4132c15c1bf5cedfbf61a20375ae9c12309b169e935cb90a23"
+    },
+    {
+      "bytes": 38237,
+      "group": "protocol_and_identity",
+      "lines": 1579,
+      "path": "STRUCTURAL_PREFLIGHT.json",
+      "sha256": "a3878c02f8425d60a954d8ce2b1a47d270a3c4d817def1539f8f69b45f6e02db"
+    },
+    {
+      "bytes": 1703,
+      "group": "protocol_and_identity",
+      "lines": 51,
+      "path": "NATIVE_SOURCE_CANDIDATE_V1.json",
+      "sha256": "ae8ede778b4058ca53d6d250ddefb2fb9619ff2eb15ce419071bd863cccd4fe4"
+    },
+    {
+      "bytes": 785,
+      "group": "protocol_and_identity",
+      "lines": 15,
+      "path": "PRE_FREEZE_SOURCE_REVISION.json",
+      "sha256": "984379aa39b1dc66207dc4af024f2c10f102c95c7dfef360f52b5b166f1f38fe"
+    },
+    {
+      "bytes": 1504,
+      "group": "protocol_and_identity",
+      "lines": 27,
+      "path": "PRE_FREEZE_LAUNCH_RECEIPT.patch",
+      "sha256": "ba5859672d097eb14377fab7e92eb95372331a0ffc0a5f05c77475bf45013e6c"
+    }
+  ],
+  "fixed_cases": {
+    "four_modal_capacity": 1,
+    "old_holding_reductions": 3,
+    "rejected": 24,
+    "small_cases": 35,
+    "small_full_policy_decimal": 87,
+    "small_full_policy_fraction": 85,
+    "valid": 39
+  },
+  "logical_python_groups_lines": {
+    "execution_supervision": 167,
+    "independent_numeric": 276,
+    "structural_and_prior": 390
+  },
+  "mandatory_pass_conditions": [
+    "All39 valid probes exit0 within unchanged resource gates, return the complete bound identity/schema, and report precision gate1.",
+    "All state optimal and complete selected-policy intervals and all service/tail intervals contain their independent references, with exact Fraction checks or the declared nonformal Decimal comparison allowance.",
+    "The selected-policy real-model loss comparison is within the native root gap; all35 small graphs enumerate their complete global policy products, totaling85 Fraction and87 Decimal policies.",
+    "All24 malformed cases exit nonzero without timeout, with empty stdout and a preserved parseable attempted-tick diagnostic.",
+    "The forced-tail cases exclude an extra g; the strict nonlinear pruning fixture chooses the zero-valued service; NUMERIC counters and tail flags match actual selected structure.",
+    "The original3 holding generation-optimal intervals overlap the newly reduced intervals under exact original graph/profile/input/output/receipt binding.",
+    "All padding is unreachable from initial, counted separately from real service states, and included in native work accounting; the four-modal graph has no padding and fixed2478/10259/max81 structure.",
+    "All declared sources, retained binary and prior original files remain byte-identical; all sealed native raw artifacts remain unchanged."
+  ],
+  "metadata_revision_only": {
+    "all_twelve_source_files_unchanged": true,
+    "parent": {
+      "bytes": 7222,
+      "path": "SOURCE_CANDIDATE_V1.json",
+      "sha256": "89254be45987a2bf9c49ae33ba506a6396edf0014a3136338b1f33cf89591998"
+    },
+    "qualifier_identity_reader_remains_SOURCE_CANDIDATE_V1": "Both V1 and V2 must be included in the final execution freeze.",
+    "reason": "Explicit case partitions and all pass conditions requested by root review; no input, objective, scientific source, resources or gate changed."
+  },
+  "native_candidate": {
+    "bytes": 1703,
+    "sha256": "ae8ede778b4058ca53d6d250ddefb2fb9619ff2eb15ce419071bd863cccd4fe4"
+  },
+  "native_files": [
+    {
+      "bytes": 8213,
+      "lines": 183,
+      "path": "progress_tail_ndu.rs",
+      "sha256": "a72c1857ade5bfab683faa61b9713f5bcd6b2439a386763a7901343806062dac"
+    },
+    {
+      "bytes": 10100,
+      "lines": 201,
+      "path": "progress_tail_numeric.rs",
+      "sha256": "ed5f0e2aadbb261e043a663c8601c682f2dab5b78a7584d2b96bd026506017ff"
+    },
+    {
+      "bytes": 7648,
+      "lines": 148,
+      "path": "progress_tail_input.rs",
+      "sha256": "c05e079449173e677e063587d4526d18a6e99a814268e8244eb7838b393ebba5"
+    },
+    {
+      "bytes": 3399,
+      "lines": 57,
+      "path": "progress_tail_ndu_probe.rs",
+      "sha256": "2c627124b4c98c8eae8c0fdce9c79aed30a4c89ccc3015dc207336147a2e6940"
+    },
+    {
+      "bytes": 7166,
+      "lines": 137,
+      "path": "progress_tail_ndu_tests.rs",
+      "sha256": "fa2a2b69a194ea5fd521a6a31ca9983e0058a40d9b2e06e1ee4e3fc52f32b46a"
+    },
+    {
+      "bytes": 6404,
+      "lines": 62,
+      "path": "TSV_CONTRACT_V1.md",
+      "sha256": "dc41b0193d9eea7c9bbc6214e762b13ec42973f099565aa1429ab926d452a5b1"
+    }
+  ],
+  "native_source_root": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/progress_tail_native_source_recovery_v1",
+  "not_acceptance_requirements": [
+    "Lower native work count than the old algorithm",
+    "Lower wall time than the old single observation",
+    "Positive full-setup utility gain over a simple baseline",
+    "A semantic quality improvement or learned-model validity claim"
+  ],
+  "precision": {
+    "decimal_allowance_is_formal_roundoff_bound": false,
+    "decimal_comparison_allowance": "1e-75",
+    "decimal_digits": 100,
+    "newton_max_iterations": 80,
+    "newton_observed_residual_gate": "1e-85",
+    "root_binary64_gate": 1e-08
+  },
+  "preparation_evidence": {
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/progress_tail_native_source_recovery_v1/RECOVERY_COMPLETE.json": {
+      "bytes": 1637,
+      "sha256": "11c68418360650cbd8286a770604ef8dc01fcfc355c64ae2f7ec88ede44f1901"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/progress_tail_qualification_source_v1/DRAFT_STAGE1.json": {
+      "bytes": 975,
+      "sha256": "2320eec880a9cd9f3767fdfed1ec2343614d53eec125fe9458185b1ed62f6464"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/progress_tail_qualification_source_v1/DRAFT_STAGE2.json": {
+      "bytes": 634,
+      "sha256": "c124fe2979421f170e07fe4c44ee515160c206020e60b13254ed4b878afc3ab2"
+    }
+  },
+  "prior_original_policy": {
+    "after_new_native_seal": "Parse original numeric outputs and original call receipts for comparison.",
+    "before_native_use": "Read old graph metadata and hash all original files only.",
+    "exact_file_count": 12,
+    "never_invokes_old_probe": true,
+    "old_model_or_native_reexecution_count": 0,
+    "reads_only": true,
+    "root_manifest": "PRIOR_HOLDING_IDENTITIES.json"
+  },
+  "resources": {
+    "cpu_affinity_count": 1,
+    "external_whole_qualification_seconds": 240,
+    "native_external_seconds": 45,
+    "native_input_bytes": 2097152,
+    "native_internal_milliseconds": 30000,
+    "native_max_operations": 10000000,
+    "native_output_bytes": 8388608,
+    "rlimit_as_per_process_bytes": 536870912,
+    "total_memory_cgroup_claim": false
+  },
+  "schema": "hepta.progress-tail.independent-qualification-source-candidate.v2",
+  "scope": {
+    "all_valid_cases_need_original_resource_and_precision_gates": true,
+    "authority": "DENY_ALL",
+    "four_modal_video_loss_is_declared_point_five_cu_preference": true,
+    "model_executions": 0,
+    "native_executions": 0,
+    "new_setup_profit_is_not_acceptance_requirement": true,
+    "nonlinear_reference_imports": 0,
+    "old_native_reruns": 0,
+    "padding_unreachable_separately_counted": true,
+    "risk_variance_zero_only": true,
+    "source_only": true,
+    "training_steps": 0
+  },
+  "status": "ready_for_independent_source_review_no_science",
+  "structural_preflight": {
+    "bytes": 38237,
+    "sha256": "a3878c02f8425d60a954d8ce2b1a47d270a3c4d817def1539f8f69b45f6e02db"
+  },
+  "structural_preflight_source_delta": {
+    "input_and_reference_modules_unchanged": true,
+    "only_unimported_runner_changed": true,
+    "revision": {
+      "bytes": 785,
+      "sha256": "984379aa39b1dc66207dc4af024f2c10f102c95c7dfef360f52b5b166f1f38fe"
+    }
+  }
+}

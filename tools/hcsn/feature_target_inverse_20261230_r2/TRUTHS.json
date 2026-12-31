@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.hcsn.target-inverse.truths.v1",
+  "truths": {
+    "clean_d1": {
+      "coordinates": [
+        "6.25E-7",
+        "-6.25E-7",
+        "3.125E-7",
+        "-3.125E-7",
+        "1.5625E-7",
+        "-1.5625E-7",
+        "4.6875E-7"
+      ],
+      "direction_index": 0,
+      "amplitude": "6.25E-7",
+      "added_observation_noise_scale": "0",
+      "expected_solver_status": "converged"
+    },
+    "clean_d2": {
+      "coordinates": [
+        "-3.125E-7",
+        "6.25E-7",
+        "-0.00000125",
+        "9.375E-7",
+        "-6.25E-7",
+        "3.125E-7",
+        "-9.375E-7"
+      ],
+      "direction_index": 1,
+      "amplitude": "0.00000125",
+      "added_observation_noise_scale": "0",
+      "expected_solver_status": "converged"
+    },
+    "clean_d3": {
+      "coordinates": [
+        "0.000001",
+        "7.5E-7",
+        "-5E-7",
+        "-0.0000025",
+        "0.0000015",
+        "0.00000125",
+        "-2.5E-7"
+      ],
+      "direction_index": 2,
+      "amplitude": "0.0000025",
+      "added_observation_noise_scale": "0",
+      "expected_solver_status": "converged"
+    },
+    "noise_small_d2": {
+      "coordinates": [
+        "-3.125E-7",
+        "6.25E-7",
+        "-0.00000125",
+        "9.375E-7",
+        "-6.25E-7",
+        "3.125E-7",
+        "-9.375E-7"
+      ],
+      "direction_index": 1,
+      "amplitude": "0.00000125",
+      "added_observation_noise_scale": "1e-13",
+      "expected_solver_status": "converged"
+    },
+    "noise_large_d3": {
+      "coordinates": [
+        "0.000001",
+        "7.5E-7",
+        "-5E-7",
+        "-0.0000025",
+        "0.0000015",
+        "0.00000125",
+        "-2.5E-7"
+      ],
+      "direction_index": 2,
+      "amplitude": "0.0000025",
+      "added_observation_noise_scale": "1e-11",
+      "expected_solver_status": "converged"
+    },
+    "selfmap_unverified": {
+      "coordinates": null,
+      "expected_solver_status": "self_map_not_verified",
+      "center_observation_component": 1,
+      "increment": "3e-10"
+    },
+    "outside_image": {
+      "coordinates": null,
+      "expected_solver_status": "proved_no_root_in_box",
+      "center_observation_component": 1,
+      "increment": "1e-8"
+    }
+  }
+}

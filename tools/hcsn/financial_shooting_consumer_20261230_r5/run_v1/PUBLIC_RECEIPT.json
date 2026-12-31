@@ -1,0 +1,215 @@
+{
+  "schema": "hepta.hcsn.financial-shooting.public-execution-receipt.v1",
+  "request_id": "hcsn-financial-shooting-reset-20261230-v1",
+  "science_execution_id": "17afec4c-b43b-47f6-85a9-3b832662d5a8",
+  "science_source_commit": "b2107d9117126121a1ab6eb560dbe74095ed8078",
+  "wrapper_source_commit": "0951a0b75b7da4a7ae033fa9590a0f895ae28f94",
+  "manifest_sha256": "e69a2e1aadf0e31b92bb98e28a5b5b4d529dd63e997a41fe41dc71573a5383b1",
+  "actual_provider": "HeptaRuntime ROG CPU fallback",
+  "actual_job_id": "1a2cc1404aa-13a23-4656",
+  "science_submission_attempts": 1,
+  "science_gate_writes": 1,
+  "automatic_retry": false,
+  "cloud": {
+    "science_submissions": 0,
+    "allocations": 0,
+    "allocation_release_claimed": false,
+    "formal_pre_submit_attempts": [
+      {
+        "provider": "colab",
+        "job_id": "1a2cc0f947c-13a23-45dc",
+        "stage": "plan",
+        "exit_code": 2,
+        "code": "COLAB_SOURCE_LIMIT_EXCEEDED",
+        "execute_calls": 0
+      },
+      {
+        "provider": "kaggle",
+        "job_id": "1a2cc113997-13a23-460c",
+        "stage": "plan",
+        "exit_code": 2,
+        "code": "NO_READY_ACCOUNT",
+        "http_status": 401,
+        "execute_calls": 0,
+        "refresh_remote_effect_unknown": true,
+        "scope": "unknown effect describes readiness refresh only; no scientific execute was called"
+      }
+    ]
+  },
+  "payloads": {
+    "colab": {
+      "bytes": 1909586,
+      "sha256": "e0050931fe830af98b805cb9f9a17c78127b80f7317a4a8d41e4b120296d05d5",
+      "scientifically_submitted": false
+    },
+    "kaggle": {
+      "bytes": 1909587,
+      "sha256": "f1a7dd97addd02bf5479131e478946c912ac3056b6685d6fb20b63be93f7948b",
+      "scientifically_submitted": false
+    },
+    "rog": {
+      "bytes": 1909593,
+      "sha256": "41349d6d9740455a3f772e5fc8f69364f4bc8707d630a37fce727fb2c059942e",
+      "scientifically_submitted": true
+    },
+    "only_provider_metadata_changed": true
+  },
+  "terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "timed_out": false,
+    "owned_worker_reaped": true,
+    "stderr_bytes": 0
+  },
+  "resources": {
+    "affinity": [
+      0
+    ],
+    "parent_RLIMIT_AS": [
+      268435456,
+      268435456
+    ],
+    "worker_RLIMIT_AS": [
+      536870912,
+      536870912
+    ],
+    "combined_address_space_limit_bytes": 805306368,
+    "outer_runtime_MemoryMax_bytes": 4831838208,
+    "outer_memory_ceiling_is_not_observed_usage": true,
+    "worker_RLIMIT_CPU": [
+      200,
+      210
+    ],
+    "worker_RLIMIT_FSIZE": [
+      67108864,
+      67108864
+    ],
+    "science_seconds_budget": 180,
+    "worker_wall_seconds_budget": 240,
+    "outer_runtime_seconds_budget": 360,
+    "science_seconds_before_final_artifacts": 1.5494132559979334,
+    "child_seconds_through_artifacts": 1.61567856601323,
+    "wrapper_seconds_before_final_archive": 1.7912419789936393,
+    "parent_memory": {
+      "VmPeak_bytes": 54784000,
+      "VmSize_bytes": 43941888,
+      "VmRSS_bytes": 30724096,
+      "ru_maxrss_bytes": 39825408
+    },
+    "worker_memory": {
+      "VmPeak_bytes": 69046272,
+      "VmSize_bytes": 61620224,
+      "VmRSS_bytes": 48291840,
+      "ru_maxrss_bytes": 55255040
+    },
+    "preflight_before_numeric_imports": true,
+    "postflight_verified_files": 18
+  },
+  "science": {
+    "accepted": true,
+    "checks": [
+      {
+        "name": "fixed_FIELD_full_domain_lift",
+        "passed": true
+      },
+      {
+        "name": "one_solve_two_exact_queries",
+        "passed": true
+      },
+      {
+        "name": "exact_integral_C1_connections",
+        "passed": true
+      },
+      {
+        "name": "core_value_and_derivative_gates",
+        "passed": true
+      },
+      {
+        "name": "finite_reset_value_three_gradients",
+        "passed": true
+      },
+      {
+        "name": "half_line_reset_value_three_gradients",
+        "passed": true
+      },
+      {
+        "name": "independent_discount_and_arithmetic",
+        "passed": true
+      },
+      {
+        "name": "fixed_identity_and_immutable_field",
+        "passed": true
+      },
+      {
+        "name": "twenty_two_controls_no_extra_science",
+        "passed": true
+      },
+      {
+        "name": "fixed_all_counts_and_budget",
+        "passed": true
+      }
+    ],
+    "field": {
+      "patches": 157,
+      "saved_error_terms_checked": 1256,
+      "lifted_real_coefficients": 3297,
+      "financial_oracle_calls": 0,
+      "shooting_calls": 0,
+      "reference_calls": 0
+    },
+    "counts": {
+      "steps": 167,
+      "field_transform_terms": 38577,
+      "rounded_s_coefficients": 8016,
+      "integrated_r_coefficients": 8183,
+      "recurrence_convolution_terms": 133266,
+      "residual_convolution_terms": 171843,
+      "queries": 2
+    },
+    "field_lift_attempts": 5,
+    "field_lifts_completed": 1,
+    "solves_completed": 1,
+    "queries_completed": 2,
+    "main_resets_completed": 1,
+    "synthetic_reset_rejection_attempts": 15,
+    "control_count": 22,
+    "exp_completed": 1,
+    "new_financial_calls": 0,
+    "new_reference_calls": 0,
+    "training_calls": 0,
+    "monte_carlo_paths": 0
+  },
+  "archive": {
+    "bytes": 3642312,
+    "sha256": "e40149c7ba5c7b9aa2a4300e34c4c70cffd5d3a2b1721e81bb0355b8c87814c6",
+    "git_blob_sha1": "43325de6158b0bbd36de87cc5769b24aadde3948"
+  },
+  "artifact_identity_check": {
+    "execution_id": "7d7fd774-be64-417a-b803-a92ec99555e2",
+    "seconds": 0.061928805022034794,
+    "all_original_manifest_bytes_match": true,
+    "science_receipt_matches": true,
+    "standalone_records_equal_summary": true
+  },
+  "saved_arithmetic_review": {
+    "execution_id": "e9f2eaf5-83ac-4b2f-8dda-cefb2594cd69",
+    "job_id": "1a2cc1cc489-13a23-4770",
+    "checks_passed": 8,
+    "rational_formula_vertices": 64,
+    "seconds": 0.011013857001671568,
+    "sha256": "998694867bc0918f87811cc939350354f4b722fe989fe4aab7ee219e2152d92e",
+    "new_ODE_solves": 0,
+    "new_financial_calls": 0,
+    "new_queries": 0,
+    "new_exp_calls": 0,
+    "new_references": 0
+  },
+  "scope": [
+    "One fixed ideal HX field; one q; no financial parameter gradients",
+    "No finite-time CDF/current or inverse Laplace qualification",
+    "No semantic learning, training advantage or pathwise smooth-reset claim",
+    "Synthetic rejection records are not scientific core queries"
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "schema": "hepta.moment-risk-v2.source-and-evidence-manifest.v1",
+  "reference_commit": "17bc5b840e93e931f7163784ef8764cffd7c4472",
+  "scope": "New opt-in scalar DriverV2/from_moments_v2. No implicit migration or repair claim for V1 aggregation, gradient or monotonicity APIs.",
+  "execution": {
+    "kind": "local CPU",
+    "training_steps": 0,
+    "unit_methods_passed": 12,
+    "unit_methods_failed": 0,
+    "unit_methods_skipped": 0,
+    "compatibility_cases_passed": 128,
+    "compatibility_cases_failed": 0,
+    "all_first_runs": true,
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0",
+    "source_unchanged_after_runs": true
+  },
+  "immutable_baseline": {
+    "moment_risk_sha256": "a03626e97176fd46bdc49c9015b261cbb04daf948514992f5e7b7fac9b74dbec",
+    "old_qualification_sha256": "f4dd6967b874b4a370f780314aaa37bbf3bcc94570c59de12578e78f26630884",
+    "late_audit_sha256": "d2d04bc711da5e8e8f21a15cad7ee1d70abe2efec56b270883852cdd7eff6042",
+    "all_nine_v1_artifact_hashes": "compatibility_v2_run1/SUMMARY.json"
+  },
+  "publication": {
+    "created_commits": false,
+    "pushed": false,
+    "root_owns_review_and_publication": true,
+    "all_changes_additions": true,
+    "stage_line_limit_exclusive": 500,
+    "log_files": "Explicitly add listed ignored raw logs; do not edit .gitignore.",
+    "just_fmt": "Not executed: just, cargo and codex-rs/justfile unavailable locally; no Rust modified.",
+    "self_sha256": "Excluded to avoid self-reference; final manifest SHA returned in handoff."
+  },
+  "stages": [
+    {
+      "id": "S1_scalar_api_and_tests",
+      "changed_lines": 454,
+      "paths": [
+        "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/moment_risk_v2.py",
+        "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/moment_risk_v2_tests.py",
+        "research/cell_system_review_20261229/moment_risk_v2/PRE_RUN_PROTOCOL.json",
+        "research/cell_system_review_20261229/moment_risk_v2/IMPLEMENTATION.md"
+      ]
+    },
+    {
+      "id": "S2_reproducers_and_first_local_evidence",
+      "changed_lines": 368,
+      "paths": [
+        "research/cell_system_review_20261229/moment_risk_v2/record_run.py",
+        "research/cell_system_review_20261229/moment_risk_v2/reproduce_v1.py",
+        "research/cell_system_review_20261229/moment_risk_v2/qualify_compatibility_v2.py",
+        "research/cell_system_review_20261229/moment_risk_v2/v1_reproduction/EXECUTION.json",
+        "research/cell_system_review_20261229/moment_risk_v2/v1_reproduction/stdout.log",
+        "research/cell_system_review_20261229/moment_risk_v2/v1_reproduction/stderr.log",
+        "research/cell_system_review_20261229/moment_risk_v2/unit_v2_run1/EXECUTION.json",
+        "research/cell_system_review_20261229/moment_risk_v2/unit_v2_run1/stdout.log",
+        "research/cell_system_review_20261229/moment_risk_v2/unit_v2_run1/stderr.log"
+      ]
+    },
+    {
+      "id": "S3_128_case_compatibility_evidence",
+      "changed_lines": 387,
+      "paths": [
+        "research/cell_system_review_20261229/moment_risk_v2/compatibility_v2_run1/EXECUTION.json",
+        "research/cell_system_review_20261229/moment_risk_v2/compatibility_v2_run1/CASES.jsonl",
+        "research/cell_system_review_20261229/moment_risk_v2/compatibility_v2_run1/SUMMARY.json",
+        "research/cell_system_review_20261229/moment_risk_v2/compatibility_v2_run1/stdout.log",
+        "research/cell_system_review_20261229/moment_risk_v2/compatibility_v2_run1/stderr.log"
+      ]
+    },
+    {
+      "id": "S4_final_manifest",
+      "changed_lines": 227,
+      "paths": [
+        "research/cell_system_review_20261229/moment_risk_v2/SOURCE_MANIFEST.json"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "path": "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/moment_risk_v2.py",
+      "stage": "S1_scalar_api_and_tests",
+      "bytes": 6646,
+      "lines": 172,
+      "sha256": "d23410f7ce8738e3ea7677d923977f9eb083056bfc0d88ab17dd5c772e23c24c",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/moment_risk_v2_tests.py",
+      "stage": "S1_scalar_api_and_tests",
+      "bytes": 7789,
+      "lines": 160,
+      "sha256": "770045a61b3bafd6d2270157be0704ed27c1e88811a43ffb74de72f738095385",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/PRE_RUN_PROTOCOL.json",
+      "stage": "S1_scalar_api_and_tests",
+      "bytes": 1351,
+      "lines": 48,
+      "sha256": "69c4ededebc10dcb4999b7e971e08b151af22c1201849a44202da0e9e2c36bda",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/IMPLEMENTATION.md",
+      "stage": "S1_scalar_api_and_tests",
+      "bytes": 7272,
+      "lines": 74,
+      "sha256": "046deab78e8a5ba248d6165180dcdb1330e0925f7e327a5243fbb695bf1a2a45",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/record_run.py",
+      "stage": "S2_reproducers_and_first_local_evidence",
+      "bytes": 2731,
+      "lines": 62,
+      "sha256": "59e1b55a75fd9b83f8c72270837e2eb7a6cba81717e126b1eb054368cafaa373",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/reproduce_v1.py",
+      "stage": "S2_reproducers_and_first_local_evidence",
+      "bytes": 1790,
+      "lines": 39,
+      "sha256": "3e25bfba8e4178dd79616d590f897e46f4d98b1fab987188a4fe5b770781be20",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/qualify_compatibility_v2.py",
+      "stage": "S2_reproducers_and_first_local_evidence",
+      "bytes": 7368,
+      "lines": 141,
+      "sha256": "ba8c37531158caaec55885f27f3349cbf989ef719ba88c2077ed9cd0da57980a",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/v1_reproduction/EXECUTION.json",
+      "stage": "S2_reproducers_and_first_local_evidence",
+      "bytes": 1080,
+      "lines": 35,
+      "sha256": "ff8a90bacfbcff33d8a1166670c92ad2096ae46752d9cad7985dc4c14f792c33",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/v1_reproduction/stdout.log",
+      "stage": "S2_reproducers_and_first_local_evidence",
+      "bytes": 941,
+      "lines": 31,
+      "sha256": "9c12c8975ef9fd98d9b82b596f653a5f35700233f30a20133b8dea703fc07dec",
+      "git_ignored_requires_explicit_add": true
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/v1_reproduction/stderr.log",
+      "stage": "S2_reproducers_and_first_local_evidence",
+      "bytes": 0,
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_ignored_requires_explicit_add": true
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/unit_v2_run1/EXECUTION.json",
+      "stage": "S2_reproducers_and_first_local_evidence",
+      "bytes": 1519,
+      "lines": 43,
+      "sha256": "c733737bc9df1b81acc33e902db0ddc340114ac7253e1c7a2f3f0cd39c4328b8",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/unit_v2_run1/stdout.log",
+      "stage": "S2_reproducers_and_first_local_evidence",
+      "bytes": 0,
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_ignored_requires_explicit_add": true
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/unit_v2_run1/stderr.log",
+      "stage": "S2_reproducers_and_first_local_evidence",
+      "bytes": 1561,
+      "lines": 17,
+      "sha256": "c058021c6c66ff549fcda6df5e2022d075eabf5c9cf043af951c3840018eb4f9",
+      "git_ignored_requires_explicit_add": true
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/compatibility_v2_run1/EXECUTION.json",
+      "stage": "S3_128_case_compatibility_evidence",
+      "bytes": 1602,
+      "lines": 45,
+      "sha256": "befa79c038d3c46784cdc86c0372b2488073e04adaf500600f539cd214cb296a",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/compatibility_v2_run1/CASES.jsonl",
+      "stage": "S3_128_case_compatibility_evidence",
+      "bytes": 108977,
+      "lines": 128,
+      "sha256": "7233f5140786677e895dba49d383841c343cd06b6529e66d63870a9f72f8b5c5",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/compatibility_v2_run1/SUMMARY.json",
+      "stage": "S3_128_case_compatibility_evidence",
+      "bytes": 3863,
+      "lines": 107,
+      "sha256": "33f0ef2b0dd26d16b8c097c9ffd96472cde86ea40f144b61713abfde20aaac9a",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/compatibility_v2_run1/stdout.log",
+      "stage": "S3_128_case_compatibility_evidence",
+      "bytes": 3863,
+      "lines": 107,
+      "sha256": "33f0ef2b0dd26d16b8c097c9ffd96472cde86ea40f144b61713abfde20aaac9a",
+      "git_ignored_requires_explicit_add": true
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v2/compatibility_v2_run1/stderr.log",
+      "stage": "S3_128_case_compatibility_evidence",
+      "bytes": 0,
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_ignored_requires_explicit_add": true
+    }
+  ]
+}

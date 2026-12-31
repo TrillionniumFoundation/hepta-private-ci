@@ -1,0 +1,183 @@
+{
+  "context": {
+    "baseline_program": null,
+    "budget": {
+      "cost_policy": {
+        "id": "a-83d027d017334d6a8d6ab8bd32f21a28",
+        "sha256": "5b3e0408cf329aafb1fb918c4be80d01353c318a539e71078a6ea805842cdafd",
+        "uri": "hia://artifacts/13c4007a5c8f4ca19e257c6ec606d72d"
+      },
+      "max_candidates": 4,
+      "max_memory_bytes": "268435456",
+      "max_model_tokens": 0,
+      "max_native_wall_ms": 60000,
+      "max_total_wall_ms": 3600000
+    },
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "compiler_profile": {
+      "id": "hia-compiler-v1",
+      "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+    },
+    "objective": {
+      "id": "a-224457741dfe40fb9b74a6e20d339d04",
+      "sha256": "d95a11e5726f8e795d2113000ebfd13c548683eb0bd1fec86113d8381f21829d",
+      "uri": "hia://artifacts/a5813969017845d6be849d057e986f6a"
+    },
+    "request_key": "hcsn-foundation-20261227-event-renewal-context-v1",
+    "target_profile": {
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    "workload": {
+      "id": "a-0d7cb6d4db9f41d2b68ae37576a8e85f",
+      "sha256": "20ad3469936b1e52c5b437519069663047c689801395db2e2f8722988f747aae",
+      "uri": "hia://artifacts/62721054f2a54e2e8cdcc4de6030237e"
+    }
+  },
+  "candidate": {
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "change": {
+      "kind": "import",
+      "format": "core-json",
+      "source": {
+        "id": "a-99401256271e41ccac716a383bd66099",
+        "sha256": "07daac375ee9eb88502d45febe2612028bf8eced53cd5cf9b64edc494f7213e9",
+        "uri": "hia://artifacts/f068ba324408494cacb76d0b6523a7c3"
+      }
+    },
+    "context": {
+      "id": "ctx-27ddf4b2b5114991ac35546759de5bf4",
+      "sha256": "d22d8e745c907c76c6a96ce0182be36494577114e7b2af5ac89467e03eecfd6c"
+    },
+    "request_key": "hcsn-foundation-20261227-event-renewal-candidate-v1"
+  },
+  "verify_core": {
+    "base_program": null,
+    "candidate": {
+      "id": "a-b1a7fd442c1a442f862d2a47126684d0",
+      "sha256": "03bdddf15090268f1a4893aa629d7e149e641a448857cc8eecdde9c9785d8410",
+      "uri": "hia://artifacts/a046622ace9e4fe9b3c9f66c65eaf618"
+    },
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "claims": [
+      "core_admission"
+    ],
+    "context": {
+      "id": "ctx-27ddf4b2b5114991ac35546759de5bf4",
+      "sha256": "d22d8e745c907c76c6a96ce0182be36494577114e7b2af5ac89467e03eecfd6c"
+    },
+    "request_key": "hcsn-foundation-20261227-event-renewal-verify-core-v1",
+    "subject": {
+      "kind": "core"
+    },
+    "validation_profile": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    }
+  },
+  "emit": {
+    "backend_profile": {
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    "candidate": {
+      "id": "a-b1a7fd442c1a442f862d2a47126684d0",
+      "sha256": "03bdddf15090268f1a4893aa629d7e149e641a448857cc8eecdde9c9785d8410",
+      "uri": "hia://artifacts/a046622ace9e4fe9b3c9f66c65eaf618"
+    },
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "codegen": {
+      "kind": "canonical",
+      "lowering_profile": {
+        "id": "hia-lowering-v1",
+        "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+      }
+    },
+    "context": {
+      "id": "ctx-27ddf4b2b5114991ac35546759de5bf4",
+      "sha256": "d22d8e745c907c76c6a96ce0182be36494577114e7b2af5ac89467e03eecfd6c"
+    },
+    "output_kind": "shared",
+    "request_key": "hcsn-foundation-20261227-event-renewal-emit-v1",
+    "verification_receipts": [
+      {
+        "id": "a-977614d5478840dd830cce32ebedc146",
+        "sha256": "9459d81e7df5521129c922c3b5b6f5af9e5d840b430af0b00da02e7e991ccfde",
+        "uri": "hia://artifacts/4aee1506c070450091700d4c78ab9474"
+      }
+    ]
+  },
+  "verify_encoding": {
+    "base_program": null,
+    "candidate": {
+      "id": "a-b1a7fd442c1a442f862d2a47126684d0",
+      "sha256": "03bdddf15090268f1a4893aa629d7e149e641a448857cc8eecdde9c9785d8410",
+      "uri": "hia://artifacts/a046622ace9e4fe9b3c9f66c65eaf618"
+    },
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "claims": [
+      "encoding_check"
+    ],
+    "context": {
+      "id": "ctx-27ddf4b2b5114991ac35546759de5bf4",
+      "sha256": "d22d8e745c907c76c6a96ce0182be36494577114e7b2af5ac89467e03eecfd6c"
+    },
+    "request_key": "hcsn-foundation-20261227-event-renewal-verify-encoding-v1",
+    "subject": {
+      "backend_profile": {
+        "id": "hia-backend-v1",
+        "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+      },
+      "kind": "native_artifact",
+      "build_receipt": {
+        "id": "a-cd0a369cab834712af235a230b44f349",
+        "sha256": "5b0722aec31bd4c365bcef56a510549e15e96de4331bd643eb33ca661e6671c5",
+        "uri": "hia://artifacts/ea2a4a6591d24224894bc82d388e2dd7"
+      },
+      "native_artifact": {
+        "id": "a-d7acaa5647524314a404d867938597d9",
+        "sha256": "2f2ee4cbc8bb4f4cd9b1c4589057ca07f61b5c16e79a02ab7efc84ddd642e028",
+        "uri": "hia://artifacts/d36f0ceeec7b455394ae2118695bae81"
+      }
+    },
+    "validation_profile": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    }
+  },
+  "evaluate": {
+    "baseline_artifact": {
+      "id": "a-d7acaa5647524314a404d867938597d9",
+      "sha256": "2f2ee4cbc8bb4f4cd9b1c4589057ca07f61b5c16e79a02ab7efc84ddd642e028",
+      "uri": "hia://artifacts/d36f0ceeec7b455394ae2118695bae81"
+    },
+    "build_receipt": {
+      "id": "a-cd0a369cab834712af235a230b44f349",
+      "sha256": "5b0722aec31bd4c365bcef56a510549e15e96de4331bd643eb33ca661e6671c5",
+      "uri": "hia://artifacts/ea2a4a6591d24224894bc82d388e2dd7"
+    },
+    "candidate_artifact": {
+      "id": "a-d7acaa5647524314a404d867938597d9",
+      "sha256": "2f2ee4cbc8bb4f4cd9b1c4589057ca07f61b5c16e79a02ab7efc84ddd642e028",
+      "uri": "hia://artifacts/d36f0ceeec7b455394ae2118695bae81"
+    },
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "context": {
+      "id": "ctx-27ddf4b2b5114991ac35546759de5bf4",
+      "sha256": "d22d8e745c907c76c6a96ce0182be36494577114e7b2af5ac89467e03eecfd6c"
+    },
+    "request_key": "hcsn-foundation-20261227-event-renewal-evaluate-v1",
+    "verification_receipts": [
+      {
+        "id": "a-977614d5478840dd830cce32ebedc146",
+        "sha256": "9459d81e7df5521129c922c3b5b6f5af9e5d840b430af0b00da02e7e991ccfde",
+        "uri": "hia://artifacts/4aee1506c070450091700d4c78ab9474"
+      },
+      {
+        "id": "a-0deb4680539846cd85996ef6f2f98b4a",
+        "sha256": "ac0684f1f3cf51c59b30855cbc6ac89a2ef1277913b655fad345a389b1677463",
+        "uri": "hia://artifacts/664942b5df5e4b80a37d6b086ed0e275"
+      }
+    ]
+  }
+}

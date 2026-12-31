@@ -1,0 +1,158 @@
+{
+  "atomic_rejection": "every nonzero status preserves full initial output bytes; no process-interruption transaction claim",
+  "entry": {
+    "argument_transport": "two borrowed buffers encoded by bytes_hex",
+    "case_group": "divide",
+    "expected_signature": "expected(case)",
+    "function": "f64_div_rne",
+    "input_bytes": 16,
+    "observation_signature": "observation(case, result_word)",
+    "output_bytes": 8,
+    "result": "u32",
+    "word_endian": "little"
+  },
+  "execution_authorized": false,
+  "existing_artifacts_immutable": true,
+  "failure": "preserve any created partial files; no science and no automatic overwrite or retry",
+  "menu": {
+    "definition_only": true,
+    "deterministic_lcg": 64,
+    "duplicates_retained": true,
+    "finite_boundaries": 64,
+    "finite_edges": 64,
+    "finite_nonzero_denominator_body": 192,
+    "guard_status_counts": {
+      "1": 16,
+      "3": 8,
+      "4": 8
+    },
+    "guards": 32,
+    "normal_midpoint_claim": "no false exact-normal/overflow midpoint division fixture; exact subnormal halves explicitly included",
+    "sentinel_hex": "a55ac33c969669a5",
+    "total": 224
+  },
+  "preparation_allowed": [
+    "read six pinned source files before and after",
+    "create isolated files once",
+    "AST parse Python source only",
+    "hash, byte-identity check and readback"
+  ],
+  "preparation_forbidden": [
+    "import new scientific modules",
+    "grouped_cases invocation",
+    "case generation",
+    "Fraction quotient or oracle evaluation",
+    "HIA emission",
+    "Core/native",
+    "model/gradient",
+    "world/PMF",
+    "solver/LP"
+  ],
+  "preparation_resources": {
+    "cpu_quota_percent": 100,
+    "executable": "/usr/bin/python3",
+    "flags": [
+      "-I",
+      "-S"
+    ],
+    "memory_max_bytes": 134217728,
+    "nice": 19,
+    "timeout_seconds": 15
+  },
+  "prepared_file_pins": [
+    {
+      "bytes": 5761,
+      "name": "BASE_REFERENCE.py",
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_v1/reference_prepare_v1/BASE_REFERENCE.py",
+      "sha256": "8c8da0c1fac31c952adc2b2b52902e55dfbc2a728a15f1103826db5485ed890a"
+    },
+    {
+      "bytes": 3203,
+      "name": "REFERENCE.py",
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_v1/reference_prepare_v1/REFERENCE.py",
+      "sha256": "6a3825a6cb3a9027a42bbf8b846e72dad7303e3c7845f224cbc08bd670b0b64a"
+    },
+    {
+      "bytes": 6111,
+      "name": "CASES.py",
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_v1/reference_prepare_v1/CASES.py",
+      "sha256": "6749ee58eb5cfb3a7a7891c9cb7cdf6fae4cf1da5e805d60fb8cc71da0982f9c"
+    },
+    {
+      "bytes": 11054,
+      "name": "PROOF.zh.md",
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_v1/reference_prepare_v1/PROOF.zh.md",
+      "sha256": "3ea082de5b96c0ac3ce98d448ec03806002ee5db0fe67d063663660856e75769"
+    },
+    {
+      "bytes": 2173,
+      "name": "INDEPENDENT_HIA_STATIC_REVIEW.zh.md",
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_v1/reference_prepare_v1/INDEPENDENT_HIA_STATIC_REVIEW.zh.md",
+      "sha256": "5a69cfbdc33c567dd3d233e0aefd37f98ba1a809170a576806dc0580ced85277"
+    }
+  ],
+  "priority": [
+    "bad_extent -> 3",
+    "any nonfinite -> 1",
+    "zero / zero -> 1",
+    "finite nonzero / zero -> 4",
+    "finite quotient overflow -> 2",
+    "finite result including signed zero -> 0"
+  ],
+  "proposed_future_counts": {
+    "authorization": "separate root freeze/approval required; these counts are not execution receipts",
+    "core_calls": 448,
+    "native_calls": 448,
+    "oracle_top_level": 224
+  },
+  "qualification_scope": "restricted finite binary64 division ABI only; not complete LDL, arbitrary model backend equivalence or end-to-end model quality",
+  "reference": {
+    "algorithm": "exact Fraction quotient plus unchanged monotone binary64 lattice distance oracle",
+    "base_exact_copy": true,
+    "base_source_exec": "compile already pinned original bytes; no second path import",
+    "hia_quotient_algorithm_reused": false,
+    "host_float": false,
+    "new_state_registry_includes": 4
+  },
+  "schema": "hepta.rn64.division.reference-preparation.v1",
+  "source_pins": [
+    {
+      "bytes": 5761,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_primitives_v1/reference_prepare_v1/REFERENCE.py",
+      "role": "original_lattice_reference",
+      "sha256": "8c8da0c1fac31c952adc2b2b52902e55dfbc2a728a15f1103826db5485ed890a"
+    },
+    {
+      "bytes": 6523,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_v1/BUILD_DIVISION.py",
+      "role": "division_emitter",
+      "sha256": "30ac98a8556e854afba928ddc29a1aa057a548a5ee9f3e924c001546779557ba"
+    },
+    {
+      "bytes": 16108,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_v1/BASE_GENERATOR.py",
+      "role": "base_generator",
+      "sha256": "5cc8fa85cc17da8da8d2fc459f600e6376d1df13b970bf063c6d4c8165e251b5"
+    },
+    {
+      "bytes": 15719,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_v1/PRIMITIVES_DIVISION.hia",
+      "role": "division_hia",
+      "sha256": "81e610a175d8bd9fbeecc363c460929bd0437c2b45d391a7b9508cb97dac67db"
+    },
+    {
+      "bytes": 8331,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_design_v1/PROPOSAL.zh.md",
+      "role": "accepted_proposal",
+      "sha256": "2f6f821aedc318123e6ef5b1d8aa86464a4ace09f36394bf83b2b674d00672e3"
+    },
+    {
+      "bytes": 2219,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_design_v1/CONTRACT_PROPOSAL.json",
+      "role": "accepted_contract",
+      "sha256": "5cee36b49f289fd090c00cd44900f15cd22ef25a15cac54e219991d1bf8a9b45"
+    }
+  ],
+  "status": "frozen_source_preparation_only",
+  "task": "division reference, fixed menu definitions, proof, and independent emitter/HIA static review"
+}

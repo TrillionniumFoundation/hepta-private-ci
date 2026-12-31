@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.copy-retained-storage-route-compatibility.v1",
+  "execution_route": "rog",
+  "decision": "Use the root-approved matching ROG interpreter; do not substitute the observed Colab Python.",
+  "fixed_environment": {
+    "python": "3.12.3",
+    "torch": "2.9.1+cpu",
+    "cuda": null,
+    "python_executable": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python"
+  },
+  "observed_colab_evidence": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/finite_state_jump_actual_colab_v1/public_review/transport/ENVIRONMENT.json",
+    "bytes": 485,
+    "sha256": "92f5b7393370a2ddcc4b05515ef4456143a5735801d2147d3b5c3d9aafce1813",
+    "python": "3.13.18",
+    "torch_observed_by_that_stdlib_task": null
+  },
+  "compatibility_reason": "The exact Python 3.12.3 qualification cannot be run unchanged in the retained ordinary Colab Python 3.13.18 environment. No claim is made about all future provider availability. This task additionally requires observed own cgroup memory.max=2GiB and PID membership.",
+  "root_source_gate": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/root_copy_retained_storage_source_review_v2/ROOT_SOURCE_GATE_V2.json",
+    "bytes": 4257,
+    "sha256": "4617ec9c0e9038dfa1de2739f5ca2dc69ca4cb880f56778504ec7119b76ac9e9"
+  },
+  "provider_calls_during_preparation": 0,
+  "new_environment_observers": 0,
+  "old_metric_request_touched": false,
+  "actual_environment_gate": "The isolated scientific child verifies Python/Torch/CUDA before invoking the unchanged qualification; original qualification verifies its actual cgroup and limits."
+}

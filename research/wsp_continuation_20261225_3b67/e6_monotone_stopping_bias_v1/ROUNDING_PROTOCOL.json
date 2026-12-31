@@ -1,0 +1,44 @@
+{
+  "execution_count_limit": 1,
+  "expected_TRAIN_TEST_checkpoint_reads": 0,
+  "expected_actual_Hepta_model_forwards": 0,
+  "expected_actual_deltas": [
+    "-1/18014398509481984",
+    "0/1",
+    "0/1"
+  ],
+  "expected_calls": {
+    "candidate": 3,
+    "parent": 2
+  },
+  "expected_native_Core_calls": 0,
+  "expected_policies": {
+    "candidate": {
+      "B": 0,
+      "C": 1,
+      "D": 0,
+      "root": 2
+    },
+    "parent": {
+      "B": 0,
+      "C": 1,
+      "D": 0,
+      "root": 1
+    }
+  },
+  "expected_rounding_checks": 27,
+  "expected_weight_file_writes": 0,
+  "failure_rule": "retain exact failure; no automatic rerun or increased budget",
+  "oracle": "independent exact Fraction nearest rounding cell with ties-to-even for each of 27 declared add/sub checks",
+  "resources": {
+    "RLIMIT_AS_bytes": 67108864,
+    "RLIMIT_CPU_hard": 3,
+    "RLIMIT_CPU_soft": 2,
+    "RLIMIT_FSIZE_bytes": 1048576,
+    "outer_timeout_seconds": 5
+  },
+  "schema": "hepta.wsp.synthetic-bias-rounding-protocol.v1",
+  "scope": "one fixed synthetic head and finite DAG; no model or dataset reads",
+  "source_bytes": 6372,
+  "source_sha256": "0d62d82f1d670846fb32b1bbb5346bc7bcdea3f5502bbd7c409c835310c88aa5"
+}

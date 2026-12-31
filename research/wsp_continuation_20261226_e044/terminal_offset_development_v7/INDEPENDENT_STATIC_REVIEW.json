@@ -1,0 +1,124 @@
+{
+  "schema": "hepta-terminal48-independent-static-review-v1",
+  "state": "PASS_STATIC_WITH_EXPLICIT_SCOPE",
+  "protocol": {
+    "bytes": 30079,
+    "sha256": "8dfc2f101e180eb71d4dd74ba598621f6183ded5576f6e1d010cfb82dde7cd9f"
+  },
+  "sources": {
+    "diagnostic_aggregate.py": {
+      "bytes": 8814,
+      "sha256": "48a71fc703978fbe2c1a8f1cf30e993bde3ffd0fd1ae6f02b0d596c2590ba127",
+      "matches_protocol": true
+    },
+    "diagnostic_common.py": {
+      "bytes": 2996,
+      "sha256": "9628cd81e920b6c4169d7162eb159d1826d0cf359ae712eb45946f4c85b98c0b",
+      "matches_protocol": true
+    },
+    "diagnostic_worker.py": {
+      "bytes": 4368,
+      "sha256": "1120eb612499beff395d1ea681cc6fb6eeb8d5e61f76e3a288b4dfb82633b06c",
+      "matches_protocol": true
+    },
+    "diagnostic_world.py": {
+      "bytes": 9732,
+      "sha256": "672190d259c20a9307dd05f6242d56d69814941dce30f6a03bb6eccf2c22d502",
+      "matches_protocol": true
+    },
+    "inherited/baseline_certificate.py": {
+      "bytes": 8412,
+      "sha256": "c0f96c98985603c45adf0452650b2aaf70559023973820d606515f006efcc570",
+      "matches_protocol": true
+    },
+    "inherited/context.py": {
+      "bytes": 2649,
+      "sha256": "eff8fc8d4cb983fc91b7d9c4831b5a98f0f6d23e4c1b39538625ed973d2e8d2f",
+      "matches_protocol": true
+    },
+    "inherited/source/joint_deploy.py": {
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26",
+      "matches_protocol": true
+    },
+    "inherited/source/joint_task.py": {
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5",
+      "matches_protocol": true
+    },
+    "inherited/source/legacy_task.py": {
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06",
+      "matches_protocol": true
+    },
+    "inherited/source/planning.py": {
+      "bytes": 12785,
+      "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687",
+      "matches_protocol": true
+    },
+    "inherited/source/policy.py": {
+      "bytes": 991,
+      "sha256": "a178d048f0028e543e7552f6fc0745e5a91f81b85106a03d52c853ed13843b2d",
+      "matches_protocol": true
+    },
+    "inherited/source/risk_graph.py": {
+      "bytes": 6475,
+      "sha256": "8373b737b47aa2bfd89abfe04c20db7aeb30b8209b9e564a9a124238c7e65c4f",
+      "matches_protocol": true
+    },
+    "inherited/source/risk_summary.py": {
+      "bytes": 1916,
+      "sha256": "c638f8b7c1c45922a776eb7f348b7a669755e411e89c715949484ee9c4a9fe11",
+      "matches_protocol": true
+    },
+    "inherited/worlds.py": {
+      "bytes": 8414,
+      "sha256": "12f219fd3ede5261756eb2fac4ab3b9601362e5000c7bd0ae2aa1425dfc9203d",
+      "matches_protocol": true
+    },
+    "prepare_frozen_diagnostic.py": {
+      "bytes": 4899,
+      "sha256": "334180906a831cc3f7845f6d8d60f04215fd82bdc1dfcd55bba2919dc6391b1f",
+      "matches_protocol": true
+    },
+    "run_local_diagnostic.py": {
+      "bytes": 7453,
+      "sha256": "c7ded1c7e87affde7b3623624268b975d5a5c8e08b6a736972708cefef7b8ed9",
+      "matches_protocol": true
+    },
+    "terminal_offset_program.py": {
+      "bytes": 3511,
+      "sha256": "f9b06e2a8a016d58b2d156f5206f3ed546907ae46eb7c14f01ddaed1ad9e8445",
+      "matches_protocol": true
+    }
+  },
+  "all_source_pins_match": true,
+  "module_imports": 0,
+  "model_parameter_reads": 0,
+  "Actor_calls": 0,
+  "world_reconstructions": 0,
+  "fits": 0,
+  "tests_executed": 0,
+  "scope": "exposed 32 TRAIN +16 selection development mechanism only; no new generalization inference",
+  "findings": {
+    "exact_baseline_actions_and_PMF_before_offset": "PASS",
+    "original_Actor_once_per_physical_state_no_representation_cache": "PASS_STATIC",
+    "candidate_occupancy_telescope": "PASS_STATIC",
+    "whole_cohort_pooled_CVaR_and_eta_gap_identity": "PASS_STATIC",
+    "same_fixed_eta_menu_all_outputs_retained": "PASS",
+    "source_and_runtime_entry_binding": "PASS_STATIC",
+    "fail_stop_no_retry_no_row_pruning": "PASS_STATIC"
+  },
+  "reviewed_execution_state": "no science executed by reviewer; other agents own launch authority",
+  "initial_unexecuted_protocol": {
+    "bytes": 28783,
+    "sha256": "129cd3a0576e9cc48a7beceb28bf2ff60347cb21aae81edfdac98aeb71236cf2"
+  },
+  "recording_notes_resolved_before_execution": {
+    "stale_prose": "corrected",
+    "RSS": "own peak at receipt plus clearly cumulative reaped-child maximum; not whole-lifetime isolated per-stage peak",
+    "output_cap": "completed-output gate, failure logs subject to per-file hard caps; partial evidence explicitly allowed",
+    "integer_string_cap": "fixed 4300 default; old720 observation not new upper bound"
+  },
+  "numeric_program_and_world_sha_unchanged": true
+}

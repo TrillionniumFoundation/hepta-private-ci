@@ -2,6 +2,7 @@
 
 use super::CellOwnerJournalV1;
 use crate::AnchorWitnessStore;
+use crate::CellCheckpointV1;
 use crate::CellDecisionReceiptV1;
 use crate::CellExecutionError;
 use crate::CellOwnerSnapshotV1;
@@ -14,9 +15,11 @@ use codex_hepta_types::StableId;
 /// Data observed through a live journal owner, not a signature or capability.
 /// Public fields can be copied or fabricated; consumers must authenticate the
 /// producing owner and independently establish freshness when consuming them.
-/// This is Cell V1 evidence, never a Neuron V2 checkpoint or witness.
+/// This is typed Cell evidence, never a Neuron V2 journal witness. The shared
+/// anchor covers the complete journal, including any validated genesis. A seed
+/// without a subsequent decision cannot be exported as a decision checkpoint.
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct CellWitnessedCheckpointV1 {
+pub struct CellWitnessedCheckpointV1<K: crate::CellKernelV1 = crate::SparseConfig> {
     /// Hash of the frozen encoded admission header used to seed the frame chain.
     pub journal_header_digest: Digest32,
     /// Global shared-frame sequence and chain digest, including other partitions.
@@ -24,7 +27,7 @@ pub struct CellWitnessedCheckpointV1 {
     pub shared_frame_anchor: JournalAnchor,
     /// Actual dynamic frontier, epoch, revision and committed numerical state.
     /// Successful owner exports always contain Some(checkpoint).
-    pub partition_snapshot: CellOwnerSnapshotV1,
+    pub partition_snapshot: CellOwnerSnapshotV1<K>,
     /// The owner's original receipt for exactly this numerical checkpoint.
     pub receipt: CellDecisionReceiptV1,
 }
@@ -40,7 +43,7 @@ impl CellWitnessedCheckpointV1 {
     }
 }
 
-impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
+impl<W: AnchorWitnessStore, K: crate::CellKernelV1> CellOwnerJournalV1<W, K> {
     /// Observe an existing current commit without writing, recovering or inferring.
     /// The supplied operation identity is only a lookup key, not trusted evidence.
     /// Initial/reset state, old receipts and a pending target partition are refused;
@@ -56,7 +59,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
         scope: &CellScopeV1,
         operation_id: &StableId,
         semantic_request_digest: Digest32,
-    ) -> Result<CellWitnessedCheckpointV1, CellExecutionError> {
+    ) -> Result<CellWitnessedCheckpointV1<K>, CellExecutionError> {
         self.require_healthy()?;
         let definition = &self.specs[self.partition_index(scope)?].definition;
         if self.owner.pending_inference(scope)?.is_some() {

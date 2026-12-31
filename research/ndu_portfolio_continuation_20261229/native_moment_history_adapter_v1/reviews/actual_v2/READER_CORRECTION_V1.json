@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.natural.moment-history-reader-correction.v1",
+  "kind": "READER_SCHEMA_MISMATCH_NOT_SCIENTIFIC_FAILURE",
+  "original_reader": {
+    "path": "/workspace/scratch/ca8ebade3ce1/natural_persistent/moment_history_actual_readonly_review_v1/READ_ACTUAL_METADATA_V1.py",
+    "bytes": 14742,
+    "sha256": "36ace3f4120d4b6335961da015fb1daceb5b104b73ea485a0f65128700181425"
+  },
+  "original_report": {
+    "path": "/workspace/scratch/ca8ebade3ce1/natural_persistent/moment_history_actual_readonly_review_v1/METADATA_REVIEW_V1.json",
+    "sha256": "809174fe2d43a9ae4726e19931889908f5ad09cc704abfeb4959791e00322475"
+  },
+  "original_failed_check": "recorded_before_after_source_files",
+  "cause": "Before records contain retained formatting metadata; after records deliberately contain exactly path/bytes/sha256. Comparing whole objects wrongly treated different record schemas as changed source.",
+  "correction": "Require the exact after identity schema, then compare all six path/bytes/sha256 rows in order. All original formatted-byte and patch checks remain.",
+  "original_actuals_modified": false,
+  "rust_or_scientific_reruns": 0
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.hcsn.feedback.hia-static-plan.v1",
+  "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+  "profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "23e98ccecd37d9fa2884fb20baca238f91e6699a948c6b3b186dea5e1803aa94"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    },
+    "validation_scalar_calls": {
+      "id": "hia-validation_scalar_calls-v1",
+      "sha256": "a5e07e3bd9813c1d3672268f82eee911c61f89ea5ddcf743fd909afd4b5c3426"
+    }
+  },
+  "context_budget": {
+    "max_candidates": 1,
+    "max_memory_bytes": "805306368",
+    "max_model_tokens": 0,
+    "max_native_wall_ms": 30000,
+    "max_total_wall_ms": 120000
+  },
+  "source_sha256": "b99d24eae0b112d53f7a061853a1a8c4ef4c3db15c32e4c58ec72f2e12af583d",
+  "source_format": "hia-asm.v1",
+  "core_schema": "hepta.hia.program.v9",
+  "export": "financial_feedback_g64",
+  "buffer_layout": {
+    "table_readonly_bytes": 26456,
+    "output_mutable_bytes": 8,
+    "aliasing": "forbidden"
+  },
+  "immutable_input_field_sha256": "46ec4550742de460dd28689e6c20b4f00cb79047e107956005bd9dfc71d195f6",
+  "backend_implementation_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+  "steps": [
+    "retain frozen source/objective/workload/cost-policy bytes",
+    "one immutable context",
+    "one import candidate",
+    "verify exact Core admission",
+    "one canonical shared emit",
+    "verify emitted native encoding against exact build",
+    "evaluate the same emitted native bytes as both baseline and candidate under the fixed two-case workload",
+    "retain full original receipts and emitted bytes; no adoption"
+  ],
+  "required_claims": [
+    "core_admission",
+    "encoding_check"
+  ],
+  "independent_whole_program_lowering_refinement": "unsupported; not asserted",
+  "automatic_retries": 0,
+  "unknown_recovery": "identical original request arguments/key only",
+  "downstream_gate": "Both successful table construction/check and complete HIA evidence are required before one independent native panel.",
+  "compiler_implementation": {
+    "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+    "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+  },
+  "preparation_request_id": "hcsn-hia-feedback-r11-20261230-v1-construct"
+}

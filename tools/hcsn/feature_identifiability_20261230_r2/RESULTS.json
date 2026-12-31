@@ -1,0 +1,355 @@
+{
+  "actual_r11": {
+    "fixed_physical_assets": [
+      80.0,
+      110.0,
+      150.0
+    ],
+    "max_absolute_errors": {
+      "asset_derivatives": 3.712308238590367e-16,
+      "boundary": 8.526512829121202e-14,
+      "channels": 9.658940314238862e-15,
+      "chart": 0.0,
+      "equity": 8.686384944667225e-13
+    },
+    "parameter_points": 15,
+    "passed": true
+  },
+  "algebraic_inverse": {
+    "dps": 110,
+    "passed": true,
+    "rows": [
+      {
+        "boundary": "67.4415153906036527218341033243211992003249115",
+        "coordinate_max_absolute_error": "1.92033988784e-106",
+        "coordinates": [
+          "0.08",
+          "0.02",
+          "0.23",
+          "0.6",
+          "0.27",
+          "0.01",
+          "61.68"
+        ],
+        "determinant": "0.000259515222257836750673849802489645685368665314",
+        "fixed_asset_jets": [
+          [
+            "80.0",
+            "9.9597450904666634312166721798948636849725782",
+            "1.24001901589747150565799558364056466366605943",
+            "0.0333150577778632577942487343258586680059827466",
+            "0.408939284588104761330772662675294785001856486",
+            "0.393502182051175336810131736215607276959837624"
+          ],
+          [
+            "110.0",
+            "49.7759686638483636706583890902697877415536088",
+            "1.25779350695641116884031022757807542475491463",
+            "-0.00678318034768046592075657205286438720231203403",
+            "0.0243043811962185005552571436740096046155169694",
+            "0.0226925426375651786208072812496197314184576274"
+          ]
+        ],
+        "reconstructed_coordinates": [
+          "0.08",
+          "0.02",
+          "0.23",
+          "0.6",
+          "0.27",
+          "0.01",
+          "61.68"
+        ],
+        "supplied_limit_statistics": [
+          "67.4415153906036527218341033243211992003249115",
+          "0.23",
+          "0.634215500945179584120982986767485822306238185",
+          "0.09",
+          "-48.2817330840980837560666881671941510895331752",
+          "2.48537837082624184408337502159213951237933597"
+        ],
+        "tail_K": "-40.674882719059528497396094365340514023051803"
+      },
+      {
+        "boundary": "67.4369080827317717122010242729212071836648052",
+        "coordinate_max_absolute_error": "2.66122490001e-109",
+        "coordinates": [
+          "0.080006",
+          "0.019996",
+          "0.2300125",
+          "0.60004",
+          "0.26998",
+          "0.010002",
+          "61.678"
+        ],
+        "determinant": "0.000259230835488078044438338527574757992532095835",
+        "fixed_asset_jets": [
+          [
+            "80.0",
+            "9.96498107551496620029750149934821003457647014",
+            "1.24010444917946653008272634425856538749720271",
+            "0.0332846871248718385695059579246343072264469669",
+            "0.408777083953656415796949018530371387496334843",
+            "0.393341061056068180938628713971315466391891998"
+          ],
+          [
+            "110.0",
+            "49.7790367848888300884413130354589289537071881",
+            "1.25769986410107287192817630802798562632491696",
+            "-0.00678137380594963197967140837913508833228984788",
+            "0.0242915181111337742467538996614414048636764002",
+            "0.0226803455710689665133215684190551936465013287"
+          ]
+        ],
+        "reconstructed_coordinates": [
+          "0.080006",
+          "0.019996",
+          "0.2300125",
+          "0.60004",
+          "0.26998",
+          "0.010002",
+          "61.678"
+        ],
+        "supplied_limit_statistics": [
+          "67.4369080827317717122010242729212071836648052",
+          "0.2300125",
+          "0.634281242072337239831158357577040428093117159",
+          "0.090008",
+          "-48.2834954847353089880176575360983087849089655",
+          "2.48543910955962642399551847194372554334240731"
+        ],
+        "tail_K": "-40.6664155367619330373025866361520804575390092"
+      }
+    ],
+    "scope": "Algebraic inverse identity: exact-expression limit coefficients are supplied explicitly; this is not estimation from finite data."
+  },
+  "checks": {
+    "actual_r11_values_and_asset_derivatives": true,
+    "all_bound_sources_unchanged": true,
+    "binary64_far_tail_loses_information": true,
+    "boundary_contained_between_64_and_71": true,
+    "changing_asset_units_hides_differences": true,
+    "declared_box_strictly_inside_r11": true,
+    "determinant_uniform_lower_bound": true,
+    "finite_tail_diagnostic_errors_decrease": true,
+    "inverse_algebra_two_parameter_points": true,
+    "repeated_jet_is_rejected": true,
+    "risk_only_is_not_identifiable": true,
+    "stopping_and_literal_r11_branch_margins": true,
+    "tail_coefficient_uniformly_nonzero": true
+  },
+  "elapsed_seconds": 4.5122264149999864,
+  "environment": {
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "execution_id": "hcsn-feature-identifiability-r2-20261230-v2",
+  "execution_provider": "local CPU identifiability R2",
+  "exploration_before_freeze": {
+    "larger_box_K_enclosure": [
+      "-109.05331464080005",
+      "14.24224006621630"
+    ],
+    "larger_box_boundary_enclosure": [
+      "45.55253087793470",
+      "98.90184986438203"
+    ],
+    "larger_half_width_factor": "10",
+    "status": "Inconclusive interval inclusion, not evidence that K has a zero; the declared theorem neighborhood was reduced before this qualification."
+  },
+  "finite_tail_diagnostic": {
+    "boundary": "67.441515390603652721834103324321199200324911466727",
+    "boundary_bisections": 160,
+    "boundary_bracket": [
+      "20",
+      "120"
+    ],
+    "dps": 110,
+    "equity_tail_physical_assets": [
+      "1354.5990475336990308412195823334068",
+      "3682.1819757587845317508268515790708",
+      "720712039961176.74301567833556910462"
+    ],
+    "equity_tail_x": [
+      "3",
+      "4",
+      "30"
+    ],
+    "estimated_Y_infinity": "-48.28173308409808375606668816719432",
+    "estimated_gamma": "2.4853783708262418440833750216711314",
+    "observed_error_decreases": true,
+    "rows": [
+      {
+        "coordinates": [
+          "0.08000085016990898203971786",
+          "0.02000119283012958674619205",
+          "0.2299999992619890498523124",
+          "0.6000641360609765038047138",
+          "0.269997450622987311578098",
+          "0.009993199541783930281955147",
+          "61.68439317673720422745435"
+        ],
+        "estimated_R": "0.089994049711692912321673",
+        "estimated_a": "0.6342090307150546221333787",
+        "log_distance": "40",
+        "max_absolute_coordinate_error": "0.0043931767372042274543",
+        "physical_asset": "15874739096110230924.630271069648507"
+      },
+      {
+        "coordinates": [
+          "0.08000010632266497349767846",
+          "0.0200001491389155251942978",
+          "0.2299999999538649916948689",
+          "0.6000167188694500066280652",
+          "0.2700007658466146774773885",
+          "0.00999840592495150621276199",
+          "61.68114295620820377265929"
+        ],
+        "estimated_R": "0.08999851224761647971044045",
+        "estimated_a": "0.6342146920192792107670642",
+        "log_distance": "80",
+        "max_absolute_coordinate_error": "0.0011429562082037726593",
+        "physical_asset": "3.7366796981059801580959260147294606e+36"
+      },
+      {
+        "coordinates": [
+          "0.08000001329294359993165941",
+          "0.02000001864371389937764876",
+          "0.2299999999971164162513547",
+          "0.6000042653075316150677949",
+          "0.2700003669613471449137488",
+          "0.009999614757688846858510752",
+          "61.68029131896488829892151"
+        ],
+        "estimated_R": "0.08999962805063244679017016",
+        "estimated_a": "0.6342153998248427012745623",
+        "log_distance": "160",
+        "max_absolute_coordinate_error": "0.00029131896488829892151",
+        "physical_asset": "2.0703531178634777092649467082243679e+71"
+      }
+    ],
+    "scope": "High-precision, finite-tail approximation using only the observer; finite bias is retained. Not a bounded-noise inverse."
+  },
+  "limitations": [
+    "Complete exact observation family, not a finite-noise stable inverse.",
+    "The neighborhood inclusion concerns ideal real expressions and parameter algebra, not a bound on all IEEE execution error.",
+    "R11 Taylor/C2 and removable-quotient quadrature branches are excluded from the equity reconstruction region.",
+    "No numerical observation-rank result substitutes for the analytic theorem.",
+    "No BP, optimizer, neural task or performance comparison is run."
+  ],
+  "negative_controls": {
+    "binary64_tail": {
+      "channels": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "log_distance": 40.0
+    },
+    "checks": {
+      "binary64_far_tail_loses_information": true,
+      "changing_asset_units_hides_differences": true,
+      "repeated_jet_is_rejected": true,
+      "risk_only_is_not_identifiable": true
+    },
+    "monetary_units": {
+      "factor": 1.02,
+      "fixed_asset_max_change": 0.053997048766987576,
+      "rescaled_asset_max_error": 4.773959005888173e-15,
+      "scope": "Currency/coupon reference changes; this is excluded from the fixed-unit theorem."
+    },
+    "risk_only": {
+      "alternative_theta": [
+        0.081,
+        0.021,
+        0.23,
+        0.6,
+        0.260751539975939,
+        0.009,
+        1.0,
+        6.39,
+        61.68
+      ],
+      "boundary_max_error": 2.842170943040401e-14,
+      "call_max_change": 0.00018337711760674225,
+      "risk_max_error": 9.43689570931383e-16
+    }
+  },
+  "outward_inclusion": {
+    "center": [
+      ".08",
+      ".02",
+      ".23",
+      ".6",
+      ".27",
+      ".01",
+      "61.68"
+    ],
+    "checks": {
+      "boundary_contained_between_64_and_71": true,
+      "declared_box_strictly_inside_r11": true,
+      "determinant_uniform_lower_bound": true,
+      "stopping_and_literal_r11_branch_margins": true,
+      "tail_coefficient_uniformly_nonzero": true
+    },
+    "conditional_error_scope": "Only q,H when all other recovered quantities and F,G are exact and each ODE residual error is at most epsilon.",
+    "conditional_q_H_residual_error_multiplier": "5000000",
+    "determinant_note": "Only the rectangle contribution is enclosed above; the full positive determinant is at least its lower endpoint.",
+    "determinant_rectangle_contribution_enclosure": "[0.00000048712736382613838000087958337519014386668225010546870777983613205, 0.000045291479108408778379329729458828208203641197470829361670949239546]",
+    "determinant_strict_lower_bound": "0.0000004",
+    "fixed_coupon": "6.39",
+    "fixed_maturity": "1",
+    "half_widths": [
+      ".000012",
+      ".000008",
+      ".00005",
+      ".00008",
+      ".00008",
+      ".000004",
+      ".004"
+    ],
+    "interval_dps": 60,
+    "margins": {
+      "A_quotient_a": "[1.1867805519531679083610410111082575918013942208935004526737116303, 1.1900909172606116709975470377121042334907150710767971164680649108]",
+      "A_quotient_minus_a": "[2.4552122042129003439231647109428051895317895645947746026431992834, 2.4585225695203441065596707375466518312211104147780712664375531862]",
+      "A_quotient_minus_zt": "[3.7716594544136750342290210023703154544195741205360377755725242557, 3.7748624781540735355719422302879165556995072659474805856716384528]",
+      "A_quotient_zt": "[0.069333069086895221177797013830002905911993680463743109803570647029, 0.072536092827293722520718241747604007191926825875185919902684231593]",
+      "B_quotient_a": "[2.4808796588497518785609925737878280445163783977528030351881025155, 2.4841760523514335902393038905984917891730898055806934858845705603]",
+      "B_quotient_minus_a": "[1.2124480065900194429988688739532804467859830540515288852186147069, 1.2157444000917011546771801907639441914426944618794193359150822849]",
+      "B_quotient_minus_zt": "[0.095000523723746755815624876675025760896582513621771542348473791633, 0.098189575658383206200351394799443965143906216677808139349701683477]",
+      "B_quotient_zt": "[3.7973269090505265688668488652153383094041629536940662081174274878, 3.8005159609851630192515753833397565136514866567501028051186558269]",
+      "boundary": "[64.894717624212770473017069177474555562211332428410692670966168832, 70.081633528340569802213351208271194063916064727715171959036727466]",
+      "boundary_denominator": "[0.17357134968482837478059493245706971033611644973138442880054422597, 0.17845458816589628373816279619639748900460417145105171429216613126]",
+      "coupon_stopping": "[2.6044143283218421928318725036199670179011303130033922478476832819, 2.8867753964833586100086787457167070250066020796201143870390137726]",
+      "fixed_asset_raw_region": "[0.13036587883766174055467132582291580380890071190401680021533983651, 0.20726040681548420336907636993456179820432817671769138581139744014]",
+      "local_stopping": "[22.883408828678352752485127475965531815294415255120554450264823795, 26.120197008139013030531042612053393312318448491639070684956034642]",
+      "principal_stopping": "[19.621413352313390873087812206940621866125247878192679610821232327, 22.752361002882274737827599859049464627118177449547857252833986869]"
+    },
+    "physical_assets": [
+      "80",
+      "110"
+    ],
+    "tail_coefficient_containing_rational_bounds": [
+      "-47",
+      "-34"
+    ],
+    "tail_coefficient_enclosure": "[-46.749077770072880813304088065591710617628641293890975510367330414, -34.734311375887768228978434757303420986817425662148922609577559345]"
+  },
+  "passed": true,
+  "reference_main": "31c70c29434b8b7a9a356b827a359b0cbcb4e429",
+  "schema": "hepta.hcsn.feature-identifiability-r2.v1",
+  "source_commit": "97ec111e9b59b9cd1afbb1afd779517da12aed2c",
+  "source_commit_resolution": "Caller-provided fixed commit; the runner does not query GitHub.",
+  "source_sha256": {
+    "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6",
+    "tools/hcsn/feature_gauge_20261230/gauge.py": "d17a6e4ae20c6322c7ca06a5df54145074c0aeb6ee1ed9368cfded6002463e8d",
+    "tools/hcsn/feature_identifiability_20261230_r2/PROTOCOL_ZH.md": "21b092026d5974680c7c4621e42a467d09ddf370675fc2105e684de00f310779",
+    "tools/hcsn/feature_identifiability_20261230_r2/SOURCE_MANIFEST.json": "f34f1f01492e5a389b734c03b0a850e1a3a4089bc7d957ff41cd828019ba86b0",
+    "tools/hcsn/feature_identifiability_20261230_r2/THEOREM_ZH.md": "f5856544e3117eb97d5d7ae061808237b43125f9bcce59232ee7a266a25b6d65",
+    "tools/hcsn/feature_identifiability_20261230_r2/model.py": "8b3a1bd89ae014e77ad52497ac584839070f227a4e7e7bdcc452656d7f5c90f0",
+    "tools/hcsn/feature_identifiability_20261230_r2/verify.py": "4b12f94efbecb7f13742d9afedf4b0cc55b13d0811df16a8ddd73a40900ec4db",
+    "tools/hcsn/parameter_flow_20261230/model.py": "dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4",
+    "tools/hcsn/parameter_gauge_20261230/gauge.py": "8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb"
+  }
+}

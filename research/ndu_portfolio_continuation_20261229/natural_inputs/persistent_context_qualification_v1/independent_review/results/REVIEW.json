@@ -1,0 +1,273 @@
+{
+  "audit_resources": {
+    "address_space": [
+      134217728,
+      134217728
+    ],
+    "affinity": [
+      0
+    ]
+  },
+  "check_groups": {
+    "actual_resources": 3,
+    "all_fd_signal": 1,
+    "archive_cap_accounting": 1,
+    "backward_mass": 2,
+    "charged_fault": 4,
+    "child_version": 1,
+    "episode_count": 1,
+    "episode_identity": 1,
+    "fd_partial_binding": 32,
+    "fd_recompute": 16,
+    "fd_signs": 16,
+    "fixed_fd_cases": 2,
+    "functional_actual_meter": 2,
+    "functional_attempt_sequence": 2,
+    "functional_gates": 2,
+    "functional_mac_formula": 2,
+    "functional_reference_separately_charged": 2,
+    "functional_tolerances": 2,
+    "gradient_episode": 38,
+    "gradient_episode_cost": 38,
+    "gradient_gates": 2,
+    "gradient_group_aggregation": 12,
+    "gradient_row_count": 2,
+    "gradient_tensor_groups": 2,
+    "hook_block_integer": 3870,
+    "hook_complete_amount": 110,
+    "hook_dense_integer": 15686,
+    "hook_dense_shape_formula": 15686,
+    "hook_enter_amount": 4028,
+    "hook_identity": 1,
+    "hook_modality_totals": 1,
+    "hook_output_bytes": 48,
+    "hook_structure": 23742,
+    "hook_totals": 1,
+    "identities_before_after": 1,
+    "independent_cost_formula": 2,
+    "logical_sizes": 2,
+    "modality_parameter_count": 2,
+    "no_retention_failure": 1,
+    "no_updates": 1,
+    "original_identity": 3,
+    "partial_indices": 1,
+    "partial_unique": 1,
+    "poison_retry": 41,
+    "primal_restore_utility": 2,
+    "private_inventory_count": 1,
+    "rejection_attempts": 45,
+    "rejection_cost": 45,
+    "rejection_count": 2,
+    "rejection_identity": 45,
+    "reported_gradient_row": 44,
+    "reported_residual_finite": 1,
+    "root_gate": 12,
+    "root_iterations": 1,
+    "same_cgroup": 1,
+    "schema": 1,
+    "scope": 5,
+    "source_count": 1,
+    "speech_padding_public_flag": 2,
+    "supervision": 1,
+    "thread_contract": 1,
+    "trace_counts": 1,
+    "trace_exhaustion": 2,
+    "trace_identity": 1,
+    "trace_status": 40,
+    "transport_complete": 1
+  },
+  "error": null,
+  "failures": [],
+  "input_identities": {
+    "CHILD_PREFLIGHT.json": {
+      "bytes": 2358,
+      "sha256": "054a6163f31224d902bbfb6964c3f92f1bc4dcc1e0238ee36bc98cbc1be3352c"
+    },
+    "RUN_RECEIPT.json": {
+      "bytes": 30502,
+      "sha256": "4e576d1b4cc10abf9269c328113e42bc4350de06c0f3b5fc04325199ad5aa0c7"
+    },
+    "SUPERVISOR_RECEIPT.json": {
+      "bytes": 792,
+      "sha256": "91c5d5026a38edba5e61cbd7fbdeb0ed342a95f2938204defbf87b6bc82282b6"
+    },
+    "artifacts/persistent_context_artifact_manifest.json": {
+      "bytes": 35297,
+      "sha256": "14e20779942705bd1090a3f20ada3ddc3664bddf8e72c10c5a248251632f4a64"
+    },
+    "results/EPISODES.json": {
+      "bytes": 1225800,
+      "sha256": "cd704df7982fb92e8f49648e5f535c8cae979373755db0976c1754f046c9df66"
+    },
+    "results/HOOK_ROWS.jsonl": {
+      "bytes": 2106744,
+      "sha256": "ad7c9dfd62cac026af9a191c1c2e5ee46ad743bd78dc9884dd30ea8de8f1929b"
+    },
+    "results/IMPLICIT_TRACE.json": {
+      "bytes": 5383,
+      "sha256": "05841cff69d499c15afd5dbe9595c5e400b597854266c2eb52d88cf327c48a97"
+    },
+    "results/PARTIAL.jsonl": {
+      "bytes": 561652,
+      "sha256": "d001df727b38dc3a3c9d72f9875c300d7d57d137bb512bed9414d9eb6f3f580d"
+    },
+    "results/QUALIFICATION.json": {
+      "bytes": 1766225,
+      "sha256": "2388405c54554697f39822fb3433a20be9ee531365aed3669577c99a78d7f7fa"
+    }
+  },
+  "native_calls": 0,
+  "new_backward_calls": 0,
+  "new_model_calls": 0,
+  "new_root_solves": 0,
+  "passed": true,
+  "schema": "hepta.persistent-context-public-arithmetic-review.v1",
+  "summary": {
+    "actual_hooks": {
+      "block_completed": 3870,
+      "block_entries": 3870,
+      "completed_block_events": 16200,
+      "completed_dense_macs": 125575168,
+      "completed_output_tensor_bytes": 3747840,
+      "decoder_completed": 48,
+      "decoder_entries": 48,
+      "head_completed": 54,
+      "head_entries": 54,
+      "input_projection_completed": 56,
+      "input_projection_entries": 56,
+      "model_forward_entries": 0,
+      "stem_forward_entries": 0
+    },
+    "claim_scope": "Fixed4 training inputs per modality and frozen random context heads; no optimizer update, no quality/generalization/owner/native-memory claim.",
+    "episodes": 81,
+    "fd_count": 16,
+    "hook_rows": 23742,
+    "image": {
+      "actual_cost": {
+        "block_completed": 1179,
+        "block_entries": 1179,
+        "completed_block_events": 4932,
+        "completed_dense_macs": 31711232,
+        "completed_output_tensor_bytes": 602112,
+        "decoder_completed": 24,
+        "decoder_entries": 24,
+        "head_completed": 27,
+        "head_entries": 27,
+        "input_projection_completed": 28,
+        "input_projection_entries": 28,
+        "model_forward_entries": 0,
+        "stem_forward_entries": 0
+      },
+      "fixed_fd_passed": true,
+      "group_norms": {
+        "actual_context": {
+          "ad_l2": 0.07468600464918154,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "context_head": {
+          "ad_l2": 0.9493508410062472,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "input_encoder": {
+          "ad_l2": 0.17011985846115163,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "output_decoder": {
+          "ad_l2": 0.05057792250047624,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "raw_input": {
+          "ad_l2": 0.023629161815675353,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "recurrent_body": {
+          "ad_l2": 0.11800799182153367,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        }
+      },
+      "rejection_interface_calls": 302,
+      "terminal_utility": -0.3277103178476356
+    },
+    "maximum_fd_relative_error": 2.2125173488951205e-06,
+    "maximum_reported_scalar_residual": 5.551115123125783e-17,
+    "minimum_raw_signal_multiple": 322.15158318749104,
+    "partial_rows": 174,
+    "root_residual_scope": "Reported scalar diagnostics only; Y tensors were not deserialized, no equation root was recomputed.",
+    "scientific_seconds": 4.398614491001354,
+    "source_scientific_passed": true,
+    "source_weak_signal": false,
+    "speech": {
+      "actual_cost": {
+        "block_completed": 2691,
+        "block_entries": 2691,
+        "completed_block_events": 11268,
+        "completed_dense_macs": 93863936,
+        "completed_output_tensor_bytes": 3145728,
+        "decoder_completed": 24,
+        "decoder_entries": 24,
+        "head_completed": 27,
+        "head_entries": 27,
+        "input_projection_completed": 28,
+        "input_projection_entries": 28,
+        "model_forward_entries": 0,
+        "stem_forward_entries": 0
+      },
+      "fixed_fd_passed": true,
+      "group_norms": {
+        "actual_context": {
+          "ad_l2": 0.021726896509655865,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "context_head": {
+          "ad_l2": 0.10648927701528825,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "input_encoder": {
+          "ad_l2": 0.016119717038752757,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "output_decoder": {
+          "ad_l2": 0.033763247484672965,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "raw_input": {
+          "ad_l2": 0.006203850247919832,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "recurrent_body": {
+          "ad_l2": 0.02332985735504242,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        }
+      },
+      "rejection_interface_calls": 308,
+      "terminal_utility": -0.25529395327101845
+    },
+    "tensor_scope": "No PT loaded; Tensor equality/AD values/padding are reported public evidence, not an independent Tensor recomputation."
+  },
+  "tensor_deserializations": 0,
+  "total_checks": 63669
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.frozen-speech-pilot-rog-receipt.v2",
+  "provider": "rog",
+  "source_sha256": "fc76294def6553f8fae6017d83f2d3af53eb88ee108dde42c7772c55c905f6af",
+  "science_source_unchanged": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 10.083497937001084,
+  "scientific_budget_seconds": 240,
+  "transport_timeout_seconds": 300,
+  "cpu_affinity_count": 2,
+  "threads": 2,
+  "memory_max_bytes": 2147483648,
+  "cpu_only": true,
+  "environment_modified": false,
+  "environment": {
+    "schema": "hepta.readonly-torch-hcsn-api-health.v1",
+    "all_passed": true,
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+    "torch": "2.9.1+cpu",
+    "numpy": "2.3.5",
+    "cuda_build": null,
+    "threads": 2,
+    "environment_modified": false,
+    "training_steps": 0,
+    "shape": [
+      1,
+      28,
+      28
+    ],
+    "state_count": 4,
+    "upstream_model_sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+  },
+  "private_inputs": {
+    "fsdd_subset.zip": {
+      "bytes": 1944999,
+      "sha256": "a3b4cd020fba3a776e2a5ade622128e0dfabc9312881ffc92e2892cb4418cbf9"
+    }
+  },
+  "outputs": {
+    "bundle_receipt.json": {
+      "bytes": 6491,
+      "sha256": "c192071e3fc3890486b4f086fea0ab21cff24a8914926bdc4b694d9d97ea777b",
+      "is_private": false
+    },
+    "process.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "is_private": false
+    },
+    "process.stdout.log": {
+      "bytes": 3847,
+      "sha256": "268e0cf985ab4a201c7fce2a1f70df5adf285f4c0b7780e0615c9be844655771",
+      "is_private": false
+    },
+    "speech_private_data.zip": {
+      "bytes": 1944559,
+      "sha256": "e3356c4deefea3f036415c3b071c12545783c931ac57ce28dee05213f41bba5e",
+      "is_private": true
+    },
+    "speech_private_wavs.zip": {
+      "bytes": 295469,
+      "sha256": "7eb53049b7992e0bf5b9c7273e66a733e30738cf2edb5819290a8652c92f8ec8",
+      "is_private": true
+    },
+    "speech_private_weights_refs.zip": {
+      "bytes": 2347653,
+      "sha256": "edbfe92cc44c00500381a52ac7a875f7c6a03f74c1ef60066ec2f3e896b0665c",
+      "is_private": true
+    },
+    "speech_state_public_results.zip": {
+      "bytes": 262650,
+      "sha256": "b4485673efaeb4a809581c838837075215fba06835e268e37e9eca43f498f6d1",
+      "is_private": false
+    }
+  },
+  "scope": "Fixed real FSDD speech-prefix pilot 100 steps, two arms and fresh reload qualifications; all actual negative quality results retained",
+  "child_peak_rss_kib": 355252
+}

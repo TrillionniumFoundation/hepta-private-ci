@@ -1,0 +1,150 @@
+{
+  "accepted": true,
+  "child_handshake": {
+    "AS": [
+      134217728,
+      134217728
+    ],
+    "CPU": [
+      55,
+      59
+    ],
+    "FSIZE": [
+      1048576,
+      1048576
+    ],
+    "affinity": [
+      0
+    ],
+    "pdeathsig": 9,
+    "pgid": 3800,
+    "pid": 3800,
+    "ppid": 3799,
+    "start_ticks": 106072
+  },
+  "cleanup_errors": [],
+  "cleanup_signals": [
+    15,
+    9
+  ],
+  "elapsed_before_archive_seconds": 0.6558773970000402,
+  "exit_observed_without_reap": {
+    "code": 1,
+    "status": 0
+  },
+  "failures": [],
+  "group_absence_observation": true,
+  "manifest_after": {
+    "bytes": 1643,
+    "sha256": "21cb11c5ffc41be3c82f0d04e3fab434bf36a2f90577b12889080cbf0520bc52"
+  },
+  "manifest_identity": {
+    "bytes": 1643,
+    "sha256": "21cb11c5ffc41be3c82f0d04e3fab434bf36a2f90577b12889080cbf0520bc52"
+  },
+  "new_worker_starts": 1,
+  "original_requests_replayed": 0,
+  "pgid": 3800,
+  "pid": 3800,
+  "qualified_fields": 18,
+  "request_id": "hcsn-clock-shape-r15-20261231-v1",
+  "resources": {
+    "actual_provider_contract_is_external_receipt": true,
+    "affinity": [
+      0
+    ],
+    "archive_max_bytes": 8388608,
+    "cloud_profile_wall_seconds_if_admitted": 600,
+    "filesystem": {
+      "mount": "/",
+      "type": "overlay"
+    },
+    "outer_alarm_seconds": 70,
+    "parent_AS": [
+      134217728,
+      134217728
+    ],
+    "parent_CPU": [
+      65,
+      68
+    ],
+    "parent_FSIZE": [
+      8388608,
+      8388608
+    ],
+    "parent_plus_single_worker_AS_bound_bytes": 268435456,
+    "provider_whole_runtime_memory_bound_claimed": false,
+    "science_seconds": 20,
+    "worker_program_alarm_seconds": 60
+  },
+  "runtime_adopted": false,
+  "rusage": {
+    "children_maxrss_bytes": 20840448,
+    "children_maxrss_is_not_aggregate_peak": true,
+    "children_system_seconds": 0.030084999999999997,
+    "children_user_seconds": 0.155323,
+    "parent_maxrss_bytes": 114384896,
+    "parent_system_seconds": 0.020902999999999998,
+    "parent_user_seconds": 0.084716
+  },
+  "schema": "hepta.hcsn.r15.source-only-supervisor.v1",
+  "scientific_accepted": true,
+  "scientific_result": {
+    "bytes": 85014,
+    "sha256": "acf878bda3d82923b3c76b4cbde312efc03481e51db65fc8ce8f0a21ab9b2245"
+  },
+  "source_after": {
+    "clock_shape.py": {
+      "bytes": 11134,
+      "sha256": "dbd2d987233b3b87a949e6f6e77e614ad4c17a25ad6f99b3c1a30f4f8eb53b98"
+    },
+    "error_kernels.py": {
+      "bytes": 11168,
+      "sha256": "9f26cb3e4ecf446ec659d0c9f395745f29f3733dc883d1c1cd7afa6591d4eed8"
+    },
+    "qualify_clock_shape.py": {
+      "bytes": 21797,
+      "sha256": "127e28cbb0f3e33309d5bf108d197528c0f785ea0a85e7429af917827f7d1072"
+    },
+    "run_source_only.py": {
+      "bytes": 16451,
+      "sha256": "7b42d14fe6f346dc6575144912580ffa778d777df52df09d70814fd2e28d86b7"
+    }
+  },
+  "source_before": {
+    "clock_shape.py": {
+      "bytes": 11134,
+      "sha256": "dbd2d987233b3b87a949e6f6e77e614ad4c17a25ad6f99b3c1a30f4f8eb53b98"
+    },
+    "error_kernels.py": {
+      "bytes": 11168,
+      "sha256": "9f26cb3e4ecf446ec659d0c9f395745f29f3733dc883d1c1cd7afa6591d4eed8"
+    },
+    "qualify_clock_shape.py": {
+      "bytes": 21797,
+      "sha256": "127e28cbb0f3e33309d5bf108d197528c0f785ea0a85e7429af917827f7d1072"
+    },
+    "run_source_only.py": {
+      "bytes": 16451,
+      "sha256": "7b42d14fe6f346dc6575144912580ffa778d777df52df09d70814fd2e28d86b7"
+    }
+  },
+  "spawn_attempted": true,
+  "spawn_returned": true,
+  "start_ticks": 106072,
+  "worker_argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "/content/hepta_jobs/37fb0308-8e69-4af7-b2fb-00e726471d91/work/hcsn_clock_shape_r15_37790bba_v1/source/qualify_clock_shape.py",
+    "--output",
+    "/content/hepta_jobs/37fb0308-8e69-4af7-b2fb-00e726471d91/work/hcsn_clock_shape_r15_37790bba_v1/outputs/hcsn-clock-shape-r15-20261231-v1",
+    "--cpu",
+    "0",
+    "--source-sha256",
+    "127e28cbb0f3e33309d5bf108d197528c0f785ea0a85e7429af917827f7d1072"
+  ],
+  "worker_execution_count": 1,
+  "worker_exit": 0,
+  "worker_reaped": true
+}

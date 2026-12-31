@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.ndu.joint-clock-hcsn-publication.v1",
+  "groups": [
+    {
+      "group": "joint-clock-model",
+      "parent": "d58520d330c6fe5e2c3a0eb58db904da898f3b6e",
+      "commit": "53fef54828cbb1cb90632523e807b8a94516d3c9",
+      "message": "feat(hcsn): allocate joint service across four output processes",
+      "files": [
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/model.py"
+      ],
+      "numstat": [
+        "208\t0\texperiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/model.py"
+      ],
+      "source_sha256": {
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/model.py": "21b086797fcbd7229de5e52c465a937d077b729655da66314a728b880e7f202f"
+      },
+      "manifest_sha256": "f9a8684f5e422ca6d1ac7a71ac6b9f65a12b202ed23a4e7455fd80e1c53d1aeb",
+      "force_push": false,
+      "force_add_public_logs": [],
+      "push_state": "remote_head_verified",
+      "push_exit_code": 0,
+      "push_stderr_sha256": "304e830f6b053f058fdb122f02b296c9e7434571f2a61797dd4ce948e34e43d2",
+      "verified_remote_main": "53fef54828cbb1cb90632523e807b8a94516d3c9"
+    },
+    {
+      "group": "joint-clock-qualification",
+      "parent": "53fef54828cbb1cb90632523e807b8a94516d3c9",
+      "commit": "af5bbba2dc2581758be31fed0d6dd8c81dfd5858",
+      "message": "test(hcsn): qualify joint clocks and complete allocation gradients",
+      "files": [
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/qualify.py"
+      ],
+      "numstat": [
+        "321\t0\texperiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/qualify.py"
+      ],
+      "source_sha256": {
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/qualify.py": "89b4bf6799cb2894ee18ea285b352741e05447143bbd9e3e6a9106612c41c394"
+      },
+      "manifest_sha256": "f9a8684f5e422ca6d1ac7a71ac6b9f65a12b202ed23a4e7455fd80e1c53d1aeb",
+      "force_push": false,
+      "force_add_public_logs": [],
+      "push_state": "remote_head_verified",
+      "push_exit_code": 0,
+      "push_stderr_sha256": "a770ebdef830fb70f1e1faf1db9164313c05627093c83b203aef03f493b8e722",
+      "verified_remote_main": "af5bbba2dc2581758be31fed0d6dd8c81dfd5858"
+    },
+    {
+      "group": "joint-clock-theory",
+      "parent": "af5bbba2dc2581758be31fed0d6dd8c81dfd5858",
+      "commit": "184bb8ad506f50df7bdd4f5f27c92cc91e95dc66",
+      "message": "research(hcsn): prove joint service bounds and interior allocation example",
+      "files": [
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/THEORY_ZH.md",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/plot_analytic.py"
+      ],
+      "numstat": [
+        "423\t0\texperiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/THEORY_ZH.md",
+        "210\t0\texperiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/plot_analytic.py"
+      ],
+      "source_sha256": {
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/THEORY_ZH.md": "6c996d2c351a7a25d1820fa7aeb15536e7a5d2c2e4b6b721be08bb9498711e61",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/plot_analytic.py": "11c72dac86511daef97f8d1d56ce9b3f577bd918fc646ea5ec5da5c7d03aea70"
+      },
+      "manifest_sha256": "f9a8684f5e422ca6d1ac7a71ac6b9f65a12b202ed23a4e7455fd80e1c53d1aeb",
+      "force_push": false,
+      "force_add_public_logs": [],
+      "push_state": "remote_head_verified",
+      "push_exit_code": 0,
+      "push_stderr_sha256": "f421eb8e5c9fab925c183b789850b070ba71ca0e097262369ee4ce99f7fcdc29",
+      "verified_remote_main": "184bb8ad506f50df7bdd4f5f27c92cc91e95dc66"
+    },
+    {
+      "group": "joint-clock-evidence",
+      "parent": "184bb8ad506f50df7bdd4f5f27c92cc91e95dc66",
+      "commit": "b46b15eb8009597e4dda0f06fd6603537869bed5",
+      "message": "research(hcsn): preserve actual Colab joint output qualification",
+      "files": [
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/README_ZH.md",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/INDEPENDENT_REVIEW_ZH.md",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/INDEPENDENT_REVIEW.json",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/QUALIFICATION.json",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/qualification_stdout.log",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/qualification_stderr.log",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/CLOUD_VERIFICATION.json",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/analytic_service_portfolio.png",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/analytic_service_portfolio.svg",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/analytic_service_portfolio.csv",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/ARTIFACTS_SHA256.json",
+        "research/ndu_portfolio_audit_20261228/JOINT_CLOCK_PUBLIC_EXECUTION_RECEIPT.json"
+      ],
+      "numstat": [
+        "83\t0\texperiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/ARTIFACTS_SHA256.json",
+        "77\t0\texperiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/CLOUD_VERIFICATION.json",
+        "57\t0\texperiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/INDEPENDENT_REVIEW.json",
+        "58\t0\texperiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/INDEPENDENT_REVIEW_ZH.md",
+        "1112\t0\texperiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/QUALIFICATION.json",
+        "82\t0\texperiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/README_ZH.md",
+        "402\t0\texperiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/analytic_service_portfolio.csv",
+        "-\t-\texperiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/analytic_service_portfolio.png",
+        "866\t0\texperiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/analytic_service_portfolio.svg",
+        "3\t0\texperiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/qualification_stderr.log",
+        "55\t0\texperiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/qualification_stdout.log",
+        "103\t0\tresearch/ndu_portfolio_audit_20261228/JOINT_CLOCK_PUBLIC_EXECUTION_RECEIPT.json"
+      ],
+      "source_sha256": {
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/README_ZH.md": "7c231b26dd25341575ca78135cab3957c062e70b33c4ee8a6d7658ae43276806",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/INDEPENDENT_REVIEW_ZH.md": "37514b0a2548011f74ede84316236805a4092669cb81bbec90465b2cce358a24",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/INDEPENDENT_REVIEW.json": "bf5a08de6053b5feb55c82ca4434aa3bffc491649673609bd818886a62739233",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/QUALIFICATION.json": "50645c0f2432a6f49d810057932f6b871a92855594227d96cfd4999172019b3f",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/qualification_stdout.log": "3cd720287da9db3dbbc55f426ff9e6e21840366725c8cd295ae0cb4fe1b54813",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/qualification_stderr.log": "093cc35a1cf61ca2c45d20d6852c07a19058f1e1911938e72e18382b2f8ff854",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/CLOUD_VERIFICATION.json": "b2d61be6f5f1d92de1319fc41ba5f28ee90bbf015d5b7700c505d6f64106c7d7",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/analytic_service_portfolio.png": "8aa2c73cf3074e96983b89b64ccbd8084cb97d3fd2bc147983120fd7f6014a37",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/analytic_service_portfolio.svg": "c5aadb446d6bcb6f26c0634092f8253006e14f6acf3369ea0441ccb1041a5341",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/analytic_service_portfolio.csv": "d03b3d8a6aa0d22adca39d958e4aa0ac5d6ea13b5ffcacb80395c9d49ae0eb75",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/ARTIFACTS_SHA256.json": "f9a8684f5e422ca6d1ac7a71ac6b9f65a12b202ed23a4e7455fd80e1c53d1aeb",
+        "research/ndu_portfolio_audit_20261228/JOINT_CLOCK_PUBLIC_EXECUTION_RECEIPT.json": "0cbe40f6f7914cfe7e7a5d8a9babb4331926c997b624d396d81bbaaea2f2b59d"
+      },
+      "manifest_sha256": "f9a8684f5e422ca6d1ac7a71ac6b9f65a12b202ed23a4e7455fd80e1c53d1aeb",
+      "force_push": false,
+      "force_add_public_logs": [
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/qualification_stderr.log",
+        "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/qualification_stdout.log"
+      ],
+      "push_state": "remote_head_verified",
+      "push_exit_code": 0,
+      "push_stderr_sha256": "1a3f6fd022f6e1a3b72bf2de38958a66e5d57a24d4e03be9b0cab1b3c091bb94",
+      "verified_remote_main": "b46b15eb8009597e4dda0f06fd6603537869bed5"
+    }
+  ],
+  "manifest_sha256": "f9a8684f5e422ca6d1ac7a71ac6b9f65a12b202ed23a4e7455fd80e1c53d1aeb",
+  "source_context": {
+    "reviewed_whitelist_sha256": "30c33372bea38b3ffbc50b327d4cc91bb8b4e5df05175a76469210d830d55349",
+    "source_base": "dcf21de7635ae7f295f87748bee040bc49f62bd5",
+    "actual_colab_request": "ndu-portfolio-ca8ebade3ce1-joint-clock-20261228-v1",
+    "actual_colab_bundle_sha256": "1d134ed4cdcb2fc93677f70297180accf3fa0c2e14e5dd65ea6307714d89dd35",
+    "actual_colab_archive_sha256": "eaeb5537227c5a534e1e7649bf813b1613b03c6d5767850a3e64f8b3ae4b3c65",
+    "public_execution_receipt_sha256": "0cbe40f6f7914cfe7e7a5d8a9babb4331926c997b624d396d81bbaaea2f2b59d",
+    "scope": "Simultaneous deterministic feature-process service with a fixed finite synthetic input law; retains 87 directional checks, two finite-input training runs and the original warning; no held-out natural quality, measured MAC/latency or global-model-optimum claim",
+    "original_reviewed_whitelist_parent": "37419ad1ec192c5392c42098ad6df5a19fcd10bd",
+    "concurrent_main_advance": {
+      "new_parent": "d58520d330c6fe5e2c3a0eb58db904da898f3b6e",
+      "receipt_sha256": "0783f5c0ad0ddfbafc270fe2cb5fb46d18fe60de1c461c112b2efe551b87737a",
+      "unchanged_qualified_dependency_count": 12,
+      "added_paths": [
+        "tools/hcsn/linear_work_scan_20261228/SECOND_ORDER_PROFILE.md",
+        "tools/hcsn/linear_work_scan_20261228/second_order.py",
+        "tools/hcsn/linear_work_scan_20261228/second_order_stem.py",
+        "tools/hcsn/linear_work_scan_20261228/test_second_order.py"
+      ],
+      "new_modules_not_retested": true,
+      "first_preflight_blocked_job": "1a2c047eb17-49c7-11fa5",
+      "recovery": "Verified old ancestor, all twelve frozen dependency bytes and no target overlap; normal fast-forward of clean publication checkout only"
+    }
+  },
+  "preflight": {
+    "parent": "d58520d330c6fe5e2c3a0eb58db904da898f3b6e",
+    "fetched_main": "d58520d330c6fe5e2c3a0eb58db904da898f3b6e",
+    "delta": []
+  },
+  "required_fmt": {
+    "exit_code": 0,
+    "sha256": "52f22fae5aaf77371c8dc563da2a398ee5717fc8e1c388b07c8ce62b3adf3820",
+    "observed_file_count": 25,
+    "identities_unchanged": true
+  },
+  "publication_checkout_clean": true
+}

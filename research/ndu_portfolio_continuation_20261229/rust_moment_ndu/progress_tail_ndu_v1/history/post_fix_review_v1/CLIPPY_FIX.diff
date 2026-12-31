@@ -1,0 +1,11 @@
+--- before/codex-rs/hepta-bellman-operator/src/progress_tail_numeric.rs
++++ after/codex-rs/hepta-bellman-operator/src/progress_tail_numeric.rs
+@@ -260,7 +260,7 @@
+         let squared = self.mul(power, power)?;
+         let one_plus = self.add(Interval::point(1.0), power)?;
+         let doubled = self.mul(sum, one_plus)?;
+-        if n % 2 == 0 {
++        if n.is_multiple_of(2) {
+             return Ok((squared, doubled));
+         }
+         let odd = self.mul(squared, q)?;

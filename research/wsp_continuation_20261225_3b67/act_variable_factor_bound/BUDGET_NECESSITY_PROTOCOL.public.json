@@ -1,0 +1,38 @@
+{
+  "bound_source": {
+    "bytes": 4701,
+    "sha256": "f630d5d6bec61e21d2a9a9646ed6565def3c7658aa77524967a7baf47e917881"
+  },
+  "frozen_utc": "2026-12-25T18:02:05.839770+00:00",
+  "geometry": {
+    "bytes": 5614884,
+    "sha256": "0d02dd297f6d294584adc89eb411aaaab446704a6bca16c6220d0d4a909766ae"
+  },
+  "geometry_path": "PRIVATE_INPUT_LOCATION/CERTIFICATE.private.json",
+  "new_bound_calls": 0,
+  "planned_runs": 1,
+  "publication": {
+    "kind": "post_run_path_projection",
+    "original_protocol": {
+      "bytes": 1626,
+      "sha256": "011b31ffca929b7e3f41f55f390f8d8b1b7bcbbe65d041ce47325e328ff16669"
+    },
+    "purpose": "Remove environment-local paths; frozen source and input pins remain unchanged. This is not the executed private protocol."
+  },
+  "schema": "hepta.act-budget-necessity-protocol.v1",
+  "scope": [
+    "Post-hoc necessary budget bounds on saved inputs only; no new model, labels, parameter or candidate.",
+    "The original margin bound is affine M(r)=c*r+k. Exact c,k are recovered from saved rational terms, not fitted displayed decimals.",
+    "For reference Q, use r<=L*sqrt_upper(||Q||^2)+sqrt_upper(||Q-W||^2). Raw ESCALATE requires strict negative gap; ideal ACT uses the lower enclosure of the frozen T*ln5 threshold.",
+    "Bounds are necessary, not sufficient or exact minimum budgets. PRICE/global constraints remain omitted, and the original gate plus exact-budget/finite-IEEE and softmax qualifications remain as in the parent protocol.",
+    "Any repair means the minimum of per-row necessary lower bounds; correcting all means their maximum, not a common realizable solution. No automatic budget increase is performed."
+  ],
+  "source": {
+    "bytes": 3886,
+    "sha256": "6aaeacc1ad765e2e0d1fe1eabed1f9d0cb72819ffc2e00f536d826aa49c27cb5"
+  },
+  "variable_factor_exact": {
+    "bytes": 326218,
+    "sha256": "c9ea00fbf6eb3bf808a5ef46a4448e8c1d209a89147b13f3fcff96e2f33d7a44"
+  }
+}

@@ -1,0 +1,19 @@
+# Fixed base / renewal belief organ
+
+This is one directly authored, finite binary-observation candidate. It is a disclosed architectural response to the completed dense64 failure analysis, with no parameter fitting, candidate sweep, or new task score consumed during construction. It is not a foundation model or a general RSI result.
+
+The original 24-state numeric base file is embedded byte for byte, with its original model and runtime identity. Its normalized posterior remains available through a separate base port. A new 128-state renewal branch models persistent episodes whose sign, reliability, and renewal clock can change together. The outer prior is exactly one half per branch. The whole organ has 152 joint states and archives 17,322 F32 words, including all 16,384 entries of the renewal transition matrix and all 168 original base words.
+
+`compiler.py` takes only the pinned original base bytes. It authors midpoint reliabilities `(17 + 2*j)/32`, clocks `2**(-m)`, uniform reset mass, and canonical sign readouts for `j,m=0..7`. No labels, histories, seeds, gradients, or optimization steps enter the compiler.
+
+`model.py` stores complete normalized log state for both branches plus their globally normalized evidence mass. The first observation has no preceding transition. A forecast or terminal readout is pure and does not advance the observation clock. The fast renewal recurrence is algebraically equivalent to the archived full transition; the independent oracle deliberately uses the full 152 by 152 Fraction matrix.
+
+The twelve semantic tests cover exact authored bytes and normalization, short-string full-matrix rational agreement, original base-port bitwise consistency, first-step semantics, model/runtime/clock rejection, archive and state corruption, and a real cold subprocess restore followed by continued observations. Additional admission regressions reject probability excess hidden by F64 summation and hostile NPY declarations before any array is constructed. These establish the stated finite checks, not task quality or a uniform floating-point error bound.
+
+The initial development admission used rounded F64 probability sums and allowed the independently demonstrated tiny-clock counterexample. Its v0 source and passing eight-test record are retained as superseded qualification. The current runtime checks the exact Fraction values of every stored reset, branch prior, transition column, rank-one relationship, and emission column. It validates all bounded archive members and every NPY shape, primitive dtype, order, and exact retained byte extent before creating arrays. No scientific sample was run before this correction.
+
+The new schema and runtime do not inherit previous K≤64 bank admission or 128-column HIA coverage. There is no native execution, production adoption, cell owner registration, multimodal output, or device operation claim in this package. Posterior state updates are not edits to gene weights.
+
+Run semantic qualification from the repository root with `python -B -m tools.hcsn.renewal_belief_20261231.qualify PATH`. Freeze requires its unchanged passing result. The separately frozen confirmation protocol determines whether any scientific task gate passes; failing candidates remain inactive.
+
+A second independent review found that a modified cursor-zero branch mass could be restored while retaining the fixed model identity. That v1 qualification and zero-score protocol are retained as superseded. The current state validator requires all three canonical genesis components at cursor zero. State restoration has a 65,536-byte limit, rejects duplicate fields at every JSON level, and checks exact outer and original-B log-list sizes before array conversion. For positive cursors, structural validation does not authenticate observation history; the owner journal remains responsible for that causal claim.

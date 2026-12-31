@@ -8,18 +8,22 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
-use crate::SparseCheckpoint;
+use crate::CellCheckpointV1;
+use crate::CellKernelV1;
 use crate::SparseTick;
 use crate::cell_journal::CellJournalPartitionV1;
 use crate::cell_owner::CellPartitionOwnerV1;
 use crate::cell_types::*;
-use crate::sparse_tick;
+
+#[path = "cell_journal_transition.rs"]
+mod transition;
+pub(crate) use transition::validate_commit;
 
 pub(crate) const MAX_FRAME_BYTES: usize = 131_072;
 
-pub(crate) fn encode_commit(
+pub(crate) fn encode_commit<K: CellKernelV1>(
     index: usize,
-    proposal: &CellStateProposalV1,
+    proposal: &CellStateProposalV1<K>,
     committed_at_micros: u64,
 ) -> Vec<u8> {
     let mut bytes = vec![0];
@@ -85,7 +89,10 @@ pub(crate) fn encode_commit(
     bytes
 }
 
-pub(crate) fn encode_admission(index: usize, admission: &CellInferenceAdmissionV1) -> Vec<u8> {
+pub(crate) fn encode_admission<K: CellKernelV1>(
+    index: usize,
+    admission: &CellInferenceAdmissionV1<K>,
+) -> Vec<u8> {
     // Old tag 2 remains readable with an unknown host measurement. Every new
     // admission uses tag 3, including None, so old binaries refuse new pending
     // batches instead of recovering them with omitted host queue cost.
@@ -101,7 +108,7 @@ pub(crate) fn encode_admission(index: usize, admission: &CellInferenceAdmissionV
             .snapshot
             .checkpoint
             .as_ref()
-            .map_or(Digest32::ZERO, SparseCheckpoint::digest),
+            .map_or(Digest32::ZERO, CellCheckpointV1::digest),
     ] {
         put_digest(&mut bytes, digest);
     }
@@ -150,8 +157,8 @@ pub(crate) fn encode_host_queue_age(
 
 /// Apply the same frozen model binding before append and during replay so an
 /// acknowledged admission cannot make its own journal unrecoverable.
-pub(crate) fn validate_admission_model(
-    definition: &CellDefinitionV1,
+pub(crate) fn validate_admission_model<K: CellKernelV1>(
+    definition: &CellDefinitionV1<K>,
     model_request: &NeuronModelRequestV1,
 ) -> Result<(), CellExecutionError> {
     let config = &definition.runtime;
@@ -177,10 +184,10 @@ pub(crate) fn encode_reset(index: usize, frontier: Digest32, epoch: u64) -> Vec<
     bytes
 }
 
-pub(crate) fn apply_record(
+pub(crate) fn apply_record<K: CellKernelV1>(
     bytes: &[u8],
-    specs: &[CellJournalPartitionV1],
-    owner: &mut CellPartitionOwnerV1,
+    specs: &[CellJournalPartitionV1<K>],
+    owner: &mut CellPartitionOwnerV1<K>,
 ) -> Result<(), CellExecutionError> {
     let mut read = Reader(bytes);
     let tag = read.byte()?;
@@ -215,7 +222,7 @@ pub(crate) fn apply_record(
                 != snapshot
                     .checkpoint
                     .as_ref()
-                    .map_or(Digest32::ZERO, SparseCheckpoint::digest)
+                    .map_or(Digest32::ZERO, CellCheckpointV1::digest)
         {
             return Err(CellExecutionError::JournalCorrupt);
         }
@@ -306,53 +313,6 @@ pub(crate) fn apply_record(
         truncated_input_bytes: read.usize()?,
     };
     read.finish()?;
-    let (checkpoint, _) = sparse_tick(&spec.definition.native, &tick, snapshot.checkpoint.as_ref())
-        .map_err(|_| CellExecutionError::JournalCorrupt)?;
-    if deadline_micros <= tick.monotonic_micros
-        || decided_at_micros < tick.monotonic_micros
-        || committed_at_micros < decided_at_micros
-        || deadline_exceeded != (committed_at_micros >= deadline_micros)
-        || tick.monotonic_micros == 0
-        || tick.scope_digest != spec.scope.digest()
-        || tick.body_digest != spec.definition.bundle_digest
-        || tick.input_digest != operation_digest
-        || semantic_request_digest.is_zero()
-        || bundle_digest != spec.definition.bundle_digest
-        || source_frontier != snapshot.source_frontier
-        || checkpoint_before
-            != snapshot
-                .checkpoint
-                .as_ref()
-                .map_or(Digest32::ZERO, SparseCheckpoint::digest)
-        || checkpoint_after != checkpoint.digest()
-        || model_output_digest.is_zero()
-        || cost.checkpoint_bytes != checkpoint.bounded_encoded_bytes() as u64
-        || cost
-            .consumed_input_bytes
-            .checked_add(cost.truncated_input_bytes)
-            .is_none_or(|total| total > spec.definition.max_input_bytes)
-        || policy.len() != spec.definition.candidates.len()
-        || policy
-            .iter()
-            .zip(&spec.definition.candidates)
-            .any(|(p, c)| {
-                p.candidate_id != c.candidate_id
-                    || (c.kind == CellCandidateKindV1::Abstain && !p.allowed)
-                    || (!p.allowed && p.probability_ppm != 0)
-            })
-        || policy
-            .iter()
-            .filter(|p| p.probability_ppm == 1_000_000 && p.candidate_id == selected_candidate)
-            .count()
-            != 1
-        || policy
-            .iter()
-            .map(|p| u64::from(p.probability_ppm))
-            .sum::<u64>()
-            != 1_000_000
-    {
-        return Err(CellExecutionError::JournalCorrupt);
-    }
     let abstain_candidate = spec
         .definition
         .candidates
@@ -361,9 +321,6 @@ pub(crate) fn apply_record(
         .ok_or(CellExecutionError::JournalCorrupt)?
         .candidate_id
         .clone();
-    if deadline_exceeded && selected_candidate != abstain_candidate {
-        return Err(CellExecutionError::JournalCorrupt);
-    }
     let receipt = CellDecisionReceiptV1 {
         operation_id,
         operation_digest,
@@ -386,6 +343,16 @@ pub(crate) fn apply_record(
         cost,
         authority: AuthorityPosture::DENY_ALL,
     };
+    let checkpoint = validate_commit(
+        spec,
+        &snapshot,
+        &tick,
+        &receipt,
+        deadline_micros,
+        decided_at_micros,
+        committed_at_micros,
+    )
+    .map_err(|_| CellExecutionError::JournalCorrupt)?;
     owner.commit(
         CellStateProposalV1 {
             snapshot,
@@ -402,23 +369,23 @@ pub(crate) fn apply_record(
     Ok(())
 }
 
-fn put_u64(bytes: &mut Vec<u8>, number: u64) {
+pub(crate) fn put_u64(bytes: &mut Vec<u8>, number: u64) {
     bytes.extend_from_slice(&number.to_be_bytes());
 }
 
-fn put_digest(bytes: &mut Vec<u8>, digest: Digest32) {
+pub(crate) fn put_digest(bytes: &mut Vec<u8>, digest: Digest32) {
     bytes.extend_from_slice(digest.as_array());
 }
 
-fn put_id(bytes: &mut Vec<u8>, id: &StableId) {
+pub(crate) fn put_id(bytes: &mut Vec<u8>, id: &StableId) {
     put_u64(bytes, id.as_str().len() as u64);
     bytes.extend_from_slice(id.as_str().as_bytes());
 }
 
-struct Reader<'a>(&'a [u8]);
+pub(crate) struct Reader<'a>(pub(crate) &'a [u8]);
 
 impl Reader<'_> {
-    fn take<const N: usize>(&mut self) -> Result<[u8; N], CellExecutionError> {
+    pub(crate) fn take<const N: usize>(&mut self) -> Result<[u8; N], CellExecutionError> {
         if self.0.len() < N {
             return Err(CellExecutionError::JournalCorrupt);
         }
@@ -428,15 +395,15 @@ impl Reader<'_> {
             .map_err(|_| CellExecutionError::JournalCorrupt)
     }
 
-    fn byte(&mut self) -> Result<u8, CellExecutionError> {
+    pub(crate) fn byte(&mut self) -> Result<u8, CellExecutionError> {
         Ok(self.take::<1>()?[0])
     }
 
-    fn u64(&mut self) -> Result<u64, CellExecutionError> {
+    pub(crate) fn u64(&mut self) -> Result<u64, CellExecutionError> {
         Ok(u64::from_be_bytes(self.take()?))
     }
 
-    fn usize(&mut self) -> Result<usize, CellExecutionError> {
+    pub(crate) fn usize(&mut self) -> Result<usize, CellExecutionError> {
         usize::try_from(self.u64()?).map_err(|_| CellExecutionError::JournalCorrupt)
     }
 
@@ -448,7 +415,7 @@ impl Reader<'_> {
         Ok(value as u32)
     }
 
-    fn count(&mut self, bound: usize) -> Result<usize, CellExecutionError> {
+    pub(crate) fn count(&mut self, bound: usize) -> Result<usize, CellExecutionError> {
         let n = self.usize()?;
         if n > bound {
             return Err(CellExecutionError::JournalCorrupt);
@@ -456,7 +423,7 @@ impl Reader<'_> {
         Ok(n)
     }
 
-    fn digest(&mut self) -> Result<Digest32, CellExecutionError> {
+    pub(crate) fn digest(&mut self) -> Result<Digest32, CellExecutionError> {
         Ok(Digest32::from_array(self.take()?))
     }
 
@@ -468,7 +435,7 @@ impl Reader<'_> {
         }
     }
 
-    fn id(&mut self) -> Result<StableId, CellExecutionError> {
+    pub(crate) fn id(&mut self) -> Result<StableId, CellExecutionError> {
         let n = self.count(/*bound*/ 1024)?;
         if self.0.len() < n {
             return Err(CellExecutionError::JournalCorrupt);
@@ -490,7 +457,7 @@ impl Reader<'_> {
             .collect()
     }
 
-    fn finish(self) -> Result<(), CellExecutionError> {
+    pub(crate) fn finish(self) -> Result<(), CellExecutionError> {
         if self.0.is_empty() {
             Ok(())
         } else {

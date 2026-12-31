@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.hcsn.ctmc-first-passage-bound.theory.v1",
+  "stage": "pure_proof_no_scientific_execution",
+  "new_scientific_executions": 0,
+  "new_grid_runs": 0,
+  "new_reference_calls": 0,
+  "frozen_panel_result_commit": "ba65f02cbb486286772e24f98bc7031063977e1c",
+  "frozen_panel_science_commit": "91a95f434195d249c56f75e8a0da54df0572452d",
+  "positive_scope": [
+    "Half-line birth-death first-hit Laplace root, for Re(s)>0 and positive rates",
+    "Absolute-inversion bound uniform in 0<=t<=T for fixed positive initial/reset anchors",
+    "Explicit discrete and Brownian high-frequency tails",
+    "Positive subprobability renewal propagation and direct mean-count transform",
+    "Finite upper-killing error as one half-line CTMC future-value budget"
+  ],
+  "closed_counterexample": {
+    "claim_refuted": "The original 0.02 coarse / 0.01 fine gates hold for every positive starting state and every time beginning at zero",
+    "mu": "0",
+    "initial": "x=delta",
+    "time": "3*delta^2/(100*D)",
+    "condition": "time<h",
+    "strict_error_lower_bound": "3887/160000",
+    "applies_to": "Both half-line CTMC and original finite upper-failure CTMC",
+    "current_times": {
+      "coarse": "3/2048",
+      "fine": "3/8192"
+    },
+    "original_36_points_unchanged": true
+  },
+  "open_obligations": [
+    "Numerically effective low-frequency interval enclosure and full cost",
+    "Precisely declared positive x domain or initial-distribution boundary mass contract",
+    "Uniform numerical evaluation contract beyond the saved time tables",
+    "Analytic boundary-layer / internal-CTMC positive hybrid implementation and error",
+    "Age/history approximation, parameter/state gradients and online coupling"
+  ],
+  "independent_review_scope": {
+    "theta_interface": "Pure short-form checks of half-line root, vertical-line inverse factor, both high-frequency tails, and the analytic boundary-layer K0/Kbeta signs and two-mode interface equation. No numerical execution; hybrid statement restricted to that mixed process, fixed legal anchors/mode and separate upper failure.",
+    "root": "Completed full static review of THEORY_ZH.md at eb8c9cf2433fe8215f0ed5b1c7bf38005a231356 within its declared scope; independent review published at f51ea3a1647c65c5e98db6de00784f14e757a8ac.",
+    "entire_document": "Full root static review completed; ROOT_STATIC_REVIEW_ZH.md records the result. No low-frequency numerical qualification or new scientific execution follows from this review."
+  }
+}

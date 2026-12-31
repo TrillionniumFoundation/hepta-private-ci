@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.hcsn.r14.source-model-qualification-static-review.v1",
+  "reviewer": "/root/source_model",
+  "review_type": "Full source reading only",
+  "scientific_source_commit": "28e6a28054dbdcdb446c5d527f0d41247f6f9549",
+  "wrapper_commit": "fe71fe29af4c35885ae7feca111169d841158c6f",
+  "read_files": [
+    "qualify.py",
+    "algebra_controls.py",
+    "QUALIFICATION_PROTOCOL_ZH.md",
+    "SCIENCE_SOURCE_MANIFEST.json",
+    "run_isolated.py",
+    "build_payload.py",
+    "RESOURCE_CONTRACT_ZH.md",
+    "EXECUTION_SOURCE_MANIFEST.json"
+  ],
+  "source_identity_scope": "Exact text read from fixed Git commits. Listed SHA256 values are those bound by the frozen manifests; this review did not rerun source hashes, AST, imports, controls or science.",
+  "listed_sha256": {
+    "qualify_py": "dc52b86e88908ba77d861ca447ab9648764c357215f6ac6540a54ad78abc2b3e",
+    "algebra_controls_py": "dc679f4066788bf16a3609b5c39af8b0095ed297210200af760151a96c625868",
+    "run_isolated_py": "58cc040e44ec2c13a7f7f8f7645b595820c2d5bbada335f84ead4e5afd7c7a18"
+  },
+  "checks": [
+    {
+      "id": "independent_dense_polynomial_controls",
+      "finding": "The independent path forms full Fraction polynomial products, while core._rhs assembles output orders. Both fixed H=192/W=2 and H=217/W=3 panels cover all orders 0..64, width-normalized residuals and nearest-even coefficients. Counts 1820 RHS, 1820 residual, 896 normalization and six signed ties agree with loops. Extra 162360 product slots are separate from model slots."
+    },
+    {
+      "id": "registered_model_counts",
+      "finding": "One constant-field preparation and one financial preparation feed exactly three constant solves and one financial solve. Controls inspect 42 coefficients directly without CORE.query; duplicate solve rejection requires unchanged scientific counts. Four saved R11 comparisons only test interval compatibility."
+    },
+    {
+      "id": "count_identities",
+      "finding": "Dynamic kernel, readout and query identities are tied to journal records and actual editor counters. Total moment queries equal root_queries plus ten decoded c queries. Four constructed runs require 64,64,64,157 steps; fixed model product slots remain 21716874."
+    },
+    {
+      "id": "thirteen_gates",
+      "finding": "The exact CHECK_NAMES namespace and all true values are required, alongside status computed and no recorded failures. Source/input postflight, journal/output budget and the scientific 300-second gate participate in final acceptance."
+    },
+    {
+      "id": "actual_field_admission",
+      "finding": "Thirty output fields require editor acceptance. Any overall qualification failure clears all global field admission while retaining original edit-stage and per-field statuses. runtime_adopted remains false. Wrapper separately reads each actual field and compares byte hex, SHA, size and qualification flags."
+    },
+    {
+      "id": "prefix_and_journal",
+      "finding": "Result rows and scientific prefixes are retained in owned structures; journal appends flush/fsync, rotate within nine parts and preserve complete records. Atomic output reserves include the pending copy. Ordinary exception paths attempt prefix, journal, postflight and artifact preservation. A hard kill may retain only prior durable prefixes."
+    },
+    {
+      "id": "source_input_binding",
+      "finding": "Bootstrap binds complete ordinary-input pins and source contents. Wrapper pins the science manifest, execution manifest and all scientific files before the gate and after execution. The scientific qualifier independently checks its five sources and four fixed input identities."
+    },
+    {
+      "id": "actual_resource_gate",
+      "finding": "Worker waits for one G byte after matching parent identity and source/resource records. Actual parent AS 256 MiB, worker AS 768 MiB, CPU limits and shared CPU affinity are read back. The stated 1 GiB sum covers only the two owned processes, not the whole platform."
+    },
+    {
+      "id": "parent_death_and_identity",
+      "finding": "Worker sets SIGTERM default and unblocks it, installs and reads PDEATHSIG, then checks the parent race. Parent cleanup targets only its matching session leader. Popen attempted, returned, call-entered, unknown and reaped remain distinct, with no unknown launch declared reaped."
+    },
+    {
+      "id": "time_and_artifacts",
+      "finding": "Original entry origin is inherited and the remaining alarm is shortened rather than reset. Science 300 s, worker 360 s and entry 420 s are distinct. Full ZIP_STORED member SHA/length readback and the final receipt gate actual admission; exit code alone is insufficient. Existing identities are rejected for replay."
+    },
+    {
+      "id": "scientific_scope",
+      "finding": "This is a static qualification/lifecycle review for fixed long-term rate/Fano targets and actual parameter fields. It does not establish new ODE results, runtime deployment, model training, semantic editing or resolution of any operator UNKNOWN."
+    }
+  ],
+  "conclusion": "No mathematical or qualification/lifecycle wiring blocker found in the stated frozen-source scope.",
+  "new_executions": {
+    "imports": 0,
+    "ast": 0,
+    "algebra_controls": 0,
+    "ode_solves": 0,
+    "model_queries": 0,
+    "scientific_runs": 0,
+    "provider_operations": 0
+  },
+  "history_notice": "This review does not change the terminal status of any prior cloud execution. Any UNKNOWN remains subject to its original recovery and evidence."
+}

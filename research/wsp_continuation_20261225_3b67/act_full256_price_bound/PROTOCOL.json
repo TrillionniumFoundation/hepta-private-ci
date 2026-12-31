@@ -1,0 +1,278 @@
+{
+  "algorithm": {
+    "M": "M_ij=s_i*s_j*(det*G_ACT_ij-cross_i^T*Z_j)/det",
+    "RHS": 42,
+    "RHS_order": "40 primitive ACT cross-Gram columns; historical_parent_base displacement; prospective_child_merged displacement",
+    "inherited_Gram": "reuse source-bound original Gram independently rebuilt by pinned root audit; no new rank or full-Gram reconstruction",
+    "integer_adjugate_backsub": "Z=det(G)*G^-1*n, actual solution Z/(det*scale)",
+    "integer_price_dimension": 32,
+    "one_exact_integer_Bareiss_elimination": true,
+    "original_intercept": "saved rounded NOOP base-logit difference",
+    "sufficient_feasibility_or_joint_optimum": false
+  },
+  "cost_upper_bounds": {
+    "Bareiss_integer_updates": 31248,
+    "Bareiss_pivot_steps": 31,
+    "M_rows": 40,
+    "M_symmetry_pairs": 780,
+    "exact_PRICE_eliminations": 1,
+    "exact_RHS_residual_rows": 1344,
+    "integer_backsub_divisions": 1344,
+    "original_coordinate_PRICE_residuals": 64,
+    "outward_sqrt_intervals": 248,
+    "projected_reference_centers": 2,
+    "saved_affine_identity_rows": 72,
+    "single_row_necessary_bounds": 240,
+    "task_summaries": 6
+  },
+  "excluded_work": {
+    "BP": 0,
+    "F32_reconstruction": 0,
+    "LP": 0,
+    "QP": 0,
+    "active_face": 0,
+    "candidate_directions": 0,
+    "decoder": 0,
+    "encoder": 0,
+    "head": 0,
+    "machine_norm_gate": 0,
+    "native": 0,
+    "new_labels": 0,
+    "weight_or_live_changes": 0
+  },
+  "external_execution_contract": {
+    "CPU_quota_percent": 100,
+    "MemoryMax_bytes": 536870912,
+    "environment": "existing standard library only; record actual Python and resource readback; no installation or numerical backend search",
+    "executable": "/usr/bin/python3",
+    "flags": [
+      "-I",
+      "-S"
+    ],
+    "host": "rog",
+    "nice": 19,
+    "no_automatic_retry": true,
+    "timeout_seconds": 150
+  },
+  "failure_policy": "Preserve first failure and bounded partial artifacts. No extra key, solver, resource increase, input replacement, threshold change or continuation under this protocol. Resource readback is not independent kernel/cgroup enforcement proof.",
+  "fixed_targets": {
+    "ACT_rows": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "PRICE_rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "both_outer_intervals": "ACT0 [theta_low,10T], ESC1 [-10T,0]; ESC strict",
+    "classification_semantics": "single-row squared lower bound greater than old radius, or exact equality with forbidden strict upper endpoint; otherwise not_excluded_by_this_necessary_bound",
+    "infinite_endpoints": "None, never arithmetic with infinity",
+    "labels_and_decisions": "only existing exposed NOOP actual raw_action/recommendation/target; PRICE is not ACT-labelled",
+    "raw_intervals": "ACT0 [0,+inf), ESC1 (-inf,0] for closed lower bound; original ESC strict",
+    "reference_order": [
+      "historical_parent_base",
+      "prospective_child_merged"
+    ],
+    "tasks": [
+      "raw_only",
+      "ideal_v2_only",
+      "raw_and_ideal_v2"
+    ],
+    "v2_outer_intervals": "ACT0 [theta_low,10T], ESC1 [-10T,theta_high]; original ESC strictly below outer upper"
+  },
+  "inputs": {
+    "anchors": {
+      "file": "ANCHORS.private.json",
+      "format": "json",
+      "identity": {
+        "bytes": 8451339,
+        "sha256": "badd1aff738670155b7cd15f1cbd8fc23b50e074d81430b6278edbbff50ecc05"
+      }
+    },
+    "noop_result": {
+      "file": "NOOP_RESULT.json",
+      "format": "json",
+      "identity": {
+        "bytes": 159131,
+        "sha256": "7ae7e1cb247539b166968c35ba770d07ffb75ceaa86234dd8e40154dfaf56d1b"
+      }
+    },
+    "phase_a_protocol": {
+      "file": "phase_a_PROTOCOL.json",
+      "format": "json",
+      "identity": {
+        "bytes": 6737,
+        "sha256": "b082e32c5284594bcbc853cf8994f158a6b15bf08a04f16a33959c1dbf025a14"
+      }
+    },
+    "phase_a_result": {
+      "file": "phase_a_RESULT.json",
+      "format": "json",
+      "identity": {
+        "bytes": 163835,
+        "sha256": "7078ab5bfec28455d329f8e6cde3db62d9f7bc58c87b0bea330531c9163ea356"
+      }
+    },
+    "phase_a_source": {
+      "file": "phase_a_SOURCE.py",
+      "format": "source_identity_only",
+      "identity": {
+        "bytes": 21071,
+        "sha256": "7f8b0fa1af365a846ec7e7666d3abb6e4fd7a7c04b0eafa9d50bbfe568197934"
+      }
+    },
+    "root_audit_protocol": {
+      "file": "ROOT_AUDIT_PROTOCOL.json",
+      "format": "json",
+      "identity": {
+        "bytes": 2659,
+        "sha256": "5a6266ea8b715e3240854335d43d8f56ee129f943bac04a1500fe35ab5bd5bdc"
+      }
+    },
+    "root_audit_result": {
+      "file": "ROOT_AUDIT_RESULT.json",
+      "format": "json",
+      "identity": {
+        "bytes": 4944,
+        "sha256": "4d184d1a8d068ff39eac2260d9e57ffbf8b6b1cd8fa329fc6a33c17dd624af6f"
+      }
+    },
+    "root_audit_source": {
+      "file": "ROOT_AUDIT.py",
+      "format": "source_identity_only",
+      "identity": {
+        "bytes": 13617,
+        "sha256": "8b36bb53d114a91025ed0573ed01898a5fcba4392b7d61abf77654ae2dcbaa2e"
+      }
+    },
+    "structure": {
+      "file": "STRUCTURE.private.json",
+      "format": "json",
+      "identity": {
+        "bytes": 1089530,
+        "sha256": "93c35b6648357c23de1954701860d2ec8221f6573288c36cd186804bc1cfc5ae"
+      }
+    }
+  },
+  "interpretation": {
+    "PRICE_scope": "ACT-branch ideal responses on32 saved PRICE inputs",
+    "no_new_quality_or_generalization": true,
+    "old_budget": "two inherited ideal layer budgets separately; not all original machine-gate factors",
+    "original_three_anchors_not_modified_or_used_as_necessary_lower_bound": true,
+    "real_full256_family": true,
+    "single_row_closed_minimum_not_joint_minimum": true,
+    "theta_scope": "frozen ideal5/6 and binary64-literal threshold enclosure, not actual libm/softmax proof"
+  },
+  "max_scientific_runs": 1,
+  "old_ideal_limit": {
+    "denominator": "1152921504606846976",
+    "numerator": "5764607523034235"
+  },
+  "operation_key": "wsp25-3b67-act-full256-price-lower-v1",
+  "output_contract": {
+    "completed": "all predeclared algebra plus nine original inputs and source/proof/protocol verified before and after, no failure",
+    "durable_progress": [
+      "each completed Bareiss pivot",
+      "each solved RHS",
+      "each complete M row",
+      "each center",
+      "each completed bound row",
+      "each task summary"
+    ],
+    "partial": "preserve already saved lines and files; attempt current augmented matrix on controlled failure; no fabricated RESULT on hard kill",
+    "scientific_number_encoding": "Fraction numerator/denominator decimal strings; retain original UTF-8 JSON bytes, no JavaScript-number roundtrip"
+  },
+  "purpose": "Exact PRICE projection, all40 Schur rows and two reference centers; necessary budget bounds only, no numerical optimization or parameter candidate.",
+  "resources": {
+    "CPU_hard_seconds": 110,
+    "CPU_soft_seconds": 90,
+    "address_space_bytes": 536870912,
+    "affinity_count": 1,
+    "alarm_seconds": 140,
+    "nice": 19,
+    "per_artifact_bytes": 16777216,
+    "total_artifact_bytes": 67108864,
+    "work_CPU_seconds": 75,
+    "work_wall_seconds": 100
+  },
+  "schema": "hepta-act-full256-price-lower-protocol-v1",
+  "source_files": {
+    "PROOF.zh.md": {
+      "bytes": 6847,
+      "sha256": "56818c8936244ac86c9f031041c4f04b5743240bcf41574cec612554f0b1ce93"
+    },
+    "SOURCE.py": {
+      "bytes": 37032,
+      "sha256": "b9c209e13bf41ac0079d7375fb333b6ea6abd5f7ae89c77c0e074da80872200c"
+    }
+  },
+  "status": "frozen_for_root_static_review_before_one_scientific_run"
+}

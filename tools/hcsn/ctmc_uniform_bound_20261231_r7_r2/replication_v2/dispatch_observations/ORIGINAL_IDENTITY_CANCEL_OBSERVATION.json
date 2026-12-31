@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.hcsn.r7r2.original-identity-cancel-observation.v1",
+  "request_id": "hcsn-ctmc-uniform-r7r2-20261231-v2-durable",
+  "host": "rog",
+  "job_id": "1a2cce7d20f-13a23-5096",
+  "cancel_request": {
+    "host": "rog",
+    "job_id": "1a2cce7d20f-13a23-5096",
+    "grace_seconds": 5
+  },
+  "cancel_response_raw_text": "{\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"job_id\": \"1a2cce7d20f-13a23-5096\",\n  \"outcome\": \"unknown\",\n  \"reconcile_via\": \"process_status\",\n  \"result\": \"cancel_unknown\",\n  \"status_authoritative\": false,\n  \"termination_confirmed\": false\n}",
+  "post_cancel_original_status_raw_text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 405, in <module>\n    _bound_job = private_job_directory(_original_query[\"job_dir\"])\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a2cce7d20f-13a23-5096'",
+  "conclusion": "The dedicated original-job cancellation returned cancel_unknown and termination_confirmed=false. The following original process_status still failed on its absent private job directory. No authoritative no-launch, termination or cleanup evidence was obtained. Retain UNKNOWN; do not dispatch another science identity.",
+  "status_authoritative": false,
+  "termination_confirmed": false,
+  "new_science_dispatches": 0
+}

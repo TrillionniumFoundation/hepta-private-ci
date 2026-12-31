@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.residual-hcsn-replay-protocol.v1",
+  "actor_source_freeze_sha256": "ce32827499f1746f76454a47d4d744e8b2be0c9e4e91c7b2c266d8cd8be90575",
+  "actor_protocol_sha256": "3b500b7edc774485cf5cd5aeba456d1ea94327577c9099332c7ffa0fe18cdd9c",
+  "selection": "All four seeds, all 36 heldout contexts plus the declared known regression, both raw and refined continuous policies; include every policy regardless of residual gate outcome",
+  "expected_policies": 296,
+  "upstream_commit": "1466940fc26191200410096cf40a2a9f9c02e963",
+  "upstream_sha256": {"model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3", "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"},
+  "service": {"drive_pre": 0.825, "time_pre": 0.0, "dt_min_per_service": 0.05, "dt_max_per_service": 0.8, "initial_boundary": 0.25, "initial_ready": "4/9", "dtype": "float64"},
+  "autograd": {"seed": 291201, "context": "known regression B=1,delta=.35,cost=.15", "methods": ["raw", "refined"], "directions": ["toward complete idle", "toward all-early coordinate zero", "toward wait then target", "toward early .1 each then late .6 in cyclic off-target coordinate"], "finite_difference": "second-order one-sided along feasible segment", "step": 0.00002, "derivative_scope": "actual Torch flow plus implicit NDU first-derivative weights from independently solved roots; finite difference re-solves full actual U/Z"},
+  "thresholds": {"output_error": 2e-12, "value_error": 5e-11, "z_error": 5e-11, "full_gradient_error": 1e-9, "directional_finite_difference_error": 2e-7, "actor_policy_reconstruction_error": 5e-13},
+  "training_steps": 0,
+  "actor_parameters_updated": 0,
+  "resources": {"cpu_threads": 1, "memory_bytes": 2147483648, "timeout_seconds": 120, "gpu": false},
+  "failure_policy": "Retain all raw policies, unsuccessful refinement outcomes and replay failures. No retraining, context selection, direction selection or threshold changes after results.",
+  "limits": "Deployment wiring check for the fixed four-process service model; observed F64 verification records, no uniform roundoff bound or natural-media claim. Exact input artifact hashes are fixed in the transport manifest before execution."
+}

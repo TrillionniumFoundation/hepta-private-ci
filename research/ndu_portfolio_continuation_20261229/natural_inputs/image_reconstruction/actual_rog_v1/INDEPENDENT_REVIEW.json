@@ -1,0 +1,750 @@
+{
+  "all_11_scientific_and_provenance_sources_pinned": true,
+  "arms": {
+    "hcsn_state": {
+      "arm_elapsed_seconds": 3.02046273799715,
+      "intervention_effects": {
+        "swap_rule": "cyclic shift by one over all 256 test states, fixed before results",
+        "swap_vs_donor_reconstruction_max_abs_error": 0.0,
+        "swapped_output_max_abs_change": 0.6824314594268799,
+        "zero_output_max_abs_change": 0.7018568515777588
+      },
+      "parameters": {
+        "active_parameters": 66480,
+        "allocated_parameters": 68592,
+        "cost_scope": "Executed dense forward matrix products only; excludes nonlinearities, scan, backward, evaluation and runtime overhead",
+        "dense_forward_macs_per_image": 312832,
+        "inactive_terminal_gate_out_forward_macs_per_image": 57344,
+        "tensors": [
+          {
+            "name": "stem.input_projection.weight",
+            "parameters": 896,
+            "trainable": true
+          },
+          {
+            "name": "stem.input_projection.bias",
+            "parameters": 32,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.drive.weight",
+            "parameters": 1024,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.drive.bias",
+            "parameters": 32,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.time.weight",
+            "parameters": 1024,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.time.bias",
+            "parameters": 32,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.gate.weight",
+            "parameters": 1024,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.gate.bias",
+            "parameters": 32,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.out.weight",
+            "parameters": 1024,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.out.bias",
+            "parameters": 32,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.1.drive.weight",
+            "parameters": 1024,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.1.drive.bias",
+            "parameters": 32,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.1.time.weight",
+            "parameters": 1024,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.1.time.bias",
+            "parameters": 32,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.1.gate.weight",
+            "parameters": 1024,
+            "trainable": false
+          },
+          {
+            "name": "stem.blocks.1.gate.bias",
+            "parameters": 32,
+            "trainable": false
+          },
+          {
+            "name": "stem.blocks.1.out.weight",
+            "parameters": 1024,
+            "trainable": false
+          },
+          {
+            "name": "stem.blocks.1.out.bias",
+            "parameters": 32,
+            "trainable": false
+          },
+          {
+            "name": "decoder.0.weight",
+            "parameters": 8192,
+            "trainable": true
+          },
+          {
+            "name": "decoder.0.bias",
+            "parameters": 64,
+            "trainable": true
+          },
+          {
+            "name": "decoder.2.weight",
+            "parameters": 50176,
+            "trainable": true
+          },
+          {
+            "name": "decoder.2.bias",
+            "parameters": 784,
+            "trainable": true
+          }
+        ]
+      },
+      "qualification": {
+        "active_gradient_receipt": {
+          "inactive_with_gradient": [],
+          "missing_or_nonfinite_active": [],
+          "passed": true,
+          "squared_l2_by_group": {
+            "input_encoder": 0.0015226299843317187,
+            "output_decoder": 0.00011837980307343096,
+            "recurrent_or_mlp_body": 0.00033699404185880805
+          }
+        },
+        "actual_state_detached": false,
+        "actual_state_gradient_squared_l2": [
+          4.9404858159362665e-06,
+          4.515807510209719e-06,
+          3.530666458577225e-06,
+          4.601601720291151e-06
+        ],
+        "actual_state_shapes": [
+          [
+            8,
+            32
+          ],
+          [
+            8,
+            32
+          ],
+          [
+            8,
+            32
+          ],
+          [
+            8,
+            32
+          ]
+        ],
+        "checkpoint_sha256": "d15731bcec16ef98f802b2a0f996966b5b7064917d1a5113c723ac5710c73185",
+        "configuration_sha256": "15e1ea37abf65fdcc5bbb32b3e5d9a0fcb989b5845bf4f97e950f5932520c6d9",
+        "diagnostics": {
+          "independent_reload_max_abs_error": 0.0,
+          "state_only_decode_max_abs_error": 0.0,
+          "swap_matches_donor_output_max_abs_error": 0.0,
+          "swapped_state_output_max_abs_change": 0.606009840965271,
+          "vertical_flip_output_max_abs_change": 0.646396279335022,
+          "vertical_flip_state_max_abs_change": 0.6113722324371338,
+          "zero_state_across_input_output_spread": 0.0,
+          "zero_state_output_max_abs_change": 0.7022136449813843
+        },
+        "elapsed_seconds": 0.17042715699790278,
+        "encoded_intermediate_gradient_squared_l2": 2.253130521785976e-05,
+        "gates": {
+          "active_gradients": true,
+          "actual_input_intervention": true,
+          "finite_intermediate_derivatives": true,
+          "inactive_parameters_unchanged": true,
+          "independent_reload": true,
+          "nonzero_intermediate_derivatives": true,
+          "selected_checkpoint_trained": true,
+          "state_only_decoder": true,
+          "swap_intervention": true,
+          "zero_intervention": true
+        },
+        "input_gradient_squared_l2": 1.418464143571231e-05,
+        "input_split": "first eight frozen training examples; no configuration selection",
+        "input_tensor_sha256": "20e836e67f92fd045b38fb9358c5be43769da039703cefe43102a32b6c4750f7",
+        "kind": "hcsn_state",
+        "limitations": [
+          "Functional checkpoint and state-path qualification; not a semantic or cross-modal quality result.",
+          "Zero, swap and vertical flip are diagnostic interventions; not replacement training data."
+        ],
+        "mse": 0.06045735627412796,
+        "passed": true,
+        "raw_pixel_target_detached_for_input_derivative": true,
+        "reference_sha256": "fe6c4f80b5b2203a45f909bb17cc1a6aec00539103b657edd3ab3a90ea08b8ab",
+        "schema": "hepta.real-image-state-qualification.v1",
+        "subset_sha256": "db5c13d3e8b857dce0afca031f3d981497070391b4dc88077aabc9f363189a84",
+        "torch": "2.9.1+cpu",
+        "trained_parameter_changes": {
+          "active_squared_l2_by_group": {
+            "input_encoder": 1.0969554306126945,
+            "output_decoder": 86.86558184728031,
+            "recurrent_or_mlp_body": 7.939935940725831
+          },
+          "all_active_groups_updated": true,
+          "inactive_squared_l2_by_tensor": {
+            "stem.blocks.1.gate.bias": 0.0,
+            "stem.blocks.1.gate.weight": 0.0,
+            "stem.blocks.1.out.bias": 0.0,
+            "stem.blocks.1.out.weight": 0.0
+          },
+          "inactive_unchanged": true
+        }
+      },
+      "selected_step": 100,
+      "test": {
+        "cyclic_swapped_state": {
+          "images": 256,
+          "mae": 0.2522577149666269,
+          "mse": 0.09983931666273507,
+          "per_class": {
+            "0": {
+              "count": 22,
+              "mse": 0.07594745637564769
+            },
+            "1": {
+              "count": 20,
+              "mse": 0.10747455587109425
+            },
+            "2": {
+              "count": 32,
+              "mse": 0.10312050971649511
+            },
+            "3": {
+              "count": 20,
+              "mse": 0.09244005601208798
+            },
+            "4": {
+              "count": 23,
+              "mse": 0.10934217504894128
+            },
+            "5": {
+              "count": 41,
+              "mse": 0.09839548608564444
+            },
+            "6": {
+              "count": 22,
+              "mse": 0.09029665824205382
+            },
+            "7": {
+              "count": 25,
+              "mse": 0.08395543286752832
+            },
+            "8": {
+              "count": 26,
+              "mse": 0.10952041738162835
+            },
+            "9": {
+              "count": 25,
+              "mse": 0.12431377464926548
+            }
+          },
+          "per_image_p90_mse": 0.17082374990521287,
+          "pixels": 200704,
+          "psnr_from_global_mse_db": 10.00698400123781
+        },
+        "normal": {
+          "images": 256,
+          "mae": 0.20492196635808685,
+          "mse": 0.06473535679038946,
+          "per_class": {
+            "0": {
+              "count": 22,
+              "mse": 0.04747876423195045
+            },
+            "1": {
+              "count": 20,
+              "mse": 0.06567332432930932
+            },
+            "2": {
+              "count": 32,
+              "mse": 0.0667243833657157
+            },
+            "3": {
+              "count": 20,
+              "mse": 0.05393938039009483
+            },
+            "4": {
+              "count": 23,
+              "mse": 0.06254439974377839
+            },
+            "5": {
+              "count": 41,
+              "mse": 0.06091210226912087
+            },
+            "6": {
+              "count": 22,
+              "mse": 0.0508326155953512
+            },
+            "7": {
+              "count": 25,
+              "mse": 0.046390608832903295
+            },
+            "8": {
+              "count": 26,
+              "mse": 0.09900309782303746
+            },
+            "9": {
+              "count": 25,
+              "mse": 0.08848813874742659
+            }
+          },
+          "per_image_p90_mse": 0.10833949324247619,
+          "pixels": 200704,
+          "psnr_from_global_mse_db": 11.88858454031823
+        },
+        "zero_state": {
+          "images": 256,
+          "mae": 0.4013881832911373,
+          "mse": 0.19221541693188776,
+          "per_class": {
+            "0": {
+              "count": 22,
+              "mse": 0.16459689945919062
+            },
+            "1": {
+              "count": 20,
+              "mse": 0.2237743870896786
+            },
+            "2": {
+              "count": 32,
+              "mse": 0.1669122546766182
+            },
+            "3": {
+              "count": 20,
+              "mse": 0.2039625857308125
+            },
+            "4": {
+              "count": 23,
+              "mse": 0.178027396691292
+            },
+            "5": {
+              "count": 41,
+              "mse": 0.21953092187140294
+            },
+            "6": {
+              "count": 22,
+              "mse": 0.16708742328620252
+            },
+            "7": {
+              "count": 25,
+              "mse": 0.22019862804513404
+            },
+            "8": {
+              "count": 26,
+              "mse": 0.1713487536038081
+            },
+            "9": {
+              "count": 25,
+              "mse": 0.1983491525059366
+            }
+          },
+          "per_image_p90_mse": 0.2310097816215264,
+          "pixels": 200704,
+          "psnr_from_global_mse_db": 7.162117820164401
+        }
+      },
+      "train_and_validation_seconds": 1.9631394239986548
+    },
+    "mlp": {
+      "arm_elapsed_seconds": 0.08894161700300174,
+      "intervention_effects": {
+        "swap_rule": "cyclic shift by one over all 256 test states, fixed before results",
+        "swap_vs_donor_reconstruction_max_abs_error": 0.0,
+        "swapped_output_max_abs_change": 0.5407674908638,
+        "zero_output_max_abs_change": 0.4717922508716583
+      },
+      "parameters": {
+        "active_parameters": 66835,
+        "allocated_parameters": 66835,
+        "cost_scope": "Executed dense forward matrix products only; excludes nonlinearities, scan, backward, evaluation and runtime overhead",
+        "dense_forward_macs_per_image": 65969,
+        "inactive_terminal_gate_out_forward_macs_per_image": 0,
+        "tensors": [
+          {
+            "name": "encoder.weight",
+            "parameters": 32144,
+            "trainable": true
+          },
+          {
+            "name": "encoder.bias",
+            "parameters": 41,
+            "trainable": true
+          },
+          {
+            "name": "body.weight",
+            "parameters": 1681,
+            "trainable": true
+          },
+          {
+            "name": "body.bias",
+            "parameters": 41,
+            "trainable": true
+          },
+          {
+            "name": "decoder.weight",
+            "parameters": 32144,
+            "trainable": true
+          },
+          {
+            "name": "decoder.bias",
+            "parameters": 784,
+            "trainable": true
+          }
+        ]
+      },
+      "qualification": {
+        "active_gradient_receipt": {
+          "inactive_with_gradient": [],
+          "missing_or_nonfinite_active": [],
+          "passed": true,
+          "squared_l2_by_group": {
+            "input_encoder": 1.0503259190532017e-05,
+            "output_decoder": 5.239047057348806e-05,
+            "recurrent_or_mlp_body": 7.81933541847719e-05
+          }
+        },
+        "actual_state_detached": false,
+        "actual_state_gradient_squared_l2": [
+          6.650574826874494e-06
+        ],
+        "actual_state_shapes": [
+          [
+            8,
+            41
+          ]
+        ],
+        "checkpoint_sha256": "8f0fd3f2e5458680f808685449729fed74033f73a0e73e46aaafac16417a1dbc",
+        "configuration_sha256": "51d51aa039542d99553896348cb011e5a99e4965ede9ad9e24b4e92043002e63",
+        "diagnostics": {
+          "independent_reload_max_abs_error": 0.0,
+          "state_only_decode_max_abs_error": 0.0,
+          "swap_matches_donor_output_max_abs_error": 0.0,
+          "swapped_state_output_max_abs_change": 0.5157931447029114,
+          "vertical_flip_output_max_abs_change": 0.3399849832057953,
+          "vertical_flip_state_max_abs_change": 1.3566761016845703,
+          "zero_state_across_input_output_spread": 0.0,
+          "zero_state_output_max_abs_change": 0.47171539068222046
+        },
+        "elapsed_seconds": 0.11460431899831747,
+        "encoded_intermediate_gradient_squared_l2": 1.4635814192314483e-06,
+        "gates": {
+          "active_gradients": true,
+          "actual_input_intervention": true,
+          "finite_intermediate_derivatives": true,
+          "inactive_parameters_unchanged": true,
+          "independent_reload": true,
+          "nonzero_intermediate_derivatives": true,
+          "selected_checkpoint_trained": true,
+          "state_only_decoder": true,
+          "swap_intervention": true,
+          "zero_intervention": true
+        },
+        "input_gradient_squared_l2": 1.213984412727286e-07,
+        "input_split": "first eight frozen training examples; no configuration selection",
+        "input_tensor_sha256": "20e836e67f92fd045b38fb9358c5be43769da039703cefe43102a32b6c4750f7",
+        "kind": "mlp",
+        "limitations": [
+          "Functional checkpoint and state-path qualification; not a semantic or cross-modal quality result.",
+          "Zero, swap and vertical flip are diagnostic interventions; not replacement training data."
+        ],
+        "mse": 0.06376674026250839,
+        "passed": true,
+        "raw_pixel_target_detached_for_input_derivative": true,
+        "reference_sha256": "afa55490d86e0d7c1dd4b698dda640eb01217ed380d2efa5f24813967f691ae3",
+        "schema": "hepta.real-image-state-qualification.v1",
+        "subset_sha256": "db5c13d3e8b857dce0afca031f3d981497070391b4dc88077aabc9f363189a84",
+        "torch": "2.9.1+cpu",
+        "trained_parameter_changes": {
+          "active_squared_l2_by_group": {
+            "input_encoder": 14.3027050372646,
+            "output_decoder": 73.48987766287843,
+            "recurrent_or_mlp_body": 3.5278183462922064
+          },
+          "all_active_groups_updated": true,
+          "inactive_squared_l2_by_tensor": {},
+          "inactive_unchanged": true
+        }
+      },
+      "selected_step": 100,
+      "test": {
+        "cyclic_swapped_state": {
+          "images": 256,
+          "mae": 0.2560536623498462,
+          "mse": 0.0948105177277456,
+          "per_class": {
+            "0": {
+              "count": 22,
+              "mse": 0.07234032421161206
+            },
+            "1": {
+              "count": 20,
+              "mse": 0.10036127463323626
+            },
+            "2": {
+              "count": 32,
+              "mse": 0.09194113415904176
+            },
+            "3": {
+              "count": 20,
+              "mse": 0.0905997087852067
+            },
+            "4": {
+              "count": 23,
+              "mse": 0.09880730266643703
+            },
+            "5": {
+              "count": 41,
+              "mse": 0.1004210113549156
+            },
+            "6": {
+              "count": 22,
+              "mse": 0.08264552972113254
+            },
+            "7": {
+              "count": 25,
+              "mse": 0.08627167233151287
+            },
+            "8": {
+              "count": 26,
+              "mse": 0.10505430485033193
+            },
+            "9": {
+              "count": 25,
+              "mse": 0.11289738516192999
+            }
+          },
+          "per_image_p90_mse": 0.149674999596433,
+          "pixels": 200704,
+          "psnr_from_global_mse_db": 10.231434818839737
+        },
+        "normal": {
+          "images": 256,
+          "mae": 0.22954625852145574,
+          "mse": 0.07458502915154615,
+          "per_class": {
+            "0": {
+              "count": 22,
+              "mse": 0.05734280255347351
+            },
+            "1": {
+              "count": 20,
+              "mse": 0.06833640800008338
+            },
+            "2": {
+              "count": 32,
+              "mse": 0.07578951254919082
+            },
+            "3": {
+              "count": 20,
+              "mse": 0.06257590580656393
+            },
+            "4": {
+              "count": 23,
+              "mse": 0.07602981190327798
+            },
+            "5": {
+              "count": 41,
+              "mse": 0.08221708941309835
+            },
+            "6": {
+              "count": 22,
+              "mse": 0.06250686576011101
+            },
+            "7": {
+              "count": 25,
+              "mse": 0.06648275040602498
+            },
+            "8": {
+              "count": 26,
+              "mse": 0.09244824680846753
+            },
+            "9": {
+              "count": 25,
+              "mse": 0.08913018261226778
+            }
+          },
+          "per_image_p90_mse": 0.11274146425853061,
+          "pixels": 200704,
+          "psnr_from_global_mse_db": 11.273483361915638
+        },
+        "zero_state": {
+          "images": 256,
+          "mae": 0.37897599795460524,
+          "mse": 0.16667983588613644,
+          "per_class": {
+            "0": {
+              "count": 22,
+              "mse": 0.14074499119484304
+            },
+            "1": {
+              "count": 20,
+              "mse": 0.19441203737698773
+            },
+            "2": {
+              "count": 32,
+              "mse": 0.1432419819996923
+            },
+            "3": {
+              "count": 20,
+              "mse": 0.17527747609666472
+            },
+            "4": {
+              "count": 23,
+              "mse": 0.1533977831963365
+            },
+            "5": {
+              "count": 41,
+              "mse": 0.19185376643292434
+            },
+            "6": {
+              "count": 22,
+              "mse": 0.1423445889698893
+            },
+            "7": {
+              "count": 25,
+              "mse": 0.19192177812726421
+            },
+            "8": {
+              "count": 26,
+              "mse": 0.1508680512267311
+            },
+            "9": {
+              "count": 25,
+              "mse": 0.17399065229685462
+            }
+          },
+          "per_image_p90_mse": 0.20234500339133213,
+          "pixels": 200704,
+          "psnr_from_global_mse_db": 7.781169358232335
+        }
+      },
+      "train_and_validation_seconds": 0.07728861900250195
+    }
+  },
+  "artifact_split_verified_from_runtime_receipt": true,
+  "both_actual_state_qualifications_passed": true,
+  "hcsn_dense_forward_mac_ratio_vs_mlp": 4.742106140763085,
+  "hcsn_relative_mse_reduction_vs_mlp": 0.13205964351295707,
+  "hcsn_relative_mse_reduction_vs_train_mean": 0.2587552298856035,
+  "hcsn_training_and_validation_time_ratio_vs_mlp": 25.40010999465659,
+  "limitations": [
+    "One seed and one small fixed subset; not a broad superiority claim.",
+    "28x28 grayscale reconstruction only; no text-to-image, shared multimodal generator or NDU policy.",
+    "HCSN uses substantially more forward MACs and measured training time than MLP here.",
+    "Saved-report and source-identity audit; no independent repeat of private-image inference.",
+    "Fashion-MNIST had prior project exposure; held out for this run is not source-new."
+  ],
+  "local_live_upstream_not_assumed_equal_to_historical_run": true,
+  "original_outer_exit_code": 1,
+  "original_packaging_failure_preserved": true,
+  "original_source_prepare_failure_preserved": true,
+  "passed": true,
+  "private_artifact_reassembled_independently_here": false,
+  "private_media_or_tensors_loaded": false,
+  "public_archive_sha256": "48d7c001e32521164f55c0419cbbd35919b8492d2254f712aa44b44814f91e6a",
+  "same_training_stream": true,
+  "schema": "hepta.image-state-independent-saved-evidence-review.v1",
+  "scientific_child_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "scientific_models_rerun": 0,
+  "scientific_wall_seconds": 8.549191955000424,
+  "source_identities": {
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/EXISTING_SOURCE_RECEIPT.json": "93733174fbaf3073a16f025e8731a4ec908998cb58b447250984eb9084e78352",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/FASHION_MNIST_LICENSE.txt": "13ef4788476d292858fa60eb9a5f74aeca5c65770bc885ccaa05823a17ef7be1",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/IMAGE_PRE_RUN_PROTOCOL.md": "9a181028e03b7b4a05a53916db3c0b6fb4e9ff9734a039333567ce1b94881e19",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/IMAGE_SOURCE_CANDIDATE.json": "8bc0cb7cba790b460458a1371e1cbde8d75fc36735e76a5b2bbf4858b2833dfa",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/fashion_data.py": "d2a1dcf81a7f7bcfe0fc8658f366b95f16719c557c44600c018730c586e21f72",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/image_models.py": "69cf56194a6272859d07ff8c460075314b20516fe29ccf5694d9f36bfb9b73fa",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/qualify_image.py": "08250c6b4d58e6b10657cf092fc1b782ffceb6fcf92809466cd486141f8eb166",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/train_image.py": "e68e173a3a726a7a74ade156fd67a1f8b8940c354c779add60b17d13c7debdb0",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py": "a2f3f7593ef6db19eb5e5da38350c163e1d6111eb28fdd8ff3ddebe044b5d699",
+    "tools/hcsn/direct_stem_20261227/upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "tools/hcsn/direct_stem_20261227/upstream/model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+  },
+  "subset_sha256": "db5c13d3e8b857dce0afca031f3d981497070391b4dc88077aabc9f363189a84",
+  "training_mean_image_test": {
+    "images": 256,
+    "mae": 0.23291096698368383,
+    "mse": 0.08733330662204718,
+    "per_class": {
+      "0": {
+        "count": 22,
+        "mse": 0.07059965267787661
+      },
+      "1": {
+        "count": 20,
+        "mse": 0.08484248218110016
+      },
+      "2": {
+        "count": 32,
+        "mse": 0.08279027210045847
+      },
+      "3": {
+        "count": 20,
+        "mse": 0.07501767643312478
+      },
+      "4": {
+        "count": 23,
+        "mse": 0.08450475584027091
+      },
+      "5": {
+        "count": 41,
+        "mse": 0.09647287192514559
+      },
+      "6": {
+        "count": 22,
+        "mse": 0.0706273937014439
+      },
+      "7": {
+        "count": 25,
+        "mse": 0.08847083971317062
+      },
+      "8": {
+        "count": 26,
+        "mse": 0.10339392401549502
+      },
+      "9": {
+        "count": 25,
+        "mse": 0.10419317779642082
+      }
+    },
+    "per_image_p90_mse": 0.12755837293373606,
+    "pixels": 200704,
+    "psnr_from_global_mse_db": 10.58820096230825
+  },
+  "validation_only_selection": true
+}

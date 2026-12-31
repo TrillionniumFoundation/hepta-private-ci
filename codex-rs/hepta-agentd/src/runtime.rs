@@ -35,13 +35,24 @@ const RUN_RECONCILE_GRACE: Duration = Duration::from_secs(2);
 
 const TASK_SHUTDOWN_GRACE: Duration = Duration::from_secs(3);
 
-pub async fn run(
+pub async fn run(config: AgentdConfig, arg0_paths: Arg0DispatchPaths) -> Result<(), AgentdError> {
+    run_until_shutdown(config, arg0_paths, shutdown_signal()).await
+}
+
+/// Embedded hosts supply an explicit stop signal; every exit still uses the
+/// original drain and task supervision. Stopping is not an effect receipt.
+pub async fn run_until_shutdown<S>(
     mut config: AgentdConfig,
     arg0_paths: Arg0DispatchPaths,
-) -> Result<(), AgentdError> {
+    shutdown: S,
+) -> Result<(), AgentdError>
+where
+    S: Future<Output = Result<(), AgentdError>> + Send,
+{
     let production_operations = config.take_production_operations();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
-    let shared_terminal_runtime = config.take_shared_terminal_runtime();
+    let mut shared_terminal_runtime = config.take_shared_terminal_runtime();
+    let shared_terminal_process = config.take_shared_terminal_process_bootstrap();
     let trust_file = config
         .authbus_trust_file()
         .map(std::path::Path::to_path_buf);
@@ -209,6 +220,17 @@ pub async fn run(
     if let Some(store) = cognitive_runtime.available_store() {
         state.attach_cognitive_store(Arc::clone(store))?;
     }
+    if let Some(bootstrap) = shared_terminal_process {
+        let source = cognitive_runtime
+            .available_store()
+            .cloned()
+            .ok_or_else(|| {
+                AgentdError::Invalid(
+                    "shared process requires the runtime's live Memory owner".into(),
+                )
+            })?;
+        shared_terminal_runtime = Some(bootstrap.compose(source, &identity)?);
+    }
     let production_operations = match production_operations {
         Some(operations) => {
             let recovered_host = production_writer_host.as_ref().ok_or_else(|| {
@@ -322,7 +344,7 @@ pub async fn run(
     }
     tasks
         .run_until(async move {
-            shutdown_signal().await?;
+            shutdown.await?;
             // Keep control and owner reconciliation alive throughout drain.
             drain_runtime(state).await
         })

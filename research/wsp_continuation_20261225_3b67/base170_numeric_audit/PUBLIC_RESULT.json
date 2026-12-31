@@ -1,0 +1,285 @@
+{
+  "F16_max": 4.48828125,
+  "F16_min": -2.787109375,
+  "F16_subnormal_nonzero": 339106,
+  "GPU_calls": 0,
+  "actual_environment": {
+    "NumPy": "2.4.1",
+    "affinity": [
+      0
+    ],
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "torch_imported": false
+  },
+  "durable_job": "1a2adf20091-d253-27c18",
+  "gradient_calls": 0,
+  "header": {
+    "F16_tensors": 169,
+    "F32_tensors": 1,
+    "bytes": 17504,
+    "parameter_scalars_excluding_temperature": 321908995,
+    "sha256": "22ab94329063133fdd2944997b906bb6076d2cfd3e43eb05d7ea92187e9c3984",
+    "tensors": 170,
+    "total_scalars": 321908998,
+    "validated_all_descriptors_before_payload": true
+  },
+  "model_calls": 0,
+  "new_model_copy_bytes": 0,
+  "numeric_health": "ALL_FINITE",
+  "parameter_writes": 0,
+  "performance_before_result": {
+    "CPU_seconds_before_result": 1.995297523,
+    "maximum_RSS_KiB": 46432,
+    "wall_seconds_before_result": 2.398896466009319
+  },
+  "protocol": {
+    "bytes": 2271,
+    "sha256": "18ee5cc59a4aed381e0d32e6e08acbd50307142d8ada3a1d23b703c162d65f5f"
+  },
+  "quality_improvement_claim": false,
+  "resource_evidence_scope": "H_REMOTE_REQUEST.json persists submitted limits; no running cgroup snapshot retained; post-completion unit not-found defaults are not execution limits",
+  "result": {
+    "bytes": 360481,
+    "sha256": "d387d573daf806d66c5c85671542095d50208f7991bbf1ca8afb99e4543f87d3"
+  },
+  "schema": "hepta.base170.numeric-audit.public.v1",
+  "selected_tensor_statistics": [
+    {
+      "dtype": "F16",
+      "elements": 512,
+      "name": "act_head.2.weight",
+      "sha256": "7cd93c8deb4e7344abb1f881433e97542468c1eda56ed373174470f0f49dc3ac",
+      "shape": [
+        2,
+        256
+      ],
+      "statistics": {
+        "RMS": 0.03658576632995598,
+        "count": 512,
+        "max": {
+          "denominator": "16384",
+          "display_float": 0.09051513671875,
+          "numerator": "1483"
+        },
+        "maximum_absolute_over_RMS": 2.4740533217869847,
+        "mean": {
+          "denominator": "8589934592",
+          "display_float": -0.0024102191673591733,
+          "numerator": "-20703625"
+        },
+        "mean_square": {
+          "denominator": "144115188075855872",
+          "display_float": 0.0013385182979501406,
+          "numerator": "192900816252059"
+        },
+        "min": {
+          "denominator": "16384",
+          "display_float": -0.08526611328125,
+          "numerator": "-1397"
+        },
+        "minimum_nonzero_absolute": {
+          "denominator": "16777216",
+          "display_float": 3.618001937866211e-05,
+          "numerator": "607"
+        },
+        "population": "FINITE_VALUES_ONLY",
+        "standard_deviation": 0.036506289067987106
+      },
+      "zero": 0
+    },
+    {
+      "dtype": "F16",
+      "elements": 589824,
+      "name": "scorer.1.weight",
+      "sha256": "5b84908fe8f1981b0fb69cc6154dafc8a82005b214416724ffc31552d2d12f18",
+      "shape": [
+        768,
+        768
+      ],
+      "statistics": {
+        "RMS": 0.02549290025304604,
+        "count": 589824,
+        "max": {
+          "denominator": "1024",
+          "display_float": 0.2060546875,
+          "numerator": "211"
+        },
+        "maximum_absolute_over_RMS": 8.082826412635391,
+        "mean": {
+          "denominator": "9895604649984",
+          "display_float": 4.659852927741465e-05,
+          "numerator": "461120623"
+        },
+        "mean_square": {
+          "denominator": "55340232221128654848",
+          "display_float": 0.0006498879633117549,
+          "numerator": "35964950807388857"
+        },
+        "min": {
+          "denominator": "4096",
+          "display_float": -0.197998046875,
+          "numerator": "-811"
+        },
+        "minimum_nonzero_absolute": {
+          "denominator": "8388608",
+          "display_float": 1.1920928955078125e-07,
+          "numerator": "1"
+        },
+        "population": "FINITE_VALUES_ONLY",
+        "standard_deviation": 0.025492857664232628
+      },
+      "zero": 0
+    },
+    {
+      "dtype": "F16",
+      "elements": 768,
+      "name": "scorer.3.weight",
+      "sha256": "239a0f9e248bae8a226ddacfe50d466fff87c538142f3fafdde0f8b46e3d5476",
+      "shape": [
+        1,
+        768
+      ],
+      "statistics": {
+        "RMS": 0.015026827656282247,
+        "count": 768,
+        "max": {
+          "denominator": "8192",
+          "display_float": 0.0902099609375,
+          "numerator": "739"
+        },
+        "maximum_absolute_over_RMS": 6.003260501878854,
+        "mean": {
+          "denominator": "12884901888",
+          "display_float": -0.005739747158562143,
+          "numerator": "-73956079"
+        },
+        "mean_square": {
+          "denominator": "72057594037927936",
+          "display_float": 0.00022580554941160902,
+          "numerator": "16271004611013"
+        },
+        "min": {
+          "denominator": "8192",
+          "display_float": -0.0582275390625,
+          "numerator": "-477"
+        },
+        "minimum_nonzero_absolute": {
+          "denominator": "8388608",
+          "display_float": 8.344650268554688e-07,
+          "numerator": "7"
+        },
+        "population": "FINITE_VALUES_ONLY",
+        "standard_deviation": 0.013887435039177927
+      },
+      "zero": 0
+    }
+  ],
+  "semantic_defect_diagnosis": false,
+  "source": {
+    "bytes": 12910,
+    "sha256": "b10e817d89f4af7c5aa1ae0ced6cd3cae9867a31d1945b1618a336e5bc7b56a2"
+  },
+  "stable_descriptor_and_path": true,
+  "status": "completed_source_bound_numeric_audit",
+  "submitted_and_persisted_resources": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 19,
+    "timeout_seconds": 180
+  },
+  "temperature": {
+    "NaN": 0,
+    "bytes": 12,
+    "data_offsets": [
+      0,
+      12
+    ],
+    "dtype": "F32",
+    "elements": 3,
+    "finite": 3,
+    "name": "temperature",
+    "negative_infinity": 0,
+    "negative_zero": 0,
+    "positive_infinity": 0,
+    "positive_zero": 0,
+    "raw_words_hex": [
+      "3f800000",
+      "3f800000",
+      "3f800000"
+    ],
+    "sha256": "8a31a40ecac0ceb4d87b30bd156ca7a547e8e33dc071454b765fbc777d1c34a1",
+    "shape": [
+      3
+    ],
+    "statistics": {
+      "RMS": 1.0,
+      "count": 3,
+      "max": {
+        "denominator": "1",
+        "display_float": 1.0,
+        "numerator": "1"
+      },
+      "maximum_absolute_over_RMS": 1.0,
+      "mean": {
+        "denominator": "1",
+        "display_float": 1.0,
+        "numerator": "1"
+      },
+      "mean_square": {
+        "denominator": "1",
+        "display_float": 1.0,
+        "numerator": "1"
+      },
+      "min": {
+        "denominator": "1",
+        "display_float": 1.0,
+        "numerator": "1"
+      },
+      "minimum_nonzero_absolute": {
+        "denominator": "1",
+        "display_float": 1.0,
+        "numerator": "1"
+      },
+      "population": "FINITE_VALUES_ONLY",
+      "standard_deviation": 0.0
+    },
+    "values": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "zero": 0
+  },
+  "terminal": {
+    "CPU_seconds_including_result": 1.997922102,
+    "maximum_RSS_KiB": 46432,
+    "result": {
+      "bytes": 360481,
+      "sha256": "d387d573daf806d66c5c85671542095d50208f7991bbf1ca8afb99e4543f87d3"
+    },
+    "status": "completed_source_bound_numeric_audit",
+    "wall_seconds_including_result": 2.4014154761098325
+  },
+  "totals": {
+    "NaN": 0,
+    "elements": 321908998,
+    "finite": 321908998,
+    "negative_infinity": 0,
+    "negative_zero": 87,
+    "positive_infinity": 0,
+    "positive_zero": 74,
+    "zero": 161
+  },
+  "whole_input": {
+    "bytes": 643835514,
+    "extra_full_hash_passes": 0,
+    "one_sequential_payload_pass": true,
+    "sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204"
+  }
+}

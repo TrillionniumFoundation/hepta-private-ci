@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.act-price-box.preflight.public.v1",
+  "stage": "Observed before ACT tensor export and exact bound execution",
+  "base_full_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "base_size": 643835514,
+  "header_only_reads": [
+    {
+      "offset": 0,
+      "bytes": 8
+    },
+    {
+      "offset": 8,
+      "bytes": 17504
+    }
+  ],
+  "base_version": "66306:33440709:643835514:1791333288314559557:1798078186358290384",
+  "header_bytes": 17504,
+  "header_sha256": "22ab94329063133fdd2944997b906bb6076d2cfd3e43eb05d7ea92187e9c3984",
+  "selected": {
+    "act_head.0.bias": {
+      "data_offsets": [
+        12,
+        524
+      ],
+      "dtype": "F16",
+      "shape": [
+        256
+      ]
+    },
+    "act_head.0.weight": {
+      "data_offsets": [
+        524,
+        395788
+      ],
+      "dtype": "F16",
+      "shape": [
+        256,
+        772
+      ]
+    },
+    "act_head.2.bias": {
+      "data_offsets": [
+        395788,
+        395792
+      ],
+      "dtype": "F16",
+      "shape": [
+        2
+      ]
+    },
+    "act_head.2.weight": {
+      "data_offsets": [
+        395792,
+        396816
+      ],
+      "dtype": "F16",
+      "shape": [
+        2,
+        256
+      ]
+    }
+  },
+  "tensor_count": 170,
+  "selected_base_tensor_bytes": 396804,
+  "selected_child_factor_bytes": 264,
+  "total_tensor_bytes": 397068,
+  "parent_ACT_adapter_absent": true,
+  "child_ACT_rank": 1,
+  "child_ACT_column_range": [
+    0,
+    64
+  ],
+  "child_ACT_scale": 1,
+  "original_budget": {
+    "per_layer_relative_limit": "0.005",
+    "global_relative_limit": "0.0025",
+    "basis": "effective parent weight Frobenius, not LoRA factor norm",
+    "source_sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+    "job_sha256": "22f165d29acf615af26acf361d8b1dbaaa26e6644db443cb1a17ebf04648a1d7"
+  },
+  "source_policy": "Full pinned original common/resident/model sources and original job are verified by the exporter and packed with only six selected tensor byte strings.",
+  "preflight_model_forwards": 0,
+  "preflight_ACT_tensor_values_read": 0,
+  "remote_marker": {
+    "host_alias": "ai395",
+    "filename": "PREPARATION_STAGE.txt",
+    "bytes": 235,
+    "sha256": "25783c09b557dd79580acae23e84ae4b315d5c259a79715ea2700ec8b582e9f4",
+    "purpose": "Create-only preparation marker during temporary local executor outage; not scientific execution."
+  },
+  "no_model_download": true
+}

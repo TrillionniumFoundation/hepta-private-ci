@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.hcsn.r15.financial-installed-platform-interface.v1",
+  "scope": "read-only current official installed sources; no deployment or modification",
+  "release_directory_basename": "v24-cpu600-current-contract-282018-v2",
+  "cli_sha256": "26bb41693eac8fafa188d1eb737efb6bedc63b1a3b9e11af7e43ce4f95a73dd8",
+  "bootstrap_sha256": "da2aa3d65a4c3c34670bb8e4eb13b42923549e913d301e08a008f91e5eba27f0",
+  "help_job": "1a2cdd83f0a-13a23-5a71",
+  "read_jobs": [
+    "1a2cddc6c5a-13a23-5a9c",
+    "1a2cddd2b6b-13a23-5aa6"
+  ],
+  "observed_rules": [
+    {
+      "source": "hepta_compute_base.py",
+      "lines": [
+        1451,
+        1461
+      ],
+      "fact": "User INPUT_ATTESTATION rejected; router appends INPUT_ATTESTATION after validating private manifest."
+    },
+    {
+      "source": "hepta_compute_base.py",
+      "lines": [
+        1470,
+        1478
+      ],
+      "fact": "User RESOURCE_ATTESTATION rejected; router appends RESOURCE_ATTESTATION."
+    },
+    {
+      "source": "hepta_compute_adoption.py",
+      "lines": [
+        99,
+        125
+      ],
+      "fact": "Active adoption plan mirrors both reserved-name rejection and automatic addition."
+    },
+    {
+      "source": "hepta_compute_base.py",
+      "lines": [
+        187,
+        191
+      ],
+      "fact": "private manifest owning_task must equal request_id."
+    },
+    {
+      "source": "colab_private_cpu600.py",
+      "lines": [
+        84,
+        91
+      ],
+      "fact": "Adapter independently repeats owning_task == task_id."
+    }
+  ],
+  "user_declared_artifact_count": 14,
+  "platform_added_artifact_count": 2,
+  "final_expected_colab_artifact_count": 16,
+  "reserved_names": [
+    "hepta-input-attestation.json",
+    "hepta-process-resources.json"
+  ],
+  "task_id": "hcsn-r15-financial-five-moment-20261231-v1",
+  "original_plan_failure": {
+    "job_id": "1a2cdd38a08-13a23-5a35",
+    "exit_code": 2,
+    "error": "PRIVATE_INPUT_ATTESTATION_NAME_RESERVED",
+    "scientific_submits": 0,
+    "provider_capacity_rejection": false
+  },
+  "installed_source_mutations": 0
+}

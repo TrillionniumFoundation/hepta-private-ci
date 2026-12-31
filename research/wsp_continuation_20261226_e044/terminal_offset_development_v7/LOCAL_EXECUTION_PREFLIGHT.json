@@ -1,0 +1,65 @@
+{
+  "CPU_seconds": 0.480205782,
+  "affinity": [
+    0
+  ],
+  "base_prefix": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python",
+  "disk_reserve_bytes": 8388608,
+  "interpreter_executed": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "interpreter_realpath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+  "limits": {
+    "AS": [
+      1073741824,
+      1073741824
+    ],
+    "CPU": [
+      5,
+      6
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ]
+  },
+  "new_Actor_calls": 0,
+  "new_fits": 0,
+  "new_model_reads": 0,
+  "new_package_installations": 0,
+  "new_worlds": 0,
+  "nice": 15,
+  "numpy": "2.3.5",
+  "output_budget_bytes": 16777216,
+  "output_layout": "six 2MiB worker archives plus at most2MiB summary, total durable cap16MiB",
+  "preceding_failure": "LOCAL_PREFLIGHT_FAILURE_001.json: earlier generic64MiB storage threshold failed; this is a newly specified smaller output plan before any execution",
+  "prefix": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python",
+  "python": "3.12.16",
+  "ready_for_review": true,
+  "schema": "hepta-terminal-development-local-readonly-preflight",
+  "scipy": "1.17.0",
+  "shm_free_bytes": 4939780096,
+  "single_thread_verified": true,
+  "threadpoolctl": "3.6.0",
+  "threadpools": [
+    {
+      "architecture": "SkylakeX",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.30"
+    },
+    {
+      "architecture": "SkylakeX",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.30"
+    }
+  ],
+  "workspace_free_bytes": 40878080
+}

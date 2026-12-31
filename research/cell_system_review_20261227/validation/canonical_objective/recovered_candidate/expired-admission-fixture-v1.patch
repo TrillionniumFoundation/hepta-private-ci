@@ -1,0 +1,12 @@
+diff --git a/codex-rs/hepta-agentd/src/state_isolation_tests.rs b/codex-rs/hepta-agentd/src/state_isolation_tests.rs
+--- a/codex-rs/hepta-agentd/src/state_isolation_tests.rs
++++ b/codex-rs/hepta-agentd/src/state_isolation_tests.rs
+@@ -614,6 +614,8 @@
+     expired.snapshot.run_id = expired_id.clone();
+     expired.authentication.message_id = StableId::new("message:run-start:2").expect("message");
+     expired.authentication.sequence = 2;
++    expired.admission.observed_at_unix_micros =
++        now_ms.checked_sub(1).expect("positive host time") * 1_000;
+     expired.admission.deadline_unix_micros = now_ms * 1_000;
+     let expired_claims = SignedMessageClaims {
+         issuer_id: expired.authentication.issuer_id.clone(),

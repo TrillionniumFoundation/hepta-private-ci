@@ -1,0 +1,13 @@
+# CTMC R5 科学源码的限定独立静审
+
+绑定91a95f434195d249c56f75e8a0da54df0572452d。root全文读取arithmetic.py、model.py、qualify.py、NUMERICS、EXECUTION_PROTOCOL、SOURCE_MANIFEST与REFERENCE_INPUTS。没有导入或执行科学程序。
+
+正三对角活动生成元的漂移/二次变差、六首达块共享P^j e_success、仅下出口reset、上出口failure、确定h的时移，与固定旧模型一致。理想行和与实际2^48 dyadic行和分开；初态误差只计一次，reset存储包含于矩阵行差。生成元存储界z epsilon_P来自随机矩阵收缩和Poisson一阶矩；权重存储、尾、实际同输入有理点积残差及5K+3正运算的roundoff界分别加入，没有把有限Poisson多项式称全时间CDF。
+
+正Taylor48阶、余项、九次外向平方、Poisson端点递推和固定K192/512一致。六模型188/380维、24表、2112幂步、691968行更新、240CDF、84720权重项、72分量和36检查点的计数结构相符。NumPy2.3.5、FE_TONEAREST、逐渐下溢和实际子进程1GiB/单CPU仍须由实际运行检查。
+
+root另读取原9ce173ce79e0dc88171858e138f1937c68f43a9e的3,092,711字节RESULTS（Git blob806a37cbf4630571c21d241583c2b6fc13ce8d02），与新REFERENCE_INPUTS的整个39行references结构直接比较相等；原execution、science source与acceptance=false一致。这不是重新调用参考或重做其误差证明。
+
+在已声明假设下，没有发现固定36点数值资格的数学或接线阻断。原R4失败仍保留；这些是已看见的开发参考点，不是新数据盲测。全时间首达空间误差(23)、边界角点、在线age状态、移动边界和梯度仍开放。
+
+包装5faedd51aaed28471967f7379a8ce6629537a97f也已全文静读。当前尚未放行科学：独立child session需要父退出信号及竞态检查；父进程有界资源、实际限额读回与整个wrapper截止仍需落实。该发现对应可遗留子进程的具体生命周期路径，修复不改变91a95科学源或误差门。所有source准备和旧包装继续保存。

@@ -1,0 +1,339 @@
+{
+  "alias_witness_groups": 29,
+  "all_7_saved_plan_vector_sums_verified": true,
+  "cpu_before_write_seconds": 0.18513356,
+  "decision": null,
+  "distinct_original_fee_files_read": 128,
+  "fixed_terminal_switch_witness_rows": 7,
+  "input_file_read_operations": 776,
+  "input_files_checked_before_after": 388,
+  "maxrss_KiB_linux": 21664,
+  "new_PMFS_forward_fit_model_Core_native_TEST_NPZ_hidden_reads": 0,
+  "original_fee_file_read_operations": 256,
+  "production_eligible": false,
+  "schema": "hepta.e6-antichain.action-scope.v1",
+  "scope": {
+    "full_table_alias_conflict": "Includes zero-original-occupancy aliases required to remain baseline in the complete formal table; those same-tick zero aliases remain unreachable for the saved plan. Such a conflict alone does not disprove equivalence of the reachable root PMF.",
+    "not_proven": "No 147-parameter realization, hidden-row separation, machine margin, new subset policy, or holdout quality is established.",
+    "positive_alias_conflict": "Different desired actions at the same frozen physical state on positive original occupancy are incompatible with a deterministic head using only that state.",
+    "terminal_obstruction": "Conditioned on the unchanged finite decoder/mask and original cached deterministic argmax, switching from one originally chosen terminal to another terminal is impossible by changing only continuation-Q weights. Other terminal targets require the frozen terminal score ordering, which was not read or evaluated here."
+  },
+  "source_report": {
+    "bytes": 314991,
+    "sha256": "337093011fa432707dac5e7e67546bb1b88470deb06f81ff3abbb8637eaec7b9"
+  },
+  "source_result": {
+    "bytes": 2413,
+    "sha256": "c951905c8b7f55a106b416c0c0925b6c04d0d0eb789e6824851a011449fb4491"
+  },
+  "ticks": [
+    {
+      "category_counts": {
+        "READ_target": 5,
+        "terminal_from_Q_parent_needs_fixed_decoder_rank": 39
+      },
+      "category_vectors_display": {
+        "READ_target": {
+          "J_lower": 0.003004711337146563,
+          "calls": -0.0005289999999999777,
+          "hinge": -0.000264958263512453,
+          "mean": 0.0016746300195842985,
+          "reach": 0.0390625
+        },
+        "terminal_from_Q_parent_needs_fixed_decoder_rank": {
+          "J_lower": 0.03402121075366705,
+          "calls": -1.704497174782213,
+          "hinge": -0.00024414135332545203,
+          "mean": 0.015755532239217655,
+          "reach": 0.3046875
+        }
+      },
+      "changed_rows": 44,
+      "fixed_terminal_switch_rows": 0,
+      "full_table_alias_conflict_groups": 0,
+      "positive_alias_conflict_groups": 0,
+      "positive_original_rows": 128,
+      "target_counts": {
+        "READ": 5,
+        "SUBMIT_0": 24,
+        "SUBMIT_1": 15
+      },
+      "tick": 0,
+      "transition_counts": {
+        "WAIT -> READ": 5,
+        "WAIT -> SUBMIT_0": 24,
+        "WAIT -> SUBMIT_1": 15
+      },
+      "worlds_with_changes": 44
+    },
+    {
+      "category_counts": {
+        "READ_target": 10,
+        "terminal_from_Q_parent_needs_fixed_decoder_rank": 33
+      },
+      "category_vectors_display": {
+        "READ_target": {
+          "J_lower": 0.007247382336973559,
+          "calls": -0.03061737498140719,
+          "hinge": -0.0003449902544212841,
+          "mean": 0.005216257315053067,
+          "reach": 0.078125
+        },
+        "terminal_from_Q_parent_needs_fixed_decoder_rank": {
+          "J_lower": 0.02575310242124982,
+          "calls": -1.243559674782213,
+          "hinge": -0.00021045402590401605,
+          "mean": 0.01226523554390761,
+          "reach": 0.2578125
+        }
+      },
+      "changed_rows": 43,
+      "fixed_terminal_switch_rows": 0,
+      "full_table_alias_conflict_groups": 0,
+      "positive_alias_conflict_groups": 0,
+      "positive_original_rows": 124,
+      "target_counts": {
+        "READ": 10,
+        "SUBMIT_0": 21,
+        "SUBMIT_1": 12
+      },
+      "tick": 1,
+      "transition_counts": {
+        "WAIT -> READ": 10,
+        "WAIT -> SUBMIT_0": 21,
+        "WAIT -> SUBMIT_1": 12
+      },
+      "worlds_with_changes": 43
+    },
+    {
+      "category_counts": {
+        "READ_target": 14,
+        "WAIT_target": 2,
+        "terminal_from_Q_parent_needs_fixed_decoder_rank": 27
+      },
+      "category_vectors_display": {
+        "READ_target": {
+          "J_lower": 0.01265701836900149,
+          "calls": -0.11368467762169976,
+          "hinge": -8.448372500925452e-05,
+          "mean": 0.01109775296773822,
+          "reach": 0.109375
+        },
+        "WAIT_target": {
+          "J_lower": 0.0006481173641120454,
+          "calls": -0.004293137023038537,
+          "hinge": -4.972305177298381e-05,
+          "mean": 0.00035657073501674106,
+          "reach": 0.015625
+        },
+        "terminal_from_Q_parent_needs_fixed_decoder_rank": {
+          "J_lower": 0.01803593840108278,
+          "calls": -0.8034807683861743,
+          "hinge": -0.00021114508436319008,
+          "mean": 0.008945405295405086,
+          "reach": 0.2109375
+        }
+      },
+      "changed_rows": 43,
+      "fixed_terminal_switch_rows": 0,
+      "full_table_alias_conflict_groups": 0,
+      "positive_alias_conflict_groups": 0,
+      "positive_original_rows": 122,
+      "target_counts": {
+        "READ": 14,
+        "SUBMIT_0": 18,
+        "SUBMIT_1": 9,
+        "WAIT": 2
+      },
+      "tick": 2,
+      "transition_counts": {
+        "READ -> SUBMIT_0": 1,
+        "READ -> WAIT": 2,
+        "WAIT -> READ": 14,
+        "WAIT -> SUBMIT_0": 17,
+        "WAIT -> SUBMIT_1": 9
+      },
+      "worlds_with_changes": 43
+    },
+    {
+      "category_counts": {
+        "READ_target": 17,
+        "WAIT_target": 19,
+        "terminal_from_Q_parent_needs_fixed_decoder_rank": 21
+      },
+      "category_vectors_display": {
+        "READ_target": {
+          "J_lower": 0.01621218441048873,
+          "calls": -0.08491935202228566,
+          "hinge": -8.51499810035271e-05,
+          "mean": 0.014937240985248236,
+          "reach": 0.12866826975917472
+        },
+        "WAIT_target": {
+          "J_lower": 0.01700433169689046,
+          "calls": -0.001150000000000001,
+          "hinge": -0.0005809411779582227,
+          "mean": 0.014088125807099347,
+          "reach": 0.1484375
+        },
+        "terminal_from_Q_parent_needs_fixed_decoder_rank": {
+          "J_lower": 0.010864208749282239,
+          "calls": -0.4664412892438481,
+          "hinge": -6.551649770917375e-05,
+          "mean": 0.005872213368297889,
+          "reach": 0.1640625
+        }
+      },
+      "changed_rows": 57,
+      "fixed_terminal_switch_rows": 0,
+      "full_table_alias_conflict_groups": 0,
+      "positive_alias_conflict_groups": 0,
+      "positive_original_rows": 130,
+      "target_counts": {
+        "READ": 17,
+        "SUBMIT_0": 14,
+        "SUBMIT_1": 7,
+        "WAIT": 19
+      },
+      "tick": 3,
+      "transition_counts": {
+        "READ -> WAIT": 19,
+        "WAIT -> READ": 17,
+        "WAIT -> SUBMIT_0": 14,
+        "WAIT -> SUBMIT_1": 7
+      },
+      "worlds_with_changes": 57
+    },
+    {
+      "category_counts": {
+        "READ_target": 12,
+        "WAIT_target": 7,
+        "terminal_from_Q_parent_needs_fixed_decoder_rank": 43
+      },
+      "category_vectors_display": {
+        "READ_target": {
+          "J_lower": 0.017679059255920733,
+          "calls": 0.0,
+          "hinge": -5.725672644222513e-05,
+          "mean": 0.017392775623709607,
+          "reach": 0.08129958839564205
+        },
+        "WAIT_target": {
+          "J_lower": 0.005902360851535131,
+          "calls": 0.0,
+          "hinge": -0.0001159283212700823,
+          "mean": 0.00532271924518472,
+          "reach": 0.05062202663626069
+        },
+        "terminal_from_Q_parent_needs_fixed_decoder_rank": {
+          "J_lower": 0.009962982302431358,
+          "calls": -0.3557162727904378,
+          "hinge": -0.0001682219798125199,
+          "mean": 0.005564709675464381,
+          "reach": 0.1960936306336782
+        }
+      },
+      "changed_rows": 62,
+      "fixed_terminal_switch_rows": 0,
+      "full_table_alias_conflict_groups": 4,
+      "positive_alias_conflict_groups": 0,
+      "positive_original_rows": 184,
+      "target_counts": {
+        "READ": 12,
+        "SUBMIT_0": 24,
+        "SUBMIT_1": 19,
+        "WAIT": 7
+      },
+      "tick": 4,
+      "transition_counts": {
+        "READ -> SUBMIT_0": 7,
+        "READ -> SUBMIT_1": 4,
+        "READ -> WAIT": 7,
+        "REPAIR -> SUBMIT_0": 5,
+        "REPAIR -> SUBMIT_1": 7,
+        "WAIT -> READ": 12,
+        "WAIT -> SUBMIT_0": 12,
+        "WAIT -> SUBMIT_1": 8
+      },
+      "worlds_with_changes": 51
+    },
+    {
+      "category_counts": {
+        "READ_target": 5,
+        "terminal_from_Q_parent_needs_fixed_decoder_rank": 116
+      },
+      "category_vectors_display": {
+        "READ_target": {
+          "J_lower": 0.004986882018655547,
+          "calls": 0.0,
+          "hinge": 0.0,
+          "mean": 0.004986882018655547,
+          "reach": 0.026770336943471227
+        },
+        "terminal_from_Q_parent_needs_fixed_decoder_rank": {
+          "J_lower": 0.007401470666185545,
+          "calls": -0.26556202326194944,
+          "hinge": -0.00027744494398546934,
+          "mean": 0.003358625713638704,
+          "reach": 0.26556202326194944
+        }
+      },
+      "changed_rows": 121,
+      "fixed_terminal_switch_rows": 0,
+      "full_table_alias_conflict_groups": 21,
+      "positive_alias_conflict_groups": 0,
+      "positive_original_rows": 298,
+      "target_counts": {
+        "READ": 5,
+        "STOP": 1,
+        "SUBMIT_0": 59,
+        "SUBMIT_1": 56
+      },
+      "tick": 5,
+      "transition_counts": {
+        "READ -> SUBMIT_0": 2,
+        "READ -> SUBMIT_1": 1,
+        "REPAIR -> STOP": 1,
+        "REPAIR -> SUBMIT_0": 28,
+        "REPAIR -> SUBMIT_1": 27,
+        "WAIT -> READ": 5,
+        "WAIT -> SUBMIT_0": 29,
+        "WAIT -> SUBMIT_1": 28
+      },
+      "worlds_with_changes": 81
+    },
+    {
+      "category_counts": {
+        "fixed_terminal_switch_impossible_for_Q_only": 7
+      },
+      "category_vectors_display": {
+        "fixed_terminal_switch_impossible_for_Q_only": {
+          "J_lower": 0.0002015606228769137,
+          "calls": 0.0,
+          "hinge": -7.1363139384001326e-06,
+          "mean": 0.00016587905318491303,
+          "reach": 0.00272113101314553
+        }
+      },
+      "changed_rows": 7,
+      "fixed_terminal_switch_rows": 7,
+      "full_table_alias_conflict_groups": 4,
+      "positive_alias_conflict_groups": 0,
+      "positive_original_rows": 400,
+      "target_counts": {
+        "STOP": 3,
+        "SUBMIT_0": 3,
+        "SUBMIT_1": 1
+      },
+      "tick": 6,
+      "transition_counts": {
+        "SUBMIT_0 -> STOP": 2,
+        "SUBMIT_0 -> SUBMIT_1": 1,
+        "SUBMIT_1 -> STOP": 1,
+        "SUBMIT_1 -> SUBMIT_0": 3
+      },
+      "worlds_with_changes": 7
+    }
+  ],
+  "wall_before_write_seconds": 0.22413069987669587
+}

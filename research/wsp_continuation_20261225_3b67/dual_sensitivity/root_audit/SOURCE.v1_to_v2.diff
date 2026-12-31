@@ -1,0 +1,30 @@
+--- VERIFY.py
++++ VERIFY.v2.py
+@@ -17,16 +17,19 @@
+     need(a==b,name);COUNT["exact_identities"]+=1
+ def q(x):
+     key=x["sha256"]
++    n,d=int(x["numerator_hex"],16),int(x["denominator_hex"],16)
++    need(type(x["negative"]) is bool and d>0 and n>=0 and math.gcd(n,d)==1
++         and not(n==0 and x["negative"]),"CANONICAL_RATIONAL")
++    a=n.to_bytes(max(1,(n.bit_length()+7)//8),"big")
++    b=d.to_bytes(max(1,(d.bit_length()+7)//8),"big")
++    need(hashlib.sha256(struct.pack(">BII",int(x["negative"]),len(a),len(b))+a+b).hexdigest()==key,
++         "RATIONAL_HASH")
++    value=F(-n if x["negative"] else n,d)
+     if key not in R:
+-        n,d=int(x["numerator_hex"],16),int(x["denominator_hex"],16)
+-        need(type(x["negative"]) is bool and d>0 and n>=0 and math.gcd(n,d)==1
+-             and not(n==0 and x["negative"]),"CANONICAL_RATIONAL")
+-        a=n.to_bytes(max(1,(n.bit_length()+7)//8),"big")
+-        b=d.to_bytes(max(1,(d.bit_length()+7)//8),"big")
+-        need(hashlib.sha256(struct.pack(">BII",int(x["negative"]),len(a),len(b))+a+b).hexdigest()==key,
+-             "RATIONAL_HASH")
+-        R[key]=F(-n if x["negative"] else n,d)
++        R[key]=value
+         COUNT["decoded_distinct_rationals"]+=1
++    else:
++        need(R[key]==value,"REPEATED_RATIONAL_ENCODING_IDENTITY")
+     y=R[key];n=y.numerator<<64;d=y.denominator
+     need([int(v) for v in x["Q64"]]==[n//d,-((-n)//d)],"Q64_ENCLOSURE")
+     COUNT["encoded_occurrences"]+=1

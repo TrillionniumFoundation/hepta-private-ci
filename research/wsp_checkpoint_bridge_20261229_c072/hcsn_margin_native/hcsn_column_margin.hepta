@@ -1,0 +1,85 @@
+hia-asm.v1 hepta.hia.program.v8 hcsn_column_margin
+fn hcsn_column_margin(n:u64,j:u64,weights:u64,column:u64,rates:u64,gamma:u64) -> (u64) effects(trap) entry(entry)
+block entry(n:u64,j:u64,weights:u64,column:u64,rates:u64,gamma:u64)
+  zero:u64 = const() {"value":0}
+  four:u64 = const() {"value":4}
+  max32:u64 = const() {"value":4294967295}
+  shift32:u64 = const() {"value":32}
+  scale:u64 = const() {"value":32768}
+  nonempty:bool = compare.gt(n,zero)
+  bounded:bool = compare.le(n,four)
+  index_valid:bool = compare.lt(j,n)
+  dimension_valid:bool = bool.and(nonempty,bounded)
+  coordinates_valid:bool = bool.and(dimension_valid,index_valid)
+  gamma_positive:bool = compare.gt(gamma,zero)
+  gamma_bounded:bool = compare.le(gamma,max32)
+  gamma_valid:bool = bool.and(gamma_positive,gamma_bounded)
+  rho:u64 = bit.and(rates,max32)
+  lower:u64 = int.shr.checked(rates,shift32)
+  rho_positive:bool = compare.gt(rho,zero)
+  lower_bounded:bool = compare.le(lower,scale)
+  rates_valid:bool = bool.and(rho_positive,lower_bounded)
+  contract_valid:bool = bool.and(coordinates_valid,gamma_valid)
+  all_valid:bool = bool.and(contract_valid,rates_valid)
+  branch all_valid loop(n,j,weights,column,rho,lower,gamma,zero,zero,zero) invalid()
+block loop(ln:u64,lj:u64,lw:u64,lc:u64,lr:u64,ll:u64,lg:u64,li:u64,lsum:u64,lselected:u64)
+  lfour:u64 = const() {"value":4}
+  more:bool = compare.lt(li,lfour)
+  branch more lane(ln,lj,lw,lc,lr,ll,lg,li,lsum,lselected) margin(lr,ll,lg,lsum,lselected)
+block lane(an:u64,aj:u64,aw:u64,ac:u64,ar:u64,al:u64,ag:u64,ai:u64,asum:u64,aselected:u64)
+  width:u64 = const() {"value":16}
+  mask:u64 = const() {"value":65535}
+  shift:u64 = int.mul.checked(ai,width)
+  wshift:u64 = int.shr.checked(aw,shift)
+  cshift:u64 = int.shr.checked(ac,shift)
+  wi:u64 = bit.and(wshift,mask)
+  influence:u64 = bit.and(cshift,mask)
+  active:bool = compare.lt(ai,an)
+  branch active active_lane(an,aj,aw,ac,ar,al,ag,ai,asum,aselected,wi,influence) padding(an,aj,aw,ac,ar,al,ag,ai,asum,aselected,wi,influence)
+block active_lane(bn:u64,bj:u64,bw:u64,bc:u64,br:u64,bl:u64,bg:u64,bi:u64,bsum:u64,bselected:u64,bwi:u64,binfluence:u64)
+  bzero:u64 = const() {"value":0}
+  bscale:u64 = const() {"value":32768}
+  weight_positive:bool = compare.gt(bwi,bzero)
+  influence_bounded:bool = compare.le(binfluence,bscale)
+  diagonal:bool = compare.eq(bi,bj)
+  off_diagonal:bool = compare.ne(bi,bj)
+  influence_zero:bool = compare.eq(binfluence,bzero)
+  diagonal_valid:bool = bool.or(off_diagonal,influence_zero)
+  lane_bounds:bool = bool.and(weight_positive,influence_bounded)
+  lane_valid:bool = bool.and(lane_bounds,diagonal_valid)
+  branch lane_valid accumulate(bn,bj,bw,bc,br,bl,bg,bi,bsum,bselected,bwi,binfluence) invalid()
+block accumulate(cn:u64,cj:u64,cw:u64,cc:u64,cr:u64,cl:u64,cg:u64,ci:u64,csum:u64,cselected:u64,cwi:u64,cinfluence:u64)
+  contribution:u64 = int.mul.checked(cwi,cinfluence)
+  next_sum:u64 = int.add.checked(csum,contribution)
+  is_selected:bool = compare.eq(ci,cj)
+  selected:u64 = select(is_selected,cwi,cselected)
+  one:u64 = const() {"value":1}
+  next_i:u64 = int.add.checked(ci,one)
+  jump loop(cn,cj,cw,cc,cr,cl,cg,next_i,next_sum,selected)
+block padding(pn:u64,pj:u64,pw:u64,pc:u64,pr:u64,pl:u64,pg:u64,pi:u64,psum:u64,pselected:u64,pwi:u64,pinfluence:u64)
+  pzero:u64 = const() {"value":0}
+  weight_padding:bool = compare.eq(pwi,pzero)
+  influence_padding:bool = compare.eq(pinfluence,pzero)
+  padding_valid:bool = bool.and(weight_padding,influence_padding)
+  branch padding_valid advance(pn,pj,pw,pc,pr,pl,pg,pi,psum,pselected) invalid()
+block advance(dn:u64,dj:u64,dw:u64,dc:u64,dr:u64,dl:u64,dg:u64,di:u64,dsum:u64,dselected:u64)
+  done:u64 = const() {"value":1}
+  dnext:u64 = int.add.checked(di,done)
+  jump loop(dn,dj,dw,dc,dr,dl,dg,dnext,dsum,dselected)
+block margin(mrho:u64,mlower:u64,mgamma:u64,msum:u64,mweight:u64)
+  rate_sum:u64 = int.add.checked(mrho,mlower)
+  left:u64 = int.mul.checked(rate_sum,mweight)
+  budget:u64 = int.mul.checked(mgamma,mweight)
+  right:u64 = int.add.checked(msum,budget)
+  admitted:bool = compare.ge(left,right)
+  branch admitted pass() fail()
+block invalid()
+  invalid_code:u64 = const() {"value":2}
+  ret(invalid_code)
+block pass()
+  pass_code:u64 = const() {"value":1}
+  ret(pass_code)
+block fail()
+  fail_code:u64 = const() {"value":0}
+  ret(fail_code)
+end

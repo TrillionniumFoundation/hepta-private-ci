@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.hcsn.observer.root-qualification-source-review.v1",
+  "reviewed_original_commit": "650ae1584d4d7e73c44002fdd77838088aef2059",
+  "reviewed_final_commit": "250f66a536c56451760de32e0323c76afc2dc960",
+  "final_qualifier_sha256": "e2830d13f46628c9afb52d4665767a1aef0097b8718efaac7aeb5f8ab1c5788a",
+  "observed_at_utc": "2026-12-31 17:23:01 UTC",
+  "full_original_source_and_protocol_read": true,
+  "full_final_source_matches_two_requested_narrow_changes": true,
+  "final_sha_independently_recomputed": true,
+  "accepted_for_one_focused_qualification": true,
+  "conditions": [
+    "Original nextest upload must be committed and exact official archive SHA/size verified before start.",
+    "Exact 922 ordinary-file source set and all hashes must pass; inherited CARGO_PROFILE_* cleared except two frozen debug overrides.",
+    "Actual one-CPU affinity and 4GiB aggregate cgroup limits must match the contract; parent/child AS not presented as aggregate RSS.",
+    "1800s including final archive gate, 1860s external supervision; all unstarted/failed stages remain explicit.",
+    "No deployment, original HIA replay, live JobRecord reads or remote fixture calls."
+  ],
+  "reviewed_controls": [
+    "WNOWAIT preserves owned PID through group signalling; no signalling reaped PGID.",
+    "Actual child PDEATHSIG/resource handshake and full cleanup gate.",
+    "Both fixed feature configurations, complete 18-function list and zero retries.",
+    "Complete logs and immutable validation snapshot; final collection hash outside ZIP.",
+    "Frozen launcher hashes exact qualifier bytes before exec."
+  ],
+  "new_cargo_invocations_by_this_review": 0,
+  "new_fixture_runs_by_this_review": 0,
+  "scope": "Source review only. Thirty-six planned fixture executions are not yet claimed complete; observer remains non-authoritative."
+}

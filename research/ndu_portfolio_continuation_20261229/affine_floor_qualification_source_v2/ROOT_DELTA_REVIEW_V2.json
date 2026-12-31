@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.affine35.root-delta-review.v2",
+  "reviewer": "ROOT",
+  "status": "ACCEPT_SOURCE_FOR_FINITE_RUN_PREPARATION",
+  "source": {
+    "packet": "7bd6fe9775f2ca2cbd6a99c012b714450185c4c7",
+    "map": "5f58e09c92d9cfbc7ad1ab282c11274b8c72822d",
+    "clock": "88e246510e3decdf7f0febbc050f73836a888b6d",
+    "active_manifest": "bf13986f21bba923f376b6c0476de1e38c26a3a2",
+    "active_manifest_sha256": "5d52db97a27600fb256a8bef71fd009cbe27388dbcc6d49b8868be23200c23e8"
+  },
+  "preserved_v1_review": "7294edd2f3bcb8db9a7b4d5b6beecc0bbc49e451",
+  "closed_finding": "CLOCK_FINAL_CLEANUP_DOMAIN",
+  "manual_checks": [
+    {
+      "id": "explicit_closed_deadline",
+      "passed": true,
+      "detail": "A closed phase with a missing or reached cleanup deadline sets cleanup_expired and raises before the retained science checks."
+    },
+    {
+      "id": "persistent_failure_gates",
+      "passed": true,
+      "detail": "The original expired/cleanup_expired/science absolute deadline remain rejecting conditions."
+    },
+    {
+      "id": "single_time_observation",
+      "passed": true,
+      "detail": "One monotonic observation is used within each final_check; strict deadline equality rejects."
+    },
+    {
+      "id": "after_flush_and_disarm",
+      "passed": true,
+      "detail": "Existing unchanged caller invokes final_check after final stdout flush and disarm; cleanup expiry no longer depends on signal delivery."
+    },
+    {
+      "id": "no_reopening",
+      "passed": true,
+      "detail": "check/io_check/start_cleanup/alarm/disarm are unchanged; scientific entry remains closed."
+    },
+    {
+      "id": "fixed_scientific_contract",
+      "passed": true,
+      "detail": "All other49 active payloads /36 runtime modules and35 cases,4727/4725 work,244/246 original counts and budgets remain exact."
+    },
+    {
+      "id": "version_admission",
+      "passed": true,
+      "detail": "The unchanged entry requires logical SOURCE_FREEZE_V1.json; the V2 candidate pins its new SHA. Source admission reads the50 active files and does not demand the old schema name."
+    },
+    {
+      "id": "historical_and_scope",
+      "passed": true,
+      "detail": "Full V1 packet/map and ROOT reviews are retained; no execution or clock fault injection is claimed."
+    }
+  ],
+  "metadata": {
+    "git_blob": "ce89aaf07846cb34101d50e13f27112e0c3a949d",
+    "checks": 134,
+    "passed": true,
+    "scope": "Full V2 packet identities, all61 member identities, active V1/V2 comparison and exact patch reconstruction; no source execution."
+  },
+  "mandatory_findings_remaining": [],
+  "permissions": {
+    "publish_source_evidence": true,
+    "prepare_concrete_finite_run": true,
+    "execute_candidates_with_this_artifact_alone": false
+  },
+  "planned": {
+    "candidate_entries": 35,
+    "reference_requests": 12,
+    "old_quantizer": 0,
+    "old_directional": 0,
+    "normal_originals": 244,
+    "maximum_originals": 246
+  },
+  "actual": {
+    "candidate": 0,
+    "reference": 0,
+    "AST": 0,
+    "import": 0,
+    "test": 0,
+    "clock_fault_injection": 0,
+    "provider": 0
+  },
+  "natural_calibration": null,
+  "physical_calibration": null,
+  "full_host_cost": null
+}

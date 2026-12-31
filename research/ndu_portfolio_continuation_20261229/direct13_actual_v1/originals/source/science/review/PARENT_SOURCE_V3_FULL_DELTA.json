@@ -1,0 +1,255 @@
+{
+  "schema": "hepta.direct13-parent-source-v3-delta.v1",
+  "before_packet": "e0cc1737c16e1ea66cff92a2917289586aac7b23",
+  "after_packet": "e7594e513e6ade9f493066d0d25462172e705a5e",
+  "changes": [
+    {
+      "path": "science_repo/direct_ndu_residual_training_v1/contract.py",
+      "unchanged": true,
+      "before_blob": "d05381bcd49e74620a31df145b3baa7f5d672773",
+      "after_blob": "d05381bcd49e74620a31df145b3baa7f5d672773"
+    },
+    {
+      "path": "science_repo/direct_ndu_residual_training_v1/objective.py",
+      "before_blob": "041c47574671b9aabc01c4186220f5debbee1dec",
+      "after_blob": "c9d28276b0b1dbfb9b42857cea6a9e68496c9993",
+      "full_rebuild_exact": true,
+      "edits": [
+        {
+          "old_start_line": 73,
+          "new_start_line": 73,
+          "before": [
+            "    work.enter()"
+          ],
+          "after": [
+            "    partial = {\"schema\": \"hepta.direct-ndu-evaluation-partial.v1\",",
+            "               \"stage\": \"enter\", \"current_node\": None, \"probabilities\": [],",
+            "               \"node_values\": [], \"theta_gradient\": None, \"weight_gradient\": None,",
+            "               \"gradient_complete\": False,",
+            "               \"mode\": \"TRUE_FROZEN_NDU\" if anchor is None else \"TANGENT_CONCAVE_SURROGATE\"}"
+          ]
+        },
+        {
+          "old_start_line": 75,
+          "new_start_line": 79,
+          "before": [
+            "        return _evaluate(prepared, theta, weights, work, anchor)"
+          ],
+          "after": [
+            "        work.enter()",
+            "        return _evaluate(prepared, theta, weights, work, anchor, partial)"
+          ]
+        },
+        {
+          "old_start_line": 79,
+          "new_start_line": 84,
+          "before": [],
+          "after": [
+            "            error.ndu_partial = partial"
+          ]
+        },
+        {
+          "old_start_line": 84,
+          "new_start_line": 90,
+          "before": [
+            "def _evaluate(prepared, theta, weights, work, anchor):"
+          ],
+          "after": [
+            "def _evaluate(prepared, theta, weights, work, anchor, partial):",
+            "    partial[\"stage\"] = \"state\""
+          ]
+        },
+        {
+          "old_start_line": 90,
+          "new_start_line": 97,
+          "before": [
+            "    logq, q = [], []"
+          ],
+          "after": [
+            "    logq, q = [], partial[\"probabilities\"]",
+            "    partial[\"stage\"] = \"probabilities\""
+          ]
+        },
+        {
+          "old_start_line": 105,
+          "new_start_line": 113,
+          "before": [],
+          "after": [
+            "    partial[\"stage\"] = \"node_forward\""
+          ]
+        },
+        {
+          "old_start_line": 106,
+          "new_start_line": 115,
+          "before": [],
+          "after": [
+            "        partial[\"current_node\"] = i"
+          ]
+        },
+        {
+          "old_start_line": 150,
+          "new_start_line": 160,
+          "before": [],
+          "after": [
+            "        partial[\"node_values\"].append(float(values[i]))",
+            "    partial[\"stage\"] = \"reverse\""
+          ]
+        },
+        {
+          "old_start_line": 153,
+          "new_start_line": 165,
+          "before": [],
+          "after": [
+            "    partial[\"theta_gradient\"] = tuple(theta_gradient)",
+            "    partial[\"weight_gradient\"] = weight_gradient"
+          ]
+        },
+        {
+          "old_start_line": 154,
+          "new_start_line": 168,
+          "before": [],
+          "after": [
+            "        partial[\"current_node\"] = i"
+          ]
+        },
+        {
+          "old_start_line": 177,
+          "new_start_line": 192,
+          "before": [],
+          "after": [
+            "    partial[\"gradient_complete\"] = True",
+            "    partial[\"stage\"] = \"return\"",
+            "    partial[\"current_node\"] = None"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "science_repo/direct_ndu_residual_training_v1/optimizer.py",
+      "before_blob": "1d47800ef5308c3f2cc3c85873945a66436e5683",
+      "after_blob": "e1b4d3658c4197a16d33061e624387ec90d86ac1",
+      "full_rebuild_exact": true,
+      "edits": [
+        {
+          "old_start_line": 87,
+          "new_start_line": 87,
+          "before": [],
+          "after": [
+            "                    evaluation_partial=getattr(primary, \"ndu_partial\", None),"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "science_repo/direct_ndu_residual_training_v1/__init__.py",
+      "unchanged": true,
+      "before_blob": "68955d6e348d2f1e0b5d2f4b7730e79e681f1f73",
+      "after_blob": "68955d6e348d2f1e0b5d2f4b7730e79e681f1f73"
+    },
+    {
+      "path": "METHOD_RUNTIME_F64_V1_ZH.md",
+      "before_blob": "76c39cb5659914bba749d6a12b1dee2d9d55db79",
+      "after_blob": "4c8a2f78e4df9c712f914a55c1d00486dfdfad6c",
+      "full_rebuild_exact": true,
+      "edits": [
+        {
+          "old_start_line": 68,
+          "new_start_line": 68,
+          "before": [],
+          "after": [
+            "## 7. V3 失败评价的有界原始中间结果",
+            "",
+            "每次 evaluate 建立全新的 ndu_partial；work.enter 的失败也进入同一原错误附带路径。probabilities 是已经完整计算出的各模态 q 数组原对象列表；未完成模态不填假值。node_values 仅含全部内部步骤成功的连续节点前缀。stage/current_node 标明中止位置。反向尚未开始时 theta_gradient/weight_gradient 为 null；分配后引用实际部分梯度，并用 gradient_complete=false 区分尚未算完的结果；完整反向和有限性门通过后才设 true。返回前 deadline 失败仍保留已计算原件，但不增加 successful completed。",
+            "",
+            "这些引用受既有 Prepared 尺度上限约束，没有重新调用 evaluate、没有复制重算概率，也不声称保存每个临时浮点变量。异常保留原 traceback、ndu_work 和 ndu_partial；optimize 的 evaluation_failure 把该 partial 原对象交给 record，正常域拒绝仍须先持久化它。调用者应原样保存数组的 binary64 字，不能将 null 改成零或将部分梯度用于采用决策。每个 proposal 的参数仍由原 evaluation_intent 先行保留。",
+            "",
+            "该修订只增加失败诊断交付，不改数值公式、调用次数、budget、接受规则或已冻结的旧自然 CE 实验。V2 及 V3 初稿全部保留；V3 需要独立文本差分审阅和既定有限资格的实际失败路径检验。",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "path": "reference/independent_decimal.py",
+      "unchanged": true,
+      "before_blob": "bd9ab82a170085b172ac5111ed9d2f4ef7520ae1",
+      "after_blob": "bd9ab82a170085b172ac5111ed9d2f4ef7520ae1"
+    }
+  ],
+  "readbacks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": "science_repo/direct_ndu_residual_training_v1/contract.py",
+        "git_blob": "d05381bcd49e74620a31df145b3baa7f5d672773",
+        "bytes": 9100,
+        "sha256": "3b5f1723e35d0398eb025146fd3486ba3eafdfc28c484dc3da6926d42aedcf45",
+        "lines": 211,
+        "content_exact": true,
+        "identity_exact": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": "science_repo/direct_ndu_residual_training_v1/objective.py",
+        "git_blob": "c9d28276b0b1dbfb9b42857cea6a9e68496c9993",
+        "bytes": 9089,
+        "sha256": "ed9240b0013fd4a69d1e515adf60aded5e83c1dbd37f08c5bbecbb728fb7f11f",
+        "lines": 199,
+        "content_exact": true,
+        "identity_exact": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": "science_repo/direct_ndu_residual_training_v1/optimizer.py",
+        "git_blob": "e1b4d3658c4197a16d33061e624387ec90d86ac1",
+        "bytes": 8648,
+        "sha256": "1ce669a2a29c573d05cc13cf7bf4ecc4c797e9e68a03eed0a07dd1d144d8e044",
+        "lines": 165,
+        "content_exact": true,
+        "identity_exact": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": "science_repo/direct_ndu_residual_training_v1/__init__.py",
+        "git_blob": "68955d6e348d2f1e0b5d2f4b7730e79e681f1f73",
+        "bytes": 374,
+        "sha256": "a38e96be783143706d7f9c8e8a092685175f1e3274fcd20b2e3d9a59c8f7f63b",
+        "lines": 7,
+        "content_exact": true,
+        "identity_exact": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": "METHOD_RUNTIME_F64_V1_ZH.md",
+        "git_blob": "4c8a2f78e4df9c712f914a55c1d00486dfdfad6c",
+        "bytes": 9483,
+        "sha256": "9d707d941cfa2c8f9a8c832f3351b8c123f9e51637e55c6d4df67156ab4a1d7f",
+        "lines": 74,
+        "content_exact": true,
+        "identity_exact": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": "reference/independent_decimal.py",
+        "git_blob": "bd9ab82a170085b172ac5111ed9d2f4ef7520ae1",
+        "bytes": 13132,
+        "sha256": "c72a3793cf4c66a0ac5dbdd62fc50810d9042851a7081ace3ab76a394f91d9f5",
+        "lines": 279,
+        "content_exact": true,
+        "identity_exact": true
+      }
+    }
+  ],
+  "independent_review": "17702c89e2f32b3607710865800b1feaedc1e739",
+  "execution": 0
+}

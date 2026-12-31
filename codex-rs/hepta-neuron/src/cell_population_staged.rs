@@ -13,6 +13,7 @@ use crate::CellEncodedInputV1;
 use crate::CellExecutionError;
 use crate::CellInferenceAdmissionV1;
 use crate::CellInputEncoderV1;
+use crate::CellKernelV1;
 use crate::CellStateOwnerV1;
 use crate::CellStepEntryV1;
 use crate::CellStepInputV1;
@@ -23,20 +24,20 @@ use crate::cell_inference::feature_request;
 use crate::enter_cell_step;
 
 #[derive(Debug)]
-pub enum CellDeferredPreparationV1 {
-    Ready(Box<CellPreparedDispatchV1>),
+pub enum CellDeferredPreparationV1<K: CellKernelV1 = crate::SparseConfig> {
+    Ready(Box<CellPreparedDispatchV1<K>>),
     Replayed(Box<CellDecisionReceiptV1>),
 }
 
 /// One unadmitted complete step and its cohort. This token is not cloneable and
 /// has no public constructor. Selection and source admission remain external.
 #[derive(Debug)]
-pub struct CellPreparedDispatchV1 {
-    prepared: PreparedCellStepV1,
+pub struct CellPreparedDispatchV1<K: CellKernelV1 = crate::SparseConfig> {
+    prepared: PreparedCellStepV1<K>,
     versions: Vec<(StableId, Digest32)>,
 }
 
-impl CellPreparedDispatchV1 {
+impl<K: CellKernelV1> CellPreparedDispatchV1<K> {
     pub fn feature_request(&self) -> NeuronFeatureRequestV1 {
         feature_request(&self.prepared.model_request)
     }
@@ -57,12 +58,12 @@ impl CellPreparedDispatchV1 {
 /// The original admitted step. Losing this token does not permit dispatch
 /// reconstruction; reopen must use the existing read-only recover_step path.
 #[derive(Debug)]
-pub struct CellPendingDispatchV1 {
-    step: CellPreparedDispatchV1,
+pub struct CellPendingDispatchV1<K: CellKernelV1 = crate::SparseConfig> {
+    step: CellPreparedDispatchV1<K>,
     admitted_at_micros: u64,
 }
 
-impl CellPendingDispatchV1 {
+impl<K: CellKernelV1> CellPendingDispatchV1<K> {
     pub fn feature_request(&self) -> NeuronFeatureRequestV1 {
         self.step.feature_request()
     }
@@ -81,15 +82,15 @@ pub struct CellDispatchTimingV1 {
     queue_age_micros: u64,
 }
 
-impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
+impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, K> {
     /// Prepare against the existing complete table, without admission or model
     /// dispatch. Exact completed retries return their stored receipt immediately.
     pub fn prepare_deferred_step(
         &self,
-        encoder: &impl CellInputEncoderV1,
+        encoder: &impl CellInputEncoderV1<K>,
         input: CellStepInputV1,
         now_micros: u64,
-    ) -> Result<CellDeferredPreparationV1, CellExecutionError> {
+    ) -> Result<CellDeferredPreparationV1<K>, CellExecutionError> {
         let index = self.partition_index(&input.scope)?;
         match enter_cell_step(
             &self.specs[index].definition,
@@ -112,9 +113,9 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
     /// Original witness, capacity, duplicate and pending checks remain active.
     pub fn admit_deferred_step(
         &mut self,
-        step: CellPreparedDispatchV1,
+        step: CellPreparedDispatchV1<K>,
         now_micros: u64,
-    ) -> Result<CellPendingDispatchV1, CellExecutionError> {
+    ) -> Result<CellPendingDispatchV1<K>, CellExecutionError> {
         self.validate_deferred_preparation(&step)?;
         let mut admission = admission_for_step(&step.prepared, now_micros)?;
         admission.host_queue_age_micros = None;
@@ -130,7 +131,7 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
     /// source and FinalUse checks remain separate real host/worker obligations.
     pub fn sample_deferred_dispatch(
         &self,
-        pending: &CellPendingDispatchV1,
+        pending: &CellPendingDispatchV1<K>,
         now_micros: u64,
     ) -> Result<CellDispatchTimingV1, CellExecutionError> {
         let admission = self.validate_deferred_pending(pending)?;
@@ -158,7 +159,7 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
     /// zero cost or substitutes elapsed recovery time for a missing sample.
     pub fn record_deferred_dispatch(
         &mut self,
-        pending: &CellPendingDispatchV1,
+        pending: &CellPendingDispatchV1<K>,
         timing: CellDispatchTimingV1,
     ) -> Result<(), CellExecutionError> {
         self.validate_deferred_pending(pending)?;
@@ -183,8 +184,9 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
 
     fn validate_deferred_preparation(
         &self,
-        step: &CellPreparedDispatchV1,
+        step: &CellPreparedDispatchV1<K>,
     ) -> Result<(), CellExecutionError> {
+        self.journal.require_writable(&step.prepared.input.scope)?;
         let index = self.partition_index(&step.prepared.input.scope)?;
         if self.versions != step.versions
             || self.specs[index].definition != step.prepared.definition
@@ -199,8 +201,8 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
 
     fn validate_deferred_pending(
         &self,
-        pending: &CellPendingDispatchV1,
-    ) -> Result<CellInferenceAdmissionV1, CellExecutionError> {
+        pending: &CellPendingDispatchV1<K>,
+    ) -> Result<CellInferenceAdmissionV1<K>, CellExecutionError> {
         self.validate_deferred_preparation(&pending.step)?;
         let admission = self
             .journal

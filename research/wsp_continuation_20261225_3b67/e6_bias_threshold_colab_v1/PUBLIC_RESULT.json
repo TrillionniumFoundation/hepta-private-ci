@@ -1,0 +1,275 @@
+{
+  "cloud_tiny_menus": {
+    "both_passed_before_data_read": true,
+    "inverse_API": 93,
+    "rank_API": 32
+  },
+  "collected_original_artifacts": [
+    {
+      "bytes": 3540,
+      "name": "ENVIRONMENT.json",
+      "sha256": "b9988711e6849a9b2920ae221c846dfb753700781b7f13156181c16485e99e88"
+    },
+    {
+      "bytes": 173169,
+      "name": "RESULT.json",
+      "sha256": "5385aa81b3086b1ca44c3f3b349cbb93767514bf7b542c2aa106ece3df717b0e"
+    },
+    {
+      "bytes": 599813,
+      "name": "ROWS.private.zip",
+      "sha256": "7e2c4860aa4dcf8b104687f1bfb322681b8a95664f0e2cf36b72ba29a8da1c51"
+    },
+    {
+      "bytes": 1114,
+      "name": "hepta-input-attestation.json",
+      "sha256": "cdbb7dac63d9400a53957e3353415514c00e21dd961fd3f35a3d96c72e8ad3d0"
+    },
+    {
+      "bytes": 1081,
+      "name": "hepta-process-resources.json",
+      "sha256": "091d5f942c00f04fd9ede8674c88f7c64d9a13f79b668597195add1d5975f7e0"
+    },
+    {
+      "bytes": 0,
+      "name": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 541,
+      "name": "stdout.log",
+      "sha256": "a718ff72b6bff2c24b263d7736c21a9bbaae8c3e40159c297e2550870565d83a"
+    }
+  ],
+  "collection": {
+    "all_chunks_files_zip_CRC_and_decoded_gzip_identities_verified": true,
+    "complete_files": 7,
+    "new_RN_recomputations": 0,
+    "records": 1386,
+    "row_groups": 128,
+    "row_zip_members": 129,
+    "total_bytes": 779258
+  },
+  "cost": {
+    "cpu_seconds": 1.399837897,
+    "maxrss_KiB_linux": 115844,
+    "phase_costs": {
+      "cloud_inverse_tiny": {
+        "cpu_seconds": 0.09588733700000002,
+        "wall_seconds": 0.09617983699996557
+      },
+      "cloud_rank_tiny": {
+        "cpu_seconds": 0.004981803000000007,
+        "wall_seconds": 0.005130547000021579
+      },
+      "saved_data_scan": {
+        "cpu_seconds": 0.9703764520000001,
+        "wall_seconds": 0.9804005390000157
+      }
+    },
+    "wall_seconds": 1.4561319499999854
+  },
+  "data_counts": {
+    "already_terminal_rows": 500,
+    "empty_Q_terminal_rows": 400,
+    "gzip_row_files_decoded": 256,
+    "parent_RN_add_attempts": 5544,
+    "parent_RN_add_returns": 5544,
+    "parent_words_verified": 5544,
+    "physical_rows_joined": 1386,
+    "physical_rows_solved": 1386,
+    "rank_basis_uniform_rounding_margin": 770,
+    "rank_comparisons": 770,
+    "rank_lock_attempts": 886,
+    "rank_lock_returns": 886,
+    "scale_constructions": 1,
+    "single_thresholds_completed": 1814,
+    "state_threshold_attempts": 986,
+    "state_threshold_returns": 986,
+    "threshold_fraction_conversions": 3417,
+    "threshold_verification_RN_additions": 6834,
+    "threshold_verification_predicates": 3417,
+    "world_joins_completed": 128
+  },
+  "environment": {
+    "affinity": [
+      0
+    ],
+    "all_observed_identities_checked_after": true,
+    "executable_identity": {
+      "bytes": 6536120,
+      "sha256": "dc9c6efba6e3583b8a2570140928b5278d8d39858dfcfe3792ca39daba7e045f"
+    },
+    "full_interpreter_closure_attested": false,
+    "implementation": "cpython",
+    "nice": 15,
+    "observed_direct_dependencies": {
+      "gzip": {
+        "bytes": 24607,
+        "sha256": "c397e928174259f77190fb7ab15421196eadec4c0b3f33ef1b57ec5a8052eb56"
+      },
+      "hashlib": {
+        "bytes": 9446,
+        "sha256": "f129b330e6ab878a96085843b3606acd7d157b8fe6edfa15e37fa13988cef19c"
+      },
+      "io": {
+        "bytes": 3582,
+        "sha256": "7cec3cb8ac004058dd0a5af246e6d950fb59c7ddd0058fda48bcb3fcb98d8822"
+      },
+      "json": {
+        "bytes": 14147,
+        "sha256": "43e38afede6d52ae0d602a42209b9959fc66d6020a25bcf15921446f5d1c262f"
+      },
+      "resource": {
+        "bytes": 23552,
+        "sha256": "fea4562c2c5cf46f261b4c253c24b8a5c7e85783b330431f884685de90671698"
+      },
+      "stat": {
+        "bytes": 6308,
+        "sha256": "07217986d9b2172b509dab3578d18ac05ba768b418e1f1e8c90e38a8f7c2b3c6"
+      },
+      "time": {
+        "builtin": true
+      },
+      "zipfile": {
+        "bytes": 91672,
+        "sha256": "4067e573036149c17b2a80c288c392e1f574a9566c1d94332b2576b0c2b0a0d4"
+      },
+      "zlib": {
+        "builtin": true
+      }
+    },
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "rlimits_actual": {
+      "RLIMIT_AS": [
+        536870912,
+        536870912
+      ],
+      "RLIMIT_CPU": [
+        30,
+        35
+      ],
+      "RLIMIT_FSIZE": [
+        4194304,
+        4194304
+      ]
+    }
+  },
+  "no_new_scientific_execution_during_publication": true,
+  "original_RESULT": {
+    "bytes": 173169,
+    "sha256": "5385aa81b3086b1ca44c3f3b349cbb93767514bf7b542c2aa106ece3df717b0e"
+  },
+  "original_readback_receipt": {
+    "bytes": 3809,
+    "sha256": "b311a3783e0d45bc66c2c851c610d67836bcfbcf6e0b78a15f56e424c2bb51d1"
+  },
+  "original_sources": {
+    "actual_executed_source": {
+      "bytes": 20392,
+      "sha256": "433d30595cccd285dcb8eab60fe4e3cbefc9d619dfad443ed5cf718054e41432"
+    },
+    "data_archive": {
+      "bytes": 1259806,
+      "sha256": "b120e4d1023dcdb0491b9be4e668d97bd2b05e0a1ded5845e0528ec74a3fec5c"
+    },
+    "data_manifest": {
+      "bytes": 36797,
+      "sha256": "c38b4c401f63b24cd6e6c523956ca7f1780ba9445875b6f7f2cf6af6da0373fa"
+    },
+    "row_archive": {
+      "bytes": 599813,
+      "sha256": "7e2c4860aa4dcf8b104687f1bfb322681b8a95664f0e2cf36b72ba29a8da1c51"
+    },
+    "source_bundle": {
+      "bytes": 20536,
+      "sha256": "19d6a2a36e07230167e7654648c243dc6e56dcd7753aaa4d3b112fe3351d0bdc"
+    }
+  },
+  "passed": true,
+  "provider_process_scope": {
+    "cgroup_enforced": false,
+    "profile": {
+      "address_space_bytes": 17179869184,
+      "affinity_count": 1,
+      "aggregate_memory_or_CPU_quota_claimed": false,
+      "cgroup_enforced": false,
+      "core_bytes": 0,
+      "cpu_hard_seconds": 560,
+      "cpu_soft_seconds": 550,
+      "file_bytes": 4194304,
+      "name": "private-cpu-process-600-as16g-v1",
+      "nice": 15,
+      "nofile": 64,
+      "scope": "scientific-child-process",
+      "wall_seconds": 600
+    }
+  },
+  "runtime_release": {
+    "latest_official_inspect_blocker": "FIXED_RUNTIME_NOT_FOUND",
+    "prior_release_effect": "unknown",
+    "released_receipt_observed": false,
+    "source_science_rerun": false,
+    "state": "RELEASE_PENDING"
+  },
+  "schema": "hepta.e6.threshold-cloud.public-result.v1",
+  "scope": {
+    "Core_calls": 0,
+    "TEST_queries": 0,
+    "adoption_authorized": false,
+    "model_calls": 0,
+    "native_calls": 0,
+    "new_graphs_or_PMFs": 0,
+    "new_worlds": 0,
+    "parameter_writes": 0,
+    "quality_evaluated": false,
+    "whole_policy_new_NumPy_forward_equivalence": false
+  },
+  "summary": {
+    "adoption_authorized": false,
+    "all_old_support_continuation_ranks_proved": true,
+    "bisection_search_queries": 0,
+    "candidate_selected": false,
+    "direct_threshold_search_queries": 0,
+    "input_and_exact_arithmetic_passed": true,
+    "maximum_parameter_word": 4620693217682128896,
+    "maximum_parameter_word_hex": "4020000000000000",
+    "new_BLAS_or_hidden_calls": 0,
+    "new_NumPy_candidate_equivalence": false,
+    "new_evaluation_worlds": 0,
+    "new_graphs_or_PMFs": 0,
+    "original_action_counts": {
+      "1": 614,
+      "2": 186,
+      "3": 86,
+      "4": 252,
+      "5": 248
+    },
+    "parameter_writes": 0,
+    "physical_rows": 1386,
+    "positive_continuation_thresholds": 886,
+    "positive_rows_by_tick": [
+      128,
+      124,
+      122,
+      130,
+      184,
+      298,
+      400
+    ],
+    "quality_evaluated": false,
+    "scale_exponent": 0,
+    "scale_word_hex": "3ff0000000000000",
+    "schema": "hepta.e6.fixed-U4-exact-stopping-threshold-scan.v1",
+    "specified_RN_program_scope": "captured original u; separate RN bias write and RN add",
+    "unique_positive_thresholds": 886,
+    "unproved_rank_rows": [],
+    "worlds": 128
+  },
+  "task_id": "wsp3b67-colab-e6-bias-threshold-v1",
+  "trusted_original_execution_and_official_collection_verified_by_root": true,
+  "unchanged_sources_and_inputs": {
+    "passed": true,
+    "tracked_pairs": 18
+  }
+}

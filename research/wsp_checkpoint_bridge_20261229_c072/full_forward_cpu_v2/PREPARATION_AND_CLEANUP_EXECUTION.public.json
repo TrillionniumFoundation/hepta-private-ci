@@ -1,0 +1,108 @@
+{
+  "cleanup_removed_only_exact_task_owned_public_base_files": true,
+  "pocket4_originals_modified": false,
+  "private_input_and_fresh_output_retained": true,
+  "removed_bytes": 678203030,
+  "sanitization": "Original envelopes and launch nonces remain private. Exact job IDs, request digests, terminal state and source/result SHA256 are retained here.",
+  "schema": "hepta.wsp.fixed-forward-preparation-cleanup-lifecycle.v1",
+  "single_scientific_execution": true,
+  "stages": [
+    {
+      "created_unix_ms": 1798603541039,
+      "host_alias": "ai395",
+      "idempotency_key": "wsp-c072-laya-pinned-public-base-download-v1",
+      "job_id": "1a2c5200a2f-49c7-1ce1f",
+      "launch_reused": false,
+      "launch_state": "launched",
+      "phase": "public_base",
+      "request_digest": "7b606eefbc693afb341d6aaad3840607c1d235c6431145efeb04b48bae04a01f",
+      "result_sha256": "f122bad77d1e5235b71e1663527c3f786a0cfc1afbf2083151617c1b13f5a7e7",
+      "source_sha256": "b1eb56366c844cd1c3bc663fbb7aa1d9b3d551f9775e308b966c5faa1ef254c8",
+      "terminal": {
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      }
+    },
+    {
+      "created_unix_ms": 1798604748109,
+      "host_alias": "ai395",
+      "idempotency_key": "wsp-c072-laya-three-rows-six-configs-full-cpu-v2",
+      "job_id": "1a2c532754d-49c7-1d01f",
+      "launch_reused": false,
+      "launch_state": "launched",
+      "phase": "science",
+      "protocol_sha256": "2f13472b9dfe2212b3e8519e8ee3b09fbf93c84f3a3de27a29a24b9c2e96c9a1",
+      "request_digest": "ee3daf6f4b5fbdc6589fd560dc4f93aafabb942f3ecb22fbdde93e2f4d94a931",
+      "result_sha256": "ec60840822dc3e0e762f645cb7ea01419332dd1148bc0cb5b86576511c8678bf",
+      "source_sha256": "a8bead3cd913f0d5b3ae2fe02babcd8270f5a15f28b06aab3d74d19c36792cd2",
+      "terminal": {
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      }
+    },
+    {
+      "created_unix_ms": 1798605058094,
+      "host_alias": "ai395",
+      "idempotency_key": "wsp-c072-laya-owned-public-base-cleanup-v1",
+      "job_id": "1a2c537302e-49c7-1d0df",
+      "launch_reused": false,
+      "launch_state": "launched",
+      "phase": "cleanup",
+      "request_digest": "ef7831ab9b87dcbda932e4607409d53a65a9db7bbab619abea543a0201b2f4a1",
+      "request_resources": {
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 268435456,
+        "nice": 15,
+        "timeout_seconds": 60
+      },
+      "result_sha256": "4bf021e5c70a9173065917c398b6298b228e1f4c963b2e50022658a34380980b",
+      "source_sha256": "e53152eed0346bd25382973f3e77cd101303ae388b2f9db84321ceedf3d636ee",
+      "terminal": {
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      }
+    }
+  ]
+}

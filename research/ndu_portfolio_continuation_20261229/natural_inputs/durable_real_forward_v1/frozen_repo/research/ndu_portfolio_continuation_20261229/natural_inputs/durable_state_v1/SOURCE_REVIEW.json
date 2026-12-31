@@ -1,0 +1,55 @@
+{
+  "cases_declared": 17,
+  "findings_resolved": [
+    {
+      "issue": "opening a legacy BudgetOwner database leaked sqlite OperationalError before rejecting schema",
+      "resolution": "DurableOwner checks metadata before querying extension table; explicit old_database rejection added"
+    },
+    {
+      "issue": "prior qualification lacked two committed revisions with separately retained outboxes",
+      "resolution": "new case completes twice, fences through epoch 1 and 2, keeps both unacknowledged outputs, acknowledges only first, verifies newest snapshot and exact retained bytes plus two debits"
+    }
+  ],
+  "limitations": [
+    "source pass is not an execution pass",
+    "internal deadline is checked at case boundaries; external 60-second process-tree timeout remains necessary",
+    "opaque fixture bytes do not qualify real tensor codec",
+    "post-admission unknown execution remains pending without free retry",
+    "SQLite logical retained-byte accounting is not a disk-page quota",
+    "local outbox acknowledgement is not external exactly-once delivery"
+  ],
+  "prior_review_scope": "atomic DB completion, inherited reservation rules, crash boundaries, quota/storage accounting, opaque-payload semantics",
+  "reviewed_files": {
+    "DURABLE_PROTOCOL_ZH.md": {
+      "bytes": 6217,
+      "sha256": "edb909d7f127d6387d20e340a936b4370657be5f69edfe686bbc957841d752ae"
+    },
+    "__init__.py": {
+      "bytes": 70,
+      "sha256": "e6baab3f3d1c4f81c84daa2ae5b39136cb56914791c16d66d0226e0ca561bf3a"
+    },
+    "budget_types.py": {
+      "bytes": 3035,
+      "sha256": "4a308ee94b3f395b576034cca064064761da908b0d647395ea62b7cb96ea94fc"
+    },
+    "durable_owner.py": {
+      "bytes": 15198,
+      "sha256": "b37199036511b3d6975214ae8a8d62b40592ed051cdf6473e5e78201116c2220"
+    },
+    "qualification_helpers.py": {
+      "bytes": 6177,
+      "sha256": "acc36847fe18f551ba36e97ec95432e7771ed4f472ae1d99f138afccb048a36e"
+    },
+    "qualify_durable.py": {
+      "bytes": 13555,
+      "sha256": "1b958be9db9ce31790a94d9cb3c5b1cdd9845472b6e2618a1abf862754102197"
+    },
+    "shared_budget.py": {
+      "bytes": 12752,
+      "sha256": "1790bc3823c742271185bf0277940d4b0d97d0e95173771143d63ea35e24a9bb"
+    }
+  },
+  "schema": "hepta.independent-durable-owner-source-review.v1",
+  "scope": "source review only; no scientific execution or Torch",
+  "source_gate_passed": true
+}

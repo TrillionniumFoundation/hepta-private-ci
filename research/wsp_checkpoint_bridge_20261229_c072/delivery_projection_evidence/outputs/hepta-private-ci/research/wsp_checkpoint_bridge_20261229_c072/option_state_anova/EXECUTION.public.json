@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.fixed-option-row-variation.execution-receipt.v1",
+  "host": "pocket4",
+  "device": "CPU",
+  "job_id": "1a2c51a028c-49c7-1cd70",
+  "created_unix_ms": 1798603145868,
+  "request_digest": "a9fbadc4abd5b19b352b35f957867f7767d2a5793844334fba08d48090b7fd6c",
+  "source_sha256": "d143b2ac7d540fc4cef2cd5919042019ff8a8d3fcc095d7d2a8b74b7ca7af0eb",
+  "protocol_sha256": "d8e9876dceae63fc012b9cd81dd67adc2d65823d2a02385443a05f35d7e1d962",
+  "requested_resources": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 60
+  },
+  "fixed_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": "",
+    "HIP_VISIBLE_DEVICES": "",
+    "ROCR_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "authoritative_terminal_status": {
+    "at_unix_ms": 1798603146581,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c51a028c-49c7-1cd70",
+    "launch_nonce": "[REDACTED: launch_nonce excluded from delivery]",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 23064,
+        "stored": 23064
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stderr": "",
+  "remote_result": {
+    "bytes": 25324,
+    "sha256": "3a1d71e97f1e7fceee2c8fc49b40008b334e425daab319907e3e612245b9ba18"
+  },
+  "scope": "One read-only empirical decomposition and one fixed 6x768 contrast SVD; no projected head array, fitting, model forward or parameter artifact."
+}

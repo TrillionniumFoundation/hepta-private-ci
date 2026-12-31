@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.probability-readout.singular-qualification.v1",
+  "passed": true,
+  "checks": [
+    {
+      "name": "singular_design_ridge_0.0001",
+      "max_field_error": 3.164135620181696e-14,
+      "bound": 3e-12,
+      "passed": true
+    },
+    {
+      "name": "singular_design_ridge_0.01",
+      "max_field_error": 1.1452162366198855e-16,
+      "bound": 3e-12,
+      "passed": true
+    },
+    {
+      "name": "singular_design_ridge_1.0",
+      "max_field_error": 2.6985964133627386e-17,
+      "bound": 3e-12,
+      "passed": true
+    },
+    {
+      "name": "centered_coefficient_minimum_norm",
+      "rank": 2,
+      "max_prediction_change": 0.0,
+      "nonbias_squared_norm_increase": 8.213999999999999,
+      "passed": true
+    },
+    {
+      "name": "zero_feature_prior_0.0",
+      "max_prediction_error": 0.0,
+      "bound": 3e-12,
+      "passed": true
+    },
+    {
+      "name": "zero_feature_prior_0.0001",
+      "max_prediction_error": 0.0,
+      "bound": 3e-12,
+      "passed": true
+    },
+    {
+      "name": "zero_feature_prior_0.01",
+      "max_prediction_error": 0.0,
+      "bound": 3e-12,
+      "passed": true
+    },
+    {
+      "name": "zero_feature_prior_1.0",
+      "max_prediction_error": 0.0,
+      "bound": 3e-12,
+      "passed": true
+    }
+  ],
+  "numpy": "2.3.5",
+  "probability_sha256": "87d063e5b91b5654a597d8de20b1b311530ad27579bbb8e77d8ec09d6cef629d",
+  "qualifier_sha256": "0dd54e5f4d158dfc5544609861bb1bd4a36205e0a980faecebbf53eb1bae5109",
+  "scope": "Required singular-design oracle coverage; no natural data or model selection. Original gate and tolerances remain unchanged."
+}

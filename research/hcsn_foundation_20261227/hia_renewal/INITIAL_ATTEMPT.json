@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.hcsn.native-affine-renewal.failed-attempt.v1",
+  "runtime_source_sha256": "a6d078615a6b0d26c915f82c6ef2f244f189ee3f8285c61279e578a5b31469bc",
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "/home/alex/hcsn_direct_c7da57679085/hia_renewal/native_renewal.py",
+        "--directory",
+        "/home/alex/hcsn_direct_c7da57679085/hia_renewal",
+        "--source-root",
+        "/home/alex/hcsn_direct_c7da57679085/source"
+      ],
+      "created_unix_ms": 1798393856643,
+      "cwd": "/home/alex/hcsn_direct_c7da57679085",
+      "env_keys": [
+        "CUDA_VISIBLE_DEVICES",
+        "HIP_VISIBLE_DEVICES",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "ROCR_VISIBLE_DEVICES"
+      ],
+      "executable": "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+      "execution_mode": "operator",
+      "host": "pocket4",
+      "id": "1a2b8a08283-49c7-65a",
+      "idempotency_key": "hcsn-event-hia-renewal-qualify-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2b8a08283-49c7-65a",
+      "request_digest": "eaff30f361d0e71ad7470fe7fdaebd57d6744526b75988ce950e20f6512ebf7e",
+      "request_fingerprint": 16933306945812621000,
+      "ssh_target": "hepta-pocket4",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2b8a08283-49c7-65a"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2b8a08283-49c7-65a"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "logs": {
+    "audit_recorded": true,
+    "job_id": "1a2b8a08283-49c7-65a",
+    "stderr": {
+      "bytes_hex": "1b5b313b39316d452d3030316820726f6353484d454d1b5b306d20436f756c64206e6f74206f70656e206c69626e756d612e2052657475726e696e67091b5b39306d4e554d4157726170706572407372632f6764612f6e756d615f777261707065722e6370703a34381b5b306d0a54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520222f686f6d652f616c65782f6863736e5f6469726563745f6337646135373637393038352f6869615f72656e6577616c2f6e61746976655f72656e6577616c2e7079222c206c696e65203236392c20696e203c6d6f64756c653e0a202020207072696e74286a736f6e2e64756d7073287175616c69667928617267732e6469726563746f72792c20617267732e736f757263655f726f6f74292c20696e64656e743d3229290a2020202020202020202020202020202020202020207e7e7e7e7e7e7e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a202046696c6520222f686f6d652f616c65782f6863736e5f6469726563745f6337646135373637393038352f6869615f72656e6577616c2f6e61746976655f72656e6577616c2e7079222c206c696e65203231322c20696e207175616c6966790a202020207265706f72745b22757073747265616d5f636f6e73756d65725f636f6d70617269736f6e225d203d20636f6d706172655f757073747265616d286e61746976652c20736f757263655f726f6f74290a2020202020202020202020202020202020202020202020202020202020202020202020202020202020202020207e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a202046696c6520222f686f6d652f616c65782f6863736e5f6469726563745f6337646135373637393038352f6869615f72656e6577616c2f6e61746976655f72656e6577616c2e7079222c206c696e65203235322c20696e20636f6d706172655f757073747265616d0a20202020776f726473203d206e61746976652e7374657028776f7264732c207175616e74697a6528707265706172656429290a202020202020202020202020202020202020202020202020202020202020207e7e7e7e7e7e7e7e5e5e5e5e5e5e5e5e5e5e0a202046696c6520222f686f6d652f616c65782f6863736e5f6469726563745f6337646135373637393038352f6869615f72656e6577616c2f6e61746976655f72656e6577616c2e7079222c206c696e652034312c20696e207175616e74697a650a2020202072616973652056616c75654572726f722822636f656666696369656e7420696e76617269616e63652f636f6e7472616374696f6e20646f6d61696e22290a56616c75654572726f723a20636f656666696369656e7420696e76617269616e63652f636f6e7472616374696f6e20646f6d61696e0a",
+      "eof": true,
+      "next_offset": 1068,
+      "offset": 0,
+      "size": 1068,
+      "text": "\u001b[1;91mE-001h rocSHMEM\u001b[0m Could not open libnuma. Returning\t\u001b[90mNUMAWrapper@src/gda/numa_wrapper.cpp:48\u001b[0m\nTraceback (most recent call last):\n  File \"/home/alex/hcsn_direct_c7da57679085/hia_renewal/native_renewal.py\", line 269, in <module>\n    print(json.dumps(qualify(args.directory, args.source_root), indent=2))\n                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/alex/hcsn_direct_c7da57679085/hia_renewal/native_renewal.py\", line 212, in qualify\n    report[\"upstream_consumer_comparison\"] = compare_upstream(native, source_root)\n                                             ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/alex/hcsn_direct_c7da57679085/hia_renewal/native_renewal.py\", line 252, in compare_upstream\n    words = native.step(words, quantize(prepared))\n                               ~~~~~~~~^^^^^^^^^^\n  File \"/home/alex/hcsn_direct_c7da57679085/hia_renewal/native_renewal.py\", line 41, in quantize\n    raise ValueError(\"coefficient invariance/contraction domain\")\nValueError: coefficient invariance/contraction domain\n"
+    },
+    "stdout": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    }
+  },
+  "diagnostic_launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-c",
+        "import sys,json,math\nsys.path.insert(0,'/home/alex/hcsn_direct_c7da57679085/source')\nimport torch\nfrom tools.hcsn.direct_stem_20261227.upstream.model import affine_coefficients\ntorch.set_num_threads(2)\npairs=[(d,t) for d in (-10.,-3.,0.,.5,.82499,.825,.82501,1.,2.,5.,10.) for t in (-100.,-12.,-3.,0.,3.,12.,100.)]\nfor dtype in (torch.float64,torch.float32):\n d=torch.tensor([p[0] for p in pairs],dtype=dtype).reshape(1,-1,1);t=torch.tensor([p[1] for p in pairs],dtype=dtype).reshape(1,-1,1);q=affine_coefficients(d,t,.05,1.)\n rows=[]\n for i,p in enumerate(pairs):\n  v={k:float(q[k][0,i,0]) for k in ('db','g','rb','da','ra')};b=v['db']+v['g']+v['rb'];a=v['da']+v['ra'];w={k:math.floor(x*2**24) for k,x in v.items()}\n  if b>1 or a>1:rows.append(dict(pair=p,coeff=v,budget_overshoot=max(b,a)-1,q_b_sum=w['db']+w['g']+w['rb'],q_a_sum=w['da']+w['ra']))\n print(json.dumps({'dtype':str(dtype),'overbox_rows':rows}))"
+      ],
+      "created_unix_ms": 1798393939089,
+      "cwd": "/home/alex/hcsn_direct_c7da57679085",
+      "env_keys": [
+        "CUDA_VISIBLE_DEVICES",
+        "HIP_VISIBLE_DEVICES",
+        "ROCR_VISIBLE_DEVICES"
+      ],
+      "executable": "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+      "execution_mode": "operator",
+      "host": "pocket4",
+      "id": "1a2b8a1c491-49c7-67c",
+      "idempotency_key": "hcsn-event-hia-renewal-f32-diagnostic-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2b8a1c491-49c7-67c",
+      "request_digest": "2c7acacddf8d9b9b34d9946110d9610af08af9840db08fb938ba498d0e42e784",
+      "request_fingerprint": 3205097070395235300,
+      "ssh_target": "hepta-pocket4",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2b8a1c491-49c7-67c"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2b8a1c491-49c7-67c"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "diagnostic_logs": {
+    "audit_recorded": true,
+    "job_id": "1a2b8a1c491-49c7-67c",
+    "stderr": {
+      "bytes_hex": "1b5b313b39316d452d3030316820726f6353484d454d1b5b306d20436f756c64206e6f74206f70656e206c69626e756d612e2052657475726e696e67091b5b39306d4e554d4157726170706572407372632f6764612f6e756d615f777261707065722e6370703a34381b5b306d0a",
+      "eof": true,
+      "next_offset": 110,
+      "offset": 0,
+      "size": 110,
+      "text": "\u001b[1;91mE-001h rocSHMEM\u001b[0m Could not open libnuma. Returning\t\u001b[90mNUMAWrapper@src/gda/numa_wrapper.cpp:48\u001b[0m\n"
+    },
+    "stdout": {
+      "bytes_hex": "7b226474797065223a2022746f7263682e666c6f61743634222c20226f766572626f785f726f7773223a205b5d7d0a7b226474797065223a2022746f7263682e666c6f61743332222c20226f766572626f785f726f7773223a205b7b2270616972223a205b2d31302e302c20332e305d2c2022636f656666223a207b226462223a20302e343838363030393939313136383937362c202267223a20322e333631343939303531383631363731652d31302c20227262223a20302e30393538383435313638333532313237312c20226461223a20302e363230333439323238333832313130362c20227261223a20302e333739363530383031343230323131387d2c20226275646765745f6f76657273686f6f74223a20322e39383032333232333837363935333132652d30382c2022715f625f73756d223a20393830363033392c2022715f615f73756d223a2031363737373231367d5d7d0a",
+      "eof": true,
+      "next_offset": 345,
+      "offset": 0,
+      "size": 345,
+      "text": "{\"dtype\": \"torch.float64\", \"overbox_rows\": []}\n{\"dtype\": \"torch.float32\", \"overbox_rows\": [{\"pair\": [-10.0, 3.0], \"coeff\": {\"db\": 0.4886009991168976, \"g\": 2.361499051861671e-10, \"rb\": 0.09588451683521271, \"da\": 0.6203492283821106, \"ra\": 0.3796508014202118}, \"budget_overshoot\": 2.9802322387695312e-08, \"q_b_sum\": 9806039, \"q_a_sum\": 16777216}]}\n"
+    }
+  },
+  "correction": "Explicit float32 preparation budget 2^-23; floor only; exact integer guards remain mandatory; Core and ELF unchanged."
+}

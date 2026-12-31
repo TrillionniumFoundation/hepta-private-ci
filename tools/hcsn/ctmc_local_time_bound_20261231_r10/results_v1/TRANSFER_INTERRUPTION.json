@@ -1,0 +1,14 @@
+{
+  "type": "read_only_transfer_orchestration_cancelled",
+  "science_reexecutions": 0,
+  "original_files_unchanged": true,
+  "observed_notification": {
+    "reported_completed_reads": 23,
+    "reported_failures": 1
+  },
+  "limitation": "Terminating the yielded orchestration discarded its uncommitted function-store writes; exact completed ranges/error payload were not retained. Only reread the same immutable originals; do not infer a science failure or restart.",
+  "complete_file_sha256": [
+    "961301cf881eb132a0588cf6a1481eac84b77ac68d96ffa0db95facf498e4221",
+    "6cb666a648a1dd10781f02e716b2b408ff81b67f82150a1c1a03f41724b3a158"
+  ]
+}

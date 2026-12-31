@@ -1,0 +1,73 @@
+--- a/codex-rs/.config/nextest.toml
++++ scoped/codex-rs/.config/nextest.toml
+@@ -44,34 +44,6 @@
+ slow-timeout = { period = "30s", terminate-after = 2 }
+ 
+ [[profile.default.overrides]]
+-filter = 'package(codex-app-server-protocol) & (test(typescript_schema_fixtures_match_generated) | test(json_schema_fixtures_match_generated) | test(generate_ts_with_experimental_api_retains_experimental_entries) | test(generated_ts_optional_nullable_fields_only_in_params) | test(generate_json_filters_experimental_fields_and_methods))'
+-test-group = 'app_server_protocol_codegen'
+-
+-[[profile.default.overrides]]
+-# These integration tests spawn a fresh app-server subprocess per case.
+-# Keep the library unit tests parallel.
+-filter = 'package(codex-app-server) & kind(test)'
+-test-group = 'app_server_integration'
+-
+-[[profile.local.overrides]]
+-# Use up to four app-server subprocesses locally. The global nextest pool still
+-# limits this to the machine's logical CPU count.
+-filter = 'package(codex-app-server) & kind(test)'
+-test-group = 'app_server_integration_local'
+-
+-[[profile.default.overrides]]
+-# These tests exercise full Codex turns and apply_patch execution, and they are
+-# sensitive to Windows runner process-startup stalls when many cases launch at once.
+-filter = 'package(codex-core) & kind(test) & test(apply_patch_cli)'
+-test-group = 'core_apply_patch_cli_integration'
+-
+-[[profile.default.overrides]]
+-# These tests create restricted-token Windows child processes and private desktops.
+-# Serialize them to avoid exhausting Windows session/global desktop resources in CI.
+-filter = 'package(codex-windows-sandbox) & test(legacy_)'
+-test-group = 'windows_sandbox_legacy_sessions'
+-
+-[[profile.default.overrides]]
+ # This Codex-home startup path still exceeded the broader Windows-heavy ceiling
+ # in both Windows full-CI lanes after contention was reduced.
+ platform = 'cfg(windows)'
+@@ -95,35 +67,3 @@
+ [test-groups.hepta_durable_capacity]
+ max-threads = 1
+ 
+-[[profile.default.overrides]]
+-filter = 'package(codex-hepta-learning-ledger) & test(history_exceeds_v1_record_capacity_without_resetting_chain_or_limits)'
+-test-group = 'hepta_durable_capacity'
+-slow-timeout = { period = "30s", terminate-after = 6 }
+-
+-[[profile.default.overrides]]
+-filter = 'package(codex-hepta-learning-ledger) & test(signed_product_history_curve_append_lookup_reopen_and_exact_retry)'
+-test-group = 'hepta_durable_capacity'
+-slow-timeout = { period = "30s", terminate-after = 20 }
+-retries = 0
+-
+-# Measure all four growth/reopen points and 256 real atomic domain commits.
+-# This full storage experiment preserves operation leases, child deadlines and
+-# the product latency acceptance threshold.
+-[[profile.default.overrides]]
+-filter = 'package(codex-hepta-operations) & test(growing_history_keeps_early_identity_and_domain_count_after_restart)'
+-test-group = 'hepta_durable_capacity'
+-slow-timeout = { period = "30s", terminate-after = 20 }
+-retries = 0
+-
+-# The 256-instance workload registers real durable state and competes with
+-# the paired-process fixture for the same filesystem and subprocess budget.
+-[[profile.default.overrides]]
+-filter = 'package(codex-hepta-supervisor) & test(qualifies_256_instances_fault_waves_and_global_lock_hol)'
+-test-group = 'hepta_durable_capacity'
+-slow-timeout = { period = "30s", terminate-after = 20 }
+-retries = 0
+-
+-[[profile.default.overrides]]
+-filter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'
+-test-group = 'hepta_durable_capacity'
+-slow-timeout = { period = "30s", terminate-after = 6 }

@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.natural-text-causal-memory-probe.v1",
+  "lags": [
+    {
+      "lag_tokens": 0,
+      "suffix_target_bytes": 16,
+      "suffix_nll_nats": 2.4103493690490723,
+      "prefix_embedding_gradient_squared_l2": 0.003802855931037138,
+      "initial_state_gradient_squared_l2": [
+        0.2983047212052103,
+        0.0014808475603298485,
+        0.049524101025383564,
+        0.0003906292523524645
+      ],
+      "prefix_embedding_gradient_nonzero": true,
+      "state_difference_linf_by_layer": [
+        0.45445969700813293,
+        0.4202544391155243
+      ],
+      "logit_difference_linf": 2.5712108612060547
+    },
+    {
+      "lag_tokens": 16,
+      "suffix_target_bytes": 16,
+      "suffix_nll_nats": 2.574748992919922,
+      "prefix_embedding_gradient_squared_l2": 1.0402852250020647e-05,
+      "initial_state_gradient_squared_l2": [
+        0.059289157420910274,
+        7.778909213581751e-05,
+        0.02042565196080167,
+        6.019821118774531e-05
+      ],
+      "prefix_embedding_gradient_nonzero": true,
+      "state_difference_linf_by_layer": [
+        0.07430309057235718,
+        0.030611753463745117
+      ],
+      "logit_difference_linf": 0.3862161636352539
+    },
+    {
+      "lag_tokens": 32,
+      "suffix_target_bytes": 16,
+      "suffix_nll_nats": 2.4026408195495605,
+      "prefix_embedding_gradient_squared_l2": 8.447969141131237e-06,
+      "initial_state_gradient_squared_l2": [
+        0.046548044494721094,
+        0.00011010935909977663,
+        0.022583084643904093,
+        5.542167587460559e-05
+      ],
+      "prefix_embedding_gradient_nonzero": true,
+      "state_difference_linf_by_layer": [
+        0.04109552502632141,
+        0.021217525005340576
+      ],
+      "logit_difference_linf": 0.2052903175354004
+    },
+    {
+      "lag_tokens": 64,
+      "suffix_target_bytes": 16,
+      "suffix_nll_nats": 1.5560060739517212,
+      "prefix_embedding_gradient_squared_l2": 1.020157749345654e-06,
+      "initial_state_gradient_squared_l2": [
+        0.004686280183503378,
+        4.016918700253951e-05,
+        0.023450880324424467,
+        7.451428446004539e-05
+      ],
+      "prefix_embedding_gradient_nonzero": true,
+      "state_difference_linf_by_layer": [
+        0.017855703830718994,
+        0.010442852973937988
+      ],
+      "logit_difference_linf": 0.07130146026611328
+    },
+    {
+      "lag_tokens": 128,
+      "suffix_target_bytes": 16,
+      "suffix_nll_nats": 1.7727559804916382,
+      "prefix_embedding_gradient_squared_l2": 7.782422981162354e-07,
+      "initial_state_gradient_squared_l2": [
+        0.0059790185561962375,
+        6.883195356804575e-05,
+        0.007998728476243038,
+        9.502384818867759e-05
+      ],
+      "prefix_embedding_gradient_nonzero": true,
+      "state_difference_linf_by_layer": [
+        0.007632941007614136,
+        0.004071712493896484
+      ],
+      "logit_difference_linf": 0.025928497314453125
+    },
+    {
+      "lag_tokens": 256,
+      "suffix_target_bytes": 16,
+      "suffix_nll_nats": 1.706778645515442,
+      "prefix_embedding_gradient_squared_l2": 1.329177436559903e-07,
+      "initial_state_gradient_squared_l2": [
+        0.0015584050545888511,
+        4.7386810424527234e-05,
+        0.004692158421781555,
+        0.00010450945243744954
+      ],
+      "prefix_embedding_gradient_nonzero": true,
+      "state_difference_linf_by_layer": [
+        0.001507878303527832,
+        0.0018069744110107422
+      ],
+      "logit_difference_linf": 0.004061222076416016
+    }
+  ],
+  "prefix_a_sha256": "6848642a2f6142ef03025f89d36d592339522fd8038c433a05f9c58d65d6b88a",
+  "prefix_b_sha256": "d00b25e3a866f6bea282356a88a5fd7c897efd395c8b30935b3aa64a11c75c21",
+  "common_future_sha256": "c3e0d9483868c018f2bc6b93d758a0b7947a842cb087d3968a72b4895e53a606",
+  "initial_state_difference_linf_by_layer": [
+    0.45445969700813293,
+    0.4202544391155243
+  ],
+  "prefix_ranges": "64 bytes at offset 512 of training chapters I and II",
+  "common_future_range": "273 bytes at offset 576 of training chapter I",
+  "teacher_forced_common_future": true,
+  "prefix_graph_detached": false,
+  "all_lags_retained": true,
+  "state_decay_is_a_measurement_not_a_pass_fail_quality_threshold": true,
+  "source_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+  "checkpoint_sha256": "2f890f70f963ac48347aa5e2177272136cccc0c3eda114e830e1df43afd2d419",
+  "config_file_sha256": "b743ae515dfcdf8a1a3e46d13439944fa6ce431c7d06a0dfd97243eb2c500b43",
+  "configuration_sha256": "083097046c09fdd9f4ab296d37de74eddb9e507cf3270999b449b5ee23a27494",
+  "configuration_bound_reload": true,
+  "generation": {
+    "prompt": "A quiet lantern stood beside the window",
+    "prompt_sha256": "0c838e3d7727bd1f6651d1da20dbfd1739ea6052a8231261928c04a848dcd21e",
+    "prompt_bytes": 39,
+    "initial_state": {
+      "sha256": "1ac0aae5746e0a9afd5a75239b630b45aa5e49289002c661f05cb2789a5e6667",
+      "tensor_shapes": [
+        [
+          1,
+          32
+        ],
+        [
+          1,
+          32
+        ],
+        [
+          1,
+          32
+        ],
+        [
+          1,
+          32
+        ]
+      ]
+    },
+    "generated_bytes": 64,
+    "generated_sha256": "1d8705416ec54c6fb0e312626a934612acfca2c0dac34cc7698f5dd24dab420c",
+    "utf8_replacement_characters": 0,
+    "unique_output_bytes": 18,
+    "sample_seed": 2943,
+    "temperature": 0.8,
+    "encode_seconds": 0.005044763000000785,
+    "generation_seconds": 0.1545495180000671,
+    "output_bytes_per_second": 414.1067589739892,
+    "full_vs_chunked_prompt_max_abs_logit_error": 2.86102294921875e-06,
+    "recurrent_state_reused_for_every_generated_byte": true,
+    "no_template_or_echo_decoder": true
+  }
+}

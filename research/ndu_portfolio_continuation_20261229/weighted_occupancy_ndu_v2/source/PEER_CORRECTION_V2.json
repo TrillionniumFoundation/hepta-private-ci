@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.weighted-occupancy-ndu.peer-correction.v2",
+  "status": "SOURCE_EXPLANATION_CORRECTED_PENDING_FINAL_PEER_PACKET_IDENTITY",
+  "finding_author": "/root/restart_ledger",
+  "previous_main": {
+    "git_blob": "ef20469623ed65c7c04125b801948b5a393beeb9",
+    "sha256": "68c79f0ed9ae84d1a483ff400430a398e8e1851e1e5d9faf48144d44c1ebb6b2",
+    "bytes": 11162
+  },
+  "corrected_main": {
+    "path": "WEIGHTED_OCCUPANCY_NDU_V2_ZH.md",
+    "bytes": 11183,
+    "sha256": "9e657f41262be41b10de384e9f82c3bee42f4a2e6fd1f63c900f901135f2a02f",
+    "lines": 202,
+    "git_blob": "0ba4fdde2d8105e70658d0ff2a972e1e0d125540"
+  },
+  "change": {
+    "before": "已在较早的核替换中计费",
+    "after": "已在初始律差 δ_b 或较早的核替换中计费",
+    "occurrences": 1,
+    "all_other_main_bytes_unchanged": true,
+    "reason": "A true-only prefix can first differ through the initial law even when all transition kernels agree. The displayed path-TV bound already includes delta_b; the explanation must cover that case."
+  },
+  "formulas_changed": false,
+  "contract_changed": false,
+  "basis_changed": false,
+  "original_v1_preserved": true,
+  "peer_scope_notes": [
+    "Absorbing padding used to compare path measures does not introduce NDU time steps absent from the defined task.",
+    "The 135 multiplication and 70 addition limits cover only the Z contraction, excluding validation and other work.",
+    "The stopping-time failure statement is P(T is finite and failure at T) <= alpha.",
+    "Any statistical critic or endpoint interval error must be covered by the common calibrated event or its own accounted error budget."
+  ],
+  "scientific_executions": 0
+}

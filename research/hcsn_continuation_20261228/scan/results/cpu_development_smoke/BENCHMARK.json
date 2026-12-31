@@ -1,0 +1,340 @@
+{
+  "schema": "hepta.hcsn.scan.benchmark.v1",
+  "source": {
+    "research/hcsn_continuation_20261228/scan/PROTOCOL.json": "33c50460b17983c388332dcf555ab07d660b8ca3bb87b41bafbef7af5502f848",
+    "research/hcsn_continuation_20261228/scan/THEORY.md": "3ed8d732be8e23904d47de8230c5238c19d6285e8ebcdcef8deefc613a19aa99",
+    "tools/hcsn/direct_stem_20261227/upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "tools/hcsn/direct_stem_20261227/upstream/model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+    "tools/hcsn/linear_work_scan_20261228/benchmark.py": "b20b4d4bedb5811573032730f3bc9228e8070299ed1e7a4bf6ba71fb8155c526",
+    "tools/hcsn/linear_work_scan_20261228/evidence.py": "f6543b33988365f51ea962b75b1ae219a320dc2831089f7b4f75dca1709068fc",
+    "tools/hcsn/linear_work_scan_20261228/qualify.py": "c1e384500185232c610a06394d28dd2a5d1895f3d45d79db00f4432e7ac51594",
+    "tools/hcsn/linear_work_scan_20261228/scan.py": "322f81cda5dacd595b13de14c6253fcb03bdc5156d2959c5a74efea543e3afcb",
+    "tools/hcsn/linear_work_scan_20261228/stem.py": "85d35a2f23c0d4ea72e10fa9e60d5f0227a71656a4654153b07fb35dd0581ff3"
+  },
+  "limits_sha256": "57fbefe9529ce14c34910d7c089d603fa6dd46f59c126a5ca60da464bf80f2f4",
+  "protocol": {
+    "schema": "hepta.hcsn.linear-work-scan.protocol.v1",
+    "date": "2026-12-28",
+    "baseline_commit": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+    "objective": "Qualify a linear-work exact-real renewal prefix and complete first-order sequence adjoint; measure implementations before speed claims.",
+    "source": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+    "seed": 20261228,
+    "qualification_shapes": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        3
+      ],
+      [
+        2,
+        3,
+        5
+      ],
+      [
+        3,
+        7,
+        9
+      ],
+      [
+        2,
+        32,
+        11
+      ],
+      [
+        1,
+        257,
+        7
+      ]
+    ],
+    "qualification_dtypes": [
+      "float64",
+      "float32"
+    ],
+    "absolute_tolerance": {
+      "float64": 2e-11,
+      "float32": 2e-05
+    },
+    "relative_tolerance": {
+      "float64": 2e-10,
+      "float32": 0.0002
+    },
+    "finite_difference": {
+      "dtype": "float64",
+      "epsilon": 1e-06,
+      "absolute_tolerance": 2e-07,
+      "relative_tolerance": 2e-06
+    },
+    "stem": {
+      "layers": 3,
+      "width": 32,
+      "input_dim": 9,
+      "head_dim": 6,
+      "batch": 2,
+      "time": 65
+    },
+    "benchmark_shapes": [
+      [
+        2,
+        128,
+        64
+      ],
+      [
+        4,
+        512,
+        128
+      ],
+      [
+        2,
+        2048,
+        128
+      ],
+      [
+        1,
+        8192,
+        128
+      ]
+    ],
+    "benchmark_modes": [
+      "sequential",
+      "parallel",
+      "tree",
+      "manual"
+    ],
+    "benchmark_dtype": "float32",
+    "benchmark_warmups": 2,
+    "benchmark_repeats": 7,
+    "benchmark_rotation": "cyclic order by repeat; identical inputs and loss weights",
+    "measurements": [
+      "forward_seconds",
+      "forward_backward_seconds",
+      "cuda_peak_allocated_bytes_above_inputs",
+      "all_repeats",
+      "all_failures",
+      "source_digests",
+      "device_software_profile"
+    ],
+    "training_claim": "none: changes execution but supplies no semantic knowledge and does not replace BP",
+    "limits": [
+      "Manual backward is first-order only.",
+      "No global HIA slot changes.",
+      "No frozen checkpoint/report is relabeled.",
+      "Floating reassociation is qualified, not bitwise equality.",
+      "Scan-only timing excludes channel preparation, dense layers and complete optimization.",
+      "No whole-model constant-memory or hardware-energy claim."
+    ]
+  },
+  "limits": {
+    "benchmark_per_mode_seconds_cap": 180,
+    "benchmark_limit_policy": "A completed measurement is retained; stop additional repeats for that mode after its cumulative measured time reaches cap. No completed sample is dropped; incomplete arms are not compared as same-budget successful runs."
+  },
+  "profile": {
+    "python": "3.12.16",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "device": "cpu",
+    "cpu_threads": 2,
+    "cuda_runtime": null,
+    "device_name": "",
+    "tf32_matmul": false
+  },
+  "development_smoke": true,
+  "cases": [
+    {
+      "shape": [
+        2,
+        128,
+        64
+      ],
+      "tree_compositions_per_coordinate": 247,
+      "previous_parallel_compositions_per_coordinate": 769,
+      "arms": {
+        "sequential": {
+          "samples": [
+            {
+              "round": 1,
+              "warmup": false,
+              "forward": {
+                "seconds": 0.0043206240000017715,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 1.7881393432617188e-07,
+                "numerical_gate": true
+              },
+              "forward_backward": {
+                "seconds": 0.018714800999987347,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 9.5367431640625e-07,
+                "numerical_gate": true
+              }
+            }
+          ],
+          "warmups": [
+            {
+              "round": 0,
+              "warmup": true,
+              "forward": {
+                "seconds": 0.004501891000018077,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 1.7881393432617188e-07,
+                "numerical_gate": true
+              },
+              "forward_backward": {
+                "seconds": 0.019764316999953735,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 9.5367431640625e-07,
+                "numerical_gate": true
+              }
+            }
+          ],
+          "measured_seconds": 0.04730163299996093,
+          "status": "complete"
+        },
+        "parallel": {
+          "samples": [
+            {
+              "round": 1,
+              "warmup": false,
+              "forward": {
+                "seconds": 0.0013369060000059108,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 0.0,
+                "numerical_gate": true
+              },
+              "forward_backward": {
+                "seconds": 0.004826718000003893,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 0.0,
+                "numerical_gate": true
+              }
+            }
+          ],
+          "warmups": [
+            {
+              "round": 0,
+              "warmup": true,
+              "forward": {
+                "seconds": 0.0013777369999843359,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 0.0,
+                "numerical_gate": true
+              },
+              "forward_backward": {
+                "seconds": 0.009554572000070038,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 0.0,
+                "numerical_gate": true
+              }
+            }
+          ],
+          "measured_seconds": 0.01709593300006418,
+          "status": "complete"
+        },
+        "tree": {
+          "samples": [
+            {
+              "round": 1,
+              "warmup": false,
+              "forward": {
+                "seconds": 0.0021568519999846103,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 1.7881393432617188e-07,
+                "numerical_gate": true
+              },
+              "forward_backward": {
+                "seconds": 0.007980596999914269,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 9.5367431640625e-07,
+                "numerical_gate": true
+              }
+            }
+          ],
+          "warmups": [
+            {
+              "round": 0,
+              "warmup": true,
+              "forward": {
+                "seconds": 0.0023688630000151534,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 1.7881393432617188e-07,
+                "numerical_gate": true
+              },
+              "forward_backward": {
+                "seconds": 0.024642105999987507,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 9.5367431640625e-07,
+                "numerical_gate": true
+              }
+            }
+          ],
+          "measured_seconds": 0.03714841799990154,
+          "status": "complete"
+        },
+        "manual": {
+          "samples": [
+            {
+              "round": 1,
+              "warmup": false,
+              "forward": {
+                "seconds": 0.0023567549999370385,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 1.7881393432617188e-07,
+                "numerical_gate": true
+              },
+              "forward_backward": {
+                "seconds": 0.004386961000022893,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 9.5367431640625e-07,
+                "numerical_gate": true
+              }
+            }
+          ],
+          "warmups": [
+            {
+              "round": 0,
+              "warmup": true,
+              "forward": {
+                "seconds": 0.002981004000048415,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 1.7881393432617188e-07,
+                "numerical_gate": true
+              },
+              "forward_backward": {
+                "seconds": 0.0035368510000353126,
+                "cuda_peak_allocated_bytes_above_inputs": null,
+                "finite": true,
+                "maximum_absolute_error": 9.5367431640625e-07,
+                "numerical_gate": true
+              }
+            }
+          ],
+          "measured_seconds": 0.01326157100004366,
+          "status": "complete"
+        }
+      },
+      "numerical_reference_wall_seconds": 0.7004707730000064
+    }
+  ],
+  "status": "complete",
+  "source_unchanged": true,
+  "total_wall_seconds": 3.2672644650000393
+}

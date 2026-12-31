@@ -1,0 +1,52 @@
+{
+  "changes": [
+    {
+      "change": "The L-Lipschitz sufficient step formula explicitly assumes L>0; L=0 is handled directly by the first-order expression.",
+      "section": 3
+    },
+    {
+      "change": "The sum alpha_i grad Y_i is a complete single-stage gradient only when rate r is theta-independent. For differentiable r(theta), add Delta grad_theta r / (1+rho Delta+lambda Delta tanh U).",
+      "section": 4
+    }
+  ],
+  "mechanical_change": "title V1 -> V2",
+  "prior_version_retained": [
+    {
+      "bytes": 12058,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/joint_training_portfolio_update_source_v1/THEORY_AND_VERSIONED_UPDATE_V1_ZH.md",
+      "sha256": "3f76d8cf3d63a91dfb63ef76be3b7ed52ec672b6d31cfb2a95c83cefde41c338"
+    },
+    {
+      "bytes": 5755,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/joint_training_portfolio_update_source_v1/SOURCE_BASIS_V1.json",
+      "sha256": "2db61ddbcc27c8ad0d30f965d86cf8776af3cd49f1a93eb46541dc7e2b2fb63c"
+    },
+    {
+      "bytes": 5139,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/joint_training_portfolio_update_source_v1/SOURCE_FREEZE_V1.json",
+      "sha256": "2024fc4575ec9d0f54d5e0704233c063165938c78390e82e3a01a2e540af2fce"
+    },
+    {
+      "bytes": 1755,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/joint_training_portfolio_update_source_v1/SOURCE_CANDIDATE_V1.json",
+      "sha256": "f5fcc3488f905c53e5ada534c4c77c7f4d85968e31f302a9d782c41bb091e226"
+    },
+    {
+      "bytes": 9516,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/joint_training_portfolio_update_source_v1/SOURCE_PREPARATION_RECEIPT_V1.json",
+      "sha256": "6f6c6974da6ae0491fa9774c2f237b3e5f2e9f78d8380b8af32c6695de07b158"
+    }
+  ],
+  "reason": "root full-paper review requested two explicit derivative/Armijo conditions",
+  "schema": "hepta.joint-training-portfolio-update.revision.v2",
+  "scientific_execution": false,
+  "status": "SOURCE_ONLY",
+  "unchanged": [
+    "selection and true-value inequalities",
+    "deterministic fee propagation",
+    "zero-head extra MAC counts",
+    "fixed catalogs, costs, samples and scientific source pins",
+    "unknown calibration",
+    "versioned deployment boundaries"
+  ]
+}

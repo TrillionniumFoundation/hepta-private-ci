@@ -1,0 +1,1257 @@
+test_cli_accepts_integer_metrics_beyond_float_range (test_scale_matrix.ScaleMatrixTests.test_cli_accepts_integer_metrics_beyond_float_range) ... ok
+test_cli_rejects_malformed_json_without_traceback (test_scale_matrix.ScaleMatrixTests.test_cli_rejects_malformed_json_without_traceback) ... 
+  test_cli_rejects_malformed_json_without_traceback (test_scale_matrix.ScaleMatrixTests.test_cli_rejects_malformed_json_without_traceback) (value='') ... FAIL
+  test_cli_rejects_malformed_json_without_traceback (test_scale_matrix.ScaleMatrixTests.test_cli_rejects_malformed_json_without_traceback) (value='{') ... FAIL
+  test_cli_rejects_malformed_json_without_traceback (test_scale_matrix.ScaleMatrixTests.test_cli_rejects_malformed_json_without_traceback) (value='{"size": }') ... FAIL
+test_cli_rejects_nonfinite_metric (test_scale_matrix.ScaleMatrixTests.test_cli_rejects_nonfinite_metric) ... FAIL
+test_complete_result_is_accepted (test_scale_matrix.ScaleMatrixTests.test_complete_result_is_accepted) ... ok
+test_count_metrics_require_integers (test_scale_matrix.ScaleMatrixTests.test_count_metrics_require_integers) ... 
+  test_count_metrics_require_integers (test_scale_matrix.ScaleMatrixTests.test_count_metrics_require_integers) (key='rss_bytes', value=0.5) ... FAIL
+  test_count_metrics_require_integers (test_scale_matrix.ScaleMatrixTests.test_count_metrics_require_integers) (key='rss_bytes', value=1.0) ... FAIL
+  test_count_metrics_require_integers (test_scale_matrix.ScaleMatrixTests.test_count_metrics_require_integers) (key='starvation_count', value=0.5) ... FAIL
+  test_count_metrics_require_integers (test_scale_matrix.ScaleMatrixTests.test_count_metrics_require_integers) (key='starvation_count', value=1.0) ... FAIL
+test_incomplete_result_is_rejected (test_scale_matrix.ScaleMatrixTests.test_incomplete_result_is_rejected) ... ok
+test_integer_metrics_do_not_require_conversion_to_float (test_scale_matrix.ScaleMatrixTests.test_integer_metrics_do_not_require_conversion_to_float) ... ok
+test_invalid_generation_evidence_cannot_be_hidden_in_metadata (test_scale_matrix.ScaleMatrixTests.test_invalid_generation_evidence_cannot_be_hidden_in_metadata) ... ok
+test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) ... 
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='task_utility', token='NaN') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='task_utility', token='Infinity') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='task_utility', token='-Infinity') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='task_utility', token='1e309') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='p99_ms', token='NaN') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='p99_ms', token='Infinity') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='p99_ms', token='-Infinity') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='p99_ms', token='1e309') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='throughput_per_host', token='NaN') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='throughput_per_host', token='Infinity') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='throughput_per_host', token='-Infinity') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='throughput_per_host', token='1e309') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='rss_bytes', token='NaN') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='rss_bytes', token='Infinity') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='rss_bytes', token='-Infinity') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='rss_bytes', token='1e309') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='queue_age_ms', token='NaN') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='queue_age_ms', token='Infinity') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='queue_age_ms', token='-Infinity') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='queue_age_ms', token='1e309') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='starvation_count', token='NaN') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='starvation_count', token='Infinity') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='starvation_count', token='-Infinity') ... FAIL
+  test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='starvation_count', token='1e309') ... FAIL
+test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) ... 
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='task_utility', value=None) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='task_utility', value=True) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='task_utility', value=False) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='task_utility', value='0') ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='task_utility', value=[]) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='task_utility', value={}) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='p99_ms', value=None) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='p99_ms', value=True) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='p99_ms', value=False) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='p99_ms', value='0') ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='p99_ms', value=[]) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='p99_ms', value={}) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='throughput_per_host', value=None) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='throughput_per_host', value=True) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='throughput_per_host', value=False) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='throughput_per_host', value='0') ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='throughput_per_host', value=[]) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='throughput_per_host', value={}) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='rss_bytes', value=None) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='rss_bytes', value=True) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='rss_bytes', value=False) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='rss_bytes', value='0') ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='rss_bytes', value=[]) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='rss_bytes', value={}) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='queue_age_ms', value=None) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='queue_age_ms', value=True) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='queue_age_ms', value=False) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='queue_age_ms', value='0') ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='queue_age_ms', value=[]) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='queue_age_ms', value={}) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='starvation_count', value=None) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='starvation_count', value=True) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='starvation_count', value=False) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='starvation_count', value='0') ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='starvation_count', value=[]) ... FAIL
+  test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='starvation_count', value={}) ... FAIL
+test_missing_metric_does_not_become_zero (test_scale_matrix.ScaleMatrixTests.test_missing_metric_does_not_become_zero) ... ok
+test_non_object_result_is_rejected (test_scale_matrix.ScaleMatrixTests.test_non_object_result_is_rejected) ... 
+  test_non_object_result_is_rejected (test_scale_matrix.ScaleMatrixTests.test_non_object_result_is_rejected) (value=None) ... ERROR
+  test_non_object_result_is_rejected (test_scale_matrix.ScaleMatrixTests.test_non_object_result_is_rejected) (value=True) ... ERROR
+  test_non_object_result_is_rejected (test_scale_matrix.ScaleMatrixTests.test_non_object_result_is_rejected) (value=1) ... ERROR
+  test_non_object_result_is_rejected (test_scale_matrix.ScaleMatrixTests.test_non_object_result_is_rejected) (value='result') ... ERROR
+  test_non_object_result_is_rejected (test_scale_matrix.ScaleMatrixTests.test_non_object_result_is_rejected) (value=[]) ... ERROR
+test_plan_contains_requested_sizes_arms_and_lifecycle (test_scale_matrix.ScaleMatrixTests.test_plan_contains_requested_sizes_arms_and_lifecycle) ... ok
+test_resource_metrics_reject_negative_values (test_scale_matrix.ScaleMatrixTests.test_resource_metrics_reject_negative_values) ... 
+  test_resource_metrics_reject_negative_values (test_scale_matrix.ScaleMatrixTests.test_resource_metrics_reject_negative_values) (key='p99_ms') ... FAIL
+  test_resource_metrics_reject_negative_values (test_scale_matrix.ScaleMatrixTests.test_resource_metrics_reject_negative_values) (key='throughput_per_host') ... FAIL
+  test_resource_metrics_reject_negative_values (test_scale_matrix.ScaleMatrixTests.test_resource_metrics_reject_negative_values) (key='rss_bytes') ... FAIL
+  test_resource_metrics_reject_negative_values (test_scale_matrix.ScaleMatrixTests.test_resource_metrics_reject_negative_values) (key='queue_age_ms') ... FAIL
+  test_resource_metrics_reject_negative_values (test_scale_matrix.ScaleMatrixTests.test_resource_metrics_reject_negative_values) (key='starvation_count') ... FAIL
+test_signed_utility_fractional_measurements_and_large_counts_are_valid (test_scale_matrix.ScaleMatrixTests.test_signed_utility_fractional_measurements_and_large_counts_are_valid) ... ok
+test_size_requires_an_integer_cell_count (test_scale_matrix.ScaleMatrixTests.test_size_requires_an_integer_cell_count) ... 
+  test_size_requires_an_integer_cell_count (test_scale_matrix.ScaleMatrixTests.test_size_requires_an_integer_cell_count) (value=True) ... FAIL
+  test_size_requires_an_integer_cell_count (test_scale_matrix.ScaleMatrixTests.test_size_requires_an_integer_cell_count) (value=1.0) ... FAIL
+
+======================================================================
+ERROR: test_non_object_result_is_rejected (test_scale_matrix.ScaleMatrixTests.test_non_object_result_is_rejected) (value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 78, in test_non_object_result_is_rejected
+    scale_matrix.validate_result(value), ["result must be an object"]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/scale_matrix.py", line 75, in validate_result
+    if result.get("schema") != "hepta.cell-execution-scale-result.v1":
+       ^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+
+======================================================================
+ERROR: test_non_object_result_is_rejected (test_scale_matrix.ScaleMatrixTests.test_non_object_result_is_rejected) (value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 78, in test_non_object_result_is_rejected
+    scale_matrix.validate_result(value), ["result must be an object"]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/scale_matrix.py", line 75, in validate_result
+    if result.get("schema") != "hepta.cell-execution-scale-result.v1":
+       ^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'get'
+
+======================================================================
+ERROR: test_non_object_result_is_rejected (test_scale_matrix.ScaleMatrixTests.test_non_object_result_is_rejected) (value=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 78, in test_non_object_result_is_rejected
+    scale_matrix.validate_result(value), ["result must be an object"]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/scale_matrix.py", line 75, in validate_result
+    if result.get("schema") != "hepta.cell-execution-scale-result.v1":
+       ^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'get'
+
+======================================================================
+ERROR: test_non_object_result_is_rejected (test_scale_matrix.ScaleMatrixTests.test_non_object_result_is_rejected) (value='result')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 78, in test_non_object_result_is_rejected
+    scale_matrix.validate_result(value), ["result must be an object"]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/scale_matrix.py", line 75, in validate_result
+    if result.get("schema") != "hepta.cell-execution-scale-result.v1":
+       ^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+
+======================================================================
+ERROR: test_non_object_result_is_rejected (test_scale_matrix.ScaleMatrixTests.test_non_object_result_is_rejected) (value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 78, in test_non_object_result_is_rejected
+    scale_matrix.validate_result(value), ["result must be an object"]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/scale_matrix.py", line 75, in validate_result
+    if result.get("schema") != "hepta.cell-execution-scale-result.v1":
+       ^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+
+======================================================================
+FAIL: test_cli_rejects_malformed_json_without_traceback (test_scale_matrix.ScaleMatrixTests.test_cli_rejects_malformed_json_without_traceback) (value='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 172, in test_cli_rejects_malformed_json_without_traceback
+    self.assertIn("invalid JSON:", process.stderr)
+AssertionError: 'invalid JSON:' not found in 'Traceback (most recent call last):\n  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/scale_matrix.py", line 125, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/scale_matrix.py", line 114, in main\n    result = json.load(args.result)\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode\n    raise JSONDecodeError("Expecting value", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n'
+
+======================================================================
+FAIL: test_cli_rejects_malformed_json_without_traceback (test_scale_matrix.ScaleMatrixTests.test_cli_rejects_malformed_json_without_traceback) (value='{')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 172, in test_cli_rejects_malformed_json_without_traceback
+    self.assertIn("invalid JSON:", process.stderr)
+AssertionError: 'invalid JSON:' not found in 'Traceback (most recent call last):\n  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/scale_matrix.py", line 125, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/scale_matrix.py", line 114, in main\n    result = json.load(args.result)\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 354, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n'
+
+======================================================================
+FAIL: test_cli_rejects_malformed_json_without_traceback (test_scale_matrix.ScaleMatrixTests.test_cli_rejects_malformed_json_without_traceback) (value='{"size": }')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 172, in test_cli_rejects_malformed_json_without_traceback
+    self.assertIn("invalid JSON:", process.stderr)
+AssertionError: 'invalid JSON:' not found in 'Traceback (most recent call last):\n  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/scale_matrix.py", line 125, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/scale_matrix.py", line 114, in main\n    result = json.load(args.result)\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode\n    raise JSONDecodeError("Expecting value", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 10 (char 9)\n'
+
+======================================================================
+FAIL: test_cli_rejects_nonfinite_metric (test_scale_matrix.ScaleMatrixTests.test_cli_rejects_nonfinite_metric)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 185, in test_cli_rejects_nonfinite_metric
+    self.assertEqual(process.returncode, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_count_metrics_require_integers (test_scale_matrix.ScaleMatrixTests.test_count_metrics_require_integers) (key='rss_bytes', value=0.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 131, in test_count_metrics_require_integers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.rss_bytes must be an integer']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.rss_bytes must be an integer'
+
+- []
++ ['metrics.rss_bytes must be an integer']
+
+======================================================================
+FAIL: test_count_metrics_require_integers (test_scale_matrix.ScaleMatrixTests.test_count_metrics_require_integers) (key='rss_bytes', value=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 131, in test_count_metrics_require_integers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.rss_bytes must be an integer']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.rss_bytes must be an integer'
+
+- []
++ ['metrics.rss_bytes must be an integer']
+
+======================================================================
+FAIL: test_count_metrics_require_integers (test_scale_matrix.ScaleMatrixTests.test_count_metrics_require_integers) (key='starvation_count', value=0.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 131, in test_count_metrics_require_integers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.starvation_count must be an integer']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.starvation_count must be an integer'
+
+- []
++ ['metrics.starvation_count must be an integer']
+
+======================================================================
+FAIL: test_count_metrics_require_integers (test_scale_matrix.ScaleMatrixTests.test_count_metrics_require_integers) (key='starvation_count', value=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 131, in test_count_metrics_require_integers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.starvation_count must be an integer']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.starvation_count must be an integer'
+
+- []
++ ['metrics.starvation_count must be an integer']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='task_utility', token='NaN')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.task_utility must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.task_utility must be a finite number'
+
+- []
++ ['metrics.task_utility must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='task_utility', token='Infinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.task_utility must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.task_utility must be a finite number'
+
+- []
++ ['metrics.task_utility must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='task_utility', token='-Infinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.task_utility must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.task_utility must be a finite number'
+
+- []
++ ['metrics.task_utility must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='task_utility', token='1e309')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.task_utility must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.task_utility must be a finite number'
+
+- []
++ ['metrics.task_utility must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='p99_ms', token='NaN')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.p99_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.p99_ms must be a finite number'
+
+- []
++ ['metrics.p99_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='p99_ms', token='Infinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.p99_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.p99_ms must be a finite number'
+
+- []
++ ['metrics.p99_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='p99_ms', token='-Infinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.p99_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.p99_ms must be a finite number'
+
+- []
++ ['metrics.p99_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='p99_ms', token='1e309')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.p99_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.p99_ms must be a finite number'
+
+- []
++ ['metrics.p99_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='throughput_per_host', token='NaN')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.throughput_per_host must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.throughput_per_host must be a finite number'
+
+- []
++ ['metrics.throughput_per_host must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='throughput_per_host', token='Infinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.throughput_per_host must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.throughput_per_host must be a finite number'
+
+- []
++ ['metrics.throughput_per_host must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='throughput_per_host', token='-Infinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.throughput_per_host must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.throughput_per_host must be a finite number'
+
+- []
++ ['metrics.throughput_per_host must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='throughput_per_host', token='1e309')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.throughput_per_host must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.throughput_per_host must be a finite number'
+
+- []
++ ['metrics.throughput_per_host must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='rss_bytes', token='NaN')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.rss_bytes must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.rss_bytes must be a finite number'
+
+- []
++ ['metrics.rss_bytes must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='rss_bytes', token='Infinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.rss_bytes must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.rss_bytes must be a finite number'
+
+- []
++ ['metrics.rss_bytes must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='rss_bytes', token='-Infinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.rss_bytes must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.rss_bytes must be a finite number'
+
+- []
++ ['metrics.rss_bytes must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='rss_bytes', token='1e309')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.rss_bytes must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.rss_bytes must be a finite number'
+
+- []
++ ['metrics.rss_bytes must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='queue_age_ms', token='NaN')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.queue_age_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.queue_age_ms must be a finite number'
+
+- []
++ ['metrics.queue_age_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='queue_age_ms', token='Infinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.queue_age_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.queue_age_ms must be a finite number'
+
+- []
++ ['metrics.queue_age_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='queue_age_ms', token='-Infinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.queue_age_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.queue_age_ms must be a finite number'
+
+- []
++ ['metrics.queue_age_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='queue_age_ms', token='1e309')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.queue_age_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.queue_age_ms must be a finite number'
+
+- []
++ ['metrics.queue_age_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='starvation_count', token='NaN')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.starvation_count must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.starvation_count must be a finite number'
+
+- []
++ ['metrics.starvation_count must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='starvation_count', token='Infinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.starvation_count must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.starvation_count must be a finite number'
+
+- []
++ ['metrics.starvation_count must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='starvation_count', token='-Infinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.starvation_count must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.starvation_count must be a finite number'
+
+- []
++ ['metrics.starvation_count must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_finite_json_numbers (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_finite_json_numbers) (key='starvation_count', token='1e309')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 108, in test_metrics_reject_non_finite_json_numbers
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.starvation_count must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.starvation_count must be a finite number'
+
+- []
++ ['metrics.starvation_count must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='task_utility', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.task_utility must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.task_utility must be a finite number'
+
+- []
++ ['metrics.task_utility must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='task_utility', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.task_utility must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.task_utility must be a finite number'
+
+- []
++ ['metrics.task_utility must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='task_utility', value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.task_utility must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.task_utility must be a finite number'
+
+- []
++ ['metrics.task_utility must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='task_utility', value='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.task_utility must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.task_utility must be a finite number'
+
+- []
++ ['metrics.task_utility must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='task_utility', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.task_utility must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.task_utility must be a finite number'
+
+- []
++ ['metrics.task_utility must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='task_utility', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.task_utility must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.task_utility must be a finite number'
+
+- []
++ ['metrics.task_utility must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='p99_ms', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.p99_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.p99_ms must be a finite number'
+
+- []
++ ['metrics.p99_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='p99_ms', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.p99_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.p99_ms must be a finite number'
+
+- []
++ ['metrics.p99_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='p99_ms', value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.p99_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.p99_ms must be a finite number'
+
+- []
++ ['metrics.p99_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='p99_ms', value='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.p99_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.p99_ms must be a finite number'
+
+- []
++ ['metrics.p99_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='p99_ms', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.p99_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.p99_ms must be a finite number'
+
+- []
++ ['metrics.p99_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='p99_ms', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.p99_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.p99_ms must be a finite number'
+
+- []
++ ['metrics.p99_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='throughput_per_host', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.throughput_per_host must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.throughput_per_host must be a finite number'
+
+- []
++ ['metrics.throughput_per_host must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='throughput_per_host', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.throughput_per_host must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.throughput_per_host must be a finite number'
+
+- []
++ ['metrics.throughput_per_host must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='throughput_per_host', value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.throughput_per_host must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.throughput_per_host must be a finite number'
+
+- []
++ ['metrics.throughput_per_host must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='throughput_per_host', value='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.throughput_per_host must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.throughput_per_host must be a finite number'
+
+- []
++ ['metrics.throughput_per_host must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='throughput_per_host', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.throughput_per_host must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.throughput_per_host must be a finite number'
+
+- []
++ ['metrics.throughput_per_host must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='throughput_per_host', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.throughput_per_host must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.throughput_per_host must be a finite number'
+
+- []
++ ['metrics.throughput_per_host must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='rss_bytes', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.rss_bytes must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.rss_bytes must be a finite number'
+
+- []
++ ['metrics.rss_bytes must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='rss_bytes', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.rss_bytes must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.rss_bytes must be a finite number'
+
+- []
++ ['metrics.rss_bytes must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='rss_bytes', value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.rss_bytes must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.rss_bytes must be a finite number'
+
+- []
++ ['metrics.rss_bytes must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='rss_bytes', value='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.rss_bytes must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.rss_bytes must be a finite number'
+
+- []
++ ['metrics.rss_bytes must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='rss_bytes', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.rss_bytes must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.rss_bytes must be a finite number'
+
+- []
++ ['metrics.rss_bytes must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='rss_bytes', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.rss_bytes must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.rss_bytes must be a finite number'
+
+- []
++ ['metrics.rss_bytes must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='queue_age_ms', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.queue_age_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.queue_age_ms must be a finite number'
+
+- []
++ ['metrics.queue_age_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='queue_age_ms', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.queue_age_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.queue_age_ms must be a finite number'
+
+- []
++ ['metrics.queue_age_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='queue_age_ms', value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.queue_age_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.queue_age_ms must be a finite number'
+
+- []
++ ['metrics.queue_age_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='queue_age_ms', value='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.queue_age_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.queue_age_ms must be a finite number'
+
+- []
++ ['metrics.queue_age_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='queue_age_ms', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.queue_age_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.queue_age_ms must be a finite number'
+
+- []
++ ['metrics.queue_age_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='queue_age_ms', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.queue_age_ms must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.queue_age_ms must be a finite number'
+
+- []
++ ['metrics.queue_age_ms must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='starvation_count', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.starvation_count must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.starvation_count must be a finite number'
+
+- []
++ ['metrics.starvation_count must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='starvation_count', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.starvation_count must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.starvation_count must be a finite number'
+
+- []
++ ['metrics.starvation_count must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='starvation_count', value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.starvation_count must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.starvation_count must be a finite number'
+
+- []
++ ['metrics.starvation_count must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='starvation_count', value='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.starvation_count must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.starvation_count must be a finite number'
+
+- []
++ ['metrics.starvation_count must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='starvation_count', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.starvation_count must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.starvation_count must be a finite number'
+
+- []
++ ['metrics.starvation_count must be a finite number']
+
+======================================================================
+FAIL: test_metrics_reject_non_numeric_values_and_booleans (test_scale_matrix.ScaleMatrixTests.test_metrics_reject_non_numeric_values_and_booleans) (key='starvation_count', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 97, in test_metrics_reject_non_numeric_values_and_booleans
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.starvation_count must be a finite number']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.starvation_count must be a finite number'
+
+- []
++ ['metrics.starvation_count must be a finite number']
+
+======================================================================
+FAIL: test_resource_metrics_reject_negative_values (test_scale_matrix.ScaleMatrixTests.test_resource_metrics_reject_negative_values) (key='p99_ms')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 120, in test_resource_metrics_reject_negative_values
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.p99_ms must be nonnegative']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.p99_ms must be nonnegative'
+
+- []
++ ['metrics.p99_ms must be nonnegative']
+
+======================================================================
+FAIL: test_resource_metrics_reject_negative_values (test_scale_matrix.ScaleMatrixTests.test_resource_metrics_reject_negative_values) (key='throughput_per_host')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 120, in test_resource_metrics_reject_negative_values
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.throughput_per_host must be nonnegative']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.throughput_per_host must be nonnegative'
+
+- []
++ ['metrics.throughput_per_host must be nonnegative']
+
+======================================================================
+FAIL: test_resource_metrics_reject_negative_values (test_scale_matrix.ScaleMatrixTests.test_resource_metrics_reject_negative_values) (key='rss_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 120, in test_resource_metrics_reject_negative_values
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.rss_bytes must be nonnegative']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.rss_bytes must be nonnegative'
+
+- []
++ ['metrics.rss_bytes must be nonnegative']
+
+======================================================================
+FAIL: test_resource_metrics_reject_negative_values (test_scale_matrix.ScaleMatrixTests.test_resource_metrics_reject_negative_values) (key='queue_age_ms')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 120, in test_resource_metrics_reject_negative_values
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.queue_age_ms must be nonnegative']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.queue_age_ms must be nonnegative'
+
+- []
++ ['metrics.queue_age_ms must be nonnegative']
+
+======================================================================
+FAIL: test_resource_metrics_reject_negative_values (test_scale_matrix.ScaleMatrixTests.test_resource_metrics_reject_negative_values) (key='starvation_count')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 120, in test_resource_metrics_reject_negative_values
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['metrics.starvation_count must be nonnegative']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'metrics.starvation_count must be nonnegative'
+
+- []
++ ['metrics.starvation_count must be nonnegative']
+
+======================================================================
+FAIL: test_size_requires_an_integer_cell_count (test_scale_matrix.ScaleMatrixTests.test_size_requires_an_integer_cell_count) (value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 86, in test_size_requires_an_integer_cell_count
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['size must be one of 1, 8, 64, 256, 1024, 4096']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'size must be one of 1, 8, 64, 256, 1024, 4096'
+
+- []
++ ['size must be one of 1, 8, 64, 256, 1024, 4096']
+
+======================================================================
+FAIL: test_size_requires_an_integer_cell_count (test_scale_matrix.ScaleMatrixTests.test_size_requires_an_integer_cell_count) (value=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cell-222d/repo/qa/meta-network-scale/test_scale_matrix.py", line 86, in test_size_requires_an_integer_cell_count
+    self.assertEqual(
+AssertionError: Lists differ: [] != ['size must be one of 1, 8, 64, 256, 1024, 4096']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'size must be one of 1, 8, 64, 256, 1024, 4096'
+
+- []
++ ['size must be one of 1, 8, 64, 256, 1024, 4096']
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.626s
+
+FAILED (failures=75, errors=5)

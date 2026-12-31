@@ -1,0 +1,20 @@
+--- a/science_repo/fixed_law_probability_qualification_v1/q_candidate.py
++++ b/science_repo/fixed_law_probability_qualification_v1/q_candidate.py
+@@ -151,5 +151,12 @@
+-        except BaseException as observation:
+-            if observation is failure.primary:
+-                raise
+-            failure.remember("case_observation", observation)
+-            failure.raise_first()
++        except BaseException as observation:
++            if observation is not failure.primary:
++                failure.remember("case_observation", observation)
++            def retain_failure_state():
++                state["candidate_observation_failure"] = dict(
++                    name=case.name, ordinal=ordinal, record=None,
++                    record_unavailable=True)
++                snapshot = failure.record()
++                state["candidate_observation_failure"].update(
++                    record=snapshot, record_unavailable=False)
++            failure.attempt("case_failure_state", retain_failure_state)
++            failure.raise_first()

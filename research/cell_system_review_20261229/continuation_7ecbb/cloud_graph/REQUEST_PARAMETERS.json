@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.cell.graph-request-parameters.v1",
+  "host": "rog",
+  "read_job_id": "1a2c2008a98-49c7-1671c",
+  "source": "Read-only extraction from the original runtime job request.json",
+  "scope": "Requested supervisor parameters only; effective cgroup enforcement and resource consumption were not separately measured.",
+  "original_runtime_job_id": "1a2c1f2debf-49c7-16489",
+  "request_file_sha256": "97f5116e59903a9dffcccd10a405fb09073819a53f608d831991394c7d5a4561",
+  "request_file_bytes": 863,
+  "top_level_keys": [
+    "allow_detached_fallback",
+    "allow_job_network",
+    "allowed_cwd_prefixes",
+    "args",
+    "cpu_quota_percent",
+    "cwd",
+    "default_cwd",
+    "env",
+    "executable",
+    "execution_mode",
+    "job_dir",
+    "job_id",
+    "launch_nonce",
+    "memory_max_bytes",
+    "nice",
+    "platform",
+    "request_digest",
+    "request_fingerprint",
+    "terminal_publication_protocol",
+    "timeout_seconds",
+    "unit"
+  ],
+  "selected_request_fields": {
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "/var/tmp/hepta-cell-graph-7ecbb-v1/task.py"
+    ],
+    "timeout_seconds": 600,
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 2147483648,
+    "nice": 0
+  }
+}

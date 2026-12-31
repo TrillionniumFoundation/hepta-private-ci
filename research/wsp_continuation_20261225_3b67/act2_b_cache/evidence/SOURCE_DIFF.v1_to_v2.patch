@@ -1,0 +1,188 @@
+--- q1/QUALIFY_B2.py
++++ q2/QUALIFY_B2.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One bounded native B-only qualification after a trusted actual capture."""
++"""Wire-only recovery using the original trusted capture and completed oracle."""
+ import argparse
+ from fractions import Fraction
+ import importlib.util
+@@ -66,67 +66,6 @@
+                                   "dependency_inventory": pin(inventory_raw), "dependency_files": len(actual),
+                                   "linker": linker, "downloads": 0, "installs": 0}
+     return source, root
+-
+-
+-def profiles_and_cases(p, capture, result):
+-    raw = C.input_bytes(p)
+-    cached = {name: C.read(HERE / "capture_q1" / (name + ".private.f32le"), capture["outputs"][name])
+-              for name in ("BASE", "T", "B_PRODUCT", "LOGITS")}
+-    need(cached["BASE"] == raw["base_logits"] and cached["LOGITS"] ==
+-         raw["baseline_logits"] == raw["restored_actual_logits"], "actual cache/old logits binding")
+-    adapters = {name: raw[key] for name, key in
+-                (("original_actual", "source_adapter"), ("stage_actual", "stage_adapter"),
+-                 ("inverse_actual", "restored_adapter"))}
+-    source = adapters["original_actual"]
+-    need(len(source) == 9988 and struct.unpack_from("<Q", source)[0] == 464, "original adapter extent")
+-    header_bytes = source[:472]
+-    header = json.loads(source[8:472])
+-    a, b = (header["model.act_head.2." + name] for name in ("A", "B"))
+-    need(a == {"dtype": "F32", "shape": [1, 64], "data_offsets": [0, 256]} and
+-         b == {"dtype": "F32", "shape": [2, 1], "data_offsets": [256, 264]}, "fixed A/B support")
+-    body = source[472:]
+-    need(body[:256] == raw["A"] and body[256:264] == raw["B"] and
+-         body == raw["inverse_actual_native_payload"], "complete source/inverse payload identity")
+-    need(adapters["inverse_actual"] == source and len(adapters["stage_actual"]) == 9988 and
+-         adapters["stage_actual"][:472] == header_bytes and
+-         adapters["stage_actual"][472:] == raw["stage_actual_native_payload"], "actual stage artifact source binding")
+-    changed = [index for index in range(len(body) // 4)
+-               if body[index * 4:index * 4 + 4] != raw["stage_actual_native_payload"][index * 4:index * 4 + 4]]
+-    need(changed == [64, 65] and raw["stage_actual_native_payload"][256:264] == bytes(8),
+-         "only two predeclared B words changed")
+-    targets = {"original_actual": raw["baseline_logits"], "stage_actual": raw["stage_actual_logits"],
+-               "inverse_actual": raw["restored_actual_logits"]}
+-    need(targets["stage_actual"] == cached["BASE"], "actual zero-B stage semantics")
+-    cases, profiles = [], {}
+-    for name in ("original_actual", "stage_actual", "inverse_actual"):
+-        parameter = adapters[name][728:736]
+-        profiles[name] = {"adapter": pin(adapters[name]), "payload": pin(adapters[name][472:]),
+-                          "B": pin(parameter), "B_hex": parameter.hex(), "expected_logits": pin(targets[name]),
+-                          "distinct_provenance_not_three_distinct_algorithms": True}
+-        for index in range(72):
+-            values = cached["BASE"][index * 8:(index + 1) * 8] + cached["T"][index * 4:(index + 1) * 4] + parameter
+-            cases.append({"id": name + ":" + str(index), "profile": name, "row": index,
+-                          "function": "act2_b2_rne",
+-                          "arguments": [{"kind": "readbuf", "bytes_hex": values.hex()},
+-                                        {"kind": "mutbuf", "bytes_hex": "a5" * 8}],
+-                          "actual_Torch_logits_hex": targets[name][index * 8:(index + 1) * 8].hex()})
+-    zero = bytes(20)
+-    contracts = [("input_19", zero[:19], bytes.fromhex("a5" * 8), 3),
+-                 ("input_21", zero + bytes(1), bytes.fromhex("a5" * 8), 3),
+-                 ("output_7", zero, bytes.fromhex("a5" * 7), 3),
+-                 ("output_9", zero, bytes.fromhex("a5" * 9), 3),
+-                 ("late_nonfinite", struct.pack("<5I", 0, 0, 0x3f800000, 0x3f800000, 0x7fc00000),
+-                  bytes.fromhex("a5" * 8), 1),
+-                 ("late_add_overflow", struct.pack("<5I", 0, 0x7f7fffff, 0x3f800000, 0x3f800000, 0x7f7fffff),
+-                  bytes.fromhex("a5" * 8), 2)]
+-    for name, data, initial, status in contracts:
+-        cases.append({"id": "contract:" + name, "profile": "synthetic_contract", "function": "act2_b2_rne",
+-                      "arguments": [{"kind": "readbuf", "bytes_hex": data.hex()},
+-                                    {"kind": "mutbuf", "bytes_hex": initial.hex()}],
+-                      "required_status": status})
+-    need(len(cases) == 222 and len({row["id"] for row in cases}) == 222, "fixed complete case axis")
+-    result["profiles"], result["changed_payload_word_indices"] = profiles, changed
+-    return raw, cached, cases
+ 
+ 
+ def decisions(p, raw, oracle):
+@@ -206,7 +145,7 @@
+          "fresh isolated non-Torch native coordinator")
+     p, raw_protocol = C.protocol(HERE, args.protocol, args.protocol_sha256)
+     os.umask(0o077)
+-    output = HERE / "native_q1"
++    output = HERE / "native_q2"
+     output.mkdir(mode=0o700, exist_ok=False)
+     start, cpu = time.perf_counter(), time.process_time()
+     result = {"schema": "hepta.actual-act2-B-cache-native-qualification.v1", "passed": False,
+@@ -231,16 +170,17 @@
+         result["sources_before"], result["inputs_before"] = C.check_sources(HERE, p), C.check_inputs(p)
+         result["resource_readback"] = C.resource_readback(p["native_resources"], output)
+         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+-        binding_bytes = C.read(HERE / "CAPTURE_BINDING.json")
+-        need(pin(binding_bytes)["sha256"] == args.capture_binding_sha256, "explicit immutable capture binding")
+-        binding = json.loads(binding_bytes)
+-        binder = module("frozen_capture_dependency", HERE / "BIND_CAPTURE.py")
+-        need(binder.validate_capture(p, raw_protocol, args.capture_job) == binding, "actual trusted capture dependency")
++        inherited_module = module("original_capture_and_oracle", HERE / "INHERITED.py")
++        inheritance = inherited_module.load(p, args.capture_job, args.capture_binding_sha256)
++        binding, binding_bytes = inheritance["binding"], inheritance["binding_raw"]
+         need(binding["capture_cgroup"]["path"] != result["resource_readback"]["task_cgroup"]["path"],
+-             "separate sequential capture and native cgroups")
++             "new native cgroup is separate from completed original capture")
+         result["capture_binding"], result["capture_job_id"] = pin(binding_bytes), args.capture_job
+         result["capture_success_bound_before_native_request"] = True
+-        capture = json.loads(C.read(HERE / "capture_q1/RESULT.json", binding["capture_result"]))
++        result["inherited_capture_protocol"] = pin(inheritance["prior_protocol_raw"])
++        result["inherited_capture_head_calls"] = 72
++        result["new_capture_head_calls"] = 0
++        capture = inheritance["capture"]
+         source, dependencies = native_environment(p, result)
+         temporary = output / "tmp"
+         temporary.mkdir(mode=0o700)
+@@ -248,22 +188,19 @@
+         import tempfile
+         need(Path(tempfile.gettempdir()) == temporary, "task-private native temporary root")
+         result["initialization_wall_seconds"] = time.perf_counter() - start
+-        result["phase"] = "independent_reference_construction"
+-        reference = module("independent_b2_wrapper_reference", HERE / "REFERENCE_B2.py")
+-        rn = module("independent_existing_rn_reference", HERE / "reference/REFERENCE.py")
+-        raw, cached, cases = profiles_and_cases(p, capture, result)
+-        oracle, oracle_start = [], time.perf_counter()
+-        for row in cases:
+-            result["oracle_counts"]["top_level_intents"] += 1
+-            answer = reference.expected(row, rn, result["oracle_counts"])
+-            result["oracle_counts"]["top_level_returns"] += 1
+-            oracle.append({**row, "oracle": answer})
+-        result["oracle_wall_seconds"] = time.perf_counter() - oracle_start
+-        result["oracle"] = write("ORACLE.private.json", {"cases": oracle, "counts": result["oracle_counts"]})
+-        need(result["oracle_counts"] == {"top_level_intents": 222, "top_level_returns": 222,
+-            "reference_scalar_intents": 871, "reference_scalar_returns": 871,
+-            "mul_intents": 436, "mul_returns": 436, "add_intents": 435, "add_returns": 435},
+-            "predeclared independent reference cost")
++        result["phase"] = "reuse_completed_original_oracle"
++        raw = C.input_bytes(p)
++        prior_root = Path(inheritance["prior_root"])
++        cached = {name: C.read(prior_root / "capture_q1" / (name + ".private.f32le"), capture["outputs"][name])
++                  for name in ("BASE", "T", "B_PRODUCT", "LOGITS")}
++        oracle = inheritance["oracle"]["cases"]
++        result["profiles"] = inheritance["prior_result"]["profiles"]
++        result["changed_payload_word_indices"] = inheritance["prior_result"]["changed_payload_word_indices"]
++        result["oracle"] = write("ORACLE.private.json", inheritance["oracle_raw"])
++        result["inherited_oracle_counts"] = inheritance["oracle"]["counts"]
++        result["oracle_reused_without_new_reference_calls"] = True
++        need(result["inherited_oracle_counts"] == p["recovery"]["completed_q1_oracle_counts"],
++             "original 222/871 reference accounting preserved separately from zero new calls")
+         for row in oracle:
+             answer = row["oracle"]
+             if row["profile"] == "synthetic_contract":
+@@ -279,13 +216,14 @@
+                     need(products == cached["B_PRODUCT"][index * 8:(index + 1) * 8],
+                          "actual K=1 BLAS product words equal standalone RN multiplication")
+         result["actual_Torch_products_and_logits_exact_before_native"] = True
+-        workload = {"schema": "hepta.hia.agent.workload.v2",
+-            "foreign_buffer_exports": [{"function": "act2_b2_rne", "max_buffer_bytes": 128}],
+-            "cases": [{"function": row["function"], "arguments": row["arguments"],
+-                       "expected": row["oracle"]["expected_observation"]} for row in oracle],
+-            "warmup_iterations": 0, "repetitions": 1}
++        workload, repair = inherited_module.repair_workload(inheritance["oracle"], inheritance["workload"])
++        result["wire_repair"] = repair
+         result["workload"] = write("WORKLOAD.json", workload)
++        need(result["workload"] == p["recovery"]["corrected_workload"], "same schema-qualified workload bytes")
+         sys.path[:0] = [str(dependencies), str(source)]
++        from hepta.hia_agent_contract import WORKLOAD_SCHEMA, validate
++        validate(workload, WORKLOAD_SCHEMA, "workload")
++        result["schema_only_checks_this_run"] = 1
+         from hepta.hia_agent_service import HIAAgentService
+         from tools.hia_agent_native_qualification import Session, ToolClient
+         need("torch" not in sys.modules and "numpy" not in sys.modules, "native process remains framework-free")
+@@ -367,7 +305,7 @@
+         need(measurements["planned_cases"] == len(rows) == len(oracle) == 222, "complete actual observation axis")
+         for index, (row, expected) in enumerate(zip(rows, oracle)):
+             need(row["index"] == index and row["function"] == expected["function"] and
+-                 row["arguments"] == expected["arguments"], "actual native input identity")
++                 row["arguments"] == workload["cases"][index]["arguments"], "actual native input identity")
+             for label in ("baseline_vm", "candidate_vm", "baseline_native", "candidate_native"):
+                 observed, wanted = row[label], expected["oracle"]["expected_observation"]
+                 need({key: observed[key] for key in wanted} == wanted,
+@@ -391,8 +329,9 @@
+         result["sources_after"], result["inputs_after"] = C.check_sources(HERE, p), C.check_inputs(p)
+         need(result["sources_before"] == result["sources_after"] and result["inputs_before"] == result["inputs_after"],
+              "all original inputs and prepared sources unchanged")
+-        need(C.read(args.protocol) == raw_protocol and C.read(HERE / "CAPTURE_BINDING.json") == binding_bytes and
+-             binder.validate_capture(p, raw_protocol, args.capture_job) == binding, "same trusted capture dependency after run")
++        need(C.read(args.protocol) == raw_protocol and
++             inherited_module.load(p, args.capture_job, args.capture_binding_sha256) == inheritance,
++             "same original capture protocol, completed oracle and failure evidence after run")
+         native_environment(p, result)
+         C.read(output / "WORKLOAD.json", result["workload"])
+         C.read(output / "ORACLE.private.json", result["oracle"])

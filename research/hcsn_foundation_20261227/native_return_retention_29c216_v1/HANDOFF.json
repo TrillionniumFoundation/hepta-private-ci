@@ -1,0 +1,76 @@
+{
+  "actual": {
+    "cases": 14,
+    "exit_code": 0,
+    "fake_scalar_invocations": 18,
+    "matrix_runs": 1,
+    "real_native_model_scientific_calls": 0,
+    "saved_fixture_checks": 198,
+    "seconds": 1.1101530659980199,
+    "stderr_bytes": 0,
+    "stdout_bytes": 88
+  },
+  "actual_result": {
+    "bytes": 16760,
+    "sha256": "715103b78987d14c5515d48ef5a1076e1f3259b6c9d145d1aacd22e11282459c"
+  },
+  "archive_members": 150,
+  "baseline_commit": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+  "baseline_tree": "676c713ae14facacf6a364e2d0ad8cfb23341744",
+  "corrected_source": {
+    "bytes": 29230,
+    "sha256": "48a55c78400ecb5a5d83e7310f5a9e78585f5355e11c79baec588560320e5bbf"
+  },
+  "full_archive": {
+    "bytes": 163482,
+    "sha256": "d811df41e3c24f4b9cba09e5da3db492057439a8ead60038c88749c21b3704b3"
+  },
+  "index": {
+    "bytes": 27023,
+    "sha256": "6e7512384456f416301e390c4409a6247293b141bc02facd3fff073ce1d0a581"
+  },
+  "limitations": [
+    "No real-native/full numerical qualification run.",
+    "Uncatchable abort leaves a durable request with unknown outcome.",
+    "Filesystem outage cannot guarantee new durable evidence; fail closed and preserve stderr.",
+    "Success requires true normal and full journal/qualification, not a lone passed field.",
+    "Per-call fsync budget is not measured in the old scientific environment."
+  ],
+  "original_source": {
+    "bytes": 16323,
+    "sha256": "ab376777bcba4ec0ebfcb76e96daa890f6d304d39044e8e612817e3149e05342"
+  },
+  "patch": {
+    "bytes": 19638,
+    "sha256": "4bf84550cde3161c0d1c1c1d0d49498b3d95985dd4cd96b16c05093fe1aa15de"
+  },
+  "repository_path": "tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py",
+  "review": {
+    "bytes": 8961,
+    "sha256": "6719c41d9257a47f54b8abc8a16a6f6c7e3b97d3fad0b3ef5ea882abc098f4b5"
+  },
+  "root": "/workspace/scratch/29c21622cfa1/repo_audit_native_renewal_retention_fix_v1",
+  "saved_readback": {
+    "bytes": 24178,
+    "sha256": "6399b8be3809a5cb19c132b8f8d4ded1158d1e5684e49f26727dddd6684b81a8"
+  },
+  "schema": "native-prefix.retention-fix-handoff.v1",
+  "scope": [
+    "One corrected runtime file, six original supporting files unchanged.",
+    "Every scalar request/return/exception fsynced before subsequent native invocation or science check.",
+    "Failure retains ACK prefix and unacknowledged tail; original normals never reclassified.",
+    "All test streams and outcomes retained; no real native/model/old science or remote action.",
+    "Root owns review, installation, publication and future scientific qualification."
+  ],
+  "source_manifest": {
+    "bytes": 1222,
+    "sha256": "c9e3fd4d9ec55d59d1d493eefb6084cacd594bb6bec32fbf29b92a5c0dfa5e34"
+  },
+  "static_review": {
+    "checker_v1_failure_preserved": true,
+    "checker_v2_fix": "Private default-argument normalization only; runtime source and fixture results unchanged.",
+    "initial_checks": 30,
+    "reproducible_AST_checks": 49
+  },
+  "status": "SOURCE_AND_LOCAL_INFRASTRUCTURE_COMPLETE"
+}

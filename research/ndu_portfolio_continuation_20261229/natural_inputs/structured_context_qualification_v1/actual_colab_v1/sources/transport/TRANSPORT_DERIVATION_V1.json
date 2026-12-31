@@ -1,0 +1,50 @@
+{
+  "original_metric_job_not_reused": true,
+  "schema": "hepta.structured-transport-derivation.v1",
+  "sources": [
+    {
+      "derived": {
+        "bytes": 1786,
+        "sha256": "ed406e299abadaf712fbfc3074c40c3b40de3f6f6ef99497d4302d788e96d3af"
+      },
+      "name": "PUBLIC_ENTRY_TEMPLATE.py",
+      "parent": {
+        "bytes": 1794,
+        "sha256": "5fc73698e0601c9775fb6b98d9fec43999de576d9a95e3512ce8e8c8d6e995ac"
+      },
+      "patch": "--- retained_metric_v3/PUBLIC_ENTRY_TEMPLATE.py\n+++ structured_v1/PUBLIC_ENTRY_TEMPLATE.py\n@@ -17,7 +17,7 @@\n  if not decoder.eof or decoder.unused_data or decoder.unconsumed_tail or len(raw)!=row[\"identity\"][\"bytes\"] or hashlib.sha256(raw).hexdigest()!=expected:\n   raise ValueError(\"exact transport module\")\n  modules[name]=raw\n-stage=root/\"global_metric_ndu_training_entry\";stage.mkdir(mode=0o700,exist_ok=False)\n+stage=root/\"structured_context_entry\";stage.mkdir(mode=0o700,exist_ok=False)\n for name,raw in list(modules.items())+[(\"PACKET.json\",packet)]:\n  with (stage/name).open(\"xb\") as stream:\n   stream.write(raw);stream.flush();os.fsync(stream.fileno())\n"
+    },
+    {
+      "derived": {
+        "bytes": 3963,
+        "sha256": "f63616f5541ab1ff467f17b1b68bace236910d564a2637df60eee5a21126941e"
+      },
+      "name": "RECOVER_VOLUMES.py",
+      "parent": {
+        "bytes": 3962,
+        "sha256": "656c394bc3ed87df5d14c376b9552d3a91bfd371aaeff6ba654aeb060759a0f5"
+      },
+      "patch": "--- retained_metric_v3/RECOVER_VOLUMES.py\n+++ structured_v1/RECOVER_VOLUMES.py\n@@ -15,7 +15,7 @@\n     if file_identity(manifest_path)[\"sha256\"] != expected_sha256:\n         raise ValueError(\"exact artifact manifest identity\")\n     manifest = json.loads(manifest_path.read_bytes())\n-    if (manifest[\"schema\"] != \"hepta.global-metric-training-artifact-manifest.v2\"\n+    if (manifest[\"schema\"] != \"hepta.structured-context-artifact-manifest.v1\"\n             or manifest[\"whole_scientific_tree_quiescent_before_io\"] is not True\n             or manifest[\"original_full_zip_materialized\"] is not False\n             or manifest[\"original_member_files_retained\"] is not True):\n@@ -46,7 +46,7 @@\n         error = dict(type=type(exc).__name__, message=str(exc)[:1024])\n     finally:\n         reader.close()\n-    report = dict(schema=\"hepta.global-metric-streaming-recovery.v2\",\n+    report = dict(schema=\"hepta.structured-context-streaming-recovery.v1\",\n         passed=complete and verified, group=group, is_private=group == \"private\",\n         exact_accepted_stream_identity=expected, accepted_stream_prefix_verified=True,\n         producer_archive_complete=complete, member_crc_and_sha_verified=verified,\n"
+    },
+    {
+      "derived": {
+        "bytes": 10942,
+        "sha256": "5722663eca441a76bd08b2cb42f4384e04bb0ff26a6262c9cd151d11fff63f0c"
+      },
+      "name": "transport_io.py",
+      "parent": {
+        "bytes": 11064,
+        "sha256": "5ee9c53c046c98fdc92f1cccf8db1317f8fc2bf0a36ba3a83b898613f8612361"
+      },
+      "patch": "--- retained_metric_v3/transport_io.py\n+++ structured_v1/transport_io.py\n@@ -1,4 +1,4 @@\n-\"\"\"Bounded training evidence inventory and fixed same-job ZIP volumes.\"\"\"\n+\"\"\"Bounded structured-context evidence inventory and fixed same-job ZIP volumes.\"\"\"\n import hashlib\n import json\n import os\n@@ -16,22 +16,18 @@\n FRAGMENT_BYTES = ARTIFACT_CAP - 4096\n PUBLIC_VOLUME_COUNT, PRIVATE_VOLUME_COUNT = 4, 24\n USER_FILE_COUNT = PUBLIC_VOLUME_COUNT + PRIVATE_VOLUME_COUNT + 1\n-ARMS = (\"block_mean\", \"block_ndu\", \"metric_mean\", \"metric_ndu\")\n-KINDS, SPLITS = (\"image\", \"speech\"), (\"validation\", \"test\")\n-BASE_PUBLIC = (\"SOURCE_BEFORE.json\", \"SOURCE_AFTER.json\", \"INPUT_BEFORE.json\",\n-    \"INPUT_AFTER.json\", \"NORMALIZED_INPUT_IDENTITIES.json\", \"ENVIRONMENT.json\",\n-    \"BASELINES.json\", \"IMPLICIT_TRACE.json\", \"RESULT.json\")\n-ARM_PUBLIC = tuple(\"ARM.\"+arm+\".json\" for arm in ARMS)\n-EVALUATIONS = tuple(\"EVALUATION.\"+arm+\".\"+phase+\".\"+split+\".json\"\n-    for arm in ARMS for phase in (\"initial\", \"final\") for split in SPLITS)\n-PUBLIC_NAMES = BASE_PUBLIC + ARM_PUBLIC + EVALUATIONS\n-EVENT_NAMES = tuple(\"EVENTS.%03d.jsonl\" % i for i in range(16))\n-OPTIONAL_PUBLIC = (\"FAILURE.json\",)\n-PRIVATE_NAMES = tuple(prefix+\".\"+arm+\".pt\"\n-    for arm in ARMS for prefix in (\"CURRENT\", \"GRADIENT_POINT\", \"GRADIENT\")) + tuple(\n-    \"FINAL.\"+arm+\".\"+kind+\".\"+split+\".pt\" for arm in ARMS for kind in KINDS for split in SPLITS)\n-if len(PUBLIC_NAMES) != 29 or len(PRIVATE_NAMES) != 28 or USER_FILE_COUNT != 29:\n-    raise ValueError(\"predeclared exact training inventory\")\n+KINDS = (\"image\", \"speech\")\n+PUBLIC_NAMES = (\"SOURCE_BEFORE.json\", \"ENVIRONMENT.json\", \"INPUT_BEFORE.json\",\n+    \"image.QUALIFICATION.json\", \"speech.QUALIFICATION.json\", \"SOURCE_AFTER.json\",\n+    \"INPUT_AFTER.json\", \"QUALIFICATION.json\", \"PARTIAL.jsonl\", \"HOOK_ROWS.jsonl\")\n+EVENT_NAMES = ()\n+OPTIONAL_PUBLIC = (\"FAILURE.json\", \"FAILED_INPUT_AFTER.json\", \"FAILED_SOURCE_AFTER.json\",\n+    \"FAILURE_POSTCHECKS.json\")\n+PRIVATE_NAMES = tuple(kind+\".\"+stage+\".pt\" for kind in KINDS for stage in (\n+    \"baseline\", \"reference_prefixes\", \"structured_prefixes\", \"original_gradients\",\n+    \"structured_gradients\", \"finite_differences\", \"continuation_reset\", \"mutation_rejections\"))\n+if len(PRIVATE_NAMES) != 16 or USER_FILE_COUNT != 29:\n+    raise ValueError(\"predeclared structured-context inventory\")\n \n \n def identity(raw):\n@@ -160,16 +156,18 @@\n                 type=type(error).__name__, message=str(error)[:1024]))\n     complete = len(delivered) == PUBLIC_VOLUME_COUNT + PRIVATE_VOLUME_COUNT and not errors\n     payload_bytes = sum(row[\"bytes\"] for row in delivered)\n-    manifest = dict(schema=\"hepta.global-metric-training-artifact-manifest.v2\", passed=False,\n+    manifest = dict(schema=\"hepta.structured-context-artifact-manifest.v1\", passed=False,\n         scientific_stage_passed=scientific_passed, transport_invariants_passed=transport_passed,\n         archive_collection_complete=complete, archive_errors=errors, archives=records,\n         logical_archive_identities={key: row[\"logical_archive_identity\"] for key, row in records.items()},\n         original_full_zip_materialized=False, original_member_files_retained=True,\n+        inherited_volume_prefix_is_transport_metadata_not_a_training_claim=True,\n+        training_updates=0, scalar_root_calls=0, native_calls=0,\n         logical_stream_budget_bytes=budget.maximum, logical_stream_bytes=budget.used,\n         manifest_reserved_bytes=ARTIFACT_CAP, per_volume_reserved_overhead_bytes=4096,\n         private_tensor_names=sorted(private[\"tensors\"]), private_pending_names=sorted(private[\"pending\"]),\n         private_unlisted_names=sorted(private[\"unlisted\"]), private_input_names=sorted(inputs),\n-        expected_normal_private_tensor_files=28, actual_private_tensor_files=len(private[\"tensors\"]),\n+        expected_normal_private_tensor_files=16, actual_private_tensor_files=len(private[\"tensors\"]),\n         public_has_private_tensor_or_raw_payload=False, all_available_failure_files_retained=True,\n         fixed_public_volumes=PUBLIC_VOLUME_COUNT, fixed_private_volumes=PRIVATE_VOLUME_COUNT,\n         declared_user_regular_files=USER_FILE_COUNT, reserved_provider_outputs=RESERVED_OUTPUT_COUNT,\n@@ -198,9 +196,9 @@\n         manifest = revised\n     else:\n         raise ValueError(\"inclusive manifest accounting failed to converge\")\n-    write(artifacts/\"training_artifact_manifest.json\", raw)\n+    write(artifacts/\"structured_artifact_manifest.json\", raw)\n     actual = list(artifacts.iterdir())\n     if (len(actual) != len(delivered)+1 or sum(p.stat().st_size for p in actual) != manifest[\"actual_user_delivery_bytes\"]\n-            or (artifacts/\"training_artifact_manifest.json\").stat().st_size != manifest[\"manifest_bytes\"]):\n+            or (artifacts/\"structured_artifact_manifest.json\").stat().st_size != manifest[\"manifest_bytes\"]):\n         raise ValueError(\"inclusive final directory accounting\")\n     return manifest\n"
+    }
+  ],
+  "unchanged_codec": {
+    "bytes": 15262,
+    "sha256": "dbc93beb3c5d374351199b10561467ceb7211b07af35744c314b56491572b3ad"
+  },
+  "unchanged_supervisor": {
+    "bytes": 7348,
+    "sha256": "8ab67a16fe91aa72a7daf8d3fb18d79d593b729424dd67961f3f016d89e43bde"
+  }
+}

@@ -1,0 +1,4586 @@
+{
+  "actual_forward_counts": {
+    "completed_block_events": 20160,
+    "completed_dense_macs": 192657408,
+    "completed_output_tensor_bytes": 4322304,
+    "decoder_entries": 54,
+    "full_forward_completed": 54,
+    "full_forward_entries": 71,
+    "head_entries": 52,
+    "input_projection_entries": 106,
+    "stem_entries": 54
+  },
+  "autograd_grad_calls": 14,
+  "backwards": {
+    "chain_attempts": 4,
+    "chain_completed": 4,
+    "implicit_attempts": 4,
+    "implicit_completed": 4,
+    "local_attempts": 6,
+    "local_completed": 6
+  },
+  "complete_private": true,
+  "complete_public": true,
+  "counts_match": true,
+  "environment": {
+    "bytes": 2338,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/ENVIRONMENT.json",
+    "sha256": "02a7e203c05ad784c39602b0005ee4a04036c877f9dd9c901c0b5e390b0fc9b8"
+  },
+  "gates": {
+    "actual_interfaces_and_graphs": true,
+    "exact_parameter_input_rng_source_preservation": true,
+    "explicit_ndu_chain": true,
+    "legacy_controls": true,
+    "local_initializer_directions": true,
+    "negative_interfaces": true,
+    "observed_work_matches_frozen_inventory": true,
+    "terminal_utility_directions": false
+  },
+  "mode_results": [
+    {
+      "chain": {
+        "atol": 2e-12,
+        "groups": {
+          "hcsn_body": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 12
+          },
+          "initial_bias": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 1
+          },
+          "initial_matrix": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 1
+          },
+          "input_encoder": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 2
+          },
+          "output_decoder": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 4
+          }
+        },
+        "passed": true,
+        "rtol": 2e-10,
+        "tensors": [
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                128
+              ]
+            },
+            "name": "head.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                128,
+                896
+              ]
+            },
+            "name": "head.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                64
+              ]
+            },
+            "name": "model.decoder.0.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                64,
+                128
+              ]
+            },
+            "name": "model.decoder.0.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                784
+              ]
+            },
+            "name": "model.decoder.2.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                784,
+                64
+              ]
+            },
+            "name": "model.decoder.2.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.drive.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.drive.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.gate.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.gate.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.out.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.out.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.time.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.time.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.drive.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.drive.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.time.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.time.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.input_projection.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                28
+              ]
+            },
+            "name": "model.stem.input_projection.weight",
+            "passed": true
+          }
+        ]
+      },
+      "file": {
+        "bytes": 40948,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/image.initial_only.QUALIFICATION.json",
+        "sha256": "7cfe19b116134db2a20c8b986482c40b98d4213dd78f08e88a340093b39ca507"
+      },
+      "keys": [
+        "backwards",
+        "base",
+        "chain",
+        "chain_passed",
+        "continuation_formula",
+        "directions",
+        "flags_restored",
+        "gradient_presence_finite",
+        "head_restored_exact",
+        "inactive_grad_buffers_empty",
+        "interface_and_graph_passed",
+        "interventions",
+        "kind",
+        "local_direction_checks",
+        "local_gradients",
+        "local_initializer_passed",
+        "mode",
+        "model_restored_exact",
+        "optimizer_updates",
+        "passed",
+        "restored_forward_bitwise",
+        "status",
+        "terminal_direction_checks",
+        "terminal_parameter_gradients",
+        "terminal_path_gradients",
+        "terminal_resolution_passed",
+        "weak_terminal_directions_are_not_promoted_to_pass"
+      ],
+      "kind": "image",
+      "local_direction_checks": [
+        {
+          "absolute_error": 1.4408396351028863e-14,
+          "absolute_tolerance": 8.697432891375542e-08,
+          "actual_pair_difference": 6.540461807702513e-07,
+          "autodiff": 0.0003348716445687771,
+          "finite_difference": 0.0003348716445543687,
+          "minus": 0.5009334472201141,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.5009341012662949,
+          "relative_error": 4.302662403555526e-11,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 2.417820717942609e-13,
+          "absolute_tolerance": 8.697432891375542e-08,
+          "actual_pair_difference": 1.6351154508154053e-07,
+          "autodiff": 0.0003348716445687771,
+          "finite_difference": 0.000334871644326995,
+          "minus": 0.5009336924876322,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.5009338559991773,
+          "relative_error": 7.220141678630628e-10,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        },
+        {
+          "absolute_error": 1.1722463277852313e-11,
+          "absolute_tolerance": 3.858673357077184e-06,
+          "actual_pair_difference": 3.748704447981144e-05,
+          "autodiff": 0.01919336678538592,
+          "finite_difference": 0.019193366773663456,
+          "minus": 0.5009150307195336,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.5009525177640134,
+          "relative_error": 6.107559663152975e-10,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 8.653702754379822e-13,
+          "absolute_tolerance": 3.858673357077184e-06,
+          "actual_pair_difference": 9.371761125254174e-06,
+          "autodiff": 0.01919336678538592,
+          "finite_difference": 0.01919336678452055,
+          "minus": 0.5009290883627527,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.500938460123878,
+          "relative_error": 4.508694514694975e-11,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        }
+      ],
+      "local_gradients": {
+        "embedding": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.005525048720239417,
+          "max_abs": 0.00038011324254493136,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            28,
+            32
+          ]
+        },
+        "flat_state": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.04419417382415922,
+          "max_abs": 0.001953125,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "head.bias": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.01919388467745226,
+          "max_abs": 0.0017088962465129213,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            128
+          ]
+        },
+        "head.weight": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.13858315000334898,
+          "max_abs": 0.0011194476192633643,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            128,
+            896
+          ]
+        },
+        "input": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.00321225349651012,
+          "max_abs": 0.00019806371937332296,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            28,
+            28
+          ]
+        },
+        "logits": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.009597156980375223,
+          "max_abs": 0.00042724609366890265,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "ordered_context": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.005525048720239417,
+          "max_abs": 0.00038011324254493136,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            896
+          ]
+        }
+      },
+      "mode": "initial_only",
+      "summary": {
+        "chain_passed": true,
+        "flags_restored": true,
+        "gradient_presence_finite": true,
+        "head_restored_exact": true,
+        "inactive_grad_buffers_empty": true,
+        "interface_and_graph_passed": true,
+        "kind": "image",
+        "local_initializer_passed": true,
+        "mode": "initial_only",
+        "model_restored_exact": true,
+        "optimizer_updates": 0,
+        "passed": true,
+        "restored_forward_bitwise": true,
+        "status": "COMPLETED",
+        "terminal_resolution_passed": true,
+        "weak_terminal_directions_are_not_promoted_to_pass": true
+      },
+      "terminal_direction_checks": [
+        {
+          "absolute_error": 6.357997782237943e-14,
+          "absolute_tolerance": 2.0012500221584002e-08,
+          "actual_pair_difference": 1.2207235222660984e-10,
+          "autodiff": -6.250110792000206e-08,
+          "finite_difference": -6.250104434002424e-08,
+          "minus": -0.34832399512573553,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 8e-12,
+          "passed": true,
+          "plus": -0.3483239952478079,
+          "relative_error": 1.0172616124462668e-06,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 5.01068598992366e-14,
+          "absolute_tolerance": 2.001250023160537e-08,
+          "actual_pair_difference": 3.051814356780369e-11,
+          "autodiff": -6.250110792000206e-08,
+          "finite_difference": -6.250115802686196e-08,
+          "minus": -0.34832399517151236,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 8e-12,
+          "passed": true,
+          "plus": -0.3483239952020305,
+          "relative_error": 8.016949042400383e-07,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        },
+        {
+          "absolute_error": 4.0585159939457937e-14,
+          "absolute_tolerance": 2.0212435869729935e-08,
+          "actual_pair_difference": 2.0745689610635054e-09,
+          "autodiff": -1.0621793486496747e-06,
+          "finite_difference": -1.0621793080645148e-06,
+          "minus": -0.348323994149499,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 8e-12,
+          "passed": true,
+          "plus": -0.34832399622406796,
+          "relative_error": 3.82093287645377e-08,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 4.0585159939457937e-14,
+          "absolute_tolerance": 2.0212435869729935e-08,
+          "actual_pair_difference": 5.186422402658764e-10,
+          "autodiff": -1.0621793486496747e-06,
+          "finite_difference": -1.0621793080645148e-06,
+          "minus": -0.34832399492745103,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 8e-12,
+          "passed": true,
+          "plus": -0.34832399544609327,
+          "relative_error": 3.82093287645377e-08,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        }
+      ],
+      "terminal_parameter_gradients": {
+        "all_present_finite": true,
+        "groups": {
+          "hcsn_body": {
+            "l2": 0.010917027399648916,
+            "max_abs": 0.0016085399122026283,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 12
+          },
+          "initial_bias": {
+            "l2": 1.245699707048557e-05,
+            "max_abs": 8.01783762775919e-06,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 1
+          },
+          "initial_matrix": {
+            "l2": 9.265477703796277e-05,
+            "max_abs": 4.953473837897992e-06,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 1
+          },
+          "input_encoder": {
+            "l2": 0.010276122126052055,
+            "max_abs": 0.0028792845668784007,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 2
+          },
+          "output_decoder": {
+            "l2": 0.02558984575315058,
+            "max_abs": 0.0011593546419095596,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 4
+          }
+        },
+        "tensors": {
+          "head.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 1.245699707048557e-05,
+            "max_abs": 8.01783762775919e-06,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              128
+            ]
+          },
+          "head.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 9.265477703796277e-05,
+            "max_abs": 4.953473837897992e-06,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              128,
+              896
+            ]
+          },
+          "model.decoder.0.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0020225294119815187,
+            "max_abs": 0.0011593546419095596,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              64
+            ]
+          },
+          "model.decoder.0.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.01493372802000248,
+            "max_abs": 0.0011350757213970154,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              64,
+              128
+            ]
+          },
+          "model.decoder.2.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0027423601978276016,
+            "max_abs": 0.0002642832536524181,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              784
+            ]
+          },
+          "model.decoder.2.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.020499092868165467,
+            "max_abs": 0.0002621348098198371,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              784,
+              64
+            ]
+          },
+          "model.stem.blocks.0.drive.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0013086783325318737,
+            "max_abs": 0.0009205547290427596,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.drive.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.00740278801689694,
+            "max_abs": 0.0016085399122026283,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.0.gate.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0002774444893787137,
+            "max_abs": 0.00012367984450818416,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.gate.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0015694175491950458,
+            "max_abs": 0.00021611313260353515,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.0.out.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0015403415102296667,
+            "max_abs": 0.0005269029323454319,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.out.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.005846323763240453,
+            "max_abs": 0.0006286018194407522,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.0.time.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 5.6539194787862965e-05,
+            "max_abs": 4.2198852147833516e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.time.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0003198247141838424,
+            "max_abs": 7.373655882416843e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.1.drive.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0008434472906154773,
+            "max_abs": 0.0003651180266915242,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.1.drive.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0047704571643372,
+            "max_abs": 0.0007215604545782018,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.1.time.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 6.265015780432743e-06,
+            "max_abs": 3.524370344303479e-06,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.1.time.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 3.447861313536735e-05,
+            "max_abs": 6.789838439084883e-06,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.input_projection.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.010276108719697677,
+            "max_abs": 0.0028792845668784007,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.input_projection.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 1.6599111119693198e-05,
+            "max_abs": 1.684418249030477e-06,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              28
+            ]
+          }
+        }
+      },
+      "terminal_path_gradients": {
+        "continuation": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.4910081050353032,
+          "max_abs": 0.24687717690407554,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4
+          ]
+        },
+        "final_state_0": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.002115078973988113,
+          "max_abs": 0.0006300229150820057,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "final_state_1": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.0018768711536347028,
+          "max_abs": 0.00048361787064562866,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "final_state_2": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.0018261601748944774,
+          "max_abs": 0.000540977212198431,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "final_state_3": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.0019301147698829672,
+          "max_abs": 0.0004867328893447551,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "generation_encoded": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.0026752829601617485,
+          "max_abs": 0.00045052536574294224,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            28,
+            32
+          ]
+        },
+        "initial_embedding": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 4.682937466116153e-06,
+          "max_abs": 3.2559096062237364e-07,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            28,
+            32
+          ]
+        },
+        "initial_flat_state": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 3.89615031851945e-05,
+          "max_abs": 1.705582862022432e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "initial_logits": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 8.48466732765169e-06,
+          "max_abs": 3.714850611339754e-06,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "initial_ordered_context": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 4.682937466116153e-06,
+          "max_abs": 3.2559096062237364e-07,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            896
+          ]
+        },
+        "initial_state_0_0": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 3.595115811155372e-05,
+          "max_abs": 1.705582862022432e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "initial_state_0_1": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 1.4886762438453358e-05,
+          "max_abs": 6.026305903229448e-06,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "initial_state_1_0": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 4.3759082123605215e-07,
+          "max_abs": 2.585182842384403e-07,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "initial_state_1_1": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 1.9250400676895606e-06,
+          "max_abs": 1.152221919638849e-06,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "input": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 2.724671337989512e-06,
+          "max_abs": 2.1534637378291788e-07,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            28,
+            28
+          ]
+        },
+        "latent": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.0038802588061679186,
+          "max_abs": 0.0006300229150820057,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "reconstruction": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.011384075382690088,
+          "max_abs": 0.0005592097558139157,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            28,
+            28
+          ]
+        }
+      }
+    },
+    {
+      "chain": {
+        "atol": 2e-12,
+        "groups": {
+          "hcsn_body": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 12
+          },
+          "initial_bias": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 1
+          },
+          "initial_matrix": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 1
+          },
+          "input_encoder": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 2
+          },
+          "output_decoder": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 4
+          }
+        },
+        "passed": true,
+        "rtol": 2e-10,
+        "tensors": [
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                128
+              ]
+            },
+            "name": "head.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                128,
+                896
+              ]
+            },
+            "name": "head.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                64
+              ]
+            },
+            "name": "model.decoder.0.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                64,
+                128
+              ]
+            },
+            "name": "model.decoder.0.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                784
+              ]
+            },
+            "name": "model.decoder.2.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                784,
+                64
+              ]
+            },
+            "name": "model.decoder.2.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.drive.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.drive.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.gate.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.gate.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.out.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.out.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.time.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.time.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.drive.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.drive.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.time.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.time.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.input_projection.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                28
+              ]
+            },
+            "name": "model.stem.input_projection.weight",
+            "passed": true
+          }
+        ]
+      },
+      "file": {
+        "bytes": 40924,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/image.initial_and_stream.QUALIFICATION.json",
+        "sha256": "42a8a1c5285b5ffcc1762c99dbf23e9453fa910cec122174032a85c4b359587c"
+      },
+      "keys": [
+        "backwards",
+        "base",
+        "chain",
+        "chain_passed",
+        "continuation_formula",
+        "directions",
+        "flags_restored",
+        "gradient_presence_finite",
+        "head_restored_exact",
+        "inactive_grad_buffers_empty",
+        "interface_and_graph_passed",
+        "interventions",
+        "kind",
+        "local_direction_checks",
+        "local_gradients",
+        "local_initializer_passed",
+        "mode",
+        "model_restored_exact",
+        "optimizer_updates",
+        "passed",
+        "restored_forward_bitwise",
+        "status",
+        "terminal_direction_checks",
+        "terminal_parameter_gradients",
+        "terminal_path_gradients",
+        "terminal_resolution_passed",
+        "weak_terminal_directions_are_not_promoted_to_pass"
+      ],
+      "kind": "image",
+      "local_direction_checks": [
+        {
+          "absolute_error": 1.4408396351028863e-14,
+          "absolute_tolerance": 8.697432891375542e-08,
+          "actual_pair_difference": 6.540461807702513e-07,
+          "autodiff": 0.0003348716445687771,
+          "finite_difference": 0.0003348716445543687,
+          "minus": 0.5009334472201141,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.5009341012662949,
+          "relative_error": 4.302662403555526e-11,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 2.417820717942609e-13,
+          "absolute_tolerance": 8.697432891375542e-08,
+          "actual_pair_difference": 1.6351154508154053e-07,
+          "autodiff": 0.0003348716445687771,
+          "finite_difference": 0.000334871644326995,
+          "minus": 0.5009336924876322,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.5009338559991773,
+          "relative_error": 7.220141678630628e-10,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        },
+        {
+          "absolute_error": 1.1722463277852313e-11,
+          "absolute_tolerance": 3.858673357077184e-06,
+          "actual_pair_difference": 3.748704447981144e-05,
+          "autodiff": 0.01919336678538592,
+          "finite_difference": 0.019193366773663456,
+          "minus": 0.5009150307195336,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.5009525177640134,
+          "relative_error": 6.107559663152975e-10,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 8.653702754379822e-13,
+          "absolute_tolerance": 3.858673357077184e-06,
+          "actual_pair_difference": 9.371761125254174e-06,
+          "autodiff": 0.01919336678538592,
+          "finite_difference": 0.01919336678452055,
+          "minus": 0.5009290883627527,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.500938460123878,
+          "relative_error": 4.508694514694975e-11,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        }
+      ],
+      "local_gradients": {
+        "embedding": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.005525048720239417,
+          "max_abs": 0.00038011324254493136,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            28,
+            32
+          ]
+        },
+        "flat_state": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.04419417382415922,
+          "max_abs": 0.001953125,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "head.bias": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.01919388467745226,
+          "max_abs": 0.0017088962465129213,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            128
+          ]
+        },
+        "head.weight": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.13858315000334898,
+          "max_abs": 0.0011194476192633643,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            128,
+            896
+          ]
+        },
+        "input": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.00321225349651012,
+          "max_abs": 0.00019806371937332296,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            28,
+            28
+          ]
+        },
+        "logits": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.009597156980375223,
+          "max_abs": 0.00042724609366890265,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "ordered_context": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.005525048720239417,
+          "max_abs": 0.00038011324254493136,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            896
+          ]
+        }
+      },
+      "mode": "initial_and_stream",
+      "summary": {
+        "chain_passed": true,
+        "flags_restored": true,
+        "gradient_presence_finite": true,
+        "head_restored_exact": true,
+        "inactive_grad_buffers_empty": true,
+        "interface_and_graph_passed": true,
+        "kind": "image",
+        "local_initializer_passed": true,
+        "mode": "initial_and_stream",
+        "model_restored_exact": true,
+        "optimizer_updates": 0,
+        "passed": true,
+        "restored_forward_bitwise": true,
+        "status": "COMPLETED",
+        "terminal_resolution_passed": true,
+        "weak_terminal_directions_are_not_promoted_to_pass": true
+      },
+      "terminal_direction_checks": [
+        {
+          "absolute_error": 3.773629718202434e-14,
+          "absolute_tolerance": 2.0210396406872224e-08,
+          "actual_pair_difference": 2.0546523371578473e-09,
+          "autodiff": 1.051982034361115e-06,
+          "finite_difference": 1.0519819966248178e-06,
+          "minus": -0.2939702097244028,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 8e-12,
+          "passed": true,
+          "plus": -0.29397020766975046,
+          "relative_error": 3.5871617527139783e-08,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 1.9107121678783672e-14,
+          "absolute_tolerance": 2.0210396410693646e-08,
+          "actual_pair_difference": 5.136631120450375e-10,
+          "autodiff": 1.051982034361115e-06,
+          "finite_difference": 1.0519820534682367e-06,
+          "minus": -0.2939702089539119,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 8e-12,
+          "passed": true,
+          "plus": -0.2939702084402488,
+          "relative_error": 1.816297304292424e-08,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        },
+        {
+          "absolute_error": 3.1099622304356844e-14,
+          "absolute_tolerance": 2.056953821285788e-08,
+          "actual_pair_difference": 5.56189660994022e-09,
+          "autodiff": -2.8476910331897704e-06,
+          "finite_difference": -2.8476910642893927e-06,
+          "minus": -0.293970205916133,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 8e-12,
+          "passed": true,
+          "plus": -0.2939702114780296,
+          "relative_error": 1.0920995853220259e-08,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 1.394306342780672e-13,
+          "absolute_tolerance": 2.0569538206637956e-08,
+          "actual_pair_difference": 1.3904740692183282e-09,
+          "autodiff": -2.8476910331897704e-06,
+          "finite_difference": -2.847690893759136e-06,
+          "minus": -0.2939702080018436,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 8e-12,
+          "passed": true,
+          "plus": -0.29397020939231766,
+          "relative_error": 4.896269737587629e-08,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        }
+      ],
+      "terminal_parameter_gradients": {
+        "all_present_finite": true,
+        "groups": {
+          "hcsn_body": {
+            "l2": 0.02683027015391776,
+            "max_abs": 0.002918111840885342,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 12
+          },
+          "initial_bias": {
+            "l2": 6.579179489416271e-05,
+            "max_abs": 3.667102059861963e-05,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 1
+          },
+          "initial_matrix": {
+            "l2": 0.0004422039576314502,
+            "max_abs": 2.7992895044420963e-05,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 1
+          },
+          "input_encoder": {
+            "l2": 0.056344212174660444,
+            "max_abs": 0.009210006926123815,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 2
+          },
+          "output_decoder": {
+            "l2": 0.015632762683085555,
+            "max_abs": 0.0007897013982855422,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 4
+          }
+        },
+        "tensors": {
+          "head.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 6.579179489416271e-05,
+            "max_abs": 3.667102059861963e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              128
+            ]
+          },
+          "head.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0004422039576314502,
+            "max_abs": 2.7992895044420963e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              128,
+              896
+            ]
+          },
+          "model.decoder.0.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0021001152884215055,
+            "max_abs": 0.0007897013982855422,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              64
+            ]
+          },
+          "model.decoder.0.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.010534043502094149,
+            "max_abs": 0.0006903624655907377,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              64,
+              128
+            ]
+          },
+          "model.decoder.2.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0018787696134706237,
+            "max_abs": 0.0002328895091083832,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              784
+            ]
+          },
+          "model.decoder.2.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.011201648857043235,
+            "max_abs": 0.00022531242823672332,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              784,
+              64
+            ]
+          },
+          "model.stem.blocks.0.drive.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.004524066445234525,
+            "max_abs": 0.0017819224837416943,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.drive.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.022230790533085663,
+            "max_abs": 0.002918111840885342,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.0.gate.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.000717444800044453,
+            "max_abs": 0.0004175984698793306,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.gate.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0033549931068313408,
+            "max_abs": 0.000769363032888345,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.0.out.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.004862086827546173,
+            "max_abs": 0.0019070794921854897,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.out.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.010232536062183922,
+            "max_abs": 0.0014508676746214538,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.0.time.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.00023609856988442417,
+            "max_abs": 0.00010437573594613502,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.time.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0022320572890304207,
+            "max_abs": 0.0004135631744694968,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.1.drive.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0016734063628630357,
+            "max_abs": 0.0007484917644768544,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.1.drive.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.007499314554079963,
+            "max_abs": 0.0010809275033655265,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.1.time.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.00013968009746570452,
+            "max_abs": 8.328789894024703e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.1.time.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0009876450742769725,
+            "max_abs": 0.00016653975167156305,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.input_projection.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0283222615967208,
+            "max_abs": 0.009210006926123815,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.input_projection.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.048708518183476573,
+            "max_abs": 0.00536483195823413,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              28
+            ]
+          }
+        }
+      },
+      "terminal_path_gradients": {
+        "continuation": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.49088399066572946,
+          "max_abs": 0.2458074133605651,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4
+          ]
+        },
+        "final_state_0": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.0036865057550696167,
+          "max_abs": 0.0011377668501591873,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "final_state_1": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.003510797671575013,
+          "max_abs": 0.0012275812922613511,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "final_state_2": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.0031847558575604216,
+          "max_abs": 0.0009903472820395978,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "final_state_3": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.0036806830982981605,
+          "max_abs": 0.0010811470350241019,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "generation_encoded": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.008798174270231867,
+          "max_abs": 0.0015013147986017575,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            28,
+            32
+          ]
+        },
+        "initial_embedding": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 3.6804031984984054e-05,
+          "max_abs": 3.5193824301274434e-06,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            28,
+            32
+          ]
+        },
+        "initial_flat_state": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.0002832464514461865,
+          "max_abs": 0.00015337218674927057,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "initial_logits": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 6.157318564596869e-05,
+          "max_abs": 3.354119975277749e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "initial_ordered_context": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 3.6804031984984054e-05,
+          "max_abs": 3.5193824301274434e-06,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            896
+          ]
+        },
+        "initial_state_0_0": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.00027681268318750205,
+          "max_abs": 0.00015337218674927057,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "initial_state_0_1": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 5.468663648953228e-05,
+          "max_abs": 4.72823136607511e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "initial_state_1_0": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 1.6396460937130255e-05,
+          "max_abs": 8.016106382259268e-06,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "initial_state_1_1": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 1.8542344554867503e-05,
+          "max_abs": 1.4167235971470283e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "input": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.007038236136798968,
+          "max_abs": 0.0013554017891984256,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            28,
+            28
+          ]
+        },
+        "latent": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.007043161429021849,
+          "max_abs": 0.0012275812922613511,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "reconstruction": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.007812920547425446,
+          "max_abs": 0.00043474385403903304,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            28,
+            28
+          ]
+        }
+      }
+    },
+    {
+      "chain": {
+        "atol": 2e-12,
+        "groups": {
+          "hcsn_body": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 12
+          },
+          "initial_bias": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 1
+          },
+          "initial_matrix": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 1
+          },
+          "input_encoder": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 2
+          },
+          "output_decoder": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 4
+          }
+        },
+        "passed": true,
+        "rtol": 2e-10,
+        "tensors": [
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                128
+              ]
+            },
+            "name": "head.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                128,
+                2048
+              ]
+            },
+            "name": "head.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                64
+              ]
+            },
+            "name": "model.decoder.0.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                64,
+                128
+              ]
+            },
+            "name": "model.decoder.0.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                4096
+              ]
+            },
+            "name": "model.decoder.2.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            "name": "model.decoder.2.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.drive.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.drive.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.gate.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.gate.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.out.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.out.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.time.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.time.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.drive.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.drive.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.time.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.time.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.input_projection.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                64
+              ]
+            },
+            "name": "model.stem.input_projection.weight",
+            "passed": true
+          }
+        ]
+      },
+      "file": {
+        "bytes": 41955,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/speech.initial_only.QUALIFICATION.json",
+        "sha256": "84206710c918d6aa2b1fbe12d4c72b833be4bb8d7a95e646fa26f2229268c053"
+      },
+      "keys": [
+        "backwards",
+        "base",
+        "chain",
+        "chain_passed",
+        "continuation_formula",
+        "directions",
+        "flags_restored",
+        "gradient_presence_finite",
+        "head_restored_exact",
+        "inactive_grad_buffers_empty",
+        "interface_and_graph_passed",
+        "interventions",
+        "kind",
+        "local_direction_checks",
+        "local_gradients",
+        "local_initializer_passed",
+        "local_padding_input_derivatives_zero",
+        "mode",
+        "model_restored_exact",
+        "optimizer_updates",
+        "padding_input_output_derivatives_zero",
+        "passed",
+        "restored_forward_bitwise",
+        "status",
+        "terminal_direction_checks",
+        "terminal_parameter_gradients",
+        "terminal_path_gradients",
+        "terminal_resolution_passed",
+        "weak_terminal_directions_are_not_promoted_to_pass"
+      ],
+      "kind": "speech",
+      "local_direction_checks": [
+        {
+          "absolute_error": 1.8637936788530596e-14,
+          "absolute_tolerance": 4.413533520470858e-08,
+          "actual_pair_difference": 2.3569663282207998e-07,
+          "autodiff": 0.00012067667602354288,
+          "finite_difference": 0.00012067667600490495,
+          "minus": 0.49990408719257684,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.49990432288920966,
+          "relative_error": 1.544452283794634e-10,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 9.783772641873412e-15,
+          "absolute_tolerance": 4.4135335206665334e-08,
+          "actual_pair_difference": 5.892415821939778e-08,
+          "autodiff": 0.00012067667602354288,
+          "finite_difference": 0.00012067667603332666,
+          "minus": 0.49990417557881195,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.49990423450297017,
+          "relative_error": 8.107426358985458e-11,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        },
+        {
+          "absolute_error": 1.2038377239509401e-11,
+          "absolute_tolerance": 3.885758786989561e-06,
+          "actual_pair_difference": 3.775155063068247e-05,
+          "autodiff": 0.019328793934947804,
+          "finite_difference": 0.019328793922909426,
+          "minus": 0.4998853292657539,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.4999230808163846,
+          "relative_error": 6.228209209547823e-10,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 7.833803050694144e-13,
+          "absolute_tolerance": 3.885758786989561e-06,
+          "actual_pair_difference": 9.437887663166222e-06,
+          "autodiff": 0.019328793934947804,
+          "finite_difference": 0.019328793934164423,
+          "minus": 0.49989948609707047,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.49990892398473363,
+          "relative_error": 4.052918706184809e-11,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        }
+      ],
+      "local_gradients": {
+        "embedding": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.005119279830237387,
+          "max_abs": 0.0002270687390445954,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            64,
+            32
+          ]
+        },
+        "flat_state": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.04419417382415922,
+          "max_abs": 0.001953125,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "head.bias": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.01932879504378947,
+          "max_abs": 0.0017089683700400333,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            128
+          ]
+        },
+        "head.weight": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.05100124114829637,
+          "max_abs": 0.0003047226852545083,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            128,
+            2048
+          ]
+        },
+        "input": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.002761208259881494,
+          "max_abs": 9.209370585053605e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            4096
+          ]
+        },
+        "logits": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.009664397866027815,
+          "max_abs": 0.00042724609252123156,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "ordered_context": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.005549152660088295,
+          "max_abs": 0.0002270687390445954,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            2048
+          ]
+        }
+      },
+      "mode": "initial_only",
+      "summary": {
+        "chain_passed": true,
+        "flags_restored": true,
+        "gradient_presence_finite": true,
+        "head_restored_exact": true,
+        "inactive_grad_buffers_empty": true,
+        "interface_and_graph_passed": true,
+        "kind": "speech",
+        "local_initializer_passed": true,
+        "local_padding_input_derivatives_zero": true,
+        "mode": "initial_only",
+        "model_restored_exact": true,
+        "optimizer_updates": 0,
+        "padding_input_output_derivatives_zero": true,
+        "passed": false,
+        "restored_forward_bitwise": true,
+        "status": "COMPLETED",
+        "terminal_resolution_passed": false,
+        "weak_terminal_directions_are_not_promoted_to_pass": true
+      },
+      "terminal_direction_checks": [
+        {
+          "absolute_error": 6.75141569763645e-14,
+          "absolute_tolerance": 2.000000659952093e-08,
+          "actual_pair_difference": 6.444844657949034e-14,
+          "autodiff": -3.293009049172269e-11,
+          "finite_difference": -3.299760464869905e-11,
+          "minus": -0.24808122240161556,
+          "numerical_agreement": false,
+          "pair_resolution_floor": 8e-12,
+          "passed": false,
+          "plus": -0.24808122240168,
+          "relative_error": 0.0020460320588460133,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": false,
+          "status": "WEAK_SIGNAL_UNRESOLVED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 7.459439017565554e-14,
+          "absolute_tolerance": 2.00000065860181e-08,
+          "actual_pair_difference": 1.6042722705833512e-14,
+          "autodiff": -3.293009049172269e-11,
+          "finite_difference": -3.285549610154703e-11,
+          "minus": -0.2480812224016397,
+          "numerical_agreement": false,
+          "pair_resolution_floor": 8e-12,
+          "passed": false,
+          "plus": -0.24808122240165575,
+          "relative_error": 0.002265234897985039,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": false,
+          "status": "WEAK_SIGNAL_UNRESOLVED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        },
+        {
+          "absolute_error": 1.2797178849955541e-14,
+          "absolute_tolerance": 2.0000018232243864e-08,
+          "actual_pair_difference": 1.7802426199864385e-13,
+          "autodiff": -9.116121932215561e-11,
+          "finite_difference": -9.114842214330565e-11,
+          "minus": -0.24808122240155878,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 8e-12,
+          "passed": false,
+          "plus": -0.2480812224017368,
+          "relative_error": 0.00014037963670419386,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": false,
+          "status": "WEAK_SIGNAL_UNRESOLVED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 1.5624530580448466e-14,
+          "absolute_tolerance": 2.000001823536877e-08,
+          "actual_pair_difference": 4.451994328746878e-14,
+          "autodiff": -9.116121932215561e-11,
+          "finite_difference": -9.117684385273606e-11,
+          "minus": -0.24808122240162556,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 8e-12,
+          "passed": false,
+          "plus": -0.24808122240167008,
+          "relative_error": 0.00017136511772313998,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": false,
+          "status": "WEAK_SIGNAL_UNRESOLVED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        }
+      ],
+      "terminal_parameter_gradients": {
+        "all_present_finite": true,
+        "groups": {
+          "hcsn_body": {
+            "l2": 0.0011014362085789682,
+            "max_abs": 0.00015599499770039177,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 12
+          },
+          "initial_bias": {
+            "l2": 5.76938704721796e-09,
+            "max_abs": 4.606929096660174e-09,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 1
+          },
+          "initial_matrix": {
+            "l2": 1.7582643338956127e-08,
+            "max_abs": 1.3402584799637851e-09,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 1
+          },
+          "input_encoder": {
+            "l2": 0.0012128764629571087,
+            "max_abs": 0.0006835275773372628,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 2
+          },
+          "output_decoder": {
+            "l2": 0.0018925568943189799,
+            "max_abs": 8.881254119780017e-05,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 4
+          }
+        },
+        "tensors": {
+          "head.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 5.76938704721796e-09,
+            "max_abs": 4.606929096660174e-09,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              128
+            ]
+          },
+          "head.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 1.7582643338956127e-08,
+            "max_abs": 1.3402584799637851e-09,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              128,
+              2048
+            ]
+          },
+          "model.decoder.0.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0003965498794998352,
+            "max_abs": 8.881254119780017e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              64
+            ]
+          },
+          "model.decoder.0.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0016947066037316183,
+            "max_abs": 7.076307511657217e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              64,
+              128
+            ]
+          },
+          "model.decoder.2.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0006387411393897945,
+            "max_abs": 4.438263652247586e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4096
+            ]
+          },
+          "model.decoder.2.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.00038013034004462127,
+            "max_abs": 5.655139176269201e-06,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4096,
+              64
+            ]
+          },
+          "model.stem.blocks.0.drive.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.00013367607754814637,
+            "max_abs": 6.86744970704667e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.drive.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.000756091539943056,
+            "max_abs": 0.00011974711881976718,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.0.gate.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 1.5241593439651202e-05,
+            "max_abs": 7.6156829396346376e-06,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.gate.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 8.620869243280436e-05,
+            "max_abs": 1.3279399613663667e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.0.out.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0001598922251417693,
+            "max_abs": 5.681202309031491e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.out.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0004302592849886632,
+            "max_abs": 5.5408073906522994e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.0.time.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 5.854402524859223e-08,
+            "max_abs": 5.171559272515705e-08,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.time.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 3.3113361056491475e-07,
+            "max_abs": 9.017602590579816e-08,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.1.drive.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.00011081916253875722,
+            "max_abs": 5.8670798341190274e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.1.drive.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0006268845107795897,
+            "max_abs": 0.00015599499770039177,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.1.time.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 4.172761694657559e-09,
+            "max_abs": 3.32884932008571e-09,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.1.time.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 2.345116706641167e-08,
+            "max_abs": 8.464520195867193e-09,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.input_projection.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.001212876462955199,
+            "max_abs": 0.0006835275773372628,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.input_projection.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 2.1523144625913567e-09,
+            "max_abs": 1.533988097866384e-10,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              64
+            ]
+          }
+        }
+      },
+      "terminal_path_gradients": {
+        "continuation": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.4907809677292658,
+          "max_abs": 0.24546527719476666,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4
+          ]
+        },
+        "final_state_0": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.00020364196170635256,
+          "max_abs": 5.621704871258736e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "final_state_1": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.0002229708176074455,
+          "max_abs": 6.7853244705253e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "final_state_2": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.0002044258764174196,
+          "max_abs": 4.324818262804983e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "final_state_3": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.00023627098816058432,
+          "max_abs": 6.636042865408831e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "generation_encoded": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.0004526528142443149,
+          "max_abs": 8.994778542853041e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            64,
+            32
+          ]
+        },
+        "initial_embedding": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 2.615518781830925e-09,
+          "max_abs": 1.5162446203681085e-10,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            64,
+            32
+          ]
+        },
+        "initial_flat_state": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 2.335346209648478e-08,
+          "max_abs": 1.9091201781192226e-08,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "initial_logits": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 5.108084760629489e-09,
+          "max_abs": 4.175912359413514e-09,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "initial_ordered_context": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 2.935913430708854e-09,
+          "max_abs": 1.5162446203681085e-10,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            2048
+          ]
+        },
+        "initial_state_0_0": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 7.669696610379065e-09,
+          "max_abs": 6.491393964501696e-09,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "initial_state_0_1": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 2.1878608980582138e-08,
+          "max_abs": 1.9091201781192226e-08,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "initial_state_1_0": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 1.1392710891413835e-09,
+          "max_abs": 9.72137289579379e-10,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "initial_state_1_1": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 2.5668027304272043e-09,
+          "max_abs": 2.4483465246988714e-09,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "input": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 1.400108869693411e-09,
+          "max_abs": 8.047097691562054e-11,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            4096
+          ]
+        },
+        "latent": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.00043451116541183766,
+          "max_abs": 6.7853244705253e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "reconstruction": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.0006402958915757636,
+          "max_abs": 3.7161643013607514e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            4096
+          ]
+        }
+      }
+    },
+    {
+      "chain": {
+        "atol": 2e-12,
+        "groups": {
+          "hcsn_body": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 12
+          },
+          "initial_bias": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 1
+          },
+          "initial_matrix": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 1
+          },
+          "input_encoder": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 2
+          },
+          "output_decoder": {
+            "finite": true,
+            "l2_diff": 0.0,
+            "max_abs_diff": 0.0,
+            "tensor_count": 4
+          }
+        },
+        "passed": true,
+        "rtol": 2e-10,
+        "tensors": [
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                128
+              ]
+            },
+            "name": "head.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                128,
+                2048
+              ]
+            },
+            "name": "head.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                64
+              ]
+            },
+            "name": "model.decoder.0.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                64,
+                128
+              ]
+            },
+            "name": "model.decoder.0.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                4096
+              ]
+            },
+            "name": "model.decoder.2.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            "name": "model.decoder.2.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.drive.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.drive.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.gate.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.gate.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.out.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.out.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.time.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.0.time.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.drive.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.drive.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.time.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                32
+              ]
+            },
+            "name": "model.stem.blocks.1.time.weight",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32
+              ]
+            },
+            "name": "model.stem.input_projection.bias",
+            "passed": true
+          },
+          {
+            "difference": {
+              "dtype": "torch.float64",
+              "finite": true,
+              "l2": 0.0,
+              "max_abs": 0.0,
+              "nonzero": false,
+              "present": true,
+              "shape": [
+                32,
+                64
+              ]
+            },
+            "name": "model.stem.input_projection.weight",
+            "passed": true
+          }
+        ]
+      },
+      "file": {
+        "bytes": 41970,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/speech.initial_and_stream.QUALIFICATION.json",
+        "sha256": "3a5ab63420dfd1edec70d1bb5bb21d29e18fc5a367b68e6f132a9967dfe028ca"
+      },
+      "keys": [
+        "backwards",
+        "base",
+        "chain",
+        "chain_passed",
+        "continuation_formula",
+        "directions",
+        "flags_restored",
+        "gradient_presence_finite",
+        "head_restored_exact",
+        "inactive_grad_buffers_empty",
+        "interface_and_graph_passed",
+        "interventions",
+        "kind",
+        "local_direction_checks",
+        "local_gradients",
+        "local_initializer_passed",
+        "local_padding_input_derivatives_zero",
+        "mode",
+        "model_restored_exact",
+        "optimizer_updates",
+        "padding_input_output_derivatives_zero",
+        "passed",
+        "restored_forward_bitwise",
+        "status",
+        "terminal_direction_checks",
+        "terminal_parameter_gradients",
+        "terminal_path_gradients",
+        "terminal_resolution_passed",
+        "weak_terminal_directions_are_not_promoted_to_pass"
+      ],
+      "kind": "speech",
+      "local_direction_checks": [
+        {
+          "absolute_error": 1.8637936788530596e-14,
+          "absolute_tolerance": 4.413533520470858e-08,
+          "actual_pair_difference": 2.3569663282207998e-07,
+          "autodiff": 0.00012067667602354288,
+          "finite_difference": 0.00012067667600490495,
+          "minus": 0.49990408719257684,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.49990432288920966,
+          "relative_error": 1.544452283794634e-10,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 9.783772641873412e-15,
+          "absolute_tolerance": 4.4135335206665334e-08,
+          "actual_pair_difference": 5.892415821939778e-08,
+          "autodiff": 0.00012067667602354288,
+          "finite_difference": 0.00012067667603332666,
+          "minus": 0.49990417557881195,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.49990423450297017,
+          "relative_error": 8.107426358985458e-11,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        },
+        {
+          "absolute_error": 1.2038377239509401e-11,
+          "absolute_tolerance": 3.885758786989561e-06,
+          "actual_pair_difference": 3.775155063068247e-05,
+          "autodiff": 0.019328793934947804,
+          "finite_difference": 0.019328793922909426,
+          "minus": 0.4998853292657539,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.4999230808163846,
+          "relative_error": 6.228209209547823e-10,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 7.833803050694144e-13,
+          "absolute_tolerance": 3.885758786989561e-06,
+          "actual_pair_difference": 9.437887663166222e-06,
+          "autodiff": 0.019328793934947804,
+          "finite_difference": 0.019328793934164423,
+          "minus": 0.49989948609707047,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 1.4210854715202004e-14,
+          "passed": true,
+          "plus": 0.49990892398473363,
+          "relative_error": 4.052918706184809e-11,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": true,
+          "status": "RESOLVED_AND_AGREED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        }
+      ],
+      "local_gradients": {
+        "embedding": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.005119279830237387,
+          "max_abs": 0.0002270687390445954,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            64,
+            32
+          ]
+        },
+        "flat_state": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.04419417382415922,
+          "max_abs": 0.001953125,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "head.bias": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.01932879504378947,
+          "max_abs": 0.0017089683700400333,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            128
+          ]
+        },
+        "head.weight": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.05100124114829637,
+          "max_abs": 0.0003047226852545083,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            128,
+            2048
+          ]
+        },
+        "input": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.002761208259881494,
+          "max_abs": 9.209370585053605e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            4096
+          ]
+        },
+        "logits": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.009664397866027815,
+          "max_abs": 0.00042724609252123156,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "ordered_context": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.005549152660088295,
+          "max_abs": 0.0002270687390445954,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            2048
+          ]
+        }
+      },
+      "mode": "initial_and_stream",
+      "summary": {
+        "chain_passed": true,
+        "flags_restored": true,
+        "gradient_presence_finite": true,
+        "head_restored_exact": true,
+        "inactive_grad_buffers_empty": true,
+        "interface_and_graph_passed": true,
+        "kind": "speech",
+        "local_initializer_passed": true,
+        "local_padding_input_derivatives_zero": true,
+        "mode": "initial_and_stream",
+        "model_restored_exact": true,
+        "optimizer_updates": 0,
+        "padding_input_output_derivatives_zero": true,
+        "passed": false,
+        "restored_forward_bitwise": true,
+        "status": "COMPLETED",
+        "terminal_resolution_passed": false,
+        "weak_terminal_directions_are_not_promoted_to_pass": true
+      },
+      "terminal_direction_checks": [
+        {
+          "absolute_error": 2.276955115792811e-14,
+          "absolute_tolerance": 2.0000001392663762e-08,
+          "actual_pair_difference": 1.3600232051658168e-14,
+          "autodiff": -6.940549259291054e-12,
+          "finite_difference": -6.963318810448982e-12,
+          "minus": -0.2480796511482105,
+          "numerical_agreement": false,
+          "pair_resolution_floor": 8e-12,
+          "passed": false,
+          "plus": -0.2480796511482241,
+          "relative_error": 0.0032699280009642374,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": false,
+          "status": "WEAK_SIGNAL_UNRESOLVED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 1.0803467944914013e-13,
+          "absolute_tolerance": 2.000000140971679e-08,
+          "actual_pair_difference": 3.4416913763379853e-15,
+          "autodiff": -6.940549259291054e-12,
+          "finite_difference": -7.048583938740194e-12,
+          "minus": -0.24807965114821562,
+          "numerical_agreement": false,
+          "pair_resolution_floor": 8e-12,
+          "passed": false,
+          "plus": -0.24807965114821906,
+          "relative_error": 0.0153271466138558,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": false,
+          "status": "WEAK_SIGNAL_UNRESOLVED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        },
+        {
+          "absolute_error": 1.342096865240007e-16,
+          "absolute_tolerance": 2.000001057856025e-08,
+          "actual_pair_difference": 1.0330625244137082e-13,
+          "autodiff": 5.2892667040295334e-11,
+          "finite_difference": 5.289280124998186e-11,
+          "minus": -0.24807965114826902,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 8e-12,
+          "passed": false,
+          "plus": -0.24807965114816571,
+          "relative_error": 2.5373904076227527e-06,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": false,
+          "status": "WEAK_SIGNAL_UNRESOLVED",
+          "step": 0.0009765625,
+          "step_hex": "0x1.0000000000000p-10"
+        },
+        {
+          "absolute_error": 2.8287499743880007e-14,
+          "absolute_tolerance": 2.000001057853341e-08,
+          "actual_pair_difference": 2.581268532253489e-14,
+          "autodiff": 5.2892667040295334e-11,
+          "finite_difference": 5.2864379540551454e-11,
+          "minus": -0.24807965114823022,
+          "numerical_agreement": true,
+          "pair_resolution_floor": 8e-12,
+          "passed": false,
+          "plus": -0.2480796511482044,
+          "relative_error": 0.0005348094797777862,
+          "relative_limit": 0.002,
+          "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+          "resolved_signal": false,
+          "status": "WEAK_SIGNAL_UNRESOLVED",
+          "step": 0.000244140625,
+          "step_hex": "0x1.0000000000000p-12"
+        }
+      ],
+      "terminal_parameter_gradients": {
+        "all_present_finite": true,
+        "groups": {
+          "hcsn_body": {
+            "l2": 0.0010109569284673576,
+            "max_abs": 0.0001646902256563062,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 12
+          },
+          "initial_bias": {
+            "l2": 1.4618440856038885e-09,
+            "max_abs": 1.1465092532176732e-09,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 1
+          },
+          "initial_matrix": {
+            "l2": 4.1763534947842414e-09,
+            "max_abs": 2.1323763762609585e-10,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 1
+          },
+          "input_encoder": {
+            "l2": 0.0010451147012863402,
+            "max_abs": 0.0005619499950786148,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 2
+          },
+          "output_decoder": {
+            "l2": 0.0018639520544286102,
+            "max_abs": 9.474364346753855e-05,
+            "nonzero": true,
+            "present_finite": true,
+            "tensor_count": 4
+          }
+        },
+        "tensors": {
+          "head.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 1.4618440856038885e-09,
+            "max_abs": 1.1465092532176732e-09,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              128
+            ]
+          },
+          "head.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 4.1763534947842414e-09,
+            "max_abs": 2.1323763762609585e-10,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              128,
+              2048
+            ]
+          },
+          "model.decoder.0.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0003898146902147104,
+            "max_abs": 9.474364346753855e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              64
+            ]
+          },
+          "model.decoder.0.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0016640064755283814,
+            "max_abs": 7.534924564647124e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              64,
+              128
+            ]
+          },
+          "model.decoder.2.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0006385103782531164,
+            "max_abs": 4.3977880636422274e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4096
+            ]
+          },
+          "model.decoder.2.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.00038177050012294346,
+            "max_abs": 5.608008677256837e-06,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4096,
+              64
+            ]
+          },
+          "model.stem.blocks.0.drive.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.00011934358399231676,
+            "max_abs": 6.643382201221977e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.drive.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0006726530202580887,
+            "max_abs": 0.00011679255808934061,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.0.gate.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 1.4880453690725704e-05,
+            "max_abs": 7.197952884640613e-06,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.gate.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 8.400641395715798e-05,
+            "max_abs": 1.2534267307348815e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.0.out.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0001485119198602929,
+            "max_abs": 5.531502862637872e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.out.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.00039842531281020205,
+            "max_abs": 5.339828165864757e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.0.time.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 5.885607711391862e-07,
+            "max_abs": 2.952849219829011e-07,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.0.time.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 3.3296123295003436e-06,
+            "max_abs": 5.610089476609509e-07,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.1.drive.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.00010552138019230901,
+            "max_abs": 6.219182802774328e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.1.drive.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0005967445168258387,
+            "max_abs": 0.0001646902256563062,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.blocks.1.time.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 2.2617663839746797e-07,
+            "max_abs": 1.1600806736182655e-07,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.blocks.1.time.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 1.2825287139362224e-06,
+            "max_abs": 3.0795121676952336e-07,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "model.stem.input_projection.bias": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0010449557721304997,
+            "max_abs": 0.0005619499950786148,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32
+            ]
+          },
+          "model.stem.input_projection.weight": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 1.8225617574924802e-05,
+            "max_abs": 1.5178040937309708e-06,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              32,
+              64
+            ]
+          }
+        }
+      },
+      "terminal_path_gradients": {
+        "continuation": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.49078096415974826,
+          "max_abs": 0.24546522881844657,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4
+          ]
+        },
+        "final_state_0": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.00020138561776368726,
+          "max_abs": 5.542946948512505e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "final_state_1": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.00022100660373722337,
+          "max_abs": 6.695177747556004e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "final_state_2": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.00019415492040519042,
+          "max_abs": 4.251998698396125e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "final_state_3": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.00023995434806767886,
+          "max_abs": 6.610636260313053e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "generation_encoded": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.00043150671190315287,
+          "max_abs": 7.622756111419007e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            64,
+            32
+          ]
+        },
+        "initial_embedding": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 6.986473381839216e-10,
+          "max_abs": 3.9747484770131665e-11,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            64,
+            32
+          ]
+        },
+        "initial_flat_state": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 6.2859610405402525e-09,
+          "max_abs": 2.4381319606375025e-09,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "initial_logits": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 1.3747721867210594e-09,
+          "max_abs": 5.332849727949512e-10,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "initial_ordered_context": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 7.84642710908077e-10,
+          "max_abs": 4.1363934492630034e-11,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            2048
+          ]
+        },
+        "initial_state_0_0": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 3.3104163220189617e-09,
+          "max_abs": 2.4381319606375025e-09,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "initial_state_0_1": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 4.750612368731782e-09,
+          "max_abs": 2.2218247496696062e-09,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "initial_state_1_0": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 1.2787578972987662e-09,
+          "max_abs": 9.924786545434507e-10,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "initial_state_1_1": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 2.085883587415413e-09,
+          "max_abs": 1.8502502996867734e-09,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            32
+          ]
+        },
+        "input": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.0002040375501138121,
+          "max_abs": 2.670024348570346e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            4096
+          ]
+        },
+        "latent": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.00042973748755682767,
+          "max_abs": 6.695177747556004e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            128
+          ]
+        },
+        "reconstruction": {
+          "dtype": "torch.float64",
+          "finite": true,
+          "l2": 0.0006401077458945481,
+          "max_abs": 3.6934590528110924e-05,
+          "nonzero": true,
+          "present": true,
+          "shape": [
+            4,
+            4096
+          ]
+        }
+      }
+    }
+  ],
+  "model_forwards": 54,
+  "negative_interface_checks": 35,
+  "new_scientific_calls": 0,
+  "qualification": {
+    "bytes": 1484160,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/QUALIFICATION.json",
+    "sha256": "bbdfe9d56f70330d1ca3e42940f95f2aef4c32aad6a13325b6fc30723e1b4e0f"
+  },
+  "run": {
+    "bytes": 34056,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/RUN_RECEIPT.json",
+    "sha256": "dfa57aebc8ebc8a0bef9772a9862ba15d7e2b1f6030479593578ac2a08e63fc9"
+  },
+  "scalar_iterations": 4320,
+  "schema": "hepta.initial54-original-result-summary.v1",
+  "scientific_elapsed_seconds": 2.021844549992238,
+  "scientific_passed": false,
+  "scientific_status": "COMPLETED_WITH_FAILED_GATES",
+  "supervision": {
+    "bytes": 795,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/SUPERVISOR_RECEIPT.json",
+    "sha256": "5e4361c68cd12bd1a41e01de9b82de581232cee980372dcb1ef348964c7785ba"
+  },
+  "transport_invariants_passed": true,
+  "weak_local_checks": 0,
+  "weak_terminal_checks": 8
+}

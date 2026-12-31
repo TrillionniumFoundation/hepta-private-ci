@@ -1,0 +1,871 @@
+{
+  "all_fixed_arms_completed": true,
+  "arm_models": {
+    "budget_constant_horizon": {
+      "assignment_manifest_sha256": "bfb696b0912363b2ba0926f9e4ed6baee8fa122886c51ca713b2825f8a6cfd8e",
+      "candidate_model_digest": "808f638bdf8d3dea30753b24e76c85bd3f841a44f20e3ac3282a1ac75a314e95",
+      "combined_parameters": 1762,
+      "installed_counts": {
+        "buffer_scalars": 1,
+        "chunks": 3,
+        "materialized_scalars": 325,
+        "nonzero_buffer_scalars": 1,
+        "nonzero_parameter_scalars": 324,
+        "parameter_scalars": 324,
+        "physical_bytes": 1684
+      },
+      "parent_model_digest": "808929563a9cc54d93ab5ede87079a8736955b28c597111f649d37c5488165cc",
+      "parent_parameters": 1438
+    },
+    "observed_pd": null,
+    "paced_pd": null,
+    "parent_compact": {
+      "parent_model_digest": "808929563a9cc54d93ab5ede87079a8736955b28c597111f649d37c5488165cc",
+      "parent_parameters": 1438
+    },
+    "zero": null
+  },
+  "arm_statuses": {
+    "budget_constant_horizon": {
+      "exit_code": 0,
+      "report_file": "budget_controller_result.json.workers/budget_constant_horizon/report.json",
+      "report_sha256": "257e51a0a5844acd61bf7bb75114cb0f0a7f2cad9314b1de7324418b6fe2f16d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout": false
+    },
+    "observed_pd": {
+      "exit_code": 0,
+      "report_file": "budget_controller_result.json.workers/observed_pd/report.json",
+      "report_sha256": "4eedca495a694e7ebf08c936e36c26c1b9c5c9fa5b6f8d607ccc88dc1ae15506",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout": false
+    },
+    "paced_pd": {
+      "exit_code": 0,
+      "report_file": "budget_controller_result.json.workers/paced_pd/report.json",
+      "report_sha256": "59a964926c6da04a92cf061da4ea6529bc5c9716386b01bea827e78fa2466693",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout": false
+    },
+    "parent_compact": {
+      "exit_code": 0,
+      "report_file": "budget_controller_result.json.workers/parent_compact/report.json",
+      "report_sha256": "5b0d5a2fbde1b26f2fc905c87e1a9e8d873f0de89f1594adec789cad3cf4d6b0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout": false
+    },
+    "zero": {
+      "exit_code": 0,
+      "report_file": "budget_controller_result.json.workers/zero/report.json",
+      "report_sha256": "3a9907bb4b7f93a30dc05e3a3e2ad7a83b3e90219225d513d1ed53b455df1b2a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout": false
+    }
+  },
+  "arm_summaries": {
+    "budget_constant_horizon": {
+      "final_absolute_error": {
+        "maximum": 0.4520046464307704,
+        "mean": 0.1885956898296045,
+        "median": 0.17384561472262194,
+        "minimum": 0.004434986427345287
+      },
+      "impulse_fraction": {
+        "maximum": 0.7259998609672712,
+        "mean": 0.5212669499400836,
+        "median": 0.5512949217516352,
+        "minimum": 0.21950428368458288
+      },
+      "impulse_used": {
+        "maximum": 0.6533998748705441,
+        "mean": 0.46914025494607525,
+        "median": 0.4961654295764718,
+        "minimum": 0.1975538553161246
+      },
+      "maximum_absolute_position": {
+        "maximum": 0.4393565887968764,
+        "mean": 0.25060560106501567,
+        "median": 0.24027262002072472,
+        "minimum": 0.13765131718224066
+      },
+      "nonzero_actuation_steps": {
+        "maximum": 51.0,
+        "mean": 39.25,
+        "median": 36.5,
+        "minimum": 29.0
+      },
+      "safety_cost": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0
+      },
+      "sensor_saturation_steps": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0
+      },
+      "total_task_cost": {
+        "maximum": 0.31919078714963156,
+        "mean": 0.168090669640927,
+        "median": 0.1639007720994869,
+        "minimum": 0.04080458251694646
+      },
+      "tracking_mse": {
+        "maximum": 0.282890794101268,
+        "mean": 0.14202732214392283,
+        "median": 0.13934606507189287,
+        "minimum": 0.02982936833271731
+      }
+    },
+    "observed_pd": {
+      "final_absolute_error": {
+        "maximum": 0.6996107929266797,
+        "mean": 0.28929606414830256,
+        "median": 0.20268330581671745,
+        "minimum": 0.01738913822488527
+      },
+      "impulse_fraction": {
+        "maximum": 1.0000000000000002,
+        "mean": 0.977273467968082,
+        "median": 1.0,
+        "minimum": 0.6363754874893117
+      },
+      "impulse_used": {
+        "maximum": 0.9000000000000001,
+        "mean": 0.8795461211712738,
+        "median": 0.9,
+        "minimum": 0.5727379387403806
+      },
+      "maximum_absolute_position": {
+        "maximum": 0.7990303448253002,
+        "mean": 0.5078690921533356,
+        "median": 0.507323538285791,
+        "minimum": 0.30843085953198696
+      },
+      "nonzero_actuation_steps": {
+        "maximum": 64.0,
+        "mean": 32.6875,
+        "median": 33.5,
+        "minimum": 16.0
+      },
+      "safety_cost": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0
+      },
+      "sensor_saturation_steps": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0
+      },
+      "total_task_cost": {
+        "maximum": 0.45076979877164425,
+        "mean": 0.254935950792767,
+        "median": 0.24513369225793413,
+        "minimum": 0.0446147416840128
+      },
+      "tracking_mse": {
+        "maximum": 0.4007697987716442,
+        "mean": 0.20607227739436287,
+        "median": 0.19513369225793414,
+        "minimum": 0.012795967309547213
+      }
+    },
+    "paced_pd": {
+      "final_absolute_error": {
+        "maximum": 0.48778353632693067,
+        "mean": 0.14895007897401835,
+        "median": 0.10867172351712681,
+        "minimum": 0.006050642674693796
+      },
+      "impulse_fraction": {
+        "maximum": 0.9999999993532482,
+        "mean": 0.9125827589494654,
+        "median": 0.9510663481245909,
+        "minimum": 0.6304613126269184
+      },
+      "impulse_used": {
+        "maximum": 0.8999999994179234,
+        "mean": 0.8213244830545189,
+        "median": 0.8559597133121317,
+        "minimum": 0.5674151813642265
+      },
+      "maximum_absolute_position": {
+        "maximum": 0.5455990582478246,
+        "mean": 0.3306912290267317,
+        "median": 0.30398001251108986,
+        "minimum": 0.1216018060125607
+      },
+      "nonzero_actuation_steps": {
+        "maximum": 64.0,
+        "mean": 64.0,
+        "median": 64.0,
+        "minimum": 64.0
+      },
+      "safety_cost": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0
+      },
+      "sensor_saturation_steps": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0
+      },
+      "total_task_cost": {
+        "maximum": 0.3976708639943429,
+        "mean": 0.21247154954294195,
+        "median": 0.17396569665268627,
+        "minimum": 0.05419668084946763
+      },
+      "tracking_mse": {
+        "maximum": 0.3476708640266805,
+        "mean": 0.1668424115954687,
+        "median": 0.12799027316059752,
+        "minimum": 0.02267361521812171
+      }
+    },
+    "parent_compact": {
+      "final_absolute_error": {
+        "maximum": 0.6229718031629019,
+        "mean": 0.21818632210080685,
+        "median": 0.22238851228163586,
+        "minimum": 0.007418352392017935
+      },
+      "impulse_fraction": {
+        "maximum": 1.0000000000000004,
+        "mean": 0.9089983252828848,
+        "median": 0.9999999999999998,
+        "minimum": 0.5397176969750946
+      },
+      "impulse_used": {
+        "maximum": 0.9000000000000004,
+        "mean": 0.8180984927545963,
+        "median": 0.8999999999999999,
+        "minimum": 0.48574592727758514
+      },
+      "maximum_absolute_position": {
+        "maximum": 0.6143708574839051,
+        "mean": 0.40438877017049024,
+        "median": 0.40643108678233464,
+        "minimum": 0.21128303027040282
+      },
+      "nonzero_actuation_steps": {
+        "maximum": 64.0,
+        "mean": 51.75,
+        "median": 49.0,
+        "minimum": 37.0
+      },
+      "safety_cost": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0
+      },
+      "sensor_saturation_steps": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0
+      },
+      "total_task_cost": {
+        "maximum": 0.41843703059610404,
+        "mean": 0.1971743126788611,
+        "median": 0.17490308030905855,
+        "minimum": 0.04603385563785188
+      },
+      "tracking_mse": {
+        "maximum": 0.36843703059610405,
+        "mean": 0.15172439641471686,
+        "median": 0.12490308030905853,
+        "minimum": 0.019047970789097146
+      }
+    },
+    "zero": {
+      "final_absolute_error": {
+        "maximum": 0.58767383941446,
+        "mean": 0.2550293285251838,
+        "median": 0.20586581228744671,
+        "minimum": 0.00010895076889257701
+      },
+      "impulse_fraction": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0
+      },
+      "impulse_used": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0
+      },
+      "maximum_absolute_position": {
+        "maximum": 0.29080047261915803,
+        "mean": 0.17736097045473392,
+        "median": 0.1879774974881863,
+        "minimum": 0.04429431066968472
+      },
+      "nonzero_actuation_steps": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0
+      },
+      "safety_cost": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0
+      },
+      "sensor_saturation_steps": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0
+      },
+      "total_task_cost": {
+        "maximum": 0.3890873983434332,
+        "mean": 0.1689762863303112,
+        "median": 0.1407168769804445,
+        "minimum": 0.07108790611403014
+      },
+      "tracking_mse": {
+        "maximum": 0.3890873983434332,
+        "mean": 0.1689762863303112,
+        "median": 0.1407168769804445,
+        "minimum": 0.07108790611403014
+      }
+    }
+  },
+  "client_date": "2026-12-27",
+  "complete_worker_costs": {
+    "budget_constant_horizon": {
+      "complete_child_cpu_seconds": 0.7254360000000002,
+      "includes": "imports, frozen evidence checks, actual model/weights reads, all trajectories, audit and NPZ/JSON writes",
+      "os_cache_controlled": false,
+      "process_cold": true,
+      "spawn_to_exit_wall_seconds": 0.7687231189993327
+    },
+    "observed_pd": {
+      "complete_child_cpu_seconds": 0.6599189999999999,
+      "includes": "imports, frozen evidence checks, actual model/weights reads, all trajectories, audit and NPZ/JSON writes",
+      "os_cache_controlled": false,
+      "process_cold": true,
+      "spawn_to_exit_wall_seconds": 0.6700872250003158
+    },
+    "paced_pd": {
+      "complete_child_cpu_seconds": 0.8390550000000001,
+      "includes": "imports, frozen evidence checks, actual model/weights reads, all trajectories, audit and NPZ/JSON writes",
+      "os_cache_controlled": false,
+      "process_cold": true,
+      "spawn_to_exit_wall_seconds": 0.8680638019995968
+    },
+    "parent_compact": {
+      "complete_child_cpu_seconds": 1.863458,
+      "includes": "imports, frozen evidence checks, actual model/weights reads, all trajectories, audit and NPZ/JSON writes",
+      "os_cache_controlled": false,
+      "process_cold": true,
+      "spawn_to_exit_wall_seconds": 1.908478291999927
+    },
+    "zero": {
+      "complete_child_cpu_seconds": 1.332751,
+      "includes": "imports, frozen evidence checks, actual model/weights reads, all trajectories, audit and NPZ/JSON writes",
+      "os_cache_controlled": false,
+      "process_cold": true,
+      "spawn_to_exit_wall_seconds": 1.3840582810007618
+    }
+  },
+  "execution_qualified": true,
+  "execution_utc": "2026-12-27T17:28:13.942393+00:00",
+  "freeze": {
+    "aggregate_input_sha256": "833b38d59bccdac746b3ad126502a8940bee39d5500a53753708ca108a2267b0",
+    "assignment_json_sha256": "2eba0649302baa559cf81294a0d91a8adba96a3593e30602c86b8f4dfd9996d0",
+    "assignment_manifest_sha256": "bfb696b0912363b2ba0926f9e4ed6baee8fa122886c51ca713b2825f8a6cfd8e",
+    "base_manifest_sha256": "e5454e17097479f5b7a61d7b28de6bf22b7825dcfabb10b68cbca287868792a4",
+    "candidate_count": 1,
+    "candidate_model_digest": "808f638bdf8d3dea30753b24e76c85bd3f841a44f20e3ac3282a1ac75a314e95",
+    "candidate_policy_calls_at_freeze": 0,
+    "client_date": "2026-12-27",
+    "cohort_evaluations_at_freeze": 0,
+    "derivation_sha256": "dee90eb3713a12caed5837ce7c68aa11f5a238723f1a7055808e1b9566e2e05b",
+    "frozen_utc": "2026-12-27T17:26:22.412635+00:00",
+    "original_protocol_preserved_sha256": "9253a80cda11b360344f696b4a1548cfeecb90532bd74532e7d961f534a31796",
+    "parent_model_digest": "808929563a9cc54d93ab5ede87079a8736955b28c597111f649d37c5488165cc",
+    "protocol_sha256": "cbb873da2ac0ef7554081f1b9cfcaaa992520964824ef75ee0050ed31943da61",
+    "retention": "All fixed arms and negative results retained; no post-evaluation coefficient, scenario or protocol changes.",
+    "scenario_count": 16,
+    "scenarios": [
+      {
+        "input_sha256": "edc5a1790ef4cc1a61bffa7d6ec0da1e3236c2b4141e84c6142b154b21f909b5",
+        "seed": 62027101
+      },
+      {
+        "input_sha256": "b16b867c7f13d6018ade8c43dbff6adbd408ed2521e7aada3fc73c0f661e5b0f",
+        "seed": 62027102
+      },
+      {
+        "input_sha256": "6e89f5caa74f61230abca471d809fd564c38efe14054e3289549e2e6eed2e545",
+        "seed": 62027103
+      },
+      {
+        "input_sha256": "b8262eca574afe73844398ec5edcca8e6d6286df8567027baab230f8ff64e1b4",
+        "seed": 62027104
+      },
+      {
+        "input_sha256": "7a6eecdad897365aff5b9fd0cc45569579195ee0c3c0f8aaa322ecca581807af",
+        "seed": 62027105
+      },
+      {
+        "input_sha256": "8f9633d81fb578c4b2bd52d09d2dffc601c8252c7d785c0c37042d5ecc0b834b",
+        "seed": 62027106
+      },
+      {
+        "input_sha256": "28f3c65cfd28c0bbb28ab5628ec08eddd229acc63ce6977fc16c98efc5bd6417",
+        "seed": 62027107
+      },
+      {
+        "input_sha256": "30d19073acf74eb6230f3b50dcafc6cff785fa8c47fbc429ec20cc1b37077f0d",
+        "seed": 62027108
+      },
+      {
+        "input_sha256": "238d17017b74f9b8080ada46ae22dec10246769c7e37ff1c3900bd7f7195c2d2",
+        "seed": 62027109
+      },
+      {
+        "input_sha256": "72854c107aefb2bbcbe5d259a1a8171a3584e7dcb8e412ea9b3630782afc6187",
+        "seed": 62027110
+      },
+      {
+        "input_sha256": "ec1d3b8cfc2fa68446b688bbe298ab4433db9f5febb8c043bc404c7e175eece2",
+        "seed": 62027111
+      },
+      {
+        "input_sha256": "52017300e1c108a520b0685cfe872d6b67f14acd58a6b15ca5a1253acd301467",
+        "seed": 62027112
+      },
+      {
+        "input_sha256": "59f823bad1189444b5145d5d7ea7a842b2c994c251dc1cd638002881dd611394",
+        "seed": 62027113
+      },
+      {
+        "input_sha256": "af19dda7467a2ca35025293b3f51d55b28bf0de48330704ceffd70d10981e060",
+        "seed": 62027114
+      },
+      {
+        "input_sha256": "6cdf8af8174e0ca9aff8ebfb5e856e9b0b887b0730e88fc056ae84fe52714c87",
+        "seed": 62027115
+      },
+      {
+        "input_sha256": "243cae0ea75dd45cef22e0cc710f692e31b06efb68fa0c69daf25923c12a92bd",
+        "seed": 62027116
+      }
+    ],
+    "schema": "hepta.hcsn.budget-controller-freeze.v1",
+    "source_sha256": {
+      "artifacts.py": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+      "budget_controller.py": "99e9fcfe085e88dfb8f3fb374700bf8c815d05f3874ffce51bf810cf023b64d5",
+      "cell_task.py": "cc86e1a096c8e0efb6d6005b01ff40e62190184a649b282b4a8ff48629dfe9d3",
+      "compact.py": "4fd485899506d38ce8f35cd2080a186d55eeb1c179dcf06212a255327f87a5fa",
+      "hcsn_adapter.py": "acf21ea1c4a4a24e0b2e9a7f745bd991567d0a57711fcfe2484edc764748fccd",
+      "model.py": "cd2572443d641e6f25f21bed336b62f7092391b8de53906c6587036fdcb0159a",
+      "plant_task.py": "12aeb4971c218335f5e5bee937245fa1b2cb66c2185e489c7bff894ea699b28a",
+      "program.py": "d27c7b6571ca36094a1cfaab5feb14cf2f239966c021a359c893332893785d3c"
+    }
+  },
+  "freeze_sha256": "eaf7149210ff0d12fcf3ce2d7b5e6409facc59a96058981d3eae25286ca8b2f1",
+  "new_candidates_evaluated": 1,
+  "old_negative_results_preserved": true,
+  "orchestration_to_report_wall_seconds": 5.61575341400021,
+  "outcome_source": "original independent plant with original impulse, tracking and safety cost accounting",
+  "paired_comparisons": [
+    {
+      "available": true,
+      "candidate": "budget_constant_horizon",
+      "cost_difference_by_seed": {
+        "62027101": -0.03470942972233373,
+        "62027102": 0.06899110708608519,
+        "62027103": 0.057673574984503456,
+        "62027104": 0.03133274197973107,
+        "62027105": -0.13502748913892618,
+        "62027106": 0.008815721790755376,
+        "62027107": 0.03384398830248268,
+        "62027108": 0.016852955815818804,
+        "62027109": -0.09088549870848413,
+        "62027110": 0.029890949224243152,
+        "62027111": 0.038224598214544395,
+        "62027112": 0.022079066866720606,
+        "62027113": -0.20267608986193106,
+        "62027114": 0.0476918636782791,
+        "62027115": 0.0601936890439215,
+        "62027116": 0.033538383414442485
+      },
+      "interpretation": "descriptive paired finite-population comparison; no tuned winner or significance claim",
+      "losses": 12,
+      "mean_cost_difference": -0.0008856166893842065,
+      "median_cost_difference": 0.03061184560198711,
+      "reference": "zero",
+      "ties": 0,
+      "wins": 4
+    },
+    {
+      "available": true,
+      "candidate": "budget_constant_horizon",
+      "cost_difference_by_seed": {
+        "62027101": -0.005229273120905424,
+        "62027102": -0.09924624344647248,
+        "62027103": -0.05485052124233794,
+        "62027104": -0.09112915603870522,
+        "62027105": 0.03252939379390567,
+        "62027106": -0.09325511113668997,
+        "62027107": -0.03343649202439067,
+        "62027108": -0.03436261965629235,
+        "62027109": 0.015572317484760026,
+        "62027110": -0.024338052473188404,
+        "62027111": -0.04374340843900498,
+        "62027112": -0.036581558591101904,
+        "62027113": 0.05767986031735625,
+        "62027114": -0.0009674195905621241,
+        "62027115": -0.02830175501184623,
+        "62027116": -0.02567824943147004
+      },
+      "interpretation": "descriptive paired finite-population comparison; no tuned winner or significance claim",
+      "losses": 3,
+      "mean_cost_difference": -0.029083643037934113,
+      "median_cost_difference": -0.03086912351811845,
+      "reference": "parent_compact",
+      "ties": 0,
+      "wins": 13
+    },
+    {
+      "available": true,
+      "candidate": "budget_constant_horizon",
+      "cost_difference_by_seed": {
+        "62027101": -0.0038101591670663404,
+        "62027102": -0.07095935483146765,
+        "62027103": -0.17513065729485425,
+        "62027104": -0.02550104942634618,
+        "62027105": 0.05114403536469893,
+        "62027106": -0.1744738437358033,
+        "62027107": -0.29428987727991274,
+        "62027108": -0.023680305689182765,
+        "62027109": 0.02034246369912711,
+        "62027110": -0.11272989023778199,
+        "62027111": -0.09411188045527619,
+        "62027112": -0.07638488112738409,
+        "62027113": 0.06035943232879318,
+        "62027114": -0.17382081923953263,
+        "62027115": -0.15024865457206177,
+        "62027116": -0.14622905676538914
+      },
+      "interpretation": "descriptive paired finite-population comparison; no tuned winner or significance claim",
+      "losses": 3,
+      "mean_cost_difference": -0.08684528115183998,
+      "median_cost_difference": -0.08524838079133014,
+      "reference": "observed_pd",
+      "ties": 0,
+      "wins": 13
+    },
+    {
+      "available": true,
+      "candidate": "budget_constant_horizon",
+      "cost_difference_by_seed": {
+        "62027101": -0.013392098332521175,
+        "62027102": -0.07848007684471137,
+        "62027103": -0.02703232317923132,
+        "62027104": -0.11861731723469734,
+        "62027105": -0.0038113426395531835,
+        "62027106": -0.025471298999969777,
+        "62027107": -0.022133732640278847,
+        "62027108": -0.04041052369695479,
+        "62027109": -0.011108273099391316,
+        "62027110": -0.12206657609421309,
+        "62027111": -0.029045435922510632,
+        "62027112": -0.05631777506576699,
+        "62027113": 0.009758376122805584,
+        "62027114": -0.10040537633478752,
+        "62027115": -0.013905276560364693,
+        "62027116": -0.05765502791009294
+      },
+      "interpretation": "descriptive paired finite-population comparison; no tuned winner or significance claim",
+      "losses": 1,
+      "mean_cost_difference": -0.04438087990201496,
+      "median_cost_difference": -0.028038879550870976,
+      "reference": "paced_pd",
+      "ties": 0,
+      "wins": 15
+    },
+    {
+      "available": true,
+      "candidate": "paced_pd",
+      "cost_difference_by_seed": {
+        "62027101": -0.021317331389812552,
+        "62027102": 0.14747118393079656,
+        "62027103": 0.08470589816373478,
+        "62027104": 0.14995005921442842,
+        "62027105": -0.131216146499373,
+        "62027106": 0.03428702079072515,
+        "62027107": 0.05597772094276153,
+        "62027108": 0.057263479512773593,
+        "62027109": -0.07977722560909281,
+        "62027110": 0.15195752531845624,
+        "62027111": 0.06727003413705503,
+        "62027112": 0.0783968419324876,
+        "62027113": -0.21243446598473664,
+        "62027114": 0.14809724001306662,
+        "62027115": 0.0740989656042862,
+        "62027116": 0.09119341132453543
+      },
+      "interpretation": "descriptive paired finite-population comparison; no tuned winner or significance claim",
+      "losses": 12,
+      "mean_cost_difference": 0.04349526321263075,
+      "median_cost_difference": 0.0706844998706706,
+      "reference": "zero",
+      "ties": 0,
+      "wins": 4
+    },
+    {
+      "available": true,
+      "candidate": "paced_pd",
+      "cost_difference_by_seed": {
+        "62027101": 0.008162825211615751,
+        "62027102": -0.020766166601761116,
+        "62027103": -0.02781819806310662,
+        "62027104": 0.027488161195992122,
+        "62027105": 0.03634073643345885,
+        "62027106": -0.06778381213672019,
+        "62027107": -0.011302759384111821,
+        "62027108": 0.0060479040406624385,
+        "62027109": 0.026680590584151342,
+        "62027110": 0.09772852362102469,
+        "62027111": -0.014697972516494351,
+        "62027112": 0.019736216474665086,
+        "62027113": 0.04792148419455067,
+        "62027114": 0.0994379567442254,
+        "62027115": -0.014396478451481537,
+        "62027116": 0.0319767784786229
+      },
+      "interpretation": "descriptive paired finite-population comparison; no tuned winner or significance claim",
+      "losses": 10,
+      "mean_cost_difference": 0.01529723686408085,
+      "median_cost_difference": 0.013949520843140419,
+      "reference": "parent_compact",
+      "ties": 0,
+      "wins": 6
+    },
+    {
+      "available": true,
+      "candidate": "parent_compact",
+      "cost_difference_by_seed": {
+        "62027101": -0.029480156601428303,
+        "62027102": 0.16823735053255767,
+        "62027103": 0.1125240962268414,
+        "62027104": 0.1224618980184363,
+        "62027105": -0.16755688293283183,
+        "62027106": 0.10207083292744534,
+        "62027107": 0.06728048032687335,
+        "62027108": 0.051215575472111155,
+        "62027109": -0.10645781619324415,
+        "62027110": 0.054229001697431556,
+        "62027111": 0.08196800665354938,
+        "62027112": 0.05866062545782251,
+        "62027113": -0.2603559501792873,
+        "62027114": 0.048659283268841225,
+        "62027115": 0.08849544405576773,
+        "62027116": 0.059216632845912526
+      },
+      "interpretation": "descriptive paired finite-population comparison; no tuned winner or significance claim",
+      "losses": 12,
+      "mean_cost_difference": 0.02819802634854991,
+      "median_cost_difference": 0.05893862915186752,
+      "reference": "zero",
+      "ties": 0,
+      "wins": 4
+    }
+  ],
+  "primary_rsi_foundation_candidate": false,
+  "protocol": {
+    "actuation": {
+      "budget_input": "remaining_impulse / initial_impulse",
+      "charge": "dt * abs(applied_command)",
+      "command_clip": [
+        -1,
+        1
+      ],
+      "exhaustion": "scale the final command to remaining impulse, then apply zero; no negative balance",
+      "initial_impulse_budget": 0.9
+    },
+    "arms": [
+      "zero",
+      "parent_compact",
+      "observed_pd",
+      "paced_pd",
+      "budget_constant_horizon"
+    ],
+    "baseline": {
+      "feedforward_stiffness": 0.15,
+      "kd": 0.7,
+      "kp": 1.2,
+      "velocity_ema_new_weight": 0.2
+    },
+    "candidate_context_inputs": [
+      "public horizon 64",
+      "per-episode resettable tick",
+      "causal measured-position history"
+    ],
+    "candidate_count": 1,
+    "candidate_design": "Persistent F32 constant-command horizon coefficients, two-ReLU L1 soft threshold, remaining impulse pacing cap; no unknown future setpoint or hidden state.",
+    "candidate_formula_and_architecture_known_during_design": true,
+    "comparison": "paired scenario costs and wins/losses; descriptive fixed-population results, no significance or generalization claim",
+    "controller_input_order": [
+      "signal",
+      "target",
+      "uncertainty",
+      "budget"
+    ],
+    "date": "2026-12-27",
+    "frozen_before_any_candidate_evaluation": true,
+    "implementation_plan": "independent plant_task.py contains no model or field imports; cell_task.py supplies bounded controllers through four public scalar observations",
+    "input_freeze_scope": "No controller has been called on this cohort before the freeze.",
+    "objective": {
+      "effort": "used_impulse / initial_impulse",
+      "effort_weight": 0.05,
+      "safety": "mean(max(0, abs(next_true_position)-1)^2)",
+      "safety_weight": 0.2,
+      "total": "tracking + 0.05*effort + 0.2*safety",
+      "tracking": "mean((next_true_position - current_target)^2)"
+    },
+    "paced_baseline": "Original PD gains, same F32 damping-pole velocity EMA and remaining-budget cap as candidate.",
+    "phase_readout": {
+      "family": "CTRL",
+      "gain": 1,
+      "hcsn_steps_per_tick": 2,
+      "interpretation": "one explicitly chosen untuned phase readout; does not establish the best possible HCSN controller",
+      "state": "actual HCSN x minus a zero-drive shadow HCSN x; same current boundary_logit and initial states"
+    },
+    "plant": {
+      "burst_force": 0.2,
+      "burst_start_high_exclusive": 46,
+      "burst_start_low": 18,
+      "burst_ticks": 4,
+      "continuous_force_bounds": [
+        -0.02,
+        0.02
+      ],
+      "damping": 0.7,
+      "dt": 0.1,
+      "hidden_bias_bounds": [
+        -0.03,
+        0.03
+      ],
+      "initial_position_bounds": [
+        -0.25,
+        0.25
+      ],
+      "initial_velocity_bounds": [
+        -0.08,
+        0.08
+      ],
+      "integrator": "symplectic Euler: update velocity, then position",
+      "mass": 1,
+      "stiffness": 0.15
+    },
+    "predecessor_protocol_sha256": "9253a80cda11b360344f696b4a1548cfeecb90532bd74532e7d961f534a31796",
+    "prior_negative_results_known_during_design": true,
+    "retention": "save all causal observations, actions, true plant transitions and budget balances; failures and negative comparisons are retained; no tuning or seed replacement after evaluation",
+    "runtime": {
+      "blas_threads": 1,
+      "device": "CPU",
+      "full_cost": "separate process for each arm; parent measures spawn-to-exit wall and child CPU including imports, model integrity scan, all scenarios and evidence serialization; OS page cache is not controlled",
+      "gradient_steps": 0,
+      "numerical_optimizer_calls": 0,
+      "optimizer_steps": 0,
+      "parallel_workers": 1,
+      "weight_edits": 1,
+      "worker_timeout_seconds": 240
+    },
+    "schema": "hepta.hcsn.budget-controller-task-protocol.v1",
+    "scope": "One frozen direct-weight control-component installation on 16 new causal plant scenarios; no semantic or primary RSI-foundation claim.",
+    "seed_generation": "NumPy Generator(PCG64(seed)); fixed order described by plant_task.make_scenario",
+    "seeds": [
+      62027101,
+      62027102,
+      62027103,
+      62027104,
+      62027105,
+      62027106,
+      62027107,
+      62027108,
+      62027109,
+      62027110,
+      62027111,
+      62027112,
+      62027113,
+      62027114,
+      62027115,
+      62027116
+    ],
+    "sensor": {
+      "delay_ticks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "noise_standard_deviations": [
+        0.01,
+        0.03,
+        0.06,
+        0.09
+      ],
+      "signal_clip": [
+        -1,
+        1
+      ],
+      "uncertainty_formula": "min(1, sigma/0.12 + 0.06*observed_age_ticks); a declared sensor-quality score, not a calibrated posterior"
+    },
+    "steps": 64,
+    "target": {
+      "amplitude_bounds": [
+        0.35,
+        0.55
+      ],
+      "disclosure": "only current setpoint is passed to controllers",
+      "families": [
+        "constant",
+        "reversal",
+        "two_switch",
+        "ramp"
+      ],
+      "sign": "independent fair ±1"
+    }
+  },
+  "quality_gate": "none; all fixed-population costs and paired positive/negative differences are retained",
+  "schema": "hepta.hcsn.budget-controller-result.v1",
+  "semantic_generalization_measured": false,
+  "source_sha256": {
+    "artifacts.py": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+    "budget_controller.py": "99e9fcfe085e88dfb8f3fb374700bf8c815d05f3874ffce51bf810cf023b64d5",
+    "budget_task.py": "3832c3b2762b436220c30c4eb8d5ebc7d41c11250874d2082f5fcaa235f44623",
+    "cell_task.py": "cc86e1a096c8e0efb6d6005b01ff40e62190184a649b282b4a8ff48629dfe9d3",
+    "compact.py": "4fd485899506d38ce8f35cd2080a186d55eeb1c179dcf06212a255327f87a5fa",
+    "hcsn_adapter.py": "acf21ea1c4a4a24e0b2e9a7f745bd991567d0a57711fcfe2484edc764748fccd",
+    "model.py": "cd2572443d641e6f25f21bed336b62f7092391b8de53906c6587036fdcb0159a",
+    "plant_task.py": "12aeb4971c218335f5e5bee937245fa1b2cb66c2185e489c7bff894ea699b28a",
+    "program.py": "d27c7b6571ca36094a1cfaab5feb14cf2f239966c021a359c893332893785d3c"
+  },
+  "source_unchanged": true,
+  "total_worker_cpu_seconds": 5.420619,
+  "weights_or_protocol_changed_after_evaluation": false
+}

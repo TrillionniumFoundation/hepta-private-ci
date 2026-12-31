@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.controlled-drift-ledger.author-scope.v1",
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "runtime_new_files": 1,
+  "test_new_files": 1,
+  "changes": "New private zero-count ledger with frozen row budgets; complete-inventory drift advance; internal statistical recomputation; read-only temporary b/h.",
+  "unchanged": [
+    "fixed-n production/tests",
+    "time-uniform production/tests",
+    "all prior actual results and UNKNOWN"
+  ],
+  "primary_entries": [
+    "research_drift_ledger_new_v1",
+    "research_drift_advance_v1",
+    "research_drift_radius_v1"
+  ],
+  "normal_fixed_plan": {
+    "tests": 12,
+    "primary_entries": 55,
+    "returns": 32,
+    "rejections": 23,
+    "budget_helper": 13,
+    "time_uniform_helper": 12,
+    "statistical_search_steps": 89
+  },
+  "scope_limits": [
+    "No public nonzero-history import or restore",
+    "No persistence/CAS/global anti-rollback",
+    "No physical-law or count-provenance authentication",
+    "No arbitrary external statistic input",
+    "No HIA/native/NN integration",
+    "No natural calibration or NDU gain declaration"
+  ],
+  "outputs": {
+    "authority": "DenyAll",
+    "physical_cost_ticks": null
+  },
+  "activity": {
+    "source_text": true,
+    "manual_proofs": true,
+    "metadata_hash": true,
+    "ast": false,
+    "compile": false,
+    "test": false,
+    "candidate": false,
+    "model": false,
+    "provider": false,
+    "git_ref": false
+  },
+  "storage": "Full text cached before immutable Git packet delivery; local materialization is not asserted."
+}

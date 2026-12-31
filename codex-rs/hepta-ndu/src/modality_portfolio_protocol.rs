@@ -177,7 +177,7 @@ fn command(current: &mut Option<SessionV1>, fields: &[&str]) -> Result<String, P
 
 /// Every bounded TSV request receives an OK/ERR response. Only complete,
 /// acknowledged sessions finish successfully; the bridge never executes kernels.
-pub(crate) fn run(mut input: impl BufRead, mut output: impl Write) -> io::Result<()> {
+pub fn run(mut input: impl BufRead, mut output: impl Write) -> io::Result<()> {
     let mut current = None;
     loop {
         let mut line = String::new();

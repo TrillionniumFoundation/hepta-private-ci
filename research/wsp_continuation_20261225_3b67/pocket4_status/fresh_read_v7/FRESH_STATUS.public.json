@@ -1,0 +1,227 @@
+{
+  "calendar_report": {
+    "calendar_holidays_and_scheduled_outages_not_proven": true,
+    "calendar_regular_session_open": false,
+    "classification": "OUTSIDE_REGULAR_FX_WEEKLY_SESSION",
+    "next_regular_calendar_open_new_york": "2026-12-27T17:15:00.000-05:00",
+    "realtime_quote_subscription_admitted_by_calendar": false,
+    "trade_authority": false
+  },
+  "capture": {
+    "current_segment_counts": {
+      "FAILURE": 37,
+      "QUOTE": 0
+    },
+    "data_state": "CAPTURE_UNAVAILABLE",
+    "last_valid_quote_unknown": true,
+    "prior_regular_session_outage_unrecovered": true,
+    "quote_fresh_now": false
+  },
+  "capture_progress": {
+    "count_semantics": "CAPTURE_RECORDS_NOT_INDEPENDENT_MARKET_UPDATES",
+    "failure_reasons": {
+      "SOCKET_CONNECT_FAILED": 37
+    },
+    "first_continuous_failure_ms": 1798276963329,
+    "started_at_ms": 1798276963263
+  },
+  "checkpoint_registration_identity": {
+    "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "candidate_manifest_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+    "current_control_points_to_this_receipt": true,
+    "new_weights_hash_or_tensor_scan": false,
+    "receipt": {
+      "bytes": 8567,
+      "sha256": "a99f5fd676bb3b686d856de926e699dcd5a3b75ea71c692b1f6c97db5bbfcffe",
+      "version": "66306:34523416:8567:1793879520743377339:1793879520743377339"
+    },
+    "receipt_event_new_york": "2026-11-05T06:52:00.349000-05:00",
+    "same_as_previous_manifest": true,
+    "scope": "Freshly read registration metadata identifies the previously registered candidate. Actual checkpoint files were not reread or rehashed."
+  },
+  "claim_scope": "Status, metadata references and service failure predicates only. No claim of full host census, actual checkpoint-byte immutability, closed order terminal, fresh quote recovery or trading performance.",
+  "comparison": {
+    "bytes": 7611,
+    "file": "fresh_read_v6/FRESH_STATUS.public.json",
+    "sha256": "5b2e6aaf944d7f8a85e7ad65865583245f5eff462b8f4db859bdf982bcac45bc"
+  },
+  "evaluation": {
+    "active_prediction_workers": 0,
+    "canonical_owner_connected": false,
+    "censored": 3431,
+    "counts": {
+      "REJECTED": 71
+    },
+    "latest_quote_ms": null,
+    "latest_quote_scope": "OUTCOME_SOURCE_SNAPSHOT_NOT_GLOBAL_SOURCE_HEALTH",
+    "observed": 1005
+  },
+  "execution_observation": {
+    "E5": {
+      "journal_records_observed": 24,
+      "journal_records_requested": 24,
+      "ledger_not_read_or_modified": true,
+      "matching_record_times_new_york": [
+        "2026-12-26T04:38:09.526550-05:00",
+        "2026-12-26T04:38:41.449519-05:00",
+        "2026-12-26T04:39:16.962693-05:00"
+      ],
+      "matching_records": 3,
+      "permissions_or_resume_not_granted": true,
+      "predicate": "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID",
+      "terminal_order_evidence_not_created": true
+    },
+    "finished_new_york": "2026-12-26T04:39:39.461397-05:00",
+    "result_identity": {
+      "bytes": 9390,
+      "sha256": "4bcb450dfcff136a16828588e1a2d197fe09183954de916890af619a7ad68b5e"
+    },
+    "started_new_york": "2026-12-26T04:39:35.469175-05:00",
+    "trusted_terminal_identity": {
+      "bytes": 732,
+      "sha256": "c409f382861cdfece6adb6dd3f504e315d5ba5cad92dab6ba37fc263f21ac189"
+    },
+    "units": {
+      "heptatrader-execution.service": {
+        "properties": {
+          "ActiveState": "activating",
+          "ExecMainCode": "1",
+          "ExecMainStatus": "6",
+          "LoadState": "loaded",
+          "NRestarts": "62017",
+          "Result": "exit-code",
+          "SubState": "auto-restart"
+        },
+        "returncode": 0
+      },
+      "heptatrader-gateway.service": {
+        "properties": {
+          "ActiveState": "active",
+          "ExecMainCode": "0",
+          "ExecMainStatus": "0",
+          "LoadState": "loaded",
+          "NRestarts": "7799",
+          "Result": "success",
+          "SubState": "running"
+        },
+        "returncode": 0
+      }
+    }
+  },
+  "observer_operations": {
+    "bounded_execution_journal_records": 24,
+    "broker_queries": 0,
+    "ledger_access": 0,
+    "linked_registration_metadata_files_read": 1,
+    "model_forward": 0,
+    "new_model_weight_reads": 0,
+    "orders": 0,
+    "readonly_service_queries": 2,
+    "service_changes": 0,
+    "status_files_read": 3,
+    "training": 0
+  },
+  "read_interval_utc": {
+    "after": {
+      "current_time": "2026-12-26 09:39:33 UTC"
+    },
+    "before": {
+      "current_time": "2026-12-26 09:39:09 UTC"
+    },
+    "non_atomic_across_files": true,
+    "service_observation_time_is_separate": true
+  },
+  "registration": {
+    "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "future_observations": 0,
+    "next_action": "NEW_CANDIDATE_AFTER_TRAINING_ADMISSION",
+    "parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+    "reason": "NO_CONTINUOUS_OPEN_WINDOW_FITS",
+    "registration_is_performance_result": false,
+    "state": "NO_FORWARD_TRIAL",
+    "training_state": "COMPLETED",
+    "trial_allocated": false
+  },
+  "registration_read_interval_utc": {
+    "after": {
+      "current_time": "2026-12-26 09:41:34 UTC"
+    },
+    "before": {
+      "current_time": "2026-12-26 09:41:31 UTC"
+    }
+  },
+  "registration_times": {
+    "checked_new_york": "2026-11-05T06:52:00.349000-05:00",
+    "embedded_historical_event_not_new_training": true,
+    "training_end_new_york": "2026-11-04T17:15:00.959000-05:00"
+  },
+  "reported_authority": {
+    "automatic_promotion": "EVALUATION_AND_HANDOFF_ONLY_UNTIL_CANONICAL_OWNER",
+    "automatic_trading": false,
+    "broker_orders_sent": 0,
+    "observer_has_changed_none_of_these": true,
+    "old_mlp_training_enabled": false
+  },
+  "resources": {
+    "available_bytes": 10664312832,
+    "causality": "NOT_ESTABLISHED",
+    "current_reasons": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE"
+    ],
+    "full_memory_psi": {
+      "avg10": 8.83,
+      "avg60": 9.79
+    },
+    "minimum_available_bytes": 8589934592
+  },
+  "same_as_previous": {
+    "adapter_registration_sha256": true,
+    "candidate": true,
+    "collector_segment": false,
+    "job_counts": true
+  },
+  "schema": "hepta.wsp.pocket4.bounded-status-read.v7",
+  "scope": "Three independently version-bound current status files, one linked historical registration receipt, and a later bounded service/journal observation. These are not an atomic host snapshot.",
+  "source_files": {
+    "control": {
+      "bytes": 16396,
+      "sha256": "8582e2ac5f15f86ed54fcaa800c92fe2c4368a2feaa37791d65ae47a7a193382",
+      "source_time_new_york": "2026-12-26T04:38:50.607000-05:00",
+      "version": "66306:33461162:16396:1798277930608299722:1798277930608418829"
+    },
+    "evaluation": {
+      "bytes": 2893,
+      "sha256": "73397c29ea711027cbc31235b775710585ae082bd4f42e997595a36fc4deab59",
+      "source_time_new_york": "2026-12-26T04:39:13.365000-05:00",
+      "version": "66306:33461165:2893:1798277953365791946:1798277953830016275"
+    },
+    "input": {
+      "bytes": 2871,
+      "sha256": "cf82155dc78932a41592fa434a181ae34d4873c01b71a2b8e6343f4de3ef6a5a",
+      "source_time_new_york": "2026-12-26T04:39:09.953000-05:00",
+      "version": "66306:33461129:2871:1798277949953436933:1798277950102920370"
+    }
+  },
+  "training": {
+    "current_blockers": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE",
+      "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+    ],
+    "job_counts": {
+      "ADMITTED": 0,
+      "COMPLETED": 114,
+      "FAILED": 2,
+      "RUNNING": 0
+    },
+    "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "reason": "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT",
+    "state": "HOLD_NEW_TRAINING_FORWARD_WINDOW"
+  },
+  "training_window": {
+    "future_data_availability_proven": false,
+    "ready": false,
+    "reason": "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT",
+    "training_budget_ms": 660000,
+    "trial_allocated": false
+  }
+}

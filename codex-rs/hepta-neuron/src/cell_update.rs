@@ -4,10 +4,12 @@
 use std::collections::BTreeSet;
 
 use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::CellUpdateModeV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+use crate::CellKernelV1;
 use crate::cell_types::*;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -65,13 +67,14 @@ pub trait CellUpdatePortV1 {
     ) -> Result<CellUpdateOutcomeV1, CellExecutionError>;
 }
 
-pub fn propose_cell_update(
-    definition: &CellDefinitionV1,
-    owner: &impl CellStateOwnerV1,
+pub fn propose_cell_update<K: CellKernelV1>(
+    definition: &CellDefinitionV1<K>,
+    owner: &impl CellStateOwnerV1<K>,
     learner: &mut impl CellUpdatePortV1,
     request: &CellUpdateRequestV1,
 ) -> Result<CellUpdateOutcomeV1, CellExecutionError> {
     let definition_digest = definition.semantic_digest()?;
+    owner.require_writable(&request.scope)?;
     let before = owner.snapshot(&request.scope)?;
     if before.scope != request.scope || request.scope.cell_id != definition.cell_id {
         return Err(CellExecutionError::ScopeMismatch);
@@ -87,6 +90,9 @@ pub fn propose_cell_update(
         return Err(CellExecutionError::StaleSource);
     }
     if request.dataset_digest.is_zero()
+        || definition.native.role_seal().is_some_and(|seal| {
+            seal.role.capability_profile.update_mode == CellUpdateModeV1::InferenceOnly
+        })
         || request.credit_profile_digest.is_zero()
         || request.trainable_mask_digest.is_zero()
         || request.dataset_bytes == 0
@@ -112,6 +118,7 @@ pub fn propose_cell_update(
         return Err(CellExecutionError::InvalidInput);
     }
     let outcome = learner.propose(request)?;
+    owner.require_writable(&request.scope)?;
     let after = owner.snapshot(&request.scope)?;
     if after.scope != before.scope
         || after.definition_digest != before.definition_digest

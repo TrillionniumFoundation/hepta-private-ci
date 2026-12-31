@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.hcsn.newmodules-source-manifest.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "request_id": "hcsn-3c210-crosscheck-newmodules-20261230-v1",
+  "provider": "colab",
+  "accelerator": "cpu",
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "execution_timeout_seconds": 180,
+  "artifact_name": "hcsn_newmodules_cloud_results.json",
+  "source_commits": {
+    "parameter_gauge": "a7430ad202cbb165f573c4e0222a1b762e05a747",
+    "phase_feedback": "46d6e0d5ef0d36689d3b014daa58ee415be698bb",
+    "feature_gauge": "95d0b96aa01d78d0d142867d5c96055a515f913b",
+    "drift_and_paired_guards": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+    "original_stem_dependencies": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef"
+  },
+  "scope": "Independent environment qualification of restored modules only; no unrelated old qualification, training, or performance benchmark.",
+  "files": [
+    {
+      "path": "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py",
+      "source_commit": "a7430ad202cbb165f573c4e0222a1b762e05a747",
+      "git_blob": "509a4811d9f6ac9b96ef8933e82bd8ad6045f040",
+      "sha256": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6",
+      "bytes": 11926
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/program.py",
+      "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+      "git_blob": "dea5f6e00ac187ce3538e9e5f9c7c45d171fc950",
+      "sha256": "5de6d87a9d38700edb65766c1f2129bbd8a47b405b276b5b78191dea9f67f081",
+      "bytes": 11578
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/source_profiles.py",
+      "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+      "git_blob": "78ed062dd3ebb4cedc8b94f082f1ad0dbca5e04f",
+      "sha256": "5b43bbe8785e649ae18f1d6cd159436fcb3c3e4af18d574c8d439d58055c53ff",
+      "bytes": 4831
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+      "git_blob": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "bytes": 4854
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+      "git_blob": "36f6c71d0b01cfab16bb28f2d6e22041587444cd",
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+      "bytes": 13012
+    },
+    {
+      "path": "tools/hcsn/feature_gauge_20261230/gauge.py",
+      "source_commit": "95d0b96aa01d78d0d142867d5c96055a515f913b",
+      "git_blob": "739421c1ade3f1e4dae0b58bc689acfa241f0709",
+      "sha256": "d17a6e4ae20c6322c7ca06a5df54145074c0aeb6ee1ed9368cfded6002463e8d",
+      "bytes": 4769
+    },
+    {
+      "path": "tools/hcsn/feature_gauge_20261230/verify.py",
+      "source_commit": "95d0b96aa01d78d0d142867d5c96055a515f913b",
+      "git_blob": "c9e0eaa07d46311ae61cd6b5f81a67c505df1532",
+      "sha256": "f17ee0adc35372079ab8fa333794370bd2fad749453bb8e35630d356492684e7",
+      "bytes": 9945
+    },
+    {
+      "path": "tools/hcsn/foundation_20261227/artifacts.py",
+      "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+      "git_blob": "e654088f3b7709cf71b32df1aafd714835a860b4",
+      "sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+      "bytes": 18253
+    },
+    {
+      "path": "tools/hcsn/leased_stem_20261230/affine_step.hepta",
+      "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+      "git_blob": "9612a941587573ef72be2b1f5452f83bf9cd3e91",
+      "sha256": "f5bd27856831b3f09643ed2897585c1ba13e3f96a7589b8220411c8e249d945f",
+      "bytes": 14721
+    },
+    {
+      "path": "tools/hcsn/leased_stem_20261230/hia_kernel.py",
+      "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+      "git_blob": "04e99b214cf4a65c087bf557ee2b105b817781b7",
+      "sha256": "1401a4eec111d49e335221090e362cff11a616df32ffe3b7f948d4d9d36650ad",
+      "bytes": 8916
+    },
+    {
+      "path": "tools/hcsn/leased_stem_20261230/model.py",
+      "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+      "git_blob": "8f8a92a1b9516e702660f2f103d491989348666c",
+      "sha256": "9a43c839ee50747c1157ec40f3a5eb969a3ab822f1e8d7de2ee4f64bd91f484b",
+      "bytes": 15362
+    },
+    {
+      "path": "tools/hcsn/parameter_flow_20261230/model.py",
+      "source_commit": "a7430ad202cbb165f573c4e0222a1b762e05a747",
+      "git_blob": "939701b21871b1a049943ca2de24078074bb9503",
+      "sha256": "dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4",
+      "bytes": 9130
+    },
+    {
+      "path": "tools/hcsn/parameter_gauge_20261230/gauge.py",
+      "source_commit": "a7430ad202cbb165f573c4e0222a1b762e05a747",
+      "git_blob": "59ae5f3fb01335dbf8d45c49ed00b8953cf8eabd",
+      "sha256": "8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb",
+      "bytes": 4289
+    },
+    {
+      "path": "tools/hcsn/parameter_gauge_20261230/verify.py",
+      "source_commit": "a7430ad202cbb165f573c4e0222a1b762e05a747",
+      "git_blob": "b0d199048c3ad903650efea9c1afa7e52f675a0f",
+      "sha256": "a0a4d96d0d50a2efe15e3d73403247138ead713b71dd3f3a9eee32358602a83b",
+      "bytes": 7845
+    },
+    {
+      "path": "tools/hcsn/phase_feedback_20261230/model.py",
+      "source_commit": "46d6e0d5ef0d36689d3b014daa58ee415be698bb",
+      "git_blob": "98934d49660ace3922e5421d2cb5491121403e08",
+      "sha256": "ef9e5b194620faf050de3b06282104bc5bea8a135e3c49713e91b331acc96b76",
+      "bytes": 5693
+    },
+    {
+      "path": "tools/hcsn/phase_feedback_20261230/qualify.py",
+      "source_commit": "46d6e0d5ef0d36689d3b014daa58ee415be698bb",
+      "git_blob": "29f97a33e88160e5a5035d32b21953eb7e37d304",
+      "sha256": "cb4645870e05436c46b89ffce94bdfd666dd0bc074165dbd70dcad0b93ea8de2",
+      "bytes": 15010
+    },
+    {
+      "path": "tools/hcsn/replayed_feature_edit_20261230/QUALIFICATION.json",
+      "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+      "git_blob": "be59b93f07075ced7f41c660ea1abf90a3d7fd5c",
+      "sha256": "fa3cbc1c7c91f1b7f8e206a63845392640cf2b20a309650ba95e4cd4e61d2c09",
+      "bytes": 4692
+    },
+    {
+      "path": "tools/hcsn/replayed_feature_edit_20261230/SOURCE_DEPENDENCIES.json",
+      "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+      "git_blob": "0b55a034c31fe2e62a00618ef150ff4d27a60a2f",
+      "sha256": "ab1debad79d70948bac59836861893b225711986ee0f135ba7ee39a302b29a74",
+      "bytes": 2321
+    },
+    {
+      "path": "tools/hcsn/replayed_feature_edit_20261230/drift_guard.py",
+      "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+      "git_blob": "d6cd7a60c0ed0b2b0c65ca4c7f3cf21779d8fc12",
+      "sha256": "2f38fdb3b8aa1a45de0c8b8fd4919f8ecb9748232f0ccc159475d2ad06702fa5",
+      "bytes": 8254
+    },
+    {
+      "path": "tools/hcsn/replayed_feature_edit_20261230/editor.py",
+      "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+      "git_blob": "4016570d9c5b9ade0551242730fa3a12fca606e6",
+      "sha256": "24a0102bc7fdc989299a32ae88896fc81ec720b4f94003719a5affedf67e8977",
+      "bytes": 9251
+    },
+    {
+      "path": "tools/hcsn/replayed_feature_edit_20261230/paired_guard.py",
+      "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+      "git_blob": "3c56d394078fb129e07e83dfbc03eb453957d053",
+      "sha256": "91e8b6d029be51e04f24878548444f07d2e37701213a5678f67c2ca7a2f69c79",
+      "bytes": 4531
+    },
+    {
+      "path": "tools/hcsn/replayed_feature_edit_20261230/qualify.py",
+      "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+      "git_blob": "9b801751de7bbc9879c14362948f5e6b547d2a0b",
+      "sha256": "658a4b2e187a059953ca246abbe80ea883637e8bcbbfd74c50b9bec11f6048b4",
+      "bytes": 7135
+    },
+    {
+      "path": "tools/hcsn/replayed_feature_edit_20261230/qualify_guard.py",
+      "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+      "git_blob": "13c90e16a82bba375a692fff7835ebfc6568c53c",
+      "sha256": "0a0666aeaeca2598f811913955a99522120af6aed0604cf4e13f985e4fdec99c",
+      "bytes": 6228
+    },
+    {
+      "path": "tools/hcsn/replayed_feature_edit_20261230/qualify_paired_guard.py",
+      "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+      "git_blob": "33a29c8ab9bb0d76efd96233cb960992fd036f63",
+      "sha256": "197620b031cbfb80ca9e2b46780f04e7dcd1f8f017b0fc7b78c27e07aa2aaf59",
+      "bytes": 6658
+    },
+    {
+      "path": "tools/hcsn/theta_memory_20261229/memory.py",
+      "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+      "git_blob": "b65e4ad9439284301ed2e1b6d898b758874d5517",
+      "sha256": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b",
+      "bytes": 13747
+    }
+  ]
+}

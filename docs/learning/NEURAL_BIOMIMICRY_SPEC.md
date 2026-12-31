@@ -437,14 +437,17 @@ Replay batches are bounded by rows, bytes, objective classes and age. Consolidat
 
 ### Bounded cell adapter contract for implementation
 
-The target internal interface separates prepare, inference, policy and commit:
+The exported `codex-hepta-neuron` interfaces separate prepare, inference, policy and commit:
 `prepare_cell_step` validates a frozen definition and owner inputs without writes;
-`infer_cell` consumes an admitted inference reservation and returns tensors with
-runtime identity; `decide_cell` returns a complete legal behavior policy and state
+`infer_cell` persists admission before dispatch through inference.control and returns
+output bound to runtime identity; `decide_cell` returns a complete legal behavior policy and state
 proposal; `commit_cell_step` CAS-publishes state/receipt through the existing owner.
-`propose_cell_update` consumes an immutable dataset, fixed value/credit profile,
-trainable-parameter mask and budget and returns only a candidate artifact.
-These names describe implementation work, not existing exported Rust symbols.
+`propose_cell_update` validates an immutable dataset identity, fixed credit profile,
+trainable-parameter mask and budget before calling the supplied learner; it returns
+NoUpdate or a bounded candidate artifact reference. These symbols are implemented
+and exported by `codex-rs/hepta-neuron/src/lib.rs`. Installing the concrete inference
+and learning owners in ordinary Agentd execution, independently evaluating a candidate,
+and adopting it for a subsequent real request remain separate integration work.
 
 Use existing exact stable IDs/digests/generations for identity fields and monotonic
 logical deadlines for ordering. Bound observations by the admitted tokenizer/input
@@ -609,3 +612,67 @@ branding. No new global plan, model server, database or per-cell gate is require
 Implementation order is exact local-model manifest → deterministic temporal cell and checkpoint → sparse competition/inhibition → calibration and OOD → eligibility/homeostasis → independent modulator → bounded proposal artifact → replay consolidation → prediction-error world model → ablation/lesion qualification → future-time retention → optional topology proposal and canary.
 
 Documentation closure means the mechanism, state, tests and thresholds are specified and machine-gated. Source implementation, `N1` real consumer evidence, `N2` temporal recovery and `N3` functional-biomimicry evidence remain separate. This file does not by itself advance `N0_METAPHORICAL`.
+
+### Seven-family implementation checkpoint, 2026-12-27
+
+The fixed-main inventory, source audit, primary research review and retained
+experiments are in
+[`research/cell_system_review_20261227/README.md`](../../research/cell_system_review_20261227/README.md).
+The inventory baseline is `0de78184cdf6892155b0ca6e9b15789409c3c99c`;
+subsequent implementation and evidence commits are identified in that report.
+Its [`BLOCKERS.json`](../../research/cell_system_review_20261227/BLOCKERS.json)
+records closure scope separately from the remaining system goals. This
+checkpoint uses the work packages above and adds no new owner, scheduler,
+publication authority or per-cell acceptance mechanism.
+
+Keep **PERC, MEM, PRED, CTRL, VERIFY, ACT and LEARN** as the initial functional
+families. They map to the existing eleven `CellRoleV1` descriptions as follows.
+Communication is a cross-family contract. A family, an executable kernel,
+a parameter block, a running instance and an OS process are different objects.
+The V1 executable cell definition still has a fixed `SparseConfig`; descriptive
+role metadata alone does not select a different kernel on that execution path.
+
+| Family | Existing role descriptions | Next implementation through existing owners | Functional comparison |
+| --- | --- | --- | --- |
+| PERC | Representation | Bind the actual encoder and adapter versions to typed features, missingness and event/availability times; retain shared immutable base parameters and bounded private state. | Same-budget shared versus separate representations on downstream noise, missing-modality and transfer tasks. |
+| MEM | MemoryRead | Connect consumed memory versions, source lineage, delayed outcomes and replay snapshots; preserve exact retrieval beside compressed or learned readouts. | Exact-key and frozen-reader baselines; delayed recall, corrections, retention and total replay cost. |
+| PRED | Predictor | Bind a versioned temporal kernel to its checkpoint and event/reset semantics; compare affine/residual, GRU/SSM and HCSN implementations behind the same ports. | Calibrated action-conditional predictions and resulting action loss, with event-time and reset-gradient checks for the selected dynamics. |
+| CTRL | Value, Decision, Planner, Router | Keep value, action policy, planning and route outputs typed separately; connect utility credit and real resource/deadline limits. | Fixed policy, conditional policy and planning at matched total cost, including communication and waiting. |
+| VERIFY | Evaluator | Retain a trainable critic separately from independent terminal observation, evaluation data, costs and adoption decisions. | False acceptance/rejection, future-task regressions and the originally declared joint delivery event. |
+| ACT | ActionProposal | Carry the admitted candidate through existing dispatch, FinalUse, durable intent, readback and reconciliation; return the observed external outcome. | Actual task completion, duplicate/partial effects, timeout and cold recovery. |
+| LEARN | Plasticity | Connect authentic outcomes to versioned credit, immutable candidates, independent evaluation, selected bundles and cold next-use; start with MEM/PRED parameter blocks. | Frozen parent, no update, fixed update and reset controls; future learning efficiency and old-task retention. |
+
+The stem is the common DecisionCell lifecycle plus parameter/state/message
+contracts. Preserve the existing semantic and temporal templates as baselines.
+HCSN is a temporal-kernel candidate whose value must be measured against other
+kernels; this checkpoint does not designate one architecture as the universal
+best foundation model. Role splitting or merging must preserve public organ
+ports and show benefit after parameter, communication, evaluation and recovery
+costs. The initial seven families do not imply an optimal number of instances.
+
+The native sequence remains: exact scalar arithmetic and rounding semantics;
+bounded batch/buffer ABI; existing worker and owner integration; checkpoint and
+parameter publication; then the required floating-point, special-function and
+derivative kernels. Current retained NDU studies execute the Q32 parameter
+delta in a real HIA-produced image while forward, credit and evaluation remain
+host computations. They do not establish full HIA training or a production
+learning consumer. A new HIA binding must preserve the admitted model, input,
+state, budget and rounding identities and reject an incompatible profile.
+
+T4 and T5 expose update-scale and tied-parameter-capacity confounds. T6, frozen
+before execution at `9f1ae4287ce04762858634d5551618aa94c6cfb4`, demonstrates
+strictly improving accepted transitions on all three disclosed old cycling
+regressions. The independent directed-rounding review checks the exact
+saved-coefficient objective and retains every rejection and cost. All 24 fresh
+family comparisons tie and one assessment family worsens. Accordingly,
+training monotonicity is a local acceptance property; it does not establish
+new-task superiority, an exact stationary point, generalization monotonicity
+or improvement of the learning mechanism itself.
+
+For an RSI claim, compare parent model and improver versions in a fixed-budget
+2-by-2 exchange on future task families. Include frozen, reset, fixed-rule and
+same-budget search controls, and account for every rejected candidate and
+evaluation. Parameter adaptation, topology changes or selection among fixed
+rules do not by themselves show that a successor improves the efficiency of
+future improvement. Existing objective, authority and external evaluation
+contracts remain fixed throughout that comparison.

@@ -1,0 +1,9 @@
+--- source_history/candidate_v1/stochastic_finite_ndu_tests.rs
++++ stochastic_finite_ndu_tests.rs
+@@ -1,6 +1,5 @@
+ use super::*;
+ use crate::WorkControlError;
+-use pretty_assertions::assert_eq;
+ 
+ fn graph(p: [f64; 6], shape: &str, body: &str) -> Vec<u8> {
+     let words = p.map(|x| format!("{:016x}", x.to_bits())).join("\t");

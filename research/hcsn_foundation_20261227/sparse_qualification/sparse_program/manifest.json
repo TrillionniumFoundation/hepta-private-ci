@@ -1,0 +1,392 @@
+{
+  "counts": {
+    "buffer_scalars": 9,
+    "chunks": 12,
+    "materialized_scalars": 69,
+    "nonzero_buffer_scalars": 8,
+    "nonzero_parameter_scalars": 23,
+    "parameter_scalars": 60,
+    "physical_bytes": 1812
+  },
+  "format": "npy-v1-f32le",
+  "max_chunk_bytes": 1048576,
+  "metadata": {
+    "activation_scope": "explicit local research activation and rollback; no production owner admission",
+    "base_checkpoint_digest": "e5454e17097479f5b7a61d7b28de6bf22b7825dcfabb10b68cbca287868792a4",
+    "base_generation": 0,
+    "base_model_digest": "808929563a9cc54d93ab5ede87079a8736955b28c597111f649d37c5488165cc",
+    "basis": "product of localized triangular or domain-endpoint shoulder ReLU factors",
+    "channel_order": [
+      "drive",
+      "boundary_logit",
+      "belief_score",
+      "innovation",
+      "forecast",
+      "running_utility",
+      "uncertainty",
+      "budget_gate",
+      "continuation",
+      "verify_margin",
+      "learn_gate",
+      "act_score",
+      "communication",
+      "abstain_score"
+    ],
+    "compiler_source_sha256": "d146c5b6e7aa9e7a38c0ffcc106d577a0a8eeaded8eb7420c353bac70d16c14b",
+    "coordinate_bounds": [
+      [
+        -1.0,
+        1.0
+      ],
+      [
+        -1.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "coordinate_order": [
+      "signal",
+      "target",
+      "uncertainty",
+      "budget"
+    ],
+    "families": [
+      "PERC",
+      "MEM",
+      "PRED",
+      "CTRL",
+      "VERIFY",
+      "ACT",
+      "LEARN"
+    ],
+    "fitted_examples": 0,
+    "gradient_steps": 0,
+    "label": "compact-plus-sparse",
+    "maximum_absolute_channel_residual": 1.0,
+    "maximum_rule_count": 64,
+    "optimizer_steps": 0,
+    "outside_support_policy": "exact zero residual; unchanged base field returned",
+    "overlap_policy": "add compatible signs; reject overlapping opposite channel signs",
+    "revision": 1,
+    "rule_count": 3,
+    "rules": [
+      {
+        "axis_count": 2,
+        "identifier": "cautious_action",
+        "role": "ACT",
+        "source": "programmer:research/hcsn_foundation_20261227/SPARSE_RESIDUAL_CANDIDATE.md#r1",
+        "source_kind": "programmer_design_declaration",
+        "statement": "Under high uncertainty and low budget, reduce action drive and score; increase abstention."
+      },
+      {
+        "axis_count": 2,
+        "identifier": "verification_request",
+        "role": "VERIFY",
+        "source": "programmer:research/hcsn_foundation_20261227/SPARSE_RESIDUAL_CANDIDATE.md#r2",
+        "source_kind": "programmer_design_declaration",
+        "statement": "Under high uncertainty and limited budget, increase verification and communication indicators."
+      },
+      {
+        "axis_count": 2,
+        "identifier": "opposed_goal",
+        "role": "ACT",
+        "source": "programmer:research/hcsn_foundation_20261227/SPARSE_RESIDUAL_CANDIDATE.md#r3",
+        "source_kind": "programmer_design_declaration",
+        "statement": "For a strongly negative signal and positive target, add a bounded action caution residual."
+      }
+    ],
+    "schema": "hepta.hcsn.sparse-rule-residual.v1",
+    "semantic_generalization_measured": false,
+    "stored_buffer_count": 9,
+    "stored_parameter_count": 60
+  },
+  "schema": "hepta.hcsn.foundation.chunked-parameters.v2",
+  "tensors": [
+    {
+      "assignment": "explicit role routing tag; source is matching rule record",
+      "category": "buffer",
+      "chunks": [
+        {
+          "count": 1,
+          "file": "chunk_00000000.npy",
+          "file_bytes": 132,
+          "nonzero": 1,
+          "offset": 0,
+          "sha256": "e59220f7af891cf8e32c33524a5e8306780055ccb54971ea86edee88bac9a9da"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "rule_000_role",
+      "nonzero": 1,
+      "numel": 1,
+      "owner": 5,
+      "payload_sha256": "fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "assignment": "explicit sparse coordinate routing; source is matching rule record",
+      "category": "buffer",
+      "chunks": [
+        {
+          "count": 2,
+          "file": "chunk_00000001.npy",
+          "file_bytes": 136,
+          "nonzero": 2,
+          "offset": 0,
+          "sha256": "18a44d7df594117787e3e88288c7deab2d7b09ee5466a714b43b9075fe637fbe"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "rule_000_axes",
+      "nonzero": 2,
+      "numel": 2,
+      "owner": 5,
+      "payload_sha256": "2fd848aa90e817e10e20985de4e8ac6a09b0fe70623d6b952e46800be6b025b9",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "assignment": "direct lower/peak/upper support weights; source is matching rule record",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 6,
+          "file": "chunk_00000002.npy",
+          "file_bytes": 152,
+          "nonzero": 4,
+          "offset": 0,
+          "sha256": "bd423f4af01396de425db8a0be1ea1eca58bf7fc3027655c933a907c36dfb440"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "rule_000_knots",
+      "nonzero": 4,
+      "numel": 6,
+      "owner": 5,
+      "payload_sha256": "7038fff3f255dd53df21d334c607d6966a66579565ff856a4de96bfa65cda79a",
+      "shape": [
+        2,
+        3
+      ]
+    },
+    {
+      "assignment": "direct fourteen-channel residual values; source is matching rule record",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 14,
+          "file": "chunk_00000003.npy",
+          "file_bytes": 184,
+          "nonzero": 3,
+          "offset": 0,
+          "sha256": "6bb4f097bd7741d2a70f18a100f20d67a04c4f5f53931693ef7ad548d7e1e50c"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "rule_000_delta",
+      "nonzero": 3,
+      "numel": 14,
+      "owner": 5,
+      "payload_sha256": "bcfa75615d660d8be475048a2bcd3e6c8fb09c015029c3a13431d017637473a5",
+      "shape": [
+        14
+      ]
+    },
+    {
+      "assignment": "explicit role routing tag; source is matching rule record",
+      "category": "buffer",
+      "chunks": [
+        {
+          "count": 1,
+          "file": "chunk_00000004.npy",
+          "file_bytes": 132,
+          "nonzero": 1,
+          "offset": 0,
+          "sha256": "f66c69f004d8c12d97b8eeec519fee9ae1e2ee287c08c53c16d715a1732965ff"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "rule_001_role",
+      "nonzero": 1,
+      "numel": 1,
+      "owner": 4,
+      "payload_sha256": "4f4b9b7d8b86633e2824e2f439819357b0cd010ab410ea1a691b12c5f94e91e0",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "assignment": "explicit sparse coordinate routing; source is matching rule record",
+      "category": "buffer",
+      "chunks": [
+        {
+          "count": 2,
+          "file": "chunk_00000005.npy",
+          "file_bytes": 136,
+          "nonzero": 2,
+          "offset": 0,
+          "sha256": "18a44d7df594117787e3e88288c7deab2d7b09ee5466a714b43b9075fe637fbe"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "rule_001_axes",
+      "nonzero": 2,
+      "numel": 2,
+      "owner": 4,
+      "payload_sha256": "2fd848aa90e817e10e20985de4e8ac6a09b0fe70623d6b952e46800be6b025b9",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "assignment": "direct lower/peak/upper support weights; source is matching rule record",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 6,
+          "file": "chunk_00000006.npy",
+          "file_bytes": 152,
+          "nonzero": 4,
+          "offset": 0,
+          "sha256": "40f04e8f3bafb43df934a140108a3f075f9c8c37b47dbd97cd91f5afa0dd4a0d"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "rule_001_knots",
+      "nonzero": 4,
+      "numel": 6,
+      "owner": 4,
+      "payload_sha256": "a216cd5db640c15673b4db5e6e77287497cd438c8a12eabc33b11060381bcd38",
+      "shape": [
+        2,
+        3
+      ]
+    },
+    {
+      "assignment": "direct fourteen-channel residual values; source is matching rule record",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 14,
+          "file": "chunk_00000007.npy",
+          "file_bytes": 184,
+          "nonzero": 3,
+          "offset": 0,
+          "sha256": "0c229f3efb609b5ff706a46f37b1087b70e625b1e923bddd0511ecc307eccef7"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "rule_001_delta",
+      "nonzero": 3,
+      "numel": 14,
+      "owner": 4,
+      "payload_sha256": "7fd04b47582de15f9a48f24de5250feb36b051a8edf7ffe6a0d18a37394d9179",
+      "shape": [
+        14
+      ]
+    },
+    {
+      "assignment": "explicit role routing tag; source is matching rule record",
+      "category": "buffer",
+      "chunks": [
+        {
+          "count": 1,
+          "file": "chunk_00000008.npy",
+          "file_bytes": 132,
+          "nonzero": 1,
+          "offset": 0,
+          "sha256": "e59220f7af891cf8e32c33524a5e8306780055ccb54971ea86edee88bac9a9da"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "rule_002_role",
+      "nonzero": 1,
+      "numel": 1,
+      "owner": 5,
+      "payload_sha256": "fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "assignment": "explicit sparse coordinate routing; source is matching rule record",
+      "category": "buffer",
+      "chunks": [
+        {
+          "count": 2,
+          "file": "chunk_00000009.npy",
+          "file_bytes": 136,
+          "nonzero": 1,
+          "offset": 0,
+          "sha256": "3623d9deebc035f4a8eb993baf814f2f4f33d8eadded45f519bf0a1d5da11a12"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "rule_002_axes",
+      "nonzero": 1,
+      "numel": 2,
+      "owner": 5,
+      "payload_sha256": "22b6f43bd8d27738d3213f29e96b62d01d9d6c0ab4f9732aaae803186f51eab7",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "assignment": "direct lower/peak/upper support weights; source is matching rule record",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 6,
+          "file": "chunk_00000010.npy",
+          "file_bytes": 152,
+          "nonzero": 6,
+          "offset": 0,
+          "sha256": "08f48ea05d31e1234b6fe899354bb4a9ecfe9e84d5e38fa83449fdc60a3b51f6"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "rule_002_knots",
+      "nonzero": 6,
+      "numel": 6,
+      "owner": 5,
+      "payload_sha256": "709a0823affe2f629d69c5b2bf0ad6580e7919a27d0fd7f8dc500f6099598635",
+      "shape": [
+        2,
+        3
+      ]
+    },
+    {
+      "assignment": "direct fourteen-channel residual values; source is matching rule record",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 14,
+          "file": "chunk_00000011.npy",
+          "file_bytes": 184,
+          "nonzero": 3,
+          "offset": 0,
+          "sha256": "ef635233775434b749016aad434c57fc100155dee8ccf0e8e25d43654fcb2660"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "rule_002_delta",
+      "nonzero": 3,
+      "numel": 14,
+      "owner": 5,
+      "payload_sha256": "48d2c02917a1d377c55cb6afe1d8dc21879e58297f6c6559d2f1d4703c5e3866",
+      "shape": [
+        14
+      ]
+    }
+  ]
+}

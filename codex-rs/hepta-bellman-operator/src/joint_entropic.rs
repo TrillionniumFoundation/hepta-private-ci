@@ -36,6 +36,18 @@ pub struct FrozenJointEntropicTargetV1 {
 }
 
 impl FrozenJointEntropicTargetV1 {
+    /// Immutable target identity, including continuation and risk profile.
+    #[must_use]
+    pub fn digest(&self) -> Digest32 {
+        self.digest
+    }
+
+    /// Declared net-reward contract identity; not an authenticated outcome.
+    #[must_use]
+    pub fn contract_digest(&self) -> Digest32 {
+        self.contract_digest
+    }
+
     /// Freeze finite continuation values and a strictly positive risk coefficient.
     /// Zero risk is outside V1; unused entries remain bound into the target digest.
     pub fn new(

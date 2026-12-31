@@ -1,0 +1,29 @@
+{
+  "base_commit": "9f1ae4287ce04762858634d5551618aa94c6cfb4",
+  "blocking_errors": [
+    "objective_prompt_registry_tests.rs:5 undeclared pretty_assertions E0432",
+    "prompt_runtime_registry_tests.rs:22 undeclared pretty_assertions E0432"
+  ],
+  "candidate_patch_sha256": "bd3bdb55d5044bba87e8342956fa549e74986e4e48f1783b8a46651502130fca",
+  "dependencies_unchanged": true,
+  "full_driver_wall_seconds": 737.6159733259119,
+  "original_evidence_bytes": 49063,
+  "original_evidence_sha256": "c35e18bf3c8ab3f4209f6052356ea420b0e7c15566aa9cdae95cb1d9e6512421",
+  "schema": "hepta.cell.canonical-compile-gate.public.v1",
+  "status": "compile_failed_before_test_execution",
+  "test_cases_executed": 0,
+  "test_command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--locked",
+    "--retries",
+    "0",
+    "--cargo-profile",
+    "dev-small"
+  ],
+  "test_exit_code": 101,
+  "test_stage_cpu_seconds": 701.862487,
+  "test_stage_wall_seconds": 733.9993571250234
+}

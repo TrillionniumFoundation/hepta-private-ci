@@ -1,0 +1,28 @@
+{
+  "adam": "standard bias-corrected full-batch Adam 1024 steps from zero, Euclidean projection onto same ball each step; final endpoint only",
+  "budget": "same 120 CPU-second ceiling, not equal actual CPU consumption; shared Gram diagnostics, optimization and stored-output checks separately charged",
+  "coordinates": 49,
+  "direct": "positive definite common Gram; spectral (G+mu I)^-1 rhs; mu>=0 and fixed 128 bisections when active",
+  "direct_KKT_scope": "numerical residual diagnostics, not an exact rational optimality certificate",
+  "execution_results_reviewed": false,
+  "new_model_calls": 0,
+  "new_optimizer_calls": 0,
+  "new_worlds": 0,
+  "optimization_radius": "1-2^-40",
+  "passed_static_review": true,
+  "protection_rows": 1379,
+  "ridge": "2^-20",
+  "root_action_LP_is_a_different_objective": true,
+  "same_gram_rhs_sha256": "196f5b7cb05822e37ca186a8a1c82b4dc54805d945a95a5bfe7a7a51a1cbceb9",
+  "same_objective_definition_sha256": "d023df735a70608028944a6a2cce5d6cbc0e6adde7384fec4395bd09e9b6e8ce",
+  "schema": "hepta.wsp.independent-belief49-ball-static-review.v1",
+  "soft_protection_is_not_hard_action_preservation": true,
+  "source": {
+    "bytes": 19383,
+    "sha256": "5d8767b9f9877c650c64bda21a6eb6174dd7caba3564cdc0ebd35bbf1ff208ba"
+  },
+  "stored_admission": "exact Fraction squared L2<=1 plus all cached action requirements; later original full Actor remains necessary",
+  "substantive_static_defects_found": [],
+  "target_rows": 7,
+  "timeout_or_bad_endpoint_preserved_without_rescaling": true
+}

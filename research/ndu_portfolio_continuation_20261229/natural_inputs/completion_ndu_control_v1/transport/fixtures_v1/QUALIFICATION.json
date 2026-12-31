@@ -1,0 +1,221 @@
+{
+  "affinity": [
+    0
+  ],
+  "cases": [
+    {
+      "name": "normal",
+      "passed": true,
+      "stable_log": {
+        "bytes": 15,
+        "sha256": "a4bfb072723075ebbab48f1c36043166cbcfb91099ae10ba0a09608f60a4b64d"
+      },
+      "supervisor": {
+        "adopted_descendants": [],
+        "affinity": [
+          0
+        ],
+        "all_reaped": [
+          {
+            "pid": 7,
+            "returncode": 0
+          }
+        ],
+        "cleanup": {
+          "complete": true,
+          "killed_pids": [],
+          "seconds": 1.1296004231553525e-05
+        },
+        "complete_tree_quiescent": true,
+        "error": null,
+        "leader_left_descendants": false,
+        "passed": true,
+        "per_process_rlimit_as": [
+          268435456,
+          268435456
+        ],
+        "schema": "hepta.completion-scientific-supervision.v1",
+        "scientific_deadline_seconds": 2,
+        "scientific_exit_code": 0,
+        "scientific_leader_pid": 7,
+        "scientific_seconds": 0.10593528000026708,
+        "scientific_timeout": false,
+        "subreaper_readback": true,
+        "supervisor_pid": 6,
+        "whole_tree_memory_enforcement": "requires separate authoritative runtime receipt"
+      },
+      "unrelated_sibling_alive": true
+    },
+    {
+      "name": "exit7",
+      "passed": true,
+      "stable_log": {
+        "bytes": 15,
+        "sha256": "a4bfb072723075ebbab48f1c36043166cbcfb91099ae10ba0a09608f60a4b64d"
+      },
+      "supervisor": {
+        "adopted_descendants": [],
+        "affinity": [
+          0
+        ],
+        "all_reaped": [
+          {
+            "pid": 9,
+            "returncode": 7
+          }
+        ],
+        "cleanup": {
+          "complete": true,
+          "killed_pids": [],
+          "seconds": 1.1297001037746668e-05
+        },
+        "complete_tree_quiescent": true,
+        "error": null,
+        "leader_left_descendants": false,
+        "passed": false,
+        "per_process_rlimit_as": [
+          268435456,
+          268435456
+        ],
+        "schema": "hepta.completion-scientific-supervision.v1",
+        "scientific_deadline_seconds": 2,
+        "scientific_exit_code": 7,
+        "scientific_leader_pid": 9,
+        "scientific_seconds": 0.04792675200587837,
+        "scientific_timeout": false,
+        "subreaper_readback": true,
+        "supervisor_pid": 8,
+        "whole_tree_memory_enforcement": "requires separate authoritative runtime receipt"
+      },
+      "unrelated_sibling_alive": true
+    },
+    {
+      "name": "orphan_writer",
+      "passed": true,
+      "stable_log": {
+        "bytes": 18,
+        "sha256": "67aaa94aaf2ae82ef940e95d3a9fcc80c33b390cee9396ff68f3f6719d38e170"
+      },
+      "supervisor": {
+        "adopted_descendants": [
+          {
+            "pid": 12,
+            "returncode": -9
+          }
+        ],
+        "affinity": [
+          0
+        ],
+        "all_reaped": [
+          {
+            "pid": 11,
+            "returncode": 0
+          },
+          {
+            "pid": 12,
+            "returncode": -9
+          }
+        ],
+        "cleanup": {
+          "complete": true,
+          "killed_pids": [
+            12
+          ],
+          "seconds": 0.006051208001736086
+        },
+        "complete_tree_quiescent": true,
+        "error": null,
+        "leader_left_descendants": true,
+        "passed": false,
+        "per_process_rlimit_as": [
+          268435456,
+          268435456
+        ],
+        "schema": "hepta.completion-scientific-supervision.v1",
+        "scientific_deadline_seconds": 2,
+        "scientific_exit_code": 0,
+        "scientific_leader_pid": 11,
+        "scientific_seconds": 0.1826843610033393,
+        "scientific_timeout": false,
+        "subreaper_readback": true,
+        "supervisor_pid": 10,
+        "whole_tree_memory_enforcement": "requires separate authoritative runtime receipt"
+      },
+      "unrelated_sibling_alive": true
+    },
+    {
+      "name": "timeout_writer",
+      "passed": false,
+      "supervisor": {
+        "adopted_descendants": [
+          {
+            "pid": 15,
+            "returncode": -9
+          }
+        ],
+        "affinity": [
+          0
+        ],
+        "all_reaped": [
+          {
+            "pid": 14,
+            "returncode": -9
+          },
+          {
+            "pid": 15,
+            "returncode": -9
+          }
+        ],
+        "cleanup": {
+          "complete": true,
+          "killed_pids": [
+            14,
+            15
+          ],
+          "seconds": 0.040239534006104805
+        },
+        "complete_tree_quiescent": true,
+        "error": null,
+        "leader_left_descendants": false,
+        "passed": false,
+        "per_process_rlimit_as": [
+          268435456,
+          268435456
+        ],
+        "schema": "hepta.completion-scientific-supervision.v1",
+        "scientific_deadline_seconds": 0.3,
+        "scientific_exit_code": -9,
+        "scientific_leader_pid": 14,
+        "scientific_seconds": 0.3475003450002987,
+        "scientific_timeout": true,
+        "subreaper_readback": true,
+        "supervisor_pid": 13,
+        "whole_tree_memory_enforcement": "requires separate authoritative runtime receipt"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "message": "",
+      "name": "timeout_writer",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/ca8ebade3ce1-natural-new-source/qualify_completion_supervisor_v1.py\", line 91, in main\n    assert marker.exists() and b\"owned-writer-line\" in (directory/\"science.stdout.log\").read_bytes()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "type": "AssertionError"
+    }
+  ],
+  "passed": false,
+  "per_process_rlimit_as": [
+    268435456,
+    268435456
+  ],
+  "qualifier": {
+    "bytes": 6209,
+    "sha256": "86393903d0fcac94d596e1164061ad4d4f0e720ea77aafb8dcfd46b6394da49e"
+  },
+  "schema": "hepta.completion-supervisor-fixtures.v1",
+  "scientific_source_modified": false,
+  "scope": "Actual owned standard-library process fixtures only; no Torch/model/native solver/data execution",
+  "supervisor": {
+    "bytes": 7348,
+    "sha256": "ff8dcce924dcb68d73e586d6c1f66b09059407e494f6e37f8f8a95b8fb81d403"
+  }
+}

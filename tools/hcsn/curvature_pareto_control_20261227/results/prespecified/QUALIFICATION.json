@@ -1,0 +1,2876 @@
+{
+  "schema": "hepta.hcsn.curvature-pareto-control.qualification.v1",
+  "passed": true,
+  "pass_meaning": "Protocol, per-channel acceptance and accounting checks, including fixed negative controls; does not require an accepted main update or establish global Pareto optimality.",
+  "checks": {
+    "same_fixed_data_budget": true,
+    "same_original_initial_theta": true,
+    "four_free_parameters": true,
+    "linearizations_separated_from_upper_clip": true,
+    "per_channel_sum_matches_trace": true,
+    "both_actual_final_losses_do_not_increase": true,
+    "each_accepted_update_decreases_both_channels": true,
+    "each_accepted_trial_passes_both_actual_gates": true,
+    "accepted_projection_inequalities_resolved": true,
+    "accepted_metric_solves_resolved": true,
+    "fixed_intercepts_unchanged": true,
+    "training_tangent_columns_accounted": true,
+    "retained_free_trajectory_unchanged": true,
+    "retained_action_unchanged": true,
+    "opposing_gradients_zero_direction": true,
+    "reject_non_spd_metric": true,
+    "reject_nonfinite_metric": true,
+    "nonfinite_rejected_before_factorization": true,
+    "non_spd_failed_factorization_counted": true,
+    "faulted_tangent_rejected_by_actual_replay": true,
+    "negative_candidate_losses_preserved": true,
+    "independent_step_root_ledger_matches": true,
+    "no_unknown_failed_step_roots": true,
+    "no_pullback_calls": true,
+    "phase_channel_calls_accounted": true,
+    "model_setup_accounted": true,
+    "metric_calls_independently_accounted": true,
+    "main_gradient_gram_accounted": true,
+    "all_two_rhs_solves_accounted": true,
+    "metric_combinations_accounted": true,
+    "no_least_squares_optimizer_calls": true,
+    "source_identities_unchanged": true
+  },
+  "source_identities": {
+    "forward_tangent_edit_20261227/tangent.py": "901f6210630b159e57daa58476490c9b76f6684b48fa978c066b6485080053eb",
+    "fixed_upper_moving_implicit_edit_20261222/implicit.py": "5424f6244075013306d7f4dfce540582780a2345bff7fe72bc7daa95c9b05f13",
+    "fixed_upper_moving_phase_20261222/moving.py": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+    "fixed_upper_geometry_20261222/geometry.py": "46afc39c9df1dd9afd03673ecd23e8f1c6589ea806e4a402f4b05a60dc68a682",
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "forward_tangent_edit_20261227/qualify.py": "2d78c97e5910b68d73dd578c00e5319cdb50e834093fb0eab4e64ca6664e9092",
+    "forward_tangent_edit_20261227/PROTOCOL.json": "b240c44a920bc97f127f68e278accd28fc428983618e5502c6216a067b2080d9",
+    "forward_tangent_edit_20261227/THEORY.md": "5678b27169e5f0152e1b0c383e90d76bb537bd0b941c8d5b489919b42a237166",
+    "forward_tangent_edit_20261227/README.md": "e8e634bb357192185d86de79fa3516096e1b6a13773e537831d5e54810a58d2c",
+    "feasible_target_control_20261227/run.py": "736eb56e04bd1ef063fe0edd687fb48ee7488bddccdbbc7a809823ae211afd33",
+    "feasible_target_control_20261227/PROTOCOL.json": "64a46455b81501d1d3c5d3b17dd357e4ae31f43dac5dfc43ebed6f1ef106cd54",
+    "feasible_target_control_20261227/THEORY.md": "69750ef858dbafb011d87ecf75968bfc23d70841b83e5c1e015ad379b0d5b201",
+    "feasible_target_control_20261227/README.md": "ca2f66a4029247317e36e8838b8b094bbb562e04873544050dedcff3c8f9bb1e",
+    "forward_tangent_edit_20261227/results/final_verified/QUALIFICATION.json": "9f000362d826524d6e42a906be01f2778ee3e7f089e7eb7db1b2fc2e43f2784b",
+    "forward_tangent_edit_20261227/results/final_verified/TRAJECTORIES.npz": "25626200b691f8cce1f8aa4f4cb5e8385322ec85c1687abf923098f6a3c6bafa",
+    "curvature_pareto_control_20261227/curvature.py": "85df50fbe3dd3d819dd2ce61245db1ea6790defceb6ef4c0e9aa246859431232",
+    "curvature_pareto_control_20261227/qualify.py": "3b7c09c1e237c900d34abd847b48d6803fdef9da2a36a7630af76cc30e66c07a",
+    "curvature_pareto_control_20261227/PROTOCOL.json": "3e1780e7f8e1fd417917b80eac81baf8cc86d3f8d026a5c7413703a6a36ba1ab",
+    "curvature_pareto_control_20261227/THEORY.md": "b53f9d65ae648c5bd68c15a0f9c3821868b9b555a7f7ccc2366c047b51464a6d",
+    "curvature_pareto_control_20261227/README.md": "53aeedd63b7c2f5fc9d5eecd9f3ffb1276df7ce75c1a51956718c961d13e48f8",
+    "feasible_target_control_20261227/results/prespecified/QUALIFICATION.json": "38f4adc67f3dd7b2491653cd07e79239c9ad080a425b6ab16351c8efbe846870",
+    "feasible_target_control_20261227/results/prespecified/TRAJECTORIES.npz": "870c54123b1d07c0e47bd5bf419d7cfa2d7716d6d73293f837f78cedd85357d6",
+    "pareto_shared_control_20261227/pareto.py": "af939f2d7c8dd2737ed71dfb3acd358ca5d5255176230f0920bce64d9a63bd7d"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "protocol": {
+    "schema": "hepta.hcsn.curvature-pareto-control.protocol.v1",
+    "adaptive_followup": "Final independent follow-up to the Euclidean common-descent trial's small margin progress and many rejected candidates. Preserve the two earlier GN results and Euclidean Pareto result unchanged.",
+    "parent_qualification": "feasible_target_control_20261227/results/prespecified/QUALIFICATION.json",
+    "parent_qualification_sha256": "38f4adc67f3dd7b2491653cd07e79239c9ad080a425b6ab16351c8efbe846870",
+    "parent_arrays": "feasible_target_control_20261227/results/prespecified/TRAJECTORIES.npz",
+    "parent_arrays_sha256": "870c54123b1d07c0e47bd5bf419d7cfa2d7716d6d73293f837f78cedd85357d6",
+    "minimum_norm_source": "pareto_shared_control_20261227/pareto.py",
+    "minimum_norm_source_sha256": "af939f2d7c8dd2737ed71dfb3acd358ca5d5255176230f0920bce64d9a63bd7d",
+    "data": "Use the exact parent inputs, numeric feasible goals and original initial_theta; no target generation, fitted initialization or teacher weights.",
+    "time_steps": 64,
+    "input_dimensions": 2,
+    "stored_parameters": 6,
+    "free_parameters": 4,
+    "initial_state": [
+      -0.2,
+      -0.2,
+      -0.5
+    ],
+    "initial_theta": [
+      [
+        0.12,
+        -0.08
+      ],
+      [
+        -0.05,
+        0.06
+      ],
+      [
+        0.86,
+        0.0
+      ]
+    ],
+    "head_rows": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "retained_design": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "objectives": [
+      "sum_t (actual_margin_t-target_margin_t)^2",
+      "sum_t (actual_Risk_t-target_Risk_t)^2"
+    ],
+    "metric_damping": 0.001,
+    "metric": "B=J_Q^T J_Q+lambda I from all 128 output coordinates; M=B^-1 is mathematical notation only. Compute one lower Cholesky factor L of the symmetric finite B, then scipy.linalg.solve_triangular(L,G) and solve_triangular(L.T,Z), each with the two raw objective gradient columns G=[g1,g2]. Do not form an explicit inverse.",
+    "gradients": "g_i=2*(J_i Q)^T residual_i; the same full-trajectory six-column forward sensitivities as the frozen parent",
+    "coefficient": "Minimize (a*g1+(1-a)*g2)^T M (a*g1+(1-a)*g2), a in [0,1]. Equivalently project zero onto the segment of whitened columns z_i=L^-1*g_i using the frozen two-gradient minimum_norm function. Only one common scale may be removed for arithmetic; no separate channel normalization.",
+    "direction": "-Q*(a*M*g1+(1-a)*M*g2), without trust clipping or direction normalization. Hold this direction and current metric fixed throughout its line search.",
+    "iteration_budget": 8,
+    "initial_alpha": 1.0,
+    "max_halvings": 16,
+    "armijo": 0.0001,
+    "min_improvement": 1e-12,
+    "linear_solve_scaled_residual_tolerance": 1e-10,
+    "factorization_scaled_residual_tolerance": 1e-10,
+    "acceptance": "Both actual free-run channel SSEs must separately pass Armijo using their actual computed gradient-direction dot product, and decrease by more than max(min_improvement,64*eps*max(1,old_loss_i)). Failed metric construction or failed search leaves theta unchanged.",
+    "negative_controls": {
+      "opposite_gradients": "With B=I2 and g1=(1,0),g2=(-1,0), require coefficient 1/2 and zero combination. Count this Cholesky and both two-RHS triangular solves.",
+      "non_spd_metric": "Pure algebra B=diag(1,-1), finite gradients: require rejection; count attempted and failed Cholesky.",
+      "nonfinite_metric": "Pure algebra B containing NaN: require rejection before factorization, preserving the metric request count.",
+      "actual_replay_guard": "At the original initial_theta, construct one fresh content-bound Trace using the original forward factory while fault-injecting only a minus sign in its observation Jacobian. Restore the function before the identical metric update and 17-candidate actual gate. Retain every candidate; unexpected acceptance is a failed qualification, never a retuning trigger."
+    },
+    "retention": "Independently replay 16 zero-input steps before and after the main fit",
+    "accounting": "Count every reduced-output Gram construction, retained-nullspace SVD, metric request, attempted/successful/failed Cholesky, attempted/successful/failed triangular solve and RHS column, gradient pair/combination, all sequence/tangent steps, successful-step roots, field calls, candidates and setup inversions. No condition-number eigendecomposition or SVD is added. Unknown failed-step root counts remain unknown.",
+    "numerical_tolerance": 1e-10,
+    "outcome_policy": "One execution of this fixed trial and declared controls after static review. Preserve early rejection, tiny improvement, all channel losses and work. No change to lambda, budgets, goals, initial parameters or line-search rule after seeing results. Stop adding scientific experiments after this round.",
+    "scope": "Known positive-definite preconditioned multiobjective descent structure; analytic derivative-based optimization, not gradient-free training or a new algorithm. No training-speed, global NDU/Pareto optimum, generalization, real-data or large-model superiority claim."
+  },
+  "operator": {
+    "profile": "hepta.hcsn.fixed-H.moving-phase.endpoint-implicit-Euler.v1",
+    "physics": {
+      "mu": -0.5,
+      "diffusion": 0.03125,
+      "discount": 0.5,
+      "reward": 1.0,
+      "delay": 0.1,
+      "upper": 1.75,
+      "reset": 0.2
+    },
+    "restoring": 1.0,
+    "risk_weight": 6.2594850859985565,
+    "damping": 0.1,
+    "epsilon": 0.1,
+    "gamma": 1.0,
+    "relaxation": 2.0,
+    "h": 0.1,
+    "cost_box": [
+      0.2,
+      0.8
+    ],
+    "boundary_box": [
+      -0.844183015367999,
+      -0.2793896738555802
+    ],
+    "constants": {
+      "denominator": 1.01,
+      "d": 1.010990099009901,
+      "monotonicity_margin": 0.9285607269629655,
+      "q": 0.8187307530779818,
+      "alpha": 0.18126924692201815,
+      "risk_amplitude_max": 0.27891784910111067,
+      "risk_spatial_max": 0.13168714505178147,
+      "call_spatial_max": 0.9294755229310376,
+      "call_shape_max": 0.8447652412212181,
+      "risk_shape_max": 0.8480731373217829,
+      "amplitude_shape_max": 0.7163859922700014,
+      "call_scale_min": 2.1517511227118025,
+      "ell_min": 0.9442719099991586,
+      "ell_max": 0.9442719099991588,
+      "force_shape_max": 6.153266396122924
+    },
+    "timing": "exact relaxed endpoint b; implicit Euler x/v fields evaluated at b_plus",
+    "controls": [
+      "drive",
+      "target_boundary"
+    ],
+    "derivative": "implicit-function derivative of the unique mathematical root, evaluated at its numerical approximation"
+  },
+  "problem_identity": "5dec68f3b40c5dd98d416954765ffe1b7a3dd12905406b6e92d40811530e741b",
+  "channel_losses": {
+    "margin": {
+      "before": 3.894749886307322,
+      "after": 3.442388018561509,
+      "improved": true,
+      "worsened": false
+    },
+    "Risk": {
+      "before": 0.04042437282291203,
+      "after": 0.030166788756848056,
+      "improved": true,
+      "worsened": false
+    },
+    "total": {
+      "before": 3.935174259130234,
+      "after": 3.472554807318357
+    }
+  },
+  "accepted_updates": 8,
+  "training_history": [
+    {
+      "accepted": true,
+      "reason": "actual_both_channel_decrease",
+      "theta": [
+        [
+          0.2800858242588764,
+          0.6408616513316093
+        ],
+        [
+          -0.1770753155817263,
+          -0.48548817094110347
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "losses_before": [
+        3.894749886307322,
+        0.04042437282291203
+      ],
+      "losses_after": [
+        3.723758632950055,
+        0.03504231075004276
+      ],
+      "trials": [
+        {
+          "alpha": 1.0,
+          "actual_losses": [
+            3.723758632950055,
+            0.03504231075004276
+          ],
+          "armijo_limits": [
+            3.8947477162447917,
+            0.04042327951651879
+          ],
+          "armijo_pass": [
+            true,
+            true
+          ],
+          "resolved_pass": [
+            true,
+            true
+          ],
+          "accepted": true
+        }
+      ],
+      "minimum_upper_branch_distance": 1.3911434766240356,
+      "retained_rank": 2,
+      "free_parameters": 4,
+      "singular_values": [
+        1.0,
+        1.0
+      ],
+      "coefficient": 0.0,
+      "combination": [
+        0.11459504468355239,
+        -0.028147347582416667,
+        -0.1662361005268153,
+        0.053182119923180976
+      ],
+      "metric_combination": [
+        0.1270753155817263,
+        0.5454881709411035,
+        0.1600858242588764,
+        0.7208616513316093
+      ],
+      "metric_norm_squared": 0.010933063932411736,
+      "directional_slopes": [
+        -0.021700625306794397,
+        -0.010933063932411734
+      ],
+      "computed_zero": false,
+      "projection_inequality_excess": 1.734723475976807e-18,
+      "projection_roundoff_tolerance": 5.684341886080802e-14,
+      "whitened_slope_difference": 2.42861286636753e-16,
+      "system": [
+        [
+          93.18138504352798,
+          -20.547739537074754,
+          -45.487961908587415,
+          9.383309341654776
+        ],
+        [
+          -20.547739537074754,
+          4.591318574088454,
+          10.673082495984298,
+          -2.2613993105976515
+        ],
+        [
+          -45.487961908587415,
+          10.673082495984298,
+          41.9166603942982,
+          -9.59704591232259
+        ],
+        [
+          9.383309341654776,
+          -2.2613993105976515,
+          -9.59704591232259,
+          2.2621715278499543
+        ]
+      ],
+      "cholesky_factor": [
+        [
+          9.653050556354088,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.1286265328372567,
+          0.24549472049250562,
+          0.0,
+          0.0
+        ],
+        [
+          -4.712288788195056,
+          2.616673587733589,
+          3.586643849925275,
+          0.0
+        ],
+        [
+          0.9720563760518424,
+          -0.7831301493342664,
+          -0.8273025414834431,
+          0.13984135184429264
+        ]
+      ],
+      "whitened_gradients": [
+        [
+          -1.0887050171258765,
+          0.011871381385040045
+        ],
+        [
+          -1.9893556327040103,
+          -0.011721678490751787
+        ],
+        [
+          -2.287322388682437,
+          -0.022199839166274445
+        ],
+        [
+          -0.3915601614381629,
+          0.10080626781492139
+        ]
+      ],
+      "solved_gradients": [
+        [
+          -1.1970378883154196,
+          0.1270753155817263
+        ],
+        [
+          -3.3540330551218664,
+          0.5454881709411035
+        ],
+        [
+          -1.283594242289871,
+          0.1600858242588764
+        ],
+        [
+          -2.80003129456406,
+          0.7208616513316093
+        ]
+      ],
+      "factorization_scaled_residual": 0.0,
+      "linear_solve_scaled_residual": 1.821747922754085e-17,
+      "minimum_cholesky_diagonal": 0.13984135184429264,
+      "maximum_cholesky_diagonal": 9.653050556354088,
+      "gradients": [
+        [
+          -10.50932457127243,
+          1.829070080876318,
+          -8.279012673015904,
+          2.3371930432266947
+        ],
+        [
+          0.11459504468355239,
+          -0.028147347582416667,
+          -0.1662361005268153,
+          0.053182119923180976
+        ]
+      ],
+      "direction": [
+        [
+          0.1600858242588764,
+          0.7208616513316093
+        ],
+        [
+          -0.1270753155817263,
+          -0.5454881709411035
+        ],
+        [
+          -0.0,
+          -0.0
+        ]
+      ],
+      "retained_update_leakage": 0.0,
+      "metric_damping": 0.001,
+      "resolved_decrease_thresholds": [
+        1e-12,
+        1e-12
+      ],
+      "alpha": 1.0
+    },
+    {
+      "accepted": true,
+      "reason": "actual_both_channel_decrease",
+      "theta": [
+        [
+          0.24279744563815378,
+          0.46920629379422496
+        ],
+        [
+          -0.10146644619307807,
+          -0.1370228420275183
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "losses_before": [
+        3.723758632950055,
+        0.03504231075004276
+      ],
+      "losses_after": [
+        3.6336023457979048,
+        0.03334844166981036
+      ],
+      "trials": [
+        {
+          "alpha": 1.0,
+          "actual_losses": [
+            3.6336023457979048,
+            0.03334844166981036
+          ],
+          "armijo_limits": [
+            3.72375236926328,
+            0.03504197195808815
+          ],
+          "armijo_pass": [
+            true,
+            true
+          ],
+          "resolved_pass": [
+            true,
+            true
+          ],
+          "accepted": true
+        }
+      ],
+      "minimum_upper_branch_distance": 1.2778620863353782,
+      "retained_rank": 2,
+      "free_parameters": 4,
+      "singular_values": [
+        1.0,
+        1.0
+      ],
+      "coefficient": 0.0,
+      "combination": [
+        0.1958810567088055,
+        -0.05500139049057359,
+        -0.16397950747286982,
+        0.04125908396816829
+      ],
+      "metric_combination": [
+        -0.07560886938864822,
+        -0.34846532891358517,
+        -0.037288378620722616,
+        -0.1716553575373844
+      ],
+      "metric_norm_squared": 0.0033879195460628842,
+      "directional_slopes": [
+        -0.06263686774862709,
+        -0.003387919546062882
+      ],
+      "computed_zero": false,
+      "projection_inequality_excess": 2.168404344971009e-18,
+      "projection_roundoff_tolerance": 5.684341886080802e-14,
+      "whitened_slope_difference": 1.1102230246251565e-16,
+      "system": [
+        [
+          98.04760884709896,
+          -21.511924343802292,
+          -46.867292469461276,
+          9.5226578075331
+        ],
+        [
+          -21.511924343802292,
+          4.788216279619198,
+          10.98681110974804,
+          -2.3111079693247047
+        ],
+        [
+          -46.867292469461276,
+          10.98681110974804,
+          43.390061340990016,
+          -10.13021268476483
+        ],
+        [
+          9.5226578075331,
+          -2.3111079693247047,
+          -10.13021268476483,
+          2.4573875028683645
+        ]
+      ],
+      "cholesky_factor": [
+        [
+          9.901899254541977,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.172504869097191,
+          0.26160824407536376,
+          0.0,
+          0.0
+        ],
+        [
+          -4.7331619182010325,
+          2.691022978725737,
+          3.7075106102412705,
+          0.0
+        ],
+        [
+          0.9617001307264443,
+          -0.8478698884053532,
+          -0.8891931118164759,
+          0.15156722489618446
+        ]
+      ],
+      "whitened_gradients": [
+        [
+          -1.0641061715235471,
+          0.019782170235569236
+        ],
+        [
+          -2.521453279172197,
+          -0.04596387768661407
+        ],
+        [
+          -1.7914278289564463,
+          0.01438770215361373
+        ],
+        [
+          0.24729839094911116,
+          -0.026017326180503692
+        ]
+      ],
+      "solved_gradients": [
+        [
+          -1.0569617766135988,
+          -0.07560886938864822
+        ],
+        [
+          -3.405223367457375,
+          -0.34846532891358517
+        ],
+        [
+          -0.09187099294522538,
+          -0.037288378620722616
+        ],
+        [
+          1.6316086219728407,
+          -0.1716553575373844
+        ]
+      ],
+      "factorization_scaled_residual": 0.0,
+      "linear_solve_scaled_residual": 3.2172363961895614e-17,
+      "minimum_cholesky_diagonal": 0.15156722489618446,
+      "maximum_cholesky_diagonal": 9.901899254541977,
+      "gradients": [
+        [
+          -10.536672106562529,
+          1.6521428739889705,
+          -8.390439589395303,
+          2.744920882831895
+        ],
+        [
+          0.1958810567088055,
+          -0.05500139049057359,
+          -0.16397950747286982,
+          0.04125908396816829
+        ]
+      ],
+      "direction": [
+        [
+          -0.037288378620722616,
+          -0.1716553575373844
+        ],
+        [
+          0.07560886938864822,
+          0.34846532891358517
+        ],
+        [
+          -0.0,
+          -0.0
+        ]
+      ],
+      "retained_update_leakage": 0.0,
+      "metric_damping": 0.001,
+      "resolved_decrease_thresholds": [
+        1e-12,
+        1e-12
+      ],
+      "alpha": 1.0
+    },
+    {
+      "accepted": true,
+      "reason": "actual_both_channel_decrease",
+      "theta": [
+        [
+          0.28546535165821146,
+          0.6644624068687347
+        ],
+        [
+          -0.14263224462065538,
+          -0.3086616014695137
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "losses_before": [
+        3.6336023457979048,
+        0.03334844166981036
+      ],
+      "losses_after": [
+        3.594583952499517,
+        0.03257330260363882
+      ],
+      "trials": [
+        {
+          "alpha": 1.0,
+          "actual_losses": [
+            3.594583952499517,
+            0.03257330260363882
+          ],
+          "armijo_limits": [
+            3.6335983420517297,
+            0.033348304931489756
+          ],
+          "armijo_pass": [
+            true,
+            true
+          ],
+          "resolved_pass": [
+            true,
+            true
+          ],
+          "accepted": true
+        }
+      ],
+      "minimum_upper_branch_distance": 1.3174916835063726,
+      "retained_rank": 2,
+      "free_parameters": 4,
+      "singular_values": [
+        1.0,
+        1.0
+      ],
+      "coefficient": 0.0,
+      "combination": [
+        0.13659546767523525,
+        -0.03363233098635324,
+        -0.1496301291162156,
+        0.04046653109978887
+      ],
+      "metric_combination": [
+        0.0411657984275773,
+        0.1716387594419954,
+        0.04266790602005769,
+        0.19525611307450974
+      ],
+      "metric_norm_squared": 0.0013673832060528907,
+      "directional_slopes": [
+        -0.040037461750125236,
+        -0.0013673832060528916
+      ],
+      "computed_zero": false,
+      "projection_inequality_excess": -8.673617379884035e-19,
+      "projection_roundoff_tolerance": 5.684341886080802e-14,
+      "whitened_slope_difference": 1.457167719820518e-16,
+      "system": [
+        [
+          95.89811076384821,
+          -20.948687039397953,
+          -46.939785027189416,
+          9.15362973156105
+        ],
+        [
+          -20.948687039397953,
+          4.697390094004519,
+          11.309194018553569,
+          -2.3561707321339256
+        ],
+        [
+          -46.939785027189416,
+          11.309194018553569,
+          43.82624712427548,
+          -10.388338647419822
+        ],
+        [
+          9.15362973156105,
+          -2.3561707321339256,
+          -10.388338647419822,
+          2.6186577477561475
+        ]
+      ],
+      "cholesky_factor": [
+        [
+          9.792758077469708,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.139201936132252,
+          0.34814532949982746,
+          0.0,
+          0.0
+        ],
+        [
+          -4.79331610725524,
+          3.031271230711063,
+          3.4149322901144603,
+          0.0
+        ],
+        [
+          0.9347345925578304,
+          -1.02424088950646,
+          -0.8208386255092966,
+          0.14860531742477512
+        ]
+      ],
+      "whitened_gradients": [
+        [
+          -1.0467858761054118,
+          0.013948620663825214
+        ],
+        [
+          -2.908117196060326,
+          -0.010896066482850464
+        ],
+        [
+          -1.318894065468751,
+          -0.014565749458904213
+        ],
+        [
+          0.12892712851858626,
+          0.029016096662565303
+        ]
+      ],
+      "solved_gradients": [
+        [
+          -1.205893636606301,
+          0.0411657984275773
+        ],
+        [
+          -4.253747813571477,
+          0.1716387594419954
+        ],
+        [
+          -0.17767561299873774,
+          0.04266790602005769
+        ],
+        [
+          0.8675808561416379,
+          0.19525611307450974
+        ]
+      ],
+      "factorization_scaled_residual": 6.162905017004481e-17,
+      "linear_solve_scaled_residual": 3.0520889464694355e-17,
+      "minimum_cholesky_diagonal": 0.14860531742477512,
+      "maximum_cholesky_diagonal": 9.792758077469708,
+      "gradients": [
+        [
+          -10.250920843612478,
+          1.2268389534340562,
+          -8.301650322580006,
+          3.1019040230350843
+        ],
+        [
+          0.13659546767523525,
+          -0.03363233098635324,
+          -0.1496301291162156,
+          0.04046653109978887
+        ]
+      ],
+      "direction": [
+        [
+          0.04266790602005769,
+          0.19525611307450974
+        ],
+        [
+          -0.0411657984275773,
+          -0.1716387594419954
+        ],
+        [
+          -0.0,
+          -0.0
+        ]
+      ],
+      "retained_update_leakage": 0.0,
+      "metric_damping": 0.001,
+      "resolved_decrease_thresholds": [
+        1e-12,
+        1e-12
+      ],
+      "alpha": 1.0
+    },
+    {
+      "accepted": true,
+      "reason": "actual_both_channel_decrease",
+      "theta": [
+        [
+          0.266766789162417,
+          0.5898605000977051
+        ],
+        [
+          -0.11837365843493422,
+          -0.19846618594597032
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "losses_before": [
+        3.594583952499517,
+        0.03257330260363882
+      ],
+      "losses_after": [
+        3.5548196630098423,
+        0.031989882791022516
+      ],
+      "trials": [
+        {
+          "alpha": 1.0,
+          "actual_losses": [
+            3.5548196630098423,
+            0.031989882791022516
+          ],
+          "armijo_limits": [
+            3.5945800131647436,
+            0.03257322540476286
+          ],
+          "armijo_pass": [
+            true,
+            true
+          ],
+          "resolved_pass": [
+            true,
+            true
+          ],
+          "accepted": true
+        }
+      ],
+      "minimum_upper_branch_distance": 1.2836370648086204,
+      "retained_rank": 2,
+      "free_parameters": 4,
+      "singular_values": [
+        1.0,
+        1.0
+      ],
+      "coefficient": 0.0,
+      "combination": [
+        0.16196630563884867,
+        -0.04184996888131069,
+        -0.1482740948877597,
+        0.035965901038023565
+      ],
+      "metric_combination": [
+        -0.024258586185721152,
+        -0.11019541552354338,
+        -0.018698562495794484,
+        -0.07460190677102958
+      ],
+      "metric_norm_squared": 0.0007719887595919533,
+      "directional_slopes": [
+        -0.039393347736107476,
+        -0.0007719887595919531
+      ],
+      "computed_zero": false,
+      "projection_inequality_excess": 2.168404344971009e-19,
+      "projection_roundoff_tolerance": 5.684341886080802e-14,
+      "whitened_slope_difference": 4.163336342344337e-17,
+      "system": [
+        [
+          97.2472529125311,
+          -21.141393736596523,
+          -47.28717897840527,
+          9.287158963818445
+        ],
+        [
+          -21.141393736596523,
+          4.718916313214251,
+          11.346053307418485,
+          -2.3785925529045326
+        ],
+        [
+          -47.28717897840527,
+          11.346053307418485,
+          44.235267048911616,
+          -10.482637729095506
+        ],
+        [
+          9.287158963818445,
+          -2.3785925529045326,
+          -10.482637729095506,
+          2.6388200082967312
+        ]
+      ],
+      "cholesky_factor": [
+        [
+          9.861402177810774,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.1438527052640604,
+          0.3504452758223761,
+          0.0,
+          0.0
+        ],
+        [
+          -4.795178020911322,
+          3.041553157090455,
+          3.4627285757439425,
+          0.0
+        ],
+        [
+          0.9417686041357852,
+          -1.0260642902132462,
+          -0.8218549257421844,
+          0.15374803394958098
+        ]
+      ],
+      "whitened_gradients": [
+        [
+          -1.0745095421980417,
+          0.016424267332214727
+        ],
+        [
+          -2.9190379430429445,
+          -0.018943782060075156
+        ],
+        [
+          -1.2834421210319493,
+          -0.0034361021299916406
+        ],
+        [
+          0.23245869017980272,
+          -0.011469896494935732
+        ]
+      ],
+      "solved_gradients": [
+        [
+          -1.0852749136597128,
+          -0.024258586185721152
+        ],
+        [
+          -3.8003365708094594,
+          -0.11019541552354338
+        ],
+        [
+          -0.011794756181660863,
+          -0.018698562495794484
+        ],
+        [
+          1.511945773927968,
+          -0.07460190677102958
+        ]
+      ],
+      "factorization_scaled_residual": 8.122206390336384e-17,
+      "linear_solve_scaled_residual": 1.6294940906750883e-17,
+      "minimum_cholesky_diagonal": 0.15374803394958098,
+      "maximum_cholesky_diagonal": 9.861402177810774,
+      "gradients": [
+        [
+          -10.596170739510226,
+          1.2806271317876528,
+          -8.170156239132304,
+          3.0737245391122054
+        ],
+        [
+          0.16196630563884867,
+          -0.04184996888131069,
+          -0.1482740948877597,
+          0.035965901038023565
+        ]
+      ],
+      "direction": [
+        [
+          -0.018698562495794484,
+          -0.07460190677102958
+        ],
+        [
+          0.024258586185721152,
+          0.11019541552354338
+        ],
+        [
+          -0.0,
+          -0.0
+        ]
+      ],
+      "retained_update_leakage": 0.0,
+      "metric_damping": 0.001,
+      "resolved_decrease_thresholds": [
+        1e-12,
+        1e-12
+      ],
+      "alpha": 1.0
+    },
+    {
+      "accepted": true,
+      "reason": "actual_both_channel_decrease",
+      "theta": [
+        [
+          0.27793951640905495,
+          0.6512867003392889
+        ],
+        [
+          -0.1310129865668449,
+          -0.25154162292207516
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "losses_before": [
+        3.5548196630098423,
+        0.031989882791022516
+      ],
+      "losses_after": [
+        3.5229120955643145,
+        0.03149464758212552
+      ],
+      "trials": [
+        {
+          "alpha": 1.0,
+          "actual_losses": [
+            3.5229120955643145,
+            0.03149464758212552
+          ],
+          "armijo_limits": [
+            3.5548164139825156,
+            0.03198982707973021
+          ],
+          "armijo_pass": [
+            true,
+            true
+          ],
+          "resolved_pass": [
+            true,
+            true
+          ],
+          "accepted": true
+        }
+      ],
+      "minimum_upper_branch_distance": 1.299063528459304,
+      "retained_rank": 2,
+      "free_parameters": 4,
+      "singular_values": [
+        1.0,
+        1.0
+      ],
+      "coefficient": 0.0,
+      "combination": [
+        0.1423833483710888,
+        -0.035019841195981255,
+        -0.14396349108115378,
+        0.03621648819843275
+      ],
+      "metric_combination": [
+        0.012639328131910686,
+        0.05307543697610485,
+        0.011172727246637985,
+        0.06142620024158384
+      ],
+      "metric_norm_squared": 0.0005571129230721955,
+      "directional_slopes": [
+        -0.032490273267870934,
+        -0.0005571129230721953
+      ],
+      "computed_zero": false,
+      "projection_inequality_excess": 2.168404344971009e-19,
+      "projection_roundoff_tolerance": 5.684341886080802e-14,
+      "whitened_slope_difference": 2.0816681711721685e-17,
+      "system": [
+        [
+          96.46570817237938,
+          -20.966676211617905,
+          -47.25410847659083,
+          9.180030251677895
+        ],
+        [
+          -20.966676211617905,
+          4.695152504777139,
+          11.417324343491295,
+          -2.3894537148853634
+        ],
+        [
+          -47.25410847659083,
+          11.417324343491295,
+          44.32646508792251,
+          -10.548109581580277
+        ],
+        [
+          9.180030251677895,
+          -2.3894537148853634,
+          -10.548109581580277,
+          2.683863307718759
+        ]
+      ],
+      "cholesky_factor": [
+        [
+          9.821695789036605,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.1347307697130877,
+          0.37158719786519456,
+          0.0,
+          0.0
+        ],
+        [
+          -4.811196507362595,
+          3.0859920004677637,
+          3.4140162021457137,
+          0.0
+        ],
+        [
+          0.9346685591631778,
+          -1.0608222899523432,
+          -0.813571526619074,
+          0.1517083796155133
+        ]
+      ],
+      "whitened_gradients": [
+        [
+          -1.0888886755635667,
+          0.014496819228510737
+        ],
+        [
+          -2.946390168187307,
+          -0.010961182595393571
+        ],
+        [
+          -1.204964342976836,
+          -0.011830735662777345
+        ],
+        [
+          0.18501818681316254,
+          0.009318869304588737
+        ]
+      ],
+      "solved_gradients": [
+        [
+          -1.111626608878263,
+          0.012639328131910686
+        ],
+        [
+          -3.929979204590612,
+          0.05307543697610485
+        ],
+        [
+          -0.06231991971954176,
+          0.011172727246637985
+        ],
+        [
+          1.2195647154235576,
+          0.06142620024158384
+        ]
+      ],
+      "factorization_scaled_residual": 4.086713894320536e-17,
+      "linear_solve_scaled_residual": 5.130005018791788e-18,
+      "minimum_cholesky_diagonal": 0.1517083796155133,
+      "maximum_cholesky_diagonal": 9.821695789036605,
+      "gradients": [
+        [
+          -10.694733319512329,
+          1.2296432941033968,
+          -7.9674468864355665,
+          3.116239845189468
+        ],
+        [
+          0.1423833483710888,
+          -0.035019841195981255,
+          -0.14396349108115378,
+          0.03621648819843275
+        ]
+      ],
+      "direction": [
+        [
+          0.011172727246637985,
+          0.06142620024158384
+        ],
+        [
+          -0.012639328131910686,
+          -0.05307543697610485
+        ],
+        [
+          -0.0,
+          -0.0
+        ]
+      ],
+      "retained_update_leakage": 0.0,
+      "metric_damping": 0.001,
+      "resolved_decrease_thresholds": [
+        1e-12,
+        1e-12
+      ],
+      "alpha": 1.0
+    },
+    {
+      "accepted": true,
+      "reason": "actual_both_channel_decrease",
+      "theta": [
+        [
+          0.27001169724368373,
+          0.6285474127799298
+        ],
+        [
+          -0.12364247967179134,
+          -0.21835357858114568
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "losses_before": [
+        3.5229120955643145,
+        0.03149464758212552
+      ],
+      "losses_after": [
+        3.4930605534767607,
+        0.031034662761244974
+      ],
+      "trials": [
+        {
+          "alpha": 1.0,
+          "actual_losses": [
+            3.4930605534767607,
+            0.031034662761244974
+          ],
+          "armijo_limits": [
+            3.5229090834807137,
+            0.03149459951629689
+          ],
+          "armijo_pass": [
+            true,
+            true
+          ],
+          "resolved_pass": [
+            true,
+            true
+          ],
+          "accepted": true
+        }
+      ],
+      "minimum_upper_branch_distance": 1.2894120803525504,
+      "retained_rank": 2,
+      "free_parameters": 4,
+      "singular_values": [
+        1.0,
+        1.0
+      ],
+      "coefficient": 0.0,
+      "combination": [
+        0.14918586487400226,
+        -0.03714617440774042,
+        -0.1423288541974429,
+        0.03434287760296865
+      ],
+      "metric_combination": [
+        -0.007370506895053557,
+        -0.03318804434092949,
+        -0.007927819165371214,
+        -0.022739287559359205
+      ],
+      "metric_norm_squared": 0.0004806582863036596,
+      "directional_slopes": [
+        -0.030120836007007712,
+        -0.0004806582863036597
+      ],
+      "computed_zero": false,
+      "projection_inequality_excess": -1.0842021724855044e-19,
+      "projection_roundoff_tolerance": 5.684341886080802e-14,
+      "whitened_slope_difference": 6.938893903907228e-18,
+      "system": [
+        [
+          96.83506088837767,
+          -21.011047207318384,
+          -47.36408694610699,
+          9.230726038573168
+        ],
+        [
+          -21.011047207318384,
+          4.698798731469803,
+          11.436647383596483,
+          -2.401278848349028
+        ],
+        [
+          -47.36408694610699,
+          11.436647383596483,
+          44.50395037658268,
+          -10.59633231551105
+        ],
+        [
+          9.230726038573168,
+          -2.401278848349028,
+          -10.59633231551105,
+          2.6967224734194772
+        ]
+      ],
+      "cholesky_factor": [
+        [
+          9.84048072445537,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.1351647135593836,
+          0.3739924831339234,
+          0.0,
+          0.0
+        ],
+        [
+          -4.813188326094546,
+          3.100857804107723,
+          3.4237186497774736,
+          0.0
+        ],
+        [
+          0.9380360875697006,
+          -1.065308293862777,
+          -0.8114038321287439,
+          0.15346931963873053
+        ]
+      ],
+      "whitened_gradients": [
+        [
+          -1.1131253651141821,
+          0.01516042448040658
+        ],
+        [
+          -2.940130984842245,
+          -0.012770767408403058
+        ],
+        [
+          -1.173929625047296,
+          -0.008691877263003184
+        ],
+        [
+          0.21637223114365547,
+          -0.0034897829908043065
+        ]
+      ],
+      "solved_gradients": [
+        [
+          -1.0704360270922846,
+          -0.007370506895053557
+        ],
+        [
+          -3.7729447754812466,
+          -0.03318804434092949
+        ],
+        [
+          -0.008748782610792288,
+          -0.007927819165371214
+        ],
+        [
+          1.4098728765658146,
+          -0.022739287559359205
+        ]
+      ],
+      "factorization_scaled_residual": 8.146514377010278e-17,
+      "linear_solve_scaled_residual": 1.0608040464651812e-17,
+      "minimum_cholesky_diagonal": 0.15346931963873053,
+      "maximum_cholesky_diagonal": 9.84048072445537,
+      "gradients": [
+        [
+          -10.953688699308454,
+          1.277119113599568,
+          -7.7784508474003955,
+          3.073731656244243
+        ],
+        [
+          0.14918586487400226,
+          -0.03714617440774042,
+          -0.1423288541974429,
+          0.03434287760296865
+        ]
+      ],
+      "direction": [
+        [
+          -0.007927819165371214,
+          -0.022739287559359205
+        ],
+        [
+          0.007370506895053557,
+          0.03318804434092949
+        ],
+        [
+          -0.0,
+          -0.0
+        ]
+      ],
+      "retained_update_leakage": 0.0,
+      "metric_damping": 0.001,
+      "resolved_decrease_thresholds": [
+        1e-12,
+        1e-12
+      ],
+      "alpha": 1.0
+    },
+    {
+      "accepted": true,
+      "reason": "actual_both_channel_decrease",
+      "theta": [
+        [
+          0.2709097597457854,
+          0.6463584007661094
+        ],
+        [
+          -0.1274319078233617,
+          -0.2348237297693083
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "losses_before": [
+        3.4930605534767607,
+        0.031034662761244974
+      ],
+      "losses_after": [
+        3.4666680459096835,
+        0.030594408429220534
+      ],
+      "trials": [
+        {
+          "alpha": 1.0,
+          "actual_losses": [
+            3.4666680459096835,
+            0.030594408429220534
+          ],
+          "armijo_limits": [
+            3.493057879063073,
+            0.031034617948696587
+          ],
+          "armijo_pass": [
+            true,
+            true
+          ],
+          "resolved_pass": [
+            true,
+            true
+          ],
+          "accepted": true
+        }
+      ],
+      "minimum_upper_branch_distance": 1.2948801809496278,
+      "retained_rank": 2,
+      "free_parameters": 4,
+      "singular_values": [
+        1.0,
+        1.0
+      ],
+      "coefficient": 0.0,
+      "combination": [
+        0.14224133111290968,
+        -0.03472516215295002,
+        -0.14000561467075373,
+        0.0340674331604812
+      ],
+      "metric_combination": [
+        0.0037894281515703622,
+        0.016470151188162613,
+        0.0008980625021016755,
+        0.01781098798617966
+      ],
+      "metric_norm_squared": 0.0004481254838653611,
+      "directional_slopes": [
+        -0.02674413687690437,
+        -0.00044812548386536115
+      ],
+      "computed_zero": false,
+      "projection_inequality_excess": -5.421010862427522e-20,
+      "projection_roundoff_tolerance": 5.684341886080802e-14,
+      "whitened_slope_difference": 5.421010862427522e-20,
+      "system": [
+        [
+          96.54818017797822,
+          -20.950035124592283,
+          -47.35256100056246,
+          9.205258271088086
+        ],
+        [
+          -20.950035124592283,
+          4.6913706887358035,
+          11.464657945283454,
+          -2.408629618525069
+        ],
+        [
+          -47.35256100056246,
+          11.464657945283454,
+          44.57320184622471,
+          -10.635044949182003
+        ],
+        [
+          9.205258271088086,
+          -2.408629618525069,
+          -10.635044949182003,
+          2.7177716033229102
+        ]
+      ],
+      "cholesky_factor": [
+        [
+          9.825893352666627,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.132125230008394,
+          0.38133016179874496,
+          0.0,
+          0.0
+        ],
+        [
+          -4.819160894689698,
+          3.1196153187419835,
+          3.408355964448058,
+          0.0
+        ],
+        [
+          0.9368367781632692,
+          -1.0782684628560615,
+          -0.8087462100381667,
+          0.152889319975281
+        ]
+      ],
+      "whitened_gradients": [
+        [
+          -1.1338904118770594,
+          0.014476172904350436
+        ],
+        [
+          -2.936601361654786,
+          -0.010122851681629737
+        ],
+        [
+          -1.1348884627955182,
+          -0.011343652345372726
+        ],
+        [
+          0.20490188112512178,
+          0.0027231098412949075
+        ]
+      ],
+      "solved_gradients": [
+        [
+          -1.0726723833304346,
+          0.0037894281515703622
+        ],
+        [
+          -3.7888980196268083,
+          0.016470151188162613
+        ],
+        [
+          -0.014965816910937062,
+          0.0008980625021016755
+        ],
+        [
+          1.3401974785305484,
+          0.01781098798617966
+        ]
+      ],
+      "factorization_scaled_residual": 1.224679289341922e-16,
+      "linear_solve_scaled_residual": 1.0547951520687572e-17,
+      "minimum_cholesky_diagonal": 0.152889319975281,
+      "maximum_cholesky_diagonal": 9.825893352666627,
+      "gradients": [
+        [
+          -11.141486260715222,
+          1.2977816828494535,
+          -7.56477012222771,
+          3.0533384483681885
+        ],
+        [
+          0.14224133111290968,
+          -0.03472516215295002,
+          -0.14000561467075373,
+          0.0340674331604812
+        ]
+      ],
+      "direction": [
+        [
+          0.0008980625021016755,
+          0.01781098798617966
+        ],
+        [
+          -0.0037894281515703622,
+          -0.016470151188162613
+        ],
+        [
+          -0.0,
+          -0.0
+        ]
+      ],
+      "retained_update_leakage": 0.0,
+      "metric_damping": 0.001,
+      "resolved_decrease_thresholds": [
+        1e-12,
+        1e-12
+      ],
+      "alpha": 1.0
+    },
+    {
+      "accepted": true,
+      "reason": "actual_both_channel_decrease",
+      "theta": [
+        [
+          0.2658853185318159,
+          0.6382407367138673
+        ],
+        [
+          -0.12533833337960792,
+          -0.22612192673105388
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "losses_before": [
+        3.4666680459096835,
+        0.030594408429220534
+      ],
+      "losses_after": [
+        3.442388018561509,
+        0.030166788756848056
+      ],
+      "trials": [
+        {
+          "alpha": 1.0,
+          "actual_losses": [
+            3.442388018561509,
+            0.030166788756848056
+          ],
+          "armijo_limits": [
+            3.4666655828113853,
+            0.03059436528624911
+          ],
+          "armijo_pass": [
+            true,
+            true
+          ],
+          "resolved_pass": [
+            true,
+            true
+          ],
+          "accepted": true
+        }
+      ],
+      "minimum_upper_branch_distance": 1.2928673891934792,
+      "retained_rank": 2,
+      "free_parameters": 4,
+      "singular_values": [
+        1.0,
+        1.0
+      ],
+      "coefficient": 0.0,
+      "combination": [
+        0.1432580944910503,
+        -0.035009313419386456,
+        -0.13848932155206983,
+        0.03315293701539289
+      ],
+      "metric_combination": [
+        -0.0020935744437537815,
+        -0.00870180303825441,
+        -0.005024441213969524,
+        -0.008117664052242103
+      ],
+      "metric_norm_squared": 0.00043142971425748664,
+      "directional_slopes": [
+        -0.024630982983352992,
+        -0.0004314297142574867
+      ],
+      "computed_zero": false,
+      "projection_inequality_excess": -5.421010862427522e-20,
+      "projection_roundoff_tolerance": 5.684341886080802e-14,
+      "whitened_slope_difference": 6.938893903907228e-18,
+      "system": [
+        [
+          96.602240059822,
+          -20.956251910315615,
+          -47.379022368127174,
+          9.227804111610187
+        ],
+        [
+          -20.956251910315615,
+          4.692498595553399,
+          11.475939934243952,
+          -2.415793155339939
+        ],
+        [
+          -47.379022368127174,
+          11.475939934243952,
+          44.6637179459064,
+          -10.666955628351658
+        ],
+        [
+          9.227804111610187,
+          -2.415793155339939,
+          -10.666955628351658,
+          2.7280281233199064
+        ]
+      ],
+      "cholesky_factor": [
+        [
+          9.828643856597003,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.1321610810274443,
+          0.3826064820481734,
+          0.0,
+          0.0
+        ],
+        [
+          -4.820504543597466,
+          3.130756564962358,
+          3.4095186202758416,
+          0.0
+        ],
+        [
+          0.9388684996879268,
+          -1.0819844919684114,
+          -0.8076523448125708,
+          0.1534969467848227
+        ]
+      ],
+      "whitened_gradients": [
+        [
+          -1.1577031893273473,
+          0.014575570809282627
+        ],
+        [
+          -2.9243360674141523,
+          -0.010276481948309745
+        ],
+        [
+          -1.1085559159037768,
+          -0.010574675469316397
+        ],
+        [
+          0.21615581127468825,
+          -0.0012460366470440744
+        ]
+      ],
+      "solved_gradients": [
+        [
+          -1.0573193516582067,
+          -0.0020935744437537815
+        ],
+        [
+          -3.729966688451618,
+          -0.00870180303825441
+        ],
+        [
+          0.008443285552930606,
+          -0.005024441213969524
+        ],
+        [
+          1.408209191142433,
+          -0.008117664052242103
+        ]
+      ],
+      "factorization_scaled_residual": 8.15940558182478e-17,
+      "linear_solve_scaled_residual": 5.36122474103209e-18,
+      "minimum_cholesky_diagonal": 0.1534969467848227,
+      "maximum_cholesky_diagonal": 9.828643856597003,
+      "gradients": [
+        [
+          -11.378652339544988,
+          1.349539748585198,
+          -7.354312893814173,
+          3.005662259694302
+        ],
+        [
+          0.1432580944910503,
+          -0.035009313419386456,
+          -0.13848932155206983,
+          0.03315293701539289
+        ]
+      ],
+      "direction": [
+        [
+          -0.005024441213969524,
+          -0.008117664052242103
+        ],
+        [
+          0.0020935744437537815,
+          0.00870180303825441
+        ],
+        [
+          -0.0,
+          -0.0
+        ]
+      ],
+      "retained_update_leakage": 0.0,
+      "metric_damping": 0.001,
+      "resolved_decrease_thresholds": [
+        1e-12,
+        1e-12
+      ],
+      "alpha": 1.0
+    }
+  ],
+  "negative_controls": {
+    "opposing_gradients": {
+      "coefficient": 0.5,
+      "combination": [
+        0.0,
+        0.0
+      ],
+      "metric_combination": [
+        0.0,
+        0.0
+      ],
+      "metric_norm_squared": 0.0,
+      "directional_slopes": [
+        -0.0,
+        -0.0
+      ],
+      "computed_zero": true,
+      "projection_inequality_excess": 0.0,
+      "projection_roundoff_tolerance": 5.684341886080802e-14,
+      "whitened_slope_difference": 0.0,
+      "system": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "cholesky_factor": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "whitened_gradients": [
+        [
+          1.0,
+          -1.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "solved_gradients": [
+        [
+          1.0,
+          -1.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "factorization_scaled_residual": 0.0,
+      "linear_solve_scaled_residual": 0.0,
+      "minimum_cholesky_diagonal": 1.0,
+      "maximum_cholesky_diagonal": 1.0
+    },
+    "invalid_metrics": {
+      "non_spd": "numerical system is not resolved positive definite",
+      "nonfinite": "symmetric positive-definite system requires finite shape (2, 2)"
+    },
+    "faulted_derivative": {
+      "accepted": false,
+      "reason": "no_acceptable_both_channel_decrease",
+      "theta": [
+        [
+          0.12,
+          -0.08
+        ],
+        [
+          -0.05,
+          0.06
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "losses_before": [
+        3.894749886307322,
+        0.04042437282291203
+      ],
+      "losses_after": [
+        3.894749886307322,
+        0.04042437282291203
+      ],
+      "trials": [
+        {
+          "alpha": 1.0,
+          "actual_losses": [
+            3.583371538768814,
+            0.051950648608276424
+          ],
+          "armijo_limits": [
+            3.8947477162447917,
+            0.04042327951651879
+          ],
+          "armijo_pass": [
+            true,
+            false
+          ],
+          "resolved_pass": [
+            true,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 0.5,
+          "actual_losses": [
+            3.8281809694775704,
+            0.04633240034398877
+          ],
+          "armijo_limits": [
+            3.894748801276057,
+            0.04042382616971541
+          ],
+          "armijo_pass": [
+            true,
+            false
+          ],
+          "resolved_pass": [
+            true,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 0.25,
+          "actual_losses": [
+            3.882031313848126,
+            0.0433105061169938
+          ],
+          "armijo_limits": [
+            3.8947493437916894,
+            0.04042409949631372
+          ],
+          "armijo_pass": [
+            true,
+            false
+          ],
+          "resolved_pass": [
+            true,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 0.125,
+          "actual_losses": [
+            3.8931037835955085,
+            0.04183475845736756
+          ],
+          "armijo_limits": [
+            3.894749615049506,
+            0.040424236159612874
+          ],
+          "armijo_pass": [
+            true,
+            false
+          ],
+          "resolved_pass": [
+            true,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 0.0625,
+          "actual_losses": [
+            3.895040093808906,
+            0.041119326933968435
+          ],
+          "armijo_limits": [
+            3.894749750678414,
+            0.040424304491262456
+          ],
+          "armijo_pass": [
+            false,
+            false
+          ],
+          "resolved_pass": [
+            false,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 0.03125,
+          "actual_losses": [
+            3.895164542108763,
+            0.040769028136714805
+          ],
+          "armijo_limits": [
+            3.894749818492868,
+            0.04042433865708724
+          ],
+          "armijo_pass": [
+            false,
+            false
+          ],
+          "resolved_pass": [
+            false,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 0.015625,
+          "actual_losses": [
+            3.8950234703324784,
+            0.04059596217759544
+          ],
+          "armijo_limits": [
+            3.894749852400095,
+            0.04042435573999963
+          ],
+          "armijo_pass": [
+            false,
+            false
+          ],
+          "resolved_pass": [
+            false,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 0.0078125,
+          "actual_losses": [
+            3.8949030986784274,
+            0.04050997881325389
+          ],
+          "armijo_limits": [
+            3.8947498693537086,
+            0.040424364281455835
+          ],
+          "armijo_pass": [
+            false,
+            false
+          ],
+          "resolved_pass": [
+            false,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 0.00390625,
+          "actual_losses": [
+            3.894830579489895,
+            0.04046712813232763
+          ],
+          "armijo_limits": [
+            3.8947498778305154,
+            0.04042436855218393
+          ],
+          "armijo_pass": [
+            false,
+            false
+          ],
+          "resolved_pass": [
+            false,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 0.001953125,
+          "actual_losses": [
+            3.894791252378035,
+            0.04044573849192938
+          ],
+          "armijo_limits": [
+            3.894749882068919,
+            0.04042437068754798
+          ],
+          "armijo_pass": [
+            false,
+            false
+          ],
+          "resolved_pass": [
+            false,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 0.0009765625,
+          "actual_losses": [
+            3.894770823928295,
+            0.04043505265296667
+          ],
+          "armijo_limits": [
+            3.8947498841881205,
+            0.040424371755230004
+          ],
+          "armijo_pass": [
+            false,
+            false
+          ],
+          "resolved_pass": [
+            false,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 0.00048828125,
+          "actual_losses": [
+            3.8947604187286413,
+            0.04042971198582186
+          ],
+          "armijo_limits": [
+            3.8947498852477214,
+            0.04042437228907102
+          ],
+          "armijo_pass": [
+            false,
+            false
+          ],
+          "resolved_pass": [
+            false,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 0.000244140625,
+          "actual_losses": [
+            3.8947551684162423,
+            0.04042704221621207
+          ],
+          "armijo_limits": [
+            3.894749885777522,
+            0.040424372555991524
+          ],
+          "armijo_pass": [
+            false,
+            false
+          ],
+          "resolved_pass": [
+            false,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 0.0001220703125,
+          "actual_losses": [
+            3.8947525313357882,
+            0.040425707472507615
+          ],
+          "armijo_limits": [
+            3.894749886042422,
+            0.04042437268945178
+          ],
+          "armijo_pass": [
+            false,
+            false
+          ],
+          "resolved_pass": [
+            false,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 6.103515625e-05,
+          "actual_losses": [
+            3.894751209814983,
+            0.04042504013594419
+          ],
+          "armijo_limits": [
+            3.894749886174872,
+            0.0404243727561819
+          ],
+          "armijo_pass": [
+            false,
+            false
+          ],
+          "resolved_pass": [
+            false,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 3.0517578125e-05,
+          "actual_losses": [
+            3.8947505483095064,
+            0.040424706476486494
+          ],
+          "armijo_limits": [
+            3.894749886241097,
+            0.04042437278954697
+          ],
+          "armijo_pass": [
+            false,
+            false
+          ],
+          "resolved_pass": [
+            false,
+            false
+          ],
+          "accepted": false
+        },
+        {
+          "alpha": 1.52587890625e-05,
+          "actual_losses": [
+            3.8947502173704933,
+            0.040424539648963795
+          ],
+          "armijo_limits": [
+            3.8947498862742096,
+            0.0404243728062295
+          ],
+          "armijo_pass": [
+            false,
+            false
+          ],
+          "resolved_pass": [
+            false,
+            false
+          ],
+          "accepted": false
+        }
+      ],
+      "minimum_upper_branch_distance": 1.3911434766240356,
+      "retained_rank": 2,
+      "free_parameters": 4,
+      "singular_values": [
+        1.0,
+        1.0
+      ],
+      "coefficient": 0.0,
+      "combination": [
+        -0.11459504468355239,
+        0.028147347582416667,
+        0.1662361005268153,
+        -0.053182119923180976
+      ],
+      "metric_combination": [
+        -0.1270753155817263,
+        -0.5454881709411035,
+        -0.1600858242588764,
+        -0.7208616513316093
+      ],
+      "metric_norm_squared": 0.010933063932411736,
+      "directional_slopes": [
+        -0.021700625306794397,
+        -0.010933063932411734
+      ],
+      "computed_zero": false,
+      "projection_inequality_excess": 1.734723475976807e-18,
+      "projection_roundoff_tolerance": 5.684341886080802e-14,
+      "whitened_slope_difference": 2.42861286636753e-16,
+      "system": [
+        [
+          93.18138504352798,
+          -20.547739537074754,
+          -45.487961908587415,
+          9.383309341654776
+        ],
+        [
+          -20.547739537074754,
+          4.591318574088454,
+          10.673082495984298,
+          -2.2613993105976515
+        ],
+        [
+          -45.487961908587415,
+          10.673082495984298,
+          41.9166603942982,
+          -9.59704591232259
+        ],
+        [
+          9.383309341654776,
+          -2.2613993105976515,
+          -9.59704591232259,
+          2.2621715278499543
+        ]
+      ],
+      "cholesky_factor": [
+        [
+          9.653050556354088,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.1286265328372567,
+          0.24549472049250562,
+          0.0,
+          0.0
+        ],
+        [
+          -4.712288788195056,
+          2.616673587733589,
+          3.586643849925275,
+          0.0
+        ],
+        [
+          0.9720563760518424,
+          -0.7831301493342664,
+          -0.8273025414834431,
+          0.13984135184429264
+        ]
+      ],
+      "whitened_gradients": [
+        [
+          1.0887050171258765,
+          -0.011871381385040045
+        ],
+        [
+          1.9893556327040103,
+          0.011721678490751787
+        ],
+        [
+          2.287322388682437,
+          0.022199839166274445
+        ],
+        [
+          0.3915601614381629,
+          -0.10080626781492139
+        ]
+      ],
+      "solved_gradients": [
+        [
+          1.1970378883154196,
+          -0.1270753155817263
+        ],
+        [
+          3.3540330551218664,
+          -0.5454881709411035
+        ],
+        [
+          1.283594242289871,
+          -0.1600858242588764
+        ],
+        [
+          2.80003129456406,
+          -0.7208616513316093
+        ]
+      ],
+      "factorization_scaled_residual": 0.0,
+      "linear_solve_scaled_residual": 1.821747922754085e-17,
+      "minimum_cholesky_diagonal": 0.13984135184429264,
+      "maximum_cholesky_diagonal": 9.653050556354088,
+      "gradients": [
+        [
+          10.50932457127243,
+          -1.829070080876318,
+          8.279012673015904,
+          -2.3371930432266947
+        ],
+        [
+          -0.11459504468355239,
+          0.028147347582416667,
+          0.1662361005268153,
+          -0.053182119923180976
+        ]
+      ],
+      "direction": [
+        [
+          -0.1600858242588764,
+          -0.7208616513316093
+        ],
+        [
+          0.1270753155817263,
+          0.5454881709411035
+        ],
+        [
+          -0.0,
+          -0.0
+        ]
+      ],
+      "retained_update_leakage": 0.0,
+      "metric_damping": 0.001,
+      "resolved_decrease_thresholds": [
+        1e-12,
+        1e-12
+      ]
+    }
+  },
+  "initial_theta": [
+    [
+      0.12,
+      -0.08
+    ],
+    [
+      -0.05,
+      0.06
+    ],
+    [
+      0.86,
+      0.0
+    ]
+  ],
+  "final_theta": [
+    [
+      0.2658853185318159,
+      0.6382407367138673
+    ],
+    [
+      -0.12533833337960792,
+      -0.22612192673105388
+    ],
+    [
+      0.86,
+      0.0
+    ]
+  ],
+  "retention": {
+    "zero_input_steps": 16,
+    "state_drift": 0.0,
+    "raw_action_leakage": 0.0
+  },
+  "training_work": {
+    "roles": {
+      "training_linearization": {
+        "rollouts": 8,
+        "step_calls": 512,
+        "completed_steps": 512,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 5942,
+        "tangent_steps": 512,
+        "tangent_columns": 3072,
+        "local_jacobians": 512,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "training/nullspace": {
+        "rollouts": 0,
+        "step_calls": 0,
+        "completed_steps": 0,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 0,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 8,
+        "least_squares_solves": 0
+      },
+      "training/candidate_replay": {
+        "rollouts": 8,
+        "step_calls": 512,
+        "completed_steps": 512,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 5948,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "final_replay": {
+        "rollouts": 1,
+        "step_calls": 64,
+        "completed_steps": 64,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 751,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      }
+    },
+    "totals": {
+      "rollouts": 17,
+      "step_calls": 1088,
+      "completed_steps": 1088,
+      "failed_steps": 0,
+      "successful_step_root_evaluations": 12641,
+      "tangent_steps": 512,
+      "tangent_columns": 3072,
+      "local_jacobians": 512,
+      "svd_calls": 8,
+      "least_squares_solves": 0
+    },
+    "root_accounting": {
+      "successful_step_root_evaluations": 12641,
+      "failed_step_calls": 0,
+      "total_step_root_count_complete": true,
+      "unknown_failed_step_root_evaluations": 0
+    },
+    "metric_totals": {
+      "gradient_pairs": 8,
+      "gram_matrices": 8,
+      "metric_requests": 8,
+      "combinations": 8,
+      "cholesky_attempts": 8,
+      "cholesky_successes": 8,
+      "cholesky_failures": 0,
+      "triangular_solve_attempts": 16,
+      "triangular_solve_successes": 16,
+      "triangular_solve_failures": 0,
+      "rhs_columns_attempted": 32,
+      "rhs_columns_completed": 32
+    },
+    "independent_metric_calls": {
+      "cholesky_attempts": 8,
+      "cholesky_successes": 8,
+      "cholesky_failures": 0,
+      "triangular_solve_attempts": 16,
+      "triangular_solve_successes": 16,
+      "triangular_solve_failures": 0,
+      "rhs_columns_attempted": 32,
+      "rhs_columns_completed": 32
+    },
+    "elapsed_seconds": 3.1620676159982395
+  },
+  "complete_work": {
+    "roles": {
+      "training_linearization": {
+        "rollouts": 8,
+        "step_calls": 512,
+        "completed_steps": 512,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 5942,
+        "tangent_steps": 512,
+        "tangent_columns": 3072,
+        "local_jacobians": 512,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "training/nullspace": {
+        "rollouts": 0,
+        "step_calls": 0,
+        "completed_steps": 0,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 0,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 8,
+        "least_squares_solves": 0
+      },
+      "training/candidate_replay": {
+        "rollouts": 8,
+        "step_calls": 512,
+        "completed_steps": 512,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 5948,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "final_replay": {
+        "rollouts": 1,
+        "step_calls": 64,
+        "completed_steps": 64,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 751,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "retained_before": {
+        "rollouts": 1,
+        "step_calls": 16,
+        "completed_steps": 16,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 189,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "retained_after": {
+        "rollouts": 1,
+        "step_calls": 16,
+        "completed_steps": 16,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 189,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "faulted_derivative_linearization": {
+        "rollouts": 1,
+        "step_calls": 64,
+        "completed_steps": 64,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 745,
+        "tangent_steps": 64,
+        "tangent_columns": 384,
+        "local_jacobians": 64,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "faulted_derivative_gate/nullspace": {
+        "rollouts": 0,
+        "step_calls": 0,
+        "completed_steps": 0,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 0,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 1,
+        "least_squares_solves": 0
+      },
+      "faulted_derivative_gate/candidate_replay": {
+        "rollouts": 17,
+        "step_calls": 1088,
+        "completed_steps": 1088,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 12610,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      }
+    },
+    "totals": {
+      "rollouts": 37,
+      "step_calls": 2272,
+      "completed_steps": 2272,
+      "failed_steps": 0,
+      "successful_step_root_evaluations": 26374,
+      "tangent_steps": 576,
+      "tangent_columns": 3456,
+      "local_jacobians": 576,
+      "svd_calls": 9,
+      "least_squares_solves": 0
+    },
+    "root_accounting": {
+      "successful_step_root_evaluations": 26374,
+      "failed_step_calls": 0,
+      "total_step_root_count_complete": true,
+      "unknown_failed_step_root_evaluations": 0
+    },
+    "metric_roles": {
+      "training": {
+        "gradient_pairs": 8,
+        "gram_matrices": 8,
+        "metric_requests": 8,
+        "combinations": 8,
+        "cholesky_attempts": 8,
+        "cholesky_successes": 8,
+        "cholesky_failures": 0,
+        "triangular_solve_attempts": 16,
+        "triangular_solve_successes": 16,
+        "triangular_solve_failures": 0,
+        "rhs_columns_attempted": 32,
+        "rhs_columns_completed": 32
+      },
+      "opposing_gradients": {
+        "gradient_pairs": 0,
+        "gram_matrices": 0,
+        "metric_requests": 1,
+        "combinations": 1,
+        "cholesky_attempts": 1,
+        "cholesky_successes": 1,
+        "cholesky_failures": 0,
+        "triangular_solve_attempts": 2,
+        "triangular_solve_successes": 2,
+        "triangular_solve_failures": 0,
+        "rhs_columns_attempted": 4,
+        "rhs_columns_completed": 4
+      },
+      "non_spd": {
+        "gradient_pairs": 0,
+        "gram_matrices": 0,
+        "metric_requests": 1,
+        "combinations": 0,
+        "cholesky_attempts": 1,
+        "cholesky_successes": 0,
+        "cholesky_failures": 1,
+        "triangular_solve_attempts": 0,
+        "triangular_solve_successes": 0,
+        "triangular_solve_failures": 0,
+        "rhs_columns_attempted": 0,
+        "rhs_columns_completed": 0
+      },
+      "nonfinite": {
+        "gradient_pairs": 0,
+        "gram_matrices": 0,
+        "metric_requests": 1,
+        "combinations": 0,
+        "cholesky_attempts": 0,
+        "cholesky_successes": 0,
+        "cholesky_failures": 0,
+        "triangular_solve_attempts": 0,
+        "triangular_solve_successes": 0,
+        "triangular_solve_failures": 0,
+        "rhs_columns_attempted": 0,
+        "rhs_columns_completed": 0
+      },
+      "faulted_derivative_gate": {
+        "gradient_pairs": 1,
+        "gram_matrices": 1,
+        "metric_requests": 1,
+        "combinations": 1,
+        "cholesky_attempts": 1,
+        "cholesky_successes": 1,
+        "cholesky_failures": 0,
+        "triangular_solve_attempts": 2,
+        "triangular_solve_successes": 2,
+        "triangular_solve_failures": 0,
+        "rhs_columns_attempted": 4,
+        "rhs_columns_completed": 4
+      }
+    },
+    "metric_totals": {
+      "gradient_pairs": 9,
+      "gram_matrices": 9,
+      "metric_requests": 12,
+      "combinations": 10,
+      "cholesky_attempts": 11,
+      "cholesky_successes": 10,
+      "cholesky_failures": 1,
+      "triangular_solve_attempts": 20,
+      "triangular_solve_successes": 20,
+      "triangular_solve_failures": 0,
+      "rhs_columns_attempted": 40,
+      "rhs_columns_completed": 40
+    },
+    "independent_metric_calls": {
+      "cholesky_attempts": 11,
+      "cholesky_successes": 10,
+      "cholesky_failures": 1,
+      "triangular_solve_attempts": 20,
+      "triangular_solve_successes": 20,
+      "triangular_solve_failures": 0,
+      "rhs_columns_attempted": 40,
+      "rhs_columns_completed": 40
+    },
+    "independent_roles": {
+      "setup": {
+        "step_calls": 0,
+        "completed_steps": 0,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 0,
+        "pullback_calls": 0,
+        "channel_calls": 0,
+        "cost_inverse_calls": 4,
+        "cost_excess_evaluations": 48
+      },
+      "training": {
+        "step_calls": 1088,
+        "completed_steps": 1088,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 12641,
+        "pullback_calls": 0,
+        "channel_calls": 16417,
+        "cost_inverse_calls": 0,
+        "cost_excess_evaluations": 0
+      },
+      "retention_replay": {
+        "step_calls": 32,
+        "completed_steps": 32,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 378,
+        "pullback_calls": 0,
+        "channel_calls": 474,
+        "cost_inverse_calls": 0,
+        "cost_excess_evaluations": 0
+      },
+      "faulted_derivative_linearization": {
+        "step_calls": 64,
+        "completed_steps": 64,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 745,
+        "pullback_calls": 0,
+        "channel_calls": 1001,
+        "cost_inverse_calls": 0,
+        "cost_excess_evaluations": 0
+      },
+      "faulted_derivative_gate": {
+        "step_calls": 1088,
+        "completed_steps": 1088,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 12610,
+        "pullback_calls": 0,
+        "channel_calls": 15874,
+        "cost_inverse_calls": 0,
+        "cost_excess_evaluations": 0
+      }
+    },
+    "independent_totals": {
+      "step_calls": 2272,
+      "completed_steps": 2272,
+      "failed_steps": 0,
+      "successful_step_root_evaluations": 26374,
+      "pullback_calls": 0,
+      "channel_calls": 33766,
+      "cost_inverse_calls": 4,
+      "cost_excess_evaluations": 48
+    },
+    "elapsed_seconds": 4.728104795001855
+  },
+  "artifacts": {
+    "trajectories_sha256": "607587ad88d8bab26c9b4e15a7af7cac6c83d7734c3d283395aa1bdad2428885"
+  },
+  "scope": [
+    "Known common-SPD-metric two-objective descent structure in retained coordinates; no explicit inverse and no representation-level approximation.",
+    "Uses analytic forward derivatives. Zero VJP does not mean gradient-free training.",
+    "Two actual Armijo and resolved-decrease conditions protect the recorded channels; failed search makes no update.",
+    "A zero exact gradient combination is only first-order Pareto stationarity on the retained affine subspace.",
+    "No global NDU/optimality, real-data, generalization, speed or multimodal superiority claim.",
+    "Binary64 root and derivative diagnostics do not establish a new interval enclosure."
+  ]
+}

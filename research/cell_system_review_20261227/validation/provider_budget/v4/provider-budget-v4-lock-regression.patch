@@ -1,0 +1,977 @@
+diff --git a/codex-rs/hepta-agentd/src/intelligence_product.rs b/codex-rs/hepta-agentd/src/intelligence_product.rs
+index 1f11d55ce6d41d1e8cacc28d4fc098e86184d024..efc3d8dea6e51f006f593ee37c1bbb0a6d3b768e 100644
+--- a/codex-rs/hepta-agentd/src/intelligence_product.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product.rs
+@@ -757,6 +757,11 @@ mod tests;
+ #[cfg(test)]
+ pub(crate) use tests::unprepared_invocation_fixture;
+ 
++#[cfg(test)]
++pub(crate) use tests::PreparedPublishedFixture;
++#[cfg(test)]
++pub(crate) use tests::prepare_published_fixture;
++
+ #[cfg(test)]
+ #[path = "intelligence_evaluation_tests.rs"]
+ mod evaluation_tests;
+diff --git a/codex-rs/hepta-agentd/src/intelligence_product_tests.rs b/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
+index ab03132bfda2d3aa43e4435c1aa547b71299c247..affa4c40c7795fb978bf6741c922e205ecc0476b 100644
+--- a/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
+@@ -389,10 +389,38 @@ pub(crate) fn unprepared_invocation_fixture() -> crate::AgentdIntelligenceInvoca
+     }
+ }
+ 
++struct ObjectiveFixture {
++    profile: ObjectiveAdmissionProfileV1,
++    envelope: ObjectiveSourceEnvelopeV1,
++    objective_context: ObjectiveAdmissionContextV1,
++    run_id: StableId,
++    authority_epoch: u64,
++    body_generation: u64,
++}
++
+ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
+     let profile = objective_profile();
+     let envelope = objective_envelope();
+     let objective_context = objective_context(&profile, &envelope);
++    fixture_for_objective(owners, ObjectiveFixture {
++        profile,
++        envelope,
++        objective_context,
++        run_id: id("run:agentd-intelligence"),
++        authority_epoch: 11,
++        body_generation: 7,
++    })
++}
++
++fn fixture_for_objective(owners: Vec<OwnerBindingV1>, binding: ObjectiveFixture) -> Fixture {
++    let ObjectiveFixture {
++        profile,
++        envelope,
++        objective_context,
++        run_id,
++        authority_epoch,
++        body_generation,
++    } = binding;
+     let objective = admit_and_compile_objective_v1(&envelope, &profile, &objective_context)
+         .expect("objective admission")
+         .compile_result
+@@ -412,12 +440,12 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
+     };
+     let mut utility_contributions = ContributionSet {
+         objective_digest,
+-        generation: generation(7),
++        generation: generation(body_generation),
+         contributions: vec![UtilityContribution {
+             candidate_id: id("action.read"),
+             organ_id: id("planner"),
+             objective_digest,
+-            generation: generation(7),
++            generation: generation(body_generation),
+             feasibility: FeasibilityPosture::Feasible,
+             utility: vec![AxisValue {
+                 axis: id("quality.ratio"),
+@@ -472,7 +500,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
+     let neural_config = SparseConfig {
+         model_digest,
+         normalization_digest: digest("normalization"),
+-        generation: generation(7),
++        generation: generation(body_generation),
+         width: 5,
+         top_k: 1,
+         temporal_decay_q24: Q24 / 2,
+@@ -535,12 +563,12 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
+     let policy_digest = digest("intuition-policy");
+     let objective_class_digest = digest("objective-class");
+     let intuition_request = CalibratedDecisionRequestV1 {
+-        decision_id: id("run:agentd-intelligence"),
++        decision_id: run_id.clone(),
+         objective_digest,
+         objective_class_digest,
+         state_digest: neural_receipt.checkpoint_after,
+         policy_digest,
+-        policy_generation: 7,
++        policy_generation: body_generation,
+         sequence: 1,
+         minimum_confidence: probability(ProbabilityQ32::ONE.raw() / 2),
+         maximum_ece_ppm: 50_000,
+@@ -561,7 +589,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
+             artifact_digest: digest("calibration-artifact"),
+             policy_digest,
+             objective_class_digest,
+-            generation: 7,
++            generation: body_generation,
+             valid_from_sequence: 1,
+             expires_after_sequence: 10,
+             measured_ece_ppm: 1_000,
+@@ -572,7 +600,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
+             policy_digest,
+             detector_digest: digest("ood-detector"),
+             support_digest: digest("ood-support"),
+-            generation: 7,
++            generation: body_generation,
+             valid_from_sequence: 1,
+             expires_after_sequence: 10,
+             maximum_in_domain_score: probability(ProbabilityQ32::ONE.raw() / 4),
+@@ -584,8 +612,8 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
+ 
+     let snapshot = CanonicalIntelligenceSnapshotV1::admit(CanonicalSnapshotRequestV1 {
+         objective_digest,
+-        authority_epoch: 11,
+-        body_generation: generation(7),
++        authority_epoch,
++        body_generation: generation(body_generation),
+         configuration_digest: digest("agentd-intelligence-config"),
+         revocation_frontier_digest: digest("revocation-frontier"),
+         owner_bindings: owners.clone(),
+@@ -627,7 +655,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
+ 
+     Fixture {
+         request: CanonicalIntelligenceRunRequestV1 {
+-            run_id: id("run:agentd-intelligence"),
++            run_id,
+             snapshot,
+             legal_candidates: LegalActionCandidateSetRequestV1 {
+                 candidate_set_id: id("candidate-set.agentd"),
+@@ -1147,3 +1175,8 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
+         Err(AgentdIntelligenceProductError::TimedOut)
+     ));
+ }
++
++#[path = "intelligence_published_fixture_tests.rs"]
++mod published_fixture;
++pub(crate) use published_fixture::PreparedPublishedFixture;
++pub(crate) use published_fixture::prepare_published_fixture;
+diff --git a/codex-rs/hepta-agentd/src/intelligence_published_fixture_tests.rs b/codex-rs/hepta-agentd/src/intelligence_published_fixture_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..3c44aa236bbd2b4b8a46c690f561606505e4a193
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/intelligence_published_fixture_tests.rs
+@@ -0,0 +1,87 @@
++//! Reuse the existing seven-owner fixture with exact published Objective inputs.
++
++use super::*;
++use std::path::Path;
++
++pub(crate) struct PreparedPublishedFixture {
++    pub(crate) outcome: AgentdIntelligenceProductOutcomeV1,
++    pub(crate) intuition_request: CalibratedDecisionRequestV1,
++    pub(crate) run_snapshot_digest: Digest32,
++}
++
++impl PreparedAgentdIntelligenceRunV1 {
++    pub(crate) fn preparation_deadline_for_test(&self) -> tokio::time::Instant {
++        self.preparation_deadline
++    }
++}
++
++pub(crate) async fn prepare_published_fixture(
++    identity: &crate::AgentdIdentity,
++    record: &codex_hepta_learning_ledger::RunStartRecordV1,
++    objective: (
++        &ObjectiveSourceEnvelopeV1,
++        &ObjectiveAdmissionProfileV1,
++        &ObjectiveAdmissionContextV1,
++    ),
++    root: &Path,
++) -> PreparedPublishedFixture {
++    let mut owners = owner_bindings();
++    let evaluator = owners.iter_mut()
++        .find(|owner| owner.owner_id.as_str() == "learning.eval")
++        .expect("independent evaluation owner");
++    evaluator.key_digest = super::super::evaluation_tests::fixture_evaluator_key_digest();
++    evaluator.key_epoch = 1;
++    let mut fixture = fixture_for_objective(owners, ObjectiveFixture {
++        profile: objective.1.clone(),
++        envelope: objective.0.clone(),
++        objective_context: objective.2.clone(),
++        run_id: record.snapshot.run_id.clone(),
++        authority_epoch: record.snapshot.authority_epoch,
++        body_generation: record.snapshot.generation,
++    });
++    fixture.request.budget = CanonicalBudgetV1 {
++        total_micros: 10_000_000,
++        objective_micros: 1_000_000,
++        utility_micros: 1_000_000,
++        neural_micros: 1_000_000,
++        prompt_micros: 1_000_000,
++        intuition_micros: 1_000_000,
++        context_micros: 1_000_000,
++        evaluation_micros: 1_000_000,
++    };
++    assert_eq!(fixture.request.snapshot.objective_digest(), record.snapshot.objective_digest);
++    let binding = AgentdEvaluationBindingV1 {
++        run_id: fixture.request.run_id.clone(),
++        objective_digest: fixture.request.snapshot.objective_digest(),
++        snapshot_digest: fixture.request.snapshot.digest(),
++        context_receipt_digest: compile(fixture.inputs.context_request.clone())
++            .expect("actual context compiler").context_digest,
++        candidate_set_digest: codex_hepta_intelligence::build_legal_candidates(
++            fixture.request.legal_candidates.clone(),
++        ).expect("actual legal candidates").candidate_set_digest,
++        selected_candidate_id: fixture.inputs.evaluation_request.candidate_id.clone(),
++    };
++    let (trust, signed) = super::super::evaluation_tests::evidence_fixture(
++        &binding, wall_clock_ms().expect("owner clock"),
++    );
++    fixture.inputs.signed_evaluation = Some(signed);
++    let authority = root.join("published-intelligence-authority.json");
++    write_authority_file(&authority, &fixture.owners, fixture.request.snapshot.revocation_frontier_digest());
++    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
++        .expect("registered owner verifier").with_evaluation_trust(trust)
++        .expect("activated independent evaluation trust");
++    let invocation = crate::AgentdIntelligenceInvocationV1 {
++        request: fixture.request,
++        inputs: fixture.inputs,
++        intuition_product: None,
++    };
++    invocation.validate(identity, record).expect("real publication binding");
++    let intuition_request = invocation.inputs.intuition_request.clone();
++    let run_snapshot_digest = invocation.request.snapshot.digest();
++    let budget = AgentdInvocationBudgetV1::reserve_published(&runner, record)
++        .expect("original signed limits");
++    let outcome = runner.prepare_published_for_run_start(
++        record, invocation.request, invocation.inputs, budget,
++    ).await.expect("actual seven-owner preparation");
++    PreparedPublishedFixture { outcome, intuition_request, run_snapshot_digest }
++}
+diff --git a/codex-rs/hepta-agentd/src/objective_admission_deadline_tests.rs b/codex-rs/hepta-agentd/src/objective_admission_deadline_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..13b8b2500d945b12a267cd8bdbf45c46b6061568
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/objective_admission_deadline_tests.rs
+@@ -0,0 +1,112 @@
++//! Actual publication and owner preparation feed the production admission method.
++
++use super::*;
++use std::time::Duration;
++use crate::AgentdIntelligenceProductOutcomeV1;
++use crate::AgentdIntuitionServiceErrorV1;
++use crate::intelligence_product::prepare_published_fixture;
++use crate::state::canonical_admission_test_support;
++use codex_hepta_intuition::ProductionDispositionV1;
++use codex_hepta_learning_ledger::AppendDisposition;
++
++#[path = "objective_admission_policy_test_support.rs"]
++mod policy;
++
++#[tokio::test(flavor = "current_thread")]
++#[allow(clippy::await_holding_lock, reason = "hold the actual run mutex across the observed deadline; its guard releases on every unwind")]
++async fn real_ready_admission_waiting_for_runs_lock_rejects_expiry_and_retains_policy_receipt() {
++    let fixture = Fixture::with_profile(ServingProfile::Development).await;
++    let owner = input_owner(&fixture);
++    let observer = Arc::new(ObservingProvider::default());
++    attach_runner(&fixture);
++    assert!(fixture.state.intelligence_invocation.set(observer.clone()).is_ok());
++    let (client, cancellation, server) = attach(&fixture, Arc::clone(&owner)).await;
++    let mut submission = request(&fixture, /*sequence*/ 1, &["read"]);
++    // The existing signed seven-owner/evaluator fixture uses authority epoch 11.
++    // Bind that actual owner epoch into the signed Objective body before admission.
++    submission.body.authority_epoch = 11;
++    let mut source: serde_json::Value = serde_json::from_str(&submission.body.source_envelope_json).unwrap();
++    source["structuredIntent"]["softDimensions"] = serde_json::json!([{
++        "dimensionId": "quality", "unit": "ratio", "direction": "maximize",
++        "minimumWeightQ32": 0, "maximumWeightQ32": 4294967296_i64
++    }]);
++    let parsed = decode_source_envelope_json_v1(&serde_json::to_vec(&source).unwrap()).unwrap();
++    source["intentDigest"] = serde_json::json!(canonical_objective_intent_digest_v1(&parsed).unwrap().to_string());
++    submission.body.source_envelope_json = serde_json::to_string(&source).unwrap();
++    sign_request(&fixture, &mut submission);
++    let error = client.objective_start(submission.clone()).await.unwrap_err();
++    assert!(error.to_string().contains(NOT_READY), "{error}");
++    let captured = observer.captures.lock().unwrap()[0].clone();
++    let durable = owner.get(&id(&submission.body.run_id)).unwrap().unwrap();
++    assert_eq!(captured.record, *durable.record());
++    assert_eq!(captured.published.publication.record_digest, durable.record_digest());
++    assert_eq!(captured.published.publication.chain_digest, durable.chain_digest());
++    assert!(client.run_status(submission.body.run_id.clone()).await.unwrap().is_none());
++    cancellation.cancel();
++    server.await.unwrap().unwrap();
++
++    let prepared = prepare_published_fixture(
++        fixture.state.identity(), &captured.record,
++        (&captured.envelope, &captured.profile, &captured.context),
++        &fixture.state.identity().home_root,
++    ).await;
++    let AgentdIntelligenceProductOutcomeV1::Ready(actual_ready) = &prepared.outcome else {
++        panic!("actual seven-owner preparation must return Ready");
++    };
++    actual_ready.require_live_budget().expect("initial Ready is live");
++    let original_deadline = actual_ready.preparation_deadline_for_test();
++    let (product, learning) = policy::product_for_prepared(
++        &fixture.state, &captured.record, &prepared.intuition_request,
++        prepared.run_snapshot_digest, &fixture.state.identity().home_root.join("lock-test-learning"),
++    );
++
++    let waiting = canonical_admission_test_support::install_observer(&fixture.state);
++    let held_runs = canonical_admission_test_support::lock_runs(&fixture.state);
++    assert!(held_runs.run(&submission.body.run_id).is_none());
++    let state = Arc::clone(&fixture.state);
++    let record = captured.record.clone();
++    let admission = tokio::task::spawn_blocking(move || {
++        canonical_admission_test_support::admit(&state, &record, prepared, product)
++    });
++    let observed = tokio::time::timeout(Duration::from_secs(5), waiting).await
++        .expect("reach the production mutex acquisition").expect("actual wait observation");
++    assert!(observed.blocked, "the actual runs mutex must return WouldBlock");
++    assert_eq!(observed.deadline, original_deadline);
++    assert!(tokio::time::Instant::now() < original_deadline, "cross the deadline while waiting, not during setup");
++    let expected = observed.receipt.expect("the actual signed policy has committed before waiting");
++    assert!(matches!(expected.decision.decision.disposition, ProductionDispositionV1::Selected(_)));
++    let append = expected.learning.as_ref().expect("durable selected Decision receipt");
++    assert_eq!(append.disposition, AppendDisposition::Appended);
++    let before = learning.with_writer(|writer| writer.snapshot()).unwrap().unwrap();
++    assert_eq!(before.records().len(), 1);
++    assert_eq!(before.records()[0].event_digest, append.event_digest);
++    assert!(!admission.is_finished());
++
++    tokio::time::sleep_until(original_deadline + Duration::from_millis(1)).await;
++    assert!(tokio::time::Instant::now() >= original_deadline);
++    assert!(!admission.is_finished(), "held real mutex still prevents admission");
++    // This real guard also releases on every assertion failure above.
++    drop(held_runs);
++    let error = match tokio::time::timeout(Duration::from_secs(3), admission).await
++        .expect("released admission worker finishes").expect("admission worker did not panic") {
++        Err(error) => error,
++        Ok(_) => panic!("late Ready must not start or attach a run"),
++    };
++    let AgentdError::IntuitionPolicy(service) = error else {
++        panic!("late admission lost its committed policy receipt");
++    };
++    assert_eq!(service.acknowledged_policy_receipt(), Some(&expected));
++    let AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy { receipt, source } = *service else {
++        panic!("late admission lost its post-commit error classification");
++    };
++    assert_eq!(receipt, expected);
++    let AgentdError::Protocol(message) = *source else {
++        panic!("the monotonic post-lock check must reject before any start");
++    };
++    assert_eq!(message, format!("canonical intelligence preparation failed: {}", crate::AgentdIntelligenceProductError::TimedOut));
++    assert!(canonical_admission_test_support::lock_runs(&fixture.state).run(&submission.body.run_id).is_none());
++    assert_eq!(fixture.state.active_run_count().unwrap(), 0);
++    let after = learning.with_writer(|writer| writer.snapshot()).unwrap().unwrap();
++    assert_eq!(after.records(), before.records());
++    assert_eq!(owner.get(&id(&submission.body.run_id)).unwrap(), Some(durable));
++}
+diff --git a/codex-rs/hepta-agentd/src/objective_admission_policy_test_support.rs b/codex-rs/hepta-agentd/src/objective_admission_policy_test_support.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..49fedb1b67125d27d169a0dc105786244aeb7b84
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/objective_admission_policy_test_support.rs
+@@ -0,0 +1,235 @@
++//! Synthetic independent credentials; real qualification verification and writer.
++//! Adapted from tests/intuition_policy_product_v3.rs to this published Objective.
++
++use std::fs::File;
++use std::fs::OpenOptions;
++use std::path::Path;
++use std::sync::Arc;
++
++use codex_hepta_intuition::AssignmentCommitmentV2;
++use codex_hepta_intuition::CalibratedDecisionRequestV1;
++use codex_hepta_intuition::CanonicalPolicyProfileV1;
++use codex_hepta_intuition::CanonicalRiskRuleV1;
++use codex_hepta_intuition::LearnedScorerContractV1;
++use codex_hepta_intuition::PolicyGeneration;
++use codex_hepta_intuition::ScoringCommitmentV2;
++use codex_hepta_intuition::canonical_assignment_distribution_digest_v2;
++use codex_hepta_intuition::canonical_candidate_identity_digest_v2;
++use codex_hepta_intuition::canonical_completeness_evidence_payload_v1;
++use codex_hepta_intuition::canonical_policy_profile_digest_v1;
++use codex_hepta_intuition::canonical_profile_qualification_payload_v1;
++use codex_hepta_intuition::canonical_runtime_commitment_payload_v2;
++use codex_hepta_intuition::canonical_scored_outputs_digest_v2;
++use codex_hepta_learning_ledger::AuthenticatedPrincipalV1;
++use codex_hepta_learning_ledger::DurableLedger;
++use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
++use codex_hepta_learning_ledger::LearningEvidenceTrustV1;
++use codex_hepta_learning_ledger::LearningTrustDistributionV1;
++use codex_hepta_learning_ledger::LearningTrustRootV1;
++use codex_hepta_learning_ledger::LedgerWitnessStore;
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_learning_ledger::RunStartRecordV1;
++use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
++use codex_hepta_learning_ledger::SignedLearningTrustDistributionV1;
++use codex_hepta_learning_ledger::TrustedLearningSignerV1;
++use codex_hepta_learning_ledger::activate_learning_trust;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++use ed25519_dalek::Signer;
++use ed25519_dalek::SigningKey;
++
++use crate::AgentdIntuitionPolicyHostV1;
++use crate::AgentdIntuitionPolicyPinsV2;
++use crate::AgentdIntuitionProductInvocationV1;
++use crate::AgentdState;
++use crate::IntuitionPolicyLearningSink;
++use crate::intuition_risk_rule_digest_v1;
++
++fn id(value: &str) -> StableId {
++    StableId::new(value).expect("test identity")
++}
++
++fn digest(value: &str) -> Digest32 {
++    Digest32::of_bytes(value.as_bytes())
++}
++
++pub(super) fn product_for_prepared(
++    state: &AgentdState,
++    record: &RunStartRecordV1,
++    request: &CalibratedDecisionRequestV1,
++    snapshot: Digest32,
++    directory: &Path,
++) -> (AgentdIntuitionProductInvocationV1, Arc<IntuitionPolicyLearningSink>) {
++    let now = crate::authbus_ingress::now_ms().expect("real owner clock");
++    let expires_at = now.checked_add(60_000).unwrap().min(record.authentication.expires_at_ms);
++    assert!(now < expires_at);
++    let scope = digest("qualification:state-admission-lock");
++    let keys = [
++        SigningKey::from_bytes(&[11; 32]),
++        SigningKey::from_bytes(&[23; 32]),
++        SigningKey::from_bytes(&[37; 32]),
++    ];
++    let principals = ["generator", "evaluator", "observer"].map(|name| {
++        let index = match name {
++            "generator" => 0,
++            "evaluator" => 1,
++            "observer" => 2,
++            _ => unreachable!(),
++        };
++        AuthenticatedPrincipalV1 {
++            principal_id: id(name),
++            credential_chain_digest: digest(&format!("credential:{name}")),
++            signing_key_digest: Digest32::of_bytes(&keys[index].verifying_key().to_bytes()),
++            scope_digest: scope,
++            authority_epoch: record.snapshot.authority_epoch,
++            authenticated_at: now,
++            expires_at,
++        }
++    });
++    let roles = [LearningEvidenceRoleV1::Generator, LearningEvidenceRoleV1::Evaluator, LearningEvidenceRoleV1::Observer];
++    let signers = principals.iter().zip(keys.iter()).zip(roles).map(|((principal, key), role)| {
++        TrustedLearningSignerV1 {
++            principal: principal.clone(),
++            controller_id: id(&format!("controller:{}", principal.principal_id)),
++            verifying_key: key.verifying_key().to_bytes(),
++            roles: vec![role],
++            revoked_at: None,
++        }
++    }).collect();
++    let root_key = SigningKey::from_bytes(&[97; 32]);
++    let root = LearningTrustRootV1 {
++        root_id: id("root:state-admission-lock"),
++        scope_digest: scope,
++        verifying_key: root_key.verifying_key().to_bytes(),
++        valid_from: now,
++        expires_at,
++        revoked_at: None,
++    };
++    let mut distribution = SignedLearningTrustDistributionV1 {
++        distribution: LearningTrustDistributionV1 {
++            distribution_id: id("distribution:state-admission-lock"),
++            generation: 1,
++            effective_at: now,
++            trust: LearningEvidenceTrustV1 {
++                scope_digest: scope,
++                objective_digest: record.snapshot.objective_digest,
++                authority_epoch: record.snapshot.authority_epoch,
++                signers,
++            },
++        },
++        root_id: root.root_id.clone(),
++        issued_at: now,
++        expires_at,
++        signature: [0; 64],
++    };
++    distribution.signature = root_key.sign(&distribution.signing_bytes().unwrap()).to_bytes();
++    let activated = activate_learning_trust(&root, distribution, /*previous*/ None, now).unwrap();
++    let verifier = Arc::new(activated.verifier().clone());
++    std::fs::create_dir(directory).expect("create-only private test ledger");
++    let create = |name: &str| OpenOptions::new().read(true).write(true).create_new(true)
++        .open(directory.join(name)).expect("new durable file");
++    let binding = digest("binding:state-admission-lock");
++    let ledger = DurableLedger::create(create("ledger"), binding, /*max_records*/ 64).unwrap();
++    let witness = LedgerWitnessStore::create(create("witness"), binding).unwrap();
++    let ledger_directory = File::open(directory).unwrap();
++    let witness_directory = File::open(directory).unwrap();
++    let writer = LedgerWriter::from_durable(ledger, witness, activated, &ledger_directory, &witness_directory).unwrap();
++    let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
++    assert!(learning.with_writer(|writer| writer.snapshot()).unwrap().unwrap().records().is_empty());
++
++    let profile = CanonicalPolicyProfileV1 {
++        profile_id: id("profile:state-admission-lock"),
++        policy_digest: request.policy_digest,
++        objective_class_digest: request.objective_class_digest,
++        generation: request.policy_generation,
++        valid_from_sequence: request.calibration.valid_from_sequence.max(request.ood.valid_from_sequence),
++        expires_after_sequence: request.calibration.expires_after_sequence.min(request.ood.expires_after_sequence),
++        minimum_confidence: request.minimum_confidence,
++        maximum_ece_ppm: request.maximum_ece_ppm,
++        maximum_ood_false_acceptance_ppm: request.maximum_ood_false_acceptance_ppm,
++        maximum_in_domain_score: request.ood.maximum_in_domain_score,
++        risk_rule: CanonicalRiskRuleV1::HighOnlySlowPath,
++        scorer: LearnedScorerContractV1 {
++            model_digest: digest("fixture:model"),
++            feature_schema_digest: digest("fixture:feature-schema"),
++            output_schema_digest: digest("fixture:output-schema"),
++            score_semantics_digest: digest("fixture:score-semantics"),
++            scorer_contract_digest: digest("fixture:scorer-contract"),
++        },
++        calibration_dataset_digest: digest("fixture:calibration-data"),
++        ood_dataset_digest: digest("fixture:ood-data"),
++        calibration_artifact_digest: request.calibration.artifact_digest,
++        ood_artifact_digest: request.ood.artifact_digest,
++    };
++    let scoring = ScoringCommitmentV2 {
++        model_artifact_digest: profile.scorer.model_digest,
++        feature_snapshot_digest: digest("fixture:feature-snapshot"),
++        feature_schema_digest: profile.scorer.feature_schema_digest,
++        scorer_contract_digest: profile.scorer.scorer_contract_digest,
++        candidate_identity_digest: canonical_candidate_identity_digest_v2(&request.candidates).unwrap(),
++        scored_outputs_digest: canonical_scored_outputs_digest_v2(request).unwrap(),
++        policy_digest: request.policy_digest,
++        policy_generation: PolicyGeneration::new(request.policy_generation).unwrap(),
++    };
++    let assignment = AssignmentCommitmentV2::Deterministic {
++        distribution_digest: canonical_assignment_distribution_digest_v2(request).unwrap(),
++    };
++    let pins = AgentdIntuitionPolicyPinsV2 {
++        policy_profile_digest: canonical_policy_profile_digest_v1(&profile).unwrap(),
++        policy_digest: profile.policy_digest,
++        policy_generation: PolicyGeneration::new(profile.generation).unwrap(),
++        objective_class_digest: profile.objective_class_digest,
++        model_artifact_digest: profile.scorer.model_digest,
++        scorer_contract_digest: profile.scorer.scorer_contract_digest,
++        calibration_artifact_digest: profile.calibration_artifact_digest,
++        ood_artifact_digest: profile.ood_artifact_digest,
++        risk_rule_digest: intuition_risk_rule_digest_v1(profile.risk_rule),
++        rng_owner_digest: None,
++    };
++    let host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
++        state.identity().agent_id.clone(), state.identity().spawn_generation,
++        Arc::clone(&verifier), pins, Arc::clone(&learning),
++    ).unwrap());
++    assert!(state.intuition_policy.set(Arc::clone(&host)).is_ok());
++    let sign = |index: usize, role, name: &str, payload: &[u8]| {
++        let mut signed = SignedLearningEvidenceV1 {
++            evidence_id: id(name),
++            principal_id: principals[index].principal_id.clone(),
++            role,
++            trust_digest: verifier.trust_digest(),
++            scope_digest: scope,
++            objective_digest: record.snapshot.objective_digest,
++            authority_epoch: record.snapshot.authority_epoch,
++            issued_at: now,
++            expires_at,
++            payload_digest: Digest32::of_bytes(payload),
++            signature: [0; 64],
++        };
++        signed.signature = keys[index].sign(&signed.signing_bytes()).to_bytes();
++        signed
++    };
++    let completeness = sign(0, LearningEvidenceRoleV1::Generator, "evidence:completeness:lock",
++        &canonical_completeness_evidence_payload_v1(request).unwrap());
++    let qualified = sign(1, LearningEvidenceRoleV1::Evaluator, "evidence:profile:lock",
++        &canonical_profile_qualification_payload_v1(&profile).unwrap());
++    let runtime = sign(2, LearningEvidenceRoleV1::Observer, "evidence:runtime:lock",
++        &canonical_runtime_commitment_payload_v2(request, &profile, &scoring, &assignment).unwrap());
++    let mut product = AgentdIntuitionProductInvocationV1 {
++        profile, scoring, assignment,
++        completeness_evidence: completeness,
++        profile_qualification_evidence: qualified,
++        runtime_evidence: runtime,
++        expected_ledger_head: Digest32::ZERO,
++        decision_evidence: None,
++    };
++    let prepared = host.prepare_v3(
++        &state.identity().agent_id, state.identity().spawn_generation,
++        request.clone(), product.profile.clone(), product.scoring.clone(), product.assignment.clone(),
++        product.qualification(), record.snapshot.run_id.clone(), snapshot, now,
++    ).expect("real signed qualification before generating the Decision signature");
++    let payload = prepared.decision_signing_payload().unwrap().expect("selected Decision payload");
++    product.decision_evidence = Some(sign(0, LearningEvidenceRoleV1::Generator, "evidence:decision:lock", &payload));
++    // No commit occurs in this setup. The state production path performs it.
++    assert!(learning.with_writer(|writer| writer.snapshot()).unwrap().unwrap().records().is_empty());
++    (product, learning)
++}
+diff --git a/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs b/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs
+index 219bbcece3f5053c3faaeef8101cb96553530205..c4ad3c9ec0db83e6363bb7742f4ab2e6a69ec309 100644
+--- a/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs
++++ b/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs
+@@ -5,6 +5,9 @@ mod prompt_registry;
+ #[path = "objective_provider_budget_tests.rs"]
+ mod provider_budget;
+ 
++#[path = "objective_admission_deadline_tests.rs"]
++mod admission_deadline;
++
+ use super::*;
+ use std::sync::Mutex;
+ 
+diff --git a/codex-rs/hepta-agentd/src/state.rs b/codex-rs/hepta-agentd/src/state.rs
+index 6abafea7cd01659f835daad72239d38ea903aa06..f9b5cd5431a6aadbbd47b88f5b019cd54084f057 100644
+--- a/codex-rs/hepta-agentd/src/state.rs
++++ b/codex-rs/hepta-agentd/src/state.rs
+@@ -30,6 +30,12 @@ use crate::RuntimeComposition;
+ #[path = "state_control.rs"]
+ mod control;
+ 
++#[path = "state_canonical_admission.rs"]
++mod canonical_admission;
++
++#[cfg(test)]
++pub(crate) use canonical_admission::test_support as canonical_admission_test_support;
++
+ pub(crate) struct AgentdState {
+     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
+     pub(crate) intelligence_product:
+@@ -61,6 +67,8 @@ pub(crate) struct AgentdState {
+     automation: Mutex<Option<AutomationStore>>,
+     cognitive: Mutex<Option<Arc<CognitiveStore>>>,
+     runs: Mutex<AgentRunCoordinator>,
++    #[cfg(test)]
++    canonical_admission_wait: Mutex<Option<canonical_admission_test_support::WaitObserver>>,
+     app_server_drain: AppServerDrainHandle,
+     pub(crate) prompt_pipeline: Arc<crate::AgentdPromptPipelineOwner>,
+ }
+@@ -222,6 +230,8 @@ impl AgentdState {
+             automation: Mutex::new(None),
+             cognitive: Mutex::new(None),
+             runs: Mutex::new(run_coordinator),
++            #[cfg(test)]
++            canonical_admission_wait: Mutex::new(None),
+             app_server_drain: AppServerDrainHandle::new(),
+             prompt_pipeline,
+         })
+@@ -713,115 +723,14 @@ impl AgentdState {
+                 ))
+             })?;
+ 
+-        let policy_now = self.require_current_run_start(record)?;
+-        let authenticated_intuition =
+-            crate::intuition_policy_serving::authenticate_canonical_intuition(
+-                self,
+-                intuition_product,
+-                intuition_request,
+-                episode_id,
+-                run_snapshot_digest,
+-                &outcome,
+-                policy_now,
+-            )?;
+-
+-        // All fallible operations after policy commit stay inside this result.
+-        // The final conversion retains the receipt on every failure, including
+-        // either freshness check, run-lock acquisition and context attachment.
+-        let admission = (|| match outcome {
+-            crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
+-                let first_now = self.require_current_run_start(record)?;
+-                let second_now = self.require_current_run_start(record)?;
+-                let now_ms = first_now.max(second_now);
+-                let snapshot = prepared.run_snapshot();
+-                let attachment = prepared.context_attachment();
+-                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+-                prepared.require_live_budget().map_err(|error| {
+-                    AgentdError::Protocol(format!(
+-                        "canonical intelligence preparation failed: {error}"
+-                    ))
+-                })?;
+-                // Lock acquisition may outlive either earlier freshness check.
+-                // Read only the clock under this lock, avoiding lock inversion.
+-                let now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);
+-                let objective_deadline_ms =
+-                    crate::objective_deadline::require_live_objective_deadline(record, now_ms)?;
+-                if snapshot.deadline_ms <= now_ms {
+-                    return Err(AgentdError::Invalid(
+-                        "canonical preparation deadline has expired".to_string(),
+-                    ));
+-                }
+-                if snapshot.deadline_ms > objective_deadline_ms
+-                    || attachment.deadline_ms != snapshot.deadline_ms
+-                {
+-                    return Err(AgentdError::Invalid(
+-                        "canonical runtime deadline exceeds the durable objective bound"
+-                            .to_string(),
+-                    ));
+-                }
+-                let admitted = runs
+-                    .start_run(
+-                        now_ms,
+-                        crate::RunSnapshot {
+-                            run_id: snapshot.run_id,
+-                            request_digest: snapshot.request_digest,
+-                            objective_digest: snapshot.objective_digest,
+-                            body_digest: snapshot.body_digest,
+-                            artifact_set_digest: snapshot.artifact_set_digest,
+-                            authority_epoch: snapshot.authority_epoch,
+-                            generation: snapshot.generation,
+-                            fence_digest: snapshot.fence_digest,
+-                            deadline_ms: snapshot.deadline_ms,
+-                        },
+-                    )
+-                    .map_err(run_error)?;
+-                let context_now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);
+-                prepared.require_live_budget().map_err(|error| {
+-                    AgentdError::Protocol(format!(
+-                        "canonical intelligence preparation failed: {error}"
+-                    ))
+-                })?;
+-                if attachment.deadline_ms <= context_now_ms {
+-                    return Err(AgentdError::Invalid(
+-                        "canonical preparation deadline has expired".to_string(),
+-                    ));
+-                }
+-                let run_receipt = runs
+-                    .attach_context(
+-                        context_now_ms,
+-                        admitted.revision,
+-                        crate::ContextAttachment {
+-                            run_id: attachment.run_id,
+-                            request_digest: attachment.request_digest,
+-                            objective_digest: attachment.objective_digest,
+-                            body_digest: attachment.body_digest,
+-                            artifact_set_digest: attachment.artifact_set_digest,
+-                            authority_epoch: attachment.authority_epoch,
+-                            generation: attachment.generation,
+-                            fence_digest: attachment.fence_digest,
+-                            deadline_ms: attachment.deadline_ms,
+-                            context_digest: attachment.context_digest,
+-                            compilation_receipt_digest: attachment.compilation_receipt_digest,
+-                        },
+-                    )
+-                    .map_err(run_error)?;
+-                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
+-                    prepared,
+-                    run_receipt,
+-                })
+-            }
+-            crate::AgentdIntelligenceProductOutcomeV1::Abstained => {
+-                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Abstained)
+-            }
+-            crate::AgentdIntelligenceProductOutcomeV1::SlowPath => {
+-                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)
+-            }
+-        })();
+-        crate::intuition_policy_service::finish_canonical_admission(
+-            admission,
+-            authenticated_intuition,
++        self.admit_prepared_canonical_intelligence(
++            record,
++            intuition_product,
++            intuition_request,
++            episode_id,
++            run_snapshot_digest,
++            outcome,
+         )
+-        .map(Some)
+     }
+ 
+     /// Revalidate a durable run-start record against the current owner trust,
+diff --git a/codex-rs/hepta-agentd/src/state_canonical_admission.rs b/codex-rs/hepta-agentd/src/state_canonical_admission.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..f4738aeef4f9ffadbeebfbeae943d0d2adfe2e45
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/state_canonical_admission.rs
+@@ -0,0 +1,132 @@
++//! Final canonical admission retains the committed policy receipt on failure.
++
++use super::*;
++
++impl AgentdState {
++    pub(super) fn admit_prepared_canonical_intelligence(
++        &self,
++        record: &RunStartRecordV1,
++        intuition_product: Option<crate::AgentdIntuitionProductInvocationV1>,
++        intuition_request: codex_hepta_intuition::CalibratedDecisionRequestV1,
++        episode_id: StableId,
++        run_snapshot_digest: Digest32,
++        outcome: crate::AgentdIntelligenceProductOutcomeV1,
++    ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError>
++    {
++        let policy_now = self.require_current_run_start(record)?;
++        let authenticated_intuition =
++            crate::intuition_policy_serving::authenticate_canonical_intuition(
++                self,
++                intuition_product,
++                intuition_request,
++                episode_id,
++                run_snapshot_digest,
++                &outcome,
++                policy_now,
++            )?;
++
++        // All fallible operations after policy commit stay inside this result.
++        // The final conversion retains the receipt on every failure, including
++        // either freshness check, run-lock acquisition and context attachment.
++        let admission = (|| match outcome {
++            crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
++                let first_now = self.require_current_run_start(record)?;
++                let second_now = self.require_current_run_start(record)?;
++                let now_ms = first_now.max(second_now);
++                let snapshot = prepared.run_snapshot();
++                let attachment = prepared.context_attachment();
++                #[cfg(test)]
++                test_support::observe_wait(self, &prepared, authenticated_intuition.as_ref());
++                let mut runs = self.runs.lock().map_err(poisoned_state)?;
++                prepared.require_live_budget().map_err(|error| {
++                    AgentdError::Protocol(format!(
++                        "canonical intelligence preparation failed: {error}"
++                    ))
++                })?;
++                // Lock acquisition may outlive either earlier freshness check.
++                // Read only the clock under this lock, avoiding lock inversion.
++                let now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);
++                let objective_deadline_ms =
++                    crate::objective_deadline::require_live_objective_deadline(record, now_ms)?;
++                if snapshot.deadline_ms <= now_ms {
++                    return Err(AgentdError::Invalid(
++                        "canonical preparation deadline has expired".to_string(),
++                    ));
++                }
++                if snapshot.deadline_ms > objective_deadline_ms
++                    || attachment.deadline_ms != snapshot.deadline_ms
++                {
++                    return Err(AgentdError::Invalid(
++                        "canonical runtime deadline exceeds the durable objective bound"
++                            .to_string(),
++                    ));
++                }
++                let admitted = runs
++                    .start_run(
++                        now_ms,
++                        crate::RunSnapshot {
++                            run_id: snapshot.run_id,
++                            request_digest: snapshot.request_digest,
++                            objective_digest: snapshot.objective_digest,
++                            body_digest: snapshot.body_digest,
++                            artifact_set_digest: snapshot.artifact_set_digest,
++                            authority_epoch: snapshot.authority_epoch,
++                            generation: snapshot.generation,
++                            fence_digest: snapshot.fence_digest,
++                            deadline_ms: snapshot.deadline_ms,
++                        },
++                    )
++                    .map_err(run_error)?;
++                let context_now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);
++                prepared.require_live_budget().map_err(|error| {
++                    AgentdError::Protocol(format!(
++                        "canonical intelligence preparation failed: {error}"
++                    ))
++                })?;
++                if attachment.deadline_ms <= context_now_ms {
++                    return Err(AgentdError::Invalid(
++                        "canonical preparation deadline has expired".to_string(),
++                    ));
++                }
++                let run_receipt = runs
++                    .attach_context(
++                        context_now_ms,
++                        admitted.revision,
++                        crate::ContextAttachment {
++                            run_id: attachment.run_id,
++                            request_digest: attachment.request_digest,
++                            objective_digest: attachment.objective_digest,
++                            body_digest: attachment.body_digest,
++                            artifact_set_digest: attachment.artifact_set_digest,
++                            authority_epoch: attachment.authority_epoch,
++                            generation: attachment.generation,
++                            fence_digest: attachment.fence_digest,
++                            deadline_ms: attachment.deadline_ms,
++                            context_digest: attachment.context_digest,
++                            compilation_receipt_digest: attachment.compilation_receipt_digest,
++                        },
++                    )
++                    .map_err(run_error)?;
++                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
++                    prepared,
++                    run_receipt,
++                })
++            }
++            crate::AgentdIntelligenceProductOutcomeV1::Abstained => {
++                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Abstained)
++            }
++            crate::AgentdIntelligenceProductOutcomeV1::SlowPath => {
++                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)
++            }
++        })();
++        crate::intuition_policy_service::finish_canonical_admission(
++            admission,
++            authenticated_intuition,
++        )
++        .map(Some)
++    }
++}
++
++#[cfg(test)]
++#[path = "state_canonical_admission_test_support.rs"]
++pub(crate) mod test_support;
+diff --git a/codex-rs/hepta-agentd/src/state_canonical_admission_test_support.rs b/codex-rs/hepta-agentd/src/state_canonical_admission_test_support.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..5f6e477259b180e48be2182af3bd194ddce79877
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/state_canonical_admission_test_support.rs
+@@ -0,0 +1,64 @@
++//! Observers for the real run mutex; no admission result is manufactured here.
++
++use std::sync::MutexGuard;
++use std::sync::TryLockError;
++
++use crate::AgentRunCoordinator;
++use crate::AgentdError;
++use crate::AgentdIntuitionDecisionReceiptV2;
++use crate::AgentdIntuitionProductInvocationV1;
++use crate::AgentdState;
++use crate::PreparedAgentdIntelligenceRunV1;
++use crate::intelligence_product::PreparedPublishedFixture;
++use codex_hepta_learning_ledger::RunStartRecordV1;
++use tokio::sync::oneshot;
++
++pub(crate) struct WaitObservation {
++    pub(crate) blocked: bool,
++    pub(crate) deadline: tokio::time::Instant,
++    pub(crate) receipt: Option<AgentdIntuitionDecisionReceiptV2>,
++}
++
++pub(crate) type WaitObserver = oneshot::Sender<WaitObservation>;
++
++pub(crate) fn install_observer(state: &AgentdState) -> oneshot::Receiver<WaitObservation> {
++    let (sender, receiver) = oneshot::channel();
++    let previous = state.canonical_admission_wait.lock().unwrap().replace(sender);
++    assert!(previous.is_none(), "one observer for this owned state");
++    receiver
++}
++
++pub(crate) fn lock_runs(state: &AgentdState) -> MutexGuard<'_, AgentRunCoordinator> {
++    state.runs.lock().expect("the actual state run coordinator")
++}
++
++pub(super) fn observe_wait(
++    state: &AgentdState,
++    prepared: &PreparedAgentdIntelligenceRunV1,
++    policy: Option<&AgentdIntuitionDecisionReceiptV2>,
++) {
++    if let Some(observer) = state.canonical_admission_wait.lock().unwrap().take() {
++        let blocked = matches!(state.runs.try_lock(), Err(TryLockError::WouldBlock));
++        let _ = observer.send(WaitObservation {
++            blocked,
++            deadline: prepared.preparation_deadline_for_test(),
++            receipt: policy.cloned(),
++        });
++    }
++}
++
++pub(crate) fn admit(
++    state: &AgentdState,
++    record: &RunStartRecordV1,
++    prepared: PreparedPublishedFixture,
++    product: AgentdIntuitionProductInvocationV1,
++) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError> {
++    state.admit_prepared_canonical_intelligence(
++        record,
++        Some(product),
++        prepared.intuition_request,
++        record.snapshot.run_id.clone(),
++        prepared.run_snapshot_digest,
++        prepared.outcome,
++    )
++}

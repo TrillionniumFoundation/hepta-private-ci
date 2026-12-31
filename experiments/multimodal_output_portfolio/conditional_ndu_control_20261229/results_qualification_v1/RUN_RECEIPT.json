@@ -1,0 +1,35 @@
+{
+  "elapsed_seconds": 5.135811697997269,
+  "enforcement": {
+    "address_space_limit": [
+      536870912,
+      536870912
+    ],
+    "cpu_affinity": [
+      0
+    ],
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "exit_code": 0,
+  "launcher_sha256": "cee1b98c1ff7a0355f73123283e550f14a1a6b381f987e29ed702f6d6b99851e",
+  "peak_child_rss_kib": 62856,
+  "provider": "authorized local isolated CPU; cloud admission busy per runtime",
+  "python": "3.12.16",
+  "schema": "hepta.conditional-local-qualification-receipt.v1",
+  "scientific_command": [
+    "-m",
+    "experiments.multimodal_output_portfolio.conditional_ndu_control_20261229.qualify",
+    "--output-dir",
+    "/workspace/scratch/ca8ebade3ce1/hepta-private-ci/experiments/multimodal_output_portfolio/conditional_ndu_control_20261229/results_qualification_v1"
+  ],
+  "source_freeze_sha256": "09b7548a4f91ec9cb556973c24aaa4bee686862799bf2f4ee0f49c43a75f3ed7",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "f763ef469ec55f8c70d68c495830908fbedac11e55cf2ad257383eff048610ee",
+  "timed_out": false,
+  "timeout_seconds": 30
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.hcsn.native-event-bridge.protocol.v1",
+  "baseline_commit": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+  "objective": "Connect actual direct-event-stem output and explicit ACT heads to existing Rust projection, cache, shared Encoder owner and CellHead consumers; no authority or BP/PFT contract changes.",
+  "frozen_inputs": {
+    "research/hcsn_continuation_20261228/editing/results/local_v2/baseline/BASELINE.npz": "e5334034ad548cc614a453b93bdfa8c3f9cc86684b8d9f7789a6c6f1c21ddb2e",
+    "research/hcsn_continuation_20261228/editing/results/local_v2/checkpoint/manifest.json": "ef8f1fa4ee8c87f6479f57f08f81271e782bdd2e26fc94de5f8db245b3e601a5",
+    "research/hcsn_continuation_20261228/editing/results/local_v2/baseline/patch/head_edit.json": "7ecd5a030edf8aafa178fb5c43f006be64cf3d3e5e688ed81281661b4da94e13",
+    "research/hcsn_continuation_20261228/editing/results/local_v2/baseline/patch/head_edit.npz": "d850e152b0fd248ee71f69c2c26a3db88035fd976b74f4545cade38a2e68506b",
+    "research/hcsn_continuation_20261228/editing/results/pocket4_v1/evidence_0p1b.zip": "25d414b09849be93d70095cdbd250622b50f226ab75549aa85e15f999f87e880",
+    "research/hcsn_continuation_20261228/editing/results/pocket4_v1/results_0p1b/baseline/BASELINE.npz": "b9e39ec1c756cf35a447b5eaa840303c055d073986ef9bb31b2778b93d6a8aea",
+    "research/hcsn_continuation_20261228/editing/results/pocket4_v1/results_0p1b/adopt/SUFFIX.npz": "abfecc914ac4968180aecebe9bc2fe7fc22b51f4a508a4e4b446dc2d5e731b15",
+    "research/hcsn_continuation_20261228/editing/results/pocket4_v1/results_0p1b/baseline/patch/head_edit.npz": "a9e1e870b29aa94048f65554cf92060b15b229ba95a20354945a3babd66d2098"
+  },
+  "fresh_body_fixture": "One new tiny CPU Float32 LocalSession v2: same seven frozen inputs, prefix three, existing explicit head patch, suffix four. Preserve every output, refusal and cost. No optimization.",
+  "large_fixture": "Use independently hash-verified saved 0.1B baseline/adopted suffix only. This is saved-evidence native replay, not fresh body execution.",
+  "native_projection": "Reuse PinnedQ24ProjectionV1 on complete old/new ACT 4-by-D weights and bias. Finite Float32 to Q24 nearest ties-even; no implicit truncation or clamping.",
+  "limits": {
+    "frame_bytes": 1048576,
+    "projection_bytes": 8388608,
+    "steps": 64,
+    "input_width": 32,
+    "projection_source_width": 1024,
+    "projection_output_width": 512,
+    "input_absolute_bound": 1,
+    "hidden_parameter_output_absolute_bound": 8,
+    "q24_scale": 16777216
+  },
+  "input_identity": "Commit schema/checkpoint/source/profile/session/generation/cursor interval, exact original Float32 inputs, before/after state commitments and selected row. Existing SharedEncoder input digest separately binds its Q24 transport vector; request ID and frame pin retain the lossless history identity.",
+  "native_consumer": "Actual SharedEncoderOwnerV1::encode_for_cells once for two actual CellHeadV1 consumers. Fixture heads echo/negate the four projected coordinates with declared value 0/uncertainty 1; no learned decision/calibration claim. Also call actual SharedStemQ24BufferV1 borrowed bindings.",
+  "positive_checks": [
+    "independent expected frame/spec/source pins",
+    "complete native projection equals Python integer reference",
+    "projection matches actual Float32 old/new ACT within fixed tolerance",
+    "one encoder invocation and shared allocation across two native CellHeads",
+    "source/projection/generation bound in existing request types",
+    "changed prior state/cursor yields different complete input identity",
+    "old/new projections cannot alias"
+  ],
+  "negative_checks": [
+    "changed raw frame pin",
+    "honestly hashed wrong schema/checkpoint/source/profile/session/generation/cursor/state/width",
+    "NaN/infinite/out-of-range values and wrong arrays",
+    "source width over1024 or output width over512",
+    "altered expected projection",
+    "wrong native request/head/generation/access",
+    "stale lease/revoked access"
+  ],
+  "float32_absolute_tolerance": 0.0002,
+  "quantized_reference": "Exact integer equality; positive and negative half-way rounding controls.",
+  "execution_policy": "Protocol precedes new body outputs. Freeze sources before final E2E qualification. Preserve compile/tool/qualification failures and all costs. No timing search, hyperparameter search or performance comparison.",
+  "host_policy": "Local tiny producer; ROG/x230 CPU Rust after toolchain discovery. No Pocket4 while GPU suite runs.",
+  "scope": "No native full body, semantic advantage, authorization, distributed owner, model adoption, production routing, training speed or general retention claim."
+}

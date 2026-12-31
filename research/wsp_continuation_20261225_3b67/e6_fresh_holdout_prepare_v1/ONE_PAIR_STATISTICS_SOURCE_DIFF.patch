@@ -1,0 +1,109 @@
+--- original_pair_gate.py
++++ one_pair_statistics.py
+@@ -1,4 +1,4 @@
+-"""Fixed-source, five-comparison paired conditional-PMF statistics.
++"""Fixed-source, ONE-comparison fresh E6/candidate conditional-PMF statistics.
+ 
+ This module does not load a checkpoint, choose actions, construct a policy PMF,
+ sample worlds, train, or authorize adoption. Observations must be externally
+@@ -16,20 +16,19 @@
+ import stat
+ import types
+ 
+-D = "spectral_lsq159"
+-A = "adam_lsq159"
+-POLICIES = ("e6", "zero159", D, A)
++CANDIDATE = "candidate"
++POLICIES = ("e6", CANDIDATE)
+ LAWS = ("learned", "independent")
+ COHORTS = ("iid", "ood", "pooled")
+-COMPARISONS = ((D, "e6"), (D, "zero159"), (A, "e6"), (A, "zero159"), (D, A))
++COMPARISONS = ((CANDIDATE, "e6"),)
+ GROUPS = tuple((law, candidate, parent) for law in LAWS for candidate, parent in COMPARISONS)
+ GRID_COUNTS = {"iid": 480, "ood": 300, "pooled": 729}
+-FAMILY_SIZE = 15150
++FAMILY_SIZE = 3030
+ FAILURE_ALPHA = Fraction(1, 20)
+ TAIL_MASS = Fraction(1, 20)
+-LOG_UPPER = Fraction(14)
++LOG_UPPER = Fraction(12)
+ GRID_PENALTY = Fraction(1, 1 << 38)
+-MAX_RATIONAL_BITS = 8192
++MAX_RATIONAL_BITS = 16384
+ 
+ PINS = {
+     "numeric_core/intervals.py": (6803, "d5b672d6f8a55eea12d7c8ece7befe008658b8b3324b8885463c4d42cf784d45"),
+@@ -86,11 +85,10 @@
+     return value
+ 
+ 
+-class PairedPopulationStatistics:
++class FreshPairStatistics:
+     def __init__(self, source_root, *, expected_pairs, evidence_scope, candidate_eta, candidate_bindings):
+         require(type(expected_pairs) is int and 2 <= expected_pairs <= (1 << 20), "EXPECTED_PAIRS")
+-        require(evidence_scope in ("exposed-fixture-numerical-qualification",
+-                                   "synthetic-component-qualification",
++        require(evidence_scope in ("synthetic-component-qualification",
+                                    "prospective-fixed-pairs-external-provenance-required"), "EVIDENCE_SCOPE")
+         self.root = Path(source_root)
+         self.expected_pairs = expected_pairs
+@@ -113,15 +111,15 @@
+                 and Fraction(source_protocol["grid_penalty"]) == GRID_PENALTY, "ORIGINAL_BOUND_CONSTANTS")
+         self.grid = {c: tuple(map(Fraction, grids[c]["thresholds"])) for c in COHORTS}
+         eta = rational(candidate_eta)
+-        require(eta == 1, "NEW_STUDY_PREDECLARED_ETA_ONE")
+-        require(type(candidate_bindings) is dict and set(candidate_bindings) == {D, A}
++        require(eta == 1, "FRESH_PREDECLARED_FIXED_ETA_ONE")
++        require(type(candidate_bindings) is dict and set(candidate_bindings) == {CANDIDATE}
+                 and all(type(v) is dict and set(v) == {"bytes", "sha256"}
+-                        and v["bytes"] == 1272 and type(v["sha256"]) is str
++                        and v["bytes"] == 32 and type(v["sha256"]) is str
+                         and re.fullmatch(r"[0-9a-f]{64}", v["sha256"]) is not None
+-                        for v in candidate_bindings.values()), "NEW_CANDIDATE_BINDINGS")
+-        self.etas = {(c, l, p): eta for c in COHORTS for l in LAWS for p in (D, A)}
+-        require(len(self.etas) == 12 and all((c, l, p) in self.etas
+-                for c in COHORTS for l in LAWS for p in (D, A)), "FROZEN_CANDIDATE_ETAS")
++                        for v in candidate_bindings.values()), "ONE_FROZEN_B2_CANDIDATE_BINDING")
++        self.etas = {(c, l, p): eta for c in COHORTS for l in LAWS for p in (CANDIDATE,)}
++        require(len(self.etas) == 6 and all((c, l, p) in self.etas
++                for c in COHORTS for l in LAWS for p in (CANDIDATE,)), "FROZEN_CANDIDATE_ETAS")
+         self.upper = {}
+         alphabets = {}
+         for cohort, key in (("iid", "train_domain"), ("ood", "ood_domain")):
+@@ -155,9 +153,9 @@
+         self._pairs = set()
+         self._poisoned = False
+         self._binding_bytes = json.dumps({
+-            "schema": "hepta.learned-lsq159.paired-binding.v1",
++            "schema": "hepta.e6.fresh-holdout.one-comparison-paired-binding.v1",
+             "candidate_bindings": candidate_bindings,
+-            "old_candidate_etas_and_weights_not_reused": True,
++            "old_TEST_or_surrogate_weights_not_reused": True,
+             "pins": {name: {"bytes": pin[0], "sha256": pin[1]} for name, pin in sorted(PINS.items())},
+             "groups": GROUPS, "expected_pairs": expected_pairs, "evidence_scope": evidence_scope,
+             "family_size": FAMILY_SIZE, "confidence_failure_alpha": str(FAILURE_ALPHA),
+@@ -242,10 +240,10 @@
+     def _world_bounds(self, cohort, parsed):
+         parent_values = {(law, parent): self.core.functional_bounds(
+             parsed[law, parent]["pmf"], self.grid_vectors[cohort])
+-            for law in LAWS for parent in ("e6", "zero159", A)}
++            for law in LAWS for parent in ("e6",)}
+         candidate_values = {(law, candidate): self.core.functional_bounds(
+             parsed[law, candidate]["pmf"], self.eta_vectors[cohort, law, candidate])
+-            for law in LAWS for candidate in (D, A)}
++            for law in LAWS for candidate in (CANDIDATE,)}
+         lower, upper = [], []
+         for law, candidate, parent in GROUPS:
+             low, high = self.core.difference(parent_values[law, parent], candidate_values[law, candidate])
+@@ -326,9 +324,9 @@
+                                      (("mean", mean), ("risk", risk), ("calls", calls), ("J", J))},
+                     "finite_sample_inequalities_pass": mean >= 0 and risk >= 0 and calls >= 0 and J > 0,
+                 })
+-        require(len(summaries) == 30, "ALL_COMPARISONS_REPORTED")
++        require(len(summaries) == 6, "ALL_COMPARISONS_REPORTED")
+         return {
+-            "schema": "hepta.paired-five-comparison.numerical-report.v1",
++            "schema": "hepta.e6.fresh-holdout.paired-numerical-report.v1",
+             "binding": self.binding, "binding_sha256": hashlib.sha256(self._binding_bytes).hexdigest(),
+             "pairs": self.expected_pairs, "input_records": 2 * self.expected_pairs,
+             "counts": {c: self.moments[c].count for c in COHORTS},

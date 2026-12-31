@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.hcsn.r13.source-model-static-review.v1",
+  "reviewer": "source_model",
+  "reviewed_commit": "64287927072222f7170b9536b81f504ac6761b53",
+  "original_full_review_commit": "6aca509f30461676b740da8e7ce1142d827dad9d",
+  "review_kind": "Full original compiler/wrapper/theory/protocol review plus exact final unified-diff verification. No imports or scientific execution.",
+  "sources": {
+    "compile_saved.py": {
+      "bytes": 23034,
+      "sha256": "a9182c384bebf980fc2b79b5f621dd40123b1b9bd867ab2c61f17e6b73a76a68"
+    },
+    "run_isolated.py": {
+      "bytes": 15634,
+      "sha256": "3467ee296b68c2a51281207481047f115699a2f59a885a0dd48be4e2e846014f"
+    }
+  },
+  "exact_diff_verification": {
+    "compile_saved.py": {
+      "exact_minimal_diff": true,
+      "chars_before": 22237,
+      "chars_after": 23034
+    },
+    "run_isolated.py": {
+      "exact_minimal_diff": true,
+      "chars_before": 13893,
+      "chars_after": 15634
+    },
+    "theory_unchanged": true
+  },
+  "checks": [
+    {
+      "item": "active-time moment identity",
+      "result": "pass",
+      "detail": "R11 query ideal_intervals.r and z are active first-passage mean and its c derivative, not stationary rate; this was also checked against the fixed variance_core implementation."
+    },
+    {
+      "item": "Taylor enclosure for both signs of drift displacement",
+      "result": "pass",
+      "detail": "0 <= m_cc <= 22 gives m(c0+d) in M0 + M1*d + [0,11*d^2] for positive or negative d. Each actual encoded c and its segment are checked against the saved domain."
+    },
+    {
+      "item": "separate actual drift encodings",
+      "result": "pass",
+      "detail": "F64 and F32 retain their exact saved bytes and their own saved normalized-variance error bounds. F32 does not inherit the smaller F64 residual."
+    },
+    {
+      "item": "outward arithmetic and stored clock",
+      "result": "pass",
+      "detail": "Q192 floor/ceil interval operations enclose exact rational endpoint arithmetic, including negative d. The proposed clock is encoded, written and read back, then the decoded bytes determine the rate/Fano enclosures; no ideal-clock substitution."
+    },
+    {
+      "item": "same observables and fixed gates",
+      "result": "pass",
+      "detail": "r=1/(h+s*m), F=C*(1-h*r)^2; targets, 15 checks, F64 1e-9 and F32 1e-7 gates, and four writes are unchanged."
+    },
+    {
+      "item": "failure prefix before clock encoding",
+      "result": "pass_after_revision",
+      "detail": "Mean/C/midpoint/proposed clock and a checkpoint precede float/pack. Computed proposal, encoding attempt and completed encoding have distinct counters and stages. Failure withdraws eligibility."
+    },
+    {
+      "item": "non-extended outer deadline",
+      "result": "pass_after_revision",
+      "detail": "The kernel SIGALRM is installed immediately after START before remaining heavy imports/filesystem setup. Later code only reads remaining time; it never restarts the 25-second timer."
+    },
+    {
+      "item": "persistent provider destination",
+      "result": "pass",
+      "detail": "A frozen provider/root mapping, canonical resolve and strict descendant requirement bind the output location. Longest mountinfo matching rejects RAM filesystems and contradictory overmounted filesystem types; this is an admission check, not a promise against later disk failure."
+    },
+    {
+      "item": "owned child lifecycle and actual caps",
+      "result": "pass_static",
+      "detail": "Parent soft AS 64 MiB and child hard AS 192 MiB, common CPU0, child 20-second timer, parent 25-second timer, PDEATHSIG installation/readback and race check, PID/PGID/start-ticks cleanup and conservative creation UNKNOWN handling are connected in the reviewed source."
+    },
+    {
+      "item": "source/input binding and artifact accounting",
+      "result": "pass_static",
+      "detail": "Exact fixed source and both saved input identities are checked, writes/readbacks and postflight are accounted, and result limits and encoded artifact transport are guarded. No runtime field adoption is performed."
+    }
+  ],
+  "execution_by_reviewer": {
+    "python_imports": 0,
+    "saved_arithmetic_runs": 0,
+    "ODE_calls": 0,
+    "financial_calls": 0,
+    "field_calls": 0,
+    "newton_calls": 0
+  },
+  "conclusion": "No remaining static blocker found for the reviewed frozen single execution. This is not an execution result, numerical acceptance, provider reservation, or unconditional operational guarantee.",
+  "limitations": [
+    "Conditional on the already qualified R11 and saved-Newton inputs and stated field assumptions.",
+    "Only the two fixed encodings and targets are covered; no semantic knowledge insertion or general network learning claim.",
+    "Actual source checks, resource receipt, failure preservation and all 15 science gates must still be inspected after the authorized execution."
+  ]
+}

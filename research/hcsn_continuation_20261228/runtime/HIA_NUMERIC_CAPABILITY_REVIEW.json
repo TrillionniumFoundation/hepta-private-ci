@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.hcsn.runtime.numeric-capability-review.v1",
+  "method": "Read current selected manifests and retained historical Core bytes; no new native or model execution.",
+  "selected": {
+    "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+    "target": "x86_64-unknown-linux-gnu",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "backend_raw_sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76",
+    "manifest_raw_sha256": "e9525cc95adda2b6a3600f56c1f710dad75708733dfd114104622cf754a68e53",
+    "opcode_count": 54,
+    "core_schemas": [
+      "hepta.hia.program.v1",
+      "hepta.hia.program.v2",
+      "hepta.hia.program.v3",
+      "hepta.hia.program.v4",
+      "hepta.hia.program.v5",
+      "hepta.hia.program.v6",
+      "hepta.hia.program.v7",
+      "hepta.hia.program.v8",
+      "hepta.hia.program.v9"
+    ],
+    "external_abi": "v1 integer/bool scalar inputs and at most one scalar/unit result; v2 explicit readbuf/mutbuf snapshots and one u32 result",
+    "explicit_floating_arithmetic_or_matrix_exp_log_sqrt_opcode_advertised": false,
+    "whole_native_delivery_qualified_declaration": false
+  },
+  "historical_f64_payload": {
+    "archive_name": "Hepta_WSP_F64_Graph_Kernels_Rebuilt_20261227.private.zip",
+    "archive_bytes": 174255,
+    "archive_sha256": "6ae93a9cf108600eff964cb522dd8e3928b22d6f6b80422bf8351df116628458",
+    "core_members": [
+      {
+        "member": "origins/hia_head196_transaction_v1/PARAMETER_TRANSACTION.core.json",
+        "sha256": "ae765359d02706256d7cb4615f0d3f7d4d27a3ebe89bd2feff51ac2d622e1b47",
+        "operation_kinds": [
+          "bit.and",
+          "bool.and",
+          "bool.or",
+          "branch",
+          "buffer.len",
+          "buffer.load",
+          "buffer.store",
+          "compare.eq",
+          "compare.lt",
+          "const",
+          "int.add.wrap",
+          "jump",
+          "ret"
+        ],
+        "type_names": [
+          "bool",
+          "mutbuf",
+          "readbuf",
+          "u32",
+          "u8",
+          "usize"
+        ]
+      },
+      {
+        "member": "origins/QUALITY_GATE.core.json",
+        "sha256": "635d4327a5ebce256502519c0f7d5d470cd270ad58023fd3778f6d7f88d3ff4a",
+        "operation_kinds": [
+          "bit.and",
+          "bit.or",
+          "bool.and",
+          "compare.eq",
+          "compare.gt",
+          "compare.le",
+          "compare.lt",
+          "const",
+          "ret",
+          "select"
+        ],
+        "type_names": [
+          "bool",
+          "u64"
+        ]
+      }
+    ],
+    "retained_reference_scope": "Real HIA head196 borrowed-byte transaction and quality-gate qualification; exact binary64 payload transfer, finite-bit checks, commit/rollback. This is not a new execution in this continuation.",
+    "floating_arithmetic_emitter_established_by_these_cores": false
+  },
+  "separate_runtime_linear_api": {
+    "declaration": "discovery/F32_LINEAR_API_DECLARATION.json",
+    "advertised_kind": "bounded native Rust CPU finite-F32 Linear operation",
+    "is_selected_hia_float_emitter": false,
+    "executed_in_this_task": false
+  },
+  "actual_new_q24_qualification": "native_retention/RUN_CONTROL.json",
+  "scope": "This is a selected-profile and cited-artifact assessment, not a claim that HIA lacks all F64 capability or that every registered backend was qualified."
+}

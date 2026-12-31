@@ -1,0 +1,62 @@
+{
+  "CPU_seconds": 0.0012632919999999992,
+  "formal_checks": [
+    "STOP iff p=.5 and all legal continuation scores<=0, under finite valid output and original smallest-index argmax.",
+    "Real unclipped affine-logit rigidity follows from polynomial identity on nonempty open hidden support; no extension to clipping, F64 plateaus or arbitrary finite reachable sets.",
+    "Fixed-global-eta CVaR representation, terminal A/B/C formulas, m-d/m+d decomposition and triangular common offset have correct signs and coefficients.",
+    "Probability-interval worst-case endpoints have correct directions for lambda>=0 and alpha>0.",
+    "One-decision CVaR example concerns a complete population, not an average of per-state CVaRs."
+  ],
+  "new_Actor_calls": 0,
+  "new_entropy": 0,
+  "new_native_calls": 0,
+  "new_reference_qualification_cases": 0,
+  "new_worlds": 0,
+  "original_80_decompositions_and_9_interval_qualifications_not_reexecuted": true,
+  "original_source_local_identity_match": true,
+  "recommended_clarifications": [
+    "When terminal scores are relative to STOP, continuation scores must use the same reference. For an absolute transformed Q including the current call cost, subtract Q_stop=T0-kappa (with common past call constants treated consistently); subtracting only T0 is appropriate only if that common current-call cost was already omitted from every action.",
+    "The p=3/5 STOP example improves J and risk but reduces mean from 1/5 to 0. It is not a success under the separate all-component mean/risk/N nondegradation rule."
+  ],
+  "remote_Git_match_independently_requeried": false,
+  "saved_scan_aggregate_checks": {
+    "STOP_or_half_or_saturation": 0,
+    "deadline": 1454,
+    "mild_self_belief_deadline": 763,
+    "rows": 5620,
+    "rows_reread_in_this_review": 0
+  },
+  "saved_terminal_case_values_independently_checked": 16,
+  "schema": "hepta.wsp.belief-stop-risk-independent-review.v1",
+  "source_pins": {
+    "BELIEF_STOP_AND_RISK_OFFSET.zh.md": {
+      "bytes": 10047,
+      "sha256": "425f24b907fffb9c255b907909e41fa24af1dcef4df339d81a07ebd1364f6075"
+    },
+    "SOURCE_SCOPE.public.json": {
+      "bytes": 1413,
+      "sha256": "88a27e26cfbf5d1494a315f8e80d6d3ed03cd44978d77032bb3c41cddb4a8648"
+    },
+    "inspect_saved_actions.py": {
+      "bytes": 5766,
+      "sha256": "48a6a2588852b9aae78d00a7575d5471ec6aa99f2b96266dfff76eb5fe5b39f3"
+    },
+    "qualify_risk_terminal.py": {
+      "bytes": 3500,
+      "sha256": "7a4478764862e826a753ed59972828a25b77bd693b4474d603c0771420111762"
+    },
+    "risk_reference_v1/RESULT.public.json": {
+      "bytes": 3506,
+      "sha256": "28a8990bfbdd3f95f3487b7751915094eddc9ada6f1d766e4c3c88ec9a1df670"
+    },
+    "risk_terminal_reference.py": {
+      "bytes": 1361,
+      "sha256": "8ea37787f5fe692e47cd12450b84a2176f681c4861c2e9318a3d59ea2319d764"
+    },
+    "run_v1/RESULT.public.json": {
+      "bytes": 4305,
+      "sha256": "de17c29c5cb163d60db44f8f02b55511490addb9ed238353cf36079b0b49a931"
+    }
+  },
+  "verdict": "mathematical statements and declared real/F64/support boundaries passed; two future-integration clarifications recommended"
+}

@@ -1,0 +1,189 @@
+{
+  "artifact_bytes": 13736,
+  "artifact_sha256": "b37c9d69ee5f46d0a844ff87b855f3561b68c81518c1f7b943a3e158c572068c",
+  "canonical_core_sha256": "9eb4268c9bf8192ae92f437b714a1ac7e33abb994787b527c434a8ebcee5618a",
+  "compilation_claims": {
+    "assembler_used": false,
+    "backend_refinement_proved": false,
+    "c_codegen_used": false,
+    "direct_machine_code": true,
+    "external_linker_used": true,
+    "fallback_used": false,
+    "foreign_buffer_entrypoints_exposed": false,
+    "llvm_codegen_used": false,
+    "llvm_ir_used": false,
+    "native_execution_qualified": false,
+    "rust_codegen_used": false,
+    "rust_reference_required": false,
+    "self_hosted": false,
+    "source_ast_required": false,
+    "standalone_core_reverified": true,
+    "whole_language_soundness_proved": false
+  },
+  "image_binding": {
+    "dynamic_binding": "NOW",
+    "entry_offset": 2824,
+    "entry_symbol": "wsp_root_terminal_control",
+    "external_semantics": "libc abort is nonreturning",
+    "final_image_sha256": "b37c9d69ee5f46d0a844ff87b855f3561b68c81518c1f7b943a3e158c572068c",
+    "linked_text_file_offset": 4128,
+    "linked_text_sha256": "4e21f0762f958c59362a0a434126cd531e613a61d04614ace65fc4263338720f",
+    "linked_text_vaddr": 4128,
+    "object_sha256": "208f0f1c7ac20cb3c212dd9bc878b4ca86c7a1b543098a73e4eddc3252727a16",
+    "relocations": [
+      {
+        "addend": -4,
+        "displacement": -2838,
+        "linked_target": 4112,
+        "offset": 2818,
+        "symbol": "abort",
+        "type": 4
+      },
+      {
+        "addend": -4,
+        "displacement": -2922,
+        "linked_target": 4128,
+        "offset": 2918,
+        "symbol": "__hia_native_fn_0",
+        "type": 4
+      }
+    ]
+  },
+  "local_source_files": 319,
+  "local_source_freeze_sha256": "886d36505379d9955ef20539c0d0751c3580994f21b0e0ec10b294a9ea8e9b5b",
+  "original_attempt_identity": {
+    "bytes": 27843,
+    "sha256": "bad1620ab0ea64ff74958467db4803a4bb7c924e144a1340da9985f4b1087fa7"
+  },
+  "schema": "hepta.wsp.root-terminal-native-build-display.v1",
+  "solver": {
+    "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+    "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3",
+    "name": "Z3",
+    "version": "4.15.4"
+  },
+  "source_profile": "Explicitly frozen local supplied-ELF checker and direct emitter; not a completed remote HIA artifact service request.",
+  "source_sha256": "2dcf15a9b4266bfac47bc577a0b3c7b45a883526210cc7175b07634401ec33a8",
+  "status": "smt_validated_not_executed",
+  "trusted_runtime_assumptions": [
+    "The caller obeys SysV AMD64, provides a live nonwrapping stack with 16 KiB available below RSP, and uses a conforming return address.",
+    "For ABI-admitted nonempty borrowed ranges the caller supplies a live initialized allocation disjoint from the active stack; mutable ranges are exclusive for the synchronous call.",
+    "The loader maps the inspected file bytes with the checked permissions and resolves the immediately bound abort slot to a nonreturning libc abort; hostile interposition is outside the contract.",
+    "The independent Python Core/x86/ELF models, canonical Core verifier and the identified Z3 implementation are trusted; their refinement to the complete hardware ISA is not kernel-proved.",
+    "Native traps are observed as nonreturning abort, with preceding caller-memory effects retained; distinct HIA trap codes are not promised by the existing native ABI.",
+    "No concurrency, signals, hardware faults, stack exhaustion, timing, side-channel or arbitrary native-caller safety claim is made."
+  ],
+  "unproved_obligations": [
+    {
+      "property": "complete_x86_hardware_refinement",
+      "reason": "The independent instruction semantics and ELF/loader model are trusted Python implementations.",
+      "status": "unproved"
+    },
+    {
+      "property": "whole_HIA_language_refinement",
+      "reason": "Only the declared finite Safe Core profile is admitted.",
+      "status": "unproved"
+    },
+    {
+      "property": "foreign_pointer_provenance_and_liveness",
+      "reason": "The synchronous caller supplies the live private allocation and stack.",
+      "status": "assumed"
+    },
+    {
+      "property": "concurrency_signals_faults_and_side_channels",
+      "reason": "These observations lie outside the sequential return/abort/byte model.",
+      "status": "unproved"
+    },
+    {
+      "property": "execution_authorization",
+      "reason": "A mathematical validation receipt does not authorize loading, execution or adoption.",
+      "status": "not_granted"
+    }
+  ],
+  "validation_claims": {
+    "acyclic_model_termination_checked": true,
+    "all_input_refinement_in_independent_model": true,
+    "core_abort_and_foreign_memory_effects_preserved": true,
+    "exact_final_image_and_relocations_bound": true,
+    "foreign_memory_access_bounds_checked": true,
+    "foreign_pointer_provenance_or_liveness_proved": false,
+    "machine_checked_isa_refinement_proved": false,
+    "python_checker_soundness_proved": false,
+    "serialized_receipt_authorizes_execution": false,
+    "sysv_saved_registers_and_stack_checked": true,
+    "timing_or_side_channels_proved": false,
+    "whole_language_soundness_proved": false
+  },
+  "validation_limits": {
+    "abi_argument_words": 6,
+    "blocks": 16,
+    "borrowed_ranges": 1,
+    "core_paths": 1024,
+    "foreign_extent": 1048576,
+    "functions": 1,
+    "machine_paths": 4096,
+    "machine_steps_across_paths": 65536,
+    "machine_text_bytes": 65536,
+    "operations": 64,
+    "stack_bytes": 16384
+  },
+  "validation_model_counts": {
+    "core_terminal_paths": 6,
+    "decoded_instructions": 455,
+    "machine_terminal_paths": 296,
+    "maximum_observed_stack_bytes": 920,
+    "symbolic_machine_steps": 8193
+  },
+  "validation_obligations": [
+    {
+      "elapsed_seconds": 0.031707370002550306,
+      "expected": "sat",
+      "name": "caller_contract_nonvacuous",
+      "query_file": "00-caller_contract_nonvacuous.smt2",
+      "query_sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+      "reason_unknown": null,
+      "result": "sat",
+      "solver_timeout_ms": 58089
+    },
+    {
+      "elapsed_seconds": 0.00021865199960302562,
+      "expected": "unsat",
+      "name": "machine_memory_access_bounds",
+      "query_file": "01-machine_memory_access_bounds.smt2",
+      "query_sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+      "reason_unknown": null,
+      "result": "unsat",
+      "solver_timeout_ms": 58048
+    },
+    {
+      "elapsed_seconds": 0.0006714179980917834,
+      "expected": "unsat",
+      "name": "sysv_stack_alignment_and_preservation",
+      "query_file": "02-sysv_stack_alignment_and_preservation.smt2",
+      "query_sha256": "01456261297c07a0f30139011922e3448c9f848ff9d67844fcabdfce317015b6",
+      "reason_unknown": null,
+      "result": "unsat",
+      "solver_timeout_ms": 58046
+    },
+    {
+      "elapsed_seconds": 0.033585631997993914,
+      "expected": "unsat",
+      "name": "all_inputs_reach_a_terminal_model_outcome",
+      "query_file": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+      "query_sha256": "662330e97ca4bc6f1c6be9d485fdf79e43fa5bd9a77b6ee520f25c1514af846e",
+      "reason_unknown": null,
+      "result": "unsat",
+      "solver_timeout_ms": 57936
+    },
+    {
+      "elapsed_seconds": 0.2147607959996094,
+      "expected": "unsat",
+      "name": "core_to_final_image_return_abort_and_caller_bytes",
+      "query_file": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+      "query_sha256": "d8b42e801be8242368de103515b19755469438ea98146867861b830e06f2ce1c",
+      "reason_unknown": null,
+      "result": "unsat",
+      "solver_timeout_ms": 57770
+    }
+  ]
+}

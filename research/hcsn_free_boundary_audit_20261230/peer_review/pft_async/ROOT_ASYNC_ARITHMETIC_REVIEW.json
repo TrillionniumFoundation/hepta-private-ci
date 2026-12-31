@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.hcsn.async.root-arithmetic-review.v1",
+  "source_commit": "2da669945b4c58f18825242166d84dc0fb23ea94",
+  "utc_completed": "2026-12-31T09:29:19.699949+00:00",
+  "source_sha256": "1ae078f202fde39d11363bdd0b73874cbce314ed66dc0d71625cfa554706b5e8",
+  "input_identities": {
+    "CORE_TRAJECTORY.json": {
+      "bytes": 348819,
+      "sha256": "c06cab8bd9b0c4be1bdaa74f984ead2a74cce267e57deb212498c8b328837d4c"
+    },
+    "HCSN_PUBLIC_RESULTS.json": {
+      "bytes": 46336,
+      "sha256": "ea2bfffbfc447067300b76f2088369938fc260751bb8746863edbd8756567ca5"
+    },
+    "DESIGN.json": {
+      "bytes": 6214,
+      "sha256": "1c80b68c78dfb54f61999145d2a0f0b5628d274101d30935ad8e0c5f316e8ff7"
+    },
+    "TARGETS_ORIGINAL.json": {
+      "bytes": 3439,
+      "sha256": "eea5e5c13e87d747af4d698e2242011da357cd2526b4afdca002fbd4bf34e405"
+    }
+  },
+  "passed_groups": [
+    "frozen source, all 49 coefficients, target and context",
+    "all 27 states and 29 complete interval replies",
+    "exact center self-map admission",
+    "all 26 stale updates, intervals, rounding, unchanged coordinates and messages",
+    "both exact termination diagnostics, including failed first epoch",
+    "logical byte accounting and single-process scope"
+  ],
+  "passed_group_count": 6,
+  "all_passed": true,
+  "events_checked": 26,
+  "stored_states_checked": 27,
+  "observations_checked": 29,
+  "intervals_checked": 203,
+  "independent_physical_graph_calls": 0,
+  "new_solver_calls": 0,
+  "new_cloud_runs": 0,
+  "numeric_library_imports": 0,
+  "maximum_coordinate_error": {
+    "fraction": [
+      "920457850196158310522564496806241614876951410721140329639753433888914829217897722542324903208858434707367085495908371795350968223117903583134198111826944940123108625121712891819146232458475550670366106275270077",
+      "539198933343012795893340301740392613472742888450811449622072204984320000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "float_for_display": 1.7070839596980558e-15
+  },
+  "center_admission_upper": {
+    "fraction": [
+      "673993719135394633713189398044448147491885659589655750181184524138634936707556445715362308644134964704051864384178230156418157331849153549536139998705673932419099397408935738454691534265538091724916866082887468579957577",
+      "539198933343012795893340301740392613472742888450811449622072204984320000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "float_for_display": 0.0000012499908242708482
+  },
+  "epoch_bounds": [
+    {
+      "committed": 13,
+      "posterior": {
+        "fraction": [
+          "88228090325868131626337322562670279077184841601756919344162243567192311370257230744121063870858228842434134817542991302013411",
+          "188719626670054478562669105609137414715460010957784007367725271744512000000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "float_for_display": 4.675088218573078e-10
+      },
+      "prior": {
+        "fraction": [
+          "1500000007",
+          "700000000000000"
+        ],
+        "float_for_display": 0.000002142857152857143
+      },
+      "passes": false
+    },
+    {
+      "committed": 26,
+      "posterior": {
+        "fraction": [
+          "4153546810063448826022652258508529263175139603391720751082353782694142733454168156409678994072823724370932998618743419661",
+          "188719626670054478562669105609137414715460010957784007367725271744512000000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "float_for_display": 2.2009087678650662e-14
+      },
+      "prior": {
+        "fraction": [
+          "4500000091",
+          "7000000000000000"
+        ],
+        "float_for_display": 6.428571558571428e-7
+      },
+      "passes": true
+    }
+  ],
+  "logical_encoded_bytes": 171103,
+  "physical_network_measured": false,
+  "assumptions": [
+    "Saved function intervals enclose the original graph; this review does not reevaluate them.",
+    "Historical whole-box q bound and the declared mpmath displayed-bound guard are accepted conditionally.",
+    "Only clean_d2 in the fixed seven-coordinate box is covered."
+  ],
+  "wall_seconds": 0.07880752100027166,
+  "cpu_seconds": 0.078804125
+}

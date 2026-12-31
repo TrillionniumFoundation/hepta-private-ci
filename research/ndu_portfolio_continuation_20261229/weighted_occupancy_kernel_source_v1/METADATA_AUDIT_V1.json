@@ -1,0 +1,179 @@
+{
+  "schema": "hepta.occupancy.source-metadata-audit.v1",
+  "mode": "text, identity and diff metadata only; no source execution or AST",
+  "checks": [
+    {
+      "check": "git source before/lib.rs",
+      "pass": true
+    },
+    {
+      "check": "git source before/research_moment_graph.rs",
+      "pass": true
+    },
+    {
+      "check": "git source basis/research_moment_history_types.rs",
+      "pass": true
+    },
+    {
+      "check": "git source basis/research_moment_graph_input.rs",
+      "pass": true
+    },
+    {
+      "check": "git source basis/work_control.rs",
+      "pass": true
+    },
+    {
+      "check": "git source basis/moment_ndu.rs",
+      "pass": true
+    },
+    {
+      "check": "git source basis/stochastic_finite_ndu.rs",
+      "pass": true
+    },
+    {
+      "check": "git source basis/types_digest.rs",
+      "pass": true
+    },
+    {
+      "check": "git source basis/neuron_cell_types.rs",
+      "pass": true
+    },
+    {
+      "check": "git source basis/neuron_cell_kernel.rs",
+      "pass": true
+    },
+    {
+      "check": "git source basis/neuron_inference_control.rs",
+      "pass": true
+    },
+    {
+      "check": "git source basis/neuron_Cargo.toml",
+      "pass": true
+    },
+    {
+      "check": "git source basis/Cargo.toml",
+      "pass": true
+    },
+    {
+      "check": "git source basis/BUILD.bazel",
+      "pass": true
+    },
+    {
+      "check": "exact authored after/lib.rs",
+      "pass": true
+    },
+    {
+      "check": "exact authored after/research_moment_graph.rs",
+      "pass": true
+    },
+    {
+      "check": "exact authored after/research_weighted_occupancy.rs",
+      "pass": true
+    },
+    {
+      "check": "exact authored after/research_weighted_occupancy_core.rs",
+      "pass": true
+    },
+    {
+      "check": "exact authored after/research_weighted_occupancy_binding.rs",
+      "pass": true
+    },
+    {
+      "check": "exact authored after/research_weighted_occupancy_tests.rs",
+      "pass": true
+    },
+    {
+      "check": "immutable basis basis/WEIGHTED_OCCUPANCY_CONTRACT_V1.json",
+      "pass": true
+    },
+    {
+      "check": "immutable basis basis/WEIGHTED_OCCUPANCY_NDU_V2.md",
+      "pass": true
+    },
+    {
+      "check": "immutable basis basis/AGENTS.md",
+      "pass": true
+    },
+    {
+      "check": "patch nonempty lib.rs",
+      "pass": true
+    },
+    {
+      "check": "patch nonempty research_moment_graph.rs",
+      "pass": true
+    },
+    {
+      "check": "patch nonempty research_weighted_occupancy.rs",
+      "pass": true
+    },
+    {
+      "check": "patch nonempty research_weighted_occupancy_binding.rs",
+      "pass": true
+    },
+    {
+      "check": "patch nonempty research_weighted_occupancy_core.rs",
+      "pass": true
+    },
+    {
+      "check": "patch nonempty research_weighted_occupancy_tests.rs",
+      "pass": true
+    },
+    {
+      "check": "four new modules",
+      "pass": true
+    },
+    {
+      "check": "logic group under500 after/research_weighted_occupancy.rs",
+      "pass": true
+    },
+    {
+      "check": "logic group under500 after/research_weighted_occupancy_binding.rs",
+      "pass": true
+    },
+    {
+      "check": "logic group under500 after/research_weighted_occupancy_core.rs",
+      "pass": true
+    },
+    {
+      "check": "logic group under500 after/research_weighted_occupancy_tests.rs",
+      "pass": true
+    },
+    {
+      "check": "ten frozen test names",
+      "pass": true
+    },
+    {
+      "check": "scope finite plan count",
+      "pass": true
+    },
+    {
+      "check": "evaluation finite plan count",
+      "pass": true
+    },
+    {
+      "check": "all source-only actual counters zero",
+      "pass": true
+    },
+    {
+      "check": "authored delta under800",
+      "pass": true
+    },
+    {
+      "check": "no removed existing lines",
+      "pass": true
+    },
+    {
+      "check": "private module wiring",
+      "pass": true
+    }
+  ],
+  "passed": 41,
+  "failed": 0,
+  "authored_delta": {
+    "added": 785,
+    "removed": 0
+  },
+  "new_test_markers": 10,
+  "scope_calls_planned": 31,
+  "evaluate_calls_planned": 27
+}

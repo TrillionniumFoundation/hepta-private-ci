@@ -1,0 +1,217 @@
+"""Bounded B01 evidence inventory; no Tensor loading or scientific replay."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import time
+from volume_stream import LogicalBudget, stream_archive
+
+ARTIFACT_CAP = 4 * 1024 * 1024
+TOTAL_CAP = 96 * 1024 * 1024
+RESERVED_OUTPUT_COUNT = 2
+RESERVED_MAXIMUM_BYTES = RESERVED_OUTPUT_COUNT * ARTIFACT_CAP
+USER_TOTAL_CAP = TOTAL_CAP - RESERVED_MAXIMUM_BYTES
+MEMBER_CAP = ARTIFACT_CAP
+FRAGMENT_BYTES = ARTIFACT_CAP - 4096
+PUBLIC_VOLUME_COUNT, PRIVATE_VOLUME_COUNT = 4, 24
+USER_FILE_COUNT = 29
+PUBLIC_NAMES = ("QUALIFICATION.json", "EVENTS.jsonl", "child.stdout.log",
+    "child.stderr.log", "resume_child/QUALIFICATION.json",
+    "resume_child/RESUME_RESULT.json", "resume_child/EVENTS.jsonl")
+
+
+def identity(raw):
+    return dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+
+
+def safe_relative(name):
+    value = Path(name)
+    if not name or value.is_absolute() or ".." in value.parts or str(value) != name:
+        raise ValueError("canonical relative artifact name")
+    return value
+
+
+def file_identity(path, maximum=MEMBER_CAP):
+    path = Path(path)
+    if path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1:
+        raise ValueError("unique regular bounded file: "+str(path))
+    before = path.stat()
+    if not 0 <= before.st_size <= maximum:
+        raise ValueError("file byte cap: "+str(path))
+    digest, size = hashlib.sha256(), 0
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024*1024), b""):
+            digest.update(block)
+            size += len(block)
+    after = path.stat()
+    if size != before.st_size or (after.st_size, after.st_mtime_ns, after.st_ino) != (
+            before.st_size, before.st_mtime_ns, before.st_ino):
+        raise ValueError("file changed during bounded read")
+    return dict(bytes=size, sha256=digest.hexdigest())
+
+
+def read_exact(path, expected, maximum=ARTIFACT_CAP):
+    if (type(expected) is not dict or set(expected) != {"bytes", "sha256"}
+            or type(expected["bytes"]) is not int or not 0 <= expected["bytes"] <= maximum):
+        raise ValueError("exact bounded identity")
+    if file_identity(path, maximum) != expected:
+        raise ValueError("exact source/input identity: "+str(path))
+    raw = Path(path).read_bytes()
+    if identity(raw) != expected:
+        raise ValueError("identity changed while copying")
+    return raw
+
+
+def write(path, raw):
+    path = Path(path)
+    if len(raw) > ARTIFACT_CAP:
+        raise ValueError("physical file cap before creation")
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with path.open("xb") as stream:
+        os.chmod(path, 0o600)
+        if stream.write(raw) != len(raw):
+            raise OSError("short artifact write")
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def document(path, value):
+    write(path, (json.dumps(value, sort_keys=True, indent=2, allow_nan=False)+"\n").encode())
+
+
+def collect_results(results):
+    public, private, errors = {}, dict(evidence={}, unlisted={}), []
+    if not results.exists():
+        return public, private, [dict(path="results", reason="scientific output absent")]
+    if results.is_symlink() or not results.is_dir():
+        raise ValueError("owned scientific results directory")
+    count = 0
+    for current, folders, names in os.walk(results, followlinks=False):
+        directory = Path(current)
+        depth = len(directory.relative_to(results).parts)
+        for name in list(folders):
+            path = directory/name
+            if path.is_symlink() or depth >= 10:
+                folders.remove(name)
+                errors.append(dict(path=path.relative_to(results).as_posix(),
+                    reason="symlink or excessive depth; original retained without following"))
+        for name in sorted(names):
+            count += 1
+            if count > 256:
+                raise ValueError("bounded scientific file inventory")
+            path = directory/name
+            relative = path.relative_to(results).as_posix()
+            safe_relative(relative)
+            if path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1:
+                errors.append(dict(path=relative, reason="nonunique regular original retained"))
+                continue
+            if relative in PUBLIC_NAMES:
+                public["results/"+relative] = path
+            elif relative.startswith(("private/", "resume_child/private/")):
+                private["evidence"][relative] = path
+            else:
+                private["unlisted"][relative] = path
+                errors.append(dict(path=relative, reason="unlisted original packaged privately"))
+    return public, private, errors
+
+
+def verify_evidence_links(results, parent_report, child_report):
+    """Verify byte identities only; never deserialize a Tensor or checkpoint."""
+    rows = []
+    for prefix, report in (("", parent_report), ("resume_child/", child_report)):
+        if type(report) is not dict or type(report.get("evidence")) is not dict:
+            raise ValueError("normal evidence report is required")
+        artifacts = report["evidence"]["artifacts"]
+        if type(artifacts) is not list or len(artifacts) > 256:
+            raise ValueError("bounded evidence identity list")
+        seen = set()
+        for row in artifacts:
+            name = row["path"]
+            safe_relative(name)
+            if name in seen:
+                raise ValueError("duplicate evidence identity")
+            seen.add(name)
+            expected = {key:row[key] for key in ("bytes", "sha256")}
+            observed = file_identity(results/prefix/name)
+            if observed != expected:
+                raise ValueError("recorded evidence differs from actual file")
+            rows.append(dict(path=prefix+name, **observed))
+    return rows
+
+
+def make_archives(work, public, private, inputs, scientific_passed, transport_passed,
+                  host_phases, transport_started):
+    began = time.monotonic()
+    artifacts = work/"artifacts"
+    budget = LogicalBudget()
+    artifacts.mkdir(mode=0o700, exist_ok=False)
+    private_members = {"results/"+name: path for values in private.values() for name, path in values.items()}
+    private_members.update({"inputs/"+name: path for name, path in inputs.items()})
+    specs = (
+        ("public", "training_public_results.zip", public, False, PUBLIC_VOLUME_COUNT),
+        ("private", "training_private_results.zip", private_members, True, PRIVATE_VOLUME_COUNT))
+    records, errors = {}, []
+    for group, filename, members, is_private, volume_count in specs:
+        row = stream_archive(artifacts, "training_"+group, volume_count, members, budget)
+        row["is_private"] = is_private
+        records[group] = row
+        errors.extend(dict(group=group, **error) for error in row["errors"])
+        if not row["archive_complete"] or not row["every_member_verified"] or not row["delivery"]["reassembly_verified"]:
+            errors.append(dict(group=group, scope="delivery", message="incomplete logical archive; originals retained"))
+    delivered = []
+    for path in sorted(artifacts.iterdir()):
+        try:
+            delivered.append(dict(file=path.name, **file_identity(path, ARTIFACT_CAP)))
+        except BaseException as error:
+            errors.append(dict(scope="delivery_file", path=path.name,
+                type=type(error).__name__, message=str(error)[:1024]))
+    complete = len(delivered) == PUBLIC_VOLUME_COUNT + PRIVATE_VOLUME_COUNT and not errors
+    payload_bytes = sum(row["bytes"] for row in delivered)
+    manifest = dict(schema="hepta.direct-stem-compatibility-artifact-manifest.v1", passed=False,
+        scientific_stage_passed=scientific_passed, transport_invariants_passed=transport_passed,
+        archive_collection_complete=complete, archive_errors=errors, archives=records,
+        logical_archive_identities={key: row["logical_archive_identity"] for key, row in records.items()},
+        original_full_zip_materialized=False, original_member_files_retained=True,
+        inherited_volume_prefix_is_transport_metadata_not_a_training_claim=True,
+        analytic_smoke_qualification=True, historical_execution_claim=False,
+        declared_optimizer_steps=0, declared_backward_calls=0, declared_native_numeric_calls=0,
+        logical_stream_budget_bytes=budget.maximum, logical_stream_bytes=budget.used,
+        manifest_reserved_bytes=ARTIFACT_CAP, per_volume_reserved_overhead_bytes=4096,
+        private_evidence_names=sorted(private["evidence"]),
+        private_unlisted_names=sorted(private["unlisted"]), private_input_names=sorted(inputs),
+        private_tensor_deserialization_performed=False,
+        public_has_private_tensor_or_raw_payload=False, all_available_failure_files_retained_in_original_tree=True,
+        available_files_delivery_complete=complete,
+        fixed_public_volumes=PUBLIC_VOLUME_COUNT, fixed_private_volumes=PRIVATE_VOLUME_COUNT,
+        declared_user_regular_files=USER_FILE_COUNT, reserved_provider_outputs=RESERVED_OUTPUT_COUNT,
+        fragment_bytes=FRAGMENT_BYTES, single_file_cap_bytes=ARTIFACT_CAP,
+        inclusive_total_cap_bytes=TOTAL_CAP, user_total_cap_bytes=USER_TOTAL_CAP,
+        reserved_provider_maximum_bytes=RESERVED_MAXIMUM_BYTES,
+        reserved_provider_actual_bytes=None, reserved_provider_sizes_are_not_observed_by_this_wrapper=True,
+        artifact_files=delivered, artifact_payload_bytes=payload_bytes, manifest_bytes=0,
+        actual_user_delivery_bytes=0, total_with_reserved_upper_bound_bytes=RESERVED_MAXIMUM_BYTES,
+        delivery_caps_satisfied=False, no_second_job_or_profile_limit_bypass=True,
+        whole_scientific_tree_quiescent_before_io=True, scientific_retry_performed=False,
+        host_phases=dict(host_phases, archive_before_manifest_seconds=time.monotonic()-began),
+        driver_seconds_before_manifest=time.monotonic()-transport_started,
+        includes_empty_volume_bytes=True, thin_entry_and_final_manifest_time_require_external_receipt=True)
+    for _ in range(16):
+        raw = (json.dumps(manifest, sort_keys=True, indent=2, allow_nan=False)+"\n").encode()
+        size = len(raw)
+        cap = (complete and len(delivered)+1 == USER_FILE_COUNT and USER_FILE_COUNT <= 30
+            and size <= ARTIFACT_CAP and payload_bytes+size <= USER_TOTAL_CAP
+            and payload_bytes+size+RESERVED_MAXIMUM_BYTES <= TOTAL_CAP)
+        revised = dict(manifest, manifest_bytes=size, actual_user_delivery_bytes=payload_bytes+size,
+            total_with_reserved_upper_bound_bytes=payload_bytes+size+RESERVED_MAXIMUM_BYTES,
+            delivery_caps_satisfied=cap, passed=scientific_passed and transport_passed and cap)
+        if revised == manifest:
+            break
+        manifest = revised
+    else:
+        raise ValueError("inclusive manifest accounting failed to converge")
+    write(artifacts/"direct_stem_artifact_manifest.json", raw)
+    actual = list(artifacts.iterdir())
+    if (len(actual) != len(delivered)+1 or sum(p.stat().st_size for p in actual) != manifest["actual_user_delivery_bytes"]
+            or (artifacts/"direct_stem_artifact_manifest.json").stat().st_size != manifest["manifest_bytes"]):
+        raise ValueError("inclusive final directory accounting")
+    return manifest

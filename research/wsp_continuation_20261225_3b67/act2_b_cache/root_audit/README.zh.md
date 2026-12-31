@@ -1,0 +1,9 @@
+# ACT2 B缓存：另一份实现的保存记录复核
+
+唯一正式作业1a2af589431-d253-2a042可信成功；VERIFY.v2.py的SHA为e76b5ecc6c6e552c63ada4c0decfb0014fe6ae432d15b086bce7e32e8f5cfcff。79项索引原件与归档相同，355个ZIP成员CRC、216实际profile行、864捕获链接、888四路投影、39journal调用及数据库成本均通过；完整9988B适配器逆恢复与整块v2身份成立。
+
+三profile仍为ACCEPT/REJECT/ACCEPT，stage仅因PRICE输入上ACT2 logits字节变化拒绝；ACT40正确20、覆盖40、成本1/2均未改善。该PRICE门不是完整PRICE预测质量。
+
+本核验器使用stdlib读取既有记录，没有执行模型、RN参考、Core、native、v2或训练。wall0.08484083996154368秒，CPU0.07158028秒；全部原件前后身份相同。独立性在于另写记录审计和质量重数，不表示拥有另一组独立样本或原生后端。
+
+原prepared v1在首次执行前经静审修正数据库WAL打开方式、推荐枚举名和ACT2标签来源；详见PEER_REVIEW.zh.md与SOURCE.v1_to_v2.diff。PROTOCOL.public.json只是去路径后的非可执行投影；原执行协议SHA c7e3b554e99f787c88daed1812ad7b3e8678126eacac07738d58e2b5c7cae0d1保留。所有科学结果按原字发布，未经JS数值重序列化。

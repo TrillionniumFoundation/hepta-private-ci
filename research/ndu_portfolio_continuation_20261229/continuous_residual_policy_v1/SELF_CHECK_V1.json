@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.continuous-residual-policy-author-self-check.v1",
+  "independent_review": false,
+  "status": "AUTHOR_SOURCE_REVIEWED_PEER_PENDING",
+  "checks": [
+    "Same finite controlled generator and value box as accepted continuous theorem.",
+    "Forced contraction compares same operator or same fixed feedback only.",
+    "Critic and actor residuals share one frozen curve and one complete feedback.",
+    "Generator discrepancy includes all actions; postselection needs a common event.",
+    "Finite-horizon error has two critic/model terms and one actor gap.",
+    "Stationary fixed point follows semigroup contraction on a complete invariant box.",
+    "Exact greedy policy improvement uses comparison of a constant subsolution.",
+    "Nonterminal exact policy iteration has a strict component increase and cannot cycle among finite tables.",
+    "Numerical residual bounds do not inherit exact finite termination.",
+    "Acceptance compares bounds for the same actual old/new task and policies.",
+    "Generator-weight changes require a common augmented system or model-error mapping.",
+    "Encoder errors and critic model errors must not be double counted."
+  ],
+  "unknown_actual_quantities": [
+    "natural uniform conditional rates",
+    "full physical failure/edit prices",
+    "actual all-time residual envelopes",
+    "full-state neural optimality"
+  ],
+  "candidate_imports": 0,
+  "scientific_executions": 0,
+  "algorithm_implemented": false
+}

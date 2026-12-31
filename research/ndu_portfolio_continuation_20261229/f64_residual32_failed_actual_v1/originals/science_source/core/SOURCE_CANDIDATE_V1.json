@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.f64-moment-residual.source-candidate.v1",
+  "status": "SOURCE_ONLY_INDEPENDENT_REVIEW_REQUIRED",
+  "logical_root": "/workspace/scratch/ca8ebade3ce1/general_source_revisions/f64_moment_residual_source_v1",
+  "materialized_tree_observed": false,
+  "freeze": {
+    "path": "SOURCE_FREEZE_V1.json",
+    "bytes": 5946,
+    "sha256": "37be2d0585d3f17b0a5b304786f5c6e041ea6fc395dbbca4dc3901d7bed1cb1f",
+    "lines": 214
+  },
+  "locations": {
+    "path": "SOURCE_LOCATIONS_V1.json",
+    "bytes": 6868,
+    "sha256": "479a6857c6626f8cf971e303f61e1dd07c2d6b9a52d1f9b59e9a6e8604fbaa35",
+    "lines": 148
+  },
+  "API": "f64_moment_residual_v1.enclose_residual",
+  "fixture": "fixtures/fixed_cases.py",
+  "method": "METHOD_AND_BOUNDS_V1_ZH.md",
+  "protocol": "PRE_RUN_PROTOCOL_V1_ZH.md",
+  "wire_contract": "API_AND_WIRE_V1_ZH.md",
+  "fixed_plan": "FIXED_QUALIFICATION_PLAN_V1.json",
+  "payload_count": 19,
+  "total_files": 23,
+  "source_groups": [
+    {
+      "name": "g1_arithmetic_contract",
+      "lines": 257
+    },
+    {
+      "name": "g2_words_transcendentals",
+      "lines": 148
+    },
+    {
+      "name": "g3_residual_wire",
+      "lines": 187
+    },
+    {
+      "name": "g4_fixed_fixture",
+      "lines": 121
+    },
+    {
+      "name": "g5_native_basis",
+      "lines": 356
+    },
+    {
+      "name": "g6_proof_api_protocol_anchors",
+      "lines": 464
+    },
+    {
+      "name": "g7_scope_dependencies",
+      "lines": 307
+    },
+    {
+      "name": "g8_fixed_plan_history",
+      "lines": 234
+    }
+  ],
+  "planned_calls": {
+    "positive": 10,
+    "rejection": 22,
+    "total": 32,
+    "per_case": 1,
+    "native_solver": 0,
+    "neural": 0,
+    "extra_root_solver": 0
+  },
+  "core_limits": {
+    "atoms": 4,
+    "total_count": 1000000000,
+    "normalized_integer_bits": 524288,
+    "raw_integer_bits": 1048576,
+    "operations": 4096,
+    "cooperative_call_ns": 5000000000,
+    "success_paper_operations_upper": 1274,
+    "total_attempts_including_first_over": 131104,
+    "math_wire_max_bytes": 2621773,
+    "math_wire_hard_cap": 3145728,
+    "source_words_max_bytes": 118
+  },
+  "actual": {
+    "AST": 0,
+    "imports": 0,
+    "fixtures": 0,
+    "scientific_calls": 0,
+    "provider": 0,
+    "git_ref_updates": 0
+  },
+  "gate": "ROOT independent proof/source review, then separately frozen qualification/transport and Runtime-only concrete RUN; no authorization to execute now",
+  "native_source_or_old_result_mutations": 0,
+  "execution_authority": "DENY_ALL"
+}

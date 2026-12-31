@@ -318,13 +318,22 @@ fn incomplete_microbatch_cannot_publish_any_state() {
 
 struct UncertainOwner {
     inner: CellPartitionOwnerV1,
+    uncertain: bool,
 }
 
 impl CellStateOwnerV1 for UncertainOwner {
+    fn require_writable(&self, scope: &CellScopeV1) -> Result<(), CellExecutionError> {
+        if self.uncertain {
+            return Err(CellExecutionError::CommitUncertain);
+        }
+        self.inner.require_writable(scope)
+    }
+
     fn admit_inference(
         &mut self,
         admission: CellInferenceAdmissionV1,
     ) -> Result<(), CellExecutionError> {
+        self.require_writable(&admission.snapshot.scope)?;
         self.inner.admit_inference(admission)
     }
     fn record_host_queue_age(
@@ -334,6 +343,7 @@ impl CellStateOwnerV1 for UncertainOwner {
         request_digest: Digest32,
         host_queue_age_micros: u64,
     ) -> Result<(), CellExecutionError> {
+        self.require_writable(scope)?;
         self.inner
             .record_host_queue_age(scope, operation_id, request_digest, host_queue_age_micros)
     }
@@ -359,7 +369,9 @@ impl CellStateOwnerV1 for UncertainOwner {
         proposal: CellStateProposalV1,
         now_micros: u64,
     ) -> Result<CellDecisionReceiptV1, CellExecutionError> {
+        self.require_writable(&proposal.snapshot.scope)?;
         self.inner.commit(proposal, now_micros)?;
+        self.uncertain = true;
         Err(CellExecutionError::CommitUncertain)
     }
     fn reconcile(
@@ -376,6 +388,7 @@ impl CellStateOwnerV1 for UncertainOwner {
 fn uncertain_commit_reconciles_exact_persisted_decision_without_new_inference() {
     let mut owner = UncertainOwner {
         inner: owner(&["run1"]),
+        uncertain: false,
     };
     let proposed = proposal(&mut owner, input("run1"));
     let expected = proposed.receipt().clone();
@@ -383,6 +396,10 @@ fn uncertain_commit_reconciles_exact_persisted_decision_without_new_inference() 
         commit_cell_step(&mut owner, proposed, /*now_micros*/ 13),
         Err(CellExecutionError::CommitUncertain)
     ));
+    assert_eq!(
+        owner.require_writable(&scope("run1")),
+        Err(CellExecutionError::CommitUncertain)
+    );
     assert_eq!(
         checked(owner.reconcile(
             &expected.scope,

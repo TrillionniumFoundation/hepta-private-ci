@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-c",
+      "import hashlib,json,os,pathlib,runpy,sys,time\nC=pathlib.Path(\"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229\");B=C/\"rust_progress_tail_ndu_candidate_v1\";D=B/\"science_driver_v1\";R=B/\"science_route_v1\"\ndef ident(p):\n b=p.read_bytes();return {\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()}\npins={\"SCIENCE_PIPELINE.py\":(7410,\"2344cd8b3dcaeb70dff2fdca2a8a22904ce5d12355677d3ba480a2fc8b6cdf58\"),\"RUN_STAGE.py\":(5206,\"3e49355845d2e130dc45da21dd9dfff465563331cd5f565cb9cd60f3a4109cdb\"),\"RUN_PAYLOAD.json\":(14541,\"88ddd26a73bbada56fcf2369da7619030f4f8f36701e504fe08415e640047628\"),\"RUNNER_FREEZE.json\":(4896,\"b68d3039458b1e3633ee8db38bfbbdf2a5444935034dcacbb603e1f88813030b\"),\"ROOT_SCIENCE_RUNNER_REVIEW_V1.json\":(2137,\"7ee7b258d34ed3ee3c0a47ace1932035cdaf53cf35bc17f99f1e3521dd5490f0\")}\nfor n,(size,sha) in pins.items():assert ident(D/n)=={\"bytes\":size,\"sha256\":sha},n\nassert ident(R/\"PROFILE_COMPATIBILITY.json\")=={\"bytes\":1745,\"sha256\":\"5954355e5c15ca5fb73cdf897f6d8657681376eddfc5abc5ec333d3cc13dc421\"}\nassert ident(R/\"EVALUATE_STDOUT.json\")=={\"bytes\":926,\"sha256\":\"a88c822060d892321a9152381e406e2b00e02f9b2202b2fed41a2029bceb752c\"}\nev=json.loads((R/\"EVALUATE_STDOUT.json\").read_bytes());assert ev[\"ok\"]\ncandidates=ev[\"result\"][\"candidates\"];assert len(candidates)==3 and all(x[\"provider\"]==\"kaggle\" and x[\"ready\"] is False for x in candidates)\navailable=sorted(os.sched_getaffinity(0));load=os.getloadavg();mem=int(next(x.split()[1] for x in pathlib.Path(\"/proc/meminfo\").read_text().splitlines() if x.startswith(\"MemAvailable:\")))*1024\nassert available and mem>=1073741824 and load[0]<len(available),\"current ROG resources not admitted\"\nroute={\"schema\":\"hepta.progress-tail-native-route-conclusion.v1\",\"selected\":\"isolated_rog\",\"binary_bytes\":23773000,\"binary_sha256\":\"cd732feaf4d8dc832e2da074b73c6af3ab1149eabea8a23882e2dfc8e47768c4\",\"colab\":\"installed formal private input file/total caps do not admit the exact ELF; no submitted/denied plan claimed\",\"kaggle_evaluation\":{\"path\":str(R/\"EVALUATE_STDOUT.json\"),**ident(R/\"EVALUATE_STDOUT.json\"),\"candidates\":candidates},\"root_scientific_approval\":{\"path\":str(D/\"ROOT_SCIENCE_RUNNER_REVIEW_V1.json\"),**ident(D/\"ROOT_SCIENCE_RUNNER_REVIEW_V1.json\")},\"resource_admission\":{\"affinity_available_count\":len(available),\"loadavg\":list(load),\"memory_available_bytes\":mem},\"declared_science\":{\"whole_tree_seconds\":240,\"cpu_affinity_count\":1,\"per_process_as_bytes\":536870912},\"observed_at_unix\":time.time()}\nwith (R/\"ROUTE_CONCLUSION.json\").open(\"x\") as f:json.dump(route,f,indent=2);f.write(\"\\n\")\nwith (D/\"ACTUAL_INVOCATION_V1.json\").open(\"x\") as f:json.dump({\"entry\":str(D/\"SCIENCE_PIPELINE.py\"),\"stdin_payload\":str(D/\"RUN_PAYLOAD.json\"),\"pins\":{n:{\"bytes\":v[0],\"sha256\":v[1]} for n,v in pins.items()},\"h_process\":{\"cpu_quota_percent\":100,\"memory_max_bytes\":536870912,\"timeout_seconds\":330},\"one_scientific_attempt\":True,\"cargo_or_tests\":False},f,indent=2);f.write(\"\\n\")\nwith (D/\"RUN_PAYLOAD.json\").open() as stream:\n sys.stdin=stream\n runpy.run_path(str(D/\"SCIENCE_PIPELINE.py\"),run_name=\"__main__\")\n"
+    ],
+    "created_unix_ms": 1798569487615,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2c3186cff-49c7-18f40",
+    "idempotency_key": "ndu-progress-tail-native-science-v1-20261229",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c3186cff-49c7-18f40",
+    "request_digest": "5f87b8ec7625f0f31ee7d87cdb447044d87e69bc0641ce0d8454fd5792b11cb8",
+    "request_fingerprint": 6883673881193083000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2c3186cff-49c7-18f40"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2c3186cff-49c7-18f40"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

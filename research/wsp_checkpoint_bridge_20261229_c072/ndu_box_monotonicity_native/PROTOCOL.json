@@ -1,0 +1,179 @@
+{
+  "abi": {
+    "argument_order": [
+      "n",
+      "b",
+      "d",
+      "M",
+      "delta"
+    ],
+    "arguments": [
+      "u64",
+      "u64",
+      "u64",
+      "u64",
+      "u64"
+    ],
+    "export_count": 1,
+    "pointer_or_memory_arguments": false,
+    "result": "u64",
+    "symbol": "ndu_box_monotonicity"
+  },
+  "accept_expression": "status == 1; never bool(status)",
+  "automatic_retries": 0,
+  "backend_identity_rechecked_when_emit_is_approved": true,
+  "backend_implementation_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+  "case_commitments": {
+    "case_counts": {
+      "boundary_cartesian": 6048,
+      "exact_equality_rational_rescaling": 51,
+      "fixed_seed_interior": 2048,
+      "invalid_native_domain": 15,
+      "named_beta_above_equal": 1,
+      "named_beta_below_equal": 1,
+      "named_box_above_equal": 1,
+      "named_box_below_equal": 1,
+      "named_conservative_beta_upper_box_20": 1,
+      "named_conservative_beta_upper_box_21": 1,
+      "named_delta_above_equal": 1,
+      "named_delta_below_equal": 1,
+      "named_exact_equal": 1,
+      "named_largest_denominator": 1,
+      "named_mathematical_counterexample_box_32": 1,
+      "named_old_sufficient_box_10": 1,
+      "named_sharp_box_20": 1,
+      "named_sharp_box_21": 1,
+      "named_sharp_box_22": 1,
+      "named_single_atom": 1,
+      "named_zero_beta": 1,
+      "named_zero_box": 1,
+      "small_cartesian": 1200
+    },
+    "case_stream_sha256": "1c88920faabcbda41218a7feedde626dccc6abbcf34399e23870883aa9c2e8f2",
+    "host_rejection_cases": 32,
+    "native_case_count": 9380
+  },
+  "case_labels_are_not_new_model_observations": true,
+  "checked_u64_only": true,
+  "claims_excluded": [
+    "actual model continuation values in the box",
+    "actual uniform probabilities",
+    "coverage of stored floating beta by b/d",
+    "h inverse monotonicity from model parameters",
+    "parameter-dependent laws preserve joint concavity",
+    "actual NDU or financial return improvement",
+    "arbitrary nonuniform law",
+    "whole-language or machine-refinement proof",
+    "MCP route integration",
+    "production or Runtime CI changes"
+  ],
+  "compiler_checkout_commit": "62649f3b05e84ef1309837de52958ca6df8fb923",
+  "compiler_module_sha256": {
+    "hepta/hia_agent_assembly.py": "2c7c2a62ec3a118f7118bc586adc6dd53ce38c9a51f7997548a0f887c9b6f2a7",
+    "hepta/hia_program_native.py": "6af8724c9127b1357ec1d3906f5d5e0a732736fb8f5361b0237c82612dfc592c"
+  },
+  "compiler_repository": "TrillionniumFoundation/Hepta",
+  "exact_equality_fixture": {
+    "M": 3,
+    "b": 5,
+    "d": 6,
+    "delta": 4,
+    "left": 900,
+    "n": 2,
+    "rescaling_k": [
+      1,
+      51
+    ],
+    "right": 900
+  },
+  "execution_attempts": 1,
+  "failure_policy": "On first mismatch or identity/compile/runtime failure stop; retain original failure, completed observations and partial artifacts. No source/corpus tuning or overwrite/retry within this protocol.",
+  "host_rejection_controls": "32 attempted transports: negative, 2^64, bool, float, str, None at each of five slots, plus arities 4 and 6; all must cause zero native dispatches.",
+  "input_domain_inclusive": {
+    "M": [
+      0,
+      256
+    ],
+    "b": [
+      0,
+      256
+    ],
+    "d": [
+      1,
+      65535
+    ],
+    "delta": [
+      1,
+      256
+    ],
+    "n": [
+      1,
+      256
+    ]
+  },
+  "integer_expression": "b*b*(n-1)*(n-1)*M*M*delta <= d*d*n*n*delta + d*d*(n-1)*M*M",
+  "limits": {
+    "ABI_observation_log_cap_bytes": 12582912,
+    "CPU_affinity_count": 1,
+    "address_space_per_process_bytes": 536870912,
+    "core_bytes": 0,
+    "cpu_hard_seconds": 70,
+    "cpu_soft_seconds": 60,
+    "file_size_bytes": 16777216,
+    "link_timeout_seconds": 30,
+    "native_ABI_call_ceiling": 10000,
+    "nice_at_least": 10,
+    "wall_alarm_seconds": 180
+  },
+  "linker_path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+  "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+  "mathematical_independent_review_sha256": "e26addf826d175c06c85f367963df746f26ccfd9b5b2b812151cc4182c39a9e1",
+  "mathematical_source_sha256": "12fb844972e1f6b55be82af493f81fec3105423c9430dc60da19531e2e2c6eb8",
+  "maxima_decimal_strings": {
+    "left": "71495743596134400",
+    "right_sum": "143829323676057600",
+    "right_uniform": "72055395031449600",
+    "right_variance": "71773928644608000"
+  },
+  "meaning": {
+    "beta": "nonnegative exact rational b/d",
+    "box": "every independent coordinate in [-M,0]",
+    "delta": "positive integer, in the same scale as mathematical equation (6)",
+    "probability": "exactly uniform n positive atoms"
+  },
+  "observations": "One dispatch record before each ABI call and one return record after it, exact five arguments stored as 16-digit hex; success expects 18760 records for 9380 ABI calls.",
+  "oracle": "Independent Python arbitrary precision Fraction equation (2), normalized p=1/n and beta=b/d; no floating point oracle",
+  "output_directory": "qualification (new, exclusive, exactly below this package)",
+  "preparation_state": "FROZEN_BEFORE_APPROVED_SINGLE_NATIVE_QUALIFICATION",
+  "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+  "readiness_only_counts": {
+    "HIA_compilations": 0,
+    "HIA_compiler_imports": 0,
+    "Python_AST_syntax_parse_only": true,
+    "exact_oracle_evaluations": 0,
+    "model_calls": 0,
+    "native_ABI_calls": 0,
+    "parameter_edits": 0,
+    "pure_host_corpus_enumeration_only": true,
+    "solver_calls": 0
+  },
+  "schema": "hepta.ndu-box-monotonicity.protocol.v1",
+  "source_files_sha256": {
+    "MATHEMATICAL_SOURCE_ZH.md": "12fb844972e1f6b55be82af493f81fec3105423c9430dc60da19531e2e2c6eb8",
+    "cases.py": "a37be2f9b4611ad1093e082c5826084ae8c8062b9dfd2455320033d63cfe29fc",
+    "ndu_box_monotonicity.hepta": "27fafb7ca2ec3f7286d51aaf27c2d97e8071d94425ff3b84784a3b69f24aa121",
+    "qualify.py": "52fede5def3680908ff431d62f395ef382ac8458ca5b6821b08ebfe29109ba03"
+  },
+  "status": {
+    "0": "criterion fails for this independent coordinate box; not an observed model quality loss",
+    "1": "exact rational profile box monotonicity criterion satisfied, including equality",
+    "2": "one or more input domain constraints violated"
+  },
+  "strict_upper_bounds": {
+    "each_right_term_power_of_two": 56,
+    "left_power_of_two": 56,
+    "right_sum_power_of_two": 57
+  },
+  "target": "x86_64-unknown-linux-gnu",
+  "validate_all_five_domains_before_arithmetic": true
+}

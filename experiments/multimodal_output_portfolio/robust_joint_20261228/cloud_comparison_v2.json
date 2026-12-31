@@ -1,0 +1,49 @@
+{
+  "scope": "actual ROG and Colab frozen-source reproduction comparison",
+  "version": "v2-raw-file-preserving",
+  "previous_comparison_note": "v1 serialized parsed objects through JavaScript, normalizing 0.0/1.0 to integer JSON and creating transport-only type differences; v2 preserves original file text.",
+  "comparisons": {
+    "c2": {
+      "rog_result_file": "results_rog.json",
+      "rog_result_sha256": "2e7b6a86abadfd3b28788015c4308fc193316f039ed1bd78cc58e017e3aa210c",
+      "colab_result_sha256": "f7ec124a7554c058ef9f8e5624f381422a03bbbcdd85c69fa0a6c5b8d4918092",
+      "rog_runtime": {
+        "python": "3.14.4",
+        "numpy": "2.3.5",
+        "scipy": "1.16.3",
+        "system": "Linux"
+      },
+      "colab_runtime": {
+        "python": "3.13.18",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "system": "Linux"
+      },
+      "rog_scientific_elapsed_seconds": 0.17996435000077327,
+      "colab_scientific_elapsed_seconds": 0.6819338850000349,
+      "source_sha256_equal": true,
+      "scientific_field_differences": [],
+      "scientific_fields_exact_equal": true
+    },
+    "c2b": {
+      "rog_result_file": "mixture_results.json",
+      "rog_result_sha256": "498f4c105d40ce11f3837d77b18f2fff29de7a843d5e15f447e4446b22b99603",
+      "colab_result_sha256": "7ce8d30168dff89fe8fb5228256b42cbd99b0b22390f873f4577e9315017e8e2",
+      "rog_runtime": {
+        "python": "3.14.4",
+        "numpy": "2.3.5",
+        "scipy": "1.16.3"
+      },
+      "colab_runtime": {
+        "python": "3.13.18",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3"
+      },
+      "rog_scientific_elapsed_seconds": 0.08999309199953132,
+      "colab_scientific_elapsed_seconds": 0.3311467569999422,
+      "source_sha256_equal": true,
+      "scientific_field_differences": [],
+      "scientific_fields_exact_equal": true
+    }
+  }
+}

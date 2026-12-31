@@ -1,0 +1,1155 @@
+{
+  "schema": "hepta.hcsn.delivery-integrity.v1",
+  "recorded_at_utc": "2026-12-27T10:09:49.072515+00:00",
+  "passed": true,
+  "source_records": [
+    {
+      "path": "tools/hcsn/sequential_preserved_edit_20261227/QUALIFICATION.json",
+      "source_count": 9,
+      "mismatches": [],
+      "sha256": "b40e30eabdb428d53543bbf74ad7506036caa041facbda0a8cfd8ad9f2cf04ae"
+    },
+    {
+      "path": "tools/hcsn/moving_contraction_20261227/results/final_verified/QUALIFICATION.json",
+      "source_count": 8,
+      "mismatches": [],
+      "sha256": "1e28e08dddb9a098a40c845dba3e9425fb3c395d961bef87a67bc671fb9104ea"
+    },
+    {
+      "path": "tools/hcsn/supervised_target_edit_20261227/QUALIFICATION_current.json",
+      "source_count": 9,
+      "mismatches": [],
+      "sha256": "d6e1997657308d089972e3ff22d80cde81e4fe8f4ec1127be070f10b4355c4a6"
+    },
+    {
+      "path": "tools/hcsn/temporal_target_edit_20261227/QUALIFICATION_recovered.json",
+      "source_count": 10,
+      "mismatches": [],
+      "sha256": "184f0e6fb0a7087e9244773c0a8d74f0aa6ebc5ab55cf2032ca5809523958ec0"
+    },
+    {
+      "path": "tools/hcsn/scaled_cascade_20261227/results/local/QUALIFICATION.json",
+      "source_count": 10,
+      "mismatches": [],
+      "sha256": "e0320693385d02d956e9341118a8d6dcd07061a8c43dd8bad95549e024d5ad51"
+    },
+    {
+      "path": "tools/hcsn/forward_tangent_edit_20261227/results/final_verified/QUALIFICATION.json",
+      "source_count": 9,
+      "mismatches": [],
+      "sha256": "9f000362d826524d6e42a906be01f2778ee3e7f089e7eb7db1b2fc2e43f2784b"
+    },
+    {
+      "path": "tools/hcsn/forward_reverse_cost_20261227/results/local/QUALIFICATION.json",
+      "source_count": 13,
+      "mismatches": [],
+      "sha256": "6ccf02b47c03b0ee27417479509765cf738d6dbd64c0cee5227119885d97aaf5"
+    },
+    {
+      "path": "tools/hcsn/feasible_target_control_20261227/results/prespecified/QUALIFICATION.json",
+      "source_count": 15,
+      "mismatches": [],
+      "sha256": "38f4adc67f3dd7b2491653cd07e79239c9ad080a425b6ab16351c8efbe846870"
+    },
+    {
+      "path": "tools/hcsn/pareto_shared_control_20261227/results/prespecified/QUALIFICATION.json",
+      "source_count": 22,
+      "mismatches": [],
+      "sha256": "11cdeb918205d5c6e36c4e8a55cf95d4b739cd897080b8d205ece39a92004bb0"
+    },
+    {
+      "path": "tools/hcsn/curvature_pareto_control_20261227/results/prespecified/QUALIFICATION.json",
+      "source_count": 23,
+      "mismatches": [],
+      "sha256": "34040d3a7f4914a42eb37aa109f44d5ef4890f05da0d9607d15ca706e5e78236"
+    }
+  ],
+  "auxiliary_records": [
+    {
+      "path": "research/hcsn_audit_20261227/FIXED_TARGET_DIAGNOSTICS.json",
+      "source_count": 3,
+      "mismatches": [],
+      "sha256": "5df4b104882c9c6e1da23e10670cd5725956b1389eb59c9698e1e6bb301893eb"
+    },
+    {
+      "path": "research/hcsn_audit_20261227/TARGET_LOWER_BOUND.json",
+      "source_count": 4,
+      "mismatches": [],
+      "sha256": "5c1e38bf5403518ca4da4fa94843499345704c865029f581dd728df5a7e57965"
+    },
+    {
+      "path": "research/hcsn_audit_20261227/runtime/q30_remaining/COMPARATOR_CHECKS.json",
+      "source_count": 2,
+      "mismatches": [],
+      "sha256": "cfdbb87aba32921893c59eca0e9d0ba27e0f85e842e6b372520f6f209fb628b3"
+    },
+    {
+      "path": "research/hcsn_audit_20261227/figures/feasible_channel_tradeoff_sources.json",
+      "source_count": 7,
+      "mismatches": [],
+      "sha256": "c5c61ceb3068509a8512b1ea956e6b09fa6bc14ca8bad46f092b3ce1e2da1f2d"
+    },
+    {
+      "path": "research/hcsn_audit_20261227/figures/fixed_dimension_trajectory_learning_sources.json",
+      "source_count": 4,
+      "mismatches": [],
+      "sha256": "185b424f326821cd2464eb0d8f744222577c380ef93740f3032cc5b9dd259d35"
+    },
+    {
+      "path": "research/hcsn_audit_20261227/figures/scaled_cascade_transient_sources.json",
+      "source_count": 3,
+      "mismatches": [],
+      "sha256": "8a40ac89907fc680eb314e3600614c1504891f43382e3001bb60164f5f894806"
+    },
+    {
+      "path": "research/hcsn_audit_20261227/figures/synthetic_qualification_results_sources.json",
+      "source_count": 4,
+      "mismatches": [],
+      "sha256": "7c13a725c7367de6fa962e19878a87b0d7d0bbd5150248f2ac0dda8f7ef7f49e"
+    }
+  ],
+  "syntax_compiled": [
+    "research/hcsn_audit_20261227/diagnose_fixed_targets.py",
+    "research/hcsn_audit_20261227/evaluate_target_bound.py",
+    "research/hcsn_audit_20261227/figures/plot_channel_tradeoff.py",
+    "research/hcsn_audit_20261227/figures/plot_forward_tangent.py",
+    "research/hcsn_audit_20261227/figures/plot_results.py",
+    "research/hcsn_audit_20261227/figures/plot_scaled_cascade.py",
+    "research/hcsn_audit_20261227/runtime/review_curvature_pareto_saved.py",
+    "research/hcsn_audit_20261227/runtime/review_pareto_saved.py",
+    "research/hcsn_audit_20261227/validate_delivery.py",
+    "tools/hcsn/curvature_pareto_control_20261227/curvature.py",
+    "tools/hcsn/curvature_pareto_control_20261227/qualify.py",
+    "tools/hcsn/feasible_target_control_20261227/run.py",
+    "tools/hcsn/forward_reverse_cost_20261227/compare.py",
+    "tools/hcsn/forward_tangent_edit_20261227/qualify.py",
+    "tools/hcsn/forward_tangent_edit_20261227/tangent.py",
+    "tools/hcsn/moving_contraction_20261227/contraction.py",
+    "tools/hcsn/moving_contraction_20261227/qualify.py",
+    "tools/hcsn/pareto_shared_control_20261227/pareto.py",
+    "tools/hcsn/pareto_shared_control_20261227/qualify.py",
+    "tools/hcsn/scaled_cascade_20261227/qualify.py",
+    "tools/hcsn/scaled_cascade_20261227/scaled.py",
+    "tools/hcsn/sequential_preserved_edit_20261227/preserved.py",
+    "tools/hcsn/sequential_preserved_edit_20261227/qualify.py",
+    "tools/hcsn/sequential_preserved_edit_20261227/test_preserved.py",
+    "tools/hcsn/supervised_target_edit_20261227/qualify.py",
+    "tools/hcsn/supervised_target_edit_20261227/targets.py",
+    "tools/hcsn/temporal_target_edit_20261227/qualify.py",
+    "tools/hcsn/temporal_target_edit_20261227/temporal.py"
+  ],
+  "local_links": [
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "inventory/INVENTORY.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "../../tools/hcsn/supervised_target_edit_20261227/QUALIFICATION_current.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "../../tools/hcsn/moving_contraction_20261227/results/final_verified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "../../tools/hcsn/moving_contraction_20261227/results/final_verified/TRAJECTORIES.npz",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "../../tools/hcsn/moving_contraction_20261227/results/qualified/TRAJECTORIES.npz",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "../../tools/hcsn/sequential_preserved_edit_20261227/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "../../tools/hcsn/temporal_target_edit_20261227/QUALIFICATION_recovered.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "../../tools/hcsn/scaled_cascade_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "../../tools/hcsn/scaled_cascade_20261227/results/local/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "../../tools/hcsn/forward_tangent_edit_20261227/results/final_verified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "runtime/FORWARD_TANGENT_REVIEW.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "../../tools/hcsn/forward_reverse_cost_20261227/results/local/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "../../tools/hcsn/forward_reverse_cost_20261227/REVIEW.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "runtime/FEASIBLE_TARGET_EXECUTION_REVIEW.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "../../tools/hcsn/pareto_shared_control_20261227/REVIEW.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "runtime/PARETO_EXECUTION_REVIEW.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "runtime/review_pareto_saved.py",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "../../tools/hcsn/curvature_pareto_control_20261227/REVIEW.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "runtime/CURVATURE_PARETO_EXECUTION_REVIEW.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/INDEPENDENT_REVIEW.md",
+      "target": "runtime/review_curvature_pareto_saved.py",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "RESEARCH_ZH.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "WEIGHT_EDITING_RESEARCH_ZH.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "INDEPENDENT_REVIEW.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "BLOCKERS.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "inventory/INVENTORY.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "inventory/HCSN_SOURCE_INDEX.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "inventory/TRACKED_TREE.jsonl.gz",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "inventory/TEXT_SCAN.jsonl.gz",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "inventory/REMOTE_HEADS.tsv.gz",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/sequential_preserved_edit_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/sequential_preserved_edit_20261227/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/moving_contraction_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/moving_contraction_20261227/results/final_verified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/moving_contraction_20261227/results/final_verified/TRAJECTORIES.npz",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/supervised_target_edit_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/supervised_target_edit_20261227/QUALIFICATION_current.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/temporal_target_edit_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/temporal_target_edit_20261227/QUALIFICATION_recovered.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/scaled_cascade_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/scaled_cascade_20261227/results/local/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/scaled_cascade_20261227/results/local/TRAJECTORIES.npz",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/forward_tangent_edit_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/forward_tangent_edit_20261227/results/final_verified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/forward_tangent_edit_20261227/results/final_verified/TRAJECTORIES.npz",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/forward_reverse_cost_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/forward_reverse_cost_20261227/results/local/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/forward_reverse_cost_20261227/results/local/TRAJECTORIES.npz",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/feasible_target_control_20261227/RESULT.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/feasible_target_control_20261227/results/prespecified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/feasible_target_control_20261227/results/prespecified/TRAJECTORIES.npz",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/pareto_shared_control_20261227/RESULT.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/pareto_shared_control_20261227/results/prespecified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/pareto_shared_control_20261227/REVIEW.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/curvature_pareto_control_20261227/RESULT.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/curvature_pareto_control_20261227/results/prespecified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "../../tools/hcsn/curvature_pareto_control_20261227/REVIEW.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "FIXED_TARGET_DIAGNOSTICS.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "TARGET_GEOMETRY_BOUND.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "runtime/README.zh.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "runtime/cloud_v2/colab/qualification.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "runtime/cloud_v2/colab/qualification_artifacts.zip",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "runtime/cloud_v2/colab/VERIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "runtime/cloud_v2/LIFECYCLE_PUBLIC.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "runtime/cloud_v2/qualification_source.py",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "runtime/Q30_RETAINED_BYTE_REVIEW.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "runtime/Q30_BUILD_PUBLIC_PROJECTION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "runtime/q30_remaining/README.zh.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "runtime/cloud_v3/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/synthetic_qualification_results.png",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/synthetic_qualification_results.svg",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/plot_results.py",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/synthetic_qualification_results_sources.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/scaled_cascade_transient.png",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/scaled_cascade_transient.svg",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/plot_scaled_cascade.py",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/scaled_cascade_transient_sources.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/fixed_dimension_trajectory_learning.png",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/fixed_dimension_trajectory_learning.svg",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/plot_forward_tangent.py",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/fixed_dimension_trajectory_learning_sources.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/feasible_channel_tradeoff.png",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/feasible_channel_tradeoff.svg",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/plot_channel_tradeoff.py",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/README.md",
+      "target": "figures/feasible_channel_tradeoff_sources.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "inventory/INVENTORY.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "inventory/HCSN_SOURCE_INDEX.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "inventory/TRACKED_TREE.jsonl.gz",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "inventory/TEXT_SCAN.jsonl.gz",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "inventory/REMOTE_HEADS.tsv.gz",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/fixed_upper_cost_20261222/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/moving_contraction_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/moving_contraction_20261227/results/final_verified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/scaled_cascade_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/scaled_cascade_20261227/results/local/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/sequential_preserved_edit_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/supervised_target_edit_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/supervised_target_edit_20261227/QUALIFICATION_current.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/temporal_target_edit_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/temporal_target_edit_20261227/QUALIFICATION_recovered.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/forward_tangent_edit_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/forward_tangent_edit_20261227/results/final_verified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "figures/fixed_dimension_trajectory_learning.png",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "figures/plot_forward_tangent.py",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "figures/fixed_dimension_trajectory_learning_sources.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "FIXED_TARGET_DIAGNOSTICS.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "TARGET_GEOMETRY_BOUND.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "TARGET_LOWER_BOUND.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/feasible_target_control_20261227/RESULT.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/feasible_target_control_20261227/RESULT.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "runtime/FEASIBLE_TARGET_EXECUTION_REVIEW.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/pareto_shared_control_20261227/RESULT.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/pareto_shared_control_20261227/RESULT.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/pareto_shared_control_20261227/REVIEW.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/curvature_pareto_control_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/curvature_pareto_control_20261227/RESULT.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "figures/feasible_channel_tradeoff.png",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "figures/feasible_channel_tradeoff_sources.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "WEIGHT_EDITING_RESEARCH_ZH.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/forward_reverse_cost_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/forward_reverse_cost_20261227/results/local/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../hcsn_audit_20261222/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/reflected_comparison_20261221/SAVED_RECORDS_AUDIT.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "runtime/README.zh.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "runtime/q30_remaining/README.zh.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "runtime/cloud_v3/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/RESEARCH_ZH.md",
+      "target": "BLOCKERS.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/TARGET_GEOMETRY_BOUND.md",
+      "target": "FIXED_TARGET_DIAGNOSTICS.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/TARGET_GEOMETRY_BOUND.md",
+      "target": "TARGET_LOWER_BOUND.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/TARGET_GEOMETRY_BOUND.md",
+      "target": "evaluate_target_bound.py",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/WEIGHT_EDITING_RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/sequential_preserved_edit_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/WEIGHT_EDITING_RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/sequential_preserved_edit_20261227/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/WEIGHT_EDITING_RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/supervised_target_edit_20261227/QUALIFICATION_current.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/WEIGHT_EDITING_RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/temporal_target_edit_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/WEIGHT_EDITING_RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/temporal_target_edit_20261227/THEORY.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/WEIGHT_EDITING_RESEARCH_ZH.md",
+      "target": "../../tools/hcsn/temporal_target_edit_20261227/QUALIFICATION_recovered.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/runtime/README.zh.md",
+      "target": "q30_remaining/README.zh.md",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/runtime/q30_remaining/README.zh.md",
+      "target": "PUBLIC_INPUT_MANIFEST.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/runtime/q30_remaining/README.zh.md",
+      "target": "../Q30_BUILD_PUBLIC_PROJECTION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/runtime/q30_remaining/README.zh.md",
+      "target": "../Q30_RETAINED_BYTE_REVIEW.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/runtime/q30_remaining/README.zh.md",
+      "target": "CAPTURE_METADATA_PROJECTION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/runtime/q30_remaining/README.zh.md",
+      "target": "COST_LEDGER_TASK_PROJECTION.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/runtime/q30_remaining/README.zh.md",
+      "target": "COST_ARTIFACT_READ.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/runtime/q30_remaining/README.zh.md",
+      "target": "UNRESOLVED_ACCESS.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/runtime/q30_remaining/README.zh.md",
+      "target": "verify_projection.mjs",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/runtime/q30_remaining/README.zh.md",
+      "target": "COMPARATOR_CHECKS.json",
+      "present": true
+    },
+    {
+      "document": "research/hcsn_audit_20261227/runtime/q30_remaining/README.zh.md",
+      "target": "qualify_comparator.mjs",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/curvature_pareto_control_20261227/RESULT.md",
+      "target": "results/prespecified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/curvature_pareto_control_20261227/RESULT.md",
+      "target": "results/prespecified/TRAJECTORIES.npz",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/curvature_pareto_control_20261227/RESULT.md",
+      "target": "PROTOCOL.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/curvature_pareto_control_20261227/RESULT.md",
+      "target": "THEORY.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/curvature_pareto_control_20261227/RESULT.md",
+      "target": "../feasible_target_control_20261227/results/prespecified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/curvature_pareto_control_20261227/RESULT.md",
+      "target": "../pareto_shared_control_20261227/results/prespecified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/curvature_pareto_control_20261227/REVIEW.md",
+      "target": "PROTOCOL.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/curvature_pareto_control_20261227/REVIEW.md",
+      "target": "curvature.py",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/curvature_pareto_control_20261227/REVIEW.md",
+      "target": "qualify.py",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/curvature_pareto_control_20261227/REVIEW.md",
+      "target": "THEORY.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/curvature_pareto_control_20261227/REVIEW.md",
+      "target": "README.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/curvature_pareto_control_20261227/REVIEW.md",
+      "target": "results/prespecified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/curvature_pareto_control_20261227/REVIEW.md",
+      "target": "results/prespecified/TRAJECTORIES.npz",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/feasible_target_control_20261227/RESULT.md",
+      "target": "results/prespecified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/feasible_target_control_20261227/RESULT.md",
+      "target": "results/prespecified/TRAJECTORIES.npz",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/feasible_target_control_20261227/RESULT.md",
+      "target": "PROTOCOL.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/feasible_target_control_20261227/RESULT.md",
+      "target": "THEORY.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/forward_reverse_cost_20261227/README.md",
+      "target": "../../../research/hcsn_audit_20261227/FIXED_TARGET_DIAGNOSTICS.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/forward_tangent_edit_20261227/README.md",
+      "target": "PROTOCOL.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/forward_tangent_edit_20261227/README.md",
+      "target": "../../../research/hcsn_audit_20261227/inventory/HCSN_SOURCE_INDEX.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/forward_tangent_edit_20261227/README.md",
+      "target": "../qvi_sensitivity_20261221/tangent.rs",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/forward_tangent_edit_20261227/README.md",
+      "target": "../qvi_sensitivity_20261221/TRAINING_REPORT.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/forward_tangent_edit_20261227/README.md",
+      "target": "../continuous_task_r19_20261101/tangent_solver.py",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/forward_tangent_edit_20261227/README.md",
+      "target": "../frozen_readout_ce_20261222/README.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/forward_tangent_edit_20261227/README.md",
+      "target": "../temporal_target_edit_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/forward_tangent_edit_20261227/README.md",
+      "target": "THEORY.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/hia_q30_boundary_20261222/README.md",
+      "target": "../../../research/hcsn_audit_20261227/runtime/Q30_RETAINED_BYTE_REVIEW.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/hia_q30_boundary_20261222/README.md",
+      "target": "../../../research/hcsn_audit_20261227/runtime/Q30_BUILD_PUBLIC_PROJECTION.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/hia_q30_boundary_20261222/README.md",
+      "target": "../../../research/hcsn_audit_20261227/runtime/q30_remaining/README.zh.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/moving_contraction_20261227/README.md",
+      "target": "THEORY.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/moving_contraction_20261227/README.md",
+      "target": "contraction.py",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/moving_contraction_20261227/THEORY.md",
+      "target": "../fixed_upper_moving_implicit_edit_20261222/THEORY.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/pareto_shared_control_20261227/RESULT.md",
+      "target": "results/prespecified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/pareto_shared_control_20261227/RESULT.md",
+      "target": "results/prespecified/TRAJECTORIES.npz",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/pareto_shared_control_20261227/RESULT.md",
+      "target": "PROTOCOL.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/pareto_shared_control_20261227/RESULT.md",
+      "target": "THEORY.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/pareto_shared_control_20261227/REVIEW.md",
+      "target": "PROTOCOL.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/pareto_shared_control_20261227/REVIEW.md",
+      "target": "pareto.py",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/pareto_shared_control_20261227/REVIEW.md",
+      "target": "qualify.py",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/pareto_shared_control_20261227/REVIEW.md",
+      "target": "THEORY.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/pareto_shared_control_20261227/REVIEW.md",
+      "target": "README.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/pareto_shared_control_20261227/REVIEW.md",
+      "target": "results/prespecified/QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/pareto_shared_control_20261227/REVIEW.md",
+      "target": "results/prespecified/TRAJECTORIES.npz",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/scaled_cascade_20261227/README.md",
+      "target": "THEORY.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/scaled_cascade_20261227/THEORY.md",
+      "target": "../moving_contraction_20261227/THEORY.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/sequential_preserved_edit_20261227/README.md",
+      "target": "../fixed_upper_moving_implicit_edit_20261222/README.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/sequential_preserved_edit_20261227/README.md",
+      "target": "QUALIFICATION.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/sequential_preserved_edit_20261227/README.md",
+      "target": "QUALIFICATION_initial.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/supervised_target_edit_20261227/README.md",
+      "target": "THEORY.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/supervised_target_edit_20261227/README.md",
+      "target": "../sequential_preserved_edit_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/temporal_target_edit_20261227/README.md",
+      "target": "THEORY.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/temporal_target_edit_20261227/README.md",
+      "target": "../sequential_preserved_edit_20261227/README.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/temporal_target_edit_20261227/README.md",
+      "target": "QUALIFICATION_recovered.json",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/temporal_target_edit_20261227/THEORY.md",
+      "target": "../fixed_upper_moving_implicit_edit_20261222/THEORY.md",
+      "present": true
+    },
+    {
+      "document": "tools/hcsn/temporal_target_edit_20261227/THEORY.md",
+      "target": "../fixed_upper_geometry_20261222/THEORY.md",
+      "present": true
+    }
+  ],
+  "errors": [],
+  "scope": "Retained source and derived-input identities, Python syntax and documentation links; no scientific rerun or whole-repository CI claim"
+}

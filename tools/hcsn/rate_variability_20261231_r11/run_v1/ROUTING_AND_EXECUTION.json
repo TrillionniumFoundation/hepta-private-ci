@@ -1,0 +1,167 @@
+{
+  "schema": "hcsn-r11-routing-and-terminal.v1",
+  "request_id": "hcsn-rate-variability-r11-20261231-v1",
+  "science_source_commit": "e3dbd647dd360f94e43e20546a8a891bdef00724",
+  "wrapper_source_commit": "6cfe32e45411b6d7b7e9c7492ea76f368d882252",
+  "source_manifest_sha256": "d772fad8df7e9509a22dc7492d59057d549f84dfa3c5a38df2f21df76cae11f4",
+  "cloud_science_execute_calls": 0,
+  "cloud_allocations": 0,
+  "cloud_release_claimed": false,
+  "colab": {
+    "formal_plan_job": "1a2cc578534-13a23-4b05",
+    "result": {
+      "error": {
+        "code": "COLAB_SOURCE_LIMIT_EXCEEDED",
+        "details": {}
+      },
+      "ok": false
+    },
+    "payload_bytes": 1908313,
+    "payload_sha256": "40b6005a66b40b2ec24f7c046709a51bb2c51f8c68fe1afaf9450042d5dc29e6"
+  },
+  "kaggle": {
+    "formal_plan_job": "1a2cc5c90e4-13a23-4b60",
+    "result": {
+      "error": {
+        "code": "NO_READY_ACCOUNT",
+        "details": {
+          "evaluation": {
+            "automatic_account_rotation": false,
+            "candidates": [
+              {
+                "account": "qiqian",
+                "authenticated": false,
+                "blockers": [
+                  "HTTP_ERROR"
+                ],
+                "completed_at": "2026-12-31T13:49:13.610110+00:00",
+                "failure_diagnostic": {
+                  "api_error_code": 401,
+                  "api_error_status": "UNAUTHENTICATED",
+                  "http_status": 401,
+                  "remote_effect_unknown": true,
+                  "rpc_action": "refresh"
+                },
+                "observed_at": "2026-12-31T13:49:09.181860+00:00",
+                "provider": "kaggle",
+                "ready": false,
+                "resource": {
+                  "accelerator": "cpu"
+                }
+              }
+            ],
+            "elapsed_seconds": 4.429,
+            "observed_at": "2026-12-31T13:49:13.610368+00:00",
+            "quota_is_allocation_guarantee": false,
+            "schema": "hepta-compute-evaluation-v1"
+          }
+        }
+      },
+      "ok": false
+    },
+    "payload_bytes": 1908314,
+    "payload_sha256": "4a7bbce52bce88ff7cea5c611c3ec96f5975e11c3d3492f8ca0d413a57fcfba3",
+    "refresh_unknown_scope": "provider discovery refresh only; no scientific execute invoked"
+  },
+  "actual": {
+    "provider": "HeptaRuntime ROG CPU fallback",
+    "submit_attempts": 1,
+    "idempotency_key": "hcsn-r11-rog-unique-execute-20261231-v1",
+    "binding": {
+      "request_id": "hcsn-rate-variability-r11-20261231-v1",
+      "science_source_commit": "e3dbd647dd360f94e43e20546a8a891bdef00724",
+      "wrapper_source_commit": "6cfe32e45411b6d7b7e9c7492ea76f368d882252",
+      "manifest_sha256": "d772fad8df7e9509a22dc7492d59057d549f84dfa3c5a38df2f21df76cae11f4",
+      "payload_bytes": 1908320,
+      "payload_sha256": "91dba3ae8e02b62c0795176eba7ce7926c1a9e7dd91ae687ae4ab0374ee7554e",
+      "provider": "HeptaRuntime ROG CPU fallback",
+      "pid": 1205186,
+      "source_binding_seconds": 0.005483040004037321,
+      "phase": "before unique payload entry"
+    },
+    "terminal": {
+      "at_unix_ms": 1798725212829,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2cc6078cf-13a23-4bb6",
+      "launch_nonce": "5ba3f67fdfb036a3d519a20434f6c959",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1187,
+          "stored": 1187
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"request_id\": \"hcsn-rate-variability-r11-20261231-v1\", \"science_source_commit\": \"e3dbd647dd360f94e43e20546a8a891bdef00724\", \"wrapper_source_commit\": \"6cfe32e45411b6d7b7e9c7492ea76f368d882252\", \"manifest_sha256\": \"d772fad8df7e9509a22dc7492d59057d549f84dfa3c5a38df2f21df76cae11f4\", \"payload_bytes\": 1908320, \"payload_sha256\": \"91dba3ae8e02b62c0795176eba7ce7926c1a9e7dd91ae687ae4ab0374ee7554e\", \"provider\": \"HeptaRuntime ROG CPU fallback\", \"pid\": 1205186, \"source_binding_seconds\": 0.005483040004037321, \"phase\": \"before unique payload entry\"}\n{\"request_id\": \"hcsn-rate-variability-r11-20261231-v1\", \"science_commit\": \"e3dbd647dd360f94e43e20546a8a891bdef00724\", \"science_accepted\": true, \"science_gate_writes\": 1, \"gate_write_intent\": true, \"science_execution_id\": \"8a0b0201-0ab9-41a2-a4cb-fc9592e2377a\", \"owned_worker_reaped\": true, \"worker_creation_attempted\": true, \"worker_creation_returned\": true, \"worker_creation_unknown\": false, \"archive\": {\"bytes\": 4011107, \"sha256\": \"15750192e8026bb689d11daf117eae1371a3aff8ee8fa14195bcefe87408713a\", \"within_32MiB\": true, \"all_raw_files_retained\": true}, \"elapsed_wrapper_seconds_including_archive\": 7.8711800029850565, \"archive_failures\": []}\n",
+    "stderr": "",
+    "outer_cgroup_memory_max_bytes": 5100273664,
+    "outer_timeout_seconds": 360
+  },
+  "saved_byte_inspection": {
+    "job_id": "1a2cc697b1e-13a23-4c3c",
+    "source_sha256": "fa537106df3226e1c779cd799ba3e4dbd971ab9230ac06d97990c89c61c0ccba",
+    "result_sha256": "4a3356b4cff629a55e87202c48b28142c08a6353e0cd4ab6f0e306adea7a6662",
+    "terminal": {
+      "at_unix_ms": 1798725796639,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2cc697b1e-13a23-4c3c",
+      "launch_nonce": "1428b7847559ff8649bda7223f4374cf",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 430,
+          "stored": 430
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "new_science_calls": 0
+  }
+}

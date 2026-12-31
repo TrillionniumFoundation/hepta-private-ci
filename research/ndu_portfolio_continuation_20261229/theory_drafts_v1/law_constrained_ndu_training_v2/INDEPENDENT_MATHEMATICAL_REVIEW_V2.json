@@ -1,0 +1,428 @@
+{
+  "schema": "hepta.law-constrained-ndu-independent-mathematical-review.v2",
+  "reviewer": "/root/general_ndu_solver",
+  "source_author": "/root",
+  "verdict": "PASS_MATHEMATICAL_SOURCE_WITH_SCOPE",
+  "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+  "review_scope": {
+    "inputs": "Exactly two immutable Git text blobs fetched through github_fetch_blob.",
+    "mathematical_read": "Entire V2, 307 lines; preserved V1 and all changed V1 sections checked against the fresh immutable text. Unchanged sections independently compared byte for byte.",
+    "fresh_original_package_identity": false,
+    "original_package_file_count_not_freshly_rechecked": 14,
+    "basis_files_fetched_in_this_review": 0,
+    "external_references_refetched": false,
+    "source_files_changed": false,
+    "repository_refs_changed": false,
+    "b07_transport_complete_identity_gate": "PENDING_UNCHANGED"
+  },
+  "input_identities": [
+    {
+      "version": "v1",
+      "bytes": 18952,
+      "lines": 269,
+      "sha256": "8a19935a125a85bc78dbd64fe34b786743af6b45b9430725e921762afad61cee",
+      "identity_match": true,
+      "git_blob_sha1": "71827fa76b313720e1640520656aa95a8b8f0ee4"
+    },
+    {
+      "version": "v2",
+      "bytes": 22808,
+      "lines": 307,
+      "sha256": "1190436ffdcf26e257107f4c28de362539901bd3e0691b0eed89c132307421fe",
+      "identity_match": true,
+      "git_blob_sha1": "ae2c7420ad67ad4a83b8a425f5cb4f118e1e786e"
+    }
+  ],
+  "identity_method": {
+    "content": "GitHub fetch result's complete structured content, without newline normalization.",
+    "encoding": "UTF-8 code points encoded explicitly in the cloud JavaScript metadata runtime.",
+    "checks": "Byte count, line count, SHA256, and Git SHA1 of 'blob <UTF8 byte count>\\0'+content all match the supplied immutable identities.",
+    "local_workspace": "Offline; no claim that W or the original 14-file source package was readable during this review.",
+    "metadata_only": true
+  },
+  "source_section_comparison": [
+    {
+      "section": "preamble",
+      "status": "CHANGED",
+      "v1_sha256": "6525ce3e357b225b7ce56275112910c8700ee14f2c5a5cf6913785b779087290",
+      "v2_sha256": "4b94ca74f3c24b63453d97a179915ec8d496e58ce3bbe47fb313268db17f13a4"
+    },
+    {
+      "section": "## 1. 训练目标中的三个不同对象",
+      "status": "EXACT_UNCHANGED",
+      "v1_sha256": "b7c0697e08796adfe7ea18fb257898a8f5ff30472c5cfa161a99e2dd7f1ab0d3",
+      "v2_sha256": "b7c0697e08796adfe7ea18fb257898a8f5ff30472c5cfa161a99e2dd7f1ab0d3"
+    },
+    {
+      "section": "## 2. 自由优化预测概率的反例",
+      "status": "EXACT_UNCHANGED",
+      "v1_sha256": "222212c38615392c2c36b1221fc52737c1bb229488d3a72c2a79ac09a84eb60a",
+      "v2_sha256": "222212c38615392c2c36b1221fc52737c1bb229488d3a72c2a79ac09a84eb60a"
+    },
+    {
+      "section": "## 3. 数据接口与固定分布假设",
+      "status": "CHANGED",
+      "v1_sha256": "7c0b467220f33a4b698f78ce5135f33f741f58d3653de5ae65bd31827d492769",
+      "v2_sha256": "96569d167337e6edb89cb487436d7578a1114bf09f7c28690a42b7e81ae62ba2"
+    },
+    {
+      "section": "## 4. 任意停止时刻下的联合分布覆盖",
+      "status": "CHANGED",
+      "v1_sha256": "2a1969d026a4b0480935f36669c43f431a9439a7d0541ae9f508a6123039afdc",
+      "v2_sha256": "f223f2ec1705b39756903518e8fab73fc82117ce82b0e410a2c9a702210db99d"
+    },
+    {
+      "section": "## 5. 预测器位于置信集合内，不代表模型误差只有一个半径",
+      "status": "EXACT_UNCHANGED",
+      "v1_sha256": "252a77dbf185a2cd6743d95c2c845f30eff7d84ad48f223d0200eba95d051f24",
+      "v2_sha256": "252a77dbf185a2cd6743d95c2c845f30eff7d84ad48f223d0200eba95d051f24"
+    },
+    {
+      "section": "## 6. 成本与终端值必须采用相同的观测纪律",
+      "status": "EXACT_UNCHANGED",
+      "v1_sha256": "7f9f625b4869fda911c078c86f11e2eacb24ea84ff383e2d26e2cdc00aeffa0c",
+      "v2_sha256": "7f9f625b4869fda911c078c86f11e2eacb24ea84ff383e2d26e2cdc00aeffa0c"
+    },
+    {
+      "section": "## 7. 有限反馈策略的递归上下界",
+      "status": "EXACT_UNCHANGED",
+      "v1_sha256": "ec37b243cb16d77c3c65ae7eddb053181cfa3bfd6d2bc10c5548c24cf8c71030",
+      "v2_sha256": "ec37b243cb16d77c3c65ae7eddb053181cfa3bfd6d2bc10c5548c24cf8c71030"
+    },
+    {
+      "section": "## 8. 预测模型误差到 NDU 的可计算传递",
+      "status": "CHANGED",
+      "v1_sha256": "f44e6cf0cafffd37a3f707e727a8c7b6adcd0b099235d62b787ca204c2b438c5",
+      "v2_sha256": "bd3ca08eced0286792e88005f35ae0e398e2c8412fcc40ef2be3f54320aa844f"
+    },
+    {
+      "section": "## 9. 适应性权重更新的真实改进判据",
+      "status": "EXACT_UNCHANGED",
+      "v1_sha256": "24967ddfadba9021dbe325be73d95967c5b7f3989dcf044a84515046cf60ce26",
+      "v2_sha256": "24967ddfadba9021dbe325be73d95967c5b7f3989dcf044a84515046cf60ce26"
+    },
+    {
+      "section": "## 10. 对 Hepta 当前方法的接入方式",
+      "status": "EXACT_UNCHANGED",
+      "v1_sha256": "8f33f00020f645f45b814e395bd6f77724a57a71f070bd21ad28938b2ce023e8",
+      "v2_sha256": "8f33f00020f645f45b814e395bd6f77724a57a71f070bd21ad28938b2ce023e8"
+    },
+    {
+      "section": "## 11. 预声明的后续核验",
+      "status": "EXACT_UNCHANGED",
+      "v1_sha256": "edabfff5c9ddade04517dca27728724d18a5ce8ffa6947268e50674f4702fa6b",
+      "v2_sha256": "edabfff5c9ddade04517dca27728724d18a5ce8ffa6947268e50674f4702fa6b"
+    },
+    {
+      "section": "## 参考文献与项目依据",
+      "status": "CHANGED",
+      "v1_sha256": "d5c8277818e053395c24f267da5cca22fdca48c41aa7ec1474c101db2234bb49",
+      "v2_sha256": "822f092a3d9dd7793bee7648b1e7273d9858f20c6521c04157091967df47d49b"
+    },
+    {
+      "section": "## 附录 A：V1 两处前提缺口的必要性",
+      "status": "ADDED",
+      "v2_sha256": "60019e1c950c23eba19e3799e831fa20150a87bed74440c6a83019b9913ddfbd"
+    }
+  ],
+  "preserved_v1_review": {
+    "verdict": "BLOCKED_SOURCE_ASSUMPTIONS",
+    "paper_pass_count": 24,
+    "blocking_finding_count": 2,
+    "paper_checks": [
+      {
+        "id": "P01",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "Physical P_theta, predictive Q_phi and the executed feedback policy have separate roles even if parameters are shared."
+      },
+      {
+        "id": "P02",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "The fixed profile, inverse derivative bound and clipping define the stated target; they do not authorize changing utility parameters."
+      },
+      {
+        "id": "P03",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "The q-to-zero optimism example has true root -sqrt(5)/8 and changes the predictor rather than the physical return."
+      },
+      {
+        "id": "P04",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "For every finite positive NLL weight, the likelihood term has zero derivative at q=1/2 while the utility term retains a nonzero derivative."
+      },
+      {
+        "id": "P05",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "Conditional Hoeffding and the finite-TV subset union give the displayed radius when R1's complete-filtration hypothesis is imposed."
+      },
+      {
+        "id": "P06",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "The n(n+1) allocation is summable over all positive visit counts; complements remove the need for an additional two-sided factor in the TV subset union."
+      },
+      {
+        "id": "P07",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "Missing outcomes use all completions of confirmed units and do not renormalize observed outcomes; unknown membership is not an automatically confirmed unit."
+      },
+      {
+        "id": "P08",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "The completion simplex is s_i >= k_i/n with missing mass alpha; n=0 requires the full simplex."
+      },
+      {
+        "id": "P09",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "The exact distance from q to the completion simplex is sum_i(k_i/n-q_i)_+, attained by transferring surplus mass."
+      },
+      {
+        "id": "P10",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "The completion diameter is at most missing_mass, giving TV(p,q) <= min(1, epsilon+missing_mass+d(q,C))."
+      },
+      {
+        "id": "P11",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "Membership q in the epsilon-neighborhood only yields 2*epsilon+missing_mass, not epsilon+missing_mass."
+      },
+      {
+        "id": "P12",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "The explicit n=10 example attains 0.6 at epsilon=0.1, missing_mass=0.4 and completion distance 0.1."
+      },
+      {
+        "id": "P13",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "Bounded fee-mean concentration and missing-fee intervals are valid under the corresponding fixed conditional-law and complete-filtration hypotheses."
+      },
+      {
+        "id": "P14",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "Random event fees inside utility must remain in the joint quality-fee law; subtracting their mean outside the risk term is a different target."
+      },
+      {
+        "id": "P15",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "The boxed continuation derivative is coordinatewise nonnegative when beta*M <= 1 and its coordinate sum is one."
+      },
+      {
+        "id": "P16",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "The inverse and clipping give the stated C-Lipschitz backup in the boxed continuation values."
+      },
+      {
+        "id": "P17",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "Finite complete-policy robust lower and optimistic upper recursions handle unequal leaf depths without adding fictitious transitions."
+      },
+      {
+        "id": "P18",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "Rectangularizing uncertainty is conservative for an event that contains the true rows and does not require independence between row events."
+      },
+      {
+        "id": "P19",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "The lower table supplies one complete executable policy; its regret is bounded by the optimistic optimum minus that policy's lower value."
+      },
+      {
+        "id": "P20",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "For boxed values, mean error is at most M*TV and variance error at most M^2*TV, yielding the stated local model-error constant."
+      },
+      {
+        "id": "P21",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "The recursive point-model error and equal-depth specialization are valid after R2's predicted-leaf projection; arbitrary trees retain the recursive form."
+      },
+      {
+        "id": "P22",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "Strict improvement requires L_new>U_old, or a point-model gain exceeding both error bounds, on a common selection-valid event."
+      },
+      {
+        "id": "P23",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "Fresh frozen-candidate round budgets delta/[r(r+1)] control any false acceptance across rounds; this is not a conditional-on-acceptance guarantee."
+      },
+      {
+        "id": "P24",
+        "verdict": "PASS_WITH_STATED_SCOPE",
+        "statement": "Adaptive selection of q within a fixed physical-law confidence event does not require enumerating q, whereas changing the physical model requires fresh or otherwise valid data."
+      }
+    ],
+    "blocking_findings": [
+      {
+        "id": "R1",
+        "severity": "BLOCKING_MISSING_ASSUMPTION",
+        "location": "Sections 3-4, including predictable visits and missing-label concentration",
+        "problem": "The analysis filtration must include all earlier generated true outcomes, including outcomes not yet revealed to the controller. Observable-history conditional row means alone do not imply the stated martingale concentration.",
+        "counterexample": "One binary row, all confirmed Y_n equal a single fair Bernoulli Z, with all labels hidden until after a fixed N visits. Relative to observed history every pre-reveal law is fair, but the revealed empirical distribution is delta_Z, whose TV distance from the fair law equals 1/2 with probability one for every N.",
+        "repair": "Define a complete analysis filtration F containing past generated true outcomes and a controller observation subfiltration O contained in F. Require visit selection to be F-predictable and each current row outcome to have the same frozen conditional law given F before that outcome. Include old/new physical-generation identities in the row index and cover all their rows in the round's union budget."
+      },
+      {
+        "id": "R2",
+        "severity": "BLOCKING_MISSING_DOMAIN_CONDITION",
+        "location": "Section 8, point-model terminal-error recurrence",
+        "problem": "The continuation Lipschitz constant is proved only on [-M,0]^K. Clipping internal backup outputs does not replace a domain condition on estimated leaf values.",
+        "counterexample": {
+          "parameters": "M=beta=rho=1, lambda=fee=0; p=(15/16,1/16); C=1/2.",
+          "true_leaves": "(-1,0)",
+          "predicted_leaves": "(-5/4,1/4)",
+          "terminal_error": "1/4",
+          "true_root": "(1-sqrt(271))/32",
+          "predicted_root": "(-5-sqrt(1159))/64",
+          "contradiction": "Both roots lie in [-1,0], while their difference is (7+sqrt(1159)-2*sqrt(271))/64 > 1/8 = C/4. Thus internal clipping is inactive and the claimed recurrence fails without the leaf-domain condition.",
+          "strict_inequality_proof": "sqrt(1159)>1+2*sqrt(271), since 74>4*sqrt(271), with the latter following from 271<(37/2)^2."
+        },
+        "repair": "Project every predicted terminal/critic value to [-M,0] before the first backup. Projection cannot increase its error from a true leaf in that interval. Then propagate boxed values and preserve the complete same-policy interpretation."
+      }
+    ],
+    "status_rule": "The current V2 repairs do not retroactively change V1's blocked verdict or assert a fresh identity gate for its original full package."
+  },
+  "v2_delta_checks": [
+    {
+      "id": "D01",
+      "section": "3",
+      "verdict": "PASS",
+      "statement": "The complete analysis filtration explicitly includes earlier true outcomes, including delayed labels not yet visible to the controller. The observation filtration is a subfiltration, so the proof does not authorize the controller to read those hidden labels."
+    },
+    {
+      "id": "D02",
+      "section": "3",
+      "verdict": "PASS",
+      "statement": "The selected-row indicator is measurable before the current outcome. The fixed conditional law is required given the complete analysis filtration on the event of selecting that row."
+    },
+    {
+      "id": "D03",
+      "section": "3",
+      "verdict": "PASS",
+      "statement": "The row law is frozen conditional on round-start information. Shared old/new blocks may be correlated across rows, but each row receives at most one observation per block and retains its own conditional-law premise."
+    },
+    {
+      "id": "D04",
+      "section": "4",
+      "verdict": "PASS",
+      "statement": "The nth-visit stopping time may be infinite; the displayed moment-generating-function bound now includes the indicator that the visit occurs. For M_t=exp(s sum X_t-s^2 N_t/8), bounded stopping followed by Fatou yields E[exp(s S_n)1_{tau_n<infinity}]<=exp(n s^2/8)."
+    },
+    {
+      "id": "D05",
+      "section": "4",
+      "verdict": "PASS",
+      "statement": "The subset union covers both signs via complements. The factor 2^K and the n(n+1) summation give the stated row-and-time simultaneous coverage without assuming the nth visit occurs almost surely."
+    },
+    {
+      "id": "D06",
+      "section": "3",
+      "verdict": "PASS",
+      "statement": "N_r explicitly counts all old, new and other generations used in the round's comparison. Row identity includes generation, history, action and outcome schema; probability, cost and terminal budgets are allocated jointly before observing round outcomes."
+    },
+    {
+      "id": "D07",
+      "section": "3",
+      "verdict": "PASS",
+      "statement": "The physical meaning of each action and its row generator is frozen. Post-data policy selection is limited to predeclared history-action rows satisfying the common event. Evidence for two fixed policy trees does not cover omitted actions or strategies."
+    },
+    {
+      "id": "D08",
+      "section": "8",
+      "verdict": "PASS",
+      "statement": "Every raw predicted terminal is projected to [-M,0] before any backup. Its error from a true terminal in the same interval cannot increase under projection."
+    },
+    {
+      "id": "D09",
+      "section": "8",
+      "verdict": "PASS",
+      "statement": "The leaf error must bound the projected prediction error, and subsequent predicted nodes use the same clipped F. Thus both true and predicted continuation vectors remain in the domain needed for the sup-norm Lipschitz bound."
+    },
+    {
+      "id": "D10",
+      "section": "8",
+      "verdict": "PASS",
+      "statement": "Predicted fees are explicitly nonnegative. The fee error remains the largest distance to the admitted true-fee interval, and unknown fees are not replaced by zero."
+    },
+    {
+      "id": "D11",
+      "section": "8",
+      "verdict": "PASS",
+      "statement": "The same complete policy is used in the model-error comparison. The recursive D_n bound handles unequal depths; the C^H terminal specialization is used only when all leaves have exactly depth H."
+    },
+    {
+      "id": "D12",
+      "section": "Appendix A1",
+      "verdict": "PASS",
+      "statement": "The shared-fair-Z counterexample is retained accurately. It satisfies only visible-history fairness and violates the new complete-filtration conditional-law requirement after the first true outcome."
+    },
+    {
+      "id": "D13",
+      "section": "Appendix A2",
+      "verdict": "PASS",
+      "statement": "The exact boxed-root counterexample, both radical root expressions, and the strict inequality above 1/8 are retained. Internal clipping is inactive, so the example isolates the missing predicted-leaf domain rather than an inverse or clipping error."
+    },
+    {
+      "id": "D14",
+      "section": "5-7",
+      "verdict": "PASS",
+      "statement": "CompletionTV distance and the 2 epsilon plus missing-mass bound, bounded-cost treatment, joint random-cost risk distinction, and complete-policy robust recursions are byte-identical to the previously reviewed sections."
+    },
+    {
+      "id": "D15",
+      "section": "9",
+      "verdict": "PASS",
+      "statement": "The strict root-gain tests and summable fresh-round budgets are unchanged. Adaptive predictor selection within the fixed common event is permitted; a physical-generation change still requires new applicable evidence or a proved transfer/uniform bound."
+    },
+    {
+      "id": "D16",
+      "section": "Status and project-basis paragraph",
+      "verdict": "PASS_WITH_SCOPE",
+      "statement": "The V2 status remains a review draft in the immutable source. The basis paragraph expressly avoids reconstructing the unavailable original package or changing prior actual outcomes. This peer accepts the mathematical source within that stated scope; it does not rewrite the source status or publish a repository ref."
+    }
+  ],
+  "repair_disposition": [
+    {
+      "finding": "R1",
+      "status": "CLOSED_IN_V2",
+      "reason": "Complete F / observed O, predictable row selection, fixed conditional row law, and the finite-visit indicator explicitly restore the martingale concentration premise."
+    },
+    {
+      "finding": "R2",
+      "status": "CLOSED_IN_V2",
+      "reason": "Projected predicted leaves and the shared bounded backup restore the value-domain hypothesis; nonnegative predicted fees preserve the target's cost contract."
+    },
+    {
+      "finding": "R3_SCOPE_CLARIFICATION",
+      "status": "EXPLICIT_IN_V2",
+      "reason": "All compared generation rows and all post-selected policy actions are counted and declared before the round's outcomes. This was a scope clarification, not a third counted V1 blocking finding."
+    }
+  ],
+  "accepted_proof_scope": [
+    "Fixed finite outcome schemas and complete observable-history policy trees.",
+    "A stationary row conditional law relative to the specified complete analysis filtration, conditional on round-start information.",
+    "Confirmed sampling membership; arbitrary missing outcomes handled through all completions rather than observed-only renormalization.",
+    "The explicit clipped NDU objective with M>0, rho>lambda>=0, beta>=0, beta*M<=1, and nonnegative admitted costs.",
+    "Complete deterministic feedback maps over the declared action rows; any randomization protocol whose law is used must be frozen in the physical row definition. No new claim about an undeclared randomized-policy class.",
+    "Root comparisons use one common selection-valid coverage event and the same fixed objective units and cost semantics.",
+    "For model error, true and predicted leaves and internal continuation values lie in [-M,0]; unequal-depth propagation follows the recursive bound.",
+    "Any numerical implementation must separately supply valid outward enclosures and a rational upper confidence radius. Decimal tolerance is not supplied as such a proof here."
+  ],
+  "limitations": [
+    "This is a mathematical and text-identity review, not a candidate, solver, gradient, model, media, sampling, training or calibration execution.",
+    "No natural-data coverage premise, actual conditional kernel, critic accuracy, complete host cost or physical generation improvement has been established by reading this paper.",
+    "Unknown errors, membership and costs remain unknown; a missing field is not zero.",
+    "The 14-file original package, its referenced basis files and prior actual-result records were not freshly fetched or re-audited in this cloud-only turn.",
+    "B07 transport V2's entire-package identity/build gate remains pending and is outside this review.",
+    "Only a peer-report blob is prepared for delivery; commit/tree/ref publication remains with the sole authorized publisher."
+  ],
+  "execution_counts": {
+    "candidate_imports": 0,
+    "candidate_calls": 0,
+    "numerical_roots_or_references": 0,
+    "simulations": 0,
+    "neural_or_torch_calls": 0,
+    "media_decodes": 0,
+    "provider_calls": 0,
+    "scientific_runs": 0,
+    "source_blob_fetches": 2,
+    "mathematical_checks": "Paper derivations only; JavaScript arithmetic used solely for text identity and section comparison."
+  }
+}

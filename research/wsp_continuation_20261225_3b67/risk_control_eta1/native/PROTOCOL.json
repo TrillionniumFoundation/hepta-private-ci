@@ -1,0 +1,49 @@
+{
+  "arms": [
+    "old_eta_zero",
+    "eta1_zero",
+    "old_eta_selected_bias",
+    "eta1_selected_bias"
+  ],
+  "compiler_base_commit": "5b486bb60da16f0444f8f894c1e6f792af6bf861",
+  "driver": {
+    "bytes": 13604,
+    "sha256": "fa2ec2e7cd3212a1cf418b14137945165bf86627b5f322786a98ae19270d22f1"
+  },
+  "failure": "retain result, raw logs and isolated state; no retry of unknown native invocation",
+  "fixture": {
+    "bytes": 69699,
+    "sha256": "07d26ece9575f55165d4e37c9bc1fd6bbc01979c61d3d4d3cf2ad050bf4088fa"
+  },
+  "kernel_reference_commit": "1ee84ed38eaf43e19bb5633b3e4c2a2b77a55b1e",
+  "native_negatives": [
+    "short input extent status10",
+    "illegal mask status11",
+    "scalar over32 status12"
+  ],
+  "new_LP_DP_PMF_calls": 0,
+  "new_backward_calls": 0,
+  "new_model_or_actor_calls": 0,
+  "output_semantics": "232 bytes returned; leading200 semantic bytes exactly compared; trailing32 multiply scratch retained only",
+  "parameters": {
+    "bytes": 1272,
+    "sha256": "d4e8466c8b8b0a56ddc75251adfc4c659410b9ca0af2de5d5ab22fefd9e54869"
+  },
+  "quality": "all native semantic score bytes must match saved exact outputs; selected eta1+bias must match all8 target and savedF64 actions",
+  "reference_files": {
+    "affine159.hia": {
+      "bytes": 21493,
+      "sha256": "fed59c13b8dc9c69266838769817d31957beb1b360e742c3fc1f12dbf8447048"
+    },
+    "codec.py": {
+      "bytes": 2388,
+      "sha256": "52a24c6a6ddfa180828cb6939232be5fbccbbce0179951f3775418d4f931ea09"
+    }
+  },
+  "restoration": "same-key completed response replay; activeleases0; no persistent policy weight mutation",
+  "rows_per_arm": 8,
+  "schema": "hepta.eta1-native-affine159-fixed-protocol.v1",
+  "scope": "component qualification; no old resident three-role contract, encoder/RNG, physical costs, joint publication or production quality claim",
+  "selection": "no selection; execute all four previously frozen arms",
+  "wall_seconds": 120
+}

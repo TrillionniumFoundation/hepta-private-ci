@@ -1,0 +1,131 @@
+{
+  "candidate_work_attempts": 6911,
+  "case_gates": {
+    "all_candidate_checks": true,
+    "all_reference_checks": true,
+    "candidate_26": true,
+    "candidate_before_reference": true,
+    "modules_unchanged": true,
+    "positive_8": true,
+    "reference_8": true,
+    "rejected_18": true,
+    "scope_deny_all": true,
+    "source_unchanged": true
+  },
+  "coverage_limits": [
+    "R18 covers only a pre-expired core deadline, not late partial timing.",
+    "R01 covers bool, not every non-Fraction type.",
+    "Eight fixed directions do not exhaust every Jacobian column.",
+    "Zero first-order mass may still be born at order two.",
+    "No physical P calibration, encoder/HCSN update or owner execution."
+  ],
+  "environment": {
+    "affinity": [
+      0
+    ],
+    "aggregate_cgroup_memory_bytes": null,
+    "aggregate_cgroup_memory_verified": false,
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "python": "3.12.16",
+    "rlimit_as": [
+      536870912,
+      536870912
+    ],
+    "rlimit_cpu": [
+      80,
+      85
+    ],
+    "rlimit_fsize": [
+      2097152,
+      2097152
+    ]
+  },
+  "host": {
+    "HOST_STDERR.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "HOST_STDOUT.log": {
+      "bytes": 590,
+      "sha256": "dfdca75a16c7c2301b8fc23c55c0e4bc23c02d61e5c16cc2d49ac40f71ed4631"
+    }
+  },
+  "originals": [
+    {
+      "bytes": 49105,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/execution/joint_mass26_actual_local_v1/science/QUALIFICATION.json",
+      "sha256": "e3e274aea33736db497245e52f4c2765d481626eac0596371a757b21c0c36c0f"
+    },
+    {
+      "bytes": 15214,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/execution/joint_mass26_actual_local_v1/science/TERMINAL_GATE.json",
+      "sha256": "63f8370cf33098cf26ae3504fd5b4cf9bc0ea1a2a06f5f0b4e674b01a6033bfc"
+    },
+    {
+      "bytes": 11639,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/execution/joint_mass26_actual_local_v1/science/CASE_SEAL.json",
+      "sha256": "0598eb5b855a66ee76be60c20deae78815aa4c4c626dbde0ba333547b3fa6115"
+    },
+    {
+      "bytes": 4043,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/execution/joint_mass26_actual_local_v1/science/REFERENCE_SEAL.json",
+      "sha256": "d9b1ad1180f42d513edf30fb35453d129cd7ea307899479a5bf3c8d0ff345ed8"
+    },
+    {
+      "bytes": 30068,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/execution/joint_mass26_actual_local_v1/RUN_RECEIPT.json",
+      "sha256": "44f37dfacec157e348b603a493968ed45bebda7389001dcffcd2bc919adc4935"
+    },
+    {
+      "bytes": 16902,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/execution/joint_mass26_actual_local_v1/ARTIFACT_MANIFEST.json",
+      "sha256": "131f8cb2dc6f870aafa8a4f1e3a1760426856a15cdacf8a6db532da87e898d1a"
+    }
+  ],
+  "positive_ids": [
+    "P01_one_state_constant",
+    "P02_nonsymmetric_critic",
+    "P03_joint_b_and_kernel",
+    "P04_tiny_positive_mass",
+    "P05_first_order_support_birth",
+    "P06_second_order_support_birth",
+    "P07_duplicate_sensor_joint_law",
+    "P08_full_shape"
+  ],
+  "reference_arithmetic_steps": 4138,
+  "supervision": {
+    "adopted_descendants": [],
+    "affinity": [
+      0
+    ],
+    "all_reaped": [
+      {
+        "pid": 8,
+        "returncode": 0
+      }
+    ],
+    "cleanup": {
+      "complete": true,
+      "killed_pids": [],
+      "seconds": 0.0000093039998319
+    },
+    "complete_tree_quiescent": true,
+    "error": null,
+    "leader_left_descendants": false,
+    "passed": true,
+    "per_process_rlimit_as": [
+      536870912,
+      536870912
+    ],
+    "schema": "hepta.completion-scientific-supervision.v1",
+    "scientific_deadline_seconds": 55,
+    "scientific_exit_code": 0,
+    "scientific_leader_pid": 8,
+    "scientific_seconds": 4.334984646000521,
+    "scientific_timeout": false,
+    "subreaper_readback": true,
+    "supervisor_pid": 7,
+    "whole_tree_memory_enforcement": "requires separate authoritative runtime receipt"
+  },
+  "whole_bytes": 1279605
+}

@@ -24,6 +24,7 @@ use crate::CellExecutionError;
 use crate::CellInferenceReadbackPortV1;
 use crate::CellInputEncoderV1;
 use crate::CellJournalPartitionV1;
+use crate::CellKernelV1;
 use crate::CellOwnerJournalV1;
 use crate::CellOwnerSnapshotV1;
 use crate::CellScopeV1;
@@ -41,10 +42,10 @@ use crate::recover_cell_inference;
 /// Fixed definitions and one witnessed journal for a single Agent/principal/run.
 /// Model parameters may differ between cells; no per-step definition is accepted.
 /// This owner performs no selection, promotion, parameter adoption or effects.
-pub struct CellPopulationRunV1<W: AnchorWitnessStore> {
-    specs: Vec<CellJournalPartitionV1>,
+pub struct CellPopulationRunV1<W: AnchorWitnessStore, K: CellKernelV1 = crate::SparseConfig> {
+    specs: Vec<CellJournalPartitionV1<K>>,
     versions: Vec<(StableId, Digest32)>,
-    journal: CellOwnerJournalV1<W>,
+    journal: CellOwnerJournalV1<W, K>,
 }
 
 impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
@@ -55,6 +56,19 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
         file: File,
         witness: W,
         specs: Vec<CellJournalPartitionV1>,
+        max_records: usize,
+    ) -> Result<Self, CellExecutionError> {
+        Self::open_with_kernel(file, witness, specs, max_records)
+    }
+}
+
+impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, K> {
+    /// Admit one typed cohort. Each partition has a frozen definition. The
+    /// checkpoint type must be the same for the complete journal.
+    pub fn open_with_kernel(
+        file: File,
+        witness: W,
+        specs: Vec<CellJournalPartitionV1<K>>,
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {
         let first = specs.first().ok_or(CellExecutionError::CapacityExceeded)?;
@@ -90,12 +104,32 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
         &self.versions
     }
 
+    /// Query the kernel installed in this exact partition, including at
+    /// revision zero when the checkpoint itself does not yet exist.
+    pub fn uses_sparse_checkpoint(&self, scope: &CellScopeV1) -> Result<bool, CellExecutionError> {
+        let native = &self.specs[self.partition_index(scope)?].definition.native;
+        Ok(native.uses_sparse_checkpoint())
+    }
+
+    /// Read the frozen classification from the admitted table only.
+    pub fn role_for(
+        &self,
+        scope: &CellScopeV1,
+    ) -> Result<Option<(crate::CellFamilyV1, codex_hepta_types::CellRoleV1)>, CellExecutionError>
+    {
+        let definition = &self.specs[self.partition_index(scope)?].definition;
+        Ok(definition
+            .native
+            .role_seal()
+            .map(crate::cell_role::RoleSeal::classification))
+    }
+
     /// Execute through the existing control port, preserving durable admission
     /// and measured host queue cost. Exact completed retries return their stored
     /// receipt without encoding or dispatch; pending work requires readback.
     pub fn step(
         &mut self,
-        encoder: &impl CellInputEncoderV1,
+        encoder: &impl CellInputEncoderV1<K>,
         control: &mut impl NeuronInferenceControlPort,
         input: CellStepInputV1,
         mut clock_micros: impl FnMut() -> u64,
@@ -122,7 +156,7 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
     /// measurements remain pending; late resolution preserves cost and abstains.
     pub fn recover_step(
         &mut self,
-        encoder: &impl CellInputEncoderV1,
+        encoder: &impl CellInputEncoderV1<K>,
         readback: &mut impl CellInferenceReadbackPortV1,
         input: CellStepInputV1,
         mut clock_micros: impl FnMut() -> u64,
@@ -155,9 +189,25 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
         self.journal.recover()
     }
 
-    pub fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError> {
+    pub fn snapshot(
+        &self,
+        scope: &CellScopeV1,
+    ) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError> {
         self.partition_index(scope)?;
         self.journal.snapshot(scope)
+    }
+
+    /// Observe this owner's current committed checkpoint and exact receipt after
+    /// checking the independent witness. An old operation cannot select new state.
+    pub fn witnessed_checkpoint(
+        &self,
+        scope: &CellScopeV1,
+        operation_id: &StableId,
+        semantic_request_digest: Digest32,
+    ) -> Result<crate::CellWitnessedCheckpointV1<K>, CellExecutionError> {
+        self.partition_index(scope)?;
+        self.journal
+            .witnessed_checkpoint(scope, operation_id, semantic_request_digest)
     }
 
     /// Source invalidation retains the original definition table. This is the
@@ -181,12 +231,60 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
     }
 }
 
+impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, crate::CellRoleKernelV1<K>> {
+    /// Roles in the original admitted order. No mutable configurations or
+    /// checkpoints are exposed.
+    pub fn bound_roles(
+        &self,
+    ) -> impl Iterator<Item = (&CellScopeV1, &codex_hepta_types::CellDefinitionV2)> {
+        self.specs
+            .iter()
+            .map(|spec| (&spec.scope, spec.definition.native.role()))
+    }
+
+    /// Require both the exact committed decision and a current witness after
+    /// lookup. Superseded or pending operations cannot supply current metrics.
+    pub fn current_role_evidence_digest(
+        &self,
+        input: &CellStepInputV1,
+        observation_artifact: Digest32,
+    ) -> Result<Digest32, CellExecutionError> {
+        let definition = &self.specs[self.partition_index(&input.scope)?].definition;
+        let digest = definition.role_evidence_digest(&self.journal, input, observation_artifact)?;
+        self.require_current(input)?;
+        Ok(digest)
+    }
+
+    pub fn check_current_role_metrics(
+        &self,
+        input: &CellStepInputV1,
+        observation_artifact: Digest32,
+        metrics: &codex_hepta_types::CellRoleMetricReceiptV1,
+    ) -> Result<Digest32, CellExecutionError> {
+        let definition = &self.specs[self.partition_index(&input.scope)?].definition;
+        let digest =
+            definition.check_role_metrics(&self.journal, input, observation_artifact, metrics)?;
+        self.require_current(input)?;
+        Ok(digest)
+    }
+
+    fn require_current(&self, input: &CellStepInputV1) -> Result<(), CellExecutionError> {
+        let definition = &self.specs[self.partition_index(&input.scope)?].definition;
+        let request = canonical_cell_step_request_digest_v1(definition, input)?;
+        self.witnessed_checkpoint(&input.scope, &input.operation_id, request)?;
+        Ok(())
+    }
+}
+
 #[path = "cell_population_staged.rs"]
 mod staged;
 pub use staged::CellDeferredPreparationV1;
 pub use staged::CellDispatchTimingV1;
 pub use staged::CellPendingDispatchV1;
 pub use staged::CellPreparedDispatchV1;
+
+#[path = "cell_population_genesis.rs"]
+mod genesis;
 
 #[cfg(test)]
 #[path = "cell_population_tests.rs"]

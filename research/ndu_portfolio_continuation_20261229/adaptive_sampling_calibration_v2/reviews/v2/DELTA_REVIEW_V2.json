@@ -1,0 +1,83 @@
+{
+  "schema": "adaptive_sampling_ndu_independent_delta_review.v2",
+  "status": "PASS_SOURCE_MATH_DELTA",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewer": "natural_inputs_decoder",
+  "author": "root",
+  "scope": "仅对 V1→V2 的第15行单段修改作完整差异审；沿用原20项纸面审阅，不重做统计或数值执行。",
+  "sources": {
+    "paper_v1": {
+      "bytes": 7615,
+      "lines": 121,
+      "sha256": "d3f4764a28e79eff8433978f3db0ff275446ee39589b4a7e81948f5be3e23d2e",
+      "blob": "c19d9f40de3fecc5b8714ef1d46c95e4c9677bfa"
+    },
+    "paper_v2": {
+      "bytes": 7780,
+      "lines": 121,
+      "sha256": "d53dddbe3313dd059278afe5e91657583faa1081613bf2d5dbf15ede41ab0f1d",
+      "blob": "33bd58a6e6f8eeea3625d81bde645b558423aa59"
+    },
+    "prior_review": {
+      "path": "INDEPENDENT_MATH_REVIEW_V1.json",
+      "bytes": 10482,
+      "sha256": "a0f7f3063fcf645de94b06e0c2884f1ba672ddb1b380d48893d54c0eb2b21d5e",
+      "blob": "34a39129739c61d50f99cd8e47d97e6e2940c2ce"
+    }
+  },
+  "checks": [
+    {
+      "id": "D01",
+      "status": "PASS",
+      "finding": "两个原文均为121行；逐行比较仅第15行变化，其余120行、式(1)–(9)、常数、证明、手算锚与统计前提逐字不变。"
+    },
+    {
+      "id": "D02",
+      "status": "PASS",
+      "finding": "经验频率明确定义在 N>0；未把零样本备用律称为经验观测。"
+    },
+    {
+      "id": "D03",
+      "status": "PASS",
+      "finding": "N=0 的后续 qhat 记号绑定到事先声明的合法备用律，使后续 TV 表达式定义完整。"
+    },
+    {
+      "id": "D04",
+      "status": "PASS",
+      "finding": "N=0 且 d>=2 时半径1覆盖任意合法备用律；d=1 时唯一合法律使 TV=0，因此半径0。"
+    },
+    {
+      "id": "D05",
+      "status": "PASS",
+      "finding": "补明零样本定义不消耗新数据，不改变可预测选行、固定条件律、全部时刻共同事件或任意停时结论。"
+    },
+    {
+      "id": "D06",
+      "status": "PASS",
+      "finding": "原 S01 已闭合。基础失败指数 k 与 epoch 因子仍分开；未把 k+ell 送入旧 fixed-n 接口，也未声明自然校准或实现完成。"
+    }
+  ],
+  "findings": {
+    "required_changes": [],
+    "closed": [
+      "S01"
+    ],
+    "remaining_scope": [
+      "实际条件律固定、版本与行索引可预测等概率前提仍需实际证据。",
+      "本次只核不可变 Git 字符原文与元数据；没有本地 after-hash、AST、编译、测试或科学执行。"
+    ]
+  },
+  "execution": {
+    "candidate_imports": 0,
+    "ast": 0,
+    "numerical_evaluations": 0,
+    "statistical_sampling": 0,
+    "models": 0,
+    "git_ref_writes": 0,
+    "local_materialization": false
+  },
+  "preserved_history": {
+    "paper_v1": true,
+    "prior_20_check_review": true
+  }
+}

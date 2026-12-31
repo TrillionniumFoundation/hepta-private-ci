@@ -1,0 +1,133 @@
+{
+  "active_prediction_workers": 0,
+  "automatic_trading": false,
+  "broker_orders_sent": 0,
+  "broker_queries": 0,
+  "calendar_proves_data_or_worker_admission": false,
+  "canonical_owner_connected": false,
+  "closed_coverage_diagnostics": {
+    "counts": {
+      "CENSORED": 1614,
+      "OBSERVED": 475,
+      "pending": 0
+    },
+    "counts_scope": "PLANS_WITH_COMPATIBLE_FINAL_PROGRESS_ONLY_HISTORY_NOT_RECONSTRUCTED",
+    "model_performance_result": false,
+    "pending_count_scope": "SLOTS_WITHOUT_RECORDED_OUTCOME_NOT_ACTIVE_TRIALS"
+  },
+  "current_blockers": [
+    "HOST_FULL_MEMORY_PSI_PRESSURE",
+    "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+  ],
+  "current_segment_capture_counts": {
+    "FAILURE": 25,
+    "QUOTE": 0
+  },
+  "current_segment_failure_reasons": {
+    "SOCKET_CONNECT_FAILED": 25
+  },
+  "direct_root_observation": true,
+  "evaluation_counts": {
+    "REJECTED": 71
+  },
+  "evaluation_top_level_record_counts": {
+    "censored": 3431,
+    "not_same_scope_as_closed_coverage": true,
+    "observed": 1005
+  },
+  "full_memory_psi": {
+    "avg10": 3.2,
+    "avg60": 1.37
+  },
+  "initial_multifile_read": "failed without partial content; recovered only by separate bounded original file reads",
+  "job_counts": {
+    "ADMITTED": 0,
+    "COMPLETED": 114,
+    "FAILED": 2,
+    "RUNNING": 0
+  },
+  "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "latest_registration": {
+    "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "future_observations": 0,
+    "parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+    "reason": "NO_CONTINUOUS_OPEN_WINDOW_FITS",
+    "registration_is_performance_result": false,
+    "state": "NO_FORWARD_TRIAL",
+    "training_state": "COMPLETED",
+    "trial_allocated": false
+  },
+  "memory_available_bytes": 12185358336,
+  "memory_pressure_causality_established": false,
+  "minimum_available_bytes": 8589934592,
+  "model_forwards": 0,
+  "new_training": 0,
+  "next_declared_regular_calendar_open_new_york": "2026-12-27T17:15:00.000-05:00",
+  "prior_regular_session_outage_unrecovered": true,
+  "schema": "hepta.wsp.pocket4.bounded-status-read.v3",
+  "scope": "Three independent version-bound original file reads; not an atomic snapshot, service repair, model experiment or broker query.",
+  "segment_counts_are_cumulative": false,
+  "service_changes": 0,
+  "source_data_state": "CAPTURE_UNAVAILABLE",
+  "source_files": {
+    "control": {
+      "bytes": 16105,
+      "sha256": "0676e82f84ea919f8cc8537028a9b74a3912d6d1c82c9d3dadc05472d32b7f34",
+      "source_at_ms": 1798252295988,
+      "source_time_new_york": "2026-12-25T21:31:35.988000-05:00",
+      "version": "66306:33451011:16105:1798252295988718254:1798252296264894052"
+    },
+    "evaluation": {
+      "bytes": 2893,
+      "sha256": "8ef97f7b6a33be979a248133a5b62ec50ecbb52fb96598c01fc2a48878197c53",
+      "source_at_ms": 1798252316898,
+      "source_time_new_york": "2026-12-25T21:31:56.898000-05:00",
+      "version": "66306:33451015:2893:1798252316899405584:1798252316900911812"
+    },
+    "input": {
+      "bytes": 2871,
+      "sha256": "9211c6717d6d14c8b989c688ff904e8904850b90a1d232bc672a894e1f760016",
+      "source_at_ms": 1798252316197,
+      "source_time_new_york": "2026-12-25T21:31:56.197000-05:00",
+      "version": "66306:33451014:2871:1798252316198048858:1798252316286881875"
+    }
+  },
+  "source_fresh": false,
+  "trainer_state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+  "training_lineage": {
+    "auxiliary_action_phase": {
+      "encoder_parameters_updated": false,
+      "epochs": 4,
+      "gradient_norm_cap": 1.0,
+      "loss_weight": 0.1,
+      "max_optimizer_steps": 80,
+      "max_pairs": 20,
+      "max_unique_rows": 40,
+      "optimizer": "SEPARATE_ACT_ONLY_AdamW",
+      "price_parameters_updated": false,
+      "repeated_presentations_are_new_independent_rows": false
+    },
+    "completed_jobs_are_cumulative_updates": false,
+    "episode_profile": {
+      "batch_order": "FROZEN_CAUSAL_PARENT_BALANCED_ORDER_REPEATED",
+      "batch_rows": 2,
+      "checkpoint_epochs": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "checkpoint_selection": "FIXED_BUDGET_FINAL",
+      "epochs": 4,
+      "max_optimizer_steps": 64,
+      "max_unique_rows": 32,
+      "measurement_scope": "TRAINING_ONLY_NOT_FORWARD_EFFICACY",
+      "optimizer_state": "CONTINUOUS_WITHIN_EPISODE",
+      "schema": "heptatrader.laya-training-episode-profile.v1"
+    },
+    "mode": "BOUNDED_CONTINUOUS_EPISODE_FROM_CONFIGURED_PARENT",
+    "optimizer_reset_between_epochs": false,
+    "optimizer_reset_each_job": true
+  },
+  "weight_writes": 0
+}

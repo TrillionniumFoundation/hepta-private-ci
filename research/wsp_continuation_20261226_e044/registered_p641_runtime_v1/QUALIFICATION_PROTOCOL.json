@@ -1,0 +1,159 @@
+{
+  "Actor_calls": 0,
+  "actual_Core_calls": 0,
+  "actual_native_calls": 0,
+  "attempts": 1,
+  "case_count": 40,
+  "case_names": [
+    "original_complete_generation_7",
+    "fit_container_generation_uint64_max",
+    "zero_program_identity",
+    "cold_without_intent",
+    "stale_checkpoint_sha",
+    "stale_model_revision",
+    "stale_profile_id",
+    "corrupt_gzip",
+    "wrong_before_network",
+    "stage_outside_head147",
+    "stage_nonfinite",
+    "stage_over_radius",
+    "source_copy_path",
+    "source_hash_mismatch",
+    "source_missing_binding",
+    "kernel_hash_mismatch",
+    "native_image_mismatch",
+    "native_metadata_digest_mismatch",
+    "native_abi_repin",
+    "native_exports_repin",
+    "service_identity_mismatch",
+    "generation_zero",
+    "generation_overflow",
+    "generation_numeric",
+    "generation_leading_zero",
+    "owner_outside_namespace",
+    "slot_outside_namespace",
+    "registration_extra_field",
+    "noncanonical_radius",
+    "forward_ack_lost",
+    "inverse_ack_lost",
+    "close_ack_lost",
+    "actual_stage_mismatch",
+    "forward_buffer_metadata_mismatch",
+    "forward_result_generation_mismatch",
+    "inverse_buffer_mismatch",
+    "owner_creation_ack_lost",
+    "stage_changed_after_forward",
+    "before_symlink",
+    "before_hardlink"
+  ],
+  "completed_artifact_limit_is_not_directory_failure_quota": true,
+  "expected_fake_invocations": 17,
+  "fits": 0,
+  "fixtures": {
+    "fit_container": {
+      "checkpoint": {
+        "bytes": 161927,
+        "path": "/dev/shm/e044_r26/neuron_v6_complete/artifacts/candidates/direct_wait.private.json.gz",
+        "sha256": "1292ce86342a61bb29bed2d083e0dc7c5b3a1fad57cca67f03e7f20127dd9bcd"
+      },
+      "model_revision": "archive-v6-direct-wait-1292ce86"
+    },
+    "original_complete": {
+      "checkpoint": {
+        "bytes": 172222,
+        "path": "/dev/shm/e044_r26/neuron_v6_complete/artifacts/ORIGINAL_CHECKPOINT.private.json.gz",
+        "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+      },
+      "model_revision": "archive-e6-original-da7e7701"
+    }
+  },
+  "kernel_source": {
+    "bytes": 13305,
+    "path": "/workspace/scratch/e04463665915/hia_wsp_runtime/continuation_20261226/qualification/p641_rust/payload/patch_head147_f64.hia",
+    "sha256": "76cc6ff0faef688a1c18882cf9c712fc9d5c9e85bb898dcbb1aeac6baaa71b4b"
+  },
+  "limits": {
+    "address_space_bytes": 268435456,
+    "completed_artifact_bytes": 16777216,
+    "cores": 1,
+    "cpu_hard": 21,
+    "cpu_soft": 20,
+    "nice": 19,
+    "outer_wall_seconds": 35,
+    "single_file_bytes": 2097152,
+    "wall_seconds": 30
+  },
+  "no_automatic_retry": true,
+  "radius": "708199901541993/1125899906842624",
+  "schema": "hepta.registered-p641-explicit-fake-protocol.v1",
+  "scope": "explicit fake service applies unchanged P641 reference byte specification; no native/quality/live-CAS claim",
+  "source_files": {
+    "artifacts": {
+      "bytes": 8220,
+      "path": "/workspace/scratch/e04463665915/hia_wsp_runtime/continuation_20261226/candidate/workers/weight/weight_runtime/artifacts.py",
+      "sha256": "692469a22b9fe5ee72ad7f6cc1898aa0a9be3dfa27ae917472a73a991c449978"
+    },
+    "design": {
+      "bytes": 7098,
+      "path": "/workspace/scratch/e04463665915/continuation_20261226/registered_p641_runtime_v1/DESIGN.zh.md",
+      "sha256": "4cd081e134828d9ee0ac1f7e06652de327216dc99c4410866bebd6e751563bee"
+    },
+    "errors": {
+      "bytes": 2169,
+      "path": "/workspace/scratch/e04463665915/hia_wsp_runtime/continuation_20261226/candidate/workers/weight/weight_runtime/errors.py",
+      "sha256": "cde878a11012eab19c706749433057e44ceaddc4c9984befabd39fdb6fec4a77"
+    },
+    "metadata_preparer": {
+      "bytes": 4970,
+      "path": "/workspace/scratch/e04463665915/continuation_20261226/registered_p641_runtime_v1/prepare_protocol.py",
+      "sha256": "483cc79e0150e1924849edf1fd8098f9708905b0d8ea9911e5538c8db3668fc8"
+    },
+    "native_lifecycle": {
+      "bytes": 30223,
+      "path": "/workspace/scratch/e04463665915/hia_wsp_runtime/continuation_20261226/candidate/workers/weight/weight_runtime/native_lifecycle.py",
+      "sha256": "ce21a69cb1f49c10cfc11446dbccff2df99fb23065af71bb3031bf27fd23e4c7"
+    },
+    "native_p641_transaction": {
+      "bytes": 12820,
+      "path": "/workspace/scratch/e04463665915/hia_wsp_runtime/continuation_20261226/candidate/workers/weight/weight_runtime/native_p641_transaction.py",
+      "sha256": "f1cf781477d5bccb132022ddb13c05c1a327e4bbd0f36f3c7e57d6bc7329806e"
+    },
+    "native_quality": {
+      "bytes": 42628,
+      "path": "/workspace/scratch/e04463665915/hia_wsp_runtime/continuation_20261226/candidate/workers/weight/weight_runtime/native_quality.py",
+      "sha256": "25256d922b86e5f800504dccca5aa7f58a2a075657a83d64a58b413ae1289d9e"
+    },
+    "p641_words": {
+      "bytes": 9503,
+      "path": "/workspace/scratch/e04463665915/hia_wsp_runtime/continuation_20261226/candidate/workers/weight/weight_runtime/p641_words.py",
+      "sha256": "315451fb4e1b18422d5af0f39b4ff131a1e6b878590184a6e8ef7c605b9788af"
+    },
+    "package_init": {
+      "bytes": 108,
+      "path": "/workspace/scratch/e04463665915/hia_wsp_runtime/continuation_20261226/candidate/workers/weight/weight_runtime/__init__.py",
+      "sha256": "862d339000dbd89612c26972f2bad73fc2b3159a1db22e0146a5e4771a537ba1"
+    },
+    "qualifier": {
+      "bytes": 27009,
+      "path": "/workspace/scratch/e04463665915/continuation_20261226/registered_p641_runtime_v1/qualify_registered_p641.py",
+      "sha256": "a1f4f87d298aeedf69239462c87ee87cd4e686999751fe0084df318aef37bf37"
+    },
+    "registered_e6": {
+      "bytes": 12990,
+      "path": "/workspace/scratch/e04463665915/continuation_20261226/registered_e6_profile_v1/registered_e6.py",
+      "sha256": "50e1910ffbd318474b9219ffb52abe36e4aa195c7d4ba2c912649ec18415315a"
+    },
+    "registered_p641_transaction": {
+      "bytes": 14017,
+      "path": "/workspace/scratch/e04463665915/continuation_20261226/registered_p641_runtime_v1/weight_runtime/registered_p641_transaction.py",
+      "sha256": "3d85fb762551113a134ab7af2e67f227d43f2570717013c15cce14f08f450ee5"
+    },
+    "runner": {
+      "bytes": 5561,
+      "path": "/workspace/scratch/e04463665915/continuation_20261226/registered_p641_runtime_v1/run_fake_qualification_once.py",
+      "sha256": "17b9042baea927d6c7156d49733f2084da325b341933e084fb6d75b42345579d"
+    }
+  },
+  "state": "frozen_source_pending_review_publication_and_first_execution",
+  "worlds": 0
+}

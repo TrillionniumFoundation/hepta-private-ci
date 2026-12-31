@@ -1,0 +1,137 @@
+{
+  "counts": {
+    "buffer_scalars": 1,
+    "chunks": 3,
+    "materialized_scalars": 325,
+    "nonzero_buffer_scalars": 1,
+    "nonzero_parameter_scalars": 324,
+    "parameter_scalars": 324,
+    "physical_bytes": 1684
+  },
+  "format": "npy-v1-f32le",
+  "max_chunk_bytes": 1048576,
+  "metadata": {
+    "base_checkpoint_digest": "e5454e17097479f5b7a61d7b28de6bf22b7825dcfabb10b68cbca287868792a4",
+    "base_generation": 0,
+    "base_model_digest": "808929563a9cc54d93ab5ede87079a8736955b28c597111f649d37c5488165cc",
+    "coefficient_order": [
+      "signal_weight",
+      "observed_velocity_weight",
+      "innovation_weight",
+      "inverse_tracking_quadratic",
+      "half_impulse_l1_penalty"
+    ],
+    "compact_usage": "actual CTRL innovation channel; replace drive readout, retain the other thirteen channels",
+    "compiler_source_sha256": "99e9fcfe085e88dfb8f3fb374700bf8c815d05f3874ffce51bf810cf023b64d5",
+    "control_constraint": "absolute command <= min(1, remaining_impulse/(dt*remaining_ticks))",
+    "derivation": "exact scalar soft threshold for constant-command quadratic tracking plus L1 impulse cost",
+    "effort_weight": 0.05,
+    "fitted_examples": 0,
+    "forecast": "current target held constant; zero unknown future force; no target-family or future-target access",
+    "gradient_steps": 0,
+    "horizon": 64,
+    "initial_impulse": 0.9,
+    "installation_version": 1,
+    "numerical_optimizer_calls": 0,
+    "plant": {
+      "damping": 0.7,
+      "dt": 0.1,
+      "mass": 1.0,
+      "stiffness": 0.15
+    },
+    "profile_order": [
+      "dt",
+      "initial_impulse",
+      "velocity_ema_new_weight",
+      "maximum_command"
+    ],
+    "public_inputs": [
+      "current bounded measured position",
+      "current target",
+      "sensor quality score",
+      "remaining impulse fraction",
+      "public horizon and resettable episode tick"
+    ],
+    "runtime_scope": "one numerical control component; not the primary RSI foundation architecture",
+    "schema": "hepta.hcsn.declared-budget-controller.v1",
+    "searched_candidates": 0,
+    "semantic_generalization_measured": false,
+    "sensor_quality_score": "validated by compact field; not used as a calibrated posterior",
+    "stored_buffer_count": 1,
+    "stored_parameter_count": 324,
+    "velocity": "causal EMA of finite differences of measured position; no true velocity access"
+  },
+  "schema": "hepta.hcsn.foundation.chunked-parameters.v2",
+  "tensors": [
+    {
+      "assignment": "analytic constant-command quadratic and L1 impulse cost from declared plant",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 320,
+          "file": "chunk_00000000.npy",
+          "file_bytes": 1408,
+          "nonzero": 320,
+          "offset": 0,
+          "sha256": "0c543ae643209c547efb833c55bed3fa4ef2a7cd79e2771515d1debad7f83f85"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "horizon_coefficients",
+      "nonzero": 320,
+      "numel": 320,
+      "owner": 0,
+      "payload_sha256": "308c6e5c44f166e4c5d7ca698b30dcda94af9606c297f9ab6751fb7edbc923b3",
+      "shape": [
+        64,
+        5
+      ]
+    },
+    {
+      "assignment": "declared dt, initial impulse, damping-pole observer and command cap",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 4,
+          "file": "chunk_00000001.npy",
+          "file_bytes": 144,
+          "nonzero": 4,
+          "offset": 0,
+          "sha256": "c15b03973c77068d1038b5923373ba307d05ba6deb2d05fd8671f26ef6af3821"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "runtime_profile",
+      "nonzero": 4,
+      "numel": 4,
+      "owner": 0,
+      "payload_sha256": "02179f673213cb487c5505249498b9fa588ae50f9975d6c226c055f8b02c26af",
+      "shape": [
+        4
+      ]
+    },
+    {
+      "assignment": "public episode length; controller clock resets at each episode",
+      "category": "buffer",
+      "chunks": [
+        {
+          "count": 1,
+          "file": "chunk_00000002.npy",
+          "file_bytes": 132,
+          "nonzero": 1,
+          "offset": 0,
+          "sha256": "37aa6511a35cb62bdf89ef802437f6a230394e0cb5dff67d69035aa25bf06aa5"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "episode_horizon",
+      "nonzero": 1,
+      "numel": 1,
+      "owner": 0,
+      "payload_sha256": "8568e5a1fe347c4aa003af9f44d1f42d104b5e40ea0502e869357877af7fb537",
+      "shape": [
+        1
+      ]
+    }
+  ]
+}

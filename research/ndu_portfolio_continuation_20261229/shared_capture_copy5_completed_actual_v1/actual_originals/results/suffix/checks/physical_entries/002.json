@@ -1,0 +1,75 @@
+{
+  "attempted_root_entry": true,
+  "batch_id": "pruned.slot.4",
+  "kind": "video",
+  "members": [
+    "controller",
+    "video"
+  ],
+  "process": {
+    "actions": [
+      "advance",
+      "initialize",
+      "readout",
+      "stop"
+    ],
+    "binding": {
+      "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+      "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+      "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+      "resource_profile_digest": "c897781ead48f452def97f3164e08d642084eea63ff1ba6517656b17ea13095d",
+      "support_digest": "5d0eca7c1d9ce52c65a9ad816ad67a3d77e62776153f2d2a27d8493b3a1a0799"
+    },
+    "epoch": 1,
+    "pending_operation": "pruned.slot.4:video",
+    "process_id": "video",
+    "revision": 5,
+    "run_id": "copy-pruned",
+    "state_digest": "8142dcb882fb4fca6247a08ef6fe9f5e2244eae55d430542cef48848e7c0cba9",
+    "status": "pending"
+  },
+  "remaining": {
+    "dense_macs": 953856,
+    "events": 92,
+    "neural_calls": 5,
+    "output_bytes": 24576
+  },
+  "tickets": [
+    {
+      "action": "dispatch",
+      "cost": {
+        "dense_macs": 0,
+        "events": 0,
+        "neural_calls": 0,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 1,
+        "process_id": "controller",
+        "revision": 7,
+        "run_id": "copy-pruned",
+        "state_digest": "1bdbec6696a63b3fea7ecb7cfe68ac51d8db51ff31f2d1a6d2050626210eb51f"
+      },
+      "operation_id": "pruned.slot.4:controller"
+    },
+    {
+      "action": "advance",
+      "cost": {
+        "dense_macs": 182272,
+        "events": 64,
+        "neural_calls": 1,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 1,
+        "process_id": "video",
+        "revision": 5,
+        "run_id": "copy-pruned",
+        "state_digest": "8142dcb882fb4fca6247a08ef6fe9f5e2244eae55d430542cef48848e7c0cba9"
+      },
+      "operation_id": "pruned.slot.4:video"
+    }
+  ],
+  "used_operations": 14,
+  "validation_passed": true
+}

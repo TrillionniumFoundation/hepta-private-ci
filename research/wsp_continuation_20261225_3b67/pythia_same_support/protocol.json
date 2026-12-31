@@ -1,0 +1,73 @@
+{
+  "task": "official TP0 / TP0+ mechanism replication on independent fixture",
+  "paper_table_replication": false,
+  "methods": [
+    "original",
+    "tp0_tau_0.9",
+    "tp0_tau_0.5",
+    "tp0plus",
+    "tp0plus_reverse",
+    "tp0plus_random",
+    "same_support_bp"
+  ],
+  "selection": "Frozen before test; require target top1 and dev preservation >=0.9; maximize dev-prefix hits, then minimize dev KL, then delta L2; otherwise original.",
+  "bp": {
+    "steps": 32,
+    "optimizer": "Adam",
+    "lr": 0.05,
+    "kl_weight": 1.0,
+    "start": "original weights",
+    "support": "same last-layer neuron: 128 input weights + 1 bias + 128 output weights",
+    "early_stopping": false
+  },
+  "controls": "TP0+ delta negated or random direction with same support and per-tensor delta L2 before float32 rounding",
+  "statistical_units": "Six prespecified tasks. Prefixes and shared preservation prompts are repeated measurements within a task, not independent trials. One fixed random-control seed is reused; no significance or population-generalization claim is intended.",
+  "metric_scope": "target_top1 is counterfactual edit success, not truth accuracy. Test prefixes reuse each target prompt with unseen prefixes. Original is measured on the same test inputs. Eligibility may skip an item only for a multi-token or already-top1 target, before editing.",
+  "selection_pool": [
+    "tp0_tau_0.9",
+    "tp0_tau_0.5",
+    "tp0plus",
+    "same_support_bp"
+  ],
+  "control_cost": "Reverse/random controls inherit TP0+ construction. Incremental and parent-inclusive construction costs are both reported.",
+  "cost_comparison": "Fixed algorithmic budgets, not equal FLOPs or equal examples. Calls, sequences and padded input-token slots are reported; total wall time includes setup, download and evaluation.",
+  "interpretation": "Next-token counterfactual mechanics, not general knowledge quality or Hepta NDU. No API key. No live training checkpoint altered.",
+  "runtime_dependencies": [
+    {
+      "module": "transformers",
+      "distribution": "transformers",
+      "preexisting_version": "4.57.1",
+      "present": true,
+      "fallback_pin": "4.57.1",
+      "version_used": "4.57.1",
+      "installed_by_job": false
+    },
+    {
+      "module": "huggingface_hub",
+      "distribution": "huggingface-hub",
+      "preexisting_version": "0.36.0",
+      "present": true,
+      "fallback_pin": "0.36.0",
+      "version_used": "0.36.0",
+      "installed_by_job": false
+    },
+    {
+      "module": "tokenizers",
+      "distribution": "tokenizers",
+      "preexisting_version": "0.22.1",
+      "present": true,
+      "fallback_pin": "0.22.1",
+      "version_used": "0.22.1",
+      "installed_by_job": false
+    },
+    {
+      "module": "safetensors",
+      "distribution": "safetensors",
+      "preexisting_version": "0.5.2",
+      "present": true,
+      "fallback_pin": "0.5.2",
+      "version_used": "0.5.2",
+      "installed_by_job": false
+    }
+  ]
+}

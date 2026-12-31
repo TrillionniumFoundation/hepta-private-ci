@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.trainable-critic-independent-reference.source-candidate.v1",
+  "status": "SOURCE_ONLY_READY_FOR_INDEPENDENT_REVIEW",
+  "directory": "/workspace/scratch/ca8ebade3ce1/general_persistent/trainable_critic_independent_reference_source_v1",
+  "controls": [
+    {
+      "path": "SOURCE_FREEZE_V1.json",
+      "bytes": 7283,
+      "lines": 216,
+      "sha256": "c2388bfc9d61aec1e2a47c78255e8db46248d5eb54d14635f2ae8b8b84b7b80a"
+    },
+    {
+      "path": "SOURCE_LOCATIONS_V1.json",
+      "bytes": 6949,
+      "lines": 122,
+      "sha256": "12e0ae8a1bac969d7dfa3b4c3c01fe0cec7b6288f3408c22f74f5a4cd61486a7"
+    }
+  ],
+  "reference": {
+    "relative_path": "qualification_reference/polynomial_reference.py",
+    "bytes": 7715,
+    "lines": 193,
+    "sha256": "cd0dcfae4d156b98381d805b74ca604b6fcd0407ea00a51c79f99416fe00b19f",
+    "git_blob_sha1": "875d30676308b7675d8cf61e9b6e9f9a4032fe0a",
+    "group": "reference_runtime",
+    "provenance": "new independent degree-five reference"
+  },
+  "fixture": {
+    "relative_path": "qualification_reference/fixtures.py",
+    "bytes": 6535,
+    "lines": 106,
+    "sha256": "6465d28ef9c9d56bc3b06931a6c510c7118aa5a5d9260e9a3d1ca554c753ff93",
+    "git_blob_sha1": "7740b3c6bf79e0effce294574e943ecae3549dce",
+    "group": "fixed_cases",
+    "provenance": "exact ROOT fixture copy"
+  },
+  "protocol": {
+    "relative_path": "QUALIFICATION_PLAN_V1_ZH.md",
+    "bytes": 7070,
+    "lines": 115,
+    "sha256": "adfe129c9a834325abfa16e2db5a19c3938cfd6e58269f9ca30ba23439405536",
+    "git_blob_sha1": "0513024164dfc06eeabf3e08b79e81aad0aff5b0",
+    "group": "qualification_plan",
+    "provenance": "fixed no-runner integration protocol"
+  },
+  "budget": {
+    "relative_path": "CALL_AND_REPRESENTATION_BUDGET_V1.json",
+    "bytes": 3986,
+    "lines": 186,
+    "sha256": "a6c1154e09f3f76e67dda820c2384917a6f7307091d10b4670d08e7b651fd2db",
+    "git_blob_sha1": "60aec916201df63ae700c20851ad44d3c05ec4ab",
+    "group": "budget_and_anchors",
+    "provenance": "paper counts only"
+  },
+  "hand_anchors": {
+    "relative_path": "HAND_ANCHORS_V1.json",
+    "bytes": 3662,
+    "lines": 92,
+    "sha256": "642e3748916ef5a1535355ec5425675caa0b22835ab596ca868e461cdcecb462",
+    "git_blob_sha1": "11bffdd49616fa4f84079864a27a837fb741b63b",
+    "group": "budget_and_anchors",
+    "provenance": "paper-derived exact expected values"
+  },
+  "fixed_counts": {
+    "candidate_calls_planned": 32,
+    "positive": 10,
+    "rejection": 22,
+    "reference_calls_planned": 10,
+    "reference_branches": 19,
+    "positive_mass": 17,
+    "first_order_birth": 1,
+    "zero_first_order_mass": 1,
+    "reference_steps_total_paper": 10970,
+    "reference_steps_full_shape_paper": 4297
+  },
+  "candidates_and_references_executed": 0,
+  "candidate_core_body_read": false,
+  "ast_runs": 0,
+  "initial_readback": {
+    "payload_files": 15,
+    "sha256_exact": 15,
+    "bytes_exact": 15,
+    "lines_exact": 15,
+    "readback_chunks": [
+      "9f5852",
+      "e02702",
+      "efbd0e"
+    ],
+    "maximum_logical_group_lines": 278
+  },
+  "pending": [
+    "Independent reviewer acceptance",
+    "Concrete runner/transport source and output bit/byte bounds",
+    "Actual authorization and execution"
+  ],
+  "ordinary_hashing_only": true,
+  "new_runner_created": false,
+  "full_host_cost": null,
+  "physical_calibration": null,
+  "execution_authority": "DENY_ALL"
+}

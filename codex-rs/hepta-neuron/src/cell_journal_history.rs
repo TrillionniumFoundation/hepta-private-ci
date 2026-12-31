@@ -11,19 +11,21 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 use super::CellOwnerJournalV1;
-use super::HEADER_BYTES;
 use super::MAX_JOURNAL_BYTES;
+use super::apply_frame;
 use super::initial_owner;
 use super::next_anchor;
 use crate::AnchorWitnessStore;
+use crate::CellCheckpointV1;
 use crate::CellDecisionReceiptV1;
 use crate::CellExecutionError;
+use crate::CellKernelV1;
 use crate::CellOwnerSnapshotV1;
 use crate::CellScopeV1;
 use crate::CellStateOwnerV1;
 use crate::JournalAnchor;
+use crate::SparseConfig;
 use crate::cell_journal_codec::MAX_FRAME_BYTES;
-use crate::cell_journal_codec::apply_record;
 
 const MAX_QUERIES: usize = 64;
 // Sum of original commit payloads and bounded numerical checkpoint encodings.
@@ -53,15 +55,16 @@ pub struct CellHistoricalCheckpointQueryV1 {
 
 /// Original committed numerical state, including its historical frontier/epoch.
 /// Public values are observations, not signatures or source-use capabilities.
+/// The checkpoint retains the kernel's concrete type without projection or conversion.
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct CellHistoricalCheckpointV1 {
+pub struct CellHistoricalCheckpointV1<K: CellKernelV1 = SparseConfig> {
     pub commit_frame_anchor: JournalAnchor,
-    pub partition_snapshot: CellOwnerSnapshotV1,
+    pub partition_snapshot: CellOwnerSnapshotV1<K>,
     pub receipt: CellDecisionReceiptV1,
 }
 
-impl CellHistoricalCheckpointV1 {
-    /// Read historical numerical values; this authenticates no caller-held copy.
+impl CellHistoricalCheckpointV1<SparseConfig> {
+    /// Read historical Sparse activations; this authenticates no caller-held copy.
     pub fn activation_q24(&self) -> Option<&[i64]> {
         self.partition_snapshot
             .checkpoint
@@ -74,13 +77,13 @@ impl CellHistoricalCheckpointV1 {
 /// Checkpoints follow query order; later pending work or reset does not make an
 /// old checkpoint current. The witness may advance immediately after this read.
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct CellWitnessedHistoryV1 {
+pub struct CellWitnessedHistoryV1<K: CellKernelV1 = SparseConfig> {
     pub journal_header_digest: Digest32,
     pub observed_current_head: JournalAnchor,
-    pub checkpoints: Vec<CellHistoricalCheckpointV1>,
+    pub checkpoints: Vec<CellHistoricalCheckpointV1<K>>,
 }
 
-impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
+impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
     /// Reconstruct 1..=64 exact commits in one bounded scan of the owned file.
     /// All frames, including the suffix after the last requested commit, must
     /// validate through the current head. The final independent witness must
@@ -94,7 +97,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
     pub fn witnessed_history(
         &mut self,
         queries: &[CellHistoricalCheckpointQueryV1],
-    ) -> Result<CellWitnessedHistoryV1, CellExecutionError> {
+    ) -> Result<CellWitnessedHistoryV1<K>, CellExecutionError> {
         self.require_healthy()?;
         if !(1..=MAX_QUERIES).contains(&queries.len()) {
             return Err(CellExecutionError::CapacityExceeded);
@@ -121,7 +124,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
                 return Err(CellExecutionError::OwnerUnavailable);
             }
         };
-        let replayed: Result<Vec<CellHistoricalCheckpointV1>, ReadFailure> = (|| {
+        let replayed: Result<Vec<CellHistoricalCheckpointV1<K>>, ReadFailure> = (|| {
             let length = self
                 .file
                 .metadata()
@@ -130,7 +133,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             if length != self.length {
                 return Err(CellExecutionError::CommitUncertain.into());
             }
-            if !(HEADER_BYTES as u64..=MAX_JOURNAL_BYTES).contains(&length) {
+            if !(self.header.len() as u64..=MAX_JOURNAL_BYTES).contains(&length) {
                 return Err(CellExecutionError::JournalCorrupt.into());
             }
             self.file
@@ -140,11 +143,11 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             self.file
                 .read_exact(&mut bytes)
                 .map_err(|_| CellExecutionError::OwnerUnavailable)?;
-            if bytes[..HEADER_BYTES] != self.header {
+            if bytes[..self.header.len()] != self.header {
                 return Err(CellExecutionError::JournalCorrupt.into());
             }
             let mut owner = initial_owner(&self.specs)?;
-            let mut offset = HEADER_BYTES;
+            let mut offset = self.header.len();
             let mut head = None;
             let mut checkpoints = vec![None; queries.len()];
             let mut output_material_bytes = 0_usize;
@@ -189,7 +192,17 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
                 let before_revision = query
                     .map(|(_, query)| owner.snapshot(&query.scope).map(|s| s.revision))
                     .transpose()?;
-                apply_record(payload, &self.specs, &mut owner)?;
+                apply_frame(
+                    payload,
+                    &self.specs,
+                    &mut owner,
+                    &super::FrameContext {
+                        header: &self.header,
+                        previous: head,
+                        anchor,
+                    },
+                    self.genesis.as_ref(),
+                )?;
                 if let Some((index, query)) = query {
                     if anchor != query.commit_frame_anchor {
                         return Err(ReadFailure::Query(CellExecutionError::OperationConflict));

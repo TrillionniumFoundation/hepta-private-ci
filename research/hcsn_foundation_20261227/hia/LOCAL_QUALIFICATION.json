@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.hcsn.hia-suboperator.qualification.v1",
+  "observed_at": "2026-12-27T16:54:58.370290+00:00",
+  "passed": true,
+  "tests": 4,
+  "failures": 0,
+  "errors": 0,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "native_sha256": "1e2641a032a2dab4b0ddd262bcbce80ff1c9c512a15b4213c423792538a12536",
+  "metrics": {
+    "changed_binary_rejected": true,
+    "field_queries": 1000,
+    "field_max_absolute_error": {
+      "call": 0.00011145600915041243,
+      "risk": 2.45515775828542e-05
+    },
+    "field_mean_absolute_error": {
+      "call": 3.206837694321198e-06,
+      "risk": 4.625911101039128e-06
+    },
+    "field_profile": {
+      "position_points": 257,
+      "boundary_points": 65,
+      "table_bytes": 133640,
+      "source_range_roundoff": 4.440892098500626e-16,
+      "quantization": "nearest Q24 entries; floor Q24 lerps",
+      "source": "actual AnalyticHCSNBank Call/reset-corrected Risk",
+      "phase_dynamics_changed": false,
+      "native": {
+        "backend": "HIA direct x86-64 shared ELF via ctypes",
+        "sha256": "1e2641a032a2dab4b0ddd262bcbce80ff1c9c512a15b4213c423792538a12536",
+        "native_calls": 6024,
+        "scope": "normalized Q24 interpolation only",
+        "independent_native_refinement_proved": false,
+        "runtime_slot_changed": false
+      }
+    },
+    "wrapper_rejected_cases": 9,
+    "native_return_cases": 189,
+    "integer_mismatches": 0
+  },
+  "scope": "finite native integer and approximate field checks only",
+  "independent_native_refinement_proved": false,
+  "full_hcsn_native": false,
+  "runtime_slot_changed": false
+}

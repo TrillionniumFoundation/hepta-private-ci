@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.occupancy.source-candidate.v1",
+  "status": "SOURCE_ONLY_REQUIRES_ROOT_REVIEW_AND_RUNTIME_EXECUTION",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "0a388cfbdf00ccbcd9adc0450d42b63611de8180",
+  "targets": [
+    {
+      "target": "codex-rs/hepta-bellman-operator/src/lib.rs",
+      "action": "replace",
+      "before": {
+        "path": "before/lib.rs",
+        "bytes": 16153,
+        "lines": 401,
+        "sha256": "caee04895fd2f1000b7c2bd1718cf8f1e4aa648fb9910189247accf8d3f3c298",
+        "git_blob": "92eed2f687a1246bf3bce0ee528a775bdb103124"
+      },
+      "after": {
+        "path": "after/lib.rs",
+        "bytes": 16923,
+        "lines": 413,
+        "sha256": "e720ef224f7085f1bb080e5a45f12e99d2aca6caa4571cf19e32ac9ae9c6831c",
+        "git_blob": "23d3618eef665d5822af8e48550fa182cd334865"
+      }
+    },
+    {
+      "target": "codex-rs/hepta-bellman-operator/src/research_moment_graph.rs",
+      "action": "replace",
+      "before": {
+        "path": "before/research_moment_graph.rs",
+        "bytes": 8246,
+        "lines": 248,
+        "sha256": "71fc402a0c01931c13e1ccc745aa591178ff72e46d012ec6410031276c1542c9",
+        "git_blob": "0e65b5e1e1c5d3ea2d34b966a375609d6ec2ef52"
+      },
+      "after": {
+        "path": "after/research_moment_graph.rs",
+        "bytes": 8573,
+        "lines": 257,
+        "sha256": "71928e46575eb5562bd6561650783dcfca17dc54c80704c8768a8f9472ab9be6",
+        "git_blob": "aec6260dbda4acd73836e51071dfb5729f9d61ef"
+      }
+    },
+    {
+      "target": "codex-rs/hepta-bellman-operator/src/research_weighted_occupancy.rs",
+      "action": "add",
+      "before": null,
+      "after": {
+        "path": "after/research_weighted_occupancy.rs",
+        "bytes": 8164,
+        "lines": 228,
+        "sha256": "203a2384e5495b87b0e6adb4e66a511283ccaca260f2a110f17e595c4178ae68",
+        "git_blob": "070c80a1b5bdf2716fa3f6a07805ba8f6a507cae"
+      }
+    },
+    {
+      "target": "codex-rs/hepta-bellman-operator/src/research_weighted_occupancy_binding.rs",
+      "action": "add",
+      "before": null,
+      "after": {
+        "path": "after/research_weighted_occupancy_binding.rs",
+        "bytes": 4643,
+        "lines": 113,
+        "sha256": "8ae9e0fb6fedce30bbe41b1e634c7ee8371b80239288020b4f047e4c2fc66493",
+        "git_blob": "5f6ed89fdca5a7378d49628c68cbb1d9aa600caf"
+      }
+    },
+    {
+      "target": "codex-rs/hepta-bellman-operator/src/research_weighted_occupancy_core.rs",
+      "action": "add",
+      "before": null,
+      "after": {
+        "path": "after/research_weighted_occupancy_core.rs",
+        "bytes": 5891,
+        "lines": 160,
+        "sha256": "4dab70ed3cd13fc7025b0e4bc62c58710a3048e89cad1a522dcd5e202c584448",
+        "git_blob": "afe31a0eda7a31b0393ab448eafd1688255707a5"
+      }
+    },
+    {
+      "target": "codex-rs/hepta-bellman-operator/src/research_weighted_occupancy_tests.rs",
+      "action": "add",
+      "before": null,
+      "after": {
+        "path": "after/research_weighted_occupancy_tests.rs",
+        "bytes": 11038,
+        "lines": 263,
+        "sha256": "513aa5f162b06f047fa91598e6daf34d82aab4d9f8a7176e07b87ef0f0dc44c8",
+        "git_blob": "7a5e40b68000e0201e29091459a017ce90ecb906"
+      }
+    }
+  ],
+  "authored_delta": {
+    "added": 785,
+    "removed": 0
+  },
+  "dependency_rule": "Complete immutable base checkout; basis files are review context only. No dependency added.",
+  "executor": "Runtime",
+  "authority": "DENY_ALL",
+  "owner_dispatch_verified": false
+}

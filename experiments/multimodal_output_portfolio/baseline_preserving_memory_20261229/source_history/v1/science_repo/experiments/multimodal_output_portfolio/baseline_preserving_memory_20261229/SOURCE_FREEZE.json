@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.baseline-preserving-source-freeze.v1",
+  "status": "pre-execution; AST and identity checks only",
+  "scientific_sources": {
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/__init__.py": "f1a41b9a4ec69c434f899f9f6899b479c99233f6b500273c7828ad2dfdc757b2",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/controller.py": "2169a1f4930efa79566f739be32de94b3bd9fa03749f3235c33aad068b6d80ee",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/loading.py": "eb4aeddf3195eefd09faa0f06a4853e4b907abfb627a914d759e9374d1579f64",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/checks.py": "e0f0d107d2b76f84c5c3c5bc81fc31f793ab2973716c66ee885c73cd546b32f7",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/qualify.py": "091e6eb4e60964cf3470d7a876cd5022539da0a5924d06e1d134b404eb99487a",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/THEORY_ZH.md": "5551d77879d56ef7c2a52fe1e9f4d65bd1da7142fafa805de8cf71966338944a",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/DESIGN_ZH.md": "e5ef3b4ea094bef2da9bebdbf074f10194f4640644965913990e23af0c240c57",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/PRE_RUN_PROTOCOL.json": "53a8dcf3a277e98ef95eea8f7210d0caf07d3566fdd47a70b53b8658a3ea6f20",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py": "a2f3f7593ef6db19eb5e5da38350c163e1d6111eb28fdd8ff3ddebe044b5d699",
+    "tools/hcsn/direct_stem_20261227/upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "tools/hcsn/direct_stem_20261227/upstream/model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+  },
+  "review_groups": {
+    "core_loader_design": [
+      "controller.py",
+      "loading.py",
+      "THEORY_ZH.md",
+      "DESIGN_ZH.md",
+      "PRE_RUN_PROTOCOL.json"
+    ],
+    "qualification": [
+      "__init__.py",
+      "checks.py",
+      "qualify.py"
+    ]
+  },
+  "entrypoint": "python -m experiments.multimodal_output_portfolio.baseline_preserving_memory_20261229.qualify --baseline-dir PRIVATE_BASELINE_DIR --output-dir NEW_OUTPUT_DIR",
+  "private_inputs_bound_by": "PRE_RUN_PROTOCOL.json",
+  "execution_authorization_required_from_parent_review": true
+}

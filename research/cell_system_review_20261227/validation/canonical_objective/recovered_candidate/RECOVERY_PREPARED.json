@@ -1,0 +1,157 @@
+{
+  "base_commit": "9f1ae4287ce04762858634d5551618aa94c6cfb4",
+  "candidate_patch_sha256": "3bbfb27ed2617242f9e89b468f1a9a12e11c1aeaa1c533067aa2117dd9e0781c",
+  "child_system_cpu_seconds": 0.039738,
+  "child_user_cpu_seconds": 0.037437,
+  "commands": [
+    {
+      "command": [
+        "git",
+        "init",
+        "--quiet"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "config",
+        "--local",
+        "core.autocrlf",
+        "false"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "add",
+        "--all"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "user.name=Hepta recovery",
+        "-c",
+        "user.email=hepta-recovery@local.invalid",
+        "-c",
+        "commit.gpgSign=false",
+        "commit",
+        "--quiet",
+        "-m",
+        "Minimal 10-file source snapshot; authoritative original source is pinned separately"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "/tmp/hepta-objective-recovery-222d-architecture/recovered-bd3-raw.patch"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "apply",
+        "/tmp/hepta-objective-recovery-222d-architecture/recovered-bd3-raw.patch"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "add",
+        "--intent-to-add",
+        "--all"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--binary",
+        "--abbrev=10",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--binary",
+        "--abbrev=10",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--binary",
+        "--abbrev=10",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--name-only",
+        "HEAD"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "files": 17,
+  "fixture_delta": {
+    "bytes": 731,
+    "git_blob_sha": "279cc4f4857393cbee4f1ffdc7602d2ff9bee835",
+    "path": "/tmp/hepta-objective-recovery-222d-architecture/expired-admission-fixture-v1.patch",
+    "sha256": "df05c2a56ad333df8006a8c74f00caa55b7dd96048ce5b5a41295a6f3d3e8556"
+  },
+  "identity": {
+    "bytes": 5536,
+    "git_blob_sha": "e1e1bfbea0827bc715142b1e2e330f3bedb5cea3",
+    "path": "/tmp/hepta-objective-recovery-222d-architecture/RUNTIMEFIX_SOURCE_IDENTITY.json",
+    "sha256": "36d5f686e7b77bbc87c83be190caf44ac40b83340f90c56c71a2d3d9d53cc0b3"
+  },
+  "patch": {
+    "bytes": 75606,
+    "git_blob_sha": "9e0bc7e644414457c189cd8f58930da61de6947e",
+    "path": "/tmp/hepta-objective-recovery-222d-architecture/patch-runtimefix-3bbfb27ed261.patch",
+    "sha256": "3bbfb27ed2617242f9e89b468f1a9a12e11c1aeaa1c533067aa2117dd9e0781c"
+  },
+  "recovered_bd3_sha256": "bd3bdb55d5044bba87e8342956fa549e74986e4e48f1783b8a46651502130fca",
+  "recovered_c8_sha256": "c8f88207ae0a9022fb78fe4febde1a7de2e2d4fa5d083ef1136fab4b768a3752",
+  "remote_H_calls": 0,
+  "rust_executions": 0,
+  "source": "/tmp/hepta-objective-recovery-222d-architecture/minimal-source",
+  "status": "source_recovered_and_fixture_candidate_prepared_not_tested",
+  "wall_seconds": 0.12708820999978343
+}

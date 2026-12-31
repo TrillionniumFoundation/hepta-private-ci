@@ -1,0 +1,268 @@
+{
+  "schema": "hepta.rational-calibration.independent-source-math-review.v1",
+  "reviewer": "/root/natural_inputs_decoder",
+  "source_author": "/root",
+  "verdict": "MATHEMATICAL_FORMULAS_PASS_BOUNDED_ADMISSION_BLOCKED_R1",
+  "source_status_preserved": "DRAFT_NOT_AST_OR_EXECUTED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "input_identities": [
+    {
+      "name": "manifest",
+      "git_blob": "d8f6c6ddb94b5d2f333f4ec763ba4822be625e62",
+      "bytes": 1332,
+      "sha256": "923a7e459a214dce1db876679cdb64a293770611d763ada2c9438a181190fdda",
+      "lines": 36
+    },
+    {
+      "name": "module",
+      "git_blob": "59fc2cc6f41bcb571bfc15ac1bf24bcb51b56844",
+      "bytes": 5401,
+      "sha256": "9519c80f505c36cb43918f8a3e4cdd9fb4aed88660030cf9d7ca8ef7658ae330",
+      "lines": 148
+    },
+    {
+      "name": "theory",
+      "git_blob": "00708dbb65ca1771285e3e726c8ce9138d922da7",
+      "bytes": 8050,
+      "sha256": "3e330120157f21b3188bd66a9ad4f318efe6cab927fc557e141b51d86e516a9d",
+      "lines": 155
+    },
+    {
+      "name": "law",
+      "git_blob": "ae2c7420ad67ad4a83b8a425f5cb4f118e1e786e",
+      "bytes": 22808,
+      "sha256": "1190436ffdcf26e257107f4c28de362539901bd3e0691b0eed89c132307421fe",
+      "lines": 307
+    },
+    {
+      "name": "law_peer",
+      "git_blob": "59230369ec0fe9c7f09d8d6877f21c69de7022f6",
+      "bytes": 22917,
+      "sha256": "1c375987a2a500a4ee0664dfe2fade665cab6e27a70dbeb06b049b60bb4c5728",
+      "lines": 428
+    }
+  ],
+  "source_scope": {
+    "module_lines": 148,
+    "theory_lines": 155,
+    "manifest_lines": 36,
+    "read_in_full": [
+      "rational_calibration_v1.py",
+      "RATIONAL_CALIBRATION_V1_ZH.md",
+      "source manifest"
+    ],
+    "basis": "Read the pinned Law V2 text and its existing peer scope; did not re-audit its old full source package or actual results."
+  },
+  "identity_method": "Fetched immutable Git blobs; independently calculated UTF-8 length and SHA256 in tool orchestration. No AST or Python/candidate import. Draft three supplied size/SHA pins matched.",
+  "checks": [
+    {
+      "id": "M01",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "The implemented target is Law V2's row-and-visit simultaneous TV radius. Its 2^K subset factor already includes complements; no additional two-sided factor is silently introduced."
+    },
+    {
+      "id": "M02",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "For admitted n>=1, x=2^K*N*n*(n+1)/delta>1. A and D are positive integers, delta's numerator is nonzero, and the code uses exact Fraction data."
+    },
+    {
+      "id": "M03",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "With K<=16, N<2^31, n<2^63, n+1<=2^63 and denominator(delta)<2^128, A<2^301; hence the ceiling binary logarithm is at most301. Python integers avoid fixed-width overflow."
+    },
+    {
+      "id": "M04",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "For A>D, b=bit_length(A)-bit_length(D) satisfies 2^(b-1)<A/D<2^(b+1). Thus ceil(log2(A/D)) is b or b+1. The shift comparison and both final inequalities select the minimal correct value."
+    },
+    {
+      "id": "M05",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "The atanh identity log2=2*integral_0^(1/3)1/(1-t^2)dt gives the positive series with denominator(2j+1)*3^(2j+1)."
+    },
+    {
+      "id": "M06",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "The j>=J tail is at most 2/(2J+1)*3^(-(2J+1))/(1-1/9)=9/[4(2J+1)3^(2J+1)]. The exponent and factor9/4 have the correct direction."
+    },
+    {
+      "id": "M07",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "The source's j=0..7 prefix and j=8 tail are precisely L8. Manual J1=25/36 and J2=1123/1620 are consistent; no L8 value has been evaluated in this review."
+    },
+    {
+      "id": "M08",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "Multiplying the upper log2 bound by B>=0 and dividing by2n>0 yields log(x)/(2n)<=t. The order is preserved throughout."
+    },
+    {
+      "id": "M09",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "For nonnegative a/b and integer S, floor(sqrt(floor(a*S^2/b)))=floor(S*sqrt(a/b)). Integer-square thresholds establish this without a floating approximation."
+    },
+    {
+      "id": "M10",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "Incrementing iff r^2*b<a*S^2 and checking the adjacent integer inequalities produces ceil(S*sqrt(t)). Both code inequalities and the stated less-than-one-grid-step enclosure are correct."
+    },
+    {
+      "id": "M11",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "The t>=1 branch and final min(1,...) preserve an upper bound on the already clipped target radius. An upward rounded value crossing1 cannot under-enclose that target."
+    },
+    {
+      "id": "M12",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "n=0 returns radius1 and None logarithm metadata, without using the positive-n formula. Delta and other public inputs are still admitted first."
+    },
+    {
+      "id": "M13",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "Fixed dyadic32 output is intentionally conservative and does not claim a strictly vanishing upper bound for unbounded n. The actual public n domain is finite."
+    },
+    {
+      "id": "M14",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "Strict counts and exact normalized q make lower masses nonnegative with total1-alpha. C={s in simplex:s>=lower} is nonempty and compact."
+    },
+    {
+      "id": "M15",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "Writing deficits A={i:l_i>q_i}, total deficit d can be supplied from surplus coordinates, whose available mass is d+alpha. This constructs a member of C at TV distance d and proves equation6 exactly for C."
+    },
+    {
+      "id": "M16",
+      "verdict": "PASS_WITH_WORDING_CLARIFICATION",
+      "statement": "C is the convex hull of integer empirical completions for n>=1, not generally the integer completion set itself. The geometry and coverage use the outer convex set; S01 requests precise wording."
+    },
+    {
+      "id": "M17",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "Every C member is lower+alpha*r. Therefore diameter_TV(C)<=alpha; alpha0 gives a singleton. The K1 case can be strictly tighter but remains covered."
+    },
+    {
+      "id": "M18",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "On d(p,C)<=epsilon, compactness supplies a nearest completion. Triangle inequality through nearest completions to p and q gives epsilon+alpha+d(q,C); clipping at1 is valid for probabilities."
+    },
+    {
+      "id": "M19",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "If d(q,C)<=epsilon, the membership-only upper min(1,2epsilon+alpha) is valid and no smaller than the direct eta bound. Outside the neighborhood the code correctly returns None for this member-only field."
+    },
+    {
+      "id": "M20",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "n0 enforces all counts0 and returns C=full simplex, alpha1 and eta1. All-missing n>0 likewise retains missing mass rather than renormalizing observed labels."
+    },
+    {
+      "id": "M21",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "The public functions reject bool/float/list/Fraction-subclass inputs as declared, preserve exact normalization, and return fresh Fraction values and immutable tuples/dataclasses within the stated non-malicious Python scope."
+    },
+    {
+      "id": "M22",
+      "verdict": "BLOCKED_BOUNDED_ADMISSION",
+      "statement": "Admission's bit-width test currently follows gcd. The mathematical outputs on valid inputs are unaffected, but bounded rejection is not established; R1 is a required source repair before bounded qualification."
+    },
+    {
+      "id": "M23",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "Both verification flags remain False in function outputs. Confirmed sampling membership, complete analysis filtration, predictable access, fixed row law, all-generation row budget and true-law coverage are external premises, not computed by this module."
+    },
+    {
+      "id": "M24",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "The hand examples follow exactly: the n10 example has alpha2/5,d1/10,eta3/5; matching n4 prediction gives eta1/8 but coarser membership1/4; switched n4 prediction gives distance1/2,eta5/8 and no membership bound."
+    },
+    {
+      "id": "M25",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "For K2,N1,n1,delta1/2 the algebraic x is16 and B4; t=2L8>1 because L8>2/3. This is a paper inequality, not an executed radius call."
+    },
+    {
+      "id": "M26",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "The NDU recurrence is only an interface consequence of the same Law V2 event, boxed true/predicted values, the same complete policy and nonnegative admitted fees. This module neither supplies cost/terminal error nor executes the recurrence."
+    },
+    {
+      "id": "M27",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "Two independent pure functions intentionally do not authenticate row identity. A future single combined entry can derive K=len(counts) and compute its own epsilon using the same n,N,delta, preventing accidental parameter mixing without claiming statistical authentication."
+    },
+    {
+      "id": "M28",
+      "verdict": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "statement": "The source uses only explicit integer/Fraction formulas, eight series terms and at most one integer isqrt. No sample, model, NDU, root solver or natural coverage has been executed by this review."
+    }
+  ],
+  "required_repairs": [
+    {
+      "id": "R1",
+      "severity": "BLOCKING_FOR_BOUNDED_REJECTION",
+      "file": "rational_calibration_v1.py",
+      "function": "_probability",
+      "lines": {
+        "function_start": 28,
+        "gcd_before_bits": 33,
+        "bit_guard": 34
+      },
+      "finding": "The expression reaches gcd(a,b) before the INPUT_BITS test. A type-correct Fraction with arbitrarily large coprime numerator/denominator in(0,1) therefore invokes an unbounded-size gcd before it is rejected for exceeding128bits.",
+      "symbolic_witness": "A caller may already hold Fraction(F_m,F_(m+1)) for arbitrarily large adjacent Fibonacci numbers. It has0<a<b and gcd1, but arbitrarily large bit length. No such object was constructed or evaluated in this review.",
+      "scope": "Not a wrong returned radius on admitted inputs and not an observed execution failure. It invalidates an inference that all rejection work is bounded by the advertised input bit cap.",
+      "minimum_repair": "After checking that a and b are ordinary ints, immediately reject excessive bit lengths, then perform sign/range/canonical-gcd checks. Preserve V1 and valid-output mathematics."
+    }
+  ],
+  "clarifications": [
+    {
+      "id": "S01",
+      "severity": "WORDING_CLARIFICATION",
+      "location": "theory section4 equation6",
+      "statement": "For n>=1 define D={(k+t)/n:t_i nonnegative integers,sum t_i=m}. Then D is contained in C and C=conv(D): the vertices lower+alpha*e_i themselves belong to D when m>0; m0 is a singleton. Equation6 is distance to C, not generally distance to D.",
+      "paper_counterexample": "n1, counts(0,0), q(1/2,1/2): distance(q,C)=0, whereas distance(q,D)=1/2. No numerical case was run.",
+      "consequence": "The true complete empirical distribution remains in D subset C, so the coverage and eta bound do not change. For n0, C=the full simplex is an explicit no-data convention, not an empirical fraction with denominator0."
+    }
+  ],
+  "nonblocking_interface_recommendation": {
+    "name": "combined_completion_bound",
+    "proposed_inputs": [
+      "declared_rows",
+      "confirmed_n",
+      "counts",
+      "prediction",
+      "delta",
+      "immutable row binding"
+    ],
+    "rules": [
+      "Admit the entire row first; derive K from len(counts).",
+      "Compute radius=confidence_radius(K,declared_rows,confirmed_n,delta) internally; do not accept an unrelated externally supplied epsilon.",
+      "Call completion_law_bound with the same counts,n,prediction and exactly radius.radius.",
+      "Return both result objects and the same row/generation/history/action/outcome-schema/sampling-membership/budget binding.",
+      "Row metadata is an identity link, not proof of complete-filtration predictability or natural-law coverage; flags remainFalse."
+    ],
+    "implementation_status": "SUGGESTION_ONLY_NOT_IMPLEMENTED"
+  },
+  "execution_counts": {
+    "python_imports": 0,
+    "ast_parses": 0,
+    "confidence_radius_calls": 0,
+    "completion_calls": 0,
+    "numerical_references": 0,
+    "integer_sqrt_evaluations_of_candidate": 0,
+    "sampling": 0,
+    "models": 0,
+    "native": 0,
+    "scientific_runs": 0,
+    "tree_writes": 0,
+    "commit_writes": 0,
+    "ref_writes": 0,
+    "source_blob_fetches": 5
+  },
+  "limitations": [
+    "No claim of runtime correctness or standard-library isqrt qualification from text review alone.",
+    "No natural sampling/calibration premise has been established. Delayed or selected labels cannot be treated as new independent members.",
+    "No provenance or authority is granted by matching hashes or returning a rational epsilon.",
+    "Metadata identity arithmetic and text line lookup only; all proof checks are paper derivations.",
+    "V1 remains unchanged and blocked for bounded admission until an independently reviewed versioned repair."
+  ]
+}

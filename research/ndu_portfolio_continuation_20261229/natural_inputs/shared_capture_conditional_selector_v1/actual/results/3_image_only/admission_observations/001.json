@@ -1,0 +1,74 @@
+{
+  "attempted_root_entry": true,
+  "batch_id": "fixed.slot1",
+  "kind": "image",
+  "members": [
+    "controller",
+    "image"
+  ],
+  "process": {
+    "actions": [
+      "initialize",
+      "readout",
+      "stop"
+    ],
+    "binding": {
+      "legal_actions_digest": "c758fd86015a1b87a6a5d22a5476180736928cbd425036deec6538e7497bd328",
+      "model_generation": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+      "objective_digest": "d879c976059f2992619697a59c0029bf7769679bdc0a89d6609e18c7cd66c979",
+      "resource_profile_digest": "18f125b98311ca3e6f97397b647a9b67d9b02b2491219d8274b9da664ca0c92b",
+      "support_digest": "50c69c4639832fda7527b64de5d516149d934ae7b01d0573b0edb3e9eac7ec5b"
+    },
+    "epoch": 0,
+    "pending_operation": "fixed.slot1:image",
+    "process_id": "image",
+    "revision": 2,
+    "run_id": "conditional",
+    "state_digest": "e98f0c580da0ec36f16e36b3d0f6311cb76d70cc9f78c0017861036d6bad90e5",
+    "status": "pending"
+  },
+  "remaining": {
+    "dense_macs": 2193408,
+    "events": 448,
+    "neural_calls": 8,
+    "output_bytes": 49152
+  },
+  "tickets": [
+    {
+      "action": "dispatch",
+      "cost": {
+        "dense_macs": 0,
+        "events": 0,
+        "neural_calls": 0,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "controller",
+        "revision": 3,
+        "run_id": "conditional",
+        "state_digest": "4dbbccbe039a79a75c7cd4f6265984d35e39b28a2ae5a27e636362581be9bcea"
+      },
+      "operation_id": "fixed.slot1:controller"
+    },
+    {
+      "action": "readout",
+      "cost": {
+        "dense_macs": 58368,
+        "events": 0,
+        "neural_calls": 1,
+        "output_bytes": 3136
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "image",
+        "revision": 2,
+        "run_id": "conditional",
+        "state_digest": "e98f0c580da0ec36f16e36b3d0f6311cb76d70cc9f78c0017861036d6bad90e5"
+      },
+      "operation_id": "fixed.slot1:image"
+    }
+  ],
+  "used_operations": 5,
+  "validation_passed": true
+}

@@ -1,0 +1,699 @@
+--- history/actions_io.py
++++ actions_io.py
+@@ -1,4 +1,4 @@
+-"""Bounded create-only evidence for the reviewed belief28 Actions transport."""
++"""Bounded create-only evidence for the trainable42 transport derived from the reviewed belief28/joint26 I/O."""
+ import hashlib
+ import json
+ import os
+@@ -8,8 +8,8 @@
+ import traceback
+ 
+ FILE_CAP = 2097152
+-TOTAL_CAP = 33554432
+-COUNT_CAP = 128
++TOTAL_CAP = 41943040
++COUNT_CAP = 160
+ 
+ 
+ def error_record(error, tb):
+--- history/local_binding.py
++++ transport_binding.py
+@@ -1,4 +1,4 @@
+-"""Exact local binding and metadata checks; never import qualification code."""
++"""Pinned portable source, interpreter, route and resource admission; no science imports."""
+ import argparse
+ import ast
+ import hashlib
+@@ -11,22 +11,29 @@
+ 
+ from actions_io import bounded_read
+ 
+-REQUEST = 'ndu-joint-mass26-actual-local-ca8ebade3ce1-v1'
+-CAPS = {'cpu_affinity': 1, 'as_bytes': 536870912, 'file_bytes': 2097152,
+-        'science_files': 120, 'science_bytes': 25165824,
+-        'output_files': 128, 'output_bytes': 33554432, 'host_text_bytes': 131072,
+-        'static_source_bytes': 2097152,
+-        'internal_seconds': 45, 'tree_seconds': 60, 'outer_seconds': 90}
+-ACTIVE = {'RUN_LOCAL.py', 'local_driver.py', 'local_binding.py', 'result_checks.py',
+-          'actions_io.py', 'completion_supervisor.py'}
+-FREEZE_SHA = '376d4c9f337ced6e75d0b82d4acb05a67dec6e462f6c2e0c63669f6ae29160cc'
++REQUEST = 'ndu-trainable42-ca8ebade3ce1-v1'
++FREEZE_SHA = 'e223c2aafdb38e30a75eff0ba113ad7402476c697ce8f1feff2d0a5de3d600ee'
++CAPS = {'cpu_affinity': 1, 'as_bytes': 536870912, 'science_file_bytes': 2097152,
++        'science_files': 135, 'science_bytes': 33554432,
++        'actual_files': 160, 'actual_bytes': 41943040, 'static_bytes': 2097152,
++        'worker_with_archives_bytes': 92274688, 'collect_with_platform_logs_bytes': 62914560,
++        'archive_file_bytes': 33554432, 'archive_count': 2, 'delivery_bytes': 524288,
++        'host_text_bytes': 131072, 'platform_log_reserved_bytes': 16777216,
++        'phase_seconds': 240, 'supervisor_deadline_seconds': 260,
++        'tree_seconds': 270, 'driver_seconds': 285, 'provider_seconds': 300}
++ACTIVE = {'RUN_TASK.py', 'transport_driver.py', 'transport_binding.py', 'science_child.py',
++          'result_checks.py', 'archive_io.py', 'actions_io.py', 'completion_supervisor.py'}
++
++
++def require(value, code):
++    if not value:
++        raise ValueError(code)
+ 
+ 
+ def absolute(value, exists=True):
+     path = Path(value)
+-    if (not path.is_absolute() or any(p.is_symlink() for p in (path, *path.parents))
+-            or path.resolve(strict=exists) != path):
+-        raise ValueError('ABSOLUTE_UNLINKED_CANONICAL_PATH')
++    require(path.is_absolute() and not any(p.is_symlink() for p in (path, *path.parents))
++            and path.resolve(strict=exists) == path, 'ABSOLUTE_CANONICAL_UNLINKED_PATH')
+     return path
+ 
+ 
+@@ -35,149 +42,126 @@
+ 
+ 
+ def match(raw, expected):
+-    if any(pin(raw)[key] != expected[key] for key in ('bytes', 'sha256')):
+-        raise ValueError('EXACT_ORIGINAL_IDENTITY')
++    require(all(pin(raw)[k] == expected[k] for k in ('bytes', 'sha256')), 'EXACT_BYTES')
+ 
+ 
+ def arguments():
+     parser = argparse.ArgumentParser()
+-    for name in ('run', 'run-sha256', 'authorization', 'authorization-sha256'):
++    for name in ('run', 'run-sha256', 'outer-start-ns'):
+         parser.add_argument('--' + name, required=True)
+     return parser.parse_args()
+ 
+ 
+ def load_binding(args):
+-    raw = bounded_read(absolute(args.run), 262144)
+-    if pin(raw)['sha256'] != args.run_sha256:
+-        raise ValueError('RUN_SHA256')
++    run_path = absolute(args.run)
++    raw = bounded_read(run_path, 262144)
++    require(pin(raw)['sha256'] == args.run_sha256, 'RUN_SHA256')
+     run = json.loads(raw)
+-    if (run.get('schema') != 'hepta.joint26.local-run.v1'
+-            or run.get('request_id') != REQUEST or run.get('caps') != CAPS
+-            or run.get('source_gate_status') != 'ROOT_ACCEPTED'
+-            or run.get('execution_route') != 'local_executor'
+-            or run.get('maximum_scientific_executions') != 1
+-            or run.get('external_data_inputs') != []
+-            or run.get('actions_activation') is not False):
+-        raise ValueError('RUN_CONTRACT')
+-    auth_raw = bounded_read(absolute(args.authorization), 65536)
+-    if pin(auth_raw)['sha256'] != args.authorization_sha256:
+-        raise ValueError('AUTHORIZATION_SHA256')
+-    auth = json.loads(auth_raw)
+-    if (auth.get('schema') != 'hepta.joint26.local-execution-authorization.v1'
+-            or auth.get('authorized') is not True or auth.get('request_id') != REQUEST
+-            or auth.get('run') != pin(raw) or auth.get('caps') != CAPS
+-            or auth.get('maximum_scientific_executions') != 1):
+-        raise ValueError('EXACT_ROOT_AUTHORIZATION_REQUIRED')
++    require(run['schema'] == 'hepta.trainable42.portable-run.v1'
++            and run['request_id'] == REQUEST and run['caps'] == CAPS
++            and run['execution_route'] == 'hepta_colab_public'
++            and run['maximum_scientific_executions'] == 1
++            and run['external_data_inputs'] == [] and run['automatic_retries'] == 0,
++            'RUN_CONTRACT')
+     here = Path(__file__).resolve(strict=True).parent
+-    if absolute(run['transport_root']) != here or Path.cwd().resolve(strict=True) != here:
+-        raise ValueError('TRANSPORT_CWD')
+-    prerequisites, total = [], 0
+-    if not 1 <= len(run['prerequisite_files']) <= 16:
+-        raise ValueError('PREREQUISITE_COUNT')
+-    for row in run['prerequisite_files']:
+-        body = bounded_read(absolute(row['path']))
+-        match(body, row)
++    root = here.parent
++    require(run_path == root / 'RUN_FREEZE_V1.json'
++            and Path.cwd().resolve(strict=True) == root, 'RUN_AND_CWD')
++    require(run['science_freeze']['sha256'] == FREEZE_SHA, 'ORIGINAL_FREEZE')
++    total = len(raw)
++    for name, expected in run['prerequisites'].items():
++        require('/' not in name and name.endswith('.json'), 'PREREQUISITE_NAME')
++        body = bounded_read(absolute(root / 'prerequisites' / name))
++        match(body, expected)
+         total += len(body)
+-        prerequisites.append({'path': row['path'], **pin(body)})
+-    if total > 4194304:
+-        raise ValueError('PREREQUISITE_BYTES')
+-    support_total = 0
+-    for row in run['support_files']:
+-        body = bounded_read(absolute(row['path']))
+-        match(body, row)
+-        support_total += len(body)
+-    static_total = (sum(r['bytes'] for r in run['source_originals'].values())
+-                    + sum(r['bytes'] for r in run['transport_files'].values())
+-                    + support_total + total + len(raw) + len(auth_raw))
+-    if static_total > CAPS['static_source_bytes']:
+-        raise ValueError('INCLUSIVE_STATIC_SOURCE_ENVELOPE')
+-    return run, {'request_id': REQUEST, 'run': pin(raw), 'authorization': pin(auth_raw),
+-                 'prerequisites': prerequisites, 'execution_route': 'local_executor',
+-                 'inclusive_static_source_bytes': static_total,
+-                 'maximum_scientific_executions': 1, 'actions_activated': False}
++    total += sum(row['bytes'] for row in run['source_originals'].values())
++    total += sum(row['bytes'] for row in run['transport_files'].values())
++    total += sum(row['bytes'] for row in run['transport_support_files'].values())
++    require(run['static_extra_reserves'] == {'packet_bytes': 1048576,
++                                            'public_source_bytes': 262144}, 'STATIC_RESERVES')
++    total += sum(run['static_extra_reserves'].values())
++    require(total <= CAPS['static_bytes'], 'STATIC_SOURCE_CAP')
++    require(type(run['selected_cpu']) is int and run['selected_cpu'] == 0, 'CPU_BINDING')
++    return run, root, {'run': pin(raw), 'static_bound_bytes': total,
++                       'execution_route': run['execution_route'], 'maximum_scientific_executions': 1}
+ 
+ 
+-def resources(run):
+-    if (sys.platform != 'linux' or platform.python_version() != '3.12.16'
+-            or not sys.flags.isolated or not sys.flags.dont_write_bytecode):
+-        raise ValueError('PYTHON_VERSION_FLAGS')
++def resources(run, child=False):
++    require(sys.platform == 'linux' and sys.version_info[:2] == (3, 12)
++            and sys.flags.isolated and sys.flags.dont_write_bytecode, 'PYTHON_3_12_ISOLATED')
+     executable = Path(sys.executable).resolve(strict=True)
+-    if str(executable) != run['python_binary']['path']:
+-        raise ValueError('PYTHON_BINARY_PATH')
++    require(str(executable) == run['python_binary']['path'], 'PYTHON_BINARY_PATH')
+     match(bounded_read(executable, 16777216), run['python_binary'])
+-    match(bounded_read(absolute(run['timeout_binary']['path'])), run['timeout_binary'])
+-    selected = run['selected_cpu']
+-    if type(selected) is not int or selected not in os.sched_getaffinity(0):
+-        raise ValueError('CPU_ADMISSION')
+-    os.sched_setaffinity(0, {selected})
+-    resource.setrlimit(resource.RLIMIT_AS, (536870912, 536870912))
+-    resource.setrlimit(resource.RLIMIT_FSIZE, (2097152, 2097152))
+-    resource.setrlimit(resource.RLIMIT_CPU, (80, 85))
+-    if (sorted(os.sched_getaffinity(0)) != [selected]
+-            or resource.getrlimit(resource.RLIMIT_AS) != (536870912, 536870912)
+-            or resource.getrlimit(resource.RLIMIT_FSIZE) != (2097152, 2097152)):
+-        raise ValueError('RESOURCE_READBACK')
++    require(run['selected_cpu'] in os.sched_getaffinity(0), 'CPU_AVAILABLE')
++    os.sched_setaffinity(0, {run['selected_cpu']})
++    resource.setrlimit(resource.RLIMIT_AS, (CAPS['as_bytes'], CAPS['as_bytes']))
++    limit = CAPS['science_file_bytes'] if child else CAPS['archive_file_bytes']
++    resource.setrlimit(resource.RLIMIT_FSIZE, (limit, limit))
++    resource.setrlimit(resource.RLIMIT_CPU, (280, 285))
++    require(list(os.sched_getaffinity(0)) == [run['selected_cpu']]
++            and resource.getrlimit(resource.RLIMIT_AS) == (CAPS['as_bytes'],) * 2
++            and resource.getrlimit(resource.RLIMIT_FSIZE) == (limit,) * 2, 'RESOURCE_READBACK')
+     return {'python': platform.python_version(), 'executable': str(executable),
+-            'affinity': [selected], 'rlimit_as': list(resource.getrlimit(resource.RLIMIT_AS)),
++            'python_binary': run['python_binary'], 'affinity': [run['selected_cpu']],
++            'rlimit_as': list(resource.getrlimit(resource.RLIMIT_AS)),
+             'rlimit_fsize': list(resource.getrlimit(resource.RLIMIT_FSIZE)),
+             'rlimit_cpu': list(resource.getrlimit(resource.RLIMIT_CPU)),
+             'aggregate_cgroup_memory_verified': False, 'aggregate_cgroup_memory_bytes': None}
+ 
+ 
+-def source_snapshot(run, parse=False):
+-    root = absolute(run['source_root'])
++def source_snapshot(root, run, parse=False):
++    source = absolute(root / 'science_source')
+     wanted = run['source_originals']
+-    if len(wanted) != 34:
+-        raise ValueError('SOURCE_ORIGINAL_COUNT')
+-    actual = []
+-    for path in root.rglob('*'):
+-        if path.is_symlink() or path.suffix == '.pyc':
+-            raise ValueError('SOURCE_LINK_OR_BYTECODE')
++    require(len(wanted) == 49, 'FORTY_NINE_ORIGINAL_FILES')
++    found = []
++    for path in source.rglob('*'):
++        require(not path.is_symlink() and path.suffix != '.pyc', 'SOURCE_LINK_OR_BYTECODE')
+         if path.is_file():
+-            actual.append(path.relative_to(root).as_posix())
+-    if set(actual) != set(wanted) or len(actual) != len(wanted):
+-        raise ValueError('EXACT_SOURCE_TREE')
++            found.append(path.relative_to(source).as_posix())
++    require(set(found) == set(wanted) and len(found) == len(wanted), 'SOURCE_TREE_EXACT')
+     rows, bodies = {}, {}
+     for name, expected in sorted(wanted.items()):
+-        path = absolute(root / name)
+-        if not path.is_relative_to(root):
+-            raise ValueError('SOURCE_PATH_ESCAPE')
+-        body = bounded_read(path)
+-        match(body, expected)
++        path = absolute(source / name)
++        require(path.is_relative_to(source), 'SOURCE_ESCAPE')
++        raw = bounded_read(path)
++        match(raw, expected)
+         if parse and name.endswith('.py'):
+-            ast.parse(body, filename=str(path))
+-        rows[name], bodies[name] = pin(body), body
+-    freeze_raw = bodies['SOURCE_FREEZE_V1.json']
+-    if pin(freeze_raw)['sha256'] != FREEZE_SHA:
+-        raise ValueError('SCIENCE_FREEZE_SHA256')
+-    freeze = json.loads(freeze_raw)
+-    if freeze['schema'] != 'hepta.joint-mass-qualification-freeze.v1' or len(freeze['files']) != 26:
+-        raise ValueError('SCIENCE_FREEZE_CONTRACT')
+-    if len({r['path'] for r in freeze['files']}) != 26:
+-        raise ValueError('SCIENCE_FREEZE_DUPLICATE')
++            ast.parse(raw, filename=str(path))
++        rows[name], bodies[name] = pin(raw), raw
++    match(bodies['SOURCE_FREEZE_V1.json'], run['science_freeze'])
++    freeze = json.loads(bodies['SOURCE_FREEZE_V1.json'])
++    require(freeze['schema'] == 'hepta.trainable-critic-qualification-freeze.v1'
++            and len(freeze['files']) == 45 and len({r['path'] for r in freeze['files']}) == 45,
++            'ORIGINAL_SCIENCE_FREEZE_CONTRACT')
+     for row in freeze['files']:
+         match(bodies[row['path']], row)
+     budget = json.loads(bodies['CALL_AND_ARTIFACT_BUDGET_V1.json'])
+-    if (run['normal_science_paths'] != budget['science_output']['expected_normal_paths']
+-            or len(set(run['normal_science_paths'])) != 110
+-            or budget['science_output']['failure_only_paths'] != ['FAILURE.json']):
+-        raise ValueError('EXACT_SCIENCE_RESULT_NAMES')
++    require(budget['artifact_budget']['normal_files_exact'] == 134
++            and budget['artifact_budget']['total_files_with_failure_cap'] == 135
++            and budget['call_budget']['candidate_calls'] == 32
++            and budget['call_budget']['reference_calls'] == 10
++            and budget['call_budget']['reference_steps_exact'] == 10970, 'FIXED_SCIENCE_BUDGET')
+     return rows
+ 
+ 
+-def transport_snapshot(run, parse=False):
+-    root = Path(__file__).resolve(strict=True).parent
+-    if set(run['transport_files']) != ACTIVE or any(root.rglob('*.pyc')):
+-        raise ValueError('EXACT_TRANSPORT_SET_OR_BYTECODE')
++def transport_snapshot(root, run, parse=False):
++    require(set(run['transport_files']) == ACTIVE, 'TRANSPORT_EXACT_SET')
+     rows = {}
+-    for name, expected in sorted(run['transport_files'].items()):
+-        raw = bounded_read(absolute(root / name))
++    combined = dict(run['transport_files'])
++    require(not set(combined).intersection(run['transport_support_files']), 'SUPPORT_DISTINCT')
++    combined.update(run['transport_support_files'])
++    for name, expected in sorted(combined.items()):
++        require('/' not in name and name.isascii(), 'TRANSPORT_NAME')
++        raw = bounded_read(absolute(root / 'transport' / name))
+         match(raw, expected)
+-        if parse:
+-            ast.parse(raw, filename=str(root / name))
++        if parse and name.endswith('.py'):
++            ast.parse(raw, filename=str(root / 'transport' / name))
+         rows[name] = pin(raw)
+-        if name != 'RUN_LOCAL.py':
+-            module = sys.modules.get(name[:-3])
+-            if module is None or Path(module.__file__).resolve(strict=True) != root / name:
+-                raise ValueError('LOADED_TRANSPORT_MODULE_ORIGIN')
++    require(not any(root.rglob('*.pyc')), 'NO_BYTECODE')
+     return rows
++
++
++def science_argv(root, run):
++    values = {'PYTHON': run['python_binary']['path'], 'SOURCE': str(root / 'science_source'),
++              'OUTPUT': str(root / 'actual' / 'science')}
++    return [part.format(**values) for part in run['science_argv_template']]
+--- history/local_driver.py
++++ transport_driver.py
+@@ -1,4 +1,4 @@
+-"""One directly supervised joint26 entry; preserve first failure and all originals."""
++"""One supervised frozen qualification; only inspect originals after ECHILD."""
+ import json
+ from pathlib import Path
+ import signal
+@@ -7,92 +7,98 @@
+ 
+ import completion_supervisor as supervisor
+ from actions_io import Failure, inventory
+-from local_binding import (absolute, arguments, load_binding, resources,
+-                           source_snapshot, transport_snapshot)
++from archive_io import retain_archives
++from transport_binding import (CAPS, REQUEST, absolute, arguments, load_binding,
++                               resources, source_snapshot, transport_snapshot)
+ from result_checks import control_put, retain_manifest, validate_success
+ 
+ 
+-def main(started):
++def main():
+     args = arguments()
+-    run, admission = load_binding(args)
+-    environment = resources(run)
+-    source_before = source_snapshot(run, parse=True)
+-    transport_before = transport_snapshot(run, parse=True)
+-    actual = absolute(run['actual_root'], exists=False)
+-    if time.monotonic() - started >= 5:
+-        raise TimeoutError('INSUFFICIENT_FRESH_LAUNCH_HEADROOM')
+-    if actual.parent != absolute(run['actual_parent']):
+-        raise ValueError('ACTUAL_PARENT')
++    started = int(args.outer_start_ns) / 1_000_000_000
++    root = Path(__file__).resolve(strict=True).parent.parent
++    actual = root / 'actual'
++    if actual.exists() or actual.is_symlink():
++        raise FileExistsError('NO_RETRY_EXISTING_ACTUAL')
+     actual.mkdir(mode=0o700, exist_ok=False)
+     failure = Failure()
+     state = {'expired': False}
+-    subreaper = quiescent = launch_attempted = False
++    run = admission = environment = None
++    before = after = transport_before = transport_after = None
++    supervision = science_check = manifest_pin = delivery_pin = receipt_pin = None
++    subreaper = quiescent = attempted = False
+     created = False
+-    supervision = science_check = source_after = transport_after = None
+-    fallback_cleanup = None
+-    fallback_reaped = []
+-    receipt_pin = manifest_pin = None
+-    stage = 'prelaunch'
++    cleanup, reaped = None, []
++    stage = 'preflight'
+ 
+-    def check_clock():
+-        if state['expired'] or time.monotonic() - started >= 82:
++    def clock():
++        elapsed = time.monotonic() - started
++        if state['expired'] or elapsed < 0 or elapsed >= CAPS['driver_seconds']:
+             state['expired'] = True
+-            raise TimeoutError('LOCAL_NORMAL_RETENTION_82_SECONDS')
++            raise TimeoutError('TOTAL_DRIVER_285_SECONDS')
+ 
+     def alarm(signum, frame):
+         state['expired'] = True
+-        raise TimeoutError('LOCAL_NORMAL_RETENTION_82_SECONDS')
++        raise TimeoutError('TOTAL_DRIVER_285_SECONDS')
+ 
+     try:
++        clock()
+         signal.signal(signal.SIGALRM, alarm)
+-        signal.setitimer(signal.ITIMER_REAL, max(0.000001, started + 82 - time.monotonic()))
++        signal.setitimer(signal.ITIMER_REAL, started + CAPS['driver_seconds'] - time.monotonic())
+         supervisor.become_subreaper()
+         subreaper = True
++        run, bound_root, admission = load_binding(args)
++        if bound_root != root:
++            raise ValueError('BOUND_ROOT_CHANGED')
++        environment = resources(run)
++        before = source_snapshot(root, run, parse=True)
++        transport_before = transport_snapshot(root, run, parse=True)
++        if time.monotonic() - started >= 15:
++            raise TimeoutError('PRELAUNCH_FIFTEEN_SECOND_HEADROOM')
+         command = {'schema': 'hepta.completion-supervisor-command.v1',
+-                   'argv': [sys.executable, '-I', '-B', str(absolute(run['source_root']) / 'RUN_QUALIFICATION.py'),
+-                            '--source-root', run['source_root'],
+-                            '--source-freeze', str(absolute(run['source_root']) / 'SOURCE_FREEZE_V1.json'),
+-                            '--source-freeze-sha256', run['science_freeze']['sha256'],
+-                            '--output', str(actual / 'science')],
++                   'argv': [run['python_binary']['path'], '-B', '-I',
++                            str(root / 'transport' / 'science_child.py'),
++                            '--run', str(root / 'RUN_FREEZE_V1.json'),
++                            '--run-sha256', args.run_sha256,
++                            '--outer-start-ns', args.outer_start_ns],
+                    'stdout': str(actual / 'science.stdout.log'),
+-                   'stderr': str(actual / 'science.stderr.log'), 'deadline_seconds': 55}
+-        if command['argv'] != run['science_argv']:
+-            raise ValueError('EXACT_SCIENCE_ARGV')
+-        check_clock()
+-        stage = 'science_supervision'
+-        launch_attempted, created = True, None
++                   'stderr': str(actual / 'science.stderr.log'),
++                   'deadline_seconds': CAPS['supervisor_deadline_seconds']}
++        clock()
++        stage = 'unique_scientific_tree'
++        attempted, created = True, None
+         supervision = supervisor.supervise(command)
+-        if (type(supervision.get('scientific_leader_pid')) is int
+-                and supervision['scientific_leader_pid'] > 0):
++        if type(supervision.get('scientific_leader_pid')) is int and supervision['scientific_leader_pid'] > 0:
+             created = True
+         quiescent = supervision.get('complete_tree_quiescent') is True
+         if (supervision.get('passed') is not True or not quiescent
+                 or supervision.get('scientific_exit_code') != 0
+-                or supervision['scientific_seconds'] > 60):
++                or supervision['scientific_seconds'] > CAPS['tree_seconds']):
+             raise RuntimeError('UNIQUE_SCIENTIFIC_TREE_FAILED')
+-        check_clock()
++        clock()
+     except BaseException as error:
+         failure.remember(stage, error)
+     finally:
+         if subreaper and not quiescent:
+             try:
+-                fallback_cleanup = supervisor.terminate_all(fallback_reaped,
+-                    seconds=max(0.001, min(3, started + 88 - time.monotonic())))
+-                quiescent = fallback_cleanup.get('complete') is True
++                cleanup = supervisor.terminate_all(reaped,
++                    seconds=max(0.001, min(5, started + 295 - time.monotonic())))
++                quiescent = cleanup.get('complete') is True
+             except BaseException as error:
+                 failure.remember('mandatory_owned_cleanup', error)
+ 
+     if quiescent:
+         try:
+-            source_after = source_snapshot(run)
+-            transport_after = transport_snapshot(run)
+-            load_binding(args)
+-            if source_before != source_after or transport_before != transport_after:
+-                raise ValueError('SOURCE_OR_TRANSPORT_CHANGED')
++            if before is not None:
++                after = source_snapshot(root, run)
++                transport_after = transport_snapshot(root, run)
++                load_binding(args)
++                if before != after or transport_before != transport_after:
++                    raise ValueError('SOURCE_OR_TRANSPORT_CHANGED')
+             if failure.primary is None:
+-                check_clock()
++                clock()
+                 science_check = validate_success(actual / 'science', run)
+-                check_clock()
++                clock()
+         except BaseException as error:
+             failure.remember('post_ECHILD_original_validation', error)
+     else:
+@@ -106,31 +112,32 @@
+             rows, total = inventory(actual)
+             if failure.primary is None:
+                 expected = {'science/' + name for name in run['normal_science_paths']}
+-                expected |= {'science.stdout.log', 'science.stderr.log'}
+-                if {r['path'] for r in rows} != expected or len(rows) != 112:
+-                    raise ValueError('EXACT_112_PRE_RECEIPT_FILES')
+-            record = {'schema': 'hepta.joint26.local-run-receipt.v1', 'request_id': run['request_id'],
+-                      'admission': admission, 'environment': environment,
+-                      'scientific_launch_attempted': launch_attempted,
++                expected |= {'science.stdout.log', 'science.stderr.log', 'CHILD_GATE.json'}
++                if {row['path'] for row in rows} != expected or len(rows) != 137:
++                    raise ValueError('EXACT_137_PRE_RECEIPT_FILES')
++            record = {'schema': 'hepta.trainable42.run-receipt.v1', 'request_id': REQUEST,
++                      'execution_route': 'hepta_colab_public', 'admission': admission,
++                      'environment': environment, 'scientific_launch_attempted': attempted,
+                       'scientific_process_created': created,
+                       'scientific_calls_known_only_from_original_qualification': True,
+                       'supervision': supervision, 'complete_tree_quiescent': quiescent,
+-                      'fallback_cleanup': fallback_cleanup, 'fallback_reaped': fallback_reaped,
+-                      'source_before': source_before, 'source_after': source_after,
++                      'fallback_cleanup': cleanup, 'fallback_reaped': reaped,
++                      'source_before': before, 'source_after': after,
+                       'transport_before': transport_before, 'transport_after': transport_after,
+                       'science_checks': science_check, 'files_before_receipt': rows,
+                       'bytes_before_receipt': total, 'elapsed_before_receipt': time.monotonic() - started,
+                       'passed_before_final_exit': failure.primary is None and science_check is not None,
+-                      'final_zero_exit_and_manifest_readback_required': True,
++                      'final_zero_exit_and_full_artifact_readback_required': True,
+                       'aggregate_cgroup_memory_verified': False, 'aggregate_cgroup_memory_bytes': None,
+-                      'actions_activated': False, 'old_unknown_requests_touched': False,
+-                      'automatic_retries': 0, **failure.record()}
++                      'automatic_retries': 0, 'old_unknown_requests_touched': False,
++                      'logical_work_is_not_host_or_physical_cost': True, **failure.record()}
+             receipt_pin = control_put(actual, 'RUN_RECEIPT.json', record)
+         except BaseException as error:
+             failure.remember('run_receipt_retention', error)
+         if failure.primary is not None:
+             try:
+-                control_put(actual, 'OUTER_FAILURE.json', {'schema': 'hepta.joint26.local-failure.v1',
++                control_put(actual, 'OUTER_FAILURE.json', {
++                    'schema': 'hepta.trainable42.outer-failure.v1', 'passed': False,
+                     'complete_tree_quiescent': True, 'scientific_process_created': created,
+                     'original_outputs_unchanged': True, 'automatic_retries': 0, **failure.record()})
+             except BaseException as error:
+@@ -140,37 +147,39 @@
+                                           quiescent, started, time.monotonic() - started)
+             if failure.primary is None:
+                 rows, _ = inventory(actual)
+-                if len(rows) != 114:
+-                    raise ValueError('EXACT_NORMAL_114_FILES')
+-                check_clock()
++                if len(rows) != 139:
++                    raise ValueError('EXACT_NORMAL_139_ACTUAL_FILES')
++                clock()
+         except BaseException as error:
+             failure.remember('inclusive_manifest_retention', error)
++        try:
++            delivery_pin = retain_archives(root, root.parent, failure,
++                None if science_check is None else True, quiescent, started, time.monotonic() - started)
++            if failure.primary is None:
++                clock()
++        except BaseException as error:
++            failure.remember('complete_original_archive_retention', error)
+     try:
+-        message = {'request_id': run['request_id'], 'execution_route': 'local_executor',
++        message = {'schema': 'hepta.trainable42.transport-stdout.v1', 'request_id': REQUEST,
+                    'passed_before_final_exit': failure.primary is None,
+                    'complete_tree_quiescent': quiescent, 'scientific_process_created': created,
+                    'run_receipt': receipt_pin, 'artifact_manifest': manifest_pin,
+-                   'elapsed_seconds': time.monotonic() - started, **failure.record()}
++                   'delivery': delivery_pin, 'elapsed_seconds': time.monotonic() - started,
++                   'final_authoritative_exit_required': True, **failure.record()}
+         text = json.dumps(message, sort_keys=True, allow_nan=False)
+         if len((text + '\n').encode()) > 65536:
+             raise ValueError('HOST_STDOUT_RECORD_CAP')
+         print(text, flush=True)
+-        check_clock()
++        clock()
+     except BaseException as error:
+         failure.remember('terminal_stdout_flush', error)
+     finally:
+         try:
+             signal.setitimer(signal.ITIMER_REAL, 0)
+-            check_clock()
++            clock()
+         except BaseException as error:
+             failure.remember('terminal_clock_disarm', error)
+-    if failure.primary is not None and quiescent:
+-        try:
+-            if not (actual / 'OUTER_FAILURE.json').exists():
+-                control_put(actual, 'OUTER_FAILURE.json', {'schema': 'hepta.joint26.local-late-failure.v1',
+-                    'earlier_pass_or_manifest_does_not_override_nonzero_exit': True,
+-                    'complete_tree_quiescent': True, 'automatic_retries': 0, **failure.record()})
+-        except BaseException as error:
+-            failure.remember('late_failure_retention', error)
++    # No post-archive result is fabricated. A late error is retained in platform
++    # stderr and the nonzero exit overrides all earlier provisional pass records.
+     failure.raise_first()
+     return 0
+--- history/result_checks.py
++++ result_checks.py
+@@ -6,7 +6,7 @@
+ CONTROL_CAP = 524288
+ HOST_RESERVE = 131072
+ STATIC_RESERVE = 2097152
+-ARTIFACT_CAP = 33554432 - HOST_RESERVE - STATIC_RESERVE
++ARTIFACT_CAP = 41943040
+ 
+ 
+ def require(value, code):
+@@ -17,7 +17,7 @@
+ def control_put(root, name, record):
+     require(len(raw_json(record)) <= CONTROL_CAP, 'CONTROL_FILE_CAP')
+     rows, total = inventory(root)
+-    require(len(rows) + 1 <= 126 and total + len(raw_json(record)) <= ARTIFACT_CAP,
++    require(len(rows) + 1 <= 160 and total + len(raw_json(record)) <= ARTIFACT_CAP,
+             'CONTROL_INCLUSIVE_CAP')
+     return put(root, name, record)
+ 
+@@ -26,8 +26,8 @@
+     rows, total = inventory(root)
+     actual = {row['path']: {'bytes': row['bytes'], 'sha256': row['sha256']} for row in rows}
+     expected = set(run['normal_science_paths'])
+-    require(set(actual) == expected and len(rows) == 110, 'EXACT_110_SCIENCE_FILES')
+-    require(total <= 25165824, 'SCIENCE_24_MIB')
++    require(set(actual) == expected and len(rows) == 134, 'EXACT_134_SCIENCE_FILES')
++    require(total <= 33554432, 'SCIENCE_32_MIB')
+ 
+     def read(name):
+         return json.loads(bounded_read(root / name))
+@@ -45,23 +45,23 @@
+         require(all(actual[name] == value for name, value in mapping.items()), 'SEALED_EXACT_BYTES')
+ 
+     q, terminal = read('QUALIFICATION.json'), read('TERMINAL_GATE.json')
+-    require(q['schema'] == 'hepta.joint-mass-sensitivity-qualification.v1'
+-            and q['passed'] is True and q['status'] == 'PASSED_FIXED_26_CASES', 'Q_PASS')
+-    require(terminal['schema'] == 'hepta.joint-mass-qualification.terminal-gate.v1'
++    require(q['schema'] == 'hepta.trainable-critic-qualification.v1'
++            and q['passed'] is True and q['status'] == 'PASSED_FIXED_32_CASES', 'Q_PASS')
++    require(terminal['schema'] == 'hepta.trainable-critic-qualification.terminal-gate.v1'
+             and terminal['passed'] is True and terminal['qualification_passed'] is True
+-            and terminal['expected_final_file_count'] == 110, 'TERMINAL_PASS')
++            and terminal['expected_final_file_count'] == 134, 'TERMINAL_PASS')
+     sealed(terminal['files_before_this_record'], expected - {'TERMINAL_GATE.json'})
+     positives = run['positive_ids']
+     cases = positives + [row[0] for row in run['negative_specs']]
+-    require(q['candidate_calls_attempted'] == 26 and q['reference_calls_attempted'] == 8,
++    require(q['candidate_calls_attempted'] == 32 and q['reference_calls_attempted'] == 10,
+             'EXACT_CALL_COUNTS')
+     require([row['id'] for row in q['candidate_cases']] == cases
+             and [row['id'] for row in q['reference_cases']] == positives, 'EXACT_CASE_ORDER')
+     require(all(row['passed'] is True for row in q['candidate_cases'] + q['reference_cases']),
+             'ALL_ORIGINAL_CASE_GATES')
+-    require([row['outcome'] for row in q['candidate_cases']] == ['RETURNED'] * 8 + ['RAISED'] * 18,
+-            'EIGHT_RETURNS_EIGHTEEN_REJECTIONS')
+-    gates = {'candidate_26', 'positive_8', 'rejected_18', 'reference_8',
++    require([row['outcome'] for row in q['candidate_cases']] == ['RETURNED'] * 10 + ['RAISED'] * 22,
++            'TEN_RETURNS_TWENTY_TWO_REJECTIONS')
++    gates = {'candidate_32', 'positive_10', 'rejected_22', 'reference_10',
+              'all_candidate_checks', 'all_reference_checks', 'source_unchanged',
+              'modules_unchanged', 'candidate_before_reference', 'scope_deny_all'}
+     require(set(q['gates']) == gates and all(v is True for v in q['gates'].values()), 'ALL_TEN_GATES')
+@@ -72,8 +72,9 @@
+     zeros = {'ndu_roots', 'sqrt', 'decimal', 'finite_differences', 'autograd', 'models', 'media', 'sampling'}
+     require(set(q['zero_call_scope']) == zeros and all(type(v) is int and v == 0
+             for v in q['zero_call_scope'].values()), 'ZERO_SCOPE')
+-    for field, cap in [('candidate_work_attempts', 106496), ('reference_arithmetic_steps', 65536)]:
++    for field, cap in [('candidate_work_attempts', 131072), ('reference_arithmetic_steps', 10970)]:
+         require(type(q[field]) is int and 0 <= q[field] <= cap, 'LOGICAL_WORK_BOUNDS')
++    require(q['reference_arithmetic_steps'] == 10970, 'EXACT_REFERENCE_WORK')
+     for resource in (q['resources_before'], q['resources_after']):
+         require(resource['affinity'] == [run['selected_cpu']]
+                 and resource['address_space'] == [536870912, 536870912]
+@@ -84,7 +85,7 @@
+                                                               or name.startswith('partial/candidate_')}
+     reference_names = {name for name in expected if name.startswith('reference/')
+                             or name.startswith('partial/reference_')} | {'REFERENCE_MODULE.json'}
+-    require(len(candidate_names) == 79 and len(reference_names) == 25, 'PHASE_SEAL_COUNTS')
++    require(len(candidate_names) == 97 and len(reference_names) == 31, 'PHASE_SEAL_COUNTS')
+     sealed(case_seal['files'], candidate_names)
+     sealed(reference_seal['files'], reference_names)
+     require(q['candidate_seal'] == expected_pin('CASE_SEAL.json')
+@@ -96,11 +97,11 @@
+                                  'reference_import_completed_ns')]
+     require(all(type(v) is int for v in order) and order == sorted(order), 'REFERENCE_IMPORT_ORDER')
+     for phase in (q['phase_before_final_output'], terminal['phase']):
+-        require(phase['expired'] is False and 0 <= phase['elapsed_ns'] < 45000000000, 'SCIENCE_PHASE_CLOCK')
++        require(phase['expired'] is False and 0 <= phase['elapsed_ns'] < 240000000000, 'SCIENCE_PHASE_CLOCK')
+     return {'passed': True, 'files': len(rows), 'bytes': total,
+             'qualification': expected_pin('QUALIFICATION.json'),
+-            'terminal': expected_pin('TERMINAL_GATE.json'), 'candidate_calls': 26,
+-            'reference_calls': 8, 'candidate_work_attempts': q['candidate_work_attempts'],
++            'terminal': expected_pin('TERMINAL_GATE.json'), 'candidate_calls': 32,
++            'reference_calls': 10, 'candidate_work_attempts': q['candidate_work_attempts'],
+             'reference_arithmetic_steps': q['reference_arithmetic_steps'],
+             'candidate_seal': expected_pin('CASE_SEAL.json'), 'reference_seal': expected_pin('REFERENCE_SEAL.json'),
+             'numeric_recomputation': False, 'candidate_or_reference_imports': 0}
+@@ -108,14 +109,14 @@
+ 
+ def retain_manifest(root, failure, scientific, quiescent, started, elapsed):
+     rows, total = inventory(root)
+-    record = {'schema': 'hepta.joint26.local-artifact-manifest.v1',
++    record = {'schema': 'hepta.trainable42.artifact-manifest.v1',
+               'files_excluding_self': rows, 'files_including_self': len(rows) + 1,
+               'bytes_excluding_self': total, 'bytes_including_self': 0,
+               'host_text_reserved_bytes': HOST_RESERVE, 'actual_host_text_requires_external_readback': True,
+               'static_source_reserved_bytes': STATIC_RESERVE,
+-              'maximum_all_output_bytes': 33554432, 'maximum_file_bytes': 2097152,
+-              'maximum_all_output_files': 128, 'complete_tree_quiescent': quiescent,
+-              'maximum_retained_files_excluding_two_host_logs': 126,
++              'maximum_actual_bytes': 41943040, 'maximum_file_bytes': 2097152,
++              'maximum_actual_files': 160, 'complete_tree_quiescent': quiescent,
++              'maximum_retained_files_excluding_platform_logs': 160,
+               'scientific_passed': scientific, 'passed_before_final_exit': failure.primary is None
+               and scientific is True and quiescent, 'final_exit_and_exact_readback_required': True,
+               'outer_started_monotonic': started, 'elapsed_before_manifest': elapsed, **failure.record()}
+--- history/RUN_LOCAL.py
++++ RUN_TASK.py
+@@ -1,13 +1,10 @@
+-"""Unique local entry; the separate ROOT authorization is mandatory."""
+-import time
+-STARTED = time.monotonic()
++"""Portable entry invoked once by the frozen public capsule."""
+ from pathlib import Path
+ import sys
+ 
++HERE = Path(__file__).resolve(strict=True).parent
++sys.path.insert(0, str(HERE))
++from transport_driver import main
++
+ if __name__ == '__main__':
+-    here = Path(__file__).resolve(strict=True).parent
+-    if any(here.rglob('*.pyc')):
+-        raise RuntimeError('TRANSPORT_BYTECODE_NOT_ALLOWED')
+-    sys.path.insert(0, str(here))
+-    from local_driver import main
+-    raise SystemExit(main(STARTED))
++    raise SystemExit(main())

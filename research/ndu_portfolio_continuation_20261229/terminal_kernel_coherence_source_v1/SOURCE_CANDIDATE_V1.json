@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.terminal-kernel.source-candidate.v1",
+  "status": "SOURCE_ONLY_ROOT_REVIEW_REQUIRED",
+  "prerequisite_packet": {
+    "bytes": 329531,
+    "sha256": "56c63257857156e498e5879b445d757093eb78379b4f0b67e5269d1b1bcdb44c",
+    "git_blob": "f65d3c2d550409ca2e0021c4f64c5a3762309226",
+    "lines": 413
+  },
+  "base_commit": "eebcaecc47895f96eabc7ed4deef4e6a08a14dba",
+  "baseline_kind": "derived occupancy lib plus exact D2 export fragment; no observed-HEAD claim",
+  "changes": [
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
+      "change": "append_only",
+      "before": {
+        "bytes": 17666,
+        "sha256": "26631fe5312c4585fe6c3f9ef75b6c2332025dab4021b88c6e6bfa0690fcbef1",
+        "git_blob": "9537652acc7b2e83f17d8595dbaa5e8662d1274b",
+        "lines": 425
+      },
+      "after": {
+        "bytes": 18345,
+        "sha256": "6fe12dcfe4696616202369bbc9e5a6981deea3c1713b3f46b62076decb0da2e3",
+        "git_blob": "7a4d6e53696fcbff65f74c47a141ca60234f8db4",
+        "lines": 436
+      },
+      "before_source": "before/codex-rs/hepta-bellman-operator/src/lib.rs",
+      "after_source": "after/codex-rs/hepta-bellman-operator/src/lib.rs"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_terminal_kernel.rs",
+      "change": "new_file",
+      "before": null,
+      "after": {
+        "bytes": 8241,
+        "sha256": "1b9d5140f0f9fa5e2fe7b7fabbaa446b19ce73a9256d94d3b55a647063ec59b7",
+        "git_blob": "e20f80ea43dc7ecac2609d50be69382ae353888b",
+        "lines": 194
+      },
+      "before_source": null,
+      "after_source": "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel.rs"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_terminal_kernel_check.rs",
+      "change": "new_file",
+      "before": null,
+      "after": {
+        "bytes": 6620,
+        "sha256": "fb8e4c478a5613fd97bb570348678f61d7ca0d4f390e993156f40dc8fc4b9891",
+        "git_blob": "20a42c97f323279fad5b7b5de96b2b5867f5730a",
+        "lines": 131
+      },
+      "before_source": null,
+      "after_source": "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_check.rs"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_terminal_kernel_driver.rs",
+      "change": "new_file",
+      "before": null,
+      "after": {
+        "bytes": 4347,
+        "sha256": "084f4ca2da533705b11dfe4240f521ef964e5b0e252cb8fb7e1290e8bd80e11b",
+        "git_blob": "3aeeb67decdab681837c1744692891d75cab4c74",
+        "lines": 90
+      },
+      "before_source": null,
+      "after_source": "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_driver.rs"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_terminal_kernel_test_fixtures.rs",
+      "change": "new_file",
+      "before": null,
+      "after": {
+        "bytes": 3669,
+        "sha256": "d6769e1c4b883aabb5297b0fea5ff4bb46b5562aa97ac74c5a51b08f169da23e",
+        "git_blob": "e8eac448bead1f03a541e411ec98dacf225350a6",
+        "lines": 81
+      },
+      "before_source": null,
+      "after_source": "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_test_fixtures.rs"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_terminal_kernel_tests.rs",
+      "change": "new_file",
+      "before": null,
+      "after": {
+        "bytes": 13762,
+        "sha256": "85c7f59e31083ea42dd486680974b7cf4e855c56ff797a8459ef4799f4f0ec74",
+        "git_blob": "e1fac565475205007e72811c909172ae2b24506a",
+        "lines": 291
+      },
+      "before_source": null,
+      "after_source": "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_tests.rs"
+    }
+  ],
+  "source_patch": {
+    "bytes": 38993,
+    "sha256": "37205a29543e865b5b2906810059d5731acee9fd58ce606d3a824bcf0e3b3e8a",
+    "git_blob": "b39ae8d4d7436f2930ea71c37a23217265e05679",
+    "lines": 819
+  },
+  "new_rust_line_counts": {
+    "research_terminal_kernel.rs": 194,
+    "research_terminal_kernel_driver.rs": 90,
+    "research_terminal_kernel_check.rs": 131,
+    "research_terminal_kernel_tests.rs": 291,
+    "research_terminal_kernel_test_fixtures.rs": 81
+  },
+  "logical_groups": {
+    "api_and_driver": 284,
+    "integer_check": 131,
+    "independent_tests_and_fixtures": 372
+  },
+  "source_execution": {
+    "ast": 0,
+    "format": 0,
+    "compile": 0,
+    "candidate": 0,
+    "tests": 0,
+    "reference": 0,
+    "provider": 0,
+    "remote": 0,
+    "ref_writes": 0
+  }
+}

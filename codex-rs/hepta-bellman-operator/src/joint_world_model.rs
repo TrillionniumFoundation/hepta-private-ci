@@ -54,6 +54,14 @@ pub struct JointWorldModelV1 {
     estimates: BTreeMap<(StableId, StableId), Estimate>,
 }
 
+impl JointWorldModelV1 {
+    /// Immutable empirical-law identity, including its frozen dataset identity.
+    #[must_use]
+    pub fn digest(&self) -> Digest32 {
+        self.model_digest
+    }
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct JointWorldModelPredictionV1 {
     pub model_id: StableId,

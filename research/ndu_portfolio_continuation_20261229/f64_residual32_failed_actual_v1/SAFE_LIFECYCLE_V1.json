@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.f64-residual32.actual-safe-lifecycle.v1",
+  "scientific_dispatch_attempts": 1,
+  "scientific_invocation_blob": "02c238bb5618f2189b03e0c4bf62ee6f4cf587aa",
+  "final_gate_blob": "c5e0e0f68e0b4a855ea3f9b9cc3787deabd46a0b",
+  "readiness": {
+    "status": {
+      "job_id": "1a2cba16e0b-13a23-365d",
+      "state": "succeeded",
+      "exit_code": 0,
+      "cancelled": false,
+      "timed_out": false,
+      "automatic_retry": false,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1597,
+          "stored": 1597
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "at_unix_ms": 1798712684856,
+      "audit_recorded": true
+    },
+    "stdout": "{\"actual_cwd\": {\"created_by_this_call\": true, \"device\": 66306, \"empty\": true, \"inode\": 38090765, \"mode\": 448, \"path\": \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1\", \"uid\": 1000}, \"cpu_zero_available\": true, \"elapsed_seconds\": 0.00680913298856467, \"free_disk_bytes\": 34370871296, \"original_mirror_state\": \"UNKNOWN\", \"passed\": true, \"python\": {\"path\": \"/usr/bin/python3.12\", \"sha256\": \"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f\", \"size\": 8020928, \"version\": \"66306:17175553:8020928:1788171506000000000:1789080129938955247\"}, \"schema\": \"hepta.f64_rog.fresh_admission.v3\", \"scientific_executions\": 0, \"source\": [{\"path\": \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_capsule_source_v2.py\", \"sha256\": \"0f8ca84a7c1099a21726396162a5137dd40d70af8d5ab8f7c8f9afb6f007b807\", \"size\": 226011, \"version\": \"66306:37551844:226011:1798712091099248011:1798712100342190911\"}, {\"path\": \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_capsule_packet_v2.json\", \"sha256\": \"888976f90147f5941d8bf464ae8a651af6d55d16e60805885f9a1a9f214dca5f\", \"size\": 745405, \"version\": \"66306:37552789:745405:1798712223918477457:1798712226233464904\"}, {\"path\": \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_capsule_run_v2.json\", \"sha256\": \"07646f8591d12da754cd5aca960dc13f33a504bb12abdda79ddf4421d3bc2b8a\", \"size\": 36156, \"version\": \"66306:37552791:36156:1798712256226288220:1798712256226304706\"}]}\n",
+    "stderr": ""
+  },
+  "scientific": {
+    "status": {
+      "job_id": "1a2cba1deca-13a23-3673",
+      "state": "failed",
+      "exit_code": 1,
+      "cancelled": false,
+      "timed_out": false,
+      "automatic_retry": false,
+      "log_bytes": {
+        "stderr": {
+          "seen": 1011,
+          "stored": 1011
+        },
+        "stdout": {
+          "seen": 1787,
+          "stored": 1787
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "at_unix_ms": 1798712719515,
+      "audit_recorded": true
+    },
+    "stdout": "{\"artifact_manifest\": {\"bytes\": 10943, \"path\": \"ARTIFACT_MANIFEST.json\", \"sha256\": \"5fd7ef075be3f87cc9f99789097595365d85f4ae3504e71a6265bcf800f22bd2\"}, \"complete_tree_quiescent\": true, \"delivery\": {\"archives\": [{\"bytes\": 1774172, \"name\": \"F64_RESIDUAL32_EVIDENCE_00.zip\", \"sha256\": \"8a8c4d61793980e3848f57331df56bef3c0355fa4d0f6ccd0312c2aaaea3c15c\"}, {\"bytes\": 22, \"name\": \"F64_RESIDUAL32_EVIDENCE_01.zip\", \"sha256\": \"8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85\"}, {\"bytes\": 22, \"name\": \"F64_RESIDUAL32_EVIDENCE_02.zip\", \"sha256\": \"8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85\"}, {\"bytes\": 22, \"name\": \"F64_RESIDUAL32_EVIDENCE_03.zip\", \"sha256\": \"8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85\"}], \"bytes\": 26499, \"incomplete_archives\": [], \"name\": \"F64_RESIDUAL32_DELIVERY.json\", \"sha256\": \"acff8b4df48547a621b5c5bc458cafec2089fa3770a42c6fb2e28d1a5c19d428\"}, \"elapsed_seconds\": 5.930362740007695, \"final_authoritative_exit_required\": true, \"passed_before_final_exit\": false, \"primary\": {\"arbitrary_exception_message_not_formatted\": true, \"frames\": [{\"file\": \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/transport/transport_driver.py\", \"function\": \"main\", \"line\": 83}], \"module\": \"builtins\", \"traceback_truncated\": false, \"type\": \"RuntimeError\"}, \"primary_stage\": \"unique_scientific_tree\", \"request_id\": \"ndu-f64-residual32-ca8ebade3ce1-v1\", \"run_receipt\": {\"bytes\": 32697, \"path\": \"RUN_RECEIPT.json\", \"sha256\": \"c6e8b190c9e824e913faecfd1649fdcb02742481eb6582662fb30979909507aa\"}, \"schema\": \"hepta.f64-residual32.transport-stdout.v1\", \"scientific_passed\": null, \"scientific_process_created\": true, \"secondary\": [], \"secondary_unrecorded\": 0}\n",
+    "stderr": "Traceback (most recent call last):\n  File \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/transport/RUN_TASK.py\", line 10, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/transport/transport_driver.py\", line 195, in main\n    failure.raise_first()\n  File \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/transport/actions_io.py\", line 65, in raise_first\n    raise self.primary.with_traceback(self.tb)\n  File \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/transport/transport_driver.py\", line 83, in main\n    raise RuntimeError('UNIQUE_SCIENTIFIC_TREE_FAILED')\nRuntimeError: UNIQUE_SCIENTIFIC_TREE_FAILED\n"
+  },
+  "source_admission_receipt_blob": "98752eb2ff4ea154e9787eb9a2a52bec4c108808",
+  "old_mirror_job": "1a2cb3e26fe-13a23-2a32",
+  "old_mirror_state": "UNKNOWN",
+  "old_mirror_replayed": false,
+  "raw_control_retention": "private Library bundle only; launch_nonce and private endpoints omitted from this public projection",
+  "scientific_passed": false,
+  "qualification_completed": false,
+  "no_automatic_retry": true,
+  "no_new_scientific_execution_in_collection": true
+}

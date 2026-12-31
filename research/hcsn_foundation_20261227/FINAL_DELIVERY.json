@@ -1,0 +1,171 @@
+{
+  "schema": "hepta.hcsn.direct-stem.research-delivery.v1",
+  "date": "2026-12-27",
+  "timezone": "America/New_York",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "research_root": "research/hcsn_foundation_20261227",
+  "source_root": "tools/hcsn/direct_stem_20261227",
+  "architecture": {
+    "kind": "input-conditioned two-state event HCSNStem",
+    "input_width": 32,
+    "head_families": [
+      "PERC",
+      "MEM",
+      "PRED",
+      "CTRL",
+      "VERIFY",
+      "ACT",
+      "LEARN"
+    ],
+    "outputs_per_head": 4,
+    "head_semantics": "numeric coordinate probes",
+    "state": "boundary and readiness per layer and hidden coordinate",
+    "full_hia_forward": false,
+    "general_foundation_quality_qualified": false,
+    "production_cell_adoption_qualified": false
+  },
+  "models": [
+    {
+      "label": "0.1B",
+      "layers": 24,
+      "width": 1024,
+      "parameter_scalars": 100824092,
+      "nonzero_scalars": 100798464,
+      "parameter_tensors": 208,
+      "physical_chunks": 208,
+      "npy_bytes": 403322992,
+      "manifest_sha256": "c66770794b9e197677d8e43bf996466c7853e254d4507988b661f2087361b55c",
+      "gpu_cpu_max_abs": 7.450580596923828e-7,
+      "gpu_peak_allocated_bytes": 449538560
+    },
+    {
+      "label": "0.5B",
+      "layers": 30,
+      "width": 2048,
+      "parameter_scalars": 503687196,
+      "nonzero_scalars": 503623680,
+      "parameter_tensors": 256,
+      "physical_chunks": 496,
+      "npy_bytes": 2014812272,
+      "manifest_sha256": "9e48b7a60f8d9eac98f5240f4d80238af743a3bd3c931d153becc04c102a0b19",
+      "gpu_cpu_max_abs": 0.0000010132789611816406,
+      "gpu_peak_allocated_bytes": 2078784000
+    },
+    {
+      "label": "1B",
+      "layers": 38,
+      "width": 2560,
+      "parameter_scalars": 996692508,
+      "nonzero_scalars": 996436992,
+      "parameter_tensors": 320,
+      "physical_chunks": 776,
+      "npy_bytes": 3986869360,
+      "manifest_sha256": "cddaf10db9f1777ae98ad6207e9f95698c7668cbbedad9695ce529e28135631b",
+      "gpu_cpu_max_abs": 0.000002384185791015625,
+      "gpu_peak_allocated_bytes": 4226327040
+    }
+  ],
+  "construction": {
+    "device": "cpu",
+    "writer_imports_torch": false,
+    "gradient_steps": 0,
+    "optimizer_steps": 0,
+    "label_fitting": false,
+    "gpu_training": false,
+    "weight_program": "DCT bases, fixed permutations/scales, analytic biases, temporal priors and explicit coordinate readouts"
+  },
+  "functional_qualification": {
+    "frozen_source_commit": "9f30703313a5e8f9f50860792524c18e8f3fc642",
+    "gates_per_model": 18,
+    "all_passed": true,
+    "cpu_gpu_comparison_scope": "separate diagnostic; all three passed",
+    "input_contract": "4 x 6 x 32 bounded numeric events and declared transformations",
+    "actual_gpu": "AMD Radeon 890M",
+    "dtype": "float32",
+    "raw_arrays_bytes": 45772683,
+    "scope": "finite numerical functionality, not task quality"
+  },
+  "reporting_v2": {
+    "integration_report": "direct_stem/reporting_v2/integration_result.json",
+    "normal_cpu_smoke_passed": true,
+    "actual_forward_then_failure_recorded": true,
+    "fault_injection_tests": 12,
+    "full_scale_gpu_v1_rerun": false,
+    "qualifier_sha256": "b441e4694b039f1a382c34c55cb661222c758b3019b1e3bfd4b8a7188558341b"
+  },
+  "local_session": {
+    "version": "1.2",
+    "report": "direct_stem/local_session_v1/v1_2/execution.json",
+    "source_stack_commit": "20be00585afe3f97c1dcabce32d63e714f314b15",
+    "execution_sha256": "4ee97c7f39f9746be758ca1b1d3dafb5ee0a5e57e1ad1ee8180a1b058e845ba6",
+    "passed": true,
+    "unit_tests": 16,
+    "exact_byte_output_classes": 10,
+    "rejected_identity_changes": 10,
+    "distinct_processes": 3,
+    "model": "0.1B",
+    "head_edit": null,
+    "device": "cpu",
+    "snapshot_bytes": 198326,
+    "snapshot_sha256": "3330ae933d365cef64f71ce1388385b93017e3f8f596d08c4cb2e37d4463a54e",
+    "orchestration_wall_seconds": 11.948370514997805,
+    "child_cpu_seconds": 36.665761,
+    "scope": "research-local same-profile CPU continuation; no owner/fencing authority"
+  },
+  "storage": {
+    "host": "pocket4",
+    "root": "/home/alex/hcsn_direct_c7da57679085",
+    "models": "models",
+    "v1_source": "source",
+    "current_reporting_v2_source": "source_v2",
+    "direct_reports_archive_sha256": "30abe7acdd114943e1f9601ee63e4bda21c2a36841d73e2b366ed87b26a65c09",
+    "direct_reports_archive_bytes": 139788
+  },
+  "open_requirements": [
+    "Semantic input representation and actual seven-family Cell task quality",
+    "Independent future tasks, calibration, retention and full-cost global NDU benefit",
+    "Canonical PFT owner/chunk admission for full 0.5B and 1B models",
+    "Production ownership, fencing, route cutover and accepted next-use",
+    "Full HIA matrix, normalization, channel, gate and head execution",
+    "Broad foundation generalization and multi-generation RSI"
+  ],
+  "forty_hours_continuous_research_claimed": false,
+  "all_original_blockers_closed": false,
+  "native_hia_renewal": {
+    "report": "hia_renewal/QUALIFICATION.json",
+    "schema": "hepta.hcsn.native-affine-renewal.qualification.v2",
+    "passed": true,
+    "state_steps": 6144,
+    "native_calls": 12852,
+    "native_sha256": "2f2ee4cbc8bb4f4cd9b1c4589057ca07f61b5c16e79a02ab7efc84ddd642e028",
+    "runtime_sha256": "ab376777bcba4ec0ebfcb76e96daa890f6d304d39044e8e612817e3149e05342",
+    "trajectory_sha256": "26327a1e89b56620bd27d52ee9f509b1caf18902cf7165421238b74c86c5bc5b",
+    "max_state_errors": [
+      0.0000013383468335792514,
+      0.000001274517831273414
+    ],
+    "uniform_real_coefficient_error_bound": 0.000008692344029744458,
+    "assert_nodes": 0,
+    "optimization_flag": 0,
+    "gate_regressions": 2,
+    "gate_regressions_passed": true,
+    "scope": "bounded Q24 two-state affine transition; matrix/channel/normalization/gate/head preparation remains external"
+  },
+  "source_and_evidence_checkpoint_commit": "3a2498962ba82587174ae86f304f62fdeb911523",
+  "publication_count_through_checkpoint": 41,
+  "resolved_final_review_items": [
+    {
+      "item": "Session frozen-v1 pin mismatch with reporting v2",
+      "resolution": "Version 1.2 fixes all 11 source identities and completed real 0.1B three-process replay",
+      "evidence": "direct_stem/local_session_v1/v1_2/execution.json"
+    },
+    {
+      "item": "HIA qualification asserts and output overwrite",
+      "resolution": "Explicit require checks, optimization=0, fresh exclusive output and same numerical protocol rerun",
+      "evidence": [
+        "hia_renewal/QUALIFICATION.json",
+        "hia_renewal/GATE_REGRESSION.json"
+      ]
+    }
+  ]
+}

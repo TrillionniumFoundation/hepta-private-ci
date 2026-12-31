@@ -1,0 +1,446 @@
+{
+  "schema": "hepta.cell.admission-cleanup.v5-source-evidence.v1",
+  "references": [
+    {
+      "id": "B1",
+      "source_root": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock",
+      "repository_path": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+      "bytes": 26084,
+      "sha256": "3f5fe2640e6ffaa08ac09f7bc4e386b6976d07103b42c9def17409ae3a459b31",
+      "anchors": [
+        {
+          "symbol": "pub fn start_run",
+          "lines": [
+            190
+          ]
+        },
+        {
+          "symbol": "if let Some(current)",
+          "lines": [
+            196,
+            436
+          ]
+        },
+        {
+          "symbol": "self.runs.insert(snapshot.run_id",
+          "lines": [
+            218
+          ]
+        },
+        {
+          "symbol": "pub fn active_run_count",
+          "lines": [
+            548
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "source_root": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock",
+      "repository_path": "codex-rs/hepta-agentd/src/state_canonical_admission.rs",
+      "bytes": 6361,
+      "sha256": "446cc713644b8da300645bdc9ad61afe6e851bff1dfca2146660e5812d929ae9",
+      "anchors": [
+        {
+          "symbol": "let admitted =",
+          "lines": [
+            64
+          ]
+        },
+        {
+          "symbol": "let context_now_ms",
+          "lines": [
+            80
+          ]
+        },
+        {
+          "symbol": "let run_receipt =",
+          "lines": [
+            91
+          ]
+        },
+        {
+          "symbol": "finish_canonical_admission",
+          "lines": [
+            122
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "source_root": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock",
+      "repository_path": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+      "bytes": 26084,
+      "sha256": "3f5fe2640e6ffaa08ac09f7bc4e386b6976d07103b42c9def17409ae3a459b31",
+      "anchors": [
+        {
+          "symbol": "pub fn attach_context",
+          "lines": [
+            266
+          ]
+        },
+        {
+          "symbol": "pub fn mark_dispatched",
+          "lines": [
+            307
+          ]
+        },
+        {
+          "symbol": "pub fn cancel_run",
+          "lines": [
+            334
+          ]
+        },
+        {
+          "symbol": "pub fn remove_closed_run",
+          "lines": [
+            526
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "source_root": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock",
+      "repository_path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "bytes": 21991,
+      "sha256": "0035be24f409b2e00081b449419b65611f8523027bddc3f5d3f0795ed1abf462",
+      "anchors": [
+        {
+          "symbol": "const GENERATION_POLL_INTERVAL",
+          "lines": [
+            30
+          ]
+        },
+        {
+          "symbol": "async fn monitor_runtime",
+          "lines": [
+            441
+          ]
+        },
+        {
+          "symbol": "state.expire_run_deadlines()?;",
+          "lines": [
+            456,
+            520
+          ]
+        },
+        {
+          "symbol": "tokio::time::sleep(GENERATION_POLL_INTERVAL)",
+          "lines": [
+            483
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "source_root": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock",
+      "repository_path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "bytes": 58204,
+      "sha256": "3cc232103354a4166b5cc11557cd11c314cd185dfa2aaafe4a213cd4a2556b88",
+      "anchors": [
+        {
+          "symbol": "crate::AgentdMethod::RunAttachContext",
+          "lines": [
+            452
+          ]
+        },
+        {
+          "symbol": "crate::AgentdMethod::RunMarkDispatched",
+          "lines": [
+            475
+          ]
+        },
+        {
+          "symbol": "crate::AgentdMethod::RunStatus",
+          "lines": [
+            525
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B6",
+      "source_root": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock",
+      "repository_path": "codex-rs/hepta-agentd/src/intuition_policy_admission.rs",
+      "bytes": 6857,
+      "sha256": "3eb45c25d013e6e2c25ba4f68386bf1268ec9a75c1deed29602c74b4641a1a5e",
+      "anchors": [
+        {
+          "symbol": "pub(crate) fn finish_canonical_admission",
+          "lines": [
+            44
+          ]
+        },
+        {
+          "symbol": "let bound =",
+          "lines": [
+            55
+          ]
+        },
+        {
+          "symbol": "Err(source) =>",
+          "lines": [
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B7",
+      "source_root": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock",
+      "repository_path": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+      "bytes": 19967,
+      "sha256": "d5f84954fa880b4d6b0524ce31ecd8879b608e7eccbeed1355cc738391d0faff",
+      "anchors": [
+        {
+          "symbol": "pub async fn prepare_and_admit",
+          "lines": [
+            283
+          ]
+        },
+        {
+          "symbol": "prepared.require_live_budget()?;",
+          "lines": [
+            292,
+            310
+          ]
+        },
+        {
+          "symbol": "let admitted =",
+          "lines": [
+            293
+          ]
+        },
+        {
+          "symbol": "let run_receipt =",
+          "lines": [
+            311
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V1",
+      "source_root": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup",
+      "repository_path": "codex-rs/hepta-agentd/src/lane_b_admission_cleanup.rs",
+      "bytes": 2603,
+      "sha256": "2ea238f0e2d535303d0896b76d4a0e4d6108a7feb84bd98c2704ddfd51a9dca0",
+      "anchors": [
+        {
+          "symbol": "pub(crate) struct RunAdmissionFailure",
+          "lines": [
+            13
+          ]
+        },
+        {
+          "symbol": "pub(crate) fn complete_context_admission",
+          "lines": [
+            24
+          ]
+        },
+        {
+          "symbol": "if admitted.idempotent",
+          "lines": [
+            35
+          ]
+        },
+        {
+          "symbol": "if current != *admitted",
+          "lines": [
+            44
+          ]
+        },
+        {
+          "symbol": "let (disposition, closed)",
+          "lines": [
+            47
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "source_root": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup",
+      "repository_path": "codex-rs/hepta-agentd/src/state_canonical_admission.rs",
+      "bytes": 6931,
+      "sha256": "741dd2542fbef5d5630a7c1c85dc7601658331bed96f600becc380c976f09b3b",
+      "anchors": [
+        {
+          "symbol": "let attached =",
+          "lines": [
+            80
+          ]
+        },
+        {
+          "symbol": "complete_context_admission",
+          "lines": [
+            112
+          ]
+        },
+        {
+          "symbol": "Some(cleanup) =>",
+          "lines": [
+            115
+          ]
+        },
+        {
+          "symbol": "finish_canonical_admission",
+          "lines": [
+            132
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "source_root": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup",
+      "repository_path": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+      "bytes": 20628,
+      "sha256": "d9b93a68dc7d43eb9ef6c190ed3becfba796d0a1437859bd9288a5c1d80e06a2",
+      "anchors": [
+        {
+          "symbol": "pub async fn prepare_and_admit",
+          "lines": [
+            283
+          ]
+        },
+        {
+          "symbol": "let start_now_ms",
+          "lines": [
+            293
+          ]
+        },
+        {
+          "symbol": "let attached =",
+          "lines": [
+            310
+          ]
+        },
+        {
+          "symbol": "complete_context_admission",
+          "lines": [
+            334
+          ]
+        },
+        {
+          "symbol": "Some(cleanup) =>",
+          "lines": [
+            337
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V4",
+      "source_root": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup",
+      "repository_path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "bytes": 29760,
+      "sha256": "997ca2423bfd7d69e6e1e03a842b52f5a5b270ce279ecfa4588173a44008d1f3",
+      "anchors": [
+        {
+          "symbol": "AdmissionCleanupFailed",
+          "lines": [
+            624,
+            638
+          ]
+        },
+        {
+          "symbol": "impl StdError for AgentdIntelligenceProductError",
+          "lines": [
+            635
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "source_root": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup",
+      "repository_path": "codex-rs/hepta-agentd/src/lane_b_admission_cleanup_tests.rs",
+      "bytes": 10902,
+      "sha256": "b77076cae0cdaa19a05553504984fb40a5d1d4556449ee41f44f6ef983c722c2",
+      "anchors": [
+        {
+          "symbol": "fn injected_budget",
+          "lines": [
+            89
+          ]
+        },
+        {
+          "symbol": "fn real_mixed",
+          "lines": [
+            109
+          ]
+        },
+        {
+          "symbol": "fn real_wall",
+          "lines": [
+            126
+          ]
+        },
+        {
+          "symbol": "fn failed_idempotent",
+          "lines": [
+            156
+          ]
+        },
+        {
+          "symbol": "fn cleanup_conflict",
+          "lines": [
+            204
+          ]
+        },
+        {
+          "symbol": "fn cleanup_missing",
+          "lines": [
+            220
+          ]
+        },
+        {
+          "symbol": "fn successful_new",
+          "lines": [
+            235
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "source_root": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup",
+      "repository_path": "codex-rs/hepta-agentd/src/intelligence_invocation_budget_tests.rs",
+      "bytes": 9734,
+      "sha256": "919588f810e07f834a398da7d45283b62f11ba7c76b65f1cd39b2d74230bcb98",
+      "anchors": [
+        {
+          "symbol": "async fn real_budget_expiry_after_start",
+          "lines": [
+            42
+          ]
+        },
+        {
+          "symbol": "budget.require_live().expect",
+          "lines": [
+            68,
+            70
+          ]
+        },
+        {
+          "symbol": "tokio::time::sleep_until(budget.deadline()",
+          "lines": [
+            69,
+            97
+          ]
+        }
+      ]
+    }
+  ],
+  "independent_source_comparisons": {
+    "existing_coordinator_implementation_exact_after_removing_module_declaration": true,
+    "pre_admission_authentication_and_policy_commit_prefix_unchanged": true,
+    "outer_policy_receipt_conversion_suffix_unchanged": true
+  },
+  "rust_test_results": null
+}

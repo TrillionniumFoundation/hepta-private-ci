@@ -1,0 +1,12 @@
+--- V1/q_fixed_session.py
++++ V2/q_fixed_session.py
+@@ -70,7 +70,8 @@
+         j=self.joint;j.verify_local()
+         if j.control.get("fixed_slot")!=8:raise ValueError("all fixed slots")
+         actions=tuple((k,"stop",None) for k in ("image","video") if j.members[k].payload["phase"]!="TERMINAL")
+-        a=j.execute("fixed.cleanup","cleanup",actions,lambda c,s,r:dict(c,phase="CLEANED",fixed_members=s))
++        a=j.execute("fixed.cleanup","cleanup" if actions else "wait",actions,
++            lambda c,s,r:dict(c,phase="CLEANED",fixed_members=s))
+         b=j.execute("fixed.close","close",(),lambda c,s,r:dict(c,phase="TERMINAL"))
+         return a,b
+ 

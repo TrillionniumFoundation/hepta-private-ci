@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.residual-controller-preregistration.v1",
+  "scope": "Frozen homogeneous four-process, two-date complete-risk NDU; analytic flow validated separately against pinned actual HCSN; no natural-media or network-parameter convexity claim",
+  "base_package": "finite_ndu_hcsn_bridge_20261229",
+  "base_source_freeze_sha256": "7d38ce10bbb59d861ebdd112c189ee7be09fffac3a89b0822192604ab8570961",
+  "fixed_profile": {"dt": 0.5, "discount": 0.4, "utility_curvature": 0.15, "risk_weight": 0.3, "noise_profile": "complete"},
+  "train_cartesian": {"budget": [0.5, 1.5], "deadline_probability": [0.25, 0.45, 0.65, 0.75], "service_cost": [0.0, 0.1, 0.2]},
+  "heldout_cartesian": {"budget": [0.375, 0.875, 1.25, 1.875], "deadline_probability": [0.27, 0.52, 0.73], "service_cost": [0.03, 0.13, 0.28]},
+  "known_regression": {"budget": 1.0, "deadline_probability": 0.35, "service_cost": 0.15, "previously_observed": true},
+  "oracle_units": [12, 24],
+  "seeds": [291201, 291202, 291203, 291204],
+  "actor": {"inputs": ["budget", "deadline_probability", "service_cost"], "normalization": "[(B-1)/0.75,(delta-0.5)/0.25,(cost-0.1)/0.1]", "hidden_width": 16, "activation": "tanh", "outputs": 2, "parameters": 98, "initial_weight_std": 0.15, "hidden_bias": 0.0, "output_bias": [-2.2, 1.5], "policy": "s=sigmoid(a),t=sigmoid(b); x_i=s/4; y_j=(1-s)*t*e_j; unused carry is allowed"},
+  "training": {"steps": 1000, "full_batch_contexts": 24, "objective": "negative mean direct NDU value, analytic implicit policy gradients", "optimizer": "Adam", "learning_rate": 0.01, "betas": [0.9, 0.999], "epsilon": 1e-8, "global_gradient_clip": 5.0, "oracle_reads": 0, "validation_selection": false, "checkpoint_selection": "final step only; all four seeds retained; no best-seed selection"},
+  "freeze_order": ["write protocol and proof", "qualify gradient, support, root budgets", "freeze scientific source hashes", "train only train_cartesian", "freeze every final weight SHA", "evaluate heldout and known regression", "construct independent-of-training K12/K24 DP oracles for scoring"],
+  "primary_gate": {"continuous_raw_actor_max_observed_gap": 0.005, "interpretation": "Uniform over the 36 declared heldout contexts, separately for every seed; not an unseen-population or full floating-point certificate"},
+  "refinement": {"enabled": true, "method": "SLSQP on the two-dimensional symmetric policy triangle with analytic gradient", "max_iterations": 40, "ftol": 1e-12, "trigger_observed_gap": 0.005, "reported_separately_from_actor": true, "target_observed_gap": 0.00001, "no_oracle_values_or_actions": true},
+  "integer_quantization": "Largest-remainder of five early shares [x0,x1,x2,x3,reserve] to K; then separately of four late conditional shares plus idle to the actual remaining count. Stable coordinate order breaks ties. No integer action search or oracle access.",
+  "reported": ["all seed train curves and final weights", "raw and refined continuous value, Gamma and root budgets", "all constraint residuals", "integer K12/K24 values, Gamma and exact-grid regret", "wait and fixed untrained actor baselines", "every failed seed, qualification and refinement cap", "timings and source/weight hashes"],
+  "failure_policy": "Do not change protocol after heldout scoring. Retain all failures; any revised method needs a new preregistration and new holdout contexts.",
+  "numerical_limit": "Real-arithmetic theorem plus observed F64 residuals; no interval rounding certificate"
+}

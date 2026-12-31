@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.hcsn.observer.toolchain-completion-protocol.v1",
+  "source": {
+    "bytes": 6437,
+    "sha256": "ac3256858e36aea255f47b0f75de614c2f646ae3ad111d14ee6656317ce3310d",
+    "lines": 101
+  },
+  "runtime_ref": "ee6104c5008e589a57405c9857360b9ac10e8391",
+  "source_preparation_commit": "c7080ee31cb5259b63925d08b5e2fb6208bc54dc",
+  "source_receipt_sha256": "eaf45dd8dc21f0277a4a38c2da1924c83618e25c95926003e2767ad4a808eb9e",
+  "formatted": {
+    "src/mcp/runtime/jobs.rs": {
+      "bytes": 211665,
+      "sha256": "354284f3ffe8f8bd6a0ba5454441017e5427c1f196300118549cb4461cb9bd11",
+      "git_blob": "2e3c47ed093a2b49dc53ffd06280bad65f19231b"
+    },
+    "src/mcp/runtime/jobs_inventory_source.rs": {
+      "bytes": 19094,
+      "sha256": "98acb088e516e3e21d359e7107b8c744278a19c07f09c2dd73454b3795d2c9f5",
+      "git_blob": "50c0700aafa58ec7def0c52e479a82823ce31748"
+    },
+    "src/mcp/server.rs": {
+      "bytes": 195177,
+      "sha256": "894e0f52d111b5080deac7fe9ae84f7668dfa07d460c1018d23a03f6b875c396",
+      "git_blob": "6479cd4fc53053fbc505927f9af3e4d6b867f4ce"
+    },
+    "src/mcp/server_tests.rs": {
+      "bytes": 59141,
+      "sha256": "4930ce87af508d10f8fbc5ee7efbc9e03196358d2a231d3a1df6ac4890affa7a",
+      "git_blob": "f959f75abc61f8868ff97944df31cfea712d2edb"
+    },
+    "src/mcp/runtime/jobs_record_observe.rs": {
+      "bytes": 9366,
+      "sha256": "45ee4bf9cafaca0c62870b2a77428439ec41c803869cbd64c86fb06a0a15edca",
+      "git_blob": "ce35c5077aab808c3b20a635438d6ea96ecb850e"
+    },
+    "src/mcp/runtime/jobs_record_observe_tests.rs": {
+      "bytes": 14171,
+      "sha256": "2c6911d481c2ad9d34a9474b23303e952c55c55253a88ecba35c28566a7f5bf2",
+      "git_blob": "fdab2fd461a22e3e4c1b9b8286d3d7d7d3719ec8"
+    },
+    "src/mcp/server_process_record_observe_tests.rs": {
+      "bytes": 4064,
+      "sha256": "923dc5231dd208f6857571d995018e690092d3b16647a74bff8e35774c651f9f",
+      "git_blob": "4d60baa29d6e24fa2023c0996faacf26ddf1e992"
+    }
+  },
+  "limits": {
+    "wall_seconds": 270,
+    "external_seconds": 300,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "download_seconds": 240
+  },
+  "purpose": "Finish the sole remaining tool dependency without repeating source retrieval, patch application or formatting. Official source bytes, test list, Rust and nextest versions remain fixed.",
+  "prior_upload": {
+    "upload_id": "hcsn_r11_nextest_0137_38fd6275_v1",
+    "confirmed_next_offset": 2334720,
+    "commit_called": false,
+    "paused": true,
+    "reason": "Repeated response timeouts; original same-offset recovery retained."
+  },
+  "source_changes": 0,
+  "compile_calls": 0,
+  "test_calls": 0,
+  "original_hia_replays": 0,
+  "deployments": 0
+}

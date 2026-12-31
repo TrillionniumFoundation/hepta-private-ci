@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.stochastic-renewal-lift.qualification.v1",
+  "checked": 1195,
+  "passed": 1195,
+  "all_passed": true,
+  "constant_cases": 90,
+  "max_absolute_errors": {
+    "mean_compensator_integral": 3.410605131648481e-13,
+    "ready_closed_form": 3.885780586188048e-15,
+    "zero_event_waiting_integral": 2.220446049250313e-16,
+    "pgf_closed_vs_matrix": 1.021405182655144e-14,
+    "mean_B_0": 8.881784197001252e-16,
+    "mean_R_0": 3.885780586188048e-15,
+    "mean_N_0": 3.410605131648481e-13,
+    "mean_B_1": 1.1657341758564144e-15,
+    "mean_R_1": 3.885780586188048e-15,
+    "mean_N_1": 3.410605131648481e-13,
+    "stationary_mean": 5.343281372915953e-12,
+    "stationary_variance": 1.8100081433658488e-09,
+    "piecewise_ready_0": 1.1102230246251565e-16,
+    "piecewise_count_0": 1.734723475976807e-18,
+    "piecewise_ready_1": 1.1102230246251565e-16,
+    "piecewise_count_1": 1.734723475976807e-18,
+    "piecewise_zero_event": 1.1102230246251565e-16
+  },
+  "failures": [],
+  "stationary_moments": [
+    {
+      "h": 0.1,
+      "time": 1000.0,
+      "mean": 83.33333333333353,
+      "variance": 60.22376543208338,
+      "finite_fano": 0.7226851851849989,
+      "limiting_fano": 0.7222222222222223
+    },
+    {
+      "h": 0.25,
+      "time": 1000.0,
+      "mean": 166.66666666666572,
+      "variance": 92.69135802485107,
+      "finite_fano": 0.5561481481491096,
+      "limiting_fano": 0.5555555555555556
+    },
+    {
+      "h": 0.5,
+      "time": 1000.0,
+      "mean": 250.00000000000333,
+      "variance": 125.12499999911961,
+      "finite_fano": 0.5004999999964718,
+      "limiting_fano": 0.5
+    },
+    {
+      "h": 1.0,
+      "time": 1000.0,
+      "mean": 333.33333333332797,
+      "variance": 185.28395061909396,
+      "finite_fano": 0.5558518518572908,
+      "limiting_fano": 0.5555555555555556
+    }
+  ],
+  "source_sha256": {
+    "tools/hcsn/hx_renewal_20261229/model.py": "8401fcc3379d07ad098cc1c9d8ee3964285e0df01e9546024c9b262287c7ce49",
+    "tools/hcsn/hx_opposed_20261229/model.py": "85124fc421ab388e5e14336a5a4be2d81eeb9759904915334debd692b40c8a99"
+  },
+  "source_unchanged": {
+    "tools/hcsn/hx_renewal_20261229/model.py": true,
+    "tools/hcsn/hx_opposed_20261229/model.py": true
+  },
+  "qualifier_sha256": "2040854e9cd75e3c93810a7403f99c580abf446cc80d8919e5acade6981b6beb",
+  "elapsed_seconds": 0.34329996800079243,
+  "pathwise_N_le_T_counterexample": {
+    "T": 0.2,
+    "h": 1.0,
+    "a0": 1.0,
+    "probability": 0.18126924692201818
+  },
+  "scope": "Deterministic F64 matrix/integral checks, not Monte Carlo or an interval proof; exogenous fixed inputs; no nonlinear-readout closure or sampled-path gradient claim."
+}

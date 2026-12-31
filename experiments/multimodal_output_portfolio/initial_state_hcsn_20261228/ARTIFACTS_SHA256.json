@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.initial-state-hcsn.artifacts.v1",
+  "scope": "Explicit whitelist of the existing ten E2 files, two original public Colab execution receipts and pinned upstream dependencies. Local byte-identity catalog only; no new scientific execution.",
+  "source_base_sha": "dcf21de7635ae7f295f87748bee040bc49f62bd5",
+  "creation_note": "Added during the final canonical integration audit because this directory had no ARTIFACTS_SHA256.json. The ten pre-existing files were not modified; nine have matching entries in the two original Colab archives, and README_ZH.md is separately catalogued documentation.",
+  "files": {
+    "DRIVER_RECEIPT.json": {
+      "bytes": 911,
+      "sha256": "fd2f8ff5563030f29feb82c3d77196b8561a33cfa94280d25359787a9b2cc213"
+    },
+    "PROTOCOL_QUALIFICATION.json": {
+      "bytes": 925,
+      "sha256": "3b6b16fd498985bf95064c81849d9c425f207176fcfecc8de6c355452489e706"
+    },
+    "PROVENANCE.json": {
+      "bytes": 765,
+      "sha256": "6de8b89d8796b799935879b24f26bae68ae8f0fac4000933a53970e4759b83cd"
+    },
+    "QUALIFICATION.json": {
+      "bytes": 2120,
+      "sha256": "a6345b74510cdcb966b77842ca7f0c817c54e74026b7a728c9b7ace154db270a"
+    },
+    "README_ZH.md": {
+      "bytes": 9700,
+      "sha256": "ec62670624d1e4536486ed97cd4e70d124ad92be4bb61b078638ec019bc41031"
+    },
+    "data.py": {
+      "bytes": 3519,
+      "sha256": "abcc829f619ced3dd06b1982b3879f5e1a669b68716da392ed078c935492de89"
+    },
+    "model.py": {
+      "bytes": 7481,
+      "sha256": "524ca1199a8e190e3b02030d2f411d7ac315d85baa948c441400adb0de0a32fb"
+    },
+    "protocol_qualification.py": {
+      "bytes": 5081,
+      "sha256": "70ada8989b1869e88eefed47b20dab5e23649bcbb56e8e52c0da84dc7d262283"
+    },
+    "qualify.py": {
+      "bytes": 6076,
+      "sha256": "c14427588a5d47e05146cccd934b055cb8aa30491e3e6abdb31fa0f04bad9a2f"
+    },
+    "train.py": {
+      "bytes": 8734,
+      "sha256": "b7f0a948c4ee22b48c1af17a217f0b4def59d39cd5212fa8f159249d873bca4c"
+    }
+  },
+  "related_files": {
+    "research/ndu_portfolio_audit_20261228/PUBLIC_EXECUTION_RECEIPT.json": {
+      "bytes": 3466,
+      "sha256": "a7b6ed739ee9b4f66a339636b2eadd04865f7bfbd7476b323bbce1373ff76a6d"
+    },
+    "research/ndu_portfolio_audit_20261228/E2_PROTOCOL_PUBLIC_EXECUTION_RECEIPT.json": {
+      "bytes": 2130,
+      "sha256": "34514bc715adc2136d0dd558c8a22731f284536407f68198cf15e53c15c22262"
+    },
+    "tools/hcsn/direct_stem_20261227/upstream/model.py": {
+      "bytes": 12653,
+      "sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26"
+    },
+    "tools/hcsn/direct_stem_20261227/upstream/config.py": {
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    }
+  },
+  "execution_provenance_bindings": [
+    {
+      "provenance_file": "PROVENANCE.json",
+      "result_file": "QUALIFICATION.json",
+      "execution_receipt_repository_path": "research/ndu_portfolio_audit_20261228/PUBLIC_EXECUTION_RECEIPT.json",
+      "request_id": "ndu-portfolio-ca8ebade3ce1-public-20261228-v3",
+      "artifact_manifest_key": "e2_qualification.zip",
+      "bundle_identity": {
+        "bytes": 13980,
+        "sha256": "f5453e9f3637e6954e81ac7afd3a25b77bdd18bb209ee2007874e44a2f019e78"
+      },
+      "receipt_state_observed": "COLLECTED",
+      "receipt_release_phase_observed": "released",
+      "scope": "synthetic functional qualification only"
+    },
+    {
+      "provenance_file": "DRIVER_RECEIPT.json",
+      "result_file": "PROTOCOL_QUALIFICATION.json",
+      "execution_receipt_repository_path": "research/ndu_portfolio_audit_20261228/E2_PROTOCOL_PUBLIC_EXECUTION_RECEIPT.json",
+      "request_id": "ndu-portfolio-ca8ebade3ce1-e2-protocol-20261228-v1",
+      "artifact_manifest_key": "e2_protocol_results.zip",
+      "bundle_identity": {
+        "bytes": 17748,
+        "sha256": "6578ed3707dbff15a87fa865dcc531789c0691b526cfe33fcfc245b06d7b5de7"
+      },
+      "receipt_state_observed": "COLLECTED",
+      "receipt_release_phase_observed": "released",
+      "scope": "synthetic functional qualification only"
+    }
+  ]
+}

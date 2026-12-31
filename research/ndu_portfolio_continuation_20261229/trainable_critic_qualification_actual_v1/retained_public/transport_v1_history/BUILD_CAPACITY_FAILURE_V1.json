@@ -1,0 +1,19 @@
+{
+  "build": {
+    "chunk_id": "29d60b",
+    "wall_time_seconds": 0.19936634,
+    "exit_code": 1,
+    "original_token_count": 139,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 7, in <module>\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/ndu-runtime-ca8ebade3ce1/trainable42_transport_source_v1/BUILD_BUNDLE.py\", line 222, in <module>\n    main()\n  File \"/tmp/ndu-runtime-ca8ebade3ce1/trainable42_transport_source_v1/BUILD_BUNDLE.py\", line 180, in main\n    raise ValueError('EXACT_SOURCE_PACKET_STATIC_CAPACITY')\nValueError: EXACT_SOURCE_PACKET_STATIC_CAPACITY\n"
+  },
+  "diagnostic": {
+    "chunk_id": "61e4a4",
+    "wall_time_seconds": 0.156645624,
+    "exit_code": 1,
+    "original_token_count": 189,
+    "output": "Traceback (most recent call last):\n  File \"/tmp/ndu-runtime-ca8ebade3ce1/trainable42_transport_source_v1/DIAGNOSE_BUILD_CAPACITY_V1.py\", line 222, in <module>\n    main()\n  File \"/tmp/ndu-runtime-ca8ebade3ce1/trainable42_transport_source_v1/DIAGNOSE_BUILD_CAPACITY_V1.py\", line 180, in main\n    raise ValueError(json.dumps({'code':'EXACT_SOURCE_PACKET_STATIC_CAPACITY','public_source_bytes':len(public_raw),'packet_bytes':len(packet_raw),'payload_bytes':static_bytes,'static_with_reserves':static_bytes+1310720,'packet_members':len(payloads)},sort_keys=True))\nValueError: {\"code\": \"EXACT_SOURCE_PACKET_STATIC_CAPACITY\", \"packet_bytes\": 691162, \"packet_members\": 69, \"payload_bytes\": 507478, \"public_source_bytes\": 281921, \"static_with_reserves\": 1818198}\n"
+  },
+  "scientific_calls": 0,
+  "provider_calls": 0,
+  "scope": "Pure metadata packaging failure; original V1 source remains unchanged."
+}

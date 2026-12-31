@@ -1,0 +1,80 @@
+{
+  "actual_numpy_profile_qualified": false,
+  "additional_unpack_count_for_subtraction": 2,
+  "finite_roundtrip_count": 7,
+  "finite_roundtrips": [
+    {
+      "bytes_roundtrip_equal": true,
+      "exact_value": [
+        "0",
+        "1"
+      ],
+      "word": "0000000000000000"
+    },
+    {
+      "bytes_roundtrip_equal": true,
+      "exact_value": [
+        "0",
+        "1"
+      ],
+      "word": "8000000000000000"
+    },
+    {
+      "bytes_roundtrip_equal": true,
+      "exact_value": [
+        "1",
+        "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+      ],
+      "word": "0000000000000001"
+    },
+    {
+      "bytes_roundtrip_equal": true,
+      "exact_value": [
+        "179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368",
+        "1"
+      ],
+      "word": "7fefffffffffffff"
+    },
+    {
+      "bytes_roundtrip_equal": true,
+      "exact_value": [
+        "1",
+        "1"
+      ],
+      "word": "3ff0000000000000"
+    },
+    {
+      "bytes_roundtrip_equal": true,
+      "exact_value": [
+        "4503599627370497",
+        "4503599627370496"
+      ],
+      "word": "3ff0000000000001"
+    },
+    {
+      "bytes_roundtrip_equal": true,
+      "exact_value": [
+        "-1",
+        "18014398509481984"
+      ],
+      "word": "bc90000000000000"
+    }
+  ],
+  "host_float_subtraction_count": 1,
+  "numpy_or_model_values_read": 0,
+  "schema": "hepta.e6.head147.python-word-probe.v1",
+  "scope": "seven fixed finite codecs and one diagnostic only; not universal arithmetic qualification",
+  "subtraction": {
+    "exact_difference": [
+      "18014398509481985",
+      "18014398509481984"
+    ],
+    "new_word": "3ff0000000000000",
+    "observed_difference_word": "3ff0000000000000",
+    "old_word": "bc90000000000000",
+    "rounding_term": [
+      "-1",
+      "18014398509481984"
+    ]
+  }
+}

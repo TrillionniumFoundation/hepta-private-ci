@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.trainable-critic-independent-reference.hand-anchors.v1",
+  "status": "PAPER_DERIVED_NOT_EVALUATED",
+  "rational_encoding": "Two decimal strings [numerator, denominator]; all denominators positive.",
+  "P01": {
+    "relation": "For every branch critic_mass_polynomial equals fixed_critic_mass_polynomial; sixth coefficient is zero.",
+    "extra_reference_calls": 0
+  },
+  "P02": {
+    "case_id": "P02_critic_only",
+    "branch": 0,
+    "probability_polynomial": [["1","1"],["0","1"],["0","1"]],
+    "critic_mass_polynomial": [["-2","1"],["1","2"],["0","1"],["0","1"],["0","1"],["0","1"]],
+    "first": ["-2","1"],
+    "second": ["4","1"],
+    "first_direction": ["1","2"],
+    "second_direction": ["-2","1"],
+    "variance": ["0","1"],
+    "variance_direction": ["0","1"]
+  },
+  "P04": {
+    "case_id": "P04_first_order_birth_with_moving_critic",
+    "branch": 1,
+    "kind": "FIRST_ORDER_SUPPORT_BIRTH",
+    "mass_polynomials": [[["0","1"],["1","8"],["0","1"]],[["0","1"],["3","8"],["0","1"]]],
+    "probability_polynomial": [["0","1"],["1","2"],["0","1"]],
+    "critic_mass_polynomial": [["0","1"],["0","1"],["-1","64"],["-1","8"],["0","1"],["0","1"]],
+    "fixed_critic_mass_polynomial": [["0","1"],["0","1"],["-1","64"],["0","1"],["0","1"],["0","1"]],
+    "first": ["0","1"],
+    "second": ["0","1"],
+    "first_direction": ["-1","32"],
+    "second_direction": ["1","512"],
+    "global": {
+      "mean": ["-1","2"],
+      "second_moment": ["1","4"],
+      "mean_direction": ["15","32"],
+      "second_moment_direction": ["-191","512"],
+      "variance_direction": ["49","512"]
+    }
+  },
+  "P05": {
+    "case_id": "P05_second_order_birth_with_moving_critic",
+    "branch": 1,
+    "kind": "ZERO_FIRST_ORDER_MASS",
+    "mass_polynomials": [[["0","1"],["0","1"],["0","1"]],[["0","1"],["0","1"],["1","1"]]],
+    "probability_polynomial": [["0","1"],["0","1"],["1","1"]],
+    "critic_mass_polynomial": [["0","1"],["0","1"],["0","1"],["0","1"],["-1","1"],["1","2"]],
+    "fixed_critic_mass_polynomial": [["0","1"],["0","1"],["0","1"],["0","1"],["-1","1"],["0","1"]],
+    "first": ["0","1"],
+    "second": ["0","1"],
+    "first_direction": ["0","1"],
+    "second_direction": ["0","1"]
+  },
+  "P06": {
+    "case_id": "P06_rare_positive_moving_critic",
+    "branch": 0,
+    "required_kind": "POSITIVE_MASS",
+    "probability": ["1","9223372036854775808"]
+  },
+  "P08": {
+    "case_id": "P08_genuine_degree_five",
+    "branch": 0,
+    "mass_polynomials": [[["1","2"],["1","4"],["-1","8"]],[["1","2"],["-1","4"],["1","8"]]],
+    "probability_polynomial": [["1","1"],["0","1"],["0","1"]],
+    "critic_mass_polynomial": [["-1","1"],["1","8"],["1","8"],["-1","32"],["-1","32"],["1","128"]],
+    "fixed_critic_mass_polynomial": [["-1","1"],["0","1"],["0","1"],["0","1"],["0","1"],["0","1"]],
+    "first": ["-1","1"],
+    "second": ["1","1"],
+    "first_direction": ["1","8"],
+    "second_direction": ["-1","4"],
+    "variance": ["0","1"],
+    "variance_direction": ["0","1"]
+  },
+  "P09": {
+    "case_id": "P09_antisymmetric_critic_direction",
+    "branch": 0,
+    "critic_mass_polynomial": [["-2","1"],["0","1"],["0","1"],["0","1"],["0","1"],["0","1"]],
+    "first_direction": ["0","1"],
+    "second_direction": ["0","1"]
+  },
+  "P10": {
+    "case_id": "P10_full_64_bit_critic_direction",
+    "branch": 0,
+    "critic_mass_polynomial": [["-2","1"],["18446744073709551615","1"],["0","1"],["0","1"],["0","1"],["0","1"]],
+    "first_direction": ["18446744073709551615","1"],
+    "second_direction": ["-73786976294838206460","1"],
+    "variance_direction": ["0","1"]
+  },
+  "candidate_calls": 0,
+  "reference_calls": 0,
+  "arithmetic_evaluation_runs": 0
+}

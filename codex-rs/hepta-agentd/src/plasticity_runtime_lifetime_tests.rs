@@ -7,6 +7,7 @@ use std::sync::Arc;
 use std::sync::Mutex;
 use std::sync::RwLock;
 
+use codex_hepta_cognitive_store::DurableCognitiveStore as CognitiveStore;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_fleet::AgentManifest;
@@ -247,11 +248,21 @@ impl AgentdFixture {
         }
     }
 
-    fn state(&self) -> Arc<AgentdState> {
+    async fn state(&self) -> Arc<AgentdState> {
         let state =
             AgentdState::new(self.identity.clone(), self.registry.clone(), 16).expect("state");
         state.refresh_generation().expect("refresh running");
+        let cognitive = CognitiveStore::open(&self.identity.layout)
+            .await
+            .expect("actual cognitive store");
+        state
+            .attach_cognitive_store(Arc::new(cognitive))
+            .expect("attach critical store");
+        state
+            .mark_runtime_prerequisites_ready()
+            .expect("freeze runtime prerequisites");
         state.mark_app_server_ready().expect("app ready");
+        assert!(state.automation_admission_ready().expect("runtime ready"));
         Arc::new(state)
     }
 }
@@ -975,7 +986,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         topology_anchor_store,
     )
     .expect("runtime bootstrap");
-    let state = daemon.state();
+    let state = daemon.state().await;
     let owner = crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, Some(bootstrap))
         .expect("compose daemon plasticity owner");
     let cancellation = CancellationToken::new();
@@ -1035,7 +1046,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     )
     .expect("reopen acknowledged topology writer");
 
-    let restarted_state = daemon.state();
+    let restarted_state = daemon.state().await;
     let restarted_bootstrap = PlasticityRuntimeBootstrapV1::new(
         8,
         sources.artifacts.clone(),
@@ -1109,3 +1120,12 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         Some(first.committed_registry_anchor)
     );
 }
+
+#[path = "plasticity_runtime_admission_tests.rs"]
+mod admission_tests;
+
+#[path = "plasticity_admission_snapshot_tests.rs"]
+mod snapshot_tests;
+
+#[path = "plasticity_shared_parameter_tests.rs"]
+mod shared_parameter_tests;

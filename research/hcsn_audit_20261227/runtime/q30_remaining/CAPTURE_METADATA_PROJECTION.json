@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.hcsn.q30.remaining-public-projection.v1",
+  "review_date": "2026-12-27",
+  "path": "receipts/CAPTURE_METADATA.json",
+  "original": {
+    "expected": {
+      "bytes": 2252,
+      "sha256": "9f024f189747367d6bcec17f9d4be7fd2d2f2187c3b03641f0ca9d4f8429d711"
+    },
+    "actual": {
+      "bytes": 2252,
+      "sha256": "9f024f189747367d6bcec17f9d4be7fd2d2f2187c3b03641f0ca9d4f8429d711"
+    },
+    "matches_manifest": true,
+    "server_digest_agrees": true,
+    "read_method": "HeptaRuntime read_multiple_files; complete strict UTF-8 stable file",
+    "locator_evidence": {
+      "path": "tools/hcsn/hia_q30_boundary_20261222/EXECUTION_LEDGER.json",
+      "commit": "19ba9b3d5f821446ffc70206491add40b6951afe",
+      "pointer": "/evidence/full_cost_private_path",
+      "selection": "named sibling in the observed private capture directory"
+    },
+    "private_path_published": false,
+    "private_payload_written_to_repository": false
+  },
+  "public": {
+    "path": "tools/hcsn/hia_q30_boundary_20261222/receipts/CAPTURE_METADATA.json",
+    "commit": "19ba9b3d5f821446ffc70206491add40b6951afe",
+    "bytes": 2214,
+    "sha256": "1bf03fe67ce9b3240f7d67a5da17045c550d3192bbc89dbe4835055214c32a91"
+  },
+  "changes": [
+    {
+      "pointer": "/writes_only_task_private_directory",
+      "original_type": "string",
+      "public_type": "string",
+      "public_value": "/REDACTED_LOCAL_PATH",
+      "public_value_encoding": "JSON value"
+    }
+  ],
+  "all_object_keys_and_list_lengths_equal": true,
+  "all_other_leaf_values_equal": true,
+  "unchanged_leaf_count": 47,
+  "original_changed_value_matches_observed_capture_path": true,
+  "only_observed_path_string_redacted": true,
+  "exact_public_bytes_after_leaf_replacement": true,
+  "numeric_comparison": "exact JSON number tokens; no binary64 parsing of large integer identifiers",
+  "native_execution_performed": false,
+  "original_manifest_modified": false
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.ndu-hia-precheck-qualification-source-plan.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "program": "admit_generation",
+  "source_mode": "hia-asm.v1",
+  "case_count": 16,
+  "baseline_and_candidate": "same admitted source and same native artifact; functional qualification only",
+  "adoption": false,
+  "scientific_model_or_ndu_calls": 0,
+  "issued_catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+  "issued_profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "23e98ccecd37d9fa2884fb20baca238f91e6699a948c6b3b186dea5e1803aa94"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    },
+    "validation_scalar_calls": {
+      "id": "hia-validation_scalar_calls-v1",
+      "sha256": "a5e07e3bd9813c1d3672268f82eee911c61f89ea5ddcf743fd909afd4b5c3426"
+    }
+  },
+  "required_source_freeze": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hia_generation_admission_source_v2/SOURCE_FREEZE_V2.json",
+    "bytes": 2415,
+    "sha256": "96fd1403bbe46330521e555fb47144a9095d5d0351b6a4ccaef8671b925e45ce"
+  },
+  "context_budget": {
+    "max_candidates": 1,
+    "max_model_tokens": 0,
+    "max_memory_bytes": "268435456",
+    "max_native_wall_ms": 10000,
+    "max_total_wall_ms": 300000
+  },
+  "artifact_bindings": [
+    "admit_generation.hepta",
+    "admit_generation.core.json",
+    "WORKLOAD_V1.json",
+    "OBJECTIVE_V1.json",
+    "COST_POLICY_V1.json"
+  ],
+  "step_sequence": [
+    "retain exact five data artifacts using installed artifact profile",
+    "create context with actual retained objective/workload/cost refs; baseline_program null",
+    "import retained hia-asm.v1 candidate, one candidate only",
+    "inspect actual parsed Core and compare to authored Core JSON as structured data before emission",
+    "verify core_admission on exact candidate/context",
+    "emit shared with canonical lowering and valid admission receipt",
+    "verify encoding_check plus independent native lowering_refinement on actual retained object/final ELF subject",
+    "evaluate same admitted native artifact as both baseline and candidate on 16 fixed cases; report actual invocation/cost evidence",
+    "retain every failure/unsupported/unknown result; no new-key relaunch; no adoption"
+  ],
+  "limits": [
+    "not a speedup or net-benefit experiment",
+    "all input refinement limited to issued unsigned acyclic Safe Core/ABI/caller assumptions",
+    "16 finite cases do not prove whole owner admission",
+    "neural_calls precheck only; full four-axis transaction/epoch/state/bindings remain outside",
+    "nonqualification does not authorize alternate profile, source changes or repeated cases"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "attempted_root_entry": true,
+  "batch_id": "conditional.slot4",
+  "kind": "video",
+  "members": [
+    "controller",
+    "video"
+  ],
+  "process": {
+    "actions": [
+      "advance",
+      "initialize",
+      "readout",
+      "stop"
+    ],
+    "binding": {
+      "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+      "model_generation": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+      "objective_digest": "3d4130e2e765d2b64c061fe6df7c07b9b9da424ced867fa910c62c3d702e0c09",
+      "resource_profile_digest": "18f125b98311ca3e6f97397b647a9b67d9b02b2491219d8274b9da664ca0c92b",
+      "support_digest": "8b28dbfd83a1d7e7dac2c4ea710cd70055adfb16939dd857655c69a17d365505"
+    },
+    "epoch": 0,
+    "pending_operation": "conditional.slot4:video",
+    "process_id": "video",
+    "revision": 5,
+    "run_id": "conditional",
+    "state_digest": "a51c1a04fd4266abb2b28b49176658d855be5a7eabd2338f5bbbee045cf3ec6e",
+    "status": "pending"
+  },
+  "remaining": {
+    "dense_macs": 641024,
+    "events": 64,
+    "neural_calls": 3,
+    "output_bytes": 24576
+  },
+  "tickets": [
+    {
+      "action": "dispatch",
+      "cost": {
+        "dense_macs": 0,
+        "events": 0,
+        "neural_calls": 0,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "controller",
+        "revision": 7,
+        "run_id": "conditional",
+        "state_digest": "3f39bb550b5036db6440fcf045d00dfb79bf951c3d9a6116cf261002ad384024"
+      },
+      "operation_id": "conditional.slot4:controller"
+    },
+    {
+      "action": "advance",
+      "cost": {
+        "dense_macs": 182272,
+        "events": 64,
+        "neural_calls": 1,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "video",
+        "revision": 5,
+        "run_id": "conditional",
+        "state_digest": "a51c1a04fd4266abb2b28b49176658d855be5a7eabd2338f5bbbee045cf3ec6e"
+      },
+      "operation_id": "conditional.slot4:video"
+    }
+  ],
+  "used_operations": 15,
+  "validation_passed": true
+}

@@ -1,0 +1,193 @@
+{
+  "request_id": "hcsn-joint-rate-fano-edit-r12-20261231-v1",
+  "science_commit": "0db0566a3bc844420d91b080091f115829db0f46",
+  "stage": "worker_terminal",
+  "science_gate_writes": 1,
+  "gate_write_intent": true,
+  "timed_out": false,
+  "cleanup": [],
+  "source_manifest_sha256": "028add7630ca68aa22b6ba628fdaf8c2c46f512771360e810b11c62e716538ad",
+  "science_accepted": false,
+  "archive_failures": [],
+  "worker_creation_attempted": true,
+  "worker_creation_returned": true,
+  "worker_creation_unknown": false,
+  "worker_creation_intent": true,
+  "worker_identity": {
+    "pid": 5,
+    "pgid": 5,
+    "start_ticks": 3993170
+  },
+  "resource_handshake": {
+    "request_id": "hcsn-joint-rate-fano-edit-r12-20261231-v1",
+    "manifest_sha256": "028add7630ca68aa22b6ba628fdaf8c2c46f512771360e810b11c62e716538ad",
+    "parent_limit_bytes": 268435456,
+    "worker_limit_bytes": 805306368,
+    "total_address_limit_bytes": 1073741824,
+    "parent": {
+      "identity": {
+        "pid": 2,
+        "pgid": 1,
+        "start_ticks": 3993122
+      },
+      "memory": {
+        "VmPeak_bytes": 51916800,
+        "VmSize_bytes": 39841792,
+        "VmRSS_bytes": 23089152,
+        "ru_maxrss_bytes": 34971648
+      },
+      "rlimit_as": [
+        268435456,
+        268435456
+      ],
+      "rlimit_cpu": [
+        61,
+        66
+      ],
+      "rlimit_fsize": [
+        67108864,
+        67108864
+      ],
+      "thread_affinities": {
+        "2": [
+          2
+        ]
+      }
+    },
+    "worker": {
+      "request_id": "hcsn-joint-rate-fano-edit-r12-20261231-v1",
+      "stage": "awaiting_parent_gate",
+      "identity": {
+        "pid": 5,
+        "pgid": 5,
+        "start_ticks": 3993170
+      },
+      "parent_pid": 2,
+      "thread_affinities": {
+        "5": [
+          2
+        ]
+      },
+      "rlimit_as": [
+        805306368,
+        805306368
+      ],
+      "memory": {
+        "VmPeak_bytes": 33042432,
+        "VmSize_bytes": 32907264,
+        "VmRSS_bytes": 16023552,
+        "ru_maxrss_bytes": 34971648
+      },
+      "numeric_dependencies": [],
+      "numeric_library_imported_before_gate": false,
+      "rlimit_cpu": [
+        200,
+        210
+      ],
+      "rlimit_fsize": [
+        67108864,
+        67108864
+      ],
+      "manifest_sha256": "028add7630ca68aa22b6ba628fdaf8c2c46f512771360e810b11c62e716538ad",
+      "verified_file_count": 11,
+      "parent_death_signal": "SIGTERM",
+      "parent_death_signal_number": 15,
+      "rounding_mode": 0,
+      "scientific_module_imported": false
+    },
+    "logical_cpu": 2,
+    "worker_start_monotonic": 39931.704222764,
+    "worker_deadline_monotonic": 40171.704222764,
+    "worker_wall_limit_seconds": 240
+  },
+  "worker_returncode": 1,
+  "child_seconds_through_artifacts": 181.00358802700066,
+  "science_execution_id": "99947f99-b094-4346-bdea-aab0cafde4ab",
+  "scientific_raw_files_verified": {
+    "SUMMARY.json": {
+      "bytes": 52530,
+      "sha256": "29925280cab320da130c96528bf925b68e918ab30fe9772d8c2d6d6a32402b9f"
+    },
+    "RESULTS.json": {
+      "bytes": 697367,
+      "sha256": "8dc460a3d282e24c58fda83943d8e5e446233a0795ce93f76c26d2db9df5baee"
+    },
+    "LAST_PROGRESS.json": {
+      "bytes": 573,
+      "sha256": "1212eeb52a01289db99f2a59bebee36bfc3b87f9ebd168b7e1370f16bc0ec5eb"
+    },
+    "STEP_EVENTS.jsonl.gz": {
+      "bytes": 23436913,
+      "sha256": "cb42b617e5f1485fb0f4f783ecb67a453ff56349262e254c102581d67bca318d"
+    },
+    "edit/EDIT_RESULTS.json": {
+      "bytes": 635432,
+      "sha256": "0ce16fa4014223099de5c655c253c797c92645000fb91b180b43fcc835146614"
+    }
+  },
+  "worker_terminal": {
+    "request_id": "hcsn-joint-rate-fano-edit-r12-20261231-v1",
+    "exit_code": 1,
+    "identity": {
+      "pid": 5,
+      "pgid": 5,
+      "start_ticks": 3993170
+    },
+    "source_identity_after": true,
+    "failures": [],
+    "memory": {
+      "VmPeak_bytes": 60448768,
+      "VmSize_bytes": 50634752,
+      "VmRSS_bytes": 34381824,
+      "ru_maxrss_bytes": 43515904
+    },
+    "rlimit_as": [
+      805306368,
+      805306368
+    ],
+    "thread_affinities": {
+      "5": [
+        2
+      ]
+    },
+    "rlimit_cpu": [
+      200,
+      210
+    ],
+    "rlimit_fsize": [
+      67108864,
+      67108864
+    ]
+  },
+  "owned_worker_reaped": true,
+  "postflight_verification": {
+    "passed": true,
+    "verified_files": 11
+  },
+  "elapsed_wrapper_seconds_before_archive": 181.12148131700087,
+  "parent_terminal_memory": {
+    "VmPeak_bytes": 51916800,
+    "VmSize_bytes": 39841792,
+    "VmRSS_bytes": 23433216,
+    "ru_maxrss_bytes": 34971648
+  },
+  "parent_terminal_rlimit_as": [
+    268435456,
+    268435456
+  ],
+  "parent_terminal_rlimit_cpu": [
+    61,
+    66
+  ],
+  "parent_terminal_thread_affinities": {
+    "2": [
+      2
+    ]
+  },
+  "parent_rusage": {
+    "user_cpu_seconds": 2.650628,
+    "system_cpu_seconds": 0.679045,
+    "maximum_rss_bytes": 34971648
+  },
+  "allocation_release_claimed": false
+}

@@ -1,0 +1,63 @@
+--- e9686aec/jet_core.py
++++ factory_identity/jet_core.py
+@@ -79,6 +79,7 @@
+         self.started=time.monotonic();self.seconds=300
+         self.counts={key:0 for key in LIMITS};self.hook=hook
+         self.runs=[];self.progress={};self.rejections=[]
++        self._factory_fields=[];self._constructed_solutions=[]
+     def tick(self,key,amount=1):
+         need(type(amount) is int and amount>=0 and key in LIMITS,"Registered nonnegative budget")
+         elapsed=time.monotonic()-self.started
+@@ -139,7 +140,9 @@
+                              "terminal":terminal,"source_FIELD":FIELD_SHA if label=="financial" else None})
+ 
+ def constant_field(budget):
+-    return _prepare([{"left":0,"right":16,"coefficients":[0]*21}],Q(0),"constant",budget)
++    field=_prepare([{"left":0,"right":16,"coefficients":[0]*21}],Q(0),"constant",budget)
++    budget._factory_fields.append(field)
++    return field
+ 
+ def compact_field(raw,verification_raw,budget):
+     budget.tick("compact_loads")
+@@ -169,7 +172,9 @@
+     prepared=dict(_prepare(pieces,delta,"financial",budget))
+     prepared["compact_sha256"]=COMPACT_SHA
+     prepared["independent_verification_sha256"]=VERIFICATION_SHA
+-    return MappingProxyType(prepared)
++    field=MappingProxyType(prepared)
++    budget._factory_fields.append(field)
++    return field
+ 
+ def _rhs(vectors,h,H,n,residual,budget):
+     """Return exact integer RHS numerators with denominator 2**(H+192)."""
+@@ -208,7 +213,9 @@
+ 
+ def solve(field,c0,budget):
+     c0=exact(c0)
+-    need(isinstance(field,MappingProxyType),"Owned immutable prepared field required")
++    need(isinstance(field,MappingProxyType) and isinstance(budget,Budget)
++         and any(field is owned for owned in budget._factory_fields),
++         "This Budget factory field identity required")
+     need((field["label"]=="financial" and c0==CENTRE)
+          or (field["label"]=="constant" and c0 in CONSTANTS),"Four registered solves only")
+     need(not any(r["field"]==field["label"] and r["centre"]==c0 for r in budget.runs),
+@@ -347,6 +354,7 @@
+         run.update(status="constructed",end_counts=dict(budget.counts))
+         budget.emit("solve_completed",{"run":run,
+             "coefficient_field":{k:v for k,v in solution.items() if k!="budget"}})
++        budget._constructed_solutions.append(solution)
+         return solution
+     except BaseException as error:
+         run.update(status="failed",error={"type":type(error).__name__,"message":str(error)},
+@@ -357,7 +365,10 @@
+ 
+ def query(solution,c):
+     """No new ODE; c must already be the actual exact decoded scalar."""
+-    need(isinstance(solution,MappingProxyType),"Owned immutable coefficient field")
++    need(isinstance(solution,MappingProxyType),"Immutable coefficient field required")
++    owner=solution.get("budget")
++    need(isinstance(owner,Budget) and any(solution is owned for owned in owner._constructed_solutions),
++         "Successfully constructed solution identity required")
+     c=exact(c);d=c-solution["centre"]
+     row=EK.query_moments(solution["m_nominal"],solution["v_nominal"],
+         numeric_l1=solution["numeric_l1"],field_coeff_error=solution["field_coeff_error"],

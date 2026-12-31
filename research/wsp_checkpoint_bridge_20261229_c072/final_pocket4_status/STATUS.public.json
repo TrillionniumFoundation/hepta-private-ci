@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.pocket4.final-readonly-status-and-checkpoint-identity.v1",
+  "observation_window_UTC": {
+    "begin": "2026-12-30T04:32:10Z",
+    "end": "2026-12-30T04:32:16Z",
+    "clock_source": "clock.curr_time before and after independent read-only tool calls",
+    "clock_resolution_seconds": 1
+  },
+  "observation_window_America_New_York": {
+    "begin": "2026-12-29T23:32:10-05:00",
+    "end": "2026-12-29T23:32:16-05:00"
+  },
+  "snapshot_atomic": false,
+  "control": {
+    "schema": "heptatrader.laya-resident-status.v1",
+    "at_ms": 1798605112609,
+    "state": "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE",
+    "job_counts": {
+      "ADMITTED": 0,
+      "COMPLETED": 114,
+      "FAILED": 2,
+      "RUNNING": 0
+    },
+    "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "current_blockers": [
+      "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+      "HOST_FULL_MEMORY_PSI_PRESSURE",
+      "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE"
+    ],
+    "current_blockers_checked_at_ms": 1798605112355,
+    "waiting_stage": "NEW_TRAINING_RESOURCE_PREFLIGHT",
+    "worker_lease_acquired": false,
+    "training_data_refresh_performed": false,
+    "automatic_trading": false,
+    "broker_orders_sent": 0,
+    "no_forward_trial_is_not_performance_rejection": true,
+    "file_identity": {
+      "bytes": 25130,
+      "sha256": "188ae7d170708986543b2660171ec4e391ebf0471b8c18f567ff217c893511c0"
+    },
+    "reported_at_America_New_York": "2026-12-29T23:31:52.609-05:00",
+    "latest_candidate_registration": {
+      "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+      "parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+      "state": "NO_FORWARD_TRIAL",
+      "future_observations": 0,
+      "reason": "NO_CONTINUOUS_OPEN_WINDOW_FITS",
+      "registration_is_performance_result": false,
+      "trial_allocated": false,
+      "checked_at_ms": 1793879520349
+    }
+  },
+  "evaluation": {
+    "schema": "heptatrader.laya-resident-evaluation-status.v2",
+    "at_ms": 1798605134666,
+    "active_prediction_workers": 0,
+    "promotion_performed": false,
+    "source_scan_performed": false,
+    "automatic_trading": false,
+    "broker_orders_sent": 0,
+    "counts": {
+      "REJECTED": 71
+    },
+    "latest_quote_ms": null,
+    "latest_quote_scope": "OUTCOME_SOURCE_SNAPSHOT_NOT_GLOBAL_SOURCE_HEALTH",
+    "file_identity": {
+      "bytes": 2893,
+      "sha256": "97fc35e274cb2c7b6e3f72c84b86d4f14fb94c1779853d57ce427add4d82b43b"
+    },
+    "reported_at_America_New_York": "2026-12-29T23:32:14.666-05:00"
+  },
+  "audited_child_adapter": {
+    "bytes": 9988,
+    "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "unchanged_from_frozen_actual_checkpoint": true
+  },
+  "audited_child_manifest": {
+    "bytes": 219353,
+    "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+    "unchanged_from_frozen_manifest": true
+  },
+  "status_last_candidate_matches_audited_child": true,
+  "read_scope": {
+    "status_files": 2,
+    "source_absolute_paths_omitted": true,
+    "full_checkpoint_payload_read": false,
+    "adapter_full_SHA_verified": true,
+    "candidate_manifest_full_SHA_verified": true,
+    "remote_process_starts": 0,
+    "model_forwards": 0,
+    "training_steps": 0,
+    "service_writes": 0,
+    "order_operations": 0,
+    "ledger_scans": 0
+  },
+  "interpretation_limits": [
+    "Current blockers are the daemon's reported resource preflight, not a new hardware/admission test.",
+    "NO_FORWARD_TRIAL and its older checked_at_ms are retained registration state, not a fresh performance result.",
+    "Evaluation REJECTED count is cumulative published state, not an assertion that all entries are model-quality rejections.",
+    "latest_quote_ms is explicitly an outcome-source snapshot field and not a global feed-health test.",
+    "This is a non-atomic observation; it does not guarantee future state or authorize a new worker."
+  ],
+  "lookup_failures_retained": {
+    "initial_status_lookup": "Initial assumed root/status.json did not exist; bounded root listing located control/status.json.",
+    "initial_candidate_manifest_lookup": "candidate.json resides in artifact/; initial parent-directory file-info lookup failed.",
+    "initial_summary_parse": "The first failed multi-file tool returned a non-JSON diagnostic; summary JSON.parse failed. No source/model/service action was attempted.",
+    "initial_two_parallel_metadata_responses_not_retained": true,
+    "recovery": "Only bounded directory listings and read-only exact-file requests; no scientific execution or service retry."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.wsp.parser-limit-audit-public-projection-version-note.v1",
+  "frozen_audit_manifest_sha256": "04bf74a9ffcbc3fb00e8f381e39bf628fe537af7c2f6d297667f31c54650b112",
+  "old_public_projection": {
+    "bytes": 2592,
+    "sha256": "eb97b341426da02d553380f867bee37190574dcc03ceaeed0f85116b69fd9c4d"
+  },
+  "old_exact_bytes_retained_privately": true,
+  "current_public_projection": {
+    "bytes": 3088,
+    "sha256": "9f545ce4deda822323d7dfdd8b16d2f09a60a0097667de36b52f91363f01cac8"
+  },
+  "revision": "Remove launch_nonce from public execution projection and add private original-projection/lifecycle SHA commitments; no scientific rerun or source/result change.",
+  "scientific_and_review_identity_checks": {
+    "PROTOCOL.json": {
+      "identity": {
+        "bytes": 7717,
+        "sha256": "d51ce5086a9d0b8b04a1befab1567fefc96ac0a1695c242870fadedb0acb5e21"
+      },
+      "matches_prior_observation": true
+    },
+    "RESULT.public.json": {
+      "identity": {
+        "bytes": 14467,
+        "sha256": "458bd39b2b6d0e07aaa8f1b3d2b27e33204974b30522742d35fbd064816f67f8"
+      },
+      "matches_prior_observation": true
+    },
+    "EVENTS.public.ndjson": {
+      "identity": {
+        "bytes": 1800,
+        "sha256": "b2c2e690c7a4ae2fb00f7584598b34562643d3f3d74d9111f30438a98ec6d762"
+      },
+      "matches_prior_observation": true
+    },
+    "replay_engine.py": {
+      "identity": {
+        "bytes": 18715,
+        "sha256": "385d201145e881f6d434f7e3df8d4f0d7ae48e9849fc3834358e75250a075c57"
+      },
+      "matches_prior_observation": true
+    },
+    "native_transport.py": {
+      "identity": {
+        "bytes": 6337,
+        "sha256": "c7126c4256972cb0f07264b541e753123fc1125adc85f2f81729e11d2feecb51"
+      },
+      "matches_prior_observation": true
+    },
+    "INDEPENDENT_RUNTIME_SOURCE_REVIEW_ZH.md": {
+      "identity": {
+        "bytes": 5604,
+        "sha256": "7ed4c74f28c301c3ca2ea4934acec53c2d261110e17edfc8f852483c30303c34"
+      },
+      "matches_prior_observation": true
+    }
+  },
+  "old_INPUT_BINDINGS_rewritten": false,
+  "new_model_or_parser_calls": 0,
+  "raw_secret_fields_republished": false
+}

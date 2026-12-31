@@ -1,0 +1,699 @@
+{
+  "schema": "hepta.weighted-occupancy-ndu.peer-source-identities.v2",
+  "status": "PASS_COMPLETE_V1_AND_V2_IDENTITY_AND_EXACT_CORRECTION",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "v1": {
+    "packet": {
+      "git_blob": "8922a78987da970a1b0152a2d232420f9023901a",
+      "bytes": 68986,
+      "sha256": "14270e03d8b197708a763f7fd1dd6b411ca9afb14c1544a5f96f4768ecdff84c"
+    },
+    "map": "e76166054ff04fe135cfda5e671f0d621416de74",
+    "metadata_check_count": 91,
+    "metadata_pass": true,
+    "full_check_report": "V1_SOURCE_IDENTITY_V1.json",
+    "packet_and_map_remote_equal_local": true,
+    "complete_member_readbacks": [
+      {
+        "path": "AUTHOR_SCOPE_V1.json",
+        "bytes": 1858,
+        "sha256": "4dced826c2c383d42187fd4f8295bf501fa1a75b52dfd81806fbbf32009bafc7",
+        "lines": 46,
+        "git_blob": "9f3e00b3f648c58e781cba431895388184055b0f",
+        "exact_packet_object_bytes": true
+      },
+      {
+        "path": "PREIMPLEMENTATION_CONTRACT_V1.json",
+        "bytes": 3243,
+        "sha256": "d4593e37fd4513c1c52f0bea2b8b6d639fab0db7489004b2c657ae7ee741963e",
+        "lines": 112,
+        "git_blob": "8eff4e1671ded55f052dcf3fccd07319c09df8e7",
+        "exact_packet_object_bytes": true
+      },
+      {
+        "path": "SOURCE_FREEZE_V1.json",
+        "bytes": 1402,
+        "sha256": "0943d8c42e9052536a8542fdb3b8c960fbd404239683cd1f1814c830941810cc",
+        "lines": 46,
+        "git_blob": "768582f0b69143724bea97015b9adf5258963bdc",
+        "exact_packet_object_bytes": true
+      },
+      {
+        "path": "WEIGHTED_OCCUPANCY_NDU_V1_ZH.md",
+        "bytes": 11162,
+        "sha256": "68c79f0ed9ae84d1a483ff400430a398e8e1851e1e5d9faf48144d44c1ebb6b2",
+        "lines": 202,
+        "git_blob": "ef20469623ed65c7c04125b801948b5a393beeb9",
+        "exact_packet_object_bytes": true
+      },
+      {
+        "path": "basis/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md",
+        "bytes": 18269,
+        "sha256": "e00d4a8a8c95ed726416f33222acda9fcd05a3fd97ecb9c8d0fa056b3c7d6065",
+        "lines": 173,
+        "git_blob": "36a84ec149980aee7c730ebf3992b91d9b19d98c",
+        "exact_packet_object_bytes": true
+      },
+      {
+        "path": "basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "bytes": 15540,
+        "sha256": "6ba4daa90100aeb3615ca05afddfd4bbab7a9527d4b0161b3e484211385b3b75",
+        "lines": 245,
+        "git_blob": "bbfb4f8322f1a6df8e24bb1c77dfb1150d316343",
+        "exact_packet_object_bytes": true
+      },
+      {
+        "path": "basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+        "bytes": 13207,
+        "sha256": "a138312154d80f51ea55dbcc0c473123252a149b46e1d16a288ad94c95c26b68",
+        "lines": 188,
+        "git_blob": "45a4b093354290a1392dc539c10ea9b1247471a8",
+        "exact_packet_object_bytes": true
+      }
+    ]
+  },
+  "v2": {
+    "schema": "hepta.weighted-occupancy-peer.v2-source-identity",
+    "status": "PASS_METADATA_ONLY",
+    "check_count": 105,
+    "checks": [
+      {
+        "name": "eight_unique_members",
+        "passed": true
+      },
+      {
+        "name": "map_paths_match",
+        "passed": true
+      },
+      {
+        "name": "packet_bytes:AUTHOR_SCOPE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "map_bytes:AUTHOR_SCOPE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "packet_lines:AUTHOR_SCOPE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "map_lines:AUTHOR_SCOPE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "packet_sha256:AUTHOR_SCOPE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "map_sha256:AUTHOR_SCOPE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "packet_git_blob:AUTHOR_SCOPE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "map_git_blob:AUTHOR_SCOPE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "packet_bytes:PEER_CORRECTION_V2.json",
+        "passed": true
+      },
+      {
+        "name": "map_bytes:PEER_CORRECTION_V2.json",
+        "passed": true
+      },
+      {
+        "name": "packet_lines:PEER_CORRECTION_V2.json",
+        "passed": true
+      },
+      {
+        "name": "map_lines:PEER_CORRECTION_V2.json",
+        "passed": true
+      },
+      {
+        "name": "packet_sha256:PEER_CORRECTION_V2.json",
+        "passed": true
+      },
+      {
+        "name": "map_sha256:PEER_CORRECTION_V2.json",
+        "passed": true
+      },
+      {
+        "name": "packet_git_blob:PEER_CORRECTION_V2.json",
+        "passed": true
+      },
+      {
+        "name": "map_git_blob:PEER_CORRECTION_V2.json",
+        "passed": true
+      },
+      {
+        "name": "packet_bytes:PREIMPLEMENTATION_CONTRACT_V1.json",
+        "passed": true
+      },
+      {
+        "name": "map_bytes:PREIMPLEMENTATION_CONTRACT_V1.json",
+        "passed": true
+      },
+      {
+        "name": "packet_lines:PREIMPLEMENTATION_CONTRACT_V1.json",
+        "passed": true
+      },
+      {
+        "name": "map_lines:PREIMPLEMENTATION_CONTRACT_V1.json",
+        "passed": true
+      },
+      {
+        "name": "packet_sha256:PREIMPLEMENTATION_CONTRACT_V1.json",
+        "passed": true
+      },
+      {
+        "name": "map_sha256:PREIMPLEMENTATION_CONTRACT_V1.json",
+        "passed": true
+      },
+      {
+        "name": "packet_git_blob:PREIMPLEMENTATION_CONTRACT_V1.json",
+        "passed": true
+      },
+      {
+        "name": "map_git_blob:PREIMPLEMENTATION_CONTRACT_V1.json",
+        "passed": true
+      },
+      {
+        "name": "packet_bytes:SOURCE_FREEZE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "map_bytes:SOURCE_FREEZE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "packet_lines:SOURCE_FREEZE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "map_lines:SOURCE_FREEZE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "packet_sha256:SOURCE_FREEZE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "map_sha256:SOURCE_FREEZE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "packet_git_blob:SOURCE_FREEZE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "map_git_blob:SOURCE_FREEZE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "packet_bytes:WEIGHTED_OCCUPANCY_NDU_V2_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_bytes:WEIGHTED_OCCUPANCY_NDU_V2_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "packet_lines:WEIGHTED_OCCUPANCY_NDU_V2_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_lines:WEIGHTED_OCCUPANCY_NDU_V2_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "packet_sha256:WEIGHTED_OCCUPANCY_NDU_V2_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_sha256:WEIGHTED_OCCUPANCY_NDU_V2_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "packet_git_blob:WEIGHTED_OCCUPANCY_NDU_V2_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_git_blob:WEIGHTED_OCCUPANCY_NDU_V2_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "packet_bytes:basis/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_bytes:basis/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "packet_lines:basis/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_lines:basis/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "packet_sha256:basis/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_sha256:basis/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "packet_git_blob:basis/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_git_blob:basis/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "packet_bytes:basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_bytes:basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "packet_lines:basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_lines:basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "packet_sha256:basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_sha256:basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "packet_git_blob:basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_git_blob:basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "packet_bytes:basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_bytes:basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "packet_lines:basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_lines:basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "packet_sha256:basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_sha256:basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "packet_git_blob:basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "map_git_blob:basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "freeze_bytes:AUTHOR_SCOPE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "freeze_lines:AUTHOR_SCOPE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "freeze_sha256:AUTHOR_SCOPE_V2.json",
+        "passed": true
+      },
+      {
+        "name": "freeze_bytes:PEER_CORRECTION_V2.json",
+        "passed": true
+      },
+      {
+        "name": "freeze_lines:PEER_CORRECTION_V2.json",
+        "passed": true
+      },
+      {
+        "name": "freeze_sha256:PEER_CORRECTION_V2.json",
+        "passed": true
+      },
+      {
+        "name": "freeze_bytes:PREIMPLEMENTATION_CONTRACT_V1.json",
+        "passed": true
+      },
+      {
+        "name": "freeze_lines:PREIMPLEMENTATION_CONTRACT_V1.json",
+        "passed": true
+      },
+      {
+        "name": "freeze_sha256:PREIMPLEMENTATION_CONTRACT_V1.json",
+        "passed": true
+      },
+      {
+        "name": "freeze_bytes:WEIGHTED_OCCUPANCY_NDU_V2_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "freeze_lines:WEIGHTED_OCCUPANCY_NDU_V2_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "freeze_sha256:WEIGHTED_OCCUPANCY_NDU_V2_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "freeze_bytes:basis/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "freeze_lines:basis/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "freeze_sha256:basis/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "freeze_bytes:basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "freeze_lines:basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "freeze_sha256:basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "freeze_bytes:basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "freeze_lines:basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "freeze_sha256:basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+        "passed": true
+      },
+      {
+        "name": "freeze_payload_count",
+        "passed": true
+      },
+      {
+        "name": "freeze_payload_bytes",
+        "passed": true
+      },
+      {
+        "name": "packet_self_bytes",
+        "passed": true
+      },
+      {
+        "name": "packet_self_lines",
+        "passed": true
+      },
+      {
+        "name": "packet_self_sha256",
+        "passed": true
+      },
+      {
+        "name": "packet_self_git_blob",
+        "passed": true
+      },
+      {
+        "name": "expected_packet_blob",
+        "passed": true
+      },
+      {
+        "name": "expected_packet_sha256",
+        "passed": true
+      },
+      {
+        "name": "expected_packet_size_lines",
+        "passed": true
+      },
+      {
+        "name": "expected_map_blob",
+        "passed": true
+      },
+      {
+        "name": "author_root",
+        "passed": true
+      },
+      {
+        "name": "main_exact_v2",
+        "passed": true
+      },
+      {
+        "name": "contract_exact_unchanged",
+        "passed": true
+      },
+      {
+        "name": "finding_origin_reviewer",
+        "passed": true
+      },
+      {
+        "name": "correction_main_binding",
+        "passed": true
+      },
+      {
+        "name": "correction_one_occurrence",
+        "passed": true
+      },
+      {
+        "name": "correction_no_formula_contract_basis_change",
+        "passed": true
+      },
+      {
+        "name": "four_peer_scope_notes",
+        "passed": true
+      }
+    ],
+    "packet": {
+      "bytes": 71502,
+      "lines": 70,
+      "sha256": "7f62e31adc334f2efe91fe3799f8608c5018da5e863c6e260986d9d491884900",
+      "git_blob": "ca2c1e9c7ffffc082d29091314f4dade06f8e74a"
+    },
+    "map": {
+      "bytes": 2422,
+      "lines": 73,
+      "sha256": "13229318d7a61033a56224834a465ce01128a4b7f92cefddd51f1aee9cbe85f3",
+      "git_blob": "7ed4578977f9df8549bfc5ad80e9bc6fbf6aaea9"
+    },
+    "files": [
+      {
+        "path": "AUTHOR_SCOPE_V2.json",
+        "bytes": 1977,
+        "sha256": "8ad6e56abc78ac43b46ebbd8b67fc66f9d8ac86d31cb9fab488869e94581a511",
+        "lines": 48,
+        "git_blob": "c7909481d707ebc0c8bfaf13ef2f73ac95192619"
+      },
+      {
+        "path": "PEER_CORRECTION_V2.json",
+        "bytes": 1685,
+        "sha256": "ea226432da8e258f872dc423ea78c8165f6453941dbdcf53f229bd651f0d5db3",
+        "lines": 35,
+        "git_blob": "db80464e9d1624ff52ba43879a0a474b8a94bb37"
+      },
+      {
+        "path": "PREIMPLEMENTATION_CONTRACT_V1.json",
+        "bytes": 3243,
+        "sha256": "d4593e37fd4513c1c52f0bea2b8b6d639fab0db7489004b2c657ae7ee741963e",
+        "lines": 112,
+        "git_blob": "8eff4e1671ded55f052dcf3fccd07319c09df8e7"
+      },
+      {
+        "path": "SOURCE_FREEZE_V2.json",
+        "bytes": 1679,
+        "sha256": "39ac212a46cacc711a4bd7d743d46b77f10009bc491aae09b3c686261b804513",
+        "lines": 53,
+        "git_blob": "a3cdbe30e31759e7555a3768515250b5cd09cca7"
+      },
+      {
+        "path": "WEIGHTED_OCCUPANCY_NDU_V2_ZH.md",
+        "bytes": 11183,
+        "sha256": "9e657f41262be41b10de384e9f82c3bee42f4a2e6fd1f63c900f901135f2a02f",
+        "lines": 202,
+        "git_blob": "0ba4fdde2d8105e70658d0ff2a972e1e0d125540"
+      },
+      {
+        "path": "basis/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md",
+        "bytes": 18269,
+        "sha256": "e00d4a8a8c95ed726416f33222acda9fcd05a3fd97ecb9c8d0fa056b3c7d6065",
+        "lines": 173,
+        "git_blob": "36a84ec149980aee7c730ebf3992b91d9b19d98c"
+      },
+      {
+        "path": "basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "bytes": 15540,
+        "sha256": "6ba4daa90100aeb3615ca05afddfd4bbab7a9527d4b0161b3e484211385b3b75",
+        "lines": 245,
+        "git_blob": "bbfb4f8322f1a6df8e24bb1c77dfb1150d316343"
+      },
+      {
+        "path": "basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+        "bytes": 13207,
+        "sha256": "a138312154d80f51ea55dbcc0c473123252a149b46e1d16a288ad94c95c26b68",
+        "lines": 188,
+        "git_blob": "45a4b093354290a1392dc539c10ea9b1247471a8"
+      }
+    ],
+    "method": "In-memory JSON/source identity checks only; no candidate, reference, AST, or numerical formula evaluation.",
+    "complete_member_readbacks": [
+      {
+        "path": "AUTHOR_SCOPE_V2.json",
+        "bytes": 1977,
+        "sha256": "8ad6e56abc78ac43b46ebbd8b67fc66f9d8ac86d31cb9fab488869e94581a511",
+        "lines": 48,
+        "git_blob": "c7909481d707ebc0c8bfaf13ef2f73ac95192619",
+        "exact_bytes": true
+      },
+      {
+        "path": "PEER_CORRECTION_V2.json",
+        "bytes": 1685,
+        "sha256": "ea226432da8e258f872dc423ea78c8165f6453941dbdcf53f229bd651f0d5db3",
+        "lines": 35,
+        "git_blob": "db80464e9d1624ff52ba43879a0a474b8a94bb37",
+        "exact_bytes": true
+      },
+      {
+        "path": "PREIMPLEMENTATION_CONTRACT_V1.json",
+        "bytes": 3243,
+        "sha256": "d4593e37fd4513c1c52f0bea2b8b6d639fab0db7489004b2c657ae7ee741963e",
+        "lines": 112,
+        "git_blob": "8eff4e1671ded55f052dcf3fccd07319c09df8e7",
+        "exact_bytes": true
+      },
+      {
+        "path": "SOURCE_FREEZE_V2.json",
+        "bytes": 1679,
+        "sha256": "39ac212a46cacc711a4bd7d743d46b77f10009bc491aae09b3c686261b804513",
+        "lines": 53,
+        "git_blob": "a3cdbe30e31759e7555a3768515250b5cd09cca7",
+        "exact_bytes": true
+      },
+      {
+        "path": "WEIGHTED_OCCUPANCY_NDU_V2_ZH.md",
+        "bytes": 11183,
+        "sha256": "9e657f41262be41b10de384e9f82c3bee42f4a2e6fd1f63c900f901135f2a02f",
+        "lines": 202,
+        "git_blob": "0ba4fdde2d8105e70658d0ff2a972e1e0d125540",
+        "exact_bytes": true
+      },
+      {
+        "path": "basis/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md",
+        "bytes": 18269,
+        "sha256": "e00d4a8a8c95ed726416f33222acda9fcd05a3fd97ecb9c8d0fa056b3c7d6065",
+        "lines": 173,
+        "git_blob": "36a84ec149980aee7c730ebf3992b91d9b19d98c",
+        "exact_bytes": true
+      },
+      {
+        "path": "basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "bytes": 15540,
+        "sha256": "6ba4daa90100aeb3615ca05afddfd4bbab7a9527d4b0161b3e484211385b3b75",
+        "lines": 245,
+        "git_blob": "bbfb4f8322f1a6df8e24bb1c77dfb1150d316343",
+        "exact_bytes": true
+      },
+      {
+        "path": "basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+        "bytes": 13207,
+        "sha256": "a138312154d80f51ea55dbcc0c473123252a149b46e1d16a288ad94c95c26b68",
+        "lines": 188,
+        "git_blob": "45a4b093354290a1392dc539c10ea9b1247471a8",
+        "exact_bytes": true
+      }
+    ],
+    "contract_and_basis_unchanged": [
+      {
+        "path": "PREIMPLEMENTATION_CONTRACT_V1.json",
+        "exact": true
+      },
+      {
+        "path": "basis/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md",
+        "exact": true
+      },
+      {
+        "path": "basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "exact": true
+      },
+      {
+        "path": "basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+        "exact": true
+      }
+    ]
+  },
+  "correction": {
+    "v1_main": "ef20469623ed65c7c04125b801948b5a393beeb9",
+    "v2_main": "0ba4fdde2d8105e70658d0ff2a972e1e0d125540",
+    "occurrences": 1,
+    "old_text": "已在较早的核替换中计费",
+    "new_text": "已在初始律差 δ_b 或较早的核替换中计费",
+    "whole_v2_equals_single_replacement": true,
+    "bytes_added": 21,
+    "lines_unchanged": 202,
+    "formula_changes": 0,
+    "exact_diff": "V1_TO_V2.diff",
+    "peer_correction_blob": "db80464e9d1624ff52ba43879a0a474b8a94bb37"
+  },
+  "reviewer_independence": {
+    "new_main_and_contract_author": "ROOT",
+    "independent_reviewer": "/root/restart_ledger",
+    "own_restart_basis_not_independently_reviewed": true,
+    "other_basis_identity_and_applicability_only": true
+  },
+  "local_write_incident": {
+    "kind": "ENOSPC",
+    "failed_path": "INDEPENDENT_REVIEW_V2.json",
+    "observed_bytes": 0,
+    "preserve_failed_file": true,
+    "include_as_valid_review": false,
+    "continuation": "Final new checklist and identity artifacts constructed in memory, immutable blobs read back; no unrelated files deleted."
+  },
+  "activity": {
+    "metadata_only_python": true,
+    "candidate": 0,
+    "reference": 0,
+    "AST": 0,
+    "candidate_import": 0,
+    "compile": 0,
+    "tests": 0,
+    "native": 0,
+    "model": 0,
+    "training": 0,
+    "provider": 0,
+    "private_controller_read": 0,
+    "git_ref": 0
+  }
+}

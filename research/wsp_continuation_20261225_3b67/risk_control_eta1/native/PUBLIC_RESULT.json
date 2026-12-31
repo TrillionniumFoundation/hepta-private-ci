@@ -1,0 +1,225 @@
+{
+  "actual_owned_invocations": 35,
+  "aggregates": {
+    "eta1_selected_bias": {
+      "exact_matches": 8,
+      "rows": 8,
+      "saved_F64_action_matches": 8,
+      "target_matches": 8,
+      "tie_mask_matches": 8
+    },
+    "eta1_zero": {
+      "exact_matches": 8,
+      "rows": 8,
+      "saved_F64_action_matches": 8,
+      "target_matches": 7,
+      "tie_mask_matches": 8
+    },
+    "old_eta_selected_bias": {
+      "exact_matches": 8,
+      "rows": 8,
+      "saved_F64_action_matches": 8,
+      "target_matches": 7,
+      "tie_mask_matches": 8
+    },
+    "old_eta_zero": {
+      "exact_matches": 8,
+      "rows": 8,
+      "saved_F64_action_matches": 8,
+      "target_matches": 6,
+      "tie_mask_matches": 8
+    }
+  },
+  "cleanup_evidence_basis": {
+    "basis": "Pinned driver asserts owned close and zero active leases before passed; terminal exit0 confirms finally completed; successful driver removes isolated database. No new live database observation claimed.",
+    "database_retained_for_independent_read": false,
+    "reported_active_leases": 0,
+    "reported_completed_response_replay": true,
+    "terminal_exit_code": 0
+  },
+  "compiler_protocol_commit": "5b486bb60da16f0444f8f894c1e6f792af6bf861",
+  "compiler_subset_bytes_checked": {
+    "hepta/hia_agent_service.py": {
+      "bytes": 257641,
+      "sha256": "27f1983bbd0ca7dbc440f521ccce87a89ef3d630c8eedbd277cd4f64e5b76b9a"
+    },
+    "hepta/hia_owned_leases.py": {
+      "bytes": 16981,
+      "sha256": "de6caaac23c5115f7502d0669ce90bcce2f38e425e6ec660a53eb1ba2522def9"
+    }
+  },
+  "derived_from_original_result": {
+    "bytes": 84173,
+    "sha256": "39a67d5a650da8015bf418f645a38ba5ea55a9cf535a70c035583c9bccddb837"
+  },
+  "driver": {
+    "bytes": 13604,
+    "sha256": "fa2ec2e7cd3212a1cf418b14137945165bf86627b5f322786a98ae19270d22f1"
+  },
+  "factorial_mismatches": {
+    "eta1_selected_bias": [],
+    "eta1_zero": [
+      {
+        "actual": 1,
+        "node": 66,
+        "target": 2
+      }
+    ],
+    "old_eta_selected_bias": [
+      {
+        "actual": 4,
+        "node": 389,
+        "target": 0
+      }
+    ],
+    "old_eta_zero": [
+      {
+        "actual": 1,
+        "node": 66,
+        "target": 2
+      },
+      {
+        "actual": 4,
+        "node": 389,
+        "target": 0
+      }
+    ]
+  },
+  "fixture": {
+    "bytes": 69699,
+    "sha256": "07d26ece9575f55165d4e37c9bc1fd6bbc01979c61d3d4d3cf2ad050bf4088fa"
+  },
+  "formal_admission": {
+    "baseline_equals_candidate": true,
+    "core_checks": [
+      {
+        "claim": "core_admission",
+        "method": "core_admission",
+        "status": "proved"
+      }
+    ],
+    "encoding_checks": [
+      {
+        "claim": "encoding_check",
+        "method": "complete_native_rederivation",
+        "status": "proved"
+      }
+    ],
+    "evaluation_outcome": "unchanged",
+    "isolated_adopted_generation": {
+      "epoch": "1",
+      "generation": "1"
+    },
+    "planned_workload_complete": true,
+    "termination_confirmed": true,
+    "universal_native_refinement_proved": false
+  },
+  "full_encoder_or_planner_qualified": false,
+  "full_resident_provider_qualified": false,
+  "independent_audit": {
+    "bytes": 16140,
+    "sha256": "677037fdea486c527fea96670b29dc707ed432398357bfe1112e584030a77512"
+  },
+  "independent_review_scope": [
+    "Saved-byte and receipt verification only; no rerun of original science or native qualification",
+    "35 is the owned ledger invocation count; formal HIA evaluation also executes native work and is not included in this owned count",
+    "Evaluation compares the same admitted artifact to itself; unchanged is not an optimization gain",
+    "Kernel and codec are unchanged; eta and bias are frozen inputs from an explicitly changed control profile",
+    "Only eight previously selected positive-support rows per arm; no population or off-support quality guarantee",
+    "No full encoder, resident three-role provider, RNG, joint K/eta/weights adoption or added physical-cost claim"
+  ],
+  "joint_root_gate_publication_qualified": false,
+  "kernel_reference_commit": "1ee84ed38eaf43e19bb5633b3e4c2a2b77a55b1e",
+  "live_services": false,
+  "native_image": {
+    "bytes": 34456,
+    "sha256": "a0ee4cc7e816b752c0cc0ec7fcb80dd7ade7498d1e8cbdc24013be1f75f52e0f"
+  },
+  "native_negative_calls": 3,
+  "native_row_calls": 32,
+  "negative_controls": [
+    {
+      "label": "short_extent",
+      "output": {
+        "bytes": 232,
+        "sha256": "b0c5254b3277b94ccaf1c235540c4e4c3fb6b3a0f0fb2c8f04c9c7bcc36ee8a7"
+      },
+      "output_unchanged": true,
+      "status": 10
+    },
+    {
+      "label": "illegal_mask",
+      "output": {
+        "bytes": 232,
+        "sha256": "b0c5254b3277b94ccaf1c235540c4e4c3fb6b3a0f0fb2c8f04c9c7bcc36ee8a7"
+      },
+      "output_unchanged": true,
+      "status": 11
+    },
+    {
+      "label": "out_of_domain",
+      "output": {
+        "bytes": 232,
+        "sha256": "b0c5254b3277b94ccaf1c235540c4e4c3fb6b3a0f0fb2c8f04c9c7bcc36ee8a7"
+      },
+      "output_unchanged": true,
+      "status": 12
+    }
+  ],
+  "new_physical_costs_in_NDU": false,
+  "new_science": {
+    "LP_DP_calls": 0,
+    "PMFs": 0,
+    "backward_calls": 0,
+    "model_or_actor_calls": 0
+  },
+  "original_result_unchanged": true,
+  "original_terminal": {
+    "bytes": 1263,
+    "sha256": "08bdf09bf3de06b452bcf9e802115c91c3397651af3a92bc2065f358a257c838"
+  },
+  "owned_count_excludes_formal_evaluation_work": true,
+  "parameter_inputs_only": true,
+  "preparation_failures_retained": "Initial one-arm serializer rejected an incorrect 232-byte semantic-output assertion before writing fixtures; corrected prefix is 200 bytes plus 32-byte native workspace. One local Python name-shadowing error was then fixed before any fixture write. No scientific rerun.",
+  "private_evidence_bundle": {
+    "bytes": 246589,
+    "sha256": "6a7e1e32abd994f50085b959c2bf8a4bcf0415922baec5312c7a4541ea4cb6cd"
+  },
+  "protocol": {
+    "bytes": 1927,
+    "sha256": "14afa139a3c1417cc240b3b45c41aef2b436b97fc6721da1f631e3c2edb4651f"
+  },
+  "reference_files": {
+    "affine159.hia": {
+      "bytes": 21493,
+      "sha256": "fed59c13b8dc9c69266838769817d31957beb1b360e742c3fc1f12dbf8447048"
+    },
+    "codec.py": {
+      "bytes": 2388,
+      "sha256": "52a24c6a6ddfa180828cb6939232be5fbccbbce0179951f3775418d4f931ea09"
+    }
+  },
+  "reported_active_leases": 0,
+  "reported_confirmed_response_replay": true,
+  "resources": {
+    "checker_python": {
+      "implementation": "CPython",
+      "version": "3.12.16"
+    },
+    "coordinator_CPU_seconds": 6.713248221,
+    "native_driver_wall_seconds": 17.82719546499993,
+    "stderr_bytes": 0,
+    "terminal_exit_code": 0,
+    "terminal_process_wall_seconds": 17.9659310320003
+  },
+  "schema": "hepta.eta1-native-public-result.v1",
+  "selected_parameters": {
+    "bytes": 1272,
+    "sha256": "d4e8466c8b8b0a56ddc75251adfc4c659410b9ca0af2de5d5ab22fefd9e54869"
+  },
+  "source_control_result": {
+    "bytes": 2773,
+    "sha256": "2b85e28733a81267a42acc7285b1fc1c25ee661873791c073f36ffd8b943050a"
+  },
+  "status": "passed"
+}

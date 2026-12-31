@@ -1,0 +1,40 @@
+{
+  "schema": "hepta-remote-resume-lifecycle-v1",
+  "host": "rog",
+  "root": "/home/qian-qi/hepta-cell-audit-222d-20261227",
+  "latest_known_standard_job": {
+    "id": "1a2b7afeaf5-d253-3df2e",
+    "status": "failed",
+    "outer_exit": 1,
+    "test_exit": 100,
+    "selected": 331,
+    "passed": 296,
+    "failed": 35,
+    "default_ignored": 6
+  },
+  "new_rust_job_started": false,
+  "unknown_wrapper_write": {
+    "path": "remote_validate_runtime_resume_v1.py",
+    "expected_bytes": 9867,
+    "expected_sha256": "fceb98ddee5e8a948c961b1cdf9644ba0b6c04ed09b193fdc22c2bfeb1e95d8d",
+    "create_only": true,
+    "response": "MCP request timed out",
+    "subsequent_file_info": "MCP request timed out"
+  },
+  "unknown_read_only_presence": {
+    "idempotency_key": "cell222d-runtime-wrapper-presence-v1",
+    "job_id": null,
+    "timeout_seconds": 30,
+    "command_semantics": "Read only exact wrapper path existence, bytes and SHA256; no writes or compilation.",
+    "response": "MCP request timed out"
+  },
+  "connector_diagnosis_reported_by_parent": "tunnel_client_not_connected; tunnel-client did not poll; HTTP404",
+  "resume_order": [
+    "Reconcile original read-only presence key and wrapper path; no duplicate new key.",
+    "Verify exact wrapper bytes/SHA; publish only if original path definitively absent.",
+    "Publish and run prepare_runtimefix_v2.py once; candidate must equal independently recovered 3bb SHA.",
+    "Execute one owned bounded standard gate with real CLI prerequisite and short private TMPDIR.",
+    "Review tested and final source bytes after fix/fmt before parent integration.",
+    "After first gate passes, apply-check and serially validate budget v3 against actual tested predecessor."
+  ]
+}

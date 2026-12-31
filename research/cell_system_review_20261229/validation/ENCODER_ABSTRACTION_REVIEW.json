@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.cell.encoder-abstraction.static-review.v1",
+  "base": "04ff6e557e95ea0217061eab5fe9c6e21edc96fa",
+  "manifest_entries_verified": 13,
+  "source_freeze_entries_verified": 5,
+  "npz_arrays_verified": 180,
+  "saved_value_policy_statistics_match": true,
+  "all_action_budget_masks_verified": true,
+  "scientific_executions_in_this_review": 0,
+  "training_steps_in_this_review": 0,
+  "coupling_checks": 64,
+  "transport_checks": 16,
+  "finite_models": 36,
+  "max_saved_brent_error": 4.440892098500626e-16,
+  "max_saved_transport_lp_error": 5.551115123125783e-17,
+  "max_saved_policy_regret": 0.004044645367530131,
+  "max_saved_value_error": 0.15000000000000002,
+  "max_saved_value_bound": 0.21914917361783628,
+  "zero_perturbation_models": 9,
+  "zero_perturbation_max_regret": 0,
+  "lost_input_bit": {
+    "full_information_value": 0,
+    "compressed_value": -0.45090918933465274,
+    "loss": 0.45090918933465274,
+    "law": [
+      0.5,
+      0.5
+    ],
+    "outcomes": [
+      0,
+      -1
+    ],
+    "scope": "One-step independent hidden bit: any action using only the constant encoding has the same law"
+  },
+  "rare_event_example": {
+    "unrestricted_global_factor": 2121.3203329530406,
+    "bounded_range_factor": 0.6,
+    "conclusion": "Bounded-domain monotonicity does not require a minimum atom probability"
+  },
+  "range_admission": {
+    "range": [
+      -2,
+      0
+    ],
+    "beta_times_range": 0.6,
+    "h_at_lower": -2.30062479394816,
+    "lower_rhs_bound": -2.1598076211353314,
+    "reward_range": [
+      -0.1,
+      0
+    ],
+    "inverse_lipschitz": 0.8888888888888888
+  },
+  "original_environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "device": "cpu"
+  },
+  "original_scientific_seconds": 8.654620320005051,
+  "original_receipt": {
+    "schema": "hepta.encoder-abstraction-run.v1",
+    "host": "ChatGPT local executor",
+    "python": "3.12.16",
+    "source_freeze_sha256": "5d89add7465e6e71da3b31e00e342ca6b4a4fdaa7e531df13a54d4255f1e5936",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "experiments.multimodal_output_portfolio.encoder_abstraction_20261229.qualify",
+      "--output-dir",
+      "/workspace/scratch/ca8ebade3ce1/hepta-private-ci/experiments/multimodal_output_portfolio/encoder_abstraction_20261229/results_local_v1"
+    ],
+    "cpu_affinity": [
+      0
+    ],
+    "blas_threads": 1,
+    "memory_rlimit_as_bytes": 536870912,
+    "cpu_time_limit_seconds": 30,
+    "wall_timeout_seconds": 30,
+    "elapsed_wall_seconds": 10.328440180994221,
+    "exit_code": 0,
+    "timed_out": false,
+    "max_rss_kib": 62148,
+    "scientific_executions": 1,
+    "training_steps": 0,
+    "outputs": {
+      "FINITE_ARRAYS.npz": {
+        "bytes": 103079,
+        "sha256": "bd2a16527f213b45f26623abee5e8848904dc6cff1f40da81a4e0b8f34f1917b"
+      },
+      "QUALIFICATION.json": {
+        "bytes": 67270,
+        "sha256": "43c7ed546a77e14325f1046a8c1dd85545efbdb441bd8d5158ee70655e18238a"
+      }
+    }
+  },
+  "file_identities": {
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 1436,
+      "sha256": "da82d9711706945a845178f544dcbde3aadd7e50244fafbf8e85ca6aca5767d9"
+    },
+    "PRE_RUN_PROTOCOL.json": {
+      "bytes": 1834,
+      "sha256": "a58ef1e53bb594f656cbf540eb7237fbddf52e8d7baa40ec0ce6c89fbf87301c"
+    },
+    "README_ZH.md": {
+      "bytes": 4122,
+      "sha256": "94bc5cb9d9f9c5e810d4df9a3ba237f2a9a75945fd5a900ac56a32a96847e6aa"
+    },
+    "RUN_RECEIPT_LOCAL_V1.json": {
+      "bytes": 1171,
+      "sha256": "46b45dae4d522e275f11a57324be390d11607125a605903a96a99869fc7f1eb0"
+    },
+    "RUN_STDERR_LOCAL_V1.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "RUN_STDOUT_LOCAL_V1.txt": {
+      "bytes": 345,
+      "sha256": "323c450aa223e8ab556a84ed68953d17925f96a32e77ebbacbdd42e2b6d6b86e"
+    },
+    "SOURCE_FREEZE.json": {
+      "bytes": 958,
+      "sha256": "5d89add7465e6e71da3b31e00e342ca6b4a4fdaa7e531df13a54d4255f1e5936"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 5769,
+      "sha256": "14df36ba371b0c1a20e93001ad45006ded39fa62cd1425b3fc9922312f8bd975"
+    },
+    "__init__.py": {
+      "bytes": 82,
+      "sha256": "7d960c51bddd2a0e2be2bade21f6c0774fb50be4d22bd1c178dd06c7ecf6c1d8"
+    },
+    "abstraction.py": {
+      "bytes": 6649,
+      "sha256": "c38bf7d58c29fa743fcff929cac9e4d878e0848bc860a446577ca01b72f9ae0e"
+    },
+    "qualify.py": {
+      "bytes": 8069,
+      "sha256": "e2c73bc8f28f84f04890744709c12f1d3243a87e7e9f7d39c813fa0eb337c089"
+    },
+    "results_local_v1/FINITE_ARRAYS.npz": {
+      "bytes": 103079,
+      "sha256": "bd2a16527f213b45f26623abee5e8848904dc6cff1f40da81a4e0b8f34f1917b"
+    },
+    "results_local_v1/QUALIFICATION.json": {
+      "bytes": 67270,
+      "sha256": "43c7ed546a77e14325f1046a8c1dd85545efbdb441bd8d5158ee70655e18238a"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.hcsn.r9.root-wrapper-review.v1",
+  "source_ref": "cab48b6ef1749ee593e1807c2b63ccbb4ba7ddc6",
+  "science_ref": "eb8256f6572f4146be4eb4d08a055a7d8a5c2fbe",
+  "review_scope": "Full wrapper source, source revision and runner manifest read",
+  "wrapper_bytes": 27777,
+  "wrapper_sha256": "427a786ce27debaebecd287325c5df0c34208535f95a8b85117b4de0606eb2a6",
+  "manifest_sha256": "bca1b96a85458a9d9b768a1cee7c1bcd6d4a624865034870ed834ecf944f7d9c",
+  "outcome": "No blocker in changed dual-input admission, scientific counts or archival path",
+  "input_identities": [
+    "e1e31f18-0265-4134-aec4-204203ba2d3a",
+    "726c6f67-5ffc-472a-bd9b-a667a6d8548b"
+  ],
+  "resources_preserved": {
+    "science_seconds": 180,
+    "wrapper_seconds": 240,
+    "parent_soft_AS_bytes": 268435456,
+    "worker_AS_bytes": 402653184,
+    "one_cpu": true,
+    "initial_disk_bytes": 268435456
+  },
+  "conditions": [
+    "Transport binds exact wrapper and source manifest before entry",
+    "Final provider launch retains independent external timeout and actual singleton affinity",
+    "Transport must leave SIGALRM unblocked; setting disposition alone does not unblock an inherited mask",
+    "Complete old-input hashes and quiescent full archive retained"
+  ],
+  "new_scientific_calls": 0,
+  "dispatch_pending": true
+}

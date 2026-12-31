@@ -1,0 +1,125 @@
+{
+  "artifacts": {
+    "regime_rho_1_128.npz": {
+      "artifact_sha256": "e4ec15b17cbf6d7bcb3faf75b98c696e8ce8c916ed06bd8762e12d278f21c4fd",
+      "identity": "ee218ed3b6e446a3fbe01cb81e78d32b629785e012e0adfe596476fa07055630",
+      "parent": "ed3bb0b61218862191b93a6acf3ee8ca1be8c317f562a506d4e26d4d94ee9dff",
+      "raw_f32_sha256": "89f050a14e8e147aca084129e75db6d7e2356c189b514fd34872c3676317cbd3",
+      "size_bytes": 2682
+    },
+    "zero_reset_control.npz": {
+      "artifact_sha256": "31d4d2fd20fe24928562aeed4f61c537e48df5657b5e09442c5ded56e336c877",
+      "identity": "019133f85985f0b9b4095eba0c79855ea2edbe33d83fe8691e33df87a33b3b61",
+      "parent": "ed3bb0b61218862191b93a6acf3ee8ca1be8c317f562a506d4e26d4d94ee9dff",
+      "raw_f32_sha256": "fe93bed0f8d093843465aab977f825878b1a0ea138b38a69ad212d1c478af0ee",
+      "size_bytes": 2682
+    }
+  },
+  "dependencies": {
+    "tools/hcsn/numeric_belief_20261231/compiler.py": "489b6feb2379f67c1dfb0ef72a8bf96e3e25f4a3fe9a2ee2829fcc1eae58fa51",
+    "tools/hcsn/numeric_belief_20261231/model.py": "e13a6d1c8fb72e215a20316be9d20d89736a461086083794975e61a9c026b2ee"
+  },
+  "executed_test_protocol": "python -B -m unittest tools.hcsn.regime_belief_20261231.test_regime -v",
+  "frozen_utc": "2026-12-31T13:09:11.150140+00:00",
+  "production_adoption": false,
+  "profile": {
+    "added_f32_words": 13,
+    "candidate_adoption_parent": "ed3bb0b61218862191b93a6acf3ee8ca1be8c317f562a506d4e26d4d94ee9dff",
+    "candidate_model_id": "ee218ed3b6e446a3fbe01cb81e78d32b629785e012e0adfe596476fa07055630",
+    "choice_basis": "one fixed power-of-two 128-observation timescale, not score selection",
+    "control_model_id": "019133f85985f0b9b4095eba0c79855ea2edbe33d83fe8691e33df87a33b3b61",
+    "examples_used_to_fit_weights": 0,
+    "expected_redraw_interval_observations": 128,
+    "f32_parameter_count": 181,
+    "first_observation": "no hypothesis or latent-sign transition",
+    "gradient_steps": 0,
+    "mechanism": "redraw hypothesis, preserve latent sign, transition sign, emit",
+    "optimizer_steps": 0,
+    "origin": "authored uniform hypothesis-redraw kernel",
+    "original_168_f32_words_unchanged": true,
+    "original_bank": {
+      "data_examples": 0,
+      "f32_parameter_count": 168,
+      "gradient_steps": 0,
+      "hypotheses": [
+        {
+          "h_q16": 0,
+          "p_q16": 39322
+        },
+        {
+          "h_q16": 1311,
+          "p_q16": 39322
+        },
+        {
+          "h_q16": 6554,
+          "p_q16": 39322
+        },
+        {
+          "h_q16": 19661,
+          "p_q16": 39322
+        },
+        {
+          "h_q16": 0,
+          "p_q16": 49152
+        },
+        {
+          "h_q16": 1311,
+          "p_q16": 49152
+        },
+        {
+          "h_q16": 6554,
+          "p_q16": 49152
+        },
+        {
+          "h_q16": 19661,
+          "p_q16": 49152
+        },
+        {
+          "h_q16": 0,
+          "p_q16": 58982
+        },
+        {
+          "h_q16": 1311,
+          "p_q16": 58982
+        },
+        {
+          "h_q16": 6554,
+          "p_q16": 58982
+        },
+        {
+          "h_q16": 19661,
+          "p_q16": 58982
+        }
+      ],
+      "observation_clock": "one supplied observation step; not physical seconds",
+      "optimizer_steps": 0,
+      "origin": "authored probability rules"
+    },
+    "original_bank_identity": "ed3bb0b61218862191b93a6acf3ee8ca1be8c317f562a506d4e26d4d94ee9dff",
+    "production_adoption": false,
+    "raw_f32_sha256": "89f050a14e8e147aca084129e75db6d7e2356c189b514fd34872c3676317cbd3",
+    "redraw_prior": "12 stored unit weights, normalized by inference",
+    "redraw_probability": 0.0078125,
+    "reset_clock": "one supplied observation, not one physical second",
+    "same_schema_control_delta": {
+      "actual_stored_l2_norm": 0.0078125,
+      "changed_f32_indices": [
+        180
+      ],
+      "comparison_control": "019133f85985f0b9b4095eba0c79855ea2edbe33d83fe8691e33df87a33b3b61",
+      "comparison_is_adoption_parent": false
+    },
+    "schema": "hepta.regime-belief-authored-profile.v1",
+    "state_update_is_weight_edit": false
+  },
+  "runtime_id": "f1b54ab0345706c54a24475c4f2d20455d913887754a55edbe886bb1fe174768",
+  "schema": "hepta.regime-belief-freeze.v1",
+  "sources": {
+    "__init__.py": "8a0f656b32dc07297aeffe96994a92403279bdcbf02d6aba94c71066ac75a938",
+    "compiler.py": "d4aac7d2bf7a6b4eae3acc025d420e1da1ee06d92f21d80fd882732041495a0a",
+    "freeze.py": "cddd66b09f856b97416b30591e6df680a7023767e798126f1af4c3fa3819dc10",
+    "model.py": "30bf7c70e9359cf3e80db14c010d9e7097d84204bd6f118ad3a468df4ca23565",
+    "test_regime.py": "78ec00f90c2a466fe0d14faff50d865852e1b2ba5e1d67c87443161232dfa859"
+  },
+  "task_score_evaluations_in_this_command": 0
+}

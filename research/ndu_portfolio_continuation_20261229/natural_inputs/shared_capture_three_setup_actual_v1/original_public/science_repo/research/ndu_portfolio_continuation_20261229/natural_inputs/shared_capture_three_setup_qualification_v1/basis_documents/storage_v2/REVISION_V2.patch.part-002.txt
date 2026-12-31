@@ -1,0 +1,59 @@
++    decision = {"schema", "phase", "adapter_digest", "action_index", "value_json", "value_digest"}
++    image = {"schema", "kind", "adapter_digest", "phase", "action_index",
++             "branch", "plan_digest", "inner", "history"}
++    video = {"schema", "kind", "adapter_digest", "phase", "action_index", "state", "pending", "history"}
+     schemas = {"controller": ("hepta.joint-controller-state.v1",),
+                "decision": ("hepta.paid-copy-decision-state.v1", "hepta.paid-pruned-copy-decision-state.v1"),
+                "image": ("hepta.copy-choice-state.v1",), "video": ("hepta.video-patch-forward-state.v1",)}
+-    if value.get("schema") not in schemas[kind]:
++    if kind not in schemas or value.get("schema") not in schemas[kind]:
+         raise Unsupported("the actual member schema cannot be exchanged")
++    required = {"controller": controller, "decision": decision, "image": image, "video": video}[kind]
++    if kind == "decision" and value["schema"] == schemas["decision"][1]:
++        required = required | {"storage_proof_json"}
++    if set(value) != required:
++        raise Unsupported("complete fixed initial fields; no extra metadata")
+     if kind == "controller":
+-        if value.get("phase") != "READY" or "conditional_slot" in value:
++        if value["phase"] != "READY" or value["profile"] != "hepta.copy-catalog-real.v1":
+             raise Unsupported("one decision after setup and before generation")
+-    elif kind == "decision":
+-        if (value.get("phase"), value.get("action_index"), value.get("value_json"),
+-                value.get("storage_proof_json")) != ("NEW", 0, None, None):
+-            raise Unsupported("decision not previously used")
++        for key in controller - {"schema", "phase", "profile"}:
++            hex_digest(value[key], "initial controller " + key)
++        return
++    hex_digest(value["adapter_digest"], "initial adapter identity")
++    if type(value["action_index"]) is not int or value["action_index"] != 0 or value["phase"] != "NEW":
++        raise Unsupported("exact unused initial action index and phase")
++    if kind == "decision":
++        if any(value[k] is not None for k in required & {"value_json", "value_digest", "storage_proof_json"}):
++            raise Unsupported("decision has no previous value or proof")
+     elif kind == "image":
+-        if (value.get("phase"), value.get("action_index"), value.get("branch"),
+-                value.get("inner"), value.get("history")) != ("NEW", 0, None, None, []):
+-            raise Unsupported("image initial state required")
+-    elif (value.get("phase"), value.get("action_index"), value.get("state"),
+-            value.get("pending"), value.get("history")) != ("NEW", 0, None, None, []):
+-        raise Unsupported("video initial state required")
++        if (value["kind"] != "image" or any(value[k] is not None for k in ("branch", "plan_digest", "inner"))
++                or type(value["history"]) is not list or value["history"] != []):
++            raise Unsupported("exact image initial state")
++    elif (value["kind"] != "video" or value["state"] is not None or value["pending"] is not None
++            or type(value["history"]) is not list or value["history"] != []):
++        raise Unsupported("exact video initial state")
+ 
+ def _rows(db, table, run_id, maximum):
+     rows = [dict(row) for row in db.execute("SELECT * FROM " + table + " WHERE run_id=?", (run_id,))]
+--- source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_copy_retained_v1/storage_bindings.py
++++ source_v2/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_copy_retained_v1/storage_bindings.py
+@@ -8,7 +8,7 @@
+ 
+ EXECUTABLES = ("retained_contract.py", "typed_wire.py", "bounded_codec.py",
+                "storage_bindings.py", "scope_readback.py", "storage_bounds.py",
+-               "storage_joint_bridge.py", "producer_guard.py")
++               "storage_joint_bridge.py", "producer_guard.py", "method_origin.py")
+ 
+ def source_generation():
+     root = Path(__file__).resolve().parent

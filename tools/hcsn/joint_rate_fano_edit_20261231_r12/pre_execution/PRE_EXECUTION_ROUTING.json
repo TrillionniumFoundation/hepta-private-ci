@@ -1,0 +1,398 @@
+{
+  "schema": "hepta.hcsn.r12.pre-execution-routing.v1",
+  "request_id": "hcsn-joint-rate-fano-edit-r12-20261231-v1",
+  "state": "scientific_execution_not_dispatched",
+  "science_commit": "0db0566a3bc844420d91b080091f115829db0f46",
+  "package_commit": "8f002e40209b849d55f56a33a35f3e006a63bf70",
+  "package_build_receipt_commit": "b61f0a7fe167b4de9bdba46f39dfbe74644bc7e3",
+  "manifest_sha256": "028add7630ca68aa22b6ba628fdaf8c2c46f512771360e810b11c62e716538ad",
+  "colab_execute_payload": {
+    "path": "/home/qian-qi/work/hcsn-joint-rate-fano-r12-package-20261231-v1/r12_colab_execute.py",
+    "bytes": 1936372,
+    "sha256": "c95d3d745e7342f56d26e9df093c9b04e33b1d12244bb9f70d896988a542005c"
+  },
+  "cloud_execute_calls": 0,
+  "cloud_scientific_runs": 0,
+  "ROG_scientific_launches": 0,
+  "runtime_adopted": false,
+  "readiness": [
+    {
+      "provider": "colab",
+      "job_id": "1a2cca9eb04-13a23-4f45",
+      "result": {
+        "ok": true,
+        "result": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "qiqian",
+              "authenticated": false,
+              "blockers": [
+                "PROVIDER_RESPONSE_INVALID"
+              ],
+              "completed_at": "2026-12-31T15:13:40.918836+00:00",
+              "observed_at": "2026-12-31T15:13:38.518540+00:00",
+              "provider": "colab",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            },
+            {
+              "account": "sunfo",
+              "authenticated": false,
+              "blockers": [
+                "PROVIDER_RESPONSE_INVALID"
+              ],
+              "completed_at": "2026-12-31T15:13:41.089138+00:00",
+              "observed_at": "2026-12-31T15:13:38.518846+00:00",
+              "provider": "colab",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            },
+            {
+              "account": "tomas",
+              "authenticated": false,
+              "blockers": [
+                "PROVIDER_RESPONSE_INVALID"
+              ],
+              "completed_at": "2026-12-31T15:13:41.089850+00:00",
+              "observed_at": "2026-12-31T15:13:38.519085+00:00",
+              "provider": "colab",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            }
+          ],
+          "elapsed_seconds": 2.573,
+          "observed_at": "2026-12-31T15:13:41.090731+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      },
+      "terminal": {
+        "at_unix_ms": 1798730021135,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2cca9eb04-13a23-4f45",
+        "launch_nonce": "5f4c1b5390a6f04b2ffae1b7c00262e2",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 968,
+            "stored": 968
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    {
+      "provider": "kaggle",
+      "job_id": "1a2cca96e30-13a23-4f3e",
+      "result": {
+        "ok": true,
+        "result": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "qiqian",
+              "authenticated": false,
+              "blockers": [
+                "HTTP_ERROR"
+              ],
+              "completed_at": "2026-12-31T15:13:10.709797+00:00",
+              "failure_diagnostic": {
+                "api_error_code": 401,
+                "api_error_status": "UNAUTHENTICATED",
+                "http_status": 401,
+                "remote_effect_unknown": true,
+                "rpc_action": "refresh"
+              },
+              "observed_at": "2026-12-31T15:13:06.770432+00:00",
+              "provider": "kaggle",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            },
+            {
+              "account": "sunfo",
+              "authenticated": false,
+              "blockers": [
+                "HTTP_ERROR"
+              ],
+              "completed_at": "2026-12-31T15:13:10.417756+00:00",
+              "failure_diagnostic": {
+                "api_error_code": 401,
+                "api_error_status": "UNAUTHENTICATED",
+                "http_status": 401,
+                "remote_effect_unknown": true,
+                "rpc_action": "refresh"
+              },
+              "observed_at": "2026-12-31T15:13:06.770766+00:00",
+              "provider": "kaggle",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            },
+            {
+              "account": "tomas",
+              "authenticated": false,
+              "blockers": [
+                "HTTP_ERROR"
+              ],
+              "completed_at": "2026-12-31T15:13:11.524626+00:00",
+              "failure_diagnostic": {
+                "api_error_code": 401,
+                "api_error_status": "UNAUTHENTICATED",
+                "http_status": 401,
+                "remote_effect_unknown": true,
+                "rpc_action": "refresh"
+              },
+              "observed_at": "2026-12-31T15:13:06.770954+00:00",
+              "provider": "kaggle",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            }
+          ],
+          "elapsed_seconds": 4.755,
+          "observed_at": "2026-12-31T15:13:11.524914+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      },
+      "terminal": {
+        "at_unix_ms": 1798729991584,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2cca96e30-13a23-4f3e",
+        "launch_nonce": "c62cdefd78be857bf68c8368224b3fa9",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1379,
+            "stored": 1379
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    }
+  ],
+  "plans": [
+    {
+      "provider": "colab",
+      "job_id": "1a2ccabbabc-13a23-4f52",
+      "args": [
+        "plan",
+        "--provider",
+        "colab",
+        "--account",
+        "qiqian",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "360",
+        "--json",
+        "--request-id",
+        "hcsn-joint-rate-fano-edit-r12-20261231-v1",
+        "--source",
+        "/home/qian-qi/work/hcsn-joint-rate-fano-r12-package-20261231-v1/r12_colab_execute.py",
+        "--artifact",
+        "JOINT_RATE_FANO_R12_V1.zip",
+        "--artifact",
+        "run-hcsn-joint-rate-fano-edit-r12-20261231-v1/FINAL_TRANSPORT_RECEIPT.json",
+        "--colab-resource-profile",
+        "public-ml-600s-work1g-art32m-v1"
+      ],
+      "result": {
+        "error": {
+          "code": "COLAB_SOURCE_LIMIT_EXCEEDED",
+          "details": {}
+        },
+        "ok": false
+      },
+      "stdout_complete": true,
+      "stderr_bytes": 0,
+      "formal_execute_called": false,
+      "submission_state": "rejected_before_submission",
+      "durable_status_readback": "not yet fetched; complete CLI rejection stdout is retained"
+    },
+    {
+      "provider": "kaggle",
+      "job_id": "1a2ccabf4a1-13a23-4f55",
+      "args": [
+        "plan",
+        "--provider",
+        "kaggle",
+        "--account",
+        "qiqian",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "360",
+        "--json",
+        "--request-id",
+        "hcsn-joint-rate-fano-edit-r12-20261231-v1",
+        "--source",
+        "/home/qian-qi/work/hcsn-joint-rate-fano-r12-package-20261231-v1/r12_colab_execute.py",
+        "--artifact",
+        "JOINT_RATE_FANO_R12_V1.zip",
+        "--artifact",
+        "run-hcsn-joint-rate-fano-edit-r12-20261231-v1/FINAL_TRANSPORT_RECEIPT.json"
+      ],
+      "result": {
+        "error": {
+          "code": "NO_READY_ACCOUNT",
+          "details": {
+            "evaluation": {
+              "automatic_account_rotation": false,
+              "candidates": [
+                {
+                  "account": "qiqian",
+                  "authenticated": false,
+                  "blockers": [
+                    "HTTP_ERROR"
+                  ],
+                  "completed_at": "2026-12-31T15:15:54.904980+00:00",
+                  "failure_diagnostic": {
+                    "api_error_code": 401,
+                    "api_error_status": "UNAUTHENTICATED",
+                    "http_status": 401,
+                    "remote_effect_unknown": true,
+                    "rpc_action": "refresh"
+                  },
+                  "observed_at": "2026-12-31T15:15:51.889434+00:00",
+                  "provider": "kaggle",
+                  "ready": false,
+                  "resource": {
+                    "accelerator": "cpu"
+                  }
+                }
+              ],
+              "elapsed_seconds": 3.016,
+              "observed_at": "2026-12-31T15:15:54.905168+00:00",
+              "quota_is_allocation_guarantee": false,
+              "schema": "hepta-compute-evaluation-v1"
+            }
+          }
+        },
+        "ok": false
+      },
+      "stdout_complete": true,
+      "stderr_bytes": 0,
+      "formal_execute_called": false,
+      "submission_state": "rejected_before_submission",
+      "durable_status_readback": "not yet fetched; complete CLI rejection stdout is retained"
+    }
+  ],
+  "provider_metadata_build": {
+    "idempotency_key": "hcsn-r12-provider-only-rog-build-20261231-v1",
+    "scope": "Only rebuild provider label; builder/AST, no editor/core import or science execution",
+    "status": "UNKNOWN",
+    "job_id": null,
+    "attempts": [
+      {
+        "store_key": "r12_fallback_build_start",
+        "response": {
+          "isError": true,
+          "error": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+        },
+        "same_idempotency_key": true
+      },
+      {
+        "store_key": "r12_fallback_build_reconcile",
+        "response": {
+          "isError": true,
+          "error": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+        },
+        "same_idempotency_key": true
+      }
+    ],
+    "expected_report_path": "/home/qian-qi/work/hcsn-joint-rate-fano-r12-package-20261231-v1/ROG_PAYLOAD_BUILD.json"
+  },
+  "recovery_reads": [
+    {
+      "store_key": "r12_fallback_build_report_read",
+      "response": {
+        "isError": true,
+        "error": "tool call error: tool call failed for `codex_apps/h.read_multiple_files`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+      },
+      "scope": "read only; no workload replay"
+    },
+    {
+      "store_key": "r12_fallback_build_process_list",
+      "response": {
+        "isError": true,
+        "error": "tool call error: tool call failed for `codex_apps/h.process_list`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+      },
+      "scope": "read only; no workload replay"
+    },
+    {
+      "store_key": "r12_metadata_recovery_host_health",
+      "response": {
+        "isError": true,
+        "error": "tool call error: tool call failed for `codex_apps/h.host_health`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+      },
+      "scope": "read only; no workload replay"
+    },
+    {
+      "store_key": "r12_metadata_recovery_list_page_0",
+      "response": {
+        "isError": true,
+        "error": "tool call error: tool call failed for `codex_apps/h.process_list_page`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+      },
+      "scope": "read only; no workload replay"
+    }
+  ],
+  "science_cpu_coordination": "No R12 science CPU allocated; R7r2 has precedence under root coordination; await its actual terminal before future R12 science dispatch"
+}
