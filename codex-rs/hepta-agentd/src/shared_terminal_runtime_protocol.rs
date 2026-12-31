@@ -45,6 +45,14 @@ use crate::SignedDecisionReplayBindingV1;
 /// Native typed values, not a public wire protocol. Signatures and open files
 /// must be supplied by the already authorized owner composition.
 pub enum SharedTerminalRuntimeRequestV1 {
+    /// Exact Generator ACK plus an external artifact-owner CURRENT signature.
+    PublishAuthoredStopping {
+        request: Box<super::HcsnAuthoredStoppingRequestV1>,
+    },
+    /// Original intent only: no writes, renewal or current-use permission.
+    HistoricalAuthoredStopping {
+        intent: Box<super::HcsnAuthoredStoppingIntentV1>,
+    },
     LoadThreeStep {
         manifest: Box<LearningArtifactManifestV2>,
         snapshot: File,
@@ -161,6 +169,8 @@ pub enum SharedTerminalRuntimeRequestV1 {
 }
 
 pub enum SharedTerminalRuntimeReplyV1 {
+    AuthoredStoppingPublication(Box<super::HcsnAuthoredStoppingReceiptV1>),
+    HistoricalAuthoredStoppingPublication(Option<Box<super::HcsnAuthoredStoppingReceiptV1>>),
     NativeTerminalPrepared(Box<super::PreparedNativeTerminalCaptureV1>),
     Snapshot(Box<LedgerSnapshot>),
     Append(Box<AppendReceipt>),
@@ -284,6 +294,15 @@ impl SharedTerminalRuntimeHandleV1 {
         &self,
         request: SharedTerminalRuntimeRequestV1,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        match &request {
+            SharedTerminalRuntimeRequestV1::PublishAuthoredStopping { request } => {
+                super::authored::validate_bounds(&request.intent)?
+            }
+            SharedTerminalRuntimeRequestV1::HistoricalAuthoredStopping { intent } => {
+                super::authored::validate_bounds(intent)?
+            }
+            _ => {}
+        }
         if let SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {
             observation,
             decision,

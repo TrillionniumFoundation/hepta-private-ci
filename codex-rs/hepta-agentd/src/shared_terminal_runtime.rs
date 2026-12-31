@@ -34,6 +34,13 @@ mod pen;
 mod protocol;
 #[path = "shared_terminal_stopping_runtime.rs"]
 mod stopping;
+
+#[path = "hcsn_authored_stopping.rs"]
+mod authored;
+pub use authored::HcsnAuthoredStoppingIntentV1;
+pub use authored::HcsnAuthoredStoppingReceiptV1;
+pub use authored::HcsnAuthoredStoppingRequestV1;
+pub use authored::hcsn_authored_stopping_intent_digest_v1;
 use protocol::Command;
 pub use protocol::SharedTerminalRuntimeErrorV1;
 pub use protocol::SharedTerminalRuntimeHandleV1;
@@ -244,6 +251,18 @@ impl SharedTerminalRuntimeOwnerV1 {
                                     publication.receipt().clone(),
                                 ))
                             }
+                            SharedTerminalRuntimeReplyV1::AuthoredStoppingPublication(receipt) => {
+                                Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
+                                    receipt.publication,
+                                ))
+                            }
+                            SharedTerminalRuntimeReplyV1::HistoricalAuthoredStoppingPublication(
+                                receipt,
+                            ) => receipt.map(|receipt| {
+                                SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
+                                    receipt.publication,
+                                )
+                            }),
                             SharedTerminalRuntimeReplyV1::HistoricalAppend(receipt) => {
                                 receipt.map(|receipt| {
                                     SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
@@ -583,6 +602,12 @@ impl SharedTerminalRuntimeOwnerV1 {
             Request::PredictPenPhase { model, points } => {
                 self.predict_pen_phase(&model, &points, state, cancellation)
                     .await?
+            }
+            Request::PublishAuthoredStopping { request } => {
+                self.publish_authored_stopping(*request, state, cancellation)?
+            }
+            Request::HistoricalAuthoredStopping { intent } => {
+                self.historical_authored_stopping(*intent, state, cancellation)?
             }
             Request::LoadThreeStep {
                 manifest,
