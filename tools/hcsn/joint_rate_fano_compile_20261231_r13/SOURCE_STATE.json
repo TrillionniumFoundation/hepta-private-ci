@@ -1,25 +1,34 @@
 {
   "schema": "hepta.hcsn.r13.source-state.v1",
-  "status": "frozen_source_for_review",
+  "status": "frozen_revision_for_static_review",
+  "previous_freeze": "6aca509f30461676b740da8e7ce1142d827dad9d",
   "compiler_imports": 0,
   "compiler_executions": 0,
   "new_science_calls": 0,
   "new_ODE_calls": 0,
   "parameter_fields_written": 0,
   "AST_only": {
-    "execution_id": "c46082ac-7ff9-4cf6-86ef-b6731e65a4b2",
-    "source_directory": "/workspace/scratch/3c210f35677b/hepta-private-ci/tools/hcsn/joint_rate_fano_compile_20261231_r13",
+    "execution_id": "f6fbf9bf-742f-4afc-8432-866d83946957",
+    "seconds": 0.02627874400059227,
+    "affinity": [
+      0
+    ],
+    "rlimit_as": [
+      134217728,
+      134217728
+    ],
+    "local_files_written": 0,
     "files": [
       {
         "name": "compile_saved.py",
-        "bytes": 22237,
-        "sha256": "e7f0f3bce08c54e03c38126b536157fc11fce34fac9f41d11683a43a5773a01b",
+        "bytes": 23034,
+        "sha256": "a9182c384bebf980fc2b79b5f621dd40123b1b9bd867ab2c61f17e6b73a76a68",
         "AST_parsed_only": true
       },
       {
         "name": "run_isolated.py",
-        "bytes": 13893,
-        "sha256": "308c742420ffb17cccc03d3736a84f037af9472b0965e1ddc8df27f8d8c158d4",
+        "bytes": 15634,
+        "sha256": "3467ee296b68c2a51281207481047f115699a2f59a885a0dd48be4e2e846014f",
         "AST_parsed_only": true
       },
       {
@@ -30,30 +39,47 @@
       },
       {
         "name": "PROTOCOL_ZH.md",
-        "bytes": 5371,
-        "sha256": "5857077c677b55a331b1fa84604c48b69dc892c6a5dec4242f133533e9a81517",
+        "bytes": 6090,
+        "sha256": "ebd36dd88765ed60bd0264ce376bec896fbf74d8c546776e5dc9271b0e364808",
         "AST_parsed_only": false
       },
       {
         "name": "RESOURCE_CONTRACT_ZH.md",
-        "bytes": 3446,
-        "sha256": "f64a11b968a5cc8dde690591dde2bb4f50c00f23e574c9f78436a2c9d21fd77f",
+        "bytes": 4302,
+        "sha256": "615ca6eed5d705681dc82cf7a20b3ed11bd1f789e16e842b829f7f36b9683d8e",
+        "AST_parsed_only": false
+      },
+      {
+        "name": "PROVIDER_ADDENDUM_ZH.md",
+        "bytes": 2181,
+        "sha256": "9fafc9c3bedf8bf71cd3fa743ad8afaec8cec87b8e1a81be9a4f1003e1ef0754",
         "AST_parsed_only": false
       }
-    ],
-    "seconds": 0.015690323001763318,
-    "affinity": [
-      0
-    ],
-    "rlimit_as": [
-      134217728,
-      134217728
-    ],
-    "new_compiler_imports": 0,
-    "new_arithmetic_executions": 0,
-    "new_science": 0
+    ]
   },
-  "manifest_sha256": "d303ae9fb00c43cf71b90389d2fdaed2093d2e0bdcd20ed50f31d78b674921e2",
+  "manifest_sha256": "77e6cfff1b9dbd987ad147b043f65e0df6f87010802b1f7ad51ff618685e82bc",
+  "space_preparation": {
+    "exec_chunk_id": "bca509",
+    "exit_code": 0,
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "persistent_free_bytes": 274432,
+    "r11_existing": false,
+    "newton_existing": false,
+    "inputs_materialized": false,
+    "compiler_executions": 0,
+    "disposition": "Await persistent capacity; no deletion of other tasks and no tmp-only execution"
+  },
   "R12_preservation": {
     "budget_failure_unchanged": true,
     "large_original_archive_missing": true,
@@ -61,5 +87,5 @@
     "small_originals_commit": "cd0c05017dc06ffae1bbe7f55cceeada97c95b23",
     "archival_gap_commit": "3106748b1a12705ea54c75c4f440bf2f7fbc9e42"
   },
-  "next_action": "Independent static review of compiler, proof, protocol and isolation source; no execution yet"
+  "next_action": "Root and independent reviewer examine exact minimal diff, then separately admit the unique fixed provider execution"
 }

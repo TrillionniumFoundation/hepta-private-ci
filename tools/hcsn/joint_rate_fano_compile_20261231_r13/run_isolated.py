@@ -1,16 +1,24 @@
 """Bounded independent process for the frozen R13 saved-arithmetic compiler."""
-import os, resource, sys, time
+import os, resource, sys, time, signal
 MIB=1024**2
 START=time.monotonic()
+signal.signal(signal.SIGALRM,signal.SIG_DFL)
+signal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGALRM})
+signal.setitimer(signal.ITIMER_REAL,25.0,0.0)
 if 0 not in os.sched_getaffinity(0):
     raise SystemExit("CPU0 unavailable: no compiler launch")
 os.sched_setaffinity(0,{0})
 resource.setrlimit(resource.RLIMIT_AS,(64*MIB,256*MIB))
 resource.setrlimit(resource.RLIMIT_CPU,(25,25))
 resource.setrlimit(resource.RLIMIT_FSIZE,(16*MIB,16*MIB))
-import argparse, base64, ctypes, hashlib, json, signal, subprocess, traceback, uuid, zlib
+import argparse, base64, ctypes, hashlib, json, subprocess, traceback, uuid, zlib
 from pathlib import Path
 REQUEST="hcsn-joint-rate-fano-compile-r13-20261231-v1"
+PERSISTENT_ROOTS={
+ "local":"/workspace/scratch/3c210f35677b",
+ "rog":"/home/qian-qi/work/hcsn-audit-3c210f35677b",
+ "colab":"/content/hcsn-audit-3c210f35677b",
+ "kaggle":"/kaggle/working/hcsn-audit-3c210f35677b"}
 PINS={"r11":(179016,"3adad43f9fd0fddd808657c9c45320b4ec0b6b6ef095cc9a9d2b4cdf06f8f3fa"),
       "newton":(597456,"38028d60ff7bf162b5291ac9eeff89909b67d6df3bcf313ef1b6edaa4c27e30d")}
 def require(ok,message):
@@ -32,6 +40,23 @@ def process_identity(pid):
     s=Path("/proc")/str(pid)/"stat"
     fields=s.read_text().rsplit(")",1)[1].split()
     return dict(pid=pid,ppid=int(fields[1]),pgid=int(fields[2]),start_ticks=int(fields[19]))
+def filesystem_for(path):
+    matches=[]
+    for line in Path("/proc/self/mountinfo").read_text().splitlines():
+        before,after=line.split(" - ",1)
+        encoded=before.split()[4]
+        for escaped,plain in (("\\040"," "),("\\011","\t"),("\\012","\n"),("\\134","\\")):
+            encoded=encoded.replace(escaped,plain)
+        mount=Path(encoded)
+        if path==mount or path.is_relative_to(mount):
+            matches.append((len(mount.parts),str(mount),after.split()[0]))
+    require(matches,"No filesystem identity for persistent root")
+    longest=max(row[0] for row in matches)
+    selected=[row for row in matches if row[0]==longest]
+    require(len({row[2] for row in selected})==1,"Ambiguous overmounted filesystem type")
+    _,mount,kind=selected[-1]
+    require(kind not in ("tmpfs","ramfs"),"RAM filesystem cannot be the original artifact store")
+    return dict(mount=mount,type=kind)
 def child_setup(parent):
     os.sched_setaffinity(0,{0})
     resource.setrlimit(resource.RLIMIT_AS,(192*MIB,192*MIB))
@@ -70,14 +95,22 @@ def main():
     parser.add_argument("--r11",required=True)
     parser.add_argument("--newton",required=True)
     parser.add_argument("--run-directory",required=True)
+    parser.add_argument("--provider",choices=tuple(PERSISTENT_ROOTS),required=True)
+    parser.add_argument("--persistent-root",required=True)
     args=parser.parse_args()
+    require(args.persistent_root==PERSISTENT_ROOTS[args.provider],"Frozen provider/root pair required")
+    persistent=Path(args.persistent_root)
+    require(persistent.is_dir() and persistent.resolve()==persistent,"Existing canonical persistent root required")
     run=Path(args.run_directory).resolve()
-    require(str(run).startswith("/workspace/"),"Persistent workspace output required")
+    require(run!=persistent and run.is_relative_to(persistent),"Output must resolve inside the frozen root")
+    filesystem=filesystem_for(run)
     require(not run.exists(),"Existing execution: recover it, never repeat")
     run.mkdir(parents=True)
     status=dict(schema="hepta.hcsn.r13.local-wrapper.v1",request_id=REQUEST,
         wrapper_execution_id=str(uuid.uuid4()),accepted=False,status="preflight",
-        source_commit=args.source_commit,compiler_creation_attempted=False,
+        source_commit=args.source_commit,execution_provider=args.provider,
+        persistent_root=str(persistent),output_directory=str(run),filesystem=filesystem,
+        compiler_creation_attempted=False,
         compiler_creation_returned=False,compiler_creation_unknown=False,
         owned_worker_reaped=False,cleanup_failure=None,postflight_failures=[],
         compiler_launches=0,science_repetitions=0,runtime_adopted=False,
@@ -92,11 +125,8 @@ def main():
     inputs={k:Path(getattr(args,k)).resolve() for k in PINS}
     result_path=run/"output"/"RESULTS.json"
     stdout_path,stderr_path=run/"STDOUT.log",run/"STDERR.log"
-    signal.signal(signal.SIGALRM,signal.SIG_DFL)
-    signal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGALRM})
-    remaining=25-(time.monotonic()-START)
-    require(remaining>0,"Outer preparation deadline")
-    signal.setitimer(signal.ITIMER_REAL,remaining,0.0)
+    remaining=signal.getitimer(signal.ITIMER_REAL)[0]
+    require(remaining>0 and time.monotonic()-START<25,"Outer preparation deadline")
     try:
         require(len(args.source_commit)==40 and all(c in "0123456789abcdef" for c in args.source_commit),
                 "Frozen commit required")

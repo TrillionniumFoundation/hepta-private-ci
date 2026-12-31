@@ -141,7 +141,8 @@ def compile_saved(r11,parent,result,output):
     formats={}
     for saved in candidates:
         label=saved["format"]; fmt="<d" if label=="F64" else "<f"; width=8 if label=="F64" else 4
-        row=dict(format=label,status="started",eligible_for_use=False)
+        row=dict(format=label,status="started",eligible_for_use=False,
+            clock_proposal_computed=False,clock_encoding_attempted=False,clock_encoding_completed=False)
         result["formats"].append(row)
         result["counts"]["format_attempts"]+=1
         checks[label+"_actual_drift_bytes_and_segment"]=False
@@ -170,11 +171,19 @@ def compile_saved(r11,parent,result,output):
         result["counts"]["mean_enclosures"]+=1
         midpoint=(mean[0]+mean[1])/2
         clock_proposed=(1/rt-h)/midpoint
+        row.update(mean_interval=mean,normalized_interval=normalized,mean_midpoint=midpoint,
+            proposed_clock=clock_proposed,clock_proposal_computed=True,stage="clock_proposal_computed")
+        result["counts"]["clock_proposals_computed"]+=1
+        checkpoint(output/"RESULTS.json",result)
+        row.update(clock_encoding_attempted=True,stage="clock_encoding_attempted")
+        result["counts"]["clock_encoding_attempts"]+=1
+        checkpoint(output/"RESULTS.json",result)
         proposed_native=float(clock_proposed)
         require(math.isfinite(proposed_native) and proposed_native>0,"Finite positive proposed clock")
         # F32 may round through binary64; every conclusion uses decoded stored bytes.
         raw=cbytes+struct.pack(fmt,proposed_native)
-        result["counts"]["clock_proposals"]+=1
+        result["counts"]["clock_encodings_completed"]+=1
+        row.update(clock_encoding_completed=True,stage="clock_encoding_completed")
         actual=write_parameter(output/("PROPOSED_"+label+".bin"),raw,result,output)
         require(actual[:width]==cbytes,"Protected drift bytes changed")
         actual_c,actual_clock=struct.unpack("<dd" if label=="F64" else "<ff",actual)
@@ -190,8 +199,7 @@ def compile_saved(r11,parent,result,output):
         er,ef=distance(rate,rt),distance(fano,ft)
         tolerance=F(1,10**9 if label=="F64" else 10**7)
         result["counts"]["observation_enclosures"]+=1
-        row.update(mean_interval=mean,normalized_interval=normalized,mean_midpoint=midpoint,
-            proposed_clock=clock_proposed,actual_clock=stored_clock,
+        row.update(actual_clock=stored_clock,stage="stored_observations_enclosed",
             actual_field_bytes_hex=actual.hex(),rate_interval=rate,fano_interval=fano,
             rate_error_upper=er,fano_error_upper=ef,tolerance=tolerance,
             rate_pass=er<=tolerance,fano_pass=ef<=tolerance)
@@ -223,7 +231,7 @@ def execute(args):
         backprop_calls=0,gradient_descent_calls=0,finite_difference_calls=0,
         counts=dict(input_read_attempts=0,inputs_read=0,postflight_input_hash_attempts=0,postflight_inputs_verified=0,
             format_attempts=0,formats_completed=0,mean_enclosures=0,
-            observation_enclosures=0,clock_proposals=0,
+            observation_enclosures=0,clock_proposals_computed=0,clock_encoding_attempts=0,clock_encodings_completed=0,
             parameter_write_attempts=0,parameter_write_completions=0),
         scope="Two already bounded actual drift encodings; saved-data arithmetic only",
         postflight_failures=[])
@@ -267,7 +275,7 @@ def execute(args):
         compile_saved(r11,parent,result,output)
         expected=dict(input_read_attempts=2,inputs_read=2,postflight_input_hash_attempts=0,postflight_inputs_verified=0,
             format_attempts=2,formats_completed=2,mean_enclosures=2,
-            observation_enclosures=2,clock_proposals=2,
+            observation_enclosures=2,clock_proposals_computed=2,clock_encoding_attempts=2,clock_encodings_completed=2,
             parameter_write_attempts=4,parameter_write_completions=4)
         result["checks"]["fixed_compilation_and_write_counts"]=result["counts"]==expected
         require(result["checks"]["fixed_compilation_and_write_counts"],"Fixed count identity")
@@ -306,7 +314,7 @@ def execute(args):
             maximum_rss_bytes=usage.ru_maxrss*1024)
     expected=dict(input_read_attempts=2,inputs_read=2,postflight_input_hash_attempts=2,postflight_inputs_verified=2,
         format_attempts=2,formats_completed=2,mean_enclosures=2,
-        observation_enclosures=2,clock_proposals=2,
+        observation_enclosures=2,clock_proposals_computed=2,clock_encoding_attempts=2,clock_encodings_completed=2,
         parameter_write_attempts=4,parameter_write_completions=4)
     result["checks"]["fixed_compilation_and_write_counts"]=result["counts"]==expected
     transported=[]

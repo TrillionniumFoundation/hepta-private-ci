@@ -44,15 +44,15 @@
 
 F64 的 rate/Fano 绝对误差各≤1e−9；F32 各≤1e−7。门未过立即保留失败，不改目标、不放宽门、不增加候选。负均值/C、越域 c/s、错误输入/源 SHA、原门缺失、编码不匹配、保存/读回失败、超时与空间不足均拒绝。此前成功门和失败门原位保留；未到达的门不冒充通过。
 
-先写两个 PROPOSED 字段，二者均验收后才写两个 QUALIFIED 副本。每次写入先记 attempt，再记录 opened/written/fsynced/readback_verified；只有完整读回成功才增加 completion。失败前缀可包含已完成文件，但任何最终失败都撤销所有文件的整体准入。合格副本不是运行时部署，runtime_adopted 始终 false。
+先将已算 mean/C/中点/clock 提案与阶段写入检查点，再记录独立编码尝试，float/pack 成功后才记编码完成。这样转换异常或超时仍保留已完成提案。先写两个 PROPOSED 字段，二者均验收后才写两个 QUALIFIED 副本。每次写入先记 attempt，再记录 opened/written/fsynced/readback_verified；只有完整读回成功才增加 completion。失败前缀可包含已完成文件，但任何最终失败都撤销所有文件的整体准入。合格副本不是运行时部署，runtime_adopted 始终 false。
 
-固定成功计数：2 输入读取尝试/2 完成、2 postflight hash 尝试/2 确认、2 格式尝试/2 完成、2 均值包围、2 观察包围、2 时钟提案、4 参数文件写入尝试/4 完成、2 合格副本。新增 ODE/金融/field/forward/root/Newton/BP/GD/FD 调用均为 0。所有写入也算成本，不只报告最后两份副本。
+固定成功计数：2 输入读取尝试/2 完成、2 postflight hash 尝试/2 确认、2 格式尝试/2 完成、2 均值包围、2 观察包围、2 已算时钟提案、2 编码尝试/2 编码完成、4 参数文件写入尝试/4 完成、2 合格副本。新增 ODE/金融/field/forward/root/Newton/BP/GD/FD 调用均为 0。所有写入也算成本，不只报告最后两份副本。
 
 ## 资源、终止与原件
 
 唯一执行使用 run_isolated.py，经明确的 SOURCE_MANIFEST.json 与固定提交入参验证后只启动一次 compile_saved.py。资源细节见 RESOURCE_CONTRACT_ZH.md：CPU0、父软 AS64 MiB+子硬 AS192 MiB，总并发软上限256 MiB；子20秒科学算术，父25秒不可忽略的默认 SIGALRM 覆盖整个执行/收集。此处不隐含 GPU、云时长或长实验。
 
-输出在持久 /workspace 下新目录；目录已存在时只恢复原执行，不覆盖或重派。预检至少16 MiB可写。两个输入仅约0.78 MB，不物化6.8 MB FIELD。原始 RESULTS≤1 MiB，压缩运输≤49152 B；保存原件和四个实际字段后，包装器立即输出带 SHA 的数据运输。压缩对象只含结果数据，不隐藏执行代码。
+输出由显式 provider/persistent-root 冻结映射限定：local 使用 /workspace/scratch/3c210f35677b，ROG 使用 /home/qian-qi/work/hcsn-audit-3c210f35677b，Colab 使用 /content/hcsn-audit-3c210f35677b，Kaggle 使用 /kaggle/working/hcsn-audit-3c210f35677b。根路径必须已存在且实际 resolve 后不改变，结果必须 resolve 在其内；实际 mountinfo 必须明确为非 tmpfs/ramfs。云会话的非RAM工作目录仍须正式 collect 成功后才能释放，不把虚拟机内文件误称长期持久化。目录已存在时只恢复原执行，不覆盖或重派。预检至少16 MiB可写。两个输入仅约0.78 MB，不物化6.8 MB FIELD。原始 RESULTS≤1 MiB，压缩运输≤49152 B；保存原件和四个实际字段后，包装器立即输出带 SHA 的数据运输。压缩对象只含结果数据，不隐藏执行代码。
 
 成功须同时具有：原 RESULTS 15 门通过、编译器 exit0/终端通过、包装器源/输入/资源/完整原件运输通过、子进程已回收。exit0、文件名或一个格式过门都不能单独代表成功。未知启动只沿原身份恢复，科学失败不重跑。
 
