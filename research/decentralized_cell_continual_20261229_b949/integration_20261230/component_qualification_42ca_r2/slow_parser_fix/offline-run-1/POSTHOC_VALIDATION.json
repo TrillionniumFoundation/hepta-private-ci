@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.original-component-run-posthoc-validation.v1",
+  "validator_source": "3efcbf26fd63118cb5c17da077fc4d1a941bbb32",
+  "original_evidence_commit": "3092ee073b4cf15bfeff5141843f5c4efdf26e4c",
+  "original_source": {
+    "commit": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+    "dirty": false,
+    "parents": [
+      "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c"
+    ],
+    "tree": "8b2fc8c44d1fe161b3472f8475dee3c183733fb6"
+  },
+  "original_run_id": 52898434824,
+  "original_job_id": 163767088104,
+  "original_github_conclusion": "failure",
+  "posthoc_component_admissions": {
+    "01-observed-turn-client": {
+      "passed": true,
+      "expected_binary": "codex-app-server-client",
+      "expected": [
+        "observed_turn_start::tests::actual_request_matches_complete_params_and_oversize_is_never_dispatched",
+        "observed_turn_start::tests::actual_server_rejection_retains_request_provenance_without_success",
+        "observed_turn_start::tests::full_serialization_accepts_exact_byte_limit_and_rejects_utf8_overflow",
+        "observed_turn_start::tests::malformed_actual_response_cannot_construct_observed_exchange"
+      ],
+      "observed": [
+        "observed_turn_start::tests::actual_request_matches_complete_params_and_oversize_is_never_dispatched",
+        "observed_turn_start::tests::actual_server_rejection_retains_request_provenance_without_success",
+        "observed_turn_start::tests::full_serialization_accepts_exact_byte_limit_and_rejects_utf8_overflow",
+        "observed_turn_start::tests::malformed_actual_response_cannot_construct_observed_exchange"
+      ],
+      "log_file": "01-observed-turn-client.json.a555db0dc4fd4757b72e5a0602600e98.log",
+      "log_bytes": 114046,
+      "log_sha256": "c0f9c38f4c897cfcbc6187cc695d362f496ab5ff9a87f07817743ad177d32763",
+      "run": " Nextest run ID 5c1f0430-4b46-4c6f-b3ee-d2172509ea97 with nextest profile: local",
+      "summary": "     Summary [   0.194s] 4 tests run: 4 passed, 27 skipped",
+      "slow_count": 0,
+      "slow_progress_events": 0,
+      "slow_cases": []
+    },
+    "02-same-source-cli-build": {
+      "original_build_admitted": true,
+      "test_count": 0
+    },
+    "03-adoption-next-request": {
+      "passed": true,
+      "expected_binary": "codex-hepta-agentd::native_q24_encoder",
+      "expected": [
+        "adoption_tests::published_head_adopts_same_owners_and_next_original_request_consumes_new_generation",
+        "adoption_tests::adopted_native_use_rechecks_training_source_and_actual_withdrawal_owner",
+        "adoption_tests::adopted_native_use_rechecks_next_source_and_actual_withdrawal_owner"
+      ],
+      "observed": [
+        "adoption_tests::adopted_native_use_rechecks_next_source_and_actual_withdrawal_owner",
+        "adoption_tests::adopted_native_use_rechecks_training_source_and_actual_withdrawal_owner",
+        "adoption_tests::published_head_adopts_same_owners_and_next_original_request_consumes_new_generation"
+      ],
+      "log_file": "03-adoption-next-request.json.e57128543000415fb262d6c1bf8f64eb.log",
+      "log_bytes": 58891,
+      "log_sha256": "08084a1585372208133e7c2a6bbe650ab49b2a7dbc8ba65839e14937d2c47ffc",
+      "run": " Nextest run ID c0244010-7b67-47ca-8dae-ec6f0c2ee6ef with nextest profile: local",
+      "summary": "     Summary [  94.046s] 3 tests run: 3 passed (3 slow), 15 skipped",
+      "slow_count": 3,
+      "slow_progress_events": 3,
+      "slow_cases": [
+        "adoption_tests::adopted_native_use_rechecks_next_source_and_actual_withdrawal_owner",
+        "adoption_tests::adopted_native_use_rechecks_training_source_and_actual_withdrawal_owner",
+        "adoption_tests::published_head_adopts_same_owners_and_next_original_request_consumes_new_generation"
+      ]
+    }
+  },
+  "actual_rust_tests_admitted": 7,
+  "original_cli_identity": {
+    "binary": {
+      "bytes": 563576608,
+      "device": 2049,
+      "inode": 4995971,
+      "mtime_ns": 1798691123560321701,
+      "path": "/home/runner/work/_temp/hepta-cell-components-target/debug/codex",
+      "sha256": "5227a3ea2903418f6ca91560ff7cb58ff42c811c05a99a37b5ad831a70961f6f"
+    },
+    "cargo_lock": {
+      "bytes": 419848,
+      "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd"
+    },
+    "source": {
+      "commit": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+      "dirty": false,
+      "parents": [
+        "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c"
+      ],
+      "tree": "8b2fc8c44d1fe161b3472f8475dee3c183733fb6"
+    },
+    "status": "admitted"
+  },
+  "original_after_cli": {
+    "binary": {
+      "bytes": 563576608,
+      "device": 2049,
+      "inode": 4995971,
+      "mtime_ns": 1798691123560321701,
+      "path": "/home/runner/work/_temp/hepta-cell-components-target/debug/codex",
+      "sha256": "5227a3ea2903418f6ca91560ff7cb58ff42c811c05a99a37b5ad831a70961f6f"
+    },
+    "unchanged": true
+  },
+  "original_result_rewritten": false,
+  "new_rust_executions": 0,
+  "new_cli_builds": 0,
+  "postprocess_executed": false,
+  "original_files_unchanged": true
+}

@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.component-slow-parser-offline-controls.v1",
+  "source_commit": "3efcbf26fd63118cb5c17da077fc4d1a941bbb32",
+  "original_evidence_commit": "3092ee073b4cf15bfeff5141843f5c4efdf26e4c",
+  "original_rust_source": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_hepta_cell_components_ubuntu_qualification",
+    "test_hepta_component_slow_results"
+  ],
+  "source_before": [
+    {
+      "path": "scripts/hepta_cell_components_ubuntu_qualification.py",
+      "bytes": 19716,
+      "git_blob": "65518d2981d4ed267d1f068904eec2d21ebe8523",
+      "sha256": "ebce01773e7efd7089ef9e98279e23b99c9ae6b80b5c51b98d4cdd111039cfb7"
+    },
+    {
+      "path": "scripts/test_hepta_component_slow_results.py",
+      "bytes": 7590,
+      "git_blob": "b649f3c7d14efea6691e9b4cdd80306b86e2544b",
+      "sha256": "3df1be1dc342be687b1ddd99a3eebb210c27a9e0b1718652ebceae7c51d7c967"
+    },
+    {
+      "path": "scripts/test_hepta_cell_components_ubuntu_qualification.py",
+      "bytes": 11397,
+      "git_blob": "2e01e4091816fdfe40316312a01f047b661eb837",
+      "sha256": "1f9bc3ddf9df1e8dc3e42aaf5ce0e1fbc7f4b30763db03f690f653785370215c"
+    },
+    {
+      "path": "scripts/hepta_cell_ubuntu_qualification.py",
+      "bytes": 17732,
+      "git_blob": "b381dec2c2dc57ca1ba8085709172495ee9673dd",
+      "sha256": "92ddd667c5293e45bbe9a37e6a4a18c7a1d2f5effbd031b9184bf4d0386fafac"
+    },
+    {
+      "path": "scripts/hepta_ci_exec.py",
+      "bytes": 12863,
+      "git_blob": "c9434b3a4afb31f80e323d543936386a2fa738de",
+      "sha256": "9b2bfaa563fff018df4e4f10944f6fbc63d307fa4c4a7e167c392288edb5a5c1"
+    }
+  ],
+  "original_members_before": {
+    "disk-before.json": "3273d3a6044bd1d756b3898a5f3128767e1ce1471e602a971bd0db399b77784d",
+    "disk-after.json": "72c4edd8a7a663fa779c003b5c81c26e604a06736d78c07d25f54917ff45d06c",
+    "TOOLS.json": "6603095367fae7b0abd07717b695e6de923c233fa762ca1dfef787d054f4880b",
+    "SUMMARY.json": "c493153b00ec898c4c5189a8345a2a30394d32ccd8ef9070ee7882463edd6229",
+    "SOURCE.json": "83b849ee50d7fb76383051a3bc684e2804ff86ced814db0de627e93440638222",
+    "SCOPE.json": "273f08628429d0e6f904f33077f27415cc5bf92d189de4c64c7ac88cd5811d1a",
+    "PRODUCTION_BASE.txt": "edeb2dae641a9ff8046538fe77ae17a29240eeedc742d37d358fbbe72a29a964",
+    "POSTPROCESS_NOT_STARTED.json": "563067adf15601a438ee92fb99704e939900872e0b0b280703f1c834d778b286",
+    "POSTPROCESS.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "FORMAT_BASE.txt": "8a5023ac3d92a6915b93ccbb3245b939843402cd21132b7acf2217fce2849abb",
+    "CLI_BINARY.json": "0cf9c9bf4692b33219447f4ddf9b3b955428b7cc246f84cf873a85d69df393db",
+    "CLI_AFTER_ADOPTION.json": "3fb77416e805a51ac65f9eaa885bf336f65bedbfae0981903fe7206e7985f74d",
+    "ADMISSIONS.json": "b0b8909c2c6ef33a6e26e4effd204365896f22c0686a0d49847b6a7351187f43",
+    "03-adoption-next-request.json.e57128543000415fb262d6c1bf8f64eb.log": "08084a1585372208133e7c2a6bbe650ab49b2a7dbc8ba65839e14937d2c47ffc",
+    "03-adoption-next-request.json": "802a812d71787a2e5d282df53c7d67e3ea8bdf8ebc0f3273701da7a6811f0bf7",
+    "03-adoption-next-request.cases.json": "c6318485b8fd74344edd36c38060f4885507154a240a3266c7aaae255fe5d4dd",
+    "02-same-source-cli-build.json.f759460dc606462fb63d4933da1d810d.log": "850f656a7bd3774f13dbcb979e5a36b130979b9f70cb737e7e0fd84dfb2af235",
+    "02-same-source-cli-build.json": "fa4207ec1a195c090b60f5fb9d188e5f2e53d022a4ed346a506d96e6c79054fe",
+    "01-observed-turn-client.json.a555db0dc4fd4757b72e5a0602600e98.log": "c0f9c38f4c897cfcbc6187cc695d362f496ab5ff9a87f07817743ad177d32763",
+    "01-observed-turn-client.json": "7226f65ac3858bf72b2d1fb7836ea793d17f24ff1555b330f2a4fa6fecb529ab",
+    "01-observed-turn-client.cases.json": "b8369128db2f134b6141d8864a69068bd6585c70f65048a270127b69b1c7ac98",
+    "00-controls.json.f6a367a8da674e5286d7102aea0e264d.log": "a50704b3f2b25a308793064bf2f010fcc35fbb7a3ccdb224b33a7854bb8ed584",
+    "00-controls.json": "35bb46e5cf6b9b62f664bea12b6e02515511e80b6fc8ed93fdc262a9b1c43088"
+  },
+  "expected_top_level_tests": 12,
+  "rust_executions": 0,
+  "cli_builds": 0,
+  "model_forwards": 0,
+  "returncode": 0,
+  "elapsed_seconds": 0.9791168709999738,
+  "observed_top_level_tests": 12,
+  "source_after": [
+    {
+      "path": "scripts/hepta_cell_components_ubuntu_qualification.py",
+      "bytes": 19716,
+      "git_blob": "65518d2981d4ed267d1f068904eec2d21ebe8523",
+      "sha256": "ebce01773e7efd7089ef9e98279e23b99c9ae6b80b5c51b98d4cdd111039cfb7"
+    },
+    {
+      "path": "scripts/test_hepta_component_slow_results.py",
+      "bytes": 7590,
+      "git_blob": "b649f3c7d14efea6691e9b4cdd80306b86e2544b",
+      "sha256": "3df1be1dc342be687b1ddd99a3eebb210c27a9e0b1718652ebceae7c51d7c967"
+    },
+    {
+      "path": "scripts/test_hepta_cell_components_ubuntu_qualification.py",
+      "bytes": 11397,
+      "git_blob": "2e01e4091816fdfe40316312a01f047b661eb837",
+      "sha256": "1f9bc3ddf9df1e8dc3e42aaf5ce0e1fbc7f4b30763db03f690f653785370215c"
+    },
+    {
+      "path": "scripts/hepta_cell_ubuntu_qualification.py",
+      "bytes": 17732,
+      "git_blob": "b381dec2c2dc57ca1ba8085709172495ee9673dd",
+      "sha256": "92ddd667c5293e45bbe9a37e6a4a18c7a1d2f5effbd031b9184bf4d0386fafac"
+    },
+    {
+      "path": "scripts/hepta_ci_exec.py",
+      "bytes": 12863,
+      "git_blob": "c9434b3a4afb31f80e323d543936386a2fa738de",
+      "sha256": "9b2bfaa563fff018df4e4f10944f6fbc63d307fa4c4a7e167c392288edb5a5c1"
+    }
+  ],
+  "original_members_after": {
+    "disk-before.json": "3273d3a6044bd1d756b3898a5f3128767e1ce1471e602a971bd0db399b77784d",
+    "disk-after.json": "72c4edd8a7a663fa779c003b5c81c26e604a06736d78c07d25f54917ff45d06c",
+    "TOOLS.json": "6603095367fae7b0abd07717b695e6de923c233fa762ca1dfef787d054f4880b",
+    "SUMMARY.json": "c493153b00ec898c4c5189a8345a2a30394d32ccd8ef9070ee7882463edd6229",
+    "SOURCE.json": "83b849ee50d7fb76383051a3bc684e2804ff86ced814db0de627e93440638222",
+    "SCOPE.json": "273f08628429d0e6f904f33077f27415cc5bf92d189de4c64c7ac88cd5811d1a",
+    "PRODUCTION_BASE.txt": "edeb2dae641a9ff8046538fe77ae17a29240eeedc742d37d358fbbe72a29a964",
+    "POSTPROCESS_NOT_STARTED.json": "563067adf15601a438ee92fb99704e939900872e0b0b280703f1c834d778b286",
+    "POSTPROCESS.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "FORMAT_BASE.txt": "8a5023ac3d92a6915b93ccbb3245b939843402cd21132b7acf2217fce2849abb",
+    "CLI_BINARY.json": "0cf9c9bf4692b33219447f4ddf9b3b955428b7cc246f84cf873a85d69df393db",
+    "CLI_AFTER_ADOPTION.json": "3fb77416e805a51ac65f9eaa885bf336f65bedbfae0981903fe7206e7985f74d",
+    "ADMISSIONS.json": "b0b8909c2c6ef33a6e26e4effd204365896f22c0686a0d49847b6a7351187f43",
+    "03-adoption-next-request.json.e57128543000415fb262d6c1bf8f64eb.log": "08084a1585372208133e7c2a6bbe650ab49b2a7dbc8ba65839e14937d2c47ffc",
+    "03-adoption-next-request.json": "802a812d71787a2e5d282df53c7d67e3ea8bdf8ebc0f3273701da7a6811f0bf7",
+    "03-adoption-next-request.cases.json": "c6318485b8fd74344edd36c38060f4885507154a240a3266c7aaae255fe5d4dd",
+    "02-same-source-cli-build.json.f759460dc606462fb63d4933da1d810d.log": "850f656a7bd3774f13dbcb979e5a36b130979b9f70cb737e7e0fd84dfb2af235",
+    "02-same-source-cli-build.json": "fa4207ec1a195c090b60f5fb9d188e5f2e53d022a4ed346a506d96e6c79054fe",
+    "01-observed-turn-client.json.a555db0dc4fd4757b72e5a0602600e98.log": "c0f9c38f4c897cfcbc6187cc695d362f496ab5ff9a87f07817743ad177d32763",
+    "01-observed-turn-client.json": "7226f65ac3858bf72b2d1fb7836ea793d17f24ff1555b330f2a4fa6fecb529ab",
+    "01-observed-turn-client.cases.json": "b8369128db2f134b6141d8864a69068bd6585c70f65048a270127b69b1c7ac98",
+    "00-controls.json.f6a367a8da674e5286d7102aea0e264d.log": "a50704b3f2b25a308793064bf2f010fcc35fbb7a3ccdb224b33a7854bb8ed584",
+    "00-controls.json": "35bb46e5cf6b9b62f664bea12b6e02515511e80b6fc8ed93fdc262a9b1c43088"
+  },
+  "log_bytes": 5256,
+  "log_sha256": "527932dd8921f42e03aa91e981f05b09fe621a157476c0c1df02c9db6fc37f8b",
+  "source_unchanged": true,
+  "original_members_unchanged": true
+}
