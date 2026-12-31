@@ -117,6 +117,21 @@ struct RecoveryGuardInner {
 }
 
 impl SqliteConfig {
+    fn require_recovery_parent(&self, path: &Path) -> Result<(), SqliteRecoveryError> {
+        let parent = path.parent().ok_or(SqliteRecoveryError::Indeterminate)?;
+        #[cfg(windows)]
+        if windows_recovery::canonical_parent(parent)?
+            != windows_recovery::canonical_parent(self.home())?
+        {
+            return Err(SqliteRecoveryError::Indeterminate);
+        }
+        #[cfg(not(windows))]
+        if parent != self.home() {
+            return Err(SqliteRecoveryError::Indeterminate);
+        }
+        Ok(())
+    }
+
     /// Retain the parent, database, WAL, SHM, and rollback-journal identities.
     ///
     /// A complete retained file set of at most 128 MiB per file and 256 MiB
@@ -132,9 +147,7 @@ impl SqliteConfig {
         &self,
         path: &Path,
     ) -> Result<ExistingSqliteRecoveryGuard, SqliteRecoveryError> {
-        if path.parent() != Some(self.home()) {
-            return Err(SqliteRecoveryError::Indeterminate);
-        }
+        self.require_recovery_parent(path)?;
         ExistingSqliteRecoveryGuard::bind(path)
     }
 
@@ -232,17 +245,13 @@ impl ExistingSqliteRecoveryGuard {
     }
 
     fn revalidate_for(&self, config: &SqliteConfig) -> Result<(), SqliteRecoveryError> {
-        if self.inner.database_path.parent() != Some(config.home()) {
-            return Err(SqliteRecoveryError::Indeterminate);
-        }
+        config.require_recovery_parent(&self.inner.database_path)?;
         self.revalidate()
     }
 
     #[cfg(any(unix, windows))]
     fn revalidate_metadata_for(&self, config: &SqliteConfig) -> Result<(), SqliteRecoveryError> {
-        if self.inner.database_path.parent() != Some(config.home()) {
-            return Err(SqliteRecoveryError::Indeterminate);
-        }
+        config.require_recovery_parent(&self.inner.database_path)?;
         self.revalidate_metadata()
     }
 

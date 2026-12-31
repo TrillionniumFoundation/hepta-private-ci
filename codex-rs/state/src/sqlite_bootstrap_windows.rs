@@ -130,14 +130,14 @@ impl SqliteConfig {
         let _creation = BOOTSTRAP_CREATION
             .lock()
             .map_err(|_| SqliteRecoveryError::Indeterminate)?;
-        if path.parent() != Some(self.home()) {
+        if let Err(error) = self.require_recovery_parent(path) {
             #[cfg(test)]
             eprintln!(
                 "Windows SQLite bootstrap rejection at {}:{}",
                 file!(),
                 line!()
             );
-            return Err(SqliteRecoveryError::Indeterminate);
+            return Err(error);
         }
         let parent = RetainedObject::bind_parent(self.home())?;
         let security = PrivateSecurity::new(ObjectKind::PrivateFile)?;
@@ -182,14 +182,14 @@ impl SqliteConfig {
     /// Windows FlushFileBuffers rejects read-only handles. No create/truncate,
     /// path fallback, authority transition or ignored error is permitted here.
     pub fn sync_private_recovery_file(&self, path: &Path) -> Result<(), SqliteRecoveryError> {
-        if path.parent() != Some(self.home()) {
+        if let Err(error) = self.require_recovery_parent(path) {
             #[cfg(test)]
             eprintln!(
                 "Windows SQLite bootstrap rejection at {}:{}",
                 file!(),
                 line!()
             );
-            return Err(SqliteRecoveryError::Indeterminate);
+            return Err(error);
         }
         let parent = RetainedObject::bind_parent(self.home())?;
         let file = handles::open_writable_child(&parent.descriptor, name(path)?)
@@ -228,8 +228,8 @@ pub(super) fn write_private(path: &Path, bytes: &[u8]) -> Result<(), SqliteRecov
 
 pub(super) fn sync_directory(path: &Path) -> Result<(), SqliteRecoveryError> {
     let parent = RetainedObject::bind_parent(path)?;
-    let writable =
-        handles::open_parent(path, handles::ParentAccess::Flush).map_err(super::indeterminate)?;
+    let writable = handles::open_parent(&parent.path, handles::ParentAccess::Flush)
+        .map_err(super::indeterminate)?;
     if FileSnapshot::validated(&writable, ObjectKind::PrivateDirectory)? != parent.snapshot {
         #[cfg(test)]
         eprintln!(

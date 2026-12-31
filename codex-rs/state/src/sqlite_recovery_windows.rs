@@ -12,12 +12,15 @@ use super::SqliteRecoveryError;
 use super::content;
 use super::windows_handles as handles;
 use super::windows_security as security;
+use codex_utils_absolute_path::AbsolutePathBuf;
 use std::ffi::OsStr;
 use std::fs::File;
 use std::io;
 use std::os::windows::fs::MetadataExt;
+use std::path::Component;
 use std::path::Path;
 use std::path::PathBuf;
+use std::path::Prefix;
 use std::sync::Arc;
 use windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_REPARSE_POINT;
 use windows_sys::Win32::Storage::FileSystem::FILE_BASIC_INFO;
@@ -111,7 +114,9 @@ impl FileSnapshot {
         let after = HandleMetadata::read(file, kind)?;
         if before != after {
             #[cfg(test)]
-            eprintln!("Windows SQLite handle metadata changed during owner/DACL inspection");
+            eprintln!(
+                "Windows SQLite handle metadata changed during owner/DACL inspection: kind={kind:?}, before={before:?}, after={after:?}"
+            );
             return Err(SqliteRecoveryError::Indeterminate);
         }
         Ok(Self {
@@ -135,13 +140,45 @@ impl FileSnapshot {
     }
 }
 
-pub(super) fn canonical_parent(path: &Path) -> Result<(), SqliteRecoveryError> {
-    if path.canonicalize().map_err(super::indeterminate)? != path {
-        #[cfg(test)]
-        eprintln!("Windows SQLite parent path was not already canonical");
+pub(super) fn canonical_parent(path: &Path) -> Result<PathBuf, SqliteRecoveryError> {
+    let mut components = path.components();
+    let supported_prefix = matches!(
+        components.next(),
+        Some(Component::Prefix(prefix))
+            if matches!(
+                prefix.kind(),
+                Prefix::Disk(_)
+                    | Prefix::UNC(_, _)
+                    | Prefix::VerbatimDisk(_)
+                    | Prefix::VerbatimUNC(_, _)
+            )
+    );
+    if !path.is_absolute()
+        || !supported_prefix
+        || components.any(|part| !matches!(part, Component::RootDir | Component::Normal(_)))
+    {
         return Err(SqliteRecoveryError::Indeterminate);
     }
-    for ancestor in path.ancestors() {
+    let canonical = path.canonicalize().map_err(super::indeterminate)?;
+    let configured =
+        AbsolutePathBuf::from_absolute_path_checked(&canonical).map_err(super::indeterminate)?;
+    // SqliteConfig uses AbsolutePathBuf's ordinary drive/UNC spelling. Accept
+    // that spelling and the verbatim canonical spelling only after both resolve
+    // to the same existing directory. Prefix stripping alone is not identity.
+    if (path != canonical && path != configured.as_path())
+        || configured
+            .as_path()
+            .canonicalize()
+            .map_err(super::indeterminate)?
+            != canonical
+    {
+        #[cfg(test)]
+        eprintln!("Windows SQLite parent path was not an exact canonical namespace spelling");
+        return Err(SqliteRecoveryError::Indeterminate);
+    }
+    // Validate the caller's ancestors as well as the configured spelling; a
+    // junction may not become acceptable merely because its target is private.
+    for ancestor in path.ancestors().chain(configured.as_path().ancestors()) {
         let metadata = std::fs::symlink_metadata(ancestor).map_err(super::indeterminate)?;
         if !metadata.is_dir() || metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
             #[cfg(test)]
@@ -149,7 +186,7 @@ pub(super) fn canonical_parent(path: &Path) -> Result<(), SqliteRecoveryError> {
             return Err(SqliteRecoveryError::Indeterminate);
         }
     }
-    Ok(())
+    Ok(canonical)
 }
 
 #[derive(Debug)]
@@ -164,12 +201,12 @@ pub(super) struct RetainedObject {
 
 impl RetainedObject {
     pub(super) fn bind_parent(path: &Path) -> Result<Self, SqliteRecoveryError> {
-        canonical_parent(path)?;
-        let descriptor = handles::open_parent(path, handles::ParentAccess::Retain)
+        let path = canonical_parent(path)?;
+        let descriptor = handles::open_parent(&path, handles::ParentAccess::Retain)
             .map_err(super::indeterminate)?;
         let snapshot = FileSnapshot::validated(&descriptor, ObjectKind::PrivateDirectory)?;
         let result = Self {
-            path: path.to_path_buf(),
+            path,
             kind: ObjectKind::PrivateDirectory,
             snapshot,
             descriptor,

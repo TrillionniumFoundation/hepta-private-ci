@@ -51,10 +51,8 @@ impl SqliteConfig {
             const MAX_SIDECAR_BYTES: u64 = super::content::MAX_FILE_BYTES;
             const MAX_BUNDLE_BYTES: u64 = super::content::MAX_COPY_BUNDLE_BYTES;
 
-            if target.parent() != Some(self.home())
-                || target == guard.inner.database_path
-                || target.file_name().is_none()
-            {
+            self.require_recovery_parent(target)?;
+            if target == guard.inner.database_path || target.file_name().is_none() {
                 return Err(SqliteRecoveryError::Indeterminate);
             }
             guard.revalidate_for(self)?;

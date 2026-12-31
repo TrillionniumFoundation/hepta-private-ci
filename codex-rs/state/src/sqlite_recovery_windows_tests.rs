@@ -10,6 +10,153 @@ mod support;
 
 use support::Fixture;
 
+#[test]
+fn windows_namespace_spellings_retain_the_same_private_identity() -> anyhow::Result<()> {
+    let fixture = Fixture::new()?;
+    let configured_database = fixture.config.home().join("recovery.sqlite3");
+    assert_ne!(fixture.home, fixture.config.home());
+    assert_eq!(
+        windows_recovery::canonical_parent(&fixture.home)?,
+        fixture.home
+    );
+    assert_eq!(
+        windows_recovery::canonical_parent(fixture.config.home())?,
+        fixture.home
+    );
+    fixture
+        .config
+        .prepare_private_bootstrap_database(&fixture.database)?;
+    fixture
+        .config
+        .prepare_private_bootstrap_database(&configured_database)?;
+    std::fs::write(&fixture.database, b"same retained private identity")?;
+    for path in [&fixture.database, &configured_database] {
+        SqliteConfig::validate_private_recovery_file(path)?;
+        fixture.config.sync_private_recovery_file(path)?;
+    }
+    SqliteConfig::sync_private_recovery_directory(fixture.config.home())?;
+    let canonical = fixture
+        .config
+        .bind_existing_recovery_database(&fixture.database)?;
+    let configured = fixture
+        .config
+        .bind_existing_recovery_database(&configured_database)?;
+    assert_eq!(
+        canonical.inner.database.snapshot,
+        configured.inner.database.snapshot
+    );
+    canonical.revalidate_for(&fixture.config)?;
+    configured.revalidate_for(&fixture.config)?;
+    assert!(
+        OpenOptions::new()
+            .write(true)
+            .open(&configured_database)
+            .is_err()
+    );
+    assert_eq!(
+        std::fs::read(&configured_database)?,
+        b"same retained private identity"
+    );
+    Ok(())
+}
+
+#[test]
+fn windows_configured_copy_target_preserves_canonical_source_and_existing_alias()
+-> anyhow::Result<()> {
+    let fixture = Fixture::new()?;
+    let bytes: Vec<u8> = (0..70_001_usize).map(|index| (index % 251) as u8).collect();
+    fixture.write(&fixture.database, &bytes)?;
+    let configured_database = fixture.config.home().join("recovery.sqlite3");
+    let guard = fixture
+        .config
+        .bind_existing_recovery_database(&fixture.database)?;
+    assert!(
+        fixture
+            .config
+            .materialize_identity_bound_recovery_copy(&guard, &configured_database)
+            .is_err()
+    );
+    assert_eq!(std::fs::read(&fixture.database)?, bytes);
+    guard.verify_inspection_unchanged()?;
+    let target = fixture.config.home().join("candidate.sqlite3");
+    fixture
+        .config
+        .materialize_identity_bound_recovery_copy(&guard, &target)?;
+    assert_eq!(std::fs::read(&target)?, bytes);
+    assert_eq!(std::fs::read(&fixture.database)?, bytes);
+    Ok(())
+}
+
+#[test]
+fn windows_namespace_admission_rejects_other_directories_and_device_paths() -> anyhow::Result<()> {
+    let fixture = Fixture::new()?;
+    let other = Fixture::new()?;
+    other.write(&other.database, b"different private directory")?;
+    let other_configured = other.config.home().join("recovery.sqlite3");
+    for path in [&other.database, &other_configured] {
+        assert_eq!(
+            fixture.config.prepare_private_bootstrap_database(path),
+            Err(SqliteRecoveryError::Indeterminate)
+        );
+        assert!(matches!(
+            fixture.config.bind_existing_recovery_database(path),
+            Err(SqliteRecoveryError::Indeterminate)
+        ));
+    }
+    for path in [
+        std::path::PathBuf::from("relative"),
+        std::path::PathBuf::from(r"C:relative"),
+        std::path::PathBuf::from(r"\\.\C:\"),
+        std::path::PathBuf::from(r"\\?\GLOBALROOT\Device\HarddiskVolume1"),
+        fixture.home.join(".."),
+    ] {
+        assert_eq!(
+            windows_recovery::canonical_parent(&path),
+            Err(SqliteRecoveryError::Indeterminate)
+        );
+    }
+    assert_eq!(
+        std::fs::read(&other.database)?,
+        b"different private directory"
+    );
+    Ok(())
+}
+
+#[test]
+fn windows_configured_namespace_does_not_hide_a_junction() -> anyhow::Result<()> {
+    let fixture = Fixture::new()?;
+    let destination = fixture.home.join("destination");
+    SqliteConfig::prepare_private_recovery_directory(&destination)?;
+    let destination_database = destination.join("original.sqlite3");
+    fixture.write(
+        &destination_database,
+        b"junction destination remains unchanged",
+    )?;
+    let junction = fixture.home.join("junction");
+    support::junction(&junction, &destination)?;
+    let configured_junction = fixture.config.home().join("junction");
+    let config = SqliteConfig::new_for_testing(configured_junction.as_path().abs());
+    assert_eq!(
+        windows_recovery::canonical_parent(&configured_junction),
+        Err(SqliteRecoveryError::Indeterminate)
+    );
+    assert_eq!(
+        config.prepare_private_bootstrap_database(&configured_junction.join("new.sqlite3")),
+        Err(SqliteRecoveryError::Indeterminate)
+    );
+    assert!(matches!(
+        config.bind_existing_recovery_database(&configured_junction.join("original.sqlite3")),
+        Err(SqliteRecoveryError::Indeterminate)
+    ));
+    assert!(!destination.join("new.sqlite3").try_exists()?);
+    assert_eq!(
+        std::fs::read(&destination_database)?,
+        b"junction destination remains unchanged"
+    );
+    std::fs::remove_dir(&junction)?;
+    Ok(())
+}
+
 #[tokio::test]
 async fn windows_cold_image_is_read_only_and_reconnects_to_the_same_copy() -> anyhow::Result<()> {
     let fixture = Fixture::new()?;
