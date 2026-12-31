@@ -1,0 +1,122 @@
+{
+  "schema": "pft.same-new-basis-dyadic-actual-protocol.v1",
+  "sources": [
+    {
+      "root": "original",
+      "name": "decentral_bridge/references/typed/canonical_wire.py",
+      "bytes": 11055,
+      "sha256": "43fc87df4e3252a18de582a96751dd09fc5f9484ad9c16f2e9d8eb25b9d61212"
+    },
+    {
+      "root": "original",
+      "name": "decentral_bridge/references/typed/contexts.py",
+      "bytes": 6129,
+      "sha256": "6f8dca899ce896f247f25210af1ddb4c96495f53ad6ef7bd5a25d41f472a1a1e"
+    },
+    {
+      "root": "original",
+      "name": "decentral_bridge/references/typed/data_axis.py",
+      "bytes": 8541,
+      "sha256": "7776e2c5a682b338e29efe1d2d28e345392cc09843766c4a8093253d2d6034d7"
+    },
+    {
+      "root": "original",
+      "name": "decentral_bridge/references/typed/exact_reference.py",
+      "bytes": 4870,
+      "sha256": "6e5bd12e6042d54a661d0dcf115ba7babe8052e767aa88947f823ddc53071092"
+    },
+    {
+      "root": "original",
+      "name": "decentral_bridge/references/typed/limits_work.py",
+      "bytes": 4354,
+      "sha256": "ccea18574e132f1418f68b55249a4d2167af45d43a8e0b42c8f122259824e9b1"
+    },
+    {
+      "root": "original",
+      "name": "decentral_bridge/references/typed/parameter_axis.py",
+      "bytes": 11334,
+      "sha256": "02fb1ed3cb145ecd80386fe5b93d5739a667f17fccb4073a8046e513e56dd6b6"
+    },
+    {
+      "root": "original",
+      "name": "decentral_bridge/references/typed/records.py",
+      "bytes": 2396,
+      "sha256": "bb3dd92e416c5d4ecf6635b550a7110effc831eb98aaa4b535801f3e0751b753"
+    },
+    {
+      "root": "original",
+      "name": "decentral_bridge/source_gram_v2/source_gram.py",
+      "bytes": 8822,
+      "sha256": "7157f2052604fa3fbe2a4be6941b3e59d5b55c23e20563769c8d2393ba3a5ef3"
+    },
+    {
+      "root": "new",
+      "name": "dyadic_gram.py",
+      "bytes": 10411,
+      "sha256": "c0b6e712efb824ba2efabee391d24992192ceae4ed2f27e3f2657fdf35da0a13"
+    },
+    {
+      "root": "new",
+      "name": "check_actual_records_v3.py",
+      "bytes": 10081,
+      "sha256": "d7c6b69d63deb2c225eadac7654ea8942bd7c42b3394508a8f820b27efc8bfe3"
+    }
+  ],
+  "parents": {
+    "configured_parent": {
+      "projected_raw.private.npz": {
+        "bytes": 8396,
+        "sha256": "c024c3b2ebdd8009401fcbabc53c5c82a38127fbbf5e01943beca7bbeab2a8b1"
+      },
+      "context.private.json": {
+        "bytes": 14275,
+        "sha256": "8e4a27b9a5b82df8df720e50a7da6245fc25fa266a8abe10bae822e5e7519f05"
+      },
+      "stat.private.json": {
+        "bytes": 105563,
+        "sha256": "6192842094c7d8312b5b6ff1e1be8e602bc3e1301b24f0e0f5edb8b3de72b872"
+      }
+    },
+    "latest_retained": {
+      "projected_raw.private.npz": {
+        "bytes": 8396,
+        "sha256": "000b843cf630e44b58651d19d1b7c6037f95065a6ffe9b58fc328215c591517f"
+      },
+      "context.private.json": {
+        "bytes": 14275,
+        "sha256": "d93fc48c67642af68715f541a3030c97f620574bd3c2407446f2ecd636333e86"
+      },
+      "stat.private.json": {
+        "bytes": 105615,
+        "sha256": "81c8389f48fb73ffa8a5f5af9286c31da3ba45004383c35650e13cb526155ddb"
+      }
+    }
+  },
+  "input_directory": "decentral_bridge/new_basis_typed_v3_retry1/actual_run",
+  "python_version": "3.12.16",
+  "numpy_version": "2.3.5",
+  "typed_limits": {
+    "MAX_DIM": 32,
+    "MAX_PARTS": 16,
+    "MAX_AXIS": 512,
+    "MAX_BITS": 4096,
+    "MAX_BYTES": 2097152,
+    "MAX_ARITHMETIC": 1000000,
+    "MAX_HASH_BYTES": 33554432,
+    "MAX_VALIDATIONS": 2000000
+  },
+  "resources": {
+    "cpu_seconds": [
+      30,
+      31
+    ],
+    "wall_seconds": 60,
+    "address_space_bytes": 2147483648,
+    "file_size_bytes": 8388608,
+    "threads": 1
+  },
+  "paired_decode_repetitions_per_parent": 3,
+  "exact_same_stat_wire_required": true,
+  "new_model_calls": 0,
+  "fallback_reason": "Normal private Colab original request unresolved; new CPU600 runtime release not yet installed or live-qualified. Bounded local arithmetic-only comparison uses already captured features."
+}

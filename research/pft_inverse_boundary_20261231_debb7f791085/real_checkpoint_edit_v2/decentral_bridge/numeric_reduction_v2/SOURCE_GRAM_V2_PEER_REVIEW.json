@@ -1,0 +1,63 @@
+{
+  "schema": "pft.source-gram-v2-independent-static-review.v1",
+  "review_method": "Read source_gram.py and its canonical/context/work/data helpers, frozen checker source, exact-check report, and actual two-parent report; no repeated numerical or model execution.",
+  "reviewed_source": {
+    "name": "source_gram_v2/source_gram.py",
+    "bytes": 8822,
+    "sha256": "7157f2052604fa3fbe2a4be6941b3e59d5b55c23e20563769c8d2393ba3a5ef3"
+  },
+  "reviewed_historical_checker": {
+    "name": "source_gram_v2/check_actual_records.py",
+    "bytes": 8480,
+    "sha256": "c4325d7097326bbc988d6dd9cdeba302cf53e288d537dad59edce018a9d913f4"
+  },
+  "mathematical_finding": "The augmented Gram is PSD because exact reconstruction from source-bound A,r and nonnegative diagonal weights yields sum_i w_i*(a_i^T z+r_i t)^2 for all z,t.",
+  "false_accept_path_found": false,
+  "gates_confirmed": [
+    "exact type, shape, Fraction and bit-cap validation",
+    "canonical wire and pre-admitted digest",
+    "complete raw A/r/diagonal Omega identity",
+    "exact equality of every normal statistic field after source reconstruction",
+    "complete unique contribution roster and complete ordered raw blocks",
+    "common prior added once",
+    "new output family; unchanged generic V1 and all frozen limits"
+  ],
+  "finding": {
+    "id": "SG-READ-01",
+    "category": "artifact consumption consistency",
+    "severity": "low",
+    "location": "historical check_actual_records.py: run, np.load(npz_path)",
+    "observation": "The checker hashes bytes held in raw but parses the NPZ from a second path read.",
+    "correction": "A separately frozen successor should parse io.BytesIO(raw['projected_raw.private.npz']); preserve the original checker/manifest/result identity.",
+    "consequence": "No wrong numerical acceptance demonstrated: the later exact raw digest binds decoded values to the pinned context. The consumed artifact byte identity nonetheless relies on a second read."
+  },
+  "scope_limits": [
+    "Caller must independently admit context and physical source relations.",
+    "Actual two-record Source Gram checks bind old basis, not numerical-reprojection v2.",
+    "No q224 full Typed solve, all 840 records, physical network workers, F32 edit acceptance or independent heldout.",
+    "Prior validation still uses generic PSD and can encounter the original finite budget for a nontrivial prior."
+  ],
+  "reported_evidence": {
+    "existing_exact_checks": 20,
+    "existing_actual_parents": 2,
+    "existing_actual_status": "PASSED_SOURCE_VERIFICATION_WIRE_AND_AGGREGATION",
+    "existing_v1_denominator_bits": [
+      4122,
+      4136
+    ],
+    "existing_v2_denominator_bits": [
+      184,
+      188
+    ],
+    "existing_v2_numerator_bits": [
+      160,
+      164
+    ],
+    "existing_total_wall_seconds": 3.1737790080005652,
+    "existing_total_cpu_seconds": 2.8037490629999997
+  },
+  "this_reviewer_additional_scientific_runs": 0,
+  "this_reviewer_new_model_calls": 0,
+  "reviewed_code_modified": false
+}
+

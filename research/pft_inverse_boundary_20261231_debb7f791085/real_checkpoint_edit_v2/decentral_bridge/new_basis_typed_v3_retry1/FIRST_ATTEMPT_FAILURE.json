@@ -1,0 +1,43 @@
+{
+  "complete_partial_artifacts": {
+    "configured_parent.context.private.json": {
+      "bytes": 14275,
+      "sha256": "8e4a27b9a5b82df8df720e50a7da6245fc25fa266a8abe10bae822e5e7519f05"
+    },
+    "configured_parent.projected_raw.private.npz": {
+      "bytes": 8396,
+      "sha256": "c024c3b2ebdd8009401fcbabc53c5c82a38127fbbf5e01943beca7bbeab2a8b1"
+    }
+  },
+  "complete_result_available": false,
+  "complete_trace_available": false,
+  "confirmed_closed_typed_records": 0,
+  "entry_source_bytes": 33205,
+  "entry_source_sha256": "00214599edd3a56a1cd8a4934682d4f019b9cc48587ac05c0370db732ee0540b",
+  "exit_code": 1,
+  "missing_telemetry_reason": "Final report and trace were not persisted; timing or completed-stage counts are not reconstructed.",
+  "observed_controller_wall_seconds": 5.859281933,
+  "observed_error": {
+    "errno": 28,
+    "final_failure_location": "write_new TRACE.private.json",
+    "message": "No space left on device",
+    "type": "OSError"
+  },
+  "process_cpu_seconds": null,
+  "recovery": {
+    "mathematics_and_resource_limits_unchanged": true,
+    "science_source_unchanged": true,
+    "separate_output_filesystem": true,
+    "successful_result_sha256": "c0790564201a93329fe2f0c9094452dcc18fd9c8282ed8611df54d92ac6f676f"
+  },
+  "retained_as_separate_failed_attempt": true,
+  "schema": "pft.new-basis-typed-first-attempt-public-failure.v1",
+  "source_manifest_sha256": "487be3c44b87850e88593fa73112d20fb1b8053a911429ed7a7a5e28da5f0574",
+  "stage_costs": null,
+  "status": "FAILED_ARTIFACT_PERSISTENCE",
+  "zero_byte_files": [
+    "configured_parent.stat.private.json",
+    "latest_retained.projected_raw.private.npz",
+    "TRACE.private.json"
+  ]
+}

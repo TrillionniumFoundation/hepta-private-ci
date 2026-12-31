@@ -1,0 +1,357 @@
+{
+  "schema": "pft.actual-feature-reduction-reprojection-result.v2",
+  "status": "COMPLETED_BOUNDED_NUMERICAL_DIAGNOSTIC",
+  "scope": "Two fixed actual parent feature sets; retained-rank protected-basis repair and independent full-nullspace soft-L2 comparison; no model, Typed, or distributed execution",
+  "parents": {
+    "configured_parent": {
+      "status": "NUMERICAL_DIAGNOSTIC_COMPLETED",
+      "reduction": {
+        "implementation": "two-complement-reprojections-then-thin-QR.v2",
+        "reprojection_passes": 2,
+        "original_protection_rank_and_reduced_width_preserved": true,
+        "raw_retained_basis_K_overlap_max_abs": 4.203861213667587e-06,
+        "raw_retained_basis_QK_overlap_max_abs": 5.634314716142978e-08,
+        "reprojection_pass_records": [
+          {
+            "pass": 1,
+            "K_overlap_max_abs": 2.398081733190338e-14,
+            "QK_overlap_max_abs": 2.498001805406602e-16
+          },
+          {
+            "pass": 2,
+            "K_overlap_max_abs": 2.042810365310288e-14,
+            "QK_overlap_max_abs": 1.2836953722228372e-16
+          }
+        ],
+        "QR_R_smallest_singular": 0.999999999999987,
+        "QR_R_largest_singular": 1.0000000000000004,
+        "QR_R_rank_guard_threshold": 2.0000000000000004e-12,
+        "orthonormal_basis_QK_overlap_max_abs": 1.6653345369377348e-16,
+        "orthonormal_basis_orthogonality_max_abs": 1.3322676295501878e-15,
+        "basis_QK_overlap_max_abs": 1.6653345369377348e-16,
+        "exact_real_arithmetic_claim": false,
+        "original_shape": {
+          "H": [
+            768,
+            224
+          ],
+          "K": [
+            768,
+            112
+          ]
+        },
+        "numerical_protection_rank": 112,
+        "numerical_reduced_width": 224,
+        "protection_rank_threshold": 7.756308275069566e-10,
+        "feature_rank_threshold": 1.057973049223804e-12,
+        "largest_discarded_protection_singular": 0.0,
+        "largest_discarded_feature_singular": 0.0,
+        "projection_feature_residual_frobenius": 1.0563388419305315e-12,
+        "basis_protection_max_abs": 2.0650148258027912e-14,
+        "offset_protection_max_abs": 0.0,
+        "prior_outside_retained_feature_span_norm": 0.0,
+        "orthogonal_projected_prior_error": 0.0,
+        "global_weight_sum": 0.9999999999999997,
+        "direct_zero_rank_solution": false,
+        "physical_model_calls": 0,
+        "deployment_accepted": false
+      },
+      "independent_protection_rank": 112,
+      "independent_nullity": 656,
+      "independent_augmented_rank": 656,
+      "rank_decisions_agree": true,
+      "comparison": {
+        "physical_delta_max_abs_difference": 1.7804835839192734e-15,
+        "physical_delta_l2_difference": 7.911782831326674e-15,
+        "physical_delta_true_relative_l2_difference": 3.8296610422986374e-11,
+        "reduced_physical_objective": 0.14314160666514894,
+        "full_nullspace_physical_objective": 0.14314160666514894,
+        "objective_abs_difference": 0.0,
+        "zero_delta_objective": 0.14314162800535435,
+        "reduced_original_projected_gradient_max_abs": 2.6419838539126772e-15,
+        "full_original_projected_gradient_max_abs": 7.177418381854039e-16,
+        "reduced_normal_residual_max_abs": 2.0328790734103208e-20,
+        "reduced_protection_max_abs": 1.938011383317839e-18,
+        "full_protection_max_abs": 2.019326546254252e-18,
+        "full_null_basis_protection_max_abs": 2.4091839634365897e-14,
+        "full_null_basis_orthogonality_max_abs": 2.55351295663786e-15,
+        "reduced_delta_l2": 0.00020659224782535184,
+        "full_delta_l2": 0.00020659224782404938,
+        "weighted_equality_residual_rms": 0.5350543623314747,
+        "original_ideal_vs_frozen_actual_logit_max_abs": 1.9908783985833622e-06,
+        "stored_global_weight_sum": 0.9999999999999997
+      },
+      "cost": {
+        "reduced": {
+          "wall_seconds": 0.13002881400097976,
+          "cpu_seconds": 0.13200451000000002
+        },
+        "full_nullspace_augmented_lstsq": {
+          "wall_seconds": 0.2031108100018173,
+          "cpu_seconds": 0.19998438200000002
+        }
+      },
+      "strict_margin_acceptance": false,
+      "F32_model_acceptance_checked": false,
+      "deployment_accepted": false,
+      "physical_distributed_workers": 0,
+      "same_five_source_array_identities": true,
+      "historical_comparison": {
+        "basis_K_overlap_max_abs": 4.203861213667587e-06,
+        "delta_K_overlap_max_abs": 2.8636529521915317e-11,
+        "delta_l2_difference": 2.1792284471705236e-06,
+        "delta_true_relative_l2_difference": 0.010548452181160885,
+        "original_projected_gradient_max_abs": 3.6108342031313264e-07
+      },
+      "typed_operations": 0
+    },
+    "latest_retained": {
+      "status": "NUMERICAL_DIAGNOSTIC_COMPLETED",
+      "reduction": {
+        "implementation": "two-complement-reprojections-then-thin-QR.v2",
+        "reprojection_passes": 2,
+        "original_protection_rank_and_reduced_width_preserved": true,
+        "raw_retained_basis_K_overlap_max_abs": 3.0074659557463926e-06,
+        "raw_retained_basis_QK_overlap_max_abs": 4.032239173837966e-08,
+        "reprojection_pass_records": [
+          {
+            "pass": 1,
+            "K_overlap_max_abs": 2.5757174171303632e-14,
+            "QK_overlap_max_abs": 2.0816681711721685e-16
+          },
+          {
+            "pass": 2,
+            "K_overlap_max_abs": 2.930988785010413e-14,
+            "QK_overlap_max_abs": 1.249000902703301e-16
+          }
+        ],
+        "QR_R_smallest_singular": 0.9999999999999933,
+        "QR_R_largest_singular": 1.0000000000000002,
+        "QR_R_rank_guard_threshold": 2.0000000000000004e-12,
+        "orthonormal_basis_QK_overlap_max_abs": 1.48318857196017e-16,
+        "orthonormal_basis_orthogonality_max_abs": 1.5543122344752192e-15,
+        "basis_QK_overlap_max_abs": 1.48318857196017e-16,
+        "exact_real_arithmetic_claim": false,
+        "original_shape": {
+          "H": [
+            768,
+            224
+          ],
+          "K": [
+            768,
+            112
+          ]
+        },
+        "numerical_protection_rank": 112,
+        "numerical_reduced_width": 224,
+        "protection_rank_threshold": 7.75636595077536e-10,
+        "feature_rank_threshold": 1.057975122015308e-12,
+        "largest_discarded_protection_singular": 0.0,
+        "largest_discarded_feature_singular": 0.0,
+        "projection_feature_residual_frobenius": 1.0306868720875218e-12,
+        "basis_protection_max_abs": 3.019806626980426e-14,
+        "offset_protection_max_abs": 0.0,
+        "prior_outside_retained_feature_span_norm": 0.0,
+        "orthogonal_projected_prior_error": 0.0,
+        "global_weight_sum": 0.9999999999999997,
+        "direct_zero_rank_solution": false,
+        "physical_model_calls": 0,
+        "deployment_accepted": false
+      },
+      "independent_protection_rank": 112,
+      "independent_nullity": 656,
+      "independent_augmented_rank": 656,
+      "rank_decisions_agree": true,
+      "comparison": {
+        "physical_delta_max_abs_difference": 2.9490553201489897e-15,
+        "physical_delta_l2_difference": 1.033839422762179e-14,
+        "physical_delta_true_relative_l2_difference": 5.021601901560825e-11,
+        "reduced_physical_objective": 0.14208807265791865,
+        "full_nullspace_physical_objective": 0.14208807265791865,
+        "objective_abs_difference": 0.0,
+        "zero_delta_objective": 0.14208809385090562,
+        "reduced_original_projected_gradient_max_abs": 2.1588633658531364e-15,
+        "full_original_projected_gradient_max_abs": 6.626643678231403e-16,
+        "reduced_normal_residual_max_abs": 1.0164395367051604e-20,
+        "reduced_protection_max_abs": 1.802486111757151e-18,
+        "full_protection_max_abs": 1.6805133673525319e-18,
+        "full_null_basis_protection_max_abs": 1.7319479184152442e-14,
+        "full_null_basis_orthogonality_max_abs": 2.3314683517128287e-15,
+        "reduced_delta_l2": 0.00020587841151578902,
+        "full_delta_l2": 0.00020587841151661958,
+        "weighted_equality_residual_rms": 0.5330817038033823,
+        "original_ideal_vs_frozen_actual_logit_max_abs": 1.9885209416869998e-06,
+        "stored_global_weight_sum": 0.9999999999999997
+      },
+      "cost": {
+        "reduced": {
+          "wall_seconds": 0.09731173999898601,
+          "cpu_seconds": 0.09999851999999998
+        },
+        "full_nullspace_augmented_lstsq": {
+          "wall_seconds": 0.16143701399778365,
+          "cpu_seconds": 0.15923420300000002
+        }
+      },
+      "strict_margin_acceptance": false,
+      "F32_model_acceptance_checked": false,
+      "deployment_accepted": false,
+      "physical_distributed_workers": 0,
+      "same_five_source_array_identities": true,
+      "historical_comparison": {
+        "basis_K_overlap_max_abs": 3.0074659557463926e-06,
+        "delta_K_overlap_max_abs": 1.73086724532083e-11,
+        "delta_l2_difference": 1.6833180823630504e-06,
+        "delta_true_relative_l2_difference": 0.00817627292712604,
+        "original_projected_gradient_max_abs": 2.5008594260193675e-07
+      },
+      "typed_operations": 0
+    }
+  },
+  "protocol": {
+    "schema": "pft.actual-feature-reduction-reprojection-numeric.v2",
+    "parents": [
+      "configured_parent",
+      "latest_retained"
+    ],
+    "dimensions": {
+      "physical": 768,
+      "training_rows": 32,
+      "choices": 7,
+      "observations": 224,
+      "protection_rows": 16,
+      "protection_columns": 112
+    },
+    "target_rule": "Copy frozen actual FP32 logits as F64; only the true class is raised to max(its old value, maximum competitor + 0.01).",
+    "target_reference": "Frozen actual full-forward logits; no new Torch head replay.",
+    "residual_rule": "target minus ideal F64 (base + B @ A) parent logit, including frozen base bias",
+    "objective": "0.5 * sum_i w_i * (H.T @ delta - r)_i**2 + 0.5 * ||delta||_2**2, K.T @ delta = 0",
+    "regularizer": 1.0,
+    "physical_prior": "zero",
+    "global_weights": "224 individually stored F64 values from float(1.0 / 224); no local renormalization",
+    "rank_atol": 1e-12,
+    "rank_rtol": 1e-12,
+    "independent_comparison": "Full null basis from SVD(K.T), then augmented least squares without reduced Gram or reduced coordinates",
+    "resources": {
+      "cpu_soft_seconds": 30,
+      "cpu_hard_seconds": 31,
+      "wall_seconds": 60,
+      "address_space_bytes": 2147483648,
+      "file_size_bytes": 8388608,
+      "threads": 1
+    },
+    "new_model_loads": 0,
+    "new_model_forwards": 0,
+    "training_steps": 0,
+    "physical_distributed_workers": 0,
+    "strict_margin_acceptance": false,
+    "deployment_accepted": false,
+    "all_840_records_executed": false,
+    "terminal": {
+      "bytes": 61947,
+      "sha256": "3c270700a5d33253a0e73667903158cec51cea0d390ab69e3d238dc71faf356d"
+    },
+    "frozen_cloud_protocol": {
+      "bytes": 3342,
+      "sha256": "7f8e9cc3c615cf63086088a2b1a9fc9b780e6fc0e64c94757fc703d931c7d567"
+    },
+    "artifacts": {
+      "configured_parent.features.private.npz": {
+        "bytes": 2209173,
+        "sha256": "71a79fd8f8c56c5127c59f29964d8c4275e49453319a107669e860e32fc859a2"
+      },
+      "latest_retained.features.private.npz": {
+        "bytes": 2209187,
+        "sha256": "a0a8155f6782415d4b25e9e5ebb84b360d63600be843330af080897a46c17080"
+      },
+      "head_weights.private.npz": {
+        "bytes": 506815,
+        "sha256": "b953dcddc847f4d3e8ac6f8e78e02ce6b9cd91c46a3b7498324a83369c808a73"
+      }
+    },
+    "repair": "Keep original rank/width; project retained U twice against QK, then thin QR; fail on rank loss, never drop directions.",
+    "comparisons": "Original frozen v1 result and an independent full-nullspace augmented least-squares solution",
+    "historical_result": {
+      "bytes": 17035,
+      "sha256": "c5ecd29c3142af4c8fb5c4ddad1007bcfe1356a446f51bcd6eb83c8e4705c439"
+    },
+    "source_array_reference": {
+      "bytes": 28023,
+      "sha256": "9811796571abdd7b444f6f09d03cfe444daa246e50d58d3948ef7ee2c250f4a7",
+      "provenance": "New post-reset bounded rebuild; all six projected/context/stat artifacts match historical complete SHA. Original full historical trace was not recovered."
+    },
+    "typed_operations": 0,
+    "numeric_acceptance_scope": "No model acceptance threshold is introduced; preserve rank and data identities, report finite numerical measurements."
+  },
+  "torch_imported": false,
+  "physical_model_calls": 0,
+  "physical_distributed_workers": 0,
+  "strict_margin_acceptance": false,
+  "deployment_accepted": false,
+  "actual_resource_limits": {
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "RLIMIT_AS": [
+      2147483648,
+      2147483648
+    ],
+    "RLIMIT_FSIZE": [
+      8388608,
+      8388608
+    ],
+    "RLIMIT_CORE": [
+      0,
+      0
+    ]
+  },
+  "cpu_affinity_count": 1,
+  "source_manifest_sha256": "b1cd3b0a65e77f86a73f1c58c82a1eed5474eb09cb67927332a5a2ecd19075c2",
+  "executed_source_sha256": "0279694fe6f075df443a626957363ed5027d59185f20bfd5f367d86a294a1b75",
+  "protocol_sha256": "cba7d7ab5636dd910caff4805e9de7b85320c0184b871cdedae1bb4a9fd974de",
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "threadpoolctl": "3.6.0"
+  },
+  "numeric_thread_pools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "prefix": "libscipy_openblas",
+      "version": "0.3.30",
+      "num_threads": 1
+    }
+  ],
+  "input_admission": {
+    "terminal_sha256": "3c270700a5d33253a0e73667903158cec51cea0d390ab69e3d238dc71faf356d",
+    "three_npz_bytes_and_sha256_verified": true,
+    "original_4_and_6_tensor_masks_verified": true,
+    "terminal_bindings_equal_npz_bindings": true,
+    "training_labels_bound_to_raw_input": true,
+    "protection_and_development_labels_absent": true,
+    "prior_full_model_loads": 2,
+    "prior_full_forwards": 98,
+    "new_full_model_loads": 0,
+    "new_full_forwards": 0,
+    "independent_evaluation_qualified": false
+  },
+  "historical_comparison": {
+    "result_sha256": "c5ecd29c3142af4c8fb5c4ddad1007bcfe1356a446f51bcd6eb83c8e4705c439",
+    "source_array_reference_sha256": "9811796571abdd7b444f6f09d03cfe444daa246e50d58d3948ef7ee2c250f4a7",
+    "source_array_reference_provenance": "New post-reset bounded rebuild; all six projected/context/stat artifacts match historical complete SHA. Original full historical trace was not recovered.",
+    "original_thresholds_preserved": true,
+    "historical_relative_field_uses_unit_floor": true,
+    "correct_relative_definition": "norm(delta - full_delta) / norm(full_delta), with nonzero denominator"
+  },
+  "typed_operations": 0,
+  "cost": {
+    "entry_to_result_wall_seconds": 1.6313288109995483,
+    "entry_to_result_cpu_seconds": 1.5540220489999998,
+    "process_cpu_user_seconds": 1.4261840000000001,
+    "process_cpu_system_seconds": 0.34968699999999997,
+    "peak_rss_bytes": 77856768,
+    "scope": "New process entry through result construction, including numeric imports and comparisons; excludes final serialization/write and controller overhead"
+  }
+}

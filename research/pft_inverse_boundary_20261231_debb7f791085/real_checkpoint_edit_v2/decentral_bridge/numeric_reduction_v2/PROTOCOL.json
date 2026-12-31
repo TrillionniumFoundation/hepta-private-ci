@@ -1,0 +1,75 @@
+{
+  "all_840_records_executed": false,
+  "artifacts": {
+    "configured_parent.features.private.npz": {
+      "bytes": 2209173,
+      "sha256": "71a79fd8f8c56c5127c59f29964d8c4275e49453319a107669e860e32fc859a2"
+    },
+    "head_weights.private.npz": {
+      "bytes": 506815,
+      "sha256": "b953dcddc847f4d3e8ac6f8e78e02ce6b9cd91c46a3b7498324a83369c808a73"
+    },
+    "latest_retained.features.private.npz": {
+      "bytes": 2209187,
+      "sha256": "a0a8155f6782415d4b25e9e5ebb84b360d63600be843330af080897a46c17080"
+    }
+  },
+  "comparisons": "Original frozen v1 result and an independent full-nullspace augmented least-squares solution",
+  "deployment_accepted": false,
+  "dimensions": {
+    "choices": 7,
+    "observations": 224,
+    "physical": 768,
+    "protection_columns": 112,
+    "protection_rows": 16,
+    "training_rows": 32
+  },
+  "frozen_cloud_protocol": {
+    "bytes": 3342,
+    "sha256": "7f8e9cc3c615cf63086088a2b1a9fc9b780e6fc0e64c94757fc703d931c7d567"
+  },
+  "global_weights": "224 individually stored F64 values from float(1.0 / 224); no local renormalization",
+  "historical_result": {
+    "bytes": 17035,
+    "sha256": "c5ecd29c3142af4c8fb5c4ddad1007bcfe1356a446f51bcd6eb83c8e4705c439"
+  },
+  "independent_comparison": "Full null basis from SVD(K.T), then augmented least squares without reduced Gram or reduced coordinates",
+  "new_model_forwards": 0,
+  "new_model_loads": 0,
+  "numeric_acceptance_scope": "No model acceptance threshold is introduced; preserve rank and data identities, report finite numerical measurements.",
+  "objective": "0.5 * sum_i w_i * (H.T @ delta - r)_i**2 + 0.5 * ||delta||_2**2, K.T @ delta = 0",
+  "parents": [
+    "configured_parent",
+    "latest_retained"
+  ],
+  "physical_distributed_workers": 0,
+  "physical_prior": "zero",
+  "rank_atol": 1e-12,
+  "rank_rtol": 1e-12,
+  "regularizer": 1.0,
+  "repair": "Keep original rank/width; project retained U twice against QK, then thin QR; fail on rank loss, never drop directions.",
+  "residual_rule": "target minus ideal F64 (base + B @ A) parent logit, including frozen base bias",
+  "resources": {
+    "address_space_bytes": 2147483648,
+    "cpu_hard_seconds": 31,
+    "cpu_soft_seconds": 30,
+    "file_size_bytes": 8388608,
+    "threads": 1,
+    "wall_seconds": 60
+  },
+  "schema": "pft.actual-feature-reduction-reprojection-numeric.v2",
+  "source_array_reference": {
+    "bytes": 28023,
+    "provenance": "New post-reset bounded rebuild; all six projected/context/stat artifacts match historical complete SHA. Original full historical trace was not recovered.",
+    "sha256": "9811796571abdd7b444f6f09d03cfe444daa246e50d58d3948ef7ee2c250f4a7"
+  },
+  "strict_margin_acceptance": false,
+  "target_reference": "Frozen actual full-forward logits; no new Torch head replay.",
+  "target_rule": "Copy frozen actual FP32 logits as F64; only the true class is raised to max(its old value, maximum competitor + 0.01).",
+  "terminal": {
+    "bytes": 61947,
+    "sha256": "3c270700a5d33253a0e73667903158cec51cea0d390ab69e3d238dc71faf356d"
+  },
+  "training_steps": 0,
+  "typed_operations": 0
+}

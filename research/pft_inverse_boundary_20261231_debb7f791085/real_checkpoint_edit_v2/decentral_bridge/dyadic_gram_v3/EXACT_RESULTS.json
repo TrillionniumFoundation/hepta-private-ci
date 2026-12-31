@@ -1,0 +1,271 @@
+{
+  "schema": "pft.dyadic-gram-v3-exact-checks.v1",
+  "checks": [
+    {
+      "case": "first_exact_original_V1_and_V2_equality",
+      "passed": true
+    },
+    {
+      "case": "second_exact_original_V1_and_V2_equality",
+      "passed": true
+    },
+    {
+      "case": "non_diagonal_nonzero_prior_added_once",
+      "passed": true
+    },
+    {
+      "case": "false_normal",
+      "passed": true,
+      "rejection": "data statistic does not match dyadic raw source"
+    },
+    {
+      "case": "false_vector",
+      "passed": true,
+      "rejection": "data statistic does not match dyadic raw source"
+    },
+    {
+      "case": "false_constant",
+      "passed": true,
+      "rejection": "data statistic does not match dyadic raw source"
+    },
+    {
+      "case": "negative_weight",
+      "passed": true,
+      "rejection": "negative diagonal source weight"
+    },
+    {
+      "case": "changed_raw_source",
+      "passed": true,
+      "rejection": "data source binding"
+    },
+    {
+      "case": "foreign_context",
+      "passed": true,
+      "rejection": "data context/axis mismatch"
+    },
+    {
+      "case": "boolean_sample_count",
+      "passed": true,
+      "rejection": "sample coverage"
+    },
+    {
+      "case": "non_fraction_constant",
+      "passed": true,
+      "rejection": "exact Fraction required"
+    },
+    {
+      "case": "missing_shard",
+      "passed": true,
+      "rejection": "complete contribution tuple required"
+    },
+    {
+      "case": "duplicate_shard",
+      "passed": true,
+      "rejection": "duplicate contribution"
+    },
+    {
+      "case": "wrong_wire_digest",
+      "passed": true,
+      "rejection": "admitted statistic identity"
+    },
+    {
+      "case": "self_consistent_forged_wire",
+      "passed": true,
+      "rejection": "data statistic does not match dyadic raw source"
+    },
+    {
+      "case": "noncanonical_wire",
+      "passed": true,
+      "rejection": "noncanonical wire spelling"
+    },
+    {
+      "case": "over_cap_input",
+      "passed": true,
+      "rejection": "canonical rational bit cap"
+    },
+    {
+      "case": "non_dyadic_source",
+      "passed": true,
+      "rejection": "dyadic source denominator required"
+    },
+    {
+      "case": "common_denominator_over_cap",
+      "passed": true,
+      "rejection": "dyadic common Gram denominator bit cap"
+    },
+    {
+      "case": "lifted_integer_over_cap",
+      "passed": true,
+      "rejection": "dyadic lifted integer bit cap"
+    },
+    {
+      "case": "majorant_over_cap",
+      "passed": true,
+      "rejection": "canonical rational bit cap"
+    },
+    {
+      "case": "zero_row_with_4096_bit_weight",
+      "passed": true
+    },
+    {
+      "case": "signed_cross_terms_and_zero_weight",
+      "passed": true
+    },
+    {
+      "case": "integer_reservation_over_arithmetic_budget",
+      "passed": true,
+      "rejection": "arithmetic budget"
+    }
+  ],
+  "traces": {
+    "first": {
+      "operation": "make_dyadic_stat_v3",
+      "status": "completed",
+      "counts": {
+        "validation_checks": 178,
+        "context_validations_attempted": 1,
+        "multiply_attempted": 3,
+        "multiply_completed": 3,
+        "divide_attempted": 1,
+        "divide_completed": 1,
+        "subtract_attempted": 1,
+        "subtract_completed": 1,
+        "hash_calls_attempted": 3,
+        "hash_input_bytes": 1884,
+        "hash_calls_completed": 3,
+        "context_validations_completed": 1,
+        "nonnegative_diagonal_weights_verified": 1,
+        "dyadic_denominators_checked": 4,
+        "dyadic_integer_lifts": 4,
+        "dyadic_lift_shift_bits": 2,
+        "maximum_lifted_integer_bits": 3,
+        "add_attempted": 1,
+        "add_completed": 1,
+        "integer_majorant_bits": 5,
+        "common_source_exponent": 1,
+        "common_weight_exponent": 2,
+        "common_gram_exponent": 4,
+        "integer_multiplications_reserved": 9,
+        "integer_additions_reserved": 6,
+        "integer_multiplications_completed": 9,
+        "integer_additions_completed": 6,
+        "gram_entry_fraction_normalizations": 6,
+        "integer_gram_reconstructions_completed": 1,
+        "augmented_gram_psd_by_exact_source": 1
+      },
+      "profile": "hepta.cell-stats.dyadic-source-gram.v3",
+      "arithmetic_attempts_interpretation": "Original Work calls plus integer-loop multiplication/addition reservations. A reservation is an upper bound on interrupted loop work; separate completed counters are exact only when the whole loop returns. Lift shifts, comparisons, and final Fraction normalizations are separately counted, as original Work does not count their internal machine instructions.",
+      "cpu_seconds": 0.0,
+      "wall_seconds": 0.0011179640059708618,
+      "arithmetic_attempts": 21,
+      "hash_input_bytes": 1884,
+      "validation_checks": 178
+    },
+    "second": {
+      "operation": "make_dyadic_stat_v3",
+      "status": "completed",
+      "counts": {
+        "validation_checks": 178,
+        "context_validations_attempted": 1,
+        "multiply_attempted": 3,
+        "multiply_completed": 3,
+        "divide_attempted": 1,
+        "divide_completed": 1,
+        "subtract_attempted": 1,
+        "subtract_completed": 1,
+        "hash_calls_attempted": 3,
+        "hash_input_bytes": 1886,
+        "hash_calls_completed": 3,
+        "context_validations_completed": 1,
+        "nonnegative_diagonal_weights_verified": 1,
+        "dyadic_denominators_checked": 4,
+        "dyadic_integer_lifts": 4,
+        "dyadic_lift_shift_bits": 2,
+        "maximum_lifted_integer_bits": 3,
+        "add_attempted": 1,
+        "add_completed": 1,
+        "integer_majorant_bits": 7,
+        "common_source_exponent": 1,
+        "common_weight_exponent": 2,
+        "common_gram_exponent": 4,
+        "integer_multiplications_reserved": 9,
+        "integer_additions_reserved": 6,
+        "integer_multiplications_completed": 9,
+        "integer_additions_completed": 6,
+        "gram_entry_fraction_normalizations": 6,
+        "integer_gram_reconstructions_completed": 1,
+        "augmented_gram_psd_by_exact_source": 1
+      },
+      "profile": "hepta.cell-stats.dyadic-source-gram.v3",
+      "arithmetic_attempts_interpretation": "Original Work calls plus integer-loop multiplication/addition reservations. A reservation is an upper bound on interrupted loop work; separate completed counters are exact only when the whole loop returns. Lift shifts, comparisons, and final Fraction normalizations are separately counted, as original Work does not count their internal machine instructions.",
+      "cpu_seconds": 0.0,
+      "wall_seconds": 0.00022484100190922618,
+      "arithmetic_attempts": 21,
+      "hash_input_bytes": 1886,
+      "validation_checks": 178
+    },
+    "nonzero_prior_aggregate": {
+      "operation": "aggregate_dyadic_sources_v3",
+      "status": "completed",
+      "counts": {
+        "validation_checks": 595,
+        "context_validations_attempted": 1,
+        "multiply_attempted": 19,
+        "multiply_completed": 19,
+        "divide_attempted": 1,
+        "divide_completed": 1,
+        "subtract_attempted": 1,
+        "subtract_completed": 1,
+        "hash_calls_attempted": 6,
+        "hash_input_bytes": 2966,
+        "hash_calls_completed": 6,
+        "context_validations_completed": 1,
+        "add_attempted": 26,
+        "add_completed": 26,
+        "nonnegative_diagonal_weights_verified": 2,
+        "dyadic_denominators_checked": 8,
+        "dyadic_integer_lifts": 8,
+        "dyadic_lift_shift_bits": 4,
+        "maximum_lifted_integer_bits": 3,
+        "integer_majorant_bits": 7,
+        "common_source_exponent": 1,
+        "common_weight_exponent": 2,
+        "common_gram_exponent": 4,
+        "integer_multiplications_reserved": 18,
+        "integer_additions_reserved": 12,
+        "integer_multiplications_completed": 18,
+        "integer_additions_completed": 12,
+        "gram_entry_fraction_normalizations": 12,
+        "integer_gram_reconstructions_completed": 2,
+        "augmented_gram_psd_by_exact_source": 2,
+        "dyadic_data_statistic_sources_verified": 2,
+        "common_prior_applications": 1,
+        "source_gram_aggregations_completed": 1
+      },
+      "profile": "hepta.cell-stats.dyadic-source-gram.v3",
+      "arithmetic_attempts_interpretation": "Original Work calls plus integer-loop multiplication/addition reservations. A reservation is an upper bound on interrupted loop work; separate completed counters are exact only when the whole loop returns. Lift shifts, comparisons, and final Fraction normalizations are separately counted, as original Work does not count their internal machine instructions.",
+      "cpu_seconds": 0.0005715169999999936,
+      "wall_seconds": 0.0010726079999585636,
+      "arithmetic_attempts": 77,
+      "hash_input_bytes": 2966,
+      "validation_checks": 595
+    }
+  },
+  "source_sha256": "c0b6e712efb824ba2efabee391d24992192ceae4ed2f27e3f2657fdf35da0a13",
+  "checker_sha256": "78bcf77aa8d49dd065ecee0c2bcb749ce67d6b07601e67e483ca0d80c6243123",
+  "new_model_calls": 0,
+  "physical_distributed_workers": 0,
+  "passed": true,
+  "limits": {
+    "MAX_DIM": 32,
+    "MAX_PARTS": 16,
+    "MAX_AXIS": 512,
+    "MAX_BITS": 4096,
+    "MAX_BYTES": 2097152,
+    "MAX_ARITHMETIC": 1000000,
+    "MAX_HASH_BYTES": 33554432,
+    "MAX_VALIDATIONS": 2000000
+  },
+  "wall_seconds": 0.0156986500005587,
+  "cpu_seconds": 0.014944267000000011
+}

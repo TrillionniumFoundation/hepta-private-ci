@@ -1,0 +1,92 @@
+{
+  "all_840_records_executed": false,
+  "artifacts": {
+    "configured_parent.features.private.npz": {
+      "bytes": 2209173,
+      "sha256": "71a79fd8f8c56c5127c59f29964d8c4275e49453319a107669e860e32fc859a2"
+    },
+    "head_weights.private.npz": {
+      "bytes": 506815,
+      "sha256": "b953dcddc847f4d3e8ac6f8e78e02ce6b9cd91c46a3b7498324a83369c808a73"
+    },
+    "latest_retained.features.private.npz": {
+      "bytes": 2209187,
+      "sha256": "a0a8155f6782415d4b25e9e5ebb84b360d63600be843330af080897a46c17080"
+    }
+  },
+  "basis_K_max_abs_gate": 1e-12,
+  "basis_QK_max_abs_gate": 1e-12,
+  "deployment_accepted": false,
+  "dimensions": {
+    "choices": 7,
+    "observations": 224,
+    "physical": 768,
+    "protection_columns": 112,
+    "protection_rows": 16,
+    "training_rows": 32
+  },
+  "frozen_cloud_protocol": {
+    "bytes": 3342,
+    "sha256": "7f8e9cc3c615cf63086088a2b1a9fc9b780e6fc0e64c94757fc703d931c7d567"
+  },
+  "full_nullspace_solutions_computed": 0,
+  "gate_scope": "Predeclared finite-precision projection diagnostic only; not a model-edit or strict-margin gate.",
+  "global_weights": "224 individually stored F64 values from float(1.0 / 224); no local renormalization",
+  "independent_comparison": "Prior completed numeric v2 full-nullspace comparison is referenced, not repeated.",
+  "new_basis_source": {
+    "bytes": 7160,
+    "sha256": "b8b0a350948c30ec7a730e4421cc5108f65981ddb8c7eb7964440b81230bb9ca"
+  },
+  "new_model_forwards": 0,
+  "new_model_loads": 0,
+  "npz_decode": "BytesIO over already size/SHA-verified bytes; never a second path read.",
+  "numeric_reference_result": {
+    "bytes": 15034,
+    "sha256": "735c010e417b80880fd819ba174c93bd5539f2022b231ebf203f607dc29721e6"
+  },
+  "numeric_reference_trace": {
+    "bytes": 5231,
+    "sha256": "e71417010d5b7afb4d404af2ccdd63d2abca9c9f3ff602c8c20a81726308fc93"
+  },
+  "objective": "0.5 * sum_i w_i * (H.T @ delta - r)_i**2 + 0.5 * ||delta||_2**2, K.T @ delta = 0",
+  "old_private_blocks_used": false,
+  "parents": [
+    "configured_parent",
+    "latest_retained"
+  ],
+  "physical_distributed_workers": 0,
+  "physical_prior": "zero",
+  "prior_scope": "One isolated data block per parent, zero local common prior; full q224 physical regularizer not solved in this probe.",
+  "rank_atol": 1e-12,
+  "rank_rtol": 1e-12,
+  "regularizer": 1.0,
+  "residual_rule": "target minus ideal F64 (base + B @ A) parent logit, including frozen base bias",
+  "resources": {
+    "address_space_bytes": 2147483648,
+    "cpu_hard_seconds": 31,
+    "cpu_soft_seconds": 30,
+    "file_size_bytes": 8388608,
+    "threads": 1,
+    "wall_seconds": 60
+  },
+  "schema": "pft.new-basis-two-source-gram-records.v3",
+  "strict_margin_acceptance": false,
+  "target_reference": "Frozen actual full-forward logits; no new Torch head replay.",
+  "target_rule": "Copy frozen actual FP32 logits as F64; only the true class is raised to max(its old value, maximum competitor + 0.01).",
+  "terminal": {
+    "bytes": 61947,
+    "sha256": "3c270700a5d33253a0e73667903158cec51cea0d390ab69e3d238dc71faf356d"
+  },
+  "training_steps": 0,
+  "typed_profile": "hepta.cell-stats.diagonal-source-gram.v2",
+  "typed_slice": {
+    "first_coordinates_at_most": 32,
+    "first_rows": 28,
+    "local_prior_applications": 0,
+    "records_per_parent": 1
+  },
+  "typed_source": {
+    "bytes": 8822,
+    "sha256": "7157f2052604fa3fbe2a4be6941b3e59d5b55c23e20563769c8d2393ba3a5ef3"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "accepted_port": false,
+  "action_quality_checked": false,
+  "actual_execution_attempts": 1,
+  "cost": {
+    "cpu_seconds": 1.068194082,
+    "max_rss_bytes": 61689856,
+    "wall_seconds": 1.3691054480004823
+  },
+  "diagnostic_limitation": "v1 exception omitted the failing spectrum; unresolved stage may be protection Gram or Schur Gram",
+  "expanded_deployment_profile_qualified": false,
+  "input_integrity": "FOUR_ARTIFACTS_AND_BOTH_PARENT_BINDINGS_VERIFIED",
+  "limits": {
+    "RLIMIT_AS": [
+      2147483648,
+      2147483648
+    ],
+    "RLIMIT_CPU": [
+      60,
+      60
+    ],
+    "RLIMIT_FSIZE": [
+      1048576,
+      1048576
+    ],
+    "affinity": [
+      0
+    ],
+    "os_threads": 1,
+    "wall_seconds": 120
+  },
+  "numerical_conclusion": "No feasibility conclusion: all six Gram solves rejected by the negative-eigenvalue gate",
+  "numpy_distribution_version": "2.3.5",
+  "parents": {
+    "configured_parent": {
+      "baseline_semantics": {
+        "absolute_tolerance": 1e-05,
+        "errors_max_abs": {
+          "all_post_gelu_features": 7.643077552188515e-06,
+          "all_price_logits": 1.9860750253286596e-06,
+          "base_first_four_preactivation": 1.6743480824032986e-06,
+          "combined_first_four_preactivation": 1.8035282725037405e-06
+        },
+        "relative_tolerance": 0,
+        "scope": "F64 real parameter interpretation versus actual captured F32 values"
+      },
+      "fixed_B": {
+        "active_physical_rows": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "full_768_row_edit_represented": false,
+        "metric": "orthonormal image coordinates; physical norm of B delta_A",
+        "rank": 2,
+        "singular_values": [
+          0.0026592809077866223,
+          0.00013854302017067294
+        ]
+      },
+      "original_first_layer_radius": 0.04900116063007394,
+      "spaces": {
+        "fixed_parent_B_realizable_space": {
+          "accepted_port": false,
+          "error": "Negative Gram eigenvalue exceeds numerical allowance",
+          "error_type": "FloatingPointError",
+          "production_adopted": false,
+          "status": "NUMERICAL_SUBSPACE_UNRESOLVED"
+        },
+        "full_768_rows_matrix_relaxation": {
+          "accepted_port": false,
+          "error": "Negative Gram eigenvalue exceeds numerical allowance",
+          "error_type": "FloatingPointError",
+          "production_adopted": false,
+          "status": "NUMERICAL_SUBSPACE_UNRESOLVED"
+        },
+        "old_four_rows_matrix_relaxation": {
+          "accepted_port": false,
+          "error": "Negative Gram eigenvalue exceeds numerical allowance",
+          "error_type": "FloatingPointError",
+          "production_adopted": false,
+          "status": "NUMERICAL_SUBSPACE_UNRESOLVED"
+        }
+      },
+      "status": "LINEARIZATION_DIAGNOSTICS_ATTEMPTED",
+      "target": "fixed raise-correct-logit equality; failure does not imply margin infeasibility"
+    },
+    "latest_retained": {
+      "baseline_semantics": {
+        "absolute_tolerance": 1e-05,
+        "errors_max_abs": {
+          "all_post_gelu_features": 7.643077552188515e-06,
+          "all_price_logits": 2.2509915842405803e-06,
+          "base_first_four_preactivation": 1.6743480824032986e-06,
+          "combined_first_four_preactivation": 1.7174265884989381e-06
+        },
+        "relative_tolerance": 0,
+        "scope": "F64 real parameter interpretation versus actual captured F32 values"
+      },
+      "fixed_B": {
+        "active_physical_rows": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "full_768_row_edit_represented": false,
+        "metric": "orthonormal image coordinates; physical norm of B delta_A",
+        "rank": 2,
+        "singular_values": [
+          0.016823864963633754,
+          0.0017953534945134933
+        ]
+      },
+      "original_first_layer_radius": 0.04900113762504893,
+      "spaces": {
+        "fixed_parent_B_realizable_space": {
+          "accepted_port": false,
+          "error": "Negative Gram eigenvalue exceeds numerical allowance",
+          "error_type": "FloatingPointError",
+          "production_adopted": false,
+          "status": "NUMERICAL_SUBSPACE_UNRESOLVED"
+        },
+        "full_768_rows_matrix_relaxation": {
+          "accepted_port": false,
+          "error": "Negative Gram eigenvalue exceeds numerical allowance",
+          "error_type": "FloatingPointError",
+          "production_adopted": false,
+          "status": "NUMERICAL_SUBSPACE_UNRESOLVED"
+        },
+        "old_four_rows_matrix_relaxation": {
+          "accepted_port": false,
+          "error": "Negative Gram eigenvalue exceeds numerical allowance",
+          "error_type": "FloatingPointError",
+          "production_adopted": false,
+          "status": "NUMERICAL_SUBSPACE_UNRESOLVED"
+        }
+      },
+      "status": "LINEARIZATION_DIAGNOSTICS_ATTEMPTED",
+      "target": "fixed raise-correct-logit equality; failure does not imply margin infeasibility"
+    }
+  },
+  "protocol_sha256": "056920369e7f20b721ce4e033e15649ea0b0df628997519d469ec8e9652c6f62",
+  "provider": "coordinator-authorized local fallback",
+  "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "result_sha256": "e2f2fbbeaa9a754b1610a88249c8994206379cfebdd207de823d7a2426db5a78",
+  "schema": "pft.full-scorer1-jacobian-result.v1",
+  "source_files_sha256": {
+    "input_contract.py": "2b36d00d6cf59d3d56dbeabb232a1df33460dce3e1bde06b6a4a6b949e6ea1fe",
+    "jacobian_core.py": "1a718c468142f0286fff59718481ea48c2e64b16a773b95f5edd734cf967e05b",
+    "run_diagnostic.py": "ae84a7254eb04a64cb745a09e367067293b045178afdbab45555dceac8170b77"
+  },
+  "status": "ANALYTIC_DIAGNOSTICS_ATTEMPTED",
+  "torch_imported": false,
+  "work_counts": {
+    "actual_fp32_suffix_forward_calls": 0,
+    "analytic_baseline_option_points": 672,
+    "base_preactivation_batches_returned": 2,
+    "encoder_forwards": 0,
+    "model_loads": 0,
+    "nonlinear_candidate_evaluations": 0,
+    "physical_check_returns": 0,
+    "protected_gram_attempts": 6,
+    "protected_gram_returns": 0,
+    "torch_module_forward_calls": 0,
+    "validated_analytic_baseline_option_points": 672
+  }
+}
