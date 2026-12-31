@@ -302,3 +302,41 @@ Markov、高hazard相对原fast分别−4.6875、−3.90625个百分点，旧门
 
 新 external samples/provider/native/训练/owner 写入/签名均为 0。没有据此声明实际状态迁移、物理 action clock、完整成本或 RSI 资格。五份依赖、一次原终态、协议与原件可由[交付清单](../hcsn_binary_stopping_field_20261231/rebase_qualification/DELIVERY_MANIFEST.json)复核；独立 N+1 静审的 0 执行口径不与本次新实验混淆。
 
+## 22. Temporal 投影与信号的精确整数见证
+
+固定原源码 7600a0b；参考源码 blob f2bd2fd831837cd9f9290d03f2189f3deb837753、冻结协议 blob b6a967bab0a44cf560dd9322fca346abbf4815e0。2026-12-31 22:37:15 UTC 的唯一 functions.exec V8 BigInt 执行，5 组见证、14/14 项检查通过，完整结果 blob 67fcadc7ec0f9797ac8bf3162a250aaa20a9c4c8。没有 Rust、HIA、provider 或实际 owner 调用，也没有性能测量。
+
+覆盖非等宽均值的 128 倍差、等宽误差余数、活动比例的 1 ppm 差、完整 child signals 相同而一般父误差不同的强反例，以及 Q61 低位 round-trip 反例。代数证明另给所有合法坐标的投影交换和正确维数加权偏差≤1 的界；有限样例不代替原 lowering 验证。原 activation 足以重算活动比例；原 prediction 必须从同一 receipt 获取，零 prediction Reader 单列。
+
+见[完整证明](projection_signal_review/PROJECTION_SIGNAL_THEORY_ZH.md)、[原结果](projection_signal_review/RESULT.json)及[原 owner 独审](projection_signal_review/ORIGINAL_OWNER_INTERFACE_REVIEW_ZH.md)。原历史 API 的精确 commit 身份不等于最终 shared head，也不等于实际当前使用；没有新 journal writer 或生产聚合通过结论。
+
+## 23. Stage1 全工作区执行与原失败恢复
+
+完整门固定基线 5a39f8609ba5156515c840f826b86f1e5830f970 加 15 份确切 source overlay；190-member 原工作区、原 Cargo.lock/config/justfile。723 executed = 722 passed + 1 failed，另 1 skipped；含 1 次 flaky pass，已包含在 722 中。Neuron 415、WorkerHost 167、Ledger 140 的通过数均来自该原门，不加到此前 410 投影回归上。
+
+原 WorkerHost 集成失败因为需要源码 CLI，保留失败。实际同源码重建完成，二进制 602,238,792 字节、SHA256 76ee09a6f80c078069fd38973154f63f96bcbb2e0608b686b9189fa73b9287f4；随后默认 macOS TMPDIR 的 Unix socket 路径过长两次失败亦保留。缩短该测试的临时目录后，原目标用例 1 pass、167 filtered；nextest summary 0.659 秒，包含增量编译的命令 248.872982125 秒，另行 CLI 重建 511.467810459 秒，不混淆范围。
+
+原 signed-product history 增长测试显式运行：64/256/1,024/4,096 records 的 append/fsync、lookup、cold reopen、exact retry，1 pass/140 filtered/0 retry。nextest summary 41.568 秒，完整命令 55.287655333 秒。Mac RSS/CPU 原字段为 null，未填造。scoped just fix 与 just fmt 均 exit0，全部 15 源字节未变。
+
+这不能合并写成一次全套 723/723 成功。新 Neuron 5、Ledger 4 个用例已实际通过；WorkerHost 新 recovery 测试位于 Linux-only 祖先 cfg，Mac 未执行。后续固定 9e729 Stage2 已启动但终态未读取，保持 launched/unobserved，不重复启动。完整身份与时间/计数口径见 [CHECKPOINT](PHASE4_STAGE1_VALIDATION_CHECKPOINT.json)，原工具回执及中间失败保存在私密执行证据包。
+
+## 24. 独立 Stage10 的实际 Git 发布与待执行 Linux 门
+
+[PR #8916](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8916) head c8ea58d13037de322383c1380ee290b516aa3ade，父 7600a0b，tree e5f0936071305bf9978e5ea8a0a6f36a3c3a514d。九文件 203,321 字节，七个原父文件与 b648 基线相同，补丁预检与全部最终字节读回相符；完整 Git 工作区与原 lock 未变。它独立于未发布的 Stage1–9 接口。
+
+四个新用例沿 cfg(test)+cfg(unix) 的真实祖先模块进入 Linux：原 publication/exact retry、半配置拒绝、provider 替换完整输入拒绝、旧 provider 默认委托与原 source 预算。独立类型/可见性/借用/Bazel 审查见 [Stage10报告](STAGE10_COMPILE_BOUNDARY_REVIEW_ZH.md)，其 Rust 执行数为 0。
+
+原 blocking-ci run 53048257875 于 22:25:58 UTC 创建；22:44:54 UTC 读取仍 queued，conclusion=null，attempt=1。没有重跑或取消队列，没有编造 lint、compile 或测试通过，也没有把 Stage1 的 macOS 结果转移给这个 head。普通 production Cell registry、真实 permit/ACK、effect 与自主改进闭环仍需各自实现和执行门。
+
+## 25. Stage11 独立源码候选的实际发布
+
+[PR #8918](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8918) head 2ae29c0216dc18a16a35a51713df8589b880a835，父 8774b736，tree 273685dfe9678d03dc5d083ff1ba491980de769e。23 文件、235,178 字节（19 源码/Bazel、4 文档）全部从该 head 逐字读回；10 个基线父文件完全相同，10 个最小补丁原实际 git apply 通过。完整 R0 transport 为 406,072 字节，SHA256 508664ebd71b14941e1fbe7d5c0f7e5f777f13a77157e7bd7005b0e25b72cac0，Git blob da90baaf23c72b7e38b132db4fb7fca24e263c6c。
+
+候选保留旧 Reader/input/bridge，新增真实 ordered projection profile、typed encoder/backend/bridge 和原 owner projection 只读核验；没有新持久格式或 writer。两个 include_bytes 源已列 Bazel compile_data。2 portable + 6 Linux 测试均 authored_not_compiled；没有 Rust、Bazel、HIA、模型或科学执行通过。独立源码审查进行中；原 blocking-ci run 53051483555 已创建并 queued。主干尚未合并该实现。
+
+## 26. NDU V5 / Gap 源码和条件数学增量
+
+[独立增量审计](NDU_V5_GAP_SOURCE_REVIEW_ZH.md)固定 8774b736。同一目标的非活跃可行模型仍可给出全局上界，但其同点超梯度支持必须与内层误差 U0−L 合用；省略该项会把零线性 gap 错当稳健最优。现核消费给定的可靠 L/U0/gradient box，返回 DENY_ALL，不计算 NDU 或梯度，也不认证真实模型、校准或成本。
+
+Gap22 的候选22/参考8尚未执行。原 metadata job 的实际成功范围是16旧核字节、13 Python AST及清单；candidate/reference/import/fixture/model/training均0。固定 Cell 与 research_joint_portfolio 源码仍为原 one-hot 决策和 opt-in entropic 研究接口。报告没有重跑其他线程任务，也没有据此关闭普通全局 NDU、物理 effect-clock 或 RSI。
+

@@ -107,3 +107,21 @@ V2 首次因模型记录顺序关联错误而失败的源码和结果保留；�
 
 这闭合了静态二元 IID 模型中“条件未来如何精确改写先验”的数学与 CPU 实现缺口。`current_state` 只验证保存头内的有效行，原 owner 的真实当前性仍须独立证明；105 个 case 的 task identity 改变，不能沿用旧 objective-class 权限。净索引归零不重置观察次数、已付费用或绝对截止。可达图限定于 Loaded head 允许的最优策略转移；没有新增实际 Cell journal 迁移或 HIA 执行资格。原 N+1 策略求值界另经[独立静审](../hcsn_binary_stopping_field_20261231/STATIC_REVIEW_ZH.md)。
 
+## Temporal 分裂的数值合同与信号聚合
+
+新的[投影与聚合证明](projection_signal_review/PROJECTION_SIGNAL_THEORY_ZH.md)给出坐标更新交换关系、Q61 低位保留条件，以及子细胞取整均值不可直接聚合的反例。冻结后一次 V8 BigInt 参考执行通过 5 组见证、14 项检查；Rust/HIA/provider 调用为 0。正确维数加权的误差均值仍可能少 1 个 Q24 LSB，活动比例可能少 1 ppm；原完整 activation 可恢复活动计数，一般 prediction error 则还需要原 prediction。当前零 prediction Reader 是可恢复的特例。
+
+[原 owner 接口独审](projection_signal_review/ORIGINAL_OWNER_INTERFACE_REVIEW_ZH.md)核对原 receipt、typed checkpoint、完整 split cohort 与 historical read。下一实现可复用这些数值原件，保持原 journal；历史提交、当前 readback、同周期 cohort 和真实使用权限分别验证。报告没有声称主干已实际使用错误聚合，也不把状态投影等价提升为 NDU 或任务等价。
+
+## 原工作区门与 Objective 输入切片
+
+[Stage1 精确执行范围](PHASE4_STAGE1_VALIDATION_CHECKPOINT.json)补齐原完整工作区结果：723 个实际执行用例中 722 通过、1 失败，另 1 skipped；原失败来自测试需要的源码 CLI 缺失。恢复同源码 CLI 并使用短 Unix socket 临时目录后，该失败用例单独通过；不宣称一次 723/723 全绿。原增长测试另实际通过，Linux-only WorkerHost 新用例仍需 Linux 资格。当前后续 Mac Stage2 原作业终态在隧道中断后尚未读取，未重投。
+
+独立 Stage10 输入切片已发布至 [PR #8916](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8916)，固定 head c8ea58d13037de322383c1380ee290b516aa3ade，共 9 文件。它把实际 AuthBus/RunStart 的完整原输入以不可公开构造的借用视图交给既有 provider，并在 canonical runner 前逐值比较返回输入。四个真实 control socket/AuthBus/WAL 测试已写入；[独立编译边界审查](STAGE10_COMPILE_BOUNDARY_REVIEW_ZH.md)未发现必改问题。截至 2026-12-31 22:44:54 UTC，原 Linux CI run 53048257875 仍 queued，尚无编译、测试或合并通过结论。
+
+## Stage11 候选与 NDU V5 增量
+
+typed Reader / 原 Temporal split owner 接线已另发布至 [PR #8918](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8918)，固定 head 2ae29c0216dc18a16a35a51713df8589b880a835。23 文件、235,178 字节均从固定提交读回相等，10 个原父文件逐字匹配；2 个 portable Neuron 与 6 个 Linux Reader 测试已编写，未编译，原 Linux blocking-ci run 53051483555 已创建并 queued。旧 scalar Reader/input/bridge 三文件不改；新投影、真实 backend 与原 genesis 绑定不意味着普通 registry 已安装。
+
+[NDU V5 / Approximate Inner Gap 增量审计](NDU_V5_GAP_SOURCE_REVIEW_ZH.md)固定 8774b736，确认有符号支持上界必须保留内层误差 U0−L；新核消费已给定的可靠界，不产生完整模型可行性、NDU 值或梯度。22+8 科学资格仍未执行，原成功 job 仅核 metadata/AST/身份。普通 Cell 仍为 one-hot 激活决策，research portfolio 仍 opt-in；Value/Decision/Action 的具体接线和真实费用闭环在报告中分别列明。
+
