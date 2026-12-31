@@ -68,7 +68,7 @@ def vector(values):
 
 
 def in_box(z):
-    return all(abs(Decimal(v)) <= Decimal(RHO) for v in z)
+    return all(Decimal(v).copy_abs() <= Decimal(RHO) for v in z)
 
 
 def norm_upper(values):

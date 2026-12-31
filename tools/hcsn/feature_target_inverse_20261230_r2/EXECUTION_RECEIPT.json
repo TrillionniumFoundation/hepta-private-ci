@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.hcsn.target-inverse.public-execution-receipt.v1",
+  "execution_id": "hcsn-target-inverse-20261230-colab-v1",
+  "source_commit": "d95fb6cbf7faed5cd97f593ed7d80dfc4d918e54",
+  "provider": "Colab CPU via hepta-compute",
+  "source_payload": {
+    "sha256": "96e26d756dbb7e23b458f50da35dfc9950995cfe566bd6758d375416c223724e",
+    "bytes": 245306
+  },
+  "resource": {
+    "accelerator_requested": "cpu",
+    "actual_accelerator": "NONE",
+    "profile": "public-ml-600s-work1g-art32m-v1",
+    "timeout_seconds": 240
+  },
+  "outcome": {
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded",
+    "collection_state": "COLLECTED",
+    "cloud_execution_stopped": true,
+    "release_phase": "released",
+    "release_confirmed": true,
+    "resource_reconciled_event": {
+      "at": "2026-12-31T05:59:25.610155+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  },
+  "collected_artifact": {
+    "name": "hcsn_target_inverse_bundle.json",
+    "sha256": "5f76709c836e51ab78fa4fcaa1b85b231c380478e0850f90ea9a2c8995745cec",
+    "size": 150793
+  },
+  "artifact_hashes": {
+    "TARGETS.json": {
+      "sha256": "eea5e5c13e87d747af4d698e2242011da357cd2526b4afdca002fbd4bf34e405",
+      "bytes": 3439
+    },
+    "TRUTHS.json": {
+      "sha256": "ab5286d6516bea84f7c44b742e30578ac6c104f1ce60e7ba2b98c7cc5032952f",
+      "bytes": 2190
+    },
+    "SOLUTIONS.json": {
+      "sha256": "2d4a1b9694e512151f0f0312d4c4389bf7ce1be0cb28b50c9fb7d0e0a7a4c678",
+      "bytes": 99983
+    },
+    "RESULTS.json": {
+      "sha256": "bd190c2661e96057f667455fc74e423061e03882e52b11e4fc42f8cb086f2c0a",
+      "bytes": 34813
+    }
+  },
+  "collected_wrapper_logs": {
+    "stdout": {
+      "sha256": "696eb10e835ef29e196d19030fd89b339231f1419e8f6e62cb70ac4f5fadfa42",
+      "size": 197
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  },
+  "qualification": {
+    "accepted": true,
+    "checks": {
+      "all_five_predeclared_positive_targets_solved": true,
+      "unverified_target_distinguished_from_no_root": true,
+      "blind_errors_and_linear_comparison": true,
+      "input_and_iteration_controls": true,
+      "all_returned_points_remain_in_box": true,
+      "sources_and_archived_outputs_unchanged": true,
+      "declared_call_and_time_budget": true
+    },
+    "strict_point_value_calls": 21,
+    "shared_center_calls": 1,
+    "solver_iteration_calls": 15,
+    "blind_evaluation_calls": 5,
+    "generator_scalar_model_builds": 6,
+    "generator_physical_asset_observations": 24,
+    "elapsed_seconds": 8.606589865999979,
+    "wrapper_elapsed_seconds": 9.136321603999988,
+    "environment": {
+      "python": "3.13.18",
+      "numpy": "2.4.6",
+      "mpmath": "1.3.0",
+      "openblas_threads": "1",
+      "omp_threads": "1"
+    },
+    "stderr": ""
+  },
+  "source_hashes": {
+    "tools/hcsn/feature_window_inverse_20261230_r2/interval_ad.py": "2af4792223a24714dd19fa3ec0b625cffd7b0f82e4d40d7e9f7c8b39dbaf5009",
+    "tools/hcsn/feature_window_inverse_20261230_r2/DESIGN.json": "1c80b68c78dfb54f61999145d2a0f0b5628d274101d30935ad8e0c5f316e8ff7",
+    "tools/hcsn/feature_identifiability_20261230_r2/model.py": "8b3a1bd89ae014e77ad52497ac584839070f227a4e7e7bdcc452656d7f5c90f0",
+    "tools/hcsn/feature_centered_inverse_20261230_r2/centered.py": "2b72560e5639040a0dcdc9ba9a47a60f14a3674db6fc3a213f695f6399ddd232",
+    "tools/hcsn/feature_centered_inverse_20261230_r2/RESULTS.json": "7c0f8c1bd612019106fc2ad21723ec2781afa869e7f922d6dd74e9a789f5f75d",
+    "tools/hcsn/feature_target_inverse_20261230_r2/PROTOCOL_ZH.md": "f0642aa12f8a318ae6f2c10d3ca7ec5624d4ed870f30edef2a7ea63f1d5b7267",
+    "tools/hcsn/feature_target_inverse_20261230_r2/solver.py": "5acf396251029df5e11a5f22fe82f9bec4c7662c27d8b577d7ee81a93e907fe3",
+    "tools/hcsn/feature_target_inverse_20261230_r2/fixtures.py": "5d7ba95533788dcc5bb3bd3a83a518b92a53be005e3fefc15f31b67f21e9b6ec",
+    "tools/hcsn/feature_target_inverse_20261230_r2/THEOREM_ZH.md": "8b83d8e0354a403c208367fbd1b81a9e719ba3859dc9c6629ffb549593230977",
+    "tools/hcsn/feature_target_inverse_20261230_r2/qualify.py": "1a95b9bd16f4f0ec1c45e3cbd2a7a7fc9a7b759fbb54ce6dcfb40ba82ef47e07"
+  },
+  "source_git_blobs": {
+    "tools/hcsn/feature_window_inverse_20261230_r2/interval_ad.py": "405f52107237790e7bcffed4b4a5ee2fde478abc",
+    "tools/hcsn/feature_window_inverse_20261230_r2/DESIGN.json": "20565c6669162bf9f95dda2d2b78bf90d463dc06",
+    "tools/hcsn/feature_identifiability_20261230_r2/model.py": "f419cf2f85327a3781c05b16cef234f6a1b33296",
+    "tools/hcsn/feature_centered_inverse_20261230_r2/centered.py": "0fb17651cc9121ee88a18a9bd03f16c2ecbe6b6a",
+    "tools/hcsn/feature_centered_inverse_20261230_r2/RESULTS.json": "399d72f9804944e4e71a9409a3c4ee756145004b",
+    "tools/hcsn/feature_target_inverse_20261230_r2/PROTOCOL_ZH.md": "210510737a40a9c2fbe74466a531a30829aab92e",
+    "tools/hcsn/feature_target_inverse_20261230_r2/solver.py": "81ed3aa0956396b2001561830349ecd6142d5b40",
+    "tools/hcsn/feature_target_inverse_20261230_r2/fixtures.py": "5fd514045e2e19590289fb3ac585b2acc7bad06b",
+    "tools/hcsn/feature_target_inverse_20261230_r2/THEOREM_ZH.md": "32bc6ef43c8c46edb00b6e73003878c57e2146cc",
+    "tools/hcsn/feature_target_inverse_20261230_r2/qualify.py": "07062d2972c5fbea4f8e12dcba69d15ff6b0a6bf"
+  },
+  "input_contract_followup": {
+    "execution_id": "hcsn-target-inverse-input-contract-20261230-rog-v1",
+    "provider": "ROG CPU input-only regression",
+    "results_sha256": "5340ba38535a8738daa2b6aa1c6745722e2df88623bd788ba1b995e836791d43",
+    "current_solver_sha256": "f104dfcc7aed4b8c86282a62f37875874e8fca5fbb9f06887e7098cddce4e52d",
+    "changes": "Only Decimal abs to copy_abs in domain admission. The original Colab numerical result retains its original source identity.",
+    "new_financial_point_queries": 0
+  }
+}
