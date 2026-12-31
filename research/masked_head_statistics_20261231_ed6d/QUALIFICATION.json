@@ -1,0 +1,251 @@
+{
+  "schema": "hepta.masked-head-statistics.local-qualification.v1",
+  "source_base": "cab48b6ef1749ee593e1807c2b63ccbb4ba7ddc6",
+  "base_tree": "1ffce79e85f10499e214a9bb5c1d0c89425c04f1",
+  "candidate_manifest_sha256": "9c6da422aeb7a06b712324b570d466e64f015a7ca90edcdab7bf7a61a39352cb",
+  "host": "pocket4",
+  "repository": "/home/alex/work/hepta-masked-value-ed6d/repo-cab",
+  "job_id": "1a2cdbbcfde-13a23-58fa",
+  "idempotency_key": "hepta-masked-cab-native-p4-001-ed6d",
+  "authoritative_terminal": {
+    "status": "succeeded",
+    "exit_code": 0,
+    "output_complete": true
+  },
+  "run_result": {
+    "status": "completed",
+    "source_base": "cab48b6ef1749ee593e1807c2b63ccbb4ba7ddc6",
+    "candidate_manifest_sha256": "9c6da422aeb7a06b712324b570d466e64f015a7ca90edcdab7bf7a61a39352cb",
+    "plan_sha256": "2c9e7c7c92fa369a67d09e53b5815bb3ae874e8171783a67ce140234f3cda4e1",
+    "commands": [
+      {
+        "label": "TEST",
+        "argv": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "-p",
+          "codex-hepta-neuron",
+          "--lib",
+          "--offline",
+          "--locked",
+          "--test-threads=1",
+          "-E",
+          "test(head_learning_contract)"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 19.00328195601469,
+        "maxrss_kib": 727116,
+        "cgroup": {
+          "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cdbbcfde-13a23-58fa.service",
+          "memory.max": "4294967296",
+          "memory.current": "220246016",
+          "memory.peak": "976420864",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "cpu.max": "100000 100000"
+        },
+        "minimum_disk_free_bytes": 774992654336
+      },
+      {
+        "label": "FIX",
+        "argv": [
+          "/home/alex/.cargo/bin/just",
+          "fix",
+          "-p",
+          "codex-hepta-neuron",
+          "--lib",
+          "--offline",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 18.00615251401905,
+        "maxrss_kib": 727116,
+        "cgroup": {
+          "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cdbbcfde-13a23-58fa.service",
+          "memory.max": "4294967296",
+          "memory.current": "339775488",
+          "memory.peak": "976420864",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "cpu.max": "100000 100000"
+        },
+        "minimum_disk_free_bytes": 775005929472
+      },
+      {
+        "label": "FMT",
+        "argv": [
+          "/home/alex/.cargo/bin/just",
+          "fmt"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 1.000865402049385,
+        "maxrss_kib": 727116,
+        "cgroup": {
+          "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cdbbcfde-13a23-58fa.service",
+          "memory.max": "4294967296",
+          "memory.current": "502710272",
+          "memory.peak": "976420864",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "cpu.max": "100000 100000"
+        },
+        "minimum_disk_free_bytes": 775008198656
+      }
+    ],
+    "tests_run": 10,
+    "passed": 10,
+    "native_attempts": 1,
+    "summary": [
+      " Nextest run ID eee368fe-b17e-48f7-84a5-47d69cf6798a with nextest profile: local",
+      "    Starting 10 tests across 1 binary (391 tests skipped)",
+      "     Summary [   0.237s] 10 tests run: 10 passed, 391 skipped"
+    ],
+    "admission_wait_seconds": 0.05752939300145954,
+    "source_unchanged_during_test": true,
+    "candidate_changed_by_fix": [
+      "codex-rs/hepta-neuron/src/head_masked_statistics_tests.rs"
+    ],
+    "candidate_changed_by_fmt": [
+      "codex-rs/hepta-neuron/src/head_masked_statistics.rs",
+      "codex-rs/hepta-neuron/src/head_masked_statistics_tests.rs",
+      "codex-rs/hepta-neuron/src/lib.rs"
+    ],
+    "unrelated_fix_restorations": [],
+    "tests_after_fix_or_fmt": false,
+    "production_owner_wired": false,
+    "solver_added": false,
+    "model_training": false,
+    "model_adoption": false,
+    "official_test_read": false
+  },
+  "test_coverage": {
+    "expected_names": [
+      "selected_action_ridge_order_differs_from_missing_zero_fill_misuse",
+      "permutation_and_associative_shards_preserve_full_moments_and_objective",
+      "missing_zero_unknown_and_empty_are_distinct",
+      "invalid_merges_preserve_inputs_and_missing_cannot_be_repaired_by_replay",
+      "invalid_rows_and_missing_capacity_are_rejected",
+      "swapped_actions_fail_exact_merge_but_explicit_permutation_equals_centralized",
+      "duplicate_unknown_partial_and_out_of_range_actions_are_rejected",
+      "semantic_pins_cannot_be_permuted_or_silently_changed",
+      "bounded_rows_reject_duplicates_and_out_of_range_values",
+      "legacy_head_digest_and_bytes_are_unchanged_and_binding_is_checked"
+    ],
+    "passed_names": [
+      "selected_action_ridge_order_differs_from_missing_zero_fill_misuse",
+      "permutation_and_associative_shards_preserve_full_moments_and_objective",
+      "missing_zero_unknown_and_empty_are_distinct",
+      "invalid_merges_preserve_inputs_and_missing_cannot_be_repaired_by_replay",
+      "invalid_rows_and_missing_capacity_are_rejected",
+      "swapped_actions_fail_exact_merge_but_explicit_permutation_equals_centralized",
+      "duplicate_unknown_partial_and_out_of_range_actions_are_rejected",
+      "semantic_pins_cannot_be_permuted_or_silently_changed",
+      "bounded_rows_reject_duplicates_and_out_of_range_values",
+      "legacy_head_digest_and_bytes_are_unchanged_and_binding_is_checked"
+    ],
+    "summary": [
+      " Nextest run ID eee368fe-b17e-48f7-84a5-47d69cf6798a with nextest profile: local",
+      "    Starting 10 tests across 1 binary (391 tests skipped)",
+      "     Summary [   0.237s] 10 tests run: 10 passed, 391 skipped"
+    ],
+    "qualified": true,
+    "source_unchanged": true
+  },
+  "source_preparation_receipt": {
+    "path": "/home/alex/work/hepta-masked-value-ed6d/source-preparation-001/RESULT.json",
+    "sha256": "f54e34dc576d6efb708eb86ba391bc6a19483089a31bce398b5d955726771e30",
+    "bytes": 4652
+  },
+  "frozen_driver": {
+    "path": "/home/alex/work/hepta-masked-value-ed6d/NATIVE_KERNEL_001.py",
+    "sha256": "73b95405a3731035c2d8d9ab61c42fa403959860d07ef7ba2edad90b8ad75ff1",
+    "bytes": 13322
+  },
+  "frozen_plan": {
+    "path": "/home/alex/work/hepta-masked-value-ed6d/NATIVE_PLAN_001.json",
+    "sha256": "2c9e7c7c92fa369a67d09e53b5815bb3ae874e8171783a67ce140234f3cda4e1",
+    "bytes": 2650
+  },
+  "original_records": [
+    {
+      "path": "/home/alex/work/hepta-masked-value-ed6d/qualification-kernel-001/RESULT.json",
+      "sha256": "d9b2049bffcfc1edf849c71f66521b6a5b2262891959dcd31ba35028b866474d",
+      "bytes": 3479
+    },
+    {
+      "path": "/home/alex/work/hepta-masked-value-ed6d/qualification-kernel-001/TEST_COVERAGE.json",
+      "sha256": "19b95bd98b8033c3ea07241e64c0291c57539c173f57b0347548db8c7a11a7b8",
+      "bytes": 1713
+    },
+    {
+      "path": "/home/alex/work/hepta-masked-value-ed6d/qualification-kernel-001/FIX_CANDIDATE.diff",
+      "sha256": "e26d37f5d78ac0836f8b77ea0df4659e187f6a737c28248ea9c1f581f3b231ff",
+      "bytes": 764
+    },
+    {
+      "path": "/home/alex/work/hepta-masked-value-ed6d/qualification-kernel-001/FMT_CANDIDATE.diff",
+      "sha256": "b4f93b802e6cbc3a34f57c857f25e53e15ad09a368d5c74c812110763136a196",
+      "bytes": 21868
+    },
+    {
+      "path": "/home/alex/work/hepta-masked-value-ed6d/qualification-kernel-001/FINAL_FILES_MANIFEST.json",
+      "sha256": "4a33a23c0c93fc7cdb0fa0c3e6d101184ccfc73db3680623d3e330533ee49b69",
+      "bytes": 861
+    },
+    {
+      "path": "/home/alex/work/hepta-masked-value-ed6d/qualification-kernel-001/ADMISSION.json",
+      "sha256": "197535186290918da87d8410a12aec6b27244971446b331f70d72adcd31f3037",
+      "bytes": 255
+    }
+  ],
+  "final_source": {
+    "files": [
+      {
+        "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+        "sha256": "6596027acf75d47ba1c2726c1ce5dca147d77fd280af9339359b243662840b1e",
+        "bytes": 9173
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/head_masked_statistics.rs",
+        "sha256": "39b056dd9c376d64237c10fec311c26ae57add20c7195dbf56d081fd7917d9d1",
+        "bytes": 8449
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/head_masked_statistics_tests.rs",
+        "sha256": "9b29343b007e695364b79f4efefc76a42fbe06f9d855be443216a9fde011c7d8",
+        "bytes": 11360
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "sha256": "f8d7f856bd8f393cffba726f1eaa5a699dfdfcea3b19d168387cf6fa785925b6",
+        "bytes": 18634
+      }
+    ],
+    "gzip_bytes": 10451,
+    "gzip_sha256": "6cf7fd7f003d4a6becce4c1bd6d14720d681646f746b2ceb3a076b01f8241572"
+  },
+  "original_archive": {
+    "path": "/home/alex/work/hepta-masked-value-ed6d/publication-kernel-001/MASKED_KERNEL_NATIVE_ORIGINALS.zip",
+    "bytes": 145987,
+    "sha256": "27ddc67f5fd572af96617380727c21d4c39ee46b9f059c6ce8cc0e0716f3a80b",
+    "files": 64
+  },
+  "source_transition_review": {
+    "test_source_unchanged": true,
+    "fix_changed_only": "Remove redundant last-use base.clone() in a new test; no production semantic change.",
+    "fmt_changed_only": "Layout, trailing comma/braces and export order; full diffs read.",
+    "tests_after_fix_or_fmt": false
+  },
+  "boundaries": {
+    "finite_synthetic_native_controls": true,
+    "full_neuron_crate_regression": false,
+    "production_owner_wired": false,
+    "solver_added": false,
+    "model_training": false,
+    "model_adoption": false,
+    "reward_provenance_qualified": false,
+    "counterfactual_targets_available": false,
+    "official_test_read": false,
+    "missing_is_not_observed_zero": true,
+    "prior_added_by_kernel": false,
+    "existing_selected_action_constant_mean_preserved": true,
+    "outcome_observation_ignorability_or_observed_conditional_exogeneity_and_coverage_required_for_population_value": true
+  }
+}
