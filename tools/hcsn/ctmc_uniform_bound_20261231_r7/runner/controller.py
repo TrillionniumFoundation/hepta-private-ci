@@ -342,7 +342,7 @@ try:
             and ready["rlimit_cpu_actual"]==list(CHILD_CPU)
             and ready["rlimit_fsize_actual"]==[FILE_BYTES]*2
             and ready["numpy_already_loaded"] is False
-            and ready["scientific_module_imported"] is False
+            and ready["scientific_module_imported_before_gate"] is False
             and ready["thread_affinities"]
             and all(mask==[cpu] for mask in ready["thread_affinities"].values()),
             "Bound child resource receipt")
@@ -432,6 +432,10 @@ try:
     parent_after=WRAPPER.get("parent_resource_after_child",{})
     limits_ok=(limits is not None and limits.get("status")=="completed"
         and limits.get("science_gate_received") is True
+        and limits.get("scientific_module_imported_before_gate") is False
+        and limits.get("entry_attempted") is True
+        and limits.get("arithmetic_module_present_after") is True
+        and limits.get("model_module_present_after") is True
         and limits.get("set_before_numpy_import") is True
         and limits.get("numpy_already_loaded") is False
         and limits.get("affinity_actual")==[cpu]

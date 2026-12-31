@@ -10,7 +10,7 @@ import time
 SOURCE_COMMIT = "eec4948988c72c1082fa271c636d99f59db68a72"
 REQUEST_ID = "hcsn-ctmc-uniform-r7-20261231-v1"
 FIXED_HASHES = {'tools/hcsn/ctmc_uniform_bound_20261231_r7/arithmetic.py': 'a055db0870d8cb0f7413bd7a6619ecb1b3301b8adcb7ba62c78e8b49014ab149', 'tools/hcsn/ctmc_uniform_bound_20261231_r7/model.py': '71c5010277e2cdb28af3aae144869d6042e0d378a43157f1d8aae849c72ddb46', 'tools/hcsn/ctmc_uniform_bound_20261231_r7/qualify.py': 'bdf780b9fec26b777e91fe6b9611a875769a1c93087f5a04042f81d149ea3ef8', 'tools/hcsn/ctmc_uniform_bound_20261231_r7/THEORY_ZH.md': '7975af3856ed6506cdee91018db171f377195dbe35ab1e16135311a178e8598f', 'tools/hcsn/ctmc_uniform_bound_20261231_r7/PROTOCOL_ZH.md': 'ab77a500db629509bf6394ca6063e8c3f001d5790aaaed5eb36b9811afa82a92', 'tools/hcsn/ctmc_uniform_bound_20261231_r7/README.md': 'f23316e47b212606706373f1de8227693fcb915ee4a879051d3d9cb0b69df0d3', 'tools/hcsn/ctmc_uniform_bound_20261231_r7/STATUS.json': 'fb9694ba9f9b6f9b8d5cf14d466d140104c0cfa203fb7c976b7b12652c56e8b8', 'tools/hcsn/ctmc_uniform_bound_20261231_r7/SOURCE_MANIFEST.json': '90bac3cc6f6ec6a5b9efe372ee7eeed8403eb51424ce84eea29a82b0a995b6fc', 'tools/hcsn/ctmc_uniform_bound_20261231_r7/STATIC_CHECK.json': 'bf3756d89c9088bfc374e4ad638fd050b233ef24e040528cb76da76d0f2b9325'}
-COMPONENT_HASHES = {'child.py': '828ab648e2526e8150b3722d866a5d4211451c3068fdc9fa602c2b0822a1bb3d', 'controller.py': '3c7e4c263975d0740b56bcded80d27474b4c9ba1f01d09a61eeceab8b496c19e'}
+COMPONENT_HASHES = {'child.py': '8681db23672cb3dade8d5a872af2e15e28aec93568b9765369e98ce19a770fe1', 'controller.py': '18c485ca043bc14ac555c3461bdc24537a4df4437c4e65b9402ea5cffc2691c3'}
 
 def main(source_root, output):
     started=time.perf_counter()

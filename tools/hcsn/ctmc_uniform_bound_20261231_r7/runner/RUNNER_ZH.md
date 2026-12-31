@@ -31,3 +31,7 @@ UNKNOWN只恢复原request，不重派。整体截止后只许有界强制回收
 所有实际输出直接归档CTMC_UNIFORM_RESULTS.zip，并写CTMC_UNIFORM_RECEIPT.json。32MiB归档门及240秒包装门均须通过。false/unknown仍保存现有原件、资源、stdout/stderr、初始状态、PROGRESS与失败。PROGRESS仅摘要；OS强杀时未落盘节点/事件明确未知。
 
 准备、派发、科学、保存、压缩、恢复分别记账。当前只有AST和载荷构建；没有provider plan/execute。任何科学源或包装修订需新身份和静审，不贴用旧结果。
+
+## 导入状态的记录修订
+
+准备v1在科学执行前保存的scientific_module_imported=False未在最终收据中区分时间。v2明确为scientific_module_imported_before_gate，并在gate前实查arithmetic/model均未加载；入口尝试另记entry_attempted；finally实查两模块在sys.modules中的存在状态。成功收据要求前者false、入口已尝试、两模块最后均存在。不改科学源、参数、门或资源。v1仅AST准备，未plan/execute，其记录保留于PREPARATION_HISTORY.json。

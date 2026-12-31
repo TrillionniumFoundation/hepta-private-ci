@@ -16,7 +16,7 @@ WORKER_BYTES,FILE_BYTES=1<<30,64<<20
 WORKER_CPU=(185,190)
 limits={"status":"started","pid":os.getpid(),"expected_parent_pid":parent_pid,
     "expected_parent_start_ticks":parent_ticks,"expected_cpu":cpu,
-    "numpy_already_loaded":"numpy" in sys.modules,
+    "numpy_already_loaded":"numpy" in sys.modules,"entry_attempted":False,
     "peak_rss_before_bytes":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024}
 
 def require(condition,message):
@@ -116,7 +116,11 @@ try:
         and owner["source_commit"]==commit
         and owner["parent_identity"]==before_parent and owner["cpu"]==cpu,
         "Owned request binding")
-    limits.update(status="ready_before_gate",scientific_module_imported=False)
+    before_modules={name:name in sys.modules for name in ("arithmetic","model")}
+    require(not any(before_modules.values()),"Scientific module was imported before gate")
+    limits.update(status="ready_before_gate",
+        scientific_module_imported_before_gate=any(before_modules.values()),
+        scientific_module_presence_before_gate=before_modules)
     save_limits()
     gate=os.read(gate_fd,1)
     os.close(gate_fd)
@@ -157,9 +161,13 @@ require("arithmetic" not in sys.modules and "model" not in sys.modules,
         "Unexpected preloaded scientific module")
 sys.path.insert(0,str(module_path))
 sys.argv=["qualify","--output",output]
+limits["entry_attempted"]=True
+save_limits()
 try:
     runpy.run_path(str(module_path/"qualify.py"),run_name="__main__")
 finally:
+    limits.update(arithmetic_module_present_after="arithmetic" in sys.modules,
+                  model_module_present_after="model" in sys.modules)
     try:
         limits.update(rounding_mode_after=int(libc.fegetround()),
             affinity_after=sorted(os.sched_getaffinity(0)),thread_affinities_after=pin_threads(),
