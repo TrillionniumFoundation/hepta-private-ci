@@ -23,7 +23,7 @@ FIXED_HASHES = {
 }
 COMPONENT_HASHES = {
   "child.py": "0c9180ef5f13c7171665eebbaae1e2e2e66c71983c51510f3877e0202b2a5918",
-  "controller.py": "17f021fb12516ee9120f7074c385837cef7e4c14a43866bcb823e6db190f8234"
+  "controller.py": "b61efa859cb29c764f125a38ff396e376637b2addbc745dc1a7c8f74f200ba62"
 }
 
 def main(source_root, output):

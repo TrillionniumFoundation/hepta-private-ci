@@ -48,3 +48,7 @@ child 发布 ready_before_gate 后阻塞。父核对 child 身份与实际限制
 ## 5. 准备历史
 
 原包装提交 `5faedd51aaed28471967f7379a8ce6629537a97f` 及其 v1 / v2 AST 准备记录保留。v2 的 104430 字节载荷 SHA256 为 `08bc2f81491b0dfb6d0150c51d7c668886130ef072b5495d47899ccfe877c513`；它没有科学派发。当前修订只补父亡清理、父进程硬限制、单文件限制和整体截止；新的 AST 准备身份单独记录，不冒充旧字节。
+
+## 6. 未知创建结果的收据修正
+
+若 Popen 的返回状态为 unknown_popen_return 且控制器没有拿到 child 对象，child_termination_confirmed 必须为 false。只有从未进入创建尝试，才可另记 child_launch_confirmed_absent；拿到 child 对象则必须实际 poll / wait 得到终态才能确认回收。未知分支不重新派发，也不获准进行归档为成功的后续工作。该修订仅修收据判断，科学源及数值门不变。

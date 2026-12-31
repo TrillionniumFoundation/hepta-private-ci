@@ -392,7 +392,11 @@ finally:
             terminate_and_reap(child,child_identity,"Owned finally cleanup",0.)
     except BaseException as error:
         WRAPPER["cleanup_error"]={"type":type(error).__name__,"message":str(error)}
-    WRAPPER["child_termination_confirmed"]=child is None or child.poll() is not None
+    WRAPPER["child_launch_confirmed_absent"]=(child is None
+        and WRAPPER.get("child_spawn_outcome") is None)
+    WRAPPER["child_termination_confirmed"]=(
+        WRAPPER["child_launch_confirmed_absent"]
+        or (child is not None and child.poll() is not None))
     if child is not None:
         WRAPPER["child_returncode"]=child.returncode
     if child_started is not None:
