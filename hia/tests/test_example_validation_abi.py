@@ -15,9 +15,10 @@ import time
 
 from example_validation_common import ROOT, command, identity, recheck, track
 from example_validation_oracle import (
-    FIXTURE, ORIGINAL_MANIFEST_SHA256, NATIVE_MODULES,
+    FIXTURE, ORIGINAL_MANIFEST_SHA256, ORIGINAL_REVISION, ORIGINAL_TREE, NATIVE_MODULES,
     capture_dependencies, compile_and_execute, default_projection, originals,
 )
+from example_validation_workspace import admit_original_workspace, recheck_original_workspace
 from test_network_host_abi import native_inputs
 
 HERE = Path(__file__).resolve().parent
@@ -32,6 +33,8 @@ NEW_SOURCE_PATHS = (
     "hia/tests/test_example_validation_abi.py",
     "hia/tests/example_validation_common.py",
     "hia/tests/example_validation_oracle.py",
+    "hia/tests/example_validation_workspace.py",
+    "hia/tests/test_example_validation_workspace.py",
     "hia/tests/example_validation_raw.py",
     "hia/tests/test_automation_interval_math_abi.py",
     "hia/tests/automation_interval_math_oracle.py",
@@ -121,6 +124,9 @@ def execute(args, report, work):
     for path in sorted((sysroot / "lib").glob("*rustc_driver*")):
         track(report, path.resolve(strict=True))
     frozen = admit_sources(library, args, report)
+    original_root = admit_original_workspace(
+        report, args.original_source_root, args.original_tree_manifest, frozen,
+        revision=ORIGINAL_REVISION, tree=ORIGINAL_TREE, current_root=ROOT, work=work)
     spec = importlib.util.spec_from_file_location("execpolicy_whole_cases", FIXTURE / "cases.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -134,7 +140,8 @@ def execute(args, report, work):
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
     report["whole_object_input"] = track(report, input_path)
     report["whole_object_input_manifest"] = track(report, manifest_path)
-    versions = capture_dependencies(work, library, rustc, cargo, report, environment)
+    versions = capture_dependencies(work, library, rustc, cargo, report, environment,
+                                    original_root=original_root)
     compile_and_execute(work, library, rustc, versions, frozen, input_path, report, environment)
     raw_report = work / "raw.json"
     command([sys.executable, "-B", HERE / "example_validation_raw.py", library, raw_report],
@@ -161,6 +168,12 @@ def main():
     parser.add_argument("--rustc", type=Path, required=True)
     parser.add_argument("--cargo", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
+    original_root = os.environ.get("HIA_EXAMPLE_ORIGINAL_SOURCE_ROOT")
+    original_manifest = os.environ.get("HIA_EXAMPLE_ORIGINAL_TREE_MANIFEST")
+    parser.add_argument("--original-source-root", type=Path, default=original_root,
+                        required=original_root is None)
+    parser.add_argument("--original-tree-manifest", type=Path, default=original_manifest,
+                        required=original_manifest is None)
     args = parser.parse_args()
     args.report = args.report.resolve()
     work = args.report.with_suffix(".artifacts")
@@ -191,6 +204,11 @@ def main():
             report["inputs_unchanged"] = recheck(report)
         except BaseException as error:
             report.update(passed=False, input_recheck_error=f"{type(error).__name__}: {error}")
+            failure = failure or error
+        try:
+            report["original_workspace_unchanged"] = recheck_original_workspace(report)
+        except BaseException as error:
+            report.update(passed=False, original_workspace_recheck_error=f"{type(error).__name__}: {error}")
             failure = failure or error
         report["elapsed_seconds"] = time.monotonic() - started
         with args.report.open("x") as stream:
