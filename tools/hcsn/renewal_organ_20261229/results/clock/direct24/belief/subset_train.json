@@ -1,0 +1,428 @@
+{
+ "grid": [
+  [
+   0.6,
+   0.0
+  ],
+  [
+   0.6,
+   0.02
+  ],
+  [
+   0.6,
+   0.1
+  ],
+  [
+   0.6,
+   0.3
+  ],
+  [
+   0.75,
+   0.0
+  ],
+  [
+   0.75,
+   0.02
+  ],
+  [
+   0.75,
+   0.1
+  ],
+  [
+   0.75,
+   0.3
+  ],
+  [
+   0.9,
+   0.0
+  ],
+  [
+   0.9,
+   0.02
+  ],
+  [
+   0.9,
+   0.1
+  ],
+  [
+   0.9,
+   0.3
+  ]
+ ],
+ "runs": {
+  "ewma": [
+   {
+    "certified_impossible": 12,
+    "feasible": 0,
+    "min_blocked_lower": 113.92465881339656,
+    "passed": [],
+    "proof_chain": "64687cfeec898536033ef39f0de973b08a6d05c40fa75fdd53b95cbd015cc495",
+    "unresolved": 0,
+    "width": 1
+   },
+   {
+    "certified_impossible": 57,
+    "feasible": 9,
+    "min_blocked_lower": 4.402726715393844,
+    "passed": [
+     {
+      "cost": 3.836300431872034,
+      "keys": [
+       0,
+       1
+      ]
+     },
+     {
+      "cost": 1.7390535500655253,
+      "keys": [
+       0,
+       5
+      ]
+     },
+     {
+      "cost": 0.501488011835126,
+      "keys": [
+       0,
+       6
+      ]
+     },
+     {
+      "cost": 3.529626396151882,
+      "keys": [
+       0,
+       7
+      ]
+     },
+     {
+      "cost": 3.10708571521963,
+      "keys": [
+       0,
+       10
+      ]
+     },
+     {
+      "cost": 2.8579962969682198,
+      "keys": [
+       0,
+       11
+      ]
+     },
+     {
+      "cost": 0.7304827613548281,
+      "keys": [
+       1,
+       6
+      ]
+     },
+     {
+      "cost": 2.010881521107359,
+      "keys": [
+       4,
+       5
+      ]
+     },
+     {
+      "cost": 1.3560382754482776,
+      "keys": [
+       4,
+       10
+      ]
+     }
+    ],
+    "proof_chain": "6aa7a47c373d0fee95dcacfcb830382b2e2e75c4b5845b5c8a22336fb15b1d89",
+    "selected": [
+     0,
+     6
+    ],
+    "unresolved": 0,
+    "width": 2,
+    "witness": {
+     "certificate": {
+      "accepted": true,
+      "arithmetic_model": "Finite stored F64 feature rows and promoted F32 weights; binary64 round-to-nearest dot/subtraction with no overflow and gradual underflow. Bound uses gamma_(2d+3) and (4d+4)*2^-1074. Feature generation is not enclosed.",
+      "exact_stored_margin_pass": true,
+      "failed_margin_rows": [],
+      "maximum_readout_evaluation_error_bound": 1.8430561749484482e-15,
+      "minimum_certified_excess": 9.999835301725688e-06,
+      "minimum_certified_signed_margin": 0.00010999983530172568,
+      "observed_readout_values_inside_error_bounds": true,
+      "protected_rows": 354,
+      "stored_metric_budget": 4.0,
+      "stored_metric_budget_pass": true,
+      "stored_rms_coordinate_l1_update": 0.501488011835126,
+      "unseen_task_retention_claimed": false
+     },
+     "changed_protected": 0,
+     "dim": 26,
+     "extension_rms": [
+      0.4676804252515964,
+      0.5217185348622413
+     ],
+     "field": [
+      [
+       -0.04082513228058815,
+       -0.0,
+       -0.0,
+       -0.043679215013980865,
+       0.1398387998342514,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.17990738153457642,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.02361256815493107,
+       -0.04290056601166725
+      ],
+      [
+       0.04082513228058815,
+       0.0,
+       0.0,
+       0.043679215013980865,
+       -0.1398387998342514,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.17990738153457642,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.02361256815493107,
+       0.04290056601166725
+      ]
+     ],
+     "hits": 112,
+     "proof": {
+      "bound": "20273831927843663040934619338076073508483416621441/41171769660405236112097543737078776973725796401152",
+      "excluded": false,
+      "ids": [
+       14,
+       38,
+       176,
+       238,
+       312,
+       342
+      ],
+      "lower": 0.49242070707834895,
+      "m": [
+       4.219490120531893,
+       0.043786874777155274,
+       1.4125892284269042,
+       1.746036888251663,
+       0.9727809568327076,
+       0.4756441314916269
+      ],
+      "pft": "1344701c36dbc758974fefddb54e7f0cd5d42c3dcc9f08fba3418b35b5bba266"
+     },
+     "ratio": 1.1,
+     "weight_sha256": "ad4b51efe9ee7cf558bf1f6708e3b653f606dfdaa7a1b47145bc4df48571a3f8"
+    }
+   }
+  ],
+  "hcsn": [
+   {
+    "certified_impossible": 12,
+    "feasible": 0,
+    "min_blocked_lower": 237.7367405856161,
+    "passed": [],
+    "proof_chain": "ebbb758b83ae9895ca80bbe5172cdc51f035d8050a7b9af4f36208cefe64d606",
+    "unresolved": 0,
+    "width": 1
+   },
+   {
+    "certified_impossible": 59,
+    "feasible": 7,
+    "min_blocked_lower": 4.477471246185987,
+    "passed": [
+     {
+      "cost": 3.7702771933061747,
+      "keys": [
+       0,
+       1
+      ]
+     },
+     {
+      "cost": 1.5017270641507263,
+      "keys": [
+       0,
+       5
+      ]
+     },
+     {
+      "cost": 0.491090612918759,
+      "keys": [
+       0,
+       6
+      ]
+     },
+     {
+      "cost": 2.9382122345921897,
+      "keys": [
+       0,
+       11
+      ]
+     },
+     {
+      "cost": 0.694325315414392,
+      "keys": [
+       1,
+       6
+      ]
+     },
+     {
+      "cost": 1.892670451752277,
+      "keys": [
+       4,
+       5
+      ]
+     },
+     {
+      "cost": 1.2211441003064278,
+      "keys": [
+       4,
+       10
+      ]
+     }
+    ],
+    "proof_chain": "85470d10473611188d09961e0eae48db1ddbdb75bead20d5af9e45326b7f8907",
+    "selected": [
+     0,
+     6
+    ],
+    "unresolved": 0,
+    "width": 2,
+    "witness": {
+     "certificate": {
+      "accepted": true,
+      "arithmetic_model": "Finite stored F64 feature rows and promoted F32 weights; binary64 round-to-nearest dot/subtraction with no overflow and gradual underflow. Bound uses gamma_(2d+3) and (4d+4)*2^-1074. Feature generation is not enclosed.",
+      "exact_stored_margin_pass": true,
+      "failed_margin_rows": [],
+      "maximum_readout_evaluation_error_bound": 3.621944602684066e-15,
+      "minimum_certified_excess": 1.0001480020439699e-05,
+      "minimum_certified_signed_margin": 0.0001100014800204397,
+      "observed_readout_values_inside_error_bounds": true,
+      "protected_rows": 354,
+      "stored_metric_budget": 4.0,
+      "stored_metric_budget_pass": true,
+      "stored_rms_coordinate_l1_update": 0.491090612918759,
+      "unseen_task_retention_claimed": false
+     },
+     "changed_protected": 0,
+     "dim": 26,
+     "extension_rms": [
+      0.4676804252515964,
+      0.5217185348622413
+     ],
+     "field": [
+      [
+       -0.692745566368103,
+       -0.0,
+       -0.0,
+       -0.2620079517364502,
+       35.248714447021484,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -27.671051025390625,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.05795039236545563,
+       -0.029011502861976624
+      ],
+      [
+       0.692745566368103,
+       0.0,
+       0.0,
+       0.2620079517364502,
+       -35.248714447021484,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       27.671051025390625,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.05795039236545563,
+       0.029011502861976624
+      ]
+     ],
+     "hits": 114,
+     "proof": {
+      "bound": "230684402523517436404842932655289570992933829877412555/477812110832222908467764553061845615903145463218438144",
+      "excluded": false,
+      "ids": [
+       14,
+       176,
+       238,
+       290,
+       312,
+       336
+      ],
+      "lower": 0.4827931257785114,
+      "m": [
+       3.8851177915501616,
+       1.7875592793039206,
+       1.0835443113000873,
+       0.08348023640040192,
+       0.24076611138511994,
+       1.0276976875531416
+      ],
+      "pft": "de031d5f05a1c5fdc15fcdbada80cca22704b1ac076a553fe89db6382264d8f2"
+     },
+     "ratio": 1.1,
+     "weight_sha256": "f7cb6e298419b2b30625b29ded77679c86096424cffeb8bd213c8e176f6df32f"
+    }
+   }
+  ]
+ }
+}
