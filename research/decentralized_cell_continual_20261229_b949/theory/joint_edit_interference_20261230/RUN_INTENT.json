@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.joint-edit-controls-intent.v1",
+  "scope": "exact bounded arithmetic controls; no model training or natural data",
+  "files": [
+    {
+      "path": "joint_edit_interference.py",
+      "bytes": 6126,
+      "sha256": "0a20c9156ca1e9cd7453b9882defc3c09a0637b94f86b4e7ffc30acb69aae532",
+      "git_blob": "88ceafa2c973aab6f132d664c86c4345d9133efa"
+    },
+    {
+      "path": "test_joint_edit_interference.py",
+      "bytes": 7080,
+      "sha256": "f32ecba7c33f698018947e9aa4dff2c70dceb04484d4ff052042a53614d482f4",
+      "git_blob": "b2208b526449f642780891ff1f9e1f32a70d42aa"
+    },
+    {
+      "path": "THEORY_ZH.md",
+      "bytes": 6871,
+      "sha256": "3441c4f95e55179ca97b860455910c18f9385df1f4f031c671cd4cb8ef6af436",
+      "git_blob": "3b6a6bb73ce356e3c87bc0de1e3b33bf9eb10c08"
+    }
+  ],
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_joint_edit_interference"
+  ],
+  "declared_test_methods": 9,
+  "independent_raw_row_cases": 27,
+  "independent_all_subset_comparisons": 432,
+  "new_scientific_training_runs": 0
+}
