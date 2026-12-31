@@ -1,0 +1,179 @@
+{
+  "schema": "hepta.uniformization-independent-reference.budget.v1",
+  "status": "SOURCE_ONLY_PAPER_BUDGET_NOT_MEASURED",
+  "case_counts": {
+    "positive": 9,
+    "rejections": 23,
+    "total_candidate_calls": 32,
+    "reference_calls": 9,
+    "reference_on_rejections": 0
+  },
+  "reference": {
+    "degree": 64,
+    "states_minimum": 1,
+    "states_maximum": 4,
+    "block_dimension_maximum": 8,
+    "input_bits": 64,
+    "normalized_result_bits": 196608,
+    "operation_limit": 76000,
+    "per_call_ns": 5000000000,
+    "normal_all_calls_operations": 171212,
+    "terms_per_call": 64,
+    "tail_loop_terms_per_call": 65,
+    "total_finite_series_terms": 576,
+    "total_tail_loop_terms": 585
+  },
+  "reference_rows": [
+    {
+      "states": 1,
+      "calls": 1,
+      "input": 3,
+      "check": 8,
+      "compare": 6,
+      "abs": 2,
+      "add": 774,
+      "sub": 4,
+      "mul": 647,
+      "div": 262,
+      "total": 1706
+    },
+    {
+      "states": 2,
+      "calls": 6,
+      "input": 9,
+      "check": 14,
+      "compare": 12,
+      "abs": 8,
+      "add": 5144,
+      "sub": 10,
+      "mul": 4237,
+      "div": 1030,
+      "total": 10464
+    },
+    {
+      "states": 3,
+      "calls": 1,
+      "input": 19,
+      "check": 22,
+      "compare": 20,
+      "abs": 18,
+      "add": 16182,
+      "sub": 20,
+      "mul": 13975,
+      "div": 2310,
+      "total": 32566
+    },
+    {
+      "states": 4,
+      "calls": 1,
+      "input": 33,
+      "check": 32,
+      "compare": 30,
+      "abs": 32,
+      "add": 36960,
+      "sub": 34,
+      "mul": 32933,
+      "div": 4102,
+      "total": 74156
+    }
+  ],
+  "fixed_positive_operations": [
+    {
+      "case_id": "P01_h_zero",
+      "operations": 10464
+    },
+    {
+      "case_id": "P02_q_zero_d_nonzero",
+      "operations": 10464
+    },
+    {
+      "case_id": "P03_j_zero",
+      "operations": 10464
+    },
+    {
+      "case_id": "P04_l_zero_x_four",
+      "operations": 10464
+    },
+    {
+      "case_id": "P05_noncommuting_three",
+      "operations": 32566
+    },
+    {
+      "case_id": "P06_full_four_j32_m31",
+      "operations": 74156
+    },
+    {
+      "case_id": "P07_legal_negative_direction",
+      "operations": 10464
+    },
+    {
+      "case_id": "P08_rare_rate_2m63",
+      "operations": 10464
+    },
+    {
+      "case_id": "P09_one_state_d_zero",
+      "operations": 1706
+    }
+  ],
+  "candidate": {
+    "normal_operation_limit": 65536,
+    "source_declared_valid_operation_upper_bound_exclusive": 17000,
+    "reference_author_recomputed_exact_case_work": false,
+    "per_call_ns": 5000000000,
+    "r22_operation_limit": 1,
+    "r22_attempts": 2,
+    "r22_completed_terms": 0,
+    "r23_deadline_ns": 0,
+    "r23_attempts": 1,
+    "r23_completed_terms": 0,
+    "r23_expired": true
+  },
+  "time_scope": {
+    "reference_per_call_caps_sum_seconds": 45,
+    "candidate_per_call_caps_sum_seconds": 160,
+    "total_individual_caps_sum_seconds": 205,
+    "includes_outer_host": false,
+    "full_phase_seconds": null,
+    "tree_seconds": null,
+    "cleanup_seconds": null,
+    "actual_command": null,
+    "actual_run": "NOT_AUTHORIZED_BY_THIS_PACKAGE",
+    "single_primitive_preemptible": false
+  },
+  "representation": {
+    "general_reference_proved_normalized_bits_upper_exclusive": 144554,
+    "fixed_reference_proved_normalized_bits_upper_exclusive": 18142,
+    "fixed_reference_wire_bits": 18432,
+    "fixed_candidate_proved_normalized_bits_upper_exclusive": 61261,
+    "fixed_candidate_wire_bits": 65536,
+    "wire_integer_encoding": "lowercase_hex_signed_numerator_positive_denominator",
+    "reference_max_fraction_fields": 101,
+    "candidate_max_fraction_fields": 40,
+    "per_fraction_structural_overhead_bytes": 24,
+    "other_fields_per_record_bytes": 131072,
+    "conditional_reference_record_bytes_bound": 1064312,
+    "conditional_candidate_record_bytes_bound": 1442752,
+    "proposed_per_record_fsize_bytes": 2097152,
+    "concrete_serializer_implemented_here": false,
+    "general_reference_output_capacity_proved_by_fixed_fixture_bounds": false
+  },
+  "current_observation": {
+    "candidate_calls": 0,
+    "reference_calls": 0,
+    "ast_runs": 0,
+    "python_imports": 0,
+    "fd_calls": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "scientific_executions": 0,
+    "git_requests": 0
+  },
+  "unknown": {
+    "actual_wall_seconds": null,
+    "actual_cpu_seconds": null,
+    "actual_peak_rss": null,
+    "actual_maximum_bits": null,
+    "full_host_cost": null,
+    "physical_calibration": null
+  }
+}
