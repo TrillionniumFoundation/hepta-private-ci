@@ -1,0 +1,41 @@
+{
+  "sources": {
+    "clock_draw.py": "ff4e0eee65f1f1a941da171476044469041a892edb3374e27f61f6adde75edad",
+    "clock_fast.py": "63d89c1f9b814cfd534d372ebf8d8ef00b0e84a9cc85142b067f7e299d7090fd",
+    "clock_guard.py": "5ab6c128037ef1d16fa12860d99099c96ec29d82d14556beec83de6ee2c9c396",
+    "clock_bayes.py": "b45606ce8c3424bf140b767bdd584403b5d03fa8f1e8d5d1752d7ce1a47ba96d"
+  },
+  "order": "P_i=(Q(i + k*(n/32))) after inverse Q, k=0..31",
+  "primary": "mirror",
+  "cost_denominator": 8,
+  "baseline": "parent HCSN and reconstructed point",
+  "arms": [
+    "joint symmetry mirror",
+    "all_profiles",
+    "initial_strict",
+    "unfiltered",
+    "maximum",
+    "runs"
+  ],
+  "heldout": [
+    {
+      "seed": 8679235,
+      "pairs": 32768
+    }
+  ],
+  "development": [
+    {
+      "seed": 77241,
+      "pairs": 2048
+    },
+    {
+      "seed": 19487,
+      "pairs": 8192
+    },
+    {
+      "seed": 55234,
+      "pairs": 512
+    }
+  ],
+  "target": "Uniform 24 synthetic profiles. Both mirrored signs, paired unit. Report all and 18 non-static profiles. Confirmatory comparison uses + orientation on non-static profiles versus parent and versus point, exact one-sided paired binomial using discordances, each 0.025."
+}
