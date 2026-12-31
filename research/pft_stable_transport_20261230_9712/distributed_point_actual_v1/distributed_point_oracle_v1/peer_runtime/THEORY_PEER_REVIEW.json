@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.distributed-point-oracle.theory-peer.v1",
+  "reviewer": "runtime_reconcile",
+  "scope": "full theory and protocol text; no implementation or execution review",
+  "source": {
+    "path": "THEORY_ZH.md",
+    "bytes": 5434,
+    "lines": 92,
+    "sha256": "faa4836387c9e7a856006b299583853c935c791285e1be2215c64c8bcbe144e3"
+  },
+  "status": "accepted_subject_to_stated_implementation_conditions",
+  "mathematical_blockers_found": [],
+  "verified": [
+    "exact constrained per-column minimizer including Gram cross terms",
+    "nonnegative chain coefficient and tie derivatives",
+    "canonical endpoint left derivative preservation",
+    "convex partial minimization and 2c strong convexity",
+    "strict full-positive-domain head cutoff",
+    "complete-bracket strong-convex support lower",
+    "old-query upper and distance enclosure",
+    "complete nonoverlapping worker reduction and response-order independence"
+  ],
+  "implementation_conditions": [
+    "at u=1 only left derivative is semantically required and usable",
+    "complete per-column envelope and exclusive exhaustive ownership",
+    "reject missing duplicate and extra workers before state change",
+    "exact budgets and failure partial counts",
+    "summary identity does not establish honest computation or authorization"
+  ],
+  "not_reviewed": [
+    "point oracle core source",
+    "synthetic qualification",
+    "actual solve",
+    "physical network performance",
+    "trusted execution"
+  ],
+  "actual_work": {
+    "mathematical_static_review": 1,
+    "numerical_solver_runs": 0,
+    "synthetic_runs": 0,
+    "NPZ_reads": 0,
+    "model_forwards": 0,
+    "candidate_constructions": 0
+  }
+}
+

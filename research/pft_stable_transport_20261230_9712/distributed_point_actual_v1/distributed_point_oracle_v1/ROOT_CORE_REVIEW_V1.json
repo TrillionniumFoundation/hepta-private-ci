@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.point-oracle.root-source-review.v1",
+  "status": "accepted_for_bound_input_adapter",
+  "reviewer": "root",
+  "review_type": "independent mathematical and source inspection; no execution",
+  "date_user_timezone": "2026-12-30 America/New_York",
+  "reviewed_full_files": {
+    "point_oracle.py": "628d80375cd7e9c25de9efd1cf1642cca9a76faefe43654dabc4490025592b9e",
+    "test_point_oracle.py": "7fe5a6fcd3f5b918ac1644b7664e261594609a3de56985e671bfbc104b4e2968",
+    "qualification_operator.py": "c9156ac0d039d9634d00f5a68b73746fe928b8cb5a14ccb3c11ee61017224966",
+    "THEORY_ZH.md": "faa4836387c9e7a856006b299583853c935c791285e1be2215c64c8bcbe144e3"
+  },
+  "findings": [
+    "All seven principal minors and symmetry are checked; the per-column quadratic and energy line retain all Gram cross terms.",
+    "The exact minimizer in kappa is the maximum of the hard floor and unconstrained energy line. The common derivative multiplier is nonnegative and zero on the energy line, so ties and signed w are handled correctly.",
+    "At u=1 only the true left derivative is used; right is null, preserving closed-interval envelope endpoint semantics.",
+    "Partial minimization preserves convexity. The reciprocal head supplies modulus 2c throughout 0<u<=1; the cutoff excludes only energies strictly larger than a feasible u=1 value.",
+    "Each updated bracket retains the unique minimizer. A support lower over that bracket, historical feasible upper, and gap/c distance square remain valid even if the best queried point is outside the final bracket.",
+    "Canonical response parsing requires a complete exact-once worker set and exact context/round/u. This does not prove worker honesty.",
+    "Qualification uses an independent vector-norm objective, one-sided quadratic interpolation, and two explicitly counted old small-instance reference calls. The report preserves the missing internal trace for one direct determinant-rejection case."
+  ],
+  "qualification_observed": {
+    "controls_sha256": "b12bed9dcd1539be693b327190e9f914d3bdb40068f9780350a55417c6848940",
+    "operator_sha256": "86617816c49e37ef7537d3f8bf79604284ed5c6715b160ed804cc55893bfe6b3",
+    "distinct_cases": 31,
+    "passed": 31,
+    "source_unchanged": true,
+    "terminal_confirmed": true
+  },
+  "adapter_requirements": [
+    "Bind the new point context to the full ownership partition as well as fixed Gram, exact w, canonical h envelopes, parent, basis and original artifact identities.",
+    "Verify the inherited sealed sources before the unique actual solve. Only decode the original w member once; do not reconstruct Gram in floating point.",
+    "Use a dedicated ideal-family result status, finite child resources, complete terminal cleanup and explicit per-stage cost.",
+    "Report logical message bytes separately from initial distribution and physical network cost."
+  ],
+  "executed_here": {
+    "qualifications": 0,
+    "actual_solves": 0,
+    "NPZ_decodes": 0,
+    "model_forwards": 0,
+    "candidate_constructions": 0
+  },
+  "remaining_claim_limits": [
+    "No historical model identifiability",
+    "No stored-weight global-optimality conclusion from this ideal solver",
+    "No physical network, node-honesty or end-to-end training benefit established"
+  ]
+}

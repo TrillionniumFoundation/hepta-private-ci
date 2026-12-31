@@ -1,0 +1,64 @@
+{
+  "actual_started": false,
+  "edits": [
+    {
+      "from": "\"\"\"V2: bounded aggregate child with uniform terminal cleanup on every exit.\"\"\"",
+      "to": "\"\"\"Point ideal-family operator derived from unchanged V2 process machinery.\"\"\""
+    },
+    {
+      "from": "'cpu_seconds': 30, 'wall_seconds': 40",
+      "to": "'cpu_seconds': 120, 'wall_seconds': 180"
+    },
+    {
+      "from": "'hepta.all-kappa-storage.aggregate-operator.v2'",
+      "to": "'hepta.point-actual.operator.v1'"
+    },
+    {
+      "from": "'real_NPZ_reads': 0, 'model_forwards': 0",
+      "to": "'operator_direct_NPZ_reads': 0, 'operator_model_forwards': 0"
+    },
+    {
+      "from": "'candidate_constructions': 0, 'bootstrap_file_reads_attempted'",
+      "to": "'operator_candidate_constructions': 0, 'bootstrap_file_reads_attempted'"
+    },
+    {
+      "from": "'AGGREGATE_RESULTS.public.json'",
+      "to": "'POINT_RESULTS.public.json'"
+    },
+    {
+      "from": "'AGGREGATE_TRACE.private.json'",
+      "to": "'POINT_WITNESS.private.json'"
+    },
+    {
+      "from": "'bounded_all_feasible_kappa_storage_family'",
+      "to": "'bounded_all_feasible_kappa_ideal_family'"
+    },
+    {
+      "from": "receipt['child_status'] = result['status']; receipt['child_counts'] = result['work']",
+      "to": "receipt['child_status'] = result['status']; receipt['child_counts'] = result['work']\n            receipt['child_claim_valid'] = result.get('result_valid_for_claim') is True"
+    },
+    {
+      "from": "receipt.get('child_status') == 'bounded_all_feasible_kappa_ideal_family' else 'failed'",
+      "to": "receipt.get('child_status') == 'bounded_all_feasible_kappa_ideal_family' and receipt.get('child_claim_valid') else 'failed'"
+    }
+  ],
+  "new_source_sha256": "57ddf18d455faab4bc7b16c09cf755293819afaca65dcf4db59a946d05e446e6",
+  "old_source_edited": false,
+  "profile": {
+    "address_space_bytes": 536870912,
+    "cpu_seconds": 120,
+    "cpus": 1,
+    "file_bytes": 67108864,
+    "threads": 1,
+    "wall_seconds": 180
+  },
+  "schema": "hepta.point-operator.derivation.v1",
+  "source_sha256": "64ca23e486dfe3ab7c3f23d34f7324a830064b22beb50149d6af1ea61bdc601c",
+  "unchanged_BOOTSTRAP_utf8_sha256": "08b897eb75d04dd13656e753448f800949e7e871a0099905ed6253ee9193419c",
+  "unchanged_function_AST": [
+    "strict_json",
+    "checked_bytes",
+    "constrain",
+    "cleanup_child"
+  ]
+}

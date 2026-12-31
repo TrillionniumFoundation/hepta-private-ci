@@ -1,0 +1,54 @@
+{
+  "NPZ_reads": 0,
+  "actual_solver_runs": 0,
+  "candidate_constructions": 0,
+  "controls_identity": {
+    "bytes": 124542,
+    "sha256": "b12bed9dcd1539be693b327190e9f914d3bdb40068f9780350a55417c6848940"
+  },
+  "core_identity": {
+    "bytes": 18051,
+    "sha256": "628d80375cd7e9c25de9efd1cf1642cca9a76faefe43654dabc4490025592b9e"
+  },
+  "counts": {
+    "cases_attempted": 31,
+    "cases_completed": 31,
+    "cases_passed": 31,
+    "independent_kappa_coordinates": 79,
+    "independent_vector_body_attempted": 33,
+    "independent_vector_body_completed": 33,
+    "new_solver_calls_attempted": 6,
+    "new_solver_calls_completed": 5,
+    "old_reference_calls_attempted": 2,
+    "old_reference_calls_completed": 2,
+    "oracle_preparations_attempted": 25,
+    "oracle_preparations_completed": 18
+  },
+  "helper_counter_scope": "oracle_preparations counters count the explicit prepare helper only; solve-internal preparation and three direct preparation controls are not added to that helper counter",
+  "initial_distribution_measured": false,
+  "model_forwards": 0,
+  "operator_identity": {
+    "bytes": 4778,
+    "sha256": "86617816c49e37ef7537d3f8bf79604284ed5c6715b160ed804cc55893bfe6b3"
+  },
+  "physical_network_measured": false,
+  "protocol_identity": {
+    "bytes": 1848,
+    "sha256": "5462e0d85cbf843d8da04955b218fe401a0369b4cdc0294f3122eae917ab3a3a"
+  },
+  "qualification_process_attempts": 1,
+  "schema": "hepta.point-oracle.qualification-summary.v1",
+  "scope": "qualified synthetic logical point protocol and mathematical solver; actual source review and bound inputs remain root responsibility",
+  "source_unchanged": true,
+  "status": "passed",
+  "terminal_confirmed": true,
+  "trace_coverage_note": "Per-call traces are retained for helper/solve calls and the two budget-specific direct preparations. The direct negative-full-determinant rejection is observed as a passed case but its internal trace was not exported; its process cost is included in the full child receipt. No missing trace is reconstructed.",
+  "whole_child_cost": {
+    "complete_child_cost_available": true,
+    "cpu_system_seconds": 0.09937499999999999,
+    "cpu_user_seconds": 0.376386,
+    "peak_rss_kib": 14464,
+    "scope": "entire new controls child including interpreter and serialization, through bounded reap; inner time is nested",
+    "wall_seconds": 0.570768556000985
+  }
+}

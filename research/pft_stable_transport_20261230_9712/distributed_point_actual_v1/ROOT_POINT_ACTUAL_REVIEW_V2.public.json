@@ -1,0 +1,255 @@
+{
+  "actual_started": false,
+  "coefficient_byte_recovery": {
+    "NPZ_decodes": 0,
+    "archive_bytes": 4561733,
+    "archive_sha256": "03065f9947f963d57c34f3fab1b09a4290d397d702077c871ca6e04a7698d387",
+    "member": "actual_v1/construction/FIXED_COEFFICIENTS.private.npz",
+    "member_bytes": 24984,
+    "member_sha256": "83e4d6cc6551fceec8a5f02c6bdafb9367764f89aea1097470c273d503061241",
+    "model_runs": 0,
+    "schema": "hepta.point-coefficient-byte-recovery.v4",
+    "scientific_solve_calls": 0
+  },
+  "core_review": "d84141b9988535d118220bf41801f299aa1fa7882f4b52fe78268978defbc8da",
+  "decision": "accepted_for_one_frozen_actual_solve",
+  "limits": {
+    "address_space_bytes": 536870912,
+    "cpu_seconds": 120,
+    "cpus": 1,
+    "file_bytes": 67108864,
+    "threads": 1,
+    "wall_seconds": 180
+  },
+  "npz_decodes": 0,
+  "old_tests_rerun": 0,
+  "pending_missing": [],
+  "precheck": [
+    {
+      "bytes": 24984,
+      "group": "inputs",
+      "role": "coefficients",
+      "sha256": "83e4d6cc6551fceec8a5f02c6bdafb9367764f89aea1097470c273d503061241"
+    },
+    {
+      "bytes": 2699363,
+      "group": "inputs",
+      "role": "forward",
+      "sha256": "f12a4f29d145b1fef5708637fbc48008a96c6fc244e936803aa79ac13228424f"
+    },
+    {
+      "bytes": 5784,
+      "group": "inputs",
+      "role": "global_freeze",
+      "sha256": "c3dc7e2f3fcec8e61c1a37c14bab3b1a90846e2fee50cef81acaf4c9ca4964fa"
+    },
+    {
+      "bytes": 8414,
+      "group": "inputs",
+      "role": "global_manifest",
+      "sha256": "d2eaf6aa2b13d90d4059d2f8b394729ae619469a9d51886fbf4c4d3240db276c"
+    },
+    {
+      "bytes": 7513,
+      "group": "inputs",
+      "role": "input_manifest",
+      "sha256": "d5100e2448079a733856c23e1a584c63e2b8979d19a3f0f1d186a8ce6aaf1fa4"
+    },
+    {
+      "bytes": 7890,
+      "group": "inputs",
+      "role": "joint_freeze",
+      "sha256": "2e654867cb3f6ddb8ee573721a5fc5a0c5df4792aa0e87f454c86c300f14f130"
+    },
+    {
+      "bytes": 64540,
+      "group": "inputs",
+      "role": "joint_public",
+      "sha256": "f916db0947d2575de43471fcc40244d48b780e9ac99dce21001a3f45fa6e1d0c"
+    },
+    {
+      "bytes": 2878,
+      "group": "inputs",
+      "role": "joint_request",
+      "sha256": "7ce62c80df49d0bc1c730f397fda9e9b9f8fc33f642bd55167af491366c2232d"
+    },
+    {
+      "bytes": 17198,
+      "group": "inputs",
+      "role": "joint_witness",
+      "sha256": "9d87323ecd366eb8f8b1a56b29dc9146218e00bcfad74ffc9e8fdd601ab31681"
+    },
+    {
+      "bytes": 4265,
+      "group": "inputs",
+      "role": "ledger_context",
+      "sha256": "10cce968608ca1507e18ea82f5a38a8ce8d643634c2eff5037e9156eb5911f72"
+    },
+    {
+      "bytes": 5697,
+      "group": "inputs",
+      "role": "ledger_freeze",
+      "sha256": "b393d473b2feaecf4c2fc836971a4aa3b911514010cd843cc538d4411663a6dc"
+    },
+    {
+      "bytes": 35373,
+      "group": "inputs",
+      "role": "ledger_profile",
+      "sha256": "85c0f6fee31999e06b5e558976c1ad31d1735ba9b80bbb8dfc96b6cd606eef55"
+    },
+    {
+      "bytes": 114096,
+      "group": "inputs",
+      "role": "ledger_public",
+      "sha256": "16abd9a0168df005284d9f1bd95811dde16fb61bacbb8a7b8f90ac4cd803a66c"
+    },
+    {
+      "bytes": 2178,
+      "group": "inputs",
+      "role": "ledger_seal",
+      "sha256": "f0ebbb241ecc8356beb01b14332f7331256bb171e2e37a6c037b2daeff04d40f"
+    },
+    {
+      "bytes": 5675,
+      "group": "inputs",
+      "role": "original_manifest",
+      "sha256": "6616a9e00a3eae306dd9ffbf357574f88650264e69018e0ed488caac68f75733"
+    },
+    {
+      "bytes": 3215,
+      "group": "inputs",
+      "role": "original_protocol",
+      "sha256": "0609046a97db2bb0aff7c5ab42ff213382f828871a74ff0614d53d3cd6c1b239"
+    },
+    {
+      "bytes": 15271,
+      "group": "sources",
+      "role": "adapter_controls",
+      "sha256": "ed1e1b3a2f0ae9540f7e6d9515770b14856595b8ca7ec748842e7537347834a9"
+    },
+    {
+      "bytes": 5420,
+      "group": "sources",
+      "role": "adapter_operator_receipt",
+      "sha256": "27d656f1e2b9bb991c689d0660cf9eee27ee17666a78e152a676e7be68ba9a47"
+    },
+    {
+      "bytes": 1887,
+      "group": "sources",
+      "role": "adapter_qualification_protocol",
+      "sha256": "9785a9615ecebafb425822ae7e5972b0eca800f4b4da288dc62b83ca6f3cc0dd"
+    },
+    {
+      "bytes": 10254,
+      "group": "sources",
+      "role": "adapter_test",
+      "sha256": "317be3d32fa2da377dab72f13dc378e3e80f7f1bf12237cf36e091b373e72205"
+    },
+    {
+      "bytes": 2643,
+      "group": "sources",
+      "role": "arithmetic_budget_proof",
+      "sha256": "533556a16dacfec19e132ff1c963de4e1f91241c0e457de8e9c19ba33a89cb0f"
+    },
+    {
+      "bytes": 19879,
+      "group": "sources",
+      "role": "binding",
+      "sha256": "5fbbe94d91db50974ac4366c4d415d90aa7e0102114a0fb734b7897d6c1c2a5b"
+    },
+    {
+      "bytes": 18051,
+      "group": "sources",
+      "role": "core",
+      "sha256": "628d80375cd7e9c25de9efd1cf1642cca9a76faefe43654dabc4490025592b9e"
+    },
+    {
+      "bytes": 124542,
+      "group": "sources",
+      "role": "core_controls",
+      "sha256": "b12bed9dcd1539be693b327190e9f914d3bdb40068f9780350a55417c6848940"
+    },
+    {
+      "bytes": 4778,
+      "group": "sources",
+      "role": "core_operator_receipt",
+      "sha256": "86617816c49e37ef7537d3f8bf79604284ed5c6715b160ed804cc55893bfe6b3"
+    },
+    {
+      "bytes": 3267,
+      "group": "sources",
+      "role": "core_review",
+      "sha256": "d84141b9988535d118220bf41801f299aa1fa7882f4b52fe78268978defbc8da"
+    },
+    {
+      "bytes": 4317,
+      "group": "sources",
+      "role": "input_roster",
+      "sha256": "d69bd495020f780d07b5b815d47aa8d8cdc8ebeaf4f2778261dd9bb311d5ef31"
+    },
+    {
+      "bytes": 10042,
+      "group": "sources",
+      "role": "operator",
+      "sha256": "57ddf18d455faab4bc7b16c09cf755293819afaca65dcf4db59a946d05e446e6"
+    },
+    {
+      "bytes": 2371,
+      "group": "sources",
+      "role": "operator_derivation",
+      "sha256": "541373d775c32cccb479287998ae46f5e86aeffebd3e7e97b429732feda5978a"
+    },
+    {
+      "bytes": 9913,
+      "group": "sources",
+      "role": "operator_helpers",
+      "sha256": "64ca23e486dfe3ab7c3f23d34f7324a830064b22beb50149d6af1ea61bdc601c"
+    },
+    {
+      "bytes": 11694,
+      "group": "sources",
+      "role": "runner",
+      "sha256": "aadce26a3e8f7bbd0062afc6b8900bda9e4b738971c5675a6ce3bf51e96992c1"
+    },
+    {
+      "bytes": 5434,
+      "group": "sources",
+      "role": "theory",
+      "sha256": "faa4836387c9e7a856006b299583853c935c791285e1be2215c64c8bcbe144e3"
+    }
+  ],
+  "private_review_sha256": "344fecf41b133fa4042b9d072c4cab7c3a9f42129100eee4282eaffbba831265",
+  "public_projection": "Only local recovery copied_path is omitted; frozen role/size/hash records are retained.",
+  "qualification": {
+    "cases": 26,
+    "passed": 26,
+    "reexecuted_by_root": false,
+    "source_unchanged": true
+  },
+  "review_findings": [
+    "Immutable input chain binds 15 metadata JSON records, original fixed coefficient archive, Gram, head basis, physical rows, old exact comparison completion, and worker ownership.",
+    "Adapter validates full continuous convex envelope on [0,1] from retained affine segments; no new hull recomputation.",
+    "Only real NPZ member w is decoded once after exact whole-archive and array-byte identity checks; 764 values are promoted exactly.",
+    "Core computes complete ideal-kappa value/one-sided derivatives, includes head cost once, and reports its finite-round exact bound; target success is not presumed.",
+    "Initial u=1 has no right derivative; exact strong-convex support and full-domain exclusion remain valid.",
+    "New process operator preserves reviewed V2 cleanup machinery, uses explicit 120 CPU-second/180 wall-second/1 CPU/512 MiB limits and never retries science.",
+    "One actual solve is authorized only after every frozen reference matches. Old solver/controls, model forwards and candidate construction are outside this run.",
+    "Four logical workers are not four physical hosts; initial distribution and physical network remain unmeasured."
+  ],
+  "reviewed_in_full": [
+    "point_oracle.py",
+    "THEORY_ZH.md",
+    "point_actual_binding.py",
+    "point_actual_runner.py",
+    "point_actual_operator.py",
+    "test_point_actual_binding.py",
+    "binding_qualification_operator.py",
+    "ARITHMETIC_BUDGET_V1.md",
+    "OPERATOR_DERIVATION_V1.json",
+    "ACTUAL_PROTOCOL_V1.private.json",
+    "ACTUAL_REQUEST_V1.private.json",
+    "binding_qualification_v1/CONTROLS.json",
+    "binding_qualification_v1/OPERATOR_RECEIPT.json"
+  ],
+  "schema": "hepta.point-actual.root-source-review.v1"
+}
