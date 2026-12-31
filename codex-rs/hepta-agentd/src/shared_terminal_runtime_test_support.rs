@@ -89,6 +89,12 @@ pub(super) fn learning(
     )
 }
 
+#[derive(Clone, Copy)]
+enum Startup {
+    Starting,
+    Running,
+}
+
 pub(crate) struct Fixture {
     pub root: tempfile::TempDir,
     pub registry: FleetRegistry,
@@ -111,6 +117,19 @@ impl Fixture {
     pub async fn with_bootstrap(
         mode: WitnessMode,
         configure: impl FnOnce(SharedTerminalRuntimeBootstrapV1) -> SharedTerminalRuntimeBootstrapV1,
+    ) -> Self {
+        Self::with_startup(mode, configure, Startup::Running).await
+    }
+
+    /// Cold-process fixtures leave Fleet promotion to the actual daemon probe.
+    pub async fn starting(mode: WitnessMode) -> Self {
+        Self::with_startup(mode, std::convert::identity, Startup::Starting).await
+    }
+
+    async fn with_startup(
+        mode: WitnessMode,
+        configure: impl FnOnce(SharedTerminalRuntimeBootstrapV1) -> SharedTerminalRuntimeBootstrapV1,
+        startup: Startup,
     ) -> Self {
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
@@ -171,6 +190,20 @@ impl Fixture {
         );
         let source_id =
             AgentId::parse("00000000-0000-4000-8000-000000000031").expect("source owner");
+        if matches!(startup, Startup::Starting) {
+            let source_workspace = canonical.join("source-workspace");
+            std::fs::create_dir(&source_workspace).expect("source workspace");
+            registry
+                .register(
+                    AgentManifest::new(
+                        source_id.clone(),
+                        WorkspaceBinding::new(&source_workspace, &fleet).expect("source binding"),
+                        ResourceBudget::local_default(),
+                    )
+                    .expect("source manifest"),
+                )
+                .expect("physical source is registered");
+        }
         let source = Arc::new(
             CognitiveStore::open(&fleet.layout().agent(&source_id))
                 .await
@@ -224,9 +257,11 @@ impl Fixture {
         state
             .mark_runtime_prerequisites_ready()
             .expect("runtime stores and revocation baseline");
-        registry
-            .compare_and_transition(&identity.agent_id, 1, AgentLifecycle::Running)
-            .expect("running");
+        if matches!(startup, Startup::Running) {
+            registry
+                .compare_and_transition(&identity.agent_id, 1, AgentLifecycle::Running)
+                .expect("running");
+        }
         state.refresh_generation().expect("current generation");
         Self {
             root,

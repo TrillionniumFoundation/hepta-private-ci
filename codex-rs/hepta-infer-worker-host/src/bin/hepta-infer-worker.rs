@@ -17,6 +17,9 @@ mod cli;
 #[path = "../native_cli_shared_learning.rs"]
 mod shared;
 
+#[path = "../native_cli_lattice.rs"]
+mod lattice;
+
 fn main() -> anyhow::Result<()> {
     codex_arg0::arg0_dispatch_or_else(|paths| async move {
         run(paths).await.map_err(anyhow::Error::from_boxed)
@@ -29,11 +32,12 @@ async fn run(
     let options = match cli::parse(std::env::args().skip(1))? {
         cli::Invocation::Help => {
             println!(
-                "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N] [--shared-learning-config ABSOLUTE_JSON --shared-learning-config-digest HEX]\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch.\n--context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port."
+                "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N] [--shared-learning-config ABSOLUTE_JSON --shared-learning-config-digest HEX]\nAlternative numerical profile: --profile hcsn-lattice-query --query-config ABSOLUTE_JSON --query-config-digest HEX --state 0..8. Requires an already registered DatasetIndependent head and returns exact read-only advice.\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch.\n--context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port."
             );
             return Ok(());
         }
         cli::Invocation::Run(options) => *options,
+        cli::Invocation::Lattice(options) => return lattice::run(paths, options).await,
     };
     let shared = shared::Prepared::open(&options)?;
     let intelligence = options

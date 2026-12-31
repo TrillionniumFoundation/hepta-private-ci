@@ -18,12 +18,15 @@ use crate::AgentdIntuitionPolicyHostV1;
 use crate::AgentdSharedReplayHostV1;
 use crate::AgentdState;
 use crate::IntuitionPolicyLearningSink;
+use crate::PublishedHcsnLatticeModelV1;
 use crate::PublishedHcsnPenPhaseModelV1;
 use crate::PublishedSharedTerminalModelV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
+#[path = "shared_terminal_lattice_runtime.rs"]
+mod lattice;
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]
@@ -50,6 +53,10 @@ const MAX_TERMINAL_RESIDENT_MODELS: usize = 64;
 #[cfg(test)]
 #[path = "hcsn_pen_runtime_tests.rs"]
 mod pen_tests;
+
+#[cfg(test)]
+#[path = "hcsn_lattice_runtime_tests.rs"]
+mod lattice_tests;
 
 /// Consumed once by AgentdConfig. Signed ledger/artifact lifetimes use the native
 /// Agentd Unix millisecond clock. Memory grants keep their own seconds clock.
@@ -157,6 +164,7 @@ struct ResidentModel {
 enum ResidentValue {
     Terminal(Box<PublishedSharedTerminalModelV1>),
     PenPhase(Box<PublishedHcsnPenPhaseModelV1>),
+    Lattice(Box<PublishedHcsnLatticeModelV1>),
 }
 
 impl SharedTerminalRuntimeOwnerV1 {
@@ -243,7 +251,8 @@ impl SharedTerminalRuntimeOwnerV1 {
                             | SharedTerminalRuntimeReplyV1::Candidate(_)
                             | SharedTerminalRuntimeReplyV1::Loaded(_)
                             | SharedTerminalRuntimeReplyV1::Prediction(_)
-                            | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_) => None,
+                            | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_)
+                            | SharedTerminalRuntimeReplyV1::LatticePrediction(_) => None,
                         };
                         Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
                             recovery: recovery.map(Box::new),
@@ -569,6 +578,15 @@ impl SharedTerminalRuntimeOwnerV1 {
                 self.predict_pen_phase(&model, &points, state, cancellation)
                     .await?
             }
+            Request::LoadLattice {
+                manifest,
+                snapshot,
+                payload,
+            } => self.load_lattice(*manifest, snapshot, payload, state, cancellation)?,
+            Request::PredictLattice {
+                model,
+                belief_state,
+            } => self.predict_lattice(&model, belief_state, state, cancellation)?,
         })
     }
 }
