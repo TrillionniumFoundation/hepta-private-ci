@@ -1,0 +1,170 @@
+{
+ "activity": {
+  "non_speech_can_pass": true,
+  "positive_accepted": true,
+  "structural_negatives": 17
+ },
+ "exact": {
+  "adjacent_exact_checks": 1043,
+  "max_coverage_noncoverage": 0.00856,
+  "max_risk_noncoverage": 0.0077073466292589396,
+  "per_tail": 0.05,
+  "populations": 75
+ },
+ "example": {
+  "actions_wrong_rate": 0.7246376811594203,
+  "all_correct_probability_if_true_error_8pct": 0.06382609913123043,
+  "fixed_threshold_one_sided_cluster_bound_zero_errors": 0.08678118929147494,
+  "invalid_independent_row_zero_error_bound": 0.0009073857350153647,
+  "loose_min_coverage": 0.3,
+  "loose_target": 0.35,
+  "loose_threshold": 0.2,
+  "strict": {
+   "always_abstain": true,
+   "beta": 0.05,
+   "candidates": [
+    {
+     "cutoff": 0.0,
+     "eligible": false,
+     "modes": {
+      "l": {
+       "correct": 1154,
+       "coverage_lower_ppm": 803957,
+       "horizon": 1683,
+       "issued": 1649,
+       "observed_accuracy_given_issue": 0.6998180715585203,
+       "observed_coverage": 1.0,
+       "observed_unconditional_success": 0.6998180715585203,
+       "risk_upper_ppm": 427891,
+       "rows": 1649,
+       "wrong": 495
+      },
+      "p": {
+       "correct": 1420,
+       "coverage_lower_ppm": 804932,
+       "horizon": 1683,
+       "issued": 1651,
+       "observed_accuracy_given_issue": 0.8600847970926712,
+       "observed_coverage": 1.0,
+       "observed_unconditional_success": 0.8600847970926712,
+       "risk_upper_ppm": 296715,
+       "rows": 1651,
+       "wrong": 231
+      }
+     },
+     "pooled_accuracy_lower_ppm": 572109,
+     "pooled_coverage_lower_ppm": 803957
+    },
+    {
+     "cutoff": 0.2,
+     "eligible": false,
+     "modes": {
+      "l": {
+       "correct": 1154,
+       "coverage_lower_ppm": 562620,
+       "horizon": 1683,
+       "issued": 1154,
+       "observed_accuracy_given_issue": 1.0,
+       "observed_coverage": 0.6998180715585203,
+       "observed_unconditional_success": 0.6998180715585203,
+       "risk_upper_ppm": 241834,
+       "rows": 1649,
+       "wrong": 0
+      },
+      "p": {
+       "correct": 1420,
+       "coverage_lower_ppm": 692308,
+       "horizon": 1683,
+       "issued": 1420,
+       "observed_accuracy_given_issue": 1.0,
+       "observed_coverage": 0.8600847970926712,
+       "observed_unconditional_success": 0.8600847970926712,
+       "risk_upper_ppm": 205858,
+       "rows": 1651,
+       "wrong": 0
+      }
+     },
+     "pooled_accuracy_lower_ppm": 758166,
+     "pooled_coverage_lower_ppm": 562620
+    },
+    {
+     "cutoff": 0.95,
+     "eligible": false,
+     "modes": {
+      "l": {
+       "correct": 0,
+       "coverage_lower_ppm": 0,
+       "horizon": 1683,
+       "issued": 0,
+       "observed_accuracy_given_issue": null,
+       "observed_coverage": 0.0,
+       "observed_unconditional_success": 0.0,
+       "risk_upper_ppm": 1000000,
+       "rows": 1649,
+       "wrong": 0
+      },
+      "p": {
+       "correct": 0,
+       "coverage_lower_ppm": 0,
+       "horizon": 1683,
+       "issued": 0,
+       "observed_accuracy_given_issue": null,
+       "observed_coverage": 0.0,
+       "observed_unconditional_success": 0.0,
+       "risk_upper_ppm": 1000000,
+       "rows": 1651,
+       "wrong": 0
+      }
+     },
+     "pooled_accuracy_lower_ppm": 0,
+     "pooled_coverage_lower_ppm": 0
+    }
+   ],
+   "cutoff": null,
+   "h": 51,
+   "min_coverage": 0.01,
+   "per_tail": [
+    1,
+    240
+   ],
+   "persons": 33,
+   "risk_target": 0.05,
+   "scope": "population_ratio_of_wrong_to_issued",
+   "slots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "users_wrong_rate": 0.05
+ },
+ "invalid_protocols_denied": 8,
+ "rank": {
+  "exchangeable_rotations": 20,
+  "pooled_33": {
+   "union": {
+    "always_abstain": false,
+    "cutoff": 1.0,
+    "next_speaker_marginal_any_error_upper": 0.029411764705882353,
+    "order": 33
+   }
+  },
+  "rotations_emitting": 1,
+  "rotations_with_false_action": 1,
+  "separate_33_disabled": true,
+  "tolerance_58_disabled": true,
+  "tolerance_59": {
+   "union": {
+    "always_abstain": false,
+    "calibration_failure_upper": 0.048494525249423236,
+    "cutoff": 1.0,
+    "order": 59
+   }
+  },
+  "wrong_given_issue": 1.0
+ },
+ "scope": "synthetic_only"
+}
