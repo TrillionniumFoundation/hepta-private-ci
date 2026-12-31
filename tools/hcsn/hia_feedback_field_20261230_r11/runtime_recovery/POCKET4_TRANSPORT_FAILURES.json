@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.hcsn.observer.transport-failures.v1",
+  "source_archive_read_failures": [
+    {
+      "offset": 3604480,
+      "reason": "SSH mux session refused; same pinned read recovered"
+    },
+    {
+      "offset": 3801088,
+      "reason": "SSH mux session refused; same pinned read recovered"
+    }
+  ],
+  "restore_source_write": {
+    "first_result": "SSH connection setup refused; endpoint selection reported no eligible reachable endpoint",
+    "first_result_terminal_write_claim": false,
+    "subsequent_file_info": "FileNotFoundError for this exact proposed file",
+    "recovery": "Exact create-only request reused; normal acknowledgement with SHA 0e05749602ca349e52301b009b7e39575198bbd2a96755af149ba2b271126175",
+    "subsequent_restore_source_before_after_match": true
+  },
+  "no_source_or_test_execution_was_replayed": true,
+  "resource_probe_and_build_failures_from_earlier_ROG_history_remain_in_prior_archives": true
+}
