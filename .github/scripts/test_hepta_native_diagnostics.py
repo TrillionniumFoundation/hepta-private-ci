@@ -187,6 +187,105 @@ class DiagnosticTests(unittest.TestCase):
         self.assertLessEqual(len(stdout.getvalue().encode()), diagnostics.MANIFEST_LIMIT)
 
 
+    def test_real_reserved_blocks_are_released_before_diagnostic_copy(self):
+        self.source("summary.json", b'{"passed":false}')
+        with mock.patch.object(diagnostics, "RESERVE_BYTES", 1024**2):
+            record = diagnostics.reserve_space(self.env)
+            payload = self.root / "hia-diagnostics-reserve-native-12-3/payload"
+            self.assertGreaterEqual(payload.stat().st_blocks * 512, 1024**2)
+            original = diagnostics.atomic_write
+
+            def observe_release(path, raw):
+                self.assertTrue(payload.exists())
+                self.assertEqual(payload.stat().st_size, 0)
+                original(path, raw)
+
+            with mock.patch.object(diagnostics, "atomic_write", side_effect=observe_release):
+                report = diagnostics.collect(self.env)
+        self.assertEqual(report["disk_reserve"], {
+            **record, "status": "released", "allocated_bytes_before": record["allocated_bytes"],
+            "allocated_bytes_after": payload.stat().st_blocks * 512, "payload_bytes_after": 0,
+        })
+        self.assertEqual(report["copied_bytes"], 16)
+
+    def test_path_replacement_after_final_check_cannot_remove_or_truncate_other_file(self):
+        with mock.patch.object(diagnostics, "RESERVE_BYTES", 1024**2):
+            record = diagnostics.reserve_space(self.env)
+            directory = self.root / "hia-diagnostics-reserve-native-12-3"
+            payload = directory / "payload"
+            original = directory / "original-payload"
+            real_lstat = Path.lstat
+            replaced = False
+
+            def replace_after_check(path, *args, **kwargs):
+                nonlocal replaced
+                info = real_lstat(path, *args, **kwargs)
+                if path == payload and not replaced:
+                    replaced = True
+                    payload.rename(original)
+                    payload.write_bytes(b"unrelated replacement must survive unchanged")
+                return info
+
+            with mock.patch.object(Path, "lstat", new=replace_after_check):
+                released = diagnostics.release_reserve(self.root, "native-12-3")
+        self.assertTrue(replaced)
+        self.assertEqual(payload.read_bytes(), b"unrelated replacement must survive unchanged")
+        self.assertEqual(original.stat().st_ino, record["inode"])
+        self.assertEqual(original.stat().st_size, 0)
+        self.assertEqual(released["allocated_bytes_before"], record["allocated_bytes"])
+        self.assertEqual(released["allocated_bytes_after"], original.stat().st_blocks * 512)
+        self.assertEqual(released["payload_bytes_after"], 0)
+        self.assertEqual(released["status"], "released")
+
+
+    def test_changed_reserve_or_extra_link_is_never_deleted(self):
+        with mock.patch.object(diagnostics, "RESERVE_BYTES", 1024**2):
+            diagnostics.reserve_space(self.env)
+            directory = self.root / "hia-diagnostics-reserve-native-12-3"
+            payload = directory / "payload"
+            other = directory / "other-link"
+            os.link(payload, other)
+            with self.assertRaises(ValueError):
+                diagnostics.release_reserve(self.root, "native-12-3")
+            self.assertTrue(payload.exists())
+            other.unlink()
+            original = directory / "original-payload"
+            payload.rename(original)
+            payload.write_bytes(b"a different file")
+            with self.assertRaises(ValueError):
+                diagnostics.release_reserve(self.root, "native-12-3")
+            self.assertEqual(payload.read_bytes(), b"a different file")
+            self.assertEqual(original.stat().st_size, 1024**2)
+
+    def test_missing_reserve_still_collects_an_early_failure(self):
+        self.source("logs/prepare.stderr", b"prepare did not reach reservation")
+        report = diagnostics.collect(self.env)
+        self.assertEqual(report["disk_reserve"], {"status": "absent"})
+        self.assertEqual(len(report["files"]), 1)
+
+    def test_nonregular_identity_cannot_block_collection_or_delete_payload(self):
+        self.source("logs/failed.stderr", b"retained failure")
+        with mock.patch.object(diagnostics, "RESERVE_BYTES", 1024**2):
+            diagnostics.reserve_space(self.env)
+            directory = self.root / "hia-diagnostics-reserve-native-12-3"
+            (directory / "identity.json").unlink()
+            os.mkfifo(directory / "identity.json")
+            report = diagnostics.collect(self.env)
+        self.assertEqual(report["disk_reserve"]["status"], "failed")
+        self.assertEqual(len(report["files"]), 1)
+        self.assertTrue((directory / "payload").exists())
+
+    def test_nonobject_identity_cannot_block_collection_or_delete_payload(self):
+        self.source("logs/failed.stderr", b"retained failure")
+        with mock.patch.object(diagnostics, "RESERVE_BYTES", 1024**2):
+            diagnostics.reserve_space(self.env)
+            directory = self.root / "hia-diagnostics-reserve-native-12-3"
+            (directory / "identity.json").write_text("[]")
+            report = diagnostics.collect(self.env)
+        self.assertEqual(report["disk_reserve"]["status"], "failed")
+        self.assertEqual(len(report["files"]), 1)
+        self.assertTrue((directory / "payload").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

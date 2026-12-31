@@ -94,6 +94,9 @@ jobs:
           python3 -B source/.github/scripts/hepta_runner_disk.py --phase prepare
           --output "${{ runner.temp }}/hia-native-disk-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}-prepare.json"
 
+      - name: Reserve disk blocks for failure diagnostics
+        run: python3 -B source/.github/scripts/hepta_native_diagnostics.py --phase reserve
+
       - name: Verify declared native consumer routes
         run: python3 -I source/hia/tests/test_consumer_manifest_routes.py
 

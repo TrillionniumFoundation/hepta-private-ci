@@ -17,6 +17,7 @@ FILE_LIMIT = 16 * 1024**2
 TOTAL_LIMIT = 64 * 1024**2
 ENTRY_LIMIT = 4096
 MANIFEST_LIMIT = 4 * 1024**2
+RESERVE_BYTES = 96 * 1024**2
 
 
 def atomic_write(path, raw):
@@ -55,8 +56,74 @@ def run_identity(env):
     return temporary, mode, run, attempt, "-".join((mode, run, attempt))
 
 
+def reserve_space(env):
+    temporary, _, _, _, suffix = run_identity(env)
+    directory = temporary / ("hia-diagnostics-reserve-" + suffix)
+    directory.mkdir(mode=0o700)
+    path = directory / "payload"
+    with path.open("xb") as stream:
+        os.posix_fallocate(stream.fileno(), 0, RESERVE_BYTES)
+        os.fsync(stream.fileno())
+        info = os.fstat(stream.fileno())
+    if info.st_blocks * 512 < RESERVE_BYTES or info.st_nlink != 1:
+        raise ValueError("diagnostic reserve must occupy real exclusive disk blocks")
+    record = {"schema": "hia.native.diagnostic-reserve.v1", "device": info.st_dev,
+              "inode": info.st_ino, "bytes": info.st_size,
+              "allocated_bytes": info.st_blocks * 512}
+    atomic_write(directory / "identity.json", (json.dumps(record, sort_keys=True) + "\n").encode())
+    return record
+
+
+def release_reserve(temporary, suffix):
+    directory = temporary / ("hia-diagnostics-reserve-" + suffix)
+    if not directory.exists():
+        return {"status": "absent"}
+    if directory.is_symlink() or not directory.is_dir():
+        raise ValueError("diagnostic reserve directory changed")
+    identity = directory / "identity.json"
+    with os.fdopen(os.open(identity, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+        before = os.fstat(stream.fileno())
+        if not stat.S_ISREG(before.st_mode) or before.st_size > 4096:
+            raise ValueError("diagnostic reserve identity is invalid")
+        raw = stream.read(4097)
+        after = os.fstat(stream.fileno())
+    fields = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")
+    if len(raw) != before.st_size or any(getattr(before, key) != getattr(after, key) for key in fields):
+        raise ValueError("diagnostic reserve identity changed during read")
+    record = json.loads(raw)
+    if not isinstance(record, dict):
+        raise ValueError("diagnostic reserve identity must be an object")
+    path = directory / "payload"
+    with os.fdopen(os.open(path, os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK), "r+b") as stream:
+        info = os.fstat(stream.fileno())
+        if (record.get("schema") != "hia.native.diagnostic-reserve.v1"
+                or not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+                or (info.st_dev, info.st_ino, info.st_size) !=
+                   (record.get("device"), record.get("inode"), RESERVE_BYTES)
+                or record.get("bytes") != RESERVE_BYTES):
+            raise ValueError("diagnostic reserve file identity changed")
+        current = path.lstat()
+        if (current.st_dev, current.st_ino, current.st_nlink) != (info.st_dev, info.st_ino, 1):
+            raise ValueError("diagnostic reserve path changed before release")
+        # The descriptor pins the verified owned inode. A concurrent path
+        # replacement must never cause another file to be deleted or truncated.
+        os.ftruncate(stream.fileno(), 0)
+        os.fsync(stream.fileno())
+        after = os.fstat(stream.fileno())
+        if (after.st_dev, after.st_ino, after.st_size) != (info.st_dev, info.st_ino, 0):
+            raise ValueError("diagnostic reserve inode changed during release")
+    return {**record, "status": "released",
+            "allocated_bytes_before": info.st_blocks * 512,
+            "allocated_bytes_after": after.st_blocks * 512,
+            "payload_bytes_after": after.st_size}
+
+
 def collect(env):
     temporary, mode, run, attempt, suffix = run_identity(env)
+    try:
+        reserve = release_reserve(temporary, suffix)
+    except (OSError, ValueError) as error:
+        reserve = {"status": "failed", "error": f"{type(error).__name__}: {error}"}
     output = temporary / ("hia-native-diagnostics-" + suffix)
     output_failure = None
     try:
@@ -141,7 +208,8 @@ def collect(env):
                 "complete_qualification_evidence": False,
                 "file_byte_limit": FILE_LIMIT, "total_payload_byte_limit": TOTAL_LIMIT,
                 "entry_limit": ENTRY_LIMIT, "entry_limit_reached": len(rows) == ENTRY_LIMIT,
-                "copied_bytes": total, "searches": searches, "files": rows}
+                "copied_bytes": total, "searches": searches, "files": rows,
+                "disk_reserve": reserve}
     if output_failure is not None:
         manifest["output_directory_error"] = {
             "type": type(output_failure).__name__, "errno": output_failure.errno,
@@ -165,7 +233,12 @@ def collect(env):
 
 
 def main():
-    argparse.ArgumentParser(description=__doc__).parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--phase", choices=("reserve", "collect"), default="collect")
+    args = parser.parse_args()
+    if args.phase == "reserve":
+        print(json.dumps(reserve_space(dict(os.environ)), sort_keys=True))
+        return
     manifest = collect(dict(os.environ))
     print(json.dumps({"copied_bytes": manifest["copied_bytes"],
                       "files_observed": len(manifest["files"]),
