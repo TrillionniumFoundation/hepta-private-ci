@@ -9,6 +9,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import os
 from pathlib import Path
 import struct
 import sys
@@ -36,7 +37,7 @@ LIMITS = {
     "coefficient_rounds": 401920, "recurrence_products": 9118560,
     "residual_products": 15543000, "queries": 20, "observations": 2,
     "point_attempts": 20, "bisection_points": 18, "stored_format_points": 2,
-    "parameter_files_written": 4, "control_attempts": 10,
+    "parameter_write_attempts": 4, "parameter_write_completions": 4, "control_attempts": 10,
 }
 DOMAIN_GATES = (
     "radius_positive", "drift_box_strict", "uniform_negative_drift",
@@ -283,17 +284,60 @@ def bisect(core, field, domain, target, budget, record):
     raise RuntimeError("Fixed eighteen-point bisection limit reached")
 
 
-def write_bytes(path, raw, budget):
-    budget.tick("parameter_files_written")
-    with Path(path).open("xb") as handle:
-        handle.write(raw)
-        handle.flush()
-        import os
-        os.fsync(handle.fileno())
-    stored = Path(path).read_bytes()
-    require(stored == raw, "Parameter bytes differ after storage")
-    return dict(path=Path(path).name, bytes=len(stored),
-                sha256=hashlib.sha256(stored).hexdigest(), hex=stored.hex())
+def write_bytes(path, raw, budget, file_records, purpose):
+    """Record a write attempt separately from fsync/readback completion."""
+    require(purpose in ("proposal", "qualified_copy"), "Fixed file purpose")
+    path = Path(path)
+    entry = dict(index=len(file_records), path=path.name, purpose=purpose,
+        status="started", expected_bytes=len(raw),
+        expected_sha256=hashlib.sha256(raw).hexdigest(),
+        opened=False, bytes_written=0, flush_completed=False,
+        fsync_completed=False, readback_completed=False, verified_complete=False)
+    file_records.append(entry)
+    try:
+        budget.tick("parameter_write_attempts")
+        entry["attempt_count"] = budget.counts["parameter_write_attempts"]
+        budget.emit("parameter_write_started", entry)
+        with path.open("xb") as handle:
+            entry["opened"] = True
+            entry["bytes_written"] = handle.write(raw)
+            require(entry["bytes_written"] == len(raw), "Short parameter write")
+            handle.flush()
+            entry["flush_completed"] = True
+            os.fsync(handle.fileno())
+            entry["fsync_completed"] = True
+        stored = path.read_bytes()
+        entry["readback_completed"] = True
+        entry.update(bytes=len(stored), sha256=hashlib.sha256(stored).hexdigest(),
+                     hex=stored.hex())
+        require(stored == raw, "Parameter bytes differ after storage")
+        entry.update(status="completed", verified_complete=True)
+        # Completion is an observed effect: count it even if a later time gate fails.
+        budget.counts["parameter_write_completions"] += 1
+        entry["completion_count"] = budget.counts["parameter_write_completions"]
+        require(entry["completion_count"] <= LIMITS["parameter_write_completions"],
+                "Completed parameter-write limit")
+        budget.emit("parameter_write_completed", entry)
+        budget.tick("solves", 0)
+        return entry
+    except BaseException as error:
+        entry.update(status=("completed_but_later_rejected" if entry["verified_complete"]
+                             else "failed"),
+            error=dict(type=type(error).__name__, message=str(error),
+                       traceback=traceback.format_exc()))
+        if entry["opened"]:
+            try:
+                partial = path.read_bytes()
+                entry["partial_after_failure"] = dict(bytes=len(partial),
+                    sha256=hashlib.sha256(partial).hexdigest(), hex=partial.hex())
+            except BaseException as partial_error:
+                entry["partial_read_error"] = dict(type=type(partial_error).__name__,
+                                                   message=str(partial_error))
+        try:
+            budget.emit("parameter_write_failed", entry)
+        except BaseException as event_error:
+            entry["failure_event_error"] = str(event_error)
+        raise
 
 
 def residual_upper(box, target):
@@ -321,7 +365,8 @@ def store_format(core, field, domain, candidate, targets, budget, record, output
     require(domain.clock[0] < proposed_s < domain.clock[1], "Proposed clock outside proven interior")
     raw = struct.pack("<2"+code, float(actual_c), float(proposed_s))
     entry["proposed_storage_hex"] = raw.hex()
-    info = write_bytes(Path(output)/("PROPOSED_"+name+".bin"), raw, budget)
+    info = write_bytes(Path(output)/("PROPOSED_"+name+".bin"), raw, budget,
+                       record["parameter_files"], "proposal")
     entry["storage"] = info
     stored = (Path(output)/info["path"]).read_bytes()
     read_c, read_s = map(F, struct.unpack("<2"+code, stored))
@@ -415,14 +460,14 @@ def run_edit(repo_root, raw_field, raw_domain, output, hook):
     budget = EditBudget(hook)
     core_path = core_source = None
     record = dict(schema="hepta.hcsn.joint-rate-fano-edit.draft.v1",
-        accepted=False, status="started", point_calls=[], formats=[],
+        accepted=False, status="started", point_calls=[], formats=[], parameter_files=[],
         target_rule="r*=21/50; C*=(point_C_hi+proven_domain_C_hi)/2",
         raw_field_sha256=hashlib.sha256(raw_field).hexdigest(),
         saved_domain_sha256=hashlib.sha256(raw_domain).hexdigest(),
         source_sha256_before=hashlib.sha256(source_before).hexdigest(),
         new_raw_HX_calls=0, new_HX_field_builds=0, new_stochastic_paths=0,
         finite_difference_calls=0, backprop_calls=0, gradient_descent_calls=0,
-        target_candidates=1, parameter_adoptions=0)
+        target_candidates=1, qualified_copies_written=0, runtime_adopted=False)
     try:
         budget.emit("edit_started", dict(source_sha256=record["source_sha256_before"],
             raw_field_sha256=record["raw_field_sha256"],
@@ -454,15 +499,19 @@ def run_edit(repo_root, raw_field, raw_domain, output, hook):
             raw = (output/row["storage"]["path"]).read_bytes()
             require(hashlib.sha256(raw).hexdigest() == row["storage"]["sha256"],
                     "Proposed parameter bytes changed")
-            row["adopted_storage"] = write_bytes(output/("ADOPTED_"+row["format"]+".bin"), raw, budget)
+            row["qualified_storage"] = write_bytes(output/("QUALIFIED_"+row["format"]+".bin"),
+                raw, budget, record["parameter_files"], "qualified_copy")
         budget.tick("solves", 0)
-        record.update(accepted=True, status="completed", parameter_adoptions=2)
+        record.update(accepted=True, status="completed")
     except BaseException as error:
         record.update(accepted=False, status="failed",
             error=dict(type=type(error).__name__, message=str(error),
                        traceback=traceback.format_exc()))
     finally:
         record["budget"] = budget.snapshot()
+        record["qualified_copies_written"] = sum(row["purpose"] == "qualified_copy"
+            and row["verified_complete"] for row in record["parameter_files"])
+        record["runtime_adopted"] = False
         try:
             source_after = source_path.read_bytes()
             record["source_sha256_after"] = hashlib.sha256(source_after).hexdigest()
@@ -481,6 +530,9 @@ def run_edit(repo_root, raw_field, raw_domain, output, hook):
             record.update(accepted=False, status="journal_finalization_failed",
                           parameter_fields_valid_for_use=False,
                           journal_error=dict(type=type(error).__name__, message=str(error)))
+        for row in record["parameter_files"]:
+            row["eligible_for_use"] = (record["accepted"] is True
+                and row["purpose"] == "qualified_copy" and row["verified_complete"])
         with (output/"EDIT_RESULTS.json").open("x", encoding="utf-8") as handle:
             json.dump(wire(record), handle, indent=2, ensure_ascii=False, allow_nan=False)
             handle.write("\n")

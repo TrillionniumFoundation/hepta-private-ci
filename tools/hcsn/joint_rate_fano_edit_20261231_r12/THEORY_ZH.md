@@ -53,7 +53,9 @@ C0_upper 是原始固定点 C(c0) 的外包上端，K_high 是上述像内域的
 
 F64 的两个绝对误差门均为 10^-9；F32 的两个门均为 10^-7。中点构造 s 并不等价于解出精确 s*，因此最终门使用实际读回字段的完整观测区间。观察中的不应期始终为精确物理 h=1/5。即使 c 提案已经在 F64 中求过值，最终 F64 字段仍按协议重新求解一次，不偷用未绑定实际存储的历史输出。
 
-两种格式都通过时才写采用副本。失败保留提案、实际字节、完整区间和失败原因，不重新挑选目标或参数。所有下游使用仍必须检查最终 EDIT_RESULTS.accepted 和 parameter_fields_valid_for_use；文件名本身不构成准入。
+两种格式都通过时才写 QUALIFIED 合格副本。它们仍是输出文件，runtime_adopted 始终为 false，没有部署到运行网络。失败保留提案、实际字节、完整区间和失败原因，不重新挑选目标或参数。所有下游使用仍必须检查最终 EDIT_RESULTS.accepted 和 parameter_fields_valid_for_use；文件名本身不构成准入。
+
+文件记账分别保存尝试与成功完成：每个文件有独立阶段记录，只有 write、flush、fsync、读回相等均完成才计入 parameter_write_completions。后续时间或事件记录失败不抹去已经发生的完成事实。qualified_copies_written 从实际完成的合格副本前缀累计；第二份失败时仍准确保留第一份完成事实，但最终失败使全部文件 eligible_for_use=false。
 
 ## 5. 数学误差与计算预算的界限
 
