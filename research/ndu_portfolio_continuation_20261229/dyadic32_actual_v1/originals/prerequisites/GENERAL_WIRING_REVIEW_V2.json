@@ -1,0 +1,294 @@
+{
+  "schema": "hepta.dyadic.qualification.narrow-independent-source-review.v1",
+  "status": "PASS_SOURCE_ONLY_WITH_SCOPE",
+  "reviewer": "general_ndu_solver",
+  "author_of_reviewed_qualification": "natural_inputs_decoder",
+  "independence": {
+    "qualification_wiring": "independent review",
+    "original_quantizer": "reviewer is its author; no independent revalidation of original core mathematics is claimed",
+    "root_remaining_scope": "ROOT separately reads entry, whole package, resource integration and final RUN"
+  },
+  "task": "Dyadic qualification V2: q_calls/q_checker/q_run and recovered semantic interfaces",
+  "source_packet": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "19249e88b617b0ffb5267f3e7d6df868a8e775b5",
+    "bytes": 432481,
+    "sha256": "607e217f5959e9421b91fef053b60749772124f75f061f94c27778056962d639"
+  },
+  "delivery_map": {
+    "blob": "552d112d8d17ff533098b1d91968abdc1086f356",
+    "bytes": 23000,
+    "sha256": "922c7614c0b4685ee6944bc86bac35dcd805aba2dc6c92b34c6b1c6358cd46d0"
+  },
+  "candidate": {
+    "path": "SOURCE_CANDIDATE_V2.json",
+    "bytes": 2421,
+    "sha256": "0959044586d3bdc50e53b76bf61d694ef03cfabf72b55108b7e60c79d9f8e640"
+  },
+  "freeze": {
+    "path": "SOURCE_FREEZE_V2.json",
+    "bytes": 15137,
+    "sha256": "f74e7bb770dad9449aa268675b3bc66315d01eb820b5369344542a745846b46d"
+  },
+  "core_freeze": {
+    "path": "core/SOURCE_FREEZE_V3.json",
+    "bytes": 7976,
+    "sha256": "d27b75c2346d89140c522f596b31ca39a8f067bde57b07e0b7d3337cdfb847d9"
+  },
+  "full_text_read_scope": [
+    {
+      "path": "science_repo/dyadic_endpoint_qualification_v2/q_calls.py",
+      "bytes": 7038,
+      "sha256": "71a20e2a335793a432b316bb49539f92016dee4c55d72fe8344236e2800b780e"
+    },
+    {
+      "path": "science_repo/dyadic_endpoint_qualification_v2/q_checker.py",
+      "bytes": 9100,
+      "sha256": "fbdb73969b6996006b7454e24f23d6fe2a2f45f65d32fe6a8105571f2734e64f"
+    },
+    {
+      "path": "science_repo/dyadic_endpoint_qualification_v2/q_run.py",
+      "bytes": 5651,
+      "sha256": "beb5a4608ba98a8eab67d1fe777772a1283a21d111add0b210320d5b3aa1fdfa"
+    },
+    {
+      "path": "science_repo/dyadic_endpoint_qualification_v2/q_decode.py",
+      "bytes": 5912,
+      "sha256": "190a9f43cc652578f4f77eb54a729545fe52a71423a8c6426baa1c83d408a478"
+    },
+    {
+      "path": "science_repo/dyadic_endpoint_qualification_v2/q_semantics.py",
+      "bytes": 7960,
+      "sha256": "96a3d9f139f3dade7d59e582f72f31bc61b90572b500a3661a0c56a8783afaac"
+    },
+    {
+      "path": "science_repo/dyadic_endpoint_qualification_v2/q_anchors.py",
+      "bytes": 7695,
+      "sha256": "7421567a8cbbd3c133206db98e07a066b585f145129c7d4cf204dad70136994f"
+    },
+    {
+      "path": "science_repo/dyadic_endpoint_qualification_v2/q_contract.py",
+      "bytes": 3322,
+      "sha256": "93f77d18fce150767a1892dab97ad2cab3371ac9611d7218d9b4b55200535baa"
+    },
+    {
+      "path": "science_repo/dyadic_endpoint_qualification_v2/q_io.py",
+      "bytes": 8116,
+      "sha256": "db2ed622d29da32aa63db60b0b353f2162352623785809765074db6451d4d291"
+    },
+    {
+      "path": "science_repo/dyadic_endpoint_qualification_v2/q_snapshot.py",
+      "bytes": 3521,
+      "sha256": "bac834262807e44c8ccad4f8d5e4d4464d9a0ec05402d5a11c0adcc8d6135488"
+    },
+    {
+      "path": "science_repo/dyadic_endpoint_qualification_v2/q_admission.py",
+      "bytes": 6570,
+      "sha256": "c2c66945e99cbcf96eee9fcf7db6eea26f065701f1a77a17304b041158363065"
+    },
+    {
+      "path": "science_repo/dyadic_endpoint_qualification_v2/q_inputs.py",
+      "bytes": 3384,
+      "sha256": "5cad025dd3f580b439cdc60d8cbd9689c40cc0e2905f338d1862d2fcbd6c93e5"
+    },
+    {
+      "path": "PRE_RUN_PROTOCOL_V2_ZH.md",
+      "bytes": 7731,
+      "sha256": "e29e20bc656ed99290b3ec4a17f2b978ff02646e4f3e2aeb66dd7e82f6aaa225"
+    },
+    {
+      "path": "FIXED_WORK_AND_INPUTS_V2.json",
+      "bytes": 2575,
+      "sha256": "84b8c37d92b3ca56c1f4e225593151562164cb81e62088e5044d57f5c11bd6da"
+    },
+    {
+      "path": "core/science_repo/joint_mass_trainable_critic_v1/contract.py",
+      "bytes": 6464,
+      "sha256": "068fc69b819ad26fd3e2187e10add83edb9886611d197e3d7bec619de4c4b6a7"
+    },
+    {
+      "path": "core/science_repo/joint_mass_trainable_critic_v1/work.py",
+      "bytes": 6341,
+      "sha256": "3d3b39cf2bdce4937494acaa7cf73e9b1999fe71ab567427ab6b03fe172aedd9"
+    }
+  ],
+  "metadata_identity": {
+    "blob": "27a24d85f70004858f76a5ba2d59e0c33df2f7b0",
+    "bytes": 78078,
+    "sha256": "f042b0096fd8dc8a69d540d35ecf67bd5814897117a35c2120f23a03a49b0a91",
+    "checks": 306,
+    "passed": 306,
+    "AST": 0,
+    "filesystem_current_readback": false
+  },
+  "manual_checks": [
+    {
+      "id": "N01",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_calls.call_one",
+      "finding": "每个固定案例只调用一次 quantize_endpoints。入参和 deadline/operation_limit 先记录；实际异常与返回记录分开，未见免费重试路径。"
+    },
+    {
+      "id": "N02",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_calls expected refusals",
+      "finding": "拒绝同时核对确切异常名义类型与 code；只在匹配且没有 secondary 时清除预期拒绝主异常。保存失败不会被算作预期拒绝成功。"
+    },
+    {
+      "id": "N03",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_calls retain_result",
+      "finding": "完整类型化返回和 source/evidence 原字节分别保存；分块长度、拼接总长、广告 bytes/SHA 与实际字节核对。循环中的回调立即执行，没有延迟闭包错绑字段。"
+    },
+    {
+      "id": "N04",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_calls failure retention",
+      "finding": "分类、保留、存在性判断和诊断写入置于 Failure.attempt 保护内；已有 primary/tb 由同一 Failure 维护。保留失败不覆盖已有候选异常。"
+    },
+    {
+      "id": "N05",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_calls.backend_one",
+      "finding": "封存后实际调用原名义 contract.validate 和 Work.finish 各一次；函数未调用 directional_moments。完成字段与异常 work 单独保留，定义导入不冒充验证调用。"
+    },
+    {
+      "id": "N06",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_checker.work_view",
+      "finding": "把新 JSON 记录的 by_kind 三元 list 显式验证后转换到原 anchor 所需 tuple；RETURNED→RETURN、error.code→actual_code 只发生在检查视图，未改原记录。"
+    },
+    {
+      "id": "N07",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_checker.check_candidate_records",
+      "finding": "24 个固定身份、次序、调用字段和 16 预期拒绝代码与原 fixtures/anchors 合同逐项连接；没有按结果重新挑选案例或放宽阈值。"
+    },
+    {
+      "id": "N08",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_checker.direction_shapes",
+      "finding": "三类方向分别显式核对 db:N、dK:N×N×Y、dC:Y×N×N 及原 JointDirection 名义类型。该新检查独立于 flatten 后逐值比较，闭合了仅 flatten 不说明嵌套形状的范围缺口。"
+    },
+    {
+      "id": "N09",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_checker.original_bytes",
+      "finding": "校验保留返回 snapshot 的实际 SHA，并要求它与当前返回对象重新类型化 snapshot 一致。每个正例还比较输入和结果检查前后的原字节。"
+    },
+    {
+      "id": "N10",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_checker.backend_work",
+      "finding": "检查 sorted unique by_kind、总 attempts、实际 finish=1、completed_branches=0、4096 帽与未过期状态；不将候选和后端两套原语计数强行等同。"
+    },
+    {
+      "id": "N11",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_checker check order",
+      "finding": "每正例按原字节→形状→语义→wire→手工 anchor→原 validate 的顺序进行；仅 8 个正例可到 validate。中途失败保存部分 assertion/backend 记录后传播。"
+    },
+    {
+      "id": "N12",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_run input freeze",
+      "finding": "两个固定 factory 各一次；24 个完整输入 snapshot 在第一候选调用前全部写入。之后原输入和 overrides 仍须精确不变。"
+    },
+    {
+      "id": "N13",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_run candidate seal",
+      "finding": "全部 24 个候选行、8 个正返回、16 个拒绝必须齐全，才写 CANDIDATE_SEAL 并核对输入/候选文件身份。不得以部分候选结果进入后检查。"
+    },
+    {
+      "id": "N14",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_run checker import boundary",
+      "finding": "自有 checker/decode/semantics/anchors 在候选阶段被要求未加载；CANDIDATE_SEAL 成功后才导入 q_checker。原包 initializer 提前加载后端定义的事实已明示，不把它记作 validate 调用。"
+    },
+    {
+      "id": "N15",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_run postseal closure",
+      "finding": "后检查须精确完成 8 validate、0 directional_moments，随后再次核对封存原件和原模块身份，再写 POSTSEAL_SEAL 与 summary；不返回半张成功表。"
+    },
+    {
+      "id": "N16",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_decode recovered interface",
+      "finding": "新 checker 以原模块要求的 raw 视图传入 originals；严格 wire reader 核 canonical integer/Fraction、shape/header/outcome 顺序、精确结尾及实际保存 bytes/SHA/chunks。此模块与恢复原文逐字相同。"
+    },
+    {
+      "id": "N17",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_semantics recovered interface",
+      "finding": "独立 floor/ceil、逐行归一、零支持不扩张、winner/loser pairwise stable tie、critic half-up、各误差字段与 secant/backend 字段均与新视图相连；没有借用候选插入排序实现。"
+    },
+    {
+      "id": "N18",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "q_anchors recovered interface",
+      "finding": "8 个固定手算 anchor 和宽 P07、R13/R14 输入尺寸、R15 预过期 1/0 与 R16 超预算 2/1 work 边界按原记录格式检查；未把预过期案例说成中途超时覆盖。"
+    },
+    {
+      "id": "N19",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "shared Failure/Writer context",
+      "finding": "全文读入必要 Failure、Writer、snapshot 调用上下文：首错/secondary、create-only 写入/flush/fsync/close、已尝试字节计容和 manifest 自身容量均保持。没有调用这些辅助函数。"
+    },
+    {
+      "id": "N20",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "phase checkpoints",
+      "finding": "call_one/backend_one/每正例等科学边界调用持久 checkpoint；限额不足或阶段到期按失败保留，不为补齐固定案例再调用。最终 entry/外层退出门由 ROOT 的独立整合审阅负责。"
+    },
+    {
+      "id": "N21",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "outputs and work metadata",
+      "finding": "逐字读 q_contract，并用纯元数据加法交叉核正常 104、允许 108、各文件帽总和 35192814 < 40 MiB、单件 ≤2 MiB。1605664 是 24×65537+8×4097 的声明尝试上界，不是实测 CPU 工作。"
+    },
+    {
+      "id": "N22",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "immutable closure",
+      "finding": "67 份完整 packet 原文、63 payload freeze/locations、33 个继承 core 原件和 3 份恢复语义原文全部独立哈希匹配；4 个源码逻辑组分别 371/335/380/398 行。"
+    },
+    {
+      "id": "N23",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "recovery honesty",
+      "finding": "资格 V2 是重新闭合的新包；原 a11c 资格完整目录丢失且未执行、core V2 三份旧元数据缺失仍在 V3 history/gap 中保留。没有把逻辑路径写成当前物化读回事实。"
+    },
+    {
+      "id": "N24",
+      "status": "PASS_SOURCE_ONLY",
+      "scope": "semantic limits",
+      "finding": "验证目标仍为 Python JointDirection 的端点和方向准入，DENY_ALL；不证明全 HCSN/物理核/自然校准/费用、q-floor、Rust count law 或实际执行。"
+    }
+  ],
+  "manual_pass": 24,
+  "confirmed_blockers": [],
+  "required_source_changes": [],
+  "qualification_not_executed": {
+    "fixtures": 0,
+    "quantizer": 0,
+    "backend_validate": 0,
+    "Work_finish": 0,
+    "directional_moments": 0,
+    "checker": 0,
+    "AST": 0,
+    "models": 0,
+    "native": 0,
+    "provider": 0,
+    "git_ref_updates": 0
+  },
+  "boundaries": [
+    "本记录是新资格接线独立源审，不是对 reviewer 自己的 quantizer 数学再作独立审查，也不是实际 24+8 资格结果。",
+    "只对不可变 packet 完整文本及原缓存身份做哈希核查；当前 W offline，不声称完整物化目录或已运行 Python freezer。",
+    "SOURCE_CANDIDATE 的 planned_calls 保持计划值；真实 work、耗时、资源、输出及是否全过均未知。",
+    "最终启动仍须 ROOT 的具体 RUN/解释器/资源/源树/容量/外层退出门；本报告不授予执行权。",
+    "原全部失败、UNKNOWN、原 source-only 未执行事实和恢复 gap 不变；不得借本报告声称 Rust count-law 或自然数据校准已完成。"
+  ],
+  "next_action": "No required source patch from this narrow review. ROOT may combine it with its separate whole-package review and prepare a concrete RUN; actual execution remains Runtime-only after the final gate."
+}
