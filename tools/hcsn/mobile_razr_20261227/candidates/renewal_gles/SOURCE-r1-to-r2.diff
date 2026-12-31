@@ -1,0 +1,46 @@
+--- source/LeasedStemGlesMixed.java
++++ source-r2/LeasedStemGlesMixed.java
+@@ -50,13 +50,20 @@
+     /** Explicit shared mode: no fallback when the bound legacy lease is unavailable. */
+     public static LeasedStemGlesMixed loadShared(byte[] input,String expectedSha256,
+                                                 Class<?> boundLegacyGpu,long originalDeadlineNanos) {
+-        return load(input,expectedSha256,(values,deadline) ->
+-                LeasedStemAdrenoDense.shared(values,deadline,boundLegacyGpu),originalDeadlineNanos);
++        return load(input,expectedSha256,new LeasedStemDenseKernel.Factory() {
++            @Override public LeasedStemDenseKernel create(double[][] values,long deadline) {
++                return LeasedStemAdrenoDense.shared(values,deadline,boundLegacyGpu);
++            }
++        },originalDeadlineNanos);
+     }
+     /** Only an explicitly named, separate numerical process may use this mode. */
+     public static LeasedStemGlesMixed loadStandalone(byte[] input,String expectedSha256,
+                                                     long originalDeadlineNanos) {
+-        return load(input,expectedSha256,LeasedStemAdrenoDense::standalone,originalDeadlineNanos);
++        return load(input,expectedSha256,new LeasedStemDenseKernel.Factory() {
++            @Override public LeasedStemDenseKernel create(double[][] values,long deadline) {
++                return LeasedStemAdrenoDense.standalone(values,deadline);
++            }
++        },originalDeadlineNanos);
+     }
+     /** Internal seam for HOST numerical tests, not a public CPU implementation. */
+     private static LeasedStemGlesMixed load(byte[] input,String expectedSha256,
+--- source/LeasedStemEglLease.java
++++ source-r2/LeasedStemEglLease.java
+@@ -25,7 +25,7 @@
+     }
+     static LeasedStemEglLease shared(Class<?> bound) {
+         try {
+-            if(bound==null||!LEGACY.equals(bound.getName())
++            if(bound==null||bound.getClassLoader()==null||!LEGACY.equals(bound.getName())
+                     ||bound!=Class.forName(LEGACY,false,LeasedStemEglLease.class.getClassLoader()))
+                 throw new IllegalArgumentException("explicit resolved legacy GPU class/loader required");
+             synchronized(LeasedStemEglLease.class) {
+@@ -35,7 +35,7 @@
+             Method give=bound.getDeclaredMethod("releaseDisplay",EGLDisplay.class);
+             int mask=Modifier.PRIVATE|Modifier.STATIC|Modifier.SYNCHRONIZED;
+             if(take.getDeclaringClass()!=bound||give.getDeclaringClass()!=bound
+-                    ||(take.getModifiers()&mask)!=mask||(give.getModifiers()&mask)!=mask
++                    ||take.getModifiers()!=mask||give.getModifiers()!=mask
+                     ||take.getReturnType()!=EGLDisplay.class||give.getReturnType()!=void.class)
+                 throw new IllegalStateException("bound legacy display lease ABI differs");
+             take.setAccessible(true);give.setAccessible(true);
