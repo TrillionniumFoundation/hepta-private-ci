@@ -1,0 +1,58 @@
+--- OWNER.2c2d.original.py
++++ OWNER.7a36.original.py
+@@ -79,7 +79,11 @@
+     def setup(self):
+         for s in (signal.SIGALRM, signal.SIGXCPU, signal.SIGXFSZ):
+             signal.signal(s, self.expired)
+-        signal.setitimer(signal.ITIMER_REAL, 120)
++        remaining = self.started + 120_000_000_000 - time.monotonic_ns()
++        if remaining <= 0:
++            self.close()
++            raise TimeoutError("work deadline expired during owner setup")
++        signal.setitimer(signal.ITIMER_REAL, remaining / 1_000_000_000)
+         resource.setrlimit(resource.RLIMIT_CPU, (90, 120))
+         resource.setrlimit(resource.RLIMIT_AS, (768 << 20, 768 << 20))
+         resource.setrlimit(resource.RLIMIT_FSIZE, (8 << 20, 8 << 20))
+@@ -117,12 +121,23 @@
+             raise TimeoutError("no new arithmetic after deadline")
+ 
+ 
++def sync_directory(path):
++    fd = os.open(str(path), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++    try:
++        os.fsync(fd)
++    finally:
++        os.close(fd)
++
++
+ class Output:
+     def __init__(self, root):
+         self.root = root
+         root.mkdir(parents=False, exist_ok=False)
++        sync_directory(root.parent)
+         (root / "math").mkdir()
++        sync_directory(root)
+         (root / "math/cases").mkdir()
++        sync_directory(root / "math")
+         self.reserved = (0, frozenset())
+         self.complete = {}
+ 
+@@ -147,6 +162,7 @@
+             os.close(fd)
+         check, _ = read(self.root / name)
+         need(check == raw, "durable complete byte readback")
++        sync_directory((self.root / name).parent)
+         self.complete[name] = pin(raw)
+         return self.complete[name]
+ 
+@@ -213,9 +229,9 @@
+     args = parser.parse_args()
+     clock, output = Clock(), None
+     owner_path = Path(__file__).resolve()
+-    owner_raw, _ = read(owner_path)
+     try:
+         clock.setup()
++        owner_raw, _ = read(owner_path)
+         need(args.mode in ("producer", "reader") and pin(owner_raw)["sha256"] == args.owner_sha,
+              "registered mode and owner source")
+         source, out = Path(args.source), Path(args.out)

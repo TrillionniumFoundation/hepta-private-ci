@@ -1,0 +1,364 @@
+--- parent687d/q4_negatives.py
++++ v1r1/q4_negatives.py
+@@ -23,6 +23,32 @@
+     return [str(value.numerator), str(value.denominator)]
+ 
+ 
++def copy_path(value, route, replacement):
++    """Copy containers on the path only; never modify the cached base tree."""
++    need(type(route) is list and len(route) > 0, "Nonempty registered mutation path")
++    step = route[0]
++    if type(value) is dict:
++        need(type(step) is str and step in value, "Existing dictionary path")
++        answer = value.copy()
++    else:
++        need(type(value) is list and type(step) is int and 0 <= step < len(value),
++             "Existing strict array path")
++        answer = list(value)
++    answer[step] = replacement if len(route) == 1 else copy_path(value[step], route[1:], replacement)
++    return answer
++
++
++def complete_record(metadata, mutation_raw):
++    """The same canonical full JSON object as encoded({...,'mutated':tree})."""
++    need(type(mutation_raw) is bytes and mutation_raw.endswith(b"\n") and
++         "mutated" not in metadata, "One complete canonical mutation body")
++    parts = []
++    for key in sorted(tuple(metadata) + ("mutated",)):
++        value = mutation_raw[:-1] if key == "mutated" else encoded(metadata[key])[:-1]
++        parts.append(encoded(key)[:-1] + b":" + value)
++    return b"{" + b",".join(parts) + b"}\n"
++
++
+ def create(runtime):
+     raw, _ = read_file(runtime.source / "MUTATIONS.json", 65536)
+     need(pin(raw)["sha256"] == REGISTRY_SHA, "Fixed sixteen complete negative definitions")
+@@ -32,22 +58,34 @@
+          and [x["id"] for x in registry["cases"]] == ["N%02d" % i for i in range(1, 17)],
+          "Complete mutation order")
+     runtime.emit("MUTATIONS.original.json", raw)
++    cache = {}
++    def retained(name):
++        # Every use still performs the original full read/SHA/EOF validation.
++        data, _ = read_file(runtime.out / name)
++        digest = pin(data)
++        need(digest == runtime.written[name], "Stable complete base or donor")
++        if name in cache:
++            prior_raw, tree = cache.pop(name)
++            need(data == prior_raw, "Full retained bytes unchanged before cache reuse")
++        else:
++            tree = parsed(data)
++        cache[name] = (data, tree)
++        if len(cache) > 2:
++            del cache[next(iter(cache))]
++        return data, digest, tree
+     results = []
+     for spec in registry["cases"]:
++        runtime.clock.work_phase = "negative/" + spec["id"]
+         runtime.clock.work()
+-        base_raw, _ = read_file(runtime.out / spec["base_file"])
+-        need(pin(base_raw) == runtime.written[spec["base_file"]], "Stable complete base")
+-        base = parsed(base_raw)
+-        answer = copy.deepcopy(base)
++        base_raw, base_pin, base = retained(spec["base_file"])
+         route, operation = spec["path"], spec["replacement"]
+         previous = lookup(base, route)
+         donor = None
+         kind = operation["kind"]
+         if kind == "copy":
+-            donor_raw, _ = read_file(runtime.out / operation["file"])
+-            need(pin(donor_raw) == runtime.written[operation["file"]], "Complete registered donor")
+-            replacement = copy.deepcopy(lookup(parsed(donor_raw), operation["path"]))
+-            donor = {"file": operation["file"], "pin": pin(donor_raw)}
++            donor_raw, donor_pin, donor_tree = retained(operation["file"])
++            replacement = copy.deepcopy(lookup(donor_tree, operation["path"]))
++            donor = {"file": operation["file"], "pin": donor_pin}
+         elif kind == "literal":
+             replacement = copy.deepcopy(operation["value"])
+         elif kind == "drop_last":
+@@ -65,14 +103,15 @@
+         else:
+             raise ValueError("Unregistered negative operation")
+         need(encoded(previous) != encoded(replacement), "Fixed mutation is not a no-op")
+-        owner = lookup(answer, route[:-1])
+-        owner[route[-1]] = replacement
+-        need(encoded(answer) != base_raw, "Complete changed original, never digest-only")
++        answer = copy_path(base, route, replacement)
++        need(encoded(lookup(base, route)) == encoded(previous) and
++             encoded(lookup(answer, route)) == encoded(replacement), "Base preserved and actual target replaced")
++        mutation_raw = encoded(answer)
++        need(mutation_raw != base_raw, "Complete changed original, never digest-only")
+         record = {"schema": "ndu.q4.complete-negative.v1", "registration": spec,
+-                  "base_file": spec["base_file"], "base_pin": pin(base_raw),
+-                  "donor": donor, "mutated": answer}
++                  "base_file": spec["base_file"], "base_pin": base_pin, "donor": donor}
+         name = spec["id"] + ".json"
+-        kept = runtime.emit(name, encoded(record))
++        kept = runtime.emit(name, complete_record(record, mutation_raw))
+         results.append({"id": spec["id"], "file": name, "pin": kept})
+     result = {"schema": "ndu.q4.negative-index.v1", "count": 16, "cases": results,
+               "status": "CREATED_NOT_VERIFIED"}
+--- parent687d/q4_read_negatives.py
++++ v1r1/q4_read_negatives.py
+@@ -16,8 +16,28 @@
+     return obj
+ 
+ 
+-def reconstruct(base, spec, load_raw):
+-    result = parsed(encoded(base))
++def rebuild_path(base, route, replacement):
++    """Independent bottom-up path reconstruction; cached containers stay read-only."""
++    need(type(route) is list and len(route) > 0, "Registered nonempty exact route")
++    trail, current = [], base
++    for step in route:
++        if type(current) is dict:
++            need(type(step) is str and step in current and set(current) != {"q"},
++                 "Dictionary path never crosses a collapsed rational tag")
++        else:
++            need(type(current) is list and type(step) is int and 0 <= step < len(current),
++                 "Strict existing array position")
++        trail.append((current, step))
++        current = current[step]
++    result = replacement
++    for container, step in reversed(trail):
++        parent = dict(container) if type(container) is dict else container[:]
++        parent[step] = result
++        result = parent
++    return result
++
++
++def reconstruct(base, spec, load_wire):
+     route, operation = spec["path"], spec["replacement"]
+     prior = at(base, route)
+     donor, replacement = None, None
+@@ -27,8 +47,9 @@
+         replacement = parsed(encoded(operation["value"]))
+     elif kind == "copy":
+         R.fields(operation, ("kind", "file", "path"), spec["id"])
+-        raw = load_raw(operation["file"])
+-        replacement = parsed(encoded(at(parsed(raw), operation["path"])))
++        donor_original = load_wire(operation["file"])
++        raw = donor_original["raw"]
++        replacement = parsed(encoded(at(donor_original["wire"], operation["path"])))
+         donor = {"file": operation["file"], "pin": pin(raw)}
+     elif kind == "drop_last":
+         R.fields(operation, ("kind",), spec["id"])
+@@ -53,13 +74,15 @@
+     else:
+         raise ValueError("Unknown fixed negative operator")
+     need(encoded(prior) != encoded(replacement), "Independent exact no-op rejection")
+-    owner = at(result, route[:-1])
+-    owner[route[-1]] = replacement
+-    need(encoded(result) != encoded(base), "Complete changed object")
+-    return result, donor
++    result = rebuild_path(base, route, replacement)
++    R.equal(at(result, route), replacement, spec["id"] + ".reconstructed_target")
++    R.equal(at(base, route), prior, spec["id"] + ".unchanged_base_target")
++    # Path reconstruction changes no other branch. A distinct actual target
++    # therefore implies a distinct complete object, without a second full dump.
++    return result, donor, replacement
+ 
+ 
+-def verify(registry_raw, negative_index, load_raw, guard):
++def verify(registry_raw, negative_index, load_raw, guard, phase=None):
+     need(pin(registry_raw)["sha256"] == REGISTRY_SHA, "Exact complete negative registry")
+     registry = parsed(registry_raw)
+     need(type(registry) is dict and set(registry) == {"schema", "count", "cases"}
+@@ -73,24 +96,43 @@
+     R.equal(negative_index["status"], "CREATED_NOT_VERIFIED", "negative_index.status")
+     R.need(type(negative_index["cases"]) is list and len(negative_index["cases"]) == 16,
+            "ALL_NEGATIVE_ORIGINALS", "negative_index")
+-    graph = R.unpack(R.E.parse(load_raw("P00.GRAPH.json"), 32 << 20))
+-    own = R.unpack(R.E.parse(load_raw("P00.OWN.json"), 32 << 20))
++    cache = {}
++    def original(name, decode=False):
++        data = load_raw(name)  # Full current read, pin, EOF and token on every use.
++        if name in cache:
++            entry = cache.pop(name)
++            need(entry["raw"] == data, "Every byte unchanged before cached wire reuse")
++        else:
++            entry = {"raw": data, "wire": parsed(data), "decoded": None}
++        if decode and entry["decoded"] is None:
++            entry["decoded"] = R.unpack(entry["wire"])
++        cache[name] = entry
++        if len(cache) > 2:
++            del cache[next(iter(cache))]
++        return entry
++    graph = original("P00.GRAPH.json", True)["decoded"]
++    own = original("P00.OWN.json", True)["decoded"]
+     outcomes = []
+     for spec, entry in zip(registry["cases"], negative_index["cases"]):
++        if phase is not None:
++            phase(spec["id"])
+         guard()
+         R.fields(spec, ("id", "verifier", "base_file", "path", "replacement", "purpose"), spec["id"])
+         name = spec["id"] + ".json"
+         raw = load_raw(name)
+         R.equal(entry, {"id": spec["id"], "file": name, "pin": pin(raw)}, spec["id"] + ".index")
+-        record = parsed(raw)
+-        R.fields(record, ("schema", "registration", "base_file", "base_pin", "donor", "mutated"), spec["id"])
+-        base_raw = load_raw(spec["base_file"])
+-        expected_mutation, donor = reconstruct(parsed(base_raw), spec, load_raw)
++        base = original(spec["base_file"], True)
++        base_raw = base["raw"]
++        expected_mutation, donor, replacement = reconstruct(base["wire"], spec, original)
+         expected = {"schema": "ndu.q4.complete-negative.v1", "registration": spec,
+                     "base_file": spec["base_file"], "base_pin": pin(base_raw),
+                     "donor": donor, "mutated": expected_mutation}
+-        R.equal(record, expected, spec["id"] + ".complete_negative")
+-        changed = R.unpack(record["mutated"])
++        # Standard canonical encoding is independent of the producer's byte
++        # assembly. Full byte equality also fixes all JSON types and fields.
++        need(raw == encoded(expected), "Every canonical complete negative byte and registered field")
++        decoded_replacement = R.unpack(replacement)
++        changed = rebuild_path(base["decoded"], spec["path"], decoded_replacement)
++        R.equal(at(changed, spec["path"]), decoded_replacement, spec["id"] + ".decoded_target")
+         try:
+             if spec["verifier"] == "graph":
+                 RG.verify(changed, (Fraction(0),) * 3)
+--- parent687d/q4_bounded_runtime.py
++++ v1r1/q4_bounded_runtime.py
+@@ -74,6 +74,10 @@
+     def __init__(self):
+         self.started = time.monotonic()
+         self.close_state = None
++        self.started_observation_ns = time.monotonic_ns()
++        self.started_cpu_ns = time.process_time_ns()
++        self.work_phase = "initialization"
++        self.first_work_alarm = None
+         signal.signal(signal.SIGALRM, self.work_alarm)
+         signal.signal(signal.SIGXCPU, self.work_alarm)
+         signal.signal(signal.SIGXFSZ, self.work_alarm)
+@@ -105,8 +109,33 @@
+         signal.setitimer(signal.ITIMER_REAL, remaining)
+ 
+     def work_alarm(self, _signum, _frame):
++        phase = self.work_phase
+         self.begin_close()
++        if self.first_work_alarm is None:
++            self.first_work_alarm = (int(_signum), time.monotonic_ns(), phase)
+         raise TimeoutError("Absolute work deadline; hard close already armed")
++
++    def diagnostic(self):
++        """Best-effort observations after hard close is armed; no new workload."""
++        try:
++            now = time.monotonic_ns()
++            cpu = time.process_time_ns()
++            result = {"available": True, "observed_monotonic_ns": now,
++                      "started_observation_ns": self.started_observation_ns,
++                      "elapsed_ns": now - self.started_observation_ns,
++                      "process_cpu_ns": cpu, "runtime_cpu_ns": cpu - self.started_cpu_ns,
++                      "work_phase": self.work_phase, "first_work_alarm": self.first_work_alarm,
++                      "signal_scope": "Recorded callback only; no inference from the exception text"}
++        except Exception as exc:
++            return {"available": False, "error_type": type(exc).__name__}
++        try:
++            usage = resource.getrusage(resource.RUSAGE_SELF)
++            result["rusage"] = {"available": True, "user_seconds_f64_hex": float(usage.ru_utime).hex(),
++                                "system_seconds_f64_hex": float(usage.ru_stime).hex(),
++                                "maxrss_linux_kib": int(usage.ru_maxrss)}
++        except Exception as exc:
++            result["rusage"] = {"available": False, "error_type": type(exc).__name__}
++        return result
+ 
+     def work(self):
+         if self.close_state is not None or time.monotonic() >= self.started + 120.0:
+@@ -217,6 +246,7 @@
+ 
+     def finish(self, summary):
+         self.clock.begin_close()
++        self.clock.work_phase = "close"
+         after, _ = self.source_snapshot()
+         need(same(after, self.before), "All source bytes and identity unchanged")
+         self.emit("SOURCE_AFTER.json", encoded(after))
+@@ -248,13 +278,21 @@
+     def fail(self, exc):
+         self.clock.begin_close()
+         failures = []
+-        for name, raw in (("ERROR.original.txt", (type(exc).__name__ + ": " + str(exc) + "\n").encode("utf-8")),
+-                          ("FAILURE_PROCESS.json", encoded({"mode": self.mode, "status": "FAILED",
+-                            "source_manifest_sha256": self.source_sha, "actual_admission": None}))):
+-            try:
+-                self.emit(name, raw)
+-            except Exception as error:
+-                failures.append(type(error).__name__ + ": " + str(error))
++        try:
++            self.emit("ERROR.original.txt", (type(exc).__name__ + ": " + str(exc) + "\n").encode("utf-8"))
++        except Exception as error:
++            failures.append(type(error).__name__ + ": " + str(error))
++        try:
++            observation = self.clock.diagnostic()
++            failure = {"mode": self.mode, "status": "FAILED", "source_manifest_sha256": self.source_sha,
++                       "actual_admission": None, "diagnostic": observation,
++                       "accounting_before_this_record": {
++                           "reserved_bytes": self.reserved[0], "reserved_names": sorted(self.reserved[1]),
++                           "completed_bytes": self.total, "completed_names": list(self.written),
++                           "last_completed_artifact": next(reversed(self.written), None)}}
++            self.emit("FAILURE_PROCESS.json", encoded(failure))
++        except Exception as error:
++            failures.append(type(error).__name__ + ": " + str(error))
+         print(json.dumps({"passed": False, "error": type(exc).__name__, "preservation_errors": failures}),
+               file=sys.stderr, flush=True)
+         return 1
+--- parent687d/q4_local_origin.py
++++ v1r1/q4_local_origin.py
+@@ -9,7 +9,7 @@
+ import shlex
+ import sys
+ 
+-KEY = "ndu-four-coordinate-control-gradient-local-29c21622-v1"
++KEY = "ndu-four-coordinate-control-gradient-local-29c21622-v1r1"
+ 
+ 
+ def need(ok, message):
+--- parent687d/RUN_Q4.py
++++ v1r1/RUN_Q4.py
+@@ -6,11 +6,14 @@
+ def body(runtime):
+     from q4_suite import produce, INPUT_SHA
+     from q4_negatives import create
++    runtime.clock.work_phase = "input"
+     raw, _ = read_file(runtime.source / "FIXED_INPUTS.json", 65536)
+     need(pin(raw)["sha256"] == INPUT_SHA, "Frozen thirteen-point complete input")
+     runtime.emit("FIXED_INPUTS.original.json", raw)
++    runtime.clock.work_phase = "math"
+     index = produce(raw, runtime.emit, runtime.clock.work)
+     runtime.emit("MATH_INDEX.json", encoded(index))
++    runtime.clock.work_phase = "negative"
+     negatives = create(runtime)
+     return {"schema": "ndu.q4.producer-result.v1", "passed": True,
+             "meaning": "All producer originals complete; independent saved admission still required",
+--- parent687d/READ_Q4.py
++++ v1r1/READ_Q4.py
+@@ -8,6 +8,7 @@
+ 
+ 
+ def body(runtime):
++    runtime.clock.work_phase = "saved-origin"
+     root, before, metadata, directories = read_origin(runtime)
+     reads = {}
+     def raw(name):
+@@ -45,11 +46,14 @@
+              "Each complete math file and typed pin joined to producer manifest")
+         names.append(name)
+     need(set(names) == set(math_filenames()), "No omitted mathematical original")
++    runtime.clock.work_phase = "saved-math"
+     math_review = verify(input_raw, load, runtime.clock.work)
+     need(set(math_filenames()) <= set(reads), "Every mathematical artifact fully consumed")
+     runtime.emit("MATH_REVIEW.json", encoded(R.pack(math_review)))
+     negative_index = parsed(raw("NEGATIVE_INDEX.json"))
+-    negative_review = verify_negatives(registry_raw, negative_index, raw, runtime.clock.work)
++    def negative_phase(name):
++        runtime.clock.work_phase = "saved-negative/" + name
++    negative_review = verify_negatives(registry_raw, negative_index, raw, runtime.clock.work, negative_phase)
+     runtime.emit("NEGATIVE_REVIEW.json", encoded(negative_review))
+     producer_result = parsed(metadata["RESULT.json"])
+     R.equal(producer_result, {
+@@ -59,6 +63,7 @@
+         "negative_index": before["NEGATIVE_INDEX.json"]["pin"], "negative_count": 16,
+         "negative_status": "CREATED_NOT_VERIFIED", "input_points": 13, "complete_value_tables": 18,
+         "actual_admission": None, "trained_real_model_or_media": False}, "producer.result")
++    runtime.clock.work_phase = "saved-final-revalidation"
+     final_names, final_directories = complete_files(root)
+     need(final_names == set(before) and final_directories == directories, "Producer namespace remains exactly unchanged")
+     after = {}

@@ -1,0 +1,19 @@
+{
+  "canonical_shell_from_actual_argv": true,
+  "request": {
+    "cmd": "set -o pipefail\ntimeout --signal=TERM --kill-after=5s 210s python3 -E -s -S -B -u /workspace/library-files/hepta_private_ci_29c216_restored/q4_control_gradient_v1r1/source_verified/RUN_Q4.py --out /workspace/library-files/hepta_private_ci_29c216_restored/q4_control_gradient_v1r1/producer_v1 --source-sha b6ba37f08d554553628e75f5891822a171c7938b3ca1d504176773fd7af5676e --review /workspace/library-files/hepta_private_ci_29c216_restored/q4_control_gradient_v1r1/reviews/producer.json --review-sha 6f8af4942be9be23fa1531094206d8f4cf28f9e08a0da8f46e38c147496db6d5 2> /workspace/library-files/hepta_private_ci_29c216_restored/q4_control_gradient_v1r1/logs/producer.stderr.original | tee /workspace/library-files/hepta_private_ci_29c216_restored/q4_control_gradient_v1r1/logs/producer.stdout.original",
+    "login": false,
+    "max_output_tokens": 4000,
+    "shell": "/bin/bash",
+    "tty": false,
+    "workdir": "/",
+    "yield_time_ms": 1000
+  },
+  "review": {
+    "bytes": 302,
+    "sha256": "6f8af4942be9be23fa1531094206d8f4cf28f9e08a0da8f46e38c147496db6d5"
+  },
+  "role": "producer",
+  "schema": "ndu.q4.root-approved-normal.v1",
+  "source_manifest_sha256": "b6ba37f08d554553628e75f5891822a171c7938b3ca1d504176773fd7af5676e"
+}

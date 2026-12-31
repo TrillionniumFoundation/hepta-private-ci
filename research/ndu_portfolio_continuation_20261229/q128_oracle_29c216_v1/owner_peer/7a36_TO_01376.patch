@@ -1,0 +1,13 @@
+--- OWNER.7a36.original.py
++++ OWNER.01376.original.py
+@@ -228,9 +228,9 @@
+     parser.add_argument("--producer")
+     args = parser.parse_args()
+     clock, output = Clock(), None
+-    owner_path = Path(__file__).resolve()
+     try:
+         clock.setup()
++        owner_path = Path(__file__).resolve()
+         owner_raw, _ = read(owner_path)
+         need(args.mode in ("producer", "reader") and pin(owner_raw)["sha256"] == args.owner_sha,
+              "registered mode and owner source")

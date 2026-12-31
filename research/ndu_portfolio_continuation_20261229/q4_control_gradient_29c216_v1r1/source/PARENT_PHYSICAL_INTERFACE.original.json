@@ -1,0 +1,209 @@
+{
+  "schema": "ndu.four-coordinate.physical-interface.v1",
+  "implementation": "source/physical_model.py",
+  "graph_schema": "ndu.four-coordinate.physical-history-graph.v1",
+  "operator_id": "ndu.output-control.finite-h-fuel.Gplus-gamma.fixed-mu.v1",
+  "mathematical_contract_git": "c76f2cf94c78097c98bd444b81e77aac9eee6761",
+  "positivity_theory_git": "115b006ff244a1fc960443049a5fc3444a7d87e8",
+  "fixed_inputs_sha256": "5c141e42e468e8ddc73dde52c5b51bdeb3cdd79db1d8edcf52cfb3ad09df0901",
+  "entry": {
+    "name": "build_graph",
+    "input": "strict tuple of 3 fractions.Fraction, each in [-1,1], each numerator/denominator <=64 bits",
+    "output": "dict containing full two-request history trees",
+    "does_io": false,
+    "executes_at_import": false
+  },
+  "wire": {
+    "encoder": "canonical_graph_bytes",
+    "fraction_tag": {
+      "q": [
+        "canonical signed decimal numerator",
+        "canonical positive decimal denominator"
+      ]
+    },
+    "tuples": "JSON arrays",
+    "integer_counters": "strict small JSON integers",
+    "allow_nan": false,
+    "sort_keys": true,
+    "separators": [
+      ",",
+      ":"
+    ],
+    "ensure_ascii": true,
+    "final_lf": true,
+    "max_bytes": 33554432,
+    "max_fraction_bits": 512
+  },
+  "directions": [
+    "theta1",
+    "theta2",
+    "theta3"
+  ],
+  "coordinates": [
+    "T",
+    "I",
+    "A",
+    "V"
+  ],
+  "atoms": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "jvp": {
+    "type": "total derivative with respect to shared theta conditional on the same discrete history",
+    "physical_vector_shape": [
+      3,
+      4
+    ],
+    "probability_jvp_shape": [
+      3,
+      4
+    ],
+    "scalar_jvp_shape": [
+      3
+    ],
+    "no_double_physical_chain_accumulation": true
+  },
+  "graph_keys": [
+    "schema",
+    "operator_id",
+    "mathematical_contract_git",
+    "positivity_theory_git",
+    "fixed_inputs_sha256",
+    "jvp_convention",
+    "reference_model_only",
+    "coordinates",
+    "directions",
+    "parameters",
+    "h",
+    "rho",
+    "gamma",
+    "beta_primary",
+    "beta_control",
+    "price",
+    "initial_n",
+    "initial_k",
+    "initial_budget",
+    "root_aggregation",
+    "requests",
+    "node_order",
+    "nodes",
+    "fixed_own_policy",
+    "counts",
+    "per_request_counts",
+    "graph_build_scope",
+    "risk_values_computed",
+    "reverse_computed"
+  ],
+  "node_keys": [
+    "id",
+    "request_id",
+    "request_index",
+    "parameter_ref",
+    "parent",
+    "history",
+    "n",
+    "k",
+    "b",
+    "rank",
+    "clock",
+    "reset_count",
+    "origin_id",
+    "origin",
+    "dorigin",
+    "z",
+    "dz",
+    "raw",
+    "draw",
+    "spent_resource_units",
+    "paid_undiscounted_fees",
+    "actions",
+    "legal_labels",
+    "visible_state",
+    "fixed_own_choice"
+  ],
+  "action_labels_order": [
+    "stop",
+    "reset when k>0",
+    "A when n>0",
+    "B when n>0"
+  ],
+  "selected_child_fields": {
+    "stop": null,
+    "reset": "action.child",
+    "flow": "action.atoms[i].child"
+  },
+  "probability_fields": {
+    "row": "action.p",
+    "row_jvp": "action.p_jvp",
+    "atom": "action.atoms[i].p",
+    "atom_jvp": "action.atoms[i].dp"
+  },
+  "value_adapter_formula": {
+    "stop": "quality-stop_fee",
+    "reset": "V_child-reset_fee",
+    "flow": "-pre_fee+discount*Gplus(p, V_child_i-post_fee_i)",
+    "root": "sum_x mu_x*(V_root_x-setup_fee_x)"
+  },
+  "own_policy_id": "registered_history_policy_c76f_Q4",
+  "counts_per_graph": {
+    "requests": 2,
+    "nodes": 564,
+    "actions": 814,
+    "stop_actions": 564,
+    "reset_actions": 146,
+    "flow_actions": 104,
+    "atoms": 416,
+    "nonstop_edges": 562,
+    "own_reachable_nodes": 28,
+    "own_stop_actions": 20,
+    "own_reset_actions": 2,
+    "own_flow_actions": 6,
+    "own_atoms": 24
+  },
+  "function_call_counts_per_build": {
+    "origin": 2,
+    "exposure": 104,
+    "law": 104,
+    "transition": 416,
+    "quality": 564
+  },
+  "registered_theta_graph_count": 13,
+  "graph_order": "preorder: self, reset subtree, A/e0..e3 subtrees, B/e0..e3 subtrees; not a value topological schedule",
+  "rank": "2*n+k; every nonstop edge strictly decreases",
+  "shared_parameter_ref": "shared_theta",
+  "nonimplemented": [
+    "Gplus value/roots",
+    "optimal/own value tables",
+    "reverse or local physical VJP",
+    "independent graph saved reader",
+    "runtime owner/installer/normal",
+    "real media models/codec/native/HIA",
+    "training"
+  ],
+  "actual": null,
+  "root_source_admission": false,
+  "independent_source_peer": null
+}

@@ -1,0 +1,19 @@
+{
+  "canonical_shell_from_actual_argv": true,
+  "request": {
+    "cmd": "set -o pipefail\ntimeout --signal=TERM --kill-after=5s 210s python3 -E -s -S -B -u /workspace/library-files/hepta_private_ci_29c216_restored/q4_control_gradient_v1r1/source_verified/READ_Q4.py --out /workspace/library-files/hepta_private_ci_29c216_restored/q4_control_gradient_v1r1/reader_v1 --source-sha b6ba37f08d554553628e75f5891822a171c7938b3ca1d504176773fd7af5676e --review /workspace/library-files/hepta_private_ci_29c216_restored/q4_control_gradient_v1r1/reviews/reader.json --review-sha e108ac993ecf95900374c7ee4ba359d92b1f828875e1edac2af5dff10520918c --producer /workspace/library-files/hepta_private_ci_29c216_restored/q4_control_gradient_v1r1/producer_v1 2> /workspace/library-files/hepta_private_ci_29c216_restored/q4_control_gradient_v1r1/logs/reader.stderr.original | tee /workspace/library-files/hepta_private_ci_29c216_restored/q4_control_gradient_v1r1/logs/reader.stdout.original",
+    "login": false,
+    "max_output_tokens": 4000,
+    "shell": "/bin/bash",
+    "tty": false,
+    "workdir": "/",
+    "yield_time_ms": 1000
+  },
+  "review": {
+    "bytes": 3202,
+    "sha256": "e108ac993ecf95900374c7ee4ba359d92b1f828875e1edac2af5dff10520918c"
+  },
+  "role": "reader",
+  "schema": "ndu.q4.root-approved-normal.v1",
+  "source_manifest_sha256": "b6ba37f08d554553628e75f5891822a171c7938b3ca1d504176773fd7af5676e"
+}

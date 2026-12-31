@@ -1,0 +1,215 @@
+--- pre_peer/q4_bounded_runtime.py
++++ final/q4_bounded_runtime.py
+@@ -12,7 +12,7 @@
+ import stat
+ import sys
+ import time
+-from q4_local_origin import KEY, capture_self, verify_capture
++from q4_local_origin import KEY, capture_self, verify_capture, same
+ 
+ FILE_CAP = 32 << 20
+ TOTAL_CAP = 512 << 20
+@@ -115,8 +115,9 @@
+ 
+ 
+ class Runtime:
+-    def __init__(self, mode, out, manifest_sha, review_path, review_sha, producer=None):
+-        self.clock = Clock()
++    def __init__(self, mode, out, manifest_sha, review_path, review_sha, producer=None, clock=None):
++        need(type(clock) is Clock, "Dispatch retains the one original lifetime clock")
++        self.clock = clock
+         self.mode = mode
+         self.source = Path(__file__).resolve().parent
+         self.out = Path(out)
+@@ -131,6 +132,9 @@
+                  "Saved originals and new reader output are disjoint namespaces")
+         os.mkdir(self.out, 0o700)
+         self.written, self.total = {}, 0
++        # A complete reservation is published before open/write. It is never
++        # refunded, including an O_EXCL, write, fsync or readback failure.
++        self.reserved = (0, frozenset())
+         self.source_sha = manifest_sha
+         self.local_before = capture_self()
+         verify_capture(self.local_before)
+@@ -168,11 +172,14 @@
+             self.emit("source_originals/" + name, raw)
+ 
+     def emit(self, name, raw):
+-        need(type(name) is str and name not in self.written and
++        need(type(name) is str and name not in self.reserved[1] and
+              all(x not in ("", ".", "..") for x in name.split("/")) and
+              len(name.split("/")) <= 2 and type(raw) is bytes and len(raw) <= FILE_CAP,
+              "Create-only complete named artifact")
+-        need(self.total + len(raw) <= TOTAL_CAP and len(self.written) < 256, "Complete output inventory cap")
++        reserved_bytes, reserved_names = self.reserved
++        need(reserved_bytes + len(raw) <= TOTAL_CAP and len(reserved_names) < 256,
++             "Nonrefundable complete output reservation cap")
++        self.reserved = (reserved_bytes + len(raw), reserved_names | {name})
+         path = self.out / name
+         fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+         try:
+@@ -203,7 +210,7 @@
+         for name in sorted(manifest["files"]):
+             need(type(name) is str and "/" not in name and name not in ("", ".", ".."), "Flat source names")
+             raw, state = read_file(self.source / name)
+-            need(pin(raw) == manifest["files"][name], "Every original source byte")
++            need(same(pin(raw), manifest["files"][name]), "Every original source byte and exact pin types")
+             records[name] = {"pin": pin(raw), "token": state}
+             originals[name] = raw
+         return records, originals
+@@ -211,7 +218,7 @@
+     def finish(self, summary):
+         self.clock.begin_close()
+         after, _ = self.source_snapshot()
+-        need(after == self.before, "All source bytes and identity unchanged")
++        need(same(after, self.before), "All source bytes and identity unchanged")
+         self.emit("SOURCE_AFTER.json", encoded(after))
+         local_after = capture_self()
+         need(verify_capture(local_after) == self.local_before["identity"], "Same local process before/after")
+@@ -225,6 +232,8 @@
+                    "local_before": self.written["LOCAL_BEFORE.original.json"],
+                    "local_after": self.written["LOCAL_AFTER.original.json"]}
+         self.emit("PROCESS.json", encoded(process))
++        need(self.reserved == (self.total, frozenset(self.written)),
++             "Successful close has no unreported partial artifact reservation")
+         manifest = {"schema": "ndu.q4.local-outputs.v1",
+                     "files": dict(self.written), "total_bytes": self.total}
+         manifest_pin = self.emit("OUTPUT_MANIFEST.json", encoded(manifest))
+@@ -253,20 +262,22 @@
+ 
+ def dispatch(mode, args, body):
+     runtime = None
++    # Keep the instance even when Clock.__init__ or Runtime.__init__ fails.
++    # No exception path may replace its already established close deadline.
++    clock = Clock.__new__(Clock)
+     try:
++        Clock.__init__(clock)
+         runtime = Runtime(mode, args.out, args.source_sha, args.review, args.review_sha,
+-                          getattr(args, "producer", None))
++                          getattr(args, "producer", None), clock=clock)
+         result = body(runtime)
+         return runtime.finish(result)
+     except Exception as exc:
+         if runtime is not None:
+             return runtime.fail(exc)
+-        # __init__ may fail after creating durable prefix. Its Clock already
+-        # bounds work; install a hard exit immediately before reporting failure.
+-        def hard(_number, _frame):
++        # Constructor failures retain the original absolute/nonextendable
++        # deadline, including a close already armed by a work signal.
++        if not hasattr(clock, "started") or not hasattr(clock, "close_state"):
+             os._exit(124)
+-        for number in (signal.SIGALRM, signal.SIGXCPU, signal.SIGXFSZ):
+-            signal.signal(number, hard)
+-        signal.setitimer(signal.ITIMER_REAL, 1.0)
++        clock.begin_close()
+         print(type(exc).__name__ + ": " + str(exc), file=sys.stderr, flush=True)
+         return 1
+--- pre_peer/q4_saved_origin.py
++++ final/q4_saved_origin.py
+@@ -52,7 +52,7 @@
+     need({"RECEIPT.json", "OUTPUT_MANIFEST.json", "PROCESS.json"} <= set(content), "Complete successful close")
+     for file, field in (("RECEIPT.json", "receipt"), ("OUTPUT_MANIFEST.json", "output_manifest"),
+                         ("PROCESS.json", "process")):
+-        need(snapshot[file]["pin"] == obs[field], "Observed final artifact exact bytes")
++        need(E.same(snapshot[file]["pin"], obs[field]), "Observed final artifact exact bytes and pin types")
+     receipt, manifest, process = (parsed(content[x]) for x in
+                                  ("RECEIPT.json", "OUTPUT_MANIFEST.json", "PROCESS.json"))
+     expected_receipt = {"schema": "ndu.q4.local-receipt.v1", "mode": "producer",
+@@ -73,7 +73,7 @@
+     need(initial_names == payload_names | {"OUTPUT_MANIFEST.json", "RECEIPT.json"} and
+          set(manifest["files"]) == payload_names, "Exact producer inventory, no omitted/extra failure prefix")
+     for name in payload_names:
+-        need(manifest["files"][name] == snapshot[name]["pin"], "Full member pin")
++        need(E.same(manifest["files"][name], snapshot[name]["pin"]), "Full typed member pin")
+     need(type(manifest["total_bytes"]) is int and
+          manifest["total_bytes"] == sum(snapshot[n]["pin"]["bytes"] for n in payload_names),
+          "Complete original byte sum")
+@@ -93,10 +93,12 @@
+          E.same(process["local_after"], snapshot["LOCAL_AFTER.original.json"]["pin"]),
+          "Process bound to complete raw local before/after observations")
+     before, after = parsed(content["SOURCE_BEFORE.json"]), parsed(content["SOURCE_AFTER.json"])
+-    need(before == after and set(before) == source_names, "Complete stable producer source snapshots")
++    need(E.same(before, after) and type(before) is dict and set(before) == source_names,
++         "Complete strictly typed stable producer source snapshots")
+     for name, row in before.items():
+         need(type(row) is dict and set(row) == {"pin", "token"} and
+-             row["pin"] == snapshot["source_originals/" + name]["pin"] == runtime.before[name]["pin"] and
++             E.same(row["pin"], snapshot["source_originals/" + name]["pin"]) and
++             E.same(row["pin"], runtime.before[name]["pin"]) and
+              type(row["token"]) is list and len(row["token"]) == 6 and
+              all(type(x) is int and x >= 0 for x in row["token"]) and
+              row["token"][2] == row["pin"]["bytes"] and row["token"][5] == 1,
+@@ -123,11 +125,12 @@
+         evidence = obs[role]
+         need(type(evidence) is dict and set(evidence) == {"path", "pin"}, "Complete observed process log locator")
+         raw, _ = read_file(evidence["path"], 1 << 20)
+-        need(pin(raw) == evidence["pin"], "Complete raw log bytes")
++        need(E.same(pin(raw), evidence["pin"]), "Complete raw log bytes and strict pin types")
+         runtime.emit("PRODUCER_" + role.upper() + ".original.txt", raw)
+         logs[role] = raw
+         if role == "stdout":
+-            need(parsed(raw) == receipt, "Compact actual stdout receipt equals pretty retained receipt semantically")
++            need(E.same(parsed(raw), receipt),
++                 "Compact actual stdout receipt equals retained receipt with exact JSON types")
+         else:
+             need(raw == b"", "Complete empty stderr")
+     external_join = verify_external(obs, request, local_before, local_after,
+--- pre_peer/READ_Q4.py
++++ final/READ_Q4.py
+@@ -41,7 +41,8 @@
+         R.fields(row, ("file", "pin"), "math_index.entry")
+         name = row["file"]
+         need(type(name) is str and name in math_filenames() and name not in names, "Unique full math file")
+-        need(row["pin"] == before[name]["pin"], "Each complete math file joined to producer manifest")
++        need(R.E.same(row["pin"], before[name]["pin"]),
++             "Each complete math file and typed pin joined to producer manifest")
+         names.append(name)
+     need(set(names) == set(math_filenames()), "No omitted mathematical original")
+     math_review = verify(input_raw, load, runtime.clock.work)
+--- pre_peer/PROOF_ZH.md
++++ final/PROOF_ZH.md
+@@ -174,7 +174,7 @@
+ 
+ MUTATIONS.json固定16项：外部mu、Reset raw/原点JVP/时钟、law导数符号、atom返回、quarter exposure、合法动作遗漏、optimal child借入own、随机post费、Reset折扣、重复参数链、q与psi替换、Flow折扣遗漏、Reset余切折扣、Q96端点移动。
+ 
+-每项保留完整合法base、固定定位、完整mutated对象及donor pin；producer和reader各自证明非no-op，reader独立重建完整变异，只把预期精确关系拒绝算成功。缺文件、只改digest、任意异常或省略负例均不能通过。
++每项保留完整合法base、固定定位、完整mutated对象及donor pin；producer和reader各自证明非no-op，reader独立重建完整变异。程序只接受登记verifier抛出的asr_exact.Rejected，并完整保存其code/path/message；其他异常不能记作拒绝成功。本版未预登记每例允许的code/path集合，所以它并不自动证明拒绝恰在作者预期的那一条关系。最终root必须逐例核保存的code/path与固定变异相符。缺文件、只改digest或省略负例均不能通过。
+ 
+ N09在 x0/root 的 Reset 动作把 own child 换成 optimal child。own在 root/reset 选择Stop，值为-3/4-P。该状态的可行“一次A然后Stop”有 mean净质量=-11/16-71P/32，振幅<1/4；beta=1/2时风险扣减<=1/256。因此其值至少-177/320-111P/40，比 own Stop 高至少63/320-71P/40，远大于Q96误差。故这项固定变异不是依实际结果挑选的偶然 no-op。
+ 
+--- pre_peer/README.md
++++ final/README.md
+@@ -1,6 +1,6 @@
+ # 四坐标有限 Gplus 控制与共享参数检查
+ 
+-状态：SOURCE_ONLY；actual=null；author_approved=false。本包等待独立 source review 和 root 执行。作者未运行构图、求值、导数、negative 或 reader。已有 c441/497e 实际不计本包实际。
++状态：SOURCE_ONLY；actual=null；author_approved=false。本包等待独立 source review 和 root 执行。作者未运行构图、求值、导数、negative 或 reader。已保存的 c441/497e 源码与497e实际均不计本包实际；c441的CI身份不冒充本机来源。
+ 
+ ## 入口
+ 
+--- pre_peer/EXECUTION_CONTRACT_ZH.md
++++ final/EXECUTION_CONTRACT_ZH.md
+@@ -64,7 +64,7 @@
+ 
+ 所有数学Fraction在每个接口处有8192bit约分分子/分母上限；Q96内部整数上限32768bit。原physical输入上限64bit、保存primitive上限512bit；参数注册仍13点。合法输入并不自动保证所有中间值都在帽内；超帽是保存前缀后的明确失败。
+ 
+-单个完整wire在32MiB门后写入，输出总量按实际完整bytes累计，超过512MiB即拒绝，不截断、不删case、动作、prefix或negative。内存中的物理图与全表按theta释放；reader逐文件读取，不将全部数学raw或13图常驻内存。baseline同时复用需要的表，完整结果都落盘后才释放。
++单个完整wire在32MiB门后写入。每次尝试在open/write之前以一个完整元组预留全部请求bytes和一个文件名槽；O_EXCL、write、fsync或readback失败都不退款。失败后的ERROR/FAILURE_PROCESS也必须使用剩余额度，故已写但未纳入成功清单的partial文件不能绕过512MiB或256件上限。成功清单另记实际完整bytes；成功关闭前要求预留集合与成功集合一致。超过上限即拒绝，不截断、不删case、动作、prefix或negative。内存中的物理图与全表按theta释放；reader逐文件读取，不将全部数学raw或13图常驻内存。baseline同时复用需要的表，完整结果都落盘后才释放。
+ 
+ 这些是受审程序的资源上限，不是未经运行的完成时间或内存测量，也不是由宽松逐文件上界推出的“必在512MiB全部完成”定理。完整固定产物如触发帽，本版必须失败；不得为了完成而自动扩大帽、删原件或继承父actual。根可在读源后决定是否接受这一有界首次运行。
+ 
+@@ -79,6 +79,7 @@
+ - PROCESS COMPLETE、preservation_errors空、elapsed<=180秒；
+ - source每件before/after pin与token不变；
+ - 所有payload与manifest、receipt、result和外部stdout语义完整一致；
++- JSON pins、source before/after、stdout/receipt以严格递归类型比较，禁止以true/false替代1/0；
+ - producer 40个数学原件、16变异和所有注册点都齐；
+ - 独立reader全部正关系通过，16非no-op负例逐个精确拒绝；
+ - producer所有文件/目录在reader前后全字pin/token/EOF不变；
+@@ -91,3 +92,5 @@
+ source ZIP是完整flat namespace、含SOURCE_MANIFEST；安装只做SHA/CRC/AST/逐字复制，不导入候选。运行时完整保存source_originals。
+ 
+ producer和reader各自有完整OUTPUT_MANIFEST及RECEIPT。root收集时可按manifest用标准库打包原字；归档不是数学再运行。reader保留完整原producer索引、before/after与逐件读pin；原producer文件必须随整项交付保全，不能只上传reader摘要。旧497e实际和本source-only状态分开。
++
++本包冻结前独立生命周期审阅提出Q4-L01、Q4-L02和Q4-L03：分别为失败写入未预收费、部分来源关系的bool/int宽松相等、构造失败分支重新arm一秒可能延长原关闭期限。修前3件完整原文及逐字patch保存在交付provenance。本版dispatch先持有唯一Clock再初始化，Runtime构造失败仍沿同一Clock关闭；不发布新一秒期限。未执行的故障路径对照不记为actual通过。原13点、18表、16数学负例和资源上限不变。

@@ -1,0 +1,91 @@
+{
+  "schema": "ndu.Q4.interval-jet-oracle.resource-contract.v1",
+  "status": "SOURCE_ONLY_NO_EXECUTION",
+  "fixed_input": {
+    "bytes": 14846,
+    "sha256": "5c141e42e468e8ddc73dde52c5b51bdeb3cdd79db1d8edcf52cfb3ad09df0901"
+  },
+  "registered": {
+    "theta_points": 13,
+    "basis_directions": 3,
+    "epsilon_denominators": [
+      64,
+      128
+    ],
+    "point_direction_evaluations": 39,
+    "segment_evaluations": 6,
+    "total_evaluations": 45,
+    "risk_rows_per_evaluation": 6,
+    "endpoint_roots_per_risk_row": 2,
+    "total_risk_rows": 270,
+    "total_endpoint_isqrt_calls": 540
+  },
+  "arithmetic": {
+    "scale_bits": 128,
+    "jet_max_order": 3,
+    "coefficient_convention": "derivative/factorial",
+    "literal_bits": 32,
+    "endpoint_max_abs_real_power_of_two": 128,
+    "endpoint_max_scaled_abs_power_of_two": 256,
+    "producer_intermediate_bits_paper_bound": 1024,
+    "saved_integer_parse_bits": 512,
+    "verifier_intermediate_bits_paper_bound": 2048,
+    "operations_per_evaluation_hard_cap": 8192,
+    "operations_per_evaluation_paper_bound": 5338,
+    "total_operations_hard_cap": 368640,
+    "total_operations_paper_bound": 240210,
+    "counts_exclude_Fraction_gcd_internal_steps": true
+  },
+  "output": {
+    "successful_files": 47,
+    "successful_case_files": 45,
+    "case_file_cap": 3145728,
+    "result_file_cap": 3145728,
+    "operation_record_cap": 320,
+    "sqrt_record_cap": 2048,
+    "callback_nonrefundable_cap": 150994944,
+    "reservation_refunds": 0,
+    "arithmetic_failure_prefix_reserve": 3145728,
+    "completed_summary_failure_prefix_reserve": 262144,
+    "pending_full_original_cap": 3145728,
+    "raw_preservation_cap_by_stage": 150994944,
+    "maximum_mutually_exclusive_failure_stage_bytes": 148126206,
+    "archives_source_lifecycle_additional": true,
+    "simultaneous_raw_and_same_cap_archive_bytes": 301989888,
+    "hard_filesystem_quota_implemented": false
+  },
+  "verification": {
+    "producer_import": false,
+    "physical_graph_import": false,
+    "isqrt_calls": 0,
+    "full_formula_graph_required": true,
+    "canonical_square_witness_required": true,
+    "root_source_and_H_lifecycle_admission": false
+  },
+  "runtime": {
+    "host": null,
+    "interpreter": null,
+    "work_seconds": null,
+    "close_seconds": null,
+    "absolute_seconds": null,
+    "cpu_soft_seconds": null,
+    "cpu_hard_seconds": null,
+    "address_space_bytes": null,
+    "dispatch_normal": null,
+    "reason": "Pure arithmetic modules. A separately reviewed owner must provide bounded I/O, scheduling, source binding, durable retention and absolute close."
+  },
+  "actual": {
+    "producer": null,
+    "saved_verifier": null,
+    "interval_results": null,
+    "root_source_review": null,
+    "independent_source_peer": null
+  },
+  "flags": {
+    "root_source_reviewed": false,
+    "independent_saved_reviewed": false,
+    "runtime_qualified": false,
+    "actual_run_admitted": false
+  }
+}
+

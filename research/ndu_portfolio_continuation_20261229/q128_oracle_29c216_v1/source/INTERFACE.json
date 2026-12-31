@@ -1,0 +1,168 @@
+{
+  "schema": "ndu.Q4.interval-jet-oracle.interface.v1",
+  "status": "SOURCE_ONLY",
+  "producer": {
+    "module": "source/q4_oracle.py",
+    "entry": "produce_registered",
+    "arguments": [
+      "original_input_bytes: bytes",
+      "put(name: str, complete_bytes: bytes) -> None"
+    ],
+    "single_evaluation_entry": "evaluate_spec is internal to the fixed registry; external arbitrary specifications are outside the contract",
+    "return": "result plus nonrefundable output_budget_after_result",
+    "failure": "OracleEvaluationError.prefix, pending_name, pending_bytes; all require separately bounded durable retention"
+  },
+  "saved": {
+    "module": "saved/verify_oracle.py",
+    "entry": "verify_registered",
+    "arguments": [
+      "original_input_bytes: bytes",
+      "read(name: str) -> complete bytes",
+      "file_names: list[str]"
+    ],
+    "imports_producer": false,
+    "imports_interval_core": false,
+    "isqrt": false,
+    "requires_exact_success_namespace": true,
+    "failure": "ValueError or resource/OS exception to be preserved by the independent owner; no automatic replay"
+  },
+  "success_namespace": {
+    "input": "INPUT.original.json",
+    "point_cases": {
+      "pattern": "cases/p%02d_d%d.json",
+      "point_indices": [
+        0,
+        12
+      ],
+      "direction_indices": [
+        0,
+        2
+      ],
+      "count": 39
+    },
+    "segment_cases": {
+      "pattern": "cases/s_d%d_e%d.json",
+      "direction_indices": [
+        0,
+        2
+      ],
+      "epsilon_denominators": [
+        64,
+        128
+      ],
+      "count": 6
+    },
+    "result": "RESULT.json",
+    "total_files": 47
+  },
+  "serialization": {
+    "canonical_json": {
+      "ensure_ascii": true,
+      "allow_nan": false,
+      "sort_keys": true,
+      "separators": [
+        ",",
+        ":"
+      ],
+      "trailing_newline": true
+    },
+    "large_integers": "canonical decimal strings",
+    "fraction": "reduced [numerator_string, positive_denominator_string]",
+    "interval": {
+      "lo": "fraction",
+      "hi": "fraction"
+    },
+    "jet": "four prior-ledger node ids; coefficients derivative/factorial",
+    "strict_bool_and_int": true
+  },
+  "schemas": {
+    "case": "ndu.Q4.interval-jet-oracle.case.v1",
+    "result": "ndu.Q4.interval-jet-oracle.result.v1",
+    "failure_prefix": "ndu.Q4.interval-jet-oracle.failure-prefix.v1",
+    "saved_verification": "ndu.Q4.interval-jet-oracle.saved-verification.v1"
+  },
+  "case_top_keys": [
+    "schema",
+    "input_sha256",
+    "oracle_theory_git",
+    "positivity_git",
+    "specification",
+    "scale_bits",
+    "coefficient_convention",
+    "theta_jets",
+    "origins",
+    "risk_rows",
+    "request_value_jets",
+    "answer_jet",
+    "answer_intervals",
+    "counts",
+    "ledger"
+  ],
+  "operation_kinds": [
+    "literal",
+    "parameter",
+    "add",
+    "sub",
+    "mul",
+    "square",
+    "div",
+    "meet",
+    "sqrt"
+  ],
+  "root_witness_keys": [
+    "operand_scaled",
+    "radicand_scaled",
+    "floor",
+    "square",
+    "next_square",
+    "exact"
+  ],
+  "required_risk_labels": [
+    "x0/B_after_00",
+    "x0/B_after_reset",
+    "x0/A_root",
+    "x1/B_after_00",
+    "x1/B_after_reset",
+    "x1/A_root"
+  ],
+  "risk_row_common_fields": [
+    "label",
+    "p",
+    "net",
+    "mean_moment",
+    "second_moment",
+    "variance_moment",
+    "variance_pairwise",
+    "closed_mean",
+    "closed_variance",
+    "mean",
+    "variance",
+    "radicand",
+    "sqrt_jet",
+    "Gplus_jet",
+    "state",
+    "action_value"
+  ],
+  "theorem": {
+    "git": "d09c90fadf878ebe46fe1bc393bd2fce89837bb1",
+    "contract_git": "c76f2cf94c78097c98bd444b81e77aac9eee6761",
+    "positive_support_git": "115b006ff244a1fc960443049a5fc3444a7d87e8"
+  },
+  "imports_forbidden": [
+    "physical_model",
+    "q4_control",
+    "q4_directions"
+  ],
+  "guarantee_scope": {
+    "fixed_Q4_own_value": true,
+    "fixed_mu": true,
+    "three_derivative_enclosures_at_13_points": true,
+    "finite_difference_truncation_at_baseline": true,
+    "complete_optimal_graph": false,
+    "physical_model_or_media_execution": false,
+    "source_or_H_lifecycle": false,
+    "all_original_input_auxiliary_cases_executed": false
+  },
+  "actual": null
+}
+

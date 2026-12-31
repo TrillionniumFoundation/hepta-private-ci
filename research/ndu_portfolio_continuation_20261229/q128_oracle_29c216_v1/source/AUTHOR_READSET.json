@@ -1,0 +1,131 @@
+{
+  "schema": "ndu.Q4.interval-jet-oracle.author-readset.v1",
+  "status": "AUTHOR_STATIC_ONLY",
+  "active": [
+    {
+      "path": "source/interval_core.py",
+      "bytes": 8284,
+      "sha256": "2c02796eac612e77744f539de689fa219d47b3c7edc98da4ba2d3a91ec9a62c1",
+      "computed_git_blob_sha": "7f5ef4890370ad5c23e5db0ad47e1557c57cfd67",
+      "lines": 214,
+      "imports": [
+        "fractions",
+        "math"
+      ],
+      "ast_only": true,
+      "function_definitions": 25,
+      "complete_author_source_read": true
+    },
+    {
+      "path": "source/q4_oracle.py",
+      "bytes": 16463,
+      "sha256": "23a6c1ef647b799c0c3d8dca1a598260ef40297d3cb4c38924304784071b8f8e",
+      "computed_git_blob_sha": "272b24384f0ae0e5de0a214117057bb1ab4a28cc",
+      "lines": 323,
+      "imports": [
+        "fractions",
+        "hashlib",
+        "json",
+        "re",
+        "interval_core"
+      ],
+      "ast_only": true,
+      "function_definitions": 13,
+      "complete_author_source_read": true
+    },
+    {
+      "path": "saved/verify_oracle.py",
+      "bytes": 24147,
+      "sha256": "d10268b33147ad739a243eb884c7b003983c81dd159e36d60c0128b88613c348",
+      "computed_git_blob_sha": "dc69db2a247f9bcc869815f7d20683be2f21d680",
+      "lines": 521,
+      "imports": [
+        "fractions",
+        "hashlib",
+        "json",
+        "re"
+      ],
+      "ast_only": true,
+      "function_definitions": 34,
+      "complete_author_source_read": true
+    }
+  ],
+  "parents": [
+    {
+      "body": {
+        "path": "provenance/ORACLE.d09.original.md",
+        "bytes": 7795,
+        "sha256": "c6af9d5fcbcdac6b75d7a09d7227b0317d780af7c38a08679c487ac48c586987",
+        "computed_git_blob_sha": "d09c90fadf878ebe46fe1bc393bd2fce89837bb1"
+      },
+      "cached_tool_envelope": {
+        "path": "provenance/ORACLE.d09.GIT_TOOL_RESULT.original.json",
+        "bytes": 16740,
+        "sha256": "8a1f906dc62743f6a2fb6f174c1914abe9d1cb5405db3e0560dc29e2c5d5fabe",
+        "computed_git_blob_sha": "2aab76a70572ab84b04208c59d8c81ee330fea50"
+      },
+      "complete_content_equal": true,
+      "new_Git_API_call_performed": false
+    },
+    {
+      "body": {
+        "path": "provenance/CONTRACT.c76f.original.md",
+        "bytes": 25743,
+        "sha256": "3c9049419634b3c51308863bee8c179c75dfd047f5f04511458ecf697e3c1495",
+        "computed_git_blob_sha": "c76f2cf94c78097c98bd444b81e77aac9eee6761"
+      },
+      "cached_tool_envelope": {
+        "path": "provenance/CONTRACT.c76f.GIT_TOOL_RESULT.original.json",
+        "bytes": 52918,
+        "sha256": "18f28908ba2321b52c60d897cd810daa82c07a2e764f6f6b5bb5d2ccfa801b08",
+        "computed_git_blob_sha": "c7c99fd783dd33990a9033926a55891ffa2a7db6"
+      },
+      "complete_content_equal": true,
+      "new_Git_API_call_performed": false
+    },
+    {
+      "body": {
+        "path": "provenance/POSITIVITY.115b.original.md",
+        "bytes": 6887,
+        "sha256": "a2a7db499ec2a3ec171f5dab072e5c313700a8267fef415f70caaea6a2e5e42d",
+        "computed_git_blob_sha": "115b006ff244a1fc960443049a5fc3444a7d87e8"
+      },
+      "cached_tool_envelope": {
+        "path": "provenance/POSITIVITY.115b.GIT_TOOL_RESULT.original.json",
+        "bytes": 14830,
+        "sha256": "4c7a3f14c1d7e2fbf4cdf54a8538c90862847e055a1a618c1d3554afeb34c775",
+        "computed_git_blob_sha": "cbe98657e7480ef85b82001f5f688de438b1985a"
+      },
+      "complete_content_equal": true,
+      "new_Git_API_call_performed": false
+    }
+  ],
+  "fixed_input": {
+    "path": "FIXED_INPUTS.original.json",
+    "bytes": 14846,
+    "sha256": "5c141e42e468e8ddc73dde52c5b51bdeb3cdd79db1d8edcf52cfb3ad09df0901",
+    "computed_git_blob_sha": "ce01a3306de05fae6db0b19675b02d9ad8517a4d"
+  },
+  "registry_ids_in_original_order": [
+    "baseline",
+    "theta1_plus_1_64",
+    "theta1_minus_1_64",
+    "theta1_plus_1_128",
+    "theta1_minus_1_128",
+    "theta2_plus_1_64",
+    "theta2_minus_1_64",
+    "theta2_plus_1_128",
+    "theta2_minus_1_128",
+    "theta3_plus_1_64",
+    "theta3_minus_1_64",
+    "theta3_plus_1_128",
+    "theta3_minus_1_128"
+  ],
+  "candidate_imports": 0,
+  "candidate_function_executions": 0,
+  "math_solver_executions": 0,
+  "new_H_calls": 0,
+  "new_Git_API_calls": 0,
+  "independent_source_peer": null,
+  "actual": null
+}

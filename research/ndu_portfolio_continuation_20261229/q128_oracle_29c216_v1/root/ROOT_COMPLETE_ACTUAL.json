@@ -1,0 +1,617 @@
+{
+  "limits": {
+    "absolute_s": 150,
+    "address_space_MiB": 768,
+    "close_s": 30,
+    "cpu_hard_s": 120,
+    "cpu_soft_s": 90,
+    "mathematical_output_MiB": 144,
+    "owner_output_MiB": 160,
+    "work_s": 120
+  },
+  "owner_sha256": "01376d5b916d430ee3a279d2e3403454514c9264af818353a27eb1ce580a7885",
+  "roles": {
+    "producer": {
+      "bytes": 18666111,
+      "exit_code": 0,
+      "files": 55,
+      "output_manifest": {
+        "bytes": 6268,
+        "sha256": "3e798d457640d34a565f3e5441df41566c2590ea633f6c577eb32e728ca598f7"
+      },
+      "process": {
+        "argv": [
+          "/workspace/library-files/hepta_private_ci_29c216_restored/q128_oracle_local_v1/owner.py",
+          "--mode",
+          "producer",
+          "--source",
+          "/workspace/library-files/hepta_private_ci_29c216_restored/q128_oracle_local_v1/source_verified",
+          "--out",
+          "/workspace/library-files/hepta_private_ci_29c216_restored/q128_oracle_local_v1/producer_v1",
+          "--review",
+          "/workspace/library-files/hepta_private_ci_29c216_restored/q128_oracle_local_v1/reviews/PRODUCER_ROOT_REVIEW.actual.json",
+          "--review-sha",
+          "d1e43f645d1c1aa5efc161b62253f9df375cbd60301f488f5ab0f73d05c16f7d",
+          "--owner-sha",
+          "01376d5b916d430ee3a279d2e3403454514c9264af818353a27eb1ce580a7885"
+        ],
+        "cwd": "/",
+        "elapsed_ns": 10754968252,
+        "interpreter": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "maxrss_linux_KiB": 21324,
+        "mode": "producer",
+        "owner_sha256": "01376d5b916d430ee3a279d2e3403454514c9264af818353a27eb1ce580a7885",
+        "pid": 5,
+        "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+        "resources": {
+          "affinity": [
+            0
+          ],
+          "as": [
+            805306368,
+            805306368
+          ],
+          "cpu": [
+            90,
+            120
+          ],
+          "fsize": [
+            8388608,
+            8388608
+          ],
+          "nice": 15,
+          "nofile": [
+            64,
+            64
+          ]
+        },
+        "schema": "ndu.q128.local-process.v1",
+        "source_manifest_sha256": "72cf520e49bdc6e67238fb0134ab892c9ed3d4070c4dce544ab8a013cb31851a",
+        "status": "COMPLETE",
+        "system_cpu_seconds_hex": "0x1.02f09d8c6d613p-1",
+        "user_cpu_seconds_hex": "0x1.06dd1e53a81dcp+3"
+      },
+      "receipt": {
+        "bytes": 593,
+        "sha256": "9e11af8fb88328ce197d218e52d14588fdeb549c545c618111745298a16fd805"
+      },
+      "summary": {
+        "counts": {
+          "integer_isqrt_calls": 540,
+          "operation_cap": 368640,
+          "operations": 200070,
+          "point_direction_evaluations": 39,
+          "risk_rows": 270,
+          "segment_jet_evaluations": 6,
+          "theta_points": 13,
+          "total_evaluations": 45
+        },
+        "output_budget_after_result": {
+          "attempted_files": 47,
+          "charged_bytes": 18633588,
+          "reservation_refunds": 0
+        }
+      },
+      "tool_response_chunks": [
+        "cf7908",
+        "a3de82"
+      ]
+    },
+    "reader": {
+      "bytes": 46948,
+      "exit_code": 0,
+      "files": 9,
+      "output_manifest": {
+        "bytes": 839,
+        "sha256": "83782fb3285ba3ffff303092e5043590f8944ee1af1fb067f632c2f03f24b9ca"
+      },
+      "process": {
+        "argv": [
+          "/workspace/library-files/hepta_private_ci_29c216_restored/q128_oracle_local_v1/owner.py",
+          "--mode",
+          "reader",
+          "--source",
+          "/workspace/library-files/hepta_private_ci_29c216_restored/q128_oracle_local_v1/source_verified",
+          "--out",
+          "/workspace/library-files/hepta_private_ci_29c216_restored/q128_oracle_local_v1/reader_v1",
+          "--review",
+          "/workspace/library-files/hepta_private_ci_29c216_restored/q128_oracle_local_v1/reviews/READER_ROOT_REVIEW.actual.json",
+          "--review-sha",
+          "9f748f66044b31a32478129016b8e51c961b029324f4e3035a49a7de5a5d9e76",
+          "--owner-sha",
+          "01376d5b916d430ee3a279d2e3403454514c9264af818353a27eb1ce580a7885",
+          "--producer",
+          "/workspace/library-files/hepta_private_ci_29c216_restored/q128_oracle_local_v1/producer_v1"
+        ],
+        "cwd": "/",
+        "elapsed_ns": 16112920941,
+        "interpreter": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "maxrss_linux_KiB": 20108,
+        "mode": "reader",
+        "owner_sha256": "01376d5b916d430ee3a279d2e3403454514c9264af818353a27eb1ce580a7885",
+        "pid": 5,
+        "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+        "resources": {
+          "affinity": [
+            0
+          ],
+          "as": [
+            805306368,
+            805306368
+          ],
+          "cpu": [
+            90,
+            120
+          ],
+          "fsize": [
+            8388608,
+            8388608
+          ],
+          "nice": 15,
+          "nofile": [
+            64,
+            64
+          ]
+        },
+        "schema": "ndu.q128.local-process.v1",
+        "source_manifest_sha256": "72cf520e49bdc6e67238fb0134ab892c9ed3d4070c4dce544ab8a013cb31851a",
+        "status": "COMPLETE",
+        "system_cpu_seconds_hex": "0x1.f7304039abf33p-2",
+        "user_cpu_seconds_hex": "0x1.aa8539fba450bp+3"
+      },
+      "receipt": {
+        "bytes": 591,
+        "sha256": "5ea0d88128b96baee4f508d46fe2a7eb206513d4c60c8891e90dec72010a795a"
+      },
+      "summary": {
+        "central_difference_error_bounds_checked": true,
+        "complete_output_bytes": 18633588,
+        "complete_output_files": 47,
+        "counts": {
+          "integer_isqrt_calls": 540,
+          "operation_cap": 368640,
+          "operations": 200070,
+          "point_direction_evaluations": 39,
+          "risk_rows": 270,
+          "segment_jet_evaluations": 6,
+          "theta_points": 13,
+          "total_evaluations": 45
+        },
+        "finite_difference_bounds": [
+          {
+            "central_difference": {
+              "hi": [
+                "-4689597435831576327684800811429599",
+                "10633823966279326983230456482242756608"
+              ],
+              "lo": [
+                "-2344798717915788163842400405714811",
+                "5316911983139663491615228241121378304"
+              ]
+            },
+            "derivative_from_FD_and_bound": {
+              "hi": [
+                "-153668727993721006808554209996165704793",
+                "348449143727040986586495598010130648530944"
+              ],
+              "lo": [
+                "-153668729560937179402596895981685248935",
+                "348449143727040986586495598010130648530944"
+              ]
+            },
+            "direct_derivative": {
+              "hi": [
+                "-37516779675724009086045231024996397",
+                "85070591730234615865843651857942052864"
+              ],
+              "lo": [
+                "-75033559351448018172090462049992799",
+                "170141183460469231731687303715884105728"
+              ]
+            },
+            "direction": 0,
+            "epsilon": [
+              "1",
+              "64"
+            ],
+            "intersection": {
+              "hi": [
+                "-37516779675724009086045231024996397",
+                "85070591730234615865843651857942052864"
+              ],
+              "lo": [
+                "-75033559351448018172090462049992799",
+                "170141183460469231731687303715884105728"
+              ]
+            },
+            "minus_theta_id": "theta1_minus_1_64",
+            "plus_theta_id": "theta1_plus_1_64",
+            "segment_jet3": {
+              "hi": [
+                "783608086297021342992759395239",
+                "85070591730234615865843651857942052864"
+              ],
+              "lo": [
+                "3061087800543882846522938758103",
+                "340282366920938463463374607431768211456"
+              ]
+            },
+            "sup_abs_jet3": [
+              "783608086297021342992759395239",
+              "85070591730234615865843651857942052864"
+            ],
+            "theorem": "jet3=f'''/6; central error <=epsilon^2 sup|jet3|",
+            "truncation_bound": [
+              "783608086297021342992759395239",
+              "348449143727040986586495598010130648530944"
+            ]
+          },
+          {
+            "central_difference": {
+              "hi": [
+                "-2344798726778509943243150640072695",
+                "5316911983139663491615228241121378304"
+              ],
+              "lo": [
+                "-1172399363389254971621575320036359",
+                "2658455991569831745807614120560689152"
+              ]
+            },
+            "derivative_from_FD_and_bound": {
+              "hi": [
+                "-1229349833307208712720869367655935643653",
+                "2787593149816327892691964784081045188247552"
+              ],
+              "lo": [
+                "-1229349836423294129525260557908942647291",
+                "2787593149816327892691964784081045188247552"
+              ]
+            },
+            "direct_derivative": {
+              "hi": [
+                "-37516779675724009086045231024996397",
+                "85070591730234615865843651857942052864"
+              ],
+              "lo": [
+                "-75033559351448018172090462049992799",
+                "170141183460469231731687303715884105728"
+              ]
+            },
+            "direction": 0,
+            "epsilon": [
+              "1",
+              "128"
+            ],
+            "intersection": {
+              "hi": [
+                "-37516779675724009086045231024996397",
+                "85070591730234615865843651857942052864"
+              ],
+              "lo": [
+                "-75033559351448018172090462049992799",
+                "170141183460469231731687303715884105728"
+              ]
+            },
+            "minus_theta_id": "theta1_minus_1_128",
+            "plus_theta_id": "theta1_plus_1_128",
+            "segment_jet3": {
+              "hi": [
+                "1558042708402195595126497472507",
+                "170141183460469231731687303715884105728"
+              ],
+              "lo": [
+                "3079413357117390556817588405773",
+                "340282366920938463463374607431768211456"
+              ]
+            },
+            "sup_abs_jet3": [
+              "1558042708402195595126497472507",
+              "170141183460469231731687303715884105728"
+            ],
+            "theorem": "jet3=f'''/6; central error <=epsilon^2 sup|jet3|",
+            "truncation_bound": [
+              "1558042708402195595126497472507",
+              "2787593149816327892691964784081045188247552"
+            ]
+          },
+          {
+            "central_difference": {
+              "hi": [
+                "7306074063394319795343156701067805",
+                "5316911983139663491615228241121378304"
+              ],
+              "lo": [
+                "3653037031697159897671578350533897",
+                "2658455991569831745807614120560689152"
+              ]
+            },
+            "derivative_from_FD_and_bound": {
+              "hi": [
+                "1915243479375034500546222519426215572343",
+                "1393796574908163946345982392040522594123776"
+              ],
+              "lo": [
+                "1915243479173846636314650421063218891913",
+                "1393796574908163946345982392040522594123776"
+              ]
+            },
+            "direct_derivative": {
+              "hi": [
+                "467588740081777832718648623041329529",
+                "340282366920938463463374607431768211456"
+              ],
+              "lo": [
+                "233794370040888916359324311520664759",
+                "170141183460469231731687303715884105728"
+              ]
+            },
+            "direction": 1,
+            "epsilon": [
+              "1",
+              "64"
+            ],
+            "intersection": {
+              "hi": [
+                "467588740081777832718648623041329529",
+                "340282366920938463463374607431768211456"
+              ],
+              "lo": [
+                "233794370040888916359324311520664759",
+                "170141183460469231731687303715884105728"
+              ]
+            },
+            "minus_theta_id": "theta2_minus_1_64",
+            "plus_theta_id": "theta2_plus_1_64",
+            "segment_jet3": {
+              "hi": [
+                "-100448929136676330419286052153",
+                "340282366920938463463374607431768211456"
+              ],
+              "lo": [
+                "-100593932115786049181496898423",
+                "340282366920938463463374607431768211456"
+              ]
+            },
+            "sup_abs_jet3": [
+              "100593932115786049181496898423",
+              "340282366920938463463374607431768211456"
+            ],
+            "theorem": "jet3=f'''/6; central error <=epsilon^2 sup|jet3|",
+            "truncation_bound": [
+              "100593932115786049181496898423",
+              "1393796574908163946345982392040522594123776"
+            ]
+          },
+          {
+            "central_difference": {
+              "hi": [
+                "3653037031840956963066009288883021",
+                "2658455991569831745807614120560689152"
+              ],
+              "lo": [
+                "3653037031840956963066009288883009",
+                "2658455991569831745807614120560689152"
+              ]
+            },
+            "derivative_from_FD_and_bound": {
+              "hi": [
+                "7660973917499884261018186095540183020317",
+                "5575186299632655785383929568162090376495104"
+              ],
+              "lo": [
+                "7660973917298768892997428928859002326243",
+                "5575186299632655785383929568162090376495104"
+              ]
+            },
+            "direct_derivative": {
+              "hi": [
+                "467588740081777832718648623041329529",
+                "340282366920938463463374607431768211456"
+              ],
+              "lo": [
+                "233794370040888916359324311520664759",
+                "170141183460469231731687303715884105728"
+              ]
+            },
+            "direction": 1,
+            "epsilon": [
+              "1",
+              "128"
+            ],
+            "intersection": {
+              "hi": [
+                "467588740081777832718648623041329529",
+                "340282366920938463463374607431768211456"
+              ],
+              "lo": [
+                "233794370040888916359324311520664759",
+                "170141183460469231731687303715884105728"
+              ]
+            },
+            "minus_theta_id": "theta2_minus_1_128",
+            "plus_theta_id": "theta2_plus_1_128",
+            "segment_jet3": {
+              "hi": [
+                "-100485182619230726875152281947",
+                "340282366920938463463374607431768211456"
+              ],
+              "lo": [
+                "-100557684010378583340577764125",
+                "340282366920938463463374607431768211456"
+              ]
+            },
+            "sup_abs_jet3": [
+              "100557684010378583340577764125",
+              "340282366920938463463374607431768211456"
+            ],
+            "theorem": "jet3=f'''/6; central error <=epsilon^2 sup|jet3|",
+            "truncation_bound": [
+              "100557684010378583340577764125",
+              "5575186299632655785383929568162090376495104"
+            ]
+          },
+          {
+            "central_difference": {
+              "hi": [
+                "-6139522821228784031789231980990179",
+                "5316911983139663491615228241121378304"
+              ],
+              "lo": [
+                "-3069761410614392015894615990495095",
+                "2658455991569831745807614120560689152"
+              ]
+            },
+            "derivative_from_FD_and_bound": {
+              "hi": [
+                "-1609439043321646879469870824418090234043",
+                "1393796574908163946345982392040522594123776"
+              ],
+              "lo": [
+                "-1609439097574749842988842032431291617093",
+                "1393796574908163946345982392040522594123776"
+              ]
+            },
+            "direct_derivative": {
+              "hi": [
+                "-392929467104958307439010284603173651",
+                "340282366920938463463374607431768211456"
+              ],
+              "lo": [
+                "-392929467104958307439010284603173657",
+                "340282366920938463463374607431768211456"
+              ]
+            },
+            "direction": 2,
+            "epsilon": [
+              "1",
+              "64"
+            ],
+            "intersection": {
+              "hi": [
+                "-392929467104958307439010284603173651",
+                "340282366920938463463374607431768211456"
+              ],
+              "lo": [
+                "-392929467104958307439010284603173657",
+                "340282366920938463463374607431768211456"
+              ]
+            },
+            "minus_theta_id": "theta3_minus_1_64",
+            "plus_theta_id": "theta3_plus_1_64",
+            "segment_jet3": {
+              "hi": [
+                "27126551481759485604006599249733",
+                "340282366920938463463374607431768211456"
+              ],
+              "lo": [
+                "3312655348602015202497860553915",
+                "42535295865117307932921825928971026432"
+              ]
+            },
+            "sup_abs_jet3": [
+              "27126551481759485604006599249733",
+              "340282366920938463463374607431768211456"
+            ],
+            "theorem": "jet3=f'''/6; central error <=epsilon^2 sup|jet3|",
+            "truncation_bound": [
+              "27126551481759485604006599249733",
+              "1393796574908163946345982392040522594123776"
+            ]
+          },
+          {
+            "central_difference": {
+              "hi": [
+                "-3069761448971712461760473887414703",
+                "2658455991569831745807614120560689152"
+              ],
+              "lo": [
+                "-3069761448971712461760473887414715",
+                "2658455991569831745807614120560689152"
+              ]
+            },
+            "derivative_from_FD_and_bound": {
+              "hi": [
+                "-6437756335263838723474467779936690548387",
+                "5575186299632655785383929568162090376495104"
+              ],
+              "lo": [
+                "-6437756389204010741737334887942373069149",
+                "5575186299632655785383929568162090376495104"
+              ]
+            },
+            "direct_derivative": {
+              "hi": [
+                "-392929467104958307439010284603173651",
+                "340282366920938463463374607431768211456"
+              ],
+              "lo": [
+                "-392929467104958307439010284603173657",
+                "340282366920938463463374607431768211456"
+              ]
+            },
+            "direction": 2,
+            "epsilon": [
+              "1",
+              "128"
+            ],
+            "intersection": {
+              "hi": [
+                "-392929467104958307439010284603173651",
+                "340282366920938463463374607431768211456"
+              ],
+              "lo": [
+                "-392929467104958307439010284603173657",
+                "340282366920938463463374607431768211456"
+              ]
+            },
+            "minus_theta_id": "theta3_minus_1_128",
+            "plus_theta_id": "theta3_plus_1_128",
+            "segment_jet3": {
+              "hi": [
+                "26970086009131433554002828677469",
+                "340282366920938463463374607431768211456"
+              ],
+              "lo": [
+                "3332178934813493570384603470617",
+                "42535295865117307932921825928971026432"
+              ]
+            },
+            "sup_abs_jet3": [
+              "26970086009131433554002828677469",
+              "340282366920938463463374607431768211456"
+            ],
+            "theorem": "jet3=f'''/6; central error <=epsilon^2 sup|jet3|",
+            "truncation_bound": [
+              "26970086009131433554002828677469",
+              "5575186299632655785383929568162090376495104"
+            ]
+          }
+        ],
+        "fraction_arithmetic_and_square_witnesses_checked": true,
+        "full_symbolic_d09_operation_graph_checked": true,
+        "new_root_solver_calls": 0,
+        "producer_or_graph_imports": false,
+        "schema": "ndu.Q4.interval-jet-oracle.saved-verification.v1",
+        "source_and_H_lifecycle_admission": false,
+        "status": "VERIFIED_SAVED_ENCLOSURES"
+      },
+      "tool_response_chunks": [
+        "3509d4",
+        "9b957b"
+      ]
+    }
+  },
+  "schema": "ndu.q128.root-complete-actual.v1",
+  "scope": {
+    "H_execution": false,
+    "central_difference_remainders": true,
+    "fixed_policy_only": true,
+    "full_physical_optimal_actor": false,
+    "full_registered_d09_interval_graph": true,
+    "real_multimodal_model": false,
+    "shared_parameter_three_total_directions": true,
+    "training_update_executed": false
+  },
+  "source_manifest_sha256": "72cf520e49bdc6e67238fb0134ab892c9ed3d4070c4dce544ab8a013cb31851a",
+  "status": "PASSED_REGISTERED_LOCAL_ORACLE_AND_INDEPENDENT_READER"
+}
