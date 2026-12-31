@@ -434,13 +434,17 @@ fn process_responses_event_with_diagnostics(
                         };
                         response_error = ApiError::CyberPolicy { message };
                     } else if error.code.as_deref() == Some("misalignment_policy_violation") {
-                        let message = error
-                            .message
-                            .filter(|message| !message.trim().is_empty())
-                            .unwrap_or_else(|| {
-                                "This request was blocked due to a misalignment policy violation."
-                                    .to_string()
-                            });
+                        let message = if redact_provider_diagnostics {
+                            "provider request rejected by misalignment policy".to_string()
+                        } else {
+                            error
+                                .message
+                                .filter(|message| !message.trim().is_empty())
+                                .unwrap_or_else(|| {
+                                    "This request was blocked due to a misalignment policy violation."
+                                        .to_string()
+                                })
+                        };
                         response_error = ApiError::MisalignmentPolicyViolation { message };
                     } else if matches!(error.code.as_deref(), Some("invalid_prompt" | "bio_policy"))
                     {
@@ -725,7 +729,7 @@ fn try_parse_retry_after(err: &Error) -> Option<Duration> {
             let unit = unit.as_str().to_ascii_lowercase();
 
             if unit == "s" || unit.starts_with("second") {
-                return Some(Duration::from_secs_f64(value));
+                return Duration::try_from_secs_f64(value).ok();
             } else if unit == "ms" {
                 return Some(Duration::from_millis(value as u64));
             }
@@ -772,6 +776,14 @@ fn rate_limit_regex() -> &'static regex_lite::Regex {
         regex_lite::Regex::new(r"(?i)try again in\s*(\d+(?:\.\d+)?)\s*(s|ms|seconds?)").unwrap()
     })
 }
+
+#[cfg(test)]
+#[path = "responses_retry_after_tests.rs"]
+mod retry_after_tests;
+
+#[cfg(test)]
+#[path = "responses_redaction_tests.rs"]
+mod redaction_tests;
 
 #[cfg(test)]
 mod tests {
