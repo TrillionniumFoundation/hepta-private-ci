@@ -1,0 +1,57 @@
+{
+  "schema": "pft.margin-analytic-correctness.v1",
+  "scope": "small analytic numerical checks, no real checkpoint or encoder forward",
+  "policy": {
+    "rank_relative": 1e-12,
+    "protection_absolute": 1e-07,
+    "constraint_absolute": 1e-07,
+    "stationarity_absolute": 1e-07,
+    "gap_absolute": 1e-07,
+    "optimizer_ftol": 1e-12,
+    "maximum_iterations": 2000
+  },
+  "cases": [
+    {
+      "name": "analytic_protected_minimum",
+      "passed": true,
+      "delta": [
+        0.0,
+        2.0,
+        3.0
+      ],
+      "dual_gap": 0.0
+    },
+    {
+      "name": "actual_norm_cap_rejects",
+      "passed": true
+    },
+    {
+      "name": "opposite_required_margins",
+      "passed": true,
+      "exact_combined_left": 0,
+      "exact_combined_right": 2
+    },
+    {
+      "name": "full_protection_zero_and_nonzero_targets",
+      "passed": true
+    },
+    {
+      "name": "original_protection_rejects_rank_truncation",
+      "passed": true
+    },
+    {
+      "name": "labels_to_actual_choice_differences",
+      "passed": true,
+      "logits": [
+        0.7499999999999998,
+        0.2500000000000002,
+        0.0
+      ]
+    },
+    {
+      "name": "peer_overflow_and_zero_budget_underflow",
+      "passed": true
+    }
+  ],
+  "wall_seconds": 0.03648472300119465
+}
