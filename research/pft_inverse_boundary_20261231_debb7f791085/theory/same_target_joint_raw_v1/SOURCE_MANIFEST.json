@@ -1,0 +1,55 @@
+{
+  "schema": "pft.same-target-joint-raw-documents.v2",
+  "status": "SOURCE_ONLY_NO_ACTUAL_GLOBAL_WITNESS_OR_UPPER",
+  "date": "2026-12-31",
+  "problem": {
+    "teacher_columns": 12,
+    "protection_columns": 64,
+    "output_rows": 3,
+    "epsilon": {
+      "numerator": "1",
+      "denominator": "5000"
+    },
+    "budget_norm_squared": {
+      "numerator": "655086278669748542289",
+      "denominator": "1180591620717411303424"
+    },
+    "teacher_target": "Exact real displacement of the currently stored candidate on the fixed teacher features; not the earlier wanted_D",
+    "data_identities_require_independent_verification": true
+  },
+  "new_scientific_execution": {
+    "model_forward": 0,
+    "matrix_problem_instances": 0,
+    "solver": 0,
+    "native_hia": 0
+  },
+  "documents": [
+    {
+      "path": "research/pft_inverse_boundary_20261231_debb7f791085/theory/same_target_joint_raw_v1/SAME_TARGET_JOINT_RAW_RETENTION_ZH.md",
+      "bytes": 17486,
+      "sha256": "7ed7949b45ec9877661f22f4a37722d3bb1136a606104faa3f8bfcc181214e29"
+    },
+    {
+      "path": "research/pft_inverse_boundary_20261231_debb7f791085/theory/same_target_joint_raw_v1/EXACT_WITNESS_INTERFACE_ZH.md",
+      "bytes": 7448,
+      "sha256": "6bb7e1fea2508f5b878152955653e4986b8663008a2d60d773f0ad3ddd1fe3a8"
+    }
+  ],
+  "reference_commits": [
+    "f7d5baa217a870ac586a21b01e50467656fed4a4",
+    "31f4fe4efcc7a23cd67945cfb1c379ea2855d2c1",
+    "83c311a025fcfb37aa81a824a32546154538db07"
+  ],
+  "claims": [
+    "Polyhedral KKT and attained dual without a strictly feasible box point",
+    "Exact rational primal, dual-budget and Farkas alternatives",
+    "Rank-deficient teacher elimination and 64-column Schur box QP",
+    "Projection coefficient certificate avoids trusting a numerical pseudoinverse",
+    "Specification only; no implemented or qualified verifier in this contribution"
+  ],
+  "naming_revision": {
+    "prior_unreferenced_commit": "d1d55390ee69d3edb3959dbfdd50efcd4313d83e",
+    "mathematical_equations_changed": false,
+    "interface_filename": "EXACT_WITNESS_INTERFACE_ZH.md"
+  }
+}
