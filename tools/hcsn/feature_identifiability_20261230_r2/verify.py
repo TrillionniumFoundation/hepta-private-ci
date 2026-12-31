@@ -209,7 +209,7 @@ def actual_r11_panel(feature):
                 errors["asset_derivatives"] = max(errors["asset_derivatives"], float(np.max(abs(observed - derivatives))))
     return dict(parameter_points=len(points), fixed_physical_assets=[80., 110., 150.],
                 max_absolute_errors=errors,
-                passed=max(errors.values()) < 2e-9)
+                passed=bool(max(errors.values()) < 2e-9))
 
 
 def negative_controls(feature):
