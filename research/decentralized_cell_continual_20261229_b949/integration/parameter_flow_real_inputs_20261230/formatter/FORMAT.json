@@ -1,0 +1,280 @@
+{
+  "base": "b33629dd4317cc12ca359cb4fa611385dc905b7d",
+  "commands": [
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "repair_head",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "7d1348414b061eb6c6977af5a72eaeb5b9b348e77f663cc14d3570ae17037b74",
+      "wall_seconds": 0.003232513990951702
+    },
+    {
+      "args": [
+        "git",
+        "sparse-checkout",
+        "list"
+      ],
+      "cwd": "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "repair_patterns",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 185,
+      "stdout_sha256": "88f03e457bdf59e4272412321b50cbd1e334485583da9512ce9cf84013179c24",
+      "wall_seconds": 0.0016338500136043876
+    },
+    {
+      "args": [
+        "git",
+        "ls-files",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "repair_index_before",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.0009871490183286369
+    },
+    {
+      "args": [
+        "git",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "repair_untracked_before",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.0023224000178743154
+    },
+    {
+      "args": [
+        "git",
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "materialize_head",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 2.1543107450124808
+    },
+    {
+      "args": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "materialized_clean",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.029316323983948678
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "just_version",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 12,
+      "stdout_sha256": "5f61500d03d8e5947e434b80f148a9d93c09293ab3186fd5fc5138e6ff8c03ea",
+      "wall_seconds": 0.007184134010458365
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt",
+        "--base",
+        "b33629dd4317cc12ca359cb4fa611385dc905b7d"
+      ],
+      "cwd": "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "just_fmt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 73,
+      "stdout_sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752",
+      "wall_seconds": 0.11006386898225173
+    },
+    {
+      "args": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "post_format_clean",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.02100767398951575
+    },
+    {
+      "args": [
+        "git",
+        "diff",
+        "--binary",
+        "--no-ext-diff",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "post_format_patch",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.005079363007098436
+    },
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "original_head_after_fmt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "e83cc16ed923118efc3825891a1509e545c252919c0db682c282b5aaa1bc70d0",
+      "wall_seconds": 0.0009761879919096828
+    }
+  ],
+  "format_executed": true,
+  "formatter_stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+  "head": "b0d0a40e65fd3ad8640fbdf51b5cc0b180e2e45b",
+  "index_entries_before_materialization": 0,
+  "just_version": "just 1.58.0",
+  "original_head_after": "dd0d046de9ec30a6dbf89d0e2887c33fd618ef69",
+  "owning_formatter_groups": [],
+  "prior_setup_failure_preserved": true,
+  "python_ruff_executed": false,
+  "schema": "hepta.parameter-flow.actual-format.v1",
+  "scientific_execution": false,
+  "source_after": [
+    {
+      "bytes": 22519,
+      "git_blob_sha1": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "path": "AGENTS.md",
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    {
+      "bytes": 23519,
+      "git_blob_sha1": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+      "path": "codex-rs/Cargo.toml",
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d"
+    },
+    {
+      "bytes": 7838,
+      "git_blob_sha1": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "path": "justfile",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    {
+      "bytes": 18117,
+      "git_blob_sha1": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "path": "scripts/format.py",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+    },
+    {
+      "bytes": 2030,
+      "git_blob_sha1": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "path": "scripts/just-shell.py",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    },
+    {
+      "bytes": 9584,
+      "git_blob_sha1": "95c99514167e3e3f627d7ecb69e94b535f051337",
+      "path": "tools/hcsn/parameter_flow_20261230/model.py",
+      "sha256": "f6880e137f968cbd9a4a908596a3e83c357698425d358bf4de1fe0ea7c2350ed"
+    },
+    {
+      "bytes": 4166,
+      "git_blob_sha1": "758194a6d17f183aff2ff36dfe82523893cb7ada",
+      "path": "tools/hcsn/parameter_flow_20261230/test_real_inputs.py",
+      "sha256": "5c2e7cf2772bf4731e180e27e382150ed6b4a718679a024d15d1b0a27ec7cd80"
+    }
+  ],
+  "source_before": [
+    {
+      "bytes": 22519,
+      "git_blob_sha1": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "path": "AGENTS.md",
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    {
+      "bytes": 23519,
+      "git_blob_sha1": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+      "path": "codex-rs/Cargo.toml",
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d"
+    },
+    {
+      "bytes": 7838,
+      "git_blob_sha1": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "path": "justfile",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    {
+      "bytes": 18117,
+      "git_blob_sha1": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "path": "scripts/format.py",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+    },
+    {
+      "bytes": 2030,
+      "git_blob_sha1": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "path": "scripts/just-shell.py",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    },
+    {
+      "bytes": 9584,
+      "git_blob_sha1": "95c99514167e3e3f627d7ecb69e94b535f051337",
+      "path": "tools/hcsn/parameter_flow_20261230/model.py",
+      "sha256": "f6880e137f968cbd9a4a908596a3e83c357698425d358bf4de1fe0ea7c2350ed"
+    },
+    {
+      "bytes": 4166,
+      "git_blob_sha1": "758194a6d17f183aff2ff36dfe82523893cb7ada",
+      "path": "tools/hcsn/parameter_flow_20261230/test_real_inputs.py",
+      "sha256": "5c2e7cf2772bf4731e180e27e382150ed6b4a718679a024d15d1b0a27ec7cd80"
+    }
+  ],
+  "status": "FORMAT_COMPLETE_NO_SOURCE_CHANGE",
+  "tests_reexecuted": false,
+  "worktree": "/home/qian-qi/hepta-parameter-flow-fmt-b949-20261230-r1"
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.parameter-flow.input-controls-execution.v1",
+  "stages": [
+    {
+      "stage": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "verify_original_and_candidate.py"
+      ],
+      "start_utc": "2026-12-31T02:36:53.870927+00:00",
+      "wall_seconds": 0.7998308860005636,
+      "exit_code": 0,
+      "stdout": {
+        "path": "0.stdout.txt",
+        "bytes": 206,
+        "sha256": "39db36f7801cfd08577fdb4c549003ee9fd576fd982aaa9a23d1625e5a9e3610"
+      },
+      "stderr": {
+        "path": "0.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "stage": 1,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "candidate/tools/hcsn/parameter_flow_20261230",
+        "-p",
+        "test_real_inputs.py",
+        "-v"
+      ],
+      "start_utc": "2026-12-31T02:36:54.671006+00:00",
+      "wall_seconds": 1.265062337000927,
+      "exit_code": 0,
+      "stdout": {
+        "path": "1.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "1.stderr.txt",
+        "bytes": 1056,
+        "sha256": "1d91b442661df7ed4b7a67f0097f82802f9a371e97cc30ca11e89cfd616a4ed5"
+      }
+    }
+  ],
+  "source_unchanged": true,
+  "new_training_steps": 0
+}
