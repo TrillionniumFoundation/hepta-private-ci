@@ -1,0 +1,159 @@
+{
+  "schema": "affine-floor-qualification.source-candidate.v2",
+  "status": "SOURCE_ONLY_ROOT_DELTA_REVIEW_REQUIRED",
+  "source_freeze": {
+    "path": "SOURCE_FREEZE_V1.json",
+    "git_blob": "bf13986f21bba923f376b6c0476de1e38c26a3a2",
+    "bytes": 21839,
+    "sha256": "5d52db97a27600fb256a8bef71fd009cbe27388dbcc6d49b8868be23200c23e8"
+  },
+  "payload_files": 50,
+  "control_files": 4,
+  "total_files": 61,
+  "new_runtime_files": 23,
+  "new_runtime_lines": 1970,
+  "inherited_runtime_files": 14,
+  "inherited_core_files": 19,
+  "inherited_peer_files": 2,
+  "source_groups": [
+    {
+      "group": "infrastructure",
+      "files": [
+        "science_repo/affine_floor_qualification_v1/__init__.py",
+        "science_repo/affine_floor_qualification_v1/q_contract.py",
+        "science_repo/affine_floor_qualification_v1/q_clock.py",
+        "science_repo/affine_floor_qualification_v1/q_failure.py",
+        "science_repo/affine_floor_qualification_v1/q_io.py"
+      ],
+      "lines": 400
+    },
+    {
+      "group": "capture",
+      "files": [
+        "science_repo/affine_floor_qualification_v1/q_schema.py",
+        "science_repo/affine_floor_qualification_v1/q_typed.py",
+        "science_repo/affine_floor_qualification_v1/q_admission.py",
+        "science_repo/affine_floor_qualification_v1/q_guard.py",
+        "science_repo/affine_floor_qualification_v1/q_calls.py"
+      ],
+      "lines": 348
+    },
+    {
+      "group": "fixtures",
+      "files": [
+        "science_repo/affine_floor_qualification_v1/q_fixtures.py",
+        "science_repo/affine_floor_qualification_v1/q_bridge_fixture.py"
+      ],
+      "lines": 177
+    },
+    {
+      "group": "independent_arithmetic",
+      "files": [
+        "science_repo/affine_floor_qualification_v1/q_decode.py",
+        "science_repo/affine_floor_qualification_v1/q_reference.py",
+        "science_repo/affine_floor_qualification_v1/q_anchors.py",
+        "science_repo/affine_floor_qualification_v1/q_work.py",
+        "science_repo/affine_floor_qualification_v1/q_wires.py"
+      ],
+      "lines": 400
+    },
+    {
+      "group": "independent_results",
+      "files": [
+        "science_repo/affine_floor_qualification_v1/q_adapter.py",
+        "science_repo/affine_floor_qualification_v1/q_direct.py",
+        "science_repo/affine_floor_qualification_v1/q_reader.py"
+      ],
+      "lines": 253
+    },
+    {
+      "group": "orchestration",
+      "files": [
+        "science_repo/affine_floor_qualification_v1/q_checker.py",
+        "science_repo/affine_floor_qualification_v1/q_run.py",
+        "science_repo/affine_floor_qualification_v1/q_entry.py"
+      ],
+      "lines": 392
+    }
+  ],
+  "entry_module": "affine_floor_qualification_v1.q_entry",
+  "command_template": [
+    "python3.12",
+    "-B",
+    "-m",
+    "affine_floor_qualification_v1.q_entry",
+    "--source-root",
+    "ROOT",
+    "--source-manifest",
+    "ROOT/SOURCE_FREEZE_V1.json",
+    "--source-sha256",
+    "5d52db97a27600fb256a8bef71fd009cbe27388dbcc6d49b8868be23200c23e8",
+    "--output",
+    "FRESH_OUTPUT_OUTSIDE_ROOT"
+  ],
+  "science_repo_path": "ROOT/science_repo",
+  "run_created": false,
+  "provider_called": false,
+  "calls": {
+    "floor": 28,
+    "adapter": 7,
+    "returns": 12,
+    "refusals": 23,
+    "independent_records": 35,
+    "reference_requests": 12,
+    "old_quantizer": 0,
+    "old_directional_moments": 0
+  },
+  "work": {
+    "attempts": 4727,
+    "completed": 4725
+  },
+  "originals": {
+    "preseal": 201,
+    "normal": 244,
+    "allowed": 246,
+    "total_bytes": 33554432
+  },
+  "limits": {
+    "one_cpu": true,
+    "address_space_bytes": 536870912,
+    "file_size_bytes": 2097152,
+    "scientific_seconds": 300,
+    "cleanup_seconds": 15,
+    "candidate_cooperative_seconds": 5,
+    "checker_cooperative_seconds": 45
+  },
+  "first_deadline_scope": "PRE_EXPIRED_ONLY; no late fault injection",
+  "synthetic_bridges": true,
+  "true_joint_law_floor": null,
+  "physical_calibration": null,
+  "full_host_cost": null,
+  "execution_authority": "DENY_ALL",
+  "science_core_changed": false,
+  "qualification_independent_peer": "ROOT_V1_25_PASS_1_REQUIRED_FIX_PRESERVED; V2_AUTHOR_DELTA_PENDING_ROOT_REVIEW",
+  "preserves_all_prior_false_unknown": true,
+  "source_version": 2,
+  "revision_history_files": 7,
+  "proposed_repository_prefix": "research/ndu_portfolio_continuation_20261229/affine_floor_qualification_source_v2",
+  "revision": {
+    "path": "REVISION_V2.json",
+    "git_blob": "f336f1db8e16f2427ca7ebba987461ab771f8c2e"
+  },
+  "protocol_addendum": {
+    "path": "PROTOCOL_REVISION_V2_ZH.md",
+    "git_blob": "031825bb0c0aa63036670aec37f4489504483a4d"
+  },
+  "exact_source_delta": {
+    "active_payloads_unchanged": 49,
+    "active_runtime_unchanged": 36,
+    "sole_runtime_path": "science_repo/affine_floor_qualification_v1/q_clock.py",
+    "core_unchanged": true
+  },
+  "history": {
+    "complete_v1_packet": "13a35e3a39b54c73407c2cff06d404ce3830daf5",
+    "root_review": "7294edd2f3bcb8db9a7b4d5b6beecc0bbc49e451",
+    "root_metadata": "582e709a4ef2484fba3b1036170593f628dff719"
+  },
+  "naming_compatibility": "The active runtime admission still requires ROOT/SOURCE_FREEZE_V1.json. Its content and SHA in this packet are V2; do not substitute the old V1 manifest.",
+  "actual_authorization": "NONE_IN_THIS_SOURCE_PACKAGE"
+}
