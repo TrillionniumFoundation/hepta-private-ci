@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.hcsn.closed-loop.execution-plan.v1",
+  "status": "source and protocol frozen before any numerical qualification",
+  "request_id": "hcsn-fbd3-closed-loop-20261230-v1",
+  "provider": "colab",
+  "accelerator": "cpu",
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "source_files": 10,
+  "task_bytes": 49511,
+  "task_sha256": "36016f74481d0a7326af2e67c8de67f1ea36cd1692aa8cf54d35194e2761d5a8",
+  "archive_sha256": "2ea6647cf22992d6eb7356e1134a411e4aa0c320981f9dca4477264042591c2a",
+  "builder_sha256": "c974597c8c28f3d41896942a2fee77decb472ed233e95bc93b988d790583633c",
+  "protocol_sha256": "f80eb90b8588a99e7f32803054451d6e206c6043672fe0a8d4abd96e6c74e35f",
+  "theory_review_sha256": "d0db0b6f0357ec0c9a9049dff926e0f0ca449f970763f8f5fde668f123ba9232",
+  "expected_checks": 301,
+  "numerical_qualifications_before_this_plan": 0,
+  "artifacts": [
+    "closed_loop.json",
+    "source_manifest.json",
+    "environment.json",
+    "result_summary.json",
+    "qualification.stdout.txt",
+    "qualification.stderr.txt"
+  ],
+  "scientific_child_timeout_seconds": 300,
+  "failure_policy": "Preserve first actual result, including source/environment/numerical failures. No adjusted cases, threshold relaxation or retry-until-pass. Inspect the original request on uncertain submission.",
+  "preflight_scope": "Router read-only evaluation at 2026-12-30T10:31:07.466118+00:00 found two ready candidates. This is not allocation; plan rechecks readiness without automatic account rotation. Distribution metadata is recorded before the scientific child; actual loaded versions must agree in post-execution review.",
+  "data_scope": "Only pinned public source and fixed synthetic numerical inputs. No private checkpoint, dataset, optimizer or training."
+}

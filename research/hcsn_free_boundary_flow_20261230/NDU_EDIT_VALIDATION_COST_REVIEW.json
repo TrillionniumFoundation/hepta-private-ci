@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.hcsn.ndu-edit-validation-cost-independent-review.v1",
+  "reviewed_source": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NDU_EDIT_VALIDATION_COST.zh.md",
+    "bytes": 7876,
+    "sha256": "2039f348caceecbefb5f7c758aa99adc646b8e6f5900a4e2d9091c878b8fde5f"
+  },
+  "initial_reviewed_source": {
+    "bytes": 6860,
+    "sha256": "4470e14440ae7a0be51cbb5abea87e1d2325f328f3796028e63a432d3b215af6"
+  },
+  "supporting_source_read": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NDU_JOINT_FINITE_SAMPLE_GAIN.zh.md",
+    "bytes": 20504,
+    "sha256": "cdc1ef94b0720ea43cfcd81754d55c4b729314cef81f63ade2d224bbb1d53d79"
+  },
+  "report": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NDU_EDIT_VALIDATION_COST_REVIEW.md",
+    "bytes": 8720,
+    "sha256": "6d0fcc296ef2920853bdbdc3077ab09bb666940b4e2661c8be8164ae64ce3409"
+  },
+  "conclusion": "passed_after_scope_revision_no_remaining_must_fix",
+  "initial_findings": [
+    {
+      "id": "actual_cost_vs_upper_bound",
+      "resolution": "Exact actual net F subtracts actual c. F minus cbar is a conservative lower bound; final source separates these identities.",
+      "resolved": true
+    },
+    {
+      "id": "random_cost_moments",
+      "resolution": "C is explicitly L2; Y was already bounded, so variance and covariance are finite.",
+      "resolved": true
+    },
+    {
+      "id": "statistical_event_scope",
+      "resolution": "Observed data-dependent scalar fees may be subtracted on the original joint event without independence. No claim of post-selection conditional coverage or unconditional mixed-pipeline NDU.",
+      "resolved": true
+    }
+  ],
+  "mathematical_checks": [
+    {
+      "id": "translation",
+      "verified": true,
+      "statement": "F(Y-c)=F(Y)-c for deterministic actual c; generally U does not translate by c."
+    },
+    {
+      "id": "all_sign_utility_lower_bound",
+      "verified": true,
+      "statement": "For net F lower bound g>=0 use g/(kappa+epsilon); for g<0 use g/(kappa-epsilon)."
+    },
+    {
+      "id": "cost_upper_gate",
+      "verified": true,
+      "statement": "A valid cbar>=c gives actual delta F_net>=G-cbar; G>cbar is a sufficient positive-net-gain gate."
+    },
+    {
+      "id": "comparison_time",
+      "verified": true,
+      "statement": "Pool costs charged once from the pre-validation comparison point; no hidden switch to a sunk-cost decision point."
+    },
+    {
+      "id": "rejections_and_rollback",
+      "verified": true,
+      "statement": "Parameter restoration does not refund paid work; all relevant actual costs stay in the ledger."
+    },
+    {
+      "id": "cumulative_ledger",
+      "verified": true,
+      "statement": "Actual ledger uses actual cumulative C. Conservative cumulative upper costs must be labelled separately."
+    },
+    {
+      "id": "data_dependent_fees",
+      "verified": true,
+      "statement": "Pointwise subtraction on a simultaneous event survives data-dependent pool selection; no independence between fee and gain bound is required."
+    },
+    {
+      "id": "probabilistic_fee_bounds",
+      "verified": true,
+      "statement": "A joint valid fee-bound event adds its failure budget; selected-candidate coverage cannot be inferred from an unadjusted marginal bound."
+    },
+    {
+      "id": "random_future_cost",
+      "verified": true,
+      "statement": "Variance(Y-C)=variance(Y)+variance(C)-2covariance(Y,C), with finite second moments."
+    },
+    {
+      "id": "payoff_units_and_amortization",
+      "verified": true,
+      "statement": "Conversion rules and fixed average-payoff/Q conventions are required before subtracting or amortizing compute costs."
+    }
+  ],
+  "remaining_must_fix": [],
+  "publication_scope": "Conditional mathematical and accounting result, not measured full-pipeline positive net utility or training speedup.",
+  "execution": {
+    "scientific_runs": 0,
+    "path_samples": 0,
+    "model_forwards": 0,
+    "oracle_calls": 0,
+    "native_calls": 0,
+    "qualification_runs": 0,
+    "training_runs": 0,
+    "checkpoint_edits": 0,
+    "reviewed_source_modified": false
+  },
+  "limitations": [
+    "No payoff-unit conversion coefficient or unmeasured fee was invented.",
+    "No scientific results or original speech/copy benchmarks were rerun in this review.",
+    "The future target law must be the one covered by the model-gain bound.",
+    "The stated joint confidence is not a conditional confidence after observing all validation data or acceptance."
+  ]
+}

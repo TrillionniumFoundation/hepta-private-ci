@@ -1,0 +1,261 @@
+{
+  "case_duration": 2.0,
+  "case_names": [
+    "full_smooth_N8",
+    "full_constant_N16",
+    "zero_feedback_N8"
+  ],
+  "case_steps": [
+    8,
+    16,
+    8
+  ],
+  "contraction": {
+    "duration": 8.0,
+    "input_kind": "constant",
+    "numeric_allowance": 2e-10,
+    "scope": "same parameters/input, two complete initial states; continuous and discrete envelopes separately",
+    "steps": 64
+  },
+  "convergence": {
+    "duration": 2.0,
+    "observed_order_interval": [
+      0.7,
+      1.3
+    ],
+    "resolution_floor": 1e-12,
+    "scope": "smooth input ODE versus left-input/old-state frozen map; not BP oracle",
+    "steps": [
+      16,
+      32,
+      64
+    ]
+  },
+  "cost_policy": "Actual entry attempts/completions, including rejected public calls; full financial preparation counts, RHS entries and solver nfev, wall/CPU/RSS. Native kernels/scalar operations not separately counted. No dataset/checkpoint/fit/optimizer.",
+  "cross_cell_minimum": 1e-09,
+  "direction_names": [
+    "call_W",
+    "put_W",
+    "memory_H",
+    "cross_parameter",
+    "initial_p_cell0",
+    "initial_q_cell0",
+    "combined"
+  ],
+  "environment_policy": "CPU strided float64; record actual Python/Torch/NumPy/SciPy versions in preflight and result and require those identities to agree. No inherited exact Torch 2.9.1 gate. Operator selects HeptaRuntime Colab preferentially after source review.",
+  "expected_execution_counts": {
+    "autograd_calls": 57,
+    "autograd_completed": 57,
+    "checkpoint_reads": 0,
+    "closed_loop_stage_calls": 272,
+    "closed_loop_stage_completed": 272,
+    "continuous_ODE_solver_calls": 3,
+    "continuous_ODE_solver_completed": 3,
+    "direction_metadata_calls": 24,
+    "direction_metadata_completed": 21,
+    "financial_FullHX_calls": 1,
+    "financial_FullHX_completed": 1,
+    "financial_basis_build_calls": 1,
+    "financial_basis_build_completed": 1,
+    "financial_equity_calls": 2,
+    "financial_equity_completed": 2,
+    "financial_first_hit_calls": 2,
+    "financial_first_hit_completed": 2,
+    "financial_kernel_import_calls": 1,
+    "financial_kernel_import_completed": 1,
+    "flux_audit_calls": 3,
+    "flux_audit_completed": 3,
+    "flux_expm_calls": 64,
+    "flux_expm_completed": 64,
+    "model_training_calls": 0,
+    "optimizer_updates": 0,
+    "parameter_fitting_calls": 0,
+    "reference_Frechet_calls": 448,
+    "reference_Frechet_completed": 448,
+    "reference_expm_calls": 448,
+    "reference_expm_completed": 448,
+    "reference_trajectory_calls": 21,
+    "reference_trajectory_completed": 21,
+    "torch_matrix_exp_calls": 544,
+    "torch_matrix_exp_completed": 544,
+    "torch_trajectory_calls": 45,
+    "torch_trajectory_completed": 8,
+    "training_sample_reads": 0
+  },
+  "expected_total_checks": 301,
+  "failure_policy": "One actual numerical qualification after independent review and frozen source/protocol. Exclusive new output. Preserve every failure; no threshold/case adjustment or retry-until-pass.",
+  "financial_basis": {
+    "BASE": [
+      0.08,
+      0.02,
+      0.23,
+      0.6,
+      0.27,
+      0.01,
+      1.0,
+      6.39,
+      61.68
+    ],
+    "call": "E/(boundary+E)",
+    "construction": "one FullHX, two equity and two first_hit calls; no clipping or fitting",
+    "log_distances": [
+      0.125,
+      0.5
+    ],
+    "log_margin": [
+      0.125,
+      0.5,
+      0.0
+    ],
+    "put": "undiscounted first-passage F(x,m)",
+    "recovery": [
+      0.0,
+      1.0
+    ]
+  },
+  "forward_state_l1_tolerance": 2e-11,
+  "frozen": true,
+  "input_domain": {
+    "H_absolute_bound": 0.03125,
+    "W_absolute_bound": 0.0625,
+    "external_absolute_bound": 1.0,
+    "fraction_bits": 128,
+    "memory": "0 <= q_jcm <= 1/lambda_m",
+    "probability": "each stored binary64 row exactly nonnegative and mass one",
+    "readout": "fixed [0,1] with recovery (0,1)",
+    "resource_max_duration": 8.0,
+    "resource_max_steps": 256
+  },
+  "invariant_tolerance": 2e-11,
+  "layout": {
+    "H": [
+      2,
+      2,
+      2
+    ],
+    "W": [
+      2,
+      2,
+      2
+    ],
+    "c": [
+      3,
+      2
+    ],
+    "comparison_distances": 14,
+    "complete_state_coordinates": 18,
+    "p": [
+      2,
+      3
+    ],
+    "q": [
+      2,
+      2,
+      3
+    ]
+  },
+  "loss": "-log(p[0,far])-.5*log(p[1,far])+sum(lambda*q^2)/64+sum(y_Put)/16",
+  "loss_derivative_tolerance": 2e-11,
+  "loss_probability_floor": 1e-06,
+  "loss_value_tolerance": 2e-11,
+  "model": {
+    "bias": [
+      0.0625,
+      -0.0625
+    ],
+    "channel_order": [
+      "Call",
+      "Put"
+    ],
+    "event_flux": "p_near*d(z); no instantaneous event feedback or added teleport edge",
+    "feedback": "z_i=external_i/4+b_i+sum(W_ijc*y_jc)+sum(H_ijc*sum_m(w_m*q_jcm))",
+    "lambda": [
+      0.25,
+      1.0,
+      4.0
+    ],
+    "memory": "dq/dt=-lambda*q+y; DC gain 25/16, not unit DC",
+    "rates": "s=sigmoid(z); u=1+s/4; d=v=1+(1-s)/4; recovery rate=1",
+    "recovery": "single exponential stage, not Erlang-2 or fixed duration",
+    "state_order": [
+      "near",
+      "far",
+      "recovery"
+    ],
+    "weights": [
+      0.25,
+      0.5,
+      0.25
+    ]
+  },
+  "nontrivial_direction_minimum": 1e-09,
+  "ode_atol": 2e-14,
+  "ode_rtol": 2e-12,
+  "rejection_names": [
+    "p_float32",
+    "p_shape",
+    "p_negative",
+    "p_bad_mass",
+    "p_binary64_mass",
+    "p_nan",
+    "p_meta",
+    "p_sparse",
+    "q_float32",
+    "q_shape",
+    "q_negative",
+    "q_above_box",
+    "q_inf",
+    "q_fraction_profile",
+    "W_shape",
+    "W_float32",
+    "W_bound",
+    "H_bound",
+    "H_nan",
+    "c_shape",
+    "c_negative",
+    "c_above_one",
+    "c_recovery",
+    "c_grad",
+    "inputs_shape",
+    "inputs_bound",
+    "inputs_grad",
+    "inputs_meta",
+    "steps_bool",
+    "steps_zero",
+    "steps_257",
+    "steps_float",
+    "duration_tensor",
+    "duration_bool",
+    "duration_zero",
+    "duration_large",
+    "duration_nan",
+    "direction_mass",
+    "direction_shape",
+    "direction_nonfinite"
+  ],
+  "schema": "hepta.hcsn.finite-closed-loop-protocol.v1",
+  "scope": "Two deterministic probability cells with complete finite memory feedback. A declared three-state neural generator and fixed stored-number R11 features, not a calibrated HX spatial discretization, exact interacting stochastic marginal law, foundation model or training advantage. Fixed N/T; no strict floating enclosure.",
+  "source_sha256": {
+    "README.md": "50bb38e1d02e409e8242ca97c6b6e602f297b41887e54d3d80d6460ad93f1074",
+    "cases.py": "7332e09500c1797bbfe5457b9d778e5cbd01df9abce33196d93882096300f4e8",
+    "diagnostics.py": "c2435e3dcb84072d57f7e951a6361c7e9ec1d4e0289bebeb2cf2f5cdd46f6370",
+    "features.py": "2bef9d71454ceedf67caa736f68aec5030bc30d2b3e6f406764d12fb1f713a2a",
+    "frozen_r11_kernel.py": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6",
+    "model.py": "cc6afa38a32c76f948568aaa923f6bb7adf4b71ae339c52e73494b5d1c4ba408",
+    "qualify.py": "9136328b17017b0cccc4120d74c167447be9355fe8c217e087bc328c6d0dce48",
+    "reference.py": "2197a63363377e37a59c2d68e4a32e883774e1b2f9281a48638c1974e90d0e81",
+    "rejections.py": "de513c96440f247715382ec4b1ea12ddb41b3e3995cfd7c43b241e1e106dae54"
+  },
+  "stability": {
+    "Momega_p": "-983/1024",
+    "Momega_q": "-1/2",
+    "Q_lipschitz_upper": "1/8",
+    "alpha_lower": "1",
+    "continuous_gamma": "1/8",
+    "discrete_rho": "(1+exp(-h/4))/2",
+    "logit_bound": "97/128",
+    "omega": "p=1; q=1/lambda",
+    "scope": "exact-real sufficient bounds, not FP64 error enclosures"
+  },
+  "state_derivative_l1_tolerance": 2e-11
+}

@@ -1,0 +1,4369 @@
+{
+  "schema": "hepta.hcsn.renewal.saved-output-review.v1",
+  "script_sha256": "66bb911f95b403e7baf448dcefa5476c74d17f98be0972e5d8e5966f11bd85e1",
+  "scope": "Read-only saved-number aggregation and identity review; no model import, new scientific evaluation/sample/qualification, interval proof or training.",
+  "input": {
+    "name": "renewal.json",
+    "bytes": 170575,
+    "sha256": "2c1430ec188fdc507fd890de73da7ed9e37ee77e9b862916226970c578c007c2",
+    "publication_commit": "4f3ffc2cadbdf1bd1a89c76308dbbc1c4539c48d",
+    "protocol_sha256": "eb28426d6ac200a8a7067f388aed39d352cf986a551e3dd17da894a907d8f803"
+  },
+  "source_identities": {
+    "operator.py": {
+      "bytes": 7379,
+      "sha256": "6d97b05d4c34adbf419029419a2ff4e2874aeb637667d344577a4088b8c6fa48"
+    },
+    "reference.py": {
+      "bytes": 15453,
+      "sha256": "b76d350ebca15e3c3fb2e09afdf83e621fc8cf57b40d29860856d2564082dc5f"
+    },
+    "cases.py": {
+      "bytes": 1747,
+      "sha256": "c1276a17aa4b174b4a9f16b579c865444d9e3b197b1631a9e9ec9f76303954a2"
+    },
+    "high_precision.py": {
+      "bytes": 1718,
+      "sha256": "84ba24e65e7955e7fcd24605d2135c113369abe438d1ada7e9d6886b935de5cb"
+    },
+    "boundary_controls.py": {
+      "bytes": 7617,
+      "sha256": "7d2b8c42e4fa1733a6b13546a239bf8676dd99d97335e2a67f733f515f3a94ff"
+    },
+    "rejections.py": {
+      "bytes": 2160,
+      "sha256": "acaef2b216ab5319e076ee905657e1a0c6261da5fac4b6efbe26e477287b67a5"
+    },
+    "qualify.py": {
+      "bytes": 14374,
+      "sha256": "efc6af12ffe55206c65e495fc4c25e484baff1d8e2ec82f9d23a054319782530"
+    },
+    "README.md": {
+      "bytes": 6407,
+      "sha256": "cc9729ffa1cf7a2d8e028aa19dc9d5a9f51baca4323ebc078e56330d5b13a5f2"
+    },
+    "PROTOCOL.json": {
+      "bytes": 6015,
+      "sha256": "eb28426d6ac200a8a7067f388aed39d352cf986a551e3dd17da894a907d8f803"
+    }
+  },
+  "qualification": {
+    "checks": 568,
+    "failures": [],
+    "structure": {
+      "frozen_source_identity": 1,
+      "predeclared_protocol_frozen": 1,
+      "predeclared_case_names": 1,
+      "predeclared_high_precision_names": 1,
+      "predeclared_inverse_names": 1,
+      "finite_forward": 20,
+      "finite_BP": 20,
+      "expected_count_range": 20,
+      "tail_probabilities_nonincreasing": 20,
+      "nonnegative_probability_and_flux_terms": 20,
+      "inactive_terms_zero": 20,
+      "last_term_identically_zero": 20,
+      "independent_forward": 60,
+      "independent_BP": 60,
+      "count_time_derivative_is_flux": 20,
+      "count_drift_derivative_nonpositive": 20,
+      "count_refractory_derivative_nonpositive": 20,
+      "first_spike_has_no_refractory_derivative": 20,
+      "count_is_sum_of_tail_probabilities": 20,
+      "predeclared_boundary_case_names": 1,
+      "predeclared_boundary_rejection_names": 1,
+      "boundary_original_tensor_graph": 3,
+      "boundary_finite_forward": 3,
+      "boundary_finite_BP": 3,
+      "boundary_independent_forward": 9,
+      "boundary_independent_gradient_coordinate": 54,
+      "boundary_common_scale_null_direction": 9,
+      "boundary_reject_invalid_input": 4,
+      "boundary_actual_entry_count": 12,
+      "high_precision_forward": 18,
+      "high_precision_two_level_stability": 6,
+      "inverse_known_drift": 4,
+      "inverse_stored_count": 4,
+      "inverse_independent_count": 4,
+      "inverse_forward_budget": 4,
+      "inverse_actual_forward_accounting": 4,
+      "inverse_no_backward": 4,
+      "inverse_template_unchanged": 4,
+      "predeclared_rejection_names": 1,
+      "reject_invalid_input": 29,
+      "actual_predeclared_entry_count": 16,
+      "total_forward_attempts": 1,
+      "total_forward_completions": 1,
+      "normal_tail_entry_attempts": 1,
+      "normal_tail_entry_completions": 1,
+      "source_bytes_unchanged": 1,
+      "predeclared_check_count": 1
+    }
+  },
+  "main_cases": [
+    {
+      "name": "neutral",
+      "values": {
+        "expected_count": 1.0712569100951028,
+        "event_rate": 0.3863634151338129,
+        "first_spike_probability": 0.6373518882339371
+      },
+      "value_scaled_errors": {
+        "expected_count": 2.0727484026713895e-16,
+        "event_rate": 0.0,
+        "first_spike_probability": 2.220446049250313e-16
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 1.7279765331628087e-16,
+        "event_rate": 2.220446049250313e-16,
+        "first_spike_probability": 1.1102230246251565e-16
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          1.7279765331628087e-16,
+          0.0,
+          1.2959823998721066e-16,
+          1.1102230246251565e-16,
+          1.1102230246251565e-16
+        ],
+        "event_rate": [
+          2.220446049250313e-16,
+          0.0,
+          2.220446049250313e-16,
+          1.942890293094024e-16,
+          2.7755575615628914e-17
+        ],
+        "first_spike_probability": [
+          0.0,
+          1.1102230246251565e-16,
+          1.1102230246251565e-16,
+          0.0,
+          4.163336342344337e-17
+        ]
+      },
+      "M_T_vs_j_scaled_error": 1.1102230246251565e-16,
+      "count_sum_scaled_error": 0.0,
+      "flux_sum_scaled_error": 5.551115123125783e-17,
+      "torch_active_terms": 8,
+      "exact_clock_active_terms": 8,
+      "zero_readouts": [],
+      "M_mu": -1.46165999082184,
+      "M_r": -0.520911714491158
+    },
+    {
+      "name": "negative_drift",
+      "values": {
+        "expected_count": 1.8940992524989169,
+        "event_rate": 0.8604192879912184,
+        "first_spike_probability": 0.8726333534671851
+      },
+      "value_scaled_errors": {
+        "expected_count": 1.1722965659380528e-16,
+        "event_rate": 0.0,
+        "first_spike_probability": 1.1102230246251565e-16
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 8.887600866673382e-16,
+        "event_rate": 2.1893806024111545e-16,
+        "first_spike_probability": 2.220446049250313e-16
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          3.7705040640032865e-16,
+          8.887600866673382e-16,
+          7.465611099119062e-16,
+          0.0,
+          1.1102230246251565e-16
+        ],
+        "event_rate": [
+          0.0,
+          2.1893806024111545e-16,
+          2.7755575615628914e-17,
+          1.1102230246251565e-16,
+          1.3877787807814457e-17
+        ],
+        "first_spike_probability": [
+          5.551115123125783e-17,
+          2.220446049250313e-16,
+          6.765421556309548e-17,
+          0.0,
+          5.551115123125783e-17
+        ]
+      },
+      "M_T_vs_j_scaled_error": 1.1102230246251565e-16,
+      "count_sum_scaled_error": 0.0,
+      "flux_sum_scaled_error": 0.0,
+      "torch_active_terms": 8,
+      "exact_clock_active_terms": 8,
+      "zero_readouts": [],
+      "M_mu": -1.7488546771981615,
+      "M_r": -1.6011056641862453
+    },
+    {
+      "name": "positive_drift",
+      "values": {
+        "expected_count": 0.4881115300731182,
+        "event_rate": 0.10086054342590679,
+        "first_spike_probability": 0.35875029671686265
+      },
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 2.7755575615628914e-17,
+        "first_spike_probability": 5.551115123125783e-17
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 1.1102230246251565e-16,
+        "event_rate": 1.3877787807814457e-17,
+        "first_spike_probability": 1.1102230246251565e-16
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          0.0,
+          1.1102230246251565e-16,
+          0.0,
+          2.7755575615628914e-17,
+          0.0
+        ],
+        "event_rate": [
+          0.0,
+          0.0,
+          0.0,
+          1.3877787807814457e-17,
+          0.0
+        ],
+        "first_spike_probability": [
+          1.1102230246251565e-16,
+          5.551115123125783e-17,
+          1.1102230246251565e-16,
+          0.0,
+          1.3877787807814457e-17
+        ]
+      },
+      "M_T_vs_j_scaled_error": 2.7755575615628914e-17,
+      "count_sum_scaled_error": 5.551115123125783e-17,
+      "flux_sum_scaled_error": 1.3877787807814457e-17,
+      "torch_active_terms": 8,
+      "exact_clock_active_terms": 8,
+      "zero_readouts": [],
+      "M_mu": -0.8557146525926488,
+      "M_r": -0.10058028529437595
+    },
+    {
+      "name": "fast_low_noise",
+      "values": {
+        "expected_count": 42.83724342457691,
+        "event_rate": 5.30701801288394,
+        "first_spike_probability": 1.0
+      },
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 0.0,
+        "first_spike_probability": 0.0
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 3.210526332633745e-11,
+        "event_rate": 8.834925289016746e-13,
+        "first_spike_probability": 0.0
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          1.4101808915224533e-13,
+          1.3817837107146133e-13,
+          3.210526332633745e-11,
+          1.5180641653551693e-15,
+          1.50623302161306e-15
+        ],
+        "event_rate": [
+          1.92727338584142e-13,
+          1.49741330446318e-14,
+          2.1712048442895293e-14,
+          8.834925289016746e-13,
+          2.1949109196839345e-13
+        ],
+        "first_spike_probability": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "M_T_vs_j_scaled_error": 1.50623302161306e-15,
+      "count_sum_scaled_error": 1.6587032193403047e-16,
+      "flux_sum_scaled_error": 0.0,
+      "torch_active_terms": 64,
+      "exact_clock_active_terms": 64,
+      "zero_readouts": [],
+      "M_mu": -7.186243878291663,
+      "M_r": -224.6680482606958
+    },
+    {
+      "name": "rare_positive_escape",
+      "values": {
+        "expected_count": 4.377491037053051e-223,
+        "event_rate": 0.0,
+        "first_spike_probability": 4.377491037053051e-223
+      },
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 0.0,
+        "first_spike_probability": 0.0
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 8.743356239980484e-233,
+        "event_rate": 0.0,
+        "first_spike_probability": 8.743356239980484e-233
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          1.6708302167228892e-234,
+          1.6708302167228892e-234,
+          8.743356239980484e-233,
+          0.0,
+          0.0
+        ],
+        "event_rate": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_spike_probability": [
+          1.6708302167228892e-234,
+          1.6708302167228892e-234,
+          8.743356239980484e-233,
+          0.0,
+          0.0
+        ]
+      },
+      "M_T_vs_j_scaled_error": 0.0,
+      "count_sum_scaled_error": 0.0,
+      "flux_sum_scaled_error": 0.0,
+      "torch_active_terms": 64,
+      "exact_clock_active_terms": 64,
+      "zero_readouts": [
+        "event_rate"
+      ],
+      "M_mu": -1.1206377054855811e-220,
+      "M_r": 0.0
+    },
+    {
+      "name": "high_diffusion",
+      "values": {
+        "expected_count": 23.950488921485377,
+        "event_rate": 2.0298584314820376,
+        "first_spike_probability": 0.9823705102173581
+      },
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 0.0,
+        "first_spike_probability": 1.1102230246251565e-16
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 5.768713731029098e-16,
+        "event_rate": 4.440892098500626e-16,
+        "first_spike_probability": 1.3530843112619095e-16
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          1.1165070929795757e-16,
+          5.768713731029098e-16,
+          1.1165070929795757e-16,
+          0.0,
+          2.1877841477143053e-16
+        ],
+        "event_rate": [
+          0.0,
+          0.0,
+          4.440892098500626e-16,
+          1.6241121049638475e-16,
+          1.3877787807814457e-17
+        ],
+        "first_spike_probability": [
+          5.551115123125783e-17,
+          1.3530843112619095e-16,
+          1.734723475976807e-18,
+          0.0,
+          1.0842021724855044e-18
+        ]
+      },
+      "M_T_vs_j_scaled_error": 2.1877841477143053e-16,
+      "count_sum_scaled_error": 0.0,
+      "flux_sum_scaled_error": 2.1877841477143053e-16,
+      "torch_active_terms": 64,
+      "exact_clock_active_terms": 64,
+      "zero_readouts": [],
+      "M_mu": -12.317177951441593,
+      "M_r": -66.27115261950722
+    },
+    {
+      "name": "rare_neutral",
+      "values": {
+        "expected_count": 1.5417257900280056e-08,
+        "event_rate": 3.1745586679666436e-08,
+        "first_spike_probability": 1.5417257900280056e-08
+      },
+      "value_scaled_errors": {
+        "expected_count": 4.632211430296955e-23,
+        "event_rate": 0.0,
+        "first_spike_probability": 4.632211430296955e-23
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 6.776263578034403e-21,
+        "event_rate": 4.235164736271502e-21,
+        "first_spike_probability": 6.776263578034403e-21
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          4.764560328305439e-22,
+          1.2705494208814505e-21,
+          6.776263578034403e-21,
+          1.044048714879764e-52,
+          6.617444900424221e-23
+        ],
+        "event_rate": [
+          4.235164736271502e-22,
+          4.235164736271502e-21,
+          3.3881317890172014e-21,
+          4.293128315585589e-50,
+          2.2499312661442353e-22
+        ],
+        "first_spike_probability": [
+          4.764560328305439e-22,
+          1.2705494208814505e-21,
+          6.776263578034403e-21,
+          0.0,
+          6.617444900424221e-23
+        ]
+      },
+      "M_T_vs_j_scaled_error": 6.617444900424221e-23,
+      "count_sum_scaled_error": 0.0,
+      "flux_sum_scaled_error": 0.0,
+      "torch_active_terms": 4,
+      "exact_clock_active_terms": 4,
+      "zero_readouts": [],
+      "M_mu": -1.9734090112358447e-06,
+      "M_r": -7.568980380165606e-38
+    },
+    {
+      "name": "short_window",
+      "values": {
+        "expected_count": 0.0,
+        "event_rate": 0.0,
+        "first_spike_probability": 0.0
+      },
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 0.0,
+        "first_spike_probability": 0.0
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 0.0,
+        "first_spike_probability": 0.0
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event_rate": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_spike_probability": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "M_T_vs_j_scaled_error": 0.0,
+      "count_sum_scaled_error": 0.0,
+      "flux_sum_scaled_error": 0.0,
+      "torch_active_terms": 1,
+      "exact_clock_active_terms": 1,
+      "zero_readouts": [
+        "expected_count",
+        "event_rate",
+        "first_spike_probability"
+      ],
+      "M_mu": 0.0,
+      "M_r": 0.0
+    },
+    {
+      "name": "one_possible_spike",
+      "values": {
+        "expected_count": 0.27490172326920403,
+        "event_rate": 1.2905105307687643,
+        "first_spike_probability": 0.27490172326920403
+      },
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 0.0,
+        "first_spike_probability": 0.0
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 3.441190127952819e-16,
+        "event_rate": 6.452231489911535e-16,
+        "first_spike_probability": 3.441190127952819e-16
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          0.0,
+          8.326672684688674e-17,
+          0.0,
+          0.0,
+          3.441190127952819e-16
+        ],
+        "event_rate": [
+          4.440892098500626e-16,
+          0.0,
+          2.220446049250313e-16,
+          0.0,
+          6.452231489911535e-16
+        ],
+        "first_spike_probability": [
+          0.0,
+          8.326672684688674e-17,
+          0.0,
+          0.0,
+          3.441190127952819e-16
+        ]
+      },
+      "M_T_vs_j_scaled_error": 3.441190127952819e-16,
+      "count_sum_scaled_error": 0.0,
+      "flux_sum_scaled_error": 0.0,
+      "torch_active_terms": 1,
+      "exact_clock_active_terms": 1,
+      "zero_readouts": [],
+      "M_mu": -0.20666038993377248,
+      "M_r": 0.0
+    },
+    {
+      "name": "refractory_seam_below",
+      "values": {
+        "expected_count": 2.2801879131410137,
+        "event_rate": 1.4119399516951354,
+        "first_spike_probability": 0.9329644462605469
+      },
+      "value_scaled_errors": {
+        "expected_count": 1.947599175009743e-16,
+        "event_rate": 0.0,
+        "first_spike_probability": 2.220446049250313e-16
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 1.854623716839614e-16,
+        "event_rate": 2.1791923960339447e-16,
+        "first_spike_probability": 1.6653345369377348e-16
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          0.0,
+          1.6653345369377348e-16,
+          0.0,
+          1.854623716839614e-16,
+          1.572620738286007e-16
+        ],
+        "event_rate": [
+          2.1791923960339447e-16,
+          0.0,
+          1.9447730090435662e-16,
+          1.557070182843469e-16,
+          1.4136715179405704e-16
+        ],
+        "first_spike_probability": [
+          1.1102230246251565e-16,
+          1.6653345369377348e-16,
+          1.0061396160665481e-16,
+          0.0,
+          2.7755575615628914e-17
+        ]
+      },
+      "M_T_vs_j_scaled_error": 1.572620738286007e-16,
+      "count_sum_scaled_error": 0.0,
+      "flux_sum_scaled_error": 0.0,
+      "torch_active_terms": 3,
+      "exact_clock_active_terms": 3,
+      "zero_readouts": [],
+      "M_mu": -0.406898754262857,
+      "M_r": -2.394497632149427
+    },
+    {
+      "name": "refractory_seam_exact",
+      "values": {
+        "expected_count": 2.280189259669025,
+        "event_rate": 1.4119339599925085,
+        "first_spike_probability": 0.9329645164922347
+      },
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 0.0,
+        "first_spike_probability": 0.0
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 1.8546321436626437e-16,
+        "event_rate": 3.1141634271587677e-16,
+        "first_spike_probability": 1.1102230246251565e-16
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          0.0,
+          1.1102230246251565e-16,
+          1.1102230246251565e-16,
+          1.8546321436626437e-16,
+          0.0
+        ],
+        "event_rate": [
+          0.0,
+          0.0,
+          0.0,
+          3.1141634271587677e-16,
+          2.827363146950178e-16
+        ],
+        "first_spike_probability": [
+          1.1102230246251565e-16,
+          1.3877787807814457e-17,
+          2.7755575615628914e-17,
+          0.0,
+          1.3877787807814457e-17
+        ]
+      },
+      "M_T_vs_j_scaled_error": 0.0,
+      "count_sum_scaled_error": 0.0,
+      "flux_sum_scaled_error": 0.0,
+      "torch_active_terms": 3,
+      "exact_clock_active_terms": 3,
+      "zero_readouts": [],
+      "M_mu": -0.4068989885226015,
+      "M_r": -2.3944867523596747
+    },
+    {
+      "name": "refractory_seam_above",
+      "values": {
+        "expected_count": 2.280190606191322,
+        "event_rate": 1.4119279683325008,
+        "first_spike_probability": 0.9329645867237808
+      },
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 1.5726340854857343e-16,
+        "first_spike_probability": 1.1102230246251565e-16
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 2.17919998279747e-16,
+        "first_spike_probability": 1.3877787807814457e-16
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event_rate": [
+          2.17919998279747e-16,
+          0.0,
+          1.944782279657772e-16,
+          1.5570932443688598e-16,
+          0.0
+        ],
+        "first_spike_probability": [
+          0.0,
+          1.3877787807814457e-16,
+          7.632783294297951e-17,
+          0.0,
+          4.163336342344337e-17
+        ]
+      },
+      "M_T_vs_j_scaled_error": 1.5726340854857343e-16,
+      "count_sum_scaled_error": 0.0,
+      "flux_sum_scaled_error": 0.0,
+      "torch_active_terms": 4,
+      "exact_clock_active_terms": 4,
+      "zero_readouts": [],
+      "M_mu": -0.40689922278053847,
+      "M_r": -2.3944758726504913
+    },
+    {
+      "name": "max_terms_boundary",
+      "values": {
+        "expected_count": 5.013462441243279,
+        "event_rate": 0.21977801090061005,
+        "first_spike_probability": 0.8591055569415437
+      },
+      "value_scaled_errors": {
+        "expected_count": 1.7715868625912502e-16,
+        "event_rate": 0.0,
+        "first_spike_probability": 0.0
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 2.0112267377068545e-16,
+        "event_rate": 2.220446049250313e-16,
+        "first_spike_probability": 1.6653345369377348e-16
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          1.7088054509839095e-16,
+          2.0112267377068545e-16,
+          1.1993159815999643e-16,
+          0.0,
+          0.0
+        ],
+        "event_rate": [
+          1.1102230246251565e-16,
+          2.220446049250313e-16,
+          1.6653345369377348e-16,
+          2.7755575615628914e-17,
+          3.469446951953614e-18
+        ],
+        "first_spike_probability": [
+          1.1102230246251565e-16,
+          1.6653345369377348e-16,
+          5.551115123125783e-17,
+          0.0,
+          1.734723475976807e-18
+        ]
+      },
+      "M_T_vs_j_scaled_error": 0.0,
+      "count_sum_scaled_error": 0.0,
+      "flux_sum_scaled_error": 2.7755575615628914e-17,
+      "torch_active_terms": 64,
+      "exact_clock_active_terms": 64,
+      "zero_readouts": [],
+      "M_mu": -8.83220576823478,
+      "M_r": -2.1073714418618694
+    },
+    {
+      "name": "long_refractory",
+      "values": {
+        "expected_count": 3.325160817674191,
+        "event_rate": 0.18573855208192508,
+        "first_spike_probability": 0.9734941328694245
+      },
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 0.0,
+        "first_spike_probability": 0.0
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 5.20694271292463e-16,
+        "event_rate": 1.1102230246251565e-16,
+        "first_spike_probability": 1.5265566588595902e-16
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          3.1049140218394834e-16,
+          5.20694271292463e-16,
+          0.0,
+          2.220446049250313e-16,
+          1.1102230246251565e-16
+        ],
+        "event_rate": [
+          1.1102230246251565e-16,
+          6.938893903907228e-18,
+          2.7755575615628914e-17,
+          1.1102230246251565e-16,
+          4.163336342344337e-17
+        ],
+        "first_spike_probability": [
+          2.7755575615628914e-17,
+          1.5265566588595902e-16,
+          7.24247051220317e-17,
+          0.0,
+          5.204170427930421e-18
+        ]
+      },
+      "M_T_vs_j_scaled_error": 1.1102230246251565e-16,
+      "count_sum_scaled_error": 1.3355420510478772e-16,
+      "flux_sum_scaled_error": 0.0,
+      "torch_active_terms": 4,
+      "exact_clock_active_terms": 4,
+      "zero_readouts": [],
+      "M_mu": -1.2793185012802653,
+      "M_r": -0.4842119762640205
+    },
+    {
+      "name": "nearly_deterministic_drift",
+      "values": {
+        "expected_count": 3.9998826426928535,
+        "event_rate": 0.010265530982980662,
+        "first_spike_probability": 1.0
+      },
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 0.0,
+        "first_spike_probability": 0.0
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 1.799428661630742e-14,
+        "event_rate": 1.0700045492207395e-15,
+        "first_spike_probability": 2.2996906312599373e-97
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          2.2412627309620348e-15,
+          5.620504062164855e-16,
+          1.799428661630742e-14,
+          6.938893903907228e-18,
+          1.734723475976807e-18
+        ],
+        "event_rate": [
+          0.0,
+          8.326672684688674e-17,
+          1.0700045492207395e-15,
+          2.220446049250313e-16,
+          0.0
+        ],
+        "first_spike_probability": [
+          1.4544514554066949e-98,
+          1.845924636920874e-98,
+          2.2996906312599373e-97,
+          0.0,
+          1.119413276337078e-98
+        ]
+      },
+      "M_T_vs_j_scaled_error": 1.734723475976807e-18,
+      "count_sum_scaled_error": 0.0,
+      "flux_sum_scaled_error": 0.0,
+      "torch_active_terms": 8,
+      "exact_clock_active_terms": 8,
+      "zero_readouts": [],
+      "M_mu": -0.006453705650571945,
+      "M_r": -0.0334731974642397
+    },
+    {
+      "name": "positive_noisy_drift",
+      "values": {
+        "expected_count": 1.3048660801245222,
+        "event_rate": 0.18199127998826087,
+        "first_spike_probability": 0.5968539960298929
+      },
+      "value_scaled_errors": {
+        "expected_count": 1.7016658514400324e-16,
+        "event_rate": 2.7755575615628914e-17,
+        "first_spike_probability": 0.0
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 1.452711053648938e-16,
+        "event_rate": 4.440892098500626e-16,
+        "first_spike_probability": 1.1102230246251565e-16
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          1.452711053648938e-16,
+          1.1102230246251565e-16,
+          0.0,
+          1.1102230246251565e-16,
+          2.7755575615628914e-17
+        ],
+        "event_rate": [
+          3.3306690738754696e-16,
+          8.326672684688674e-17,
+          2.7755575615628914e-16,
+          4.440892098500626e-16,
+          1.1102230246251565e-16
+        ],
+        "first_spike_probability": [
+          0.0,
+          2.7755575615628914e-17,
+          1.1102230246251565e-16,
+          0.0,
+          1.9081958235744878e-17
+        ]
+      },
+      "M_T_vs_j_scaled_error": 0.0,
+      "count_sum_scaled_error": 1.7016658514400324e-16,
+      "flux_sum_scaled_error": 0.0,
+      "torch_active_terms": 8,
+      "exact_clock_active_terms": 8,
+      "zero_readouts": [],
+      "M_mu": -0.546931350635786,
+      "M_r": -0.5866870268763428
+    },
+    {
+      "name": "small_positive_noise",
+      "values": {
+        "expected_count": 1.2664165549094336e-14,
+        "event_rate": 0.0,
+        "first_spike_probability": 1.2664165549094176e-14
+      },
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 0.0,
+        "first_spike_probability": 0.0
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 6.462348535570529e-27,
+        "event_rate": 0.0,
+        "first_spike_probability": 6.462348535570529e-27
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          2.4233807008389483e-27,
+          7.573064690121713e-29,
+          6.462348535570529e-27,
+          0.0,
+          0.0
+        ],
+        "event_rate": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_spike_probability": [
+          2.4233807008389483e-27,
+          7.573064690121713e-29,
+          6.462348535570529e-27,
+          0.0,
+          0.0
+        ]
+      },
+      "M_T_vs_j_scaled_error": 0.0,
+      "count_sum_scaled_error": 0.0,
+      "flux_sum_scaled_error": 0.0,
+      "torch_active_terms": 32,
+      "exact_clock_active_terms": 32,
+      "zero_readouts": [
+        "event_rate"
+      ],
+      "M_mu": -2.0262664878551193e-13,
+      "M_r": 0.0
+    },
+    {
+      "name": "small_negative_noise",
+      "values": {
+        "expected_count": 25.945459173446164,
+        "event_rate": 1.7207902797744878,
+        "first_spike_probability": 1.0
+      },
+      "value_scaled_errors": {
+        "expected_count": 1.3693007531878717e-16,
+        "event_rate": 1.2903641282430454e-16,
+        "first_spike_probability": 0.0
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 1.3266154140013098e-12,
+        "event_rate": 1.4816137984848616e-15,
+        "first_spike_probability": 0.0
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          2.3337802706533008e-14,
+          3.4746720503754786e-14,
+          1.3266154140013098e-12,
+          6.726192615576724e-15,
+          6.4518206412152275e-15
+        ],
+        "event_rate": [
+          1.250227936794388e-16,
+          4.480997643334408e-16,
+          1.4816137984848616e-15,
+          8.317686359288422e-16,
+          4.232681104433075e-16
+        ],
+        "first_spike_probability": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "M_T_vs_j_scaled_error": 6.580857054039531e-15,
+      "count_sum_scaled_error": 1.3693007531878717e-16,
+      "flux_sum_scaled_error": 1.2903641282430454e-16,
+      "torch_active_terms": 32,
+      "exact_clock_active_terms": 32,
+      "zero_readouts": [],
+      "M_mu": -1.501738333887995,
+      "M_r": -43.31165316125284
+    },
+    {
+      "name": "nondyadic_seam_positive",
+      "values": {
+        "expected_count": 2.6240350998240833,
+        "event_rate": 0.5817467623801647,
+        "first_spike_probability": 0.9610192757441787
+      },
+      "value_scaled_errors": {
+        "expected_count": 3.3847810182099653e-16,
+        "event_rate": 0.0,
+        "first_spike_probability": 2.220446049250313e-16
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 2.220446049250313e-16,
+        "event_rate": 1.9391939348964259e-16,
+        "first_spike_probability": 5.551115123125783e-17
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          0.0,
+          5.551115123125783e-17,
+          2.7755575615628914e-17,
+          2.220446049250313e-16,
+          1.1102230246251565e-16
+        ],
+        "event_rate": [
+          0.0,
+          3.469446951953614e-18,
+          5.551115123125783e-17,
+          1.9391939348964259e-16,
+          1.795439519529689e-16
+        ],
+        "first_spike_probability": [
+          5.551115123125783e-17,
+          3.469446951953614e-17,
+          3.469446951953614e-18,
+          0.0,
+          0.0
+        ]
+      },
+      "M_T_vs_j_scaled_error": 1.1102230246251565e-16,
+      "count_sum_scaled_error": 0.0,
+      "flux_sum_scaled_error": 0.0,
+      "torch_active_terms": 4,
+      "exact_clock_active_terms": 4,
+      "zero_readouts": [],
+      "M_mu": -0.13768517341888398,
+      "M_r": -0.9986957275565285
+    },
+    {
+      "name": "nondyadic_seam_negative",
+      "values": {
+        "expected_count": 2.5240442542892305,
+        "event_rate": 1.0479729574773975,
+        "first_spike_probability": 0.9493234091109931
+      },
+      "value_scaled_errors": {
+        "expected_count": 1.7594351172543835e-16,
+        "event_rate": 2.1188009035988915e-16,
+        "first_spike_probability": 2.220446049250313e-16
+      },
+      "derivative_scaled_errors": {
+        "expected_count": 2.1188009035988915e-16,
+        "event_rate": 5.551115123125783e-17,
+        "first_spike_probability": 1.0408340855860843e-16
+      },
+      "derivative_errors_by_coordinate": {
+        "expected_count": [
+          0.0,
+          1.6653345369377348e-16,
+          2.7755575615628914e-17,
+          1.238836459140241e-16,
+          2.1188009035988915e-16
+        ],
+        "event_rate": [
+          0.0,
+          0.0,
+          5.551115123125783e-17,
+          0.0,
+          0.0
+        ],
+        "first_spike_probability": [
+          5.551115123125783e-17,
+          1.0408340855860843e-16,
+          1.734723475976807e-17,
+          0.0,
+          5.551115123125783e-17
+        ]
+      },
+      "M_T_vs_j_scaled_error": 0.0,
+      "count_sum_scaled_error": 0.0,
+      "flux_sum_scaled_error": 0.0,
+      "torch_active_terms": 3,
+      "exact_clock_active_terms": 3,
+      "zero_readouts": [],
+      "M_mu": -0.1346110779156256,
+      "M_r": -1.7923641436831088
+    }
+  ],
+  "largest_gradient_coordinate_errors": [
+    {
+      "case": "fast_low_noise",
+      "output": "expected_count",
+      "coordinate": "sigma",
+      "BP": 0.0024050224205687254,
+      "reference": 0.002405022388463462,
+      "absolute_error": 3.210526332633745e-11,
+      "scale": 1.0,
+      "scaled_error": 3.210526332633745e-11,
+      "relative_to_reference": 1.3349257570466565e-08
+    },
+    {
+      "case": "small_negative_noise",
+      "output": "expected_count",
+      "coordinate": "sigma",
+      "BP": -1.0410835182942468,
+      "reference": -1.041083518295628,
+      "absolute_error": 1.3811174426336947e-12,
+      "scale": 1.041083518295628,
+      "scaled_error": 1.3266154140013098e-12,
+      "relative_to_reference": 1.3266154140013098e-12
+    },
+    {
+      "case": "fast_low_noise",
+      "output": "event_rate",
+      "coordinate": "r",
+      "BP": -10.553679567154973,
+      "reference": -10.553679567164297,
+      "absolute_error": 9.324097050011915e-12,
+      "scale": 10.553679567164297,
+      "scaled_error": 8.834925289016746e-13,
+      "relative_to_reference": 8.834925289016746e-13
+    },
+    {
+      "case": "fast_low_noise",
+      "output": "event_rate",
+      "coordinate": "T",
+      "BP": -0.45566379872295215,
+      "reference": -0.45566379872273266,
+      "absolute_error": 2.1949109196839345e-13,
+      "scale": 1.0,
+      "scaled_error": 2.1949109196839345e-13,
+      "relative_to_reference": 4.816952599342916e-13
+    },
+    {
+      "case": "fast_low_noise",
+      "output": "event_rate",
+      "coordinate": "x",
+      "BP": -3.8342481695604533,
+      "reference": -3.8342481695597144,
+      "absolute_error": 7.389644451905042e-13,
+      "scale": 3.8342481695604533,
+      "scaled_error": 1.92727338584142e-13,
+      "relative_to_reference": 1.9272733858417913e-13
+    },
+    {
+      "case": "fast_low_noise",
+      "output": "expected_count",
+      "coordinate": "x",
+      "BP": -114.98230707508714,
+      "reference": -114.98230707507092,
+      "absolute_error": 1.6214585230045486e-11,
+      "scale": 114.98230707508714,
+      "scaled_error": 1.4101808915224533e-13,
+      "relative_to_reference": 1.4101808915226522e-13
+    },
+    {
+      "case": "fast_low_noise",
+      "output": "expected_count",
+      "coordinate": "mu",
+      "BP": -7.186243878291663,
+      "reference": -7.186243878292656,
+      "absolute_error": 9.9298347322474e-13,
+      "scale": 7.186243878292656,
+      "scaled_error": 1.3817837107146133e-13,
+      "relative_to_reference": 1.3817837107146133e-13
+    },
+    {
+      "case": "small_negative_noise",
+      "output": "expected_count",
+      "coordinate": "mu",
+      "BP": -1.501738333887995,
+      "reference": -1.5017383338880472,
+      "absolute_error": 5.218048215738236e-14,
+      "scale": 1.5017383338880472,
+      "scaled_error": 3.4746720503754786e-14,
+      "relative_to_reference": 3.4746720503754786e-14
+    },
+    {
+      "case": "small_negative_noise",
+      "output": "expected_count",
+      "coordinate": "x",
+      "BP": -22.986729823913677,
+      "reference": -22.98672982391314,
+      "absolute_error": 5.364597654988756e-13,
+      "scale": 22.986729823913677,
+      "scaled_error": 2.3337802706533008e-14,
+      "relative_to_reference": 2.3337802706533554e-14
+    },
+    {
+      "case": "fast_low_noise",
+      "output": "event_rate",
+      "coordinate": "sigma",
+      "BP": 2.1885335038254112,
+      "reference": 2.1885335038253637,
+      "absolute_error": 4.75175454539567e-14,
+      "scale": 2.1885335038254112,
+      "scaled_error": 2.1712048442895293e-14,
+      "relative_to_reference": 2.1712048442895763e-14
+    }
+  ],
+  "boundary_cases": [
+    {
+      "name": "boundary_zero_drift",
+      "readouts": {
+        "expected_count": {
+          "gradient_scaled_errors6": [
+            3.469446951953614e-18,
+            1.734723475976807e-18,
+            5.923102250204481e-16,
+            1.6792393559700062e-16,
+            0.0,
+            1.1102230246251565e-16
+          ],
+          "value_scaled_error": 2.220446049250313e-16,
+          "gauge_residual": 0.0,
+          "gauge_scaled_error": 0.0
+        },
+        "event_rate": {
+          "gradient_scaled_errors6": [
+            1.734723475976807e-18,
+            8.673617379884035e-19,
+            1.1102230246251565e-16,
+            1.1102230246251565e-16,
+            0.0,
+            2.0816681711721685e-17
+          ],
+          "value_scaled_error": 0.0,
+          "gauge_residual": 0.0,
+          "gauge_scaled_error": 0.0
+        },
+        "first_spike_probability": {
+          "gradient_scaled_errors6": [
+            0.0,
+            0.0,
+            1.1102230246251565e-16,
+            1.1102230246251565e-16,
+            0.0,
+            6.938893903907228e-17
+          ],
+          "value_scaled_error": 2.220446049250313e-16,
+          "gauge_residual": 0.0,
+          "gauge_scaled_error": 0.0
+        }
+      },
+      "wrapper_log_distance": 0.6931471805599454,
+      "reference_log_distance": 0.6931471805599454
+    },
+    {
+      "name": "boundary_negative_drift",
+      "readouts": {
+        "expected_count": {
+          "gradient_scaled_errors6": [
+            0.0,
+            0.0,
+            1.514320146743478e-16,
+            1.1102230246251565e-16,
+            0.0,
+            0.0
+          ],
+          "value_scaled_error": 1.6280343995349305e-16,
+          "gauge_residual": 0.0,
+          "gauge_scaled_error": 0.0
+        },
+        "event_rate": {
+          "gradient_scaled_errors6": [
+            6.938893903907228e-18,
+            3.469446951953614e-18,
+            1.1102230246251565e-16,
+            1.3877787807814457e-16,
+            2.7755575615628914e-16,
+            1.0755285551056204e-16
+          ],
+          "value_scaled_error": 0.0,
+          "gauge_residual": 0.0,
+          "gauge_scaled_error": 0.0
+        },
+        "first_spike_probability": {
+          "gradient_scaled_errors6": [
+            0.0,
+            0.0,
+            1.6653345369377348e-16,
+            1.8735013540549517e-16,
+            0.0,
+            5.551115123125783e-17
+          ],
+          "value_scaled_error": 1.1102230246251565e-16,
+          "gauge_residual": 0.0,
+          "gauge_scaled_error": 0.0
+        }
+      },
+      "wrapper_log_distance": 0.693147180559945,
+      "reference_log_distance": 0.693147180559945
+    },
+    {
+      "name": "boundary_positive_drift",
+      "readouts": {
+        "expected_count": {
+          "gradient_scaled_errors6": [
+            6.938893903907228e-18,
+            3.469446951953614e-18,
+            2.1101823758118e-16,
+            2.235276870202838e-16,
+            0.0,
+            2.7755575615628914e-17
+          ],
+          "value_scaled_error": 1.1102230246251565e-16,
+          "gauge_residual": 0.0,
+          "gauge_scaled_error": 0.0
+        },
+        "event_rate": {
+          "gradient_scaled_errors6": [
+            6.071532165918825e-18,
+            4.336808689942018e-18,
+            1.1102230246251565e-16,
+            0.0,
+            4.163336342344337e-17,
+            0.0
+          ],
+          "value_scaled_error": 0.0,
+          "gauge_residual": 0.0,
+          "gauge_scaled_error": 0.0
+        },
+        "first_spike_probability": {
+          "gradient_scaled_errors6": [
+            1.734723475976807e-18,
+            1.734723475976807e-18,
+            1.1102230246251565e-16,
+            1.1102230246251565e-16,
+            0.0,
+            3.469446951953614e-17
+          ],
+          "value_scaled_error": 0.0,
+          "gauge_residual": 0.0,
+          "gauge_scaled_error": 0.0
+        }
+      },
+      "wrapper_log_distance": 0.4054651081081646,
+      "reference_log_distance": 0.4054651081081646
+    }
+  ],
+  "saved_high_precision_comparisons": [
+    {
+      "name": "neutral",
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 0.0,
+        "first_spike_probability": 0.0
+      },
+      "stability_scaled": "2.00035601179816424838913073571617939811547179839491950183433735718682929672434922793185397424935343727441844771842258878E-80"
+    },
+    {
+      "name": "negative_drift",
+      "value_scaled_errors": {
+        "expected_count": 2.344593131876105e-16,
+        "event_rate": 0.0,
+        "first_spike_probability": 1.1102230246251565e-16
+      },
+      "stability_scaled": "2.19019387061278997189608530434659396886513514785508984221256176246458139283185101420813593845491613944286009361820512397E-80"
+    },
+    {
+      "name": "positive_drift",
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 2.7755575615628914e-17,
+        "first_spike_probability": 5.551115123125783e-17
+      },
+      "stability_scaled": "4.80499639143247801621629302321E-81"
+    },
+    {
+      "name": "fast_low_noise",
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 1.6735922462367355e-16,
+        "first_spike_probability": 0.0
+      },
+      "stability_scaled": "9.04121893085658830486441428815081060182914351127946291238956344218935645563982662187064921208386220178613808162281052270E-81"
+    },
+    {
+      "name": "rare_positive_escape",
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 0.0,
+        "first_spike_probability": 0.0
+      },
+      "stability_scaled": "1.15297921021718736963427931497E-303"
+    },
+    {
+      "name": "high_diffusion",
+      "value_scaled_errors": {
+        "expected_count": 0.0,
+        "event_rate": 2.1877841477143053e-16,
+        "first_spike_probability": 1.1102230246251565e-16
+      },
+      "stability_scaled": "1.13071678208649344976268047067239896737193573073530150869017777220224930286899562119129563160043403425126728885202001004E-80"
+    }
+  ],
+  "inverse_saved_value_replays": [
+    {
+      "name": "inverse_negative",
+      "known_mu": -0.7,
+      "selected_mu": -0.7000000000000002,
+      "mu_absolute_error": 2.220446049250313e-16,
+      "target": 2.2432102691409805,
+      "stored_count_scaled_error": 0.0,
+      "independent_count_scaled_error": 1.9797038911565029e-16,
+      "forward_evaluations": 55,
+      "middle_evaluations": 52,
+      "status": "stored_output_match",
+      "stored_bracket": [
+        -0.7000000000000011,
+        -0.6999999999999993
+      ],
+      "known_mu_in_stored_bracket": true,
+      "scope": "replay of stored decisions; no new evaluation or root enclosure"
+    },
+    {
+      "name": "inverse_neutral",
+      "known_mu": 0.0,
+      "selected_mu": -1.6653345369377348e-16,
+      "mu_absolute_error": 1.6653345369377348e-16,
+      "target": 1.071256910095103,
+      "stored_count_scaled_error": 0.0,
+      "independent_count_scaled_error": 0.0,
+      "forward_evaluations": 59,
+      "middle_evaluations": 56,
+      "status": "stored_output_match",
+      "stored_bracket": [
+        -2.220446049250313e-16,
+        -1.1102230246251565e-16
+      ],
+      "known_mu_in_stored_bracket": false,
+      "scope": "replay of stored decisions; no new evaluation or root enclosure"
+    },
+    {
+      "name": "inverse_positive",
+      "known_mu": 0.6,
+      "selected_mu": 0.6000000000000001,
+      "mu_absolute_error": 1.1102230246251565e-16,
+      "target": 0.4084950325661292,
+      "stored_count_scaled_error": 0.0,
+      "independent_count_scaled_error": 5.551115123125783e-17,
+      "forward_evaluations": 56,
+      "middle_evaluations": 53,
+      "status": "stored_output_match",
+      "stored_bracket": [
+        0.5999999999999996,
+        0.6000000000000005
+      ],
+      "known_mu_in_stored_bracket": true,
+      "scope": "replay of stored decisions; no new evaluation or root enclosure"
+    },
+    {
+      "name": "inverse_other_window",
+      "known_mu": -0.2,
+      "selected_mu": -0.20000000000000007,
+      "mu_absolute_error": 5.551115123125783e-17,
+      "target": 2.354082685695098,
+      "stored_count_scaled_error": 0.0,
+      "independent_count_scaled_error": 0.0,
+      "forward_evaluations": 58,
+      "middle_evaluations": 55,
+      "status": "stored_output_match",
+      "stored_bracket": [
+        -0.20000000000000018,
+        -0.19999999999999996
+      ],
+      "known_mu_in_stored_bracket": true,
+      "scope": "replay of stored decisions; no new evaluation or root enclosure"
+    }
+  ],
+  "execution_counts": {
+    "model_training_calls": 0,
+    "optimizer_updates": 0,
+    "checkpoint_reads": 0,
+    "training_sample_reads": 0,
+    "torch_renewal_calls": 278,
+    "torch_renewal_completed": 255,
+    "boundary_renewal_calls": 7,
+    "boundary_renewal_completed": 3,
+    "inverse_calls": 12,
+    "inverse_completed": 4,
+    "reference_renewal_calls": 31,
+    "reference_renewal_completed": 31,
+    "reference_first_passage_calls": 2015,
+    "reference_first_passage_completed": 2015,
+    "mpmath_values_calls": 12,
+    "mpmath_values_completed": 12,
+    "autograd_calls": 69,
+    "autograd_completed": 69,
+    "torch_log_ndtr_calls": 255,
+    "torch_log_ndtr_completed": 255
+  },
+  "inverse_total_forward_evaluations": 228,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "mpmath": "1.3.0",
+    "torch": "2.14.1+cpu",
+    "device": "cpu",
+    "dtype": "float64",
+    "torch_threads": 1
+  },
+  "cost": {
+    "wall_seconds_before_result_write": 5.165545433000034,
+    "cpu_seconds_before_result_write": 3.322506728,
+    "process_peak_RSS_bytes": 272875520,
+    "native_internal_kernels_and_scalar_operations_not_separately_instrumented": true
+  },
+  "cloud": {
+    "artifact_identities": [
+      {
+        "name": "environment.json",
+        "bytes": 513,
+        "sha256": "424c3f48ba12431db87c662ce4218c8632a820fec9b206002f090b849bbcbbec"
+      },
+      {
+        "name": "qualification.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "qualification.stdout.txt",
+        "bytes": 663,
+        "sha256": "9931da9d02373da36dcd0070df039c7473af1eb915ae54d581c16e78aa774e2d"
+      },
+      {
+        "name": "renewal.json",
+        "bytes": 170575,
+        "sha256": "2c1430ec188fdc507fd890de73da7ed9e37ee77e9b862916226970c578c007c2"
+      },
+      {
+        "name": "result_summary.json",
+        "bytes": 707,
+        "sha256": "9c8a513de05ad9339d17be6999c2df92a7d1211e2efcc51874830fe012523ffa"
+      },
+      {
+        "name": "source_manifest.json",
+        "bytes": 1468,
+        "sha256": "47b2f3937488b87cf2a4aaf394372f13a1a90d27708e305f15ae89a46ca7c026"
+      }
+    ],
+    "result_summary": {
+      "schema": "hepta.hcsn.renewal-boundary.cloud.v1",
+      "returncode": 0,
+      "timed_out": false,
+      "qualification_elapsed_seconds": 5.964290824000045,
+      "result_exists": true,
+      "stdout_sha256": "9931da9d02373da36dcd0070df039c7473af1eb915ae54d581c16e78aa774e2d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver_elapsed_seconds_before_summary_write": 6.003637706999939,
+      "archive_sha256": "c2961cac8c158067271e832d8865103c91953c7db60a88fbfc0052546deaa923",
+      "source_files": 9,
+      "scope": "One CPU numerical qualification with declared synthetic scalar inverse controls; no dataset, checkpoint, optimizer or architecture benchmark.",
+      "all_succeeded": true
+    },
+    "receipt_sha256": "0870013fd2c2c9f89dd1a8d78d83c846ff886b5dc3e421c90e94a0a52cd802a4",
+    "actual_submissions": 1,
+    "release": {
+      "phase": "released",
+      "owned_runtime": true,
+      "owned_kernel": true,
+      "release_submit_attempts": 1,
+      "updated_at": "2026-12-30T11:35:57.813508+00:00"
+    }
+  },
+  "all_review_assertions_passed": true,
+  "review_assertions": 698,
+  "review_failures": [],
+  "review_records": [
+    {
+      "name": "pinned_raw",
+      "passed": true
+    },
+    {
+      "name": "pinned_protocol",
+      "passed": true
+    },
+    {
+      "name": "embedded_protocol",
+      "passed": true
+    },
+    {
+      "name": "source:operator.py",
+      "passed": true
+    },
+    {
+      "name": "source:reference.py",
+      "passed": true
+    },
+    {
+      "name": "source:cases.py",
+      "passed": true
+    },
+    {
+      "name": "source:high_precision.py",
+      "passed": true
+    },
+    {
+      "name": "source:boundary_controls.py",
+      "passed": true
+    },
+    {
+      "name": "source:rejections.py",
+      "passed": true
+    },
+    {
+      "name": "source:qualify.py",
+      "passed": true
+    },
+    {
+      "name": "source:README.md",
+      "passed": true
+    },
+    {
+      "name": "source:PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "source_count",
+      "passed": true
+    },
+    {
+      "name": "568_records",
+      "passed": true
+    },
+    {
+      "name": "unique_records",
+      "passed": true
+    },
+    {
+      "name": "check_structure",
+      "passed": true
+    },
+    {
+      "name": "failure_consistency",
+      "passed": true
+    },
+    {
+      "name": "qualification_all_passed",
+      "passed": true
+    },
+    {
+      "name": "case_names",
+      "passed": true
+    },
+    {
+      "name": "neutral:input",
+      "passed": true
+    },
+    {
+      "name": "neutral:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "neutral:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "neutral:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "neutral:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "neutral:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "neutral:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "neutral:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "neutral:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "neutral:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "neutral:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "neutral:clocks",
+      "passed": true
+    },
+    {
+      "name": "neutral:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "neutral:probability_range",
+      "passed": true
+    },
+    {
+      "name": "neutral:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "neutral:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:input",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:clocks",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:probability_range",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:input",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:clocks",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:probability_range",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:input",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:clocks",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:probability_range",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:input",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:clocks",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:probability_range",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:input",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:clocks",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:probability_range",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:input",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:clocks",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:probability_range",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "rare_neutral:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "short_window:input",
+      "passed": true
+    },
+    {
+      "name": "short_window:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "short_window:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "short_window:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "short_window:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "short_window:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "short_window:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "short_window:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "short_window:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "short_window:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "short_window:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "short_window:clocks",
+      "passed": true
+    },
+    {
+      "name": "short_window:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "short_window:probability_range",
+      "passed": true
+    },
+    {
+      "name": "short_window:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "short_window:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:input",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:clocks",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:probability_range",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "one_possible_spike:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:input",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:clocks",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:probability_range",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_below:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:input",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:clocks",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:probability_range",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_exact:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:input",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:clocks",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:probability_range",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "refractory_seam_above:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:input",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:clocks",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:probability_range",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "max_terms_boundary:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:input",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:clocks",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:probability_range",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "long_refractory:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:input",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:clocks",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:probability_range",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "nearly_deterministic_drift:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:input",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:clocks",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:probability_range",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "positive_noisy_drift:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:input",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:clocks",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:probability_range",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "small_positive_noise:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:input",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:clocks",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:probability_range",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "small_negative_noise:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:input",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:clocks",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:probability_range",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_positive:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:input",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:expected_count:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:expected_count:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:event_rate:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:event_rate:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:first_spike_probability:gradient_length",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:first_spike_probability:saved_errors",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:term_arrays",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:clocks",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:inactive_terms",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:probability_range",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:count_flux_identities",
+      "passed": true
+    },
+    {
+      "name": "nondyadic_seam_negative:signs_and_first_r",
+      "passed": true
+    },
+    {
+      "name": "boundary_names",
+      "passed": true
+    },
+    {
+      "name": "boundary_99",
+      "passed": true
+    },
+    {
+      "name": "boundary_zero_drift:input",
+      "passed": true
+    },
+    {
+      "name": "boundary_zero_drift:expected_count:boundary_chain",
+      "passed": true
+    },
+    {
+      "name": "boundary_zero_drift:expected_count:saved_statistics",
+      "passed": true
+    },
+    {
+      "name": "boundary_zero_drift:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "boundary_zero_drift:event_rate:boundary_chain",
+      "passed": true
+    },
+    {
+      "name": "boundary_zero_drift:event_rate:saved_statistics",
+      "passed": true
+    },
+    {
+      "name": "boundary_zero_drift:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "boundary_zero_drift:first_spike_probability:boundary_chain",
+      "passed": true
+    },
+    {
+      "name": "boundary_zero_drift:first_spike_probability:saved_statistics",
+      "passed": true
+    },
+    {
+      "name": "boundary_zero_drift:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "boundary_negative_drift:input",
+      "passed": true
+    },
+    {
+      "name": "boundary_negative_drift:expected_count:boundary_chain",
+      "passed": true
+    },
+    {
+      "name": "boundary_negative_drift:expected_count:saved_statistics",
+      "passed": true
+    },
+    {
+      "name": "boundary_negative_drift:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "boundary_negative_drift:event_rate:boundary_chain",
+      "passed": true
+    },
+    {
+      "name": "boundary_negative_drift:event_rate:saved_statistics",
+      "passed": true
+    },
+    {
+      "name": "boundary_negative_drift:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "boundary_negative_drift:first_spike_probability:boundary_chain",
+      "passed": true
+    },
+    {
+      "name": "boundary_negative_drift:first_spike_probability:saved_statistics",
+      "passed": true
+    },
+    {
+      "name": "boundary_negative_drift:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "boundary_positive_drift:input",
+      "passed": true
+    },
+    {
+      "name": "boundary_positive_drift:expected_count:boundary_chain",
+      "passed": true
+    },
+    {
+      "name": "boundary_positive_drift:expected_count:saved_statistics",
+      "passed": true
+    },
+    {
+      "name": "boundary_positive_drift:expected_count:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "boundary_positive_drift:event_rate:boundary_chain",
+      "passed": true
+    },
+    {
+      "name": "boundary_positive_drift:event_rate:saved_statistics",
+      "passed": true
+    },
+    {
+      "name": "boundary_positive_drift:event_rate:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "boundary_positive_drift:first_spike_probability:boundary_chain",
+      "passed": true
+    },
+    {
+      "name": "boundary_positive_drift:first_spike_probability:saved_statistics",
+      "passed": true
+    },
+    {
+      "name": "boundary_positive_drift:first_spike_probability:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "boundary_counts",
+      "passed": true
+    },
+    {
+      "name": "precision_names",
+      "passed": true
+    },
+    {
+      "name": "neutral:precision_levels",
+      "passed": true
+    },
+    {
+      "name": "neutral:precision_statistics",
+      "passed": true
+    },
+    {
+      "name": "neutral:precision_thresholds",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:precision_levels",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:precision_statistics",
+      "passed": true
+    },
+    {
+      "name": "negative_drift:precision_thresholds",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:precision_levels",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:precision_statistics",
+      "passed": true
+    },
+    {
+      "name": "positive_drift:precision_thresholds",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:precision_levels",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:precision_statistics",
+      "passed": true
+    },
+    {
+      "name": "fast_low_noise:precision_thresholds",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:precision_levels",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:precision_statistics",
+      "passed": true
+    },
+    {
+      "name": "rare_positive_escape:precision_thresholds",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:precision_levels",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:precision_statistics",
+      "passed": true
+    },
+    {
+      "name": "high_diffusion:precision_thresholds",
+      "passed": true
+    },
+    {
+      "name": "inverse_names",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:input",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:forward_count",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:target",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:endpoints",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:range",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:0",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:1",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:2",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:3",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:4",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:5",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:6",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:7",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:8",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:9",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:10",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:11",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:12",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:13",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:14",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:15",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:16",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:17",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:18",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:19",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:20",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:21",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:22",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:23",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:24",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:25",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:26",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:27",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:28",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:29",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:30",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:31",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:32",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:33",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:34",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:35",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:36",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:37",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:38",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:39",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:40",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:41",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:42",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:43",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:44",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:45",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:46",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:47",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:48",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:49",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:50",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:midpoint:51",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:stop_at_match",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:trace_result",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:last_evaluation",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:residual",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:no_backward_optimizer",
+      "passed": true
+    },
+    {
+      "name": "inverse_negative:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:input",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:forward_count",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:target",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:endpoints",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:range",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:0",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:1",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:2",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:3",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:4",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:5",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:6",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:7",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:8",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:9",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:10",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:11",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:12",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:13",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:14",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:15",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:16",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:17",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:18",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:19",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:20",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:21",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:22",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:23",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:24",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:25",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:26",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:27",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:28",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:29",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:30",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:31",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:32",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:33",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:34",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:35",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:36",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:37",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:38",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:39",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:40",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:41",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:42",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:43",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:44",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:45",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:46",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:47",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:48",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:49",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:50",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:51",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:52",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:53",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:54",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:midpoint:55",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:stop_at_match",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:trace_result",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:last_evaluation",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:residual",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:no_backward_optimizer",
+      "passed": true
+    },
+    {
+      "name": "inverse_neutral:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:input",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:forward_count",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:target",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:endpoints",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:range",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:0",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:1",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:2",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:3",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:4",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:5",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:6",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:7",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:8",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:9",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:10",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:11",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:12",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:13",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:14",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:15",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:16",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:17",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:18",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:19",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:20",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:21",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:22",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:23",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:24",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:25",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:26",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:27",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:28",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:29",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:30",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:31",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:32",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:33",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:34",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:35",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:36",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:37",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:38",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:39",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:40",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:41",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:42",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:43",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:44",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:45",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:46",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:47",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:48",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:49",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:50",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:51",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:midpoint:52",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:stop_at_match",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:trace_result",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:last_evaluation",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:residual",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:no_backward_optimizer",
+      "passed": true
+    },
+    {
+      "name": "inverse_positive:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:input",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:forward_count",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:target",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:endpoints",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:range",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:0",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:1",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:2",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:3",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:4",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:5",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:6",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:7",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:8",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:9",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:10",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:11",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:12",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:13",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:14",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:15",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:16",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:17",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:18",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:19",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:20",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:21",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:22",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:23",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:24",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:25",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:26",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:27",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:28",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:29",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:30",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:31",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:32",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:33",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:34",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:35",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:36",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:37",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:38",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:39",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:40",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:41",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:42",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:43",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:44",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:45",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:46",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:47",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:48",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:49",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:50",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:51",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:52",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:53",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:midpoint:54",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:stop_at_match",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:trace_result",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:last_evaluation",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:residual",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:no_backward_optimizer",
+      "passed": true
+    },
+    {
+      "name": "inverse_other_window:frozen_thresholds",
+      "passed": true
+    },
+    {
+      "name": "main_rejections",
+      "passed": true
+    },
+    {
+      "name": "boundary_rejections",
+      "passed": true
+    },
+    {
+      "name": "33_rejections",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:autograd_calls",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:autograd_completed",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:boundary_renewal_calls",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:boundary_renewal_completed",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:reference_renewal_calls",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:reference_renewal_completed",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:reference_first_passage_calls",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:reference_first_passage_completed",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:mpmath_values_calls",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:mpmath_values_completed",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:inverse_calls",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:inverse_completed",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:model_training_calls",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:optimizer_updates",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:checkpoint_reads",
+      "passed": true
+    },
+    {
+      "name": "actual_entry:training_sample_reads",
+      "passed": true
+    },
+    {
+      "name": "forward_cost",
+      "passed": true
+    },
+    {
+      "name": "normal_tail_cost",
+      "passed": true
+    },
+    {
+      "name": "preflight_actual_versions",
+      "passed": true
+    },
+    {
+      "name": "cpu_float64_one_thread",
+      "passed": true
+    },
+    {
+      "name": "artifact:environment.json",
+      "passed": true
+    },
+    {
+      "name": "artifact:qualification.stderr.txt",
+      "passed": true
+    },
+    {
+      "name": "artifact:qualification.stdout.txt",
+      "passed": true
+    },
+    {
+      "name": "artifact:renewal.json",
+      "passed": true
+    },
+    {
+      "name": "artifact:result_summary.json",
+      "passed": true
+    },
+    {
+      "name": "artifact:source_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "six_outputs",
+      "passed": true
+    },
+    {
+      "name": "cloud_source_set",
+      "passed": true
+    },
+    {
+      "name": "cloud_source:operator.py",
+      "passed": true
+    },
+    {
+      "name": "cloud_source:reference.py",
+      "passed": true
+    },
+    {
+      "name": "cloud_source:cases.py",
+      "passed": true
+    },
+    {
+      "name": "cloud_source:high_precision.py",
+      "passed": true
+    },
+    {
+      "name": "cloud_source:boundary_controls.py",
+      "passed": true
+    },
+    {
+      "name": "cloud_source:rejections.py",
+      "passed": true
+    },
+    {
+      "name": "cloud_source:qualify.py",
+      "passed": true
+    },
+    {
+      "name": "cloud_source:README.md",
+      "passed": true
+    },
+    {
+      "name": "cloud_source:PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "single_submission",
+      "passed": true
+    },
+    {
+      "name": "resource_release",
+      "passed": true
+    },
+    {
+      "name": "nested_wall_ranges",
+      "passed": true
+    },
+    {
+      "name": "stdout_result_match",
+      "passed": true
+    },
+    {
+      "name": "summary_stream_hashes",
+      "passed": true
+    },
+    {
+      "name": "raw_unchanged",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "hepta.hcsn.theta-clock-parameter-field-review.v1",
+  "status": "passed_after_explicit_scope_correction",
+  "source": {
+    "file": "THETA_CLOCK_PARAMETER_FIELD_EDIT.zh.md",
+    "bytes": 33052,
+    "lines": 628,
+    "sha256": "b7caa666a06354b2a283f11fb81a345a9861fe28fce2628026b6ea9f61d1f2b3",
+    "sections": 14,
+    "numbered_equations": 42
+  },
+  "baseline_reviewed": {
+    "sha256": "bfa0f69c4a4c4fdb75aa06d22266b87c64b55779f3674dca26879a924b7cd13c",
+    "bytes": 32001,
+    "lines": 624,
+    "full_text_reviewed": true
+  },
+  "revision_review": {
+    "exact_text_diff_reviewed": true,
+    "formula_text_unchanged": true,
+    "changes": [
+      "Section 6 common-version/almost-sure score identity clarification",
+      "Section 12 same-F_S payoff/derivative measurability and full-H alternative; transition sentence adjusted"
+    ]
+  },
+  "review_document": {
+    "file": "THETA_CLOCK_PARAMETER_FIELD_EDIT_REVIEW.zh.md",
+    "bytes": 9032,
+    "sha256": "81449c6e9bff934a904d5c045ef3155add02fc824bde931b3617522fcd3a0b09"
+  },
+  "mandatory_findings_final": [],
+  "resolved_findings": [
+    {
+      "id": "stopped_payoff_measurability",
+      "classification": "necessary_scope_condition",
+      "status": "resolved",
+      "location": "Section 12 / equations 41-42",
+      "required_condition": "Y_theta, D Y_theta and D2 Y_theta belong to the same F_S; future-reading payoffs require the full covering-H score, Gram and density.",
+      "paper_counterexample": {
+        "model": "dX=theta*dt+dW; H=2; S=1; a=1",
+        "payoff": "sin(X_2)",
+        "true_derivative_at_zero": "2*exp(-1)",
+        "incorrect_stopped_score_value": "exp(-1)",
+        "method": "Hand derivation only; no numerical execution"
+      }
+    },
+    {
+      "id": "stochastic_integral_versions",
+      "classification": "precision_clarification",
+      "status": "resolved",
+      "location": "Section 6",
+      "resolution": "Common continuous versions and equivalent-law algebra give almost-sure/indistinguishable score identities; ordinary Gram substitution remains pathwise on the stated domain."
+    }
+  ],
+  "mathematical_review_dimensions": [
+    {
+      "id": "inverse_stopping_times",
+      "location": "Equations 5-8",
+      "status": "satisfied_under_stated_assumptions",
+      "basis": "Strict positive bounded predictable clock; inverse derivative almost everywhere; required physical horizon covers deterministic operational window."
+    },
+    {
+      "id": "brownian_and_coefficients",
+      "location": "Equations 7-13",
+      "status": "satisfied_under_stated_assumptions",
+      "basis": "Joint bracket is tau*I; drift b/a, diffusion Sigma/sqrt(a), one common scalar clock, and no spatial Ito correction."
+    },
+    {
+      "id": "augmented_history_and_law",
+      "location": "Sections 5-6",
+      "status": "satisfied_under_stated_assumptions",
+      "basis": "Retain Y, physical clock C and necessary history. Law transfer uses fixed path reconstruction, not a new unproved constant-matrix theorem for the degenerate augmented diffusion."
+    },
+    {
+      "id": "score_full_gram_identity",
+      "location": "Equations 13-17",
+      "status": "satisfied_under_stated_assumptions",
+      "basis": "Whitened direction Xi*delta/sqrt(a); full Gram and cross terms preserved under d_tau=a*dt. Score identity uses common almost-sure versions."
+    },
+    {
+      "id": "bounded_stop_density",
+      "location": "Equations 17, 22-25",
+      "status": "satisfied_under_stated_assumptions",
+      "basis": "Terminal density conditioned on F_S is stopped density. Bounded common stopping rule and deterministic energy bound support Novikov and C2 differentiation."
+    },
+    {
+      "id": "endpoint_and_objective_contracts",
+      "location": "Sections 7-8",
+      "status": "satisfied_under_stated_assumptions",
+      "basis": "Fixed physical T preserves the same objective at random operational A_T. Fixed operational tau_* is a distinct stopped objective with H=tau_*/a_min."
+    },
+    {
+      "id": "joint_ndu_constants",
+      "location": "Equations 25-33",
+      "status": "satisfied_under_stated_assumptions",
+      "basis": "Random-Q mean and whole-network pair bounds retain BF_joint and BU_joint. Positive U lower bound uses kappa+epsilon; actual increment residual remains."
+    },
+    {
+      "id": "physical_refractory_and_events",
+      "location": "Equations 34-38",
+      "status": "satisfied_under_stated_assumptions",
+      "basis": "Physical age evolves at 1/a operational speed. Ceil count bound requires a strictly positive first event and globally r-separated counted stream; random clock is not replaced by its average."
+    },
+    {
+      "id": "parameter_dependent_clock_singularity",
+      "location": "Equations 39-40",
+      "status": "satisfied_under_stated_assumptions",
+      "basis": "Distinct constant clocks give distinct deterministic quadratic variation on a fixed operational continuous-path window, proving mutual singularity of those full-path laws."
+    },
+    {
+      "id": "parameter_payoff_derivatives",
+      "location": "Equations 41-42",
+      "status": "satisfied_under_stated_assumptions",
+      "basis": "Explicit first/second payoff derivatives and cross terms are correct after requiring the payoff and derivatives to be measurable in the same F_S."
+    }
+  ],
+  "reference_identities": [
+    {
+      "file": "NDU_JOINT_PARAMETER_FIELD_EDIT.zh.md",
+      "bytes": 20014,
+      "sha256": "2c74fca409f01dd55f3592db691b4b277f2adba01b5f03d9aecb956fbcb9f1d6"
+    },
+    {
+      "file": "THETA_PFT_REVIEW.zh.md",
+      "bytes": 14593,
+      "sha256": "608f022f96a360e08ddf100ef99519c89bef3569cbe5be3049778dd0c2d7e4ed"
+    },
+    {
+      "file": "THETA_LATEST_INCREMENT.zh.md",
+      "bytes": 9441,
+      "sha256": "b9195576fc8ab6c7c667e24a9361ae89616fd2f6079944069ec3b60375e13373"
+    }
+  ],
+  "reference_content_scope": {
+    "NDU_JOINT_PARAMETER_FIELD_EDIT.zh.md": "Joint canonical-law, predictable-field, energy and NDU contracts reviewed",
+    "THETA_PFT_REVIEW.zh.md": "Identity and section 2.2 clock convention reviewed",
+    "THETA_LATEST_INCREMENT.zh.md": "Identity only in this review; no upstream repository re-audit"
+  },
+  "remaining_scope_limits": [
+    "No zero-lower-bound or jumping-clock extension",
+    "No theorem for distinct asynchronous clocks for correlated cells",
+    "No general pure-drift law comparison when clock itself is edited",
+    "No implemented joint gradient evaluator, inverse-clock numerical enclosure or full HIA clock execution",
+    "No checkpoint payoff binding, training advantage or generalization result"
+  ],
+  "execution": {
+    "scientific_imports": 0,
+    "scientific_evaluations": 0,
+    "sampled_paths": 0,
+    "model_forwards": 0,
+    "qualifications": 0,
+    "training": 0,
+    "native_calls": 0,
+    "remote_calls": 0,
+    "source_files_modified_by_reviewer": []
+  },
+  "publication_scope": "Two review files only; final source remains author-owned and frozen. Mathematical review is not a numerical qualification."
+}

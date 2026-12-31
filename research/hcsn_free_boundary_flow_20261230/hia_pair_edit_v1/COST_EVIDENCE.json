@@ -1,0 +1,93 @@
+{
+  "cost_fields": {
+    "adoption_wall_ns": null,
+    "context": {
+      "id": "ctx-fe15e5ec8b154daa9a9559697d91fc81",
+      "sha256": "0723fb63af3d4154d6941daec52ce74e5448e546a7cad90864b649e4241421e0"
+    },
+    "context_tool_wall_ns_before_evaluation": "3164132684",
+    "entries_truncated": false,
+    "evaluation_wall_ns_through_report": "1660413075",
+    "external_cost_source": "caller-supplied report, independently unmeasured",
+    "external_costs": {
+      "discovery_wall_ns": null,
+      "model_tokens": null,
+      "model_wall_ns": null
+    },
+    "external_costs_complete": false,
+    "failed_attempts_retained": true,
+    "full_search_cost_complete": false,
+    "future_execution_count": "0",
+    "native_child_wall_ns": "444975426",
+    "net_optimization_benefit_proved": false,
+    "schema": "hepta.hia.agent.cost-ledger.v1",
+    "scope": "observed request prefix; unscoped calls cannot be uniquely attributed and adoption/future/model cost may be unknown"
+  },
+  "entries": [
+    {
+      "context_id": "ctx-fe15e5ec8b154daa9a9559697d91fc81",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-61a7506752e58bc473af1fd6d219936868b3cd925dac89513c3fc275d00e7b86",
+      "sequence": 9424,
+      "status": "completed",
+      "tool": "hia_candidate",
+      "wall_ns": "698154165"
+    },
+    {
+      "context_id": "ctx-fe15e5ec8b154daa9a9559697d91fc81",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-41882a8492ede1ed4a24a1ca0a52bfabff7775212ee16c155aaa708b90922806",
+      "sequence": 9427,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "702268347"
+    },
+    {
+      "context_id": "ctx-fe15e5ec8b154daa9a9559697d91fc81",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-a596c43e0c1412c1018d9ccb8b64885b3ae84056fc195ddee8c1bd1335582d3c",
+      "sequence": 9428,
+      "status": "completed",
+      "tool": "hia_emit",
+      "wall_ns": "872691517"
+    },
+    {
+      "context_id": "ctx-fe15e5ec8b154daa9a9559697d91fc81",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-e4edd6b398430097998ab8b92ba96d58561ebc7a7ed735b8063e34bb5bfd5230",
+      "sequence": 9429,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "891018655"
+    }
+  ],
+  "excluded_entry_count": 7552,
+  "full_raw_ledger_read_and_hash_verified": true,
+  "known_context_pre_and_evaluation_wall_ns": "4824545759",
+  "known_context_sum_is_end_to_end_total": false,
+  "omitted": "all entries from other contexts or with no context; their costs are not attributed to this task",
+  "projection_of": {
+    "id": "a-5d338f6da1cf47bc81d2aa79d3034bec",
+    "sha256": "56b207bff50f1429546acf6461090cad4f74f6b901900bcc9eda33c7cd8a7695",
+    "uri": "hia://artifacts/e29a7da93df64b3993ec5047702e52d8"
+  },
+  "published_context_entries_count": 4,
+  "raw_entries_count": 7556,
+  "raw_receipt_alias": "HIA_PAIR_EDIT_PRIVATE/COST_LEDGER.json",
+  "raw_receipt_bytes": 1675576,
+  "raw_receipt_sha256": "56b207bff50f1429546acf6461090cad4f74f6b901900bcc9eda33c7cd8a7695",
+  "retrieval_and_publication_postprocessing_included": false,
+  "schema": "hepta.hcsn.hia-pair-cost-evidence.v1"
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.hcsn.boxed-ndu-weight-program.execution-plan.v1",
+  "stage": "frozen source and bounded provider plan; no scientific execution yet",
+  "protocol_sha256": "16bc0e0700f953050eb84a45adec1ff8d2fe91b6f053c1577fb006ab7c81e869",
+  "source_files": 12,
+  "task_bytes": 132327,
+  "task_sha256": "55cf804ce94cad17b37d7eccf53af39700f1e04bbc356e5ad20efea0516ce1ec",
+  "archive_sha256": "bf97615bea208e868acd908ae149b19e20e92d67eb38ad3fd122a8565966a37d",
+  "source_publication_required_before_science": true,
+  "publication_parent": "ca663ac4129664ca461af0fa2b94c23b9578dce0",
+  "provider_preference": [
+    "hepta-runtime colab cpu",
+    "hepta-runtime kaggle cpu",
+    "hepta-runtime configured rog cpu operator"
+  ],
+  "request_ids": {
+    "colab": "hcsn-fbd3-boxed-ndu-weight-20261230-v1",
+    "kaggle": "hcsn-fbd3-boxed-ndu-weight-kaggle-20261230-v1",
+    "rog_process_key": "hcsn-fbd3-boxed-ndu-weight-rog-20261230-v1"
+  },
+  "cloud_profile": "public-ml-600s-work1g-art32m-v1",
+  "artifacts": [
+    "boxed_ndu_weight.json",
+    "source_manifest.json",
+    "environment.json",
+    "result_summary.json",
+    "qualification.stdout.txt",
+    "qualification.stderr.txt"
+  ],
+  "resource_limits": {
+    "child_timeout_seconds": 300,
+    "driver_timeout_seconds": 600,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 10,
+    "source_budget_bytes": 262144,
+    "artifact_member_limit_bytes": 512000
+  },
+  "fallback_contract": [
+    "Keep the same published source and protocol, points, target order and thresholds.",
+    "Inspect an uncertain request using the same request ID; do not duplicate its scientific submission.",
+    "Fallback requires observed infrastructure failure before kernel submission or authoritative evidence no scientific task started.",
+    "Retain failed or partial scientific results; a numerical failure is not an infrastructure retry authorization.",
+    "Record provider selection, submission counts, durable process state, actual imported environment and complete output hashes.",
+    "An unconfirmed allocation release remains unconfirmed."
+  ],
+  "scientific_runs_planned": 1,
+  "acceptance_count_not_preassigned": true,
+  "expected_check_count": "291+5*A for the complete normal path; A is observed accepted proposals",
+  "scope": "Two b=0 bases, original eight count targets and four synthetic Y=N/8 NDU F targets. Full-box nominal energy solutions, actual Q32 finite-response and positive-gain bounds, and synthetic native writes followed by rollback. No base-oracle replay, new nonzero-b forward, quadrature, BP/GD, real-checkpoint access or architecture comparison."
+}

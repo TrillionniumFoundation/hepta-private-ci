@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.wsp.speech-execution.v1",
+  "observed_utc": "2026-12-30 09:12:31 UTC",
+  "runtime": "HeptaRuntime configured ROG operator host",
+  "device": "CPU",
+  "staging": {
+    "job_id": "1a2c6352cef-49c7-1fcba",
+    "state": "succeeded",
+    "exit_code": 0,
+    "files": [
+      {
+        "name": "runner.py",
+        "sha256": "78b8b4df185d36c9b7972cd69befaca5809c6ed3487bfeb9cbb586d083312fd1",
+        "bytes": 35373
+      },
+      {
+        "name": "PROTOCOL.json",
+        "sha256": "d8e3c5002c889a2c29373edc47b57c5140a3ebba9049f33cd9c0d3347c80cb40",
+        "bytes": 2357
+      },
+      {
+        "name": "README.md",
+        "sha256": "03bc8856f081b3ec60ebb0110b850c5e11457fd96bde1636af4ca647eadfef13",
+        "bytes": 5544
+      },
+      {
+        "name": "WSP_SPEECH_EDIT_PROTOCOL.zh.md",
+        "sha256": "45d680fb649544ca866d704440e2ad99f19f3a292394f7a11a90348e4aef9aa7",
+        "bytes": 15396
+      }
+    ]
+  },
+  "execution": {
+    "job_id": "1a2c635cafa-49c7-1fce1",
+    "created_unix_ms": 1798621743866,
+    "idempotency_key": "hcsn-fbd3-wsp-speech-v1-fit-78b8b4df",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "owned_job": true,
+    "execution_launch_count": 1
+  },
+  "protocol_published_before_fitting": {
+    "commit": "20d42f8a5346de730c004e6a47c4237538e76e10",
+    "sha256": "45d680fb649544ca866d704440e2ad99f19f3a292394f7a11a90348e4aef9aa7"
+  },
+  "result": {
+    "file": "WSP_SPEECH_RESULTS.v1.json",
+    "bytes": 476436,
+    "sha256": "c86a33dd51547e8402a0121466c82b767636e784980d8e2f5b5776b1a8e00d2f",
+    "transfer_chunks": 8,
+    "immutable_version_pinned": true,
+    "assembled_sha256_verified": true
+  },
+  "write_receipt": {
+    "file": "WSP_SPEECH_RESULTS.v1.json.write.json",
+    "bytes": 262,
+    "sha256": "b030fa89ce6c11ab49a9223fe537c2bb3a5ac945c2d7d449b2902f0638cef21c"
+  },
+  "independent_result_checks": {
+    "independent_raw_checks": 24,
+    "all_passed": true,
+    "parent_replay": {
+      "test": {
+        "MSE_maxabs": 0,
+        "Z_maxabs": 0,
+        "prediction_maxabs": 0,
+        "rhs_abs": 0,
+        "value_abs": 0
+      },
+      "train": {
+        "MSE_maxabs": 0,
+        "Z_maxabs": 0,
+        "prediction_maxabs": 0,
+        "rhs_abs": 0,
+        "value_abs": 0
+      },
+      "val": {
+        "MSE_maxabs": 0,
+        "Z_maxabs": 0,
+        "prediction_maxabs": 0,
+        "rhs_abs": 0,
+        "value_abs": 0
+      }
+    },
+    "status": "COMPLETED",
+    "training_choice_locked": true,
+    "grid_no_rejections": {
+      "ridge": true,
+      "gd": true
+    },
+    "actual_F_count": 254,
+    "zero_train_to_validation_MSE_ratio": 16.08362920123254,
+    "zero_train_to_test_MSE_ratio": 30.307459543200554,
+    "training_phase_GD_to_ridge_ratio": 6.589486502942692
+  },
+  "private_tensor_alias": "WSP_SPEECH_V1_CANDIDATES",
+  "production_checkpoint_written": false,
+  "scope": "Actual fixed-feature supervised fitting and comparison. Complete-model candidate reload and replay are separately recorded. Development results did not select parameters or methods."
+}

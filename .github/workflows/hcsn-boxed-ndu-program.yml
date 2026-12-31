@@ -1,0 +1,348 @@
+# Optional qualification. Existing required CI and Architecture checks remain in force.
+name: HCSN boxed count and NDU program
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/hcsn-boxed-ndu-program.yml"
+      - "tools/hcsn/boxed_ndu_weight_program_20261230/**"
+      - "tools/hcsn/drift_weight_program_20261230/interval.py"
+      - "tools/hcsn/drift_weight_program_20261230/native.py"
+      - "research/hcsn_free_boundary_flow_20261230/CONTINUOUS_DRIFT_WEIGHT_PROGRAMMING.zh.md"
+      - "research/hcsn_free_boundary_flow_20261230/NDU_CONTINUOUS_DRIFT_EDIT.zh.md"
+      - "research/hcsn_free_boundary_flow_20261230/BOX_CONSTRAINED_DRIFT_EDIT.zh.md"
+      - "research/hcsn_free_boundary_flow_20261230/cloud/colab_drift_weight/drift_weight.json"
+      - "research/hcsn_free_boundary_flow_20261230/cloud/build_boxed_ndu_bundle.py"
+      - "research/hcsn_free_boundary_flow_20261230/hia_pair_edit_v1/pair_edit.so.base64"
+      - "research/hcsn_free_boundary_flow_20261230/hia_pair_edit_v1/BUILD_EVIDENCE.json"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/hcsn-boxed-ndu-program.yml"
+      - "tools/hcsn/boxed_ndu_weight_program_20261230/**"
+      - "tools/hcsn/drift_weight_program_20261230/interval.py"
+      - "tools/hcsn/drift_weight_program_20261230/native.py"
+      - "research/hcsn_free_boundary_flow_20261230/CONTINUOUS_DRIFT_WEIGHT_PROGRAMMING.zh.md"
+      - "research/hcsn_free_boundary_flow_20261230/NDU_CONTINUOUS_DRIFT_EDIT.zh.md"
+      - "research/hcsn_free_boundary_flow_20261230/BOX_CONSTRAINED_DRIFT_EDIT.zh.md"
+      - "research/hcsn_free_boundary_flow_20261230/cloud/colab_drift_weight/drift_weight.json"
+      - "research/hcsn_free_boundary_flow_20261230/cloud/build_boxed_ndu_bundle.py"
+      - "research/hcsn_free_boundary_flow_20261230/hia_pair_edit_v1/pair_edit.so.base64"
+      - "research/hcsn_free_boundary_flow_20261230/hia_pair_edit_v1/BUILD_EVIDENCE.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hcsn-boxed-ndu-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    name: Boxed responses, synthetic NDU gain and native rollback
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Initialize result directory
+        run: |
+          set -euo pipefail
+          HCSN_BOXED_NDU_RESULTS="$RUNNER_TEMP/hcsn-boxed-ndu-results"
+          mkdir -p "$HCSN_BOXED_NDU_RESULTS"
+          printf 'HCSN_BOXED_NDU_RESULTS=%s\n' "$HCSN_BOXED_NDU_RESULTS" >> "$GITHUB_ENV"
+
+      - name: Checkout exact candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/boxed_ndu_weight_program_20261230
+            tools/hcsn/drift_weight_program_20261230
+            research/hcsn_free_boundary_flow_20261230
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Bind frozen protocol and all inputs before imports
+        id: bind
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > "$HCSN_BOXED_NDU_RESULTS/tested-sha.txt"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          python - <<'PY' 2>&1 | tee "$HCSN_BOXED_NDU_RESULTS/source-binding.log"
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          output = Path(os.environ["HCSN_BOXED_NDU_RESULTS"])
+          root = Path.cwd().resolve()
+          manifest = {}
+          binding = {"all_bound": False, "scope": "Local frozen-byte identity; remote publication is an operational prerequisite."}
+          try:
+              path = Path("tools/hcsn/boxed_ndu_weight_program_20261230/PROTOCOL.json")
+              raw = path.read_bytes()
+              digest = hashlib.sha256(raw).hexdigest()
+              manifest[str(path)] = {"bytes": len(raw), "sha256": digest}
+              assert digest == "16bc0e0700f953050eb84a45adec1ff8d2fe91b6f053c1577fb006ab7c81e869"
+              protocol = json.loads(raw)
+              assert protocol["frozen"] is True
+              assert protocol["schema"] == "hepta.hcsn.boxed-ndu-weight-protocol.v1"
+              assert len(protocol["source_sha256"]) == protocol["expected_bound_inputs_excluding_protocol"] == 11
+              assert set(protocol["source_sha256"]) == set(protocol["expected_source_paths"])
+              assert protocol["base_result"] == {
+                  "path": "research/hcsn_free_boundary_flow_20261230/cloud/colab_drift_weight/drift_weight.json",
+                  "sha256": "2ad37c5dd93cb7ca0f72f87280f3ca1840a4041339cbffdc72d481a98626f057"}
+              for relative, expected in sorted(protocol["source_sha256"].items()):
+                  source = Path(relative)
+                  assert not source.is_absolute() and ".." not in source.parts
+                  source = (root / source).resolve()
+                  assert source.is_relative_to(root)
+                  data = source.read_bytes()
+                  observed = hashlib.sha256(data).hexdigest()
+                  manifest[relative] = {"bytes": len(data), "sha256": observed}
+                  assert observed == expected, relative
+              binding["all_bound"] = True
+          except Exception as error:
+              binding["error"] = {"type": type(error).__name__, "message": str(error)}
+              raise
+          finally:
+              for name, value in (("source_manifest.json", manifest), ("source-binding.json", binding)):
+                  with (output / name).open("x") as handle:
+                      json.dump(value, handle, indent=2)
+                      handle.write("\n")
+          PY
+
+      - name: Record standard-library environment without installing packages
+        id: preflight
+        run: |
+          set -euo pipefail
+          python - <<'PY' 2>&1 | tee "$HCSN_BOXED_NDU_RESULTS/environment-preflight.log"
+          import json
+          import os
+          import platform
+          import struct
+          import sys
+          from pathlib import Path
+          metadata = {"python": platform.python_version(), "python_full": sys.version,
+              "platform": platform.platform(), "system": platform.system(),
+              "machine": platform.machine(), "byteorder": sys.byteorder,
+              "pointer_bytes": struct.calcsize("P"), "size_t_bytes": struct.calcsize("N"),
+              "dependency_installation_performed": False,
+              "environment_variable_threads": {key: os.environ[key] for key in
+                  ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS")},
+              "forbidden_modules_loaded": [key for key in ("numpy", "scipy", "mpmath", "torch") if key in sys.modules]}
+          with (Path(os.environ["HCSN_BOXED_NDU_RESULTS"]) / "environment-preflight.json").open("x") as handle:
+              json.dump(metadata, handle, indent=2)
+              handle.write("\n")
+          assert metadata["system"] == "Linux" and metadata["machine"] == "x86_64"
+          assert metadata["byteorder"] == "little" and metadata["pointer_bytes"] == metadata["size_t_bytes"] == 8
+          assert set(metadata["environment_variable_threads"].values()) == {"1"}
+          assert metadata["forbidden_modules_loaded"] == []
+          PY
+
+      - name: Qualify boxed responses and native rollback
+        id: qualification
+        run: |
+          set -euo pipefail
+          set +e
+          timeout --kill-after=15s 300s python -B -m tools.hcsn.boxed_ndu_weight_program_20261230.qualify \
+            --output "$HCSN_BOXED_NDU_RESULTS/boxed_ndu_weight.json" \
+            2>&1 | tee "$HCSN_BOXED_NDU_RESULTS/qualification.log"
+          HCSN_BOXED_PIPE_STATUS=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${HCSN_BOXED_PIPE_STATUS[0]}" > "$HCSN_BOXED_NDU_RESULTS/qualification-exit-code.txt"
+          printf '%s\n' "${HCSN_BOXED_PIPE_STATUS[1]}" > "$HCSN_BOXED_NDU_RESULTS/log-exit-code.txt"
+          test "${HCSN_BOXED_PIPE_STATUS[1]}" -eq 0
+          exit "${HCSN_BOXED_PIPE_STATUS[0]}"
+
+      - name: Validate saved results and observed acceptance
+        if: ${{ !cancelled() && steps.bind.outcome == 'success' && steps.preflight.outcome == 'success' && steps.qualification.outcome != 'skipped' }}
+        run: |
+          set -euo pipefail
+          python - <<'PY' 2>&1 | tee "$HCSN_BOXED_NDU_RESULTS/result-validation.log"
+          from fractions import Fraction
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import traceback
+          output = Path(os.environ["HCSN_BOXED_NDU_RESULTS"])
+          protocol_sha = "16bc0e0700f953050eb84a45adec1ff8d2fe91b6f053c1577fb006ab7c81e869"
+          review = {"schema": "hepta.hcsn.boxed-ndu-ci-result-check.v1", "all_valid": False,
+                    "scope": "Saved-result structure, identities, counts and observed byte transitions; no new model or native call."}
+          def ratio(value):
+              assert type(value) is dict and set(value) == {"numerator", "denominator"}
+              assert all(type(part) is str for part in value.values())
+              number = Fraction(int(value["numerator"]), int(value["denominator"]))
+              assert str(number.numerator) == value["numerator"] and str(number.denominator) == value["denominator"]
+              return number
+          def words(payload):
+              return [str(int.from_bytes(payload[i:i+8], "little")) for i in (0, 8)]
+          try:
+              protocol_raw = Path("tools/hcsn/boxed_ndu_weight_program_20261230/PROTOCOL.json").read_bytes()
+              assert hashlib.sha256(protocol_raw).hexdigest() == protocol_sha
+              protocol = json.loads(protocol_raw)
+              raw = (output / "boxed_ndu_weight.json").read_bytes()
+              review.update(result_bytes=len(raw), result_sha256=hashlib.sha256(raw).hexdigest())
+              result = json.loads(raw)
+              preflight = json.loads((output / "environment-preflight.json").read_text())
+              manifest = json.loads((output / "source_manifest.json").read_text())
+              assert (output / "qualification-exit-code.txt").read_text().strip() == "0"
+              assert (output / "log-exit-code.txt").read_text().strip() == "0"
+              assert (output / "tested-sha.txt").read_text().strip() == os.environ["SOURCE_SHA"]
+              assert result["schema"] == "hepta.hcsn.boxed-ndu-weight-result.v1"
+              assert result["run_completed"] is True and result["all_passed"] is True and result["failures"] == []
+              assert result["protocol"] == {"sha256": protocol_sha, "frozen": True}
+              sources = result["source_records"]
+              assert len(sources) == len({row["path"] for row in sources}) == 11
+              assert {row["path"] for row in sources} == set(protocol["source_sha256"])
+              for row in sources:
+                  expected = protocol["source_sha256"][row["path"]]
+                  assert row["actual_sha256"] == row["expected_sha256"] == expected
+                  assert manifest[row["path"]] == {"bytes": row["bytes"], "sha256": expected}
+              checks = result["check_records"]
+              assert len(checks) == len({row["name"] for row in checks}) == result["checks"]
+              assert all(row["passed"] is True for row in checks)
+              native_rows = result["native"]["call_records"]
+              assert len(native_rows) == len({row["label"] for row in native_rows})
+              by_label = {row["label"]: row for row in native_rows}
+              used_labels = []
+              def native_row(label, before, after, claim, returned, expected, replacement):
+                  row = by_label[label]
+                  used_labels.append(label)
+                  assert row["allocated_bytes"] == len(before) == len(after)
+                  assert row["claimed_length"] == claim
+                  assert row["before_hex"] == before.hex() and row["after_hex"] == after.hex()
+                  assert row["before_sha256"] == hashlib.sha256(before).hexdigest()
+                  assert row["after_sha256"] == hashlib.sha256(after).hexdigest()
+                  assert row["raw_return_word"] == str(returned) and 0 <= returned < (1 << 64)
+                  assert row["abi_error"] == returned >> 32
+                  assert row["program_return"] == (returned & ((1 << 32)-1) if returned >> 32 == 0 else None)
+                  assert row["expected_u64"] == expected and row["replacement_u64"] == replacement
+                  assert type(row["native_call_with_ctypes_ns"]) is int and row["native_call_with_ctypes_ns"] >= 0
+                  return row
+              global_bytes = bytes(range(33))
+              global_record = native_row("global/wrapper33", global_bytes, global_bytes, 33, 1 << 32,
+                                         words(global_bytes[:16]), ["0", "0"])
+              assert result["native"]["global_control"] == global_record
+              families = result["families"]
+              assert len(families) == 2 and [f["family"] for f in families] == [f["name"] for f in protocol["families"]]
+              target_order = [(key, Fraction(d)) for key, targets in protocol["targets"].items() for d in targets]
+              observed_accepted, cases_seen, zeroes_seen = 0, 0, 0
+              per_family = {}
+              for family, fixed in zip(families, protocol["families"]):
+                  assert family["status"] == "completed" and ratio(family["a"]) == Fraction(fixed["a"])
+                  assert [(case["readout"], ratio(case["d"])) for case in family["cases"]] == target_order
+                  group = dict.fromkeys(protocol["targets"], 0)
+                  for index, case in enumerate(family["cases"]):
+                      cases_seen += 1
+                      proposal = case["proposal"]
+                      readout, d = case["readout"], ratio(case["d"])
+                      assert case["status"] == "completed" and proposal["readout"] == readout and ratio(proposal["d"]) == d
+                      assert proposal["status"] in ("accepted", "rejected")
+                      accepted = proposal["status"] == "accepted"
+                      assert accepted == all(proposal["checks"].values())
+                      if accepted:
+                          group[readout] += 1
+                          observed_accepted += 1
+                          old, new = bytes.fromhex(proposal["old"]["pair_hex"]), bytes.fromhex(proposal["candidate"]["pair_hex"])
+                          assert len(old) == len(new) == 16 and proposal["applied"] == proposal["candidate"]
+                          assert old == int(Fraction(fixed["a"])*(1 << 32)).to_bytes(8, "little", signed=True) + bytes(8)
+                          applied_parameters = [Fraction(int.from_bytes(new[i:i+8], "little", signed=True), 1 << 32) for i in (0, 8)]
+                          assert all(Fraction(-1, 4) <= value <= Fraction(1, 4) for value in applied_parameters)
+                          assert all(ratio(proposal["candidate"]["parameters"][key]) == value
+                                     for key, value in zip(("a", "b"), applied_parameters))
+                          bound = ratio(proposal["response_error_bound"])
+                          assert 0 <= bound <= abs(d)/4
+                          if readout == "ndu_F":
+                              assert ratio(proposal["gain_lower"]) == Fraction(40, 41)*(d-bound) > 0
+                          prefix = "case/" + family["family"] + "/" + str(index) + "/" + readout + "/native/"
+                          labels = [prefix + suffix for suffix in ("apply", "stale", "extent15", "rollback")]
+                          native_row(labels[0], old, new, 16, 0, words(old), words(new))
+                          native_row(labels[1], new, new, 16, 1, words(old), words(new))
+                          native_row(labels[2], new, new, 15, 2, words(new), words(old))
+                          native_row(labels[3], new, old, 16, 0, words(new), words(old))
+                          observed = case["native"]
+                          assert observed["status"] == "completed" and observed["restored"] is True
+                          assert observed["call_labels"] == labels and observed["final_hex"] == old.hex()
+                          assert observed["actual_after_apply"] == case["independent_recompute"]["actual"]
+                          assert all(observed["actual_after_apply"]["checks"].values())
+                      else:
+                          assert proposal["applied"] == proposal["old"]
+                          assert case["native"] == {"status": "not_called_rejected"}
+                  assert group == family["accepted_by_readout"] and all(value >= 1 for value in group.values())
+                  per_family[family["family"]] = group
+                  assert [row["readout"] for row in family["no_change"]] == list(protocol["targets"])
+                  for zero in family["no_change"]:
+                      zeroes_seen += 1
+                      proposal = zero["proposal"]
+                      assert zero["status"] == "completed" and ratio(zero["d"]) == ratio(proposal["d"]) == 0
+                      assert proposal["readout"] == zero["readout"] and proposal["status"] == "no_change"
+                      assert proposal["old"] == proposal["candidate"] == proposal["applied"]
+                      assert ratio(proposal["response_error_bound"]) == 0 and all(proposal["checks"].values())
+                      if zero["readout"] == "ndu_F":
+                          assert ratio(proposal["gain_lower"]) == 0 and proposal["gain_requirement_applies"] is False
+              assert cases_seen == 12 and zeroes_seen == 4
+              assert type(result["accepted_count"]) is int and result["accepted_count"] == observed_accepted
+              assert result["rejected_count"] == 12-observed_accepted
+              assert result["checks"] == result["checks_passed"] == 291 + 5*observed_accepted
+              rejections = result["rejections"]
+              assert len(rejections) == 12 and [row["name"] for row in rejections] == protocol["rejection_names"]
+              for row in rejections:
+                  assert row["status"] == "completed"
+                  assert row["exception"]["type"] == protocol["expected_rejection_exception_types"][row["name"]]
+                  assert row["counters"] == protocol["rejection_counter_expectations"][row["name"]]
+              expected = {key: observed_accepted if value == "$accepted" else 12-observed_accepted if value == "$rejected" else value
+                          for key, value in protocol["valid_counter_expectations"].items()}
+              counts = result["execution_counts"]
+              assert len(expected) == 35 and counts["program"] == expected
+              assert counts["native_load_wrapper"] == {"attempts": 1, "completed": 1}
+              assert counts["native"] == {"load_attempts": 1, "load_completed": 1,
+                  "call_attempts": 1+4*observed_accepted, "call_completed": 1+4*observed_accepted}
+              assert len(native_rows) == len(used_labels) == len(set(used_labels)) == 1+4*observed_accepted
+              assert set(used_labels) == set(by_label)
+              assert result["native"]["elf_sha256"] == protocol["native"]["elf_sha256"]
+              reference = counts["independent_reference"]
+              assert reference["sqrt_interval_attempts"] == reference["sqrt_interval_completed"] == 2
+              assert reference["isqrt_calls"] == 4
+              assert 0 <= reference["active_set_candidate_feasible"] <= reference["active_set_candidate_attempts"]
+              assert result["cost"]["native_call_with_ctypes_ns_sum"] == sum(row["native_call_with_ctypes_ns"] for row in native_rows)
+              assert set(result["zero_work_claims"]) == set(protocol["zero_work_claims"])
+              assert all(type(value) is int and value == 0 for value in result["zero_work_claims"].values())
+              actual = result["environment"]
+              assert all(actual[key] == preflight[key] for key in ("python", "platform", "machine", "byteorder"))
+              assert actual["forbidden_modules_loaded"] == [] and preflight["dependency_installation_performed"] is False
+              review.update(all_valid=True, accepted=observed_accepted, rejected=12-observed_accepted,
+                            accepted_by_family_and_readout=per_family, checks=result["checks"],
+                            native_calls=len(native_rows), no_change=zeroes_seen, input_rejections=len(rejections))
+          except Exception as error:
+              review["error"] = {"type": type(error).__name__, "message": str(error), "traceback": traceback.format_exc()}
+          finally:
+              with (output / "result-validation.json").open("x") as handle:
+                  json.dump(review, handle, indent=2)
+                  handle.write("\n")
+          print(json.dumps(review), flush=True)
+          raise SystemExit(0 if review["all_valid"] else 1)
+          PY
+
+      - name: Preserve results and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: hcsn-boxed-ndu-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hcsn-boxed-ndu-results
+          if-no-files-found: warn
+          retention-days: 14

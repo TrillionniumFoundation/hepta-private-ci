@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.hcsn.drift-weight-program.execution-plan.v1",
+  "stage": "frozen source and bounded provider plan; no scientific execution yet",
+  "protocol_sha256": "1c91f81c398b3b4b6bfac84e230d820753a99455032dd4435bc764f2b8cbca04",
+  "task_sha256": "fbcd1108f6c221eb6232ecc1744d2efc988babb964773d88d815d77378bbe641",
+  "task_bytes": 91500,
+  "archive_sha256": "175e87b6cc77574c8a045793aad526f13cefdb6f118d0aa1046187b3cf6f99ed",
+  "source_files": 12,
+  "source_publication_required_before_science": true,
+  "publication_parent": "19da434f0053fd44613c68bb997fec3d70ec2762",
+  "provider_preference": [
+    "hepta-runtime colab cpu",
+    "hepta-runtime kaggle cpu",
+    "hepta-runtime configured rog cpu operator"
+  ],
+  "request_ids": {
+    "colab": "hcsn-fbd3-drift-weight-20261230-v1",
+    "kaggle": "hcsn-fbd3-drift-weight-kaggle-20261230-v1",
+    "rog_process_key": "hcsn-fbd3-drift-weight-rog-20261230-v1"
+  },
+  "cloud_profile": "public-ml-600s-work1g-art32m-v1",
+  "artifacts": [
+    "drift_weight.json",
+    "source_manifest.json",
+    "environment.json",
+    "result_summary.json",
+    "qualification.stdout.txt",
+    "qualification.stderr.txt"
+  ],
+  "resource_limits": {
+    "child_timeout_seconds": 300,
+    "driver_timeout_seconds": 600,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 10,
+    "source_budget_bytes": 262144,
+    "artifact_member_limit_bytes": 512000
+  },
+  "fallback_contract": [
+    "Keep the same published source and protocol, points, target order and thresholds.",
+    "Inspect an uncertain request using the same request ID; do not duplicate its scientific submission.",
+    "Fallback requires observed infrastructure failure before kernel submission or authoritative evidence no scientific task started.",
+    "Retain failed or partial scientific results; a numerical failure is not an infrastructure retry authorization.",
+    "Record provider selection, submission counts, durable process state, actual imported environment and complete output hashes.",
+    "An unconfirmed allocation release remains unconfirmed."
+  ],
+  "scientific_runs_planned": 1,
+  "acceptance_count_not_preassigned": true,
+  "expected_check_count": "280+6*A for the complete normal path, A is observed accepted proposals",
+  "scope": "Two b=0 analytic bases and eight bounded Q32 finite-response proposals; synthetic native pair writes followed by rollback. No new nonzero-b forward evaluation, BP, gradient descent, quadrature, real checkpoint access, or architecture benchmark."
+}

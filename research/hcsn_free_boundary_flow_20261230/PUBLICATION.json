@@ -1,0 +1,741 @@
+{
+  "schema": "hepta.hcsn.staged-publication.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "audit_baseline": "8de88fd39f823b7707b6906dbe7892b8855b20dd",
+  "publication_base": "c6638a0f5c1438fca7316b7ab20d50e26e0f0961",
+  "stages": [
+    {
+      "module": "resolvent",
+      "commit": "88302c8958ae0e12526097e0062ae1b02782a387",
+      "pull_request": 8873
+    },
+    {
+      "module": "theta_projection",
+      "commit": "0d5dda91e10167520ae21d84f34dc46f37ada9e7",
+      "pull_request": 8874
+    },
+    {
+      "module": "time_flow",
+      "commit": "7fb7f9fa399dca21734f4b0fd6102dafd871c65f",
+      "pull_request": 8877
+    }
+  ],
+  "integration_branch": "codex/hcsn-integration-fbd3-20261230",
+  "cloud_request": "hcsn-fbd3-flow-20261230-v1",
+  "required_checks": [
+    "CI required",
+    "Architecture required"
+  ],
+  "status_note": "Staged commits and integration PR are published. This record accompanies the integration update; the actual branch head, required-check outcomes and merge state must be read from GitHub. Auto-merge was enabled; no required gate is bypassed.",
+  "integration_pull_request": 8879,
+  "cloud_requests": {
+    "core": "hcsn-fbd3-flow-20261230-v1",
+    "sequence": "hcsn-fbd3-sequence-20261230-v1",
+    "sensitivity": "hcsn-fbd3-sensitivity-20261230-v1",
+    "closed_loop": "hcsn-fbd3-closed-loop-20261230-v1",
+    "renewal": "hcsn-fbd3-renewal-20261230-v1",
+    "nonautonomous_linear": "hcsn-fbd3-nonautonomous-linear-20261230-v1"
+  },
+  "main_updates": [
+    {
+      "commit": "0b827fdb5ea2a6873b87e044af68d26e912bcf76",
+      "tree": "652b357396b68d1964d8dcfe3c8bd61d492903d8",
+      "new_files": 69,
+      "full_content_review_reports": 8,
+      "path_overlap_with_integration": 0
+    },
+    {
+      "commit": "f3fcce7363a40f408711cab88a21170b9c1a1712",
+      "tree": "198ff190d54de6d6769fc6226f372ee2bdabbfd6",
+      "new_files": 920,
+      "modified_files": 0,
+      "deleted_files": 0,
+      "tree_queries": 17,
+      "all_tree_responses_complete": true,
+      "content_review_files": 35,
+      "full_content_review_files": 28,
+      "structured_field_reviews": 6,
+      "source_section_reviews": 1,
+      "path_overlap_with_integration": 0,
+      "duplicate_development_cache_files": 16,
+      "hia_fifth_obligation": "UNKNOWN: out of memory"
+    },
+    {
+      "commit": "7435d71a6b4ddadefcfc86b7418a1c4568552e59",
+      "tree": "ab97899b21af636e42d6cee2da920778d1946e77",
+      "new_files": 167,
+      "modified_files": 0,
+      "deleted_files": 0,
+      "logical_blob_bytes": 4669524,
+      "new_tree_entries": 42,
+      "content_review_files": 30,
+      "hia_full_content_files": 26,
+      "other_full_summary_files": 4,
+      "metadata_only_files": 137,
+      "path_overlap_with_previously_published_127_files": 0,
+      "hia_fixed_fifth_obligation": "New finite-rule consumer proves the full original difference false under the existing trusted model/caller assumptions; old SMT UNKNOWN/OOM retained.",
+      "old_experiments_reexecuted_for_this_review": false
+    },
+    {
+      "commit": "cbb73c85bbee1fc699976cb714ede78dcd5d0a9b",
+      "tree": "ca488911ba2b63e90f63235d729e9e20b5cf5ca6",
+      "new_files": 192,
+      "modified_files": 3,
+      "deleted_files": 0,
+      "commits": 36,
+      "comparison_complete": true,
+      "content_review_files": 17,
+      "full_content_review_files": 12,
+      "structured_field_reviews": 4,
+      "source_section_reviews": 1,
+      "metadata_only_files": 178,
+      "content_review_bytes": 2122736,
+      "path_overlap_with_previously_published_202_files": 0,
+      "old_experiments_reexecuted_for_this_review": false,
+      "merge_commit": "8fcf9150b497e5f64d83f1705602acefbc352e1e"
+    },
+    {
+      "commit": "f5b7b54de08d62d6868f820bd35f1e54392d781a",
+      "tree": "41ce1ca9aab3e105fe555a47f6c212a1083e6b79",
+      "new_files": 862,
+      "modified_files": 0,
+      "deleted_files": 0,
+      "commits": 62,
+      "comparison_capped_at": 300,
+      "complete_inventory_method": "nontruncated Merkle tree diff",
+      "tree_queries": 12,
+      "git_tree_identities_reconstructed": 152,
+      "logical_blob_bytes": 23588953,
+      "content_review_files": 18,
+      "full_content_review_files": 17,
+      "structured_field_reviews": 1,
+      "metadata_only_files": 844,
+      "content_review_bytes": 317018,
+      "path_overlap_with_previously_published_250_files": 0,
+      "old_experiments_reexecuted_for_this_review": false,
+      "merge_commit": "9ff710e030e052a0b6ab5b0c747d18cb9aab9ddc"
+    }
+  ],
+  "wsp_v1": {
+    "pre_fit_protocol_commit": "20d42f8a5346de730c004e6a47c4237538e76e10",
+    "protocol_sha256": "45d680fb649544ca866d704440e2ad99f19f3a292394f7a11a90348e4aef9aa7",
+    "runner_sha256": "78b8b4df185d36c9b7972cd69befaca5809c6ed3487bfeb9cbb586d083312fd1",
+    "raw_result_sha256": "c86a33dd51547e8402a0121466c82b767636e784980d8e2f5b5776b1a8e00d2f",
+    "fitting_runs": 1,
+    "independent_result_checks": 323,
+    "full_checkpoint_forward_batches": 48,
+    "full_checkpoint_forward_examples": 384,
+    "source_checkpoint_modified": false,
+    "quality_outcome": "Both edits improve the parent on the frozen training objective; zero output wins all 64 validation and 64 test examples. No generalization or universal training-cost advantage is claimed."
+  },
+  "wsp_exact_rank": {
+    "fixed_prime": 65521,
+    "matrix_shape": [
+      64,
+      65
+    ],
+    "exact_stored_real_row_rank": 64,
+    "matching_nonzero_minor_mod_prime": 5249,
+    "algorithms": [
+      "modular Gaussian elimination",
+      "Faddeev-LeVerrier"
+    ],
+    "new_fits": 0,
+    "targets_decoded": false,
+    "scope": "Stored binary64 features; no numerical conditioning, protected-subspace or generalization conclusion."
+  },
+  "finite_network_contract": {
+    "theory_sha256": "1d3028657965eb8e44d036c094d75669808b5fb1dfeabfe9e70a61e7706d5e9d",
+    "review_sha256": "9d03bcda92b7a3221a6b85031514e3e61c859cfbadf08b549596a54febd58e55",
+    "actual_closed_loop_parameter_qualification": true,
+    "qualification_scope": "Only the explicitly declared two-cell, fixed-financial-feature complete memory feedback instance."
+  },
+  "torch_fixed_flow": {
+    "stage": "frozen v1 source retained; import failure followed by one completed numerical qualification with 12 failed checks",
+    "operator_sha256": "1129c252432b552489a0a6721cbffcada1b2b9f8aacf473cae035e0c7c2729c6",
+    "qualify_sha256": "16de93827355fa0e98ca3b7ce02d370e35e961d68a71127998c33575ce3b7584",
+    "protocol_sha256": "090f625c7c280e80b5b702d0e0f6d7e06393aaf6bfd9b7c747be240d6722c79f",
+    "torch_version": "2.9.1+cpu",
+    "scope": "CPU fixed T/N external affine rates; not general feedback or strict floating-point gradient bounds",
+    "numerical_checks": 623,
+    "numerical_failures": 12,
+    "numerical_runs": 1,
+    "raw_result_sha256": "a0df3ee01f2817cc5908c4b0b4def5f8338d2d02d711fc91918726886ef45b27",
+    "failed_case": "random_d2_N16"
+  },
+  "torch_fixed_flow_v2": {
+    "stage": "one completed numerical qualification, independently reviewed",
+    "source_directory": "tools/hcsn/torch_fixed_flow_v2_20261230",
+    "protocol_sha256": "2380c205e6bfa1c5a56edab131131e990ab45f5fe87b3ce50a7a339bda06de09",
+    "raw_result_sha256": "65fc70e4e47e599208ba9781649b821d0928ab2956abbae51a732f275622414e",
+    "numerical_runs": 1,
+    "numerical_checks": 676,
+    "numerical_failures": 0,
+    "original_cases_directions_rejections_and_thresholds_preserved": true,
+    "execution_counts": {
+      "torch_two_state_forward_calls": 30,
+      "torch_two_state_forward_completed": 30,
+      "torch_phi_calls": 41,
+      "torch_phi_completed": 41,
+      "decimal_phi_reference_calls": 11,
+      "decimal_phi_reference_completed": 11,
+      "torch_matrix_exp_forward_calls": 71,
+      "torch_matrix_exp_forward_completed": 71,
+      "autograd_backward_calls": 112,
+      "autograd_backward_completed": 112,
+      "frozen_scipy_expm_calls": 101,
+      "frozen_scipy_expm_completed": 101,
+      "frozen_scipy_frechet_calls": 404,
+      "frozen_scipy_frechet_completed": 404,
+      "continuous_ODE_rhs_calls": 472,
+      "optimizer_updates": 0,
+      "private_data_reads": 0,
+      "model_training_calls": 0
+    },
+    "cost": {
+      "wall_seconds_before_result_write": 1.1127386300067883,
+      "cpu_seconds_before_result_write": 0.904262195,
+      "process_peak_RSS_bytes": 271560704,
+      "backward_internal_kernels_not_separately_instrumented": true
+    },
+    "scope": "CPU float64 fixed-N fixed-T external affine conservative rates. First-derivative numerical approximation of the ideal fixed discrete product only; two-state Taylor branch has a tiny real approximation seam and mass defect. No adaptive grid, state feedback, moving boundary, T derivative, arbitrary cross-call probability composition, strict floating gradient envelope, training or architecture advantage.",
+    "github_actions_outcome": "not established by local or ROG qualification"
+  },
+  "previous_integration_stage": "6e99bcca70147dfc49ffbc90f95765f4394b6e1f",
+  "closed_loop_v1": {
+    "stage": "one completed Colab qualification; source published before execution; six outputs and ten inputs verified",
+    "source_directory": "tools/hcsn/closed_loop_flow_20261230",
+    "protocol_sha256": "f80eb90b8588a99e7f32803054451d6e206c6043672fe0a8d4abd96e6c74e35f",
+    "theory_review_sha256": "d0db0b6f0357ec0c9a9049dff926e0f0ca449f970763f8f5fde668f123ba9232",
+    "expected_checks": 301,
+    "numerical_runs": 1,
+    "request_id": "hcsn-fbd3-closed-loop-20261230-v1",
+    "scope": "Two probability cells with complete finite memory feedback, fixed financial features and fixed T/N. No moving-boundary learning, strict floating gradient envelope, training or architecture advantage.",
+    "source_publication_commit": "047602e24023483f6a2598e3e1c3ecb25bfd27b6",
+    "numerical_checks": 301,
+    "numerical_failures": 0,
+    "raw_result_sha256": "378d16110cb2b1c38a5418d74d0729ebaa2125452140f9baf0f3f2b796caf43a",
+    "actual_environment": {
+      "python": "3.13.18",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "torch": "2.14.1+cpu",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "device": "cpu",
+      "dtype": "float64",
+      "torch_threads": 1
+    },
+    "execution_counts": {
+      "financial_basis_build_calls": 1,
+      "financial_basis_build_completed": 1,
+      "financial_kernel_import_calls": 1,
+      "financial_kernel_import_completed": 1,
+      "financial_FullHX_calls": 1,
+      "financial_FullHX_completed": 1,
+      "financial_equity_calls": 2,
+      "financial_equity_completed": 2,
+      "financial_first_hit_calls": 2,
+      "financial_first_hit_completed": 2,
+      "model_training_calls": 0,
+      "parameter_fitting_calls": 0,
+      "optimizer_updates": 0,
+      "training_sample_reads": 0,
+      "checkpoint_reads": 0,
+      "torch_matrix_exp_calls": 544,
+      "torch_matrix_exp_completed": 544,
+      "autograd_calls": 57,
+      "autograd_completed": 57,
+      "torch_trajectory_calls": 45,
+      "torch_trajectory_completed": 8,
+      "closed_loop_stage_calls": 272,
+      "closed_loop_stage_completed": 272,
+      "direction_metadata_calls": 24,
+      "direction_metadata_completed": 21,
+      "reference_trajectory_calls": 21,
+      "reference_trajectory_completed": 21,
+      "reference_expm_calls": 448,
+      "reference_expm_completed": 448,
+      "reference_Frechet_calls": 448,
+      "reference_Frechet_completed": 448,
+      "flux_audit_calls": 3,
+      "flux_audit_completed": 3,
+      "flux_expm_calls": 64,
+      "flux_expm_completed": 64,
+      "continuous_ODE_rhs_calls": 1581,
+      "continuous_ODE_rhs_completed": 1581,
+      "continuous_ODE_solver_calls": 3,
+      "continuous_ODE_solver_completed": 3
+    },
+    "cost": {
+      "wall_seconds_before_result_write": 5.408742602000075,
+      "cpu_seconds_before_result_write": 3.588534039,
+      "process_peak_RSS_bytes": 297963520,
+      "native_kernels_and_scalar_arithmetic_not_separately_counted": true
+    },
+    "runtime_released": true
+  },
+  "closed_loop_tangent_error": {
+    "theory_sha256": "029b88a879ba246d8f80c7d98535d11e3c2f28b505fed257e38126757cafeb91",
+    "result_review_sha256": "baffdf2f91bb69356cf58fa8ab488be20543826cdb1f2b928dfaa21201a742e0",
+    "scope": "Explicit real-arithmetic finite-time error bound for complete p/q/W/H tangents, separately derived; not a new numerical qualification or a floating enclosure."
+  },
+  "renewal_boundary_v1": {
+    "stage": "one completed Colab qualification after source publication; all nine inputs, six outputs and actual versions verified",
+    "protocol_sha256": "eb28426d6ac200a8a7067f388aed39d352cf986a551e3dd17da894a907d8f803",
+    "theory_sha256": "0e72d26a470d917448e92b8c9122842a9f7a39a2657be7e0d71880c64d6ecd3c",
+    "expected_checks": 568,
+    "numerical_runs": 1,
+    "request_id": "hcsn-fbd3-renewal-20261230-v1",
+    "scope": "Constant-window Brownian first-passage/reset expectation primitive and static boundary chain. No recurrent joint closure, moving-boundary dynamics, strict floating error enclosure, foundation-model quality, comparative training advantage or native HIA execution.",
+    "source_publication_commit": "4f3ffc2cadbdf1bd1a89c76308dbbc1c4539c48d",
+    "numerical_checks": 568,
+    "numerical_failures": 0,
+    "raw_result_sha256": "2c1430ec188fdc507fd890de73da7ed9e37ee77e9b862916226970c578c007c2",
+    "actual_environment": {
+      "python": "3.13.18",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "mpmath": "1.3.0",
+      "torch": "2.14.1+cpu",
+      "device": "cpu",
+      "dtype": "float64",
+      "torch_threads": 1
+    },
+    "execution_counts": {
+      "model_training_calls": 0,
+      "optimizer_updates": 0,
+      "checkpoint_reads": 0,
+      "training_sample_reads": 0,
+      "torch_renewal_calls": 278,
+      "torch_renewal_completed": 255,
+      "boundary_renewal_calls": 7,
+      "boundary_renewal_completed": 3,
+      "inverse_calls": 12,
+      "inverse_completed": 4,
+      "reference_renewal_calls": 31,
+      "reference_renewal_completed": 31,
+      "reference_first_passage_calls": 2015,
+      "reference_first_passage_completed": 2015,
+      "mpmath_values_calls": 12,
+      "mpmath_values_completed": 12,
+      "autograd_calls": 69,
+      "autograd_completed": 69,
+      "torch_log_ndtr_calls": 255,
+      "torch_log_ndtr_completed": 255
+    },
+    "cost": {
+      "wall_seconds_before_result_write": 5.165545433000034,
+      "cpu_seconds_before_result_write": 3.322506728,
+      "process_peak_RSS_bytes": 272875520,
+      "native_internal_kernels_and_scalar_operations_not_separately_instrumented": true
+    },
+    "inverse_forward_evaluations": 228,
+    "runtime_released": true,
+    "independent_saved_result_assertions": 698,
+    "independent_review_new_scientific_runs": 0
+  },
+  "feedback_ci": {
+    "workflow": ".github/workflows/hcsn-torch-fixed-flow.yml",
+    "sha256": "e1199826a5cc8aebdbfd866ec86c4a0fe578f7a048b3ba717599cd9b5c330707",
+    "fixed_flow_checks": 676,
+    "closed_loop_checks": 301,
+    "renewal_checks": 568,
+    "metadata_preflight_and_loaded_version_comparisons": true,
+    "delta_static_checks": 19,
+    "actual_github_numeric_outcome": "pending; local static checks and prior Colab results do not establish it",
+    "nonautonomous_checks": 779,
+    "prior_static_checks_retained": 12,
+    "latest_static_review": "CI_NONAUTONOMOUS_REVIEW.json"
+  },
+  "main4_ndu_independent_review": {
+    "report_sha256": "09f28cb0fb8da6d76b6c8137e7c3cef80a8d08c3749f7cd11f75cfc1b3bb2959",
+    "source_documents": 3,
+    "must_fix_mathematical_findings": 0,
+    "scientific_executions": 0,
+    "scope": "Conditional SOURCE_ONLY NDU theorems; assumptions about data, calibration, state sufficiency and actual costs are not supplied by review."
+  },
+  "nonautonomous_renewal_theory": {
+    "theory_sha256": "a187b67c385db8e8c8bc0249b99c50b6d9d5b59f8a509879dec880e4efe3dae7",
+    "review_sha256": "a7f2064d6369675c8b80b0e2480e7b50179c3463a413e0b34e54810748933db5",
+    "numerical_runs": 0,
+    "scope": "Fixed positive x/sigma/r; deterministic calendar drift, finite-window Volterra/renewal definitions and Frechet derivatives; C1 kernels with k(0)=0 yield a specified deterministic population feedback. No finite-random-cell closure, implemented solver or new training result.",
+    "document_status_records_author_freeze_not_live_publication_state": true,
+    "nonmonotonic_time_varying_drift_counterexample_retained": true
+  },
+  "hia_pair_edit_v1": {
+    "manifest_sha256": "1ed11eb2c945bd7b189e5e47098881b33e26f1dd146ac6ca0155b0a1a571fb7b",
+    "protocol_sha256": "25aca069ee2dc9ffa4672567082cb4340b0c18e968e1cada8ec9fb33481c29c6",
+    "result_summary_sha256": "7b6b4b5e9335d83de2cf69062c7e0dfc71bf9f21cf48dc14f34af7e51800fae5",
+    "public_files": 24,
+    "public_bytes": 294168,
+    "original_evaluations": 1,
+    "unique_cases": 16,
+    "native_calls": 32,
+    "vm_cases": 32,
+    "matching_observations": 64,
+    "unchanged_rejection_native_calls": 22,
+    "same_artifact_both_arms": true,
+    "native_elf_bytes": 13720,
+    "native_elf_sha256": "88336b8b505219feb498f0f7d08d9eefd6e9f7a19a922a0957571bc4ca0055cd",
+    "checkpoint_edits": 0,
+    "adopted": false,
+    "scope": "Synchronous exclusive 16-byte pair replacement after both old words match. Full-span lengths/hashes observed, not returned raw after-bytes. No concurrent CAS, crash transaction, F64 arithmetic, universal native refinement or speedup claim."
+  },
+  "nonautonomous_linear_v1": {
+    "stage": "one Colab run completed and independently audited from saved values",
+    "source_directory": "tools/hcsn/nonautonomous_linear_20261230",
+    "protocol_sha256": "977847498f96e370e224e1414a3b446e566fc3a0e5cb8d4badc09a88d1828e08",
+    "request_id": "hcsn-fbd3-nonautonomous-linear-20261230-v1",
+    "expected_checks": 779,
+    "numerical_runs": 1,
+    "scope": "Fixed-grid linear-drift first-passage/renewal forward and four-parameter backward qualification on the declared box only. No learning, data fitting, checkpoint editing, architecture comparison, moving boundary, implicit financial root, or finite-random-network closure. Continuous diagnostics do not establish an outward floating-point enclosure or training advantage.",
+    "source_publication_commit": "32a60a41533c7f5095dac4dea5622182111e3767",
+    "numerical_checks": 779,
+    "numerical_failures": 0,
+    "cases": 20,
+    "rejection_controls": 58,
+    "autograd_calls": 60,
+    "raw_result_bytes": 532313,
+    "raw_result_sha256": "1f49b68f2f1543244b6a9939780f22ec846f9b8f878483021d27612b36314519",
+    "compressed_result": "cloud/colab_nonautonomous/nonautonomous.json.gz",
+    "compressed_result_sha256": "20332ec6788cf51dcb1431ccf0bb7564196bc40349f0867b42d76b75e14c9de6",
+    "maximum_saved_gradient_scaled_disagreement": 1.1102230246251565e-15,
+    "maximum_saved_scale_direction_residual": 6.35430078508956e-16,
+    "source_files_verified": 8,
+    "original_outputs_verified": 6,
+    "independent_saved_result_assertions": 2570,
+    "independent_review_new_scientific_runs": 0,
+    "runtime_released": true,
+    "actual_environment": {
+      "python": "3.13.18",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "torch": "2.14.1+cpu",
+      "device": "cpu",
+      "dtype": "float64",
+      "torch_threads": 1
+    },
+    "qualification_cost": {
+      "wall_seconds_before_result_write": 4.886531472000115,
+      "cpu_seconds_before_result_write": 3.156478277,
+      "process_peak_RSS_bytes": 306401280,
+      "nested_case_and_phase_times_must_not_be_added": true,
+      "native_internal_kernels_and_uninstrumented_scalar_arithmetic_not_counted": true
+    },
+    "report": "NONAUTONOMOUS_LINEAR_RESULTS.zh.md",
+    "continuous_b_derivative_qualified_by_this_run": false,
+    "coarse_constant_drift_error_nonmonotonicity_retained": true,
+    "complete_F_and_dF_matrices_retained": false,
+    "result_publication_commit": "70a0abe88afcd0972ce316ed0220bd6152b3690d"
+  },
+  "theta_latest_increment": {
+    "commit": "2b18bd0872dbaff354e18c80c4a599be6c37a8e7",
+    "compare_new_commits": 115,
+    "compare_files_returned": 300,
+    "compare_file_inventory_complete": false,
+    "selected_full_text_sources": 4,
+    "clock_subtree_unchanged": true,
+    "report_sha256": "b9195576fc8ab6c7c667e24a9361ae89616fd2f6079944069ec3b60375e13373",
+    "scientific_executions": 0
+  },
+  "nonautonomous_zero_slope_theory": {
+    "report": "NONAUTONOMOUS_ZERO_SLOPE_TANGENT.zh.md",
+    "sha256": "421d2f4217c4d0dda2ecea0568b1a5a3e86d85ab73872f0c4493da275e2010a3",
+    "scientific_executions": 0,
+    "scope": "Continuous b tangent at b=0: first-hit and finite-n event density formulas, finite integrals for M/F1; calendar time retained; new independent mathematical reference, not a retrospective extension of 779 numerical checks."
+  },
+  "zero_slope_oracle_v1": {
+    "stage": "one identical-source HeptaRuntime ROG CPU qualification completed; preferred cloud infrastructure failures retained",
+    "source_directory": "tools/hcsn/zero_slope_oracle_20261230",
+    "request_id": "hcsn-fbd3-zero-slope-oracle-20261230-v1",
+    "protocol_sha256": "3dd4c7adcc9d89c11554a2344fbfbcafbecc62897fde327114e9cae78c60631e",
+    "source_review_sha256": "710d3273e681c46a746ea5087f690b430844901c81694f454dd19f9de42c3960",
+    "expected_checks": 151,
+    "numerical_runs": 1,
+    "scope": "Continuous b=0 tangent oracle for the two frozen reset/refractory families. No nonzero-b continuous oracle, general finite-network closure, strict floating-point enclosure, learning, fitting, checkpoint access, architecture ranking or training advantage. Old 779 qualification remains unchanged.",
+    "source_publication_commit": "902d94bbb0cf2cf6c95c3788e619aefadb64d640",
+    "infrastructure_fallback_plan": "ZERO_SLOPE_ORACLE_EXECUTION_PLAN.rog.v1.json",
+    "cloud_allocation_release_confirmed": false,
+    "numerical_checks": 151,
+    "numerical_failures": 0,
+    "provider": "HeptaRuntime configured operator",
+    "host_alias": "rog",
+    "fallback_plan_publication_commit": "a755883ccbb5781e10aa02dadbbd31b07b8d7f0d",
+    "raw_result": "cloud/rog_zero_slope/zero_slope.json",
+    "raw_result_bytes": 112116,
+    "raw_result_sha256": "48862b0c94cb29260e2612238852009bbe9243316bbd34f657db5a8292ff4dbb",
+    "source_files_verified": 6,
+    "original_outputs_verified": 6,
+    "maximum_numeric_cross_scaled_difference": 7.021229190743216e-17,
+    "scipy_quad_calls": 24,
+    "scipy_integrand_callbacks": 5544,
+    "mpmath_quad_calls": 16,
+    "mpmath_integrand_callbacks": 28476,
+    "independent_saved_result_assertions": 818,
+    "independent_review_new_scientific_runs": 0,
+    "old_grid_forward_calls": 0,
+    "backward_calls": 0,
+    "finite_difference_calls": 0,
+    "fit_calls": 0,
+    "actual_environment": {
+      "python": "3.14.4",
+      "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "mpmath": "1.3.0",
+      "device": "cpu",
+      "scipy_dtype": "float64",
+      "mpmath_working_dps_observed": 80,
+      "torch_imported": false,
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      }
+    },
+    "qualification_cost": {
+      "wall_seconds_before_result_write": 3.257571468988317,
+      "cpu_seconds_before_result_write": 3.22946639,
+      "process_peak_RSS_bytes": 91385856,
+      "phase_family_point_and_process_times_are_nested": true
+    },
+    "report": "ZERO_SLOPE_ORACLE_RESULTS.zh.md",
+    "colab_kernel_submissions_observed": 0,
+    "kaggle_planning_error": "NO_READY_ACCOUNT",
+    "rog_process_succeeded": true,
+    "negative_constant_F1_b_coarse_grid_error_increase_retained": true,
+    "ci_integration": {
+      "workflow": ".github/workflows/hcsn-torch-fixed-flow.yml",
+      "review": "CI_ZERO_SLOPE_REVIEW.json",
+      "review_sha256": "298480de5141b7200f80326f9f7f4eab0473b012c2b8c4fd48ddf71b9f0d3f58",
+      "static_assertions": 55,
+      "shell_blocks_parsed": 8,
+      "python_blocks_parsed": 7,
+      "scientific_executions_in_static_review": 0,
+      "hosted_run_success_claimed": false
+    }
+  },
+  "nonautonomous_cumulative_tangent_theory": {
+    "report": "NONAUTONOMOUS_CUMULATIVE_TANGENT.zh.md",
+    "sha256": "b29ce863b4dbf220c63f7e88c5336d70a86e0756c95e17f86127c42848f806ad",
+    "scientific_executions": 0,
+    "scope": "Finite cumulative b derivative expressions in Phi/erfc, with a separate a=0 formula; near-zero cancellation remains, and the independent oracle continues to use integrals."
+  },
+  "nonautonomous_explicit_error_theory": {
+    "report": "NONAUTONOMOUS_LINEAR_ERROR_BOUND.zh.md",
+    "sha256": "b214992ed5bd5b42afc42079dfd15d16c963d7c2b314e0be1196092824e05878",
+    "review": "NONAUTONOMOUS_LINEAR_ERROR_BOUND_REVIEW.zh.md",
+    "review_sha256": "c28a4d4f7e8a61b02b75e8bfb116fe8cb15e8fb7a3fe0fd3678f95870d9c68c9",
+    "scientific_executions": 0,
+    "scope": "Explicit real-arithmetic O(h) errors for fixed affine-drift F/J/readouts and four tangents, with no unknown derivative supremum. Conservative constants do not provide useful bounds at the current four grids; no floating-point enclosure."
+  },
+  "nonautonomous_residual_control_theory": {
+    "report": "NONAUTONOMOUS_RESIDUAL_CONTROL.zh.md",
+    "sha256": "d51ab28713ffa355370782e3c371694349c6a77dea54a17f7071c92e6b03257b",
+    "review": "NONAUTONOMOUS_RESIDUAL_CONTROL_REVIEW.zh.md",
+    "review_sha256": "f47287a240f3751add022eedf8fb3a05b7c05a5e82318f96dcc1cc0726f61019",
+    "scientific_executions": 0,
+    "scope": "Conditional real-arithmetic residual bounds use the true probability renewal inverse with L1 factor 8 and pointwise factor 7B0; exact staircase update residual identity. Complete continuous first-passage residual control remains an uncomputed input, not supplied by old grid summaries."
+  },
+  "continuous_drift_weight_programming": {
+    "stage": "independently reviewed real-arithmetic theorem; strict numerical instantiation is a separate next stage",
+    "source_files": [
+      {
+        "path": "CONTINUOUS_DRIFT_WEIGHT_PROGRAMMING.zh.md",
+        "bytes": 28637,
+        "sha256": "21def88c383830035b2de60189816d855fa1e78bef62a69d1bd1e1d2e81ba364"
+      },
+      {
+        "path": "CONTINUOUS_DRIFT_WEIGHT_PROGRAMMING_REVIEW.zh.md",
+        "bytes": 11492,
+        "sha256": "885ab015f910dfcf111ae69782eb9f6d8449a0eb927280f0d45708f0499bda01"
+      },
+      {
+        "path": "CONTINUOUS_DRIFT_WEIGHT_PROGRAMMING_REVIEW.json",
+        "bytes": 1892,
+        "sha256": "2254915eb23b5cca8007c6397d4373153b81c6bf0eadc66b1057907ca97d7833"
+      }
+    ],
+    "scientific_runs": 0,
+    "checkpoint_edits": 0,
+    "scope": "Fixed deterministic drift features and fixed x,sigma,r,T reset count. Global Hessian/Taylor bounds, Gram minimum-energy linear response, reachability, exact linear protection, actual-increment error controls, and deterministic log-boundary compilation with synchronized relative-gap reset. Not a general nonlinear inverse, finite random-network result, NDU gain or training-advantage claim."
+  },
+  "hia_pair_return_abi_correction": {
+    "report": "HIA_RETURN_WORD_ABI_CORRECTION.zh.md",
+    "sha256": "0c33ea5c7e8e08d2470aa8b87c14e5a21c26c64f48ee63692363d526b8fede8a",
+    "finding": "External wrapper return is uint64 with upper32 ABI error, although the Core result is u32. The frozen old README prototype and unqualified extent table were incorrect.",
+    "old_frozen_package_modified": false,
+    "old_maximum_test_extent": 32,
+    "new_extent33_execution_claimed_at_correction": false,
+    "old_elf_sha256": "88336b8b505219feb498f0f7d08d9eefd6e9f7a19a922a0957571bc4ca0055cd",
+    "new_extent33_observation": {
+      "result": "cloud/colab_drift_weight/drift_weight.json",
+      "raw_return_word": "4294967296",
+      "abi_error": 1,
+      "program_return": null,
+      "all_33_bytes_unchanged": true
+    }
+  },
+  "drift_weight_program_v1": {
+    "stage": "one source-published Colab CPU qualification completed and complete-byte collection verified",
+    "source_directory": "tools/hcsn/drift_weight_program_20261230",
+    "protocol_sha256": "1c91f81c398b3b4b6bfac84e230d820753a99455032dd4435bc764f2b8cbca04",
+    "execution_plan": "DRIFT_WEIGHT_PROGRAM_EXECUTION_PLAN.v1.json",
+    "execution_plan_sha256": "90587168cffe47bb94e8726b8a5cc1dfb9a5596d11bf3811c54c39fbb410e0d5",
+    "source_files": 12,
+    "task_bytes": 91500,
+    "task_sha256": "fbcd1108f6c221eb6232ecc1744d2efc988babb964773d88d815d77378bbe641",
+    "scientific_runs": 1,
+    "scope": "Two b=0 analytic bases and eight bounded Q32 finite-response proposals; synthetic native pair writes followed by rollback. No new nonzero-b forward evaluation, BP, gradient descent, quadrature, real checkpoint access, or architecture benchmark.",
+    "source_publication_commit": "6621ea72dc95e129cc21f4a4d5482f25860c07a4",
+    "request_id": "hcsn-fbd3-drift-weight-20261230-v1",
+    "provider": "colab",
+    "checks": 316,
+    "failures": 0,
+    "accepted": 6,
+    "rejected": 2,
+    "native_calls": 25,
+    "synthetic_writes_restored": 6,
+    "raw_result": "cloud/colab_drift_weight/drift_weight.json",
+    "raw_result_bytes": 295538,
+    "raw_result_sha256": "2ad37c5dd93cb7ca0f72f87280f3ca1840a4041339cbffdc72d481a98626f057",
+    "source_files_verified": 12,
+    "original_outputs_verified": 6,
+    "transfer_chunks_verified": 9,
+    "runtime_released": true,
+    "actual_environment": {
+      "python": "3.13.18",
+      "python_full": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "byteorder": "little",
+      "mpmath_loaded_version": "1.3.0",
+      "mpmath_distribution_version": "1.3.0",
+      "mpmath_working_dps_observed": 100,
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": null
+      },
+      "forbidden_modules_loaded": []
+    },
+    "qualification_cost": {
+      "phases": [
+        {
+          "name": "protocol_and_source_binding",
+          "wall_seconds": 0.002507409999907395,
+          "cpu_seconds": 0.0019326640000000006
+        },
+        {
+          "name": "scientific_imports",
+          "wall_seconds": 0.3796858809996593,
+          "cpu_seconds": 0.31098040499999996
+        },
+        {
+          "name": "retained_integral_read",
+          "wall_seconds": 0.001494589000230917,
+          "cpu_seconds": 0.0014544639999999887
+        },
+        {
+          "name": "primitive_interval_and_MP_controls",
+          "wall_seconds": 0.05296897699963665,
+          "cpu_seconds": 0.05042964299999997
+        },
+        {
+          "name": "base_oracle_and_record/neutral",
+          "wall_seconds": 0.10698850399967341,
+          "cpu_seconds": 0.10628249099999992
+        },
+        {
+          "name": "MP_point_reference/neutral",
+          "wall_seconds": 0.002314830000159418,
+          "cpu_seconds": 0.002317244999999968
+        },
+        {
+          "name": "base_checks/neutral",
+          "wall_seconds": 0.0005596300002252974,
+          "cpu_seconds": 0.0005608509999999178
+        },
+        {
+          "name": "base_oracle_and_record/constant_negative",
+          "wall_seconds": 0.319745064000017,
+          "cpu_seconds": 0.318285193
+        },
+        {
+          "name": "MP_point_reference/constant_negative",
+          "wall_seconds": 0.0024100699997688935,
+          "cpu_seconds": 0.0024115450000000704
+        },
+        {
+          "name": "base_checks/constant_negative",
+          "wall_seconds": 0.0005723399999624235,
+          "cpu_seconds": 0.0005737210000000825
+        },
+        {
+          "name": "native_library_load",
+          "wall_seconds": 0.0014690799998788862,
+          "cpu_seconds": 0.0014698719999999277
+        },
+        {
+          "name": "native_wrapper33_control",
+          "wall_seconds": 0.0001407599997946818,
+          "cpu_seconds": 0.00014194099999997878
+        },
+        {
+          "name": "proposal_and_native/neutral",
+          "wall_seconds": 0.0030240290002438996,
+          "cpu_seconds": 0.0030252060000000025
+        },
+        {
+          "name": "proposal_and_native/constant_negative",
+          "wall_seconds": 0.002578269999958138,
+          "cpu_seconds": 0.0025797360000000547
+        },
+        {
+          "name": "precondition_rejections",
+          "wall_seconds": 0.00019289000010758173,
+          "cpu_seconds": 0.00019318099999998672
+        },
+        {
+          "name": "native_temporary_cleanup",
+          "wall_seconds": 0.000203789000352117,
+          "cpu_seconds": 0.00020434000000002506
+        }
+      ],
+      "native_call_with_ctypes_ns_sum": 166306,
+      "native_call_cost_is_nested_in_total": true,
+      "scope": "timed section after CLI/output reservation and initial metadata; includes base oracles, MP controls, proposals and HIA; excludes process startup, final serialization, scheduling, transfer and research",
+      "total_wall_seconds": 0.8776178650000475,
+      "total_cpu_seconds": 0.8035651899999999,
+      "peak_rss_bytes": 31453184,
+      "final_json_serialization_included": false
+    },
+    "report": "DRIFT_WEIGHT_PROGRAM_RESULTS.zh.md",
+    "ci_integration": {
+      "workflow": ".github/workflows/hcsn-drift-weight-program.yml",
+      "sha256": "cc57a515c31c4a2d8950a6ac759dc06e447cefce0f886e00e9d88797fb04d3de",
+      "root_static_review": "CI_DRIFT_WEIGHT_REVIEW.json",
+      "independent_static_review": "CI_DRIFT_WEIGHT_INDEPENDENT_REVIEW.json",
+      "hosted_run_success_claimed": false
+    },
+    "independent_saved_result_review": {
+      "checks": 508,
+      "failures": 0,
+      "new_scientific_runs": 0,
+      "report": "DRIFT_WEIGHT_PROGRAM_RESULT_REVIEW.json",
+      "sha256": "28d91d59db907ff5bb309a4eef5a6d79c420ecf5ee3a244f2559ede9f0f210ca"
+    }
+  },
+  "ndu_continuous_drift_theory": {
+    "stage": "complete real-arithmetic derivation independently reviewed; no numerical instantiation",
+    "source": "NDU_CONTINUOUS_DRIFT_EDIT.zh.md",
+    "source_sha256": "9b50e8d9e5d7b4f08542dd9927d1aeccf649e4cfd481bde650a2735c5458154a",
+    "review": "NDU_CONTINUOUS_DRIFT_EDIT_REVIEW.zh.md",
+    "review_sha256": "93868ae5a1f9cd908d6cd2ed08ea102b5fdbfd01d61dd93904ac57b120d7e453",
+    "scientific_runs": 0,
+    "scope": "Fixed bounded canonical payoff, deterministic frozen features, same probability and cost identity. Global NDU F/U derivative bounds and finite positive-gain gate; original checkpoint-to-drift payoff identity remains unestablished."
+  }
+}

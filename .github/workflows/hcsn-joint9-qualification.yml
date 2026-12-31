@@ -1,0 +1,83 @@
+name: HCSN joint9 frozen qualification
+
+on:
+  push:
+    branches: [codex/hcsn-integration-fbd3-20261230]
+    paths:
+      - tools/hcsn/joint_flow_20261230/SOURCE_FREEZE.json
+      - .github/workflows/hcsn-joint9-qualification.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hcsn-joint9-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  frozen-joint-law:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout frozen source commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Install fixed independent reference dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m venv "$RUNNER_TEMP/hcsn-joint9-env"
+          "$RUNNER_TEMP/hcsn-joint9-env/bin/python" -m pip install --only-binary=:all: --disable-pip-version-check numpy==2.2.6 scipy==1.15.3 mpmath==1.3.0
+
+      - name: Record actual fallback environment
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/hcsn-joint9-env/bin/python" - <<'PY'
+          import hashlib, json, os, platform
+          from pathlib import Path
+          import importlib.metadata
+          source = Path("tools/hcsn/joint_flow_20261230/SOURCE_FREEZE.json").read_bytes()
+          receipt = {
+              "provider": "github-actions-fallback",
+              "reason": "HeptaRuntime request audit unavailable; dispatch refused",
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "source_commit": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "python": platform.python_version(),
+              "source_freeze_sha256": hashlib.sha256(source).hexdigest(),
+              "dependencies": {name: importlib.metadata.version(name) for name in ("numpy", "scipy", "mpmath")},
+              "outer_wall_seconds": 600,
+              "private_inputs": False,
+          }
+          Path(os.environ["RUNNER_TEMP"], "hcsn-joint9-provider.json").write_text(json.dumps(receipt, indent=2)+"\n")
+          PY
+
+      - name: Execute unchanged frozen scientific protocol
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=10s 600s "$RUNNER_TEMP/hcsn-joint9-env/bin/python" -m tools.hcsn.joint_flow_20261230.qualify --execution-context github-actions-fallback --output "$RUNNER_TEMP/hcsn-joint9-result" 2>&1 | tee "$RUNNER_TEMP/hcsn-joint9-driver.log"
+
+      - name: Retain success, failure and partial evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: hcsn-joint9-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hcsn-joint9-result/
+            ${{ runner.temp }}/hcsn-joint9-provider.json
+            ${{ runner.temp }}/hcsn-joint9-driver.log
+            tools/hcsn/joint_flow_20261230/SOURCE_FREEZE.json
+            tools/hcsn/joint_flow_20261230/PROTOCOL.json
+          if-no-files-found: error
+          retention-days: 30

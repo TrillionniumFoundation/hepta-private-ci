@@ -1,0 +1,159 @@
+{
+  "schema": "hcsn.independent_theory_review.v1",
+  "reviewer": "rollover_theory",
+  "date_label": "2026-12-30",
+  "review_kind": "full_text_mathematical_static_review",
+  "subjects": [
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/NDU_JOINT_FINITE_SAMPLE_GAIN.zh.md",
+      "bytes": 20504,
+      "sha256": "cdc1ef94b0720ea43cfcd81754d55c4b729314cef81f63ade2d224bbb1d53d79"
+    },
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/NDU_JOINT_PARAMETER_FIELD_EDIT.zh.md",
+      "bytes": 20014,
+      "sha256": "2c74fca409f01dd55f3592db691b4b277f2adba01b5f03d9aecb956fbcb9f1d6"
+    }
+  ],
+  "coverage": {
+    "source_lines": 444,
+    "numbered_equations": 35,
+    "sections": 13,
+    "full_text_read": true
+  },
+  "conclusion": "No mandatory mathematical correction identified within the stated assumptions; publishable as conditional theory, not executable qualification.",
+  "must_fix": [],
+  "items": [
+    {
+      "id": "canonical_joint_law",
+      "status": "reviewed_no_must_fix",
+      "finding": "The inherited fixed canonical model, payoff, reset, diffusion, input distribution and bounded predictable field remain assumptions."
+    },
+    {
+      "id": "candidate_and_actual_storage_frozen",
+      "status": "reviewed_no_must_fix",
+      "finding": "Finite candidates, actual stored deltas, sample sizes, pairing and budgets are fixed before validation, conditionally on independent proposal information."
+    },
+    {
+      "id": "random_quadratic_variation",
+      "status": "reviewed_no_must_fix",
+      "finding": "E L^2 <= exp(e) follows from the doubled stochastic exponential and a pathwise Q bound, without conditional Gaussian or independence assumptions."
+    },
+    {
+      "id": "finite_input_exponential_average",
+      "status": "reviewed_no_must_fix",
+      "finding": "C=sum_i p_i exp(e_i) is valid; exp(mean energy) is not substituted. Independent full pairs use C^2."
+    },
+    {
+      "id": "degenerate_cases",
+      "status": "reviewed_no_must_fix",
+      "finding": "C=1, e=0 and constant payoff are treated as true no-change cases."
+    },
+    {
+      "id": "centered_mean_increment",
+      "status": "reviewed_no_must_fix",
+      "finding": "The exact finite mean increment has second moment bounded by R^2(C-1)/4."
+    },
+    {
+      "id": "independent_complete_pair_variance",
+      "status": "reviewed_no_must_fix",
+      "finding": "The exact variance increment uses two independent full labels and paths, with second moment bounded by R^4(C^2-1)/16."
+    },
+    {
+      "id": "cantelli_tail_directions",
+      "status": "reviewed_no_must_fix",
+      "finding": "Mean lower and variance upper bounds use the correct opposite one-sided tails; zero variance is handled separately."
+    },
+    {
+      "id": "finite_pool_union",
+      "status": "reviewed_no_must_fix",
+      "finding": "Union control allows shared candidate samples and correlated statistics, but does not cover new same-batch adaptive candidates."
+    },
+    {
+      "id": "pairing_contract",
+      "status": "reviewed_no_must_fix",
+      "finding": "Each pair is internally independent and pairs are IID; overlapping all-pairs observations are not counted as IID."
+    },
+    {
+      "id": "risk_envelope",
+      "status": "reviewed_no_must_fix",
+      "finding": "Both branches of H_V are exact on [-V,V]; impossible upper bounds are rejected and feasible bounds are intersected with the true range."
+    },
+    {
+      "id": "all_sign_utility_bound",
+      "status": "reviewed_no_must_fix",
+      "finding": "Positive F lower bounds divide by kappa+epsilon; negative lower bounds divide by kappa-epsilon."
+    },
+    {
+      "id": "statistical_not_deterministic_gain",
+      "status": "reviewed_no_must_fix",
+      "finding": "A positive gate proves true finite expected gain only on the declared joint confidence event."
+    },
+    {
+      "id": "numerical_inclusion_budget",
+      "status": "reviewed_no_must_fix",
+      "finding": "Sample interval endpoints and upward tail radii have the correct direction; probabilistic numerical failures require an additional budget."
+    },
+    {
+      "id": "simulation_law_contract",
+      "status": "reviewed_no_must_fix",
+      "finding": "A simulated-law extension requires both bias and variance bounds under the actual simulated law."
+    },
+    {
+      "id": "unbounded_likelihood_failure",
+      "status": "reviewed_no_must_fix",
+      "finding": "Unresolved large likelihood paths may prevent acceptance, but cannot be discarded while retaining the original IID law."
+    },
+    {
+      "id": "fresh_batch_sequential_union",
+      "status": "reviewed_no_must_fix",
+      "finding": "History-conditioned current-law fresh IID validation and summable per-step budgets imply the stated simultaneous event."
+    },
+    {
+      "id": "telescoping_fixed_utility",
+      "status": "reviewed_no_must_fix",
+      "finding": "Only one accepted candidate per step or no change yields the claimed telescope within the same fixed model and payoff."
+    },
+    {
+      "id": "sample_and_path_cost",
+      "status": "reviewed_no_must_fix",
+      "finding": "The sufficient sample bounds retain exponential energy cost and count complete base-law paths and likelihood work."
+    },
+    {
+      "id": "unimplemented_interfaces",
+      "status": "reviewed_no_must_fix",
+      "finding": "No sampler, likelihood enclosure, simulated-law constants, checkpoint identity or training advantage is claimed implemented."
+    }
+  ],
+  "report": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NDU_JOINT_FINITE_SAMPLE_GAIN_REVIEW.zh.md",
+    "bytes": 10330,
+    "sha256": "648e23954d1f2e792d9531519acde62ab1188d8cf7966549c1699c4cecc091ee"
+  },
+  "execution": {
+    "scientific_evaluations": 0,
+    "path_samples": 0,
+    "model_forwards": 0,
+    "qualification_runs": 0,
+    "oracle_calls": 0,
+    "native_elf_calls": 0,
+    "backward_calls": 0,
+    "training_calls": 0,
+    "checkpoint_edits": 0,
+    "source_files_modified": 0,
+    "scope": "Only manuscript reading, independent mathematical review, stdlib text/SHA256 checks, and new review artifacts."
+  },
+  "remaining_interfaces": [
+    "A complete current-law joint path sampler or an explicitly controlled simulated law.",
+    "An effective likelihood/random-integral numerical enclosure, or simulated-law bias and variance controls.",
+    "The same original-task payoff, model and actual checkpoint parameter identity.",
+    "Predeclared candidate and storage binding, sample pairing, failure budgets and actual compute accounting."
+  ],
+  "claims_not_made": [
+    "Deterministic zero-failure gain.",
+    "A Gaussian score conditional on random Q.",
+    "Independent-cell marginal closure.",
+    "A numerical validation or scientific rerun.",
+    "Implemented recursive self-improvement, global optimization, architecture quality or training-cost advantage."
+  ]
+}

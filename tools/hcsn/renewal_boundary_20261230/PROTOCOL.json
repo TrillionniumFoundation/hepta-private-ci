@@ -1,0 +1,187 @@
+{
+  "schema": "hepta.hcsn.renewal-boundary-protocol.v1",
+  "frozen": true,
+  "case_names": [
+    "neutral",
+    "negative_drift",
+    "positive_drift",
+    "fast_low_noise",
+    "rare_positive_escape",
+    "high_diffusion",
+    "rare_neutral",
+    "short_window",
+    "one_possible_spike",
+    "refractory_seam_below",
+    "refractory_seam_exact",
+    "refractory_seam_above",
+    "max_terms_boundary",
+    "long_refractory",
+    "nearly_deterministic_drift",
+    "positive_noisy_drift",
+    "small_positive_noise",
+    "small_negative_noise",
+    "nondyadic_seam_positive",
+    "nondyadic_seam_negative"
+  ],
+  "high_precision_cases": [
+    "neutral",
+    "negative_drift",
+    "positive_drift",
+    "fast_low_noise",
+    "rare_positive_escape",
+    "high_diffusion"
+  ],
+  "inverse_names": [
+    "inverse_negative",
+    "inverse_neutral",
+    "inverse_positive",
+    "inverse_other_window"
+  ],
+  "boundary_case_names": [
+    "boundary_zero_drift",
+    "boundary_negative_drift",
+    "boundary_positive_drift"
+  ],
+  "boundary_rejection_names": [
+    "boundary_B_zero",
+    "boundary_Vreset_zero",
+    "boundary_ratio_below_domain",
+    "boundary_ratio_above_domain"
+  ],
+  "boundary_expected_checks": 99,
+  "rejection_names": [
+    "plain_list",
+    "float32",
+    "wrong_shape",
+    "meta",
+    "sparse",
+    "nan",
+    "infinity",
+    "x_below",
+    "x_above",
+    "mu_below",
+    "mu_above",
+    "sigma_zero",
+    "sigma_below",
+    "sigma_above",
+    "refractory_zero",
+    "refractory_below",
+    "refractory_above",
+    "time_zero",
+    "time_above",
+    "time_fraction_profile",
+    "mu_fraction_profile",
+    "inverse_requires_grad",
+    "inverse_nan_target",
+    "inverse_integer_target",
+    "inverse_negative_target",
+    "inverse_large_target",
+    "inverse_bool_budget",
+    "inverse_zero_budget",
+    "inverse_large_budget"
+  ],
+  "source_sha256": {
+    "README.md": "cc9729ffa1cf7a2d8e028aa19dc9d5a9f51baca4323ebc078e56330d5b13a5f2",
+    "boundary_controls.py": "7d2b8c42e4fa1733a6b13546a239bf8676dd99d97335e2a67f733f515f3a94ff",
+    "cases.py": "c1276a17aa4b174b4a9f16b579c865444d9e3b197b1631a9e9ec9f76303954a2",
+    "high_precision.py": "84ba24e65e7955e7fcd24605d2135c113369abe438d1ada7e9d6886b935de5cb",
+    "operator.py": "6d97b05d4c34adbf419029419a2ff4e2874aeb637667d344577a4088b8c6fa48",
+    "qualify.py": "efc6af12ffe55206c65e495fc4c25e484baff1d8e2ec82f9d23a054319782530",
+    "reference.py": "b76d350ebca15e3c3fb2e09afdf83e621fc8cf57b40d29860856d2564082dc5f",
+    "rejections.py": "acaef2b216ab5319e076ee905657e1a0c6261da5fac4b6efbe26e477287b67a5"
+  },
+  "expected_total_checks": 568,
+  "expected_execution_counts": {
+    "autograd_calls": 69,
+    "autograd_completed": 69,
+    "boundary_renewal_calls": 7,
+    "boundary_renewal_completed": 3,
+    "reference_renewal_calls": 31,
+    "reference_renewal_completed": 31,
+    "reference_first_passage_calls": 2015,
+    "reference_first_passage_completed": 2015,
+    "mpmath_values_calls": 12,
+    "mpmath_values_completed": 12,
+    "inverse_calls": 12,
+    "inverse_completed": 4,
+    "model_training_calls": 0,
+    "optimizer_updates": 0,
+    "checkpoint_reads": 0,
+    "training_sample_reads": 0
+  },
+  "value_scaled_tolerance": 2e-10,
+  "derivative_scaled_tolerance": 2e-10,
+  "scaled_error": "abs(a-b)/max(1,abs(a),abs(b))",
+  "high_precision_digits": [
+    80,
+    110
+  ],
+  "high_precision_stability_tolerance": "1e-65",
+  "inverse_iterations": 56,
+  "inverse_drift_tolerance": 1e-08,
+  "dynamic_cost_relations": {
+    "torch_renewal_calls": "50+sum(actual_inverse_forward_evaluations)",
+    "torch_renewal_completed": "27+sum(actual_inverse_forward_evaluations)",
+    "torch_log_ndtr_calls": "torch_renewal_completed",
+    "torch_log_ndtr_completed": "torch_renewal_completed"
+  },
+  "input_domain": {
+    "parameter_order": [
+      "x",
+      "mu",
+      "sigma",
+      "refractory",
+      "time"
+    ],
+    "shape": [
+      5
+    ],
+    "device": "cpu",
+    "dtype": "float64",
+    "x": [
+      0.125,
+      2.0
+    ],
+    "mu": [
+      -2.0,
+      2.0
+    ],
+    "sigma": [
+      0.125,
+      2.0
+    ],
+    "refractory": [
+      0.125,
+      2.0
+    ],
+    "time": "0<T<=8",
+    "fraction_bits": 128,
+    "execution_domain": "stored binary64 box intersect 128-bit numerator/denominator profile; not all positive mathematical times"
+  },
+  "boundary_input_domain": {
+    "parameter_order": [
+      "B",
+      "Vreset",
+      "mu",
+      "sigma",
+      "refractory",
+      "time"
+    ],
+    "B": [
+      0.125,
+      128.0
+    ],
+    "Vreset": [
+      0.125,
+      1024.0
+    ],
+    "derived_distance": "log(Vreset)-log(B) must pass the five-parameter domain; fixed within window"
+  },
+  "fixed_terms": 65,
+  "source_scope": "Expected count, event flux, first-spike risk and their five real-model derivatives, plus a fixed-window boundary chain. First excursion has no preceding refractory interval. Parameters constant over the window.",
+  "inverse_scope": "Four synthetic known-drift controls using independent reference targets; numerical parameter proposals only, with actual function-evaluation costs. No dataset, checkpoint or generic weight-learning advantage.",
+  "environment_policy": "Record pre-scientific distribution metadata and actual loaded Python/Torch/NumPy/SciPy/mpmath versions; require agreement. No inherited exact Torch-version gate.",
+  "failure_policy": "Publish source/protocol before one numerical qualification. Exclusive output, preserve every failure, no case deletion, tolerance relaxation or replay-until-pass.",
+  "cost_policy": "Attempt/completion counters include invalid public calls, all inverse forward evaluations and independent references. Internal kernels and scalar arithmetic are not separately instrumented.",
+  "scope": "Constant-window Brownian first-passage/reset expectation primitive and static boundary chain. No recurrent joint closure, moving-boundary dynamics, strict floating error enclosure, foundation-model quality, comparative training advantage or native HIA execution."
+}

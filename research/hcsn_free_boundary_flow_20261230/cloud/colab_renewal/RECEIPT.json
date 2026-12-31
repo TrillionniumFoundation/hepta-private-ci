@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.hcsn.renewal-boundary.colab-receipt.v1",
+  "request_id": "hcsn-fbd3-renewal-20261230-v1",
+  "provider": "colab",
+  "accelerator_requested": "cpu",
+  "actual_resource_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "protocol_publication_commit": "4f3ffc2cadbdf1bd1a89c76308dbbc1c4539c48d",
+  "source_task_sha256": "eaec93f8de54aac0bdcc9e5be00a754f994aa2df85b8c4884bd0fddbdf508572",
+  "source_bytes": 38490,
+  "request_digest": "bd49569c6380f2848ac81cb001717da5097c586fc366da9460ee77fd0d707b84",
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "actual_submissions": 1,
+  "created_at": "2026-12-30T11:32:54.317503+00:00",
+  "events": [
+    {
+      "at": "2026-12-30T11:32:54.317516+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-30T11:33:24.651098+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-30T11:33:35.750070+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2026-12-30T11:33:52.494656+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2026-12-30T11:33:52.503211+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2026-12-30T11:34:07.746402+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2026-12-30T11:34:07.750959+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2026-12-30T11:34:09.082164+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2026-12-30T11:34:09.087017+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-30T11:34:09.090535+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2026-12-30T11:34:55.338577+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2026-12-30T11:35:03.273555+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-30T11:35:40.003083+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-30T11:35:47.402339+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-30T11:35:47.414141+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2026-12-30T11:35:57.954101+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2026-12-30T11:35:57.957738+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "environment.json",
+      "bytes": 513,
+      "sha256": "424c3f48ba12431db87c662ce4218c8632a820fec9b206002f090b849bbcbbec"
+    },
+    {
+      "name": "qualification.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "qualification.stdout.txt",
+      "bytes": 663,
+      "sha256": "9931da9d02373da36dcd0070df039c7473af1eb915ae54d581c16e78aa774e2d"
+    },
+    {
+      "name": "renewal.json",
+      "bytes": 170575,
+      "sha256": "2c1430ec188fdc507fd890de73da7ed9e37ee77e9b862916226970c578c007c2"
+    },
+    {
+      "name": "result_summary.json",
+      "bytes": 707,
+      "sha256": "9c8a513de05ad9339d17be6999c2df92a7d1211e2efcc51874830fe012523ffa"
+    },
+    {
+      "name": "source_manifest.json",
+      "bytes": 1468,
+      "sha256": "47b2f3937488b87cf2a4aaf394372f13a1a90d27708e305f15ae89a46ca7c026"
+    }
+  ],
+  "missing_expected_artifacts": [],
+  "release": {
+    "phase": "released",
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "release_submit_attempts": 1,
+    "updated_at": "2026-12-30T11:35:57.813508+00:00"
+  },
+  "scope": "One frozen synthetic first-passage/reset qualification, including four declared drift inversions, executed on Colab CPU through HeptaRuntime. ROG routed and collected; no checkpoint, dataset or optimizer. Allocation and collection times are separate from the scientific child."
+}

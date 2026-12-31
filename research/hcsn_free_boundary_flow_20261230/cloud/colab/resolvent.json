@@ -1,0 +1,60 @@
+{
+  "seed": 30122026,
+  "source_baseline": "8de88fd39f823b7707b6906dbe7892b8855b20dd",
+  "kernel_blob": "509a4811d9f6ac9b96ef8933e82bd8ad6045f040",
+  "runtime": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "mpmath": "1.3.0"
+  },
+  "status": "all_checks_passed",
+  "A7_comparison": {
+    "evaluations": 1309,
+    "max_scaled_value_error": 7.033194462818562e-13,
+    "max_scaled_jacobian_error": 1.0909259395184838e-10,
+    "excluded_profiles": []
+  },
+  "green_integral": {
+    "evaluations": 20,
+    "max_scaled_error": 1.0362571401035189e-13,
+    "max_log_absolute_omitted_hit_tail_bound": -15192.482606863723,
+    "note": "The exponential and constant tail is integrated analytically. The omitted F/G tail has an analytic upper bound evaluated in F64 log space, without directed rounding."
+  },
+  "liquidity_blend_seams": {
+    "evaluations": 36,
+    "hm": [
+      0.025,
+      0.05
+    ],
+    "max_scaled_value_or_jacobian_error": 1.760342011292888e-11
+  },
+  "high_precision": {
+    "digits": 80,
+    "value_evaluations": 32,
+    "max_scaled_value_error": 1.0053087376335309e-14,
+    "tiny_equity_max_relative_error": 1.6653345369377348e-15,
+    "jacobian_directions": 60,
+    "max_scaled_jacobian_error": 3.189815076596885e-13
+  },
+  "timings": {
+    "0.0": {
+      "A7_median_seconds_per_value_and_jacobian": 0.004724792000003062,
+      "resolvent_median_seconds_per_value_and_jacobian": 0.0033132936111112737
+    },
+    "0.01": {
+      "A7_median_seconds_per_value_and_jacobian": 0.0014282337222210925,
+      "resolvent_median_seconds_per_value_and_jacobian": 0.0026153283888940373
+    },
+    "0.1": {
+      "A7_median_seconds_per_value_and_jacobian": 0.001495805611114065,
+      "resolvent_median_seconds_per_value_and_jacobian": 0.0011441903888946097
+    }
+  },
+  "scope": "Alternative equity representation; shared boundary and local series. Finite F64 tests, no universal error bound or network training speed claim.",
+  "source_sha256": {
+    "resolvent.py": "63b243c38413909d7bf828277d4bf760ce831f0c244132e01c4862a1b6880a4b",
+    "verify.py": "5afb9cf084a4ff77d8ef3e783bc77b3346bd9203b0955c81cda67f470e7613e7"
+  },
+  "elapsed_seconds": 111.59420533499997
+}

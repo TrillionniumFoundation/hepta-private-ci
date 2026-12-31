@@ -1,0 +1,51 @@
+{
+  "schema": "hcsn_joint9_compute_route_preflight_v1",
+  "colab": {
+    "ok": true,
+    "observed_at": "2026-12-31T00:08:16.704253+00:00",
+    "candidates": [
+      {
+        "provider": "colab",
+        "ready": true,
+        "authenticated": true,
+        "profile_binding_ready": true,
+        "active_runtime_count": 0
+      },
+      {
+        "provider": "colab",
+        "ready": true,
+        "authenticated": true,
+        "profile_binding_ready": true,
+        "active_runtime_count": 0
+      },
+      {
+        "provider": "colab",
+        "ready": true,
+        "authenticated": true,
+        "profile_binding_ready": true,
+        "active_runtime_count": 0
+      }
+    ],
+    "allocation_guaranteed": false,
+    "scientific_task_started": false
+  },
+  "subsequent_dispatch": {
+    "error_code": "UNAVAILABLE",
+    "error": "request audit unavailable; dispatch refused",
+    "affected": [
+      "read-only file discovery",
+      "owned PTY runtime locator",
+      "Kaggle CPU capacity observation"
+    ],
+    "scientific_task_started": false
+  },
+  "fallback": {
+    "provider": "GitHub Actions",
+    "authorization": "Existing request authorizes experiments and remote GitHub publication",
+    "source_published_before_execution": true,
+    "private_inputs": false,
+    "outer_task_wall_limit_seconds": 600,
+    "internal_qualification_wall_limit_seconds": 540,
+    "output_bytes_limit": 8388608
+  }
+}

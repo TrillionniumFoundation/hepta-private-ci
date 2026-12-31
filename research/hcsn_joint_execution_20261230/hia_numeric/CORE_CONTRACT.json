@@ -1,0 +1,423 @@
+{
+  "current_owner_discovery": {
+    "error_code": "HIA_OWNER_UNAVAILABLE",
+    "permissions_granted": false,
+    "reason": "job start index unavailable; no new launch",
+    "requests_started": 0,
+    "status": "unavailable"
+  },
+  "foreign_abi": {
+    "c_signature": "uint64_t joint9_step(uint8_t *buffer, uint64_t length); same for joint9_dot",
+    "caller_assumptions": [
+      "live allocation",
+      "claimed span fits allocation",
+      "exclusive mutable allocation throughout synchronous call",
+      "Linux x86-64 LP64 little endian",
+      "trusted loader, linker, libc abort and hardware"
+    ],
+    "max_exports_supported": 128,
+    "max_extent_selected": 1024,
+    "max_extent_supported": 1048576,
+    "max_stack_frame_bytes": 65536,
+    "no_native_vm_quota": true,
+    "program_result_bits": 32,
+    "returned_word_bits": 64,
+    "status_codes": {
+      "address": 3,
+      "alias": 4,
+      "extent": 1,
+      "null": 2,
+      "ok": 0
+    },
+    "status_shift": 32
+  },
+  "instructions": [
+    {
+      "attributes": [
+        "value"
+      ],
+      "effects": [],
+      "guards": [],
+      "name": "const",
+      "operands": [],
+      "resource_transition": "none",
+      "results": [
+        "declared:scalar"
+      ],
+      "semantic_rule": "exact_scalar_literal",
+      "since": 1,
+      "traps": []
+    },
+    {
+      "attributes": [],
+      "effects": [
+        "trap"
+      ],
+      "guards": [],
+      "name": "int.add.checked",
+      "operands": [
+        "integer",
+        "=0"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "=0"
+      ],
+      "semantic_rule": "integer_add_checked",
+      "since": 1,
+      "traps": [
+        "overflow"
+      ]
+    },
+    {
+      "attributes": [],
+      "effects": [
+        "trap"
+      ],
+      "guards": [],
+      "name": "int.sub.checked",
+      "operands": [
+        "integer",
+        "=0"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "=0"
+      ],
+      "semantic_rule": "integer_sub_checked",
+      "since": 1,
+      "traps": [
+        "overflow"
+      ]
+    },
+    {
+      "attributes": [],
+      "effects": [
+        "trap"
+      ],
+      "guards": [],
+      "name": "int.mul.checked",
+      "operands": [
+        "integer",
+        "=0"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "=0"
+      ],
+      "semantic_rule": "integer_mul_checked",
+      "since": 1,
+      "traps": [
+        "overflow"
+      ]
+    },
+    {
+      "attributes": [],
+      "effects": [
+        "trap"
+      ],
+      "guards": [],
+      "name": "int.shr.checked",
+      "operands": [
+        "integer",
+        "=0"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "=0"
+      ],
+      "semantic_rule": "integer_shr_checked",
+      "since": 1,
+      "traps": [
+        "overflow"
+      ]
+    },
+    {
+      "attributes": [],
+      "effects": [],
+      "guards": [],
+      "name": "bit.and",
+      "operands": [
+        "integer",
+        "=0"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "=0"
+      ],
+      "semantic_rule": "bit_and",
+      "since": 1,
+      "traps": []
+    },
+    {
+      "attributes": [],
+      "effects": [],
+      "guards": [],
+      "name": "compare.eq",
+      "operands": [
+        "equality",
+        "=0"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "bool"
+      ],
+      "semantic_rule": "compare_eq",
+      "since": 1,
+      "traps": []
+    },
+    {
+      "attributes": [],
+      "effects": [],
+      "guards": [],
+      "name": "compare.lt",
+      "operands": [
+        "integer",
+        "=0"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "bool"
+      ],
+      "semantic_rule": "compare_lt",
+      "since": 1,
+      "traps": []
+    },
+    {
+      "attributes": [],
+      "effects": [],
+      "guards": [],
+      "name": "compare.le",
+      "operands": [
+        "integer",
+        "=0"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "bool"
+      ],
+      "semantic_rule": "compare_le",
+      "since": 1,
+      "traps": []
+    },
+    {
+      "attributes": [],
+      "effects": [],
+      "guards": [],
+      "name": "compare.gt",
+      "operands": [
+        "integer",
+        "=0"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "bool"
+      ],
+      "semantic_rule": "compare_gt",
+      "since": 1,
+      "traps": []
+    },
+    {
+      "attributes": [],
+      "effects": [],
+      "guards": [],
+      "name": "compare.ge",
+      "operands": [
+        "integer",
+        "=0"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "bool"
+      ],
+      "semantic_rule": "compare_ge",
+      "since": 1,
+      "traps": []
+    },
+    {
+      "attributes": [],
+      "effects": [],
+      "guards": [],
+      "name": "bool.and",
+      "operands": [
+        "bool",
+        "bool"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "bool"
+      ],
+      "semantic_rule": "bool_and",
+      "since": 1,
+      "traps": []
+    },
+    {
+      "attributes": [],
+      "effects": [],
+      "guards": [],
+      "name": "select",
+      "operands": [
+        "bool",
+        "scalar",
+        "=1"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "=1"
+      ],
+      "semantic_rule": "scalar_select",
+      "since": 1,
+      "traps": []
+    },
+    {
+      "attributes": [],
+      "effects": [],
+      "guards": [],
+      "name": "buffer.len",
+      "operands": [
+        "bytes"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "usize"
+      ],
+      "semantic_rule": "byte_extent",
+      "since": 1,
+      "traps": []
+    },
+    {
+      "attributes": [],
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "guards": [
+        "read:0"
+      ],
+      "name": "buffer.load.u64.le",
+      "operands": [
+        "view",
+        "usize"
+      ],
+      "resource_transition": "none",
+      "results": [
+        "u64"
+      ],
+      "semantic_rule": "checked_unaligned_u64_little_load",
+      "since": 9,
+      "traps": [
+        "bounds"
+      ]
+    },
+    {
+      "attributes": [],
+      "effects": [
+        "write",
+        "trap"
+      ],
+      "guards": [
+        "write:0"
+      ],
+      "name": "buffer.store.u64.le",
+      "operands": [
+        "mutbuf",
+        "usize",
+        "u64"
+      ],
+      "resource_transition": "none",
+      "results": [],
+      "semantic_rule": "check_complete_range_before_u64_little_store",
+      "since": 9,
+      "traps": [
+        "bounds"
+      ]
+    }
+  ],
+  "new_public_research_profiles": [
+    {
+      "accepted_graph": "entire canonical Core must match fixed R50 software reference",
+      "arbitrary_graph": false,
+      "domain": "u64 binary64 bit patterns; canonical NaN; SSE2 RNE; gradual underflow; no FMA",
+      "exports": [
+        "add64",
+        "mul64"
+      ],
+      "general_f64_opcode": false,
+      "installed_adoption_observed": false,
+      "selection": "r50-scalar-rne-canonical-v1",
+      "special_functions": false
+    },
+    {
+      "accepted_graph": "entire canonical Core must match fixed F32-lifted GEMM reference",
+      "arbitrary_graph": false,
+      "domain": "finite F32 operands exactly lifted to binary64; sequential mul/add",
+      "exports": [
+        "r17_gemm2x128"
+      ],
+      "installed_adoption_observed": false,
+      "selection": "r50-gemm2x128-f32lifted-rne-v1",
+      "shape": {
+        "k": 128,
+        "n_max": 512,
+        "n_min": 1,
+        "rows": 2
+      },
+      "special_functions": false
+    }
+  ],
+  "observed_date": "2026-12-30",
+  "schema": "hepta.hcsn.hia-joint9-contract.v1",
+  "scope": "Frozen source contracts guide authoring; neither old catalog hashes nor public source commits grant current HIA execution permission.",
+  "selected_core_schema": "hepta.hia.program.v9",
+  "selected_native_profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+  "source_verifier_budgets": {
+    "max_blocks_per_function": 4096,
+    "max_bytes": 8388608,
+    "max_depth": 64,
+    "max_functions": 1024,
+    "max_nodes": 262144
+  },
+  "sources": [
+    {
+      "catalog_declared_sha256": "de65169bc3c88a69dddd4049ea40a7109fd1a450f5bff1fc557bb93a929e9577",
+      "git_blob": "a61f1a76cf756d2d8eb03b7976fb352ea855d244",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/809f3523b585a33f2229db941de052cce9b35be8/docs/hia-opcode-catalog.v9.json"
+    },
+    {
+      "git_blob": "505343fd31b49fedcd1278fff05cd25532f0dc4f",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/809f3523b585a33f2229db941de052cce9b35be8/hepta/hia_program_native.py"
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/809f3523b585a33f2229db941de052cce9b35be8/hepta/hia_native_byte_abi.py"
+    },
+    {
+      "git_blob": "0f38e65a4e69a6d643bb19cf6b65a97db84bfbbe",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/809f3523b585a33f2229db941de052cce9b35be8/tools/hia_c_header.py"
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/809f3523b585a33f2229db941de052cce9b35be8/hepta/hia_binary64_profile_dispatch.py"
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/809f3523b585a33f2229db941de052cce9b35be8/hepta/hia_binary64_sse2.py"
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/809f3523b585a33f2229db941de052cce9b35be8/hepta/hia_binary64_gemm.py"
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a49a7fb0eb60f6136ce5cc98af21b37997a9d824/research/hcsn_free_boundary_flow_20261230/HIA_OPERATOR_INTEGRATION.zh.md"
+    },
+    {
+      "sha256": "f41b6af48a1317897ec80cf9395ac0cd7bc64ae61dfa5d4bdab16e75af26dadd",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a49a7fb0eb60f6136ce5cc98af21b37997a9d824/research/hcsn_free_boundary_flow_20261230/hia_pair_edit_v1/BUILD_EVIDENCE.json"
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a49a7fb0eb60f6136ce5cc98af21b37997a9d824/tools/hcsn/drift_weight_program_20261230/native.py"
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f6e3c9529bd8f1e450b5b7be42dfb9327211b1cc/AGENTS.md"
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/809f3523b585a33f2229db941de052cce9b35be8/hepta/hia_program.py"
+    }
+  ]
+}

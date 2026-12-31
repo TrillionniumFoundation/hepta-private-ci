@@ -1,0 +1,349 @@
+# Optional CPU numerical qualification; existing required checks still apply.
+name: HCSN Torch flow and renewal qualification
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/hcsn-torch-fixed-flow.yml"
+      - "tools/hcsn/torch_fixed_flow_v2_20261230/**"
+      - "tools/hcsn/closed_loop_flow_20261230/**"
+      - "tools/hcsn/renewal_boundary_20261230/**"
+      - "tools/hcsn/nonautonomous_linear_20261230/**"
+      - "tools/hcsn/zero_slope_oracle_20261230/**"
+      - "research/hcsn_free_boundary_flow_20261230/cloud/colab_nonautonomous/nonautonomous.json.gz"
+      - "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py"
+      - "tools/hcsn/time_ordered_flow_20261230/flow.py"
+      - "tools/hcsn/time_ordered_flow_20261230/sensitivity.py"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/hcsn-torch-fixed-flow.yml"
+      - "tools/hcsn/torch_fixed_flow_v2_20261230/**"
+      - "tools/hcsn/closed_loop_flow_20261230/**"
+      - "tools/hcsn/renewal_boundary_20261230/**"
+      - "tools/hcsn/nonautonomous_linear_20261230/**"
+      - "tools/hcsn/zero_slope_oracle_20261230/**"
+      - "research/hcsn_free_boundary_flow_20261230/cloud/colab_nonautonomous/nonautonomous.json.gz"
+      - "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py"
+      - "tools/hcsn/time_ordered_flow_20261230/flow.py"
+      - "tools/hcsn/time_ordered_flow_20261230/sensitivity.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hcsn-torch-fixed-flow-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  autograd:
+    name: HCSN fixed-grid, feedback and renewal derivatives
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Initialize result directory on the runner
+        run: |
+          set -euo pipefail
+          HCSN_AUTOGRAD_RESULTS="$RUNNER_TEMP/hcsn-torch-results"
+          mkdir -p "$HCSN_AUTOGRAD_RESULTS"
+          printf 'HCSN_AUTOGRAD_RESULTS=%s\n' "$HCSN_AUTOGRAD_RESULTS" >> "$GITHUB_ENV"
+
+      - name: Checkout exact candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/torch_fixed_flow_v2_20261230
+            tools/hcsn/closed_loop_flow_20261230
+            tools/hcsn/renewal_boundary_20261230
+            tools/hcsn/nonautonomous_linear_20261230
+            tools/hcsn/zero_slope_oracle_20261230
+            research/hcsn_free_boundary_flow_20261230/cloud/colab_nonautonomous
+            tools/hcsn/calibrated_operator_r11_20261031
+            tools/hcsn/time_ordered_flow_20261230
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Record exact source identity
+        id: identity
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git rev-parse HEAD > "$HCSN_AUTOGRAD_RESULTS/tested-sha.txt"
+          python --version > "$HCSN_AUTOGRAD_RESULTS/python-version.txt"
+          sha256sum \
+            tools/hcsn/torch_fixed_flow_v2_20261230/operator.py \
+            tools/hcsn/torch_fixed_flow_v2_20261230/phi_controls.py \
+            tools/hcsn/torch_fixed_flow_v2_20261230/qualify.py \
+            tools/hcsn/torch_fixed_flow_v2_20261230/PROTOCOL.json \
+            tools/hcsn/time_ordered_flow_20261230/flow.py \
+            tools/hcsn/time_ordered_flow_20261230/sensitivity.py \
+            > "$HCSN_AUTOGRAD_RESULTS/SHA256SUMS"
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          sources = {}
+          for directory in ("closed_loop_flow_20261230", "renewal_boundary_20261230", "nonautonomous_linear_20261230", "zero_slope_oracle_20261230"):
+              for path in sorted((Path("tools/hcsn") / directory).iterdir()):
+                  if path.is_file() and path.suffix in (".py", ".json", ".md"):
+                      raw = path.read_bytes()
+                      sources[str(path)] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+          kernel = Path("tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py")
+          previous = Path("research/hcsn_free_boundary_flow_20261230/cloud/colab_nonautonomous/nonautonomous.json.gz")
+          for path in (kernel, previous):
+              raw = path.read_bytes()
+              sources[str(path)] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+          target = Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "feedback-renewal-source-identities.json"
+          target.write_text(json.dumps(sources, indent=2) + "\n")
+          PY
+
+      - name: Install pinned CPU qualification dependencies
+        id: dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.16.3 mpmath==1.3.0 \
+            2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/install-numerics.log"
+          python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu \
+            2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/install-torch.log"
+          python -m pip freeze > "$HCSN_AUTOGRAD_RESULTS/installed-packages.txt"
+          python - <<'PY'
+          import importlib.metadata
+          import json
+          import os
+          import platform
+          from pathlib import Path
+          preflight = {
+              "python": platform.python_version(),
+              "platform": platform.platform(),
+              "installed_distribution_versions": {
+                  name: importlib.metadata.version(name)
+                  for name in ("numpy", "scipy", "torch", "mpmath")
+              },
+              "scope": "Distribution metadata before scientific imports; compare to loaded result versions.",
+          }
+          target = Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "environment-preflight.json"
+          target.write_text(json.dumps(preflight, indent=2) + "\n")
+          PY
+
+      - name: Qualify forward propagation and fixed-grid backward
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.torch_fixed_flow_v2_20261230.qualify \
+            --output "$HCSN_AUTOGRAD_RESULTS/torch-fixed-flow-v2.json" \
+            2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/qualification.log"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          result = json.loads((Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "torch-fixed-flow-v2.json").read_text())
+          protocol = json.loads(Path("tools/hcsn/torch_fixed_flow_v2_20261230/PROTOCOL.json").read_text())
+          assert result["schema"] == "hepta.hcsn.torch-fixed-flow-result.v2"
+          assert result["all_passed"] is True and not result["failures"]
+          assert result["checks"] == len(result["check_records"]) == protocol["expected_total_checks"] == 676
+          assert len(result["cases"]) == protocol["expected_cases"] == 20
+          assert len(result["rejections"]) == len(protocol["rejection_names"]) == 41
+          assert len(result["phi_controls"]) == protocol["expected_phi_controls"] == 11
+          print("Frozen v2 result structure and complete check count match.")
+          PY
+
+      - name: Qualify complete cell and memory feedback
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.closed_loop_flow_20261230.qualify \
+            --output "$HCSN_AUTOGRAD_RESULTS/closed-loop.json" \
+            2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/closed-loop.log"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          result = json.loads((Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "closed-loop.json").read_text())
+          protocol = json.loads(Path("tools/hcsn/closed_loop_flow_20261230/PROTOCOL.json").read_text())
+          assert result["schema"] == "hepta.hcsn.finite-closed-loop-result.v1"
+          assert result["all_passed"] is True and not result["failures"]
+          assert result["checks"] == len(result["check_records"]) == protocol["expected_total_checks"] == 301
+          assert all(row["passed"] for row in result["check_records"])
+          assert len(result["BP_cases"]) == len(protocol["case_names"]) == 3
+          assert len(result["rejections"]) == len(protocol["rejection_names"]) == 40
+          preflight = json.loads((Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "environment-preflight.json").read_text())
+          actual = result["environment"]
+          assert actual["python"] == preflight["python"]
+          assert actual["platform"] == preflight["platform"]
+          for name in ("numpy", "scipy", "torch"):
+              assert actual[name] == preflight["installed_distribution_versions"][name]
+          assert actual["device"] == "cpu" and actual["dtype"] == "float64" and actual["torch_threads"] == 1
+          print("Complete feedback qualification and frozen count match.")
+          PY
+
+      - name: Qualify first-passage renewal and scalar inverse controls
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.renewal_boundary_20261230.qualify \
+            --output "$HCSN_AUTOGRAD_RESULTS/renewal.json" \
+            2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/renewal.log"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          result = json.loads((Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "renewal.json").read_text())
+          protocol = json.loads(Path("tools/hcsn/renewal_boundary_20261230/PROTOCOL.json").read_text())
+          assert result["schema"] == "hepta.hcsn.renewal-boundary-result.v1"
+          assert result["all_passed"] is True and not result["failures"]
+          assert result["checks"] == len(result["check_records"]) == protocol["expected_total_checks"] == 568
+          assert all(row["passed"] for row in result["check_records"])
+          assert [row["name"] for row in result["cases"]] == protocol["case_names"]
+          assert [row["name"] for row in result["inverse_controls"]] == protocol["inverse_names"]
+          assert len(result["cases"]) == 20 and len(result["inverse_controls"]) == 4
+          assert len(result["rejections"]) + len(result["boundary_controls"]["rejections"]) == 33
+          preflight = json.loads((Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "environment-preflight.json").read_text())
+          actual = result["environment"]
+          assert actual["python"] == preflight["python"]
+          assert actual["platform"] == preflight["platform"]
+          for name in ("numpy", "scipy", "torch", "mpmath"):
+              assert actual[name] == preflight["installed_distribution_versions"][name]
+          assert actual["device"] == "cpu" and actual["dtype"] == "float64" and actual["torch_threads"] == 1
+          print("Renewal qualification, inverse controls and frozen count match.")
+          PY
+
+      - name: Qualify affine calendar drift and four-parameter renewal backward
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.nonautonomous_linear_20261230.qualify \
+            --output "$HCSN_AUTOGRAD_RESULTS/nonautonomous.json" \
+            2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/nonautonomous.log"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          result = json.loads((Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "nonautonomous.json").read_text())
+          protocol = json.loads(Path("tools/hcsn/nonautonomous_linear_20261230/PROTOCOL.json").read_text())
+          assert result["schema"] == "hepta.hcsn.nonautonomous-linear-result.v1"
+          assert result["all_passed"] is True and not result["failures"]
+          assert result["checks"] == len(result["check_records"]) == protocol["expected_total_checks"] == 779
+          assert all(row["passed"] for row in result["check_records"])
+          assert [row["name"] for row in result["cases"]] == [row["name"] for row in protocol["cases"]]
+          assert len(result["cases"]) == protocol["expected_cases"] == 20
+          assert [row["name"] for row in result["rejections"]] == protocol["rejection_names"]
+          assert len(result["rejections"]) == 58
+          assert result["execution_counts"] == protocol["expected_execution_counts"]
+          assert result["protocol"] == protocol and protocol["frozen"] is True
+          preflight = json.loads((Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "environment-preflight.json").read_text())
+          actual = result["environment"]
+          assert actual["python"] == preflight["python"]
+          assert actual["platform"] == preflight["platform"]
+          for name in ("numpy", "scipy", "torch"):
+              assert actual[name] == preflight["installed_distribution_versions"][name]
+          assert actual["device"] == "cpu" and actual["dtype"] == "float64" and actual["torch_threads"] == 1
+          print("Affine-drift forward, four-parameter backward, gauge and frozen counts match.")
+          PY
+
+      - name: Qualify continuous zero-slope renewal tangent oracle
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.zero_slope_oracle_20261230.qualify \
+            --output "$HCSN_AUTOGRAD_RESULTS/zero-slope-oracle.json" \
+            2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/zero-slope-oracle.log"
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          output = Path(os.environ["HCSN_AUTOGRAD_RESULTS"])
+          module = Path("tools/hcsn/zero_slope_oracle_20261230")
+          result = json.loads((output / "zero-slope-oracle.json").read_text())
+          protocol_raw = (module / "PROTOCOL.json").read_bytes()
+          protocol = json.loads(protocol_raw)
+          identities = json.loads((output / "feedback-renewal-source-identities.json").read_text())
+          assert result["schema"] == "hepta.hcsn.zero-slope-oracle-result.v1"
+          assert result["all_passed"] is True and not result["failures"]
+          assert result["checks"] == len(result["check_records"]) == protocol["expected_total_checks"] == 151
+          assert all(row["passed"] is True for row in result["check_records"])
+          assert len({(row["name"], row["detail"]) for row in result["check_records"]}) == 151
+          assert result["protocol"] == protocol and protocol["frozen"] is True
+          assert result["source_sha256"]["PROTOCOL.json"] == hashlib.sha256(protocol_raw).hexdigest()
+          assert set(result["source_sha256"]) == {"oracle.py", "qualify.py", "README.md", "PROTOCOL.json"}
+          for name, digest in result["source_sha256"].items():
+              path = module / name
+              raw = path.read_bytes()
+              assert identities[str(path)] == {"bytes": len(raw), "sha256": digest}
+              assert hashlib.sha256(raw).hexdigest() == digest
+          assert {name: digest for name, digest in result["source_sha256"].items()
+                  if name != "PROTOCOL.json"} == protocol["source_sha256"]
+          old = protocol["previous_result"]
+          previous_path = Path(old["repo_relative_path"])
+          assert identities[str(previous_path)] == {"bytes": old["gzip_bytes"], "sha256": old["gzip_sha256"]}
+          assert result["previous_result"] == {
+              "carrier_bytes": old["gzip_bytes"], "carrier_sha256": old["gzip_sha256"],
+              "original_bytes": old["original_bytes"], "original_sha256": old["original_sha256"],
+          }
+          assert len(result["families"]) == len(protocol["families"]) == 2
+          assert [{"family": row["family"], "a": row["a"]} for row in result["families"]] == protocol["families"]
+          assert len(result["volterra_points"]) == 8
+          assert [(row["family"], row["a"], row["s"], row["u"]) for row in result["volterra_points"]] == [
+              (family["family"], family["a"], s, u)
+              for family in protocol["families"] for s, u in protocol["points"]
+          ]
+          assert all(row["status"] == "completed" and row["checks_passed"] is True
+                     for row in result["families"] + result["volterra_points"])
+          assert len(result["rejections"]) == len(protocol["rejection_names"]) == 8
+          assert [row["name"] for row in result["rejections"]] == protocol["rejection_names"]
+          assert all(row["passed"] is True for row in result["rejections"])
+          counts = result["execution_counts"]
+          dynamic = {"oracle": "scipy_integrand_calls", "qualification": "mp_integrand_calls"}
+          assert set(counts) == set(protocol["expected_execution_counts"])
+          for group, expected in protocol["expected_execution_counts"].items():
+              assert set(counts[group]) == set(expected) | {dynamic[group]}
+              assert {name: counts[group][name] for name in expected} == expected
+          scipy_traces = [trace for row in result["families"] + result["volterra_points"] for trace in row["scipy_trace"]]
+          mp_traces = [trace for row in result["families"] for trace in row["mpmath_trace"]]
+          assert len(scipy_traces) == counts["oracle"]["scipy_quad_completed"] == 24
+          assert len(mp_traces) == counts["qualification"]["mp_quad_completed"] == 16
+          assert all(trace["integrand_calls"] == trace["reported_neval"] for trace in scipy_traces)
+          assert sum(trace["integrand_calls"] for trace in scipy_traces) == counts["oracle"]["scipy_integrand_calls"]
+          assert sum(trace["integrand_calls"] for trace in mp_traces) == counts["qualification"]["mp_integrand_calls"]
+          assert result["saved_grid_diagnostics_error"] is None
+          assert [row["family"] for row in result["saved_grid_diagnostics"]] == [row["family"] for row in protocol["families"]]
+          assert all(row["N"] == old["selected_N"] for row in result["saved_grid_diagnostics"])
+          # Saved-grid errors and observed orders remain diagnostics without a new acceptance gate.
+          preflight = json.loads((output / "environment-preflight.json").read_text())
+          actual = result["environment"]
+          assert actual["python"] == preflight["python"]
+          assert actual["platform"] == preflight["platform"]
+          for name in ("numpy", "scipy", "mpmath"):
+              assert actual[name] == preflight["installed_distribution_versions"][name]
+          assert actual["device"] == "cpu" and actual["scipy_dtype"] == "float64"
+          assert actual["mpmath_working_dps_observed"] == protocol["mpmath"]["dps"] == 80
+          assert actual["torch_imported"] is False
+          assert actual["thread_environment"] == {name: "1" for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS")}
+          print("Continuous zero-slope oracle, frozen identities and measured counters match; saved-grid errors remain diagnostics.")
+          PY
+
+      - name: Preserve results and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: hcsn-torch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hcsn-torch-results/
+          if-no-files-found: warn
+          retention-days: 30

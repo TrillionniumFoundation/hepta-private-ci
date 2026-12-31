@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.hcsn.renewal-boundary.execution-plan.v1",
+  "status": "source and protocol frozen after independent static review, before numerical execution",
+  "request_id": "hcsn-fbd3-renewal-20261230-v1",
+  "provider": "colab",
+  "accelerator": "cpu",
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "source_files": 9,
+  "task_bytes": 38490,
+  "task_sha256": "eaec93f8de54aac0bdcc9e5be00a754f994aa2df85b8c4884bd0fddbdf508572",
+  "archive_sha256": "c2961cac8c158067271e832d8865103c91953c7db60a88fbfc0052546deaa923",
+  "builder_sha256": "158ade01f5bd4fc86a663ecfc82d0726d22788cd01fea96167d0ebf161b5a5c4",
+  "protocol_sha256": "eb28426d6ac200a8a7067f388aed39d352cf986a551e3dd17da894a907d8f803",
+  "reviewed_unfrozen_protocol_sha256": "fa20e39cb37ee28d21881c7a2d84187d3ab44b7fb6d7e6f18e753aa9bbf6d34e",
+  "freeze_change": "only false to true; all eight source pins unchanged",
+  "expected_checks": 568,
+  "expected_rejections": 33,
+  "numerical_runs_before_plan": 0,
+  "scientific_child_timeout_seconds": 300,
+  "artifacts": [
+    "renewal.json",
+    "source_manifest.json",
+    "environment.json",
+    "result_summary.json",
+    "qualification.stdout.txt",
+    "qualification.stderr.txt"
+  ],
+  "environment_validation": "Compare recorded pre-scientific package metadata with actual loaded Python/Torch/NumPy/SciPy/mpmath versions; import failures must remain in driver logs/receipt.",
+  "inverse_controls": "Four synthetic drift inversions; all forward evaluations charged, no backward or optimizer within those controls.",
+  "scope": "Constant-window Brownian first-passage/reset expectation primitive and static boundary chain. No recurrent joint closure, moving-boundary dynamics, strict floating error enclosure, foundation-model quality, comparative training advantage or native HIA execution.",
+  "failure_policy": "Publish source/protocol before one numerical qualification. Exclusive output, preserve every failure, no case deletion, tolerance relaxation or replay-until-pass."
+}

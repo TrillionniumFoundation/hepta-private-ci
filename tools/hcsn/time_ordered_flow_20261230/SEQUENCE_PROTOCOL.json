@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.hcsn.sequence-protocol.v1",
+  "seed": 20261230,
+  "flow_sha256": "37e729829a22e2fe783ee804ac5afd6bc5f62bf68e66ab823aa0e4ea31347f90",
+  "dimensions": [2, 3, 5, 10],
+  "segments": {"2": 3, "3": 3, "5": 3, "10": 2},
+  "durations": [0.125, 0.25, 0.375],
+  "tolerance": 0.002,
+  "integer_bits": 52,
+  "max_terms": 128,
+  "uncertainty_radius": [1, 1000],
+  "greedy_vertex_cases": 24,
+  "greedy_vertex_dimensions": [2, 3, 4],
+  "cold_prefix_segments": 1,
+  "ode_rtol": 2e-13,
+  "ode_atol": 2e-15,
+  "two_state_digits": 90,
+  "resource_profile": {
+    "maximum_dimension": 16,
+    "maximum_plans": 16,
+    "maximum_basis_calls": 128,
+    "maximum_basis_steps": 1024,
+    "maximum_steps_per_plan": 128,
+    "maximum_plan_fraction_bits": 128,
+    "maximum_law_fraction_bits": 4096,
+    "maximum_json_bytes": 131072
+  },
+  "scope": "Exact simplex-box composition for externally fixed affine Plans. Not a state-adaptive closed loop, new Markov/LP algorithm or training benchmark.",
+  "failure_policy": "Preserve failed checks and exceptions; exclusive result output; do not adjust thresholds after observing results."
+}

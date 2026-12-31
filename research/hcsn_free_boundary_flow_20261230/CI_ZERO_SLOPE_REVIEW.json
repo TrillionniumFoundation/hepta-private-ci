@@ -1,0 +1,319 @@
+{
+  "schema": "hepta.hcsn.zero-slope-ci-static-review.v1",
+  "date": "2026-12-30",
+  "status": "local_static_and_saved_result_structure_checks_passed",
+  "authorized_repo_changes": [
+    ".github/workflows/hcsn-torch-fixed-flow.yml",
+    "research/hcsn_free_boundary_flow_20261230/CI_ZERO_SLOPE_REVIEW.json"
+  ],
+  "workflow": {
+    "path": ".github/workflows/hcsn-torch-fixed-flow.yml",
+    "bytes": 20192,
+    "sha256": "fc6901401501cba2078074873b272c1236bb471f05c419251ad0ad72f515f371"
+  },
+  "baseline": {
+    "bytes": 13595,
+    "sha256": "e1199826a5cc8aebdbfd866ec86c4a0fe578f7a048b3ba717599cd9b5c330707"
+  },
+  "integration": {
+    "entrypoint": "python -B -m tools.hcsn.zero_slope_oracle_20261230.qualify",
+    "trigger_additions": [
+      "tools/hcsn/zero_slope_oracle_20261230/**",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab_nonautonomous/nonautonomous.json.gz"
+    ],
+    "trigger_events": [
+      "pull_request",
+      "push to main"
+    ],
+    "sparse_additions": [
+      "tools/hcsn/zero_slope_oracle_20261230",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab_nonautonomous"
+    ],
+    "identity_manifest": "feedback-renewal-source-identities.json records the four new module files and the bound prior gzip",
+    "result": "zero-slope-oracle.json",
+    "log": "zero-slope-oracle.log",
+    "step_condition": "!cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success'",
+    "failure_policy": "set -euo pipefail; no continue-on-error; independent of prior scientific-step success; existing always() artifact upload preserved",
+    "source_checkout": "Exact PR head or github.sha; existing pinned checkout/setup-python/upload actions preserved",
+    "old_qualification_check_counts_unchanged": [
+      676,
+      301,
+      568,
+      779
+    ],
+    "new_result_contract": {
+      "checks": 151,
+      "families": 2,
+      "volterra_points": 8,
+      "rejections": 8,
+      "protocol_frozen_and_actual_byte_sha_verified": true,
+      "source_hashes_match_protocol_actual_files_and_predependency_identity_manifest": true,
+      "previous_compressed_and_raw_identity_fields_match_frozen_protocol": true,
+      "fixed_counter_fields_match_protocol": true,
+      "dynamic_callback_policy": "Reconcile actual totals with retained traces and SciPy neval; no hardcoded callback totals",
+      "environment": "Python/platform and loaded NumPy/SciPy/mpmath must match preflight; CPU float64, active 80 dps, no Torch import, three thread variables equal 1",
+      "saved_grid_policy": "Presence and selected grids checked; numerical errors and observed orders receive no new acceptance threshold"
+    }
+  },
+  "preserved_environment": {
+    "runner": "ubuntu-24.04",
+    "python": "3.12",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "mpmath": "1.3.0",
+    "torch": "2.9.1 from https://download.pytorch.org/whl/cpu",
+    "permissions": {
+      "contents": "read"
+    },
+    "job_timeout_minutes": 10
+  },
+  "source_identities": {
+    "tools/hcsn/zero_slope_oracle_20261230/oracle.py": {
+      "bytes": 6384,
+      "sha256": "9dffde2a4575ba3a60407ff1b4c2c636d0bafbf0345932f8eaba5a7dfc415ab3"
+    },
+    "tools/hcsn/zero_slope_oracle_20261230/qualify.py": {
+      "bytes": 21898,
+      "sha256": "5317287e5f60415b48f9fb59599481ee9eb7dbe3f0e4256866b27f388a9febf6"
+    },
+    "tools/hcsn/zero_slope_oracle_20261230/README.md": {
+      "bytes": 7384,
+      "sha256": "62c814391c461cc6ae30493417f65a44bd5ab21e54b36ae7f5be53eff71c4b8f"
+    },
+    "tools/hcsn/zero_slope_oracle_20261230/PROTOCOL.json": {
+      "bytes": 6183,
+      "sha256": "3dd4c7adcc9d89c11554a2344fbfbcafbecc62897fde327114e9cae78c60631e"
+    },
+    "research/hcsn_free_boundary_flow_20261230/cloud/colab_nonautonomous/nonautonomous.json.gz": {
+      "bytes": 97239,
+      "sha256": "20332ec6788cf51dcb1431ccf0bb7564196bc40349f0867b42d76b75e14c9de6"
+    }
+  },
+  "static_verification": {
+    "yaml_parser": "PyYAML 6.0.3 BaseLoader subclass rejecting duplicate mapping keys",
+    "yaml_parse_passed": true,
+    "assertions": {
+      "pull_request_paths_exact_additions": true,
+      "pull_request_paths_no_duplicates": true,
+      "push_paths_exact_additions": true,
+      "push_paths_no_duplicates": true,
+      "push_main_and_manual_dispatch_preserved": true,
+      "permissions_concurrency_top_name_preserved": true,
+      "job_environment_runner_timeout_defaults_preserved": true,
+      "one_step_added": true,
+      "unchanged_step:Initialize result directory on the runner": true,
+      "unchanged_step:Set up Python": true,
+      "unchanged_step:Install pinned CPU qualification dependencies": true,
+      "unchanged_step:Qualify forward propagation and fixed-grid backward": true,
+      "unchanged_step:Qualify complete cell and memory feedback": true,
+      "unchanged_step:Qualify first-passage renewal and scalar inverse controls": true,
+      "unchanged_step:Qualify affine calendar drift and four-parameter renewal backward": true,
+      "unchanged_step:Preserve results and failures": true,
+      "checkout_pin_and_exact_ref_preserved": true,
+      "sparse_exact_additions": true,
+      "new_step_immediately_before_always_upload": true,
+      "four_old_qualifications_preserved": true,
+      "new_independent_status_condition": true,
+      "no_continue_on_error": true,
+      "runner_context_not_in_job_env": true,
+      "new_command_and_pipefail": true,
+      "no_fixed_dynamic_callback_values": true,
+      "no_saved_grid_error_threshold": true,
+      "bash_syntax:Initialize result directory on the runner": true,
+      "heredoc_extraction:Initialize result directory on the runner": true,
+      "bash_syntax:Record exact source identity": true,
+      "heredoc_extraction:Record exact source identity": true,
+      "stdlib_only_heredoc:Record exact source identity": true,
+      "bash_syntax:Install pinned CPU qualification dependencies": true,
+      "heredoc_extraction:Install pinned CPU qualification dependencies": true,
+      "stdlib_only_heredoc:Install pinned CPU qualification dependencies": true,
+      "bash_syntax:Qualify forward propagation and fixed-grid backward": true,
+      "heredoc_extraction:Qualify forward propagation and fixed-grid backward": true,
+      "stdlib_only_heredoc:Qualify forward propagation and fixed-grid backward": true,
+      "bash_syntax:Qualify complete cell and memory feedback": true,
+      "heredoc_extraction:Qualify complete cell and memory feedback": true,
+      "stdlib_only_heredoc:Qualify complete cell and memory feedback": true,
+      "bash_syntax:Qualify first-passage renewal and scalar inverse controls": true,
+      "heredoc_extraction:Qualify first-passage renewal and scalar inverse controls": true,
+      "stdlib_only_heredoc:Qualify first-passage renewal and scalar inverse controls": true,
+      "bash_syntax:Qualify affine calendar drift and four-parameter renewal backward": true,
+      "heredoc_extraction:Qualify affine calendar drift and four-parameter renewal backward": true,
+      "stdlib_only_heredoc:Qualify affine calendar drift and four-parameter renewal backward": true,
+      "bash_syntax:Qualify continuous zero-slope renewal tangent oracle": true,
+      "heredoc_extraction:Qualify continuous zero-slope renewal tangent oracle": true,
+      "stdlib_only_heredoc:Qualify continuous zero-slope renewal tangent oracle": true,
+      "protocol_frozen_and_151": true,
+      "source_pin:oracle.py": true,
+      "source_pin:qualify.py": true,
+      "source_pin:README.md": true,
+      "old_gzip_compressed_identity": true,
+      "old_gzip_expanded_identity": true
+    },
+    "assertion_count": 55,
+    "shell_blocks": [
+      {
+        "name": "Initialize result directory on the runner",
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "name": "Record exact source identity",
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "name": "Install pinned CPU qualification dependencies",
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "name": "Qualify forward propagation and fixed-grid backward",
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "name": "Qualify complete cell and memory feedback",
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "name": "Qualify first-passage renewal and scalar inverse controls",
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "name": "Qualify affine calendar drift and four-parameter renewal backward",
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "name": "Qualify continuous zero-slope renewal tangent oracle",
+        "returncode": 0,
+        "stderr": ""
+      }
+    ],
+    "python_heredocs": [
+      {
+        "step": "Record exact source identity",
+        "sha256": "fccb5ef0e93cd9b8e652b43e5301c479e97f02971f15ce952acc7aea7c709e46",
+        "imports": [
+          "hashlib",
+          "json",
+          "os",
+          "pathlib"
+        ],
+        "ast_parsed_and_compiled": true
+      },
+      {
+        "step": "Install pinned CPU qualification dependencies",
+        "sha256": "07fe1d9c1fadc67dea8ff7ef0ca017c1e18bad50ba19cd8d69564d0de1a753d0",
+        "imports": [
+          "importlib.metadata",
+          "json",
+          "os",
+          "platform",
+          "pathlib"
+        ],
+        "ast_parsed_and_compiled": true
+      },
+      {
+        "step": "Qualify forward propagation and fixed-grid backward",
+        "sha256": "aa2d02563dbe9943a99ad1e344fa72d6617b081e1e62e5366827f3bb8430f55f",
+        "imports": [
+          "json",
+          "os",
+          "pathlib"
+        ],
+        "ast_parsed_and_compiled": true
+      },
+      {
+        "step": "Qualify complete cell and memory feedback",
+        "sha256": "3587d3aabd4d3c7564873da36f5116dffed1aaa6b4fdb96c9b7c7a7048f6e421",
+        "imports": [
+          "json",
+          "os",
+          "pathlib"
+        ],
+        "ast_parsed_and_compiled": true
+      },
+      {
+        "step": "Qualify first-passage renewal and scalar inverse controls",
+        "sha256": "8d2564681656f174966f772910a91aa6bfd72b1c32b063fb22ac1eb3d777bda4",
+        "imports": [
+          "json",
+          "os",
+          "pathlib"
+        ],
+        "ast_parsed_and_compiled": true
+      },
+      {
+        "step": "Qualify affine calendar drift and four-parameter renewal backward",
+        "sha256": "edd149545a6a7f604ff3e1827a6ae0c50483e04e8c133ac823f85a5d2cba94ac",
+        "imports": [
+          "json",
+          "os",
+          "pathlib"
+        ],
+        "ast_parsed_and_compiled": true
+      },
+      {
+        "step": "Qualify continuous zero-slope renewal tangent oracle",
+        "sha256": "2cb9d8333bb80cf8e477530a8f9e999c933be3074d668891ecb19fb2d0e7229d",
+        "imports": [
+          "hashlib",
+          "json",
+          "os",
+          "pathlib"
+        ],
+        "ast_parsed_and_compiled": true
+      }
+    ],
+    "all_passed": true
+  },
+  "saved_result_structure_verification": {
+    "passed": true,
+    "method": "Executed only two inspected standard-library metadata/validation heredocs against unchanged saved result and temporary metadata fixture; no qualification or scientific imports.",
+    "saved_result": {
+      "path": "research/hcsn_free_boundary_flow_20261230/cloud/rog_zero_slope/zero_slope.json",
+      "bytes": 112116,
+      "sha256": "48862b0c94cb29260e2612238852009bbe9243316bbd34f657db5a8292ff4dbb"
+    },
+    "new_module_identity_paths": [
+      "tools/hcsn/zero_slope_oracle_20261230/PROTOCOL.json",
+      "tools/hcsn/zero_slope_oracle_20261230/README.md",
+      "tools/hcsn/zero_slope_oracle_20261230/oracle.py",
+      "tools/hcsn/zero_slope_oracle_20261230/qualify.py"
+    ],
+    "messages": [
+      "Continuous zero-slope oracle, frozen identities and measured counters match; saved-grid errors remain diagnostics."
+    ],
+    "temporary_files_removed": true,
+    "workflow_and_archived_result_unchanged": true,
+    "scientific_execution": 0
+  },
+  "execution_limits": {
+    "qualification_executions": 0,
+    "scientific_module_imports": 0,
+    "scientific_computations": 0,
+    "package_installs": 0,
+    "github_requests": 0,
+    "remote_writes": 0,
+    "existing_source_protocol_or_result_changes": 0,
+    "numerical_gate_changes": 0,
+    "github_actions_run": "Not triggered or observed by this review",
+    "meaning": "Local syntax, source binding and saved-result shape checks do not assert a new numerical pass or hosted CI success. This remains an optional additional check and does not replace required CI or Architecture checks."
+  },
+  "independent_read_only_cross_review": {
+    "status": "no_blocking_findings",
+    "workflow_sha256": "fc6901401501cba2078074873b272c1236bb471f05c419251ad0ad72f515f371",
+    "scope": [
+      "result field names and frozen identities",
+      "fixed versus dynamic execution counters",
+      "preflight and loaded environment keys",
+      "independent failure condition and always upload"
+    ],
+    "scientific_execution": 0,
+    "validator_execution": 0,
+    "file_changes": 0
+  }
+}

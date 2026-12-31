@@ -1,0 +1,167 @@
+# This workflow is introduced with an integration ref containing all three modules.
+# This additional check does not replace CI required or Architecture required.
+name: HCSN continuous numerical qualification
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/hcsn-continuous-numerics.yml"
+      - "tools/hcsn/resolvent_flow_20261230/**"
+      - "tools/hcsn/theta_variable_projection_20261230/**"
+      - "tools/hcsn/time_ordered_flow_20261230/**"
+      - "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py"
+      - "tools/hcsn/rollover_oracle_20261228/oracle.py"
+      - "tools/hcsn/theta_memory_20261229/memory.py"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/hcsn-continuous-numerics.yml"
+      - "tools/hcsn/resolvent_flow_20261230/**"
+      - "tools/hcsn/theta_variable_projection_20261230/**"
+      - "tools/hcsn/time_ordered_flow_20261230/**"
+      - "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py"
+      - "tools/hcsn/rollover_oracle_20261228/oracle.py"
+      - "tools/hcsn/theta_memory_20261229/memory.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hcsn-continuous-numerics-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  numerical:
+    name: HCSN numerical modules, continuation and sensitivities
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Initialize result directory on the runner
+        run: |
+          set -euo pipefail
+          HCSN_RESULTS="$RUNNER_TEMP/hcsn-flow-results"
+          mkdir -p "$HCSN_RESULTS"
+          printf 'HCSN_RESULTS=%s\n' "$HCSN_RESULTS" >> "$GITHUB_ENV"
+
+      - name: Checkout exact candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/resolvent_flow_20261230
+            tools/hcsn/theta_variable_projection_20261230
+            tools/hcsn/time_ordered_flow_20261230
+            tools/hcsn/calibrated_operator_r11_20261031
+            tools/hcsn/rollover_oracle_20261228
+            tools/hcsn/theta_memory_20261229
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Record identity and check required inputs
+        id: identity
+        run: |
+          set -euo pipefail
+          mkdir -p "$HCSN_RESULTS"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git rev-parse HEAD > "$HCSN_RESULTS/tested-sha.txt"
+          python --version > "$HCSN_RESULTS/python-version.txt"
+          sha256sum \
+            tools/hcsn/resolvent_flow_20261230/resolvent.py \
+            tools/hcsn/resolvent_flow_20261230/verify.py \
+            tools/hcsn/theta_variable_projection_20261230/projection.py \
+            tools/hcsn/theta_variable_projection_20261230/qualify.py \
+            tools/hcsn/time_ordered_flow_20261230/flow.py \
+            tools/hcsn/time_ordered_flow_20261230/qualify.py \
+            tools/hcsn/time_ordered_flow_20261230/independent_review.py \
+            tools/hcsn/time_ordered_flow_20261230/PROTOCOL.json \
+            tools/hcsn/time_ordered_flow_20261230/sequence.py \
+            tools/hcsn/time_ordered_flow_20261230/qualify_sequence.py \
+            tools/hcsn/time_ordered_flow_20261230/SEQUENCE_PROTOCOL.json \
+            tools/hcsn/time_ordered_flow_20261230/sensitivity.py \
+            tools/hcsn/time_ordered_flow_20261230/qualify_sensitivity.py \
+            tools/hcsn/time_ordered_flow_20261230/SENSITIVITY_PROTOCOL.json \
+            tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py \
+            tools/hcsn/rollover_oracle_20261228/oracle.py \
+            tools/hcsn/theta_memory_20261229/memory.py \
+            > "$HCSN_RESULTS/SHA256SUMS"
+
+      - name: Install pinned numerical dependencies
+        id: dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.16.3 mpmath==1.3.0 \
+            2>&1 | tee "$HCSN_RESULTS/install.log"
+          python -m pip freeze > "$HCSN_RESULTS/installed-packages.txt"
+
+      - name: Qualify resolvent values and derivatives
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.resolvent_flow_20261230.verify \
+            --output "$HCSN_RESULTS/resolvent.json" \
+            2>&1 | tee "$HCSN_RESULTS/resolvent.log"
+
+      - name: Qualify theta kernels and interval bounds
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.theta_variable_projection_20261230.qualify \
+            --output "$HCSN_RESULTS/theta" \
+            2>&1 | tee "$HCSN_RESULTS/theta.log"
+
+      - name: Qualify continuous time flow and probability enclosures
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.time_ordered_flow_20261230.qualify \
+            --output "$HCSN_RESULTS/time-flow.json" \
+            2>&1 | tee "$HCSN_RESULTS/time-flow.log"
+
+      - name: Check independent high-precision controls
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.time_ordered_flow_20261230.independent_review \
+            --output "$HCSN_RESULTS/independent.json" \
+            2>&1 | tee "$HCSN_RESULTS/independent.log"
+
+      - name: Qualify interval continuation and cold process recovery
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.time_ordered_flow_20261230.qualify_sequence \
+            --output "$HCSN_RESULTS/sequence.json" \
+            2>&1 | tee "$HCSN_RESULTS/sequence.log"
+
+      - name: Qualify fixed grid directional sensitivities
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.time_ordered_flow_20261230.qualify_sensitivity \
+            --output "$HCSN_RESULTS/sensitivity.json" \
+            2>&1 | tee "$HCSN_RESULTS/sensitivity.log"
+
+      - name: Preserve results and failure output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: hcsn-flow-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hcsn-flow-results/
+          if-no-files-found: warn
+          retention-days: 30
+

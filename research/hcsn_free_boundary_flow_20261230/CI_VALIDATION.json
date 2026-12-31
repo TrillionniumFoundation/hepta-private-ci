@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.hcsn.ci-definition-review.v1",
+  "initial_commit": "a36f8cee9ee1b40ec0866ab0ebc5fa1d5818b98a",
+  "initial_run": 52706936320,
+  "initial_outcome": "completed/failure before job creation",
+  "jobs_created": 0,
+  "annotation": "(Line: 43, Col: 21): Unrecognized named-value: 'runner'. Located at position 1 within expression: runner.temp",
+  "annotation_source": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52706936320",
+  "issue": "runner context is not permitted in jobs.<job_id>.env",
+  "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#context-availability",
+  "fix": "Initialize HCSN_RESULTS in the first runner step using RUNNER_TEMP, then export through GITHUB_ENV",
+  "local_validation": "YAML parsed; runner context absent from job env; the shell step exports the result path",
+  "qualification_sources_changed": false,
+  "remaining_gate": "Observe corrected workflow registration and required CI on the new head; local parsing is not GitHub CI success."
+}

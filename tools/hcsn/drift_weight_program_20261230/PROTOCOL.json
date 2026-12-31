@@ -1,0 +1,176 @@
+{
+  "schema": "hepta.hcsn.drift-weight-program-protocol.v1",
+  "version": 1,
+  "frozen": true,
+  "purpose": "Strict continuous base derivatives, actual Q32 finite-response proposals, and temporary synthetic native HIA writes with rollback.",
+  "families": [
+    {
+      "name": "neutral",
+      "a": "0"
+    },
+    {
+      "name": "constant_negative",
+      "a": "-1/4"
+    }
+  ],
+  "fixed_parameters": {
+    "x": "1/2",
+    "sigma": "3/4",
+    "T": "2",
+    "r": "1/4",
+    "K": 8,
+    "b": "0"
+  },
+  "targets": [
+    "-1/100",
+    "1/100",
+    "-1/40",
+    "1/40"
+  ],
+  "expected_families": 2,
+  "expected_cases": 8,
+  "expected_no_change_controls": 2,
+  "expected_primitive_controls": 12,
+  "expected_rejections": 14,
+  "arithmetic": {
+    "fractional_bits": 192,
+    "pi_identity": "16 atan(1/5)-4 atan(1/239)",
+    "atan_terms_each": 96,
+    "exp_terms_lower": 64,
+    "exp_terms_upper": 65,
+    "exp_base_max": "1/8",
+    "max_abs_exp_argument": "64",
+    "erfc_terms": 384,
+    "max_erfc_square": "64",
+    "oracle_absolute_width_limit": "1e-30",
+    "parameter_fractional_bits": 32,
+    "parameter_rounding": "nearest integer, ties to even; no clipping"
+  },
+  "acceptance": {
+    "parameter_box": [
+      "-1/4",
+      "1/4"
+    ],
+    "target_interval_inside": [
+      "0",
+      "8"
+    ],
+    "maximum_relative_response_error": "1/4",
+    "response_target": "exact M(base)+d",
+    "minimum_accepted_per_family": 1,
+    "no_fixed_expected_total_acceptance": true,
+    "bound": "maxabs([Ma]*delta_a+[Mb]*delta_b-d)+upper(K*phi(1)/sigma^2)*delta^T*G*delta",
+    "delta": "Actual Q32 parameters minus the exact source parameters",
+    "gram": [
+      [
+        "2",
+        "1"
+      ],
+      [
+        "1",
+        "2/3"
+      ]
+    ]
+  },
+  "expected_oracle_counts_by_family": {
+    "neutral": {
+      "pi_attempts": 9,
+      "pi_completed": 9,
+      "sqrt_attempts": 25,
+      "sqrt_completed": 25,
+      "exp_attempts": 9,
+      "exp_completed": 9,
+      "erfc_attempts": 8,
+      "erfc_completed": 8,
+      "atan_series_terms": 1728,
+      "atan_next_terms": 18,
+      "sqrt_isqrt_calls": 34,
+      "exp_series_terms": 585,
+      "exp_halvings": 44,
+      "exp_squarings": 44,
+      "erfc_series_terms": 3072,
+      "erfc_next_terms": 8,
+      "evaluate_attempts": 1,
+      "evaluate_completed": 1,
+      "event_term_attempts": 8,
+      "event_term_completed": 8
+    },
+    "constant_negative": {
+      "pi_attempts": 24,
+      "pi_completed": 24,
+      "sqrt_attempts": 55,
+      "sqrt_completed": 55,
+      "exp_attempts": 25,
+      "exp_completed": 25,
+      "erfc_attempts": 24,
+      "erfc_completed": 24,
+      "atan_series_terms": 4608,
+      "atan_next_terms": 48,
+      "sqrt_isqrt_calls": 79,
+      "exp_series_terms": 1560,
+      "exp_halvings": 98,
+      "exp_squarings": 98,
+      "erfc_series_terms": 8832,
+      "erfc_next_terms": 23,
+      "evaluate_attempts": 1,
+      "evaluate_completed": 1,
+      "event_term_attempts": 8,
+      "event_term_completed": 8
+    }
+  },
+  "expected_count_origin": "Static branch-by-branch derivation before any new scientific execution; actual counters must be retained and compared.",
+  "references": {
+    "mpmath_working_dps": 100,
+    "new_reference": "M/Ma/curvature and per-event F/Fa via independent mpmath point formulas; not strict enclosures",
+    "retained_Mb_reference": "Previous 80-dps event integrals and their sum; read only, no quadrature replay",
+    "previous_result": "research/hcsn_free_boundary_flow_20261230/cloud/rog_zero_slope/zero_slope.json"
+  },
+  "native": {
+    "elf_sha256": "88336b8b505219feb498f0f7d08d9eefd6e9f7a19a922a0957571bc4ca0055cd",
+    "elf_bytes": 13720,
+    "abi": "Linux x86-64 LP64 little endian; pointer,length,expected0,expected1,new0,new1; uint64 wrapper return",
+    "wrapper_error_bits": "upper 32",
+    "core_result_bits": "lower 32 only when wrapper error is zero",
+    "global_control": "allocate 33 bytes, claim 33, expect wrapper error 1 and unchanged complete bytes",
+    "accepted_sequence": [
+      "apply",
+      "stale expected-value rejection",
+      "bad extent 15 rejection",
+      "rollback"
+    ],
+    "expected_call_count": "1+4*accepted",
+    "reject_native_calls": 0,
+    "scope": "Exclusive synchronous synthetic 16-byte records. No concurrent CAS, crash guarantee, real checkpoint adoption, or native special-function computation."
+  },
+  "source_sha256": {
+    "research/hcsn_free_boundary_flow_20261230/CONTINUOUS_DRIFT_WEIGHT_PROGRAMMING.zh.md": "21def88c383830035b2de60189816d855fa1e78bef62a69d1bd1e1d2e81ba364",
+    "research/hcsn_free_boundary_flow_20261230/NONAUTONOMOUS_CUMULATIVE_TANGENT.zh.md": "b29ce863b4dbf220c63f7e88c5336d70a86e0756c95e17f86127c42848f806ad",
+    "research/hcsn_free_boundary_flow_20261230/cloud/rog_zero_slope/zero_slope.json": "48862b0c94cb29260e2612238852009bbe9243316bbd34f657db5a8292ff4dbb",
+    "research/hcsn_free_boundary_flow_20261230/hia_pair_edit_v1/BUILD_EVIDENCE.json": "f41b6af48a1317897ec80cf9395ac0cd7bc64ae61dfa5d4bdab16e75af26dadd",
+    "research/hcsn_free_boundary_flow_20261230/hia_pair_edit_v1/pair_edit.so.base64": "97007cbb2c20abeae5a815646d19ea37add10311ec85e863031dc80c68fac887",
+    "tools/hcsn/drift_weight_program_20261230/README.md": "7c6c8a77572089c8c0b4f18f6668012f1ce8d21330afdffa2b14fea381af0982",
+    "tools/hcsn/drift_weight_program_20261230/interval.py": "63f6290a9e9a94b7c848b779b5ecc5a54d66fe6d4ba19cef3dd44a1d733a0631",
+    "tools/hcsn/drift_weight_program_20261230/native.py": "03141d43988631b9d21373345aa37d83992e119ce0dfa25e06c339a863e808d9",
+    "tools/hcsn/drift_weight_program_20261230/oracle.py": "d1b4d471b895a1bad61845a3c52b211ed738004a8eb047cc08450915a279c9b9",
+    "tools/hcsn/drift_weight_program_20261230/proposal.py": "9183027e14f409f0665643e80c46912b70bc496bbbb05be3149d9aa0c0e6a2f0",
+    "tools/hcsn/drift_weight_program_20261230/qualify.py": "b658e52926430a15ab64e2d4c3ebff88bcaeba4a063493322fbdadb38503aa80"
+  },
+  "expected_bound_inputs_excluding_protocol": 11,
+  "execution_limits": {
+    "scientific_runs": 1,
+    "child_timeout_seconds": 300,
+    "driver_timeout_seconds": 600,
+    "source_budget_bytes": 262144,
+    "artifact_member_limit_bytes": 512000,
+    "no_local_scientific_pilot": true
+  },
+  "zero_work_claims": [
+    "new_nonzero_b_forward",
+    "backward",
+    "gradient_descent",
+    "quadrature",
+    "real_checkpoint_read",
+    "real_checkpoint_write"
+  ],
+  "scope": "Two fixed b=0 base points and bounded deterministic drift edits. Strict bounds do not supply observed edited-point values, original task NDU gains, random network closure, full-model learning or a training advantage."
+}

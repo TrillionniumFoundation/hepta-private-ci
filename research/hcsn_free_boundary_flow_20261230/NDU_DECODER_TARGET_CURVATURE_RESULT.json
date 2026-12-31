@@ -1,0 +1,960 @@
+{
+  "cpu_seconds": 0.8500449910000001,
+  "created_utc": "2026-12-30T08:30:59.749947+00:00",
+  "enclosure_method": "Separate binary64 NumPy add/subtract/multiply; each operation expands its interval endpoints with nextafter toward +/- infinity; finite IEEE-754 primitives are assumed.",
+  "exact_real_network_activation_proof": false,
+  "formulas": {
+    "image": "-3*s*s + 2*(1+t)*s - t",
+    "speech": "1 - 3*v*v + 2*t*v"
+  },
+  "full_edit_budget_domain_proof": false,
+  "heldout_kind": "previously_exposed_development_heldout",
+  "map_location": "cpu",
+  "native_HIA_calls": 0,
+  "new_forward_calls": 0,
+  "normalization": "Exactly original Torch uint8->float32/255->float64 and int16->float32/32768->float64; normalized target SHA matched",
+  "normalized_source_sha256": "8d379f01ea8d583778cf66f953103c8a9ee484a66987f0ab1bed3d028f7d2afe",
+  "numpy_version": "2.3.5",
+  "original_mse_changed": false,
+  "parameter_edits": 0,
+  "prepared_manifest_sha256": "c17e123ebb9951eeb019404fb664f20fda1a2b249a90a6d388ffe68f5b29013b",
+  "pristine_confirmation": false,
+  "private_paths_published": false,
+  "python_version": "3.12.3",
+  "raw_reconstructions_published": false,
+  "raw_targets_published": false,
+  "reconstruction_bytes_read": 20055024,
+  "records": [
+    {
+      "arm": "original_mean",
+      "bytes": 405217,
+      "coordinate_count": 50176,
+      "coordinate_counts": {
+        "negative": 2355,
+        "positive": 47821,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.04693478954081633,
+        "positive": 0.9530652104591837,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        -0.7175846394772277,
+        0.3333333333281826
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.original_mean.image.validation.pt",
+      "generation": "632b734e7ef8418d2a8f3ef6f84f86607e7267a52488ab53d6131d59ce64ab34",
+      "kind": "image",
+      "maximum_interval_width": 4.9960036108132044e-15,
+      "normalized_lengths_identity": null,
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "44ed64147296835cc0b19cf97b2763acf55c14a1bc2be3159a48f4c93cee42f9",
+        "shape": [
+          64,
+          28,
+          28
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 0,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 0,
+        "has_at_least_one_negative_coordinate": 64,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 0.0,
+        "has_at_least_one_negative_coordinate": 1.0,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 64,
+      "sha256": "273c7c5ffc6f8e6f7786842d7d8eebf703cca8fafb4b2647b1ad79f2293c8cdd",
+      "split": "validation",
+      "valid_only": false
+    },
+    {
+      "arm": "original_mean",
+      "bytes": 2101661,
+      "coordinate_count": 190330,
+      "coordinate_counts": {
+        "negative": 0,
+        "positive": 190330,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.0,
+        "positive": 1.0,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        0.9621726002742201,
+        1.0169128484704375
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.original_mean.speech.validation.pt",
+      "generation": "632b734e7ef8418d2a8f3ef6f84f86607e7267a52488ab53d6131d59ce64ab34",
+      "kind": "speech",
+      "maximum_interval_width": 8.881784197001252e-16,
+      "normalized_lengths_identity": {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "sha256": "bf0c4d6bb1f95795144f45f4890acacbaf0ff5ea1486b0bd50e582948d14564a",
+        "shape": [
+          64
+        ]
+      },
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "4f353f3b44e8e89999662e56eec992d05a79ab9d851d3919fa57e83589e7ddbd",
+        "shape": [
+          64,
+          4096
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 71814,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 64,
+        "has_at_least_one_negative_coordinate": 0,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 1.0,
+        "has_at_least_one_negative_coordinate": 0.0,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 0,
+      "sha256": "8cb94c96240a5a9fb6e2adf203099b54fcf288cb54a87e5ef531714b9b3eb657",
+      "split": "validation",
+      "valid_only": true
+    },
+    {
+      "arm": "original_mean",
+      "bytes": 405217,
+      "coordinate_count": 50176,
+      "coordinate_counts": {
+        "negative": 2112,
+        "positive": 48064,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.042091836734693876,
+        "positive": 0.9579081632653061,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        -0.7364335315647377,
+        0.33333333137208926
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.original_mean.image.test.pt",
+      "generation": "05ff92cd7a8ba1f3d2af0cae02403b4620a7fe198a5e1ff01a0da6862b77cbd4",
+      "kind": "image",
+      "maximum_interval_width": 4.9960036108132044e-15,
+      "normalized_lengths_identity": null,
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "8d1402333a13c7dcc4a5e72835521f54bdcbc1078973cd1f1a07c1dabaa7383a",
+        "shape": [
+          64,
+          28,
+          28
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 0,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 0,
+        "has_at_least_one_negative_coordinate": 64,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 0.0,
+        "has_at_least_one_negative_coordinate": 1.0,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 64,
+      "sha256": "c52cf690ec5168ab20538197cea523dba361523b745dbc7043c1dc6f7885f24a",
+      "split": "test",
+      "valid_only": false
+    },
+    {
+      "arm": "original_mean",
+      "bytes": 2101661,
+      "coordinate_count": 180493,
+      "coordinate_counts": {
+        "negative": 0,
+        "positive": 180493,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.0,
+        "positive": 1.0,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        0.976873841279607,
+        1.0068479465950717
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.original_mean.speech.test.pt",
+      "generation": "05ff92cd7a8ba1f3d2af0cae02403b4620a7fe198a5e1ff01a0da6862b77cbd4",
+      "kind": "speech",
+      "maximum_interval_width": 8.881784197001252e-16,
+      "normalized_lengths_identity": {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "sha256": "ed16e639fa25e29f67676a3c3deb519a18c51a46c22a436f3203819585875df5",
+        "shape": [
+          64
+        ]
+      },
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "2500b0a609b623c2e392ad77136832c2c042a74a084ca639f6af2bd0991c1de7",
+        "shape": [
+          64,
+          4096
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 81651,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 64,
+        "has_at_least_one_negative_coordinate": 0,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 1.0,
+        "has_at_least_one_negative_coordinate": 0.0,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 0,
+      "sha256": "70057a3df10f88f358a7630755eb8bc982bd5e9c82126cd3916879cc26bc52de",
+      "split": "test",
+      "valid_only": true
+    },
+    {
+      "arm": "original_ndu",
+      "bytes": 405217,
+      "coordinate_count": 50176,
+      "coordinate_counts": {
+        "negative": 2354,
+        "positive": 47822,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.04691485969387755,
+        "positive": 0.9530851403061225,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        -0.7174907506588976,
+        0.33333333320436737
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.original_ndu.image.validation.pt",
+      "generation": "cd2c4d2f921d2e27167c5d3b94071c3e845bb5acaeb5bb9514daec11eed4fb93",
+      "kind": "image",
+      "maximum_interval_width": 4.773959005888173e-15,
+      "normalized_lengths_identity": null,
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "44ed64147296835cc0b19cf97b2763acf55c14a1bc2be3159a48f4c93cee42f9",
+        "shape": [
+          64,
+          28,
+          28
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 0,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 0,
+        "has_at_least_one_negative_coordinate": 64,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 0.0,
+        "has_at_least_one_negative_coordinate": 1.0,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 64,
+      "sha256": "65300655bd2b94fe757b6dc0f663074b9f3a955159a312f4b29efdce763c19c3",
+      "split": "validation",
+      "valid_only": false
+    },
+    {
+      "arm": "original_ndu",
+      "bytes": 2101661,
+      "coordinate_count": 190330,
+      "coordinate_counts": {
+        "negative": 0,
+        "positive": 190330,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.0,
+        "positive": 1.0,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        0.962174705265344,
+        1.0169130998188387
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.original_ndu.speech.validation.pt",
+      "generation": "cd2c4d2f921d2e27167c5d3b94071c3e845bb5acaeb5bb9514daec11eed4fb93",
+      "kind": "speech",
+      "maximum_interval_width": 8.881784197001252e-16,
+      "normalized_lengths_identity": {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "sha256": "bf0c4d6bb1f95795144f45f4890acacbaf0ff5ea1486b0bd50e582948d14564a",
+        "shape": [
+          64
+        ]
+      },
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "4f353f3b44e8e89999662e56eec992d05a79ab9d851d3919fa57e83589e7ddbd",
+        "shape": [
+          64,
+          4096
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 71814,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 64,
+        "has_at_least_one_negative_coordinate": 0,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 1.0,
+        "has_at_least_one_negative_coordinate": 0.0,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 0,
+      "sha256": "6a0ead6636ae52bee219e4fb2d21a362c2ea87699c12f60b5eb959aee36a8715",
+      "split": "validation",
+      "valid_only": true
+    },
+    {
+      "arm": "original_ndu",
+      "bytes": 405217,
+      "coordinate_count": 50176,
+      "coordinate_counts": {
+        "negative": 2112,
+        "positive": 48064,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.042091836734693876,
+        "positive": 0.9579081632653061,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        -0.736384298058102,
+        0.333333333164002
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.original_ndu.image.test.pt",
+      "generation": "23f6a552e05188c9cbd164908bcda43ce837f3bef165047c59b2297d8e96a24a",
+      "kind": "image",
+      "maximum_interval_width": 4.9960036108132044e-15,
+      "normalized_lengths_identity": null,
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "8d1402333a13c7dcc4a5e72835521f54bdcbc1078973cd1f1a07c1dabaa7383a",
+        "shape": [
+          64,
+          28,
+          28
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 0,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 0,
+        "has_at_least_one_negative_coordinate": 64,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 0.0,
+        "has_at_least_one_negative_coordinate": 1.0,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 64,
+      "sha256": "02bfea817a288613d14f8d1580b6341260b7238c543f5093ebbc898088fb10e0",
+      "split": "test",
+      "valid_only": false
+    },
+    {
+      "arm": "original_ndu",
+      "bytes": 2101661,
+      "coordinate_count": 180493,
+      "coordinate_counts": {
+        "negative": 0,
+        "positive": 180493,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.0,
+        "positive": 1.0,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        0.9768746106475759,
+        1.0068479122573182
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.original_ndu.speech.test.pt",
+      "generation": "23f6a552e05188c9cbd164908bcda43ce837f3bef165047c59b2297d8e96a24a",
+      "kind": "speech",
+      "maximum_interval_width": 8.881784197001252e-16,
+      "normalized_lengths_identity": {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "sha256": "ed16e639fa25e29f67676a3c3deb519a18c51a46c22a436f3203819585875df5",
+        "shape": [
+          64
+        ]
+      },
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "2500b0a609b623c2e392ad77136832c2c042a74a084ca639f6af2bd0991c1de7",
+        "shape": [
+          64,
+          4096
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 81651,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 64,
+        "has_at_least_one_negative_coordinate": 0,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 1.0,
+        "has_at_least_one_negative_coordinate": 0.0,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 0,
+      "sha256": "0f15aa57686d3e56798bd7d9a3e4046035f77d6b20308522b13ca6ccf90ed4c9",
+      "split": "test",
+      "valid_only": true
+    },
+    {
+      "arm": "context_mean",
+      "bytes": 405217,
+      "coordinate_count": 50176,
+      "coordinate_counts": {
+        "negative": 2386,
+        "positive": 47790,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.047552614795918366,
+        "positive": 0.9524473852040817,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        -0.7634254250366874,
+        0.33333333318165864
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.context_mean.image.validation.pt",
+      "generation": "b57eb78c0c6a9fddab5457ae554cade8bb797f69d698eabb56de04466c0f4f20",
+      "kind": "image",
+      "maximum_interval_width": 4.551914400963142e-15,
+      "normalized_lengths_identity": null,
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "44ed64147296835cc0b19cf97b2763acf55c14a1bc2be3159a48f4c93cee42f9",
+        "shape": [
+          64,
+          28,
+          28
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 0,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 2,
+        "has_at_least_one_negative_coordinate": 62,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 0.03125,
+        "has_at_least_one_negative_coordinate": 0.96875,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 62,
+      "sha256": "69aca6a1f989ba8bafea3635642ba87add0a52110c193d252c4341a008bb461e",
+      "split": "validation",
+      "valid_only": false
+    },
+    {
+      "arm": "context_mean",
+      "bytes": 2101661,
+      "coordinate_count": 190330,
+      "coordinate_counts": {
+        "negative": 0,
+        "positive": 190330,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.0,
+        "positive": 1.0,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        0.8172350801378759,
+        1.0275135540717237
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.context_mean.speech.validation.pt",
+      "generation": "b57eb78c0c6a9fddab5457ae554cade8bb797f69d698eabb56de04466c0f4f20",
+      "kind": "speech",
+      "maximum_interval_width": 8.881784197001252e-16,
+      "normalized_lengths_identity": {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "sha256": "bf0c4d6bb1f95795144f45f4890acacbaf0ff5ea1486b0bd50e582948d14564a",
+        "shape": [
+          64
+        ]
+      },
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "4f353f3b44e8e89999662e56eec992d05a79ab9d851d3919fa57e83589e7ddbd",
+        "shape": [
+          64,
+          4096
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 71814,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 64,
+        "has_at_least_one_negative_coordinate": 0,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 1.0,
+        "has_at_least_one_negative_coordinate": 0.0,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 0,
+      "sha256": "f3c5681a247c643c33950c18d47f070001875bf98f957a63967e51afc558cc04",
+      "split": "validation",
+      "valid_only": true
+    },
+    {
+      "arm": "context_mean",
+      "bytes": 405217,
+      "coordinate_count": 50176,
+      "coordinate_counts": {
+        "negative": 2507,
+        "positive": 47669,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.0499641262755102,
+        "positive": 0.9500358737244898,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        -0.7207011830805309,
+        0.3333333331715536
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.context_mean.image.test.pt",
+      "generation": "94936f63d0ba5906dc7ef8b8339c89162ae278fae65255de0893f07dc3e79c5d",
+      "kind": "image",
+      "maximum_interval_width": 4.9960036108132044e-15,
+      "normalized_lengths_identity": null,
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "8d1402333a13c7dcc4a5e72835521f54bdcbc1078973cd1f1a07c1dabaa7383a",
+        "shape": [
+          64,
+          28,
+          28
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 0,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 1,
+        "has_at_least_one_negative_coordinate": 63,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 0.015625,
+        "has_at_least_one_negative_coordinate": 0.984375,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 63,
+      "sha256": "4be5d40d87ea06e6e8df0a76d10f92bf0ddff69964399316ae5a31ef705d79d6",
+      "split": "test",
+      "valid_only": false
+    },
+    {
+      "arm": "context_mean",
+      "bytes": 2101661,
+      "coordinate_count": 180493,
+      "coordinate_counts": {
+        "negative": 0,
+        "positive": 180493,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.0,
+        "positive": 1.0,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        0.9228582467056418,
+        1.005169611800485
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.context_mean.speech.test.pt",
+      "generation": "94936f63d0ba5906dc7ef8b8339c89162ae278fae65255de0893f07dc3e79c5d",
+      "kind": "speech",
+      "maximum_interval_width": 8.881784197001252e-16,
+      "normalized_lengths_identity": {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "sha256": "ed16e639fa25e29f67676a3c3deb519a18c51a46c22a436f3203819585875df5",
+        "shape": [
+          64
+        ]
+      },
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "2500b0a609b623c2e392ad77136832c2c042a74a084ca639f6af2bd0991c1de7",
+        "shape": [
+          64,
+          4096
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 81651,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 64,
+        "has_at_least_one_negative_coordinate": 0,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 1.0,
+        "has_at_least_one_negative_coordinate": 0.0,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 0,
+      "sha256": "4c6b9e8f68437d3180e0c8058aa5f5b52f308d657b0a1bef7f440c0392af6c9b",
+      "split": "test",
+      "valid_only": true
+    },
+    {
+      "arm": "context_ndu",
+      "bytes": 405217,
+      "coordinate_count": 50176,
+      "coordinate_counts": {
+        "negative": 2382,
+        "positive": 47794,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.04747289540816327,
+        "positive": 0.9525271045918368,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        -0.7632631745637883,
+        0.33333333328414755
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.context_ndu.image.validation.pt",
+      "generation": "d3d080294144efeb27662e462936980d0533a1b713ac1537990f6b93a21a0c7d",
+      "kind": "image",
+      "maximum_interval_width": 4.773959005888173e-15,
+      "normalized_lengths_identity": null,
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "44ed64147296835cc0b19cf97b2763acf55c14a1bc2be3159a48f4c93cee42f9",
+        "shape": [
+          64,
+          28,
+          28
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 0,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 2,
+        "has_at_least_one_negative_coordinate": 62,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 0.03125,
+        "has_at_least_one_negative_coordinate": 0.96875,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 62,
+      "sha256": "7e7a3c5f1d717911a367ce2b7ffa94a4e9959100b34c0ba7d9140deaa7b06f9b",
+      "split": "validation",
+      "valid_only": false
+    },
+    {
+      "arm": "context_ndu",
+      "bytes": 2101661,
+      "coordinate_count": 190330,
+      "coordinate_counts": {
+        "negative": 0,
+        "positive": 190330,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.0,
+        "positive": 1.0,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        0.8172809500305299,
+        1.027513088730998
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.context_ndu.speech.validation.pt",
+      "generation": "d3d080294144efeb27662e462936980d0533a1b713ac1537990f6b93a21a0c7d",
+      "kind": "speech",
+      "maximum_interval_width": 8.881784197001252e-16,
+      "normalized_lengths_identity": {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "sha256": "bf0c4d6bb1f95795144f45f4890acacbaf0ff5ea1486b0bd50e582948d14564a",
+        "shape": [
+          64
+        ]
+      },
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "4f353f3b44e8e89999662e56eec992d05a79ab9d851d3919fa57e83589e7ddbd",
+        "shape": [
+          64,
+          4096
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 71814,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 64,
+        "has_at_least_one_negative_coordinate": 0,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 1.0,
+        "has_at_least_one_negative_coordinate": 0.0,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 0,
+      "sha256": "6453bd0c918327a69d8c1174f28b929b3efc50d1278aaf10bfcf2f04b16dfd19",
+      "split": "validation",
+      "valid_only": true
+    },
+    {
+      "arm": "context_ndu",
+      "bytes": 405217,
+      "coordinate_count": 50176,
+      "coordinate_counts": {
+        "negative": 2504,
+        "positive": 47672,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.049904336734693876,
+        "positive": 0.9500956632653061,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        -0.7208049492102298,
+        0.33333333332883563
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.context_ndu.image.test.pt",
+      "generation": "05fe8fcc6ee88df22351113ca3cb4cec18a6afe953a690e4538005112b9ffa84",
+      "kind": "image",
+      "maximum_interval_width": 4.9960036108132044e-15,
+      "normalized_lengths_identity": null,
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "8d1402333a13c7dcc4a5e72835521f54bdcbc1078973cd1f1a07c1dabaa7383a",
+        "shape": [
+          64,
+          28,
+          28
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 0,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 1,
+        "has_at_least_one_negative_coordinate": 63,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 0.015625,
+        "has_at_least_one_negative_coordinate": 0.984375,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 63,
+      "sha256": "4dfe6c416feb6ad1605db1dbbb9fdfe5ad08093b507df93b14e3d5741bc153ba",
+      "split": "test",
+      "valid_only": false
+    },
+    {
+      "arm": "context_ndu",
+      "bytes": 2101661,
+      "coordinate_count": 180493,
+      "coordinate_counts": {
+        "negative": 0,
+        "positive": 180493,
+        "unresolved_including_possible_zero": 0
+      },
+      "coordinate_fractions": {
+        "negative": 0.0,
+        "positive": 1.0,
+        "unresolved_including_possible_zero": 0.0
+      },
+      "curvature_interval_hull": [
+        0.9228597739427382,
+        1.0051695551448594
+      ],
+      "exact_fraction_spot_checks": 66,
+      "file": "FINAL.context_ndu.speech.test.pt",
+      "generation": "05fe8fcc6ee88df22351113ca3cb4cec18a6afe953a690e4538005112b9ffa84",
+      "kind": "speech",
+      "maximum_interval_width": 8.881784197001252e-16,
+      "normalized_lengths_identity": {
+        "device": "cpu",
+        "dtype": "torch.int64",
+        "sha256": "ed16e639fa25e29f67676a3c3deb519a18c51a46c22a436f3203819585875df5",
+        "shape": [
+          64
+        ]
+      },
+      "normalized_target_identity": {
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "sha256": "2500b0a609b623c2e392ad77136832c2c042a74a084ca639f6af2bd0991c1de7",
+        "shape": [
+          64,
+          4096
+        ]
+      },
+      "original_mse_unchanged_and_matches_public_record": true,
+      "padding_coordinates_excluded": 81651,
+      "sample_count": 64,
+      "sample_counts": {
+        "all_valid_coordinates_positive": 64,
+        "has_at_least_one_negative_coordinate": 0,
+        "no_negative_but_at_least_one_unresolved": 0
+      },
+      "sample_fractions": {
+        "all_valid_coordinates_positive": 1.0,
+        "has_at_least_one_negative_coordinate": 0.0,
+        "no_negative_but_at_least_one_unresolved": 0.0
+      },
+      "samples_with_both_positive_and_negative": 0,
+      "sha256": "2bcd22f8545f808ce0aaeb790001e277edd64973dbb42cc01fe29538d45feec1",
+      "split": "test",
+      "valid_only": true
+    }
+  ],
+  "result_source_sha256": "d0ee406e8cf6815687c17364471b66a2acc812c700e134a5f590fa4dcb9dc080",
+  "sample_rule": "all valid coordinates positive; else any certified negative; else unresolved; disjoint exhaustive classes",
+  "schema": "hepta.hcsn.saved-output-target-curvature.v1",
+  "selected_input_bytes": 1149440,
+  "selected_input_files": [
+    {
+      "bytes": 50176,
+      "file": "image.validation.u8",
+      "sha256": "607f871edb4a3048501e002fb1b7052345a4246684bb8e47474d13a0e843422e"
+    },
+    {
+      "bytes": 524288,
+      "file": "speech.validation.s16le",
+      "sha256": "cebdf5da1eb9d5bf4064835d51de3e93f326790d2a686e2d2057f066724f8ac3"
+    },
+    {
+      "bytes": 256,
+      "file": "speech.validation.valid.u32le",
+      "sha256": "4e9d38fd458fd8e2e93c26e93f81c275cad8c79599025f214bc0f56eb34d20e4"
+    },
+    {
+      "bytes": 50176,
+      "file": "image.test.u8",
+      "sha256": "ac25e433397a21f6568348d78a053c33a9d798a8aa921f2e734d2abf78b5351b"
+    },
+    {
+      "bytes": 524288,
+      "file": "speech.test.s16le",
+      "sha256": "69ef40323b7b136057e7c3ed43548c665275094205400417424cd215003b0087"
+    },
+    {
+      "bytes": 256,
+      "file": "speech.test.valid.u32le",
+      "sha256": "db41f662b71428ac10eb45185cae0af13e1586db477b1538a723218f0a3ed55c"
+    }
+  ],
+  "sign_rule": "positive iff lower>0; negative iff upper<0; otherwise unresolved including possible exact zero; no tolerance changes membership",
+  "solver_calls": 0,
+  "source_commit": "82655405824dbd8bd56d55fd86ae0d11ae35d849",
+  "source_root_aliases": [
+    "NDU_TRAINING_V1_RESULTS",
+    "NDU_TRAINING_V1_INPUTS"
+  ],
+  "status": "COMPLETED_STORED_POINT_CURVATURE_ENCLOSURE_ONLY",
+  "tensor_deserializations": 16,
+  "torch_version": "2.9.1+cpu",
+  "training_calls": 0,
+  "training_split_read": false,
+  "verified_reconstruction_files_before_deserialization": 16,
+  "wall_seconds": 1.003323591008666,
+  "weights_only": true
+}

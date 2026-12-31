@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.hcsn.main4-ndu-independent-static-review.v1",
+  "target_commit": "cbb73c85bbee1fc699976cb714ede78dcd5d0a9b",
+  "identity_scope": "Parent-selected commit; independent review binds the three listed local snapshot files by bytes and SHA256. No new remote-head query.",
+  "mathematical_status": "NO_MATERIAL_GAP_FOUND_UNDER_STATED_ASSUMPTIONS",
+  "review_method": "Complete source reading and independent symbolic/static reasoning; no numerical or formal-proof-assistant execution.",
+  "sources": [
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/conditional_calibration_v1/CONDITIONAL_CALIBRATION_THEOREM_V1_ZH.md",
+      "bytes": 15857,
+      "sha256": "cbbaf32aaf5fb1a2e430a35cb7f00dcf4f96f81ba0cf1fa801ea0d333890090f",
+      "source_status": "SOURCE_ONLY",
+      "identity_unchanged_after_review": true
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/finite_state_jump_ndu_v1/FINITE_STATE_JUMP_NDU_THEOREM_V2_ZH.md",
+      "bytes": 17769,
+      "sha256": "c7e4a7ba7e073af1f0f460e1cf3eafcf9d24cbb051e4a8e89928181193c0416e",
+      "source_status": "SOURCE_ONLY",
+      "identity_unchanged_after_review": true
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/known_target_copy_dominance_v1/KNOWN_TARGET_COPY_DOMINANCE_V3_ZH.md",
+      "bytes": 6130,
+      "sha256": "a91f3bb6a9fd39205b39fd2035bc423161f2d593510fd1efec4eeb210b316897",
+      "source_status": "SOURCE_ONLY",
+      "identity_unchanged_after_review": true
+    }
+  ],
+  "reviewed_items": [
+    {
+      "topic": "bounded NDU monotonicity",
+      "conclusion": "beta>=0 and beta*M<=1 imply nonnegative payoff derivatives summing to one; unique scalar roots alone do not imply monotonicity."
+    },
+    {
+      "topic": "inverse contraction and closure",
+      "conclusion": "rho>lambda>=0 gives alpha=(1+(rho-lambda)*delta)^(-1); R<=rho*M-lambda*logcosh(M) closes [-M,0]."
+    },
+    {
+      "topic": "negative-root lower derivative",
+      "conclusion": "On u<=0, d=(1+rho*delta)^(-1) is a valid lower derivative for copy improvement; this lower bound is not claimed for positive roots."
+    },
+    {
+      "topic": "cell concentration",
+      "conclusion": "Condition on frozen training information and membership indices; log(4*C*K/zeta), population-variance convention and the D^2/4 cap are valid."
+    },
+    {
+      "topic": "N+1 inverse layers",
+      "conclusion": "Product alpha_0 through alpha_N includes setup; layer-j cost error is weighted by product alpha_0 through alpha_j. Risk derivative has no extra Delta factor."
+    },
+    {
+      "topic": "selection and compression",
+      "conclusion": "Uniform finite-plan event permits same-calibration selection; sup-set TV convention, covariance and independent-model requirements are retained."
+    },
+    {
+      "topic": "continuous finite-state flow",
+      "conclusion": "Global Lipschitz existence, inward box faces, cooperative Jacobian and Dini max comparison give exp(-(rho-lambda)*time) contraction."
+    },
+    {
+      "topic": "Euler moments and local error",
+      "conclusion": "Var(Y)/delta=Gamma-delta*b^2; the omitted-variance correction and E=(beta/2)*qbar^2*M^2 give the stated conservative local error."
+    },
+    {
+      "topic": "global and numerical error",
+      "conclusion": "Alpha-weighted summation is correct; eta=o(delta) is a general worst-case guarantee for the original ODE limit, not a necessity for every cancelling sequence."
+    },
+    {
+      "topic": "finite Markov policies and mixtures",
+      "conclusion": "Finite attainment requires sufficient state and the specified recursion; the stated same-profile mixture inequality follows from total variance and square-root concavity."
+    },
+    {
+      "topic": "copy dominance",
+      "conclusion": "Same coupling/information/feasibility, uniform terminal improvement and nonnegative per-layer fee improvements imply d^N*epsilon+sum(d^(k+1)*kappa_k)."
+    },
+    {
+      "topic": "setup net-value comparison",
+      "conclusion": "For the same outer h, complete-value improvement is equivalent to generation advantage exceeding setup-cost difference; catalog inclusion alone does not prove net improvement."
+    }
+  ],
+  "material_mathematical_findings": [],
+  "minor_documentation_observations": [
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/finite_state_jump_ndu_v1/FINITE_STATE_JUMP_NDU_THEOREM_V2_ZH.md",
+      "observation": "Filename is V2 but the first heading says V1. Review is bound by filename and SHA; frozen original was not edited."
+    }
+  ],
+  "open_external_requirements": [
+    "Independent calibration captures and a valid frozen finite plan/model/partition protocol.",
+    "Valid real conditional-law or state-compression error; current unknown values cannot be replaced by zero.",
+    "Actual legal-domain enforcement and complete numerical eta, including rounding rather than residual fields alone.",
+    "Finite-state sufficiency, real rates/conditional kernels, and consistent fee placement and clock units.",
+    "Task-specific copy legality and preservation of other branches, feasible resources and actual costs.",
+    "Any claim of model-training, architecture, HIA or full-network benefit requires separate execution evidence."
+  ],
+  "execution": {
+    "scientific_imports": 0,
+    "numerical_experiments": 0,
+    "model_runs": 0,
+    "training_runs": 0,
+    "native_runs": 0,
+    "qualification_runs": 0,
+    "sample_or_checkpoint_reads": 0,
+    "frozen_source_modifications": 0
+  },
+  "report": {
+    "path": "research/hcsn_free_boundary_flow_20261230/MAIN4_NDU_INDEPENDENT_REVIEW.zh.md",
+    "bytes": 15036,
+    "sha256": "09f28cb0fb8da6d76b6c8137e7c3cef80a8d08c3749f7cd11f75cfc1b3bb2959"
+  },
+  "publication_scope": "Theoretical review only. SOURCE_ONLY remains SOURCE_ONLY; this result adds no empirical samples or qualifications."
+}

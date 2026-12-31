@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.hcsn.saved-output-target-curvature-execution-receipt.v1",
+  "generated_from": "HeptaRuntime terminal status and unchanged diagnostic stdout",
+  "host_alias": "ROG",
+  "job_id": "1a2c612e9dc-49c7-1f622",
+  "process_state": "succeeded",
+  "exit_code": 0,
+  "created_unix_ms": 1798619458012,
+  "status_at_unix_ms": 1798619460043,
+  "result_created_utc": "2026-12-30T08:30:59.749947+00:00",
+  "result_created_local": "2026-12-30T03:30:59.749947-05:00",
+  "timezone": "America/New_York",
+  "automatic_retry": false,
+  "cancelled": false,
+  "timed_out": false,
+  "audit_recorded": true,
+  "output_complete": true,
+  "output_durable": true,
+  "terminal_publication_confirmed": true,
+  "log_bytes": {
+    "stderr": {
+      "seen": 0,
+      "stored": 0
+    },
+    "stdout": {
+      "seen": 32721,
+      "stored": 32721
+    }
+  },
+  "log_synced": {
+    "stderr": true,
+    "stdout": true
+  },
+  "log_truncated": {
+    "stderr": false,
+    "stdout": false
+  },
+  "log_errors": {
+    "stderr": null,
+    "stdout": null
+  },
+  "cpu_seconds": 0.8500449910000001,
+  "wall_seconds": 1.003323591008666,
+  "runtime": {
+    "python": "3.12.3",
+    "numpy": "2.3.5",
+    "torch": "2.9.1+cpu",
+    "threads": 1
+  },
+  "resource_limits": {
+    "process_cpu_seconds": 30,
+    "outer_job_timeout_seconds": 60
+  },
+  "verified_artifacts": {
+    "prepared_manifest": {
+      "alias": "NDU_TRAINING_V1_INPUTS/INPUT_MANIFEST.json",
+      "bytes": 90792,
+      "sha256": "c17e123ebb9951eeb019404fb664f20fda1a2b249a90a6d388ffe68f5b29013b"
+    },
+    "selected_raw_inputs": {
+      "count": 6,
+      "bytes": 1149440,
+      "splits": [
+        "validation",
+        "test"
+      ],
+      "individual_identities": "NDU_DECODER_TARGET_CURVATURE_RESULT.json"
+    },
+    "reconstruction_files": {
+      "count": 16,
+      "bytes": 20055024,
+      "all_hashes_checked_before_tensor_loading": true
+    },
+    "normalized_targets_and_lengths": {
+      "sha256_matches": true,
+      "source_sha256": "8d379f01ea8d583778cf66f953103c8a9ee484a66987f0ab1bed3d028f7d2afe"
+    },
+    "original_result": {
+      "sha256": "d0ee406e8cf6815687c17364471b66a2acc812c700e134a5f590fa4dcb9dc080"
+    }
+  },
+  "arithmetic": {
+    "method": "Separate binary64 NumPy add/subtract/multiply; each operation expands its interval endpoints with nextafter toward +/- infinity; finite IEEE-754 primitives are assumed.",
+    "independent_fraction_spot_checks": 1056,
+    "all_spot_checks_passed": true,
+    "unresolved_coordinates": 0,
+    "assumptions": "IEEE-754 binary64 basic arithmetic and nextafter; bounded inputs, finite intermediates; no fused polynomial evaluation."
+  },
+  "scientific_actions": {
+    "tensor_deserializations": 16,
+    "weights_only": true,
+    "map_location": "cpu",
+    "new_forward_calls": 0,
+    "parameter_edits": 0,
+    "training_calls": 0,
+    "solver_calls": 0,
+    "native_HIA_calls": 0,
+    "training_raw_data_read": false,
+    "original_mse_changed": false
+  },
+  "files": [
+    {
+      "file": "NDU_DECODER_TARGET_CURVATURE.py",
+      "bytes": 15171,
+      "sha256": "ae4e1452973c9e1ce43e5ebdd627d904c1a78b1deb92b11a39c36f9f75c5b9a5"
+    },
+    {
+      "file": "NDU_DECODER_TARGET_CURVATURE_RESULT.json",
+      "bytes": 32721,
+      "sha256": "d20c4631d9824469becd5c4a0495da143010551b54685f2e285f2f362e21acbf"
+    },
+    {
+      "file": "NDU_DECODER_DOMAIN_PROVENANCE.json",
+      "bytes": 16851,
+      "sha256": "04ff513dedb320deb225c6e7578d326743496002c13529f215591d9128f385b6",
+      "role": "unchanged source lineage"
+    }
+  ],
+  "input_root_alias_contract": "NDU_TRAINING_V1_INPUTS is exactly the --inputs directory in the fixed source actual/CHILD_COMMAND.json; its private absolute path is not republished.",
+  "publication_boundary": {
+    "private_absolute_paths": false,
+    "raw_launch_command": false,
+    "launch_nonce": false,
+    "raw_targets": false,
+    "raw_reconstructions": false,
+    "individual_coordinate_curvatures": false,
+    "only_aggregates_and_identity_metadata": true
+  },
+  "interpretation": {
+    "stored_float_scalar_curvature_enclosures": true,
+    "exact_real_network_activation_proof": false,
+    "training_domain_proof": false,
+    "whole_parameter_budget_proof": false,
+    "aggregate_parameter_Hessian_proof": false,
+    "pristine_holdout": false
+  }
+}

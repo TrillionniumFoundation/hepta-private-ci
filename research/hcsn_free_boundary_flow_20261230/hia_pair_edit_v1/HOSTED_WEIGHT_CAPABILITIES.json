@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.hcsn.hosted-weight-capabilities.v1",
+  "source": "enabled tool descriptions observed in this session; separate from the HIA Core opcode catalog",
+  "tools": [
+    {
+      "description": "Create a separate native safetensors artifact by applying 1 to 1024 exact F32/F16/BF16 element-byte replacements to one tensor. Requires the complete source SHA-256 and exact prior bytes. Streams at most 2 GiB with bounded buffers; source remains unchanged. Publishes the verified candidate and reverse-patch manifest together in private runtime storage. Exact no-ops preserve every source byte. Identical requests verify and reuse their artifact. No Python, inference, training or production activation. This tool is part of plugin `h`.",
+      "invoked_in_this_task": false,
+      "name": "mcp__codex_apps__h_weight_artifact_patch"
+    },
+    {
+      "description": "Evaluate a bounded F32 Linear matrix from a complete-SHA-pinned safetensors file or a verified private artifact ID. Computes inputs times weight transpose with optional explicit bias in Rust, using finite F32 sequential accumulation. Pins the source descriptor and streams its complete identity while capturing only the selected tensor. At most 64 rows, 4096 dimensions, 1,048,576 weights and 16,777,216 multiply-add pairs. This is a single-layer CPU operation; it does not load an arbitrary model graph or train weights. This tool is part of plugin `h`.",
+      "invoked_in_this_task": false,
+      "name": "mcp__codex_apps__h_weight_linear_forward"
+    }
+  ]
+}

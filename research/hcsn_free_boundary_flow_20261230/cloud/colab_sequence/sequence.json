@@ -1,0 +1,2728 @@
+{
+  "schema": "hepta.hcsn.sequence-result.v1",
+  "protocol": {
+    "schema": "hepta.hcsn.sequence-protocol.v1",
+    "seed": 20261230,
+    "flow_sha256": "37e729829a22e2fe783ee804ac5afd6bc5f62bf68e66ab823aa0e4ea31347f90",
+    "dimensions": [
+      2,
+      3,
+      5,
+      10
+    ],
+    "segments": {
+      "2": 3,
+      "3": 3,
+      "5": 3,
+      "10": 2
+    },
+    "durations": [
+      0.125,
+      0.25,
+      0.375
+    ],
+    "tolerance": 0.002,
+    "integer_bits": 52,
+    "max_terms": 128,
+    "uncertainty_radius": [
+      1,
+      1000
+    ],
+    "greedy_vertex_cases": 24,
+    "greedy_vertex_dimensions": [
+      2,
+      3,
+      4
+    ],
+    "cold_prefix_segments": 1,
+    "ode_rtol": 2e-13,
+    "ode_atol": 2e-15,
+    "two_state_digits": 90,
+    "resource_profile": {
+      "maximum_dimension": 16,
+      "maximum_plans": 16,
+      "maximum_basis_calls": 128,
+      "maximum_basis_steps": 1024,
+      "maximum_steps_per_plan": 128,
+      "maximum_plan_fraction_bits": 128,
+      "maximum_law_fraction_bits": 4096,
+      "maximum_json_bytes": 131072
+    },
+    "scope": "Exact simplex-box composition for externally fixed affine Plans. Not a state-adaptive closed loop, new Markov/LP algorithm or training benchmark.",
+    "failure_policy": "Preserve failed checks and exceptions; exclusive result output; do not adjust thresholds after observing results."
+  },
+  "checks": 94,
+  "check_records": [
+    {
+      "name": "frozen_flow_identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 4
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 4
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 5
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 5
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 6
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 6
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 7
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 7
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 9
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 9
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 10
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 10
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 11
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 11
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 12
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 12
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 13
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 13
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 14
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 14
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 15
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 15
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 16
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 16
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 17
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 17
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 18
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 18
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 19
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 19
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 20
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 20
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 21
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 21
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 22
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 22
+    },
+    {
+      "name": "greedy_vs_vertices",
+      "passed": true,
+      "detail": 23
+    },
+    {
+      "name": "tightening_preserves_vertices",
+      "passed": true,
+      "detail": 23
+    },
+    {
+      "name": "all_initial_vertices_ODE_enclosed",
+      "passed": true,
+      "detail": {
+        "dimension": 2,
+        "margin": 0.0001907990761247369
+      }
+    },
+    {
+      "name": "canonical_round_trip",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "empty_sequence_identity",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "cold_process_exact_endpoints",
+      "passed": true,
+      "detail": {
+        "dimension": 2,
+        "returncode": 0
+      }
+    },
+    {
+      "name": "two_state_integrating_factor",
+      "passed": true,
+      "detail": [
+        "99/1000",
+        "901/1000"
+      ]
+    },
+    {
+      "name": "two_state_integrating_factor",
+      "passed": true,
+      "detail": [
+        "101/1000",
+        "899/1000"
+      ]
+    },
+    {
+      "name": "two_state_integrating_factor",
+      "passed": true,
+      "detail": [
+        "1/10",
+        "9/10"
+      ]
+    },
+    {
+      "name": "explicit_box_contains_decimal_and_F64_coordinates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all_initial_vertices_ODE_enclosed",
+      "passed": true,
+      "detail": {
+        "dimension": 3,
+        "margin": 0.0016924941604297417
+      }
+    },
+    {
+      "name": "canonical_round_trip",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "empty_sequence_identity",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "cold_process_exact_endpoints",
+      "passed": true,
+      "detail": {
+        "dimension": 3,
+        "returncode": 0
+      }
+    },
+    {
+      "name": "all_initial_vertices_ODE_enclosed",
+      "passed": true,
+      "detail": {
+        "dimension": 5,
+        "margin": 0.0013010177613471119
+      }
+    },
+    {
+      "name": "canonical_round_trip",
+      "passed": true,
+      "detail": 5
+    },
+    {
+      "name": "empty_sequence_identity",
+      "passed": true,
+      "detail": 5
+    },
+    {
+      "name": "cold_process_exact_endpoints",
+      "passed": true,
+      "detail": {
+        "dimension": 5,
+        "returncode": 0
+      }
+    },
+    {
+      "name": "all_initial_vertices_ODE_enclosed",
+      "passed": true,
+      "detail": {
+        "dimension": 10,
+        "margin": 0.0011990960003251533
+      }
+    },
+    {
+      "name": "canonical_round_trip",
+      "passed": true,
+      "detail": 10
+    },
+    {
+      "name": "empty_sequence_identity",
+      "passed": true,
+      "detail": 10
+    },
+    {
+      "name": "cold_process_exact_endpoints",
+      "passed": true,
+      "detail": {
+        "dimension": 10,
+        "returncode": 0
+      }
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 4
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 5
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 6
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 7
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 9
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 10
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 11
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 12
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 13
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 14
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 15
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 16
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 17
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 18
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 19
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 20
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 21
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 22
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 23
+    },
+    {
+      "name": "sources_unchanged",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "failures": [],
+  "all_passed": true,
+  "cases": [
+    {
+      "dimension": 2,
+      "plans": [
+        {
+          "steps": 1,
+          "duration": 0.125,
+          "tolerance": 0.002,
+          "freezing_l1_bound_upper": 0.0008036295572916667,
+          "delta_norm_upper": 1.2500000000000002,
+          "commutator_norm_upper": 0.5000000000000001,
+          "delta_squared_norm_upper": 0.6250000000000001,
+          "diagonal_contract": "exact negative sum of stored off-diagonal rates",
+          "scope": "conservative row generators; affine rates in physical time"
+        },
+        {
+          "steps": 2,
+          "duration": 0.25,
+          "tolerance": 0.002,
+          "freezing_l1_bound_upper": 0.0005493164062500001,
+          "delta_norm_upper": 1.0000000000000002,
+          "commutator_norm_upper": 0.37500000000000006,
+          "delta_squared_norm_upper": 0.5000000000000001,
+          "diagonal_contract": "exact negative sum of stored off-diagonal rates",
+          "scope": "conservative row generators; affine rates in physical time"
+        },
+        {
+          "steps": 2,
+          "duration": 0.375,
+          "tolerance": 0.002,
+          "freezing_l1_bound_upper": 0.0006523132324218751,
+          "delta_norm_upper": 0.7500000000000001,
+          "commutator_norm_upper": 0.18750000000000003,
+          "delta_squared_norm_upper": 0.37500000000000006,
+          "diagonal_contract": "exact negative sum of stored off-diagonal rates",
+          "scope": "conservative row generators; affine rates in physical time"
+        }
+      ],
+      "basis_calls": 6,
+      "basis_steps": 10,
+      "initial": {
+        "dimension": 2,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "99",
+            "1000"
+          ],
+          [
+            "899",
+            "1000"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "101",
+            "1000"
+          ],
+          [
+            "901",
+            "1000"
+          ]
+        ]
+      },
+      "final": {
+        "dimension": 2,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "150255080349660616391159592499684308070765564813",
+            "570899077082383952423314387779798054553098649600"
+          ],
+          [
+            "16769142162341805169529394168535058829266785363343",
+            "22835963083295358096932575511191922182123945984000"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "6066820920953552927403181342656863352857160620657",
+            "22835963083295358096932575511191922182123945984000"
+          ],
+          [
+            "420643996732723336032154795280113746482333084787",
+            "570899077082383952423314387779798054553098649600"
+          ]
+        ]
+      },
+      "initial_vertices_checked": 2,
+      "ODE_margin": 0.0001907990761247369,
+      "advance_seconds": 0.018833722999943348,
+      "cold_process": {
+        "returncode": 0,
+        "prefix": {
+          "dimension": 2,
+          "encoding": "exact_fraction",
+          "lower": [
+            [
+              "1716223555161597809",
+              "13510798882111488000"
+            ],
+            [
+              "11759114204880230609",
+              "13510798882111488000"
+            ]
+          ],
+          "schema": "hepta.hcsn.simplex-box-law.v1",
+          "upper": [
+            [
+              "1751684677231257391",
+              "13510798882111488000"
+            ],
+            [
+              "11794575326949890191",
+              "13510798882111488000"
+            ]
+          ]
+        },
+        "restored": {
+          "dimension": 2,
+          "encoding": "exact_fraction",
+          "lower": [
+            [
+              "150255080349660616391159592499684308070765564813",
+              "570899077082383952423314387779798054553098649600"
+            ],
+            [
+              "16769142162341805169529394168535058829266785363343",
+              "22835963083295358096932575511191922182123945984000"
+            ]
+          ],
+          "schema": "hepta.hcsn.simplex-box-law.v1",
+          "upper": [
+            [
+              "6066820920953552927403181342656863352857160620657",
+              "22835963083295358096932575511191922182123945984000"
+            ],
+            [
+              "420643996732723336032154795280113746482333084787",
+              "570899077082383952423314387779798054553098649600"
+            ]
+          ]
+        },
+        "stderr": "",
+        "identical": true,
+        "stdout_sha256": "e7807dd9481e5f69a5ecf952847c3f743145d152f44b35aae0e94cf905b90d80"
+      }
+    },
+    {
+      "dimension": 3,
+      "plans": [
+        {
+          "steps": 1,
+          "duration": 0.125,
+          "tolerance": 0.002,
+          "freezing_l1_bound_upper": 0.0018819173177083335,
+          "delta_norm_upper": 1.7500000000000002,
+          "commutator_norm_upper": 1.2812500000000002,
+          "delta_squared_norm_upper": 0.8750000000000001,
+          "diagonal_contract": "exact negative sum of stored off-diagonal rates",
+          "scope": "conservative row generators; affine rates in physical time"
+        },
+        {
+          "steps": 3,
+          "duration": 0.25,
+          "tolerance": 0.002,
+          "freezing_l1_bound_upper": 0.0018061885127314816,
+          "delta_norm_upper": 2.2500000000000004,
+          "commutator_norm_upper": 2.9687500000000004,
+          "delta_squared_norm_upper": 2.4375000000000004,
+          "diagonal_contract": "exact negative sum of stored off-diagonal rates",
+          "scope": "conservative row generators; affine rates in physical time"
+        },
+        {
+          "steps": 2,
+          "duration": 0.375,
+          "tolerance": 0.002,
+          "freezing_l1_bound_upper": 0.0016908645629882815,
+          "delta_norm_upper": 1.2500000000000002,
+          "commutator_norm_upper": 0.5625000000000001,
+          "delta_squared_norm_upper": 0.15625000000000003,
+          "diagonal_contract": "exact negative sum of stored off-diagonal rates",
+          "scope": "conservative row generators; affine rates in physical time"
+        }
+      ],
+      "basis_calls": 9,
+      "basis_steps": 18,
+      "initial": {
+        "dimension": 3,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "997",
+            "3000"
+          ],
+          [
+            "997",
+            "3000"
+          ],
+          [
+            "997",
+            "3000"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "1003",
+            "3000"
+          ],
+          [
+            "1003",
+            "3000"
+          ],
+          [
+            "1003",
+            "3000"
+          ]
+        ]
+      },
+      "final": {
+        "dimension": 3,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "74067955719394111318694442663419496302525710906559",
+            "205523667749658222872393179600727299639115513856000"
+          ],
+          [
+            "616093398495623939814181310022820644962616497294837",
+            "2466284012995898674468718155208727595669386166272000"
+          ],
+          [
+            "18809132477031087420787308217517714420695613322877",
+            "49325680259917973489374363104174551913387723325440"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "903295540207851642350782232847670348285776614949113",
+            "2466284012995898674468718155208727595669386166272000"
+          ],
+          [
+            "628753750467720946084272235127676010771844268110509",
+            "2466284012995898674468718155208727595669386166272000"
+          ],
+          [
+            "47760256425386892856377714413209367066145822661553",
+            "123314200649794933723435907760436379783469308313600"
+          ]
+        ]
+      },
+      "initial_vertices_checked": 6,
+      "ODE_margin": 0.0016924941604297417,
+      "advance_seconds": 0.06477661400003853,
+      "cold_process": {
+        "returncode": 0,
+        "prefix": {
+          "dimension": 3,
+          "encoding": "exact_fraction",
+          "lower": [
+            [
+              "4479296869638711827",
+              "13510798882111488000"
+            ],
+            [
+              "636919179983345017",
+              "2026619832316723200"
+            ],
+            [
+              "471020245108439063",
+              "1351079888211148800"
+            ]
+          ],
+          "schema": "hepta.hcsn.simplex-box-law.v1",
+          "upper": [
+            [
+              "1509901896005594391",
+              "4503599627370496000"
+            ],
+            [
+              "4295137873260662371",
+              "13510798882111488000"
+            ],
+            [
+              "158725333472962879",
+              "450359962737049600"
+            ]
+          ]
+        },
+        "restored": {
+          "dimension": 3,
+          "encoding": "exact_fraction",
+          "lower": [
+            [
+              "74067955719394111318694442663419496302525710906559",
+              "205523667749658222872393179600727299639115513856000"
+            ],
+            [
+              "616093398495623939814181310022820644962616497294837",
+              "2466284012995898674468718155208727595669386166272000"
+            ],
+            [
+              "18809132477031087420787308217517714420695613322877",
+              "49325680259917973489374363104174551913387723325440"
+            ]
+          ],
+          "schema": "hepta.hcsn.simplex-box-law.v1",
+          "upper": [
+            [
+              "903295540207851642350782232847670348285776614949113",
+              "2466284012995898674468718155208727595669386166272000"
+            ],
+            [
+              "628753750467720946084272235127676010771844268110509",
+              "2466284012995898674468718155208727595669386166272000"
+            ],
+            [
+              "47760256425386892856377714413209367066145822661553",
+              "123314200649794933723435907760436379783469308313600"
+            ]
+          ]
+        },
+        "stderr": "",
+        "identical": true,
+        "stdout_sha256": "264c95d972c794aec32dc6e674d589846327c3c3c720884b10c5b93170c72b5d"
+      }
+    },
+    {
+      "dimension": 5,
+      "plans": [
+        {
+          "steps": 2,
+          "duration": 0.125,
+          "tolerance": 0.002,
+          "freezing_l1_bound_upper": 0.000986735026041667,
+          "delta_norm_upper": 2.0000000000000004,
+          "commutator_norm_upper": 2.7500000000000004,
+          "delta_squared_norm_upper": 3.0000000000000004,
+          "diagonal_contract": "exact negative sum of stored off-diagonal rates",
+          "scope": "conservative row generators; affine rates in physical time"
+        },
+        {
+          "steps": 3,
+          "duration": 0.25,
+          "tolerance": 0.002,
+          "freezing_l1_bound_upper": 0.0010703757957175929,
+          "delta_norm_upper": 2.7500000000000004,
+          "commutator_norm_upper": 1.5312500000000002,
+          "delta_squared_norm_upper": 5.093750000000001,
+          "diagonal_contract": "exact negative sum of stored off-diagonal rates",
+          "scope": "conservative row generators; affine rates in physical time"
+        },
+        {
+          "steps": 4,
+          "duration": 0.375,
+          "tolerance": 0.002,
+          "freezing_l1_bound_upper": 0.0014394521713256838,
+          "delta_norm_upper": 2.7500000000000004,
+          "commutator_norm_upper": 1.7500000000000002,
+          "delta_squared_norm_upper": 4.593750000000001,
+          "diagonal_contract": "exact negative sum of stored off-diagonal rates",
+          "scope": "conservative row generators; affine rates in physical time"
+        }
+      ],
+      "basis_calls": 15,
+      "basis_steps": 45,
+      "initial": {
+        "dimension": 5,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "199",
+            "1000"
+          ],
+          [
+            "199",
+            "1000"
+          ],
+          [
+            "199",
+            "1000"
+          ],
+          [
+            "199",
+            "1000"
+          ],
+          [
+            "199",
+            "1000"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "201",
+            "1000"
+          ],
+          [
+            "201",
+            "1000"
+          ],
+          [
+            "201",
+            "1000"
+          ],
+          [
+            "201",
+            "1000"
+          ],
+          [
+            "201",
+            "1000"
+          ]
+        ]
+      },
+      "final": {
+        "dimension": 5,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "9239037189727694064974921806713083869460688606779",
+            "38535687703060916788573721175136368682334158848000"
+          ],
+          [
+            "139649340254164089375252487269208342483286826392677",
+            "822094670998632891489572718402909198556462055424000"
+          ],
+          [
+            "311420135893661970290062925658052810338615936891671",
+            "1233142006497949337234359077604363797834693083136000"
+          ],
+          [
+            "74757704061798079708563353089520988924301452470477",
+            "493256802599179734893743631041745519133877233254400"
+          ],
+          [
+            "216176170555163977769127765541920359787665286705397",
+            "1233142006497949337234359077604363797834693083136000"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "603495858165585279514989307468361964558190582788601",
+            "2466284012995898674468718155208727595669386166272000"
+          ],
+          [
+            "429238437349649991147338076376449684938328915094211",
+            "2466284012995898674468718155208727595669386166272000"
+          ],
+          [
+            "1101693082739324440713621213365942544509930934163",
+            "4281743078117879643174857908348485409148239872000"
+          ],
+          [
+            "95769956206001478552653354789935383922882103032141",
+            "616571003248974668617179538802181898917346541568000"
+          ],
+          [
+            "221594491137373216389902546307498699089270855190233",
+            "1233142006497949337234359077604363797834693083136000"
+          ]
+        ]
+      },
+      "initial_vertices_checked": 30,
+      "ODE_margin": 0.0013010177613471119,
+      "advance_seconds": 0.21191733400019075,
+      "cold_process": {
+        "returncode": 0,
+        "prefix": {
+          "dimension": 5,
+          "encoding": "exact_fraction",
+          "lower": [
+            [
+              "2944894282352803721",
+              "13510798882111488000"
+            ],
+            [
+              "2685393832465984661",
+              "13510798882111488000"
+            ],
+            [
+              "2544771982773431801",
+              "13510798882111488000"
+            ],
+            [
+              "247029542857664081",
+              "1351079888211148800"
+            ],
+            [
+              "277026400510708811",
+              "1351079888211148800"
+            ]
+          ],
+          "schema": "hepta.hcsn.simplex-box-law.v1",
+          "upper": [
+            [
+              "1492655216305984241",
+              "6755399441055744000"
+            ],
+            [
+              "2725066348212469339",
+              "13510798882111488000"
+            ],
+            [
+              "2582870677979856199",
+              "13510798882111488000"
+            ],
+            [
+              "2507198699994278581",
+              "13510798882111488000"
+            ],
+            [
+              "561805203070355603",
+              "2702159776422297600"
+            ]
+          ]
+        },
+        "restored": {
+          "dimension": 5,
+          "encoding": "exact_fraction",
+          "lower": [
+            [
+              "9239037189727694064974921806713083869460688606779",
+              "38535687703060916788573721175136368682334158848000"
+            ],
+            [
+              "139649340254164089375252487269208342483286826392677",
+              "822094670998632891489572718402909198556462055424000"
+            ],
+            [
+              "311420135893661970290062925658052810338615936891671",
+              "1233142006497949337234359077604363797834693083136000"
+            ],
+            [
+              "74757704061798079708563353089520988924301452470477",
+              "493256802599179734893743631041745519133877233254400"
+            ],
+            [
+              "216176170555163977769127765541920359787665286705397",
+              "1233142006497949337234359077604363797834693083136000"
+            ]
+          ],
+          "schema": "hepta.hcsn.simplex-box-law.v1",
+          "upper": [
+            [
+              "603495858165585279514989307468361964558190582788601",
+              "2466284012995898674468718155208727595669386166272000"
+            ],
+            [
+              "429238437349649991147338076376449684938328915094211",
+              "2466284012995898674468718155208727595669386166272000"
+            ],
+            [
+              "1101693082739324440713621213365942544509930934163",
+              "4281743078117879643174857908348485409148239872000"
+            ],
+            [
+              "95769956206001478552653354789935383922882103032141",
+              "616571003248974668617179538802181898917346541568000"
+            ],
+            [
+              "221594491137373216389902546307498699089270855190233",
+              "1233142006497949337234359077604363797834693083136000"
+            ]
+          ]
+        },
+        "stderr": "",
+        "identical": true,
+        "stdout_sha256": "800bc247b68e182a15992864cd918e209b91dfbd1756c27567f6cad43623c3bc"
+      }
+    },
+    {
+      "dimension": 10,
+      "plans": [
+        {
+          "steps": 3,
+          "duration": 0.125,
+          "tolerance": 0.002,
+          "freezing_l1_bound_upper": 0.0009398283781828705,
+          "delta_norm_upper": 4.000000000000001,
+          "commutator_norm_upper": 5.937500000000001,
+          "delta_squared_norm_upper": 8.937500000000002,
+          "diagonal_contract": "exact negative sum of stored off-diagonal rates",
+          "scope": "conservative row generators; affine rates in physical time"
+        },
+        {
+          "steps": 6,
+          "duration": 0.25,
+          "tolerance": 0.002,
+          "freezing_l1_bound_upper": 0.001875559488932292,
+          "delta_norm_upper": 6.750000000000001,
+          "commutator_norm_upper": 12.281250000000002,
+          "delta_squared_norm_upper": 21.843750000000004,
+          "diagonal_contract": "exact negative sum of stored off-diagonal rates",
+          "scope": "conservative row generators; affine rates in physical time"
+        }
+      ],
+      "basis_calls": 20,
+      "basis_steps": 90,
+      "initial": {
+        "dimension": 10,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "99",
+            "1000"
+          ],
+          [
+            "99",
+            "1000"
+          ],
+          [
+            "99",
+            "1000"
+          ],
+          [
+            "99",
+            "1000"
+          ],
+          [
+            "99",
+            "1000"
+          ],
+          [
+            "99",
+            "1000"
+          ],
+          [
+            "99",
+            "1000"
+          ],
+          [
+            "99",
+            "1000"
+          ],
+          [
+            "99",
+            "1000"
+          ],
+          [
+            "99",
+            "1000"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "101",
+            "1000"
+          ],
+          [
+            "101",
+            "1000"
+          ],
+          [
+            "101",
+            "1000"
+          ],
+          [
+            "101",
+            "1000"
+          ],
+          [
+            "101",
+            "1000"
+          ],
+          [
+            "101",
+            "1000"
+          ],
+          [
+            "101",
+            "1000"
+          ],
+          [
+            "101",
+            "1000"
+          ],
+          [
+            "101",
+            "1000"
+          ],
+          [
+            "101",
+            "1000"
+          ]
+        ]
+      },
+      "final": {
+        "dimension": 10,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "3902055321309555943560825351459331",
+            "43810004743887608115726062777794560"
+          ],
+          [
+            "40270991717910654756345328362333023",
+            "365083372865730067631050523148288000"
+          ],
+          [
+            "37760235613130341127369809489166261",
+            "547625059298595101446575784722432000"
+          ],
+          [
+            "4563514168116522366190011186629113",
+            "34226566206162193840410986545152000"
+          ],
+          [
+            "37851765314192804985236045685968503",
+            "273812529649297550723287892361216000"
+          ],
+          [
+            "50663709325990703648945142047132831",
+            "547625059298595101446575784722432000"
+          ],
+          [
+            "11640426021973294564466643994998199",
+            "121694457621910022543683507716096000"
+          ],
+          [
+            "1160540325964238447299700205996887",
+            "14603334914629202705242020925931520"
+          ],
+          [
+            "50409663196851820345291187487647681",
+            "547625059298595101446575784722432000"
+          ],
+          [
+            "8660881035824332146296523294436631",
+            "109525011859719020289315156944486400"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "102134486057293871500917497524162813",
+            "1095250118597190202893151569444864000"
+          ],
+          [
+            "62981438163965785890238606305582403",
+            "547625059298595101446575784722432000"
+          ],
+          [
+            "79729408503905249366160584627897357",
+            "1095250118597190202893151569444864000"
+          ],
+          [
+            "1513828285873172752031919583967677",
+            "10952501185971902028931515694448640"
+          ],
+          [
+            "156806695859994034945510022978589127",
+            "1095250118597190202893151569444864000"
+          ],
+          [
+            "52846275756232181996595816688675829",
+            "547625059298595101446575784722432000"
+          ],
+          [
+            "54715842569868177238342642457155867",
+            "547625059298595101446575784722432000"
+          ],
+          [
+            "91199532904862698287924914711157101",
+            "1095250118597190202893151569444864000"
+          ],
+          [
+            "105559489475791424815343108834427827",
+            "1095250118597190202893151569444864000"
+          ],
+          [
+            "1515576346667553628466928754792583",
+            "18254168643286503381552526157414400"
+          ]
+        ]
+      },
+      "initial_vertices_checked": 252,
+      "ODE_margin": 0.0011990960003251533,
+      "advance_seconds": 0.8406485659997998,
+      "cold_process": {
+        "returncode": 0,
+        "prefix": {
+          "dimension": 10,
+          "encoding": "exact_fraction",
+          "lower": [
+            [
+              "24502165358463252307",
+              "243194379878006784000"
+            ],
+            [
+              "11637194449011223837",
+              "121597189939003392000"
+            ],
+            [
+              "2047645116359313389",
+              "24319437987800678400"
+            ],
+            [
+              "26464398385377563803",
+              "243194379878006784000"
+            ],
+            [
+              "13066950024942972313",
+              "121597189939003392000"
+            ],
+            [
+              "2943276978892041953",
+              "24319437987800678400"
+            ],
+            [
+              "13123957848155939947",
+              "121597189939003392000"
+            ],
+            [
+              "23308324877006010523",
+              "243194379878006784000"
+            ],
+            [
+              "2585702590527342269",
+              "30399297484750848000"
+            ],
+            [
+              "714104058571476991",
+              "9007199254740992000"
+            ]
+          ],
+          "schema": "hepta.hcsn.simplex-box-law.v1",
+          "upper": [
+            [
+              "12603782216875685513",
+              "121597189939003392000"
+            ],
+            [
+              "11980917952236275909",
+              "121597189939003392000"
+            ],
+            [
+              "5276818715354653291",
+              "60798594969501696000"
+            ],
+            [
+              "6805842136708353181",
+              "60798594969501696000"
+            ],
+            [
+              "167850985078354387",
+              "1519964874237542400"
+            ],
+            [
+              "15105979586182947089",
+              "121597189939003392000"
+            ],
+            [
+              "6736615678423545163",
+              "60798594969501696000"
+            ],
+            [
+              "2400313390321109293",
+              "24319437987800678400"
+            ],
+            [
+              "10651422703343154809",
+              "121597189939003392000"
+            ],
+            [
+              "4961756000160506833",
+              "60798594969501696000"
+            ]
+          ]
+        },
+        "restored": {
+          "dimension": 10,
+          "encoding": "exact_fraction",
+          "lower": [
+            [
+              "3902055321309555943560825351459331",
+              "43810004743887608115726062777794560"
+            ],
+            [
+              "40270991717910654756345328362333023",
+              "365083372865730067631050523148288000"
+            ],
+            [
+              "37760235613130341127369809489166261",
+              "547625059298595101446575784722432000"
+            ],
+            [
+              "4563514168116522366190011186629113",
+              "34226566206162193840410986545152000"
+            ],
+            [
+              "37851765314192804985236045685968503",
+              "273812529649297550723287892361216000"
+            ],
+            [
+              "50663709325990703648945142047132831",
+              "547625059298595101446575784722432000"
+            ],
+            [
+              "11640426021973294564466643994998199",
+              "121694457621910022543683507716096000"
+            ],
+            [
+              "1160540325964238447299700205996887",
+              "14603334914629202705242020925931520"
+            ],
+            [
+              "50409663196851820345291187487647681",
+              "547625059298595101446575784722432000"
+            ],
+            [
+              "8660881035824332146296523294436631",
+              "109525011859719020289315156944486400"
+            ]
+          ],
+          "schema": "hepta.hcsn.simplex-box-law.v1",
+          "upper": [
+            [
+              "102134486057293871500917497524162813",
+              "1095250118597190202893151569444864000"
+            ],
+            [
+              "62981438163965785890238606305582403",
+              "547625059298595101446575784722432000"
+            ],
+            [
+              "79729408503905249366160584627897357",
+              "1095250118597190202893151569444864000"
+            ],
+            [
+              "1513828285873172752031919583967677",
+              "10952501185971902028931515694448640"
+            ],
+            [
+              "156806695859994034945510022978589127",
+              "1095250118597190202893151569444864000"
+            ],
+            [
+              "52846275756232181996595816688675829",
+              "547625059298595101446575784722432000"
+            ],
+            [
+              "54715842569868177238342642457155867",
+              "547625059298595101446575784722432000"
+            ],
+            [
+              "91199532904862698287924914711157101",
+              "1095250118597190202893151569444864000"
+            ],
+            [
+              "105559489475791424815343108834427827",
+              "1095250118597190202893151569444864000"
+            ],
+            [
+              "1515576346667553628466928754792583",
+              "18254168643286503381552526157414400"
+            ]
+          ]
+        },
+        "stderr": "",
+        "identical": true,
+        "stdout_sha256": "8a6c22cf8a714d19e6a4c00b17b40286f431029470b8bd23b8e3b31564803580"
+      }
+    }
+  ],
+  "vertex_cases": [
+    {
+      "case": 0,
+      "dimension": 2,
+      "vertices": 2,
+      "law": {
+        "dimension": 2,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "costs": [
+        "7/8",
+        "3/4"
+      ],
+      "minimum": "3/4",
+      "maximum": "7/8"
+    },
+    {
+      "case": 1,
+      "dimension": 3,
+      "vertices": 1,
+      "law": {
+        "dimension": 3,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "1",
+            "6"
+          ],
+          [
+            "4",
+            "9"
+          ],
+          [
+            "7",
+            "18"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "1",
+            "6"
+          ],
+          [
+            "4",
+            "9"
+          ],
+          [
+            "7",
+            "18"
+          ]
+        ]
+      },
+      "costs": [
+        "3/8",
+        "1/4",
+        "-5/8"
+      ],
+      "minimum": "-5/72",
+      "maximum": "-5/72"
+    },
+    {
+      "case": 2,
+      "dimension": 4,
+      "vertices": 11,
+      "law": {
+        "dimension": 4,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "67",
+            "240"
+          ],
+          [
+            "17",
+            "80"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "61",
+            "240"
+          ],
+          [
+            "61",
+            "240"
+          ],
+          [
+            "157",
+            "240"
+          ],
+          [
+            "47",
+            "80"
+          ]
+        ]
+      },
+      "costs": [
+        "1/8",
+        "3/4",
+        "7/8",
+        "-1/4"
+      ],
+      "minimum": "73/640",
+      "maximum": "1189/1920"
+    },
+    {
+      "case": 3,
+      "dimension": 2,
+      "vertices": 2,
+      "law": {
+        "dimension": 2,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "113",
+            "240"
+          ],
+          [
+            "97",
+            "240"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "143",
+            "240"
+          ],
+          [
+            "127",
+            "240"
+          ]
+        ]
+      },
+      "costs": [
+        "0",
+        "-1/4"
+      ],
+      "minimum": "-127/960",
+      "maximum": "-97/960"
+    },
+    {
+      "case": 4,
+      "dimension": 3,
+      "vertices": 3,
+      "law": {
+        "dimension": 3,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "costs": [
+        "-1/4",
+        "1/8",
+        "5/8"
+      ],
+      "minimum": "-1/4",
+      "maximum": "5/8"
+    },
+    {
+      "case": 5,
+      "dimension": 4,
+      "vertices": 1,
+      "law": {
+        "dimension": 4,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "1",
+            "16"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            "5",
+            "16"
+          ],
+          [
+            "1",
+            "8"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "1",
+            "16"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            "5",
+            "16"
+          ],
+          [
+            "1",
+            "8"
+          ]
+        ]
+      },
+      "costs": [
+        "1/2",
+        "7/8",
+        "1/2",
+        "3/4"
+      ],
+      "minimum": "23/32",
+      "maximum": "23/32"
+    },
+    {
+      "case": 6,
+      "dimension": 2,
+      "vertices": 2,
+      "law": {
+        "dimension": 2,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "13",
+            "48"
+          ],
+          [
+            "29",
+            "48"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "19",
+            "48"
+          ],
+          [
+            "35",
+            "48"
+          ]
+        ]
+      },
+      "costs": [
+        "1",
+        "3/4"
+      ],
+      "minimum": "157/192",
+      "maximum": "163/192"
+    },
+    {
+      "case": 7,
+      "dimension": 3,
+      "vertices": 6,
+      "law": {
+        "dimension": 3,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "73",
+            "208"
+          ],
+          [
+            "41",
+            "208"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "151",
+            "208"
+          ],
+          [
+            "119",
+            "208"
+          ],
+          [
+            "55",
+            "208"
+          ]
+        ]
+      },
+      "costs": [
+        "0",
+        "1/4",
+        "5/8"
+      ],
+      "minimum": "57/832",
+      "maximum": "435/1664"
+    },
+    {
+      "case": 8,
+      "dimension": 4,
+      "vertices": 4,
+      "law": {
+        "dimension": 4,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "costs": [
+        "-1/4",
+        "0",
+        "-1/4",
+        "-3/4"
+      ],
+      "minimum": "-3/4",
+      "maximum": "0"
+    },
+    {
+      "case": 9,
+      "dimension": 2,
+      "vertices": 1,
+      "law": {
+        "dimension": 2,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "1",
+            "5"
+          ],
+          [
+            "4",
+            "5"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "1",
+            "5"
+          ],
+          [
+            "4",
+            "5"
+          ]
+        ]
+      },
+      "costs": [
+        "0",
+        "-3/8"
+      ],
+      "minimum": "-3/10",
+      "maximum": "-3/10"
+    },
+    {
+      "case": 10,
+      "dimension": 3,
+      "vertices": 6,
+      "law": {
+        "dimension": 3,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "7",
+            "144"
+          ],
+          [
+            "29",
+            "48"
+          ],
+          [
+            "23",
+            "144"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "25",
+            "144"
+          ],
+          [
+            "35",
+            "48"
+          ],
+          [
+            "41",
+            "144"
+          ]
+        ]
+      },
+      "costs": [
+        "0",
+        "-1/8",
+        "-5/8"
+      ],
+      "minimum": "-301/1152",
+      "maximum": "-211/1152"
+    },
+    {
+      "case": 11,
+      "dimension": 4,
+      "vertices": 6,
+      "law": {
+        "dimension": 4,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "5",
+            "24"
+          ],
+          [
+            "1",
+            "24"
+          ],
+          [
+            "1",
+            "8"
+          ],
+          [
+            "1",
+            "8"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "11",
+            "24"
+          ],
+          [
+            "7",
+            "24"
+          ],
+          [
+            "3",
+            "8"
+          ],
+          [
+            "3",
+            "8"
+          ]
+        ]
+      },
+      "costs": [
+        "0",
+        "1/8",
+        "-3/8",
+        "1/8"
+      ],
+      "minimum": "-23/192",
+      "maximum": "7/192"
+    },
+    {
+      "case": 12,
+      "dimension": 2,
+      "vertices": 2,
+      "law": {
+        "dimension": 2,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "costs": [
+        "3/4",
+        "1"
+      ],
+      "minimum": "3/4",
+      "maximum": "1"
+    },
+    {
+      "case": 13,
+      "dimension": 3,
+      "vertices": 1,
+      "law": {
+        "dimension": 3,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "2",
+            "9"
+          ],
+          [
+            "1",
+            "3"
+          ],
+          [
+            "4",
+            "9"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "2",
+            "9"
+          ],
+          [
+            "1",
+            "3"
+          ],
+          [
+            "4",
+            "9"
+          ]
+        ]
+      },
+      "costs": [
+        "1/8",
+        "1/4",
+        "-5/8"
+      ],
+      "minimum": "-1/6",
+      "maximum": "-1/6"
+    },
+    {
+      "case": 14,
+      "dimension": 4,
+      "vertices": 9,
+      "law": {
+        "dimension": 4,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "29",
+            "272"
+          ],
+          [
+            "13",
+            "272"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "45",
+            "272"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "131",
+            "272"
+          ],
+          [
+            "115",
+            "272"
+          ],
+          [
+            "83",
+            "272"
+          ],
+          [
+            "147",
+            "272"
+          ]
+        ]
+      },
+      "costs": [
+        "1/4",
+        "0",
+        "-7/8",
+        "5/8"
+      ],
+      "minimum": "-149/1088",
+      "maximum": "959/2176"
+    },
+    {
+      "case": 15,
+      "dimension": 2,
+      "vertices": 2,
+      "law": {
+        "dimension": 2,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "11",
+            "80"
+          ],
+          [
+            "59",
+            "80"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "21",
+            "80"
+          ],
+          [
+            "69",
+            "80"
+          ]
+        ]
+      },
+      "costs": [
+        "-1/4",
+        "-3/8"
+      ],
+      "minimum": "-229/640",
+      "maximum": "-219/640"
+    },
+    {
+      "case": 16,
+      "dimension": 3,
+      "vertices": 3,
+      "law": {
+        "dimension": 3,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "costs": [
+        "1/8",
+        "0",
+        "-1/4"
+      ],
+      "minimum": "-1/4",
+      "maximum": "1/8"
+    },
+    {
+      "case": 17,
+      "dimension": 4,
+      "vertices": 1,
+      "law": {
+        "dimension": 4,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "2",
+            "13"
+          ],
+          [
+            "2",
+            "13"
+          ],
+          [
+            "5",
+            "13"
+          ],
+          [
+            "4",
+            "13"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "2",
+            "13"
+          ],
+          [
+            "2",
+            "13"
+          ],
+          [
+            "5",
+            "13"
+          ],
+          [
+            "4",
+            "13"
+          ]
+        ]
+      },
+      "costs": [
+        "3/8",
+        "0",
+        "1/2",
+        "3/8"
+      ],
+      "minimum": "19/52",
+      "maximum": "19/52"
+    },
+    {
+      "case": 18,
+      "dimension": 2,
+      "vertices": 2,
+      "law": {
+        "dimension": 2,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "63",
+            "176"
+          ],
+          [
+            "47",
+            "176"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "129",
+            "176"
+          ],
+          [
+            "113",
+            "176"
+          ]
+        ]
+      },
+      "costs": [
+        "5/8",
+        "0"
+      ],
+      "minimum": "315/1408",
+      "maximum": "645/1408"
+    },
+    {
+      "case": 19,
+      "dimension": 3,
+      "vertices": 6,
+      "law": {
+        "dimension": 3,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "77",
+            "272"
+          ],
+          [
+            "13",
+            "272"
+          ],
+          [
+            "29",
+            "272"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "179",
+            "272"
+          ],
+          [
+            "115",
+            "272"
+          ],
+          [
+            "131",
+            "272"
+          ]
+        ]
+      },
+      "costs": [
+        "-5/8",
+        "-3/4",
+        "-3/8"
+      ],
+      "minimum": "-1417/2176",
+      "maximum": "-1111/2176"
+    },
+    {
+      "case": 20,
+      "dimension": 4,
+      "vertices": 4,
+      "law": {
+        "dimension": 4,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "costs": [
+        "5/8",
+        "1",
+        "-3/8",
+        "-5/8"
+      ],
+      "minimum": "-5/8",
+      "maximum": "1"
+    },
+    {
+      "case": 21,
+      "dimension": 2,
+      "vertices": 1,
+      "law": {
+        "dimension": 2,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "7",
+            "15"
+          ],
+          [
+            "8",
+            "15"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "7",
+            "15"
+          ],
+          [
+            "8",
+            "15"
+          ]
+        ]
+      },
+      "costs": [
+        "-3/4",
+        "-3/8"
+      ],
+      "minimum": "-11/20",
+      "maximum": "-11/20"
+    },
+    {
+      "case": 22,
+      "dimension": 3,
+      "vertices": 6,
+      "law": {
+        "dimension": 3,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "13",
+            "48"
+          ],
+          [
+            "13",
+            "48"
+          ],
+          [
+            "13",
+            "48"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "19",
+            "48"
+          ],
+          [
+            "19",
+            "48"
+          ],
+          [
+            "19",
+            "48"
+          ]
+        ]
+      },
+      "costs": [
+        "3/4",
+        "0",
+        "5/8"
+      ],
+      "minimum": "79/192",
+      "maximum": "97/192"
+    },
+    {
+      "case": 23,
+      "dimension": 4,
+      "vertices": 6,
+      "law": {
+        "dimension": 4,
+        "encoding": "exact_fraction",
+        "lower": [
+          [
+            "1",
+            "8"
+          ],
+          [
+            "1",
+            "16"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "5",
+            "16"
+          ]
+        ],
+        "schema": "hepta.hcsn.simplex-box-law.v1",
+        "upper": [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "3",
+            "16"
+          ],
+          [
+            "3",
+            "8"
+          ],
+          [
+            "7",
+            "16"
+          ]
+        ]
+      },
+      "costs": [
+        "1/8",
+        "3/4",
+        "0",
+        "-1/8"
+      ],
+      "minimum": "1/128",
+      "maximum": "17/128"
+    }
+  ],
+  "rejections": [
+    {
+      "case": 0,
+      "reason": "probability endpoints must satisfy 0 <= lower <= upper <= 1"
+    },
+    {
+      "case": 1,
+      "reason": "empty simplex-box"
+    },
+    {
+      "case": 2,
+      "reason": "empty simplex-box"
+    },
+    {
+      "case": 3,
+      "reason": "exact Fraction required within the rational bit budget"
+    },
+    {
+      "case": 4,
+      "reason": "equal immutable tuples of dimension 2 through 16 required"
+    },
+    {
+      "case": 5,
+      "reason": "exact Fraction required within the rational bit budget"
+    },
+    {
+      "case": 6,
+      "reason": "unsupported law schema, encoding or dimension"
+    },
+    {
+      "case": 7,
+      "reason": "unsupported law schema, encoding or dimension"
+    },
+    {
+      "case": 8,
+      "reason": "invalid denominator or rational bit budget"
+    },
+    {
+      "case": 9,
+      "reason": "canonical reduced fractions required"
+    },
+    {
+      "case": 10,
+      "reason": "duplicate JSON keys"
+    },
+    {
+      "case": 11,
+      "reason": "bounded JSON text required"
+    },
+    {
+      "case": 12,
+      "reason": "integer resource setting outside the declared profile"
+    },
+    {
+      "case": 13,
+      "reason": "integer resource setting outside the declared profile"
+    },
+    {
+      "case": 14,
+      "reason": "sequence exceeds the total basis-call or basis-step budget"
+    },
+    {
+      "case": 15,
+      "reason": "sequence exceeds the total basis-call or basis-step budget"
+    },
+    {
+      "case": 16,
+      "reason": "at most 16 explicitly supplied Plans required"
+    },
+    {
+      "case": 17,
+      "reason": "Plan and Law dimensions must match"
+    },
+    {
+      "case": 18,
+      "reason": "Plan metadata differs from the exact generator calculation"
+    },
+    {
+      "case": 19,
+      "reason": "exact Fraction required within the rational bit budget"
+    },
+    {
+      "case": 20,
+      "reason": "exact Fraction required within the rational bit budget"
+    },
+    {
+      "case": 21,
+      "reason": "exact Fraction required within the rational bit budget"
+    },
+    {
+      "case": 22,
+      "reason": "exact Fraction required within the rational bit budget"
+    },
+    {
+      "case": 23,
+      "reason": "at most 16 explicitly supplied Plans required"
+    }
+  ],
+  "source_sha256": {
+    "flow.py": "37e729829a22e2fe783ee804ac5afd6bc5f62bf68e66ab823aa0e4ea31347f90",
+    "sequence.py": "77abeb13afa9bf0aba3863a5e7111fc1a4f4a434eb121410a23a5b2f57a54b13",
+    "qualify_sequence.py": "f276ff0fa4881955adb48ebc8daf2d7efa5b9218c0dadc17b5ae17839e9f81d6",
+    "SEQUENCE_PROTOCOL.json": "fb27992980d67c0d4be63b1e8e24147a329f0b2cd5c2690c83c8a09848137754"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "mpmath": "1.3.0",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  },
+  "elapsed_seconds": 6.369123057000024,
+  "scope": "Exact simplex-box composition for externally fixed affine Plans. Not a state-adaptive closed loop, new Markov/LP algorithm or training benchmark."
+}

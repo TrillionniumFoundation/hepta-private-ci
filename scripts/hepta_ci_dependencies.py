@@ -713,10 +713,23 @@ def execution_shard(selected: dict, index: int, count: int) -> dict:
     }
 
 
-def execution_command(selected: dict, action: str) -> list[str] | None:
+def execution_command(
+    selected: dict, action: str, *, v8_profile: str | None = None
+) -> list[str] | None:
     """Apply one exact-revision impact plan to each native check."""
+    if v8_profile not in {None, "ptrcomp_sandbox_release"}:
+        raise ValueError("unknown verified V8 artifact profile")
     if action == "plan" or not selected["packages"]:
         return None
+    # The official CI artifact pair contains sandbox-enabled V8. The POC
+    # checks its own feature against the linked library; Cargo's dependency
+    # feature unification cannot set the POC's independent feature for it.
+    features = (
+        ["--features", "codex-v8-poc/sandbox"]
+        if v8_profile == "ptrcomp_sandbox_release"
+        and "codex-v8-poc" in selected["packages"]
+        else []
+    )
     packages = []
     if not selected["full_workspace"]:
         for package in selected["packages"]:
@@ -727,6 +740,7 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
             "test",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
         ]
     if action == "fmt":
         return [
@@ -742,6 +756,7 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
             "clippy",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
             "--all-targets",
             "--",
             "-D",
@@ -812,7 +827,11 @@ def main() -> None:
     if args.github_output:
         with args.github_output.open("a", encoding="utf-8") as stream:
             stream.write(f"has_packages={str(bool(selected['packages'])).lower()}\n")
-    command = execution_command({**selected, "packages": shard["packages"]}, action)
+    command = execution_command(
+        {**selected, "packages": shard["packages"]},
+        action,
+        v8_profile=os.environ.get("HEPTA_CI_V8_ARTIFACT_PROFILE") or None,
+    )
     if command is not None:
         environment = None
         if binary_plan:

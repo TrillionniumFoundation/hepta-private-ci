@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.hcsn.cloud-validation.v1",
+  "artifacts_verified": {
+    "resolvent.json": "61c7d4c4a8250cc068f7183caeec7eb940a418224af61f61414f5624c17dbfe1",
+    "result_summary.json": "ebd14dd37cc1e19c2bab7086b408a4135927b38b39ce74b3f5299629c6ba5cf0",
+    "source_manifest.json": "74e540d63911b513787a8aa120f91b33d469aa3a76c3c0bd08ed610e5a3c5611",
+    "theta/PROTOCOL.json": "29a9693830aa3408a1f52ba5df164d84fc043e7af77cca5f845418058612144b",
+    "theta/RESULTS.json": "f41255f300666d5bb7d4a0153c052e65a8c72fb8041c3d692c20901ccc7ad1c4",
+    "theta/SPECTRA.json": "ce3fa2ab1c5cb9158de5b8fdcbff51d58a17f58d53171d4126923c3ad4cb4d45",
+    "time_flow.json": "51a34bb7cb66e91edf28d58b9af9e731da209edf750c527b414c44973c171cf0"
+  },
+  "sources_verified": {
+    "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6",
+    "tools/hcsn/resolvent_flow_20261230/resolvent.py": "63b243c38413909d7bf828277d4bf760ce831f0c244132e01c4862a1b6880a4b",
+    "tools/hcsn/resolvent_flow_20261230/verify.py": "5afb9cf084a4ff77d8ef3e783bc77b3346bd9203b0955c81cda67f470e7613e7",
+    "tools/hcsn/rollover_oracle_20261228/oracle.py": "6aea651e087c1ed5b0717f42615ff2885f48a55bdfec633901ebeb599506668f",
+    "tools/hcsn/theta_memory_20261229/memory.py": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b",
+    "tools/hcsn/theta_variable_projection_20261230/projection.py": "27a56296aa900248cbab24492a42b469618c87326cfec08a4c30afc3997417ac",
+    "tools/hcsn/theta_variable_projection_20261230/qualify.py": "17ec5cf364cfb916d6c74716089a0c920830e014a893a8d48f9403f4ee8f4e40",
+    "tools/hcsn/time_ordered_flow_20261230/PROTOCOL.json": "003e8e4edce6b0afcc355daa5fcfd29c8c82971d394de03e695863fe36fa1817",
+    "tools/hcsn/time_ordered_flow_20261230/flow.py": "37e729829a22e2fe783ee804ac5afd6bc5f62bf68e66ab823aa0e4ea31347f90",
+    "tools/hcsn/time_ordered_flow_20261230/qualify.py": "f8c4cfc30b997fcc10f99e51f01ca767c9ba5bb4f0461364282171152e2be8c1"
+  },
+  "checks": {
+    "time_flow": {
+      "passed": true,
+      "count": 218
+    },
+    "theta": {
+      "passed": true,
+      "count": 55
+    },
+    "resolvent": {
+      "status": "all_checks_passed",
+      "A7_comparison": {
+        "evaluations": 1309,
+        "max_scaled_value_error": 7.033194462818562e-13,
+        "max_scaled_jacobian_error": 1.0909259395184838e-10,
+        "excluded_profiles": []
+      },
+      "green_integral": {
+        "evaluations": 20,
+        "max_scaled_error": 1.0362571401035189e-13,
+        "max_log_absolute_omitted_hit_tail_bound": -15192.482606863723,
+        "note": "The exponential and constant tail is integrated analytically. The omitted F/G tail has an analytic upper bound evaluated in F64 log space, without directed rounding."
+      },
+      "high_precision": {
+        "digits": 80,
+        "value_evaluations": 32,
+        "max_scaled_value_error": 1.0053087376335309e-14,
+        "tiny_equity_max_relative_error": 1.6653345369377348e-15,
+        "jacobian_directions": 60,
+        "max_scaled_jacobian_error": 3.189815076596885e-13
+      }
+    },
+    "task_runtime_released": true
+  },
+  "cross_environment": "Qualification pass comparisons, not bitwise floating output equality."
+}

@@ -1,0 +1,161 @@
+{
+  "schema": "hepta.hcsn.ci-feedback-renewal-static-review.v1",
+  "review_scope": "Only the metadata-preflight and loaded-version comparison delta; source text and AST inspection, with no qualification or scientific execution.",
+  "reviewed_workflow": {
+    "path": ".github/workflows/hcsn-torch-fixed-flow.yml",
+    "bytes": 11177,
+    "sha256": "d3538441674b45ef7cf4484d768a065b6b4b1cee91b4cfadc72e4d624b33fa34"
+  },
+  "previous_reviewed_workflow_sha256": "5d8fadb2c8ba9fcb300a398aae0660364c9cb998d94ef77b2a34808eccb333c4",
+  "status": "STATIC_DELTA_ACCEPTED",
+  "all_static_checks_passed": true,
+  "static_check_count": 12,
+  "checks": [
+    {
+      "name": "reviewed_snapshot_identity",
+      "passed": true,
+      "evidence": {
+        "bytes": 11177,
+        "sha256": "d3538441674b45ef7cf4484d768a065b6b4b1cee91b4cfadc72e4d624b33fa34"
+      }
+    },
+    {
+      "name": "five_inline_python_blocks_parse_without_execution",
+      "passed": true,
+      "evidence": {
+        "count": 5,
+        "method": "ast.parse only; no compile execution or imports from these bodies"
+      }
+    },
+    {
+      "name": "one_stdlib_metadata_preflight",
+      "passed": true,
+      "evidence": {
+        "count": 1
+      }
+    },
+    {
+      "name": "preflight_has_only_declared_stdlib_imports",
+      "passed": true,
+      "evidence": [
+        "importlib.metadata",
+        "json",
+        "os",
+        "platform",
+        "pathlib"
+      ]
+    },
+    {
+      "name": "preflight_records_distribution_versions_before_qualification",
+      "passed": true,
+      "evidence": {
+        "packages": [
+          "numpy",
+          "scipy",
+          "torch",
+          "mpmath"
+        ],
+        "timing": "after installation, before any qualification step"
+      }
+    },
+    {
+      "name": "two_new_environment_comparison_blocks",
+      "passed": true,
+      "evidence": {
+        "count": 2
+      }
+    },
+    {
+      "name": "closed_loop_loaded_versions_and_execution_profile_checked",
+      "passed": true,
+      "evidence": {
+        "version_fields": [
+          "python",
+          "platform",
+          "numpy",
+          "scipy",
+          "torch"
+        ],
+        "device": "cpu",
+        "dtype": "float64",
+        "torch_threads": 1
+      }
+    },
+    {
+      "name": "renewal_loaded_versions_and_execution_profile_checked",
+      "passed": true,
+      "evidence": {
+        "version_fields": [
+          "python",
+          "platform",
+          "numpy",
+          "scipy",
+          "torch",
+          "mpmath"
+        ],
+        "device": "cpu",
+        "dtype": "float64",
+        "torch_threads": 1
+      }
+    },
+    {
+      "name": "only_reviewed_additions_relative_to_previous_snapshot",
+      "passed": true,
+      "evidence": {
+        "reconstructed_previous_bytes": 9336,
+        "reconstructed_previous_sha256": "5d8fadb2c8ba9fcb300a398aae0660364c9cb998d94ef77b2a34808eccb333c4",
+        "preserved_scope": "Exact-head checkout, paths/dependencies, existing 676/301/568 gates, pipefail/log capture, independent step conditions and always-upload are byte-identical after removing the metadata and comparison additions."
+      }
+    },
+    {
+      "name": "preserved_RENEWAL_RESULT_REVIEW.zh.md",
+      "passed": true,
+      "evidence": {
+        "bytes": 16220,
+        "sha256": "e9287d30baf032f4d6b5bb7378a1da43ae5261b66e8d91c0349be167269b368e"
+      }
+    },
+    {
+      "name": "preserved_RENEWAL_RESULT_REVIEW.py",
+      "passed": true,
+      "evidence": {
+        "bytes": 22928,
+        "sha256": "66bb911f95b403e7baf448dcefa5476c74d17f98be0972e5d8e5966f11bd85e1"
+      }
+    },
+    {
+      "name": "preserved_RENEWAL_RESULT_REVIEW.json",
+      "passed": true,
+      "evidence": {
+        "bytes": 109046,
+        "sha256": "4d65f961a9e0c3809b91a2b548a4ed5e408b9d0acc91e9f27dd5609217e5c933"
+      }
+    }
+  ],
+  "findings": [],
+  "previous_renewal_review_artifacts": {
+    "RENEWAL_RESULT_REVIEW.zh.md": {
+      "bytes": 16220,
+      "sha256": "e9287d30baf032f4d6b5bb7378a1da43ae5261b66e8d91c0349be167269b368e"
+    },
+    "RENEWAL_RESULT_REVIEW.py": {
+      "bytes": 22928,
+      "sha256": "66bb911f95b403e7baf448dcefa5476c74d17f98be0972e5d8e5966f11bd85e1"
+    },
+    "RENEWAL_RESULT_REVIEW.json": {
+      "bytes": 109046,
+      "sha256": "4d65f961a9e0c3809b91a2b548a4ed5e408b9d0acc91e9f27dd5609217e5c933"
+    }
+  },
+  "execution": {
+    "qualification_runs": 0,
+    "scientific_imports": 0,
+    "scientific_evaluations": 0,
+    "package_installations": 0,
+    "workflow_runs": 0,
+    "inline_python_executed": false,
+    "frozen_numerical_sources_modified": false,
+    "previous_review_files_modified": false
+  },
+  "conclusion": "The previously identified preflight-versus-loaded-version gap is closed in the reviewed workflow text. Actual CI remains pending and is a distinct Python 3.12 / NumPy 2.3.5 / SciPy 1.16.3 / Torch 2.9.1 CPU environment; static acceptance does not imply cross-environment numerical qualification passed."
+}

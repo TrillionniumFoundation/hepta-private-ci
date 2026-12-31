@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.hcsn.fixed-grid-sensitivity-protocol.v1",
+  "flow_sha256": "37e729829a22e2fe783ee804ac5afd6bc5f62bf68e66ab823aa0e4ea31347f90",
+  "seed": 20261230,
+  "dimensions": [2, 3, 5, 10],
+  "fixed_steps": [1, 4, 16],
+  "duration": [3, 4],
+  "ode_rtol": 2e-13,
+  "ode_atol": 2e-15,
+  "two_state_digits": 90,
+  "diagnostic_absolute_allowance": 2e-11,
+  "mass_absolute_tolerance": 2e-11,
+  "finite_difference_step": [1, 65536],
+  "finite_difference_absolute_tolerance": 1e-7,
+  "counterexample_tangent_error_minimum": 1e-8,
+  "counterexamples": ["commuting varying Q with constant noncommuting R", "constant Q with varying noncommuting R"],
+  "extra_controls": ["constant Q and R have zero freezing budget", "zero parameter direction",
+    "mixed signs at zero rates permit only an ambient statement", "initial probability boundary limits symmetric radius"],
+  "resource_profile": {"maximum_dimension": 16, "maximum_fixed_steps": 128,
+    "maximum_input_fraction_bits": 128, "maximum_scaled_endpoint_norm_per_step": 32},
+  "scope": "Fixed N and T, external affine conservative Q and R. Exact rational time-freezing budget excludes floating evaluation error. No autograd, adaptive-grid differentiation or training-speed claim.",
+  "failure_policy": "Exclusive output; preserve failed checks and exceptions; no post-result threshold adjustment."
+}
