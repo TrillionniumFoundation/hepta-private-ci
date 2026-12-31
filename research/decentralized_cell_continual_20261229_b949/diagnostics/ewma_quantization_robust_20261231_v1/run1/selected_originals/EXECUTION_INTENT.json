@@ -1,0 +1,98 @@
+{
+  "source_commit": "687d94368dc7e49eee058c616ee7b5d22574699c",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/home/agent/hepta-ewma-robust-b949/run_diagnostic.py",
+    "--r2-archive",
+    "/home/agent/hepta-ewma-robust-b949/inputs/TASK_EDIT_RESULTS.zip",
+    "--r3-archive",
+    "/home/agent/hepta-ewma-robust-b949/inputs/DEVELOPMENT_V1.zip",
+    "--output-directory",
+    "/home/agent/hepta-ewma-robust-b949/run1/diagnostic"
+  ],
+  "source_before": {
+    "exact_check.py": {
+      "bytes": 5145,
+      "sha256": "90140c47e878c6b0f4c6223ae8e8825c1637d4332200ddad68499520444d5c20"
+    },
+    "input_contract.py": {
+      "bytes": 5953,
+      "sha256": "6ccddc608f19c0f6dd8d11895c223e405c4d249dced3b42e7e1d6b678e660685"
+    },
+    "robust_math.py": {
+      "bytes": 8486,
+      "sha256": "0e70e16091caf6ff38e5661050b3a63dd2bf6f33a697d55c3a03b9345fe7cb95"
+    },
+    "run_diagnostic.py": {
+      "bytes": 12189,
+      "sha256": "0a95a44fd57cf49449d5ba6b76e5302ac94275e1c18cdb4db4ede8fbe236f27f"
+    },
+    "run_once.py": {
+      "bytes": 6588,
+      "sha256": "2426493df6ea9fb745c60e235f4f650e15941aa897ff6d4c3701f027ec1daf31"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 7926,
+      "sha256": "5035175be9b764de27b2ed9f9b3e426c2cb30168d493d614104b10e00780dcf6"
+    },
+    "EXECUTION_INTENT.json": {
+      "bytes": 2163,
+      "sha256": "469608950be8a18bc20063beb369ae1923313651163e10cf1bf32650489f9424"
+    },
+    "RUNTIME_PIN.json": {
+      "bytes": 2123,
+      "sha256": "90060ec442cdc102e5ab94b47a927532f5c0f3a403201457f08d8d226565c72d"
+    }
+  },
+  "input_before": {
+    "r2": {
+      "bytes": 1369222,
+      "sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9"
+    },
+    "r3": {
+      "bytes": 15046,
+      "sha256": "03080d3d096b081f8f79547ebce5b83a63d8d31b82f4b2170f96758f1cea0982"
+    }
+  },
+  "runtime_before": {
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 10808937,
+      "sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_highspy/_core.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 6344272,
+      "sha256": "7661f5a0433c6ab11b6612393f2e8100c7e9e4a05baf724aa861ff051343eb5e"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_highspy/_highs_options.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 362344,
+      "sha256": "cd13ba876a122ebc366b2ff6712e913bec5132f34d84d3220e0776db154f1bdf"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_highspy/_highs_wrapper.py": {
+      "bytes": 11294,
+      "sha256": "c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_linprog.py": {
+      "bytes": 30262,
+      "sha256": "4c697d93d22887e8601d882d9dd37904d714e2fa9fa599bcc2144ad9fe1e8504"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_linprog_highs.py": {
+      "bytes": 17142,
+      "sha256": "e3dd49b7bf9809018a3346109d681d32961854a67cb4100f0c509d5fdfb5bc63"
+    }
+  },
+  "source_manifest": {
+    "bytes": 1638,
+    "sha256": "fec86179bccb109ec11c4e5b015a68cc68fba708508eec084e47979dd88e0ee2"
+  },
+  "maximum_child_and_preparation_seconds": 60,
+  "maximum_lp_calls": 1,
+  "per_lp_time_limit_seconds": 10,
+  "per_lp_maxiter": 10000,
+  "no_model_forward": true,
+  "no_validation_or_test_selection": true
+}
