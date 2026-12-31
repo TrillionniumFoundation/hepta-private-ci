@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.fixed-training-reachability-intent.v1",
+  "experiment_id": "hcsn-fixed-training-reachability-20261231-b949-v1",
+  "base_commit": "cfd765bee95f5beff7a4985ab5b9d11f890d0e39",
+  "audit_commit": "3fc503562a8cc98ff3d8e9f34c2763ca3d803c4d",
+  "status": "FROZEN_BEFORE_ANY_LP",
+  "representations": [
+    "hcsn",
+    "ewma"
+  ],
+  "target_seeds": [
+    12010000,
+    12010004,
+    12010007,
+    12010010
+  ],
+  "target_row_ids": [
+    24020000,
+    24020001,
+    24020008,
+    24020009,
+    24020014,
+    24020015,
+    24020020,
+    24020021
+  ],
+  "protected_original_correct_static": 90,
+  "protected_old_dynamic_predictions": 256,
+  "protected_old_wrong_dynamic_included": 22,
+  "repair_rows": 8,
+  "total_halfspaces": 354,
+  "margin": "1/10000",
+  "stored_rms_l1_budget": "4",
+  "objective": "minimum L1 normalized increment; compare with 4 after solve; no budget constraint in proposal LP",
+  "lp_method": "highs-ds",
+  "maximum_lp_calls": 2,
+  "maximum_lp_seconds_each": 10,
+  "maximum_lp_iterations_each": 10000,
+  "maximum_wrapper_seconds_including_preparation": 60,
+  "maximum_output_bytes_post_acceptance": 4194304,
+  "arithmetic_controls": 3,
+  "model_forward_calls": 0,
+  "validation_or_test_members_decoded": 0,
+  "source_scope": "Standalone new diagnostic; no original model or task package imported",
+  "outcome_scope": "Fixed finite training constraints only; infeasibility needs exact nonnegative dual support contradiction; F32 witness requires every row and norm to pass; no task generalization or adoption claim"
+}
