@@ -1,0 +1,222 @@
+{
+  "joint_history": [],
+  "meter": {
+    "dense_macs": 0,
+    "events": 0,
+    "neural_calls": 0
+  },
+  "native_history": [],
+  "view": {
+    "controller": {
+      "common_problem_digest": "082b71723192eaf484eb2b14d2510c38547f88e1ce999526c98ae98c0d4280f8",
+      "objective_digest": "678ced8fcc4247c9ed8a01bcaa9a39b70a1f729a074aff7746a07890fc612bd5",
+      "phase": "NEW",
+      "policy": "known_image_copy_and_video",
+      "profile": "hepta.conditional-selector-real-qualification.v1",
+      "schema": "hepta.joint-controller-state.v1",
+      "source_generation": "384ca841151c9cd948baf0a8111fa14bfbdf710e050a452a5038917e93e90dff"
+    },
+    "failed": false,
+    "frontiers": {
+      "controller": {
+        "epoch": 0,
+        "process_id": "controller",
+        "revision": 0,
+        "run_id": "conditional",
+        "state_digest": "aa45cf1c2318cce7209651535333868a99b020594c5f3e57899015694f8ecedb"
+      },
+      "image": {
+        "epoch": 0,
+        "process_id": "image",
+        "revision": 0,
+        "run_id": "conditional",
+        "state_digest": "3ec41c645e252a8871f73e3e2b67fd8a821a5802f3d678898a2a2669a1723869"
+      },
+      "video": {
+        "epoch": 0,
+        "process_id": "video",
+        "revision": 0,
+        "run_id": "conditional",
+        "state_digest": "4735a20b2f98be9c505fe3e3bb76ccd4615bda75aa03909750da645aa3dd4969"
+      }
+    },
+    "members": {
+      "image": {
+        "action_index": 0,
+        "emissions": 0,
+        "phase": "NEW"
+      },
+      "video": {
+        "action_index": 0,
+        "emissions": 0,
+        "phase": "NEW"
+      }
+    },
+    "owner": {
+      "events": [
+        {
+          "kind": "create_joint_run",
+          "payload": {
+            "coordinator": "controller",
+            "limits": {
+              "dense_macs": 2506240,
+              "events": 476,
+              "neural_calls": 10,
+              "output_bytes": 52288
+            },
+            "maximum_retained_bytes": 4194304
+          },
+          "process_id": null,
+          "run_id": "conditional",
+          "sequence": 1
+        },
+        {
+          "kind": "register_state",
+          "payload": {
+            "frontier": {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 0,
+              "run_id": "conditional",
+              "state_digest": "aa45cf1c2318cce7209651535333868a99b020594c5f3e57899015694f8ecedb"
+            },
+            "payload_bytes": 1709,
+            "payload_digest": "29aca9af3b89085a25aca7fc752dc46bf8321c291f8d5717dcf21af013d425eb"
+          },
+          "process_id": "controller",
+          "run_id": "conditional",
+          "sequence": 2
+        },
+        {
+          "kind": "register_state",
+          "payload": {
+            "frontier": {
+              "epoch": 0,
+              "process_id": "image",
+              "revision": 0,
+              "run_id": "conditional",
+              "state_digest": "3ec41c645e252a8871f73e3e2b67fd8a821a5802f3d678898a2a2669a1723869"
+            },
+            "payload_bytes": 1453,
+            "payload_digest": "ec80174676d78155ee45abd540891f1973971c4866e95adde097558372349ec2"
+          },
+          "process_id": "image",
+          "run_id": "conditional",
+          "sequence": 3
+        },
+        {
+          "kind": "register_state",
+          "payload": {
+            "frontier": {
+              "epoch": 0,
+              "process_id": "video",
+              "revision": 0,
+              "run_id": "conditional",
+              "state_digest": "4735a20b2f98be9c505fe3e3bb76ccd4615bda75aa03909750da645aa3dd4969"
+            },
+            "payload_bytes": 1517,
+            "payload_digest": "c3aa564fea00f6d8563df0e09be55006b536a89ad3249193663e218ee6af3d61"
+          },
+          "process_id": "video",
+          "run_id": "conditional",
+          "sequence": 4
+        }
+      ],
+      "operations": [],
+      "processes": [
+        {
+          "actions": [
+            "cleanup",
+            "close",
+            "dispatch",
+            "setup",
+            "wait"
+          ],
+          "binding": {
+            "legal_actions_digest": "9628053e1678315b447eb95cdc8b61e71f23b9979dad090d1ba46881ad290a76",
+            "model_generation": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+            "objective_digest": "678ced8fcc4247c9ed8a01bcaa9a39b70a1f729a074aff7746a07890fc612bd5",
+            "resource_profile_digest": "3022677df42a2d1ac2d3252dbc5d4a39826545ccc8be546b5b88c5f3bcba4b1b",
+            "support_digest": "9ed7a5efcf73a255ebf2659fbf15b0122419069311a2c4f11e78e7b0872b978c"
+          },
+          "epoch": 0,
+          "pending_operation": null,
+          "process_id": "controller",
+          "revision": 0,
+          "run_id": "conditional",
+          "state_digest": "aa45cf1c2318cce7209651535333868a99b020594c5f3e57899015694f8ecedb",
+          "status": "active"
+        },
+        {
+          "actions": [
+            "initialize",
+            "stop"
+          ],
+          "binding": {
+            "legal_actions_digest": "f43c90437792777f59561378f9b566c2fae63c107e44dbf6c99cb1326805ebd6",
+            "model_generation": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+            "objective_digest": "678ced8fcc4247c9ed8a01bcaa9a39b70a1f729a074aff7746a07890fc612bd5",
+            "resource_profile_digest": "b25f4c363376348d4a8e4f9b275aea7082da5611cc3ed1ad845575f24e265d53",
+            "support_digest": "0359274757f91604c0b460bb46af44c4a8bbe6e1d093d5cfb48a4a32f2e59196"
+          },
+          "epoch": 0,
+          "pending_operation": null,
+          "process_id": "image",
+          "revision": 0,
+          "run_id": "conditional",
+          "state_digest": "3ec41c645e252a8871f73e3e2b67fd8a821a5802f3d678898a2a2669a1723869",
+          "status": "active"
+        },
+        {
+          "actions": [
+            "advance",
+            "initialize",
+            "readout",
+            "stop"
+          ],
+          "binding": {
+            "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+            "model_generation": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+            "objective_digest": "678ced8fcc4247c9ed8a01bcaa9a39b70a1f729a074aff7746a07890fc612bd5",
+            "resource_profile_digest": "18f125b98311ca3e6f97397b647a9b67d9b02b2491219d8274b9da664ca0c92b",
+            "support_digest": "5e1b1836a74557f48626f3a196bb174343e43fadbe2408ec2b1dfee848071ee7"
+          },
+          "epoch": 0,
+          "pending_operation": null,
+          "process_id": "video",
+          "revision": 0,
+          "run_id": "conditional",
+          "state_digest": "4735a20b2f98be9c505fe3e3bb76ccd4615bda75aa03909750da645aa3dd4969",
+          "status": "active"
+        }
+      ],
+      "run": {
+        "initial": {
+          "dense_macs": 2506240,
+          "events": 476,
+          "neural_calls": 10,
+          "output_bytes": 52288
+        },
+        "maximum_operations": 32,
+        "objective": "678ced8fcc4247c9ed8a01bcaa9a39b70a1f729a074aff7746a07890fc612bd5",
+        "remaining": {
+          "dense_macs": 2506240,
+          "events": 476,
+          "neural_calls": 10,
+          "output_bytes": 52288
+        },
+        "run_id": "conditional",
+        "used_operations": 0
+      }
+    },
+    "pending": false,
+    "raw_attempts": {
+      "image": 0,
+      "video": 0
+    },
+    "raw_returns": {
+      "image": 0,
+      "video": 0
+    }
+  }
+}

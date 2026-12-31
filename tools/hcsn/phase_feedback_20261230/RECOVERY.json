@@ -1,0 +1,34 @@
+{
+  "source_recovery": "Recovered exact model.py and qualify.py bytes from retained tool-call text; compared with the independent review SHA256 recorded before local environment loss.",
+  "original_source_sha256": {
+    "model.py": "ef9e5b194620faf050de3b06282104bc5bea8a135e3c49713e91b331acc96b76",
+    "qualify.py": "7362e5c76339155084839991f46d5f9f8036e730c7d31d1e0992c8b629620845"
+  },
+  "replay_changes": [
+    "Qualification terminology and JSON key renamed to interval inclusion; no numerical algorithm change.",
+    "Execution provider is read from HCSN_EXECUTION_PROVIDER with a neutral default, enabling truthful Colab and rog labels."
+  ],
+  "result_provenance": "results.json and phase_feedback.svg are newly generated on rog, not reconstructed local execution outputs.",
+  "independent_review": "theta_interface independently reviewed the Hopf coefficient, interval jet recurrence, normal-CDF remainder bound, chart derivatives and positive denominator before source recovery. It independently executed the interval construction, not the ODE runs.",
+  "execution_host": "rog",
+  "source_sha256": {
+    "model.py": "ef9e5b194620faf050de3b06282104bc5bea8a135e3c49713e91b331acc96b76",
+    "qualify.py": "cb4645870e05436c46b89ffce94bdfd666dd0bc074165dbd70dcad0b93ea8de2"
+  },
+  "remote_run": {
+    "host": "rog",
+    "idempotency_key": "phase-provider-neutral-replay-20261230-3c210f35677b",
+    "state": "succeeded",
+    "exit_code": 0,
+    "job_id": "1a2c9c5c737-13a23-1de",
+    "output_complete": true,
+    "stderr_bytes": 0
+  },
+  "artifact_sha256": {
+    "model.py": "ef9e5b194620faf050de3b06282104bc5bea8a135e3c49713e91b331acc96b76",
+    "qualify.py": "cb4645870e05436c46b89ffce94bdfd666dd0bc074165dbd70dcad0b93ea8de2",
+    "README_ZH.md": "e04cf3b1624f6a8e25d4fd1eb22b4e0deb94f2be376a76a320c9bf4f28f9092b",
+    "results.json": "ce341698dc323139b1d4f889290a2f5a841003b1719576c2864287a835a1fece",
+    "phase_feedback.svg": "a69bbd0cb99789d36066e822c6bfce635b75d2757fb30cadaf723e4739a1dd10"
+  }
+}

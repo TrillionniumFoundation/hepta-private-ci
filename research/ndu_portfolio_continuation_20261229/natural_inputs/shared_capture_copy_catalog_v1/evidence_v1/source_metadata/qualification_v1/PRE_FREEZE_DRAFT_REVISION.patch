@@ -1,0 +1,40 @@
+--- draft2/q_outputs.py
++++ candidate/q_outputs.py
+@@ -14,7 +14,7 @@
+     before=dict(owner=session.owner.inspect(session.run_id),meter=meter.totals())
+     raw=session.owner.read_committed(session.run_id,operation,j.members["image"].binding)
+     a=j.committed_emission("image",operation);b=j.committed_emission("image",operation)
+-    if (raw["acknowledged"] or not isinstance(a,torch.Tensor)
++    if (any(meter.rows["image"].values()) or raw["acknowledged"] or not isinstance(a,torch.Tensor)
+             or tuple(a.shape)!=(1,28,28) or a.dtype!=torch.float32
+             or not torch.equal(a,b) or a.untyped_storage().data_ptr()==b.untyped_storage().data_ptr()
+             or tree_digest(a)!=session.registry.request["input_tensor_digests"]["image"]):
+@@ -22,7 +22,8 @@
+     after=dict(owner=session.owner.inspect(session.run_id),meter=meter.totals())
+     if canonical(before)!=canonical(after):raise ValueError("copy outbox replay is not a new model or reservation")
+     row=dict(covered=True,operation_id=operation,logical_bytes=3136,actual_frame=3,
+-        read_twice=True,actual_tensor_sha256=tree_digest(a),
++        read_twice=True,image_physical_by_actual_hooks=dict(meter.rows["image"]),
++        copy_neural_calls_observed=0,actual_tensor_sha256=tree_digest(a),
+         serialized_outbox=identity(raw["emission"]),owner_and_meter_unchanged=True,
+         acknowledged_before_final_export=False,external_delivery_acknowledged=False)
+     write(Path(directory)/"COPY_SLOT1_OUTBOX.json",row);return row
+--- draft2/q_cases.py
++++ candidate/q_cases.py
+@@ -11,7 +11,7 @@
+ from .q_raw_guard import RawGuard
+ 
+ def save_prefix(session,meter,directory,name):
+-    return write(Path(directory)/(name+".json"),dict(view=session.view(),meter=meter.totals(),
++    return write(Path(directory)/(name+".json"),dict(view=session.view(),meter=meter.totals(),process_local_physical_by_kind=meter.rows,
+         native_history=session.native_history(),joint_history=session.joint.history))
+ 
+ def final_result(session,meter,directory,started,previous_meter=None,previous_observations=0):
+@@ -42,6 +42,7 @@
+         bindings=session.bindings,model_family_generation=session.registry.generation,
+         future_target_values_read=False,output=output,stage_fee_ticks=fees,
+         setup_fee_ticks=setup,native_work=work,value=value,actual_physical=totals,
++        process_local_physical_by_kind=meter.rows,
+         logical_output_bytes=output["bytes"],owner_run=view["owner"]["run"],
+         final_frontiers=view["frontiers"],final_members=view["members"],
+         model_parameter_digests=session.registry.parameter_digests(),model_flags=model_flags(session.registry.pool),

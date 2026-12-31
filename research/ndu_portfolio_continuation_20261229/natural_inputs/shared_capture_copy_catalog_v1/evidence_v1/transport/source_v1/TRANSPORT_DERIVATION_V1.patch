@@ -1,0 +1,682 @@
+--- selector_transport_v1/BUILD_CONFIG_V1.json
++++ copy15_transport_v1/BUILD_CONFIG_V1.json
+@@ -1,81 +1,98 @@
+ {
+-  "schema": "hepta.conditional-selector-build-configuration.v1",
+-  "actual_directory": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/shared_capture_conditional_selector_actual_rog_v1",
++  "schema": "hepta.copy-catalog-build-configuration.v1",
++  "actual_directory": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/shared_capture_copy_catalog_actual_rog_v1",
+   "python_executable": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+-  "scientific_entry_relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_selector_qualification_v1/qualify_selector.py",
++  "scientific_entry_relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_copy_catalog_qualification_v1/qualify_copy.py",
+   "scientific_source_freeze": {
+-    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_qualification_source_v2/SOURCE_FREEZE_V2.json",
+-    "bytes": 38541,
+-    "sha256": "0e74cbe13d65658fe2ba3c76950001d0a9fedf780759218fdfa6327f56303077",
++    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_copy_catalog_qualification_source_v2/SOURCE_FREEZE_V2.json",
++    "bytes": 49816,
++    "sha256": "57eb3ed6941be25031cd1b05297313d66882bfb1d11f814bc793f73dc902debe",
+     "destination": "SOURCE_FREEZE_V2.json"
+   },
+   "source_locations": {
+-    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_qualification_source_v2/SOURCE_LOCATIONS_V2.json",
+-    "bytes": 56513,
+-    "sha256": "6feec812b5d30ff047013834726c55da3ebc2bcb6628ba45244a69671c687479",
++    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_copy_catalog_qualification_source_v2/SOURCE_LOCATIONS_V2.json",
++    "bytes": 126692,
++    "sha256": "2435a55b2df9c0afe25afb58e7b598626210c9ddda8208d3e94cd2bd8a04ac1f",
+     "destination": "SOURCE_LOCATIONS_V2.json"
+   },
+   "input_locations": {
+     "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_actual_inputs_v1/INPUT_LOCATIONS_V1.json",
+     "bytes": 14784,
+     "sha256": "b8f4e2a78621226edcfa2caa7f0a8a5d95e109ed7655940a43929db5c3e2da77",
+-    "destination": "INPUT_LOCATIONS_V1.json"
++    "destination": "PRIOR_INPUT_LOCATIONS_V1.json"
+   },
+-  "pending_input_manifest": {
+-    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_actual_inputs_v1/ACTUAL_INPUTS_PENDING_V1.json",
+-    "bytes": 6024,
+-    "sha256": "6c2ec17e5c6a282ce8796ed37c0627b5bb9936fd7a42d89efca4b6f78e202877",
+-    "destination": "ACTUAL_INPUTS_PENDING_V1.json"
++  "original_input_manifest": {
++    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_transport_source_v1/bundle_final_v1/private_inputs/ACTUAL_INPUTS.json",
++    "bytes": 6023,
++    "sha256": "a01ae7bc5bc9d0c56c8852f65e7f8c1824d29d0473c5ca5b464ad23e3d1b3d19",
++    "destination": "ACTUAL_INPUTS.json"
+   },
+   "metadata_files": [
+     {
+-      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_qualification_source_v2/SOURCE_FREEZE_V2.json",
+-      "bytes": 38541,
+-      "sha256": "0e74cbe13d65658fe2ba3c76950001d0a9fedf780759218fdfa6327f56303077",
++      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_copy_catalog_qualification_source_v2/SOURCE_FREEZE_V2.json",
++      "bytes": 49816,
++      "sha256": "57eb3ed6941be25031cd1b05297313d66882bfb1d11f814bc793f73dc902debe",
+       "destination": "SOURCE_FREEZE_V2.json"
+     },
+     {
+-      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_qualification_source_v2/SOURCE_LOCATIONS_V2.json",
+-      "bytes": 56513,
+-      "sha256": "6feec812b5d30ff047013834726c55da3ebc2bcb6628ba45244a69671c687479",
++      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_copy_catalog_qualification_source_v2/SOURCE_LOCATIONS_V2.json",
++      "bytes": 126692,
++      "sha256": "2435a55b2df9c0afe25afb58e7b598626210c9ddda8208d3e94cd2bd8a04ac1f",
+       "destination": "SOURCE_LOCATIONS_V2.json"
+     },
+     {
+-      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/root_selector_qualification_source_review_v2/ROOT_SOURCE_GATE_V2.json",
+-      "bytes": 2615,
+-      "sha256": "04d4c32ffb3d8fe163ad74900e8e08e8934950113d30fc9029441f1fa9ae8856",
+-      "destination": "ROOT_SOURCE_GATE_V2.json"
++      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_actual_inputs_v1/INPUT_LOCATIONS_V1.json",
++      "bytes": 14784,
++      "sha256": "b8f4e2a78621226edcfa2caa7f0a8a5d95e109ed7655940a43929db5c3e2da77",
++      "destination": "PRIOR_INPUT_LOCATIONS_V1.json"
++    },
++    {
++      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_copy_catalog_qualification_source_v2/QUALIFICATION_CANDIDATE_V2.json",
++      "bytes": 30411,
++      "sha256": "350ec5232fecd0dc03ae250b54190e2ba16420c91e81da877f45afb5a13fe83f",
++      "destination": "QUALIFICATION_CANDIDATE_V2.json"
++    },
++    {
++      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_copy_catalog_qualification_source_v2/REVIEW_LIMITATIONS_V1.md",
++      "bytes": 2461,
++      "sha256": "d9996e721ae1759b2ba2374721dd117b934bde72c4bb516e417dc0f028e40962",
++      "destination": "REVIEW_LIMITATIONS_V1.md"
++    },
++    {
++      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/root_copy_catalog_qualification_source_review_v2/ROOT_SOURCE_GATE_V2.json",
++      "bytes": 120025,
++      "sha256": "61f7417de7d0e547909d5308e33dfcdbf29e7ef0868b142ba548b9766d22607d",
++      "destination": "ROOT_COPY_SOURCE_GATE_V2.json"
++    },
++    {
++      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_actual_inputs_v1/INPUT_BINDING_RECEIPT_V1.json",
++      "bytes": 12131,
++      "sha256": "15bf737482294b92307e67da5699f6c2d6b84d5223e29a66a71232965b971159",
++      "destination": "PRIOR_INPUT_BINDING_RECEIPT_V1.json"
++    },
++    {
++      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/root_selector_final_run_review_v1/ROOT_FINAL_EXECUTION_GATE_V1.json",
++      "bytes": 3467,
++      "sha256": "06d97cbf4901c10c83f5e7d96f746ad252bc6e1cc1418cce60713a720f0996ba",
++      "destination": "PRIOR_SELECTOR_FINAL_EXECUTION_GATE_V1.json"
++    },
++    {
++      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_qualification_source_v2/ACTUAL_INPUT_CONTRACT_V1_ZH.md",
++      "bytes": 5255,
++      "sha256": "352a8345e8adf08f8ddb311053c1155fb67ba4e8c950e43c82e422232700942a",
++      "destination": "ORIGINAL_INPUT_CONTRACT_V1_ZH.md"
+     },
+     {
+       "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/root_shared_conditional_scorer_actual_review_v1/ROOT_ACTUAL_REVIEW_V1.json",
+       "bytes": 3372,
+       "sha256": "715240ae98a9bed5fe76abaf7656990edc98bc7c27c046c4c3de695457472537",
+-      "destination": "ROOT_ACTUAL_REVIEW_V1.json"
++      "destination": "ROOT_PRIOR_COLLECTOR_SCORER_ACTUAL_REVIEW_V1.json"
+     },
+     {
+-      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_actual_inputs_v1/ACTUAL_INPUTS_PENDING_V1.json",
+-      "bytes": 6024,
+-      "sha256": "6c2ec17e5c6a282ce8796ed37c0627b5bb9936fd7a42d89efca4b6f78e202877",
+-      "destination": "ACTUAL_INPUTS_PENDING_V1.json"
+-    },
+-    {
+-      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_actual_inputs_v1/INPUT_LOCATIONS_V1.json",
+-      "bytes": 14784,
+-      "sha256": "b8f4e2a78621226edcfa2caa7f0a8a5d95e109ed7655940a43929db5c3e2da77",
+-      "destination": "INPUT_LOCATIONS_V1.json"
+-    },
+-    {
+-      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_actual_inputs_v1/INPUT_BINDING_RECEIPT_V1.json",
+-      "bytes": 12131,
+-      "sha256": "15bf737482294b92307e67da5699f6c2d6b84d5223e29a66a71232965b971159",
+-      "destination": "INPUT_BINDING_RECEIPT_V1.json"
+-    },
+-    {
+-      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_qualification_source_v2/QUALIFICATION_CANDIDATE_V2.json",
+-      "bytes": 11131,
+-      "sha256": "1a3cad2db580fa280ced5a5105a61079eaa7812963837936cfae44fce2af06e5",
+-      "destination": "QUALIFICATION_CANDIDATE_V2.json"
++      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_transport_source_v1/PROFILE_COMPATIBILITY.json",
++      "bytes": 2901,
++      "sha256": "e8b8d70bbba1e31957dbb5158614bb1788b2d53d6b5f874802e1bf0ffa7a6e2f",
++      "destination": "PRIOR_SELECTOR_PROFILE_COMPATIBILITY.json"
+     }
+   ]
+ }
+-
+--- selector_transport_v1/BUILD_RUN.py
++++ copy15_transport_v1/BUILD_RUN.py
+@@ -27,8 +27,6 @@
+     parser.add_argument("--transport-freeze", required=True)
+     parser.add_argument("--transport-freeze-sha256", required=True)
+     parser.add_argument("--bundle", required=True)
+-    parser.add_argument("--authorized-manifest")
+-    parser.add_argument("--authorized-manifest-sha256")
+     args = parser.parse_args()
+     os.umask(0o077)
+     began = time.perf_counter()
+@@ -58,33 +56,22 @@
+     freeze = checked_json(config["scientific_source_freeze"])
+     locations = checked_json(config["source_locations"])
+     inputs = checked_json(config["input_locations"])
+-    pending = checked_json(config["pending_input_manifest"])
+-    if pending["science_execution_authorized"] is not False:
+-        raise ValueError("unchanged pending input authorization must be false")
++    original = checked_json(config["original_input_manifest"])
++    if original["science_execution_authorized"] is not True:
++        raise ValueError("original selector authorization history must remain unchanged")
+     source_map = {r["relative_path"]: pin(r) for r in freeze["files"]}
+     located = {r["relative_path"]: pin(r) for r in locations["files"]}
+     private_map = {r["relative_path"]: pin(r) for r in inputs["files"]}
+-    if (len(source_map) != 94 or len(freeze["files"]) != 94 or source_map != located
+-            or len(locations["files"]) != 94 or len(private_map) != 35 or len(inputs["files"]) != 35
+-            or private_map != pending["files"]
++    if (len(source_map) != 133 or len(freeze["files"]) != 133 or source_map != located
++            or len(locations["files"]) != 133 or len(private_map) != 35 or len(inputs["files"]) != 35
++            or private_map != original["files"]
+             or sum(r["bytes"] for r in inputs["files"]) != 25458304):
+-        raise ValueError("94 exact sources and 35 exact original inputs required")
+-    authorized = args.authorized_manifest is not None
+-    manifest_path = Path(config["pending_input_manifest"]["path"])
+-    manifest_pin = pin(config["pending_input_manifest"])
+-    if authorized:
+-        if not args.authorized_manifest_sha256:
+-            raise ValueError("externally approved authorization manifest SHA required")
+-        manifest_path = Path(args.authorized_manifest)
+-        manifest_pin = identity(manifest_path, 131072)
+-        if manifest_pin["sha256"] != args.authorized_manifest_sha256:
+-            raise ValueError("authorization manifest identity")
+-        actual_manifest = decoded(manifest_path.read_bytes())
+-        expected = dict(pending, science_execution_authorized=True)
+-        if actual_manifest != expected:
+-            raise ValueError("only the separately root-approved false-to-true field may differ")
+-    elif args.authorized_manifest_sha256:
+-        raise ValueError("manifest and SHA supplied together")
++        raise ValueError("133 exact sources and 35 exact original inputs required")
++    manifest_path = Path(config["original_input_manifest"]["path"])
++    manifest_pin = pin(config["original_input_manifest"])
++    # The original selector manifest is copied byte-for-byte. Its historical
++    # authorization flag is not the authority for this new Copy15 execution.
++    remember(manifest_path, manifest_pin)
+     for row in (*locations["files"], *inputs["files"]):
+         remember(row["source_path"], pin(row))
+     for row in config["metadata_files"]:
+@@ -110,7 +97,7 @@
+         name = row["relative_path"]
+         mode = 0o500 if name == "native/stochastic_finite_ndu_probe" else 0o600
+         add(row["source_path"], "private_inputs/" + name, pin(row), mode)
+-    input_name = "ACTUAL_INPUTS.json" if authorized else "ACTUAL_INPUTS_PENDING_V1.json"
++    input_name = "ACTUAL_INPUTS.json"
+     add(manifest_path, "private_inputs/" + input_name, manifest_pin)
+     transport_names = []
+     for row in tf["files"]:
+@@ -127,15 +114,16 @@
+         transport_names.append(row["destination"])
+     if len({r["relative_path"] for r in rows}) != len(rows):
+         raise ValueError("duplicate bundle destination")
+-    run = {"schema": "hepta.conditional-selector-actual-run.v1", "execution_route": "rog",
+-           "science_execution_authorized": authorized, "source_only_build": True,
++    run = {"schema": "hepta.copy-catalog-actual-run.v1", "execution_route": "rog",
++           "external_root_final_run_gate_required": True, "source_only_build": True,
+            "bundle_directory": str(bundle), "actual_directory": config["actual_directory"],
+            "python_executable": config["python_executable"],
+            "scientific_entry_relative_path": config["scientific_entry_relative_path"],
+            "scientific_source_freeze": pin(config["scientific_source_freeze"]),
+            "actual_input_manifest": manifest_pin,
+-           "pending_manifest_preserved": config["pending_input_manifest"],
+-           "authorization_revision": "externally supplied true-only revision" if authorized else "PENDING_ROOT_GATE",
++           "original_input_manifest": config["original_input_manifest"],
++           "input_authorization_scope": "unchanged selector history; not current execution authority",
++           "authorized_execution_count_after_root_final_gate": 1,
+            "bundle_files": rows, "public_paths": make_paths(freeze["files"], transport_names),
+            "retention_caps": {"files": 8192, "total_bytes": 1073741824, "per_file_bytes": 268435456},
+            "scientific_tree_seconds": 600, "internal_full_seconds": 540, "outer_seconds": 900,
+@@ -144,30 +132,35 @@
+                 "RLIMIT_FSIZE_bytes": 268435456, "H_cpu_quota_percent": 100, "H_nice": 10},
+            "numerical_environment": {"python": "3.12.3", "torch": "2.9.1+cpu", "cuda": None,
+                 "torch_threads": 1, "torch_interop_threads": 1},
+-           "scientific_counts": {"maximum_neural_calls": 162, "maximum_native_attempts": 11,
+-                "owner_rejections": 20, "interface_rejections": 37, "training_updates": 0},
++           "scientific_counts": {"maximum_neural_calls": 101, "maximum_native_attempts": 16,
++                "maximum_macs": 26733568, "maximum_events": 5352,
++                "maximum_logical_bytes": 572032, "maximum_decimal_roots": 2538,
++                "owner_rejections": 20, "interface_rejections": 37,
++                "before_raw_rejections": 1, "expected_crash_codes": [77, 78],
++                "training_updates": 0},
+            "cleanup": "unchanged dedicated 600s subreaper; ECHILD before result/hash/copy",
+            "all_native_and_model_execution_only_in_original_full_entry": True,
+            "automatic_science_retry": False, "final_H_receipt_separately_retained": True}
+-    run_name = "RUN_FREEZE_V1.json" if authorized else "RUN_CANDIDATE_PENDING_V1.json"
++    run_name = "RUN_FREEZE_V1.json"
+     run_pin = write(bundle / run_name, run)
+     after = {name: require(name, value) for name, value in before.items()}
+-    receipt = {"schema": "hepta.conditional-selector-source-only-build.v1", "passed": before == after,
++    receipt = {"schema": "hepta.copy-catalog-source-only-build.v1", "passed": before == after,
+                "scientific_imports": 0, "model_calls": 0, "native_calls": 0,
+-               "source_file_count": 94, "private_input_files": 35, "private_input_bytes": 25458304,
++               "source_file_count": 133, "private_input_files": 35, "private_input_bytes": 25458304,
+                "ast_parse_count": ast_count, "bundle_file_count": len(rows),
+                "all_originals_before": before, "all_originals_after": after,
+                "all_copies": rows, "run": {"relative_path": run_name, **run_pin},
+-               "science_execution_authorized": authorized, "elapsed_seconds": time.perf_counter() - began}
++               "external_root_final_run_gate_required": True, "elapsed_seconds": time.perf_counter() - began}
+     receipt_pin = write(bundle / "BUILD_RECEIPT.json", receipt)
+-    print(encoded_summary(run_name, run_pin, receipt_pin, authorized, ast_count))
++    print(encoded_summary(run_name, run_pin, receipt_pin, ast_count))
+ 
+ 
+-def encoded_summary(name, run_pin, receipt_pin, authorized, ast_count):
++def encoded_summary(name, run_pin, receipt_pin, ast_count):
+     import json
+     return json.dumps({"passed": True, "source_only": True, "science_executed": False,
+         "run_name": name, "run": run_pin, "build_receipt": receipt_pin,
+-        "authorized_manifest_supplied": authorized, "ast_count": ast_count}, sort_keys=True)
++        "original_input_manifest_unchanged": True, "external_root_final_run_gate_required": True,
++        "ast_count": ast_count}, sort_keys=True)
+ 
+ 
+ if __name__ == "__main__":
+--- selector_transport_v1/PROFILE_COMPATIBILITY.json
++++ copy15_transport_v1/PROFILE_COMPATIBILITY.json
+@@ -1,43 +1,42 @@
+ {
+-  "schema": "hepta.conditional-selector-resource-compatibility.v1",
++  "schema": "hepta.copy-catalog-resource-compatibility.v1",
+   "status": "SOURCE_ONLY_ROUTE_CONTRACT_COMPARISON",
+   "new_provider_calls": 0,
+   "new_environment_observers": 0,
+   "scientific_execution_started": false,
+   "selected_candidate_route": "rog",
+-  "no_provider_rejection_invented": true,
+-  "original_metric_request_remains_separate_and_unknown": true,
+   "evidence": [
+     {
+-      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/root_global_metric_final_run_review_v3/ROOT_FINAL_EXECUTION_GATE_V3.json",
+-      "bytes": 3329,
+-      "sha256": "7fef584b11b7f79be767bdee2075fd8b3c0612bec31a46dfd7a986b14ad37222",
+-      "scope": "Root-reviewed ordinary private CPU600 actual contract and environment binding; not selector execution"
++      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_transport_source_v1/PROFILE_COMPATIBILITY.json",
++      "bytes": 2901,
++      "sha256": "e8b8d70bbba1e31957dbb5158614bb1788b2d53d6b5f874802e1bf0ffa7a6e2f",
++      "destination": "PRIOR_SELECTOR_PROFILE_COMPATIBILITY.json"
+     },
+     {
+-      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_metric_training_final_binding_v3/ROUTE_BINDING_V3.json",
+-      "bytes": 5674,
+-      "sha256": "c06d63f6a8500076e2e3eab156713d119d8d19bcd2608fcc2d64b8b45e985416",
+-      "scope": "Existing metric final route binding; not an authorization to reuse its lease"
++      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/general_solver_reviews_v1/global_metric_training_transport_trace_v1/READ_ONLY_TRACE_REVIEW_V1.json",
++      "bytes": 18136,
++      "sha256": "3670688ef8d76b34dbb892ffbbfca3f226ddc1618b009714b0a3eabe509544e9",
++      "scope": "Existing normal CPU600 immutable contract; no new runtime readiness claim"
+     }
+   ],
+   "existing_formal_contract": {
+     "profile": "private-ml-cpu600-as16g-art96m-v1",
++    "private_input_count": 16,
++    "private_input_file_bytes": 4194304,
++    "private_input_total_bytes": 8388608,
++    "source_bytes": 262144,
+     "external_task_seconds": 600,
+     "per_process_AS_bytes": 17179869184,
+     "aggregate_memory_guarantee": false,
+     "RLIMIT_FSIZE_bytes": 4194304,
+-    "source_bytes_cap": 262144,
+-    "artifact_file_bytes_cap": 4194304,
+-    "artifacts_inclusive_bytes_cap": 100663296,
+-    "expected_environment": {
++    "environment": {
+       "python": "3.13.18",
+       "torch": "2.14.1+cpu",
+       "cuda": null
+     }
+   },
+-  "frozen_selector_requirements": {
+-    "source_files": 94,
++  "frozen_copy_requirements": {
++    "source_files": 133,
+     "private_input_files": 35,
+     "private_input_bytes": 25458304,
+     "unchanged_native_ELF_bytes": 23738064,
+@@ -52,12 +51,21 @@
+     "normal_native_output_per_file_bytes": 8388608
+   },
+   "incompatibilities": [
+-    "Existing image/speech FP64 Torch2.14 migration does not qualify frozen video FP32/native/owner combination or change exact Python/Torch assertions",
+-    "Formal AS-only contract does not establish the required observed aggregate cgroup2GiB",
+-    "600s scientific tree plus mandatory bounded cleanup/retention does not fit the same 600s outer task",
+-    "Ordinary file-output limit4MiB is below the original normal native stdout bound8MiB; retain original unmodified finite native artifacts"
++    "35 original inputs exceed 16; 25,458,304 bytes exceed 8MiB; the original 23,738,064-byte ELF exceeds 4MiB and remains intact.",
++    "The fixed Python3.12.3/Torch2.9.1 F32/video/owner/native contract is not covered by the retained image/speech FP64 Torch2.14 migration.",
++    "AS-only ordinary CPU600 does not establish the required actual aggregate cgroup2GiB.",
++    "600s science plus bounded cleanup/retention requires the frozen 900s outer contract.",
++    "Original native stdout cap8MiB exceeds normal CPU600 per-file4MiB."
+   ],
+-  "input_transport_note": "35 actual input identities including the original 23738064B ELF remain intact. No binary stripping, splitting across jobs, or replacement provider profile is attempted.",
+   "no_runtime_availability_conclusion": true,
+-  "no_quota_or_admission_override": true
++  "no_provider_rejection_invented": true,
++  "no_quota_or_admission_override": true,
++  "no_ELF_stripping_or_cross_job_splitting": true,
++  "metric_request": {
++    "request_id": "ndu-metric-training-ca8ebade3ce1-v2",
++    "formal_status": "UNKNOWN",
++    "submit_attempts": 1,
++    "not_reused_or_released": true
++  },
++  "execution_permission": "Pending separate ROOT final RUN review; original selector input authorization is historical only."
+ }
+--- selector_transport_v1/RUN_SELECTOR.py
++++ copy15_transport_v1/RUN_COPY.py
+@@ -1,4 +1,4 @@
+-"""One ROG selector qualification. Dedicated OS process, never notebook exec."""
++"""One frozen Copy15 qualification in a dedicated ROG OS process."""
+ import argparse
+ import os
+ from pathlib import Path
+@@ -49,7 +49,7 @@
+     # Only frozen public metadata is parsed. Media, weights and native ELF remain bytes.
+     m = decoded((actual / "private_inputs/ACTUAL_INPUTS.json").read_bytes())
+     if m["science_execution_authorized"] is not True:
+-        raise ValueError("root-authorized input revision required")
++        raise ValueError("original selector input manifest history differs")
+     return before
+ 
+ 
+@@ -118,20 +118,21 @@
+     if run_pin["sha256"] != args.run_sha256:
+         raise ValueError("external final RUN identity")
+     run = decoded(run_path.read_bytes())
+-    if (run["schema"] != "hepta.conditional-selector-actual-run.v1"
+-            or run["science_execution_authorized"] is not True
++    if (run["schema"] != "hepta.copy-catalog-actual-run.v1"
++            or run["external_root_final_run_gate_required"] is not True
+             or run["execution_route"] != "rog" or run["retention_caps"] != CAPS
+             or run["scientific_tree_seconds"] != 600 or run["outer_seconds"] != 900):
+         raise ValueError("exact authorized ROG contract required")
+     bundle = Path(run["bundle_directory"]).resolve(strict=True)
+-    if Path(__file__).resolve() != (bundle / "transport/RUN_SELECTOR.py").resolve(strict=True):
++    if Path(__file__).resolve() != (bundle / "transport/RUN_COPY.py").resolve(strict=True):
+         raise ValueError("execute the exact frozen bundle driver")
+     actual = Path(run["actual_directory"])
+     if actual.exists():
+         raise FileExistsError("one fresh actual directory; reconcile instead of retry")
+     actual.mkdir(mode=0o700)
+-    record = {"schema": "hepta.conditional-selector-transport-receipt.v1", "run_freeze": run_pin,
++    record = {"schema": "hepta.copy-catalog-transport-receipt.v1", "run_freeze": run_pin,
+               "route": "rog", "automatic_science_retry": False,
++              "input_authorization_scope": "unchanged prior selector history; current permission is external root gate",
+               "supervisor_launch_attempted": False, "scientific_started": False,
+               "complete_tree_quiescent": True, "artifact_collection": False,
+               "scientific_passed": False, "execution_complete": False,
+@@ -172,7 +173,7 @@
+             record["qualification_passed"] = q.get("passed") is True
+             record["execution_complete"] = q.get("execution_complete") is True
+             record["gates"] = q.get("gates")
+-        record["scientific_passed"] = (record["scientific_exit_code"] == 0
++        record["scientific_passed"] = (record["scientific_exit_code"] == 0 and record["supervisor_exit_code"] == 0
+             and record["supervision_passed"] and record.get("qualification_passed") is True
+             and record["sources_and_inputs_unchanged"] and record["bundle_unchanged"])
+     except BaseException as error:
+--- selector_transport_v1/TRANSPORT_PROTOCOL_V1_ZH.md
++++ copy15_transport_v1/TRANSPORT_PROTOCOL_V1_ZH.md
+@@ -1,39 +1,35 @@
+-# 条件 selector 的一次 ROG 运输候选
++# Copy15 V2 独立 ROG 运输协议 V1
+ 
+-当前只准备运输源码与待授权 RUN，不导入科学包，不执行模型、原生核或参考求根。94 个科学文件采用 qualification V2 的原始字节，冻结SHA为0e74cbe13d65658fe2ba3c76950001d0a9fedf780759218fdfa6327f56303077。35 个真实输入总计25,458,304 B；23,738,064 B原ELF不剥离、不切割、不重编译。
++## 冻结与执行权限
+ 
+-## 授权与唯一性
++本包装仅组装已通过 ROOT 总源码门的133件 Copy15 V2 科学源码。SOURCE_FREEZE_V2 为57eb3ed6…；不导入模型、native或独立Decimal参考，不更改科学协议、阈值、种子与样本。新执行必须等 ROOT 具体 final RUN gate；source-only builder 及旧输入manifest内的历史授权标志均不构成本轮执行许可。
+ 
+-原ACTUAL_INPUTS_PENDING_V1.json的science_execution_authorized=false保留。BUILD_RUN初次只复制待授权版本，生成RUN_CANDIDATE_PENDING_V1.json，driver对它硬拒绝。root审完具体源码、输入与资源/容量合同后，才在新路径形成仅false到true的输入清单，再用相同builder新建最终bundle。builder不制造授权，仅接收已独立提供且外部SHA固定的授权清单，并确认只有这个字段改变。
++原35输入共25,458,304B，与原 ACTUAL_INPUTS.json（6023B/a01ae7bc…）逐字复制。原schema、selector_generation与authorization flag均保留为先前事实；不为Copy15改写这些标签。原23,738,064B stochastic有限核 ELF 保持原字节和执行权限，不strip/重编译/拆分。完整输入before/after都核对。
+ 
+-最终实际只有一个stable H key。driver要求actual根不存在并create-only创建。未知或失败按原job/key reconciliation，不覆盖或重复科学。唯一科学入口是原qualify_selector.py --mode full；crash/resume/score仅由其原逻辑调用，运输不额外调用。
++## 环境与资源
+ 
+-## 资源与真实范围
++独立ROG操作系统进程使用已存在Torch解释器，科学入口自己断言Python3.12.3、Torch2.9.1+cpu/CUDA None、单affinity/Torch1/interop1。外包装单affinity、AS soft/hard16GiB、FSIZE256MiB；实际cgroup memory.max必须2GiB且包含自身PID，cpu.max必须正数quota等于period（100%）。请求参数不充当观察证据。
+ 
+-固定ROG Python3.12.3/Torch2.9.1+cpu/CUDA None，单affinity、Torch与interop各一线程。H外层CPU100%、MemoryMax2GiB、nice10、900s；driver及后代AS soft/hard16GiB、FSIZE soft/hard256MiB。driver实际读取cgroup memory.max/cpu.max/cgroup.procs，memory.max必须2147483648且包含自身PID；科学入口独立再读资源与版本。H请求不能替代实际观察。
++科学full内部540秒，完整科学进程树600秒；原8ab67a16…专属subreaper不变，supervisor正常或失败都确认ECHILD后才读取/哈希结果与复制公开证据。监督等待625秒，逾时TERM及有限等待；若没有可信ECHILD，保留错误原件但禁止结果收取，不标清静。H外层900秒/CPU100%/memory2GiB/nice10。运行使用唯一stable key、新actual目录；目录已存在时只核对原身份，不自动重跑。
+ 
+-原full内部540s、整科学树600s；crash100s/host105s、resume85s/host90s、score115s/host120s都在同树内。最多162 neural calls、11 native attempts、20 owner拒绝、37接口拒绝、0训练不变。科学成功、执行完整、运输/容量分别记录；coverage不足、经济负结果和异常不得由运输改为通过。
++现有普通Colab CPU600的16输入/8MiB总/4MiB单件、AS-only、600秒外层与本固定任务不相容；已存实际合同与2.14环境范围列在PROFILE_COMPATIBILITY。这里没有新provider拒绝或readiness结论，不接触独立UNKNOWN的metric请求。
+ 
+-这不是Colab CPU600交付合同。35输入、原ELF超4MiB、600s科学加清理/归档、强制实际聚合2GiB均不符合该16输入/8MiB、600s外任务和AS-only合同。2.14 image/speech FP64迁移不代表本2.9.1 video FP32与owner/native组合兼容。PROFILE_COMPATIBILITY绑定已有正式证据与本轮固定需求，不新开observer，不使用未知metric lease，不改变provider限制。
++## 唯一科学入口和失败
+ 
+-## 整树停止顺序
++RUN_COPY只调用qualify_copy.py --mode full一次。原full负责所有常规、charged failure、77/78两次crash恢复、后验数值核验和seal后的独立scorer。不能在wrapper补跑子模式。最多16 native尝试（15成功加收费失败）、101 NN、2538后验根是预声明上限，不是先写的实际计数；真实费用/失败未知W与U由原结果报告。
+ 
+-逐字复用实际通过的baseline_setup_supervisor_v1.py，7348 B，SHA8ab67a16fe91aa72a7daf8d3fb18d79d593b729424dd67961f3f016d89e43bde。它是ff8d专属OS subreaper的600s版本，仅两处上限字面量修订，清理算法不改。独立supervisor进程创建科学session；leader提前退出或timeout仍清除、收养并waitpid至ECHILD。无完整停止证明则不读结果、不hash、不复制public。
++保留原stdout/stderr直写文件；监督launch attempt后科学状态为unknown，只有可靠回执能确认实际开始。成功要求supervisor exit0、supervision.passed、scientific exit0、原QUAL passed、源/输入不变和含自身manifest的真实容量均通过。失败不能仅因能归档改标科学成功。预期exit77/78缺正常SOURCE_AFTER/ENTRY终态合法，收取不要求失败路径存在成功文件。
+ 
+-driver在调用前xb打开supervisor日志；科学stdout/stderr由原supervisor在fork前O_EXCL打开。625s host wait超时向自己的supervisor发送SIGTERM并有限等待清理。launch尝试后scientific_started=null，只据原receipt的leader/退出证据更新，不能将缺receipt报告为未开始。无ECHILD只落driver失败元数据，不读取尚在工作的产物。
++## 原件保留与公开边界
+ 
+-## 原件、公开清单与容量
++保留actual与独立bundle的全部普通文件，未知路径默认私有。公开仅source/transport固定文件、顶层科学JSON/日志、十条固定常规路径和recovery的直接元数据、固定native文件、guard观察JSON与三位admission/monitor记录。正则规则限定目录、文件名及扩展名；禁止全树任意JSON公开。recovery/fresh_inputs、任何SQLite/sidecar、EMISSIONS.f32、Tensor、全量变异.input、所有private_inputs都留私有。
+ 
+-保留全部source/input copies、DB/WAL/SHM/PT/F32、成功/失败/partial、native输入输出/receipts、guard fixtures、fresh副本与日志；未知路径默认私有。public_paths.py按原科学写出的数值/费用/身份/拒绝路径展开有限清单，不按后缀递归公开。*.input、media、model_assets、fresh_inputs、DB、真实emissions均不公开；有限数值native输入输出可以公开，ELF不公开。
++retention先记录每个原文件SHA，再对允许项逐字复制；RETENTION_MANIFEST列实际完整集合。INCLUSIVE_CAPACITY包括actual、bundle、全部public duplicate、RUN_RECEIPT、manifest和自身真实字节。限制8192文件/每件256MiB/合计1GiB，是本ROG保留合同，整体存储上限只在实际收尾验收，不冒称文件系统总quota或云合同。未来单独H回执尚不在此快照，必须另外说明。超限或复制失败保留原件，不删数据或触发科学重试。
+ 
+-交付是同一次ROG作业的保留regular files与public_review副本，不制造ZIP或分卷，不删除大原件或截断日志强过。原科学正常JSON4MiB、失败context1MiB、native stdout8MiB/input2MiB/stderr64KiB、child正常日志256KiB仍由原源码验证；超过正常帽的已写字节保留为失败证据。
++## 审阅限定必须继续保留
+ 
+-运输另固定8192件、单件256MiB、总1GiB。FSIZE实际继承；总量/件数是停止后的完整验收，不冒称文件系统总配额。计数根包括当前bundle（源码、原输入staging、RUN、build receipt）与完整actual（第二份输入、DB、public副本、manifest、receipt），物理重复副本重复计入。RETENTION_MANIFEST列扫描时原件的SHA/大小/分类。最终INCLUSIVE_CAPACITY用自身序列化长度固定点将自身计入，重读两根完整件数/字节，不漏manifest、空文件或public副本。
++随包携带独立REVIEW_LIMITATIONS_V1.md原字节。恢复RESULT的host_whole_case_seconds仅最后fresh close片段；三个child receipt之和仍不含父协调/复制，整树运输计时另列。科学simple finally保持primary异常，但并非所有secondary清理错误都落盘；只有q_processes.launch负责的retention_errors有更强逐项记录。包装不扩大这些原科学源码承诺。
+ 
+-容量失败保留原件及失败清单并退出，不重跑科学。未来外部H权威回执由执行者另保存大小/SHA并追加最终交付台账，不伪装已在本次结束快照。H全程wall单列；stdout的driver总计时包含容量核验，RUN_RECEIPT计时仅到该receipt写入前。
++## 源历史与验证
+ 
+-## 身份与内容读取
+-
+-builder对94源、35输入、运输源、冻结原件与root source/collection/scorer审阅逐字核SHA；Python只AST。复制前后完全相同，0科学。driver启动前再核bundle，复制到新actual后再核；ECHILD后重复核bundle和实际source/input。未来targets/原scoring内容读取时序由原科学entry和selection seal控制；运输仅做不解码的bytes/hash，不向策略返回未来值。
+-
+-准备阶段只输出待授权候选、BUILD_RECEIPT、精确public whitelist。最终授权后生成独立manifest/RUN和唯一invocation，源/输入不符止于原错误。
++保留原selector八件运输源码、精确diff与来源身份，不修改已执行原包。只做标准库AST/身份/构包检查，原subreaper夹具不重复。待ROOT完整审新运输和具体RUN/argv后再执行一次；当前没有Copy15实际结果。
+--- selector_transport_v1/public_paths.py
++++ copy15_transport_v1/public_paths.py
+@@ -1,80 +1,67 @@
+-"""Explicit finite path whitelist derived from the frozen qualification sources."""
++"""Closed directory and filename rules from frozen Copy15 output writers.
++Unknown paths remain private; no whole-tree JSON allowance is used.
++"""
++import re
++from pathlib import PurePosixPath
+ 
+-BASELINES = ("no_output_wait_to_deadline", "image_only", "video_only",
+-             "original_full_parallel", "known_image_copy_and_video")
+-OWNER_LABELS = (
+-    "stale_epoch", "stale_revision", "stale_state", "illegal_control_action",
+-    "nonzero_coordinator_quote", "restore_model_generation", "restore_objective_digest",
+-    "restore_support_digest", "restore_resource_profile_digest", "restore_legal_actions_digest",
+-    "restore_missing_member", "planner_before_admission", "insufficient_resource", "copy_dtype",
+-    "copy_shape", "copy_range", "copy_digest", "nonzero_decision_ticket", "restore_pending_quote",
+-    "wrong_bound_past")
+-INTERFACE_LABELS = (
+-    "bank_split", "bank_duplicate", "bank_model", "bank_dataset", "bank_collector", "bank_scorer",
+-    "bank_contract", "unsupported_empty_cell", "query_future", "query_remaining", "query_operations",
+-    "query_quota", "query_identity", "value_authority", "value_setup", "value_work", "value_plan",
+-    "value_past", "step_slot", "step_progress", "step_budget", "step_operations", "native_magic",
+-    "native_bind", "native_input", "native_profile", "native_count", "native_authority",
+-    "native_state_order", "native_state_domain", "native_action_order", "native_action_interval",
+-    "native_terminal", "native_gap", "native_work", "native_trailing", "native_unterminated")
++CASES = tuple(str(i) + "_" + p for i in range(4)
++              for p in ("ndu", "direct_copy_and_video")) + (
++              "functional_learned_and_video", "functional_absent_and_video")
++JSON_NAME = r"[A-Za-z0-9_.-]+\.json"
++THREE = r"[0-9]{3}\.json"
+ 
+ 
+ def make_paths(scientific_sources, transport_names):
+-    allowed = set("science_repo/" + item["relative_path"] for item in scientific_sources)
+-    allowed.update("transport/" + name for name in transport_names)
+-    allowed.update(("RUN_FREEZE.json", "PREPARATION_RECEIPT.json", "SUPERVISOR_COMMAND.json",
+-                    "SUPERVISION_RECEIPT.json", "science.stdout.log", "science.stderr.log",
+-                    "supervisor.stdout.log", "supervisor.stderr.log"))
++    exact = {"science_repo/" + row["relative_path"] for row in scientific_sources}
++    exact.update("transport/" + name for name in transport_names)
++    exact.update(("RUN_FREEZE.json", "PREPARATION_RECEIPT.json", "SUPERVISOR_COMMAND.json",
++                  "SUPERVISION_RECEIPT.json", "science.stdout.log", "science.stderr.log",
++                  "supervisor.stdout.log", "supervisor.stderr.log"))
+     root_names = ("QUALIFICATION.json", "POLICY_READ_LOG.json", "POLICY_INPUT_AFTER.json",
+                   "SELECTION_SEAL.json", "NUMERIC_REVIEW.json", "NUMERIC_FAILED.json",
+                   "TERMINAL_AUDIT.json", "TERMINAL_AUDIT_FAILED.json", "FULL_FAILED.json")
+-    allowed.update("results/" + name for name in root_names)
+-    for mode, prefix in (("full", "results/"), ("score", "results/"),
+-                         ("crash", "results/recovery/"), ("resume", "results/recovery/")):
+-        for stem in ("SOURCE_BEFORE_", "RESOURCE_BEFORE_", "SOURCE_AFTER_", "ENTRY_FAILED_", "ENTRY_RECEIPT_"):
+-            allowed.add(prefix + stem + mode + ".json")
+-    for index in range(24):
+-        allowed.add("results/PROGRESS_%02d.json" % (index + 1))
+-        allowed.add("results/SCORE_%02d.json" % index)
++    exact.update("results/" + name for name in root_names)
++    for mode in ("full", "score"):
++        for stem in ("SOURCE_BEFORE_", "RESOURCE_BEFORE_", "SOURCE_AFTER_",
++                     "ENTRY_FAILED_", "ENTRY_RECEIPT_"):
++            exact.add("results/" + stem + mode + ".json")
++    exact.update("results/PROGRESS_%02d.json" % i for i in range(1, 11))
++    exact.update("results/SCORE_%02d.json" % i for i in range(11))
+     for name, prefix in (("terminal_score", "results/"), ("crash", "results/recovery/"),
+-                         ("resume", "results/recovery/")):
++                         ("resume_cleanup", "results/recovery/"),
++                         ("resume_close", "results/recovery/")):
+         for suffix in (".stdout.log", ".stderr.log", ".receipt.json"):
+-            allowed.add(prefix + name + suffix)
+-    case_names = [str(index) + "_" + policy for index in range(4) for policy in ("ndu", *BASELINES)]
+-    case_names.append("recovery")
+-    case_files = ("REGISTERED.json", "SETUP.json", "PLANNED.json", "RESULT.json", "OWNER_FINAL.json",
+-                  "STAGE_COSTS.json", "CASE_GATE.json", "UNSUPPORTED.json", "FAILED.json",
+-                  "FIXED_EXECUTION.json", "repeat_paid_plan.json")
+-    for name in case_names:
++            exact.add(prefix + name + suffix)
++    rules = []
++    for name in (*CASES, "recovery", "charged_native", "charged_post_video_stem", "raw_refusal"):
+         prefix = "results/" + name + "/"
+-        allowed.update(prefix + value for value in case_files)
+-        allowed.update(prefix + "SLOT_%d.json" % index for index in range(8))
+-        for index in range(64):
+-            allowed.add(prefix + "admission_observations/%03d.json" % index)
+-    recovery_files = ("CRASH_PLANNED.json", "PAID_VALUE.json", "COMMITTED_EXIT.json", "CRASH_FAILED.json",
+-                      "RESUME_INITIAL.json", "RESUME_GATE.json", "RESUME_FAILED.json",
+-                      "RECOVERY_COMPARISON.json", "RESUME_CONFIG.json")
+-    allowed.update("results/recovery/" + name for name in recovery_files)
+-    allowed.update("results/recovery/RESUMED_SLOT_%d.json" % index for index in range(1, 8))
+-    for folder in ("crash_admission_observations", "resume_admission_observations"):
+-        allowed.update("results/recovery/" + folder + "/%03d.json" % index for index in range(64))
+-    native_roots = ["%d_ndu" % index for index in range(4)] + ["recovery", "charged_native_failure"]
+-    for name in native_roots:
+-        for group in range(2):
++        rules.append(re.escape(prefix) + JSON_NAME)
++        for folder in ("admission_observations", "raw_admission"):
++            rules.append(re.escape(prefix + folder + "/") + THREE)
++    for folder in ("crash_raw_admission", "crash_admission_observations",
++                   "resume_cleanup_admission_observations", "resume_close_admission_observations"):
++        rules.append(re.escape("results/recovery/" + folder + "/") + THREE)
++    for name in (*(str(i) + "_ndu" for i in range(4)), "recovery", "charged_native"):
++        for group in range(3):
+             for filename in ("INPUT.tsv", "OUTPUT.tsv", "stderr.log", "RECEIPT.json", "VALIDATION.json"):
+-                allowed.add("results/%s/native/%02d/%s" % (name, group, filename))
+-    for name in ("FAULT_OBSERVED.json", "FAULT_GATE.json", "FAILED.json",
+-                 "REJECTION_local_retry.json", "REJECTION_owner_restore.json"):
+-        allowed.add("results/charged_native_failure/" + name)
+-    allowed.update("results/charged_native_failure/admission_observations/%03d.json" % i for i in range(64))
+-    allowed.update("results/owner_guards/" + name + ".json" for name in OWNER_LABELS)
+-    allowed.update(("results/owner_guards/OWNER_GUARDS.json", "results/owner_guards/FAILED.json"))
+-    for name in ("quote", "wrong_past"):
+-        allowed.add("results/owner_guards/" + name + "/CHARGED_FINAL.json")
+-        allowed.update("results/owner_guards/" + name + "/admission_observations/%03d.json" % i for i in range(64))
+-    for index, name in enumerate(INTERFACE_LABELS, 1):
+-        allowed.add("results/interface_guards/%02d_%s.json" % (index, name))
+-    allowed.add("results/interface_guards/REJECTIONS.json")
+-    allowed.update("results/postseal_model_monitor/%03d.json" % index for index in range(64))
+-    # Private by construction: *.input, fresh_inputs, every DB/WAL/PT/F32 and all private_inputs.
+-    return sorted(allowed)
++                exact.add("results/%s/native/%02d/%s" % (name, group, filename))
++    # This frozen subtree contains only guard observations and SQLite state.
++    # No input assets are copied into it; SQLite and all non-JSON files stay private.
++    rules.append(r"results/owner_guards/(?:[A-Za-z0-9_-]+/)*" + JSON_NAME)
++    exact.add("results/interface_guards/REJECTIONS.json")
++    rules.append(r"results/interface_guards/[0-9]{2}_[A-Za-z0-9_-]+\.json")
++    rules.append(r"results/postseal_model_monitor/" + THREE)
++    return {"schema": "hepta.copy-catalog-public-path-rules.v1", "exact": sorted(exact),
++            "fullmatch_rules": sorted(rules), "unknown_paths_remain_private": True,
++            "no_required_presence_claim_for_failed_or_expected_crash_outputs": True}
++
++
++def permitted(name, allowed):
++    p = PurePosixPath(name)
++    if p.is_absolute() or ".." in p.parts or str(p) != name:
++        raise ValueError("canonical relative artifact name required")
++    if (name.startswith("private_inputs/") or "/fresh_inputs/" in name
++            or name.endswith((".f32", ".pt", ".input")) or "sqlite" in p.name.lower()):
++        return False
++    return name in allowed["exact"] or any(re.fullmatch(rule, name) is not None
++                                           for rule in allowed["fullmatch_rules"])
+--- selector_transport_v1/retention_io.py
++++ copy15_transport_v1/retention_io.py
+@@ -5,6 +5,7 @@
+ from pathlib import Path
+ import resource
+ import stat
++from public_paths import permitted
+ 
+ def encoded(value):
+     return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+@@ -100,10 +101,13 @@
+            "affinity": sorted(os.sched_getaffinity(0)),
+            "per_process_as": list(resource.getrlimit(resource.RLIMIT_AS)),
+            "per_file_fsize": list(resource.getrlimit(resource.RLIMIT_FSIZE))}
+-    if require_contract and (row["memory_max"] != "2147483648" or not row["own_pid_present"]
++    quota = row["cpu_max"].split()
++    row["cpu_quota_exact_one_cpu"] = (len(quota) == 2 and all(v.isdecimal() for v in quota)
++        and int(quota[0]) > 0 and int(quota[0]) == int(quota[1]))
++    if require_contract and (not row["cpu_quota_exact_one_cpu"] or row["memory_max"] != "2147483648" or not row["own_pid_present"]
+             or len(row["affinity"]) != 1 or row["per_process_as"] != [17179869184] * 2
+             or row["per_file_fsize"] != [268435456] * 2):
+-        raise ValueError("observed selector resource contract mismatch")
++        raise ValueError("observed Copy15 resource contract mismatch")
+     return row
+ 
+ def files(root):
+@@ -124,20 +128,19 @@
+     actual, bundle = Path(actual), Path(bundle)
+     if (actual / "public_review").exists():
+         raise ValueError("new public review directory only")
+-    allowed = set(allowed)
+-    for name in allowed:
++    for name in allowed["exact"]:
+         relative(name)
+     rows, copied = [], []
+     for name, path, size in files(actual):
+         pin = identity(path)
+-        public = name in allowed
++        public = permitted(name, allowed)
+         rows.append({"relative_path": name, **pin,
+                      "classification": "public" if public else "private",
+                      "normal_file_cap_satisfied": size <= caps["per_file_bytes"]})
+         if public:
+             copy_exact(path, actual / "public_review" / name, pin)
+             copied.append(name)
+-    manifest = {"schema": "hepta.conditional-selector-retention.v1", "complete_tree_quiescent": True,
++    manifest = {"schema": "hepta.copy-catalog-retention.v1", "complete_tree_quiescent": True,
+                 "source_rows": rows, "public_copies": copied,
+                 "unknown_paths_remain_private": True, "deleted_originals": [],
+                 "archive_format": "retained regular files; no ZIP or volume synthesis",
+@@ -153,7 +156,7 @@
+         for name, path, size in files(root):
+             rows.append({"root": label, "relative_path": name, "bytes": size})
+     base_bytes, own_bytes = sum(row["bytes"] for row in rows), 0
+-    result = {"schema": "hepta.conditional-selector-inclusive-capacity.v1",
++    result = {"schema": "hepta.copy-catalog-inclusive-capacity.v1",
+               "accounted_roots": {"actual": str(actual), "bundle": str(bundle)},
+               "files_excluding_this_record": rows,
+               "own_relative_path": "INCLUSIVE_CAPACITY.json", "caps": caps,

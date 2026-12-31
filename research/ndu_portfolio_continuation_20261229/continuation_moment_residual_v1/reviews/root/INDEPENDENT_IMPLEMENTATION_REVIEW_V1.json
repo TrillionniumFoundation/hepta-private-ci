@@ -1,0 +1,186 @@
+{
+  "schema": "hepta.root-moment-core-implementation-review.v1",
+  "status": "PASS_SOURCE_WITH_SCOPE",
+  "author": "/root/general_ndu_solver",
+  "reviewer": "/root",
+  "source_freeze": {
+    "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/continuation_moment_residual_source_v1/SOURCE_FREEZE_V1.json",
+    "bytes": 12323,
+    "sha256": "054113192cb9f9181ce4ecb33851a230053d09ed92bde2e67f8caedc91e41f87"
+  },
+  "source_candidate": {
+    "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/continuation_moment_residual_source_v1/SOURCE_CANDIDATE_V1.json",
+    "bytes": 3578,
+    "sha256": "bbd2431d3c7685c0d8496a88994fb241e41ac275b40b307cc71c97f18a60588d"
+  },
+  "source_locations": {
+    "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/continuation_moment_residual_source_v1/SOURCE_LOCATIONS_V1.json",
+    "bytes": 12828,
+    "sha256": "7cf1d54862968364a57f888482e52fbf4e8275684a9179059c327000eada3d7f"
+  },
+  "mechanical_readback": {
+    "path": "/workspace/scratch/ca8ebade3ce1/root_persistent/root_moment_core_implementation_review_v1/ROOT_SOURCE_IDENTITY_READBACK_V1.json",
+    "bytes": 25807,
+    "sha256": "917c9ccd1773486ed968c31b20af8a0f70d350d0fa66fbe46a9610b13210ee80"
+  },
+  "full_read_scope": "Seven new runtime modules, three inherited P256 runtime modules, current theory/API/qualification-design documents. Original mathematical peer and ROOT acceptance are reused explicitly; no new independent review of ROOT-authored theorem is claimed.",
+  "checks": [
+    {
+      "id": "scope",
+      "status": "PASS",
+      "finding": "The implementation is reviewed against the already peer-reviewed bounded moment theorem; ROOT authored that theorem and does not claim a second independent review of its own paper."
+    },
+    {
+      "id": "nominal_inputs",
+      "status": "PASS",
+      "finding": "Exact dataclass types, exact Fraction endpoints and 256-bit numerator/denominator bounds reject floats, bools, unknown endpoints and proxies."
+    },
+    {
+      "id": "support_intersection",
+      "status": "PASS",
+      "finding": "Raw order is checked before intersection with the declared mean/second-moment support; this uses a stated true support assumption."
+    },
+    {
+      "id": "feasibility",
+      "status": "PASS",
+      "finding": "For B=min(b,-c2/4)<=0, exact nonemptiness is a<=B and B*B<=d2. No approximate square-root decision is used."
+    },
+    {
+      "id": "extremal_moments",
+      "status": "PASS",
+      "finding": "Fixed-mean lower/upper second moments and monotonicity along their boundaries match the peer-reviewed exact all-distribution envelope."
+    },
+    {
+      "id": "irrational_lower",
+      "status": "PASS",
+      "finding": "When a*a>d2, lower risk equals -sqrt(d2); no independently rounded irrational mean is squared and subtracted."
+    },
+    {
+      "id": "rational_variance",
+      "status": "PASS",
+      "finding": "Both rational variances are computed in Fraction before outward conversion, preserving true nonnegativity."
+    },
+    {
+      "id": "outward_sqrt",
+      "status": "PASS",
+      "finding": "P256 sqrt and interval negation enclose both radical endpoints; original arithmetic bytes and parameter words remain exact."
+    },
+    {
+      "id": "fee",
+      "status": "PASS",
+      "finding": "The known deterministic fee interval is subtracted once with opposite endpoints; unknown or incompatible fees reject."
+    },
+    {
+      "id": "inverse_domain",
+      "status": "PASS",
+      "finding": "Phi lies in [-4,0]; fixed fee<=1/32 and rho-lambda give a strict lower image margin. Original inverse still enforces its actual input and width limits."
+    },
+    {
+      "id": "one_inverse",
+      "status": "PASS",
+      "finding": "Each accepted action uses two external sqrt entries and one original interval inverse, with completed work separated from attempts."
+    },
+    {
+      "id": "finite_support",
+      "status": "PASS",
+      "finding": "The all-distribution moment envelope may conservatively cover a larger set than the declared finite child values; no exact finite-alphabet claim is made."
+    },
+    {
+      "id": "tree",
+      "status": "PASS",
+      "finding": "Whole-tree validation rejects cycles, shared or repeated children, unreachable components, root children and excessive depth before arithmetic."
+    },
+    {
+      "id": "early_leaves",
+      "status": "PASS",
+      "finding": "Different leaf depths use their actual terminal payoff intervals directly; no added discount or free backup stage."
+    },
+    {
+      "id": "policy",
+      "status": "PASS",
+      "finding": "A supplied policy covers every node. Automatic choice is the first maximum one-step critic lower endpoint and is labelled accordingly."
+    },
+    {
+      "id": "critic_identity",
+      "status": "PASS",
+      "finding": "One complete rational critic, task/profile, structure and action order determine the digest; each target binds its node/action context."
+    },
+    {
+      "id": "identity_limit",
+      "status": "PASS",
+      "finding": "Hashes check internal consistency only; they do not authenticate empirical moments, complete successor support or true cost."
+    },
+    {
+      "id": "whole_admission",
+      "status": "PASS",
+      "finding": "All action moments, fees, policy entries and target identities are validated before the first P256 backup."
+    },
+    {
+      "id": "positive_residual",
+      "status": "PASS",
+      "finding": "E+ uses every original action and the maximum child E+ with an outward upper product by C."
+    },
+    {
+      "id": "negative_residual",
+      "status": "PASS",
+      "finding": "E- follows the same complete selected policy and its own child E-; no cross-policy lower-bound splicing."
+    },
+    {
+      "id": "rounding",
+      "status": "PASS",
+      "finding": "Rational critic endpoints and positive contraction enclosure use directed differences/products. All residual caps remain valid in the common value box."
+    },
+    {
+      "id": "regret",
+      "status": "PASS",
+      "finding": "Regret uses the same exact critic's cancellation, so it is not incorrectly equated to the possibly wider printed value endpoints."
+    },
+    {
+      "id": "attempts",
+      "status": "PASS",
+      "finding": "Per-category and total attempts include rejected ticks; completed nodes/actions are counted only after success."
+    },
+    {
+      "id": "arithmetic_caps",
+      "status": "PASS",
+      "finding": "Per-call 64 inverse, 128 point inverse, 16384 iterations, 16448 h and 98944 isqrt caps follow the inherited bounded loops plus 128 external square roots."
+    },
+    {
+      "id": "deadline",
+      "status": "PASS",
+      "finding": "Shared expiry is persistent, capped at 120 seconds; primitive/recursion boundaries check it and original TimeoutError is propagated under the stated single-thread contract."
+    },
+    {
+      "id": "failure",
+      "status": "PASS",
+      "finding": "Ordinary failure records original phase/error and arithmetic delta, returns no partial root/policy/gap, and separates retention errors."
+    },
+    {
+      "id": "no_authority",
+      "status": "PASS",
+      "finding": "All returned values have DENY_ALL and unknown natural coverage/full host fee; no model, owner, provider or filesystem capability is added."
+    },
+    {
+      "id": "qualification",
+      "status": "PASS",
+      "finding": "The 16+16 document is an unexecuted design. Late failure, numerical cross-check, transport and actual terminal evidence still need a separately frozen qualification."
+    }
+  ],
+  "blocking_findings": [],
+  "publication_authorized": true,
+  "qualification_source_preparation_authorized": true,
+  "numerical_execution_authorized": false,
+  "candidate_imports": 0,
+  "candidate_calls": 0,
+  "reference_roots": 0,
+  "model_calls": 0,
+  "native_calls": 0,
+  "provider_calls": 0,
+  "natural_population_coverage": null,
+  "actual_full_host_fee": null,
+  "limitations": [
+    "No confidence-radius or missing-observation dataflow implementation yet.",
+    "The 16+16 fixture document has no execution entry, RUN or actual qualification.",
+    "No full-HCSN, natural-quality, all-state calibration or global neural-optimality claim."
+  ]
+}

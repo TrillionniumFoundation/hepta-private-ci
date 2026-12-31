@@ -1,0 +1,27 @@
+{
+  "correction": "freeze the entire observation by canonical JSON serialization and strict decode before invoking any guard",
+  "diff": {
+    "bytes": 1153,
+    "sha256": "70e0aded56b31912b46ce9ba071deceb879f1438d34ad5c97adfdaace0247794"
+  },
+  "finding": "observe returned the live mutable native history, permitting a rejected guard mutation to alter both before and after evidence",
+  "fixed_counts_and_thresholds_unchanged": true,
+  "original_file": {
+    "bytes": 7552,
+    "sha256": "a95a75a962a12e388c3108c895e85fa712cf8d22401b9f602b197e434bec4f95"
+  },
+  "original_v1_scientific_runs": 0,
+  "previous_directory": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_conditional_selector_qualification_source_v1",
+  "previous_source_freeze": {
+    "bytes": 38073,
+    "sha256": "5ba04c1b647e97a853b1cd051080ce05994c8f075539a9d7fff5aea711bad953"
+  },
+  "revised_file": {
+    "bytes": 7581,
+    "sha256": "ebac2f8ebccd04eb5e9168571c85215ffe304b00ac40d2165100b5be917afb8c"
+  },
+  "revision_scientific_runs": 0,
+  "schema": "hepta.conditional-selector-observation-revision.v2",
+  "source_change_count": 1,
+  "status": "SOURCE_ONLY"
+}

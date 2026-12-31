@@ -1,0 +1,580 @@
+[
+  {
+    "fee_rate_ticks": 11050880,
+    "operations": [
+      {
+        "operation_id": "copy.slot.0:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "85d20b32aacf6b83df4f14d5e768d81a7cebd005270d920ecc2656a1dc4b6ed4",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 3,
+            "run_id": "copy-catalog",
+            "state_digest": "5bb44d09d0ed5adf552b35c63408b47408c4e717442ae778567be1a56c9f39a1"
+          },
+          "operation_id": "copy.slot.0:controller"
+        }
+      },
+      {
+        "operation_id": "copy.slot.0:video",
+        "outcome": "succeeded",
+        "process_id": "video",
+        "result_digest": "46975fa8e065b5d754d2ec832dbc195616925256f85facd5805f0488222f5f37",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 729088,
+            "events": 256,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 1,
+            "run_id": "copy-catalog",
+            "state_digest": "2f447905ed916eda71416ad30ac024f07bb050f4bf882e31a2d8fe1bcbe5216b"
+          },
+          "operation_id": "copy.slot.0:video"
+        }
+      }
+    ],
+    "physical_cost": {
+      "dense_macs": 729088,
+      "events": 256,
+      "neural_calls": 1,
+      "output_bytes": 0
+    },
+    "slot": 0
+  },
+  {
+    "fee_rate_ticks": 3748000,
+    "operations": [
+      {
+        "operation_id": "copy.slot.1:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "1801f321a28f07986aa0a664495f94a78312063f165b4c34db2f63d232693d26",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 4,
+            "run_id": "copy-catalog",
+            "state_digest": "85d20b32aacf6b83df4f14d5e768d81a7cebd005270d920ecc2656a1dc4b6ed4"
+          },
+          "operation_id": "copy.slot.1:controller"
+        }
+      },
+      {
+        "operation_id": "copy.slot.1:image",
+        "outcome": "stopped",
+        "process_id": "image",
+        "result_digest": "8344100a1525eb0d6635a35087f060b9d4fb170e6acd43b1be84eeb69e388863",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 3136
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 1,
+            "run_id": "copy-catalog",
+            "state_digest": "3eff777d55af66093f01ddb706bc327f86aeb1b7667c0e7142af1a75d0179a3c"
+          },
+          "operation_id": "copy.slot.1:image"
+        }
+      },
+      {
+        "operation_id": "copy.slot.1:video",
+        "outcome": "succeeded",
+        "process_id": "video",
+        "result_digest": "a8ed6ca824df2aea1fc06c82f11eaa302982da813bb67d425e5686bd2bc4d730",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 229376,
+            "events": 0,
+            "neural_calls": 1,
+            "output_bytes": 12288
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 2,
+            "run_id": "copy-catalog",
+            "state_digest": "46975fa8e065b5d754d2ec832dbc195616925256f85facd5805f0488222f5f37"
+          },
+          "operation_id": "copy.slot.1:video"
+        }
+      }
+    ],
+    "physical_cost": {
+      "dense_macs": 229376,
+      "events": 0,
+      "neural_calls": 1,
+      "output_bytes": 15424
+    },
+    "slot": 1
+  },
+  {
+    "fee_rate_ticks": 3662720,
+    "operations": [
+      {
+        "operation_id": "copy.slot.2:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "de858b804ed757d80b43ffae9e581d47106c484b50c90465267692c0cc515855",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 1,
+            "process_id": "controller",
+            "revision": 5,
+            "run_id": "copy-catalog",
+            "state_digest": "1801f321a28f07986aa0a664495f94a78312063f165b4c34db2f63d232693d26"
+          },
+          "operation_id": "copy.slot.2:controller"
+        }
+      },
+      {
+        "operation_id": "copy.slot.2:video",
+        "outcome": "succeeded",
+        "process_id": "video",
+        "result_digest": "72cf52e3fdd63d536560b984cbd08af065d266abc3534afab45a05d3a605c34b",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 182272,
+            "events": 64,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 1,
+            "process_id": "video",
+            "revision": 3,
+            "run_id": "copy-catalog",
+            "state_digest": "a8ed6ca824df2aea1fc06c82f11eaa302982da813bb67d425e5686bd2bc4d730"
+          },
+          "operation_id": "copy.slot.2:video"
+        }
+      }
+    ],
+    "physical_cost": {
+      "dense_macs": 182272,
+      "events": 64,
+      "neural_calls": 1,
+      "output_bytes": 0
+    },
+    "slot": 2
+  },
+  {
+    "fee_rate_ticks": 3616640,
+    "operations": [
+      {
+        "operation_id": "copy.slot.3:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "cabd8261757e0e09c4436a204570a5f3002232f5a50e34f436d7dafad992568a",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 1,
+            "process_id": "controller",
+            "revision": 6,
+            "run_id": "copy-catalog",
+            "state_digest": "de858b804ed757d80b43ffae9e581d47106c484b50c90465267692c0cc515855"
+          },
+          "operation_id": "copy.slot.3:controller"
+        }
+      },
+      {
+        "operation_id": "copy.slot.3:video",
+        "outcome": "succeeded",
+        "process_id": "video",
+        "result_digest": "ecca507687ea618e2006765698e318c020bbf33c373f3249617afe1a8ade0ead",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 229376,
+            "events": 0,
+            "neural_calls": 1,
+            "output_bytes": 12288
+          },
+          "frontier": {
+            "epoch": 1,
+            "process_id": "video",
+            "revision": 4,
+            "run_id": "copy-catalog",
+            "state_digest": "72cf52e3fdd63d536560b984cbd08af065d266abc3534afab45a05d3a605c34b"
+          },
+          "operation_id": "copy.slot.3:video"
+        }
+      }
+    ],
+    "physical_cost": {
+      "dense_macs": 229376,
+      "events": 0,
+      "neural_calls": 1,
+      "output_bytes": 12288
+    },
+    "slot": 3
+  },
+  {
+    "fee_rate_ticks": 3662720,
+    "operations": [
+      {
+        "operation_id": "copy.slot.4:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "257f402106b56402cb78a84f9ec49a2a63c25234a67c70d5196233e114c9a87a",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 1,
+            "process_id": "controller",
+            "revision": 7,
+            "run_id": "copy-catalog",
+            "state_digest": "cabd8261757e0e09c4436a204570a5f3002232f5a50e34f436d7dafad992568a"
+          },
+          "operation_id": "copy.slot.4:controller"
+        }
+      },
+      {
+        "operation_id": "copy.slot.4:video",
+        "outcome": "succeeded",
+        "process_id": "video",
+        "result_digest": "3f2e198a26483656c71a1a4d15d23fa09fa2b49514221cbe3f599643dbb05af9",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 182272,
+            "events": 64,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 1,
+            "process_id": "video",
+            "revision": 5,
+            "run_id": "copy-catalog",
+            "state_digest": "ecca507687ea618e2006765698e318c020bbf33c373f3249617afe1a8ade0ead"
+          },
+          "operation_id": "copy.slot.4:video"
+        }
+      }
+    ],
+    "physical_cost": {
+      "dense_macs": 182272,
+      "events": 64,
+      "neural_calls": 1,
+      "output_bytes": 0
+    },
+    "slot": 4
+  },
+  {
+    "fee_rate_ticks": 3616640,
+    "operations": [
+      {
+        "operation_id": "copy.slot.5:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "f3baf0478680ac4555f59bd6aa3529bc6cb0e06eda24138cfc44576f3f5bf10b",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 1,
+            "process_id": "controller",
+            "revision": 8,
+            "run_id": "copy-catalog",
+            "state_digest": "257f402106b56402cb78a84f9ec49a2a63c25234a67c70d5196233e114c9a87a"
+          },
+          "operation_id": "copy.slot.5:controller"
+        }
+      },
+      {
+        "operation_id": "copy.slot.5:video",
+        "outcome": "succeeded",
+        "process_id": "video",
+        "result_digest": "e84b93bf73f46ed8eb01617f29838a130f9207e3d5fff9daccf67b66f6f30ae0",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 229376,
+            "events": 0,
+            "neural_calls": 1,
+            "output_bytes": 12288
+          },
+          "frontier": {
+            "epoch": 1,
+            "process_id": "video",
+            "revision": 6,
+            "run_id": "copy-catalog",
+            "state_digest": "3f2e198a26483656c71a1a4d15d23fa09fa2b49514221cbe3f599643dbb05af9"
+          },
+          "operation_id": "copy.slot.5:video"
+        }
+      }
+    ],
+    "physical_cost": {
+      "dense_macs": 229376,
+      "events": 0,
+      "neural_calls": 1,
+      "output_bytes": 12288
+    },
+    "slot": 5
+  },
+  {
+    "fee_rate_ticks": 3662720,
+    "operations": [
+      {
+        "operation_id": "copy.slot.6:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "cb141850e96384bf7cc3ab806e438dff6ee72340ba20034125a8c7988a568796",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 1,
+            "process_id": "controller",
+            "revision": 9,
+            "run_id": "copy-catalog",
+            "state_digest": "f3baf0478680ac4555f59bd6aa3529bc6cb0e06eda24138cfc44576f3f5bf10b"
+          },
+          "operation_id": "copy.slot.6:controller"
+        }
+      },
+      {
+        "operation_id": "copy.slot.6:video",
+        "outcome": "succeeded",
+        "process_id": "video",
+        "result_digest": "5b4df7b76895e2da62adbf296591b08796c2ca5759f309f33ca96367849171e1",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 182272,
+            "events": 64,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 1,
+            "process_id": "video",
+            "revision": 7,
+            "run_id": "copy-catalog",
+            "state_digest": "e84b93bf73f46ed8eb01617f29838a130f9207e3d5fff9daccf67b66f6f30ae0"
+          },
+          "operation_id": "copy.slot.6:video"
+        }
+      }
+    ],
+    "physical_cost": {
+      "dense_macs": 182272,
+      "events": 64,
+      "neural_calls": 1,
+      "output_bytes": 0
+    },
+    "slot": 6
+  },
+  {
+    "cleanup_close_operations": [
+      {
+        "operation_id": "copy.cleanup:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "03bba9adeddd2bdbc0fe5233a156dace56e9c1446f1b42f5c0ef175c3fdb27b3",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "cleanup",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 1,
+            "process_id": "controller",
+            "revision": 11,
+            "run_id": "copy-catalog",
+            "state_digest": "9db8ef252fc847af6979921d3fffd99c06aaa1399f4dae7b971f3ad560b7d3e7"
+          },
+          "operation_id": "copy.cleanup:controller"
+        }
+      },
+      {
+        "operation_id": "copy.cleanup:decision",
+        "outcome": "stopped",
+        "process_id": "decision",
+        "result_digest": "1c09db8b8396343fb412807c032ef1df722e8261b030a2c111f1155e53438964",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "stop",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 1,
+            "process_id": "decision",
+            "revision": 2,
+            "run_id": "copy-catalog",
+            "state_digest": "00c6f877047f1527d83c22b9273fd88a5252c08dfa4d1b72b738051f8220ab23"
+          },
+          "operation_id": "copy.cleanup:decision"
+        }
+      },
+      {
+        "operation_id": "copy.close:controller",
+        "outcome": "stopped",
+        "process_id": "controller",
+        "result_digest": "dda7f1793b92d24beb0326dff3f27ab87260e770bfc6df5b5e1cde41f35f4526",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "close",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 2,
+            "process_id": "controller",
+            "revision": 12,
+            "run_id": "copy-catalog",
+            "state_digest": "03bba9adeddd2bdbc0fe5233a156dace56e9c1446f1b42f5c0ef175c3fdb27b3"
+          },
+          "operation_id": "copy.close:controller"
+        }
+      }
+    ],
+    "fee_rate_ticks": 3916640,
+    "operations": [
+      {
+        "operation_id": "copy.slot.7:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "9db8ef252fc847af6979921d3fffd99c06aaa1399f4dae7b971f3ad560b7d3e7",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 1,
+            "process_id": "controller",
+            "revision": 10,
+            "run_id": "copy-catalog",
+            "state_digest": "cb141850e96384bf7cc3ab806e438dff6ee72340ba20034125a8c7988a568796"
+          },
+          "operation_id": "copy.slot.7:controller"
+        }
+      },
+      {
+        "operation_id": "copy.slot.7:video",
+        "outcome": "stopped",
+        "process_id": "video",
+        "result_digest": "ef7df116f81534cb10f2b7f0f27045c271b97a5a9c731246e062da2dc002cba0",
+        "run_id": "copy-catalog",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 229376,
+            "events": 0,
+            "neural_calls": 1,
+            "output_bytes": 12288
+          },
+          "frontier": {
+            "epoch": 1,
+            "process_id": "video",
+            "revision": 8,
+            "run_id": "copy-catalog",
+            "state_digest": "5b4df7b76895e2da62adbf296591b08796c2ca5759f309f33ca96367849171e1"
+          },
+          "operation_id": "copy.slot.7:video"
+        }
+      }
+    ],
+    "physical_cost": {
+      "dense_macs": 229376,
+      "events": 0,
+      "neural_calls": 1,
+      "output_bytes": 12288
+    },
+    "slot": 7
+  }
+]

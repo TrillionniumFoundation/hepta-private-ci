@@ -1,0 +1,12 @@
+{
+  "correct_path": "ORIGINAL_RESULT_OVERVIEW_V1.json",
+  "exit_code": 1,
+  "git_mutations": 0,
+  "issue": "read-only inventory used a missing metadata filename; original actual and public evidence unchanged",
+  "job_id": "1a2c832a1f5-49c7-25fd9",
+  "schema": "hepta.three-publication-inventory-history.v1",
+  "science_runs": 0,
+  "state": "failed",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n    for n in (\"RESULT_SUMMARY_V1.json\",\"ARTIFACT_REVIEW_V1.json\",\"ROG_RUN_RECEIPT.json\",\"ORIGINAL_RESULT_OVERVIEW.json\",\"COLLECTION_BINDINGS_V1.json\",\"H_STATUS_PUBLIC_V1.json\",\"READ_ONLY_COLLECT_V1.py\",\"OUTER_STDOUT.log\",\"OUTER_STDERR.log\"):add(R/n,\"readonly_review/\"+n,\"runtime_readback\")\n                                                                                                                                                                                                                                                 ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 21, in add\n    raw,ident=pin(p);assert not any(r[\"relative_path\"]==d for r in records)\n              ~~~^^^\n  File \"<string>\", line 10, in pin\n    s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_nlink==1\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 662, in lstat\n    return os.lstat(self)\n           ~~~~~~~~^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/shared_capture_three_setup_readback_v1/ORIGINAL_RESULT_OVERVIEW.json'\n",
+  "stdout": ""
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.finite-census-interval-retention-capacity.v1",
+  "scientific_results": {
+    "files": 2,
+    "max_each": 2097152,
+    "total": 4194304,
+    "direct_delivery": true,
+    "duplicate_archive_bytes": 0
+  },
+  "raw_transport": {
+    "max_bytes": 1572864,
+    "includes": "all unpacked current/history sources, metadata, control payload, packet, RUN, source identities, child/supervision/driver receipts and two science streams",
+    "static_builder_checks_base_plus_observations": true,
+    "observations_reserved_bytes": 655360
+  },
+  "archive": {
+    "format": "ZIP_STORED",
+    "max_members": 256,
+    "max_ascii_name_bytes": 512,
+    "max_header_overhead": 281622,
+    "raw_transport_plus_header_max": 1854486,
+    "archive_max": 2097152
+  },
+  "manifest": {
+    "max_bytes": 131072,
+    "own_bytes_inclusive": true
+  },
+  "uploaded_source": {
+    "max_bytes": 262144,
+    "colab_actual_gate_bytes": 262144
+  },
+  "outer_streams": {
+    "combined_acceptance_bytes": 131072,
+    "provider_each_limit_unchanged": 8388608,
+    "requires_actual_post_collect_measurement": true
+  },
+  "inclusive_algebra_bytes": 8388608,
+  "inclusive_limit_bytes": 8388608,
+  "failure_policy": "Keep all original partial bytes; report capacity failure. No trimming, synthetic scientific results, rerun, profile mutation, or task splitting."
+}

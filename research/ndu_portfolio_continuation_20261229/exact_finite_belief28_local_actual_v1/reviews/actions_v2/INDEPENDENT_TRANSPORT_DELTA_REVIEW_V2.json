@@ -1,0 +1,309 @@
+{
+  "schema": "hepta.belief28.independent-actions-transport-delta-review.v2",
+  "status": "PASS_SOURCE_DELTA_ACTIVATION_STILL_BLOCKED",
+  "reviewer": "natural_inputs_decoder",
+  "author_of_reviewed_transport": "runtime_compute",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "review_path": "reviews/INDEPENDENT_TRANSPORT_DELTA_REVIEW_V2.json",
+  "scope": "Independent review of Runtime Actions transport V2 only. Qualification science is authored by this reviewer and is admitted by the separately pinned ROOT scientific delta review; no self-review claim is made.",
+  "source_candidate": {
+    "path": "SOURCE_CANDIDATE_V2.json",
+    "git_blob_sha1": "bb8f89a270c60d5821a0ad49b32bffbffb7c239a",
+    "bytes": 6145,
+    "sha256": "87e29b3f6f51587e3eaf7858a73d9a49f798374c92075aedf562d5e2f2caf7f5"
+  },
+  "source_freeze": {
+    "path": "TRANSPORT_SOURCE_FREEZE_V2.json",
+    "git_blob_sha1": "15722f306c071dc00d098cbb1298fa5871ddbbe5",
+    "bytes": 11145,
+    "sha256": "a77db7d5c9c8d66ea0fd207000d4787107247b84dd42ccdc16c31fb0b4eff324"
+  },
+  "prior_blocked_review": {
+    "path": "history/reviews/INDEPENDENT_TRANSPORT_SOURCE_REVIEW_V1.json",
+    "git_blob_sha1": "ee68888836f81ae68d8275a50d45629af32c929c",
+    "bytes": 18109,
+    "sha256": "2b86fd43002febbe2ccffc2308dbc42827ba9d7cc9437e7ba1dd31a2a0c12088",
+    "unchanged": true
+  },
+  "independent_scientific_source_gate": {
+    "path": "reviews/ROOT_QUALIFICATION_DELTA_REVIEW_V2.json",
+    "git_blob_sha1": "be10adffd1ac9406c24a89f852926532b3de38c8",
+    "bytes": 9676,
+    "sha256": "1e475d14779d84b4fa70e82c4f3455823b457658aa60b7116df1537472223c5b",
+    "status": "PASS_SOURCE_ONLY",
+    "actual_qualification_pass": null
+  },
+  "mechanical_evidence": {
+    "path": "MECHANICAL_DELTA_REVIEW_V2.json",
+    "git_blob_sha1": "348097c732ff8bcb059e54e2c61c3c9baa302fe0",
+    "bytes": 18323,
+    "sha256": "942984375fe10b079753ddf324dd03f942f6311b615373b063673c2ddf81cd1d",
+    "lines": 506,
+    "exact_readback": true
+  },
+  "coverage": {
+    "complete_frozen_files": 30,
+    "complete_frozen_bytes": 377690,
+    "candidate_and_freeze_additional_files": 2,
+    "all_32_objects_identity_checked": true,
+    "active_or_generated_files": 17,
+    "runtime_python_files": 6,
+    "preserved_v1_files": 12,
+    "preserved_v1_peer_files": 1,
+    "source_readback_for_this_delta": {
+      "new_full_immutable_blobs": 14,
+      "reused_exact_previously_read_immutable_blobs": 16
+    },
+    "runtime_patch_files": 5,
+    "full_patch_files": 11,
+    "staged_qualification_originals": 43,
+    "staged_bytes": 354947,
+    "expected_freeze_bytes": 11743,
+    "generated_metadata_outputs": 4,
+    "normal_scientific_outputs": 111,
+    "allowed_scientific_name_union": 141,
+    "normal_inclusive_outputs": 125,
+    "actual_file_cap": 128,
+    "hand_source_semantic_checks": 30,
+    "python_ast_run": false,
+    "science_metadata_freezer_run": false
+  },
+  "resolved_previous_findings": [
+    {
+      "id": "R1",
+      "status": "CLOSED_SOURCE_ONLY",
+      "summary": "Exact V2 source-freeze schema and RUN interface; generated metadata requires actual original freezer admission."
+    },
+    {
+      "id": "I1",
+      "status": "CLOSED_SOURCE_ONLY",
+      "summary": "Explicit original TERMINAL_GATE consumer, exact 111 normal outputs and 141-name failure union."
+    },
+    {
+      "id": "R2",
+      "status": "CLOSED_SOURCE_ONLY",
+      "summary": "Versioned supervisor preserves first error across parent/child close and cleanup/diagnostic errors; old helper remains intact as history."
+    }
+  ],
+  "checks": [
+    {
+      "id": "D01",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "V1 和原监督器保留",
+      "finding": "30 项中保留 V1 的 10 文件、candidate/freeze 两元数据及原 BLOCKED peer 共 13 项；不是把 V1 改写为通过。原 8ab67 监督器完整保留。"
+    },
+    {
+      "id": "D02",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "精确差分闭合",
+      "finding": "独立按 unified diff 的上下文、行位置和行计数应用两份文本补丁：runtime 5 件、full 11 件均逐字等于 V2 目标；没有执行 Python 或候选。"
+    },
+    {
+      "id": "D03",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "R1 schema 修复",
+      "finding": "guard 接受 hepta.exact-finite-belief.qualification-source-freeze.v2，RUN 接受 actions-run.v2；与独立 ROOT 已审科学 freezer 的字面 schema 相同。"
+    },
+    {
+      "id": "D04",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "科学源门的独立性",
+      "finding": "本审阅者是资格科学源码作者，因此不把本次审阅称为科学独审。科学门沿用 ROOT be10adff…；这里只核 Runtime 运输、同 job metadata 与结果接收接口。"
+    },
+    {
+      "id": "D05",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "43 原件接口",
+      "finding": "独立把原 41 文件 manifest、该 manifest 自身和 ROOT delta 原件映射为 43 条 RUN stage：354947 B，逐条 path/group/bytes/SHA 相同；其中 25 个 .py 只是未来 AST 预期数。"
+    },
+    {
+      "id": "D06",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "预声明 freeze 不是实际输出",
+      "finding": "预计 freeze 的 43 条排序、五组行数 336/290/359/394/374、portable scope 和 JSON 键排序/缩进/末 LF 与原 freezer 的文本生成规则一致。11743 B 的预声明文本只在运输目录；不能称 actual freezer 或 AUTHOR PASS。"
+    },
+    {
+      "id": "D07",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "原 freezer 一次且先于科学",
+      "finding": "实际路径使用固定原 freeze_qualification.py、draft/ROOT 两 SHA，经隔离 metadata 子进程一次执行。开始时四输出必须不存在；metadata 失败、余量不足、原件变化、schema 或 count 不符均不进入科学 supervise。"
+    },
+    {
+      "id": "D08",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "四元数据实际链接",
+      "finding": "metadata ECHILD 后逐字保留 freeze/locations/author/candidate；检查实际 freeze 等于预声明身份、author 的 43/25/1 与零调用、relative locations、candidate 的三个实际身份链接。四件实际 SHA 运行前保持 NULL。"
+    },
+    {
+      "id": "D09",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "源码及元数据前后身份",
+      "finding": "stage before/after 比较全部 43 原件；科学前后比较四实际 metadata 身份、原科学 freeze/sources 与六运输源。actual outputs 不塞回输入 source freeze，也不伪造旧两件未恢复 metadata。"
+    },
+    {
+      "id": "D10",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "共享 90 秒账户",
+      "finding": "metadata wait 10 加清理最多 5；interphase source/AST 也计入 combined clock。科学 wait 取 min(84, job remaining−7, combined remaining−5)，小于 65 拒绝；科学启动 job 余量至少 72，收尾 combined >90 拒绝成功。该门不冒充已观测时长。"
+    },
+    {
+      "id": "D11",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "隔离 child 接线",
+      "finding": "同一 actions_child 的 metadata/science 模式各构造原入口 argv，-I/-B、绝对入口、白名单环境、os.execve。没有新增候选调用或替代原科学参数；metadata 模式不复用科学 output 参数。"
+    },
+    {
+      "id": "D12",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "R2 首错身份",
+      "finding": "新版 FirstError 在第一处保存异常对象及原 traceback；后错进入尽力 secondary。supervise 外层保护结果/诊断构造失败，已有 primary 时重抛原 primary/tb，不由后续格式化或分配错误替换。"
+    },
+    {
+      "id": "D13",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "R2 父进程 close",
+      "finding": "stdout/stderr 打开或 fork 错误先保存，finally 各自尝试关闭。任一父 close 首错阻止正常 wait，仍尝试原 terminate_all；已 fork 不能据此声称零科学。"
+    },
+    {
+      "id": "D14",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "R2 子进程 close",
+      "finding": "stdio/dup2 或任一 null/stdout/stderr close 失败后不进入 execve；关闭逐项尝试，尽力诊断原首错，最终 exit 127。诊断失败不把子进程当成功。"
+    },
+    {
+      "id": "D15",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "R2 清理及记录边界",
+      "finding": "signal-ignore、terminate_all、资源与首错字符串/traceback 诊断均有保 first-error 的处理。介质或分配同时失败时不保证新 JSON/secondary 持久；源码和协议没有据此承诺所有故障必有可读诊断。"
+    },
+    {
+      "id": "D16",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "拥有关系和清理原语未改",
+      "finding": "children/become_subreaper/reap/terminate_all/interrupted/main 六函数原文本逐字不变。Linux prctl、只查 PID/PPid、waitpid ECHILD、原五秒清理和 adopted descendants 拒绝语义保持。"
+    },
+    {
+      "id": "D17",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "R2 覆盖的入口范围",
+      "finding": "运输调用的是 supervise API，不调用保留的 helper CLI main。未给未改 CLI receipt 的 with/print 边界新的广义 first-error 保证，也没有实际 fork/close 故障注入结果。"
+    },
+    {
+      "id": "D18",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "未知启动状态诚实",
+      "finding": "launch 意图先落文件，helper 返回正 leader PID 后才标 process_created=true；没有成功返回时保留 NULL，并尝试拥有子树清理。true 是进程创建证据，不单独证明已完成全部科学调用。"
+    },
+    {
+      "id": "D19",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "ECHILD 后才收取",
+      "finding": "metadata 和 science 都在其拥有树 quiescent 后读产物/哈希；缺 ECHILD 不建立 UPLOAD_READY。异常可再尝试 terminate_all，但成功收取不替换原监督失败。"
+    },
+    {
+      "id": "D20",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "111 正常与 141 union",
+      "finding": "由已读 writer 字面量独立枚举 28×3、8×2、P07 一件和 10 顶层文件=111，与 RUN/crosswalk 完全一致；失败 union 另外 28 UNEXPECTED 和两顶层故障=141，仅名称集合，不是放宽 128 实际件数帽。"
+    },
+    {
+      "id": "D21",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "I1 TERMINAL_GATE 闭合",
+      "finding": "exit 0 必须有精确 111 集合；显式核原 TERMINAL_GATE V2 schema、passed=true、deadline_expired=false、primary=null 和原 QUALIFICATION 的 bytes/SHA。没有重写原 terminal 的先于 manifest 时序字段。"
+    },
+    {
+      "id": "D22",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "数值及原 manifest 接收",
+      "finding": "必须同时有原 leader exit 0、supervisor passed、Q/result 28/8/20、update28/reference8、model/native/root0、terminal 和原 ARTIFACT_MANIFEST 全成员/含自身 bytes、source 全过。原报告 true 不足以判运输成功。"
+    },
+    {
+      "id": "D23",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "125 正常全量输出",
+      "finding": "正常 111 science+8 transport+4 metadata+2 metadata logs=125。保留实际每件 2 MiB、总 128 件/32 MiB 的含 manifest 独立门；科学自身 32 MiB 不等于加运输后也满足。"
+    },
+    {
+      "id": "D24",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "失败保留与容量范围",
+      "finding": "create-only 原件及部分输出保留，不改写较早 RUN/DELIVERY snapshot。失败追加可令交付帽失败，不能删证据或扩帽；原件超帽不被称为合格完整交付。磁盘/流同时失效仍只能尽力保留。"
+    },
+    {
+      "id": "D25",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "首次激活绑定",
+      "finding": "原 workflow 和 admission 模板字节未变。最终 guard 检查 main push、单一实际 parent、event before/after、非 forced/create/delete、精确 workflow+admission 两个 ADD、父中无 admission，以及三方 RUN/workflow/parent 绑定。"
+    },
+    {
+      "id": "D26",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "单次执行边界",
+      "finding": "attempt=1、固定 request/concurrency、非 schedule/dispatch/rerun；无 retry 或新 request fallback。源码最多一次 metadata 和一次 science；没有接管其他未知作业。"
+    },
+    {
+      "id": "D27",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "资源声明范围",
+      "finding": "Linux CPython3.12.16、-I/-B、affinity1、AS soft/hard256 MiB、FSIZE2 MiB、CPU110/115均在 guard 配置和读回。aggregate memory 保持 false/NULL；checkout/setup/upload 不被冒称受这些 rlimit。"
+    },
+    {
+      "id": "D28",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "终态与外层时钟",
+      "finding": "首步骤 monotonic、108 秒持久到期、flush 后及 disarm 后检查，provider job timeout120分开。RUN/DELIVERY passed 是阶段 snapshot；实际总通过还要最终零退出、provider 终态和完整读回，不能用早期 true 替代。"
+    },
+    {
+      "id": "D29",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "待执行与路由未闭合",
+      "finding": "当前 source_gate 不是 ROOT_ACCEPTED、admission authorized=false、workflow 仍 .yml.txt。已知 artifact ZIP 当前不可完整读取；ROOT 后续日志镜像不在本 freeze，必须另审完整接线、输出容量与时限。"
+    },
+    {
+      "id": "D30",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "本审阅零执行",
+      "finding": "本次只 Git blob 阅读、纯文本 SHA/大小/行数与 JSON/补丁/文件名投影。无 Python AST/freezer、候选 import、update、整数参考、模型、native、H、shell、workflow activation 或 tree/commit/ref 修改。"
+    }
+  ],
+  "confirmed_new_source_blockers": [],
+  "required_before_activation": [
+    "ROOT's final readable raw-artifact/log route must be independently reviewed and included in a new exact source/RUN binding; it is absent from this V2.",
+    "Bind actual accessible source root, all prerequisite originals, source_gate=ROOT_ACCEPTED, final RUN SHA, exact parent/workflow/admission identities and independent ROOT final gate; current templates are deliberately non-executable.",
+    "Only the authorized sole publisher/executor may perform activation; the first actual job must run and verify the original metadata freezer once before science. The predicted freeze is not an executed AST or scientific qualification."
+  ],
+  "actual_acceptance_remains_pending": [
+    "authoritative first job/step exit and run_attempt identity",
+    "actual four metadata identities and original source before/after",
+    "actual 28 records and independent-reference results without rerun",
+    "owned tree ECHILD and complete artifact bytes/SHA readback",
+    "measured inclusive output sizes and provider job time",
+    "honest failure/unknown accounting; no aggregate memory inference"
+  ],
+  "limitations": [
+    "This is manual source semantics and immutable text identity, not Python syntax/AST execution or a signal/fork/descriptor failure fixture.",
+    "The unchanged completion_supervisor CLI main is outside this transport's imported supervise call path; no broader CLI exception-retention result is asserted.",
+    "Sequential memory/file/stream failures can prevent durable diagnostics; the primary object is preserved on the reviewed active paths but no report can guarantee lost media recovery.",
+    "The 90-second combined budget is a declared wait allocation and measured success gate; no actual timing observation exists in this review.",
+    "The source leaves physical cost, natural belief/kernel error and calibration coverage unknown; passing finite synthetic qualification would not establish those claims."
+  ],
+  "execution": {
+    "python_ast": 0,
+    "metadata_freezer": 0,
+    "candidate_imports": 0,
+    "fixture_constructions": 0,
+    "update_calls": 0,
+    "reference_evaluations": 0,
+    "numerical_roots": 0,
+    "models": 0,
+    "native": 0,
+    "H_jobs": 0,
+    "shell": 0,
+    "workflow_activation": 0,
+    "git_tree_commit_ref_mutations": 0
+  },
+  "activation_authorized": false,
+  "actual_qualification_pass": null,
+  "result": "R1/I1/R2 are source-closed with the stated scope. No additional confirmed source blocker was found. The full action remains blocked pending the distinct readable-artifact route and exact ROOT RUN/activation gate."
+}

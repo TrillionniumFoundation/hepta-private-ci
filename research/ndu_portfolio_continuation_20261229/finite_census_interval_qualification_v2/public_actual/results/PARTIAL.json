@@ -1,0 +1,929 @@
+{
+  "arithmetic_work": {
+    "integer_square_root_calls": 12288
+  },
+  "authority": "DENY_ALL",
+  "elementary_work": {
+    "cosh_series_terms": 163600,
+    "h_evaluations": 2040,
+    "inverse_calls": 72,
+    "inverse_iterations": 1960,
+    "inverse_point_calls": 130,
+    "log_series_terms": 261760
+  },
+  "expected_records": 48,
+  "expected_rejections": 10,
+  "model_calls": 0,
+  "module_origins": {
+    "census": "/content/hepta_jobs/7bd4ccbf-3f65-4d74-a855-d0ca36c182e5/work/finite_census_interval_work/source_root/science_repo/finite_census_interval_v2/census.py",
+    "elementary": "/content/hepta_jobs/7bd4ccbf-3f65-4d74-a855-d0ca36c182e5/work/finite_census_interval_work/source_root/science_repo/finite_census_interval_v2/elementary.py",
+    "interval_fixed": "/content/hepta_jobs/7bd4ccbf-3f65-4d74-a855-d0ca36c182e5/work/finite_census_interval_work/source_root/science_repo/finite_census_interval_v2/interval_fixed.py",
+    "qualify": "/content/hepta_jobs/7bd4ccbf-3f65-4d74-a855-d0ca36c182e5/work/finite_census_interval_work/source_root/science_repo/finite_census_interval_v2/qualify.py"
+  },
+  "native_calls": 0,
+  "passed": true,
+  "profile_f64_words": {
+    "M": "4010000000000000",
+    "beta": "3fb999999999999a",
+    "delta": "3ff0000000000000",
+    "lambda": "3f747ae147ae147b",
+    "rate": "3fa0000000000000",
+    "rho": "3f947ae147ae147b"
+  },
+  "qualification_phase_seconds": 2.48944822999988,
+  "records": [
+    {
+      "kind": "positive",
+      "name": "rational-positive",
+      "passed": true,
+      "values": {
+        "exact_denominator": "3",
+        "exact_numerator": "1",
+        "interval": {
+          "denominator_bits": 256,
+          "hi_units": "38597363079105398474523661669562635951089994888546854679819194669304376546646",
+          "lo_units": "38597363079105398474523661669562635951089994888546854679819194669304376546645",
+          "width_units": "1"
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "rational-negative",
+      "passed": true,
+      "values": {
+        "exact_denominator": "3",
+        "exact_numerator": "-1",
+        "interval": {
+          "denominator_bits": 256,
+          "hi_units": "-38597363079105398474523661669562635951089994888546854679819194669304376546645",
+          "lo_units": "-38597363079105398474523661669562635951089994888546854679819194669304376546646",
+          "width_units": "1"
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "mixed-sign-multiplication",
+      "passed": true,
+      "values": {
+        "denominator_bits": 256,
+        "hi_units": "1736881338559742931353564775130318617799049769984608460591863760118696944599040",
+        "lo_units": "-1157920892373161954235709850086879078532699846656405640394575840079131296399360",
+        "width_units": "2894802230932904885589274625217197696331749616641014100986439600197828240998400"
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "negative-division",
+      "passed": true,
+      "values": {
+        "denominator_bits": 256,
+        "hi_units": "-46316835694926478169428394003475163141307993866256225615783033603165251855974",
+        "lo_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+        "width_units": "40527231233060668398249844753040767748644494632974197413810154402769595373978"
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "integer-sqrt-two",
+      "passed": true,
+      "values": {
+        "denominator_bits": 256,
+        "hi_units": "163754743014928255235102403085959256615014864942486474123643707201513509564971",
+        "lo_units": "163754743014928255235102403085959256615014864942486474123643707201513509564970",
+        "width_units": "1"
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "integer-sqrt-four",
+      "passed": true,
+      "values": {
+        "exact_denominator": "1",
+        "exact_numerator": "2",
+        "interval": {
+          "denominator_bits": 256,
+          "hi_units": "231584178474632390847141970017375815706539969331281128078915168015826259279872",
+          "lo_units": "231584178474632390847141970017375815706539969331281128078915168015826259279872",
+          "width_units": "0"
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "binary64-one",
+      "passed": true,
+      "values": {
+        "exact_denominator": "1",
+        "exact_numerator": "1",
+        "interval": {
+          "denominator_bits": 256,
+          "hi_units": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "lo_units": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "width_units": "0"
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "binary64-min-subnormal",
+      "passed": true,
+      "values": {
+        "exact_denominator": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784",
+        "exact_numerator": "1",
+        "interval": {
+          "denominator_bits": 256,
+          "hi_units": "1",
+          "lo_units": "0",
+          "width_units": "1"
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "log-cosh-reference:0/1",
+      "passed": true,
+      "values": {
+        "decimal_reference": "0",
+        "interval": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "0",
+          "width_units": "0"
+        },
+        "reference_digits": 110,
+        "reference_is_not_outward_proof": true
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "log-cosh-reference:1/8",
+      "passed": true,
+      "values": {
+        "decimal_reference": "0.0077922393188982527906040102001413740146749550730690701028370930815763361181216807271569700966411916734664397050",
+        "interval": {
+          "denominator_bits": 256,
+          "hi_units": "902279670572390458065009340995113551396623679404850444955316260516940500912",
+          "lo_units": "902279670572390458065009340995113551396623679404850444955316260516940498736",
+          "width_units": "2176"
+        },
+        "reference_digits": 110,
+        "reference_is_not_outward_proof": true
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "log-cosh-reference:1/4",
+      "passed": true,
+      "values": {
+        "decimal_reference": "0.030929803620161371455765233622994181680096060307607587080135265605799910769801259209581866775197220532403890163",
+        "interval": {
+          "denominator_bits": 256,
+          "hi_units": "3581426580878391038302916840160384038519958562480243940840054589913162029232",
+          "lo_units": "3581426580878391038302916840160384038519958562480243940840054589913162027056",
+          "width_units": "2176"
+        },
+        "reference_digits": 110,
+        "reference_is_not_outward_proof": true
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "log-cosh-reference:1/2",
+      "passed": true,
+      "values": {
+        "decimal_reference": "0.12011450695827752463176337350967907383977995131009312059838350534380127953949250533033707928087370384701956582",
+        "interval": {
+          "denominator_bits": 256,
+          "hi_units": "13908309708409108225377302698152370401106451266313668947207545955696287677344",
+          "lo_units": "13908309708409108225377302698152370401106451266313668947207545955696287675168",
+          "width_units": "2176"
+        },
+        "reference_digits": 110,
+        "reference_is_not_outward_proof": true
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "log-cosh-reference:1/1",
+      "passed": true,
+      "values": {
+        "decimal_reference": "0.43378083048302718702649468490012786335883292844810310342946120729457965768706370813365923077631429879141498647",
+        "interval": {
+          "denominator_bits": 256,
+          "hi_units": "50228388632727813367500515664246143747991163567062551538633028049113320889152",
+          "lo_units": "50228388632727813367500515664246143747991163567062551538633028049113320887008",
+          "width_units": "2144"
+        },
+        "reference_digits": 110,
+        "reference_is_not_outward_proof": true
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "log-cosh-reference:2/1",
+      "passed": true,
+      "values": {
+        "decimal_reference": "1.3250027473578644309377511968295773166866487396033259215568544655976545834660282592310941979499971304412141690",
+        "interval": {
+          "denominator_bits": 256,
+          "hi_units": "153424836361750963965825848956722616657595412162876273704484099023031333570144",
+          "lo_units": "153424836361750963965825848956722616657595412162876273704484099023031333568032",
+          "width_units": "2112"
+        },
+        "reference_digits": 110,
+        "reference_is_not_outward_proof": true
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "log-cosh-reference:4/1",
+      "passed": true,
+      "values": {
+        "decimal_reference": "3.3071882258129504594143417883978563008682652951939389414046179106576329603459928833258443460597099442760946917",
+        "interval": {
+          "denominator_bits": 256,
+          "hi_units": "382946234167934584248655511407023664261040989966683668952761846341642033246896",
+          "lo_units": "382946234167934584248655511407023664261040989966683668952761846341642033244800",
+          "width_units": "2096"
+        },
+        "reference_digits": 110,
+        "reference_is_not_outward_proof": true
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "inverse-known-argument:-3/1",
+      "passed": true,
+      "values": {
+        "h_interval": {
+          "denominator_bits": 256,
+          "hi_units": "-352986783204785813817636933214760327510012657443429046383742448056020779298190",
+          "lo_units": "-352986783204785813817636933214760327510012657443429046383742448056020779298202",
+          "width_units": "12"
+        },
+        "inverse_interval": {
+          "denominator_bits": 256,
+          "hi_units": "-347376267711948586270712955026063723559809953996862971919726965008442956548156",
+          "lo_units": "-347376267711948586270712955026063723559809953996921839105210892628324914201790",
+          "width_units": "58867185483927619881957653634"
+        },
+        "known_argument": "-347376267711948586270712955026063723559809953996921692118372752023739388919808"
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "inverse-known-argument:-2/1",
+      "passed": true,
+      "values": {
+        "h_interval": {
+          "denominator_bits": 256,
+          "hi_units": "-235448737862316283924702982902401367995147869039893697446407422056588142176782",
+          "lo_units": "-235448737862316283924702982902401367995147869039893697446407422056588142176793",
+          "width_units": "11"
+        },
+        "inverse_interval": {
+          "denominator_bits": 256,
+          "hi_units": "-231584178474632390847141970017375815706539969331281128078915168015826259279861",
+          "lo_units": "-231584178474632390847141970017375815706539969331281128078915168015826259279883",
+          "width_units": "22"
+        },
+        "known_argument": "-231584178474632390847141970017375815706539969331281128078915168015826259279872"
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "inverse-known-argument:-1/1",
+      "passed": true,
+      "values": {
+        "h_interval": {
+          "denominator_bits": 256,
+          "hi_units": "-117856789078898880308185101563009371308373307019080355563347276675023136010992",
+          "lo_units": "-117856789078898880308185101563009371308373307019080355563347276675023136011004",
+          "width_units": "12"
+        },
+        "inverse_interval": {
+          "denominator_bits": 256,
+          "hi_units": "-115792089237316195423570985008687907853269984665640525252510243017447751153664",
+          "lo_units": "-115792089237316195423570985008687907853269984665640847842300272769160287534933",
+          "width_units": "322589790029751712536381269"
+        },
+        "known_argument": "-115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "inverse-known-argument:-1/2",
+      "passed": true,
+      "values": {
+        "h_interval": {
+          "denominator_bits": 256,
+          "hi_units": "-58984423962489214147550762223084920054081799746956408371335902836456877047902",
+          "lo_units": "-58984423962489214147550762223084920054081799746956408371335902836456877047913",
+          "width_units": "11"
+        },
+        "inverse_interval": {
+          "denominator_bits": 256,
+          "hi_units": "-57896044618658097711785492504343953926634992332818636727638554396112637292839",
+          "lo_units": "-57896044618658097711785492504343953926634992332824710754465642046331898261815",
+          "width_units": "6074026827087650219260968976"
+        },
+        "known_argument": "-57896044618658097711785492504343953926634992332820282019728792003956564819968"
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "inverse-known-argument:-1/4",
+      "passed": true,
+      "values": {
+        "h_interval": {
+          "denominator_bits": 256,
+          "hi_units": "-29509075622611237889498354838916816012154493084999209520717781900029024452894",
+          "lo_units": "-29509075622611237889498354838916816012154493084999209520717781900029024452906",
+          "width_units": "12"
+        },
+        "inverse_interval": {
+          "denominator_bits": 256,
+          "hi_units": "-28948022309329048855892746252171976963317496166410103950148433867179454034304",
+          "lo_units": "-28948022309329048855892746252171976963317496166410201514897686509157109565265",
+          "width_units": "97564749252641977655530961"
+        },
+        "known_argument": "-28948022309329048855892746252171976963317496166410141009864396001978282409984"
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "inverse-known-argument:-1/8",
+      "passed": true,
+      "values": {
+        "h_interval": {
+          "denominator_bits": 256,
+          "hi_units": "-14758979979404952970147080864287633480947489378435589040038051310366321080624",
+          "lo_units": "-14758979979404952970147080864287633480947489378435589040038051310366321080636",
+          "width_units": "12"
+        },
+        "inverse_interval": {
+          "denominator_bits": 256,
+          "hi_units": "-14474011154664524427946373126085988481658748083203238961886557314253646816999",
+          "lo_units": "-14474011154664524427946373126085988481658748083207399308873364559694029847646",
+          "width_units": "4160346986807245440383030647"
+        },
+        "known_argument": "-14474011154664524427946373126085988481658748083205070504932198000989141204992"
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "inverse-known-argument:-1/1024",
+      "passed": true,
+      "values": {
+        "h_interval": {
+          "denominator_bits": 256,
+          "hi_units": "-115339500318922937570087956367441593206611902738846271116643050450149286705",
+          "lo_units": "-115339500318922937570087956367441593206611902738846271116643050450149286717",
+          "width_units": "12"
+        },
+        "inverse_interval": {
+          "denominator_bits": 256,
+          "hi_units": "-113078212145816597093331040047546785012958969400038720970229568884154931359",
+          "lo_units": "-113078212145816597093331040047546785012958969400040498691039848753748640186",
+          "width_units": "1777720810279869593708827"
+        },
+        "known_argument": "-113078212145816597093331040047546785012958969400039613319782796882727665664"
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "inverse-known-argument:0/1",
+      "passed": true,
+      "values": {
+        "h_interval": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "0",
+          "width_units": "0"
+        },
+        "inverse_interval": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "0",
+          "width_units": "0"
+        },
+        "known_argument": "0"
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "moments:zero",
+      "passed": true,
+      "values": {
+        "mean": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "0",
+          "width_units": "0"
+        },
+        "second_moment": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "0",
+          "width_units": "0"
+        },
+        "variance": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "0",
+          "width_units": "0"
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "moments:minus-one",
+      "passed": true,
+      "values": {
+        "mean": {
+          "denominator_bits": 256,
+          "hi_units": "-115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "lo_units": "-115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "width_units": "0"
+        },
+        "second_moment": {
+          "denominator_bits": 256,
+          "hi_units": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "lo_units": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "width_units": "0"
+        },
+        "variance": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "0",
+          "width_units": "0"
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "moments:endpoints",
+      "passed": true,
+      "values": {
+        "mean": {
+          "denominator_bits": 256,
+          "hi_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "lo_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "width_units": "0"
+        },
+        "second_moment": {
+          "denominator_bits": 256,
+          "hi_units": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "lo_units": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "width_units": "0"
+        },
+        "variance": {
+          "denominator_bits": 256,
+          "hi_units": "28948022309329048855892746252171976963317496166410141009864396001978282409984",
+          "lo_units": "28948022309329048855892746252171976963317496166410141009864396001978282409984",
+          "width_units": "0"
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "moments:thirds",
+      "passed": true,
+      "values": {
+        "mean": {
+          "denominator_bits": 256,
+          "hi_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819967",
+          "lo_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819969",
+          "width_units": "2"
+        },
+        "second_moment": {
+          "denominator_bits": 256,
+          "hi_units": "48246703848881748093154577086953294938862493610683568349773993336630470683308",
+          "lo_units": "48246703848881748093154577086953294938862493610683568349773993336630470683306",
+          "width_units": "2"
+        },
+        "variance": {
+          "denominator_bits": 256,
+          "hi_units": "19298681539552699237261830834781317975544997444273427339909597334652188273325",
+          "lo_units": "19298681539552699237261830834781317975544997444273427339909597334652188273320",
+          "width_units": "5"
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "moments:missing",
+      "passed": true,
+      "values": {
+        "mean": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "-115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "width_units": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        "second_moment": {
+          "denominator_bits": 256,
+          "hi_units": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "lo_units": "0",
+          "width_units": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        "variance": {
+          "denominator_bits": 256,
+          "hi_units": "28948022309329048855892746252171976963317496166410141009864396001978282409984",
+          "lo_units": "0",
+          "width_units": "28948022309329048855892746252171976963317496166410141009864396001978282409984"
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "moments:zero-weight",
+      "passed": true,
+      "values": {
+        "mean": {
+          "denominator_bits": 256,
+          "hi_units": "-115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "lo_units": "-115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "width_units": "0"
+        },
+        "second_moment": {
+          "denominator_bits": 256,
+          "hi_units": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "lo_units": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "width_units": "0"
+        },
+        "variance": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "0",
+          "width_units": "0"
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "value-zero",
+      "passed": true,
+      "values": {
+        "denominator_bits": 256,
+        "hi_units": "0",
+        "lo_units": "0",
+        "width_units": "0"
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "value-constant",
+      "passed": true,
+      "values": {
+        "denominator_bits": 256,
+        "hi_units": "-98638866748485029817070263515344738948559937580688847407727655622840714170067",
+        "lo_units": "-98638866748485029817070263515344738948559937581023607903053139526209238735155",
+        "width_units": "334760495325483903368524565088"
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "value-paid-zero-payoff",
+      "passed": true,
+      "values": {
+        "denominator_bits": 256,
+        "hi_units": "-94512908792206468363311144962310850232972071621332876526063640343163053288",
+        "lo_units": "-94512908792206468363311144962310850232972071621578459886785455544925391121",
+        "width_units": "245583360721815201762337833"
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "value-same-mean-risk-order",
+      "passed": true,
+      "values": {
+        "certain": {
+          "denominator_bits": 256,
+          "hi_units": "-48918481242867604874100035322456197803851806959649517598471792966119034682475",
+          "lo_units": "-48918481242867604874100035322456197803851806959665501174430488086274916770674",
+          "width_units": "15983575958695120155882088199"
+        },
+        "risky": {
+          "denominator_bits": 256,
+          "hi_units": "-50084084619905366804536868481702564623895810716287590056494372026211588824774",
+          "lo_units": "-50084084619905366804536868481702564623895810716310130482841027949331182258530",
+          "width_units": "22540426346655923119593433756"
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "value-missing-preserves-weight",
+      "passed": true,
+      "values": {
+        "complete": {
+          "denominator_bits": 256,
+          "hi_units": "-50084084619905366804536868481702564623895810716287590056494372026211588824774",
+          "lo_units": "-50084084619905366804536868481702564623895810716310130482841027949331182258530",
+          "width_units": "22540426346655923119593433756"
+        },
+        "missing": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "-99819780011008181812598684954240834987982607146903331387187551105318041874930",
+          "width_units": "99819780011008181812598684954240834987982607146903331387187551105318041874930"
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "regret-tie",
+      "passed": true,
+      "values": {
+        "exact_denominator": "1",
+        "exact_numerator": "0",
+        "interval": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "0",
+          "width_units": "0"
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "regret-separated",
+      "passed": true,
+      "values": {
+        "exact_denominator": "2",
+        "exact_numerator": "1",
+        "interval": {
+          "denominator_bits": 256,
+          "hi_units": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "lo_units": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "width_units": "0"
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "regret-overlap",
+      "passed": true,
+      "values": {
+        "denominator_bits": 256,
+        "hi_units": "69475253542389717254142591005212744711961990799384338423674550404747877783961",
+        "lo_units": "0",
+        "width_units": "69475253542389717254142591005212744711961990799384338423674550404747877783961"
+      }
+    },
+    {
+      "kind": "positive",
+      "name": "regret-evaluated-values",
+      "passed": true,
+      "values": {
+        "denominator_bits": 256,
+        "hi_units": "98638866748485029817070263515344738948559937581023607903053139526209238735155",
+        "lo_units": "98638866748485029817070263515344738948559937580688847407727655622840714170067",
+        "width_units": "334760495325483903368524565088"
+      }
+    },
+    {
+      "entered": true,
+      "error": "finite recorded binary64 required",
+      "error_type": "ValueError",
+      "kind": "rejection",
+      "name": "reject:binary64-nan",
+      "passed": true
+    },
+    {
+      "entered": true,
+      "error": "finite recorded binary64 required",
+      "error_type": "ValueError",
+      "kind": "rejection",
+      "name": "reject:binary64-infinity",
+      "passed": true
+    },
+    {
+      "entered": true,
+      "error": "sixteen lowercase hexadecimal digits required",
+      "error_type": "ValueError",
+      "kind": "rejection",
+      "name": "reject:binary64-format",
+      "passed": true
+    },
+    {
+      "entered": true,
+      "error": "positive rational denominator required",
+      "error_type": "ValueError",
+      "kind": "rejection",
+      "name": "reject:zero-denominator",
+      "passed": true
+    },
+    {
+      "entered": true,
+      "error": "ordered interval required",
+      "error_type": "ValueError",
+      "kind": "rejection",
+      "name": "reject:reversed-interval",
+      "passed": true
+    },
+    {
+      "entered": true,
+      "error": "nonnegative radicand required",
+      "error_type": "ValueError",
+      "kind": "rejection",
+      "name": "reject:negative-square-root",
+      "passed": true
+    },
+    {
+      "entered": true,
+      "error": "strictly positive denominator interval required",
+      "error_type": "ValueError",
+      "kind": "rejection",
+      "name": "reject:division-through-zero",
+      "passed": true
+    },
+    {
+      "entered": true,
+      "error": "entire target interval must lie in the invariant image",
+      "error_type": "ValueError",
+      "kind": "rejection",
+      "name": "reject:inverse-outside-box",
+      "passed": true
+    },
+    {
+      "entered": true,
+      "error": "fixed weights must sum to one exactly",
+      "error_type": "ValueError",
+      "kind": "rejection",
+      "name": "reject:weights-not-one",
+      "passed": true
+    },
+    {
+      "entered": true,
+      "error": "unknown host or failure costs remain unknown",
+      "error_type": "MissingCosts",
+      "kind": "rejection",
+      "name": "reject:unknown-cost",
+      "passed": true
+    }
+  ],
+  "resources": {
+    "affinity": [
+      0
+    ],
+    "rlimit_as": [
+      536870912,
+      536870912
+    ]
+  },
+  "retention_errors": [],
+  "schema": "hepta.finite-census-interval-qualification.v1",
+  "scientific_dataset_reads": 0,
+  "source_version": "V2",
+  "sources_after": [
+    {
+      "bytes": 63,
+      "relative_path": "science_repo/finite_census_interval_v2/__init__.py",
+      "sha256": "4a9eb6400ec935af0ab3557639ac74c961c74276380644c913256605b6086fbe"
+    },
+    {
+      "bytes": 4212,
+      "relative_path": "science_repo/finite_census_interval_v2/interval_fixed.py",
+      "sha256": "d68df2c2bf362c7e3bece5b2a5beb6d828573f36b7ca77fb5c89883d521ece05"
+    },
+    {
+      "bytes": 3927,
+      "relative_path": "science_repo/finite_census_interval_v2/elementary.py",
+      "sha256": "c489e78bc1a1ffe638ce1c78d96e49e8c594f0527ae28811c7871f47872d0c2c"
+    },
+    {
+      "bytes": 4823,
+      "relative_path": "science_repo/finite_census_interval_v2/census.py",
+      "sha256": "0ca6e26be112ce7ee4f26421047bb576f155db654d882ee46e3034d77af1c8a6"
+    },
+    {
+      "bytes": 15925,
+      "relative_path": "science_repo/finite_census_interval_v2/qualify.py",
+      "sha256": "05fdd51e9d39a55ea27cff6c5c3b6edce4ff59fea6898fe28356d8bc7aa5f068"
+    },
+    {
+      "bytes": 10013,
+      "relative_path": "CONTAINMENT_PROOF_V2_ZH.md",
+      "sha256": "26a788cea913f1fb8229ec07fb4a6b8cea68a9622c1078bb66b69bd3988e8243"
+    },
+    {
+      "bytes": 3739,
+      "relative_path": "QUALIFICATION_PROTOCOL_V2_ZH.md",
+      "sha256": "456324dc195ca7b203124994877e99c41e295731a18fad533bcbb7cc3ce7e877"
+    },
+    {
+      "bytes": 1381,
+      "relative_path": "DECLARED_SCOPE_V2.json",
+      "sha256": "a2d741591519980e30d08fc823b924eccef80a70bc3e9aa05ade865420f5eae3"
+    },
+    {
+      "bytes": 5662,
+      "relative_path": "SOURCE_PINS_V2.json",
+      "sha256": "104531e30d4236349eafcb5e4d25229aafcc880acd817336b108e5626c16c1d2"
+    },
+    {
+      "bytes": 4354,
+      "relative_path": "WRITE_SOURCE_ONLY_V2.py",
+      "sha256": "d3637b0d29dc66b4b9a470d29bcd4724e5ae99e22b33e47d623e228c9c6c20aa"
+    },
+    {
+      "bytes": 22590,
+      "relative_path": "REVISION_V2.patch",
+      "sha256": "ff291c37941bb5ef03385aca70f38cf074a6313da3f36eba8ffeba3802d94a73"
+    },
+    {
+      "bytes": 5694,
+      "relative_path": "SOURCE_REVISION_V2.json",
+      "sha256": "211b366e4f7127a64c177b9e401562c4630333b92feb1fed04156631aef700ff"
+    },
+    {
+      "bytes": 16241,
+      "relative_path": "SOURCE_READBACK_V2.json",
+      "sha256": "dc4dc845a4e5329eb8df73e1a764b2cd6cf26b5056d585e3b5e88d1143afa50c"
+    }
+  ],
+  "sources_before": [
+    {
+      "bytes": 63,
+      "relative_path": "science_repo/finite_census_interval_v2/__init__.py",
+      "sha256": "4a9eb6400ec935af0ab3557639ac74c961c74276380644c913256605b6086fbe"
+    },
+    {
+      "bytes": 4212,
+      "relative_path": "science_repo/finite_census_interval_v2/interval_fixed.py",
+      "sha256": "d68df2c2bf362c7e3bece5b2a5beb6d828573f36b7ca77fb5c89883d521ece05"
+    },
+    {
+      "bytes": 3927,
+      "relative_path": "science_repo/finite_census_interval_v2/elementary.py",
+      "sha256": "c489e78bc1a1ffe638ce1c78d96e49e8c594f0527ae28811c7871f47872d0c2c"
+    },
+    {
+      "bytes": 4823,
+      "relative_path": "science_repo/finite_census_interval_v2/census.py",
+      "sha256": "0ca6e26be112ce7ee4f26421047bb576f155db654d882ee46e3034d77af1c8a6"
+    },
+    {
+      "bytes": 15925,
+      "relative_path": "science_repo/finite_census_interval_v2/qualify.py",
+      "sha256": "05fdd51e9d39a55ea27cff6c5c3b6edce4ff59fea6898fe28356d8bc7aa5f068"
+    },
+    {
+      "bytes": 10013,
+      "relative_path": "CONTAINMENT_PROOF_V2_ZH.md",
+      "sha256": "26a788cea913f1fb8229ec07fb4a6b8cea68a9622c1078bb66b69bd3988e8243"
+    },
+    {
+      "bytes": 3739,
+      "relative_path": "QUALIFICATION_PROTOCOL_V2_ZH.md",
+      "sha256": "456324dc195ca7b203124994877e99c41e295731a18fad533bcbb7cc3ce7e877"
+    },
+    {
+      "bytes": 1381,
+      "relative_path": "DECLARED_SCOPE_V2.json",
+      "sha256": "a2d741591519980e30d08fc823b924eccef80a70bc3e9aa05ade865420f5eae3"
+    },
+    {
+      "bytes": 5662,
+      "relative_path": "SOURCE_PINS_V2.json",
+      "sha256": "104531e30d4236349eafcb5e4d25229aafcc880acd817336b108e5626c16c1d2"
+    },
+    {
+      "bytes": 4354,
+      "relative_path": "WRITE_SOURCE_ONLY_V2.py",
+      "sha256": "d3637b0d29dc66b4b9a470d29bcd4724e5ae99e22b33e47d623e228c9c6c20aa"
+    },
+    {
+      "bytes": 22590,
+      "relative_path": "REVISION_V2.patch",
+      "sha256": "ff291c37941bb5ef03385aca70f38cf074a6313da3f36eba8ffeba3802d94a73"
+    },
+    {
+      "bytes": 5694,
+      "relative_path": "SOURCE_REVISION_V2.json",
+      "sha256": "211b366e4f7127a64c177b9e401562c4630333b92feb1fed04156631aef700ff"
+    },
+    {
+      "bytes": 16241,
+      "relative_path": "SOURCE_READBACK_V2.json",
+      "sha256": "dc4dc845a4e5329eb8df73e1a764b2cd6cf26b5056d585e3b5e88d1143afa50c"
+    }
+  ],
+  "training_updates": 0,
+  "wall_seconds_before_report_write": 2.4906685099999777,
+  "work_limits": {
+    "elementary": {
+      "cosh_series_terms": 1461040,
+      "h_evaluations": 18256,
+      "inverse_calls": 72,
+      "inverse_iterations": 18176,
+      "inverse_point_calls": 142,
+      "log_series_terms": 2337664
+    },
+    "integer_square_root_calls": 109596
+  }
+}

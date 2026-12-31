@@ -1,0 +1,28 @@
+--- draft/conditional_selector.py
++++ source/conditional_selector.py
+@@ -55,7 +55,7 @@
+                                "plan_keys": list(group.plan_keys)})
+             raw = self.runner.run(group.raw)
+             result = parse_group(raw, group)
+-            self.runner.records[-1]["native_completed_work"] = result.native_work
++            self.runner.accept_validation(result)
+             values.append(result)
+             self.trace.append({"phase": "NATIVE_VALIDATED", "sha256": result.output_sha256,
+                                "work": result.native_work})
+@@ -65,10 +65,14 @@
+         value.update(query=asdict(query), query_sha256=before, law=law.report(),
+                      objective_digest=self.objective_digest,
+                      feasible_catalog_keys=[p["key"] for p in plans],
+-                     host_selection_seconds=time.perf_counter()-start,
++                     selection_stage_wall_seconds=time.perf_counter()-start,
++                     stage_wall_includes_native_subprocess_wait=True,
+                      no_intermediate_external_observation=True,
+                      planned_future_native_calls=0,
+-                     model_or_future_target_reads_by_selector=0)
++                     original_model_calls_by_selector=0,
++                     current_request_raw_future_pixels_read_by_selector=0,
++                     original_train_label_bank_is_read=True,
++                     query_capture_excluded_from_value_estimation=True)
+         if len(canonical(value)) > 65536:
+             raise ValueError("bounded durable value JSON")
+         self.trace.append({"phase": "COMPLETE", "value_sha256": digest(value)})

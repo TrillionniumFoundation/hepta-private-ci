@@ -1,0 +1,235 @@
+{
+  "schema": "hepta.direct-stem-smoke-independent-source-review.v1",
+  "reviewer": "general_ndu_solver",
+  "status": "REQUESTED_FIVE_MODULES_PASS_CALLER_RETENTION_REVISION_REQUIRED",
+  "scope": "Full static peer of model_checks/evidence/resume/rejections/source_admission and protocol; caller/API reads for count and state binding. No candidate imports or model/native execution.",
+  "candidate": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/QUALIFICATION_CANDIDATE_V1.json",
+    "bytes": 2648,
+    "sha256": "03292326cb6d07738350c75679cab95b2d94b985dcb6291bf86052421ece3cc6"
+  },
+  "source_freeze_sha256": "eec5ce215c850dac9bc107fc0cb8df99f0f2923f86792bdb36a663fffd2d701f",
+  "checks": [
+    {
+      "id": "S01",
+      "topic": "Exact original nominal API",
+      "status": "PASS",
+      "finding": "The qualification uses the pinned original consumer.forward_checked, HCSNBlock class, CheckpointReader, and local-session save/load. Relative imports resolve to the same frozen package classes, not reconstructed lookalikes."
+    },
+    {
+      "id": "S02",
+      "topic": "Parameter layout and assignment",
+      "status": "PASS",
+      "finding": "Independent shapes give input projection 2112 scalars, two blocks 33280, seven heads 1820, total37212 across32 tensors/16Linear. inventory reads actual assigned arrays against reader slices and requires CPU F32, no buffers, disabled requires_grad and grad None. Four loader receipts sum148848 assignments; no optimizer or backward."
+    },
+    {
+      "id": "S03",
+      "topic": "Six-forward hook accounting",
+      "status": "PASS",
+      "finding": "Four length5 full paths plus length2 prefix and one fresh length3 suffix:50 batch-token with B2. Each root calls input_projection, eight block Linear, seven heads=16Linear, hence96 entries. Dense MAC/token=2048+32768+1792=36608; total1830400. Two layer64 coordinates produce6400 updates. Original block __call__ is used for both sequential and parallel modes, so the registered block hooks cover both."
+    },
+    {
+      "id": "S04",
+      "topic": "Returned Tensor bytes",
+      "status": "PASS",
+      "finding": "50*(64+7*4)*4 +6*(2layers*2components*2batch*64*4)=30688. Fresh suffix expected219648MAC/768updates/4256returned bytes follows6 batch-token plus2048final-state bytes. These are logical tensor extents and dense operation formulas, not CPU instruction counts or full memory/IO."
+    },
+    {
+      "id": "S05",
+      "topic": "Deterministic input and parameter persistence",
+      "status": "PASS",
+      "finding": "Input [2,5,32] and two-component per-layer initial states use finite exact dyadic F32 formulas. Full caller preserves original input/state digests and parent RNG; child preserves its own RNG. load_bound writes actual parameter NPZ before independent inventory, call writes raw output NPZ before finite/state/hidden gates."
+    },
+    {
+      "id": "S06",
+      "topic": "Numerical comparison scope",
+      "status": "PASS",
+      "finding": "Parallel and prefix+fresh suffix compare all hidden/head/state fields with fixed atol2e-4,rtol2e-5; two same-environment cold outputs require shape/finite/raw bytes exact. State diagnostic tolerance[-3e-6,1+3e-6] does not relax snapshot's original strict[0,1]. Hidden uses actual assigned matrices' row-L1 bound plus declared2e-4 observation margin, not a complete floating-point theorem."
+    },
+    {
+      "id": "S07",
+      "topic": "Fresh process continuation",
+      "status": "PASS",
+      "finding": "Child must have a distinct observed PID. Request carries exact current checkpoint, binding, snapshot SHA and b/ready payload SHA, cursor2, suffix-only [2,3,32]. Child reconstructs actual numerical_profile from its loaded model before strict snapshot admission. It has no prefix-generator call in its execution path. Parent checks child exit/passed/PID, exact output artifact bytes, then concatenates prefix and suffix along sequence for each hidden/head field; state is the suffix final state. This is local continuation, not an OS raw-input sandbox or owner fencing."
+    },
+    {
+      "id": "S08",
+      "topic": "Actual parameter export",
+      "status": "PASS",
+      "finding": "Export fill reads current loaded CPU parameters rather than rerunning DirectProgram. All32 payload digests must equal the original checkpoint, followed by complete archive verification, separate load, exact same-environment forward. Predecessor metadata does not claim ae37/current cross-profile numerical equivalence."
+    },
+    {
+      "id": "S09",
+      "topic": "24 fixed rejection coverage",
+      "status": "PASS",
+      "finding": "12 metadata mutations+4typed forward rejects+2altered-source copies+1unknown profile+3snapshot binding changes+1cursor+1payload corruption=24. Each before/after snapshot has parameter hashes/flags, deep-copied meter history, CPU RNG. ArtifactError subclasses ValueError. Invalid forward inputs reject before root entry. Pure source_profiles copies load2times; they only hash files, not import an altered model. Corrupt archive uses original flat chunk layout and real byte mutation, then full CheckpointReader verification."
+    },
+    {
+      "id": "S10",
+      "topic": "Actual import admission R1 regression",
+      "status": "PASS",
+      "finding": "The positive helper returns current original model identity. Alternate root contains byte-exact current config/model but existing cached parents belong to the original root; explicit cached-parent message and unchanged sys.path/module object IDs are required. sys.setprofile watches actual admit/NativeRenewal constructor/step CodeTypes, requires exactly two helper calls and zero NativeRenewal entries, restored in finally. This does not invoke HIA numerical qualification or load its native object."
+    },
+    {
+      "id": "S11",
+      "topic": "Source and failure records",
+      "status": "PASS",
+      "finding": "Entry pins every frozen source before candidate imports and again after success/failure; observed module paths must stay within the frozen repo. Evidence events/arrays are written and fsynced before normal gates. qualify.py preserves the error it receives and does not mark missing results as pass. The separate F01 caller finding identifies that child_resume can replace the original primary before this boundary. Parent/child logs and visible partial evidence remain; whole-tree/ECHILD cleanup belongs to transport."
+    },
+    {
+      "id": "S12",
+      "topic": "Historical scope",
+      "status": "PASS",
+      "finding": "No supplied legacy manifest means not_supplied, payload/execution false. Optional exact legacy manifest is only layout/declaration coverage, distinct from payload verification and actual execution. No synthetic relabeling supplies historical evidence. Current six forwards cannot establish semantic head quality or old/current bitwise equivalence."
+    },
+    {
+      "id": "S13",
+      "topic": "Resource contract",
+      "status": "PASS",
+      "finding": "Source pins Python3.12.3/Torch2.9.1+cpu, one affinity CPU, threads1/interop1, per-process AS16GiB, internal120s and bounded child wait<=60s/remaining. Whole-tree180s and H300s plus MemoryMax request/enforcement belong to the eventual approved transport. Source leaves aggregate enforcement unknown; no provider action occurred during peer."
+    }
+  ],
+  "nonblocking_scope_notes": [
+    "The24 rejection contract intentionally tests ValueError family plus unchanged model/meter/RNG; it does not claim an exact last-frame/error-message proof for all24. The separate R1 check does require its specific cached-parent message.",
+    "Root/Linear/block pre-hooks record attempted operation extents. A failed primitive may have its entry and declared dense extent counted before completion; do not reinterpret failed-run counters as exact executed hardware instructions. Successful full qualification requires all six roots completed.",
+    "Successful model return is packed before root_completed is increased. Failure during packing can retain a root entry without a completed output count; keep original partial evidence and unknown outputs.",
+    "Source identity checks are not protection against arbitrary malicious in-process monkeypatching, nor authenticated proof of past execution.",
+    "This review grants no actual run permission. No additional tests, providers, roots or scientific calls were executed."
+  ],
+  "numerical_contract": {
+    "forwards": 6,
+    "root_entries": 6,
+    "root_completed": 6,
+    "linear_entries": 96,
+    "dense_macs": 1830400,
+    "cell_updates": 6400,
+    "returned_tensor_bytes": 30688,
+    "parameter_tensors": 32,
+    "parameters": 37212,
+    "loaders": 4,
+    "assigned_scalars": 148848,
+    "rejections": 25
+  },
+  "read_pins": [
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/QUALIFICATION_CANDIDATE_V1.json",
+      "bytes": 2648,
+      "sha256": "03292326cb6d07738350c75679cab95b2d94b985dcb6291bf86052421ece3cc6"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/SOURCE_FREEZE_V1.json",
+      "bytes": 6264,
+      "sha256": "eec5ce215c850dac9bc107fc0cb8df99f0f2923f86792bdb36a663fffd2d701f"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/SOURCE_LOCATIONS_V1.json",
+      "bytes": 12201,
+      "sha256": "653267f501e2c2c453e0650ef3f415e485fa072031f2dd4f750525f60b6dc104"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/source_repo/tools/hcsn/direct_stem_20261227/compatibility_qualification_v1/evidence.py",
+      "bytes": 4098,
+      "sha256": "f8937d570d25a89d0cc5a989f4f4e6e040ed9b441e03ec3f7615f6f2cf6c0668"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/source_repo/tools/hcsn/direct_stem_20261227/compatibility_qualification_v1/model_checks.py",
+      "bytes": 9909,
+      "sha256": "2833023b294c119e03b5c6ade30ba7d25a70e80591c6d7e04b0487faea3d4526"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/source_repo/tools/hcsn/direct_stem_20261227/compatibility_qualification_v1/resume.py",
+      "bytes": 3036,
+      "sha256": "efbba109479d00e9a57592b7f0d999c94370f6a8c069e9c0dd3400fd616fa67b"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/source_repo/tools/hcsn/direct_stem_20261227/compatibility_qualification_v1/rejections.py",
+      "bytes": 6892,
+      "sha256": "38e0c901ae79277e55105ddb54f682929eff64d2acf305bcc511540b1505d89f"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/source_repo/tools/hcsn/direct_stem_20261227/compatibility_qualification_v1/source_admission.py",
+      "bytes": 3962,
+      "sha256": "635be68dd0a0a32d6832249de6523bff5755c58a481ba896ee5024a3a035d49b"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/PRE_RUN_PROTOCOL_V1_ZH.md",
+      "bytes": 9367,
+      "sha256": "118330967f2409fa233f143c978678dd0d6f3266d18681de16570dc6dc14c531"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/CONSUMER_IMPORT_SCOPE_V1_ZH.md",
+      "bytes": 1692,
+      "sha256": "180dfcdf9a02e77033c61a06504aaab3add977bcdacb6530373a346e7a61943d"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/source_repo/tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "bytes": 13012,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/source_repo/tools/hcsn/direct_stem_20261227/compatibility_qualification_v1/full.py",
+      "bytes": 11418,
+      "sha256": "27b186581d200d9567e86f25d7a216459079fe951da1bdb902dc68c9b278e9a2"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/source_repo/tools/hcsn/direct_stem_20261227/consumer.py",
+      "bytes": 11225,
+      "sha256": "efc72687fc34c1c50cfe38764ce54678c94c586b9e816509a43cbc8fba843faf"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/source_repo/tools/hcsn/direct_stem_20261227/session_state_v1.py",
+      "bytes": 9805,
+      "sha256": "42de02c90d0f8747cf0ac94a210ba9300f57c418854adad146c032bdf8016f3c"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/source_repo/tools/hcsn/foundation_20261227/artifacts.py",
+      "bytes": 18253,
+      "sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/source_repo/tools/hcsn/direct_stem_20261227/compatibility_qualification_v1/qualify.py",
+      "bytes": 7804,
+      "sha256": "c7f0ea166d18f52ca32c3b02f88c07f44c072ab380f051a16a04bf6809c5a5d6"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/DEPENDENCIES_V1.json",
+      "bytes": 1466,
+      "sha256": "b5844b3795865320be3769d6b005229848636d350e39742d915af74dda3c299f"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/source_repo/tools/hcsn/direct_stem_20261227/program.py",
+      "bytes": 11578,
+      "sha256": "5de6d87a9d38700edb65766c1f2129bbd8a47b405b276b5b78191dea9f67f081"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/source_repo/tools/hcsn/direct_stem_20261227/source_profiles.py",
+      "bytes": 4831,
+      "sha256": "5b43bbe8785e649ae18f1d6cd159436fcb3c3e4af18d574c8d439d58055c53ff"
+    }
+  ],
+  "source_writer_actions": {
+    "candidate_imports": 0,
+    "torch_imports": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "scientific_runs": 0,
+    "git_mutations": 0
+  },
+  "blocking_findings": [
+    {
+      "id": "F01",
+      "file": "compatibility_qualification_v1/full.py",
+      "lines": "39-48",
+      "scope": "Caller read for fresh-resume protocol; root owns the full.py review",
+      "description": "child_resume catches the primary wait/event error, then process.kill/process.wait in except and stdout/stderr flush/fsync/implicit close in finally run without independent retention-error handling. A cleanup or log-save OSError/TimeoutExpired becomes the new primary passed to qualify.py. The old error may remain in chained traceback, but the primary type/cause is reclassified. This contradicts preserving the primary exception; it does not turn failure into success and is not evidence of an actual failed run.",
+      "remedy": "Preserve the original exception/traceback, attempt owned child cleanup and each log flush/fsync with separate retained error records, then re-raise the original if present; only raise the first cleanup/retention error if there was no primary. Keep existing source V1 and all budgets/calls unchanged.",
+      "execution": "No injected error or candidate execution was performed; this is direct Python exception-control-flow analysis."
+    }
+  ],
+  "result": "The requested five modules have no source blocker. One concrete primary-exception preservation defect was found in their fresh-child caller full.py; candidate execution should await the caller's versioned minimal fix and root review.",
+  "mechanical_review": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/general_solver_reviews_v1/direct_stem_compatibility_qualification_source_v1/MECHANICAL_SOURCE_REVIEW_V1.json",
+    "bytes": 13666,
+    "sha256": "f592bcf9378c9061fc7dbec6a8f6e58d9367ff3e599474f89ef8404c8e70c004"
+  }
+}

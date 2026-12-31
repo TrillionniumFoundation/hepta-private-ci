@@ -1,0 +1,71 @@
+--- before/qualification_cases.py
++++ after/qualification_cases.py
+@@ -8,7 +8,7 @@
+ from shared_capture_conditional_selector_v1.fixed_dispatch import execute_fixed
+ from shared_capture_conditional_selector_v1.portfolio_catalog import AXES, PRICE_SPEC
+ from .qualification_io import write, canonical, identity, preserve_failure, bound_time
+-from .qualification_owner import Session
++from .qualification_owner import Session, model_flags
+ from .qualification_meter import Meter, stage_costs, collect_outputs
+ 
+ def save_prefix(session, meter, directory, name):
+@@ -43,7 +43,7 @@
+         setup_fee_ticks=setup, native_work=work, value=value, actual_physical=totals,
+         logical_output_bytes=output["bytes"], owner_run=view["owner"]["run"],
+         final_frontiers=view["frontiers"], final_members=view["members"],
+-        model_parameter_digests=session.registry.parameter_digests(),
++        model_parameter_digests=session.registry.parameter_digests(), model_flags=model_flags(session.registry.pool),
+         raw_attempts=session.registry.raw_attempts, raw_returns=session.registry.raw_returns,
+         native_history=session.native_history(), host_whole_case_seconds=time.perf_counter()-started,
+         timing_includes_owner_io_native_wait_and_models=True, full_setup_ndu_value=None,
+@@ -54,7 +54,7 @@
+ def run_case(pool, bank, request_id, directory, inputs, key, deadline, live):
+     directory = Path(directory); directory.mkdir(parents=True, mode=0o700)
+     started = time.perf_counter(); session = meter = None; primary = None
+-    rng = torch.get_rng_state().clone()
++    rng = torch.get_rng_state().clone(); repeat = None
+     live.update(stage="register", directory=str(directory), request_id=request_id, policy=key)
+     try:
+         bound_time(deadline)
+@@ -69,17 +69,25 @@
+             except ValueError as error:
+                 if str(error) != "unsupported condition: no train capture after self-exclusion": raise
+                 view = session.view()
++                records = list((directory/"native").rglob("RECEIPT.json"))
+                 report = dict(schema="hepta.conditional-selector-unsupported.v1", complete=False,
+                     request=session.registry.request, supported=False, coverage_missing=True,
+                     reason=str(error), actual_meter=meter.totals(), owner=view["owner"],
+-                    native_history=session.native_history(), paid_owner_operations=3,
+-                    setup_fee_ticks=PRICE_SPEC["selector_fixed_ticks"]+3*PRICE_SPEC["owner_operation_ticks"],
+-                    native_work=0, generation_value=None, full_setup_ndu_value=None, no_replacement=True)
++                    native_history=session.native_history(), paid_owner_operations=view["owner"]["run"]["used_operations"],
++                    setup_fee_ticks=PRICE_SPEC["selector_fixed_ticks"]+
++                        view["owner"]["run"]["used_operations"]*PRICE_SPEC["owner_operation_ticks"],
++                    native_work=0 if not records else None, generation_value=None, full_setup_ndu_value=None, no_replacement=True)
+                 write(directory/"UNSUPPORTED.json", report)
+                 if (any(meter.totals().values()) or view["owner"]["run"]["used_operations"] != 3
+-                        or not session.joint.failed): raise ValueError("unsupported paid failure accounting")
++                        or not session.joint.failed or records): raise ValueError("unsupported paid failure accounting")
++                session.check_model_unchanged()
++                if not torch.equal(rng, torch.get_rng_state()): raise ValueError("unsupported query changed RNG")
++                write(directory/"CASE_GATE.json",dict(passed=True,unsupported=True,rng_unchanged=True,
++                    model_flags_unchanged=True,result=identity((directory/"UNSUPPORTED.json").read_bytes())))
+                 return report
+             save_prefix(session, meter, directory, "PLANNED")
++            from .qualification_owner_checks import repeat_plan_check
++            repeat = repeat_plan_check(session, meter, directory)
+             for slot in range(8):
+                 bound_time(deadline); live["stage"] = "slot"+str(slot)
+                 dispatch_slot(session.joint, "conditional.slot"+str(slot), session.registry.raw_input)
+@@ -91,9 +99,9 @@
+             write(directory/"FIXED_EXECUTION.json", evidence)
+         result = final_result(session, meter, directory, started)
+         if not torch.equal(rng, torch.get_rng_state()): raise ValueError("RNG changed in frozen inference")
+-        result["rng_unchanged"] = True
+         # RESULT is immutable. The end gate binds it instead of rewriting it.
+-        write(directory/"CASE_GATE.json", dict(passed=True, rng_unchanged=True,
++        write(directory/"CASE_GATE.json", dict(passed=True, rng_unchanged=True,model_flags_unchanged=True,
++            repeated_plan_rejected=None if repeat is None else repeat["passed"],
+             result=identity((directory/"RESULT.json").read_bytes())))
+         return result
+     except BaseException as error:

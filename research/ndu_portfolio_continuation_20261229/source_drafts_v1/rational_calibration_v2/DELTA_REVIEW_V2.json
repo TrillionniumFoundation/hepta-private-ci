@@ -1,0 +1,216 @@
+{
+  "schema": "hepta.rational-calibration.independent-delta-review.v2",
+  "reviewer": "/root/natural_inputs_decoder",
+  "author": "/root",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "verdict": "PASS_SOURCE_MATH_DELTA_WITH_SCOPE",
+  "prior_review": {
+    "git_blob": "bb25e2f1ff56a3f80312711b3a04e4058fb80e38",
+    "bytes": 13749,
+    "sha256": "5c4a2898245144c86f16eb0bc72ed54479a91d57e9c0f10e457c9870411adc1b",
+    "verdict": "MATHEMATICAL_FORMULAS_PASS_BOUNDED_ADMISSION_BLOCKED_R1",
+    "preserved": true
+  },
+  "scope": "完整读取V2两件正文和manifest，逐字对照V1；只执行文本差分及UTF-8身份核验，未解析AST、导入或计算任何半径/补全案例。",
+  "inputs": [
+    {
+      "name": "module",
+      "git_blob": "a4cdf2cfd14213e10e8c76d420fca9ba763a23a8",
+      "bytes": 5513,
+      "sha256": "b9c4dfa0b68c606dfc096eb0f77801e7d30aeb0f84c964956f5d5b2faec505f3"
+    },
+    {
+      "name": "theory",
+      "git_blob": "ede875af78d20687cdf613ddd2cca25f129388ff",
+      "bytes": 8676,
+      "sha256": "c33a88d997d7a3082ab1b38f3d09ff5cc25ffb20d9571257371abb29299411b6"
+    },
+    {
+      "name": "manifest",
+      "git_blob": "a0ac8822310d640dbca8ffff0031faad99e06688",
+      "bytes": 1778,
+      "sha256": "e3eb4613c8b0c11ce8ed2610e984fd2274293eded29be620a36f01b3c7d4efd4"
+    },
+    {
+      "name": "module",
+      "git_blob": "59fc2cc6f41bcb571bfc15ac1bf24bcb51b56844",
+      "bytes": 5401,
+      "sha256": "9519c80f505c36cb43918f8a3e4cdd9fb4aed88660030cf9d7ca8ef7658ae330"
+    },
+    {
+      "name": "theory",
+      "git_blob": "00708dbb65ca1771285e3e726c8ce9138d922da7",
+      "bytes": 8050,
+      "sha256": "3e330120157f21b3188bd66a9ad4f318efe6cab927fc557e141b51d86e516a9d"
+    }
+  ],
+  "exact_text_delta": {
+    "module": [
+      {
+        "old_start": 32,
+        "new_start": 32,
+        "removed": [
+          "    if (type(a) is not int or type(b) is not int or b <= 0",
+          "            or not 0 <= a <= b or gcd(a, b) != 1",
+          "            or max(a.bit_length(), b.bit_length()) > INPUT_BITS):"
+        ],
+        "added": [
+          "    if type(a) is not int or type(b) is not int:",
+          "        raise CalibrationContractError(name + \":RANGE_OR_BITS\")",
+          "    if max(a.bit_length(), b.bit_length()) > INPUT_BITS:",
+          "        raise CalibrationContractError(name + \":RANGE_OR_BITS\")",
+          "    if b <= 0 or not 0 <= a <= b or gcd(a, b) != 1:"
+        ]
+      }
+    ],
+    "theory": [
+      {
+        "old_start": 1,
+        "new_start": 1,
+        "removed": [
+          "# 有理数置信半径与未决标签分布界"
+        ],
+        "added": [
+          "# 有理数置信半径与未决标签分布界 V2"
+        ]
+      },
+      {
+        "old_start": 79,
+        "new_start": 79,
+        "removed": [
+          "设 n 个抽样成员已经确认，k_i 个结果已经揭示为类别 i，m=n-Σ_i k_i，α=m/n。未揭示结果不要求随机缺失。记 l_i=k_i/n，则全部经验补全为"
+        ],
+        "added": [
+          "设 n≥1 个抽样成员已经确认，k_i 个结果已经揭示为类别 i，m=n-Σ_i k_i，α=m/n。未揭示结果不要求随机缺失。真实的离散经验补全集为",
+          "",
+          "\\[",
+          "D=\\{(k+r)/n:r_i\\in\\mathbb Z_{\\ge0},\\ \\sum_i r_i=m\\}.",
+          "\\]",
+          "",
+          "记 l_i=k_i/n。采用连续凸外包络 C=conv(D)：m>0 时，各顶点 l+αe_i 都在 D 内，而 D⊆C；m=0 时两者均为单点。因此"
+        ]
+      },
+      {
+        "old_start": 86,
+        "new_start": 92,
+        "removed": [],
+        "added": [
+          "当 n=1、k=(0,0)、q=(1/2,1/2) 时，d(q,C)=0 而 d(q,D)=1/2，因此式 (6) 只对连续 C 声称精确。真实完整经验分布仍在 D⊆C 内，采用 C 的覆盖和以下误差界保持有效。",
+          ""
+        ]
+      },
+      {
+        "old_start": 101,
+        "new_start": 109,
+        "removed": [
+          "公开接口为 rational_calibration_v1.py 中的 confidence_radius 与 completion_law_bound。两者只使用显式参数，返回 frozen dataclass；没有文件、网络、媒体、模型、NDU 或状态提交。"
+        ],
+        "added": [
+          "公开接口为 rational_calibration_v2.py 中的 confidence_radius 与 completion_law_bound。两者只使用显式参数，返回 frozen dataclass；没有文件、网络、媒体、模型、NDU 或状态提交。"
+        ]
+      },
+      {
+        "old_start": 114,
+        "new_start": 122,
+        "removed": [
+          "confidence_radius 内部的 A 小于2^301，因此 B≤301。八项 log2 包络与一次整数平方根具有固定表达式规模；补全集合计算最多16个坐标。128位输入分母在相加时可以扩大，本模块不声称所有中间量仍为128位，也不把 Fraction 运算当成恒定物理成本。"
+        ],
+        "added": [
+          "confidence_radius 内部的 A 小于2^301，因此 B≤301。八项 log2 包络与一次整数平方根具有固定表达式规模；补全集合计算最多16个坐标。V2 在普通 int 类型检查后立即拒绝超128位分子或分母，再执行符号、范围和 gcd 检查。超位对象由调用方预先分配的内存不属于本模块分配；模块不会先对它执行 gcd。128位输入分母在相加时可以扩大，本模块不声称所有中间量仍为128位，也不把 Fraction 运算当成恒定物理成本。"
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "D01",
+      "status": "PASS",
+      "statement": "三件V2字节数/SHA256与作者pins逐字一致；manifest两文件、313源行与实际源文本对应。"
+    },
+    {
+      "id": "D02",
+      "status": "PASS",
+      "statement": "Python代码仅_probability中的一处条件块重排；其余函数、常量、dataclass及有效输入公式逐字不变。"
+    },
+    {
+      "id": "D03",
+      "status": "PASS",
+      "statement": "先拒绝非普通int分子/分母，立即检查两者bit_length≤128；此后才执行符号、范围、gcd。原R1的超宽gcd路径已源级关闭。"
+    },
+    {
+      "id": "D04",
+      "status": "PASS_WITH_SCOPE",
+      "statement": "bit_length在普通int上读取位宽，不对超位值先做gcd；预先构造输入对象的分配、恶意同进程篡改与物理耗时仍不属于本模块保证。"
+    },
+    {
+      "id": "D05",
+      "status": "PASS",
+      "statement": "≤128位合法Fraction的接受条件与V1相同；canonical复制仍在全部检查之后。拒绝类型和错误类别未放宽。"
+    },
+    {
+      "id": "D06",
+      "status": "PASS",
+      "statement": "ceil-log2、atanh尾界、dyadic sqrt上包络、n=0、clip及eta公式无变更，沿用V1逐式数学结论。"
+    },
+    {
+      "id": "D07",
+      "status": "PASS",
+      "statement": "正文现在先定义n≥1的整数经验补全集D，再声明C=conv(D)。m>0时所有l+alpha*e_i顶点都对应合法整数补全；m=0为同一单点。"
+    },
+    {
+      "id": "D08",
+      "status": "PASS",
+      "statement": "n=1、k=(0,0)、q=(1/2,1/2)的纸面反例区分d(q,C)=0与d(q,D)=1/2；未调用任何案例函数。"
+    },
+    {
+      "id": "D09",
+      "status": "PASS",
+      "statement": "式(6)只对连续C声称精确；真实经验分布属于D⊆C，故原覆盖事件与eta上界未被此措辞修正削弱。"
+    },
+    {
+      "id": "D10",
+      "status": "PASS",
+      "statement": "n=0仍明确采用全simplex/alpha=1的单独约定，不使用零分母经验补全。"
+    },
+    {
+      "id": "D11",
+      "status": "PASS_WITH_SCOPE",
+      "statement": "statistical_premises_verified与true_law_coverage_verified仍False；自然误差、覆盖与实际成本保持未知。源级通过不等于统计准入或实际资格。"
+    },
+    {
+      "id": "D12",
+      "status": "PASS_WITH_SCOPE",
+      "statement": "未增加组合接口。调用方仍须绑定同K/N/n/delta/generation/history/action及成员；建议单一行适配器属于后续非阻断设计。"
+    },
+    {
+      "id": "D13",
+      "status": "PASS",
+      "statement": "V1 module/theory/manifest及BLOCKED peer被V2 manifest按原blob保留；没有覆盖旧结论或生成实际运行声明。"
+    }
+  ],
+  "findings": {
+    "R1": {
+      "status": "CLOSED_IN_SOURCE_V2",
+      "actual_rejection_executed": false
+    },
+    "S01": {
+      "status": "CLARIFIED_IN_THEORY_V2",
+      "formulas_changed": false
+    },
+    "new_blockers": []
+  },
+  "execution": {
+    "ast_parses": 0,
+    "candidate_imports": 0,
+    "radius_calls": 0,
+    "completion_calls": 0,
+    "numerical_references": 0,
+    "scientific_runs": 0,
+    "git_trees": 0,
+    "git_commits": 0,
+    "git_ref_writes": 0
+  },
+  "future_gate": "若后续运行资格，仍须独立冻结case/输入/环境/工作与失败保留；本peer不授权实际科学。",
+  "natural_coverage": null,
+  "physical_cost": null
+}
