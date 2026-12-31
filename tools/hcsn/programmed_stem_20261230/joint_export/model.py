@@ -16,7 +16,27 @@ def unpack(name,key,count):
     check(8*len(raw)==count,'width')
     return np.unpackbits(np.frombuffer(raw,'u1'),bitorder='little')
 
+def ten(edition):
+    # Keep the six-reader versions exact; recover the two shared additional spans.
+    ref=json.loads((D/'TEN.json').read_bytes())
+    spec=ref[edition]
+    (m,b,q,inv,c),matrices=load(edition[4:])
+    check(m['target']==spec['parent'],'ten parent')
+    z=unpack('ten.b64',ref['encoded'],16840)
+    check(K.sha(z)==ref['bits'],'ten program')
+    page=b[34].ravel()
+    check(not page[25248:35840].any() and not page[61464:].any(),'reserve')
+    page[25248:32736]=z[:7488]
+    page[61464:70816]=z[7488:]
+    check(K.sha(page)==spec['page'] and K.sha(b)==spec['target'],'ten image')
+    control=np.packbits(page[70328:70816],bitorder='little').tobytes()
+    check(K.sha(control)==spec['code'],'controller')
+    m.update(edition=edition,target=spec['target'],parent_target=spec['parent'],adapter='direct-bank-10')
+    matrices['blocks.34.out.weight']=spec['matrix']
+    return (m,b,q,inv,c),matrices
+
 def load(edition):
+    if edition in ('ten_parent','ten_linked'):return ten(edition)
     ref=json.loads((D/'MODEL.json').read_bytes())
     check(edition in ('parent','linked') and ref['banks']==[29,33,34,35,36,37],'edition')
     m,b,q,inv,c=K.load('10')
@@ -119,7 +139,7 @@ def export(edition,folder=None,original=None):
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('edition',choices=['parent','linked'])
+    ap.add_argument('edition',choices=['parent','linked','ten_parent','ten_linked'])
     ap.add_argument('mode',choices=['probe','dense','export'])
     ap.add_argument('--output',type=Path)
     ap.add_argument('--original',type=Path)
