@@ -1,0 +1,209 @@
+{
+  "schema": "objective-clock-semantic-mutations-v1",
+  "mutations": [
+    {
+      "id": "N01",
+      "case_id": "negative_origin_wait",
+      "path": [
+        "output",
+        "delta"
+      ],
+      "operation": "literal",
+      "value": "0",
+      "expected_code": "WAIT_DELTA"
+    },
+    {
+      "id": "N02",
+      "case_id": "undiscounted_paid_wait",
+      "path": [
+        "input",
+        "gamma"
+      ],
+      "operation": "literal",
+      "value": "4/5",
+      "expected_code": "CLOCK_RELATION"
+    },
+    {
+      "id": "N03",
+      "case_id": "stop_fee_criterion_failure",
+      "path": [
+        "output",
+        "criterion_margin"
+      ],
+      "operation": "literal",
+      "value": "0",
+      "expected_code": "STOP_FEE_CRITERION"
+    },
+    {
+      "id": "N04",
+      "case_id": "compensated_origin_inside_domain",
+      "path": [
+        "input",
+        "shift"
+      ],
+      "operation": "literal",
+      "value": "1",
+      "expected_code": "COMPENSATION_OUTSIDE_NONNEGATIVE_DOMAIN"
+    },
+    {
+      "id": "N05",
+      "case_id": "compensated_origin_inside_domain",
+      "path": [
+        "output",
+        "shifted_graph",
+        "nodes",
+        3,
+        "pre_fee"
+      ],
+      "operation": "literal",
+      "value": "11/20000",
+      "expected_code": "EXACT_COMPENSATED_GRAPH"
+    },
+    {
+      "id": "N06",
+      "case_id": "ready_flag_not_transferable",
+      "path": [
+        "input",
+        "certificate",
+        "current_terminal_quality"
+      ],
+      "operation": "literal",
+      "value": "1",
+      "expected_code": "TRANSFER_COUNTEREXAMPLE"
+    },
+    {
+      "id": "N07",
+      "case_id": "new_information_not_transferable",
+      "path": [
+        "input",
+        "certificate",
+        "current_information_measurable"
+      ],
+      "operation": "literal",
+      "value": true,
+      "expected_code": "TRANSFER_COUNTEREXAMPLE"
+    },
+    {
+      "id": "N08",
+      "case_id": "beta_zero_fee_decomposition",
+      "path": [
+        "output",
+        "graph",
+        "paths",
+        0,
+        "fees",
+        3,
+        "flow_exponent"
+      ],
+      "operation": "literal",
+      "value": 0,
+      "expected_code": "FULL_NOMINAL_PATHS_AND_TIMING"
+    },
+    {
+      "id": "N09",
+      "case_id": "beta_zero_fee_decomposition",
+      "path": [
+        "output",
+        "graph",
+        "paths",
+        1,
+        "N"
+      ],
+      "operation": "literal",
+      "value": 3,
+      "expected_code": "FULL_NOMINAL_PATHS_AND_TIMING"
+    },
+    {
+      "id": "N10",
+      "case_id": "positive_beta_two_layer_premium",
+      "path": [
+        "output",
+        "premium"
+      ],
+      "operation": "copy_path",
+      "value": [
+        "output",
+        "wrong_tilted_accumulation"
+      ],
+      "expected_code": "ROOT_RISK_PREMIUM"
+    },
+    {
+      "id": "N11",
+      "case_id": "positive_beta_two_layer_premium",
+      "path": [
+        "output",
+        "accumulation",
+        3,
+        "local_delta"
+      ],
+      "operation": "literal",
+      "value": "0",
+      "expected_code": "ALL_LOCAL_RISK_PREMIA"
+    },
+    {
+      "id": "N12",
+      "case_id": "outward_non_square_row",
+      "path": [
+        "output",
+        "row",
+        "root",
+        "radicand"
+      ],
+      "operation": "literal",
+      "value": "1",
+      "expected_code": "ROOT_RADICAND"
+    },
+    {
+      "id": "N13",
+      "case_id": "outward_non_square_row",
+      "path": [
+        "output",
+        "row",
+        "root",
+        "upper"
+      ],
+      "operation": "add_q96_unit",
+      "value": null,
+      "expected_code": "ROOT_ADJACENCY"
+    },
+    {
+      "id": "N14",
+      "case_id": "outward_non_square_row",
+      "path": [
+        "output",
+        "row",
+        "root",
+        "bits"
+      ],
+      "operation": "literal",
+      "value": true,
+      "expected_code": "Q96_BITS"
+    },
+    {
+      "id": "N15",
+      "case_id": "beta_zero_fee_decomposition",
+      "path": [
+        "input",
+        "graph",
+        "nodes",
+        4,
+        "rank"
+      ],
+      "operation": "literal",
+      "value": 3,
+      "expected_code": "STRICT_RANK_DECREASE"
+    },
+    {
+      "id": "N16",
+      "case_id": "mean_flow_count_is_insufficient",
+      "path": [
+        "output",
+        "new",
+        "discount_moment"
+      ],
+      "operation": "literal",
+      "value": "4/5",
+      "expected_code": "FLOW_MOMENTS"
+    }
+  ]
+}

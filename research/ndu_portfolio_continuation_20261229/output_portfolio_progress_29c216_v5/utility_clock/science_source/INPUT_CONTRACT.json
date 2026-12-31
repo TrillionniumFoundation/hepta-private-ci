@@ -1,0 +1,368 @@
+{
+  "schema": "objective-clock-complete-input-contract-v1",
+  "task": "objective-clock-semantics-reference-29c21622-v1",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "actual": null,
+  "root_approval": false,
+  "originals": {
+    "FIXED_INPUTS.json": {
+      "bytes": 14924,
+      "sha256": "da1199d0b484d347345d5a7bddd23e79abc93514d7e6a50467c9eb6acc047cce"
+    },
+    "MUTATIONS.json": {
+      "bytes": 4383,
+      "sha256": "85462ee683adf67b84e83983434554b5a78395a4a73b7887eaa506572cf0dfbb"
+    },
+    "PARENT_THEORY.original.md": {
+      "bytes": 9391,
+      "sha256": "4cbe8c7830f9387a19e3f95d401cb8c2a2ebcd45c45d5e8468793f13951607c7"
+    },
+    "PARENT_STAGE1_CONTRACT.original.json": {
+      "bytes": 2449,
+      "sha256": "ce750ac848a00ba77be5aba712d91b95a27de99523fb7b5ed2ff78be54b12d81"
+    }
+  },
+  "arithmetic": {
+    "scalar_wire": "canonical Fraction string, at most 80 ASCII characters; numerator/denominator at most 256 bits",
+    "integer_wire": "type is int, never bool",
+    "probability": "all registered graph probabilities strictly positive and sum exactly 1",
+    "h": "1/4",
+    "gamma_rho_pairs": [
+      [
+        "4/5",
+        "1"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "beta_values": [
+      "0",
+      "1/2"
+    ],
+    "clock_identity": "gamma = 1/(1+rho*h)",
+    "fees": "nonnegative, with setup/pre/post/reset/stop distinguished",
+    "risk_scope": "sufficient full-support density lower 1-beta*max(abs(v-mean)) > 0; otherwise reject",
+    "root": "Q96 outward bracket; producer isqrt, reader endpoint squares and adjacency only",
+    "graph": "strict integer rank decrease; fixed own policy, no max or training"
+  },
+  "input_complete_case_order": [
+    {
+      "id": "negative_origin_wait",
+      "kind": "noop"
+    },
+    {
+      "id": "undiscounted_paid_wait",
+      "kind": "noop"
+    },
+    {
+      "id": "undiscounted_free_wait",
+      "kind": "noop"
+    },
+    {
+      "id": "nonnegative_quality_strict",
+      "kind": "noop"
+    },
+    {
+      "id": "stop_fee_criterion_equality",
+      "kind": "noop"
+    },
+    {
+      "id": "stop_fee_criterion_failure",
+      "kind": "noop"
+    },
+    {
+      "id": "compensated_origin_inside_domain",
+      "kind": "compensation"
+    },
+    {
+      "id": "undiscounted_origin_invariance",
+      "kind": "compensation"
+    },
+    {
+      "id": "ready_flag_not_transferable",
+      "kind": "ready"
+    },
+    {
+      "id": "new_information_not_transferable",
+      "kind": "information"
+    },
+    {
+      "id": "beta_zero_fee_decomposition",
+      "kind": "nominal"
+    },
+    {
+      "id": "positive_beta_two_layer_premium",
+      "kind": "risk_graph"
+    },
+    {
+      "id": "outward_non_square_row",
+      "kind": "risk_row"
+    },
+    {
+      "id": "mean_flow_count_is_insufficient",
+      "kind": "discount_moment"
+    }
+  ],
+  "negative_complete_registry": [
+    {
+      "id": "N01",
+      "case_id": "negative_origin_wait",
+      "path": [
+        "output",
+        "delta"
+      ],
+      "operation": "literal",
+      "value": "0",
+      "expected_code": "WAIT_DELTA"
+    },
+    {
+      "id": "N02",
+      "case_id": "undiscounted_paid_wait",
+      "path": [
+        "input",
+        "gamma"
+      ],
+      "operation": "literal",
+      "value": "4/5",
+      "expected_code": "CLOCK_RELATION"
+    },
+    {
+      "id": "N03",
+      "case_id": "stop_fee_criterion_failure",
+      "path": [
+        "output",
+        "criterion_margin"
+      ],
+      "operation": "literal",
+      "value": "0",
+      "expected_code": "STOP_FEE_CRITERION"
+    },
+    {
+      "id": "N04",
+      "case_id": "compensated_origin_inside_domain",
+      "path": [
+        "input",
+        "shift"
+      ],
+      "operation": "literal",
+      "value": "1",
+      "expected_code": "COMPENSATION_OUTSIDE_NONNEGATIVE_DOMAIN"
+    },
+    {
+      "id": "N05",
+      "case_id": "compensated_origin_inside_domain",
+      "path": [
+        "output",
+        "shifted_graph",
+        "nodes",
+        3,
+        "pre_fee"
+      ],
+      "operation": "literal",
+      "value": "11/20000",
+      "expected_code": "EXACT_COMPENSATED_GRAPH"
+    },
+    {
+      "id": "N06",
+      "case_id": "ready_flag_not_transferable",
+      "path": [
+        "input",
+        "certificate",
+        "current_terminal_quality"
+      ],
+      "operation": "literal",
+      "value": "1",
+      "expected_code": "TRANSFER_COUNTEREXAMPLE"
+    },
+    {
+      "id": "N07",
+      "case_id": "new_information_not_transferable",
+      "path": [
+        "input",
+        "certificate",
+        "current_information_measurable"
+      ],
+      "operation": "literal",
+      "value": true,
+      "expected_code": "TRANSFER_COUNTEREXAMPLE"
+    },
+    {
+      "id": "N08",
+      "case_id": "beta_zero_fee_decomposition",
+      "path": [
+        "output",
+        "graph",
+        "paths",
+        0,
+        "fees",
+        3,
+        "flow_exponent"
+      ],
+      "operation": "literal",
+      "value": 0,
+      "expected_code": "FULL_NOMINAL_PATHS_AND_TIMING"
+    },
+    {
+      "id": "N09",
+      "case_id": "beta_zero_fee_decomposition",
+      "path": [
+        "output",
+        "graph",
+        "paths",
+        1,
+        "N"
+      ],
+      "operation": "literal",
+      "value": 3,
+      "expected_code": "FULL_NOMINAL_PATHS_AND_TIMING"
+    },
+    {
+      "id": "N10",
+      "case_id": "positive_beta_two_layer_premium",
+      "path": [
+        "output",
+        "premium"
+      ],
+      "operation": "copy_path",
+      "value": [
+        "output",
+        "wrong_tilted_accumulation"
+      ],
+      "expected_code": "ROOT_RISK_PREMIUM"
+    },
+    {
+      "id": "N11",
+      "case_id": "positive_beta_two_layer_premium",
+      "path": [
+        "output",
+        "accumulation",
+        3,
+        "local_delta"
+      ],
+      "operation": "literal",
+      "value": "0",
+      "expected_code": "ALL_LOCAL_RISK_PREMIA"
+    },
+    {
+      "id": "N12",
+      "case_id": "outward_non_square_row",
+      "path": [
+        "output",
+        "row",
+        "root",
+        "radicand"
+      ],
+      "operation": "literal",
+      "value": "1",
+      "expected_code": "ROOT_RADICAND"
+    },
+    {
+      "id": "N13",
+      "case_id": "outward_non_square_row",
+      "path": [
+        "output",
+        "row",
+        "root",
+        "upper"
+      ],
+      "operation": "add_q96_unit",
+      "value": null,
+      "expected_code": "ROOT_ADJACENCY"
+    },
+    {
+      "id": "N14",
+      "case_id": "outward_non_square_row",
+      "path": [
+        "output",
+        "row",
+        "root",
+        "bits"
+      ],
+      "operation": "literal",
+      "value": true,
+      "expected_code": "Q96_BITS"
+    },
+    {
+      "id": "N15",
+      "case_id": "beta_zero_fee_decomposition",
+      "path": [
+        "input",
+        "graph",
+        "nodes",
+        4,
+        "rank"
+      ],
+      "operation": "literal",
+      "value": 3,
+      "expected_code": "STRICT_RANK_DECREASE"
+    },
+    {
+      "id": "N16",
+      "case_id": "mean_flow_count_is_insufficient",
+      "path": [
+        "output",
+        "new",
+        "discount_moment"
+      ],
+      "operation": "literal",
+      "value": "4/5",
+      "expected_code": "FLOW_MOMENTS"
+    }
+  ],
+  "positive_constructor_counts": {
+    "graph_evaluations": 13,
+    "node_rows": 54,
+    "risk_rows": 23,
+    "nominal_paths": 27,
+    "root_constructions": 3
+  },
+  "graph_limits": {
+    "nodes": 8,
+    "edges": 8,
+    "paths": 8,
+    "fees_per_path": 8,
+    "rank_min": 0,
+    "rank_max": 8,
+    "row_atoms_max": 4
+  },
+  "registered_graph_maximum": {
+    "nodes": 6,
+    "edges": 5,
+    "paths": 3
+  },
+  "output_record": {
+    "positive": "complete input plus complete constructed output",
+    "negative": "complete mutated positive record plus registered single path, original value, new value, expected code, actual caught code, and rejected=true",
+    "order": "14 positives then 16 negatives, all in registered order",
+    "reader": "30 independent verify_case calls; no constructor import and no root construction"
+  },
+  "preserve_intermediates": [
+    "all original nodes and operands",
+    "every local risk row: raw probability/value, mean, variance, deviations, support margin, root/tau/q/value intervals",
+    "each complete nominal path with flow count and fee timing",
+    "every local nominal-vs-risk difference and accumulation",
+    "full compensated graph and all node/root differences",
+    "ready and information counterexample policy values"
+  ],
+  "limits": {
+    "input_file_bytes": 65536,
+    "record_bytes": 131072,
+    "stream_bytes": 2097152,
+    "total_output_bytes_per_role": 8388608,
+    "source_files_including_manifest": 33
+  },
+  "reader_actual_binding": "root separately approves exact producer path, INDEX SHA256 and RECEIPT SHA256 after complete external lifecycle readback; root review itself is hashed and retained",
+  "namespace": "one frozen flat source copied once and retained for producer and reader; separate create-only outputs and external reviews/logs",
+  "deferred_parent_fields": [
+    "theta/13 parameter points",
+    "actual encoder/worker/native",
+    "candidate selection or trained policy",
+    "gradients",
+    "online inference",
+    "generic active-set solver",
+    "infinite cyclic Bellman equation"
+  ],
+  "claims": "Only the registered minimal semantic relations; no Q4/old result change and no cloud/native qualification."
+}

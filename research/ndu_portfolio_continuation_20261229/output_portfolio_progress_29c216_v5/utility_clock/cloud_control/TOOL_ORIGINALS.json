@@ -1,0 +1,610 @@
+{
+  "schema": "hepta-ndu-cloud-control-originals-v1",
+  "scope": "Original tool envelopes and original text content; parsed large integers are not substituted for originals.",
+  "cloud_science_executed": false,
+  "allocation_executed": false,
+  "first_task": "ndu-objective-clock-colab-29c21622-v1",
+  "second_task": "ndu-objective-clock-colab-29c21622-tomas-v1",
+  "originals": {
+    "utility_colab_install_start_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-E\",\n      \"-s\",\n      \"-S\",\n      \"-B\",\n      \"-u\",\n      \"-c\",\n      \"\\\"\\\"\\\"Create-only metadata installation of the utility Colab carrier; no imports.\\\"\\\"\\\"\\nimport ast\\nimport base64\\nimport hashlib\\nimport io\\nimport json\\nimport os\\nfrom pathlib import Path\\nimport resource\\nimport signal\\nimport stat\\nimport sys\\nimport time\\nimport zipfile\\n\\nROOT = Path(\\\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-v1\\\")\\n\\n\\ndef require(ok, message):\\n    if ok is not True:\\n        raise ValueError(message)\\n\\n\\ndef parse(raw):\\n    def pairs(items):\\n        d = {}\\n        for k, v in items:\\n            require(k not in d, \\\"Duplicate key\\\"); d[k] = v\\n        return d\\n    def reject(_):\\n        raise ValueError(\\\"Floating/nonfinite metadata\\\")\\n    return json.loads(raw, object_pairs_hook=pairs, parse_float=reject, parse_constant=reject)\\n\\n\\ndef encoded(v):\\n    return (json.dumps(v, sort_keys=True, separators=(\\\",\\\", \\\":\\\"), allow_nan=False) + \\\"\\\\n\\\").encode()\\n\\n\\ndef pin(b):\\n    return {\\\"bytes\\\": len(b), \\\"sha256\\\": hashlib.sha256(b).hexdigest()}\\n\\n\\ndef sync(p):\\n    fd = os.open(p, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)\\n    try:\\n        os.fsync(fd)\\n    finally:\\n        os.close(fd)\\n\\n\\ndef main():\\n    started = time.monotonic_ns()\\n    absolute = started + 90 * 10**9\\n    state = [absolute]\\n    sigs = {signal.SIGALRM, signal.SIGXCPU, signal.SIGXFSZ}\\n    def hard(_s, _f):\\n        os._exit(124)\\n    def close():\\n        old = signal.pthread_sigmask(signal.SIG_BLOCK, sigs)\\n        try:\\n            state[0] = min(state[0], absolute, time.monotonic_ns() + 30 * 10**9)\\n            for s in sigs:\\n                signal.signal(s, hard)\\n            left = state[0] - time.monotonic_ns()\\n            if left <= 0:\\n                hard(None, None)\\n            signal.setitimer(signal.ITIMER_REAL, left / 10**9)\\n        finally:\\n            signal.pthread_sigmask(signal.SIG_SETMASK, old)\\n    def alarm(s, f):\\n        close()\\n        raise TimeoutError(\\\"Source installation deadline\\\")\\n    for s in sigs:\\n        signal.signal(s, alarm)\\n    left = started + 60 * 10**9 - time.monotonic_ns()\\n    if left <= 0:\\n        alarm(None, None)\\n    signal.setitimer(signal.ITIMER_REAL, left / 10**9)\\n    resource.setrlimit(resource.RLIMIT_CPU, (30, 45))\\n    resource.setrlimit(resource.RLIMIT_AS, (256 << 20,) * 2)\\n    resource.setrlimit(resource.RLIMIT_FSIZE, (4 << 20,) * 2)\\n    resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))\\n    os.umask(0o077)\\n    made, complete, directories = False, {}, set()\\n    budget = (0, frozenset())\\n    def mkdir(p):\\n        if p in directories:\\n            return\\n        require(p == ROOT or ROOT in p.parents, \\\"Owned directory\\\")\\n        if p != ROOT:\\n            mkdir(p.parent)\\n        p.mkdir(mode=0o700)\\n        sync(p.parent)\\n        directories.add(p)\\n    def write(p, raw):\\n        nonlocal budget\\n        require(len(raw) <= 512 << 10 and budget[0] + len(raw) <= 2 << 20\\n                and p not in budget[1] and len(budget[1]) < 72, \\\"Nonrefundable installation cap\\\")\\n        budget = (budget[0] + len(raw), budget[1] | {p})\\n        mkdir(p.parent)\\n        fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)\\n        try:\\n            view = memoryview(raw)\\n            while view:\\n                done = os.write(fd, view); require(done > 0, \\\"Whole source write\\\"); view = view[done:]\\n            os.fsync(fd)\\n        finally:\\n            os.close(fd)\\n        sync(p.parent)\\n        require(p.read_bytes() == raw and p.stat().st_nlink == 1 and stat.S_ISREG(p.stat().st_mode),\\n                \\\"Complete source readback\\\")\\n        complete[str(p.relative_to(ROOT))] = pin(raw)\\n    try:\\n        request_raw = sys.stdin.buffer.read((1 << 20) + 1)\\n        require(len(request_raw) <= 1 << 20, \\\"Bounded installer stdin\\\")\\n        request = parse(request_raw)\\n        require(set(request) == {\\\"schema\\\", \\\"source_zip_bytes\\\", \\\"source_zip_sha256\\\",\\n                               \\\"source_manifest_sha256\\\", \\\"source_zip_base64\\\"}\\n                and request[\\\"schema\\\"] == \\\"objective-clock-colab-source-install-v1\\\"\\n                and type(request[\\\"source_zip_bytes\\\"]) is int, \\\"Exact install packet\\\")\\n        raw = base64.b64decode(request[\\\"source_zip_base64\\\"], validate=True)\\n        require(pin(raw) == {\\\"bytes\\\": request[\\\"source_zip_bytes\\\"], \\\"sha256\\\": request[\\\"source_zip_sha256\\\"]}\\n                and len(raw) <= 512 << 10, \\\"Exact source ZIP\\\")\\n        with zipfile.ZipFile(io.BytesIO(raw)) as z:\\n            infos = z.infolist()\\n            require(len(infos) <= 64 and len(infos) == len({i.filename for i in infos})\\n                    and not z.comment and sum(i.file_size for i in infos) <= 1 << 20, \\\"Whole source closure\\\")\\n            bodies = {}\\n            for item in infos:\\n                n = item.filename\\n                require(n and not n.startswith(\\\"/\\\") and \\\"\\\\\\\\\\\" not in n and len(n.encode()) <= 512\\n                        and all(x not in (\\\"\\\", \\\".\\\", \\\"..\\\") for x in n.split(\\\"/\\\")) and len(n.split(\\\"/\\\")) <= 5\\n                        and not item.is_dir() and item.compress_type == zipfile.ZIP_STORED\\n                        and not item.flag_bits & 1 and stat.S_ISREG(item.external_attr >> 16)\\n                        and not item.extra and item.file_size <= 256 << 10, \\\"Source member type/path/cap\\\")\\n                bodies[n] = z.read(item)\\n        mfraw = bodies[\\\"SOURCE_MANIFEST.json\\\"]\\n        require(pin(mfraw)[\\\"sha256\\\"] == request[\\\"source_manifest_sha256\\\"], \\\"Frozen source manifest\\\")\\n        mf = parse(mfraw)\\n        require(set(bodies) == set(mf[\\\"files\\\"]) | {\\\"SOURCE_MANIFEST.json\\\"}, \\\"Manifest members exactly\\\")\\n        ast_names = []\\n        for n, p in mf[\\\"files\\\"].items():\\n            require(pin(bodies[n]) == p, \\\"Source member full hash\\\")\\n            if n.endswith(\\\".py\\\"):\\n                ast.parse(bodies[n], filename=n)\\n                ast_names.append(n)\\n        require(ROOT.parent == ROOT.parent.resolve() and ROOT.parent.is_dir()\\n                and ROOT.parent.stat().st_uid == os.geteuid() and not ROOT.parent.stat().st_mode & 0o022,\\n                \\\"Current task parent identity\\\")\\n        mkdir(ROOT); made = True\\n        write(ROOT / \\\"INSTALL_REQUEST.original.json\\\", request_raw)\\n        write(ROOT / \\\"CARRIER_SOURCE.zip\\\", raw)\\n        for n, b in sorted(bodies.items()):\\n            write(ROOT / \\\"source_package\\\" / n, b)\\n        mkdir(ROOT / \\\"review_staging\\\")\\n        require({p.relative_to(ROOT / \\\"source_package\\\").as_posix() for p in\\n                 (ROOT / \\\"source_package\\\").rglob(\\\"*\\\") if p.is_file()} == set(bodies), \\\"Installed whole namespace\\\")\\n        for n, b in bodies.items():\\n            p = ROOT / \\\"source_package\\\" / n\\n            require(not p.is_symlink() and p.stat().st_uid == os.geteuid()\\n                    and stat.S_IMODE(p.stat().st_mode) == 0o600 and p.stat().st_nlink == 1\\n                    and p.read_bytes() == b, \\\"Final full installed byte/mode/link closure\\\")\\n        close()\\n        result = {\\\"schema\\\": \\\"objective-clock-colab-installed-v1\\\", \\\"passed\\\": True,\\n                  \\\"source_manifest_sha256\\\": request[\\\"source_manifest_sha256\\\"], \\\"source_zip\\\": pin(raw),\\n                  \\\"members\\\": complete, \\\"ast_only\\\": ast_names, \\\"project_imports\\\": 0, \\\"scientific_calls\\\": 0,\\n                  \\\"cloud_calls\\\": 0, \\\"root_execution_approved\\\": False}\\n        write(ROOT / \\\"INSTALL_RESULT.json\\\", encoded(result))\\n        print(encoded(result).decode(), end=\\\"\\\", flush=True)\\n        return 0\\n    except BaseException as exc:\\n        close()\\n        if made:\\n            write(ROOT / \\\"INSTALL_FAILURE_PREFIX.json\\\", encoded(\\n                {\\\"passed\\\": False, \\\"error_type\\\": type(exc).__name__, \\\"message\\\": str(exc)[:4000],\\n                 \\\"completed\\\": complete, \\\"reserved_bytes\\\": budget[0], \\\"scientific_calls\\\": 0}))\\n        raise\\n\\n\\nif __name__ == \\\"__main__\\\":\\n    raise SystemExit(main())\\n\\n\"\n    ],\n    \"created_unix_ms\": 1798685322785,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2c9ffee21-13a23-642\",\n    \"idempotency_key\": \"ndu-objective-clock-colab-29c21622-v1-source-install\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c9ffee21-13a23-642\",\n    \"request_digest\": \"60b9d56bdbe8368f857fc6777aabc5e37615f8919010b31173790aa7673cde7b\",\n    \"request_fingerprint\": 6969836557560198799,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2c9ffee21-13a23-642\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2c9ffee21-13a23-642\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "utility_colab_install_read_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2c9ffee21-13a23-642\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226173745f6f6e6c79223a5b22434f4c41425f454e5452592e7079222c22505245504152455f494e505554532e7079222c22524541445f434f4c4c45435445442e7079225d2c22636c6f75645f63616c6c73223a302c226d656d62657273223a7b22434152524945525f534f555243452e7a6970223a7b226279746573223a3232383335362c22736861323536223a2263333733653531376632303736306430613234323331616365643865613732373064346635643363356335366631643532396338623438633233663436643265227d2c22494e5354414c4c5f524551554553542e6f726967696e616c2e6a736f6e223a7b226279746573223a3330343737382c22736861323536223a2230656563343766313961393566313761366362303166333631393264346338653561383163303731636233363037396230303539363838386239656366346634227d2c22494e5354414c4c5f524553554c542e6a736f6e223a7b226279746573223a323231342c22736861323536223a2266636664373537356438346562616131333639643966653361626664353238613631666161646262333836376136396263323735303465613163386561343963227d2c22736f757263655f7061636b6167652f415554484f525f534f555243455f5245564945572e6d64223a7b226279746573223a333535382c22736861323536223a2231306433333436376363643832663230316363643838633034363339663364363532363934623434316263666235353333333338356163623030323035646333227d2c22736f757263655f7061636b6167652f434f4c41425f454e5452592e7079223a7b226279746573223a33363833352c22736861323536223a2266353264323537323131303632393539663935333835323132353636383439613830376134313130623237616265323432376665333661383537616535343731227d2c22736f757263655f7061636b6167652f494e544552464143452e6a736f6e223a7b226279746573223a323236322c22736861323536223a2266376162396430653837666233316264393236333431633236343366613032323834306230343334373331636232646534636235313761663761616462613764227d2c22736f757263655f7061636b6167652f505245504152455f494e505554532e7079223a7b226279746573223a31323137312c22736861323536223a2232346231653961663066646530613531646137643637333865376439663161616261613263383731323739663832303866383165326535343537333165343732227d2c22736f757263655f7061636b6167652f524541444d455f5a482e6d64223a7b226279746573223a343936352c22736861323536223a2235623462336463653434653432363439343638663161356433336330623562336139363365326633383362316334333263313733366537633839646636353035227d2c22736f757263655f7061636b6167652f524541445f434f4c4c45435445442e7079223a7b226279746573223a32363336312c22736861323536223a2237653835313866336538316537303666643232383736633866663938376136396463336438613566313163333335613562356431376235386231616466386164227d2c22736f757263655f7061636b6167652f52454d4f54455f53455155454e43455f5a482e6d64223a7b226279746573223a373233322c22736861323536223a2238313863336232643461653934396333646131363763663566313337356364366266363662333136303735346436613031656263373234613032373630313162227d2c22736f757263655f7061636b6167652f5245534f555243455f434f4e54524143542e6a736f6e223a7b226279746573223a333234302c22736861323536223a2232306135396532623062366361343838653464316136316233656466393431333132323733346439663865353364323736366562653631343231616434366165227d2c22736f757263655f7061636b6167652f5245534f555243455f50524f4f465f5a482e6d64223a7b226279746573223a333738392c22736861323536223a2230663936613265323834393637653537303738356238366664396566616533626335386239623465356465623634346539656134353735306437616461396162227d2c22736f757263655f7061636b6167652f524f4f545f504c414e2e74656d706c6174652e6a736f6e223a7b226279746573223a3739392c22736861323536223a2233616433316661653466383236366332393462323034383836653066306132653334663261623261366631303839343662393766323065636463396263633031227d2c22736f757263655f7061636b6167652f534f555243455f4d414e49464553542e6a736f6e223a7b226279746573223a313835352c22736861323536223a2265636261373033303732656330353664646539303463623737666432303861313065633366666431313166336133306535313633636637353966636238363530227d2c22736f757263655f7061636b6167652f70726f76656e616e63652f5554494c4954595f534f555243452e7a6970223a7b226279746573223a3132333839312c22736861323536223a2236383636333666616465663566353233643264363239306563663061643735346430646632666330376438323231636265646136353230353032653532633562227d7d2c22706173736564223a747275652c2270726f6a6563745f696d706f727473223a302c22726f6f745f657865637574696f6e5f617070726f766564223a66616c73652c22736368656d61223a226f626a6563746976652d636c6f636b2d636f6c61622d696e7374616c6c65642d7631222c22736369656e74696669635f63616c6c73223a302c22736f757263655f6d616e69666573745f736861323536223a2265636261373033303732656330353664646539303463623737666432303861313065633366666431313166336133306535313633636637353966636238363530222c22736f757263655f7a6970223a7b226279746573223a3232383335362c22736861323536223a2263333733653531376632303736306430613234323331616365643865613732373064346635643363356335366631643532396338623438633233663436643265227d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 2327,\n    \"offset\": 0,\n    \"size\": 2327,\n    \"text\": \"{\\\"ast_only\\\":[\\\"COLAB_ENTRY.py\\\",\\\"PREPARE_INPUTS.py\\\",\\\"READ_COLLECTED.py\\\"],\\\"cloud_calls\\\":0,\\\"members\\\":{\\\"CARRIER_SOURCE.zip\\\":{\\\"bytes\\\":228356,\\\"sha256\\\":\\\"c373e517f20760d0a24231aced8ea7270d4f5d3c5c56f1d529c8b48c23f46d2e\\\"},\\\"INSTALL_REQUEST.original.json\\\":{\\\"bytes\\\":304778,\\\"sha256\\\":\\\"0eec47f19a95f17a6cb01f36192d4c8e5a81c071cb36079b00596888b9ecf4f4\\\"},\\\"INSTALL_RESULT.json\\\":{\\\"bytes\\\":2214,\\\"sha256\\\":\\\"fcfd7575d84ebaa1369d9fe3abfd528a61faadbb3867a69bc27504ea1c8ea49c\\\"},\\\"source_package/AUTHOR_SOURCE_REVIEW.md\\\":{\\\"bytes\\\":3558,\\\"sha256\\\":\\\"10d33467ccd82f201ccd88c04639f3d652694b441bcfb55333385acb00205dc3\\\"},\\\"source_package/COLAB_ENTRY.py\\\":{\\\"bytes\\\":36835,\\\"sha256\\\":\\\"f52d257211062959f95385212566849a807a4110b27abe2427fe36a857ae5471\\\"},\\\"source_package/INTERFACE.json\\\":{\\\"bytes\\\":2262,\\\"sha256\\\":\\\"f7ab9d0e87fb31bd926341c2643fa022840b0434731cb2de4cb517af7aadba7d\\\"},\\\"source_package/PREPARE_INPUTS.py\\\":{\\\"bytes\\\":12171,\\\"sha256\\\":\\\"24b1e9af0fde0a51da7d6738e7d9f1aabaa2c871279f8208f81e2e545731e472\\\"},\\\"source_package/README_ZH.md\\\":{\\\"bytes\\\":4965,\\\"sha256\\\":\\\"5b4b3dce44e42649468f1a5d33c0b5b3a963e2f383b1c432c1736e7c89df6505\\\"},\\\"source_package/READ_COLLECTED.py\\\":{\\\"bytes\\\":26361,\\\"sha256\\\":\\\"7e8518f3e81e706fd22876c8ff987a69dc3d8a5f11c335a5b5d17b58b1adf8ad\\\"},\\\"source_package/REMOTE_SEQUENCE_ZH.md\\\":{\\\"bytes\\\":7232,\\\"sha256\\\":\\\"818c3b2d4ae949c3da167cf5f1375cd6bf66b3160754d6a01ebc724a0276011b\\\"},\\\"source_package/RESOURCE_CONTRACT.json\\\":{\\\"bytes\\\":3240,\\\"sha256\\\":\\\"20a59e2b0b6ca488e4d1a61b3edf9413122734d9f8e53d2766ebe61421ad46ae\\\"},\\\"source_package/RESOURCE_PROOF_ZH.md\\\":{\\\"bytes\\\":3789,\\\"sha256\\\":\\\"0f96a2e284967e570785b86fd9efae3bc58b9b4e5deb644e9ea45750d7ada9ab\\\"},\\\"source_package/ROOT_PLAN.template.json\\\":{\\\"bytes\\\":799,\\\"sha256\\\":\\\"3ad31fae4f8266c294b204886e0f0a2e34f2ab2a6f108946b97f20ecdc9bcc01\\\"},\\\"source_package/SOURCE_MANIFEST.json\\\":{\\\"bytes\\\":1855,\\\"sha256\\\":\\\"ecba703072ec056dde904cb77fd208a10ec3ffd111f3a30e5163cf759fcb8650\\\"},\\\"source_package/provenance/UTILITY_SOURCE.zip\\\":{\\\"bytes\\\":123891,\\\"sha256\\\":\\\"686636fadef5f523d2d6290ecf0ad754d0df2fc07d8221cbeda6520502e52c5b\\\"}},\\\"passed\\\":true,\\\"project_imports\\\":0,\\\"root_execution_approved\\\":false,\\\"schema\\\":\\\"objective-clock-colab-installed-v1\\\",\\\"scientific_calls\\\":0,\\\"source_manifest_sha256\\\":\\\"ecba703072ec056dde904cb77fd208a10ec3ffd111f3a30e5163cf759fcb8650\\\",\\\"source_zip\\\":{\\\"bytes\\\":228356,\\\"sha256\\\":\\\"c373e517f20760d0a24231aced8ea7270d4f5d3c5c56f1d529c8b48c23f46d2e\\\"}}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "utility_colab_install_status_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798685323475,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2c9ffee21-13a23-642\",\n  \"launch_nonce\": \"c61f3f4e581a860b28c4c350dfde3020\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 2327,\n      \"stored\": 2327\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_colab_rootplan_write_request": {
+      "host": "rog",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-v1/review_staging/ROOT_PLAN.json",
+      "expected_version": "absent",
+      "data_base64": "ewogICJhY2NvdW50IjogInFpcWlhbiIsCiAgImFwcHJvdmVkIjogdHJ1ZSwKICAiY2Fycmllcl9tYW5pZmVzdF9zaGEyNTYiOiAiZWNiYTcwMzA3MmVjMDU2ZGRlOTA0Y2I3N2ZkMjA4YTEwZWMzZmZkMTExZjNhMzBlNTE2M2NmNzU5ZmNiODY1MCIsCiAgImNhcnJpZXJfc291cmNlX2FyY2hpdmUiOiB7CiAgICAiYnl0ZXMiOiAyMjgzNTYsCiAgICAic2hhMjU2IjogImMzNzNlNTE3ZjIwNzYwZDBhMjQyMzFhY2VkOGVhNzI3MGQ0ZjVkM2M1YzU2ZjFkNTI5YzhiNDhjMjNmNDZkMmUiCiAgfSwKICAiZW50cnkiOiB7CiAgICAiYnl0ZXMiOiAzNjgzNSwKICAgICJzaGEyNTYiOiAiZjUyZDI1NzIxMTA2Mjk1OWY5NTM4NTIxMjU2Njg0OWE4MDdhNDExMGIyN2FiZTI0MjdmZTM2YTg1N2FlNTQ3MSIKICB9LAogICJmbGFncyI6IHsKICAgICJleGFjdF9zb3VyY2VzX2FuZF9pbnB1dHNfcmV2aWV3ZWQiOiB0cnVlLAogICAgImZ1bGxfcHJlc2VydmF0aW9uX2FuZF9yZXNvdXJjZXNfcmV2aWV3ZWQiOiB0cnVlLAogICAgIm1lY2hhbmljYWxfcmVhZGVyX2JpbmRpbmdfYXV0aG9yaXplZCI6IHRydWUsCiAgICAicHJpdmF0ZV9jcHU2MDBfYWNjb3VudF9yZXF1ZXN0X3Jldmlld2VkIjogdHJ1ZQogIH0sCiAgImZ1dHVyZV9hY3R1YWwiOiBudWxsLAogICJwcm9maWxlIjogInByaXZhdGUtbWwtY3B1NjAwLWFzMTZnLWFydDk2bS12MSIsCiAgInByb3ZpZGVyIjogImNvbGFiIiwKICAic2NoZW1hIjogIm9iamVjdGl2ZS1jbG9jay1jb2xhYi1yb290LXBsYW4tdjEiLAogICJ0YXNrIjogIm5kdS1vYmplY3RpdmUtY2xvY2stY29sYWItMjljMjE2MjItdjEiLAogICJ1dGlsaXR5X3NvdXJjZV9hcmNoaXZlIjogewogICAgImJ5dGVzIjogMTIzODkxLAogICAgInNoYTI1NiI6ICI2ODY2MzZmYWRlZjVmNTIzZDJkNjI5MGVjZjBhZDc1NGQwZGYyZmMwN2Q4MjIxY2JlZGE2NTIwNTAyZTUyYzViIgogIH0sCiAgInV0aWxpdHlfc291cmNlX21hbmlmZXN0X3NoYTI1NiI6ICI1N2ZiMzI1NTQ3ODUzZTdmZjllYTU5OTE5MWJiZGY2YzNjNmZjYzU2Y2JiNTRhOTQzOTI4ZWZiYjM0ODFmZmExIgp9Cg=="
+    },
+    "utility_colab_rootplan_write_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"mode\":384,\"sha256\":\"03ed368ca4966829ae544d55cd22051be92d090103900c6c9bf2d5894352a680\",\"size\":1060,\"version\":\"66306:45776290:1060:1798685340672051385:1798685340674051380\",\"written\":1060}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "utility_colab_prepare_normal": {
+      "args": [
+        "-E",
+        "-s",
+        "-S",
+        "-B",
+        "-u",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-v1/source_package/PREPARE_INPUTS.py",
+        "--review-sha256",
+        "03ed368ca4966829ae544d55cd22051be92d090103900c6c9bf2d5894352a680",
+        "--source-manifest-sha256",
+        "ecba703072ec056dde904cb77fd208a10ec3ffd111f3a30e5163cf759fcb8650",
+        "--source-zip-sha256",
+        "c373e517f20760d0a24231aced8ea7270d4f5d3c5c56f1d529c8b48c23f46d2e"
+      ],
+      "cpu_quota_percent": 100,
+      "cwd": "/home/qian-qi",
+      "executable": "/usr/bin/python3",
+      "host": "rog",
+      "idempotency_key": "ndu-objective-clock-colab-29c21622-v1-prepare-inputs",
+      "memory_max_bytes": 536870912,
+      "nice": 15,
+      "timeout_seconds": 120
+    },
+    "utility_colab_prepare_start_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-E\",\n      \"-s\",\n      \"-S\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-v1/source_package/PREPARE_INPUTS.py\",\n      \"--review-sha256\",\n      \"03ed368ca4966829ae544d55cd22051be92d090103900c6c9bf2d5894352a680\",\n      \"--source-manifest-sha256\",\n      \"ecba703072ec056dde904cb77fd208a10ec3ffd111f3a30e5163cf759fcb8650\",\n      \"--source-zip-sha256\",\n      \"c373e517f20760d0a24231aced8ea7270d4f5d3c5c56f1d529c8b48c23f46d2e\"\n    ],\n    \"created_unix_ms\": 1798685347038,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2ca004cde-13a23-64b\",\n    \"idempotency_key\": \"ndu-objective-clock-colab-29c21622-v1-prepare-inputs\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2ca004cde-13a23-64b\",\n    \"request_digest\": \"b6b37db3e684e245bb8eaee705de6352583a6d29c5ff71be4adae77f97326ec1\",\n    \"request_fingerprint\": 13165004347354178117,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2ca004cde-13a23-64b\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2ca004cde-13a23-64b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "utility_colab_prepare_read_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2ca004cde-13a23-64b\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22706173736564223a20747275652c2022726573756c74223a207b226279746573223a20363739322c2022736861323536223a202266646439656339623266653262343530613263366561366333366338386665666262306464343835363634366366666237396265666530333130653666323132227d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 122,\n    \"offset\": 0,\n    \"size\": 122,\n    \"text\": \"{\\\"passed\\\": true, \\\"result\\\": {\\\"bytes\\\": 6792, \\\"sha256\\\": \\\"fdd9ec9b2fe2b450a2c6ea6c36c88fefbb0dd4856646cffb79befe0310e6f212\\\"}}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_colab_prepare_status_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798685347734,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2ca004cde-13a23-64b\",\n  \"launch_nonce\": \"e1dd111653e3dc2d0a00f2e50711559b\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 122,\n      \"stored\": 122\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_colab_plan_normal": {
+      "args": [
+        "plan",
+        "--request-id",
+        "ndu-objective-clock-colab-29c21622-v1",
+        "--source",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-v1/source_package/COLAB_ENTRY.py",
+        "--provider",
+        "colab",
+        "--account",
+        "qiqian",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "600",
+        "--colab-resource-profile",
+        "private-ml-cpu600-as16g-art96m-v1",
+        "--colab-private-inputs-cpu600-v1",
+        "--private-input-manifest",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-v1/prepared_inputs/PRIVATE_INPUT_MANIFEST.json",
+        "--artifact",
+        "UTILITY.part00",
+        "--artifact",
+        "UTILITY.part01",
+        "--artifact",
+        "UTILITY.part02",
+        "--artifact",
+        "UTILITY.part03",
+        "--artifact",
+        "UTILITY.part04",
+        "--artifact",
+        "UTILITY.part05",
+        "--artifact",
+        "UTILITY.part06",
+        "--artifact",
+        "UTILITY.part07",
+        "--artifact",
+        "UTILITY.part08",
+        "--artifact",
+        "UTILITY.part09",
+        "--artifact",
+        "UTILITY.part10",
+        "--artifact",
+        "UTILITY.part11",
+        "--artifact",
+        "UTILITY.manifest.json",
+        "--artifact",
+        "UTILITY.STATE.json"
+      ],
+      "cpu_quota_percent": 100,
+      "cwd": "/home/qian-qi",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "host": "rog",
+      "idempotency_key": "ndu-objective-clock-colab-29c21622-v1-plan",
+      "memory_max_bytes": 1073741824,
+      "nice": 15,
+      "timeout_seconds": 240
+    },
+    "utility_colab_plan_start_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"plan\",\n      \"--request-id\",\n      \"ndu-objective-clock-colab-29c21622-v1\",\n      \"--source\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-v1/source_package/COLAB_ENTRY.py\",\n      \"--provider\",\n      \"colab\",\n      \"--account\",\n      \"qiqian\",\n      \"--accelerator\",\n      \"cpu\",\n      \"--timeout\",\n      \"600\",\n      \"--colab-resource-profile\",\n      \"private-ml-cpu600-as16g-art96m-v1\",\n      \"--colab-private-inputs-cpu600-v1\",\n      \"--private-input-manifest\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-v1/prepared_inputs/PRIVATE_INPUT_MANIFEST.json\",\n      \"--artifact\",\n      \"UTILITY.part00\",\n      \"--artifact\",\n      \"UTILITY.part01\",\n      \"--artifact\",\n      \"UTILITY.part02\",\n      \"--artifact\",\n      \"UTILITY.part03\",\n      \"--artifact\",\n      \"UTILITY.part04\",\n      \"--artifact\",\n      \"UTILITY.part05\",\n      \"--artifact\",\n      \"UTILITY.part06\",\n      \"--artifact\",\n      \"UTILITY.part07\",\n      \"--artifact\",\n      \"UTILITY.part08\",\n      \"--artifact\",\n      \"UTILITY.part09\",\n      \"--artifact\",\n      \"UTILITY.part10\",\n      \"--artifact\",\n      \"UTILITY.part11\",\n      \"--artifact\",\n      \"UTILITY.manifest.json\",\n      \"--artifact\",\n      \"UTILITY.STATE.json\"\n    ],\n    \"created_unix_ms\": 1798685389837,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2ca00f40d-13a23-659\",\n    \"idempotency_key\": \"ndu-objective-clock-colab-29c21622-v1-plan\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2ca00f40d-13a23-659\",\n    \"request_digest\": \"9e343856377213a89f8ebfcaf24de5c774d2ab07f45c5914ffdac78f72d1e151\",\n    \"request_fingerprint\": 11399798499730133928,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2ca00f40d-13a23-659\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2ca00f40d-13a23-659\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "utility_colab_plan_status2_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798685405123,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 2,\n  \"job_id\": \"1a2ca00f40d-13a23-659\",\n  \"launch_nonce\": \"fe5a483a9290a07ac700f872375b02ee\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 993,\n      \"stored\": 993\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "utility_colab_plan_read2_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2ca00f40d-13a23-659\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226572726f72223a7b22636f6465223a224e4f5f52454144595f4143434f554e54222c2264657461696c73223a7b226576616c756174696f6e223a7b226175746f6d617469635f6163636f756e745f726f746174696f6e223a66616c73652c2263616e64696461746573223a5b7b226163636f756e74223a2271697169616e222c226163636f756e745f6964656e746974795f736861323536223a2261643831326466386365306531353634613433643563653931636237323235353362663038306234393334653834346365636262376435613061646665663031222c226163746976655f72756e74696d655f636f756e74223a312c22616c6c6f636174696f6e5f626c6f636b657273223a5b5d2c2261757468656e74696361746564223a747275652c22626c6f636b657273223a5b224558495354494e475f52554e54494d455f52455155495245535f4558504c494349545f42494e44494e47225d2c2263617061636974795f6f62736572766174696f6e223a7b22616c6c6f636174696f6e5f67756172616e746565223a66616c73652c2261746f6d69635f736e617073686f74223a66616c73652c226c6973745f636f756e74223a312c22726561736f6e223a2254574f5f524541444f5554535f4147524545222c227265706f727465645f636f756e74223a312c22736368656d61223a2268657074612e696e76656e746f72792e63617061636974792e7631222c22737461747573223a22636f6e73697374656e74227d2c22636f6d706c657465645f6174223a22323032362d31322d33315430323a35303a30352e3037373730332b30303a3030222c226f627365727665645f6174223a22323032362d31322d33315430323a34393a35302e3534363435392b30303a3030222c2270726f66696c655f62696e64696e675f7265616479223a747275652c2270726f7669646572223a22636f6c6162222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075222c22656c69676962696c6974795f65766964656e6365223a227075626c69635f72756e74696d655f73706563735f656c696769626c655f74727565222c22656c696769626c65223a747275657d7d5d2c22656c61707365645f7365636f6e6473223a31342e3533322c226f627365727665645f6174223a22323032362d31322d33315430323a35303a30352e3037383133342b30303a3030222c2271756f74615f69735f616c6c6f636174696f6e5f67756172616e746565223a66616c73652c22736368656d61223a2268657074612d636f6d707574652d6576616c756174696f6e2d7631227d7d7d2c226f6b223a66616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 993,\n    \"offset\": 0,\n    \"size\": 993,\n    \"text\": \"{\\\"error\\\":{\\\"code\\\":\\\"NO_READY_ACCOUNT\\\",\\\"details\\\":{\\\"evaluation\\\":{\\\"automatic_account_rotation\\\":false,\\\"candidates\\\":[{\\\"account\\\":\\\"qiqian\\\",\\\"account_identity_sha256\\\":\\\"ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01\\\",\\\"active_runtime_count\\\":1,\\\"allocation_blockers\\\":[],\\\"authenticated\\\":true,\\\"blockers\\\":[\\\"EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING\\\"],\\\"capacity_observation\\\":{\\\"allocation_guarantee\\\":false,\\\"atomic_snapshot\\\":false,\\\"list_count\\\":1,\\\"reason\\\":\\\"TWO_READOUTS_AGREE\\\",\\\"reported_count\\\":1,\\\"schema\\\":\\\"hepta.inventory.capacity.v1\\\",\\\"status\\\":\\\"consistent\\\"},\\\"completed_at\\\":\\\"2026-12-31T02:50:05.077703+00:00\\\",\\\"observed_at\\\":\\\"2026-12-31T02:49:50.546459+00:00\\\",\\\"profile_binding_ready\\\":true,\\\"provider\\\":\\\"colab\\\",\\\"ready\\\":false,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\",\\\"eligibility_evidence\\\":\\\"public_runtime_specs_eligible_true\\\",\\\"eligible\\\":true}}],\\\"elapsed_seconds\\\":14.532,\\\"observed_at\\\":\\\"2026-12-31T02:50:05.078134+00:00\\\",\\\"quota_is_allocation_guarantee\\\":false,\\\"schema\\\":\\\"hepta-compute-evaluation-v1\\\"}}},\\\"ok\\\":false}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "cloud_after_plan_capacity_normal": {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "evaluate",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "600",
+        "--json"
+      ],
+      "cwd": "/home/qian-qi",
+      "idempotency_key": "ndu-29c216-cloud-capacity-after-plan-v1",
+      "timeout_seconds": 240,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 1073741824,
+      "nice": 15
+    },
+    "cloud_after_plan_capacity_start_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"evaluate\",\n      \"--accelerator\",\n      \"cpu\",\n      \"--timeout\",\n      \"600\",\n      \"--json\"\n    ],\n    \"created_unix_ms\": 1798685495322,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2ca02901a-13a23-68c\",\n    \"idempotency_key\": \"ndu-29c216-cloud-capacity-after-plan-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2ca02901a-13a23-68c\",\n    \"request_digest\": \"9edd055e80fb7c905f35f4aae59e3da7ad2a7468c5a7ff670264dbe109ec7cb5\",\n    \"request_fingerprint\": 11447311731294698640,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2ca02901a-13a23-68c\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2ca02901a-13a23-68c\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "cloud_after_plan_capacity_read_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2ca02901a-13a23-68c\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226f6b223a747275652c22726573756c74223a7b226175746f6d617469635f6163636f756e745f726f746174696f6e223a66616c73652c2263616e64696461746573223a5b7b226163636f756e74223a2271697169616e222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22485454505f4552524f52225d2c22636f6d706c657465645f6174223a22323032362d31322d33315430323a35313a33392e3934393639332b30303a3030222c226661696c7572655f646961676e6f73746963223a7b226170695f6572726f725f636f6465223a3430312c226170695f6572726f725f737461747573223a22554e41555448454e54494341544544222c22687474705f737461747573223a3430312c2272656d6f74655f6566666563745f756e6b6e6f776e223a747275652c227270635f616374696f6e223a2272656672657368227d2c226f627365727665645f6174223a22323032362d31322d33315430323a35313a33362e3036383936372b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d2c7b226163636f756e74223a2273756e666f222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22485454505f4552524f52225d2c22636f6d706c657465645f6174223a22323032362d31322d33315430323a35313a33392e3830343235382b30303a3030222c226661696c7572655f646961676e6f73746963223a7b226170695f6572726f725f636f6465223a3430312c226170695f6572726f725f737461747573223a22554e41555448454e54494341544544222c22687474705f737461747573223a3430312c2272656d6f74655f6566666563745f756e6b6e6f776e223a747275652c227270635f616374696f6e223a2272656672657368227d2c226f627365727665645f6174223a22323032362d31322d33315430323a35313a33362e3036393533382b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d2c7b226163636f756e74223a22746f6d6173222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22485454505f4552524f52225d2c22636f6d706c657465645f6174223a22323032362d31322d33315430323a35313a33392e3733313335322b30303a3030222c226661696c7572655f646961676e6f73746963223a7b226170695f6572726f725f636f6465223a3430312c226170695f6572726f725f737461747573223a22554e41555448454e54494341544544222c22687474705f737461747573223a3430312c2272656d6f74655f6566666563745f756e6b6e6f776e223a747275652c227270635f616374696f6e223a2272656672657368227d2c226f627365727665645f6174223a22323032362d31322d33315430323a35313a33362e3037303834322b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d2c7b226163636f756e74223a2271697169616e222c226163636f756e745f6964656e746974795f736861323536223a2261643831326466386365306531353634613433643563653931636237323235353362663038306234393334653834346365636262376435613061646665663031222c226163746976655f72756e74696d655f636f756e74223a312c22616c6c6f636174696f6e5f626c6f636b657273223a5b5d2c2261757468656e74696361746564223a747275652c22626c6f636b657273223a5b224558495354494e475f52554e54494d455f52455155495245535f4558504c494349545f42494e44494e47225d2c2263617061636974795f6f62736572766174696f6e223a7b22616c6c6f636174696f6e5f67756172616e746565223a66616c73652c2261746f6d69635f736e617073686f74223a66616c73652c226c6973745f636f756e74223a312c22726561736f6e223a2254574f5f524541444f5554535f4147524545222c227265706f727465645f636f756e74223a312c22736368656d61223a2268657074612e696e76656e746f72792e63617061636974792e7631222c22737461747573223a22636f6e73697374656e74227d2c22636f6d706c657465645f6174223a22323032362d31322d33315430323a35313a35332e3839313338372b30303a3030222c226f627365727665645f6174223a22323032362d31322d33315430323a35313a33362e3037313739382b30303a3030222c2270726f66696c655f62696e64696e675f7265616479223a747275652c2270726f7669646572223a22636f6c6162222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075222c22656c69676962696c6974795f65766964656e6365223a227075626c69635f72756e74696d655f73706563735f656c696769626c655f74727565222c22656c696769626c65223a747275657d7d2c7b226163636f756e74223a2273756e666f222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b224143434f554e545f4f525f524551554553545f42555359225d2c22636f6d706c657465645f6174223a22323032362d31322d33315430323a35313a33362e3037323836382b30303a3030222c226f627365727665645f6174223a22323032362d31322d33315430323a35313a33362e3037323434382b30303a3030222c2270726f7669646572223a22636f6c6162222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d2c7b226163636f756e74223a22746f6d6173222c226163636f756e745f6964656e746974795f736861323536223a2262373939323564363435376262633439333863353961666437333665386464343462343239353530303666346466613861393734663937346632663435636330222c226163746976655f72756e74696d655f636f756e74223a302c22616c6c6f636174696f6e5f626c6f636b657273223a5b5d2c2261757468656e74696361746564223a747275652c22626c6f636b657273223a5b5d2c2263617061636974795f6f62736572766174696f6e223a7b22616c6c6f636174696f6e5f67756172616e746565223a66616c73652c2261746f6d69635f736e617073686f74223a66616c73652c226c6973745f636f756e74223a302c22726561736f6e223a2254574f5f524541444f5554535f4147524545222c227265706f727465645f636f756e74223a302c22736368656d61223a2268657074612e696e76656e746f72792e63617061636974792e7631222c22737461747573223a22636f6e73697374656e74227d2c22636f6d706c657465645f6174223a22323032362d31322d33315430323a35313a35352e3130313631392b30303a3030222c226f627365727665645f6174223a22323032362d31322d33315430323a35313a33362e3037323838322b30303a3030222c2270726f66696c655f62696e64696e675f7265616479223a747275652c2270726f7669646572223a22636f6c6162222c227265616479223a747275652c227265736f75726365223a7b22616363656c657261746f72223a22637075222c22656c69676962696c6974795f65766964656e6365223a227075626c69635f72756e74696d655f73706563735f656c696769626c655f74727565222c22656c696769626c65223a747275657d7d5d2c22656c61707365645f7365636f6e6473223a31392e3033352c226f627365727665645f6174223a22323032362d31322d33315430323a35313a35352e3130323836342b30303a3030222c2271756f74615f69735f616c6c6f636174696f6e5f67756172616e746565223a66616c73652c22736368656d61223a2268657074612d636f6d707574652d6576616c756174696f6e2d7631227d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 3012,\n    \"offset\": 0,\n    \"size\": 3012,\n    \"text\": \"{\\\"ok\\\":true,\\\"result\\\":{\\\"automatic_account_rotation\\\":false,\\\"candidates\\\":[{\\\"account\\\":\\\"qiqian\\\",\\\"authenticated\\\":false,\\\"blockers\\\":[\\\"HTTP_ERROR\\\"],\\\"completed_at\\\":\\\"2026-12-31T02:51:39.949693+00:00\\\",\\\"failure_diagnostic\\\":{\\\"api_error_code\\\":401,\\\"api_error_status\\\":\\\"UNAUTHENTICATED\\\",\\\"http_status\\\":401,\\\"remote_effect_unknown\\\":true,\\\"rpc_action\\\":\\\"refresh\\\"},\\\"observed_at\\\":\\\"2026-12-31T02:51:36.068967+00:00\\\",\\\"provider\\\":\\\"kaggle\\\",\\\"ready\\\":false,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\"}},{\\\"account\\\":\\\"sunfo\\\",\\\"authenticated\\\":false,\\\"blockers\\\":[\\\"HTTP_ERROR\\\"],\\\"completed_at\\\":\\\"2026-12-31T02:51:39.804258+00:00\\\",\\\"failure_diagnostic\\\":{\\\"api_error_code\\\":401,\\\"api_error_status\\\":\\\"UNAUTHENTICATED\\\",\\\"http_status\\\":401,\\\"remote_effect_unknown\\\":true,\\\"rpc_action\\\":\\\"refresh\\\"},\\\"observed_at\\\":\\\"2026-12-31T02:51:36.069538+00:00\\\",\\\"provider\\\":\\\"kaggle\\\",\\\"ready\\\":false,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\"}},{\\\"account\\\":\\\"tomas\\\",\\\"authenticated\\\":false,\\\"blockers\\\":[\\\"HTTP_ERROR\\\"],\\\"completed_at\\\":\\\"2026-12-31T02:51:39.731352+00:00\\\",\\\"failure_diagnostic\\\":{\\\"api_error_code\\\":401,\\\"api_error_status\\\":\\\"UNAUTHENTICATED\\\",\\\"http_status\\\":401,\\\"remote_effect_unknown\\\":true,\\\"rpc_action\\\":\\\"refresh\\\"},\\\"observed_at\\\":\\\"2026-12-31T02:51:36.070842+00:00\\\",\\\"provider\\\":\\\"kaggle\\\",\\\"ready\\\":false,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\"}},{\\\"account\\\":\\\"qiqian\\\",\\\"account_identity_sha256\\\":\\\"ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01\\\",\\\"active_runtime_count\\\":1,\\\"allocation_blockers\\\":[],\\\"authenticated\\\":true,\\\"blockers\\\":[\\\"EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING\\\"],\\\"capacity_observation\\\":{\\\"allocation_guarantee\\\":false,\\\"atomic_snapshot\\\":false,\\\"list_count\\\":1,\\\"reason\\\":\\\"TWO_READOUTS_AGREE\\\",\\\"reported_count\\\":1,\\\"schema\\\":\\\"hepta.inventory.capacity.v1\\\",\\\"status\\\":\\\"consistent\\\"},\\\"completed_at\\\":\\\"2026-12-31T02:51:53.891387+00:00\\\",\\\"observed_at\\\":\\\"2026-12-31T02:51:36.071798+00:00\\\",\\\"profile_binding_ready\\\":true,\\\"provider\\\":\\\"colab\\\",\\\"ready\\\":false,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\",\\\"eligibility_evidence\\\":\\\"public_runtime_specs_eligible_true\\\",\\\"eligible\\\":true}},{\\\"account\\\":\\\"sunfo\\\",\\\"authenticated\\\":false,\\\"blockers\\\":[\\\"ACCOUNT_OR_REQUEST_BUSY\\\"],\\\"completed_at\\\":\\\"2026-12-31T02:51:36.072868+00:00\\\",\\\"observed_at\\\":\\\"2026-12-31T02:51:36.072448+00:00\\\",\\\"provider\\\":\\\"colab\\\",\\\"ready\\\":false,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\"}},{\\\"account\\\":\\\"tomas\\\",\\\"account_identity_sha256\\\":\\\"b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0\\\",\\\"active_runtime_count\\\":0,\\\"allocation_blockers\\\":[],\\\"authenticated\\\":true,\\\"blockers\\\":[],\\\"capacity_observation\\\":{\\\"allocation_guarantee\\\":false,\\\"atomic_snapshot\\\":false,\\\"list_count\\\":0,\\\"reason\\\":\\\"TWO_READOUTS_AGREE\\\",\\\"reported_count\\\":0,\\\"schema\\\":\\\"hepta.inventory.capacity.v1\\\",\\\"status\\\":\\\"consistent\\\"},\\\"completed_at\\\":\\\"2026-12-31T02:51:55.101619+00:00\\\",\\\"observed_at\\\":\\\"2026-12-31T02:51:36.072882+00:00\\\",\\\"profile_binding_ready\\\":true,\\\"provider\\\":\\\"colab\\\",\\\"ready\\\":true,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\",\\\"eligibility_evidence\\\":\\\"public_runtime_specs_eligible_true\\\",\\\"eligible\\\":true}}],\\\"elapsed_seconds\\\":19.035,\\\"observed_at\\\":\\\"2026-12-31T02:51:55.102864+00:00\\\",\\\"quota_is_allocation_guarantee\\\":false,\\\"schema\\\":\\\"hepta-compute-evaluation-v1\\\"}}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "utility_tomas_install_start_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-E\",\n      \"-s\",\n      \"-S\",\n      \"-B\",\n      \"-u\",\n      \"-c\",\n      \"\\\"\\\"\\\"Create-only metadata installation of the utility Colab carrier; no imports.\\\"\\\"\\\"\\nimport ast\\nimport base64\\nimport hashlib\\nimport io\\nimport json\\nimport os\\nfrom pathlib import Path\\nimport resource\\nimport signal\\nimport stat\\nimport sys\\nimport time\\nimport zipfile\\n\\nROOT = Path(\\\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-tomas-v1\\\")\\n\\n\\ndef require(ok, message):\\n    if ok is not True:\\n        raise ValueError(message)\\n\\n\\ndef parse(raw):\\n    def pairs(items):\\n        d = {}\\n        for k, v in items:\\n            require(k not in d, \\\"Duplicate key\\\"); d[k] = v\\n        return d\\n    def reject(_):\\n        raise ValueError(\\\"Floating/nonfinite metadata\\\")\\n    return json.loads(raw, object_pairs_hook=pairs, parse_float=reject, parse_constant=reject)\\n\\n\\ndef encoded(v):\\n    return (json.dumps(v, sort_keys=True, separators=(\\\",\\\", \\\":\\\"), allow_nan=False) + \\\"\\\\n\\\").encode()\\n\\n\\ndef pin(b):\\n    return {\\\"bytes\\\": len(b), \\\"sha256\\\": hashlib.sha256(b).hexdigest()}\\n\\n\\ndef sync(p):\\n    fd = os.open(p, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)\\n    try:\\n        os.fsync(fd)\\n    finally:\\n        os.close(fd)\\n\\n\\ndef main():\\n    started = time.monotonic_ns()\\n    absolute = started + 90 * 10**9\\n    state = [absolute]\\n    sigs = {signal.SIGALRM, signal.SIGXCPU, signal.SIGXFSZ}\\n    def hard(_s, _f):\\n        os._exit(124)\\n    def close():\\n        old = signal.pthread_sigmask(signal.SIG_BLOCK, sigs)\\n        try:\\n            state[0] = min(state[0], absolute, time.monotonic_ns() + 30 * 10**9)\\n            for s in sigs:\\n                signal.signal(s, hard)\\n            left = state[0] - time.monotonic_ns()\\n            if left <= 0:\\n                hard(None, None)\\n            signal.setitimer(signal.ITIMER_REAL, left / 10**9)\\n        finally:\\n            signal.pthread_sigmask(signal.SIG_SETMASK, old)\\n    def alarm(s, f):\\n        close()\\n        raise TimeoutError(\\\"Source installation deadline\\\")\\n    for s in sigs:\\n        signal.signal(s, alarm)\\n    left = started + 60 * 10**9 - time.monotonic_ns()\\n    if left <= 0:\\n        alarm(None, None)\\n    signal.setitimer(signal.ITIMER_REAL, left / 10**9)\\n    resource.setrlimit(resource.RLIMIT_CPU, (30, 45))\\n    resource.setrlimit(resource.RLIMIT_AS, (256 << 20,) * 2)\\n    resource.setrlimit(resource.RLIMIT_FSIZE, (4 << 20,) * 2)\\n    resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))\\n    os.umask(0o077)\\n    made, complete, directories = False, {}, set()\\n    budget = (0, frozenset())\\n    def mkdir(p):\\n        if p in directories:\\n            return\\n        require(p == ROOT or ROOT in p.parents, \\\"Owned directory\\\")\\n        if p != ROOT:\\n            mkdir(p.parent)\\n        p.mkdir(mode=0o700)\\n        sync(p.parent)\\n        directories.add(p)\\n    def write(p, raw):\\n        nonlocal budget\\n        require(len(raw) <= 512 << 10 and budget[0] + len(raw) <= 2 << 20\\n                and p not in budget[1] and len(budget[1]) < 72, \\\"Nonrefundable installation cap\\\")\\n        budget = (budget[0] + len(raw), budget[1] | {p})\\n        mkdir(p.parent)\\n        fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)\\n        try:\\n            view = memoryview(raw)\\n            while view:\\n                done = os.write(fd, view); require(done > 0, \\\"Whole source write\\\"); view = view[done:]\\n            os.fsync(fd)\\n        finally:\\n            os.close(fd)\\n        sync(p.parent)\\n        require(p.read_bytes() == raw and p.stat().st_nlink == 1 and stat.S_ISREG(p.stat().st_mode),\\n                \\\"Complete source readback\\\")\\n        complete[str(p.relative_to(ROOT))] = pin(raw)\\n    try:\\n        request_raw = sys.stdin.buffer.read((1 << 20) + 1)\\n        require(len(request_raw) <= 1 << 20, \\\"Bounded installer stdin\\\")\\n        request = parse(request_raw)\\n        require(set(request) == {\\\"schema\\\", \\\"source_zip_bytes\\\", \\\"source_zip_sha256\\\",\\n                               \\\"source_manifest_sha256\\\", \\\"source_zip_base64\\\"}\\n                and request[\\\"schema\\\"] == \\\"objective-clock-colab-source-install-v1\\\"\\n                and type(request[\\\"source_zip_bytes\\\"]) is int, \\\"Exact install packet\\\")\\n        raw = base64.b64decode(request[\\\"source_zip_base64\\\"], validate=True)\\n        require(pin(raw) == {\\\"bytes\\\": request[\\\"source_zip_bytes\\\"], \\\"sha256\\\": request[\\\"source_zip_sha256\\\"]}\\n                and len(raw) <= 512 << 10, \\\"Exact source ZIP\\\")\\n        with zipfile.ZipFile(io.BytesIO(raw)) as z:\\n            infos = z.infolist()\\n            require(len(infos) <= 64 and len(infos) == len({i.filename for i in infos})\\n                    and not z.comment and sum(i.file_size for i in infos) <= 1 << 20, \\\"Whole source closure\\\")\\n            bodies = {}\\n            for item in infos:\\n                n = item.filename\\n                require(n and not n.startswith(\\\"/\\\") and \\\"\\\\\\\\\\\" not in n and len(n.encode()) <= 512\\n                        and all(x not in (\\\"\\\", \\\".\\\", \\\"..\\\") for x in n.split(\\\"/\\\")) and len(n.split(\\\"/\\\")) <= 5\\n                        and not item.is_dir() and item.compress_type == zipfile.ZIP_STORED\\n                        and not item.flag_bits & 1 and stat.S_ISREG(item.external_attr >> 16)\\n                        and not item.extra and item.file_size <= 256 << 10, \\\"Source member type/path/cap\\\")\\n                bodies[n] = z.read(item)\\n        mfraw = bodies[\\\"SOURCE_MANIFEST.json\\\"]\\n        require(pin(mfraw)[\\\"sha256\\\"] == request[\\\"source_manifest_sha256\\\"], \\\"Frozen source manifest\\\")\\n        mf = parse(mfraw)\\n        require(set(bodies) == set(mf[\\\"files\\\"]) | {\\\"SOURCE_MANIFEST.json\\\"}, \\\"Manifest members exactly\\\")\\n        ast_names = []\\n        for n, p in mf[\\\"files\\\"].items():\\n            require(pin(bodies[n]) == p, \\\"Source member full hash\\\")\\n            if n.endswith(\\\".py\\\"):\\n                ast.parse(bodies[n], filename=n)\\n                ast_names.append(n)\\n        require(ROOT.parent == ROOT.parent.resolve() and ROOT.parent.is_dir()\\n                and ROOT.parent.stat().st_uid == os.geteuid() and not ROOT.parent.stat().st_mode & 0o022,\\n                \\\"Current task parent identity\\\")\\n        mkdir(ROOT); made = True\\n        write(ROOT / \\\"INSTALL_REQUEST.original.json\\\", request_raw)\\n        write(ROOT / \\\"CARRIER_SOURCE.zip\\\", raw)\\n        for n, b in sorted(bodies.items()):\\n            write(ROOT / \\\"source_package\\\" / n, b)\\n        mkdir(ROOT / \\\"review_staging\\\")\\n        require({p.relative_to(ROOT / \\\"source_package\\\").as_posix() for p in\\n                 (ROOT / \\\"source_package\\\").rglob(\\\"*\\\") if p.is_file()} == set(bodies), \\\"Installed whole namespace\\\")\\n        for n, b in bodies.items():\\n            p = ROOT / \\\"source_package\\\" / n\\n            require(not p.is_symlink() and p.stat().st_uid == os.geteuid()\\n                    and stat.S_IMODE(p.stat().st_mode) == 0o600 and p.stat().st_nlink == 1\\n                    and p.read_bytes() == b, \\\"Final full installed byte/mode/link closure\\\")\\n        close()\\n        result = {\\\"schema\\\": \\\"objective-clock-colab-installed-v1\\\", \\\"passed\\\": True,\\n                  \\\"source_manifest_sha256\\\": request[\\\"source_manifest_sha256\\\"], \\\"source_zip\\\": pin(raw),\\n                  \\\"members\\\": complete, \\\"ast_only\\\": ast_names, \\\"project_imports\\\": 0, \\\"scientific_calls\\\": 0,\\n                  \\\"cloud_calls\\\": 0, \\\"root_execution_approved\\\": False}\\n        write(ROOT / \\\"INSTALL_RESULT.json\\\", encoded(result))\\n        print(encoded(result).decode(), end=\\\"\\\", flush=True)\\n        return 0\\n    except BaseException as exc:\\n        close()\\n        if made:\\n            write(ROOT / \\\"INSTALL_FAILURE_PREFIX.json\\\", encoded(\\n                {\\\"passed\\\": False, \\\"error_type\\\": type(exc).__name__, \\\"message\\\": str(exc)[:4000],\\n                 \\\"completed\\\": complete, \\\"reserved_bytes\\\": budget[0], \\\"scientific_calls\\\": 0}))\\n        raise\\n\\n\\nif __name__ == \\\"__main__\\\":\\n    raise SystemExit(main())\\n\\n\"\n    ],\n    \"created_unix_ms\": 1798685622405,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2ca048085-13a23-6be\",\n    \"idempotency_key\": \"ndu-objective-clock-colab-29c21622-tomas-v1-source-install\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2ca048085-13a23-6be\",\n    \"request_digest\": \"f65e7b7ad035beff2ca6160fa383b8d9b1648cd64a4bf7d2ca161ed1518e619d\",\n    \"request_fingerprint\": 17752762548550483711,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2ca048085-13a23-6be\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2ca048085-13a23-6be\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "utility_tomas_install_status_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798685623068,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2ca048085-13a23-6be\",\n  \"launch_nonce\": \"6a2658f4c4b3dd234b3a57effe749674\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 2459,\n      \"stored\": 2459\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_tomas_install_read_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2ca048085-13a23-6be\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226173745f6f6e6c79223a5b22434f4c41425f454e5452592e7079222c22505245504152455f494e505554532e7079222c22524541445f434f4c4c45435445442e7079225d2c22636c6f75645f63616c6c73223a302c226d656d62657273223a7b22434152524945525f534f555243452e7a6970223a7b226279746573223a3233303030362c22736861323536223a2238303933396437363763333630373732356161346431656233326364646638626661333661303934643533643934616333306435363962663163373566656161227d2c22494e5354414c4c5f524551554553542e6f726967696e616c2e6a736f6e223a7b226279746573223a3330363937382c22736861323536223a2234653162313031646431373239383766613631613438373935323437303232333666356438653931643665376562633536333266366631353766383435366339227d2c22494e5354414c4c5f524553554c542e6a736f6e223a7b226279746573223a323334362c22736861323536223a2265613432653436356235346566656137613633333338393634356131393164656362353339316634326636326333333736343166613739366430306166376431227d2c22736f757263655f7061636b6167652f415554484f525f534f555243455f5245564945572e6d64223a7b226279746573223a333535372c22736861323536223a2234656130323839363138663561376364653233623266663533343735613363643133663635313538653436333139613632373634666462386533396237653134227d2c22736f757263655f7061636b6167652f434f4c41425f454e5452592e7079223a7b226279746573223a33363834302c22736861323536223a2238633061376165656232323266333633653264343335363535613339373163303438373338343032616262326536646365313365393964393730353562636166227d2c22736f757263655f7061636b6167652f494e544552464143452e6a736f6e223a7b226279746573223a323236382c22736861323536223a2231333065623830346463313331636431663133363834356362356534643966336632333664333664366436373531343334313763333131343961666636306237227d2c22736f757263655f7061636b6167652f505245504152455f494e505554532e7079223a7b226279746573223a31323137362c22736861323536223a2266383265636331333033643265306261633539393362373636316338656533396333633439626632626562393230356539616463643737366333386437376632227d2c22736f757263655f7061636b6167652f524541444d455f5a482e6d64223a7b226279746573223a343936342c22736861323536223a2235363030633831376664636139393637616338306161363730333838363433356261323338663735316331613362666631643362386161353963356635623830227d2c22736f757263655f7061636b6167652f524541445f434f4c4c45435445442e7079223a7b226279746573223a32363336342c22736861323536223a2263333963303863653437666634633139663630636239643335623331396166326562343732626233336461663839393530333932396136343564623637356537227d2c22736f757263655f7061636b6167652f52454d4f54455f53455155454e43455f5a482e6d64223a7b226279746573223a373237322c22736861323536223a2232343736656532353161616235633364366535323466633462363030613537623433313939653134636131316132386262306138323231616132383735323936227d2c22736f757263655f7061636b6167652f5245534f555243455f434f4e54524143542e6a736f6e223a7b226279746573223a333234362c22736861323536223a2262353766363463323137353264343232623237666263326361656362636634643662326137656632633830366365383235326461333065353437346535313665227d2c22736f757263655f7061636b6167652f5245534f555243455f50524f4f465f5a482e6d64223a7b226279746573223a333738392c22736861323536223a2230663936613265323834393637653537303738356238366664396566616533626335386239623465356465623634346539656134353735306437616461396162227d2c22736f757263655f7061636b6167652f524f4f545f504c414e2e74656d706c6174652e6a736f6e223a7b226279746573223a3830342c22736861323536223a2237626134333635656132373865616463323333633534653836623030316636383365376330313932393261333330333035666437333565376564346261626163227d2c22736f757263655f7061636b6167652f5343484544554c494e475f4348414e47455f5a482e6d64223a7b226279746573223a313230332c22736861323536223a2238663766623830646434316666353665363136643537663933653166333133663330376135643861663830356364396338363065306431363837623335613861227d2c22736f757263655f7061636b6167652f534f555243455f4d414e49464553542e6a736f6e223a7b226279746573223a323131322c22736861323536223a2263363563633638386335316633336234623233353362343039666230633561323464643931623035616335656365373539333632386336383330626333383565227d2c22736f757263655f7061636b6167652f70726f76656e616e63652f5554494c4954595f534f555243452e7a6970223a7b226279746573223a3132333839312c22736861323536223a2236383636333666616465663566353233643264363239306563663061643735346430646632666330376438323231636265646136353230353032653532633562227d7d2c22706173736564223a747275652c2270726f6a6563745f696d706f727473223a302c22726f6f745f657865637574696f6e5f617070726f766564223a66616c73652c22736368656d61223a226f626a6563746976652d636c6f636b2d636f6c61622d696e7374616c6c65642d7631222c22736369656e74696669635f63616c6c73223a302c22736f757263655f6d616e69666573745f736861323536223a2263363563633638386335316633336234623233353362343039666230633561323464643931623035616335656365373539333632386336383330626333383565222c22736f757263655f7a6970223a7b226279746573223a3233303030362c22736861323536223a2238303933396437363763333630373732356161346431656233326364646638626661333661303934643533643934616333306435363962663163373566656161227d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 2459,\n    \"offset\": 0,\n    \"size\": 2459,\n    \"text\": \"{\\\"ast_only\\\":[\\\"COLAB_ENTRY.py\\\",\\\"PREPARE_INPUTS.py\\\",\\\"READ_COLLECTED.py\\\"],\\\"cloud_calls\\\":0,\\\"members\\\":{\\\"CARRIER_SOURCE.zip\\\":{\\\"bytes\\\":230006,\\\"sha256\\\":\\\"80939d767c3607725aa4d1eb32cddf8bfa36a094d53d94ac30d569bf1c75feaa\\\"},\\\"INSTALL_REQUEST.original.json\\\":{\\\"bytes\\\":306978,\\\"sha256\\\":\\\"4e1b101dd172987fa61a4879524702236f5d8e91d6e7ebc5632f6f157f8456c9\\\"},\\\"INSTALL_RESULT.json\\\":{\\\"bytes\\\":2346,\\\"sha256\\\":\\\"ea42e465b54efea7a633389645a191decb5391f42f62c337641fa796d00af7d1\\\"},\\\"source_package/AUTHOR_SOURCE_REVIEW.md\\\":{\\\"bytes\\\":3557,\\\"sha256\\\":\\\"4ea0289618f5a7cde23b2ff53475a3cd13f65158e46319a62764fdb8e39b7e14\\\"},\\\"source_package/COLAB_ENTRY.py\\\":{\\\"bytes\\\":36840,\\\"sha256\\\":\\\"8c0a7aeeb222f363e2d435655a3971c048738402abb2e6dce13e99d97055bcaf\\\"},\\\"source_package/INTERFACE.json\\\":{\\\"bytes\\\":2268,\\\"sha256\\\":\\\"130eb804dc131cd1f136845cb5e4d9f3f236d36d6d675143417c31149aff60b7\\\"},\\\"source_package/PREPARE_INPUTS.py\\\":{\\\"bytes\\\":12176,\\\"sha256\\\":\\\"f82ecc1303d2e0bac5993b7661c8ee39c3c49bf2beb9205e9adcd776c38d77f2\\\"},\\\"source_package/README_ZH.md\\\":{\\\"bytes\\\":4964,\\\"sha256\\\":\\\"5600c817fdca9967ac80aa6703886435ba238f751c1a3bff1d3b8aa59c5f5b80\\\"},\\\"source_package/READ_COLLECTED.py\\\":{\\\"bytes\\\":26364,\\\"sha256\\\":\\\"c39c08ce47ff4c19f60cb9d35b319af2eb472bb33daf899503929a645db675e7\\\"},\\\"source_package/REMOTE_SEQUENCE_ZH.md\\\":{\\\"bytes\\\":7272,\\\"sha256\\\":\\\"2476ee251aab5c3d6e524fc4b600a57b43199e14ca11a28bb0a8221aa2875296\\\"},\\\"source_package/RESOURCE_CONTRACT.json\\\":{\\\"bytes\\\":3246,\\\"sha256\\\":\\\"b57f64c21752d422b27fbc2caecbcf4d6b2a7ef2c806ce8252da30e5474e516e\\\"},\\\"source_package/RESOURCE_PROOF_ZH.md\\\":{\\\"bytes\\\":3789,\\\"sha256\\\":\\\"0f96a2e284967e570785b86fd9efae3bc58b9b4e5deb644e9ea45750d7ada9ab\\\"},\\\"source_package/ROOT_PLAN.template.json\\\":{\\\"bytes\\\":804,\\\"sha256\\\":\\\"7ba4365ea278eadc233c54e86b001f683e7c019292a330305fd735e7ed4babac\\\"},\\\"source_package/SCHEDULING_CHANGE_ZH.md\\\":{\\\"bytes\\\":1203,\\\"sha256\\\":\\\"8f7fb80dd41ff56e616d57f93e1f313f307a5d8af805cd9c860e0d1687b35a8a\\\"},\\\"source_package/SOURCE_MANIFEST.json\\\":{\\\"bytes\\\":2112,\\\"sha256\\\":\\\"c65cc688c51f33b4b2353b409fb0c5a24dd91b05ac5ece7593628c6830bc385e\\\"},\\\"source_package/provenance/UTILITY_SOURCE.zip\\\":{\\\"bytes\\\":123891,\\\"sha256\\\":\\\"686636fadef5f523d2d6290ecf0ad754d0df2fc07d8221cbeda6520502e52c5b\\\"}},\\\"passed\\\":true,\\\"project_imports\\\":0,\\\"root_execution_approved\\\":false,\\\"schema\\\":\\\"objective-clock-colab-installed-v1\\\",\\\"scientific_calls\\\":0,\\\"source_manifest_sha256\\\":\\\"c65cc688c51f33b4b2353b409fb0c5a24dd91b05ac5ece7593628c6830bc385e\\\",\\\"source_zip\\\":{\\\"bytes\\\":230006,\\\"sha256\\\":\\\"80939d767c3607725aa4d1eb32cddf8bfa36a094d53d94ac30d569bf1c75feaa\\\"}}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_tomas_rootplan_write_request": {
+      "host": "rog",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-tomas-v1/review_staging/ROOT_PLAN.json",
+      "expected_version": "absent",
+      "data_base64": "ewogICJhY2NvdW50IjogInRvbWFzIiwKICAiYXBwcm92ZWQiOiB0cnVlLAogICJjYXJyaWVyX21hbmlmZXN0X3NoYTI1NiI6ICJjNjVjYzY4OGM1MWYzM2I0YjIzNTNiNDA5ZmIwYzVhMjRkZDkxYjA1YWM1ZWNlNzU5MzYyOGM2ODMwYmMzODVlIiwKICAiY2Fycmllcl9zb3VyY2VfYXJjaGl2ZSI6IHsKICAgICJieXRlcyI6IDIzMDAwNiwKICAgICJzaGEyNTYiOiAiODA5MzlkNzY3YzM2MDc3MjVhYTRkMWViMzJjZGRmOGJmYTM2YTA5NGQ1M2Q5NGFjMzBkNTY5YmYxYzc1ZmVhYSIKICB9LAogICJlbnRyeSI6IHsKICAgICJieXRlcyI6IDM2ODQwLAogICAgInNoYTI1NiI6ICI4YzBhN2FlZWIyMjJmMzYzZTJkNDM1NjU1YTM5NzFjMDQ4NzM4NDAyYWJiMmU2ZGNlMTNlOTlkOTcwNTViY2FmIgogIH0sCiAgImZsYWdzIjogewogICAgImV4YWN0X3NvdXJjZXNfYW5kX2lucHV0c19yZXZpZXdlZCI6IHRydWUsCiAgICAiZnVsbF9wcmVzZXJ2YXRpb25fYW5kX3Jlc291cmNlc19yZXZpZXdlZCI6IHRydWUsCiAgICAibWVjaGFuaWNhbF9yZWFkZXJfYmluZGluZ19hdXRob3JpemVkIjogdHJ1ZSwKICAgICJwcml2YXRlX2NwdTYwMF9hY2NvdW50X3JlcXVlc3RfcmV2aWV3ZWQiOiB0cnVlCiAgfSwKICAiZnV0dXJlX2FjdHVhbCI6IG51bGwsCiAgInByb2ZpbGUiOiAicHJpdmF0ZS1tbC1jcHU2MDAtYXMxNmctYXJ0OTZtLXYxIiwKICAicHJvdmlkZXIiOiAiY29sYWIiLAogICJzY2hlbWEiOiAib2JqZWN0aXZlLWNsb2NrLWNvbGFiLXJvb3QtcGxhbi12MSIsCiAgInRhc2siOiAibmR1LW9iamVjdGl2ZS1jbG9jay1jb2xhYi0yOWMyMTYyMi10b21hcy12MSIsCiAgInV0aWxpdHlfc291cmNlX2FyY2hpdmUiOiB7CiAgICAiYnl0ZXMiOiAxMjM4OTEsCiAgICAic2hhMjU2IjogIjY4NjYzNmZhZGVmNWY1MjNkMmQ2MjkwZWNmMGFkNzU0ZDBkZjJmYzA3ZDgyMjFjYmVkYTY1MjA1MDJlNTJjNWIiCiAgfSwKICAidXRpbGl0eV9zb3VyY2VfbWFuaWZlc3Rfc2hhMjU2IjogIjU3ZmIzMjU1NDc4NTNlN2ZmOWVhNTk5MTkxYmJkZjZjM2M2ZmNjNTZjYmI1NGE5NDM5MjhlZmJiMzQ4MWZmYTEiCn0K"
+    },
+    "utility_tomas_rootplan_write_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"mode\":384,\"sha256\":\"d9ee3429fa8e834b41b6ab619096b663892d68d48806aa763d27268dd4dd4451\",\"size\":1065,\"version\":\"66306:45663216:1065:1798685632985143334:1798685632985334697\",\"written\":1065}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "utility_tomas_prepare_start_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-E\",\n      \"-s\",\n      \"-S\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-tomas-v1/source_package/PREPARE_INPUTS.py\",\n      \"--review-sha256\",\n      \"d9ee3429fa8e834b41b6ab619096b663892d68d48806aa763d27268dd4dd4451\",\n      \"--source-manifest-sha256\",\n      \"c65cc688c51f33b4b2353b409fb0c5a24dd91b05ac5ece7593628c6830bc385e\",\n      \"--source-zip-sha256\",\n      \"80939d767c3607725aa4d1eb32cddf8bfa36a094d53d94ac30d569bf1c75feaa\"\n    ],\n    \"created_unix_ms\": 1798685633979,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2ca04adbb-13a23-6c2\",\n    \"idempotency_key\": \"ndu-objective-clock-colab-29c21622-tomas-v1-prepare-inputs\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2ca04adbb-13a23-6c2\",\n    \"request_digest\": \"556991c9465d049f847e378ee0a4a99243275f90abb4a9d43c6158099722b892\",\n    \"request_fingerprint\": 6154610659433448607,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2ca04adbb-13a23-6c2\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2ca04adbb-13a23-6c2\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "utility_tomas_prepare_status_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798685634649,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2ca04adbb-13a23-6c2\",\n  \"launch_nonce\": \"6ce770cfd02a368784d2dcca405cd4e0\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 122,\n      \"stored\": 122\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_tomas_prepare_read_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2ca04adbb-13a23-6c2\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22706173736564223a20747275652c2022726573756c74223a207b226279746573223a20373233322c2022736861323536223a202234303165313633393631383235643236323338336165656139313333353730653463313963346332313839323535373765396461616331366161383438646266227d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 122,\n    \"offset\": 0,\n    \"size\": 122,\n    \"text\": \"{\\\"passed\\\": true, \\\"result\\\": {\\\"bytes\\\": 7232, \\\"sha256\\\": \\\"401e163961825d262383aeea9133570e4c19c4c218925577e9daac16aa848dbf\\\"}}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_tomas_plan_normal": {
+      "args": [
+        "plan",
+        "--request-id",
+        "ndu-objective-clock-colab-29c21622-tomas-v1",
+        "--source",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-tomas-v1/source_package/COLAB_ENTRY.py",
+        "--provider",
+        "colab",
+        "--account",
+        "tomas",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "600",
+        "--colab-resource-profile",
+        "private-ml-cpu600-as16g-art96m-v1",
+        "--colab-private-inputs-cpu600-v1",
+        "--private-input-manifest",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-tomas-v1/prepared_inputs/PRIVATE_INPUT_MANIFEST.json",
+        "--artifact",
+        "UTILITY.part00",
+        "--artifact",
+        "UTILITY.part01",
+        "--artifact",
+        "UTILITY.part02",
+        "--artifact",
+        "UTILITY.part03",
+        "--artifact",
+        "UTILITY.part04",
+        "--artifact",
+        "UTILITY.part05",
+        "--artifact",
+        "UTILITY.part06",
+        "--artifact",
+        "UTILITY.part07",
+        "--artifact",
+        "UTILITY.part08",
+        "--artifact",
+        "UTILITY.part09",
+        "--artifact",
+        "UTILITY.part10",
+        "--artifact",
+        "UTILITY.part11",
+        "--artifact",
+        "UTILITY.manifest.json",
+        "--artifact",
+        "UTILITY.STATE.json"
+      ],
+      "cpu_quota_percent": 100,
+      "cwd": "/home/qian-qi",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "host": "rog",
+      "idempotency_key": "ndu-objective-clock-colab-29c21622-tomas-v1-plan",
+      "memory_max_bytes": 1073741824,
+      "nice": 15,
+      "timeout_seconds": 240
+    },
+    "utility_tomas_plan_start_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"plan\",\n      \"--request-id\",\n      \"ndu-objective-clock-colab-29c21622-tomas-v1\",\n      \"--source\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-tomas-v1/source_package/COLAB_ENTRY.py\",\n      \"--provider\",\n      \"colab\",\n      \"--account\",\n      \"tomas\",\n      \"--accelerator\",\n      \"cpu\",\n      \"--timeout\",\n      \"600\",\n      \"--colab-resource-profile\",\n      \"private-ml-cpu600-as16g-art96m-v1\",\n      \"--colab-private-inputs-cpu600-v1\",\n      \"--private-input-manifest\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-tomas-v1/prepared_inputs/PRIVATE_INPUT_MANIFEST.json\",\n      \"--artifact\",\n      \"UTILITY.part00\",\n      \"--artifact\",\n      \"UTILITY.part01\",\n      \"--artifact\",\n      \"UTILITY.part02\",\n      \"--artifact\",\n      \"UTILITY.part03\",\n      \"--artifact\",\n      \"UTILITY.part04\",\n      \"--artifact\",\n      \"UTILITY.part05\",\n      \"--artifact\",\n      \"UTILITY.part06\",\n      \"--artifact\",\n      \"UTILITY.part07\",\n      \"--artifact\",\n      \"UTILITY.part08\",\n      \"--artifact\",\n      \"UTILITY.part09\",\n      \"--artifact\",\n      \"UTILITY.part10\",\n      \"--artifact\",\n      \"UTILITY.part11\",\n      \"--artifact\",\n      \"UTILITY.manifest.json\",\n      \"--artifact\",\n      \"UTILITY.STATE.json\"\n    ],\n    \"created_unix_ms\": 1798685654425,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2ca04fd99-13a23-6cd\",\n    \"idempotency_key\": \"ndu-objective-clock-colab-29c21622-tomas-v1-plan\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2ca04fd99-13a23-6cd\",\n    \"request_digest\": \"5bde6d3a7abe9de0a2e23c9cc9b0838c08def5c1280f0e6d473744b3a0803525\",\n    \"request_fingerprint\": 6619848600216051168,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2ca04fd99-13a23-6cd\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2ca04fd99-13a23-6cd\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "utility_tomas_plan_status_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798685655139,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 2,\n  \"job_id\": \"1a2ca04fd99-13a23-6cd\",\n  \"launch_nonce\": \"0b53645208c4a5a17f490e1c21792087\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 520,\n      \"stored\": 520\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_tomas_plan_read_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2ca04fd99-13a23-6cd\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226572726f72223a7b22636f6465223a224e4f5f52454144595f4143434f554e54222c2264657461696c73223a7b226576616c756174696f6e223a7b226175746f6d617469635f6163636f756e745f726f746174696f6e223a66616c73652c2263616e64696461746573223a5b7b226163636f756e74223a22746f6d6173222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b224143434f554e545f4f525f524551554553545f42555359225d2c22636f6d706c657465645f6174223a22323032362d31322d33315430323a35343a31352e3132313530342b30303a3030222c226f627365727665645f6174223a22323032362d31322d33315430323a35343a31352e3132313331392b30303a3030222c2270726f7669646572223a22636f6c6162222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d5d2c22656c61707365645f7365636f6e6473223a302e302c226f627365727665645f6174223a22323032362d31322d33315430323a35343a31352e3132313539312b30303a3030222c2271756f74615f69735f616c6c6f636174696f6e5f67756172616e746565223a66616c73652c22736368656d61223a2268657074612d636f6d707574652d6576616c756174696f6e2d7631227d7d7d2c226f6b223a66616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 520,\n    \"offset\": 0,\n    \"size\": 520,\n    \"text\": \"{\\\"error\\\":{\\\"code\\\":\\\"NO_READY_ACCOUNT\\\",\\\"details\\\":{\\\"evaluation\\\":{\\\"automatic_account_rotation\\\":false,\\\"candidates\\\":[{\\\"account\\\":\\\"tomas\\\",\\\"authenticated\\\":false,\\\"blockers\\\":[\\\"ACCOUNT_OR_REQUEST_BUSY\\\"],\\\"completed_at\\\":\\\"2026-12-31T02:54:15.121504+00:00\\\",\\\"observed_at\\\":\\\"2026-12-31T02:54:15.121319+00:00\\\",\\\"provider\\\":\\\"colab\\\",\\\"ready\\\":false,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\"}}],\\\"elapsed_seconds\\\":0.0,\\\"observed_at\\\":\\\"2026-12-31T02:54:15.121591+00:00\\\",\\\"quota_is_allocation_guarantee\\\":false,\\\"schema\\\":\\\"hepta-compute-evaluation-v1\\\"}}},\\\"ok\\\":false}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_colab_prepared_RESULT.json_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_sha256\":\"fdd9ec9b2fe2b450a2c6ea6c36c88fefbb0dd4856646cffb79befe0310e6f212\",\"data_base64\":\"eyJhY3R1YWwiOm51bGwsIm5ld19jbG91ZF9jYWxscyI6MCwibm9ybWFscyI6eyJOT1JNQUxfQ09MTEVDVC5qc29uIjp7ImJ5dGVzIjozNDMsInNoYTI1NiI6ImEyMDJjYzkyNDg3ZjI3NDhjNTM4YjhmYzg5OGQ2ZTk3NDBjZTdjOWQ2NDE3NTc3MTlmYjI5MDMwYjIzODg0YTIifSwiTk9STUFMX0VYRUNVVEUuanNvbiI6eyJieXRlcyI6MzE4LCJzaGEyNTYiOiIwZjliOGYyNDZjYzgyMWExN2RlMWJkY2JlMWIxNDIwZWFjM2JhNzA1NjhjMzUyZmQ4Njk5ZTdjM2UwNTczYzQzIn0sIk5PUk1BTF9JTlNQRUNULmpzb24iOnsiYnl0ZXMiOjMyMCwic2hhMjU2IjoiODkwY2I3MjE3YjE0YjE5OGJkNTNlNDI0Y2YzNzA0ZjczN2ZmZTg5ZTA2ZTBjYzYyYTcyNzVhMjJiNjRiZTBlYyJ9LCJOT1JNQUxfUExBTi5qc29uIjp7ImJ5dGVzIjoxMTc4LCJzaGEyNTYiOiJhMDcwMTFjYjE5OTRjOWE0Mzc5ZTM5OWFkZjllZTM5Y2QxOTNiZmMxY2MxZDhhZDA3Y2Y5MDk2MWQ3MDMzNjJmIn0sIk5PUk1BTF9SRUFEX0NPTExFQ1RFRC5qc29uIjp7ImJ5dGVzIjoxMDYwLCJzaGEyNTYiOiI1ZDQ5NjRlNTM4MjA3MTU1OGMzMWQxMjNlNGYyNDAwMDY5YjY3YzA5YTMzOWZjZGQ2M2JkZjRiMDE4YmQ3MGE4In19LCJwYXNzZWQiOnRydWUsInByaXZhdGVfaW5wdXRzIjp7ImZpbGVzIjpbeyJieXRlcyI6MjI4MzU2LCJuYW1lIjoiQ0FSUklFUl9TT1VSQ0UuemlwIiwicGF0aCI6Ii9ob21lL3FpYW4tcWkvSGVwdGFSdW50aW1lVGFza3MvbmR1LW9iamVjdGl2ZS1jbG9jay1jb2xhYi0yOWMyMTYyMi12MS9wcmVwYXJlZF9pbnB1dHMvQ0FSUklFUl9TT1VSQ0UuemlwIiwic2hhMjU2IjoiYzM3M2U1MTdmMjA3NjBkMGEyNDIzMWFjZWQ4ZWE3MjcwZDRmNWQzYzVjNTZmMWQ1MjljOGI0OGMyM2Y0NmQyZSJ9LHsiYnl0ZXMiOjEwNjAsIm5hbWUiOiJST09UX1BMQU4uanNvbiIsInBhdGgiOiIvaG9tZS9xaWFuLXFpL0hlcHRhUnVudGltZVRhc2tzL25kdS1vYmplY3RpdmUtY2xvY2stY29sYWItMjljMjE2MjItdjEvcHJlcGFyZWRfaW5wdXRzL1JPT1RfUExBTi5qc29uIiwic2hhMjU2IjoiMDNlZDM2OGNhNDk2NjgyOWFlNTQ0ZDU1Y2QyMjA1MWJlOTJkMDkwMTAzOTAwYzZjOWJmMmQ1ODk0MzUyYTY4MCJ9XSwiaXNfcHJpdmF0ZSI6dHJ1ZSwibGljZW5zZV9uYW1lIjoiTGljZW5zZVJlZi1UYXNrUHJpdmF0ZSIsIm93bmluZ190YXNrIjoibmR1LW9iamVjdGl2ZS1jbG9jay1jb2xhYi0yOWMyMTYyMi12MSIsInNjaGVtYSI6ImhlcHRhLXByaXZhdGUtaW5wdXQtbWFuaWZlc3QtdjEiLCJ0b3RhbF9ieXRlcyI6MjI5NDE2fSwicHJvdmlkZXJfbG9ja3Nfb2JzZXJ2ZWRfdW50b3VjaGVkIjp7Ii5oZXB0YS1sb2NrLWNmOGU2NGMxNjc2MDI0Mzc3NDA2M2ZiMiI6eyJwaW4iOnsiYnl0ZXMiOjAsInNoYTI1NiI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifSwidG9rZW4iOls2NjMwNiw0NTc3NjI4OCwzMzE1MiwxMDAwLDEsMCwxNzk4Njg1MzQwNjY5MDUxMzkzLDE3OTg2ODUzNDA2NjkwNTEzOTNdfX0sInJldmlldyI6eyJieXRlcyI6MTA2MCwic2hhMjU2IjoiMDNlZDM2OGNhNDk2NjgyOWFlNTQ0ZDU1Y2QyMjA1MWJlOTJkMDkwMTAzOTAwYzZjOWJmMmQ1ODk0MzUyYTY4MCJ9LCJzY2hlbWEiOiJvYmplY3RpdmUtY2xvY2stY29sYWItcHJlcGFyZWQtaW5wdXRzLXYxIiwic291cmNlX2FmdGVyIjp7IkFVVEhPUl9TT1VSQ0VfUkVWSUVXLm1kIjp7InBpbiI6eyJieXRlcyI6MzU1OCwic2hhMjU2IjoiMTBkMzM0NjdjY2Q4MmYyMDFjY2Q4OGMwNDYzOWYzZDY1MjY5NGI0NDFiY2ZiNTUzMzMzODVhY2IwMDIwNWRjMyJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYyODc4LDMzMTUyLDEwMDAsMSwzNTU4LDE3OTg2ODUzMjM0MTYwOTU2MzksMTc5ODY4NTMyMzQxNjA5NTYzOV19LCJDT0xBQl9FTlRSWS5weSI6eyJwaW4iOnsiYnl0ZXMiOjM2ODM1LCJzaGEyNTYiOiJmNTJkMjU3MjExMDYyOTU5Zjk1Mzg1MjEyNTY2ODQ5YTgwN2E0MTEwYjI3YWJlMjQyN2ZlMzZhODU3YWU1NDcxIn0sInRva2VuIjpbNjYzMDYsNDU2NjI4ODcsMzMxNTIsMTAwMCwxLDM2ODM1LDE3OTg2ODUzMjM0MTcwOTU2MzcsMTc5ODY4NTMyMzQxNzA5NTYzN119LCJJTlRFUkZBQ0UuanNvbiI6eyJwaW4iOnsiYnl0ZXMiOjIyNjIsInNoYTI1NiI6ImY3YWI5ZDBlODdmYjMxYmQ5MjYzNDFjMjY0M2ZhMDIyODQwYjA0MzQ3MzFjYjJkZTRjYjUxN2FmN2FhZGJhN2QifSwidG9rZW4iOls2NjMwNiw0NTY2Mjg4OCwzMzE1MiwxMDAwLDEsMjI2MiwxNzk4Njg1MzIzNDE4MDk1NjM0LDE3OTg2ODUzMjM0MTgwOTU2MzRdfSwiUFJFUEFSRV9JTlBVVFMucHkiOnsicGluIjp7ImJ5dGVzIjoxMjE3MSwic2hhMjU2IjoiMjRiMWU5YWYwZmRlMGE1MWRhN2Q2NzM4ZTdkOWYxYWFiYWEyYzg3MTI3OWY4MjA4ZjgxZTJlNTQ1NzMxZTQ3MiJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYyODg5LDMzMTUyLDEwMDAsMSwxMjE3MSwxNzk4Njg1MzIzNDIwMDk1NjI5LDE3OTg2ODUzMjM0MjAwOTU2MjldfSwiUkVBRE1FX1pILm1kIjp7InBpbiI6eyJieXRlcyI6NDk2NSwic2hhMjU2IjoiNWI0YjNkY2U0NGU0MjY0OTQ2OGYxYTVkMzNjMGI1YjNhOTYzZTJmMzgzYjFjNDMyYzE3MzZlN2M4OWRmNjUwNSJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYyODkxLDMzMTUyLDEwMDAsMSw0OTY1LDE3OTg2ODUzMjM0MjEwOTU2MjYsMTc5ODY4NTMyMzQyMTA5NTYyNl19LCJSRUFEX0NPTExFQ1RFRC5weSI6eyJwaW4iOnsiYnl0ZXMiOjI2MzYxLCJzaGEyNTYiOiI3ZTg1MThmM2U4MWU3MDZmZDIyODc2YzhmZjk4N2E2OWRjM2Q4YTVmMTFjMzM1YTViNWQxN2I1OGIxYWRmOGFkIn0sInRva2VuIjpbNjYzMDYsNDU2NjI4OTIsMzMxNTIsMTAwMCwxLDI2MzYxLDE3OTg2ODUzMjM0MjMwOTU2MjEsMTc5ODY4NTMyMzQyMzA5NTYyMV19LCJSRU1PVEVfU0VRVUVOQ0VfWkgubWQiOnsicGluIjp7ImJ5dGVzIjo3MjMyLCJzaGEyNTYiOiI4MThjM2IyZDRhZTk0OWMzZGExNjdjZjVmMTM3NWNkNmJmNjZiMzE2MDc1NGQ2YTAxZWJjNzI0YTAyNzYwMTFiIn0sInRva2VuIjpbNjYzMDYsNDU2NjI4OTMsMzMxNTIsMTAwMCwxLDcyMzIsMTc5ODY4NTMyMzQyNDA5NTYxOSwxNzk4Njg1MzIzNDI0MDk1NjE5XX0sIlJFU09VUkNFX0NPTlRSQUNULmpzb24iOnsicGluIjp7ImJ5dGVzIjozMjQwLCJzaGEyNTYiOiIyMGE1OWUyYjBiNmNhNDg4ZTRkMWE2MWIzZWRmOTQxMzEyMjczNGQ5ZjhlNTNkMjc2NmViZTYxNDIxYWQ0NmFlIn0sInRva2VuIjpbNjYzMDYsNDU2NjI4OTQsMzMxNTIsMTAwMCwxLDMyNDAsMTc5ODY4NTMyMzQyNjA5NTYxNCwxNzk4Njg1MzIzNDI2MDk1NjE0XX0sIlJFU09VUkNFX1BST09GX1pILm1kIjp7InBpbiI6eyJieXRlcyI6Mzc4OSwic2hhMjU2IjoiMGY5NmEyZTI4NDk2N2U1NzA3ODViODZmZDllZmFlM2JjNThiOWI0ZTVkZWI2NDRlOWVhNDU3NTBkN2FkYTlhYiJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYyODk4LDMzMTUyLDEwMDAsMSwzNzg5LDE3OTg2ODUzMjM0MjcwOTU2MTEsMTc5ODY4NTMyMzQyNzA5NTYxMV19LCJST09UX1BMQU4udGVtcGxhdGUuanNvbiI6eyJwaW4iOnsiYnl0ZXMiOjc5OSwic2hhMjU2IjoiM2FkMzFmYWU0ZjgyNjZjMjk0YjIwNDg4NmUwZjBhMmUzNGYyYWIyYTZmMTA4OTQ2Yjk3ZjIwZWNkYzliY2MwMSJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYyOTAwLDMzMTUyLDEwMDAsMSw3OTksMTc5ODY4NTMyMzQyODA5NTYwOCwxNzk4Njg1MzIzNDI4MDk1NjA4XX0sIlNPVVJDRV9NQU5JRkVTVC5qc29uIjp7InBpbiI6eyJieXRlcyI6MTg1NSwic2hhMjU2IjoiZWNiYTcwMzA3MmVjMDU2ZGRlOTA0Y2I3N2ZkMjA4YTEwZWMzZmZkMTExZjNhMzBlNTE2M2NmNzU5ZmNiODY1MCJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYyOTA0LDMzMTUyLDEwMDAsMSwxODU1LDE3OTg2ODUzMjM0MjkwOTU2MDYsMTc5ODY4NTMyMzQyOTA5NTYwNl19LCJwcm92ZW5hbmNlL1VUSUxJVFlfU09VUkNFLnppcCI6eyJwaW4iOnsiYnl0ZXMiOjEyMzg5MSwic2hhMjU2IjoiNjg2NjM2ZmFkZWY1ZjUyM2QyZDYyOTBlY2YwYWQ3NTRkMGRmMmZjMDdkODIyMWNiZWRhNjUyMDUwMmU1MmM1YiJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYyOTA2LDMzMTUyLDEwMDAsMSwxMjM4OTEsMTc5ODY4NTMyMzQzMTA5NTYwMSwxNzk4Njg1MzIzNDMxMDk1NjAxXX19LCJzb3VyY2VfYmVmb3JlIjp7IkFVVEhPUl9TT1VSQ0VfUkVWSUVXLm1kIjp7InBpbiI6eyJieXRlcyI6MzU1OCwic2hhMjU2IjoiMTBkMzM0NjdjY2Q4MmYyMDFjY2Q4OGMwNDYzOWYzZDY1MjY5NGI0NDFiY2ZiNTUzMzMzODVhY2IwMDIwNWRjMyJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYyODc4LDMzMTUyLDEwMDAsMSwzNTU4LDE3OTg2ODUzMjM0MTYwOTU2MzksMTc5ODY4NTMyMzQxNjA5NTYzOV19LCJDT0xBQl9FTlRSWS5weSI6eyJwaW4iOnsiYnl0ZXMiOjM2ODM1LCJzaGEyNTYiOiJmNTJkMjU3MjExMDYyOTU5Zjk1Mzg1MjEyNTY2ODQ5YTgwN2E0MTEwYjI3YWJlMjQyN2ZlMzZhODU3YWU1NDcxIn0sInRva2VuIjpbNjYzMDYsNDU2NjI4ODcsMzMxNTIsMTAwMCwxLDM2ODM1LDE3OTg2ODUzMjM0MTcwOTU2MzcsMTc5ODY4NTMyMzQxNzA5NTYzN119LCJJTlRFUkZBQ0UuanNvbiI6eyJwaW4iOnsiYnl0ZXMiOjIyNjIsInNoYTI1NiI6ImY3YWI5ZDBlODdmYjMxYmQ5MjYzNDFjMjY0M2ZhMDIyODQwYjA0MzQ3MzFjYjJkZTRjYjUxN2FmN2FhZGJhN2QifSwidG9rZW4iOls2NjMwNiw0NTY2Mjg4OCwzMzE1MiwxMDAwLDEsMjI2MiwxNzk4Njg1MzIzNDE4MDk1NjM0LDE3OTg2ODUzMjM0MTgwOTU2MzRdfSwiUFJFUEFSRV9JTlBVVFMucHkiOnsicGluIjp7ImJ5dGVzIjoxMjE3MSwic2hhMjU2IjoiMjRiMWU5YWYwZmRlMGE1MWRhN2Q2NzM4ZTdkOWYxYWFiYWEyYzg3MTI3OWY4MjA4ZjgxZTJlNTQ1NzMxZTQ3MiJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYyODg5LDMzMTUyLDEwMDAsMSwxMjE3MSwxNzk4Njg1MzIzNDIwMDk1NjI5LDE3OTg2ODUzMjM0MjAwOTU2MjldfSwiUkVBRE1FX1pILm1kIjp7InBpbiI6eyJieXRlcyI6NDk2NSwic2hhMjU2IjoiNWI0YjNkY2U0NGU0MjY0OTQ2OGYxYTVkMzNjMGI1YjNhOTYzZTJmMzgzYjFjNDMyYzE3MzZlN2M4OWRmNjUwNSJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYyODkxLDMzMTUyLDEwMDAsMSw0OTY1LDE3OTg2ODUzMjM0MjEwOTU2MjYsMTc5ODY4NTMyMzQyMTA5NTYyNl19LCJSRUFEX0NPTExFQ1RFRC5weSI6eyJwaW4iOnsiYnl0ZXMiOjI2MzYxLCJzaGEyNTYiOiI3ZTg1MThmM2U4MWU3MDZmZDIyODc2YzhmZjk4N2E2OWRjM2Q4YTVmMTFjMzM1YTViNWQxN2I1OGIxYWRmOGFkIn0sInRva2VuIjpbNjYzMDYsNDU2NjI4OTIsMzMxNTIsMTAwMCwxLDI2MzYxLDE3OTg2ODUzMjM0MjMwOTU2MjEsMTc5ODY4NTMyMzQyMzA5NTYyMV19LCJSRU1PVEVfU0VRVUVOQ0VfWkgubWQiOnsicGluIjp7ImJ5dGVzIjo3MjMyLCJzaGEyNTYiOiI4MThjM2IyZDRhZTk0OWMzZGExNjdjZjVmMTM3NWNkNmJmNjZiMzE2MDc1NGQ2YTAxZWJjNzI0YTAyNzYwMTFiIn0sInRva2VuIjpbNjYzMDYsNDU2NjI4OTMsMzMxNTIsMTAwMCwxLDcyMzIsMTc5ODY4NTMyMzQyNDA5NTYxOSwxNzk4Njg1MzIzNDI0MDk1NjE5XX0sIlJFU09VUkNFX0NPTlRSQUNULmpzb24iOnsicGluIjp7ImJ5dGVzIjozMjQwLCJzaGEyNTYiOiIyMGE1OWUyYjBiNmNhNDg4ZTRkMWE2MWIzZWRmOTQxMzEyMjczNGQ5ZjhlNTNkMjc2NmViZTYxNDIxYWQ0NmFlIn0sInRva2VuIjpbNjYzMDYsNDU2NjI4OTQsMzMxNTIsMTAwMCwxLDMyNDAsMTc5ODY4NTMyMzQyNjA5NTYxNCwxNzk4Njg1MzIzNDI2MDk1NjE0XX0sIlJFU09VUkNFX1BST09GX1pILm1kIjp7InBpbiI6eyJieXRlcyI6Mzc4OSwic2hhMjU2IjoiMGY5NmEyZTI4NDk2N2U1NzA3ODViODZmZDllZmFlM2JjNThiOWI0ZTVkZWI2NDRlOWVhNDU3NTBkN2FkYTlhYiJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYyODk4LDMzMTUyLDEwMDAsMSwzNzg5LDE3OTg2ODUzMjM0MjcwOTU2MTEsMTc5ODY4NTMyMzQyNzA5NTYxMV19LCJST09UX1BMQU4udGVtcGxhdGUuanNvbiI6eyJwaW4iOnsiYnl0ZXMiOjc5OSwic2hhMjU2IjoiM2FkMzFmYWU0ZjgyNjZjMjk0YjIwNDg4NmUwZjBhMmUzNGYyYWIyYTZmMTA4OTQ2Yjk3ZjIwZWNkYzliY2MwMSJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYyOTAwLDMzMTUyLDEwMDAsMSw3OTksMTc5ODY4NTMyMzQyODA5NTYwOCwxNzk4Njg1MzIzNDI4MDk1NjA4XX0sIlNPVVJDRV9NQU5JRkVTVC5qc29uIjp7InBpbiI6eyJieXRlcyI6MTg1NSwic2hhMjU2IjoiZWNiYTcwMzA3MmVjMDU2ZGRlOTA0Y2I3N2ZkMjA4YTEwZWMzZmZkMTExZjNhMzBlNTE2M2NmNzU5ZmNiODY1MCJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYyOTA0LDMzMTUyLDEwMDAsMSwxODU1LDE3OTg2ODUzMjM0MjkwOTU2MDYsMTc5ODY4NTMyMzQyOTA5NTYwNl19LCJwcm92ZW5hbmNlL1VUSUxJVFlfU09VUkNFLnppcCI6eyJwaW4iOnsiYnl0ZXMiOjEyMzg5MSwic2hhMjU2IjoiNjg2NjM2ZmFkZWY1ZjUyM2QyZDYyOTBlY2YwYWQ3NTRkMGRmMmZjMDdkODIyMWNiZWRhNjUyMDUwMmU1MmM1YiJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYyOTA2LDMzMTUyLDEwMDAsMSwxMjM4OTEsMTc5ODY4NTMyMzQzMTA5NTYwMSwxNzk4Njg1MzIzNDMxMDk1NjAxXX19LCJzb3VyY2VfbWFuaWZlc3Rfc2hhMjU2IjoiZWNiYTcwMzA3MmVjMDU2ZGRlOTA0Y2I3N2ZkMjA4YTEwZWMzZmZkMTExZjNhMzBlNTE2M2NmNzU5ZmNiODY1MCIsInRhc2siOiJuZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXYxIn0K\",\"eof\":true,\"next_offset\":6792,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-v1/prepared_inputs/RESULT.json\",\"size\":6792,\"version\":\"66306:45776449:6792:1798685347682033482:1798685347682033482\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_colab_prepared_PRIVATE_INPUT_MANIFEST.json_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_sha256\":\"a260d382c863709dea49a6ade0cb9a007f9801d56f33ea3dc98d8b82c762e51f\",\"data_base64\":\"eyJmaWxlcyI6W3siYnl0ZXMiOjIyODM1NiwibmFtZSI6IkNBUlJJRVJfU09VUkNFLnppcCIsInBhdGgiOiIvaG9tZS9xaWFuLXFpL0hlcHRhUnVudGltZVRhc2tzL25kdS1vYmplY3RpdmUtY2xvY2stY29sYWItMjljMjE2MjItdjEvcHJlcGFyZWRfaW5wdXRzL0NBUlJJRVJfU09VUkNFLnppcCIsInNoYTI1NiI6ImMzNzNlNTE3ZjIwNzYwZDBhMjQyMzFhY2VkOGVhNzI3MGQ0ZjVkM2M1YzU2ZjFkNTI5YzhiNDhjMjNmNDZkMmUifSx7ImJ5dGVzIjoxMDYwLCJuYW1lIjoiUk9PVF9QTEFOLmpzb24iLCJwYXRoIjoiL2hvbWUvcWlhbi1xaS9IZXB0YVJ1bnRpbWVUYXNrcy9uZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXYxL3ByZXBhcmVkX2lucHV0cy9ST09UX1BMQU4uanNvbiIsInNoYTI1NiI6IjAzZWQzNjhjYTQ5NjY4MjlhZTU0NGQ1NWNkMjIwNTFiZTkyZDA5MDEwMzkwMGM2YzliZjJkNTg5NDM1MmE2ODAifV0sImlzX3ByaXZhdGUiOnRydWUsImxpY2Vuc2VfbmFtZSI6IkxpY2Vuc2VSZWYtVGFza1ByaXZhdGUiLCJvd25pbmdfdGFzayI6Im5kdS1vYmplY3RpdmUtY2xvY2stY29sYWItMjljMjE2MjItdjEiLCJzY2hlbWEiOiJoZXB0YS1wcml2YXRlLWlucHV0LW1hbmlmZXN0LXYxIiwidG90YWxfYnl0ZXMiOjIyOTQxNn0K\",\"eof\":true,\"next_offset\":648,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-v1/prepared_inputs/PRIVATE_INPUT_MANIFEST.json\",\"size\":648,\"version\":\"66306:45776393:648:1798685347675033499:1798685347675033499\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_colab_prepared_NORMAL_PLAN.json_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_sha256\":\"a07011cb1994c9a4379e399adf9ee39cd193bfc1cc1d8ad07cf90961d703362f\",\"data_base64\":\"eyJhcmdzIjpbInBsYW4iLCItLXJlcXVlc3QtaWQiLCJuZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXYxIiwiLS1zb3VyY2UiLCIvaG9tZS9xaWFuLXFpL0hlcHRhUnVudGltZVRhc2tzL25kdS1vYmplY3RpdmUtY2xvY2stY29sYWItMjljMjE2MjItdjEvc291cmNlX3BhY2thZ2UvQ09MQUJfRU5UUlkucHkiLCItLXByb3ZpZGVyIiwiY29sYWIiLCItLWFjY291bnQiLCJxaXFpYW4iLCItLWFjY2VsZXJhdG9yIiwiY3B1IiwiLS10aW1lb3V0IiwiNjAwIiwiLS1jb2xhYi1yZXNvdXJjZS1wcm9maWxlIiwicHJpdmF0ZS1tbC1jcHU2MDAtYXMxNmctYXJ0OTZtLXYxIiwiLS1jb2xhYi1wcml2YXRlLWlucHV0cy1jcHU2MDAtdjEiLCItLXByaXZhdGUtaW5wdXQtbWFuaWZlc3QiLCIvaG9tZS9xaWFuLXFpL0hlcHRhUnVudGltZVRhc2tzL25kdS1vYmplY3RpdmUtY2xvY2stY29sYWItMjljMjE2MjItdjEvcHJlcGFyZWRfaW5wdXRzL1BSSVZBVEVfSU5QVVRfTUFOSUZFU1QuanNvbiIsIi0tYXJ0aWZhY3QiLCJVVElMSVRZLnBhcnQwMCIsIi0tYXJ0aWZhY3QiLCJVVElMSVRZLnBhcnQwMSIsIi0tYXJ0aWZhY3QiLCJVVElMSVRZLnBhcnQwMiIsIi0tYXJ0aWZhY3QiLCJVVElMSVRZLnBhcnQwMyIsIi0tYXJ0aWZhY3QiLCJVVElMSVRZLnBhcnQwNCIsIi0tYXJ0aWZhY3QiLCJVVElMSVRZLnBhcnQwNSIsIi0tYXJ0aWZhY3QiLCJVVElMSVRZLnBhcnQwNiIsIi0tYXJ0aWZhY3QiLCJVVElMSVRZLnBhcnQwNyIsIi0tYXJ0aWZhY3QiLCJVVElMSVRZLnBhcnQwOCIsIi0tYXJ0aWZhY3QiLCJVVElMSVRZLnBhcnQwOSIsIi0tYXJ0aWZhY3QiLCJVVElMSVRZLnBhcnQxMCIsIi0tYXJ0aWZhY3QiLCJVVElMSVRZLnBhcnQxMSIsIi0tYXJ0aWZhY3QiLCJVVElMSVRZLm1hbmlmZXN0Lmpzb24iLCItLWFydGlmYWN0IiwiVVRJTElUWS5TVEFURS5qc29uIl0sImNwdV9xdW90YV9wZXJjZW50IjoxMDAsImN3ZCI6Ii9ob21lL3FpYW4tcWkiLCJleGVjdXRhYmxlIjoiL2hvbWUvcWlhbi1xaS8ubG9jYWwvYmluL2hlcHRhLWNvbXB1dGUiLCJob3N0Ijoicm9nIiwiaWRlbXBvdGVuY3lfa2V5IjoibmR1LW9iamVjdGl2ZS1jbG9jay1jb2xhYi0yOWMyMTYyMi12MS1wbGFuIiwibWVtb3J5X21heF9ieXRlcyI6MTA3Mzc0MTgyNCwibmljZSI6MTUsInRpbWVvdXRfc2Vjb25kcyI6MjQwfQo=\",\"eof\":true,\"next_offset\":1178,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-v1/prepared_inputs/NORMAL_PLAN.json\",\"size\":1178,\"version\":\"66306:45776410:1178:1798685347676033497:1798685347676033497\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_colab_prepared_NORMAL_EXECUTE.json_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_sha256\":\"0f9b8f246cc821a17de1bdcbe1b1420eac3ba70568c352fd8699e7c3e0573c43\",\"data_base64\":\"eyJhcmdzIjpbImV4ZWN1dGUiLCItLXJlcXVlc3QtaWQiLCJuZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXYxIl0sImNwdV9xdW90YV9wZXJjZW50IjoxMDAsImN3ZCI6Ii9ob21lL3FpYW4tcWkiLCJleGVjdXRhYmxlIjoiL2hvbWUvcWlhbi1xaS8ubG9jYWwvYmluL2hlcHRhLWNvbXB1dGUiLCJob3N0Ijoicm9nIiwiaWRlbXBvdGVuY3lfa2V5IjoibmR1LW9iamVjdGl2ZS1jbG9jay1jb2xhYi0yOWMyMTYyMi12MS1leGVjdXRlIiwibWVtb3J5X21heF9ieXRlcyI6MTA3Mzc0MTgyNCwibmljZSI6MTUsInRpbWVvdXRfc2Vjb25kcyI6MTgwMH0K\",\"eof\":true,\"next_offset\":318,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-v1/prepared_inputs/NORMAL_EXECUTE.json\",\"size\":318,\"version\":\"66306:45776417:318:1798685347677033494:1798685347677033494\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_colab_prepared_NORMAL_INSPECT.json_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_sha256\":\"890cb7217b14b198bd53e424cf3704f737ffe89e06e0cc62a7275a22b64be0ec\",\"data_base64\":\"eyJhcmdzIjpbImluc3BlY3QiLCItLXJlcXVlc3QtaWQiLCJuZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXYxIl0sImNwdV9xdW90YV9wZXJjZW50IjoxMDAsImN3ZCI6Ii9ob21lL3FpYW4tcWkiLCJleGVjdXRhYmxlIjoiL2hvbWUvcWlhbi1xaS8ubG9jYWwvYmluL2hlcHRhLWNvbXB1dGUiLCJob3N0Ijoicm9nIiwiaWRlbXBvdGVuY3lfa2V5IjoibmR1LW9iamVjdGl2ZS1jbG9jay1jb2xhYi0yOWMyMTYyMi12MS1pbnNwZWN0LTAxIiwibWVtb3J5X21heF9ieXRlcyI6MTA3Mzc0MTgyNCwibmljZSI6MTUsInRpbWVvdXRfc2Vjb25kcyI6MTgwfQo=\",\"eof\":true,\"next_offset\":320,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-v1/prepared_inputs/NORMAL_INSPECT.json\",\"size\":320,\"version\":\"66306:45776442:320:1798685347678033492:1798685347678033492\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_colab_prepared_NORMAL_COLLECT.json_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_sha256\":\"a202cc92487f2748c538b8fc898d6e9740ce7c9d641757719fb29030b23884a2\",\"data_base64\":\"eyJhcmdzIjpbImNvbGxlY3QiLCItLXJlcXVlc3QtaWQiLCJuZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXYxIiwiLS1tYXgtYnl0ZXMiLCIxMDA2NjMyOTYiXSwiY3B1X3F1b3RhX3BlcmNlbnQiOjEwMCwiY3dkIjoiL2hvbWUvcWlhbi1xaSIsImV4ZWN1dGFibGUiOiIvaG9tZS9xaWFuLXFpLy5sb2NhbC9iaW4vaGVwdGEtY29tcHV0ZSIsImhvc3QiOiJyb2ciLCJpZGVtcG90ZW5jeV9rZXkiOiJuZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXYxLWNvbGxlY3QiLCJtZW1vcnlfbWF4X2J5dGVzIjoxMDczNzQxODI0LCJuaWNlIjoxNSwidGltZW91dF9zZWNvbmRzIjo5MDB9Cg==\",\"eof\":true,\"next_offset\":343,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-v1/prepared_inputs/NORMAL_COLLECT.json\",\"size\":343,\"version\":\"66306:45776446:343:1798685347679033489:1798685347679033489\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_colab_prepared_NORMAL_READ_COLLECTED.json_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_sha256\":\"5d4964e5382071558c31d123e4f2400069b67c09a339fcdd63bdf4b018bd70a8\",\"data_base64\":\"eyJhcmdzIjpbIi1FIiwiLXMiLCItUyIsIi1CIiwiLXUiLCIvaG9tZS9xaWFuLXFpL0hlcHRhUnVudGltZVRhc2tzL25kdS1vYmplY3RpdmUtY2xvY2stY29sYWItMjljMjE2MjItdjEvc291cmNlX3BhY2thZ2UvUkVBRF9DT0xMRUNURUQucHkiLCItLWFydGlmYWN0cyIsIi9ob21lL3FpYW4tcWkvLmxvY2FsL3N0YXRlL2hlcHRhLWNvbXB1dGUvam9icy8zYjJlYjU1YzJjNGU3ZTUwMWE1YjBkMWFmOGUzOTE2MmVmYTM2ZTg0MWYxMjk5ODlkZWU0MjYxZDU3Nzk5ZTczL291dHB1dHMvYXJ0aWZhY3RzIiwiLS1yb3V0ZXIiLCIvaG9tZS9xaWFuLXFpLy5sb2NhbC9zdGF0ZS9oZXB0YS1jb21wdXRlL2pvYnMvM2IyZWI1NWMyYzRlN2U1MDFhNWIwZDFhZjhlMzkxNjJlZmEzNmU4NDFmMTI5OTg5ZGVlNDI2MWQ1Nzc5OWU3My9vdXRwdXRzL3JvdXRlci1yZWNlaXB0Lmpzb24iLCItLXN0ZG91dCIsIi9ob21lL3FpYW4tcWkvLmxvY2FsL3N0YXRlL2hlcHRhLWNvbXB1dGUvam9icy8zYjJlYjU1YzJjNGU3ZTUwMWE1YjBkMWFmOGUzOTE2MmVmYTM2ZTg0MWYxMjk5ODlkZWU0MjYxZDU3Nzk5ZTczL291dHB1dHMvbG9ncy9zdGRvdXQubG9nIiwiLS1zdGRlcnIiLCIvaG9tZS9xaWFuLXFpLy5sb2NhbC9zdGF0ZS9oZXB0YS1jb21wdXRlL2pvYnMvM2IyZWI1NWMyYzRlN2U1MDFhNWIwZDFhZjhlMzkxNjJlZmEzNmU4NDFmMTI5OTg5ZGVlNDI2MWQ1Nzc5OWU3My9vdXRwdXRzL2xvZ3Mvc3RkZXJyLmxvZyIsIi0tb3V0IiwiL2hvbWUvcWlhbi1xaS9IZXB0YVJ1bnRpbWVUYXNrcy9uZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXYxL2NvbGxlY3RlZF9yZWFkYmFja192MSJdLCJjcHVfcXVvdGFfcGVyY2VudCI6MTAwLCJjd2QiOiIvaG9tZS9xaWFuLXFpIiwiZXhlY3V0YWJsZSI6Ii91c3IvYmluL3B5dGhvbjMiLCJob3N0Ijoicm9nIiwiaWRlbXBvdGVuY3lfa2V5IjoibmR1LW9iamVjdGl2ZS1jbG9jay1jb2xhYi0yOWMyMTYyMi12MS1yZWFkLWNvbGxlY3RlZCIsIm1lbW9yeV9tYXhfYnl0ZXMiOjUzNjg3MDkxMiwibmljZSI6MTUsInRpbWVvdXRfc2Vjb25kcyI6OTB9Cg==\",\"eof\":true,\"next_offset\":1060,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-v1/prepared_inputs/NORMAL_READ_COLLECTED.json\",\"size\":1060,\"version\":\"66306:45776448:1060:1798685347680033487:1798685347680033487\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_tomas_prepared_RESULT.json_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_sha256\":\"401e163961825d262383aeea9133570e4c19c4c218925577e9daac16aa848dbf\",\"data_base64\":\"eyJhY3R1YWwiOm51bGwsIm5ld19jbG91ZF9jYWxscyI6MCwibm9ybWFscyI6eyJOT1JNQUxfQ09MTEVDVC5qc29uIjp7ImJ5dGVzIjozNTUsInNoYTI1NiI6IjYwM2UzZTE4NTYzYzQzMzdmYWRlYTdkZTliZGVkODBlZWJhNjIxYjgwNTRmNWZlNTlmZTNlNzFiMTQ3M2JlZjMifSwiTk9STUFMX0VYRUNVVEUuanNvbiI6eyJieXRlcyI6MzMwLCJzaGEyNTYiOiI3OTNjNzhjNzE2ZDViYzQ2MzFmZDFhYjdkMWEwNTU3ZWFiOGEzYjFiYTExY2ZkZmZmYTc1MzU3NjQ3MmNjNjA0In0sIk5PUk1BTF9JTlNQRUNULmpzb24iOnsiYnl0ZXMiOjMzMiwic2hhMjU2IjoiZDNlM2YwOTYyYmRmOWQ1YzczNGE5M2YwZjc5ODMyZmNlZmE4YjU2NjY2NWQ2MDU3YTgyNzYzZTljZjViZjFmNCJ9LCJOT1JNQUxfUExBTi5qc29uIjp7ImJ5dGVzIjoxMjAxLCJzaGEyNTYiOiIzN2M2MWM1YzdhZjIxZTBiMjQwMDc1NjFiYTgxZTc0MzYwZjgyMzNlYTg4MjNjZWEzNjUzYTRmN2RhYzNmYjk4In0sIk5PUk1BTF9SRUFEX0NPTExFQ1RFRC5qc29uIjp7ImJ5dGVzIjoxMDc4LCJzaGEyNTYiOiJhNWM0MzJhYTM2MDg5OTNmZjRiMzViMDZkN2MxNmJiZjk3YWM0MDIxNDA2ZDg5MDE0MTM1NDY1NDI5Yjc3MGFkIn19LCJwYXNzZWQiOnRydWUsInByaXZhdGVfaW5wdXRzIjp7ImZpbGVzIjpbeyJieXRlcyI6MjMwMDA2LCJuYW1lIjoiQ0FSUklFUl9TT1VSQ0UuemlwIiwicGF0aCI6Ii9ob21lL3FpYW4tcWkvSGVwdGFSdW50aW1lVGFza3MvbmR1LW9iamVjdGl2ZS1jbG9jay1jb2xhYi0yOWMyMTYyMi10b21hcy12MS9wcmVwYXJlZF9pbnB1dHMvQ0FSUklFUl9TT1VSQ0UuemlwIiwic2hhMjU2IjoiODA5MzlkNzY3YzM2MDc3MjVhYTRkMWViMzJjZGRmOGJmYTM2YTA5NGQ1M2Q5NGFjMzBkNTY5YmYxYzc1ZmVhYSJ9LHsiYnl0ZXMiOjEwNjUsIm5hbWUiOiJST09UX1BMQU4uanNvbiIsInBhdGgiOiIvaG9tZS9xaWFuLXFpL0hlcHRhUnVudGltZVRhc2tzL25kdS1vYmplY3RpdmUtY2xvY2stY29sYWItMjljMjE2MjItdG9tYXMtdjEvcHJlcGFyZWRfaW5wdXRzL1JPT1RfUExBTi5qc29uIiwic2hhMjU2IjoiZDllZTM0MjlmYThlODM0YjQxYjZhYjYxOTA5NmI2NjM4OTJkNjhkNDg4MDZhYTc2M2QyNzI2OGRkNGRkNDQ1MSJ9XSwiaXNfcHJpdmF0ZSI6dHJ1ZSwibGljZW5zZV9uYW1lIjoiTGljZW5zZVJlZi1UYXNrUHJpdmF0ZSIsIm93bmluZ190YXNrIjoibmR1LW9iamVjdGl2ZS1jbG9jay1jb2xhYi0yOWMyMTYyMi10b21hcy12MSIsInNjaGVtYSI6ImhlcHRhLXByaXZhdGUtaW5wdXQtbWFuaWZlc3QtdjEiLCJ0b3RhbF9ieXRlcyI6MjMxMDcxfSwicHJvdmlkZXJfbG9ja3Nfb2JzZXJ2ZWRfdW50b3VjaGVkIjp7Ii5oZXB0YS1sb2NrLWNmOGU2NGMxNjc2MDI0Mzc3NDA2M2ZiMiI6eyJwaW4iOnsiYnl0ZXMiOjAsInNoYTI1NiI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifSwidG9rZW4iOls2NjMwNiw0NTY2MzIxNSwzMzE1MiwxMDAwLDEsMCwxNzk4Njg1NjMyOTgzMzM0NzAyLDE3OTg2ODU2MzI5ODMzMzQ3MDJdfX0sInJldmlldyI6eyJieXRlcyI6MTA2NSwic2hhMjU2IjoiZDllZTM0MjlmYThlODM0YjQxYjZhYjYxOTA5NmI2NjM4OTJkNjhkNDg4MDZhYTc2M2QyNzI2OGRkNGRkNDQ1MSJ9LCJzY2hlbWEiOiJvYmplY3RpdmUtY2xvY2stY29sYWItcHJlcGFyZWQtaW5wdXRzLXYxIiwic291cmNlX2FmdGVyIjp7IkFVVEhPUl9TT1VSQ0VfUkVWSUVXLm1kIjp7InBpbiI6eyJieXRlcyI6MzU1Nywic2hhMjU2IjoiNGVhMDI4OTYxOGY1YTdjZGUyM2IyZmY1MzQ3NWEzY2QxM2Y2NTE1OGU0NjMxOWE2Mjc2NGZkYjhlMzliN2UxNCJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYzMTk0LDMzMTUyLDEwMDAsMSwzNTU3LDE3OTg2ODU2MjMwMDMzNTgzMjcsMTc5ODY4NTYyMzAwMzM1ODMyN119LCJDT0xBQl9FTlRSWS5weSI6eyJwaW4iOnsiYnl0ZXMiOjM2ODQwLCJzaGEyNTYiOiI4YzBhN2FlZWIyMjJmMzYzZTJkNDM1NjU1YTM5NzFjMDQ4NzM4NDAyYWJiMmU2ZGNlMTNlOTlkOTcwNTViY2FmIn0sInRva2VuIjpbNjYzMDYsNDU2NjMxOTYsMzMxNTIsMTAwMCwxLDM2ODQwLDE3OTg2ODU2MjMwMDQzNTgzMjQsMTc5ODY4NTYyMzAwNDM1ODMyNF19LCJJTlRFUkZBQ0UuanNvbiI6eyJwaW4iOnsiYnl0ZXMiOjIyNjgsInNoYTI1NiI6IjEzMGViODA0ZGMxMzFjZDFmMTM2ODQ1Y2I1ZTRkOWYzZjIzNmQzNmQ2ZDY3NTE0MzQxN2MzMTE0OWFmZjYwYjcifSwidG9rZW4iOls2NjMwNiw0NTY2MzE5NywzMzE1MiwxMDAwLDEsMjI2OCwxNzk4Njg1NjIzMDA2MzU4MzIwLDE3OTg2ODU2MjMwMDYzNTgzMjBdfSwiUFJFUEFSRV9JTlBVVFMucHkiOnsicGluIjp7ImJ5dGVzIjoxMjE3Niwic2hhMjU2IjoiZjgyZWNjMTMwM2QyZTBiYWM1OTkzYjc2NjFjOGVlMzljM2M0OWJmMmJlYjkyMDVlOWFkY2Q3NzZjMzhkNzdmMiJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYzMTk4LDMzMTUyLDEwMDAsMSwxMjE3NiwxNzk4Njg1NjIzMDA3MzU4MzE3LDE3OTg2ODU2MjMwMDczNTgzMTddfSwiUkVBRE1FX1pILm1kIjp7InBpbiI6eyJieXRlcyI6NDk2NCwic2hhMjU2IjoiNTYwMGM4MTdmZGNhOTk2N2FjODBhYTY3MDM4ODY0MzViYTIzOGY3NTFjMWEzYmZmMWQzYjhhYTU5YzVmNWI4MCJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYzMTk5LDMzMTUyLDEwMDAsMSw0OTY0LDE3OTg2ODU2MjMwMDgzNTgzMTUsMTc5ODY4NTYyMzAwODM1ODMxNV19LCJSRUFEX0NPTExFQ1RFRC5weSI6eyJwaW4iOnsiYnl0ZXMiOjI2MzY0LCJzaGEyNTYiOiJjMzljMDhjZTQ3ZmY0YzE5ZjYwY2I5ZDM1YjMxOWFmMmViNDcyYmIzM2RhZjg5OTUwMzkyOWE2NDVkYjY3NWU3In0sInRva2VuIjpbNjYzMDYsNDU2NjMyMDAsMzMxNTIsMTAwMCwxLDI2MzY0LDE3OTg2ODU2MjMwMDkzNTgzMTMsMTc5ODY4NTYyMzAwOTM1ODMxM119LCJSRU1PVEVfU0VRVUVOQ0VfWkgubWQiOnsicGluIjp7ImJ5dGVzIjo3MjcyLCJzaGEyNTYiOiIyNDc2ZWUyNTFhYWI1YzNkNmU1MjRmYzRiNjAwYTU3YjQzMTk5ZTE0Y2ExMWEyOGJiMGE4MjIxYWEyODc1Mjk2In0sInRva2VuIjpbNjYzMDYsNDU2NjMyMDIsMzMxNTIsMTAwMCwxLDcyNzIsMTc5ODY4NTYyMzAxMDM1ODMxMCwxNzk4Njg1NjIzMDEwMzU4MzEwXX0sIlJFU09VUkNFX0NPTlRSQUNULmpzb24iOnsicGluIjp7ImJ5dGVzIjozMjQ2LCJzaGEyNTYiOiJiNTdmNjRjMjE3NTJkNDIyYjI3ZmJjMmNhZWNiY2Y0ZDZiMmE3ZWYyYzgwNmNlODI1MmRhMzBlNTQ3NGU1MTZlIn0sInRva2VuIjpbNjYzMDYsNDU2NjMyMDMsMzMxNTIsMTAwMCwxLDMyNDYsMTc5ODY4NTYyMzAxMTM1ODMwOCwxNzk4Njg1NjIzMDExMzU4MzA4XX0sIlJFU09VUkNFX1BST09GX1pILm1kIjp7InBpbiI6eyJieXRlcyI6Mzc4OSwic2hhMjU2IjoiMGY5NmEyZTI4NDk2N2U1NzA3ODViODZmZDllZmFlM2JjNThiOWI0ZTVkZWI2NDRlOWVhNDU3NTBkN2FkYTlhYiJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYzMjA0LDMzMTUyLDEwMDAsMSwzNzg5LDE3OTg2ODU2MjMwMTQzNTgzMDEsMTc5ODY4NTYyMzAxNDM1ODMwMV19LCJST09UX1BMQU4udGVtcGxhdGUuanNvbiI6eyJwaW4iOnsiYnl0ZXMiOjgwNCwic2hhMjU2IjoiN2JhNDM2NWVhMjc4ZWFkYzIzM2M1NGU4NmIwMDFmNjgzZTdjMDE5MjkyYTMzMDMwNWZkNzM1ZTdlZDRiYWJhYyJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYzMjA1LDMzMTUyLDEwMDAsMSw4MDQsMTc5ODY4NTYyMzAxNzA1MDI2OCwxNzk4Njg1NjIzMDE3MDUwMjY4XX0sIlNDSEVEVUxJTkdfQ0hBTkdFX1pILm1kIjp7InBpbiI6eyJieXRlcyI6MTIwMywic2hhMjU2IjoiOGY3ZmI4MGRkNDFmZjU2ZTYxNmQ1N2Y5M2UxZjMxM2YzMDdhNWQ4YWY4MDVjZDljODYwZTBkMTY4N2IzNWE4YSJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYzMjA2LDMzMTUyLDEwMDAsMSwxMjAzLDE3OTg2ODU2MjMwMTgzNTgyOTEsMTc5ODY4NTYyMzAxODM1ODI5MV19LCJTT1VSQ0VfTUFOSUZFU1QuanNvbiI6eyJwaW4iOnsiYnl0ZXMiOjIxMTIsInNoYTI1NiI6ImM2NWNjNjg4YzUxZjMzYjRiMjM1M2I0MDlmYjBjNWEyNGRkOTFiMDVhYzVlY2U3NTkzNjI4YzY4MzBiYzM4NWUifSwidG9rZW4iOls2NjMwNiw0NTY2MzIwOCwzMzE1MiwxMDAwLDEsMjExMiwxNzk4Njg1NjIzMDE5MzU4Mjg5LDE3OTg2ODU2MjMwMTkzNTgyODldfSwicHJvdmVuYW5jZS9VVElMSVRZX1NPVVJDRS56aXAiOnsicGluIjp7ImJ5dGVzIjoxMjM4OTEsInNoYTI1NiI6IjY4NjYzNmZhZGVmNWY1MjNkMmQ2MjkwZWNmMGFkNzU0ZDBkZjJmYzA3ZDgyMjFjYmVkYTY1MjA1MDJlNTJjNWIifSwidG9rZW4iOls2NjMwNiw0NTY2MzIxMCwzMzE1MiwxMDAwLDEsMTIzODkxLDE3OTg2ODU2MjMwMjIzNTgyODIsMTc5ODY4NTYyMzAyMjM1ODI4Ml19fSwic291cmNlX2JlZm9yZSI6eyJBVVRIT1JfU09VUkNFX1JFVklFVy5tZCI6eyJwaW4iOnsiYnl0ZXMiOjM1NTcsInNoYTI1NiI6IjRlYTAyODk2MThmNWE3Y2RlMjNiMmZmNTM0NzVhM2NkMTNmNjUxNThlNDYzMTlhNjI3NjRmZGI4ZTM5YjdlMTQifSwidG9rZW4iOls2NjMwNiw0NTY2MzE5NCwzMzE1MiwxMDAwLDEsMzU1NywxNzk4Njg1NjIzMDAzMzU4MzI3LDE3OTg2ODU2MjMwMDMzNTgzMjddfSwiQ09MQUJfRU5UUlkucHkiOnsicGluIjp7ImJ5dGVzIjozNjg0MCwic2hhMjU2IjoiOGMwYTdhZWViMjIyZjM2M2UyZDQzNTY1NWEzOTcxYzA0ODczODQwMmFiYjJlNmRjZTEzZTk5ZDk3MDU1YmNhZiJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYzMTk2LDMzMTUyLDEwMDAsMSwzNjg0MCwxNzk4Njg1NjIzMDA0MzU4MzI0LDE3OTg2ODU2MjMwMDQzNTgzMjRdfSwiSU5URVJGQUNFLmpzb24iOnsicGluIjp7ImJ5dGVzIjoyMjY4LCJzaGEyNTYiOiIxMzBlYjgwNGRjMTMxY2QxZjEzNjg0NWNiNWU0ZDlmM2YyMzZkMzZkNmQ2NzUxNDM0MTdjMzExNDlhZmY2MGI3In0sInRva2VuIjpbNjYzMDYsNDU2NjMxOTcsMzMxNTIsMTAwMCwxLDIyNjgsMTc5ODY4NTYyMzAwNjM1ODMyMCwxNzk4Njg1NjIzMDA2MzU4MzIwXX0sIlBSRVBBUkVfSU5QVVRTLnB5Ijp7InBpbiI6eyJieXRlcyI6MTIxNzYsInNoYTI1NiI6ImY4MmVjYzEzMDNkMmUwYmFjNTk5M2I3NjYxYzhlZTM5YzNjNDliZjJiZWI5MjA1ZTlhZGNkNzc2YzM4ZDc3ZjIifSwidG9rZW4iOls2NjMwNiw0NTY2MzE5OCwzMzE1MiwxMDAwLDEsMTIxNzYsMTc5ODY4NTYyMzAwNzM1ODMxNywxNzk4Njg1NjIzMDA3MzU4MzE3XX0sIlJFQURNRV9aSC5tZCI6eyJwaW4iOnsiYnl0ZXMiOjQ5NjQsInNoYTI1NiI6IjU2MDBjODE3ZmRjYTk5NjdhYzgwYWE2NzAzODg2NDM1YmEyMzhmNzUxYzFhM2JmZjFkM2I4YWE1OWM1ZjViODAifSwidG9rZW4iOls2NjMwNiw0NTY2MzE5OSwzMzE1MiwxMDAwLDEsNDk2NCwxNzk4Njg1NjIzMDA4MzU4MzE1LDE3OTg2ODU2MjMwMDgzNTgzMTVdfSwiUkVBRF9DT0xMRUNURUQucHkiOnsicGluIjp7ImJ5dGVzIjoyNjM2NCwic2hhMjU2IjoiYzM5YzA4Y2U0N2ZmNGMxOWY2MGNiOWQzNWIzMTlhZjJlYjQ3MmJiMzNkYWY4OTk1MDM5MjlhNjQ1ZGI2NzVlNyJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYzMjAwLDMzMTUyLDEwMDAsMSwyNjM2NCwxNzk4Njg1NjIzMDA5MzU4MzEzLDE3OTg2ODU2MjMwMDkzNTgzMTNdfSwiUkVNT1RFX1NFUVVFTkNFX1pILm1kIjp7InBpbiI6eyJieXRlcyI6NzI3Miwic2hhMjU2IjoiMjQ3NmVlMjUxYWFiNWMzZDZlNTI0ZmM0YjYwMGE1N2I0MzE5OWUxNGNhMTFhMjhiYjBhODIyMWFhMjg3NTI5NiJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYzMjAyLDMzMTUyLDEwMDAsMSw3MjcyLDE3OTg2ODU2MjMwMTAzNTgzMTAsMTc5ODY4NTYyMzAxMDM1ODMxMF19LCJSRVNPVVJDRV9DT05UUkFDVC5qc29uIjp7InBpbiI6eyJieXRlcyI6MzI0Niwic2hhMjU2IjoiYjU3ZjY0YzIxNzUyZDQyMmIyN2ZiYzJjYWVjYmNmNGQ2YjJhN2VmMmM4MDZjZTgyNTJkYTMwZTU0NzRlNTE2ZSJ9LCJ0b2tlbiI6WzY2MzA2LDQ1NjYzMjAzLDMzMTUyLDEwMDAsMSwzMjQ2LDE3OTg2ODU2MjMwMTEzNTgzMDgsMTc5ODY4NTYyMzAxMTM1ODMwOF19LCJSRVNPVVJDRV9QUk9PRl9aSC5tZCI6eyJwaW4iOnsiYnl0ZXMiOjM3ODksInNoYTI1NiI6IjBmOTZhMmUyODQ5NjdlNTcwNzg1Yjg2ZmQ5ZWZhZTNiYzU4YjliNGU1ZGViNjQ0ZTllYTQ1NzUwZDdhZGE5YWIifSwidG9rZW4iOls2NjMwNiw0NTY2MzIwNCwzMzE1MiwxMDAwLDEsMzc4OSwxNzk4Njg1NjIzMDE0MzU4MzAxLDE3OTg2ODU2MjMwMTQzNTgzMDFdfSwiUk9PVF9QTEFOLnRlbXBsYXRlLmpzb24iOnsicGluIjp7ImJ5dGVzIjo4MDQsInNoYTI1NiI6IjdiYTQzNjVlYTI3OGVhZGMyMzNjNTRlODZiMDAxZjY4M2U3YzAxOTI5MmEzMzAzMDVmZDczNWU3ZWQ0YmFiYWMifSwidG9rZW4iOls2NjMwNiw0NTY2MzIwNSwzMzE1MiwxMDAwLDEsODA0LDE3OTg2ODU2MjMwMTcwNTAyNjgsMTc5ODY4NTYyMzAxNzA1MDI2OF19LCJTQ0hFRFVMSU5HX0NIQU5HRV9aSC5tZCI6eyJwaW4iOnsiYnl0ZXMiOjEyMDMsInNoYTI1NiI6IjhmN2ZiODBkZDQxZmY1NmU2MTZkNTdmOTNlMWYzMTNmMzA3YTVkOGFmODA1Y2Q5Yzg2MGUwZDE2ODdiMzVhOGEifSwidG9rZW4iOls2NjMwNiw0NTY2MzIwNiwzMzE1MiwxMDAwLDEsMTIwMywxNzk4Njg1NjIzMDE4MzU4MjkxLDE3OTg2ODU2MjMwMTgzNTgyOTFdfSwiU09VUkNFX01BTklGRVNULmpzb24iOnsicGluIjp7ImJ5dGVzIjoyMTEyLCJzaGEyNTYiOiJjNjVjYzY4OGM1MWYzM2I0YjIzNTNiNDA5ZmIwYzVhMjRkZDkxYjA1YWM1ZWNlNzU5MzYyOGM2ODMwYmMzODVlIn0sInRva2VuIjpbNjYzMDYsNDU2NjMyMDgsMzMxNTIsMTAwMCwxLDIxMTIsMTc5ODY4NTYyMzAxOTM1ODI4OSwxNzk4Njg1NjIzMDE5MzU4Mjg5XX0sInByb3ZlbmFuY2UvVVRJTElUWV9TT1VSQ0UuemlwIjp7InBpbiI6eyJieXRlcyI6MTIzODkxLCJzaGEyNTYiOiI2ODY2MzZmYWRlZjVmNTIzZDJkNjI5MGVjZjBhZDc1NGQwZGYyZmMwN2Q4MjIxY2JlZGE2NTIwNTAyZTUyYzViIn0sInRva2VuIjpbNjYzMDYsNDU2NjMyMTAsMzMxNTIsMTAwMCwxLDEyMzg5MSwxNzk4Njg1NjIzMDIyMzU4MjgyLDE3OTg2ODU2MjMwMjIzNTgyODJdfX0sInNvdXJjZV9tYW5pZmVzdF9zaGEyNTYiOiJjNjVjYzY4OGM1MWYzM2I0YjIzNTNiNDA5ZmIwYzVhMjRkZDkxYjA1YWM1ZWNlNzU5MzYyOGM2ODMwYmMzODVlIiwidGFzayI6Im5kdS1vYmplY3RpdmUtY2xvY2stY29sYWItMjljMjE2MjItdG9tYXMtdjEifQo=\",\"eof\":true,\"next_offset\":7232,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-tomas-v1/prepared_inputs/RESULT.json\",\"size\":7232,\"version\":\"66306:45663230:7232:1798685634589330905:1798685634589330905\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_tomas_prepared_PRIVATE_INPUT_MANIFEST.json_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_sha256\":\"3d9a85c708281a28f4458f8c80f9f6dcbb15d76800c42b6a88bd2b6fc8a9d308\",\"data_base64\":\"eyJmaWxlcyI6W3siYnl0ZXMiOjIzMDAwNiwibmFtZSI6IkNBUlJJRVJfU09VUkNFLnppcCIsInBhdGgiOiIvaG9tZS9xaWFuLXFpL0hlcHRhUnVudGltZVRhc2tzL25kdS1vYmplY3RpdmUtY2xvY2stY29sYWItMjljMjE2MjItdG9tYXMtdjEvcHJlcGFyZWRfaW5wdXRzL0NBUlJJRVJfU09VUkNFLnppcCIsInNoYTI1NiI6IjgwOTM5ZDc2N2MzNjA3NzI1YWE0ZDFlYjMyY2RkZjhiZmEzNmEwOTRkNTNkOTRhYzMwZDU2OWJmMWM3NWZlYWEifSx7ImJ5dGVzIjoxMDY1LCJuYW1lIjoiUk9PVF9QTEFOLmpzb24iLCJwYXRoIjoiL2hvbWUvcWlhbi1xaS9IZXB0YVJ1bnRpbWVUYXNrcy9uZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXRvbWFzLXYxL3ByZXBhcmVkX2lucHV0cy9ST09UX1BMQU4uanNvbiIsInNoYTI1NiI6ImQ5ZWUzNDI5ZmE4ZTgzNGI0MWI2YWI2MTkwOTZiNjYzODkyZDY4ZDQ4ODA2YWE3NjNkMjcyNjhkZDRkZDQ0NTEifV0sImlzX3ByaXZhdGUiOnRydWUsImxpY2Vuc2VfbmFtZSI6IkxpY2Vuc2VSZWYtVGFza1ByaXZhdGUiLCJvd25pbmdfdGFzayI6Im5kdS1vYmplY3RpdmUtY2xvY2stY29sYWItMjljMjE2MjItdG9tYXMtdjEiLCJzY2hlbWEiOiJoZXB0YS1wcml2YXRlLWlucHV0LW1hbmlmZXN0LXYxIiwidG90YWxfYnl0ZXMiOjIzMTA3MX0K\",\"eof\":true,\"next_offset\":666,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-tomas-v1/prepared_inputs/PRIVATE_INPUT_MANIFEST.json\",\"size\":666,\"version\":\"66306:45663221:666:1798685634582330922:1798685634582330922\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_tomas_prepared_NORMAL_PLAN.json_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_sha256\":\"37c61c5c7af21e0b24007561ba81e74360f8233ea8823cea3653a4f7dac3fb98\",\"data_base64\":\"eyJhcmdzIjpbInBsYW4iLCItLXJlcXVlc3QtaWQiLCJuZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXRvbWFzLXYxIiwiLS1zb3VyY2UiLCIvaG9tZS9xaWFuLXFpL0hlcHRhUnVudGltZVRhc2tzL25kdS1vYmplY3RpdmUtY2xvY2stY29sYWItMjljMjE2MjItdG9tYXMtdjEvc291cmNlX3BhY2thZ2UvQ09MQUJfRU5UUlkucHkiLCItLXByb3ZpZGVyIiwiY29sYWIiLCItLWFjY291bnQiLCJ0b21hcyIsIi0tYWNjZWxlcmF0b3IiLCJjcHUiLCItLXRpbWVvdXQiLCI2MDAiLCItLWNvbGFiLXJlc291cmNlLXByb2ZpbGUiLCJwcml2YXRlLW1sLWNwdTYwMC1hczE2Zy1hcnQ5Nm0tdjEiLCItLWNvbGFiLXByaXZhdGUtaW5wdXRzLWNwdTYwMC12MSIsIi0tcHJpdmF0ZS1pbnB1dC1tYW5pZmVzdCIsIi9ob21lL3FpYW4tcWkvSGVwdGFSdW50aW1lVGFza3MvbmR1LW9iamVjdGl2ZS1jbG9jay1jb2xhYi0yOWMyMTYyMi10b21hcy12MS9wcmVwYXJlZF9pbnB1dHMvUFJJVkFURV9JTlBVVF9NQU5JRkVTVC5qc29uIiwiLS1hcnRpZmFjdCIsIlVUSUxJVFkucGFydDAwIiwiLS1hcnRpZmFjdCIsIlVUSUxJVFkucGFydDAxIiwiLS1hcnRpZmFjdCIsIlVUSUxJVFkucGFydDAyIiwiLS1hcnRpZmFjdCIsIlVUSUxJVFkucGFydDAzIiwiLS1hcnRpZmFjdCIsIlVUSUxJVFkucGFydDA0IiwiLS1hcnRpZmFjdCIsIlVUSUxJVFkucGFydDA1IiwiLS1hcnRpZmFjdCIsIlVUSUxJVFkucGFydDA2IiwiLS1hcnRpZmFjdCIsIlVUSUxJVFkucGFydDA3IiwiLS1hcnRpZmFjdCIsIlVUSUxJVFkucGFydDA4IiwiLS1hcnRpZmFjdCIsIlVUSUxJVFkucGFydDA5IiwiLS1hcnRpZmFjdCIsIlVUSUxJVFkucGFydDEwIiwiLS1hcnRpZmFjdCIsIlVUSUxJVFkucGFydDExIiwiLS1hcnRpZmFjdCIsIlVUSUxJVFkubWFuaWZlc3QuanNvbiIsIi0tYXJ0aWZhY3QiLCJVVElMSVRZLlNUQVRFLmpzb24iXSwiY3B1X3F1b3RhX3BlcmNlbnQiOjEwMCwiY3dkIjoiL2hvbWUvcWlhbi1xaSIsImV4ZWN1dGFibGUiOiIvaG9tZS9xaWFuLXFpLy5sb2NhbC9iaW4vaGVwdGEtY29tcHV0ZSIsImhvc3QiOiJyb2ciLCJpZGVtcG90ZW5jeV9rZXkiOiJuZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXRvbWFzLXYxLXBsYW4iLCJtZW1vcnlfbWF4X2J5dGVzIjoxMDczNzQxODI0LCJuaWNlIjoxNSwidGltZW91dF9zZWNvbmRzIjoyNDB9Cg==\",\"eof\":true,\"next_offset\":1201,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-tomas-v1/prepared_inputs/NORMAL_PLAN.json\",\"size\":1201,\"version\":\"66306:45663222:1201:1798685634583330919:1798685634583330919\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_tomas_prepared_NORMAL_EXECUTE.json_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_sha256\":\"793c78c716d5bc4631fd1ab7d1a0557eab8a3b1ba11cfdfffa753576472cc604\",\"data_base64\":\"eyJhcmdzIjpbImV4ZWN1dGUiLCItLXJlcXVlc3QtaWQiLCJuZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXRvbWFzLXYxIl0sImNwdV9xdW90YV9wZXJjZW50IjoxMDAsImN3ZCI6Ii9ob21lL3FpYW4tcWkiLCJleGVjdXRhYmxlIjoiL2hvbWUvcWlhbi1xaS8ubG9jYWwvYmluL2hlcHRhLWNvbXB1dGUiLCJob3N0Ijoicm9nIiwiaWRlbXBvdGVuY3lfa2V5IjoibmR1LW9iamVjdGl2ZS1jbG9jay1jb2xhYi0yOWMyMTYyMi10b21hcy12MS1leGVjdXRlIiwibWVtb3J5X21heF9ieXRlcyI6MTA3Mzc0MTgyNCwibmljZSI6MTUsInRpbWVvdXRfc2Vjb25kcyI6MTgwMH0K\",\"eof\":true,\"next_offset\":330,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-tomas-v1/prepared_inputs/NORMAL_EXECUTE.json\",\"size\":330,\"version\":\"66306:45663223:330:1798685634584330917:1798685634584330917\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_tomas_prepared_NORMAL_INSPECT.json_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_sha256\":\"d3e3f0962bdf9d5c734a93f0f79832fcefa8b566665d6057a82763e9cf5bf1f4\",\"data_base64\":\"eyJhcmdzIjpbImluc3BlY3QiLCItLXJlcXVlc3QtaWQiLCJuZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXRvbWFzLXYxIl0sImNwdV9xdW90YV9wZXJjZW50IjoxMDAsImN3ZCI6Ii9ob21lL3FpYW4tcWkiLCJleGVjdXRhYmxlIjoiL2hvbWUvcWlhbi1xaS8ubG9jYWwvYmluL2hlcHRhLWNvbXB1dGUiLCJob3N0Ijoicm9nIiwiaWRlbXBvdGVuY3lfa2V5IjoibmR1LW9iamVjdGl2ZS1jbG9jay1jb2xhYi0yOWMyMTYyMi10b21hcy12MS1pbnNwZWN0LTAxIiwibWVtb3J5X21heF9ieXRlcyI6MTA3Mzc0MTgyNCwibmljZSI6MTUsInRpbWVvdXRfc2Vjb25kcyI6MTgwfQo=\",\"eof\":true,\"next_offset\":332,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-tomas-v1/prepared_inputs/NORMAL_INSPECT.json\",\"size\":332,\"version\":\"66306:45663224:332:1798685634585330914:1798685634585330914\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_tomas_prepared_NORMAL_COLLECT.json_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_sha256\":\"603e3e18563c4337fadea7de9bded80eeba621b8054f5fe59fe3e71b1473bef3\",\"data_base64\":\"eyJhcmdzIjpbImNvbGxlY3QiLCItLXJlcXVlc3QtaWQiLCJuZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXRvbWFzLXYxIiwiLS1tYXgtYnl0ZXMiLCIxMDA2NjMyOTYiXSwiY3B1X3F1b3RhX3BlcmNlbnQiOjEwMCwiY3dkIjoiL2hvbWUvcWlhbi1xaSIsImV4ZWN1dGFibGUiOiIvaG9tZS9xaWFuLXFpLy5sb2NhbC9iaW4vaGVwdGEtY29tcHV0ZSIsImhvc3QiOiJyb2ciLCJpZGVtcG90ZW5jeV9rZXkiOiJuZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXRvbWFzLXYxLWNvbGxlY3QiLCJtZW1vcnlfbWF4X2J5dGVzIjoxMDczNzQxODI0LCJuaWNlIjoxNSwidGltZW91dF9zZWNvbmRzIjo5MDB9Cg==\",\"eof\":true,\"next_offset\":355,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-tomas-v1/prepared_inputs/NORMAL_COLLECT.json\",\"size\":355,\"version\":\"66306:45663226:355:1798685634586330912:1798685634586330912\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "utility_tomas_prepared_NORMAL_READ_COLLECTED.json_original": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_sha256\":\"a5c432aa3608993ff4b35b06d7c16bbf97ac4021406d89014135465429b770ad\",\"data_base64\":\"eyJhcmdzIjpbIi1FIiwiLXMiLCItUyIsIi1CIiwiLXUiLCIvaG9tZS9xaWFuLXFpL0hlcHRhUnVudGltZVRhc2tzL25kdS1vYmplY3RpdmUtY2xvY2stY29sYWItMjljMjE2MjItdG9tYXMtdjEvc291cmNlX3BhY2thZ2UvUkVBRF9DT0xMRUNURUQucHkiLCItLWFydGlmYWN0cyIsIi9ob21lL3FpYW4tcWkvLmxvY2FsL3N0YXRlL2hlcHRhLWNvbXB1dGUvam9icy8xMzc5NzY5ODAwNDNlNTZiZjdmYWRlYWJkZjQ5NDJhZjQ4MTgwYzZmNTA5NDlhMjg5MjdkNTk3MGJmZWYyMjBhL291dHB1dHMvYXJ0aWZhY3RzIiwiLS1yb3V0ZXIiLCIvaG9tZS9xaWFuLXFpLy5sb2NhbC9zdGF0ZS9oZXB0YS1jb21wdXRlL2pvYnMvMTM3OTc2OTgwMDQzZTU2YmY3ZmFkZWFiZGY0OTQyYWY0ODE4MGM2ZjUwOTQ5YTI4OTI3ZDU5NzBiZmVmMjIwYS9vdXRwdXRzL3JvdXRlci1yZWNlaXB0Lmpzb24iLCItLXN0ZG91dCIsIi9ob21lL3FpYW4tcWkvLmxvY2FsL3N0YXRlL2hlcHRhLWNvbXB1dGUvam9icy8xMzc5NzY5ODAwNDNlNTZiZjdmYWRlYWJkZjQ5NDJhZjQ4MTgwYzZmNTA5NDlhMjg5MjdkNTk3MGJmZWYyMjBhL291dHB1dHMvbG9ncy9zdGRvdXQubG9nIiwiLS1zdGRlcnIiLCIvaG9tZS9xaWFuLXFpLy5sb2NhbC9zdGF0ZS9oZXB0YS1jb21wdXRlL2pvYnMvMTM3OTc2OTgwMDQzZTU2YmY3ZmFkZWFiZGY0OTQyYWY0ODE4MGM2ZjUwOTQ5YTI4OTI3ZDU5NzBiZmVmMjIwYS9vdXRwdXRzL2xvZ3Mvc3RkZXJyLmxvZyIsIi0tb3V0IiwiL2hvbWUvcWlhbi1xaS9IZXB0YVJ1bnRpbWVUYXNrcy9uZHUtb2JqZWN0aXZlLWNsb2NrLWNvbGFiLTI5YzIxNjIyLXRvbWFzLXYxL2NvbGxlY3RlZF9yZWFkYmFja192MSJdLCJjcHVfcXVvdGFfcGVyY2VudCI6MTAwLCJjd2QiOiIvaG9tZS9xaWFuLXFpIiwiZXhlY3V0YWJsZSI6Ii91c3IvYmluL3B5dGhvbjMiLCJob3N0Ijoicm9nIiwiaWRlbXBvdGVuY3lfa2V5IjoibmR1LW9iamVjdGl2ZS1jbG9jay1jb2xhYi0yOWMyMTYyMi10b21hcy12MS1yZWFkLWNvbGxlY3RlZCIsIm1lbW9yeV9tYXhfYnl0ZXMiOjUzNjg3MDkxMiwibmljZSI6MTUsInRpbWVvdXRfc2Vjb25kcyI6OTB9Cg==\",\"eof\":true,\"next_offset\":1078,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-objective-clock-colab-29c21622-tomas-v1/prepared_inputs/NORMAL_READ_COLLECTED.json\",\"size\":1078,\"version\":\"66306:45663229:1078:1798685634588330908:1798685634588330908\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  }
+}
+

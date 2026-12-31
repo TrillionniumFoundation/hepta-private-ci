@@ -1,0 +1,28 @@
+{
+  "request": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,os,stat,time,zipfile\nB=Path('/workspace/library-files/hepta_private_ci_29c216_restored');A=Path('/workspace/library-files/hepta_private_ci_29c21622_work')\nout=B/'candidate_selection_actual_delivery_v1';out.mkdir(mode=0o700)\nroots={'actual_root':B/'q4_candidate_enclosure_local_v1r1','independent_actual_peer':B/'runtime_hia/q4_candidate_enclosure_actual_peer_v1r1','source_peer_v1r1':B/'runtime_hia/q4_candidate_enclosure_improvement_v1r1_peer_v1','old_source_peer_v1':B/'runtime_hia/q4_candidate_enclosure_improvement_peer_v1','author_delivery':A/'ndu_theory/q4_candidate_enclosure_improvement_v1r1_delivery'}\ndef pin(b):return {'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\ndef token(s):return [s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns,s.st_nlink]\nrows=[];objects={};sets={}\nfor label,root in sorted(roots.items()):\n paths=sorted(x for x in root.rglob('*') if x.is_file());sets[label]=[x.relative_to(root).as_posix() for x in paths]\n for p in paths:\n  before=p.lstat();assert stat.S_ISREG(before.st_mode) and not p.is_symlink()\n  body=p.read_bytes();assert token(before)==token(p.lstat()) and len(body)==before.st_size\n  q=pin(body);key='objects/'+q['sha256'];objects.setdefault(key,body)\n  rows.append({'logical_name':label+'/'+p.relative_to(root).as_posix(),'original_path':str(p),'pin':q,'token':token(before),'object':key})\nmanifest={'schema':'hepta-ndu-complete-content-addressed-originals-v1','scope':'Actual candidate selection and complete original source/peer lineage; no fresh forward or parameter application','roots':{k:str(v) for k,v in roots.items()},'namespaces':sets,'logical_files':len(rows),'logical_bytes':sum(x['pin']['bytes'] for x in rows),'unique_objects':len(objects),'unique_bytes':sum(map(len,objects.values())),'files':rows,'root_admission':pin((B/'q4_candidate_enclosure_local_v1r1/ROOT_COMPLETE_ACTUAL.json').read_bytes()),'actual_status':'ADMIT_COMPLETE_ACTUAL'}\nmb=(json.dumps(manifest,sort_keys=True,indent=2)+'\\n').encode();(out/'MANIFEST.json').write_bytes(mb)\narchive=out/'COMPLETE_ORIGINALS.zip'\nwith zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6,allowZip64=False) as z:\n z.writestr('MANIFEST.json',mb)\n for name,body in sorted(objects.items()):z.writestr(name,body)\nwith zipfile.ZipFile(archive) as z:\n assert set(z.namelist())==set(objects)|{'MANIFEST.json'} and z.read('MANIFEST.json')==mb\n for name,b in objects.items():assert z.read(name)==b\nfor label,root in roots.items():assert sets[label]==sorted(x.relative_to(root).as_posix() for x in root.rglob('*') if x.is_file())\nfor row in rows:\n p=Path(row['original_path']);assert token(p.lstat())==row['token'] and pin(p.read_bytes())==row['pin']\nhandoff={'schema':'hepta-ndu-candidate-actual-originals-handoff-v1','actual_status':'ADMIT_COMPLETE_ACTUAL','archive':{'path':str(archive),**pin(archive.read_bytes())},'manifest':pin(mb),'logical_files':len(rows),'logical_bytes':manifest['logical_bytes'],'unique_objects':len(objects),'unique_bytes':manifest['unique_bytes'],'complete_crc_and_every_body_verified':True,'source_namespaces_stable':True,'selected_id':'theta2_plus_1_64','applied_parameter_updates':0,'new_forward_calls':0}\nhb=(json.dumps(handoff,sort_keys=True,indent=2)+'\\n').encode();(out/'HANDOFF.json').write_bytes(hb)\nprint(json.dumps(handoff))\nPY",
+    "workdir": "/",
+    "shell": "/bin/bash",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 1800
+  },
+  "start": {
+    "chunk_id": "268d30",
+    "wall_time_seconds": 1.00132241,
+    "session_id": 3140,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "completion": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "d9c808",
+      "wall_time_seconds": 0.00002078,
+      "exit_code": 0,
+      "original_token_count": 181,
+      "output": "{\"schema\": \"hepta-ndu-candidate-actual-originals-handoff-v1\", \"actual_status\": \"ADMIT_COMPLETE_ACTUAL\", \"archive\": {\"path\": \"/workspace/library-files/hepta_private_ci_29c216_restored/candidate_selection_actual_delivery_v1/COMPLETE_ORIGINALS.zip\", \"bytes\": 8302479, \"sha256\": \"1211a475edce7633c205aeddff770a5a6c90751e05410a798b7d7f34df4dad74\"}, \"manifest\": {\"bytes\": 227536, \"sha256\": \"bbed6edb48f5fcc347c9ea010b227b402a0e86f0d65b4aaa37fd964481a0d651\"}, \"logical_files\": 333, \"logical_bytes\": 53515812, \"unique_objects\": 216, \"unique_bytes\": 51441766, \"complete_crc_and_every_body_verified\": true, \"source_namespaces_stable\": true, \"selected_id\": \"theta2_plus_1_64\", \"applied_parameter_updates\": 0, \"new_forward_calls\": 0}\n"
+    }
+  }
+}
+

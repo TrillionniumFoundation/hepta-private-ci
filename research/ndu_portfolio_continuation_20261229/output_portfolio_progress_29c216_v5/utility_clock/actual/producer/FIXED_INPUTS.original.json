@@ -1,0 +1,660 @@
+{
+  "schema": "objective-clock-semantics-fixed-inputs-v1",
+  "mathematical_identity": "objective-clock-semantics-reference-29c21622-v1",
+  "parent_theory": {
+    "bytes": 9391,
+    "sha256": "4cbe8c7830f9387a19e3f95d401cb8c2a2ebcd45c45d5e8468793f13951607c7"
+  },
+  "scope": "Registered finite own-policy arithmetic; not a change to Q4, an online actor, or a general support solver.",
+  "cases": [
+    {
+      "id": "negative_origin_wait",
+      "kind": "noop",
+      "gamma": "4/5",
+      "rho": "1",
+      "h": "1/4",
+      "beta": "1/2",
+      "expected_delta": "249/1250",
+      "graph": {
+        "root": "wait",
+        "setup": "0",
+        "nodes": [
+          {
+            "id": "stop",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "0",
+            "origin": "1",
+            "stop_fee": "1/2000"
+          },
+          {
+            "id": "wait",
+            "rank": 1,
+            "kind": "flow",
+            "pre_fee": "1/2000",
+            "edges": [
+              {
+                "child": "stop",
+                "p": "1",
+                "post_fee": "1/2000"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "undiscounted_paid_wait",
+      "kind": "noop",
+      "gamma": "1",
+      "rho": "0",
+      "h": "1/4",
+      "beta": "1/2",
+      "expected_delta": "-1/1000",
+      "graph": {
+        "root": "wait",
+        "setup": "0",
+        "nodes": [
+          {
+            "id": "stop",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "0",
+            "origin": "1",
+            "stop_fee": "1/2000"
+          },
+          {
+            "id": "wait",
+            "rank": 1,
+            "kind": "flow",
+            "pre_fee": "1/2000",
+            "edges": [
+              {
+                "child": "stop",
+                "p": "1",
+                "post_fee": "1/2000"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "undiscounted_free_wait",
+      "kind": "noop",
+      "gamma": "1",
+      "rho": "0",
+      "h": "1/4",
+      "beta": "1/2",
+      "expected_delta": "0",
+      "graph": {
+        "root": "wait",
+        "setup": "0",
+        "nodes": [
+          {
+            "id": "stop",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "0",
+            "origin": "1",
+            "stop_fee": "1/2000"
+          },
+          {
+            "id": "wait",
+            "rank": 1,
+            "kind": "flow",
+            "pre_fee": "0",
+            "edges": [
+              {
+                "child": "stop",
+                "p": "1",
+                "post_fee": "0"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nonnegative_quality_strict",
+      "kind": "noop",
+      "gamma": "4/5",
+      "rho": "1",
+      "h": "1/4",
+      "beta": "1/2",
+      "expected_delta": "-1/1250",
+      "graph": {
+        "root": "wait",
+        "setup": "0",
+        "nodes": [
+          {
+            "id": "stop",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "0",
+            "origin": "0",
+            "stop_fee": "1/2000"
+          },
+          {
+            "id": "wait",
+            "rank": 1,
+            "kind": "flow",
+            "pre_fee": "1/2000",
+            "edges": [
+              {
+                "child": "stop",
+                "p": "1",
+                "post_fee": "1/2000"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop_fee_criterion_equality",
+      "kind": "noop",
+      "gamma": "4/5",
+      "rho": "1",
+      "h": "1/4",
+      "beta": "1/2",
+      "expected_delta": "0",
+      "graph": {
+        "root": "wait",
+        "setup": "0",
+        "nodes": [
+          {
+            "id": "stop",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "0",
+            "origin": "0",
+            "stop_fee": "1/2000"
+          },
+          {
+            "id": "wait",
+            "rank": 1,
+            "kind": "flow",
+            "pre_fee": "1/10000",
+            "edges": [
+              {
+                "child": "stop",
+                "p": "1",
+                "post_fee": "0"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop_fee_criterion_failure",
+      "kind": "noop",
+      "gamma": "4/5",
+      "rho": "1",
+      "h": "1/4",
+      "beta": "1/2",
+      "expected_delta": "1/10000",
+      "graph": {
+        "root": "wait",
+        "setup": "0",
+        "nodes": [
+          {
+            "id": "stop",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "0",
+            "origin": "0",
+            "stop_fee": "1/2000"
+          },
+          {
+            "id": "wait",
+            "rank": 1,
+            "kind": "flow",
+            "pre_fee": "0",
+            "edges": [
+              {
+                "child": "stop",
+                "p": "1",
+                "post_fee": "0"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "compensated_origin_inside_domain",
+      "kind": "compensation",
+      "gamma": "4/5",
+      "rho": "1",
+      "h": "1/4",
+      "beta": "0",
+      "shift": "1/4000",
+      "graph": {
+        "root": "root",
+        "setup": "3/2000",
+        "nodes": [
+          {
+            "id": "s0",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "1/4",
+            "origin": "1",
+            "stop_fee": "1/2000"
+          },
+          {
+            "id": "s1",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "3/4",
+            "origin": "1",
+            "stop_fee": "1/1000"
+          },
+          {
+            "id": "s2",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "1",
+            "origin": "1",
+            "stop_fee": "3/2000"
+          },
+          {
+            "id": "deep",
+            "rank": 1,
+            "kind": "flow",
+            "pre_fee": "1/2000",
+            "edges": [
+              {
+                "child": "s1",
+                "p": "1/3",
+                "post_fee": "1/2000"
+              },
+              {
+                "child": "s2",
+                "p": "2/3",
+                "post_fee": "1/1000"
+              }
+            ]
+          },
+          {
+            "id": "reset",
+            "rank": 2,
+            "kind": "reset",
+            "child": "deep",
+            "reset_fee": "1/2000"
+          },
+          {
+            "id": "root",
+            "rank": 3,
+            "kind": "flow",
+            "pre_fee": "1/2000",
+            "edges": [
+              {
+                "child": "s0",
+                "p": "1/4",
+                "post_fee": "1/2000"
+              },
+              {
+                "child": "reset",
+                "p": "3/4",
+                "post_fee": "1/1000"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "undiscounted_origin_invariance",
+      "kind": "compensation",
+      "gamma": "1",
+      "rho": "0",
+      "h": "1/4",
+      "beta": "0",
+      "shift": "3/4",
+      "graph": {
+        "root": "root",
+        "setup": "3/2000",
+        "nodes": [
+          {
+            "id": "s0",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "1/4",
+            "origin": "1",
+            "stop_fee": "1/2000"
+          },
+          {
+            "id": "s1",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "3/4",
+            "origin": "1",
+            "stop_fee": "1/1000"
+          },
+          {
+            "id": "s2",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "1",
+            "origin": "1",
+            "stop_fee": "3/2000"
+          },
+          {
+            "id": "deep",
+            "rank": 1,
+            "kind": "flow",
+            "pre_fee": "1/2000",
+            "edges": [
+              {
+                "child": "s1",
+                "p": "1/3",
+                "post_fee": "1/2000"
+              },
+              {
+                "child": "s2",
+                "p": "2/3",
+                "post_fee": "1/1000"
+              }
+            ]
+          },
+          {
+            "id": "reset",
+            "rank": 2,
+            "kind": "reset",
+            "child": "deep",
+            "reset_fee": "1/2000"
+          },
+          {
+            "id": "root",
+            "rank": 3,
+            "kind": "flow",
+            "pre_fee": "1/2000",
+            "edges": [
+              {
+                "child": "s0",
+                "p": "1/4",
+                "post_fee": "1/2000"
+              },
+              {
+                "child": "reset",
+                "p": "3/4",
+                "post_fee": "1/1000"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ready_flag_not_transferable",
+      "kind": "ready",
+      "gamma": "1",
+      "rho": "0",
+      "h": "1/4",
+      "beta": "0",
+      "current_raw": "0",
+      "future_raw": "0",
+      "current_ready": false,
+      "future_ready": true,
+      "wait_fee": "1/4",
+      "certificate": {
+        "current_information_measurable": true,
+        "same_conditional_law_and_parameters": true,
+        "same_feasible_actions": true,
+        "current_terminal_quality": "0",
+        "future_terminal_quality": "1",
+        "current_future_fees": "0",
+        "future_future_fees": "0"
+      },
+      "expected_rejection": "TRANSFER_TERMINAL_DOMINANCE"
+    },
+    {
+      "id": "new_information_not_transferable",
+      "kind": "information",
+      "gamma": "1",
+      "rho": "0",
+      "h": "1/4",
+      "beta": "0",
+      "hidden_p": [
+        "1/2",
+        "1/2"
+      ],
+      "payoff": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "wait_fee": "1/4",
+      "certificate": {
+        "current_information_measurable": false,
+        "same_conditional_law_and_parameters": false,
+        "same_feasible_actions": true,
+        "current_terminal_quality": "1/2",
+        "future_terminal_quality": "1",
+        "current_future_fees": "0",
+        "future_future_fees": "0"
+      },
+      "expected_rejection": "TRANSFER_NOT_ADAPTED"
+    },
+    {
+      "id": "beta_zero_fee_decomposition",
+      "kind": "nominal",
+      "gamma": "4/5",
+      "rho": "1",
+      "h": "1/4",
+      "beta": "0",
+      "graph": {
+        "root": "root",
+        "setup": "3/2000",
+        "nodes": [
+          {
+            "id": "s0",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "1/4",
+            "origin": "1",
+            "stop_fee": "1/2000"
+          },
+          {
+            "id": "s1",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "3/4",
+            "origin": "1",
+            "stop_fee": "1/1000"
+          },
+          {
+            "id": "s2",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "1",
+            "origin": "1",
+            "stop_fee": "3/2000"
+          },
+          {
+            "id": "deep",
+            "rank": 1,
+            "kind": "flow",
+            "pre_fee": "1/2000",
+            "edges": [
+              {
+                "child": "s1",
+                "p": "1/3",
+                "post_fee": "1/2000"
+              },
+              {
+                "child": "s2",
+                "p": "2/3",
+                "post_fee": "1/1000"
+              }
+            ]
+          },
+          {
+            "id": "reset",
+            "rank": 2,
+            "kind": "reset",
+            "child": "deep",
+            "reset_fee": "1/2000"
+          },
+          {
+            "id": "root",
+            "rank": 3,
+            "kind": "flow",
+            "pre_fee": "1/2000",
+            "edges": [
+              {
+                "child": "s0",
+                "p": "1/4",
+                "post_fee": "1/2000"
+              },
+              {
+                "child": "reset",
+                "p": "3/4",
+                "post_fee": "1/1000"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "positive_beta_two_layer_premium",
+      "kind": "risk_graph",
+      "gamma": "4/5",
+      "rho": "1",
+      "h": "1/4",
+      "beta": "1/2",
+      "graph": {
+        "root": "root",
+        "setup": "1/1000",
+        "nodes": [
+          {
+            "id": "s0",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "0",
+            "origin": "0",
+            "stop_fee": "1/2000"
+          },
+          {
+            "id": "s1",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "3/4",
+            "origin": "0",
+            "stop_fee": "1/2000"
+          },
+          {
+            "id": "s2",
+            "rank": 0,
+            "kind": "stop",
+            "quality": "41/32",
+            "origin": "0",
+            "stop_fee": "1/2000"
+          },
+          {
+            "id": "a",
+            "rank": 1,
+            "kind": "flow",
+            "pre_fee": "1/2000",
+            "edges": [
+              {
+                "child": "s0",
+                "p": "1/2",
+                "post_fee": "1/2000"
+              },
+              {
+                "child": "s1",
+                "p": "1/2",
+                "post_fee": "1/2000"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "rank": 1,
+            "kind": "flow",
+            "pre_fee": "1/2000",
+            "edges": [
+              {
+                "child": "s2",
+                "p": "1",
+                "post_fee": "1/2000"
+              }
+            ]
+          },
+          {
+            "id": "root",
+            "rank": 2,
+            "kind": "flow",
+            "pre_fee": "1/2000",
+            "edges": [
+              {
+                "child": "a",
+                "p": "1/2",
+                "post_fee": "1/2000"
+              },
+              {
+                "child": "b",
+                "p": "1/2",
+                "post_fee": "1/2000"
+              }
+            ]
+          }
+        ]
+      },
+      "expected_premium": "7/200",
+      "expected_wrong_q_premium": "73/2000"
+    },
+    {
+      "id": "outward_non_square_row",
+      "kind": "risk_row",
+      "gamma": "4/5",
+      "rho": "1",
+      "h": "1/4",
+      "beta": "1/2",
+      "p": [
+        "1/2",
+        "1/2"
+      ],
+      "values": [
+        "0",
+        "1/2"
+      ],
+      "expected_radicand": "5/64"
+    },
+    {
+      "id": "mean_flow_count_is_insufficient",
+      "kind": "discount_moment",
+      "gamma": "4/5",
+      "rho": "1",
+      "h": "1/4",
+      "beta": "0",
+      "old": [
+        {
+          "N": 1,
+          "p": "1"
+        }
+      ],
+      "new": [
+        {
+          "N": 0,
+          "p": "9/20"
+        },
+        {
+          "N": 2,
+          "p": "11/20"
+        }
+      ],
+      "expected_old_moment": "4/5",
+      "expected_new_moment": "401/500"
+    }
+  ]
+}

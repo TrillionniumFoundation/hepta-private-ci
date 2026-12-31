@@ -1,0 +1,66 @@
+{
+  "actual": null,
+  "execution_approved": false,
+  "input_byte_observation": {
+    "first_read_bytes": 46740602,
+    "largest_endpoint_decimal_chars_observed": 272,
+    "largest_file_bytes": 2191825,
+    "method": "stdlib byte inventory; no candidate or parent math",
+    "selected_parent_files": 82,
+    "two_complete_reads_bytes": 93481204
+  },
+  "limits": {
+    "absolute_from_Clock_seconds": 180,
+    "address_space_bytes": 805306368,
+    "close_seconds": 60,
+    "cpu_hard_seconds": 120,
+    "cpu_soft_seconds": 90,
+    "external_kill_after_seconds": 5,
+    "external_timeout_seconds": 210,
+    "flat_source_members": 64,
+    "internal_work_seconds": 120,
+    "logical_file_bytes": 33554432,
+    "new_output_bytes_nonrefundable": 134217728,
+    "new_output_file_names_nonrefundable": 256,
+    "nice_minimum": 15,
+    "open_files": 64,
+    "parent_read_bytes_nonrefundable": 268435456,
+    "rlimit_fsize_bytes": 41943040,
+    "single_cpu": true
+  },
+  "math": {
+    "all_certificates": [
+      "VALUE",
+      "SEGMENT_D1",
+      "TAYLOR_J2_J3",
+      "CENTERED_FD"
+    ],
+    "decimal_word_character_cap": 2500,
+    "explicit_arithmetic_helper_cap": 50000,
+    "new_forward_calls": 0,
+    "new_root_calls": 0,
+    "parent_verifier_calls": 0,
+    "rational_bit_cap": 8192,
+    "registered_candidates": 12,
+    "registered_points": 13,
+    "symmetric_segments": 6
+  },
+  "operation_key": "ndu-q4-candidate-enclosure-improvement-local-29c21622-v1r1",
+  "prewrite_admission": {
+    "rejection_writes_output": false,
+    "required_before_first_mkdir": true,
+    "root_review_binding_and_source_pins": true,
+    "same_original_clock": true,
+    "strict_parent_binding": true
+  },
+  "runtime_kind": "root_local_process",
+  "schema": "ndu.q4.candidate-resource-profile.v1",
+  "source_approved": false,
+  "source_lineage": {
+    "parent_actual": null,
+    "parent_source_manifest_sha256": "43ac97d94946ce4e23641598f93428764ceb4c4760e7c714317c06a3939e93ab",
+    "repair": "CE-L01 prewrite admission only"
+  },
+  "status": "SOURCE_ONLY",
+  "tool_level_memory_cap_implemented": false
+}

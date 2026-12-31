@@ -1,0 +1,69 @@
+{
+  "schema": "objective-clock-successor-design-v1",
+  "status": "DRAFT_NOT_EXECUTION_CONTRACT",
+  "root_execution_approval": null,
+  "actual": null,
+  "preserve": {
+    "original_clock": "gamma=4/5,rho=1,h=1/4",
+    "original_registered_source": "c76f2cf94c78097c98bd444b81e77aac9eee6761",
+    "original_results": "unchanged"
+  },
+  "new_operator": {
+    "gamma": "1",
+    "rho": "0",
+    "h": "1/4",
+    "beta": "1/2",
+    "external_mu": [
+      "1/2",
+      "1/2"
+    ],
+    "physical_graph": "same frozen source and finite rank",
+    "parameter_points": "same registered 13 points",
+    "own_policy": "same registered Q4",
+    "fees": "same pre/post/reset/stop/setup placements",
+    "identity": "new separate source/input/operator identity required"
+  },
+  "minimal_semantics_stage": [
+    "negative-origin noop",
+    "undiscounted fee domination and zero-fee equality",
+    "nonnegative quality criterion and failed boundary",
+    "small-C compensated origin equivalence inside nonnegative-fee schema",
+    "negative compensation rejected under old schema",
+    "ready-state and information-growth transfer counterexamples",
+    "beta0 nominal decomposition",
+    "positive-risk root subtraction and local-delta accumulation"
+  ],
+  "required_saved_fields": [
+    "theta and policy identity",
+    "operator clock/origin/fee identity",
+    "source and input pins",
+    "own value intervals",
+    "nominal undiscounted quality",
+    "nominal discounted quality",
+    "undiscounted and discounted fees by kind",
+    "full finite Flow-count distribution or exact discount moment",
+    "J0",
+    "Jbeta",
+    "RiskPremium",
+    "per-Flow nominal local risk delta",
+    "same-objective strict own gate",
+    "separate quality-improvement interval or UNKNOWN"
+  ],
+  "risk_recurrence": {
+    "flow": "D=gamma*sum(p_i*D_i)+gamma*delta",
+    "delta": "sum(p_i*(Vbeta_i-cpost_i))-Gbeta(p,Vbeta_i-cpost_i)",
+    "reset": "D=Dchild",
+    "stop": "D=0",
+    "external_setup": "cancels",
+    "weights": "nominal p, not risk q"
+  },
+  "bounds_not_yet_qualified": [
+    "new code/runtime/resources",
+    "new root/gradient intervals",
+    "physical quality improvement",
+    "all-transfer mappings",
+    "global neural optimality"
+  ],
+  "acceptance": "lower(new own under new operator)>upper(current own under same new operator)",
+  "gradient_rule": "Include every nonzero actual parameter path; omitted law/origin paths require explicit zero dependence."
+}

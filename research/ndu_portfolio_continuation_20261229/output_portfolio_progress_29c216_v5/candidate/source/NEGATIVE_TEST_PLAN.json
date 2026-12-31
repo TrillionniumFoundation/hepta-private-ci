@@ -1,0 +1,189 @@
+{
+  "actual": null,
+  "cases": [
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "The complete fixed input read fails; no candidate is omitted",
+      "id": "P01",
+      "layer": "origin",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Remove one required parent file"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "Exact admission bytes/SHA reject before candidate math",
+      "id": "P02",
+      "layer": "origin",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Change one byte of ROOT_COMPLETE_ACTUAL"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "Exact raw pin or typed join rejects; bool is not int",
+      "id": "P03",
+      "layer": "origin",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Replace true by 1 in a parent success field"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "Exact role pin and complete role joins reject",
+      "id": "P04",
+      "layer": "origin",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Swap producer and reader manifest/receipt"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "Full specification and manifest pin reject",
+      "id": "P05",
+      "layer": "origin",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Replace a Q128 case with another direction having the same zero-order value"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "Closing full SHA/token recheck rejects; failure prefix retained",
+      "id": "P06",
+      "layer": "origin",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Modify current parent bytes after the first read"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "Canonical namespace isolation rejects",
+      "id": "P07",
+      "layer": "origin",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Make source/output/parent roots overlap"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "Whole task rejects; no reduced candidate set",
+      "id": "P08",
+      "layer": "origin",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Remove one of the 13 own point tables"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "ALL_REGISTERED_POINTS rejects",
+      "id": "A01",
+      "layer": "isolated future arithmetic fixture",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Remove one point from complete evidence"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "ALL_REGISTERED_SEGMENTS rejects",
+      "id": "A02",
+      "layer": "isolated future arithmetic fixture",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Remove one segment"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "EXACT_JOIN at evidence.enabled rejects",
+      "id": "A03",
+      "layer": "isolated future arithmetic fixture",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Alter the fixed enabled certificate set"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "Exact registry theta join rejects",
+      "id": "A04",
+      "layer": "isolated future arithmetic fixture",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Replace a negative candidate theta by positive theta but retain its id"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "Complete original FD reconstruction rejects when non-no-op is explicitly verified",
+      "id": "A05",
+      "layer": "isolated future arithmetic fixture",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Replace original FD radius a^2 B by a^3 B without changing the full field set"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "Source/case convention or full FD reconstruction rejects; non-no-op must be checked",
+      "id": "A06",
+      "layer": "isolated future arithmetic fixture",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Use raw third derivative 6*j3 as if it were stored normalized jet3"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "EMPTY_CERTIFICATE_INTERSECTION rejects; cannot drop a certificate",
+      "id": "A07",
+      "layer": "isolated future arithmetic fixture",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Create disjoint independently supplied point-value intervals"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "Specification/source admission rejects; direct evidence unit fixture cannot substitute for parent qualification",
+      "id": "A08",
+      "layer": "isolated future arithmetic fixture",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Use a one-sided segment while asserting symmetric bounds"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "Reserved bytes/name remain charged; no success receipt",
+      "id": "R01",
+      "layer": "resource plan",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Force a partial output write after reservation"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "Complete fixed close-state and hard handler retain nonextendable absolute deadline",
+      "id": "R02",
+      "layer": "resource plan",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Signal during first close transition"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "RATIONAL_BITS failure; no rounded replacement",
+      "id": "R03",
+      "layer": "resource plan",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Exceed an arithmetic intermediate bit cap"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_gate": "Root actual admission rejects even if the receipt is complete",
+      "id": "R04",
+      "layer": "external qualification",
+      "must_demonstrate_non_noop": true,
+      "mutation": "Supply a success receipt but nonzero external terminal exit"
+    }
+  ],
+  "passes": null,
+  "schema": "ndu.q4.candidate-negative-plan.v1",
+  "scope": "The production entry only accepts complete pinned actuals. Arithmetic-only mutation fixtures require a separately authorized future harness and cannot confer parent lifecycle qualification.",
+  "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_EXECUTED"
+}

@@ -1,0 +1,40 @@
+{
+  "actual": null,
+  "argv": [
+    "python3",
+    "-E",
+    "-s",
+    "-S",
+    "-B",
+    "-u",
+    "/workspace/library-files/hepta_private_ci_29c216_restored/runtime_hia/objective_clock_semantics_reference_v1/source_package/read_saved.py",
+    "--out",
+    "/workspace/library-files/hepta_private_ci_29c216_restored/objective_clock_local_v1/reader",
+    "--source-sha",
+    "57fb325547853e7ff9ea599191bbdf6c3c6fcc56cbb54a943928efbb3481ffa1",
+    "--review",
+    "/workspace/library-files/hepta_private_ci_29c216_restored/objective_clock_local_v1/ROOT_READER_REVIEW.json",
+    "--review-sha",
+    "ef14285d9b365edb5ceed5dc5b73b19da2ad278152ca012ec3a160c5b3e31777",
+    "--producer",
+    "/workspace/library-files/hepta_private_ci_29c216_restored/objective_clock_local_v1/producer"
+  ],
+  "external_stderr_path": "/workspace/library-files/hepta_private_ci_29c216_restored/objective_clock_local_v1/external_logs/reader.stderr.original",
+  "external_stdout_path": "/workspace/library-files/hepta_private_ci_29c216_restored/objective_clock_local_v1/external_logs/reader.stdout.original",
+  "fallback_reason": "Colab qiqian existing runtime and tomas busy actual plan failures; Kaggle401. Parent numerical source unchanged.",
+  "role": "reader",
+  "root_review": {
+    "bytes": 551,
+    "sha256": "ef14285d9b365edb5ceed5dc5b73b19da2ad278152ca012ec3a160c5b3e31777"
+  },
+  "schema": "hepta-utility-clock-local-normal-v1",
+  "source_manifest_sha256": "57fb325547853e7ff9ea599191bbdf6c3c6fcc56cbb54a943928efbb3481ffa1",
+  "tool_arguments": {
+    "cmd": "set -o pipefail\ntimeout --signal=TERM --kill-after=2s 20s python3 -E -s -S -B -u /workspace/library-files/hepta_private_ci_29c216_restored/runtime_hia/objective_clock_semantics_reference_v1/source_package/read_saved.py --out /workspace/library-files/hepta_private_ci_29c216_restored/objective_clock_local_v1/reader --source-sha 57fb325547853e7ff9ea599191bbdf6c3c6fcc56cbb54a943928efbb3481ffa1 --review /workspace/library-files/hepta_private_ci_29c216_restored/objective_clock_local_v1/ROOT_READER_REVIEW.json --review-sha ef14285d9b365edb5ceed5dc5b73b19da2ad278152ca012ec3a160c5b3e31777 --producer /workspace/library-files/hepta_private_ci_29c216_restored/objective_clock_local_v1/producer 2> /workspace/library-files/hepta_private_ci_29c216_restored/objective_clock_local_v1/external_logs/reader.stderr.original | tee /workspace/library-files/hepta_private_ci_29c216_restored/objective_clock_local_v1/external_logs/reader.stdout.original",
+    "login": false,
+    "max_output_tokens": 2500,
+    "shell": "/bin/bash",
+    "workdir": "/",
+    "yield_time_ms": 1000
+  }
+}

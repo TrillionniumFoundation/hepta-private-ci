@@ -1,0 +1,148 @@
+{
+  "schema": "ndu.scalar4.polytope.implementation-contract.v1",
+  "status": "PAPER_AND_INTERFACE_ONLY",
+  "parent_scalar_manifest_sha256": "70c41a4bf5576321b64c9423c7ead2112d172f5c9ba8d4814dc082cae41d5bdd",
+  "parent_theory_sha256": "1efbafc75cfdf66b53ff43b8899b50cf997f6e3bdcae1a07562d5d935c7c975b",
+  "operator": "r.a-0.5*a.diag(R).a-beta*(sqrt(1+||z0+L.a||^2)-1)",
+  "problem": {
+    "dimension": 4,
+    "risk_rows": {
+      "min": 1,
+      "max": 4
+    },
+    "raw_equality_rows": {
+      "min": 1,
+      "max": 8
+    },
+    "independent_equality_rank": {
+      "min": 1,
+      "max": 4
+    },
+    "inequality_rows": {
+      "min": 4,
+      "max": 12
+    },
+    "R_scope": "strictly_positive_diagonal",
+    "L_scope": "full_correlated_rational",
+    "z0_scope": "arbitrary_registered_rational",
+    "required_first_equality": {
+      "coefficients": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "rhs": [
+        "1",
+        "1"
+      ]
+    },
+    "required_first_four_inequalities": "-identity times a <= zero, original order",
+    "other_equalities": "exact rational restrictions, including redundant rows",
+    "other_inequalities": "exact rational upper bounds or linear budgets; retain all original indices",
+    "feasible_reference": "mandatory exact rational point; verify every original equality and inequality",
+    "uniform": "report feasible or infeasible; never silently clip or use infeasible uniform as deployable baseline",
+    "rational_wire": "reduced [canonical decimal numerator string, positive denominator string]",
+    "input_component_bit_cap": 16,
+    "target_fraction_bit_cap": 48,
+    "bool_as_integer": false,
+    "float_allowed": false
+  },
+  "algorithm": {
+    "implementation_present": false,
+    "initial_V_bound": "max_i ||z0+L e_i||^2 over outer simplex",
+    "beta_zero": "one exact tau=0 QP, no bisection",
+    "beta_positive_bracket": "[beta/(1+V),beta]",
+    "midpoint_steps": 64,
+    "sqrt_scale_bits": 96,
+    "basis_order": "cardinality then lexicographic, include empty J",
+    "basis_size": "at most 4-rank(E)",
+    "dependent_basis": "retain nonzero rational left-null vector; do not solve singular KKT",
+    "independent_basis": "retain rational right inverse C_J W=I and full KKT operands/solution",
+    "inequality_multipliers": "nonnegative, zero allowed; equality multipliers unrestricted",
+    "all_original_constraints_checked": true,
+    "all_accepted_full_weights_identical": true,
+    "choice": "first admissible basis in complete registered order",
+    "unexpected_solve_failure": "FAIL or BUDGET_HOLD; never silently reject a mathematical candidate",
+    "exact_kkt_gap": "delta^2 * ||L^T(z0+La)||^2 / (2 eta)",
+    "distance_squared": "2 * verified_original_gap / eta",
+    "approximate_kkt_formula_in_theory_only": true,
+    "gradient_interval": "one common beta/sqrt interval, signed coordinate propagation",
+    "strict_original_gap_target": [
+      "1",
+      "1000000000000"
+    ],
+    "finite_budget_status_if_gap_insufficient": "BUDGET_HOLD"
+  },
+  "structural_caps_per_problem": {
+    "bases_per_tau": 299,
+    "bordered_system_order": 8,
+    "tau_evaluations_beta_positive": 67,
+    "basis_records_beta_positive": 20033,
+    "tau_evaluations_beta_zero": 1,
+    "basis_records_beta_zero": 299,
+    "search_sqrt_calls": 0,
+    "final_Q96_roots_max": 2
+  },
+  "saved_verifier": {
+    "implementation_present": false,
+    "producer_import_allowed": false,
+    "new_linear_solve_allowed": false,
+    "new_root_solve_allowed": false,
+    "verify": [
+      "raw input/source identity",
+      "two-way equality-row equivalence including rhs",
+      "feasible reference",
+      "complete ordered J registry",
+      "rank left-null or right-inverse equations",
+      "full KKT matrix/rhs/residual",
+      "every original primal slack",
+      "all multiplier signs and complementarity",
+      "full tight set",
+      "all rejection reasons",
+      "unique complete a across admissible bases",
+      "direct z variance and independently expanded moments",
+      "all brackets/signs/termination",
+      "Q96 endpoint squares",
+      "original F/gradient/common delta/gap/distance",
+      "feasible-baseline comparison"
+    ],
+    "scope_separation": "a single valid KKT point proves QP optimality; full registry is separately needed for complete enumeration provenance"
+  },
+  "runtime": {
+    "owner": null,
+    "source_generation": null,
+    "normal": null,
+    "work_seconds": null,
+    "close_seconds": null,
+    "absolute_seconds": null,
+    "cpu_seconds": null,
+    "address_space_bytes": null,
+    "single_record_bytes": null,
+    "total_bytes": null,
+    "file_count": null,
+    "integer_bit_cap": null,
+    "arithmetic_operation_cap": null,
+    "admitted": false,
+    "inherited_70c41_owner_or_210_file_budget": false
+  },
+  "root_flags": {
+    "paper_reviewed": false,
+    "implementation_reviewed": false,
+    "runtime_admitted": false
+  },
+  "actual": null
+}
+

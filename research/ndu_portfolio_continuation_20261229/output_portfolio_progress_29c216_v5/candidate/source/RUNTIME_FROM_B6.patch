@@ -1,0 +1,183 @@
+--- PARENT_Q4_RUNTIME.original.txt
++++ ce_runtime.py
+@@ -1,7 +1,7 @@
+ """Bounded standalone Linux runtime; source-only until root-controlled local admission.
+ 
+-No network, subprocess, H or cloud API. Math and reader are separate processes.
+-External local exec/poll exit and raw log originals are required in the reader root review.
++No network, subprocess, H or cloud API. This process only consumes already-admitted saved arithmetic.
++External local exec/poll exit and full logs remain an independent root admission gate.
+ """
+ import hashlib
+ import json
+@@ -12,11 +12,11 @@
+ import stat
+ import sys
+ import time
+-from q4_local_origin import KEY, capture_self, verify_capture, same
++from ce_local_origin import KEY, capture_self, verify_capture, same
+ 
+ FILE_CAP = 32 << 20
+-TOTAL_CAP = 512 << 20
+-MANIFEST_SCHEMA = "ndu.q4.local-source.v1"
++TOTAL_CAP = 128 << 20
++MANIFEST_SCHEMA = "ndu.q4.candidate-source.v1"
+ 
+ 
+ def need(ok, text):
+@@ -144,54 +144,55 @@
+ 
+ 
+ class Runtime:
+-    def __init__(self, mode, out, manifest_sha, review_path, review_sha, producer=None, clock=None):
++    def __init__(self, mode, out, manifest_sha, review_path, review_sha, inputs, clock=None):
+         need(type(clock) is Clock, "Dispatch retains the one original lifetime clock")
+-        self.clock = clock
+-        self.mode = mode
++        self.clock, self.mode = clock, mode
+         self.source = Path(__file__).resolve().parent
+         self.out = Path(out)
+-        need(self.out.is_absolute() and str(self.out) == str(self.out.resolve()) and
+-             self.source != self.out and self.source not in self.out.parents,
+-             "Canonical new output namespace outside source")
+-        self.producer = Path(producer) if producer is not None else None
+-        if self.producer is not None:
+-            need(self.producer.is_absolute() and str(self.producer) == str(self.producer.resolve()) and
+-                 self.out != self.producer and self.producer not in self.out.parents and
+-                 self.out not in self.producer.parents,
+-                 "Saved originals and new reader output are disjoint namespaces")
++        need(mode == "candidate_record" and self.out.is_absolute() and
++             str(self.out) == str(self.out.resolve()) and
++             self.source != self.out and self.source not in self.out.parents and
++             self.out not in self.source.parents, "Canonical fresh candidate namespace")
+         os.mkdir(self.out, 0o700)
+         self.written, self.total = {}, 0
+-        # A complete reservation is published before open/write. It is never
+-        # refunded, including an O_EXCL, write, fsync or readback failure.
+         self.reserved = (0, frozenset())
+         self.source_sha = manifest_sha
+         self.local_before = capture_self()
+         verify_capture(self.local_before)
+         self.emit("LOCAL_BEFORE.original.json", encoded(self.local_before))
+-        self.request = {"schema": "ndu.q4.local-request.v1", "mode": mode,
+-                        "operation_key": KEY + "-" + mode,
+-                        "output": str(self.out), "source": str(self.source),
+-                        "source_manifest_sha256": manifest_sha,
+-                        "root_review": str(Path(review_path)), "root_review_sha256": review_sha,
+-                        "producer": str(self.producer) if self.producer is not None else None,
+-                        "local_identity": self.local_before["identity"],
+-                        "local_before": self.written["LOCAL_BEFORE.original.json"],
+-                        "argv": self.local_before["argv"], "cwd": self.local_before["cwd"],
+-                        "interpreter": self.local_before["interpreter"]}
++        input_path = Path(inputs)
++        need(input_path.is_absolute() and str(input_path) == str(input_path.resolve()) and
++             self.out not in input_path.parents, "Canonical external parent-path binding")
++        binding_raw, binding_token = read_file(input_path, 65536)
++        self.binding = parsed(binding_raw)
++        self.binding_pin = pin(binding_raw)
++        self.binding_path, self.binding_token = str(input_path), binding_token
++        self.emit("INPUT_BINDING.original.json", binding_raw)
++        self.request = {
++            "schema": "ndu.q4.candidate-local-request.v1", "mode": mode,
++            "operation_key": KEY, "output": str(self.out), "source": str(self.source),
++            "source_manifest_sha256": manifest_sha, "input_binding": str(input_path),
++            "input_binding_pin": self.binding_pin, "root_review": str(Path(review_path)),
++            "root_review_sha256": review_sha, "local_identity": self.local_before["identity"],
++            "local_before": self.written["LOCAL_BEFORE.original.json"],
++            "argv": self.local_before["argv"], "cwd": self.local_before["cwd"],
++            "interpreter": self.local_before["interpreter"], "new_parent_forward": False
++        }
+         self.emit("REQUEST.json", encoded(self.request))
+         review_raw, _ = read_file(review_path, 65536)
+         need(pin(review_raw)["sha256"] == review_sha, "Root review exact bytes")
+         review = parsed(review_raw)
+-        need(type(review) is dict and set(review) == {"schema", "mode", "approved",
+-             "source_manifest_sha256", "input_sha256", "producer_observation"} and
+-             review["schema"] == "ndu.q4.local-root-review.v1" and
+-             review["mode"] == mode and review["approved"] is True and
+-             review["source_manifest_sha256"] == manifest_sha and
+-             review["input_sha256"] == "5c141e42e468e8ddc73dde52c5b51bdeb3cdd79db1d8edcf52cfb3ad09df0901",
+-             "Actual explicit root source/input review, never an author flag")
+-        need((mode == "producer" and review["producer_observation"] is None) or
+-             (mode == "reader" and type(review["producer_observation"]) is dict),
+-             "Separated producer/reader actual gate")
++        from ce_origin import ADMISSIONS, INPUT_SHA
++        need(type(review) is dict and set(review) == {
++            "schema", "mode", "approved", "source_manifest_sha256", "fixed_input_sha256",
++            "input_binding_pin", "parent_admissions"
++        } and review["schema"] == "ndu.q4.candidate-root-review.v1" and
++            review["mode"] == mode and review["approved"] is True and
++            review["source_manifest_sha256"] == manifest_sha and
++            review["fixed_input_sha256"] == INPUT_SHA and
++            same(review["input_binding_pin"], self.binding_pin) and
++            same(review["parent_admissions"], ADMISSIONS),
++            "Explicit root source/paths/exact-parent admission; no author approval")
+         self.review = review
+         self.emit("ROOT_REVIEW.original.json", review_raw)
+         self.before, originals = self.source_snapshot()
+@@ -199,6 +200,13 @@
+         os.mkdir(self.out / "source_originals", 0o700)
+         for name, raw in originals.items():
+             self.emit("source_originals/" + name, raw)
++
++    read_file = staticmethod(read_file)
++    pin = staticmethod(pin)
++    parsed = staticmethod(parsed)
++    FILE_CAP = FILE_CAP
++
++
+ 
+     def emit(self, name, raw):
+         need(type(name) is str and name not in self.reserved[1] and
+@@ -254,7 +262,7 @@
+         need(verify_capture(local_after) == self.local_before["identity"], "Same local process before/after")
+         self.emit("LOCAL_AFTER.original.json", encoded(local_after))
+         self.emit("RESULT.json", encoded(summary))
+-        process = {"schema": "ndu.q4.local-process.v1", "mode": self.mode,
++        process = {"schema": "ndu.q4.candidate-local-process.v1", "mode": self.mode,
+                    "status": "COMPLETE", "source_manifest_sha256": self.source_sha,
+                    "elapsed_ns": int((time.monotonic() - self.clock.started) * 1000000000),
+                    "preservation_errors": [], "new_parent_actual_inherited": False,
+@@ -264,10 +272,10 @@
+         self.emit("PROCESS.json", encoded(process))
+         need(self.reserved == (self.total, frozenset(self.written)),
+              "Successful close has no unreported partial artifact reservation")
+-        manifest = {"schema": "ndu.q4.local-outputs.v1",
++        manifest = {"schema": "ndu.q4.candidate-local-outputs.v1",
+                     "files": dict(self.written), "total_bytes": self.total}
+         manifest_pin = self.emit("OUTPUT_MANIFEST.json", encoded(manifest))
+-        receipt = {"schema": "ndu.q4.local-receipt.v1", "mode": self.mode,
++        receipt = {"schema": "ndu.q4.candidate-local-receipt.v1", "mode": self.mode,
+                    "passed": True, "source_manifest_sha256": self.source_sha,
+                    "output_manifest": manifest_pin, "process": self.written["PROCESS.json"],
+                    "result": self.written["RESULT.json"], "external_exit_and_full_logs_required": True}
+@@ -300,22 +308,22 @@
+ 
+ def dispatch(mode, args, body):
+     runtime = None
+-    # Keep the instance even when Clock.__init__ or Runtime.__init__ fails.
+-    # No exception path may replace its already established close deadline.
+     clock = Clock.__new__(Clock)
+     try:
+         Clock.__init__(clock)
+-        runtime = Runtime(mode, args.out, args.source_sha, args.review, args.review_sha,
+-                          getattr(args, "producer", None), clock=clock)
++        runtime = Runtime.__new__(Runtime)
++        Runtime.__init__(runtime, mode, args.out, args.source_sha, args.review, args.review_sha,
++                         args.inputs, clock=clock)
+         result = body(runtime)
+         return runtime.finish(result)
+     except Exception as exc:
+-        if runtime is not None:
++        if (runtime is not None and all(hasattr(runtime, key) for key in
++            ("clock", "out", "written", "total", "reserved", "source_sha"))):
+             return runtime.fail(exc)
+-        # Constructor failures retain the original absolute/nonextendable
+-        # deadline, including a close already armed by a work signal.
+         if not hasattr(clock, "started") or not hasattr(clock, "close_state"):
+             os._exit(124)
+         clock.begin_close()
+         print(type(exc).__name__ + ": " + str(exc), file=sys.stderr, flush=True)
+         return 1
++
++

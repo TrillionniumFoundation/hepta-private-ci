@@ -1,0 +1,67 @@
+{
+  "schema": "objective-clock-colab-adapter-interface-v1",
+  "task": "ndu-objective-clock-colab-29c21622-tomas-v1",
+  "parent_original_source": {
+    "manifest": "57fb325547853e7ff9ea599191bbdf6c3c6fcc56cbb54a943928efbb3481ffa1",
+    "zip": {
+      "bytes": 123891,
+      "sha256": "686636fadef5f523d2d6290ecf0ad754d0df2fc07d8221cbeda6520502e52c5b"
+    },
+    "unchanged_members": 17
+  },
+  "private_inputs": [
+    "CARRIER_SOURCE.zip",
+    "ROOT_PLAN.json"
+  ],
+  "cloud_environment": {
+    "input_root": "HEPTA_PRIVATE_INPUT_ROOT",
+    "input_attestation": "HEPTA_PRIVATE_INPUT_ATTESTATION",
+    "work": "Path.cwd(), official /content/... work directory"
+  },
+  "original_child_entrypoints": [
+    "run_reference.py",
+    "read_saved.py"
+  ],
+  "same_source_namespace_and_tokens_required": true,
+  "mechanical_bridge": {
+    "preauthorization": "All four root flags and exact carrier/utility/input identity before allocation.",
+    "producer_gate": "Complete exit0 plus both EOF logs; exact 11 files, every INDEX pin, receipt/stdout/result/source/input joins.",
+    "reader_binding": "Exact actual producer path/INDEX SHA/RECEIPT SHA after gate; original reader process performs 30 registered checks.",
+    "claim": "Derived role review implements root's prior fixed-rule authorization; it is not a later human observation.",
+    "root_actual_admission": null
+  },
+  "registered_math": {
+    "positive": 14,
+    "negative": 16,
+    "producer_root_constructions": 3,
+    "producer_graphs": 13,
+    "producer_node_rows": 54,
+    "producer_risk_rows": 23,
+    "producer_nominal_paths": 27,
+    "per_role_verify_case_calls": 30,
+    "reader_root_constructions": 0
+  },
+  "artifact_names": [
+    "UTILITY.part00",
+    "UTILITY.part01",
+    "UTILITY.part02",
+    "UTILITY.part03",
+    "UTILITY.part04",
+    "UTILITY.part05",
+    "UTILITY.part06",
+    "UTILITY.part07",
+    "UTILITY.part08",
+    "UTILITY.part09",
+    "UTILITY.part10",
+    "UTILITY.part11",
+    "UTILITY.manifest.json",
+    "UTILITY.STATE.json",
+    "hepta-input-attestation.json",
+    "hepta-process-resources.json"
+  ],
+  "source_installation": "create-only metadata, complete ZIP/SHA/CRC and AST only",
+  "no_new_cloud_calls_by_adapter": true,
+  "root_final_review_required": true,
+  "actual": null
+}
+

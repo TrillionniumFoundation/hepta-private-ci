@@ -1,0 +1,124 @@
+--- PARENT_Q4_LOCAL_ORIGIN.original.txt
++++ ce_local_origin.py
+@@ -9,7 +9,7 @@
+ import shlex
+ import sys
+ 
+-KEY = "ndu-four-coordinate-control-gradient-local-29c21622-v1r1"
++KEY = "ndu-q4-candidate-enclosure-improvement-local-29c21622-v1"
+ 
+ 
+ def need(ok, message):
+@@ -77,7 +77,7 @@
+          re.fullmatch(r"pid:\[[0-9]+\]", namespace) is not None, "Actual self kernel identity")
+     identity = {"hostname": os.uname().nodename, "boot_id": boot, "pid": pid,
+                 "start_ticks": start, "pid_namespace": namespace}
+-    return {"schema": "ndu.q4.root-local.capture.v1", "identity": identity,
++    return {"schema": "ndu.q4.candidate-root-local.capture.v1", "identity": identity,
+             "proc_stat_original": stat_raw, "boot_id_original": boot_raw,
+             "argv": list(sys.argv), "cwd": os.getcwd(), "interpreter": sys.executable,
+             "python_version": sys.version,
+@@ -94,7 +94,7 @@
+ def verify_capture(record):
+     need(type(record) is dict and set(record) == {"schema", "identity", "proc_stat_original",
+          "boot_id_original", "argv", "cwd", "interpreter", "python_version", "flags", "resources"} and
+-         record["schema"] == "ndu.q4.root-local.capture.v1", "Full local capture schema")
++         record["schema"] == "ndu.q4.candidate-root-local.capture.v1", "Full local capture schema")
+     identity = record["identity"]
+     need(type(identity) is dict and set(identity) == {"hostname", "boot_id", "pid", "start_ticks", "pid_namespace"},
+          "Full identity fields")
+@@ -133,94 +133,3 @@
+             shlex.join(["python3", "-E", "-s", "-S", "-B", "-u"] + argv) +
+             " 2> " + shlex.quote(stderr_path) + " | tee " + shlex.quote(stdout_path))
+ 
+-
+-def verify_external(observation, request, before, after, stdout_raw, stderr_raw, read_file, emit):
+-    """Join root-owned exec originals; self PID identity is not scheduler attestation."""
+-    identity = verify_capture(before)
+-    need(same(identity, verify_capture(after)) and
+-         same(identity, observation["local_identity"]) and same(identity, request["local_identity"]),
+-         "Same process lifetime and raw identity")
+-    for field in ("argv", "cwd", "interpreter", "python_version", "flags", "resources"):
+-        need(same(before[field], after[field]), "Stable local invocation and resource observations")
+-    need(same(request["argv"], before["argv"]) and request["cwd"] == before["cwd"] and
+-         request["interpreter"] == before["interpreter"], "REQUEST is the actual invocation")
+-    need(observation["execution_id"] == "local:" + identity["boot_id"] + ":" +
+-         str(identity["pid"]) + ":" + str(identity["start_ticks"]), "Exact local execution identity")
+-    argv = before["argv"]
+-    need(same(argv, [str(Path(request["source"]) / "RUN_Q4.py"), "--out", request["output"],
+-         "--source-sha", request["source_manifest_sha256"], "--review", request["root_review"],
+-         "--review-sha", request["root_review_sha256"]]), "Complete fixed producer argv")
+-    for role in ("stdout", "stderr"):
+-        path = Path(observation[role]["path"])
+-        need(path.is_absolute() and str(path) == str(path.resolve()) and
+-             Path(request["output"]) not in path.parents and Path(request["source"]) not in path.parents,
+-             "External logs outside output and source")
+-    command = expected_shell(argv, observation["stdout"]["path"], observation["stderr"]["path"])
+-    trace = observation["exec_originals"]
+-    need(type(trace) is list and 1 <= len(trace) <= 24, "Bounded full exec and polling trace")
+-    output, session, finished, records = [], None, False, []
+-    for number, entry in enumerate(trace):
+-        need(not finished and type(entry) is dict and set(entry) == {"kind", "request", "response"},
+-             "No extra operation after the terminal result")
+-        decoded = {}
+-        for role in ("request", "response"):
+-            locator = entry[role]
+-            need(type(locator) is dict and set(locator) == {"path", "pin"}, "Original tool locator")
+-            raw, _ = read_file(locator["path"], (65536 if role == "request" else 1 << 20))
+-            need(same({"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}, locator["pin"]),
+-                 "Complete original tool bytes")
+-            decoded[role] = parse_metadata(raw)
+-            emit("EXEC" + str(number).zfill(2) + "_" + role.upper() + ".original.json", raw)
+-        sent, returned = decoded["request"], decoded["response"]
+-        need(type(sent) is dict and type(returned) is dict, "Actual structured tool objects")
+-        if number == 0:
+-            need(entry["kind"] == "exec_command" and
+-                 set(sent) <= {"cmd", "workdir", "shell", "login", "tty", "yield_time_ms",
+-                               "max_output_tokens", "sandbox_permissions"} and
+-                 sent.get("cmd") == command and sent.get("workdir") == "/" and
+-                 sent.get("shell") == "/bin/bash" and sent.get("login") is False and
+-                 sent.get("tty", False) is False and
+-                 sent.get("sandbox_permissions", "use_default") == "use_default",
+-                 "Exact pipefail/timeout/tee launch")
+-        else:
+-            need(entry["kind"] == "write_stdin" and
+-                 set(sent) <= {"session_id", "chars", "yield_time_ms", "max_output_tokens"} and
+-                 type(sent.get("session_id")) is int and sent["session_id"] == session and
+-                 sent.get("chars", "") == "", "Read-only same-session polling")
+-        for field in ("yield_time_ms", "max_output_tokens"):
+-            if field in sent:
+-                need(type(sent[field]) is int and 1 <= sent[field] <= 300000, "Bounded tool option")
+-        need(set(returned) <= {"chunk_id", "exit_code", "original_token_count", "output",
+-                              "session_id", "wall_time_seconds"} and
+-             type(returned.get("output")) is str and "wall_time_seconds" in returned and
+-             type(returned["wall_time_seconds"]) in (int, float) and
+-             math.isfinite(returned["wall_time_seconds"]) and returned["wall_time_seconds"] >= 0,
+-             "Actual return and finite metadata wall-time")
+-        if "chunk_id" in returned:
+-            need(type(returned["chunk_id"]) is str, "Original chunk id")
+-        if "original_token_count" in returned:
+-            need(type(returned["original_token_count"]) is int and returned["original_token_count"] >= 0,
+-                 "Original token metadata")
+-        output.append(returned["output"].encode("utf-8"))
+-        need(sum(len(x) for x in output) <= (1 << 20), "Complete bounded stdout")
+-        if returned.get("exit_code") is not None:
+-            need(type(returned["exit_code"]) is int and returned["exit_code"] == 0 and
+-                 number == len(trace) - 1, "Unique successful terminal")
+-            finished = True
+-            if "session_id" in returned:
+-                need(returned["session_id"] is None or
+-                     (type(returned["session_id"]) is int and returned["session_id"] == session),
+-                     "Terminal session identity")
+-        else:
+-            actual = returned.get("session_id")
+-            need(type(actual) is int and actual > 0 and (session is None or session == actual),
+-                 "Actual continuing session identity")
+-            session = actual
+-        records.append({"ordinal": number, "kind": entry["kind"],
+-                        "request": entry["request"]["pin"], "response": entry["response"]["pin"]})
+-    need(finished and b"".join(output) == stdout_raw and stderr_raw == b"",
+-         "All tool chunks equal full tee stdout; complete empty stderr")
+-    return {"schema": "ndu.q4.root-local.external-join.v1", "records": records,
+-            "local_identity": identity, "terminal_exit_code": 0,
+-            "stdout_bytes": len(stdout_raw), "stderr_bytes": len(stderr_raw),
+-            "identity_scope": "Reviewed producer self-observation bound through external originals, not independent scheduler attestation"}

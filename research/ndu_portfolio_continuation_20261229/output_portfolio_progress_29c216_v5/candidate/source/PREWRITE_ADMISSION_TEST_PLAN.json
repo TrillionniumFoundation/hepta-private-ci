@@ -1,0 +1,90 @@
+{
+  "actual": null,
+  "cases": [
+    {
+      "actual": null,
+      "executed": false,
+      "expected_postcondition": "out absent before and after; parent/source namespaces unchanged",
+      "expected_source_gate": "PARENT_OUTPUT_SOURCE_DISJOINT",
+      "id": "W01",
+      "must_demonstrate_non_noop": true,
+      "mutation": "out = q4_root / fresh_child"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_postcondition": "out absent before and after; parent/source namespaces unchanged",
+      "expected_source_gate": "PARENT_OUTPUT_SOURCE_DISJOINT",
+      "id": "W02",
+      "must_demonstrate_non_noop": true,
+      "mutation": "out = oracle_root / fresh_child"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_postcondition": "existing out and parent/source namespaces unchanged",
+      "expected_source_gate": "PARENT_OUTPUT_SOURCE_DISJOINT",
+      "id": "W03",
+      "must_demonstrate_non_noop": true,
+      "mutation": "out = an existing ancestor of either parent"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_postcondition": "no output directory; parent/source namespaces unchanged",
+      "expected_source_gate": "PARENT_OUTPUT_SOURCE_DISJOINT",
+      "id": "W04",
+      "must_demonstrate_non_noop": true,
+      "mutation": "source contained in either parent or either parent contained in source"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_postcondition": "no output directory; parent/source namespaces unchanged",
+      "expected_source_gate": "TWO_DISTINCT_PARENT_ROOTS",
+      "id": "W05",
+      "must_demonstrate_non_noop": true,
+      "mutation": "parent roots equal or nested"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_postcondition": "no output directory; parent/source namespaces unchanged",
+      "expected_source_gate": "strict binding/schema/canonical gate",
+      "id": "W06",
+      "must_demonstrate_non_noop": true,
+      "mutation": "binding extra field, duplicate field, non-string root, or noncanonical root"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_postcondition": "no output directory; parent/source namespaces unchanged",
+      "expected_source_gate": "root-review or source-before gate",
+      "id": "W07",
+      "must_demonstrate_non_noop": true,
+      "mutation": "root-review byte pin, binding pin, parent pin, approval type, or source MF mismatch"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_postcondition": "existing out unchanged; no failure files added",
+      "expected_source_gate": "create-only mkdir",
+      "id": "W08",
+      "must_demonstrate_non_noop": true,
+      "mutation": "already existing otherwise-separated out"
+    },
+    {
+      "actual": null,
+      "executed": false,
+      "expected_postcondition": "out is created only after all source/identity gates; later source/arithmetic/exit gates remain required",
+      "expected_source_gate": "normal control; no success predetermined",
+      "id": "W09",
+      "must_demonstrate_non_noop": false,
+      "mutation": "valid disjoint source/parents/out and fully pinned approved review"
+    }
+  ],
+  "executed": false,
+  "schema": "ndu.q4.candidate-prewrite-plan.v1r1",
+  "scope": "Source-order regression plan; future harness has no parent numeric imports. It must snapshot all compared source/parent namespaces before and after and keep complete external logs.",
+  "status": "PLAN_ONLY_NOT_EXECUTED"
+}

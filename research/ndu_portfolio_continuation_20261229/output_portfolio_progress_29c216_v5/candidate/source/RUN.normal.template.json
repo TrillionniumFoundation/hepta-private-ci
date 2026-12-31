@@ -1,0 +1,61 @@
+{
+  "actual": null,
+  "command_construction": "Fill actual argv tokens, quote each via shlex.join; prepend set -o pipefail newline and timeout --signal=TERM --kill-after=5s 210s; redirect stderr to an external absolute file; pipe through tee to an external absolute stdout. Never replace substrings in an already quoted shell command.",
+  "entry": "RUN_CANDIDATE_RECORD.py",
+  "execution_approved": false,
+  "external_stderr_path": null,
+  "external_stdout_path": null,
+  "mode": "candidate_record",
+  "operation_key": "ndu-q4-candidate-enclosure-improvement-local-29c21622-v1r1",
+  "parent_admissions": {
+    "oracle": {
+      "bytes": 21410,
+      "sha256": "c28462575cbb234c9342f1bb1985c551e1697e9529a77d2993b3b576b949a1f7"
+    },
+    "q4": {
+      "bytes": 3434,
+      "sha256": "13a8d22e8ee85fb559efb65abe4b73b09e313af35d9c1f868c16956d2d63fdd3"
+    }
+  },
+  "profile": "PROFILE.json",
+  "python_argv_template": [
+    "python3",
+    "-E",
+    "-s",
+    "-S",
+    "-B",
+    "-u",
+    "__ENTRY_ABS__",
+    "--inputs",
+    "__INPUT_BINDING_ABS__",
+    "--out",
+    "__CREATE_ONLY_OUTPUT_ABS__",
+    "--source-sha",
+    "__SOURCE_MANIFEST_SHA256__",
+    "--review",
+    "__ROOT_REVIEW_ABS__",
+    "--review-sha",
+    "__ROOT_REVIEW_SHA256__"
+  ],
+  "required_originals": [
+    "initial exec structured request",
+    "every complete exec/poll raw result",
+    "terminal exit code",
+    "full tee stdout",
+    "full stderr",
+    "source-before/after metadata",
+    "complete output namespace and exact all-member bytes"
+  ],
+  "schema": "ndu.root-local.normal-template.v1",
+  "source_approved": false,
+  "source_manifest_sha256": null,
+  "tool": "exec_command",
+  "tool_arguments": {
+    "cmd": null,
+    "login": false,
+    "max_output_tokens": 2000,
+    "shell": "/bin/bash",
+    "workdir": "/",
+    "yield_time_ms": 1000
+  }
+}

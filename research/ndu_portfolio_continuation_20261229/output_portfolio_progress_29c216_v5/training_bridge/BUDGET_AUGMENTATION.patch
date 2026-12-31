@@ -1,0 +1,44 @@
+--- before_budget_augmentation
++++ after_budget_augmentation
+@@ -24,6 +24,10 @@
+ \sigma_\theta(t,X_t,a_t,c)dW_t,\qquad
+ dB_t=-k(t,X_t,a_t)dt.
+ \]
++
++后续价值函数使用增广状态 \(S=(X,B)\)，增广漂移和扩散为
++\(\widetilde b=(b,-k)\)、\(\widetilde\sigma=(\sigma,0)\)。
++因此预算的影子价值通过 \(-k\,\partial_Bv\) 进入控制目标；它和ℓ中的直接计算费用是两项不同作用。
+ 
+ 每个份额必须对应可观测执行，如某个branch的向量场推进、允许的采样步或计算量。输出为 \(y_m=D_{\theta,m}(X_\tau,c)\)，其中τ由有界停止规则决定。不同模态的原始字节、token或像素不能直接按a做算术混合；a配置生成过程，decoder输出各自合法格式。
+ 
+@@ -42,9 +46,9 @@
+ 
+ 在连续、无Stop/Reset边界的光滑区间，(1)的HJB为
+ \[
+-v_t+\sup_{a\in K}\{\ell+b^T\nabla v+
+-\tfrac12\operatorname{tr}(\sigma\sigma^TD^2v)
+--\rho v-\beta(\sqrt{1+\|\sigma^T\nabla v\|^2}-1)\}=0,
++v_t+\sup_{a\in K}\{\ell+\widetilde b^T\nabla_S v+
++\tfrac12\operatorname{tr}(\widetilde\sigma\widetilde\sigma^TD_S^2v)
++-\rho v-\beta(\sqrt{1+\|\widetilde\sigma^T\nabla_S v\|^2}-1)\}=0,
+ \quad v(T)=g.
+ \tag{2}
+ \]
+@@ -53,7 +57,7 @@
+ 
+ ## 3. 内层严格凹目标怎样从Hamiltonian得到
+ 
+-在固定(t,X,B,c)及固定critic jet \(p=\nabla v,H=D^2v=H^T\) 处，设
++本节起用b、σ简记上节的增广漂移、扩散。在固定(t,S,c)及固定critic jet \(p=\nabla_S v,H=D_S^2v=H^T\) 处，设
+ \[
+ b=b_0+\sum_i a_i b_i,\quad
+ \sigma=\sigma_0+\sum_i a_i\sigma_i,\quad
+@@ -75,6 +79,8 @@
+ \tag{4}
+ \]
+ 
++这要求预算消耗k也具有相应仿射形式 \(k=k_0+\sum_i a_i k_i\)；增广b_i的预算分量为−k_i，所以r_i明确包含 \(-k_i\,\partial_Bv\)。如果k对a非仿射，应保留其完整Hamiltonian项，或另给局部替代误差εS，不能只在ℓ中计费后删掉预算漂移。
++
+ 证明：扩散项的常数部分与a无关；两个交叉项因H对称而合并为(4)中的线性项；二次项为aᵀDa/2。风险项的载荷按σ的仿射式展开即得。
+ 
+ 这一接线明确了r、R、L的含义：它们来自同一个生成模型和critic，而不是任意四个模态分数。若H≼0且C≽ηI>0，则对任意u，
