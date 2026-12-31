@@ -1,0 +1,61 @@
+hia-asm.v1 hepta.hia.program.v9 anytime_pair
+fn gain(x:u64,p:u64) -> (u64) effects(trap) entry(start)
+block start(x:u64,p:u64)
+  q:u64 = const() {"value":131072}
+  unit:u64 = const() {"value":256}
+  neg:u64 = const() {"value":513}
+  a:u64 = int.mul.checked(x,unit)
+  b:u64 = int.mul.checked(a,p)
+  c:u64 = int.mul.checked(neg,p)
+  d:u64 = int.add.checked(q,b)
+  out:u64 = int.sub.checked(d,c)
+  ret(out)
+end
+fn retain(r:u64,p:u64) -> (u64) effects(trap) entry(start)
+block start(r:u64,p:u64)
+  q:u64 = const() {"value":131072}
+  u:u64 = const() {"value":16}
+  v:u64 = const() {"value":256}
+  a:u64 = int.mul.checked(p,u)
+  b:u64 = int.mul.checked(r,v)
+  c:u64 = int.mul.checked(b,p)
+  d:u64 = int.add.checked(q,a)
+  out:u64 = int.sub.checked(d,c)
+  ret(out)
+end
+fn earn(x:u64,n:u64) -> (u64) effects(trap) entry(start)
+block start(x:u64,n:u64)
+  bits:u64 = const() {"value":17}
+  mask:u64 = const() {"value":131071}
+  a:u64 = int.shr.checked(x,bits)
+  b:u64 = bit.and(x,mask)
+  v:u64 = int.mul.checked(a,n)
+  w:u64 = int.mul.checked(b,n)
+  u:u64 = int.shr.checked(w,bits)
+  out:u64 = int.add.checked(v,u)
+  ret(out)
+end
+fn align(x:u64,shift:u64) -> (u64) effects(trap) entry(start)
+block start(x:u64,shift:u64)
+  zero:u64 = const() {"value":0}
+  cap:u64 = const() {"value":288230376151711744}
+  big:bool = compare.eq(shift,zero)
+  z:u64 = int.shr.checked(x,shift)
+  out:u64 = select(big,cap,z)
+  ret(out)
+end
+fn meets(a:u64,b:u64,c:u64,d:u64,e:u64,f:u64,g:u64,h:u64,t:u64) -> (u64) effects(trap) entry(start)
+block start(a:u64,b:u64,c:u64,d:u64,e:u64,f:u64,g:u64,h:u64,t:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  ab:u64 = int.add.checked(a,b)
+  cd:u64 = int.add.checked(c,d)
+  ef:u64 = int.add.checked(e,f)
+  gh:u64 = int.add.checked(g,h)
+  left:u64 = int.add.checked(ab,cd)
+  right:u64 = int.add.checked(ef,gh)
+  s:u64 = int.add.checked(left,right)
+  ok:bool = compare.ge(s,t)
+  out:u64 = select(ok,one,zero)
+  ret(out)
+end
