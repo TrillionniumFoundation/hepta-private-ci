@@ -133,4 +133,28 @@ def trajectory_panel(variants, output, check, native=None, telemetry=None):
             for field in ("steps", "matching_steps", "matching_action_steps", "extra_executes", "missed_executes"):
                 total[field] += result[field]
     write_json(output / "EPISODE_RESULTS.json", results)
+    comparisons, pairs = {}, {}
+    for row in results:
+        scenario, models = row["scenario"], row["variants"]
+        key = scenario["partition"] + "/" + scenario["category"]
+        group = comparisons.setdefault(key, {name: dict(episodes=0, exact_episodes=0,
+            repaired=0, regressed=0, action_repaired=0, action_regressed=0)
+            for name in variants})
+        baseline = models["parent"]
+        for name, model in models.items():
+            total = group[name]
+            total["episodes"] += 1
+            total["exact_episodes"] += model["exact_episode"]
+            total["repaired"] += model["exact_episode"] and not baseline["exact_episode"]
+            total["regressed"] += baseline["exact_episode"] and not model["exact_episode"]
+            total["action_repaired"] += model["exact_action_episode"] and not baseline["exact_action_episode"]
+            total["action_regressed"] += baseline["exact_action_episode"] and not model["exact_action_episode"]
+        if scenario["partition"] == "heldout_composition":
+            pair = pairs.setdefault(scenario["group"], {name: [] for name in variants})
+            for name, model in models.items():
+                pair[name].append(model["exact_episode"])
+    check("heldout_has_32_complete_mirror_pairs", len(pairs) == 32 and all(
+          len(outcomes) == 2 for pair in pairs.values() for outcomes in pair.values()))
+    write_json(output / "COMPARISONS.json", dict(categories=comparisons, paired_episode_success=pairs,
+        statistical_claim="descriptive constructed controls; no iid population-risk claim"))
     return partitions, native_forwards
