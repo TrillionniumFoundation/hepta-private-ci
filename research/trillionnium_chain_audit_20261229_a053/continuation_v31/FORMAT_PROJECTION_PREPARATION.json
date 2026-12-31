@@ -1,0 +1,58 @@
+{
+  "schema": "a053.v31.format-projection-preparation",
+  "synthetic_local_projection_not_full_checkout": true,
+  "fixed_parent": "16a4db7dd4dd0446413829446440f1e05f7b276f",
+  "exact_formatter_blobs": {
+    "AGENTS.md": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "justfile": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+    "scripts/format.py": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+    "scripts/just-shell.py": "bb2db6ebc4312a301ee39d2793fde16289d046d8"
+  },
+  "nonempty_changed_file_count": 81,
+  "new_file_map_sha256": "102d100dedd73cac847267a9f2f06bc583635f13098d9940ff646175d92ac785",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "--quiet"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "AGENTS.md",
+        "justfile",
+        "scripts/format.py",
+        "scripts/just-shell.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Audit formatting fixture",
+        "-c",
+        "user.email=audit-fixture@example.invalid",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "--quiet",
+        "-m",
+        "Synthetic local formatting projection baseline"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "fmt_started": false,
+  "external_repo_mutations": 0
+}
