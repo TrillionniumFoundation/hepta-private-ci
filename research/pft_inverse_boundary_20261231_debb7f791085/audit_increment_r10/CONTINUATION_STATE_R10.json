@@ -1,0 +1,191 @@
+{
+  "schema": "pft.continuation-r10-observed-state.v1",
+  "observed_at_utc": "2026-12-31T22:56:46Z",
+  "branch": "research/pft-joint-transport-20261229-9712",
+  "root_publications": [
+    "83c311a025fcfb37aa81a824a32546154538db07",
+    "6d433261df0bea0d0e1925f4f17f812e227e9569",
+    "37ea9ee47c96eff793b193d9d9b87a33067c410c",
+    "4d6c7774fa62fb3316d41deef416318e7cb2e2b8"
+  ],
+  "concurrent_observation": {
+    "commit": "fafbdcff5d93a502ffffc69b566271328d3b1db3",
+    "scope": "immutable result/terminal/acceptance records read; no scientific rerun",
+    "summary": {
+      "belief": {
+        "status": "passed",
+        "calls": {
+          "Parameters": {
+            "attempted": 4,
+            "returned": 4
+          },
+          "compile": {
+            "attempted": 8,
+            "returned": 4
+          },
+          "evaluate": {
+            "attempted": 4,
+            "returned": 4
+          },
+          "solve": {
+            "attempted": 4,
+            "returned": 4
+          }
+        },
+        "cases": [
+          {
+            "name": "A",
+            "status": "passed"
+          },
+          {
+            "name": "B",
+            "status": "passed"
+          },
+          {
+            "name": "C",
+            "status": "passed"
+          },
+          {
+            "name": "D",
+            "status": "passed"
+          },
+          {
+            "name": "fixed_cost_exceeds_boundary_cost",
+            "status": "passed"
+          },
+          {
+            "name": "duration_requires_excess_rate",
+            "status": "passed"
+          },
+          {
+            "name": "prior_on_stopping_boundary",
+            "status": "passed"
+          },
+          {
+            "name": "zero_signal_outside_inverse_domain",
+            "status": "passed"
+          }
+        ],
+        "error_entries": 81,
+        "max_recorded_error": 1.5543122344752192e-15,
+        "all_recorded_passed": true,
+        "sources_match": true
+      },
+      "event": {
+        "status": "passed",
+        "groups": 18,
+        "cases": [
+          {
+            "name": "drift_jump",
+            "status": "passed"
+          },
+          {
+            "name": "threshold_and_constant_reset",
+            "status": "passed"
+          },
+          {
+            "name": "time_dependent_reset",
+            "status": "passed"
+          },
+          {
+            "name": "running_and_junction_cost",
+            "status": "passed"
+          },
+          {
+            "name": "moving_guard",
+            "status": "passed"
+          },
+          {
+            "name": "rectangular_reset",
+            "status": "passed"
+          },
+          {
+            "name": "negative_crossing",
+            "status": "passed"
+          },
+          {
+            "name": "phase_geometry_and_columns",
+            "status": "passed"
+          },
+          {
+            "name": "continuous_density",
+            "status": "passed"
+          },
+          {
+            "name": "total_gradient",
+            "status": "passed"
+          },
+          {
+            "name": "grazing",
+            "status": "passed"
+          },
+          {
+            "name": "off_guard",
+            "status": "passed"
+          },
+          {
+            "name": "segment_boundary",
+            "status": "passed"
+          },
+          {
+            "name": "reset_shape",
+            "status": "passed"
+          },
+          {
+            "name": "parameter_shape",
+            "status": "passed"
+          },
+          {
+            "name": "nonfinite",
+            "status": "passed"
+          },
+          {
+            "name": "boolean_scalar",
+            "status": "passed"
+          },
+          {
+            "name": "input_bit_cap",
+            "status": "passed"
+          }
+        ],
+        "return_count": 12,
+        "reject_count": 8,
+        "checks": 174,
+        "scope": {
+          "model": 0,
+          "flow": 0,
+          "ode": 0,
+          "event_location": 0
+        }
+      }
+    }
+  },
+  "environment": {
+    "executor": "offline",
+    "rog": "last observed tunnel_client_not_seen",
+    "github": "working"
+  },
+  "hourly_automation_created": false,
+  "twenty_hours_verified": false,
+  "all_blockers_closed": false,
+  "unresolved": {
+    "single_readout_56": {
+      "status": "LAUNCH_UNCONFIRMED",
+      "protocol_sha256": "18e42923033afaf02aa07fbc654701a6079eb0059f5a73198ddc306ee766f5bb",
+      "observation": "exec-server recovery timed out after 45s; no PID/session/OS terminal",
+      "actual_pass_count": null,
+      "replayed": false
+    },
+    "first_colab_prior": {
+      "status": "ORIGINAL_TERMINAL_UNOBSERVED",
+      "request": "pft-real-prior-configured_parent-rows0-512-20261231-v1",
+      "job": "1a2ce22385e-13a23-5f7c",
+      "other_batches_dispatched": 0,
+      "replayed": false
+    },
+    "joint_dual": {
+      "status": "SOURCE_ONLY",
+      "actual_result": null
+    }
+  }
+}
