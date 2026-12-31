@@ -1,0 +1,165 @@
+{
+ "crashes": {
+  "event": {
+   "committed": "applied_last",
+   "computed": "unchanged",
+   "started": "unchanged",
+   "written": "unchanged"
+  },
+  "handoff": {
+   "committed": "applied_last",
+   "computed": "unchanged",
+   "started": "unchanged",
+   "written": "unchanged"
+  },
+  "promote": {
+   "committed": "applied_last",
+   "computed": "unchanged",
+   "started": "unchanged",
+   "written": "unchanged"
+  },
+  "undo": {
+   "committed": "applied_last",
+   "computed": "unchanged",
+   "started": "unchanged",
+   "written": "unchanged"
+  }
+ },
+ "cycles": {
+  "cycles": 128,
+  "handoff_rejected_previous": true,
+  "independent_rejected": true,
+  "late_child_rejected": 127,
+  "late_parent_rejected": 128,
+  "minimum_additional_bits": 8,
+  "parent_aliases_without_cycle": 128,
+  "parent_positions": 129,
+  "reduced_7bit_alias": true,
+  "unique_frames": 2,
+  "unique_tokens": 257
+ },
+ "edges": {
+  "cycle": 9223372036854775807,
+  "final_undo": true,
+  "overflow_rejected": true,
+  "seq": 4294967295
+ },
+ "exercise": {
+  "commands": 144,
+  "episodes": 12,
+  "events": 756,
+  "guarded_old_accepts": 0,
+  "replayed_refused": 144,
+  "unguarded_accepts_after_cancel": 12,
+  "wrong_fresh_replay": 0,
+  "wrong_same_information_direct": 0
+ },
+ "gate_tests": {
+  "accepted": 280,
+  "bad_lengths": 4,
+  "mutated_tokens": 640,
+  "refused": 1970,
+  "total": 2250,
+  "wrong": 0
+ },
+ "races": {
+  "barriers": 6,
+  "cancelled_still_dead": true,
+  "final_before_query": [
+   2,
+   3,
+   1
+  ],
+  "processes": 24,
+  "stale_rejections": 18,
+  "winners": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "restarts": [
+  {
+   "after_cancel": 2,
+   "entered": [
+    0,
+    3,
+    1
+   ],
+   "left": [
+    1,
+    6,
+    1
+   ],
+   "stale_refused": 3
+  },
+  {
+   "after_cancel": 2,
+   "entered": [
+    1,
+    6,
+    1
+   ],
+   "left": [
+    2,
+    7,
+    1
+   ],
+   "stale_refused": 4
+  }
+ ],
+ "restore_cases": {
+  "corrupted_rejected": true,
+  "distinct_last_same_cursor": true,
+  "fork_detected_equal_position": true,
+  "fork_missed_later_rank": true,
+  "fresh_floor_rejected_restore": true,
+  "missing_rejected": true,
+  "read_if_not_restored": 2,
+  "restored_with_lagging_floor": 1,
+  "stale_rejected_before_restore": true,
+  "wrong_domain_rejected": true
+ },
+ "runtime": {
+  "disk": true,
+  "existing_cores": [
+   "461e34676991af21240391526c482c00beca31c0237b4aa522c007b5c3f62227",
+   "fbcdbcabee8320b331696afc56c74c11cb613d55ab3486b8ee23e3db8048a948",
+   "0764a1c87c3ef15637f92da4e02b06672e12ef655feddf59f7964e4e3f896d18"
+  ],
+  "feedback": {
+   "honest": {
+    "flips": 0,
+    "payload": "9b0682ebe95100fea41368fd47caf970b3f2f86a8d9d4c3eaeebff190a789b89",
+    "queries": 198,
+    "wrong": 0
+   },
+   "one": {
+    "flips": 32,
+    "payload": "9b0682ebe95100fea41368fd47caf970b3f2f86a8d9d4c3eaeebff190a789b89",
+    "queries": 226,
+    "wrong": 0
+   },
+   "resident": {
+    "payload": "bcac5fbfe134d120af7f082abd0866ca18b13df650fdc74e23772e86d8e4648e"
+   },
+   "two": {
+    "flips": 64,
+    "payload": "c959719284fd9bbf03201b7b035cfa049116e72726a3f47a13b15c7d40e0920b",
+    "queries": 224,
+    "wrong": 32
+   }
+  },
+  "gate": {
+   "core": "35ee7c6d4aa8ffb11f91ef57e35877f552b702905ae04a58ba36ab6359b8edc5",
+   "machine": "b52f64e41e494d34fd63649bc64f552222f804de3819ecb7d76603db4204b160",
+   "object_bytes": 7648,
+   "source": "feac3f18f3887da4eb3db228114017dd7d6f4a208c2f0069a444c0c47f471945"
+  }
+ },
+ "slot_bytes": 648,
+ "token_bytes": 80
+}
