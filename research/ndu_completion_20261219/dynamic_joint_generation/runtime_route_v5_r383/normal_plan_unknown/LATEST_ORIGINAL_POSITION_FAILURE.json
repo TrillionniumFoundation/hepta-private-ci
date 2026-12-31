@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.r381.normal-plan.restore-signal-readonly-observation.v1",
+  "status": "ORIGINAL_START_STILL_UNKNOWN_TUNNEL_UNAVAILABLE",
+  "request_id": "ndu-r381-constructed-joint-282018-colab-sunfo-v1",
+  "original_normal_plan_idempotency_key": "ndu-r381-joint-cpu600-close-plan-282018-v1",
+  "original_normal_plan_start_invocations": 1,
+  "original_normal_plan_job_id": null,
+  "readonly_request": {
+    "host": "rog",
+    "limit": 128
+  },
+  "readonly_original_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "McpServerError: Tunnel-client has not been seen for 300 seconds. Ensure tunnel-client is running and connected."
+      }
+    ],
+    "structuredContent": {
+      "error": "McpServerError: Tunnel-client has not been seen for 300 seconds. Ensure tunnel-client is running and connected.",
+      "error_code": "NOT_FOUND",
+      "error_data": {
+        "type": "http_error",
+        "code": 404,
+        "message": "Tunnel-client has not been seen for 300 seconds. Ensure tunnel-client is running and connected.",
+        "payload": {
+          "error": {
+            "message": "Tunnel-client has not been seen for 300 seconds. Ensure tunnel-client is running and connected.",
+            "type": "invalid_request_error",
+            "param": null,
+            "code": "tunnel_client_not_seen"
+          }
+        },
+        "url": "https://tunnel-service.gateway.unified-0.internal.api.openai.org/v1/mcp/tunnel_6b166b7780ac819184255aac0bf47d5c"
+      }
+    },
+    "isError": true
+  },
+  "scope": "Exactly one renewed first-page read after Root reported local executor restoration. Local restoration was not assumed to imply H connectivity.",
+  "outcome": {
+    "returned_job_id": false,
+    "returned_jobs": false,
+    "returned_cursor": false,
+    "inventory_complete": false,
+    "new_process_started": false,
+    "provider_close": false,
+    "science_replayed": false
+  },
+  "interpretation": "Transport/service availability refusal does not establish historical execution, effects, terminal state or quiescence of the sole original start.",
+  "next_recovery_position": {
+    "host": "rog",
+    "limit": 128,
+    "cursor_omitted": true
+  },
+  "followup": "No repeated start; no busy polling. Retain until a new connector-restoration signal or explicit read-only recovery instruction.",
+  "prior_immutable_evidence": [
+    "bca0999923b9871ddd6cc234ee7152f992ab365b",
+    "745852b60e48207bdaabedbc47c170d383f91fc4",
+    "33d346f345fde94bf5d4604f6fce3c39e790ea69"
+  ]
+}
