@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.root.stable-joint-circuit-review.v1",
+  "source_commit": "9f73fab7f7337eb0efb5620f2882f12d58b76903",
+  "evidence_commit": "ad5b719678c28bb53665a5aa61ed38fb337cfb73",
+  "full_git_blobs_verified": 12,
+  "source_files_and_manifest_verified": 6,
+  "original_logs_and_result_verified": 3,
+  "original_control_execution_count": 1,
+  "actual_controls": 6,
+  "finite_row_configurations": 450,
+  "root_additional_control_or_model_runs": 0,
+  "static_proof_review": [
+    "common weighted maximum norm contraction and exact axis-aligned invariant box",
+    "convex absolute-value sublevel interval and first affine crossing",
+    "aligned residual-square expansion including regularizer and cross terms",
+    "nonnegative curvature and zero-curvature implies zero slope in this fixed least-squares class",
+    "fixed-direction optimality and strict same-unit full-cost threshold",
+    "exact fixed-point drift for two feasible endpoints",
+    "quantized endpoint must be independently revalidated"
+  ],
+  "original_numeric_fixture_note": "Weighted two-dimensional fixture uses A=diag(1/4,1/4), v=(1,2), q=1/2, offdiagonal D=(1,1); its exact cap is 1/8. It is distinct from the earlier proposed 1/4-cap fixture.",
+  "admission_limits": [
+    "reference does not validate provenance or a measured cost upper bound",
+    "algebraic combination may include numerically equal edits; no deduplication or economic identity assertion",
+    "proof does not cover asynchronous mixed versions, nonlinear reset, Q24 execution or learned task quality",
+    "resource complexity counts exact rational arithmetic operations; no untrusted-input or wall-time bound for the mathematical API"
+  ],
+  "source_changed_during_root_review": false,
+  "original_exec_tool_exit_and_exact_result_output_verified": true
+}
+
