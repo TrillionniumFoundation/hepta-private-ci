@@ -1,0 +1,85 @@
+{
+  "schema": "root-fixed-ewma-robust-source-review-v1",
+  "source_commit": "687d94368dc7e49eee058c616ee7b5d22574699c",
+  "source_tree": "3408b265947903f6ac3024894f63d9629f041cd4",
+  "all_12_original_files_fully_read_back": true,
+  "reviewed_files": [
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/diagnostics/ewma_quantization_robust_20261231_v1/EXECUTION_INTENT.json",
+      "git_blob": "05acbebe8d4d7c60155ae2d08566a4fdb4074902"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/diagnostics/ewma_quantization_robust_20261231_v1/RUNTIME_PIN.json",
+      "git_blob": "31a914c438cb8b407437d78ebf0fff67589ab29a"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/diagnostics/ewma_quantization_robust_20261231_v1/RUNTIME_READBACK_RECEIPTS.json",
+      "git_blob": "2d1432d601756a14d895b9c9a74e84d3b51ebb0c"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/diagnostics/ewma_quantization_robust_20261231_v1/SOURCE_DELTA.patch",
+      "git_blob": "04801461d08e2eff6922bb31e47428ef4b9d2b69"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/diagnostics/ewma_quantization_robust_20261231_v1/SOURCE_MANIFEST.json",
+      "git_blob": "f692b92b3c8f8cc4e8e32152d3c772a454e3a693"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/diagnostics/ewma_quantization_robust_20261231_v1/STATIC_SOURCE_READBACK.json",
+      "git_blob": "bfe3475adca07f189492b86f714bf23d0ca63a0d"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/diagnostics/ewma_quantization_robust_20261231_v1/THEORY_ZH.md",
+      "git_blob": "45f44e8070f4170eb56366277ad14f23dcb616e6"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/diagnostics/ewma_quantization_robust_20261231_v1/exact_check.py",
+      "git_blob": "9e04b8581629ef7b18ee52db75fbf332b836243a"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/diagnostics/ewma_quantization_robust_20261231_v1/input_contract.py",
+      "git_blob": "be87d9cefb23003dd778cb02580d129854b30003"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/diagnostics/ewma_quantization_robust_20261231_v1/robust_math.py",
+      "git_blob": "94010fa9786e9a2a65db7c8a53988dff31ad84df"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/diagnostics/ewma_quantization_robust_20261231_v1/run_diagnostic.py",
+      "git_blob": "471bf82bf9c6010f34deaf69e9b72a331dc83b9d"
+    },
+    {
+      "path": "research/decentralized_cell_continual_20261229_b949/diagnostics/ewma_quantization_robust_20261231_v1/run_once.py",
+      "git_blob": "23dbfaf8c5625b27ac66b66ca6bcdf857d8935d0"
+    }
+  ],
+  "decision": "ONE_FIXED_EWMA_INVOCATION_APPROVED",
+  "mathematical_checks": {
+    "variables": "w24+d24+z24+sigma1",
+    "rows": "332 robust margins + 48 absolute increments + 48 absolute weights + 1 fixed budget = 429",
+    "objective": "min -sigma; sigma >= 0",
+    "stored_quantization_bound": "|2 RN32(w/2)-w| <= 2^-24 |w| + 2^-149",
+    "score_bound": "kappa=2^-24+gamma51*(1+2^-24); retain eta32 and tau absolute terms",
+    "domain": "Outward finite box from |w0|+4/S; precheck F32 halves and all 384 F64 absolute sums",
+    "final_acceptance": "Actual stored F32 original metric <=4, all original 332 margins >=1/10000 with F64 enclosure, actual coordinate quantization bound",
+    "proposal_status": "Numerically optimal or robust infeasible is not original-contract proof; exact robust residuals and actual original acceptance reported separately"
+  },
+  "fixed_execution": {
+    "lp_calls": 1,
+    "representation": "ewma",
+    "hcsn_lp_calls": 0,
+    "model_calls": 0,
+    "preflight_controls": 6,
+    "lp_seconds": 10,
+    "lp_iterations": 10000,
+    "wrapper_seconds": 60,
+    "output_postcheck_bytes": 4194304
+  },
+  "prohibitions": [
+    "No adaptive candidate or hyperparameter scan",
+    "No original margin/budget change",
+    "No old execution qualification transferred",
+    "No production owner write"
+  ],
+  "execution_state_at_review": "NOT_STARTED"
+}
