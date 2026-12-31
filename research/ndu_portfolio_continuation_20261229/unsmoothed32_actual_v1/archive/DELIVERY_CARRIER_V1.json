@@ -1,0 +1,251 @@
+{
+  "schema": "hepta.unsmoothed32.pocket4-delivery-carrier.v1",
+  "request_id": "ndu-unsmoothed32-pocket4-ca8ebade3ce1-v1",
+  "host": "pocket4",
+  "job_id": "1a2cdae8778-13a23-5849",
+  "invocation": {
+    "maximum_invocations": 1,
+    "outer_seconds": 300,
+    "post_terminal": "Retain durable remote ZIP and receipt, and save exact byte chunks plus carrier to immutable Git in the same orchestration; Library remains pending.",
+    "schema": "hepta.unsmoothed32.pocket4-invocation.v1",
+    "typed_args": {
+      "args": [
+        "-B",
+        "-I",
+        "/home/alex/.local/share/ndu-unsmoothed32-pocket4-transport-ca8ebade3ce1-v1/transport/CAPTURE_ONCE.py",
+        "--run",
+        "/home/alex/.local/share/ndu-unsmoothed32-pocket4-transport-ca8ebade3ce1-v1/RUN_V1.json",
+        "--run-sha256",
+        "1198999208bfd4b97d6ab97af7d9981596f2d65ec089cc6d22703792c95bfe15",
+        "--authorization",
+        "/home/alex/.local/share/ndu-unsmoothed32-pocket4-transport-ca8ebade3ce1-v1/EXECUTION_AUTHORIZATION_V1.json",
+        "--authorization-sha256",
+        "ROOT_AUTHORIZATION_SHA256_REQUIRED"
+      ],
+      "cpu_quota_percent": 100,
+      "cwd": "/home/alex/.local/share/ndu-unsmoothed32-pocket4-transport-ca8ebade3ce1-v1",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "executable": "/usr/bin/python3.14",
+      "host": "pocket4",
+      "idempotency_key": "ndu-unsmoothed32-pocket4-actual-ca8ebade3ce1-v1",
+      "memory_max_bytes": 1073741824,
+      "nice": 10,
+      "timeout_seconds": 300
+    }
+  },
+  "authorization_sha256": "60f66ea09ff08655633df888769d3b34196d542e3e09335896dc41883d1e0c25",
+  "authoritative_terminal": {
+    "job_id": "1a2cdae8778-13a23-5849",
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 999,
+        "stored": 999
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    }
+  },
+  "status_observations": [
+    {
+      "job_id": "1a2cdae8778-13a23-5849",
+      "state": "succeeded",
+      "exit_code": 0,
+      "timed_out": false,
+      "cancelled": false,
+      "automatic_retry": false,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 999,
+          "stored": 999
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      }
+    }
+  ],
+  "original_stdout": "{\"event\":\"UNSMOOTHED32_ARCHIVE_READY\",\"receipt\":{\"absolute_archive_path\":\"/home/alex/.local/share/ndu-unsmoothed32-pocket4-launch-ca8ebade3ce1-v1/UNSMOOTHED32_COMPLETE_ORIGINALS_V1.zip\",\"actual_bytes\":5879584,\"actual_files\":222,\"all_member_crc_and_bytes_verified\":true,\"archive\":{\"bytes\":815839,\"path\":\"UNSMOOTHED32_COMPLETE_ORIGINALS_V1.zip\",\"sha256\":\"222bafc3f8f0208c3edeadaa66a4ad11cf44fa1d6934179276e7ad3489cf8744\"},\"complete_static_source_packet_blob\":\"2eb8e123f3b695d07919324a6ae89d70bebf2cdd\",\"complete_tree_quiescent\":true,\"delivery_authority_requires_git_byte_carrier\":true,\"host_bytes\":630,\"inner_launcher_exit_code\":0,\"member_bytes\":7326006,\"members\":344,\"request_id\":\"ndu-unsmoothed32-pocket4-ca8ebade3ce1-v1\",\"run_sha256\":\"1198999208bfd4b97d6ab97af7d9981596f2d65ec089cc6d22703792c95bfe15\",\"schema\":\"hepta.unsmoothed32.complete-archive-receipt.v1\",\"static_bytes\":1393024,\"static_files\":118,\"terminal_authority_requires_outer_exit_zero\":true,\"whole_worker_bytes_before_receipt\":8089077}}\n",
+  "original_stderr": "",
+  "archive_receipt": {
+    "absolute_archive_path": "/home/alex/.local/share/ndu-unsmoothed32-pocket4-launch-ca8ebade3ce1-v1/UNSMOOTHED32_COMPLETE_ORIGINALS_V1.zip",
+    "actual_bytes": 5879584,
+    "actual_files": 222,
+    "all_member_crc_and_bytes_verified": true,
+    "archive": {
+      "bytes": 815839,
+      "path": "UNSMOOTHED32_COMPLETE_ORIGINALS_V1.zip",
+      "sha256": "222bafc3f8f0208c3edeadaa66a4ad11cf44fa1d6934179276e7ad3489cf8744"
+    },
+    "complete_static_source_packet_blob": "2eb8e123f3b695d07919324a6ae89d70bebf2cdd",
+    "complete_tree_quiescent": true,
+    "delivery_authority_requires_git_byte_carrier": true,
+    "host_bytes": 630,
+    "inner_launcher_exit_code": 0,
+    "member_bytes": 7326006,
+    "members": 344,
+    "request_id": "ndu-unsmoothed32-pocket4-ca8ebade3ce1-v1",
+    "run_sha256": "1198999208bfd4b97d6ab97af7d9981596f2d65ec089cc6d22703792c95bfe15",
+    "schema": "hepta.unsmoothed32.complete-archive-receipt.v1",
+    "static_bytes": 1393024,
+    "static_files": 118,
+    "terminal_authority_requires_outer_exit_zero": true,
+    "whole_worker_bytes_before_receipt": 8089077
+  },
+  "archive_transfer": {
+    "path": "/home/alex/.local/share/ndu-unsmoothed32-pocket4-launch-ca8ebade3ce1-v1/UNSMOOTHED32_COMPLETE_ORIGINALS_V1.zip",
+    "bytes": 815839,
+    "sha256": "222bafc3f8f0208c3edeadaa66a4ad11cf44fa1d6934179276e7ad3489cf8744",
+    "chunks": [
+      {
+        "offset": 0,
+        "bytes": 65536,
+        "native_chunk_sha256": "6cc1e18ac3688be66b4de091d8461a550cca6fa52183ffb6052f88a9ac734166",
+        "blob": "982fe9ce782fa2f6b95a6163676279f30fbc97bb"
+      },
+      {
+        "offset": 65536,
+        "bytes": 65536,
+        "native_chunk_sha256": "4a3b22cc1ad51ed441c0cade99bc247cd956759d7c27e59b243435485f2a0b58",
+        "blob": "d330cd1b48830369c0a2213e2d43b41cd7d6cf45"
+      },
+      {
+        "offset": 131072,
+        "bytes": 65536,
+        "native_chunk_sha256": "ae9115826999d7bb16f9396047e059824ed5e06b9f24150946ef71a57c7355e0",
+        "blob": "8e83549a96ae71d1f6928b849d471464751aef2f"
+      },
+      {
+        "offset": 196608,
+        "bytes": 65536,
+        "native_chunk_sha256": "31e046f52cd06486bb867a075c631acacc57e2031b1cc187171714547f4ea1ac",
+        "blob": "170921e306800fd5d6994ee6620581a5b2a28c75"
+      },
+      {
+        "offset": 262144,
+        "bytes": 65536,
+        "native_chunk_sha256": "d0efc88fbdc4c9c4021b6f338415da5c1459090589f0c30701e80d32b548a569",
+        "blob": "11a0b7320917f4c7407dd7c23283e2b3d10454c0"
+      },
+      {
+        "offset": 327680,
+        "bytes": 65536,
+        "native_chunk_sha256": "05bc8378a87148ff7e80a2ca3a1f0a8f8bd1dd9fac2c86015891b2a94a9aa620",
+        "blob": "8080bc8cdb83dd4286444a96cc05123d9e17aa00"
+      },
+      {
+        "offset": 393216,
+        "bytes": 65536,
+        "native_chunk_sha256": "bc07129c3aa50fd2d17d042beea04edb00219cf95a100ca7f71e48223701b4aa",
+        "blob": "2a291018ecdad28e92774c166efdd970b1a1dfad"
+      },
+      {
+        "offset": 458752,
+        "bytes": 65536,
+        "native_chunk_sha256": "7b2f11a12e1e710ee6e0db0fbb726ed92fdaed8a6509262054a06c86decb5658",
+        "blob": "3e27d7d03b4248cfe5f79908ed3514b6527b9a9c"
+      },
+      {
+        "offset": 524288,
+        "bytes": 65536,
+        "native_chunk_sha256": "a61a4ff7ae4abff5c4a70158dc55f775e8eb9d3d0842ca501e6bc7f588b4103f",
+        "blob": "bd80e1bd5f9186b524dd8abe9f7d75ee26de4650"
+      },
+      {
+        "offset": 589824,
+        "bytes": 65536,
+        "native_chunk_sha256": "a931afe1ba9d26749af5cceccfc0fbaacf2afc534ddae144b1b584e5d150c8dd",
+        "blob": "99a0361b488f948f979ee0c469ba45d991735bb4"
+      },
+      {
+        "offset": 655360,
+        "bytes": 65536,
+        "native_chunk_sha256": "1ae6c25a1e1f2d6a6bdf01bafd57d423bf125a5dd9b0d89a78bd4eb19753cd90",
+        "blob": "7fc0bd3df6f9358e5317922d7e88dd81cfce47e4"
+      },
+      {
+        "offset": 720896,
+        "bytes": 65536,
+        "native_chunk_sha256": "8c4a11f681a59187aad77ff65ac7eba0edfe14b1f921e3cc7c0049bf79e73acc",
+        "blob": "0013f51299ad4502c4816a8f797450cddc446f21"
+      },
+      {
+        "offset": 786432,
+        "bytes": 29407,
+        "native_chunk_sha256": "ef76c0222cb8dcb0ac0298de68339994a82efc2a0f40a6cf46165681a00c0baa",
+        "blob": "bbb33045d33e0d9de03515d9d198441067d90f34"
+      }
+    ],
+    "all_chunks_complete_and_git_text_exact": true,
+    "native_version_before_after_exact": true,
+    "full_sha256_observed_by_native_file_info": true,
+    "full_sha256_recomputed_in_this_js_orchestration": false
+  },
+  "receipt_transfer": {
+    "path": "/home/alex/.local/share/ndu-unsmoothed32-pocket4-launch-ca8ebade3ce1-v1/ARCHIVE_RECEIPT_V1.json",
+    "bytes": 950,
+    "sha256": "4b00907e7715e18561868c893355f090e99c71b74ac21ef1e8b223c011cbb449",
+    "chunks": [
+      {
+        "offset": 0,
+        "bytes": 950,
+        "native_chunk_sha256": "4b00907e7715e18561868c893355f090e99c71b74ac21ef1e8b223c011cbb449",
+        "blob": "c3027f75e21da25c1ea362aef9eff40c5cb806c2"
+      }
+    ],
+    "all_chunks_complete_and_git_text_exact": true,
+    "native_version_before_after_exact": true,
+    "full_sha256_observed_by_native_file_info": true,
+    "full_sha256_recomputed_in_this_js_orchestration": false
+  },
+  "scientific_submissions": 1,
+  "maximum_scientific_executions_all_routes": 1,
+  "scientific_retry": false,
+  "process_deadline_seconds": 300,
+  "data_transfer_is_post_terminal_only": true,
+  "scientific_status": "ZERO_EXIT_OBSERVED",
+  "delivery_status": "TRANSFER_GAP",
+  "immutable_git_bytes_status": "COMPLETE_DURABLE_ARCHIVE_AND_IMMUTABLE_GIT_BYTES",
+  "library_status": "PENDING_LOCAL_MATERIALIZATION_NO_UPLOAD_CLAIM",
+  "error": null,
+  "all_original_scientific_files_require_independent_archive_readback": true
+}

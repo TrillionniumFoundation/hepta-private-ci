@@ -1,0 +1,35 @@
+--- a/science_repo/fixed_law_multimodal_optimizer_v2/interval_math.py
++++ b/science_repo/fixed_law_head_multimodal_optimizer_v1/interval_math.py
+@@ -1,10 +1,11 @@
+ """Directed primitives and two bounded extensions of the unchanged P256 kernel."""
+ from fractions import Fraction
+ from categorical256_ndu_interval_v1 import interval_fixed as f, elementary as e
++from .contract import FLOOR
+ 
+ BOX = f.Interval(-9 * f.SCALE, 0)
+ LEAF_BOX = f.Interval(-9 * f.SCALE, 0)
+-GRADIENT_BOX = f.Interval(0, 4096 * f.SCALE)
++GRADIENT_BOX = f.Interval(0, 8192 * f.SCALE)
+ LOG_TERMS = 128
+ INVERSE_RESERVATION = 200_000
+ COSH_RESERVATION = 512
+@@ -49,8 +50,8 @@
+         return self.interval(2 * total.lo, 2 * (total.hi + tail.hi))
+ 
+     def log_probability(self, value):
+-        if type(value) is not Fraction or not Fraction(1, 4096) <= value <= 1:
+-            raise ValueError("exact probability within [1/4096,1] required")
++        if type(value) is not Fraction or not FLOOR <= value <= 1:
++            raise ValueError("exact probability within [585/2**22,1] required")
+         if value == 1:
+             return f.ZERO
+         shift, reduced = 0, value
+@@ -58,7 +59,7 @@
+             self.work.take("range_reduction")
+             reduced *= 2
+             shift += 1
+-        if shift > 12 or reduced >= 2:
++        if shift > 13 or reduced >= 2:
+             raise ArithmeticError("bounded logarithm reduction failed")
+         result = self._log_reduced(self.exact(reduced))
+         if shift:
