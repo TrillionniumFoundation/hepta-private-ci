@@ -1,0 +1,529 @@
+[
+  {
+    "id": "platform.types",
+    "plane": "foundation",
+    "kind": "contract",
+    "state": "stateless",
+    "roots": [
+      "codex-rs/hepta-types"
+    ],
+    "files": 54,
+    "bytes": 391526,
+    "testsOrFixtures": 16,
+    "missingRoots": []
+  },
+  {
+    "id": "platform.wire",
+    "plane": "foundation",
+    "kind": "wire",
+    "state": "stateless",
+    "roots": [
+      "codex-rs/hepta-wire"
+    ],
+    "files": 18,
+    "bytes": 77223,
+    "testsOrFixtures": 7,
+    "missingRoots": []
+  },
+  {
+    "id": "kernel.authority",
+    "plane": "kernel",
+    "kind": "authority",
+    "state": "stateful",
+    "roots": [
+      "codex-rs/hepta-contracts"
+    ],
+    "files": 53,
+    "bytes": 1049022,
+    "testsOrFixtures": 18,
+    "missingRoots": []
+  },
+  {
+    "id": "kernel.operations",
+    "plane": "kernel",
+    "kind": "durability",
+    "state": "stateful",
+    "roots": [
+      "codex-rs/hepta-operations"
+    ],
+    "files": 24,
+    "bytes": 245589,
+    "testsOrFixtures": 8,
+    "missingRoots": []
+  },
+  {
+    "id": "kernel.evidence",
+    "plane": "qualification",
+    "kind": "evidence",
+    "state": "stateful",
+    "roots": [
+      "codex-rs/hepta-evidence"
+    ],
+    "files": 54,
+    "bytes": 644770,
+    "testsOrFixtures": 17,
+    "missingRoots": []
+  },
+  {
+    "id": "runtime.supervisor",
+    "plane": "control",
+    "kind": "daemon",
+    "state": "stateful",
+    "roots": [
+      "codex-rs/hepta-supervisor"
+    ],
+    "files": 84,
+    "bytes": 2991158,
+    "testsOrFixtures": 33,
+    "missingRoots": []
+  },
+  {
+    "id": "runtime.fleet",
+    "plane": "control",
+    "kind": "domain",
+    "state": "stateful",
+    "roots": [
+      "codex-rs/hepta-fleet"
+    ],
+    "files": 23,
+    "bytes": 232482,
+    "testsOrFixtures": 5,
+    "missingRoots": []
+  },
+  {
+    "id": "runtime.agentd",
+    "plane": "composition",
+    "kind": "daemon",
+    "state": "ephemeral",
+    "roots": [
+      "codex-rs/hepta-agentd"
+    ],
+    "files": 175,
+    "bytes": 2674437,
+    "testsOrFixtures": 89,
+    "missingRoots": []
+  },
+  {
+    "id": "runtime.codex",
+    "plane": "execution",
+    "kind": "adapter",
+    "state": "stateful",
+    "roots": [
+      "codex-rs/codex-app-server",
+      "codex-rs/hepta-codex-adapter"
+    ],
+    "files": 17,
+    "bytes": 141164,
+    "testsOrFixtures": 5,
+    "missingRoots": []
+  },
+  {
+    "id": "auth.authbus",
+    "plane": "domain",
+    "kind": "service",
+    "state": "stateful",
+    "roots": [
+      "codex-rs/hepta-authbus",
+      "codex-rs/hepta-authbus-p1-3-qualification"
+    ],
+    "files": 33,
+    "bytes": 210539,
+    "testsOrFixtures": 12,
+    "missingRoots": []
+  },
+  {
+    "id": "secrets.heptabao",
+    "plane": "external_control",
+    "kind": "service",
+    "state": "stateful_external",
+    "roots": [
+      "external/HeptaBao",
+      "codex-rs/hepta-bao-adapter"
+    ],
+    "files": 21,
+    "bytes": 172919,
+    "testsOrFixtures": 4,
+    "missingRoots": []
+  },
+  {
+    "id": "inference.control",
+    "plane": "domain",
+    "kind": "service",
+    "state": "stateful",
+    "roots": [
+      "codex-rs/hepta-infer-core",
+      "codex-rs/hepta-inferd"
+    ],
+    "files": 32,
+    "bytes": 380905,
+    "testsOrFixtures": 12,
+    "missingRoots": []
+  },
+  {
+    "id": "inference.worker",
+    "plane": "adapter",
+    "kind": "worker",
+    "state": "ephemeral_isolated",
+    "roots": [
+      "codex-rs/hepta-infer-worker-host"
+    ],
+    "files": 70,
+    "bytes": 938825,
+    "testsOrFixtures": 30,
+    "missingRoots": []
+  },
+  {
+    "id": "objective.compiler",
+    "plane": "domain",
+    "kind": "compiler",
+    "state": "stateless",
+    "roots": [
+      "codex-rs/hepta-objective"
+    ],
+    "files": 25,
+    "bytes": 262017,
+    "testsOrFixtures": 7,
+    "missingRoots": []
+  },
+  {
+    "id": "utility.ndu",
+    "plane": "domain",
+    "kind": "preference_utility_runtime",
+    "state": "stateful_projection",
+    "roots": [
+      "codex-rs/hepta-ndu"
+    ],
+    "files": 60,
+    "bytes": 558748,
+    "testsOrFixtures": 23,
+    "missingRoots": []
+  },
+  {
+    "id": "neuron.runtime",
+    "plane": "domain",
+    "kind": "adaptive_signal_runtime",
+    "state": "stateful_projection",
+    "roots": [
+      "codex-rs/hepta-neuron"
+    ],
+    "files": 172,
+    "bytes": 4483216,
+    "testsOrFixtures": 99,
+    "missingRoots": []
+  },
+  {
+    "id": "intuition.policy",
+    "plane": "domain",
+    "kind": "fast_policy",
+    "state": "stateless_runtime",
+    "roots": [
+      "codex-rs/hepta-intuition"
+    ],
+    "files": 17,
+    "bytes": 169305,
+    "testsOrFixtures": 5,
+    "missingRoots": []
+  },
+  {
+    "id": "prompt.registry",
+    "plane": "domain",
+    "kind": "store",
+    "state": "stateful",
+    "roots": [
+      "codex-rs/hepta-prompt-registry"
+    ],
+    "files": 14,
+    "bytes": 276667,
+    "testsOrFixtures": 4,
+    "missingRoots": []
+  },
+  {
+    "id": "prompt.optimizer",
+    "plane": "domain",
+    "kind": "optimizer",
+    "state": "stateless_runtime",
+    "roots": [
+      "codex-rs/hepta-prompt-optimizer"
+    ],
+    "files": 26,
+    "bytes": 334549,
+    "testsOrFixtures": 5,
+    "missingRoots": []
+  },
+  {
+    "id": "context.compiler",
+    "plane": "domain",
+    "kind": "compiler",
+    "state": "stateless_runtime",
+    "roots": [
+      "codex-rs/hepta-context-compiler"
+    ],
+    "files": 17,
+    "bytes": 281103,
+    "testsOrFixtures": 6,
+    "missingRoots": []
+  },
+  {
+    "id": "intelligence.control",
+    "plane": "domain",
+    "kind": "composition_facade",
+    "state": "ephemeral",
+    "roots": [
+      "codex-rs/hepta-intelligence"
+    ],
+    "files": 50,
+    "bytes": 635668,
+    "testsOrFixtures": 25,
+    "missingRoots": []
+  },
+  {
+    "id": "cognitive.types",
+    "plane": "domain",
+    "kind": "contract",
+    "state": "stateless",
+    "roots": [
+      "codex-rs/hepta-cognitive-types"
+    ],
+    "files": 22,
+    "bytes": 210329,
+    "testsOrFixtures": 7,
+    "missingRoots": []
+  },
+  {
+    "id": "cognitive.store",
+    "plane": "domain",
+    "kind": "store",
+    "state": "stateful",
+    "roots": [
+      "codex-rs/hepta-cognitive-store"
+    ],
+    "files": 9,
+    "bytes": 124719,
+    "testsOrFixtures": 3,
+    "missingRoots": []
+  },
+  {
+    "id": "cognitive.read",
+    "plane": "domain",
+    "kind": "port",
+    "state": "stateless",
+    "roots": [
+      "codex-rs/hepta-cognitive-read"
+    ],
+    "files": 11,
+    "bytes": 109125,
+    "testsOrFixtures": 5,
+    "missingRoots": []
+  },
+  {
+    "id": "memory.retrieval",
+    "plane": "domain",
+    "kind": "engine",
+    "state": "read_only",
+    "roots": [
+      "codex-rs/hepta-memory-retrieval"
+    ],
+    "files": 19,
+    "bytes": 379608,
+    "testsOrFixtures": 8,
+    "missingRoots": []
+  },
+  {
+    "id": "memory.federation",
+    "plane": "adapter",
+    "kind": "service",
+    "state": "read_only_remote",
+    "roots": [
+      "codex-rs/hepta-memory-federation"
+    ],
+    "files": 7,
+    "bytes": 84951,
+    "testsOrFixtures": 2,
+    "missingRoots": []
+  },
+  {
+    "id": "knowledge.graph",
+    "plane": "domain",
+    "kind": "projection",
+    "state": "stateful_rebuildable",
+    "roots": [
+      "codex-rs/hepta-kg"
+    ],
+    "files": 9,
+    "bytes": 101768,
+    "testsOrFixtures": 3,
+    "missingRoots": []
+  },
+  {
+    "id": "compact.engine",
+    "plane": "domain",
+    "kind": "engine",
+    "state": "stateful",
+    "roots": [
+      "codex-rs/hepta-compact-engine"
+    ],
+    "files": 28,
+    "bytes": 471397,
+    "testsOrFixtures": 9,
+    "missingRoots": []
+  },
+  {
+    "id": "learning.ledger",
+    "plane": "domain",
+    "kind": "store",
+    "state": "stateful_append_only",
+    "roots": [
+      "codex-rs/hepta-learning-ledger"
+    ],
+    "files": 56,
+    "bytes": 775748,
+    "testsOrFixtures": 24,
+    "missingRoots": []
+  },
+  {
+    "id": "learning.operator",
+    "plane": "qualification",
+    "kind": "trainer",
+    "state": "stateful_shadow",
+    "roots": [
+      "codex-rs/hepta-bellman-operator"
+    ],
+    "files": 66,
+    "bytes": 502914,
+    "testsOrFixtures": 21,
+    "missingRoots": []
+  },
+  {
+    "id": "learning.eval",
+    "plane": "qualification",
+    "kind": "engine",
+    "state": "stateful_shadow",
+    "roots": [
+      "codex-rs/hepta-intelligence-eval"
+    ],
+    "files": 73,
+    "bytes": 734752,
+    "testsOrFixtures": 29,
+    "missingRoots": []
+  },
+  {
+    "id": "learning.artifacts",
+    "plane": "domain",
+    "kind": "store",
+    "state": "stateful_create_only",
+    "roots": [
+      "codex-rs/hepta-learning-artifacts"
+    ],
+    "files": 72,
+    "bytes": 858014,
+    "testsOrFixtures": 26,
+    "missingRoots": []
+  },
+  {
+    "id": "learning.plasticity",
+    "plane": "qualification",
+    "kind": "proposal_engine",
+    "state": "stateful_shadow",
+    "roots": [
+      "codex-rs/hepta-plasticity"
+    ],
+    "files": 26,
+    "bytes": 368046,
+    "testsOrFixtures": 6,
+    "missingRoots": []
+  },
+  {
+    "id": "automation.taskflow",
+    "plane": "domain",
+    "kind": "service",
+    "state": "stateful",
+    "roots": [
+      "codex-rs/hepta-automation"
+    ],
+    "files": 73,
+    "bytes": 1139179,
+    "testsOrFixtures": 23,
+    "missingRoots": []
+  },
+  {
+    "id": "channel.matrix",
+    "plane": "adapter",
+    "kind": "daemon",
+    "state": "stateful",
+    "roots": [
+      "codex-rs/hepta-matrix-sdk",
+      "codex-rs/hepta-matrixd"
+    ],
+    "files": 67,
+    "bytes": 1052623,
+    "testsOrFixtures": 27,
+    "missingRoots": []
+  },
+  {
+    "id": "browser.servo",
+    "plane": "adapter",
+    "kind": "worker",
+    "state": "isolated_stateful",
+    "roots": [
+      "apps/hepta-browser",
+      "third_party/servo-patches"
+    ],
+    "files": 34,
+    "bytes": 436502,
+    "testsOrFixtures": 10,
+    "missingRoots": []
+  },
+  {
+    "id": "ui.control",
+    "plane": "presentation",
+    "kind": "web",
+    "state": "stateless",
+    "roots": [
+      "apps/hepta-control-ui"
+    ],
+    "files": 51,
+    "bytes": 419833,
+    "testsOrFixtures": 12,
+    "missingRoots": []
+  },
+  {
+    "id": "ui.native",
+    "plane": "presentation",
+    "kind": "native",
+    "state": "ephemeral",
+    "roots": [
+      "apps/hepta-native"
+    ],
+    "files": 6,
+    "bytes": 22874,
+    "testsOrFixtures": 2,
+    "missingRoots": []
+  },
+  {
+    "id": "control.runtime",
+    "plane": "control",
+    "kind": "optimizer",
+    "state": "stateful_projection",
+    "roots": [
+      "codex-rs/hepta-control-plane"
+    ],
+    "files": 66,
+    "bytes": 884777,
+    "testsOrFixtures": 25,
+    "missingRoots": []
+  },
+  {
+    "id": "control.engineering",
+    "plane": "engineering",
+    "kind": "orchestrator",
+    "state": "stateful_projection",
+    "roots": [
+      "tools/hepta-engineering-control"
+    ],
+    "files": 77,
+    "bytes": 968889,
+    "testsOrFixtures": 34,
+    "missingRoots": []
+  }
+]
+
