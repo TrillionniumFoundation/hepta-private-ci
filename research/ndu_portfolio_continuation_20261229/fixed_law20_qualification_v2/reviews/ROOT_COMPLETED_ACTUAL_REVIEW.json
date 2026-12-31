@@ -1,0 +1,266 @@
+{
+  "schema": "hepta.fixedlaw20.root-completion-acceptance.v1",
+  "status": "FINITE_QUALIFICATION_AND_COMPLETE_ORIGINAL_DELIVERY_ACCEPTED",
+  "source_packet": "803009d33e929da8868eeb92e186f911720d9431",
+  "authorization_blob": "ba3ac7c0e72a3f4a027a3538adf182866446e5f0",
+  "carrier_blob": "8316ad2526c67121b2eafb13a93a50b8a7cc8773",
+  "library_zip_id": "libfile_fde3_f-2029e7480ba48191b9ad98185787da14_8da960a3c0b48191a74898256d846263",
+  "library_receipt_id": "libfile_fde3_f-96f78ea804488191998ae664c651f471_8da960a3c0b48191a74898256d846263",
+  "root_metadata_only_chunk": "271557",
+  "root_readback": {
+    "actual_bytes": 660960,
+    "actual_online_planning_fee": null,
+    "actual_originals": 182,
+    "all_crc_sha_and_member_bytes_exact": true,
+    "archive": {
+      "bytes": 486724,
+      "path": "FIXEDLAW20_COMPLETE_ORIGINALS_V1.zip",
+      "sha256": "98e2a7202b312e309aaefbd38c694c86b73db0cdff9dd130595be2d0afb6129f"
+    },
+    "archive_members": 261,
+    "authoritative_terminal": {
+      "chunk_id": "2d542c",
+      "exit_code": 0,
+      "original_token_count": 241,
+      "output": "{\"event\":\"FIXEDLAW20_ARCHIVE_READY\",\"receipt\":{\"absolute_archive_path\":\"/tmp/ndu-fixedlaw20-local-launch-ca8ebade3ce1-v1/FIXEDLAW20_COMPLETE_ORIGINALS_V1.zip\",\"actual_bytes\":660960,\"actual_files\":182,\"all_member_crc_and_bytes_verified\":true,\"archive\":{\"bytes\":486724,\"path\":\"FIXEDLAW20_COMPLETE_ORIGINALS_V1.zip\",\"sha256\":\"98e2a7202b312e309aaefbd38c694c86b73db0cdff9dd130595be2d0afb6129f\"},\"complete_static_source_packet_blob\":\"803009d33e929da8868eeb92e186f911720d9431\",\"complete_tree_quiescent\":true,\"delivery_authority_requires_library_identity\":true,\"host_bytes\":598,\"inner_launcher_exit_code\":0,\"member_bytes\":1434233,\"members\":261,\"request_id\":\"ndu-fixedlaw20-local-ca8ebade3ce1-v1\",\"run_sha256\":\"36a4ba041ef29657eea7d3bd9081aa7a784b089374b02abb28d09c118d167f55\",\"schema\":\"hepta.fixedlaw20.complete-archive-receipt.v1\",\"static_bytes\":732267,\"static_files\":75,\"terminal_authority_requires_outer_exit_zero\":true,\"whole_worker_bytes_before_receipt\":1880549}}\n",
+      "wall_time_seconds": 5.3787161359999995
+    },
+    "environment_before_after_exact": true,
+    "every_search_gap_closed": false,
+    "natural_calibration_error": null,
+    "originals_verified": 260,
+    "passed": true,
+    "qualification_candidates": {
+      "attempts": 20,
+      "evaluate_at_entries": 3,
+      "expected_refusals": 10,
+      "ids": [
+        "P01_interior",
+        "P02_boundary",
+        "P03_degenerate_tie",
+        "P04_paid_support",
+        "P05_unvisited_upper",
+        "P06_no_evaluation",
+        "P07_shared_zero_history",
+        "P08_reservation_stop",
+        "P09_context_and_risk",
+        "P10_boundary_point",
+        "R01_unnormalized_prediction",
+        "R02_below_floor",
+        "R03_unnormalized_law",
+        "R04_unknown_fee",
+        "R05_self_child",
+        "R06_float_prediction",
+        "R07_unobserved_online",
+        "R08_bad_weight_sum",
+        "R09_absent_support",
+        "R10_preexpired"
+      ],
+      "optimize_entries": 17,
+      "returns": 10
+    },
+    "reference": {
+      "analytic_calls": 5,
+      "cases": [
+        {
+          "gap": [
+            "2250513337441393844361363387",
+            "231584178474632390847141970017375815706539969331281128078915168015826259279872"
+          ],
+          "global_lower": [
+            "-78809634067530681210083601915104103291919275537643783481766850473899504719283",
+            "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+          ],
+          "global_upper": [
+            "-157619268135061362420167203830208206583838551075285316450196259553954648075179",
+            "231584178474632390847141970017375815706539969331281128078915168015826259279872"
+          ],
+          "name": "P01_interior",
+          "passed": true,
+          "points": 1,
+          "scope": "FULL_DECLARED_CATALOG",
+          "status": "GAP_REACHED"
+        },
+        {
+          "gap": [
+            "19123667176661041118606611923821880973780288680752485419048304223171538130001",
+            "2084257606271691517624277730156382341358859723981530152710236512142436333518848"
+          ],
+          "global_lower": [
+            "-4217241040919709996249440732433883864653420885992963178264047308075155963111",
+            "14474011154664524427946373126085988481658748083205070504932198000989141204992"
+          ],
+          "global_upper": [
+            "-588159042715777198341312853546657395536312318902234212250974508139650920557983",
+            "2084257606271691517624277730156382341358859723981530152710236512142436333518848"
+          ],
+          "name": "P02_boundary",
+          "passed": true,
+          "points": 8,
+          "scope": "FULL_DECLARED_CATALOG",
+          "status": "EVALUATION_LIMIT"
+        },
+        {
+          "gap": [
+            "1125256668720696922180681693",
+            "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+          ],
+          "global_lower": [
+            "-78809634067530681210083601915104103291919275537643783481766850473899504719283",
+            "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+          ],
+          "global_upper": [
+            "-39404817033765340605041800957552051645959637768821329112549064888488662018795",
+            "57896044618658097711785492504343953926634992332820282019728792003956564819968"
+          ],
+          "name": "P03_degenerate_tie",
+          "passed": true,
+          "points": 1,
+          "scope": "FULL_DECLARED_CATALOG",
+          "status": "GAP_REACHED"
+        },
+        {
+          "gap": [
+            "651013830612557993653038605",
+            "57896044618658097711785492504343953926634992332820282019728792003956564819968"
+          ],
+          "global_lower": [
+            "-19924778432400811734914104491469896579558341600218398162500347378629329657333",
+            "28948022309329048855892746252171976963317496166410141009864396001978282409984"
+          ],
+          "global_upper": [
+            "-39849556864801623469828208982939793159116683200436145311170082199265006276061",
+            "57896044618658097711785492504343953926634992332820282019728792003956564819968"
+          ],
+          "name": "P04_paid_support",
+          "passed": true,
+          "points": 3,
+          "scope": "FULL_DECLARED_CATALOG",
+          "status": "GAP_REACHED"
+        },
+        {
+          "gap": [
+            "48397504997651478288330859028583801240171771922532325770545300857804082549477",
+            "57896044618658097711785492504343953926634992332820282019728792003956564819968"
+          ],
+          "global_lower": [
+            "-48397504997651478288330859028583801240171771922532325770545300857804082549477",
+            "57896044618658097711785492504343953926634992332820282019728792003956564819968"
+          ],
+          "global_upper": [
+            "0",
+            "1"
+          ],
+          "name": "P05_unvisited_upper",
+          "passed": true,
+          "points": 1,
+          "scope": "FULL_DECLARED_CATALOG",
+          "status": "EVALUATION_LIMIT"
+        },
+        {
+          "gap": null,
+          "global_lower": null,
+          "global_upper": [
+            "0",
+            "1"
+          ],
+          "name": "P06_no_evaluation",
+          "passed": true,
+          "points": 0,
+          "scope": "FULL_DECLARED_CATALOG",
+          "status": "EVALUATION_LIMIT"
+        },
+        {
+          "gap": [
+            "18433681294882034488952956486417326611791621423508631493201171028490790040569",
+            "694752535423897172541425910052127447119619907993843384236745504047478777839616"
+          ],
+          "global_lower": [
+            "-73390109900599458111668965833981221384623229009298066318826765606051027079663",
+            "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+          ],
+          "global_upper": [
+            "-421906978108714714181060838517470001695947752632279766419759422607815372437409",
+            "694752535423897172541425910052127447119619907993843384236745504047478777839616"
+          ],
+          "name": "P07_shared_zero_history",
+          "passed": true,
+          "points": 2,
+          "scope": "FULL_DECLARED_CATALOG",
+          "status": "EVALUATION_LIMIT"
+        },
+        {
+          "gap": null,
+          "global_lower": null,
+          "global_upper": [
+            "0",
+            "1"
+          ],
+          "name": "P08_reservation_stop",
+          "passed": true,
+          "points": 0,
+          "scope": "FULL_DECLARED_CATALOG",
+          "status": "RESERVATION_LIMIT"
+        },
+        {
+          "gap": [
+            "217259517737577456664214474295111697629251665396865597686907203234233541955",
+            "347376267711948586270712955026063723559809953996921692118372752023739388919808"
+          ],
+          "global_lower": [
+            "-74676081576039823902802921113325330740406163444237903947335288955340906653609",
+            "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+          ],
+          "global_upper": [
+            "-27976373151297736781468068608210110065448654833414605780539869957848560802359",
+            "43422033463993573283839119378257965444976244249615211514796594002967423614976"
+          ],
+          "name": "P09_context_and_risk",
+          "passed": true,
+          "points": 3,
+          "scope": "FULL_DECLARED_CATALOG",
+          "status": "EVALUATION_LIMIT"
+        },
+        {
+          "name": "P10_boundary_point",
+          "passed": true,
+          "points": 1,
+          "scope": "ONE_PAID_FACE"
+        }
+      ],
+      "completed_candidate_points": 20,
+      "decimal_tolerance": "1e-65",
+      "finite_differences": 0,
+      "mathematical_backups": 22,
+      "outward_roundoff_proof": false,
+      "planned_max_backups": 22,
+      "planned_max_points": 20,
+      "planned_max_roots": 27,
+      "point_calls": 20,
+      "reference_calls": 25,
+      "reference_h_evaluations": 7560,
+      "reference_roots": 27
+    },
+    "schema": "hepta.fixedlaw20.root-original-data-review.v1",
+    "science_bytes": 566203,
+    "science_originals": 167,
+    "scientific_imports_or_reexecutions": 0,
+    "scope": "FIXED_SMALL_LABEL_SYNTHETIC_TASKS_ONLY",
+    "source_before_after_exact": true,
+    "static_originals_verified": 75
+  },
+  "original_data_tool_response": {
+    "chunk_id": "271557",
+    "wall_time_seconds": 0.373752492,
+    "exit_code": 0,
+    "original_token_count": 1907,
+    "output": "{\"actual_bytes\": 660960, \"actual_online_planning_fee\": null, \"actual_originals\": 182, \"all_crc_sha_and_member_bytes_exact\": true, \"archive\": {\"bytes\": 486724, \"path\": \"FIXEDLAW20_COMPLETE_ORIGINALS_V1.zip\", \"sha256\": \"98e2a7202b312e309aaefbd38c694c86b73db0cdff9dd130595be2d0afb6129f\"}, \"archive_members\": 261, \"authoritative_terminal\": {\"chunk_id\": \"2d542c\", \"exit_code\": 0, \"original_token_count\": 241, \"output\": \"{\\\"event\\\":\\\"FIXEDLAW20_ARCHIVE_READY\\\",\\\"receipt\\\":{\\\"absolute_archive_path\\\":\\\"/tmp/ndu-fixedlaw20-local-launch-ca8ebade3ce1-v1/FIXEDLAW20_COMPLETE_ORIGINALS_V1.zip\\\",\\\"actual_bytes\\\":660960,\\\"actual_files\\\":182,\\\"all_member_crc_and_bytes_verified\\\":true,\\\"archive\\\":{\\\"bytes\\\":486724,\\\"path\\\":\\\"FIXEDLAW20_COMPLETE_ORIGINALS_V1.zip\\\",\\\"sha256\\\":\\\"98e2a7202b312e309aaefbd38c694c86b73db0cdff9dd130595be2d0afb6129f\\\"},\\\"complete_static_source_packet_blob\\\":\\\"803009d33e929da8868eeb92e186f911720d9431\\\",\\\"complete_tree_quiescent\\\":true,\\\"delivery_authority_requires_library_identity\\\":true,\\\"host_bytes\\\":598,\\\"inner_launcher_exit_code\\\":0,\\\"member_bytes\\\":1434233,\\\"members\\\":261,\\\"request_id\\\":\\\"ndu-fixedlaw20-local-ca8ebade3ce1-v1\\\",\\\"run_sha256\\\":\\\"36a4ba041ef29657eea7d3bd9081aa7a784b089374b02abb28d09c118d167f55\\\",\\\"schema\\\":\\\"hepta.fixedlaw20.complete-archive-receipt.v1\\\",\\\"static_bytes\\\":732267,\\\"static_files\\\":75,\\\"terminal_authority_requires_outer_exit_zero\\\":true,\\\"whole_worker_bytes_before_receipt\\\":1880549}}\\n\", \"wall_time_seconds\": 5.3787161359999995}, \"environment_before_after_exact\": true, \"every_search_gap_closed\": false, \"natural_calibration_error\": null, \"originals_verified\": 260, \"passed\": true, \"qualification_candidates\": {\"attempts\": 20, \"evaluate_at_entries\": 3, \"expected_refusals\": 10, \"ids\": [\"P01_interior\", \"P02_boundary\", \"P03_degenerate_tie\", \"P04_paid_support\", \"P05_unvisited_upper\", \"P06_no_evaluation\", \"P07_shared_zero_history\", \"P08_reservation_stop\", \"P09_context_and_risk\", \"P10_boundary_point\", \"R01_unnormalized_prediction\", \"R02_below_floor\", \"R03_unnormalized_law\", \"R04_unknown_fee\", \"R05_self_child\", \"R06_float_prediction\", \"R07_unobserved_online\", \"R08_bad_weight_sum\", \"R09_absent_support\", \"R10_preexpired\"], \"optimize_entries\": 17, \"returns\": 10}, \"reference\": {\"analytic_calls\": 5, \"cases\": [{\"gap\": [\"2250513337441393844361363387\", \"231584178474632390847141970017375815706539969331281128078915168015826259279872\"], \"global_lower\": [\"-78809634067530681210083601915104103291919275537643783481766850473899504719283\", \"115792089237316195423570985008687907853269984665640564039457584007913129639936\"], \"global_upper\": [\"-157619268135061362420167203830208206583838551075285316450196259553954648075179\", \"231584178474632390847141970017375815706539969331281128078915168015826259279872\"], \"name\": \"P01_interior\", \"passed\": true, \"points\": 1, \"scope\": \"FULL_DECLARED_CATALOG\", \"status\": \"GAP_REACHED\"}, {\"gap\": [\"19123667176661041118606611923821880973780288680752485419048304223171538130001\", \"2084257606271691517624277730156382341358859723981530152710236512142436333518848\"], \"global_lower\": [\"-4217241040919709996249440732433883864653420885992963178264047308075155963111\", \"14474011154664524427946373126085988481658748083205070504932198000989141204992\"], \"global_upper\": [\"-588159042715777198341312853546657395536312318902234212250974508139650920557983\", \"2084257606271691517624277730156382341358859723981530152710236512142436333518848\"], \"name\": \"P02_boundary\", \"passed\": true, \"points\": 8, \"scope\": \"FULL_DECLARED_CATALOG\", \"status\": \"EVALUATION_LIMIT\"}, {\"gap\": [\"1125256668720696922180681693\", \"115792089237316195423570985008687907853269984665640564039457584007913129639936\"], \"global_lower\": [\"-78809634067530681210083601915104103291919275537643783481766850473899504719283\", \"115792089237316195423570985008687907853269984665640564039457584007913129639936\"], \"global_upper\": [\"-39404817033765340605041800957552051645959637768821329112549064888488662018795\", \"57896044618658097711785492504343953926634992332820282019728792003956564819968\"], \"name\": \"P03_degenerate_tie\", \"passed\": true, \"points\": 1, \"scope\": \"FULL_DECLARED_CATALOG\", \"status\": \"GAP_REACHED\"}, {\"gap\": [\"651013830612557993653038605\", \"57896044618658097711785492504343953926634992332820282019728792003956564819968\"], \"global_lower\": [\"-19924778432400811734914104491469896579558341600218398162500347378629329657333\", \"28948022309329048855892746252171976963317496166410141009864396001978282409984\"], \"global_upper\": [\"-39849556864801623469828208982939793159116683200436145311170082199265006276061\", \"57896044618658097711785492504343953926634992332820282019728792003956564819968\"], \"name\": \"P04_paid_support\", \"passed\": true, \"points\": 3, \"scope\": \"FULL_DECLARED_CATALOG\", \"status\": \"GAP_REACHED\"}, {\"gap\": [\"48397504997651478288330859028583801240171771922532325770545300857804082549477\", \"57896044618658097711785492504343953926634992332820282019728792003956564819968\"], \"global_lower\": [\"-48397504997651478288330859028583801240171771922532325770545300857804082549477\", \"57896044618658097711785492504343953926634992332820282019728792003956564819968\"], \"global_upper\": [\"0\", \"1\"], \"name\": \"P05_unvisited_upper\", \"passed\": true, \"points\": 1, \"scope\": \"FULL_DECLARED_CATALOG\", \"status\": \"EVALUATION_LIMIT\"}, {\"gap\": null, \"global_lower\": null, \"global_upper\": [\"0\", \"1\"], \"name\": \"P06_no_evaluation\", \"passed\": true, \"points\": 0, \"scope\": \"FULL_DECLARED_CATALOG\", \"status\": \"EVALUATION_LIMIT\"}, {\"gap\": [\"18433681294882034488952956486417326611791621423508631493201171028490790040569\", \"694752535423897172541425910052127447119619907993843384236745504047478777839616\"], \"global_lower\": [\"-73390109900599458111668965833981221384623229009298066318826765606051027079663\", \"115792089237316195423570985008687907853269984665640564039457584007913129639936\"], \"global_upper\": [\"-421906978108714714181060838517470001695947752632279766419759422607815372437409\", \"694752535423897172541425910052127447119619907993843384236745504047478777839616\"], \"name\": \"P07_shared_zero_history\", \"passed\": true, \"points\": 2, \"scope\": \"FULL_DECLARED_CATALOG\", \"status\": \"EVALUATION_LIMIT\"}, {\"gap\": null, \"global_lower\": null, \"global_upper\": [\"0\", \"1\"], \"name\": \"P08_reservation_stop\", \"passed\": true, \"points\": 0, \"scope\": \"FULL_DECLARED_CATALOG\", \"status\": \"RESERVATION_LIMIT\"}, {\"gap\": [\"217259517737577456664214474295111697629251665396865597686907203234233541955\", \"347376267711948586270712955026063723559809953996921692118372752023739388919808\"], \"global_lower\": [\"-74676081576039823902802921113325330740406163444237903947335288955340906653609\", \"115792089237316195423570985008687907853269984665640564039457584007913129639936\"], \"global_upper\": [\"-27976373151297736781468068608210110065448654833414605780539869957848560802359\", \"43422033463993573283839119378257965444976244249615211514796594002967423614976\"], \"name\": \"P09_context_and_risk\", \"passed\": true, \"points\": 3, \"scope\": \"FULL_DECLARED_CATALOG\", \"status\": \"EVALUATION_LIMIT\"}, {\"name\": \"P10_boundary_point\", \"passed\": true, \"points\": 1, \"scope\": \"ONE_PAID_FACE\"}], \"completed_candidate_points\": 20, \"decimal_tolerance\": \"1e-65\", \"finite_differences\": 0, \"mathematical_backups\": 22, \"outward_roundoff_proof\": false, \"planned_max_backups\": 22, \"planned_max_points\": 20, \"planned_max_roots\": 27, \"point_calls\": 20, \"reference_calls\": 25, \"reference_h_evaluations\": 7560, \"reference_roots\": 27}, \"schema\": \"hepta.fixedlaw20.root-original-data-review.v1\", \"science_bytes\": 566203, \"science_originals\": 167, \"scientific_imports_or_reexecutions\": 0, \"scope\": \"FIXED_SMALL_LABEL_SYNTHETIC_TASKS_ONLY\", \"source_before_after_exact\": true, \"static_originals_verified\": 75}\n"
+  },
+  "scientific_reexecutions_by_root": 0,
+  "limitations": [
+    "Qualification covers the fixed small-label synthetic cases, not natural models or the new full256 multimodal core.",
+    "Five optimizer cases remain at EVALUATION_LIMIT and one at RESERVATION_LIMIT; every_search_gap_closed remains false.",
+    "Independent Decimal tolerance is a crosscheck, not an outward rounding proof.",
+    "No inference about natural calibration, actual online planning cost, training benefit or full neural optimality."
+  ]
+}
