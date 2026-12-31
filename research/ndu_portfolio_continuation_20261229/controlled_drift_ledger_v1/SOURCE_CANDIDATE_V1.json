@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.controlled-drift-ledger.source-candidate.v1",
+  "status": "SOURCE_ONLY_PENDING_ROOT_INDEPENDENT_REVIEW",
+  "source_freeze": {
+    "path": "SOURCE_FREEZE_V1.json",
+    "bytes": 5186,
+    "sha256": "6f50987dab9f754eae9a131b68be80a1e97d8c25c67d300b3e607c6d7a0b4103",
+    "lines": 162
+  },
+  "core": {
+    "path": "source/research_drift_ledger.rs",
+    "bytes": 12266,
+    "sha256": "c7ec8c9add65eabcd1aa0b86533001d477e93c4d50e3d4dda0c8e4fdb85a26e3",
+    "lines": 334
+  },
+  "tests": {
+    "path": "source/research_drift_ledger_tests.rs",
+    "bytes": 12323,
+    "sha256": "5d31731954ce0008c74fe7742e89c6fc240c64bede8a6d671d4c7c1eb469ce42",
+    "lines": 262
+  },
+  "method": {
+    "path": "METHOD_AND_BOUNDS_V1_ZH.md",
+    "bytes": 9291,
+    "sha256": "53f18a4252b9dd80209e2d72face029f6758f5a3c16838289b0f52b3dea66481",
+    "lines": 120
+  },
+  "plan": {
+    "path": "QUALIFICATION_PLAN_V1.json",
+    "bytes": 7038,
+    "sha256": "88931f4c87faaa047f7fc88f160a342aa4a52b29910a0d974e89e55f467d2297",
+    "lines": 262
+  },
+  "new_runtime_files": 1,
+  "inherited_runtime_and_tests_exact": 4,
+  "normal_fixed": {
+    "tests": 12,
+    "primary_calls": 55,
+    "budget_calls": 13,
+    "time_uniform_calls": 12,
+    "search_steps": 89
+  },
+  "implemented_scope": "Bounded numeric bookkeeping from zero private counts, no import/restore/persistence authority.",
+  "actual": {
+    "ast": 0,
+    "compile": 0,
+    "tests": 0,
+    "candidate_calls": 0,
+    "numerical_evaluations": 0,
+    "git_refs": 0
+  },
+  "physical_cost": null,
+  "natural_calibration": null,
+  "concrete_run": null
+}
