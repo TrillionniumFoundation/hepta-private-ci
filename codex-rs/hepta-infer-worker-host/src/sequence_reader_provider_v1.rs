@@ -304,6 +304,12 @@ mod cell_reader;
 pub use cell_reader::CellSequenceReaderV1;
 pub use cell_reader::CellSequenceReadoutV1;
 
+#[path = "cell_sequence_projection_v1.rs"]
+mod cell_projection;
+pub use cell_projection::CellSequenceProjectedProfileV1;
+pub use cell_projection::CellSequenceTypedEncoderV1;
+pub use cell_projection::CellSequenceTypedReaderV1;
+
 #[cfg(test)]
 #[path = "sequence_reader_provider_v1_tests.rs"]
 mod tests;

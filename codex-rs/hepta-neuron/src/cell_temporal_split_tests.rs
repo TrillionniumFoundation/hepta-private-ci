@@ -11,6 +11,9 @@ use std::sync::atomic::AtomicBool;
 #[path = "cell_split_readback_tests.rs"]
 mod typed_readback;
 
+#[path = "cell_split_projection_tests.rs"]
+mod projection;
+
 type TraceSpec = CellJournalPartitionV1<TemporalTraceConfigV2>;
 type TraceJournal = CellOwnerJournalV1<FileAnchorWitnessStore, TemporalTraceConfigV2>;
 type TraceRun = CellPopulationRunV1<FileAnchorWitnessStore, TemporalTraceConfigV2>;
