@@ -1,0 +1,171 @@
+{
+  "H_calls": 0,
+  "acceptance_proposal": {
+    "bytes": 7700,
+    "sha256": "3bc45ad32c3ed4250fab258fdccf6e5cbef5308775f197cd80933c892211fdfc"
+  },
+  "candidate_calls": 0,
+  "candidate_imports": 0,
+  "check_count": 33,
+  "checks": [
+    {
+      "name": "final_source_exact",
+      "pass": true
+    },
+    {
+      "name": "baseline_unchanged",
+      "pass": true
+    },
+    {
+      "name": "baseline_original_pin",
+      "pass": true
+    },
+    {
+      "name": "actual_caller_original_pin",
+      "pass": true
+    },
+    {
+      "name": "baseline_proof_pin",
+      "pass": true
+    },
+    {
+      "name": "syntax_only:candidate/mib1_rebind_v1/__init__.py",
+      "pass": true
+    },
+    {
+      "name": "syntax_only:candidate/mib1_rebind_v1/fixed_mib1.py",
+      "pass": true
+    },
+    {
+      "name": "syntax_only:candidate/mib1_rebind_v1/rebind.py",
+      "pass": true
+    },
+    {
+      "name": "only_declared_imports",
+      "pass": true
+    },
+    {
+      "name": "one_explicit_proposal_entry",
+      "pass": true
+    },
+    {
+      "name": "no_numerical_call:step",
+      "pass": true
+    },
+    {
+      "name": "no_numerical_call:ratio_bounds",
+      "pass": true
+    },
+    {
+      "name": "no_numerical_call:decision",
+      "pass": true
+    },
+    {
+      "name": "no_numerical_call:choose_or_keep",
+      "pass": true
+    },
+    {
+      "name": "no_effect_call:open",
+      "pass": true
+    },
+    {
+      "name": "no_effect_call:exec",
+      "pass": true
+    },
+    {
+      "name": "no_effect_call:eval",
+      "pass": true
+    },
+    {
+      "name": "no_effect_call:compile",
+      "pass": true
+    },
+    {
+      "name": "no_effect_call:__import__",
+      "pass": true
+    },
+    {
+      "name": "no_while_loop",
+      "pass": true
+    },
+    {
+      "name": "no_main_entry",
+      "pass": true
+    },
+    {
+      "name": "false_return_default:external_premises_authenticated",
+      "pass": true
+    },
+    {
+      "name": "false_return_default:parameter_coverage_verified",
+      "pass": true
+    },
+    {
+      "name": "false_return_default:consumer_commit_performed",
+      "pass": true
+    },
+    {
+      "name": "false_return_default:numerical_qualification_inherited",
+      "pass": true
+    },
+    {
+      "name": "false_return_default:observation_or_label_consumed",
+      "pass": true
+    },
+    {
+      "name": "source_only_return_status",
+      "pass": true
+    },
+    {
+      "name": "reference_length_before_encoding",
+      "pass": true
+    },
+    {
+      "name": "nonempty_printable_reference",
+      "pass": true
+    },
+    {
+      "name": "raw_cursor_interval_preserved",
+      "pass": true
+    },
+    {
+      "name": "generation_increment",
+      "pass": true
+    },
+    {
+      "name": "history_reused",
+      "pass": true
+    },
+    {
+      "name": "independent_selection_obligation",
+      "pass": true
+    }
+  ],
+  "codec_calls": 0,
+  "commit_boundary": {
+    "bytes": 3683,
+    "sha256": "e664b796e8122c09aee13d930f0a5a77fa35511ad54b04bd9aa81fb4a476d6f0"
+  },
+  "failures": [],
+  "git_writes": 0,
+  "manual_findings": [
+    "Nested forall-old-box inclusion implies forall-new-box inclusion with exactly the same history and unchanged posterior endpoints.",
+    "External D independence must cover box selection and visible metadata; same-path real labels can change the posterior despite an unchanged parameter box.",
+    "Snapshot equality inside a pure function is not an atomic consumer commit; locking, source custody and coherent durable sidecar remain open.",
+    "The new 65536-byte prefix cap is adapter-specific; the original 32-byte MIB1 source and u32 cursor are unchanged."
+  ],
+  "proof": {
+    "bytes": 11571,
+    "sha256": "720445de717882deb90a8cf094d8ba9d770ab3837b3ad635946cda3fd3cc31f6"
+  },
+  "recovery": "Initial workspace write failed at ENOSPC. Temporary workspace later disappeared during executor offline. Current candidate/proof/acceptance texts restored from preserved functions store; final source matches its pre-reset 9510-byte SHA. No candidate import or scientific execution occurred.",
+  "reference_calls": 0,
+  "reviewed_actual_caller": "fixed qualify_markov_box_v1.py, complete text; no claim of an ordinary consumer or repository-wide caller search",
+  "schema": "a053.mib1-nested-rebind.source-static-review.v1",
+  "source": {
+    "bytes": 9510,
+    "sha256": "b2120304ab6b821eaf72c2d1b3dc1a305d499a0354ad9782d5bb0ad128576b3d"
+  },
+  "status": "SOURCE_ONLY_NOT_IMPORTED_NOT_EXECUTED",
+  "syntax_only": true
+}
