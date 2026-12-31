@@ -1,0 +1,514 @@
+{
+  "actual": null,
+  "cases": [
+    {
+      "L": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "R": [
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "beta": "0",
+      "comparison": {
+        "innovation_bound": "0",
+        "margin": "1",
+        "scope": "registered_innovation_box"
+      },
+      "current": {
+        "budget": 16,
+        "critic_id": "critic_fixture_v1",
+        "state_id": "s0",
+        "value": "0"
+      },
+      "epsilon": "1/128",
+      "id": "zero_jump_parent_regression",
+      "marks": [],
+      "max_splits": 2048,
+      "r": [
+        "1",
+        "1/2",
+        "0",
+        "-1/2"
+      ],
+      "registry": {
+        "channels": [],
+        "event_model": "finite_exclusive_unit_marks",
+        "patterns": [],
+        "scope": "explicit_finite_fixture"
+      },
+      "schema": "ndu.jump-risk.delta4.v1",
+      "z0": [
+        "0"
+      ]
+    },
+    {
+      "L": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "R": [
+        [
+          "1/32",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1/32",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1/32",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1/32"
+        ]
+      ],
+      "beta": "1/2",
+      "comparison": {
+        "innovation_bound": "1",
+        "margin": "1/2",
+        "scope": "registered_innovation_box"
+      },
+      "current": {
+        "budget": 16,
+        "critic_id": "critic_fixture_v1",
+        "state_id": "s0",
+        "value": "0"
+      },
+      "epsilon": "1/128",
+      "id": "controlled_birth",
+      "marks": [
+        {
+          "after": {
+            "budget_after": 15,
+            "budget_cost": 1,
+            "critic_id": "critic_fixture_v1",
+            "fee": "0",
+            "state_id": "s1",
+            "value": "1"
+          },
+          "channels": [
+            "reset"
+          ],
+          "id": "birth",
+          "lambda0": "0",
+          "lambda_a": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "max_splits": 128,
+      "r": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "registry": {
+        "channels": [
+          "reset"
+        ],
+        "event_model": "finite_exclusive_unit_marks",
+        "patterns": [
+          [
+            "reset"
+          ]
+        ],
+        "scope": "explicit_finite_fixture"
+      },
+      "schema": "ndu.jump-risk.delta4.v1",
+      "z0": [
+        "0"
+      ]
+    },
+    {
+      "L": [
+        [
+          "1/4",
+          "-1/4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1/4",
+          "-1/4"
+        ]
+      ],
+      "R": [
+        [
+          "1/2",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1/2",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1/2",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1/2"
+        ]
+      ],
+      "beta": "1/2",
+      "comparison": {
+        "innovation_bound": "1/2",
+        "margin": "3/4",
+        "scope": "registered_innovation_box"
+      },
+      "current": {
+        "budget": 16,
+        "critic_id": "critic_fixture_v1",
+        "state_id": "s0",
+        "value": "1/4"
+      },
+      "epsilon": "1/64",
+      "id": "joint_fee_budget",
+      "marks": [
+        {
+          "after": {
+            "budget_after": 15,
+            "budget_cost": 1,
+            "critic_id": "critic_fixture_v1",
+            "fee": "1/8",
+            "state_id": "s_memory",
+            "value": "3/4"
+          },
+          "channels": [
+            "memory"
+          ],
+          "id": "memory",
+          "lambda0": "1/8",
+          "lambda_a": [
+            "1/8",
+            "0",
+            "1/8",
+            "0"
+          ]
+        },
+        {
+          "after": {
+            "budget_after": 13,
+            "budget_cost": 3,
+            "critic_id": "critic_fixture_v1",
+            "fee": "1/4",
+            "state_id": "s_joint",
+            "value": "1"
+          },
+          "channels": [
+            "memory",
+            "readout"
+          ],
+          "id": "joint",
+          "lambda0": "0",
+          "lambda_a": [
+            "0",
+            "1/8",
+            "1/8",
+            "1/4"
+          ]
+        },
+        {
+          "after": {
+            "budget_after": 14,
+            "budget_cost": 2,
+            "critic_id": "critic_fixture_v1",
+            "fee": "1/16",
+            "state_id": "s_readout",
+            "value": "0"
+          },
+          "channels": [
+            "readout"
+          ],
+          "id": "readout",
+          "lambda0": "1/4",
+          "lambda_a": [
+            "-1/4",
+            "0",
+            "1/8",
+            "0"
+          ]
+        }
+      ],
+      "max_splits": 512,
+      "r": [
+        "1/2",
+        "1/4",
+        "0",
+        "-1/4"
+      ],
+      "registry": {
+        "channels": [
+          "memory",
+          "readout"
+        ],
+        "event_model": "finite_exclusive_unit_marks",
+        "patterns": [
+          [
+            "memory"
+          ],
+          [
+            "memory",
+            "readout"
+          ],
+          [
+            "readout"
+          ]
+        ],
+        "scope": "explicit_finite_fixture"
+      },
+      "schema": "ndu.jump-risk.delta4.v1",
+      "z0": [
+        "1/8",
+        "-1/8"
+      ]
+    },
+    {
+      "L": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "R": [
+        [
+          "-1/4",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "-1/4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "-1/4",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-1/4"
+        ]
+      ],
+      "beta": "0",
+      "comparison": {
+        "innovation_bound": "1/8",
+        "margin": "1",
+        "scope": "registered_innovation_box"
+      },
+      "current": {
+        "budget": 16,
+        "critic_id": "critic_fixture_v1",
+        "state_id": "s0",
+        "value": "0"
+      },
+      "epsilon": "1/128",
+      "id": "paid_noop_beta0",
+      "marks": [
+        {
+          "after": {
+            "budget_after": 16,
+            "budget_cost": 0,
+            "critic_id": "critic_fixture_v1",
+            "fee": "1/8",
+            "state_id": "s0",
+            "value": "0"
+          },
+          "channels": [
+            "noop"
+          ],
+          "id": "paid_noop",
+          "lambda0": "1/4",
+          "lambda_a": [
+            "0",
+            "1/4",
+            "1/2",
+            "3/4"
+          ]
+        }
+      ],
+      "max_splits": 128,
+      "r": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "registry": {
+        "channels": [
+          "noop"
+        ],
+        "event_model": "finite_exclusive_unit_marks",
+        "patterns": [
+          [
+            "noop"
+          ]
+        ],
+        "scope": "explicit_finite_fixture"
+      },
+      "schema": "ndu.jump-risk.delta4.v1",
+      "z0": [
+        "0"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "beta": "1",
+      "expected_sign": "POSITIVE",
+      "id": "factor_positive",
+      "intensity": "3",
+      "kind": "effective_factor",
+      "u": "1",
+      "z": [
+        "0"
+      ]
+    },
+    {
+      "beta": "2",
+      "expected_sign": "ZERO",
+      "id": "factor_zero",
+      "intensity": "3",
+      "kind": "effective_factor",
+      "u": "1",
+      "z": [
+        "0"
+      ]
+    },
+    {
+      "beta": "3",
+      "expected_sign": "NEGATIVE",
+      "id": "factor_negative",
+      "intensity": "3",
+      "kind": "effective_factor",
+      "u": "1",
+      "z": [
+        "0"
+      ]
+    },
+    {
+      "id": "cojump_generator",
+      "increment": "1",
+      "intensity": "1",
+      "kind": "cojump_counterexample",
+      "x": "1"
+    },
+    {
+      "case_id": "controlled_birth",
+      "from": [
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      "id": "support_birth",
+      "kind": "support_birth",
+      "mark_id": "birth",
+      "to": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "at": [
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      "case_id": "controlled_birth",
+      "direction": [
+        "1",
+        "-1",
+        "0",
+        "0"
+      ],
+      "expected_sign": "POSITIVE",
+      "id": "positive_edge_curvature",
+      "kind": "edge_curvature",
+      "root": "1"
+    }
+  ],
+  "parent_zero_regression": {
+    "new_id": "zero_jump_parent_regression",
+    "parent_id": "positive_quadratic_known",
+    "parent_input_sha256": "3a62408349da6edeb0dde32e3143c998143dfa1bce229d40b566e7e09d161e30",
+    "unchanged_numeric_fields": [
+      "r",
+      "R",
+      "L",
+      "z0",
+      "beta",
+      "epsilon",
+      "max_splits"
+    ]
+  },
+  "schema": "ndu.jump-risk.finite-cases.v1",
+  "scope": "Explicit finite marked-event Hamiltonian fixtures; no stochastic path simulation or actual critic/model qualification."
+}

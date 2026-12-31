@@ -1,0 +1,67 @@
+{
+  "actual": null,
+  "author_project_or_mathematics_calls": 0,
+  "bytes": {
+    "fraction_bits": 8192,
+    "logical_file_cap": 33554432,
+    "logical_file_count_cap": 128,
+    "logical_total_cap": 268435456,
+    "part_cap": 3145728,
+    "root_integer_bits": 32768
+  },
+  "caps_are_not_completion_measurements": true,
+  "fixed_work": {
+    "action_slots_per_graph": 814,
+    "all_math_logical_files": 109,
+    "complete_negative_files": 16,
+    "direction_square_pairs": 312,
+    "full_value_tables": 16,
+    "graph_calls": 13,
+    "kernel_point_calls": 3328,
+    "moment_reverse_pairs": 13,
+    "negative_index_files": 1,
+    "nodes_per_graph": 564,
+    "positive_logical_files": 92,
+    "producer_integer_sqrt_calls": 3432,
+    "reader_integer_sqrt_calls": 0,
+    "value_square_pairs": 3120
+  },
+  "lifecycle_plan": {
+    "both": {
+      "as_bytes": 805306368,
+      "file_limit_bytes": 4194304,
+      "nice_min": 15,
+      "single_cpu": true
+    },
+    "owner": {
+      "absolute_s": 560,
+      "close_s": 60,
+      "external_kill_after_s": 5,
+      "external_timeout_s": 600,
+      "work_s": 500
+    },
+    "producer": {
+      "absolute_s": 180,
+      "close_s": 60,
+      "cpu_hard_s": 120,
+      "cpu_soft_s": 90,
+      "work_s": 120
+    },
+    "reader": {
+      "absolute_s": 240,
+      "close_s": 60,
+      "cpu_hard_s": 180,
+      "cpu_soft_s": 150,
+      "work_s": 180
+    }
+  },
+  "old_gamma08_actual_inherited": false,
+  "operator_id": "ndu.q4.Gplus.duration-compute.gamma1.fixed-mu.v1",
+  "root_flags": {
+    "independent_reviewed": false,
+    "runtime_approved": false,
+    "source_reviewed": false
+  },
+  "schema": "ndu.q4.duration-compute-source-profile.v1",
+  "source_only": true
+}

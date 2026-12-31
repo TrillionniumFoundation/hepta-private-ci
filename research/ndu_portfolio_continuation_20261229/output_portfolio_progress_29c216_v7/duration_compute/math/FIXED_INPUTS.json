@@ -1,0 +1,554 @@
+{
+  "actual": null,
+  "baseline_controls": [
+    "optimal_enclosure",
+    "full_own_of_maxlower_hint",
+    "beta0_fixed_own"
+  ],
+  "beta_control": [
+    "0",
+    "1"
+  ],
+  "beta_primary": [
+    "1",
+    "2"
+  ],
+  "candidate_rule": "all twelve fresh same-policy candidate intervals; eligible iff candidate.lower > fresh_baseline.upper; maximal gain.lower then original registry order",
+  "compute_source": "actual pre/post resource units and budget differences in the exact reference graph",
+  "compute_unit_price": [
+    "1",
+    "2000"
+  ],
+  "directions": [
+    [
+      {
+        "q": [
+          "1",
+          "1"
+        ]
+      },
+      {
+        "q": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "q": [
+          "0",
+          "1"
+        ]
+      }
+    ],
+    [
+      {
+        "q": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "q": [
+          "1",
+          "1"
+        ]
+      },
+      {
+        "q": [
+          "0",
+          "1"
+        ]
+      }
+    ],
+    [
+      {
+        "q": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "q": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "q": [
+          "1",
+          "1"
+        ]
+      }
+    ]
+  ],
+  "duration_source": "actual child.clock.elapsed minus parent.clock.elapsed in the exact reference graph",
+  "external_mu": [
+    [
+      "1",
+      "2"
+    ],
+    [
+      "1",
+      "2"
+    ]
+  ],
+  "fixed_policy_id": "registered_history_policy_c76f_Q4",
+  "gamma": [
+    "1",
+    "1"
+  ],
+  "h": [
+    "1",
+    "4"
+  ],
+  "initial": {
+    "compute_budget_units": 8,
+    "k": 1,
+    "n": 2
+  },
+  "operator_id": "ndu.q4.Gplus.duration-compute.gamma1.fixed-mu.v1",
+  "parameter_box": {
+    "lower": {
+      "q": [
+        "-1",
+        "1"
+      ]
+    },
+    "registered_input_num_den_bit_cap": 64,
+    "upper": {
+      "q": [
+        "1",
+        "1"
+      ]
+    }
+  },
+  "physical_hardware_calibration_claimed": false,
+  "physical_input_sha256": "5c141e42e468e8ddc73dde52c5b51bdeb3cdd79db1d8edcf52cfb3ad09df0901",
+  "physical_parent_source_manifest": "3d477e16ae8261a53f49a5b3281acbce60d112ad261742ab3c7a738ce25a0fc8",
+  "physical_source_sha256": "2885a606e296a17a05374e79a583d623f19d99c79784abf48fa8ee5ee5dc97fb",
+  "previous_gamma08_value_or_gradient_used_as_new_result": false,
+  "primary_tables": "13 complete fixed-policy own tables under the new operator",
+  "schema": "ndu.q4.duration-compute-input.v1",
+  "state_commit_rule": "independent whole-reader success and new root admission; otherwise HOLD",
+  "status": "SOURCE_ONLY",
+  "theta_registry": [
+    {
+      "id": "baseline",
+      "theta": [
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "axis": 1,
+      "epsilon": {
+        "q": [
+          "1",
+          "64"
+        ]
+      },
+      "id": "theta1_plus_1_64",
+      "sign": 1,
+      "theta": [
+        {
+          "q": [
+            "1",
+            "64"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "axis": 1,
+      "epsilon": {
+        "q": [
+          "1",
+          "64"
+        ]
+      },
+      "id": "theta1_minus_1_64",
+      "sign": -1,
+      "theta": [
+        {
+          "q": [
+            "-1",
+            "64"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "axis": 1,
+      "epsilon": {
+        "q": [
+          "1",
+          "128"
+        ]
+      },
+      "id": "theta1_plus_1_128",
+      "sign": 1,
+      "theta": [
+        {
+          "q": [
+            "1",
+            "128"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "axis": 1,
+      "epsilon": {
+        "q": [
+          "1",
+          "128"
+        ]
+      },
+      "id": "theta1_minus_1_128",
+      "sign": -1,
+      "theta": [
+        {
+          "q": [
+            "-1",
+            "128"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "axis": 2,
+      "epsilon": {
+        "q": [
+          "1",
+          "64"
+        ]
+      },
+      "id": "theta2_plus_1_64",
+      "sign": 1,
+      "theta": [
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "64"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "axis": 2,
+      "epsilon": {
+        "q": [
+          "1",
+          "64"
+        ]
+      },
+      "id": "theta2_minus_1_64",
+      "sign": -1,
+      "theta": [
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "-1",
+            "64"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "axis": 2,
+      "epsilon": {
+        "q": [
+          "1",
+          "128"
+        ]
+      },
+      "id": "theta2_plus_1_128",
+      "sign": 1,
+      "theta": [
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "128"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "axis": 2,
+      "epsilon": {
+        "q": [
+          "1",
+          "128"
+        ]
+      },
+      "id": "theta2_minus_1_128",
+      "sign": -1,
+      "theta": [
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "-1",
+            "128"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "axis": 3,
+      "epsilon": {
+        "q": [
+          "1",
+          "64"
+        ]
+      },
+      "id": "theta3_plus_1_64",
+      "sign": 1,
+      "theta": [
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "64"
+          ]
+        }
+      ]
+    },
+    {
+      "axis": 3,
+      "epsilon": {
+        "q": [
+          "1",
+          "64"
+        ]
+      },
+      "id": "theta3_minus_1_64",
+      "sign": -1,
+      "theta": [
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "-1",
+            "64"
+          ]
+        }
+      ]
+    },
+    {
+      "axis": 3,
+      "epsilon": {
+        "q": [
+          "1",
+          "128"
+        ]
+      },
+      "id": "theta3_plus_1_128",
+      "sign": 1,
+      "theta": [
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "128"
+          ]
+        }
+      ]
+    },
+    {
+      "axis": 3,
+      "epsilon": {
+        "q": [
+          "1",
+          "128"
+        ]
+      },
+      "id": "theta3_minus_1_128",
+      "sign": -1,
+      "theta": [
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "-1",
+            "128"
+          ]
+        }
+      ]
+    }
+  ],
+  "time_unit_price": [
+    "1",
+    "1000"
+  ],
+  "whole_box_bounds": {
+    "flow_net_span": [
+      "803",
+      "800"
+    ],
+    "nominal_p_lower": [
+      "23",
+      "128"
+    ],
+    "own_lower": "-1-b*P-n*h*time_unit_price",
+    "own_upper": [
+      "0",
+      "1"
+    ],
+    "q_over_p_lower": [
+      "797",
+      "1600"
+    ]
+  }
+}
