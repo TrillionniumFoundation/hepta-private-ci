@@ -97,3 +97,15 @@ inf L=L(w,μ)−rᵀA⁻¹r/4≥L(w,μ)−‖r‖²/(4κ)。
 ## 严格入口与有限读出推导
 
 [R10_Strict_Entry_And_Finite_Readout_Bounds_20261231.md](R10_Strict_Entry_And_Finite_Readout_Bounds_20261231.md) 给出共同严格下降入口、最小二乘入口不完备的精确反例、正方向的凸包判据、坐标转换误差界及锚点与双基线的关系。运行 `python3 verify_strict_entry_examples_v1.py` 可用标准库分数运算复核反例；完整输出见 `R10_Strict_Entry_Exact_Examples_20261231.json`。这些是独立的数学推导与合成核验，本轮冻结的 R10 训练协议和候选选择规则保持原样。
+
+## 精确凸包入口实现
+
+`exact_hull_entry_v1.py` 用 Wolfe 最小范数凸包方法求解保存矩的共同正方向，保留零行与重复行，用精确有理数检查支撑集、面步进和最终投影条件。完整推导见 [Exact_Convex_Hull_Readout_Entry_20261231.md](Exact_Convex_Hull_Readout_Entry_20261231.md)。模块给出正方向、原点的精确凸组合或预算耗尽三类结果；预算耗尽不会被解释为不存在方向。
+
+正的有理方向经过一次二进制幂归一化和 binary64 转换后，再对实际存储坐标计算全部精确内积。裕量丢失时返回 `conversion_lost_margin`。这一步之后仍须原有保存矩步长、最终权重及预测风险检查。
+
+```bash
+python3 -B -m unittest -v test_exact_hull_entry_v1
+```
+
+原 16 项解析控制全部通过，覆盖最小二乘入口反例、实际面删除、原点凸组合、21×54 依赖输入、次正规数转换丢裕量、预算与输入/结果拒绝。团队内独立数学及源码审读通过。该模块是下一版入口候选，冻结的 R10 训练协议、模型和选择规则保持原样。
