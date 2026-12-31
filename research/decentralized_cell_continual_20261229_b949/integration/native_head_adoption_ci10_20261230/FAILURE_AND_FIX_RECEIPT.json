@@ -1,0 +1,486 @@
+{
+  "schema": "hepta.research.native-head-adoption-ci10-failure-and-fix.v1",
+  "workflow_run_id": 52880171570,
+  "job_id": 163706689641,
+  "run_attempt": 1,
+  "tested_source": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+  "tested_tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120",
+  "original_artifact": {
+    "id": 18295763985,
+    "name": "cell-ubuntu-52880171570-1-f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+    "bytes": 95333,
+    "sha256": "feaa928d75c9e4d037dc608607218fcc43223c794e4af46679eedcececed5139",
+    "path": "cell-ubuntu-52880171570-1-f8835a1b7e1d07cae491a54484ba62fa2eeba337.zip"
+  },
+  "verification": {
+    "zip_bytes_and_sha256_match_github_artifact": true,
+    "seven_stage_log_byte_counts_and_sha256_match_original_stage_receipts": true,
+    "original_job_rerun": false,
+    "new_ci_dispatched": false,
+    "fix_native_executed": false
+  },
+  "first_failure": {
+    "stage": "01-semantic-publication",
+    "kind": "compile",
+    "root_errors": [
+      {
+        "code": "E0433",
+        "path": "codex-rs/hepta-infer-worker-host/src/native_cell_head_adoption.rs",
+        "line": 45,
+        "detail": "unresolved thiserror::Error; worker has no direct thiserror dependency"
+      },
+      {
+        "code": "E0433",
+        "path": "codex-rs/hepta-infer-worker-host/src/native_cell_head_prediction.rs",
+        "line": 29,
+        "detail": "unresolved thiserror::Error; worker has no direct thiserror dependency"
+      }
+    ],
+    "compiler_reported_errors": 32,
+    "downstream_effect": "derive attributes and From implementations are unavailable; affected tests did not run"
+  },
+  "stage_receipts": [
+    {
+      "after": {
+        "commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+        "dirty": false,
+        "parents": [
+          "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db"
+        ],
+        "tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120"
+      },
+      "base_sha": "a1aeb3e753f6ee8e2054cd3b082c493fb7c4a73b",
+      "before": {
+        "commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+        "dirty": false,
+        "parents": [
+          "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db"
+        ],
+        "tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120"
+      },
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "cell_head_semantics",
+        "--test",
+        "cell_head_publication",
+        "--test",
+        "cell_head_campaign_publication"
+      ],
+      "command_exit_code": 101,
+      "elapsed_seconds": 421.401262354,
+      "error": "required tests were not observed passing",
+      "exit_code": 101,
+      "finished_at": "2026-12-31T01:58:13.100217+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 132615,
+      "log_file": "01-semantic-publication.json.fd86f95ff88a43c0b47de8cc3234757e.log",
+      "log_sha256": "4ac8ac792bf1d1f1a51d97c26f771a4335888e11387d7994861478813a8e3bc9",
+      "minimum_tests": 1,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 0,
+      "output_limit_exceeded": false,
+      "returncode": 101,
+      "run_attempt": "1",
+      "run_id": "52880171570",
+      "schema_version": 1,
+      "source_sha": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+      "started_at": "2026-12-31T01:51:11.698597+00:00",
+      "status": "failed",
+      "tested_sha": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    },
+    {
+      "after": {
+        "commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+        "dirty": false,
+        "parents": [
+          "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db"
+        ],
+        "tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120"
+      },
+      "base_sha": "a1aeb3e753f6ee8e2054cd3b082c493fb7c4a73b",
+      "before": {
+        "commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+        "dirty": false,
+        "parents": [
+          "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db"
+        ],
+        "tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120"
+      },
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "command_exit_code": 0,
+      "elapsed_seconds": 23.26751405999994,
+      "exit_code": 0,
+      "finished_at": "2026-12-31T01:58:36.371436+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 66759,
+      "log_file": "02-neuron.json.66972cd9a281402493f156dea3a80b70.log",
+      "log_sha256": "8d1caafed7ae641577da2f146c4a15f3b14666c999a63d27d3107ce6bb597117",
+      "minimum_tests": 1,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 476,
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "run_attempt": "1",
+      "run_id": "52880171570",
+      "schema_version": 1,
+      "source_sha": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+      "started_at": "2026-12-31T01:58:13.103523+00:00",
+      "status": "passed",
+      "tested_sha": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    },
+    {
+      "after": {
+        "commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+        "dirty": false,
+        "parents": [
+          "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db"
+        ],
+        "tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120"
+      },
+      "base_sha": "a1aeb3e753f6ee8e2054cd3b082c493fb7c4a73b",
+      "before": {
+        "commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+        "dirty": false,
+        "parents": [
+          "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db"
+        ],
+        "tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120"
+      },
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--success-output",
+        "final"
+      ],
+      "command_exit_code": 0,
+      "elapsed_seconds": 36.36599696500002,
+      "exit_code": 0,
+      "finished_at": "2026-12-31T01:59:12.746043+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 120287,
+      "log_file": "03-artifacts.json.b54ef925c1c8443c83897d78c92cd467.log",
+      "log_sha256": "e025a89d9fc5fa7ad0b8eca965a4bbd4cbc3040900c1cb730c9324c17ea13312",
+      "minimum_tests": 1,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 219,
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "run_attempt": "1",
+      "run_id": "52880171570",
+      "schema_version": 1,
+      "source_sha": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+      "started_at": "2026-12-31T01:58:36.378852+00:00",
+      "status": "passed",
+      "tested_sha": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    },
+    {
+      "after": {
+        "commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+        "dirty": false,
+        "parents": [
+          "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db"
+        ],
+        "tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120"
+      },
+      "base_sha": "a1aeb3e753f6ee8e2054cd3b082c493fb7c4a73b",
+      "before": {
+        "commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+        "dirty": false,
+        "parents": [
+          "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db"
+        ],
+        "tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120"
+      },
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib"
+      ],
+      "command_exit_code": 101,
+      "elapsed_seconds": 3.0173491499999727,
+      "error": "required tests were not observed passing",
+      "exit_code": 101,
+      "finished_at": "2026-12-31T01:59:15.766936+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 54405,
+      "log_file": "04-agentd-lib.json.046c5dfcf360403c816b768b0a168776.log",
+      "log_sha256": "a98742b9f6b05cd7dde40c5699ed2222526aeab31c44509c7bba8876eb82ccfc",
+      "minimum_tests": 1,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 0,
+      "output_limit_exceeded": false,
+      "returncode": 101,
+      "run_attempt": "1",
+      "run_id": "52880171570",
+      "schema_version": 1,
+      "source_sha": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+      "started_at": "2026-12-31T01:59:12.749169+00:00",
+      "status": "failed",
+      "tested_sha": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    },
+    {
+      "after": {
+        "commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+        "dirty": false,
+        "parents": [
+          "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db"
+        ],
+        "tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120"
+      },
+      "base_sha": "a1aeb3e753f6ee8e2054cd3b082c493fb7c4a73b",
+      "before": {
+        "commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+        "dirty": false,
+        "parents": [
+          "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db"
+        ],
+        "tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120"
+      },
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex"
+      ],
+      "command_exit_code": 0,
+      "elapsed_seconds": 279.159541893,
+      "exit_code": 0,
+      "finished_at": "2026-12-31T02:03:54.929910+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 55317,
+      "log_file": "05-cli-build.json.cb65cc741ef44d4f887fdb7f57d35247.log",
+      "log_sha256": "434b5d69dfd8c97903590113ab9e0f1c0de6e4921fcc4b4d2876d8b0db6f6a43",
+      "minimum_tests": 0,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 0,
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "run_attempt": "1",
+      "run_id": "52880171570",
+      "schema_version": 1,
+      "source_sha": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+      "started_at": "2026-12-31T01:59:15.769986+00:00",
+      "status": "passed",
+      "tested_sha": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    },
+    {
+      "after": {
+        "commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+        "dirty": false,
+        "parents": [
+          "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db"
+        ],
+        "tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120"
+      },
+      "base_sha": "a1aeb3e753f6ee8e2054cd3b082c493fb7c4a73b",
+      "before": {
+        "commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+        "dirty": false,
+        "parents": [
+          "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db"
+        ],
+        "tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120"
+      },
+      "command": [
+        "env",
+        "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/runner/work/_temp/hepta-cell-target/debug/codex",
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "cell_head_native_trajectory",
+        "--test",
+        "native_turn_replay",
+        "--test",
+        "native_replay_cell_head",
+        "--test",
+        "native_q24_encoder",
+        "--test",
+        "native_public_mcp_projection",
+        "--test-threads=1"
+      ],
+      "command_exit_code": 101,
+      "elapsed_seconds": 4.0346522309999955,
+      "error": "required tests were not observed passing",
+      "exit_code": 101,
+      "finished_at": "2026-12-31T02:03:59.561033+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 54727,
+      "log_file": "06-native-trajectory-replay.json.cf9e51eea8f04f7497eb93a497c27ca8.log",
+      "log_sha256": "cfe7728725b15735ebf9535f4bf836e2151f31548bc5aa78ea81325588f3e4d3",
+      "minimum_tests": 18,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 0,
+      "output_limit_exceeded": false,
+      "returncode": 101,
+      "run_attempt": "1",
+      "run_id": "52880171570",
+      "schema_version": 1,
+      "source_sha": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+      "started_at": "2026-12-31T02:03:55.525840+00:00",
+      "status": "failed",
+      "tested_sha": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    },
+    {
+      "after": {
+        "commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+        "dirty": false,
+        "parents": [
+          "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db"
+        ],
+        "tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120"
+      },
+      "base_sha": "a1aeb3e753f6ee8e2054cd3b082c493fb7c4a73b",
+      "before": {
+        "commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+        "dirty": false,
+        "parents": [
+          "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db"
+        ],
+        "tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120"
+      },
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "native_app_server::tests::capture_tests",
+        "--test-threads=1"
+      ],
+      "command_exit_code": 101,
+      "elapsed_seconds": 16.884632603,
+      "error": "required tests were not observed passing",
+      "exit_code": 101,
+      "finished_at": "2026-12-31T02:04:16.746224+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 53381,
+      "log_file": "07-worker-capture.json.c225502fee8f410392ef6fc21889be96.log",
+      "log_sha256": "fc0223d7b2fe716554cb87e653bc317e5cf0f22f4cfe435ff0630eb1d26c18a0",
+      "minimum_tests": 6,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 0,
+      "output_limit_exceeded": false,
+      "returncode": 101,
+      "run_attempt": "1",
+      "run_id": "52880171570",
+      "schema_version": 1,
+      "source_sha": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+      "started_at": "2026-12-31T02:03:59.861228+00:00",
+      "status": "failed",
+      "tested_sha": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    }
+  ],
+  "totals": {
+    "passed_rust_tests": 695,
+    "failed_rust_test_assertions": 0,
+    "blocked_test_stages": [
+      "01-semantic-publication",
+      "04-agentd-lib",
+      "06-native-trajectory-replay",
+      "07-worker-capture"
+    ],
+    "python_controls_passed": 13,
+    "cli_build_passed": true,
+    "fix_fmt_started": false
+  },
+  "minimal_source_fix": {
+    "parent_commit": "155b6bb65ec951d333b9a79cbe9aa07dcdf263e4",
+    "commit": "ad55b4addf095d744065cc46eebbf6273d5135cd",
+    "tree": "1b55b84a97a5e2e772c1c65cf3bcca3131ca3028",
+    "files": [
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_cell_head_adoption.rs",
+        "git_blob": "7ff9e686a4e12b4e120f74a28fc79a8dfff0157d"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_cell_head_prediction.rs",
+        "git_blob": "599415ba3f5186d55329556447c133de2f0413be"
+      }
+    ],
+    "behavior": "manual Display/Error/source/From replaces missing derives; no enum fields or owner control flow changed",
+    "new_dependency": false,
+    "new_tests": 0
+  },
+  "original_first_stage_diagnostics": [
+    "error[E0433]: cannot find module or crate `thiserror` in this scope\n  --> hepta-infer-worker-host/src/native_cell_head_adoption.rs:45:17\n   |\n45 | #[derive(Debug, thiserror::Error)]\n   |                 ^^^^^^^^^ use of unresolved module or unlinked crate `thiserror`\n\nerror[E0433]: cannot find module or crate `thiserror` in this scope\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:29:17",
+    "error[E0433]: cannot find module or crate `thiserror` in this scope\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:29:17\n   |\n29 | #[derive(Debug, thiserror::Error)]\n   |                 ^^^^^^^^^ use of unresolved module or unlinked crate `thiserror`\n\nerror: cannot find attribute `error` in this scope\n  --> hepta-infer-worker-host/src/native_cell_head_adoption.rs:47:7",
+    "error: cannot find attribute `error` in this scope\n  --> hepta-infer-worker-host/src/native_cell_head_adoption.rs:47:7\n   |\n47 |     #[error(\"original Native proposal/source: {0}\")]\n   |       ^^^^^\n   |\nhelp: `error` is an attribute that can be used by the derive macros `BerAlias`, `BerSequence`, `BerSet`, `DerAlias`, `DerSequence`, `DerSet`, `Error` and `Logos`, you might be missing a `derive` attribute\n   |",
+    "error: cannot find attribute `from` in this scope\n  --> hepta-infer-worker-host/src/native_cell_head_adoption.rs:48:14\n   |\n48 |     Source(#[from] E),\n   |              ^^^^\n   |\nhelp: `from` is an attribute that can be used by the derive macros `Error` and `From`, you might be missing a `derive` attribute\n   |",
+    "error: cannot find attribute `error` in this scope\n  --> hepta-infer-worker-host/src/native_cell_head_adoption.rs:49:7\n   |\n49 |     #[error(\"published head adoption: {0}\")]\n   |       ^^^^^\n   |\nhelp: `error` is an attribute that can be used by the derive macros `BerAlias`, `BerSequence`, `BerSet`, `DerAlias`, `DerSequence`, `DerSet`, `Error` and `Logos`, you might be missing a `derive` attribute\n   |",
+    "error: cannot find attribute `from` in this scope\n  --> hepta-infer-worker-host/src/native_cell_head_adoption.rs:50:16\n   |\n50 |     Adoption(#[from] CellHeadAdoptionErrorV1),\n   |                ^^^^\n   |\nhelp: `from` is an attribute that can be used by the derive macros `Error` and `From`, you might be missing a `derive` attribute\n   |",
+    "error: cannot find attribute `error` in this scope\n  --> hepta-infer-worker-host/src/native_cell_head_adoption.rs:51:7\n   |\n51 |     #[error(\"adoption acknowledged; later current-use validation rejected: {source}\")]\n   |       ^^^^^\n   |\nhelp: `error` is an attribute that can be used by the derive macros `BerAlias`, `BerSequence`, `BerSet`, `DerAlias`, `DerSequence`, `DerSet`, `Error` and `Logos`, you might be missing a `derive` attribute\n   |",
+    "error: cannot find attribute `error` in this scope\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:31:7\n   |\n31 |     #[error(\"original Native source: {0}\")]\n   |       ^^^^^\n   |\nhelp: `error` is an attribute that can be used by the derive macros `BerAlias`, `BerSequence`, `BerSet`, `DerAlias`, `DerSequence`, `DerSet`, `Error` and `Logos`, you might be missing a `derive` attribute\n   |",
+    "error: cannot find attribute `from` in this scope\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:32:14\n   |\n32 |     Source(#[from] E),\n   |              ^^^^\n   |\nhelp: `from` is an attribute that can be used by the derive macros `Error` and `From`, you might be missing a `derive` attribute\n   |",
+    "error: cannot find attribute `error` in this scope\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:33:7\n   |\n33 |     #[error(\"current adopted head: {0}\")]\n   |       ^^^^^\n   |\nhelp: `error` is an attribute that can be used by the derive macros `BerAlias`, `BerSequence`, `BerSet`, `DerAlias`, `DerSequence`, `DerSet`, `Error` and `Logos`, you might be missing a `derive` attribute\n   |",
+    "error: cannot find attribute `from` in this scope\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:34:12\n   |\n34 |     Head(#[from] CellHeadAdoptionErrorV1),\n   |            ^^^^\n   |\nhelp: `from` is an attribute that can be used by the derive macros `Error` and `From`, you might be missing a `derive` attribute\n   |",
+    "error: cannot find attribute `error` in this scope\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:35:7\n   |\n35 |     #[error(\"head attempt rejected at final admission: {source}\")]\n   |       ^^^^^\n   |\nhelp: `error` is an attribute that can be used by the derive macros `BerAlias`, `BerSequence`, `BerSet`, `DerAlias`, `DerSequence`, `DerSet`, `Error` and `Logos`, you might be missing a `derive` attribute\n   |",
+    "error[E0277]: the trait bound `NativeCellHeadAdoptionErrorV1: From<NativeCellObservationErrorV1>` is not satisfied\n  --> hepta-infer-worker-host/src/native_cell_head_adoption.rs:72:79\n   |\n72 |             return Err(E::Binding(\"original complete Native prepared update\").into());\n   |                                                                               ^^^^ unsatisfied trait bound\n   |\nhelp: the trait `From<NativeCellObservationErrorV1>` is not implemented for `NativeCellHeadAdoptionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_adoption.rs:46:1",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadAdoptionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_adoption.rs:74:70\n   |\n74 |         owners.require_publication_source(&self.publication_source())?;\n   |                ------------------------------------------------------^ the trait `From<CellHeadAdoptionErrorV1>` is not implemented for `NativeCellHeadAdoptionErrorV1`\n   |                |\n   |                this can't be annotated with `?` because it has type `Result<_, CellHeadAdoptionErrorV1>`\n   |",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadAdoptionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_adoption.rs:75:51\n   |\n75 |         self.revalidate_source(source_owner).await?;\n   |         ------------------------------------------^ the trait `From<NativeCellObservationErrorV1>` is not implemented for `NativeCellHeadAdoptionErrorV1`\n   |         |\n   |         this can't be annotated with `?` because it has type `Result<_, NativeCellObservationErrorV1>`\n   |",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadAdoptionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_adoption.rs:77:81\n   |\n77 |         let receipt = owners.adopt(source_owner, self.replay.source_use()).await?;\n   |                       ----------------------------------------------------------^ the trait `From<CellHeadAdoptionErrorV1>` is not implemented for `NativeCellHeadAdoptionErrorV1`\n   |                       |\n   |                       this can't be annotated with `?` because it has type `Result<_, CellHeadAdoptionErrorV1>`\n   |",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadAdoptionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_adoption.rs:80:58\n   |\n80 |             adopted.revalidate_source(source_owner).await?;\n   |             ---------------------------------------------^ the trait `From<NativeCellObservationErrorV1>` is not implemented for `NativeCellHeadAdoptionErrorV1`\n   |             |\n   |             this can't be annotated with `?` because it has type `Result<_, NativeCellObservationErrorV1>`\n   |",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadAdoptionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_adoption.rs:81:57\n   |\n81 |             owners.revalidate_current(adopted.receipt())?;\n   |                    -------------------------------------^ the trait `From<CellHeadAdoptionErrorV1>` is not implemented for `NativeCellHeadAdoptionErrorV1`\n   |                    |\n   |                    this can't be annotated with `?` because it has type `Result<_, CellHeadAdoptionErrorV1>`\n   |",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadAdoptionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_adoption.rs:82:42\n   |\n82 |             adopted.require_live_window()?;\n   |                     ---------------------^ the trait `From<NativeCellObservationErrorV1>` is not implemented for `NativeCellHeadAdoptionErrorV1`\n   |                     |\n   |                     this can't be annotated with `?` because it has type `Result<_, NativeCellObservationErrorV1>`\n   |",
+    "error[E0277]: the trait bound `NativeCellHeadPredictionErrorV1: From<NativeCellObservationErrorV1>` is not satisfied\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:77:78\n   |\n77 |             return Err(E::Binding(\"next original Replay consumer and scope\").into());\n   |                                                                              ^^^^ unsatisfied trait bound\n   |\nhelp: the trait `From<NativeCellObservationErrorV1>` is not implemented for `NativeCellHeadPredictionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:30:1",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadPredictionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:79:44\n   |\n79 |         self.revalidate_source(store).await?;\n   |         -----------------------------------^ the trait `From<NativeCellObservationErrorV1>` is not implemented for `NativeCellHeadPredictionErrorV1`\n   |         |\n   |         this can't be annotated with `?` because it has type `Result<_, NativeCellObservationErrorV1>`\n   |",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadPredictionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:80:47\n   |\n80 |         adopted.revalidate_source(store).await?;\n   |         --------------------------------------^ the trait `From<NativeCellObservationErrorV1>` is not implemented for `NativeCellHeadPredictionErrorV1`\n   |         |\n   |         this can't be annotated with `?` because it has type `Result<_, NativeCellObservationErrorV1>`\n   |",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadPredictionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:81:82\n   |\n81 |         let observed = self.replay.read_observation(store).await.map_err(E::from)?;\n   |                        ----------------------------------------- ----------------^ the trait `From<NativeCellObservationErrorV1>` is not implemented for `NativeCellHeadPredictionErrorV1`\n   |                        |                                         |\n   |                        |                                         this can't be annotated with `?` because it has type `Result<_, NativeCellObservationErrorV1>`\n   |                        this has type `Result<_, NativeTurnReplayErrorV1>`",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadPredictionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:82:71\n   |\n82 |         let (record, _) = binding::original_record(&observed, control)?;\n   |                           --------------------------------------------^ the trait `From<NativeCellObservationErrorV1>` is not implemented for `NativeCellHeadPredictionErrorV1`\n   |                           |\n   |                           this can't be annotated with `?` because it has type `Result<_, NativeCellObservationErrorV1>`\n   |",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadPredictionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:83:63\n   |\n83 |         let input = binding::complete_request_input(&observed)?;\n   |                     ------------------------------------------^ the trait `From<NativeCellObservationErrorV1>` is not implemented for `NativeCellHeadPredictionErrorV1`\n   |                     |\n   |                     this can't be annotated with `?` because it has type `Result<_, NativeCellObservationErrorV1>`\n   |",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadPredictionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:85:71\n   |\n85 |             request_id: binding::stable_id(&record.request.request_id)?,\n   |                         ----------------------------------------------^ the trait `From<NativeCellObservationErrorV1>` is not implemented for `NativeCellHeadPredictionErrorV1`\n   |                         |\n   |                         this can't be annotated with `?` because it has type `Result<_, NativeCellObservationErrorV1>`\n   |",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadPredictionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:91:73\n   |\n91 |         self.source_use().revalidate_time_window(binding::unix_seconds()?).map_err(E::from)?;\n   |                                                  -----------------------^ the trait `From<NativeCellObservationErrorV1>` is not implemented for `NativeCellHeadPredictionErrorV1`\n   |                                                  |\n   |                                                  this can't be annotated with `?` because it has type `Result<_, NativeCellObservationErrorV1>`\n   |",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadPredictionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:91:92\n   |\n91 |         self.source_use().revalidate_time_window(binding::unix_seconds()?).map_err(E::from)?;\n   |                           ------------------------------------------------ ----------------^ the trait `From<NativeCellObservationErrorV1>` is not implemented for `NativeCellHeadPredictionErrorV1`\n   |                           |                                                |\n   |                           |                                                this can't be annotated with `?` because it has type `Result<_, NativeCellObservationErrorV1>`\n   |                           this has type `Result<_, CognitiveStoreError>`",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadPredictionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:92:38\n   |\n92 |         adopted.require_live_window()?;\n   |                 ---------------------^ the trait `From<NativeCellObservationErrorV1>` is not implemented for `NativeCellHeadPredictionErrorV1`\n   |                 |\n   |                 this can't be annotated with `?` because it has type `Result<_, NativeCellObservationErrorV1>`\n   |",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadPredictionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:98:32\n   |\n98 |             let output = result?;\n   |                          ------^ the trait `From<CellHeadAdoptionErrorV1>` is not implemented for `NativeCellHeadPredictionErrorV1`\n   |                          |\n   |                          this can't be annotated with `?` because it has type `Result<_, CellHeadAdoptionErrorV1>`\n   |",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadPredictionErrorV1`\n  --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:99:48\n   |\n99 |             self.revalidate_source(store).await?;\n   |             -----------------------------------^ the trait `From<NativeCellObservationErrorV1>` is not implemented for `NativeCellHeadPredictionErrorV1`\n   |             |\n   |             this can't be annotated with `?` because it has type `Result<_, NativeCellObservationErrorV1>`\n   |",
+    "error[E0277]: `?` couldn't convert the error to `NativeCellHeadPredictionErrorV1`\n   --> hepta-infer-worker-host/src/native_cell_head_prediction.rs:101:33\n    |\n101 |             current.revalidate()?;\n    |                     ------------^ the trait `From<CellHeadAdoptionErrorV1>` is not implemented for `NativeCellHeadPredictionErrorV1`\n    |                     |\n    |                     this can't be annotated with `?` because it has type `Result<_, CellHeadAdoptionErrorV1>`\n    |",
+    "error: could not compile `codex-hepta-infer-worker-host` (lib) due to 32 previous errors\nwarning: build failed, waiting for other jobs to finish...\nerror: command `/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --message-format json-render-diagnostics --package codex-hepta-agentd --test cell_head_semantics --test cell_head_publication --test cell_head_campaign_publication --locked` exited with code 101\nerror: recipe `test` failed on line 89 with exit code 101",
+    "error: command `/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --message-format json-render-diagnostics --package codex-hepta-agentd --test cell_head_semantics --test cell_head_publication --test cell_head_campaign_publication --locked` exited with code 101\nerror: recipe `test` failed on line 89 with exit code 101",
+    "error: recipe `test` failed on line 89 with exit code 101"
+  ]
+}
