@@ -1,0 +1,339 @@
+{
+  "schema": "hepta.live-parameter-history.qualification.v1",
+  "source_base": "8bf1d53bdd155854133e27a27fab1b52ae7d106e",
+  "candidate": "004",
+  "tested_candidate_manifest_sha256": "c63385b857a4e0ef5cacbb2c4b2625e885313b1d4b1cff158409b22adfdcc2dd",
+  "final_source_manifest_sha256": "9d47b1310ac5c6f8446036a5b7b40ec23c0e55520fbb7967f79ed939711ab10b",
+  "scope": "Read-only complete-prefix parameter proposal history through existing shared-terminal owner and live writer guard",
+  "rust_toolchain": "1.96.0-x86_64-unknown-linux-gnu",
+  "host": "pocket4",
+  "registry": {
+    "candidate": "003; registry source byte-identical in 004",
+    "job_id": "1a2cd28316d-13a23-52d1",
+    "passed": 11,
+    "failed": 0,
+    "not_selected": 77,
+    "nextest_run_id": "f23756f7-f509-4ce2-8186-279d6cca7fff",
+    "invocation": {
+      "baseline": "8bf1d53bdd155854133e27a27fab1b52ae7d106e",
+      "stage": "registry",
+      "argv": [
+        "/home/alex/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-plasticity",
+        "--lib",
+        "--offline",
+        "--locked",
+        "--test-threads=1",
+        "-E",
+        "test(durable_registry)"
+      ],
+      "cwd": "/home/alex/work/hepta-live-parameter-ed6d/repo-8bf/codex-rs",
+      "environment_overrides": {
+        "CARGO_TARGET_DIR": "/home/alex/work/hepta-live-parameter-ed6d/target",
+        "CARGO_BUILD_JOBS": "1",
+        "CARGO_INCREMENTAL": "0",
+        "TMPDIR": "/home/alex/work/hepta-live-parameter-ed6d/qualification-registry-002/tmp"
+      },
+      "available_memory_bytes": 9630535680,
+      "minimum_available_memory_bytes": 2684354560,
+      "available_disk_bytes": 881300238336,
+      "minimum_available_disk_bytes": 10737418240,
+      "host": "pocket4",
+      "cache_target_owned_by_this_task": true,
+      "candidate_applied_before_invocation": true,
+      "inherited_sandbox_environment_unchanged": true,
+      "reused_cache_is_not_a_qualification": true
+    },
+    "result": {
+      "status": "test_completed",
+      "test_command_started": true,
+      "exit_code": 0,
+      "wall_seconds": 5.30195361195365,
+      "maxrss_kib": 287708,
+      "source_unchanged": true,
+      "stage": "registry",
+      "native_successful_parameter_proposal_exercised": false,
+      "model_adoption": false
+    },
+    "raw_log": {
+      "sha256": "23f86c2aa44653a358c54579fa94c59000696b7300369ab85a132b6c4c580aeb",
+      "bytes": 2949,
+      "summary": [
+        " Nextest run ID f23756f7-f509-4ce2-8186-279d6cca7fff with nextest profile: local",
+        "    Starting 11 tests across 1 binary (77 tests skipped)",
+        "     Summary [   0.068s] 11 tests run: 11 passed, 77 skipped"
+      ],
+      "new_history_passes": [
+        "        PASS [   0.006s] ( 5/11) codex-hepta-plasticity durable_registry::tests::history_tests::historical_parameter_preserves_old_frame_after_frontier_advance",
+        "        PASS [   0.005s] ( 6/11) codex-hepta-plasticity durable_registry::tests::history_tests::historical_parameter_rejects_complete_and_incomplete_corrupt_suffixes_without_repair"
+      ]
+    }
+  },
+  "owners": {
+    "candidate": "004",
+    "job_id": "1a2cd965d2e-13a23-5749",
+    "passed": 58,
+    "failed": 0,
+    "not_selected": 329,
+    "nextest_run_id": "cc931cfd-2a48-4675-881b-b2023e94a9f3",
+    "raw_result_sha256": "905dfeea62c76b53a1fa40dcc81b61c287c92d9b352c3a88dfb68e2183132afd",
+    "result": {
+      "status": "test_command_completed",
+      "test_command_started": true,
+      "exit_code": 0,
+      "wall_seconds": 1077.6071129739867,
+      "maxrss_kib": 3934260,
+      "source_unchanged": true,
+      "stage": "owners",
+      "resource_version": 5,
+      "cgroup_after": {
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cd965d2e-13a23-5749.service",
+        "memory.max": "4294967296",
+        "memory.current": "3161808896",
+        "memory.peak": "4294967296",
+        "memory.events": "low 0\nhigh 0\nmax 9289\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "cpu.max": "100000 100000"
+      },
+      "disk_monitor": {
+        "poll_seconds": 1,
+        "floor_bytes": 21474836480,
+        "minimum_observed_free_bytes": 784486068224,
+        "stop_requested": false,
+        "aggregate_disk_hard_limit": false,
+        "last_observed_unix_ns": 1798746590870232300
+      },
+      "automatic_retry": false,
+      "native_successful_parameter_proposal_exercised": false,
+      "model_adoption": false
+    },
+    "raw_log": {
+      "sha256": "3866d166bf67936f8b653c75fcbc0c165ec78640e40c270eb5ccafd58e103120",
+      "bytes": 88804,
+      "summary": [
+        " Nextest run ID cc931cfd-2a48-4675-881b-b2023e94a9f3 with nextest profile: local",
+        "    Starting 58 tests across 2 binaries (329 tests skipped)",
+        "     Summary [  11.621s] 58 tests run: 58 passed, 329 skipped"
+      ],
+      "new_history_passes": [
+        "        PASS [   0.219s] (42/58) codex-hepta-agentd plasticity_runtime::lifetime_tests::shared_parameter_tests::history_tests::shared_parameter_history_reads_original_frame_after_live_ledger_advance",
+        "        PASS [   0.416s] (43/58) codex-hepta-agentd plasticity_runtime::lifetime_tests::shared_parameter_tests::history_tests::shared_parameter_history_rejects_matching_anchor_from_other_scope_or_fence"
+      ]
+    }
+  },
+  "postprocessing": {
+    "job_id": "1a2cda9a1cc-13a23-580c",
+    "result": {
+      "status": "completed",
+      "commands": [
+        {
+          "label": "FIX",
+          "argv": [
+            "/home/alex/.cargo/bin/just",
+            "fix",
+            "-p",
+            "codex-hepta-plasticity",
+            "-p",
+            "codex-hepta-intelligence",
+            "-p",
+            "codex-hepta-agentd",
+            "--lib",
+            "--offline",
+            "--locked"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 481.08796905801864,
+          "maxrss_kib": 1899576,
+          "minimum_disk_bytes": 780354527232,
+          "cgroup": {
+            "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cda9a1cc-13a23-580c.service",
+            "memory.max": "4294967296",
+            "memory.current": "852070400",
+            "memory.peak": "2897104896",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "cpu.max": "100000 100000"
+          }
+        },
+        {
+          "label": "FMT",
+          "argv": [
+            "/home/alex/.cargo/bin/just",
+            "fmt"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.0015261429944076,
+          "maxrss_kib": 1899576,
+          "minimum_disk_bytes": 780365615104,
+          "cgroup": {
+            "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cda9a1cc-13a23-580c.service",
+            "memory.max": "4294967296",
+            "memory.current": "1052495872",
+            "memory.peak": "2897104896",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "cpu.max": "100000 100000"
+          }
+        }
+      ],
+      "source_base": "8bf1d53bdd155854133e27a27fab1b52ae7d106e",
+      "candidate_changed_by_fix": [],
+      "candidate_changed_by_fmt": [
+        "codex-rs/hepta-agentd/src/plasticity_shared_parameter_history_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_parameter_plasticity.rs",
+        "codex-rs/hepta-intelligence/src/plasticity_product_history.rs",
+        "codex-rs/hepta-plasticity/src/durable_registry_history.rs",
+        "codex-rs/hepta-plasticity/src/durable_registry_history_tests.rs"
+      ],
+      "unrelated_fix_restorations": [
+        {
+          "path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+          "after_clippy_sha256": "d7d236334629b59b0cb26746fee8ec8aafe933cc0e5383982f5038304b0842df",
+          "original_restored_sha256": "1df528acb7dc1cae1c7dec872ab641df907691f6433aba0f9e59aa0e60e48576"
+        },
+        {
+          "path": "codex-rs/hepta-plasticity/src/generator_v3.rs",
+          "after_clippy_sha256": "5fb78bf7a5dfe6d060e5b0162fedcea596898f66f13553f6a5e8a8b3b1ed6a64",
+          "original_restored_sha256": "964f1fc9ba5085871b17e3fad361f89aaad1ec4d9d6f2b6fa93d4400eb898d82"
+        }
+      ],
+      "final_source_requires_diff_review": true,
+      "tests_after_fix_or_fmt": false,
+      "native_successful_parameter_proposal_exercised": false,
+      "model_adoption": false,
+      "qualification": "Original pre-fix native registry 11/11 and owners 58/58 only. No post-fix or post-fmt tests.",
+      "cgroup_after": {
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cda9a1cc-13a23-580c.service",
+        "memory.max": "4294967296",
+        "memory.current": "1058402304",
+        "memory.peak": "2897104896",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "cpu.max": "100000 100000"
+      }
+    },
+    "manual_diff_review": "FIX_CANDIDATE.diff is empty. FMT_CANDIDATE.diff (16,350 bytes; SHA256 29c0e521c42ce4b3e549709d23696fc9a47bc737c560a84886fad36875e6f006) read in full: formatting/trailing-comma/line-wrap changes only; no semantic candidate change identified."
+  },
+  "retained_prefixes": [
+    {
+      "host": "rog",
+      "directory": "qualification-owners-resource-v2-001",
+      "candidate": "003",
+      "job_id": "1a2cd623b09-13a23-54f4",
+      "outcome": "Compiler E0308 in new test fixture: Decision signing payload Result not unwrapped",
+      "exit_code": 101,
+      "test_bodies_executed": 0,
+      "source_change_for_004": "Only expect() of valid qualification Decision signing payload; production source unchanged."
+    },
+    {
+      "host": "rog",
+      "directory": "qualification-owners-resource-v2-002",
+      "outcome": "Disk admission blocked",
+      "test_bodies_executed": 0
+    },
+    {
+      "host": "rog",
+      "directory": "qualification-owners-resource-v3-001",
+      "outcome": "Memory and disk admission blocked",
+      "test_bodies_executed": 0
+    },
+    {
+      "host": "pocket4",
+      "directory": "qualification-owners-p4-cold-c004-001",
+      "outcome": "Memory admission blocked",
+      "test_bodies_executed": 0
+    },
+    {
+      "host": "pocket4",
+      "directory": "qualification-owners-p4-cold-c004-002",
+      "outcome": "After a 135.0136-second bounded admission wait, command failed because original task-local cargo-nextest directory was missing from adapted PATH",
+      "rust_compilation_started": false,
+      "test_bodies_executed": 0,
+      "exit_code": 101,
+      "next_attempt_change": "Restore and verify the original registry-qualified cargo-nextest binary; no install, no source/test/resource gate change."
+    }
+  ],
+  "native_successful_parameter_proposal_exercised": false,
+  "model_adoption": false,
+  "raw_request_or_attestation_nonce_reconstructed": false,
+  "history_authorizes_current_use": false,
+  "scanning_bound_bytes": 536870912,
+  "throughput_qualified": false,
+  "originals_archive": {
+    "path": "/home/alex/work/hepta-live-parameter-ed6d/publication-history-c004-001/HISTORY_C004_NATIVE_ORIGINALS.zip",
+    "bytes": 233861,
+    "sha256": "107177caea00c30b208648335d0a6ed429f1c0a994fb04d1c41a37c12f30aac2",
+    "files": 71
+  },
+  "originals_archive_scope": "71 original P4 files and copied candidate failure metadata. Original ROG failed-run directories remain separately retained; not all earlier remote raw files are inside this ZIP.",
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs",
+      "sha256": "2e3761bd4c62fa8fa80f055baeb0eec6226d5fa61c5a61e09a5bd07b823e438d",
+      "bytes": 14560
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_host.rs",
+      "sha256": "77f62a274faa1808643e63754ba8b1810a8bbc415afa24b91abafcdd93ce9ea8",
+      "bytes": 45751
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_shared_parameter_history_tests.rs",
+      "sha256": "73db1988124c668afd72b811077e6150e2ff9a7f9f8d4624e9452e24e3062174",
+      "bytes": 7669
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_shared_parameter_tests.rs",
+      "sha256": "794e36a0a9b3f1861c6825aaab5baf458c1d9977f68e7b7d023c469f2f9d77fd",
+      "bytes": 6547
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_parameter_plasticity.rs",
+      "sha256": "761d240525571e09fa8ec8b5803a2a564c9161daed93483858ea9984853de206",
+      "bytes": 6647
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "sha256": "6922017a7ae6d641115f7fb5eb287eb798534b8b885bca7b2d9aebe1a40512ab",
+      "bytes": 23599
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "sha256": "1a4483347e233fed1c0144cd32e353b44c4b192b791110e89814d813b132cff8",
+      "bytes": 12475
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+      "sha256": "d34062d0f2b72af1c878d11a5ba5751541cb02e024a1b981b81f89e11e98c05d",
+      "bytes": 33257
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/plasticity_product_history.rs",
+      "sha256": "0a8019c95cb6a145e1d017475b25f60fc6c5651dcf717ad135659e4535e81a3d",
+      "bytes": 812
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/durable_registry.rs",
+      "sha256": "86fa2dcde598e7663f5392c92885581d1a3ccfbc6392594e4a012ad32a4e3191",
+      "bytes": 33483
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/durable_registry_history.rs",
+      "sha256": "fc131ea5f77f0112e3ed7f2bc903b8ff4e6745c33b8678aaf186339595fc9390",
+      "bytes": 5849
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/durable_registry_history_tests.rs",
+      "sha256": "85c9410760b1df4fd9566d6dbf3b732d2da14b881102322450e50994017d66c0",
+      "bytes": 4384
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/durable_registry_tests.rs",
+      "sha256": "6fa0b1b4fdacff3eaa28e993ad9561f8596e2c75a27449f7ace1eedb69225031",
+      "bytes": 14923
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/lib.rs",
+      "sha256": "3396a095ec7a28203fe2af86b9b900bf0041a6481243e43333d908953a6116e3",
+      "bytes": 8568
+    }
+  ]
+}

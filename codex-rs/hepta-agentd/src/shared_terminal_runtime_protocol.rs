@@ -22,6 +22,8 @@ use codex_hepta_learning_ledger::LedgerSnapshot;
 use codex_hepta_learning_ledger::ProductionDecisionV2;
 use codex_hepta_learning_ledger::ProductionLedgerError;
 use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
+use codex_hepta_plasticity::HistoricalParameterProposalV1;
+use codex_hepta_plasticity::ParameterProposalHistoryQueryV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 use tokio::sync::mpsc;
@@ -54,6 +56,10 @@ pub enum SharedTerminalRuntimeRequestV1 {
     /// This operation grants no selection, installation or model-use authority.
     ProposeParameter {
         request: Box<ParameterPlasticityProductRequestV1>,
+    },
+    /// Expected canonical proposal identity; never a fresh admission request.
+    HistoricalParameter {
+        query: Box<ParameterProposalHistoryQueryV1>,
     },
     Decision {
         predecessor: Digest32,
@@ -136,6 +142,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     Snapshot(Box<LedgerSnapshot>),
     Append(Box<AppendReceipt>),
     ParameterProposal(Box<ParameterPlasticityProductReceiptV1>),
+    HistoricalParameter(Option<Box<HistoricalParameterProposalV1>>),
     HistoricalAppend(Option<Box<HistoricalAppendReceiptV1>>),
     Dataset(Box<DatasetSnapshotReceiptV3>),
     Candidate(Box<SharedTerminalCandidateV1>),
@@ -151,6 +158,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
 pub enum SharedTerminalRuntimeRecoveryV1 {
     LedgerAcknowledged(AppendReceipt),
     ParameterAcknowledged(Box<ParameterPlasticityProductReceiptV1>),
+    HistoricalParameter(Box<HistoricalParameterProposalV1>),
     LedgerCommittedUnacknowledged(AppendReceipt),
     PublicationAcknowledged(ArtifactPublicationReceiptV1),
     HistoricalAppend(HistoricalAppendReceiptV1),

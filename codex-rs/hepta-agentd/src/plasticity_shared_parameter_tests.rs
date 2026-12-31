@@ -170,3 +170,6 @@ async fn shared_parameter_bounds_reject_before_an_unstarted_queue() {
         Err(Error::Binding("parameter proposal bounds"))
     ));
 }
+
+#[path = "plasticity_shared_parameter_history_tests.rs"]
+mod history_tests;

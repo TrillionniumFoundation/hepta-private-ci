@@ -152,6 +152,10 @@ impl AdaptiveAnchorJournalV1 {
         Ok(Self { file, scope, state })
     }
 
+    pub(crate) const fn scope(&self) -> Digest32 {
+        self.scope
+    }
+
     pub(crate) const fn state(&self) -> AdaptiveAnchorJournalStateV1 {
         self.state
     }

@@ -43,6 +43,11 @@ use crate::types::MAX_PARAMETER_DELTAS;
 use crate::types::MAX_PROPOSALS;
 use crate::verify_parameter_proposal_v2;
 
+#[path = "durable_registry_history.rs"]
+mod history;
+pub use history::HistoricalParameterProposalV1;
+pub use history::ParameterProposalHistoryQueryV1;
+
 const MAGIC: &[u8; 8] = b"HPTPRJ02";
 const FORMAT_VERSION: u16 = 2;
 const HEADER_SIZE: usize = 8 + 2 + 8 + 4 + 32 + 32;

@@ -6,13 +6,17 @@
 
 use std::sync::Mutex;
 
+use codex_hepta_intelligence::AnchoredPlasticityWriterErrorV1;
 use codex_hepta_intelligence::AnchoredPlasticityWriterV1;
 use codex_hepta_intelligence::ParameterPlasticityProductReceiptV1;
 use codex_hepta_intelligence::ParameterPlasticityProductRequestV1;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
 use codex_hepta_learning_ledger::LedgerWriter;
+use codex_hepta_plasticity::HistoricalParameterProposalV1;
+use codex_hepta_plasticity::ParameterProposalHistoryQueryV1;
 
 use crate::AgentdPlasticityAnchorStoreV1;
+use crate::AgentdPlasticityHostErrorV1;
 use crate::PlasticityOwnerEvidencePolicyV1;
 use crate::PlasticityOwnerEvidenceResolverV1;
 use crate::SharedTerminalRuntimeErrorV1;
@@ -42,6 +46,27 @@ impl SharedTerminalParameterPlasticityV1 {
             writer,
             anchor,
         }
+    }
+
+    /// Historical inspection uses the retained proposal anchor, without
+    /// refreshing old input, signatures, artifact eligibility or authority.
+    pub(super) fn historical(
+        &mut self,
+        query: &ParameterProposalHistoryQueryV1,
+    ) -> Result<Option<HistoricalParameterProposalV1>, SharedTerminalRuntimeErrorV1> {
+        if self.anchor.scope() != query.registry_scope_digest
+            || self.anchor.fence() != query.writer_fence
+        {
+            return Err(AgentdPlasticityHostErrorV1::AnchorScopeMismatch.into());
+        }
+        self.writer
+            .historical_parameter_v1(query, self.anchor.anchor())
+            .map_err(|error| {
+                AgentdPlasticityHostErrorV1::Writer(AnchoredPlasticityWriterErrorV1::Registry(
+                    error,
+                ))
+                .into()
+            })
     }
 
     pub(super) fn propose(
