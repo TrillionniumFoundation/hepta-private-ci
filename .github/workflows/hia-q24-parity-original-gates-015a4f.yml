@@ -293,6 +293,64 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y build-essential binutils
+      - name: Prepare the original locked Cargo dependency cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import ast, hashlib, json, os, subprocess, time
+          from pathlib import Path
+          task = Path(os.environ["HIA_COMPONENT_TASK_ROOT"]).resolve(strict=True)
+          controller = task / "control/run.py"
+          plan_node = next(node for node in ast.parse(controller.read_text()).body
+                           if isinstance(node, ast.Assign)
+                           and any(isinstance(target, ast.Name) and target.id == "PLAN" for target in node.targets))
+          plan = json.loads(ast.literal_eval(plan_node.value.args[0]))
+          source = (Path(os.environ["GITHUB_WORKSPACE"]) / "source").resolve(strict=True)
+          workspace = source / "codex-rs"
+          output = task / "dependency-preparation"
+          output.mkdir(exist_ok=False)
+          def sha(path):
+              with Path(path).open("rb") as handle:
+                  return hashlib.file_digest(handle, "sha256").hexdigest()
+          def git(*args):
+              return subprocess.check_output(["git", "-C", str(source), *args], stderr=subprocess.PIPE).decode().strip()
+          cargo = Path(subprocess.check_output(["rustup", "which", "cargo"], cwd=workspace, text=True).strip()).resolve(strict=True)
+          assert sha(cargo) == plan["cargo_sha256"], "Cargo differs from the original pinned toolchain"
+          assert git("rev-parse", "HEAD") == plan["source_sha"]
+          assert git("rev-parse", "HEAD^{tree}") == plan["source_tree"]
+          assert git("status", "--porcelain=v1", "--untracked-files=all") == ""
+          paths = [workspace / "Cargo.toml", workspace / "Cargo.lock", workspace / "rust-toolchain.toml", cargo, controller]
+          before = {str(path): sha(path) for path in paths}
+          argv = [str(cargo), "fetch", "--locked", "--target", "x86_64-unknown-linux-gnu",
+                  "--manifest-path", str(workspace / "Cargo.toml")]
+          record = {"schema": "hepta.hia.original-locked-dependency-preparation.v1",
+                    "source_sha": plan["source_sha"], "source_tree": plan["source_tree"],
+                    "command": argv, "cwd": str(workspace), "timeout_seconds": 900,
+                    "input_sha256_before": before, "original_gates_changed": False,
+                    "original_gates_remain_offline": True, "native_calls": 0, "passed": False}
+          start = time.monotonic()
+          try:
+              environment = {**os.environ, "CARGO_NET_OFFLINE": "false"}
+              with (output / "cargo-fetch.stdout").open("xb") as out, (output / "cargo-fetch.stderr").open("xb") as err:
+                  result = subprocess.run(argv, cwd=workspace, env=environment, stdin=subprocess.DEVNULL,
+                                          stdout=out, stderr=err, timeout=900)
+              record["returncode"] = result.returncode
+              assert result.returncode == 0, "Original locked Cargo dependency preparation failed"
+              after = {str(path): sha(path) for path in paths}
+              record["input_sha256_after"] = after
+              assert after == before, "Preparation changed a source, toolchain or original controller input"
+              assert git("status", "--porcelain=v1", "--untracked-files=all") == ""
+              record["passed"] = True
+          except BaseException as error:
+              record["error_type"], record["error"] = type(error).__name__, str(error)
+              raise
+          finally:
+              record["elapsed_seconds"] = time.monotonic() - start
+              record["logs"] = {path.name: {"bytes": path.stat().st_size, "sha256": sha(path)}
+                                for path in output.glob("cargo-fetch.*") if path.is_file()}
+              (output / "receipt.json").write_text(json.dumps(record, indent=2) + "\n")
+          PY
       - name: Execute both complete original gates with original limits
         id: original
         continue-on-error: true
