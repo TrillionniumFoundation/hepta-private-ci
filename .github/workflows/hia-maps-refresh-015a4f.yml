@@ -19,8 +19,8 @@ jobs:
     permissions:
       contents: write
     env:
-      SOURCE_SHA: "fd88e35330a5414fb3925ecf035dff8f25653cd4"
-      SOURCE_TREE: "a8c58f3c7ee18109807722bf113741541a61cca7"
+      SOURCE_SHA: "19a2c06e1a6fa6cd52ec80f1f9b9b224184133cd"
+      SOURCE_TREE: "1c3bc0e36cc33ae0cef26989916cd381b42fdcdf"
       PYTHONDONTWRITEBYTECODE: "1"
       RUSTUP_TOOLCHAIN: "1.96.0"
       CARGO_TERM_COLOR: never
@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           repository: TrillionniumFoundation/hepta-private-ci
-          ref: fd88e35330a5414fb3925ecf035dff8f25653cd4
+          ref: 19a2c06e1a6fa6cd52ec80f1f9b9b224184133cd
           path: source
           fetch-depth: 1
           fetch-tags: false
@@ -112,13 +112,16 @@ jobs:
           import re
           import signal
           import shutil
+          import shlex
           import subprocess
+          import tarfile
+          import tempfile
           import sys
           import time
           import traceback
           
-          SOURCE = "fd88e35330a5414fb3925ecf035dff8f25653cd4"
-          TREE = "a8c58f3c7ee18109807722bf113741541a61cca7"
+          SOURCE = "19a2c06e1a6fa6cd52ec80f1f9b9b224184133cd"
+          TREE = "1c3bc0e36cc33ae0cef26989916cd381b42fdcdf"
           REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
           DRIVER_REF = "refs/heads/work/hia-maps-runner-015a4f"
           RESULT_REF = "refs/heads/work/hia-maps-result-v6-015a4f"
@@ -287,6 +290,16 @@ jobs:
                   raise RuntimeError("wrong driver event or branch")
               if os.environ["SOURCE_SHA"] != SOURCE or os.environ["SOURCE_TREE"] != TREE:
                   raise RuntimeError("workflow and driver source identity mismatch")
+              expected_receipt = {
+                  "schema": "hepta.hia.source-map-refresh.v1",
+                  "source": SOURCE, "source_tree": TREE,
+                  "driver_commit": os.environ["GITHUB_SHA"],
+                  "driver_ref": DRIVER_REF, "result_ref": RESULT_REF,
+                  "run_id": os.environ["GITHUB_RUN_ID"],
+                  "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              }
+              if any(receipt.get(key) != value for key, value in expected_receipt.items()):
+                  raise RuntimeError("receipt belongs to a different source, driver or workflow attempt")
               if git("rev-parse", "--is-shallow-repository") != "false":
                   raise RuntimeError("complete source ancestry is required")
               if git("remote", "get-url", "origin") not in {
@@ -449,6 +462,116 @@ jobs:
                   save()
           
           
+          def prepare_original_orchestration():
+              workflow_path = ROOT / ".github/workflows/hia-native.yml"
+              workflow = workflow_path.read_text()
+              start = "      - name: Test validation orchestration\n        working-directory: source\n        run: |\n"
+              end = "      - name: Prepare exact original NDU archive inputs\n"
+              if workflow.count(start) != 1 or workflow.count(end) != 1:
+                  raise RuntimeError("original orchestration boundary changed")
+              lines = workflow.split(start, 1)[1].split(end, 1)[0].split("\n")
+              if any(line and not line.startswith("          ") for line in lines):
+                  raise RuntimeError("original orchestration indentation changed")
+              script = "\n".join(line[10:] if line else "" for line in lines)
+              commands = [line for line in script.splitlines() if line]
+              digest = hashlib.sha256(script.encode()).hexdigest()
+              if len(commands) != 51 or digest != "82a5b336d405ffb746b1da60cc9626f772467d62d5e6be9eea9416bcc6c4b717":
+                  raise RuntimeError("complete original 51-command orchestration differs")
+              if git("rev-parse", "HEAD:.github/workflows/hia-native.yml") != "8d0663b5340dd184dc11206bd4284a9d19e43180":
+                  raise RuntimeError("original orchestration workflow blob differs")
+              script_path = REPORTS / "original-validation-orchestration.sh"
+              script_path.write_text(script)
+              runtime = Path(tempfile.mkdtemp(prefix="hia-51-", dir="/tmp"))
+              runner = runtime / "runner"
+              temporary = runtime / "temporary"
+              runner.mkdir(mode=0o700)
+              temporary.mkdir(mode=0o700)
+              environment = {
+                  "RUNNER_TEMP": str(runner), "HIA_VALIDATION_TMP_ROOT": str(temporary),
+                  "TMPDIR": str(temporary), "TMP": str(temporary), "TEMP": str(temporary),
+              }
+              argv = ["bash", "-e", "-o", "pipefail", str(script_path)]
+              launcher = REPORTS / "original-validation-orchestration-launcher.sh"
+              launcher.write_text(
+                  "#!/bin/bash\nset -euo pipefail\nexec env "
+                  + " ".join(shlex.quote(key + "=" + value) for key, value in environment.items())
+                  + " " + shlex.join(argv) + "\n"
+              )
+              owned = runtime.lstat()
+              receipt["original_orchestration"] = {
+                  "source": identity(), "workflow_path": ".github/workflows/hia-native.yml",
+                  "workflow_blob": "8d0663b5340dd184dc11206bd4284a9d19e43180",
+                  "script": str(script_path), "script_sha256": digest,
+                  "script_size_bytes": len(script.encode()), "original_command_count": 51,
+                  "launcher": str(launcher),
+                  "launcher_sha256": hashlib.sha256(launcher.read_bytes()).hexdigest(),
+                  "argv": argv, "cwd": str(ROOT), "environment": environment,
+                  "runtime": {"path": str(runtime), "device": owned.st_dev, "inode": owned.st_ino,
+                              "uid": owned.st_uid, "mode": owned.st_mode},
+                  "deadline_source": "original refresh job timeout-minutes=30; no added command timeout",
+              }
+              receipt["status"] = "source_gates_passed_pending_original_orchestration"
+              save()
+          
+          
+          def record_original_orchestration(code, capture_code, started):
+              context()
+              record = receipt.get("original_orchestration", {})
+              if receipt.get("status") != "source_gates_passed_pending_original_orchestration":
+                  raise RuntimeError("original orchestration has no admitted source-gate predecessor")
+              if type(code) is not int or type(capture_code) is not int or not (
+                  0 <= code <= 255 and 0 <= capture_code <= 255
+              ):
+                  raise RuntimeError("invalid original orchestration process status")
+              elapsed = time.monotonic() - started
+              if not 0 <= elapsed <= 1800:
+                  raise RuntimeError("invalid original orchestration elapsed time")
+              log = REPORTS / "original-validation-orchestration.log"
+              row = {
+                  "label": "original-validation-orchestration", "argv": record["argv"],
+                  "cwd": str(ROOT), "environment": record["environment"],
+                  "exit_code": code, "log_capture_exit_code": capture_code,
+                  "elapsed_seconds": elapsed, "timeout_seconds": None, "timed_out": False,
+                  "deadline_source": record["deadline_source"], "log": log.name,
+                  "original_command_count": 51, "script_sha256": record["script_sha256"],
+              }
+              receipt["commands"].append(row)
+              record["execution"] = row
+              # Preserve the actual command and capture statuses before admission and archival work.
+              save()
+              if identity() != record.get("source") or identity() != receipt.get("format_source"):
+                  raise RuntimeError("orchestration source changed")
+              clean()
+              for role in ("script", "launcher"):
+                  if hashlib.sha256(Path(record[role]).read_bytes()).hexdigest() != record[role + "_sha256"]:
+                      raise RuntimeError("original orchestration " + role + " changed")
+              runtime = Path(record["runtime"]["path"])
+              observed = runtime.lstat()
+              if runtime.is_symlink() or not runtime.is_dir() or (
+                  observed.st_dev, observed.st_ino, observed.st_uid, observed.st_mode
+              ) != (
+                  record["runtime"]["device"], record["runtime"]["inode"],
+                  record["runtime"]["uid"], record["runtime"]["mode"]
+              ):
+                  raise RuntimeError("original orchestration temporary root changed")
+              if log.is_symlink() or not log.is_file():
+                  raise RuntimeError("original orchestration output is unavailable")
+              archive = REPORTS / "original-validation-orchestration-runtime.tar.gz"
+              with tarfile.open(archive, "w:gz", dereference=False) as output:
+                  output.add(runtime, arcname="original-validation-orchestration-runtime")
+              record["retained"] = {
+                  str(path.relative_to(REPORTS)): {
+                      "size_bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()
+                  } for path in (log, archive)
+              }
+              receipt["status"] = "original_orchestration_passed" if code == 0 and capture_code == 0 else "failed"
+              if receipt["status"] == "failed":
+                  receipt["failure"] = {"type": "OriginalOrchestrationFailure",
+                                        "message": "original script or complete log capture failed"}
+              save()
+          
+          
+          
           def prepare():
               context()
               if identity() != {"commit": SOURCE, "tree": TREE}:
@@ -544,7 +667,7 @@ jobs:
                   ("validation-mode-tests", sys.executable, "hia/tests", "test_validation_mode_compatibility.py", 4, False),
                   ("qualification-custody-tests", sys.executable, "hia/tests", "test_qualification_custody.py", 4, False),
                   ("qualification-transport-tests", sys.executable, "hia/tests", "test_qualification_transport.py", 5, False),
-                  ("validate-tests", sys.executable, "hia/tests", "test_validate.py", 35, False),
+                  ("validate-tests", sys.executable, "hia/tests", "test_validate.py", 53, False),
                   ("validation-matrix-tests", sys.executable, "hia/tests", "test_validation_matrix.py", 53, False),
               ]:
                   passed.append(tests(*spec[:5], isolated=spec[5]))
@@ -556,6 +679,36 @@ jobs:
               passed.append(scan["exit_code"] == 0 and not scan["timed_out"])
               if not all(passed):
                   raise RuntimeError("one or more original source regressions failed")
+          
+              prepare_original_orchestration()
+          
+          
+          def finish():
+              context()
+              record = receipt.get("original_orchestration", {})
+              if receipt.get("status") != "original_orchestration_passed":
+                  raise RuntimeError("complete original validation orchestration has not passed")
+              if identity() != record.get("source") or identity() != receipt.get("format_source"):
+                  raise RuntimeError("tested orchestration source changed")
+              execution = record.get("execution", {})
+              if (
+                  type(execution.get("exit_code")) is not int or execution["exit_code"] != 0
+                  or type(execution.get("log_capture_exit_code")) is not int
+                  or execution["log_capture_exit_code"] != 0
+              ):
+                  raise RuntimeError("original orchestration execution or log capture failed")
+              if execution.get("original_command_count") != 51:
+                  raise RuntimeError("original command inventory changed")
+              for role in ("script", "launcher"):
+                  if hashlib.sha256(Path(record[role]).read_bytes()).hexdigest() != record[role + "_sha256"]:
+                      raise RuntimeError("retained original orchestration script changed")
+              for relative, expected in record.get("retained", {}).items():
+                  path = REPORTS / relative
+                  if path.stat().st_size != expected["size_bytes"] or hashlib.sha256(path.read_bytes()).hexdigest() != expected["sha256"]:
+                      raise RuntimeError("retained original orchestration output changed")
+              if len(record.get("retained", {})) != 2:
+                  raise RuntimeError("original orchestration retained outputs are incomplete")
+              clean()
           
               workflow = (ROOT / ".github/workflows/hia-ndu-bridge.yml").read_text()
               start = "      - name: Verify the actual native dependency feature closure\n        run: |\n"
@@ -690,10 +843,14 @@ jobs:
           try:
               if sys.argv[1:] == ["prepare"]:
                   prepare()
+              elif sys.argv[1:] == ["finish"]:
+                  finish()
+              elif len(sys.argv) == 5 and sys.argv[1] == "record-orchestration":
+                  record_original_orchestration(int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]))
               elif sys.argv[1:] == ["publish"]:
                   publish()
               else:
-                  raise RuntimeError("expected prepare or publish")
+                  raise RuntimeError("expected prepare, record-orchestration, finish or publish")
           except BaseException as exc:
               receipt["status"] = "failed"
               receipt["failure"] = {"type": type(exc).__name__, "message": str(exc)}
@@ -709,9 +866,30 @@ jobs:
           PY
           cp "$RUNNER_TEMP/hia-maps-refresh-015a4f.py" "$RUNNER_TEMP/hia-maps-refresh-015a4f/driver.py"
           python3 -B -m py_compile "$RUNNER_TEMP/hia-maps-refresh-015a4f.py"
-      - name: Run source gates, commit allowed formatting, and qualify generated maps
+      - name: Run source gates and commit allowed formatting
         shell: bash
         run: python3 -B "$RUNNER_TEMP/hia-maps-refresh-015a4f.py" prepare
+      - name: Execute the complete original validation orchestration
+        shell: bash
+        working-directory: source
+        run: |
+          set -euo pipefail
+          hia_orchestration_reports="$RUNNER_TEMP/hia-maps-refresh-015a4f"
+          hia_orchestration_started=$(python3 -c 'import time; print(time.monotonic())')
+          set +e
+          bash -e -o pipefail "$hia_orchestration_reports/original-validation-orchestration-launcher.sh" \
+            2>&1 | tee "$hia_orchestration_reports/original-validation-orchestration.log"
+          hia_orchestration_status=("${PIPESTATUS[@]}")
+          set -e
+          python3 -B "$RUNNER_TEMP/hia-maps-refresh-015a4f.py" record-orchestration \
+            "${hia_orchestration_status[0]}" "${hia_orchestration_status[1]}" "$hia_orchestration_started"
+          if [[ "${hia_orchestration_status[0]}" != "0" ]]; then
+            exit "${hia_orchestration_status[0]}"
+          fi
+          exit "${hia_orchestration_status[1]}"
+      - name: Run the original NDU gate and qualify generated maps
+        shell: bash
+        run: python3 -B "$RUNNER_TEMP/hia-maps-refresh-015a4f.py" finish
       - name: Publish only the exact temporary result branch
         shell: bash
         env:
