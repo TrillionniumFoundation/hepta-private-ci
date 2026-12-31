@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.hcsn.r16.source-model-static-review.v1",
+  "reviewer": "source_model",
+  "reviewed_commit": "b8da0440258056a53c0406b06f28f74723780d31",
+  "reviewed_files": [
+    {
+      "bytes": 7477,
+      "path": "UNIFORM_NUMERICS_ZH.md",
+      "sha256": "37f8151818074ff56cd11abf15582224e33e5321cbdf9fe715c494c0fabd7d38"
+    },
+    {
+      "bytes": 4196,
+      "path": "uniform_bounds.py",
+      "sha256": "7ed0d283373a59a5a7de9d2ad6bff4759495c6344088bb4b9aad2071647b8e36"
+    }
+  ],
+  "reference_implementation_commit": "91a95f434195d249c56f75e8a0da54df0572452d",
+  "reference_paths": [
+    "tools/hcsn/state_generator_20261230_r5/arithmetic.py",
+    "tools/hcsn/state_generator_20261230_r5/model.py",
+    "tools/hcsn/state_generator_20261230_r5/qualify.py"
+  ],
+  "scope": "Complete static proof/source comparison and one bounded AST/hash run. No numerical bound function evaluated.",
+  "checks": [
+    {
+      "id": "positive_taylor_remainder",
+      "status": "passed",
+      "detail": "R5 uses exact positive Taylor terms0..48. The omitted termx^49/49! and ratiox/50 give the stated R(x), monotone over0<=x<=X<2/5."
+    },
+    {
+      "id": "relative_reciprocal_endpoints",
+      "status": "passed",
+      "detail": "S>=1 gives relative reciprocal endpoint errors bounded byR*. Bernoulli and the binomial/geometric bound give rho=512R*/(1-512R*) after512th powers."
+    },
+    {
+      "id": "nine_squares_absolute_rounding",
+      "status": "passed",
+      "detail": "Both exact reciprocal endpoints and each Q512 rounded square lie in[0,1]. The error recurrence e_next<=2e+epsilon from one initial rounding and nine squares gives1023epsilon per endpoint."
+    },
+    {
+      "id": "sum_poisson_widths",
+      "status": "passed",
+      "detail": "Nonnegative recurrence and upper intersection with1 preserve containment. Summing the propagated relative seed term retains2rho; absolute roundings give(2046+2K)epsilon exp(Z), bounded by the frozen power of two."
+    },
+    {
+      "id": "actual_weight_error_ledger",
+      "status": "passed",
+      "detail": "The furthest-endpoint error is width/2 plus actual midpoint conversion error. Sum midpoint<=1+sumwidth/2 gives(1+u)W/2+u+(K+1)eta, covering both truth and the recorded coefficient-error ledger."
+    },
+    {
+      "id": "actual_recorded_geometric_tail",
+      "status": "passed",
+      "detail": "The K+1st recurrence adds one more absolute rounding:1023+K+1=K+1024. The actual R5 tail division is exact Fraction next_upper/(1-z/(K+2)), not another Q512 rounding. Thus T* covers the recorded tail, not only the true Chernoff tail."
+    },
+    {
+      "id": "matrix_and_initial_storage",
+      "status": "passed",
+      "detail": "R5 stores at most three row entries, flooring all but the remainder entry on2^-48. Row L1<=4/2^48 and two-node initial L1<=2/2^48 are valid; binary64 represents these coefficients exactly."
+    },
+    {
+      "id": "semigroup_storage",
+      "status": "passed",
+      "detail": "Exact nonnegative row-stochastic P and P_hat give E_alpha+zE_P by Duhamel and contraction; this statement is separate from floating power iteration."
+    },
+    {
+      "id": "floating_power_envelope",
+      "status": "passed",
+      "detail": "Each row has3 explicit multiplications and2 additions; initial observation adds3. Nonnegativity and row norm1 allow gamma_(5K+3)+upsilon_(5K+3), including gradual underflow, without a hidden state-dimension factor."
+    },
+    {
+      "id": "weighted_dot_and_count",
+      "status": "passed",
+      "detail": "The actual ordered R5 dot uses at most2(K+1) operations. Input sum is bounded by(1+Ew)(1+Epow). Up to6 CDF additions and the original1/2,1/4,1/4 mixed assembly agree with the two readout fees."
+    },
+    {
+      "id": "exact_time_and_boundary_cases",
+      "status": "passed_conditionally",
+      "detail": "The proposed explicit rational-time interface must retain exact refractory shifts, exact-zero handling and bounded representations. The old R5 duration table itself remains restricted to0.1 multiples."
+    },
+    {
+      "id": "source_matches_theorem",
+      "status": "passed",
+      "detail": "uniform_bounds.py constructs the same49th Taylor remainder,ceilZ powers,rho,width,actual-tail and all error fees. Its booleans are returned prospective gates; they were not executed during this review."
+    },
+    {
+      "id": "stitching_scope",
+      "status": "passed_conditionally",
+      "detail": "Add the applicable count/mixed numerical error to each exact R10 channel bound without changing initial law, escape term or1/50 gate. Reused matrices/powers require their saved identities and original arithmetic evidence; new arithmetic requires its own ABI qualification."
+    }
+  ],
+  "blocking_findings": [],
+  "requirements_not_closed_by_review": [
+    "Actual numeric/tail gate execution.",
+    "New rational-time query implementation, finite operation/memory budget, zero-time and conversion checks.",
+    "Runtime round-to-nearest, gradual-underflow and explicit unfused operation order verification.",
+    "Exact provenance of any reused R5 arrays and complete final artifact receipts."
+  ],
+  "new_scientific_calls": 0,
+  "ast_receipt": {
+    "affinity": [
+      2
+    ],
+    "ast_only": true,
+    "commit": "b8da0440258056a53c0406b06f28f74723780d31",
+    "derive_calls": 0,
+    "elapsed_seconds": 0.006316516984952614,
+    "files": [
+      {
+        "bytes": 7477,
+        "path": "UNIFORM_NUMERICS_ZH.md",
+        "sha256": "37f8151818074ff56cd11abf15582224e33e5321cbdf9fe715c494c0fabd7d38"
+      },
+      {
+        "bytes": 4196,
+        "path": "uniform_bounds.py",
+        "sha256": "7ed0d283373a59a5a7de9d2ad6bff4759495c6344088bb4b9aad2071647b8e36"
+      }
+    ],
+    "new_ODEs": 0,
+    "new_cdf_queries": 0,
+    "new_matrix_powers": 0,
+    "new_poisson_tables": 0,
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "schema": "hepta.hcsn.r16.source-model-ast.v1",
+    "source_imports": 0
+  }
+}
