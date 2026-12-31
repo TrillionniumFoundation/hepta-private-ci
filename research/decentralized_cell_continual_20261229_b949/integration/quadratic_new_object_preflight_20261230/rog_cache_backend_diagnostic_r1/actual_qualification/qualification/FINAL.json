@@ -1,0 +1,201 @@
+{
+  "accepted": true,
+  "capability_gate": {
+    "a": "AVX512",
+    "b": "DEFAULT",
+    "b_setting": "ATEN_CPU_CAPABILITY=default",
+    "model_forward_calls_at_gate": 0,
+    "scope": "effective ATen CPU dispatch, not a complete BLAS/libm/backend equivalence claim",
+    "verified_before_any_model_call": true
+  },
+  "capture_stage_intents": [],
+  "cleanup_errors": [],
+  "counts": {
+    "arms": [],
+    "backward_calls": 0,
+    "counts_complete": true,
+    "fit_calls": 0,
+    "forward_attempts": 0,
+    "forward_completed": 0,
+    "validation_forward_calls": 0
+  },
+  "elapsed_seconds": 27.211288618,
+  "execution_object": "b949-quadratic-cache-backend-diagnostic-20261230-r1",
+  "finished_monotonic_ns": 189978907210387,
+  "h_envelope_after": {
+    "affinity": [
+      0,
+      1
+    ],
+    "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cabea0f1-13a23-200e.service",
+    "cpu_max": "200000 100000",
+    "memory_max": "1073741824",
+    "nice": 15
+  },
+  "h_envelope_before": {
+    "affinity": [
+      0,
+      1
+    ],
+    "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cabea0f1-13a23-200e.service",
+    "cpu_max": "200000 100000",
+    "memory_max": "1073741824",
+    "nice": 15
+  },
+  "historical_root_cause_proved": false,
+  "limits": {
+    "AS": [
+      17179869184,
+      17179869184
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      100,
+      105
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ]
+  },
+  "mode": "qualify",
+  "old_scientific_request_retried": false,
+  "run_sha256": "1fcbcc3022dd5ace9b553b2ffa3af51ff6a13380b4d34d5077c5321330f6300d",
+  "schema": "hepta.cache-backend-final.v1",
+  "sessions": [
+    {
+      "receipt": {
+        "accepted_exit": true,
+        "argv": [
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2/venv/bin/python",
+          "-I",
+          "-B",
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1/staging/cache_capture.py",
+          "preflight",
+          "--scope",
+          "qualify",
+          "--arm",
+          "A",
+          "--run",
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1/staging/RUN_DRAFT.json",
+          "--run-sha256",
+          "1fcbcc3022dd5ace9b553b2ffa3af51ff6a13380b4d34d5077c5321330f6300d",
+          "--started-ns",
+          "189951695921769"
+        ],
+        "cleanup_errors": [],
+        "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1",
+        "deadline_ns": 189991695921769,
+        "exit_code": 0,
+        "expired": false,
+        "finished_monotonic_ns": 189965985240937,
+        "group_members_after_cleanup": [],
+        "kill_requested_ns": 189965975494857,
+        "leader": {
+          "boot_id": "69c5abfe-76b9-49a0-8802-2aa64b936aa4",
+          "pgrp": 3814427,
+          "pid": 3814427,
+          "ppid": 3814131,
+          "session": 3814427,
+          "start_ticks": 18995713,
+          "state": "R"
+        },
+        "leader_exit_observed_ns": 189965961029988,
+        "live_descendants_at_leader_exit": [],
+        "new_session": true,
+        "outer_started_ns": 189951695921769,
+        "reaped_cpu_system_seconds": 0.548735,
+        "reaped_cpu_user_seconds": 7.907008,
+        "reaped_peak_rss_bytes": 345755648,
+        "seen_processes": [
+          {
+            "boot_id": "69c5abfe-76b9-49a0-8802-2aa64b936aa4",
+            "pgrp": 3814427,
+            "pid": 3814427,
+            "ppid": 3814131,
+            "session": 3814427,
+            "start_ticks": 18995713,
+            "state": "Z"
+          }
+        ],
+        "signal_kill_error": null,
+        "signal_number": null,
+        "subreaper_observed": true,
+        "survivors_after_cleanup": []
+      },
+      "stage": "preflight-A"
+    },
+    {
+      "receipt": {
+        "accepted_exit": true,
+        "argv": [
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2/venv/bin/python",
+          "-I",
+          "-B",
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1/staging/cache_capture.py",
+          "preflight",
+          "--scope",
+          "qualify",
+          "--arm",
+          "B",
+          "--run",
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1/staging/RUN_DRAFT.json",
+          "--run-sha256",
+          "1fcbcc3022dd5ace9b553b2ffa3af51ff6a13380b4d34d5077c5321330f6300d",
+          "--started-ns",
+          "189951695921769"
+        ],
+        "cleanup_errors": [],
+        "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1",
+        "deadline_ns": 189991695921769,
+        "exit_code": 0,
+        "expired": false,
+        "finished_monotonic_ns": 189974583586178,
+        "group_members_after_cleanup": [],
+        "kill_requested_ns": 189974569923714,
+        "leader": {
+          "boot_id": "69c5abfe-76b9-49a0-8802-2aa64b936aa4",
+          "pgrp": 3814875,
+          "pid": 3814875,
+          "ppid": 3814131,
+          "session": 3814875,
+          "start_ticks": 18996599,
+          "state": "R"
+        },
+        "leader_exit_observed_ns": 189974556423223,
+        "live_descendants_at_leader_exit": [],
+        "new_session": true,
+        "outer_started_ns": 189951695921769,
+        "reaped_cpu_system_seconds": 0.464156,
+        "reaped_cpu_user_seconds": 7.877358,
+        "reaped_peak_rss_bytes": 345755648,
+        "seen_processes": [
+          {
+            "boot_id": "69c5abfe-76b9-49a0-8802-2aa64b936aa4",
+            "pgrp": 3814875,
+            "pid": 3814875,
+            "ppid": 3814131,
+            "session": 3814875,
+            "start_ticks": 18996599,
+            "state": "Z"
+          }
+        ],
+        "signal_kill_error": null,
+        "signal_number": null,
+        "subreaper_observed": true,
+        "survivors_after_cleanup": []
+      },
+      "stage": "preflight-B"
+    }
+  ],
+  "started_monotonic_ns": 189951695921769,
+  "status": "ZERO_MODEL_QUALIFICATION_COMPLETE",
+  "working_tree_after": {
+    "bytes": 2161944,
+    "files": 72,
+    "scope": "new object only, not shared installed venv"
+  }
+}

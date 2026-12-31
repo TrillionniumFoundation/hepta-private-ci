@@ -1,0 +1,194 @@
+{
+  "arm": "A",
+  "backward_calls": 0,
+  "execution_object": "b949-quadratic-cache-backend-diagnostic-20261230-r1",
+  "finished_monotonic_ns": 189964684697115,
+  "fit_calls": 0,
+  "forward_attempts": 0,
+  "forward_completed": 0,
+  "h_envelope": {
+    "affinity": [
+      0,
+      1
+    ],
+    "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cabea0f1-13a23-200e.service",
+    "cpu_max": "200000 100000",
+    "memory_max": "1073741824",
+    "nice": 15
+  },
+  "input_files": {
+    "all_exact": true,
+    "bytes": 2030286,
+    "files": 43
+  },
+  "input_files_after": {
+    "all_exact": true,
+    "bytes": 2030286,
+    "files": 43
+  },
+  "limits": {
+    "AS": [
+      17179869184,
+      17179869184
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      100,
+      105
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ]
+  },
+  "process_peak_rss_bytes": 345755648,
+  "run_sha256": "1fcbcc3022dd5ace9b553b2ffa3af51ff6a13380b4d34d5077c5321330f6300d",
+  "runtime": {
+    "affinity": [
+      0,
+      1
+    ],
+    "arm": "A",
+    "blas_pools": [
+      {
+        "architecture": "SkylakeX",
+        "filepath": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2/venv/lib/python3.14/site-packages/numpy.libs/libscipy_openblas64_-32a4b2a6.so",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.31.188.0"
+      }
+    ],
+    "capability": "AVX512",
+    "deterministic": true,
+    "fit_calls": 0,
+    "grad_enabled": false,
+    "model_forward_calls": 0,
+    "numpy": "2.4.6",
+    "observation_phase": "before_model_construction",
+    "override": null,
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "processor": "",
+    "python": "3.14.4",
+    "python_executable": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2/venv/bin/python",
+    "threadpools": [
+      {
+        "architecture": "SkylakeX",
+        "filepath": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2/venv/lib/python3.14/site-packages/numpy.libs/libscipy_openblas64_-32a4b2a6.so",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.31.188.0"
+      },
+      {
+        "filepath": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2/venv/lib/python3.14/site-packages/torch/lib/libgomp.so.1",
+        "internal_api": "openmp",
+        "num_threads": 2,
+        "prefix": "libgomp",
+        "user_api": "openmp",
+        "version": null
+      }
+    ],
+    "torch": "2.14.1+cpu",
+    "torch_config": "PyTorch built with:\n  - GCC 13.3\n  - C++ Version: 202002\n  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX512\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=5c4886908584029761b579af026dcfb627c84070, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xfatbin -compress-all  -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -DC10_NODEPRECATED, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.14.1, USE_CUDA=0, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_HIPSPARSELT=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, \n",
+    "torch_default_dtype": "torch.float32",
+    "torch_git": "5c4886908584029761b579af026dcfb627c84070",
+    "torch_interop_threads": 1,
+    "torch_threads": 2
+  },
+  "schema": "hepta.cache-backend-worker.v1",
+  "sources": {
+    "SOURCE_INPUTS.json": {
+      "bytes": 9130,
+      "sha256": "1501a8b89e66b00b857d52e1ac52a7cc7462d684a5fdca473c3a012508c523d8"
+    },
+    "cache_capture.py": {
+      "bytes": 12922,
+      "sha256": "5e1e78d28588da0964e87106550834e81ae5218d225838cac591c77168e7bd1d"
+    },
+    "cache_compare.py": {
+      "bytes": 7836,
+      "sha256": "98427dc7c7b7f6798b5ea264e4daed869d5bd73b11ebedc6dab4ccea600f5971"
+    },
+    "cache_contract.py": {
+      "bytes": 10102,
+      "sha256": "92ed424993f463006b58fce489166e4a2dac192b1bbedb9e3d6961bd51bc4a13"
+    },
+    "cache_coordinator.py": {
+      "bytes": 12297,
+      "sha256": "b73baf6f51df4998bb9b7277dc725ef36d47b6f68d1f4c8b59782218edd0149f"
+    },
+    "cache_stage.py": {
+      "bytes": 2481,
+      "sha256": "e420f22acddaf068e96e90d864e0176359ad245274b214c2c10adc990f00ad99"
+    },
+    "cache_trace.py": {
+      "bytes": 7129,
+      "sha256": "c0393ca4de0e076b1cc00476f0b906b4f3475a9e94162fa7825afc1867622eca"
+    },
+    "rog_process_guard.py": {
+      "bytes": 9637,
+      "sha256": "b0ce7d8bd120d046f84844277fcc18a62b70ab6bfd9acad4ee24b68f9a930cd8"
+    },
+    "rog_runtime_common.py": {
+      "bytes": 6533,
+      "sha256": "d326eb77c2caaa3bae735c93b369ebfad3bac09c7666afe152324305faa6881f"
+    },
+    "test_cache_controls.py": {
+      "bytes": 11790,
+      "sha256": "2a83b0a58789b2e5b6cabfeee55f65c35523f24e17ea2ea482b16cce11d7f42f"
+    }
+  },
+  "sources_after": {
+    "SOURCE_INPUTS.json": {
+      "bytes": 9130,
+      "sha256": "1501a8b89e66b00b857d52e1ac52a7cc7462d684a5fdca473c3a012508c523d8"
+    },
+    "cache_capture.py": {
+      "bytes": 12922,
+      "sha256": "5e1e78d28588da0964e87106550834e81ae5218d225838cac591c77168e7bd1d"
+    },
+    "cache_compare.py": {
+      "bytes": 7836,
+      "sha256": "98427dc7c7b7f6798b5ea264e4daed869d5bd73b11ebedc6dab4ccea600f5971"
+    },
+    "cache_contract.py": {
+      "bytes": 10102,
+      "sha256": "92ed424993f463006b58fce489166e4a2dac192b1bbedb9e3d6961bd51bc4a13"
+    },
+    "cache_coordinator.py": {
+      "bytes": 12297,
+      "sha256": "b73baf6f51df4998bb9b7277dc725ef36d47b6f68d1f4c8b59782218edd0149f"
+    },
+    "cache_stage.py": {
+      "bytes": 2481,
+      "sha256": "e420f22acddaf068e96e90d864e0176359ad245274b214c2c10adc990f00ad99"
+    },
+    "cache_trace.py": {
+      "bytes": 7129,
+      "sha256": "c0393ca4de0e076b1cc00476f0b906b4f3475a9e94162fa7825afc1867622eca"
+    },
+    "rog_process_guard.py": {
+      "bytes": 9637,
+      "sha256": "b0ce7d8bd120d046f84844277fcc18a62b70ab6bfd9acad4ee24b68f9a930cd8"
+    },
+    "rog_runtime_common.py": {
+      "bytes": 6533,
+      "sha256": "d326eb77c2caaa3bae735c93b369ebfad3bac09c7666afe152324305faa6881f"
+    },
+    "test_cache_controls.py": {
+      "bytes": 11790,
+      "sha256": "2a83b0a58789b2e5b6cabfeee55f65c35523f24e17ea2ea482b16cce11d7f42f"
+    }
+  },
+  "stage": "preflight",
+  "status": "DEPENDENCY_CAPABILITY_READY",
+  "validation_forward_calls": 0
+}
