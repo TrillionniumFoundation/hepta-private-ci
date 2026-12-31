@@ -1,12 +1,12 @@
 {
   "schema": "hepta.hcsn.coupled-stationary-field.preexecution.v1",
   "task_date": "2026-12-30",
-  "status": "source_and_theory_frozen_awaiting_independent_review_and_R8_actual",
+  "status": "peer_findings_corrected_waiting_delta_review_and_bound_R8_results",
   "science_executed": false,
   "new_network_forward_iterations": 0,
   "new_ode_solves": 0,
-  "compiler_sha256": "18c028cd2da3706911bc21fa103e2f45fb975272a6111b9fcc3b5ef27266a81e",
-  "compiler_bytes": 11737,
+  "compiler_sha256": "95604a7372aed202d00fecc6be15937b025d8c37cf6fcc738d0a43949d2adebd",
+  "compiler_bytes": 12842,
   "root_ast_parse_only": true,
   "source_qualifier_pin": "9369efc83531202a68db9caaea82f535e28aa329846fd6f23066ef286d83cce9",
   "target_rate": [
@@ -18,5 +18,10 @@
     "F64": "1/100000000",
     "F32": "1/100000"
   },
-  "adopted_by_runtime": false
+  "adopted_by_runtime": false,
+  "corrected_findings": [
+    "asynchronous contraction refers to full-history envelope; noisy updates require box invariance",
+    "candidate attached and persisted before writes; local failure retains partial rows"
+  ],
+  "source_reviewed_base": "0515e0751ddec6eed06be6f039176be0a2e95b52"
 }
