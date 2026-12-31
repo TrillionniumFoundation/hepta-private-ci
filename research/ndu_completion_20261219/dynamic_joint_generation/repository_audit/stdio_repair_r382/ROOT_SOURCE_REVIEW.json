@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.r382.rust-source-root-review.v1",
+  "reviewed_head": "2faa25776fdf35612f647e8424c7147e42510dd6",
+  "source_packet": {
+    "blob": "5f2c9e594d16eb79b382549d0a4aefd99a177237",
+    "bytes": 295954,
+    "sha256": "02b63b08af51a3a0db6c63a142990876b8262c4313cc32d3a5ae7020e221e203"
+  },
+  "status": "SOURCE_APPLIED_NORMAL_GATES_PENDING",
+  "files": [
+    {
+      "path": "codex-rs/app-server-transport/src/transport/stdio.rs",
+      "exact_before_or_absence": true,
+      "full_patch_reconstructed": true,
+      "before": {
+        "bytes": 4021,
+        "sha256": "ffb372ec8a369b307ad3c0fb3d7af19982098360df12ed4158fe5180beb0a91b"
+      },
+      "after": {
+        "bytes": 6342,
+        "sha256": "eeac5234b444211e385779c6ab51497d4442b44cffead51e5e659b94aefdca89"
+      }
+    },
+    {
+      "path": "codex-rs/app-server-transport/src/transport/stdio_tests.rs",
+      "exact_before_or_absence": true,
+      "full_patch_reconstructed": true,
+      "before": null,
+      "after": {
+        "bytes": 6379,
+        "sha256": "e1ebe6d9c48f9ed8aac14a2f03927459887e3c1ce0354ebaa5a9d77fe6eead77"
+      }
+    }
+  ],
+  "root_semantic_scope": "Full production bounded reader, seven regression definitions, complete patch, fixed dependency default and control-socket call chain.",
+  "ordinary_test_calls": 0,
+  "ordinary_fix_calls": 0,
+  "ordinary_fmt_calls": 0,
+  "dependency_manifest_or_lock_modified": false,
+  "feature_or_sandbox_changes": false,
+  "normal_gates": [
+    "just test -p codex-app-server-transport",
+    "just fix -p codex-app-server-transport",
+    "just fmt"
+  ],
+  "normal_gate_rule": "Stop at first failure; use existing runner/config; do not re-test after fix/fmt.",
+  "full_repository_semantic_coverage_increment": 0
+}

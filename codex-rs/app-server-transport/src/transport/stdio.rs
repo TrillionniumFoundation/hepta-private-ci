@@ -4,6 +4,7 @@ use super::TransportEvent;
 use super::forward_incoming_message;
 use super::next_connection_id;
 use super::serialize_outgoing_message;
+use crate::outgoing_message::ConnectionId;
 use crate::outgoing_message::QueuedOutgoingMessage;
 use codex_app_server_protocol::InitializeParams;
 use codex_app_server_protocol::JSONRPCMessage;
@@ -11,12 +12,14 @@ use codex_app_server_protocol::JSONRPCRequest;
 use std::io::ErrorKind;
 use std::io::Result as IoResult;
 use tokio::io;
+use tokio::io::AsyncBufRead;
 use tokio::io::AsyncBufReadExt;
 use tokio::io::AsyncWriteExt;
 use tokio::io::BufReader;
 use tokio::sync::mpsc;
 use tokio::sync::oneshot;
 use tokio::task::JoinHandle;
+use tokio_tungstenite::tungstenite::protocol::WebSocketConfig;
 use tracing::debug;
 use tracing::error;
 use tracing::info;
@@ -26,6 +29,10 @@ pub async fn start_stdio_connection(
     stdio_handles: &mut Vec<JoinHandle<()>>,
     initialize_client_name_tx: oneshot::Sender<String>,
 ) -> IoResult<()> {
+    // Match the existing control-socket transport's configured message bound.
+    let max_message_size = WebSocketConfig::default()
+        .max_message_size
+        .ok_or_else(|| io::Error::new(ErrorKind::InvalidInput, "unbounded message configuration"))?;
     let connection_id = next_connection_id();
     let (writer_tx, mut writer_rx) = mpsc::channel::<QueuedOutgoingMessage>(CHANNEL_CAPACITY);
     let writer_tx_for_reader = writer_tx.clone();
@@ -41,42 +48,15 @@ pub async fn start_stdio_connection(
 
     let transport_event_tx_for_reader = transport_event_tx.clone();
     stdio_handles.push(tokio::spawn(async move {
-        let stdin = io::stdin();
-        let reader = BufReader::new(stdin);
-        let mut lines = reader.lines();
-        let mut initialize_client_name_tx = Some(initialize_client_name_tx);
-
-        loop {
-            match lines.next_line().await {
-                Ok(Some(line)) => {
-                    if let Some(client_name) = stdio_initialize_client_name(&line)
-                        && let Some(initialize_client_name_tx) = initialize_client_name_tx.take()
-                    {
-                        let _ = initialize_client_name_tx.send(client_name);
-                    }
-                    if !forward_incoming_message(
-                        &transport_event_tx_for_reader,
-                        &writer_tx_for_reader,
-                        connection_id,
-                        &line,
-                    )
-                    .await
-                    {
-                        break;
-                    }
-                }
-                Ok(None) => break,
-                Err(err) => {
-                    error!("Failed reading stdin: {err}");
-                    break;
-                }
-            }
-        }
-
-        let _ = transport_event_tx_for_reader
-            .send(TransportEvent::ConnectionClosed { connection_id })
-            .await;
-        debug!("stdin reader finished (EOF)");
+        read_stdio_messages(
+            BufReader::new(io::stdin()),
+            &transport_event_tx_for_reader,
+            &writer_tx_for_reader,
+            connection_id,
+            initialize_client_name_tx,
+            max_message_size,
+        )
+        .await;
     }));
 
     stdio_handles.push(tokio::spawn(async move {
@@ -100,6 +80,91 @@ pub async fn start_stdio_connection(
     Ok(())
 }
 
+async fn read_stdio_messages<R: AsyncBufRead + Unpin>(
+    mut reader: R,
+    transport_event_tx: &mpsc::Sender<TransportEvent>,
+    writer: &mpsc::Sender<QueuedOutgoingMessage>,
+    connection_id: ConnectionId,
+    initialize_client_name_tx: oneshot::Sender<String>,
+    max_message_size: usize,
+) {
+    let mut initialize_client_name_tx = Some(initialize_client_name_tx);
+    loop {
+        match read_bounded_line(&mut reader, max_message_size).await {
+            Ok(Some(line)) => {
+                if let Some(client_name) = stdio_initialize_client_name(&line)
+                    && let Some(initialize_client_name_tx) = initialize_client_name_tx.take()
+                {
+                    let _ = initialize_client_name_tx.send(client_name);
+                }
+                if !forward_incoming_message(transport_event_tx, writer, connection_id, &line).await {
+                    break;
+                }
+            }
+            Ok(None) => break,
+            Err(err) => {
+                error!("Failed reading stdin: {err}");
+                break;
+            }
+        }
+    }
+    let _ = transport_event_tx
+        .send(TransportEvent::ConnectionClosed { connection_id })
+        .await;
+    debug!("stdin reader finished");
+}
+
+async fn read_bounded_line<R: AsyncBufRead + Unpin>(
+    reader: &mut R,
+    max_message_size: usize,
+) -> IoResult<Option<String>> {
+    // The message limit excludes the optional CRLF delimiter, as Lines does.
+    let wire_limit = max_message_size
+        .checked_add(/*rhs*/ 2)
+        .ok_or_else(|| io::Error::new(ErrorKind::InvalidInput, "message limit overflow"))?;
+    let mut bytes = Vec::new();
+    loop {
+        let available = reader.fill_buf().await?;
+        if available.is_empty() {
+            if bytes.is_empty() {
+                return Ok(None);
+            }
+            break;
+        }
+        let remaining = wire_limit - bytes.len();
+        let prefix = &available[..available.len().min(remaining)];
+        let count = prefix
+            .iter()
+            .position(|byte| *byte == b'\n')
+            .map_or(prefix.len(), |index| index + 1);
+        let ended = prefix[count - 1] == b'\n';
+        bytes.extend_from_slice(&prefix[..count]);
+        reader.consume(count);
+        if ended {
+            bytes.pop();
+            if bytes.last() == Some(&b'\r') {
+                bytes.pop();
+            }
+            break;
+        }
+        if bytes.len() == wire_limit {
+            return Err(io::Error::new(
+                ErrorKind::InvalidData,
+                "stdio message exceeds transport limit",
+            ));
+        }
+    }
+    if bytes.len() > max_message_size {
+        return Err(io::Error::new(
+            ErrorKind::InvalidData,
+            "stdio message exceeds transport limit",
+        ));
+    }
+    String::from_utf8(bytes)
+        .map(Some)
+        .map_err(|err| io::Error::new(ErrorKind::InvalidData, err.utf8_error()))
+}
+
 fn stdio_initialize_client_name(line: &str) -> Option<String> {
     let message = serde_json::from_str::<JSONRPCMessage>(line).ok()?;
     let JSONRPCMessage::Request(JSONRPCRequest { method, params, .. }) = message else {
@@ -111,3 +176,7 @@ fn stdio_initialize_client_name(line: &str) -> Option<String> {
     let params = serde_json::from_value::<InitializeParams>(params?).ok()?;
     Some(params.client_info.name)
 }
+
+#[cfg(test)]
+#[path = "stdio_tests.rs"]
+mod tests;
