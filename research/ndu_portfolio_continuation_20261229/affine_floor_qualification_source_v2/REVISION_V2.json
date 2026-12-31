@@ -1,0 +1,87 @@
+{
+  "schema": "affine-floor-qualification.revision.v2",
+  "status": "SOURCE_ONLY_AUTHOR_REVISION_PENDING_ROOT_DELTA_REVIEW",
+  "parent": {
+    "packet": "13a35e3a39b54c73407c2cff06d404ce3830daf5",
+    "map": "feeaeb76b1a5888c22d5271eb80b5d7176dca588",
+    "source_freeze": "35c7d8654b7bab4f5ad1e153b8083dbad9da4f17"
+  },
+  "root_v1_review": {
+    "git_blob": "7294edd2f3bcb8db9a7b4d5b6beecc0bbc49e451",
+    "bytes": 6486,
+    "sha256": "3e6cb48dd28498c3399c07cfeedd4903f741baad149e38245261164ae78f634b",
+    "status": "25_PASS_ONE_REQUIRED_CLOCK_FIX"
+  },
+  "root_v1_identity": {
+    "git_blob": "582e709a4ef2484fba3b1036170593f628dff719",
+    "bytes": 21882,
+    "sha256": "1f68dca545387c9492b28345ee2533b4f767c3fe04be05a0f0a5f725aeaafc69",
+    "checks": 186
+  },
+  "finding": "Clock.final_check did not explicitly compare closed cleanup_deadline after final output/flush/disarm. V1 remains an unexecuted source candidate with this recorded blocker.",
+  "changed_runtime": [
+    {
+      "path": "science_repo/affine_floor_qualification_v1/q_clock.py",
+      "old": {
+        "git_blob": "7662275d1120030d0d6de893f62356c7bf077232",
+        "bytes": 2635,
+        "sha256": "f46ff8c96c24f098d22c1288b96a08d44bc3358a4a587732f54c0ee3c5d5fd76",
+        "lines": 72
+      },
+      "new": {
+        "bytes": 2895,
+        "sha256": "ed429d3d8fc1ee730da36fceecd386c1bee8778864ba27f6f351c55bad78eaf8",
+        "lines": 77
+      },
+      "delta": "Read monotonic_ns once. When closed and cleanup_deadline is missing or reached, set cleanup_expired and raise QualificationDeadline before the retained science/flag check."
+    }
+  ],
+  "active_payload_files": 50,
+  "unchanged_active_payload_files": 49,
+  "runtime_files": 37,
+  "unchanged_runtime_files": 36,
+  "exact_patch": {
+    "path": "REVISION_V2.patch",
+    "bytes": 783,
+    "sha256": "a0977f05bed0575e1448b4d2afc3767612b3cabc11eb21a956c62d6e46b8f69e"
+  },
+  "preserved_contract": {
+    "candidate_entries": 35,
+    "direct": 28,
+    "adapter": 7,
+    "returns": 12,
+    "refusals": 23,
+    "independent_records": 35,
+    "positive_reference_requests": 12,
+    "attempts": 4727,
+    "completed": 4725,
+    "preseal_originals": 201,
+    "normal_originals": 244,
+    "allowed_originals": 246,
+    "total_original_bytes": 33554432,
+    "science_seconds": 300,
+    "cleanup_seconds": 15,
+    "candidate_seconds": 5,
+    "checker_seconds": 45
+  },
+  "naming": "New source version root affine_floor_qualification_source_v2. Runtime namespace affine_floor_qualification_v1 and admission filename SOURCE_FREEZE_V1.json are deliberately retained so q_entry and every other runtime module remain exact. The active manifest content/schema and SHA are V2.",
+  "historical_documents": "The original six author/protocol/fixture/budget documents remain exact as V1 baseline. PROTOCOL_REVISION_V2_ZH.md and this revision qualify their version/status; no claim that V1 independent review passed without correction.",
+  "history": "history_v1/SOURCE_PACKET_V1.json and SOURCE_MAP_V1.json are exact full original text, including all54 originals and4 old controls. Original ROOT review and metadata are also retained. Historical runtime source is not imported.",
+  "author_role": "Author verification only; ROOT independently reviews this delta.",
+  "actual": {
+    "AST": 0,
+    "import": 0,
+    "fixture": 0,
+    "candidate": 0,
+    "reference": 0,
+    "clock_fault_injection": 0,
+    "signal": 0,
+    "test": 0,
+    "provider": 0,
+    "native": 0,
+    "git_ref_mutations": 0
+  },
+  "execution_authority": "DENY_ALL",
+  "physical_calibration": null,
+  "full_host_cost": null
+}
