@@ -321,10 +321,13 @@ impl MatrixSdkClient {
     }
 
     fn enable_event_cache(&self) -> Result<(), MatrixSdkError> {
+        // Matrix SDK 0.20 enables the event cache at client construction.
+        // `EventCache::subscribe` was removed; confirm the default-on cache is
+        // present so later sync still has a durable event view.
         self.client
             .event_cache()
-            .subscribe()
-            .map_err(|_| MatrixSdkError::Initialization)
+            .ok_or(MatrixSdkError::Initialization)
+            .map(|_| ())
     }
 
     fn verify_authenticated_identity(&self) -> Result<(), MatrixSdkError> {
@@ -514,10 +517,7 @@ fn classify_connect_error(
     }
 }
 
-fn error_chain_contains(
-    error: &(dyn StdError + 'static),
-    needles: &[&str],
-) -> bool {
+fn error_chain_contains(error: &(dyn StdError + 'static), needles: &[&str]) -> bool {
     let mut current = Some(error);
     while let Some(error) = current {
         let message = error.to_string().to_ascii_lowercase();
@@ -767,10 +767,7 @@ mod tests {
         assert_send_sync::<MatrixSdkClient>();
         assert_eq!(classify_http_status(403), MatrixTransportError::Permanent);
         assert_eq!(classify_http_status(404), MatrixTransportError::Permanent);
-        assert_eq!(
-            classify_http_status(408),
-            MatrixTransportError::ReadTimeout
-        );
+        assert_eq!(classify_http_status(408), MatrixTransportError::ReadTimeout);
         assert_eq!(
             classify_http_status(429),
             MatrixTransportError::RateLimited { retry_after_ms: 0 }

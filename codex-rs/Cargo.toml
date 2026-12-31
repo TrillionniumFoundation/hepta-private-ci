@@ -444,7 +444,7 @@ libsqlite3-sys = { version = "=0.39.1", default-features = false }
 log = "0.4"
 lru = "0.18.2"
 maplit = "1.0.2"
-matrix-sdk = { version = "=0.19.1", default-features = false, features = ["e2e-encryption", "sqlite", "rustls-aws-lc-rs"] }
+matrix-sdk = { version = "=0.20.1", default-features = false, features = ["e2e-encryption", "sqlite", "rustls-aws-lc-rs"] }
 memchr = "2.7.6"
 mime_guess = "2.0.5"
 multimap = "0.10.0"
@@ -537,7 +537,7 @@ test-log = "0.2.19"
 textwrap = "0.16.2"
 thiserror = "2.0.17"
 time = "0.3.47"
-tiny_http = "0.12"
+tiny_http = "0.12.2"
 tokio = "1"
 tokio-rustls = "0.26.4"
 tokio-stream = "0.1.18"
@@ -673,6 +673,8 @@ opt-level = 0
 [patch.crates-io]
 # Avoid loading bcrypt.dll inside the restricted Windows filesystem helper.
 getrandom = { path = "third_party/getrandom-0.2.17" }
+# RUSTSEC-2026-0733: no crates.io release skips a UTF-8 BOM on a char boundary.
+eventsource-stream = { path = "third_party/eventsource-stream-0.2.3" }
 serde-saphyr = { path = "third_party/serde-saphyr-2.0.0" }
 aws-config = { path = "third_party/aws-config-1.12.0" }
 i18n-config = { path = "third_party/i18n-config-0.4.8" }
@@ -699,7 +701,7 @@ anymap2 = { path = "third_party/anymap2-compat" }
 # compatibility patches. Matrix source bytes are unchanged. The SQLx vendor
 # also carries formatting and import-order changes; its Rust syntax and
 # comments were compared separately with the published 0.9.0 crate.
-matrix-sdk-sqlite = { path = "third_party/matrix-sdk-sqlite-0.19.1" }
+matrix-sdk-sqlite = { path = "third_party/matrix-sdk-sqlite-0.20.1" }
 sqlx-sqlite = { path = "third_party/sqlx-sqlite-0.9.0" }
 # Uncomment to debug local changes.
 # ratatui = { path = "../../ratatui" }

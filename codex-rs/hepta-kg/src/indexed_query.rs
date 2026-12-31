@@ -157,7 +157,7 @@ impl VerifiedKnowledgeGenerationV2 {
                             let mut visible = false;
                             if let Ok(index) = nodes.binary_search_by(|node| node.node_id.cmp(id)) {
                                 for support in &nodes[index].supports {
-                                    budget.charge(1)?;
+                                    budget.charge(/*amount*/ 1)?;
                                     if MEASURE_WORK {
                                         work.visibility_supports_inspected =
                                             work.visibility_supports_inspected.saturating_add(1);

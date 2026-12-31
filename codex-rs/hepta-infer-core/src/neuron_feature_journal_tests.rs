@@ -41,6 +41,16 @@ impl Fixture {
             &self.0, /*capacity*/ 2048,
         ))
     }
+
+    /// Windows exclusive locks deny `fs::read` from a second handle, so drop
+    /// the writer before snapshotting journal bytes and then reopen it.
+    fn snapshot_bytes(
+        &self,
+        control: DurableInferenceControl,
+    ) -> (Vec<u8>, DurableInferenceControl) {
+        drop(control);
+        (checked(fs::read(&self.0)), self.open())
+    }
 }
 
 impl Drop for Fixture {
@@ -146,14 +156,13 @@ fn existing_journal_reopens_exact_full_numeric_receipt_without_changing_reservat
         checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req)));
     checked(verify_neuron_feature_receipt_v1(&req, &receipt));
     assert_eq!(receipt.drive_q24, vec![Q / 2, Q / 4]);
-    let bytes = checked(fs::read(&fixture.0));
+    let (bytes, mut control) = fixture.snapshot_bytes(control);
     assert_eq!(
         checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req))),
         receipt
     );
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
-    drop(control);
-    let control = fixture.open();
+    let (after_duplicate, control) = fixture.snapshot_bytes(control);
+    assert_eq!(after_duplicate, bytes);
     assert_eq!(
         checked(control.neuron_feature_record(&req)),
         Some(&NeuronFeatureJournalRecordV1 {
@@ -163,7 +172,8 @@ fn existing_journal_reopens_exact_full_numeric_receipt_without_changing_reservat
         })
     );
     assert_eq!(control.get("run").cloned(), legacy);
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    let (after_reopen, _) = fixture.snapshot_bytes(control);
+    assert_eq!(after_reopen, bytes);
 }
 
 #[test]
@@ -175,8 +185,8 @@ fn pending_reopen_and_changed_identity_cannot_create_a_second_intent() {
     checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
     assert!(DurableInferenceControl::open(&fixture.0, /*capacity*/ 2048).is_err());
     drop(control);
-    let mut control = fixture.open();
-    let bytes = checked(fs::read(&fixture.0));
+    let control = fixture.open();
+    let (bytes, mut control) = fixture.snapshot_bytes(control);
     assert_eq!(
         control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()),
         Err(Error::Conflict)
@@ -199,7 +209,8 @@ fn pending_reopen_and_changed_identity_cannot_create_a_second_intent() {
             .receipt,
         None
     );
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    let (after, _) = fixture.snapshot_bytes(control);
+    assert_eq!(after, bytes);
 }
 
 #[test]
@@ -208,16 +219,17 @@ fn mismatched_binding_or_actual_output_fails_before_append() {
     let req = request("bound");
     let mut control = fixture.open();
     checked(assign(&mut control, &req));
-    let bytes = checked(fs::read(&fixture.0));
+    let (bytes, mut control) = fixture.snapshot_bytes(control);
     let mut changed = req.clone();
     changed.feature_vector_q24[0] += 1;
     assert_eq!(
         control.begin_neuron_feature(/*now_ms*/ 10, changed, runtime()),
         Err(Error::Conflict)
     );
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    let (after_mismatch, mut control) = fixture.snapshot_bytes(control);
+    assert_eq!(after_mismatch, bytes);
     checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
-    let bytes = checked(fs::read(&fixture.0));
+    let (bytes, mut control) = fixture.snapshot_bytes(control);
     let mut wrong_runtime = runtime();
     wrong_runtime.device_digest = d("different-device");
     assert_eq!(
@@ -231,7 +243,8 @@ fn mismatched_binding_or_actual_output_fails_before_append() {
             .record_neuron_feature_observation(&req, runtime(), invalid)
             .is_err()
     );
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    let (after_invalid, _) = fixture.snapshot_bytes(control);
+    assert_eq!(after_invalid, bytes);
 }
 
 #[test]
@@ -273,15 +286,16 @@ fn pending_receipt_budget_is_protected_from_other_appends_and_released_by_result
         }
     }
     assert!(pending > 0 && pending < 2048);
-    let bytes = checked(fs::read(&fixture.0));
+    let journal_bytes = control.journal_bytes;
+    let pending_receipt_bytes = control.neuron.pending_receipt_bytes();
+    let (bytes, mut control) = fixture.snapshot_bytes(control);
     // Blank lines are valid legacy journal content. The common append path must
     // reject their growth while complete pending receipts own this space.
-    let remaining = super::super::MAX_JOURNAL_BYTES
-        - control.journal_bytes
-        - control.neuron.pending_receipt_bytes();
+    let remaining = super::super::MAX_JOURNAL_BYTES - journal_bytes - pending_receipt_bytes;
     let growth = "\n".repeat(remaining as usize + 1);
     assert_eq!(control.append(&growth), Err(Error::CapacityExceeded));
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    let (after_reject, mut control) = fixture.snapshot_bytes(control);
+    assert_eq!(after_reject, bytes);
     let req = request("budget:0");
     checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req)));
     checked(control.append(&growth));
