@@ -1543,7 +1543,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
              feature_mode=None, complete_consumers=False, *,
              ndu_original_workspace=None, native_source_producer=None, native_archive=None, consumer_mode=None,
              native_elf_naming=None, native_source_preparation=None, native_elf_shared=None,
-             native_source_layout=None, native_link_receipt=None):
+             native_source_layout=None, native_link_receipt=None, native_fd_link_receipt=None):
     if feature_mode is not None:
         require(feature_mode in ("both", "default", "native"), "invalid consumer mode")
         require(consumer_mode is None, "select only one consumer mode option")
@@ -1603,7 +1603,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                                                         native_elf_shared=native_elf_shared is not None,
                                                         complete_consumers=complete_consumers,
                                                         native_source_layout=native_source_layout is not None,
-                                                        native_link_receipt=native_link_receipt is not None)
+                                                        native_link_receipt=native_link_receipt is not None,
+                                                        native_fd_link_receipt=native_fd_link_receipt is not None)
         bound = run.stage("input-identity", depends=(source, inventory),
                           check=lambda _: validation_matrix.identity(repo, data, source["result"]))
         run.summary["input_identity"] = bound.get("result")
@@ -1674,6 +1675,12 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             run.summary["native_link_receipt_selection"] = {
                 "path": str(native_link_receipt), "sha256": selection_hash}
             run.summary["external_configuration_hashes"][str(native_link_receipt)] = selection_hash
+        if native_fd_link_receipt is not None:
+            build_command.extend(["--native-fd-link-receipt", native_fd_link_receipt])
+            selection_hash = sha(native_fd_link_receipt)
+            run.summary["native_fd_link_receipt_selection"] = {
+                "path": str(native_fd_link_receipt), "sha256": selection_hash}
+            run.summary["external_configuration_hashes"][str(native_fd_link_receipt)] = selection_hash
         build = run.stage("native-build", build_command, cwd=repo, env=base, depends=(source, compiler))
         preparation_dependency = ()
         if native_source_preparation is not None:
@@ -1741,6 +1748,9 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         if native_link_receipt is not None:
             checks.append(("native-link-receipt-abi", "test_native_link_receipt_abi.py",
                            ["--artifacts", native, "--hepta-root", hepta], "native_calls"))
+        if native_fd_link_receipt is not None:
+            checks.append(("native-fd-link-receipt-abi", "test_native_fd_link_receipt_abi.py",
+                           ["--artifacts", native, "--hepta-root", hepta], "native_calls"))
         if "fd_transfer" in data["platform_components"]:
             checks.append(("fd-build-receipt", "test_fd_transfer_build.py",
                            ["--artifacts", native], "checks"))
@@ -1796,6 +1806,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_fd_transfer_build.py", "test_fd_sync_build.py", "test_supervisor_restart_abi.py",
                           "test_supervisor_lifecycle_abi.py",
                           "test_agent_run_deadline_abi.py",
+                          "test_event_buffer_batch_abi.py",
                           "test_neuron_plasticity_abi.py",
                           "test_neuron_temporal_credit_abi.py",
                           "test_neuron_temporal_trace_abi.py",
@@ -2140,6 +2151,8 @@ def main():
                         help="explicit HIA shared linker; independent of producer, archive and naming")
     parser.add_argument("--native-link-receipt", type=Path,
                         help="explicit HIA canonical static-link receipt selection; never falls back")
+    parser.add_argument("--native-fd-link-receipt", type=Path,
+                        help="explicit independent FD receipt selection; pending native pins are refused")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--consumer-mode", choices=("all", "default", "native"), default=None,
                        help="complete consumer mode; common source/build/ABI gates always run")
@@ -2201,11 +2214,13 @@ def main():
     shared = args.native_elf_shared.resolve(strict=True) if args.native_elf_shared else None
     layout = args.native_source_layout.resolve(strict=True) if args.native_source_layout else None
     receipt = args.native_link_receipt.resolve(strict=True) if args.native_link_receipt else None
+    fd_receipt = args.native_fd_link_receipt.resolve(strict=True) if args.native_fd_link_receipt else None
     return validate(repo, output, hepta, args.rustc, targets=targets,
                     original_workspace=original, ndu_original_workspace=ndu_original,
                     native_source_producer=producer, native_archive=archive, consumer_mode=args.consumer_mode,
                     native_elf_naming=naming, native_source_preparation=preparation, native_elf_shared=shared,
-                    complete_consumers=True, native_source_layout=layout, native_link_receipt=receipt)
+                    complete_consumers=True, native_source_layout=layout, native_link_receipt=receipt,
+                    native_fd_link_receipt=fd_receipt)
 
 
 if __name__ == "__main__":

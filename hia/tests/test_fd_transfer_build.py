@@ -19,6 +19,7 @@ from native_elf_naming_admission import selected as naming_selected
 from native_elf_naming_mutations import rejected_cases as rejected_naming_cases
 from native_elf_shared_admission import selected as shared_selected
 from native_elf_shared_mutations import rejected_cases as rejected_shared_cases
+from native_fd_link_receipt_admission import fixture_inputs as fd_receipt_fixture_inputs, selected as fd_receipt_selected, rejected_cases as rejected_fd_receipt_cases
 
 
 def digest(raw):
@@ -48,6 +49,7 @@ def main(module="fd_transfer"):
                          f"libcodex_hia_{module}.a", *(f"bootstrap/B{i}.image.bin" for i in (1, 2, 3))):
                 saved[native / name] = (args.artifacts / name).read_bytes()
             saved.update(fixture_inputs(args.artifacts, source, native))
+            saved.update(fd_receipt_fixture_inputs(args.artifacts, source, native))
             for path, raw in saved.items():
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(raw)
@@ -176,6 +178,9 @@ def main(module="fd_transfer"):
             if shared_selected(json.loads(saved[native / "build.json"])):
                 rejected_shared_cases(native, module, lambda label: run(label))
                 run("admit-exact-native-after-shared-mutations", True)
+            if fd_receipt_selected(json.loads(saved[native / "build.json"])):
+                rejected_fd_receipt_cases(native, module, lambda label: run(label))
+                run("admit-exact-native-after-fd-receipt-mutations", True)
             report["helper_executable_sha256"] = digest(executable.read_bytes())
         unchanged(custody); report["passed"] = True
     finally:

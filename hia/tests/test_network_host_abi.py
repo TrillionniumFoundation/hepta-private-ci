@@ -20,6 +20,7 @@ from toolchain_identity import compiler_identity
 from native_archive_admission import admit as admit_archive, link_fields as archive_link_fields
 from native_producer_admission import admit as admit_source_producer, compilation as source_compilation, native_mode
 from native_link_receipt_admission import admit as admit_link_receipt
+from native_fd_link_receipt_admission import admit as admit_fd_link_receipt
 
 
 INVALID, SHORT, MAX = 0xFFFFFFFF, 0xFFFFFFFE, (1 << 64) - 1
@@ -211,6 +212,8 @@ def native_inputs(library, source, profile, report):
             for path, expected in admit_archive(directory, build, source.parent).items():
                 bind(path, expected)
             for path, expected in admit_link_receipt(directory, build, source.parent).items():
+                bind(path, expected)
+            for path, expected in admit_fd_link_receipt(directory, build, source.parent).items():
                 bind(path, expected)
         generations = build['bootstrap_generations']
         if [item['case'] for item in generations] != ['B1', 'B2', 'B3']:

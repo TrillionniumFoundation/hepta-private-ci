@@ -174,12 +174,12 @@ def build(root, output, compiler, source, checked, compile_stage, inspect_object
     }
 
 
-def write_receipt(output, record, report_hash):
+def write_receipt(output, record, report_hash, *, emitter=None):
     for name in record.get("platform_components", {}):
-        _write_receipt(output, record, report_hash, name)
+        _write_receipt(output, record, report_hash, name, emitter=emitter)
 
 
-def _write_receipt(output, record, report_hash, name):
+def _write_receipt(output, record, report_hash, name, *, emitter=None):
     row = record["platform_components"][name]
     abi = row["fd_link_abi"]
     values = {
@@ -197,5 +197,8 @@ def _write_receipt(output, record, report_hash, name):
     extra = archive_backend.link_fields(record, row)
     values.update(extra)
     version = record["schema"].rsplit(".", 1)[1]
+    if emitter is not None:
+        emitter.emit(output, name, version, [(key, values[key]) for key in (*FIELDS, *extra)], report_hash)
+        return
     raw = f"codex.hia.fd-static-link.{version}\n" + "".join(f"{k}={values[k]}\n" for k in (*FIELDS, *extra))
     (output / (name + ".link")).write_text(raw, encoding="ascii")

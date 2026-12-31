@@ -22,6 +22,7 @@ import native_elf_naming_backend as naming_backend
 import native_elf_shared_backend as shared_backend
 import native_source_layout_backend as layout_backend
 import native_link_receipt_backend as receipt_backend
+import native_fd_link_receipt_backend as fd_receipt_backend
 
 
 ROOT = Path(__file__).resolve().parent
@@ -258,9 +259,13 @@ def main():
                         help="explicit HIA source-package layout; requires native producer and ELF naming")
     parser.add_argument("--native-link-receipt", type=Path,
                         help="explicit HIA canonical static-link receipt emission; retains original grammar")
+    parser.add_argument("--native-fd-link-receipt", type=Path,
+                        help="explicit qualified HIA FD receipt selection; pending selectors are refused")
     args = parser.parse_args()
     if args.seed_only and args.native_link_receipt:
         parser.error("native link receipts require the actual native B1/B2/B3 build")
+    if args.seed_only and args.native_fd_link_receipt:
+        parser.error("native FD link receipts require the actual native B1/B2/B3 build")
     if args.native_source_layout and (not args.native_source_producer or not args.native_elf_naming):
         parser.error("native source layout requires explicit native source producer and ELF naming")
     if args.seed_only and (args.native_archive or args.native_elf_naming or args.native_elf_shared):
@@ -268,6 +273,11 @@ def main():
     lock_path = ROOT / "toolchain.json"
     lock_bytes = lock_path.read_bytes()
     lock = json.loads(lock_bytes)
+    if args.native_fd_link_receipt:
+        try:
+            fd_receipt_backend.check_selection(ROOT, args.native_fd_link_receipt, lock)
+        except (OSError, TypeError, ValueError) as error:
+            parser.error(str(error))
     try:
         memory_profiles = admitted_memory_profiles(lock, seed_only=args.seed_only)
     except ValueError as error:
@@ -278,6 +288,8 @@ def main():
     helper_bytes = helper_path.read_bytes()
     receipt_helper_path = ROOT / "cargo_native_link_receipt.rs"
     receipt_helper_bytes = receipt_helper_path.read_bytes()
+    fd_receipt_helper_path = ROOT / "cargo_native_fd_link_receipt.rs"
+    fd_receipt_helper_bytes = fd_receipt_helper_path.read_bytes()
     producer_helper_path = ROOT / "cargo_native_producer.rs"
     producer_helper_bytes = producer_helper_path.read_bytes()
     producer_batches_helper_path = ROOT / "cargo_native_source_batches.rs"
@@ -324,6 +336,7 @@ def main():
         "build_driver_sha256": hashlib.sha256(driver_bytes).hexdigest(),
         "cargo_helper_sha256": hashlib.sha256(helper_bytes).hexdigest(),
         "receipt_cargo_helper_sha256": hashlib.sha256(receipt_helper_bytes).hexdigest(),
+        "fd_receipt_cargo_helper_sha256": hashlib.sha256(fd_receipt_helper_bytes).hexdigest(),
         "producer_cargo_helper_sha256": hashlib.sha256(producer_helper_bytes).hexdigest(),
         "producer_native_batches_cargo_helper_sha256": hashlib.sha256(producer_batches_helper_bytes).hexdigest(),
         "archive_driver_sha256": hashlib.sha256(archive_inputs[archive_driver]).hexdigest(),
@@ -372,6 +385,7 @@ def main():
             record["compiler_qualification_scope"] = "three generation rebuild; component differential tests separate"
         source_inputs = dict(platform_inputs)
         source_inputs[receipt_helper_path] = receipt_helper_bytes
+        source_inputs[fd_receipt_helper_path] = fd_receipt_helper_bytes
         source_inputs[producer_helper_path] = producer_helper_bytes
         source_inputs[producer_batches_helper_path] = producer_batches_helper_bytes
         source_inputs.update(archive_inputs)
@@ -408,6 +422,12 @@ def main():
         if receipt_engine is not None:
             source_inputs.update(receipt_engine.inputs)
             record["link_receipt_backend"] = receipt_backend.MODE
+        fd_receipt_engine = fd_receipt_backend.NativeFdLinkReceipt(
+            ROOT, args.native_fd_link_receipt, hepta, lock, assemble_program,
+            selfhost_object_source, entry_profile, invoke, text_section) if args.native_fd_link_receipt else None
+        if fd_receipt_engine is not None:
+            source_inputs.update(fd_receipt_engine.inputs)
+            record["fd_link_receipt_backend"] = fd_receipt_backend.MODE
         component_compile = compile_stage
         if args.native_source_producer:
             import native_source_producer as producer
@@ -433,6 +453,8 @@ def main():
                 prepared[layout_backend.AUXILIARY] = layout_engine.prepared
             if receipt_engine is not None:
                 prepared[receipt_backend.AUXILIARY] = receipt_engine.prepared
+            if fd_receipt_engine is not None:
+                prepared[fd_receipt_backend.AUXILIARY] = fd_receipt_engine.prepared
             component_compile, receipt_sha, producer_inputs = producer.compile_components(
                 args.native_source_producer, compiler, prepared, output,
                 text_builder=naming_engine.remainders if naming_engine is not None else None,
@@ -463,6 +485,11 @@ def main():
                                  record["build_mode"], record.get("native_producer_receipt_sha256"))
             record.update(receipt_engine.record_fields())
             source_inputs.update(receipt_engine.inputs)
+        if fd_receipt_engine is not None:
+            fd_receipt_engine.build(output, compiler, component_compile, inspect_selfhost_object,
+                                     record["build_mode"], record.get("native_producer_receipt_sha256"))
+            record.update(fd_receipt_engine.record_fields())
+            source_inputs.update(fd_receipt_engine.inputs)
         for name in lock["modules"]:
             source_path = ROOT / f"{name}.hepta"
             source = source_path.read_bytes()
@@ -624,7 +651,9 @@ def main():
         try:
             for name, row in record["modules"].items():
                 write_link_receipt(output, name, row, record, report_hash, emitter=receipt_engine)
-            fd_build.write_receipt(output, record, report_hash)
+            fd_build.write_receipt(output, record, report_hash, emitter=fd_receipt_engine)
+            if fd_receipt_engine is not None:
+                fd_receipt_engine.finish(lock.get("platform_components", []), report_hash)
             if receipt_engine is not None:
                 receipt_engine.finish(lock["modules"], report_hash)
                 if (lock_path.read_bytes() != lock_bytes or driver_path.read_bytes() != driver_bytes
@@ -636,9 +665,11 @@ def main():
             raise
         finally:
             errors = []
-            if receipt_engine is not None:
+            if receipt_engine is not None or fd_receipt_engine is not None:
                 captured = {lock_path: lock_bytes, driver_path: driver_bytes, helper_path: helper_bytes,
-                            **source_inputs, **receipt_engine.inputs}
+                            **source_inputs,
+                            **(receipt_engine.inputs if receipt_engine is not None else {}),
+                            **(fd_receipt_engine.inputs if fd_receipt_engine is not None else {})}
                 for path, raw in captured.items():
                     try:
                         if path.read_bytes() != raw:

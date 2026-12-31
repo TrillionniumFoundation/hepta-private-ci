@@ -58,9 +58,10 @@ def identity(repo, data, source):
 
 def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=False,
          native_source_preparation=False, native_elf_shared=False, complete_consumers=False,
-         native_source_layout=False, native_link_receipt=False):
+         native_source_layout=False, native_link_receipt=False, native_fd_link_receipt=False):
     """Generate every applicable stage from current consumers and their existing policies."""
     require(type(native_link_receipt) is bool, "link receipt selection must be explicit")
+    require(type(native_fd_link_receipt) is bool, "FD receipt selection must be explicit")
     require(type(native_elf_naming) is bool, "ELF naming selection must be explicit")
     require(type(native_elf_shared) is bool, "ELF shared selection must be explicit")
     require(type(native_source_preparation) is bool, "source preparation selection must be explicit")
@@ -99,6 +100,8 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
         reports["native-source-layout-abi"] = "native_calls"
     if native_link_receipt:
         reports["native-link-receipt-abi"] = "native_calls"
+    if native_fd_link_receipt:
+        reports["native-fd-link-receipt-abi"] = "native_calls"
     if "fd_transfer" in data["platform_components"]:
         reports["fd-build-receipt"] = "checks"
     if "fd_sync" in data["platform_components"]:
@@ -232,6 +235,7 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
             "native_source_preparation": native_source_preparation,
             "native_elf_shared": native_elf_shared, "native_source_layout": native_source_layout,
             "native_link_receipt": native_link_receipt,
+            "native_fd_link_receipt": native_fd_link_receipt,
             "owner_packages": packages,
             "complete_consumer_gate_enabled": complete_consumers,
             "sqlite_durable_session_v6": v6,
@@ -513,9 +517,47 @@ def admit_link_receipt(repo, root, summary, selected):
             "matrix canonical receipt ABI evidence is incomplete or belongs to another build")
 
 
+def admit_fd_link_receipt(repo, root, summary, selected):
+    """Re-admit the selected native emitter and its exact ABI case inventory."""
+    require(type(selected) is bool, "explicit matrix link receipt selection required")
+    build_path = root / "native/build.json"
+    build = json.loads(build_path.read_bytes())
+    if not selected:
+        require("native_fd_link_receipt_selection" not in summary, "unselected matrix claims native receipts")
+        require(not any(key.startswith("fd_link_receipt_") for key in build),
+                "unselected build claims native link receipts")
+        return
+    from native_source_preparation import official
+    admission = official(repo / "hia/tests", "native_fd_link_receipt_admission")
+    require(admission.selected(build) is True, "matrix/build link receipt choice differs")
+    selection = summary.get("native_fd_link_receipt_selection", {})
+    canonical = repo / "hia/native_fd_link_receipt.selection.json"
+    require(set(selection) == {"path", "sha256"} and type(selection["path"]) is str
+            and Path(selection["path"]).is_absolute() and selection["sha256"] == digest(canonical),
+            "matrix link receipt selection differs from canonical bytes")
+    admission.admit(root / "native", build, repo / "hia")
+    gate = official(repo / "hia/tests", "test_native_fd_link_receipt_abi")
+    value = json.loads((root / "reports/native-fd-link-receipt-abi.json").read_bytes())
+    require(value.get("schema") == "codex.hia.native-fd-link-receipt-abi.v1"
+            and value.get("passed") is True and value.get("skipped") == 0
+            and value.get("inputs_unchanged") is True and value.get("original_limits_preserved") is True
+            and value.get("whole_native_delivery_qualified") is False
+            and value.get("build_report_sha256") == digest(build_path)
+            and value.get("selection_sha256") == digest(canonical)
+            and value.get("source_sha256") == digest(repo / "hia/tests/test_native_fd_link_receipt_abi.py")
+            and value.get("case_ids") == gate.case_ids(build)
+            and value.get("native_calls") == len(gate.case_ids(build))
+            and value.get("original_receipts") == len(build["toolchain"]["platform_components"])
+            and value.get("original_writer_profile_versions") == 12
+            and value.get("writer_profile_versions_are_format_fixtures") is True
+            and value.get("original_writer_sha256") == digest(repo / "hia/tests/fixtures/native_fd_link_receipt/fd_build_218.py")
+            and value.get("observer_budget_refusals") == 2,
+            "matrix canonical receipt ABI evidence is incomplete or belongs to another build")
+
+
 def _admit_reports(repo, paths, revision, job_result, native_archive=False, native_elf_naming=False,
                native_source_producer=False, hepta_root=None, native_elf_shared=False,
-               complete_consumers=False, native_source_layout=False, native_link_receipt=False, *,
+               complete_consumers=False, native_source_layout=False, native_link_receipt=False, native_fd_link_receipt=False, *,
                    expected_modes=MODES, compiler_prepared=True):
     import validate
     require(job_result == "success", "one or more matrix jobs did not succeed")
@@ -545,11 +587,12 @@ def _admit_reports(repo, paths, revision, job_result, native_archive=False, nati
         expected = plan(data, mode, compiler_prepared, native_archive, native_elf_naming,
                         native_source_preparation=native_source_producer, native_elf_shared=native_elf_shared,
                         complete_consumers=complete_consumers, native_source_layout=native_source_layout,
-                        native_link_receipt=native_link_receipt)
+                        native_link_receipt=native_link_receipt, native_fd_link_receipt=native_fd_link_receipt)
         admitted = coverage(summary, expected)
         admitted_modes[mode] = admitted
         admit_source_layout(repo, path.parent, summary, native_source_layout)
         admit_link_receipt(repo, path.parent, summary, native_link_receipt)
+        admit_fd_link_receipt(repo, path.parent, summary, native_fd_link_receipt)
         if native_archive:
             selection = summary.get("native_archive_selection", {})
             require(set(selection) == {"path", "sha256"} and isinstance(selection["path"], str) and
@@ -650,18 +693,19 @@ def _admit_reports(repo, paths, revision, job_result, native_archive=False, nati
             "native_source_identity": producer_identity,
             "native_elf_shared": native_elf_shared, "native_source_layout": native_source_layout,
             "native_link_receipt": native_link_receipt,
+            "native_fd_link_receipt": native_fd_link_receipt,
             "whole_product_qualified": False}, admitted_modes
 
 
 def admit_pair(repo, paths, revision, job_result, native_archive=False, native_elf_naming=False,
                native_source_producer=False, hepta_root=None, native_elf_shared=False,
-               complete_consumers=False, native_source_layout=False, native_link_receipt=False):
+               complete_consumers=False, native_source_layout=False, native_link_receipt=False, native_fd_link_receipt=False):
     require(job_result == "success", "one or more matrix jobs did not succeed")
     require(len(paths) == 2, "exactly two matrix summaries are required")
     result, _ = _admit_reports(
         repo, paths, revision, job_result, native_archive, native_elf_naming,
         native_source_producer, hepta_root, native_elf_shared, complete_consumers,
-        native_source_layout, native_link_receipt)
+        native_source_layout, native_link_receipt, native_fd_link_receipt)
     return {"schema": "codex.hia.consumer-matrix.v1", **result}
 
 
@@ -674,7 +718,7 @@ def admit_package_report(repo, path, hepta_root=None):
             "unsuccessful or overclaimed validation summary")
     selected = summary.get("plan", {})
     options = ("compiler_prepared", "native_archive", "native_elf_naming",
-               "native_source_preparation", "native_elf_shared", "native_source_layout", "native_link_receipt")
+               "native_source_preparation", "native_elf_shared", "native_source_layout", "native_link_receipt", "native_fd_link_receipt")
     require(all(type(selected.get(key)) is bool for key in options) and
             selected.get("complete_consumer_gate_enabled") is True,
             "packaging requires the complete current consumer qualification")
@@ -686,6 +730,7 @@ def admit_package_report(repo, path, hepta_root=None):
         repo, [path], source["revision"], "success", selected["native_archive"],
         selected["native_elf_naming"], selected["native_source_preparation"], hepta_root,
         selected["native_elf_shared"], True, selected["native_source_layout"], selected["native_link_receipt"],
+        selected["native_fd_link_receipt"],
         expected_modes=(mode,), compiler_prepared=selected["compiler_prepared"])
     return admitted[mode]
 
@@ -721,6 +766,7 @@ def main():
     parser.add_argument("--native-source-producer", action="store_true")
     parser.add_argument("--native-source-layout", action="store_true")
     parser.add_argument("--native-link-receipt", action="store_true")
+    parser.add_argument("--native-fd-link-receipt", action="store_true")
     parser.add_argument("--hepta-root", type=Path)
     parser.add_argument("--native-archive", action="store_true")
     parser.add_argument("--native-elf-naming", action="store_true")
@@ -733,7 +779,8 @@ def main():
                                args.hepta_root.resolve(strict=True) if args.hepta_root else None,
                                native_elf_shared=args.native_elf_shared, complete_consumers=True,
                                native_source_layout=args.native_source_layout,
-                               native_link_receipt=args.native_link_receipt), indent=2))
+                               native_link_receipt=args.native_link_receipt,
+                               native_fd_link_receipt=args.native_fd_link_receipt), indent=2))
 
 
 if __name__ == "__main__":
