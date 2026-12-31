@@ -1,0 +1,230 @@
+{
+  "tools/hcsn/task_edit_20261230_r2/qualify.py": [
+    {
+      "line": 28,
+      "text": "def fingerprint():"
+    },
+    {
+      "line": 43,
+      "text": "def write_json(path, value):"
+    },
+    {
+      "line": 50,
+      "text": "def collect(split, cells, stream, *, fields=None, selection=None, directory=None):"
+    },
+    {
+      "line": 70,
+      "text": "if fields is not None:"
+    },
+    {
+      "line": 120,
+      "text": "def cold_run(directory, output_path):"
+    },
+    {
+      "line": 123,
+      "text": "raw = (directory / \"FIELDS.npz\").read_bytes()"
+    },
+    {
+      "line": 139,
+      "text": "def main_run(output_directory, protocol_commit):"
+    },
+    {
+      "line": 156,
+      "text": "def event(kind, **values):"
+    },
+    {
+      "line": 162,
+      "text": "train, _, train_calls, _ = collect(\"train\", cells, stream)"
+    },
+    {
+      "line": 164,
+      "text": "calibration, _, calibration_calls, _ = collect(\"calibration\", cells, stream)"
+    },
+    {
+      "line": 177,
+      "text": "with (directory / \"FIELDS.npz\").open(\"xb\") as handle:"
+    },
+    {
+      "line": 185,
+      "text": "fields = model.loads_fields((directory / \"FIELDS.npz\").read_bytes(), frozen[\"binding\"])"
+    },
+    {
+      "line": 186,
+      "text": "event(\"selection_frozen\", selection_sha256=selection_sha256,"
+    },
+    {
+      "line": 190,
+      "text": "heldout, grouped, heldout_calls, expected_cold = collect("
+    },
+    {
+      "line": 236,
+      "text": "started_at_utc=started_at, runtime_seconds=time.monotonic() - started,"
+    },
+    {
+      "line": 248,
+      "text": "source_bytes_unchanged=checks[\"source_bytes_unchanged\"], runtime_seconds=result[\"runtime_seconds\"])"
+    },
+    {
+      "line": 251,
+      "text": "runtime_seconds=result[\"runtime_seconds\"]), indent=2), flush=True)"
+    }
+  ],
+  "tools/hcsn/task_edit_20261230_r2/model.py": [
+    {
+      "line": 21,
+      "text": "def features(state_differences):"
+    },
+    {
+      "line": 25,
+      "text": "if u.shape[-1:] != (4,) or not np.isfinite(u).all() or np.max(abs(u), initial=0.) > 1 + 2e-12:"
+    },
+    {
+      "line": 31,
+      "text": "def primitive(states):"
+    },
+    {
+      "line": 40,
+      "text": "def state_record(state):"
+    },
+    {
+      "line": 49,
+      "text": "def __init__(self, cells):"
+    },
+    {
+      "line": 67,
+      "text": "def observe(self, inputs):"
+    },
+    {
+      "line": 86,
+      "text": "def terminal(self, *, ablate=False):"
+    },
+    {
+      "line": 105,
+      "text": "last=self.last, majority=self.total, uniform=0.)"
+    },
+    {
+      "line": 125,
+      "text": "def prior(self, representation):"
+    },
+    {
+      "line": 150,
+      "text": "def frozen_field(value):"
+    },
+    {
+      "line": 160,
+      "text": "def score(field, design):"
+    },
+    {
+      "line": 165,
+      "text": "def dumps_fields(fields, binding):"
+    },
+    {
+      "line": 174,
+      "text": "def loads_fields(raw, binding):"
+    },
+    {
+      "line": 182,
+      "text": "def field_hash(field):"
+    }
+  ],
+  "tools/hcsn/task_edit_20261230_r2/editing.py": [
+    {
+      "line": 19,
+      "text": "def fit_candidates(design, labels, kinds, row_ids, prior, representation):"
+    },
+    {
+      "line": 81,
+      "text": "def select_candidate(fields, calibration, prior_scores):"
+    },
+    {
+      "line": 112,
+      "text": "def exact_stored_rank_witness(matrix):"
+    },
+    {
+      "line": 149,
+      "text": "def retention_geometry(design, kinds):"
+    },
+    {
+      "line": 164,
+      "text": "def canonical_json(value):"
+    }
+  ],
+  "tools/hcsn/task_margin_edit_20261230_r3/development.py": [
+    {
+      "line": 24,
+      "text": "def main(archive_path, output_directory):"
+    },
+    {
+      "line": 33,
+      "text": "field_bytes = archive.read(\"results/FIELDS.npz\")"
+    },
+    {
+      "line": 61,
+      "text": "data_members_decoded=[\"results/TRAIN_EPISODES.jsonl.gz\",\"results/FIELDS.npz\"],"
+    },
+    {
+      "line": 66,
+      "text": "core_forward_calls=0, actual_lp_calls=sum(v[\"actual_lp_calls\"] for v in fitted.values()),"
+    },
+    {
+      "line": 67,
+      "text": "fitted=fitted, runtime_seconds=time.perf_counter()-started,"
+    },
+    {
+      "line": 69,
+      "text": "with (output/\"FIELDS.npz\").open(\"xb\") as handle:"
+    },
+    {
+      "line": 71,
+      "text": "result[\"field_archive_sha256\"] = hashlib.sha256((output/\"FIELDS.npz\").read_bytes()).hexdigest()"
+    }
+  ],
+  "tools/hcsn/task_margin_edit_20261230_r3/lp.py": [
+    {
+      "line": 11,
+      "text": "CANDIDATES = ((\"p0\", 0.), (\"p5\", .05), (\"p25\", .25), (\"p100\", 1.))"
+    },
+    {
+      "line": 22,
+      "text": "def build_problem(x, labels, edit, beta0, old_scores, gamma):"
+    },
+    {
+      "line": 55,
+      "text": "def fit_candidates(design, labels, kinds, prior):"
+    },
+    {
+      "line": 66,
+      "text": "or np.max(abs(h), initial=0.) > 1 + 2e-12"
+    },
+    {
+      "line": 91,
+      "text": "info.update(solver_seconds=time.perf_counter() - solving,"
+    },
+    {
+      "line": 151,
+      "text": "requested_lp_calls=len(CANDIDATES), actual_lp_calls=len(diagnostics),"
+    }
+  ],
+  "tools/hcsn/task_margin_edit_20261230_r3/guard.py": [
+    {
+      "line": 8,
+      "text": "def outward(value, direction):"
+    },
+    {
+      "line": 16,
+      "text": "def score(field, design):"
+    },
+    {
+      "line": 21,
+      "text": "def materialize(beta, rms):"
+    },
+    {
+      "line": 38,
+      "text": "def certify(field, prior, design, signs, required, rms, budget):"
+    },
+    {
+      "line": 60,
+      "text": "or np.any(scale <= 0) or np.max(abs(h), initial=0.) > 1 + 2e-12):"
+    }
+  ]
+}
