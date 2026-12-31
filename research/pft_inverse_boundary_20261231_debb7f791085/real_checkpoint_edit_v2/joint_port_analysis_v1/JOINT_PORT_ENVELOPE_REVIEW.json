@@ -1,0 +1,130 @@
+{
+  "schema": "pft.independent-joint-port-envelope-review.v1",
+  "status": "SCOPED_REVIEW_PASSED",
+  "theorem_checks": {
+    "alpha_beta_cross_term": true,
+    "taylor_infinity_norm_remainder": true,
+    "box_ball_real_candidate_completeness": true,
+    "physical_budget_conjunction": true,
+    "no_full_model_impossibility_inference": true
+  },
+  "scalar_helper_specific_cases": [
+    {
+      "case": "circle_support",
+      "passed": true,
+      "value": 5.0,
+      "point": [
+        0.6,
+        0.8
+      ]
+    },
+    {
+      "case": "box_corner",
+      "passed": true,
+      "value": 2.5,
+      "point": [
+        0.3,
+        0.4
+      ]
+    },
+    {
+      "case": "capped_circle_edge",
+      "passed": true,
+      "value": 1.8660254037844386,
+      "point": [
+        0.5,
+        0.8660254037844386
+      ]
+    },
+    {
+      "case": "zero_objective",
+      "passed": true,
+      "value": 0.0,
+      "point": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "case": "finite_hypot_overflow",
+      "passed": true,
+      "value": 2.4041630560342604,
+      "point": [
+        7.071067811865473e-309,
+        7.071067811865473e-309
+      ],
+      "prior_counterexample_now_exceeded": true
+    },
+    {
+      "case": "squared_radius_underflow",
+      "passed": true,
+      "value": 1.8660254037844386e-200,
+      "point": [
+        5e-201,
+        8.660254037844386e-201
+      ],
+      "prior_counterexample_now_exceeded": true
+    }
+  ],
+  "scalar_helper_global_floating_correctness_proved": false,
+  "analytic_constants": {
+    "method": "GELU extrema; Machin/alternating rational upper and lower bounds",
+    "pi_lower": "281476/89625",
+    "sqrt_pi_lower": "443/250",
+    "gelu_first_derivative_upper": "54078097/47891844",
+    "gelu_first_derivative_upper_approximation": 1.129171326123922,
+    "strictly_below_113_over_100": true,
+    "second_derivative_strictly_below_4_over_5": true
+  },
+  "exact_certificate_review": {
+    "configured_parent": {
+      "pair_index_and_training_label_verified": true,
+      "all_integer_rational_terms_match": true,
+      "strict_positive_gap_independently_verified": true,
+      "required_approximation": 3.441580020656586,
+      "upper_approximation": 0.09938729514921588,
+      "gap_approximation": 3.34219272550737,
+      "radius_enclosure_verified": true
+    },
+    "latest_retained": {
+      "pair_index_and_training_label_verified": true,
+      "all_integer_rational_terms_match": true,
+      "strict_positive_gap_independently_verified": true,
+      "required_approximation": 3.4288887612724306,
+      "upper_approximation": 0.09962222771536336,
+      "gap_approximation": 3.329266533557067,
+      "radius_enclosure_verified": true
+    }
+  },
+  "saved_numerical_summary_review": {
+    "joint_port_analysis_v1": {
+      "saved_summary_counts_agree_with_saved_pairs": true,
+      "model_or_pair_function_rerun": false,
+      "report_sha256": "0ff51ecbcae6d121dc15a44c4cd1da07d197ea3ebc649f30883870506640ab5f"
+    },
+    "joint_port_analysis_v1_stable": {
+      "saved_summary_counts_agree_with_saved_pairs": true,
+      "model_or_pair_function_rerun": false,
+      "report_sha256": "552120b2daf81c48416de80b1cdfb5dd598376c2b6dbdd4e16d8a39505fba195"
+    }
+  },
+  "exact_evidence_sha256": "bd8a866059ed2fd733d2d9f3e3d116dc7263518a8532e29732cbf7b6c4427e48",
+  "source_sha256": {
+    "joint_port_envelope.py": "4e15ff0b63bb7b6aa828ec30e7f1e0742642f742fe3e6f731777d517b9bd95ae",
+    "exact_joint_obstruction.py": "215a50a8d4ffa18e82b1c7e2da762905a0c9668d43e41c005c9599c108603508",
+    "JOINT_PORT_ENVELOPE_ZH.md": "e775e0a671774570197ec08e6c82658afa4eb57e3cf202b607b3ccb7f955d0f9",
+    "review_joint_port_envelope.py": "6de3578fbdf6778fc71efa449ed8012b309c1089f6d2dd93e0f35549e8bdaa0e"
+  },
+  "scope": "anchored real GELU four-row/last-row suffix; only two selected pairs have independently checked integer certificates",
+  "exact_row_definition": "stored base plus stored rank-one B times A interpreted as exact rationals; not the rounded FP32 merged row",
+  "reference_budget_definition": "stored FP64 parent squared-norm inventory and binary-float profile coefficients interpreted exactly, then enlarged rational radii",
+  "full_fp32_program_excluded": false,
+  "real_model_loads": 0,
+  "real_model_forwards": 0,
+  "development_labels_read": false,
+  "physical_multinode_executed": false,
+  "torch_imported": false,
+  "wall_seconds": 0.24347498000133783,
+  "cpu_seconds": 0.24344526700000008,
+  "timing_scope": "six specified scalar checks, analytic rational constant checks, artifact hashing, two exact certificates and saved-summary consistency; excludes imports"
+}

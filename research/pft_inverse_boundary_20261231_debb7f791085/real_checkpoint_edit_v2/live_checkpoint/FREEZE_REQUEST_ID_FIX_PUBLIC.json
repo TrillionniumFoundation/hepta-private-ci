@@ -1,0 +1,59 @@
+{
+  "schema": "pft.freeze-request-id-fix-public.v1",
+  "problem": "Fixed owning_task differed from the actual normal runtime request_id.",
+  "fix": "Required --request-id, existing v24 SAFE_ID validation, owning_task bound directly to that request ID.",
+  "runtime_SAFE_ID": "[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\\Z",
+  "helper": {
+    "bytes": 25946,
+    "sha256": "8bb3849ae655d66e41772f0376cbfd4d04ba5b086f7a518aaf8c36d408ce5487"
+  },
+  "original_frozen_directory_preserved": true,
+  "original_files_unchanged": 8,
+  "four_inputs_and_cloud_source_byte_identical": true,
+  "unchanged": [
+    {
+      "name": "cloud_source.py",
+      "bytes": 64059,
+      "sha256": "d165f1a5a7cfe1ec21893f5f5a7dfcc19732f2b71436ef5c3e74bf579d8289f7"
+    },
+    {
+      "name": "private_inputs/configured_parent.features.private.npz",
+      "bytes": 2209173,
+      "sha256": "71a79fd8f8c56c5127c59f29964d8c4275e49453319a107669e860e32fc859a2"
+    },
+    {
+      "name": "private_inputs/latest_retained.features.private.npz",
+      "bytes": 2209187,
+      "sha256": "a0a8155f6782415d4b25e9e5ebb84b360d63600be843330af080897a46c17080"
+    },
+    {
+      "name": "private_inputs/head_weights.private.npz",
+      "bytes": 506815,
+      "sha256": "b953dcddc847f4d3e8ac6f8e78e02ce6b9cd91c46a3b7498324a83369c808a73"
+    },
+    {
+      "name": "private_inputs/experiment_protocol.json",
+      "bytes": 3342,
+      "sha256": "7f8e9cc3c615cf63086088a2b1a9fc9b780e6fc0e64c94757fc703d931c7d567"
+    }
+  ],
+  "manifest_changed_keys": [
+    "owning_task"
+  ],
+  "source_manifest_changed_keys": [
+    "builder_sha256"
+  ],
+  "manifest_identity": {
+    "bytes": 1160,
+    "sha256": "10619d528249d151a781c215a7ba5d5a95babbedc77a6f235fbaa2f3e690fb2d"
+  },
+  "normal_create_only_upload_and_version_pinned_readback_verified": true,
+  "remote_mode_octal": "0600",
+  "input_total_bytes": 4928517,
+  "stored_transport_bytes": 4930349,
+  "new_model_loads": 0,
+  "new_encoder_forwards": 0,
+  "new_solver_runs": 0,
+  "cloud_scientific_success_claimed": false,
+  "private_manifests_and_transfer_receipts_public": false
+}

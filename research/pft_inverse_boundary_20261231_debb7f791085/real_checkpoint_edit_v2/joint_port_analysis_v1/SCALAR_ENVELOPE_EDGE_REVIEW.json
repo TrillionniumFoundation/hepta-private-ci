@@ -1,0 +1,94 @@
+{
+  "scope": "scalar helper review only; actual feature coefficients not affected by these extreme-scale counterexamples",
+  "source_sha256": "432ead6fba9038864103f4d0f697a1bb5a3e609d32f27fea6253f63ee8a841f9",
+  "ordinary_scale_cases": [
+    {
+      "case": "circle_support",
+      "value": 5.0,
+      "expected": 5.0,
+      "point": [
+        0.6,
+        0.8
+      ],
+      "passed": true
+    },
+    {
+      "case": "box_corner",
+      "value": 2.5,
+      "expected": 2.5,
+      "point": [
+        0.3,
+        0.4
+      ],
+      "passed": true
+    },
+    {
+      "case": "capped_circle_edge",
+      "value": 1.8660254037844386,
+      "expected": 1.8660254037844386,
+      "point": [
+        0.5,
+        0.8660254037844386
+      ],
+      "passed": true
+    },
+    {
+      "case": "zero_objective",
+      "value": 0.0,
+      "expected": 0.0,
+      "point": [
+        0.5,
+        0.0
+      ],
+      "passed": true
+    }
+  ],
+  "extreme_scale_counterexamples": [
+    {
+      "case": "finite_hypot_overflow",
+      "arguments": [
+        1.7e+308,
+        1.7e+308,
+        1e-308,
+        1e-308,
+        1e-308
+      ],
+      "returned_value": 1.6999999999999997,
+      "returned_point": [
+        1e-308,
+        0.0
+      ],
+      "feasible_witness": [
+        7e-309,
+        7e-309
+      ],
+      "witness_value": 2.3799999999999994,
+      "witness_feasible_checked_by_fractions": true,
+      "witness_strictly_exceeds_returned_value": true
+    },
+    {
+      "case": "squared_radius_underflow",
+      "arguments": [
+        2.0,
+        1.0,
+        5e-201,
+        1e-200,
+        1e-200
+      ],
+      "returned_value": 1e-200,
+      "returned_point": [
+        5e-201,
+        0.0
+      ],
+      "feasible_witness": [
+        5e-201,
+        8e-201
+      ],
+      "witness_value": 1.8e-200,
+      "witness_feasible_checked_by_fractions": true,
+      "witness_strictly_exceeds_returned_value": true
+    }
+  ],
+  "model_loads": 0,
+  "model_forwards": 0
+}

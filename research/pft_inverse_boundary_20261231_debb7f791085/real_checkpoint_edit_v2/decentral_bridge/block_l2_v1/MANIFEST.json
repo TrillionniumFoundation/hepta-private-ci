@@ -1,0 +1,68 @@
+{
+  "schema": "pft.decentral.protected-l2-block-composition.manifest.v1",
+  "scope": "source composition and one q40 coupled-prior integration check; physical worker execution zero",
+  "files": [
+    {
+      "path": "protected_reduction.py",
+      "bytes": 6658,
+      "sha256": "fcea638c255abfbe087866d3e9fc84de861f40322110743070005aa9d51a8459",
+      "lines": 139
+    },
+    {
+      "path": "typed_block_composition.py",
+      "bytes": 16348,
+      "sha256": "2a593a2e71525bcf02ea48713f7dad64adaa943636f552f4da1bbd4c430b0e5e",
+      "lines": 293
+    },
+    {
+      "path": "check_coupled_q40.py",
+      "bytes": 9345,
+      "sha256": "268829138d2032120623f1072ac7eb21856becb8b56c5c590d99285f3a490b32",
+      "lines": 143
+    },
+    {
+      "path": "THEORY_AND_PROTOCOL_ZH.md",
+      "bytes": 15182,
+      "sha256": "2591618e9e2e9fa97ded4cbf613567de126e82f8a74540d3e2f42a0a80f009be",
+      "lines": 189
+    },
+    {
+      "path": "Q40_QUALIFICATION.json",
+      "bytes": 3452,
+      "sha256": "5f7f994dad1abd4a778081f4bb32c4fd37a9221b35b516461f201ef6364e1c8d",
+      "lines": 95
+    },
+    {
+      "path": "Q40_EXECUTION_TRACE.json",
+      "bytes": 81495,
+      "sha256": "38da7771f10da0a7d789e5b66b7a3d3add525b3cd8d1de94492a515c7573df42",
+      "lines": 2114
+    },
+    {
+      "path": "COST_ARITHMETIC.json",
+      "bytes": 2202,
+      "sha256": "779eaf8ee658f2a019da4a551ed6b030ba8dfc380a198db832973ee71e3a057e",
+      "lines": 73
+    },
+    {
+      "path": "SOURCE_REUSE_AUDIT.json",
+      "bytes": 10789,
+      "sha256": "acf56c17641ca886e83bebfcca1cb691a4056f22193b290f96e90d975ce05ec3",
+      "lines": 207
+    }
+  ],
+  "reused_source_sha256": {
+    "decentral_bridge/block_l2_v1/protected_reduction.py": "fcea638c255abfbe087866d3e9fc84de861f40322110743070005aa9d51a8459",
+    "decentral_bridge/block_l2_v1/typed_block_composition.py": "2a593a2e71525bcf02ea48713f7dad64adaa943636f552f4da1bbd4c430b0e5e",
+    "decentral_bridge/block_l2_v1/check_coupled_q40.py": "268829138d2032120623f1072ac7eb21856becb8b56c5c590d99285f3a490b32",
+    "decentral_bridge/row_to_typed_data.py": "2f5b96e0284887e31d8a9dc92719a569ed9d48eef98bd49a25fdbfafa46cc0dc",
+    "protected_solver/independent_checks.py": "fb2c80172a061c16d786d12af36a0c16b1a12360a782cac699ac700f7690753a"
+  },
+  "fixed_typed_reference_commit": "106f04cda6185c92454917a3e6a61fea93d6d2e4",
+  "physical_model_calls": 0,
+  "physical_workers_executed": 0,
+  "HIA_binding_completed": false,
+  "current_validation": "Q40_QUALIFICATION.json",
+  "qualification_scope": "one q40 construction with cross-block, duplicate-prior, missing-pair and foreign-parent controls; no full prior suite rerun",
+  "source_files_unchanged_after_successful_validation": true
+}

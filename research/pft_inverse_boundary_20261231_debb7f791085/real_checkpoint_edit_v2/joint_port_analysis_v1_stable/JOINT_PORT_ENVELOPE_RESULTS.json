@@ -1,0 +1,68 @@
+{
+  "schema": "pft.actual-feature-joint-port-envelope.v1",
+  "status": "NUMERICAL_EVALUATION_OF_REAL_ARITHMETIC_THEOREM",
+  "feature_extraction_identity": "3c270700a5d33253a0e73667903158cec51cea0d390ab69e3d238dc71faf356d",
+  "frozen_input_sha256": {
+    "configured_parent.features.private.npz": "71a79fd8f8c56c5127c59f29964d8c4275e49453319a107669e860e32fc859a2",
+    "latest_retained.features.private.npz": "a0a8155f6782415d4b25e9e5ebb84b360d63600be843330af080897a46c17080",
+    "head_weights.private.npz": "b953dcddc847f4d3e8ac6f8e78e02ce6b9cd91c46a3b7498324a83369c808a73"
+  },
+  "source_sha256": {
+    "joint_port_envelope.py": "4e15ff0b63bb7b6aa828ec30e7f1e0742642f742fe3e6f731777d517b9bd95ae",
+    "evaluate_joint_port_envelope.py": "351eac84c58b388dfd42fedd9d40c9aefce027b83c8b791baca094360a736786",
+    "JOINT_PORT_ENVELOPE_ZH.md": "e775e0a671774570197ec08e6c82658afa4eb57e3cf202b607b3ccb7f955d0f9"
+  },
+  "parents": {
+    "configured_parent": {
+      "construction_samples": 32,
+      "margin_pairs": 192,
+      "parent_correct_construction": 1,
+      "converted_profile_radii_for_ideal_port_analysis": {
+        "first_layer": 0.09789272920807157,
+        "final_row": 0.0020821878778443555,
+        "joint": 0.04900116063007394
+      },
+      "pairwise_numeric_envelope_exceedances": 114,
+      "construction_samples_with_exceedance": 31,
+      "largest_required_minus_numeric_envelope": 3.353522629628527,
+      "largest_gap_required_increase": 3.441580020656586,
+      "largest_gap_envelope": 0.08805739102805903,
+      "maximum_numeric_envelope": 0.08805739102805903,
+      "local_taylor_tighter_pairs": 192,
+      "numerical_diagnostics_only": true
+    },
+    "latest_retained": {
+      "construction_samples": 32,
+      "margin_pairs": 192,
+      "parent_correct_construction": 1,
+      "converted_profile_radii_for_ideal_port_analysis": {
+        "first_layer": 0.0978927008653221,
+        "final_row": 0.002082469839451572,
+        "joint": 0.04900113762504893
+      },
+      "pairwise_numeric_envelope_exceedances": 114,
+      "construction_samples_with_exceedance": 31,
+      "largest_required_minus_numeric_envelope": 3.3406076757790726,
+      "largest_gap_required_increase": 3.4288887612724306,
+      "largest_gap_envelope": 0.0882810854933578,
+      "maximum_numeric_envelope": 0.0882810854933578,
+      "local_taylor_tighter_pairs": 192,
+      "numerical_diagnostics_only": true
+    }
+  },
+  "cost": {
+    "evaluation_wall_seconds": 0.47804704099689843,
+    "evaluation_cpu_seconds": 0.476556381,
+    "scope": "artifact verification and numeric envelope evaluation; excludes process start/imports",
+    "model_loads": 0,
+    "model_forwards": 0,
+    "optimizer_updates": 0
+  },
+  "floating_evaluation_is_outward_rounded": false,
+  "fp32_runtime_impossibility_proved": false,
+  "production_adopted": false,
+  "independent_evaluation_qualified": false,
+  "candidate_constructed": false,
+  "scope": "four first-layer rows plus final row; fixed prefix; anchored real GELU suffix",
+  "next_required_check": "independent theorem review; actual FP32 candidate replay when candidates exist"
+}

@@ -1,0 +1,152 @@
+{
+  "schema": "pft.exact-joint-real-suffix-obstruction.v1",
+  "status": "EXACT_RATIONAL_COMPARISON_COMPLETE",
+  "feature_extraction_identity": "3c270700a5d33253a0e73667903158cec51cea0d390ab69e3d238dc71faf356d",
+  "input_sha256": {
+    "configured_parent.features.private.npz": "71a79fd8f8c56c5127c59f29964d8c4275e49453319a107669e860e32fc859a2",
+    "latest_retained.features.private.npz": "a0a8155f6782415d4b25e9e5ebb84b360d63600be843330af080897a46c17080",
+    "head_weights.private.npz": "b953dcddc847f4d3e8ac6f8e78e02ce6b9cd91c46a3b7498324a83369c808a73"
+  },
+  "pair_selection_role": "select only; exact comparison independently recomputes all stored values",
+  "source_sha256": "215a50a8d4ffa18e82b1c7e2da762905a0c9668d43e41c005c9599c108603508",
+  "scope": "anchored real GELU; four first-layer rows and one final row; fixed encoder and biases",
+  "rational_gelu_lipschitz_upper": {
+    "numerator": "113",
+    "denominator": "100",
+    "approximation": 1.13
+  },
+  "norm_upper_denominator": 1099511627776,
+  "no_svd_rank_threshold_or_optimizer_used": true,
+  "independent_evaluation_qualified": false,
+  "production_adopted": false,
+  "cost": {
+    "wall_seconds": 0.38449167699945974,
+    "cpu_seconds": 0.37745074600000006,
+    "scope": "input hashing, exact comparison and report construction before serialization; excludes imports",
+    "model_loads": 0,
+    "model_forwards": 0
+  },
+  "private_full_result_sha256": "bd8a866059ed2fd733d2d9f3e3d116dc7263518a8532e29732cbf7b6c4427e48",
+  "parents": {
+    "configured_parent": {
+      "target_margin": {
+        "numerator": "5758842915511201",
+        "denominator": "576460752303423488",
+        "approximation": 0.00999
+      },
+      "required_increase": {
+        "numerator": "1983935807820127137",
+        "denominator": "576460752303423488",
+        "approximation": 3.441580020656586
+      },
+      "enlarged_exact_radii": {
+        "first_layer": {
+          "numerator": "1",
+          "denominator": "10",
+          "approximation": 0.1
+        },
+        "final_row": {
+          "numerator": "21",
+          "denominator": "10000",
+          "approximation": 0.0021
+        },
+        "joint": {
+          "numerator": "1",
+          "denominator": "20",
+          "approximation": 0.05
+        }
+      },
+      "radii_enclose_reference_real_budget": true,
+      "upper_terms": {
+        "first_layer": {
+          "numerator": "43215872125452186693454191",
+          "denominator": "2417851639229258349412352000",
+          "approximation": 0.017873665788372427
+        },
+        "final_row": {
+          "numerator": "827357055177471",
+          "denominator": "10995116277760000",
+          "approximation": 0.07524768581583621
+        },
+        "coupling": {
+          "numerator": "137789555734468701",
+          "denominator": "21990232555520000000",
+          "approximation": 0.006265943545007245
+        }
+      },
+      "exact_upper": {
+        "numerator": "150189834059433587446727821311",
+        "denominator": "1511157274518286468382720000000",
+        "approximation": 0.09938729514921588
+      },
+      "exact_positive_gap": {
+        "numerator": "5050578849992560494570552178689",
+        "denominator": "1511157274518286468382720000000",
+        "approximation": 3.34219272550737
+      },
+      "strict_inequality_verified_by_integers": true,
+      "real_suffix_target_excluded_within_declared_enlarged_budget": true,
+      "full_fp32_program_excluded": false
+    },
+    "latest_retained": {
+      "target_margin": {
+        "numerator": "5758842915511201",
+        "denominator": "576460752303423488",
+        "approximation": 0.00999
+      },
+      "required_increase": {
+        "numerator": "1976619794887859105",
+        "denominator": "576460752303423488",
+        "approximation": 3.4288887612724306
+      },
+      "enlarged_exact_radii": {
+        "first_layer": {
+          "numerator": "1",
+          "denominator": "10",
+          "approximation": 0.1
+        },
+        "final_row": {
+          "numerator": "21",
+          "denominator": "10000",
+          "approximation": 0.0021
+        },
+        "joint": {
+          "numerator": "1",
+          "denominator": "20",
+          "approximation": 0.05
+        }
+      },
+      "radii_enclose_reference_real_budget": true,
+      "upper_terms": {
+        "first_layer": {
+          "numerator": "43782375839984060958142941",
+          "denominator": "2417851639229258349412352000",
+          "approximation": 0.018107966233172446
+        },
+        "final_row": {
+          "numerator": "206841001356297",
+          "denominator": "2748779069440000",
+          "approximation": 0.07524831793718367
+        },
+        "coupling": {
+          "numerator": "137789555734468701",
+          "denominator": "21990232555520000000",
+          "approximation": 0.006265943545007245
+        }
+      },
+      "exact_upper": {
+        "numerator": "150544854115788604499381714061",
+        "denominator": "1511157274518286468382720000000",
+        "approximation": 0.09962222771536336
+      },
+      "exact_positive_gap": {
+        "numerator": "5031045340995040767711818285939",
+        "denominator": "1511157274518286468382720000000",
+        "approximation": 3.329266533557067
+      },
+      "strict_inequality_verified_by_integers": true,
+      "real_suffix_target_excluded_within_declared_enlarged_budget": true,
+      "full_fp32_program_excluded": false
+    }
+  }
+}

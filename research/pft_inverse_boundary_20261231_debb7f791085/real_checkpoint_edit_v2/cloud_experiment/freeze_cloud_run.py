@@ -28,7 +28,6 @@ INPUT_TOTAL_LIMIT = 8 * MIB
 TRANSPORT_LIMIT = 9 * MIB
 MANIFEST_LIMIT = 131072
 TERMINAL_LIMIT = 256 * 1024
-TASK = "pft-protected-scorer-debb7f791085-r2-v1"
 LICENSE = "User-Authorized-Private-and-Apache-2.0"
 TERMINAL_STATUS = "COMPLETED_FULL_BASELINE_FEATURE_EXTRACTION"
 BASE_ID = "24a87544b623b73d2a94e8e7110c7e640e1b1d88f15f234540ef252a4ed29af7"
@@ -58,6 +57,8 @@ MODULE_NAMES = (
 )
 SHA_PATTERN = re.compile(r"[0-9a-f]{64}\Z")
 FILE_PATTERN = re.compile(r"[A-Za-z0-9_.-]{1,120}\Z")
+# Existing v24 hepta_compute_base.SAFE_ID syntax; task ownership is the request ID.
+REQUEST_ID_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\Z")
 
 
 def canonical(value):
@@ -350,6 +351,9 @@ def write_private(path, raw):
 
 
 def freeze(args):
+    request_id = args.request_id
+    if not isinstance(request_id, str) or REQUEST_ID_PATTERN.fullmatch(request_id) is None:
+        raise ValueError("Request ID violates the existing runtime SAFE_ID schema")
     extraction = absolute_path(args.extraction, directory=True)
     source_root = absolute_path(args.sources, directory=True)
     solver_root = absolute_path(args.solver_sources, directory=True)
@@ -423,7 +427,7 @@ def freeze(args):
              for name, raw in artifacts.items()]
     if any(FILE_PATTERN.fullmatch(item["name"]) is None for item in files):
         raise ValueError("Private input filename violates the runtime contract")
-    private_manifest = {"schema": "hepta-private-input-manifest-v1", "owning_task": TASK,
+    private_manifest = {"schema": "hepta-private-input-manifest-v1", "owning_task": request_id,
                         "is_private": True, "license_name": LICENSE,
                         "total_bytes": total, "files": files}
     manifest_raw = canonical(private_manifest) + b"\n"
@@ -461,6 +465,7 @@ def freeze(args):
     write_private(output / "SOURCE_MANIFEST.json", canonical(source_manifest) + b"\n")
     summary = {
         "schema": "pft.private-cloud-run-freeze.v1", "status": "FROZEN_INPUTS_NOT_EXECUTED",
+        "request_id": request_id,
         "execution_performed": False, "cloud_started": False,
         "production_adopted": False, "independent_evaluation_qualified": False,
         "source": source_manifest["cloud_source"],
@@ -479,13 +484,14 @@ def freeze(args):
         "automatic_runtime_attestations": ["hepta-input-attestation.json", "hepta-process-resources.json"],
     }
     write_private(output / "FREEZE_PRIVATE_SUMMARY.json", canonical(summary) + b"\n")
-    return {key: summary[key] for key in ("status", "execution_performed", "cloud_started",
+    return {key: summary[key] for key in ("status", "request_id", "execution_performed", "cloud_started",
             "input_file_count", "input_total_bytes", "input_largest_file_bytes",
             "equivalent_stored_transport_bytes", "protocol_sha256", "private_manifest_sha256")}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--request-id", required=True, help="Exact runtime request ID; also binds private manifest owning_task")
     parser.add_argument("--extraction", required=True, help="Completed extraction directory")
     parser.add_argument("--sources", required=True, help="Directory containing runner_body/input_contract/row_obstruction")
     parser.add_argument("--solver-sources", required=True, help="Directory containing protected_row/independent_checks")

@@ -1,0 +1,64 @@
+{
+  "schema": "pft.actual-v3-independent-content-review-public.v1",
+  "status": "ACTUAL_EXTRACTION_PAYLOAD_CONTENT_VERIFIED",
+  "terminal_sha256": "3c270700a5d33253a0e73667903158cec51cea0d390ab69e3d238dc71faf356d",
+  "review_receipt_sha256": "01ca7807a31a58cdca61497dd7ad55b9549e0d263e5c36b5a35bcaa4e2bbf3dc",
+  "review_source_sha256": "df9360480952ce64f4a8844ddb12acb508a244d6ee857b024f6af9f881450d51",
+  "integrity_and_structure_checks": 491,
+  "checks_all_true": true,
+  "artifacts": [
+    {
+      "name": "configured_parent.features.private.npz",
+      "bytes": 2209173,
+      "sha256": "71a79fd8f8c56c5127c59f29964d8c4275e49453319a107669e860e32fc859a2",
+      "array_count": 53,
+      "unpacked_npy_bytes": 2905748
+    },
+    {
+      "name": "latest_retained.features.private.npz",
+      "bytes": 2209187,
+      "sha256": "a0a8155f6782415d4b25e9e5ebb84b360d63600be843330af080897a46c17080",
+      "array_count": 53,
+      "unpacked_npy_bytes": 2905790
+    },
+    {
+      "name": "head_weights.private.npz",
+      "bytes": 506815,
+      "sha256": "b953dcddc847f4d3e8ac6f8e78e02ce6b9cd91c46a3b7498324a83369c808a73",
+      "array_count": 30,
+      "unpacked_npy_bytes": 854301
+    }
+  ],
+  "parent_binding_sha256": {
+    "configured_parent": "e45a2078614d35bcfe391762b88d1746e2556a3cbf4571e6fa9bf739a952ef3f",
+    "latest_retained": "0107e8ad8930c167649679eabb590a9c682a93355a5d3554341c5d672ceccb0b"
+  },
+  "original_parent_tensor_counts": {
+    "configured_parent": 4,
+    "latest_retained": 6
+  },
+  "original_adapter_tensors_match_exactly": true,
+  "original_verified_base_head_slices_match_exactly_after_f16_to_f32": true,
+  "cross_parent_inputs_tokens_base4_and_pooled_match_exactly": true,
+  "configured_parent_action_B_and_all_observed_increment_exact_zero": true,
+  "protection_development_labels_present": false,
+  "partition_counts": {
+    "training": 32,
+    "protection": 16,
+    "development": 1
+  },
+  "qualified_independent_holdout_count": 0,
+  "new_encoder_forwards": 0,
+  "new_model_loads": 0,
+  "new_solver_runs": 0,
+  "small_head_numeric_diagnostics": {
+    "scorer1_base_plus_adapter_max_abs_f64": 2.380960681946931e-07,
+    "gelu_of_actual_preactivation_vs_actual_features_max_abs_f64": 8.898110560875364e-07,
+    "numpy_version": "2.3.5",
+    "scope": "stored-tensor consistency only; no Torch execution and no acceptance claim"
+  },
+  "torch_runtime_gate_performed": false,
+  "candidate_acceptance_claimed": false,
+  "production_adopted": false,
+  "audit_provenance": "First validator wrongly omitted two allowed training metadata fields; corrected against frozen extractor source. Original failed audit source/receipt retained; extraction artifacts untouched."
+}

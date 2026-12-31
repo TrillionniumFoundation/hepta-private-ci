@@ -1,0 +1,85 @@
+{
+  "schema": "pft.v3-freezer-contract-static-review.v1",
+  "conclusion": "NO_STATIC_V3_INTERFACE_BLOCKER_FOUND",
+  "scope": "Static source review plus immutable actual terminal receipt; NPZ payloads pending.",
+  "sources": [
+    {
+      "file": "cloud_experiment/freeze_cloud_run.py",
+      "bytes": 25449,
+      "sha256": "6cac30123be916274e5a2c3211a6b6cca976d62784476c73646ca96867a47042"
+    },
+    {
+      "file": "cloud_experiment/runner_body.py",
+      "bytes": 17150,
+      "sha256": "e51a47710e4cf2b1b1f3757f62be182a15a0e23fb2761dca314b67ab74523f52"
+    },
+    {
+      "file": "cloud_experiment/input_contract.py",
+      "bytes": 9044,
+      "sha256": "2b36d00d6cf59d3d56dbeabb232a1df33460dce3e1bde06b6a4a6b949e6ea1fe"
+    },
+    {
+      "file": "cloud_experiment/row_obstruction.py",
+      "bytes": 3063,
+      "sha256": "0e492d055adfdb0b6452ec21ac5bbcaf6528c5ad3025b6716cfedacee19c3726"
+    },
+    {
+      "file": "protected_solver/protected_row.py",
+      "bytes": 10431,
+      "sha256": "5c760078a732361f7d7ad1dd0c8fb40d1c4939ba2134da52d9fe3d4abde7d933"
+    },
+    {
+      "file": "protected_solver/independent_checks.py",
+      "bytes": 9353,
+      "sha256": "fb2c80172a061c16d786d12af36a0c16b1a12360a782cac699ac700f7690753a"
+    },
+    {
+      "file": "margin_edit/margin_edit.py",
+      "bytes": 9442,
+      "sha256": "115ab678cf59d3d7f65acb5a63f762355e22c9e24b9807fd88311f922123db36"
+    },
+    {
+      "file": "feature_extractor_v3/extract_features.py",
+      "bytes": 28678,
+      "sha256": "730b1aeedcb3467e3c6528e8ce0b8edd28c80fd0aaf6de23b8cb24bac3d74e28"
+    },
+    {
+      "file": "cloud_contract/PRIVATE_CPU600_RUNBOOK.private.md",
+      "bytes": 6762,
+      "sha256": "6d3388c2fe896be0fe42df43d38c9a35c2eada320d534d2d1fb28d896bfdea60"
+    }
+  ],
+  "source_mutations_performed": false,
+  "new_model_forwards": 0,
+  "new_solver_runs": 0,
+  "new_scientific_tests": 0,
+  "v3_new_array_required_by_contract": true,
+  "hashed_bytesio_parse": true,
+  "two_parent_4_6_masks_checked": true,
+  "source_module_count": 6,
+  "nonlinear_first_layer_embedded": false,
+  "qualified_independent_holdout_count": 0,
+  "required_outputs": [
+    "RESULT.json",
+    "PROPOSALS.npz"
+  ],
+  "limits": {
+    "private_input_file_bytes": 4194304,
+    "private_input_total_bytes": 8388608,
+    "stored_transport_bytes": 9437184,
+    "source_bytes": 262144,
+    "manifest_bytes": 131072,
+    "terminal_bytes": 262144,
+    "npz_unpacked_per_file_bytes": 33554432,
+    "cloud_scientific_fsize_bytes": 4194304,
+    "cloud_artifact_total_bytes": 100663296,
+    "cloud_stdio_bytes": 8388608,
+    "default_collect_bytes": 67108864
+  },
+  "notes": [
+    "Use actual RESULT.json and PROPOSALS.npz artifact names rather than obsolete runbook example names.",
+    "margin_edit requires scipy.optimize; missing dependency must remain explicit failure. Record SciPy version for numerical provenance.",
+    "Success RESULT currently has no explicit positive status. Independently inspect process exit, two parent_results and gate fields.",
+    "SIGKILL or hard resource failure can prevent user-space failure artifacts; runtime terminal is authoritative."
+  ]
+}

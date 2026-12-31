@@ -1,0 +1,173 @@
+{
+  "schema": "pft.row-typed-attachment-boundary-checks.v1",
+  "scope": "six small new attachment checks; not upstream qualification, model or network benchmark",
+  "checks": [
+    {
+      "case": "exact_raw_attachment_and_source_recomputation",
+      "passed": true
+    },
+    {
+      "case": "unadmitted_global_weight_change",
+      "passed": true,
+      "reason": "Raw bytes differ from admitted source"
+    },
+    {
+      "case": "shared_variable_metric_change",
+      "passed": true,
+      "reason": "Complete binding differs from independently admitted host context"
+    },
+    {
+      "case": "observation_order_change",
+      "passed": true,
+      "reason": "Ordered observation roster differs"
+    },
+    {
+      "case": "primal_over_reference_limit",
+      "passed": true,
+      "reason": "Exact V1 admits at most 32 rows and 32 primal coordinates"
+    },
+    {
+      "case": "statistic_not_raw_source",
+      "passed": true,
+      "reason": "Raw tuple or admitted source digest differs"
+    }
+  ],
+  "physical_workers_executed": 0,
+  "model_calls": 0,
+  "hia_binding_completed": false,
+  "recreated_after_temporary_environment_reset": true,
+  "trace": {
+    "raw_conversion": {
+      "operation": "raw_reference_attachment",
+      "status": "completed",
+      "physical_worker_identity_verified": false,
+      "model_calls": 0,
+      "upstream_source_trace": {
+        "operation": "data_source_digest",
+        "status": "completed",
+        "counts": {
+          "validation_checks": 66,
+          "multiply_attempted": 1,
+          "multiply_completed": 1,
+          "divide_attempted": 1,
+          "divide_completed": 1,
+          "subtract_attempted": 1,
+          "subtract_completed": 1,
+          "hash_calls_attempted": 1,
+          "hash_input_bytes": 177,
+          "hash_calls_completed": 1
+        },
+        "cpu_seconds": 0.002968067999999935,
+        "wall_seconds": 0.0029766180014121346,
+        "arithmetic_attempts": 3,
+        "hash_input_bytes": 177,
+        "validation_checks": 66
+      },
+      "array_digests": {
+        "observation": "e63ea85372786ce284d1a2a95a96edad90bc9f8033dc16cf549d5bbe9d974864",
+        "target": "61e466be096a0f79158daa1da061e1cc46a721c232edc23a21dcbd7849033180",
+        "global_weights": "c15d5c13fa4268fde4a204bafe92042742282f7fba8e6d6262331d416d5d0385"
+      },
+      "rows": 2,
+      "primal_width": 2,
+      "binary_values_converted": 8,
+      "raw_digest": "958787cf85d25f8a30bb8e5512f0fba3485a51daf8a2e8d14229e8f29e4628d6",
+      "interpretation": "exact stored projected FP64 values",
+      "physical_source_relation_verified": false,
+      "cpu_seconds": 0.004434932999999974,
+      "wall_seconds": 0.004442572000698419
+    },
+    "statistic_builder": {
+      "operation": "attach_data_stat",
+      "status": "completed",
+      "physical_worker_identity_verified": false,
+      "model_calls": 0,
+      "context_trace": {
+        "operation": "context_bytes",
+        "status": "completed",
+        "counts": {
+          "context_validations_attempted": 1,
+          "validation_checks": 89,
+          "multiply_attempted": 1,
+          "multiply_completed": 1,
+          "divide_attempted": 1,
+          "divide_completed": 1,
+          "subtract_attempted": 1,
+          "subtract_completed": 1,
+          "hash_calls_attempted": 2,
+          "hash_input_bytes": 1671,
+          "hash_calls_completed": 2,
+          "context_validations_completed": 1,
+          "context_bytes_returned": 1616
+        },
+        "cpu_seconds": 0.00016060800000006203,
+        "wall_seconds": 0.00016184799824259244,
+        "arithmetic_attempts": 3,
+        "hash_input_bytes": 1671,
+        "validation_checks": 89
+      },
+      "upstream_builder_trace": {
+        "operation": "make_data_stat",
+        "status": "completed",
+        "counts": {
+          "validation_checks": 580,
+          "context_validations_attempted": 1,
+          "multiply_attempted": 32,
+          "multiply_completed": 32,
+          "divide_attempted": 2,
+          "divide_completed": 2,
+          "subtract_attempted": 2,
+          "subtract_completed": 2,
+          "hash_calls_attempted": 3,
+          "hash_input_bytes": 1848,
+          "hash_calls_completed": 3,
+          "context_validations_completed": 1,
+          "add_attempted": 30,
+          "add_completed": 30,
+          "data_constructions_completed": 1
+        },
+        "cpu_seconds": 0.0003850000000000797,
+        "wall_seconds": 0.00038597800084971823,
+        "arithmetic_attempts": 66,
+        "hash_input_bytes": 1848,
+        "validation_checks": 580
+      },
+      "local_prior_applications": 0,
+      "context_digest": "d130a2043cff3bb3e8d12ff41e96e53e54a3433b82696beb557a24913eb99940",
+      "raw_digest": "958787cf85d25f8a30bb8e5512f0fba3485a51daf8a2e8d14229e8f29e4628d6",
+      "external_source_causality_verified": false,
+      "independent_physical_model_check_required": true,
+      "cpu_seconds": 0.0005779669999999015,
+      "wall_seconds": 0.0005790209979750216
+    },
+    "independent_source_recomputation": {
+      "operation": "verify_data_stat_source",
+      "status": "completed",
+      "counts": {
+        "validation_checks": 890,
+        "context_validations_attempted": 2,
+        "multiply_attempted": 40,
+        "multiply_completed": 40,
+        "divide_attempted": 10,
+        "divide_completed": 10,
+        "subtract_attempted": 4,
+        "subtract_completed": 4,
+        "hash_calls_attempted": 5,
+        "hash_input_bytes": 3519,
+        "hash_calls_completed": 5,
+        "context_validations_completed": 2,
+        "add_attempted": 36,
+        "add_completed": 36,
+        "data_statistics_validated": 1,
+        "data_constructions_completed": 1,
+        "data_statistic_sources_verified": 1
+      },
+      "cpu_seconds": 0.004629610999999922,
+      "wall_seconds": 0.004634534998331219,
+      "arithmetic_attempts": 90,
+      "hash_input_bytes": 3519,
+      "validation_checks": 890
+    }
+  },
+  "source_sha256": "2f5b96e0284887e31d8a9dc92719a569ed9d48eef98bd49a25fdbfafa46cc0dc"
+}

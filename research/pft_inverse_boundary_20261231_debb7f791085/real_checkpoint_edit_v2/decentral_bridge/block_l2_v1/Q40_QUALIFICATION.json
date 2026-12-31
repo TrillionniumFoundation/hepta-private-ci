@@ -1,0 +1,95 @@
+{
+  "scope": "one_coupled_q40_nonzero_prior_numerical_integration_check",
+  "successful": true,
+  "physical_model_calls": 0,
+  "physical_workers_executed": 0,
+  "torch_imported": false,
+  "HIA_binding_completed": false,
+  "dimensions": {
+    "physical": 48,
+    "full_protected_nullity": 44,
+    "reduced": 40,
+    "observations": 40,
+    "coordinate_atom_widths": [
+      16,
+      16,
+      8
+    ]
+  },
+  "reduction": {
+    "exact_real_arithmetic_claim": false,
+    "original_shape": {
+      "H": [
+        48,
+        40
+      ],
+      "K": [
+        48,
+        4
+      ]
+    },
+    "numerical_protection_rank": 4,
+    "numerical_reduced_width": 40,
+    "protection_rank_threshold": 5e-12,
+    "feature_rank_threshold": 5.9999999999999995e-12,
+    "largest_discarded_protection_singular": 0.0,
+    "largest_discarded_feature_singular": 0.0,
+    "projection_feature_residual_frobenius": 0.0,
+    "basis_protection_max_abs": 0.0,
+    "offset_protection_max_abs": 0.0,
+    "prior_outside_retained_feature_span_norm": 1.328584479342582,
+    "orthogonal_projected_prior_error": 0.0,
+    "global_weight_sum": 0.80078125,
+    "direct_zero_rank_solution": false,
+    "physical_model_calls": 0,
+    "deployment_accepted": false
+  },
+  "comparison": {
+    "physical_delta_max_abs_error": 3.3306690738754696e-16,
+    "original_projected_gradient_max_abs": 3.3306690738754696e-16,
+    "original_protection_max_abs": 0.0,
+    "full_physical_objective_abs_difference": 0.0,
+    "cross_blocks_removed_objective_gap": 2.695581201809844,
+    "global_prior_duplicated_objective_gap": 0.08554476513438414,
+    "original_independent_checker": {
+      "accepted_raw_quadratic_checks": true,
+      "original_gradient_max_abs": 4.1003679130454523e-16,
+      "original_protection_max_abs": 0.0,
+      "original_write_max_abs": 1.809288111818046,
+      "original_objective": 0.9074517957480864,
+      "delta_frobenius": 1.526701549665768,
+      "hard_write_claim": false,
+      "deployment_accepted": false
+    }
+  },
+  "rejections": {
+    "missing_pair": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error": "Complete exact pair contribution roster required"
+    },
+    "foreign_parent": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error": "Full pair context or source roster differs"
+    }
+  },
+  "cost": {
+    "typed_records": 12,
+    "coordinate_pair_contexts": 6,
+    "context_and_statistic_canonical_bytes": 174762,
+    "create_wall_seconds": 2.7208523949993833,
+    "verify_aggregate_wall_seconds": 3.4735448980027286,
+    "block_solve_wall_seconds": 0.0009185310009343084,
+    "wall_seconds": 6.290794556000037,
+    "cpu_seconds": 6.27051117
+  },
+  "source_sha256": {
+    "decentral_bridge/block_l2_v1/protected_reduction.py": "fcea638c255abfbe087866d3e9fc84de861f40322110743070005aa9d51a8459",
+    "decentral_bridge/block_l2_v1/typed_block_composition.py": "2a593a2e71525bcf02ea48713f7dad64adaa943636f552f4da1bbd4c430b0e5e",
+    "decentral_bridge/block_l2_v1/check_coupled_q40.py": "268829138d2032120623f1072ac7eb21856becb8b56c5c590d99285f3a490b32",
+    "decentral_bridge/row_to_typed_data.py": "2f5b96e0284887e31d8a9dc92719a569ed9d48eef98bd49a25fdbfafa46cc0dc",
+    "protected_solver/independent_checks.py": "fb2c80172a061c16d786d12af36a0c16b1a12360a782cac699ac700f7690753a"
+  },
+  "timing_scope": "this integration and its specified negative controls, excluding process start/imports; not a model cost comparison"
+}

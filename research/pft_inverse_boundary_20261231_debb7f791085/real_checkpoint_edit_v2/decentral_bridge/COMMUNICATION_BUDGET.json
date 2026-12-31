@@ -1,0 +1,69 @@
+{
+  "schema": "pft.768-row-two-worker-payload-arithmetic.v1",
+  "status": "FORMAT_ARITHMETIC_NOT_MEASUREMENT",
+  "construction_inputs": 32,
+  "options_per_input": 7,
+  "observations": 224,
+  "remote_inputs": 16,
+  "remote_observations": 112,
+  "protection_columns": 112,
+  "full_null_basis_q_range": [
+    656,
+    768
+  ],
+  "physical_workers_executed": 0,
+  "rows": [
+    {
+      "primal_q": 32,
+      "f64_upper_statistic_bytes": 4496,
+      "f64_returned_z_bytes": 256,
+      "statistic_plus_return_bytes": 4752,
+      "full_matrix_statistic_plus_return_bytes": 8720,
+      "raw_projected_remote_observations_bytes": 30464,
+      "common_basis_f64_bytes": 196608,
+      "candidate_one_row_delta_f32_bytes": 3072
+    },
+    {
+      "primal_q": 192,
+      "f64_upper_statistic_bytes": 149776,
+      "f64_returned_z_bytes": 1536,
+      "statistic_plus_return_bytes": 151312,
+      "full_matrix_statistic_plus_return_bytes": 298000,
+      "raw_projected_remote_observations_bytes": 173824,
+      "common_basis_f64_bytes": 1179648,
+      "candidate_one_row_delta_f32_bytes": 3072
+    },
+    {
+      "primal_q": 224,
+      "f64_upper_statistic_bytes": 203408,
+      "f64_returned_z_bytes": 1792,
+      "statistic_plus_return_bytes": 205200,
+      "full_matrix_statistic_plus_return_bytes": 405008,
+      "raw_projected_remote_observations_bytes": 202496,
+      "common_basis_f64_bytes": 1376256,
+      "candidate_one_row_delta_f32_bytes": 3072
+    },
+    {
+      "primal_q": 656,
+      "f64_upper_statistic_bytes": 1729232,
+      "f64_returned_z_bytes": 5248,
+      "statistic_plus_return_bytes": 1734480,
+      "full_matrix_statistic_plus_return_bytes": 3453200,
+      "raw_projected_remote_observations_bytes": 589568,
+      "common_basis_f64_bytes": 4030464,
+      "candidate_one_row_delta_f32_bytes": 3072
+    },
+    {
+      "primal_q": 768,
+      "f64_upper_statistic_bytes": 2368528,
+      "f64_returned_z_bytes": 6144,
+      "statistic_plus_return_bytes": 2374672,
+      "full_matrix_statistic_plus_return_bytes": 4730896,
+      "raw_projected_remote_observations_bytes": 689920,
+      "common_basis_f64_bytes": 4718592,
+      "candidate_one_row_delta_f32_bytes": 3072
+    }
+  ],
+  "format": "F64 symmetric upper S, F64 g/c/weight_sum and returned F64 z; excludes metadata, framing, basis/features, raw verification, retries and lifecycle",
+  "fraction_wire_is_not_this_format": true
+}
