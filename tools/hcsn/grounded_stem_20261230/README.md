@@ -6,6 +6,8 @@
 
 ## 当前验收进度
 
+[中文测试复跑勘误](cross_replay_zh.md)给出正确的审查摘要。[双语物理分化](timed_transfer_zh.md)和[双机撤销实验](kroute_pair_live_zh.md)已验证限定场景。原评分结论保持拒绝。
+
 [第十二小时核验](CHECKPOINT_12H_ZH.md)新增[跨机精确重建](gate_recover_zh.md)、[实体计时子代](timed_cell_zh.md)、[原版 HIA 与多进程回滚实测](kroute_run_zh.md)和 [ABCD 留出失败](abc_results_zh.md)。主线另复核至 [7df9370e](evidence_recheck_zh.md)。
 
 [第十一小时核验](CHECKPOINT_11H_ZH.md)新增[可装载独立权重](star_isolated_zh.md)、[推理部署](star_stage_zh.md)、[Doc2Dial 子代与分布界](doc2_bank_zh.md)、[六区业务回放](regional_zh.md)和[图表回读](regional_media_zh.md)。模型可回滚，跨域严格升级失败。
