@@ -1,0 +1,16 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_flow
+exports(cell_q,flow_mac)
+fn cell_q(x:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(x:u64)
+  n:u64 = const() {"value":31}
+  a:u64 = int.shr.checked(x,n)
+  ret(a)
+end
+fn flow_mac(v:u64,a:u64,u:u64,b:u64,w:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v:u64,a:u64,u:u64,b:u64,w:u64)
+  x:u64 = int.mul.checked(a,u)
+  y:u64 = int.mul.checked(b,w)
+  z:u64 = int.add.checked(v,x)
+  r:u64 = int.add.checked(z,y)
+  ret(r)
+end
