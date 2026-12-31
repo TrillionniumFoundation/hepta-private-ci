@@ -1,0 +1,143 @@
+{
+  "schema": "theta_tick/v1",
+  "arithmetic": "integer Number and Math.fround",
+  "exhaustive": {
+    "H": 63,
+    "B": 64,
+    "f": 31,
+    "u": 94,
+    "states": 129,
+    "transitions": 24768,
+    "decisions": 1585152,
+    "splits": 528384,
+    "pairs": 8256,
+    "oversize": 387,
+    "minMargin": 0.00390625,
+    "disagreements": 0
+  },
+  "panel": [
+    {
+      "H": 1,
+      "B": 4,
+      "f": 1,
+      "u": 2,
+      "states": 5,
+      "probes": 12,
+      "minMargin": 0.0625
+    },
+    {
+      "H": 2,
+      "B": 4,
+      "f": 1,
+      "u": 3,
+      "states": 7,
+      "probes": 18,
+      "minMargin": 0.0625
+    },
+    {
+      "H": 3,
+      "B": 4,
+      "f": 1,
+      "u": 4,
+      "states": 9,
+      "probes": 24,
+      "minMargin": 0.0625
+    },
+    {
+      "H": 4,
+      "B": 4,
+      "f": 1,
+      "u": 5,
+      "states": 11,
+      "probes": 30,
+      "minMargin": 0.0625
+    },
+    {
+      "H": 5,
+      "B": 8,
+      "f": 3,
+      "u": 8,
+      "states": 13,
+      "probes": 36,
+      "minMargin": 0.03125
+    },
+    {
+      "H": 16,
+      "B": 16,
+      "f": 7,
+      "u": 23,
+      "states": 35,
+      "probes": 102,
+      "minMargin": 0.015625
+    },
+    {
+      "H": 63,
+      "B": 64,
+      "f": 31,
+      "u": 94,
+      "states": 129,
+      "probes": 384,
+      "minMargin": 0.00390625
+    },
+    {
+      "H": 255,
+      "B": 256,
+      "f": 127,
+      "u": 382,
+      "states": 513,
+      "probes": 1536,
+      "minMargin": 0.0009765625
+    },
+    {
+      "H": 4096,
+      "B": 4096,
+      "f": 2047,
+      "u": 6143,
+      "states": 8195,
+      "probes": 24582,
+      "minMargin": 0.00006103515625
+    },
+    {
+      "H": 1000000,
+      "B": 1048576,
+      "f": 524287,
+      "u": 1524287,
+      "states": 2000003,
+      "probes": 6000006,
+      "minMargin": 2.384185791015625e-7
+    },
+    {
+      "H": 4194304,
+      "B": 4194304,
+      "f": 2097151,
+      "u": 6291455,
+      "states": 8388611,
+      "probes": 25165830,
+      "minMargin": 5.960464477539063e-8
+    }
+  ],
+  "controls": {
+    "rejected": 18,
+    "tie": {
+      "correct": 0,
+      "nearest_even_loss": 1
+    },
+    "order": {
+      "endpoint": 1,
+      "before_interval": 0
+    },
+    "clock": {
+      "physical": 1,
+      "event": 0
+    },
+    "tooWide": {
+      "H": 4194306,
+      "B": 8388608,
+      "v": 8388608,
+      "ideal": 0.5000000298023224,
+      "stored": 0.5,
+      "expired_exact_action": 0,
+      "expired_f32_action": 1
+    }
+  }
+}
