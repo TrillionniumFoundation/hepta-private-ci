@@ -1,0 +1,221 @@
+{
+  "boundaries": {
+    "business_provider_scope": "NotallyX Notes only in this 020 acceptance",
+    "gpu_default_preserved": true,
+    "no_deadline_return_guarantee": true,
+    "no_energy_measurement": true,
+    "no_hardware_abort_claim": true,
+    "no_new_checkpoint_training": true,
+    "no_new_phone_or_native_calls_in_offline_audits": true,
+    "no_stable_performance_or_thermal_qualification": true,
+    "no_universal_fp16_error_bound": true,
+    "original_typed_effect_and_hia_guards_preserved": true,
+    "other_app_npu_backends_not_qualified": true
+  },
+  "completed_notes_run": {
+    "accepted_child_inputs": 5,
+    "business_npu_forwards": 12,
+    "cleanup_known": true,
+    "cleanup_sha_chain": {
+      "native": "de41a34ff1474eb6dc76741481305bef3174cf179f2d7a6b4dae2d1fabc45200",
+      "outer": "8eaca1d6f03992bf6669fc62f021633616038f7e4e62a4e9194804893791f213",
+      "session": "265e4f5ddf92fd5a0edbd4dd26d049a73c2a7c42d6ec7eaa5b3e353b27ad0e4e"
+    },
+    "cpu_fallback_used": false,
+    "goal_verified": true,
+    "gpu_backend_used": false,
+    "host_selector_used": false,
+    "htp": {
+      "backend_id": 6,
+      "build_id": "v2.37.0.250724175447_124859",
+      "business_accelerator_3004_us": {
+        "maximum": 3060,
+        "mean": 2344.25,
+        "median": 1966,
+        "minimum": 1919,
+        "samples": 12
+      },
+      "business_host_execute_ms": {
+        "maximum": 4.833438,
+        "mean": 3.356002666666667,
+        "median": 2.639687,
+        "minimum": 2.553125,
+        "samples": 12
+      },
+      "business_native_elapsed_ms": {
+        "maximum": 5,
+        "mean": 4,
+        "median": 4,
+        "minimum": 3,
+        "samples": 12
+      },
+      "graph_nodes": 174,
+      "graph_tensors": 212,
+      "host_finalize_ms": 55.395729,
+      "native_open_ms": 479,
+      "nested_times_summed": false,
+      "positive_3004_steps": 13,
+      "signal_capabilities": {
+        "abort": true,
+        "checked": true,
+        "execute": true,
+        "finalize": false,
+        "raw_rc": [
+          0,
+          1000,
+          0
+        ]
+      },
+      "stable_performance_claimed": false,
+      "successful_graph_execute_steps": 13
+    },
+    "independent_cpu": {
+      "all_six_declared_winners_same": true,
+      "conditional_budget": {
+        "heads": 0.02,
+        "state": 0.005,
+        "universal_bound_claimed": false
+      },
+      "minimum_cpu_margin": 2.1550629138946533,
+      "minimum_cpu_score": 3.8316168785095215,
+      "own_trajectory_maximum_head_error": 0.014464378356933594,
+      "own_trajectory_maximum_parent_error": 0.0006791353225708008,
+      "reference_selected_for_business": false,
+      "same_npu_parent_maximum_head_error": 0.0102081298828125,
+      "same_npu_parent_maximum_state_error": 0.00040519237518310547
+    },
+    "independent_cpu_comparisons": 13,
+    "macro_state_committed": false,
+    "native_cancel_present": false,
+    "npu_action_margin": {
+      "minimum_conditional_margin_lower": 2.07234375,
+      "minimum_conditional_score_lower": 3.787392578125,
+      "minimum_margin": 2.15234375,
+      "minimum_score": 3.827392578125,
+      "universal_error_bound_claimed": false
+    },
+    "numeric_decisions": 6,
+    "numeric_original_records": 44,
+    "ordinary_app_uid_execution": true,
+    "original_records": 73,
+    "probe_state_committed": false,
+    "profile_selected_by_ordinary_app_settings_transaction": true,
+    "readiness_probes": 1,
+    "terminal_goal_state_commits": 1,
+    "typed_effect_state_commits": 4
+  },
+  "evidence_kind": "actual_phone_originals_and_separate_offline_cpu_replay",
+  "installed_apk_sha256": "d1a6dcfcc78f028d3aef2b1179c6e61157a4288e9a2fb429be9dc95861e741ee",
+  "installed_version_code": 568766020,
+  "installed_version_name": "0.568766020.0-hcsn-local-bg",
+  "model": {
+    "broad_language_or_app_generalization_claimed": false,
+    "checkpoint_provenance": "locally authored and previously weight edited",
+    "checkpoint_sha256": "cf801d92029d8d346abf6cd53b22356f80ce48cff913738292f02db0a2a1aced",
+    "foundation_model_qualified": false,
+    "input_features": 32,
+    "new_training_in_this_audit": false,
+    "output_heads": 28,
+    "parameter_count": 4092,
+    "recurrent_state_values": 64
+  },
+  "original_reports": [
+    {
+      "bytes": 8788,
+      "filename": "INDEPENDENT-CANCEL-AUDIT-R2.json",
+      "role": "stopped_notes_independent_audit",
+      "sha256": "d40abfc5e4e4778ad9c0fb2f99d68d31a95fd5bd0d16b7ecae83a64f9f6d825d"
+    },
+    {
+      "bytes": 3557,
+      "filename": "ORIGINAL-DECODER-RESULT.json",
+      "role": "actual_020_native_decoder_acceptance",
+      "sha256": "11a3a29401b84f07c108f0b74307490de83d0e4f8d140d711961709c3da99071"
+    },
+    {
+      "bytes": 13226,
+      "filename": "INDEPENDENT-AUDIT.json",
+      "role": "completed_notes_independent_audit",
+      "sha256": "63752c6437751d2461ced33064905a52800028b5a585de0928f044e1367e639b"
+    },
+    {
+      "bytes": 15733,
+      "filename": "REAL-NPU-BUSINESS-CPU-REPLAY.json",
+      "role": "completed_notes_independent_cpu_replay",
+      "sha256": "d98513ff0a2fe573e52fa83e8a6474e5d4f23bac91eebedc3552ce7314b75926"
+    },
+    {
+      "bytes": 1003,
+      "filename": "CPU-REPLAY-EXECUTION.json",
+      "role": "completed_notes_cpu_execution_record",
+      "sha256": "e962fd830bf94bcae8ad34ac7281ab1dc8c83c0a2d7a3e330efb4aab2a72206d"
+    }
+  ],
+  "privacy": {
+    "note_text_included": false,
+    "owner_text_included": false,
+    "private_absolute_paths_included": false,
+    "private_ui_data_included": false,
+    "raw_phone_json_included": false,
+    "task_worker_runtime_device_identifiers_included": false
+  },
+  "retained_audit_correction": {
+    "first_cancel_audit_sha256": "3520b9f2b16464bea6da01b631d9c5652d558da9a8ce3e9dbdf0c75a83d418ee",
+    "reason": "The first offline audit mapped the physical power census to power.txt. The corrected audit binds physical census to power-inventory.txt and separately verifies power.txt. Phone originals and cancellation checks are unchanged.",
+    "superseding_audit_sha256": "d40abfc5e4e4778ad9c0fb2f99d68d31a95fd5bd0d16b7ecae83a64f9f6d825d"
+  },
+  "schema": "hepta020.local-npu-engineering-acceptance.v1",
+  "stopped_notes_run": {
+    "all_returned_forwards_preceded_cancel": true,
+    "broker_exit_zero_and_eof_verified": true,
+    "cancel_clock_resolution_ms": 1,
+    "cancel_recorded_interval_ms": 0,
+    "classification": "idle_retire_and_drain",
+    "cleanup_sha_chain": {
+      "cancel": "15ab0e2f536e0781760b4575a05db2204c6336a72ecfe4f806ec77675960e1e9",
+      "native": "aba437c0ad9ced2e06a3aa0c10e6e85e6e4355f5cbac2b53856d7857cbbb39b5",
+      "outer": "e4fdd43512e7914b50e6b28bea8278d14b0fdf1b12e8ecc80acb6fddb4d31cd9",
+      "session": "cb0cbba619c7a1cab4ad141f4934938dbc29fc417ef957283cb685a35557bff3"
+    },
+    "counts": {
+      "accepted_child_inputs": 5,
+      "additional_cancel_originals": 1,
+      "business_npu_forwards": 10,
+      "captured_originals": 66,
+      "decisions": 5,
+      "gpu_forwards": 0,
+      "readiness_probes": 1,
+      "terminal_goal_state_commits": 0,
+      "typed_effect_state_commits": 3
+    },
+    "goal_verified": false,
+    "hard_interruption_tested": false,
+    "inflight_numerical_result_discard_observed": false,
+    "inflight_qnn_cancellation_tested": false,
+    "last_committed_forward": 7,
+    "last_npu_return_to_cancel_seconds": 13.284,
+    "ledger_retired": true,
+    "mutated_controls_rejected": 6,
+    "native_close_interval_ms": 224,
+    "native_decoder_originals_accepted": 14,
+    "native_observations": {
+      "active_call_observed": false,
+      "active_qnn_call_observed": false,
+      "call_returned": true,
+      "cancel_drained": true,
+      "in_flight_abort_evidence": false,
+      "in_flight_retire_and_drain_evidence": false,
+      "permanently_retired": true,
+      "qnn_call_returned": true,
+      "signal_trigger_attempted": false,
+      "signal_trigger_attempts": 0
+    },
+    "notes_side_effects_may_have_occurred": true,
+    "ordinary_stop_and_resource_cleanup_verified": true,
+    "post_retirement_state_commit_observed": false,
+    "terminal_goal_commit": false,
+    "two_independent_owned_resource_absence_censuses_verified": true,
+    "uncommitted_selected_forward": 9,
+    "zero_recorded_interval_is_not_a_hard_latency_guarantee": true
+  }
+}
