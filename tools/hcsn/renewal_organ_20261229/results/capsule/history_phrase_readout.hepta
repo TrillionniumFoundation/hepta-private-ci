@@ -1,0 +1,15 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_phrase_editor
+fn entryval(row:i64,col:i64,size:i64) -> (i64) effects(trap) entry(start)
+block start(row:i64,col:i64,size:i64)
+  zero:i64 = const() {"value":0}
+  width:i64 = const() {"value":12}
+  scale:i64 = const() {"value":840}
+  a:i64 = int.div.checked(scale,size)
+  b:i64 = int.sub.checked(zero,a)
+  other:i64 = int.add.checked(row,width)
+  own:bool = compare.eq(row,col)
+  clock:bool = compare.eq(other,col)
+  val:i64 = select(own,a,zero)
+  out:i64 = select(clock,b,val)
+  ret(out)
+end
