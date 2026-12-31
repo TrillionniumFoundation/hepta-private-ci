@@ -1,0 +1,48 @@
+{
+  "schema": "root-normal-cpu600-plan-unknown-review-v1",
+  "status": "UNKNOWN_LAUNCH_RETAINED_NO_REPLAY",
+  "checks": 33,
+  "member_pins_verified": 15,
+  "full_router_read": true,
+  "complete_functions_read_and_equal": [
+    "canonical",
+    "digest",
+    "validate_plan",
+    "validate_proof",
+    "retained_normal",
+    "normal_original"
+  ],
+  "function_extent": "Definition through return, preserving two trailing LF as in original comparison.",
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "plan-close-private-stage-cpu600",
+      "--request-id",
+      "ndu-r381-constructed-joint-282018-colab-sunfo-v1"
+    ],
+    "cwd": "/home/qian-qi",
+    "idempotency_key": "ndu-r381-joint-cpu600-close-plan-282018-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "timeout_seconds": 720
+  },
+  "root_authorization": "The earlier source-only request had execution_authorized=false. User authorization and accepted installation/after evidence supplied the later one-shot start authorization; original source receipt was not rewritten.",
+  "installed_actual_root_review": {
+    "bytes": 27181,
+    "sha256": "256eed27f944f3ec4fb2ece01d95cfab4d62f8fe98d0e9962bb253a84a4fe27c"
+  },
+  "observed": {
+    "start_attempts": 1,
+    "job_id": null,
+    "start_result": "MCP -32603 timeout",
+    "inventory_cursor": null,
+    "latest_error_code": "tunnel_client_not_connected",
+    "normal_plan_outcome": "UNKNOWN",
+    "provider_close_calls": 0,
+    "scientific_restarts": 0
+  },
+  "next_observation": "After connector restoration resume the same retained-inventory first page, find the exact original key, then read its original job/plan artifacts. No new plan key, close action or rollback has been performed.",
+  "scope": "Source and original failure retention; no runtime success or host failure inferred."
+}

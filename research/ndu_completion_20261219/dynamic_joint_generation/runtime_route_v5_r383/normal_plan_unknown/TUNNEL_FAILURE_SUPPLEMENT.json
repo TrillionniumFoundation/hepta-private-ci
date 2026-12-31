@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.r381.normal-plan-tunnel-unavailable-supplement.v1",
+  "status": "EXTERNAL_H_TUNNEL_UNAVAILABLE_ORIGINAL_PLAN_UNKNOWN",
+  "files": [
+    {
+      "name": "TUNNEL_CLIENT_FAILURE_ORIGINAL.json",
+      "text": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"McpServerError: Tunnel-client did not poll after this request was enqueued. Ensure tunnel-client is running and connected, then retry.\"\n    }\n  ],\n  \"structuredContent\": {\n    \"error\": \"McpServerError: Tunnel-client did not poll after this request was enqueued. Ensure tunnel-client is running and connected, then retry.\",\n    \"error_code\": \"NOT_FOUND\",\n    \"error_data\": {\n      \"type\": \"http_error\",\n      \"code\": 404,\n      \"message\": \"Tunnel-client did not poll after this request was enqueued. Ensure tunnel-client is running and connected, then retry.\",\n      \"payload\": {\n        \"error\": {\n          \"message\": \"Tunnel-client did not poll after this request was enqueued. Ensure tunnel-client is running and connected, then retry.\",\n          \"type\": \"invalid_request_error\",\n          \"param\": null,\n          \"code\": \"tunnel_client_not_connected\"\n        }\n      },\n      \"url\": \"https://tunnel-service.gateway.unified-0.internal.api.openai.org/v1/mcp/tunnel_6b166b7780ac819184255aac0bf47d5c\"\n    }\n  },\n  \"isError\": true\n}\n",
+      "bytes": 1094,
+      "sha256": "e154afc3b5c6f94690d3d50cb38d32c6102dd6a80475511f5354dc77d37b0d08"
+    },
+    {
+      "name": "UNRESOLVED_OPERATION.json",
+      "text": "{\n  \"request\": {\n    \"host\": \"rog\",\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"args\": [\n      \"plan-close-private-stage-cpu600\",\n      \"--request-id\",\n      \"ndu-r381-constructed-joint-282018-colab-sunfo-v1\"\n    ],\n    \"cwd\": \"/home/qian-qi\",\n    \"idempotency_key\": \"ndu-r381-joint-cpu600-close-plan-282018-v1\",\n    \"cpu_quota_percent\": 100,\n    \"memory_max_bytes\": 536870912,\n    \"nice\": 15,\n    \"timeout_seconds\": 720\n  },\n  \"normal_plan_start_attempts\": 1,\n  \"start_response\": \"MCP -32603 request timed out\",\n  \"job_id\": null,\n  \"execution_outcome\": \"unknown\",\n  \"inventory_position\": {\n    \"host\": \"rog\",\n    \"limit\": 128,\n    \"cursor\": null\n  },\n  \"inventory_first_response\": \"MCP -32603 request timed out\",\n  \"new_route_plan_dependency_may_exist\": true,\n  \"close_attempts\": 0,\n  \"science_restart_requests\": 0,\n  \"replay_prohibited\": true,\n  \"inventory_recovery_calls\": 1,\n  \"last_inventory_response\": \"McpServerError: Tunnel-client did not poll after this request was enqueued. Ensure tunnel-client is running and connected, then retry.\",\n  \"cursor_received\": false,\n  \"jobs_received\": 0\n}\n",
+      "bytes": 1118,
+      "sha256": "45ea9f5669154ff9856245439fe375695214a5a0877b2b2f8425f4494a062d0c"
+    },
+    {
+      "name": "EVIDENCE_JOIN.json",
+      "text": "{\n  \"previous_unknown\": {\n    \"blob\": \"745852b60e48207bdaabedbc47c170d383f91fc4\",\n    \"bytes\": 89446,\n    \"sha256\": \"f42463e05ee15b96c637c8c8ba948b708f7e841052ce3fa5eb1e071358285b6d\",\n    \"members\": 11\n  },\n  \"installation\": {\n    \"blob\": \"bca0999923b9871ddd6cc234ee7152f992ab365b\",\n    \"bytes\": 722363,\n    \"sha256\": \"c2c2cc793d687df76e1dd0052bd1cdd516e21394af716f8f7bdbc72a60e9e2b5\",\n    \"members\": 27\n  },\n  \"source_review_bundle\": {\n    \"blob\": \"119c0fe3e2a3ff4841dcead9f4726ab98205fd5a\",\n    \"normal_base_sha256\": \"63ec061e19a68196d5fa691f6f81b85565a27551aaf1a5bf987bacc4e8da902f\",\n    \"normal_adoption_sha256\": \"577806530f4428a47b3fd2e6349cbfc2584a4951ec94e4228d194c260e15de2d\"\n  }\n}\n",
+      "bytes": 690,
+      "sha256": "0be9b211a477b1c424fa92bd98ca362be153cc8b7474b2e1cbafb044bc922269"
+    },
+    {
+      "name": "SOURCE_OBSERVATION_BOUNDARY.md",
+      "text": "# Retained normal inspection boundary\n\nRead-only source review of the complete execute(), inspect(), collect() methods and maintenance guard region in fixed hepta_compute_base.py144607B/63ec061e...and the parser/main/call dispatch in hepta_compute_adoption.py27808B/577806...confirmed the existing maintenance-envelope guards. Once cpu600_stage_close_v1 exists, execute/inspect/collect call retained_normal(record) and return before ordinary provider work. No missing guard or source change is alleged.\n\nThis does not make generic inspect unconditionally read-only: when that envelope is absent, its other branches may invoke try_retire_absent_locked(), cleanup_unstarted(observe_only=True), or observe_locked(). Therefore no new generic inspect was substituted for the unavailable H retained-job lookup. The maintenance router still uses the original request and account locks and its own immutable-plan state machine.\n\nThe normal plan's original start remains unresolved. A later metadata lookup has now explicitly failed because the H tunnel client did not poll. That response proves neither ROG host unavailability nor failure/absence of the normal plan. Do not infer a terminal state or replay permission. Preserve the installed route and all sources because a pending plan dependency may exist. The next observation remains the same retained-inventory first-page position after connector restoration, followed by the exact original job identity and its normal plan artifacts if recovered. No protected runtime-sidecar read, direct SSH, new plan key, extra normal inspect, cancellation, provider close or science restart was attempted.\n",
+      "bytes": 1641,
+      "sha256": "e68c61640927c8df3d6e597d9d49ee130950a24fd822ea6549fc2c08f9d40cde"
+    }
+  ]
+}
