@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Hepta · 198 个权重的迁移实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172b37;background:#f4f4ee;font:16px/1.68 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1136px,93%);margin:28px auto 66px}header{background:#0b3438;color:#f5faf9;padding:clamp(22px,4vw,48px);border-radius:22px}
+.eyebrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.09em;color:#b5dcd2}
+h1{font-size:clamp(27px,4.2vw,47px);line-height:1.22;letter-spacing:-.03em;margin:25px 0 12px}
+h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:22px 0 8px}p{margin:.55em 0}
+header p{max-width:830px;color:#d0e7e1}.tag{color:#fcd399}
+.scores,.grid,.buttons,.fields,.flags{display:flex;gap:16px;flex-wrap:wrap}
+.scores{margin-top:24px}.scores div{flex:1 1 192px;min-width:0;border-top:1px solid #4f7474;padding-top:13px}.scores b{font-size:34px;line-height:1.5;display:block}.scores i{display:block;height:5px;border-radius:5px;max-width:100%;background:#87e3b9}.scores span,.scores small{color:#bfdbd8}.scores strong{color:#87e3b9}
+#bar2{background:#ffb892}#freshGain{color:#ffb892}.grid{margin-top:16px;align-items:stretch}.card{border:1px solid #d5dcd6;padding:clamp(16px,2.5vw,29px);border-radius:18px;background:#fff;min-width:0;flex:1 1 420px}
+[narrow]{flex:1 1 370px}.muted,small{color:#526971;font-size:14px}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}td,th{padding:9px 6px;border-bottom:1px solid #e4ece8}td:first-child,th:first-child{text-align:left}tr[aria-current=true]{background:#edf7ef}td:last-child{color:#a44427}
+button,select,input{font:inherit;color:inherit;border-radius:9px;border:1px solid #a9b9b4;padding:8px 12px;background:white;max-width:100%}
+button{cursor:pointer;font-size:14px;font-weight:600}button:hover{background:#e8f8f0}#on{background:#186054;color:white;border-color:#186054}.address{color:#136757;padding:1px 5px;border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px}
+input[type=checkbox]{width:18px;height:18px;margin:1px 0;vertical-align:middle;accent-color:#186054;cursor:pointer}select{display:block;width:100%;margin:6px 0 12px}
+.fields label{flex:1 1 96px;min-width:0}.fields input{display:block;width:100%;font-weight:600}
+.buttons{gap:9px;margin:11px 0}.answer{background:#eef6f4;border-radius:12px;padding:16px;margin:16px 0}
+#op{color:#12604d;font-weight:650}#answer{display:block;font-size:23px;overflow-wrap:anywhere;margin:5px 0}
+.flags{gap:4px;justify-content:space-between;font-size:13px}.flags div{flex:1 1 68px}.flags b{display:block;font:600 13px/2.1 ui-monospace,monospace}.positive{color:#006944;background:#dff8e5}
+#eval{color:#fcd399;font-weight:600;margin-top:16px}.notes{margin-top:16px}.notes a{color:#105d58;overflow-wrap:anywhere}.notes b{color:#0b5651}.notes p{max-width:940px}summary{cursor:pointer;font-weight:600;line-height:2}
+@media(max-width:500px){main{margin-top:10px}td,th{padding:7px 3px;font-size:12px}.scores{gap:11px}.scores div{flex-basis:120px}.scores b{font-size:26px}.card{padding:15px}.address{font-size:13px}header{padding:20px}.grid{gap:12px}}
+</style>
+<main><header><div class="eyebrow"><span>HEPTA　/　HCSN　·　1B</span><span>2026.12.31　/　CPU 直接赋权</span></div>
+<h1>改对了旧题，为什么新题更差？</h1>
+<p>在一个 996,692,508 参数的子体里，9 次编辑只改了同一矩阵的 198 个系数。所有指定的动作都写对了。换一批题后，模型多答对 25 道，也多答错 27 道。按每错扣四分计，损失 83 分。</p>
+<div class="scores" aria-live="polite">
+<div><span>历史 · SVAMP 1,000 题</span><b id="seen">+222</b><small>相对父版　<strong id="seenGain">+42</strong></small><i id="bar1"></i></div>
+<div><span>新题 · ASDiv 2,305 题</span><b id="fresh">−390</b><small>相对父版　<strong id="freshGain">−83</strong></small><i id="bar2"></i></div>
+<div><span>改动的 F32 系数</span><b id="weight">198</b><small id="active">9 / 9 项</small></div></div>
+<p id="eval">新来源净分下降，保留父版</p><small>每条横线按该组最大净变化分别缩放。具体分差以数字为准。</small></header>
+<noscript>启用 JavaScript 可本地试算各项权重和数字。此页无联网请求。</noscript>
+<div class="grid"><section class="card">
+<h2>01　选择保留哪些改写</h2><div class="muted">复选框修改权重，点地址可单独查看这条规则。右两列是每项对原始净分的贡献。</div>
+<div class="buttons"><button id="off">恢复父版</button><button id="on">写入全部</button></div>
+<table><thead><tr><th>保留</th><th>源 / 问码</th><th>旧 → 新</th><th>历史</th><th>新题</th></tr></thead><tbody id="list"></tbody></table>
+<p class="muted">512 种组合中，508 种使新题净分下降，4 种持平。每道题只读一个动作地址，历史与新题的分差由封存实测汇总相加。</p></section>
+<section class="card" narrow><h2>02　看权重怎样改变答案</h2>
+<label for="row">选一个双事件地址</label><select id="row"></select>
+<div class="fields"><label>左侧数值<input id="a" value="36" maxlength="31" inputmode="numeric"></label><label>右侧数值<input id="b" value="4" maxlength="31" inputmode="numeric"></label></div>
+<div class="answer" aria-live="polite"><span id="op"></span><b id="answer"></b><span id="steps" class="muted"></span></div>
+<h3>五路原始分数</h3>
+<div class="flags"><div>拒答<b id="v0"></b></div><div>相加<b id="v1"></b></div><div>非负差<b id="v2"></b></div><div>相乘<b id="v3"></b></div><div>整除<b id="v4"></b></div></div>
+<p id="delta"></p><p class="muted">正分选择动作。输入为演示整数，差值取绝对值，整除按大数除以小数。改变数值不会更改题库成绩。此页直接运行从 1B 镜像读出的 32,384 个权重，复算双状态、读门和数位，未加载无关尾层。所有操作在本页完成。</p></section></div>
+<section class="card notes"><h2>03　能确认的边界</h2>
+<p><b>编辑正确不保证语义正确。</b> 1B 子体保住了 316 道旧正确，也未改错任何未指定的动作。完整 38 层运行发现 991 个未改动作的分数发生浮动。去掉新题中的重复和相近题，净分依然从 −328 降至 −407。</p>
+<p><b>瓶颈在题意。</b> 固定原有的选数和五种动作，允许事后按地址挑最好的动作，最多也只能答对 550 / 2,305 道。逐题直接挑可用动作的上界为 737 道。两项都是看过答案后的诊断。</p>
+<details><summary>物理规模和传统注意力对比</summary>
+<p>0.1B、0.5B 和 1B 三档分别写入 100,824,092、503,687,196 和 996,692,508 个 F32 标量。全层前向通过每档 17,040 个有效符号的检查。各自只保留入口两层、一层、一层，当前任务头的输出逐字节相同。参数规模不等于知识量。</p>
+<p>旧题中 745 道首次留出，三档父版均为 217 对、33 错、495 拒。相同输入的单头 Transformer 与直接查表完全同答。单线程 NumPy 计时中，完整注意力单条约 71 微秒，HCSN 共享状态约 184 微秒，查表约 8 微秒。1,408 个输入一批时，每条分别约 11.92、3.09 和 0.10 微秒。此计时只针对紧凑读出，未包含语言解析和全部 38 层。</p>
+</details>
+<details><summary>来源与复验</summary>
+<p>时域读头重置后消费单热来源与双极问码。五条运算行决定动作，十八条数位行负责加、减、乘的数字与进借位。整除用反复试减。页面用 JavaScript 浮点复算，数值舍入可能与 NumPy 略有不同。页面不从任意语言自行提取事件。输入不会发送到外部。</p>
+<p>在 GitHub 查看 <a href="https://github.com/TrillionniumFoundation/hepta-private-ci/tree/45dba783d735563ab0abee6f2c7554f25a6c03ce/tools/hcsn/programmed_stem_20261230/story_tier">三档写入与消融</a>、<a href="https://github.com/TrillionniumFoundation/hepta-private-ci/tree/45dba783d735563ab0abee6f2c7554f25a6c03ce/tools/hcsn/programmed_stem_20261230/story_hia">HIA 部署</a>、<a href="https://github.com/TrillionniumFoundation/hepta-private-ci/tree/0e490d2b82db9a0d05f3da0e36e041911a012514/tools/hcsn/programmed_stem_20261230/story_revise">编辑收据和迁移失败</a>。另见 <a href="https://github.com/TrillionniumFoundation/hepta-private-ci/tree/55b3d5d53e44d667af9bd43b89d1f378b4990ce2/tools/hcsn/programmed_stem_20261230/story_attention">同输入注意力对照</a>。数据来源为 <a href="https://github.com/arkilpatel/SVAMP">SVAMP</a> 与 <a href="https://github.com/chaochun/nlu-asdiv-dataset">ASDiv</a>。页面没有嵌入题面或标签。</p>
+</details></section>
+</main><script id="core">__CORE__</script><script id="ui">__UI__</script></html>
