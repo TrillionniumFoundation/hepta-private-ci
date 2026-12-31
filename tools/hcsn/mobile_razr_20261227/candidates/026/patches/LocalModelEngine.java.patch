@@ -1,0 +1,22 @@
+--- baseline/LocalModelEngine.java
++++ candidate/LocalModelEngine.java
+@@ -1311,6 +1311,19 @@
+         if(runtime!=expected||closed.get()||settingsBlocked)
+             throw new IllegalStateException("HCSN runtime generation changed during asset admission");
+         return model;
++    }
++    /** Two pinned assets for the distinct state316 ABI; never a Run or lease. */
++    LeasedStemStartAssets requireLeasedStemStartAssets(RuntimeGeneration expected)throws Exception{
++        if(expected==null||runtime!=expected||closed.get()||settingsBlocked||expected.source==null
++                ||!expected.configuration().leasedStemPhoneConfiguration())
++            throw new IllegalStateException("LEASED316_START_RUNTIME_UNAVAILABLE");
++        expected.source.unchanged();
++        LeasedStemStartAssets proof=LeasedStemStartAssets.read(context,expected);
++        expected.source.unchanged();
++        if(runtime!=expected||closed.get()||settingsBlocked)
++            throw new IllegalStateException("LEASED316_START_RUNTIME_CHANGED_DURING_ASSET_READ");
++        proof.require(expected);
++        return proof;
+     }
+     static RuntimeGeneration generation(RuntimeConfigTransaction.Snapshot source,ModelFileVerifier verifier)throws Exception{
+         return new RuntimeGeneration(RuntimeConfigTransaction.decode(source),source,verifier,null);

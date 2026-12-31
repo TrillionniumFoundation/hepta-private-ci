@@ -1,29 +1,40 @@
-# Razr 025 本地后台执行：实际拒绝已定位，026 修复推进中
+# Razr 025 实测状态与 026 修复进度
 
-025 已安装并通过原 UI 保存316状态GPU配置，但新的备忘录Start在业务交接前被拒绝。业务task ID仍为空，没有新316 GPU前向、笔记目标或新NPU成功。此前022 GPU与024 NPU的笔记成功保留各自身份，不能替代此次结果。
+最后核验到的手机安装版本是025。新316模型的原Start仅点击一次，在业务交接前拒绝；新备忘录、购物和机票查询均未因此完成。026的两项代码修复已通过各自HOST检查，完整组合仍待回取回归结果、打包、签装和真机验收。
 
-## 已定位的启动原因
+## 已确认的启动原因
 
-已读取精确025源码、实际JAR与完整原始手机PNG。`LocalRuntimeConfig.hcsnConfiguration()`对leased-stem返回true；之后`LocalModelEngine.requireHcsnModel()`进入`LeasedStemPhoneAssets.requireLegacy`，抛出`leased-stem requires distinct 316-F64 task consumer`，与手机原界面完全一致。旧gate只接受旧HcsnModel与旧单载荷哈希。
+实际025的配置判断接受316 profile，但启动资产检查仍经GeneralAppStartModelAdmission调用LocalModelEngine.requireHcsnModel，随后LeasedStemPhoneAssets.requireLegacy抛出“leased-stem requires distinct 316-F64 task consumer”。实际源补丁与完整原手机截图吻合。
 
-026候选新增独立双载荷typed准入，保留原runtime对象身份、前后source-currentness、closed/settings屏障，以及原StartAttempt。实际候选JAR上198项检查、严格ABI零豁免、JSON ABI与D8通过；HOST框架适配件未打入APK。候选UI明确提示手动选择NotallyX工作资料。尚未签装或通过真机业务。
+026接入独立316双载荷检查，保留原RuntimeGeneration身份、StartAttempt与handoff。目前要求手动选择工作资料中的NotallyX，并在就绪界面说明该范围。
 
-## 原会话与实际退出证据
+## 最新可核验状态
 
-原Start仅一次，主屏和外屏输入为零。恢复连接后的两次capture在900秒期限过期后的加锁前检查处拒绝，不能据此判断锁竞争；原inode锁检查成功。原release取得锁后因`original Start baseline is stale`拒绝，STATE原字节未变。
+| 项目 | 实际状态 |
+|---|---|
+| 025同签名安装、738字节GPU配置 | 已实测，数据、配置与无障碍保留 |
+| 新316手机业务执行 | Start拒绝，尚无新业务task ID |
+| 026 typed Start组件 | 198项实际生产类HOST检查通过，ABI无豁免、D8通过 |
+| 026携程初始化读取组件 | 91项行为检查、32项原EarlyCookie回归通过，保留16项方法依赖闭包 |
+| 026完整JAR | 已合成，5个现有类改变、2个新增、2799个父类字节保留 |
+| 完整JAR的791项回归 | MCP超时，启动及结果未确认，未用新键重复运行 |
+| 026签名、安装与手机测试 | 未执行 |
+| 新Hexagon316 R4 BASIC探针 | HOST准备完成，尚未实际执行 |
 
-随后只调用原协议读取手机`terminal.json`一次，实际记录`status=release_requested`、`reason=owned_display_ttl`，释放API与电源租约释放均未报错。其`release_verified=false`，明确要求独立任务、display、process缺席；原回执已取得，但整体释放仍未完成。正在资格化release专用兼容修复，将历史Start真实性与当前资源的新鲜观察分开，不修改原baseline，不增加输入权限。
+## 原虚拟屏幕会话释放
 
-## 其他实际进展
+原helper终止记录已实际读取：release_requested，原因为owned_display_ttl，并明确要求独立屏幕和任务缺席核验。该记录没有被当作释放成功。
 
-- 025 APK为58929267字节，SHA256 `2cf5215b6cae7e38c8273e8f3f5f7c7e9621f4bb64a8f9556b7082fc219ba1c8`；安装保留数据、配置、无障碍设置，没有Activity启动或界面输入，APK无INTERNET权限。
-- 025实际JAR的470项旧路径检查、controller的53+122+60项HOST检查通过；这些未覆盖到此次真实Start缺口，保留失败事实。
-- 携程原失败是权限页退出期间不一致读取。026候选限定原prepare、原deadline、完整Binder/cookie身份，丢弃旧样本后只完整重读一次。恢复源码漏掉的三处既有EarlyLaunchCookieBridge调用已经补齐，16项方法来源检查通过；实际业务回归仍待完成。
-- 京东仍在可见轮播child缺失处阻塞，没有查询成功或可用的输入授权。
-- Hexagon R4仅将DETAILED profiling改为BASIC，完整33文件源码已在[640afea3](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/640afea3ddf4f7147ad9f93b0996575b307712c0)发布；数值、真实正3004、期限和退出条件保持，真机执行仍待完成。
+原025释放首先因旧Start基线过期拒绝。独立release-only r1随后实际验证原请求、拒绝记录、当前历史和进程，但在原控制器方法中因缺少PRE_ADMISSION_FAILURE_PROTOCOL常量失败。STATE保留真实拒绝绑定，仍为未释放。
 
-## 能力与来源范围
+r2只补上这一原协议常量。116项消费者检查、4项persist集成和15项实际driver方法回归通过。根节点尚未执行r2，也没有复点Start、补发stop或重置原STATE。源码见相邻026目录release-only025；仍须原terminal与两次新鲜、完整的屏幕、任务和进程缺席核验。
 
-当前组件为39368个F32参数、30个F64记忆参数、32维已识别数值输入、316个F64状态、71维readout特征及28输出头。稠密部分使用Adreno GLES F32，递归部分使用Java StrictMath F64，HIA提供数值检查。它尚不是通用语言/手机foundation model，自主RSI、跨App泛化、购物下单和航班查询尚未完成。
+## 连接与后续
 
-AI MAX正常设备通道已恢复；历史tunnel/SSH错误不再描述当前连接。`ACTUAL-PROGRESS.json`保存原件大小和SHA及最新事实。`offline_checkpoint`与早期gate测试保留当时审阅范围，后续精确源码结论以上述实证为准。设备身份、原始手机界面和签名支持材料不放入公开仓库。当前未达到仅保留最终方案的验收条件。
+AI MAX连接曾恢复，完成上述终止记录和release-only r1；随后h的host_list、host_health、文件读取与进程调用均再次出现MCP request timed out。当前无法确认SSH或手机状态；这不等于主机离线或USB未授权。已发任务保留原幂等键，恢复后先对账。
+
+当前组件含39368个F32参数、30个F64记忆参数，输入32维、状态316个F64值、71个readout特征和28个头。稠密部分为Adreno GLES F32，递归为Java StrictMath F64，HIA提供原生数值检查。它尚不是通用手机大模型或自主RSI。
+
+旧GPU022和NPU024备忘录成功各有独立证据，新316路径必须单独通过。京东024完整树读取失败，携程024权限切换读取失败，026修复仍待手机验证。购物下单、机票查询、全APP后台测试、全部旧模型退役和最终清理尚未完成。
+
+恢复后先核对未知作业并释放旧会话，再核验签装026；新建自有虚拟屏幕、手动选NotallyX、仅启动一次，验证实际推理、业务回读与资源释放。随后执行R4实际NPU门和其他APP回归。所有输入仍限定自有虚拟屏幕。

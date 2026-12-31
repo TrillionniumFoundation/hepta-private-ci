@@ -2,7 +2,7 @@
   "schema": "hepta.razr025.observed-progress.v1",
   "status": "installed-new316-start-blocked-no-business-pass",
   "evidence_recorded_date": "2026-12-31",
-  "evidence_scope": "Original signed package, owned UI configuration, one rejected Start, original post-Start PNG and refusal evidence, original release refusal and later read-only helper terminal observation.",
+  "evidence_scope": "Original025 installed/rejected Start/terminal/failed compatibility A1; HOST-qualified026 component sources. Complete026 packaging, actual release and device execution pending.",
   "installed": {
     "version_code": 568766025,
     "version_name": "0.568766025.0-hcsn-local-bg",
@@ -140,8 +140,8 @@
     },
     "last_observed_state": {
       "name": "STATE-AFTER.json",
-      "bytes": 22329,
-      "sha256": "458636aa03ad47f23d1411252879326da1aacc730d7ce8cea881c8f336689bf8"
+      "bytes": 23562,
+      "sha256": "aca0e82d8292976c9e21fe9b21eb20a06301a22d81f9471325f5547a9b6ab5be"
     },
     "confirmed_source_integration_gap": {
       "class": "GeneralAppStartModelAdmission",
@@ -203,6 +203,51 @@
         "bytes": 1465,
         "sha256": "275f44da038b80692c11509694e148555884f70f11c4d3ae51dc793ab5dd2947"
       }
+    },
+    "release_only_compatibility_a1": {
+      "passed": false,
+      "owned_release_verified": false,
+      "original_refusal_observation_validated": true,
+      "error": "AttributeError: 'ReleaseOnlyConsumer' object has no attribute 'PRE_ADMISSION_FAILURE_PROTOCOL'",
+      "new_phone_inputs": 0,
+      "new_stop_requests": 0,
+      "historical_input_authority_extended": false,
+      "state_changed_to_record_validated_refusal": true,
+      "state_was_not_reset": true,
+      "raw_stdout": {
+        "bytes": 3913,
+        "sha256": "7e9db6fa2d258e16c1901946571c400a4f7debcce7b4b1ed838a71036c12f8ca"
+      }
+    },
+    "release_only_compatibility_r2": {
+      "frozen_host_component": true,
+      "root_source_byte_comparison_passed": true,
+      "single_change": "Explicit original PRE_ADMISSION_FAILURE_PROTOCOL assignment",
+      "host_checks": {
+        "consumer": 116,
+        "persist_integration": 4,
+        "actual_driver_methods": 15
+      },
+      "actual_driver_methods": [
+        "reconcile_business",
+        "general_release_start_admission"
+      ],
+      "old_observation_rejected_as_stale": true,
+      "fresh_observation_fixture_is_host_mock": true,
+      "entrypoint_executed": false,
+      "actual_release_verified": false,
+      "handoff": {
+        "bytes": 5932,
+        "sha256": "23f047aa3ce425b71d182f669a15331bb87b99cc246d368f8cf008f64c6b7598"
+      },
+      "binding": {
+        "bytes": 8589,
+        "sha256": "6f3b6c289bad6faec78ab76ba1706f0054938fdaa9400906b2023fa54e2e2b66"
+      },
+      "actual_driver_regression": {
+        "bytes": 4478,
+        "sha256": "fe279e29610671325d4721145950940c4b7382f177136a00a5139fb13664ff30"
+      }
     }
   },
   "cold_start": {
@@ -250,14 +295,22 @@
       "tunnel_client_not_connected",
       "proxy dialer did not pass back a connection"
     ],
-    "tunnel_responding_again": true,
-    "current_ai_max_ssh_reachable": true,
-    "current_ai_max_ssh_status": "healthy",
-    "normal_host_health_verified": true,
-    "shared_ssh_configuration_changed": false,
-    "phone_observation_unavailable": false,
-    "post_reconnect_ui_inputs": 0,
-    "permission_denial": false
+    "intermediate_normal_ai_max_host_health_passed": true,
+    "intermediate_original_terminal_read_passed": true,
+    "current_ai_max_ssh_reachable": null,
+    "current_ai_max_ssh_status": "not_observable_through_timed_out_MCP",
+    "current_mcp_status": "MCP request timed out",
+    "timed_out_tools": [
+      "h.host_list",
+      "h.host_health",
+      "h.read_multiple_files",
+      "h.process_start"
+    ],
+    "phone_observation_unavailable": true,
+    "new_phone_inputs_since_original_Start": 0,
+    "permission_denial": false,
+    "authentication_error_returned": false,
+    "unknown_remote_launches_retried_with_new_key": false
   },
   "candidate026": {
     "installed": false,
@@ -285,9 +338,33 @@
       "original_early_cookie_bridge_preserved": true,
       "changed_existing_classes": 2,
       "actual_phone_test_pending": true,
-      "actual_host_behavior_tests_pending": true,
-      "jar_sha256": "f9ee98207ba989a74de93a8517deacec8cea5c4fedf26202a828693557e2ff8a"
+      "actual_host_behavior_tests_pending": false,
+      "jar_sha256": "f9ee98207ba989a74de93a8517deacec8cea5c4fedf26202a828693557e2ff8a",
+      "actual_host_behavior_checks": 91,
+      "original_early_cookie_checks": 32,
+      "behavior_qualification": {
+        "bytes": 7697,
+        "sha256": "7104e5e637dc7288c7e7e2c0dc288905fd89def4207a8c41ce97d0f06bd7e93c"
+      }
     },
-    "old025_release_compatibility": "separate historical Start verification and fresh resource observations; qualification in progress"
+    "old025_release_compatibility": "r2 HOST passed; root actual release not executed",
+    "combined_jar": {
+      "bytes": 8343561,
+      "sha256": "860d6402e95fa6de28ab1eaa8920c7c3d9541521663afc017ac9318b699cec91",
+      "changed_existing_classes": 5,
+      "added_classes": 2,
+      "unchanged_parent_classes": 2799,
+      "composition_sha256": "c697ae42cbc4032484f0e708005de47850821119acaf5b80186d80a363d42e35",
+      "observed_by_build_agent": true,
+      "root_original_receipt_read": false
+    },
+    "combined_qualification": {
+      "expected_checks": 791,
+      "result": "UNKNOWN_MCP_TIMEOUT",
+      "launch_acknowledged": false,
+      "passed": null,
+      "rerun_with_new_key": false
+    },
+    "unsigned_apk_complete": false
   }
 }

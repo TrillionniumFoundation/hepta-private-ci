@@ -1,0 +1,125 @@
+--- baseline/ProfileOwnedTask.java
++++ candidate/ProfileOwnedTask.java
+@@ -606,6 +606,7 @@
+     private volatile Map<String,Object> lastLeafValidation=Collections.emptyMap();
+     private volatile Map<String,Object> firstRootRefusal=Collections.emptyMap();
+     private volatile Map<String,Object> permissionReadRefusal=Collections.emptyMap();
++    private volatile Map<String,Object> initializationLaunchPermissionReadDiagnostics;
+     private volatile Map<String,Object> initializationTaskInfoReadDiagnostics=Collections.emptyMap();
+     private PublicOwnGroupPhysicalFence.OwnedTaskInfoReadChanged initializationTaskInfoRetry;
+     private Map<String,Object> permissionEvidence=Collections.emptyMap();
+@@ -947,6 +948,84 @@
+     /** A separate owner-only preparation state. The private marker is created
+      * only after the original complete permission proof; no text/error matching.
+      * Ordinary observe/window never accept a permission top. */
++
++    /** Authenticated original prepare request only. The changed sample itself
++     * supplies no permission, window, input, or cleanup authority. */
++    public synchronized String initializationLaunchState(long deadline,BrokerProtocol.Config config,
++            BrokerProtocol.Request request)throws Exception{
++        need(config!=null,"PROFILE_INITIALIZATION_LAUNCH_CONFIG_REQUIRED");
++        if(!config.generalAppLease||!(target instanceof ProfileTarget)||!ProfileTarget.CTRIP.equals(target.packageName))
++            return initializationState(deadline);
++        need(config.publicOwnGroupScope!=null&&config.profileTarget!=null&&config.profileTarget.same(target)
++                &&generation.equals(config.generation)&&request!=null&&requestId.equals(request.requestId)
++                &&generation.equals(request.generation)&&"prepare".equals(request.operation)
++                &&target.packageName.equals(request.packageName)&&target.sha256.equals(request.profileTargetSha256)
++                &&config.publicOwnGroupScope.sha256.equals(request.displayScopeSha256)
++                &&request.generalPermission!=null&&publicHistory!=null&&display>1
++                &&prepared&&dispatchMarked&&startAccepted&&!retiring&&!identityUnknown
++                &&!leafRemoveAttempted&&!leafRemoved&&!rootDeleteAttempted&&!rootRemoved,
++                "PROFILE_INITIALIZATION_LAUNCH_SCOPE");
++        need(deadline==Math.min(request.deadline,config.expiresElapsedMs)
++                &&deadline==platform.publicHistoryDeadline()&&platform.now()>=config.publicOwnGroupScope.createdElapsedMs
++                &&platform.now()<deadline,"PROFILE_INITIALIZATION_LAUNCH_DEADLINE");
++        if(leaf!=null)return initializationState(deadline);
++        need(!generalLaunchPermissionRead&&generalLaunchPermissionBinding==null,
++                "PROFILE_INITIALIZATION_LAUNCH_READ_REENTERED");
++        if(generalLaunchPermissionDeadline<0)generalLaunchPermissionDeadline=deadline;
++        need(generalLaunchPermissionDeadline==deadline,"PROFILE_INITIALIZATION_LAUNCH_DEADLINE");
++        generalLaunchPermissionRead=true;
++        try{return initializationState(deadline);}
++        finally{generalLaunchPermissionRead=false;}
++    }
++
++    /** One complete replacement only, after the existing retainer has proved
++     * both actual cookie objects and the complete before/after task identity.
++     * The replacement reads global/root/leaf/history again without catching
++     * any new refusal. Ordinary and retired reads never enter this branch. */
++    private BackgroundOwnedSingleTask.Task replaceInitializationLaunchPermissionRead(boolean visible,long deadline,
++            String deadlineCode,ProfilePermissionTransient.ReadChanged changed)throws Exception{
++        GeneralLaunchPermissionBinding binding=generalLaunchPermissionBinding;
++        need(visible&&"PROFILE_PERMISSION_READ_DEADLINE".equals(deadlineCode)
++                &&binding!=null&&binding.changed==changed&&generalLaunchPermissionRead
++                &&deadline==binding.deadline&&deadline==platform.publicHistoryDeadline(),
++                "PROFILE_INITIALIZATION_LAUNCH_REPLACEMENT_SCOPE");
++        binding.require(this,changed,platform.now());
++        need(!initializationRecentResampleUsed,"PROFILE_INITIALIZATION_RESAMPLE_EXHAUSTED");
++        initializationRecentResampleUsed=true;
++        final long rejectedAt=platform.now();
++        recordInitializationLaunchPermissionRead(changed,deadline,rejectedAt,"REJECTED_SAMPLE_DISCARDED",false);
++        boolean complete=false;
++        try{
++            platform.guard();actual(true);long now=platform.now();
++            need(now>=rejectedAt&&now<deadline&&deadline-now>20,deadlineCode);
++            platform.pause();platform.guard();actual(true);
++            need(platform.now()>=now&&platform.now()<deadline,deadlineCode);
++            binding.require(this,changed,platform.now());
++            BackgroundOwnedSingleTask.Task current=observeTreeSample(visible,changed);
++            binding.require(this,changed,platform.now());platform.guard();actual(true);
++            need(platform.now()>=now&&platform.now()<deadline,deadlineCode);
++            complete=true;
++            recordInitializationLaunchPermissionRead(changed,deadline,rejectedAt,"REPLACEMENT_COMPLETE",true);
++            return current;
++        }finally{
++            if(!complete)recordInitializationLaunchPermissionRead(changed,deadline,rejectedAt,"REPLACEMENT_REFUSED",false);
++        }
++    }
++    private void recordInitializationLaunchPermissionRead(ProfilePermissionTransient.ReadChanged changed,
++            long deadline,long rejectedAt,String stage,boolean complete){
++        Map<String,Object> out=new LinkedHashMap<String,Object>();
++        out.put("schema","hepta.profile-initialization-launch-permission-read.v1");
++        out.put("target_sha256",target.sha256);out.put("original_read_change_code",changed.code);
++        out.put("first_rejected_elapsed_ms",rejectedAt);out.put("observed_elapsed_ms",platform.now());
++        out.put("original_deadline_elapsed_ms",deadline);out.put("stage",stage);
++        out.put("maximum_complete_read_replacements",1);out.put("lifetime_resample_budget_used",initializationRecentResampleUsed);
++        out.put("replacement_complete",complete);out.put("deadline_extended",false);
++        out.put("discarded_sample_accepted",false);out.put("permissions_changed_proven",false);
++        out.put("input_replayed",false);out.put("allows_input_or_cleanup",false);
++        out.put("serialized_evidence_is_authority",false);
++        initializationLaunchPermissionReadDiagnostics=Collections.unmodifiableMap(out);
++    }
++
+     public synchronized String initializationState(long deadline)throws Exception{
+         need(startAccepted&&!retiring,"PROFILE_TASK_NOT_ACTIVE");platform.guard();actual(true);
+         need(platform.now()<deadline,"PROFILE_PERMISSION_READ_DEADLINE");
+@@ -2677,6 +2756,8 @@
+         out.put("last_leaf_validation",lastLeafValidation);
+         out.put("permission_transient",permissionEvidence);
+         out.put("permission_first_read_mismatch",firstPermissionReadMismatch());
++        if(initializationLaunchPermissionReadDiagnostics!=null)
++            out.put("initialization_launch_permission_read",initializationLaunchPermissionReadDiagnostics);
+         if(!physicalPresentationReadDiagnostics.isEmpty())
+             out.put("physical_presentation_read_diagnostics",physicalPresentationReadDiagnostics);
+         if(!initializationFocusReadDiagnostics.isEmpty())
+@@ -2732,6 +2813,9 @@
+         for(int attempt=0;attempt<3;attempt++){
+             try{return observeTreeSample(visible,pinned);}
+             catch(ProfilePermissionTransient.ReadChanged changed){
++                if(generalLaunchPermissionRead&&generalLaunchPermissionBinding!=null
++                        &&generalLaunchPermissionBinding.changed==changed)
++                    return replaceInitializationLaunchPermissionRead(visible,deadline,deadlineCode,changed);
+                 if(changed.exitedRoot!=null){
+                     // A discarded permission-to-App pair is not a first claim or a proof.
+                     // Both samples must retain this coordinator's actual owned capabilities.
+--- baseline/BackgroundDisplayBroker.java
++++ candidate/BackgroundDisplayBroker.java
+@@ -1207,7 +1207,7 @@
+             guard(r,true);
+             if(initialization){
+                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PROFILE_INITIALIZATION_READ);
+-                profilePreparationState=profileOwnedTask.initializationState(Math.min(r.deadline,expires));
++                profilePreparationState=profileOwnedTask.initializationLaunchState(Math.min(r.deadline,expires),config,r);
+                 if(!"WAITING".equals(profilePreparationState)){observed=true;break;}
+             }else if(config.generalAppLease
+                     ?profileOwnedTask.observeGeneralLaunch(config,Math.min(r.deadline,expires))

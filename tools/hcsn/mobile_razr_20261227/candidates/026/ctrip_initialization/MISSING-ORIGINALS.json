@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "bytes": 7697,
+      "path": "tests-r2/RESULT.json",
+      "reason": "Original JSON bytes not present in local tool cache; original digest retained. No reconstruction as original.",
+      "sha256": "7104e5e637dc7288c7e7e2c0dc288905fd89def4207a8c41ce97d0f06bd7e93c"
+    },
+    {
+      "bytes": 820,
+      "path": "tests-r2/BASELINE.json",
+      "reason": "Original JSON bytes not present locally; digest retained.",
+      "sha256": "659ed728f447d2960d7b2bff1192d23a7b9fb597ebdc448031b9391e16284e72"
+    },
+    {
+      "path": "tests-r2/RUN.json",
+      "reason": "Original full JSON not locally cached; successful job stdout and its displayed summary retained privately."
+    },
+    {
+      "path": "tests-r2/inherited_cookie.stdout.txt",
+      "reason": "Standalone original file/pin not cached; complete case text recovered only as labelled extraction from job stdout."
+    },
+    {
+      "bytes": 6758,
+      "path": "assembled-r2/compose_methods.stdout.txt",
+      "reason": "Exact stage file not locally cached. Original composition records successful exit and this pin.",
+      "sha256": "519bc098ac4553c0a2ef2a0e58892a9395c1b1e0058fbc462924be62facbbf2c"
+    },
+    {
+      "path": "INHERITED-BRIDGE-SOURCE.diff",
+      "reason": "Exact diff not cached. Exact source builder contains the three inherited bridge reconciliations and preserves strict matching."
+    },
+    {
+      "bytes": 276146,
+      "path": "baseline-source/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+      "reason": "Full original source bytes not locally cached; source builder pins this exact declaration.",
+      "sha256": "e19261e55ddf58776ac0932746efb82efe119da05013b97e1d471bf3d31e716d"
+    },
+    {
+      "path": "source-r3/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+      "reason": "Full generated source not locally cached. Exact source delta and source builder recovered; not generated again here."
+    },
+    {
+      "bytes": 13226,
+      "path": "tests-r2/inherited-source/org/trillionnium/hepta/background/EarlyLaunchCookieHostTest.java",
+      "reason": "Full inherited test source not locally cached.",
+      "sha256": "a75968f23d74b5b0f24d23f495c135901deac8441f184c5e130bf2da939ed823"
+    }
+  ],
+  "schema": "hepta026.ctrip-local-cache-gaps.v1",
+  "test_reruns": 0
+}
