@@ -1,0 +1,181 @@
+{
+  "edition": "language-adopt-v1",
+  "models": [
+    2941,
+    2942,
+    2943,
+    2944
+  ],
+  "windows": [
+    {
+      "id": 12,
+      "bytes": 176754,
+      "middle": [
+        71992,
+        104761
+      ],
+      "observe": [
+        115584,
+        123777
+      ],
+      "approve": [
+        123777,
+        127874
+      ],
+      "blind": [
+        127874,
+        136067
+      ],
+      "wrong": 1342
+    },
+    {
+      "id": 1342,
+      "bytes": 752487,
+      "middle": [
+        359859,
+        392628
+      ],
+      "observe": [
+        492480,
+        500673
+      ],
+      "approve": [
+        500673,
+        504770
+      ],
+      "blind": [
+        504770,
+        512963
+      ],
+      "wrong": 84
+    },
+    {
+      "id": 84,
+      "bytes": 428903,
+      "middle": [
+        198067,
+        230836
+      ],
+      "observe": [
+        309248,
+        317441
+      ],
+      "approve": [
+        317441,
+        321538
+      ],
+      "blind": [
+        321538,
+        329731
+      ],
+      "wrong": 2009
+    },
+    {
+      "id": 2009,
+      "bytes": 1283088,
+      "middle": [
+        625159,
+        657928
+      ],
+      "observe": [
+        1005184,
+        1013377
+      ],
+      "approve": [
+        1013377,
+        1017474
+      ],
+      "blind": [
+        1017474,
+        1025667
+      ],
+      "wrong": 1661
+    },
+    {
+      "id": 1661,
+      "bytes": 587736,
+      "middle": [
+        277483,
+        310252
+      ],
+      "observe": [
+        494976,
+        503169
+      ],
+      "approve": [
+        503169,
+        507266
+      ],
+      "blind": [
+        507266,
+        515459
+      ],
+      "wrong": 2701
+    },
+    {
+      "id": 2701,
+      "bytes": 1256503,
+      "middle": [
+        611867,
+        644636
+      ],
+      "observe": [
+        1152064,
+        1160257
+      ],
+      "approve": [
+        1160257,
+        1164354
+      ],
+      "blind": [
+        1164354,
+        1172547
+      ],
+      "wrong": 12
+    }
+  ],
+  "pins": {
+    "joint_books/acquire.py": "0c7948483b5a78dc78297d0217f8d291c1d2135aa36e772b9111ca5c341c6f36",
+    "joint_books/compare.py": "fe4f70b5dffd7bd59d04d1a67c29da2538171297958e5e64d8c8f5dfc0c75e76",
+    "joint_books/control.py": "e25501ae2d78dea9f413253c4f555f4fa332934b427981f474d517c606d4ece8",
+    "joint_books/smooth.py": "7e378e9e2420da33950bd01665f551d723ecf1793d3077e2aed61c8a52f7cfef",
+    "joint_books/BOOKS.json": "a5bcf8e9dfeca8b3536ff0d74fccd624859f3471ae60944d697143614366cf5d",
+    "joint_books/PLAN_ZH.md": "97309cffb4f7612ac4e285e9df11b8436e808ba21cad6346bb7c5937f6843390",
+    "joint_story_hia/verify.py": "de133bec9ee3dc41550e54f72b01570adcc689145c5e7fcb11e28d1de6820a48",
+    "joint_story_hia/engine_hia.py": "7ad3165b4369400f238de991f02fa2640589aa224121d01f9edb8e6d66bf4b1d",
+    "joint_story_hia/predict.hepta": "53753f0822376d0d339ef06cb93e0b266a077ec97e9bcb9d3ab8be5846591f3f",
+    "joint_story/sparse_read.py": "5946ed6fee04c959758ce3c94e37d8bd683e3247744bf3e38a443f910e749e7e",
+    "joint_story/radix.py": "e389ee0ae39ba9b8f7af862cb758f897e956333fe16f468034791d02947a125d",
+    "joint_story/story.py": "c1aa95c76b71c3968edbb56be850962b0bcf05e0906677c0f3988b0080b62feb",
+    "joint_story/RESULTS.json": "0ad648cc9712ac88872c7a9f3313bef434d9505da5bc427579345095d6dea548",
+    "joint_story/BASE.json": "67223f8472a3470ec7c8319ed8978fcff2b34f4c15c9e77df01f0500790c90c1"
+  },
+  "targets": [
+    8192,
+    4096,
+    8192
+  ],
+  "local": {
+    "min_brier_gain": 0.001,
+    "max_nll_loss": 0
+  },
+  "global_old_validation": {
+    "max_brier_loss": 0.0001,
+    "max_nll_loss": 0.001
+  },
+  "arms": [
+    "local_gate",
+    "local_force",
+    "frozen_kn8",
+    "mismatch_force",
+    "direct_same",
+    "direct_gate",
+    "edited_bigram",
+    "frozen_wb4",
+    "frozen_wb8",
+    "edited_wb8",
+    "pooled_force",
+    "pooled_gate",
+    "rollback"
+  ]
+}
