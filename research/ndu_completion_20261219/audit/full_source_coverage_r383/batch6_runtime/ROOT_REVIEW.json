@@ -1,0 +1,45 @@
+{
+  "schema": "root-audit-runtime6-join-v1",
+  "status": "ROOT_ACCEPTED_SOURCE_AUDIT",
+  "snapshot": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "packet": {
+    "blob": "4132ac77d1dec5f43223e71259492602410e740d",
+    "bytes": 544990,
+    "sha256": "c92a12b1a1afaffd133482dc766c6df5df060daffbb9c060d102cfb624028aff"
+  },
+  "source_files": 6,
+  "source_bytes": 99376,
+  "checks": 46,
+  "parent": {
+    "accepted": 1662,
+    "remaining": 2236,
+    "bytes": 378597,
+    "sha256": "4309522dcba1f2f483038e26791cc717535aafa08b24439c1c8df246d6fe96cc"
+  },
+  "successor": {
+    "accepted": 1668,
+    "remaining": 2230,
+    "total": 3898,
+    "bytes": 377736,
+    "sha256": "e7fc0bfc0baa32bb5be3a97478acd18492f1781f592a164092136183c422476a"
+  },
+  "read_scope": {
+    "delegated_full_source_files": 6,
+    "root_full_read": "membership, all six semantic notes, README, source ledger, caller correction, current applicability, support scope; critical consume_output/read_output and live caller source",
+    "support_credit": 0,
+    "current_identity_credit": 0
+  },
+  "findings": [
+    "Core drain timeout discards already-read buffered bytes after abort; actual UserShellCommandTask caller joined.",
+    "TRACE includes environment values; no actual secret or leak observed.",
+    "Unix app-server command_exec has a distinct drain path; not included in core diagnosis."
+  ],
+  "validation": {
+    "rust_compiles": 0,
+    "rust_tests": 0,
+    "H": 0,
+    "model_calls": 0,
+    "claims_full_current_repository": false
+  },
+  "library_status": "NEW_PACKET_PENDING_LOCAL_STAGE_ENVIRONMENT_OFFLINE"
+}
