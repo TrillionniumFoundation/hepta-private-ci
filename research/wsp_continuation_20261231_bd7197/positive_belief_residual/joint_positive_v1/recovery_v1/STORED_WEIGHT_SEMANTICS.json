@@ -1,0 +1,300 @@
+{
+  "schema": "hepta.joint-positive.stored-readout-semantics.bd719729.v1",
+  "source_commit": "cd00163976b05174ff207b935dad3917942df479",
+  "source_path": "tools/hcsn/task_edit_20261230_r2/model.py",
+  "source_sha256": "5271d78e737546038f73feb27693d1cd2df09102d45fa79e86ee27894ab2a599",
+  "feature_names": [
+    "u0",
+    "u1",
+    "u2",
+    "u3",
+    "u000",
+    "u001",
+    "u002",
+    "u003",
+    "u011",
+    "u012",
+    "u013",
+    "u022",
+    "u023",
+    "u033",
+    "u111",
+    "u112",
+    "u113",
+    "u122",
+    "u123",
+    "u133",
+    "u222",
+    "u223",
+    "u233",
+    "u333"
+  ],
+  "score_convention": "row1-row0",
+  "hcsn_primitives": [
+    "fast.boundary[0,0]-fast.boundary[0,1]",
+    "fast.ready[0,0]-fast.ready[0,1]",
+    "slow.boundary[0,0]-slow.boundary[0,1]",
+    "slow.ready[0,0]-slow.ready[0,1]"
+  ],
+  "hcsn_timing": "After the actual terminal zero query in the frozen R2 model.",
+  "ewma_primitives": "Four fixed EWMA values, decays from fast db,fast da,slow db,slow da; observation signs [1,-1,1,-1], then one terminal decay. These are not neural boundary/ready states.",
+  "scope": "Description of already-qualified actual stored readout. No new model/LP/state/R4 read; not an internal-operator causality claim.",
+  "probes": {
+    "hcsn": {
+      "qualification_sha256": "1dffabd57ef13895019ec3f790645689165c9f943f471781757e81cc1f2eec8e",
+      "candidate_array_sha256": "3dfc665db84401ec4be1fa951dea92995fb979526baad6a189a269b7d065b4ff",
+      "old_score_updates_exact": [
+        "-35630187/8388608",
+        "0",
+        "0",
+        "8454707/33554432",
+        "-3687701/131072",
+        "0",
+        "0",
+        "8195095/524288",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1242585/8192",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "q_a_exact": [
+        "10018171/67108864",
+        "0",
+        "0",
+        "0",
+        "0",
+        "318565/4194304",
+        "8891147/67108864",
+        "0",
+        "0",
+        "9001779/134217728",
+        "0",
+        "16629555/1073741824"
+      ],
+      "old_changed_f32_words": 10,
+      "actual_old24_cost_exact": "4380253953476265624776335/9671406556917033397649408",
+      "actual_q24_cost_exact": "2198956315635337587001433/19342813113834066795298816",
+      "actual_total_cost_exact": "10959464222587868836554103/19342813113834066795298816",
+      "old_changed_coordinates": [
+        {
+          "index": 0,
+          "name": "u0",
+          "score_coefficient_update_exact": "-35630187/8388608",
+          "approx": -4.247449278831482
+        },
+        {
+          "index": 3,
+          "name": "u3",
+          "score_coefficient_update_exact": "8454707/33554432",
+          "approx": 0.2519699037075043
+        },
+        {
+          "index": 4,
+          "name": "u000",
+          "score_coefficient_update_exact": "-3687701/131072",
+          "approx": -28.134925842285156
+        },
+        {
+          "index": 7,
+          "name": "u003",
+          "score_coefficient_update_exact": "8195095/524288",
+          "approx": 15.630903244018555
+        },
+        {
+          "index": 13,
+          "name": "u033",
+          "score_coefficient_update_exact": "1242585/8192",
+          "approx": 151.6827392578125
+        }
+      ],
+      "old_nonzero_change_count": 5,
+      "q_nonzero_pairs": [
+        {
+          "index": 0,
+          "p": 0.6,
+          "h": 0,
+          "feature": "q_plus-q_minus",
+          "actual_effective_a_exact": "10018171/67108864",
+          "approx": 0.14928238093852997
+        },
+        {
+          "index": 5,
+          "p": 0.75,
+          "h": 0.02,
+          "feature": "q_plus-q_minus",
+          "actual_effective_a_exact": "318565/4194304",
+          "approx": 0.07595181465148926
+        },
+        {
+          "index": 6,
+          "p": 0.75,
+          "h": 0.1,
+          "feature": "q_plus-q_minus",
+          "actual_effective_a_exact": "8891147/67108864",
+          "approx": 0.132488414645195
+        },
+        {
+          "index": 9,
+          "p": 0.9,
+          "h": 0.02,
+          "feature": "q_plus-q_minus",
+          "actual_effective_a_exact": "9001779/134217728",
+          "approx": 0.06706847995519638
+        },
+        {
+          "index": 11,
+          "p": 0.9,
+          "h": 0.3,
+          "feature": "q_plus-q_minus",
+          "actual_effective_a_exact": "16629555/1073741824",
+          "approx": 0.015487479977309704
+        }
+      ],
+      "q_nonzero_pair_count": 5
+    },
+    "ewma": {
+      "qualification_sha256": "ef997fcdeaf0c88562ef22b57c72023291049b0438084cf184eb3341c9cd95e6",
+      "candidate_array_sha256": "8bbe7ec9ea32734e398ac07b72245404aad479d8d9bb73e0c20f7aa3d4da8a2e",
+      "old_score_updates_exact": [
+        "-122634965/134217728",
+        "0",
+        "0",
+        "13180763/268435456",
+        "-4479499/16777216",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "8979403/8388608",
+        "0",
+        "13624291/67108864",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "q_a_exact": [
+        "9212431/67108864",
+        "0",
+        "0",
+        "0",
+        "0",
+        "7952269/134217728",
+        "9491081/67108864",
+        "0",
+        "0",
+        "4580107/67108864",
+        "12242941/536870912",
+        "11354317/536870912"
+      ],
+      "old_changed_f32_words": 10,
+      "actual_old24_cost_exact": "4376621917282611056489475/9671406556917033397649408",
+      "actual_q24_cost_exact": "4322553687595554216841275/38685626227668133590597632",
+      "actual_total_cost_exact": "21829041356725998442799175/38685626227668133590597632",
+      "old_changed_coordinates": [
+        {
+          "index": 0,
+          "name": "u0",
+          "score_coefficient_update_exact": "-122634965/134217728",
+          "approx": -0.9137016907334328
+        },
+        {
+          "index": 3,
+          "name": "u3",
+          "score_coefficient_update_exact": "13180763/268435456",
+          "approx": 0.049102168530225754
+        },
+        {
+          "index": 4,
+          "name": "u000",
+          "score_coefficient_update_exact": "-4479499/16777216",
+          "approx": -0.26699894666671753
+        },
+        {
+          "index": 11,
+          "name": "u022",
+          "score_coefficient_update_exact": "8979403/8388608",
+          "approx": 1.0704282522201538
+        },
+        {
+          "index": 13,
+          "name": "u033",
+          "score_coefficient_update_exact": "13624291/67108864",
+          "approx": 0.20301775634288788
+        }
+      ],
+      "old_nonzero_change_count": 5,
+      "q_nonzero_pairs": [
+        {
+          "index": 0,
+          "p": 0.6,
+          "h": 0,
+          "feature": "q_plus-q_minus",
+          "actual_effective_a_exact": "9212431/67108864",
+          "approx": 0.13727591931819916
+        },
+        {
+          "index": 5,
+          "p": 0.75,
+          "h": 0.02,
+          "feature": "q_plus-q_minus",
+          "actual_effective_a_exact": "7952269/134217728",
+          "approx": 0.059249021112918854
+        },
+        {
+          "index": 6,
+          "p": 0.75,
+          "h": 0.1,
+          "feature": "q_plus-q_minus",
+          "actual_effective_a_exact": "9491081/67108864",
+          "approx": 0.1414281278848648
+        },
+        {
+          "index": 9,
+          "p": 0.9,
+          "h": 0.02,
+          "feature": "q_plus-q_minus",
+          "actual_effective_a_exact": "4580107/67108864",
+          "approx": 0.06824891269207001
+        },
+        {
+          "index": 10,
+          "p": 0.9,
+          "h": 0.1,
+          "feature": "q_plus-q_minus",
+          "actual_effective_a_exact": "12242941/536870912",
+          "approx": 0.022804254665970802
+        },
+        {
+          "index": 11,
+          "p": 0.9,
+          "h": 0.3,
+          "feature": "q_plus-q_minus",
+          "actual_effective_a_exact": "11354317/536870912",
+          "approx": 0.021149063482880592
+        }
+      ],
+      "q_nonzero_pair_count": 6
+    }
+  }
+}

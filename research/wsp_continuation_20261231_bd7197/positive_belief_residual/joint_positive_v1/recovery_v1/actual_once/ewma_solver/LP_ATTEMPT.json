@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.joint-positive.remaining-ewma-lp.bd719729.v1",
+  "case": "ewma",
+  "status": "solver_running",
+  "lp_call_attempts": 1,
+  "original_hcsn_lp_calls": 1,
+  "hcsn_lp_repeated": false,
+  "state_generation_calls": 0,
+  "core_forward_calls": 0,
+  "candidate_fields_generated": 0,
+  "source_freeze_sha256": "3b83c86f878f60e7b32ee8cba2bdeafae87652247970c578013034b54ab15bb8",
+  "original_source_freeze_sha256": "51213c4efc30f1b6c186977646ebbba17405434fd32396014d46f8c7ffe96f3f",
+  "arrays_sha256": "aec1a08d545a193cb87f10ccbd7c5fa4e8605fe2ad75e2cf2b44b6e47eeb7cda",
+  "solver_options": {
+    "presolve": true,
+    "maxiter": 10000,
+    "time_limit": 10.0,
+    "primal_feasibility_tolerance": 1e-09,
+    "dual_feasibility_tolerance": 1e-09,
+    "simplex_dual_edge_weight_strategy": "steepest-devex"
+  },
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "before_solver": {
+    "process_status": {
+      "VmPeak": "288800 kB",
+      "VmSize": "288800 kB",
+      "VmRSS": "78284 kB",
+      "Threads": "1"
+    },
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "affinity": [
+      0
+    ]
+  }
+}

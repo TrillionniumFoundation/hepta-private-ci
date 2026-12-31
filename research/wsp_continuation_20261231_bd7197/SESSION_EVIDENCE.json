@@ -98,7 +98,7 @@
       "numeric_gate_passed": true
     }
   },
-  "modified_at_utc": "2026-12-31T10:46:22.376525+00:00",
+  "modified_at_utc": "2026-12-31T11:48:36.968978+00:00",
   "posterior_residual_status": {
     "original_primal_lp_count": 2,
     "original_primal_status": "both solver-reported buffered infeasible",
@@ -130,11 +130,42 @@
     "unbounded_budget_impossibility_claimed": false
   },
   "posterior_readout_adjustment_status": {
-    "state": "SEPARATELY_PLANNED",
+    "state": "BOTH_F32_FIELDS_ADMITTED_UNDER_ORIGINAL_TRAIN_CONTRACT",
     "old_24_dimensional_readout_editable": true,
     "posterior_coefficients_nonnegative": true,
     "original_budget": 4,
-    "max_new_primal_lps": 2,
-    "evaluation_requires_f32_training_contract_pass_and_frozen_candidate": true
+    "new_primal_lps": 2,
+    "original_failed_attempt_science_exit_code": 1,
+    "hcsn_resolves_in_continuation": 0,
+    "ewma_lps_in_continuation": 1,
+    "formal_guard_calls": 2,
+    "original_rows_checked_per_field": 354,
+    "candidate_count": 2,
+    "candidate_field_sha256": {
+      "hcsn": "3dfc665db84401ec4be1fa951dea92995fb979526baad6a189a269b7d065b4ff",
+      "ewma": "8bbe7ec9ea32734e398ac07b72245404aad479d8d9bb73e0c20f7aa3d4da8a2e"
+    },
+    "stored_cost_upper": {
+      "hcsn": 0.5665910205558266,
+      "ewma": 0.5642674937781871
+    },
+    "certified_excess_lower": {
+      "hcsn": 1.000027563324433e-05,
+      "ewma": 1.0000217666371625e-05
+    },
+    "independent_review_sha256": "b69151163ae7531edb8fdf2f74efb8fb3dc9b0afad01fe81a290b4e54aa2d504",
+    "new_states": 0,
+    "new_backward_passes": 0,
+    "fresh_panel_result": "NOT_YET_REPORTED_IN_THIS_COMMIT",
+    "production_adoptions": 0
+  },
+  "own_completed_posterior_lp_count": 6,
+  "concurrent_upstream_unknown_lp_count": null,
+  "latest_joint_source_main_read": "56294c9774ef14fb0fb5a409c592410b082750a3",
+  "posterior_math_note": {
+    "source_sha256": "4feb1bb1a18623eabe989b9cb04daf22273cb5b529c13a62fd67e583314a8ccf",
+    "prior_review_sha256": "96499528697e11e49a86bba7508abb628d9caa4efe672a8911dc22df1ff6fa48",
+    "current_note_sha256": "51631efd94d8b014796f92cf112cb83e9f9e9f4ed6bb920c9a883d701195385f",
+    "new_experiments": 0
   }
 }

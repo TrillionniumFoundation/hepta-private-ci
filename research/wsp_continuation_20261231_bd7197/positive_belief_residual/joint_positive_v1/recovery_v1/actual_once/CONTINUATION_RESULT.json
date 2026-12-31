@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.joint-positive.explicit-continuation.bd719729.v1",
+  "utc": "2026-12-31T11:37:21.151073+00:00",
+  "status": "all_continuation_steps_terminal",
+  "hcsn_lp_repeated": false,
+  "original_family_lp_calls": 1,
+  "continuation_lp_calls": 1,
+  "family_lp_calls": 2,
+  "previously_completed_other_unit_lp_calls": 4,
+  "upstream_unknown_lp_calls": null,
+  "candidates": {
+    "hcsn": {
+      "status": "completed",
+      "accepted": true,
+      "candidate_generated": true,
+      "candidate_array_sha256": "3dfc665db84401ec4be1fa951dea92995fb979526baad6a189a269b7d065b4ff",
+      "candidate_bytes": 384,
+      "fields_archive_sha256": "2a688d9d69d057ec253fb463a53f78b13e4acbc901ac25621c754c309b2797ee",
+      "head_readout_rows_completed": 354,
+      "guard_completed": true,
+      "elapsed_seconds": 0.1475357330054976,
+      "peak_rss_bytes": 42790912,
+      "qualification_sha256": "1dffabd57ef13895019ec3f790645689165c9f943f471781757e81cc1f2eec8e"
+    },
+    "ewma": {
+      "status": "completed",
+      "accepted": true,
+      "candidate_generated": true,
+      "candidate_array_sha256": "8bbe7ec9ea32734e398ac07b72245404aad479d8d9bb73e0c20f7aa3d4da8a2e",
+      "candidate_bytes": 384,
+      "fields_archive_sha256": "22be685859e7083ba52e1b1249a5eb13367a005aeeef067a2d070cab119d9261",
+      "head_readout_rows_completed": 354,
+      "guard_completed": true,
+      "elapsed_seconds": 0.1480510969995521,
+      "peak_rss_bytes": 43175936,
+      "qualification_sha256": "ef997fcdeaf0c88562ef22b57c72023291049b0438084cf184eb3341c9cd95e6"
+    }
+  },
+  "steps": {
+    "hcsn_consumer": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/work/wsp-positive-belief-residual-bd719729-20261231/joint_positive_v1/recovery_v1/consume_saved_solution.py",
+        "--case",
+        "hcsn",
+        "--solution-sha256",
+        "8b8f70257b239a9d1622873a4f6ad23b81eb4961ee08f07e936cd6fb2c7b504d"
+      ],
+      "started_utc": "2026-12-31T11:37:21.154401+00:00",
+      "timeout_seconds": 60.0,
+      "pid": 922621,
+      "exit_code": 0,
+      "seconds": 0.41731914499541745
+    },
+    "ewma_solver": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/work/wsp-positive-belief-residual-bd719729-20261231/joint_positive_v1/recovery_v1/ewma_solver_once.py"
+      ],
+      "started_utc": "2026-12-31T11:37:21.578528+00:00",
+      "timeout_seconds": 60.0,
+      "pid": 922857,
+      "exit_code": 0,
+      "seconds": 0.7715243679995183
+    },
+    "ewma_consumer": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/work/wsp-positive-belief-residual-bd719729-20261231/joint_positive_v1/recovery_v1/consume_saved_solution.py",
+        "--case",
+        "ewma",
+        "--solution-sha256",
+        "c9ae42d0b24c100f2f96e0225f8d73e1feb1fe68dadd002d2680f58abc6709b8"
+      ],
+      "started_utc": "2026-12-31T11:37:22.357724+00:00",
+      "timeout_seconds": 60.0,
+      "pid": 923313,
+      "exit_code": 0,
+      "seconds": 0.31593971999245696
+    }
+  },
+  "resource_limits": {
+    "cpu": 1,
+    "child_address_space_bytes": 1073741824,
+    "family_scientific_seconds": 180,
+    "continuation_supervisor_seconds": 240
+  },
+  "original_process_seconds": 0.5175760339770932,
+  "source_freeze_sha256": "3b83c86f878f60e7b32ee8cba2bdeafae87652247970c578013034b54ab15bb8",
+  "actual_affinity": [
+    0
+  ],
+  "mem_available_kib": 16700484,
+  "family_scientific_process_seconds": 2.022359266964486,
+  "ewma_dispatch_intent": {
+    "remaining_lp_budget": 1,
+    "hcsn_resolve_forbidden": true
+  },
+  "ewma_solver_status": 0,
+  "ewma_raw_result_sha256": "c9ae42d0b24c100f2f96e0225f8d73e1feb1fe68dadd002d2680f58abc6709b8",
+  "accepted_candidates": [
+    "hcsn",
+    "ewma"
+  ],
+  "our_cumulative_lp_calls": 6,
+  "continuation_owner_seconds": 1.5275879389955662
+}
