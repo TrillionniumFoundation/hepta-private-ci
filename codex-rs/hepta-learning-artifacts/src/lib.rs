@@ -10,7 +10,9 @@ mod admission_v3;
 mod cell_bundle;
 mod cell_parameter_bundle;
 mod cell_parameter_bundle_owner;
+mod cell_parameter_bundle_journal;
 mod cell_parameter_bundle_journal_codec;
+mod cell_parameter_bundle_journal_witness;
 mod cell_parameter_bundle_journal_types;
 #[cfg(test)]
 mod cell_parameter_bundle_journal_test_support;
@@ -79,6 +81,8 @@ pub use cell_parameter_bundle::CellParameterBundlePublishRequestV1;
 pub use cell_parameter_bundle::CellParameterBundleReceiptV1;
 pub use cell_parameter_bundle::CellParameterBundleV1;
 pub use cell_parameter_bundle_owner::CellParameterBundleOwnerV1;
+pub use cell_parameter_bundle_journal::CellParameterBundleJournalV1;
+pub use cell_parameter_bundle_journal_witness::FileCellBundleJournalWitnessV1;
 pub use cell_parameter_bundle_journal_types::CellBundleJournalAnchorV1;
 pub use cell_parameter_bundle_journal_types::CellBundleJournalErrorV1;
 pub use cell_parameter_bundle_journal_types::CellBundleJournalIdentityV1;
