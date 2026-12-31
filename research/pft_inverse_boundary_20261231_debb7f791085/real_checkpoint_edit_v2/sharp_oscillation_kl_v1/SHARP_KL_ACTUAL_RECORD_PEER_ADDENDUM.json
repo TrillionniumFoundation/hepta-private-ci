@@ -1,0 +1,146 @@
+{
+  "schema": "pft.sharp-kl-saved-result-peer-review.v1",
+  "status": "READ_ONLY_ARTIFACT_LOGIC_REVIEW_PASSED",
+  "source_result": {
+    "name": "scalar_attempt1/RESULT.json",
+    "bytes": 26687,
+    "sha256": "35f2c02eb7ea219eb282ea513a38dfe54e4747ce31f49202fa30e3cb4081ed71"
+  },
+  "protocol": {
+    "name": "PROTOCOL.json",
+    "bytes": 1316,
+    "sha256": "824530c5aa0cb08660f41b0e086974d457a57aa135375ed6e4cf0b1998ac9739"
+  },
+  "process_start": {
+    "name": "scalar_attempt1/PROCESS_START.private.json",
+    "bytes": 817,
+    "sha256": "815d64a6bf628e79efbdee41ddcd8faf9ea0cf8db5a95110979da92c18ada02d"
+  },
+  "process_status": {
+    "name": "scalar_attempt1/PROCESS_STATUS.private.json",
+    "bytes": 365,
+    "sha256": "b22fd0d9495880a8f145a624de1a7d1a93243b7286a5b583e7267782704ad4dd"
+  },
+  "stdout": {
+    "name": "scalar_attempt1/STDOUT.txt",
+    "bytes": 312,
+    "sha256": "6c0993eaeaa19b799ce49963d33c435cc6e27a765a6a92c1bd51b1d26c1b1dc0"
+  },
+  "verified": [
+    "source and protocol identity bookends",
+    "complete scalar-only status and zero models",
+    "all stored interval ordering, width and outward decimal rendering",
+    "seven stored point inequalities",
+    "five stored exact inverse endpoint inequalities and bracket widths",
+    "exit0 reaped and no timeout or stderr"
+  ],
+  "root_run_counts": {
+    "primitive_exact_checks": 88,
+    "rejections": 9,
+    "points": 7,
+    "inverse_budgets": 5,
+    "inverse_iterations": 360
+  },
+  "root_run_costs": {
+    "entry_cpu_seconds": 0.456524708,
+    "entry_wall_seconds": 0.4782232690049568,
+    "os_child_user_cpu_seconds": 0.571216,
+    "os_child_system_cpu_seconds": 0.043849,
+    "supervisor_wall_seconds": 0.6910819690019707,
+    "max_rss_bytes_linux": 12320768
+  },
+  "points": [
+    {
+      "r": "1/10",
+      "C_lower_display": "0.001249826427459837503101998646",
+      "C_upper_display": "0.001249826427459837503101998647",
+      "strict_quadratic_improvement": true
+    },
+    {
+      "r": "1/2",
+      "C_lower_display": "0.031142092261155879588142843545",
+      "C_upper_display": "0.031142092261155879588142843546",
+      "strict_quadratic_improvement": true
+    },
+    {
+      "r": "1",
+      "C_lower_display": "0.123301561482244533363358360041",
+      "C_upper_display": "0.123301561482244533363358360042",
+      "strict_quadratic_improvement": true
+    },
+    {
+      "r": "2",
+      "C_lower_display": "0.474474647070526937246280975373",
+      "C_upper_display": "0.474474647070526937246280975374",
+      "strict_quadratic_improvement": true
+    },
+    {
+      "r": "4",
+      "C_lower_display": "1.669849633509319012392233942878",
+      "C_upper_display": "1.669849633509319012392233942879",
+      "strict_quadratic_improvement": true
+    },
+    {
+      "r": "8",
+      "C_lower_display": "4.922907541018817211222812587909",
+      "C_upper_display": "4.922907541018817211222812587910",
+      "strict_quadratic_improvement": true
+    },
+    {
+      "r": "16",
+      "C_lower_display": "12.227412965788035845806127753674",
+      "C_upper_display": "12.227412965788035845806127753675",
+      "strict_quadratic_improvement": true
+    }
+  ],
+  "inverse_checks": [
+    {
+      "kappa": "1/1000",
+      "C_lower_endpoint_upper_below_kappa": true,
+      "C_upper_endpoint_lower_above_kappa": true,
+      "exact_width_16_over_2pow72": true,
+      "safe_radius": "stored exact lower or downward rendering"
+    },
+    {
+      "kappa": "1/100",
+      "C_lower_endpoint_upper_below_kappa": true,
+      "C_upper_endpoint_lower_above_kappa": true,
+      "exact_width_16_over_2pow72": true,
+      "safe_radius": "stored exact lower or downward rendering"
+    },
+    {
+      "kappa": "1/10",
+      "C_lower_endpoint_upper_below_kappa": true,
+      "C_upper_endpoint_lower_above_kappa": true,
+      "exact_width_16_over_2pow72": true,
+      "safe_radius": "stored exact lower or downward rendering"
+    },
+    {
+      "kappa": "1",
+      "C_lower_endpoint_upper_below_kappa": true,
+      "C_upper_endpoint_lower_above_kappa": true,
+      "exact_width_16_over_2pow72": true,
+      "safe_radius": "stored exact lower or downward rendering"
+    },
+    {
+      "kappa": "4",
+      "C_lower_endpoint_upper_below_kappa": true,
+      "C_upper_endpoint_lower_above_kappa": true,
+      "exact_width_16_over_2pow72": true,
+      "safe_radius": "stored exact lower or downward rendering"
+    }
+  ],
+  "peer_work": "Read files and check stored rational/metadata relations only; did not import source or recompute exp/log/C/inverse",
+  "peer_executions": {
+    "scalar_qualification": 0,
+    "exp_log_or_inverse_recomputation": 0,
+    "models": 0,
+    "cloud_requests": 0
+  },
+  "limitations": [
+    "interval truth relies on reviewed directed source and analytic remainder proof",
+    "88 checks concern basic arithmetic, not independent exp/log truth",
+    "no checkpoint LayerNorm/native error/global risk admission",
+    "safe inverse radius is lower, never upper"
+  ]
+}

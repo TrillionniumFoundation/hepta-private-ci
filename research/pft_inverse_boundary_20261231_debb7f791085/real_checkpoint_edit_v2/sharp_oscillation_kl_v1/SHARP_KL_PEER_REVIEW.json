@@ -1,0 +1,61 @@
+{
+  "schema": "pft.sharp-oscillation-kl-peer-review.v1",
+  "status": "STATIC_REVIEW_NO_REQUIRED_MATH_OR_CODE_FIX",
+  "sources": [
+    {
+      "name": "SHARP_OSCILLATION_KL_ZH.md",
+      "bytes": 5895,
+      "sha256": "615835e7bbb7213fc7f100f384f08f2bfaf9c9ccdaaff80872977e004d9c8343"
+    },
+    {
+      "name": "sharp_kl.py",
+      "bytes": 6356,
+      "sha256": "11febdc4e5a41ecb7caf0d44e487f40e06d48414ee58bb9f1b6b3338230fd8a2"
+    },
+    {
+      "name": "qualify_sharp_kl.py",
+      "bytes": 7821,
+      "sha256": "923eb65668d096f52d27a2046a063956cd976f29eb4352cb8eac4825f9faab05"
+    }
+  ],
+  "mathematical_checks": [
+    "sharp oscillation-only forward KL",
+    "reverse KL via reverse tilt",
+    "strict increase",
+    "strict C(r)<r^2/8 for r>0",
+    "fixed-head-geometry convex sufficient constraint"
+  ],
+  "implementation_checks": [
+    "signed outward multiply/divide",
+    "64th-order exp and term65 tail ratio y/66",
+    "128-term log and power257 tail",
+    "log endpoint scaling and negative powers",
+    "inverse guarded bisection and admitted domain",
+    "downward safe inverse endpoint"
+  ],
+  "expected_source_counts": {
+    "primitive_exact_checks": 88,
+    "rejections": 9,
+    "amplitude_points": 7,
+    "kappa_values": 5,
+    "inverse_iterations": 360
+  },
+  "peer_executions": {
+    "modules": 0,
+    "tests": 0,
+    "scalar_qualifications": 0,
+    "model_loads": 0,
+    "full_forwards": 0,
+    "cloud_requests": 0
+  },
+  "scope_notes": [
+    "sharpness over varying p and d with at least two tokens",
+    "fixed checkpoint need not attain C",
+    "inverse upper endpoint is not a safe admission radius",
+    "interval overlap raises rather than deciding",
+    "convexity assumes fixed LayerNorm geometry and specified fixed constants or proven convex eta bound",
+    "internal timing excludes module import and outer source/output work",
+    "shared equivalent formulas are not independent transcendental oracles",
+    "no native rounding or checkpoint KL admission"
+  ]
+}
