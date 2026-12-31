@@ -1,0 +1,24 @@
+--- THEORY_V1_BEFORE_PEER_ZH.md
++++ THEORY_REVISED_V1_ZH.md
+@@ -12,7 +12,7 @@
+ \[
+ \mathcal S(x,y)=\{\theta:f_\theta(x)=y\}.
+ \]
+-初始输入 \(x\) 与优化初值 \(\theta_0\) 是两个对象。若只知道采样文本或 argmax token，通常得到的是输出区域或不等式约束，而不是完整连续输出向量。
++初始输入 \(x\) 与优化初值 \(\theta_0\) 是两个对象。若只知道确定性 argmax token，可得到相应 logit 排序不等式（还须声明并列值的选择规则），而不是完整连续输出向量。随机采样得到的 token 不推出这种排序：它只在已声明的采样规则下提供支持或似然信息；重复采样的统计识别还需要额外假设与误差控制。
+ 
+ 即使在无噪声动力学
+ \[
+@@ -132,7 +132,11 @@
+ \|F(\theta_0+v)-F(\theta_0)-Jv\|
+ \le\tfrac12H_F\|v\|^2.
+ \]
+-任务损失的 Hessian 范数若有界 \(H_\ell\)，则
++任务损失须二次可微，并在线段上满足与所用范数适配的二次型上界
++\[
++w^\top\nabla^2 L_\ell(\theta)w\le H_\ell\|w\|^2.
++\]
++一个充分条件是 Hessian 从原范数到其对偶范数的算子范数不超过 \(H_\ell\)；欧氏范数下可用 Hessian 的谱范数。仅给出同空间诱导的非欧氏矩阵范数通常不足以推出该二次型界。在此前提下，Taylor 积分余项给出
+ \[
+ L_\ell(\theta_0+v)-L_\ell(\theta_0)
+ \le\nabla L_\ell(\theta_0)^\top v+\tfrac12H_\ell\|v\|^2.

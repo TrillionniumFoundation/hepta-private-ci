@@ -1,0 +1,56 @@
+{
+  "schema": "pft_endpoint_retention_static_peer_v1",
+  "reviewer": "greedy_and_frontier",
+  "review_mode": "independent_static_mathematical_review",
+  "initial_source": {
+    "bytes": 10015,
+    "sha256": "ba11cfae4fcc0def2b4ed2fa38021e147a14a29a82e5449eccbdd47bfbd40428"
+  },
+  "revised_source": {
+    "bytes": 10587,
+    "sha256": "246b5b53d4e4f1f1d206009b4b342b403926ae9e869153d272141c7966699cbd"
+  },
+  "author_original_snapshot_bytes_equal": true,
+  "diff_hunks": 2,
+  "initial_verdict": "main_mathematics_accepted_with_R1_C1_clarifications_required",
+  "final_verdict": "accepted_for_exact_revised_bytes",
+  "issues": [
+    {
+      "id": "R1",
+      "subject": "Hessian quadratic-form and norm compatibility",
+      "status": "closed_in_revised_source"
+    },
+    {
+      "id": "C1",
+      "subject": "stochastic sampling versus deterministic argmax observation semantics",
+      "status": "closed_in_revised_source"
+    }
+  ],
+  "review_report": {
+    "bytes": 11563,
+    "sha256": "43096cdfd360825f77c75ab88d40cac4d2286763db3e2e07b505c74df20201bd"
+  },
+  "revision_acceptance": {
+    "bytes": 2174,
+    "sha256": "39f731a86e2d8215a901c8c8136c8d626548b14a4c3888b23bb79c3413cd53a0"
+  },
+  "related_guard": {
+    "bytes": 8305,
+    "sha256": "2fa173c736541e63fb017e27cec17345b030025f5fb740956fb2494f151675cd"
+  },
+  "unresolved_mathematical_blockers": [],
+  "scope": "known finite-dimensional matrix conditions for local ML editing and task retention; not implementation qualification",
+  "executions_in_this_review": {
+    "graph": 0,
+    "model": 0,
+    "old_numerical_experiment": 0,
+    "old_qualification": 0,
+    "old_audit": 0,
+    "smt": 0,
+    "native": 0,
+    "cloud": 0
+  },
+  "counterexamples": "analytical_derivations_only_not_executed_tests",
+  "baseline_review_reused_identity_only": "b677c8cce427c8557ad6f9637d8dde5705333a238c0fbd6b07f77faa5ba3f1a1",
+  "source_after_sha256": "246b5b53d4e4f1f1d206009b4b342b403926ae9e869153d272141c7966699cbd"
+}
