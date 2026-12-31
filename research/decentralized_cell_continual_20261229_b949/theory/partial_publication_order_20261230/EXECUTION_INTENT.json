@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.partial-publication-control-intent.v1",
+  "request_id": "b949-partial-publication-order-controls-20261230-v1",
+  "parent_commit": "3c3f6e5d33ebc24fe9e3347aceacf2fe3a135707",
+  "prototype_git_blob": "9cd2240712a486cdbf48a4f067788a271c15aecb",
+  "prototype_sha256": "386de42cf4cdbcaad8812a0df0d2c3302b357bcbe21b79aba0485d44144c57b4",
+  "unchanged_dependency_git_blob": "88ceafa2c973aab6f132d664c86c4345d9133efa",
+  "publication_before_execution_required": true,
+  "execution_count_authorized": 1,
+  "top_level_controls": [
+    "test_01_raw_weighted_loss_subsets_marginals_orders_and_prefixes",
+    "test_02_every_nonempty_subset_positive_does_not_ensure_monotonic_order",
+    "test_03_orthogonal_edits_pass_strict_order_and_full_cost_gate",
+    "test_04_cooperative_bundle_can_require_negative_first_step",
+    "test_05_word_envelope_detects_hidden_prefix_and_clipping_changes_result",
+    "test_06_shared_cost_and_nonadditive_actual_cost_are_separate",
+    "test_07_invalid_cost_words_duplicate_and_psd_contracts_refused"
+  ],
+  "expected_counts": {
+    "configurations": 27,
+    "subsets": 432,
+    "marginals": 864,
+    "orders": 648,
+    "nonempty_prefixes": 2592,
+    "raw_weighted_objectives": 1
+  },
+  "raw_rows": [
+    {
+      "features": [
+        1,
+        -1
+      ],
+      "target": "2",
+      "weight": "1/3"
+    },
+    {
+      "features": [
+        2,
+        1
+      ],
+      "target": "-2",
+      "weight": "2/3"
+    },
+    {
+      "features": [
+        0,
+        1
+      ],
+      "target": "1",
+      "weight": "5/4"
+    }
+  ],
+  "anchor": [
+    "-1/2",
+    "1/4"
+  ],
+  "regularization": "1/3",
+  "normalization": "9/4",
+  "scale": 4,
+  "baseline_word_values": [
+    -4,
+    0,
+    4
+  ],
+  "edit_quadruples": [
+    [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        -1,
+        -2
+      ]
+    ],
+    [
+      [
+        -2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        -2,
+        1
+      ],
+      [
+        1,
+        -3
+      ]
+    ]
+  ],
+  "per_edit_cost_upper_bounds": [
+    "1/32",
+    "1/16",
+    "3/32",
+    "1/8"
+  ],
+  "common_cost_upper_bound": "1/7",
+  "expected_invalid_contracts": 33,
+  "dependencies": "Python 3.10+ standard library and exact unchanged pinned selector",
+  "subprocess_timeout_seconds": 20,
+  "execution_command": [
+    "python3",
+    "-B",
+    "run_controls_once.py",
+    "--source-commit",
+    "FROZEN_GIT_COMMIT",
+    "--output-directory",
+    "results/run1"
+  ],
+  "result_policy": "One frozen seven-control invocation; preserve all stdout, stderr, statuses and failures. Do not rerun stable circuit or old joint tests.",
+  "model_calls_authorized": 0,
+  "training_runs_authorized": 0,
+  "production_owner_writes_authorized": 0,
+  "hia_executions_authorized": 0,
+  "scope": "Exact fixed-objective additive-surrogate order theorem and integer-word prefix feasibility; no actual publication or task-quality claim."
+}
