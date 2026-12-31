@@ -10,6 +10,8 @@
 use codex_hepta_prompt_extension as runtime_prompt;
 mod execution_contract;
 mod observable_mcp;
+mod observed_mcp_pairing;
+mod ordinary_mcp_trace;
 mod wire;
 
 /// Owner-bound, bounded HMI attachment to an existing App Server thread.
@@ -58,6 +60,18 @@ pub use observable_mcp::ObservedMcpCompletionV1;
 pub use observable_mcp::VisibleMcpActionV1;
 pub use observable_mcp::VisibleMcpOutcomeV1;
 pub use observable_mcp::project_observed_mcp_completion_v1;
+pub use observed_mcp_pairing::ObservedMcpCallSequenceV1;
+pub use observed_mcp_pairing::ObservedMcpCaptureErrorV1;
+pub use observed_mcp_pairing::ObservedMcpPairingV1;
+pub use ordinary_mcp_trace::McpPrefixErrorV1;
+pub use ordinary_mcp_trace::McpPrefixPurposeV1;
+pub use ordinary_mcp_trace::ObservedMcpPrefixV1;
+pub use ordinary_mcp_trace::OrdinaryMcpHistoryCaptureV1;
+pub use ordinary_mcp_trace::OrdinaryMcpTraceCaptureV1;
+pub use ordinary_mcp_trace::OrdinaryMcpTraceRevocationV1;
+pub use ordinary_mcp_trace::OrdinaryMcpTraceScopeV1;
+pub use ordinary_mcp_trace::OrdinaryObservedMcpHistoryV1;
+pub use ordinary_mcp_trace::OrdinaryObservedMcpTraceArtifactV1;
 pub use runtime_prompt::PromptRuntimeAttachmentV1;
 pub use runtime_prompt::PromptRuntimeDeveloperFragmentV1;
 pub use runtime_prompt::PromptRuntimeDispatchFuture;
