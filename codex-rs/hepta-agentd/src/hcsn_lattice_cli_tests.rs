@@ -308,3 +308,6 @@ async fn lattice_ordinary_cli_consumes_actual_registered_head_through_real_agent
 
 #[path = "hcsn_stopping_cli_tests.rs"]
 mod stopping;
+
+#[path = "hcsn_authored_stopping_cli_tests.rs"]
+mod authored;
