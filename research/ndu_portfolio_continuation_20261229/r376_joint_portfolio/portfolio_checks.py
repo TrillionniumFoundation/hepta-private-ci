@@ -67,11 +67,15 @@ def verify(case, report):
             check(prefix+"known_optimal_value_gap", optimum_value-value[0] <= gap+(value[1]-value[0]))
         reconstructed.append({"alpha":a,"gradient":gradient,"value":value,"gap":gap})
     check("initial_identity", reconstructed[0]["alpha"] == list(map(Q,case["initial"])) and report["initial_evaluation"] == 0)
-    current = 0
-    for step, move in enumerate(report["moves"]):
+    current, consumed, accepted_count = 0, 1, 0
+    moves = report["moves"]
+    check("bounded_moves", len(moves) <= 128)
+    stopped = False
+    for step, move in enumerate(moves):
         prefix = "move:" + str(step) + ":"
         old = reconstructed[current]
-        check(prefix+"origin", move["step"] == step and move["from_evaluation"] == current)
+        check(prefix+"origin", not stopped and move["step"] == step and move["from_evaluation"] == current)
+        check(prefix+"needed_update", old["gap"] > Q(1,1<<20))
         mids = [(g[0]+g[1])/2 for g in old["gradient"]]
         check(prefix+"gradient_midpoints", list(map(Q,move["gradient_midpoints"])) == mids)
         z = [ai+gi/lipschitz for ai,gi in zip(old["alpha"],mids)]
@@ -86,19 +90,53 @@ def verify(case, report):
         check(prefix+"grid_feasible", len(proposed) == m and min(proposed) >= 0 and sum(proposed) == 1
               and all((v*grid).denominator == 1 for v in proposed)
               and max(abs(u-v) for u,v in zip(proposed,projected)) <= Q(1,grid))
-        check(prefix+"accepted_strict", move["accepted"] and move["status"] == "ACCEPTED_STRICT_VALUE_GAIN")
-        target = move["to_evaluation"]
-        check(prefix+"next_evaluation", target == current+1 and reconstructed[target]["alpha"] == proposed)
+        target, state = move["to_evaluation"], move["status"]
+        last = step == len(moves)-1
+        if state == "GRID_STALL_UNRESOLVED":
+            check(prefix+"unevaluated_grid_stall", move["accepted"] is False and target is None
+                  and proposed == old["alpha"] and "strict_value_gain_lower" not in move
+                  and last and report["status"] == state)
+            stopped = True
+            continue
+        valid_target = type(target) is int and target == consumed and 0 <= target < len(reconstructed)
+        check(prefix+"next_evaluation", valid_target)
+        if not valid_target:
+            continue
         new = reconstructed[target]
-        check(prefix+"strict_value_gain", Q(move["strict_value_gain_lower"]) == new["value"][0]-old["value"][1] > 0)
-        current = target
-    check("final_identity", report["final_evaluation"] == current == len(evaluations)-1)
-    check("all_updates_counted", report["accepted_updates"] == len(report["moves"]) == current)
-    check("finite_global_gap_achieved", report["status"] == "GLOBAL_GAP_REACHED" and report["global_value_gap_reached"]
-          and reconstructed[current]["gap"] <= Q(1,1<<20))
+        check(prefix+"candidate_identity", new["alpha"] == proposed and proposed != old["alpha"])
+        gain = new["value"][0]-old["value"][1]
+        check(prefix+"saved_value_gain", Q(move["strict_value_gain_lower"]) == gain)
+        consumed += 1
+        if state == "ACCEPTED_STRICT_VALUE_GAIN":
+            check(prefix+"accepted_strict", move["accepted"] is True and gain > 0)
+            accepted_count += 1
+            current = target
+        elif state == "VALUE_IMPROVEMENT_UNRESOLVED":
+            check(prefix+"evaluated_rejection", move["accepted"] is False and gain <= 0
+                  and last and report["status"] == state)
+            stopped = True
+        else:
+            check(prefix+"known_move_status", False)
+    check("all_evaluations_accounted", consumed == len(evaluations))
+    check("final_identity", report["final_evaluation"] == current)
+    check("all_accepted_updates_counted", report["accepted_updates"] == accepted_count
+          == sum(move["accepted"] is True for move in moves))
+    reached = reconstructed[current]["gap"] <= Q(1,1<<20)
+    status = report["status"]
+    check("gap_flag_consistent", report["global_value_gap_reached"] is reached)
+    check("terminal_status_consistent",
+          (status == "GLOBAL_GAP_REACHED" and reached and not stopped)
+          or (status == "UPDATE_BUDGET_REACHED" and not reached and not stopped
+              and len(moves) == accepted_count == 128)
+          or (status in ("GRID_STALL_UNRESOLVED", "VALUE_IMPROVEMENT_UNRESOLVED")
+              and not reached and stopped and bool(moves) and moves[-1]["status"] == status))
+    check("finite_global_gap_achieved", status == "GLOBAL_GAP_REACHED" and reached)
     check("completed_risk_count", report["completed_risk_calls"] == len(evaluations))
     check("returned_root_count", report["returned_isqrt_calls"] == (0 if beta == 0 else len(evaluations)))
     failures = [row["name"] for row in checks if not row["passed"]]
+    evidence_failures = [name for name in failures if name != "finite_global_gap_achieved"]
     return {"checks":checks,"check_count":len(checks),"failures":failures,"passed":not failures,
+            "evidence_failures":evidence_failures,"mathematical_record_consistent":not evidence_failures,
+            "global_gap_reached":reached,
             "new_optimizer_calls":0,"new_model_calls":0,"new_isqrt_calls":0,
             "scope":"saved exact finite joint-law risk KKT, projection KKT, feasible rounding, strict accepted gains and global gap"}

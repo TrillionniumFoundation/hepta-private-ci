@@ -1,0 +1,37 @@
+# 外层组合 V2：未决链与留存最小修订独审
+
+完整来源：Git immutable packet 1bef117e6d1493a7deac94bfad6e0e05528515df，父提供62549 B / SHA256 39743971d2360dd14c57a2b741f597b1f34eb05b13df485272e2eece0d5114c7，九件 SOURCE_ONLY。本轮完整阅读V2 checker142行、retention115行、entry169行、METHOD全部66行及新freeze。原优化器、六菜单、内层solver/checker四件与此前完整读取内容作实际字符串全比较，四项均相等。未运行任何函数或AST；本地exec身份故障时不绕过，使用V8/Git保全。
+
+## R1修复结论
+
+portfolio_checks.py第70–140行明确维护current（真正被接受的解）、consumed（已评价数）、accepted_count与stopped。合法GRID_STALL分支要求to_evaluation=None、proposed等于旧点、没有收益字段且为最后一步，然后不索引None、不计新risk。合法VALUE_IMPROVEMENT_UNRESOLVED要求候选对应实际保存评价、gain<=0且为最后一步；consumed前移而current保持。accepted分支才要求严格gain>0并更新current。
+
+所有评价须入账、最终点须为current、所有accepted计数相符；GLOBAL、预算耗尽、两种未决状态分别核对。mathematical_record_consistent去掉的唯一失败标签为finite_global_gap_achieved，所以合法未决可以“保存数学链一致但gap未达”；passed仍要求全部谓词通过，不能误接受未决为最优。修复消除了V1的None索引和拒绝后错误推进，且没有改变科学菜单或优化轨迹。
+
+这不是对任意恶意损坏JSON的总函数保证：例如空投影正支撑等坏格式仍可能抛异常；固定候选合法未决路径已覆盖，异常仍为失败，不会因此得到错误PASS。
+
+## R2修复结论
+
+RetainedOutput.write在任何open前序列化并检查单件<=4MiB，然后按完整计划字节预留。普通数据累计<=16MiB，RESULT/FINAL各最多4MiB且每名至多一次，总预留<=24MiB。失败预留不退还，因此实际已写残留不会因未进入successful_files而消失于预算；逐次os.write返回字节只是观测下界，完整预留仍覆盖系统调用失败时的未知部分。
+
+同FD写/fsync/seek/完整读回，finally观察fstat并close；原异常优先，新增观测/close错误追加。只有完整大小、readback、close均确认才进入retained。已创建但未确认文件用FAILED_PARTIAL_OR_UNCONFIRMED标记，不能冒充成功工件。FILE_CAP、TOTAL_CAP与final名字唯一性一起给上述总帽，不依赖最后两件很小。
+
+该证明依赖独占输出目录、没有候选之外的并发写入；父文档已明确。序列化或单件过大在创建前失败，不占用文件字节；它不承诺保存超帽的内存对象。
+
+## Entry收口与时序
+
+新入口复用writer.retained并记录三个时点：
+RESULT正文的retention_before_result，只覆盖其此前已写数据；
+FINAL正文的retention_before_final，包含可用RESULT；
+最终stdout的retention_after_final，包含已成功FINAL及全部尝试。
+RESULT phase=BEFORE_RESULT_FILE_WRITE，FINAL phase=BEFORE_FINAL_FILE_AND_STDOUT；均不假称文件自身已经落盘或进程已退出。外层必须另核真正rc0和双EOF。
+
+RESULT失败后仍独立尝试已预留的FINAL；原primary/integrity与新retention错误保留，最终状态失败。FINAL失败不会被先前RESULT的PASS掩盖；stdout携带最终reserved/observed/retained状态。65535字节footer正文上限与newline对应65536字节capture帽；超限走明确失败摘要。stdout自身不可写或硬杀仍由owner实际终态记录，不宣称进程能保证自救。
+
+成功owner应逐项接合三个snapshot：每个COMPLETE尝试的expected bytes/hash、write_return_bytes、observed_file_size、readback/close、errors[]与实际文件；data/final/all reservation总数、三个阶段的名字集合与完整pins均应一致。不能只看最终passed布尔或成功文件和而忽略reservation合同。
+
+## 范围与结论
+
+V1两个确定缺口在V2已按最小路径修复，未见新的阻断式接合错误；不要求重新运行旧内层20例，也不新增失败注入科学菜单。原128更新、112风险位、40网格位、六场景、774/645上限和数学目标保持原样。
+
+此前独审中L、全局gap、投影KKT、前三闭式与成本反射的结论继续适用。此处是源码接受，不是V2实际PASS。实际风险、sqrt、优化、模型、provider调用全部0；Root负责正常AST/运行资格。外层owner另按24MiB科学预算与分片归档建，不复用内层12MiB总文件门。

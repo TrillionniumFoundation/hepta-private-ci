@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 import time
 import traceback
+from retention import RetainedOutput, error_record
 
 sys.dont_write_bytecode = True
 FILE_CAP = 4 * 1024 * 1024
@@ -24,7 +25,9 @@ def main():
     parser.add_argument("--out",required=True)
     args = parser.parse_args()
     source, output = Path(__file__).resolve().parent, Path(args.out)
-    expected, retained = {}, {}
+    expected = {}
+    writer = RetainedOutput(output)
+    retained = writer.retained
     report = {"schema":"ndu.fixed-joint-portfolio-qualification.v1","status":"STARTED",
               "case_started":0,"case_completed":0,"cases":[],"current_case":None,
               "primary_error":None,"integrity_errors":[],"retention_errors":[],
@@ -34,17 +37,7 @@ def main():
     current = None
     output_created = False
     started = time.monotonic()
-    def write(name,value):
-        raw = (json.dumps(value,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
-        if len(raw)>FILE_CAP or sum(x["bytes"] for x in retained.values())+len(raw)>TOTAL_CAP:
-            raise RuntimeError("frozen retained-output budget exceeded")
-        path = output/name
-        with path.open("xb") as stream:
-            stream.write(raw); stream.flush(); os.fsync(stream.fileno())
-        if path.read_bytes()!=raw:
-            raise IOError("full output readback differs")
-        retained[name]=identity(path)
-        return retained[name]
+    write = writer.write
     try:
         output.mkdir(parents=False,exist_ok=False)
         output_created = True
@@ -120,26 +113,55 @@ def main():
             report["integrity_errors"].append({"name":"SOURCE_FREEZE.json","type":type(error).__name__,"message":str(error)})
         report["elapsed_seconds"]=time.monotonic()-started
         report["retained_before_result"]=dict(retained)
+        report["retention_before_result"]=writer.snapshot()
         report["risk_calls_in_completed_cases"]=sum(c["risk_calls"] for c in report["cases"])
         report["isqrt_calls_in_completed_cases"]=sum(c["returned_isqrt_calls"] for c in report["cases"])
         report["passed"]=(report["primary_error"] is None and not report["integrity_errors"]
                           and report["case_completed"]==6 and all(c["passed"] for c in report["cases"]))
         report["status"]="PASS_FINITE_JOINT_PORTFOLIOS" if report["passed"] else "FAILED_OR_UNRESOLVED"
+        report["phase"]="BEFORE_RESULT_FILE_WRITE"
+        result_pin=None
         try:
             if not output_created:
                 raise RuntimeError("new output directory not created")
             result_pin=write("RESULT.json",report)
-            write("FINAL.json",{"passed":report["passed"],"result":result_pin,"retained_before_final":dict(retained)})
         except BaseException as error:
             report["passed"]=False
             report["status"]="FAILED_FINAL_RETENTION"
-            report["retention_errors"].append({"type":type(error).__name__,"message":str(error)})
+            report["retention_errors"].append(error_record("RESULT.json",error))
+        primary=None if report["primary_error"] is None else {k:str(v)[:1800] for k,v in report["primary_error"].items()}
+        try:
+            if not output_created:
+                raise RuntimeError("new output directory not created")
+            write("FINAL.json",{"schema":"ndu.fixed-joint-portfolio-final.v2",
+                               "phase":"BEFORE_FINAL_FILE_AND_STDOUT",
+                               "passed":report["passed"],"status":report["status"],"result":result_pin,
+                               "full_result_retained":result_pin is not None,
+                               "retained_before_final":dict(retained),
+                               "retention_before_final":writer.snapshot(),
+                               "primary_error":primary,"integrity_errors":report["integrity_errors"],
+                               "retention_errors":report["retention_errors"]})
+        except BaseException as error:
+            report["passed"]=False
+            report["status"]="FAILED_FINAL_RETENTION"
+            report["retention_errors"].append(error_record("FINAL.json",error))
         footer={"passed":report["passed"],"status":report["status"],"case_started":report["case_started"],
                 "case_completed":report["case_completed"],"risk_calls_in_completed_cases":report["risk_calls_in_completed_cases"],
                 "isqrt_calls_in_completed_cases":report["isqrt_calls_in_completed_cases"],"retained":retained,
-                "primary_error":None if report["primary_error"] is None else {k:str(v)[:1800] for k,v in report["primary_error"].items()},
-                "integrity_errors":report["integrity_errors"],"retention_errors":report["retention_errors"]}
-        print(json.dumps(footer,sort_keys=True),flush=True)
+                "retention_after_final":writer.snapshot(),"primary_error":primary,
+                "integrity_errors":report["integrity_errors"],"retention_errors":report["retention_errors"],
+                "outer_exit_and_dual_EOF_required":True}
+        footer_raw=json.dumps(footer,sort_keys=True,allow_nan=False)
+        if len(footer_raw.encode())>65535:
+            report["passed"]=False
+            report["status"]="FAILED_FINAL_RETENTION"
+            footer_raw=json.dumps({"passed":False,"status":report["status"],
+                "error":"final stream exceeded declared bound","full_footer_retained":False,
+                "full_footer_bytes":len(footer_raw.encode()),
+                "full_footer_sha256":hashlib.sha256(footer_raw.encode()).hexdigest(),
+                "case_started":report["case_started"],"case_completed":report["case_completed"],
+                "primary_error":primary,"retention_errors":report["retention_errors"]},sort_keys=True)
+        print(footer_raw,flush=True)
     return 0 if report["passed"] else 1
 
 
