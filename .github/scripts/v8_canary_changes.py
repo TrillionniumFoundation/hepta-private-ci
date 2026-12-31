@@ -27,6 +27,8 @@ CANARY_PATH_PATTERNS = {
     ".github/scripts/rusty_v8_bazel.py",
     ".github/scripts/rusty_v8_module_bazel.py",
     ".github/scripts/setup-dev-drive.ps1",
+    ".github/scripts/v8_action_cache.py",
+    ".github/scripts/test_v8_action_cache.py",
     ".github/scripts/v8_canary_changes.py",
     ".github/workflows/postmerge-ci.yml",
     ".github/workflows/rusty-v8-release.yml",
