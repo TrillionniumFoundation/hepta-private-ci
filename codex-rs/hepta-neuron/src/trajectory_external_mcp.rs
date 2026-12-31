@@ -73,8 +73,9 @@ impl TrajectoryHeadSampleV1 {
 #[serde(deny_unknown_fields)]
 struct Document {
     schema: String,
-    observation_digest: Digest32,
-    namespace: Digest32,
+    // Canonical 64-character lowercase hex at this JSON boundary only.
+    observation_digest: String,
+    namespace: String,
     owner: String,
     request_id: String,
     thread_id: String,
@@ -103,8 +104,10 @@ fn parse(source: &TrajectorySourceV1, payload: &[u8], work: &mut ExternalMcpPars
     if source.schema_digest != external_mcp_single_call_schema_v1() { return Err(E::InvalidSource); }
     work.decode_attempts += 1;
     let document: Document = serde_json::from_slice(payload).map_err(|_| E::InvalidWire)?;
+    let observation_digest = document.observation_digest.parse::<Digest32>().map_err(|_| E::InvalidWire)?;
+    let namespace = document.namespace.parse::<Digest32>().map_err(|_| E::InvalidWire)?;
     if document.schema != "hepta.external.public-mcp-replay-document.v1"
-        || document.observation_digest.is_zero() || document.namespace != source.namespace_digest
+        || observation_digest.is_zero() || namespace != source.namespace_digest
         || document.owner != source.teacher_id.as_str() || document.model != source.teacher_model.as_str()
         || document.provider != source.teacher_provider.as_str() || document.thread_id != source.episode_id.as_str()
         || document.request_id != source.occurrence_id.as_str() || document.turn_id.is_empty()
