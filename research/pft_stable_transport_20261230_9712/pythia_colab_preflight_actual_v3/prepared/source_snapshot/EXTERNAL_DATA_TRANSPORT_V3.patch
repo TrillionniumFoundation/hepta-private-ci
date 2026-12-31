@@ -1,0 +1,88 @@
+--- bounded_bundle_v2.py.in
++++ bounded_bundle_v3.py.in
+@@ -17,7 +17,7 @@
+ ARCHIVE_SHA256 = "__ARCHIVE_SHA256__"
+ FREEZE_SHA256 = "__FREEZE_SHA256__"
+ PROTOCOL_SHA256 = "__PROTOCOL_SHA256__"
+-ROOT_NAME = "pft971240_pythia_colab_public_preflight_v1"
++ROOT_NAME = "pft971240_pythia_colab_metadata_preflight_v3"
+ ARCHIVE_CAP = 3 * 1024 * 1024
+ UNPACK_CAP = 4 * 1024 * 1024
+ FILE_CAP = 3 * 1024 * 1024
+@@ -91,12 +91,17 @@
+             identity(protocol)["sha256"] != PROTOCOL_SHA256):
+         raise ValueError("freeze or protocol identity")
+     manifest = parse(freeze)
++    external = manifest.get("external_inputs", {})
++    if set(external) != {"metadata/config.json", "metadata/tokenizer.json", "metadata/tokenizer_config.json"}:
++        raise ValueError("exact external JSON data roster")
+     if (manifest["schema"] != "hepta.greedy-colab-preflight.source-freeze.v1" or
+-            set(members) != set(manifest["files"]) | {"SOURCE_FREEZE.json"}):
+-        raise ValueError("frozen member roster")
+-    for name, wanted in manifest["files"].items():
+-        if identity(members[name]) != wanted:
+-            raise ValueError("frozen member identity")
++            set(members) != (set(manifest["files"]) - set(external)) | {"SOURCE_FREEZE.json"}):
++        raise ValueError("frozen code member roster")
++    for name in set(members) - {"SOURCE_FREEZE.json"}:
++        if identity(members[name]) != manifest["files"][name]:
++            raise ValueError("frozen code member identity")
++    if parse(protocol).get("source_revision") != 3:
++        raise ValueError("source revision identity")
+     receipt.update(source_archive=identity(raw), source_freeze_sha256=FREEZE_SHA256,
+                    protocol_sha256=PROTOCOL_SHA256, archive_members=len(members),
+                    unpacked_bytes=total, archive_admission_completed=True)
+@@ -146,7 +151,8 @@
+     root = Path.cwd() / ROOT_NAME
+     process = None
+     root_created = False
+-    members = manifest = None
++    members = manifest = protocol = None
++    external_load = None
+     cleanup = finalize = observe = None
+     child_start = None
+     before_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+@@ -157,6 +163,19 @@
+         members, manifest, protocol = admit(receipt)
+         source = root / "source"
+         source.mkdir()
++        data_namespace = {"__name__": "hepta_frozen_external_json",
++                          "__file__": str(source / "external_data_v3.py")}
++        exec(compile(members["external_data_v3.py"], data_namespace["__file__"], "exec"), data_namespace)
++        external_load = data_namespace["load_external_inputs"]
++        data = external_load(manifest, protocol, receipt, read_bound, "external_input_before")
++        if set(data) & set(members):
++            raise ValueError("code and data namespaces overlap")
++        members = dict(members, **data)
++        staged_bytes = sum(map(len, members.values()))
++        if staged_bytes > UNPACK_CAP:
++            raise ValueError("combined code and data staging cap")
++        receipt["combined_code_and_data_bytes"] = staged_bytes
++        receipt["external_data_files"] = len(data)
+         for name, raw in members.items():
+             path = source / name
+             path.parent.mkdir(parents=True, exist_ok=True)
+@@ -215,6 +234,14 @@
+                 receipt["source_unchanged"] = receipt.get("source_before") == receipt["source_after"]
+             except BaseException as error:
+                 receipt["errors"].append(dict(stage="source_after", type=type(error).__name__, error=str(error)))
++        if external_load is not None and "external_input_before" in receipt:
++            try:
++                external_load(manifest, protocol, receipt, read_bound, "external_input_after")
++                receipt["external_inputs_unchanged"] = receipt["external_input_before"] == receipt["external_input_after"]
++                if not receipt["external_inputs_unchanged"]:
++                    raise ValueError("external input binding changed")
++            except BaseException as error:
++                receipt["errors"].append(dict(stage="external_input_after", type=type(error).__name__, error=str(error)))
+         remaining = ARTIFACT_CAP
+         names = ("CHILD_STDOUT.txt", "CHILD_STDERR.private.txt", "result/PREFLIGHT_REPORT.json",
+                  "result/PREPARATION_STATUS.json", "result/PREFLIGHT_EVENTS.jsonl",
+@@ -242,7 +269,7 @@
+         prepared = decoded.get("result/PREPARATION_STATUS.json", {})
+         receipt["preflight_completed"] = bool(receipt.get("child_terminal_received") and
+             receipt.get("child_exit_code") == 0 and not receipt.get("wall_budget_exhausted") and
+-            receipt.get("source_unchanged") and not receipt["errors"] and
++            receipt.get("source_unchanged") and receipt.get("external_inputs_unchanged") and not receipt["errors"] and
+             result.get("status") == "passed_public_metadata_and_environment_preflight" and
+             result.get("freeze_sha256") == FREEZE_SHA256 and result.get("protocol_sha256") == PROTOCOL_SHA256 and
+             result.get("source_unchanged") and result.get("new_inputs_match_historical_bytes") and

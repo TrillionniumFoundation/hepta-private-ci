@@ -1,0 +1,22 @@
+--- bounded_bundle.py.in
++++ bounded_bundle_v2.py.in
+@@ -170,15 +170,16 @@
+                                      ("cleanup_child", "finalize_cost", "observe_terminal"))
+         receipt.update(request_id=protocol["request_id"], declared_provider=protocol["provider"],
+                        provider_execution_requires_external_runtime_receipt=True)
+-        home, hub = root / "home", root / "empty_hf_cache"
+-        home.mkdir()
++        hub = root / "empty_hf_cache"
+         hub.mkdir()
+         environment = {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8",
+-            "HOME": str(home), "HF_HOME": str(hub), "HF_HUB_CACHE": str(hub / "hub"),
++            "HF_HOME": str(hub), "HF_HUB_CACHE": str(hub / "hub"),
+             "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "HF_HUB_DISABLE_TELEMETRY": "1",
+             "TOKENIZERS_PARALLELISM": "false", "CUDA_VISIBLE_DEVICES": "", "OMP_NUM_THREADS": "1",
+             "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1",
+             "PYTHONDONTWRITEBYTECODE": "1"}
++        if "HOME" in os.environ:
++            environment["HOME"] = os.environ["HOME"]
+         with (root / "CHILD_STDOUT.txt").open("xb") as stdout, (root / "CHILD_STDERR.private.txt").open("xb") as stderr:
+             receipt["process_start_attempted"] += 1
+             child_start = time.monotonic()

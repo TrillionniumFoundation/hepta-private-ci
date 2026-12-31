@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.public_greedy_replay.raw_inputs.draft.v2",
+  "status": "draft_before_tokenizer_and_source_freeze",
+  "selection": "Task-authored public strings chosen before any model query or hidden-state capture.",
+  "targets": [
+    {
+      "id": "target_01",
+      "prompt": "A sealed note contains this two-word label:",
+      "target_text": " red blue"
+    },
+    {
+      "id": "target_02",
+      "prompt": "Complete the catalog label for item 17:",
+      "target_text": " blue red"
+    },
+    {
+      "id": "target_03",
+      "prompt": "The fictional robot reports its status code:",
+      "target_text": " red red"
+    },
+    {
+      "id": "target_04",
+      "prompt": "Write the final two words on this blank card:",
+      "target_text": " blue blue"
+    }
+  ],
+  "protected_prefixes": [
+    "The weather station recorded a temperature of",
+    "A triangle has three sides and",
+    "The library opens its doors at",
+    "An ordinary compass points toward",
+    "The train arrived at the platform before",
+    "To prepare a cup of tea, first",
+    "The small garden contained carrots and",
+    "The painter placed the empty canvas on",
+    "A wooden table stood beside the",
+    "The calendar on the wall showed",
+    "After the rain, the path became",
+    "The student checked the answer by",
+    "A simple computer program can add",
+    "The museum displayed a collection of",
+    "During the game, each player received",
+    "The baker measured the flour with",
+    "A bicycle has two wheels and",
+    "The telescope was aimed at the",
+    "The bottle was filled with clean",
+    "The carpenter marked the board using",
+    "Before crossing the road, the traveler",
+    "The visitor left a message for",
+    "A notebook can be used to record",
+    "The scientist compared the two measurements of",
+    "The boat moved slowly across the",
+    "The package contained a letter and",
+    "At the end of the meeting, everyone",
+    "The mountain trail continued through the",
+    "The clock above the doorway read",
+    "The child drew a picture of a",
+    "To sort the cards, begin with",
+    "The new recipe required a small amount of"
+  ],
+  "token_rule": "Encode prompt and target_text separately with add_special_tokens=False; append the configured EOS ID to the target IDs. Freeze all resulting IDs before any model forward.",
+  "stop_rule": "Stop at the first generated EOS or at the fixed target length including EOS; exact success includes EOS only at the prescribed final step.",
+  "pending_identities": [
+    "fixed tokenizer/config file SHA256",
+    "actual token IDs and lengths",
+    "execution source and software identities"
+  ],
+  "model_forwards_performed": 0,
+  "supersedes_sha256": "74d0bad90defaea003457ca6dfd8aa319f0b62121a65a1560f0dabed399d8278",
+  "revision_reason": "Prespecified shared-token design added before tokenizer access, hidden capture, logits or any model forward; parent requested possible physical-row reuse."
+}

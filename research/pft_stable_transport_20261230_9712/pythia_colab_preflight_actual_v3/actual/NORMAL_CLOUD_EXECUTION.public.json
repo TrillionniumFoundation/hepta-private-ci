@@ -1,0 +1,151 @@
+{
+  "all_14_output_sha_verified": true,
+  "all_phase_identity_bindings_checked": true,
+  "automatic_account_rotation": false,
+  "billing_cost": null,
+  "billing_cost_reason": "Normal receipts do not return monetary billing.",
+  "collected_bytes": 115578,
+  "control_jobs": {
+    "collect": {
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 26524,
+        "sha256": "7aad5f606e6f0b8e4e8429c04258dc7783bc86b33534714cb27fc0427a78236c"
+      },
+      "terminal_publication_confirmed": true
+    },
+    "execute": {
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 19623,
+        "sha256": "7ee7d1936f1f669aa824b19e74a9f24c2a73b5147a79c23ceda242f9f2d189ce"
+      },
+      "terminal_publication_confirmed": true
+    },
+    "plan": {
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 6042,
+        "sha256": "936ef21b159812e3d540d7f1e0762bcdfb6f042d89360033367528d5cb86d92c"
+      },
+      "terminal_publication_confirmed": true
+    }
+  },
+  "input_verification": {
+    "cgroup_enforced": false,
+    "resource_receipt_sha256": "bda407031ec2e4385640e8d4d060107c2f96cfadaf06f82a7ed96e7953ca6c31",
+    "resource_scope": "scientific-child-process",
+    "sha256": "eca6f704857676deb8e346a67ca2fa4584b212f193b8e9c76625a5e873a81b13",
+    "state": "all_private_bytes_verified_before_and_after_child"
+  },
+  "missing_expected_artifacts": [],
+  "normal_input_manifest": {
+    "bytes": 999,
+    "sha256": "6a8d589a70c1b54382cad213576304bc74a54dbf6fdb0df5b4527e1dfdc89f0c"
+  },
+  "normal_private_input_protocol": {
+    "archive": {
+      "bytes": 2121017,
+      "sha256": "f6932af0056b999ab61056ac46229188d6b4287923219122a3abc1a435c980d2"
+    },
+    "protocol_sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+    "schema": "hepta-colab-private-inputs-cpu600-v1"
+  },
+  "normal_resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 100663296,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 4194304
+    },
+    "name": "private-ml-cpu600-as16g-art96m-v1",
+    "schema": "hepta-colab-resource-private-v1",
+    "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+  },
+  "normal_source": {
+    "bytes": 103745,
+    "sha256": "3a8e64f9272f35d8ed0aa6654500ca5e2b8da1e117bf35fde4b40ca9dce88518"
+  },
+  "old_model_fetch_state": "unknown_not_modified",
+  "omissions": "Accounts/account hashes, endpoints, session/kernel/job identifiers, remote absolute paths, provisioning keys, router intent digest and exact command arguments are retained only in the private archive.",
+  "orchestration_CPU_RSS": null,
+  "orchestration_CPU_RSS_reason": "Only the owned scientific/preflight child has complete wait4 accounting; control-job and provider orchestration CPU/RSS are not returned.",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "private_input_archive": {
+    "bytes": 2121017,
+    "sha256": "f6932af0056b999ab61056ac46229188d6b4287923219122a3abc1a435c980d2"
+  },
+  "provider": "colab",
+  "public_metadata_bytes": 2119574,
+  "release": {
+    "actual_spec": {
+      "accelerator": "NONE",
+      "shape": "STANDARD",
+      "variant": "DEFAULT"
+    },
+    "bound_resource_contract_sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625",
+    "kernel_submit_attempts": 1,
+    "owned_kernel": true,
+    "owned_runtime": true,
+    "phase": "released",
+    "release_submit_attempts": 1,
+    "resource_contract": {
+      "limits": {
+        "max_artifact_bytes": 100663296,
+        "max_output_bytes": 8388608,
+        "max_wall_seconds": 600,
+        "max_work_file_bytes": 4194304
+      },
+      "name": "private-ml-cpu600-as16g-art96m-v1",
+      "schema": "hepta-colab-resource-private-v1",
+      "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+    },
+    "runtime_submit_attempts": 1
+  },
+  "router_version": "0.1.11-private-owned-encoder-v1+adoption-v1",
+  "run": {
+    "cloud_execution_stopped": true,
+    "code_sha256": "3a8e64f9272f35d8ed0aa6654500ca5e2b8da1e117bf35fde4b40ca9dce88518",
+    "error_code": null,
+    "local_only_cancel": false,
+    "state": "succeeded",
+    "submit_attempts": 1
+  },
+  "schema": "hepta.greedy-colab-preflight.normal-cloud-public-projection.v3",
+  "selected_account_ready_authenticated_profile_bound_with_zero_active_runtime": true,
+  "source_code_cap_bytes": 262144,
+  "states": [
+    "PLANNED",
+    "REMOTE_TERMINAL",
+    "COLLECTED"
+  ]
+}

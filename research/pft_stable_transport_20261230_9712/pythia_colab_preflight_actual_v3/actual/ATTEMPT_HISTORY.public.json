@@ -1,0 +1,77 @@
+{
+  "cost_accounting": "Complete known qualification and preflight child costs are in their original receipts. Rejected preparation calls, normal controller calls and local persistence errors are retained, but unavailable CPU/RSS/vendor fees are not assigned zero.",
+  "old_12_controls_repeated": 0,
+  "old_model_fetch": {
+    "closed_by_this_preflight": false,
+    "new_weight_download_attempts_in_v3": 0,
+    "state": "UNKNOWN"
+  },
+  "original_staging_failure_record_identities": {
+    "DIRECTORY_REQUEST_REJECTED.private.json": {
+      "bytes": 688,
+      "sha256": "d730968756cb0c29331ae24912f74e4b206e3f413a73697d51d0ed92a1958714"
+    },
+    "OWN_CACHE_CLEANUP_V3.private.json": {
+      "bytes": 420,
+      "sha256": "51cdb11f60ff91f4bf9a27deb5bc043647741de16cde8215f1bd1a984fa82039"
+    },
+    "STAGE_CONFIG_PARENT_MISSING.private.json": {
+      "bytes": 673,
+      "sha256": "25a0b755218747bcb2b34eb4281467646ea5460c5002b7dde1d9771591d22a4a"
+    },
+    "STAGE_TOKENIZER_CONFIG_CONNECTION_ERROR_COMPLETE.private.json": {
+      "bytes": 665,
+      "sha256": "c11e120fc4b5dc79bd376a3af4973b8b861f2edfcf51f1cac837f2645686107c"
+    },
+    "TOKENIZER_CONFIG_ABSENCE_READBACK.private.json": {
+      "bytes": 547,
+      "sha256": "360477b27d54e5bfca44e57799e84c39c51c0ea8381acc30dcd26ff3e737f03c"
+    }
+  },
+  "prior_v2_plan": {
+    "execute_calls": 0,
+    "exit_code": 2,
+    "new_source_requires_new_request_identity": true,
+    "old_request_id_used": "pft971240-pythia-colab-public-preflight-20261231-v1",
+    "private_original": {
+      "bytes": 7568,
+      "sha256": "e201d02e1c46c2a68ee65b0112a9f34db3a0521dba611e1dfdb45a478f2fd617"
+    },
+    "schema": "hepta.greedy-colab-preflight.prior-plan-failure-projection.v1",
+    "source": {
+      "bytes": 880906,
+      "sha256": "2baeecc083a54735958d749cb7e1008028f50cbb3db0922ce081884b3eee47bc"
+    },
+    "state": "failed",
+    "stdout": {
+      "bytes": 73,
+      "sha256": "6313f5a61b052fce5a570092419c2ac142213ac153656e1f42e0f3be507c66d6"
+    },
+    "stdout_json": {
+      "error": {
+        "code": "COLAB_SOURCE_LIMIT_EXCEEDED",
+        "details": {}
+      },
+      "ok": false
+    },
+    "terminal_publication_confirmed": true
+  },
+  "schema": "hepta.greedy-colab-preflight.attempt-history.v3",
+  "staging_history": [
+    "First config create was rejected because its parent directory was absent; the failure is retained.",
+    "The directory helper first used a non-absolute executable and was rejected INVALID_ARGUMENT before a job. An explicit absolute executable was then admitted under a distinct known-rejected preparation identity and succeeded.",
+    "A tokenizer-config create encountered a connection error. A normal exact-path read then returned FileNotFound; only after this evidence did create-only succeed.",
+    "Tokenizer upload used one stable upload ID and nine accepted bounded chunks, then one full-hash commit. Accepted chunks were not replayed after local receipt-write failure.",
+    "Local ENOSPC produced preserved empty/partial persistence files. Complete tool records were preserved in replacement files and Library checkpoints; no scientific execution was repeated.",
+    "Only this task's exact-hash verified, already Library-persisted duplicate V2 ZIP cache was removed. No unknown user or other task files were removed."
+  ],
+  "transport_checks": 46,
+  "transport_groups": 8,
+  "v3_normal_plan_execute_collect_successful_calls": {
+    "collect": 1,
+    "execute": 1,
+    "plan": 1
+  },
+  "v3_transport_qualification_runs": 1,
+  "v3_unique_scientific_preflight_runs": 1
+}

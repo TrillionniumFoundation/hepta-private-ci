@@ -1,0 +1,321 @@
+"""Frozen public metadata preflight, one bounded child, no package installation."""
+from pathlib import Path, PurePosixPath
+import base64
+import hashlib
+import io
+import json
+import os
+import resource
+import stat
+import subprocess
+import sys
+import time
+import traceback
+import zipfile
+
+ARCHIVE_B64 = "__ARCHIVE_B64__"
+ARCHIVE_SHA256 = "__ARCHIVE_SHA256__"
+FREEZE_SHA256 = "__FREEZE_SHA256__"
+PROTOCOL_SHA256 = "__PROTOCOL_SHA256__"
+ROOT_NAME = "pft971240_pythia_colab_metadata_preflight_v3"
+ARCHIVE_CAP = 3 * 1024 * 1024
+UNPACK_CAP = 4 * 1024 * 1024
+FILE_CAP = 3 * 1024 * 1024
+ARTIFACT_CAP = 8 * 1024 * 1024
+WALL_SECONDS = 120
+
+
+def identity(raw):
+    return dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
+
+
+def parse(raw):
+    return json.loads(raw, object_pairs_hook=unique,
+                      parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))
+
+
+def read_bound(path, cap, receipt, stage):
+    counter = receipt.setdefault("file_io", {}).setdefault(stage,
+        dict(attempted=0, completed=0, bytes_read=0))
+    counter["attempted"] += 1
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("regular file required: " + path.name)
+    with path.open("rb") as stream:
+        raw = stream.read(cap + 1)
+    counter["bytes_read"] += len(raw)
+    if len(raw) > cap:
+        raise ValueError("file cap: " + path.name)
+    counter["completed"] += 1
+    return raw
+
+
+def admit(receipt):
+    receipt["archive_decode_attempted"] = True
+    if len(ARCHIVE_B64) > 4 * ((ARCHIVE_CAP + 2) // 3):
+        raise ValueError("base64 cap")
+    raw = base64.b64decode(ARCHIVE_B64, validate=True)
+    if len(raw) > ARCHIVE_CAP or identity(raw)["sha256"] != ARCHIVE_SHA256:
+        raise ValueError("source archive identity")
+    members, total = {}, 0
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        infos = archive.infolist()
+        if not 1 <= len(infos) <= 40:
+            raise ValueError("archive member cap")
+        for item in infos:
+            name = item.filename
+            rel = PurePosixPath(name)
+            if (not name or name != str(rel) or rel.is_absolute() or ".." in rel.parts or
+                    "\\" in name or name in members or item.is_dir() or item.flag_bits & 1 or
+                    stat.S_ISLNK(item.external_attr >> 16) or item.file_size > FILE_CAP):
+                raise ValueError("archive member rejected")
+            total += item.file_size
+            if total > UNPACK_CAP:
+                raise ValueError("unpacked archive cap")
+            with archive.open(item) as stream:
+                body = stream.read(FILE_CAP + 1)
+            if len(body) != item.file_size or len(body) > FILE_CAP:
+                raise ValueError("archive member length")
+            members[name] = body
+    freeze = members["SOURCE_FREEZE.json"]
+    protocol = members["PROTOCOL_V1.json"]
+    if (identity(freeze)["sha256"] != FREEZE_SHA256 or
+            identity(protocol)["sha256"] != PROTOCOL_SHA256):
+        raise ValueError("freeze or protocol identity")
+    manifest = parse(freeze)
+    external = manifest.get("external_inputs", {})
+    if set(external) != {"metadata/config.json", "metadata/tokenizer.json", "metadata/tokenizer_config.json"}:
+        raise ValueError("exact external JSON data roster")
+    if (manifest["schema"] != "hepta.greedy-colab-preflight.source-freeze.v1" or
+            set(members) != (set(manifest["files"]) - set(external)) | {"SOURCE_FREEZE.json"}):
+        raise ValueError("frozen code member roster")
+    for name in set(members) - {"SOURCE_FREEZE.json"}:
+        if identity(members[name]) != manifest["files"][name]:
+            raise ValueError("frozen code member identity")
+    if parse(protocol).get("source_revision") != 3:
+        raise ValueError("source revision identity")
+    receipt.update(source_archive=identity(raw), source_freeze_sha256=FREEZE_SHA256,
+                   protocol_sha256=PROTOCOL_SHA256, archive_members=len(members),
+                   unpacked_bytes=total, archive_admission_completed=True)
+    return members, manifest, parse(protocol)
+
+
+def snapshot(source, manifest, receipt, stage):
+    found = {}
+    for name, wanted in sorted(manifest["files"].items()):
+        got = identity(read_bound(source / name, FILE_CAP, receipt, stage))
+        if got != wanted:
+            raise ValueError("source changed: " + name)
+        found[name] = got
+    raw = read_bound(source / "SOURCE_FREEZE.json", FILE_CAP, receipt, stage)
+    if identity(raw)["sha256"] != FREEZE_SHA256:
+        raise ValueError("freeze changed")
+    found["SOURCE_FREEZE.json"] = identity(raw)
+    return found
+
+
+def lower_limit(kind, soft_cap, hard_cap=None):
+    soft, hard = resource.getrlimit(kind)
+    hard_cap = soft_cap if hard_cap is None else hard_cap
+    new_hard = hard_cap if hard == resource.RLIM_INFINITY else min(hard, hard_cap)
+    new_soft = min(soft_cap, new_hard) if soft == resource.RLIM_INFINITY else min(soft, soft_cap, new_hard)
+    resource.setrlimit(kind, (new_soft, new_hard))
+
+
+def child_limits():
+    os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+    lower_limit(resource.RLIMIT_CPU, 90, 91)
+    lower_limit(resource.RLIMIT_AS, 8 * 1024 * 1024 * 1024)
+    lower_limit(resource.RLIMIT_FSIZE, ARTIFACT_CAP)
+    lower_limit(resource.RLIMIT_CORE, 0)
+
+
+def run_bundle():
+    started, cpu = time.monotonic(), time.process_time()
+    receipt = dict(schema="hepta.greedy-colab-preflight.bounded-bundle.v1", status="started",
+        preflight_completed=False, science_completed=False, scientific_retry_performed=False,
+        process_start_attempted=0, process_started=0, child_terminal_received=False,
+        terminal_unknown=False, old_fetch_status="unknown_not_modified", errors=[],
+        resource_caps=dict(cpu_affinity=1, torch_intraop_threads=1, torch_interop_threads=1,
+            cpu_soft_seconds=90, cpu_hard_seconds=91, address_space_bytes=8589934592,
+            wall_seconds=WALL_SECONDS, cleanup_seconds=5, file_bytes=ARTIFACT_CAP,
+            note="stricter inherited limits are preserved; address space is not a measured RSS quota"))
+    root = Path.cwd() / ROOT_NAME
+    process = None
+    root_created = False
+    members = manifest = protocol = None
+    external_load = None
+    cleanup = finalize = observe = None
+    child_start = None
+    before_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    artifacts, decoded = {}, {}
+    try:
+        root.mkdir(exist_ok=False)
+        root_created = True
+        members, manifest, protocol = admit(receipt)
+        source = root / "source"
+        source.mkdir()
+        data_namespace = {"__name__": "hepta_frozen_external_json",
+                          "__file__": str(source / "external_data_v3.py")}
+        exec(compile(members["external_data_v3.py"], data_namespace["__file__"], "exec"), data_namespace)
+        external_load = data_namespace["load_external_inputs"]
+        data = external_load(manifest, protocol, receipt, read_bound, "external_input_before")
+        if set(data) & set(members):
+            raise ValueError("code and data namespaces overlap")
+        members = dict(members, **data)
+        staged_bytes = sum(map(len, members.values()))
+        if staged_bytes > UNPACK_CAP:
+            raise ValueError("combined code and data staging cap")
+        receipt["combined_code_and_data_bytes"] = staged_bytes
+        receipt["external_data_files"] = len(data)
+        for name, raw in members.items():
+            path = source / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("xb") as stream:
+                stream.write(raw)
+            path.chmod(0o400)
+        receipt["source_before"] = snapshot(source, manifest, receipt, "source_before")
+        namespace = {"__name__": "hepta_frozen_cleanup", "__file__": str(source / "wire_process_cleanup_v2.py")}
+        exec(compile(members["wire_process_cleanup_v2.py"], namespace["__file__"], "exec"), namespace)
+        cleanup, finalize, observe = (namespace[name] for name in
+                                     ("cleanup_child", "finalize_cost", "observe_terminal"))
+        receipt.update(request_id=protocol["request_id"], declared_provider=protocol["provider"],
+                       provider_execution_requires_external_runtime_receipt=True)
+        hub = root / "empty_hf_cache"
+        hub.mkdir()
+        environment = {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8",
+            "HF_HOME": str(hub), "HF_HUB_CACHE": str(hub / "hub"),
+            "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "HF_HUB_DISABLE_TELEMETRY": "1",
+            "TOKENIZERS_PARALLELISM": "false", "CUDA_VISIBLE_DEVICES": "", "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1",
+            "PYTHONDONTWRITEBYTECODE": "1"}
+        if "HOME" in os.environ:
+            environment["HOME"] = os.environ["HOME"]
+        with (root / "CHILD_STDOUT.txt").open("xb") as stdout, (root / "CHILD_STDERR.private.txt").open("xb") as stderr:
+            receipt["process_start_attempted"] += 1
+            child_start = time.monotonic()
+            try:
+                process = subprocess.Popen([sys.executable, "-I", "-B", str(source / "preflight_runner.py"),
+                    str(source), str(root / "result"), FREEZE_SHA256, PROTOCOL_SHA256],
+                    stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr, cwd=root,
+                    env=environment, start_new_session=True, preexec_fn=child_limits)
+                receipt["process_started"] += 1
+                deadline = child_start + WALL_SECONDS
+                while time.monotonic() < deadline:
+                    waited = os.wait4(process.pid, os.WNOHANG)
+                    if observe(process, receipt, waited, "normal_wait"):
+                        break
+                    time.sleep(min(0.02, max(0.0, deadline-time.monotonic())))
+                if not receipt["child_terminal_received"]:
+                    receipt["wall_budget_exhausted"] = True
+            finally:
+                cleanup(process, receipt)
+                finalize(process, receipt, before_usage, resource.getrusage(resource.RUSAGE_CHILDREN),
+                         time.monotonic()-child_start)
+    except BaseException as error:
+        receipt["errors"].append(dict(stage="bundle", type=type(error).__name__,
+            error=str(error), traceback=traceback.format_exc()))
+    finally:
+        if process is not None and cleanup is not None and not receipt.get("cleanup_attempted"):
+            cleanup(process, receipt)
+            finalize(process, receipt, before_usage, resource.getrusage(resource.RUSAGE_CHILDREN),
+                     time.monotonic()-child_start)
+        if root_created and manifest is not None:
+            try:
+                receipt["source_after"] = snapshot(root / "source", manifest, receipt, "source_after")
+                receipt["source_unchanged"] = receipt.get("source_before") == receipt["source_after"]
+            except BaseException as error:
+                receipt["errors"].append(dict(stage="source_after", type=type(error).__name__, error=str(error)))
+        if external_load is not None and "external_input_before" in receipt:
+            try:
+                external_load(manifest, protocol, receipt, read_bound, "external_input_after")
+                receipt["external_inputs_unchanged"] = receipt["external_input_before"] == receipt["external_input_after"]
+                if not receipt["external_inputs_unchanged"]:
+                    raise ValueError("external input binding changed")
+            except BaseException as error:
+                receipt["errors"].append(dict(stage="external_input_after", type=type(error).__name__, error=str(error)))
+        remaining = ARTIFACT_CAP
+        names = ("CHILD_STDOUT.txt", "CHILD_STDERR.private.txt", "result/PREFLIGHT_REPORT.json",
+                 "result/PREPARATION_STATUS.json", "result/PREFLIGHT_EVENTS.jsonl",
+                 "result/prepared/INPUTS.json", "result/prepared/SOFTWARE_LOCK.json", "result/prepared/PROTOCOL.json")
+        if root_created:
+            for name in names:
+                spent = receipt.get("file_io", {}).get("artifacts", {}).get("bytes_read", 0)
+                try:
+                    if remaining <= 0:
+                        raise ValueError("artifact total cap exhausted")
+                    raw = read_bound(root / name, min(FILE_CAP, remaining-1), receipt, "artifacts")
+                    artifacts[name] = identity(raw)
+                    if name.endswith(".json"):
+                        decoded[name] = parse(raw)
+                except BaseException as error:
+                    artifacts[name] = dict(type=type(error).__name__, error=str(error))
+                    receipt["errors"].append(dict(stage="artifact", name=name,
+                                                  type=type(error).__name__, error=str(error)))
+                finally:
+                    now = receipt.get("file_io", {}).get("artifacts", {}).get("bytes_read", 0)
+                    remaining -= now-spent
+        receipt["artifacts"] = artifacts
+        receipt["artifact_bytes_read"] = ARTIFACT_CAP-remaining
+        result = decoded.get("result/PREFLIGHT_REPORT.json", {})
+        prepared = decoded.get("result/PREPARATION_STATUS.json", {})
+        receipt["preflight_completed"] = bool(receipt.get("child_terminal_received") and
+            receipt.get("child_exit_code") == 0 and not receipt.get("wall_budget_exhausted") and
+            receipt.get("source_unchanged") and receipt.get("external_inputs_unchanged") and not receipt["errors"] and
+            result.get("status") == "passed_public_metadata_and_environment_preflight" and
+            result.get("freeze_sha256") == FREEZE_SHA256 and result.get("protocol_sha256") == PROTOCOL_SHA256 and
+            result.get("source_unchanged") and result.get("new_inputs_match_historical_bytes") and
+            result.get("prepare_attempted") == 1 and result.get("prepare_completed") == 1 and prepared.get("prepared"))
+        receipt["status"] = "completed_public_metadata_preflight" if receipt["preflight_completed"] else "failed"
+        receipt["operator_wall_seconds_before_output_write"] = time.monotonic()-started
+        receipt["operator_self_cpu_seconds_before_output_write"] = time.process_time()-cpu
+        receipt["cost_scope"] = "wait4 covers owned child imports, tokenizer preparation, checks and serialization; parent archive/collection cost separately observed; no model experiment"
+        if process is None and receipt["process_start_attempted"] == 0:
+            receipt.update(complete_child_cost_available=True, whole_child_tree_cpu_seconds=0,
+                           waited_process_peak_rss_kib=None, whole_child_tree_wall_seconds=0)
+        elif process is None:
+            receipt.update(complete_child_cost_available=False, whole_child_tree_cpu_seconds=None,
+                           waited_process_peak_rss_kib=None, terminal_unknown=True,
+                           startup_child_handle_unavailable=True)
+        try:
+            if not root_created:
+                raise ValueError("no fresh output directory; stdout fallback only")
+            report_dir = root / "result"
+            report_dir.mkdir(exist_ok=True)
+            public = {"schema": "hepta.greedy-colab-preflight.collected-public.v1",
+                "status": receipt["status"], "preflight_completed": receipt["preflight_completed"],
+                "provider_requires_external_receipt": True,
+                "artifacts": {name: ({"bytes": record["bytes"], "sha256": record["sha256"]}
+                    if "sha256" in record else {"error_type": record.get("type", "unknown")})
+                    for name, record in artifacts.items()},
+                "public_outputs": decoded,
+                "operator_cost": {key: receipt.get(key) for key in (
+                    "whole_child_tree_wall_seconds", "whole_child_tree_cpu_seconds", "waited_process_peak_rss_kib",
+                    "complete_child_cost_available", "observed_wait4_usage", "operator_wall_seconds_before_output_write",
+                    "operator_self_cpu_seconds_before_output_write", "cost_scope")}}
+            for name, value in (("COLLECTED_PUBLIC.json", public), ("BUNDLE_EXECUTION.private.json", receipt)):
+                body = (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+                if len(body) > FILE_CAP or len(body) > remaining:
+                    raise ValueError("receipt or combined artifact cap")
+                with (report_dir / name).open("xb") as stream:
+                    stream.write(body)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                remaining -= len(body)
+        except BaseException as error:
+            receipt.update(status="failed", preflight_completed=False,
+                           receipt_write_error=dict(type=type(error).__name__, error=str(error)))
+        print(json.dumps(receipt, sort_keys=True, allow_nan=False), flush=True)
+    return 0 if receipt["preflight_completed"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(run_bundle())

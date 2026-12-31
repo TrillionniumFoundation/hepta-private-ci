@@ -1,0 +1,44 @@
+{
+  "attestation_lifecycle": "Before outer source exit, the after-child field is null. The normal outer wrapper checks data again and sets it true. Inner before/after hashes therefore legitimately differ from the final attestation hash.",
+  "cross_receipt_identity_verified_in_postrun_audit": true,
+  "data_classification": "public_metadata",
+  "omitted_fields": [
+    "endpoint",
+    "input_root",
+    "job_id",
+    "kernel_id",
+    "payload_sha256",
+    "router_binding",
+    "session_id"
+  ],
+  "original_record": {
+    "bytes": 1230,
+    "sha256": "eca6f704857676deb8e346a67ca2fa4584b212f193b8e9c76625a5e873a81b13"
+  },
+  "record": {
+    "all_file_bytes_unchanged_after_child": true,
+    "all_file_bytes_verified_before_child": true,
+    "files": [
+      {
+        "bytes": 698,
+        "name": "config.json",
+        "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+      },
+      {
+        "bytes": 2114042,
+        "name": "tokenizer.json",
+        "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+      },
+      {
+        "bytes": 4834,
+        "name": "tokenizer_config.json",
+        "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+      }
+    ],
+    "manifest_sha256": "6a8d589a70c1b54382cad213576304bc74a54dbf6fdb0df5b4527e1dfdc89f0c",
+    "schema": "hepta-colab-private-input-attestation-cpu600-v1",
+    "total_bytes": 2119574
+  },
+  "schema": "hepta.greedy-colab-preflight.input-attestation-public-projection.v3",
+  "transport_classification": "private_authenticated_transport"
+}

@@ -1,0 +1,1063 @@
+{
+  "actual_guard_counts": {
+    "config_init_entries": 0,
+    "direct_decode_entries": 8,
+    "direct_encode_entries": 40,
+    "model_forward_attempts": 0,
+    "model_init_attempts": 0,
+    "network_attempts": 0,
+    "pretrained_load_attempts": 0,
+    "profile_change_attempts": 0,
+    "subprocess_attempts": 0,
+    "tokenizer_init_entries": 1,
+    "weight_open_attempts": 0
+  },
+  "actual_runtime": {
+    "cpu_affinity_count": 1,
+    "machine": "x86_64",
+    "packages": {
+      "numpy": "2.4.6",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.24.1"
+    },
+    "python": "3.13.18"
+  },
+  "audit_self_cost_before_output": {
+    "cpu_seconds": 0.026359913999999998,
+    "peak_rss_kib": 15904,
+    "scope": "postrun metadata-only audit, excluding final output serialization",
+    "wall_seconds": 0.026643660999980057
+  },
+  "checks": [
+    {
+      "name": "source_freeze.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "frozen_protocol.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "cloud_source.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "input_manifest.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "code_archive.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "source_archive_exact_roster",
+      "passed": true
+    },
+    {
+      "name": "source_archive_unique_28_members",
+      "passed": true
+    },
+    {
+      "name": "archive_member.DATA_TRANSPORT_V3_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "archive_member.EXTERNAL_DATA_TRANSPORT_V3.patch",
+      "passed": true
+    },
+    {
+      "name": "archive_member.HOME_ENVIRONMENT_FIX_V2.patch",
+      "passed": true
+    },
+    {
+      "name": "archive_member.PREFLIGHT_PLAN_V1_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "archive_member.PRIMARY_SOURCES.json",
+      "passed": true
+    },
+    {
+      "name": "archive_member.PRIOR_PLAN_FAILURE_V2.public.json",
+      "passed": true
+    },
+    {
+      "name": "archive_member.PROTOCOL_V1.json",
+      "passed": true
+    },
+    {
+      "name": "archive_member.PUBLIC_ASSETS.json",
+      "passed": true
+    },
+    {
+      "name": "archive_member.RAW_INPUTS_REUSED_TOKENS_DRAFT.json",
+      "passed": true
+    },
+    {
+      "name": "archive_member.REVISION_2_CHANGE_RECORD.json",
+      "passed": true
+    },
+    {
+      "name": "archive_member.SOURCE_CONFIRMATION.public.json",
+      "passed": true
+    },
+    {
+      "name": "archive_member.SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "archive_member.bounded_bundle.py.in",
+      "passed": true
+    },
+    {
+      "name": "archive_member.build_preflight.py",
+      "passed": true
+    },
+    {
+      "name": "archive_member.external_data_v3.py",
+      "passed": true
+    },
+    {
+      "name": "archive_member.historical/INPUTS.json",
+      "passed": true
+    },
+    {
+      "name": "archive_member.historical/PREPARATION_STATUS.json",
+      "passed": true
+    },
+    {
+      "name": "archive_member.historical/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "archive_member.historical/SOFTWARE_LOCK.json",
+      "passed": true
+    },
+    {
+      "name": "archive_member.preflight_runner.py",
+      "passed": true
+    },
+    {
+      "name": "archive_member.source/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "archive_member.source/greedy_core.py",
+      "passed": true
+    },
+    {
+      "name": "archive_member.source/greedy_io.py",
+      "passed": true
+    },
+    {
+      "name": "archive_member.source/prepare_public_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "archive_member.source/run_greedy_replay.py",
+      "passed": true
+    },
+    {
+      "name": "archive_member.source/test_replay_contract.py",
+      "passed": true
+    },
+    {
+      "name": "archive_member.source/test_v2_binding.py",
+      "passed": true
+    },
+    {
+      "name": "archive_member.wire_process_cleanup_v2.py",
+      "passed": true
+    },
+    {
+      "name": "external_original.config.json.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "external_original.tokenizer.json.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "external_original.tokenizer_config.json.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "code_source_below_normal_cap",
+      "passed": true
+    },
+    {
+      "name": "execute_collect_ok",
+      "passed": true
+    },
+    {
+      "name": "plan_original_stdout_consistency",
+      "passed": true
+    },
+    {
+      "name": "plan_original_stdout_complete",
+      "passed": true
+    },
+    {
+      "name": "execute_stdout_exact.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "execute_stdout_parsed_consistency",
+      "passed": true
+    },
+    {
+      "name": "collect_stdout_exact.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "collect_stdout_parsed_consistency",
+      "passed": true
+    },
+    {
+      "name": "plan.authoritative_terminal",
+      "passed": true
+    },
+    {
+      "name": "plan.no_retry_or_cancel",
+      "passed": true
+    },
+    {
+      "name": "plan.complete_durable_logs",
+      "passed": true
+    },
+    {
+      "name": "plan.exact_stdout_count",
+      "passed": true
+    },
+    {
+      "name": "plan.empty_stderr",
+      "passed": true
+    },
+    {
+      "name": "execute.authoritative_terminal",
+      "passed": true
+    },
+    {
+      "name": "execute.no_retry_or_cancel",
+      "passed": true
+    },
+    {
+      "name": "execute.complete_durable_logs",
+      "passed": true
+    },
+    {
+      "name": "execute.exact_stdout_count",
+      "passed": true
+    },
+    {
+      "name": "execute.empty_stderr",
+      "passed": true
+    },
+    {
+      "name": "collect.authoritative_terminal",
+      "passed": true
+    },
+    {
+      "name": "collect.no_retry_or_cancel",
+      "passed": true
+    },
+    {
+      "name": "collect.complete_durable_logs",
+      "passed": true
+    },
+    {
+      "name": "collect.exact_stdout_count",
+      "passed": true
+    },
+    {
+      "name": "collect.empty_stderr",
+      "passed": true
+    },
+    {
+      "name": "normal_state_sequence",
+      "passed": true
+    },
+    {
+      "name": "execute.same_request_id",
+      "passed": true
+    },
+    {
+      "name": "execute.same_provider",
+      "passed": true
+    },
+    {
+      "name": "execute.same_digest",
+      "passed": true
+    },
+    {
+      "name": "execute.same_account_identity_sha256",
+      "passed": true
+    },
+    {
+      "name": "execute.same_provision_key",
+      "passed": true
+    },
+    {
+      "name": "execute.same_intent",
+      "passed": true
+    },
+    {
+      "name": "execute.same_router_version",
+      "passed": true
+    },
+    {
+      "name": "collect.same_request_id",
+      "passed": true
+    },
+    {
+      "name": "collect.same_provider",
+      "passed": true
+    },
+    {
+      "name": "collect.same_digest",
+      "passed": true
+    },
+    {
+      "name": "collect.same_account_identity_sha256",
+      "passed": true
+    },
+    {
+      "name": "collect.same_provision_key",
+      "passed": true
+    },
+    {
+      "name": "collect.same_intent",
+      "passed": true
+    },
+    {
+      "name": "collect.same_router_version",
+      "passed": true
+    },
+    {
+      "name": "normal_source_and_request",
+      "passed": true
+    },
+    {
+      "name": "normal_input_manifest",
+      "passed": true
+    },
+    {
+      "name": "normal_public_metadata_inventory",
+      "passed": true
+    },
+    {
+      "name": "normal_cpu600_protocol",
+      "passed": true
+    },
+    {
+      "name": "normal_resource_contract",
+      "passed": true
+    },
+    {
+      "name": "normal_default_selection_no_rotation",
+      "passed": true
+    },
+    {
+      "name": "normal_selected_ready_without_runtime",
+      "passed": true
+    },
+    {
+      "name": "received.hepta-input-attestation.json.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "provider_artifact.hepta-input-attestation.json",
+      "passed": true
+    },
+    {
+      "name": "received.hepta-process-resources.json.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "provider_artifact.hepta-process-resources.json",
+      "passed": true
+    },
+    {
+      "name": "received.pft971240_pythia_colab_metadata_preflight_v3/CHILD_STDERR.private.txt.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "provider_artifact.pft971240_pythia_colab_metadata_preflight_v3/CHILD_STDERR.private.txt",
+      "passed": true
+    },
+    {
+      "name": "received.pft971240_pythia_colab_metadata_preflight_v3/CHILD_STDOUT.txt.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "provider_artifact.pft971240_pythia_colab_metadata_preflight_v3/CHILD_STDOUT.txt",
+      "passed": true
+    },
+    {
+      "name": "received.pft971240_pythia_colab_metadata_preflight_v3/result/BUNDLE_EXECUTION.private.json.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "provider_artifact.pft971240_pythia_colab_metadata_preflight_v3/result/BUNDLE_EXECUTION.private.json",
+      "passed": true
+    },
+    {
+      "name": "received.pft971240_pythia_colab_metadata_preflight_v3/result/COLLECTED_PUBLIC.json.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "provider_artifact.pft971240_pythia_colab_metadata_preflight_v3/result/COLLECTED_PUBLIC.json",
+      "passed": true
+    },
+    {
+      "name": "received.pft971240_pythia_colab_metadata_preflight_v3/result/PREFLIGHT_EVENTS.jsonl.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "provider_artifact.pft971240_pythia_colab_metadata_preflight_v3/result/PREFLIGHT_EVENTS.jsonl",
+      "passed": true
+    },
+    {
+      "name": "received.pft971240_pythia_colab_metadata_preflight_v3/result/PREFLIGHT_REPORT.json.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "provider_artifact.pft971240_pythia_colab_metadata_preflight_v3/result/PREFLIGHT_REPORT.json",
+      "passed": true
+    },
+    {
+      "name": "received.pft971240_pythia_colab_metadata_preflight_v3/result/PREPARATION_STATUS.json.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "provider_artifact.pft971240_pythia_colab_metadata_preflight_v3/result/PREPARATION_STATUS.json",
+      "passed": true
+    },
+    {
+      "name": "received.pft971240_pythia_colab_metadata_preflight_v3/result/prepared/INPUTS.json.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "provider_artifact.pft971240_pythia_colab_metadata_preflight_v3/result/prepared/INPUTS.json",
+      "passed": true
+    },
+    {
+      "name": "received.pft971240_pythia_colab_metadata_preflight_v3/result/prepared/PROTOCOL.json.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "provider_artifact.pft971240_pythia_colab_metadata_preflight_v3/result/prepared/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "received.pft971240_pythia_colab_metadata_preflight_v3/result/prepared/SOFTWARE_LOCK.json.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "provider_artifact.pft971240_pythia_colab_metadata_preflight_v3/result/prepared/SOFTWARE_LOCK.json",
+      "passed": true
+    },
+    {
+      "name": "received.logs/stderr.log.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "provider_artifact.logs/stderr.log",
+      "passed": true
+    },
+    {
+      "name": "received.logs/stdout.log.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "provider_artifact.logs/stdout.log",
+      "passed": true
+    },
+    {
+      "name": "all_14_artifacts_and_bytes",
+      "passed": true
+    },
+    {
+      "name": "provider_manifest_exact_and_no_missing",
+      "passed": true
+    },
+    {
+      "name": "normal_outputs_match_received",
+      "passed": true
+    },
+    {
+      "name": "normal_logs_complete",
+      "passed": true
+    },
+    {
+      "name": "execution_identity_stable",
+      "passed": true
+    },
+    {
+      "name": "identity.endpoint",
+      "passed": true
+    },
+    {
+      "name": "identity.job_id",
+      "passed": true
+    },
+    {
+      "name": "identity.kernel_id",
+      "passed": true
+    },
+    {
+      "name": "identity.payload_sha256",
+      "passed": true
+    },
+    {
+      "name": "identity.session_id",
+      "passed": true
+    },
+    {
+      "name": "input_attestation_complete",
+      "passed": true
+    },
+    {
+      "name": "attestation_same_source_inventory",
+      "passed": true
+    },
+    {
+      "name": "attestation_same_router_binding",
+      "passed": true
+    },
+    {
+      "name": "collect_attestation_hashes",
+      "passed": true
+    },
+    {
+      "name": "outer_resource_profile_bound",
+      "passed": true
+    },
+    {
+      "name": "outer_rlimits_observed",
+      "passed": true
+    },
+    {
+      "name": "run.terminal_stopped_once",
+      "passed": true
+    },
+    {
+      "name": "observation.terminal_stopped_once",
+      "passed": true
+    },
+    {
+      "name": "owned_kernel_runtime_released_once",
+      "passed": true
+    },
+    {
+      "name": "release_same_owned_identity_and_contract",
+      "passed": true
+    },
+    {
+      "name": "prepared_tokens.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "preflight_passed_and_no_errors",
+      "passed": true
+    },
+    {
+      "name": "preflight_one_import_and_prepare",
+      "passed": true
+    },
+    {
+      "name": "preflight_frozen_bindings",
+      "passed": true
+    },
+    {
+      "name": "all_30_source_before_after_exact",
+      "passed": true
+    },
+    {
+      "name": "bundle_31_source_before_after_exact",
+      "passed": true
+    },
+    {
+      "name": "official_source_before_after_equal",
+      "passed": true
+    },
+    {
+      "name": "official_source_lock",
+      "passed": true
+    },
+    {
+      "name": "actual_runtime_lock",
+      "passed": true
+    },
+    {
+      "name": "threads_and_affinity_one",
+      "passed": true
+    },
+    {
+      "name": "exact_guard_counts_1_40_8_zero_model",
+      "passed": true
+    },
+    {
+      "name": "no_api_methods_called",
+      "passed": true
+    },
+    {
+      "name": "original_future_protocol_not_executed",
+      "passed": true
+    },
+    {
+      "name": "prepared_protocol_lock_and_tokens",
+      "passed": true
+    },
+    {
+      "name": "same_token_generation",
+      "passed": true
+    },
+    {
+      "name": "original_source_assets_and_fast_tokenizer",
+      "passed": true
+    },
+    {
+      "name": "inner_preflight_not_science",
+      "passed": true
+    },
+    {
+      "name": "one_known_child_terminal",
+      "passed": true
+    },
+    {
+      "name": "bundle_frozen_protocol_and_archive",
+      "passed": true
+    },
+    {
+      "name": "external_bytes_unchanged_inside_and_outside",
+      "passed": true
+    },
+    {
+      "name": "attestation_documented_null_to_true_transition",
+      "passed": true
+    },
+    {
+      "name": "old_fetch_still_unknown",
+      "passed": true
+    },
+    {
+      "name": "wait4_cpu_and_rss_consistent",
+      "passed": true
+    },
+    {
+      "name": "successful_provider_compute",
+      "passed": true
+    },
+    {
+      "name": "transport_controls.fixed_identity",
+      "passed": true
+    },
+    {
+      "name": "transport_qualification_frozen_cost",
+      "passed": true
+    },
+    {
+      "name": "transport_qualification_8_groups_46_checks",
+      "passed": true
+    },
+    {
+      "name": "transport_qualification_no_old_suite_or_model",
+      "passed": true
+    },
+    {
+      "name": "transport_qualification_terminal_and_source",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.postrun_audit_source",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.source_freeze",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.frozen_protocol",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.cloud_source",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.input_manifest",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.code_archive",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.external_original.config.json",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.external_original.tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.external_original.tokenizer_config.json",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.plan_checkpoint",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.execute_parsed",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.collect_parsed",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.execute_stdout_exact",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.collect_stdout_exact",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.execute_terminal_raw",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.collect_terminal_raw",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.receive_inventory",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.received.hepta-input-attestation.json",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.received.hepta-process-resources.json",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.received.pft971240_pythia_colab_metadata_preflight_v3/CHILD_STDERR.private.txt",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.received.pft971240_pythia_colab_metadata_preflight_v3/CHILD_STDOUT.txt",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.received.pft971240_pythia_colab_metadata_preflight_v3/result/BUNDLE_EXECUTION.private.json",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.received.pft971240_pythia_colab_metadata_preflight_v3/result/COLLECTED_PUBLIC.json",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.received.pft971240_pythia_colab_metadata_preflight_v3/result/PREFLIGHT_EVENTS.jsonl",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.received.pft971240_pythia_colab_metadata_preflight_v3/result/PREFLIGHT_REPORT.json",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.received.pft971240_pythia_colab_metadata_preflight_v3/result/PREPARATION_STATUS.json",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.received.pft971240_pythia_colab_metadata_preflight_v3/result/prepared/INPUTS.json",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.received.pft971240_pythia_colab_metadata_preflight_v3/result/prepared/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.received.pft971240_pythia_colab_metadata_preflight_v3/result/prepared/SOFTWARE_LOCK.json",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.received.logs/stderr.log",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.received.logs/stdout.log",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.final_input_attestation",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.outer_resource_receipt",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.preflight_report",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.bundle_cost",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.preparation_status",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.software_lock",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.prepared_future_protocol",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.prepared_tokens",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.transport_controls",
+      "passed": true
+    },
+    {
+      "name": "local_prepost.transport_qualification_cost",
+      "passed": true
+    }
+  ],
+  "checks_attempted": 201,
+  "checks_completed": 201,
+  "evidence_scope": {
+    "artifact_bytes": 115578,
+    "artifacts": 14,
+    "atomic_read_snapshot": false,
+    "attestation_before_identity_check": "derived canonical null-before-exit form compared with retained inner hash; not a recovered original before artifact",
+    "bundle_source_files_including_freeze": 31,
+    "snapshot_scope": "independent files with exact expected hashes",
+    "source_files": 30,
+    "vendor_cost": null,
+    "vendor_cost_reason": "not returned by the normal receipts"
+  },
+  "inputs": {
+    "bundle_cost": {
+      "bytes": 16070,
+      "sha256": "ad09985a128fad861e6aac9d0d44e5bc40a35cf810c2d7cfd013537c57ad6c97"
+    },
+    "cloud_source": {
+      "bytes": 103745,
+      "sha256": "3a8e64f9272f35d8ed0aa6654500ca5e2b8da1e117bf35fde4b40ca9dce88518"
+    },
+    "code_archive": {
+      "bytes": 64641,
+      "sha256": "83d5184b0d8444156b8039879e1402fbeb941d6295326ca184546d160d814a00"
+    },
+    "collect_parsed": {
+      "bytes": 35265,
+      "sha256": "6a69526e2805a9d57cac4f48b21a31b153c01409dbe94bb1ec8fe544d0f27209"
+    },
+    "collect_stdout_exact": {
+      "bytes": 26524,
+      "sha256": "7aad5f606e6f0b8e4e8429c04258dc7783bc86b33534714cb27fc0427a78236c"
+    },
+    "collect_terminal_raw": {
+      "bytes": 1094,
+      "sha256": "5820983c07f4b004381cf702c5fd4880fe99c3fb7c79674aa763feb234b66b43"
+    },
+    "execute_parsed": {
+      "bytes": 26781,
+      "sha256": "6914d8c1e9ace642ab6276b331f55a0efb380c8ceff13f0692165e4606898c62"
+    },
+    "execute_stdout_exact": {
+      "bytes": 19623,
+      "sha256": "7ee7d1936f1f669aa824b19e74a9f24c2a73b5147a79c23ceda242f9f2d189ce"
+    },
+    "execute_terminal_raw": {
+      "bytes": 1093,
+      "sha256": "39cb01aa6d04b9e14ed1a935512a35c4f0d0311b18d94aaf9101de61275c0956"
+    },
+    "external_original.config.json": {
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+    },
+    "external_original.tokenizer.json": {
+      "bytes": 2114042,
+      "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+    },
+    "external_original.tokenizer_config.json": {
+      "bytes": 4834,
+      "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+    },
+    "final_input_attestation": {
+      "bytes": 1230,
+      "sha256": "eca6f704857676deb8e346a67ca2fa4584b212f193b8e9c76625a5e873a81b13"
+    },
+    "frozen_protocol": {
+      "bytes": 6026,
+      "sha256": "28b14f7feeeff1209f66e96dcfbd0e5d621b1d7cdc390e618e558f602c0b4b32"
+    },
+    "input_manifest": {
+      "bytes": 999,
+      "sha256": "6a8d589a70c1b54382cad213576304bc74a54dbf6fdb0df5b4527e1dfdc89f0c"
+    },
+    "outer_resource_receipt": {
+      "bytes": 1082,
+      "sha256": "bda407031ec2e4385640e8d4d060107c2f96cfadaf06f82a7ed96e7953ca6c31"
+    },
+    "plan_checkpoint": {
+      "bytes": 35128,
+      "sha256": "6019c4baee28a2e4b3de2977efcf2ba10dc15d47f5698664c6f673d2a2fb31d6"
+    },
+    "plan_stdout_exact": {
+      "bytes": 6042,
+      "sha256": "936ef21b159812e3d540d7f1e0762bcdfb6f042d89360033367528d5cb86d92c"
+    },
+    "postrun_audit_source": {
+      "bytes": 23271,
+      "sha256": "665c05a907fcd70afa8ba5ca85ead64c38bb08c7ebac1434037eeda34f727b06"
+    },
+    "preflight_report": {
+      "bytes": 15275,
+      "sha256": "151476aa26aebf56469846a4de500e57e928dc7a513c44664d45ef6d3e4854ac"
+    },
+    "preparation_status": {
+      "bytes": 889,
+      "sha256": "da3ae7dbb647a2944e574e05528fbcf7d3eedddabe4eb6af9dbc1cb04ae36e15"
+    },
+    "prepared_future_protocol": {
+      "bytes": 1636,
+      "sha256": "3fc7e2cc775dd21703548ac6e0788c81f3a799bde6f2bac6171aeabf0c2663a8"
+    },
+    "prepared_tokens": {
+      "bytes": 12060,
+      "sha256": "54ae17f938ad30bb7dbaf630d680457485346c86eb2d874d7efad2b7c10ea065"
+    },
+    "receive_inventory": {
+      "bytes": 4197,
+      "sha256": "8dc92f11bfa16a33b35dbd0cd4500fde4250e9fcb4f2ebd82c20ea3e3147d40c"
+    },
+    "received.hepta-input-attestation.json": {
+      "bytes": 1230,
+      "sha256": "eca6f704857676deb8e346a67ca2fa4584b212f193b8e9c76625a5e873a81b13"
+    },
+    "received.hepta-process-resources.json": {
+      "bytes": 1082,
+      "sha256": "bda407031ec2e4385640e8d4d060107c2f96cfadaf06f82a7ed96e7953ca6c31"
+    },
+    "received.logs/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "received.logs/stdout.log": {
+      "bytes": 13818,
+      "sha256": "561e3e38008655b93fac37b064be899981d97a1ba8d8d520e22161fd3ac00c18"
+    },
+    "received.pft971240_pythia_colab_metadata_preflight_v3/CHILD_STDERR.private.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "received.pft971240_pythia_colab_metadata_preflight_v3/CHILD_STDOUT.txt": {
+      "bytes": 13159,
+      "sha256": "10de7609ed5a026a0ac6b688f14813e99cd2d8e2fd917a6c551e5f0f19e7f3e5"
+    },
+    "received.pft971240_pythia_colab_metadata_preflight_v3/result/BUNDLE_EXECUTION.private.json": {
+      "bytes": 16070,
+      "sha256": "ad09985a128fad861e6aac9d0d44e5bc40a35cf810c2d7cfd013537c57ad6c97"
+    },
+    "received.pft971240_pythia_colab_metadata_preflight_v3/result/COLLECTED_PUBLIC.json": {
+      "bytes": 38488,
+      "sha256": "9c688d58923d4f83f5e6cb9f34552ebc9a989142cc13af5670f0965cd3345756"
+    },
+    "received.pft971240_pythia_colab_metadata_preflight_v3/result/PREFLIGHT_EVENTS.jsonl": {
+      "bytes": 472,
+      "sha256": "6712f61e21d481150335ceb88d504dca7fd2fc3727ab841eaa7fef6eaafbdcc7"
+    },
+    "received.pft971240_pythia_colab_metadata_preflight_v3/result/PREFLIGHT_REPORT.json": {
+      "bytes": 15275,
+      "sha256": "151476aa26aebf56469846a4de500e57e928dc7a513c44664d45ef6d3e4854ac"
+    },
+    "received.pft971240_pythia_colab_metadata_preflight_v3/result/PREPARATION_STATUS.json": {
+      "bytes": 889,
+      "sha256": "da3ae7dbb647a2944e574e05528fbcf7d3eedddabe4eb6af9dbc1cb04ae36e15"
+    },
+    "received.pft971240_pythia_colab_metadata_preflight_v3/result/prepared/INPUTS.json": {
+      "bytes": 12060,
+      "sha256": "54ae17f938ad30bb7dbaf630d680457485346c86eb2d874d7efad2b7c10ea065"
+    },
+    "received.pft971240_pythia_colab_metadata_preflight_v3/result/prepared/PROTOCOL.json": {
+      "bytes": 1636,
+      "sha256": "3fc7e2cc775dd21703548ac6e0788c81f3a799bde6f2bac6171aeabf0c2663a8"
+    },
+    "received.pft971240_pythia_colab_metadata_preflight_v3/result/prepared/SOFTWARE_LOCK.json": {
+      "bytes": 1399,
+      "sha256": "834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"
+    },
+    "software_lock": {
+      "bytes": 1399,
+      "sha256": "834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"
+    },
+    "source_freeze": {
+      "bytes": 5139,
+      "sha256": "b2b5092c0b96bf35cd6f8300ca7baba4d7003dfd6bdf7a4ab249666aaba55cb8"
+    },
+    "transport_controls": {
+      "bytes": 3850,
+      "sha256": "8cb6129d693f3c266d80e0761356091042b1a4d5abd3c34391e908b1b97d7e00"
+    },
+    "transport_qualification_cost": {
+      "bytes": 6300,
+      "sha256": "971abe5612285e3cf39259961cd72737329f44da19f026d565e0f4c050d1b408"
+    }
+  },
+  "io": {
+    "bytes_read": 2648469,
+    "post_bytes_read": 2648469,
+    "post_reads_attempted": 41,
+    "post_reads_completed": 41,
+    "reads_attempted": 41,
+    "reads_completed": 41,
+    "zip_member_bytes": 180861,
+    "zip_members_decoded": 28
+  },
+  "known_child_cost": {
+    "cost_scope": "wait4 covers owned child imports, tokenizer preparation, checks and serialization; parent archive/collection cost separately observed; no model experiment",
+    "observed_wait4_usage": {
+      "cpu_system_seconds": 1.068585,
+      "cpu_user_seconds": 21.122459,
+      "peak_rss_kib": 431620
+    },
+    "operator_self_cpu_seconds_before_output_write": 0.148894123,
+    "operator_wall_seconds_before_output_write": 27.608309858999974,
+    "waited_process_peak_rss_kib": 431620,
+    "whole_child_tree_cpu_seconds": 22.191043999999998,
+    "whole_child_tree_wall_seconds": 27.55174547999991
+  },
+  "outcome": {
+    "cloud_execution_stopped": true,
+    "collected": true,
+    "model_science_completed": false,
+    "old_fetch": "unknown_not_modified",
+    "preflight": "passed_public_metadata_and_environment_preflight",
+    "provider": "colab",
+    "released_owned_kernel_and_runtime": true
+  },
+  "schema": "hepta.greedy-colab-preflight.postrun-audit.v3",
+  "scope": {
+    "new_cloud_calls": 0,
+    "new_model_or_tokenizer_calls": 0,
+    "new_scientific_runs": 0,
+    "old_suite_replays": 0,
+    "original_metadata_payload_json_decodes": 0
+  },
+  "status": "passed_completed_preflight_binding_audit"
+}
