@@ -1,0 +1,101 @@
+{
+  "core_bytes": 154871,
+  "core_sha256": "5377fbcf2e92f593d5d8d616ec282aef48911ace632e902a1015743269937c16",
+  "functions": [
+    {
+      "blocks": 11,
+      "frame_is_not_actual_build_observation": true,
+      "function": "joint9_step",
+      "ops": {
+        "bit.and": 9,
+        "bool.and": 96,
+        "buffer.len": 1,
+        "buffer.load.u64.le": 90,
+        "buffer.store.u64.le": 19,
+        "compare.eq": 11,
+        "compare.ge": 36,
+        "compare.gt": 36,
+        "compare.le": 90,
+        "compare.lt": 9,
+        "const": 125,
+        "int.add.checked": 232,
+        "int.mul.checked": 81,
+        "int.shr.checked": 9,
+        "int.sub.checked": 1,
+        "select": 81
+      },
+      "ops_total": 926,
+      "reference_canonical_frame_bytes": 9808,
+      "ssa_definitions": 1116
+    },
+    {
+      "blocks": 9,
+      "frame_is_not_actual_build_observation": true,
+      "function": "joint9_dot",
+      "ops": {
+        "bool.and": 16,
+        "buffer.len": 1,
+        "buffer.load.u64.le": 18,
+        "buffer.store.u64.le": 1,
+        "compare.eq": 2,
+        "compare.le": 18,
+        "const": 28,
+        "int.add.checked": 16,
+        "int.mul.checked": 9
+      },
+      "ops_total": 109,
+      "reference_canonical_frame_bytes": 1520,
+      "ssa_definitions": 153
+    }
+  ],
+  "not_performed": [
+    "HIA verifier admission",
+    "full HIA resource/type proof",
+    "native emission",
+    "ELF load",
+    "VM/native execution",
+    "numerical fixtures",
+    "scientific or speed experiments"
+  ],
+  "python": [
+    {
+      "bytes": 6975,
+      "path": "tools/hcsn/hia_joint_numeric_20261230/core_source.py",
+      "sha256": "19e549ac921fe37ac0908b710fbe2b5c7aa04ca044369c99ca5ce0a966e6657e"
+    },
+    {
+      "bytes": 4290,
+      "path": "tools/hcsn/hia_joint_numeric_20261230/freeze.py",
+      "sha256": "bf1c12d31e61a6a900f92b3cb27a86ae7f53cb0d9b37afc6ec172a94dbe1a69f"
+    },
+    {
+      "bytes": 3354,
+      "path": "tools/hcsn/hia_joint_numeric_20261230/journal.py",
+      "sha256": "30b1ed5fa0af29e4481e4dc1236bb3d03f2e38c8b6f861f7728ba5a3d8533ec0"
+    },
+    {
+      "bytes": 9461,
+      "path": "tools/hcsn/hia_joint_numeric_20261230/native.py",
+      "sha256": "d7313d434a19b09b4eae0162ea079ef8dd3f3d9e9b3cf69e8df69169e45b7d8d"
+    },
+    {
+      "bytes": 9490,
+      "path": "tools/hcsn/hia_joint_numeric_20261230/qualify.py",
+      "sha256": "2fce299f00979516356c650ae0efcca1c49442ba419294dc44b932435193d469"
+    },
+    {
+      "bytes": 2929,
+      "path": "tools/hcsn/hia_joint_numeric_20261230/reference.py",
+      "sha256": "5f7ae00577297daabd59da5839622ab3abb909a54fc7f6ea86b6b815d3263c11"
+    }
+  ],
+  "schema": "hepta.hcsn.hia-joint9-static-audit.v1",
+  "scope": [
+    "AST and compile-to-Python-code-object without execution",
+    "deterministic Core source construction",
+    "fixed-catalog opcode/effect/attribute/arity checks",
+    "local SSA names and branch/return types",
+    "reference canonical frame accounting"
+  ],
+  "status": "static_checks_passed"
+}
