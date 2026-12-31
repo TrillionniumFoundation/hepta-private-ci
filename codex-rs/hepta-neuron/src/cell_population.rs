@@ -210,6 +210,39 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, K> {
             .witnessed_checkpoint(scope, operation_id, semantic_request_digest)
     }
 
+    /// Read a candidate's role from this run's original frozen definition.
+    /// This semantic type is advisory and grants no external action authority.
+    pub fn frozen_candidate_kind(
+        &self,
+        scope: &CellScopeV1,
+        candidate_id: &StableId,
+    ) -> Result<crate::CellCandidateKindV1, CellExecutionError> {
+        self.specs[self.partition_index(scope)?]
+            .definition
+            .candidates
+            .iter()
+            .find(|candidate| candidate.candidate_id == *candidate_id)
+            .map(|candidate| candidate.kind)
+            .ok_or(CellExecutionError::IncompleteCandidates)
+    }
+
+    /// Resolve the original frame using the frozen definition and exact step
+    /// input. A later shared head never substitutes for its commit anchor.
+    /// This history observation does not renew current source permission.
+    pub fn witnessed_step_history(
+        &mut self,
+        input: &CellStepInputV1,
+    ) -> Result<crate::CellWitnessedHistoryV1<K>, CellExecutionError> {
+        let definition = &self.specs[self.partition_index(&input.scope)?].definition;
+        let request = canonical_cell_step_request_digest_v1(definition, input)?;
+        self.journal
+            .witnessed_operation_history(&[crate::CellHistoricalOperationQueryV1 {
+                scope: input.scope.clone(),
+                operation_id: input.operation_id.clone(),
+                semantic_request_digest: request,
+            }])
+    }
+
     /// Source invalidation retains the original definition table. This is the
     /// existing explicit writer-fenced reset, never a parameter adoption path.
     pub fn reset_at_frontier(

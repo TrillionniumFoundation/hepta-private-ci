@@ -350,3 +350,6 @@ mod capacity;
 
 #[path = "cell_journal_eligibility_tests.rs"]
 mod eligibility;
+
+#[path = "cell_journal_operation_history_tests.rs"]
+mod operation_history;

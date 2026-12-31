@@ -425,3 +425,6 @@ fn expired_admission_cannot_dispatch_or_invent_missing_queue_measurement() {
     );
     assert_eq!((control.executions, control.reads), (0, 0));
 }
+
+#[path = "cell_population_history_tests.rs"]
+mod history;
