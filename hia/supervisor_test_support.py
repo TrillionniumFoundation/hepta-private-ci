@@ -25,9 +25,9 @@ SOURCE_HASHES = {
     "codex-rs/utils/cargo-bin/src/lib.rs": "a3005a8ae234eef239764512569f39f40dba1508d248ac6c4c449b0ba4751395",
     "codex-rs/hepta-supervisor/Cargo.toml": "e500391d04df0189b946ffd9c4c65a5049d753b1fa277640fdc71bd633b070ff",
     "codex-rs/hepta-supervisor/src/main.rs": "faa5a3a03334606862aa947b290ae9600d09527d17041bc2730e05d67d56fea7",
-    # The reviewed Worker 64 MiB WAL override uses the existing durable group;
+    # Reviewed OAuth callback-port overrides use the existing app-server group;
     # Supervisor workloads, retry policies and deadlines are unchanged.
-    "codex-rs/.config/nextest.toml": "b6632c6995603c7f8d7459ffaaea33b2a9a9a53f8b8a57c134a4758e91ad152e",
+    "codex-rs/.config/nextest.toml": "74de4be3fc73f97ff774b1087fa64569e689e2784cd5e66e47b504752eafdb8c",
 }
 IDS = (
     "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12",
