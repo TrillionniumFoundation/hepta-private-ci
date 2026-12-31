@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.fixed-ewma-evaluation-static-preparation.v1",
+  "utc": "2026-12-31T07:52:34.989232+00:00",
+  "syntax_files": [
+    {
+      "path": "input_contract.py",
+      "bytes": 10020,
+      "sha256": "77c7724f5ef75a7573a695623c07b11358aa0dd07fb68011ed1d08d779901649",
+      "git_blob": "16b40be70876fb1142199846d913a9152180990f",
+      "imports": [
+        "gzip",
+        "hashlib",
+        "io",
+        "json",
+        "math",
+        "re",
+        "zipfile",
+        "numpy",
+        "pathlib"
+      ],
+      "matrix_multiply_ast_nodes": 0
+    },
+    {
+      "path": "paired_metrics.py",
+      "bytes": 5045,
+      "sha256": "76885fb66573b21ca64d1953b44d607c3223f30657a69bc60587d5b795729832",
+      "git_blob": "5e798f7757ed5433390cd812e740c5c2de3b0087",
+      "imports": [
+        "math",
+        "collections",
+        "fractions"
+      ],
+      "matrix_multiply_ast_nodes": 0
+    },
+    {
+      "path": "test_contract_controls.py",
+      "bytes": 3139,
+      "sha256": "42c3b2d25320410999916546c30b69b55dc4dd683a7c7e51936ab62bec66c149",
+      "git_blob": "d4282a4f7cadfe023ebd88b4ad190aedf202780a",
+      "imports": [
+        "math",
+        "copy",
+        "fractions",
+        "paired_metrics"
+      ],
+      "matrix_multiply_ast_nodes": 0
+    },
+    {
+      "path": "evaluate.py",
+      "bytes": 10481,
+      "sha256": "b802da2950c6baedfc3fd3c222563a0099cbc1e6956f83e15387e97f147fcb22",
+      "git_blob": "88585060581476341ce89f013a3997bf47944459",
+      "imports": [
+        "argparse",
+        "json",
+        "math",
+        "platform",
+        "re",
+        "sys",
+        "time",
+        "numpy",
+        "datetime",
+        "fractions",
+        "pathlib",
+        "input_contract",
+        "paired_metrics",
+        "test_contract_controls"
+      ],
+      "matrix_multiply_ast_nodes": 1
+    },
+    {
+      "path": "run_once.py",
+      "bytes": 7851,
+      "sha256": "20f9fd304603dbc27f656882d3f47f849089464c2218c9e26314eab2a47347cb",
+      "git_blob": "7183ff9359387d77b0d061ad6623b81e9b140297",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "json",
+        "os",
+        "re",
+        "signal",
+        "subprocess",
+        "sys",
+        "time",
+        "datetime",
+        "pathlib"
+      ],
+      "matrix_multiply_ast_nodes": 0
+    }
+  ],
+  "source_reference_files": [
+    {
+      "path": "tools/hcsn/task_edit_20261230_r2/tasks.py",
+      "ref": "cd00163976b05174ff207b935dad3917942df479",
+      "git_blob": "86f6f41a3bcc6ad99a9c635024810a8b62e479fa",
+      "bytes": 5156,
+      "sha256": "6cd2d355c6d5da21ca315413d9822a61ca8506686eb26dca902d3a18a2f51db4",
+      "role": "Read-only historical data/consumer contract; not imported"
+    },
+    {
+      "path": "tools/hcsn/task_edit_20261230_r2/model.py",
+      "ref": "cd00163976b05174ff207b935dad3917942df479",
+      "git_blob": "f63d119e01a013e5ccc1db40a2bc39ee0de0bb77",
+      "bytes": 8823,
+      "sha256": "5271d78e737546038f73feb27693d1cd2df09102d45fa79e86ee27894ab2a599",
+      "role": "Read-only historical data/consumer contract; not imported"
+    },
+    {
+      "path": "tools/hcsn/task_edit_20261230_r2/qualify.py",
+      "ref": "cd00163976b05174ff207b935dad3917942df479",
+      "git_blob": "d9ab05548b3d5e233f532710c0ec67d365710bb3",
+      "bytes": 17081,
+      "sha256": "20a2098e40a961018b0988c6af57fd1c502fce6221d59f067eb68d53279ea9fe",
+      "role": "Read-only historical data/consumer contract; not imported"
+    },
+    {
+      "path": "tools/hcsn/task_edit_20261230_r2/PROTOCOL_ZH.md",
+      "ref": "cd00163976b05174ff207b935dad3917942df479",
+      "git_blob": "eb4bce2037122ef6022659a8f1c177b126691a91",
+      "bytes": 11333,
+      "sha256": "1c1414e2e4d3223897245860d355ab1ac916cae1653d9ad85b07f0a8430256dd",
+      "role": "Read-only historical data/consumer contract; not imported"
+    }
+  ],
+  "runtime_file_count": 361,
+  "runtime_file_bytes": 77250307,
+  "runtime_bytes_match": true,
+  "inputs": {
+    "r2": {
+      "bytes": 1369222,
+      "sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9"
+    },
+    "candidate": {
+      "bytes": 320,
+      "sha256": "13e9ebaa410d06a0bc81bf9d9558cafdc5f7780218312eef895832d1c2bafe30"
+    }
+  },
+  "source_manifest": {
+    "bytes": 1748,
+    "sha256": "2b0aa58906387d4f77170d2fb863571efd6e7a441690b572d0da29c97404b798"
+  },
+  "original_splits_from_fixed_source": {
+    "calibration": {
+      "scenarios": 3,
+      "rows": 384,
+      "pairs": 192
+    },
+    "heldout": {
+      "scenarios": 6,
+      "rows": 1536,
+      "pairs": 768
+    }
+  },
+  "scenario_strata": 9,
+  "split_kind_summaries": 6,
+  "training_readouts": 0,
+  "candidate_evaluation_started": false,
+  "hand_controls_executed": 0,
+  "head_readouts": 0,
+  "optimizer_calls": 0,
+  "core_feature_forwards": 0,
+  "operations": "AST parsing, exact old source/hash comparisons and current declared dependency pin checks only"
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.ewma-fixed-field-evaluation-intent.v1",
+  "status": "PREPARATION_ONLY_NOT_AUTHORIZED_OR_EXECUTED",
+  "parent_result_commit": "576f0fc6709891914a7a4b2e26c306393c1fe70d",
+  "training_source_commit": "687d94368dc7e49eee058c616ee7b5d22574699c",
+  "candidate_npy_sha256": "13e9ebaa410d06a0bc81bf9d9558cafdc5f7780218312eef895832d1c2bafe30",
+  "r2_archive_sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9",
+  "fields": [
+    "original_ewma_prior",
+    "single_frozen_candidate"
+  ],
+  "source_splits": {
+    "calibration": {
+      "rows": 384,
+      "mirror_pairs": 192,
+      "scenarios": 3
+    },
+    "heldout": {
+      "rows": 1536,
+      "mirror_pairs": 768,
+      "scenarios": 6
+    }
+  },
+  "scenario_strata": 9,
+  "split_by_kind_summaries": 6,
+  "training_readouts": 0,
+  "maximum_wrapper_seconds": 60,
+  "maximum_accepted_bytes_before_wrapper_receipt": 16777216,
+  "maximum_runs": 1,
+  "automatic_retry": false,
+  "head_score_readouts": 3840,
+  "dot_product_output_slots": 7680,
+  "exact_reference_rows": 3840,
+  "core_feature_forward_calls": 0,
+  "lp_calls": 0,
+  "hia_calls": 0,
+  "new_seeds": 0,
+  "hand_controls": 4,
+  "probability_mapping": null,
+  "confidence_intervals": false,
+  "candidate_selected_from_calibration_or_heldout": false,
+  "historical_data_exposure": "Original R2 calibration and heldout already observed in research; not a new blind test",
+  "native_or_hia_production_adoption": false,
+  "runtime_requires_fresh_pin_match": true,
+  "scope": "Prepare only. Full-source root review and explicit one-run authorization precede execution."
+}

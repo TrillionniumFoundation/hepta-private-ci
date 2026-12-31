@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.fixed-evaluation-runtime-preparation.v1",
+  "scope": "Imports and file identities only; no candidate evaluation or model execution",
+  "initial_tool_receipt": {
+    "chunk_id": "051080",
+    "wall_time_seconds": 1.001822162,
+    "session_id": 86827,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "completion_tool_receipt": {
+    "chunk_id": "abcf66",
+    "wall_time_seconds": 0.000020851,
+    "exit_code": 0,
+    "original_token_count": 20382,
+    "output": "Preserved parsed content in RUNTIME_PIN.json; original stdout JSON is the same record without pretty whitespace."
+  },
+  "probe_source": "import ast, collections, datetime, fractions, gzip, hashlib, importlib.metadata, io, json, math, os, pathlib, platform, re, signal, struct, subprocess, sys, time, unittest, zipfile\nimport numpy as np\nimport numpy.lib.format\nroot=pathlib.Path(np.__file__).resolve().parent\npaths={pathlib.Path(sys.executable).resolve()}\nfor base in (root,root.parent/\"numpy.libs\"):\n    if not base.is_dir(): raise RuntimeError(\"Required installed NumPy namespace absent: \"+str(base))\n    for p in base.rglob(\"*\"):\n        if p.is_file() and (p.suffix in (\".py\",\".so\") or base.name==\"numpy.libs\"):\n            paths.add(p.resolve())\nstdlib=[]\nfor name,module in list(sys.modules.items()):\n    filename=getattr(module,\"__file__\",None)\n    if filename:\n        p=pathlib.Path(filename)\n        if p.suffix==\".pyc\":\n            source=p.parent.parent/(p.name.split(\".\")[0]+\".py\")\n            if source.is_file(): p=source\n        if p.is_file() and str(p.resolve()).startswith(sys.base_prefix+\"/\"):\n            paths.add(p.resolve())\n            if not str(p.resolve()).startswith(str(root.parent)+\"/\"):\n                stdlib.append(name)\nfiles=[]\nfor p in sorted(paths,key=str):\n    raw=p.read_bytes()\n    files.append(dict(path=str(p),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))\nreport=dict(schema=\"hepta.fixed-ewma-evaluation-runtime.v1\",\n    executable=sys.executable,executable_resolved=str(pathlib.Path(sys.executable).resolve()),\n    python=sys.version,python_version=platform.python_version(),numpy=np.__version__,\n    platform=platform.platform(),byteorder=sys.byteorder,\n    collection_scope=\"Interpreter; complete installed NumPy .py/.so namespace and numpy.libs; loaded runtime/stdlib module files. No claim of all operating-system files.\",\n    imported_stdlib_modules=sorted(set(stdlib)),files=files,\n    imported_scientific_packages=[\"numpy\"],scipy_imported=\"scipy\" in sys.modules,\n    head_readouts=0,model_feature_forward_calls=0,solver_calls=0)\nprint(json.dumps(report,ensure_ascii=False))\n",
+  "interpretation": "Initial call yielded session 86827; one poll completed exit 0. There was no second runtime probe, source control, field readout, or science attempt."
+}
