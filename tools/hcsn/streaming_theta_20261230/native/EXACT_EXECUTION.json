@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.theta-q48.exact-state.execution.v1",
+  "base_commit": "f6e3c9529bd8f1e450b5b7be42dfb9327211b1cc",
+  "result_path": "exact_results/local_v1/RESULT.json",
+  "result_sha256": "4c4d5037d34d7811cd9417e89f659df9fa21ee43787dc7f611058c90f9d3fb1b",
+  "protocol_path": "EXACT_PROTOCOL.json",
+  "protocol_sha256": "2824da0c8e46ee03d35b2da41ce5bfcbb3595f2e455e4fdf8fd4744ea7233f42",
+  "source_sha256": {
+    "tools/hcsn/streaming_theta_20261230/native/exact_state.py": "e86656dad21b4f13fccca9041a7037b12bd64703ba46d496d9ae1f0ab695b179",
+    "tools/hcsn/streaming_theta_20261230/native/exact_inference_adapter.py": "2d71bd55b4116330cd6c35bbcfe0285c988f124d605fbf8177d20975191edecb",
+    "tools/hcsn/streaming_theta_20261230/native/exact_qualification_cases.py": "9b14c1aa9ccd7c19967f4212604a69766106e2d1875017c3515b614e10df736b",
+    "tools/hcsn/streaming_theta_20261230/native/qualify_exact_state.py": "e86f4e95034acb3d2eb1918dba2e31cd7569b114cac509b9601dcc7904e726ca",
+    "tools/hcsn/streaming_theta_20261230/native/EXACT_PROTOCOL.json": "2824da0c8e46ee03d35b2da41ce5bfcbb3595f2e455e4fdf8fd4744ea7233f42",
+    "tools/hcsn/streaming_theta_20261230/native/inference_adapter.py": "c8c05c011675e790ba0826a9e9c7e8f19179f34f5d92794754b6933619ad12a6",
+    "tools/hcsn/streaming_theta_20261230/native/qualify_inference_adapter.py": "217c0eaf2133f0ea34a30712f7fc72bf1a71fadb35ff2396391c1a90afd02eed",
+    "tools/hcsn/streaming_theta_20261230/native/INFERENCE_PROTOCOL.json": "4fb44cabae1b9b1d210075c9eb0c49f9627a2fadcbcbc0f51d4be50e51e9987c",
+    "tools/hcsn/streaming_theta_20261230/native/theta_mode_q48.hepta": "e154cf0f0bb1db21729b2295e109e59bf1f17de2598182c4354715f67eda154e",
+    "tools/hcsn/integrated_operator_20261229_r2/model.py": "ea541d6f86582b2484487cbc3326b5262bb4c95228a4d1313e95214715c9d239",
+    "tools/hcsn/streaming_theta_20261230/adapter.py": "33c473f424e716df73e06cc49b871fde2578535e233fd11d576e812884207378",
+    "tools/hcsn/streaming_theta_20261230/memory.py": "d4701cc2b20311d1d15a2dfe0272844b2dfa4cc5030e83b29a1c3095561496f5"
+  },
+  "image_sha256": "a2d1a32490b4286f2cad05c277a6df31de977c4e1de32a6194dda2472ee406a1",
+  "passed": true,
+  "checks": 35,
+  "parent_native_calls": 18762,
+  "child_native_calls": 2443,
+  "total_native_calls": 21205,
+  "f64_view_tensor_comparisons": 63,
+  "max_f64_view_absolute_error": 6.366462912410498e-11,
+  "max_error_over_f64_budget": 0.0014814645620076722,
+  "f64_view_atol_rtol": [
+    2e-09,
+    2e-11
+  ],
+  "boundary_exact_codec_equality": true,
+  "boundary_initial_prefix_resumed_words": [
+    1152921504606846976,
+    1152921504606846975,
+    1152921504606846976
+  ],
+  "same_partition_exact_codec_equality": true,
+  "same_partition_max_f64_error": 0.0,
+  "monolithic_partition_observed_max_word_delta": 0,
+  "monolithic_partition_max_f64_error": 1.7763568394002505e-15,
+  "child_receipts": [
+    {
+      "pid": 21,
+      "native_calls": 1,
+      "profile": "db223db74fa305fa3ff611a537b08bd7daf64061bf48682ae0fb214e80227ecb",
+      "input_codec_sha256": "b7107dcf08996552f88208dc80c4ace952e528b1aa1431e013cc9eaa2502bc07",
+      "output_codec_sha256": "4627aa9dcb541a08fea84b984bc49f630b0fe09b8d8f22ce857c1911fedb1d5a",
+      "source_sha256": {
+        "tools/hcsn/streaming_theta_20261230/native/exact_state.py": "e86656dad21b4f13fccca9041a7037b12bd64703ba46d496d9ae1f0ab695b179",
+        "tools/hcsn/streaming_theta_20261230/native/exact_inference_adapter.py": "2d71bd55b4116330cd6c35bbcfe0285c988f124d605fbf8177d20975191edecb",
+        "tools/hcsn/streaming_theta_20261230/native/exact_qualification_cases.py": "9b14c1aa9ccd7c19967f4212604a69766106e2d1875017c3515b614e10df736b",
+        "tools/hcsn/streaming_theta_20261230/native/qualify_exact_state.py": "e86f4e95034acb3d2eb1918dba2e31cd7569b114cac509b9601dcc7904e726ca",
+        "tools/hcsn/streaming_theta_20261230/native/EXACT_PROTOCOL.json": "2824da0c8e46ee03d35b2da41ce5bfcbb3595f2e455e4fdf8fd4744ea7233f42",
+        "tools/hcsn/streaming_theta_20261230/native/inference_adapter.py": "c8c05c011675e790ba0826a9e9c7e8f19179f34f5d92794754b6933619ad12a6",
+        "tools/hcsn/integrated_operator_20261229_r2/model.py": "ea541d6f86582b2484487cbc3326b5262bb4c95228a4d1313e95214715c9d239",
+        "tools/hcsn/streaming_theta_20261230/adapter.py": "33c473f424e716df73e06cc49b871fde2578535e233fd11d576e812884207378",
+        "tools/hcsn/streaming_theta_20261230/memory.py": "d4701cc2b20311d1d15a2dfe0272844b2dfa4cc5030e83b29a1c3095561496f5"
+      },
+      "sources_unchanged": true,
+      "image_sha256": "a2d1a32490b4286f2cad05c277a6df31de977c4e1de32a6194dda2472ee406a1",
+      "image_unchanged": true,
+      "fixture_sha256": "d4a27940098155b91d1077022d428b906d427b1da7ddd16405a1b6e677d4411b",
+      "returncode": 0,
+      "parent_pid": 2
+    },
+    {
+      "pid": 38,
+      "native_calls": 2442,
+      "profile": "19b27100e8d8db2261e2a58dff30be9e3dbcde8fc206c9b7f25a9f20cd8e35e6",
+      "input_codec_sha256": "5025094a82a4f841a69e5d94c18c83f502f513d2eca03ffa47b51da4599d73e9",
+      "output_codec_sha256": "87a0e2ceb1ebfbc2f5c48abaac379f2fe5c94f0333f029a57520afd0fbde40e3",
+      "source_sha256": {
+        "tools/hcsn/streaming_theta_20261230/native/exact_state.py": "e86656dad21b4f13fccca9041a7037b12bd64703ba46d496d9ae1f0ab695b179",
+        "tools/hcsn/streaming_theta_20261230/native/exact_inference_adapter.py": "2d71bd55b4116330cd6c35bbcfe0285c988f124d605fbf8177d20975191edecb",
+        "tools/hcsn/streaming_theta_20261230/native/exact_qualification_cases.py": "9b14c1aa9ccd7c19967f4212604a69766106e2d1875017c3515b614e10df736b",
+        "tools/hcsn/streaming_theta_20261230/native/qualify_exact_state.py": "e86f4e95034acb3d2eb1918dba2e31cd7569b114cac509b9601dcc7904e726ca",
+        "tools/hcsn/streaming_theta_20261230/native/EXACT_PROTOCOL.json": "2824da0c8e46ee03d35b2da41ce5bfcbb3595f2e455e4fdf8fd4744ea7233f42",
+        "tools/hcsn/streaming_theta_20261230/native/inference_adapter.py": "c8c05c011675e790ba0826a9e9c7e8f19179f34f5d92794754b6933619ad12a6",
+        "tools/hcsn/integrated_operator_20261229_r2/model.py": "ea541d6f86582b2484487cbc3326b5262bb4c95228a4d1313e95214715c9d239",
+        "tools/hcsn/streaming_theta_20261230/adapter.py": "33c473f424e716df73e06cc49b871fde2578535e233fd11d576e812884207378",
+        "tools/hcsn/streaming_theta_20261230/memory.py": "d4701cc2b20311d1d15a2dfe0272844b2dfa4cc5030e83b29a1c3095561496f5"
+      },
+      "sources_unchanged": true,
+      "image_sha256": "a2d1a32490b4286f2cad05c277a6df31de977c4e1de32a6194dda2472ee406a1",
+      "image_unchanged": true,
+      "fixture_sha256": "3dc4c5d3a07b86266070074abb607eb2c6dfbb67d861c68fde8573f9b32fa05d",
+      "returncode": 0,
+      "parent_pid": 2
+    }
+  ],
+  "python": "3.12.16",
+  "torch": "2.10.0+cpu",
+  "dtype": "torch.float64",
+  "device": "cpu",
+  "torch_threads": 1,
+  "wall_seconds": 19.510801526999785,
+  "sources_unchanged": true,
+  "image_unchanged": true,
+  "optimizer_updates": 0,
+  "prior_suites_rerun": false,
+  "counterexample_path": "exact_results/f64_counterexample_v1/RESULT.json",
+  "counterexample_sha256": "8811ad7f544e0422cdc4ccfe668dfb165f6be88c8785e8ba17afe39cccc7532a",
+  "closed_for_this_opt_in_path": [
+    "Exact carried-word and binary restore semantics for the declared Q48 profile",
+    "Observed boundary counterexample across a fresh process",
+    "Bounded codec and numerical-profile admission before native calls"
+  ],
+  "remaining": [
+    "Original F64 consumer remains approximate and can change boundary acceptance",
+    "Atomic whole-model state, clock, lineage and owner binding",
+    "Full-bank native execution and independent lowering refinement",
+    "Learned-quality/performance/RSI experiments"
+  ],
+  "scope": "Versioned exact memory-state API, HIA scalar inference consumer with host loops/coefficient/readout. Profile identity and integrity are not durable owner authorization."
+}

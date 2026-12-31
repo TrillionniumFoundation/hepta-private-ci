@@ -148,6 +148,11 @@ establish chunk acceptance equivalence over the entire bounded state domain.
 An authoritative checkpoint must retain the full integer words and profile
 identity; increasing the numerical tolerance does not resolve this issue.
 
+The separate [versioned exact-state consumer](EXACT_STATE.md) now implements
+that contract and passed its new 35-check qualification, including this boundary
+trajectory through a fresh process. It is an explicit API extension; the
+original F64 consumer and its frozen execution evidence remain unchanged.
+
 Native lowering refinement, signed or wider-state profiles, host-loop removal,
 native bank ownership/readout, durable Cell ownership and real learned-quality
 experiments remain separate obligations. This stage supplies an executed
