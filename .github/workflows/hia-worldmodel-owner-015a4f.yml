@@ -1,0 +1,776 @@
+name: HIA world model owner component 015a4f
+on:
+  push:
+    branches: ["work/hia-maps-runner-015a4f"]
+    paths: [".github/workflows/hia-worldmodel-owner-015a4f.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: hia-worldmodel-owner-015a4f
+  cancel-in-progress: false
+jobs:
+  component:
+    if: >-
+      github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/work/hia-maps-runner-015a4f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      SOURCE_SHA: "e6293311769f2de4bc5bda4310c06435ee628b82"
+      SOURCE_TREE: "a65b4e3659969e5c23c57f526584ebb0b35daa41"
+      HIA_WM_OUTPUT: "${{ runner.temp }}/hia-worldmodel-owner-${{ github.run_id }}-${{ github.run_attempt }}"
+      PYTHONDONTWRITEBYTECODE: "1"
+      RUSTUP_TOOLCHAIN: "1.96.0"
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+      CARGO_TERM_COLOR: never
+      GIT_OPTIONAL_LOCKS: "0"
+      GIT_NO_LAZY_FETCH: "1"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      GIT_TERMINAL_PROMPT: "0"
+    steps:
+      - name: Preserve the request and create fresh temporary roots
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          output = Path(os.environ["HIA_WM_OUTPUT"])
+          output.mkdir(mode=0o700)
+          names = ("GITHUB_REPOSITORY", "GITHUB_REF", "GITHUB_SHA", "GITHUB_RUN_ID",
+                   "GITHUB_RUN_ATTEMPT", "SOURCE_SHA", "SOURCE_TREE")
+          (output / "request.json").write_text(
+              json.dumps({key: os.environ[key] for key in names}, indent=2) + "\n")
+          temporary = Path("/tmp") / ("hwm-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])
+          temporary.mkdir(mode=0o700)
+          with open(os.environ["GITHUB_ENV"], "a") as stream:
+              for name in ("TMPDIR", "TMP", "TEMP", "HIA_VALIDATION_TMP_ROOT"):
+                  print(f"{name}={temporary}", file=stream)
+          PY
+      - name: Check out the frozen product source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: TrillionniumFoundation/hepta-private-ci
+          ref: "${{ env.SOURCE_SHA }}"
+          path: source
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - name: Read and verify the original compiler and Rust pins
+        id: lock
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re, subprocess, tomllib
+          from pathlib import Path
+          source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()
+          status = subprocess.check_output(["git", "status", "--porcelain"], text=True)
+          if (source, tree, status) != (os.environ["SOURCE_SHA"], os.environ["SOURCE_TREE"], ""):
+              raise ValueError("frozen product source identity differs")
+          lock = json.loads(Path("hia/toolchain.json").read_text())
+          match = re.fullmatch(r"https://github.com/([^/]+/[^/]+)", lock["repository"])
+          if (not match or lock["revision"] != "dc7c2d68440cc030426054e19665b6f20a85290a"
+                  or lock["bootstrap_sha256"] != "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a"):
+              raise ValueError("the original compiler/bootstrap pins changed")
+          rust = tomllib.loads(Path("codex-rs/rust-toolchain.toml").read_text())["toolchain"]["channel"]
+          if rust != "1.96.0":
+              raise ValueError("the source Rust pin differs")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("repository=" + match[1].removesuffix(".git"), file=output)
+              print("revision=" + lock["revision"], file=output)
+              print("rust=" + rust, file=output)
+          PY
+      - name: Check out the exact original compiler
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: "${{ steps.lock.outputs.repository }}"
+          ref: "${{ steps.lock.outputs.revision }}"
+          path: compiler
+          persist-credentials: false
+          token: "${{ secrets.HEPTA_READ_TOKEN || github.token }}"
+      - name: Install Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.12"
+      - name: Install the source-pinned Rust tools
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "${{ steps.lock.outputs.rust }}"
+          components: rustfmt,clippy
+      - name: Install the original just and nextest versions
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.154
+      - name: Install the repository-pinned uv
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b
+        with:
+          version: "0.11.3"
+      - name: Install the checksum-verified original DotSlash
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotslash_install_dir="$(mktemp -d "${RUNNER_TEMP}/hia-worldmodel-dotslash.XXXXXX")"
+          curl --fail --location --retry 3 \
+            https://github.com/meta/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.x86_64.v0.5.9.tar.gz \
+            --output "$dotslash_install_dir/dotslash.tar.gz"
+          printf '%s  %s\n' \
+            ba6b6908c69db8264efdb8ee32f4906284ea3b77247c611339b5f60160cc5691 \
+            "$dotslash_install_dir/dotslash.tar.gz" | sha256sum --check --strict
+          tar -xzf "$dotslash_install_dir/dotslash.tar.gz" -C "$dotslash_install_dir"
+          sudo install -m 0755 "$dotslash_install_dir/dotslash" /usr/local/bin/dotslash
+          dotslash --version
+      - name: Install the original native dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential binutils pkg-config libssl-dev libcap-dev strace bubblewrap apparmor-profiles
+      - name: Load the original Ubuntu bwrap namespace profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          apparmor_userns_before="$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)"
+          sudo install -m 0644 \
+            /usr/share/apparmor/extra-profiles/bwrap-userns-restrict \
+            /etc/apparmor.d/bwrap-userns-restrict
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = "$apparmor_userns_before"
+      - name: Verify the original Linux runtime prerequisites
+        working-directory: source/codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 ../hia/check_linux_runtime_prerequisites.py \
+            "$HIA_WM_OUTPUT/linux-prerequisites.json" --require-apparmor-profile
+      - name: Preserve actual tool versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          commands = (["python3", "--version"], ["rustc", "-Vv"], ["cargo", "--version"],
+                      ["rustfmt", "--version"], ["cargo", "clippy", "--version"],
+                      ["just", "--version"], ["cargo", "nextest", "--version"],
+                      ["uv", "--version"], ["dotslash", "--version"],
+                      ["gcc", "--version"], ["ld", "--version"], ["nm", "--version"],
+                      ["ar", "--version"], ["objcopy", "--version"], ["pkg-config", "--version"],
+                      ["strace", "--version"], ["bwrap", "--version"])
+          rows = []
+          for command in commands:
+              result = subprocess.run(command, capture_output=True, text=True)
+              rows.append({"command": command, "returncode": result.returncode,
+                           "stdout": result.stdout, "stderr": result.stderr})
+          Path(os.environ["HIA_WM_OUTPUT"], "tool-versions.json").write_text(
+              json.dumps(rows, indent=2) + "\n")
+          if any(row["returncode"] != 0 for row in rows):
+              raise SystemExit(1)
+          PY
+      - name: Materialize the reviewed component controller outside product source
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/hia-worldmodel-component-015a4f.py" <<'PY'
+          #!/usr/bin/env python3
+          """Execute the original Bellman owner and statistics ABI for one frozen source.
+          
+          This is a component investigation, not the complete consumer qualification gate.
+          It does not publish source, rewrite bindings, or enable the FD receipt selector.
+          """
+          import argparse
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import shutil
+          import stat
+          import subprocess
+          import sys
+          import tarfile
+          import traceback
+          import xml.etree.ElementTree as ET
+          
+          ROOT = Path(os.environ["GITHUB_WORKSPACE"]) / "source"
+          OUTPUT = Path(os.environ["HIA_WM_OUTPUT"])
+          REPORTS = OUTPUT / "format"
+          SOURCE = os.environ["SOURCE_SHA"]
+          TREE = os.environ["SOURCE_TREE"]
+          COMPILER_REVISION = "dc7c2d68440cc030426054e19665b6f20a85290a"
+          BOOTSTRAP = "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a"
+          PACKAGE = "codex-hepta-bellman-operator"
+          receipt = {}
+          
+          
+          def require(condition, message):
+              if not condition:
+                  raise ValueError(message)
+          
+          
+          def sha(path):
+              value = hashlib.sha256()
+              with Path(path).open("rb") as stream:
+                  for block in iter(lambda: stream.read(1024 * 1024), b""):
+                      value.update(block)
+              return value.hexdigest()
+          
+          
+          def write_json(path, value):
+              path.parent.mkdir(parents=True, exist_ok=True)
+              temporary = path.with_name(path.name + ".new")
+              temporary.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+              temporary.replace(path)
+          
+          
+          def git(*args):
+              return subprocess.check_output(["git", "-C", str(ROOT), *args], text=True).strip()
+          
+          
+          def save():
+              write_json(REPORTS / "format.json", receipt)
+          
+          
+          def source_identity():
+              return {
+                  "revision": git("rev-parse", "HEAD"),
+                  "tree": git("rev-parse", "HEAD^{tree}"),
+                  "status": git("status", "--porcelain", "--untracked-files=all"),
+              }
+          
+          
+          def exact_source():
+              value = source_identity()
+              require(re.fullmatch(r"[0-9a-f]{40}", SOURCE) is not None
+                      and re.fullmatch(r"[0-9a-f]{40}", TREE) is not None,
+                      "component source has not been bound to an actual commit and tree")
+              require(value == {"revision": SOURCE, "tree": TREE, "status": ""},
+                      "component source identity or clean state differs")
+              return value
+          
+          
+          def source_changes(directory):
+              directory.mkdir(parents=True, exist_ok=True)
+              patch = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--binary", "HEAD", "--"])
+              (directory / "source.patch").write_bytes(patch)
+              status = git("status", "--porcelain", "--untracked-files=all")
+              (directory / "status.txt").write_text(status + "\n")
+              names = subprocess.check_output([
+                  "git", "-C", str(ROOT), "diff", "--name-only", "--no-renames", "-z", "HEAD", "--",
+              ]).split(b"\0")
+              extra = subprocess.check_output([
+                  "git", "-C", str(ROOT), "ls-files", "--others", "--exclude-standard", "-z",
+              ]).split(b"\0")
+              records = []
+              for raw_name in sorted(set(names + extra) - {b""}):
+                  name = os.fsdecode(raw_name)
+                  relative = Path(name)
+                  require(not relative.is_absolute() and ".." not in relative.parts,
+                          "changed source path escapes the checkout")
+                  path = ROOT / relative
+                  row = {"path": name}
+                  if not os.path.lexists(path):
+                      row["deleted"] = True
+                  elif path.is_symlink():
+                      row.update(symlink=True, target=os.readlink(path))
+                  else:
+                      require(path.is_file() and path.resolve(strict=True).is_relative_to(ROOT),
+                              "changed source is not an in-checkout regular file")
+                      target = directory / "postimages" / relative
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copyfile(path, target)
+                      row.update(bytes=path.stat().st_size, sha256=sha(path))
+                  records.append(row)
+              result = {"status": status, "patch_sha256": sha(directory / "source.patch"),
+                        "patch_bytes": len(patch), "changed_paths": records}
+              write_json(directory / "changes.json", result)
+              return result
+          
+          
+          def require_fresh_project_environments():
+              paths = ("scripts/.venv", "sdk/python/.venv")
+              if any(os.path.lexists(ROOT / path) for path in paths):
+                  raise RuntimeError("formatter project environment existed before this run")
+              receipt["project_environment_initial_absent"] = list(paths)
+              save()
+          
+          
+          def remove_created_project_environments():
+              if receipt.get("project_environment_initial_absent") != [
+                  "scripts/.venv", "sdk/python/.venv"
+              ]:
+                  raise RuntimeError("missing fresh project environment baseline")
+              if not shutil.rmtree.avoids_symlink_attacks:
+                  raise RuntimeError("safe directory removal is unavailable")
+              records = []
+              for relative in receipt["project_environment_initial_absent"]:
+                  path = ROOT / relative
+                  cfg = path / "pyvenv.cfg"
+                  if path.is_symlink() or not path.is_dir() or path.resolve(strict=True) != path:
+                      raise RuntimeError("project environment is not an independent directory: " + relative)
+                  if cfg.is_symlink() or not cfg.is_file():
+                      raise RuntimeError("missing ordinary pyvenv.cfg: " + relative)
+                  directory = path.lstat()
+                  config = cfg.lstat()
+                  if directory.st_uid != os.geteuid() or config.st_uid != os.geteuid() or config.st_nlink != 1:
+                      raise RuntimeError("project environment ownership or config link identity differs")
+                  if git("ls-files", "-z", "--", relative):
+                      raise RuntimeError("refusing to remove tracked project environment: " + relative)
+                  for ignored_path in (relative + "/", relative + "/pyvenv.cfg"):
+                      subprocess.run(
+                          ["git", "check-ignore", "--quiet", "--", ignored_path],
+                          cwd=ROOT, check=True, timeout=120,
+                      )
+                  if not 0 < config.st_size <= 65536:
+                      raise RuntimeError("pyvenv.cfg size is invalid: " + relative)
+                  raw = cfg.read_bytes()
+                  if len(raw) != config.st_size or not re.search(r"(?m)^home\s*=\s*\S", raw.decode("utf-8")):
+                      raise RuntimeError("pyvenv.cfg lacks its actual Python home: " + relative)
+                  records.append({
+                      "path": str(path), "relative_path": relative, "tracked_files": 0,
+                      "git_ignored": True,
+                      "directory": {"device": directory.st_dev, "inode": directory.st_ino,
+                                    "mode": directory.st_mode, "uid": directory.st_uid},
+                      "pyvenv_cfg": {"path": str(cfg), "device": config.st_dev, "inode": config.st_ino,
+                                    "mode": config.st_mode, "uid": config.st_uid, "nlink": config.st_nlink,
+                                    "size_bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()},
+                  })
+              receipt["created_project_environment_cleanup"] = records
+              save()
+              print(json.dumps({"validated_created_venvs_before_removal": records}, sort_keys=True), flush=True)
+              for record in records:
+                  path = Path(record["path"])
+                  current = path.lstat()
+                  if (current.st_dev, current.st_ino) != (
+                      record["directory"]["device"], record["directory"]["inode"]
+                  ):
+                      raise RuntimeError("project environment directory identity changed before removal")
+                  shutil.rmtree(path)
+                  if os.path.lexists(path):
+                      raise RuntimeError("project environment remains after removal")
+                  record["removed"] = True
+                  save()
+          
+          
+          def formatting():
+              global receipt
+              REPORTS.mkdir(parents=True, exist_ok=False)
+              receipt = {"schema": "codex.hia.world-model-format.v1", "passed": False,
+                         "whole_product_qualified": False, "commands": []}
+              try:
+                  receipt["source_before"] = exact_source()
+                  save()
+                  require_fresh_project_environments()
+                  for label, command in (
+                      ("just-fmt-all", ["timeout", "900s", "just", "fmt", "--all"]),
+                      ("just-fmt-check", ["timeout", "900s", "just", "fmt-check"]),
+                  ):
+                      row = {"name": label, "command": command, "returncode": None}
+                      receipt["commands"].append(row)
+                      save()
+                      with (REPORTS / (label + ".stdout")).open("xb") as out:
+                          with (REPORTS / (label + ".stderr")).open("xb") as err:
+                              process = subprocess.run(command, cwd=ROOT, stdout=out, stderr=err)
+                      # Preserve the actual command exit code before inspection or cleanup.
+                      row["returncode"] = process.returncode
+                      save()
+                      print(json.dumps({"formatter": label, "returncode": process.returncode}), flush=True)
+                      row["changes"] = source_changes(REPORTS / label)
+                      save()
+                      if process.returncode != 0 or row["changes"]["status"]:
+                          break
+              except Exception:
+                  receipt["primary_error"] = traceback.format_exc()
+                  save()
+              finally:
+                  try:
+                      if "project_environment_initial_absent" in receipt:
+                          remove_created_project_environments()
+                  except Exception:
+                      receipt["cleanup_error"] = traceback.format_exc()
+                      save()
+                  if ("primary_error" not in receipt and "cleanup_error" not in receipt
+                          and len(receipt["commands"]) == 2
+                          and all(row["returncode"] == 0 and not row["changes"]["status"]
+                                  for row in receipt["commands"])):
+                      try:
+                          sys.path.insert(0, str(ROOT / "hia/tests"))
+                          import test_tabular_statistics_abi
+                          current = {}
+                          bound = test_tabular_statistics_abi.current_sources(
+                              ROOT / "hia/tabular_statistics.hepta", current)
+                          receipt["original_current_source_reader"] = {
+                              "rows": len(current["current_qualification_sources"]),
+                              "bound_files": len(bound), "native_calls": 0,
+                          }
+                      except Exception:
+                          receipt["primary_error"] = traceback.format_exc()
+                  receipt["source_after"] = source_identity()
+                  receipt["final_changes"] = source_changes(REPORTS / "final")
+                  receipt["passed"] = (
+                      "primary_error" not in receipt
+                      and "cleanup_error" not in receipt
+                      and [row["name"] for row in receipt["commands"]]
+                          == ["just-fmt-all", "just-fmt-check"]
+                      and all(type(row["returncode"]) is int and row["returncode"] == 0
+                              and not row["changes"]["status"] for row in receipt["commands"])
+                      and receipt.get("original_current_source_reader", {}).get("rows") == 19
+                      and receipt["source_after"] == receipt.get("source_before")
+                  )
+                  save()
+              return 0 if receipt["passed"] else 1
+          
+          
+          ORIGINAL_TESTS = [
+              "world_model::tests::op_04_transition_model_is_action_conditioned_and_probability_exact",
+              "world_model::tests::op_04_prediction_is_synthetic_and_unsupported_pairs_abstain",
+              "world_model::tests::op_04_world_model_rejects_relabelled_duplicate_evidence",
+              "world_model::tests::world_model_rejects_duplicate_samples_and_invalid_outcomes",
+              "world_model::tests::world_model_identity_binds_exact_rows_and_is_permutation_invariant",
+              "world_model::tests::world_model_predictions_reject_modified_fitted_statistics_and_lineage",
+              "world_model::tests::world_model_prediction_checks_resource_caps_before_integrity_work",
+              "joint_world_model::tests::pairing_survives_when_mean_and_next_state_marginals_are_identical",
+              "joint_world_model::tests::exact_duplicates_merge_with_sources_and_canonical_remainder_ties",
+              "joint_world_model::tests::known_state_action_pairs_do_not_share_atoms_or_dataset_identity",
+              "joint_world_model::tests::unsupported_pairs_and_reused_evidence_are_not_new_observations",
+              "joint_world_model::tests::joint_support_cap_rejects_instead_of_coarsening_same_next_state",
+              "joint_world_model::tests::controlled_fit_honors_cancellation_and_final_group_budget",
+              "joint_entropic::tests::pairing_changes_risk_and_public_prediction_cannot_mutate_model",
+              "joint_entropic::tests::constant_translation_small_eta_and_identity_binding",
+              "joint_entropic::tests::three_samples_use_exact_counts_not_q32_projection",
+              "joint_entropic::tests::target_domain_and_missing_continuation_are_rejected",
+              "joint_entropic::tests::numerical_domain_rejects_lost_positive_mass_and_overflow",
+              "joint_entropic::tests::controlled_evaluation_has_the_same_target_and_bounded_work",
+              "joint_entropic::tests::tilted_weights_match_frozen_continuation_derivatives_with_shared_successors",
+              "joint_entropic::tests::synthetic_equal_marginals_with_different_pairings_flip_portfolio_choice_against_stop"
+          ]
+          NATIVE_TESTS = [
+              "world_model::statistics_native::tests::native_accumulation_and_mean_match_the_original_signed_rounding",
+              "world_model::statistics_native::tests::original_qualified_sample_ceiling_allows_last_native_update_then_refuses",
+              "world_model::statistics_native::tests::invalid_host_state_and_outcome_leave_the_original_accumulator_unchanged",
+              "world_model::statistics_native::tests::typed_reply_rejects_extent_protocol_count_reserved_and_finalize_state_changes"
+          ]
+          
+          
+          def actual_cases(path, native):
+              cases = list(ET.parse(path).getroot().iter("testcase"))
+              names = [case.get("name") for case in cases]
+              require(all(type(name) is str and name for name in names),
+                      "owner JUnit test names are missing")
+              required = set(ORIGINAL_TESTS)
+              if native:
+                  required.update(NATIVE_TESTS)
+              require(all(names.count(name) == 1 for name in required),
+                      "the original world/joint/entropic or native tests did not execute exactly once")
+              require(native or not set(NATIVE_TESTS) & set(names),
+                      "native-only tests appeared in the default feature run")
+              return {"actual_crate_cases": len(names), "required_cases": sorted(required),
+                      "required_cases_executed": len(required), "junit_sha256": sha(path)}
+          
+          
+          def qualify():
+              exact_source()
+              require(json.loads((REPORTS / "format.json").read_text()).get("passed") is True,
+                      "the original formatter did not pass on this exact source")
+              sys.path.insert(0, str(ROOT / "hia"))
+              import validate
+              import native_source_preparation
+              import target_provenance
+              import validation_matrix
+          
+              output = OUTPUT / "qualification"
+              output.mkdir(parents=True, exist_ok=False)
+              run = validate.Run(output)
+              run.summary.update(
+                  schema="codex.hia.world-model-component.v1",
+                  scope="Complete Bellman crate default/native tests and the unchanged full statistics ABI; component only.",
+                  whole_product_qualified=False,
+                  complete_consumer_gate_enabled=False,
+                  raw_abi_modules=["tabular_statistics"],
+                  selected_owner_packages=[PACKAGE],
+                  native_fd_link_receipt_selected=False,
+                  controller={"path": str(Path(__file__).resolve()), "sha256": sha(Path(__file__))},
+              )
+              run.save()
+              leases = {}
+              base = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "CARGO_TERM_COLOR": "never",
+                      "GIT_NO_LAZY_FETCH": "1", "GIT_OPTIONAL_LOCKS": "0", "NEXTEST_TEST_THREADS": "2"}
+              for name in (
+                  "RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER", "CARGO_BUILD_RUSTC_WRAPPER",
+                  "CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER", "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS",
+                  "CODEX_HIA_SIMILAR_POLICY_CONFIG", "CODEX_HIA_NATIVE_LIB_DIR", "LD_PRELOAD",
+                  "CARGO_TARGET_DIR", "RUSTC", "CARGO_BUILD_RUSTC",
+                  validate.sqlite_v6.ENVIRONMENT, "HIA_SQLITE_DURABLE_SESSION_BRIDGE_SHA256",
+                  validate.sqlite_v7.ENVIRONMENT, validate.sqlite_v7.FIXTURE_ENVIRONMENT,
+              ):
+                  base.pop(name, None)
+              try:
+                  temporary = run.stage("temporary-directory",
+                      check=lambda _: validate.create_validation_temporary_directory(output))
+                  if temporary["status"] != "passed":
+                      return run.finish()
+                  base.update({name: temporary["result"]["path"]
+                               for name in ("TMPDIR", "TEMP", "TMP", "HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")})
+                  source = run.stage("source", check=lambda _: exact_source())
+                  inventory = run.stage("manifest", depends=(source,), check=lambda _: validate.manifest(ROOT))
+                  if inventory["status"] != "passed":
+                      return run.finish()
+                  data = inventory["result"]
+                  lock = data["lock"]
+                  require(lock["revision"] == COMPILER_REVISION and lock["bootstrap_sha256"] == BOOTSTRAP,
+                          "the fixed compiler or bootstrap bytes changed")
+                  owners = [owner for owner in data["owners"] if owner["package"] == PACKAGE]
+                  require(len(owners) == 1 and "tabular_statistics" in owners[0]["modules"],
+                          "the actual Bellman owner/feature route is absent")
+                  run.summary["manifest_inventory"] = {
+                      "module_count": data["module_count"], "platform_count": data["platform_count"],
+                      "owners": len(data["owners"]), "link_owners": len(data["link_owners"]),
+                      "selected_owner": owners[0],
+                  }
+                  bound = run.stage("source-input-identity", depends=(source, inventory),
+                      check=lambda _: validation_matrix.identity(ROOT, data, source["result"]))
+                  compiler = Path(os.environ["GITHUB_WORKSPACE"]) / "compiler"
+          
+                  def compiler_source(_):
+                      value = validate.source_state(compiler)
+                      require(value["revision"] == COMPILER_REVISION, "compiler checkout differs from dc7")
+                      require(not output.is_relative_to(compiler), "output overlaps compiler source")
+                      return value
+          
+                  pinned = run.stage("compiler-source", check=compiler_source)
+                  base.update(HIA_SOURCE=str(compiler), HEPTA_SOURCE=str(compiler))
+          
+                  def rust_tool(_):
+                      path = Path(subprocess.check_output(["rustup", "which", "rustc"],
+                          cwd=ROOT / "codex-rs", env=base, text=True).strip()).resolve(strict=True)
+                      version = subprocess.check_output([str(path), "-Vv"], env=base, text=True)
+                      require(re.search(r"(?m)^release: 1\.96\.0$", version) is not None,
+                              "the source-pinned Rust version differs")
+                      return {"path": str(path), "sha256": sha(path), "version": version}
+          
+                  rust = run.stage("rustc", check=rust_tool)
+                  if rust["status"] == "passed":
+                      base.update(RUSTC=rust["result"]["path"], HIA_ORACLE_RUSTC=rust["result"]["path"])
+                  config = output / "nextest.toml"
+                  configured = run.stage("nextest-configuration",
+                      check=lambda _: validate.write_nextest_configuration(ROOT, config, output / "nextest"))
+                  if configured["status"] == "passed":
+                      run.summary["external_configuration_hashes"][str(config)] = configured["result"]["sha256"]
+          
+                  def owner_run(mode, dependencies, environment, native_path=None):
+                      def acquire(_):
+                          lease = target_provenance.Lease(
+                              ROOT, Path(run.summary["cargo_targets"][mode]), mode, base.get("RUSTC"),
+                              environment, output / "reports" / (mode + "-target-provenance.json"), native_path)
+                          leases[mode] = lease
+                          return lease.acquire()
+                      claim = run.stage(mode + "-target-origin", depends=dependencies, check=acquire)
+                      validate.owner_tests(run, ROOT, owners, mode == "native", config, environment,
+                                           (*dependencies, claim))
+                      selected = next(row for row in reversed(run.summary["stages"])
+                                      if row["name"] == mode + "-" + PACKAGE)
+                      coverage = run.stage(mode + "-original-case-coverage", depends=(selected,),
+                          check=lambda _: actual_cases(output / "reports" / (mode + "-" + PACKAGE + ".xml"),
+                                                        mode == "native"))
+                      return claim, selected, coverage
+          
+                  common = (source, bound, rust, configured)
+                  default_run = owner_run("default", common, base)
+                  native = output / "native"
+                  producer = OUTPUT / "producer"
+                  selection = producer / "selection.json"
+                  command = [sys.executable, ROOT / "hia/build.py",
+                             "--hepta-root", compiler, "--output", native,
+                             "--native-source-producer", selection]
+                  for name in ("native-archive", "native-elf-naming", "native-elf-shared",
+                               "native-source-layout", "native-link-receipt"):
+                      path = ROOT / "hia" / (name.replace("-", "_") + ".selection.json")
+                      command.extend(["--" + name, path])
+                      run.summary["external_configuration_hashes"][str(path)] = sha(path)
+                  run.summary["external_configuration_hashes"][str(selection)] = sha(selection)
+                  build = run.stage("native-build", command, cwd=ROOT, env=base,
+                                    depends=(source, bound, pinned, rust))
+          
+                  def prepared_source(_):
+                      report = output / "reports/native-source-preparation.json"
+                      record, captured = native_source_preparation.capture(
+                          producer, selection, compiler, native, output / "reports/native-source-preparation")
+                      write_json(report, record)
+                      run.summary["external_artifact_hashes"].update(
+                          {str(path): digest for path, digest in captured.items()})
+                      return validate.positive_report(report, "checks")
+          
+                  prepared = run.stage("native-source-preparation", depends=(source, pinned, build),
+                                       check=prepared_source)
+                  native_env = {**base, "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
+                  admission = []
+                  for label, script in (("build-receipt", "test_build_receipt.py"),
+                                        ("current-admission", "test_current_build_admission.py")):
+                      report = output / "reports" / (label + ".json")
+                      admission.append(run.stage(label,
+                          [sys.executable, ROOT / "hia/tests" / script,
+                           "--artifacts", native, "--report", report],
+                          cwd=ROOT, env=native_env, depends=(source, pinned, build, prepared, rust),
+                          check=lambda _, path=report: validate.positive_report(path, "checks")))
+          
+                  raw_report = output / "reports/tabular_statistics-abi.json"
+          
+                  def statistics_admission(_):
+                      result = validate.positive_report(raw_report, "native_calls")
+                      raw = json.loads(raw_report.read_text())
+                      require(raw.get("schema") == "codex.hia.tabular-statistics-abi.v1"
+                              and raw.get("production_admission") is True
+                              and raw.get("whole_product_qualified") is False
+                              and raw.get("failed") == 0 and raw.get("skipped") == 0
+                              and raw.get("native_sample_limit_updates") == 1_000_000
+                              and raw.get("concurrent_calls") == 64
+                              and raw.get("original_cases") == raw.get("reference_cases")
+                              and raw.get("original_output_sha256") == raw.get("native_output_sha256"),
+                              "the complete original statistics differential did not pass")
+                      result.update(original_cases=raw["original_cases"],
+                                    native_sample_limit_updates=raw["native_sample_limit_updates"],
+                                    concurrent_calls=raw["concurrent_calls"])
+                      return result
+          
+                  raw_gate = run.stage("tabular_statistics-abi",
+                      [sys.executable, ROOT / "hia/tests/test_tabular_statistics_abi.py",
+                       "--library-dir", native, "--build-profile", "current-locked", "--report", raw_report],
+                      cwd=ROOT, env=native_env, depends=(source, pinned, rust, build, prepared, *admission),
+                      check=statistics_admission)
+                  native_run = owner_run("native", (*common, pinned, build, prepared, *admission), native_env, native)
+          
+                  def no_source_change(item):
+                      changes = source_changes(output / "reports" / (item["name"] + "-source"))
+                      require(not changes["status"], "scoped just fix changed source; preserve and review its patch")
+                      exact_source()
+                      return changes
+          
+                  for mode, previous, environment in (
+                      ("default", default_run, base), ("native", native_run, native_env),
+                  ):
+                      before_fix = run.stage(mode + "-before-fix-source", check=lambda _: exact_source())
+                      arguments = ["just", "fix", "-p", PACKAGE, "--locked"]
+                      if mode == "native":
+                          arguments.extend(validate.native_feature_arguments(PACKAGE))
+                      fixed = run.stage(mode + "-scoped-just-fix", arguments, cwd=ROOT / "codex-rs",
+                          env={**environment, "CARGO_TARGET_DIR": run.summary["cargo_targets"][mode]},
+                          depends=(*previous, before_fix), check=no_source_change)
+                      lease = leases.get(mode)
+                      if lease is not None and lease.record.get("status") == "active":
+                          run.stage(mode + "-target-postcheck", check=lambda _, current=lease,
+                                    stages=(*previous, fixed): current.finish(
+                                        all(row["status"] == "passed" for row in stages)))
+          
+                  def unchanged(_):
+                      require(exact_source() == source["result"], "source changed during component qualification")
+                      require(validate.manifest(ROOT) == data, "module/owner manifest changed")
+                      require(validation_matrix.identity(ROOT, data, source["result"]) == bound["result"],
+                              "frozen source inputs changed")
+                      require(validate.source_state(compiler) == pinned["result"], "compiler source changed")
+                      require(sha(Path(__file__)) == run.summary["controller"]["sha256"], "component driver changed")
+                      require(sha(Path(validate.__file__)) == run.summary["driver"]["sha256"],
+                              "original validation driver changed")
+                      for path, expected in {
+                          **run.summary["external_configuration_hashes"], **run.summary["external_artifact_hashes"],
+                      }.items():
+                          require(sha(Path(path)) == expected, "captured input changed: " + path)
+                      return {"unchanged": True, "whole_product_qualified": False}
+          
+                  run.stage("source-and-inputs-postcheck", check=unchanged)
+              except Exception:
+                  run.stage("component-controller", check=lambda _: (_ for _ in ()).throw(
+                      RuntimeError(traceback.format_exc())))
+              finally:
+                  for lease in leases.values():
+                      lease.abort("component controller did not complete this target")
+                  run.summary["source_changes"] = source_changes(output / "reports/final-source")
+                  run.save()
+              return run.finish()
+          
+          
+          def seal():
+              exact = False
+              try:
+                  exact_source()
+                  exact = True
+              except Exception:
+                  pass
+              records = []
+              retained = []
+              for path in sorted(OUTPUT.rglob("*")):
+                  relative = path.relative_to(OUTPUT).as_posix()
+                  if relative == "artifact-manifest.json" or relative.startswith((
+                      "qualification/cargo/", "qualification/nextest/", "qualification/tmp/",
+                  )):
+                      continue
+                  mode = path.lstat().st_mode
+                  if stat.S_ISLNK(mode):
+                      records.append({"path": relative, "symlink": os.readlink(path), "mode": mode})
+                  elif stat.S_ISREG(mode):
+                      records.append({"path": relative, "bytes": path.stat().st_size,
+                                      "sha256": sha(path), "mode": mode})
+                  else:
+                      require(stat.S_ISDIR(mode), "unexpected special artifact file: " + relative)
+                  retained.append((path, relative))
+              value = {"schema": "codex.hia.world-model-component-artifacts.v1",
+                       "source": SOURCE, "tree": TREE, "source_unchanged": exact,
+                       "whole_product_qualified": False, "files": records}
+              write_json(OUTPUT / "artifact-manifest.json", value)
+              retained.append((OUTPUT / "artifact-manifest.json", "artifact-manifest.json"))
+              with tarfile.open(str(OUTPUT) + ".tar", "x", dereference=False) as archive:
+                  for path, relative in retained:
+                      archive.add(path, arcname=relative, recursive=False)
+              return 0
+          
+          
+          if __name__ == "__main__":
+              parser = argparse.ArgumentParser()
+              parser.add_argument("action", choices=("format", "qualify", "seal"))
+              args = parser.parse_args()
+              raise SystemExit({"format": formatting, "qualify": qualify, "seal": seal}[args.action]())
+          PY
+          cp "$RUNNER_TEMP/hia-worldmodel-component-015a4f.py" "$HIA_WM_OUTPUT/component-controller.py"
+      - name: Run original just formatting and exact current-source admission
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B "$RUNNER_TEMP/hia-worldmodel-component-015a4f.py" format
+      - name: Prepare the pinned native source CLI from fresh cold sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B source/hia/native_source_preparation.py \
+            --hepta-root "${{ github.workspace }}/compiler" \
+            --output "$HIA_WM_OUTPUT/producer" \
+            2>&1 | tee "$HIA_WM_OUTPUT/producer-command.log"
+      - name: Build full HIA and execute the complete Bellman tests and original numerical ABI
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 12600s python3 -B "$RUNNER_TEMP/hia-worldmodel-component-015a4f.py" qualify \
+            2>&1 | tee "$HIA_WM_OUTPUT/component-command.log"
+      - name: Seal the original component evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f "$RUNNER_TEMP/hia-worldmodel-component-015a4f.py" ]; then
+            python3 -B "$RUNNER_TEMP/hia-worldmodel-component-015a4f.py" seal
+          else
+            tar -cf "$HIA_WM_OUTPUT.tar" -C "$HIA_WM_OUTPUT" .
+          fi
+      - name: Preserve all original reports, traces and native products
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: "hia-worldmodel-owner-${{ github.run_id }}-${{ github.run_attempt }}"
+          path: "${{ env.HIA_WM_OUTPUT }}.tar"
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
