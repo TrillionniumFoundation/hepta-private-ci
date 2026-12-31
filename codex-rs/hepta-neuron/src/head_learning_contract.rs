@@ -101,6 +101,7 @@ impl HeadLearningContractV1 {
 }
 
 /// A provided numerical observation; source authentication is outside this boundary.
+#[derive(Clone, Eq, PartialEq)]
 pub struct HeadTrainingRowV1 {
     pub sample_id: Digest32,
     pub features_q24: Vec<i64>,

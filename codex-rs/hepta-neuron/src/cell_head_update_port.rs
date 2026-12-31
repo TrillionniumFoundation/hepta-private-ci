@@ -19,6 +19,9 @@ use crate::CellHeadLearningDeclarationV1;
 use crate::CellHeadQ24ObjectiveChangeV1;
 use crate::CellHeadQ24ObjectiveErrorV1;
 use crate::CellHeadRidgeCandidateV1;
+use crate::CellHeadRuntimeObjectiveAttemptV1;
+use crate::CellHeadRuntimeObjectiveChangeV1;
+use crate::TrajectoryHeadBatchV1;
 use crate::CellHeadV1;
 use crate::CellScopeV1;
 use crate::CellUpdateCandidateV1;
@@ -69,6 +72,9 @@ pub struct CellHeadUpdateAttemptCostV1 {
     /// Also retained for NoUpdate and failed verification. On an exact replay
     /// this is the original check, not a second objective gain or new work.
     pub objective_check: Option<Result<CellHeadQ24ObjectiveChangeV1, CellHeadQ24ObjectiveErrorV1>>,
+    /// Present only after an actual dual-mode check or exact receipt replay.
+    /// None on preflight/pre-truncation rejection; never a fabricated zero gain.
+    pub runtime_objective: Option<CellHeadRuntimeObjectiveAttemptV1>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -79,6 +85,7 @@ pub struct PreparedCellHeadUpdateV1 {
     payload: Vec<u8>,
     binding_digest: Digest32,
     q24_objective_change: Option<CellHeadQ24ObjectiveChangeV1>,
+    runtime_objective: Option<CellHeadRuntimeObjectiveAttemptV1>,
 }
 
 impl PreparedCellHeadUpdateV1 {
@@ -98,6 +105,13 @@ impl PreparedCellHeadUpdateV1 {
     /// Publication lineage must still bind this prepared update's full identity.
     pub fn q24_objective_change(&self) -> Option<&CellHeadQ24ObjectiveChangeV1> {
         self.q24_objective_change.as_ref()
+    }
+    /// Original actual-output check for a dual-mode admitted candidate.
+    pub fn runtime_objective_attempt(&self) -> Option<&CellHeadRuntimeObjectiveAttemptV1> {
+        self.runtime_objective.as_ref()
+    }
+    pub fn runtime_objective_change(&self) -> Option<&CellHeadRuntimeObjectiveChangeV1> {
+        self.runtime_objective.as_ref()?.result().as_ref().ok()
     }
     /// Pins the admitted request, numerical candidate and complete row mapping.
     /// Publication includes this identity in lineage; it is not a capability.
@@ -119,6 +133,7 @@ pub struct CellHeadRidgeUpdatePortV1<'a> {
     prepared: Option<PreparedCellHeadUpdateV1>,
     last_attempt: Option<CellHeadUpdateAttemptCostV1>,
     require_strict_q24_decrease: bool,
+    runtime_dataset: Option<&'a TrajectoryHeadBatchV1>,
 }
 
 impl<'a> CellHeadRidgeUpdatePortV1<'a> {
@@ -174,6 +189,7 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
             prepared: None,
             last_attempt: None,
             require_strict_q24_decrease: false,
+            runtime_dataset: None,
         })
     }
 
@@ -199,6 +215,8 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
     /// bookkeeping. This covers numeric matrices, residuals, encoding, a new and
     /// a retained candidate. It excludes borrowed source/statistics, allocator
     /// metadata and other threads. The host meters those separate costs.
+    /// Dual mode additionally charges the retained row vector capacities even
+    /// though they are borrowed; its attempt reports that storage separately.
     pub fn working_bytes_upper_bound(&self, request: &CellUpdateRequestV1) -> u64 {
         let width = (self.source.input_width() + 1) as u64;
         let actions = self.source.action_width() as u64;
@@ -218,6 +236,7 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
             .map(|id| id.as_str().len() as u64)
             .sum::<u64>();
         8 * 64 * 1024 + 128 * width * width + 128 * width * actions + 32 * identifiers + 4096
+            + self.runtime_dataset.map_or(/*default*/ 0, TrajectoryHeadBatchV1::retained_rows_bytes)
     }
 
     /// Retrieve only the currently retained proposal matching its complete
@@ -289,11 +308,14 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
         {
             if previous.request != *request
                 || previous.q24_objective_change.is_some() != self.require_strict_q24_decrease
+                || previous.runtime_objective.is_some() != self.runtime_dataset.is_some()
             {
                 return Err(CellExecutionError::OperationConflict);
             }
             cost.replayed_receipt = true;
             cost.objective_check = previous.q24_objective_change.clone().map(Ok);
+            cost.runtime_objective = previous.runtime_objective.as_ref()
+                .map(CellHeadRuntimeObjectiveAttemptV1::for_receipt_replay);
             return Ok(Some(previous.clone()));
         }
         cost.solver_invocations = 1;
@@ -341,6 +363,12 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
         } else {
             None
         };
+        let runtime_objective = self.check_runtime(&candidate, q24_objective_change.as_ref(), cost)?;
+        if let Some(attempt) = &runtime_objective
+            && !attempt.result().as_ref().is_ok_and(CellHeadRuntimeObjectiveChangeV1::is_strict_decrease)
+        {
+            return Ok(None);
+        }
         if changed_parameters.is_empty() {
             return Ok(None);
         }
@@ -388,6 +416,12 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
             identity.extend_from_slice(b"hepta.cell-head.strict-q24-decrease.v1\0");
             identity.extend_from_slice(change.digest().as_array());
         }
+        if let Some(attempt) = &runtime_objective {
+            let change = attempt.result().as_ref()
+                .map_err(|_| CellExecutionError::ModelBindingMismatch)?;
+            identity.extend_from_slice(b"hepta.cell-head.dual-q24-decrease.v1\0");
+            identity.extend_from_slice(change.digest().as_array());
+        }
         Ok(Some(PreparedCellHeadUpdateV1 {
             request: request.clone(),
             receipt: CellUpdateCandidateV1 {
@@ -408,6 +442,7 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
             payload,
             binding_digest: Digest32::of_bytes(&identity),
             q24_objective_change,
+            runtime_objective,
         }))
     }
 }
@@ -426,6 +461,7 @@ impl CellUpdatePortV1 for CellHeadRidgeUpdatePortV1<'_> {
             replayed_receipt: false,
             objective_checks: 0,
             objective_check: None,
+            runtime_objective: None,
         };
         let prepared = self.prepare(request, &mut cost);
         cost.elapsed_micros =
@@ -452,6 +488,9 @@ impl CellUpdatePortV1 for CellHeadRidgeUpdatePortV1<'_> {
         Ok(outcome)
     }
 }
+
+#[path = "cell_head_update_runtime.rs"]
+mod runtime;
 
 #[cfg(test)]
 #[path = "cell_head_update_port_tests.rs"]

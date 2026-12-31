@@ -5,6 +5,7 @@
 use std::collections::BTreeMap;
 use std::fmt;
 use std::io;
+use std::sync::Arc;
 
 use codex_hepta_infer_core::durable_control::capture::native_capture_record_digest_v1;
 use codex_hepta_infer_core::durable_control::native::NativeBoundaryStatus;
@@ -94,11 +95,25 @@ pub struct TrajectoryHeadSampleV1 {
     provenance: TrajectoryHeadProvenanceV1,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 pub struct TrajectoryHeadBatchV1 {
+    // Exact rows already constructed from the sealed observations, never recovered
+    // from moments. Canonical sample order preserves permutation invariance.
+    rows: Arc<[HeadTrainingRowV1]>,
     statistics: HeadStatisticsV1,
     provenance: Vec<TrajectoryHeadProvenanceV1>,
     digest: Digest32,
+}
+
+impl fmt::Debug for TrajectoryHeadBatchV1 {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        // Retained original rows are not added to the existing Debug surface.
+        f.debug_struct("TrajectoryHeadBatchV1")
+            .field("statistics", &self.statistics)
+            .field("provenance", &self.provenance)
+            .field("digest", &self.digest)
+            .finish()
+    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -339,7 +354,7 @@ impl TrajectoryHeadBatchV1 {
         {
             return Err(TrajectoryHeadErrorV1::ContractMismatch);
         }
-        let rows = samples
+        let mut rows = samples
             .iter()
             .map(|sample| HeadTrainingRowV1 {
                 sample_id: sample.provenance.sample_id,
@@ -347,6 +362,7 @@ impl TrajectoryHeadBatchV1 {
                 targets_q24: sample.targets_q24.clone(),
             })
             .collect::<Vec<_>>();
+        rows.sort_by_key(|row| row.sample_id);
         // Existing statistics enforce the exact sample identities and ranges;
         // no shadow merge or alternate numerical contract is introduced.
         let statistics = HeadStatisticsV1::from_rows(contract.clone(), &rows)?;
@@ -363,10 +379,24 @@ impl TrajectoryHeadBatchV1 {
             provenance_digest(&mut digest, value);
         }
         Ok(Self {
+            rows: Arc::from(rows.into_boxed_slice()),
             statistics,
             provenance,
             digest: digest.finish(),
         })
+    }
+
+    pub(crate) fn rows(&self) -> &[HeadTrainingRowV1] { &self.rows }
+
+    /// Retained row slice/one Arc handle and feature/target vector capacities.
+    /// Excludes allocator/Arc-control overhead, statistics, provenance and
+    /// construction peak. Cloned batches share rows; this is not permission/RSS.
+    pub fn retained_rows_bytes(&self) -> u64 {
+        let buffers = self.rows.iter().map(|row| {
+            (row.features_q24.capacity() + row.targets_q24.capacity()) as u64 * 8
+        }).sum::<u64>();
+        buffers + std::mem::size_of_val(&self.rows) as u64
+            + std::mem::size_of_val(self.rows.as_ref()) as u64
     }
 
     pub fn statistics(&self) -> &HeadStatisticsV1 {

@@ -56,6 +56,7 @@ pub struct CellHeadObservationHostV1<'a> {
     config: CellHeadObservationHostConfigV1,
     retained: Option<PreparedCellHeadUpdateV1>,
     require_strict_q24_decrease: bool,
+    require_runtime_q24_decrease: bool,
 }
 
 impl<'a> CellHeadObservationHostV1<'a> {
@@ -83,7 +84,7 @@ impl<'a> CellHeadObservationHostV1<'a> {
             return Err(E::Binding("explicit host scope/row configuration"));
         }
         Ok(Self { artifacts, bundles, head: current.0, semantics: current.1, selection, config, retained: None,
-            require_strict_q24_decrease: false })
+            require_strict_q24_decrease: false, require_runtime_q24_decrease: false })
     }
 
     /// Explicit finite-learning mode: the same real owners and source gates,
@@ -98,6 +99,20 @@ impl<'a> CellHeadObservationHostV1<'a> {
     ) -> Result<Self, E> {
         let mut host = Self::new(artifacts, bundles, current, selection, config)?;
         host.require_strict_q24_decrease = true;
+        Ok(host)
+    }
+
+    /// The same actual owners/source path with both represented and actual-output
+    /// objectives checked. Retained rows are observations, not a new source grant.
+    pub fn new_dual_q24(
+        artifacts: &'a LearningArtifactOwnerService,
+        bundles: &'a CellParameterBundleOwnerV1,
+        current: (&'a mut LoadedPublishedCellHeadV1, &'a mut LoadedCellHeadSemanticRecordV1),
+        selection: (&'a ArtifactSelectionVerifierV1, &'a SignedArtifactSelectionV1),
+        config: CellHeadObservationHostConfigV1,
+    ) -> Result<Self, E> {
+        let mut host = Self::new_strict_q24(artifacts, bundles, current, selection, config)?;
+        host.require_runtime_q24_decrease = true;
         Ok(host)
     }
 
@@ -157,6 +172,7 @@ impl<'a> CellHeadObservationHostV1<'a> {
             .filter(|previous| previous.request().proposal_id == request.proposal_id)
         {
             if previous.q24_objective_change().is_some() != self.require_strict_q24_decrease
+                || previous.runtime_objective_change().is_some() != self.require_runtime_q24_decrease
                 || previous.request() != request
                 || previous.candidate().declaration() != &declaration
                 || previous.candidate().solution().statistics_digest
@@ -180,6 +196,8 @@ impl<'a> CellHeadObservationHostV1<'a> {
                 replayed_receipt: invoked,
                 objective_checks: 0,
                 objective_check: previous.q24_objective_change().cloned().map(Ok),
+                runtime_objective: previous.runtime_objective_attempt().map(
+                    codex_hepta_neuron::CellHeadRuntimeObjectiveAttemptV1::for_receipt_replay),
             });
             if let Some(source) = source_error {
                 return Err(E::AfterUpdate { cost, source: Box::new(source) });
@@ -189,7 +207,12 @@ impl<'a> CellHeadObservationHostV1<'a> {
             })?;
             (outcome, Some(previous.clone()), cost)
         } else {
-            let mut port = if self.require_strict_q24_decrease {
+            let mut port = if self.require_runtime_q24_decrease {
+                CellHeadRidgeUpdatePortV1::new_dual_q24(
+                    &head, &declaration, input.trajectories,
+                    binding, self.config.solver.clone(),
+                )
+            } else if self.require_strict_q24_decrease {
                 CellHeadRidgeUpdatePortV1::new_strict_q24(
                     &head, &declaration, input.trajectories.statistics(),
                     binding, self.config.solver.clone(),

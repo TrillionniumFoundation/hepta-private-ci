@@ -497,3 +497,6 @@ fn different_admitted_requests_cannot_reuse_one_publication_binding() {
 
 #[path = "cell_head_strict_q24_tests.rs"]
 mod strict_q24;
+
+#[path = "cell_head_dual_q24_tests.rs"]
+mod dual_q24;

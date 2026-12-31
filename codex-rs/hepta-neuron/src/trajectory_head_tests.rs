@@ -203,7 +203,7 @@ fn trajectory_head_two_declared_teachers_merge_into_real_ridge_candidate() {
         must(a.statistics().merge_exact(b.statistics())),
         *joined.statistics()
     );
-    assert_eq!(joined.digest(), reverse.digest());
+    assert_eq!(joined, reverse);
     assert_eq!(joined.authority(), AuthorityPosture::DENY_ALL);
     assert_eq!(joined.provenance().len(), 2);
     assert_ne!(
