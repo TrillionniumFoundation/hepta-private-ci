@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.r380.continuous-work-recovery.v1",
+  "branch": "research/ndu-shape52-qualified-f607-282018-v1",
+  "head_before_checkpoint": "c676ae28318c9708d94115b9ffb52b070c6ce112",
+  "v2_source": {
+    "index_git_blob": "c4c0683c67ddef4d83a59ee85dfb36e2dce422d9",
+    "owner_sha256": "35573126a50e7f50376916d70525792da16bb2a455c5e67b9d074df7726bbd4c",
+    "owner_commit": "c676ae28318c9708d94115b9ffb52b070c6ce112",
+    "root_source_checks": 529
+  },
+  "proof": {
+    "commit": "b8a19b6b38224f6092e456575af13cb1c7ac4ac0",
+    "blob": "fc7b016a9e30b468d4c2ae5228c22842721d9a65",
+    "exact_prototype": "SOURCE_IN_PROGRESS_NOT_RUN"
+  },
+  "sse": {
+    "commit": "15669799eca2d9583b9b442196fcc28c16cf7b58",
+    "normal_gates": "PENDING"
+  },
+  "remote_prep": {
+    "job_id": "1a2cc707cc3-13a23-4ccc",
+    "status": "PASS",
+    "result": "fdbf00bdacb0971b65512fcd7a9175389c825f03ac1a65ef175d62d6e4b2a719",
+    "exact_metadata": {
+      "schema": "hepta.r380.root-exact-metadata-review.v1",
+      "source_result": {
+        "bytes": 93109,
+        "sha256": "fdbf00bdacb0971b65512fcd7a9175389c825f03ac1a65ef175d62d6e4b2a719"
+      },
+      "parser": "JSON.parse reviver context.source converts every integer token to BigInt before comparison",
+      "parser_test": true,
+      "file_pairs": 44,
+      "integer_metadata_field_comparisons": 880,
+      "groups": {
+        "source": 7,
+        "original_inputs": 14,
+        "original_archive_parts": 23
+      },
+      "all_four_metadata_observations_equal": true,
+      "payload_expected_and_before_after_hashes_equal": true,
+      "freeze_record_keys": [
+        "bytes",
+        "sha256"
+      ],
+      "original_stdout_bytes": 93269,
+      "original_stderr_bytes": 0,
+      "original_result_bytes": 93109,
+      "status": "PASS",
+      "new_model_calls": 0,
+      "new_provider_dispatches": 0
+    },
+    "manifest": "ae07a94beae58103980e03d0805e483dd0d2385d926b1e525697138b7b9cceae"
+  },
+  "colab_normal_plan": {
+    "job_id": "1a2cc7f9f12-13a23-4da6",
+    "state": "failed",
+    "exit_code": 2,
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 524,
+    "stderr_bytes": 0,
+    "response": {
+      "error": {
+        "code": "NO_READY_ACCOUNT",
+        "details": {
+          "evaluation": {
+            "automatic_account_rotation": false,
+            "candidates": [
+              {
+                "account": "sunfo",
+                "authenticated": false,
+                "blockers": [
+                  "PROVIDER_RESPONSE_INVALID"
+                ],
+                "completed_at": "2026-12-31T14:27:29.803361+00:00",
+                "observed_at": "2026-12-31T14:27:28.870464+00:00",
+                "provider": "colab",
+                "ready": false,
+                "resource": {
+                  "accelerator": "cpu"
+                }
+              }
+            ],
+            "elapsed_seconds": 0.934,
+            "observed_at": "2026-12-31T14:27:29.804089+00:00",
+            "quota_is_allocation_guarantee": false,
+            "schema": "hepta-compute-evaluation-v1"
+          }
+        }
+      },
+      "ok": false
+    },
+    "provider_allocation_dispatched": false,
+    "scientific_execute_called": false
+  },
+  "colab_diagnostic": {
+    "job_id": "1a2cc81bec3-13a23-4dd3",
+    "phase": "manage inventory",
+    "status": "START_RETURNED"
+  },
+  "hia": {
+    "source_blob": "3ca7e516603e2107452bf17f733004a031139581",
+    "all_source_members": 30,
+    "root_full_source_review": true,
+    "actual_local_execution": "DELEGATED_NOT_YET_OBSERVED",
+    "original_remote_job": "1a2cc4b8837-13a23-4a2c",
+    "original_remote_status": "UNKNOWN_UNCHANGED"
+  },
+  "v8": {
+    "copy_job": "1a2cc561455-13a23-4aec",
+    "copy_public_packet": "b5a898d2424758582eaab97202d4a10287cdea4f",
+    "restore_job": "1a2cc6a1b0c-13a23-4c4c",
+    "restore_public_packet": "1e169f41a1aadb8b4a375f34bc2c2b34b14e816d",
+    "copy_and_restore_actual": "PASS",
+    "helper_job": "1a2cc72e924-13a23-4cd7",
+    "helper_reported_terminal": "FAILED_MISSING_TARGET_BEFORE_CARGO; AGENT_COLLECTING"
+  },
+  "library": [
+    {
+      "library_file_id": "libfile_fde3_f-b8d9625c3814819187aedf42bf2cea99_8da960a3c0b48191a74898256d846263",
+      "filename": "NDU_Full_Theta_Gradient_R380_ZH.md",
+      "bytes": 13659
+    },
+    {
+      "library_file_id": "libfile_fde3_f-ce74d4c07754819193522b4fa8ba1479_8da960a3c0b48191a74898256d846263",
+      "filename": "NDU_R380_Continuation_Evidence.json",
+      "bytes": 10067
+    }
+  ],
+  "all_blockers_closed": false,
+  "continuous_task_active": true
+}
