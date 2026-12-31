@@ -1,0 +1,89 @@
+{
+ "answers": 5,
+ "chain": [
+  [
+   0,
+   "50e89500d0c1b33963646dd19b5f794614865ff4"
+  ],
+  [
+   1,
+   "ef4e1013560015bc7fc09e8d150529f1571afa652b2c57aab3e216a356c2c9d9"
+  ],
+  [
+   2,
+   "34aa74876e4bc8ab6e509e35d8c91562c06621b14dd91294eaf993f6d8ea9a21"
+  ],
+  [
+   3,
+   "ef4e1013560015bc7fc09e8d150529f1571afa652b2c57aab3e216a356c2c9d9"
+  ],
+  [
+   4,
+   "50e89500d0c1b33963646dd19b5f794614865ff4"
+  ]
+ ],
+ "differences": {
+  "32": {
+   "initial": -1,
+   "v2": -1,
+   "v3": 1,
+   "x": "b14aa818f810c462584f6a3b01aa736e53634129ce4392770f0b77a3dc38fa7f"
+  },
+  "96": {
+   "initial": 1,
+   "v2": 1,
+   "v3": -1,
+   "x": "28667cc5690019aa1493ed01e77af0ba44e157a86ecfee5447bfef5106f86f49"
+  }
+ },
+ "events": 453,
+ "final_root": true,
+ "log": {
+  "answers": {
+   "a32": "18968dde839420689ac20a051648ee36e467ba89acebfe60fa24ae631293de43",
+   "b96": "f8f7f3320241468593be59c29d3201407b4d6e3891b08bfc698ed80c50000a53",
+   "c32": "1af3824ab37186e23b6a4aa5dad64c1952e0a36549d45d8f8ba915cf8027ac1d",
+   "p32": "35a41270b272d0ac5e8473b37fd0c9dbdd4817c5e2e42ef6cdaa678c69864778"
+  },
+  "earlier": "f70e5bea0d252d0d154f0c9fa614029b456730bc79df3b9477f202f24dcf2c61",
+  "extra": 6
+ },
+ "qualified": "3c8045b166af042898104c587faec5a2695a6d20a3f1e5387e40e93b3592db05",
+ "reader": "1c141a483f2bd232b824d50079a889509b9455310321ca5f6e6da95d73d99b09",
+ "rejections": [
+  "wrong score",
+  "threshold mutation",
+  "stale writer",
+  "skip parent",
+  "stale promotion",
+  "same version different epoch",
+  "mutate pin"
+ ],
+ "runs": [
+  [
+   "crash_promote",
+   79
+  ],
+  [
+   "race",
+   0
+  ],
+  [
+   "race",
+   0
+  ],
+  [
+   "crash_overlay",
+   79
+  ],
+  [
+   "lost_ack",
+   80
+  ],
+  [
+   "resume",
+   0
+  ]
+ ],
+ "winners": 1
+}
