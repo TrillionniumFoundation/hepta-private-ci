@@ -289,6 +289,7 @@ final class GeneralAppLeasedStemState implements AutoCloseable {
         synchronized(commitLock){retired=true;if(active!=null)active.phase=Phase.RETIRED;}
         model.requestRetirement();
     }
+    boolean usesHtpDense(){worker();return model.usesHtpDense();}
     boolean retired(){return retired;}
     boolean cleanupKnown(){return closed&&model.cleanupKnown();}
     double[] state(){worker();return committed.packed();}
@@ -307,7 +308,7 @@ final class GeneralAppLeasedStemState implements AutoCloseable {
     Event[] events(){worker();return events.toArray(new Event[events.size()]);}
     @Override public void close(){
         worker();requestRetirement();
-        if(closed)return;
+        if(closed&&(model.cleanupKnown()||!model.usesHtpDense()))return;
         try{model.close();}finally{
             closed=true;
             if(model.cleanupKnown())synchronized(MODELS){

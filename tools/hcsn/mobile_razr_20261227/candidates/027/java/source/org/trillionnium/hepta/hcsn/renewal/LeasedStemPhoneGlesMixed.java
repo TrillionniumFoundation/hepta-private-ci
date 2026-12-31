@@ -410,7 +410,7 @@ public strictfp final class LeasedStemPhoneGlesMixed implements AutoCloseable {
     public String kernelDiagnostics() { return kernel.diagnostics(); }
     @Override public void close() {
         requireOwner();
-        if(life.get()==Life.CLOSED)return;
+        if(life.get()==Life.CLOSED&&(cleanupKnown||!usesHtpDense()))return;
         life.set(Life.RETIRED);
         try { kernel.close(); cleanupKnown=true; }
         finally { life.set(Life.CLOSED); }

@@ -41,6 +41,8 @@ public final class LeasedStemHtpDense implements LeasedStemScopedDenseKernel {
     private volatile String openReceipt,lastReceipt,retireReceipt,closeReceipt;
     private volatile String retirementFailure;
     private boolean allocationAttempted,allocationReturnedNoOwner,openAttempted,opened,closeAttempted;
+    private boolean closeInFlight,closePending;
+    private Thread retirementThread;
     private boolean retireAttempted,retireValidated,eventActive;
     private long openMono,openElapsed,eventMono,eventElapsed,eventSequence,denseAccepted,eventsCompleted,positiveEvents;
     private int nextSlot;
@@ -60,8 +62,12 @@ public final class LeasedStemHtpDense implements LeasedStemScopedDenseKernel {
         jniSha=jniSha256;manifestSha=artifactManifestSha256;
         identity=new Identity(task,generation,runtime,STEM_SHA,HEAD_SHA,deadline);
     }
-    private static boolean path(String s){return s!=null&&s.startsWith("/")&&s.length()<4096
-            &&s.indexOf(0)<0&&s.indexOf(';')<0&&s.indexOf(':')<0;}
+    private static boolean path(String s){
+        if(s==null||!s.startsWith("/")||s.length()>=1024)return false;
+        for(int i=0;i<s.length();i++)if(s.charAt(i)<32||s.charAt(i)>126
+                ||s.charAt(i)==';'||s.charAt(i)==':')return false;
+        return true;
+    }
     private static boolean sha(String s){return s!=null&&s.matches("[0-9a-f]{64}");}
     private static boolean identityText(String s){
         if(s==null||s.isEmpty()||s.length()>128)return false;
@@ -208,45 +214,74 @@ public final class LeasedStemHtpDense implements LeasedStemScopedDenseKernel {
         }catch(Exception|Error e){retired=true;throw failure(e);}
     }
 
-    /** Original cancellation worker may establish retirement; it never frees resources. */
+    /** May be called by the UI. Only the owned control worker enters native retirement. */
     @Override public void requestRetirement() {
         retired=true;
         synchronized(cleanupLock){
-            if(cleanupKnown||handle==0||retireAttempted)return;
+            if(cleanupKnown||handle==0||retireAttempted||closeAttempted)return;
             retireAttempted=true;
-            try{
-                workerOnly();Stamp stamp=new Stamp();
-                try{retireReceipt=LeasedStemHtpNative.nativeRetire(handle);}
-                finally{stamp.returned();}
-                JSONObject r=reply(retireReceipt,"retire",stamp,false,Math.max(lastOwnerCall,lastRetireCall));
-                need(flag(r,"success")&&integer(r,"code")==0&&flag(r,"retired")
-                        &&!flag(r,"raw_receipt_fresh")&&!flag(r,"output_accepted"),
-                        "actual retirement without cleanup/output claim");
-                lastRetireCall=integer(r,"call_sequence");retireValidated=true;
-            }catch(Exception|Error e){
-                // Java is already retired; retain the owner so its worker can still attempt real close.
-                retirementFailure=e.getClass().getName()+": "+String.valueOf(e.getMessage());
-            }
+            final long originalHandle=handle;
+            retirementThread=new Thread(()->retireOnWorker(originalHandle),"hepta-htp316-retire");
+            try{retirementThread.start();}
+            catch(RuntimeException|Error failure){retirementThread=null;recordRetirementFailure(failure);}
+        }
+    }
+    private void recordRetirementFailure(Throwable failure){
+        retirementFailure=failure.getClass().getName()+": "+String.valueOf(failure.getMessage());
+    }
+    private void retireOnWorker(long originalHandle){
+        try{
+            workerOnly();need(originalHandle>0&&originalHandle==handle,"retained original retirement handle");
+            Stamp stamp=new Stamp();
+            try{retireReceipt=LeasedStemHtpNative.nativeRetire(originalHandle);}
+            finally{stamp.returned();}
+            JSONObject r=reply(retireReceipt,"retire",stamp,false,Math.max(lastOwnerCall,lastRetireCall));
+            need(flag(r,"success")&&integer(r,"code")==0&&flag(r,"retired")
+                    &&!flag(r,"raw_receipt_fresh")&&!flag(r,"output_accepted"),
+                    "actual retirement without cleanup/output claim");
+            lastRetireCall=integer(r,"call_sequence");retireValidated=true;
+        }catch(Exception|Error failure){
+            // Retirement cannot free storage. The original owner remains responsible for close.
+            recordRetirementFailure(failure);
         }
     }
 
     @Override public void close() {
         owner();retired=true;
+        Thread retireWorker;
         synchronized(cleanupLock){
             if(cleanupKnown){closed=true;return;}
-            try{
-                need(!closeAttempted&&handle>0,"native cleanup unknown; no guessed owner or replay");
-                closeAttempted=true;Stamp stamp=new Stamp();
-                try{closeReceipt=LeasedStemHtpNative.nativeClose(handle);}
-                finally{stamp.returned();}
-                JSONObject r=reply(closeReceipt,"close",stamp,true,Math.max(lastOwnerCall,lastRetireCall));
-                need(flag(r,"success")&&integer(r,"code")==0&&flag(r,"cleanup_known")
-                        &&flag(r,"retired")&&"closed".equals(text(r,"phase"))
-                        &&!flag(r,"raw_receipt_fresh")&&!flag(r,"output_accepted"),
-                        "actual owner cleanup incomplete; retain original session/model slot");
-                lastOwnerCall=integer(r,"call_sequence");handle=0;cleanupKnown=true;closed=true;
-                opened=false;eventActive=false;
-            }catch(Exception|Error e){throw failure(e);}
+            need(!closeInFlight&&handle>0,"original retained owner required for sequential cleanup");
+            closeAttempted=true;closeInFlight=true;retireWorker=retirementThread;
+        }
+        boolean interrupted=false;
+        try{
+            // Do not hold cleanupLock while joining or entering native code. UI cancellation
+            // may mark Java retirement without waiting for a native operation to return.
+            if(retireWorker!=null)for(;;){
+                try{retireWorker.join();break;}
+                catch(InterruptedException pending){interrupted=true;}
+            }
+            Stamp stamp=new Stamp();
+            try{closeReceipt=LeasedStemHtpNative.nativeClose(handle);}
+            finally{stamp.returned();}
+            JSONObject r=reply(closeReceipt,"close",stamp,true,Math.max(lastOwnerCall,lastRetireCall));
+            lastOwnerCall=integer(r,"call_sequence");
+            closePending=!flag(r,"success")&&integer(r,"code")==10&&!flag(r,"cleanup_known");
+            JSONObject cleanup=r.getJSONObject("cleanup");
+            need(flag(r,"success")&&integer(r,"code")==0&&flag(r,"cleanup_known")
+                    &&flag(r,"retired")&&"closed".equals(text(r,"phase"))
+                    &&!flag(r,"raw_receipt_fresh")&&!flag(r,"output_accepted")
+                    &&flag(cleanup,"bank_closed")&&flag(cleanup,"control_destroyed")
+                    &&flag(cleanup,"runtime_closed")&&flag(cleanup,"environment_released")
+                    &&!flag(cleanup,"pending"),
+                    "actual owner cleanup incomplete; retain original session/model slot");
+            handle=0;cleanupKnown=true;closed=true;closePending=false;
+            opened=false;eventActive=false;
+        }catch(Exception|Error e){throw failure(e);}
+        finally{
+            synchronized(cleanupLock){closeInFlight=false;}
+            if(interrupted)Thread.currentThread().interrupt();
         }
     }
     public boolean cleanupKnown(){return cleanupKnown;}
@@ -280,7 +315,8 @@ public final class LeasedStemHtpDense implements LeasedStemScopedDenseKernel {
                     .put("open_attempted",openAttempted).put("open_validated",opened)
                     .put("retired",retired).put("retire_validated",retireValidated)
                     .put("retirement_error",retirementFailure==null?JSONObject.NULL:retirementFailure)
-                    .put("close_attempted",closeAttempted).put("cleanup_known",cleanupKnown).put("closed",closed)
+                    .put("close_attempted",closeAttempted).put("close_in_flight",closeInFlight)
+                    .put("last_close_cleanup_pending",closePending).put("cleanup_known",cleanupKnown).put("closed",closed)
                     .put("opaque_handle_retained",handle>0).put("actual_dense_results_accepted",denseAccepted)
                     .put("actual_numeric_events_completed",eventsCompleted).put("actual_positive_3004_events",positiveEvents)
                     .put("native_receipts_published",publishedReceipts.get())
