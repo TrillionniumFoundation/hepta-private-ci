@@ -1,0 +1,33 @@
+{
+  "schema": "pft.unit9-cse-checked-mul-failure-coverage.v1",
+  "original_sha256": "293523c2ad22ae8a197968c20dad76cc1d8829ad5cb52137ad6fa375f66a711f",
+  "candidate_sha256": "2e8d026d9c01e6b6f9a2328ff1d5bd4a1960623b4fbc5498bab310cc4b4ef089",
+  "node_map_sha256": "8bdca1d338cca719b40817227e175e821f0613db3745be8e7478dd10ea2c1832",
+  "reuse_counts": {
+    "product_low": 4,
+    "accumulator_add": 9,
+    "accumulator_subtract": 9
+  },
+  "arithmetic": "usize checked multiplication by 8",
+  "product": {
+    "term_base": 5779,
+    "where_min": 0,
+    "where_max": 7,
+    "max_byte_offset": 46288,
+    "max_access_end": 46296
+  },
+  "accumulator": {
+    "magnitude_base": 561,
+    "slot_max": 560,
+    "limbs": 9,
+    "q_max": 8,
+    "max_byte_offset": 44872,
+    "max_access_end": 44880
+  },
+  "workspace_bytes": 46656,
+  "qualified_target_usize_bits": 64,
+  "proof": "First identical checked multiplication is retained and dominates its later same-block use; immutable ordered scalar inputs and type/attrs are unchanged.",
+  "public_native_cases_do_not_claim_actual_address_overflow_triggered": true,
+  "additional_witness_modules": 0,
+  "additional_native_calls": 0
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "pft.unit9-static-workload-correction.v1",
+  "source": "Actual source-only NODE_MAP.json SHA8bdca1d338cca719b40817227e175e821f0613db3745be8e7478dd10ea2c1832",
+  "error": "R1 classified four conditional low_0..3 checked-mul reuses as mandatory-product-block reuses.",
+  "old": {
+    "mandatory_consts": 24,
+    "mandatory_muls": 4,
+    "conditional_emitter_instructions_per_actual_call": 1216512
+  },
+  "corrected": {
+    "mandatory_consts": 28,
+    "mandatory_muls": 0,
+    "conditional_emitter_instructions_per_actual_call": 946176
+  },
+  "unchanged": {
+    "total_reused_nodes": 242,
+    "total_consts": 220,
+    "total_muls": 22,
+    "total_static_emitter_sequences": 572,
+    "mandatory_product_SSA_evaluations": 473088,
+    "all_scientific_results": true,
+    "candidate_IR_bytes": true
+  },
+  "R1_archive": {
+    "bytes": 150958,
+    "members": 25,
+    "sha256": "93809ba171b0d4704f7747b1c783a4e3b86a5d5d119014d8be59c29d0063176d"
+  },
+  "new_native_calls": 0,
+  "new_Gram_evaluations": 0
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "pft.unit9-stored-paired-sample-cost-counterfactual.v1",
+  "no_new_execution": true,
+  "assumption": "Remaining host and Python rowwise mean costs held fixed. Descriptive arithmetic on four saved measurements, no latency prediction.",
+  "parents": [
+    {
+      "parent": "configured_parent",
+      "paired_samples": [
+        {
+          "repetition": 0,
+          "total": 4233979,
+          "ffi": 3004334,
+          "host": 1229645,
+          "serialization": 180876
+        },
+        {
+          "repetition": 1,
+          "total": 4213141,
+          "ffi": 3024932,
+          "host": 1188209,
+          "serialization": 186627
+        },
+        {
+          "repetition": 2,
+          "total": 4254397,
+          "ffi": 3016457,
+          "host": 1237940,
+          "serialization": 191325
+        },
+        {
+          "repetition": 3,
+          "total": 4378058,
+          "ffi": 3118997,
+          "host": 1259061,
+          "serialization": 196365
+        }
+      ],
+      "mean_total_ns": 4269893.75,
+      "mean_FFI_ns": 3041180,
+      "mean_remaining_host_ns": 1228713.75,
+      "mean_predeclared_rowwise_ns": 1388981.25,
+      "conditional_FFI_budget_to_equal_rowwise_ns": 160267.5,
+      "conditional_required_FFI_acceleration": 18.975650085014117,
+      "conditional_required_FFI_reduction": 0.9473008832098068
+    },
+    {
+      "parent": "latest_retained",
+      "paired_samples": [
+        {
+          "repetition": 0,
+          "total": 4307857,
+          "ffi": 3037385,
+          "host": 1270472,
+          "serialization": 186257
+        },
+        {
+          "repetition": 1,
+          "total": 4233909,
+          "ffi": 3030553,
+          "host": 1203356,
+          "serialization": 174324
+        },
+        {
+          "repetition": 2,
+          "total": 4386944,
+          "ffi": 3077811,
+          "host": 1309133,
+          "serialization": 212976
+        },
+        {
+          "repetition": 3,
+          "total": 4201279,
+          "ffi": 2995998,
+          "host": 1205281,
+          "serialization": 180736
+        }
+      ],
+      "mean_total_ns": 4282497.25,
+      "mean_FFI_ns": 3035436.75,
+      "mean_remaining_host_ns": 1247060.5,
+      "mean_predeclared_rowwise_ns": 1381267.5,
+      "conditional_FFI_budget_to_equal_rowwise_ns": 134207,
+      "conditional_required_FFI_acceleration": 22.61757397155141,
+      "conditional_required_FFI_reduction": 0.955786593148416
+    }
+  ]
+}

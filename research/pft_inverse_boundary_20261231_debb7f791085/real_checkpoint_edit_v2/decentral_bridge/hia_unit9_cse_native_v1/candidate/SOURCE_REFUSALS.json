@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "byte_hash_rebound_for_structural_test": true,
+      "case": "large_literal_not_silently_rewritten",
+      "gate": "retained operation differs",
+      "rejected": true
+    },
+    {
+      "byte_hash_rebound_for_structural_test": true,
+      "case": "resource_store_cannot_disappear",
+      "gate": "retained operation differs",
+      "rejected": true
+    },
+    {
+      "byte_hash_rebound_for_structural_test": true,
+      "case": "control_flow_target_cannot_change",
+      "gate": "control-flow or terminator changed",
+      "rejected": true
+    },
+    {
+      "byte_hash_rebound_for_structural_test": true,
+      "case": "witness_must_dominate_in_same_block",
+      "gate": "witness must be earlier retained node in this block",
+      "rejected": true
+    }
+  ],
+  "new_native_calls": 0,
+  "official_verifier_run": false,
+  "schema": "pft.unit9-cse-structural-negative-cases.v1"
+}

@@ -1,0 +1,373 @@
+{
+  "Core_counts": {
+    "pft_unit_f64_gram9": {
+      "blocks": 34,
+      "opcodes": {
+        "bit.and": 7,
+        "bool.and": 4,
+        "buffer.len": 3,
+        "buffer.load.u64.le": 10,
+        "buffer.store.u64.le": 6,
+        "call": 2,
+        "compare.eq": 11,
+        "compare.ge": 4,
+        "compare.le": 4,
+        "compare.lt": 7,
+        "compare.ne": 1,
+        "const": 107,
+        "int.add.checked": 32,
+        "int.cast": 6,
+        "int.div.checked": 2,
+        "int.mul.checked": 27,
+        "int.shl.checked": 1,
+        "int.shr.checked": 4,
+        "int.sub.checked": 3,
+        "select": 3
+      },
+      "total_ops": 244
+    },
+    "unit53_shift_term": {
+      "blocks": 28,
+      "opcodes": {
+        "bit.and": 7,
+        "bit.or": 4,
+        "bool.and": 1,
+        "buffer.load.u64.le": 13,
+        "buffer.store.u64.le": 21,
+        "compare.eq": 9,
+        "compare.le": 2,
+        "compare.lt": 9,
+        "const": 117,
+        "int.add.checked": 21,
+        "int.mul.checked": 38,
+        "int.shl.checked": 4,
+        "int.shr.checked": 7,
+        "int.sub.checked": 4
+      },
+      "total_ops": 257
+    },
+    "unit9_accumulate": {
+      "blocks": 21,
+      "opcodes": {
+        "bit.and": 9,
+        "buffer.load.u64.le": 65,
+        "buffer.store.u64.le": 37,
+        "compare.eq": 13,
+        "compare.gt": 1,
+        "compare.lt": 10,
+        "const": 295,
+        "int.add.checked": 87,
+        "int.cast": 29,
+        "int.mul.checked": 116,
+        "int.shr.checked": 9,
+        "int.sub.checked": 18,
+        "select": 37
+      },
+      "total_ops": 726
+    }
+  },
+  "commands": [
+    [
+      [
+        "/usr/bin/x86_64-linux-gnu-objdump",
+        "-d",
+        "--no-show-raw-insn",
+        "-M",
+        "intel",
+        "<frozen-unit9-SO>"
+      ],
+      "DISASSEMBLY.txt"
+    ],
+    [
+      [
+        "/usr/bin/x86_64-linux-gnu-readelf",
+        "-sW",
+        "<frozen-unit9-SO>"
+      ],
+      "SYMBOLS.txt"
+    ],
+    [
+      [
+        "/usr/bin/x86_64-linux-gnu-objdump",
+        "--version"
+      ],
+      "OBJDUMP_VERSION.txt"
+    ]
+  ],
+  "dynamic_instruction_counts_or_cycles_measured": false,
+  "frozen_function_frames": {
+    "pft_unit_f64_gram9": 3600,
+    "unit53_shift_term": 3392,
+    "unit9_accumulate": 6320
+  },
+  "frozen_machine_plan_sha256": null,
+  "functions": {
+    "__hia_native_fn_0": {
+      "address": 4128,
+      "calls": [
+        {
+          "address": 18706,
+          "target": "1010 <abort@plt>"
+        }
+      ],
+      "instruction_count_is_not_dynamic_measurement": true,
+      "instructions_referencing_rbp_stack": 1461,
+      "mnemonic_counts": {
+        "add": 55,
+        "and": 8,
+        "call": 1,
+        "cmp": 99,
+        "ja": 34,
+        "jae": 11,
+        "jb": 59,
+        "je": 19,
+        "jmp": 44,
+        "jne": 38,
+        "leave": 4,
+        "mov": 1507,
+        "movabs": 182,
+        "mul": 38,
+        "or": 4,
+        "push": 1,
+        "ret": 4,
+        "rex": 20,
+        "shl": 4,
+        "shr": 7,
+        "sub": 39,
+        "test": 57,
+        "ud2": 1
+      },
+      "static_backward_branches": [],
+      "static_instruction_count": 2236
+    },
+    "__hia_native_fn_1": {
+      "address": 18713,
+      "calls": [
+        {
+          "address": 46764,
+          "target": "1010 <abort@plt>"
+        }
+      ],
+      "instruction_count_is_not_dynamic_measurement": true,
+      "instructions_referencing_rbp_stack": 2362,
+      "mnemonic_counts": {
+        "add": 189,
+        "and": 9,
+        "call": 1,
+        "cmp": 264,
+        "ja": 120,
+        "jae": 9,
+        "jb": 180,
+        "je": 14,
+        "jl": 9,
+        "jmp": 69,
+        "jne": 153,
+        "jo": 27,
+        "leave": 4,
+        "mov": 2475,
+        "movabs": 457,
+        "mul": 116,
+        "push": 1,
+        "ret": 4,
+        "rex": 24,
+        "shr": 9,
+        "sub": 122,
+        "test": 167,
+        "ud2": 1
+      },
+      "static_backward_branches": [],
+      "static_instruction_count": 4424
+    },
+    "__hia_native_fn_2": {
+      "address": 46771,
+      "calls": [
+        {
+          "address": 59499,
+          "target": "1020 <__hia_native_fn_0>"
+        },
+        {
+          "address": 60005,
+          "target": "4919 <__hia_native_fn_1>"
+        },
+        {
+          "address": 61786,
+          "target": "1010 <abort@plt>"
+        }
+      ],
+      "instruction_count_is_not_dynamic_measurement": true,
+      "instructions_referencing_rbp_stack": 1624,
+      "mnemonic_counts": {
+        "add": 48,
+        "and": 11,
+        "call": 3,
+        "cmp": 66,
+        "div": 2,
+        "imul": 1,
+        "ja": 18,
+        "jae": 5,
+        "jb": 51,
+        "je": 22,
+        "jmp": 47,
+        "jne": 29,
+        "jo": 1,
+        "lea": 4,
+        "leave": 11,
+        "mov": 1653,
+        "movabs": 157,
+        "mul": 26,
+        "push": 1,
+        "ret": 11,
+        "rex": 27,
+        "shl": 3,
+        "shr": 6,
+        "sub": 20,
+        "test": 51,
+        "ud2": 1,
+        "xor": 2
+      },
+      "static_backward_branches": [
+        {
+          "address": 50314,
+          "mnemonic": "jmp",
+          "target": "bced <__hia_native_fn_2+0x63a>"
+        },
+        {
+          "address": 51446,
+          "mnemonic": "jmp",
+          "target": "bced <__hia_native_fn_2+0x63a>"
+        },
+        {
+          "address": 52112,
+          "mnemonic": "jmp",
+          "target": "bced <__hia_native_fn_2+0x63a>"
+        },
+        {
+          "address": 52991,
+          "mnemonic": "jmp",
+          "target": "cb9a <__hia_native_fn_2+0x14e7>"
+        },
+        {
+          "address": 55945,
+          "mnemonic": "jmp",
+          "target": "d035 <__hia_native_fn_2+0x1982>"
+        },
+        {
+          "address": 57156,
+          "mnemonic": "jmp",
+          "target": "da8e <__hia_native_fn_2+0x23db>"
+        },
+        {
+          "address": 60787,
+          "mnemonic": "jmp",
+          "target": "dcc6 <__hia_native_fn_2+0x2613>"
+        },
+        {
+          "address": 61222,
+          "mnemonic": "jmp",
+          "target": "cf04 <__hia_native_fn_2+0x1851>"
+        }
+      ],
+      "static_instruction_count": 2277
+    },
+    "abort@plt": {
+      "address": 4112,
+      "calls": [],
+      "instruction_count_is_not_dynamic_measurement": true,
+      "instructions_referencing_rbp_stack": 0,
+      "mnemonic_counts": {
+        "jmp": 2,
+        "push": 1
+      },
+      "static_backward_branches": [
+        {
+          "address": 4123,
+          "mnemonic": "jmp",
+          "target": "1000 <abort@plt-0x10>"
+        }
+      ],
+      "static_instruction_count": 3
+    },
+    "abort@plt-0x10": {
+      "address": 4096,
+      "calls": [],
+      "instruction_count_is_not_dynamic_measurement": true,
+      "instructions_referencing_rbp_stack": 0,
+      "mnemonic_counts": {
+        "jmp": 1,
+        "nop": 1,
+        "push": 1
+      },
+      "static_backward_branches": [],
+      "static_instruction_count": 3
+    },
+    "pft_unit_f64_gram9": {
+      "address": 61793,
+      "calls": [
+        {
+          "address": 62068,
+          "target": "b6b3 <__hia_native_fn_2>"
+        }
+      ],
+      "instruction_count_is_not_dynamic_measurement": true,
+      "instructions_referencing_rbp_stack": 16,
+      "mnemonic_counts": {
+        "add": 4,
+        "call": 1,
+        "cmp": 4,
+        "ja": 2,
+        "jb": 2,
+        "jbe": 2,
+        "je": 6,
+        "jmp": 1,
+        "lea": 2,
+        "leave": 5,
+        "mov": 20,
+        "movabs": 6,
+        "push": 1,
+        "ret": 5,
+        "shl": 1,
+        "shr": 1,
+        "sub": 1,
+        "test": 6
+      },
+      "static_backward_branches": [],
+      "static_instruction_count": 70
+    }
+  },
+  "model_loads": 0,
+  "new_Gram_evaluations": 0,
+  "outputs": {
+    "DISASSEMBLY.txt": {
+      "bytes": 350675,
+      "sha256": "13f7754d1f3f9bd8fcc22aa0ade41fd889f3facd570548b36f339fc1c765c068"
+    },
+    "OBJDUMP_VERSION.txt": {
+      "bytes": 288,
+      "sha256": "9e64f2a24ea3a3c22b070d14eb2dcbe381044179b53c84323c1b7f00c3b13282"
+    },
+    "SYMBOLS.txt": {
+      "bytes": 1160,
+      "sha256": "d044a05b18d4d6f0ba14be6efd6be3f5ab60db4d70c386ccd6f5e382aaf0015c"
+    }
+  },
+  "schema": "pft.unit9-fixed-image-static-hotspot.public.v1",
+  "self_cpu_seconds": 0.01241971,
+  "target_native_calls": 0,
+  "target_sha256": "93a33778547d0d1b8af9bfe3660e2c0bc4ef0755ebddede83d840f75a645fd55",
+  "target_shared_image_loaded": false,
+  "tools": {
+    "objdump": {
+      "bytes": 415760,
+      "path": "/usr/bin/x86_64-linux-gnu-objdump",
+      "sha256": "3df41b6f5929f1f3ae1d932ef6bffbde1333451808263bdccf2d6c43a14d5bd5"
+    },
+    "readelf": {
+      "bytes": 818312,
+      "path": "/usr/bin/x86_64-linux-gnu-readelf",
+      "sha256": "2150b1cd18df31fdf5a71c088d398f514ebc4b8c55867923a97e60a0a0e7d538"
+    }
+  },
+  "tools_children_cpu_seconds": 0.007192,
+  "wall_seconds": 0.027038647007429972,
+  "projection_of_private_report_sha256": "cf4b10f7b4b1bb7f56d450791872c392a76794a4a151e7bcf47a5b761f978a0e"
+}

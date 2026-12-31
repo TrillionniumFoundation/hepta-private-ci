@@ -1,0 +1,101 @@
+{
+  "schema": "pft.unit9-source-workload-model.v2",
+  "scope": "Read-only source-derived and conditional emitter counts; no transformed Core, new compile, target call or Gram.",
+  "source_sha256": {
+    "core": "293523c2ad22ae8a197968c20dad76cc1d8829ad5cb52137ad6fa375f66a711f",
+    "generator": "fa404d638d1b8ce8a706c3289e678084fedbc55ed41bbe46151c5d8cc533720a",
+    "emitter": "32b2d3462726775686f43380a8c5667dcb67a623f1851b89fa2009135567078e",
+    "byte_ABI": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39",
+    "native": "93a33778547d0d1b8af9bfe3660e2c0bc4ef0755ebddede83d840f75a645fd55"
+  },
+  "actual_shape": [
+    32,
+    32
+  ],
+  "prior_source_only_observation": {
+    "parents": 2,
+    "input_integers_total": 2048,
+    "zero_input_integers": 0,
+    "scope": "Only original two selected B prefixes, not all 768x224 B."
+  },
+  "per_native_call_from_source": {
+    "upper_entries": 528,
+    "rows": 32,
+    "nonzero_row_pair_terms": 16896,
+    "internal_helper_calls": 33792
+  },
+  "wrapper_static": {
+    "all_instructions": 70,
+    "backward_branches": 0,
+    "successful_nonempty_disjoint_path_instructions": [
+      53,
+      57
+    ],
+    "call_to_main_count": 1,
+    "Core_instructions_excluded_from_wrapper_count": true,
+    "measured_latency_split": false
+  },
+  "candidate": {
+    "same_block_only": true,
+    "exact_literal_abs_le": 9007199254740991,
+    "original_ops": 1227,
+    "redundant_const": 220,
+    "redundant_usize_checked_mul": 22,
+    "redundant_checked_add": 0,
+    "total_removable_ops": 242,
+    "remaining_ops": 985,
+    "per_function": [
+      {
+        "name": "unit53_shift_term",
+        "removed_by_typed_opcode": {
+          "const|usize": 20,
+          "const|u64": 12,
+          "int.mul.checked|usize": 4
+        }
+      },
+      {
+        "name": "unit9_accumulate",
+        "removed_by_typed_opcode": {
+          "const|usize": 92,
+          "int.mul.checked|usize": 18,
+          "const|u64": 25,
+          "const|i64": 44
+        }
+      },
+      {
+        "name": "pft_unit_f64_gram9",
+        "removed_by_typed_opcode": {
+          "const|usize": 22,
+          "const|u64": 5
+        }
+      }
+    ],
+    "default_emitter_instructions_per_removed_const": 2,
+    "default_emitter_instructions_per_removed_usize_checked_mul": 6,
+    "total_static_emitter_sequences_removed": 572,
+    "mandatory_product_blocks": [
+      "make_product",
+      "clear_term"
+    ],
+    "mandatory_product_removed_consts": 28,
+    "mandatory_product_removed_usize_checked_mul": 0,
+    "conditional_mandatory_product_removed_op_evaluations_per_actual_call": 473088,
+    "conditional_mandatory_product_removed_emitter_instructions_per_actual_call": 946176,
+    "assumptions": [
+      "Future transform preserves first checked evaluation and rewrites all later and terminator uses.",
+      "Fixed default emitter and no machine plan.",
+      "All actual terms nonzero and helper preconditions admitted.",
+      "No timing or hardware counter inference."
+    ],
+    "four_product_checked_mul_reuses_are_in_conditional_blocks": [
+      "low_0",
+      "low_1",
+      "low_2",
+      "low_3"
+    ]
+  },
+  "new_native_calls": 0,
+  "new_Gram_evaluations": 0,
+  "new_compiles": 0,
+  "correction_of_previous_model_sha256": "09c82a58345c3e82895373dcdac90232d3aa5cb3b1cc92c7761c26a91b21cfed"
+}
