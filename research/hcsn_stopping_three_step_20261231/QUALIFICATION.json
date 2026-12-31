@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.hcsn-three-step-qualification.v1",
+  "source_base": "10f2d7486692ce3cf6496b119fed61734a79764b",
+  "baseline": {
+    "bytes": 1230,
+    "sha256": "15cd567711ca98e3df27c62dcfa4fb99bf26213e83263f4bdadab235ddcf3728"
+  },
+  "candidate": {
+    "sha256": "e6c90bf0dae86c27b17aefe2d5bfec81a4a6d157d261094a68582b9ee3aa9fd6"
+  },
+  "exact_check": {
+    "baseline_sha256": "15cd567711ca98e3df27c62dcfa4fb99bf26213e83263f4bdadab235ddcf3728",
+    "baseline_value": "413/512",
+    "candidate_sha256": "e6c90bf0dae86c27b17aefe2d5bfec81a4a6d157d261094a68582b9ee3aa9fd6",
+    "candidate_value": "393/448",
+    "difference": "253/3584",
+    "optimizer_used_to_author": false,
+    "schema": "hepta.hcsn-three-step-exact-check.v1",
+    "scope": "exact supplied-model law; no production outcome or empirical improvement",
+    "states": [
+      {
+        "action": 2,
+        "expected_steps": "19/8",
+        "remaining": 3,
+        "state": 0,
+        "success_probability": "27/32",
+        "value": "413/512"
+      },
+      {
+        "action": 2,
+        "expected_steps": "11/8",
+        "remaining": 2,
+        "state": 1,
+        "success_probability": "27/32",
+        "value": "421/512"
+      },
+      {
+        "action": 2,
+        "expected_steps": "11/8",
+        "remaining": 2,
+        "state": 2,
+        "success_probability": "27/32",
+        "value": "421/512"
+      },
+      {
+        "action": 1,
+        "expected_steps": "0",
+        "remaining": 1,
+        "state": 3,
+        "success_probability": "9/10",
+        "value": "9/10"
+      },
+      {
+        "action": 2,
+        "expected_steps": "1",
+        "remaining": 1,
+        "state": 4,
+        "success_probability": "3/4",
+        "value": "47/64"
+      },
+      {
+        "action": 0,
+        "expected_steps": "0",
+        "remaining": 1,
+        "state": 5,
+        "success_probability": "9/10",
+        "value": "9/10"
+      },
+      {
+        "action": 1,
+        "expected_steps": "0",
+        "remaining": 0,
+        "state": 6,
+        "success_probability": "3/4",
+        "value": "3/4"
+      },
+      {
+        "action": 0,
+        "expected_steps": "0",
+        "remaining": 0,
+        "state": 7,
+        "success_probability": "3/4",
+        "value": "3/4"
+      }
+    ]
+  },
+  "rust": {
+    "toolchain": "1.96.0",
+    "original_workspace_members": 190,
+    "nextest_run_id": "041d9215-5e8f-4e61-9276-88f5cdfc626e",
+    "tests_passed": 5,
+    "tests_skipped": 396,
+    "test_binaries": 1,
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "--lib",
+      "--offline",
+      "--locked",
+      "--test-threads=1",
+      "-E",
+      "test(hcsn_three_step) | test(hcsn_lattice)"
+    ],
+    "fmt_passed": true,
+    "scoped_fix_passed": true,
+    "source_unchanged_after_test_and_fix": true,
+    "cargo_manifests_and_locks_unchanged": true,
+    "bazel": "fixture inputs declared and buildifier passed; no Bazel test/build run"
+  },
+  "production": {
+    "artifact_owner_admission": false,
+    "independent_task_outcome": false,
+    "active_selection": false,
+    "next_process_consumption": false,
+    "scope": "typed numerical baseline artifact and fixed-objective comparison only"
+  },
+  "source": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_three_step_stopping.rs",
+      "sha256": "5284cf98c6556f61b50b1cd42a39dd4c39c8b89f5fb0491748fcf6bc356d839b",
+      "bytes": 12038
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_three_step_stopping_tests.rs",
+      "sha256": "b9c6d86a8c3b613498c98062885db8fa38d88bf2803f12e35bbbb03fc6e83706",
+      "bytes": 4218
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-three-step-stopping-v1.json",
+      "sha256": "15cd567711ca98e3df27c62dcfa4fb99bf26213e83263f4bdadab235ddcf3728",
+      "bytes": 1230
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "3e94004651ebeb715fea643debd3fb8a76484aea27ad3e5042df28bcfb557b1f",
+      "bytes": 18822
+    },
+    {
+      "path": "codex-rs/hepta-neuron/BUILD.bazel",
+      "sha256": "09dea15100d19f45eff89a986fc66e03bfbb3565611b5ca0f7c08c5b9b76e5e7",
+      "bytes": 1050
+    },
+    {
+      "path": "tools/hcsn/stopping_three_step_20261231/author.py",
+      "sha256": "11598b2da27ab2329a654dcd70fddbedffc7ca3e50f06887333edc64cef0c375",
+      "bytes": 2242
+    },
+    {
+      "path": "tools/hcsn/stopping_three_step_20261231/verify.py",
+      "sha256": "9a29352abc41725ef24c85b9005368a1077ee62e4c8aa42edf30bf90acb59871",
+      "bytes": 3576
+    },
+    {
+      "path": "research/hcsn_stopping_three_step_20261231/HEAD.json",
+      "sha256": "15cd567711ca98e3df27c62dcfa4fb99bf26213e83263f4bdadab235ddcf3728",
+      "bytes": 1230
+    },
+    {
+      "path": "research/hcsn_stopping_three_step_20261231/README.md",
+      "sha256": "f141587f0ad011057cedc5ab995d00dc2f296f6ff1e47452a659066b078f0a41",
+      "bytes": 2980
+    }
+  ]
+}
