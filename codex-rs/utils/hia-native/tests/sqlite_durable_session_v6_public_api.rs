@@ -60,7 +60,8 @@ const SQLITE_IMPORTS: [&str; 24] = [
 ];
 
 fn canonical_environment(name: &str) -> PathBuf {
-    let path = PathBuf::from(std::env::var_os(name).unwrap_or_else(|| panic!("{name} is required")));
+    let path =
+        PathBuf::from(std::env::var_os(name).unwrap_or_else(|| panic!("{name} is required")));
     assert!(path.is_absolute(), "{name} must be absolute");
     assert_eq!(path.canonicalize().expect("canonical input"), path);
     path
@@ -93,7 +94,11 @@ fn quote(value: &str) -> String {
 }
 
 fn artifact_json(value: &Artifact) -> String {
-    let hash: String = value.sha256.iter().map(|byte| format!("{byte:02x}")).collect();
+    let hash: String = value
+        .sha256
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect();
     format!(
         "{{\"path\":{},\"bytes\":{},\"sha256\":{}}}",
         quote(value.path.to_str().expect("UTF-8 artifact path")),
@@ -132,7 +137,10 @@ impl Evidence {
     ) -> ResultSnapshot {
         self.record(role, (&effect.returned, &effect.result, &effect.errors));
         assert_eq!(effect.returned, 0, "{role}");
-        assert!(effect.errors.is_ok(), "{role}: detached errors were not captured");
+        assert!(
+            effect.errors.is_ok(),
+            "{role}: detached errors were not captured"
+        );
         let result = effect.result.expect("actual result frame");
         assert_eq!(result.bridge_status, 0, "{role}");
         assert_eq!(result.semantic_code, 0, "{role}");
@@ -161,7 +169,8 @@ impl Evidence {
             .create_new(true)
             .open(self.directory.join("result.json"))
             .expect("fresh completed-case report");
-        file.write_all(report.as_bytes()).expect("write completed-case report");
+        file.write_all(report.as_bytes())
+            .expect("write completed-case report");
         file.sync_all().expect("sync completed-case report");
         File::open(&self.directory)
             .expect("open case directory")
@@ -212,7 +221,10 @@ impl FixtureSqlite {
         }
         let address = unsafe { libc::dlsym(self.0.as_ptr(), name.as_ptr()) };
         let error = unsafe { libc::dlerror() };
-        assert!(!address.is_null() && error.is_null(), "missing fixture symbol {name:?}");
+        assert!(
+            !address.is_null() && error.is_null(),
+            "missing fixture symbol {name:?}"
+        );
         address
     }
 
@@ -220,9 +232,12 @@ impl FixtureSqlite {
         assert!(!path.exists(), "the supplemental fixture must be new");
         let filename = CString::new(path.as_os_str().as_bytes()).expect("fixture filename");
         // Concrete signatures are the SQLite C ABI; no arbitrary typed symbol cast.
-        let open = unsafe { std::mem::transmute::<*mut c_void, Open>(self.symbol(c"sqlite3_open_v2")) };
-        let exec = unsafe { std::mem::transmute::<*mut c_void, Exec>(self.symbol(c"sqlite3_exec")) };
-        let close = unsafe { std::mem::transmute::<*mut c_void, Close>(self.symbol(c"sqlite3_close")) };
+        let open =
+            unsafe { std::mem::transmute::<*mut c_void, Open>(self.symbol(c"sqlite3_open_v2")) };
+        let exec =
+            unsafe { std::mem::transmute::<*mut c_void, Exec>(self.symbol(c"sqlite3_exec")) };
+        let close =
+            unsafe { std::mem::transmute::<*mut c_void, Close>(self.symbol(c"sqlite3_close")) };
         let mut database = std::ptr::null_mut();
         let opened = unsafe {
             open(
@@ -238,7 +253,10 @@ impl FixtureSqlite {
                     close(database);
                 }
             }
-            panic!("fixture open returned {opened}, null={}", database.is_null());
+            panic!(
+                "fixture open returned {opened}, null={}",
+                database.is_null()
+            );
         }
         let created = unsafe {
             exec(
@@ -290,7 +308,9 @@ fn context(name: &'static str) -> (Evidence, FixtureSqlite, Library) {
     // enforces its independent compile-time bridge and frozen dependency hashes.
     let initial = Library::load(&artifacts).expect("original compile-time admission");
     let fixture = FixtureSqlite::load(&artifacts.sqlite.path);
-    initial.verify_artifacts().expect("unchanged admitted fixture provider");
+    initial
+        .verify_artifacts()
+        .expect("unchanged admitted fixture provider");
     drop(initial);
     let library = Library::load(&artifacts).expect("public load with base namespace occupied");
     let observation = library.observation();
@@ -347,7 +367,9 @@ fn compiled_artifact_identity_and_namespace_are_checked() {
         }
         _ => panic!("relative artifact path was not rejected"),
     }
-    library.verify_artifacts().expect("original provider unchanged");
+    library
+        .verify_artifacts()
+        .expect("original provider unchanged");
     drop(library);
     evidence.finish();
 }
@@ -358,7 +380,9 @@ fn ordinary_public_session_opens_and_closes_its_real_resource() {
         context("ordinary_public_session_opens_and_closes_its_real_resource");
     let database = evidence.directory.join("ordinary.sqlite");
     fixture.create_database(&database);
-    let mut session = library.create_reconcile(41, 73, &database).expect("public create");
+    let mut session = library
+        .create_reconcile(41, 73, &database)
+        .expect("public create");
     for (role, call, request, acknowledgement) in [
         ("ordinary-open", Call::Open, 1, 2),
         ("ordinary-begin", Call::Begin, 4, 5),
@@ -376,14 +400,18 @@ fn ordinary_public_session_opens_and_closes_its_real_resource() {
     assert!(session.snapshot().is_err());
     evidence.record("ordinary-destroyed", true);
     drop(session);
-    library.verify_artifacts().expect("ordinary provider unchanged");
+    library
+        .verify_artifacts()
+        .expect("ordinary provider unchanged");
     drop(library);
     evidence.finish();
 }
 
 fn durable_call(evidence: &mut Evidence, session: &mut DurableSession, role: &str, call: Call) {
     let expected = session.expected(&session.snapshot().expect("actual durable snapshot"));
-    let effect = session.call(call, &expected).expect("actual durable public call");
+    let effect = session
+        .call(call, &expected)
+        .expect("actual durable public call");
     let (request, acknowledgement) = match call {
         Call::Begin => (4, 5),
         Call::Finalize => (14, 15),
@@ -398,18 +426,34 @@ fn durable_call(evidence: &mut Evidence, session: &mut DurableSession, role: &st
 fn durable_open(evidence: &mut Evidence, session: &mut DurableSession, role: &str) {
     let before = session.snapshot().expect("snapshot before dedicated open");
     let expected = session.expected(&before);
-    assert!(matches!(session.call(Call::Open, &expected), Err(BoundaryError::Rejected(_))));
-    assert_eq!(session.snapshot().expect("snapshot after refused generic open"), before);
-    let opened = session.open(&expected).expect("dedicated public durable open");
+    assert!(matches!(
+        session.call(Call::Open, &expected),
+        Err(BoundaryError::Rejected(_))
+    ));
+    assert_eq!(
+        session
+            .snapshot()
+            .expect("snapshot after refused generic open"),
+        before
+    );
+    let opened = session
+        .open(&expected)
+        .expect("dedicated public durable open");
     evidence.record("durable-open-profile", opened.profile);
     evidence.effect(role, &opened.effect, 0, 1, 2);
     let profile = opened.profile;
     assert_eq!((profile.version, profile.status), (1, 1));
-    assert_eq!(profile.open_flags, 0x0000_0002 | 0x0000_0040 | 0x0000_8000 | 0x0004_0000);
+    assert_eq!(
+        profile.open_flags,
+        0x0000_0002 | 0x0000_0040 | 0x0000_8000 | 0x0004_0000
+    );
     assert_eq!(profile.busy_timeout_ms, 5000);
     assert_eq!(profile.open_had_handle, 1);
     assert_eq!(profile.extended_codes_called, 1);
-    assert_eq!((profile.busy_timeout_called, profile.busy_timeout_rc), (1, 0));
+    assert_eq!(
+        (profile.busy_timeout_called, profile.busy_timeout_rc),
+        (1, 0)
+    );
     assert_eq!((profile.pragmas_called, profile.pragmas_rc), (1, 0));
     assert_eq!(profile.first_failure_stage, 0);
     assert_eq!(profile.configuration_calls_succeeded, 1);
@@ -443,7 +487,9 @@ fn durable_public_session_commits_and_reads_an_actual_registered_event() {
         Bind::Integer(1_700_000_000),
     ];
     let expected = writer.expected(&writer.snapshot().expect("before SQL10 prepare"));
-    let prepared = writer.prepare(Statement::InsertEvent, &bindings, &expected).expect("SQL10 prepare");
+    let prepared = writer
+        .prepare(Statement::InsertEvent, &bindings, &expected)
+        .expect("SQL10 prepare");
     let prepared_result = evidence.effect("insert-prepare", &prepared, 0, 7, 8);
     assert_eq!(prepared_result.data_status, 0);
     assert_eq!(prepared_result.bind_sqlite_rc, 0);
@@ -462,16 +508,32 @@ fn durable_public_session_commits_and_reads_an_actual_registered_event() {
     assert_eq!(inserted.observation.changes, 1);
     assert_eq!(inserted.observation.last_insert_rowid, 1);
     assert_eq!(writer.insert_observation(), Some(inserted.observation));
-    durable_call(&mut evidence, &mut writer, "insert-finalize", Call::Finalize);
+    durable_call(
+        &mut evidence,
+        &mut writer,
+        "insert-finalize",
+        Call::Finalize,
+    );
     let before = writer.snapshot().expect("before observed commit");
     let expected = writer.expected(&before);
-    assert!(matches!(writer.call(Call::Commit, &expected), Err(BoundaryError::Rejected(_))));
-    assert_eq!(writer.snapshot().expect("after refused generic commit"), before);
-    let committed = writer.commit(&expected).expect("one actual observed COMMIT");
+    assert!(matches!(
+        writer.call(Call::Commit, &expected),
+        Err(BoundaryError::Rejected(_))
+    ));
+    assert_eq!(
+        writer.snapshot().expect("after refused generic commit"),
+        before
+    );
+    let committed = writer
+        .commit(&expected)
+        .expect("one actual observed COMMIT");
     evidence.record("commit-disposition", committed.disposition);
     evidence.effect("commit", &committed.effect, 0, 17, 18);
     assert_eq!(committed.before_commit, before);
-    assert_eq!(committed.last_insert_observation, Some(inserted.observation));
+    assert_eq!(
+        committed.last_insert_observation,
+        Some(inserted.observation)
+    );
     assert_eq!(committed.disposition, CommitDisposition::Committed);
     assert!(!writer.commit_unresolved());
     durable_call(&mut evidence, &mut writer, "writer-close", Call::Close);
@@ -493,7 +555,9 @@ fn durable_public_session_commits_and_reads_an_actual_registered_event() {
         (Statement::EventHead, 9, "head"),
     ] {
         let expected = reader.expected(&reader.snapshot().expect("before read prepare"));
-        let prepared = reader.prepare(statement, &[Bind::Text(LEASE)], &expected).expect("read prepare");
+        let prepared = reader
+            .prepare(statement, &[Bind::Text(LEASE)], &expected)
+            .expect("read prepare");
         evidence.effect(&format!("{label}-prepare"), &prepared, 0, 7, 8);
         let expected = reader.expected(&reader.snapshot().expect("before actual ROW"));
         let mut observed = reader.step(&expected).expect("actual read ROW");
@@ -508,7 +572,10 @@ fn durable_public_session_commits_and_reads_an_actual_registered_event() {
             assert_eq!(row.integer(0).expect("actual MAX sequence"), 1);
         } else {
             assert_eq!(row.storage_type(0).expect("text storage"), 3);
-            assert_eq!(row.text_bytes(0).expect("actual head bytes"), EVENT_HASH.as_bytes());
+            assert_eq!(
+                row.text_bytes(0).expect("actual head bytes"),
+                EVENT_HASH.as_bytes()
+            );
         }
         rows.push(row);
         let expected = reader.expected(&reader.snapshot().expect("before actual DONE"));
@@ -516,22 +583,43 @@ fn durable_public_session_commits_and_reads_an_actual_registered_event() {
         evidence.effect(&format!("{label}-done"), &done.effect, 101, 10, 12);
         assert!(done.effect.row.is_none());
         assert_eq!(done.observation.status, 0);
-        durable_call(&mut evidence, &mut reader, &format!("{label}-finalize"), Call::Finalize);
+        durable_call(
+            &mut evidence,
+            &mut reader,
+            &format!("{label}-finalize"),
+            Call::Finalize,
+        );
     }
-    durable_call(&mut evidence, &mut reader, "reader-rollback", Call::Rollback);
+    durable_call(
+        &mut evidence,
+        &mut reader,
+        "reader-rollback",
+        Call::Rollback,
+    );
     durable_call(&mut evidence, &mut reader, "reader-close", Call::Close);
     let closed = reader.snapshot().expect("closed reader snapshot");
-    assert_eq!((closed.connection_slot_live, closed.statement_slot_live), (0, 0));
+    assert_eq!(
+        (closed.connection_slot_live, closed.statement_slot_live),
+        (0, 0)
+    );
     reader.destroy().expect("destroy closed reader");
     assert!(reader.snapshot().is_err());
     drop(reader);
-    library.verify_artifacts().expect("provider unchanged after actual SQL");
+    library
+        .verify_artifacts()
+        .expect("provider unchanged after actual SQL");
     drop(library);
     // Detached rows retain the exact namespace after every Session and Library
     // handle has gone; these calls still execute the original native getters.
     assert_eq!(rows[0].integer(0).expect("detached integer lifetime"), 1);
-    assert_eq!(rows[1].text_bytes(0).expect("detached text lifetime"), EVENT_HASH.as_bytes());
-    evidence.record("detached-rows-after-session-and-library-drop", (1, EVENT_HASH));
+    assert_eq!(
+        rows[1].text_bytes(0).expect("detached text lifetime"),
+        EVENT_HASH.as_bytes()
+    );
+    evidence.record(
+        "detached-rows-after-session-and-library-drop",
+        (1, EVENT_HASH),
+    );
     drop(rows);
     evidence.finish();
 }
