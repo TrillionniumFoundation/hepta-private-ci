@@ -72,3 +72,13 @@ HeptaRuntime 的发现/源码物化调用遇到传输 Internal error，未获得
 [COMPACT_RESULTS.json](results_v1/COMPACT_RESULTS.json) 是原 JSON 的只读抽取，保存全部十二项端点、成本和原件 SHA；[CTMC_UNIFORM_RECEIPT.json](results_v1/CTMC_UNIFORM_RECEIPT.json)、[LOCAL_DISPATCH_PREFLIGHT.json](results_v1/LOCAL_DISPATCH_PREFLIGHT.json) 保存实际终端/资源与本地路由。原 SCIENCE JSON 为 7788052 字节，SHA256 `8c9d3050ea4d25c97f7fdcb9ab42d7da7c540f177b9d3de62b56be461baa31fb`；原 ZIP 为 1387628 字节，SHA256 `46cc5d18830dbf1b43b7509c51310fc2266dfb7fea853acc654f9ddc66eae6e5`。本次小文本提交先固定实际结果与身份，完整原件紧接归档；没有重新运行科学程序。
 
 下一步可以研究保留时间相位/抵消的严格逆变换方法，以克服 coarse 绝对值积分的已证障碍。未经新的事前协议与审阅，不改本次 q、Ω、原门或重做该面板。
+
+## 归档恢复补充：完整大原件缺口仍开放
+
+小文本与原终端/资源收据已先固定在 `08607e61f4b07c5d8c5ab2b152d9368864fc30c5`。随后执行环境转为离线，10 个仅用于传输 ZIP 的分块读取均在创建进程前被 transport disconnect 拒绝，没有读出分块。环境恢复后，对原两路径的一次只读存在性检查返回 false：完整 7788052 字节 SCIENCE JSON 和 1387628 字节 ZIP 已不在原 /tmp。原科学运行的创建、完成、归档大小和 SHA 仍由已保存终态收据绑定；这不等于目前持有两个大原件的字节。
+
+全部可恢复小原件现保存在 [results_v1/raw](results_v1/raw)，包括进度、started 记录、原包装、资源与源码清单；原执行器终端响应另保存为 [EXECUTOR_TERMINAL.json](results_v1/EXECUTOR_TERMINAL.json)。[ARCHIVE_RECOVERY_STATUS.json](results_v1/ARCHIVE_RECOVERY_STATUS.json) 明确列出未恢复原件、传输失败与恢复后路径检查。没有重新运行科学、重建节点数组或用新文件冒充原件。
+
+另以 [verify_saved_compact.js](results_v1/verify_saved_compact.js) 在 functions.exec 的 V8 中对已保存小原件执行一次独立 BigInt 有理算术复核，14 项全部通过，实际约 2 毫秒，0 新科学求值。输入与结果分别为 [SAVED_COMPACT_INPUTS.json](results_v1/SAVED_COMPACT_INPUTS.json)、[SAVED_COMPACT_REVIEW.json](results_v1/SAVED_COMPACT_REVIEW.json)。检查涵盖十二个原门的精确十进制比较、阶段记录与最终数值一致、1252/2504/581 调用账本、唯一执行与源/资源身份；最紧 fine 门余量约 1.22453222528×10⁻⁵，最小 coarse majorant 超门约 4.49680286310×10⁻⁵。
+
+该只读审阅不重新计算区间节点，也不能替代缺失的完整 1252 个面板轨迹归档。**六个 fine 科学门的原始终态与完整可重审归档是两个不同事项：前者已记录，后者仍因大原件缺失未闭合。** 如后续能从已授权耐久副本恢复，将只接受原 SHA 完全匹配的字节；任何另行授权执行都必须保留新身份和新成本，不能替换本次历史。
