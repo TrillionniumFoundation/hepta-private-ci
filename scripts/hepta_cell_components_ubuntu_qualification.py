@@ -132,13 +132,14 @@ def named_cases(output, record, binary, expected):
         summaries = [i for i, line in enumerate(lines) if re.match(r"\s*Summary\b", line)]
         if len(runs) != 1 or len(starts) != 1 or len(summaries) != 1 or not runs[0] < starts[0] < summaries[0]:
             raise ValueError("one complete fixed-count local nextest run is required")
+        count_noun = "test" if len(expected) == 1 else "tests"
         if (re.fullmatch(r"\s*Nextest run ID [0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12} with nextest profile: local", lines[runs[0]]) is None
-                or re.fullmatch(rf"\s*Starting {len(expected)} tests across 1 binary(?: \(\d+ tests? skipped\))?", lines[starts[0]]) is None):
+                or re.fullmatch(rf"\s*Starting {len(expected)} {count_noun} across 1 binary(?: \(\d+ tests? skipped\))?", lines[starts[0]]) is None):
             raise ValueError("local profile, count or single binary differs")
         seconds = r"\d+(?:\.\d+)?"
         duration = rf"\[\s*{seconds}s\]"
         summary = re.fullmatch(
-            rf"\s*Summary {duration} {len(expected)} tests run: {len(expected)} passed"
+            rf"\s*Summary {duration} {len(expected)} {count_noun} run: {len(expected)} passed"
             r"(?: \(([1-9]\d*) slow\))?, \d+ skipped",
             lines[summaries[0]],
         )
