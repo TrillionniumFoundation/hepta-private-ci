@@ -20,6 +20,7 @@ use crate::AgentdState;
 use crate::IntuitionPolicyLearningSink;
 use crate::PublishedHcsnLatticeModelV1;
 use crate::PublishedHcsnPenPhaseModelV1;
+use crate::PublishedHcsnThreeStepModelV1;
 use crate::PublishedSharedTerminalModelV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
@@ -31,6 +32,8 @@ mod lattice;
 mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]
 mod protocol;
+#[path = "shared_terminal_stopping_runtime.rs"]
+mod stopping;
 use protocol::Command;
 pub use protocol::SharedTerminalRuntimeErrorV1;
 pub use protocol::SharedTerminalRuntimeHandleV1;
@@ -165,6 +168,7 @@ enum ResidentValue {
     Terminal(Box<PublishedSharedTerminalModelV1>),
     PenPhase(Box<PublishedHcsnPenPhaseModelV1>),
     Lattice(Box<PublishedHcsnLatticeModelV1>),
+    ThreeStep(Box<PublishedHcsnThreeStepModelV1>),
 }
 
 impl SharedTerminalRuntimeOwnerV1 {
@@ -252,7 +256,9 @@ impl SharedTerminalRuntimeOwnerV1 {
                             | SharedTerminalRuntimeReplyV1::Loaded(_)
                             | SharedTerminalRuntimeReplyV1::Prediction(_)
                             | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_)
-                            | SharedTerminalRuntimeReplyV1::LatticePrediction(_) => None,
+                            | SharedTerminalRuntimeReplyV1::LatticePrediction(_)
+                            | SharedTerminalRuntimeReplyV1::ThreeStepPrediction(_)
+                            | SharedTerminalRuntimeReplyV1::StoppingComparison(_) => None,
                         };
                         Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
                             recovery: recovery.map(Box::new),
@@ -578,6 +584,19 @@ impl SharedTerminalRuntimeOwnerV1 {
                 self.predict_pen_phase(&model, &points, state, cancellation)
                     .await?
             }
+            Request::LoadThreeStep {
+                manifest,
+                snapshot,
+                payload,
+            } => self.load_three_step(*manifest, snapshot, payload, state, cancellation)?,
+            Request::PredictThreeStep {
+                model,
+                clocked_state,
+            } => self.predict_three_step(&model, clocked_state, state, cancellation)?,
+            Request::CompareStopping {
+                candidate,
+                baseline,
+            } => self.compare_stopping(&candidate, &baseline, state, cancellation)?,
             Request::LoadLattice {
                 manifest,
                 snapshot,

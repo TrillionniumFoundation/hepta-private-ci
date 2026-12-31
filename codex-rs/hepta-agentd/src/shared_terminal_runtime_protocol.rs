@@ -34,6 +34,9 @@ use crate::HcsnLatticeModelErrorV1;
 use crate::HcsnLatticeModelPredictionV1;
 use crate::HcsnPenModelErrorV1;
 use crate::HcsnPenModelPredictionV1;
+use crate::HcsnStoppingComparisonV1;
+use crate::HcsnThreeStepModelErrorV1;
+use crate::HcsnThreeStepModelPredictionV1;
 use crate::PublishedSharedTerminalCandidateV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
@@ -42,6 +45,20 @@ use crate::SignedDecisionReplayBindingV1;
 /// Native typed values, not a public wire protocol. Signatures and open files
 /// must be supplied by the already authorized owner composition.
 pub enum SharedTerminalRuntimeRequestV1 {
+    LoadThreeStep {
+        manifest: Box<LearningArtifactManifestV2>,
+        snapshot: File,
+        payload: File,
+    },
+    PredictThreeStep {
+        model: SharedTerminalRuntimeModelV1,
+        clocked_state: u8,
+    },
+    /// Exact supplied-law comparison; not evaluation, selection or adoption.
+    CompareStopping {
+        candidate: SharedTerminalRuntimeModelV1,
+        baseline: SharedTerminalRuntimeModelV1,
+    },
     /// Exact DatasetIndependent parameters; publication must already exist.
     LoadLattice {
         manifest: Box<LearningArtifactManifestV2>,
@@ -156,6 +173,8 @@ pub enum SharedTerminalRuntimeReplyV1 {
     Prediction(TabularOperatorPredictionV1),
     PenPhasePrediction(HcsnPenModelPredictionV1),
     LatticePrediction(HcsnLatticeModelPredictionV1),
+    ThreeStepPrediction(HcsnThreeStepModelPredictionV1),
+    StoppingComparison(Box<HcsnStoppingComparisonV1>),
 }
 
 /// A ledger commit whose independent witness failed is distinct from a complete
@@ -199,6 +218,8 @@ pub enum SharedTerminalRuntimeErrorV1 {
     PenPhase(#[from] HcsnPenModelErrorV1),
     #[error("terminal HCSN lattice model: {0}")]
     Lattice(#[from] HcsnLatticeModelErrorV1),
+    #[error("terminal HCSN three-step model: {0}")]
+    ThreeStep(#[from] HcsnThreeStepModelErrorV1),
     #[error("agentd admission changed after terminal operation")]
     AdmissionChanged {
         recovery: Option<Box<SharedTerminalRuntimeRecoveryV1>>,
@@ -232,7 +253,7 @@ impl SharedTerminalRuntimeErrorV1 {
             | Self::Ledger(_)
             | Self::Parameter(_)
             | Self::ArtifactOwner(_) => None,
-            Self::PenPhase(_) | Self::Lattice(_) => None,
+            Self::PenPhase(_) | Self::Lattice(_) | Self::ThreeStep(_) => None,
         }
     }
 }
@@ -296,7 +317,8 @@ impl SharedTerminalRuntimeHandleV1 {
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding("Pen manifest bounds"));
         }
-        if let SharedTerminalRuntimeRequestV1::LoadLattice { manifest, .. } = &request
+        if let SharedTerminalRuntimeRequestV1::LoadLattice { manifest, .. }
+        | SharedTerminalRuntimeRequestV1::LoadThreeStep { manifest, .. } = &request
             && (!manifest.source_dataset_digests.is_empty()
                 || !(1..=1024).contains(&manifest.lineage_digests.len())
                 || manifest.predecessor_ids.len() > 1
