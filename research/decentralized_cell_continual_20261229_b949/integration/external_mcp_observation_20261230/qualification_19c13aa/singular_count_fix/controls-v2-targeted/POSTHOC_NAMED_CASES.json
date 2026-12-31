@@ -1,0 +1,168 @@
+{
+  "fix_fmt_started_in_original_job": false,
+  "original_case_rejection": {
+    "passed": false,
+    "reason": "local profile, count or single binary differs"
+  },
+  "original_result_modified": false,
+  "original_workflow_status": "failure",
+  "run_attempt": 1,
+  "run_id": "52915063172",
+  "rust_tests_in_original_commands": 27,
+  "rust_tests_rerun": 0,
+  "same_source_cli": {
+    "binary": {
+      "bytes": 563576608,
+      "device": 66305,
+      "inode": 5002250,
+      "mtime_ns": 1798699932365819499,
+      "path": "/home/runner/work/_temp/hepta-external-agentd-target/debug/codex",
+      "sha256": "62c48a3c185ba39d6dff0803f3f879c5bb86470be264b02217252fa50dd8a974"
+    },
+    "cargo_lock": {
+      "bytes": 419848,
+      "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd"
+    },
+    "source": {
+      "commit": "19c13aa380ad337943be7a5924effd766420032a",
+      "dirty": false,
+      "parents": [
+        "6b2307479b6213e1b64a1da1e2cd11a25d4557c6"
+      ],
+      "tree": "9f3329fbd0198e4968abe551876d750880ed8b89"
+    },
+    "status": "admitted"
+  },
+  "schema": "hepta.nextest-singular-count-posthoc.v1",
+  "source_sha": "19c13aa380ad337943be7a5924effd766420032a",
+  "stages": {
+    "03-external-owner": {
+      "expected": [
+        "actual_external_mcp_trains_one_row_through_separate_q24_and_dual_cell_owners",
+        "actual_external_zero_calls_refuse_a_training_observation",
+        "actual_external_multiple_calls_refuse_subset_selection",
+        "actual_external_failed_call_refuses_a_successful_label"
+      ],
+      "expected_binary": "codex-hepta-agentd::external_mcp_cell",
+      "log_bytes": 67543,
+      "log_file": "03-external-owner.json.8ca5d3829503416dbbf14d2ec08ee7bb.log",
+      "log_sha256": "95f0e2ca43fc45e55fc853828d87fa5b8fb14080464ccc2107baee75d7714ad2",
+      "observed": [
+        "actual_external_failed_call_refuses_a_successful_label",
+        "actual_external_mcp_trains_one_row_through_separate_q24_and_dual_cell_owners",
+        "actual_external_multiple_calls_refuse_subset_selection",
+        "actual_external_zero_calls_refuse_a_training_observation"
+      ],
+      "passed": true,
+      "run": " Nextest run ID 5177c208-e170-473b-95c6-4f86d727021e with nextest profile: local",
+      "slow_cases": [],
+      "slow_count": 0,
+      "slow_progress_events": 0,
+      "summary": "     Summary [  21.391s] 4 tests run: 4 passed, 0 skipped"
+    },
+    "04-native-regression": {
+      "expected": [
+        "owner_tests::actual_payloads_bind_the_complete_current_bundle_and_head",
+        "owner_tests::incomplete_shapes_roles_and_changed_numeric_payloads_do_not_alias",
+        "owner_tests::swapped_actual_payloads_and_unselected_claims_are_rejected",
+        "owner_tests::replaced_disk_tensor_never_replaces_the_pinned_numbers",
+        "owner_tests::either_selection_expiry_closes_both_loaded_components",
+        "owner_tests::every_retained_component_rejects_expiry_after_real_current_readback",
+        "owner_tests::either_selector_rotation_requires_actual_new_trust_and_cold_load",
+        "owner_tests::either_weight_or_head_dataset_withdrawal_closes_the_loaded_pair",
+        "owner_tests::every_full_component_manifest_is_required_again_at_current_use",
+        "owner_tests::an_actual_new_head_needs_new_current_selection_binding_and_generation",
+        "physical_tests::actual_selected_tensors_execute_for_original_native_request_under_real_owners",
+        "adoption_tests::published_head_adopts_same_owners_and_next_original_request_consumes_new_generation",
+        "adoption_tests::adopted_native_use_rechecks_training_source_and_actual_withdrawal_owner",
+        "adoption_tests::adopted_native_use_rechecks_next_source_and_actual_withdrawal_owner",
+        "mcp_training_tests::model_only_single_mcp_proposal_rejects_without_entering_selected_encoder",
+        "mcp_training_tests::model_only_zero_mcp_proposals_reject_without_entering_selected_encoder",
+        "mcp_training_tests::model_only_multiple_mcp_proposals_reject_without_entering_selected_encoder",
+        "mcp_training_tests::model_only_failed_service_arguments_reject_before_any_tool_or_encoder"
+      ],
+      "expected_binary": "codex-hepta-agentd::native_q24_encoder",
+      "log_bytes": 45993,
+      "log_file": "04-native-regression.json.12c9bf7157bb40669e91236b131681a3.log",
+      "log_sha256": "08a1b5bdd46cf0fcde4b612c7940f4cf703881a0a3a155805ba00053f143d6f9",
+      "observed": [
+        "adoption_tests::adopted_native_use_rechecks_next_source_and_actual_withdrawal_owner",
+        "adoption_tests::adopted_native_use_rechecks_training_source_and_actual_withdrawal_owner",
+        "adoption_tests::published_head_adopts_same_owners_and_next_original_request_consumes_new_generation",
+        "mcp_training_tests::model_only_failed_service_arguments_reject_before_any_tool_or_encoder",
+        "mcp_training_tests::model_only_multiple_mcp_proposals_reject_without_entering_selected_encoder",
+        "mcp_training_tests::model_only_single_mcp_proposal_rejects_without_entering_selected_encoder",
+        "mcp_training_tests::model_only_zero_mcp_proposals_reject_without_entering_selected_encoder",
+        "owner_tests::actual_payloads_bind_the_complete_current_bundle_and_head",
+        "owner_tests::an_actual_new_head_needs_new_current_selection_binding_and_generation",
+        "owner_tests::either_selection_expiry_closes_both_loaded_components",
+        "owner_tests::either_selector_rotation_requires_actual_new_trust_and_cold_load",
+        "owner_tests::either_weight_or_head_dataset_withdrawal_closes_the_loaded_pair",
+        "owner_tests::every_full_component_manifest_is_required_again_at_current_use",
+        "owner_tests::every_retained_component_rejects_expiry_after_real_current_readback",
+        "owner_tests::incomplete_shapes_roles_and_changed_numeric_payloads_do_not_alias",
+        "owner_tests::replaced_disk_tensor_never_replaces_the_pinned_numbers",
+        "owner_tests::swapped_actual_payloads_and_unselected_claims_are_rejected",
+        "physical_tests::actual_selected_tensors_execute_for_original_native_request_under_real_owners"
+      ],
+      "passed": true,
+      "run": " Nextest run ID 4c0a76fb-f729-4181-8c6e-e9a4c8d39b67 with nextest profile: local",
+      "slow_cases": [],
+      "slow_count": 0,
+      "slow_progress_events": 0,
+      "summary": "     Summary [ 168.002s] 18 tests run: 18 passed, 0 skipped"
+    },
+    "05-external-adoption": {
+      "expected": [
+        "actual_external_adoption_changes_second_original_request_and_preserves_history",
+        "actual_external_adopted_use_refuses_training_source_revocation",
+        "actual_external_adopted_use_refuses_next_source_revocation",
+        "actual_external_next_source_for_other_scope_cannot_use_adopted_head"
+      ],
+      "expected_binary": "codex-hepta-agentd::external_mcp_cell_adoption",
+      "log_bytes": 43908,
+      "log_file": "05-external-adoption.json.8f279d0dbe464d6da4b07a2297152361.log",
+      "log_sha256": "768b56805f1a89967c0d6fdc432a00ea68d582a1c02bc439815c2106b398f6a6",
+      "observed": [
+        "actual_external_adopted_use_refuses_next_source_revocation",
+        "actual_external_adopted_use_refuses_training_source_revocation",
+        "actual_external_adoption_changes_second_original_request_and_preserves_history",
+        "actual_external_next_source_for_other_scope_cannot_use_adopted_head"
+      ],
+      "passed": true,
+      "run": " Nextest run ID 13611a77-89c1-4e22-93f3-2c2e1a869553 with nextest profile: local",
+      "slow_cases": [],
+      "slow_count": 0,
+      "slow_progress_events": 0,
+      "summary": "     Summary [ 112.867s] 4 tests run: 4 passed, 0 skipped"
+    },
+    "06-native-model-only": {
+      "expected": [
+        "actual_model_only_native_capture_replays_empty_mcp_and_refuses_cancelled_use"
+      ],
+      "expected_binary": "codex-hepta-agentd::native_public_mcp_projection",
+      "log_bytes": 44006,
+      "log_file": "06-native-model-only.json.d6747c6c96124b79a9e8eae435c6672a.log",
+      "log_sha256": "8b194f494ade91f8d1c14e0a43084401dcb2a3a60951e1e290401d1f136b4827",
+      "observed": [
+        "actual_model_only_native_capture_replays_empty_mcp_and_refuses_cancelled_use"
+      ],
+      "passed": true,
+      "run": " Nextest run ID 1aa8a229-4ee1-4bd4-a7e1-d188f46f4178 with nextest profile: local",
+      "slow_cases": [],
+      "slow_count": 0,
+      "slow_progress_events": 0,
+      "summary": "     Summary [   2.769s] 1 test run: 1 passed, 0 skipped"
+    }
+  },
+  "unchanged_locks": {
+    "MODULE.bazel.lock": {
+      "bytes": 1750757,
+      "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+    },
+    "codex-rs/Cargo.lock": {
+      "bytes": 419848,
+      "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd"
+    }
+  }
+}
