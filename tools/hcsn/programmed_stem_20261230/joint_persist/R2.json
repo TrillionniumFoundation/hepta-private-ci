@@ -1,0 +1,1012 @@
+{
+  "ref": "d95fb6cbf7faed5cd97f593ed7d80dfc4d918e54",
+  "path": "tools/hcsn/task_edit_20261230_r2/results/ARCHIVE_REVIEW.json",
+  "blob": "9e52481a2972b5f4b84930b4ec0fda6ac630901f",
+  "archive_sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9",
+  "previous_calibration": {
+    "hcsn": {
+      "selected": "prior",
+      "status": "no_candidate_met_calibration_budget",
+      "candidates": {
+        "p0": {
+          "accuracy_changes": {
+            "static": 0.21875,
+            "markov": -0.265625,
+            "forced": -0.84375
+          },
+          "eligible": false
+        },
+        "p1": {
+          "accuracy_changes": {
+            "static": 0.21875,
+            "markov": -0.09375,
+            "forced": -0.234375
+          },
+          "eligible": false
+        },
+        "p16": {
+          "accuracy_changes": {
+            "static": 0.046875,
+            "markov": 0,
+            "forced": -0.03125
+          },
+          "eligible": false
+        },
+        "p256": {
+          "accuracy_changes": {
+            "static": 0,
+            "markov": 0,
+            "forced": 0
+          },
+          "eligible": false
+        }
+      },
+      "selected_field_sha256": "2fe03c78067baa0cad17a2e04c70f11048d76820e5a74a1547f1e80d89e3cc42",
+      "fixed_order": "descending static gain; descending worst protected change; descending alpha",
+      "heldout_used_for_selection": false
+    },
+    "ewma": {
+      "selected": "prior",
+      "status": "no_candidate_met_calibration_budget",
+      "candidates": {
+        "p0": {
+          "accuracy_changes": {
+            "static": 0.21875,
+            "markov": -0.28125,
+            "forced": -0.921875
+          },
+          "eligible": false
+        },
+        "p1": {
+          "accuracy_changes": {
+            "static": 0.21875,
+            "markov": -0.09375,
+            "forced": -0.21875
+          },
+          "eligible": false
+        },
+        "p16": {
+          "accuracy_changes": {
+            "static": 0.046875,
+            "markov": 0,
+            "forced": -0.03125
+          },
+          "eligible": false
+        },
+        "p256": {
+          "accuracy_changes": {
+            "static": 0,
+            "markov": 0,
+            "forced": 0
+          },
+          "eligible": false
+        }
+      },
+      "selected_field_sha256": "e0534984d9b49450af09f2ad12686cd43b2683b0cf7336886c02e9eebb24f096",
+      "fixed_order": "descending static gain; descending worst protected change; descending alpha",
+      "heldout_used_for_selection": false
+    }
+  },
+  "previous_heldout": {
+    "static_iid": {
+      "clock_gate": [
+        244,
+        0,
+        64
+      ],
+      "ewma_erase_both": [
+        128,
+        89,
+        39
+      ],
+      "ewma_erase_fast": [
+        128,
+        89,
+        39
+      ],
+      "ewma_erase_slow": [
+        178,
+        0,
+        0
+      ],
+      "ewma_fast": [
+        178,
+        0,
+        0
+      ],
+      "ewma_p0": [
+        256,
+        0,
+        78
+      ],
+      "ewma_p1": [
+        244,
+        0,
+        66
+      ],
+      "ewma_p16": [
+        196,
+        0,
+        18
+      ],
+      "ewma_p256": [
+        182,
+        0,
+        4
+      ],
+      "ewma_prior": [
+        178,
+        0,
+        0
+      ],
+      "ewma_selected": [
+        178,
+        0,
+        0
+      ],
+      "ewma_slow": [
+        254,
+        0,
+        76
+      ],
+      "hcsn_equal": [
+        222,
+        0,
+        42
+      ],
+      "hcsn_erase_both": [
+        128,
+        90,
+        38
+      ],
+      "hcsn_erase_fast": [
+        128,
+        90,
+        38
+      ],
+      "hcsn_erase_slow": [
+        180,
+        0,
+        0
+      ],
+      "hcsn_fast": [
+        180,
+        0,
+        0
+      ],
+      "hcsn_p0": [
+        256,
+        0,
+        76
+      ],
+      "hcsn_p1": [
+        242,
+        0,
+        62
+      ],
+      "hcsn_p16": [
+        196,
+        0,
+        16
+      ],
+      "hcsn_p256": [
+        182,
+        0,
+        2
+      ],
+      "hcsn_prior": [
+        180,
+        0,
+        0
+      ],
+      "hcsn_selected": [
+        180,
+        0,
+        0
+      ],
+      "hcsn_slow": [
+        254,
+        0,
+        74
+      ],
+      "known_process_bayes": [
+        256,
+        0,
+        76
+      ],
+      "last": [
+        172,
+        22,
+        14
+      ],
+      "majority": [
+        256,
+        0,
+        76
+      ],
+      "uniform": [
+        128,
+        90,
+        38
+      ],
+      "unknown_bayes": [
+        232,
+        2,
+        54
+      ]
+    },
+    "markov_iid": {
+      "clock_gate": [
+        200,
+        8,
+        6
+      ],
+      "ewma_erase_both": [
+        128,
+        99,
+        29
+      ],
+      "ewma_erase_fast": [
+        128,
+        99,
+        29
+      ],
+      "ewma_erase_slow": [
+        198,
+        0,
+        0
+      ],
+      "ewma_fast": [
+        198,
+        0,
+        0
+      ],
+      "ewma_p0": [
+        158,
+        58,
+        18
+      ],
+      "ewma_p1": [
+        202,
+        14,
+        18
+      ],
+      "ewma_p16": [
+        196,
+        8,
+        6
+      ],
+      "ewma_p256": [
+        198,
+        0,
+        0
+      ],
+      "ewma_prior": [
+        198,
+        0,
+        0
+      ],
+      "ewma_selected": [
+        198,
+        0,
+        0
+      ],
+      "ewma_slow": [
+        186,
+        30,
+        18
+      ],
+      "hcsn_equal": [
+        200,
+        16,
+        14
+      ],
+      "hcsn_erase_both": [
+        128,
+        101,
+        27
+      ],
+      "hcsn_erase_fast": [
+        128,
+        101,
+        27
+      ],
+      "hcsn_erase_slow": [
+        202,
+        0,
+        0
+      ],
+      "hcsn_fast": [
+        202,
+        0,
+        0
+      ],
+      "hcsn_p0": [
+        160,
+        62,
+        20
+      ],
+      "hcsn_p1": [
+        202,
+        20,
+        20
+      ],
+      "hcsn_p16": [
+        200,
+        12,
+        10
+      ],
+      "hcsn_p256": [
+        202,
+        0,
+        0
+      ],
+      "hcsn_prior": [
+        202,
+        0,
+        0
+      ],
+      "hcsn_selected": [
+        202,
+        0,
+        0
+      ],
+      "hcsn_slow": [
+        188,
+        34,
+        20
+      ],
+      "known_process_bayes": [
+        200,
+        6,
+        4
+      ],
+      "last": [
+        212,
+        18,
+        28
+      ],
+      "majority": [
+        160,
+        67,
+        25
+      ],
+      "uniform": [
+        128,
+        101,
+        27
+      ],
+      "unknown_bayes": [
+        200,
+        16,
+        14
+      ]
+    },
+    "forced_iid": {
+      "clock_gate": [
+        238,
+        2,
+        0
+      ],
+      "ewma_erase_both": [
+        128,
+        121,
+        7
+      ],
+      "ewma_erase_fast": [
+        128,
+        121,
+        7
+      ],
+      "ewma_erase_slow": [
+        242,
+        0,
+        0
+      ],
+      "ewma_fast": [
+        242,
+        0,
+        0
+      ],
+      "ewma_p0": [
+        36,
+        208,
+        2
+      ],
+      "ewma_p1": [
+        210,
+        34,
+        2
+      ],
+      "ewma_p16": [
+        236,
+        6,
+        0
+      ],
+      "ewma_p256": [
+        242,
+        0,
+        0
+      ],
+      "ewma_prior": [
+        242,
+        0,
+        0
+      ],
+      "ewma_selected": [
+        242,
+        0,
+        0
+      ],
+      "ewma_slow": [
+        144,
+        100,
+        2
+      ],
+      "hcsn_equal": [
+        230,
+        10,
+        0
+      ],
+      "hcsn_erase_both": [
+        128,
+        120,
+        8
+      ],
+      "hcsn_erase_fast": [
+        128,
+        120,
+        8
+      ],
+      "hcsn_erase_slow": [
+        240,
+        0,
+        0
+      ],
+      "hcsn_fast": [
+        240,
+        0,
+        0
+      ],
+      "hcsn_p0": [
+        50,
+        192,
+        2
+      ],
+      "hcsn_p1": [
+        212,
+        30,
+        2
+      ],
+      "hcsn_p16": [
+        236,
+        4,
+        0
+      ],
+      "hcsn_p256": [
+        240,
+        0,
+        0
+      ],
+      "hcsn_prior": [
+        240,
+        0,
+        0
+      ],
+      "hcsn_selected": [
+        240,
+        0,
+        0
+      ],
+      "hcsn_slow": [
+        152,
+        90,
+        2
+      ],
+      "known_process_bayes": [
+        256,
+        0,
+        16
+      ],
+      "last": [
+        214,
+        28,
+        2
+      ],
+      "majority": [
+        0,
+        240,
+        0
+      ],
+      "uniform": [
+        128,
+        120,
+        8
+      ],
+      "unknown_bayes": [
+        238,
+        2,
+        0
+      ]
+    },
+    "static_long_shift": {
+      "clock_gate": [
+        234,
+        4,
+        56
+      ],
+      "ewma_erase_both": [
+        128,
+        92,
+        36
+      ],
+      "ewma_erase_fast": [
+        128,
+        92,
+        36
+      ],
+      "ewma_erase_slow": [
+        184,
+        0,
+        0
+      ],
+      "ewma_fast": [
+        184,
+        0,
+        0
+      ],
+      "ewma_p0": [
+        234,
+        12,
+        62
+      ],
+      "ewma_p1": [
+        224,
+        4,
+        44
+      ],
+      "ewma_p16": [
+        196,
+        0,
+        12
+      ],
+      "ewma_p256": [
+        186,
+        0,
+        2
+      ],
+      "ewma_prior": [
+        184,
+        0,
+        0
+      ],
+      "ewma_selected": [
+        184,
+        0,
+        0
+      ],
+      "ewma_slow": [
+        234,
+        4,
+        54
+      ],
+      "hcsn_equal": [
+        212,
+        0,
+        30
+      ],
+      "hcsn_erase_both": [
+        128,
+        91,
+        37
+      ],
+      "hcsn_erase_fast": [
+        128,
+        91,
+        37
+      ],
+      "hcsn_erase_slow": [
+        182,
+        0,
+        0
+      ],
+      "hcsn_fast": [
+        182,
+        0,
+        0
+      ],
+      "hcsn_p0": [
+        234,
+        12,
+        64
+      ],
+      "hcsn_p1": [
+        224,
+        4,
+        46
+      ],
+      "hcsn_p16": [
+        188,
+        2,
+        8
+      ],
+      "hcsn_p256": [
+        180,
+        2,
+        0
+      ],
+      "hcsn_prior": [
+        182,
+        0,
+        0
+      ],
+      "hcsn_selected": [
+        182,
+        0,
+        0
+      ],
+      "hcsn_slow": [
+        234,
+        4,
+        56
+      ],
+      "known_process_bayes": [
+        253,
+        3,
+        74
+      ],
+      "last": [
+        154,
+        36,
+        8
+      ],
+      "majority": [
+        253,
+        3,
+        74
+      ],
+      "uniform": [
+        128,
+        91,
+        37
+      ],
+      "unknown_bayes": [
+        228,
+        0,
+        46
+      ]
+    },
+    "markov_high_hazard": {
+      "clock_gate": [
+        188,
+        16,
+        22
+      ],
+      "ewma_erase_both": [
+        128,
+        92,
+        36
+      ],
+      "ewma_erase_fast": [
+        128,
+        92,
+        36
+      ],
+      "ewma_erase_slow": [
+        184,
+        0,
+        0
+      ],
+      "ewma_fast": [
+        184,
+        0,
+        0
+      ],
+      "ewma_p0": [
+        146,
+        70,
+        32
+      ],
+      "ewma_p1": [
+        178,
+        32,
+        26
+      ],
+      "ewma_p16": [
+        184,
+        8,
+        8
+      ],
+      "ewma_p256": [
+        182,
+        2,
+        0
+      ],
+      "ewma_prior": [
+        184,
+        0,
+        0
+      ],
+      "ewma_selected": [
+        184,
+        0,
+        0
+      ],
+      "ewma_slow": [
+        162,
+        54,
+        32
+      ],
+      "hcsn_equal": [
+        184,
+        12,
+        14
+      ],
+      "hcsn_erase_both": [
+        128,
+        91,
+        37
+      ],
+      "hcsn_erase_fast": [
+        128,
+        91,
+        37
+      ],
+      "hcsn_erase_slow": [
+        182,
+        0,
+        0
+      ],
+      "hcsn_fast": [
+        182,
+        0,
+        0
+      ],
+      "hcsn_p0": [
+        142,
+        72,
+        32
+      ],
+      "hcsn_p1": [
+        176,
+        32,
+        26
+      ],
+      "hcsn_p16": [
+        182,
+        8,
+        8
+      ],
+      "hcsn_p256": [
+        182,
+        0,
+        0
+      ],
+      "hcsn_prior": [
+        182,
+        0,
+        0
+      ],
+      "hcsn_selected": [
+        182,
+        0,
+        0
+      ],
+      "hcsn_slow": [
+        164,
+        50,
+        32
+      ],
+      "known_process_bayes": [
+        200,
+        12,
+        30
+      ],
+      "last": [
+        200,
+        12,
+        30
+      ],
+      "majority": [
+        147,
+        66,
+        31
+      ],
+      "uniform": [
+        128,
+        91,
+        37
+      ],
+      "unknown_bayes": [
+        194,
+        16,
+        28
+      ]
+    },
+    "double_switch": {
+      "clock_gate": [
+        222,
+        8,
+        0
+      ],
+      "ewma_erase_both": [
+        128,
+        115,
+        13
+      ],
+      "ewma_erase_fast": [
+        128,
+        115,
+        13
+      ],
+      "ewma_erase_slow": [
+        230,
+        0,
+        0
+      ],
+      "ewma_fast": [
+        230,
+        0,
+        0
+      ],
+      "ewma_p0": [
+        62,
+        174,
+        6
+      ],
+      "ewma_p1": [
+        202,
+        34,
+        6
+      ],
+      "ewma_p16": [
+        228,
+        2,
+        0
+      ],
+      "ewma_p256": [
+        230,
+        0,
+        0
+      ],
+      "ewma_prior": [
+        230,
+        0,
+        0
+      ],
+      "ewma_selected": [
+        230,
+        0,
+        0
+      ],
+      "ewma_slow": [
+        162,
+        74,
+        6
+      ],
+      "hcsn_equal": [
+        218,
+        14,
+        2
+      ],
+      "hcsn_erase_both": [
+        128,
+        115,
+        13
+      ],
+      "hcsn_erase_fast": [
+        128,
+        115,
+        13
+      ],
+      "hcsn_erase_slow": [
+        230,
+        0,
+        0
+      ],
+      "hcsn_fast": [
+        230,
+        0,
+        0
+      ],
+      "hcsn_p0": [
+        74,
+        162,
+        6
+      ],
+      "hcsn_p1": [
+        204,
+        32,
+        6
+      ],
+      "hcsn_p16": [
+        228,
+        2,
+        0
+      ],
+      "hcsn_p256": [
+        230,
+        0,
+        0
+      ],
+      "hcsn_prior": [
+        230,
+        0,
+        0
+      ],
+      "hcsn_selected": [
+        230,
+        0,
+        0
+      ],
+      "hcsn_slow": [
+        164,
+        72,
+        6
+      ],
+      "known_process_bayes": [
+        256,
+        0,
+        26
+      ],
+      "last": [
+        200,
+        32,
+        2
+      ],
+      "majority": [
+        126,
+        111,
+        7
+      ],
+      "uniform": [
+        128,
+        115,
+        13
+      ],
+      "unknown_bayes": [
+        242,
+        2,
+        14
+      ]
+    }
+  },
+  "admission": {
+    "hcsn": {
+      "calibrated_edit_selected": false,
+      "heldout_accuracy_changes": {
+        "static_iid": 0,
+        "markov_iid": 0,
+        "forced_iid": 0,
+        "static_long_shift": 0,
+        "markov_high_hazard": 0,
+        "double_switch": 0
+      },
+      "iid_edit_gain_pass": false,
+      "iid_protected_budget_pass": true,
+      "independent_family_edit_gain_pass": false,
+      "independent_family_protected_budget_pass": true,
+      "deployment_adopted": false,
+      "statistical_population_noninferiority_claimed": false,
+      "finite_panel_task_budget_pass": false
+    },
+    "ewma": {
+      "calibrated_edit_selected": false,
+      "heldout_accuracy_changes": {
+        "static_iid": 0,
+        "markov_iid": 0,
+        "forced_iid": 0,
+        "static_long_shift": 0,
+        "markov_high_hazard": 0,
+        "double_switch": 0
+      },
+      "iid_edit_gain_pass": false,
+      "iid_protected_budget_pass": true,
+      "independent_family_edit_gain_pass": false,
+      "independent_family_protected_budget_pass": true,
+      "deployment_adopted": false,
+      "statistical_population_noninferiority_claimed": false,
+      "finite_panel_task_budget_pass": false
+    }
+  }
+}
