@@ -1,0 +1,32 @@
+hia-asm.v2 hepta.hia.program.v9 choose_revision
+
+fn choose(old:u64,newval:u64,allowance:u64,lost:u64,cap:u64,oldmode:u64,newmode:u64) -> (u64) effects(trap) entry(init)
+block init(*)
+  k0:u64 = const 5000000
+  k1:u64 = const 4096
+  k2:u64 = const 2
+  k3:u64 = const 99
+  v4:bool = compare.le(old,k0)
+  v5:bool = compare.le(newval,k0)
+  v6:bool = compare.le(allowance,k0)
+  v7:bool = compare.le(lost,k1)
+  v8:bool = compare.le(cap,k1)
+  v9:bool = compare.le(oldmode,k2)
+  v10:bool = compare.le(newmode,k2)
+  v11:bool = bool.and(v4,v5)
+  v12:bool = bool.and(v6,v7)
+  v13:bool = bool.and(v8,v9)
+  v14:bool = bool.and(v10,v11)
+  v15:bool = bool.and(v12,v13)
+  v16:bool = bool.and(v14,v15)
+  branch v16 allowed(old,newval,allowance,lost,cap,oldmode,newmode) invalid(k3)
+block allowed(base:u64,trial:u64,charge:u64,loss:u64,limit:u64,keep:u64,replace:u64)
+  v17:u64 = int.add.checked(base,charge)
+  v18:bool = compare.gt(trial,v17)
+  v19:bool = compare.le(loss,limit)
+  v20:bool = bool.and(v18,v19)
+  v21:u64 = select(v20,replace,keep)
+  ret(v21)
+block invalid(fail:u64)
+  ret(fail)
+end
