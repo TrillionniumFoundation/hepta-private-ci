@@ -1,0 +1,26 @@
+{
+  "scope": "Two handwritten two-digit integers. Signs are explicit. The pen corpus provides the four separate digits only. Receipts, changes and redraws are simulations.",
+  "development": "Compared pen and optical margin cutoffs using 1495 Pen development samples. The original Pen head previously reported native test predictions.",
+  "test": {
+    "name": "UCI Pen-Based Recognition of Handwritten Digits, pendigits.tes",
+    "sha256": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015",
+    "nativeSHA256": "fcc9b8d9fe3bd77b58c7862aa9ebad2c6efec6bae0f59b91172c3dbb3d341635"
+  },
+  "seed": 1779033703,
+  "schedule": "Fisher-Yates with xorshift32. 874 groups of four digits, no reuse within the primary sample. Both operations and all policies on the same groups. Two unused digits. For a sole bad digit use the next raw same-label item following the group, with wraparound. Attempt once, then undo.",
+  "policies": {
+    "joint": "Keep the joint decision",
+    "guarded": "Pen vote matches, margin >=2. For direct matches require optical margin >=0.016.",
+    "strict": "Direct agreement only, pen margin >=4 and optical margin >=0.016."
+  },
+  "minComputed": 100,
+  "criterion": "Retain the guarded extension if it computes at least minComputed receipts in each operation and has a smaller wrong-total fraction among computed receipts than joint in both operations. Report failures and refusals for all arms.",
+  "sha256": {
+    "invoice.mjs": "318ddf2456152199bce9e69994293b5693ddf86892b43c5ac83244a69e430f89",
+    "verify.mjs": "54eed6593cbb63356624ec6584f1cf2e655024ea7ff0c590e463cedb7b6d32af",
+    "../modal_joint/joint.mjs": "85a23deadb7aa14c6cf3c2813a97693f42227d55450b4709b608c42b2110a1d4",
+    "../modal_digits/examples.mjs": "e03b211481b83a1a07855574040d34d9c2e361c8a870b145ab996eaf8bdddf31",
+    "../modal_digits/digits.mjs": "9b5fced0297753d250a6de8f41f9d26523436d4e11830fc151a7ab3af6f47da1",
+    "../arithmetic_cell/arithmetic.js": "9250511551c32d19f597a6f6f00dabbb566ec0cc1785b10ee0d29adc4678b153"
+  }
+}

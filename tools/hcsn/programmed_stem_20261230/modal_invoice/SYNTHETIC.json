@@ -1,0 +1,91 @@
+{
+  "control": {
+    "weightsSHA256": "0be0ce6d4cfa0cfb6242db5cc5ed469f65275ec991c52a401752f198b542548d",
+    "original": 20000,
+    "steps": 49900,
+    "blankRefused": 20000,
+    "flipWrong": 10000,
+    "flipHigh": 10000
+  },
+  "examples": {
+    "add": {
+      "first": "105",
+      "trace": [
+        {
+          "pass": "original",
+          "place": "ones",
+          "x": "8",
+          "y": "7",
+          "incoming": "0",
+          "digit": "5",
+          "outgoing": "1",
+          "minMargin": 0.9999994039535522
+        },
+        {
+          "pass": "original",
+          "place": "tens",
+          "x": "3",
+          "y": "6",
+          "incoming": "1",
+          "digit": "0",
+          "outgoing": "1",
+          "minMargin": 0.9999994039535522
+        }
+      ],
+      "editing": null,
+      "revised": "100",
+      "undone": "105",
+      "withdrawn": null
+    },
+    "sub": {
+      "first": "-29",
+      "trace": [
+        {
+          "pass": "original",
+          "place": "ones",
+          "x": "8",
+          "y": "7",
+          "incoming": "0",
+          "digit": "1",
+          "outgoing": "0",
+          "minMargin": 0.9999995231628418
+        },
+        {
+          "pass": "original",
+          "place": "tens",
+          "x": "3",
+          "y": "6",
+          "incoming": "0",
+          "digit": "7",
+          "outgoing": "1",
+          "minMargin": 0.9999993443489075
+        },
+        {
+          "pass": "magnitude",
+          "place": "ones",
+          "x": "7",
+          "y": "8",
+          "incoming": "0",
+          "digit": "9",
+          "outgoing": "1",
+          "minMargin": 0.9999995231628418
+        },
+        {
+          "pass": "magnitude",
+          "place": "tens",
+          "x": "6",
+          "y": "3",
+          "incoming": "1",
+          "digit": "2",
+          "outgoing": "0",
+          "minMargin": 0.9999995231628418
+        }
+      ],
+      "editing": null,
+      "revised": "-24",
+      "undone": "-29",
+      "withdrawn": null
+    }
+  },
+  "leadingZero": "10"
+}
