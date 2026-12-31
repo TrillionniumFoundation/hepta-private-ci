@@ -406,4 +406,4 @@ M(T)\ge F(x_0,T)>\frac{1351}{3000}=0.450333\ldots>0.43.
 
 ![解析结构、预算与实际内核成本](HCSN_R2_Evidence_Summary.png)
 
-图A为已证明长期公式的示意，没有新随机仿真；图B为固定TRAIN精确下界；图C是保存CPU公开调用计时。数据与生成脚本保存在FIGURE_DATA.json、plot_evidence.py。
+图A为已证明长期公式的示意，没有新随机仿真；图B将固定TRAIN的原弱边际对偶下界与实际F32改变量上界相连，48维两组候选已落在预算4内。候选使用1.1倍边际缓冲，图中区间不是同一目标的精确对偶gap，不同新增字典也不是L1等距变换。图C是保存CPU公开调用计时。数据与生成脚本保存在FIGURE_DATA.json、plot_evidence.py。

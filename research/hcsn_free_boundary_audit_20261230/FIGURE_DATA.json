@@ -1,5 +1,5 @@
 {
-  "schema": "hepta.hcsn.r2-figure-data.v1",
+  "schema": "hepta.hcsn.r2-figure-data.v2",
   "phase": {
     "kind": "analytic_formula_illustration",
     "a": 0.85,
@@ -11,13 +11,38 @@
   },
   "repair": {
     "budget": 4,
-    "hcsn24": 1465.4870778424772,
-    "ewma24": 230.10001808089083,
-    "hcsn25": 10.671905063789108,
-    "ewma25": 5.640198429840654,
-    "old_source_commit": "020b83f3208b06d1413e1da5642c6003ea6dd35f",
-    "new_source_commit": "d356a5e2f821c57d9fafcd925b7c9d5dc9f99244",
-    "meaning": "Downward rounded exact dual lower bounds for the fixed TRAIN constraints, not actual cost or general task lower bounds"
+    "dimensions": [
+      24,
+      25,
+      48
+    ],
+    "hcsn_lower": [
+      1465.4870778424772,
+      10.671905063789108,
+      0.4556853791848466
+    ],
+    "hcsn_actual_f32": [
+      1612.075746155562,
+      11.699113609046636,
+      0.4612720851965845
+    ],
+    "ewma_lower": [
+      230.10001808089083,
+      5.640198429840654,
+      0.46255973064771466
+    ],
+    "ewma_actual_f32": [
+      253.06984391165383,
+      6.164043593306516,
+      0.4686409411232564
+    ],
+    "source_commits": [
+      "020b83f3208b06d1413e1da5642c6003ea6dd35f",
+      "d356a5e2f821c57d9fafcd925b7c9d5dc9f99244",
+      "2b65676c72519ba04e220f21771082f1de91ba4d"
+    ],
+    "meaning": "Vertical intervals connect downward-rounded exact dual lower bounds for original weak margins with upward-rounded actual F32 candidate RMS L1 costs. Candidates use a 1.1 margin buffer; interval is not a same-objective primal-dual gap.",
+    "scope": "Fixed TRAIN constraints only; old 24 coordinates retain their metric, new dictionaries are not mutually L1-isometric. 48D is admitted on TRAIN, unseen retention pending."
   },
   "cdf_ns": {
     "old_hia": 4127.635742,
@@ -27,3 +52,4 @@
     "scope": "Reported paired public-call timings on the recorded CPU environment"
   }
 }
+
