@@ -52,6 +52,7 @@ impl HandleMetadata {
         let mut standard = FILE_STANDARD_INFO::default();
         // SAFETY: each class writes exactly its typed, initialized output size
         // through a retained live handle. Failure never yields an identity.
+        let mut information_class = FileBasicInfo;
         let success = unsafe {
             GetFileInformationByHandleEx(
                 handles::raw(file),
@@ -59,21 +60,32 @@ impl HandleMetadata {
                 (&mut basic as *mut FILE_BASIC_INFO).cast(),
                 std::mem::size_of::<FILE_BASIC_INFO>() as u32,
             ) != 0
-                && GetFileInformationByHandleEx(
-                    handles::raw(file),
-                    FileIdInfo,
-                    (&mut identity as *mut FILE_ID_INFO).cast(),
-                    std::mem::size_of::<FILE_ID_INFO>() as u32,
-                ) != 0
-                && GetFileInformationByHandleEx(
-                    handles::raw(file),
-                    FileStandardInfo,
-                    (&mut standard as *mut FILE_STANDARD_INFO).cast(),
-                    std::mem::size_of::<FILE_STANDARD_INFO>() as u32,
-                ) != 0
+                && {
+                    information_class = FileIdInfo;
+                    GetFileInformationByHandleEx(
+                        handles::raw(file),
+                        FileIdInfo,
+                        (&mut identity as *mut FILE_ID_INFO).cast(),
+                        std::mem::size_of::<FILE_ID_INFO>() as u32,
+                    ) != 0
+                }
+                && {
+                    information_class = FileStandardInfo;
+                    GetFileInformationByHandleEx(
+                        handles::raw(file),
+                        FileStandardInfo,
+                        (&mut standard as *mut FILE_STANDARD_INFO).cast(),
+                        std::mem::size_of::<FILE_STANDARD_INFO>() as u32,
+                    ) != 0
+                }
         };
         if !success {
-            return Err(super::indeterminate(io::Error::last_os_error()));
+            let error = io::Error::last_os_error();
+            eprintln!(
+                "Windows SQLite GetFileInformationByHandleEx failure: class={information_class}, kind={kind:?}, os_error={:?}, error={error}",
+                error.raw_os_error(),
+            );
+            return Err(super::indeterminate(error));
         }
         if standard.DeletePending
             || standard.EndOfFile < 0
@@ -82,8 +94,19 @@ impl HandleMetadata {
             || standard.Directory != (kind == ObjectKind::PrivateDirectory)
             || (kind == ObjectKind::PrivateFile && standard.NumberOfLinks != 1)
         {
-            #[cfg(test)]
-            eprintln!("Windows SQLite handle metadata did not admit the requested object kind");
+            eprintln!(
+                "Windows SQLite handle metadata did not admit the requested object kind: kind={kind:?}, volume={}, file_id={:?}, creation={}, write={}, change={}, attributes={:#x}, length={}, links={}, directory={}, delete_pending={}",
+                identity.VolumeSerialNumber,
+                identity.FileId.Identifier,
+                basic.CreationTime,
+                basic.LastWriteTime,
+                basic.ChangeTime,
+                basic.FileAttributes,
+                standard.EndOfFile,
+                standard.NumberOfLinks,
+                standard.Directory,
+                standard.DeletePending,
+            );
             return Err(SqliteRecoveryError::Indeterminate);
         }
         Ok(Self {
@@ -113,7 +136,6 @@ impl FileSnapshot {
         let security = security::snapshot(file)?;
         let after = HandleMetadata::read(file, kind)?;
         if before != after {
-            #[cfg(test)]
             eprintln!(
                 "Windows SQLite handle metadata changed during owner/DACL inspection: kind={kind:?}, before={before:?}, after={after:?}"
             );
@@ -172,7 +194,6 @@ pub(super) fn canonical_parent(path: &Path) -> Result<PathBuf, SqliteRecoveryErr
             .map_err(super::indeterminate)?
             != canonical
     {
-        #[cfg(test)]
         eprintln!("Windows SQLite parent path was not an exact canonical namespace spelling");
         return Err(SqliteRecoveryError::Indeterminate);
     }
@@ -181,7 +202,6 @@ pub(super) fn canonical_parent(path: &Path) -> Result<PathBuf, SqliteRecoveryErr
     for ancestor in path.ancestors().chain(configured.as_path().ancestors()) {
         let metadata = std::fs::symlink_metadata(ancestor).map_err(super::indeterminate)?;
         if !metadata.is_dir() || metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
-            #[cfg(test)]
             eprintln!("Windows SQLite parent ancestor was not a directory without reparses");
             return Err(SqliteRecoveryError::Indeterminate);
         }
@@ -253,7 +273,6 @@ impl RetainedObject {
         if FileSnapshot::validated(&self.descriptor, self.kind)? != self.snapshot
             || FileSnapshot::validated(&named, self.kind)? != self.snapshot
         {
-            #[cfg(test)]
             eprintln!("Windows SQLite retained handle or named identity changed");
             return Err(SqliteRecoveryError::Indeterminate);
         }
