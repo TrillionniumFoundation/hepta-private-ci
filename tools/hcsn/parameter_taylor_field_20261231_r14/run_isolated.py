@@ -145,6 +145,10 @@ def worker(args):
     resource.setrlimit(resource.RLIMIT_FSIZE,(FILE_MAX,FILE_MAX))
     work=Path(args.work).resolve()
     owner=strict((work/"OWNED_REQUEST.json").read_bytes())
+    signal.signal(signal.SIGTERM,signal.SIG_DFL)
+    signal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGTERM})
+    actual_mask=signal.pthread_sigmask(signal.SIG_BLOCK,set())
+    need(signal.SIGTERM not in actual_mask,"SIGTERM must be actually unblocked")
     libc=ctypes.CDLL(None,use_errno=True)
     libc.prctl.argtypes=(ctypes.c_int,ctypes.c_ulong,ctypes.c_ulong,ctypes.c_ulong,ctypes.c_ulong)
     libc.prctl.restype=ctypes.c_int
@@ -159,7 +163,9 @@ def worker(args):
     need(not any(name.startswith("tools.hcsn.") for name in sys.modules),"Scientific import before gate")
     state=resources()
     state.update(request_id=REQUEST,stage="awaiting_one_parent_gate",pdeathsig=death.value,
-                 source_and_inputs=before,numeric_modules_loaded=False)
+                 source_and_inputs=before,numeric_modules_loaded=False,
+                 blocked_signal_numbers=sorted(int(s) for s in signal.pthread_sigmask(signal.SIG_BLOCK,set())),
+                 sigterm_handler_is_default=signal.getsignal(signal.SIGTERM)==signal.SIG_DFL)
     need(state["rlimit_as"]==[WORKER_AS,WORKER_AS]
         and state["rlimit_cpu"]==list(WORKER_CPU)
         and state["identity"]["pgid"]==os.getpid(),"Actual child resource gate")
@@ -386,7 +392,9 @@ def run_parent(args):
         need(ready["identity"]==child_id and ready["source_and_inputs"]==before
             and ready["rlimit_as"]==[WORKER_AS,WORKER_AS]
             and ready["rlimit_cpu"]==list(WORKER_CPU)
-            and ready["pdeathsig"]==signal.SIGTERM,"Owned worker readiness match")
+            and ready["pdeathsig"]==signal.SIGTERM
+            and signal.SIGTERM not in ready["blocked_signal_numbers"]
+            and ready["sigterm_handler_is_default"] is True,"Owned worker readiness match")
         parent_state=resources()
         need(parent_state["rlimit_as"]==[PARENT_AS,PARENT_AS]
              and parent_state["rlimit_cpu"]==list(PARENT_CPU),"Hardened parent")

@@ -1,0 +1,31 @@
+{
+  "affinity": [
+    2
+  ],
+  "data_preparations": 0,
+  "diff": "--- 3ae596a/run_isolated.py\n+++ signal_mask_revision/run_isolated.py\n@@ -145,6 +145,10 @@\n     resource.setrlimit(resource.RLIMIT_FSIZE,(FILE_MAX,FILE_MAX))\n     work=Path(args.work).resolve()\n     owner=strict((work/\"OWNED_REQUEST.json\").read_bytes())\n+    signal.signal(signal.SIGTERM,signal.SIG_DFL)\n+    signal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGTERM})\n+    actual_mask=signal.pthread_sigmask(signal.SIG_BLOCK,set())\n+    need(signal.SIGTERM not in actual_mask,\"SIGTERM must be actually unblocked\")\n     libc=ctypes.CDLL(None,use_errno=True)\n     libc.prctl.argtypes=(ctypes.c_int,ctypes.c_ulong,ctypes.c_ulong,ctypes.c_ulong,ctypes.c_ulong)\n     libc.prctl.restype=ctypes.c_int\n@@ -159,7 +163,9 @@\n     need(not any(name.startswith(\"tools.hcsn.\") for name in sys.modules),\"Scientific import before gate\")\n     state=resources()\n     state.update(request_id=REQUEST,stage=\"awaiting_one_parent_gate\",pdeathsig=death.value,\n-                 source_and_inputs=before,numeric_modules_loaded=False)\n+                 source_and_inputs=before,numeric_modules_loaded=False,\n+                 blocked_signal_numbers=sorted(int(s) for s in signal.pthread_sigmask(signal.SIG_BLOCK,set())),\n+                 sigterm_handler_is_default=signal.getsignal(signal.SIGTERM)==signal.SIG_DFL)\n     need(state[\"rlimit_as\"]==[WORKER_AS,WORKER_AS]\n         and state[\"rlimit_cpu\"]==list(WORKER_CPU)\n         and state[\"identity\"][\"pgid\"]==os.getpid(),\"Actual child resource gate\")\n@@ -386,7 +392,9 @@\n         need(ready[\"identity\"]==child_id and ready[\"source_and_inputs\"]==before\n             and ready[\"rlimit_as\"]==[WORKER_AS,WORKER_AS]\n             and ready[\"rlimit_cpu\"]==list(WORKER_CPU)\n-            and ready[\"pdeathsig\"]==signal.SIGTERM,\"Owned worker readiness match\")\n+            and ready[\"pdeathsig\"]==signal.SIGTERM\n+            and signal.SIGTERM not in ready[\"blocked_signal_numbers\"]\n+            and ready[\"sigterm_handler_is_default\"] is True,\"Owned worker readiness match\")\n         parent_state=resources()\n         need(parent_state[\"rlimit_as\"]==[PARENT_AS,PARENT_AS]\n              and parent_state[\"rlimit_cpu\"]==list(PARENT_CPU),\"Hardened parent\")\n",
+  "diff_sha256": "8bb4f3182a7f75a484fd781df98208b88485abd14eada017a4fadd906245a108",
+  "elapsed_seconds": 0.047773794998647645,
+  "execution_id": "87d6798a-3924-4533-af91-f2b170ca59f2",
+  "new_ODE": 0,
+  "rlimit_as": [
+    134217728,
+    134217728
+  ],
+  "scope": "Two source ASTs and text diff only; no module imports or signal mock",
+  "sources": [
+    {
+      "AST": true,
+      "bytes": 31319,
+      "name": "new_wrapper",
+      "sha256": "58cc040e44ec2c13a7f7f8f7645b595820c2d5bbada335f84ead4e5afd7c7a18"
+    },
+    {
+      "AST": true,
+      "bytes": 15614,
+      "name": "new_builder",
+      "sha256": "977210e781677b14522d955d553e562cebc3b4410292fe92b2c2845a57a62cde"
+    }
+  ],
+  "worker_launches": 0
+}

@@ -44,3 +44,7 @@ COMPACT_FIELD.json 1,003,249 B、VERIFICATION_RESULT.json 11,081 B、R11_RESULTS
 独立构建器：单实际 CPU、AS 256 MiB、默认 25 秒 alarm；科学零、只源/普通数据复制与 AST。复制、前后读取、归档、provider routing 和 collect 都记录各自真实身份与时间。已完成 compact 提取/独验、核库 126 项、R11 和有限域属于继承离线成本，不在这次科学计数重跑，也不省略其存在。
 
 本包的成功范围仍是固定理想金融场和预定长期 rate/Fano 观察的参数字段；不是基础模型训练、全局参数可辨识或语义权重直接编写。
+
+## SIGTERM 屏蔽增补
+
+在 PR_SET_PDEATHSIG 前显式设置 SIGTERM=SIG_DFL 并 SIG_UNBLOCK；核对当前 mask 不含 SIGTERM。READY 再读实际 mask 与处理器，父 G 门也检查它们。该三处防护只修父亡终止通道，原科学源、预算和目标不变；差量与 AST-only 原件独立保留。
