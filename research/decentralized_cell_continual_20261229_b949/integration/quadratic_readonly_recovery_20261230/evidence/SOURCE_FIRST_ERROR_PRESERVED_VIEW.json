@@ -1,0 +1,13 @@
+{
+  "status": "fulfilled",
+  "value": {
+    "content": [
+      {
+        "type": "text",
+        "text": "295:69|    def claim(self, job_id):\n296:10|        ticks = None\n297:e8|        try:\n298:98|            ticks = Path(f\"/proc/{os.getpid()}/stat\").read_text().rsplit(\")\", 1)[1].split()[19]\n299:5a|        except OSError:\n300:55|            pass\n301:bd|        with self.connection() as db:\n302:a8|            db.execute(\"BEGIN IMMEDIATE\")\n303:7f|            result = db.execute(\"\"\"UPDATE jobs SET state='dispatched',submit_attempts=1,\n304:b6|                worker_pid=?,worker_start_ticks=?,dispatched_at=?,updated_at=?\n305:49|                WHERE job_id=? AND state='queued' AND submit_attempts=0\"\"\",\n306:6f|                (os.getpid(), ticks, time.time(), time.time(), job_id))\n307:33|            won = result.rowcount == 1\n308:83|            if won:\n309:e4|                self.event(db, job_id, \"dispatch_claimed\")\n310:ef|            db.commit()\n311:49|            return won\n312:c5|\n313:1a|    def problem(self, job_id, error_code):\n314:bd|        with self.connection() as db:\n315:a8|            db.execute(\"BEGIN IMMEDIATE\")\n316:95|            row = db.execute(\"SELECT state,submit_attempts FROM jobs WHERE job_id=?\", (job_id,)).fetchone()\n317:ce|            if row and row[\"state\"] not in TERMINAL:\n318:19|                next_state = \"unknown\" if row[\"submit_attempts\"] else row[\"state\"]\n319:eb|                # A failed refresh must not hide the failure that first made this\n320:25|                # observation uncertain. A verified receipt clears it in reconcile.\n321:c2|                db.execute(\"UPDATE jobs SET state=?,error_code=COALESCE(error_code,?),updated_at=? WHERE job_id=?\",\n322:61|                           (next_state, error_code, time.time(), job_id))\n323:e3|                self.event(db, job_id, \"observation_problem\", {\"error_code\": error_code})\n324:ef|            db.commit()\n325:c5|\n326:f1|    def reconcile(self, job_id, receipt, manifest=None):\n327:bd|        with self.connection() as db:\n328:a8|            db.execute(\"BEGIN IMMEDIATE\")\n329:05|            row = db.execute(\"SELECT state,receipt_json,cancel_requested_at FROM jobs WHERE job_id=?\", (job_id,)).fetchone()\n330:07|            if not row:\n331:a0|                db.rollback()"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

@@ -1,0 +1,643 @@
+{
+  "schema": "hepta.quadratic.readonly-recovery-verification.v1",
+  "verified": true,
+  "original_request_id": "b949-quadratic-frozen-four-seed-20261230-v1",
+  "original_job_id": "15979aa5-556b-4033-a85b-b172a0586c0e",
+  "original_submit_attempts": 1,
+  "original_cancel_requested_at": null,
+  "original_profile_sha256": "7a0b9a7f3ca27817e8c3c0d19d1c7d328c37a0480071a8c3dc65d1bccf9acb0c",
+  "original_capture_policy": {
+    "adapter_source_sha256": "491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756",
+    "schema": "hepta-colab-stage-receipts-v1",
+    "sink_source_sha256": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4"
+  },
+  "stage_original_bytes": 78087,
+  "stage_records": 56,
+  "stage_all_record_digests_and_previous_links_match": true,
+  "stage_all_entered_phases_have_one_return_or_raise": true,
+  "last_record_sha256": "ce15c6693cb7a6871eb837df9ef9d3c4a3d17aeecfd77c12d20707f29ef9c91e",
+  "stage_science_wrapper_execute_records": 0,
+  "stage_recording_is_best_effort_not_a_dispatch_fence": true,
+  "science_not_reached_basis": "Recorded archive_upload RAISE is re-raised by Recorder.call; pinned Engine.run reaches science_wrapper_execute only after _stage_private returns. This is a bound-control-flow conclusion, not absence-of-log alone.",
+  "original_scientific_terminal_receipt": null,
+  "scientific_quality_result": null,
+  "runtime_read_observation": {
+    "code": "fixed_cloud_runtime_no_longer_exists",
+    "error": "IntegrityError"
+  },
+  "read_attempt_runtime_job_id": "1a2c9e056dc-13a23-3bf",
+  "read_attempt_exit_code": 2,
+  "recovery_status": "ORIGINAL_FIXED_RUNTIME_NO_LONGER_EXISTS_AND_NO_VERIFIED_ARTIFACT_CACHE_OBSERVED",
+  "read_failure_scope": "The original authenticated provider implementation refreshed same-account assignments and found no entry for the fixed endpoint. This does not reveal the provider's deletion cause/time.",
+  "new_scientific_submissions_by_this_recovery": 0,
+  "scientific_retries_or_cancellations_by_this_recovery": 0,
+  "account_or_profile_override": false,
+  "cloud_execution_stopped_false_is_running_proof": false,
+  "source_ast_parsed_only_not_imported_or_executed": true,
+  "timeline": [
+    {
+      "sequence": 1,
+      "phase": "provider_open",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:43:37.163100465Z",
+      "details": {}
+    },
+    {
+      "sequence": 2,
+      "phase": "provider_open",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:43:40.627950869Z",
+      "details": {}
+    },
+    {
+      "sequence": 3,
+      "phase": "local_dispatch_claimed",
+      "transition": "OBSERVED",
+      "observed_utc": "2026-12-30T17:43:40.634619669Z",
+      "details": {
+        "submit_attempts": 1
+      }
+    },
+    {
+      "sequence": 4,
+      "phase": "claim_absence_check",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:43:40.636670743Z",
+      "details": {}
+    },
+    {
+      "sequence": 5,
+      "phase": "claim_absence_check",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:43:41.849776220Z",
+      "details": {}
+    },
+    {
+      "sequence": 6,
+      "phase": "prepare_execute",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:43:41.857225433Z",
+      "details": {}
+    },
+    {
+      "sequence": 7,
+      "phase": "prepare_execute",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:43:48.203867564Z",
+      "details": {}
+    },
+    {
+      "sequence": 8,
+      "phase": "prepare_disconnect",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:43:48.205480256Z",
+      "details": {}
+    },
+    {
+      "sequence": 9,
+      "phase": "prepare_disconnect",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:43:48.508527129Z",
+      "details": {}
+    },
+    {
+      "sequence": 10,
+      "phase": "claim_verify",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:43:48.512201426Z",
+      "details": {}
+    },
+    {
+      "sequence": 11,
+      "phase": "claim_verify",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:43:50.115788481Z",
+      "details": {}
+    },
+    {
+      "sequence": 12,
+      "phase": "local_archive_verify",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:43:50.119433864Z",
+      "details": {}
+    },
+    {
+      "sequence": 13,
+      "phase": "local_archive_verify",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:43:50.122646616Z",
+      "details": {}
+    },
+    {
+      "sequence": 14,
+      "phase": "archive_upload",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:43:50.125556189Z",
+      "details": {}
+    },
+    {
+      "sequence": 15,
+      "phase": "upload_claim_verify",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:43:50.128205916Z",
+      "details": {}
+    },
+    {
+      "sequence": 16,
+      "phase": "upload_claim_verify",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:43:52.398805967Z",
+      "details": {}
+    },
+    {
+      "sequence": 17,
+      "phase": "archive_absence_check",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:43:52.402553631Z",
+      "details": {}
+    },
+    {
+      "sequence": 18,
+      "phase": "archive_absence_check",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:43:53.623063748Z",
+      "details": {}
+    },
+    {
+      "sequence": 19,
+      "phase": "archive_put",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:43:53.628057920Z",
+      "details": {}
+    },
+    {
+      "sequence": 20,
+      "phase": "archive_put",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:44:01.494325740Z",
+      "details": {}
+    },
+    {
+      "sequence": 21,
+      "phase": "archive_put",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:44:01.498549227Z",
+      "details": {}
+    },
+    {
+      "sequence": 22,
+      "phase": "archive_put",
+      "transition": "RAISE",
+      "observed_utc": "2026-12-30T17:44:12.690861380Z",
+      "details": {
+        "error": {
+          "class": "ConnectionError",
+          "module": "requests.exceptions"
+        }
+      }
+    },
+    {
+      "sequence": 23,
+      "phase": "archive_upload",
+      "transition": "RAISE",
+      "observed_utc": "2026-12-30T17:44:12.692698944Z",
+      "details": {
+        "error": {
+          "class": "ConnectionError",
+          "module": "requests.exceptions"
+        }
+      }
+    },
+    {
+      "sequence": 24,
+      "phase": "refresh_error_observed",
+      "transition": "OBSERVED",
+      "observed_utc": "2026-12-30T17:44:13.993279301Z",
+      "details": {
+        "error": {
+          "class": "FileNotFoundError",
+          "module": "builtins"
+        }
+      }
+    },
+    {
+      "sequence": 25,
+      "phase": "provider_disconnect",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:44:13.994980991Z",
+      "details": {}
+    },
+    {
+      "sequence": 26,
+      "phase": "provider_disconnect",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:44:13.996562906Z",
+      "details": {}
+    },
+    {
+      "sequence": 27,
+      "phase": "provider_open",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:44:15.196778317Z",
+      "details": {}
+    },
+    {
+      "sequence": 28,
+      "phase": "provider_open",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:44:16.485828936Z",
+      "details": {}
+    },
+    {
+      "sequence": 29,
+      "phase": "provider_disconnect",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:44:17.697866491Z",
+      "details": {}
+    },
+    {
+      "sequence": 30,
+      "phase": "provider_disconnect",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:44:17.699558092Z",
+      "details": {}
+    },
+    {
+      "sequence": 31,
+      "phase": "provider_open",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:44:34.361428472Z",
+      "details": {}
+    },
+    {
+      "sequence": 32,
+      "phase": "provider_open",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:44:36.036460202Z",
+      "details": {}
+    },
+    {
+      "sequence": 33,
+      "phase": "provider_disconnect",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:44:37.582067946Z",
+      "details": {}
+    },
+    {
+      "sequence": 34,
+      "phase": "provider_disconnect",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:44:37.583815603Z",
+      "details": {}
+    },
+    {
+      "sequence": 35,
+      "phase": "provider_open",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:48:58.412622574Z",
+      "details": {}
+    },
+    {
+      "sequence": 36,
+      "phase": "provider_open",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:49:00.626766340Z",
+      "details": {}
+    },
+    {
+      "sequence": 37,
+      "phase": "provider_disconnect",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:49:02.197776415Z",
+      "details": {}
+    },
+    {
+      "sequence": 38,
+      "phase": "provider_disconnect",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:49:02.200205101Z",
+      "details": {}
+    },
+    {
+      "sequence": 39,
+      "phase": "provider_open",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:53:19.922296056Z",
+      "details": {}
+    },
+    {
+      "sequence": 40,
+      "phase": "provider_open",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:53:22.088151303Z",
+      "details": {}
+    },
+    {
+      "sequence": 41,
+      "phase": "provider_disconnect",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T17:53:23.319784461Z",
+      "details": {}
+    },
+    {
+      "sequence": 42,
+      "phase": "provider_disconnect",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T17:53:23.322755134Z",
+      "details": {}
+    },
+    {
+      "sequence": 43,
+      "phase": "provider_open",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T18:01:55.089138718Z",
+      "details": {}
+    },
+    {
+      "sequence": 44,
+      "phase": "provider_open",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T18:01:58.611393318Z",
+      "details": {}
+    },
+    {
+      "sequence": 45,
+      "phase": "provider_disconnect",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T18:01:59.838025238Z",
+      "details": {}
+    },
+    {
+      "sequence": 46,
+      "phase": "provider_disconnect",
+      "transition": "RETURN",
+      "observed_utc": "2026-12-30T18:01:59.840616828Z",
+      "details": {}
+    },
+    {
+      "sequence": 47,
+      "phase": "provider_open",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T18:43:25.249046115Z",
+      "details": {}
+    },
+    {
+      "sequence": 48,
+      "phase": "provider_open",
+      "transition": "RAISE",
+      "observed_utc": "2026-12-30T18:43:28.477536290Z",
+      "details": {
+        "error": {
+          "class": "IntegrityError",
+          "module": "__main__"
+        }
+      }
+    },
+    {
+      "sequence": 49,
+      "phase": "provider_open",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T19:14:33.256690315Z",
+      "details": {}
+    },
+    {
+      "sequence": 50,
+      "phase": "provider_open",
+      "transition": "RAISE",
+      "observed_utc": "2026-12-30T19:14:37.100433733Z",
+      "details": {
+        "error": {
+          "class": "IntegrityError",
+          "module": "__main__"
+        }
+      }
+    },
+    {
+      "sequence": 51,
+      "phase": "provider_open",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-30T21:00:12.819444288Z",
+      "details": {}
+    },
+    {
+      "sequence": 52,
+      "phase": "provider_open",
+      "transition": "RAISE",
+      "observed_utc": "2026-12-30T21:00:18.027825591Z",
+      "details": {
+        "error": {
+          "class": "IntegrityError",
+          "module": "__main__"
+        }
+      }
+    },
+    {
+      "sequence": 53,
+      "phase": "provider_open",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-31T01:01:18.932132096Z",
+      "details": {}
+    },
+    {
+      "sequence": 54,
+      "phase": "provider_open",
+      "transition": "RAISE",
+      "observed_utc": "2026-12-31T01:01:25.110092247Z",
+      "details": {
+        "error": {
+          "class": "IntegrityError",
+          "module": "__main__"
+        }
+      }
+    },
+    {
+      "sequence": 55,
+      "phase": "provider_open",
+      "transition": "ENTER",
+      "observed_utc": "2026-12-31T02:00:42.433369168Z",
+      "details": {}
+    },
+    {
+      "sequence": 56,
+      "phase": "provider_open",
+      "transition": "RAISE",
+      "observed_utc": "2026-12-31T02:00:46.142506543Z",
+      "details": {
+        "error": {
+          "class": "IntegrityError",
+          "module": "__main__"
+        }
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "original/INSPECT07.stdout.json",
+      "bytes": 16168,
+      "sha256": "1bc7aacf293156283287138c31b7277705fa470a13452f355d39063005d0c270",
+      "git_blob": "94c94295244b282fae238a0dfa8b1386d1cd7d85"
+    },
+    {
+      "path": "original/INSPECT07.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "original/INSPECT_KEY.stdout.json",
+      "bytes": 5284,
+      "sha256": "63724067f224d75ab8c84ad7990cbcfd2ef3be8f56519e373c1ff0f483fd56cd",
+      "git_blob": "23527e1c1d3fc24d3f5610ccd460e52898084322"
+    },
+    {
+      "path": "original/INSPECT_KEY.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "original/READ_STDOUT.stdout.json",
+      "bytes": 73,
+      "sha256": "f6f0caced5bac6cef6907b86d3168750b910b59c9eeac71de17d89c73a97d4b8",
+      "git_blob": "e2fa160c4add7216f9efbcc7c0a2f111d4a3390b"
+    },
+    {
+      "path": "original/READ_STDOUT.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "original/UPLOAD_ERROR.json",
+      "bytes": 2163,
+      "sha256": "350575548ac1170c9a101aab6e36e50b87191e59a28661ce5873b3eca7608596",
+      "git_blob": "8cf96f37ffb6e02631405f94ca00ad3cb8966fc5"
+    },
+    {
+      "path": "original/IOPUB.jsonl",
+      "bytes": 178,
+      "sha256": "f6030d85d4316e5656409a0897699e23454aafa29c95aaca6db2f39bc7c79c8e",
+      "git_blob": "07a7d941e7541faef556e3f0c72af3c2566ba322"
+    },
+    {
+      "path": "original/STAGE_RECEIPTS.jsonl",
+      "bytes": 78087,
+      "sha256": "291376e6ca8da6606eb51524428da44d03090230e752b32b57cb5e9203628d24",
+      "git_blob": "517c259b946d75d1044aabaaf476b15245844d0f"
+    },
+    {
+      "path": "reference_sources/hepta_colab.py",
+      "bytes": 66082,
+      "sha256": "491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756",
+      "git_blob": "1daaf57262d0d6551577737b726188a9bbba6a18"
+    },
+    {
+      "path": "reference_sources/stage_phase_receipts.py",
+      "bytes": 14626,
+      "sha256": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4",
+      "git_blob": "2545003507541ca645006696ca3b9d5aa5de812a"
+    },
+    {
+      "path": "evidence/SOURCE_REFRESH_AND_UPLOAD_VIEW.json",
+      "bytes": 11552,
+      "sha256": "49e7ad3964e8e923eaa75ba17b66ae23d23135c88f57f4b3340a00b303fc1c24",
+      "git_blob": "1c89a26e2c5d7b5312f8d4f4d9208123fe285774"
+    },
+    {
+      "path": "evidence/SOURCE_STATUS_READ_FETCH_VIEW.json",
+      "bytes": 15936,
+      "sha256": "ff213f16640177a6f60ad0ed2192391d04916fd9b566c56539c2ec2814621d2d",
+      "git_blob": "3ad5f340cf7c9b8f93d6c9cc5c11762fbc38911b"
+    },
+    {
+      "path": "evidence/SOURCE_FIXED_RUNTIME_VIEW.json",
+      "bytes": 6691,
+      "sha256": "67f13fcc026d443151ff226ef2eca18a40ba80b420fb6148c9d9b3c71a489cfd",
+      "git_blob": "8561b8a7351de84645358723bf44acc6415ff1cd"
+    },
+    {
+      "path": "evidence/SOURCE_CAPTURE_CALL_VIEW.json",
+      "bytes": 3770,
+      "sha256": "f3152eb165e32dfb27c09b3e3dd0ede33588bdd321b980790658d748713eec66",
+      "git_blob": "1c29ca9fa4b91a427dd9074efdd50bd69a0d096a"
+    },
+    {
+      "path": "evidence/SOURCE_FIRST_ERROR_PRESERVED_VIEW.json",
+      "bytes": 2427,
+      "sha256": "3c6c6b039acfbdb08b35baaadf2deff5f95dbdca572b63ade7849201f1542d82",
+      "git_blob": "12a50ef6829724ac4a1bec00f096b67aa6d8fca5"
+    },
+    {
+      "path": "evidence/LOCAL_CACHE_ABSENCE_VIEW.json",
+      "bytes": 451,
+      "sha256": "b5606381178055b62fefabe7e69f88c3d164df969a88f69923e6bc9fcd5b754d",
+      "git_blob": "7b9d7c3cabc5656051b4a8d3d253194e5043e140"
+    },
+    {
+      "path": "evidence/INSPECT07_PROCESS_READ.json",
+      "bytes": 50175,
+      "sha256": "0179edcd68ab5059930ee555ecda10033b0009a1b4d117988a0f4c293a4ca896",
+      "git_blob": "92e60117ee5130736880540ff9fd887858d48c53"
+    },
+    {
+      "path": "evidence/INSPECT07_PROCESS_STATUS.json",
+      "bytes": 734,
+      "sha256": "7b9b97183f32c37bac884e34c4b28b86c65828662abb739623e41befa80814b6",
+      "git_blob": "7d1001929727ac386f0ee0883fbd33c2c9dfb5af"
+    },
+    {
+      "path": "evidence/INSPECT_KEY_PROCESS_START.json",
+      "bytes": 1247,
+      "sha256": "72b2a8457ef5ab25a1ee10528fd14e02b8e5875fe7971cb43957d9dfaf38fd38",
+      "git_blob": "b70a1b48b3f16b944e73fbecdebc57603cab1f56"
+    },
+    {
+      "path": "evidence/INSPECT_KEY_PROCESS_READ.json",
+      "bytes": 16571,
+      "sha256": "de6d1a64c6db363da9c25484b4339ce2fddee3f8174294f0722ef0c1fa5a11fc",
+      "git_blob": "4edc8d9d152ce811cbb8acecee81010ad2b960f1"
+    },
+    {
+      "path": "evidence/INSPECT_KEY_PROCESS_STATUS.json",
+      "bytes": 732,
+      "sha256": "82dbb4d13fa4ab6f341e6cb63056e6573faf072e8fd3b75694f985466ce9d8dd",
+      "git_blob": "b6140a6d0f2e1623b6c5ac540ef398ddbb98cb05"
+    },
+    {
+      "path": "evidence/READ_STDOUT_PROCESS_START.json",
+      "bytes": 1331,
+      "sha256": "ba13a86a692fe95b095d49a67284840093155da7a6c0c0a1fe96ee0a3c805584",
+      "git_blob": "75c3524e872efd2ce5b6315f835140f8e4abf745"
+    },
+    {
+      "path": "evidence/READ_STDOUT_PROCESS_READ.json",
+      "bytes": 548,
+      "sha256": "89544d0982ef862f07e5a2a5e13ae2492c0ecfa6cbe43dcaddb9990155d13595",
+      "git_blob": "ce402dba1bacdf8627ac78bad8a9052bb8763242"
+    },
+    {
+      "path": "evidence/READ_STDOUT_PROCESS_STATUS.json",
+      "bytes": 725,
+      "sha256": "89215c4865ee61cbe6d2a1bb86a79b240dc0ac28696d040d43469b039eed6200",
+      "git_blob": "2e4685d5a9f4745b603654328799ad31b26df667"
+    },
+    {
+      "path": "evidence/INSPECT_KEY_REQUEST.json",
+      "bytes": 549,
+      "sha256": "86bc5bb92df2d14cbcc435d4cb615541692ee0a3a47e629456cd06e901971d87",
+      "git_blob": "563c5a91f0195eeaa4efd4662f8613887572b477"
+    },
+    {
+      "path": "evidence/READ_STDOUT_REQUEST.json",
+      "bytes": 622,
+      "sha256": "f6efc4d851c9b2f24ca4fbb03576760f7bcffdd4bd766cab684d0c21b09b09c9",
+      "git_blob": "347044c8f255dd8f103fc6e6b4705f589addef78"
+    },
+    {
+      "path": "evidence/BINARY_READ_RECEIPTS.json",
+      "bytes": 3200,
+      "sha256": "f2d77569fb6322d6c5b61384af1896d5b7e8d95806527ab68a0c6467d0d0879f",
+      "git_blob": "a2e32be1ea3d051b997da4292e0f061c5c65a136"
+    }
+  ]
+}
