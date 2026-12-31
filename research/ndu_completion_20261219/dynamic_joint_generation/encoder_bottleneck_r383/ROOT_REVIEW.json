@@ -1,0 +1,33 @@
+{
+  "schema": "root-encoder-bottleneck-proof-review-v2",
+  "status": "ACCEPTED_CONDITIONAL_REAL_THEOREM",
+  "packet": {
+    "blob": "b175aa902dca00085deadb3ba2d25ab852c1ffc0",
+    "bytes": 175472,
+    "sha256": "05568375e06932057078d6dbba68fbc1d9c90637451ea7bac2eb1af844f245c4"
+  },
+  "identity_and_rational_checks": 37,
+  "root_full_review": "V1 complete theorem/source join, V2 full narrow patch and revised premise/source join, all unchanged central proof sections joined; original context/HCSN/live sources already read and actual training_models read in full.",
+  "accepted_results": [
+    "Fixed real parameter image encoder has rank at most32; cube-section extreme point yields worst expected image MSE at least47/196 on the complete self-reconstruction input cube.",
+    "Full-length speech gives expected MSE at least(127/128)*a^2 for every0<a<1; a supremum statement as a approaches1.",
+    "Four Cartesian input combinations give average original plain quality at most-1/4-47/392-(127/512)*a^2.",
+    "Keeping the full speech projection bank alone leaves rank at most2048; an additional residual/invertible channel is needed for universal input preservation."
+  ],
+  "corrected_premise": "The two episodes keep their own valid input-bound Fence/checkpoint identities. Generation/hash is not an actor observation. Parameters and architecture are fixed across the comparison; a shared Fence with changed input is not assumed.",
+  "scope": {
+    "universal_domain": true,
+    "exact_real_lift": true,
+    "source_forward_factorization_conditional": true,
+    "floating_collision_constructed": false,
+    "actual_rank_measured": false,
+    "private_dataset_targets_revalidated": false,
+    "natural_joint_law_claim": false,
+    "fee_or_NDU_bound": false,
+    "neural_or_model_runs": 0,
+    "H_calls": 0,
+    "new_canonical_audit_credit": 0
+  },
+  "engineering_consequence": "Change the information state consumed by forward; additional computation using only the old32-dimensional context cannot separate its exact-real fibers.",
+  "library": "NEW_SOURCE_PACKET_PENDING_LOCAL_STAGING"
+}
