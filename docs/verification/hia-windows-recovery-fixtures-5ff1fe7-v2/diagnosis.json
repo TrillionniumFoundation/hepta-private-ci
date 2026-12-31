@@ -1,0 +1,371 @@
+{
+  "schema": "hia.windows.original-target-fixture-diagnosis.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "status": "SOURCE_CANDIDATE_NOT_EXECUTED",
+  "original": {
+    "workflow_controller": {
+      "id": 53041907629,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "5158d43c269bc543a0fd475131fd883c45606bf3",
+      "head_branch": "validation/hia-windows-identity-diagnostics-5ff1fe7-v1",
+      "path": ".github/workflows/hia-windows-identity-diagnostics-5ff1fe7.yml",
+      "workflow_id": 476109481,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-31T21:34:09Z",
+      "updated_at": "2026-12-31T23:01:48Z",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53041907629"
+    },
+    "tested_source": {
+      "sha": "f2dc5083777c7f4e603a95a2ef4cf041fc970ef0",
+      "tree": "81027347355c15c0d0f22ce55616e7c8f0634c73",
+      "parents": [
+        "dc305c11d526b847e2a960c12ce910fd17827a63"
+      ]
+    },
+    "job_id": 164243123550,
+    "job_conclusion": "failure",
+    "before_source_check": "success",
+    "after_source_check": "success",
+    "clean_worktree": "success",
+    "complete_log": {
+      "git_blob": "999016b1a61bf81ea60cd531d820d0e6b37e56b0",
+      "characters": 1614214,
+      "utf8_bytes": 1614216,
+      "lines": 12737,
+      "sha256_utf8": "b1a4a10a9cb72276d984e52a287b15af37b2f0e1b58c15813f5696077e056013",
+      "normalization": "none; original decoded content includes BOM and CRLF",
+      "remote_full_readback_equal": true
+    },
+    "uploaded_artifact_as_reported_by_original_log": {
+      "id": 18364524119,
+      "name": "windows-sqlite-identity-original-targets-f2dc5083",
+      "size_bytes": 4363241,
+      "current_metadata": "not separately verified; individual artifact endpoint rejected by connector allowlist"
+    },
+    "targets": [
+      {
+        "target": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-unit-tests",
+        "total": 242,
+        "passed": 239,
+        "failed": 2,
+        "ignored": 1,
+        "original_group_results": [
+          {
+            "passed": 75,
+            "failed": 0,
+            "ignored": 0
+          },
+          {
+            "passed": 67,
+            "failed": 1,
+            "ignored": 1
+          },
+          {
+            "passed": 64,
+            "failed": 1,
+            "ignored": 0
+          },
+          {
+            "passed": 33,
+            "failed": 0,
+            "ignored": 0
+          }
+        ]
+      },
+      {
+        "target": "//codex-rs/hepta-memory:hepta-memory-unit-tests",
+        "total": 388,
+        "passed": 379,
+        "failed": 1,
+        "ignored": 8,
+        "original_group_results": [
+          {
+            "passed": 62,
+            "failed": 0,
+            "ignored": 3
+          },
+          {
+            "passed": 70,
+            "failed": 1,
+            "ignored": 2
+          },
+          {
+            "passed": 77,
+            "failed": 0,
+            "ignored": 2
+          },
+          {
+            "passed": 74,
+            "failed": 0,
+            "ignored": 1
+          },
+          {
+            "passed": 75,
+            "failed": 0,
+            "ignored": 0
+          },
+          {
+            "passed": 21,
+            "failed": 0,
+            "ignored": 0
+          }
+        ]
+      }
+    ],
+    "original_ignored_tests": [
+      "test production::tests::growth::signed_product_history_curve_append_lookup_reopen_and_exact_retry ... ignored, target-host signed writer growth curve; execute explicitly with --ignored",
+      "test cognitive_kg_benchmark_tests::history::qualification_kg_history_reopen_no_resurrection ... ignored, qualification: bounded KG history/reopen/deletion probe",
+      "test cognitive_kg_benchmark_tests::qualification_knowledge_graph_capacity_receipt ... ignored, qualification: knowledge.graph PERF-LIBRARY capacity receipt",
+      "test cognitive_retrieval::observation::tests::target_host_owner_retrieval_reports_latency_percentiles ... ignored, target-host qualification probe; run explicitly with --ignored --nocapture",
+      "test cognitive_store_tests::kg_projection_crash_child ... ignored, qualification: child-process KG transaction crash probe",
+      "test cognitive_store_tests::qualification_kg_projection_crash_windows_restore_exact_predecessor ... ignored, qualification: child-process KG transaction crash/reopen matrix",
+      "test local_compact_executor_tests::host_restart_reopen_replay_process_soak ... ignored, qualification stress: 1000 real child-process kill/reopen/replay operations",
+      "test local_compact_executor_tests::sqlite_1000_operation_seeded_reopen_replay_stress ... ignored, qualification stress: 1000 SQLite operations with deterministic reopen/replay",
+      "test local_lease_outbox_tests::qualification_durable_writer_crash_reopen_probe ... ignored, qualification: child-process crash/reopen probe"
+    ],
+    "failures": [
+      {
+        "test": "production::tests::historical_append_tests::historical_credit_tests::acknowledged_credit_reconciles_after_expiry_and_owner_reopen_without_writes",
+        "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+        "source_line": 58,
+        "panic": "unexpected error: Indeterminate",
+        "log_start": 10663,
+        "log_end": 10673,
+        "original_log_excerpt": "2026-12-31T22:59:46.7128909Z failures:\r\n2026-12-31T22:59:46.7129035Z \r\n2026-12-31T22:59:46.7129469Z ---- production::tests::historical_append_tests::historical_credit_tests::acknowledged_credit_reconciles_after_expiry_and_owner_reopen_without_writes stdout ----\r\n2026-12-31T22:59:46.7129935Z \r\n2026-12-31T22:59:46.7130555Z thread 'production::tests::historical_append_tests::historical_credit_tests::acknowledged_credit_reconciles_after_expiry_and_owner_reopen_without_writes' (4336) panicked at hepta-learning-ledger/src\\historical_append_tests.rs:58:19:\r\n2026-12-31T22:59:46.7131359Z unexpected error: Indeterminate\r\n2026-12-31T22:59:46.7131690Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\r\n2026-12-31T22:59:46.7131953Z \r\n2026-12-31T22:59:46.7131956Z \r\n2026-12-31T22:59:46.7132052Z failures:\r\n2026-12-31T22:59:46.7132537Z     production::tests::historical_append_tests::historical_credit_tests::acknowledged_credit_reconciles_after_expiry_and_owner_reopen_without_writes\r"
+      },
+      {
+        "test": "production::tests::retrieval_dataset_lineage_tests::an_unacknowledged_original_outcome_never_becomes_a_dataset_by_reading",
+        "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage_tests.rs",
+        "source_line": 717,
+        "panic": "unexpected error: Indeterminate",
+        "log_start": 10745,
+        "log_end": 10755,
+        "original_log_excerpt": "2026-12-31T22:59:46.7176789Z failures:\r\n2026-12-31T22:59:46.7176879Z \r\n2026-12-31T22:59:46.7177209Z ---- production::tests::retrieval_dataset_lineage_tests::an_unacknowledged_original_outcome_never_becomes_a_dataset_by_reading stdout ----\r\n2026-12-31T22:59:46.7177593Z \r\n2026-12-31T22:59:46.7178129Z thread 'production::tests::retrieval_dataset_lineage_tests::an_unacknowledged_original_outcome_never_becomes_a_dataset_by_reading' (6248) panicked at hepta-learning-ledger/src\\retrieval_dataset_lineage_tests.rs:717:18:\r\n2026-12-31T22:59:46.7178799Z unexpected error: Indeterminate\r\n2026-12-31T22:59:46.7179078Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\r\n2026-12-31T22:59:46.7179310Z \r\n2026-12-31T22:59:46.7179313Z \r\n2026-12-31T22:59:46.7179376Z failures:\r\n2026-12-31T22:59:46.7179748Z     production::tests::retrieval_dataset_lineage_tests::an_unacknowledged_original_outcome_never_becomes_a_dataset_by_reading\r"
+      },
+      {
+        "test": "cognitive_store::recovery::tests::recovery_without_retained_descriptors_never_activates_a_writer",
+        "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+        "source_line": 401,
+        "panic": "assertion failed: matches!(... Err(CognitiveRecoveryError::Indeterminate(message)) if message == SqliteRecoveryError::Indeterminate.to_string())",
+        "log_start": 11276,
+        "log_end": 11303,
+        "actual_return_variant": "not printed by the original assertion; no successful-recovery result inferred",
+        "original_log_excerpt": "2026-12-31T23:01:27.6974594Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-journal\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6975571Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-wal\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6976445Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-shm\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6977226Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-journal\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6978004Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-wal\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6978758Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-shm\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6979723Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-journal\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6980494Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-wal\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6981260Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-shm\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6982024Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-journal\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6982796Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-wal\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6983646Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-shm\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6984900Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-journal\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6986206Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-wal\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6987573Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-shm\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6989135Z Windows SQLite NtCreateFile failure: status=0xc0000034, name=\"cognitive_1.sqlite3-journal\", relative=true, access=0x120089, share=0x1, disposition=0x1, options=0x200040\r\n2026-12-31T23:01:27.6989874Z \r\n2026-12-31T23:01:27.6990598Z thread 'cognitive_store::recovery::tests::recovery_without_retained_descriptors_never_activates_a_writer' (8400) panicked at hepta-memory/src\\cognitive_store_recovery_tests.rs:401:5:\r\n2026-12-31T23:01:27.6991657Z assertion failed: matches!(CognitiveStore::open_with_recovery(&layout,\r\n2026-12-31T23:01:27.6992981Z     CognitiveRecoveryRequirement::ExactCurrentCut(&anchor),\r\n2026-12-31T23:01:27.6993491Z     &recovery_authority(&owner), &RecoveryVerifier,).await,\r\n2026-12-31T23:01:27.6994031Z     Err(CognitiveRecoveryError::Indeterminate(message)) if message ==\r\n2026-12-31T23:01:27.6994556Z     SqliteRecoveryError::Indeterminate.to_string())\r\n2026-12-31T23:01:27.6995098Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\r\n2026-12-31T23:01:27.6995490Z \r\n2026-12-31T23:01:27.6995495Z \r\n2026-12-31T23:01:27.6995596Z failures:\r\n2026-12-31T23:01:27.6996097Z     cognitive_store::recovery::tests::recovery_without_retained_descriptors_never_activates_a_writer\r"
+      }
+    ],
+    "actual_preserved_negative_controls": [
+      {
+        "test": "witness::tests::recovery::complete_witness_recovery_rejects_sync_failure_and_releases_lock",
+        "original_result": "passed",
+        "log_line": 10789
+      },
+      {
+        "test": "witness::tests::recovery::readonly_handle_cannot_publish_a_recovered_witness_frontier",
+        "original_result": "passed",
+        "log_line": 10790
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "component": "Ledger",
+      "finding": "Two fixtures supply File::open read-only handles to recover, which must synchronize complete recovered witness bytes before returning a frontier. The exact original Windows target separately passed the mandatory read-only recovery refusal and recovery-sync failure/lock-release controls.",
+      "refusal_preserved": "recover_with_sync still calls the original File::sync_all and maps failure to Indeterminate. LockedFile errors map to Io(ErrorKind), not the reported Indeterminate.",
+      "production_path": "codex-rs/hepta-learning-ledger/src/witness.rs",
+      "production_blob": "11da928bf6cac3af1c275803785e04736a266ac0",
+      "supporting_original_negative_tests_blob": "e4475a836185659db1eacdd6cb02bb1d6e716c5e",
+      "repair": "Recover the original read/write owner normally, then inject a real read-only append handle using the already-existing test-only method. Preserve all complete bytes, historical acknowledgements, poisoned-state and WitnessLag assertions."
+    },
+    {
+      "component": "Memory",
+      "finding": "The non-Unix test assumes the platform has no retained-descriptor recovery backend. The fixed source includes the Windows retained-handle backend; its blanket Windows fixture is no longer a without-retained-proof case. The original failed matches expression did not print its actual result.",
+      "production_identity_path": "codex-rs/state/src/sqlite_recovery_windows.rs",
+      "production_blob": "2853acce6859b3b2c798b75048131b44740fc536",
+      "refusal_preserved": "HandleMetadata::read rejects PrivateFile NumberOfLinks != 1 with SqliteRecoveryError::Indeterminate, before source copy or writer activation.",
+      "repair": "On Windows create a real hardlink to the closed source before capturing the entire recovery tree. Preserve the original exact Indeterminate and unchanged-tree assertions. Also run the existing complete positive exact-current-cut writable recovery/persisted-activation test on Windows, unchanged except for its platform cfg.",
+      "limitation": "The new Windows positive path has not executed; any additional production failure remains a blocker rather than being inferred absent."
+    }
+  ],
+  "existing_append_fault_interface": {
+    "method": "LedgerWitnessStore::use_append_file_for_test",
+    "definition_path": "codex-rs/hepta-learning-ledger/src/witness_tests.rs",
+    "definition_blob": "fb5174baa14350cab3118a80f4be3bcca9f2cf93",
+    "definition": "pub(crate) fn use_append_file_for_test(&mut self, file: File) { self.qualification_append_file = Some(file); }",
+    "definition_availability": "witness.rs loads witness_tests.rs only under #[cfg(test)]. The method is absent from ordinary production.",
+    "storage_and_consumer": "witness.rs qualification_append_file field/init and advance replacement are under #[cfg(any(test, feature = \"qualification-legacy-write\"))]. All these original bytes remain unchanged.",
+    "exact_original_reference_use": "retrieval_dataset_lineage_tests.rs:651-658 already recovers the normal owner then uses the same read-only append injection; this earlier part of the failing method executed before its later second recovery failed."
+  },
+  "candidate": {
+    "commit": "4a72be91e0525ee93dfc5530d68240c33ff5883c",
+    "tree": "9fdac7049ff34890be132c5fe81301135264d26b",
+    "parents": [
+      "f2dc5083777c7f4e603a95a2ef4cf041fc970ef0"
+    ],
+    "source_files": [
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+        "base_git_blob": "f63a9cf2c92fc6ea061227992a9d56096154838a",
+        "after_git_blob": "82e57cdb1fb819f0e3f3148cfb7996476a90ce1f",
+        "before_bytes": 18929,
+        "after_bytes": 19087,
+        "before_sha256": "0418317e1b1081cc561d0126cc64302f5d99ec4cc5b19596cca80be930cac74b",
+        "after_sha256": "5221a6c7cc3e89741e41909c8c7cac20ac23e091f35e44702bc71b2ed526bb8d",
+        "complete_inverse": true,
+        "edits": [
+          {
+            "before": "    let file = if readonly_witness {\n        must(File::open(fixture.root.join(\"witness\")))\n    } else {\n        fixture.file(\"witness\")\n    };\n    let witness = must(LedgerWitnessStore::recover(file, binding()));",
+            "after": "    let mut witness = must(LedgerWitnessStore::recover(fixture.file(\"witness\"), binding()));\n    if readonly_witness {\n        // Recovery must synchronize the owner before read-only historical use.\n        // A real read-only handle still refuses any later attempted append.\n        witness.use_append_file_for_test(must(File::open(fixture.root.join(\"witness\"))));\n    }"
+          }
+        ]
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage_tests.rs",
+        "base_git_blob": "aaead82c940ad699d79f1f157d248894682eff9e",
+        "after_git_blob": "b182b5f87bbefdf498de06d399bff070bf15b6ed",
+        "before_bytes": 24649,
+        "after_bytes": 24835,
+        "before_sha256": "8b0f6d11ed098fbf58c34170058b6c5163331f9e577a8704c0bbbfe8d2a19e64",
+        "after_sha256": "fd0614eea8d60d4a7bc09314335d93329a22fa8e229ae482dedbb1b9a0138688",
+        "complete_inverse": true,
+        "edits": [
+          {
+            "before": "    drop(witness);\n    fixture.learning = LedgerWriter {\n        backend,\n        witness: must(LedgerWitnessStore::recover(\n            must(File::open(fixture.learning_files.root.join(\"witness\"))),\n            binding(),\n        )),\n        trust,\n    };",
+            "after": "    drop(witness);\n    let mut witness = must(LedgerWitnessStore::recover(\n        fixture.learning_files.file(\"witness\"),\n        binding(),\n    ));\n    // Preserve recovery sync and make every later witness append fail physically.\n    witness.use_append_file_for_test(must(File::open(\n        fixture.learning_files.root.join(\"witness\"),\n    )));\n    fixture.learning = LedgerWriter {\n        backend,\n        witness,\n        trust,\n    };"
+          }
+        ]
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+        "base_git_blob": "ca8f63bd038f04e358addc48214b0776b2947841",
+        "after_git_blob": "933640e356c06211cc527918a23c9ae22cf95619",
+        "before_bytes": 20942,
+        "after_bytes": 21411,
+        "before_sha256": "ce4122a956a1689017f066b3410b8178326f3b4702798bfb026b7f1a49f9e7b0",
+        "after_sha256": "43506af95b5ed2d9ece7802f397193b43a31d60efe089a1abef6019f428be5f0",
+        "complete_inverse": true,
+        "edits": [
+          {
+            "before": "#[cfg(unix)]\n#[tokio::test]\nasync fn exact_current_cut_recovers_writable_generation_and_persists_activation()",
+            "after": "#[cfg(any(unix, windows))]\n#[tokio::test]\nasync fn exact_current_cut_recovers_writable_generation_and_persists_activation()"
+          },
+          {
+            "before": "async fn recovery_without_retained_descriptors_never_activates_a_writer() {\n    let temp = TempDir::new().expect(\"temp dir\");\n    let owner = agent_id(95);\n    let (store, _, _) = seeded(&temp, &owner).await;\n    let anchor = store.recovery_anchor().await.expect(\"current witness\");\n    store.pool.close().await;\n    drop(store);\n\n    let layout = layout(&temp, &owner);\n    let before = capture_recovery_tree(layout.cognitive_root());",
+            "after": "async fn recovery_without_retained_descriptors_never_activates_a_writer() {\n    let temp = TempDir::new().expect(\"temp dir\");\n    let owner = agent_id(95);\n    let (store, _, _) = seeded(&temp, &owner).await;\n    let anchor = store.recovery_anchor().await.expect(\"current witness\");\n    #[cfg(windows)]\n    let database = store.path().to_path_buf();\n    store.pool.close().await;\n    drop(store);\n\n    let layout = layout(&temp, &owner);\n    #[cfg(windows)]\n    {\n        // Windows has a retained-handle backend. A real second link prevents\n        // its single-link identity proof without changing the recovery guard.\n        std::fs::hard_link(\n            &database,\n            layout.cognitive_root().join(\"unretained-source.alias\"),\n        )\n        .expect(\"create a source identity that cannot be retained\");\n    }\n    let before = capture_recovery_tree(layout.cognitive_root());"
+          }
+        ]
+      }
+    ],
+    "diff": {
+      "git_blob": "b58e2b72f9f433c7d6472b446459dfd85ebb162e",
+      "bytes": 3823,
+      "sha256": "6f352da09385f18eff3ee706433b97c098b74f7a6407b27fa340f626214d9774"
+    },
+    "remote_complete_blob_readback": [
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+        "git_blob": "82e57cdb1fb819f0e3f3148cfb7996476a90ce1f",
+        "complete_bytes_equal": true
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage_tests.rs",
+        "git_blob": "b182b5f87bbefdf498de06d399bff070bf15b6ed",
+        "complete_bytes_equal": true
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+        "git_blob": "933640e356c06211cc527918a23c9ae22cf95619",
+        "complete_bytes_equal": true
+      }
+    ],
+    "compare": {
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "files": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+          "sha": "82e57cdb1fb819f0e3f3148cfb7996476a90ce1f",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage_tests.rs",
+          "sha": "b182b5f87bbefdf498de06d399bff070bf15b6ed",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 4
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+          "sha": "933640e356c06211cc527918a23c9ae22cf95619",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 1
+        }
+      ]
+    },
+    "production_files_changed": 0,
+    "original_assertions_removed": 0,
+    "original_tests_removed": 0,
+    "original_budget_changes": 0,
+    "validation": {
+      "exact_source_preimages": true,
+      "complete_byte_inverses": true,
+      "git_object_readback": true,
+      "rustfmt": "NOT_RUN",
+      "rust_compile": "NOT_RUN",
+      "rust_tests": "NOT_RUN",
+      "windows_original_targets": "NOT_RUN",
+      "native_qualification": "NOT_RUN"
+    }
+  },
+  "proposed_controller": {
+    "parent": "4a72be91e0525ee93dfc5530d68240c33ff5883c",
+    "branch": "validation/hia-windows-recovery-fixtures-5ff1fe7-v2",
+    "workflow_path": ".github/workflows/hia-windows-identity-diagnostics-5ff1fe7.yml",
+    "retained_workflow_commit": "5158d43c269bc543a0fd475131fd883c45606bf3",
+    "retained_workflow_blob": "588ea05aaa15a6851dda5702ff7696af4325d419",
+    "retained_workflow_bytes": 6788,
+    "retained_workflow_sha256": "d4ecddfb98b594a82e058bfd9df6f24fa9b070c657e6154a9655d3d0704f1922",
+    "postimage_bytes": 6787,
+    "postimage_sha256": "ffd897faeda7c95e0e5f2bc2428a1df4da37f7dcd7a804fc0930e2beffd27428",
+    "edits": [
+      {
+        "before": "      - validation/hia-windows-identity-diagnostics-5ff1fe7-v1",
+        "after": "      - validation/hia-windows-recovery-fixtures-5ff1fe7-v2",
+        "count": 1
+      },
+      {
+        "before": "f2dc5083777c7f4e603a95a2ef4cf041fc970ef0",
+        "after": "4a72be91e0525ee93dfc5530d68240c33ff5883c",
+        "count": 2
+      },
+      {
+        "before": "81027347355c15c0d0f22ce55616e7c8f0634c73",
+        "after": "9fdac7049ff34890be132c5fe81301135264d26b",
+        "count": 1
+      },
+      {
+        "before": "windows-sqlite-identity-original-targets-f2dc5083",
+        "after": "windows-recovery-fixtures-original-targets-4a72be91",
+        "count": 1
+      }
+    ],
+    "complete_workflow_inverse": true,
+    "fixed_tested_source": "4a72be91e0525ee93dfc5530d68240c33ff5883c",
+    "fixed_tested_tree": "9fdac7049ff34890be132c5fe81301135264d26b",
+    "complete_target_labels_unchanged": true,
+    "original_test_flags_unchanged": true,
+    "original_internal_sharding_unchanged": true,
+    "original_job_timeout_minutes": 90,
+    "runner": "windows-latest",
+    "cancel_in_progress": false,
+    "before_after_exact_head_tree_and_clean_checks_unchanged": true,
+    "creation_does_not_dispatch": true,
+    "ref_update_pending_root_review": true
+  }
+}

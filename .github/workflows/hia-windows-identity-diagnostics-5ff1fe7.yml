@@ -1,0 +1,177 @@
+name: HIA Windows original SQLite identity failures
+
+on:
+  push:
+    branches:
+      - validation/hia-windows-recovery-fixtures-5ff1fe7-v2
+    paths:
+      - .github/workflows/hia-windows-identity-diagnostics-5ff1fe7.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hia-windows-identity::${{ github.ref }}::${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  test-windows-identity-diagnostic:
+    # Use the original Windows shard's MSVC setup and 90-minute job budget.
+    # This diagnostic executes both complete failed targets with their original
+    # internal sharding, assertions, and test timeout configuration.
+    timeout-minutes: 90
+    runs-on: windows-latest
+    name: Original Windows Memory and Ledger identity refusals
+    env:
+      HIA_SOURCE_SHA: 4a72be91e0525ee93dfc5530d68240c33ff5883c
+      HIA_SOURCE_TREE: 9fdac7049ff34890be132c5fe81301135264d26b
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: "true"
+    environment:
+      name: bazel
+      deployment: false
+
+    steps:
+      - name: Enable Git long paths before checkout
+        if: runner.os == 'Windows'
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        run: git config --global core.longpaths true
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: 4a72be91e0525ee93dfc5530d68240c33ff5883c
+          persist-credentials: false
+
+      - name: Verify the exact diagnostic source before execution
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $head = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $head -cne $env:HIA_SOURCE_SHA) {
+            throw "Diagnostic checkout does not match the pinned source."
+          }
+          $tree = (git rev-parse "HEAD^{tree}").Trim()
+          if ($LASTEXITCODE -ne 0 -or $tree -cne $env:HIA_SOURCE_TREE) {
+            throw "Diagnostic tree does not match the pinned source."
+          }
+          $dirty = @(git status --porcelain=v1 --untracked-files=all)
+          if ($LASTEXITCODE -ne 0 -or $dirty.Count -ne 0) {
+            throw "Diagnostic checkout is not clean."
+          }
+          Write-Host "Controller event: $env:GITHUB_SHA"
+          Write-Host "Diagnostic source: $head / $tree"
+
+      - name: Prepare Bazel CI
+        id: prepare_bazel
+        uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: x86_64-pc-windows-msvc
+          # Reuse the former monolithic Windows test cache for restores. Do
+          # not save it from every shard below; duplicate uploads would sit on
+          # the PR-blocking critical path after the useful test work is done.
+          cache-scope: bazel-test
+
+      - name: Run the two complete original failed targets
+        id: windows_test_shard
+        env:
+          BAZEL_TEST_SHARD: 2
+          BAZEL_TEST_SHARD_COUNT: 4
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # These are the two failed targets from original run 53014394937.
+          # Preserve every test and shard within each target and all original
+          # MSVC wrapper flags, assertions, and test timeout configuration.
+          selected_targets=(
+            //codex-rs/hepta-memory:hepta-memory-unit-tests
+            //codex-rs/hepta-learning-ledger:hepta-learning-ledger-unit-tests
+          )
+          printf "Original failed target: %s\n" "${selected_targets[@]}"
+
+          bazel_test_args=(
+            test
+            --platforms=//:windows_x86_64_msvc
+            --skip_incompatible_explicit_targets
+            --test_tag_filters=-argument-comment-lint
+            --test_verbose_timeout_warnings
+            --build_metadata=COMMIT_SHA=${HIA_SOURCE_SHA}
+            --build_metadata=TAG_windows_test_shard=${BAZEL_TEST_SHARD}
+          )
+
+          ./.github/scripts/run-bazel-ci.sh \
+            --print-failed-action-summary \
+            --print-failed-test-logs \
+            --windows-msvc-host-platform \
+            --remote-download-toplevel \
+            -- \
+            "${bazel_test_args[@]}" \
+            -- \
+            "${selected_targets[@]}"
+
+      - name: Report Windows loader fault modules
+        if: failure() && steps.windows_test_shard.outcome == 'failure' && !cancelled()
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          ./.github/scripts/report-windows-loader-faults.ps1
+          ./.github/scripts/probe-windows-fs-helper-loader.ps1
+
+      - name: Capture unverified MODULE.bazel.lock evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          python_bin=python3
+          if [[ "${RUNNER_OS}" == "Windows" ]]; then
+            python_bin=python
+          fi
+          "${python_bin}" .github/scripts/capture_module_lock_evidence.py \
+            --build-outcome '${{ steps.windows_test_shard.outcome }}' \
+            --prior-status '${{ job.status }}'
+
+      - name: Capture existing Bazel test logs and XML
+        if: always() && !cancelled()
+        continue-on-error: true
+        shell: pwsh
+        run: >-
+          python .github/scripts/capture_bazel_test_evidence.py
+          --build-outcome '${{ steps.windows_test_shard.outcome }}'
+          --prior-status '${{ job.status }}'
+
+      - name: Upload Bazel execution logs
+        if: always() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: windows-recovery-fixtures-original-targets-4a72be91
+          path: ${{ runner.temp }}/bazel-execution-logs
+          if-no-files-found: ignore
+
+      - name: Check for a clean worktree
+        if: always() && !cancelled()
+        uses: ./.github/actions/check-clean-worktree
+
+      - name: Verify the exact diagnostic source after execution
+        if: always() && !cancelled()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $head = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $head -cne $env:HIA_SOURCE_SHA) {
+            throw "Diagnostic checkout does not match the pinned source."
+          }
+          $tree = (git rev-parse "HEAD^{tree}").Trim()
+          if ($LASTEXITCODE -ne 0 -or $tree -cne $env:HIA_SOURCE_TREE) {
+            throw "Diagnostic tree does not match the pinned source."
+          }
+          $dirty = @(git status --porcelain=v1 --untracked-files=all)
+          if ($LASTEXITCODE -ne 0 -or $dirty.Count -ne 0) {
+            throw "Diagnostic checkout is not clean."
+          }
+          Write-Host "Controller event: $env:GITHUB_SHA"
+          Write-Host "Diagnostic source: $head / $tree"
+
