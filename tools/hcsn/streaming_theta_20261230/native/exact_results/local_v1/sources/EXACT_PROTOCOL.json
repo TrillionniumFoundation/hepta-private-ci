@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.theta-q48.exact-state.protocol.v1",
+  "base_commit": "f6e3c9529bd8f1e450b5b7be42dfb9327211b1cc",
+  "seed": 20261230,
+  "image_sha256": "a2d1a32490b4286f2cad05c277a6df31de977c4e1de32a6194dda2472ee406a1",
+  "acceptance_atol_rtol_for_f64_views": [2e-9, 2e-11],
+  "exact_acceptance": "Encoded u64 words and canonical codec/profile bytes must agree exactly. Fresh-process continuation matches same-partition in-process words exactly. No tolerance for boundary trajectory U -> U-1 -> U.",
+  "codec_contract": "Little-endian version 1, immutable words/profile, ordered mode IDs/rates/weights/A/G, exact F64 dt encoding, Q48/range/image/source identity, exact shape/count/length, SHA256 corruption trailer. Digest is not authentication or admission.",
+  "codec_rejections": ["version", "flags", "zero_batch", "count_over_cap", "count_mismatch", "truncated", "trailing_bytes", "integrity", "out_of_range_word", "duplicate_mode_id", "coefficient_mismatch", "nan_rate", "zero_dt", "fraction_bits", "expected_shape", "expected_image", "expected_mode_order", "expected_weights"],
+  "bounded_factory_checks": ["profile_mode_cap", "default_state_cap"],
+  "consumer_rejections": ["nonzero_f64", "grad_enabled", "shape", "image_binding", "source_binding", "mode_binding", "weights_binding", "dt_binding", "output_bound"],
+  "full_cases_batch_time_width_dt_state": [[1, 3, 2, 0.125, "default"], [2, 13, 3, 0.125, "nonzero"], [1, 9, 1, 0.125, "high"]],
+  "full_resume": {"batch": 1, "time": 19, "width": 2, "dt": 0.125, "split": 8, "state": "high", "fresh_os_process": true, "exact_comparison": "Same partition and F64 upstream state, exact q words", "monolithic_comparison": "F64 tolerance only: opposed-flow reduction can differ across partitions"},
+  "counterexample": {"rate": "0.75/4097", "dt": "4097/2^48", "A": "2^48-1", "G": 4097, "Q0": "2^60", "Z1": 281337571303426, "Z2": "2^48", "Q1": "2^60-1", "Q2": "2^60", "resume_in_fresh_process": true},
+  "planned_check_count": 35,
+  "expected_valid_native_calls": 21205,
+  "resource_policy": "Local F64 CPU using existing image; no native rebuild, prior suite rerun, optimizer update or training experiment.",
+  "evidence_policy": "Create-only results, pre-execution snapshots, all failures retained, frozen source/image hashes before/after, no threshold changes during execution.",
+  "scope": "Experimental state[2] type is ExactQ48State; only zero F64 initialization allowed. Host coefficients/loops/F64 readout remain host work. Changed cross-environment coefficients safely reject. Exact restoration does not make the profile an invariant domain. No owner, full-model bit equality, speed, full-model HIA or RSI claim."
+}
