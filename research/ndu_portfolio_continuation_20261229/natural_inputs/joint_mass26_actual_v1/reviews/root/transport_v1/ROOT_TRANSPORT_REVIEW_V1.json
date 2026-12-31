@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.joint26.root-transport-review.v1",
+  "reviewer": "root",
+  "status": "REVISION_REQUIRED_BEFORE_SCIENCE",
+  "source_root": "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1",
+  "run": {
+    "bytes": 17465,
+    "sha256": "d7bd952226cded43d9180a058c12f419d2a57c3acadff521067162269c39b69f"
+  },
+  "source_freeze": {
+    "bytes": 3147,
+    "sha256": "2f2afc31dc6b8a5b798467dbff6840f707dd6a4d5cdc10c800384c5306d534b3"
+  },
+  "full_read": [
+    "RUN_LOCAL.py",
+    "local_binding.py",
+    "local_driver.py",
+    "result_checks.py",
+    "BUILD_RUN.py",
+    "PROTOCOL_V1_ZH.md",
+    "SOURCE_CANDIDATE_V1.json",
+    "SOURCE_FREEZE_V1.json",
+    "LOCAL_INVOCATION_V1.json",
+    "LOCAL_RUN_V1.json"
+  ],
+  "previously_reviewed_exact_helpers": {
+    "actions_io": "d607e13ae3231423ee744aa30e2a4276fd15d7a72881f95c6e85560736da6c1d",
+    "completion_supervisor": "acb21fda4d9f7b9c8bc6ab4ef8d1224dc808c6b61f2ebb364002a450e9841048"
+  },
+  "mandatory_revisions": [
+    {
+      "id": "R1",
+      "location": "BUILD_RUN.py science_argv and generated RUN",
+      "finding": "Builder/RUN use --freeze-sha256; the pinned qualifier and local driver require --source-freeze-sha256.",
+      "effect": "EXACT_SCIENCE_ARGV rejects before supervise. Source finding only, no actual scientific failure.",
+      "change": "Correct the builder flag in an adjacent preserved revision and regenerate metadata only; retain the original request and unused actual/launch paths."
+    }
+  ],
+  "accepted_other_findings": [
+    "Exact26 payload/34 source originals and ROOT source review bound.",
+    "One isolated Python3.12.16 invocation and exact executable identities.",
+    "Original qualifier remains the sole scientific entry.",
+    "Six runtime files and loaded module paths checked before/after.",
+    "CPU1/AS512MiB/FSIZE2MiB and45/60/90-second bounds; no aggregate memory claim.",
+    "Fresh create-only actual namespace and no retries.",
+    "Child exit0 and ECHILD required before reading artifacts.",
+    "Exact110 science/114 actual/116 including host files.",
+    "79/25/109-member seals and candidate-before-reference order.",
+    "26/8 calls,8 returns/18 rejections,10 gates and null physical scope.",
+    "Final nonzero exit overrides earlier pass fields.",
+    "Retained32MiB includes2MiB task-source reserve and128KiB host; installed interpreter/stdlib remain environment dependencies, not copied artifacts."
+  ],
+  "actual_review_activity": {
+    "candidate_imports": 0,
+    "candidate_calls": 0,
+    "reference_calls": 0,
+    "supervisor_calls": 0,
+    "ast_calls": 0,
+    "models": 0,
+    "Git": 0
+  },
+  "authorization_written": false
+}

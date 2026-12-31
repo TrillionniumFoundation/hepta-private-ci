@@ -1,0 +1,403 @@
+{
+  "schema": "hepta.source-only-json-format-majorant.v1",
+  "not_an_actual_owner_record": true,
+  "method": "All numeric fields are replaced by quoted 20-digit strings, which strictly upper-bound their <=20-byte JSON integer encodings. All hex strings are 64 ASCII bytes; all variable identifiers are 96 safe ASCII bytes. Fixed member/plan sets and actual constant field names are retained. The fixed real-producer metadata shape is also included; its numeric fields receive the same conservative replacement. This is a format majorant, not a runtime observation.",
+  "maximum_scope_json_bytes": 11454,
+  "maximum_compact_proof_json_bytes": 14008,
+  "maximum_compact_proof_json": {
+    "schema": "hepta.copy15-storage-proof-record.v1",
+    "authority": "DENY_ALL",
+    "scope": {
+      "schema": "hepta.copy15-retained-scope.v1",
+      "authority": "DENY_ALL",
+      "scope": "storage-only; exact first planning pending batch",
+      "profile": "hepta.copy15-retained-f32-tree.v1",
+      "wire": "hepta.copy-f32-tree-wire.v1",
+      "source_generation": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "owner_file": {
+        "path_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "device": "99999999999999999999",
+        "inode": "99999999999999999999"
+      },
+      "run_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "objective_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "binding_scope": {
+        "original": {
+          "controller": {
+            "model_generation": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "objective_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "legal_actions_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "support_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "resource_profile_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          "decision": {
+            "model_generation": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "objective_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "legal_actions_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "support_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "resource_profile_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          "image": {
+            "model_generation": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "objective_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "legal_actions_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "support_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "resource_profile_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          "video": {
+            "model_generation": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "objective_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "legal_actions_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "support_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "resource_profile_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          }
+        },
+        "bound": {
+          "controller": {
+            "model_generation": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "objective_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "legal_actions_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "support_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "resource_profile_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          "decision": {
+            "model_generation": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "objective_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "legal_actions_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "support_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "resource_profile_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          "image": {
+            "model_generation": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "objective_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "legal_actions_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "support_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "resource_profile_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          "video": {
+            "model_generation": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "objective_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "legal_actions_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "support_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "resource_profile_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          }
+        },
+        "source_generation": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "authority": "DENY_ALL"
+      },
+      "local_frontiers": {
+        "controller": {
+          "run_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "process_id": "controller",
+          "epoch": "99999999999999999999",
+          "revision": "99999999999999999999",
+          "state_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "decision": {
+          "run_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "process_id": "decision",
+          "epoch": "99999999999999999999",
+          "revision": "99999999999999999999",
+          "state_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "image": {
+          "run_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "process_id": "image",
+          "epoch": "99999999999999999999",
+          "revision": "99999999999999999999",
+          "state_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "video": {
+          "run_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "process_id": "video",
+          "epoch": "99999999999999999999",
+          "revision": "99999999999999999999",
+          "state_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "batch_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "tickets": [
+        {
+          "frontier": {
+            "run_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "process_id": "controller",
+            "epoch": "99999999999999999999",
+            "revision": "99999999999999999999",
+            "state_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          "operation_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": "99999999999999999999",
+            "neural_calls": "99999999999999999999",
+            "events": "99999999999999999999",
+            "output_bytes": "99999999999999999999"
+          }
+        },
+        {
+          "frontier": {
+            "run_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "process_id": "decision",
+            "epoch": "99999999999999999999",
+            "revision": "99999999999999999999",
+            "state_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          "operation_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "action": "plan",
+          "cost": {
+            "dense_macs": "99999999999999999999",
+            "neural_calls": "99999999999999999999",
+            "events": "99999999999999999999",
+            "output_bytes": "99999999999999999999"
+          }
+        }
+      ],
+      "member_states": {
+        "controller": {
+          "phase": "READY",
+          "action_index": "99999999999999999999",
+          "wire_bytes": "99999999999999999999",
+          "state_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "decision": {
+          "phase": "READY",
+          "action_index": "99999999999999999999",
+          "wire_bytes": "99999999999999999999",
+          "state_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "image": {
+          "phase": "READY",
+          "action_index": "99999999999999999999",
+          "wire_bytes": "99999999999999999999",
+          "state_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "video": {
+          "phase": "READY",
+          "action_index": "99999999999999999999",
+          "wire_bytes": "99999999999999999999",
+          "state_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "snapshots": [
+        {
+          "process_id": "controller",
+          "revision": "99999999999999999999",
+          "state_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "payload_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "bytes": "99999999999999999999"
+        },
+        {
+          "process_id": "decision",
+          "revision": "99999999999999999999",
+          "state_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "payload_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "bytes": "99999999999999999999"
+        },
+        {
+          "process_id": "image",
+          "revision": "99999999999999999999",
+          "state_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "payload_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "bytes": "99999999999999999999"
+        },
+        {
+          "process_id": "video",
+          "revision": "99999999999999999999",
+          "state_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "payload_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "bytes": "99999999999999999999"
+        }
+      ],
+      "outbox": [
+        {
+          "operation_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "process_id": "controller",
+          "emission_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "acknowledged": "99999999999999999999",
+          "bytes": "99999999999999999999"
+        }
+      ],
+      "current_retained_bytes": "99999999999999999999",
+      "maximum_retained_bytes": "99999999999999999999",
+      "remaining": {
+        "dense_macs": "99999999999999999999",
+        "neural_calls": "99999999999999999999",
+        "events": "99999999999999999999",
+        "output_bytes": "99999999999999999999"
+      },
+      "used_operations_post_admit": "99999999999999999999",
+      "maximum_operations": "99999999999999999999",
+      "physical_database_size_is_not_retained_payload_bytes": true,
+      "observation_kind": "owner-and-frozen-actual-producers",
+      "producers": {
+        "image_adapter": {
+          "class": "ImageChoiceAdapter",
+          "source_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "video_adapter": {
+          "class": "DeferredVideoAdapter",
+          "source_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "learned_delegate": {
+          "class": "NeuralAdapter",
+          "source_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "copy_delegate": {
+          "class": "KnownImageCopyAdapter",
+          "source_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "video_delegate": {
+          "class": "VideoAdapter",
+          "source_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "image_model": {
+          "model": {
+            "class": "HCSNImage",
+            "source_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          "stem": {
+            "class": "HCSNStem",
+            "source_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          "input_projection_shape": [
+            "99999999999999999999",
+            "99999999999999999999"
+          ],
+          "head_shapes": [
+            [
+              "99999999999999999999",
+              [
+                "99999999999999999999",
+                "99999999999999999999"
+              ]
+            ],
+            [
+              "99999999999999999999",
+              [
+                "99999999999999999999",
+                "99999999999999999999"
+              ]
+            ]
+          ],
+          "parameter_shape_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "video_model": {
+          "model": {
+            "class": "HCSNPatches",
+            "source_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          "stem": {
+            "class": "HCSNStem",
+            "source_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          "input_projection_shape": [
+            "99999999999999999999",
+            "99999999999999999999"
+          ],
+          "head_shapes": [
+            [
+              "99999999999999999999",
+              [
+                "99999999999999999999",
+                "99999999999999999999"
+              ]
+            ],
+            [
+              "99999999999999999999",
+              [
+                "99999999999999999999",
+                "99999999999999999999"
+              ]
+            ]
+          ],
+          "parameter_shape_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "schema": "hepta.copy15-producer-shape-observation.v1",
+        "model_invocations": "99999999999999999999",
+        "authority": "DENY_ALL",
+        "trust_scope": "frozen loaded modules and immutable original parameters; not an arbitrary-code sandbox"
+      }
+    },
+    "plan_bounds": [
+      {
+        "key": "absent_video0",
+        "plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "maximum_retained_upper": "99999999999999999999"
+      },
+      {
+        "key": "absent_video1",
+        "plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "maximum_retained_upper": "99999999999999999999"
+      },
+      {
+        "key": "absent_video2",
+        "plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "maximum_retained_upper": "99999999999999999999"
+      },
+      {
+        "key": "absent_video3",
+        "plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "maximum_retained_upper": "99999999999999999999"
+      },
+      {
+        "key": "absent_video4",
+        "plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "maximum_retained_upper": "99999999999999999999"
+      },
+      {
+        "key": "learned_video0",
+        "plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "maximum_retained_upper": "99999999999999999999"
+      },
+      {
+        "key": "learned_video1",
+        "plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "maximum_retained_upper": "99999999999999999999"
+      },
+      {
+        "key": "learned_video2",
+        "plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "maximum_retained_upper": "99999999999999999999"
+      },
+      {
+        "key": "learned_video3",
+        "plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "maximum_retained_upper": "99999999999999999999"
+      },
+      {
+        "key": "learned_video4",
+        "plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "maximum_retained_upper": "99999999999999999999"
+      },
+      {
+        "key": "copy_video0",
+        "plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "maximum_retained_upper": "99999999999999999999"
+      },
+      {
+        "key": "copy_video1",
+        "plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "maximum_retained_upper": "99999999999999999999"
+      },
+      {
+        "key": "copy_video2",
+        "plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "maximum_retained_upper": "99999999999999999999"
+      },
+      {
+        "key": "copy_video3",
+        "plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "maximum_retained_upper": "99999999999999999999"
+      },
+      {
+        "key": "copy_video4",
+        "plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "maximum_retained_upper": "99999999999999999999"
+      }
+    ],
+    "all_prefixes_bound": "99999999999999999999",
+    "full_table_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "proof_is_not_an_owner_ticket": true
+  },
+  "source_or_model_executions": 0
+}

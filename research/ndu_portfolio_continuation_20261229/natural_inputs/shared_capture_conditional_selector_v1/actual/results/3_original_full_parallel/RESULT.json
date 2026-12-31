@@ -1,0 +1,408 @@
+{
+  "actual_physical": {
+    "dense_macs": 2506240,
+    "events": 476,
+    "neural_calls": 10
+  },
+  "bindings": {
+    "controller": {
+      "legal_actions_digest": "9628053e1678315b447eb95cdc8b61e71f23b9979dad090d1ba46881ad290a76",
+      "model_generation": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+      "objective_digest": "c1a89d6c3e69d34ff44f52b7b4d5bca39b1abbe5f33df294706aee8e9635f64a",
+      "resource_profile_digest": "3022677df42a2d1ac2d3252dbc5d4a39826545ccc8be546b5b88c5f3bcba4b1b",
+      "support_digest": "8432541f36a593dfca4a8f8a98710167a54acb6812f7ad0eccb9d8bb1a5b64be"
+    },
+    "members": {
+      "image": {
+        "legal_actions_digest": "c758fd86015a1b87a6a5d22a5476180736928cbd425036deec6538e7497bd328",
+        "model_generation": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+        "objective_digest": "c1a89d6c3e69d34ff44f52b7b4d5bca39b1abbe5f33df294706aee8e9635f64a",
+        "resource_profile_digest": "18f125b98311ca3e6f97397b647a9b67d9b02b2491219d8274b9da664ca0c92b",
+        "support_digest": "50c69c4639832fda7527b64de5d516149d934ae7b01d0573b0edb3e9eac7ec5b"
+      },
+      "video": {
+        "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+        "model_generation": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+        "objective_digest": "c1a89d6c3e69d34ff44f52b7b4d5bca39b1abbe5f33df294706aee8e9635f64a",
+        "resource_profile_digest": "18f125b98311ca3e6f97397b647a9b67d9b02b2491219d8274b9da664ca0c92b",
+        "support_digest": "5e1b1836a74557f48626f3a196bb174343e43fadbe2408ec2b1dfee848071ee7"
+      }
+    }
+  },
+  "common_problem": {
+    "capture_id": "scooter-black",
+    "comparison_scope": "fixed canonical prefix plans; copy is a separately legal known-past reference",
+    "dynamics": {
+      "catalog": "image absent/present x first 0..4 video outputs; front-loaded parallel",
+      "cleanup_and_close_fee": "charged in final stage rate",
+      "each_video_weight": "1/8",
+      "horizon": 8,
+      "image_weight": "1/2",
+      "missing_loss": 1,
+      "plan_once_then_execute": true,
+      "profile_F64": [
+        1.0,
+        0.02,
+        0.005,
+        0.1,
+        4.0,
+        0.03125
+      ],
+      "risk_reveal": "terminal future only, no intermediate exogenous observation",
+      "schema": "hepta.shared-capture-conditional-objective.v1",
+      "setup_fee": "one common outer h inverse after native work has been recorded"
+    },
+    "future_targets_supplied": false,
+    "hard_limits": {
+      "dense_macs": 2506240,
+      "events": 476,
+      "neural_calls": 10,
+      "output_bytes": 52288
+    },
+    "input_tensor_digests": {
+      "image": "4f335244a8d91a7d52f1b6d4e72bfceae10d66b00d815db15029eb1962c3c43a",
+      "video": "0117ec1beeba5808d52476bbb9d119b5632f7cee49c1c91a0419f563907e9088"
+    },
+    "model_family_generation": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+    "past_sha256": "eb29c18a1dd2661977649f942dd66522a271392b55c4e4b38379f028a767d988",
+    "prices": {
+      "host_time_is_measured_separately": true,
+      "native_tick_price": 1,
+      "native_work_is_not_cpu_instructions": true,
+      "owner_operation_ticks": 100000,
+      "resource_ticks_per_unit": [
+        10,
+        1000000,
+        10000,
+        10
+      ],
+      "scale": 10000000000,
+      "schema": "hepta.shared-capture-conditional-prices.v1",
+      "selector_fixed_ticks": 1000000,
+      "selector_reservations": 2,
+      "setup_coordinator_operations": 1
+    },
+    "schema": "hepta.conditional-selector-common-problem.v1",
+    "terminal_score": {
+      "future_frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "image_is_future_prediction": false,
+      "image_shape": [
+        1,
+        28,
+        28
+      ],
+      "image_target": "original gray [77,150,29] frame3 crop[2:30,2:30]",
+      "loss_encoding": "struct.pack('>d', finite_F64).hex(), 16 lowercase digits",
+      "missing_output_loss": 1,
+      "mse_arithmetic": "math.fsum of F64 squared differences divided by element count",
+      "past_frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "schema": "hepta.shared-capture-prefix-pixel-score.v1",
+      "semantic_alignment_claim": false,
+      "target_arithmetic": "original uint8-to-F32 normalization; exact F32 elements lifted to F64",
+      "utility": "-image_loss/2-sum(video_frame_losses)/8",
+      "video_frame_shape": [
+        1,
+        3,
+        32,
+        32
+      ],
+      "window_start": 0
+    }
+  },
+  "complete": true,
+  "final_frontiers": {
+    "controller": {
+      "epoch": 0,
+      "process_id": "controller",
+      "revision": 11,
+      "run_id": "conditional",
+      "state_digest": "bf8546c5315864d4af978a975d3f0f2e96444f7681b2360b2e1ed134aa512028"
+    },
+    "image": {
+      "epoch": 0,
+      "process_id": "image",
+      "revision": 2,
+      "run_id": "conditional",
+      "state_digest": "ccf2e1a053719bea92397f134015edcb53afbdac82955ffb72e83f160b1dec45"
+    },
+    "video": {
+      "epoch": 0,
+      "process_id": "video",
+      "revision": 8,
+      "run_id": "conditional",
+      "state_digest": "31e11ff8c518d7898b206be1b2599e0c7d41914e0928c7750abba36f40121213"
+    }
+  },
+  "final_members": {
+    "image": {
+      "action_index": 2,
+      "emissions": 1,
+      "phase": "TERMINAL"
+    },
+    "video": {
+      "action_index": 8,
+      "emissions": 4,
+      "phase": "TERMINAL"
+    }
+  },
+  "fresh_native_calls": null,
+  "full_setup_ndu_value": null,
+  "future_target_values_read": false,
+  "host_whole_case_seconds": 0.1468848360091215,
+  "logical_output_bytes": 52288,
+  "model_family_generation": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+  "model_flags": {
+    "image": {
+      "requires_grad": {
+        "decoder.0.bias": false,
+        "decoder.0.weight": false,
+        "decoder.2.bias": false,
+        "decoder.2.weight": false,
+        "stem.blocks.0.drive.bias": false,
+        "stem.blocks.0.drive.weight": false,
+        "stem.blocks.0.gate.bias": false,
+        "stem.blocks.0.gate.weight": false,
+        "stem.blocks.0.out.bias": false,
+        "stem.blocks.0.out.weight": false,
+        "stem.blocks.0.time.bias": false,
+        "stem.blocks.0.time.weight": false,
+        "stem.blocks.1.drive.bias": false,
+        "stem.blocks.1.drive.weight": false,
+        "stem.blocks.1.gate.bias": false,
+        "stem.blocks.1.gate.weight": false,
+        "stem.blocks.1.out.bias": false,
+        "stem.blocks.1.out.weight": false,
+        "stem.blocks.1.time.bias": false,
+        "stem.blocks.1.time.weight": false,
+        "stem.input_projection.bias": false,
+        "stem.input_projection.weight": false
+      },
+      "training": {
+        "": false,
+        "decoder": false,
+        "decoder.0": false,
+        "decoder.1": false,
+        "decoder.2": false,
+        "decoder.3": false,
+        "stem": false,
+        "stem.blocks": false,
+        "stem.blocks.0": false,
+        "stem.blocks.0.drive": false,
+        "stem.blocks.0.gate": false,
+        "stem.blocks.0.out": false,
+        "stem.blocks.0.time": false,
+        "stem.blocks.1": false,
+        "stem.blocks.1.drive": false,
+        "stem.blocks.1.gate": false,
+        "stem.blocks.1.out": false,
+        "stem.blocks.1.time": false,
+        "stem.heads": false,
+        "stem.input_projection": false
+      }
+    },
+    "video": {
+      "requires_grad": {
+        "head.0.bias": false,
+        "head.0.weight": false,
+        "head.2.bias": false,
+        "head.2.weight": false,
+        "stem.blocks.0.drive.bias": false,
+        "stem.blocks.0.drive.weight": false,
+        "stem.blocks.0.gate.bias": false,
+        "stem.blocks.0.gate.weight": false,
+        "stem.blocks.0.out.bias": false,
+        "stem.blocks.0.out.weight": false,
+        "stem.blocks.0.time.bias": false,
+        "stem.blocks.0.time.weight": false,
+        "stem.blocks.1.drive.bias": false,
+        "stem.blocks.1.drive.weight": false,
+        "stem.blocks.1.gate.bias": false,
+        "stem.blocks.1.gate.weight": false,
+        "stem.blocks.1.out.bias": false,
+        "stem.blocks.1.out.weight": false,
+        "stem.blocks.1.time.bias": false,
+        "stem.blocks.1.time.weight": false,
+        "stem.input_projection.bias": false,
+        "stem.input_projection.weight": false
+      },
+      "training": {
+        "": false,
+        "head": false,
+        "head.0": false,
+        "head.1": false,
+        "head.2": false,
+        "stem": false,
+        "stem.blocks": false,
+        "stem.blocks.0": false,
+        "stem.blocks.0.drive": false,
+        "stem.blocks.0.gate": false,
+        "stem.blocks.0.out": false,
+        "stem.blocks.0.time": false,
+        "stem.blocks.1": false,
+        "stem.blocks.1.drive": false,
+        "stem.blocks.1.gate": false,
+        "stem.blocks.1.out": false,
+        "stem.blocks.1.time": false,
+        "stem.heads": false,
+        "stem.input_projection": false
+      }
+    }
+  },
+  "model_parameter_digests": {
+    "image": "800ef51aca26aee829cdd25cf0a3b6bb489b04f6a1ed7a4d0a8db7c35d7add92",
+    "video": "7cf820e075cdcbfec2b970afe57ba51c77b768463e8ea06bdd05e93af2d86733"
+  },
+  "native_history": [],
+  "native_work": 0,
+  "output": {
+    "bytes": 52288,
+    "entries": [
+      {
+        "bytes": 3136,
+        "encoding": "float32-little-endian-C",
+        "frame": 3,
+        "kind": "image",
+        "offset": 0,
+        "sha256": "be5d3aab166ec72317304981054fa46dfc9c954f3841f8778d50adcabf31ed78",
+        "shape": [
+          1,
+          28,
+          28
+        ]
+      },
+      {
+        "bytes": 12288,
+        "encoding": "float32-little-endian-C",
+        "frame": 4,
+        "kind": "video",
+        "offset": 3136,
+        "sha256": "f19f027aa36a6cc503f320cdbb2940f11f323410340cf731ab07aa4a8f906f97",
+        "shape": [
+          1,
+          3,
+          32,
+          32
+        ]
+      },
+      {
+        "bytes": 12288,
+        "encoding": "float32-little-endian-C",
+        "frame": 5,
+        "kind": "video",
+        "offset": 15424,
+        "sha256": "2e62451605810cdf8a3e80fc3d4286c81025bd163257042f598095c27371a263",
+        "shape": [
+          1,
+          3,
+          32,
+          32
+        ]
+      },
+      {
+        "bytes": 12288,
+        "encoding": "float32-little-endian-C",
+        "frame": 6,
+        "kind": "video",
+        "offset": 27712,
+        "sha256": "24af2033cb36f78e809d955c8c849e2f9059fd8843c56f6bc77a7f9396a933d6",
+        "shape": [
+          1,
+          3,
+          32,
+          32
+        ]
+      },
+      {
+        "bytes": 12288,
+        "encoding": "float32-little-endian-C",
+        "frame": 7,
+        "kind": "video",
+        "offset": 40000,
+        "sha256": "0249abc3675c75511ab86f3ed76221b8c2fca6ccaf271abf025f58a3535ac382",
+        "shape": [
+          1,
+          3,
+          32,
+          32
+        ]
+      }
+    ],
+    "sha256": "7147f1e767715332c809aa557d71e61c411b11789a5316a13e4eea2561ef9e56"
+  },
+  "owner_run": {
+    "initial": {
+      "dense_macs": 2506240,
+      "events": 476,
+      "neural_calls": 10,
+      "output_bytes": 52288
+    },
+    "maximum_operations": 32,
+    "objective": "c1a89d6c3e69d34ff44f52b7b4d5bca39b1abbe5f33df294706aee8e9635f64a",
+    "remaining": {
+      "dense_macs": 0,
+      "events": 0,
+      "neural_calls": 0,
+      "output_bytes": 0
+    },
+    "run_id": "conditional",
+    "used_operations": 21
+  },
+  "partial_resume": false,
+  "policy": "original_full_parallel",
+  "raw_attempts": {
+    "image": 1,
+    "video": 1
+  },
+  "raw_returns": {
+    "image": 1,
+    "video": 1
+  },
+  "request": {
+    "capture_id": "scooter-black",
+    "capture_index": 5,
+    "features": {
+      "cell": 2,
+      "last_rgb_sum": 401416,
+      "temporal_abs_sum": 32303
+    },
+    "image_sha256": "5cc0270173a83bad18d860dd041ada490d412de1cf44f45220ad804f4c121249",
+    "input_tensor_digests": {
+      "image": "4f335244a8d91a7d52f1b6d4e72bfceae10d66b00d815db15029eb1962c3c43a",
+      "video": "0117ec1beeba5808d52476bbb9d119b5632f7cee49c1c91a0419f563907e9088"
+    },
+    "past_frame_sha256": [
+      "83a064af3498151286d252fc27cd3174f64b79088177c75f432306c3eccb0fd2",
+      "52298cfc4881384627c72e7e65da78dba661eea909f241158c36cbd59aee60c2",
+      "5f3aedfd062e12b047be41c80bc0652cac093ce7a5a24ce1e9c7e2b0574c2753",
+      "8014bcda6a999b5be8b9f44916bc5e6ef0cbe5e247189e293ba57d0c774299f6"
+    ],
+    "past_sha256": "eb29c18a1dd2661977649f942dd66522a271392b55c4e4b38379f028a767d988",
+    "request_id": "davis:test:scooter-black:w0000",
+    "split": "test",
+    "window_start": 0
+  },
+  "schema": "hepta.conditional-selector-actual-trajectory.v1",
+  "setup_fee_ticks": 1100000,
+  "stage_fee_ticks": [
+    14975520,
+    5331680,
+    3662720,
+    3616640,
+    3662720,
+    3616640,
+    3662720,
+    3816640
+  ],
+  "timing_includes_owner_io_native_wait_and_models": true,
+  "value": null
+}

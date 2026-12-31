@@ -1,0 +1,925 @@
+{
+  "schema": "hepta.belief28.literal-output-crosswalk.v2",
+  "status": "SOURCE_ONLY_LITERAL_WRITER_MAPPING_NOT_ACTUAL",
+  "method": "Read original literal case ranges, manual plan IDs and writer suffixes; JavaScript enumeration only, no Python AST/import/candidate.",
+  "basis": [
+    {
+      "relative_path": "science_repo/exact_finite_belief_qualification_v1/qb_limits.py",
+      "bytes": 2835,
+      "sha256": "c83f439705ecfe324bef0db08a271028ea2cbfc11d7a00fa3fc47d948602e5b9",
+      "blob": "4ef65fc012481f08f01cbaa695df068fc2816970"
+    },
+    {
+      "relative_path": "science_repo/exact_finite_belief_qualification_v1/qb_cases.py",
+      "bytes": 6292,
+      "sha256": "9b5f686d89e408b9a2d484642f5e98c40ac05b9a4cf1b97d04fb287dfd8afc0f",
+      "blob": "4aebfd8df57ed5a826312ccd39ab090aa53c35b3"
+    },
+    {
+      "relative_path": "science_repo/exact_finite_belief_qualification_v1/qb_run.py",
+      "bytes": 8979,
+      "sha256": "f9b164d792877b3bab7a410e22f046bbf9cb47d6417b20dca5976e46cc838463",
+      "blob": "19f49b8f62488a7c48191ff62db6abe5a4b1d713"
+    },
+    {
+      "relative_path": "science_repo/exact_finite_belief_qualification_v1/qb_io.py",
+      "bytes": 7239,
+      "sha256": "ae874c56cf538d66697ce2f0d9ae1909e2792041a81a193906c65b710ce182bc",
+      "blob": "f9d51077137571e373e93c62d2af676734946d7b"
+    },
+    {
+      "relative_path": "science_repo/exact_finite_belief_qualification_v1/qualify_belief.py",
+      "bytes": 12659,
+      "sha256": "afb9ab7ae9e3248c01eb7824bd77d1a44af93f7035763029e0557b944fe5a9f2",
+      "blob": "454e2849669550ac1d97aa416a493baaa6ca8fa9"
+    }
+  ],
+  "manual_plan": {
+    "relative_path": "core_basis/MANUAL_CASE_PLAN_V1.json",
+    "bytes": 6072,
+    "sha256": "4c523045275d7a78119bad69af4f492d3e76b7f5cdaf6a82f1f93194c49928a8"
+  },
+  "case_ids": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20"
+  ],
+  "normal_scientific_files": 111,
+  "science_allowed_union_files": 141,
+  "allowed_union_is_not_simultaneous_count": true,
+  "normal_output_files_including_transport_and_metadata": 125,
+  "actual_output_file_cap": 128,
+  "rows": [
+    {
+      "path": "ARTIFACT_MANIFEST.json",
+      "writer": "qb_io.py:Evidence.finish_manifest",
+      "phase": "fixed_top_level",
+      "normal_success": true
+    },
+    {
+      "path": "BOOTSTRAP_FAILURE.json",
+      "writer": "qualify_belief.py:bootstrap_failure",
+      "phase": "bootstrap_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "CANDIDATE_OUTPUT_SEAL.json",
+      "writer": "qb_run.py:run",
+      "phase": "fixed_top_level",
+      "normal_success": true
+    },
+    {
+      "path": "CANDIDATE_PARTIAL.jsonl",
+      "writer": "qb_io.py:Evidence.append",
+      "phase": "fixed_top_level",
+      "normal_success": true
+    },
+    {
+      "path": "CORE_MODULE_ADMISSION.json",
+      "writer": "qb_run.py:run",
+      "phase": "fixed_top_level",
+      "normal_success": true
+    },
+    {
+      "path": "ENVIRONMENT.json",
+      "writer": "qualify_belief.py:main",
+      "phase": "fixed_top_level",
+      "normal_success": true
+    },
+    {
+      "path": "INPUT_SEAL.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "fixed_top_level",
+      "normal_success": true
+    },
+    {
+      "path": "QUALIFICATION.json",
+      "writer": "qualify_belief.py:main",
+      "phase": "fixed_top_level",
+      "normal_success": true
+    },
+    {
+      "path": "RETENTION_FAILURE.json",
+      "writer": "qualify_belief.py:main",
+      "phase": "retention_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "SOURCE_AFTER.json",
+      "writer": "qualify_belief.py:main",
+      "phase": "fixed_top_level",
+      "normal_success": true
+    },
+    {
+      "path": "SOURCE_BEFORE.json",
+      "writer": "qualify_belief.py:main",
+      "phase": "fixed_top_level",
+      "normal_success": true
+    },
+    {
+      "path": "TERMINAL_GATE.json",
+      "writer": "qualify_belief.py:main",
+      "phase": "fixed_top_level",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P01/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P01/CORE_INPUT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P01/CORE_RESULT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P01/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P01/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P01/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/P02/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P02/CORE_INPUT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P02/CORE_RESULT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P02/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P02/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P02/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/P03/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P03/CORE_INPUT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P03/CORE_RESULT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P03/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P03/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P03/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/P04/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P04/CORE_INPUT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P04/CORE_RESULT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P04/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P04/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P04/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/P05/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P05/CORE_INPUT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P05/CORE_RESULT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P05/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P05/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P05/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/P06/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P06/CORE_INPUT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P06/CORE_RESULT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P06/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P06/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P06/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/P07/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P07/CORE_INPUT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P07/CORE_RESULT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P07/EXTERNAL_MUTATION.json",
+      "writer": "qb_cases.py:mutate_external_after_call",
+      "phase": "after_one_candidate_P07_without_second_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P07/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P07/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P07/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/P08/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P08/CORE_INPUT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P08/CORE_RESULT.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate_immutable_record",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P08/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P08/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/P08/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R01/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R01/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R01/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R01/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R02/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R02/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R02/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R02/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R03/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R03/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R03/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R03/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R04/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R04/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R04/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R04/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R05/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R05/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R05/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R05/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R06/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R06/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R06/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R06/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R07/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R07/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R07/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R07/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R08/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R08/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R08/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R08/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R09/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R09/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R09/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R09/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R10/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R10/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R10/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R10/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R11/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R11/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R11/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R11/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R12/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R12/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R12/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R12/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R13/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R13/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R13/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R13/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R14/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R14/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R14/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R14/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R15/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R15/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R15/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R15/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R16/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R16/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R16/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R16/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R17/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R17/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R17/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R17/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R18/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R18/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R18/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R18/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R19/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R19/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R19/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R19/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    },
+    {
+      "path": "cases/R20/CANDIDATE.json",
+      "writer": "qb_run.py:run",
+      "phase": "candidate",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R20/INPUT.json",
+      "writer": "qb_cases.py:prepare",
+      "phase": "before_first_update",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R20/REFERENCE_CHECK.json",
+      "writer": "qb_run.py:run",
+      "phase": "postseal_reference",
+      "normal_success": true
+    },
+    {
+      "path": "cases/R20/UNEXPECTED.json",
+      "writer": "qb_run.py:observe_exception",
+      "phase": "unexpected_failure_only",
+      "normal_success": false
+    }
+  ]
+}

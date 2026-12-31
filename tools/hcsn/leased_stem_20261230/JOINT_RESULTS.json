@@ -1,0 +1,160 @@
+{
+  "artifact": {
+    "backend": "hia-f64",
+    "bytes": 156746,
+    "core": "fff8ca5f36cfe0e2f7e2f2953850a0ab906f2a4161d6176ada0315cc883aeee9",
+    "exact_memory_is_authored_state_machine": true,
+    "filename": "hepta_hcsn_leased_stem_v1.npz",
+    "float32_parameters": 37380,
+    "float64_memory_parameters": 30,
+    "model": "e83a67a5ec847e38e0595704aff7414819d22361c7f9149effc23916045c0173",
+    "runtime": "2ac2d077c6faab3a94c1a9724e9db7ed2f0501d6200e196984524bbb378b5ed0",
+    "sha256": "a6033e935f82dbb06b7c54c66f9ec9e7103404314e0f5670a09ebcc216f5614e"
+  },
+  "cold_process_crash": {
+    "continuation_events": 64,
+    "exact_match": true,
+    "failure_point": "uncommitted event insertion before state update and COMMIT",
+    "killed_worker_returncode": -9,
+    "restored_sessions": 4,
+    "rollback_epoch": 3,
+    "source_and_target_cores_differ": true
+  },
+  "construction": "direct authored coefficients and exact-state program; no optimizer",
+  "gpu_calls": 0,
+  "native_full_trace": {
+    "bitwise_equal": true,
+    "continuous_state_scalars": 316,
+    "events": 24,
+    "native_function_calls": 9024,
+    "shared_host_projection_and_gate_math": true
+  },
+  "optimizer_steps": 0,
+  "panels": {
+    "conflicting_receipts": {
+      "exact_memory_edit": {
+        "cases": 60,
+        "correct_after": 60,
+        "correct_before": 54,
+        "exact_finite_state_baseline": 60,
+        "identical_terminal_inputs": true,
+        "lost_old_correct": 0,
+        "nontrivial_history_cases": 40,
+        "other_head_max_error": 0.0
+      },
+      "threshold_edit": {
+        "cases": 60,
+        "correct_after": 54,
+        "correct_before": 26,
+        "exact_finite_state_baseline": 60,
+        "identical_terminal_inputs": true,
+        "lost_old_correct": 0,
+        "nontrivial_history_cases": 40,
+        "other_head_max_error": 0.0
+      }
+    },
+    "development": {
+      "exact_memory_edit": {
+        "cases": 60,
+        "correct_after": 60,
+        "correct_before": 60,
+        "exact_finite_state_baseline": 60,
+        "identical_terminal_inputs": true,
+        "lost_old_correct": 0,
+        "nontrivial_history_cases": 40,
+        "other_head_max_error": 0.0
+      },
+      "threshold_edit": {
+        "cases": 60,
+        "correct_after": 60,
+        "correct_before": 51,
+        "exact_finite_state_baseline": 60,
+        "identical_terminal_inputs": true,
+        "lost_old_correct": 0,
+        "nontrivial_history_cases": 40,
+        "other_head_max_error": 0.0
+      }
+    },
+    "fresh_confirmatory": {
+      "exact_memory_edit": {
+        "cases": 180,
+        "correct_after": 180,
+        "correct_before": 106,
+        "exact_finite_state_baseline": 180,
+        "identical_terminal_inputs": true,
+        "lost_old_correct": 0,
+        "nontrivial_history_cases": 120,
+        "other_head_max_error": 0.0
+      },
+      "threshold_edit": {
+        "cases": 180,
+        "correct_after": 106,
+        "correct_before": 76,
+        "exact_finite_state_baseline": 180,
+        "identical_terminal_inputs": true,
+        "lost_old_correct": 0,
+        "nontrivial_history_cases": 120,
+        "other_head_max_error": 0.0
+      }
+    },
+    "initial_heldout": {
+      "exact_memory_edit": {
+        "cases": 120,
+        "correct_after": 120,
+        "correct_before": 110,
+        "exact_finite_state_baseline": 120,
+        "identical_terminal_inputs": true,
+        "lost_old_correct": 0,
+        "nontrivial_history_cases": 80,
+        "other_head_max_error": 0.0
+      },
+      "threshold_edit": {
+        "cases": 120,
+        "correct_after": 110,
+        "correct_before": 63,
+        "exact_finite_state_baseline": 120,
+        "identical_terminal_inputs": true,
+        "lost_old_correct": 0,
+        "nontrivial_history_cases": 80,
+        "other_head_max_error": 0.0
+      }
+    },
+    "long_delay": {
+      "exact_memory_edit": {
+        "cases": 60,
+        "correct_after": 60,
+        "correct_before": 24,
+        "exact_finite_state_baseline": 60,
+        "identical_terminal_inputs": true,
+        "lost_old_correct": 0,
+        "nontrivial_history_cases": 40,
+        "other_head_max_error": 0.0
+      },
+      "threshold_edit": {
+        "cases": 60,
+        "correct_after": 24,
+        "correct_before": 20,
+        "exact_finite_state_baseline": 60,
+        "identical_terminal_inputs": true,
+        "lost_old_correct": 0,
+        "nontrivial_history_cases": 40,
+        "other_head_max_error": 0.0
+      }
+    }
+  },
+  "saved_artifact_cold_consumer": {
+    "core": "fff8ca5f36cfe0e2f7e2f2953850a0ab906f2a4161d6176ada0315cc883aeee9",
+    "events": 24,
+    "exact_match": true,
+    "final_state_digest": "73d0aae211c4f6b8475394c0dae9ef01c951808eebe7302029fc749bdb5c5474",
+    "model": "e83a67a5ec847e38e0595704aff7414819d22361c7f9149effc23916045c0173",
+    "outputs_digest": "6ddb7a3debdff27bbe61717cc63e765d9e46325e292102a6f6e503a7887fc060",
+    "receipt": -1,
+    "receipt_cursor": 12
+  },
+  "schema": "hepta.hcsn.leased-stem-qualification.v1",
+  "scope": "local research stem and finite numeric task; not a general multimodal foundation model or autonomous RSI",
+  "selection_note": "first four panel families informed exact-memory revision; fresh confirmatory seeds use the same task family",
+  "task": "explicit typed receipt memory; terminal inputs identical across labels",
+  "wall_seconds": 254.66140459300004
+}

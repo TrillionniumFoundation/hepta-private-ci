@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.joint-mass-sensitivity.source-freeze.v1",
+  "status": "SOURCE_ONLY_DRAFT_REVIEW_REQUIRED",
+  "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_repository_prefix": "research/ndu_portfolio_continuation_20261229/joint_mass_sensitivity_v1",
+  "storage": "Immutable Git blobs only; no tree, commit, ref, local directory or executable bundle was created.",
+  "files": [
+    {
+      "path": "science_repo/joint_mass_sensitivity_v1/work.py",
+      "group": "runtime_guard",
+      "bytes": 6351,
+      "lines": 172,
+      "sha256": "dc218166f4949d81b11fda6e1fd5a7e920e587222781bf6fcbe6287cbb40e60f",
+      "git_blob_sha1": "f7a10a3bd48a089428277044bc84d89012d798aa"
+    },
+    {
+      "path": "science_repo/joint_mass_sensitivity_v1/contract.py",
+      "group": "runtime_guard",
+      "bytes": 5480,
+      "lines": 154,
+      "sha256": "6031653e56680ca99c3d6b909fc92fc2494ad90c04a400e20ee962980a64166e",
+      "git_blob_sha1": "940725427776dad1cb0b6b52fb5d4bb66dbe1347"
+    },
+    {
+      "path": "science_repo/joint_mass_sensitivity_v1/core.py",
+      "group": "runtime_formula",
+      "bytes": 6233,
+      "lines": 148,
+      "sha256": "81cb45b76df53a4bcd9fd978c7b0a554583b3ce86f8f7feedce7d2b305bf6737",
+      "git_blob_sha1": "1b2aecdae00a9d3f622b1f7d0034cd2843d3a06d"
+    },
+    {
+      "path": "science_repo/joint_mass_sensitivity_v1/__init__.py",
+      "group": "runtime_formula",
+      "bytes": 423,
+      "lines": 11,
+      "sha256": "3a3ba80380d2ce22f58a18cef3eb8314cf0340509e7357a2f154d2c1df5a94ec",
+      "git_blob_sha1": "6ec259818786151741f50f0d3879f873e59ada49"
+    },
+    {
+      "path": "qualification_reference/polynomial_reference.py",
+      "group": "independent_reference_and_fixtures",
+      "bytes": 7318,
+      "lines": 186,
+      "sha256": "3850cd2b11273ca9cdc412d3d7a23969ebffc1b408ec826106f50383b859bb71",
+      "git_blob_sha1": "42b594a07adc12c99f23e47e8dfffe28ea1d9888"
+    },
+    {
+      "path": "qualification_reference/fixtures.py",
+      "group": "independent_reference_and_fixtures",
+      "bytes": 6279,
+      "lines": 169,
+      "sha256": "ddadca6860c2ba0207d14da87413cc1ffcaa4af37543d6cf0c3634332a5d0920",
+      "git_blob_sha1": "d3845efde47a0337b8afa4a89294cc3c531126a3"
+    },
+    {
+      "path": "METHOD_AND_BOUNDS_V1_ZH.md",
+      "group": "mathematics_and_protocol",
+      "bytes": 11208,
+      "lines": 125,
+      "sha256": "47ab0fa213f89e43a48bcd3a43d26a0a201a8ad590856c26f9bab1b71030d673",
+      "git_blob_sha1": "fcbe73a6044ae3e6483f306618287852f977d5f2"
+    },
+    {
+      "path": "QUALIFICATION_PLAN_V1_ZH.md",
+      "group": "mathematics_and_protocol",
+      "bytes": 7249,
+      "lines": 78,
+      "sha256": "80c01a189f0af365c1f94f8089e8b8177a95f85e61b4edff3b76c451dbc20d22",
+      "git_blob_sha1": "603e34f47e0e49ab45ba17fb47b7025d7cffdfa7"
+    },
+    {
+      "path": "API_AND_SCOPE_V1_ZH.md",
+      "group": "mathematics_and_protocol",
+      "bytes": 3797,
+      "lines": 49,
+      "sha256": "03950be802b4e3fe967397063f7e85a44d41e2999707b2e3f3a77502e0f947b9",
+      "git_blob_sha1": "239ff4613ef2ebf222b40df7f60d133c0d5378cb"
+    },
+    {
+      "path": "BASIS_REFERENCE_V1.json",
+      "group": "provenance",
+      "bytes": 1937,
+      "lines": 49,
+      "sha256": "97a6a6404941a07e2f54319fea0b4ac4c04d3c042d0d9890b0ecee70784c6fde",
+      "git_blob_sha1": "d807667cff2af168fb7e2824d641297beb8bea63"
+    }
+  ],
+  "logical_groups": [
+    {
+      "name": "runtime_guard",
+      "lines": 326
+    },
+    {
+      "name": "runtime_formula",
+      "lines": 159
+    },
+    {
+      "name": "independent_reference_and_fixtures",
+      "lines": 355
+    },
+    {
+      "name": "mathematics_and_protocol",
+      "lines": 252
+    },
+    {
+      "name": "provenance",
+      "lines": 49
+    }
+  ],
+  "source_files": 10,
+  "python_files": 6,
+  "source_bytes": 56275,
+  "scope": {
+    "states_max": 4,
+    "joint_observations_max": 4,
+    "value_bound": 4,
+    "critic": "fixed quadratic coefficients in [-4,0]",
+    "input_bits": 64,
+    "result_bits": 524288,
+    "operation_cap": 4096,
+    "call_seconds": 5,
+    "authority": "DENY_ALL"
+  },
+  "planned_qualification": {
+    "positive": 8,
+    "rejections": 18,
+    "candidate_calls": 26,
+    "reference_calls": 8,
+    "roots": 0,
+    "models": 0
+  },
+  "author_observations": {
+    "manual_text_and_proof_review": true,
+    "ast_runs": 0,
+    "candidate_imports": 0,
+    "fixture_constructions": 0,
+    "numerical_evaluations": 0,
+    "science": 0
+  },
+  "independent_implementation_review": "PENDING",
+  "readback": "All ten payload blobs fetched and matched exact text, UTF-8 length, SHA256 and Git-blob SHA1 before this freeze."
+}

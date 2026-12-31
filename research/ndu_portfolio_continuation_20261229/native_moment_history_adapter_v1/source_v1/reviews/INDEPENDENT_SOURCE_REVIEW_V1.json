@@ -1,0 +1,272 @@
+{
+  "schema": "hepta.moment-history.independent-source-review.v1",
+  "reviewer": "natural_inputs_decoder",
+  "status": "PASS_SOURCE_MATH_AND_INTERFACE_WITH_SCOPE",
+  "execution_authority": "DENY_ALL",
+  "candidate": {
+    "path": "/tmp/ndu-root-ca8ebade3ce1/moment_history_adapter_source_v1/SOURCE_CANDIDATE_V1.json",
+    "bytes": 3341,
+    "lines": 101,
+    "sha256": "ed164f8ecc0df40a6ca21102360496e3bb488e63ff8874161fc67faeb4e87b01"
+  },
+  "freeze": {
+    "path": "/tmp/ndu-root-ca8ebade3ce1/moment_history_adapter_source_v1/SOURCE_FREEZE_V1.json",
+    "bytes": 4127,
+    "lines": 131,
+    "sha256": "c7a3a37e70071a3bbaeda99cea5678c75b0ee72f0dc2a005ae1c16e3d85809ea"
+  },
+  "base_commit": "211871715fb0bbdc6c7e8f7cbd8928fa11aa7894",
+  "manual_check_count": 28,
+  "manual_checks": [
+    {
+      "id": "M01",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "名义类型和声明边界",
+      "source_evidence": "research_moment_history_types.rs 15–58、80–92；SOURCE_METHOD Purpose",
+      "conclusion": "输入显式包含 profile、四类语义摘要、初始 context、动作与观察行、终端任务损失和输出合同。没有 hidden j 自动可见字段；摘要和类型不认证真实观察或物理模型。"
+    },
+    {
+      "id": "M02",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "旧公开 solver 行为保留",
+      "source_evidence": "stochastic_finite_ndu.rs 140–218；patches/01_shared_counter.patch",
+      "conclusion": "公开入口仍将 completed 初始化为 0。原完整 body 仅把局部计数变量改为借用；独立文本比较确认数值循环、选择、gap、错误分支、摘要和字段均未改。"
+    },
+    {
+      "id": "M03",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "Rust 接口与 trait 接线",
+      "source_evidence": "lib.rs 新 2 module + 9 re-export；types、graph/input imports；原 identity.rs",
+      "conclusion": "模块相对路径、super::charge、pub(super) Layout 和 pub(crate) solve_with_counter 对应；StableId 提供 Clone/Eq/Ord/as_str，计划所需 PartialEq 与原类型一致。此为源级核对，未编译。"
+    },
+    {
+      "id": "M04",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "有界形状与全部层",
+      "source_evidence": "input::width/validate；graph NODE 构造",
+      "conclusion": "每个局部菜单 1..4，第二层最多 16 节点，终端全局最多 128；总节点最多 145，动作最多 68，outcome 最多 144。所有终端均在第三层，没有 early-stop 的免费补时钟。"
+    },
+    {
+      "id": "M05",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "逻辑工作上界",
+      "source_evidence": "input::validate charge 位置；graph::row；SOURCE_METHOD Shared work",
+      "conclusion": "有效形状的准入访问至多 1+4+16+64+128+1=214；组装行至多 5+4+16+16+64+128+256=489；assembly 至多 703，完整求解后另收费 1。只是纸面逻辑计数，不代表实际 CPU/host 成本。"
+    },
+    {
+      "id": "M06",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "宿主分配/字节范围",
+      "source_evidence": "input unique_ids/label/width；graph row 与 Vec::with_capacity",
+      "conclusion": "宽度先于相关循环；ID 至多 64 ASCII 字节，布局与完整 TSV 各 65536 B 上限。shape 保证向量有界；哈希、格式化和固定验证运算被明确列为宿主开销，不冒充完整指令计量。"
+    },
+    {
+      "id": "M07",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "计数合同",
+      "source_evidence": "input::add_count 与 next_total/first_total；原 TSV input.rs count 行",
+      "conclusion": "每个权重由 u32 类型限定；最多四项相加不会溢出 u64，逐项累计不超过 10^9，整行总数不能为零。不做浮点权重转换或静默近似。"
+    },
+    {
+      "id": "M08",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "零概率条目不逃逸验证",
+      "source_evidence": "input::validate terminal 循环；原 TSV parser 完整 parse",
+      "conclusion": "count=0 的观察、动作、terminal 仍验证字段、损失域和摘要，仍保留历史。所有图解析在任何数值 backup 前完成；不能借零质量隐藏坏终值。"
+    },
+    {
+      "id": "M09",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "观察标签唯一性与历史条件化",
+      "source_evidence": "input unique_ids；graph first/second 循环",
+      "conclusion": "同一 state/action law 内重复 observation ID 拒绝，state 内 action ID 拒绝。同一个名字可出现在不同已知动作历史中；这些历史保留不同节点，不因 context_digest 相同而合并。"
+    },
+    {
+      "id": "M10",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "语义布局无歧义序列化",
+      "source_evidence": "input label、A/O/B/T、各长度/count/tick/digest",
+      "conclusion": "ID 长度前缀、菜单长度、固定宽度数字与摘要把有序语义完整编码。所有语义摘要要求非零。layout digest 覆盖 cost_contract、initial/second contexts 和 terminal output contracts。"
+    },
+    {
+      "id": "M11",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "profile 与布局摘要职责分开",
+      "source_evidence": "graph BIND/PROFILE；原 solver input_digest",
+      "conclusion": "layout digest 不单独包含 profile；完整 TSV 的 PROFILE 逐字使用六个 f64 bits，input_digest 覆盖 PROFILE/BIND/数值行。不能只用第四 BIND 当全部参数身份，源码与方法没有这样宣称。"
+    },
+    {
+      "id": "M12",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "层序与节点索引",
+      "source_evidence": "graph 68–111；原 parser successor next-layer 检查",
+      "conclusion": "先完整枚举 root 的 observation 节点，再枚举所有 terminal，节点按 layer-major 连续编号。每条边恰指向下一层，header 计数与输出结构一致；不存在隐藏状态索引被直接当观测节点的规则。"
+    },
+    {
+      "id": "M13",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "结果映射与任务来源",
+      "source_evidence": "ResearchMomentActionBindingV1/ObservationEdgeV1；node_contexts/terminal_contracts",
+      "conclusion": "每个节点的动作 index 到 StableId、观察到 successor/count、context 和 terminal contract 映射均保留。映射是声明模型的关联，不是 owner 的真实票据或输出 ack。"
+    },
+    {
+      "id": "M14",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "费率只乘一次 delta",
+      "source_evidence": "graph ACTION 行；原 parser negative_ticks；moment_ndu.rs 176–178",
+      "conclusion": "adapter 原样写非负 loss_rate_ticks，parser 转成负 reward rate，原核以 delta*reward 进入 RHS。adapter 未额外乘 delta。单槽总费用若来自外部，必须先按已声明转换合同变成 rate，不能混用。"
+    },
+    {
+      "id": "M15",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "tick 损失域与包围",
+      "source_evidence": "input MAX_TICKS；原 negative_ticks/admitted",
+      "conclusion": "terminal 是负 ticks/10^10，零写 0 避免 -0；通用 4 上限后由旧 parser 精确比较 profile.bound/reward_bound，再向外包围除法。新 adapter 不把超过当前 profile 的值夹入合法域。"
+    },
+    {
+      "id": "M16",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "继承原 monotone profile",
+      "source_evidence": "input 76–80；原 moment_ndu_range_v2.rs",
+      "conclusion": "入口和 parser 都使用相同 new_monotone_range_v2：精确 dyadic beta*M<=1、rho>lambda、容量充分条件、收缩门；adapter 再限定 M<=4。未改变原 delta 风险时标或把 point residual 当完整舍入界。"
+    },
+    {
+      "id": "M17",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "一个累计 counter",
+      "source_evidence": "graph 43–44、113–119；shared helper",
+      "conclusion": "assembly_operations 是入旧 solver 前的累计值，同一个 &mut completed 贯穿 parse、最优值和选中策略重评。finite_plan.completed_operations 包含 assembly；外层 completed 多最终 1，未重置计数。"
+    },
+    {
+      "id": "M18",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "持续 deadline/cancel",
+      "source_evidence": "原 work_control.rs 40–77；moment_ndu::tick；graph final checkpoint",
+      "conclusion": "所有阶段使用同一 WorkControl；deadline 从创建起生效，cancel 使用共享原子标志且不可撤销。tick 先增计数再检查，结束前 checkpoint 不创建新 deadline。"
+    },
+    {
+      "id": "M19",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "失败不返回局部策略",
+      "source_evidence": "graph 每个 ? 及最终 checkpoint；原 helper 错误路径",
+      "conclusion": "任何验证、格式、预算、取消或数值错误都返回 Err，不向调用者返回半个 ResearchMomentPlan。外部 owner/失败成本记录尚待实现；此接口没有声称返还未测物理费用。"
+    },
+    {
+      "id": "M20",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "完整策略两遍值与 gap 范围",
+      "source_evidence": "原 stochastic solver 的 optimal/policy arrays、backup 与 gap",
+      "conclusion": "原求解器先据 optimal continuation 选动作，再对实际所选策略用 policy continuation 重评；adapter 继承该完整递归结构。gap 只针对 supplied count/tick 模型及原数值包围，不包含物理律或 encoder 错误。原 enclosure 内核没有在本审重复资格。"
+    },
+    {
+      "id": "M21",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "拒绝执行授权",
+      "source_evidence": "types result authority；graph result；原 AuthorityPosture",
+      "conclusion": "内外计划均 DENY_ALL，原 AuthorityPosture 表示封闭的无授权类型。求出有限计划不产生模型调用、生产写入、外部派发、output delivery 或 release 授权。"
+    },
+    {
+      "id": "M22",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "付费信息解析锚",
+      "source_evidence": "tests 35–88；METHOD numerical anchors",
+      "conclusion": "纸面 H(u)=2u：观察后最优第二层为 -1/8，首层再扣 1/8 得 -1/8；盲分支第二层 -9/16，根 -9/32。左右观察后选择相反动作，固定源节点/边/合同个数为 12/11/8，符合构造。未执行这个 fixture。"
+    },
+    {
+      "id": "M23",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "delta=1/2 解析锚",
+      "source_evidence": "tests 91–107",
+      "conclusion": "同一率 1/4 在两槽各支付 1/8；H(u)=3u/2，第二层 -3/4，根 -7/12。该纸面锚能区分 rate 与 total fee，也能检测 delta 双乘。代码的 f64锚只在将来的区间检查中使用，本审未求值。"
+    },
+    {
+      "id": "M24",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "固定 7 测试与调用数",
+      "source_evidence": "完整 research_moment_graph_tests.rs",
+      "conclusion": "12 次 adapter=5 预期返回+7 预期拒绝；另 1 次旧 TSV solver 做计数对照。逐函数计划为 1、1、2、1、2、3、2 adapter 次；不是已执行结果，也没有隐藏 sweep/retry。"
+    },
+    {
+      "id": "M25",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "预声明拒绝路径",
+      "source_evidence": "tests 109–162",
+      "conclusion": "重复观察/动作、零质量非法 terminal、过大 count、零 cost digest、最终预算缺 1、预取消分别拒绝。缺 1 的预算在共享最终收费时失败。没有把这七项扩展宣称所有故障注入已覆盖。"
+    },
+    {
+      "id": "M26",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "只改语义标签的身份锚",
+      "source_evidence": "tests 165–176",
+      "conclusion": "重命名第二层动作只改变语义 layout/input 身份，数值 TSV 行和顺序不变，预期数值策略一致。这是 source 设计核对，尚无测试观察。"
+    },
+    {
+      "id": "M27",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "最小改动组与原仓集成",
+      "source_evidence": "三 patch；lib exact comparison；freeze/candidate",
+      "conclusion": "三组新增行 17/397/179，均<500。旧 lib 只有 11 行新增；旧 solver body 只有计数引用重构。14 payload 和 5 依赖两遍身份相同。格式化、编译、scoped tests 和并发 main 合并仍待独立授权门。"
+    },
+    {
+      "id": "M28",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "title": "真实控制接入仍缺的层",
+      "source_evidence": "SOURCE_METHOD Purpose/Required validation；全部新增入口",
+      "conclusion": "适配器把已声明、可观察标签的完整两层模型送入原 solver；未推断真实条件律、未验证 encoder 充分性、未接 HCSN/decoder/owner。planning_elapsed 是本地观察时间而非效用费用；失败派发、真实输出和任务质量须后续 owner 证据。"
+    }
+  ],
+  "confirmed_blockers": [],
+  "required_source_changes": [],
+  "metadata_check_count": 45,
+  "metadata_check_failures": 0,
+  "metadata_report": {
+    "path": "/tmp/ndu-natural-ca8ebade3ce1/moment_history_adapter_source_review_v1/SOURCE_IDENTITY_REVIEW_V1.json",
+    "bytes": 19048,
+    "lines": 486,
+    "sha256": "5e4df9344652d920ce265e0dbbcd98c906eb5583b3bb2200140bd4532d7764d1"
+  },
+  "metadata_reader": {
+    "path": "/tmp/ndu-natural-ca8ebade3ce1/moment_history_adapter_source_review_v1/VERIFY_SOURCE_IDENTITIES_V1.py",
+    "bytes": 6779,
+    "lines": 106,
+    "sha256": "a209f81dc5a5022886c33539da21757139f61cec9d0a5d100885b6fca55157ae"
+  },
+  "byte_scope": {
+    "frozen_payloads": 14,
+    "payload_bytes": 114303,
+    "complete_external_dependencies": 5,
+    "payloads_and_dependencies_unchanged": true,
+    "canonical_parser_name": "stochastic_finite_ndu_input.rs",
+    "local_parser_basis_alias": "stochastic_finite_input.rs"
+  },
+  "manual_read_scope": [
+    "四个新增 Rust 模块全文；proposed solver 与原 solver 全文；proposed lib 与其仅新增差分",
+    "SOURCE_METHOD、SOURCE_BASIS、候选/冻结元数据与 FREEZE_SOURCE 作者文本（未执行作者冻结器）",
+    "原 moment_ndu、moment_ndu_range_v2、stochastic_finite_ndu_input、work_control、identity 五源全文",
+    "三份精确 patch 通过独立逐字重构核对；无 Rust AST 或编译"
+  ],
+  "planned_scientific_calls": {
+    "adapter": 12,
+    "positive": 5,
+    "reject": 7,
+    "direct_original_solver": 1,
+    "new_test_functions": 7
+  },
+  "actual_reviewer_calls": {
+    "Rust_compiler": 0,
+    "formatter": 0,
+    "Rust_AST": 0,
+    "tests": 0,
+    "candidate_or_fixture_execution": 0,
+    "roots": 0,
+    "model_calls": 0,
+    "Git_requests": 0,
+    "Git_refs": 0,
+    "readonly_metadata_script": 1
+  },
+  "pending": [
+    "仓库 formatter/编译/固定 scoped test 实际门；本 SOURCE_ONLY 结论不能作测试通过",
+    "应用补丁时核两旧文件与 pinned base、保护并发 main 的新修改",
+    "真实 encoder、HCSN、decoder、observer/owner、费用测量和任务评分接入及自然条件律标定"
+  ]
+}

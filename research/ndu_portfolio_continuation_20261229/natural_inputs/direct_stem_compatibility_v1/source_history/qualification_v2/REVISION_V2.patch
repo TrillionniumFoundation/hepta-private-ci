@@ -1,0 +1,79 @@
+--- qualification_v1/tools/hcsn/direct_stem_20261227/compatibility_qualification_v1/full.py
++++ qualification_v2/tools/hcsn/direct_stem_20261227/compatibility_qualification_v1/full.py
+@@ -6,6 +6,7 @@
+ from pathlib import Path
+ import subprocess
+ import sys
++import traceback
+ 
+ import numpy as np
+ import torch
+@@ -30,22 +31,53 @@
+             "--output", str(out), "--source-freeze", args.source_freeze,
+             "--freeze-sha", args.freeze_sha, "--request", str(evidence.root/pin["path"]),
+             "--request-sha", pin["sha256"]]
+-    with (evidence.root/"child.stdout.log").open("xb") as stdout, \
+-         (evidence.root/"child.stderr.log").open("xb") as stderr:
++    stdout = stderr = process = None
++    code = None
++    primary = None
++    secondary = []
++
++    def attempt(label, function):
++        try:
++            return function()
++        except BaseException as error:
++            secondary.append((label, error))
++            return None
++
++    def error_record(error):
++        return dict(type=type(error).__name__, message=str(error),
++                    traceback="".join(traceback.format_exception(
++                        type(error), error, error.__traceback__)))
++
++    try:
++        stdout = (evidence.root/"child.stdout.log").open("xb")
++        stderr = (evidence.root/"child.stderr.log").open("xb")
+         process = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr)
+-        try:
+-            evidence.event("resume_child_launch", dict(pid=process.pid, argv=argv))
+-            code = process.wait(timeout=min(60., evidence.remaining()))
+-        except BaseException:
+-            if process.poll() is None:
+-                process.kill()
+-            process.wait(timeout=5.)
+-            raise
+-        finally:
+-            stdout.flush()
+-            stderr.flush()
+-            os.fsync(stdout.fileno())
+-            os.fsync(stderr.fileno())
++        evidence.event("resume_child_launch", dict(pid=process.pid, argv=argv))
++        code = process.wait(timeout=min(60., evidence.remaining()))
++    except BaseException as error:
++        primary = error
++    finally:
++        if primary is not None and process is not None:
++            # Popen.kill is a no-op for an already reaped child. A kill failure
++            # must not prevent the one original five-second cleanup wait.
++            attempt("child.kill", process.kill)
++            attempt("child.wait_cleanup", lambda: process.wait(timeout=5.))
++        for label, stream in (("stdout", stdout), ("stderr", stderr)):
++            if stream is not None:
++                attempt(label+".flush", stream.flush)
++                attempt(label+".fsync", lambda stream=stream: os.fsync(stream.fileno()))
++                attempt(label+".close", stream.close)
++        evidence.live["resume_child_lifecycle"] = dict(
++            pid=None if process is None else process.pid,
++            direct_child_returncode=None if process is None else process.returncode,
++            primary=None if primary is None else error_record(primary),
++            secondary_errors=[dict(operation=label, error=error_record(error))
++                              for label, error in secondary],
++            whole_tree_termination_confirmed_by_this_function=False)
++    if primary is not None:
++        raise primary
++    if secondary:
++        raise secondary[0][1]
+     data = bounded(out/"QUALIFICATION.json")
+     child = json.loads(data)
+     evidence.event("resume_child_result", dict(exit_code=code, bytes=len(data), sha256=digest(data)))

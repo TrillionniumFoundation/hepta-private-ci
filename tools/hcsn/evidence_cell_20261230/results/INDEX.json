@@ -1,0 +1,102 @@
+{
+  "actual_forward_calls": {
+    "hia_native": 130,
+    "native_reference": 130,
+    "panel_ablation_query": 1536,
+    "panel_observation": 98304,
+    "panel_query": 1536
+  },
+  "actual_native_exports": 2080,
+  "cold_process_actual_forward_calls": 130,
+  "episode_reference_mapping": "QUALIFICATION.json references the logical EPISODES.jsonl. Its exact original bytes are stored here as EPISODES.jsonl.gz; decompress gzip and check uncompressed_sha256 and line_count from this index. Raw original files remain unchanged in source_raw_directory.",
+  "execution": {
+    "exec_session_id": 98245,
+    "exit_code": 0,
+    "finished_utc": "2026-12-31T02:22:49.750712+00:00",
+    "five_source_files_unchanged": true,
+    "initial_tool_chunk": "af142f",
+    "pid": 6,
+    "started_utc": "2026-12-31T02:21:35.504855+00:00",
+    "terminal_tool_chunk": "0cc9c4",
+    "wrapper_pid": 5
+  },
+  "files": [
+    {
+      "bytes": 37310,
+      "content_encoding": "identity",
+      "logical_filename": "COLD_FAST.json",
+      "sha256": "db76b6c1f8bbff10be7cfa082dcec6b04625eaf4f9c9a9c66fbd4ec87972a861",
+      "stored_filename": "COLD_FAST.json"
+    },
+    {
+      "bytes": 16768,
+      "content_encoding": "identity",
+      "logical_filename": "COLD_INPUTS.npy",
+      "sha256": "f1e7de76b81cd54367f9c4f1783b5ab0ca94a9839a0d05e6f91c93dc4adc28ac",
+      "stored_filename": "COLD_INPUTS.npy"
+    },
+    {
+      "bytes": 37310,
+      "content_encoding": "identity",
+      "logical_filename": "COLD_SLOW.json",
+      "sha256": "7638062bc7620ecb195655eea2ec99426167dde326e0880f30c462855620a463",
+      "stored_filename": "COLD_SLOW.json"
+    },
+    {
+      "bytes": 449862,
+      "content_encoding": "gzip",
+      "line_count": 768,
+      "logical_filename": "EPISODES.jsonl",
+      "sha256": "7a1e57413050846c96cd1af83bac6ced56b92258663bfaf3266f5e86f1c58900",
+      "stored_filename": "EPISODES.jsonl.gz",
+      "uncompressed_bytes": 2595435,
+      "uncompressed_sha256": "9fe41d3abc058b5f520db97cfba8e56b8598bb4ea9c24fb884cb7121b324e890"
+    },
+    {
+      "bytes": 553075,
+      "content_encoding": "identity",
+      "logical_filename": "QUALIFICATION.json",
+      "sha256": "d36b7a08f34009f4a94a82a12cf203b0bc3ad71dff9c430048fae90d097851f5",
+      "stored_filename": "QUALIFICATION.json"
+    },
+    {
+      "bytes": 6838,
+      "content_encoding": "identity",
+      "logical_filename": "evidence_fast.npz",
+      "sha256": "2a6eb28a552bd271ba29e3ef900fb633ddc42a9fa2ccd104740c776025f66187",
+      "stored_filename": "evidence_fast.npz"
+    },
+    {
+      "bytes": 6900,
+      "content_encoding": "identity",
+      "logical_filename": "evidence_slow.npz",
+      "sha256": "7ddbc98a68bbb62259c8e8c4e1810e382b0ef2b9505729e82855ed96b580d316",
+      "stored_filename": "evidence_slow.npz"
+    },
+    {
+      "bytes": 2292,
+      "content_encoding": "identity",
+      "logical_filename": "EXECUTION.jsonl",
+      "sha256": "c85aef1e4b774432d16bc71cdd397e44099bce04fb9a5f9d1f721ba3c10a8378",
+      "stored_filename": "EXECUTION.jsonl"
+    },
+    {
+      "bytes": 579,
+      "content_encoding": "identity",
+      "logical_filename": "STDOUT.log",
+      "sha256": "ea003ad735e0f442fa2862af1a9afac24b60d2c3d7f2f2ff0b1416a00925ac88",
+      "stored_filename": "STDOUT.log"
+    },
+    {
+      "bytes": 0,
+      "content_encoding": "identity",
+      "logical_filename": "STDERR.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_filename": "STDERR.log"
+    }
+  ],
+  "protocol_commit": "6db5d453977ac0d1445e3c9a9498f82e23d2b3bc",
+  "schema": "hepta.hcsn.evidence-first-run-package.v1",
+  "scope": "Complete fixed-protocol first CPU run; no post-outcome tuning or repetition.",
+  "source_raw_directory": "/workspace/scratch/127ab2eff1ed/hcsn-evidence-first-run"
+}

@@ -1,0 +1,65 @@
+{
+  "authority": "DENY_ALL",
+  "candidate_imports": 0,
+  "identity_review": {
+    "bytes": 33045,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/compute_choice_and_controlled_lumping_review_v1/MECHANICAL_IDENTITY_REVIEW_V1.json",
+    "sha256": "75e62b76d3e274a75a56e7c947531412c49e47f55bbe1a183c7065a0f0af00b8"
+  },
+  "items": [
+    {
+      "detail": "M10改为即使实际减少的条件句，并明确更少组数不保证W/host/总费用下降。",
+      "id": "D01",
+      "passed": true
+    },
+    {
+      "detail": "M16明确U、费用下界、基线下界、共同setup为当前I可测有限量，界覆盖给定I的整个允许终态条件律至少a.s.。",
+      "id": "D02",
+      "passed": true
+    },
+    {
+      "detail": "统计事件E明确属于I且覆盖每个当前信息状态下全部允许终态；1_E条件期望步骤正确，排除了V1独审的单次未来结果反例。",
+      "id": "D03",
+      "passed": true
+    },
+    {
+      "detail": "R已经包含generation槽费，F仅为共同setup位置新增费用，禁止挪移其它槽费或增造时间/风险层。",
+      "id": "D04",
+      "passed": true
+    },
+    {
+      "detail": "13个display数学块逐字相同，式(1)–(6)、1/9指数、W和四负结果未改变。",
+      "id": "D05",
+      "passed": true
+    },
+    {
+      "detail": "V2通过SOURCE_PINS_V2逐字绑定旧稿、旧12项来源索引和独审；原V1全部6件保留。",
+      "id": "D06",
+      "passed": true
+    },
+    {
+      "detail": "未授权科学/发布，未实现新controller，真实条件界null、HCSN生成元未识别状态保留。",
+      "id": "D07",
+      "passed": true
+    }
+  ],
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "new_roots": 0,
+  "new_scientific_executions": 0,
+  "nonblocking_note": "V2末节仍沿用文字『本包SOURCE_PINS_V1.json』；实际追溯链为V2/SOURCE_PINS_V2→V1/SOURCE_PINS_V1→12原件。链身份可核，非数学阻断。",
+  "original_review": {
+    "bytes": 11481,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/compute_choice_ndu_source_review_v1/INDEPENDENT_REVIEW_V1.json",
+    "sha256": "6d7b4fca32b5798bc6fd16bf1970d06afdc10538c9d0c49d07fa76d14a6c75d9"
+  },
+  "reviewer": "natural_inputs_decoder",
+  "schema": "hepta.compute-choice-independent-delta-review.v2",
+  "source_changed_by_reviewer": false,
+  "status": "PASSED_M10_M16_AND_FEE_PLACEMENT_DELTA",
+  "target": {
+    "bytes": 10634,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/compute_choice_ndu_theory_source_v2/COMPUTE_CHOICE_NDU_THEOREM_V2_ZH.md",
+    "sha256": "3f57c4192fd82f1eaa55dde65d52f3d9a854f6bd1151454471980408ecbd8414"
+  }
+}

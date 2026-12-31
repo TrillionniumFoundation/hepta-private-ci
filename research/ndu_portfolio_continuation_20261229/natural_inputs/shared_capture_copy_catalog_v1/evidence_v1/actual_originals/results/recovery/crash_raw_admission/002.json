@@ -1,0 +1,71 @@
+{
+  "batch_id": "copy.slot.1",
+  "index": 2,
+  "kind": "image",
+  "original_reader_entered": true,
+  "owner_checked": true,
+  "remaining": {
+    "dense_macs": 1547776,
+    "events": 220,
+    "neural_calls": 8,
+    "output_bytes": 36864
+  },
+  "request_id": "davis:train:bear:w0000",
+  "returned": true,
+  "returned_bytes": 784,
+  "tickets": [
+    {
+      "action": "dispatch",
+      "cost": {
+        "dense_macs": 0,
+        "events": 0,
+        "neural_calls": 0,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "controller",
+        "revision": 4,
+        "run_id": "copy-catalog",
+        "state_digest": "85d20b32aacf6b83df4f14d5e768d81a7cebd005270d920ecc2656a1dc4b6ed4"
+      },
+      "operation_id": "copy.slot.1:controller"
+    },
+    {
+      "action": "initialize",
+      "cost": {
+        "dense_macs": 0,
+        "events": 0,
+        "neural_calls": 0,
+        "output_bytes": 3136
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "image",
+        "revision": 1,
+        "run_id": "copy-catalog",
+        "state_digest": "3eff777d55af66093f01ddb706bc327f86aeb1b7667c0e7142af1a75d0179a3c"
+      },
+      "operation_id": "copy.slot.1:image"
+    },
+    {
+      "action": "readout",
+      "cost": {
+        "dense_macs": 229376,
+        "events": 0,
+        "neural_calls": 1,
+        "output_bytes": 12288
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "video",
+        "revision": 2,
+        "run_id": "copy-catalog",
+        "state_digest": "46975fa8e065b5d754d2ec832dbc195616925256f85facd5805f0488222f5f37"
+      },
+      "operation_id": "copy.slot.1:video"
+    }
+  ],
+  "used_operations": 8,
+  "wall_seconds": 0.0016672899946570396
+}

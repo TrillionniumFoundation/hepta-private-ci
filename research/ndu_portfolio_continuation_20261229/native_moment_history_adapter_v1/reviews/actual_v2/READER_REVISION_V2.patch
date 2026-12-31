@@ -1,0 +1,36 @@
+--- v1/READ_ACTUAL_METADATA_V1.py
++++ v2/READ_ACTUAL_METADATA_V2.py
+@@ -110,8 +110,11 @@
+     check('host_exit_and_quiescence', host['test_exit_code'] == 0 and host['complete_tree_quiescent'] is True)
+     check('time_limits', supervision['scientific_deadline_seconds'] == run['limits']['test_tree_seconds'] == 540
+           and run['limits']['h_outer_seconds'] == 600 and 0 < supervision['scientific_seconds'] <= q['elapsed_seconds'] < 540)
+-    for key in ('entry_pins', 'repository_basis', 'source_files', 'head', 'git_status'):
++    for key in ('entry_pins', 'repository_basis', 'head', 'git_status'):
+         check('recorded_before_after_' + key, before[key] == after[key])
++    projected_sources = [{k: row[k] for k in ('path', 'bytes', 'sha256')} for row in before['source_files']]
++    check('recorded_after_exact_identity_schema', all(set(row) == {'path', 'bytes', 'sha256'} for row in after['source_files']))
++    check('recorded_before_after_source_identities', projected_sources == after['source_files'])
+     check('actual_base_commit', before['head'] == run['base_commit'] == frozen['base_commit'] == BASE)
+     check('recorded_preservation_flags', all(x is True for x in (q['basis_unchanged'], q['source_unchanged'], after['basis_unchanged'], after['source_unchanged'])))
+     check('recorded_entries_and_basis_counts', len(before['entry_pins']) == 3 and len(before['repository_basis']) == 5)
+@@ -181,7 +184,7 @@
+     for path, old in list(INPUTS.items()):
+         check('readonly_input_unchanged:' + path, identity(Path(path).read_bytes()) == old)
+     report = {
+-        'schema': 'hepta.natural.moment-history-actual-readonly-metadata.v1',
++        'schema': 'hepta.natural.moment-history-actual-readonly-metadata.v2',
+         'status': 'PASS_READONLY' if all(row['passed'] for row in CHECKS) else 'FAIL_READONLY',
+         'check_count': len(CHECKS), 'failed_checks': [r for r in CHECKS if not r['passed']],
+         'checks': CHECKS, 'inputs': [{'path': p, **v} for p, v in sorted(INPUTS.items())],
+@@ -196,9 +199,9 @@
+             'authority_scope': 'already-received H safe projection; original private status not accessed',
+             'resource_scope': 'supervisor own-job cgroup before/after; current is not peak; no continuous sampling or direct leader membership sample'},
+     }
+-    dump('METADATA_REVIEW_V1.json', report)
++    dump('METADATA_REVIEW_V2.json', report)
+     print(json.dumps({'status': report['status'], 'checks': len(CHECKS), 'failures': report['failed_checks'],
+-                      'input_files': len(INPUTS), 'output': str(OUT / 'METADATA_REVIEW_V1.json')}, ensure_ascii=False))
++                      'input_files': len(INPUTS), 'output': str(OUT / 'METADATA_REVIEW_V2.json')}, ensure_ascii=False))
+     return 0 if report['status'] == 'PASS_READONLY' else 1
+ 
+ 
