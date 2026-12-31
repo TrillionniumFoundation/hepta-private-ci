@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.ewma-quantization-robust-slack-intent.v1",
+  "status": "FROZEN_SOURCE_ONLY_AWAITING_ROOT_REVIEW_NO_EXECUTION_AUTHORIZED",
+  "experiment_id": "ewma-quantization-robust-common-slack-20261231-b949-v1",
+  "parent_science_source": "49db52a1bfba614174b4293eb14bfac9ade326d6",
+  "parent_result_commit": "91628b159fb43b07571c7abfa51d346f97f8a5e9",
+  "representation": "ewma",
+  "hcsn_lp_calls": 0,
+  "target_seeds": [
+    12010000,
+    12010004,
+    12010007,
+    12010010
+  ],
+  "protected_original_correct_static": 90,
+  "protected_original_correct_dynamic": 234,
+  "repair_rows": 8,
+  "total_original_halfspaces": 332,
+  "variables": {
+    "w": 24,
+    "d": 24,
+    "z": 24,
+    "sigma": 1,
+    "total": 73
+  },
+  "explicit_lp_inequalities": 429,
+  "variable_bounds": "24 finite w boxes and 49 nonnegative d/z/sigma variables",
+  "objective": "minimize -sigma, common robust margin slack; no cost-rho variable",
+  "margin": "1/10000",
+  "stored_rms_l1_budget": "4",
+  "exact_quantization_constants": {
+    "u32": "1/16777216",
+    "eta32": "1/713623846352979940529142984724747568191373312"
+  },
+  "consumer_rounding": "original gamma51 and 100*2^-1074",
+  "maximum_lp_calls": 1,
+  "maximum_lp_seconds": 10,
+  "maximum_lp_iterations": 10000,
+  "maximum_wrapper_seconds_including_preparation": 60,
+  "maximum_output_bytes_post_acceptance": 4194304,
+  "preflight_controls": {
+    "existing_fraction_controls": 3,
+    "new_quantization_controls": 3
+  },
+  "model_forward_calls": 0,
+  "validation_or_test_members_decoded": 0,
+  "input_archives": {
+    "r2": {
+      "bytes": 1369222,
+      "sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9"
+    },
+    "r3": {
+      "bytes": 15046,
+      "sha256": "03080d3d096b081f8f79547ebce5b83a63d8d31b82f4b2170f96758f1cea0982"
+    }
+  },
+  "final_acceptance": "actual F32 local quantization bound, original exact norm<=4, all 332 original margins>=1e-4 after original error bound, actual F64 scores enclosed",
+  "numerical_robust_lp_status_not_an_impossibility_proof": true,
+  "runtime_recovered_after_reset": "Fresh metadata and bytes read; no old execution qualification transferred"
+}
