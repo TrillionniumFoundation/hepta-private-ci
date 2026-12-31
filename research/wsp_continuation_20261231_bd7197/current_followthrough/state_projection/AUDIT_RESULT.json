@@ -1,0 +1,419 @@
+{
+  "schema": "hepta.wsp.state-projection-upstream-followthrough.bd719729.v1",
+  "observed_at_utc": "2026-12-31T10:20:45.593074+00:00",
+  "read_main_commit": "ec32807cbe5e5410f1e1dade0e5117c2612612c4",
+  "science_source_commit": "d2c678e6e66b398bc44331cd86955f18296f04b5",
+  "science_execution_id": "39e09d0b-3110-48c6-9fef-762fe7f511f4",
+  "status": "UPSTREAM_ALREADY_EXECUTED_ALL_FIXED_GATES_RECONCILED",
+  "independent_saved_json_arithmetic_reconciliation": true,
+  "new_scientific_runs": 0,
+  "new_model_imports": 0,
+  "new_primitive_calls": 0,
+  "new_cloud_submissions": 0,
+  "original_case_count": 12,
+  "checkpoint_count": 36,
+  "trace_steps_checked": 432,
+  "all_36_original_gates_pass": true,
+  "selected_total_defect_count": 36,
+  "split_bound_alone_pass_count": 0,
+  "maximum_bound_by_grid": {
+    "coarse": 0.008339318258066528,
+    "fine": 0.005239891348347053
+  },
+  "source_files_verified": 8,
+  "preserved_publication_files_verified": [
+    "tools/hcsn/state_projection_20261230_r3/RESULTS_ZH.md",
+    "tools/hcsn/state_projection_20261230_r3/README.md",
+    "tools/hcsn/state_projection_20261230_r3/review_saved.py",
+    "tools/hcsn/state_projection_20261230_r3/results/CHECKPOINTS_36.json",
+    "tools/hcsn/state_projection_20261230_r3/results/PROVENANCE.json",
+    "tools/hcsn/state_projection_20261230_r3/results/SCIENCE_RESULTS.json",
+    "tools/hcsn/state_projection_20261230_r3/results/CLOUD_WRAPPER.json",
+    "tools/hcsn/state_projection_20261230_r3/results/CLOUD_RECEIPT.json",
+    "tools/hcsn/state_projection_20261230_r3/results/EXECUTION_RECEIPT.json",
+    "tools/hcsn/state_projection_20261230_r3/results/SAVED_ARITHMETIC_REVIEW.json"
+  ],
+  "science_result_sha256": "48c3b531b77393a270edbf1df0acd2310c78406b69dbea4a0b6690d0ff7e88d8",
+  "original_cost": {
+    "science_seconds": 87.31672680199972,
+    "child_total_seconds": 97.42113656000038,
+    "cloud_total_seconds": 98.53010518500014,
+    "peak_rss_final_bytes": 373698560,
+    "gaussian_requests": 209088
+  },
+  "owner": {
+    "execute_state": "REMOTE_TERMINAL",
+    "collect_state": "COLLECTED",
+    "release_confirmed": true,
+    "original_submit_attempts": 1
+  },
+  "limitations": [
+    "No continuous primitive or matrix recomputation was performed in this followthrough.",
+    "Saved JSON arithmetic does not independently validate the continuous-process oracle or archived arrays.",
+    "All passes use the predeclared total-defect reference route; the conservative split bound fails all 36 gates.",
+    "Qualification covers only the fixed parameters, grids, initial laws, horizons and cumulative-count observable.",
+    "Instantaneous flux, parameter sensitivity, changing laws/boundaries, general initial quantization and online cost remain open."
+  ],
+  "checkpoints": [
+    {
+      "case": "mu0_coarse_fresh",
+      "grid": "coarse",
+      "time": "1/5",
+      "selected_bound": 0.004468169338582766,
+      "split_bound": 0.1462143809967349,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu0_coarse_fresh",
+      "grid": "coarse",
+      "time": "3/5",
+      "selected_bound": 0.003277685439098684,
+      "split_bound": 0.38779910528490796,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu0_coarse_fresh",
+      "grid": "coarse",
+      "time": "6/5",
+      "selected_bound": 0.00204841161168862,
+      "split_bound": 0.7742038199578674,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu0_coarse_mixed",
+      "grid": "coarse",
+      "time": "1/5",
+      "selected_bound": 0.0011127511443272964,
+      "split_bound": 0.08148078312603621,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu0_coarse_mixed",
+      "grid": "coarse",
+      "time": "3/5",
+      "selected_bound": 0.001208382902889971,
+      "split_bound": 0.2561713888464456,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu0_coarse_mixed",
+      "grid": "coarse",
+      "time": "6/5",
+      "selected_bound": 0.002176362705390594,
+      "split_bound": 0.6402078465741858,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu0_fine_fresh",
+      "grid": "fine",
+      "time": "1/5",
+      "selected_bound": 0.00300206901125331,
+      "split_bound": 0.1764049969417614,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu0_fine_fresh",
+      "grid": "fine",
+      "time": "3/5",
+      "selected_bound": 0.002146868464310538,
+      "split_bound": 0.42249146734990417,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu0_fine_fresh",
+      "grid": "fine",
+      "time": "6/5",
+      "selected_bound": 0.002068824909086798,
+      "split_bound": 0.8263181511516424,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu0_fine_mixed",
+      "grid": "fine",
+      "time": "1/5",
+      "selected_bound": 0.0010097874066001592,
+      "split_bound": 0.10188130985358143,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu0_fine_mixed",
+      "grid": "fine",
+      "time": "3/5",
+      "selected_bound": 0.001094515789903697,
+      "split_bound": 0.28130855836070917,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu0_fine_mixed",
+      "grid": "fine",
+      "time": "6/5",
+      "selected_bound": 0.002020681188428188,
+      "split_bound": 0.6840036843793423,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu1_coarse_fresh",
+      "grid": "coarse",
+      "time": "1/5",
+      "selected_bound": 0.0045010814911012964,
+      "split_bound": 0.13565869584101747,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu1_coarse_fresh",
+      "grid": "coarse",
+      "time": "3/5",
+      "selected_bound": 0.0051180939235692694,
+      "split_bound": 0.3741824102215663,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu1_coarse_fresh",
+      "grid": "coarse",
+      "time": "6/5",
+      "selected_bound": 0.005732467959687272,
+      "split_bound": 0.7193003353290185,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu1_coarse_mixed",
+      "grid": "coarse",
+      "time": "1/5",
+      "selected_bound": 0.0013173761793671727,
+      "split_bound": 0.0811118838668846,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu1_coarse_mixed",
+      "grid": "coarse",
+      "time": "3/5",
+      "selected_bound": 0.0022358116349710726,
+      "split_bound": 0.23801899622724101,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu1_coarse_mixed",
+      "grid": "coarse",
+      "time": "6/5",
+      "selected_bound": 0.0045645816015442405,
+      "split_bound": 0.5661631189820782,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu1_fine_fresh",
+      "grid": "fine",
+      "time": "1/5",
+      "selected_bound": 0.0030272932910690113,
+      "split_bound": 0.16324418336397736,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu1_fine_fresh",
+      "grid": "fine",
+      "time": "3/5",
+      "selected_bound": 0.0031295529092114187,
+      "split_bound": 0.40830520144240207,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu1_fine_fresh",
+      "grid": "fine",
+      "time": "6/5",
+      "selected_bound": 0.003937333488345559,
+      "split_bound": 0.769816911628544,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu1_fine_mixed",
+      "grid": "fine",
+      "time": "1/5",
+      "selected_bound": 0.001163886293393345,
+      "split_bound": 0.10122356550366357,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu1_fine_mixed",
+      "grid": "fine",
+      "time": "3/5",
+      "selected_bound": 0.001610482723639355,
+      "split_bound": 0.2622046058580617,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu1_fine_mixed",
+      "grid": "fine",
+      "time": "6/5",
+      "selected_bound": 0.00319976890745187,
+      "split_bound": 0.6068220446768368,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu2_coarse_fresh",
+      "grid": "coarse",
+      "time": "1/5",
+      "selected_bound": 0.004457570132444003,
+      "split_bound": 0.12461958864767521,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu2_coarse_fresh",
+      "grid": "coarse",
+      "time": "3/5",
+      "selected_bound": 0.006460446530093918,
+      "split_bound": 0.353931872290683,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu2_coarse_fresh",
+      "grid": "coarse",
+      "time": "6/5",
+      "selected_bound": 0.008339318258066528,
+      "split_bound": 0.6518400194885182,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu2_coarse_mixed",
+      "grid": "coarse",
+      "time": "1/5",
+      "selected_bound": 0.0015077031436636407,
+      "split_bound": 0.08004516293439384,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu2_coarse_mixed",
+      "grid": "coarse",
+      "time": "3/5",
+      "selected_bound": 0.0029999006462466,
+      "split_bound": 0.22038837327425298,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu2_coarse_mixed",
+      "grid": "coarse",
+      "time": "6/5",
+      "selected_bound": 0.006032000816323788,
+      "split_bound": 0.49002184638523705,
+      "gate": "1/50",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu2_fine_fresh",
+      "grid": "fine",
+      "time": "1/5",
+      "selected_bound": 0.0030010446511827154,
+      "split_bound": 0.14954210779233196,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu2_fine_fresh",
+      "grid": "fine",
+      "time": "3/5",
+      "selected_bound": 0.0038532285682272636,
+      "split_bound": 0.3861641729697063,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu2_fine_fresh",
+      "grid": "fine",
+      "time": "6/5",
+      "selected_bound": 0.005239891348347053,
+      "split_bound": 0.6991798173130135,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu2_fine_mixed",
+      "grid": "fine",
+      "time": "1/5",
+      "selected_bound": 0.0013066205441371913,
+      "split_bound": 0.09970552711058384,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu2_fine_mixed",
+      "grid": "fine",
+      "time": "3/5",
+      "selected_bound": 0.002000425747922685,
+      "split_bound": 0.24344268004638933,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    },
+    {
+      "case": "mu2_fine_mixed",
+      "grid": "fine",
+      "time": "6/5",
+      "selected_bound": 0.0038971135856574776,
+      "split_bound": 0.5268419361112241,
+      "gate": "1/100",
+      "selected_route": "total_defect",
+      "split_alone_passes": false
+    }
+  ]
+}

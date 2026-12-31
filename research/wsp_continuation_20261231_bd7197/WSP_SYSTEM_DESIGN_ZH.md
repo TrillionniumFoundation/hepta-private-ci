@@ -90,7 +90,7 @@ Y_image=−0.25−MSE，Y_speech=−0.25−0.5·MSE_valid。
 F=mean(Y)−0.1(sqrt(1+Var(Y))−1)，H(U)=1.02U+0.005logcosh(U)=F。
 每例先按自身有效长度归一化，不能用全局padding平均改换权重。[协议](PROTOCOL_ZH.md)
 
-对固定p，F是仿射均值减正系数范数，故对Y凹；它cash-additive。本轮固定系数下，坐标导数为 p_i[1−0.1(Y_i−mean)/sqrt(1+Var)]，在声明盒内非负。若将 0.1 换成 β、仍保持上述未缩放方差定义，βM≤1 是一个充分门；改变方差尺度时必须重新推导系数。主线另有更尖锐盒域条件。H严格递增，所以同域最大化U与F的解集相同；这不需要把所有网络参数上的U说成凹。[decoder-domain][decoder-domain]、[bridge][bridge]
+对固定p，F是仿射均值减正系数范数，故对Y凹；它cash-additive。本轮固定系数下，坐标导数为 p_i[1−0.1(Y_i−mean)/sqrt(1+Var)]，在声明盒内非负。若将 0.1 换成 β≥0、仍保持上述未缩放方差定义，令 M 为所有 Y_i 所属同一盒的宽度，则 βM≤1 是一个充分门；改变方差尺度时必须重新推导系数。主线另有更尖锐盒域条件。H严格递增，所以同域最大化U与F的解集相同；这不需要把所有网络参数上的U说成凹。[decoder-domain][decoder-domain]、[bridge][bridge]
 
 固定h、mask、目标、概率和费用后，语音tanh平方误差的二阶导为：
 2(1−v²)(1−3v²+2tv)，v=tanh(z)。
@@ -129,6 +129,8 @@ RESULT SHA-256为64ab7e5fe220a1a56efbd821d42c9315f5b6ef558566513e61c4b75917fec36
 这些固定反事实支持“当前暴露开发集的个体特征作用很弱，应检查表示与任务尺度”的研究假设，不证明所有输入上信息为零，也不是新确认集或再拟合结果。TRAIN分布上特征替换可能更差，不能只报dev有利方向。下一轮若要修状态，应预声明合法状态干预、强无状态/均值基线、完整序列和新数据；不据posthoc继续挑第11候选。
 
 ## 8. 原生HIA的真实层级
+
+本轮 installed HIA v9 source 请求 `ndu128-q16-bd7197/v1/source` 仍为 UNKNOWN；ROG R2 的离线原生资格不补写该原请求的终态。再次按原 job 只读查询仍返回 private_job_directory 缺失，不能据此推断原操作从未发生，也没有分配替代请求。
 
 本轮已捕获manifest artifact a-6a52baa79b384478a0a4db9c9b1d823d，内容SHA e9525cc95adda2b6a3600f56c1f710dad75708733dfd114104622cf754a68e53，catalog e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9。原始回执保存在 /workspace/scratch/bd719729a748/hia_wsp_work/LIVE_HIA_MANIFEST.json；这是本轮捕获身份，不是本文重新发现服务。
 

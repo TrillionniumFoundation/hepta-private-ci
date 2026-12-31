@@ -10,7 +10,7 @@
     "result_sha256": "64ab7e5fe220a1a56efbd821d42c9315f5b6ef558566513e61c4b75917fec360",
     "candidate_count": 10,
     "failed_candidates": [],
-    "backward_passes": true,
+    "backward_passes": 256,
     "relative_parent_development_passes": 8,
     "validation_silence_passes": 0,
     "production_adoptions": 0,
@@ -18,7 +18,9 @@
     "pristine_confirmation": false,
     "posthoc_new_candidates": 0,
     "posthoc_training_steps": 0,
-    "posthoc_replay_max_error": 0.0
+    "posthoc_replay_max_error": 0.0,
+    "encoder_backward_passes": 0,
+    "total_backward_passes_known": true
   },
   "pocket4": {
     "private_pr": "https://github.com/TrillionniumFoundation/heptatrader/pull/548",
@@ -40,7 +42,22 @@
     "installed_source_request_key": "ndu128-q16-bd7197/v1/source",
     "whole_worker_self_hosted": false,
     "whole_native_delivery_qualified": false,
-    "native_qualification_saved_separately_in_runtime_repository": true
+    "native_qualification_saved_separately_in_runtime_repository": true,
+    "native_commit": "313065c3153ca5bf624a410a9618b5a5b58a69f2",
+    "new_native_qualification_result_sha256": "3e50b403f3497c838504a23190f369363f1835d6e4b49117d28033cd1fe87071",
+    "new_native_calls": 55,
+    "native_gate_actual_law_counts": {
+      "improve": 27,
+      "regress": 3,
+      "uncertain": 6
+    },
+    "final_original_job_read": {
+      "host": "x230",
+      "job_id": "1a2cb71feb0-13a23-308f",
+      "error": "FileNotFoundError at private_job_directory",
+      "conclusion": "UNKNOWN remains; no replacement request",
+      "read_date_utc": "2026-12-31"
+    }
   },
   "publication": {
     "default_branch_direct_write_review": "rejected",
@@ -56,5 +73,25 @@
     "eos_helper_report_is_new_independent_execution": true,
     "descriptive_plot_and_system_design_regenerated_with_new_identity": true
   },
-  "independent_report_review": "Numerical counts, checkpoint identities, exposed splits, capture timing and zero-forward status reconciled with retained raw results; no material inconsistency reported."
+  "independent_report_review": "Independent review found no material mathematical inconsistency in the fixed-law NDU, convex subdomain, KKT and statistical bounds. Definitions of box width, empirical variance and g(U) made explicit; original scientific files unchanged.",
+  "latest_followthrough_main": "ec32807cbe5e5410f1e1dade0e5117c2612612c4",
+  "latest_followthrough": {
+    "new_scientific_runs_by_this_audit": 0,
+    "state_projection": {
+      "fixed_cases": 12,
+      "checkpoints": 36,
+      "all_original_gates_pass": true,
+      "saved_steps_checked": 432,
+      "online_general_bound_closed": false
+    },
+    "posterior_validation": {
+      "episodes": 1536,
+      "independent_seed_pairs": 768,
+      "hcsn_high_hazard_delta_pp": -4.6875,
+      "ewma_high_hazard_delta_pp": -3.125,
+      "both_frozen_candidates_rejected": true,
+      "numeric_gate_passed": true
+    }
+  },
+  "modified_at_utc": "2026-12-31T10:46:22.376525+00:00"
 }

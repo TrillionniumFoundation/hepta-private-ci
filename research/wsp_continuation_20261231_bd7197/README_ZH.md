@@ -1,6 +1,6 @@
 # 实际 Checkpoint 的 Weight-Space Programming：编辑、消融与原生验证
 
-日期：2026-12-31。主线研究审阅固定为 `014bd327fe8df5fcff06cce6970ba37529949e21`；相对本轮最初读取的 `2b65676c72519ba04e220f21771082f1de91ba4d` 增加 55 个提交。更晚的移动 main 不包含在此固定范围内。
+日期：2026-12-31。最初主线增量审阅固定为 `014bd327fe8df5fcff06cce6970ba37529949e21`，相对本轮起点增加 55 个提交；后续另固定 `ec32807cbe5e5410f1e1dade0e5117c2612612c4`，核验新加入的状态投影和后验实测结果。两个快照分别记账，原实验冻结源码与结果均保持不变。
 
 ## 结论与实际推进
 
@@ -16,6 +16,16 @@ Pocket4 的真实训练状态、完整 base 与 adapter 已核验。原生 WATCH
 | 机制消融 | bias-only、随机、输入循环置换、TRAIN 均值替换；原结果精确重放 | 尚未唯一定位内部状态、reset 或 belief 参数缺陷 |
 | 最新方法复现 | 官方 compiler 的阈值/域/splice 控制；官方 EOS helper 的精确解核对 | 原文未公开模型/数据/代码的完整 benchmark |
 | Runtime | retained owner 收据适配层 289 检查；独立 NDU 数值核 | installed request 未决、完整模型质量路线、全 HIA owner/worker |
+
+## 后续主线结果：避免重复执行已完成面板
+
+在固定 `ec32807cbe5e5410f1e1dade0e5117c2612612c4` 后，原先 source-only 的两项研究已有正式结果。本轮没有重新提交这些科学作业，而是独立核对保存的数据、源码身份和最终执行收据。
+
+**状态投影：指定面板已经通过。** 原唯一 Colab CPU 执行覆盖 12 例、36 个检查点。粗/细格最大所选严格界为 0.008339318258066528 / 0.005239891348347053，分别低于 0.02 / 0.01。原 owner 为 REMOTE_TERMINAL→COLLECTED，释放确认。本轮以 Fraction 复核 36 点及 432 个保存步骤，全部一致。36 点均使用事前允许的总缺陷参考路线；保守分项界单独通过 0/36，参考表约占 70.26 秒，因此仍没有廉价通用在线界。详见 [后续核验](current_followthrough/state_projection/FOLLOWTHROUGH_ZH.md)。
+
+**后验：新数据执行完整，两候选仍拒绝。** 1536 episode、768 个独立镜像 seed 对，均为已知六场景的新 seed。HCSN+q 在 high-hazard 场景相对 parent 回退 4.6875 个百分点，EWMA+q 回退 3.125，超过原最多回退 2 个百分点门。静态场景的收益和正的总平均不能覆盖单场景失败。理想 posterior 数值稳定性通过，最大 q 误差上界约 1.90e−15，故该失败不能归咎于当前 q 舍入。原执行优先尝试 Colab/Kaggle 后才回退 ROG；本轮只核验其证据，不冒称自己重新运行。详见 `current_followthrough/posterior/`。
+
+这更新了“是否执行”的状态，没有改变本轮重建 checkpoint 的 0/10 胜静音、Pocket4 前向为零或生产采用为零。不同模型和场景的结果仍分别解释。
 
 ## 三类实际模型不能混用
 
@@ -106,7 +116,7 @@ TRAIN 静音 MSE 约 0.00492971，test 约 0.000162657，平均能量相差约 3
 | Continuation Q | 拟合目标是否只是固定有限世界的最优值 | 留出转移律、行为策略覆盖和 rollout 的 continuation 一致性 |
 | NDU | 局部代理是否真正改善共同 law/动态价值 | 固定law数值核加上独立来源与任务质量；law 改变时重新评价 |
 
-详细最新主线进展见 `CURRENT_MAIN_DELTA_ZH.md`，原生编辑系统设计见 `WSP_SYSTEM_DESIGN_ZH.md`。它们把源码、定理、实际运行和生产采用分开计数；主线新增 posterior 验证包仍为 source-only，不把它当作未见数据通过。
+详细最新主线进展见 `CURRENT_MAIN_DELTA_ZH.md`，原生编辑系统设计见 `WSP_SYSTEM_DESIGN_ZH.md`。它们把源码、定理、实际运行和生产采用分开计数；初次快照中的 posterior 验证包为 source-only；后续快照已执行且两候选拒绝，不能据执行成功称任务通过。
 
 ## REA 式原生子系统
 
