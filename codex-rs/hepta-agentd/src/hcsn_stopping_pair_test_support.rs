@@ -89,7 +89,7 @@ pub(crate) fn publish(f: &mut Fixture, candidate_bytes: &[u8]) -> Pair {
         baseline,
     }
 }
-fn manifest(
+pub(crate) fn manifest(
     name: &str,
     kind: a::ArtifactKind,
     bytes: &[u8],
@@ -129,14 +129,14 @@ fn manifest(
         expires_at: now + 30_000,
     }
 }
-fn commit(
-    f: &mut Fixture,
+pub(crate) fn prepare_request(
+    f: &Fixture,
     bytes: &[u8],
     manifest: a::LearningArtifactManifestV2,
     sequence: u64,
-) -> Publication {
+) -> a::LearningArtifactPublishRequestV1 {
     let now = manifest.created_at;
-    let owner = &mut f.owner.as_mut().expect("unstarted owner").artifacts;
+    let owner = &f.owner.as_ref().expect("unstarted owner").artifacts;
     let withdrawals = owner.withdrawal_registry();
     let registry = owner.registry().clone();
     let predecessor = registry.snapshot().head_digest;
@@ -201,16 +201,33 @@ fn commit(
         signature: [0; 64],
     };
     signed_current_head.signature = key.sign(&signed_current_head.signing_bytes()).to_bytes();
-    let receipt = owner
-        .publish(a::LearningArtifactPublishRequestV1 {
-            operation_id,
-            admission,
-            payload: bytes.to_vec(),
-            signed_current_head: signed_current_head.clone(),
-            expected_registry_predecessor_head: predecessor,
-            now,
-        })
+    a::LearningArtifactPublishRequestV1 {
+        operation_id,
+        admission,
+        payload: bytes.to_vec(),
+        signed_current_head,
+        expected_registry_predecessor_head: predecessor,
+        now,
+    }
+}
+
+pub(crate) fn commit(
+    f: &mut Fixture,
+    bytes: &[u8],
+    manifest: a::LearningArtifactManifestV2,
+    sequence: u64,
+) -> Publication {
+    let request = prepare_request(f, bytes, manifest, sequence);
+    let manifest = request.admission.validated_manifest.manifest.clone();
+    let signed_current_head = request.signed_current_head.clone();
+    let receipt = f
+        .owner
+        .as_mut()
+        .expect("unstarted owner")
+        .artifacts
+        .publish(request)
         .expect("actual durable signed fixture publication");
+
     let root = f.root.path().join("artifacts");
     let snapshot = std::fs::read_dir(root.join("registries"))
         .expect("registry directory")
