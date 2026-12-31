@@ -1,0 +1,55 @@
+{
+  "actual_v4_runtime_inventory_available": false,
+  "actual_version_verification_stages": [
+    "before NumPy/Torch import, after independent external admission",
+    "final pinned-input recheck"
+  ],
+  "additional_required_source_binding": "execution.extractor_sha256 must be the new extract_features.py hash; existing admission plan binding remains required",
+  "base_plan_schema": "pft.row-feature-extraction-plan.v1",
+  "digest_object": {
+    "packages": "sorted execution.expected_package_versions",
+    "python": "execution.expected_python_version"
+  },
+  "inherited_scientific_contract": {
+    "cpu_count": 1,
+    "development_labels_read": false,
+    "memory_bytes": 8589934592,
+    "nice": 15,
+    "outer_supervisor_seconds": 960,
+    "partitions_per_parent": {
+      "development": 1,
+      "protection": 16,
+      "training": 32
+    },
+    "planned_full_forwards": 98,
+    "separate_parent_model_loads": 2,
+    "wall_limit_seconds": 900
+  },
+  "new_execution_fields": {
+    "expected_package_versions": {
+      "maximum_entries": 256,
+      "minimum_entries": 39,
+      "required_baseline_file": "DEPENDENCY_BASELINE.json",
+      "semantics": "all installed distributions, including explicitly declared bootstrap extras; canonical names and literal exact versions",
+      "type": "object"
+    },
+    "expected_python_version": {
+      "semantics": "actual exact major.minor.patch",
+      "type": "string"
+    },
+    "expected_runtime_versions_sha256": {
+      "semantics": "SHA256 of extractor canonical JSON for python/packages; sorted keys; compact separators; ensure_ascii=True; allow_nan=False; UTF-8",
+      "type": "string"
+    }
+  },
+  "not_a_runnable_plan": true,
+  "schema": "pft.extractor-v4-runtime-freeze-requirements.v1",
+  "success_counts": {
+    "full_forwards": 98,
+    "model_loads": 2,
+    "validated_full_forwards": 98,
+    "validated_model_loads": 2
+  },
+  "v3_six_package_mapping_accepted": false,
+  "validate_only_scope": "declared complete map, Python patch, identity and input metadata only; no actual runtime qualification"
+}

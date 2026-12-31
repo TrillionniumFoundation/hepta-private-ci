@@ -1,0 +1,48 @@
+{
+  "schema": "pft.hia-original-operation-recovery-public.v1",
+  "scope": "Read-only original operation observation and digest verification of previously retained backend contract",
+  "operations": [
+    {
+      "role": "examples",
+      "exact_original_identity_preserved": true,
+      "status": "unknown",
+      "error_code": "HIA_OPERATION_UNKNOWN",
+      "phase": "runtime_observation",
+      "retry_action": "observe_original",
+      "report_available": false
+    },
+    {
+      "role": "manifest2",
+      "exact_original_identity_preserved": true,
+      "status": "unknown",
+      "error_code": "HIA_OPERATION_UNKNOWN",
+      "phase": "runtime_observation",
+      "retry_action": "observe_original",
+      "report_available": false
+    }
+  ],
+  "generic_process_status_calls": 2,
+  "generic_process_read_calls": 2,
+  "generic_process_result": "INVALID_ARGUMENT; not evidence of a terminal state",
+  "same_argument_hia_observations": 2,
+  "new_replacement_operations": 0,
+  "provider_changes": 0,
+  "candidate_imports": 0,
+  "compiles": 0,
+  "native_evaluations": 0,
+  "adoptions": 0,
+  "backend": {
+    "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+    "bytes": 2637,
+    "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76",
+    "artifact_digest_verified": true,
+    "opcode_count": 54,
+    "explicit_float_or_tensor_opcode_present": false,
+    "self_hosted": false,
+    "universal_backend_refinement_proved": false
+  },
+  "manifest_page0_bytes": 16000,
+  "manifest_complete": false,
+  "full_manifest_hash_verified": false,
+  "resolution": "The original server-side terminal/report evidence is still absent. Only exact original-tool/request observation is authorized for recovery; no replacement dispatch or policy change is justified."
+}

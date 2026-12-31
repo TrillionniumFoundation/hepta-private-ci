@@ -1,0 +1,56 @@
+{
+  "schema": "pft.pythia14m.strict-load-schema-diagnostic.v1",
+  "purpose": "Observe actual checkpoint/model schema, preserve raw strict-load exception, and conditionally verify the single official head-key rename.",
+  "request_id": "pft-pythia14m-load-v1-debb7f791085-20261231",
+  "scope": "Public model/config only; no prompt, private input, forward, generation, training, optimizer, or candidate construction.",
+  "model_repository": "EleutherAI/pythia-14m",
+  "model_revision": "f1545025bb394553a7f4e547db0874886f05ef9c",
+  "assets": [
+    {
+      "name": "config.json",
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+    },
+    {
+      "name": "model.safetensors",
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+    }
+  ],
+  "expected_packages": {
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0"
+  },
+  "official_source_sha256": {
+    "models/gpt_neox/modeling_gpt_neox.py": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae",
+    "models/gpt_neox/configuration_gpt_neox.py": "96d4f38cdbf4ecfcde2efe4b9268fac045cf47172e5f9166db55e99cef064ba2",
+    "conversion_mapping.py": "6e4085f1c941c55b4d12cdddcbb6134a683fe3639af853988bcb1c026ac2d88c"
+  },
+  "permitted_mapping": {
+    "source": "embed_out.weight",
+    "target": "lm_head.weight",
+    "when": "This is the sole missing/unexpected pair, all shapes/dtypes/finiteness match, no collision, full mapping bijective, current class/config/conversion source pins exact."
+  },
+  "model_tensor_count": 76,
+  "parameter_elements": 14067712,
+  "parent_f32_head_sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+  "maximum_model_initializations": 1,
+  "maximum_raw_strict_load_attempts": 1,
+  "maximum_conditional_mapped_strict_load_attempts": 1,
+  "strict_false_allowed": false,
+  "existing_tensor_objects_preserved": true,
+  "all_loaded_tensor_bytes_verified": true,
+  "prior_v1_missing_exception_not_reconstructed": true,
+  "model_forward_budget": 0,
+  "training_steps": 0,
+  "dependency_installs": 0,
+  "public_profile": "public-ml-600s-work1g-art32m-v1",
+  "cloud_wall_seconds": 600,
+  "internal_deadline_seconds": 560,
+  "maximum_download_attempts_per_asset": 1,
+  "automatic_retries": false,
+  "no_checkpoint_in_output_artifacts": true
+}

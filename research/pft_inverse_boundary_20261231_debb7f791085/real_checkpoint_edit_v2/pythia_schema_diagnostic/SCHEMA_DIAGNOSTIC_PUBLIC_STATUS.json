@@ -1,0 +1,72 @@
+{
+  "schema": "pft.pythia-schema-prepared-public.v1",
+  "status": "PREPARED_RESOURCE_BLOCKED_NO_SCIENTIFIC_RUN",
+  "deduplication_git_head": "e91621cafe1adb7803bbc756382a2e665b0e3654",
+  "source": {
+    "path": "pythia14m_schema_diagnostic_v1.py",
+    "bytes": 23820,
+    "sha256": "16aabb876b2037f446534c167e451034e17d7bf2ffac94bc3419baaadbe2fd43"
+  },
+  "protocol_canonical_sha256": "fc58a527a033e2b57ef4f25341a1f9d69f373e0ffd1589c0a9dfd0e423aedcdb",
+  "source_remote_complete_pinned_readback_verified": true,
+  "normal_readiness_observations": [
+    {
+      "completed_at": "2026-12-31T12:26:33.214234+00:00",
+      "selected_account_ready": false,
+      "blockers": [
+        "ACCOUNT_OR_REQUEST_BUSY"
+      ],
+      "controller_exit_code": 0
+    },
+    {
+      "completed_at": "2026-12-31T12:30:06.461428+00:00",
+      "selected_account_ready": false,
+      "authenticated": true,
+      "active_runtime_count": 1,
+      "two_capacity_readouts_agree": true,
+      "blockers": [
+        "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+      ],
+      "controller_exit_code": 0
+    }
+  ],
+  "new_diagnostic_actual": {
+    "plan_calls": 0,
+    "execute_calls": 0,
+    "public_config_downloads": 0,
+    "public_checkpoint_downloads": 0,
+    "model_initializations": 0,
+    "raw_strict_load_attempts": 0,
+    "mapped_strict_load_attempts": 0,
+    "forwards": 0,
+    "training_steps": 0,
+    "optimizer_updates": 0,
+    "candidates": 0
+  },
+  "intended_protocol_limits": {
+    "model_initializations": 1,
+    "raw_strict_load_attempts": 1,
+    "conditional_mapped_strict_load_attempts": 1,
+    "forwards": 0,
+    "training_steps": 0,
+    "wall_seconds": 600,
+    "internal_deadline_seconds": 560
+  },
+  "strict_false_present": false,
+  "dependency_installs": 0,
+  "private_model_data_in_public_source": false,
+  "account_rotation_performed": false,
+  "existing_runtime_bound_or_deleted": false,
+  "locks_modified": false,
+  "full_official_conversion_mapping_directly_retrieved_and_verified": {
+    "bytes": 156565,
+    "sha256": "6e4085f1c941c55b4d12cdddcbb6134a683fe3639af853988bcb1c026ac2d88c",
+    "git_blob_sha": "77060d1add88348c5099a9f6f609c628b0057232"
+  },
+  "historical_v1_root_cause_proven": false,
+  "actual_checkpoint_schema_newly_observed": false,
+  "correct_schema_load_actually_verified": false,
+  "raw_runtime_receipts_published": false,
+  "evidence_scope": "Code/static freeze and two normal resource evaluations. No new cloud model execution or quality claim.",
+  "next_normal_step": "Only after a properly owned ready account is confirmed, normal plan/execute/inspect/collect for this fixed public diagnostic."
+}

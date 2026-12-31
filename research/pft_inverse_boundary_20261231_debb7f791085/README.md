@@ -1,8 +1,20 @@
 # PFT / HCSN 端点反演与权重编辑：2026-12-31
 
-本目录保存本轮新推导、四项真实数值执行、独立复核、当前源码和真实checkpoint审计。**充分观测和明确参数合同下的局部编辑可以直接求解；一般输入/输出端点不唯一确定全权重。** 新结果关闭固定解析七观察图的误差前提、实际逆解和同条件成本核验；真实模型独立收益、物理去中心化净收益及全图HIA仍按各自状态记录。
+本目录保存本轮新推导、解析图数值执行、后续真实模型特征提取、独立复核、当前源码和 checkpoint 审计。**充分观测和明确参数合同下的局部编辑可以直接求解；一般输入/输出端点不唯一确定全权重。** 新结果关闭固定解析七观察图的误差前提、实际逆解和同条件成本核验；真实模型独立收益、物理去中心化净收益及全图HIA仍按各自状态记录。
 
-## 已完成的科学结果
+
+## 当前续研：实际特征与联合编辑边界
+
+2026-12-31 的后续工作已推进到两个真实父模型共 **98 次完整前向**，两次完整基础快照校验，三份实际 NPZ 的 **491 项独立内容核验**。本次使用的是 321,908,995 参数的 Laya 选择/动作模型。早期“仅 header 读取”与“真实特征未执行”的记录保留其当时范围，当前状态见 [R3 实际进展](real_checkpoint_edit_v2/RESEARCH_PROGRESS_R3_ZH.md)。
+
+- [实际产物核验](real_checkpoint_edit_v2/live_checkpoint/ACTUAL_V3_CONTENT_VERIFICATION_ZH.md)：两父各 32 构造、16 保护、1 开发输入；开发标签未读，合格独立 holdout 仍为零。
+- [联合端口必要条件](real_checkpoint_edit_v2/cloud_experiment/EXACT_JOINT_OBSTRUCTION_ZH.md)：第一层四行与末行共同编辑，保留交叉项；每父一项实际约束通过严格整数比较排除声明连续预算内的共同满足，不延伸为任意 FP32 程序或完整模型不可能性。
+- [分块软 L2 代表定理与检查](real_checkpoint_edit_v2/decentral_bridge/block_l2_v1/THEORY_AND_PROTOCOL_ZH.md)：完成 q=40 非正交、非零 prior、跨块耦合检查；物理多节点效率仍待实际测量。
+- [新增 WSP 原始资料核对](real_checkpoint_edit_v2/WEIGHT_SPACE_RESEARCH_UPDATE_20261231_ZH.md)：已知程序编译、数据拟合、编辑规则迁移与端点逆问题分别讨论。
+
+正常 Colab 候选任务的归档读回已完成，随后派发发生 HTTP 错误，状态为 `RECONCILIATION_REQUIRED`；没有将其计为编辑成功。严格加载诊断、提取器错误回执和固定 kernel 连接流程继续并行处理。原始结果、失败记录与来源身份保持不变。
+
+## 已完成的解析图科学结果
 
 共同条件为原ClosedHX七观察、clean_d2、标准化盒半径1e-5、原稠密A、2^-48存储网格、q=0.3与根距离容限1e-10。每种求解方法执行一次；所有终态、错误字段、源码和资源身份保留。
 
@@ -25,7 +37,7 @@
 | [structured_inverse](structured_inverse/README.md) | 3D F逆、1D G/R、线性消元与1D r；已执行源码、原始结果和严格验收 |
 | [synchronous_comparison](synchronous_comparison/README.md) | 匹配同步基线、完整比较、双方法纯Fraction端点审查 |
 | [端点反演数学](theory/inverse_theory_ZH.md) | 非唯一反例、受保护最小范数写入、事件时间导数、分布式统计量等价条件 |
-| [真实权重实验协议](theory/WEIGHT_EDITING_PROTOCOL_V1_ZH.md) | 绑定实际父/最新adapter、冻结特征、保护、直接写入与BP/LoRA对照；尚未执行 |
+| [真实权重实验协议](theory/WEIGHT_EDITING_PROTOCOL_V1_ZH.md) | 绑定实际父/最新adapter、冻结特征、保护、直接写入与BP/LoRA对照；后续执行状态见R3 |
 | [PFT源文审计](audit/pft_source_audit.md) | 当前JMLR分支完整状态、终端价值、伴随/微分成本及真实模型实验范围 |
 | [最新WSP研究](audit/editing_literature.md) | 已核primary来源、可重放编辑、目标构造与保护成本 |
 | [main Neuron/Cell](audit/main_neuron_audit.md) | 实际stem/原生子算子、时间规范、历史运行与明确的剩余目标 |
