@@ -265,27 +265,39 @@ class Owner:
         return result
 
     def replay_with_active(self, source_session, new_session):
-        """Recompute complete retained inputs under the new core; publish atomically.
+        """Replay a fixed numerical prefix outside the database write lock.
 
-        This only replays numerical observations, never external tool actions.
-        Divided episodes include their immutable ancestral prefix.
+        Publication rechecks the source frontier, active version and complete
+        retained inputs. External tool actions are never replayed. A changed
+        frontier rejects this attempt so the caller can select a fresh prefix.
         """
         with self.transaction():
             row, _, old_state = self._session(source_session)
             timeline = self._timeline(source_session, old_state.cursor)
             active = self.active(row[0])
             model = self._model(active["model"])
-            state = model.initial()
-            self._create_session(new_session, row[0], active["epoch"], model.identity, state)
-            for sequence, x, elapsed, request in timeline:
-                values, state, _ = model.step(x, state, elapsed=elapsed, native=self.native)
-                result = dict(session=new_session, sequence=sequence, epoch=active["epoch"],
-                              model=model.identity, core=model.core_id, values=values.tolist())
-                self.db.execute("INSERT INTO events VALUES(?,?,?,?,?,?)",
-                                (new_session, sequence, request,
-                                 json.dumps(result, sort_keys=True, allow_nan=False),
-                                 x.tobytes(), float(elapsed)))
-            raw = encode_state(state)
+        prefix = tuple((sequence, request, x.tobytes(), elapsed)
+                       for sequence, x, elapsed, request in timeline)
+        initial = state = model.initial()
+        events = []
+        for sequence, x, elapsed, request in timeline:
+            values, state, _ = model.step(x, state, elapsed=elapsed, native=self.native)
+            result = dict(session=new_session, sequence=sequence, epoch=active["epoch"],
+                          model=model.identity, core=model.core_id, values=values.tolist())
+            events.append((new_session, sequence, request,
+                           json.dumps(result, sort_keys=True, allow_nan=False),
+                           x.tobytes(), float(elapsed)))
+        raw = encode_state(state)
+        with self.transaction():
+            current, _, _ = self._session(source_session)
+            if current != row or self.active(row[0]) != active:
+                raise ValueError("replay source frontier or active version changed")
+            retained = self._timeline(source_session, old_state.cursor)
+            if tuple((sequence, request, x.tobytes(), elapsed)
+                     for sequence, x, elapsed, request in retained) != prefix:
+                raise ValueError("replay retained event prefix changed")
+            self._create_session(new_session, row[0], active["epoch"], model.identity, initial)
+            self.db.executemany("INSERT INTO events VALUES(?,?,?,?,?,?)", events)
             self.db.execute("UPDATE sessions SET cursor=?,state=?,state_sha=? WHERE id=?",
                             (state.cursor, raw, hashlib.sha256(raw).hexdigest(), new_session))
         return dict(model=model.identity, epoch=active["epoch"], replayed_events=state.cursor)
