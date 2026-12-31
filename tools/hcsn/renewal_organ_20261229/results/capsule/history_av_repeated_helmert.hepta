@@ -1,0 +1,32 @@
+hia-asm.v1 hepta.hia.program.v9 event_helmert
+fn add_contrast(u:i64,v:i64,x:i64,y:i64,j:i64) -> (i64) effects(trap) entry(start)
+block start(u:i64,v:i64,x:i64,y:i64,j:i64)
+  weight5:i64 = const() {"value":2}
+  n4:i64 = const() {"value":4}
+  w4:i64 = const() {"value":3}
+  f4:bool = compare.eq(j,n4)
+  weight4:i64 = select(f4,w4,weight5)
+  n3:i64 = const() {"value":3}
+  w3:i64 = const() {"value":5}
+  f3:bool = compare.eq(j,n3)
+  weight3:i64 = select(f3,w3,weight4)
+  n2:i64 = const() {"value":2}
+  w2:i64 = const() {"value":10}
+  f2:bool = compare.eq(j,n2)
+  weight2:i64 = select(f2,w2,weight3)
+  n1:i64 = const() {"value":1}
+  w1:i64 = const() {"value":30}
+  f1:bool = compare.eq(j,n1)
+  weight1:i64 = select(f1,w1,weight2)
+  dx:i64 = int.mul.checked(x,j)
+  dy:i64 = int.mul.checked(y,j)
+  a:i64 = int.sub.checked(u,dx)
+  b:i64 = int.sub.checked(v,dy)
+  t:i64 = int.add.checked(a,b)
+  s:i64 = int.sub.checked(a,b)
+  p:i64 = int.mul.checked(t,t)
+  q:i64 = int.mul.checked(s,s)
+  z:i64 = int.sub.checked(p,q)
+  out:i64 = int.mul.checked(z,weight1)
+  ret(out)
+end
