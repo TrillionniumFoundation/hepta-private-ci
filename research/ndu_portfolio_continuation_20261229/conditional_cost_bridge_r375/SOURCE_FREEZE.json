@@ -1,0 +1,88 @@
+{
+  "schema": "ndu.conditional-cost-source-freeze.v1",
+  "status": "SOURCE_ONLY",
+  "runtime_files": [
+    {
+      "path": "QUALIFY_COST_BRIDGE.py",
+      "bytes": 13304,
+      "sha256": "53cd82aa75f89490ba2e714da9c0dfecd45148d5f657d25c3b1784be4f01fa67",
+      "git_blob": "80ff8614735dcda18b454ece0e9bddc15946bc15"
+    },
+    {
+      "path": "source/conditional_cost.py",
+      "bytes": 17172,
+      "sha256": "49412f8e167eb6fb73af4ae7b137f9688eedb8a34819f42970cbf91123b90ad1",
+      "git_blob": "29a61ad7f2851f7d4385910a961def9c97a72fc0"
+    },
+    {
+      "path": "source/cost_cases.py",
+      "bytes": 6830,
+      "sha256": "3d6fd5e6a64bc7fd7ed420669e731edc961811fe36556e7697cb40ff69344c73",
+      "git_blob": "75b8ff5bd9eb9b4ef4369a06ed1d234256391ac8"
+    },
+    {
+      "path": "source/qualify_cost.py",
+      "bytes": 10702,
+      "sha256": "f83f7b99c3620e649da927ce8a8e1e0b7fd8c42ab8d542247ed8c0cae5d7a26b",
+      "git_blob": "c8006af84ceb7017eafd26414d8adb0974c862ff"
+    },
+    {
+      "path": "source/enclosure/__init__.py",
+      "bytes": 48,
+      "sha256": "37f2838e391d5867bbf10c506b91235ff93c070b072ebee858fa4dab155e7554",
+      "git_blob": "bb121594ae750a30000d0eaf21d197a4f529d883"
+    },
+    {
+      "path": "source/enclosure/arithmetic.py",
+      "bytes": 5995,
+      "sha256": "4d1f654d78e0cc3200387993a262c4cdc6eb45dbfffc91ce48a303353016103c",
+      "git_blob": "f7ed722af917de4833aa3a9e826c285f313c6da3"
+    },
+    {
+      "path": "source/quantile_score/__init__.py",
+      "bytes": 78,
+      "sha256": "82fc91221d911a9bfc8167b34e838a77312706e543bf4ba4ebcfeaf58bf9ea9b",
+      "git_blob": "6bb9849667477906a62ad47598a4558695494242"
+    },
+    {
+      "path": "source/quantile_score/exact.py",
+      "bytes": 4241,
+      "sha256": "acd9c71d4a1973e3e722f47a00550279a7e519023c04450ead920b14de68657e",
+      "git_blob": "dea3a3c43f7094a84dc86892b352145f7304674b"
+    },
+    {
+      "path": "source/quantile_score/law.py",
+      "bytes": 7647,
+      "sha256": "d278df6f5593df42ae683e952357da45e9d3c208eaf65cd138df52dcbd6a0916",
+      "git_blob": "0cda7d7bf1582532cd10f270d3835db415347a59"
+    }
+  ],
+  "new_menu": {
+    "cases": 16,
+    "checks": 114,
+    "compile_attempts": 15,
+    "compiled": 5,
+    "net_scores": 5,
+    "p160_sqrt_calls": 5,
+    "isqrt_calls": 10,
+    "cost_overlay_segments": 18,
+    "old_comonotone_calls": 2,
+    "old_211_menu": 0,
+    "old_230_menu": 0,
+    "H_inverse": 0,
+    "model": 0,
+    "native": 0,
+    "backward": 0,
+    "sampling": 0,
+    "optimizer": 0,
+    "adoption": 0
+  },
+  "shared_work": {
+    "operations": 2000000,
+    "retained_integer_bits": 4096,
+    "seconds": 45
+  },
+  "same_source_parent": "074e2408704f2f92cd6797b832e248decda3438f",
+  "runtime_source_bytes": 66017,
+  "source_tree_assumption": "exclusive owned immutable materialization; no claim of adversarial concurrent ancestor security"
+}
