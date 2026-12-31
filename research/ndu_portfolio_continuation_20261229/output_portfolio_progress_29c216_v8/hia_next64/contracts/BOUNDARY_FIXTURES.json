@@ -1,0 +1,198 @@
+{
+  "schema": "ndu.hia.next64.boundary-fixtures.v1",
+  "status": "source_only_not_executed",
+  "cases": [
+    {
+      "id": "plus_zero_down",
+      "bits": "0000000000000000",
+      "direction": "0000000000000000",
+      "result": "8000000000000001"
+    },
+    {
+      "id": "plus_zero_up",
+      "bits": "0000000000000000",
+      "direction": "0000000000000001",
+      "result": "0000000000000001"
+    },
+    {
+      "id": "minus_zero_down",
+      "bits": "8000000000000000",
+      "direction": "0000000000000000",
+      "result": "8000000000000001"
+    },
+    {
+      "id": "minus_zero_up",
+      "bits": "8000000000000000",
+      "direction": "0000000000000001",
+      "result": "0000000000000001"
+    },
+    {
+      "id": "plus_min_sub_down",
+      "bits": "0000000000000001",
+      "direction": "0000000000000000",
+      "result": "0000000000000000"
+    },
+    {
+      "id": "plus_min_sub_up",
+      "bits": "0000000000000001",
+      "direction": "0000000000000001",
+      "result": "0000000000000002"
+    },
+    {
+      "id": "minus_min_sub_down",
+      "bits": "8000000000000001",
+      "direction": "0000000000000000",
+      "result": "8000000000000002"
+    },
+    {
+      "id": "minus_min_sub_up",
+      "bits": "8000000000000001",
+      "direction": "0000000000000001",
+      "result": "8000000000000000"
+    },
+    {
+      "id": "plus_max_sub_up",
+      "bits": "000fffffffffffff",
+      "direction": "0000000000000001",
+      "result": "0010000000000000"
+    },
+    {
+      "id": "minus_max_sub_down",
+      "bits": "800fffffffffffff",
+      "direction": "0000000000000000",
+      "result": "8010000000000000"
+    },
+    {
+      "id": "plus_min_normal_down",
+      "bits": "0010000000000000",
+      "direction": "0000000000000000",
+      "result": "000fffffffffffff"
+    },
+    {
+      "id": "plus_min_normal_up",
+      "bits": "0010000000000000",
+      "direction": "0000000000000001",
+      "result": "0010000000000001"
+    },
+    {
+      "id": "minus_min_normal_down",
+      "bits": "8010000000000000",
+      "direction": "0000000000000000",
+      "result": "8010000000000001"
+    },
+    {
+      "id": "minus_min_normal_up",
+      "bits": "8010000000000000",
+      "direction": "0000000000000001",
+      "result": "800fffffffffffff"
+    },
+    {
+      "id": "plus_one_down",
+      "bits": "3ff0000000000000",
+      "direction": "0000000000000000",
+      "result": "3fefffffffffffff"
+    },
+    {
+      "id": "plus_one_up",
+      "bits": "3ff0000000000000",
+      "direction": "0000000000000001",
+      "result": "3ff0000000000001"
+    },
+    {
+      "id": "minus_one_down",
+      "bits": "bff0000000000000",
+      "direction": "0000000000000000",
+      "result": "bff0000000000001"
+    },
+    {
+      "id": "minus_one_up",
+      "bits": "bff0000000000000",
+      "direction": "0000000000000001",
+      "result": "bfefffffffffffff"
+    },
+    {
+      "id": "plus_max_finite_down",
+      "bits": "7fefffffffffffff",
+      "direction": "0000000000000000",
+      "result": "7feffffffffffffe"
+    },
+    {
+      "id": "plus_max_finite_up",
+      "bits": "7fefffffffffffff",
+      "direction": "0000000000000001",
+      "result": "7ff0000000000000"
+    },
+    {
+      "id": "minus_max_finite_down",
+      "bits": "ffefffffffffffff",
+      "direction": "0000000000000000",
+      "result": "fff0000000000000"
+    },
+    {
+      "id": "minus_max_finite_up",
+      "bits": "ffefffffffffffff",
+      "direction": "0000000000000001",
+      "result": "ffeffffffffffffe"
+    },
+    {
+      "id": "plus_inf_down",
+      "bits": "7ff0000000000000",
+      "direction": "0000000000000000",
+      "result": "7fefffffffffffff"
+    },
+    {
+      "id": "plus_inf_up",
+      "bits": "7ff0000000000000",
+      "direction": "0000000000000001",
+      "result": "7ff0000000000000"
+    },
+    {
+      "id": "minus_inf_down",
+      "bits": "fff0000000000000",
+      "direction": "0000000000000000",
+      "result": "fff0000000000000"
+    },
+    {
+      "id": "minus_inf_up",
+      "bits": "fff0000000000000",
+      "direction": "0000000000000001",
+      "result": "ffefffffffffffff"
+    },
+    {
+      "id": "plus_qnan_down",
+      "bits": "7ff8000000000123",
+      "direction": "0000000000000000",
+      "result": "7ff8000000000000"
+    },
+    {
+      "id": "minus_qnan_up",
+      "bits": "fff8000000000123",
+      "direction": "0000000000000001",
+      "result": "7ff8000000000000"
+    },
+    {
+      "id": "plus_snan_up",
+      "bits": "7ff0000000000001",
+      "direction": "0000000000000001",
+      "result": "7ff8000000000000"
+    },
+    {
+      "id": "minus_snan_down",
+      "bits": "fff0000000000001",
+      "direction": "0000000000000000",
+      "result": "7ff8000000000000"
+    },
+    {
+      "id": "direction_two",
+      "bits": "3ff0000000000000",
+      "direction": "0000000000000002",
+      "result": "7ff8000000000000"
+    },
+    {
+      "id": "direction_max",
+      "bits": "0000000000000000",
+      "direction": "ffffffffffffffff",
+      "result": "7ff8000000000000"
+    }
+  ]
+}

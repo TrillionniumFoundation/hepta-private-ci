@@ -1,0 +1,34 @@
+{
+  "schema": "ndu.hia.next64.interface.v1",
+  "function": "next64",
+  "core_schema": "hepta.hia.program.v6",
+  "parameters": [
+    {
+      "name": "bits",
+      "type": "u64",
+      "meaning": "raw binary64 bits"
+    },
+    {
+      "name": "direction",
+      "type": "u64",
+      "meaning": "0=down;1=up;other=canonical NaN"
+    }
+  ],
+  "return_type": "u64",
+  "external_abi": "SysV AMD64 u64,u64 -> u64",
+  "argument_registers": [
+    "RDI",
+    "RSI"
+  ],
+  "result_register": "RAX",
+  "bit_result_only": true,
+  "errno_or_fp_exception_equivalence": false,
+  "core_operations": 26,
+  "blocks": 1,
+  "functions": 1,
+  "abi_argument_words": 2,
+  "canonical_predicted_frame_bytes": 304,
+  "canonical_predicted_wrapper_frame_bytes": 32,
+  "complete_gplus": false,
+  "numerical_actual": null
+}

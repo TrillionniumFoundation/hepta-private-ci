@@ -1,0 +1,445 @@
+{
+  "executable": {
+    "bytes": 16248,
+    "sha256": "9da90af3a2fe15355e4bdd25547ff23f76db616371bb6d9e5a81baa8cdc88cd5"
+  },
+  "hia_object": {
+    "bytes": 1728,
+    "sha256": "fc1b9c5c7ed3e869e75bcf19eed79d802301de9cd226b9bc214e215f55609e7e"
+  },
+  "native_calls": 32,
+  "passed": true,
+  "reader": {
+    "cases": [
+      {
+        "bits": "0000000000000000",
+        "direction": "0000000000000000",
+        "expected": "8000000000000001",
+        "id": "plus_zero_down",
+        "passed": true,
+        "reference": "8000000000000001",
+        "result": "8000000000000001"
+      },
+      {
+        "bits": "0000000000000000",
+        "direction": "0000000000000001",
+        "expected": "0000000000000001",
+        "id": "plus_zero_up",
+        "passed": true,
+        "reference": "0000000000000001",
+        "result": "0000000000000001"
+      },
+      {
+        "bits": "8000000000000000",
+        "direction": "0000000000000000",
+        "expected": "8000000000000001",
+        "id": "minus_zero_down",
+        "passed": true,
+        "reference": "8000000000000001",
+        "result": "8000000000000001"
+      },
+      {
+        "bits": "8000000000000000",
+        "direction": "0000000000000001",
+        "expected": "0000000000000001",
+        "id": "minus_zero_up",
+        "passed": true,
+        "reference": "0000000000000001",
+        "result": "0000000000000001"
+      },
+      {
+        "bits": "0000000000000001",
+        "direction": "0000000000000000",
+        "expected": "0000000000000000",
+        "id": "plus_min_sub_down",
+        "passed": true,
+        "reference": "0000000000000000",
+        "result": "0000000000000000"
+      },
+      {
+        "bits": "0000000000000001",
+        "direction": "0000000000000001",
+        "expected": "0000000000000002",
+        "id": "plus_min_sub_up",
+        "passed": true,
+        "reference": "0000000000000002",
+        "result": "0000000000000002"
+      },
+      {
+        "bits": "8000000000000001",
+        "direction": "0000000000000000",
+        "expected": "8000000000000002",
+        "id": "minus_min_sub_down",
+        "passed": true,
+        "reference": "8000000000000002",
+        "result": "8000000000000002"
+      },
+      {
+        "bits": "8000000000000001",
+        "direction": "0000000000000001",
+        "expected": "8000000000000000",
+        "id": "minus_min_sub_up",
+        "passed": true,
+        "reference": "8000000000000000",
+        "result": "8000000000000000"
+      },
+      {
+        "bits": "000fffffffffffff",
+        "direction": "0000000000000001",
+        "expected": "0010000000000000",
+        "id": "plus_max_sub_up",
+        "passed": true,
+        "reference": "0010000000000000",
+        "result": "0010000000000000"
+      },
+      {
+        "bits": "800fffffffffffff",
+        "direction": "0000000000000000",
+        "expected": "8010000000000000",
+        "id": "minus_max_sub_down",
+        "passed": true,
+        "reference": "8010000000000000",
+        "result": "8010000000000000"
+      },
+      {
+        "bits": "0010000000000000",
+        "direction": "0000000000000000",
+        "expected": "000fffffffffffff",
+        "id": "plus_min_normal_down",
+        "passed": true,
+        "reference": "000fffffffffffff",
+        "result": "000fffffffffffff"
+      },
+      {
+        "bits": "0010000000000000",
+        "direction": "0000000000000001",
+        "expected": "0010000000000001",
+        "id": "plus_min_normal_up",
+        "passed": true,
+        "reference": "0010000000000001",
+        "result": "0010000000000001"
+      },
+      {
+        "bits": "8010000000000000",
+        "direction": "0000000000000000",
+        "expected": "8010000000000001",
+        "id": "minus_min_normal_down",
+        "passed": true,
+        "reference": "8010000000000001",
+        "result": "8010000000000001"
+      },
+      {
+        "bits": "8010000000000000",
+        "direction": "0000000000000001",
+        "expected": "800fffffffffffff",
+        "id": "minus_min_normal_up",
+        "passed": true,
+        "reference": "800fffffffffffff",
+        "result": "800fffffffffffff"
+      },
+      {
+        "bits": "3ff0000000000000",
+        "direction": "0000000000000000",
+        "expected": "3fefffffffffffff",
+        "id": "plus_one_down",
+        "passed": true,
+        "reference": "3fefffffffffffff",
+        "result": "3fefffffffffffff"
+      },
+      {
+        "bits": "3ff0000000000000",
+        "direction": "0000000000000001",
+        "expected": "3ff0000000000001",
+        "id": "plus_one_up",
+        "passed": true,
+        "reference": "3ff0000000000001",
+        "result": "3ff0000000000001"
+      },
+      {
+        "bits": "bff0000000000000",
+        "direction": "0000000000000000",
+        "expected": "bff0000000000001",
+        "id": "minus_one_down",
+        "passed": true,
+        "reference": "bff0000000000001",
+        "result": "bff0000000000001"
+      },
+      {
+        "bits": "bff0000000000000",
+        "direction": "0000000000000001",
+        "expected": "bfefffffffffffff",
+        "id": "minus_one_up",
+        "passed": true,
+        "reference": "bfefffffffffffff",
+        "result": "bfefffffffffffff"
+      },
+      {
+        "bits": "7fefffffffffffff",
+        "direction": "0000000000000000",
+        "expected": "7feffffffffffffe",
+        "id": "plus_max_finite_down",
+        "passed": true,
+        "reference": "7feffffffffffffe",
+        "result": "7feffffffffffffe"
+      },
+      {
+        "bits": "7fefffffffffffff",
+        "direction": "0000000000000001",
+        "expected": "7ff0000000000000",
+        "id": "plus_max_finite_up",
+        "passed": true,
+        "reference": "7ff0000000000000",
+        "result": "7ff0000000000000"
+      },
+      {
+        "bits": "ffefffffffffffff",
+        "direction": "0000000000000000",
+        "expected": "fff0000000000000",
+        "id": "minus_max_finite_down",
+        "passed": true,
+        "reference": "fff0000000000000",
+        "result": "fff0000000000000"
+      },
+      {
+        "bits": "ffefffffffffffff",
+        "direction": "0000000000000001",
+        "expected": "ffeffffffffffffe",
+        "id": "minus_max_finite_up",
+        "passed": true,
+        "reference": "ffeffffffffffffe",
+        "result": "ffeffffffffffffe"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "direction": "0000000000000000",
+        "expected": "7fefffffffffffff",
+        "id": "plus_inf_down",
+        "passed": true,
+        "reference": "7fefffffffffffff",
+        "result": "7fefffffffffffff"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "direction": "0000000000000001",
+        "expected": "7ff0000000000000",
+        "id": "plus_inf_up",
+        "passed": true,
+        "reference": "7ff0000000000000",
+        "result": "7ff0000000000000"
+      },
+      {
+        "bits": "fff0000000000000",
+        "direction": "0000000000000000",
+        "expected": "fff0000000000000",
+        "id": "minus_inf_down",
+        "passed": true,
+        "reference": "fff0000000000000",
+        "result": "fff0000000000000"
+      },
+      {
+        "bits": "fff0000000000000",
+        "direction": "0000000000000001",
+        "expected": "ffefffffffffffff",
+        "id": "minus_inf_up",
+        "passed": true,
+        "reference": "ffefffffffffffff",
+        "result": "ffefffffffffffff"
+      },
+      {
+        "bits": "7ff8000000000123",
+        "direction": "0000000000000000",
+        "expected": "7ff8000000000000",
+        "id": "plus_qnan_down",
+        "passed": true,
+        "reference": "7ff8000000000000",
+        "result": "7ff8000000000000"
+      },
+      {
+        "bits": "fff8000000000123",
+        "direction": "0000000000000001",
+        "expected": "7ff8000000000000",
+        "id": "minus_qnan_up",
+        "passed": true,
+        "reference": "7ff8000000000000",
+        "result": "7ff8000000000000"
+      },
+      {
+        "bits": "7ff0000000000001",
+        "direction": "0000000000000001",
+        "expected": "7ff8000000000000",
+        "id": "plus_snan_up",
+        "passed": true,
+        "reference": "7ff8000000000000",
+        "result": "7ff8000000000000"
+      },
+      {
+        "bits": "fff0000000000001",
+        "direction": "0000000000000000",
+        "expected": "7ff8000000000000",
+        "id": "minus_snan_down",
+        "passed": true,
+        "reference": "7ff8000000000000",
+        "result": "7ff8000000000000"
+      },
+      {
+        "bits": "3ff0000000000000",
+        "direction": "0000000000000002",
+        "expected": "7ff8000000000000",
+        "id": "direction_two",
+        "passed": true,
+        "reference": "7ff8000000000000",
+        "result": "7ff8000000000000"
+      },
+      {
+        "bits": "0000000000000000",
+        "direction": "ffffffffffffffff",
+        "expected": "7ff8000000000000",
+        "id": "direction_max",
+        "passed": true,
+        "reference": "7ff8000000000000",
+        "result": "7ff8000000000000"
+      }
+    ],
+    "count": 32,
+    "fixture_input": {
+      "bytes": 4984,
+      "sha256": "09a3785e3e59a47726573ad694cb01b0e204b26f57a2e5cad522fcc9ddc49c17"
+    },
+    "native_calls_here": 0,
+    "native_stdout": {
+      "bytes": 1718,
+      "sha256": "2046433ff13abc4edd5559b2a6d58889b10ad2ae97d7b1796be7c46a54b0ec46"
+    },
+    "passed": true,
+    "reference": "CPython math.nextafter plus declared canonicalization",
+    "schema": "hepta-hia-next64-independent-saved-v1"
+  },
+  "reference_model_calls": 0,
+  "schema": "hepta-hia-next64-boundary-actual-v1",
+  "scope": "Only boundary fixture numeric execution of actual HIA emitted next64 object. Integer ABI; no F64 arithmetic before widening, no full G+ or whole-language refinement claim.",
+  "source_before_after": {
+    "HARNESS.c": {
+      "bytes": 737,
+      "sha256": "43dc31149c297f047921ff8881a8022d02d27c19e072075935668602907e4da3"
+    },
+    "PROTOCOL.json": {
+      "bytes": 1091,
+      "sha256": "9b0d9899d05ea37fef1b62d28101cd87476853cf69907d3d939f1024420339d3"
+    },
+    "READ_SAVED.py": {
+      "bytes": 1444,
+      "sha256": "015d298de8774bfaf841b79179115034ecc1f2655e2bbcc7842f4fda486daaa5"
+    },
+    "RUN_ACTUAL.py": {
+      "bytes": 4190,
+      "sha256": "40a596b458c11808781bdd946494dd047d1c9648fc3893f60e02f494e9c31215"
+    }
+  },
+  "source_manifest": {
+    "bytes": 755,
+    "sha256": "ea36c96c623de882795e034f9e9516096e59372e5ec53f4f97c809b7c4c02576"
+  },
+  "stages": [
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-fast-math",
+        "-no-pie",
+        "/workspace/library-files/hepta_private_ci_29c216_restored/hia_next64_boundary_v1/source/HARNESS.c",
+        "/workspace/library-files/hepta_private_ci_29c216_restored/hia_next64_boundary_v1/actual_v1/NATIVE_OBJECT.original.o",
+        "-o",
+        "/workspace/library-files/hepta_private_ci_29c216_restored/hia_next64_boundary_v1/actual_v1/harness"
+      ],
+      "as_limit": 268435456,
+      "complete_pipe_eof": true,
+      "cpu_limit": [
+        20,
+        22
+      ],
+      "elapsed_ns": 169737860,
+      "end_ns": 16573351224940,
+      "parent_pid": 5,
+      "pid": 6,
+      "returncode": 0,
+      "single_cpu": 0,
+      "stage": "compile",
+      "start_ns": 16573181487080,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/workspace/library-files/hepta_private_ci_29c216_restored/hia_next64_boundary_v1/actual_v1/harness"
+      ],
+      "as_limit": 268435456,
+      "complete_pipe_eof": true,
+      "cpu_limit": [
+        3,
+        5
+      ],
+      "elapsed_ns": 6389918,
+      "end_ns": 16573375949833,
+      "parent_pid": 5,
+      "pid": 11,
+      "returncode": 0,
+      "single_cpu": 0,
+      "stage": "native",
+      "start_ns": 16573369559915,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1718,
+        "sha256": "2046433ff13abc4edd5559b2a6d58889b10ad2ae97d7b1796be7c46a54b0ec46"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-E",
+        "-s",
+        "-S",
+        "-B",
+        "/workspace/library-files/hepta_private_ci_29c216_restored/hia_next64_boundary_v1/source/READ_SAVED.py",
+        "/workspace/library-files/hepta_private_ci_29c216_restored/hia_next64_boundary_v1/actual_v1"
+      ],
+      "as_limit": 268435456,
+      "complete_pipe_eof": true,
+      "cpu_limit": [
+        3,
+        5
+      ],
+      "elapsed_ns": 102163052,
+      "end_ns": 16573492598599,
+      "parent_pid": 5,
+      "pid": 12,
+      "returncode": 0,
+      "single_cpu": 0,
+      "stage": "reader",
+      "start_ns": 16573390435547,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 6787,
+        "sha256": "a973642f17473688097b0ff2a9686087229eb0bf4b76de68e27bac1598eeb90c"
+      },
+      "timed_out": false
+    }
+  ]
+}
