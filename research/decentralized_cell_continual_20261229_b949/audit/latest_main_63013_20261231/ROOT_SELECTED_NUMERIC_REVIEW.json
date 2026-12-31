@@ -1,0 +1,224 @@
+{
+  "source_main": "63013c416ce53a464de2d071e6891b1d03b87e1d",
+  "identified_files": 365,
+  "identified_bytes": 5479368,
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "new_solver_calls": 0,
+  "new_ODE_calls": 0,
+  "matrix_exponentials_recomputed": false,
+  "hia": {
+    "timing_rows_reconstructed": 10,
+    "ratios": {
+      "cdf": {
+        "old_over_new_public": 3.1330813050616912,
+        "old_over_new_u64_abi": 5.171220857357734,
+        "new_over_library_public": 4.340190812618534,
+        "old_over_library_public": 13.59817069541564
+      },
+      "derivative": {
+        "old_over_new_public": 3.077634695694357,
+        "old_over_new_u64_abi": 5.051487537462373,
+        "new_over_library_public": 3.302768170361099,
+        "old_over_library_public": 10.16471391293829
+      }
+    },
+    "original_native_checks": 7,
+    "original_native_calls": [
+      8138,
+      8138
+    ],
+    "new_native_execution": false,
+    "scope": "Same process/host, 256 warmup calls, 2048 fixed inputs, nine rotated-order repetitions. Each row includes Python list traversal. Public wrappers include guards, counters, bit transport and ctypes; ABI rows take prepacked u64. Shared host variation and order imbalance remain. No vectorized, accelerator, whole-network or population-speed guarantee."
+  },
+  "first_passage": {
+    "serialized_scalar_error_bounds_checked": 130,
+    "maximum_f64_error_upper": 1.2986987175409478e-14,
+    "original_counts": {
+      "interval_terms": 436,
+      "reference_terms": 9232,
+      "quadrature_nodes": 25488,
+      "grid_runs": 9
+    },
+    "original_seconds": 54.76094518299942,
+    "underlying_enclosure_not_recomputed": true
+  },
+  "fast_inverse": {
+    "modes": [
+      {
+        "mode": "strict_interval",
+        "seconds_including_shared_centers": 5.99467074200038,
+        "strict": 11,
+        "fast": 0,
+        "maximum_root_distance": 1.836817571742999e-14
+      },
+      {
+        "mode": "r11_binary64",
+        "seconds_including_shared_centers": 3.9288600899999437,
+        "strict": 6,
+        "fast": 6,
+        "maximum_root_distance": 6.545418110693958e-11
+      },
+      {
+        "mode": "r11_hia_gaussian",
+        "seconds_including_shared_centers": 3.5486903390001316,
+        "strict": 6,
+        "fast": 6,
+        "maximum_root_distance": 1.9107911901801673e-11
+      }
+    ],
+    "negative_strict_bound": 4.311614474072677e-06,
+    "negative_apparent_fast_residual": 4.297727465269646e-11,
+    "original_scientific_seconds": 14.462990700000773,
+    "source": "4174ad8c08018d41f873abb4448fe2b29d6d7a56",
+    "new_queries": 0
+  },
+  "uniformization": {
+    "positive_upper_envelopes": [
+      {
+        "case": "P01_h_zero",
+        "states": 2,
+        "upper_envelopes_covered": true
+      },
+      {
+        "case": "P02_q_zero_d_nonzero",
+        "states": 2,
+        "upper_envelopes_covered": true
+      },
+      {
+        "case": "P03_j_zero",
+        "states": 2,
+        "upper_envelopes_covered": true
+      },
+      {
+        "case": "P04_l_zero_x_four",
+        "states": 2,
+        "upper_envelopes_covered": true
+      },
+      {
+        "case": "P05_noncommuting_three",
+        "states": 3,
+        "upper_envelopes_covered": true
+      },
+      {
+        "case": "P06_full_four_j32_m31",
+        "states": 4,
+        "upper_envelopes_covered": true
+      },
+      {
+        "case": "P07_legal_negative_direction",
+        "states": 2,
+        "upper_envelopes_covered": true
+      },
+      {
+        "case": "P08_rare_rate_2m63",
+        "states": 2,
+        "upper_envelopes_covered": true
+      },
+      {
+        "case": "P09_one_state_d_zero",
+        "states": 1,
+        "upper_envelopes_covered": true
+      }
+    ],
+    "fixed_refusals": [
+      {
+        "case": "R01_path_type",
+        "code": "PATH_TYPE"
+      },
+      {
+        "case": "R02_five_states",
+        "code": "STATE_DIMENSION"
+      },
+      {
+        "case": "R03_mutable_generator",
+        "code": "GENERATOR_TUPLE"
+      },
+      {
+        "case": "R04_direction_row_shape",
+        "code": "MATRIX_COLUMNS"
+      },
+      {
+        "case": "R05_scalar_bool",
+        "code": "FRACTION_TYPE"
+      },
+      {
+        "case": "R06_input_65_bits",
+        "code": "INPUT_BITS_OR_DENOMINATOR"
+      },
+      {
+        "case": "R07_zero_rate",
+        "code": "POSITIVE_FIXED_RATE"
+      },
+      {
+        "case": "R08_negative_horizon",
+        "code": "NONNEGATIVE_FIXED_HORIZON"
+      },
+      {
+        "case": "R09_zero_step",
+        "code": "FEASIBLE_STEP_RANGE"
+      },
+      {
+        "case": "R10_step_above_one",
+        "code": "FEASIBLE_STEP_RANGE"
+      },
+      {
+        "case": "R11_bool_j",
+        "code": "POISSON_CUTOFF"
+      },
+      {
+        "case": "R12_j_above_cap",
+        "code": "POISSON_CUTOFF"
+      },
+      {
+        "case": "R13_even_degree",
+        "code": "ODD_TAYLOR_DEGREE"
+      },
+      {
+        "case": "R14_degree_above_cap",
+        "code": "ODD_TAYLOR_DEGREE"
+      },
+      {
+        "case": "R15_mean_above_four",
+        "code": "POISSON_MEAN_CAP"
+      },
+      {
+        "case": "R16_generator_row_sum",
+        "code": "GENERATOR_ROW_SUM"
+      },
+      {
+        "case": "R17_direction_row_sum",
+        "code": "DIRECTION_ROW_SUM"
+      },
+      {
+        "case": "R18_negative_offdiagonal",
+        "code": "GENERATOR_OFFDIAGONAL"
+      },
+      {
+        "case": "R19_negative_endpoint",
+        "code": "ENDPOINT_OFFDIAGONAL"
+      },
+      {
+        "case": "R20_base_exit_above_rate",
+        "code": "GENERATOR_EXIT_ABOVE_FIXED_RATE"
+      },
+      {
+        "case": "R21_endpoint_exit_above_rate",
+        "code": "ENDPOINT_EXIT_ABOVE_FIXED_RATE"
+      },
+      {
+        "case": "R22_operation_budget",
+        "code": "WORK_LIMIT"
+      },
+      {
+        "case": "R23_preexpired_deadline",
+        "code": "DEADLINE"
+      }
+    ],
+    "full_reference_matrix_exponential_recomputed": false,
+    "new_candidate_calls": 0,
+    "new_reference_calls": 0
+  },
+  "elapsed_seconds": 0.04584590699960245,
+  "status": "SAVED_IDENTITIES_AND_SELECTED_ARITHMETIC_MATCH"
+}
