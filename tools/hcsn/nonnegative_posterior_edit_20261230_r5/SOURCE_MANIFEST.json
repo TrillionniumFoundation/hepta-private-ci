@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.hcsn.nonnegative-posterior-source-manifest.v1",
+  "own_sources": [
+    "__init__.py",
+    "contract.py",
+    "guard.py",
+    "main.py",
+    "verify.py",
+    "execute.py",
+    "test_guard.py",
+    "PROTOCOL_ZH.md"
+  ],
+  "source_sha256": {
+    "__init__.py": "7b0eb1b2251becf47f2e8ca14b107178772de4b8ea197eb9ead9bbe63ae604fe",
+    "contract.py": "6361e636940911743a6d672f43a1bb0c04ba150bdf5cb9a99d762c72d406055e",
+    "guard.py": "1e04070bac988246beefbfb59121e0f798559d832e429b96da57b006187afb3b",
+    "main.py": "b2be9f26557d5a36914ea096e3a759358f367de69c8b4f35852977b1685e0081",
+    "verify.py": "da881eb33823cd9809bd43c60c85064d7e77af9d5858940da71262e6b8c49951",
+    "execute.py": "6e0e4004e7d4f8a0b150e7df85d6c3bc0aa2840140517051a12488389804a97d",
+    "test_guard.py": "159a937ea3cbca324d60cee77d1a6b82ae52c9c3814cde65d5c6ec813f255512",
+    "PROTOCOL_ZH.md": "5722f313ac6b7789bdbae94f4c6de1a09352f6f677d26294a9de59e50399808e"
+  },
+  "inputs": {
+    "training": {
+      "commit": "df3f58100c20be2fb38b35b4ebab4eda7898fa8b",
+      "path": "tools/hcsn/task_edit_20261230_r2/results/TASK_EDIT_RESULTS.zip",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/df3f58100c20be2fb38b35b4ebab4eda7898fa8b/tools/hcsn/task_edit_20261230_r2/results/TASK_EDIT_RESULTS.zip",
+      "bytes": 1369222,
+      "sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9"
+    },
+    "fit": {
+      "commit": "0a388cfbdf00ccbcd9adc0450d42b63611de8180",
+      "path": "tools/hcsn/task_margin_edit_20261230_r3/results/POSTERIOR_REACHABILITY_V1.zip",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/0a388cfbdf00ccbcd9adc0450d42b63611de8180/tools/hcsn/task_margin_edit_20261230_r3/results/POSTERIOR_REACHABILITY_V1.zip",
+      "bytes": 195834,
+      "sha256": "19307dbe9abad7dfecdfb759d32b4a977bc0682eba7f4ef6c414d0bab682309d"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "python": "Python 3, assertions enabled",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "machine": "x86_64",
+    "byteorder": "little",
+    "cpu": 1,
+    "worker_address_space_bytes": 1006632960,
+    "wrapper_soft_address_space_bytes": 67108864,
+    "external_timeout_seconds": 240
+  },
+  "scientific_expected_calls": {
+    "lp": 2,
+    "new_seeds": 0,
+    "core_forward": 0,
+    "float_filter": 0,
+    "integer_filter": 0
+  },
+  "source_phase": "No real TRAIN input is opened and no scientific LP is executed during source checks."
+}
