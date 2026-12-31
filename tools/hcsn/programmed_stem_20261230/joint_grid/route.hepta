@@ -1,0 +1,17 @@
+hia-asm.v2 hepta.hia.program.v9 grid_router
+
+fn route(tap:u64,primary:u64) -> (u64) effects(trap) entry(init)
+block init(*)
+  k0:u64 = const 0
+  k1:u64 = const 1
+  k2:u64 = const 2
+  v3:bool = compare.eq(tap,k1)
+  v4:bool = compare.eq(primary,k0)
+  v5:bool = bool.and(v3,v4)
+  v6:bool = compare.eq(tap,k0)
+  v7:bool = compare.eq(primary,k1)
+  v8:bool = bool.and(v6,v7)
+  v9:u64 = select(v5,k1,k0)
+  v10:u64 = select(v8,k2,v9)
+  ret(v10)
+end
