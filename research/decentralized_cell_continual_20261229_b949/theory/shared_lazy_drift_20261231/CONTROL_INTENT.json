@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.shared-lazy-drift.control-intent.v1",
+  "status": "NOT_RUN_PENDING_FROZEN_SOURCE_REVIEW",
+  "python_tests": 12,
+  "rust_tests": 12,
+  "test_names": [
+    "test_01_materialize_old_count_before_new_sample",
+    "test_02_unsampled_rows_need_no_eager_write",
+    "test_03_long_gap_clips_before_multiplication",
+    "test_04_repeated_zero_edit_samples_dilute_saturation",
+    "test_05_new_empty_row_excludes_prior_edits",
+    "test_06_reject_invalid_domains_and_prefixes",
+    "test_07_reject_bucket_expected_clock_and_sample_binding",
+    "test_08_reject_rewinds_and_impossible_intervals",
+    "test_09_overflow_and_sample_limit_are_atomic",
+    "test_10_zero_edits_and_materialization_compose",
+    "test_11_two_row_binary_paths_match_eager_and_history",
+    "test_12_incorrect_order_counterexamples"
+  ],
+  "enumeration": {
+    "rows": 2,
+    "law": "Bernoulli",
+    "precision_bits": 1,
+    "parameter_units": [
+      0,
+      1,
+      2
+    ],
+    "initial_pairs": 9,
+    "sampling_choices": [
+      "none",
+      "row0",
+      "row1"
+    ],
+    "next_pairs": 9,
+    "choices_per_step": 27,
+    "depth": 2,
+    "nonempty_prefixes": 6804,
+    "complete_paths": 6561
+  },
+  "budgets": {
+    "wall_seconds": 30,
+    "cpu_soft_seconds": 10,
+    "cpu_hard_seconds": 12,
+    "address_space_bytes": 536870912,
+    "per_log_file_bytes": 65536,
+    "combined_log_bytes": 131072
+  },
+  "scientific_forwards": 0,
+  "scientific_fits": 0,
+  "natural_samples": 0,
+  "rust_execution": "NOT_RUN_SEPARATE_QUALIFICATION",
+  "format_execution": "NOT_RUN_NO_EXISTING_LOCAL_JUST",
+  "external_calls": "NONE",
+  "failure_policy": "preserve exact outcome; no automatic rerun or case modification"
+}
+

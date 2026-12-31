@@ -148,3 +148,4 @@ def advance(clock, edit, sampled_row=None):
                            saved_tick=next_clock.tick,
                            saved_cumulative=next_clock.cumulative)
     return Advance(next_clock, prepared)
+
