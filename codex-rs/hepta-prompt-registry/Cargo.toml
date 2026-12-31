@@ -15,7 +15,11 @@ workspace = true
 
 [features]
 default = []
-hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/prompt-lifecycle-revision"]
+hia-native = [
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/prompt-lifecycle-revision",
+    "codex-utils-hia-native/fd-sync",
+]
 
 [dependencies]
 codex-hepta-contracts = { path = "../hepta-contracts" }

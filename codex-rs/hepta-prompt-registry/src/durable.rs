@@ -1337,7 +1337,7 @@ impl Store {
         let mut file = open_private(&self.root, "registry.next", Access::Create)?;
         file.set_len(0).map_err(map_precommit_io)?;
         file.write_all(&bytes)
-            .and_then(|()| file.sync_all())
+            .and_then(|()| sync_all(&file))
             .map_err(map_precommit_io)?;
         replace_state(&self.root)?;
         // After rename succeeds the durable outcome is unknown if directory
@@ -1348,9 +1348,7 @@ impl Store {
         if self.fail_directory_sync_after_rename_once.replace(false) {
             return Err(DurableRegistryError::IndeterminateDurability);
         }
-        self.root
-            .sync_all()
-            .map_err(|_| DurableRegistryError::IndeterminateDurability)?;
+        sync_all(&self.root).map_err(|_| DurableRegistryError::IndeterminateDurability)?;
         self.payloads = successor;
         Ok(())
     }
@@ -1488,6 +1486,17 @@ fn replace_state(directory: &File) -> Result<(), DurableRegistryError> {
 #[cfg(all(not(unix), not(windows)))]
 fn replace_state(_directory: &File) -> Result<(), DurableRegistryError> {
     Err(DurableRegistryError::UnsafeStateDirectory)
+}
+
+fn sync_all(file: &File) -> std::io::Result<()> {
+    #[cfg(feature = "hia-native")]
+    {
+        codex_utils_hia_native::fd_sync::sync_all(file)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        file.sync_all()
+    }
 }
 
 fn map_precommit_io(error: std::io::Error) -> DurableRegistryError {

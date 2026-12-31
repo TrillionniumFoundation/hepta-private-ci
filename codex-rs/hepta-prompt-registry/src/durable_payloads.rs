@@ -21,6 +21,7 @@ use super::StoredPayload;
 use super::StoredV2;
 use super::map_precommit_io;
 use super::open_private;
+use super::sync_all;
 use super::validate_stored_v2_header;
 use crate::PromptRegistry;
 use codex_hepta_types::Digest32;
@@ -150,7 +151,7 @@ impl PayloadState {
         }
         if length > self.committed_end {
             file.set_len(self.committed_end).map_err(map_precommit_io)?;
-            file.sync_all().map_err(map_precommit_io)?;
+            sync_all(&file).map_err(map_precommit_io)?;
         }
         Ok(())
     }
@@ -245,8 +246,8 @@ impl PayloadState {
                 .map_err(map_precommit_io)?;
             file.write_all(payload).map_err(map_precommit_io)?;
         }
-        file.sync_all().map_err(map_precommit_io)?;
-        directory.sync_all().map_err(map_precommit_io)?;
+        sync_all(&file).map_err(map_precommit_io)?;
+        sync_all(directory).map_err(map_precommit_io)?;
         Ok(())
     }
 }
