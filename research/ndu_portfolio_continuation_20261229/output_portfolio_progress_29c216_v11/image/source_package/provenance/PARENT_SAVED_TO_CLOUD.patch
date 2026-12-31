@@ -1,0 +1,199 @@
+--- parent_nir_saved.py
++++ nir_saved_cloud.py
+@@ -33,72 +33,97 @@
+     if phase=="whole28_control":rows += [("decoder.0",[C.N,128],[C.N,64]),("decoder.2",[C.N,64],[C.N,784])]
+     return rows
+ 
+-def load_archive(output,review):
+-    receipt_raw,rp=I.read(output/"RECEIPT.json",2*1024**2,review["producer_receipt"])
+-    receipt=I.parse(receipt_raw);I.require(receipt["schema"]==C.SCHEMA+".receipt" and receipt["passed"] is True,"Producer receipt failed")
+-    report_raw,_=I.read(output/"ARCHIVE_REPORT.json",2*1024**2,receipt["report"])
+-    report=I.parse(report_raw);I.require(I.exact(report["archive"],receipt["archive"]),"Whole archive receipt join")
+-    I.require(receipt["archive"]["path"]==str(output/"ORIGINALS.zip"),"Fixed archive path")
+-    archive,ap=I.read(output/"ORIGINALS.zip",C.LIMITS["producer"]["archive_bytes"],{k:receipt["archive"][k] for k in ("bytes","sha256")})
+-    members=report["members"];I.require(type(members) is dict and len(members)<128,"Archive member budget")
+-    bodies={}
+-    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+-        I.require(z.namelist()==sorted(members),"Whole archive member closure")
+-        total=0
+-        for name in z.namelist():
+-            info=z.getinfo(name);total+=info.file_size
+-            I.require(info.compress_type==zipfile.ZIP_STORED and info.file_size<=8*1024**2 and total<=16*1024**2,"Whole stored ZIP bound")
+-            raw=z.read(name);I.require(I.exact(I.pin(raw),members[name]),"Complete member SHA/CRC/EOF")
+-            current,meta=I.read(output/name,8*1024**2,members[name]);I.require(current==raw,"Archive/raw-original identity")
+-            bodies[name]=raw
+-    index=I.parse(bodies["FILE_INDEX.json"]);I.require(index["schema"]==C.SCHEMA+".file-index","FILE_INDEX schema")
+-    I.require(I.exact(index["members"],{k:v for k,v in members.items() if k!="FILE_INDEX.json"}),"Complete indexed files")
+-    I.require(I.exact(members["RESULT.json"],receipt["result"]) and receipt["failure"] is None,"Result/receipt")
+-    return bodies,dict(receipt=rp,archive=ap,member_count=len(members))
+-
+-def verify(source,mf_sha,output,review,writer):
+-    bodies,retention=load_archive(output,review)
+-    get=lambda n:I.parse(bodies[n])
+-    before=get("SOURCE_BEFORE.json");after=get("SOURCE_AFTER.json")
+-    current=I.source_snapshot(source,mf_sha)
+-    I.require(I.exact(before,after) and I.exact(before,current),"Whole actual source generation before/after/current")
+-    with zipfile.ZipFile(io.BytesIO(bodies["SOURCE_ORIGINALS.zip"])) as z:
+-        names={m["relative"]:m for m in before["members"]}
+-        I.require(len(z.namelist())==len(names) and set(z.namelist())==set(names),"Exact source ZIP closure")
+-        for n,r in names.items():I.require(I.exact(I.pin(z.read(n)),{k:r[k] for k in ("bytes","sha256")}),"Source ZIP per-member identity")
+-    request=get("REQUEST.json");producer_review=I.review(bodies["ROOT_REVIEW.original.json"],"producer",mf_sha)
+-    I.require(request["schema"]==C.SCHEMA+".producer-request" and request["source_manifest_sha256"]==mf_sha,"Producer request")
+-    I.require(I.exact(request["review"],I.pin(bodies["ROOT_REVIEW.original.json"])),"Full producer review bytes")
+-    external=review["external_H_originals"]
+-    I.require(type(external) is dict and set(external)=={"normal","start","status","logs"},"Four complete H originals required")
+-    retained_H={}
+-    for label,descriptor in external.items():
+-        I.require(set(descriptor)=={"path","bytes","sha256"} and type(descriptor["bytes"]) is int and 0<=descriptor["bytes"]<=1024**2,"H original descriptor")
+-        raw,meta=I.read(descriptor["path"],1024**2,{k:descriptor[k] for k in ("bytes","sha256")})
+-        I.parse(raw);writer.put("H_"+label+".original.json",raw);retained_H[label]=meta
+-    normal=I.parse((writer.root/"H_normal.original.json").read_bytes())
+-    I.require(normal["host"]=="rog" and normal["executable"]==C.INTERPRETER,"Actual normal host/interpreter")
+-    I.require(I.exact(normal["args"],["-E","-s","-B","-u"]+request["argv"]),"Actual request/normal argv")
+-    for k,v in dict(timeout_seconds=180,cpu_quota_percent=100,memory_max_bytes=4*1024**3,nice=15).items():
+-        I.require(type(normal[k]) is int and normal[k]==v,"Actual normal resource")
+-    I.require(normal["idempotency_key"]==C.KEY+"-producer-once","Actual original operation key")
+-    process=get("PROCESS.json")
+-    I.require(process["passed"] is True and process["exit_code"]==0 and type(process["exit_code"]) is int,"Producer terminal process")
+-    I.require(I.exact(process["clock"]["limits"],C.LIMITS["producer"]),"Actual resource contract")
+-    result=get("RESULT.json");I.require(result["schema"]==C.SCHEMA+".producer-result" and result["observations_complete"] is True,"Producer result")
+-    environment=get("ENVIRONMENT.json")
+-    for k,v in C.ENVIRONMENT.items():I.require(I.exact(environment[k],v),"Environment")
+-    I.require(environment["torch_threads"]==1 and type(environment["torch_threads"]) is int and environment["interop_threads"]==1 and type(environment["interop_threads"]) is int and environment["deterministic"] is True,"Execution configuration")
+-    runtime=get("RUNTIME_BEFORE.json");I.require(I.exact(runtime,get("RUNTIME_AFTER.json")) and set(runtime)=={"python","torch_init","numpy_init","linear","torch_C"},"Observed runtime file generations")
+-    for name,row in runtime.items():
+-        I.require(set(row)=={"path","bytes","sha256","token"} and type(row["bytes"]) is int and 0<row["bytes"]<=16*1024**2,"Runtime complete pin")
+-        I.require(type(row["token"]) is list and len(row["token"])==8 and all(type(x) is int for x in row["token"]),"Runtime POSIX token")
+-    asset_before=get("ASSET_BEFORE.json");I.require(I.exact(asset_before,get("ASSET_AFTER.json")),"Actual original asset generation")
+-    archives={}
+-    for kind,desc in C.ARCHIVES.items():
+-        raw=bodies["assets/"+kind+".zip"];I.require(I.exact(I.pin(raw),{k:desc[k] for k in ("bytes","sha256")}),"Whole original archive")
+-        for k in ("path","bytes","sha256"):I.require(I.exact(asset_before[kind][k],desc[k]),"Original asset source identity")
+-        archives[kind]=I.zip_members(raw,I.parse((source/"inputs"/(kind.upper()+"_MEMBERS.json")).read_bytes()))
++def verify(source,mf_sha,work,plan_raw,binding_raw,writer):
++    import cloud_contract as K
++    from cloud_storage import Archive
++    work=Path(work);plan=I.parse(plan_raw);binding=I.parse(binding_raw)
++    I.require(binding["schema"]==K.PROFILE+".mechanical-binding"
++              and binding["source_manifest_sha256"]==mf_sha
++              and I.exact(binding["root_plan"],I.pin(plan_raw))
++              and binding["rule_preapproved"] is True
++              and binding["future_root_observation_claimed"] is False,"Explicit mechanical reader rule")
++    _archive=Archive(work,"producer",binding["producer_manifest"],current_originals=True)
++    bodies=_archive.bodies;get=lambda n:I.parse(bodies[n])
++    try:
++        I.require(_archive.m["source_manifest_sha256"]==mf_sha and I.exact(_archive.m["root_plan"],I.pin(plan_raw)),"Producer archive generation")
++        before=get("SOURCE_BEFORE.json");after=get("SOURCE_AFTER.json")
++        current=I.source_snapshot(source,mf_sha)
++        I.require(I.exact(before,after) and I.exact(before,current),"Whole source before/after/current")
++        with zipfile.ZipFile(io.BytesIO(bodies["SOURCE_ORIGINALS.zip"])) as z:
++            names={m["relative"]:m for m in before["members"]}
++            I.require(len(z.namelist())==len(names) and set(z.namelist())==set(names),"Source archive exact closure")
++            for n,r in names.items():I.require(I.exact(I.pin(z.read(n)),{k:r[k] for k in ("bytes","sha256")}),"Full source archive member")
++        I.require(bodies["ROOT_PLAN.original.json"]==plan_raw and I.exact(I.pin(bodies["SOURCE_ORIGINALS.zip"]),plan["source_archive"]),"Exact approved source/plan originals")
++        request=get("REQUEST.json")
++        I.require(request["schema"]==K.PROFILE+".role-request" and request["role"]=="producer"
++                  and request["source_manifest_sha256"]==mf_sha and I.exact(request["root_plan"],I.pin(plan_raw)),"Fixed producer request")
++        raw,life_pin=I.read(work/"producer.lifecycle.json",256<<10,binding["producer_lifecycle"])
++        life=I.parse(raw);writer.put("PRODUCER_LIFECYCLE.original.json",raw)
++        I.require(life["schema"]==K.PROFILE+".owned-child" and life["role"]=="producer"
++                  and life["owned_process_reaped"] is True and life["retry_count"]==0 and type(life["retry_count"]) is int
++                  and type(life["exit_code"]) is int and life["exit_code"]==0 and life["complete_streams"] is True
++                  and type(life["pid"]) is int and life["pid"]>0 and I.exact(life["pid"],request["pid"])
++                  and I.exact(life["argv"][1:],["-E","-s","-B","-u"]+request["argv"])
++                  and life["argv"][0]==request["executable"],"Actual owned PID/argv/terminal binding")
++        I.require(set(life["streams"])=={"stdout","stderr"},"Both full producer streams")
++        for label,row in life["streams"].items():
++            I.require(set(row)=={"bytes","sha256","seen","stored","complete"} and type(row["bytes"]) is int
++                      and type(row["seen"]) is int and type(row["stored"]) is int
++                      and 0<=row["seen"]==row["stored"]==row["bytes"]<=K.LOG_BYTES and row["complete"] is True,"Strict full stream counters")
++            body,_=I.read(work/f"producer.{label}.log",K.LOG_BYTES,{k:row[k] for k in ("bytes","sha256")})
++            writer.put("PRODUCER_"+label+".original.log",body)
++        process=get("PROCESS.json")
++        I.require(process["passed"] is True and type(process["exit_code"]) is int and process["exit_code"]==0
++                  and I.exact(process["clock"]["limits"],K.CHILD_LIMITS["producer"]),"Actual producer clock contract")
++        result=get("RESULT.json");I.require(result["schema"]==C.SCHEMA+".producer-result" and result["observations_complete"] is True,"Complete producer result")
++        inp=get("CLOUD_INPUT_BEFORE.json")
++        I.require(I.exact(inp,get("CLOUD_INPUT_AFTER.json")) and set(inp)==set(K.PRIVATE_NAMES),"Actual five private files unchanged")
++        for n,d in K.PRIVATE_PARTS.items():I.require(I.exact({k:inp[n][k] for k in ("bytes","sha256")},d),"Private part source pins")
++        I.require(I.exact({k:inp["ROOT_PLAN.json"][k] for k in ("bytes","sha256")},I.pin(plan_raw))
++                  and I.exact({k:inp["CARRIER_SOURCE.zip"][k] for k in ("bytes","sha256")},plan["source_archive"]),"Source/plan private identity")
++        platform=get("PLATFORM_AT_START.json")
++        att=I.parse(bodies["INPUT_ATTESTATION.before.original.json"]);res=I.parse(bodies["PROCESS_RESOURCES.original.json"])
++        I.require(I.exact(platform["input_attestation"],binding["platform"]["input_attestation"])
++                  and I.exact(platform["resource_attestation"],binding["platform"]["resource_attestation"])
++                  and I.exact(platform["identity"],binding["platform"]["identity"])
++                  and I.exact({k:platform["input_attestation"][k] for k in ("bytes","sha256")},I.pin(bodies["INPUT_ATTESTATION.before.original.json"]))
++                  and I.exact({k:platform["resource_attestation"][k] for k in ("bytes","sha256")},I.pin(bodies["PROCESS_RESOURCES.original.json"])),"Whole platform originals/binding")
++        I.require(res["code_sha256"]==plan["entry"]["sha256"] and I.exact(res["profile"],K.PROCESS_PROFILE)
++                  and att["router_binding"]["task_id"]==K.TASK and att["all_file_bytes_verified_before_child"] is True,"CPU600 same experiment")
++        environment=get("ENVIRONMENT.json");observed=get("ENVIRONMENT_OBSERVED.json");imports=get("ENVIRONMENT_IMPORTED.json");cap=get("ENVIRONMENT_CAPABILITY.json")
++        I.require(observed["model_calls_so_far"]==0 and type(observed["model_calls_so_far"]) is int
++                  and I.exact(observed["required_policy"],K.RUNTIME_POLICY),"Before-model observed dependency evidence")
++        import re
++        vv=[]
++        for key in ("python","torch","numpy"):
++            I.require(environment[key]==imports[key],"Observed imported version")
++            m=re.match(r"^(\d+)\.(\d+)\.(\d+)",environment[key]);I.require(m is not None,"Version syntax")
++            vv.append(tuple(map(int,m.groups())))
++        I.require(vv[0][0]==3 and 10<=vv[0][1]<=13 and vv[1][0]==2 and vv[1][1]>=1 and vv[2][0] in (1,2),"Cloud version-family contract")
++        for k,v in dict(byteorder="little",device="cpu",dtype="float32",scan_mode="sequential",torch_threads=1,interop_threads=1,deterministic=True).items():
++            I.require(I.exact(environment[k],v),"Actual cloud execution configuration")
++        I.require(I.exact(cap,dict(cpu_numpy_probe_hex="00000000",probe_shape=[1],probe_dtype="float32",
++            cpu_tensor_operations=1,model_calls=0,torch_threads=1,interop_threads=1,deterministic=True,device="cpu",default_dtype="torch.float32")),"Finite non-model dependency probe")
++        runtime=get("RUNTIME_BEFORE.json")
++        I.require(I.exact(runtime,get("RUNTIME_AFTER.json")) and set(runtime)=={"python","torch_init","numpy_init","linear","torch_C"},"Observed runtime files before/after")
++        for row in runtime.values():
++            I.require(set(row)=={"path","bytes","sha256","token"} and type(row["bytes"]) is int and 0<row["bytes"]<=16<<20
++                      and type(row["token"]) is list and len(row["token"])==8 and all(type(x) is int for x in row["token"]),"Runtime full pins/tokens")
++        asset_before=get("ASSET_BEFORE.json");I.require(I.exact(asset_before,get("ASSET_AFTER.json")),"Whole actual cloud asset generation")
++        I.require(asset_before["schema"]==K.PROFILE+".asset-generation"
++                  and I.exact(asset_before["physical_inputs"],inp)
++                  and I.exact(asset_before["historical_rog_origins"],C.ARCHIVES)
++                  and asset_before["current_path_is_rog_origin"] is False and asset_before["whole_private_file_created"] is False,"Separate current transport and historical origin")
++        archives={}
++        for kind,desc in C.ARCHIVES.items():
++            raw=bodies["assets/"+kind+".zip"]
++            I.require(I.exact(I.pin(raw),{k:desc[k] for k in ("bytes","sha256")})
++                      and I.exact(asset_before["logical_archives"][kind],I.pin(raw)),"Complete original private/public ZIP")
++            archives[kind]=I.zip_members(raw,I.parse((source/"inputs"/(kind.upper()+"_MEMBERS.json")).read_bytes()))
++        retention=dict(manifest=_archive.manifest_meta,logical=_archive.m["logical"],member_count=len(bodies),producer_lifecycle=life_pin)
++    finally:
++        _archive.close()
++
+     subset=archives["private"]["data/fashion_subset.zip"];I.require(I.exact(I.pin(subset),C.SUBSET),"Original dataset")
+     data=I.zip_members(subset,I.parse((source/"inputs/DATASET_MEMBERS.json").read_bytes()))
+     pixels=data["test.images.u8"][:8*784];labels=data["test.labels.u8"][:8];indices=data["test.indices.u32le"][:32]
+@@ -201,10 +226,13 @@
+     for label in sorted(set(labels)):
+         ids=[i for i,x in enumerate(labels) if x==label]
+         by_class[str(label)]=dict(count=len(ids),continue_vs_hold_mse_gain=qwire(sum((gains["HOLD"][i] for i in ids),F(0))/len(ids)))
+-    required={"REQUEST.json","ROOT_REVIEW.original.json","SOURCE_BEFORE.json","SOURCE_AFTER.json","SOURCE_ORIGINALS.zip",
++    required={"REQUEST.json","ROOT_PLAN.original.json","SOURCE_BEFORE.json","SOURCE_AFTER.json","SOURCE_ORIGINALS.zip",
+        "assets/private.zip","assets/public.zip","INPUT.u8","LABELS.u8","OFFICIAL_INDICES.u32le","ASSET_BEFORE.json","ASSET_AFTER.json",
+        "MODELS.json","ENVIRONMENT.json","RUNTIME_BEFORE.json","RUNTIME_AFTER.json","WEIGHTS_BEFORE.f32","WEIGHTS_BEFORE.json","WEIGHTS_AFTER.f32","WEIGHTS_AFTER.json",
+-       "TENSOR_INDEX.json","CALL_TRACE.json","QUALITY_APPROX.json","RESULT.json","PROCESS.json","FILE_INDEX.json"}
++       "TENSOR_INDEX.json","CALL_TRACE.json","QUALITY_APPROX.json","RESULT.json","PROCESS.json","FILE_INDEX.json",
++       "CLOUD_INPUT_BEFORE.json","CLOUD_INPUT_AFTER.json","PLATFORM_AT_START.json",
++       "INPUT_ATTESTATION.before.original.json","PROCESS_RESOURCES.original.json",
++       "ENVIRONMENT_OBSERVED.json","ENVIRONMENT_IMPORTED.json","ENVIRONMENT_CAPABILITY.json"}
+     required|={name+".f32" for name in shapes}
+     required|={"events/"+str(i).zfill(2)+"_"+suffix+".json" for i in range(6) for suffix in ("before","after")}
+     I.require(set(bodies)==required,"Successful original exact member closure")
+@@ -212,12 +240,15 @@
+     out=dict(schema=C.SCHEMA+".saved-result",passed=passed,all_original_bytes_checked=True,
+        retained=retention,exact_quality=quality,continue_mse_gain={k:dict(per_image=[qwire(x) for x in v],mean=qwire(sum(v,F(0))/8)) for k,v in gains.items()},
+        per_class=by_class,split_equivalence=differences,dense_macs=C.TOTAL_MACS,linear_calls=36,phase_calls=6,
+-       external_H_originals=retained_H,external_H_semantics_verified_here=False,external_H_semantics_basis="root review of complete originals",
++       cloud_producer_lifecycle=life_pin,mechanical_binding=I.pin(binding_raw),
++       future_root_observation_claimed=False,scheduler_and_release_admission_here=False,
++       cloud_version_policy=K.RUNTIME_POLICY,cross_version_equivalence_claimed=False,
+        model_reexecution_here=False,checkpoint_deserialization_here=False,negative_quality_results_preserved=True,
+        scope=["Exact quality of saved F32 outputs against the same original input target.",
+         "Whole original checkpoint storage equals all three saved loaded parameter sets; no model execution is independently repeated.",
+         "State/latent/phase byte joins and actual-hook dimension arithmetic; logs are not an independent proof of model execution.",
+         "Partial decode has no training or optimality qualification; future action selection is not registered here."])
++    _archive.stable()
+     writer.json("SAVED_ARITHMETIC.json",out)
+     return out
+ 

@@ -1,0 +1,60 @@
+--- draft/COLAB_ENTRY.py
++++ corrected/COLAB_ENTRY.py
+@@ -92,7 +92,6 @@
+         return cloud_owner.run(STARTED,own_path,own,own_meta)
+     except BaseException:
+         close();sys.stderr.write(traceback.format_exc());sys.stderr.flush();return 1
+-    finally:signal.setitimer(signal.ITIMER_REAL,0)
+ if __name__=="__main__":
+     raise SystemExit(main())
+ 
+--- draft/cloud_owner.py
++++ corrected/cloud_owner.py
+@@ -154,6 +154,5 @@
+                 sys.stdout.write(I.jb(dict(schema=K.PROFILE+".terminal",passed=passed,final=files.pins["OWNER_FINAL.json"])).decode());sys.stdout.flush()
+             except BaseException:
+                 passed=False;sys.stderr.write(traceback.format_exc());sys.stderr.flush()
+-        signal.setitimer(signal.ITIMER_REAL,0)
+     return 0 if passed else 1
+ 
+--- draft/CLOUD_ROLE.py
++++ corrected/CLOUD_ROLE.py
+@@ -81,7 +81,6 @@
+             except BaseException:
+                 passed=False;code=1
+                 sys.stderr.write(traceback.format_exc());sys.stderr.flush()
+-        signal.setitimer(signal.ITIMER_REAL,0)
+     return code
+ 
+ if __name__=="__main__":
+--- draft/PREPARE_INPUTS.py
++++ corrected/PREPARE_INPUTS.py
+@@ -74,7 +74,7 @@
+             try:put("FAILED_PREFIX.json",I.jb(dict(failure=error,reserved_bytes=reserved[0],reserved_names=sorted(reserved[1]),clock=clock.record())),128<<10)
+             except BaseException:pass
+         sys.stderr.write(traceback.format_exc())
+-    finally:clock.close();signal.setitimer(signal.ITIMER_REAL,0)
++    finally:clock.close()
+     return 0 if passed else 1
+ if __name__=="__main__":raise SystemExit(main())
+ 
+--- draft/READ_COLLECTED.py
++++ corrected/READ_COLLECTED.py
+@@ -107,7 +107,6 @@
+         if out is not None and out.exists():
+             try:create(out/"RESULT.json",I.jb(dict(passed=passed,result=result,failure=error,clock=clock.record())),256<<10)
+             except BaseException:passed=False
+-        signal.setitimer(signal.ITIMER_REAL,0)
+     return 0 if passed else 1
+ if __name__=="__main__":raise SystemExit(main())
+ 
+--- draft/INSTALL_SOURCE.template.py
++++ corrected/INSTALL_SOURCE.template.py
+@@ -98,6 +98,6 @@
+    try:put(ROOT/"INSTALL_FAILED_PREFIX.json",enc(failure))
+    except BaseException:pass
+   sys.stderr.write(traceback.format_exc());return 1
+- finally:close();signal.setitimer(signal.ITIMER_REAL,0)
++ finally:close()
+ if __name__=="__main__":raise SystemExit(main())
+ 

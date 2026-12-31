@@ -1,0 +1,74 @@
+{
+  "finding": "IC-L01",
+  "correction": "Keep the already armed hard close timer through interpreter shutdown; no final cancellation. COLAB_ENTRY does not replace the owner earlier close deadline.",
+  "files": [
+    {
+      "path": "COLAB_ENTRY.py",
+      "before": {
+        "bytes": 5684,
+        "sha256": "93aaacab05973cf577fe53b5d12570697749d566e1c99e904dc9be56c48e8e48"
+      },
+      "after": {
+        "bytes": 5633,
+        "sha256": "bf7f4ad3bd4b295b84d80f795e0da7e95469b3cb95c5538f832af8495b7500b3"
+      }
+    },
+    {
+      "path": "cloud_owner.py",
+      "before": {
+        "bytes": 11547,
+        "sha256": "edf3cde01ad41f7a9bc542a6fd39416adde1ce4427894e6d1d473fe5b4fd0503"
+      },
+      "after": {
+        "bytes": 11500,
+        "sha256": "8739285b39617f774e8dee8a263840af292249bb524fdd502cd4f83e8f846839"
+      }
+    },
+    {
+      "path": "CLOUD_ROLE.py",
+      "before": {
+        "bytes": 5379,
+        "sha256": "817facb6880bb66ee3d04b9fa969704691bc24b00f5220fea1b8ac49e44c788f"
+      },
+      "after": {
+        "bytes": 5332,
+        "sha256": "6ab77968d07481513c4d134ff32b070fd890051bbb6f2166350b2bedad81016c"
+      }
+    },
+    {
+      "path": "PREPARE_INPUTS.py",
+      "before": {
+        "bytes": 6462,
+        "sha256": "a4923917a7dfc4a853bd6ed0925b89068f631872e8e43bac3700517151102568"
+      },
+      "after": {
+        "bytes": 6423,
+        "sha256": "5e4e5f0cf7014054d98855dcffbace2f97cdd899bc5cfb3e2ed0cff011475291"
+      }
+    },
+    {
+      "path": "READ_COLLECTED.py",
+      "before": {
+        "bytes": 10174,
+        "sha256": "3c7970b68530603cbfda46b5c713c9dbf871329710876a3e8698fd71d310da62"
+      },
+      "after": {
+        "bytes": 10127,
+        "sha256": "7822d32de7988c51a88ee633982e1e2f26fad795f6cb3692c01433c8b6b50a76"
+      }
+    },
+    {
+      "path": "INSTALL_SOURCE.template.py",
+      "before": {
+        "bytes": 5852,
+        "sha256": "f522900ad00a1661c2c505f719a146849fec8303f783f72a3adb0dea4789e4cb"
+      },
+      "after": {
+        "bytes": 5813,
+        "sha256": "e3cc3aeeb9581aff5bd17d094bff89096dc9d2a3b976fbec9ad5585b99b0c743"
+      }
+    }
+  ],
+  "new_model_or_project_execution": false,
+  "numeric_or_budget_change": false
+}

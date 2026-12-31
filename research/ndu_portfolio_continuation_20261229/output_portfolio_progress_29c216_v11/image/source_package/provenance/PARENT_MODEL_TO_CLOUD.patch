@@ -1,0 +1,58 @@
+--- parent_nir_model.py
++++ nir_model_cloud.py
+@@ -4,41 +4,11 @@
+ import nir_contract as C
+ import nir_io as I
+ 
+-def assets(source,writer):
+-    originals={}; descriptors={}
+-    for kind,description in C.ARCHIVES.items():
+-        raw,meta=I.read(description["path"],8*1024**2,{k:description[k] for k in ("bytes","sha256")})
+-        writer.put("assets/"+kind+".zip",raw);descriptors[kind]=meta
+-        rows=I.parse((source/"inputs"/(kind.upper()+"_MEMBERS.json")).read_bytes())
+-        originals[kind]=I.zip_members(raw,rows)
+-    subset=originals["private"]["data/fashion_subset.zip"]
+-    I.require(I.exact(I.pin(subset),C.SUBSET),"Original subset identity")
+-    rows=I.parse((source/"inputs/DATASET_MEMBERS.json").read_bytes())
+-    dataset=I.zip_members(subset,rows)
+-    selection=I.parse((source/"inputs/REGISTERED_TEST_INPUT.json").read_bytes())
+-    pixels=dataset["test.images.u8"][:C.N*C.H*C.W]
+-    labels=dataset["test.labels.u8"][:C.N]
+-    indices=dataset["test.indices.u32le"][:4*C.N]
+-    I.require(I.exact(I.pin(pixels),selection["images_u8"]),"Registered first-eight pixels")
+-    I.require(I.exact(I.pin(labels),selection["labels_u8"]) and I.exact(I.pin(indices),selection["indices_u32le"]),"Registered labels/indices")
+-    writer.put("INPUT.u8",pixels);writer.put("LABELS.u8",labels);writer.put("OFFICIAL_INDICES.u32le",indices)
+-    writer.json("ASSET_BEFORE.json",descriptors)
+-    return originals,dataset,pixels,descriptors
++import cloud_inputs as A
+ 
+ def run(source,writer):
+-    originals,dataset,pixels,asset_before=assets(source,writer)
+-    import numpy as np
+-    import torch
+-    I.require(platform.python_version()==C.ENVIRONMENT["python"] and torch.__version__==C.ENVIRONMENT["torch"] and np.__version__==C.ENVIRONMENT["numpy"],"Frozen runtime versions")
+-    I.require(sys.byteorder=="little","Little-endian runtime")
+-    torch.set_num_threads(1);torch.set_num_interop_threads(1)
+-    torch.use_deterministic_algorithms(True)
+-    torch.set_default_dtype(torch.float32)
+-    runtime_paths={"python":str(Path(sys.executable).resolve()),"torch_init":str(Path(torch.__file__).resolve()),
+-      "numpy_init":str(Path(np.__file__).resolve()),"linear":str(Path(torch.nn.modules.linear.__file__).resolve()),
+-      "torch_C":str(Path(torch._C.__file__).resolve())}
+-    runtime_before={k:I.read(v,16*1024**2)[1] for k,v in runtime_paths.items()}
+-    writer.json("RUNTIME_BEFORE.json",runtime_before)
++    originals,dataset,pixels,asset_before=A.assets(source,writer)
++    torch,np,runtime_paths,runtime_before=A.environment(writer)
+     repo=source/"frozen_repo"
+     sys.path.insert(0,str(repo/C.FROZEN_NATURAL/"image_reconstruction"))
+     import image_models as M
+@@ -152,9 +122,7 @@
+     I.require(after_weights==before_weights and I.exact(before_rows,after_rows),"Parameters changed")
+     writer.json("TENSOR_INDEX.json",tensor_rows);writer.json("CALL_TRACE.json",dict(phases=phases,linear_calls=linear))
+     writer.json("QUALITY_APPROX.json",quality)
+-    asset_after={}
+-    for kind,description in C.ARCHIVES.items():
+-        _,meta=I.read(description["path"],8*1024**2,{k:description[k] for k in ("bytes","sha256")});asset_after[kind]=meta
++    _,asset_after=A.asset_bytes(Path(os.environ["HEPTA_PRIVATE_INPUT_ROOT"]))
+     I.require(I.exact(asset_before,asset_after),"Original input archive generation changed")
+     writer.json("ASSET_AFTER.json",asset_after)
+     runtime_after={k:I.read(v,16*1024**2)[1] for k,v in runtime_paths.items()}
