@@ -2,7 +2,23 @@
 
 截至 2026-12-31 这一批，研究分支有可复算的手填模型、子代参数、HIA 数值通路、受控的软件任务和反例。**通用基础模型与持续 RSI 仍未通过。** 主仓默认配置保持原状。各报告的有效范围以固定提交、试验协议、数据来源和实际运行的程序为准。
 
-## 最新补验和直接赋权的边界
+## 12 月 31 日补充核查与当前选择
+
+截至本节冻结时，默认分支 [最新两批核验](results/clock/MAIN_38_ZH.md) 已至 63013c4。文末的旧批次数用于保留研究演进。对外使用时优先看下面的独立验证及失败项。
+
+| 目标 | 已验证 | 仍然缺少 |
+|---|---|---|
+| 大主干和分化 | [三档连续 SCAN](results/large/CONTINUOUS_ZH.md) 每档 20,910/20,910。另一个 [PIZZA 任务](results/large/SWITCH_ZH.md) 三档都复现规则读出的结果，也复现相同错误 | 同等预算的开放生成、跨领域迁移与独立扩参收益 |
+| HIA 执行 | [24 维头的原生编译](results/clock/direct24/NATIVE_ZH.md) 对六组正反共 3,145,728 条轨迹的三份判定全部一致 | 整个通用主干的原生编译及端侧吞吐 |
+| 直接权重写入 | [三次头](results/clock/direct24/CUBIC_RESULT_ZH.md) 通过指定平均增益及全体损伤门。[顺序状态](results/clock/direct24/order/R4_ZH.md) 对限定的六法则另有严格概率界 | 旧正确样本条件损伤、外部法则及同预算替代架构均需另查。额外状态的增益不可归给原 24 维头 |
+| 保护性编辑 | [全组合可达性](results/clock/direct24/budget/BUDGET_ZH.md) 判断 2 × 3,876 个请求。[两假设扩展](results/clock/direct24/belief/BELIEF_ZH.md) 解决原四对的训练行预算阻断 | [换题候选](results/clock/direct24/budget/BUDGET_FAILURE_ZH.md) 与 [扩展候选](results/clock/direct24/belief/BELIEF_RESULT_ZH.md) 均未通过全部迁移门 |
+| 自编辑 | [时钟第三版](results/clock/RESULT3_ZH.md)、[语义修订](results/large/pizza/PIZZA_SEM_ZH.md) 与 [询问机制](results/large/pizza/PIZZA_ASK_ZH.md) 分别记录收益、拒绝和损失 | 尚未证明独立新任务上多代自动净增和保留。受控提交、失败回退不能单独证明 RSI |
+| 电脑与手机 | [表格留出](results/large/sheet/SHEET_HOLD_ZH.md) 的 227 个补丁可逆，主臂仅做对 1/98。[安卓草稿](results/large/pizza/phone/ANDROID_DRAFT_ZH.md) 是隔离模拟器应用内的版本和拒绝验证 | 真实设备的授权业务闭环、多应用任务与独立验收。不得把拒绝、可逆写入或模拟器当作任务成功 |
+| 音画和多模态 | [旧模型回放](results/capsule/HISTORY_TRIMODAL_STREAM_RESULT_ZH.md) 和 [短语实验](results/capsule/HISTORY_PHRASE_RESULT_ZH.md) 有明确能力边界。[外部音画](results/capsule/HISTORY_AV_RESULT_ZH.md) 仅过一项。[固定时间窗](results/capsule/HISTORY_AV_REPEATED_RESULT_ZH.md) 正确 24/40，四项均失败 | 去除时长与基础统计线索后的跨模态理解、独立自然生成和对外任务效果 |
+
+**选择原则。** 当前保留双状态 HCSN 作为可编辑候选，配合共用父本和独立任务读出。在时间更新、状态回退、局部预算验证这三个要求上有可执行证据。对简单端口仍并列保留 EWMA、统计观察器和规则机。没有证据表明 HCSN 全面最优，也没有将这些分开运行的器官当成单个具备全部能力的基础模型。
+
+## 上一批补验和直接赋权的边界
 
 - **审计覆盖。** [冻结历史清册](results/capsule/HISTORY_RECEIPTS_53_ZH.md)内 44,762 个去重对象已无缺失，含 42,322 件旧批混合记录、1,919 件身份核验、500 件结构核验与 21 件数值回放。该计数由固定分支快照定义，不能外推到后来新增的文件。独立子实验仍需逐项重跑。
 - **架构选择。** 对直接写入、连续会话、可撤回和统一接口这一组要求，当前采用输入条件化的双状态更新核、隔离的任务状态、显式可改读出与有界 HIA 执行器。保留父本末层并共享其输入，或从父本数值探针接[分支](results/large/split/SPLIT_ZH.md)。前者验证了三档[精确回退](results/large/DRIFT_ZH.md)，后者降低附加状态开销。两者均以相同输入流为前提。端到端任务没有证明这一选择整体胜过其他网络。
