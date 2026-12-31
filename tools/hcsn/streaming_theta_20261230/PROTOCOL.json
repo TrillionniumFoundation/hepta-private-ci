@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.streaming-theta.protocol.v1",
+  "base_commit": "f6e3c9529bd8f1e450b5b7be42dfb9327211b1cc",
+  "upstream_path": "tools/hcsn/integrated_operator_20261229_r2/model.py",
+  "upstream_sha256": "ea541d6f86582b2484487cbc3326b5262bb4c95228a4d1313e95214715c9d239",
+  "purpose": "Replace the mathematical theta-memory matrix with a streaming recurrence in an isolated candidate, without adopting or changing upstream.",
+  "dtype_device": "torch.float64 CPU",
+  "seed": 20261230,
+  "uniform_reference": "Call the frozen IntegratedHX.memory method directly, with an explicit holder of rates/weights/dt and real Torch inputs.",
+  "nonuniform_reference": "Independent all-history matrix expansion from interval endpoint differences.",
+  "acceptance_atol_rtol": {
+    "output_and_final_state": [2e-11, 2e-11],
+    "autograd_vjp": [2e-10, 3e-9],
+    "finite_difference_gradcheck": [5e-7, 5e-5]
+  },
+  "finite_difference_eps": 1e-6,
+  "gradient_inputs": ["drive", "initial", "rates", "weights", "dt"],
+  "gradient_domain": "Moderate positive rates 0.1 through 10, scalar dt in 1e-6/0.125/2.75 or positive nonuniform vector, full output and final-state cotangents.",
+  "uniform_lengths": [1, 2, 7, 31, 127],
+  "nonuniform_lengths": [1, 7, 31],
+  "chunk_splits_for_31": [1, 7, 30],
+  "actual_theta_bank": "Use the original source-pinned memory constructor at tolerance 1e-5; values/final state/chunk comparison for T=1/32/129 and dt=1e-6/0.125/10.",
+  "planned_check_count": 49,
+  "resource_policy": "Small bounded local CPU functional qualification using existing Torch; no training, GPU, cloud allocation or private data.",
+  "execution_evidence": "Create-only result directory; save candidate sources before execution and every check including failures; no threshold change within an execution.",
+  "scope": "Numerical/API/gradient qualification in finite cases, not performance superiority, full-domain floating-point equivalence, HIA execution or production Cell integration. Autograd training storage remains linear in sequence length."
+}
