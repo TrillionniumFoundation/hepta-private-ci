@@ -1,0 +1,23 @@
+{
+  "schema": "ndu.current448.retirement-residue.packet.v1",
+  "files": [
+    {
+      "filename": "H_VIEW_REQUEST.original.json",
+      "bytes": 138,
+      "sha256": "9c78fb16488f3e6adcc2ad4152f8c4a441b9c37b2b1af866c97e2c620710f557",
+      "content": "{\n  \"path\": \"ssh://rog/home/qian-qi/ndu-current448-stdio-backend-282018-v1\",\n  \"include_hidden\": true,\n  \"max_depth\": 1,\n  \"full\": true\n}\n"
+    },
+    {
+      "filename": "H_VIEW_RAW.original.json",
+      "bytes": 313,
+      "sha256": "b367d3df785e4032fba77e9e6d65b43a3a60b992bceeaf4020e0d59741fa8084",
+      "content": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"Path not found: ssh://rog/home/qian-qi/ndu-current448-stdio-backend-282018-v1 (resolved to ssh://rog/home/qian-qi/ndu-current448-stdio-backend-282018-v1)\"\n    }\n  ],\n  \"structuredContent\": {\n    \"error_code\": \"INVALID_ARGUMENT\"\n  },\n  \"isError\": true\n}\n"
+    },
+    {
+      "filename": "RECOVERY_PLAN.json",
+      "bytes": 1855,
+      "sha256": "3a347ae8283d5cac965b5705d9aeca9c2621e6ed389f76a9e1f21df54e3bafe7",
+      "content": "{\n  \"schema\": \"ndu.current448.retirement-residue.recovery-plan.v1\",\n  \"original_job\": \"1a2cd8dd560-13a23-56ec\",\n  \"request_digest\": \"256187def8a2aeef4eff5e36a9a3e7ff5845ae08eb7b6733db5864dd0d4f1887\",\n  \"retirement\": {\n    \"blob\": \"f96033e04ecb973ecbfecd9077d9713a46b9e30a\",\n    \"bytes\": 5782,\n    \"sha256\": \"1543f79ad46bb60bd970a201ab756ee0d4ab62196d8f5b8dead65bfb4de83036\",\n    \"future_original_launch_fenced\": true,\n    \"historical_execution_outcome\": \"unknown\",\n    \"current_process_quiescence_verified\": false,\n    \"original_request_must_not_be_replayed\": true\n  },\n  \"current_readonly_observation\": {\n    \"method\": \"h_view\",\n    \"path\": \"ssh://rog/home/qian-qi/ndu-current448-stdio-backend-282018-v1\",\n    \"result\": \"Path not found\",\n    \"is_point_in_time_only\": true,\n    \"proves_no_historical_execution\": false\n  },\n  \"proposed_successor\": {\n    \"status\": \"SOURCE_ONLY_NOT_DISPATCHED\",\n    \"root\": \"/home/qian-qi/ndu-current448-stdio-backend-282018-v2\",\n    \"prepare_key\": \"ndu-current448-stdio-backend-282018-v2-prepare\",\n    \"base_commit\": \"448fe039f928f3c9b73accf0b7e037ba10d7cd70\",\n    \"copy_any_old_task_files_or_target\": false,\n    \"source_acquisition\": \"fresh task-owned checkout; original official origin and exact commit; full 24950 physical-file OID/type/mode/bytes admission remains required\",\n    \"candidate_change\": false,\n    \"normal_argv_or_lock_or_feature_change\": false,\n    \"resource_change\": false,\n    \"required_source_delta\": [\n      \"LAUNCHER.py fixed basename v1 to v2 only\",\n      \"PHASE_LAUNCHER.py fixed basename v1 to v2 only\",\n      \"CONFIG root/key and two changed source pins\",\n      \"derived request/template/config pins and lineage\"\n    ]\n  },\n  \"execution_counts\": {\n    \"retirement_calls\": 1,\n    \"residue_view_calls\": 1,\n    \"new_prepare_starts\": 0,\n    \"new_rust_commands\": 0,\n    \"ordinary_ref_writes\": 0\n  }\n}\n"
+    }
+  ]
+}
