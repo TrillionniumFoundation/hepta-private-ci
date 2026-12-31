@@ -1,0 +1,11 @@
+ROW_ORACLE_CASES=450; BY_LIMIT={'0': 25, '1/2': 75, '1': 125, '2': 225}; SIGNED_HALFSPACES_PER_CASE=4
+ZERO_CROSSING_ALPHA=1; TRIANGLE_SUFFICIENT_ALPHA=1/4
+DOMAIN_ALPHA=1/6; WEIGHTED_2D_ALPHA=1/8
+GROSS_GAIN=5/32; COST=1/32; NET_LOWER_BOUND=1/8; FIXED_POINT_DRIFT=BOUND=1/12
+JOINT_ALPHA=3/10; JOINT_GROSS_GAIN=99/200; JOINT_NET_LOWER_BOUND=79/200; ALIGNED_DIRECT_OBJECTIVE_ALPHAS=4; CROSS_TERM=-193/21000
+INVALID_CONTRACTS=31; FLAT_EMPTY_ZERO_Q_ADVERSE_COSTS_RETAINED; NOMINAL_A=3/10; ROUNDED_A=1/2; ACTUAL_ROUNDED_CONTRACTION_REJECTED
+{"control": "exhaustive_signed_halfspaces", "cases": 2700, "halfspaces_per_case": 4}
+{"control": "rational_signed_halfspaces", "cases": 160, "halfspaces": 1200}
+{"control": "special_boundaries", "cases": 7, "maximum_declared_input_bits": 257}
+{"control": "large_event_shapes", "widths": [4096, 2048, 2048], "exact_expected_caps": ["1/128", "2/3", "2049/4096"]}
+{"control": "fixed_timing_diagnostic", "rows": [{"width": 64, "baseline_ns": 9678821, "sweep_ns": 1276627, "alpha": "65/128", "repetitions_each": 1}, {"width": 128, "baseline_ns": 46845290, "sweep_ns": 2703816, "alpha": "129/256", "repetitions_each": 1}, {"width": 256, "baseline_ns": 290638979, "sweep_ns": 5047061, "alpha": "257/512", "repetitions_each": 1}, {"width": 512, "baseline_ns": 1118209328, "sweep_ns": 11937202, "alpha": "513/1024", "repetitions_each": 1}], "timing_threshold_used": false, "not_a_training_speed_claim": true}
