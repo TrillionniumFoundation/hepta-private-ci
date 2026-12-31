@@ -1,0 +1,12 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_window
+exports(tail_reset)
+fn tail_reset(t:u64,p:u64,b:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(t:u64,p:u64,b:u64)
+  cut:u64 = const() {"value":4613937818241073152}
+  zero:u64 = const() {"value":0}
+  later:bool = compare.gt(t,cut)
+  enabled:bool = compare.gt(b,zero)
+  chosen:u64 = select(enabled,b,p)
+  result:u64 = select(later,chosen,p)
+  ret(result)
+end
