@@ -39,6 +39,11 @@ pub use history::CellHistoricalCheckpointQueryV1;
 pub use history::CellHistoricalCheckpointV1;
 pub use history::CellWitnessedHistoryV1;
 
+#[path = "cell_journal_eligibility.rs"]
+mod eligibility;
+pub use eligibility::CellHistoricalEligibilityV1;
+pub use eligibility::CellWitnessedEligibilityHistoryV1;
+
 #[path = "cell_journal_readback.rs"]
 mod readback;
 pub use readback::CellOwnerJournalReadbackV1;

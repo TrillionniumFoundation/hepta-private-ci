@@ -401,3 +401,6 @@ fn pending_program_readback_uses_original_output_without_redispatch() {
         snapshot
     );
 }
+
+#[path = "cell_program_eligibility_tests.rs"]
+mod eligibility;
