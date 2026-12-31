@@ -1,0 +1,19 @@
+# Bridge20 的本地唯一运行运输
+
+状态 SOURCE_ONLY，实际候选与参考均为零。科学包 54c0fe0d69bceca2b428bf46b2ad36f9efbb2847 的18原件逐字保留，ROOT源码门10cd7d3cd37b3854747d2dd45154924d5f521ce8不替代本轮具体RUN批准。
+
+仅运行冻结 qualify_bridge20.py --out FRESH 一次。固定20候选（8正12拒），全部20原件先封存，再由原驱动执行8独立精确参考及12拒绝诊断。运输checker只读这些JSON，不调用fixture、候选或参考，也不重算量化。原5活动源、17冻结成员、15秒科学期限与4MiB/64文件/512KiB每件全部不改。
+
+优先云路线的最近观察原件在basis。既有云401/未就绪与ROG的ENOSPC/SSH拒绝记录是时点限制；本轮采用已授权本地纯标准库路线，不操作原UNKNOWN、lease、模型或自然46科学授权。
+
+Linux既有completion_supervisor与actions_io逐字复用。单一CPU0，硬RLIMIT_AS每进程512MiB，科学RLIMIT_FSIZE512KiB，外层文件12MiB。没有当前任务独占cgroup证据，aggregate memory仍null，不能称512MiB整树硬帽。科学期限15秒；supervisor监测22秒，driver持久27秒，完整捕获30秒。原监督器的有限终止尝试至多5秒；杀死树与ECHILD优先，任何超时均失败，不因此延长科学或重试。
+
+科学正常44原件，失败允许FAILED.json至多45；外层完整actual不超过8MiB/128，两个host流各128KiB。静态源<=1MiB；ZIP payload<=10MiB/192成员，ZIP<=12MiB，已落盘原件+静态+host+ZIP+receipt<=24MiB。运行前/tmp可用至少128MiB；容量不足直接失败，不能删减原件以通过。
+
+driver读AUTH、RUN、全部冻结源及Python/所列stdlib原件，fresh目录create-only。child入科学前再次核源，正确把qualification目录加入sys.path以供原driver的同级fixture/reference导入。无候选重复入口。
+
+成功需要原scientific exit0、完整树ECHILD、SUMMARY和TERMINAL、44名字/所有候选与参考原件链接、源环境前后相同、独立host输出容量、最终postflush/postdisarm期限均成立。任何错误路径完整操作都置于Failure.attempt，二次诊断错误不替换首错。原SUMMARY是prefix证据，最终FAILED或非零退出仍主导。
+
+CAPTURE在ECHILD后、实际进程返回前把原始actual/host/static写为一个完整ZIP，按Path.parts顺序逐成员有界解压核CRC及字节，并复核原文件未改。外层ORCHESTRATE同一调用观察原进程、先保存完整ZIP和receipt到Library、保存不可变carrier后才返回。数据转存失败只能补取同ZIP，不能重跑科学。Library传输是科学返回后的数据动作，不计入30秒计算；真实退出和交付状态分开报告。
+
+SOURCE_FREEZE/RUN/LOCAL_INVOCATION/BUILD_RECEIPT四个metadata控制件不递归计入自身源冻结，但均被完整归档。ROOT AUTH作为最后一个真实原件同包保留。所有原科学历史、V1阻断与V2修复全文都随18原件保留。
