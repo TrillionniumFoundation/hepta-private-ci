@@ -1,0 +1,177 @@
+{
+ "counts": {
+  "buffer_scalars": 0,
+  "chunks": 208,
+  "materialized_scalars": 100824092,
+  "nonzero_buffer_scalars": 0,
+  "nonzero_parameter_scalars": 24748092,
+  "parameter_scalars": 100824092,
+  "physical_bytes": 403322992
+ },
+ "history": {
+  "edits": [
+   [
+    19,
+    702,
+    [
+     0,
+     2
+    ]
+   ],
+   [
+    19,
+    389,
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    19,
+    694,
+    [
+     0,
+     2
+    ]
+   ],
+   [
+    19,
+    696,
+    [
+     0,
+     2
+    ]
+   ],
+   [
+    19,
+    645,
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    19,
+    51,
+    [
+     0,
+     2
+    ]
+   ],
+   [
+    21,
+    787,
+    [
+     19
+    ]
+   ]
+  ],
+  "joint": "ddf21b373863cae1dde0688dd273f052e8d5e1f7373b415020ce466589af0484",
+  "operation": "e77305b51779a1544327747d79cfcda6af2f0ee73167e6152b7f52dee3b0834f",
+  "parent": "d9b63714e4ea083b0638e5ed3245ed94ce811b06365f3bfbd462361aec75cfb5",
+  "refused_batches": 8,
+  "relation": "d0fb47de0accfb31c46a89907a6e069d749b26f413a03fdaa3e15fbb74ecf984",
+  "undo": "d9b63714e4ea083b0638e5ed3245ed94ce811b06365f3bfbd462361aec75cfb5"
+ },
+ "manifest": "f5d46c1d181efa7c743912fde02f412ece0d9ccb359dbd2ee3a917fecc82cc12",
+ "metadata": {
+  "authority": "DENY_ALL",
+  "beta": 14.0,
+  "config": {
+   "bias": true,
+   "dt_max": 1.0,
+   "dt_min": 0.05,
+   "heads": {
+    "ACT": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "CTRL": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "LEARN": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "MEM": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "PERC": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "PRED": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "VERIFY": {
+     "dim": 4,
+     "kind": "mse"
+    }
+   },
+   "initial_boundary": 0.5,
+   "initial_ready": 0.5,
+   "input_dim": 32,
+   "layers": 24,
+   "residual_scale": null,
+   "rms_eps": 1e-06,
+   "scan_mode": "sequential",
+   "vocab_size": 8192,
+   "width": 1024
+  },
+  "dtype": "f32",
+  "eta": 0.000244140625,
+  "fields": "ece78ae1d976e2e172f51d271ae39a9f283e0a9077a4e1a05e6f0fa6e785f537",
+  "gpu": false,
+  "order": [
+   "PERC",
+   "MEM",
+   "PRED",
+   "CTRL",
+   "VERIFY",
+   "ACT",
+   "LEARN"
+  ],
+  "parent": "ef6a3048598a3e66577cecf0b1aa985351a71c05ca6d71fcbe33a51dff0c164c",
+  "schema": "hepta.research.tagged.01.v1",
+  "source": "5de6d87a9d38700edb65766c1f2129bbd8a47b405b276b5b78191dea9f67f081",
+  "target": "ddf21b373863cae1dde0688dd273f052e8d5e1f7373b415020ce466589af0484",
+  "version": "8d11e386c1c3cbfad94c78777611120a7354f7f89d2ff99d8b1afc10848b2316"
+ },
+ "patches": {
+  "blocks.19.out.weight": {
+   "after": "46fb9f971b4123c62fb1bff33a53f4911275ae259ff017ee00d0ecf7874cc247",
+   "before": "fdf2232e3dbf0e73b6178d9219b45fff935dad045460ce7462fbfbc5ec14aa68",
+   "count": 80,
+   "maximum": 0.005553387571126223,
+   "rows": [
+    32,
+    33,
+    34
+   ],
+   "slots": [
+    5,
+    51,
+    54,
+    56,
+    62
+   ]
+  },
+  "blocks.21.out.weight": {
+   "after": "f4c6d36dd77f0af7d810ce86681e16ae5f24f2cf20064bac5941becafe9f3f22",
+   "before": "0801161a3c2146c2087704de435dbffe1dff6d814ec1bc9c861afa6670171c39",
+   "count": 8,
+   "maximum": 0.005553387571126223,
+   "rows": [
+    51
+   ],
+   "slots": [
+    19
+   ]
+  }
+ },
+ "payloads": "0e561550362d95c3f08d6c95e747e728706829a094615dd5082d4a5a80ea14be",
+ "tensors": 208
+}
