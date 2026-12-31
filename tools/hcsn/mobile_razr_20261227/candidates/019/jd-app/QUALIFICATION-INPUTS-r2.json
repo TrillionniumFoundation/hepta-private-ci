@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.jd019.qualification-inputs.v1",
+  "owned_files": {
+    "build_candidate.py": "e7d06ffccc5d126cd254aabe35ac11384ee2b72182ddb6e8f5ba61a635d1ffec",
+    "source/src/org/trillionnium/hepta/local/GeneralAppHcsnJdQuery.java": "30980a465fdd60184f7850c2b21fe0be7f32fe1e08c4ae4d52c0c2c72d74dcdf",
+    "tests/JdNewRoundRetirementRegression.java": "049a9e4e121babc1fc5081b51cfe035ce7c4a75e940cbb9bea04e89108b7f877",
+    "tools/VerifyJdAuthenticationBoundary019.java": "136eaf4ab3f4ead835a2b7905a0edc7c66872bc5b722d9453a58a4023f981bf1",
+    "qualify_final_jar_r2.py": "1e5ff2c1f345ad482f83a3aa96e2733393168b381d15bf9efc841705dbfb54cc",
+    "tools-r2/VerifyJdNewRoundBoundary.java": "bf6dbdfadc979929258fc8c84dc5b2ff503bdd8d779abe3df602e420d9201e49"
+  },
+  "shared_files": [
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/jd016-candidate-r1/tests/JdDispatchLifetimeRegression.java",
+      "sha256": "9bdce910961b7dfaa4561e1ccc4b56d36679eb4f19e4f100e41813e35f3ae766"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/jd016-candidate-r1/tests/android/os/SystemClock.java",
+      "sha256": "789fec45d8f5c0bf3e03fd3aa653c794d094cec7a9da8003af443273fef03580"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/jd017-ax-repair-r1/tests-r2/JdAuthenticationDismissRegression.java",
+      "sha256": "5375c278e5758609998adc95aaef7dcf7030d1bdea52f4ad375526dfb42745f8"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/jd017-ax-repair-r1/tools/VerifyJdAuthenticationBoundary.java",
+      "sha256": "ac71a279f8a144b738f0997c0927dfd194e6e0c8619df55187e15cde5600383e"
+    }
+  ],
+  "test_fixture_scope": "HOST objects/clock/callbacks; actual final application JAR; pinned immutable phone observations; no full Run/capture/model/phone operations",
+  "authentication_boundary_derivation": "retain every original assertion; compare dispatch after removing exactly ALOAD0/ALOAD1/INVOKESPECIAL recordNewHomeAdmission, and separately verify that exact one log call and preserved try/finally custody",
+  "producer_success_claimed": false,
+  "static_checker_revision": {
+    "parent": "tools/VerifyJdNewRoundBoundary.java",
+    "parent_sha256": "3d4859cb6cc68e17b31b8c77ad87a95c036a7e0ddfdae420db2fc6153466b0b4",
+    "reason": "javac duplicates finally for normal and exceptional exits; verify both receivers, keep flags, proof/choose/dispatch handler coverage, original rethrow and six corrupt-close negative controls",
+    "actual_javap_method_sha256": "d54b14e6b9162df30a38fb71f5b05dd835e25b206fdcc8dc084c0435f325209a",
+    "production_source_or_jar_changed": false
+  }
+}

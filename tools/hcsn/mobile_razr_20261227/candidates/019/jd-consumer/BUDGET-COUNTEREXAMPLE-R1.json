@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.jd019.consumer-pre-fix-counterexample.v1",
+  "candidate_sha256": "5d224034af4342f787081a160f2685b9fce6202bac10b0c50fbf229c1166a695",
+  "ordinary_current_checks_also_passed": 233,
+  "baseline_controls": [
+    {
+      "name": "frozen018 and candidate produce identical legacy FRAME evidence decisions",
+      "pass": true
+    },
+    {
+      "name": "frozen018 refuses new protocol rather than silently treating it as old recovery",
+      "pass": true,
+      "refusal": "HCSN_READONLY_PROOF_JD_UNKNOWN_POLICY_EVENT_unclaimed_home_proposal_retired_for_new_round"
+    }
+  ],
+  "cases": [
+    {
+      "authentication": false,
+      "incorrect_acceptance": true,
+      "model_rounds": 1,
+      "max_model_rounds": 1,
+      "numeric_policy": {
+        "typed_decisions": 1,
+        "accepted_inputs": 0,
+        "verified_input_effects": 0,
+        "authentication_dismiss_attempts": 0,
+        "verified_authentication_dismisses": 0,
+        "authentication_performed": false,
+        "unclaimed_home_discard_count": 0,
+        "home_recovery_reads": 0,
+        "original_home_read_deadline_elapsed_ms": null,
+        "unclaimed_home_retirement_count": 1,
+        "new_home_round_reads": 0,
+        "new_home_round_preparation_deadline_elapsed_ms": null,
+        "state_sha256": "c4af7a3e77ba1c467a3b7796bca54749c5c919d264cd66769e1f487b62d60d11",
+        "pending_branch_preserved": false,
+        "query_submission_and_fresh_read_verified": false
+      }
+    },
+    {
+      "authentication": true,
+      "incorrect_acceptance": true,
+      "model_rounds": 2,
+      "max_model_rounds": 2,
+      "numeric_policy": {
+        "typed_decisions": 2,
+        "accepted_inputs": 1,
+        "verified_input_effects": 1,
+        "authentication_dismiss_attempts": 1,
+        "verified_authentication_dismisses": 1,
+        "authentication_performed": false,
+        "unclaimed_home_discard_count": 0,
+        "home_recovery_reads": 0,
+        "original_home_read_deadline_elapsed_ms": null,
+        "unclaimed_home_retirement_count": 1,
+        "new_home_round_reads": 0,
+        "new_home_round_preparation_deadline_elapsed_ms": null,
+        "state_sha256": "2daf0cdf9ffcf279f077cdfe1efe2172fd981a1e96f44a72f36f635235246670",
+        "pending_branch_preserved": false,
+        "query_submission_and_fresh_read_verified": false
+      }
+    }
+  ],
+  "phone_calls": 0,
+  "model_calls": 0,
+  "synthetic_data_only": true
+}

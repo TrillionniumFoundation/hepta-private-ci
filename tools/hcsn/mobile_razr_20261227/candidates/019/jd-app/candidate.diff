@@ -1,0 +1,224 @@
+--- frozen018
++++ candidate019-new-round-r2
+@@ -61,6 +61,11 @@
+         private long dispatchPreparationStarted,dispatchPreparationDeadline;
+         private boolean initialReadRecoveryUsed;private JSONObject initialReadRecovery;
+         private boolean authenticationDismissAttempted;
++        // Only the original verified-effect commit writes these live markers.
++        private Kind lastVerifiedEffectKind;
++        private GeneralAppObservation lastVerifiedEffectObservation;
++        private String lastVerifiedEffectAttemptId,lastVerifiedEffectStateSha;
++        private HomeProposalRetirement homeRetirement;
+         private boolean homeFrameRecoveryUsed;
+         private long homeRecoveryDecisionDeadline;
+         private HomeReadAttempt originalHomeRead;
+@@ -69,6 +74,15 @@
+             final long started,deadline;boolean claimStamped;JSONObject stampedAttempt;String claimSha256;
+             HomeReadAttempt(Selected s,GeneralAppSession.DispatchGate.UnclaimedBoundary b,long start,long end){
+                 selected=s;boundary=b;started=start;deadline=end;}
++        }
++        private static final class HomeProposalRetirement {
++            final String id;final HomeReadAttempt original;final Selected retired;
++            final GeneralAppObservation source;final Thread thread=Thread.currentThread();
++            final String stateSha;final int decisions,actions;final long retiredAt;
++            Selected replacement;boolean admissionRecorded;
++            HomeProposalRetirement(HomeReadAttempt o,String sha,int d,int a,long at){
++                id=UUID.randomUUID().toString();original=o;retired=o.selected;source=o.selected.source;
++                stateSha=sha;decisions=d;actions=a;retiredAt=at;}
+         }
+ 
+         private Request(GeneralAppSession.Run r,GeneralAppObservation view)throws Exception{
+@@ -162,10 +176,170 @@
+             originalHomeRead=new HomeReadAttempt(selected,run.dispatchGate.unclaimedBoundary(),now,deadline);
+             try{dispatch(selected);return source;}
+             catch(Exception failure){
++                if(homeNewRoundEligible(source,selected,failure))
++                    return retireHomeProposalForNewRound(source,selected,failure);
+                 GeneralAppObservation fresh=recoverHomeBeforeClaim(source,selected,failure);
+                 if(fresh==null)throw failure;
+                 return fresh;
+             }
++        }
++        private boolean homeVerifiedPrefixCurrent(GeneralAppObservation source){
++            if(source==null||source.run!=run||source.graph==null||source.graph.closed)return false;
++            if(run.actions==0&&verifiedInputs==0&&run.consumedAttempts.isEmpty())
++                return !authenticationDismissAttempted&&lastVerifiedEffectKind==null
++                        &&lastVerifiedEffectObservation==null&&lastVerifiedEffectAttemptId==null
++                        &&lastVerifiedEffectStateSha==null;
++            return authenticationDismissAttempted&&run.actions==1&&verifiedInputs==1
++                    &&lastVerifiedEffectKind==Kind.DISMISS_AUTHENTICATION
++                    &&lastVerifiedEffectObservation==source&&lastVerifiedEffectAttemptId!=null
++                    &&run.consumedAttempts.size()==1&&run.consumedAttempts.contains(lastVerifiedEffectAttemptId)
++                    &&state!=null&&lastVerifiedEffectStateSha!=null
++                    &&lastVerifiedEffectStateSha.equals(HcsnModel.floatHash(state));
++        }
++        private boolean homeNewRoundEligible(GeneralAppObservation source,Selected selected,Exception failure){
++            HomeReadAttempt original=originalHomeRead;
++            return !cancelled&&Thread.currentThread()==thread&&GeneralAppObservation.targetStateChangedStale(failure)
++                    &&!GeneralAppObservation.initialRootRefreshStale(failure)
++                    &&"GENERAL_APP_ACTION_GENERAL_APP_AX_CONTINUITY_TARGET_STATE_CHANGED".equals(failure.getMessage())
++                    &&homeRetirement==null&&!homeFrameRecoveryUsed&&homeRecoveryDecisionDeadline==0
++                    &&original!=null&&original.selected==selected&&!original.claimStamped
++                    &&original.stampedAttempt==null&&original.claimSha256==null
++                    &&selected!=null&&selected.source==source&&selected.choice.kind==Kind.OPEN_SEARCH
++                    &&pending==selected&&returned==null&&!dispatchInFlight
++                    &&dispatchPreparationStarted==0&&dispatchPreparationDeadline==0
++                    &&homeVerifiedPrefixCurrent(source)&&decisions==verifiedInputs+1
++                    &&forwards==decisions*2&&run.modelRounds==decisions
++                    &&run.modelRounds<run.intent.budget.maxRounds&&original.boundary.unchanged();
++        }
++        private HomeProposalRetirement retireHomeSelection(GeneralAppObservation source,Selected selected,
++                Exception failure,long now){
++            need(homeNewRoundEligible(source,selected,failure),"HOME_NEW_ROUND_UNCLAIMED_RETIREMENT_REQUIRED");
++            need(now>=originalHomeRead.started&&now<originalTask.taskDeadlineElapsedMillis,
++                    "HOME_NEW_ROUND_ORIGINAL_TASK_EXPIRED");
++            HomeProposalRetirement retired=new HomeProposalRetirement(originalHomeRead,HcsnModel.floatHash(state),
++                    decisions,run.actions,now);
++            // Retire the old selection itself before boundary.consume can hand
++            // its single claim custody to the new round. Never restore pending.
++            pending=null;homeRetirement=retired;return retired;
++        }
++        private boolean retiredHomeStateCurrent(HomeProposalRetirement retired){
++            if(cancelled||retired==null||homeRetirement!=retired||Thread.currentThread()!=retired.thread
++                    ||homeFrameRecoveryUsed||homeRecoveryDecisionDeadline!=0
++                    ||originalHomeRead!=retired.original||originalHomeRead.selected!=retired.retired
++                    ||retired.retired.source!=retired.source||originalHomeRead.claimStamped
++                    ||originalHomeRead.stampedAttempt!=null||originalHomeRead.claimSha256!=null
++                    ||returned!=null||!originalHomeRead.boundary.unchanged()
++                    ||!homeVerifiedPrefixCurrent(retired.source)||run.actions!=retired.actions
++                    ||!retired.stateSha.equals(HcsnModel.floatHash(state)))return false;
++            int expected=retired.decisions+(retired.replacement==null?0:1);
++            return pending==retired.replacement&&decisions==expected&&run.modelRounds==expected
++                    &&forwards==expected*2;
++        }
++        private GeneralAppObservation retireHomeProposalForNewRound(GeneralAppObservation source,
++                Selected selected,Exception failure)throws Exception{
++            requireScope();
++            GeneralAppSession.LastObservation.Snapshot failed=run.lastObservation.snapshot();
++            HomeReadAttempt original=originalHomeRead;
++            need(failed!=null&&!failed.id.equals(source.id)&&failed.finished>=original.started,
++                    "HOME_NEW_ROUND_FAILED_COMPLETE_READ_REQUIRED");
++            JSONObject failedRead=failed.copy();sameHomeTask(source,failedRead);
++            long now=SystemClock.elapsedRealtime();
++            need(failedRead.getLong("started_elapsed_ms")>=original.started&&failed.finished<=now
++                    &&failed.finished<original.deadline&&!source.graph.sha256.equals(failedRead.getString("graph_sha256")),
++                    "HOME_NEW_ROUND_ORIGINAL_RECHECK_CLOCK_AND_CHANGE");
++            HomeProposalRetirement retired=retireHomeSelection(source,selected,failure,now);
++            events.put(new JSONObject().put("kind","unclaimed_home_proposal_retired_for_new_round")
++                    .put("retirement_id",retired.id).put("model_run_id",selected.modelRunId)
++                    .put("numeric_proposal_sha256",selected.receiptSha)
++                    .put("observation_id",source.id).put("graph_sha256",source.graph.sha256)
++                    .put("failed_observation_id",failed.id).put("failed_observation_sha256",failed.sha256)
++                    .put("first_dispatch_started_elapsed_ms",original.started)
++                    .put("old_preparation_deadline_elapsed_ms",original.deadline).put("retired_elapsed_ms",now)
++                    .put("original_work_deadline_elapsed_ms",originalTask.taskDeadlineElapsedMillis)
++                    .put("typed_failure",failure.getMessage()).put("maximum_retirements",1)
++                    .put("old_pending_retired",true).put("claim_stamp_seen",false).put("live_gate_unchanged",true)
++                    .put("action_attempts",run.actions).put("consumed_attempts",run.consumedAttempts.size())
++                    .put("retired_proposal_action_attempts",0).put("retired_proposal_consumed_attempts",0)
++                    .put("retired_proposal_dispatch_attempted",false).put("typed_numeric_decisions",decisions)
++                    .put("actual_gpu_forward_calls",forwards).put("model_rounds",run.modelRounds)
++                    .put("prior_verified_effect_role",lastVerifiedEffectKind==null?JSONObject.NULL:lastVerifiedEffectKind.name())
++                    .put("prior_verified_effect_attempt_id",lastVerifiedEffectAttemptId==null?JSONObject.NULL:lastVerifiedEffectAttemptId)
++                    .put("prior_verified_effect_observation_id",lastVerifiedEffectObservation==null?JSONObject.NULL:lastVerifiedEffectObservation.id)
++                    .put("prior_verified_effect_state_sha256",lastVerifiedEffectStateSha==null?JSONObject.NULL:lastVerifiedEffectStateSha)
++                    .put("numeric_state_sha256",retired.stateSha).put("numeric_state_committed",false)
++                    .put("input_replayed",false).put("old_proposal_deadline_extended",false)
++                    .put("dispatch_gate_replaced",false).put("task_or_lease_replaced",false)
++                    .put("serialized_evidence_grants_authority",false));
++            requireScope();need(retiredHomeStateCurrent(retired)&&!dispatchInFlight,
++                    "HOME_NEW_ROUND_RETIREMENT_CHANGED");
++            need(original.boundary.consume(),"HOME_NEW_ROUND_ORIGINAL_GATE_CHANGED");
++            // This custody limit is the unchanged task deadline. capture keeps
++            // its own original 16s full-read budget; the new selected proposal
++            // gets its own unchanged admission/preparation limits below.
++            try(GeneralAppSession.Run.HcsnReadLimit limit=run.boundHcsnRead(this,
++                    originalTask.taskDeadlineElapsedMillis,original.boundary)){
++                requireScope();need(retiredHomeStateCurrent(retired)&&!dispatchInFlight,
++                        "HOME_NEW_ROUND_BEFORE_READ_CHANGED");
++                GeneralAppObservation fresh=GeneralAppObservation.capture(run);boolean keep=false;
++                try{
++                    requireObservation(fresh);sameHomeTask(source,fresh.evidence);
++                    need(retiredHomeStateCurrent(retired)&&!dispatchInFlight&&fresh.started>=retired.retiredAt
++                            &&!fresh.id.equals(source.id)&&!fresh.id.equals(failed.id)
++                            &&source.graph.window.same(fresh.graph.window)
++                            &&source.graph.window.set.sha256.equals(fresh.graph.window.set.sha256),
++                            "HOME_NEW_ROUND_FRESH_OWNED_READ_REQUIRED");
++                    boolean ready=fresh.jdHomeProjection!=null&&fresh.jdHomeProjection.search!=null
++                            &&!fresh.jdHomeProjection.diagnostic
++                            &&fresh.jdHomeProjection.search.contractSha256.equals(owner.contractSha256)
++                            &&queries(fresh).isEmpty();
++                    events.put(new JSONObject().put("kind","fresh_home_new_round_read")
++                            .put("retirement_id",retired.id).put("retired_model_run_id",selected.modelRunId)
++                            .put("observation_id",fresh.id).put("graph_sha256",fresh.graph.sha256)
++                            .put("sample",1).put("home_ready",ready)
++                            .put("original_work_deadline_elapsed_ms",originalTask.taskDeadlineElapsedMillis)
++                            .put("numeric_state_sha256",retired.stateSha).put("action_attempts",run.actions)
++                            .put("consumed_attempts",run.consumedAttempts.size()).put("model_rounds",run.modelRounds)
++                            .put("numeric_state_committed",false).put("input_replayed",false));
++                    need(ready,"HOME_NEW_ROUND_CURRENT_HOME_ROLE_REQUIRED");
++                    need(retiredHomeStateCurrent(retired)&&run.modelRounds<run.intent.budget.maxRounds,
++                            "HOME_NEW_ROUND_ORIGINAL_BUDGET_REQUIRED");
++                    List<Choice> choices=new ArrayList<>();
++                    choices.add(choice(fresh,Kind.OPEN_SEARCH,fresh.jdHomeProjection.textId));
++                    Selected replacement=choose(fresh,Kind.OPEN_SEARCH,choices);retired.replacement=replacement;
++                    need(!replacement.modelRunId.equals(selected.modelRunId)&&retiredHomeStateCurrent(retired),
++                            "HOME_NEW_ROUND_DISTINCT_CURRENT_SELECTION_REQUIRED");
++                    events.put(new JSONObject().put("kind","new_home_round_proposal_selected")
++                            .put("retirement_id",retired.id).put("retired_model_run_id",selected.modelRunId)
++                            .put("model_run_id",replacement.modelRunId).put("numeric_proposal_sha256",replacement.receiptSha)
++                            .put("observation_id",fresh.id).put("graph_sha256",fresh.graph.sha256)
++                            .put("model_rounds",run.modelRounds).put("selection_deadline_elapsed_ms",replacement.deadline)
++                            .put("original_work_deadline_elapsed_ms",originalTask.taskDeadlineElapsedMillis)
++                            .put("numeric_state_sha256",retired.stateSha).put("numeric_state_committed",false)
++                            .put("input_replayed",false).put("old_proposal_deadline_extended",false));
++                    // This is a new proposal. The original dispatcher still
++                    // makes a full fresh preparation and final input read.
++                    dispatch(replacement);keep=true;return fresh;
++                }finally{if(!keep)fresh.close();}
++            }
++        }
++        private void recordNewHomeAdmission(Selected selected)throws Exception{
++            HomeProposalRetirement retired=homeRetirement;
++            if(retired==null||retired.replacement!=selected)return;
++            requireScope();need(retiredHomeStateCurrent(retired)&&dispatchInFlight
++                    &&!retired.admissionRecorded&&dispatchPreparationStarted>=selected.source.completed
++                    &&dispatchPreparationStarted<selected.deadline
++                    &&dispatchPreparationDeadline>dispatchPreparationStarted,"HOME_NEW_ROUND_EXACT_ADMISSION_REQUIRED");
++            retired.admissionRecorded=true;
++            events.put(new JSONObject().put("kind","new_home_round_dispatch_admitted")
++                    .put("retirement_id",retired.id).put("retired_model_run_id",retired.retired.modelRunId)
++                    .put("model_run_id",selected.modelRunId).put("numeric_proposal_sha256",selected.receiptSha)
++                    .put("observation_id",selected.source.id).put("graph_sha256",selected.source.graph.sha256)
++                    .put("preparation_started_elapsed_ms",dispatchPreparationStarted)
++                    .put("preparation_deadline_elapsed_ms",dispatchPreparationDeadline)
++                    .put("selection_deadline_elapsed_ms",selected.deadline)
++                    .put("original_work_deadline_elapsed_ms",originalTask.taskDeadlineElapsedMillis)
++                    .put("numeric_state_committed",false).put("input_replayed",false)
++                    .put("old_proposal_deadline_extended",false));
+         }
+         private boolean homeRecoveryEligible(GeneralAppObservation source,Selected selected,Exception failure){
+             HomeReadAttempt original=originalHomeRead;
+@@ -455,9 +629,13 @@
+         private void commit(GeneralAppObservation view)throws Exception{
+             requireObservation(view);need(pending!=null&&returned!=null&&view.started>=returnedAt
+                     &&pending.choice.kind!=Kind.SEARCH,"REAL_FIELD_EFFECT_BEFORE_COMMIT");
++            String verifiedAttempt=returned.getString("attempt_id");
+             state=pending.next.clone();verifiedInputs++;
++            lastVerifiedEffectKind=pending.choice.kind;lastVerifiedEffectObservation=view;
++            lastVerifiedEffectAttemptId=verifiedAttempt;lastVerifiedEffectStateSha=HcsnModel.floatHash(state);
+             events.put(new JSONObject().put("kind","verified_effect_numeric_commit").put("observation_id",view.id)
+                     .put("accepted_receipt_sha256",hash(returned.toString())).put("role",pending.choice.kind.name())
++                    .put("verified_effect_attempt_id",verifiedAttempt)
+                     .put("model_run_id",pending.modelRunId).put("state_sha256",HcsnModel.floatHash(state))
+                     .put("numeric_state_committed",true));pending=null;returned=null;
+         }
+@@ -549,7 +727,7 @@
+         }
+         private void dispatch(Selected selected)throws Exception{
+             requireScope();admitDispatch(selected,SystemClock.elapsedRealtime());JSONObject receipt;
+-            try{receipt=selected.source.dispatch(selected.action,selected.modelRunId);}
++            try{recordNewHomeAdmission(selected);receipt=selected.source.dispatch(selected.action,selected.modelRunId);}
+             finally{retireDispatch();}
+             requireScope();requireReturned(selected,receipt);
+             returned=new JSONObject(receipt.toString());returnedAt=receipt.getLong("finished_elapsed_ms");
