@@ -1,0 +1,96 @@
+{
+  "binary": "/home/runner/work/_temp/hepta-external-mcp-target/debug/codex",
+  "default_full_qualification_executed": false,
+  "format_base": "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c",
+  "job": "exact-source",
+  "locks": {
+    "MODULE.bazel.lock": {
+      "bytes": 1750757,
+      "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+    },
+    "codex-rs/Cargo.lock": {
+      "bytes": 419848,
+      "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd"
+    }
+  },
+  "previous_mcp_failures_reclassified": false,
+  "production_base": "3c3f6e5d33ebc24fe9e3347aceacf2fe3a135707",
+  "request_blob": "d0cb94fae84633b278aa698155f36e2dd198f612",
+  "request_content_is_not_executed": true,
+  "run_attempt": "1",
+  "run_id": "52900804993",
+  "schema": "hepta.external-mcp-component-qualification.v1",
+  "scope": "external-parser-4-external-owner-4-complete-native-q24-18",
+  "source": {
+    "commit": "403ef008873aa0f728e5ba6f09f5d4c7a6066481",
+    "dirty": false,
+    "parents": [
+      "3c3f6e5d33ebc24fe9e3347aceacf2fe3a135707"
+    ],
+    "tree": "0386fc8fcef0e790f3a600db5624821a6f9ee01c"
+  },
+  "stages": [
+    {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "--lib",
+        "trajectory_external_mcp::tests::",
+        "--test-threads=1"
+      ],
+      "minimum_tests": 4,
+      "name": "01-external-parser"
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex"
+      ],
+      "minimum_tests": 0,
+      "name": "02-same-source-cli-build"
+    },
+    {
+      "command": [
+        "env",
+        "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/runner/work/_temp/hepta-external-mcp-target/debug/codex",
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "external_mcp_cell",
+        "--test-threads=1"
+      ],
+      "minimum_tests": 4,
+      "name": "03-external-owner"
+    },
+    {
+      "command": [
+        "env",
+        "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/runner/work/_temp/hepta-external-mcp-target/debug/codex",
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "native_q24_encoder",
+        "--test-threads=1"
+      ],
+      "minimum_tests": 18,
+      "name": "04-native-regression"
+    }
+  ],
+  "started_monotonic": 41.536524638,
+  "status": "initialized",
+  "total_seconds": 6600
+}

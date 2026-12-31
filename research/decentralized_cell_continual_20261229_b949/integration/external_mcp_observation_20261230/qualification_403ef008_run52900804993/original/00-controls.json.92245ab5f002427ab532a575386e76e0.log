@@ -1,0 +1,44 @@
+test_build_or_zero_test_receipts_cannot_admit_named_test_stages (test_hepta_external_mcp_ubuntu_qualification.ComponentAdmissionTests.test_build_or_zero_test_receipts_cannot_admit_named_test_stages) ... ok
+test_exact_named_cases_refuse_missing_duplicate_failed_or_unrelated_results (test_hepta_external_mcp_ubuntu_qualification.ComponentAdmissionTests.test_exact_named_cases_refuse_missing_duplicate_failed_or_unrelated_results) ... ok
+test_production_changes_cannot_enter_the_ci_only_source_delta (test_hepta_external_mcp_ubuntu_qualification.ComponentAdmissionTests.test_production_changes_cannot_enter_the_ci_only_source_delta) ... ok
+test_wrong_context_and_mismatched_source_are_refused (test_hepta_external_mcp_ubuntu_qualification.ComponentAdmissionTests.test_wrong_context_and_mismatched_source_are_refused) ... ok
+test_all_actual_admissions_precede_fix_fmt_and_no_later_test (test_hepta_external_mcp_ubuntu_qualification.ComponentOrchestrationTests.test_all_actual_admissions_precede_fix_fmt_and_no_later_test) ... {"stage": "01-external-parser", "command": ["just", "test", "--locked", "-p", "codex-hepta-neuron", "--lib", "trajectory_external_mcp::tests::", "--test-threads=1"], "remaining_seconds": 6599.996434259}
+{"stage": "02-same-source-cli-build", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.994867228}
+{"stage": "03-external-owner", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/tmp/tmpefampdun/target/debug/codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "external_mcp_cell", "--test-threads=1"], "remaining_seconds": 6599.993605245}
+{"stage": "04-native-regression", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/tmp/tmpefampdun/target/debug/codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "native_q24_encoder", "--test-threads=1"], "remaining_seconds": 6599.991547281}
+ok
+test_cli_changed_after_external_result_closes_it_and_blocks_native (test_hepta_external_mcp_ubuntu_qualification.ComponentOrchestrationTests.test_cli_changed_after_external_result_closes_it_and_blocks_native) ... {"stage": "01-external-parser", "command": ["just", "test", "--locked", "-p", "codex-hepta-neuron", "--lib", "trajectory_external_mcp::tests::", "--test-threads=1"], "remaining_seconds": 6599.996904064}
+{"stage": "02-same-source-cli-build", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.995302566}
+{"stage": "03-external-owner", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/tmp/tmpaz4hr4pk/target/debug/codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "external_mcp_cell", "--test-threads=1"], "remaining_seconds": 6599.9940747050005}
+ok
+test_equal_counts_with_wrong_names_do_not_enable_postprocess (test_hepta_external_mcp_ubuntu_qualification.ComponentOrchestrationTests.test_equal_counts_with_wrong_names_do_not_enable_postprocess) ... {"stage": "01-external-parser", "command": ["just", "test", "--locked", "-p", "codex-hepta-neuron", "--lib", "trajectory_external_mcp::tests::", "--test-threads=1"], "remaining_seconds": 6599.995878216}
+{"stage": "02-same-source-cli-build", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.994311852}
+{"stage": "03-external-owner", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/tmp/tmp8f9g12e9/target/debug/codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "external_mcp_cell", "--test-threads=1"], "remaining_seconds": 6599.993001525}
+{"stage": "04-native-regression", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/tmp/tmp8f9g12e9/target/debug/codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "native_q24_encoder", "--test-threads=1"], "remaining_seconds": 6599.99090305}
+ok
+test_expired_shared_budget_dispatches_neither_build_nor_tests (test_hepta_external_mcp_ubuntu_qualification.ComponentOrchestrationTests.test_expired_shared_budget_dispatches_neither_build_nor_tests) ... ok
+test_external_failure_does_not_skip_the_original_whole_native_target (test_hepta_external_mcp_ubuntu_qualification.ComponentOrchestrationTests.test_external_failure_does_not_skip_the_original_whole_native_target) ... {"stage": "01-external-parser", "command": ["just", "test", "--locked", "-p", "codex-hepta-neuron", "--lib", "trajectory_external_mcp::tests::", "--test-threads=1"], "remaining_seconds": 6599.997065035}
+{"stage": "02-same-source-cli-build", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.995659735}
+{"stage": "03-external-owner", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/tmp/tmprt3_ww_p/target/debug/codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "external_mcp_cell", "--test-threads=1"], "remaining_seconds": 6599.994392911}
+{"stage": "04-native-regression", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/tmp/tmprt3_ww_p/target/debug/codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "native_q24_encoder", "--test-threads=1"], "remaining_seconds": 6599.992696315}
+ok
+test_failed_or_replaced_cli_blocks_both_owner_targets (test_hepta_external_mcp_ubuntu_qualification.ComponentOrchestrationTests.test_failed_or_replaced_cli_blocks_both_owner_targets) ... {"stage": "01-external-parser", "command": ["just", "test", "--locked", "-p", "codex-hepta-neuron", "--lib", "trajectory_external_mcp::tests::", "--test-threads=1"], "remaining_seconds": 6599.996979487}
+{"stage": "02-same-source-cli-build", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.995411384}
+{"stage": "01-external-parser", "command": ["just", "test", "--locked", "-p", "codex-hepta-neuron", "--lib", "trajectory_external_mcp::tests::", "--test-threads=1"], "remaining_seconds": 6599.996992101}
+{"stage": "02-same-source-cli-build", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.995449134}
+ok
+test_legacy_native_failure_is_not_reclassified_by_new_component_success (test_hepta_external_mcp_ubuntu_qualification.ComponentOrchestrationTests.test_legacy_native_failure_is_not_reclassified_by_new_component_success) ... {"stage": "01-external-parser", "command": ["just", "test", "--locked", "-p", "codex-hepta-neuron", "--lib", "trajectory_external_mcp::tests::", "--test-threads=1"], "remaining_seconds": 6599.996877342}
+{"stage": "02-same-source-cli-build", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.994471974}
+{"stage": "03-external-owner", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/tmp/tmp6_1je38t/target/debug/codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "external_mcp_cell", "--test-threads=1"], "remaining_seconds": 6599.9932038160005}
+{"stage": "04-native-regression", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/tmp/tmp6_1je38t/target/debug/codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "native_q24_encoder", "--test-threads=1"], "remaining_seconds": 6599.991273275}
+ok
+test_parser_failure_keeps_independent_build_and_both_native_targets_but_blocks_fix (test_hepta_external_mcp_ubuntu_qualification.ComponentOrchestrationTests.test_parser_failure_keeps_independent_build_and_both_native_targets_but_blocks_fix) ... {"stage": "01-external-parser", "command": ["just", "test", "--locked", "-p", "codex-hepta-neuron", "--lib", "trajectory_external_mcp::tests::", "--test-threads=1"], "remaining_seconds": 6599.997015354}
+{"stage": "02-same-source-cli-build", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.995685641}
+{"stage": "03-external-owner", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/tmp/tmpkogadl00/target/debug/codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "external_mcp_cell", "--test-threads=1"], "remaining_seconds": 6599.994525063}
+{"stage": "04-native-regression", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/tmp/tmpkogadl00/target/debug/codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "native_q24_encoder", "--test-threads=1"], "remaining_seconds": 6599.992595401}
+ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.126s
+
+OK

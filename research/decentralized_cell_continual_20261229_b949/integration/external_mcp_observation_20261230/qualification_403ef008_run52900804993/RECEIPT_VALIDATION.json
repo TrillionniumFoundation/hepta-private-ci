@@ -1,0 +1,48 @@
+{
+  "source": "403ef008873aa0f728e5ba6f09f5d4c7a6066481",
+  "run_id": 52900804993,
+  "job_id": 163774846522,
+  "raw_log_checks": [
+    {
+      "receipt": "00-controls.json",
+      "log": "00-controls.json.92245ab5f002427ab532a575386e76e0.log",
+      "log_bytes": 8441,
+      "log_sha256": "10649727448ab06a76607612802d24b03a42748dc4a9385c360525074d154193",
+      "matched": true
+    },
+    {
+      "receipt": "01-external-parser.json",
+      "log": "01-external-parser.json.86d703b4acaa4017a30aaf18de8aead3.log",
+      "log_bytes": 13977,
+      "log_sha256": "593f3e23d8d1b2012fef805cf9b30ff3dc73d74dff25f85eeae74af02e0d289b",
+      "matched": true
+    },
+    {
+      "receipt": "02-same-source-cli-build.json",
+      "log": "02-same-source-cli-build.json.320a145e033b47e8af7730cebd453502.log",
+      "log_bytes": 107598,
+      "log_sha256": "cb53aba18b5aaa34255cd0665274f424b90c1fd20808490cff3d512037a6914b",
+      "matched": true
+    },
+    {
+      "receipt": "03-external-owner.json",
+      "log": "03-external-owner.json.2c2bad27a2f94a7f83fbd38f91ffa52c.log",
+      "log_bytes": 55706,
+      "log_sha256": "42ce59ed01bbaa8c3922d5f1216166982705276687049542efe2edf0024bde41",
+      "matched": true
+    },
+    {
+      "receipt": "04-native-regression.json",
+      "log": "04-native-regression.json.65f3bec668a7492ab05cca80227d98ae.log",
+      "log_bytes": 34905,
+      "log_sha256": "94ddeb3e488d3f2b3ce2ef2ec3875c4ca096415beff060ab260a8205dc05710b",
+      "matched": true
+    }
+  ],
+  "locks_unchanged": true,
+  "cli_metadata_unchanged": true,
+  "postprocess_patch_bytes": 0,
+  "rust_cases_executed": 0,
+  "python_controls_passed": 12,
+  "archive_read_note": "Initial local reader compared a CLI wrapper to its binary member and refused; corrected to the actual .binary plus .unchanged fields. No CI or evidence bytes were changed."
+}

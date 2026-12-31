@@ -1,0 +1,262 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: in config file .config/nextest.toml, ignoring unknown configuration keys:  profile.local.inherits
+    Updating git repository `https://github.com/openai-oss-forks/tungstenite-rs`
+From https://github.com/openai-oss-forks/tungstenite-rs
+ * [new ref]         4fffad30fe373adbdcffab9545e9e9bf4f2fc19f -> refs/commit/4fffad30fe373adbdcffab9545e9e9bf4f2fc19f
+    Updating git repository `https://github.com/openai-oss-forks/crossterm`
+From https://github.com/openai-oss-forks/crossterm
+ * [new ref]         45fecb9508105988f42fe6ff0441783ed3717f92 -> refs/commit/45fecb9508105988f42fe6ff0441783ed3717f92
+    Updating git repository `https://github.com/openai-oss-forks/tokio-tungstenite`
+From https://github.com/openai-oss-forks/tokio-tungstenite
+ * [new ref]         0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186 -> refs/commit/0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186
+    Updating crates.io index
+    Updating git repository `https://github.com/dzbarsky/rules_rust`
+From https://github.com/dzbarsky/rules_rust
+ * [new ref]             b56cbaa8465e74127f1ea216f813cd377295ad81 -> refs/commit/b56cbaa8465e74127f1ea216f813cd377295ad81
+    Updating git repository `https://github.com/helix-editor/nucleo.git`
+From https://github.com/helix-editor/nucleo
+ * [new ref]         4253de9faabb4e5c6d81d946a5e35a90f87347ee -> refs/commit/4253de9faabb4e5c6d81d946a5e35a90f87347ee
+warning: patch `imbl v6.1.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+ Downloading crates ...
+  Downloaded unicode-ident v1.0.22
+  Downloaded sha2 v0.10.9
+  Downloaded zmij v1.0.19
+  Downloaded version_check v0.9.5
+  Downloaded proc-macro2 v1.0.106
+  Downloaded digest v0.10.7
+  Downloaded serde_core v1.0.229
+  Downloaded quote v1.0.45
+  Downloaded generic-array v0.14.7
+  Downloaded pretty_assertions v1.4.1
+  Downloaded serde v1.0.229
+  Downloaded memchr v2.8.1
+  Downloaded yansi v1.0.1
+  Downloaded serde_derive v1.0.229
+  Downloaded diff v0.1.13
+  Downloaded typenum v1.20.0
+  Downloaded serde_json v1.0.157
+  Downloaded itoa v1.0.17
+  Downloaded crypto-common v0.1.7
+  Downloaded cpufeatures v0.2.17
+  Downloaded cfg-if v1.0.4
+  Downloaded block-buffer v0.10.4
+  Downloaded syn v3.0.3
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.0
+   Compiling generic-array v0.14.7
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.22
+   Compiling quote v1.0.45
+   Compiling serde_core v1.0.229
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling zmij v1.0.19
+   Compiling digest v0.10.7
+   Compiling syn v3.0.3
+   Compiling cpufeatures v0.2.17
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.157
+   Compiling cfg-if v1.0.4
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.229
+   Compiling itoa v1.0.17
+   Compiling memchr v2.8.1
+   Compiling codex-hepta-types v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/hepta-types)
+   Compiling yansi v1.0.1
+   Compiling diff v0.1.13
+   Compiling pretty_assertions v1.4.1
+   Compiling codex-hepta-infer-core v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/hepta-infer-core)
+   Compiling codex-hepta-neuron v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/hepta-neuron)
+error[E0277]: the trait bound `codex_hepta_types::Digest32: serde::Deserialize<'de>` is not satisfied
+    --> hepta-neuron/src/trajectory_external_mcp.rs:76:25
+     |
+  76 |     observation_digest: Digest32,
+     |                         ^^^^^^^^ the trait `Deserialize<'_>` is not implemented for `codex_hepta_types::Digest32`
+     |
+     = note: for local types consider adding `#[derive(serde::Deserialize)]` to your `codex_hepta_types::Digest32` type
+     = note: for types from other crates check whether the crate offers a `serde` feature flag
+     = help: the following other types implement trait `Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 168 others
+note: required by a bound in `next_element`
+    --> /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:1771:12
+     |
+1769 |     fn next_element<T>(&mut self) -> Result<Option<T>, Self::Error>
+     |        ------------ required by a bound in this associated function
+1770 |     where
+1771 |         T: Deserialize<'de>,
+     |            ^^^^^^^^^^^^^^^^ required by this bound in `SeqAccess::next_element`
+     = note: the full name for the type has been written to '/home/runner/work/_temp/hepta-external-mcp-target/debug/deps/codex_hepta_neuron-cfb8886330ab67b1.long-type-9038303407466090673.txt'
+     = note: consider using `--verbose` to print the full type name to the console
+
+error[E0277]: the trait bound `codex_hepta_types::Digest32: serde::Deserialize<'de>` is not satisfied
+    --> hepta-neuron/src/trajectory_external_mcp.rs:77:16
+     |
+  77 |     namespace: Digest32,
+     |                ^^^^^^^^ the trait `Deserialize<'_>` is not implemented for `codex_hepta_types::Digest32`
+     |
+     = note: for local types consider adding `#[derive(serde::Deserialize)]` to your `codex_hepta_types::Digest32` type
+     = note: for types from other crates check whether the crate offers a `serde` feature flag
+     = help: the following other types implement trait `Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 168 others
+note: required by a bound in `next_element`
+    --> /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:1771:12
+     |
+1769 |     fn next_element<T>(&mut self) -> Result<Option<T>, Self::Error>
+     |        ------------ required by a bound in this associated function
+1770 |     where
+1771 |         T: Deserialize<'de>,
+     |            ^^^^^^^^^^^^^^^^ required by this bound in `SeqAccess::next_element`
+     = note: the full name for the type has been written to '/home/runner/work/_temp/hepta-external-mcp-target/debug/deps/codex_hepta_neuron-cfb8886330ab67b1.long-type-9038303407466090673.txt'
+     = note: consider using `--verbose` to print the full type name to the console
+
+error[E0277]: the trait bound `codex_hepta_types::Digest32: serde::Deserialize<'de>` is not satisfied
+    --> hepta-neuron/src/trajectory_external_mcp.rs:76:25
+     |
+  76 |     observation_digest: Digest32,
+     |                         ^^^^^^^^ the trait `Deserialize<'_>` is not implemented for `codex_hepta_types::Digest32`
+     |
+     = note: for local types consider adding `#[derive(serde::Deserialize)]` to your `codex_hepta_types::Digest32` type
+     = note: for types from other crates check whether the crate offers a `serde` feature flag
+     = help: the following other types implement trait `Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 168 others
+note: required by a bound in `next_value`
+    --> /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:1916:12
+     |
+1914 |     fn next_value<V>(&mut self) -> Result<V, Self::Error>
+     |        ---------- required by a bound in this associated function
+1915 |     where
+1916 |         V: Deserialize<'de>,
+     |            ^^^^^^^^^^^^^^^^ required by this bound in `MapAccess::next_value`
+     = note: the full name for the type has been written to '/home/runner/work/_temp/hepta-external-mcp-target/debug/deps/codex_hepta_neuron-cfb8886330ab67b1.long-type-9038303407466090673.txt'
+     = note: consider using `--verbose` to print the full type name to the console
+
+error[E0277]: the trait bound `codex_hepta_types::Digest32: serde::Deserialize<'de>` is not satisfied
+    --> hepta-neuron/src/trajectory_external_mcp.rs:77:16
+     |
+  77 |     namespace: Digest32,
+     |                ^^^^^^^^ the trait `Deserialize<'_>` is not implemented for `codex_hepta_types::Digest32`
+     |
+     = note: for local types consider adding `#[derive(serde::Deserialize)]` to your `codex_hepta_types::Digest32` type
+     = note: for types from other crates check whether the crate offers a `serde` feature flag
+     = help: the following other types implement trait `Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 168 others
+note: required by a bound in `next_value`
+    --> /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:1916:12
+     |
+1914 |     fn next_value<V>(&mut self) -> Result<V, Self::Error>
+     |        ---------- required by a bound in this associated function
+1915 |     where
+1916 |         V: Deserialize<'de>,
+     |            ^^^^^^^^^^^^^^^^ required by this bound in `MapAccess::next_value`
+     = note: the full name for the type has been written to '/home/runner/work/_temp/hepta-external-mcp-target/debug/deps/codex_hepta_neuron-cfb8886330ab67b1.long-type-9038303407466090673.txt'
+     = note: consider using `--verbose` to print the full type name to the console
+
+error[E0277]: the trait bound `codex_hepta_types::Digest32: serde::Deserialize<'de>` is not satisfied
+  --> hepta-neuron/src/trajectory_external_mcp.rs:72:10
+   |
+72 | #[derive(Deserialize)]
+   |          ^^^^^^^^^^^ the trait `Deserialize<'_>` is not implemented for `codex_hepta_types::Digest32`
+   |
+   = note: for local types consider adding `#[derive(serde::Deserialize)]` to your `codex_hepta_types::Digest32` type
+   = note: for types from other crates check whether the crate offers a `serde` feature flag
+   = help: the following other types implement trait `Deserialize<'de>`:
+             &'a Path
+             &'a [u8]
+             &'a str
+             ()
+             (T,)
+             (T0, T1)
+             (T0, T1, T2)
+             (T0, T1, T2, T3)
+           and 168 others
+note: required by a bound in `anchored_head_campaign_payload::_::_serde::__private229::de::missing_field`
+  --> /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs:26:8
+   |
+24 | pub fn missing_field<'de, V, E>(field: &'static str) -> Result<V, E>
+   |        ------------- required by a bound in this function
+25 | where
+26 |     V: Deserialize<'de>,
+   |        ^^^^^^^^^^^^^^^^ required by this bound in `missing_field`
+   = note: the full name for the type has been written to '/home/runner/work/_temp/hepta-external-mcp-target/debug/deps/codex_hepta_neuron-cfb8886330ab67b1.long-type-9038303407466090673.txt'
+   = note: consider using `--verbose` to print the full type name to the console
+   = note: this error originates in the derive macro `Deserialize` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `codex_hepta_types::Digest32: serde::Serialize` is not satisfied
+    --> hepta-neuron/src/trajectory_external_mcp_tests.rs:37:20
+     |
+  37 |       let document = json!({
+     |  ____________________^
+  38 | |         "schema":"hepta.external.public-mcp-replay-document.v1",
+  39 | |         "observation_digest":Digest32::of_bytes(b"fixture-not-a-capture"),
+  40 | |         "namespace":source.namespace_digest,"owner":source.teacher_id.as_str(),
+...    |
+  45 | |         "public_lifecycle_json":lifecycle,"original_effect_receipt_json":receipt,
+  46 | |     });
+     | |      ^
+     | |      |
+     | |______the trait `Serialize` is not implemented for `codex_hepta_types::Digest32`
+     |        required by a bound introduced by this call
+     |
+     = note: for local types consider adding `#[derive(serde::Serialize)]` to your `codex_hepta_types::Digest32` type
+     = note: for types from other crates check whether the crate offers a `serde` feature flag
+     = help: the following other types implement trait `Serialize`:
+               &'a T
+               &'a mut T
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+               (T0, T1, T2, T3, T4)
+             and 151 others
+     = note: required for `&codex_hepta_types::Digest32` to implement `Serialize`
+note: required by a bound in `to_value`
+    --> /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.157/src/value/mod.rs:1024:8
+     |
+1022 | pub fn to_value<T>(value: T) -> Result<Value, Error>
+     |        -------- required by a bound in this function
+1023 | where
+1024 |     T: Serialize,
+     |        ^^^^^^^^^ required by this bound in `to_value`
+     = note: this error originates in the macro `$crate::json_internal` which comes from the expansion of the macro `json` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `codex-hepta-neuron` (lib test) due to 7 previous errors
+error: command `/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --message-format json-render-diagnostics --package codex-hepta-neuron --lib --locked` exited with code 101
+error: recipe `test` failed on line 89 with exit code 101
