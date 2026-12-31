@@ -1,0 +1,103 @@
+name: V8 cache cancellation probe
+
+on:
+  push:
+    branches: [audit/v8-cache-cancellation-probe-49ff01]
+    paths: [.github/workflows/hepta-v8-cache-cancellation-probe.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v8-cache-cancellation-probe-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    name: Seed cache after ${{ matrix.mode }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [failure, timeout]
+    steps:
+      - name: Restore exact-input cache
+        id: restore
+        uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ~/.cache/hepta-v8-cancellation-probe
+          key: hepta-v8-cache-probe-v1-${{ github.sha }}-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: hepta-v8-cache-probe-v1-${{ github.sha }}-${{ matrix.mode }}-
+      - name: Create current-run bytes then fail or reach the job timeout
+        id: seed
+        shell: bash
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          mkdir -p "${HOME}/.cache/hepta-v8-cancellation-probe"
+          printf '%s:%s:%s:%s\n' "${GITHUB_SHA}" "${GITHUB_RUN_ID}" "${GITHUB_RUN_ATTEMPT}" "${MODE}" > "${HOME}/.cache/hepta-v8-cancellation-probe/marker"
+          if [[ "${MODE}" == failure ]]; then
+            exit 23
+          fi
+          sleep 180
+      - name: Save with an explicit always condition
+        if: always() && steps.seed.outcome != 'skipped' && steps.restore.outputs.cache-primary-key != ''
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ~/.cache/hepta-v8-cancellation-probe
+          key: ${{ steps.restore.outputs.cache-primary-key }}
+
+  verify:
+    name: Restore newly saved ${{ matrix.mode }} bytes
+    needs: seed
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [failure, timeout]
+    steps:
+      - name: Restore only the same fixed input namespace
+        id: restore
+        uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ~/.cache/hepta-v8-cancellation-probe
+          key: hepta-v8-cache-probe-v1-${{ github.sha }}-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}-consumer
+          restore-keys: hepta-v8-cache-probe-v1-${{ github.sha }}-${{ matrix.mode }}-
+      - name: Verify current-run cache identity and bytes
+        shell: bash
+        env:
+          MODE: ${{ matrix.mode }}
+          MATCHED_KEY: ${{ steps.restore.outputs.cache-matched-key }}
+        run: |
+          set -euo pipefail
+          expected_key="hepta-v8-cache-probe-v1-${GITHUB_SHA}-${MODE}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          [[ "${MATCHED_KEY}" == "${expected_key}" ]]
+          printf '%s:%s:%s:%s\n' "${GITHUB_SHA}" "${GITHUB_RUN_ID}" "${GITHUB_RUN_ATTEMPT}" "${MODE}" > "${RUNNER_TEMP}/expected-marker"
+          cmp "${RUNNER_TEMP}/expected-marker" "${HOME}/.cache/hepta-v8-cancellation-probe/marker"
+
+  verify-invalidation:
+    name: Refuse a different fixed input namespace
+    needs: seed
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Restore a deliberately different identity
+        id: restore
+        uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ~/.cache/hepta-v8-cancellation-probe
+          key: hepta-v8-cache-probe-v1-different-${{ github.sha }}-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: hepta-v8-cache-probe-v1-different-${{ github.sha }}-failure-
+      - name: Verify no cross-input restoration
+        shell: bash
+        env:
+          MATCHED_KEY: ${{ steps.restore.outputs.cache-matched-key }}
+        run: |
+          set -euo pipefail
+          [[ -z "${MATCHED_KEY}" ]]
+          [[ ! -e "${HOME}/.cache/hepta-v8-cancellation-probe/marker" ]]
