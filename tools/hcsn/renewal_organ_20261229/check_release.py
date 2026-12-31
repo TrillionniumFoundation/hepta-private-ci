@@ -51,8 +51,13 @@ def check():
                 if link.startswith(("https://", "http://", "#")):
                     continue
                 dest = (path.parent / link.split("#")[0]).resolve()
-                require(dest.is_file() and (not dest.is_relative_to(HERE)
-                        or dest.relative_to(HERE).as_posix() in tracked), name + " -> " + link)
+                if dest.is_dir() and dest.is_relative_to(HERE):
+                    # GitHub directory links in frozen reports must resolve to tracked content.
+                    prefix = dest.relative_to(HERE).as_posix() + "/"
+                    require(any(p.startswith(prefix) for p in tracked), name + " -> " + link)
+                else:
+                    require(dest.is_file() and (not dest.is_relative_to(HERE)
+                            or dest.relative_to(HERE).as_posix() in tracked), name + " -> " + link)
                 links += 1
     a = records["coverage"]
     require(a["scanned_paths"] == 983 and a["scanned_blobs"] == 925 and
@@ -680,6 +685,30 @@ def check():
     seq = records["sequence"]["results"]["32"]
     require(seq["correct"]["child"] == 0 and seq["correct"]["oracle_vision"] == seq["total"] == 56,
             "long-chain failure")
+    # Differentiate invocation counts, closed-grammar accuracy and preservation.
+    sizes = {"01": "0.1B", "05": "0.5B", "1": "1B"}
+    grades = records["results/large/grades"]
+    for tag, size in sizes.items():
+        d = records["results/large/drift" + tag]
+        p = records["results/large/pilot" + tag]
+        l = records["results/large/lanes" + tag]
+        require(p["size"] == d["size"] == size and l["addresses"] == 512 and
+                p["package"]["sha256"] == sha("results/large/child_" + size + ".npz") and
+                l["logits"] == 8192 and l["restored"] and l["negative_control"] and
+                all(r["guarded_state_equal"] and r["guarded_drift_max"] == 0 and
+                    r["resume_guarded_state_equal"] and not r["resume_weights_only_state_equal"]
+                    and r["drift_nonzero"] > 0 for r in d["groups"]) and
+                sum(r["vectors"] for r in d["groups"]) == 881 and
+                grades[size]["reset"]["exact"] == 20910 and
+                grades[size]["continuous"]["exact"] == 128, "renewal " + size)
+    pizza=records["results/large/pizza_dense01"]
+    seal=records["results/large/pizza/pizza_test_seal"]
+    require(pizza["seal"] == sha("results/large/pizza/pizza_test_seal.json") and
+            pizza["package"]["sha256"] == sha("results/large/scope_0.1B.npz") and
+            pizza["reset"] == pizza["predictions"] == seal["arms"]["scope"]["outputs"] ==
+            seal["arms"]["hia"]["outputs"] and pizza["trajectories"] == 1357 and
+            pizza["events"] == 19422 and pizza["changed_scalars"] == 16384 and
+            pizza["scan_restored"] and pizza["parent_restored"], "semantic transfer")
     return dict(files=len(tracked), json=len(records), local_links=links,
                 parent_tensors_excluding_smoke=total, production_admission=False)
 
