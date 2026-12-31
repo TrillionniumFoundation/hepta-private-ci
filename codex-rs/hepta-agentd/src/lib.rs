@@ -24,6 +24,8 @@ pub use cell_head_adoption::PublishedCellHeadAdoptionOwnerV1;
 mod cell_head_campaign_publication;
 mod cell_head_publication;
 mod cell_head_observation_host;
+mod external_mcp_capture;
+mod external_mcp_replay;
 pub use cell_head_observation_host::CellHeadActionRowV1;
 pub use cell_head_observation_host::CellHeadObservationHostConfigV1;
 pub use cell_head_observation_host::CellHeadObservationHostErrorV1;
@@ -369,3 +371,6 @@ pub use shared_terminal_source_binding::DecisionReplayBindingV1;
 pub use shared_terminal_source_binding::SignedDecisionReplayBindingV1;
 pub use shared_terminal_source_binding::decision_replay_binding_payload_v1;
 pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
+
+pub use external_mcp_capture::{ExternalMcpCaptureAttemptV1, ExternalMcpCaptureErrorV1, ExternalMcpCaptureProfileV1, ExternalMcpPublicToolV1, ExternalObservedMcpTurnV1};
+pub use external_mcp_replay::{ExternalMcpReplayErrorV1, ExternalReplayMcpTurnV1, ExternalStoredMcpTurnV1};
