@@ -456,6 +456,15 @@ impl AgentdConfig {
         mut self,
         bootstrap: crate::PlasticityRuntimeBootstrapV1,
     ) -> Result<Self, AgentdError> {
+        if self
+            .shared_terminal_bootstrap
+            .as_ref()
+            .is_some_and(crate::SharedTerminalRuntimeBootstrapV1::has_parameter_plasticity)
+        {
+            return Err(AgentdError::Invalid(
+                "shared parameter owner and legacy plasticity owner are mutually exclusive".into(),
+            ));
+        }
         if self.plasticity_bootstrap.is_some() {
             return Err(AgentdError::Invalid(
                 "plasticity runtime bootstrap already configured".to_string(),
@@ -484,6 +493,11 @@ impl AgentdConfig {
             )
         })?;
         bootstrap.require_policy_host(host)?;
+        if bootstrap.has_parameter_plasticity() && self.plasticity_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "shared parameter owner and legacy plasticity owner are mutually exclusive".into(),
+            ));
+        }
         if self.shared_terminal_bootstrap.is_some() {
             return Err(AgentdError::Invalid(
                 "shared terminal runtime already configured".into(),

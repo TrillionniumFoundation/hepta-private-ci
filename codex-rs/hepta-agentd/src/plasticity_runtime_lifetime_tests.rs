@@ -1126,3 +1126,6 @@ mod admission_tests;
 
 #[path = "plasticity_admission_snapshot_tests.rs"]
 mod snapshot_tests;
+
+#[path = "plasticity_shared_parameter_tests.rs"]
+mod shared_parameter_tests;

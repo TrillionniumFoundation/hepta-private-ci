@@ -32,7 +32,7 @@ pub(crate) use owners::digest;
 
 // The unit suite retains its established assertion boundary. Shared setup
 // itself returns errors so the public integration can propagate every failure.
-pub(super) struct Signing(owners::Signing);
+pub(crate) struct Signing(owners::Signing);
 
 impl std::ops::Deref for Signing {
     type Target = owners::Signing;
@@ -66,7 +66,7 @@ pub(crate) fn id(value: &str) -> codex_hepta_types::StableId {
     owners::id(value).expect("fixture stable ID")
 }
 
-pub(super) fn decision(name: &str) -> codex_hepta_learning_ledger::ProductionDecisionV2 {
+pub(crate) fn decision(name: &str) -> codex_hepta_learning_ledger::ProductionDecisionV2 {
     owners::decision(name).expect("fixture Decision")
 }
 
@@ -105,6 +105,13 @@ pub(crate) struct Fixture {
 
 impl Fixture {
     pub async fn new(mode: WitnessMode) -> Self {
+        Self::with_bootstrap(mode, std::convert::identity).await
+    }
+
+    pub async fn with_bootstrap(
+        mode: WitnessMode,
+        configure: impl FnOnce(SharedTerminalRuntimeBootstrapV1) -> SharedTerminalRuntimeBootstrapV1,
+    ) -> Self {
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
@@ -193,6 +200,7 @@ impl Fixture {
             1,
         )
         .expect("native bootstrap");
+        let bootstrap = configure(bootstrap);
         let mut config = config
             .with_intuition_policy_host(Arc::clone(&host))
             .expect("attach product host")
