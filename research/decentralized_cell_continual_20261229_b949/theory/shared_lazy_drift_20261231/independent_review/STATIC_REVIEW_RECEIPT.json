@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.shared-lazy-drift-independent-static-review.v1",
+  "original_commit": "1538dc7e0b6803ad4bd08aa0a734757418e1e0cb",
+  "corrected_commit": "d8af6cd6a54a2d3adba4502d6d04472da8135aae",
+  "original_files": [
+    {
+      "path": "research_shared_lazy_drift.rs",
+      "git_blob": "866158016de8ea23961f8205bacd2f65b6ce6f0c",
+      "bytes": 8357,
+      "sha256": "df4fa55cdd2f7aaa81fb6865c2eaf097ef7c61cd233f108c18ab4056088e7f3b"
+    },
+    {
+      "path": "lazy_drift_reference.py",
+      "git_blob": "fa9703cec8cd51e39a5c87bb4de37b371d32d2b6",
+      "bytes": 4844,
+      "sha256": "9e00d9cb58575d53c6b940f1e017a5a683bf007f5ff24a106f2375a35a9871fe"
+    },
+    {
+      "path": "research_shared_lazy_drift_tests.rs",
+      "git_blob": "8a2540361048206fe313eebcb7a796c94d67c4c6",
+      "bytes": 14217,
+      "sha256": "f35e5365cc11fe0fc573ee764c294e75933e2e615821067f68b746317e64b37a"
+    },
+    {
+      "path": "test_lazy_drift_reference.py",
+      "git_blob": "e805d8e7289391f98426610ea51327774d8a781b",
+      "bytes": 11894,
+      "sha256": "f375ae504d6c5fb67071d389596bf02d6bff97cfe5db77719a256c1e8bd07d86"
+    },
+    {
+      "path": "PROOF_AND_SCOPE_ZH.md",
+      "git_blob": "bf4d41b4f60fc678d19e1d95517c3ba90535a191",
+      "bytes": 11995,
+      "sha256": "374f237f49be536abf2cbce27bbdff4ad441b630dd9dbd3db6b9c454f192f1a3"
+    }
+  ],
+  "corrected_python_files": [
+    {
+      "path": "lazy_drift_reference.py",
+      "git_blob": "8c36d81f20838e975402935221966ac7ee08b855",
+      "bytes": 4943,
+      "sha256": "aac97762a4e894e65e1436270ed2fcb665300dbdd81e34e5f408b7459178ed7f"
+    },
+    {
+      "path": "test_lazy_drift_reference.py",
+      "git_blob": "7cbd60d52aea2859aa9020521062d700bee3574f",
+      "bytes": 12674,
+      "sha256": "55f191d02ee4bf2feb15a108e5337be337bdb398b23fc1b2732278a44e028440"
+    }
+  ],
+  "full_source_read": true,
+  "full_two_python_file_diff_read": true,
+  "source_modified": false,
+  "python_controls_executed": 0,
+  "rust_executed": false,
+  "model_calls": 0,
+  "finding": {
+    "kind": "nested Bucket bool/float value-equality bypass",
+    "original_entry_lines": [
+      102,
+      127
+    ],
+    "provider_acknowledged": true,
+    "source_correction_confirmed": true,
+    "executed_regression_claimed": false,
+    "new_negative_cases": 20,
+    "top_level_controls_remain": 12
+  },
+  "other_definite_findings": [],
+  "scope": "Valid integer domain; complete caller-owned history and genuine shared all-row TV bound remain external premises."
+}

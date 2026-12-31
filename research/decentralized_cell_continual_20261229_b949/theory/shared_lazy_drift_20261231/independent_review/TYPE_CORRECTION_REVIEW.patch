@@ -1,0 +1,67 @@
+--- 1538/lazy_drift_reference.py
++++ d8af/lazy_drift_reference.py
+@@ -69,17 +69,21 @@
+     return numerator // denominator + (numerator % denominator != 0)
+ 
+ 
+-def _clock(clock):
+-    _require(type(clock) is Clock and type(clock.bucket) is Bucket, "InvalidBucket")
+-    bucket = clock.bucket
++def _bucket(bucket):
++    _require(type(bucket) is Bucket, "InvalidBucket")
+     for identity in (bucket.clock_id, bucket.epoch, bucket.bucket_id):
+         _uint(identity, MAX_U64, "InvalidBucket")
+     _uint(bucket.outcomes, MAX_OUTCOMES, "InvalidBucket")
+     _require(bucket.outcomes > 0, "InvalidBucket")
+     _uint(bucket.radius_bits, MAX_RADIUS_BITS, "InvalidBucket")
++    return 1 << bucket.radius_bits
++
++
++def _clock(clock):
++    _require(type(clock) is Clock, "InvalidClock")
++    q = _bucket(clock.bucket)
+     _uint(clock.tick, MAX_U64, "InvalidClock")
+     _uint(clock.cumulative, MAX_U64, "InvalidClock")
+-    q = 1 << bucket.radius_bits
+     _require(_ceil(clock.cumulative, q) <= clock.tick, "InvalidClock")
+     return q
+ 
+@@ -99,6 +103,7 @@
+ def view(clock, row):
+     q = _clock(clock)
+     _require(type(row) is Row, "InvalidRow")
++    _bucket(row.bucket)
+     _require(row.bucket == clock.bucket, "Binding")
+     _uint(row.row_id, MAX_U64, "InvalidRow")
+     _uint(row.samples, MAX_SAMPLES, "InvalidRow")
+@@ -122,6 +127,7 @@
+     q = _clock(clock)
+     _require(type(edit) is Edit, "Binding")
+     _uint(edit.drift_numerator, q, "InvalidDrift")
++    _bucket(edit.bucket)
+     _uint(edit.expected_tick, MAX_U64, "Binding")
+     _uint(edit.expected_cumulative, MAX_U64, "Binding")
+     _require(edit.bucket == clock.bucket and edit.expected_tick == clock.tick
+
+--- 1538/test_lazy_drift_reference.py
++++ d8af/test_lazy_drift_reference.py
+@@ -93,6 +93,18 @@
+         self.rejected("InvalidDrift", lambda: advance(clock, edit_for(clock, 9)))
+         self.rejected("InvalidBucket", lambda: advance(
+             Clock(replace(BUCKET, outcomes=0), 0, 0), edit_for(clock, 0)))
++        fields = ("clock_id", "epoch", "bucket_id", "outcomes", "radius_bits")
++        for good_bucket, convert in ((BUCKET, float), (Bucket(1, 1, 1, 1, 1), bool)):
++            current = new_clock(good_bucket)
++            row = new_row(current, 7)
++            request = edit_for(current, 0)
++            for field in fields:
++                bad_bucket = replace(good_bucket, **{field: convert(getattr(good_bucket, field))})
++                self.assertEqual(bad_bucket, good_bucket)
++                self.rejected("InvalidBucket", lambda bad_bucket=bad_bucket: view(
++                    current, replace(row, bucket=bad_bucket)))
++                self.rejected("InvalidBucket", lambda bad_bucket=bad_bucket: advance(
++                    current, replace(request, bucket=bad_bucket)))
+ 
+     def test_07_reject_bucket_expected_clock_and_sample_binding(self):
+         clock = new_clock(BUCKET)
+

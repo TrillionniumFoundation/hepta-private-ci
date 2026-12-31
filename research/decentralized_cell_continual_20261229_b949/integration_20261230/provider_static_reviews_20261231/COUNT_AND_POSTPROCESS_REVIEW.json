@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.provider-independent-static-reviews.v1",
+  "executions": {
+    "rust_tests": 0,
+    "cli_builds": 0,
+    "python_controls": 0,
+    "scientific_forwards": 0
+  },
+  "finite_count": {
+    "source": "4a5424643b5e002ef8f731ffdec821910bcea628",
+    "base": "cfd765bee95f5beff7a4985ab5b9d11f890d0e39",
+    "core_equal_after_exact_doc_removal": true,
+    "test_bodies_equal_after_declared_only_changes": true,
+    "kind": "text-only no Rust compilation or test",
+    "rust_executions": 0,
+    "libpatch": "@@ -28,6 +28,7 @@ mod moment_ndu_enclosure;\n mod owner_terminal;\n mod progress_tail_ndu;\n mod progress_tail_table_ndu;\n+mod research_count_confidence;\n mod research_moment_graph;\n mod research_moment_history_types;\n mod stochastic_finite_ndu;\n@@ -134,6 +135,11 @@ pub use reference::admit_operator_regularity;\n pub use reference::build_sensor_core;\n pub use reference::evaluate_bellman_reference;\n pub use reference::validate_applicability_certificate;\n+pub use research_count_confidence::ResearchCountConfidenceErrorV1;\n+pub use research_count_confidence::ResearchCountConfidenceKindV1;\n+pub use research_count_confidence::ResearchCountConfidenceV1;\n+pub use research_count_confidence::research_count_confidence_v1;\n+pub use research_count_confidence::research_failure_allocation_v1;\n pub use research_moment_graph::solve_research_moment_history_controlled_v1;\n pub use research_moment_history_types::ResearchMomentActionBindingV1;\n pub use research_moment_history_types::ResearchMomentFirstActionV1;",
+    "conclusion": "No static blocking defect found within the declared module/export/text equivalence scope; compilation and the new merged 16-case qualification remain separate.",
+    "source_blobs": [
+      "a5be1020c4de09030efa27d00adf5085671cc78e",
+      "0314c018cec836e9a67a35d733af259dfcbd0238",
+      "9fd62277fc925a038784c13a2f50beb25c1bbf89",
+      "8edc47c38dc91ebc959dd7caf2f82121c845b74a",
+      "764638669b9d7922f4f69142d02fdeb374b659a4"
+    ],
+    "planned_test_functions": 6,
+    "planned_function_calls": 22
+  },
+  "postprocess": {
+    "source": "69ddd819ccbd4f0f8bcb8967890d4347741835aa",
+    "tree": "d83958948751bc1d3e8ec2dee8c8f0631503f7ae",
+    "read_paths": [
+      {
+        "path": "scripts/hepta_agentd_postprocess_ubuntu.py",
+        "blob": "a31167569abe4879613b8e0e2ab45b77233ddb12"
+      },
+      {
+        "path": ".github/workflows/hepta-agentd-postprocess-ubuntu.yml",
+        "blob": "9d651511857fbf25b3cf2206703f848b89e80811"
+      },
+      {
+        "path": "scripts/hepta_ci_exec.py",
+        "blob": "c9434b3a4afb31f80e323d543936386a2fa738de"
+      },
+      {
+        "path": "scripts/hepta_cell_ubuntu_qualification.py",
+        "blob": "b381dec2c2dc57ca1ba8085709172495ee9673dd"
+      },
+      {
+        "path": "scripts/test_hepta_nextest_count_noun.py",
+        "blob": "896850e326288409bd5145ffb4de06fcb1337019"
+      },
+      {
+        "path": "scripts/test_hepta_agentd_postprocess_ubuntu.py",
+        "blob": "e9d5abab48597693addd7d055ae8ec1cc3317c41"
+      }
+    ],
+    "conclusion": "No definite blocking defect found in the reviewed controller, workflow and called admission/postprocess helpers.",
+    "checked": [
+      "controller parent and exact five added paths",
+      "separate original production commit, tree, parent, clean state and six pins",
+      "all forty archived inputs are verified before posthoc log admission",
+      "same-source original CLI receipt and twenty-seven exact named original cases remain bound",
+      "original workflow failure preserved",
+      "postprocess helper uses state.source=19c, not controller TESTED_SHA",
+      "scoped fix succeeds before fmt; both draw from one initialized 110-minute budget",
+      "patch, derivative file identities, unchanged locks and untracked-file rejection",
+      "no new Rust tests or CLI build command and no tests after postprocess"
+    ],
+    "not_claimed": [
+      "independent byte reread of all forty original evidence files in this review",
+      "execution of the ten Python controls",
+      "native or format success",
+      "zero Rust compilation; just fix may compile Clippy targets"
+    ]
+  },
+  "limits": "These are static read reviews of the exact pinned candidates. They do not transfer prior native qualification to a new source or activate any job."
+}
