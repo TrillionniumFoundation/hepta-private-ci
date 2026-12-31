@@ -29,6 +29,12 @@ fn parent_after_children(parent: &RetainedObject) -> Result<(), SqliteRecoveryEr
     for file in [&parent.descriptor, &named] {
         let current = FileSnapshot::validated(file, ObjectKind::PrivateDirectory)?;
         if !parent.snapshot.same_directory_identity(&current) {
+            #[cfg(test)]
+            eprintln!(
+                "Windows SQLite bootstrap rejection at {}:{}",
+                file!(),
+                line!()
+            );
             return Err(SqliteRecoveryError::Indeterminate);
         }
     }
@@ -46,6 +52,12 @@ fn validate_named_file(
     if FileSnapshot::validated(file, ObjectKind::PrivateFile)?
         != FileSnapshot::validated(&named, ObjectKind::PrivateFile)?
     {
+        #[cfg(test)]
+        eprintln!(
+            "Windows SQLite bootstrap rejection at {}:{}",
+            file!(),
+            line!()
+        );
         return Err(SqliteRecoveryError::Indeterminate);
     }
     parent_after_children(parent)
@@ -89,6 +101,12 @@ impl SqliteConfig {
             if FileSnapshot::validated(directory, ObjectKind::PrivateDirectory)? != *snapshot
                 || retained.snapshot != *snapshot
             {
+                #[cfg(test)]
+                eprintln!(
+                    "Windows SQLite bootstrap rejection at {}:{}",
+                    file!(),
+                    line!()
+                );
                 return Err(SqliteRecoveryError::Indeterminate);
             }
         }
@@ -113,6 +131,12 @@ impl SqliteConfig {
             .lock()
             .map_err(|_| SqliteRecoveryError::Indeterminate)?;
         if path.parent() != Some(self.home()) {
+            #[cfg(test)]
+            eprintln!(
+                "Windows SQLite bootstrap rejection at {}:{}",
+                file!(),
+                line!()
+            );
             return Err(SqliteRecoveryError::Indeterminate);
         }
         let parent = RetainedObject::bind_parent(self.home())?;
@@ -121,6 +145,12 @@ impl SqliteConfig {
             Ok(file) => {
                 let opened = FileSnapshot::validated(&file, ObjectKind::PrivateFile)?;
                 if opened.length != 0 {
+                    #[cfg(test)]
+                    eprintln!(
+                        "Windows SQLite bootstrap rejection at {}:{}",
+                        file!(),
+                        line!()
+                    );
                     return Err(SqliteRecoveryError::Indeterminate);
                 }
                 validate_named_file(&parent, path, &file)?;
@@ -153,6 +183,12 @@ impl SqliteConfig {
     /// path fallback, authority transition or ignored error is permitted here.
     pub fn sync_private_recovery_file(&self, path: &Path) -> Result<(), SqliteRecoveryError> {
         if path.parent() != Some(self.home()) {
+            #[cfg(test)]
+            eprintln!(
+                "Windows SQLite bootstrap rejection at {}:{}",
+                file!(),
+                line!()
+            );
             return Err(SqliteRecoveryError::Indeterminate);
         }
         let parent = RetainedObject::bind_parent(self.home())?;
@@ -179,6 +215,12 @@ pub(super) fn write_private(path: &Path, bytes: &[u8]) -> Result<(), SqliteRecov
     file.sync_all().map_err(super::indeterminate)?;
     validate_named_file(&parent, path, &file)?;
     if FileSnapshot::validated(&file, ObjectKind::PrivateFile)?.length != bytes.len() as u64 {
+        #[cfg(test)]
+        eprintln!(
+            "Windows SQLite bootstrap rejection at {}:{}",
+            file!(),
+            line!()
+        );
         return Err(SqliteRecoveryError::Indeterminate);
     }
     parent_after_children(&parent)
@@ -189,6 +231,12 @@ pub(super) fn sync_directory(path: &Path) -> Result<(), SqliteRecoveryError> {
     let writable =
         handles::open_parent(path, handles::ParentAccess::Flush).map_err(super::indeterminate)?;
     if FileSnapshot::validated(&writable, ObjectKind::PrivateDirectory)? != parent.snapshot {
+        #[cfg(test)]
+        eprintln!(
+            "Windows SQLite bootstrap rejection at {}:{}",
+            file!(),
+            line!()
+        );
         return Err(SqliteRecoveryError::Indeterminate);
     }
     writable.sync_all().map_err(super::indeterminate)?;

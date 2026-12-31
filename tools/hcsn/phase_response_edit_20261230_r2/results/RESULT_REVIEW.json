@@ -1,0 +1,212 @@
+{
+  "schema": "hepta.hcsn.phase-response-author-arithmetic-review.v1",
+  "execution_id": "c008a602-7b5e-4c80-b16f-36ffecb7fd3c",
+  "reviewer_role": "source author arithmetic readback",
+  "result_commit": "b6dd9d021e197ae854444497afbe08d024fb12f7",
+  "result_execution_id": "95ecf8c5-f4a5-4593-8bf8-56722be9e3c8",
+  "new_ode_integrations": 0,
+  "reviewer_sha256": "cc7827616320040b9ad064cc5d6d30564b9dd04f2046e7f9951a0a977b458a43",
+  "input_sha256": {
+    "RESULTS.json": "b0eecdc45cb7cc93282ac001368bea4d642fc073403eaed74d7d822bff7c1bf0",
+    "CLOUD_WRAPPER.json": "7cccc98bba0f37c90271ed560bd8fe7c4651e25d2bcce0f1d891e6831e678548",
+    "LOWER_RESULTS.json": "21fd0615ef51a1b2683ad62fe512faa4ff1f8217d3fe6cf53ebf90052ec3b6bc",
+    "UPPER_RESULTS.json": "038cbe7c5f18425376196d9196778e7ef8b4263e82674bf258bbc1a50a332c57"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "checks": {
+    "declared_success_and_fixed_source": true,
+    "sixteen_source_files_match_frozen_bytes": true,
+    "wrapper_runtime_sources_match": true,
+    "prerequisite_raw_bytes_match": true,
+    "prerequisites_are_distinct_complete_executions": true,
+    "baseline_agrees_with_both_prior_qualifications": true,
+    "target_row_reproduced_from_prior_full_periodic_jacobian": true,
+    "all_candidate_arithmetic_and_gates": true,
+    "unprotected_control_arithmetic": true,
+    "unprotected_tradeoff_retained": true,
+    "halving_arithmetic": true,
+    "integration_accounting": true
+  },
+  "acceptance": true,
+  "target_row_reconstruction_max_abs": 0.0,
+  "candidate_arithmetic": [
+    {
+      "increment": 0.0005,
+      "scaled_change_norm": 0.005316729039649253,
+      "gram_solution_relative_difference": 1.937119363427786e-15,
+      "projection_max_abs_difference": 4.336808689942018e-19,
+      "recorded_svd_relative_difference": 3.01648944220717e-16,
+      "linear_constraint_max_abs": 8.673617379884035e-19,
+      "eta_reconstruction_max_abs": 2.114627917215728e-15,
+      "stored_phase_change_max_abs_difference": 0.0,
+      "target_residual": -1.7497076880974675e-06,
+      "target_residual_difference": 0.0,
+      "relative_target_error": 0.003499415376194935,
+      "lower_phase_max_abs_change": 4.1600056732704616e-13,
+      "upper_phase_changes": [
+        [
+          0.0004982502923119025,
+          5.038689408897422e-05
+        ],
+        [
+          2.43020376828728e-05,
+          0.00015032028670646652
+        ],
+        [
+          -0.0005678416585509216,
+          -5.7230860152173574e-05
+        ],
+        [
+          1.7446142417894273e-05,
+          -0.00017166614970005878
+        ]
+      ],
+      "period_change": 6.608047442568932e-13,
+      "same_baseline_seed": true,
+      "checks": {
+        "minimum_norm_linear_solution": true,
+        "parameters_and_seed": true,
+        "phase_and_residual_arithmetic": true,
+        "predeclared_nonlinear_target_and_protection": true,
+        "root_and_continuation": true
+      }
+    },
+    {
+      "increment": 0.00025,
+      "scaled_change_norm": 0.0026583645198246264,
+      "gram_solution_relative_difference": 1.937119363427786e-15,
+      "projection_max_abs_difference": 2.168404344971009e-19,
+      "recorded_svd_relative_difference": 3.01648944220717e-16,
+      "linear_constraint_max_abs": 4.336808689942018e-19,
+      "eta_reconstruction_max_abs": 1.057313958607864e-15,
+      "stored_phase_change_max_abs_difference": 0.0,
+      "target_residual": -4.3811265203175763e-07,
+      "target_residual_difference": 0.0,
+      "relative_target_error": 0.0017524506081270305,
+      "lower_phase_max_abs_change": 4.07410216674009e-13,
+      "upper_phase_changes": [
+        [
+          0.00024956188734796825,
+          2.5234524301698258e-05
+        ],
+        [
+          1.2146902616180788e-05,
+          7.52783603594695e-05
+        ],
+        [
+          -0.0002844154037798391,
+          -2.8671748680432832e-05
+        ],
+        [
+          8.722229159933287e-06,
+          -8.599779433535182e-05
+        ]
+      ],
+      "period_change": -1.3713474800169934e-12,
+      "same_baseline_seed": true,
+      "checks": {
+        "minimum_norm_linear_solution": true,
+        "parameters_and_seed": true,
+        "phase_and_residual_arithmetic": true,
+        "predeclared_nonlinear_target_and_protection": true,
+        "root_and_continuation": true
+      }
+    },
+    {
+      "increment": 0.000125,
+      "scaled_change_norm": 0.0013291822599123132,
+      "gram_solution_relative_difference": 1.937119363427786e-15,
+      "projection_max_abs_difference": 1.0842021724855044e-19,
+      "recorded_svd_relative_difference": 3.01648944220717e-16,
+      "linear_constraint_max_abs": 2.168404344971009e-19,
+      "eta_reconstruction_max_abs": 5.28656979303932e-16,
+      "stored_phase_change_max_abs_difference": 0.0,
+      "target_residual": -1.09662846581207e-07,
+      "target_residual_difference": 0.0,
+      "relative_target_error": 0.000877302772649656,
+      "lower_phase_max_abs_change": 1.6216888942821583e-13,
+      "upper_phase_changes": [
+        [
+          0.0001248903371534188,
+          1.2627540012995556e-05
+        ],
+        [
+          6.072431169835274e-06,
+          3.7668790870221125e-05
+        ],
+        [
+          -0.00014233162485062512,
+          -1.4349988102296471e-05
+        ],
+        [
+          4.360881899628105e-06,
+          -4.3040180347182766e-05
+        ]
+      ],
+      "period_change": -1.5276668818842154e-12,
+      "same_baseline_seed": true,
+      "checks": {
+        "minimum_norm_linear_solution": true,
+        "parameters_and_seed": true,
+        "phase_and_residual_arithmetic": true,
+        "predeclared_nonlinear_target_and_protection": true,
+        "root_and_continuation": true
+      }
+    }
+  ],
+  "negative_control_arithmetic": {
+    "projection_difference": 1.0842021724855044e-19,
+    "scaled_change_norm": 0.0014800234727298765,
+    "lower_parameter_change_norm": 0.0014215234878505213,
+    "target_residual": 9.711568029484481e-07,
+    "lower_phase_max_abs_change": 0.002104617082186455,
+    "period_change": -0.001921082909436933,
+    "all_phase_state_changes": [
+      [
+        -0.002104617082186455,
+        -0.0003074640236326101,
+        0.0005009711568029485,
+        6.29068782423449e-05
+      ],
+      [
+        -0.0003171503176327972,
+        -0.0007899932717971292,
+        5.153658918896631e-05,
+        0.00016842059191942566
+      ],
+      [
+        0.0017114920006003342,
+        9.600281792445861e-05,
+        -0.0005715788279522932,
+        -5.8608632844901407e-05
+      ],
+      [
+        2.75966055562904e-12,
+        0.0004110641552849542,
+        4.906413650172456e-05,
+        -0.0001534037012297304
+      ]
+    ]
+  },
+  "halving_error_ratios": [
+    0.25039191118153936,
+    0.25030741767589454
+  ],
+  "cost": {
+    "integrations": 28,
+    "rhs_calls": 19027,
+    "point_flows": 41,
+    "scientific_seconds": 45.099049793000006,
+    "wrapper_seconds": 59.456018460000024
+  },
+  "qualifications": [
+    "This reuses stored floating-point trajectories; it does not independently solve the ODE or prove its numerical error.",
+    "Protected lower parameters imply local structural preservation only on the theorem's admitted periodic branch.",
+    "Upper phase changes outside the target are recorded, not constrained.",
+    "Three independent increments share one baseline; they are not three successive training steps.",
+    "The editor uses analytic derivatives and periodic Newton solves; it is neither derivative-free nor semantic knowledge writing."
+  ]
+}

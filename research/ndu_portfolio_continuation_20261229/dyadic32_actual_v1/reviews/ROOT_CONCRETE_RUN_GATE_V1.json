@@ -1,0 +1,330 @@
+{
+  "schema": "hepta.dyadic32.root-concrete-run-review.v1",
+  "status": "SOURCE_RUN_ACCEPTED_CURRENT_ROUTE_REQUIRED",
+  "reviewer": "root",
+  "packet": {
+    "git_blob": "242c5a66127073ad3afa498008ba27226642ffdf",
+    "bytes": 743106,
+    "sha256": "c6ffe212f2e50519cb2497aff540a717608717f404109c84a58462b8f7abfd6d"
+  },
+  "run": {
+    "bytes": 28644,
+    "sha256": "8a79b9bf13372ba80481560a0dfd5473c83b6bd2f99b2cf672dfee709828e56f"
+  },
+  "public_source": {
+    "bytes": 224280,
+    "sha256": "ea1bc4594e3a3f2353b0d0b71fccf11687943da94c89160f3e9217c75346fd6c"
+  },
+  "scientific_freeze_sha256": "f74e7bb770dad9449aa268675b3bc66315d01eb820b5369344542a745846b46d",
+  "manual_checks": [
+    {
+      "id": "T01",
+      "topic": "Frozen source identity",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "88 unique packet members, 67 scientific originals, 14 transport/support files, six prerequisites and the concrete RUN match their full UTF8 byte identities. All259 independent metadata checks pass."
+    },
+    {
+      "id": "T02",
+      "topic": "Scientific source remains fixed",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "The original63 payload identities and original freeze are unchanged. No original freezer or scientific module was invoked by this review."
+    },
+    {
+      "id": "T03",
+      "topic": "Public capsule identity",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "The224280-byte public source is exactly the reviewed template with the three pinned substitutions. Its decoded743106-byte packet is exact, complete, within1MiB, with no zlib tail or extra data."
+    },
+    {
+      "id": "T04",
+      "topic": "Create-only materialization",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "Public entry uses a fresh work directory, bounded relative ASCII paths, unique members and O_EXCL/O_NOFOLLOW regular-file IO. Existing work is a stop condition, not a replay."
+    },
+    {
+      "id": "T05",
+      "topic": "First materialization error",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "Read/write/close failures preserve the first exception. The entry never reconstructs absent scientific results."
+    },
+    {
+      "id": "T06",
+      "topic": "Interpreter binding",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "The public entry, driver and child require the pinned8014048-byte Python3.12 binary. Mismatch stops before scientific entry; no replacement interpreter installation is permitted by this RUN."
+    },
+    {
+      "id": "T07",
+      "topic": "Resource domain",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "Linux, CPU0 availability, one CPU affinity,512MiB per-process AS and isolated/no-bytecode Python are checked. The driver allows32MiB FSIZE only for fixed archives; the scientific child lowers it to2MiB."
+    },
+    {
+      "id": "T08",
+      "topic": "Time nesting",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "Earliest public-start clock binds the285-second driver budget. Materialization is checked within10s; scientific launch within15s; supervisor deadline230s plus cleanup must fit240s; provider timeout300s."
+    },
+    {
+      "id": "T09",
+      "topic": "No aggregate-memory assertion",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "Per-process AS and CPU affinity are not presented as aggregate cgroup memory or whole-host cost. Those fields remain false/null unless separately observed."
+    },
+    {
+      "id": "T10",
+      "topic": "Scientific command",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "Child argv exactly matches the reviewed qualify_dyadic entry and its four real CLI flags. The builder cross-checks actual add_argument AST rather than borrowing Uniformization flags."
+    },
+    {
+      "id": "T11",
+      "topic": "Single execution boundary",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "The stable request allows at most one scientific tree across routes and zero automatic retries. Attempted and confirmed-created process states remain distinct."
+    },
+    {
+      "id": "T12",
+      "topic": "Complete process cleanup",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "The exact reviewed10622-byte supervisor uses a dedicated subreaper and waitpid ECHILD; inherited source is unchanged. Timeout, descendants, error or nonzero exit cannot pass."
+    },
+    {
+      "id": "T13",
+      "topic": "Read after quiescence",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "Scientific result reads, identity checks and archives occur only after complete-tree quiescence. A procfs absence or missing service unit is not substituted for ECHILD."
+    },
+    {
+      "id": "T14",
+      "topic": "Preflight and postflight source",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "Driver rechecks scientific, transport and prerequisite identities after the tree exits. A source mutation prevents successful acceptance."
+    },
+    {
+      "id": "T15",
+      "topic": "Primary failure retention",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "Driver and IO retain the first exception plus later diagnostic/cleanup errors. Failure reporting and archive attempts do not upgrade a failed scientific execution."
+    },
+    {
+      "id": "T16",
+      "topic": "Independent result checker",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "General's separate full300-line result_checks review reports20 manual and82 metadata passes, with a stated boundary against self-review of the old quantizer mathematics."
+    },
+    {
+      "id": "T17",
+      "topic": "Fixed science outputs",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "The normal104 names and allowed108 names are exact; each has its frozen cap. Their cap sum35192814 bytes is below the40MiB scientific envelope."
+    },
+    {
+      "id": "T18",
+      "topic": "Scientific call ordering",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "The frozen plan retains24 candidate calls,8 backend validate and8 Work.finish calls, zero directional calls,74 preseal originals,17 postseal originals and66 events. This review makes no actual-call claim."
+    },
+    {
+      "id": "T19",
+      "topic": "Outer evidence names",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "Normal107 pre-receipt files become109 after RUN_RECEIPT and ARTIFACT_MANIFEST. Actual limits128 files/48MiB remain separate from scientific108 files/40MiB."
+    },
+    {
+      "id": "T20",
+      "topic": "Manifest self accounting",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "The checker and manifest writer include their own encoded lengths while leaving self-hash null. Full external readback must supply the final complete identity."
+    },
+    {
+      "id": "T21",
+      "topic": "Archive preservation",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "Two ZIP_STORED files copy complete quiescent original bytes, recheck each member before writing, and verify the source inventory afterward. Partial/error outputs are not deleted to create a pass."
+    },
+    {
+      "id": "T22",
+      "topic": "Archive bound",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "At most256 ASCII member names of at most240 bytes and at most2MiB each fit two31MiB conservative body groups, each under32MiB. Empty second group is a legitimate empty ZIP."
+    },
+    {
+      "id": "T23",
+      "topic": "Complete capacity",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "Static actual payload plus reserved packet/public source is1942196 bytes<2MiB. The101.125MiB worker upper bound fits104MiB; artifacts plus16MiB platform-log reserve fit68MiB collect."
+    },
+    {
+      "id": "T24",
+      "topic": "Inclusive delivery",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "Delivery uses bounded create-only IO, fixed-point length accounting and exact readback. Actual final platform logs and full archives remain required; reservations are not observations."
+    },
+    {
+      "id": "T25",
+      "topic": "Final exit overrides early records",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "All passed_before_final_exit fields remain provisional. The terminal clock after stdout flush and authoritative nonzero/unknown exit override earlier successful-looking JSON."
+    },
+    {
+      "id": "T26",
+      "topic": "Historical facts remain historical",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "Previously ready Colab state, old Python observation and Uniformization success do not prove current provider admission or new Dyadic success. Old UNKNOWN requests are untouched."
+    },
+    {
+      "id": "T27",
+      "topic": "Current provider gate",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "This approval permits the exact stable-request plan and a single execute only after the current installed contract, provider evaluate/plan and resource/artifact limits are confirmed by Runtime."
+    },
+    {
+      "id": "T28",
+      "topic": "Scientific scope",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "conclusion": "DENY_ALL, unproved q-floor, unavailable natural calibration/count-law/native integration and unknown physical cost remain unchanged. These fixed synthetic qualification cases do not establish the foundation-model objective."
+    }
+  ],
+  "manual_pass_count": 28,
+  "metadata": {
+    "checks": 259,
+    "passed": true,
+    "identity": {
+      "bytes": 43432,
+      "sha256": "8b3bdd878220fda142deb55eb030ab6f4900583067ee35aef516da0c24b67cd4",
+      "lines": 1489
+    },
+    "public_capsule": {
+      "only_ast_and_text_metadata": true,
+      "public_bytes": 224280,
+      "public_exact_template_expansion": true,
+      "public_sha256": "ea1bc4594e3a3f2353b0d0b71fccf11687943da94c89160f3e9217c75346fd6c",
+      "schema": "hepta.dyadic32.root-public-capsule-check.v1",
+      "science_calls": 0,
+      "template_pinned": true,
+      "template_sha256": "67806c935d062314824afe7fc29cd22e22211599e7f257cefab194d563fb9e12"
+    }
+  },
+  "independent_result_checker": {
+    "git_blob": "b6ccf40b636b3dedd0d46f158d004f33a522e2eb",
+    "bytes": 11046,
+    "sha256": "4f8e5b21ad80415e89d3a87656e2ccdd94324f0d7153c5ad9e8a04afd6268f17",
+    "manual_passes": 20,
+    "metadata_passes": 82
+  },
+  "read_scope": {
+    "root_full_transport": [
+      {
+        "path": "transport/AUTHORIZATION_BASIS_V1.json",
+        "bytes": 1176,
+        "sha256": "4b52f031f8d5cb4bb5b813faa9b3c4ad029f47d21f40b60f6568ebe732ee7f47",
+        "lines": 24
+      },
+      {
+        "path": "transport/BUILD_BUNDLE.py",
+        "bytes": 16644,
+        "sha256": "dd7777666024e2d85167da4f94295049106f15fd6d00db7d1a60399136c3d702",
+        "lines": 292
+      },
+      {
+        "path": "transport/CAPACITY_V1_ZH.md",
+        "bytes": 2627,
+        "sha256": "bc5b6c87f33cd81f702d144379718d53ff04c05c8962ca69378f99b3910edb88",
+        "lines": 26
+      },
+      {
+        "path": "transport/PARENT_SOURCE_IDENTITIES_V1.json",
+        "bytes": 2811,
+        "sha256": "e5f2fdc911e93a56c76e9f10ee246bd16d410a763c15f7dc9fe2744f63ef990a",
+        "lines": 93
+      },
+      {
+        "path": "transport/PUBLIC_ENTRY.py.in",
+        "bytes": 4705,
+        "sha256": "67806c935d062314824afe7fc29cd22e22211599e7f257cefab194d563fb9e12",
+        "lines": 121
+      },
+      {
+        "path": "transport/RUN_TASK.py",
+        "bytes": 272,
+        "sha256": "d78124a4b21431f4cdd9bb5b5a4bdbbcb488b78ae5f0615cc789145a1e075871",
+        "lines": 10
+      },
+      {
+        "path": "transport/TRANSPORT_PROTOCOL_V1_ZH.md",
+        "bytes": 5372,
+        "sha256": "6d71325493ac1179bd3c95003485fbb6009c3f01bb316e7519b85d5e014ad8e1",
+        "lines": 42
+      },
+      {
+        "path": "transport/actions_io.py",
+        "bytes": 5507,
+        "sha256": "dbaebb5834206060d7292651383afab717a4300dc4de736b7f8bd86e8bfcbdab",
+        "lines": 163
+      },
+      {
+        "path": "transport/archive_io.py",
+        "bytes": 7544,
+        "sha256": "a32d302957715854f86d83d0b4947cb5a10b2e6e474dc34438c2fbaa0387d538",
+        "lines": 164
+      },
+      {
+        "path": "transport/completion_supervisor.py",
+        "bytes": 10622,
+        "sha256": "acb21fda4d9f7b9c8bc6ab4ef8d1224dc808c6b61f2ebb364002a450e9841048",
+        "lines": 272
+      },
+      {
+        "path": "transport/science_child.py",
+        "bytes": 1314,
+        "sha256": "b34885ff8f3ffab25c1a2b2e0836a270a3ce965845a2c9514ca60386a47208c9",
+        "lines": 32
+      },
+      {
+        "path": "transport/transport_binding.py",
+        "bytes": 9072,
+        "sha256": "eceee7c41c82a0982df5c369fee3412729bf5220e1abecf5a1ebd826c19efa28",
+        "lines": 181
+      },
+      {
+        "path": "transport/transport_driver.py",
+        "bytes": 10113,
+        "sha256": "ef6a2b62ad0abe8fd3ed3a28ec23a27bde725230e88df44481886c591335a45c",
+        "lines": 196
+      }
+    ],
+    "root_concrete_run": "All JSON fields inspected through full frozen identity and independent metadata checks; scientific internals inherit prior separately recorded review.",
+    "peer_full_checker": "General independently read the full300-line new result checker and necessary original writer/caller fields."
+  },
+  "authorization": {
+    "request_id": "ndu-dyadic32-ca8ebade3ce1-v1",
+    "maximum_scientific_executions_all_routes": 1,
+    "automatic_retries": 0,
+    "provider_preference": "HeptaRuntime Colab, current advertised public profile",
+    "allow_plan": true,
+    "allow_execute_only_if_current_route_and_plan_admitted": true,
+    "require_same_source_run_and_stable_request": true,
+    "allow_same_request_collect": true,
+    "no_old_unknown_replay": true,
+    "source_publication_normal_fast_forward_allowed": true
+  },
+  "required_before_execution": [
+    "Current installed shim/bootstrap/provider contract identity and current evaluate/plan acceptance.",
+    "Pinned Python and CPU/resource checks must pass inside the same run; mismatch is terminal for this attempt.",
+    "No second scientific execution if submission, process creation or terminal state becomes unknown."
+  ],
+  "required_for_actual_acceptance": [
+    "Authoritative final provider exit; complete science-tree ECHILD; full original artifacts and both ZIP member CRC/SHA/byte readback.",
+    "Actual scientific outputs and fixed calls checked against original protocol; complete source-before/source-after identities.",
+    "Actual worker/collect/platform-log sizes with preserved failures and no hidden retries."
+  ],
+  "execution_in_this_review": {
+    "python_ast_metadata_only": true,
+    "scientific_calls": 0,
+    "provider_calls": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "git_ref_updates": 0
+  }
+}

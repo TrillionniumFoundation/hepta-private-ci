@@ -669,6 +669,114 @@ def retained_temporal_reference_paths(paths: set[str]) -> set[str]:
     return paths & retained
 
 
+def retained_ndu_research_reference_paths(paths: set[str]) -> set[str]:
+    """Preserve fourteen historical inputs after validating their complete freezes."""
+    root = Path("research/ndu_portfolio_continuation_20261229")
+    old_names = {
+        "basis/runtime/research_count_confidence_tests.rs",
+        "basis/runtime/research_time_uniform_confidence.rs",
+        "basis/runtime/research_time_uniform_confidence_tests.rs",
+        "source/research_drift_ledger.rs",
+        "source/research_drift_ledger_tests.rs",
+    }
+    freezes = (
+        (
+            "controlled_drift_ledger_v1",
+            "hepta.controlled-drift-ledger.source-freeze.v1",
+            "6f50987dab9f754eae9a131b68be80a1e97d8c25c67d300b3e607c6d7a0b4103",
+            24,
+            old_names,
+        ),
+        (
+            "restart_family_source_v1",
+            "hepta.restart-family.source-freeze.v1",
+            "55bbd720448140232b9bc08fe86046bd1229ccf84cdc5be2c0783756ebdd485d",
+            29,
+            {"basis/old_ledger/" + name for name in old_names}
+            | {
+                "source/research_restart_family.rs",
+                "source/research_restart_family_ops.rs",
+                "source/research_restart_family_tests.rs",
+                "source/research_restart_family_boundaries_tests.rs",
+            },
+        ),
+    )
+    retained = set()
+    for directory, schema, digest, count, names in freezes:
+        directory = root / directory
+        selected = paths & {(directory / name).as_posix() for name in names}
+        if not selected:
+            continue
+        manifest = REPO_ROOT / directory / "SOURCE_FREEZE_V1.json"
+        try:
+            raw = manifest.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != digest:
+                raise ValueError(f"retained NDU research manifest changed: {manifest}")
+            document = json.loads(raw)
+            if (
+                document.get("schema") != schema
+                or document.get("payload_count") != count
+                or len(document.get("files", ())) != count
+            ):
+                raise ValueError("invalid retained NDU research freeze")
+            rows = {row["path"]: row for row in document["files"]}
+            if len(rows) != count or not names <= rows.keys():
+                raise ValueError("incomplete retained NDU research inventory")
+            # Validate every original payload, including unselected dependencies
+            # and review inputs. Rebinding the manifest cannot authorize drift.
+            for relative, row in rows.items():
+                original = Path(relative)
+                source = REPO_ROOT / directory / original
+                if (
+                    original.is_absolute()
+                    or ".." in original.parts
+                    or source.is_symlink()
+                    or any(
+                        parent.is_symlink()
+                        for parent in source.parents
+                        if parent.is_relative_to(REPO_ROOT)
+                    )
+                    or not source.resolve().is_relative_to(REPO_ROOT.resolve())
+                ):
+                    raise ValueError(f"retained NDU research symlink/path: {source}")
+                before = source.stat()
+                if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+                    raise ValueError(f"retained NDU research file kind: {source}")
+                data = source.read_bytes()
+                after = source.stat()
+                fields = (
+                    "st_dev",
+                    "st_ino",
+                    "st_mode",
+                    "st_nlink",
+                    "st_size",
+                    "st_mtime_ns",
+                    "st_ctime_ns",
+                )
+                if any(
+                    getattr(before, field) != getattr(after, field) for field in fields
+                ):
+                    raise ValueError(
+                        f"retained NDU research changed while read: {source}"
+                    )
+                blob = hashlib.sha1(
+                    b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+                ).hexdigest()
+                if (
+                    type(row.get("bytes")) is not int
+                    or len(data) != row["bytes"]
+                    or hashlib.sha256(data).hexdigest() != row.get("sha256")
+                    or ("git_blob" in row and blob != row["git_blob"])
+                ):
+                    raise ValueError(f"retained NDU research drift: {source}")
+            retained.update(selected)
+        except (OSError, json.JSONDecodeError) as error:
+            raise ValueError(
+                f"cannot read retained NDU research: {manifest}"
+            ) from error
+    return retained
+
+
 def rust_configuration_scope(paths: list[str]) -> list[str]:
     """Expand changed Rust configuration to its subtree, never unrelated crates.
 
@@ -704,6 +812,7 @@ def rust_configuration_scope(paths: list[str]) -> list[str]:
         - retained_rust_reference_paths(selected)
         - retained_intuition_rust_reference_paths(selected)
         - retained_temporal_reference_paths(selected)
+        - retained_ndu_research_reference_paths(selected)
     )
 
 

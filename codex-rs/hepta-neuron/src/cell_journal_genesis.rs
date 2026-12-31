@@ -29,7 +29,9 @@ pub(super) fn header<K: CellKernelV1>(
 }
 
 impl JournalGenesis<TemporalTraceConfigV2> {
-    fn validated(genesis: &CellTemporalSplitGenesisV1) -> Result<Self, CellExecutionError> {
+    pub(super) fn validated(
+        genesis: &CellTemporalSplitGenesisV1,
+    ) -> Result<Self, CellExecutionError> {
         let decoded = genesis.validate()?;
         let genesis_digest = genesis.identity();
         let header = header(&genesis.targets, genesis_digest)?;
@@ -115,74 +117,10 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {
         check_journal_limits(&targets, max_records)?;
-        if !(2..=crate::MAX_CELL_SPLIT_CHILDREN_V1).contains(&targets.len())
-            || max_records < 1 + 3 * targets.len()
-        {
-            return Err(CellExecutionError::CapacityExceeded);
-        }
-        let expected_header = header(&targets, identity)?;
         let mut file =
             LockedFile::acquire(file).map_err(|_| CellExecutionError::OwnerUnavailable)?;
-        let length = file
-            .metadata()
-            .map_err(|_| CellExecutionError::OwnerUnavailable)?
-            .len();
-        if length > MAX_JOURNAL_BYTES {
-            return Err(CellExecutionError::JournalCorrupt);
-        }
-        let incomplete = || -> Result<CellExecutionError, CellExecutionError> {
-            Ok(
-                if witness
-                    .current()
-                    .map_err(|_| CellExecutionError::OwnerUnavailable)?
-                    .is_some()
-                {
-                    CellExecutionError::AcknowledgedHistoryMissing
-                } else {
-                    CellExecutionError::CommitUncertain
-                },
-            )
-        };
-        if length < (HEADER_BYTES + 32 + 4) as u64 {
-            return Err(incomplete()?);
-        }
-        file.rewind()
-            .map_err(|_| CellExecutionError::OwnerUnavailable)?;
-        let mut observed_header = vec![0; expected_header.len()];
-        file.read_exact(&mut observed_header)
-            .map_err(|_| CellExecutionError::OwnerUnavailable)?;
-        if observed_header != expected_header {
-            return Err(CellExecutionError::JournalCorrupt);
-        }
-        let mut size = [0; 4];
-        file.read_exact(&mut size)
-            .map_err(|_| CellExecutionError::OwnerUnavailable)?;
-        let size = u32::from_be_bytes(size) as usize;
-        if !(1..=MAX_FRAME_BYTES).contains(&size) {
-            return Err(CellExecutionError::JournalCorrupt);
-        }
-        if length < (expected_header.len() + size + 36) as u64 {
-            return Err(incomplete()?);
-        }
-        let mut payload = vec![0; size];
-        file.read_exact(&mut payload)
-            .map_err(|_| CellExecutionError::OwnerUnavailable)?;
-        let mut retained_anchor = [0; 32];
-        file.read_exact(&mut retained_anchor)
-            .map_err(|_| CellExecutionError::OwnerUnavailable)?;
-        if Digest32::of_bytes(&payload) != identity
-            || next_anchor(&expected_header, None, &payload)?
-                .checkpoint_digest
-                .as_array()
-                != &retained_anchor
-        {
-            return Err(CellExecutionError::JournalCorrupt);
-        }
-        let genesis = CellTemporalSplitGenesisV1 {
-            source,
-            targets,
-            payload,
-        };
+        let genesis =
+            read_retained_genesis(&mut file, &witness, source, targets, identity, max_records)?;
         let bootstrap = JournalGenesis::validated(&genesis)?;
         Self::open_with_bootstrap(
             JournalFile::Locked(file),
@@ -210,4 +148,83 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
             .map(|g| g.receipt.clone())
             .ok_or(CellExecutionError::OperationConflict)
     }
+}
+
+/// Decode only the retained first frame. The caller holds its original shared
+/// or exclusive lock; this routine never creates, repairs or acknowledges bytes.
+pub(super) fn read_retained_genesis<W: AnchorWitnessStore>(
+    file: &mut File,
+    witness: &W,
+    source: CellJournalPartitionV1<TemporalTraceConfigV2>,
+    targets: Vec<CellJournalPartitionV1<TemporalTraceConfigV2>>,
+    identity: Digest32,
+    max_records: usize,
+) -> Result<CellTemporalSplitGenesisV1, CellExecutionError> {
+    check_journal_limits(&targets, max_records)?;
+    if !(2..=crate::MAX_CELL_SPLIT_CHILDREN_V1).contains(&targets.len())
+        || max_records < 1 + 3 * targets.len()
+    {
+        return Err(CellExecutionError::CapacityExceeded);
+    }
+    let expected_header = header(&targets, identity)?;
+    let length = file
+        .metadata()
+        .map_err(|_| CellExecutionError::OwnerUnavailable)?
+        .len();
+    if length > MAX_JOURNAL_BYTES {
+        return Err(CellExecutionError::JournalCorrupt);
+    }
+    let incomplete = || -> Result<CellExecutionError, CellExecutionError> {
+        Ok(
+            if witness
+                .current()
+                .map_err(|_| CellExecutionError::OwnerUnavailable)?
+                .is_some()
+            {
+                CellExecutionError::AcknowledgedHistoryMissing
+            } else {
+                CellExecutionError::CommitUncertain
+            },
+        )
+    };
+    if length < (HEADER_BYTES + 32 + 4) as u64 {
+        return Err(incomplete()?);
+    }
+    file.rewind()
+        .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+    let mut observed_header = vec![0; expected_header.len()];
+    file.read_exact(&mut observed_header)
+        .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+    if observed_header != expected_header {
+        return Err(CellExecutionError::JournalCorrupt);
+    }
+    let mut size = [0; 4];
+    file.read_exact(&mut size)
+        .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+    let size = u32::from_be_bytes(size) as usize;
+    if !(1..=MAX_FRAME_BYTES).contains(&size) {
+        return Err(CellExecutionError::JournalCorrupt);
+    }
+    if length < (expected_header.len() + size + 36) as u64 {
+        return Err(incomplete()?);
+    }
+    let mut payload = vec![0; size];
+    file.read_exact(&mut payload)
+        .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+    let mut retained_anchor = [0; 32];
+    file.read_exact(&mut retained_anchor)
+        .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+    if Digest32::of_bytes(&payload) != identity
+        || next_anchor(&expected_header, None, &payload)?
+            .checkpoint_digest
+            .as_array()
+            != &retained_anchor
+    {
+        return Err(CellExecutionError::JournalCorrupt);
+    }
+    Ok(CellTemporalSplitGenesisV1 {
+        source,
+        targets,
+        payload,
+    })
 }

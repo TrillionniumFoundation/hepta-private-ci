@@ -1,0 +1,345 @@
+{
+  "schema": "hepta.restart-family.qualification-plan.v1",
+  "status": "FROZEN_SOURCE_ONLY_NO_EXECUTION",
+  "package": "codex-hepta-bellman-operator",
+  "desired_test_name_prefix": "research_restart_family::tests::",
+  "case_count": 14,
+  "cases": [
+    {
+      "id": "R01",
+      "test_name": "research_restart_family::tests::initialization_reserves_and_opens_half_budget",
+      "planned_public_entries": {
+        "new": 1,
+        "advance": 0,
+        "restart": 0,
+        "radius": 0
+      },
+      "planned_public_outcomes": {
+        "returned": 1,
+        "rejected": 0
+      },
+      "planned_failure_allocation_calls": 1,
+      "planned_time_uniform_calls": 0,
+      "planned_statistic_search_steps": 0,
+      "planned_restart_allocation_calls": 2,
+      "planned_restart_allocation_rejections": 0,
+      "direct_private_allocation_calls": 0
+    },
+    {
+      "id": "R02",
+      "test_name": "research_restart_family::tests::advance_updates_unvisited_rows_and_unknown_drift",
+      "planned_public_entries": {
+        "new": 1,
+        "advance": 3,
+        "restart": 0,
+        "radius": 0
+      },
+      "planned_public_outcomes": {
+        "returned": 4,
+        "rejected": 0
+      },
+      "planned_failure_allocation_calls": 1,
+      "planned_time_uniform_calls": 0,
+      "planned_statistic_search_steps": 0,
+      "planned_restart_allocation_calls": 2,
+      "planned_restart_allocation_rejections": 0,
+      "direct_private_allocation_calls": 0
+    },
+    {
+      "id": "R03",
+      "test_name": "research_restart_family::tests::restart_retains_old_sample_and_rejects_its_replay",
+      "planned_public_entries": {
+        "new": 1,
+        "advance": 3,
+        "restart": 1,
+        "radius": 0
+      },
+      "planned_public_outcomes": {
+        "returned": 4,
+        "rejected": 1
+      },
+      "planned_failure_allocation_calls": 1,
+      "planned_time_uniform_calls": 0,
+      "planned_statistic_search_steps": 0,
+      "planned_restart_allocation_calls": 3,
+      "planned_restart_allocation_rejections": 0,
+      "direct_private_allocation_calls": 0
+    },
+    {
+      "id": "R04",
+      "test_name": "research_restart_family::tests::batch_failure_is_atomic_before_any_debit",
+      "planned_public_entries": {
+        "new": 1,
+        "advance": 1,
+        "restart": 2,
+        "radius": 0
+      },
+      "planned_public_outcomes": {
+        "returned": 3,
+        "rejected": 1
+      },
+      "planned_failure_allocation_calls": 1,
+      "planned_time_uniform_calls": 0,
+      "planned_statistic_search_steps": 0,
+      "planned_restart_allocation_calls": 5,
+      "planned_restart_allocation_rejections": 0,
+      "direct_private_allocation_calls": 0
+    },
+    {
+      "id": "R05",
+      "test_name": "research_restart_family::tests::finite_restart_budget_exhaustion_preserves_history",
+      "planned_public_entries": {
+        "new": 1,
+        "advance": 2,
+        "restart": 2,
+        "radius": 0
+      },
+      "planned_public_outcomes": {
+        "returned": 4,
+        "rejected": 1
+      },
+      "planned_failure_allocation_calls": 1,
+      "planned_time_uniform_calls": 0,
+      "planned_statistic_search_steps": 0,
+      "planned_restart_allocation_calls": 3,
+      "planned_restart_allocation_rejections": 1,
+      "direct_private_allocation_calls": 0
+    },
+    {
+      "id": "R06",
+      "test_name": "research_restart_family::tests::fixed_archive_capacity_keeps_all_old_epochs",
+      "planned_public_entries": {
+        "new": 1,
+        "advance": 3,
+        "restart": 3,
+        "radius": 0
+      },
+      "planned_public_outcomes": {
+        "returned": 6,
+        "rejected": 1
+      },
+      "planned_failure_allocation_calls": 1,
+      "planned_time_uniform_calls": 0,
+      "planned_statistic_search_steps": 0,
+      "planned_restart_allocation_calls": 192,
+      "planned_restart_allocation_rejections": 0,
+      "direct_private_allocation_calls": 0
+    },
+    {
+      "id": "R07",
+      "test_name": "research_restart_family::tests::composed_radius_uses_epoch_budget_and_exact_ceilings",
+      "planned_public_entries": {
+        "new": 2,
+        "advance": 0,
+        "restart": 0,
+        "radius": 3
+      },
+      "planned_public_outcomes": {
+        "returned": 5,
+        "rejected": 0
+      },
+      "planned_failure_allocation_calls": 2,
+      "planned_time_uniform_calls": 3,
+      "planned_statistic_search_steps": 17,
+      "planned_restart_allocation_calls": 4,
+      "planned_restart_allocation_rejections": 0,
+      "direct_private_allocation_calls": 0
+    },
+    {
+      "id": "R08",
+      "test_name": "research_restart_family::tests::boundaries::creation_rejects_invalid_reserves_before_sampling",
+      "planned_public_entries": {
+        "new": 10,
+        "advance": 0,
+        "restart": 0,
+        "radius": 0
+      },
+      "planned_public_outcomes": {
+        "returned": 0,
+        "rejected": 10
+      },
+      "planned_failure_allocation_calls": 4,
+      "planned_time_uniform_calls": 0,
+      "planned_statistic_search_steps": 0,
+      "planned_restart_allocation_calls": 1,
+      "planned_restart_allocation_rejections": 1,
+      "direct_private_allocation_calls": 0
+    },
+    {
+      "id": "R09",
+      "test_name": "research_restart_family::tests::boundaries::restart_requires_current_epoch_strict_time_and_order",
+      "planned_public_entries": {
+        "new": 1,
+        "advance": 1,
+        "restart": 8,
+        "radius": 0
+      },
+      "planned_public_outcomes": {
+        "returned": 3,
+        "rejected": 7
+      },
+      "planned_failure_allocation_calls": 1,
+      "planned_time_uniform_calls": 0,
+      "planned_statistic_search_steps": 0,
+      "planned_restart_allocation_calls": 5,
+      "planned_restart_allocation_rejections": 0,
+      "direct_private_allocation_calls": 0
+    },
+    {
+      "id": "R10",
+      "test_name": "research_restart_family::tests::boundaries::every_scope_component_and_version_is_checked",
+      "planned_public_entries": {
+        "new": 1,
+        "advance": 6,
+        "restart": 6,
+        "radius": 6
+      },
+      "planned_public_outcomes": {
+        "returned": 1,
+        "rejected": 18
+      },
+      "planned_failure_allocation_calls": 1,
+      "planned_time_uniform_calls": 0,
+      "planned_statistic_search_steps": 0,
+      "planned_restart_allocation_calls": 2,
+      "planned_restart_allocation_rejections": 0,
+      "direct_private_allocation_calls": 0
+    },
+    {
+      "id": "R11",
+      "test_name": "research_restart_family::tests::boundaries::visit_and_full_drift_coverage_are_admitted_atomically",
+      "planned_public_entries": {
+        "new": 1,
+        "advance": 9,
+        "restart": 0,
+        "radius": 0
+      },
+      "planned_public_outcomes": {
+        "returned": 1,
+        "rejected": 9
+      },
+      "planned_failure_allocation_calls": 1,
+      "planned_time_uniform_calls": 0,
+      "planned_statistic_search_steps": 0,
+      "planned_restart_allocation_calls": 2,
+      "planned_restart_allocation_rejections": 0,
+      "direct_private_allocation_calls": 0
+    },
+    {
+      "id": "R12",
+      "test_name": "research_restart_family::tests::boundaries::revision_clock_and_sample_caps_do_not_wrap",
+      "planned_public_entries": {
+        "new": 3,
+        "advance": 4,
+        "restart": 1,
+        "radius": 0
+      },
+      "planned_public_outcomes": {
+        "returned": 4,
+        "rejected": 4
+      },
+      "planned_failure_allocation_calls": 3,
+      "planned_time_uniform_calls": 0,
+      "planned_statistic_search_steps": 0,
+      "planned_restart_allocation_calls": 6,
+      "planned_restart_allocation_rejections": 0,
+      "direct_private_allocation_calls": 0
+    },
+    {
+      "id": "R13",
+      "test_name": "research_restart_family::tests::boundaries::zero_samples_singletons_and_comparison_validation",
+      "planned_public_entries": {
+        "new": 1,
+        "advance": 0,
+        "restart": 0,
+        "radius": 6
+      },
+      "planned_public_outcomes": {
+        "returned": 3,
+        "rejected": 4
+      },
+      "planned_failure_allocation_calls": 1,
+      "planned_time_uniform_calls": 2,
+      "planned_statistic_search_steps": 0,
+      "planned_restart_allocation_calls": 2,
+      "planned_restart_allocation_rejections": 0,
+      "direct_private_allocation_calls": 0
+    },
+    {
+      "id": "R14",
+      "test_name": "research_restart_family::tests::boundaries::schedule_checks_add_mul_and_exponent_limits",
+      "planned_public_entries": {
+        "new": 0,
+        "advance": 0,
+        "restart": 0,
+        "radius": 0
+      },
+      "planned_public_outcomes": {
+        "returned": 0,
+        "rejected": 0
+      },
+      "planned_failure_allocation_calls": 0,
+      "planned_time_uniform_calls": 0,
+      "planned_statistic_search_steps": 0,
+      "planned_restart_allocation_calls": 10,
+      "planned_restart_allocation_rejections": 6,
+      "direct_private_allocation_calls": 10
+    }
+  ],
+  "totals": {
+    "public_calls": 95,
+    "public_new": 25,
+    "public_advance": 32,
+    "public_restart": 23,
+    "public_radius": 15,
+    "public_returned": 39,
+    "public_rejected": 56,
+    "direct_private_allocation_calls": 10,
+    "restart_allocation_calls_including_direct": 239,
+    "restart_allocation_returned": 231,
+    "restart_allocation_rejected": 8,
+    "failure_allocation_calls": 19,
+    "failure_allocation_true": 16,
+    "failure_allocation_false": 1,
+    "failure_allocation_errors": 2,
+    "time_uniform_calls": 5,
+    "time_uniform_statistical": 3,
+    "time_uniform_no_samples": 1,
+    "time_uniform_singleton": 1,
+    "time_uniform_saturated": 0,
+    "statistic_search_steps": 17,
+    "old_fixed_n_radius_calls": 0,
+    "old_ledger_entry_calls": 0
+  },
+  "source_function_step_bounds": {
+    "per_public_attempt": 262144,
+    "per_direct_private_allocation_attempt": 64,
+    "batch_total_upper_bound": 24904320,
+    "unit": "Declared scalar source arithmetic/read/write/branch steps; no measured host or native cost; test/compile/framework costs excluded."
+  },
+  "actual": {
+    "public_calls": 0,
+    "private_allocation_calls": 0,
+    "rust_compile": 0,
+    "rust_tests": 0,
+    "formatter": 0,
+    "models": 0,
+    "providers": 0,
+    "git_ref_changes": 0,
+    "physical_cost": null
+  },
+  "execution_gate": "Independent source acceptance, actual installed integration/format revision and a separate frozen RUN with complete original receipts remain required.",
+  "unselected_existing_tests": [
+    "research_count_confidence::tests (six)",
+    "research_time_uniform_confidence::tests (eight)",
+    "research_drift_ledger::tests (twelve)"
+  ],
+  "limits": {
+    "rows": 64,
+    "outcomes": 16,
+    "samples": 1000000000,
+    "archive_records": 128,
+    "grid_bits": 20
+  },
+  "failure_rule": "Retain all original compile/test/terminal/collection failures; no automatic replay or expansion."
+}

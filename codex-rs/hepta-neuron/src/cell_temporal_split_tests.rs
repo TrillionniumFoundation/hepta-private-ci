@@ -8,6 +8,9 @@ use std::fs;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
+#[path = "cell_split_readback_tests.rs"]
+mod typed_readback;
+
 type TraceSpec = CellJournalPartitionV1<TemporalTraceConfigV2>;
 type TraceJournal = CellOwnerJournalV1<FileAnchorWitnessStore, TemporalTraceConfigV2>;
 type TraceRun = CellPopulationRunV1<FileAnchorWitnessStore, TemporalTraceConfigV2>;

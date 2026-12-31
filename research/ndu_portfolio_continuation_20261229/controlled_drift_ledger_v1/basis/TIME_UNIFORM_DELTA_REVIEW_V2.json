@@ -1,0 +1,167 @@
+{
+  "schema": "hepta.general.time-uniform-u64.independent-delta-review.v2",
+  "status": "PASS_SOURCE_DELTA_WITH_SCOPE",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewer": "general_ndu_solver",
+  "independence": "Reviewer did not author this V2 production, test, documentation or revision metadata. Scope is the exact V1-to-V2 source delta and immutable identities; V1 mathematical source review is retained and inherited only where bytes are unchanged.",
+  "input": {
+    "packet": {
+      "blob": "599ff17077e108b9041ef931fc4e16d08b1dfc8d",
+      "bytes": 481146,
+      "sha256": "0f7407a8904b9defa4cffb530186e761cbdecc5bad656a806e11edc8018b050c"
+    },
+    "map": {
+      "blob": "041e16a5f93f6a22e95166d79442c1b11720f159",
+      "bytes": 14752,
+      "sha256": "7fead0cccf507aa990ea67513abd787c5f3d739902bfc3c006fa1b7af60d07e9"
+    },
+    "freeze": {
+      "path": "SOURCE_FREEZE_V2.json",
+      "bytes": 8775,
+      "sha256": "5c34f438449552e6cbb6bf91847309c43d162b7ec4222fcd41272eef8dca29c9"
+    },
+    "patch": {
+      "blob": "3de32a45a81245e3052019010f2e506e25933680",
+      "bytes": 10482,
+      "sha256": "ddf022946506807b0e05ea0346c2a8e468f0d1dff77625ae357b8bfebb0f9138"
+    },
+    "original_blocked_peer": {
+      "blob": "b475e4dfd6cca390cd9f3dd0f5455ec08de30776",
+      "bytes": 15022,
+      "sha256": "d1335ab7a767baff5eb9bdff477d2c04c03e65a6002729e6956c96dd9e9a0a5f"
+    }
+  },
+  "preserved_v1": "The original V1 remains BLOCKED_PENDING_NARROW_DOCUMENTATION_AND_TEST_REVISION. Its complete 38-file packet, map, independent review and identity record are retained byte-for-byte; this new report does not rewrite the V1 conclusion.",
+  "disposition": {
+    "issue": "R1: Statistical was described as an unsaturated returned integer bound.",
+    "origin": "Identified by ROOT; independently verified in the V1 review.",
+    "mathematical_status": "The coverage inequality and production algorithm were not invalidated by this issue.",
+    "resolution": "V2 states that Statistical identifies the z<Q^2 square-search branch. Its outward integer square root may still equal Q; therefore returned radius can equal 1.",
+    "closed": true
+  },
+  "manual_checks": [
+    {
+      "id": "D01",
+      "passed": true,
+      "claim": "The complete 165-line patch was read and independently applied as text to the retained V1 sources; all six outputs exactly equal V2."
+    },
+    {
+      "id": "D02",
+      "passed": true,
+      "claim": "The active production core is byte-identical: 4,295 bytes, SHA256 8ec9fa1f5d8b65107248a6f56b18693382012397e68d326fd0926a7c884e481a. No mathematical radius, guard or branch implementation changed."
+    },
+    {
+      "id": "D03",
+      "passed": true,
+      "claim": "Old fixed-n production, tests, exports and basis files remain unchanged. No old fixed-n radius or old test is newly called by this revision."
+    },
+    {
+      "id": "D04",
+      "passed": true,
+      "claim": "METHOD now states exactly z<Q^2 branch semantics and explicitly allows a=Q. The prior misleading statement survives only in immutable V1 history."
+    },
+    {
+      "id": "D05",
+      "passed": true,
+      "claim": "The synthetic boundary is derived on paper: d=2,k=1,r=1,n=4 gives e=2,m=4,f=12,ell=4,Q=2,A=700,B=288,z=3; one square-search step returns a=2."
+    },
+    {
+      "id": "D06",
+      "passed": true,
+      "claim": "The new call research_time_uniform_confidence_v1(&[4,0],1,1) occurs once after the existing three-iteration loop, inside small_epochs_and_radius_bit_zero_are_explicit."
+    },
+    {
+      "id": "D07",
+      "passed": true,
+      "claim": "The added assertions cover numerator/denominator=(2,2), Kind::Statistical, one search step and all four epoch fields. This is a declared future test, not an observed execution."
+    },
+    {
+      "id": "D08",
+      "passed": true,
+      "claim": "All eight original test function names remain exactly the same; no ninth test is added and no existing assertion or call is removed."
+    },
+    {
+      "id": "D09",
+      "passed": true,
+      "claim": "The added call changes normal-path new-radius calls 22 to 23 and total calls 26 to 27; four old budget-helper calls remain unchanged."
+    },
+    {
+      "id": "D10",
+      "passed": true,
+      "claim": "Normal new-radius outcomes become 16 legal returns and 7 typed rejections: 10 Statistical, 3 Saturated, 2 Singleton, 1 NoSamples. The four budget outcomes remain two boolean results and two rejections."
+    },
+    {
+      "id": "D11",
+      "passed": true,
+      "claim": "The single added r=1 search adds one iteration, changing the declared search total from 120 to 121. The original maximum r=20 and per-call integer-operation bound 157 are unchanged."
+    },
+    {
+      "id": "D12",
+      "passed": true,
+      "claim": "The retained coarse production-operation convention gives 23*157+(5+8+0+0)=3624. It excludes test assertions, test-only u128 arithmetic, compilation, framework work and physical/owner cost; it is not an actual job measurement."
+    },
+    {
+      "id": "D13",
+      "passed": true,
+      "claim": "Manual anchors, protocol, JSON plan, revision record and candidate agree on 8 tests / 23+4 calls / 121 search steps / 3624 operation bound."
+    },
+    {
+      "id": "D14",
+      "passed": true,
+      "claim": "Exactly 29 of the original 35 payloads are unchanged. The six changed original payloads are one test source and five documentation/metadata files; new history and controls are explicitly versioned V2."
+    },
+    {
+      "id": "D15",
+      "passed": true,
+      "claim": "No sampling premise, conditional-law stability claim, resource proposal, failure preservation rule or single-executor boundary is relaxed. Current calibration error and physical cost remain unknown."
+    },
+    {
+      "id": "D16",
+      "passed": true,
+      "claim": "Manual logical groups are 250 and 371 lines, each below 500. Nested historical packets retain their original full contents; this is not a claim that serialized history has zero source lines."
+    },
+    {
+      "id": "D17",
+      "passed": true,
+      "claim": "The logical V1 filenames retained for compatibility do not grant execution authority. A future integrated run must bind the V2 freeze and exact source contents."
+    },
+    {
+      "id": "D18",
+      "passed": true,
+      "claim": "The original BLOCKED peer is preserved verbatim; V2 source acceptance closes only R1 and does not turn any unexecuted V1 or V2 test into a pass."
+    }
+  ],
+  "identity": {
+    "blob": "267dabd7fdde40d062485db2a7b550da878c34a6",
+    "bytes": 56287,
+    "sha256": "f4d754b2d3e34a0a6633ed26c60fef08f8c6213b441d978ffa8e42c72bf630ef",
+    "checks": 186,
+    "passed": 186,
+    "failed": 0,
+    "mechanism": "JavaScript UTF-8/SHA256, JSON member comparison, literal test-name enumeration and exact unified-diff application; no candidate arithmetic or AST."
+  },
+  "build_gate": {
+    "source_delta_accepted": true,
+    "integration_authorized_by_this_review": false,
+    "compilation_authorized_by_this_review": false,
+    "execution_authorized_by_this_review": false,
+    "still_required": "ROOT final source/integration/RUN gate and Runtime's single authorized filtered execution, with retries disabled and all original outcomes retained."
+  },
+  "performed": {
+    "candidate_calls": 0,
+    "numerical_evaluations": 0,
+    "ast": 0,
+    "formatting": 0,
+    "compilation": 0,
+    "tests": 0,
+    "models": 0,
+    "provider_calls": 0,
+    "git_ref_updates": 0
+  },
+  "limitations": [
+    "This is a narrow delta review, not a new full-repository semantic audit.",
+    "No claim is made about current workspace materialization, installed compiler state or actual scientific output.",
+    "Finite-case future tests do not establish the physical conditional-law premises behind the statistical coverage theorem."
+  ],
+  "conclusion": "R1 is closed in V2. No additional required source change was found within the reviewed delta."
+}

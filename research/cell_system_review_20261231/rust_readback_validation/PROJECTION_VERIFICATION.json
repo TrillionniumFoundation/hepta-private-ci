@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.audit.workspace-projection-check.v1",
+  "workspace_baseline_sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+  "workspace_projected_sha256": "c6484fd4932ad85540aa43f803b813ca8942ff853eaad3511d0bd0121d3c4de0",
+  "original_member_count": 190,
+  "selected_members": [
+    "hepta-neuron",
+    "hepta-infer-core",
+    "hepta-types"
+  ],
+  "removed_patch_tables": [
+    "crates-io",
+    "ssh://git@github.com/openai-oss-forks/tungstenite-rs.git"
+  ],
+  "other_parsed_workspace_fields_equal": true,
+  "nextest_verification": {
+    "only_removed_recorded_unrelated_override_blocks": true,
+    "removed_override_count": 10,
+    "referenced_unselected_packages": [
+      "codex-app-server",
+      "codex-app-server-protocol",
+      "codex-core",
+      "codex-hepta-learning-ledger",
+      "codex-hepta-operations",
+      "codex-hepta-supervisor",
+      "codex-windows-sandbox"
+    ],
+    "all_remaining_profile_timeout_retry_group_bytes_identical": true
+  }
+}

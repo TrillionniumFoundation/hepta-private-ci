@@ -275,6 +275,12 @@ pub(super) fn validate_kind(file: &File, kind: ObjectKind) -> Result<(), SqliteR
             ObjectKind::PrivateFile => !metadata.is_file(),
         }
     {
+        #[cfg(test)]
+        eprintln!(
+            "Windows SQLite handle kind rejection at {}:{}",
+            file!(),
+            line!()
+        );
         return Err(SqliteRecoveryError::Indeterminate);
     }
     Ok(())

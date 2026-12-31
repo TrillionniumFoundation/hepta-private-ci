@@ -1,0 +1,180 @@
+{
+  "schema": "hepta.uniformization41.result-checks.independent-source-review.v1",
+  "status": "PASS_NARROW_SOURCE_PENDING_V2_BINDING",
+  "reviewer": "general_ndu_solver",
+  "author": "runtime_compute",
+  "target": "/tmp/ndu-runtime-ca8ebade3ce1/uniformization41_transport_source_v1/result_checks.py",
+  "target_pin": {
+    "bytes": 17680,
+    "sha256": "a7b72ada3a535f15c8edba8d31a37506d274054f961dbf5d4565341aa06f3416",
+    "lines": 271
+  },
+  "scope": "独立核新271行结果元数据接线；完整读原q_contract/q_run/q_entry/q_io/q_candidate/q_checks/q_reference/q_admission及相关driver/IO，builder仅核名单、源码和预算重绑定段。本人为旧独立reference作者，不在此自称独立审自己的数理。",
+  "checks": [
+    {
+      "id": "W01",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "只读取保存原件",
+      "finding": "result_checks 仅调用 bounded_read/inventory/JSON/hash 与元数据比较；不导入候选、参考、Fraction 矩阵求值器或模型。"
+    },
+    {
+      "id": "W02",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "精确名单",
+      "finding": "手读原字面量并以文本提取交叉核预算：9 正、23 拒、16 控制，32 candidate+9 reference+9 comparison+16=66，不按扩展名泛收。"
+    },
+    {
+      "id": "W03",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "正常与失败区分",
+      "finding": "validate_completed 只接受完整 66 件；出现 FAILURE 或缺件不会被当正常成功。错误分支由 driver 保留原部分树，不自动补算。"
+    },
+    {
+      "id": "W04",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "状态与退出",
+      "finding": "PASS 对应 scientific_passed=true/原 exit0；INCONCLUSIVE 对应 false/exit2。driver 接受已静止的 exit2 用于完整保留，并最终返回2，不能改写为科学通过。"
+    },
+    {
+      "id": "W05",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "固定计数",
+      "finding": "核 32/9/23/9/0、153 个正例项、171212 参考 operations、576 series 与585 tail，不把逻辑计数当 host 或物理费用。"
+    },
+    {
+      "id": "W06",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "候选原件联结",
+      "finding": "case/input SHA、RETURN/RAISE、expected_code、work、原deadline/limit 与 candidate checks 逐条联结。"
+    },
+    {
+      "id": "W07",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "精确拒绝边界",
+      "finding": "R22 limit1/attempt2/未过期；R23 deadline0/attempt1/expired，明确只覆盖预到期。其余拒绝不能以超时替代。"
+    },
+    {
+      "id": "W08",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "原件封存身份",
+      "finding": "两个 seal 的名单、唯一性、每件 bytes/SHA 均与实际 inventory 对照；Q、inputs、anchor 及 reference seal 再交叉绑定。"
+    },
+    {
+      "id": "W09",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "候选先封再参考",
+      "finding": "64 条候选事件前缀完整字节 SHA、sealed/readback/首个参考事件 monotonic 顺序及 reference absent 字段相连；没有用运输检查重做参考。"
+    },
+    {
+      "id": "W10",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "逐参考预算",
+      "finding": "9 个原参考 work 分别为 10464/10464/10464/10464/32566/74156/10464/10464/1706，与checks及固定预算一致；每件64/65项、76000操作帽、5s。"
+    },
+    {
+      "id": "W11",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "上端覆盖语义",
+      "finding": "只读取原 comparison 的 upper_covered 两门；任一不覆盖保留 INCONCLUSIVE，不将区间相交或下端未超界冒称覆盖，不增 degree 或调用。"
+    },
+    {
+      "id": "W12",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "全局状态组合",
+      "finding": "每例状态与 reference_checks、Q.case_coverage 相等；仅全部9例PASS 才为全局 scientific true。"
+    },
+    {
+      "id": "W13",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "82事件",
+      "finding": "41个 ENTER/RETURN或RAISE 成对，sequence0..81、完整LF、时钟非降，保存结果 pin 与阶段/case 一致。"
+    },
+    {
+      "id": "W14",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "源身份",
+      "finding": "50件原科学/控制 before-after 与 RUN.source_originals 排序列表逐字身份对照，source freeze SHA 精确；模块 rows 链接到相同来源。"
+    },
+    {
+      "id": "W15",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "资源观察",
+      "finding": "检查实际 affinity、AS512MiB、FSIZE2MiB；aggregate_memory_limit_verified=false 保留，没有从请求或单进程AS推断聚合内存。"
+    },
+    {
+      "id": "W16",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "终门而非早报",
+      "finding": "原 terminal/entry 的240s、未过期与无primary只是输出前字段；driver 还要求监督状态、完整收取与最终退出，不把这些暂定字段当最终权威。"
+    },
+    {
+      "id": "W17",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "科学清单含自身",
+      "finding": "SCIENCE_MANIFEST 的65成员加自身66、完整 bytes、self_bytes、self_sha256=null 与实际树一致；自身SHA由外层读取。"
+    },
+    {
+      "id": "W18",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "69与71",
+      "finding": "driver 对 science子目录调用reader；完整科学66+CHILD_GATE+两流=69，再RUN_RECEIPT与ARTIFACT_MANIFEST=71，名单层级不混。"
+    },
+    {
+      "id": "W19",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "在 ECHILD 后检查",
+      "finding": "driver 只有 complete_tree_quiescent 后读原件，且先验证source/transport未变；无静止证明不收取为成功。"
+    },
+    {
+      "id": "W20",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "容量与首次异常调用方",
+      "finding": "reader单件2MiB、科学32MiB；control_put 单件512KiB、完整树40MiB/160件、manifest计入自身。reader抛出的错误由driver的post-ECHILD保留分支记录，不直接覆盖已存在primary。"
+    },
+    {
+      "id": "W21",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "范围与未知值",
+      "finding": "DENY_ALL，physical_cost/natural_calibration=null；0模型/native/roots/FD/AD；不把本次元数据核对升级为对作者本人旧reference数学的独立审阅。"
+    },
+    {
+      "id": "W22",
+      "status": "PASS_NARROW_SOURCE",
+      "title": "V2重绑为执行前置",
+      "finding": "原q_entry的两处exists在Failure.attempt外是已确认阻断，旧V1及原PASS不回写。新的source/transport/RUN必须绑定修复V2并获独立delta及ROOT最终门；本窄PASS不授权沿V1执行。"
+    }
+  ],
+  "manual_checks": 22,
+  "new_result_checker_blockers": [],
+  "inherited_blocker": {
+    "id": "QUALIFIER_V1_PRIMARY_EXISTS",
+    "status": "BLOCKED_BEFORE_EXECUTION",
+    "file": "science_repo/uniformization_qualification_v1/q_entry.py",
+    "detail": "已有 primary 时 SOURCE_AFTER/RESOURCE_AFTER 的 exists 观察位于 Failure.attempt 外，OSError可能覆盖primary。ROOT已确认，Runtime在独立V2修正；本审不覆盖或回写V1。"
+  },
+  "build_gate": "PENDING_NEW_V2_SCIENCE_AND_TRANSPORT_FREEZE_EXACT_RUN_AND_ROOT_FINAL_GATE",
+  "new_v2_verified": false,
+  "limitations": [
+    "只核原件之间的关系，未重新求值或独立重算数值门。",
+    "未宣称本次完整独审全部运输、provider或平台实际行为。",
+    "实际provider/job/head/attempt与最终exit/ECHILD、归档CRC/所有字节仍需实际原件验收。"
+  ],
+  "identity_report": {
+    "path": "/workspace/scratch/ca8ebade3ce1/general_source_reviews/uniformization41_result_checks_review_v1/SOURCE_IDENTITY_READBACK_V1.json",
+    "bytes": 17890,
+    "sha256": "0966628478eb5d4222804378926bf67f864f67b0e0fc3a650bf85844174327e4",
+    "lines": 589
+  },
+  "source_mutated": false,
+  "executions": {
+    "ast": 0,
+    "candidate": 0,
+    "reference": 0,
+    "builder": 0,
+    "runner": 0,
+    "numeric": 0,
+    "model": 0,
+    "provider": 0,
+    "git": 0
+  }
+}
