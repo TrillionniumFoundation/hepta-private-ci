@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.hexagon-r4.public-diagnostic-status.v1",
+  "root_device_execution": false,
+  "r2": {
+    "graphs_finalized": 12,
+    "qnn_execute_error": 6006,
+    "official_name": "QNN_GRAPH_ERROR_SET_PROFILE",
+    "successful_numeric_events": 0,
+    "positive_accelerator_event3004": 0,
+    "stderr_sha256": "003dd91a91a2834228a2f0a43fe6f93ed2e2ee1ae534366d4b518fa550dfadce",
+    "native_cleanup_verified": true,
+    "owned_staging_removed": true
+  },
+  "r4": {
+    "change": "QNN_PROFILE_LEVEL_DETAILED -> QNN_PROFILE_LEVEL_BASIC only",
+    "math_profile": "CUSTOM_SCALAR_FP32",
+    "math_profile_value": 3232,
+    "qnn_profile_level": 1,
+    "adapter": {
+      "bytes": 229568,
+      "sha256": "b2a46fb4ceeb76656ad5a700c720b7873f2a19ed13e633a30b45e4dd87738d19"
+    },
+    "dsp_and_arm_prepare_identical_to_r2": true,
+    "null_profile": false,
+    "cpu_dense_fallback": false,
+    "numeric_tolerance_changed": false,
+    "host_gate": {
+      "events": 1344,
+      "dense_outputs": 14784,
+      "scalar_outputs": 595392,
+      "tolerance_violations": 0,
+      "negative_graph_assertions": 3434
+    },
+    "real_positive_event3004_required": true,
+    "device_execution": false,
+    "app_admission": false,
+    "artifact": {
+      "name": "HANDOFF.json",
+      "bytes": 5539,
+      "sha256": "82f5c6c0614c524e47adfbf3ef175dbc6a2ee88d8d854d11ffbf2e83ce35d1a0"
+    },
+    "public_source_tree": {
+      "files": 33,
+      "bytes_including_manifest": 151517,
+      "manifest": {
+        "bytes": 5456,
+        "sha256": "b955583cac7a38ffc0f7f67ca5673c19da8253c2991ae237a132d5e28a43ab74"
+      },
+      "tree_pack_job_result_retrieved": false,
+      "full_tree_published": false
+    }
+  },
+  "primary_header_evidence": [
+    {
+      "filename": "QnnCommon.h",
+      "bytes": 7877,
+      "sha256": "2c8d897e03fcee4db713b290b6c32a2b9f487993468b0d7f9d76f7d70a3fa7cf",
+      "relevant_lines": [
+        83
+      ]
+    },
+    {
+      "filename": "QnnGraph.h",
+      "bytes": 47310,
+      "sha256": "64393d832324496f36feb29a3504dfaf1abf503986e0207fb54cbe19c270327d",
+      "relevant_lines": [
+        61,
+        62
+      ]
+    },
+    {
+      "filename": "QnnProfile.h",
+      "bytes": 21864,
+      "sha256": "0aff7acd395485a8190c8dc68727e05b2fbc6d0cce003911a5e71f7e6533dcb7",
+      "relevant_lines": [
+        162,
+        172
+      ]
+    },
+    {
+      "filename": "QnnHtpProfile.h",
+      "bytes": 24480,
+      "sha256": "33f77196cc27519dc115a02fca4490d997a15d50e4872465d71dbe59125a3ed2",
+      "relevant_lines": [
+        310,
+        325
+      ]
+    }
+  ],
+  "actual_declarations": [
+    "#define QNN_MIN_ERROR_GRAPH               6000",
+    "QNN_GRAPH_ERROR_SET_PROFILE = QNN_MIN_ERROR_GRAPH + 6,"
+  ],
+  "dma_wording_is_not_root_cause_proof": true,
+  "restart_dependency": "Original 025 Notes session release and current idle state must be verified before a separately bound R4 run. No release is inferred from expiry.",
+  "throughput_claimed": false,
+  "peak_tops_claimed": false
+}

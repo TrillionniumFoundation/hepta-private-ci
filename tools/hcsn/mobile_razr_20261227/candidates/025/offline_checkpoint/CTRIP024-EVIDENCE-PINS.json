@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.ctrip024.offline-confirmed-cause.v1",
+  "private_originals_included": false,
+  "remote_bytes_freshly_reverified": false,
+  "phone_operations": 0,
+  "production_changes": 0,
+  "primary_failure": {
+    "code": "PROFILE_PERMISSION_LEAF_CHANGED_DURING_READ",
+    "phase": "PROFILE_INITIALIZATION_READ",
+    "operation": "prepare",
+    "producer_method": "ProfileOwnedTask.observeStateSample",
+    "producer_recorded_line": 2739,
+    "caller": "ProfileOwnedTask.initializationState",
+    "caller_recorded_line": 954,
+    "started_elapsed_ms": 814526876,
+    "original_request_deadline_elapsed_ms": 814544871,
+    "failure_elapsed_ms": 814532839,
+    "deadline_remaining_ms": 12032,
+    "model_rounds": 0,
+    "model_action_attempts": 0,
+    "observed_transition": "Android permission-controller top activity to selected Ctrip home activity during a multi-stage read",
+    "stable_actual_fields": [
+      "root Binder",
+      "leaf Binder",
+      "task IDs",
+      "display",
+      "user",
+      "parent relationship",
+      "full target UID",
+      "target launch components"
+    ],
+    "changed_fields": [
+      "top activity",
+      "top activity UID",
+      "activity count",
+      "launch-cookie lists"
+    ],
+    "complete_sample_accepted": false,
+    "old022_budget_hypothesis_applies": false
+  },
+  "secondary_failure": {
+    "code": "PROFILE_MONITOR_LIFETIME_CHANGED",
+    "observed_elapsed_ms": 814532846,
+    "scope_already_retired_by_primary_failure": true
+  },
+  "outcome": {
+    "business_goal_verified": false,
+    "original_task_cleanup_known": false,
+    "original_failure_preserved": true,
+    "later_independent_current_absence_verified": true,
+    "later_original_controller_phase": "recovered",
+    "outer_helper_release_verified": true,
+    "physical_change_latched": false,
+    "old_task_replayed": false
+  },
+  "collector_result": {
+    "artifact_label": "ctrip024-additional-original-records-after025-r1/RESULT.json",
+    "bytes": 3081,
+    "sha256": "8e079e2312654540ccb2bdf5e6083da9dc05971d6f58b37465a4b0e8e76b7463",
+    "verification": "previously inspected before tunnel outage; not reread in this checkpoint"
+  },
+  "original_records": [
+    {
+      "artifact_label": "ctrip024-additional-original-records-after025-r1/broker-output-stream.txt",
+      "bytes": 27010,
+      "sha256": "8029dae3cbd00b9ce98252dd8981b07d99e2375c05e81d441dfc1ee9346acefd",
+      "verification": "previously inspected before tunnel outage; not reread in this checkpoint"
+    },
+    {
+      "artifact_label": "ctrip024-additional-original-records-after025-r1/BROKER-DRAIN.json",
+      "bytes": 846,
+      "sha256": "a38d4b59333ea21376fc0cb75f2e0ba8bfc74c99980cd58c89aaec58c0eb75f1",
+      "verification": "previously inspected before tunnel outage; not reread in this checkpoint"
+    },
+    {
+      "artifact_label": "ctrip024-additional-original-records-after025-r1/GENERAL-PERMISSION-START.json",
+      "bytes": 2616,
+      "sha256": "67f09ac4968da3c7f9e33ce2b72560b2430bfab6ba4a8fc0921905e4f64a89ef",
+      "verification": "previously inspected before tunnel outage; not reread in this checkpoint"
+    },
+    {
+      "artifact_label": "ctrip024-additional-original-records-after025-r1/GENERAL-PERMISSION-RESULT.json",
+      "bytes": 1360,
+      "sha256": "f49dc28942f1b4ad071e4e9aaf58aa699aa94a91adbe25df9f6a68a5ee4d477d",
+      "verification": "previously inspected before tunnel outage; not reread in this checkpoint"
+    }
+  ],
+  "original_start_capture": {
+    "artifact_label": "ctrip024-start-once.stdout.json",
+    "bytes": 765292,
+    "sha256": "5485dbbae5851546ecee82701bafd25f373001f4f4b4d606aef5f1de5ae2c1be",
+    "verification": "previously inspected before tunnel outage; not reread in this checkpoint"
+  },
+  "outer_release_stdout": {
+    "artifact_label": "ctrip024-terminal-release.stdout.json",
+    "bytes": 5647,
+    "sha256": "2dc2d830bcbe1ac04c1a02177b1c99de6a05173a11e808f4b63360deca872f21",
+    "verification": "previously inspected before tunnel outage; not reread in this checkpoint"
+  },
+  "outer_release_state": {
+    "artifact_label": "controller568766024-r1/controller/source/sessions/ctrip024-main-a1/entry-1798719728824555775-release/STATE-AFTER.json",
+    "bytes": 27096,
+    "sha256": "c4dbefbd9fc71a52499fc2d074c747135f8a4d167d43f7d48094dbda1c035cfe",
+    "verification": "previously inspected before tunnel outage; not reread in this checkpoint"
+  },
+  "repair_status": "No production patch. Exact current source and bytecode provenance still required.",
+  "public_summary": true,
+  "original_host_path_withheld": true,
+  "summary_is_not_an_original_execution_record": true
+}
