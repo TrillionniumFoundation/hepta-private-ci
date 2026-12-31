@@ -613,6 +613,8 @@ existing default feature path continues to use `File::sync_all`.
 | Learning Artifacts | Payload publication, definition and state snapshots, publication history, and orphan cleanup |
 | Prompt Registry | Metadata publication, payload extents, and recovery of unselected tails |
 | NDU | Projection journal temporary files and post-rename parent-directory acknowledgement |
+| ControlPlane | Runtime decisions, planner append/recovery/compaction, and scope-lane WAL initialization/append/truncation |
+| Memory | Active-database pointer publication and checkpointed recovery candidate file/directory acknowledgements |
 
 The Rust owners retain descriptor lifetime, locks, serialization, publication
 ordering, rename, poison state and recovery. A native synchronization failure
