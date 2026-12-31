@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.bundle-owner-journal.root-source-review.v1",
+  "source_commit": "d18ca70d53e19ff87f9942ba70e70a3058dc5885",
+  "base_commit": "1c8fd07d2ebb044cb909b44277afbf24723068c4",
+  "new_module_files": 7,
+  "existing_file_changes": {
+    "path": "codex-rs/hepta-learning-artifacts/src/lib.rs",
+    "added_lines": 12,
+    "removed_lines": 0
+  },
+  "source_files_full_bytes_checked": 12,
+  "review_status": "SOURCE_REVIEWED_AWAITING_SEPARATE_EXECUTION_OBJECT",
+  "reviewed_invariants": [
+    "Full bounded request includes independent operation_id, expected owner head and exact bundle body; stored receipt is canonical Appended and DENY_ALL.",
+    "Cold replay invokes unchanged CellParameterBundleOwnerV1::publish and compares all receipt fields before accepting reconstructed state.",
+    "Successful publication orders journal write/sync, independent witness CAS/sync, witness readback, in-memory install and ACK.",
+    "Uncertain write or witness result fences the wrapper; no claim that bytes were rolled back.",
+    "Historical replay returns the original immutable receipt identity without reinstalling the old current or appending another frame.",
+    "Cold recovery verifies all witnessed history before trimming only incomplete unwitnessed tail; complete invalid frames are refused.",
+    "At most one complete unwitnessed frame can be reconciled after the writer fence.",
+    "Original regular-file locks, bounded record and frame limits, unchanged owner succession/rollback semantics and create-only construction are retained."
+  ],
+  "expected_new_tests": 13,
+  "actual_new_rust_compilations": 0,
+  "actual_new_rust_tests": 0,
+  "source_control_scope": "Four codec tests and nine real private-file/witness tests; close-and-cold-open plus test-only fault wrappers, not actual power-loss or killed-process experiments.",
+  "required_execution": "A distinct immutable qualification object using just test for the new crate filter, exact 13 names, original logs and source/dependency pins; on success scoped just fix then just fmt, with no subsequent test call.",
+  "retained_limits": [
+    "Bundle-only durability; no joint Cell state adoption or bundle/state CURRENT.",
+    "The independent witness and original file/directory identities remain host trust obligations; local file locking does not establish remote consensus.",
+    "An incomplete witness record is refused and requires host reconciliation; recovery is not guaranteed for every storage failure.",
+    "Actual sync failures may require dropping and reopening the witness; recover() is not a guaranteed in-place repair.",
+    "Read-only owner references do not create observation, Memory, effect, selection or activation authority.",
+    "Cloning existing owner on publish and complete cold replay remain bounded-history costs; no measured speed claim."
+  ],
+  "production_parent_unchanged_tests": "Active 715eeac / run 52906582492 remains a separate source and scope."
+}
