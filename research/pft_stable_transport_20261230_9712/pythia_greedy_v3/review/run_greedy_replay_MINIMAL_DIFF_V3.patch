@@ -1,0 +1,26 @@
+--- V2/science/run_greedy_replay.py
++++ V3/science/run_greedy_replay.py
+@@ -170,11 +170,10 @@
+         "strict_state_load_attempted": 0, "strict_state_load_completed": 0})
+     if Path(greedy_io.__file__).resolve() != Path(__file__).with_name("greedy_io.py").resolve():
+         raise ValueError("executing_module_outside_sealed_source")
+-    import greedy_core
+     import prepare_public_inputs
+     import greedy_lineage
+     from greedy_lineage import verify_preflight_lineage
+-    bound_modules = [(greedy_io, "greedy_io.py"), (greedy_core, "greedy_core.py"),
++    bound_modules = [(greedy_io, "greedy_io.py"),
+                      (prepare_public_inputs, "prepare_public_inputs.py"), (greedy_lineage, "greedy_lineage.py"),
+                      (greedy_loader_compat, "greedy_loader_compat.py")]
+     module_before = source_module_bindings(Path(__file__).parent, bound_modules)
+@@ -203,6 +202,10 @@
+     target, prefix_rows, protect_rows = validate_inputs(inputs, protocol)
+     if inputs["assets_manifest_sha256"] != protocol["assets_manifest_sha256"] or inputs["raw_sha256"] != RAW_SHA:
+         raise ValueError("prepared_inputs_identity")
++    import greedy_core
++    bound_modules.append((greedy_core, "greedy_core.py"))
++    module_before.update(source_module_bindings(
++        Path(__file__).parent, [(greedy_core, "greedy_core.py")]))
+     import numpy as np
+     import torch
+     torch.set_num_threads(1)

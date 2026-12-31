@@ -1,0 +1,325 @@
+"""Draft normal public-ML bundle. No private-input protocol or runtime limit changes."""
+import base64
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import resource
+import stat
+import subprocess
+import sys
+import time
+import zipfile
+
+PAYLOAD = '__PAYLOAD_B85__'
+PAYLOAD_BYTES = __PAYLOAD_BYTES__
+PAYLOAD_SHA = '__PAYLOAD_SHA__'
+TASK_DIRECTORY = 'pft971240_pythia_greedy_compat_v3'
+TOTAL_WALL_SECONDS = 565
+SOURCE_BYTES_CAP = 1 << 20
+SOURCE_MEMBER_CAP = 48
+UNPACKED_CAP = 2 << 20
+RESULT_ARCHIVE_CAP = 28 << 20
+FILE_CAP = 32 << 20
+LOG_CAP = 1 << 20
+MODEL_BYTES = 28143920
+MODEL_SHA = '116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1'
+PHASE_WALL = {'fetch': 60, 'science': 480}
+NORMAL_RESOURCE_SHA = 'ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc'
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def identity(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def parse(raw):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            require(key not in result, 'bundle_duplicate_json_key')
+            result[key] = value
+        return result
+    return json.loads(raw, object_pairs_hook=pairs,
+        parse_constant=lambda _: require(False, 'bundle_nonfinite_json'))
+
+
+def read(path, cap, receipt, stage):
+    counts = receipt.setdefault('file_io', {}).setdefault(stage,
+        {'attempted': 0, 'completed': 0, 'bytes_read': 0})
+    counts['attempted'] += 1
+    with Path(path).open('rb') as stream:
+        raw = stream.read(cap + 1)
+    counts['bytes_read'] += len(raw)
+    require(len(raw) <= cap, 'bundle_read_cap')
+    counts['completed'] += 1
+    return raw
+
+
+def write(path, value):
+    raw = (json.dumps(value, sort_keys=True, ensure_ascii=False, indent=2, allow_nan=False) + '\n').encode()
+    with Path(path).open('xb') as stream:
+        stream.write(raw)
+    return identity(raw)
+
+
+def admit(source, receipt):
+    require(len(PAYLOAD) <= 2 * SOURCE_BYTES_CAP, 'bundle_encoded_cap')
+    raw = base64.b85decode(PAYLOAD.encode())
+    require(identity(raw) == {'bytes': PAYLOAD_BYTES, 'sha256': PAYLOAD_SHA}
+            and len(raw) <= SOURCE_BYTES_CAP, 'bundle_archive_identity')
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        infos = archive.infolist()
+        names = [x.filename for x in infos]
+        require(0 < len(names) <= SOURCE_MEMBER_CAP and len(names) == len(set(names)), 'bundle_source_roster')
+        require(sum(x.file_size for x in infos) <= UNPACKED_CAP, 'bundle_unpacked_cap')
+        for info in infos:
+            p = Path(info.filename)
+            require(not p.is_absolute() and '..' not in p.parts and not info.is_dir()
+                    and stat.S_ISREG(info.external_attr >> 16) and not info.flag_bits & 1,
+                    'bundle_source_member')
+        freeze_raw = archive.read('SOURCE_PACK_FREEZE.json')
+        freeze = parse(freeze_raw)
+        require(set(names) == set(freeze['files']) | {'SOURCE_PACK_FREEZE.json'}, 'bundle_exact_roster')
+        for name in names:
+            data = archive.read(name)
+            if name != 'SOURCE_PACK_FREEZE.json':
+                require(identity(data) == freeze['files'][name], 'bundle_member_identity')
+            target = source / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open('xb') as stream:
+                stream.write(data)
+    receipt['source_archive'] = identity(raw)
+    receipt['source_freeze'] = identity(freeze_raw)
+    return freeze
+
+
+def snapshot(source, freeze, receipt, stage):
+    records = {}
+    for name, expected in freeze['files'].items():
+        records[name] = identity(read(source / name, UNPACKED_CAP, receipt, stage))
+        require(records[name] == expected, 'bundle_source_changed')
+    records['SOURCE_PACK_FREEZE.json'] = identity(read(source / 'SOURCE_PACK_FREEZE.json', UNPACKED_CAP, receipt, stage))
+    require(records['SOURCE_PACK_FREEZE.json'] == receipt['source_freeze'], 'bundle_freeze_changed')
+    return records
+
+
+def run_phase(phase, source, cache, output, deadline, receipt, helper):
+    wall = PHASE_WALL[phase]
+    require(time.monotonic() + wall + 5 <= deadline, 'bundle_insufficient_remaining_wall')
+    output.mkdir(mode=0o700, exist_ok=False)
+    before = resource.getrusage(resource.RUSAGE_CHILDREN)
+    started, process = time.monotonic(), None
+    record = {'phase': phase, 'process_start_attempted': 0, 'process_started': 0,
+        'child_terminal_received': False, 'child_exit_code': None, 'terminal_unknown': False,
+        'automatic_retry': False, 'errors': []}
+    receipt['phases'][phase] = record
+    environment = os.environ.copy()
+    environment['PYTHONDONTWRITEBYTECODE'] = '1'
+    # Inherit HOME, proxy and provider network configuration. Scientific
+    # offline restrictions are installed only inside its fresh child.
+    try:
+        with (output / 'STDOUT.private.txt').open('xb') as stdout, (output / 'STDERR.private.txt').open('xb') as stderr:
+            record['process_start_attempted'] = 1
+            process = subprocess.Popen([sys.executable, '-I', '-B', str(source / 'phase_bootstrap.py'),
+                '--phase', phase, '--source', str(source), '--cache', str(cache), '--out', str(output)],
+                cwd=source, env=environment, stdout=stdout, stderr=stderr, start_new_session=True)
+            record['process_started'] = 1
+            while True:
+                waited = os.wait4(process.pid, os.WNOHANG)
+                if helper.observe_terminal(process, record, waited, 'normal_wait'):
+                    break
+                if time.monotonic() - started >= wall:
+                    raise TimeoutError('owned_phase_wall_limit')
+                time.sleep(0.02)
+    except BaseException as error:
+        record['errors'].append({'type': type(error).__name__, 'reason': str(error) if isinstance(error, (ValueError, TimeoutError)) else 'see_owned_child_stderr'})
+    finally:
+        helper.cleanup_child(process, record)
+        helper.finalize_cost(process, record, before, resource.getrusage(resource.RUSAGE_CHILDREN), time.monotonic() - started)
+        if process is None:
+            record['waited_process_peak_rss_kib'] = None
+            record['cost_note'] = 'No child handle; cumulative reaped usage is separate, not a per-phase peak.'
+    return record
+
+
+def pack_results(task, receipt):
+    groups = []
+    for name in ('fetch', 'science'):
+        root = task / name
+        if root.exists():
+            groups.extend(p for p in sorted(root.rglob('*')) if p.is_file())
+    require(len(groups) <= 48, 'bundle_result_file_count')
+    inventory, bodies, total = [], [], 0
+    for path in groups:
+        relative = path.relative_to(task).as_posix()
+        try:
+            require(not path.is_symlink() and path.stat().st_size <= FILE_CAP, 'bundle_result_file_cap')
+            limit = LOG_CAP if path.name in ('STDOUT.private.txt', 'STDERR.private.txt') else FILE_CAP
+            data = read(path, limit, receipt, 'result_artifacts')
+            total += len(data)
+            require(total <= RESULT_ARCHIVE_CAP - (128 << 10), 'bundle_result_aggregate_cap')
+            inventory.append({'name': relative, **identity(data)})
+            bodies.append((relative, data))
+        except BaseException as error:
+            receipt['artifact_errors'].append({'name': relative, 'type': type(error).__name__, 'reason': str(error) if isinstance(error, ValueError) else 'artifact_read_failed'})
+    receipt['artifact_inventory'] = inventory
+    receipt['artifact_payload_bytes'] = sum(x['bytes'] for x in inventory)
+    # Only completed real files enter this archive. No fake NPZ or success
+    # placeholders are made for phases that never ran.
+    target = task / 'RESULTS_ARCHIVE.zip'
+    with zipfile.ZipFile(target, 'x', compression=zipfile.ZIP_STORED, allowZip64=False) as archive:
+        for name, raw in bodies:
+            archive.writestr(name, raw)
+        archive.writestr('ARCHIVE_CONTENTS.json', json.dumps({'files': inventory,
+            'artifact_errors': receipt['artifact_errors'], 'missing_science_is_not_zero_work': True},
+            sort_keys=True, indent=2, allow_nan=False) + '\n')
+    size = target.stat().st_size
+    require(size <= RESULT_ARCHIVE_CAP, 'bundle_result_archive_cap')
+    receipt['results_archive'] = identity(read(target, RESULT_ARCHIVE_CAP, receipt, 'result_archive_hash'))
+
+
+def main():
+    started, self_cpu = time.monotonic(), time.process_time()
+    deadline = started + TOTAL_WALL_SECONDS
+    task = Path.cwd() / TASK_DIRECTORY
+    receipt = {'schema': 'hepta.greedy-model.public-supervisor.v1',
+        'status': 'not_started', 'normal_route': 'public-ml-600s-work1g-art32m-v1',
+        'private_input_manifest_used': False, 'provider_execution_requires_external_receipt': True,
+        'phases': {}, 'artifact_errors': [], 'errors': [], 'old_fetch_status': 'UNKNOWN unchanged',
+        'possible_duplicate_acquisition_cost': True, 'scientific_retry_performed': False,
+        'checkpoint_file_in_result_archive': False, 'scientific_completed': False,
+        'scientific_gates_passed': None, 'source_before': None, 'source_after': None}
+    source, freeze, fetch_ok, task_created = task / 'source', None, False, False
+    try:
+        task.mkdir(mode=0o700, exist_ok=False)
+        task_created = True
+        source.mkdir(mode=0o700)
+        cache = task / 'cache'
+        cache.mkdir(mode=0o700)
+        freeze = admit(source, receipt)
+        receipt['source_before'] = snapshot(source, freeze, receipt, 'source_before')
+        protocol_raw = read(source / 'EXECUTION_PROTOCOL.json', 65536, receipt, 'execution_protocol')
+        execution_protocol = parse(protocol_raw)
+        receipt['execution_protocol'] = identity(protocol_raw)
+        require(execution_protocol['normal_route']['profile'] == receipt['normal_route']
+                and execution_protocol['normal_route']['contract_sha256'] == NORMAL_RESOURCE_SHA
+                and execution_protocol['normal_route']['private_input_manifest'] is False,
+                'bundle_normal_resource_declaration')
+        require(execution_protocol['checkpoint'] == {'bytes': MODEL_BYTES, 'sha256': MODEL_SHA}
+                and execution_protocol['supervisor']['wall_seconds'] == TOTAL_WALL_SECONDS
+                and execution_protocol['supervisor']['result_archive_bytes'] == RESULT_ARCHIVE_CAP
+                and execution_protocol['phase_wall_seconds'] == PHASE_WALL,
+                'bundle_execution_budget_declaration')
+        config = read(source / 'config.json', 4096, receipt, 'config')
+        with (cache / 'config.json').open('xb') as stream:
+            stream.write(config)
+        sys.path.insert(0, str(source))
+        import wire_process_cleanup_v2 as helper
+        require(Path(helper.__file__).resolve() == (source / 'wire_process_cleanup_v2.py').resolve(),
+                'bundle_executing_cleanup_helper_path')
+        require(identity(read(source / 'wire_process_cleanup_v2.py', 65536, receipt, 'helper')) ==
+                freeze['files']['wire_process_cleanup_v2.py'], 'bundle_cleanup_helper_identity')
+        import pre_fetch_environment
+        require(Path(pre_fetch_environment.__file__).resolve() == (source / 'pre_fetch_environment.py').resolve(),
+                'bundle_executing_environment_helper_path')
+        pre_fetch_environment.verify_environment(source, receipt)
+        fetch = run_phase('fetch', source, cache, task / 'fetch', deadline, receipt, helper)
+        fetch_result = None
+        if (task / 'fetch/FETCH_RESULT.json').is_file():
+            fetch_result = parse(read(task / 'fetch/FETCH_RESULT.json', 65536, receipt, 'fetch_result'))
+            receipt['fetch_result'] = fetch_result
+        require(fetch['child_terminal_received'] and fetch['child_exit_code'] == 0 and not fetch['errors']
+                and fetch_result is not None, 'bundle_fetch_terminal_not_successful')
+        require(fetch_result['status'] == 'completed_fixed_public_checkpoint_acquisition'
+                and fetch_result['expected'] == {'bytes': MODEL_BYTES, 'sha256': MODEL_SHA}
+                and fetch_result['checkpoint_rehash_verified'] is True
+                and fetch_result['source_unchanged'] is True
+                and fetch_result['final_body_application_bytes_read'] == MODEL_BYTES
+                and fetch_result['disk_bytes_written'] == MODEL_BYTES
+                and fetch_result['acquisition_attempted'] == 1 and fetch_result['automatic_retry'] is False,
+                'bundle_fetch_result_binding')
+        fetch_ok = True
+        science = run_phase('science', source, cache, task / 'science', deadline, receipt, helper)
+        result = None
+        if (task / 'science/science/RESULTS.json').is_file():
+            result = parse(read(task / 'science/science/RESULTS.json', 2 << 20, receipt, 'science_result'))
+            receipt['science_forward_counts'] = result['forward_counts']
+            receipt['science_load_counts'] = result.get('load_counts')
+        require(science['child_terminal_received'] and science['child_exit_code'] == 0 and not science['errors']
+                and result is not None, 'bundle_science_terminal_not_successful')
+        guard = parse(read(task / 'science/OFFLINE_GUARD.json', 65536, receipt, 'offline_guard'))
+        receipt['science_result_identity'] = identity(read(task / 'science/science/RESULTS.json', 2 << 20, receipt, 'science_result_identity'))
+        receipt['offline_guard'] = guard
+        require(result['completed'] is True and result['source_and_assets_unchanged'] is True
+                and result['parent_restored_bitwise'] is True, 'bundle_science_not_completed')
+        require(all(guard['observed_counts'][k] == 0 for k in ('network_attempts', 'subprocess_attempts', 'unexpected_weight_open_attempts')),
+                'bundle_offline_guard_violation')
+        require(guard['entry_exit_code'] == 0 and guard['entry_exception'] is None
+                and guard['source_before'] == guard['source_after'], 'bundle_offline_guard_terminal')
+        receipt['scientific_completed'] = True
+        receipt['scientific_gates_passed'] = result['finite_protected_greedy_replay_passed']
+        receipt['status'] = 'completed_passed' if receipt['scientific_gates_passed'] else 'completed_with_failed_scientific_gates'
+    except BaseException as error:
+        receipt['status'] = 'execution_failed'
+        if receipt.get('pre_fetch_environment', {}).get('status') == 'checking':
+            receipt['pre_fetch_environment']['status'] = 'failed_before_acquisition'
+        receipt['errors'].append({'type': type(error).__name__,
+            'reason': str(error) if isinstance(error, (ValueError, TimeoutError)) and len(str(error)) < 180 else 'see_private_controller_log'})
+    finally:
+        receipt['fetch_completed_before_science_admission'] = fetch_ok
+        receipt['task_directory_created_by_this_invocation'] = task_created
+        science_phase = receipt['phases'].get('science')
+        receipt['science_child_started'] = bool(science_phase and science_phase['process_started'])
+        receipt['science_partial_work_may_be_unknown'] = (receipt['science_child_started']
+            and 'science_forward_counts' not in receipt)
+        if 'science_forward_counts' not in receipt:
+            receipt['science_forward_counts'] = None if receipt['science_child_started'] else {'attempted': 0, 'completed': 0, 'reason': 'no_scientific_child_started'}
+        try:
+            if freeze is not None:
+                receipt['source_after'] = snapshot(source, freeze, receipt, 'source_after')
+                require(receipt['source_before'] == receipt['source_after'], 'bundle_source_prepost_mismatch')
+            receipt['source_unchanged'] = freeze is not None and receipt['source_before'] == receipt['source_after']
+        except BaseException as error:
+            receipt['source_unchanged'] = False
+            receipt['status'] = 'execution_failed'
+            receipt['errors'].append({'type': type(error).__name__, 'reason': 'source_final_identity_failed'})
+        if fetch_ok:
+            try:
+                receipt['checkpoint_final_identity'] = identity(read(task / 'cache/model.safetensors', FILE_CAP, receipt, 'checkpoint_final_hash'))
+                require(receipt['checkpoint_final_identity'] == {'bytes': MODEL_BYTES, 'sha256': MODEL_SHA}, 'bundle_checkpoint_final_identity')
+            except BaseException as error:
+                receipt['status'] = 'execution_failed'
+                receipt['errors'].append({'type': type(error).__name__, 'reason': 'checkpoint_final_identity_failed'})
+        try:
+            if task_created:
+                pack_results(task, receipt)
+        except BaseException as error:
+            receipt['status'] = 'execution_failed'
+            receipt['errors'].append({'type': type(error).__name__, 'reason': 'result_archive_failed'})
+        if receipt['artifact_errors']:
+            receipt['status'] = 'execution_failed'
+        receipt['operator_wall_seconds_before_receipt'] = time.monotonic() - started
+        receipt['operator_self_cpu_seconds_before_receipt'] = time.process_time() - self_cpu
+        receipt['operator_self_peak_rss_kib_before_receipt'] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        receipt['cost_scope'] = 'Each child has separate owned wait4 CPU/RSS and wall; parent source admission/hash/packing is separate. No unavailable cloud billing or controller cost is set to zero.'
+        raw = (json.dumps(receipt, sort_keys=True, ensure_ascii=False, indent=2, allow_nan=False) + '\n').encode()
+        try:
+            require(task_created, 'bundle_task_directory_not_owned')
+            with (task / 'OPERATOR_RESULT.json').open('xb') as stream:
+                stream.write(raw)
+        except BaseException as error:
+            receipt['status'] = 'execution_failed'
+            receipt['receipt_write_error'] = type(error).__name__
+            raw = (json.dumps(receipt, sort_keys=True, ensure_ascii=False, allow_nan=False) + '\n').encode()
+        print(raw.decode(), end='', flush=True)
+    return 0 if receipt['status'].startswith('completed_') else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

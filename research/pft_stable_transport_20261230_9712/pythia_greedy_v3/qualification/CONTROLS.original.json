@@ -1,0 +1,1171 @@
+{
+  "assertions_attempted": 434,
+  "assertions_completed": 434,
+  "attempted_groups": 8,
+  "cases": [
+    {
+      "expected_error": null,
+      "kind": "direct_real_lineage",
+      "label": "actual_frozen_lineage_and_policy",
+      "returned": {
+        "current_model_asset_roster": [
+          "config.json"
+        ],
+        "model_compatibility_proven_by_preflight": false,
+        "new_tokenization_calls": 0,
+        "original_assets_manifest": {
+          "bytes": 984,
+          "sha256": "cdc53a4dba8a2b1ed7deaca4a02e471bc524d5e36e1b8c7f2e24028399c562e3"
+        },
+        "original_source_manifest": {
+          "bytes": 1238,
+          "sha256": "bb711a240f566be78cd19f60131685a208a5cd0b2b762124ae22916892da1542"
+        },
+        "preflight_report": {
+          "bytes": 15275,
+          "sha256": "151476aa26aebf56469846a4de500e57e928dc7a513c44664d45ef6d3e4854ac"
+        },
+        "prepared_inputs": {
+          "bytes": 12060,
+          "sha256": "54ae17f938ad30bb7dbaf630d680457485346c86eb2d874d7efad2b7c10ea065"
+        },
+        "scope": "reuse_completed_public_tokenization_only_no_model_qualification",
+        "software_lock": {
+          "bytes": 1399,
+          "sha256": "834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"
+        },
+        "status": "bound_prior_tokenization_evidence",
+        "tokenizer_payload_reread_in_this_science": false
+      }
+    },
+    {
+      "error": {
+        "message": "lineage_loader_policy_exact_type_and_value",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_loader_policy_exact_type_and_value",
+      "kind": "direct_real_lineage",
+      "label": "policy_bool_as_integer"
+    },
+    {
+      "error": {
+        "message": "lineage_loader_policy_exact_type_and_value",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_loader_policy_exact_type_and_value",
+      "kind": "direct_real_lineage",
+      "label": "policy_integer_as_float"
+    },
+    {
+      "error": {
+        "message": "lineage_loader_policy_exact_type_and_value",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_loader_policy_exact_type_and_value",
+      "kind": "direct_real_lineage",
+      "label": "policy_unknown_key"
+    },
+    {
+      "error": {
+        "message": "lineage_prior_failed_source_exact",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_prior_failed_source_exact",
+      "kind": "direct_real_lineage",
+      "label": "prior_source_changed"
+    },
+    {
+      "error": {
+        "message": "lineage_prior_failed_source_exact",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_prior_failed_source_exact",
+      "kind": "direct_real_lineage",
+      "label": "prior_source_wrong_type"
+    },
+    {
+      "error": {
+        "message": "lineage_scientific_change_flag_must_be_false",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_scientific_change_flag_must_be_false",
+      "kind": "direct_real_lineage",
+      "label": "unchanged_flag_integer_zero"
+    },
+    {
+      "error": {
+        "message": "lineage_scientific_change_flag_must_be_false",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_scientific_change_flag_must_be_false",
+      "kind": "direct_real_lineage",
+      "label": "unchanged_flag_true"
+    },
+    {
+      "error": {
+        "message": "lineage_compatibility_fields_missing",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_compatibility_fields_missing",
+      "kind": "direct_real_lineage",
+      "label": "missing_loader_compatibility"
+    },
+    {
+      "error": {
+        "message": "lineage_compatibility_fields_missing",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_compatibility_fields_missing",
+      "kind": "direct_real_lineage",
+      "label": "missing_prior_failed_source_sha256"
+    },
+    {
+      "error": {
+        "message": "lineage_compatibility_fields_missing",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_compatibility_fields_missing",
+      "kind": "direct_real_lineage",
+      "label": "missing_scientific_thresholds_algorithm_and_caps_changed"
+    },
+    {
+      "error": {
+        "message": "lineage_protocol_exact_additions",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_protocol_exact_additions",
+      "kind": "direct_real_lineage",
+      "label": "unknown_top_level"
+    },
+    {
+      "error": {
+        "message": "lineage_existing_execution_exact",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_existing_execution_exact",
+      "kind": "direct_real_lineage",
+      "label": "missing_old_lineage"
+    },
+    {
+      "error": {
+        "message": "lineage_existing_model_assets_exact",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_existing_model_assets_exact",
+      "kind": "direct_real_lineage",
+      "label": "missing_old_assets"
+    },
+    {
+      "error": {
+        "message": "lineage_existing_execution_exact",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_existing_execution_exact",
+      "kind": "direct_real_lineage",
+      "label": "lineage_nested_unknown"
+    },
+    {
+      "error": {
+        "message": "lineage_existing_execution_exact",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_existing_execution_exact",
+      "kind": "direct_real_lineage",
+      "label": "lineage_bytes_float"
+    },
+    {
+      "error": {
+        "message": "lineage_existing_model_assets_exact",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_existing_model_assets_exact",
+      "kind": "direct_real_lineage",
+      "label": "old_assets_hash_changed"
+    },
+    {
+      "error": {
+        "message": "lineage_existing_model_assets_exact",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_existing_model_assets_exact",
+      "kind": "direct_real_lineage",
+      "label": "old_assets_type_changed"
+    },
+    {
+      "error": {
+        "message": "lineage_original_scientific_field_changed",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_original_scientific_field_changed",
+      "kind": "direct_real_lineage",
+      "label": "original_margin_changed"
+    },
+    {
+      "error": {
+        "message": "lineage_original_scientific_field_changed",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_original_scientific_field_changed",
+      "kind": "direct_real_lineage",
+      "label": "original_candidate_count_float"
+    },
+    {
+      "error": {
+        "message": "lineage_original_scientific_field_changed",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_original_scientific_field_changed",
+      "kind": "direct_real_lineage",
+      "label": "original_autograd_bool"
+    },
+    {
+      "error": {
+        "message": "lineage_original_scientific_field_changed",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_original_scientific_field_changed",
+      "kind": "direct_real_lineage",
+      "label": "original_cache_integer"
+    },
+    {
+      "error": {
+        "message": "lineage_protocol_exact_additions",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_protocol_exact_additions",
+      "kind": "direct_real_lineage",
+      "label": "original_none_field_missing"
+    },
+    {
+      "kind": "static_late_binding_wiring",
+      "runner_identity": {
+        "bytes": 28777,
+        "sha256": "fa29fdc207d5d919d59c391a40877ddb3683a3e9be002143ce1664937523f83f"
+      },
+      "scope": "AST wiring only, no numeric module import or successful model claim",
+      "static_wiring_passed": true
+    },
+    {
+      "calls": {
+        "greedy_io.py:read_bound": 6,
+        "greedy_io.py:sha": 19,
+        "greedy_io.py:source_module_bindings": 1,
+        "greedy_io.py:verify_roster": 2,
+        "greedy_lineage.py:<genexpr>": 70,
+        "greedy_lineage.py:<module>": 1,
+        "greedy_lineage.py:bound_json": 5,
+        "greedy_lineage.py:canonical_json": 73,
+        "greedy_lineage.py:check": 137,
+        "greedy_lineage.py:identity": 5,
+        "greedy_lineage.py:pairs": 105,
+        "greedy_lineage.py:require": 617,
+        "greedy_lineage.py:validated_legacy_protocol": 1,
+        "greedy_lineage.py:verify_preflight_lineage": 1,
+        "prepare_public_inputs.py:<module>": 1,
+        "run_greedy_replay.py:<genexpr>": 504,
+        "run_greedy_replay.py:perform": 1,
+        "run_greedy_replay.py:validate_inputs": 1
+      },
+      "config_roster": {
+        "config.json": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+      },
+      "core_not_yet_imported": true,
+      "expected_error": null,
+      "kind": "unmodified_real_perform_prefix",
+      "label": "actual_real_prefix",
+      "load_counts": {
+        "config_attempted": 0,
+        "config_completed": 0,
+        "model_init_attempted": 0,
+        "model_init_completed": 0,
+        "model_to_f32_cpu_attempted": 0,
+        "model_to_f32_cpu_completed": 0,
+        "safetensors_load_attempted": 0,
+        "safetensors_load_completed": 0,
+        "strict_state_load_attempted": 0,
+        "strict_state_load_completed": 0
+      },
+      "model_loading_qualified": false,
+      "protected_prefix_count": 32,
+      "runner_identity": {
+        "bytes": 28777,
+        "sha256": "fa29fdc207d5d919d59c391a40877ddb3683a3e9be002143ce1664937523f83f"
+      },
+      "sentinel_reached": true,
+      "source_roster_contains_core": true,
+      "stop_line": 205,
+      "stop_statement": "import greedy_core",
+      "token_prefix_count": 12
+    },
+    {
+      "calls": {
+        "greedy_io.py:read_bound": 1,
+        "greedy_io.py:sha": 5,
+        "greedy_io.py:source_module_bindings": 1,
+        "greedy_io.py:verify_roster": 1,
+        "greedy_lineage.py:<module>": 1,
+        "prepare_public_inputs.py:<module>": 1,
+        "run_greedy_replay.py:perform": 1
+      },
+      "error": {
+        "message": "roster_file_identity_mismatch",
+        "type": "ValueError"
+      },
+      "expected_error": "roster_file_identity_mismatch",
+      "kind": "unmodified_real_perform_prefix",
+      "label": "changed_core_bytes",
+      "load_counts": {
+        "config_attempted": 0,
+        "config_completed": 0,
+        "model_init_attempted": 0,
+        "model_init_completed": 0,
+        "model_to_f32_cpu_attempted": 0,
+        "model_to_f32_cpu_completed": 0,
+        "safetensors_load_attempted": 0,
+        "safetensors_load_completed": 0,
+        "strict_state_load_attempted": 0,
+        "strict_state_load_completed": 0
+      },
+      "model_loading_qualified": false,
+      "runner_identity": {
+        "bytes": 28777,
+        "sha256": "fa29fdc207d5d919d59c391a40877ddb3683a3e9be002143ce1664937523f83f"
+      },
+      "sentinel_reached": false,
+      "stop_line": 205,
+      "stop_statement": "import greedy_core"
+    },
+    {
+      "calls": {
+        "greedy_io.py:read_bound": 2,
+        "greedy_io.py:sha": 14,
+        "greedy_io.py:source_module_bindings": 1,
+        "greedy_io.py:verify_roster": 1,
+        "greedy_lineage.py:<module>": 1,
+        "prepare_public_inputs.py:<module>": 1,
+        "run_greedy_replay.py:perform": 1
+      },
+      "error": {
+        "message": "bound_file_sha256_mismatch",
+        "type": "ValueError"
+      },
+      "expected_error": "bound_file_sha256_mismatch",
+      "kind": "unmodified_real_perform_prefix",
+      "label": "protocol_hash_mismatch",
+      "load_counts": {
+        "config_attempted": 0,
+        "config_completed": 0,
+        "model_init_attempted": 0,
+        "model_init_completed": 0,
+        "model_to_f32_cpu_attempted": 0,
+        "model_to_f32_cpu_completed": 0,
+        "safetensors_load_attempted": 0,
+        "safetensors_load_completed": 0,
+        "strict_state_load_attempted": 0,
+        "strict_state_load_completed": 0
+      },
+      "model_loading_qualified": false,
+      "runner_identity": {
+        "bytes": 28777,
+        "sha256": "fa29fdc207d5d919d59c391a40877ddb3683a3e9be002143ce1664937523f83f"
+      },
+      "sentinel_reached": false,
+      "stop_line": 205,
+      "stop_statement": "import greedy_core"
+    },
+    {
+      "calls": {
+        "greedy_io.py:read_bound": 2,
+        "greedy_io.py:sha": 14,
+        "greedy_io.py:source_module_bindings": 1,
+        "greedy_io.py:verify_roster": 1,
+        "greedy_lineage.py:<module>": 1,
+        "prepare_public_inputs.py:<module>": 1,
+        "run_greedy_replay.py:perform": 1
+      },
+      "error": {
+        "message": "protocol_source_or_model_identity",
+        "type": "ValueError"
+      },
+      "expected_error": "protocol_source_or_model_identity",
+      "kind": "unmodified_real_perform_prefix",
+      "label": "protocol_source_binding",
+      "load_counts": {
+        "config_attempted": 0,
+        "config_completed": 0,
+        "model_init_attempted": 0,
+        "model_init_completed": 0,
+        "model_to_f32_cpu_attempted": 0,
+        "model_to_f32_cpu_completed": 0,
+        "safetensors_load_attempted": 0,
+        "safetensors_load_completed": 0,
+        "strict_state_load_attempted": 0,
+        "strict_state_load_completed": 0
+      },
+      "model_loading_qualified": false,
+      "runner_identity": {
+        "bytes": 28777,
+        "sha256": "fa29fdc207d5d919d59c391a40877ddb3683a3e9be002143ce1664937523f83f"
+      },
+      "sentinel_reached": false,
+      "stop_line": 205,
+      "stop_statement": "import greedy_core"
+    },
+    {
+      "calls": {
+        "greedy_io.py:read_bound": 2,
+        "greedy_io.py:sha": 14,
+        "greedy_io.py:source_module_bindings": 1,
+        "greedy_io.py:verify_roster": 1,
+        "greedy_lineage.py:<module>": 1,
+        "prepare_public_inputs.py:<module>": 1,
+        "run_greedy_replay.py:perform": 1
+      },
+      "error": {
+        "message": "protocol_source_or_model_identity",
+        "type": "ValueError"
+      },
+      "expected_error": "protocol_source_or_model_identity",
+      "kind": "unmodified_real_perform_prefix",
+      "label": "protocol_model_revision",
+      "load_counts": {
+        "config_attempted": 0,
+        "config_completed": 0,
+        "model_init_attempted": 0,
+        "model_init_completed": 0,
+        "model_to_f32_cpu_attempted": 0,
+        "model_to_f32_cpu_completed": 0,
+        "safetensors_load_attempted": 0,
+        "safetensors_load_completed": 0,
+        "strict_state_load_attempted": 0,
+        "strict_state_load_completed": 0
+      },
+      "model_loading_qualified": false,
+      "runner_identity": {
+        "bytes": 28777,
+        "sha256": "fa29fdc207d5d919d59c391a40877ddb3683a3e9be002143ce1664937523f83f"
+      },
+      "sentinel_reached": false,
+      "stop_line": 205,
+      "stop_statement": "import greedy_core"
+    },
+    {
+      "calls": {
+        "greedy_io.py:read_bound": 3,
+        "greedy_io.py:sha": 15,
+        "greedy_io.py:source_module_bindings": 1,
+        "greedy_io.py:verify_roster": 1,
+        "greedy_lineage.py:<module>": 1,
+        "prepare_public_inputs.py:<module>": 1,
+        "run_greedy_replay.py:<genexpr>": 14,
+        "run_greedy_replay.py:perform": 1
+      },
+      "error": {
+        "message": "bound_file_sha256_mismatch",
+        "type": "ValueError"
+      },
+      "expected_error": "bound_file_sha256_mismatch",
+      "kind": "unmodified_real_perform_prefix",
+      "label": "inputs_hash_mismatch",
+      "load_counts": {
+        "config_attempted": 0,
+        "config_completed": 0,
+        "model_init_attempted": 0,
+        "model_init_completed": 0,
+        "model_to_f32_cpu_attempted": 0,
+        "model_to_f32_cpu_completed": 0,
+        "safetensors_load_attempted": 0,
+        "safetensors_load_completed": 0,
+        "strict_state_load_attempted": 0,
+        "strict_state_load_completed": 0
+      },
+      "model_loading_qualified": false,
+      "runner_identity": {
+        "bytes": 28777,
+        "sha256": "fa29fdc207d5d919d59c391a40877ddb3683a3e9be002143ce1664937523f83f"
+      },
+      "sentinel_reached": false,
+      "stop_line": 205,
+      "stop_statement": "import greedy_core"
+    },
+    {
+      "calls": {
+        "greedy_io.py:read_bound": 4,
+        "greedy_io.py:sha": 16,
+        "greedy_io.py:source_module_bindings": 1,
+        "greedy_io.py:verify_roster": 1,
+        "greedy_lineage.py:<module>": 1,
+        "prepare_public_inputs.py:<module>": 1,
+        "run_greedy_replay.py:<genexpr>": 14,
+        "run_greedy_replay.py:perform": 1
+      },
+      "error": {
+        "message": "bound_file_sha256_mismatch",
+        "type": "ValueError"
+      },
+      "expected_error": "bound_file_sha256_mismatch",
+      "kind": "unmodified_real_perform_prefix",
+      "label": "software_hash_mismatch",
+      "load_counts": {
+        "config_attempted": 0,
+        "config_completed": 0,
+        "model_init_attempted": 0,
+        "model_init_completed": 0,
+        "model_to_f32_cpu_attempted": 0,
+        "model_to_f32_cpu_completed": 0,
+        "safetensors_load_attempted": 0,
+        "safetensors_load_completed": 0,
+        "strict_state_load_attempted": 0,
+        "strict_state_load_completed": 0
+      },
+      "model_loading_qualified": false,
+      "runner_identity": {
+        "bytes": 28777,
+        "sha256": "fa29fdc207d5d919d59c391a40877ddb3683a3e9be002143ce1664937523f83f"
+      },
+      "sentinel_reached": false,
+      "stop_line": 205,
+      "stop_statement": "import greedy_core"
+    },
+    {
+      "calls": {
+        "greedy_io.py:read_bound": 5,
+        "greedy_io.py:sha": 17,
+        "greedy_io.py:source_module_bindings": 1,
+        "greedy_io.py:verify_roster": 1,
+        "greedy_lineage.py:<module>": 1,
+        "prepare_public_inputs.py:<module>": 1,
+        "run_greedy_replay.py:<genexpr>": 14,
+        "run_greedy_replay.py:perform": 1
+      },
+      "error": {
+        "message": "bound_file_sha256_mismatch",
+        "type": "ValueError"
+      },
+      "expected_error": "bound_file_sha256_mismatch",
+      "kind": "unmodified_real_perform_prefix",
+      "label": "original_assets_hash_mismatch",
+      "load_counts": {
+        "config_attempted": 0,
+        "config_completed": 0,
+        "model_init_attempted": 0,
+        "model_init_completed": 0,
+        "model_to_f32_cpu_attempted": 0,
+        "model_to_f32_cpu_completed": 0,
+        "safetensors_load_attempted": 0,
+        "safetensors_load_completed": 0,
+        "strict_state_load_attempted": 0,
+        "strict_state_load_completed": 0
+      },
+      "model_loading_qualified": false,
+      "runner_identity": {
+        "bytes": 28777,
+        "sha256": "fa29fdc207d5d919d59c391a40877ddb3683a3e9be002143ce1664937523f83f"
+      },
+      "sentinel_reached": false,
+      "stop_line": 205,
+      "stop_statement": "import greedy_core"
+    },
+    {
+      "calls": {
+        "greedy_io.py:read_bound": 5,
+        "greedy_io.py:sha": 17,
+        "greedy_io.py:source_module_bindings": 1,
+        "greedy_io.py:verify_roster": 1,
+        "greedy_lineage.py:<genexpr>": 34,
+        "greedy_lineage.py:<module>": 1,
+        "greedy_lineage.py:canonical_json": 2,
+        "greedy_lineage.py:check": 42,
+        "greedy_lineage.py:require": 41,
+        "greedy_lineage.py:validated_legacy_protocol": 1,
+        "greedy_lineage.py:verify_preflight_lineage": 1,
+        "prepare_public_inputs.py:<module>": 1,
+        "run_greedy_replay.py:<genexpr>": 14,
+        "run_greedy_replay.py:perform": 1
+      },
+      "error": {
+        "message": "lineage_loader_policy_exact_type_and_value",
+        "type": "ValueError"
+      },
+      "expected_error": "lineage_loader_policy_exact_type_and_value",
+      "kind": "unmodified_real_perform_prefix",
+      "label": "actual_lineage_policy_type_gate",
+      "load_counts": {
+        "config_attempted": 0,
+        "config_completed": 0,
+        "model_init_attempted": 0,
+        "model_init_completed": 0,
+        "model_to_f32_cpu_attempted": 0,
+        "model_to_f32_cpu_completed": 0,
+        "safetensors_load_attempted": 0,
+        "safetensors_load_completed": 0,
+        "strict_state_load_attempted": 0,
+        "strict_state_load_completed": 0
+      },
+      "model_loading_qualified": false,
+      "runner_identity": {
+        "bytes": 28777,
+        "sha256": "fa29fdc207d5d919d59c391a40877ddb3683a3e9be002143ce1664937523f83f"
+      },
+      "sentinel_reached": false,
+      "stop_line": 205,
+      "stop_statement": "import greedy_core"
+    },
+    {
+      "calls": {
+        "greedy_io.py:read_bound": 6,
+        "greedy_io.py:sha": 18,
+        "greedy_io.py:source_module_bindings": 1,
+        "greedy_io.py:verify_roster": 1,
+        "greedy_lineage.py:<genexpr>": 70,
+        "greedy_lineage.py:<module>": 1,
+        "greedy_lineage.py:bound_json": 5,
+        "greedy_lineage.py:canonical_json": 73,
+        "greedy_lineage.py:check": 137,
+        "greedy_lineage.py:identity": 5,
+        "greedy_lineage.py:pairs": 105,
+        "greedy_lineage.py:require": 617,
+        "greedy_lineage.py:validated_legacy_protocol": 1,
+        "greedy_lineage.py:verify_preflight_lineage": 1,
+        "prepare_public_inputs.py:<module>": 1,
+        "run_greedy_replay.py:<genexpr>": 14,
+        "run_greedy_replay.py:perform": 1
+      },
+      "error": {
+        "message": "bound_file_sha256_mismatch",
+        "type": "ValueError"
+      },
+      "expected_error": "bound_file_sha256_mismatch",
+      "kind": "unmodified_real_perform_prefix",
+      "label": "model_assets_hash_mismatch",
+      "load_counts": {
+        "config_attempted": 0,
+        "config_completed": 0,
+        "model_init_attempted": 0,
+        "model_init_completed": 0,
+        "model_to_f32_cpu_attempted": 0,
+        "model_to_f32_cpu_completed": 0,
+        "safetensors_load_attempted": 0,
+        "safetensors_load_completed": 0,
+        "strict_state_load_attempted": 0,
+        "strict_state_load_completed": 0
+      },
+      "model_loading_qualified": false,
+      "runner_identity": {
+        "bytes": 28777,
+        "sha256": "fa29fdc207d5d919d59c391a40877ddb3683a3e9be002143ce1664937523f83f"
+      },
+      "sentinel_reached": false,
+      "stop_line": 205,
+      "stop_statement": "import greedy_core"
+    },
+    {
+      "calls": {
+        "greedy_io.py:read_bound": 6,
+        "greedy_io.py:sha": 18,
+        "greedy_io.py:source_module_bindings": 1,
+        "greedy_io.py:verify_roster": 2,
+        "greedy_lineage.py:<genexpr>": 70,
+        "greedy_lineage.py:<module>": 1,
+        "greedy_lineage.py:bound_json": 5,
+        "greedy_lineage.py:canonical_json": 73,
+        "greedy_lineage.py:check": 137,
+        "greedy_lineage.py:identity": 5,
+        "greedy_lineage.py:pairs": 105,
+        "greedy_lineage.py:require": 617,
+        "greedy_lineage.py:validated_legacy_protocol": 1,
+        "greedy_lineage.py:verify_preflight_lineage": 1,
+        "prepare_public_inputs.py:<module>": 1,
+        "run_greedy_replay.py:<genexpr>": 14,
+        "run_greedy_replay.py:perform": 1
+      },
+      "error": {
+        "message": "roster_file_identity_mismatch",
+        "type": "ValueError"
+      },
+      "expected_error": "roster_file_identity_mismatch",
+      "kind": "unmodified_real_perform_prefix",
+      "label": "cached_config_hash_mismatch",
+      "load_counts": {
+        "config_attempted": 0,
+        "config_completed": 0,
+        "model_init_attempted": 0,
+        "model_init_completed": 0,
+        "model_to_f32_cpu_attempted": 0,
+        "model_to_f32_cpu_completed": 0,
+        "safetensors_load_attempted": 0,
+        "safetensors_load_completed": 0,
+        "strict_state_load_attempted": 0,
+        "strict_state_load_completed": 0
+      },
+      "model_loading_qualified": false,
+      "runner_identity": {
+        "bytes": 28777,
+        "sha256": "fa29fdc207d5d919d59c391a40877ddb3683a3e9be002143ce1664937523f83f"
+      },
+      "sentinel_reached": false,
+      "stop_line": 205,
+      "stop_statement": "import greedy_core"
+    },
+    {
+      "error": {
+        "message": "input_target_sequence_contract",
+        "type": "ValueError"
+      },
+      "expected_error": "input_target_sequence_contract",
+      "kind": "direct_real_input_validator",
+      "label": "target_sequence_length"
+    },
+    {
+      "error": {
+        "message": "input_prefix_overlap",
+        "type": "ValueError"
+      },
+      "expected_error": "input_prefix_overlap",
+      "kind": "direct_real_input_validator",
+      "label": "protected_target_prefix_overlap"
+    },
+    {
+      "error": {
+        "message": "input_count_cap_or_edited_ids_binding",
+        "type": "ValueError"
+      },
+      "expected_error": "input_count_cap_or_edited_ids_binding",
+      "kind": "direct_real_input_validator",
+      "label": "processed_position_cap_binding"
+    }
+  ],
+  "errors": [],
+  "fixture_counts": {
+    "direct_lineage_attempts": 23,
+    "direct_lineage_rejections": 22,
+    "direct_lineage_returns": 1,
+    "direct_validate_inputs_attempts": 3,
+    "direct_validate_inputs_rejections": 3,
+    "fixture_bytes_copied": 1836978,
+    "fixture_copies": 11,
+    "fixture_files_copied": 286,
+    "nested_subprocesses": 0,
+    "real_model_or_weight_or_tensor_operations": 0,
+    "real_perform_attempts": 11,
+    "real_perform_preimport_boundaries": 1,
+    "real_perform_rejections": 10,
+    "static_binding_wiring_checks": 1
+  },
+  "freeze": {
+    "bytes": 6413,
+    "sha256": "83844a6ea08c95d240040565159f41a243c22e5658337aa6f4366433e94afbf2"
+  },
+  "groups": [
+    {
+      "assertions_after": 4,
+      "assertions_before": 1,
+      "cases_after": 1,
+      "cases_before": 0,
+      "name": "typed_lineage_positive",
+      "status": "passed",
+      "wall_seconds": 0.005866037001396762
+    },
+    {
+      "assertions_after": 18,
+      "assertions_before": 4,
+      "cases_after": 8,
+      "cases_before": 1,
+      "name": "compatibility_field_values_and_types",
+      "status": "passed",
+      "wall_seconds": 0.10778007599947159
+    },
+    {
+      "assertions_after": 38,
+      "assertions_before": 18,
+      "cases_after": 18,
+      "cases_before": 8,
+      "name": "exact_added_field_roster",
+      "status": "passed",
+      "wall_seconds": 0.1298442029983562
+    },
+    {
+      "assertions_after": 48,
+      "assertions_before": 38,
+      "cases_after": 23,
+      "cases_before": 18,
+      "name": "original_scientific_fields",
+      "status": "passed",
+      "wall_seconds": 0.031608459998096805
+    },
+    {
+      "assertions_after": 88,
+      "assertions_before": 48,
+      "cases_after": 25,
+      "cases_before": 23,
+      "name": "real_perform_prefix_positive",
+      "status": "passed",
+      "wall_seconds": 0.3385078479986987
+    },
+    {
+      "assertions_after": 224,
+      "assertions_before": 88,
+      "cases_after": 29,
+      "cases_before": 25,
+      "name": "real_perform_source_and_protocol_gates",
+      "status": "passed",
+      "wall_seconds": 0.36211285600074916
+    },
+    {
+      "assertions_after": 360,
+      "assertions_before": 224,
+      "cases_after": 33,
+      "cases_before": 29,
+      "name": "real_perform_prepared_asset_gates",
+      "status": "passed",
+      "wall_seconds": 0.3690197489995626
+    },
+    {
+      "assertions_after": 431,
+      "assertions_before": 360,
+      "cases_after": 38,
+      "cases_before": 33,
+      "name": "config_roster_and_real_input_validation",
+      "status": "passed",
+      "wall_seconds": 0.40170948400191264
+    }
+  ],
+  "parent_audit_counts": {
+    "network_attempts": 0,
+    "numerical_module_import_attempts": 0,
+    "subprocess_attempts": 0,
+    "weight_or_npz_open_attempts": 0
+  },
+  "passed_groups": 8,
+  "process_limits_observed": {
+    "RLIMIT_AS": [
+      536870912,
+      536870912
+    ],
+    "RLIMIT_CORE": [
+      0,
+      0
+    ],
+    "RLIMIT_CPU": [
+      30,
+      35
+    ],
+    "RLIMIT_FSIZE": [
+      4194304,
+      4194304
+    ],
+    "RLIMIT_NOFILE": [
+      128,
+      128
+    ],
+    "affinity": [
+      0
+    ],
+    "nice": 15
+  },
+  "schema": "hepta.pythia.lineage-real-prefix-qualification.v3",
+  "scope": {
+    "checkpoint_downloads_or_opens": 0,
+    "cloud_calls": 0,
+    "guard_scope": "Python audit with fixed reviewed sources; not OS native isolation",
+    "model_forwards": 0,
+    "old_suites": 0,
+    "perform_is_not_stubbed": true,
+    "real_model_or_tokenizer_instances": 0,
+    "real_production_perform_stops_before_first_numeric_import": true,
+    "sentinel_is_not_model_loading_qualification": true,
+    "tensor_operations": 0
+  },
+  "self_cost_before_receipt": {
+    "cpu_seconds": 1.754086085,
+    "peak_rss_kib": 21820,
+    "scope": "Only qualification process; no nested children; outer wait4 measures this whole child.",
+    "wall_seconds": 1.7586120319974725
+  },
+  "source_after": {
+    "production": {
+      "PUBLIC_GREEDY_COMPAT_COLAB_V3.py": {
+        "bytes": 88047,
+        "sha256": "781becd3dafc00a535f302ddab3508c6e783d97abb87826f4ab85dc241038f63"
+      },
+      "PUBLIC_GREEDY_COMPAT_SOURCE_PACK_V3.zip": {
+        "bytes": 55792,
+        "sha256": "4b95df0031495a01a7050f5ad4032a481a62c6fce080b4e702fb300865580808"
+      },
+      "STATIC_PREPARATION_V3.private.json": {
+        "bytes": 2402,
+        "sha256": "8c7c1dcc12dbed8d9b4cdef2fa0cb79411869546c1bedc84fc0eb33c88d3a212"
+      },
+      "public_model_bundle_v3.py.in": {
+        "bytes": 18285,
+        "sha256": "6b6617b8b17c437775db183129798724ca149350d6614ef7aa58e38ea560c88f"
+      },
+      "source/EXECUTION_PROTOCOL.json": {
+        "bytes": 9331,
+        "sha256": "a1393132f15686da1aa8e3d6a191e68890693024d3fd2b7af8c5cdbe572f3d5b"
+      },
+      "source/MODEL_LOAD_ASSETS.json": {
+        "bytes": 583,
+        "sha256": "954f60c9cb0c1d51e453a04c6123580c47f984bc5a718874e53dc087e72c4bdc"
+      },
+      "source/SCIENTIFIC_PROTOCOL.json": {
+        "bytes": 4163,
+        "sha256": "43e8b4de5ea5e2eb201ef0a5584ca8403bba39dbfade05ca9c2671a0b0150af0"
+      },
+      "source/SOURCE_PACK_FREEZE.json": {
+        "bytes": 3848,
+        "sha256": "10011684ff4dbcc47f50f8b83c5bb4346806e0be3e400ca348d273da680286fe"
+      },
+      "source/config.json": {
+        "bytes": 698,
+        "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+      },
+      "source/phase_bootstrap.py": {
+        "bytes": 6931,
+        "sha256": "54dce0b5d2f8053be62dbe973fee4a2d69a82c0368ba716d7b2471d825baeb8c"
+      },
+      "source/pre_fetch_environment.py": {
+        "bytes": 2703,
+        "sha256": "775bbb0b258e8889ed2be5028527a03fe6d2c3ea05357976d792d7899f587325"
+      },
+      "source/prepared/INPUTS.json": {
+        "bytes": 12060,
+        "sha256": "54ae17f938ad30bb7dbaf630d680457485346c86eb2d874d7efad2b7c10ea065"
+      },
+      "source/prepared/ORIGINAL_ASSETS_MANIFEST.json": {
+        "bytes": 984,
+        "sha256": "cdc53a4dba8a2b1ed7deaca4a02e471bc524d5e36e1b8c7f2e24028399c562e3"
+      },
+      "source/prepared/ORIGINAL_SCIENTIFIC_PROTOCOL.json": {
+        "bytes": 1636,
+        "sha256": "3fc7e2cc775dd21703548ac6e0788c81f3a799bde6f2bac6171aeabf0c2663a8"
+      },
+      "source/prepared/ORIGINAL_SOURCE_MANIFEST.json": {
+        "bytes": 1238,
+        "sha256": "bb711a240f566be78cd19f60131685a208a5cd0b2b762124ae22916892da1542"
+      },
+      "source/prepared/PREFLIGHT_REPORT.json": {
+        "bytes": 15275,
+        "sha256": "151476aa26aebf56469846a4de500e57e928dc7a513c44664d45ef6d3e4854ac"
+      },
+      "source/prepared/PREPARATION_STATUS.json": {
+        "bytes": 889,
+        "sha256": "da3ae7dbb647a2944e574e05528fbcf7d3eedddabe4eb6af9dbc1cb04ae36e15"
+      },
+      "source/prepared/SOFTWARE_LOCK.json": {
+        "bytes": 1399,
+        "sha256": "834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"
+      },
+      "source/public_checkpoint_fetch.py": {
+        "bytes": 12643,
+        "sha256": "e38fcab1d764fed9f256b762d28bdc9ab4df980a3d59c58fec38cc903755735a"
+      },
+      "source/science/SOURCE_MANIFEST.json": {
+        "bytes": 1751,
+        "sha256": "38b9a4dc5b8ad6839cdbc2f856bc076f509b2d2df7a014659e427fcc1a4d6208"
+      },
+      "source/science/greedy_core.py": {
+        "bytes": 9209,
+        "sha256": "9949f35f41c309e5b442b449dbd05e2fa3396099950efa28cdcae44490426a73"
+      },
+      "source/science/greedy_io.py": {
+        "bytes": 3909,
+        "sha256": "4ff8ea05f59a7e08cea6f30ee0717671acc144513d900afbe2cddddd605eed2e"
+      },
+      "source/science/greedy_lineage.py": {
+        "bytes": 8535,
+        "sha256": "11175b007f3ea0ac699ad2850cb67514ed38e6c7403a5a5fddd8ad827115cccf"
+      },
+      "source/science/greedy_loader_compat.py": {
+        "bytes": 9194,
+        "sha256": "0dbf91e380cfb0aa36fb8f657c302d8ff4da6b956b50503c54e924c4a4ef374b"
+      },
+      "source/science/prepare_public_inputs.py": {
+        "bytes": 9995,
+        "sha256": "5b15551f21512db58c43e8808b19eb6a04f36659e675a366542968d1ec0fe85d"
+      },
+      "source/science/run_greedy_replay.py": {
+        "bytes": 28777,
+        "sha256": "fa29fdc207d5d919d59c391a40877ddb3683a3e9be002143ce1664937523f83f"
+      },
+      "source/science/test_replay_contract.py": {
+        "bytes": 7180,
+        "sha256": "7eaf43d5649194f3cb28e9a2302b5924a9b5da2652a763708805eb33e60479ef"
+      },
+      "source/science/test_v2_binding.py": {
+        "bytes": 8077,
+        "sha256": "c6ad5b819db0cae0169e48fe6d2691b20af1093e4fd3acfd66e6853fe3ed7900"
+      },
+      "source/wire_process_cleanup_v2.py": {
+        "bytes": 5292,
+        "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+      }
+    },
+    "qualification": {
+      "QUALIFICATION_PROTOCOL_V3.json": {
+        "bytes": 4218,
+        "sha256": "77bdcb1a0ba852ca81cb4f15f7772fa35aa216c4180b2df5098a98268d62c88b"
+      },
+      "control_common.py": {
+        "bytes": 13149,
+        "sha256": "9cbf7644c8aa17a8b9a60f7f9fea3d339077e8ed15280a6ec3346701466a7d70"
+      },
+      "qualification_operator.py": {
+        "bytes": 9582,
+        "sha256": "6ef3b19fb2a3e251bc6249ebd6872f46b0597c4848f75218d4a6b4b5ff535e06"
+      },
+      "run_boundary_qualification.py": {
+        "bytes": 8017,
+        "sha256": "81a99fc09afcc04c26e8f189c0f71d5e97265e71e423417650e165ad78605cd0"
+      },
+      "test_lineage.py": {
+        "bytes": 9396,
+        "sha256": "7d94ca422a097ea4f6f61027e3a5637f59988b2cd15834e2623a09d278e1b999"
+      }
+    }
+  },
+  "source_before": {
+    "production": {
+      "PUBLIC_GREEDY_COMPAT_COLAB_V3.py": {
+        "bytes": 88047,
+        "sha256": "781becd3dafc00a535f302ddab3508c6e783d97abb87826f4ab85dc241038f63"
+      },
+      "PUBLIC_GREEDY_COMPAT_SOURCE_PACK_V3.zip": {
+        "bytes": 55792,
+        "sha256": "4b95df0031495a01a7050f5ad4032a481a62c6fce080b4e702fb300865580808"
+      },
+      "STATIC_PREPARATION_V3.private.json": {
+        "bytes": 2402,
+        "sha256": "8c7c1dcc12dbed8d9b4cdef2fa0cb79411869546c1bedc84fc0eb33c88d3a212"
+      },
+      "public_model_bundle_v3.py.in": {
+        "bytes": 18285,
+        "sha256": "6b6617b8b17c437775db183129798724ca149350d6614ef7aa58e38ea560c88f"
+      },
+      "source/EXECUTION_PROTOCOL.json": {
+        "bytes": 9331,
+        "sha256": "a1393132f15686da1aa8e3d6a191e68890693024d3fd2b7af8c5cdbe572f3d5b"
+      },
+      "source/MODEL_LOAD_ASSETS.json": {
+        "bytes": 583,
+        "sha256": "954f60c9cb0c1d51e453a04c6123580c47f984bc5a718874e53dc087e72c4bdc"
+      },
+      "source/SCIENTIFIC_PROTOCOL.json": {
+        "bytes": 4163,
+        "sha256": "43e8b4de5ea5e2eb201ef0a5584ca8403bba39dbfade05ca9c2671a0b0150af0"
+      },
+      "source/SOURCE_PACK_FREEZE.json": {
+        "bytes": 3848,
+        "sha256": "10011684ff4dbcc47f50f8b83c5bb4346806e0be3e400ca348d273da680286fe"
+      },
+      "source/config.json": {
+        "bytes": 698,
+        "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+      },
+      "source/phase_bootstrap.py": {
+        "bytes": 6931,
+        "sha256": "54dce0b5d2f8053be62dbe973fee4a2d69a82c0368ba716d7b2471d825baeb8c"
+      },
+      "source/pre_fetch_environment.py": {
+        "bytes": 2703,
+        "sha256": "775bbb0b258e8889ed2be5028527a03fe6d2c3ea05357976d792d7899f587325"
+      },
+      "source/prepared/INPUTS.json": {
+        "bytes": 12060,
+        "sha256": "54ae17f938ad30bb7dbaf630d680457485346c86eb2d874d7efad2b7c10ea065"
+      },
+      "source/prepared/ORIGINAL_ASSETS_MANIFEST.json": {
+        "bytes": 984,
+        "sha256": "cdc53a4dba8a2b1ed7deaca4a02e471bc524d5e36e1b8c7f2e24028399c562e3"
+      },
+      "source/prepared/ORIGINAL_SCIENTIFIC_PROTOCOL.json": {
+        "bytes": 1636,
+        "sha256": "3fc7e2cc775dd21703548ac6e0788c81f3a799bde6f2bac6171aeabf0c2663a8"
+      },
+      "source/prepared/ORIGINAL_SOURCE_MANIFEST.json": {
+        "bytes": 1238,
+        "sha256": "bb711a240f566be78cd19f60131685a208a5cd0b2b762124ae22916892da1542"
+      },
+      "source/prepared/PREFLIGHT_REPORT.json": {
+        "bytes": 15275,
+        "sha256": "151476aa26aebf56469846a4de500e57e928dc7a513c44664d45ef6d3e4854ac"
+      },
+      "source/prepared/PREPARATION_STATUS.json": {
+        "bytes": 889,
+        "sha256": "da3ae7dbb647a2944e574e05528fbcf7d3eedddabe4eb6af9dbc1cb04ae36e15"
+      },
+      "source/prepared/SOFTWARE_LOCK.json": {
+        "bytes": 1399,
+        "sha256": "834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"
+      },
+      "source/public_checkpoint_fetch.py": {
+        "bytes": 12643,
+        "sha256": "e38fcab1d764fed9f256b762d28bdc9ab4df980a3d59c58fec38cc903755735a"
+      },
+      "source/science/SOURCE_MANIFEST.json": {
+        "bytes": 1751,
+        "sha256": "38b9a4dc5b8ad6839cdbc2f856bc076f509b2d2df7a014659e427fcc1a4d6208"
+      },
+      "source/science/greedy_core.py": {
+        "bytes": 9209,
+        "sha256": "9949f35f41c309e5b442b449dbd05e2fa3396099950efa28cdcae44490426a73"
+      },
+      "source/science/greedy_io.py": {
+        "bytes": 3909,
+        "sha256": "4ff8ea05f59a7e08cea6f30ee0717671acc144513d900afbe2cddddd605eed2e"
+      },
+      "source/science/greedy_lineage.py": {
+        "bytes": 8535,
+        "sha256": "11175b007f3ea0ac699ad2850cb67514ed38e6c7403a5a5fddd8ad827115cccf"
+      },
+      "source/science/greedy_loader_compat.py": {
+        "bytes": 9194,
+        "sha256": "0dbf91e380cfb0aa36fb8f657c302d8ff4da6b956b50503c54e924c4a4ef374b"
+      },
+      "source/science/prepare_public_inputs.py": {
+        "bytes": 9995,
+        "sha256": "5b15551f21512db58c43e8808b19eb6a04f36659e675a366542968d1ec0fe85d"
+      },
+      "source/science/run_greedy_replay.py": {
+        "bytes": 28777,
+        "sha256": "fa29fdc207d5d919d59c391a40877ddb3683a3e9be002143ce1664937523f83f"
+      },
+      "source/science/test_replay_contract.py": {
+        "bytes": 7180,
+        "sha256": "7eaf43d5649194f3cb28e9a2302b5924a9b5da2652a763708805eb33e60479ef"
+      },
+      "source/science/test_v2_binding.py": {
+        "bytes": 8077,
+        "sha256": "c6ad5b819db0cae0169e48fe6d2691b20af1093e4fd3acfd66e6853fe3ed7900"
+      },
+      "source/wire_process_cleanup_v2.py": {
+        "bytes": 5292,
+        "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+      }
+    },
+    "qualification": {
+      "QUALIFICATION_PROTOCOL_V3.json": {
+        "bytes": 4218,
+        "sha256": "77bdcb1a0ba852ca81cb4f15f7772fa35aa216c4180b2df5098a98268d62c88b"
+      },
+      "control_common.py": {
+        "bytes": 13149,
+        "sha256": "9cbf7644c8aa17a8b9a60f7f9fea3d339077e8ed15280a6ec3346701466a7d70"
+      },
+      "qualification_operator.py": {
+        "bytes": 9582,
+        "sha256": "6ef3b19fb2a3e251bc6249ebd6872f46b0597c4848f75218d4a6b4b5ff535e06"
+      },
+      "run_boundary_qualification.py": {
+        "bytes": 8017,
+        "sha256": "81a99fc09afcc04c26e8f189c0f71d5e97265e71e423417650e165ad78605cd0"
+      },
+      "test_lineage.py": {
+        "bytes": 9396,
+        "sha256": "7d94ca422a097ea4f6f61027e3a5637f59988b2cd15834e2623a09d278e1b999"
+      }
+    }
+  },
+  "source_unchanged": true,
+  "status": "passed"
+}

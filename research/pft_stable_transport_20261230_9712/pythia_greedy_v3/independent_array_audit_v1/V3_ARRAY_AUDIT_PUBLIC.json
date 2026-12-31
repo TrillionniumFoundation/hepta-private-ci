@@ -1,0 +1,416 @@
+{
+  "acquisition_record_review": {
+    "checkpoint_bytes_read_by_this_audit": 0,
+    "checkpoint_rehash_record_bytes": 28143920,
+    "completed_writes": 27,
+    "final_response_application_bytes": 28143920,
+    "http_open_attempts": 2,
+    "independent_acquisition_attempts": 1,
+    "old_fetch_status": "UNKNOWN unchanged",
+    "old_unknown_duplicate_cost_not_erased": true,
+    "read_buffers_including_eof": 28,
+    "redirects": 1,
+    "wire_bytes_including_tls_headers": null
+  },
+  "all_planned_actual_checks_completed": true,
+  "audit_freeze_identity": {
+    "bytes": 1327,
+    "sha256": "2576e081b400abad3069fb8e8eddf400aa8d26fcf8c88fd7726b705b289fbf66"
+  },
+  "audit_source_before": {
+    "PROTOCOL_V1_ZH.md": {
+      "bytes": 5756,
+      "sha256": "146418cfb1030edcb32e1789f62c770f6243815de6b6a3ad51541c135ea76c42"
+    },
+    "REQUEST.private.json": {
+      "bytes": 8854,
+      "sha256": "21e1643940d76fe5fd955b518a0cf184307ea70d8d81a0e14995e36b424e8dac"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 8254,
+      "sha256": "a1f0a3d2235b02067b0fcc65bcafce9f46745841da5513ad6807590668841bdd"
+    },
+    "audit_v3.py": {
+      "bytes": 49228,
+      "sha256": "4a3eca8edc505d6b35b2a7a03ce0019445d3f7a79f1df3e3c5a904d8fe702fb7"
+    },
+    "f32_exact.py": {
+      "bytes": 5863,
+      "sha256": "0ddf729de6acf7ff4dad8db5c977c39a7c6ffabaa736a21cfdc1e525a9783d04"
+    },
+    "npz_reader.py": {
+      "bytes": 4732,
+      "sha256": "2c19d6244ecd6d1b9970b4deb052053c4270004727cdf501724c131a96da04d2"
+    },
+    "operator_audit.py": {
+      "bytes": 11810,
+      "sha256": "14e0b457f43577e6ae09d785b4c8696504a50cb0c1eb0837f89e312056abfa03"
+    },
+    "small_controls.py": {
+      "bytes": 8795,
+      "sha256": "bc1dbb200ad0f9a8acf2630b25c7c209561931900c47a895253d53f3395281bd"
+    }
+  },
+  "candidate_teacher_minimum_margin_exact": {
+    "denominator": "1048576",
+    "numerator": "1048779"
+  },
+  "cost": {
+    "audit_main_cpu_system_seconds": 0.522414,
+    "audit_main_cpu_user_seconds": 4.976193,
+    "audit_main_wall_seconds": 5.638458719997288,
+    "process_peak_rss_kib": 85504,
+    "scope": "main and completed post-read hashes, before JSON output serialization; whole child in operator"
+  },
+  "cost_scope": "This read-only audit is additional work, not part of original model execution.",
+  "direct_array_scope": {
+    "candidate_free_margins_checked": 12,
+    "candidate_parent_unedited_logit_checks": 56,
+    "complete_parameter_payload_reloaded": false,
+    "head_write_coordinates": 384,
+    "npy_arrays": 21,
+    "patch_archives": 1,
+    "protection_full_vocabulary_coordinates": 1609728,
+    "stage_archives": 6,
+    "teacher_margins_checked": 12
+  },
+  "explicit_zero_work": {
+    "checkpoint_reads": 0,
+    "cloud_actions": 0,
+    "model_forwards": 0,
+    "model_instantiation": 0,
+    "old_qualification_runs": 0,
+    "optimizer_or_svd": 0
+  },
+  "failed_checks": [],
+  "forward_counts_rederived": {
+    "attempted": 112,
+    "by_stage": {
+      "candidate_free": {
+        "attempted": 12,
+        "completed": 12,
+        "model_invocations": 12,
+        "validated": 12
+      },
+      "candidate_protect": {
+        "attempted": 32,
+        "completed": 32,
+        "model_invocations": 32,
+        "validated": 32
+      },
+      "candidate_teacher": {
+        "attempted": 12,
+        "completed": 12,
+        "model_invocations": 12,
+        "validated": 12
+      },
+      "parent_free": {
+        "attempted": 12,
+        "completed": 12,
+        "model_invocations": 12,
+        "validated": 12
+      },
+      "parent_protect": {
+        "attempted": 32,
+        "completed": 32,
+        "model_invocations": 32,
+        "validated": 32
+      },
+      "parent_target": {
+        "attempted": 12,
+        "completed": 12,
+        "model_invocations": 12,
+        "validated": 12
+      }
+    },
+    "completed": 112,
+    "model_invocation_attempted": 112,
+    "processed_token_positions": 900,
+    "returned_before_validation": 112,
+    "validated": 112
+  },
+  "io_scope": {
+    "bound_file_bytes_read": "logical filesystem bytes including after-read hashes",
+    "npy_member_bytes_read": "logical NPY bytes, not additional independent input files",
+    "outer_member_bytes_read": "logical ZIP payload bytes; nested NPZ payloads counted separately",
+    "physical_storage_io_bytes": null
+  },
+  "limitations": [
+    "No new model inference, hidden-state generation, solver, or checkpoint load.",
+    "Full parameter restoration is reviewed from bound source and original hash records, not independently reloaded full weights.",
+    "The strict KL bounds are for exact softmax of saved logits at the 32 observed prefixes, not a sequence-distribution bound.",
+    "No holdout, general knowledge retention, decentralized network throughput, or global optimum claim."
+  ],
+  "loader_record_review": {
+    "observed_dtype_copy": "F16 to F32",
+    "rename_count": 1,
+    "scope": "consistency of original schema/source/strict-load records; no checkpoint reload",
+    "strict_completed": 1,
+    "tensor_count": 76
+  },
+  "maximum_protection_difference_exact": {
+    "denominator": "1048576",
+    "numerator": "3"
+  },
+  "new_small_controls": {
+    "assertions_attempted": 34,
+    "assertions_passed": 34,
+    "failure": null,
+    "groups_completed": 7,
+    "groups_planned": 7,
+    "status": "passed"
+  },
+  "original_costs": {
+    "cloud_billing_or_controller_cpu": null,
+    "cost_scope": "Each child has separate owned wait4 CPU/RSS and wall; parent source admission/hash/packing is separate. No unavailable cloud billing or controller cost is set to zero.",
+    "known_two_children_plus_supervisor_self_cpu_seconds_decimal": "20.846937957",
+    "known_two_owned_children_cpu_seconds_decimal": "20.361080",
+    "old_fetch_status": "UNKNOWN unchanged",
+    "phases": {
+      "fetch": {
+        "automatic_retry": false,
+        "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+        "child_exit_code": 0,
+        "child_handle_available": true,
+        "child_terminal_received": true,
+        "cleanup_attempted": true,
+        "cleanup_completed": true,
+        "cleanup_errors": [],
+        "cleanup_kill_attempted": 0,
+        "cleanup_kill_sent": 0,
+        "cleanup_poll_attempted": 0,
+        "cleanup_poll_cap": 1000,
+        "cleanup_poll_completed": 0,
+        "cleanup_process_group_missing": false,
+        "cleanup_reap_completed": 0,
+        "cleanup_timeout_seconds": 5.0,
+        "cleanup_wait4_attempted": 0,
+        "cleanup_wait4_returned": 0,
+        "complete_child_cost_available": true,
+        "errors": [],
+        "observed_reaped_child_usage": {
+          "cpu_system_seconds": 0.067896,
+          "cpu_user_seconds": 0.360562,
+          "cumulative_reaped_child_peak_rss_kib": 26164
+        },
+        "observed_wait4_usage": {
+          "cpu_system_seconds": 0.067896,
+          "cpu_user_seconds": 0.360562,
+          "peak_rss_kib": 26164
+        },
+        "phase": "fetch",
+        "process_start_attempted": 1,
+        "process_started": 1,
+        "terminal_observed_stage": "normal_wait",
+        "terminal_unknown": false,
+        "waited_process_peak_rss_kib": 26164,
+        "whole_child_tree_cpu_seconds": 0.428458,
+        "whole_child_tree_wall_seconds": 1.0504360099999985
+      },
+      "science": {
+        "automatic_retry": false,
+        "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+        "child_exit_code": 0,
+        "child_handle_available": true,
+        "child_terminal_received": true,
+        "cleanup_attempted": true,
+        "cleanup_completed": true,
+        "cleanup_errors": [],
+        "cleanup_kill_attempted": 0,
+        "cleanup_kill_sent": 0,
+        "cleanup_poll_attempted": 0,
+        "cleanup_poll_cap": 1000,
+        "cleanup_poll_completed": 0,
+        "cleanup_process_group_missing": false,
+        "cleanup_reap_completed": 0,
+        "cleanup_timeout_seconds": 5.0,
+        "cleanup_wait4_attempted": 0,
+        "cleanup_wait4_returned": 0,
+        "complete_child_cost_available": true,
+        "errors": [],
+        "observed_reaped_child_usage": {
+          "cpu_system_seconds": 1.229433,
+          "cpu_user_seconds": 18.70319,
+          "cumulative_reaped_child_peak_rss_kib": 590720
+        },
+        "observed_wait4_usage": {
+          "cpu_system_seconds": 1.229432,
+          "cpu_user_seconds": 18.70319,
+          "peak_rss_kib": 590720
+        },
+        "phase": "science",
+        "process_start_attempted": 1,
+        "process_started": 1,
+        "terminal_observed_stage": "normal_wait",
+        "terminal_unknown": false,
+        "waited_process_peak_rss_kib": 590720,
+        "whole_child_tree_cpu_seconds": 19.932622,
+        "whole_child_tree_wall_seconds": 23.695860627000002
+      }
+    },
+    "possible_duplicate_acquisition_cost": true,
+    "prior_failure_and_qualification_costs_not_recounted_in_this_audit": true,
+    "scientific_main_scope": {
+      "cpu_system_seconds": 1.192984,
+      "cpu_user_seconds": 17.115007,
+      "peak_rss_kib": 590720,
+      "wall_seconds_from_main_including_scientific_imports": 21.885544133999986
+    },
+    "supervisor_self_cpu_seconds_before_receipt": 0.485857957,
+    "supervisor_wall_seconds_before_receipt": 25.136595706000037
+  },
+  "original_instrumented_io": {
+    "network_wire_bytes": null,
+    "physical_disk_io_bytes": null,
+    "recorded_operator_reads": {
+      "checkpoint_final_hash": {
+        "attempted": 1,
+        "bytes_read": 28143920,
+        "completed": 1
+      },
+      "config": {
+        "attempted": 1,
+        "bytes_read": 698,
+        "completed": 1
+      },
+      "execution_protocol": {
+        "attempted": 1,
+        "bytes_read": 9331,
+        "completed": 1
+      },
+      "fetch_result": {
+        "attempted": 1,
+        "bytes_read": 2668,
+        "completed": 1
+      },
+      "helper": {
+        "attempted": 1,
+        "bytes_read": 5292,
+        "completed": 1
+      },
+      "offline_guard": {
+        "attempted": 1,
+        "bytes_read": 903,
+        "completed": 1
+      },
+      "result_archive_hash": {
+        "attempted": 1,
+        "bytes_read": 23020326,
+        "completed": 1
+      },
+      "result_artifacts": {
+        "attempted": 21,
+        "bytes_read": 23013717,
+        "completed": 21
+      },
+      "science_result": {
+        "attempted": 1,
+        "bytes_read": 245525,
+        "completed": 1
+      },
+      "science_result_identity": {
+        "attempted": 1,
+        "bytes_read": 245525,
+        "completed": 1
+      },
+      "source_after": {
+        "attempted": 25,
+        "bytes_read": 166300,
+        "completed": 25
+      },
+      "source_before": {
+        "attempted": 25,
+        "bytes_read": 166300,
+        "completed": 25
+      }
+    },
+    "scope": "Only original operator's instrumented read categories; repeated hashes are counted as read events.",
+    "sum_of_recorded_logical_read_bytes": 75020505,
+    "whole_process_logical_io_bytes": null
+  },
+  "parameter_record_review": {
+    "checkpoint_tensor_payload_independently_read": false,
+    "fields": 76,
+    "full_head_payload_independently_read": false,
+    "nonhead_fields": 75,
+    "restored_records_equal": true,
+    "unedited_head_rows_scope": "source-reviewed index_copy and full-state hash records; not independent full-head byte replay"
+  },
+  "private_result_sha256": "1817f40d66d7e8a13f0f72848371c5e56342aca34178e05de01530cd3a89d40e",
+  "python_guard": {
+    "forbidden_numeric_import_attempts": 0,
+    "network_attempts": 0,
+    "subprocess_attempts": 0
+  },
+  "resource_profile": {
+    "affinity_count": 1,
+    "as": [
+      536870912,
+      536870912
+    ],
+    "byteorder": "little",
+    "core": [
+      0,
+      0
+    ],
+    "cpu": [
+      90,
+      95
+    ],
+    "fsize": [
+      8388608,
+      8388608
+    ],
+    "nice": 15,
+    "nofile": [
+      64,
+      64
+    ]
+  },
+  "schema": "pft.pythia.v3.independent_array_audit.result.v1",
+  "scientific_scope": "Four fixed synthetic greedy sequences and 32 fitted prefixes on one fixed checkpoint.",
+  "sequence_counts_rederived": {
+    "candidate_exact_including_eos": 4,
+    "parent_exact_including_eos": 0
+  },
+  "sequence_distribution_kl_bound": null,
+  "source_and_inputs_unchanged_after": true,
+  "source_postcheck_errors": [],
+  "status": "passed",
+  "stored_update_rederived": {
+    "changed_bit_patterns": 384,
+    "coordinates": 384,
+    "squared_norm_exact": {
+      "denominator": "18889465931478580854784",
+      "numerator": "11470503379767622204313"
+    }
+  },
+  "trace": {
+    "bound_file_bytes_read": 46629636,
+    "bound_file_reads_attempted": 72,
+    "bound_file_reads_completed": 72,
+    "checks_attempted": 2265,
+    "checks_passed": 2265,
+    "f32_logit_words_inspected": 5634048,
+    "hidden_pairs_checked": 60,
+    "hidden_words_inspected": 14336,
+    "npy_member_bytes_read": 22600216,
+    "npy_members_attempted": 21,
+    "npy_members_completed": 21,
+    "npz_archives_attempted": 7,
+    "npz_archives_completed": 7,
+    "outer_archives_attempted": 1,
+    "outer_archives_completed": 1,
+    "outer_member_bytes_read": 23017300,
+    "outer_members_attempted": 22,
+    "outer_members_completed": 22,
+    "paired_logit_coordinates_inspected": 2817024,
+    "records_inspected": 112,
+    "same_context_logit_pairs_checked": 16,
+    "stored_write_coordinates_inspected": 384
+  },
+  "uniform_over_32_observed_prefixes_kl_upper_bound_exact": {
+    "denominator": "35184372088832",
+    "numerator": "81"
+  }
+}

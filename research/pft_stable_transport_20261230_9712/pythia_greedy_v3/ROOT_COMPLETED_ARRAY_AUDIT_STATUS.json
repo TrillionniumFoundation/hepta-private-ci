@@ -1,0 +1,82 @@
+{
+  "schema": "pft.pythia.v3.completed.publication.v1",
+  "native_status": "completed_passed",
+  "normal_colab_route": "PLANNED -> REMOTE_TERMINAL -> COLLECTED; release confirmed",
+  "native_original_archive": {
+    "bytes": 23020326,
+    "sha256": "d229f2aef6c4417fc213a426ccbe70aeae3494fc6c5068fb02470dc0e34f7484"
+  },
+  "independent_array_audit_status": "passed",
+  "source_and_inputs_unchanged": true,
+  "independent_array_audit_source_freeze": {
+    "bytes": 1327,
+    "sha256": "2576e081b400abad3069fb8e8eddf400aa8d26fcf8c88fd7726b705b289fbf66"
+  },
+  "original_forward_counts": {
+    "attempted": 112,
+    "by_stage": {
+      "candidate_free": {
+        "attempted": 12,
+        "completed": 12,
+        "model_invocations": 12,
+        "validated": 12
+      },
+      "candidate_protect": {
+        "attempted": 32,
+        "completed": 32,
+        "model_invocations": 32,
+        "validated": 32
+      },
+      "candidate_teacher": {
+        "attempted": 12,
+        "completed": 12,
+        "model_invocations": 12,
+        "validated": 12
+      },
+      "parent_free": {
+        "attempted": 12,
+        "completed": 12,
+        "model_invocations": 12,
+        "validated": 12
+      },
+      "parent_protect": {
+        "attempted": 32,
+        "completed": 32,
+        "model_invocations": 32,
+        "validated": 32
+      },
+      "parent_target": {
+        "attempted": 12,
+        "completed": 12,
+        "model_invocations": 12,
+        "validated": 12
+      }
+    },
+    "completed": 112,
+    "model_invocation_attempted": 112,
+    "processed_token_positions": 900,
+    "returned_before_validation": 112,
+    "validated": 112
+  },
+  "exact_sequences": {
+    "candidate_exact_including_eos": 4,
+    "parent_exact_including_eos": 0
+  },
+  "minimum_teacher_margin_exact": {
+    "denominator": "1048576",
+    "numerator": "1048779"
+  },
+  "maximum_observed_protection_difference_exact": {
+    "denominator": "1048576",
+    "numerator": "3"
+  },
+  "observed_32_prefix_kl_upper_bound_exact": {
+    "denominator": "35184372088832",
+    "numerator": "81"
+  },
+  "sequence_distribution_kl_bound": null,
+  "independent_audit_readme": "independent_array_audit_v1/RESULTS_REVIEW_V1_ZH.md",
+  "independent_audit_public_result": "independent_array_audit_v1/V3_ARRAY_AUDIT_PUBLIC.json",
+  "historical_status_note": "Original native-delivery files retain their then-pending audit status. This later record and the separate audit preserve the completed result without rewriting original sources or receipts.",
+  "scope": "Fixed parent, three output-head rows, four synthetic target sequences,32 fitted protection prefixes; independent holdout reads0; quality admission NOT_EVALUATED."
+}

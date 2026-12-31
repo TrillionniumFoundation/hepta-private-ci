@@ -1,0 +1,82 @@
+--- V2/science/greedy_lineage.py
++++ V3/science/greedy_lineage.py
+@@ -1,7 +1,9 @@
+ """Bind existing tokenization evidence; model execution itself needs only config."""
+ import hashlib
+ import json
++import math
+ from pathlib import Path
++from greedy_loader_compat import POLICY
+ 
+ 
+ def require(value, code):
+@@ -27,7 +29,58 @@
+                       parse_constant=lambda _: require(False, "lineage_nonfinite_json"))
+ 
+ 
++
++COMPATIBILITY_FIELDS = frozenset({
++    'loader_compatibility', 'prior_failed_source_sha256',
++    'scientific_thresholds_algorithm_and_caps_changed'})
++PRIOR_FAILED_SOURCE_SHA256 = '84bda1bc85edef9e28e92a3000f5037c258d09299d087fcca4d78d3b06004029'
++EXECUTION_LINEAGE_CANONICAL_SHA256 = '77843e1d82d666df383bb76a7c7bad663456ac478fdac1666fc97e486824f2bb'
++MODEL_LOAD_ASSETS_MANIFEST_SHA256 = '954f60c9cb0c1d51e453a04c6123580c47f984bc5a718874e53dc087e72c4bdc'
++
++
++def canonical_json(value):
++    def check(node):
++        kind = type(node)
++        if kind is dict:
++            require(all(type(key) is str for key in node), 'lineage_json_key_type')
++            for item in node.values():
++                check(item)
++        elif kind is list:
++            for item in node:
++                check(item)
++        elif kind is float:
++            require(math.isfinite(node), 'lineage_json_nonfinite_value')
++        else:
++            require(kind in (str, int, bool, type(None)), 'lineage_json_value_type')
++    check(value)
++    return json.dumps(value, sort_keys=True, ensure_ascii=True,
++                      separators=(',', ':'), allow_nan=False).encode()
++
++
++def validated_legacy_protocol(protocol):
++    require(type(protocol) is dict, 'lineage_protocol_type')
++    require(COMPATIBILITY_FIELDS <= set(protocol), 'lineage_compatibility_fields_missing')
++    require(canonical_json(protocol['loader_compatibility']) == canonical_json(POLICY),
++            'lineage_loader_policy_exact_type_and_value')
++    prior = protocol['prior_failed_source_sha256']
++    require(type(prior) is str and prior == PRIOR_FAILED_SOURCE_SHA256,
++            'lineage_prior_failed_source_exact')
++    require(protocol['scientific_thresholds_algorithm_and_caps_changed'] is False,
++            'lineage_scientific_change_flag_must_be_false')
++    legacy = dict(protocol)
++    for key in COMPATIBILITY_FIELDS:
++        del legacy[key]
++    require(type(legacy.get('execution_lineage')) is dict and
++            hashlib.sha256(canonical_json(legacy['execution_lineage'])).hexdigest()
++            == EXECUTION_LINEAGE_CANONICAL_SHA256, 'lineage_existing_execution_exact')
++    model_assets = legacy.get('model_load_assets_manifest_sha256')
++    require(type(model_assets) is str and model_assets == MODEL_LOAD_ASSETS_MANIFEST_SHA256,
++            'lineage_existing_model_assets_exact')
++    return legacy
++
++
+ def verify_preflight_lineage(prepared, protocol, inputs, software, original_assets):
++    protocol = validated_legacy_protocol(protocol)
+     prepared = Path(prepared)
+     line = protocol["execution_lineage"]
+     require(line["scope"] == "reuse_completed_public_tokenization_only_no_model_qualification",
+@@ -43,7 +96,9 @@
+             "lineage_original_protocol_sources")
+     for key, value in original.items():
+         if key != 'source_manifest_sha256':
+-            require(protocol.get(key) == value, "lineage_original_scientific_field_changed")
++            require(protocol.get(key) == value and
++                    canonical_json(protocol.get(key)) == canonical_json(value),
++                    "lineage_original_scientific_field_changed")
+     require(set(protocol) == set(original) | {'execution_lineage', 'model_load_assets_manifest_sha256'},
+             "lineage_protocol_exact_additions")
+     require(report["status"] == "passed_public_metadata_and_environment_preflight"

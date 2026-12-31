@@ -1,0 +1,286 @@
+{
+  "actual_environment": {
+    "machine": "x86_64",
+    "official_source_files": {
+      "GPTNeoXConfig": {
+        "bytes": 4079,
+        "sha256": "96d4f38cdbf4ecfcde2efe4b9268fac045cf47172e5f9166db55e99cef064ba2"
+      },
+      "GPTNeoXForCausalLM": {
+        "bytes": 26557,
+        "sha256": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae"
+      },
+      "GPTNeoXTokenizerFast": {
+        "bytes": 6550,
+        "sha256": "549558bec945935b4c7e0938d52ad7485eec072c825a65697b5d8c44613a3c52"
+      }
+    },
+    "packages": {
+      "numpy": "2.4.6",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.24.1"
+    },
+    "python": "3.13.18",
+    "scientific_module_imports_by_this_helper": 0,
+    "scope": "Distribution metadata, Python/machine and exact already known Transformers file bytes only; actual resolved classes are checked again inside scientific runner.",
+    "status": "matched_readonly_environment_envelope",
+    "tokenizer_or_model_calls": 0,
+    "wall_seconds_before_return": 0.035866231999989395
+  },
+  "candidate_array_metadata": {
+    "original_rows": {
+      "bytes": 1536,
+      "dtype": "float32",
+      "sha256": "c0fcabdea987c63fa53b1dff8e15dce557ce64e607e2990ab5b46c26324f30ab",
+      "shape": [
+        3,
+        128
+      ]
+    },
+    "row_ids": {
+      "bytes": 24,
+      "dtype": "int64",
+      "sha256": "63590eff9d42e916dfa709c74533bffac52436044056dafcb230a98096266da4",
+      "shape": [
+        3
+      ]
+    },
+    "rows": {
+      "bytes": 1536,
+      "dtype": "float32",
+      "sha256": "27d1cb8fa39b916ee888af9a2576c68314868959446886c3be9b178faa728d93",
+      "shape": [
+        3,
+        128
+      ]
+    }
+  },
+  "candidate_patch": {
+    "bytes": 3862,
+    "path": "CANDIDATE_PATCH.npz",
+    "sha256": "ed5a7dc75a30a0f5fbd14bf0381b60fcca9f66ffd910ff08c421d8d364500426"
+  },
+  "checkpoint": {
+    "bytes": 28143920,
+    "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+  },
+  "currency_cost": null,
+  "evidence_scope": "Original native execution report, separately byte-verified; independent array mathematics audit pending.",
+  "fetch_child": {
+    "automatic_retry": false,
+    "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+    "child_exit_code": 0,
+    "child_handle_available": true,
+    "child_terminal_received": true,
+    "cleanup_attempted": true,
+    "cleanup_completed": true,
+    "cleanup_errors": [],
+    "cleanup_kill_attempted": 0,
+    "cleanup_kill_sent": 0,
+    "cleanup_poll_attempted": 0,
+    "cleanup_poll_cap": 1000,
+    "cleanup_poll_completed": 0,
+    "cleanup_process_group_missing": false,
+    "cleanup_reap_completed": 0,
+    "cleanup_timeout_seconds": 5.0,
+    "cleanup_wait4_attempted": 0,
+    "cleanup_wait4_returned": 0,
+    "complete_child_cost_available": true,
+    "errors": [],
+    "observed_reaped_child_usage": {
+      "cpu_system_seconds": 0.067896,
+      "cpu_user_seconds": 0.360562,
+      "cumulative_reaped_child_peak_rss_kib": 26164
+    },
+    "observed_wait4_usage": {
+      "cpu_system_seconds": 0.067896,
+      "cpu_user_seconds": 0.360562,
+      "peak_rss_kib": 26164
+    },
+    "phase": "fetch",
+    "process_start_attempted": 1,
+    "process_started": 1,
+    "terminal_observed_stage": "normal_wait",
+    "terminal_unknown": false,
+    "waited_process_peak_rss_kib": 26164,
+    "whole_child_tree_cpu_seconds": 0.428458,
+    "whole_child_tree_wall_seconds": 1.0504360099999985
+  },
+  "historical_failure_statuses": {
+    "compat_v2": "lineage_protocol_exact_additions before all model loads; 0 forwards/candidates. Prior fetch and identity-phase costs retained separately.",
+    "original_fetch": "UNKNOWN unchanged; cost unknown.",
+    "public_v1": "Strict load raised RuntimeError; original exact exception detail was not retained; partial copies are possible; 0 forwards/candidates. Prior costs retained separately."
+  },
+  "known_v1_v2_v3_final_checkpoint_body_bytes": 84431760,
+  "native": {
+    "all_compared_hidden_bitwise_equal": true,
+    "all_fields_match_expected_after_patch": true,
+    "autograd_calls": 0,
+    "candidate_exact_sequences": 4,
+    "completed": true,
+    "construction_attempts": 1,
+    "construction_counts": {
+      "f64_full_vocab_reference_batches": 1,
+      "protection_svd_calls": 1,
+      "target_svd_calls": 1
+    },
+    "forward_counts": {
+      "attempted": 112,
+      "by_stage": {
+        "candidate_free": {
+          "attempted": 12,
+          "completed": 12,
+          "model_invocations": 12,
+          "validated": 12
+        },
+        "candidate_protect": {
+          "attempted": 32,
+          "completed": 32,
+          "model_invocations": 32,
+          "validated": 32
+        },
+        "candidate_teacher": {
+          "attempted": 12,
+          "completed": 12,
+          "model_invocations": 12,
+          "validated": 12
+        },
+        "parent_free": {
+          "attempted": 12,
+          "completed": 12,
+          "model_invocations": 12,
+          "validated": 12
+        },
+        "parent_protect": {
+          "attempted": 32,
+          "completed": 32,
+          "model_invocations": 32,
+          "validated": 32
+        },
+        "parent_target": {
+          "attempted": 12,
+          "completed": 12,
+          "model_invocations": 12,
+          "validated": 12
+        }
+      },
+      "completed": 112,
+      "model_invocation_attempted": 112,
+      "processed_token_positions": 900,
+      "returned_before_validation": 112,
+      "validated": 112
+    },
+    "independent_holdout_reads": 0,
+    "load_counts": {
+      "config_attempted": 1,
+      "config_completed": 1,
+      "model_init_attempted": 1,
+      "model_init_completed": 1,
+      "model_to_f32_cpu_attempted": 1,
+      "model_to_f32_cpu_completed": 1,
+      "safetensors_load_attempted": 1,
+      "safetensors_load_completed": 1,
+      "strict_state_load_attempted": 1,
+      "strict_state_load_completed": 1
+    },
+    "native_settings": {
+      "attention": "eager",
+      "batch": 1,
+      "cache": false,
+      "deterministic_algorithms": true,
+      "interop_threads": 1,
+      "threads": 1,
+      "untied_storage": true
+    },
+    "optimizer_updates": 0,
+    "parent_exact_sequences": 0,
+    "parent_restored_bitwise": true,
+    "production_writes": 0,
+    "protected_prefixes_passed": 32,
+    "quality_admission": "NOT_EVALUATED",
+    "scope": "Four public synthetic sequences and 32 fitted protected prefixes only.",
+    "source_and_assets_unchanged": true,
+    "status": "completed_passed"
+  },
+  "new_successful_colab_checkpoint_acquisition_attempts_in_this_v3": 1,
+  "parent_operator_cost": {
+    "cost_scope": "Each child has separate owned wait4 CPU/RSS and wall; parent source admission/hash/packing is separate. No unavailable cloud billing or controller cost is set to zero.",
+    "operator_self_cpu_seconds_before_receipt": 0.485857957,
+    "operator_self_peak_rss_kib_before_receipt": 111444,
+    "operator_wall_seconds_before_receipt": 25.136595706000037
+  },
+  "physical_distributed_training_or_holdout_claim": false,
+  "qualification": {
+    "assertions_attempted": 434,
+    "assertions_completed": 434,
+    "attempted_groups": 8,
+    "cases": 38,
+    "fixture_counts": {
+      "direct_lineage_attempts": 23,
+      "direct_lineage_rejections": 22,
+      "direct_lineage_returns": 1,
+      "direct_validate_inputs_attempts": 3,
+      "direct_validate_inputs_rejections": 3,
+      "fixture_bytes_copied": 1836978,
+      "fixture_copies": 11,
+      "fixture_files_copied": 286,
+      "nested_subprocesses": 0,
+      "real_model_or_weight_or_tensor_operations": 0,
+      "real_perform_attempts": 11,
+      "real_perform_preimport_boundaries": 1,
+      "real_perform_rejections": 10,
+      "static_binding_wiring_checks": 1
+    },
+    "groups": 8,
+    "old_suites_executed": 0,
+    "peak_rss_kib": 21948,
+    "real_model_or_fetch_or_cloud_calls": 0,
+    "source_unchanged": true,
+    "whole_child_tree_cpu_seconds": 1.905584,
+    "whole_child_tree_wall_seconds": 1.942486371997802
+  },
+  "schema": "hepta.pythia.v3.native-result-public-summary.v1",
+  "scientific_child": {
+    "automatic_retry": false,
+    "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+    "child_exit_code": 0,
+    "child_handle_available": true,
+    "child_terminal_received": true,
+    "cleanup_attempted": true,
+    "cleanup_completed": true,
+    "cleanup_errors": [],
+    "cleanup_kill_attempted": 0,
+    "cleanup_kill_sent": 0,
+    "cleanup_poll_attempted": 0,
+    "cleanup_poll_cap": 1000,
+    "cleanup_poll_completed": 0,
+    "cleanup_process_group_missing": false,
+    "cleanup_reap_completed": 0,
+    "cleanup_timeout_seconds": 5.0,
+    "cleanup_wait4_attempted": 0,
+    "cleanup_wait4_returned": 0,
+    "complete_child_cost_available": true,
+    "errors": [],
+    "observed_reaped_child_usage": {
+      "cpu_system_seconds": 1.229433,
+      "cpu_user_seconds": 18.70319,
+      "cumulative_reaped_child_peak_rss_kib": 590720
+    },
+    "observed_wait4_usage": {
+      "cpu_system_seconds": 1.229432,
+      "cpu_user_seconds": 18.70319,
+      "peak_rss_kib": 590720
+    },
+    "phase": "science",
+    "process_start_attempted": 1,
+    "process_started": 1,
+    "terminal_observed_stage": "normal_wait",
+    "terminal_unknown": false,
+    "waited_process_peak_rss_kib": 590720,
+    "whole_child_tree_cpu_seconds": 19.932622,
+    "whole_child_tree_wall_seconds": 23.695860627000002
+  },
+  "unknown_original_fetch_body_bytes": null
+}
