@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.decentralized-learning.audit-state.ed6d.v1",
+  "date": "2026-12-31",
+  "timezone": "America/New_York",
+  "evidence_only": true,
+  "hepta_semantic_audit_base": "f7b7fde8da1ef3c96ef904e51eeef686faf538b6",
+  "hepta_patched_test_base": "cd0a961152013bdd93da42261c04750ce4fcb0ea",
+  "hepta_snapshot_executor_base": "9d03b7c178fcf250395dbb5757f7f0ed87511952",
+  "chain_native_test_base": "264ee88493062598a507d50c68f8c590554a4cf8",
+  "chain_checkpoint_test_base": "8ec1f0edb1258f0a66386e58aba0ddc1a3df585c",
+  "chain_new_parent_observed": "789696240ca79e80c703f76a939fa8a83385c29a",
+  "validation": {
+    "neuron_crate": {
+      "passed": 400,
+      "skipped": 0
+    },
+    "initial_neuron_crate": {
+      "passed": 394,
+      "skipped": 0,
+      "focused_passed": 8,
+      "focused_filtered": 386
+    },
+    "native_v2": {
+      "passed": 21,
+      "skipped": 0
+    },
+    "checkpoint_crate": {
+      "passed": 88,
+      "cold_recovery_subset": 15,
+      "baseline_cold_passed": 14,
+      "baseline_cold_failed": 1
+    },
+    "math_controls": {
+      "runs": 64,
+      "checks_passed": 7
+    },
+    "matched_autodiff": {
+      "new_processes": 12,
+      "all_converged": true,
+      "development_accuracy_regressed": true,
+      "development_is_new_holdout": false
+    },
+    "qr_bridge": {
+      "training_rows": 8,
+      "future_parent": [
+        3,
+        6
+      ],
+      "future_candidate": [
+        6,
+        6
+      ],
+      "retention_regressions": 0,
+      "selected_next_use": [
+        4,
+        4
+      ],
+      "parent_next_use": null
+    }
+  },
+  "publication": {
+    "hepta_branch": "feature/hepta-decentral-learning-20261231-ed6d",
+    "hepta_confirmed_commits": [
+      "65e8aea640f2a9ea0a8ed3cc47fe1255e8dd7804",
+      "c11e5a31c51f688de59a91bc46a6e7c8e63283ce",
+      "ea8dfede54de185a02de4a142547855f3b6158b3",
+      "9d0f386f4cfa63ba74c176f9fefca8fb11240162"
+    ],
+    "chain_new_continuation": "in_progress_not_published"
+  },
+  "still_open": [
+    "ordinary_external_agent_trajectory_ingress",
+    "independent_operator_custody_and_current_permissions",
+    "full_training_lineage_owner",
+    "cross_source_category_future_net_utility",
+    "global_risk_owner_and_all_costs",
+    "large_scale_neural_circuit_quality",
+    "general_BP_replacement",
+    "foundation_model_capability"
+  ],
+  "production_activated": false,
+  "all_blockers_closed": false,
+  "twenty_hours_continuous_research_claimed": false
+}
