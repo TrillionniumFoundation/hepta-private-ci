@@ -1,0 +1,22 @@
+--- v1/PROTOCOL_V1.json
++++ local_v2/PROTOCOL_V1.json
+@@ -58,6 +58,6 @@
+   "collected_artifact_cap": 25165824,
+   "colab_executable_source_hard_cap": 262144,
+   "physical_network_measured": false,
+-  "provider_policy": "root chooses one normal HeptaRuntime Colab task after source and qualification review"
++  "provider_policy": "root chooses one bounded local CPU task after normal HeptaRuntime Colab and Kaggle channels were unavailable"
+ }
+ 
+
+--- v1/run_contract.py
++++ local_v2/run_contract.py
+@@ -55,7 +55,7 @@
+         "bundle_member_cap": 64, "collected_artifact_cap": 25165824,
+         "colab_executable_source_hard_cap": 262144,
+         "physical_network_measured": False,
+-        "provider_policy": "root chooses one normal HeptaRuntime Colab task after source and qualification review"}
++        "provider_policy": "root chooses one bounded local CPU task after normal HeptaRuntime Colab and Kaggle channels were unavailable"}
+     io.need(protocol == wanted, "exact fixed protocol; no silent budget/algorithm changes")
+     return protocol
+ 

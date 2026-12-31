@@ -1,0 +1,13 @@
+# Local HCSN trajectory review — 2026-12-31
+
+The current user authorizes experiments and gives normal HeptaRuntime Colab/Kaggle priority. The original Colab request never reached execute: the first plan was refused as busy, its normal inspect returned REQUEST_NOT_FOUND, and subsequent explicit plans were refused before persistence by INVENTORY_CAPACITY_CONFLICT. Normal Kaggle readiness returned UNAUTHENTICATED for all three configured accounts. Original receipts and the original cloud package remain retained; this local request does not replay or clear any unknown cloud launch.
+
+This new transport version copies the 33 original frozen files. Only the provider_policy value in PROTOCOL_V1.json and its exact expected string in run_contract.py changed to identify a bounded local CPU task after cloud unavailability. The other 31 files, including the scientific core, observation graph, target, matrix, interval codec, resource supervisor and qualification implementation, are byte-identical. The new source freeze is bc6d0ebf61f393af037321ec4d5e09aa92a864491b9a9790306bab190faa9671.
+
+The new freeze passed the same eight qualification groups once: 8/8 passed, 62 stub callbacks, no numerical graph import, unchanged sources, known successful child termination, no errors or retry. The receipt SHA256 is ba0005b031492233e5ebecc5ab0594fa9a169cf327c1fc9d980f8889b8034e0c.
+
+Admit one local actual run under request pft-hcsn-async-debb7f791085-20261231-local-v2. Keep the original clean_d2 target, all 49 matrix terms, 130 event / 141 full observation cap, exact 2^-48 storage, q=3/10, epsilon=1e-14, posterior root tolerance 1e-10, 210/211 CPU seconds, 240 wall seconds and 512 MiB address-space budget. The generated bundle is portable; its historical filename does not imply provider execution. Report the local executor explicitly and do not claim a Colab or Kaggle receipt.
+
+An independent whole-box calculation from unchanged historical graph sources now supplies raw binary endpoint evidence q<3/10 at radius 1e-5, with all domain checks passing. It is a separately measured proof computation, not part of the trajectory's cost. Original trajectory result wording about the historical displayed-bound guard remains unchanged; the new binary proof may strengthen that premise in a separate postrun review.
+
+Acceptance requires complete bound artifacts, unchanged source identities, known successful child termination and the exact posterior stopping inequality. Seven logical owners in one process do not establish physical decentralization, generic LLM recovery, net NDU gain, or a speed advantage. Preserve failed or exhausted runs with their full measured cost.
