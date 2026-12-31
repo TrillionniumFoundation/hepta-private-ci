@@ -34,6 +34,12 @@ mod error;
 #[path = "native_cell_head_proposal.rs"]
 mod proposal;
 pub use proposal::NativeReplayCellProposalV1;
+pub use proposal::NativeCellHeadAdoptionErrorV1;
+#[path = "native_cell_head_prediction.rs"]
+mod prediction;
+pub use prediction::NativeCellHeadPredictionAttemptV1;
+pub use prediction::NativeCellHeadPredictionErrorV1;
+pub use prediction::NativeCellHeadPredictionV1;
 #[path = "native_q24_encoder.rs"]
 mod q24_encoder;
 pub use q24_encoder::NativeQ24EncoderDriverV1;
