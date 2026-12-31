@@ -1,0 +1,85 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_integer
+fn center(x:i64,c:i64) -> (i64) effects(trap) entry(start)
+block start(x:i64,c:i64)
+  z:i64 = int.sub.checked(x,c)
+  ret(z)
+end
+fn mac8(initial:i64,x0:i64,w0:i64,x1:i64,w1:i64,x2:i64,w2:i64,x3:i64,w3:i64,x4:i64,w4:i64,x5:i64,w5:i64,x6:i64,w6:i64,x7:i64,w7:i64) -> (i64) effects(trap) entry(start)
+block start(initial:i64,x0:i64,w0:i64,x1:i64,w1:i64,x2:i64,w2:i64,x3:i64,w3:i64,x4:i64,w4:i64,x5:i64,w5:i64,x6:i64,w6:i64,x7:i64,w7:i64)
+  p0:i64 = int.mul.checked(x0,w0)
+  a0:i64 = int.add.checked(initial,p0)
+  p1:i64 = int.mul.checked(x1,w1)
+  a1:i64 = int.add.checked(a0,p1)
+  p2:i64 = int.mul.checked(x2,w2)
+  a2:i64 = int.add.checked(a1,p2)
+  p3:i64 = int.mul.checked(x3,w3)
+  a3:i64 = int.add.checked(a2,p3)
+  p4:i64 = int.mul.checked(x4,w4)
+  a4:i64 = int.add.checked(a3,p4)
+  p5:i64 = int.mul.checked(x5,w5)
+  a5:i64 = int.add.checked(a4,p5)
+  p6:i64 = int.mul.checked(x6,w6)
+  a6:i64 = int.add.checked(a5,p6)
+  p7:i64 = int.mul.checked(x7,w7)
+  a7:i64 = int.add.checked(a6,p7)
+  ret(a7)
+end
+fn norm(sq:i64) -> (i64) effects(trap) entry(start)
+block start(sq:i64)
+  zero:i64 = const() {"value":0}
+  upper:i64 = const() {"value":1073741824}
+  cap:i64 = const() {"value":576460752303423488}
+  oklo:bool = compare.le(zero,sq)
+  okhi:bool = compare.lt(sq,cap)
+  good:bool = bool.and(oklo,okhi)
+  branch good step(sq,zero,upper) invalid(zero)
+block step(t:i64,lo:i64,hi:i64)
+  two:i64 = const() {"value":2}
+  sum:i64 = int.add.checked(lo,hi)
+  mid:i64 = int.div.checked(sum,two)
+  square:i64 = int.mul.checked(mid,mid)
+  fits:bool = compare.le(square,t)
+  left:i64 = select(fits,mid,lo)
+  right:i64 = select(fits,hi,mid)
+  span:i64 = int.sub.checked(right,left)
+  more:bool = compare.le(two,span)
+  branch more step(t,left,right) done(left)
+block done(answer:i64)
+  ret(answer)
+block invalid(bad:i64)
+  ret(bad)
+end
+fn activation(z:i64,d:i64) -> (i64) effects(trap) entry(start)
+block start(z:i64,d:i64)
+  scale:i64 = const() {"value":8388608}
+  scaled:i64 = int.mul.checked(z,scale)
+  zero:i64 = const() {"value":0}
+  two:i64 = const() {"value":2}
+  neg:bool = compare.lt(scaled,zero)
+  half:i64 = int.div.checked(d,two)
+  neg_half:i64 = int.sub.checked(zero,half)
+  shift:i64 = select(neg,neg_half,half)
+  rounded:i64 = int.add.checked(scaled,shift)
+  val:i64 = int.div.checked(rounded,d)
+  ret(val)
+end
+fn logit(dot:i64,bias:i64) -> (i64) effects(trap) entry(start)
+block start(dot:i64,bias:i64)
+  q:i64 = const() {"value":8388608}
+  zero:i64 = const() {"value":0}
+  two:i64 = const() {"value":2}
+  neg:bool = compare.lt(dot,zero)
+  half:i64 = int.div.checked(q,two)
+  neg_half:i64 = int.sub.checked(zero,half)
+  shift:i64 = select(neg,neg_half,half)
+  rounded:i64 = int.add.checked(dot,shift)
+  val:i64 = int.div.checked(rounded,q)
+  answer:i64 = int.add.checked(val,bias)
+  ret(answer)
+end
+fn merge(a:i64,b:i64,c:i64) -> (i64) effects(trap) entry(start)
+block start(a:i64,b:i64,c:i64)
+  t:i64 = int.add.checked(a,b)
+  answer:i64 = int.add.checked(t,c)
+  ret(answer)
+end
