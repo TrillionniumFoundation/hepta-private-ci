@@ -1,0 +1,274 @@
+{
+  "branch": "feature/chain-native-cluster-review-20261227-f83",
+  "bundle_path": "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d-evidence/C28-publication.bundle",
+  "bundle_sha256": "ae27db93c1091d0350d5a8848183afda15f75225da47d44cb84561736a841969",
+  "combined_patch_sha256": "f46111eab5f6109e7eb267b823e992159bbad53e53391413aa67b475e3b12997",
+  "expected_remote_parent": "789696240ca79e80c703f76a939fa8a83385c29a",
+  "identity_epoch": 1798714226,
+  "identity_utc": "2026-12-31T10:50:26Z",
+  "markdown_links": {
+    "all_tracked_markdown_read": true,
+    "canonical_check_repository_executed": false,
+    "canonical_checker_git_blob": "cc91071735cffac2cb47beb7bec83070220ed235",
+    "canonical_checker_sha256": "7c483f451642f5e8d5c7c313e95f6165e9e6a33e6b7a68c2d9db445a1ec1844a",
+    "canonical_checker_source_approved": true,
+    "checks_fragment_anchors": false,
+    "checks_reference_style_links": false,
+    "commit": "da387fceece424812818a3b11823d46e37bf9356",
+    "finished_utc": "2026-12-31T10:59:20.377715+00:00",
+    "full_repository_gate_pass_claimed": false,
+    "link_errors": 0,
+    "local_links": 9073,
+    "markdown_archive_sha256": "4bae98de96d445d91df0f8d60c1d21e43b4502f1c4dfce97fa00322751039f91",
+    "markdown_files": 1356,
+    "markdown_input_bytes": 13859349,
+    "parser": "same fenced-block removal and inline-link regex as committed check_repository.py",
+    "prefetch_batches": 1,
+    "result": "PASS",
+    "schema": "independent-git-tree-markdown-links-v1",
+    "scope": "tracked commit tree only; no working-tree, JSON/TOML, Cargo or other repository gates",
+    "started_utc": "2026-12-31T10:57:20.948482+00:00",
+    "symlink_resolution": "committed relative symlink targets; absolute/escaping symlinks fail closed",
+    "tree": "0b32b0b61e832332c2f2a10f848ce7e837a2b426",
+    "tree_entry_count": 47369,
+    "tree_index_sha256": "b7abae9fe61d86d9e23db2f2cd6539c992f5337a8e69aeb9ef831979db5928ca",
+    "verifier_sha256": "44cb9128df8dba80649ff7ffa6458b116ca3ee21481ef641bc7aa3eb5edc1465"
+  },
+  "metadata_commit": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+  "metadata_files": [
+    {
+      "mode": "100644",
+      "path": "config/pon/pq-current-source-successor-v28.json",
+      "sha256": "bcf978e939b97a2776c295664fc3583bf342f1b3621414ba13521d0e2e1babef"
+    },
+    {
+      "mode": "100644",
+      "path": "docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V28.json",
+      "sha256": "a2499345d34f38f2e573ceeb21806b85c131c569359d8ff5d3d3cff9937adc4a"
+    }
+  ],
+  "metadata_gate_results": [
+    {
+      "argv": [
+        "bash",
+        ".githooks/pre-commit"
+      ],
+      "cwd": "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d",
+      "duration_seconds": 1.0607375289837364,
+      "head": "da387fceece424812818a3b11823d46e37bf9356",
+      "log_bytes": 169,
+      "log_format": "combined stdout/stderr in actual pipe order",
+      "log_sha256": "08cdb559a217db4f14e15bff1a82ccb868106f9a2468bb5cf3b37a1e210ec10a",
+      "name": "metadata-index-original-precommit",
+      "returncode": 0,
+      "started_utc": "2026-12-31T10:58:25.034260+00:00"
+    },
+    {
+      "argv": [
+        "bash",
+        ".githooks/pre-commit"
+      ],
+      "cwd": "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d",
+      "duration_seconds": 1.0667478249815758,
+      "head": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+      "log_bytes": 169,
+      "log_format": "combined stdout/stderr in actual pipe order",
+      "log_sha256": "08cdb559a217db4f14e15bff1a82ccb868106f9a2468bb5cf3b37a1e210ec10a",
+      "name": "metadata-child-original-precommit",
+      "returncode": 0,
+      "started_utc": "2026-12-31T10:58:26.147733+00:00"
+    },
+    {
+      "argv": [
+        "bash",
+        ".githooks/pre-push",
+        "origin",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+      ],
+      "cwd": "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d",
+      "duration_seconds": 0.9710500579967629,
+      "head": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+      "log_bytes": 167,
+      "log_format": "combined stdout/stderr in actual pipe order",
+      "log_sha256": "1ca3a8cd74d693a5c972aaf93e7f2cec496169418829f331e40cf460bfbaaacd",
+      "name": "metadata-child-original-prepush",
+      "returncode": 0,
+      "started_utc": "2026-12-31T10:58:27.215966+00:00"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d/scripts/ci/check_pq_current_source_successor_v28.py",
+        "--root",
+        "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d",
+        "--expected-head",
+        "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+        "--expected-tree",
+        "02ba0f861234e4b64b73bee64d87ea7c51887204",
+        "--expected-manifest-sha256",
+        "bcf978e939b97a2776c295664fc3583bf342f1b3621414ba13521d0e2e1babef",
+        "--expected-review-sha256",
+        "a2499345d34f38f2e573ceeb21806b85c131c569359d8ff5d3d3cff9937adc4a",
+        "--expected-current-delta-sha256",
+        "23c788afca3fe846b0fe94170ae0eb737599397ea8fad7bb9090a45d57d8288f",
+        "--structure-only"
+      ],
+      "cwd": "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d",
+      "duration_seconds": 2.016419086023234,
+      "head": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+      "log_bytes": 1432,
+      "log_format": "combined stdout/stderr in actual pipe order",
+      "log_sha256": "fa8bf1912010d33834471714f4526861a4a6e9220051ff7844c0df43eb7e26d4",
+      "name": "metadata-child-v28-structure",
+      "returncode": 0,
+      "started_utc": "2026-12-31T10:58:28.189762+00:00"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d",
+      "duration_seconds": 0.05014114498044364,
+      "head": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+      "log_bytes": 166,
+      "log_format": "combined stdout/stderr in actual pipe order",
+      "log_sha256": "32dba49fa7844dcccb69aa2459dcc3ea9314fa263c713aef4ddebeb2adb611db",
+      "name": "metadata-child-dev-preflight",
+      "returncode": 0,
+      "started_utc": "2026-12-31T10:58:30.207844+00:00"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "789696240ca79e80c703f76a939fa8a83385c29a",
+        "ee99419a7c773f9d1ca1d940faf5bd7b0031915a"
+      ],
+      "cwd": "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d",
+      "duration_seconds": 0.013570545008406043,
+      "head": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+      "log_bytes": 0,
+      "log_format": "combined stdout/stderr in actual pipe order",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "metadata-child-diff-check",
+      "returncode": 0,
+      "started_utc": "2026-12-31T10:58:30.259275+00:00"
+    }
+  ],
+  "metadata_tree": "02ba0f861234e4b64b73bee64d87ea7c51887204",
+  "payload_gzip_bytes": 731983,
+  "payload_gzip_sha256": "4c7494b1a58a89ec9e2a471e9e8801c77548b9dc55429adeaf1a71878cc46a93",
+  "payload_json_bytes": 3631681,
+  "payload_json_sha256": "042f7a89ac9f15b18ef340f2c39eb3aaf8f0e9a5a14c9c4935d2b387e7910334",
+  "payload_path": "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d-evidence/C28_GIT_DATA_PUBLICATION.json.gz",
+  "publication_rules": [
+    "Recheck the remote branch equals expected_remote_parent.",
+    "Create both Git Data commits with the raw author/committer timestamps and exact message, preserving all file bytes and modes.",
+    "Assert returned source and metadata commit SHAs and trees match the local identities before any ref update.",
+    "Advance the existing branch once to the metadata tip with force=false; never publish the incomplete source-only checkpoint.",
+    "If a source SHA differs, stop and regenerate its metadata binding; do not reuse this metadata under another source.",
+    "Do not add any file to the exact two-path metadata commit and do not ordinary-merge V2 under this C28 binding."
+  ],
+  "raw_metadata_commit_sha256": "00840f1fd4a231eb4b3e8f24a3207de8435db4cc5fab824d51f4341b0c749a24",
+  "raw_source_commit_sha256": "179043869fcfc38b608dcfa2f6858f8535ec7b6073eecd30097221d425d0bc7e",
+  "remote_pushed_by_this_agent": false,
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "schema": "chain-c28-final-raii-publication-handoff-v1",
+  "source_commit": "da387fceece424812818a3b11823d46e37bf9356",
+  "source_files": [
+    {
+      "mode": "100644",
+      "path": "scripts/ci/check_pq_current_source_successor_v28.py",
+      "sha256": "4555a6e7e8aa6042063f106aa1a1a2449f69a2fedf87cd35b2be3a0fd49bad5b"
+    },
+    {
+      "mode": "100644",
+      "path": "scripts/ci/project_boundary.py",
+      "sha256": "ae6ccda540e921d176ba97d0d55af98b14ce70fdee814c9de1cc2d521203794f"
+    },
+    {
+      "mode": "100644",
+      "path": "scripts/ci/test_pq_current_source_successor_v28.py",
+      "sha256": "b65592dccbb85188055f540827ddaaf2f626706f86184a5d5c4663f6520c0702"
+    },
+    {
+      "mode": "100644",
+      "path": "scripts/ci/test_project_boundary.py",
+      "sha256": "c34d219491aa04a26c000f155edb2751e8e54ea500e92bb0202b491faf72d9c7"
+    },
+    {
+      "mode": "100644",
+      "path": "trillionnium/crates/trnm-checkpoint-store/Cargo.toml",
+      "sha256": "d36a46ef9277535326cd26145d09450552bdf4ce6c106430d5de3a8f5fe1ed24"
+    },
+    {
+      "mode": "100644",
+      "path": "trillionnium/crates/trnm-checkpoint-store/src/lib.rs",
+      "sha256": "5d0d062a789d2638f348830d0216bc2258a1c043933cf39ea718251bfb9e07ae"
+    },
+    {
+      "mode": "100644",
+      "path": "trillionnium/crates/trnm-checkpoint-store/tests/cold_recovery.rs",
+      "sha256": "66b404158c8ea4c543ab249dd0f92b1939969660c85fec62d9d17d3efcb51789"
+    },
+    {
+      "mode": "100644",
+      "path": "trillionnium/crates/trnm-checkpoint-store/tests/fork_drop_owner.rs",
+      "sha256": "c8c53a1cca9d405561af87b71204f7504fedc3cd57280774ec02bf4833c6ee93"
+    },
+    {
+      "mode": "100644",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "sha256": "4066f753cc77069c35a191fc55bc035f45e1852c21c9f32eda1949c2a97a1ebd"
+    }
+  ],
+  "source_tree": "0b32b0b61e832332c2f2a10f848ce7e837a2b426",
+  "verification": {
+    "base_head": "789696240ca79e80c703f76a939fa8a83385c29a",
+    "checkpoint_crate_tests_ignored": 0,
+    "checkpoint_crate_tests_passed": 90,
+    "cold_recovery_tests_passed": 15,
+    "cumulative_reviewed_entries": 835,
+    "current_delta_sha256": "23c788afca3fe846b0fe94170ae0eb737599397ea8fad7bb9090a45d57d8288f",
+    "fixed_donors": 5,
+    "full_original_private_validator_executed": false,
+    "manifest_sha256": "bcf978e939b97a2776c295664fc3583bf342f1b3621414ba13521d0e2e1babef",
+    "metadata_commit": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+    "metadata_paths": [
+      "config/pon/pq-current-source-successor-v28.json",
+      "docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V28.json"
+    ],
+    "metadata_tree": "02ba0f861234e4b64b73bee64d87ea7c51887204",
+    "new_coverage_paths": 3,
+    "prior_metadata_files_unchanged": 52,
+    "production_activation": false,
+    "project_boundary_tests_passed": 191,
+    "remote_pushed": false,
+    "review_sha256": "a2499345d34f38f2e573ceeb21806b85c131c569359d8ff5d3d3cff9937adc4a",
+    "source_and_metadata_identity_epoch": 1798714226,
+    "source_and_metadata_identity_utc": "2026-12-31T10:50:26Z",
+    "source_commit": "da387fceece424812818a3b11823d46e37bf9356",
+    "source_controls_passed": 44,
+    "source_delta_paths": [
+      "scripts/ci/check_pq_current_source_successor_v28.py",
+      "scripts/ci/project_boundary.py",
+      "scripts/ci/test_pq_current_source_successor_v28.py",
+      "scripts/ci/test_project_boundary.py",
+      "trillionnium/crates/trnm-checkpoint-store/Cargo.toml",
+      "trillionnium/crates/trnm-checkpoint-store/src/lib.rs",
+      "trillionnium/crates/trnm-checkpoint-store/tests/cold_recovery.rs",
+      "trillionnium/crates/trnm-checkpoint-store/tests/fork_drop_owner.rs",
+      "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
+    ],
+    "source_only_was_not_published": true,
+    "source_tree": "0b32b0b61e832332c2f2a10f848ce7e837a2b426",
+    "standalone_unix_fork_probe_passed": true,
+    "status": "PASS_STRUCTURAL_CURRENT_SOURCE_HOLD_NO_GO",
+    "whole_chain_pq_qualified": false,
+    "whole_crate_invocations_on_final_source": 1
+  }
+}

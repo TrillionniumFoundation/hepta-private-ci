@@ -12,10 +12,12 @@
 | --- | --- | --- |
 | HeadStatisticsV1 增加逐动作目标能量 | f7 定向 8/8（386 filtered）；f7 完整 crate 394/394；精确发布基线 cd0 完整 crate 400/400，后两者均 0 skipped；示例构建和格式化通过 | 完整平方目标缺失常数项 |
 | Chain V2 真实 native 评价 | 原测试 21/21，原先跳过的 3 项全部执行 | 缺少真实执行器而未验证的路径 |
-| checkpoint 外部长度检查 | 原失败复现 14/15；修复后 15/15，整个 crate 88/88，严格 Clippy 通过 | 外部配置错误分类与校验顺序 |
+| checkpoint 长度与锁生命周期 | 旧基线14/15失败复现；旧修复88/88；最终da387源码90/90与独立fork控制通过，Clippy/fmt及发布钩子通过 | 外部长度预检、正常与构造失败的锁释放、fork父owner互斥 |
 | 解析学习数学对照 | 64 组计算、7 项验收通过 | 合并、RLS 等价性、保护空间和表示边界 |
 | 正文到候选再到原生消费 | 两次trainer产出同一候选；future 3/6→6/6，retention回退0，selected next-use 4/4 | 固定表示、同operator、合成样例的功能链路 |
 | 同目标解析法与真实BP对照 | 12个新进程全部收敛；解析法更快，但四法均降低历史开发集准确率 | 固定读出成本与目标错配诊断 |
+| 在线遗忘与异步统计 | 7项Fraction精确控制通过；统一时刻的合并与固定先验刷新等式 | 未来加权版本的数学合同，原生V1仍无遗忘 |
+| 最新Circuit增量独审 | 28份固定原件；6项精确控制通过 | 复核既有条件定理并明确适用边界；真实系统的稳定资格仍需独立验收 |
 
 本地训练候选构建、同目标 BP 对照及远端提交的实际结果详见第十一节。
 
@@ -28,29 +30,38 @@ Chain 清点 553 分支，其中 67 个名称含 hia，深入学习、采用、�
 | 角色 | 固定提交 |
 | --- | --- |
 | Hepta 语义审计及首轮 394 项补丁基线 | f7b7fde8da1ef3c96ef904e51eeef686faf538b6 |
-| Hepta 最新已读增量及最终 400 项补丁基线 | cd0a961152013bdd93da42261c04750ce4fcb0ea |
+| Hepta 400项目标能量补丁回归基线 | cd0a961152013bdd93da42261c04750ce4fcb0ea |
+| Hepta 后续27提交/171变化文件盘点及重点增量审阅 | 488f4f49a2ad08048acdfdf19df843ce93eea4c5 |
 | Hepta 真实 snapshot evaluator，PR #8823 | 9d03b7c178fcf250395dbb5757f7f0ed87511952 |
-| Chain main | 660e56ddb933c9a30740599d86ea932d07dc6f5e |
+| Chain 主干审计截面 | 660e56ddb933c9a30740599d86ea932d07dc6f5e |
 | Chain 学习整合 PR #1120 | 8ec1f0edb1258f0a66386e58aba0ddc1a3df585c |
 | Chain Native Head V2 | 264ee88493062598a507d50c68f8c590554a4cf8 |
+| Chain 最终C28源码，90项与fork实际验证 | da387fceece424812818a3b11823d46e37bf9356 |
+| Chain C28配套元数据，已发布分支头 | ee99419a7c773f9d1ca1d940faf5bd7b0031915a |
 
-发布整理期间，主线程另观察到 Chain C27 并发推进至 [789696240ca79e80c703f76a939fa8a83385c29a](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/789696240ca79e80c703f76a939fa8a83385c29a)。这是一项后续变更观察，未纳入本轮既有测试；原 checkpoint 修复与相关测试身份仍绑定 8ec1f0ed，原 V2 native 执行仍绑定 264ee884。后续整合的来源和验证另列。
+发布期间Chain C27已推进至[789696240ca79e80c703f76a939fa8a83385c29a](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/789696240ca79e80c703f76a939fa8a83385c29a)。本轮以它为唯一父节点建立最终C28源码da387，再加精确配套的两文件元数据ee994，并正常fast-forward发布。最终源码的90项与独立fork另行实际执行；早期8ec的88项及Native V2的264ee身份分别保留。没有将V2/QR分支普通合并进C28后沿用旧元数据。
 
 ### Hepta 已有的真实能力
 
 七个 Cell family、11 个角色和 17 个合法绑定已有实现。propose_cell_update<K: CellKernelV1> 已泛化，TemporalTrace V2 的 typed split、genesis 和 reopen 已存在。旧文档里“update 非 generic”“typed split 缺失”已经过时。固定表示的精确统计合并、约束 QR 编辑、原生 router 与 typed graph 执行器也已经存在。
 
-但现有 H7 trajectory store 是 qualification sink：它拒绝 Feedback、非零 reward_bps、propensity/support 和生产副作用。Agentd 的 intelligence_invocation_provider 默认是 None，只在显式安装 provider 时启用。不能把这些部件等同于任意外部 Agent/MCP 的默认在线训练入口。依据：[H7 store](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f7b7fde8da1ef3c96ef904e51eeef686faf538b6/codex-rs/hepta-memory/src/h7_trajectory_store.rs)、[Agentd config](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f7b7fde8da1ef3c96ef904e51eeef686faf538b6/codex-rs/hepta-agentd/src/config.rs)、[typed split](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f7b7fde8da1ef3c96ef904e51eeef686faf538b6/codex-rs/hepta-neuron/src/cell_split_typed.rs)。
+但在 f7 审计截面中，H7 trajectory store 是 qualification sink：它拒绝 Feedback、非零 reward_bps、propensity/support 和生产副作用。Agentd 的 intelligence_invocation_provider 默认是 None，只在显式安装 provider 时启用。不能把这些部件等同于任意外部 Agent/MCP 的默认在线训练入口。依据：[H7 store](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f7b7fde8da1ef3c96ef904e51eeef686faf538b6/codex-rs/hepta-memory/src/h7_trajectory_store.rs)、[Agentd config](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f7b7fde8da1ef3c96ef904e51eeef686faf538b6/codex-rs/hepta-agentd/src/config.rs)、[typed split](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f7b7fde8da1ef3c96ef904e51eeef686faf538b6/codex-rs/hepta-neuron/src/cell_split_typed.rs)。
 
 研究目录包含真实自然 RGB 视频训练，使用 backward 与 AdamW。该面板 HCSN test MSE 约 0.00977754，MLP 约 0.00953669，HCSN 单次 update 时间约为 MLP 的 8.8–10.1 倍。直接构造的 0.1B/0.5B/1B 事件 stem 也是真实可执行参数对象；0.1B 已有 3+4 事件、三个独立 CPU 进程的逐字节状态续算。但规则构造的大参数数值系统、有限 probe 与功能续算，不等于训练出同规模通用语义模型。依据：[自然视频增量](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f7b7fde8da1ef3c96ef904e51eeef686faf538b6/research/cell_system_review_20261229/continuation_7ecbb/LATEST_INCREMENT.md)、[stem 功能复核](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f7b7fde8da1ef3c96ef904e51eeef686faf538b6/research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_FUNCTIONAL_REVIEW.md)、[session v1.1](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f7b7fde8da1ef3c96ef904e51eeef686faf538b6/research/hcsn_foundation_20261227/direct_stem/local_session_v1/README_v1_1.md)。
 
 cd0 前后的 ProgramCell kernel/journal、controlled continuous-feedback 的 first-passage/reset resolvent 是需单列的后续增量。本轮最终 crate 回归覆盖了精确 cd0 补丁基线；新的连续反馈推导仍应按数学研究理解，不能转记为已经运行新的数值、训练或用户质量实验。docs/learning/ALGORITHM_STATUS 的 closure 也明确不等于实现、激活、因果效用、采用或发布。依据：[算法状态](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f7b7fde8da1ef3c96ef904e51eeef686faf538b6/docs/learning/ALGORITHM_STATUS.md)、[固定 cd0](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/cd0a961152013bdd93da42261c04750ce4fcb0ea)。
 
+### 488f后续增量
+
+cd0到488f新增27个提交、171个变化文件。本轮读取posterior、稀疏读出和分布状态原结果，并独立核对28份Circuit/HIA/typed-owner原件。Typed journal、历史Sparse eligibility及AgentdLearningPlasticityProducerV1均已存在；缺口在原Cell提交帧与Decision/action的持久绑定、同一LedgerWriter的当前视图、真正artifact/CURRENT owner、延迟outcome到proposal的来源链及采用后下一普通调用。当前frame anchor不能替代原动作的精确提交帧。488f保存的上游Mac 410/410记录覆盖等价cd0的三个相关crate源与typed改动组成的投影workspace中的hepta-neuron；没有编译完整workspace或Agentd下游。它与本轮Linux cd0的400项目标能量回归分别记账。见[最新增量](appendices/latest_main_delta_20261231.md)和[Circuit独审](research/circuit_delta_review/CIRCUIT_DELTA_REVIEW_ZH.md)。
+
+冻结posterior验证使用六个已知生成族的新观察，共768个独立seed镜像对、1536 episode。HCSN+q和EWMA+q在高切换率族分别回退4.6875和3.125个百分点，超过原2个百分点容限，两个combined任务门均失败；数值及ideal-q检查通过。稀疏读出的7个系数中有6个非零，384条TRAIN的保存决策保持不变；它没有新增独立观察，不能覆盖R4的新观察失败。固定分布状态推进12例、36检查点通过，但依赖真实参考表的总节点缺陷路线，廉价通用先验界仍未闭合。这些是上游已执行结果，本轮未重跑。[posterior原结果](evidence/latest_delta/posterior_validation_RESULTS_ZH.md)、[稀疏读出](evidence/latest_delta/posterior_sparse_head_README_ZH.md)、[分布状态](evidence/latest_delta/state_projection_RESULTS_ZH.md)。
+
 ### Chain 已有的真实能力
 
 Chain 主干配置阶段为 invariant-driven-native-application-candidate；26 packages、39 procedures 和 M00–M17 已有目录与实现。runtime_implemented、work_profile_qualified、production_candidate、production_consensus_activation、public_testnet_ready、release_ready 均 false，active_consensus_implementation 为 null。开发 CLI、原生包与控制测试确实存在；仓库自己的产品整合与独立验收定义尚未满足。依据：[主干配置](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/660e56ddb933c9a30740599d86ea932d07dc6f5e/config/consensus-mainline.json)、[实现目录](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/660e56ddb933c9a30740599d86ea932d07dc6f5e/docs/architecture/CURRENT_IMPLEMENTATION.md)。
 
-最新学习分支已经把来源分量、配对 next-use、暴露与风险账本纳入实现。V2 还保留并绑定 training/calibration/future/retention/next_use 五份正文，空 calibration 也需承诺严格空正文；不同分区的来源与 feature 身份有明确隔离规则。不过，正文绑定本身不证明候选由该正文训练。原 V2 未包含 trainer receipt，training_lineage_verified 等权威 flags 保持 false；本轮后续 QR 桥接提供的是一个受控样例的实际生成链路。依据：[五分区](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/264ee88493062598a507d50c68f8c590554a4cf8/scripts/dev_native_head_partitions_v2.py)、[V2 执行与读回](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/264ee88493062598a507d50c68f8c590554a4cf8/scripts/dev_native_head_evaluation_v2.py)。
+已审计的学习分支已把来源分量、配对 next-use、暴露与风险账本纳入实现。V2 还保留并绑定 training/calibration/future/retention/next_use 五份正文，空 calibration 也需承诺严格空正文；不同分区的来源与 feature 身份有明确隔离规则。不过，正文绑定本身不证明候选由该正文训练。原 V2 未包含 trainer receipt，training_lineage_verified 等权威 flags 保持 false；本轮后续 QR 桥接提供的是一个受控样例的实际生成链路。依据：[五分区](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/264ee88493062598a507d50c68f8c590554a4cf8/scripts/dev_native_head_partitions_v2.py)、[V2 执行与读回](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/264ee88493062598a507d50c68f8c590554a4cf8/scripts/dev_native_head_evaluation_v2.py)。
 
 模型演化配置仍是有限规则：固定 base/router/三个 experts，最多 3 次操作、rank≤2、rank sum≤3、3-bit expert mask，arbitrary_topology=false。多来源组合配置限于 2–4 sources/components；同一 source 拆分不能成为独立来源，配置与 Rust 的不同 revision/profile 也不能混报为同一资格。依据：[演化配置](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/660e56ddb933c9a30740599d86ea932d07dc6f5e/config/pon/model-evolution-v5.json)、[多源配置](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/660e56ddb933c9a30740599d86ea932d07dc6f5e/config/pon/model-source-composition-v6.json)。
 
@@ -82,7 +93,7 @@ W^\star=(T+\lambda W_0)(S+\lambda I)^{-1}.
 
 同一个表示、目标、单位、先验和版本合同下，不相交分片的 S/T 直接相加等于集中统计，正则先验只加入一次。现有 HeadLearningContractV1 已绑定 encoder、feature schema、normalization、target units、objective、prior、generation 和 action IDs；精确去重与明确 action permutation 也已有接口。不同合同不能静默合并。依据：[native 合同](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f7b7fde8da1ef3c96ef904e51eeef686faf538b6/codex-rs/hepta-neuron/src/head_learning_contract.rs)、[既有 QR 摘要](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f7b7fde8da1ef3c96ef904e51eeef686faf538b6/tools/parameter_field/MERGEABLE_READOUT.md)。
 
-实际应解线性系统或使用 QR/SVD。标准 RLS 在固定目标下与批量解等价，不需反向穿过 encoder。直接平均本地权重一般错误：两个标量样本 (1,1)、(10,0)，λ=1、先验0，本地解1/2和0，平均1/4，正确全局解1/102；重复先验则错成1/103。
+实际应解线性系统或使用 QR/SVD。标准 RLS 在固定目标下与批量解等价，不需反向穿过 encoder。直接平均本地权重一般错误：两个仅含bias的合法样本 (x,y)=(1,1)、(1,0)，λ=1、先验0，本地解1/2和0，平均1/4，正确全局解1/3；重复加入先验则错误地得到1/4。
 
 完整数据损失还需要逐动作常数项 c_a=Σ_i y_{i,a}²：
 
@@ -104,11 +115,24 @@ Q、reset 或 NDU 的目标依赖策略时，上式只求一个固定快照的�
 \frac{A+A^T}{2}\succeq(1-\gamma)C\succ0.
 \]
 
-因此固定策略的投影 Bellman 方程可直接求解。分片统计为 Σφ(φ−γφ′)ᵀ 和 Σφr；它们可以相加，但前者一般不对称，不能静默复用现有监督 Gram，亦不同于普通 Bellman-residual least squares。
+因此固定策略的投影 Bellman 方程可直接求解。分片统计为 Σφ(φ−γφ′)ᵀ 和 Σφr；它们可以相加，但前者一般不对称，不能静默复用现有监督 Gram，亦不同于普通 Bellman-residual least squares。总体矩阵可逆不保证有限样本经验矩阵可逆或数值稳定；经验矩阵仍可能奇异或不满足相同正定界，需要另设采样、条件数与求解残差要求。
 
 本轮精确核对一个 off-policy 反例：P=[[0,1],[0,1]]，D=diag(0.99,0.01)，Φ=(1,2)ᵀ，γ=0.9，投影迭代增益909/515>1。该 D 非 stationary，所以不满足定理；其直接线性方程仍有唯一解。这个反例只否定“γ<1就自动收缩”，不否定所有 off-policy 解。
 
 固定 f7/cd0 的 codex-rs 源码中，Bellman train 目前是 target builder/兼容别名，另有 tabular target 均值和完整状态 moment-NDU backup；未发现明确的 LSTD 接口。以上合同也不自动适用于非线性 NDU、actor、混合用户策略或变化 encoder。完整源码核查与推导见 [固定策略审查](research/lstd_review/fixed_policy_review.md)；经典来源为 [Bradtke 与 Barto，Machine Learning 1996](https://all.cs.umass.edu/pubs/1995_96/bradtke_b_ML96.pdf)。
+
+### 在线运行：时间对齐与固定先验
+
+具有相同表示、目标、逻辑时刻单位与遗忘因子beta的来源，若在t_c形成统计，合并到T时应将Gram、RHS和目标能量都乘beta^(T−t_c)。逐样本指数相加得到集中权重beta^(T−tau_i)，因而在互不重叠样本条件下严格等价。该逻辑时刻需要明确定义，不能直接混用各机器墙钟。
+
+若H_t=G_t+lambda I、C_t=B_t+lambda W0，固定先验的递推必须包含：
+
+\[
+H_t=\beta H_{t-1}+x_tx_t^\top+(1-\beta)\lambda I,\qquad
+C_t=\beta C_{t-1}+y_tx_t^\top+(1-\beta)\lambda W_0.
+\]
+
+直接衰减H/C会连同先验一起衰减，求的是另一目标。一维例子lambda=1、W0=1，初次样本x=1,y=0；下一时刻无新观测、旧数据衰减beta=1/2时，固定先验解为2/3，遗漏刷新会得到1/2。本轮7项Fraction精确控制一次通过，包含时刻对齐、重复事件拒绝与该反例。它是合同层等式与构造控制，没有改变原生V1单位权重接口。见[推导](research/online_decay_merge/THEORY_ZH.md)与[原结果](research/online_decay_merge/RESULT.json)。
 
 ## 五、最新权重编辑成果如何解释
 
@@ -161,9 +185,22 @@ Q、reset 或 NDU 的目标依赖策略时，上式只求一个固定快照的�
 G(t)v\le qv,\qquad v>0,
 \]
 
-则相应加权无穷范数给出共同收缩界。仓库既有 gain_bounds 进一步要求有界延迟 D、滑动窗口 B 内每坐标更新，以及有界扰动 R，得到以 B+D 分块收缩至 R/(1−q) 的包络。各图单独谱半径<1 不足以保证任意切换稳定；已有测试保留反例。本轮 11/11 单元测试通过，未重新执行完整 qualify panel。条件稳定也不等于任务正确。依据：[gain_bounds](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f7b7fde8da1ef3c96ef904e51eeef686faf538b6/tools/hcsn/cell_graph_20261229/gain_bounds.py)。
+则相应加权无穷范数给出共同收缩界。对相同输入、模式与更新/读取调度的两条轨迹，它控制的是增量误差，不要求所有模式具有共同固定点。若要进一步证明到同一个静态点收敛，还需要共同固定点。不同输入、读取时刻、reset分支或参数编辑引起的差异须单独纳入有界扰动。各图单独谱半径<1不足以保证任意切换稳定；已有2×2反例保留在原证明中。
 
-这些增益界必须覆盖真实Cell的允许状态。reset阈值可能不连续；有限样本上的经验增益不能自动成为全域上界。
+具体令0≤q<1，事件t将状态t更新为t+1，读取延迟为0至D，每个滑动B事件窗至少更新每个坐标一次，初始历史包含−D至0，归一化扰动不超过R。设S=R/(1−q)，M0为初始完整历史中归一化误差超过S的最大正部。仓库已有完整历史证明给出
+
+\[
+H(t)=\max_{t-D\le s\le t,i}\frac{e_i(s)}{v_i}
+\le S+q^{\lfloor t/(B+D)\rfloor}M_0.
+\]
+
+q=0时约定0^0=1。一个B窗覆盖全部当前坐标，再经过D事件才能让旧历史退出，所以不能只检查当前状态便宣布整个历史已经收缩。这个速率用逻辑事件数计量，尚不提供墙钟时延或吞吐保证。显式B+D与扰动形式归于仓库既有推导；经典背景为[Bertsekas 1983](https://www.mit.edu/~dimitrib/Distr_Comp_Fixed.pdf)。
+
+本轮新增六个精确控制：B=1,D=2,q=0时当前状态在t=1归零而完整历史到t=3才归零；共同q=1/2但不同固定点可产生4/3↔2/3；reset两分支导数均1/2而跨边界增益无界；同一初始历史的不同合法读取时刻产生1/2新差；向上Q16系数量化会把严格小于1的乘积推到1；持续偏置1/8在q=1/2下达到1/4误差半径。六项一次执行通过，用于检查适用边界，没有替真实运行系统测出全域增益或网络调度资格。
+
+若编辑相对冻结参考映射在整个合法域的归一化差异不超过ε，可在上述条件下取R=ε，得到ε/(1−q)半径。动作保持还需相同action语义及读出误差界η，并要求原最佳动作间隔大于2η。有限样本残差不能建立全域界，隐藏状态稳定也不保证任务收益。精确Memory恒等坐标的增益为1，应作为具有独立不变量的记忆子系统处理，不能为套用严格收缩式擅自添加遗忘。
+
+执行记录分开保留：早期固定f7的gain_bounds单测11/11；上游Colab morphology原面板15项；本轮新增精确控制6项。本轮没有复跑上游15项面板。依据：[固定f7 gain_bounds](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f7b7fde8da1ef3c96ef904e51eeef686faf538b6/tools/hcsn/cell_graph_20261229/gain_bounds.py)、[28份原件及完整独审](research/circuit_delta_review/CIRCUIT_DELTA_REVIEW_ZH.md)。
 
 组织形成应具体化为可撤销的建边、分裂、重复子图提取、低贡献边移除与保性能压缩。持续的误差集中且已有专家无法低成本覆盖，可以触发一个 Cell 拆分候选；独立任务确认新增效用和旧能力保留之后，再由 owner 更新路由。固定图、随机图、学习图需要在相同任务和总预算下比较，记录真实时延、通信和失败成本。
 
@@ -215,6 +252,8 @@ HIA 适合统一端口 ABI、确定性数值、资源预算、机器身份、版
 
 当前不能把所有 HIA 能力一概记为未执行。新 fixed-gain CMOV 已有 scalar refinement 与冻结 workload 的真实 native 调用：798次返回和226次 abort probes。它也明确 adopted=false、outcome=unchanged、net_optimization_benefit_proved=false。Q24 field/phase、borrowed-buffer 与该 scalar 候选的资格范围不同。
 
+488f的新26-op radius-switch已有21,087个唯一输入的独立u64解释器与独立Fraction oracle对照：4,576次返回、16,511次trap、0不一致；512个冻结输入已包含其中，1,024项组合检查另计。native_admitted、native_executed、agentd_qualified、universal_equivalence_proved均为false。此前19-op affine的17,112例解释对照复用了builder的期望规格，不能称两份独立规格；其原生尝试亦未取得成功资格。CMOV的native证据不授予这些新算子相同资格。量化后的增益乘积、输出再次输入的范围，以及真实消息队列和owner均需独立检查。见[HIA增量核查](research/circuit_delta_review/CIRCUIT_DELTA_REVIEW_ZH.md)。
+
 本轮目标能量补丁属于现有 Rust 模块，不冒称 HIA 重写完成。迁移应保留同语义参考和失败门，测完整消费者路径，再决定采用；单算术核速度不足以推断训练框架整体优势。依据：[HIA CMOV 原件](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f7b7fde8da1ef3c96ef904e51eeef686faf538b6/research/cell_system_review_20261229/continuation_7ecbb/graph_gain/hia_fixed_gain_cmov/README.md)。
 
 ## 十、剩余 blocker 与关闭条件
@@ -223,7 +262,7 @@ HIA 适合统一端口 ABI、确定性数值、资源预算、机器身份、版
 | --- | --- | --- | --- |
 | P0 | 绝对目标常数项 | 已修复，native验证通过 | 下游需要时版本化导出 |
 | P0 | V2 native未执行 | 本轮21/21、0skip | 固定双仓来源与完整原件；原路径绑定的独立读回通过 |
-| P0 | checkpoint错误分类 | 原失败复现，修复后88/88 | 最终集成提交通过必需CI |
+| P0 | checkpoint长度与锁生命周期 | 最终da387的90项与独立fork通过，source+metadata已发布 | 远端必需CI仍待完成，生产资格未授予 |
 | P0 | 最新能力散落分支 | 仍存在 | 明确依赖、保护规则和必需CI下整合 |
 | P1 | 正文到候选生成 | 原V2未自带trainer；本轮受控QR正文→求解→candidate→重跑与冷评价接线已完成 | 普通入口、真实用户轨迹及owner采用仍需独立接入验收 |
 | P1 | 外部Agent/MCP adapter | qualification sink不能承担 | 真实授权任务、outcome、分区、普通入口 |
@@ -270,6 +309,18 @@ HIA 适合统一端口 ABI、确定性数值、资源预算、机器身份、版
 
 完整协议、所有原始运行和实现见 [成本对照报告](research/frozen_readout_autodiff_cost/AUTODIFF_COST_REVIEW.md)。
 
+### Chain 构造失败与进程锁的实际修复
+
+并行回归真实捕获journal测试的`lock authority namespace / WouldBlock / errno 11`。Linux flock锁与open file description关联；dup/fork继承的引用可能延长仅靠关闭File的锁生命期，明确unlock又会影响共享该锁的进程。此次没有追踪原失败的具体持有PID/FD，因而没有把确定性控制说成原失败时序的完整复现。操作系统语义见[flock(2)](https://man7.org/linux/man-pages/man2/flock.2.html)。
+
+实现改为私有NamespaceLockGuardV2：成功try_lock后立即保存File和获取PID，所有后续journal打开、权限、metadata、路径身份、写入与同步错误都会走同一RAII释放路径；正常销毁也复用它。只有当前PID等于获取PID才显式unlock，fork子进程只关闭自己的引用。公开API、存储格式及协议字段保持原语义，没有增加重试或生产测试钩子。
+
+三类原始失败控制分别证明边界：原实现持有同OFD alias时重开失败；去掉PID判断会让真实fork子进程释放活父锁；仅给完整authority加Drop不能覆盖构造前失败，移除guard Drop的早退负控仍失败。最终控制包含真实公开open对0644 journal的拒绝、保留alias的同guard早退范围，以及单独harness=false的有界fork程序。
+
+精确source da387完整cargo命令只执行一次：90个Rust harness测试通过、0失败/忽略，cold_recovery包含其中15项；独立真实fork PASS另计。严格Clippy、fmt、locked metadata、V28来源负控44/44、项目边界191/191均通过。固定Git树的1,356份Markdown与9,073个本地inline链接为0错误，独立链接检查器控制12/12；该项不是完整check_repository执行，不覆盖fragment或reference-style链接。
+
+元数据阶段的原pre-commit、pre-push dry invocation、结构检查及dev preflight通过；52份历史V2–V27元数据字节不变。结构状态仍为PASS_STRUCTURAL_CURRENT_SOURCE_HOLD_NO_GO，生产、全链资格等标志保持false。实测平台为Linux / Rust 1.95；未声明非Unix fork、Solaris alias控制、abort/kill和所有系统调用故障的资格。见[最终来源与门结果](evidence/chain_c28_final/PUBLICATION_HANDOFF.json)、[中文交接](evidence/chain_c28_final/C28_HANDOFF_ZH.md)、[独立RAII审阅](evidence/journal_lock_review/raii_fix/RAII_LOCK_FIX_REVIEW.md)。
+
 ### GitHub 发布回执
 
 <!-- PUBLICATION_RECEIPTS_BEGIN -->
@@ -283,7 +334,19 @@ HIA 适合统一端口 ABI、确定性数值、资源预算、机器身份、版
 | 正文到QR候选再到原生消费 | [ea8dfede54de185a02de4a142547855f3b6158b3](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/ea8dfede54de185a02de4a142547855f3b6158b3) |
 | 真实Autograd同目标成本与退化结果 | [9d0f386f4cfa63ba74c176f9fefca8fb11240162](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9d0f386f4cfa63ba74c176f9fefca8fb11240162) |
 
-当前整理截面：Chain checkpoint补丁正在以C27为父进行合规来源延续，尚未将该后继提交记为已发布；原8ec基线的88项回归与当前整合分别记账。首轮Chain发布因分支已前进而在写对象前停止。另两次网络/配额失败也保留原回执，没有改记成功。
+补充Hepta提交如下，均已回读确认：
+
+| 内容 | 已确认提交 |
+| --- | --- |
+| 综合审计、图表与第一阶段发布记录 | [acd694ebd5aef3379d5f8abf69baf7c4855ebb95](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/acd694ebd5aef3379d5f8abf69baf7c4855ebb95) |
+| 在线遗忘精确控制与488f增量原件 | [5b4fe122d222bc04c5deb9b405e08dbd6df6b5eb](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/5b4fe122d222bc04c5deb9b405e08dbd6df6b5eb) |
+| 28份Circuit原件与六项精确控制 | [b97ec57a90fcad62c7e338c6f07d994715f008df](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b97ec57a90fcad62c7e338c6f07d994715f008df) |
+
+原生目标能量修复另开最小[PR #8904](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8904)，只有两个Rust文件。11:01 UTC的远端观察为v8-canary成功、architecture convergence运行中、blocking-ci排队；未合并main。源修复回归固定cd0，不能据此预填后来main的整体CI。
+
+Chain于2026-12-31 11:03:16 UTC（纽约06:03:16）发布至既有[PR #1120分支](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1120)：[source da387fce](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/da387fceece424812818a3b11823d46e37bf9356)及[metadata ee99419a](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/ee99419a7c773f9d1ca1d940faf5bd7b0031915a)。远端两树与两commit SHA逐项匹配冻结原件，最后仅一次force=false ref更新并回读。11:03:42 UTC所见28项远端工作流仍queued/pending，不能写为必需CI已通过。详见[发布回执](evidence/publication/chain-c28-exact-pair-v1.json)及[远端CI观察](evidence/publication/CHAIN_PR_1120_CI_OBSERVED.json)。
+
+首轮Chain发布因分支前进而在写对象前停止。网络/配额失败原回执亦保留；失败请求没有改记成功。最终报告整理提交的远端身份另存外部交付回执，避免在文件中自指其所属commit。
 
 <!-- PUBLICATION_RECEIPTS_END -->
 

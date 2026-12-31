@@ -1,0 +1,90 @@
+{
+  "source_commit": "b0e4002dcdc7274b67ccb2c98a410d47d1390f75",
+  "utc": "2026-12-31T10:19:22.781938+00:00",
+  "host": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "cpu_count": 32,
+  "environment": {
+    "PATH": "/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "RUSTUP_TOOLCHAIN": "1.95.0",
+    "CARGO_TARGET_DIR": "/home/qian-qi/work/chain-journal-diagnostic-ed6d-target",
+    "RUST_TEST_THREADS": null,
+    "RUST_BACKTRACE": null,
+    "TMPDIR": null,
+    "TRNM_TEST_SATURATED_SOCKET": null
+  },
+  "source_before_sha256": "66386c4d1b48fdec249e0c94203949fa529d232d7147afbb0342143287598774",
+  "source_after_sha256": "de22007cad3ab8e4c63cec1882e8829391a4c57d79892a6c4bdad5038ff8c001",
+  "patch_sha256": "3df733d65aea31aaffbb93a04101667c2f74598df42427a9fe9d22dca24b0b86",
+  "commands": [
+    {
+      "label": "preflight-diagnostic",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d",
+      "exit_code": 0
+    },
+    {
+      "label": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d",
+      "exit_code": 0
+    },
+    {
+      "label": "diagnostic-format",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "fmt",
+        "--check",
+        "-p",
+        "trnm-checkpoint-store"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d/trillionnium",
+      "exit_code": 0
+    },
+    {
+      "label": "rustc-version",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d",
+      "exit_code": 0
+    },
+    {
+      "label": "cargo-version",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d",
+      "exit_code": 0
+    },
+    {
+      "label": "kernel-version",
+      "argv": [
+        "uname",
+        "-a"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d",
+      "exit_code": 0
+    },
+    {
+      "label": "diagnostic-status",
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d",
+      "exit_code": 0
+    }
+  ]
+}

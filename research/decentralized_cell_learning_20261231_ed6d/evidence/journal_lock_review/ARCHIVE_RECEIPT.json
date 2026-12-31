@@ -1,0 +1,53 @@
+{
+  "path": "/home/qian-qi/work/chain-journal-diagnostic-ed6d-evidence/journal_diagnostic_evidence.tar.gz",
+  "bytes": 46730,
+  "sha256": "ba2fa7bc5799fc348b3c9f76cfab4e324583b2f4d2f4b0339be761bb77a031b3",
+  "tar_member_count": 50,
+  "review_sha256": "e84a4199564571923a3d4c9ef7b89d49615527f9033aa473de2e5a0912e2a3f8",
+  "manifest_sha256": "cd51b2f01b4d62a81bea1f3b2cca6b80a984440f3734d08946f52a8db9e0e746",
+  "test_binary": {
+    "path": "/home/qian-qi/work/chain-journal-diagnostic-ed6d-target/debug/deps/trnm_checkpoint_store-32aa66c61dabd6c3",
+    "bytes": 13469560,
+    "sha256": "9afd73b074f7fbee4d0d622a32e6306f7b973542a641a866ca35c3ecf72f0eee"
+  },
+  "run_receipt": {
+    "source_commit": "b0e4002dcdc7274b67ccb2c98a410d47d1390f75",
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "test",
+      "--locked",
+      "-p",
+      "trnm-checkpoint-store",
+      "--lib"
+    ],
+    "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d/trillionnium",
+    "max_library_invocations": 10,
+    "max_test_processes_upper_bound": 20,
+    "budget_note": "One primary library test process plus at most one original child probe per invocation. No filtered single-test runs. Build helpers are not test processes.",
+    "parallelism": "Original default; no --test-threads override",
+    "stop_rule": "Stop on first nonzero exit, timeout, or JOURNAL_DIAGNOSTIC output; otherwise stop at the conservative 20-test-process upper bound.",
+    "runs": [
+      {
+        "index": 1,
+        "start_utc": "2026-12-31T10:19:33.450917+00:00",
+        "end_utc": "2026-12-31T10:19:35.726796+00:00",
+        "elapsed_wall_seconds": 2.275884977017995,
+        "exit_code": 101,
+        "timed_out": false,
+        "log": "library-01.log",
+        "log_bytes": 5851,
+        "log_sha256": "f5182d3e1c6acff7ec8c03ffad909c7e07033f3e80a9cd054c38e04760e4de8c",
+        "diagnostic_lines": [
+          "JOURNAL_DIAGNOSTIC phase=truncated_record unexpected_error=Some(Io { stage: \"lock authority namespace\", source: Os { code: 11, kind: WouldBlock, message: \"Resource temporarily unavailable\" } }); None means Ok"
+        ],
+        "test_results": [
+          "test result: FAILED. 45 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+        ]
+      }
+    ],
+    "stop_reason": "diagnostic_captured",
+    "completed_library_invocations": 1,
+    "test_processes_upper_bound": 2,
+    "end_utc": "2026-12-31T10:19:35.727112+00:00"
+  }
+}

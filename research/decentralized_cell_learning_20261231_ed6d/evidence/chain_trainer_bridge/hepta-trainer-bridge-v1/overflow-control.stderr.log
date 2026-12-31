@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/fit_cell_head.py", line 162, in <module>
+    main()
+    ~~~~^^
+  File "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/fit_cell_head.py", line 158, in main
+    run(parser.parse_args())
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/fit_cell_head.py", line 91, in run
+    check(np.isfinite(rounded).all() and np.all(np.abs(rounded) <= native.MAX_Q24),
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          "fitted Q24 coefficients exceed CellHead range")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/fit_cell_head.py", line 19, in check
+    raise ValueError(message)
+ValueError: fitted Q24 coefficients exceed CellHead range

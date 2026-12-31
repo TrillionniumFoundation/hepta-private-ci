@@ -1,0 +1,13 @@
+tree 0b32b0b61e832332c2f2a10f848ce7e837a2b426
+parent 789696240ca79e80c703f76a939fa8a83385c29a
+author HeptaRuntime <102159240+ProfHepta@users.noreply.github.com> 1798714226 +0000
+committer HeptaRuntime <102159240+ProfHepta@users.noreply.github.com> 1798714226 +0000
+
+Fix checkpoint bounds and process-owned lock lifetime
+
+Reject impossible external checkpoint lengths before filesystem access.
+Own acquired namespace locks with a private PID-aware RAII guard through
+constructor failures and normal authority destruction. Retain live-owner
+exclusion and add deterministic alias and isolated fork controls.
+Extend the exact C27 source boundary through a finite C28 continuation.
+This source checkpoint requires its exact two-file metadata child before publication.

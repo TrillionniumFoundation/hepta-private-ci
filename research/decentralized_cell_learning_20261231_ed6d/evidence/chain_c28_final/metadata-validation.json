@@ -1,0 +1,112 @@
+[
+  {
+    "argv": [
+      "bash",
+      ".githooks/pre-commit"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d",
+    "duration_seconds": 1.0607375289837364,
+    "head": "da387fceece424812818a3b11823d46e37bf9356",
+    "log_bytes": 169,
+    "log_format": "combined stdout/stderr in actual pipe order",
+    "log_sha256": "08cdb559a217db4f14e15bff1a82ccb868106f9a2468bb5cf3b37a1e210ec10a",
+    "name": "metadata-index-original-precommit",
+    "returncode": 0,
+    "started_utc": "2026-12-31T10:58:25.034260+00:00"
+  },
+  {
+    "argv": [
+      "bash",
+      ".githooks/pre-commit"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d",
+    "duration_seconds": 1.0667478249815758,
+    "head": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+    "log_bytes": 169,
+    "log_format": "combined stdout/stderr in actual pipe order",
+    "log_sha256": "08cdb559a217db4f14e15bff1a82ccb868106f9a2468bb5cf3b37a1e210ec10a",
+    "name": "metadata-child-original-precommit",
+    "returncode": 0,
+    "started_utc": "2026-12-31T10:58:26.147733+00:00"
+  },
+  {
+    "argv": [
+      "bash",
+      ".githooks/pre-push",
+      "origin",
+      "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d",
+    "duration_seconds": 0.9710500579967629,
+    "head": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+    "log_bytes": 167,
+    "log_format": "combined stdout/stderr in actual pipe order",
+    "log_sha256": "1ca3a8cd74d693a5c972aaf93e7f2cec496169418829f331e40cf460bfbaaacd",
+    "name": "metadata-child-original-prepush",
+    "returncode": 0,
+    "started_utc": "2026-12-31T10:58:27.215966+00:00"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d/scripts/ci/check_pq_current_source_successor_v28.py",
+      "--root",
+      "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d",
+      "--expected-head",
+      "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+      "--expected-tree",
+      "02ba0f861234e4b64b73bee64d87ea7c51887204",
+      "--expected-manifest-sha256",
+      "bcf978e939b97a2776c295664fc3583bf342f1b3621414ba13521d0e2e1babef",
+      "--expected-review-sha256",
+      "a2499345d34f38f2e573ceeb21806b85c131c569359d8ff5d3d3cff9937adc4a",
+      "--expected-current-delta-sha256",
+      "23c788afca3fe846b0fe94170ae0eb737599397ea8fad7bb9090a45d57d8288f",
+      "--structure-only"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d",
+    "duration_seconds": 2.016419086023234,
+    "head": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+    "log_bytes": 1432,
+    "log_format": "combined stdout/stderr in actual pipe order",
+    "log_sha256": "fa8bf1912010d33834471714f4526861a4a6e9220051ff7844c0df43eb7e26d4",
+    "name": "metadata-child-v28-structure",
+    "returncode": 0,
+    "started_utc": "2026-12-31T10:58:28.189762+00:00"
+  },
+  {
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh",
+      "--dev"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d",
+    "duration_seconds": 0.05014114498044364,
+    "head": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+    "log_bytes": 166,
+    "log_format": "combined stdout/stderr in actual pipe order",
+    "log_sha256": "32dba49fa7844dcccb69aa2459dcc3ea9314fa263c713aef4ddebeb2adb611db",
+    "name": "metadata-child-dev-preflight",
+    "returncode": 0,
+    "started_utc": "2026-12-31T10:58:30.207844+00:00"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check",
+      "789696240ca79e80c703f76a939fa8a83385c29a",
+      "ee99419a7c773f9d1ca1d940faf5bd7b0031915a"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-c28-final-ed6d",
+    "duration_seconds": 0.013570545008406043,
+    "head": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+    "log_bytes": 0,
+    "log_format": "combined stdout/stderr in actual pipe order",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "name": "metadata-child-diff-check",
+    "returncode": 0,
+    "started_utc": "2026-12-31T10:58:30.259275+00:00"
+  }
+]

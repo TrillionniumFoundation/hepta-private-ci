@@ -1,0 +1,56 @@
+--- a/trillionnium/crates/trnm-checkpoint-store/src/lib.rs
++++ b/trillionnium/crates/trnm-checkpoint-store/src/lib.rs
+@@ -210,6 +210,12 @@
+ /// One process-owned checkpoint authority.  The process lock prevents a
+ /// second daemon from serving the same namespace; clients only use the Unix
+ /// socket and cannot mutate the journal directly through this API.
++///
++/// Logical lock ownership belongs to the acquiring process, recorded in memory.
++/// A duplicated descriptor does not transfer that ownership. Drop explicitly
++/// unlocks only in the acquiring process; an inherited value with another PID
++/// closes its descriptors without unlocking the parent's authority.
++/// This does not provide a post-fork serving or ownership-transfer API.
+ pub struct ExternalCheckpointAuthorityV2 {
+     log_path: PathBuf,
+     anchor_path: PathBuf,
+@@ -220,6 +226,7 @@
+     log: File,
+     log_identity: CheckpointPathIdentityV2,
+     _lock: File,
++    lock_owner_pid: u32,
+     lock_identity: CheckpointPathIdentityV2,
+     anchor_identity: Option<CheckpointPathIdentityV2>,
+     current: BTreeMap<[u8; 32], CheckpointValue>,
+@@ -228,6 +235,16 @@
+     record_count: u64,
+     poisoned: bool,
+     admission: AuthorityAdmissionV1,
++}
++
++impl Drop for ExternalCheckpointAuthorityV2 {
++    fn drop(&mut self) {
++        // A descriptor alias must not extend this value's logical ownership.
++        // An inherited child must not unlock its still-live parent's lock.
++        if self.lock_owner_pid == process::id() {
++            let _ = FileExt::unlock(&self._lock);
++        }
++    }
+ }
+ 
+ impl ExternalCheckpointAuthorityV2 {
+@@ -344,6 +361,7 @@
+                 stage: "lock authority namespace",
+                 source,
+             })?;
++        let lock_owner_pid = process::id();
+ 
+         let mut log = OpenOptions::new()
+             .read(true)
+@@ -379,6 +397,7 @@
+             log,
+             log_identity,
+             _lock: lock,
++            lock_owner_pid,
+             lock_identity,
+             anchor_identity: None,
+             current: BTreeMap::new(),

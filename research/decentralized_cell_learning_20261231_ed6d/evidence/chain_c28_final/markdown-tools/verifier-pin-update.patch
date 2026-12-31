@@ -1,0 +1,17 @@
+--- frozen-tree-markdown-check
++++ reviewed-current-tree-markdown-check
+@@ -27,11 +27,11 @@
+ INLINE = r"\[[^\]]*\]\(([^\s)]+)\)"
+ EXCLUDED = {".git", "target", "__pycache__", ".pytest_cache", "node_modules"}
+ CHECKER = "scripts/ci/check_repository.py"
+-# This exact checker source was independently inspected at both parents of
+-# the integration merge. A different source requires a fresh review and an
++# This exact checker source was freshly reviewed at the recorded C28 source.
++# The current verifier receipt records the update. A different source requires review and an
+ # explicit verifier update; merely retaining old regex text is insufficient.
+ APPROVED_CHECKER_SHA256 = frozenset({
+-    "0d7040ac82a54a97a2db0a3d94db30822a047af5a8f4946ff4d4fc29ae9a190f",
++    "7c483f451642f5e8d5c7c313e95f6165e9e6a33e6b7a68c2d9db445a1ec1844a",
+ })
+ 
+ 

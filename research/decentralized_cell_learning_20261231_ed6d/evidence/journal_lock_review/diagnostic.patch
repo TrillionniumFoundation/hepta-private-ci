@@ -1,0 +1,41 @@
+diff --git a/trillionnium/crates/trnm-checkpoint-store/src/lib.rs b/trillionnium/crates/trnm-checkpoint-store/src/lib.rs
+index 1b3b7566..7044d98e 100644
+--- a/trillionnium/crates/trnm-checkpoint-store/src/lib.rs
++++ b/trillionnium/crates/trnm-checkpoint-store/src/lib.rs
+@@ -1912,18 +1912,28 @@ mod tests {
+         drop(authority);
+         let original = fs::read(&log).unwrap();
+         fs::write(&log, &original[..original.len() - 1]).unwrap();
+-        assert!(matches!(
+-            ExternalCheckpointAuthorityV2::open(&log),
+-            Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(_))
+-        ));
++        let reopened = ExternalCheckpointAuthorityV2::open(&log);
++        assert!(
++            matches!(
++                &reopened,
++                Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(_))
++            ),
++            "JOURNAL_DIAGNOSTIC phase=truncated_record unexpected_error={:?}; None means Ok",
++            reopened.as_ref().err(),
++        );
+         fs::write(&log, &original).unwrap();
+         let mut edited = original;
+         edited[100] ^= 0x80;
+         fs::write(&log, edited).unwrap();
+-        assert!(matches!(
+-            ExternalCheckpointAuthorityV2::open(&log),
+-            Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(_))
+-        ));
++        let reopened = ExternalCheckpointAuthorityV2::open(&log);
++        assert!(
++            matches!(
++                &reopened,
++                Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(_))
++            ),
++            "JOURNAL_DIAGNOSTIC phase=edited_record unexpected_error={:?}; None means Ok",
++            reopened.as_ref().err(),
++        );
+     }
+ 
+     #[test]

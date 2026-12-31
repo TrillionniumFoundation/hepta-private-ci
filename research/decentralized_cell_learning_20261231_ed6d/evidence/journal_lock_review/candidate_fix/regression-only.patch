@@ -1,0 +1,52 @@
+--- a/trillionnium/crates/trnm-checkpoint-store/src/lib.rs
++++ b/trillionnium/crates/trnm-checkpoint-store/src/lib.rs
+@@ -1902,6 +1902,49 @@
+         assert_eq!(reopened.load_checked([1; 32]).unwrap(), Some(second));
+     }
+ 
++    #[cfg(not(target_os = "solaris"))]
++    #[test]
++    fn authority_drop_releases_namespace_with_retained_descriptor_alias() {
++        let directory = private_tempdir();
++        let log = directory.path().join("checkpoint.log");
++        let authority = ExternalCheckpointAuthorityV2::register_new(&log).unwrap();
++        let retained_descriptor = authority._lock.try_clone().unwrap();
++
++        let while_live = ExternalCheckpointAuthorityV2::open(&log);
++        assert!(
++            matches!(
++                &while_live,
++                Err(ExternalCheckpointAuthorityErrorV2::Io {
++                    stage: "lock authority namespace",
++                    source,
++                }) if source.kind() == io::ErrorKind::WouldBlock
++            ),
++            "a live authority must exclude another owner: {:?}",
++            while_live.as_ref().err(),
++        );
++
++        drop(authority);
++        let reopened = ExternalCheckpointAuthorityV2::open(&log)
++            .expect("a retained descriptor must not outlive logical namespace ownership");
++        drop(retained_descriptor);
++
++        let while_reopened = ExternalCheckpointAuthorityV2::open(&log);
++        assert!(
++            matches!(
++                &while_reopened,
++                Err(ExternalCheckpointAuthorityErrorV2::Io {
++                    stage: "lock authority namespace",
++                    source,
++                }) if source.kind() == io::ErrorKind::WouldBlock
++            ),
++            "closing the old alias must not release the new owner's lock: {:?}",
++            while_reopened.as_ref().err(),
++        );
++        drop(reopened);
++        ExternalCheckpointAuthorityV2::open(&log)
++            .expect("the namespace must be available after the final owner drops");
++    }
++
+     #[test]
+     fn journal_truncation_and_byte_edit_fail_closed() {
+         let directory = private_tempdir();

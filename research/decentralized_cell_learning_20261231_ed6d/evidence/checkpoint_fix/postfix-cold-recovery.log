@@ -1,0 +1,23 @@
+   Compiling trnm-checkpoint-store v0.1.0 (/home/qian-qi/work/chain-checkpoint-fix-ed6d/trillionnium/crates/trnm-checkpoint-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.68s
+     Running tests/cold_recovery.rs (/home/qian-qi/work/chain-checkpoint-fix-ed6d-evidence/target/debug/deps/cold_recovery-fb7885adadf1813b)
+
+running 15 tests
+test export_is_exact_new_domain_and_cannot_overwrite_an_external_pin ... ok
+test extra_record_is_rejected_before_hash_replay ... ok
+test full_journal_pin_covers_removal_of_another_scope ... ok
+test healthy_existing_journal_reopens_with_exact_external_checkpoint ... ok
+test structural_open_cannot_serve_or_export_a_freshness_claim ... ok
+test register_new_rejects_existing_even_empty_namespaces ... ok
+test cold_recovery_rejects_self_consistent_old_complete_image ... ok
+test impossible_external_count_is_rejected_without_replay_or_repair ... ok
+test external_mismatch_is_rejected_before_stale_local_head_repair ... ok
+test live_same_length_prefix_edit_cannot_export_a_cached_journal_pin ... ok
+test live_same_inode_rollback_cannot_export_or_extend_cached_history ... ok
+test live_same_inode_head_rollback_is_rejected_without_repair ... ok
+test pinned_reopen_never_reseeds_missing_existing_files ... ok
+test structural_reopen_cannot_bypass_recovery_through_direct_owner_methods ... ok
+test same_count_different_root_is_not_a_fresh_recovery ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
