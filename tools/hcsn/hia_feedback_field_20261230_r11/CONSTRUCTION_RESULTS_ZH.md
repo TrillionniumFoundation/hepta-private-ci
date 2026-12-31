@@ -28,6 +28,6 @@ Colab 正式 plan 以 COLAB_SOURCE_LIMIT_EXCEEDED 拒绝 1.703MB 压缩传输源
 
 HIA 第一个 source 制品登记尚为 UNKNOWN。原请求 `hia_bb45482e36d9dfd8231086620652bed463307bcc4c6a1c43323064719034fb2b` / `x230` / job `1a2cc6db20e-13a23-4c9b` 的同键恢复仍未获得权威终态；原 job 目录缺失不能被解释成零启动或成功登记。HIA_SOURCE_PENDING.json 保留原请求和两次同键观察。未改键、未创建 context/candidate、未 emit 或执行 native 面板。
 
-原完整构造 ZIP 已在原运行时保存，1458671 字节，SHA256 `c1f7d25d46a8de366e4c554d32de527f937078dc435f44f39d8e483e4793a2f6`。本次先发布已完整取回的原件；其余原 ZIP 分块回收遇到 MCP 超时/连接失败，完整 GitHub 归档仍待完成。该传输问题不改变已经确认的科学终态，也不能被记为已完整公开。
+原完整构造 ZIP 已在原运行时保存，1458671 字节，SHA256 `c1f7d25d46a8de366e4c554d32de527f937078dc435f44f39d8e483e4793a2f6`。完整原 ZIP 已按23个固定版本页回收，每页摘要、完整 SHA 与37件成员 SHA均已核对，并按原字节公开。最初4页读取出现3个MCP超时及1个连接失败；后续只恢复相同版本的读取，没有重跑科学。最终资源收据在归档之后产生，另存 CONSTRUCTION_FINAL_RECEIPT.json，不假称它已包含在先前 ZIP 内。
 
 值表与同布局 F64 数值表都为26456字节；不能把相对原证明/文本 JSON 的缩小当作同倍率权重压缩。当前仍不声称速度、BP、任务保持或整网训练优势。
