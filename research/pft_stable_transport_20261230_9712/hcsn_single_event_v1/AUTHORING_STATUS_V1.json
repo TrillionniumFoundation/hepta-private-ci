@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.hcsn.single-event-authoring-status.v1",
+  "status": "prepared_not_executed",
+  "core_and_geometry_revision": "v1_unchanged_after_preview",
+  "checker_revision": "v1r1_retention_only",
+  "preview": {
+    "tree": "4bedb4088225ea5f1c72a380a1cb32b685aeba05",
+    "checker_blob": "d1749b769e27dfef8a87724ca0715e4e312939e8",
+    "checker_bytes": 9037,
+    "checker_sha256": "c624755e0838fc5392776d463faf514daa81968d8e7a8b8f4c0fa9a361f08de0"
+  },
+  "changes": [
+    "retain all successful exact results/work traces",
+    "retain expected rejection traces",
+    "stdout 262144 byte cap with failed fallback"
+  ],
+  "mathematical_or_case_changes": false,
+  "planned": {
+    "groups": 18,
+    "positive": 10,
+    "rejection": 8,
+    "api_attempts": 20,
+    "api_returns": 12,
+    "expected_refusals": 8,
+    "check_calls_hand_counted": 174
+  },
+  "observed": {
+    "source_imports": 0,
+    "source_executions": 0,
+    "qualification_runs": 0,
+    "flow_calls": 0,
+    "ode_calls": 0,
+    "root_location_calls": 0,
+    "model_calls": 0,
+    "cloud_calls": 0,
+    "old_suite_calls": 0
+  },
+  "static_review": {
+    "root": "full preview read; no mathematics/interface blocker; requested retention delta",
+    "independent": "interval_verify full preview read; no mathematics/shape blocker; final text and retention review separate"
+  },
+  "scope": "conditional exact supplied-jet algebra; four-state original field/14+2 parameter wiring",
+  "not_certified": [
+    "actual event/root/domain",
+    "ODE/adjoint numerical errors",
+    "Brownian first-passage derivatives",
+    "original financial default semantics",
+    "model success or training efficiency"
+  ],
+  "mutation_scope": "unreferenced immutable Git blobs/tree only; no commit or ref"
+}

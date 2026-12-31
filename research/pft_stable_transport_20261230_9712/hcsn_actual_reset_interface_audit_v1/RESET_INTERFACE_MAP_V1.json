@@ -1,0 +1,237 @@
+{
+  "schema": "hepta.hcsn.actual-reset-interface.map.v1",
+  "status": "static_mapping_complete_no_new_event_adapter",
+  "source_commit": "76066dd654595b9daaf4cea419ba67f3859df248",
+  "semantics": [
+    {
+      "name": "leased_stem",
+      "sources": [
+        "S10",
+        "S17"
+      ],
+      "execution_kind": "deterministic_input_call_state_map",
+      "existing": [
+        "core_id",
+        "cursor",
+        "physical_time",
+        "boundary",
+        "ready",
+        "memory",
+        "elapsed",
+        "internal_dt"
+      ],
+      "not_present_in_read_path": [
+        "continuous_guard_event",
+        "sampled_hitting_time",
+        "physical_reset",
+        "brownian_increment"
+      ],
+      "important_distinction": "elapsed drives memory clock; internal renewal dt is separately parameterized"
+    },
+    {
+      "name": "parameter_flow",
+      "sources": [
+        "S15"
+      ],
+      "execution_kind": "frozen_coefficient_ode_window_and_expected_count",
+      "existing": [
+        "dt",
+        "initial_z_a",
+        "channels",
+        "matrix_exponential",
+        "frechet_derivative",
+        "reverse_tape"
+      ],
+      "not_present_in_read_path": [
+        "sampled_event",
+        "state_triggered_reset",
+        "event_time_derivative"
+      ]
+    },
+    {
+      "name": "phase_ode_and_adjoint",
+      "sources": [
+        "S14",
+        "S21",
+        "S22",
+        "S23"
+      ],
+      "execution_kind": "deterministic_continuous_ode_fixed_input_and_observation_times",
+      "existing": [
+        "four_state_q",
+        "flow",
+        "fy",
+        "fp",
+        "fu",
+        "seven_coordinate_pullback",
+        "forward_dense_path",
+        "positive_gradient_lambda",
+        "fixed_observation_costate_jump",
+        "nfev",
+        "dense_storage"
+      ],
+      "not_present_in_read_path": [
+        "guard",
+        "root_locator",
+        "mode_transition",
+        "reset_map",
+        "saltation",
+        "event_junction_cost"
+      ],
+      "continuation_gate": "whole asset chart log-distance lower bound > .01; primitive rejects asset <= boundary",
+      "sign_conversion": "new theorem p=-existing lambda"
+    },
+    {
+      "name": "brownian_first_passage_law",
+      "sources": [
+        "S11",
+        "S12",
+        "S13",
+        "S18",
+        "S20"
+      ],
+      "execution_kind": "distribution_expectation_current_query",
+      "existing": [
+        "initial_distance",
+        "reset_distance",
+        "mu",
+        "sigma",
+        "refractory_delay",
+        "duration",
+        "first_passage_cdf",
+        "count_moments",
+        "parameter_jacobians",
+        "interval_error_bounds",
+        "f32_parameter_identity",
+        "fresh_origin_state",
+        "installation_epoch"
+      ],
+      "not_present_in_read_path": [
+        "sampled_brownian_path",
+        "sampled_event_sequence",
+        "continuable_active_hold_state",
+        "same_cost_value_matching_contract"
+      ],
+      "important_distinction": "real first-passage stochastic law does not imply a sampled or restartable path API"
+    },
+    {
+      "name": "binary_stopping",
+      "sources": [
+        "S06",
+        "S24"
+      ],
+      "execution_kind": "discrete_posterior_lattice_stopping",
+      "existing": [
+        "accuracy",
+        "observation_cost",
+        "integer_threshold",
+        "rational_q_weights",
+        "initial_state",
+        "adjacent_children",
+        "terminal_action"
+      ],
+      "terminal_semantics": "children=None; observe raises ValueError; no independent stop method and no self-loop",
+      "not_present_in_read_path": [
+        "physical_clock",
+        "continuous_guard",
+        "flow",
+        "reset",
+        "saltation"
+      ]
+    },
+    {
+      "name": "numeric_belief",
+      "sources": [
+        "S16"
+      ],
+      "execution_kind": "discrete_symbol_filter",
+      "existing": [
+        "prior",
+        "transition",
+        "emission",
+        "readout",
+        "cursor",
+        "log_joint",
+        "disjoint_hypothesis_partition",
+        "global_normalization"
+      ],
+      "not_present_in_read_path": [
+        "continuous_event_guard",
+        "physical_reset",
+        "multiowner_network_execution_evidence"
+      ]
+    },
+    {
+      "name": "stochastic_renewal_qualification",
+      "sources": [
+        "S19"
+      ],
+      "execution_kind": "source_for_deterministic_ctmc_moment_checks",
+      "executed_by_this_audit": false,
+      "important_distinction": "source expressly excludes Monte Carlo; no sampled path or pathwise gradient claim"
+    }
+  ],
+  "next_increment": {
+    "implementation": "one new version-pinned single-event adapter around the existing PhaseNetwork/PhaseAdjoint/FeaturePhaseNetwork",
+    "scope": "one predeclared isolated deterministic neural-state event strictly inside one fixed input segment",
+    "example_guard": "g=z0-h(theta), explicitly a new neural guard rather than financial default",
+    "existing_sources_unchanged": [
+      "S14",
+      "S21",
+      "S23"
+    ],
+    "new_fields": [
+      "guard_and_direction",
+      "reset_and_mode",
+      "g_q",
+      "g_t",
+      "g_theta",
+      "R_q",
+      "R_t",
+      "R_theta",
+      "L_minus",
+      "L_plus",
+      "ell",
+      "ell_q",
+      "ell_t",
+      "ell_theta",
+      "tau_and_root_scope",
+      "q_minus",
+      "q_plus",
+      "f_minus",
+      "f_plus",
+      "gamma",
+      "saltation",
+      "costate_convention"
+    ],
+    "retained_conditions": [
+      "original financial continuation admission",
+      "same parameter/source identity",
+      "no simultaneous input or observation clock boundary",
+      "fixed local event topology",
+      "gamma nonzero in declared local scope"
+    ],
+    "lambda_jump": "lambda_minus=S^T lambda_plus+ell_q-(b_ell/gamma)n",
+    "theta_event_gradient": "ell_theta+R_theta^T lambda_plus+((lambda_plus^T v-b_ell)/gamma)g_theta",
+    "not_claimed": [
+      "implemented adapter",
+      "numerical qualification",
+      "interval-certified event locator",
+      "task improvement",
+      "net speedup",
+      "stochastic first-passage gradient",
+      "decentralized physical execution"
+    ],
+    "dependency_note": "Current audit read selected executable interfaces, not the full transitive financial/gauge/library source closure; a new actual freeze must bind that closure under its own protocol."
+  },
+  "scientific_execution": {
+    "imports": 0,
+    "models": 0,
+    "model_steps": 0,
+    "solvers": 0,
+    "array_decodes": 0,
+    "qualifications": 0,
+    "cloud": 0,
+    "runtime": 0
+  }
+}
