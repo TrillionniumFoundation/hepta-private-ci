@@ -2,9 +2,11 @@
 
 **当前建议**　把输入驱动的双状态 HCSN 用作可编辑事件核。短动作使用从 0.1B 实体模型提取的读出。明确需要长期保持的信号采用带冲突和撤销检查的独立记忆。对精确访问记录保留集合对照，只在相同资源下有独立收益时才采用额外 θ 模态。至今未证明开放任务上的通用基座、全模态生成或持续递归自我改进。
 
-本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，审计主线已追至 [f1ed9b4](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f1ed9b4708b50828590ca4a82996b8d679c01470)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
+本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，审计主线已追至 [31c959d](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/31c959d1f5e25e6bd8399aba1e321dad7fbd489d)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
 
 ## 当前验收进度
+
+[第九小时核验](CHECKPOINT_09H_ZH.md)包含[物理知识读出](knowledge_physical_zh.md)、[三轮实体反馈](progress_physical_zh.md)、[五域预选与回退](progress_select_results_zh.md)和[未知后继反例](unknown_zh.md)。首批外部问答与持续改进均未达标。
 
 [第八小时核验](CHECKPOINT_08H_ZH.md)汇总了[六槽事件对照](typed_clock.md)、[实体光学权重](RECEIPT_PHYSICAL_ZH.md)、[人声留出](human_digit_hold_zh.md)、[训练与测试的决策边界](BOOKING_FRONTIER_ZH.md)和[跨步概率误差界](BELIEF_RATIO_ZH.md)。
 
