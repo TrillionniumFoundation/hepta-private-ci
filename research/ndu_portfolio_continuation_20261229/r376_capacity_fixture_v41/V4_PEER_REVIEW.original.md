@@ -1,0 +1,18 @@
+# Capacity V3→V4 fixture 独立窄审
+
+状态：只读源码；0 compile/test/H/provider。本次不把旧TEST2失败改写为PASS。
+已全文读4682 B补丁cc5c74fb901fd8efe7407ca643c0e5078e71e9a210971b273718834f6a8a4f1e及三个最终源：
+residency.rs 9158 B/8a04ac707ec877d57eead2927578142df269221034400253fcab1a6a53346e08；
+residency_capacity_tests.rs 6248 B/583c47aca0cc4b6a9037af1fe1080ccc65c5a830c1e9c49888413343bce02c56；
+agent_execution_capacity.rs 3245 B/a3651bd92e380e69771fddfbb4658da33f1853237708657870f454e45559605e。
+另定位实际嵌套mod capacity及spawn_v2_subagent helper；后者label进入SubAgentSource::Other，并不是AgentPath task_name。
+
+V3第一个失败是fixture死锁：poll!(b)已让B排入active_turn FIFO，drop(active)将permit交给B，但B不是spawned任务、直到A.spawn_task之后才再被poll；A等待同一锁，永远到不了await b。V4把暂停移到pop后、manager/is_unloadable之前，B不进入该锁队列；同步after_pop_test_gate mutex在await前明确出作用域。hook按同一个V2Residency实例及目标ThreadId匹配，take一次，无全局gate。reached/resume均notify_one，通知早于notified仍保存permit，故不需要忙等或扩大timeout。
+
+确定交错为：B pop并到gate→确认resident_count=0→C真实reserve pending→A真实spawn和entered→resume B→B真实观察A运行、触回LRU并拒绝reservation。Blocks的finish在B返回之后才通知，保证A没有提前正常完成。之后原C启动被execution guard拒绝、A完成后C再启动的检查保持。没有替换生产决策或绕终态fence。所有新增字段、类型、方法及调用均cfg(test)，非测试构建的生产路径不改变。
+
+模块可见性已核：residency.rs包含mod tests（residency_tests.rs），其再含mod capacity；所以capacity内super::super::ResidencyPopTestGate指向residency的私有类型，属于允许访问祖先私有项的子模块。std Mutex guard不跨await；Arc/Notify字段与现有测试模式相容。这里只是编译前源码判断，必须由新正常门实际编译验证。
+
+V3第二个失败发生在spawn之前：固定b336的spawn.rs 394d0a57e99ef68bfa7d2161183a59bc53376893先调thread_spawn_source；common.rs 843030b274730b9e48e57f87e6d15d6c14ecaf50再调AgentPath.join；agent_path.rs c0ad8b734a94baedc96e93186ce6d8cc3d588ce3只允许ASCII lowercase/digit/underscore。capacity-worker被拒绝，created.recv无通知而超时。V4改为capacity_worker正确；自然文本prompt的连字符和合法fork_turns:none无需改。改名后后续协议阶段尚未运行，不能预填通过。
+
+上述固定来源完整缓存位于/workspace/scratch/282018167c22/capacity_v3_fixture_peer_sources/；residency原件e0a34bb97a3775b5e2114544d5a029d9d68e1608也保留。结论：三个最小修正未发现新的阻断源级问题，原14测试菜单、5秒timeout与原失败原件应保留；待正常后继门实际资格。
