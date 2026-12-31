@@ -1,0 +1,11 @@
+--- v1/qualify_integer_envelope.py
++++ v1r1/qualify_integer_envelope.py
+@@ -42,7 +42,7 @@
+         self.reads_attempted += 1
+         with path.open('rb') as handle:
+             raw = handle.read(allowed)
+-        self.bytes_read += len(raw)
++            self.bytes_read += len(raw)
+         need(len(raw) <= cap and len(raw) < remaining, 'read byte cap exceeded')
+         self.reads_completed += 1
+         return raw

@@ -1,0 +1,275 @@
+{
+  "schema": "pft.ln6.actual-qualification-root-summary.v1r1",
+  "controls": {
+    "schema": "pft.ln6.synthetic-qualification.v1",
+    "status": "passed",
+    "api_calls": 31,
+    "returned": 7,
+    "expected_rejections_observed": 24,
+    "groups": [
+      {
+        "api_calls_after": 1,
+        "api_calls_before": 0,
+        "name": "zero",
+        "status": "passed"
+      },
+      {
+        "api_calls_after": 2,
+        "api_calls_before": 1,
+        "name": "signed_zero",
+        "status": "passed"
+      },
+      {
+        "api_calls_after": 3,
+        "api_calls_before": 2,
+        "name": "beta_only",
+        "status": "passed"
+      },
+      {
+        "api_calls_after": 4,
+        "api_calls_before": 3,
+        "name": "constant_ug",
+        "status": "passed"
+      },
+      {
+        "api_calls_after": 5,
+        "api_calls_before": 4,
+        "name": "nonsquare",
+        "status": "passed"
+      },
+      {
+        "api_calls_after": 6,
+        "api_calls_before": 5,
+        "name": "nonzero_square",
+        "status": "passed"
+      },
+      {
+        "api_calls_after": 7,
+        "api_calls_before": 6,
+        "name": "maximum_finite",
+        "status": "passed"
+      },
+      {
+        "api_calls_after": 26,
+        "api_calls_before": 7,
+        "name": "binding_and_length_rejections",
+        "status": "passed"
+      },
+      {
+        "api_calls_after": 30,
+        "api_calls_before": 26,
+        "name": "nonfinite_rejections",
+        "status": "passed"
+      },
+      {
+        "api_calls_after": 31,
+        "api_calls_before": 30,
+        "name": "nonempty_trace",
+        "status": "passed"
+      }
+    ],
+    "model_calls": 0,
+    "real_parameter_reads": 0,
+    "old_suite_runs": 0
+  },
+  "observations": [
+    {
+      "label": "zero",
+      "attempted": 1,
+      "returned": 1,
+      "expected_error": null
+    },
+    {
+      "label": "signed_zero",
+      "attempted": 1,
+      "returned": 1,
+      "expected_error": null
+    },
+    {
+      "label": "beta_only",
+      "attempted": 1,
+      "returned": 1,
+      "expected_error": null
+    },
+    {
+      "label": "nonzero_constant_ug_projection",
+      "attempted": 1,
+      "returned": 1,
+      "expected_error": null
+    },
+    {
+      "label": "C127_nonsquare",
+      "attempted": 1,
+      "returned": 1,
+      "expected_error": null
+    },
+    {
+      "label": "C256_exact_square",
+      "attempted": 1,
+      "returned": 1,
+      "expected_error": null
+    },
+    {
+      "label": "maximum_finite_both_signs",
+      "attempted": 1,
+      "returned": 1,
+      "expected_error": null
+    },
+    {
+      "label": "extra_binding_key",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "BINDING_KEYS"
+    },
+    {
+      "label": "wrong_schema",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "BINDING_SCHEMA"
+    },
+    {
+      "label": "wrong_version",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "CORE_VERSION"
+    },
+    {
+      "label": "wrong_word_format",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "WORD_FORMAT"
+    },
+    {
+      "label": "missing_lineage",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "LINEAGE"
+    },
+    {
+      "label": "outside_changed",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "SCOPE"
+    },
+    {
+      "label": "outside_empty",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "SCOPE"
+    },
+    {
+      "label": "body_changed",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "SCOPE"
+    },
+    {
+      "label": "temperature_changed",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "SCOPE"
+    },
+    {
+      "label": "bool_dimension",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "SCOPE"
+    },
+    {
+      "label": "row_order_changed",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "SCOPE"
+    },
+    {
+      "label": "epsilon_unknown",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "SCOPE"
+    },
+    {
+      "label": "bias_changed",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "SCOPE"
+    },
+    {
+      "label": "declared_length_bool",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "INPUT_BINDING"
+    },
+    {
+      "label": "wrong_sha",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "INPUT_SHA256"
+    },
+    {
+      "label": "noncanonical_sha",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "INPUT_BINDING"
+    },
+    {
+      "label": "mutable_buffer",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "INPUT_BYTES_OR_LENGTH"
+    },
+    {
+      "label": "short_buffer",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "INPUT_BYTES_OR_LENGTH"
+    },
+    {
+      "label": "long_buffer",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "INPUT_BYTES_OR_LENGTH"
+    },
+    {
+      "label": "nonfinite_input_0",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "NONFINITE_F32"
+    },
+    {
+      "label": "nonfinite_input_1",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "NONFINITE_F32"
+    },
+    {
+      "label": "nonfinite_input_2",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "NONFINITE_F32"
+    },
+    {
+      "label": "nonfinite_input_3",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "NONFINITE_F32"
+    },
+    {
+      "label": "nonempty_trace",
+      "attempted": 1,
+      "returned": 0,
+      "expected_error": "TRACE_MUST_BE_EMPTY_DICT"
+    }
+  ],
+  "source_freeze": {
+    "bytes": 1040,
+    "sha256": "4642ac43cf1129d2abceabee245736791cd72d60e6b70f788372a33a1503643c"
+  },
+  "whole_child_tree_cpu_seconds": 0.16993599999999998,
+  "whole_child_tree_wall_seconds": 0.19005173900222871,
+  "waited_process_peak_rss_kib": 13056,
+  "parent_cpu_before_receipt_serialization_seconds": 0.012531960999999994,
+  "parent_wall_before_receipt_serialization_seconds": 0.19767193600273458,
+  "real_parameter_reads": 0,
+  "scope_evidence_verified_by_core": false,
+  "native_population_KL_guarantee": false
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "pft.ln6.parameter-adapter-design.v1",
+  "status": "source_only_not_admitted",
+  "selected_candidate": "new_KL_only",
+  "checkpoint": {
+    "bytes": 28143920,
+    "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "path": null,
+    "existing_copy_access_verified": false,
+    "fetch_allowed": false
+  },
+  "future_actual_pins": {
+    "new_kl_manifest": null,
+    "new_kl_patch": null,
+    "new_candidate_rows": null,
+    "invariance_evidence": null
+  },
+  "fixed_promoted_tensors": {
+    "gamma_f32": {
+      "key": "gpt_neox.final_layer_norm.weight",
+      "bytes": 512,
+      "sha256": "049faa6b518c132c49aec911d2f29101873e93cb04de6fb990d38779a022bea3"
+    },
+    "beta_f32": {
+      "key": "gpt_neox.final_layer_norm.bias",
+      "bytes": 512,
+      "sha256": "844534aaf486536ab1b4c8f8ad8e8d5006520e48c9d4e1d2147632dbd03f410b"
+    }
+  },
+  "caps": {
+    "header_bytes": 65536,
+    "read_chunk": 65536,
+    "tensors": 76,
+    "tensor_rank": 8,
+    "manifest_bytes": 16384,
+    "patch_bytes": 3802,
+    "combined_input_file_bytes": 28164106,
+    "core_parameter_bytes": 4096
+  },
+  "proposal_only": {
+    "cpus": 1,
+    "address_space_bytes": 268435456,
+    "child_wall_seconds": 30,
+    "cleanup_seconds": 5,
+    "operator_implemented": false
+  },
+  "performed": {
+    "source_read": true,
+    "ast_parse": true,
+    "source_import": 0,
+    "qualification": 0,
+    "parameter_bytes_read": 0,
+    "npz_decode": 0,
+    "checkpoint_fetch": 0,
+    "model": 0,
+    "envelope_core": 0
+  },
+  "artifact_write_failure": {
+    "description": "apply_patch failed while writing DESIGN_AND_PROOF_V1_ZH.md; executor then reported offline",
+    "docs_local_status": "not_claimed",
+    "source_ast_pins_known": true,
+    "library_not_yet_saved": true
+  }
+}
