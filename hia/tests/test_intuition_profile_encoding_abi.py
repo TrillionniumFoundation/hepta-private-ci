@@ -200,7 +200,9 @@ def run(args, report):
         try:
             command([sys.executable, "-B", Path(__file__), "--native-worker", "--library", library,
                      "--symbol", symbol, "--bound-input", bound, "--expected-output", expected,
-                     "--worker-report", result], work, "native-" + symbol, report, group="native")
+                     "--worker-report", result], work, "native-" + symbol, report, group="native",
+                    # Keep eight worker threads within the unchanged 256 MiB address-space limit.
+                    environment={"MALLOC_ARENA_MAX": "2"})
         finally:
             if result.exists():
                 track(report, result)
