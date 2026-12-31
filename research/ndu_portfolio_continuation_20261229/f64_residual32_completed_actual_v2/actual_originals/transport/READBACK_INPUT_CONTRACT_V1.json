@@ -1,0 +1,92 @@
+{
+  "cli": [
+    "--delivery",
+    "--delivery-sha256",
+    "--run",
+    "--run-sha256",
+    "--lifecycle",
+    "--lifecycle-sha256",
+    "--platform-stdout",
+    "--platform-stderr",
+    "--host-stdout",
+    "--host-stderr",
+    "--output"
+  ],
+  "destructive_actions": 0,
+  "files": {
+    "delivery_bytes": 524288,
+    "expanded_originals_on_disk": 0,
+    "four_zip_each_bytes": 33554432,
+    "host_logs_combined": 131072,
+    "lifecycle_bytes": 65536,
+    "output_bytes": 524288,
+    "platform_logs_combined": 16777216,
+    "run_bytes": 262144
+  },
+  "identity_fields": [
+    "source_python",
+    "run",
+    "raw_status_identity"
+  ],
+  "identity_schema": {
+    "bytes": "actual nonnegative integer",
+    "sha256": "actual lowercase SHA256"
+  },
+  "lifecycle_allowed_fields": [
+    "schema",
+    "request_id",
+    "authoritative_status",
+    "authoritative_exit_code",
+    "scientific_execution_count",
+    "automatic_retries",
+    "source_python",
+    "run",
+    "raw_status_identity",
+    "projection_scope",
+    "originals_collected",
+    "provider_allocated",
+    "lease_release_receipt",
+    "execution_route",
+    "output_complete",
+    "output_durable",
+    "terminal_publication_confirmed"
+  ],
+  "lifecycle_fixed_values": {
+    "authoritative_exit_code": 0,
+    "authoritative_status": "succeeded",
+    "automatic_retries": 0,
+    "execution_route": "hepta_rog_bounded",
+    "lease_release_receipt": null,
+    "originals_collected": true,
+    "output_complete": true,
+    "output_durable": true,
+    "projection_scope": "safe fields only; raw authority reviewed separately",
+    "provider_allocated": false,
+    "request_id": "ndu-f64-residual32-ca8ebade3ce1-v2",
+    "scientific_execution_count": 1,
+    "terminal_publication_confirmed": true
+  },
+  "lifecycle_not_an_authority_or_signature": "Reader validates the supplied safe projection only. ROOT must separately read the authoritative raw status identified by raw_status_identity; no nonce/account endpoint is copied into the public result.",
+  "lifecycle_schema": "hepta.f64-residual32.rog-public-lifecycle.v1",
+  "numerical_binary_decodes": 0,
+  "parent_contract": {
+    "bytes": 2532,
+    "sha256": "018042fd8b234a94a9a0723a94a380024ae15a3b7d6175a9eb013f317b1a70ee"
+  },
+  "partial_failure": "Read-only inputs are never modified. Output is create-only, primary preserved, secondary close/retention errors best-effort. A late nonzero overrides an earlier written provisional readback record.",
+  "process": {
+    "address_space_bytes": 536870912,
+    "cpu_affinity": 1,
+    "file_size_bytes": 524288,
+    "internal_seconds": 110,
+    "proposed_external_seconds": 120
+  },
+  "reader": "READ_COLLECTED.py",
+  "rog_log_roles": "Both platform CLI paths must alias the corresponding original H host paths. There are two actual streams, not four. Original 16MiB reserve and 128KiB host cap stay unchanged.",
+  "schema": "hepta.f64-residual32.readback-input-contract.v1",
+  "scientific_calls": 0,
+  "scientific_imports": 0,
+  "source_of_hashes": "Runtime exact original collection, final approved concrete RUN and new safe lifecycle projection, never reconstructed from a summary.",
+  "status": "SOURCE_ONLY_NO_ACTUAL_INPUTS",
+  "source_revision": "LOGCOSH_INTEGER_V2"
+}
