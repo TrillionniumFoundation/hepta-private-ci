@@ -1,0 +1,35 @@
+--- actions_v2/actions_driver.py
++++ local_v1/local_driver.py
+@@ -1,4 +1,4 @@
+-"""One supervised execution; retain original outcomes without scientific retries."""
++"""Local route of the reviewed single metadata/science driver; no retry."""
+ import json
+ import os
+ from pathlib import Path
+@@ -52,7 +52,7 @@
+             "rlimit_cpu": list(resource.getrlimit(resource.RLIMIT_CPU)),
+             "aggregate_cgroup_memory_verified": False,
+             "aggregate_cgroup_memory_bytes": None,
+-            "limits_scope": "dedicated Python transport and scientific descendants; not Actions platform helpers",
++            "limits_scope": "dedicated local Python transport and scientific descendants; outer supervision measured separately",
+         }
+         preflight = {
+             "schema": "hepta.belief28.actions-preflight.v1", "request_id": run["request_id"],
+@@ -222,7 +222,7 @@
+         "source_after": source_after, "transport_after": transport_after,
+         "scientific_inventory": science_inventory,
+         "elapsed_before_receipt": time.monotonic() - started,
+-        "whole_github_job_seconds_requires_provider_readback": True,
++        "whole_local_job_seconds_requires_outer_readback": True,
+         "aggregate_memory_verified": False, "old_unknown_jobs_touched": False,
+         "passed_before_delivery": failure.primary is None and scientific_passed and quiescent,
+         "authoritative_exit_and_artifact_readback_required": True, **failure.record(),
+@@ -250,7 +250,7 @@
+             "scientific_started": scientific_started, "scientific_passed": scientific_passed,
+             "complete_tree_quiescent": quiescent,
+             "transport_passed_before_final_exit": failure.primary is None,
+-            "final_zero_exit_and_download_required": True},
++            "final_zero_exit_and_original_readback_required": True},
+             sort_keys=True, allow_nan=False), flush=True)
+         check_clock()
+     except BaseException as error:

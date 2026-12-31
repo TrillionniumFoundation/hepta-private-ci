@@ -1,0 +1,89 @@
+# SOURCE_ONLY_TEMPLATE. Do not put this under .github/workflows before ROOT final gate.
+name: Exact finite belief28 bounded qualification
+"on":
+  push:
+    branches: [main]
+    paths:
+      - 'research/ndu_portfolio_continuation_20261229/run_admissions_v1/ndu-exact-belief28-actions-ca8ebade3ce1-v1.json'
+permissions:
+  contents: read
+concurrency:
+  group: ndu-exact-belief28-actions-ca8ebade3ce1-v1
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: >-
+      ${{ github.event_name == 'push' &&
+          github.run_attempt == '1' &&
+          github.ref == 'refs/heads/main' &&
+          github.event.before == '@EXPECTED_PARENT@' &&
+          github.event.forced == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONNOUSERSITE: '1'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - name: Begin inclusive job observation
+        shell: bash
+        run: |
+          python3 -I -B -c 'import json,os,sys,time; p=sys.argv[1]; b=(json.dumps({"monotonic":time.monotonic(),"bootstrap_python":sys.version,"role":"metadata_only"})+"\n").encode(); f=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); n=os.write(f,b); os.fsync(f); os.close(f); assert n==len(b)' "$RUNNER_TEMP/ndu-exact-belief28-ca8ebade3ce1.clock.json"
+      - name: Checkout exact activation and parent
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            @SOURCE_ROOT@
+            @TRANSPORT_ROOT@
+            @PREREQUISITE_ROOTS@
+            research/ndu_portfolio_continuation_20261229/run_admissions_v1
+            .github/workflows
+      - name: Select the declared Python version
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.16'
+          check-latest: false
+      - name: Verify transport and execute once
+        shell: bash
+        env:
+          HEPTA_GUARD_PATH: '@TRANSPORT_ROOT@/actions_guard.py'
+          HEPTA_GUARD_SHA: '@GUARD_SHA256@'
+          HEPTA_RUN_PATH: '@RUN_PATH@'
+          HEPTA_RUN_SHA: '@RUN_SHA256@'
+          HEPTA_PARENT: '@EXPECTED_PARENT@'
+        run: |
+          python -I -B - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+          import sys
+          path = Path(os.environ["HEPTA_GUARD_PATH"])
+          if path.is_symlink() or not path.is_file() or path.stat().st_size > 65536:
+              raise ValueError("FROZEN_GUARD_FILE")
+          raw = path.read_bytes()
+          if hashlib.sha256(raw).hexdigest() != os.environ["HEPTA_GUARD_SHA"]:
+              raise ValueError("FROZEN_GUARD_SHA")
+          argv = [sys.executable, "-I", "-B", str(path.resolve()),
+                  "--run", str(Path(os.environ["HEPTA_RUN_PATH"]).resolve()),
+                  "--run-sha256", os.environ["HEPTA_RUN_SHA"],
+                  "--expected-parent", os.environ["HEPTA_PARENT"],
+                  "--job-clock", str(Path(os.environ["RUNNER_TEMP"]) /
+                      "ndu-exact-belief28-ca8ebade3ce1.clock.json")]
+          os.execve(sys.executable, argv, dict(os.environ))
+          PY
+      - name: Retain all original results after tree cleanup
+        if: ${{ always() && hashFiles('belief28-results/UPLOAD_READY.json') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-exact-belief28-actions-ca8ebade3ce1-v1
+          path: belief28-results/
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: false
+          include-hidden-files: true
+          retention-days: 30
