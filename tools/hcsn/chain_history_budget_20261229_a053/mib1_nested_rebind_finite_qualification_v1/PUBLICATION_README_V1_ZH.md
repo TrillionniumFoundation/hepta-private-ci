@@ -1,0 +1,9 @@
+# MIB1 nested rebind 固定有限实际资格
+
+当前已有一次固定有限实际资格：父/子actual0，52值记录加16后继比较，参考2276断言全过；没有重跑。原候选源码与冻结计划中的SOURCE_ONLY保留当时接口/状态原文；实际结果另见first_run_v1，不能改写冻结正文混入同一次资格。
+
+完整输入、源码、批准、唯一运行12原输出和工具终态逐字复制。readonly-interpretation-v1/ACTUAL_RESULT_V1_ZH.md解释结果及外部前提；只读核对2831项，不是新增科学调用。只读对账全文214602字节，唯一超196608字节的文件按原字节拆两片；READONLY_SPLIT_MANIFEST_V1.json绑定原SHA、顺序、offset、长度及各片SHA。组装器只校验与写回原文本，不导入候选、参考或监督器。
+
+原接口始终不认证外部真实性、真实参数覆盖、真实历史或普通consumer提交。S00明确保留格式有效但包含命题为假的反例。普通consumer的原子比较提交、外部标签与D独立性仍是单独义务。
+
+建议发布命名空间：tools/hcsn/chain_history_budget_20261229_a053/mib1_nested_rebind_finite_qualification_v1。此目录只是只读发布投影，0Git写入；实际完整原件已先保存Library，出版投影不是新的实验。
