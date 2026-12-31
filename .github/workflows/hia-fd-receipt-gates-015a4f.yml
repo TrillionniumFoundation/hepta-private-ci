@@ -1,0 +1,335 @@
+name: HIA fixed FD receipt full original gates 015a4f
+on:
+  push:
+    branches: ["work/hia-maps-runner-015a4f"]
+    paths: [".github/workflows/hia-fd-receipt-gates-015a4f.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: hia-fd-receipt-gates-015a4f
+  cancel-in-progress: false
+jobs:
+  original:
+    if: >-
+      github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/work/hia-maps-runner-015a4f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      GIT_TERMINAL_PROMPT: "0"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      RUSTUP_TOOLCHAIN: "1.96.0"
+    steps:
+      - name: Prepare the reviewable original-gate controller
+        shell: bash
+        run: |
+          set -euo pipefail
+          task_root="$RUNNER_TEMP/hia-fd-receipt-gates-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test ! -e "$task_root"
+          mkdir -m 0700 "$task_root"
+          mkdir -m 0700 "$task_root/control"
+          printf 'HIA_COMPONENT_TASK_ROOT=%s\n' "$task_root" >> "$GITHUB_ENV"
+          cat > "$task_root/control/run.py" <<'PY'
+          #!/usr/bin/env python3
+          """Execute the complete original FD receipt ABI and both Cargo helper mutation gates."""
+          import hashlib, json, os, platform, shutil, stat, subprocess, sys, traceback, zipfile
+          from pathlib import Path, PurePosixPath
+          
+          PLAN = json.loads('{"compiler_repository":"TrillionniumFoundation/Hepta","compiler_sha":"dc7c2d68440cc030426054e19665b6f20a85290a","compiler_tree":"4d61e95c141b8bfe27dc668a64954e0be8e26a41","bootstrap_sha256":"515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a","rust_version":"1.96.0","rustc_sha256":"ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75","cargo_sha256":"f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f","schema":"hepta.hia.fd-native-original-gate-plan.v1","state":"ready-for-original-execution","source_repository":"TrillionniumFoundation/hepta-private-ci","source_sha":"125039021326be28c014bf820fc09b81a6c3d31f","source_tree":"2d52a6587854af7b9e9df5408ea4d203151c398d","source_hashes":{"hia/validate.py":"8adb2c9995d0596d762e414c79865cb93c9a93e0eae6181d2f35db9a92468d9f","hia/toolchain.json":"cb12cde2e71d0770b7b94f5b42cb32d8e55e121bbe5b5a24f88a679008134f59","hia/native_archive.selection.json":"35df6a5cb014ff8e3614c8952739e5d28ae7c1050fa1ff27d744b7ddf9d56cea","hia/native_elf_naming.selection.json":"9fb761cb64b953580377e6ef68af57641ee8c053c4e30242af7c00f9ba7a60ed","hia/native_elf_shared.selection.json":"fb2e18699f8c6278714e4fe6a31dfb86259aaf6b341f7801a9690135f3d523fd","hia/native_link_receipt.selection.json":"c27ff448843127135ac4de71a81f32f98a88ad8619767a8b43d90450fb684d9c","codex-rs/rust-toolchain.toml":"e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380","hia/tests/fd_admission.py":"0c23777830f38009e92fd9c5966594dd3afe3079d4dcb583493e6d0d78d948cd","hia/tests/fixtures/native_fd_link_receipt/fd_build_218.py":"3c103a6ecb55aa6bb4da66c837a50807abe429d007bb96abe294bed9b51de93e","hia/fd_build.py":"95cfe947b9ec72518a5050833af7fe3af70d9606b804106e9688af8f7e124f13","hia/tests/test_fd_transfer_build.py":"361a816ceeb252fa2c0c63fb119c70de640708ea45982f52488f9f9628955d0f","hia/tests/test_fd_sync_build.py":"844b39f2fc1477d185f7a4eed3838077b74cf2724a5bb8eb9c3a0bd44459c829","hia/cargo_native_fd_link_receipt.rs":"da277fb09c50020a8d16045db7633fe907caaef69a796ac0e08c3f75fa3f3a18","hia/build.py":"b3d32db6b7550139d17c7ec495c6440cb3d00e0e7b3d180d2b962016d49b20b2","hia/native_fd_link_receipt_backend.py":"3cc144ae2d1cae72e01ff474a56724c55e5b64d7d469c5922735fab5c3066060","hia/tests/test_native_fd_link_receipt_host.py":"6c5ad5743534e58f5a3192c7aaf78d5e42ca4cf242ef41c4b54ef435a028942f","hia/tests/test_native_fd_link_receipt_abi.py":"5f409344beec04e55778e91dc197978ce1ae6736a3117381e8a536fa0b9b6a2c","hia/tests/native_fd_link_receipt_admission.py":"4c3d090e2c831fa6621b1c06bad44d7d8fcb1de3cc2d70f2a0794ab10573dccf","hia/experimental/native_fd_link_receipt/emit.hepta":"f227dd106aa43adc406329f976c2a95ca1046e058699a9527851f0ad2d8687ad","hia/experimental/native_fd_link_receipt/contract.json":"8f99c87f09f6587c95debbbcb2b76cc0893d1c2ca3cd035d60ed315393c42899","hia/native_fd_link_receipt.selection.json":"1a914d47de5316d45a48de3579fff0204ae0f3509adc8b561cf93956d3b33c52","hia/compact_loss_accounting.buffer_contract.json":"3e6d4dcb41930e30b8564c033ebd27fbc3d566c0a269751217380857f66ade15","hia/control_state_apply.buffer_contract.json":"e135a3b4591ef8d3b56909858e1bc12852a3a22f829e73670235f411c543dd0f","hia/model_metadata_lookup.buffer_contract.json":"6377bce4d1d77c4e834d2029ffd35bdae0f20d1a72eacb2f3d770c67deff60ee"},"build":{"fresh":true,"argv":["{python}","{source}/hia/build.py","--hepta-root","{compiler}","--output","{native}","--native-archive","{source}/hia/native_archive.selection.json","--native-elf-naming","{source}/hia/native_elf_naming.selection.json","--native-elf-shared","{source}/hia/native_elf_shared.selection.json","--native-link-receipt","{source}/hia/native_link_receipt.selection.json","--native-fd-link-receipt","{source}/hia/native_fd_link_receipt.selection.json"],"modules":178,"platform_components":["fd_transfer","fd_sync"],"selectors":["native_archive","native_elf_naming","native_elf_shared","native_link_receipt","native_fd_link_receipt"],"seed_only":false,"native_source_producer":false,"native_source_layout":false,"native_fd_link_receipt":true,"prior_native_artifacts_reused":false},"stages":[{"ordinal":1,"name":"native-fd-link-receipt-abi","module":"native_fd_link_receipt","script":"hia/tests/test_native_fd_link_receipt_abi.py","sha256":"5f409344beec04e55778e91dc197978ce1ae6736a3117381e8a536fa0b9b6a2c","count_key":"native_calls","outer_stage_wall_seconds":null,"argv":["{python}","{source}/hia/tests/test_native_fd_link_receipt_abi.py","--artifacts","{native}","--hepta-root","{compiler}","--report","{reports}/native-fd-link-receipt-abi.json"]},{"ordinal":2,"name":"fd-build-receipt","module":"fd_transfer","script":"hia/tests/test_fd_transfer_build.py","sha256":"361a816ceeb252fa2c0c63fb119c70de640708ea45982f52488f9f9628955d0f","count_key":"checks","outer_stage_wall_seconds":null,"argv":["{python}","{source}/hia/tests/test_fd_transfer_build.py","--artifacts","{native}","--rustc","{rustc}","--report","{reports}/fd-build-receipt.json"]},{"ordinal":3,"name":"fd-sync-build-receipt","module":"fd_sync","script":"hia/tests/test_fd_sync_build.py","sha256":"844b39f2fc1477d185f7a4eed3838077b74cf2724a5bb8eb9c3a0bd44459c829","count_key":"checks","outer_stage_wall_seconds":null,"argv":["{python}","{source}/hia/tests/test_fd_sync_build.py","--artifacts","{native}","--rustc","{rustc}","--report","{reports}/fd-sync-build-receipt.json"]}],"orchestration":{"job_minutes":240,"outer_step_seconds":12600,"original_Run_class":true,"original_positive_report":true,"per_gate_outer_timeout_override":null,"all_original_cases_and_budgets_unchanged":true,"native_source_producer":false,"native_source_layout":false,"complete_Git_source_SDK_and_native_byte_mode_custody":true},"claims":{"whole_native_delivery_qualified":false,"original_full_validate_executed":false,"original_full_FD_component_gate_executed":false,"cargo_workspace_owners_executed":false,"ptrace_fd_syscall_gates_executed":false,"source_producer_and_layout_qualified":false},"publication":{"branch":"work/hia-maps-runner-015a4f","workflow":".github/workflows/hia-fd-receipt-gates-015a4f.yml","permission":"contents:read"},"local_pin_evidence":{"archive_sha256":"2a43c236c21af7cecb88ce7c0b15c79d27d0cd3b449b667b1ce69b9a01a4165b","fresh_B0_B3":true,"original_independent_kernel_cases":54,"original_observer_refusals":2,"full_component_gate_still_required":true}}')
+          
+          def require(ok, message):
+              if not ok:
+                  raise ValueError(message)
+          
+          def sha(path):
+              with Path(path).open("rb") as f:
+                  return hashlib.file_digest(f, "sha256").hexdigest()
+          
+          def canonical(value):
+              return (json.dumps(value, sort_keys=True, separators=(",", ":"))+"\n").encode()
+          
+          def save(path, value):
+              path=Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+              pending=path.with_name(path.name+".pending")
+              pending.write_bytes(canonical(value)); pending.replace(path)
+          
+          def git(root, *args):
+              return subprocess.check_output(["git","-C",str(root),*args], stderr=subprocess.PIPE,
+                  env={**os.environ,"GIT_OPTIONAL_LOCKS":"0","GIT_NO_REPLACE_OBJECTS":"1","GIT_NO_LAZY_FETCH":"1"})
+          
+          def file_row(path):
+              info=path.lstat(); mode=stat.S_IMODE(info.st_mode)
+              if stat.S_ISLNK(info.st_mode):
+                  raw=os.fsencode(os.readlink(path))
+                  return {"kind":"symlink","mode":mode,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+              require(stat.S_ISREG(info.st_mode),"unexpected nonregular input")
+              return {"kind":"file","mode":mode,"bytes":info.st_size,"sha256":sha(path)}
+          
+          def tree_inventory(root, revision, expected_tree):
+              head=git(root,"rev-parse","HEAD").decode().strip()
+              tree=git(root,"rev-parse","HEAD^{tree}").decode().strip()
+              status=git(root,"status","--porcelain=v1","--untracked-files=all").decode()
+              require((head,tree,status)==(revision,expected_tree,""),"fixed Git checkout identity differs")
+              rows={}
+              for entry in git(root,"ls-files","--stage","-z").split(b"\0"):
+                  if not entry: continue
+                  meta,encoded=entry.split(b"\t",1); mode,oid,stage=meta.decode().split()
+                  require(stage=="0","unmerged index")
+                  name=os.fsdecode(encoded); p=PurePosixPath(name)
+                  require(not p.is_absolute() and ".." not in p.parts,"unsafe tracked input path")
+                  if mode=="160000":
+                      rows[name]={"kind":"gitlink","git_mode":mode,"git_blob":oid}; continue
+                  path=root/name
+                  raw=os.fsencode(os.readlink(path)) if path.is_symlink() else path.read_bytes()
+                  actual=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+                  require(actual==oid,"tracked Git blob differs: "+name)
+                  actual_mode="120000" if path.is_symlink() else ("100755" if path.stat().st_mode&0o111 else "100644")
+                  require(actual_mode==mode,"tracked Git mode differs: "+name)
+                  rows[name]={**file_row(path),"git_mode":mode,"git_blob":oid}
+              return {"head":head,"tree":tree,"status":status,"files":rows}
+          
+          def directory_inventory(root):
+              return {p.relative_to(root).as_posix():file_row(p)
+                      for p in sorted(root.rglob("*")) if not stat.S_ISDIR(p.lstat().st_mode)}
+          
+          def stamp(value):
+              return {"sha256":hashlib.sha256(canonical(value)).hexdigest(),
+                      "entries":len(value.get("files",value))}
+          
+          def execute(task):
+              source=Path(os.environ["GITHUB_WORKSPACE"])/"source"
+              compiler=Path(os.environ["GITHUB_WORKSPACE"])/"compiler"
+              output=task/"result"
+              require(not output.exists(),"new result directory already exists")
+              output.mkdir(mode=0o700); save(output/"fixed-plan.json",PLAN)
+              require(sys.flags.optimize==0,"Python assertions must remain enabled")
+              require(platform.system()=="Linux" and platform.machine()=="x86_64","original platform differs")
+              require(len(PLAN["stages"])==3 and len({r["name"] for r in PLAN["stages"]})==3,"gate inventory differs")
+              for name, expected in PLAN["source_hashes"].items():
+                  require(sha(source/name)==expected,"reviewed original source differs: "+name)
+              sys.path.insert(0,str(source/"hia"))
+              import validate as original
+              require(Path(original.__file__).resolve()==(source/"hia/validate.py").resolve(),"wrong original module")
+              run=original.Run(output)
+              run.summary.update(scope="full original FD receipt ABI plus both original Cargo FD helper mutation gates",
+                  whole_native_delivery_qualified=False, original_full_validate_executed=False,
+                  producer_or_layout_qualified=False, cold_preparation_qualified=False,
+                  raw_abi_modules=[r["module"] for r in PLAN["stages"]],
+                  requested_original_gates=[r["name"] for r in PLAN["stages"]],
+                  evidence_origin="fresh remote build and fresh original gate execution",
+                  controller={"path":str(Path(__file__)),"sha256":sha(Path(__file__))})
+              run.save()
+              temporary=run.stage("temporary-directory",
+                  check=lambda _:original.create_validation_temporary_directory(output))
+              require(temporary["status"]=="passed","original temporary-directory prerequisite failed")
+              base={**os.environ,"PYTHONDONTWRITEBYTECODE":"1","CARGO_TERM_COLOR":"never",
+                  "GIT_NO_LAZY_FETCH":"1","GIT_OPTIONAL_LOCKS":"0","GIT_NO_REPLACE_OBJECTS":"1","NEXTEST_TEST_THREADS":"2",
+                  **{k:temporary["result"]["path"] for k in ("TMPDIR","TEMP","TMP","HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")}}
+              for key in ("RUSTC_WRAPPER","RUSTC_WORKSPACE_WRAPPER","CARGO_BUILD_RUSTC_WRAPPER",
+                  "CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER","RUSTFLAGS","CARGO_ENCODED_RUSTFLAGS",
+                  "CODEX_HIA_SIMILAR_POLICY_CONFIG","CODEX_HIA_NATIVE_LIB_DIR","LD_PRELOAD","CARGO_TARGET_DIR",
+                  "RUSTC","CARGO_BUILD_RUSTC",original.sqlite_v6.ENVIRONMENT,"HIA_SQLITE_DURABLE_SESSION_BRIDGE_SHA256",
+                  original.sqlite_v7.ENVIRONMENT,original.sqlite_v7.FIXTURE_ENVIRONMENT):
+                  base.pop(key,None)
+              baseline={}
+              def source_check(_):
+                  baseline["source"]=tree_inventory(source,PLAN["source_sha"],PLAN["source_tree"])
+                  save(output/"source-inputs-before.json",baseline["source"])
+                  return stamp(baseline["source"])
+              def compiler_check(_):
+                  baseline["compiler"]=tree_inventory(compiler,PLAN["compiler_sha"],PLAN["compiler_tree"])
+                  save(output/"compiler-inputs-before.json",baseline["compiler"])
+                  return stamp(baseline["compiler"])
+              source_stage=run.stage("fixed-product-source",check=source_check)
+              compiler_stage=run.stage("fixed-compiler-source",check=compiler_check)
+              base.update(HIA_SOURCE=str(compiler),HEPTA_SOURCE=str(compiler))
+              def rust_check(_):
+                  rustc=Path(subprocess.check_output(["rustup","which","rustc"],
+                      cwd=source/"codex-rs",env=base,text=True).strip()).resolve(strict=True)
+                  version=subprocess.check_output([str(rustc),"-Vv"],env=base,text=True)
+                  require("release: "+PLAN["rust_version"]+"\n" in version,"Rust release differs")
+                  require(sha(rustc)==PLAN["rustc_sha256"],"actual rustc bytes differ")
+                  require(sha(rustc.with_name("cargo"))==PLAN["cargo_sha256"],"actual cargo bytes differ")
+                  sdk=Path(subprocess.check_output([str(rustc),"--print","sysroot"],env=base,text=True).strip()).resolve(strict=True)
+                  rustup=Path(shutil.which("rustup")).resolve(strict=True)
+                  baseline["sdk_root"]=str(sdk); baseline["sdk"]=directory_inventory(sdk)
+                  baseline["rustup"]={"path":str(rustup),**file_row(rustup)}
+                  save(output/"sdk-inputs-before.json",{"root":str(sdk),"files":baseline["sdk"],"rustup":baseline["rustup"]})
+                  base.update(RUSTC=str(rustc),HIA_ORACLE_RUSTC=str(rustc))
+                  return {"path":str(rustc),"sha256":sha(rustc),"version":version,"sdk":str(sdk),
+                      "sdk_inventory":stamp(baseline["sdk"]),"cargo_sha256":sha(rustc.with_name("cargo")),
+                      "rustup":baseline["rustup"]}
+              rust_stage=run.stage("original-rust-toolchain",depends=(source_stage,),check=rust_check)
+              host_stage=run.stage("original-fd-host-regressions",
+                  [sys.executable,"-B",str(source/"hia/tests/test_native_fd_link_receipt_host.py")],
+                  cwd=source,env=base,depends=(source_stage,))
+              native=output/"native"
+              locations={"python":sys.executable,"source":str(source),"compiler":str(compiler),
+                  "native":str(native),"reports":str(output/"reports"),"rustc":base.get("RUSTC","unavailable")}
+              command=[arg.format(**locations) for arg in PLAN["build"]["argv"]]
+              build_stage=run.stage("fresh-original-component-build",command,cwd=source,env=base,
+                  depends=(source_stage,compiler_stage,host_stage))
+              def build_check(_):
+                  path=native/"build.json"; report=json.loads(path.read_bytes())
+                  lock=json.loads((source/"hia/toolchain.json").read_bytes())
+                  require(report["status"]=="built" and report["build_mode"]=="native-selfhost","fresh original build failed")
+                  require(len(lock["modules"])==178 and set(report["modules"])==set(lock["modules"]),"178-module inventory differs")
+                  require(set(report["platform_components"])=={"fd_transfer","fd_sync"},"platform inventory differs")
+                  require(report["compiler_sha256"]==PLAN["bootstrap_sha256"],"compiler fixed point differs")
+                  require([r["produced_sha256"] for r in report["bootstrap_generations"]]==[PLAN["bootstrap_sha256"]]*3,
+                      "original B1/B2/B3 identities differ")
+                  require(report.get("fd_link_receipt_backend")=="native-hia-fd-static-link-receipt-v1",
+                      "explicit FD receipt selector was not used")
+                  selection=json.loads((native/"native-fd-link-receipt/selection.json").read_bytes())
+                  require(selection["kernel_object_sha256"]=="71405a120573a89542dcff4020ddc79155511c0495e995651a54663baca0d3a5"
+                      and selection["kernel_image_sha256"]=="524438cc3f15bd7c43849c0e200fbb33f2faf8b049b230fb29289cf6cc8aa5a7",
+                      "fixed fresh kernel identities differ")
+                  baseline["native"]=directory_inventory(native); save(output/"native-inputs-before.json",baseline["native"])
+                  return {"build_sha256":sha(path),"modules":178,"platforms":2,"inventory":stamp(baseline["native"])}
+              admitted=run.stage("fresh-build-input-custody",depends=(build_stage,),check=build_check)
+              gate_env={**base,"CODEX_HIA_NATIVE_LIB_DIR":str(native)}
+              def custody(label):
+                  observed={"source":tree_inventory(source,PLAN["source_sha"],PLAN["source_tree"]),
+                      "compiler":tree_inventory(compiler,PLAN["compiler_sha"],PLAN["compiler_tree"]),
+                      "sdk":directory_inventory(Path(baseline["sdk_root"])),
+                      "rustup":{"path":baseline["rustup"]["path"],**file_row(Path(baseline["rustup"]["path"]))},
+                      "native":directory_inventory(native)}
+                  matches={k:observed[k]==baseline[k] for k in observed}
+                  record={"phase":label,"unchanged":all(matches.values()),"matches":matches,
+                      "identities":{k:stamp(v) for k,v in observed.items()},"free_bytes":shutil.disk_usage(task).free}
+                  save(output/"custody"/(label+".json"),record)
+                  if not all(matches.values()): save(output/"custody"/(label+".changed-inputs.json"),observed)
+                  require(all(matches.values()),"source, compiler, SDK or native input changed: "+label)
+                  return record
+              guard=admitted
+              for item in PLAN["stages"]:
+                  name=item["name"]
+                  before=run.stage(name+"-inputs-before",depends=(guard,rust_stage),
+                      check=lambda _, label=name+"-before":custody(label))
+                  report=output/"reports"/(name+".json")
+                  command=[arg.format(**locations) for arg in item["argv"]]
+                  run.stage(name,command,cwd=source,env=gate_env,depends=(admitted,rust_stage,before),
+                      check=lambda _,p=report,k=item["count_key"]:original.positive_report(p,k),wall_seconds=None)
+                  guard=run.stage(name+"-inputs-after",depends=(admitted,rust_stage,before),
+                      check=lambda _,label=name+"-after":custody(label))
+              code=run.finish()
+              completed={r["name"]:r for r in run.summary["stages"] if r["name"] in run.summary["requested_original_gates"]}
+              require(set(completed)==set(run.summary["requested_original_gates"]),"complete original gate inventory missing")
+              passed=code==0 and all(r["status"]=="passed" for r in completed.values())
+              save(output/"completion.json",{"schema":"hepta.hia.fd-receipt-component-result.v1",
+                  "original_gate_count":3,"original_gate_batch_passed":passed,"original_gates":completed,
+                  "source_sha":PLAN["source_sha"],"source_tree":PLAN["source_tree"],"compiler_sha":PLAN["compiler_sha"],
+                  "whole_native_delivery_qualified":False,"original_full_validate_executed":False,
+                  "cold_preparation_qualified":False,"producer_or_layout_qualified":False})
+              return 0 if passed else 1
+          
+          def seal(task):
+              task=task.resolve(strict=True); archive=task.parent/(task.name+".zip")
+              receipt=task.parent/(task.name+"-archive.json"); rows={}
+              with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as target:
+                  for path in sorted(task.rglob("*")):
+                      info=path.lstat()
+                      if stat.S_ISDIR(info.st_mode): continue
+                      require(stat.S_ISREG(info.st_mode),"unexpected nonregular output evidence")
+                      name=path.relative_to(task).as_posix()
+                      rows[name]={"bytes":info.st_size,"sha256":sha(path),"mode":stat.S_IMODE(info.st_mode)}
+                      target.write(path,name)
+                  target.writestr("MANIFEST.json",canonical({"schema":"hepta.hia.complete-original-fd-gate-evidence.v1",
+                      "files":rows,"source_sha":PLAN["source_sha"],"source_tree":PLAN["source_tree"],
+                      "scope":"all surviving original outputs; original temporary-file cleanup is unchanged",
+                      "whole_native_delivery_qualified":False}))
+              with zipfile.ZipFile(archive) as target:
+                  require(len(target.namelist())==len(rows)+1 and set(target.namelist())==set(rows)|{"MANIFEST.json"},
+                      "archive inventory differs")
+                  for name,expected in rows.items():
+                      with target.open(name) as handle:
+                          h=hashlib.sha256(); count=0
+                          for data in iter(lambda:handle.read(1<<20),b""):
+                              h.update(data);count+=len(data)
+                      require(count==expected["bytes"] and h.hexdigest()==expected["sha256"],"archive payload differs: "+name)
+                      require(stat.S_IMODE(target.getinfo(name).external_attr>>16)==expected["mode"],"archive mode differs: "+name)
+              result={"archive":archive.name,"bytes":archive.stat().st_size,"sha256":sha(archive),
+                  "payloads":len(rows),"all_payloads_readback_verified":True,"whole_native_delivery_qualified":False}
+              save(receipt,result); print(json.dumps(result,sort_keys=True),flush=True)
+          
+          if __name__=="__main__":
+              task=Path(os.environ["HIA_COMPONENT_TASK_ROOT"])
+              if sys.argv[1:]==["--seal"]:
+                  seal(task)
+              else:
+                  require(not sys.argv[1:],"unknown execution arguments")
+                  try:
+                      code=execute(task)
+                  except BaseException as error:
+                      try:
+                          save(task/"controller-error.json",{"error_type":type(error).__name__,"error":str(error),
+                              "traceback":traceback.format_exc(),"whole_native_delivery_qualified":False})
+                      except OSError:
+                          pass
+                      raise
+                  raise SystemExit(code)
+          PY
+      - name: Check out the exact reviewed FD selector product source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: TrillionniumFoundation/hepta-private-ci
+          ref: 125039021326be28c014bf820fc09b81a6c3d31f
+          path: source
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - name: Check out the unchanged source-pinned compiler
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: dc7c2d68440cc030426054e19665b6f20a85290a
+          path: compiler
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+          token: ${{ secrets.HEPTA_READ_TOKEN || github.token }}
+      - name: Install the original locked Rust toolchain
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "1.96.0"
+      - name: Install original native component host dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential binutils
+      - name: Execute the complete three original FD gates with original limits
+        id: original
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 12600s python3 -B "$HIA_COMPONENT_TASK_ROOT/control/run.py" \
+            2>&1 | tee "$HIA_COMPONENT_TASK_ROOT/controller.log"
+      - name: Seal all surviving original output and failure evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B "$HIA_COMPONENT_TASK_ROOT/control/run.py" --seal
+      - name: Retain the complete verified original evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hia-fd-receipt-gates-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.HIA_COMPONENT_TASK_ROOT }}.zip
+            ${{ env.HIA_COMPONENT_TASK_ROOT }}-archive.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Require the actual original execution result
+        if: always()
+        env:
+          ORIGINAL_OUTCOME: "${{ steps.original.outcome }}"
+        shell: bash
+        run: |
+          test "$ORIGINAL_OUTCOME" = success
