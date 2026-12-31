@@ -1,0 +1,646 @@
+[
+  {
+    "arm": "prior",
+    "eligible": true,
+    "fit": {
+      "correct": 195,
+      "accuracy": 0.76171875,
+      "mean_ce": 0.8309671709835367,
+      "delta_frobenius": 0.0,
+      "prior_right_candidate_wrong": 0,
+      "prior_wrong_candidate_right": 0
+    },
+    "method": {
+      "converged": true,
+      "eligible": true,
+      "calls": {}
+    },
+    "timing": {
+      "imports": {
+        "wall_seconds": 0.30096660400158726,
+        "worker_cpu_seconds": 0.20571538499999997
+      },
+      "load_and_identity_validation": {
+        "wall_seconds": 0.0682787130062934,
+        "worker_cpu_seconds": 0.035607945
+      },
+      "target_update_solver_and_solver_verification": {
+        "wall_seconds": 3.912899410352111e-05,
+        "worker_cpu_seconds": 3.92339999999991e-05
+      },
+      "train_metrics_and_artifact_write": {
+        "wall_seconds": 0.002905516012106091,
+        "worker_cpu_seconds": 0.0015616780000000108
+      },
+      "worker_until_receipt": {
+        "wall_seconds": 0.37223014200571924,
+        "worker_cpu_seconds": 0.24295564999999997
+      }
+    },
+    "process": {
+      "argv": [
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/.venv/bin/python",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_alignment.py",
+        "--worker",
+        "prior",
+        "--reference",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/reference",
+        "--archive",
+        "/home/qian-qi/work/pon-joint-660e56d-a09f6a4-ce49/r4/step193-revoke/joint/tools/hcsn/reflected_comparison_20261221/RAW_RESULTS.zip",
+        "--cached",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/run_001/00_batch/WEIGHTS.npz",
+        "--protocol",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/PROTOCOL.json",
+        "--out",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_001/prior"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "complete_child_wall_seconds": 0.5242240729858167,
+      "owned_child_user_cpu_seconds": 0.329884,
+      "owned_child_system_cpu_seconds": 0.062106999999999996,
+      "owned_child_peak_rss_kib": 93056,
+      "measurement_scope": "Linux wait4-owned complete child CPU/RSS; wall includes Popen and <=5ms completion polling granularity."
+    }
+  },
+  {
+    "arm": "cached_onehot_ridge",
+    "eligible": true,
+    "fit": {
+      "correct": 181,
+      "accuracy": 0.70703125,
+      "mean_ce": 1.8241077713258154,
+      "delta_frobenius": 23.38583647776755,
+      "prior_right_candidate_wrong": 27,
+      "prior_wrong_candidate_right": 13
+    },
+    "method": {
+      "converged": true,
+      "eligible": true,
+      "calls": {}
+    },
+    "timing": {
+      "imports": {
+        "wall_seconds": 0.16266333899693564,
+        "worker_cpu_seconds": 0.161076574
+      },
+      "load_and_identity_validation": {
+        "wall_seconds": 0.02703437302261591,
+        "worker_cpu_seconds": 0.027047333000000007
+      },
+      "target_update_solver_and_solver_verification": {
+        "wall_seconds": 3.499299054965377e-05,
+        "worker_cpu_seconds": 3.496599999999739e-05
+      },
+      "train_metrics_and_artifact_write": {
+        "wall_seconds": 0.001207872002851218,
+        "worker_cpu_seconds": 0.0012105000000000032
+      },
+      "worker_until_receipt": {
+        "wall_seconds": 0.1909798260021489,
+        "worker_cpu_seconds": 0.189399649
+      }
+    },
+    "process": {
+      "argv": [
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/.venv/bin/python",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_alignment.py",
+        "--worker",
+        "cached_onehot_ridge",
+        "--reference",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/reference",
+        "--archive",
+        "/home/qian-qi/work/pon-joint-660e56d-a09f6a4-ce49/r4/step193-revoke/joint/tools/hcsn/reflected_comparison_20261221/RAW_RESULTS.zip",
+        "--cached",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/run_001/00_batch/WEIGHTS.npz",
+        "--protocol",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/PROTOCOL.json",
+        "--out",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_001/cached_onehot_ridge"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "complete_child_wall_seconds": 0.3209308229852468,
+      "owned_child_user_cpu_seconds": 0.27401,
+      "owned_child_system_cpu_seconds": 0.040000999999999995,
+      "owned_child_peak_rss_kib": 93296,
+      "measurement_scope": "Linux wait4-owned complete child CPU/RSS; wall includes Popen and <=5ms completion polling granularity."
+    }
+  },
+  {
+    "arm": "centered_onehot_control",
+    "eligible": true,
+    "fit": {
+      "correct": 181,
+      "accuracy": 0.70703125,
+      "mean_ce": 1.8241077713258136,
+      "delta_frobenius": 23.385180276139913,
+      "prior_right_candidate_wrong": 27,
+      "prior_wrong_candidate_right": 13
+    },
+    "method": {
+      "converged": true,
+      "eligible": true,
+      "calls": {
+        "augmented_lstsq": 1
+      },
+      "normal_scaled_residual": 1.0455723870202672e-15,
+      "class_contrast_control_max_error": 2.2570487145934237e-14,
+      "lambda": 1.0,
+      "fitted_target_sse": 194.94161449871388
+    },
+    "timing": {
+      "imports": {
+        "wall_seconds": 0.16082323898444884,
+        "worker_cpu_seconds": 0.160750441
+      },
+      "load_and_identity_validation": {
+        "wall_seconds": 0.027048104006098583,
+        "worker_cpu_seconds": 0.02703571099999999
+      },
+      "target_update_solver_and_solver_verification": {
+        "wall_seconds": 0.015198024979326874,
+        "worker_cpu_seconds": 0.0009973819999999911
+      },
+      "train_metrics_and_artifact_write": {
+        "wall_seconds": 0.0011438950023148209,
+        "worker_cpu_seconds": 0.0011467209999999894
+      },
+      "worker_until_receipt": {
+        "wall_seconds": 0.20426532099372707,
+        "worker_cpu_seconds": 0.189970128
+      }
+    },
+    "process": {
+      "argv": [
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/.venv/bin/python",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_alignment.py",
+        "--worker",
+        "centered_onehot_control",
+        "--reference",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/reference",
+        "--archive",
+        "/home/qian-qi/work/pon-joint-660e56d-a09f6a4-ce49/r4/step193-revoke/joint/tools/hcsn/reflected_comparison_20261221/RAW_RESULTS.zip",
+        "--cached",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/run_001/00_batch/WEIGHTS.npz",
+        "--protocol",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/PROTOCOL.json",
+        "--out",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_001/centered_onehot_control"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "complete_child_wall_seconds": 0.3310180480184499,
+      "owned_child_user_cpu_seconds": 0.270069,
+      "owned_child_system_cpu_seconds": 0.041854999999999996,
+      "owned_child_peak_rss_kib": 92420,
+      "measurement_scope": "Linux wait4-owned complete child CPU/RSS; wall includes Popen and <=5ms completion polling granularity."
+    }
+  },
+  {
+    "arm": "temperature_cached_ridge",
+    "eligible": true,
+    "fit": {
+      "correct": 181,
+      "accuracy": 0.70703125,
+      "mean_ce": 0.9628651313710025,
+      "delta_frobenius": 57.05989158941377,
+      "prior_right_candidate_wrong": 27,
+      "prior_wrong_candidate_right": 13
+    },
+    "method": {
+      "converged": true,
+      "eligible": true,
+      "calls": {
+        "scalar_ce": 12
+      },
+      "temperature": 0.153281938845287,
+      "message": "Solution found.",
+      "training_predictions_unchanged": true
+    },
+    "timing": {
+      "imports": {
+        "wall_seconds": 0.15205176401650533,
+        "worker_cpu_seconds": 0.152033446
+      },
+      "load_and_identity_validation": {
+        "wall_seconds": 0.027166047017090023,
+        "worker_cpu_seconds": 0.027167577999999998
+      },
+      "target_update_solver_and_solver_verification": {
+        "wall_seconds": 0.0006732600159011781,
+        "worker_cpu_seconds": 0.0005493809999999877
+      },
+      "train_metrics_and_artifact_write": {
+        "wall_seconds": 0.0012407700123731047,
+        "worker_cpu_seconds": 0.0011352889999999838
+      },
+      "worker_until_receipt": {
+        "wall_seconds": 0.18116928901872598,
+        "worker_cpu_seconds": 0.18091439799999998
+      }
+    },
+    "process": {
+      "argv": [
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/.venv/bin/python",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_alignment.py",
+        "--worker",
+        "temperature_cached_ridge",
+        "--reference",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/reference",
+        "--archive",
+        "/home/qian-qi/work/pon-joint-660e56d-a09f6a4-ce49/r4/step193-revoke/joint/tools/hcsn/reflected_comparison_20261221/RAW_RESULTS.zip",
+        "--cached",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/run_001/00_batch/WEIGHTS.npz",
+        "--protocol",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/PROTOCOL.json",
+        "--out",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_001/temperature_cached_ridge"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "complete_child_wall_seconds": 0.31551004698849283,
+      "owned_child_user_cpu_seconds": 0.276519,
+      "owned_child_system_cpu_seconds": 0.035192999999999995,
+      "owned_child_peak_rss_kib": 93596,
+      "measurement_scope": "Linux wait4-owned complete child CPU/RSS; wall includes Popen and <=5ms completion polling granularity."
+    }
+  },
+  {
+    "arm": "scale_matched_onehot",
+    "eligible": true,
+    "fit": {
+      "correct": 175,
+      "accuracy": 0.68359375,
+      "mean_ce": 1.013392605326294,
+      "delta_frobenius": 30.93287936310973,
+      "prior_right_candidate_wrong": 30,
+      "prior_wrong_candidate_right": 10
+    },
+    "method": {
+      "converged": true,
+      "eligible": true,
+      "calls": {
+        "augmented_lstsq": 1
+      },
+      "alpha": 12.676125431082696,
+      "normal_scaled_residual": 1.5768284987125268e-15,
+      "lambda": 1.0,
+      "fitted_target_sse": 23476.49940265524
+    },
+    "timing": {
+      "imports": {
+        "wall_seconds": 0.15713772200979292,
+        "worker_cpu_seconds": 0.15705577
+      },
+      "load_and_identity_validation": {
+        "wall_seconds": 0.026556332013569772,
+        "worker_cpu_seconds": 0.026569326000000004
+      },
+      "target_update_solver_and_solver_verification": {
+        "wall_seconds": 0.0004254950035829097,
+        "worker_cpu_seconds": 0.00042598899999998774
+      },
+      "train_metrics_and_artifact_write": {
+        "wall_seconds": 0.0009461440204177052,
+        "worker_cpu_seconds": 0.0009470460000000069
+      },
+      "worker_until_receipt": {
+        "wall_seconds": 0.18510204000631347,
+        "worker_cpu_seconds": 0.185026494
+      }
+    },
+    "process": {
+      "argv": [
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/.venv/bin/python",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_alignment.py",
+        "--worker",
+        "scale_matched_onehot",
+        "--reference",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/reference",
+        "--archive",
+        "/home/qian-qi/work/pon-joint-660e56d-a09f6a4-ce49/r4/step193-revoke/joint/tools/hcsn/reflected_comparison_20261221/RAW_RESULTS.zip",
+        "--cached",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/run_001/00_batch/WEIGHTS.npz",
+        "--protocol",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/PROTOCOL.json",
+        "--out",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_001/scale_matched_onehot"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "complete_child_wall_seconds": 0.2549582550127525,
+      "owned_child_user_cpu_seconds": 0.21256599999999998,
+      "owned_child_system_cpu_seconds": 0.040916,
+      "owned_child_peak_rss_kib": 92744,
+      "measurement_scope": "Linux wait4-owned complete child CPU/RSS; wall includes Popen and <=5ms completion polling granularity."
+    }
+  },
+  {
+    "arm": "onehot_mean_prior",
+    "eligible": true,
+    "fit": {
+      "correct": 180,
+      "accuracy": 0.703125,
+      "mean_ce": 0.9399442818631134,
+      "delta_frobenius": 5.217615734793452,
+      "prior_right_candidate_wrong": 16,
+      "prior_wrong_candidate_right": 1
+    },
+    "method": {
+      "converged": true,
+      "eligible": true,
+      "calls": {
+        "augmented_lstsq": 1
+      },
+      "normal_scaled_residual": 7.056394986713498e-16,
+      "lambda": 256.0,
+      "fitted_target_sse": 15976.347438236624
+    },
+    "timing": {
+      "imports": {
+        "wall_seconds": 0.1317326550197322,
+        "worker_cpu_seconds": 0.131728175
+      },
+      "load_and_identity_validation": {
+        "wall_seconds": 0.02532734998385422,
+        "worker_cpu_seconds": 0.02534007100000002
+      },
+      "target_update_solver_and_solver_verification": {
+        "wall_seconds": 0.00039280499913729727,
+        "worker_cpu_seconds": 0.00039343799999999596
+      },
+      "train_metrics_and_artifact_write": {
+        "wall_seconds": 0.0010948099952656776,
+        "worker_cpu_seconds": 0.0010962860000000019
+      },
+      "worker_until_receipt": {
+        "wall_seconds": 0.1585897340264637,
+        "worker_cpu_seconds": 0.158591703
+      }
+    },
+    "process": {
+      "argv": [
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/.venv/bin/python",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_alignment.py",
+        "--worker",
+        "onehot_mean_prior",
+        "--reference",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/reference",
+        "--archive",
+        "/home/qian-qi/work/pon-joint-660e56d-a09f6a4-ce49/r4/step193-revoke/joint/tools/hcsn/reflected_comparison_20261221/RAW_RESULTS.zip",
+        "--cached",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/run_001/00_batch/WEIGHTS.npz",
+        "--protocol",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/PROTOCOL.json",
+        "--out",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_001/onehot_mean_prior"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "complete_child_wall_seconds": 0.2899186660069972,
+      "owned_child_user_cpu_seconds": 0.253581,
+      "owned_child_system_cpu_seconds": 0.033943,
+      "owned_child_peak_rss_kib": 91904,
+      "measurement_scope": "Linux wait4-owned complete child CPU/RSS; wall includes Popen and <=5ms completion polling granularity."
+    }
+  },
+  {
+    "arm": "margin_projected",
+    "eligible": true,
+    "fit": {
+      "correct": 196,
+      "accuracy": 0.765625,
+      "mean_ce": 0.8263998471497831,
+      "delta_frobenius": 1.5379465316772611,
+      "prior_right_candidate_wrong": 2,
+      "prior_wrong_candidate_right": 3
+    },
+    "method": {
+      "converged": true,
+      "eligible": true,
+      "calls": {
+        "augmented_lstsq": 1
+      },
+      "changed_rows": 121,
+      "projection_kkt_max_abs": {
+        "primal": 0.0,
+        "stationarity": 2.220446049250313e-15,
+        "complementarity": 0.0,
+        "row_sum_change": 2.220446049250313e-15
+      },
+      "normal_scaled_residual": 1.351364764873694e-15,
+      "lambda": 1.0,
+      "fitted_target_sse": 193.28325737932266
+    },
+    "timing": {
+      "imports": {
+        "wall_seconds": 0.1683039350027684,
+        "worker_cpu_seconds": 0.168234418
+      },
+      "load_and_identity_validation": {
+        "wall_seconds": 0.027749787986977026,
+        "worker_cpu_seconds": 0.027746314999999994
+      },
+      "target_update_solver_and_solver_verification": {
+        "wall_seconds": 0.005417784006567672,
+        "worker_cpu_seconds": 0.005407781
+      },
+      "train_metrics_and_artifact_write": {
+        "wall_seconds": 0.010980745020788163,
+        "worker_cpu_seconds": 0.0014752680000000018
+      },
+      "worker_until_receipt": {
+        "wall_seconds": 0.2125040009850636,
+        "worker_cpu_seconds": 0.202902573
+      }
+    },
+    "process": {
+      "argv": [
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/.venv/bin/python",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_alignment.py",
+        "--worker",
+        "margin_projected",
+        "--reference",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/reference",
+        "--archive",
+        "/home/qian-qi/work/pon-joint-660e56d-a09f6a4-ce49/r4/step193-revoke/joint/tools/hcsn/reflected_comparison_20261221/RAW_RESULTS.zip",
+        "--cached",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/run_001/00_batch/WEIGHTS.npz",
+        "--protocol",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/PROTOCOL.json",
+        "--out",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_001/margin_projected"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "complete_child_wall_seconds": 0.34729132600477897,
+      "owned_child_user_cpu_seconds": 0.29561299999999996,
+      "owned_child_system_cpu_seconds": 0.041084999999999997,
+      "owned_child_peak_rss_kib": 92724,
+      "measurement_scope": "Linux wait4-owned complete child CPU/RSS; wall includes Popen and <=5ms completion polling granularity."
+    }
+  },
+  {
+    "arm": "margin_projected_protected",
+    "eligible": true,
+    "fit": {
+      "correct": 197,
+      "accuracy": 0.76953125,
+      "mean_ce": 0.8253664458672042,
+      "delta_frobenius": 1.5933012211603619,
+      "prior_right_candidate_wrong": 1,
+      "prior_wrong_candidate_right": 3
+    },
+    "method": {
+      "converged": true,
+      "eligible": true,
+      "calls": {
+        "objective": 142,
+        "analytic_gradient": 58,
+        "constraint": 144
+      },
+      "changed_rows": 121,
+      "projection_kkt_max_abs": {
+        "primal": 0.0,
+        "stationarity": 2.220446049250313e-15,
+        "complementarity": 0.0,
+        "row_sum_change": 2.220446049250313e-15
+      },
+      "iterations": 57,
+      "message": "Optimization terminated successfully",
+      "kkt": {
+        "primal_max_violation": 6.23945339839338e-14,
+        "dual_max_violation": 0.0,
+        "stationarity_scaled": 3.1183030676988534e-08,
+        "complementarity_scaled": 2.238943649802642e-15
+      },
+      "protected_rows": 92,
+      "constraints": 828,
+      "minimum_original_protected_margin": 0.053889051356595274,
+      "minimum_required_protected_margin": 0.026944525678297637,
+      "minimum_actual_protected_margin": 0.05821138479686029,
+      "protected_argmax_verified": true,
+      "lambda": 1.0,
+      "fitted_target_sse": 193.4841596165434
+    },
+    "timing": {
+      "imports": {
+        "wall_seconds": 0.16180345698376186,
+        "worker_cpu_seconds": 0.161660819
+      },
+      "load_and_identity_validation": {
+        "wall_seconds": 0.025557529006619006,
+        "worker_cpu_seconds": 0.025539355999999985
+      },
+      "target_update_solver_and_solver_verification": {
+        "wall_seconds": 0.060432897007558495,
+        "worker_cpu_seconds": 0.05974475000000001
+      },
+      "train_metrics_and_artifact_write": {
+        "wall_seconds": 0.0011859159858431667,
+        "worker_cpu_seconds": 0.0011866449999999862
+      },
+      "worker_until_receipt": {
+        "wall_seconds": 0.24902572800056078,
+        "worker_cpu_seconds": 0.24816637500000002
+      }
+    },
+    "process": {
+      "argv": [
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/.venv/bin/python",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_alignment.py",
+        "--worker",
+        "margin_projected_protected",
+        "--reference",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/reference",
+        "--archive",
+        "/home/qian-qi/work/pon-joint-660e56d-a09f6a4-ce49/r4/step193-revoke/joint/tools/hcsn/reflected_comparison_20261221/RAW_RESULTS.zip",
+        "--cached",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/run_001/00_batch/WEIGHTS.npz",
+        "--protocol",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/PROTOCOL.json",
+        "--out",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_001/margin_projected_protected"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "complete_child_wall_seconds": 0.35645041399402544,
+      "owned_child_user_cpu_seconds": 0.310969,
+      "owned_child_system_cpu_seconds": 0.042995,
+      "owned_child_peak_rss_kib": 92728,
+      "measurement_scope": "Linux wait4-owned complete child CPU/RSS; wall includes Popen and <=5ms completion polling granularity."
+    }
+  },
+  {
+    "arm": "softmax_ce",
+    "eligible": false,
+    "fit": {
+      "correct": 200,
+      "accuracy": 0.78125,
+      "mean_ce": 0.7716253174861912,
+      "delta_frobenius": 3.154935120490402,
+      "prior_right_candidate_wrong": 2,
+      "prior_wrong_candidate_right": 7
+    },
+    "method": {
+      "converged": true,
+      "eligible": false,
+      "calls": {
+        "objective": 52,
+        "reverse_mode_gradient": 54
+      },
+      "iterations": 47,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "gradient_control_error": 1.060617971401368e-15,
+      "scaled_gradient_residual": 6.694895480102256e-07
+    },
+    "timing": {
+      "imports": {
+        "wall_seconds": 0.1583488569885958,
+        "worker_cpu_seconds": 0.157694891
+      },
+      "load_and_identity_validation": {
+        "wall_seconds": 0.026231349998852238,
+        "worker_cpu_seconds": 0.026204272
+      },
+      "target_update_solver_and_solver_verification": {
+        "wall_seconds": 0.17295191300217994,
+        "worker_cpu_seconds": 0.127388275
+      },
+      "train_metrics_and_artifact_write": {
+        "wall_seconds": 0.0008197999850381166,
+        "worker_cpu_seconds": 0.0008199080000000358
+      },
+      "worker_until_receipt": {
+        "wall_seconds": 0.35838640297879465,
+        "worker_cpu_seconds": 0.312132672
+      }
+    },
+    "process": {
+      "argv": [
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/.venv/bin/python",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_alignment.py",
+        "--worker",
+        "softmax_ce",
+        "--reference",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/reference",
+        "--archive",
+        "/home/qian-qi/work/pon-joint-660e56d-a09f6a4-ce49/r4/step193-revoke/joint/tools/hcsn/reflected_comparison_20261221/RAW_RESULTS.zip",
+        "--cached",
+        "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/run_001/00_batch/WEIGHTS.npz",
+        "--protocol",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/PROTOCOL.json",
+        "--out",
+        "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_001/softmax_ce"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "complete_child_wall_seconds": 0.4480831999971997,
+      "owned_child_user_cpu_seconds": 0.354282,
+      "owned_child_system_cpu_seconds": 0.04643,
+      "owned_child_peak_rss_kib": 99208,
+      "measurement_scope": "Linux wait4-owned complete child CPU/RSS; wall includes Popen and <=5ms completion polling granularity."
+    }
+  }
+]

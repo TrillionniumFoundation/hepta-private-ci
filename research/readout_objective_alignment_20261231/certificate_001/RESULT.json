@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.research.frozen-readout-posthoc-certificate.v1",
+  "script_sha256": "664c4bac9aef5dd6bac20a69eb800648bffa7eee897c321ddb3d8015e88fce38",
+  "candidate_seal_sha256": "5186c666d0b65881f8337f36deda49b333bf54c9fab948fd8e87e3742aebe0ae",
+  "no_new_candidate_or_body_forward_or_official_evaluation": true,
+  "qp": {
+    "candidate_weights_unchanged": true,
+    "protected_rows": 92,
+    "protected_feature_rank": 9,
+    "feature_dimension_including_bias": 9,
+    "constraints": 828,
+    "active_constraints": 2,
+    "minimum_zero_update_slack": 0.026944525678297637,
+    "positive_inscribed_frobenius_radius": 0.014248316051660681,
+    "actual_delta_frobenius": 1.5933012211603619,
+    "minimum_actual_margin": 0.058211384796860416,
+    "primal_max_violation": 6.23945339839338e-14,
+    "all_protected_argmax_correct": true,
+    "reconstructed_stationarity_max_abs": 6.558370193587848e-07,
+    "reconstructed_stationarity_scaled": 3.118303076144883e-08,
+    "reconstructed_dual_min": 0.0,
+    "reconstructed_complementarity_max_abs": 2.216809096971655e-13,
+    "primal_objective": 98.01138419894723,
+    "dual_lower_bound_float64": 98.0113841989474,
+    "signed_primal_minus_dual": -1.7053025658242404e-13,
+    "stable_signed_gap": -1.4330090864308998e-13,
+    "nnls_residual_l2": 1.5876850118031151e-06,
+    "dual_reconstruction_wall_seconds": 0.0015446369943674654,
+    "certificate_identity": "New nonnegative-dual certificate for the frozen primal. Original SLSQP multipliers were not individually saved; the original KKT summary remains separate and unchanged.",
+    "roundoff_scope": "Float64 diagnostics, including tiny primal infeasibility and signed gaps; not interval arithmetic."
+  },
+  "ce": {
+    "original_eligibility": false,
+    "original_eligibility_preserved": true,
+    "refit": false,
+    "analytic_gradient_max_abs": 3.5040077157599825e-06,
+    "analytic_scaled_gradient": 6.694895481056813e-07,
+    "predeclared_gate": 1e-07,
+    "gradient_l2": 5.161374715762317e-06,
+    "strong_convexity_objective_gap_bound_float64": 1.3319894478255266e-11,
+    "bound_theorem": "For this unconstrained lambda-strongly-convex regularized softmax objective, F(W)-F* <= ||gradient F(W)||_F^2/(2 lambda). Float64 diagnostic; it does not change the failed predeclared gate."
+  },
+  "projection": {
+    "changed_rows": 121,
+    "projection_kkt_max_abs": {
+      "primal": 0.0,
+      "stationarity": 2.220446049250313e-15,
+      "complementarity": 0.0,
+      "row_sum_change": 2.220446049250313e-15
+    }
+  },
+  "geometry": {
+    "feature_gram_eigenvalues": [
+      0.040969350816839015,
+      0.08659630185360605,
+      0.3949846925607517,
+      0.7772895043242786,
+      5.114084843561406,
+      9.553718407713752,
+      32.090193002268464,
+      149.00699571540534,
+      312.96151672140473
+    ],
+    "prior_direction_retention_lambda1": [
+      0.9606430767777258,
+      0.9203049911858867,
+      0.7168537442259066,
+      0.5626545352160833,
+      0.16355677514895392,
+      0.09475333350462489,
+      0.03022043419122536,
+      0.00666635576048206,
+      0.0031851037364154246
+    ],
+    "prior_direction_retention_lambda256": [
+      0.9998399890809634,
+      0.9996618475816222,
+      0.9984594679453876,
+      0.9969729040063288,
+      0.9804143662084512,
+      0.964023405640867,
+      0.8886106025760628,
+      0.6320878471439758,
+      0.44994255758312013
+    ],
+    "projected_target_max_abs": 11.546108687746761,
+    "projected_target_entries_abs_above8": 94,
+    "residual_target_max_abs": 4.443275818432962,
+    "residual_target_entries_abs_above8": 0,
+    "scope": "Target-range diagnostic only; output logits are not assumed to have the native target-input bound."
+  },
+  "descriptive_duplicates": {
+    "official_test_coordinate_rows_matching_any_official_train_row": 0,
+    "official_test_within_test_duplicate_coordinate_rows": 0,
+    "scope": "Postconfirmation descriptive check of retained public files; no row is removed and no candidate or score is changed."
+  },
+  "worker_certificate_wall_seconds": 0.09343172499211505,
+  "artifacts": {
+    "QP_CERTIFICATE.npz": "85b8697d4f16ecb65a57ec5118606e169f0349d6630b4d206b237a90e818cf99",
+    "CE_GRADIENT_CERTIFICATE.npz": "bbd1384420f47901d646e630db57dd718d8010248f1cebe93e6c9dfdb507ec0d"
+  }
+}

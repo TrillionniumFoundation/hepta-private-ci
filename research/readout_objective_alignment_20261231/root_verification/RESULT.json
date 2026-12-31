@@ -1,0 +1,77 @@
+{
+  "schema": "independent-fixed-readout-recalculation-v1",
+  "scope": "Recalculation of sealed weights and existing features only; not a second confirmation cohort.",
+  "primary": "margin_projected_protected",
+  "source_inputs_unchanged": true,
+  "input_hashes": {
+    "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/PROTOCOL.json": "3dbf84851d8437f6a6cdcfbd39bbd55c2ad0824154e4f240c761b7fed777a4f8",
+    "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/confirmation_001/RESULT.json": "0f85bc74698fe70d21f1f927eb526a92496466ce47fbcdae863f2de2882f695c",
+    "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/confirmation_001/initializer.f64le": "a009c7ad20d62c2f179f429fa87ac59add1a40bd5bfb8432aa4a48a2d186e0e9",
+    "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/confirmation_001/fit.csv": "5324f573875483c4e0c9d84e015e7def822230a4f10ef426803be68f1089b7f0",
+    "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/confirmation_001/development.csv": "c55e2b5c3e4c0386c13859fc33f1329680b0c8cbf60298b6fb3922270fafc74b",
+    "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/confirmation_001/official_test.csv": "71f747fe7fe9a10088a7752f80137756a03b47d23cb0917cd40099b6bcf5c8d3",
+    "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_001/prior/WEIGHTS.npz": "99d0cada5f2441757d0011dcfe9d87149e83bef88b84e0d019a1f637c8001bb3",
+    "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_001/margin_projected_protected/WEIGHTS.npz": "a7075dbedf78b7243ad8e99a68adb83253e2fb592ebca1606f8156e7ffe8e7fc",
+    "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_001/softmax_ce/WEIGHTS.npz": "fb49ecdf98b6c306fbe12651bfe3ca4c7d24ff2084e9a7bd1f001e5f808309e3",
+    "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/run_001/margin_projected_protected/CANDIDATE.f64le": "6a7e4caa00bb7445f42b061ad976107f414d2271a1c8f0ee455de2c41fe28d96",
+    "/home/qian-qi/work/hepta-readout-objective-ed6d/repo/research/readout_objective_alignment_20261231/confirmation_001/official_test_predictions.csv": "37c24fbc85365b797733cde76186503a509cc6039a160b8586021525f80f69ff"
+  },
+  "projection_and_protection": {
+    "primal_max_violation": 6.23945339839338e-14,
+    "dual_minimum": 0.0,
+    "stationarity_infinity": 6.558370662657076e-07,
+    "stationarity_scale": 3.552890268328727,
+    "stationarity_scaled": 1.84592547682091e-07,
+    "complementarity_infinity": 2.2168090969716498e-13,
+    "minimum_actual_protected_margin": 0.058211384796861054,
+    "all_protected_argmax_retained": true,
+    "protected_feature_rank": 9,
+    "protected_rows": 92,
+    "constraints": 828,
+    "active_for_dual_verification": 2
+  },
+  "primary_objective": 98.01138419894724,
+  "primary_edit_frobenius": 1.5933012211603619,
+  "independent_dual_scope": "NNLS reconstructs nonnegative multipliers for the fixed primal only; not original SLSQP multipliers and no candidate optimization.",
+  "paired_recalculation": {
+    "development": {
+      "native_prior_logit_error": 3.552713678800501e-15,
+      "prior": {
+        "correct": 1135,
+        "mean_ce": 0.8831609065662779,
+        "prior_wrong_candidate_right": 0,
+        "prior_right_candidate_wrong": 0
+      },
+      "margin_projected_protected": {
+        "correct": 1135,
+        "mean_ce": 0.8855709168565107,
+        "prior_wrong_candidate_right": 10,
+        "prior_right_candidate_wrong": 10
+      }
+    },
+    "official_test": {
+      "native_prior_logit_error": 3.552713678800501e-15,
+      "prior": {
+        "correct": 2520,
+        "mean_ce": 0.9726134550507828,
+        "prior_wrong_candidate_right": 0,
+        "prior_right_candidate_wrong": 0
+      },
+      "margin_projected_protected": {
+        "correct": 2524,
+        "mean_ce": 0.9701222861687626,
+        "prior_wrong_candidate_right": 25,
+        "prior_right_candidate_wrong": 21
+      }
+    }
+  },
+  "ce_diagnostic": {
+    "gradient_l2": 5.161374715762317e-06,
+    "lambda_one_strong_convexity_gap_bound_from_numeric_gradient": 1.3319894478255266e-11,
+    "original_numerical_eligibility_changed": false,
+    "scope": "Posthoc numeric objective diagnostic; not an exact interval proof and not a new acceptance gate."
+  },
+  "candidate_fit_calls": 0,
+  "new_body_forward_calls": 0,
+  "wall_seconds": 0.06100629598950036
+}
