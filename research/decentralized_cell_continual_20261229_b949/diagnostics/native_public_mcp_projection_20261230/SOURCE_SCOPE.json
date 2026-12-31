@@ -1,0 +1,186 @@
+{
+  "schema": "hepta.native-public-mcp-projection.source-scope.v1",
+  "state": "UNPUBLISHED_SOURCE_ONLY",
+  "base_commit": "a9d1cc37978fd6b38c943aa351f830ae3586c2b8",
+  "planned_branch": "fix/native-public-mcp-projection-20261230-b949",
+  "publication_owner": "root; no new API write by this agent",
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_mcp_projection.rs",
+      "base_blob": null,
+      "sha256": "bb5b532a41c7435c023ff1c28f11f9595ff88d05b41bd5c755bd666a6032b682",
+      "bytes": 10616
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_mcp_projection_wire.rs",
+      "base_blob": null,
+      "sha256": "4d9afde3f5bd507ec9c4acb9a2b2343cd39d01c9b42a65f96364ec3140029b4d",
+      "bytes": 5623
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "base_blob": "ff6884e753b751aedf8ba2d689cf0d3fe4c30eaa",
+      "sha256": "1ceaa66091c030f9878ae240b3ed94d9d4ec9ce034ee25eedaf1d1437caf9ca0",
+      "bytes": 69110
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "base_blob": "a09659a2811107415306935ea6bb054d839289a2",
+      "sha256": "90cd1965d24e7e96df0664771b10022c85834d8d293bdd8ff31299b2dc742e02",
+      "bytes": 14510
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_replay.rs",
+      "base_blob": "ab7fe3085da3bb1ebccf02ff6d891a940b097e5f",
+      "sha256": "7022069d615263fb33d8b892fe1708b8f398d2b34ae2d41fc24359526629fbd2",
+      "bytes": 13645
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs",
+      "base_blob": "64f1b8f71cfde816360f57077425281cd83ef297",
+      "sha256": "0110cd860e232e92014fc8cacd2aef63e453d2d24d76684157c30a851c561047",
+      "bytes": 5277
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_mcp_projection_tests.rs",
+      "base_blob": null,
+      "sha256": "1c52e0c166c21153cc91e81591804337b17300b2c9acc4f829b2ca7c48972e49",
+      "bytes": 9233
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_turn_replay_document_support.rs",
+      "base_blob": "c946ca73660fd7bd93be6d6a22dd8d51b4496a92",
+      "sha256": "b794f4494f129cffa7afb83c01d55ce77ef543cd963e39c44f41dd373ebd3c66",
+      "bytes": 3456
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "base_blob": "a2af4607e95de3b1e4b43001b5830d5168ad154d",
+      "sha256": "b780d809413c6ec98e629f54cc9b2027fd7fa0e0b078d61389eb9293479f841a",
+      "bytes": 19026
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_public_mcp_fixture.rs",
+      "base_blob": null,
+      "sha256": "e1e899516205c67f19e8fc710e9bca1395a2d6d588f7f40171143fa276152665",
+      "bytes": 4786
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_public_mcp_projection.rs",
+      "base_blob": null,
+      "sha256": "f935ab58710c3eff8b302facc124a070ae90d696ef189de77b8478c5184f334a",
+      "bytes": 9742
+    }
+  ],
+  "source_api_pins": [
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/lib.rs",
+      "blob": "30c74cd64174248c651d6497126c5354bcfac201"
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/mcp.rs",
+      "blob": "adfd8509a392cd31be665c374c331e27ec11c528"
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/thread_data.rs",
+      "blob": "d538c8b7e13ae25e926bd81826459d6cbe8a4311"
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/turn.rs",
+      "blob": "75bdcb47e305b1b0fb1f192d537bed94042b9564"
+    },
+    {
+      "path": "codex-rs/app-server/src/bespoke_event_handling.rs",
+      "blob": "e15d859cce6288c5c27986d65e37bf20364b299c"
+    }
+  ],
+  "exclusions": [
+    "No caller-authored trace capability",
+    "No new tool-use, training, inference, adoption or reward permission",
+    "No raw MCP wire fidelity",
+    "No recursive redaction or universal secret detection",
+    "No private reasoning notification collection",
+    "No change to legacy terminal bytes",
+    "No automatic projection-to-Cell feature training",
+    "No cold reconstruction of opaque observations",
+    "No Chain source or publication channel changes"
+  ],
+  "field_projection": {
+    "typed_result_fields_omitted": [
+      "_meta"
+    ],
+    "content_object_root_fields_omitted": [
+      "_meta"
+    ],
+    "item_fields_omitted": [
+      "appContext",
+      "mcpAppResourceUri",
+      "pluginId",
+      "readOnlyHint"
+    ],
+    "selected_notifications": [
+      "item/started: McpToolCall",
+      "item/completed: McpToolCall",
+      "item/mcpToolCall/progress"
+    ],
+    "error_fields_retained": [
+      "message"
+    ],
+    "business_json": "Arguments and structuredContent preserve nested application fields. Content-object nested values are not recursively filtered.",
+    "legacy_terminal": "Original typed TurnCompleted remains in the original Memory document. Current normal emit is last AgentMessage Summary or empty NotLoaded; protocol permits Full. No claim of observed terminal leak or full-document redaction."
+  },
+  "limits": {
+    "events_max": 256,
+    "calls_max": 64,
+    "projection_bytes_max": 65536,
+    "projection_bytes_min_config": 256,
+    "owner_records_max": 256,
+    "owner_retained_bytes_max": 16777216,
+    "individual_observation_bytes_max": 2097152,
+    "memory_document_bytes_max": 65536,
+    "bound_scope": "Per active projection and original retained owner. Transport Value storage, concurrent owners, caller Arc clones, allocator overhead and total RSS are not covered."
+  },
+  "written_tests": {
+    "worker_package": "codex-hepta-infer-worker-host",
+    "worker_lib_filter": "native_app_server::tests::capture_tests::mcp_projection_tests::",
+    "worker_tests": 4,
+    "agentd_package": "codex-hepta-agentd",
+    "agentd_target": "native_public_mcp_projection",
+    "agentd_test": "actual_native_mcp_public_projection_replays_exact_observations_and_refuses_cancelled_use",
+    "agentd_tests": 1,
+    "executed": 0
+  },
+  "actual_local_checks": {
+    "source_bytes_exact": "11/11",
+    "old_git_blobs_verified": "6/6",
+    "cached_api_git_blobs_verified": "5/5",
+    "whitespace_check_exit": 1,
+    "whitespace_check_stdout": "",
+    "whitespace_interpretation": "git diff --no-index reports differing trees; no whitespace diagnostic. Not Rust syntax/build verification.",
+    "rust_ast": 0,
+    "rust_builds": 0,
+    "rust_tests": 0,
+    "mcp_calls": 0,
+    "ci_dispatches": 0
+  },
+  "publication": {
+    "phase1_files": [
+      "codex-rs/hepta-infer-worker-host/src/native_mcp_projection.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_mcp_projection_wire.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_turn_replay.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs"
+    ],
+    "phase2_files": [
+      "codex-rs/hepta-infer-worker-host/src/native_mcp_projection_tests.rs",
+      "codex-rs/hepta-agentd/tests/support/native_turn_replay_document_support.rs",
+      "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "codex-rs/hepta-agentd/tests/support/native_public_mcp_fixture.rs",
+      "codex-rs/hepta-agentd/tests/native_public_mcp_projection.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs"
+    ],
+    "status": "NOT_PUBLISHED",
+    "git_rules": "Root controls next integration and qualification. No forced ref update or alternate-account rate-limit bypass."
+  }
+}

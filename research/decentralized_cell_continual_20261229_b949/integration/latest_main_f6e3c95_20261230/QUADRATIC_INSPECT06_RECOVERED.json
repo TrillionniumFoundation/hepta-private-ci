@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.quadratic.original-inspect-recovery.v1",
+  "inspect_job": {
+    "id": "1a2c99d9025-13a23-4",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 16090,
+    "stderr_bytes": 0
+  },
+  "request_id": "b949-quadratic-frozen-four-seed-20261230-v1",
+  "adapter_job_id": "15979aa5-556b-4033-a85b-b172a0586c0e",
+  "provider_request_id": "hc-0f8e8faa240c8324c280b7d11f4694b294752274",
+  "state": "RECONCILIATION_REQUIRED",
+  "updated_at": "2026-12-31T01:01:25.318551+00:00",
+  "effects": {
+    "allocate": {
+      "at": "2026-12-30T17:43:09.895246+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-30T17:43:22.754999+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2026-12-30T17:43:36.348197+00:00",
+      "status": "unknown"
+    },
+    "submit_local": {
+      "at": "2026-12-30T17:43:35.365332+00:00",
+      "status": "confirmed"
+    }
+  },
+  "observation": {
+    "state": "unknown",
+    "submit_attempts": 1,
+    "error_code": "ConnectionError",
+    "code_sha256": "9249d347012d2a13a6cea0a94344ed1ecdc1836331ef8c11da87d27ca63cf88a",
+    "payload_sha256": "5393c688e835d731be2c72d06901ad87bed15b1387be15f1d3135f57bab8f4ad",
+    "updated_at": 1798678885.1120052,
+    "cloud_execution_stopped": false
+  },
+  "artifact_manifest": {},
+  "scientific_metrics": null,
+  "interpretation": "The original inspection command completed. Original provider execution is still unknown and requires reconciliation; no new scientific submission or duplicate run occurred. A false stopped flag is not evidence of continued execution."
+}

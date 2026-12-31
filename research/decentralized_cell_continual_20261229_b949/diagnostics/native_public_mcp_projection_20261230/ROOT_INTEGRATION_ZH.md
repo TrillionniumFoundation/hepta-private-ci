@@ -1,0 +1,7 @@
+# 根集成记录
+
+11件MCP源分25ef11d65bc55aaac000be0b1d85d46fea7efa73、044a22d9d8e199b38ba525659eea3cb388ab48bd两次提交：451、476 changed lines；6+6全文回读一致。六个旧基底与71231af当前根逐件blob相同，其余源保留。
+
+根审阅projection/wire、旧源接线差量、真实MCP integration和HTTP fixture；独立协作者另核11源、6基底与5个原API身份。结果和content-block根_meta按明确字段投影；业务JSON、公开字符串和既有terminal不作递归脱敏承诺。当前正常terminal emit为最后AgentMessage摘要或空items，没有观察到terminal泄露。原Source/Memory save、grant、read及revalidate保留。
+
+4个worker控制及1个真实MCP integration尚未执行，3ace的1070通过不覆盖本批。模型SSE与非秘密整数服务器为fixture，物理路径使用原manager/HTTP及真实Memory授权。中间事件到训练行的语义适配继续实施。LOCAL_FREEZE与SOURCE_SCOPE保留发布前原状态；当前发布事实由本记录及上述提交说明。

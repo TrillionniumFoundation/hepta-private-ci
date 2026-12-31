@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.native-public-mcp-projection.next-qualification-delta.v1",
+  "status": "PLAN_NOT_EXECUTED",
+  "baseline_source": "3ace02f432189cd09e35619469708c59909ab342",
+  "baseline_preserved": true,
+  "source_owner": "root creates one new combined fixed source; provider runs its original queue",
+  "stage7": {
+    "existing_command": "just test --locked -p codex-hepta-infer-worker-host --lib native_app_server::tests::capture_tests --test-threads=1",
+    "change_to_arguments": "none; four new tests are nested below the existing capture_tests filter",
+    "existing_actual_tests": 2,
+    "added_tests": 4,
+    "minimum_tests": 6
+  },
+  "stage6": {
+    "argument_to_append": [
+      "--test",
+      "native_public_mcp_projection"
+    ],
+    "existing_actual_tests": 15,
+    "added_tests": 1,
+    "minimum_tests": 16,
+    "condition": "If another independent branch adds tests, root must add its exact functions separately."
+  },
+  "new_tests": [
+    "native_app_server::tests::capture_tests::mcp_projection_tests::public_mcp_projection_preserves_interleaving_without_protocol_metadata_or_authority",
+    "native_app_server::tests::capture_tests::mcp_projection_tests::public_mcp_projection_refuses_duplicate_reordered_changed_and_missing_call_lifecycles",
+    "native_app_server::tests::capture_tests::mcp_projection_tests::public_mcp_projection_checks_real_transport_binding_and_all_capacity_axes",
+    "native_app_server::tests::capture_tests::mcp_projection_tests::actual_capture_owner_refuses_partial_projection_and_cancelled_turn_without_changing_legacy",
+    "native_public_mcp_projection::actual_native_mcp_public_projection_replays_exact_observations_and_refuses_cancelled_use"
+  ],
+  "rules": [
+    "Do not change or repeat the existing 3ace run",
+    "No new dependencies or environment/CLI build changes",
+    "Follow existing just test then fix/fmt",
+    "Preserve exact source/run/log/test-count evidence, including failures",
+    "Do not count internal branches of one integration function as separate tests"
+  ],
+  "provider_review": "Based on provider_integration cached actual 3ace driver; no new Git API read or CI execution."
+}
