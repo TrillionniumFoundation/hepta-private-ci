@@ -1,0 +1,233 @@
+{
+  "schema": "hepta.native-selected-q24-encoder.source-scope.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "branch": "feature/native-selected-q24-encoder-20261230-b949",
+  "base_commit": "4010cf9be3ca9060a0268ddd274a6410c45d4b37",
+  "source_commit": "7b768b4a8365e027998196fd8a45b06f5b493639",
+  "source_tree": "1e932e6072ccb7423061c23303d02017bcd0f191",
+  "status": "SOURCE_FROZEN_NATIVE_QUALIFICATION_PENDING",
+  "readback": {
+    "compared_files": 24,
+    "matching_files": 24,
+    "method": "Fixed-commit GitHub full file text equality and Git blob pins",
+    "runtime_test": false
+  },
+  "new_dependencies": [],
+  "cargo_lock_changed": false,
+  "module_bazel_lock_changed": false,
+  "build_metadata_change": "Worker BUILD.bazel: six include_bytes source inputs",
+  "supported_physical_host": "Linux actual /proc/self/exe; other hosts reject",
+  "new_test_target": "native_q24_encoder",
+  "planned_top_level_tests": {
+    "linux_owner": 10,
+    "linux_actual_native_composite": 1,
+    "macos_owner": 10,
+    "macos_unsupported_physical_profile": 1,
+    "windows": "cfg(unix) target: physical support not claimed"
+  },
+  "native_execution": {
+    "started": false,
+    "passed": false,
+    "counts_are_source_inventory_not_execution_results": true
+  },
+  "minimum_command": "just test --locked -p codex-hepta-agentd --test native_q24_encoder --test-threads=1",
+  "queue": "root/provider owned; no second Rust/CI/runtime queue started",
+  "profile": {
+    "base_input_max": 1024,
+    "base_output_max": 64,
+    "adapter_input_max": 64,
+    "adapter_output_max": 64,
+    "parameter_abs_max_q24": 134217728,
+    "parameter_payload_max_bytes": 1048576,
+    "padding": "Declared right zero padding; original complete bytes and length bound; oversized request rejects",
+    "identity": "Original Native request ID/input digest; actual current head generation; no retag or saved hidden"
+  },
+  "gates": [
+    "opaque Native source and original durable record",
+    "Memory Replay purpose/consumer/workspace/parameter scope/current policy/revision/content",
+    "actual ArtifactSelection/full V2/current bundle/head",
+    "fresh retained views and both selectors after source waits",
+    "independent signed FinalUse and original replay fence",
+    "actual dispatch/completion metrics WAL",
+    "source/current owner revalidation after physical work and after WAL"
+  ],
+  "limits": [
+    "No production trained/pretrained parameter artifact or external issuer configuration supplied",
+    "No independent model-quality/usefulness/adoption result",
+    "No full intermediate MCP trace",
+    "No global cross-owner lock or hard synchronous-I/O preemption",
+    "Immutable loaded payload does not silently change after disk overwrite; cold load rejects replacement",
+    "Completion-then-revoke controls do not force every WAL-to-return interleaving",
+    "Original four-seed cloud request not resubmitted"
+  ],
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git_blob_sha": "8fdea700c4d6213d69679109c5754812f2f3e379",
+      "status": "modified",
+      "lines": 363,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_q24_encoder.rs",
+      "git_blob_sha": "a25c324d2c50bb4db7aed53df4e15ef12a5d3e6a",
+      "status": "added",
+      "lines": 61,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_q24_encoder_binding.rs",
+      "git_blob_sha": "ad2b837d6b128fb038e47c36dbdceb91c9830e93",
+      "status": "added",
+      "lines": 102,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_q24_encoder_owner.rs",
+      "git_blob_sha": "d11a57dda948dd1ba43e6136143407c3e9685bf3",
+      "status": "added",
+      "lines": 210,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_q24_encoder_parameters.rs",
+      "git_blob_sha": "ad7a3dbb50d2944803ba9124e45ec75fdfcbe903",
+      "status": "added",
+      "lines": 127,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_q24_encoder.rs",
+      "git_blob_sha": "5430521b6f65812930ac0446c567517fba04f608",
+      "status": "added",
+      "lines": 62,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_q24_encoder/owner_tests.rs",
+      "git_blob_sha": "92d16dda92cb848e7939c2f666ebf04b1e7d47aa",
+      "status": "added",
+      "lines": 220,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_q24_encoder/physical_tests.rs",
+      "git_blob_sha": "ed503156b419505fbeb0a0edf37c4c93478ac5e7",
+      "status": "added",
+      "lines": 117,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_q24_artifact_fixture.rs",
+      "git_blob_sha": "282073569bf0f183a47116c0e2ec15de54e000e0",
+      "status": "added",
+      "lines": 140,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_q24_final_use_fixture.rs",
+      "git_blob_sha": "a1ca02e8936278debfd5e192eba6469156b8ee31",
+      "status": "added",
+      "lines": 83,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_q24_live_fixture.rs",
+      "git_blob_sha": "d0cd4cbf0dd633d91c1dacc2aad4cafecd631f7c",
+      "status": "added",
+      "lines": 89,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_q24_physical_checks.rs",
+      "git_blob_sha": "ef62d283cadbf8d470eeac3d4dd5519cced2067f",
+      "status": "added",
+      "lines": 173,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_q24_publication_fixture.rs",
+      "git_blob_sha": "f8a0e76cb525840f4abc00befb7f23a4dba2725a",
+      "status": "added",
+      "lines": 171,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_q24_source_changes.rs",
+      "git_blob_sha": "aae7c0ac615fb64bc8b3b8db08df86224814cd33",
+      "status": "added",
+      "lines": 63,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+      "git_blob_sha": "e52509e143f647ebdf4c4278f94e300815d47a4b",
+      "status": "modified",
+      "lines": 26,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "git_blob_sha": "ff6884e753b751aedf8ba2d689cf0d3fe4c30eaa",
+      "status": "modified",
+      "lines": 1615,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_observation.rs",
+      "git_blob_sha": "2a4cc08c8f5635b678f207db00873ae8ca895d32",
+      "status": "modified",
+      "lines": 266,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_q24_encoder.rs",
+      "git_blob_sha": "48020a23c615640986cdd3db1de653f50f4ff699",
+      "status": "added",
+      "lines": 132,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_q24_encoder_backend.rs",
+      "git_blob_sha": "5c8c20f654548883f479dd715272b9144f358782",
+      "status": "added",
+      "lines": 85,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_q24_encoder_error.rs",
+      "git_blob_sha": "653c041d5e020f84f7ab6a5906d254e15df03143",
+      "status": "added",
+      "lines": 65,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_q24_encoder_kernel.rs",
+      "git_blob_sha": "3d047bb32d959cd9fc8cad89a0259fabf1292c2b",
+      "status": "added",
+      "lines": 79,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_q24_encoder_plan.rs",
+      "git_blob_sha": "85c56f68e8773127a86e6ad0dd4dd8ddb2e8bae2",
+      "status": "added",
+      "lines": 127,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_q24_encoder_runtime.rs",
+      "git_blob_sha": "b7cbc3be1f345d17be01541907ce6eaaca057f63",
+      "status": "added",
+      "lines": 41,
+      "content_matches_working_source": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_q24_encoder_source.rs",
+      "git_blob_sha": "59384caaa8bf67abe20f6f63959b49ceca37cf6b",
+      "status": "added",
+      "lines": 42,
+      "content_matches_working_source": true
+    }
+  ]
+}
