@@ -19,7 +19,6 @@ jobs:
     env:
       SOURCE_SHA: "e6293311769f2de4bc5bda4310c06435ee628b82"
       SOURCE_TREE: "a65b4e3659969e5c23c57f526584ebb0b35daa41"
-      HIA_WM_OUTPUT: "${{ runner.temp }}/hia-worldmodel-owner-${{ github.run_id }}-${{ github.run_attempt }}"
       PYTHONDONTWRITEBYTECODE: "1"
       RUSTUP_TOOLCHAIN: "1.96.0"
       CARGO_BUILD_JOBS: "2"
@@ -36,6 +35,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export HIA_WM_OUTPUT="${RUNNER_TEMP}/hia-worldmodel-owner-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          printf 'HIA_WM_OUTPUT=%s\n' "$HIA_WM_OUTPUT" >> "$GITHUB_ENV"
           python3 - <<'PY'
           import json, os
           from pathlib import Path
