@@ -342,18 +342,19 @@ class Engine:
         key = (type(value).__name__, str(value))
         if key in self.cache:
             return self.cache[key]
-        self.b.unit("constant_conversion")
-        if isinstance(value, Fraction):
-            n, d = Decimal(value.numerator), Decimal(value.denominator)
-            lo, hi = self.down.divide(n, d), self.up.divide(n, d)
-        else:
-            lo = hi = Decimal(value)
-        ans = Interval(self, lo, hi)
-        # Fixed scalars and coefficients only; arbitrary computed endpoints
-        # are wrapped directly instead of filling this cache.
-        if len(self.cache) < 4096:
-            self.cache[key] = ans
-        return ans
+        def convert():
+            if isinstance(value, Fraction):
+                n, d = Decimal(value.numerator), Decimal(value.denominator)
+                lo, hi = self.down.divide(n, d), self.up.divide(n, d)
+            else:
+                lo = hi = Decimal(value)
+            ans = Interval(self, lo, hi)
+            # Fixed scalars and coefficients only; computed endpoints are
+            # wrapped directly instead of filling this cache.
+            if len(self.cache) < 4096:
+                self.cache[key] = ans
+            return ans
+        return self.b.named_operation("constant_conversion", convert)
 
     def interval(self, low, high):
         a, b = self.i(low), self.i(high)
