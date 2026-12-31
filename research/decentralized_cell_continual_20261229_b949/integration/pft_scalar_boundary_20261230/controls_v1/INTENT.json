@@ -1,0 +1,138 @@
+{
+  "source_commit": "9c05c37663202dc693411978b51fa5c08a50afc3",
+  "frozen_intent_sha256": "1b3d20a61887421788f278ad613fd66d739f3a92f35b0a337f85858253140e38",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-c",
+    "import os,sys,unittest; os.environ[\"OPENBLAS_NUM_THREADS\"]=\"1\"; os.environ[\"OMP_NUM_THREADS\"]=\"1\"; os.environ[\"MKL_NUM_THREADS\"]=\"1\"; sys.path.insert(0,sys.argv[1]); suite=unittest.defaultTestLoader.loadTestsFromName(\"tools.parameter_field.test_scalar_inputs\"); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(0 if result.wasSuccessful() else 1)",
+    "/home/agent/hepta-continuation-20261230/provider/pft_scalar_boundaries/work"
+  ],
+  "cwd": "/home/agent/hepta-continuation-20261230/provider/pft_scalar_boundaries/work",
+  "timeout_seconds": 30,
+  "maximum_output_bytes": 262144,
+  "expected_test_functions": 8,
+  "source_before": [
+    {
+      "path": "tools/parameter_field/FEATURE_TRANSPORT.md",
+      "bytes": 5014,
+      "sha256": "af2ce246947a9f956bde8b9f79abdce2b9849a2e77083dc1b31e63e688089976",
+      "git_blob": "dc7f12196c3bc806cdd64b9298af3f0929d1cce4"
+    },
+    {
+      "path": "tools/parameter_field/MERGEABLE_READOUT.md",
+      "bytes": 4519,
+      "sha256": "08ad907de92ed35376b5217125c77b7eb2da5e8a44fb9407ff597deada8c2368",
+      "git_blob": "e53571600fd1b91f8a08c32c9659ec64c1cdfef0"
+    },
+    {
+      "path": "tools/parameter_field/__init__.py",
+      "bytes": 75,
+      "sha256": "17de8c2754cf73d1e980bbdd83742bda33da8b807e84e02f274a69c9053cb152",
+      "git_blob": "85134895af1b44940bb73a4d0bc25730a120db10"
+    },
+    {
+      "path": "tools/parameter_field/completion_readout.py",
+      "bytes": 8195,
+      "sha256": "31ff5e0a4cc02f3bd280d2cb0bfb4a344d0f635c04c4c069b85b3004d6e20862",
+      "git_blob": "366848b504c3fe3e674046089cd5aaaea44dcdbe"
+    },
+    {
+      "path": "tools/parameter_field/linear_feasibility.py",
+      "bytes": 4632,
+      "sha256": "8130ce5686efa0442a7172d28512a5b9e6adf5ffd04d8636025738281228089e",
+      "git_blob": "f67f3e1ca51a27271deab0a37b70aa4d04939681"
+    },
+    {
+      "path": "tools/parameter_field/margin_readout.py",
+      "bytes": 9513,
+      "sha256": "e0ec1903bdf0d0e86e7d3b46c6a371c4432a98cff5517be0d8038c76007458a9",
+      "git_blob": "bb1ca7a361d06c66534f8eb020ad2dc2394f922f"
+    },
+    {
+      "path": "tools/parameter_field/mergeable_readout.py",
+      "bytes": 7725,
+      "sha256": "20e0ef6d08630a6f98b2d1d3c4e12dfbf40b9a9f8e1a9c39882b1ccd4e4ac1b8",
+      "git_blob": "e4f2da8f26b39720f03dbdc6aaed01f509803615"
+    },
+    {
+      "path": "tools/parameter_field/metric_margin_readout.py",
+      "bytes": 15273,
+      "sha256": "f5163b02e8f935fdcca85b3753f8ad450b12c3a1b559b1be52017477ad3a9510",
+      "git_blob": "076883502426eccba75dcf33d93db1c978f439d6"
+    },
+    {
+      "path": "tools/parameter_field/observable_readout.py",
+      "bytes": 6782,
+      "sha256": "095c212dfa7fc79ab90a044e6dda66296a1038a6da4d86ee21ef9014d622df54",
+      "git_blob": "bd3bdd677c7e5135f20a811935a1c40bf11b80f6"
+    },
+    {
+      "path": "tools/parameter_field/scalar_inputs.py",
+      "bytes": 1319,
+      "sha256": "b9c06b2fedbe3b186ba649e1b79757f3109a2a9ef6d9d006730a8711becd3be4",
+      "git_blob": "e7204353dfacb1ad9d806ba3f0f115b92883f8d9"
+    },
+    {
+      "path": "tools/parameter_field/summary_transport.py",
+      "bytes": 8496,
+      "sha256": "37695cf3ab346ce36c0de6654a5c4d34e4bf785eda630b9984486a95f43c2aff",
+      "git_blob": "e2867b023a945ab923178e61052e4f869e665803"
+    },
+    {
+      "path": "tools/parameter_field/test_completion_readout.py",
+      "bytes": 5742,
+      "sha256": "a86416106165f628d3e14c8e18a7c1c23e02425b0adc581403a2dbcb6064297b",
+      "git_blob": "ffe9bd08e05ff31de46b9c86da4f249735214b5d"
+    },
+    {
+      "path": "tools/parameter_field/test_linear_feasibility.py",
+      "bytes": 6144,
+      "sha256": "9f2a2c4cd01a96a7e293679bfc3f5a041fe05f61ba96591e560540518b671b9a",
+      "git_blob": "0d768d82386b26e3516e6ef9b2468544aa91d9cb"
+    },
+    {
+      "path": "tools/parameter_field/test_margin_readout.py",
+      "bytes": 8433,
+      "sha256": "5d853f3f44c749e14d32907558122a99dc182fb170b4d804b1eff5b3c2102942",
+      "git_blob": "7dd4b6500674dedbd2440b9eeff028dfed185449"
+    },
+    {
+      "path": "tools/parameter_field/test_mergeable_readout.py",
+      "bytes": 7520,
+      "sha256": "74998b58216b86d8e976ced83bef4ade8c6aa7f2bb6fa0b60aaf64f504a03224",
+      "git_blob": "33a4129a6395aedf73363db520f74ac79c1b6b9d"
+    },
+    {
+      "path": "tools/parameter_field/test_metric_margin_readout.py",
+      "bytes": 12977,
+      "sha256": "dc2b936a4f035c74a57542a2ac23990d5d8aa5e2550efb0e426be9c8c77a6264",
+      "git_blob": "4d3ffdb8989141db9730708946ef93da80af3f5e"
+    },
+    {
+      "path": "tools/parameter_field/test_observable_readout.py",
+      "bytes": 9336,
+      "sha256": "f6815872a0967545ffc2ebe5be2b27d66fd69ca5368d53184e8057e7bd3cc7ac",
+      "git_blob": "b0fbfc47d10f832a2a99f9e15d6f3b24a7ba2c2f"
+    },
+    {
+      "path": "tools/parameter_field/test_scalar_inputs.py",
+      "bytes": 11175,
+      "sha256": "229d609ab28978eb002c67c0943091dcaa5f46924a79d31810a0b6ab0c66927d",
+      "git_blob": "a714f889c05a3eb22669920543b2a949d7bcfba1"
+    },
+    {
+      "path": "tools/parameter_field/test_summary_transport.py",
+      "bytes": 9164,
+      "sha256": "3d5228c3fb219f745123d671daab5cea2e991f9433bb493985d6b105aee1e572",
+      "git_blob": "c1b2bb0b2313de63ea6b0b0aafbfd3756c93471d"
+    }
+  ],
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "python_version": "3.12.16",
+  "numpy_version": "2.3.5",
+  "model_forwards": 0,
+  "fits": 0,
+  "scientific_panels": 0
+}

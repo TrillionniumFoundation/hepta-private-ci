@@ -1,0 +1,27 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "McpServerError: Tunnel-client did not poll after this request was enqueued. Ensure tunnel-client is running and connected, then retry."
+    }
+  ],
+  "structuredContent": {
+    "error": "McpServerError: Tunnel-client did not poll after this request was enqueued. Ensure tunnel-client is running and connected, then retry.",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "type": "http_error",
+      "code": 404,
+      "message": "Tunnel-client did not poll after this request was enqueued. Ensure tunnel-client is running and connected, then retry.",
+      "payload": {
+        "error": {
+          "message": "Tunnel-client did not poll after this request was enqueued. Ensure tunnel-client is running and connected, then retry.",
+          "type": "invalid_request_error",
+          "param": null,
+          "code": "tunnel_client_not_connected"
+        }
+      },
+      "url": "https://tunnel-service.gateway.unified-0.internal.api.openai.org/v1/mcp/tunnel_6b166b7780ac819184255aac0bf47d5c"
+    }
+  },
+  "isError": true
+}
