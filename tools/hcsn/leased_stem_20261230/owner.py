@@ -83,7 +83,9 @@ class Owner:
             yield
             self.db.execute("COMMIT")
         except BaseException:
-            self.db.execute("ROLLBACK")
+            # SQLite can end the transaction itself after an error.
+            if self.db.in_transaction:
+                self.db.execute("ROLLBACK")
             raise
 
     def close(self):
