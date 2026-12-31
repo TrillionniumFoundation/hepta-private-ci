@@ -1,0 +1,128 @@
+{
+  "clock_caution": "Short CPU fields may be zero or quantized. This attribution only uses stored wall clocks.",
+  "counterfactual_scope": "Arithmetic conditional on holding the observed FFI durations unchanged; not a new speedup measurement.",
+  "ffi_scope": "ctypes call boundary plus the native body; no instruction-level split",
+  "host_scope": "Everything in path_wall except recorded FFI windows. No separate encode/decode/compose timers were captured.",
+  "median_caution": "Separate component medians need not add. Per-sample identities and aggregate shares do add.",
+  "new_Gram_evaluations": 0,
+  "new_native_invocations": 0,
+  "new_timing_samples": 0,
+  "posthoc_attribution_of_predeclared_samples": true,
+  "records": [
+    {
+      "aggregate_wall_ns": {
+        "ffi_wall_ns": 56721091,
+        "serialization_wall_ns": 806289,
+        "total_wall_ns": 70139016,
+        "unseparated_host_path_wall_ns": 12611636
+      },
+      "best_predeclared_python_baseline": "python_rowwise",
+      "best_python_total_median_ns": 1434626.5,
+      "median_wall_ns": {
+        "ffi_wall_ns": 14081871.5,
+        "serialization_wall_ns": 200650.5,
+        "total_wall_ns": 17539891.0,
+        "unseparated_host_path_wall_ns": 3078389.5
+      },
+      "observed_FFI_median_over_best_python_total": 9.815705690644917,
+      "optimistic_non_FFI_removal_ratio_of_aggregate": 1.2365597128588377,
+      "optimistic_non_FFI_removal_ratio_of_medians": 1.2455653355450658,
+      "parent": "configured_parent",
+      "samples": [
+        {
+          "ffi_wall_ns": 13652082,
+          "repetition": 0,
+          "serialization_wall_ns": 207328,
+          "total_wall_ns": 16811237,
+          "unseparated_host_path_wall_ns": 2951827
+        },
+        {
+          "ffi_wall_ns": 13645047,
+          "repetition": 1,
+          "serialization_wall_ns": 197660,
+          "total_wall_ns": 16863895,
+          "unseparated_host_path_wall_ns": 3021188
+        },
+        {
+          "ffi_wall_ns": 14912301,
+          "repetition": 2,
+          "serialization_wall_ns": 200105,
+          "total_wall_ns": 18247997,
+          "unseparated_host_path_wall_ns": 3135591
+        },
+        {
+          "ffi_wall_ns": 14511661,
+          "repetition": 3,
+          "serialization_wall_ns": 201196,
+          "total_wall_ns": 18215887,
+          "unseparated_host_path_wall_ns": 3503030
+        }
+      ],
+      "shares_from_aggregate": {
+        "ffi_wall_ns": 0.8086952773902617,
+        "serialization_wall_ns": 0.011495584711368063,
+        "unseparated_host_path_wall_ns": 0.17980913789837027
+      }
+    },
+    {
+      "aggregate_wall_ns": {
+        "ffi_wall_ns": 58479536,
+        "serialization_wall_ns": 906027,
+        "total_wall_ns": 73247397,
+        "unseparated_host_path_wall_ns": 13861834
+      },
+      "best_predeclared_python_baseline": "python_columnsum",
+      "best_python_total_median_ns": 1574428.0,
+      "median_wall_ns": {
+        "ffi_wall_ns": 14687120.5,
+        "serialization_wall_ns": 200009.5,
+        "total_wall_ns": 18047912.0,
+        "unseparated_host_path_wall_ns": 3334043.0
+      },
+      "observed_FFI_median_over_best_python_total": 9.328543763195269,
+      "optimistic_non_FFI_removal_ratio_of_aggregate": 1.2525304065340053,
+      "optimistic_non_FFI_removal_ratio_of_medians": 1.2288257592766396,
+      "parent": "latest_retained",
+      "samples": [
+        {
+          "ffi_wall_ns": 14809490,
+          "repetition": 0,
+          "serialization_wall_ns": 312145,
+          "total_wall_ns": 19290059,
+          "unseparated_host_path_wall_ns": 4168424
+        },
+        {
+          "ffi_wall_ns": 14858892,
+          "repetition": 1,
+          "serialization_wall_ns": 193863,
+          "total_wall_ns": 18078079,
+          "unseparated_host_path_wall_ns": 3025324
+        },
+        {
+          "ffi_wall_ns": 14246403,
+          "repetition": 2,
+          "serialization_wall_ns": 201216,
+          "total_wall_ns": 18017745,
+          "unseparated_host_path_wall_ns": 3570126
+        },
+        {
+          "ffi_wall_ns": 14564751,
+          "repetition": 3,
+          "serialization_wall_ns": 198803,
+          "total_wall_ns": 17861514,
+          "unseparated_host_path_wall_ns": 3097960
+        }
+      ],
+      "shares_from_aggregate": {
+        "ffi_wall_ns": 0.7983838115093701,
+        "serialization_wall_ns": 0.012369408840562621,
+        "unseparated_host_path_wall_ns": 0.18924677965006728
+      }
+    }
+  ],
+  "schema": "pft.hia-trigram-existing-wall-attribution.v1",
+  "source_pins": {
+    "NATIVE_CALL_WINDOWS.json": "dab25e66a7e99eaea850ecbe9f1b439407019c7b66abd0244b0aefc13d96729f",
+    "QUALIFICATION_AND_COST_RESULT.json": "5c853db5104f61231e68baaa9fc6a79436ced082eea66fc658d429ca1a133157"
+  }
+}

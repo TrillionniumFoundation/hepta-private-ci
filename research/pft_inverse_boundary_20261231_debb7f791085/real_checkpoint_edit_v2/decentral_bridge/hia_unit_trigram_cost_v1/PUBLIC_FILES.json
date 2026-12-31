@@ -1,6 +1,6 @@
 {
   "schema": "pft.hia-unit-trigram-cost-public-allowlist.v1",
-  "scope": "Frozen source, synthetic recipe, aggregate actual results, all recorded timing samples, independent byte peer. No private B values, native buffers, or account/process receipts.",
+  "scope": "Frozen source, synthetic recipe, aggregate actual results, all recorded timing samples, independent byte peer. No private B values, native buffers, or account/process receipts. Includes post-publication read-only attribution of existing wall-time fields.",
   "files": [
     {
       "name": "NATIVE_CALL_WINDOWS.json",
@@ -36,6 +36,21 @@
       "name": "THEORY_ZH.md",
       "bytes": 2465,
       "sha256": "463a2991e5f983ebb5773b548c0d68a070414ce755c6405708c0f99e32c0e9a9"
+    },
+    {
+      "name": "cost_attribution/COST_ATTRIBUTION_ZH.md",
+      "bytes": 3208,
+      "sha256": "bfa3da57291cfd1b746b5d84559ee8f2fbc6dd774b85f99084316915d959ed85"
+    },
+    {
+      "name": "cost_attribution/EXISTING_WINDOW_ATTRIBUTION.json",
+      "bytes": 4747,
+      "sha256": "f50658e2475f6046f9030da332a4c7b2d30817f43b20eead1d92fd8b7f866d7b"
+    },
+    {
+      "name": "cost_attribution/analyze_existing_cost.py",
+      "bytes": 4355,
+      "sha256": "c401d3908db98daea9ae8e77cd49e6a8f30f9b0908093c98f08f4f3430bc0fce"
     },
     {
       "name": "fixed_cases.py",
@@ -89,5 +104,6 @@
     "general_nonunit_Gram": false,
     "independent_peer_new_native_or_Gram": 0
   },
-  "statement": "Current bridge is slower than both predeclared bigint baselines. No high-efficiency or full-prior claim."
+  "statement": "Current bridge is slower than both predeclared bigint baselines. No high-efficiency or full-prior claim.",
+  "cost_attribution_new_timing_Gram_native_or_model": 0
 }
