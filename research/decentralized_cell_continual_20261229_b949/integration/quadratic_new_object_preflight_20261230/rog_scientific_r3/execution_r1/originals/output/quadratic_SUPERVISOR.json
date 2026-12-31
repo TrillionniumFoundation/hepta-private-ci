@@ -1,0 +1,86 @@
+{
+  "complete_four_seed_comparison": false,
+  "elapsed_seconds": 11.49180548300501,
+  "error": "diagnostic worker did not complete successfully within resource bounds",
+  "error_type": "RuntimeError",
+  "polling_seconds": 0.05,
+  "provider_limits_modified": false,
+  "rss_scope": "each scientific child, supervisor separately; no cgroup claim",
+  "runtime_dependencies_installed": false,
+  "schema": "hepta.quadratic-supervisor.v1",
+  "science_started": true,
+  "stages": [
+    {
+      "accepted": true,
+      "classification": "finite numerical/input/resource controls",
+      "command": [
+        "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2/venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_quadratic_readout",
+        "test_replay_identity",
+        "test_execution_contract"
+      ],
+      "deadline_seconds": 570.0,
+      "encoder_forward_calls": 0,
+      "end_elapsed_seconds": 1.0190431560040452,
+      "exit_code": 0,
+      "inherited_affinity": [
+        0,
+        1
+      ],
+      "inherited_nice": 15,
+      "label": "qualification",
+      "maximum_reaped_child_rss_bytes": 71090176,
+      "measured_children_system_seconds": 0.12758,
+      "measured_children_user_seconds": 0.89306,
+      "natural_text_quadratic_fits": 0,
+      "observed_child_peak_rss_bytes": 71090176,
+      "peak_working_file_bytes": 2050055,
+      "start_elapsed_seconds": 0.03691936700488441,
+      "status": "exited",
+      "supervisor_maximum_rss_bytes": 43950080,
+      "wall_seconds": 0.9821220749872737
+    },
+    {
+      "accepted": false,
+      "command": [
+        "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2/venv/bin/python",
+        "-B",
+        "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r3/output/quadratic_work/repo/research/decentralized_cell_continual_20261229_b949/diagnostics/quadratic_lift_protocol/run_diagnostic.py",
+        "--repo",
+        "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r3/output/quadratic_work/repo",
+        "--inputs",
+        "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r3/output/quadratic_work/inputs",
+        "--work",
+        "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r3/output",
+        "--output",
+        "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r3/output",
+        "--started-monotonic",
+        "186542.789552098"
+      ],
+      "deadline_seconds": 570.0,
+      "end_elapsed_seconds": 11.491284818999702,
+      "exit_code": 2,
+      "inherited_affinity": [
+        0,
+        1
+      ],
+      "inherited_nice": 15,
+      "label": "worker",
+      "maximum_reaped_child_rss_bytes": 367378432,
+      "measured_children_system_seconds": 0.707244,
+      "measured_children_user_seconds": 9.9696,
+      "observed_child_peak_rss_bytes": 367788032,
+      "peak_working_file_bytes": 2078789,
+      "start_elapsed_seconds": 1.0221286129963119,
+      "status": "exited",
+      "supervisor_maximum_rss_bytes": 43950080,
+      "wall_seconds": 10.469155685015721
+    }
+  ],
+  "status": "failed_not_complete",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r3/output/quadratic_work/repo/research/decentralized_cell_continual_20261229_b949/diagnostics/quadratic_lift_protocol/supervise_diagnostic.py\", line 137, in main\n    raise RuntimeError(\"diagnostic worker did not complete successfully within resource bounds\")\nRuntimeError: diagnostic worker did not complete successfully within resource bounds\n"
+}

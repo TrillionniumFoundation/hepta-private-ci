@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.partial-publication-control-result.v1",
+  "request_id": "b949-partial-publication-order-controls-20261230-v1",
+  "source_commit": "d5300ded4cfa170cef91254951b39e634cd4eb91",
+  "source_manifest_before": {
+    "bytes": 1766,
+    "sha256": "06382cc88b937da3a4105d2195008b8457da8fd2d7b3e48aa86dc95e5670e625"
+  },
+  "source_manifest_after": {
+    "bytes": 1766,
+    "sha256": "06382cc88b937da3a4105d2195008b8457da8fd2d7b3e48aa86dc95e5670e625"
+  },
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_partial_publication"
+  ],
+  "cwd": "/home/agent/hepta-partial-publication-order-20261230-b949",
+  "started_at_utc": "2026-12-31T05:26:21.981897+00:00",
+  "ended_at_utc": "2026-12-31T05:26:23.299972+00:00",
+  "duration_ns": 1318039545,
+  "subprocess_timeout_seconds": 20,
+  "timed_out": false,
+  "exit_code": 0,
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_before": {
+    "joint_edit_interference.py": {
+      "bytes": 6126,
+      "sha256": "0a20c9156ca1e9cd7453b9882defc3c09a0637b94f86b4e7ffc30acb69aae532"
+    },
+    "partial_publication.py": {
+      "bytes": 4903,
+      "sha256": "386de42cf4cdbcaad8812a0df0d2c3302b357bcbe21b79aba0485d44144c57b4"
+    },
+    "test_partial_publication.py": {
+      "bytes": 17631,
+      "sha256": "d94705332ebb894154447ef7246a92717950436edb84a9e2c5c87f5649d08b3c"
+    },
+    "run_controls_once.py": {
+      "bytes": 5519,
+      "sha256": "9cddf6fc169ceb2720f39f9c7a29828e3701f1655a561d75e7e98280774450d6"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 8443,
+      "sha256": "0f7e4441368471a5b9bb9a9fd1225d4540f5ee3dbeea3028665a0da3135f031d"
+    },
+    "EXECUTION_INTENT.json": {
+      "bytes": 3163,
+      "sha256": "c2c2ced9e399b1694590944f8ee5b86335f084da731af147b29590ed2f4956c6"
+    },
+    "INDEPENDENT_STATIC_REVIEW_ZH.md": {
+      "bytes": 2530,
+      "sha256": "65c054dcabfbe11b0cfc1106c4873ac6c88157d0822d2348cfec56831cbd84a3"
+    }
+  },
+  "source_after": {
+    "joint_edit_interference.py": {
+      "bytes": 6126,
+      "sha256": "0a20c9156ca1e9cd7453b9882defc3c09a0637b94f86b4e7ffc30acb69aae532"
+    },
+    "partial_publication.py": {
+      "bytes": 4903,
+      "sha256": "386de42cf4cdbcaad8812a0df0d2c3302b357bcbe21b79aba0485d44144c57b4"
+    },
+    "test_partial_publication.py": {
+      "bytes": 17631,
+      "sha256": "d94705332ebb894154447ef7246a92717950436edb84a9e2c5c87f5649d08b3c"
+    },
+    "run_controls_once.py": {
+      "bytes": 5519,
+      "sha256": "9cddf6fc169ceb2720f39f9c7a29828e3701f1655a561d75e7e98280774450d6"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 8443,
+      "sha256": "0f7e4441368471a5b9bb9a9fd1225d4540f5ee3dbeea3028665a0da3135f031d"
+    },
+    "EXECUTION_INTENT.json": {
+      "bytes": 3163,
+      "sha256": "c2c2ced9e399b1694590944f8ee5b86335f084da731af147b29590ed2f4956c6"
+    },
+    "INDEPENDENT_STATIC_REVIEW_ZH.md": {
+      "bytes": 2530,
+      "sha256": "65c054dcabfbe11b0cfc1106c4873ac6c88157d0822d2348cfec56831cbd84a3"
+    }
+  },
+  "source_unchanged": true,
+  "stdout": {
+    "bytes": 674,
+    "sha256": "d965bed8695cb166efb45a28f7c2eeb898154735333b3f8dac63fb3a764e061e"
+  },
+  "stderr": {
+    "bytes": 1429,
+    "sha256": "7645beea68f8a14e3e57b0376b70050ab7a64eaf923372b1eb212df33b0c80cc"
+  },
+  "actual_top_level_controls": 7,
+  "successful_control_names": [
+    "test_01_raw_weighted_loss_subsets_marginals_orders_and_prefixes",
+    "test_02_every_nonempty_subset_positive_does_not_ensure_monotonic_order",
+    "test_03_orthogonal_edits_pass_strict_order_and_full_cost_gate",
+    "test_04_cooperative_bundle_can_require_negative_first_step",
+    "test_05_word_envelope_detects_hidden_prefix_and_clipping_changes_result",
+    "test_06_shared_cost_and_nonadditive_actual_cost_are_separate",
+    "test_07_invalid_cost_words_duplicate_and_psd_contracts_refused"
+  ],
+  "actual_counts": {
+    "configurations": 27,
+    "subsets": 432,
+    "marginals": 864,
+    "orders": 648,
+    "nonempty_prefixes": 2592,
+    "raw_weighted_objectives": 1
+  },
+  "control_run_accepted": true,
+  "model_calls": 0,
+  "training_runs": 0,
+  "production_owner_writes": 0,
+  "hia_executions": 0,
+  "scope": "finite exact-rational mathematical controls; no empirical task-quality evidence"
+}

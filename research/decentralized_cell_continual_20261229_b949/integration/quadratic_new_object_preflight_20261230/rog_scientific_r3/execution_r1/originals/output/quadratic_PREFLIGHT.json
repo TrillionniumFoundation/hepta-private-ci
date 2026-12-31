@@ -1,0 +1,51 @@
+{
+  "all_four_passed_before_any_quadratic_fit": false,
+  "error_gate": {
+    "expected": "a2fdae3e1a334b5af99f29ce9da6c70e953a50f12adde34dcf5b423f5795b5cd",
+    "gate": "original train cache cache_sha256",
+    "observed": "5d97e29d1a974e0e9ac5284cd5b91c46070e25a6832f03e49dc897e52347faa3"
+  },
+  "quadratic_fit_attempts": 0,
+  "seeds": [
+    {
+      "phases": {
+        "checkpoint_load_seconds": 0.007273518014699221,
+        "window_validation_seconds": 0.0482837799936533
+      },
+      "seed": 2941,
+      "states": [
+        {
+          "all_grad_none": true,
+          "all_requires_grad_false": true,
+          "phase": "loaded",
+          "state_sha256": "c76ac6a55f54fae3793122f5b318ec8b5ac0f6eb8c0fa659916782a697e499b2"
+        },
+        {
+          "all_grad_none": true,
+          "all_requires_grad_false": true,
+          "phase": "train hidden",
+          "state_sha256": "c76ac6a55f54fae3793122f5b318ec8b5ac0f6eb8c0fa659916782a697e499b2"
+        }
+      ],
+      "status": "in_progress",
+      "train_cache": {
+        "cache_bytes": 6963200,
+        "cache_sha256": "5d97e29d1a974e0e9ac5284cd5b91c46070e25a6832f03e49dc897e52347faa3",
+        "feature_dtype": "float32",
+        "forward_calls": 100,
+        "model_forward_seconds": 1.21964009347721,
+        "reuse": "one actual hidden cache; no repeated encoder forward per lambda",
+        "target_bytes": 51200,
+        "wall_seconds": 1.5754742630233523
+      },
+      "windows": {
+        "all_original_corpus_offsets_match": true,
+        "exact_window_stream_sha256": "a93989c64e4f9ba6e122a6748496852f858936aabf433521a2ea78fb66af1024",
+        "resampled": false,
+        "rows": 800,
+        "target_exposures": 51200
+      }
+    }
+  ],
+  "status": "failed_or_incomplete"
+}
