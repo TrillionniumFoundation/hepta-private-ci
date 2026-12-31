@@ -2,7 +2,7 @@
 
 本组件根据明确的二元观察律和每次观察成本，直接构造有理动作权重，无梯度、无样本拟合、无GPU。它是HCSN干细胞的可解释任务控制部件，不是通用语义基础模型。
 
-## 参数到权重
+## 半先验接口：参数到权重
 
 准入已知固定准确率p∈(1/2,1)、正观察费用c，静态二元隐藏态、条件IID观察、半先验、正确奖励1/错误0、无折扣。正观察表示支持状态0。模型选择最优首达阈值m，保存从−m到m的格点及两个确定态，每个状态包含三个动作的精确Q权重、belief、后继、期望观察数与成功率。
 
@@ -53,4 +53,26 @@ forward读取已保存的权重行。加载器先对完整规范payload重新构
 
 旧九态HEAD、HIA停止核和普通Rust consumer均有自己的schema/执行资格，本组件不继承它们。它不自动覆盖任意先验、未知/时变准确率、相关传感器、折扣或多模态语义。改变p改变后验语义，改变c改变目标，均要求新完整身份与外层状态迁移合同。
 
-一般有理先验的有限轨道推广正在独立研究。解析控制、记忆与生命周期的组合需各自实际验证；这里不宣称生产采用、外部任务收益或全局RSI已完成。
+一般有理先验现在由下述独立CPU接口支持；原半先验类与旧原生profile的准入域保持各自合同。解析控制、记忆与生命周期的组合需各自实际验证。
+
+## 任意有理先验：已实现的独立接口
+
+```python
+from fractions import Fraction
+from tools.hcsn.binary_stopping_field_20261231.arbitrary_prior import (
+    ArbitraryPriorStoppingField, LoadedArbitraryPriorHead,
+)
+
+payload = ArbitraryPriorStoppingField(
+    Fraction(1, 3), Fraction(3, 4), Fraction(1, 64)
+).dumps()
+head = LoadedArbitraryPriorHead(payload)
+decision = head.forward(head.initial_state)
+# decision["value"] == Fraction(37, 42)
+```
+
+该接口在同一静态二元、条件IID、正确奖励1、正费用的模型中接受任意64位有理先验，包括0/1及可立即停止的外部初始状态。有限继续轨道用有理比较建立；从全停止扩张继续集合，最多N+1次策略求值。生成完整Q、children、V、T及成功率，不将上界冒充终端行的精确观察Q。位数、状态、定位、运算和文件预算不足即拒绝。
+
+首轮140保存模型、60个独立穷举条件/398策略及边界检查，共6,581项通过。另在固定p=3/4、c=1/64的7先验下，以相同目标比较三步和无界停止，1,408策略独立穷举、57项通过。新schema的CPU资格、原HIA资格和真实外部收益分别记录；生产采用仍未成立。
+
+见[实现、单调证明、实际结果和HIA接口](ARBITRARY_PRIOR_IMPLEMENTATION_ZH.md)、[机器资格摘要](arbitrary_prior_qualification/QUALIFICATION.json)、[完整原执行归档](arbitrary_prior_qualification/ARBITRARY_PRIOR_RAW.zip)。原理论的泛用指数计数界已补强为本停止问题的N+1界，未更改输入法则或原半先验结果。
