@@ -16,6 +16,8 @@ pub(super) fn assert_same(left: &NativeObservedTurnV1, right: &NativeObservedTur
     assert_eq!(left.request_payload(), right.request_payload());
     assert_eq!(left.terminal_payload(), right.terminal_payload());
     assert_eq!(left.output_payload(), right.output_payload());
+    assert_eq!(left.mcp_projection().map(|value| (value.digest(), value.payload())),
+        right.mcp_projection().map(|value| (value.digest(), value.payload())));
     assert_eq!(left.digest(), right.digest());
     assert_eq!(right.authority(), AuthorityPosture::DENY_ALL);
 }
@@ -27,7 +29,13 @@ pub(super) fn check_document(content: &str, observed: &NativeObservedTurnV1) -> 
     let bytes = |key: &str| serde_json::from_value::<Vec<u8>>(value[key].clone()).unwrap();
     let digest = |key: &str| Digest32::from_array(bytes(key).try_into().unwrap());
     let id = |key: &str| StableId::new(text(key)).unwrap();
-    assert_eq!(text("profile"), "hepta.native.observed-turn-memory.v1");
+    if let Some(projection) = observed.mcp_projection() {
+        assert_eq!(text("profile"), "hepta.native.observed-turn-memory.public-mcp.v2");
+        assert_eq!(bytes("mcp_projection_payload"), projection.payload());
+    } else {
+        assert_eq!(text("profile"), "hepta.native.observed-turn-memory.v1");
+        assert!(value.get("mcp_projection_payload").is_none());
+    }
     assert_eq!(text("owner"), observed.owner().as_str());
     assert_eq!(number("generation"), observed.generation());
     assert_eq!(digest("observation_digest"), observed.digest());

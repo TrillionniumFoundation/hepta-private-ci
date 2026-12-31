@@ -46,6 +46,15 @@ pub(super) struct DriverHost {
 
 impl DriverHost {
     pub async fn start(base_url: &str) -> TestResult<Self> {
+        Self::start_with_fixture_config(base_url, "").await
+    }
+
+    pub async fn start_with_mcp_fixture(base_url: &str, mcp_url: &str) -> TestResult<Self> {
+        let extra = format!("[mcp_servers.native_projection]\nurl = \"{mcp_url}/mcp\"\n");
+        Self::start_with_fixture_config(base_url, &extra).await
+    }
+
+    async fn start_with_fixture_config(base_url: &str, extra_config: &str) -> TestResult<Self> {
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
         let mut fixture = tempfile::Builder::new();
@@ -203,7 +212,7 @@ impl DriverHost {
         std::fs::write(
             identity.home_root.join("config.toml"),
             format!(
-                "model = \"mock-model\"\napproval_policy = \"never\"\nsandbox_mode = \"read-only\"\nmodel_provider = \"capture_fixture\"\n[model_providers.capture_fixture]\nname = \"Native capture qualification\"\nbase_url = \"{base_url}/v1\"\nwire_api = \"responses\"\nrequest_max_retries = 0\nstream_max_retries = 0\n"
+                "model = \"mock-model\"\napproval_policy = \"never\"\nsandbox_mode = \"read-only\"\nmodel_provider = \"capture_fixture\"\n[model_providers.capture_fixture]\nname = \"Native capture qualification\"\nbase_url = \"{base_url}/v1\"\nwire_api = \"responses\"\nrequest_max_retries = 0\nstream_max_retries = 0\n{extra_config}"
             ),
         )?;
         codex_utils_home_dir::set_process_codex_home_override(
