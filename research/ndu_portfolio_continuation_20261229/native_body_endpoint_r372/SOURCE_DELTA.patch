@@ -1,0 +1,21 @@
+--- before/source/body_run.py
++++ final/source/body_run.py
+@@ -53,8 +53,16 @@
+         label = 'BASE' if index == -1 else 'C' + str(index)
+         model = data['BASE_AFTER.hcsnq'] if index == -1 else models[index]
+         s['progress'] = {'stage': 'native', 'candidate': index, 'case_files': []}
+-        rc, capture_raw, receipt = capture_native(disk, binary, disk.path(label + '.hcsnq'),
+-                                                  disk.path('FIXED_INPUTS.bin'), label, counts)
++        attempts_before = counts['capture_spawn_attempts']
++        try:
++            rc, capture_raw, receipt = capture_native(disk, binary, disk.path(label + '.hcsnq'),
++                                                      disk.path('FIXED_INPUTS.bin'), label, counts)
++        except BaseException:
++            # A constructor attempt or returned child may have performed partial work.
++            # Preserve the original exception; no missing capture means zero work.
++            if counts['capture_spawn_attempts'] > attempts_before:
++                counts['failed_partial_native_work_unknown'] = True
++            raise
+         if rc != 0 or capture_raw is None:
+             counts['failed_partial_native_work_unknown'] = True
+             if index == -1:
