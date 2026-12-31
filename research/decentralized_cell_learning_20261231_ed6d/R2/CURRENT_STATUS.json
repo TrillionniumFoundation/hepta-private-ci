@@ -1,5 +1,5 @@
 {
-  "schema": "hepta.decentral-learning.current-status.v3",
+  "schema": "hepta.decentral-learning.current-status.v4",
   "report_state": "Research and engineering continuation, not full production closure",
   "source_inventory_hepta": "79313c58a6dddcc25b03d75fa4f9ce24b2ecb639",
   "source_inventory_chain_main": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
@@ -43,7 +43,11 @@
       "pr": 8913,
       "commit": "72eeecfc749ac1487dff26bcbc9858fb8d5199d5",
       "draft": true,
-      "new_native_executions": 0
+      "new_native_executions": 1,
+      "native_attempt_state": "cold_build_in_progress",
+      "native_completed": false,
+      "native_passed": null,
+      "native_job": "1a2cdc7d2aa-13a23-5991"
     },
     "historical_parameter_query": {
       "pr": 8914,
@@ -52,6 +56,17 @@
       "registry_separate_passed": 11,
       "parameter_adoption_exercised": false,
       "post_fmt_retest": false
+    },
+    "masked_native_kernel": {
+      "pr": 8915,
+      "commit": "a46a393ff990bb9210ed8160ad4ada7f4853e1d0",
+      "parent": "cab48b6ef1749ee593e1807c2b63ccbb4ba7ddc6",
+      "passed": 10,
+      "new_methods": 5,
+      "existing_methods": 5,
+      "unselected": 391,
+      "solver_or_owner_wiring": false,
+      "parameter_adoption": false
     }
   },
   "new_finite_math": {
@@ -78,7 +93,8 @@
     "same_owner_http_mcp": "V3 2 HTTP controls and 189 library methods passed/published; public ordinary V2 native qualification pending. Trace-to-consumed-input/cohort/outcome/owner adoption and benefit remain open.",
     "historical_parameter_query": "Published 2448f2b5 after actual 58/58 live owner methods and scoped fix/fmt; cgroup peak 4GiB, memory.max events 9289, OOM/kill0. Registry earlier11/11 separate. Successful parameter adoption unexercised.",
     "immutable_ci_event_identity": "a65 published with 83 local methods. Remote 9 check-runs remain queued at latest read; no overall required-CI pass.",
-    "HIA_tracking_native": "original request UNKNOWN; no new execution or activation"
+    "HIA_tracking_native": "original request UNKNOWN; no new execution or activation",
+    "request_input_observer": "6ad1 has a transport trait and setters; no concrete implementation/installer found in the fixed codex-rs Rust symbol search. No actual input-consumption owner is inferred."
   },
   "open": [
     "fresh required CI",
@@ -105,7 +121,7 @@
     "ci_final_local_controls": 83
   },
   "latest_complete_hepta_blob_bytes": 970633330,
-  "status_observation_cutoff_utc": "2026-12-31 20:16:46 UTC",
+  "status_observation_cutoff_utc": "2026-12-31 20:43:36 UTC",
   "operator_profile_comparison": {
     "paired_rows": 5249,
     "model_forwards": 10498,
@@ -125,10 +141,15 @@
     "source_commit": "3ede121713c007a568abca37075a4bc607cdb464",
     "published": false,
     "learning_functional_passed": 57,
-    "new_source_methods_passed": 31,
-    "new_source_method_with_resource_errors": 1,
-    "new_source_subcase_resource_errors": 2,
-    "remaining_44_source_controls_executed": false
+    "new_source_methods_passed": 32,
+    "new_source_method_with_resource_errors": 0,
+    "new_source_subcase_resource_errors": 0,
+    "remaining_44_source_controls_executed": true,
+    "historical_resource_error_methods": 1,
+    "historical_resource_error_subcases": 2,
+    "source_contract_controls_passed": 44,
+    "metadata_stage_exit_code": 2,
+    "metadata_stage_error": "project boundary failed: 29"
   },
   "masked_native_kernel": {
     "baseline": "cab48b6ef1749ee593e1807c2b63ccbb4ba7ddc6",
@@ -141,6 +162,22 @@
     "oom": 0,
     "scoped_fix_and_fmt_passed": true,
     "post_fmt_retest": false,
-    "publication_pending": true
+    "publication_pending": false,
+    "commit": "a46a393ff990bb9210ed8160ad4ada7f4853e1d0"
+  },
+  "circuit_communication": {
+    "passed": 15,
+    "profiles": 81,
+    "kkt_budget_cases": 1165,
+    "integer_rounding_budget_cases": 1165,
+    "unit_cost_greedy_budget_cases": 1165,
+    "finite_versioned_events": 60,
+    "asynchronous_control_events": 200,
+    "wall_seconds": 0.594166958,
+    "source_unchanged": true,
+    "model_forwards": 0,
+    "network_messages": 0,
+    "native_compilations": 0,
+    "actual_checkpoint_codec_executed": false
   }
 }
