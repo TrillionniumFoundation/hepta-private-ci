@@ -1,0 +1,163 @@
+{
+  "schema": "hepta.hcsn.gaussian-scalar-latency.v1",
+  "execution_id": "3cb9ab86-6159-4a32-84a5-ae91f471adad",
+  "observed_at_utc": "2026-12-31T05:39:02.309587+00:00",
+  "source_sha256": "2741e4e1b28b2d98d08249289c41c14cb10a7349c4fe67c1d6978bb41bcc25ae",
+  "service_source_sha256": "c1b8a95a982b94dbc84b979ee5afa9cfbcea1b1949e781a34aaeb4c2fdd0ea5c",
+  "modules": {
+    "cdf": {
+      "source_sha256": "fe13ba617eb7365098eaf72c86e576ba4e722aa36be6306d5af4a5e46097dcdf",
+      "native_sha256": "c722a5c5b658c8f9794b7e186c35cfd62a8545e4ec6961d2c114cb79952065df",
+      "core_sha256": "8155fa357d5d781a90543ec1d0b0840212c4f994644d0624205af5b083f56eeb",
+      "build_receipt_sha256": "11b07604592ac076014328eab6cb6b1b4cd5e85e0542a9c8531078ceb06a5d03",
+      "planned_cases": 59,
+      "planned_workload_complete": true,
+      "native_mismatches": 0,
+      "native_returns": 54,
+      "native_traps": 5
+    },
+    "derivative": {
+      "source_sha256": "2eda40c951e9bf1b1095660b5813eb3283a8bf547243aa8ff290b900b3036f61",
+      "native_sha256": "8a4a410acf7c97ca94832f787e6af523a2a78e21e240e154054085f0b0beb3ee",
+      "core_sha256": "eeeac78cc19aa79d5f8458bf09ed2b4321a935c32fc52aea87aeb4fb9c785927",
+      "build_receipt_sha256": "edf5732177fdb27e0963456055233043da1f6da64bb164d60187a7db6bb59b9c",
+      "planned_cases": 59,
+      "planned_workload_complete": true,
+      "native_mismatches": 0,
+      "native_returns": 54,
+      "native_traps": 5
+    }
+  },
+  "cases": {
+    "hia_cdf_public": {
+      "samples": 2048,
+      "repetitions": 9,
+      "raw_batch_ns": [
+        62510806,
+        45781844,
+        37569838,
+        48927931,
+        44384399,
+        22460068,
+        46380505,
+        34212441,
+        32653848
+      ],
+      "median_ns_per_scalar": 21672.06982421875,
+      "minimum_ns_per_scalar": 10966.830078125,
+      "maximum_ns_per_scalar": 30522.8544921875,
+      "median_absolute_deviation_batch_ns": 6814561
+    },
+    "hia_cdf_u64_abi": {
+      "samples": 2048,
+      "repetitions": 9,
+      "raw_batch_ns": [
+        38570830,
+        36364175,
+        36239562,
+        46674116,
+        29154583,
+        16530539,
+        78058104,
+        41462823,
+        32747542
+      ],
+      "median_ns_per_scalar": 17755.94482421875,
+      "minimum_ns_per_scalar": 8071.55224609375,
+      "maximum_ns_per_scalar": 38114.30859375,
+      "median_absolute_deviation_batch_ns": 5098648
+    },
+    "scipy_cdf_scalar": {
+      "samples": 2048,
+      "repetitions": 9,
+      "raw_batch_ns": [
+        2746168,
+        3417696,
+        4237171,
+        3146908,
+        3367302,
+        1162088,
+        4628076,
+        4888359,
+        4258292
+      ],
+      "median_ns_per_scalar": 1668.796875,
+      "minimum_ns_per_scalar": 567.42578125,
+      "maximum_ns_per_scalar": 2386.89404296875,
+      "median_absolute_deviation_batch_ns": 819475
+    },
+    "hia_derivative_public": {
+      "samples": 2048,
+      "repetitions": 9,
+      "raw_batch_ns": [
+        46910494,
+        38572452,
+        47497377,
+        24465072,
+        41683798,
+        21410254,
+        94647808,
+        44386603,
+        34185421
+      ],
+      "median_ns_per_scalar": 20353.4169921875,
+      "minimum_ns_per_scalar": 10454.2255859375,
+      "maximum_ns_per_scalar": 46214.75,
+      "median_absolute_deviation_batch_ns": 5813579
+    },
+    "hia_derivative_u64_abi": {
+      "samples": 2048,
+      "repetitions": 9,
+      "raw_batch_ns": [
+        31111571,
+        35544379,
+        42911604,
+        38730214,
+        32835576,
+        16023394,
+        35646570,
+        28491763,
+        21852976
+      ],
+      "median_ns_per_scalar": 16032.99609375,
+      "minimum_ns_per_scalar": 7823.9228515625,
+      "maximum_ns_per_scalar": 20952.931640625,
+      "median_absolute_deviation_batch_ns": 4343813
+    },
+    "numpy_density_scalar": {
+      "samples": 2048,
+      "repetitions": 9,
+      "raw_batch_ns": [
+        3431977,
+        4192485,
+        6268909,
+        3177342,
+        5907617,
+        1615867,
+        5332322,
+        2505484,
+        2831694
+      ],
+      "median_ns_per_scalar": 1675.77001953125,
+      "minimum_ns_per_scalar": 788.99755859375,
+      "maximum_ns_per_scalar": 3060.99072265625,
+      "median_absolute_deviation_batch_ns": 926493
+    }
+  },
+  "value_max_abs_difference": {
+    "cdf": 2.220446049250313e-16,
+    "density": 5.551115123125783e-17
+  },
+  "ratios": {
+    "cdf": 12.986643341011021,
+    "density": 12.145710183955195
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "scope": "One-process rotated-order scalar timings on a shared host, all rows include identical Python list traversal. Public wrappers include guards/counters/bit transport/ctypes; ABI rows omit bit transport. No vectorized baseline, population speed guarantee, accelerator result or whole-network claim."
+}
