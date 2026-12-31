@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.typed-cell-stats.qualification-plan.v1",
+  "status": "prepared_not_executed",
+  "scope": "One new exact-reference synthetic qualification only, after root review; no old suite, model, NPZ, cloud, production Cell or HIA.",
+  "groups": [
+    [
+      "01",
+      "Weighted soft objective and exactly-once nonzero prior; independent closed-form z=4/3, f=5/3."
+    ],
+    [
+      "02",
+      "Equal data H/h/c from two different A; distinct endpoint-space Gramian by direct outer-product oracle."
+    ],
+    [
+      "03",
+      "Weighted two-block common dual, local recovery and original global endpoint/energy."
+    ],
+    [
+      "04",
+      "Independent full-target local updates and forged common dual rejected; input records remain unchanged."
+    ],
+    [
+      "05",
+      "Cross-family objects, solutions and same-sized wire packets rejected."
+    ],
+    [
+      "06",
+      "One-at-a-time mismatch of every SharedBindings field, including version and cost/metric/measure identities."
+    ],
+    [
+      "07",
+      "Wrong axis identity/order and overlapping sample/parameter coverage rejected."
+    ],
+    [
+      "08",
+      "Single reverse order preserves canonical results; duplicate, missing and extra contributions rejected; context/solution roundtrip."
+    ],
+    [
+      "09",
+      "Compatible/incompatible singular systems, explicit free-zero selection and zero endpoint."
+    ],
+    [
+      "10",
+      "Non-PSD Omega, non-SPD M, impossible augmented Gram and raw-source discrepancies rejected."
+    ],
+    [
+      "11",
+      "Canonical wire: duplicate keys, whitespace, truncation, nonreduced ratio, bool, unknown field, wrong family, nonfinite and wrong expected digest."
+    ],
+    [
+      "12",
+      "Message cap, actual late Fraction growth and trace rejection; no source limit mutation."
+    ]
+  ],
+  "bound_api_calls": 512,
+  "qualification_attempts_authorized_now": 0,
+  "scientific_or_model_inputs": 0,
+  "old_suite_calls": 0,
+  "proposed_unique_child": {
+    "python_arguments": [
+      "-I",
+      "-B",
+      "test_boundary_contracts.py",
+      "--output",
+      "<new-output>/BOUNDARY_CONTROLS.json"
+    ],
+    "affinity_cpus": 1,
+    "address_space_bytes": 536870912,
+    "cpu_soft_seconds": 30,
+    "cpu_hard_seconds": 31,
+    "wall_seconds": 60,
+    "cleanup_seconds": 5,
+    "max_result_bytes": 4194304,
+    "automatic_retries": 0
+  },
+  "source_policy": "Freeze source bytes before the one authorized call. Preserve stricter inherited limits. Do not set or repurpose HOME.",
+  "expected_status_policy": "No PASS claim before real child terminal, unchanged sources, 12 completed passing groups and valid retained records.",
+  "partial_work_policy": "Preserve failures and partial counters. Missing/unknown child work is unknown, never zero.",
+  "core_limits": {
+    "matrix_dimension": 32,
+    "partitions": 16,
+    "global_parameter_axis": 512,
+    "canonical_rational_bits": 4096,
+    "canonical_message_bytes": 2097152,
+    "arithmetic_attempts_per_operation": 1000000,
+    "validation_checks_per_operation": 2000000,
+    "hash_input_bytes_per_operation": 33554432
+  },
+  "known_nonclaims": [
+    "No automatic axis conversion",
+    "No model inference",
+    "No global full-weight identification",
+    "No physical decentralized execution",
+    "No communication or speed advantage",
+    "No candidate adoption",
+    "No cryptographic authenticity proof"
+  ],
+  "wrapper": "run_qualification.py --freeze SOURCE_FREEZE_V1.json --out <new-output>",
+  "unchanged_cleanup_helper": {
+    "file": "wire_process_cleanup_v2.py",
+    "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2",
+    "old_helper_tests_reexecuted": 0
+  },
+  "wrapper_input_cap_bytes": 262144,
+  "wrapper_output_file_cap_bytes": 4194304,
+  "wrapper_receipt_cap_bytes": 1048576,
+  "wrapper_partial_semantics": "Normal terminal required for success; bounded kill/reap in finally; unknown CPU/RSS null; Popen attempted without retained handle remains unknown."
+}
