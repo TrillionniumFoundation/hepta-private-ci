@@ -7,6 +7,8 @@ from dataclasses import dataclass
 import math
 import numpy as np
 
+_MAX_ROW_ID = int(np.iinfo(np.int64).max)
+
 
 @dataclass(frozen=True)
 class Summary:
@@ -39,11 +41,18 @@ def _ids(values):
     values = tuple(values)
     if not values:
         raise ValueError("empty observation identity set")
-    if any(isinstance(x, (bool, np.bool_)) or
-           not isinstance(x, (int, np.integer)) or
-           not 0 <= int(x) <= np.iinfo(np.int64).max for x in values):
-        raise ValueError("row identities must be nonnegative int64 values")
-    values = tuple(int(x) for x in values)
+    canonical = []
+    for x in values:
+        if type(x) is int:
+            value = x
+        elif isinstance(x, (int, np.integer)) and not isinstance(x, (bool, np.bool_)):
+            value = int(x)
+        else:
+            raise ValueError("row identities must be nonnegative int64 values")
+        if not 0 <= value <= _MAX_ROW_ID:
+            raise ValueError("row identities must be nonnegative int64 values")
+        canonical.append(value)
+    values = tuple(canonical)
     if len(set(values)) != len(values):
         raise ValueError("duplicate observation identity")
     return values
