@@ -1,0 +1,4744 @@
+{
+  "schema": "pft.github-main-incremental-structural-audit.v1",
+  "observation_utc": "2026-12-31 19:38:58 UTC",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base": "0ff442e77804835195797c10fdc65985b02b1acc",
+  "head": "79313c58a6dddcc25b03d75fa4f9ce24b2ecb639",
+  "base_tree": "80074c8bc74715ab4fec40d4f650d3b1c989b83e",
+  "head_tree": "b58eb14d1a66c7bbf61c1a2731632eb800c87c6c",
+  "comparison_api_file_count": 300,
+  "comparison_api_ahead_by": 75,
+  "comparison_api_exhaustive": false,
+  "method": "Traverse every unequal pair of immediate Git trees; skip only identical typed entries; verify each response is complete and bound to its requested SHA.",
+  "fetched_complete_trees": 94,
+  "processed_tree_pairs": 76,
+  "pending_tree_pairs": 0,
+  "errors": [],
+  "structural_inventory_complete": true,
+  "changed_non_tree_entries": 518,
+  "all_changed_files_semantically_read": false,
+  "full_text_reads": [
+    {
+      "path": "research/hcsn_clock_memory_20261231/README_ZH.md",
+      "git_blob": "46820208d82bbc974bdaef266027d4c89251ba56",
+      "utf8_bytes": 2940,
+      "scope": "full_text_read"
+    },
+    {
+      "path": "research/hcsn_clock_memory_20261231/THEORY_ZH.md",
+      "git_blob": "375a579ad56aee9f78ec5595ae5b68974249923f",
+      "utf8_bytes": 7548,
+      "scope": "full_text_read"
+    },
+    {
+      "path": "research/integer_mass_bellman_native_qualification_20261231/README_ZH.md",
+      "git_blob": "2b7fa31b933a0d3b06ee9907fdc2ec7853096a36",
+      "utf8_bytes": 5986,
+      "scope": "full_text_read"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/MULTI_TARGET_PROTOCOL_ZH.md",
+      "git_blob": "4c13301408549f264e33ef69d71061d910e5eed3",
+      "utf8_bytes": 3620,
+      "scope": "full_text_read"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/INDEPENDENT_CORE_REVIEW_ZH.md",
+      "git_blob": "6fa0029e44d7d36ba9fa5249cbd20b7f45dbf3d0",
+      "utf8_bytes": 3350,
+      "scope": "full_text_read"
+    },
+    {
+      "path": "research/hcsn_live_ledger_20261231/SHARED_WORKER_PROCESS.md",
+      "git_blob": "37af43fa87ef673f0328a84ca66da58bbc9ae4b4",
+      "utf8_bytes": 3483,
+      "scope": "full_text_read"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/README.md",
+      "git_blob": "16e26795094e254f5cd67d22681f4987225d35e6",
+      "utf8_bytes": 4156,
+      "scope": "full_text_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli_shared_learning.rs",
+      "git_blob": "633ad87d6913afc68434d5cf784ee9e6d2ae605b",
+      "utf8_bytes": 12225,
+      "scope": "full_text_read"
+    }
+  ],
+  "main_heads_metadata_only": {
+    "hepta-private-ci": "79313c58a6dddcc25b03d75fa4f9ce24b2ecb639",
+    "hepta-papers": "d627651b9670ccaa291eab4f1e040e99c467f9c4",
+    "Hepta": "9a26894ff9da20a9da97e616205b28c9f58c65ad",
+    "hepta-runtime": "f9f67a16a6a49d3e7bca5c1069bb9254b2e5c896",
+    "HeptaTorch": "1842ad54400049763646e0c9727b2e4121544925",
+    "heptatrader": "51bb798efd594d556bd13e6ba0c64b165986656a",
+    "Trillionnium-Chain": "660e56ddb933c9a30740599d86ea932d07dc6f5e"
+  },
+  "parameter_field_path_changes": [],
+  "files": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "status": "modified",
+      "old_sha": "f6e76802cbc4c30923a7324a28086d9860588155",
+      "new_sha": "4282ddd6d27002ef7340edef74dfb6cfe0614878",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "status": "modified",
+      "old_sha": "12447242a6279c48308edf520a1f16f83684cf0b",
+      "new_sha": "58318f4b19490a22eb803fd99e6d036d49f45fe4",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "status": "modified",
+      "old_sha": "8758b9e75506b74317382f09dab0313e409d2253",
+      "new_sha": "a06ab067ba33dd3db66bb1ef8ee4e7f5adb3f096",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "status": "modified",
+      "old_sha": "758c2aed704a8a71b5f4514a010d0deb5add0790",
+      "new_sha": "4e74f527d91c0873041b4c5cfaff87e997145a34",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "status": "modified",
+      "old_sha": "e1722f4f219ef60c0672159508239531c106be58",
+      "new_sha": "7ba1b5b433e1070b01d40d10fa769823d1fa8fda",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli_shared_learning_tests.rs",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "eeae0b567989fc9a6e3e5e72bf71b5ce6a8be094",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli_shared_learning.rs",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "633ad87d6913afc68434d5cf784ee9e6d2ae605b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs",
+      "status": "modified",
+      "old_sha": "8bd1782065593dc04e8b333d932257cc587feaaa",
+      "new_sha": "9dd3b79d8c03bb9bbee9d59c3cb28eeeb97c9413",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+      "status": "modified",
+      "old_sha": "c8d43e5469dacbe094a7ef40f7d0c2132dfe4586",
+      "new_sha": "7b90762eb38d4a36f5f0d4b0f1b0ab3d2239f0af",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "status": "modified",
+      "old_sha": "53336447ef0547710f0dcde66e888f95e2b49f1e",
+      "new_sha": "c888cdc5cc4648504f6b7c642aca1f5ffec5c5d3",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/hcsn_clock_memory_20261231/EVIDENCE.zip",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f26d68b7f0d613c6167d3d6de1d24f7a3b3420f6",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/hcsn_clock_memory_20261231/gene-s2-c2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "79a431e23dc955dee4798023f359ad5c75bb00d2",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/hcsn_clock_memory_20261231/gene-s33-c2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "55d1bd1ad23f8eed2221099c92af7f7eeb4bc7d4",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/hcsn_clock_memory_20261231/gene-s5-c2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "97ba7dbb4b55b59697ac3864eb141385c02fa8f4",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/hcsn_clock_memory_20261231/PROTOCOL.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b755aad676ee3eb7f9eb33f7c79329d3d9dc00e3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/hcsn_clock_memory_20261231/qualify.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6ef790df2a4e7511a0cda2db5d409f1ee04d36f1",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/hcsn_clock_memory_20261231/README_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "46820208d82bbc974bdaef266027d4c89251ba56",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/hcsn_clock_memory_20261231/RESULT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "85749b1d4e10c66294fcd22d39224f869b06084e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/hcsn_clock_memory_20261231/THEORY_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "375a579ad56aee9f78ec5595ae5b68974249923f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/hcsn_free_boundary_audit_20261230/R2_BLOCKER_LEDGER.json",
+      "status": "modified",
+      "old_sha": "2cdbd8cf4f841c0cd07693a72e3e3d845e2dcceb",
+      "new_sha": "1e508a5725d89f858482feb125586087fcf83fec",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/hcsn_free_boundary_audit_20261230/R2_RESEARCH_ZH.md",
+      "status": "modified",
+      "old_sha": "2631be51be84bece32680e3acf377fe99cea71fa",
+      "new_sha": "50e63f6ed7d14f6a0c5d96c7939bb64230b327fa",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/hcsn_live_ledger_20261231/SHARED_WORKER_PROCESS_QUALIFICATION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3c6f4510df86a0d65ac54b635bc0b21f5d37f751",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/hcsn_live_ledger_20261231/SHARED_WORKER_PROCESS.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "37af43fa87ef673f0328a84ca66da58bbc9ae4b4",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/integer_mass_bellman_native_qualification_20261231/DERIVATION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b7160ccc75ba9a07e97c2795364495cc392277f8",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/integer_mass_bellman_native_qualification_20261231/derive_public.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b0d8b49111973cfeb7618568da336016b9c065a4",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/integer_mass_bellman_native_qualification_20261231/NUMERIC_EVIDENCE.zip",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "29c91f2b437f43ddda6767ab17cbb53ef11ed1f5",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/integer_mass_bellman_native_qualification_20261231/PROTOCOL.public.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "45b45ee6818607195165c9a57eb8fedf4e54e845",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/integer_mass_bellman_native_qualification_20261231/PUBLIC_BYTES_CHECK.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b344a94b7bc278eb281c9fc6b20a1a111ea0d2d7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/integer_mass_bellman_native_qualification_20261231/README_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "2b7fa31b933a0d3b06ee9907fdc2ec7853096a36",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/integer_mass_bellman_native_qualification_20261231/RESULT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5d421219442aadf162b682d4132cf866df7a82b4",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/integer_mass_bellman_native_qualification_20261231/verify_public.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9263fbd5ea00a79dad54109d9d28a2f411fe0027",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/integer_mass_bellman_native_root_review_20261231/EVIDENCE.zip",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3f6acf31668e58c5299a388877e210468cc2d22c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/integer_mass_bellman_native_root_review_20261231/PROTOCOL.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a08a5e56a78c14b8f01158ca566eed7fe867f7f3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/integer_mass_bellman_native_root_review_20261231/RESULT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a40d0059582044ee8a03ea8bfda4ef03d9200a7e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/integer_mass_bellman_native_root_review_20261231/REVIEW_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9e0c746a609c42570efaf1a101010927136aea7c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/integer_mass_bellman_native_root_review_20261231/review.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "bf9fe25e4efbf6478cdb87ed3842ef9c57620ae3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/lattice_stopping_independent_review_20261231/REVIEW_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "c8a0572c2869219dae02d0183a5f1d3d89728087",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/lattice_stopping_independent_review_20261231/SOURCE_BINDING.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a7a47d2958bb1d9a498ecb953315ab667d72182c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/adaptive_joint_law_v2/adaptive_joint_row.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4a8b6152d3d9ada3cd9a63da8edd56bfa171b380",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/adaptive_joint_law_v2/basis/EXISTING_GENERAL_LAW_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "176b8ff9095dc8ddc3169d84e06bd396e90669a3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/adaptive_joint_law_v2/basis/LAW_FEE_METHOD_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4da5a7e69274026bc977ce28d7eb73a9ea58af93",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/adaptive_joint_law_v2/basis/law_fee_propagation.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "0557ccf4826a62e2411b46ab902c27b2d44d1568",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/adaptive_joint_law_v2/FINDING_AND_CLOSURE_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "13030d54c3e448353a9be1e1239bc1fea4024bc1",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/adaptive_joint_law_v2/history/METHOD_V1_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "2e2a66a7ec3b7eb67cd1695c50f23946f5951e5a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/adaptive_joint_law_v2/INDEPENDENT_REVIEW_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "0bb9bcbc54a410a90d1e2e3a518743df331b64b9",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/adaptive_joint_law_v2/METHOD_V2_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e23de63ea6e4e8a8f7eff682e102b7b30cb63489",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/adaptive_joint_law_v2/PEER_FREEZE_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "35c35951b5913686fd5c006b0bad763a625025d0",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/adaptive_joint_law_v2/ROOT_METADATA_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a560bb91832ff253c2ddfa542120c047e50a5d9e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/adaptive_joint_law_v2/ROOT_SOURCE_ACCEPTANCE_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "512ef4338fd39b1127b6d3ae8697f7a7a7e18522",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/adaptive_joint_law_v2/STATIC_INTEGER_IDENTITIES_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "71f41bc54a878674bcbd50a2b51597294472fa5f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/delivery/ARCHIVE_RECEIPT_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b6b5ab51fccc03bbf5f0ca2c277d454d9d230bc2",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/delivery/ORCHESTRATE_EXECUTED_V2.js",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d7433836c35ea2b23459fde71101c80c539907ff",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/delivery/SAME_INVOCATION_CARRIER_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "64279af1ea3a10217fc2fcb8b5afaea8bda19a58",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/history/COMPLETE_SOURCE_PACKET_V1_BLOCKED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f259fb60609d07d3d4eedcb5fb9af7f0ae6a5c5a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/history/GENERAL_TRANSPORT_BLOCKED_IDENTITY_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "006c3c0128e808673ef14d702ef8319601fc64d9",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/history/GENERAL_TRANSPORT_BLOCKED_REVIEW_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "99790c11180eb77344119c7fb0fd04beb4337419",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/history/ORCHESTRATE_BOUND_V1_BLOCKED.js",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "1c098d949281fb12c70bd34a0ecc5f7f72c92d81",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/CHILD_ENTRY_GATE.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "13fb412c7b5b8b8f072cf7c966cbb7b4c9977536",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/CHILD_EXIT_RECEIPT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9bc03a8d4c7c5992c102aff8b97485857d497583",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/ENVIRONMENT_AFTER.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "172303f3e20c7f03bd18a09df397ef9ca4fcce78",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/ENVIRONMENT_BEFORE.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "c3ae87cbe638ae129a19612ce440620bf2471247",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/EXECUTION_AUTHORIZATION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e34b243c136418ec9599cba344cf80d669b9582b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/OUTPUT_MANIFEST.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "32792dc7de3f40f2daa9f5f60bab6f48fffdf131",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/RESULT_READBACK.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "21d6fdb3ee90129f97afa5ddf8d622299c8fab17",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/RUN_FREEZE.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "c78979870bda1492d8517b5d7a900c5ee9817e2a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science.stderr.log",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science.stdout.log",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8f920951c705079be0b22056561ba037aed40d24",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C01_CALL_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "56773bd7151c1e36ddd7507d21efac4c32c71779",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C01_E000_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9d3a478fd51544e00e78837026d8a4ec99ee2b10",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C01_E001_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "841e3274d4bab3144724841a9eec7b5b62f73771",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C01_E002_iteration.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d6cf3392d61a77f5b34424bc59191eb9bd5bddce",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C01_E003_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "ba4de35ed7b6ac1c9057e19b15dfeec62dc38c57",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C01_E004_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "64f66bcf766eae96d77de8be9cc950278da38809",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C01_E005_proposal_accepted.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "af19850702544a2ec9e23b0f3a7c91105b90ba69",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C01_E006_optimization_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "7f7384bb94496fdf17cb2cb4ecc2ae41085038d7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C01_INPUT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b2d29a123c006b905e6f86fe1f76ece6063a035e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C01_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "115886fd792702e9c653438d2c0e34b51e323486",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C01_PREPARED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3c6d10b22f915d9219802512d312b70755406a36",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C02_CALL_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "2b0d2b434e80ed8b268174151ef7b0397f7bfed0",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C02_E000_direct_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "1457ee6bac52633978b5f7240e8c14e729c130df",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C02_INPUT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "bc78d22fbfa267fdeb5da26741b2da6b4c8775ac",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C02_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "64a5d8efbae6ed75be7a47fab397ed1f0bca1f21",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C02_PREPARED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "08713ed2769018d0a4d8671e22007a6c067bc27d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C03_CALL_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "af527296c0cf1bc69affb68cb386acbe6954e0f7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C03_E000_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "bef97870133bff3ec43668a6755fb41dab715f17",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C03_E001_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "324ac98df93ea984356c96224cdfb97aba6095cd",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C03_E002_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "734fd2adc56bebfd0da6562894e8e815664c8e75",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C03_E003_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "131c0fb2f17178ff70a463eb1ade70914a8692ff",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C03_E004_iteration.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "300b408b8af522c0362be0aacb2d07411cb46473",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C03_E005_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "91d4c8e5488bfe8bfd9dd944126d372b9dc255b4",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C03_E006_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "25fa10fc6355107acfc4eaf472df6971cd54db9f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C03_E007_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8f347f9e35c5ec772dd338f0eb3d6ec819bc7ff5",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C03_E008_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5171022aacf9caa6357fce83b20a34b829e26c69",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C03_E009_proposal_accepted.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "25de9f0ed39fd04acfebd4dc538ed73214765712",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C03_E010_optimization_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "410d81350532a4c3bd2e02f8ea630a3ee46abf92",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C03_INPUT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "418cfe18a3c4d7895d397ef01955b95491b26e16",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C03_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9bda3c4e0e910251f5c83a622c5717ce9283750b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C03_PREPARED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "14d590bbf01a6c2e11bc799bfdcafdb4ac2e7c9b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C04_CALL_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3464e855da4ffbc2ae583e996c476aad40ee4c5f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C04_E000_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "1e0b3999b0907f50ce2985d04802adb921fa5659",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C04_E001_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5e145f92cd8a7bd0cf4b618fda1c6e449959445d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C04_E002_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6fdea766a6c7f2d08d47b8c40ec87cbd0ae3eeeb",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C04_E003_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "28f81521ea84f371403153112d3d5c8d6dc2870e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C04_E004_iteration.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a54f04d625ae00078a5cfe84558e62f040b4bef0",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C04_E005_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4ee4d6014d529d33eef457d0fe097cd28ec48c8c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C04_E006_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e4f592d99609b1677b82404e47e4e1b3f04b7a41",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C04_E007_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9ed78ef4a2176914f3e545f94dd687cde66008db",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C04_E008_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f813152a3625e2f6d81abad27f00c3478d4548c9",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C04_E009_proposal_accepted.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8355317103b3312a6fbb7ba9000281be22811b12",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C04_E010_optimization_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "283cd73105c7581c8454980a7f1a94d8170a10dc",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C04_INPUT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b2d7dab531dda7b1107c956bdb30f47671416d96",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C04_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a8298ceb074c26449dd9959ba4d0792ae9a6363f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C04_PREPARED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e253f1528257c5a08faf484f3a6c9ac7f419fc21",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C05_CALL_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "7c1758caba39bf6cbe3be04186eb3846e38c37b2",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C05_E000_direct_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "39c9efb4fb73e7dc67a1ba051f4e93cd0b7e4e6d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C05_INPUT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "2fd6d17c2b87169a939b4394fcc650a20b279d78",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C05_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "bc5e8a101afc9ebf8453e60fc348c12237732caf",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C05_PREPARED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9ac94c211f8f246f45b1c6147ef88f510b4bba1c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C06A_CALL_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d26c05660e2a67faa9135ffd5ab8434322bbb19f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C06A_E000_direct_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "fa65218ba4529f17dc94209f09687c1eae3113ea",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C06A_INPUT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d1b092816d7bcd22c4e23c130918423263a54161",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C06A_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d038ee178a74cf6ede3aa4d9fbb84d8442ff1c21",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C06A_PREPARED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6ac28faaa3f68db7c1188f934497068f003d7d97",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C06B_CALL_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4f1453c26ac8801d09cf9a8251cb5d08419e263a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C06B_E000_direct_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "451b1947d14c417c81d64b938480a688e4236aad",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C06B_INPUT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "579f0381e8465d0b2927120cecc0c0bdcfc625fa",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C06B_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "af06acd15aa4ca422f732246880fd641f2f7291b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C06B_PREPARED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "223fd8f397cb2c36bbf2227c1c98d5fcf023867e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C07_CALL_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a7def326885dd9372d777845f7e6cf094e3288b9",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C07_E000_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "992c4caa1e522ba5bf86c3a5186d888d83e3c538",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C07_E001_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8982fa99855f3f6421c9f25086d4727bf39525e6",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C07_E002_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "10c67900c11dd0e5e66ff15d6a1641fefeb8d75e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C07_E003_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "793abda6d41473729276b36ae1b30f865da8a3b2",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C07_E004_iteration.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "55e68c6bb69f2f383b76438ef596d294c98c78fc",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C07_E005_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a18ed480bbaeaf46881ee833ed9730b96c9fd785",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C07_E006_evaluation_failure.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "33e8f255ff7c431361887b2c3e6b19540fd31e76",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C07_E007_proposal_rejected.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a2b567c905c0cbb3e43d02f6cd5643a3b322bd46",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C07_E008_optimization_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "95a2d7f4b1b9f513d2f57de507f3039ed9991a74",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C07_INPUT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "7d2f7f3c2af8b5ca52b27652ded3186902abeeac",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C07_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "93a6d6f4e3a8ac2f67ac302f682717cad694140d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C07_PREPARED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9fe4bdcd9ceab7badfb3bd7d90b3a3ddc53affa7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C08_CALL_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "fba0e080f623954dc719877cc9a46106f2df058f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C08_INPUT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b9471b52cb35cfcbbc256652f4fdc55574358383",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C08_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f1446d227147c537f81007d0f05dc23eab4df3e0",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C08_PREPARED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5238eac19bd9d010d8b4863abe99bc76dc29b879",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C09_CALL_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6d2284d984aef5f4e319611374e73f4913f3f7dd",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C09_E000_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "ac47eddae5284585f20bbfc2aadc13529b7a9f72",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C09_E001_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "16a74f5daaf1494eb2cc785d581a9bf1dcdbeca0",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C09_E002_iteration.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "74bcab6faf1ccf9d7191ff14ad72d9ce72b164f7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C09_E003_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "80110b0651d1b83be04bdd0c1b093bb86ebc5c40",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C09_E004_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "36ec75fe00cd3937cb5373665d5ceb8a728306f8",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C09_FAULT_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "ff7123936e494ae4c75d81216326cb34adeaf6f7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C09_INPUT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3579c00a665cc847e37e58393bc6ff856a54c0e0",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C09_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "88ed2fbaf34d6951bc6192f1f1f1ae58d7094676",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C09_PREPARED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "204c1ccd77e1a20f8bc7566f706d569915dc1fb7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C10_CALL_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "29df553247338e709256482b51228163da5794fe",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C10_E000_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e7fe4e698e3f757a747c2b0af4330c0019b2f5bd",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C10_E001_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "62dea8e9de54da869f2a90f75c2ca1a94717f4a9",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C10_E002_iteration.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "1d945a03cfa9ad1d4184642d9f2aa15042c86077",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C10_FAULT_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b31a1c14fecd43a13b8ba950161946b7d019ff35",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C10_INPUT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5cc3739d4b1160bc2b341e830b2a85bf87d3bd28",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C10_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8be2bc7a65303bacd91d9ca83cc275e7a011e46c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C10_PREPARED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "727b889a1a73ea1122ef9e9cb03275c284554248",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C11_CALL_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "13b4939079b163f53b12cdff47e63055f07814a3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C11_E000_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "ca1f52d89461179ae1e17e30fe10447e16f78006",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C11_E001_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "df9c890a50afcb53a985a2cf5b33f47eb49e119e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C11_E002_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5ce67c7a66c7c3a8d7ee158d5eb376a4b39ad471",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C11_E003_evaluation_return.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d3ca3293bf57f9a0f52ce6dac00bd98c5958463a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C11_E004_iteration.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "60a01e380f4d641f31a7d75eddbebc1b8c0b7271",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C11_E005_evaluation_intent.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8e267e203d0c8deeabc38ecec442b3e3f15e367d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C11_E006_evaluation_failure.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a036243a495d56055462d7f13878458926807dea",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C11_FAULT_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "ecf199d61153ac544929584e961b0e3df85d6221",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C11_INPUT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3d0dc5bb633cc9e37a4fc0ba13ac6477bc495eb7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C11_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a834dea17c7071267db821d3f1eb49cee9283a00",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C11_PREPARED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5b98737f34996a95fcaa68a96fd547131bae54f1",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C12_CALL_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "002731d3b993ec688e9c6f49e37abd8501fd0b67",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C12_INPUT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9a0139acebfe3654c533d66a93857ec3bea9f360",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C12_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6f578346140289d18190a1f32b272e306f7ba7fc",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C12_PREPARED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "16ece2e4a5fe4386b8d8a52223a700ff25bbe62a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C13_CALL_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3320ee867ea6685708a2ed742cd038f70e256f0b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C13_INPUT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f7e6c86f4095a44e65be3c4d4d589d51c1e9e8c8",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C13_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "cbac8a7efec25f87144af88fc98f1cf1e85c5496",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/C13_PREPARED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6b5f03c42802138c4ed8349a3b00c484657e71e3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/CANDIDATE_ORIGINALS_SEAL.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "13445af849e2bc61447d39bcd7cd0fd482cb62e8",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/COMPLETE.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "1304e23db2f127d8ee6ac1fd7dee130a31380506",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/ENVIRONMENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5b40b837abaad935ba528405d3281fc51286cb10",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/FIXTURE_SPECIFICATIONS.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "995ac9cd9b6fc62885bd22a47cdd0aae760c8f6f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/ORIGINALS.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f33adba1d8884c22e898bb76b90847dc40730ae7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q01_REFERENCE_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "485ec2851baf51d4382cefd5a5d622302e9461ba",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q01_REFERENCE_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "2ca6ab7d37dfea64ec5ce4861e9841fb6a634735",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q02_REFERENCE_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "c11db0acea135a9fd8e42fad930554c6e7ec01f1",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q02_REFERENCE_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9c72b28e36cced2433821d62e233bf70c0d13b9b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q03_REFERENCE_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "7e3c60779bc108432ac1f7b3c4ca1186c8c500b2",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q03_REFERENCE_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "08fdcc11a6b5edd8664c3044049ea203fcd1cf86",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q04_REFERENCE_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9ce5f85c2143803b8deebcbcf400f59c7770be06",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q04_REFERENCE_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "18b811bd6dd2eef38bb84861a28b510dd5627d31",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q05_REFERENCE_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b6778b9c12e6e6d4f692cb48a4289836dcad61bf",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q05_REFERENCE_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8ebda94d2268787f71a2da66bb99e6f63088e7e6",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q06_REFERENCE_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "10dc22382c664366f71e7064e61415c736160a36",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q06_REFERENCE_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "c8e3e68045b21ad16204b26ffe629a45a996776c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q07_REFERENCE_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5a535be53ce64cad272dc9cd955cbb255c0d870d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q07_REFERENCE_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "ec3cd9cdc749f6710248988aaa98569e7396f267",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q08_REFERENCE_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "02a5bebaad074a77419a2a3fefe616da4e51be55",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q08_REFERENCE_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3dd9fa448231a9d26594e12875bca9a73f55db89",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q09_REFERENCE_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "7def8eb09af81503713736bf67f223d580b53c94",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q09_REFERENCE_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f0e7ee53cea4521b2836ddc66dde120989b33a69",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q10_REFERENCE_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f492b93692a9fba5be79e86e106ed5de5ab8c12d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q10_REFERENCE_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6b4d138e4076290f0d0caf7fc4596d35628a240f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q11_REFERENCE_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4ede51817b64104c0c74893eab9e0f0380f95538",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q11_REFERENCE_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "36256e2786e3a23db6207edc9fd17458f5ec1aee",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q12_REFERENCE_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "0403791dc175f96e44b7fca9a4f3dee29b1e78e7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q12_REFERENCE_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "07be284e6fce9428de2966e99c67875dc27416c8",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q13_REFERENCE_INTENT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5b3c88ca57f4eccb9c7256299443d8d775d7dc7f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/Q13_REFERENCE_OUTCOME.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d2dcf43efebda086194c672cbd7b6171043ab6d3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/QUALIFICATION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4a9694e296eeb8fd4a0fda297f821c6aa2af7c33",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/REFERENCE_SUMMARY.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "33948bbb07f02ce5a4df15e701debf3d25c2eda7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/SOURCE_AFTER.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "41139d822b583a8d08f600a12e28317a57cb5529",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/science/SOURCE_BEFORE.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "41139d822b583a8d08f600a12e28317a57cb5529",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/SOURCE_AFTER.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "ede3989ae9eea3b8069077b54e9527df2e1f2925",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/SOURCE_BEFORE.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "ede3989ae9eea3b8069077b54e9527df2e1f2925",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/SUPERVISION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "ec9cb9f6caa9cd869ce659c6388690c78c51af8a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/SUPERVISOR_COMMAND.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f76fa08b79dff267515f0d37419099fc740d5470",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/actual/TERMINAL_GATE.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "151569a5f4a4b85985c0584e7145d9fb091a6071",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/capture/ARCHIVE_MANIFEST_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5614e183767edf3dbef79b48a32c4a56390bfb9c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/host/CAPTURE_GATE.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "96361db2841a46d996f45c1e2b599245a456c693",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/host/stderr.log",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/host/stdout.log",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8aced1868ce62f40146022f23f8b63e2cae97bbf",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/basis/CLOUD_EVALUATE_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "0a549dfd438c2cc333d08728078df14e412e2980",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/basis/ENVIRONMENT_OBSERVATION_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "c8e42d7aecbd1c3437fbc4f19d770449efb2742a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/basis/ENVIRONMENT_OBSERVATION_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8915a3af549daaabba244b71f213b211b4116c37",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/basis/LOCAL_ENVIRONMENT_BEFORE_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6e62e457293e8665aa6948c4014950c7aa1bfc60",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/basis/NATURAL_ROUTE_ENOSPC_CORRECTION_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "751b5f6a9b9a641da4d3e539f62dfeb5053a9369",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/basis/PARENT_BRIDGE_TRANSPORT_TEXTS_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "36f975eefe18c244aea1caf9bc356efcd942e57b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/basis/ROOT_SCIENCE_SOURCE_ACCEPTANCE_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8f3042323c57bbab41ec3b95d2e5b5f4c2837ab4",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/basis/SCIENTIFIC_PACKET_IDENTITIES_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "934e8330c4fa5493d92372bf428f08554b52e786",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/basis/TRANSPORT_DERIVATION_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "7f4397598f6cb2ee44b89947e890e334b8e46cf5",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/BUILD_RECEIPT_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "783c013516e510fda95852121f546bf86cb077bc",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/BUILD_RUN.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5977c92c0aaf76be9777871b98949ff70ce28b75",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/EXECUTION_AUTHORIZATION_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e34b243c136418ec9599cba344cf80d669b9582b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/LOCAL_INVOCATION_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a5042f1d61c067b633d223ee519fffe7c3cc1bdc",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/ORCHESTRATE_ONCE.js",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "526dcfa186f55f3a49507f51f10f65994dd1faaf",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/RUN_PROTOCOL_V1_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f94529a355169c4d949596a53aca97adcaeab69a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/RUN_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "c78979870bda1492d8517b5d7a900c5ee9817e2a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/SCIENCE_WRITER_CONTRACT_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "04f0901788a84e72d33dad4dd1c20c91e2c28317",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/AUTHOR_SOURCE_REVIEW_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "99b199c61bd8d7b9a2703370b6f1b19bfd6a6318",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/basis/PARENT_SOURCE6_V2_PACKET.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e0cc1737c16e1ea66cff92a2917289586aac7b23",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/basis/PARENT_SOURCE6_V3_PACKET.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e7594e513e6ade9f493066d0d25462172e705a5e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/FREEZE_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "cbc7c0852e7c7c28809db53e0b9f01f4c1484e76",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/history/AUTHOR_DRAFT_ORIGINALS_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "cf20bff68ca2f8e09559930aea4e2012f67e1c82",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/history/DIRECT13_SOURCE23_V1_IDENTITY.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d3c1f82c61a3c823aa731b1e08712d1d720e48a4",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/METHOD_RUNTIME_F64_V1_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4c8a2f78e4df9c712f914a55c1d00486dfdfad6c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/patch/ADD_QUALIFICATION_ONLY_V2.patch",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "bb3980c2df2e158b1b5f3f4be8dee4b6a805baab",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/qualification_direct13_v1/direct13_candidate_checks.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "71420e152674882e7cab0efcb148c9cccdb9bcc0",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/qualification_direct13_v1/direct13_candidates.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "70dfaef0a2c836d6b9fda7be0853a5f7a09abfd2",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/qualification_direct13_v1/direct13_fixtures.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "98ddae01453887d1dd1f8c99da34a45e741fc4fd",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/qualification_direct13_v1/direct13_records.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a913f782902434ab0ae55c1eb4888e39c0b018f8",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/qualification_direct13_v1/direct13_reference.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "72ec182b05660bf69a77f4115d4448957a9d6c21",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/qualification_direct13_v1/PROTOCOL_V1_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9d44a40cbf87a78194c942cfe3deb9ed01143fef",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/qualification_direct13_v1/qualify_direct13.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e3b918e57850dec5211317f2fb91d0904930154b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/reference/independent_decimal.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "bd9ab82a170085b172ac5111ed9d2f4ef7520ae1",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/review/INDEPENDENT_NUMERIC_SOURCE_REVIEW_V2_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "acc3d4efb17422fa0ec494cfcebed933974884f2",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/review/INDEPENDENT_NUMERIC_SOURCE_REVIEW_V3_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "17702c89e2f32b3607710865800b1feaedc1e739",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/review/PARENT_SOURCE_V3_FULL_DELTA.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f0bf5408976e21c42b937ac7e193e1257e0b3dd2",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/review/ROOT_COUNTER_FINDING_AND_FULL_DELTA_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9f56658a521e4f23fba98d7a2d4e32740ed7ebce",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/RUNTIME_BINDING_TEMPLATE_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "fb74720d4eb2dc9682978dc9a6688dd72e54b771",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/science_repo/direct_ndu_residual_training_v1/__init__.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "68955d6e348d2f1e0b5d2f4b7730e79e681f1f73",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/science_repo/direct_ndu_residual_training_v1/contract.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d05381bcd49e74620a31df145b3baa7f5d672773",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/science_repo/direct_ndu_residual_training_v1/objective.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "c9d28276b0b1dbfb9b42857cea6a9e68496c9993",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/science/science_repo/direct_ndu_residual_training_v1/optimizer.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e1b4d3658c4197a16d33061e624387ec90d86ac1",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/SOURCE_FREEZE_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6eb28b035bf25668074459a89fd95dc20cfcd042",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/TRANSPORT_REVISION_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4e530fb50bbac6a6e5a1ba684f0526da8ec0be0d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/transport/actions_io.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "fed09e4e7d84d566e3f1d34e567ef88bbf2e3f30",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/transport/archive_delivery.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "7b6d1d63adab631281b5ad9db114285f2dfd6dea",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/transport/CAPTURE_ONCE.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3a53abf365f42d222aeb9381a2b5e3eed26a01af",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/transport/completion_supervisor.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4d631fc1e7190986d2f28c96ec6970544e095f9e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/transport/LAUNCH_ONCE.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "94fd104a79d0023af2b60488e699d47e406894aa",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/transport/result_checks.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e664b51814c6d0d14c4e60537fa5a9aa81a8219c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/transport/route_support.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5a838d1b32ca31cd8bd90494ffcc577f6bccd736",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/transport/science_child.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3d60764afb8a34e8482a01035c98b29c01590586",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/originals/source/transport/transport_limits.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3d87c6b7ad1acc329b9487fa21ff1dd94ec38c62",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/preparation/AUTH_INSTALL_ORIGINAL_OBSERVATION_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "dc8bddd2a6cc41841c6c5752ddfe243f14495941",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/preparation/CONCRETE_HANDOFF_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "112a7a6e9e0793fd14c76a8b736190865b446ad6",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/PUBLICATION_MANIFEST_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3aeb503d9a363467d8046509ff948b7248bf5bf6",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/README.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "16e26795094e254f5cd67d22681f4987225d35e6",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/reviews/GENERAL_RESULT_CHECKER_IDENTITY_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b164f3317821bc28101672d953e1c2e4da739d49",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/reviews/GENERAL_RESULT_CHECKER_SOURCE_REVIEW_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "ff248b0f0c0b356cdeb676404de53a9bf50b9479",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/reviews/GENERAL_TRANSPORT_DELTA_IDENTITY_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "217693ae63797bb4db8254ea1c865ce944f40890",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/reviews/GENERAL_TRANSPORT_DELTA_REVIEW_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "919cfe40e51d0a92f13d7686742984f4ed216037",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/reviews/ROOT_ACTUAL_ACCEPTANCE_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "1b4669cecdce8531ccf8920cd91478a965ad5295",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/reviews/ROOT_ACTUAL_ARCHIVE_READBACK_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d68d7a218b07f7097f0cfafbc3a7905b4b3e3b1c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/direct13_actual_v1/reviews/ROOT_PREEXECUTION_METADATA_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "c08be50cbde7b0efba42f029c7535a0912373f95",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/ADD_EXACT_LAW_SOURCE_V1.patch",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6f9f5a5169db1ceba414da90b41208857910378f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/AUTHOR_SOURCE_REVIEW_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "ef96778b6786a65b5d4d326dff035186d2e3dadb",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/basis/adaptive_joint_row.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4a8b6152d3d9ada3cd9a63da8edd56bfa171b380",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/basis/ADAPTIVE_ROW_METHOD_V2_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e23de63ea6e4e8a8f7eff682e102b7b30cb63489",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/basis/ADAPTIVE_ROW_PEER_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "0bb9bcbc54a410a90d1e2e3a518743df331b64b9",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/basis/DIRECT_NDU_F64_CONTRACT_V3.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d05381bcd49e74620a31df145b3baa7f5d672773",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/basis/EXISTING_GENERAL_LAW_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "176b8ff9095dc8ddc3169d84e06bd396e90669a3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/basis/law_fee_propagation.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "0557ccf4826a62e2411b46ab902c27b2d44d1568",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/basis/OLD_LAW_FEE_METHOD_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4da5a7e69274026bc977ce28d7eb73a9ea58af93",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/FINITE_VERTEX_CDF_QUALIFICATION_PLAN_V1_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "12d58f30b5028ac3c18ebdfca80eeecadfdf71f3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/FREEZE_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "826d6019368c7dd07f596afebac1a52390b58eaf",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/INDEPENDENT_DERIVATION_AND_INTERFACE_V1_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6d8d37e9acc568a98b04e0320351e0d46b1013b6",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/reviews/ROOT_GIT_BODY_READBACK_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "bfb558112ad51ef55047a0bab081837332b7d5d0",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/reviews/ROOT_METADATA_AST_REVIEW_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "eb59c4fe6a54bde9b675c8515448d13ab161eb1e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/reviews/ROOT_SOURCE_TEXT_REVIEW_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8333c52115ed3bbd2129b535587b8603a6f71057",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/science_repo/tv_robust_joint_law_v1/__init__.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6edcb7ad295944b3326ef12faf8b5092683cd35c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/science_repo/tv_robust_joint_law_v1/exact_law.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "97f1e433d607ab66fda066e86c6a6fedc57e8e29",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_v1/STATIC_BOUNDS_AND_COUNTEREXAMPLES_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f8e14163e41bd8386e78d134a304e53cc22a4798",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/robust_ndu_methods_v2/APPROXIMATE_INNER_GAP_V1_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "ad849889d6ccf4b30141063b6334831131387f3e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/robust_ndu_methods_v2/APPROXIMATE_INNER_IDENTITY_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5b4ae9ef898c636fc58a2d3c43f87a59a26d0fa6",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/robust_ndu_methods_v2/APPROXIMATE_INNER_PEER_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9edd7dee380697ca2139f08868ad8f2cbbdd354d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/robust_ndu_methods_v2/ROOT_METHOD_STATUS_V1.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "06579e5fd5a012c107acaed7aa60c9916fc5c991",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/robust_ndu_methods_v2/TV_INDEPENDENT_IDENTITY_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "45d43ad63a14493d95ea22e84860bb7402500551",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/robust_ndu_methods_v2/TV_INDEPENDENT_REVIEW_V2.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "80fc3a37e7f770c74e3f8ec74eb4d5ddc04f5164",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/robust_ndu_methods_v2/TV_METHOD_ORIGINAL_V1_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "56603b32457421aa5b2deca273f760421ad2fdea",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/robust_ndu_methods_v2/TV_METHOD_V2_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "dbaab5de244a51539430be166cd2139d97978fa6",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_memory_20261231/__init__.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "45282fefeb760587a8ce6aef75ea5b2aca2564cf",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_memory_20261231/model.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "eeef75902d58851c6ba393f7513048191ed97fef",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/API_PRECISION_NOTE_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "64122506f9c6192b43af1416fa1f862c09dd3bb3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/build_source_payload.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a4157f1dfba8b4aac421054b064ea02d51e9923d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/CLOCK_SHAPE_R15_SOURCE.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "1d96968d290c1e275bd36a525c11eaccc1083afe",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/error_kernels.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "33a3aa41c0df676d44dc5dc542ffaf266c90bbeb",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/EXECUTION_MANIFEST.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3d817747dbcc9cd3c6238e1602d8d7914c138ed8",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/FINANCIAL_EXTENSION_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "88afc83579c53f8843c5a912d559ae621fd73f9c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/financial_v1/five_moment_core.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f9f9e989a01cfb177ec43eca2bd607b600cba1a7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/financial_v1/IMPLEMENTATION_PROTOCOL_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f5a0543bd4fdb3ec29233523707ee0825dff770b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/financial_v1/SOURCE_STATE.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "0ac6356a3f81eca7d2e14de07266c25a6f4fdf5e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/INDEPENDENT_AST_EXECUTION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9dac2bcdf5ec4016cf099fc86d60a4a2e4fe20ee",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/INDEPENDENT_AST_PROTOCOL.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "2e1bdcdb858eef89f925f8f8bc87aef4d5962320",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/INDEPENDENT_AST_RESULT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "345bd210162f662cd6d1c26c9d91e7282fdf8a10",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/INDEPENDENT_AST_STDOUT.jsonl",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8d05ed57e5481b21cb5f48093e6d357ea4616db4",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/independent_source_ast.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "fa55cc5d14919421898a194055539d926cc25aa6",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/INDEPENDENT_SOURCE_REVIEW_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "70644c703e8feb2f56edc65f18ccd771c89a9744",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/INDEPENDENT_SOURCE_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f9b0a23e533c46412e30abdde8d5fff1e1ff06ae",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/QUALIFICATION_PROTOCOL_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "50caaaeace5c767664edfbb544d5e9485169573c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/QUALIFICATION_STATE.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "81a636d9a66533a40813aa9704b6868fa1c73ff1",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/qualify_clock_shape.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d80e4e482e0975e4eb1d5c1a9f4738447300f817",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/ROOT_OUTER_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3843a8bb1affa8c650e4acd1090e61441baa466c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/run_source_only.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "87bd4f0635da31c39f642d226bcb9b67b46cc5f1",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/SOURCE_AST.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e9cf849bed5bda85b420b6dfc0adeca3e9a1d1e1",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/SOURCE_MODEL_FINANCIAL_EXTENSION_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "48f40a21f2940281fd922274ff09889127c07f0c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/SOURCE_ONLY_EXECUTION_PROTOCOL_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "0c8d6efeef4bd31b660329a8a5e3dd0072f1745a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/SOURCE_ONLY_STATE.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "468af0058b10c5fd6b2dff9696516fb9638d152d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/SOURCE_PAYLOAD_BUILD.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3a0d027f118e2c0f3d232179fa76df0f7c6b5068",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/clock_shape_operator_20261231_r15/THETA_INTERFACE_OUTER_STATIC_REVIEW_C858.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d0d189c2758bcaa7018a7e4c5ecd0e36d3da1755",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/localize_saved.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9198243e1208d65e942412d02157bb49d9fa3a61",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/PROTOCOL_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "55c90d76f48a36b42f08708a3227701b8178c3f1",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/ROOT_SOURCE_WRAPPER_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "99d636661c20d829fc0cf083ad85de06e83efcd3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/runner/dispatch_v1/EXECUTION_PLAN.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "08f9bd0842dabd8c4efca42dde5db4eb8bf8927e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/runner/dispatch_v1/FORMAL_INPUT_CONTRACT_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "40dcd89141194e2a9c896e927e204ee7ef542745",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/runner/dispatch_v1/KAGGLE_OPERATOR_START.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "329cb08ef5e7e85d632c01457ae935b66264b0ed",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/runner/dispatch_v1/KAGGLE_OPERATOR_TERMINAL.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "30f2f39c7c05362bf3eb59918bb1edc86c13350f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/runner/dispatch_v1/KAGGLE_READINESS.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b1372384cbebeb246bd524a73cd8248ffde2a5c7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/runner/dispatch_v1/LAUNCH_WRAPPER.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a5b915f9dd8a52febf1f9b9243b93cf179f7b6cf",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/runner/dispatch_v1/PREPARATION_OPERATOR_START.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5f490e848a3bfed7685bf0e698d3a499d91e9dab",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/runner/dispatch_v1/PREPARATION_OPERATOR_TERMINAL.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "852f2b351d97541d90da3cd946ed0c1f070be5c5",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/runner/dispatch_v1/TRANSPORT_PREPARATION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3e570f1307ca6997c8b678e231d6c1597f6b1af0",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/runner/RESOURCE_CONTRACT_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f1b07fc09c565e6613b8989c8cb94c550d613ad7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/runner/run_isolated.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "c7713ece151bc510a0682414f2d925175733c099",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/runner/RUNNER_MANIFEST.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "85d06674e0df1a7399d21a73aad603865b2bb50b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/runner/STATIC_PREPARATION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3783e66934e3faea4be07795ee70710457200d49",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/SOURCE_MANIFEST.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e530d51179a62659b20975610c50fe458b9df7bd",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/STATIC_PREPARATION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4b01075a18e8ba28b4fe1fd89d04525741399aa7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_local_time_bound_20261231_r10/THEORY_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4545cadb5a8c53429126155943e7369c29f8b7a7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/ARCHIVE_INVENTORY.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "cf229e0e79c2199d858a488639374d33f83ea34b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/ARCHIVE_PROCESSING_OPERATOR_START.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "03e127a3256c7bd48454575513e0ca4b5776fa8a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/ARCHIVE_PROCESSING_OPERATOR_TERMINAL.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "32eee27ca6bbf2f0f608e61b5f7e468600142ad9",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/ARCHIVE_PROCESSING.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6813ae6c9ec6c7b0db6bdafec1db5f2d30ae3431",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/archive_saved.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "255d3a0b53cbd5d42eccdbdad1fd6f04c4c67c7e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/OPERATOR_START.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "798aedb9747fbb5476e4cca5d29d0af1dee7e3bb",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/OPERATOR_STDERR.log",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/OPERATOR_STDOUT.log",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5b8a001b44cc758c8a607c62dfa55bd8bd49bfce",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/OPERATOR_TERMINAL.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "abe1861bba7916b756e19777fc321ec5c9dd5e63",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/R9_SIGNED_REFINED_V1.zip",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "31edd8b8da89a7be3052ef057a4fd1fc677a5ce1",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/raw/science/EXECUTION_RECEIPT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "628029ae02579fe8b39c3bc352a99a6d5da06fd9",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/raw/science/RESULTS_STARTED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "033c3b59b5c9f046a9d4199cfdf705041b40d184",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/raw/science/RESULTS.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d14ec98e28a225a7a9987a368689c6be89f55b42",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/raw/STDERR.log",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/raw/STDOUT.log",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8ec752b957020a3640b6c83cd97afddb2532522b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/raw/WRAPPER_BEFORE_LAUNCH.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3630f79eef21b34f9a17ab59b92a479db30b8a1c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/raw/WRAPPER_PRE_ARCHIVE.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "90c0b2eb7a44e79309c1c0869a9a8f62438521d8",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/raw/WRAPPER_STARTED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5ea37595ca288217e73557a20273b2b17461ad85",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/raw/WRAPPER_STATUS.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "2d40534cfc83de938a8c0d6bb9af9b588a71d7da",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/raw/WRAPPER_WORKER_CREATED.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f813b009a841afeb0b912612ef46279d8474a213",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/READ_MANIFEST.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e4a6040c757e18b9d6626f0ed41f25962fa489dd",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/README_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "1c16411150bfae4fa499632caf37f99418e0a541",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/SIX_CHANNEL_DECOMPOSITION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5ea0aff89647b94e83f132928c3d8cfbc3d5f8cc",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/TRANSFER_RECORD.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "82da84f3c0b6bfb3233fd39e0cd3470d5669d07e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/transfer/FAILED_READ_34.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4e8238cfa6a7d71340d64640aebb25504c7be8a3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/transfer/FAILED_READ_37.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4e8238cfa6a7d71340d64640aebb25504c7be8a3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/transfer/FAILED_READ_41.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4e8238cfa6a7d71340d64640aebb25504c7be8a3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/results_v1/transfer/FAILED_READ_44.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4e8238cfa6a7d71340d64640aebb25504c7be8a3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/ROOT_SCIENCE_SOURCE_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6da88efa7b55840e2371de2542a3160aab7ff392",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/dispatch_v1/DISPATCH_PROTOCOL_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "75bd6aa8322c10dcae798e0499d3e6c2f11dcb4d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/dispatch_v1/EXECUTION_PLAN.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8c9adfa51420c8d703d3607f81dc01a4c4f80aab",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/dispatch_v1/FORMAL_INPUT_CONTRACT_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5c776b95f710a514e0921163ff95f1c37b622019",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/dispatch_v1/LAUNCH_WRAPPER.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "899500252f51187cf85fc91df8248fd43e92b065",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/dispatch_v1/PREPARATION_INPUTS.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e72d1a124f8553241ce352d37b340a128b1b7a6f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/dispatch_v1/PREPARATION_OPERATOR_START.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "58b01979661b7f621587a7fe7ba940470825725e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/dispatch_v1/PREPARATION_OPERATOR_TERMINAL.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a5fd329cc948966ed7f0b8e6c1d4cb97a5ce9795",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/dispatch_v1/PREPARATION_RECEIPT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d39d788a94bb56809913796c7f10027944b18a7a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/dispatch_v1/PREPARE_DISPATCH.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "1859e887a031f5ac320be259b423e2b22ded0d0f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/dispatch_v1/ROOT_DISPATCH_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d84b73b7896fc8b674e04c981db8d58d37a309c4",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/dispatch_v1/routing/COLAB_ENTRYPOINT_OBSERVATION.txt",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "70584dd74ee445221bba9881a868714a56eac2da",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/dispatch_v1/routing/KAGGLE_EVALUATE_REQUEST.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e078a3f61b6791d6893f66f4964c7e6bf80d63c7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/dispatch_v1/routing/KAGGLE_EVALUATE_START.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5e3ba6089e80cbb42d81ead40d7088cf55d525ae",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/dispatch_v1/routing/KAGGLE_EVALUATE_STDOUT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "68a21f332b694d2de3e48b0d64ec041dff4651df",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/dispatch_v1/routing/KAGGLE_EVALUATE_TERMINAL.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "290ce5bf8400754899382b65425d206a10a76061",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/preparation/DECLARED_REPLACEMENTS.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6889aefb2306fa8f9d13d248a72270da56a8eec4",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/preparation/OPERATOR_START.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "2f2fcadfb743d47f2d44657c3b77e877e6f70acf",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/preparation/OPERATOR_TERMINAL.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "553ff444a0efa35a8a5e2893358a25bb476102a6",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/preparation/ORIGINAL_R8_RUNNER.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "dec533c3cd3fd67eb0d93ef17c2bbf5417c17d34",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/preparation/PREPARATION_INPUTS.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "251b98960ddc64e3c203b75e71b82415bfaf1d0d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/preparation/PREPARATION_RECEIPT.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "feef1697d63a3110af6b97efa38f10dc76c9ccd7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/preparation/PREPARE_WRAPPER.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "ad99d0f64c8574c6319e7e1786378755716ce207",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/PROTOCOL_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b247d7300553aee40e1c278b3551e430ac9520fc",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/ROOT_WRAPPER_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "31827e982f69fea25697d79cf493c97cf64c3da6",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/run_isolated.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "62aa09bf3492ce071a3a033ef846d66b55900ac5",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/RUNNER_MANIFEST.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f79838c272f740f36e9d9b50c06f3edceaf166c2",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/ctmc_signed_refined_bound_20261231_r9/runner/SOURCE_REVISION.diff",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "972ad12abb85c8573704a8d22e6a5cf00a89ee81",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/hex_format_check.rs",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "c8a0f4279ca46329f40c2d0ca804b32d56bbd3c7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/HEXFIX_EQUIVALENCE_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "45abc112892112f81009c8186c97d2698b7e9e61",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/HEXFIX_QUALIFICATION_INPUTS.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f088c8b2adc4cfaec1f412e93375256375baeb9c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/HEXFIX_QUALIFICATION_PROTOCOL_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "44b974cd1bc4834e265a30a477e3ac798b1078c7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/HEXFIX_QUALIFIER.diff",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "1fbffef629c6717d87e442e5ec193ac04020d930",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/HEXFIX_REVISION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b5f78a69f0d685cf44e7c6db3d52ac2a73680b92",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/HEXFIX_SOURCE.diff",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "30e7726bb85d6dab42e2bee1fad759a5208c0e20",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/hexfix_source/src/mcp/runtime/jobs_record_observe_tests.rs",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "eb6c23f9c9c7f20380d23848c139a72ce77f7ada",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/hexfix_source/src/mcp/runtime/jobs_record_observe.rs",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "dc3a1f955b45f64b73790b55401830947b62c079",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/HEXFIX_STATIC_CHECK.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d0d1da078049bc483ec1aa8b02f23bdf13e87152",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/launch_observer_hexfix.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e40d0f4488ec2bf2a531cbdbb830f91bda91db5c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/prepare_observer_hexfix.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a1b88d227fa1355ab0f173bde652eb3c37676b31",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/COLLECTION_ORIGINAL.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "370ef423a2adbaed2eeee6cada8ebb579be9abe4",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/EXECUTION_PUBLIC.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3be673694658002f40011b346669a7761505698e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/hex_format_check.rs",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "c8a0f4279ca46329f40c2d0ca804b32d56bbd3c7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/HEXFIX_REVISION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b5f78a69f0d685cf44e7c6db3d52ac2a73680b92",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/logs/format_check_compile.stderr",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/logs/format_check_compile.stdout",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/logs/format_check_run.stderr",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/logs/format_check_run.stdout",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "1be02f7d55d70b560e3607a49eeda6785f2a568f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/logs/nextest_version.stderr",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/logs/nextest_version.stdout",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "dd1614345e0d9a8dd9b85d8ce8c08590f64c742c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/logs/no_default_check.stderr",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8b7cc3885dcebf0d0489ec959f6a857886ef433c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/logs/no_default_check.stdout",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/logs/rust_version.stderr",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/logs/rust_version.stdout",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6a918f1ffa8e85538fc4c43679f0e746a349ba10",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/OBSERVER_QUALIFICATION_PUBLIC.zip",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "2d4ce284c3715db3357c558ef69195594bcfe3cc",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/PREPARATION_STDOUT_ORIGINAL.jsonl",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6cb229107862e3f05b9ab981a2ba34d2bda86e38",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/PUBLICATION_MANIFEST.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "52552d86df8fce303f8e0d25af52c38568626c59",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/qualify_observer.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "0900661db16dd92e03d561f2986360bc49c2b1ae",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/RESULTS_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3d1a76f8162518b8080f0a214d4373d485f823d3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/TERMINAL_STDOUT_ORIGINAL.jsonl",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "de4beb62c42887dd49047b9011c7555242674e3d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_a2ddeab4_failed/VALIDATION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "de4384aaf888aab3cbded7d9ef62a0f8f201316a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_e2830d13_failed/COLLECTION_ORIGINAL.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "017cca254513fdbf0301027e08593a10bed0ba71",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_e2830d13_failed/logs/nextest_version.stderr",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_e2830d13_failed/logs/nextest_version.stdout",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "dd1614345e0d9a8dd9b85d8ce8c08590f64c742c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_e2830d13_failed/logs/no_default_check.stderr",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "82ff6355d4ae7104059c651d921cdf230caf1e03",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_e2830d13_failed/logs/no_default_check.stdout",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_e2830d13_failed/logs/rust_version.stderr",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_e2830d13_failed/logs/rust_version.stdout",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6a918f1ffa8e85538fc4c43679f0e746a349ba10",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_e2830d13_failed/OBSERVER_QUALIFICATION_PUBLIC.zip",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "ec027a50e6719a8330ae12b3a594466872dc5b1e",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_e2830d13_failed/PUBLICATION_MANIFEST.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "296e361adb7fc52c0fd4d36eaafcc05cb74d8c6c",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_e2830d13_failed/qualify_observer.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "c5475e27fc107f70b98365631c3b1d46a948ef17",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_e2830d13_failed/RESULTS_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "2f3e19011f383d09923fb953e6dc53504560a7a8",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_e2830d13_failed/TERMINAL_PUBLIC.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4a80f0712837ba8b5d2db3d9cff1cd333b6a7c97",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_e2830d13_failed/TERMINAL_STDOUT_ORIGINAL.jsonl",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8cb3dd9ef63645e1ad23333f8f3f6f56b751e290",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualification_pocket4_e2830d13_failed/VALIDATION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d1d5721bc1cf336d4c1d5cf80a71de8d172a2b3b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/qualify_observer_hexfix.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "0900661db16dd92e03d561f2986360bc49c2b1ae",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery/ROOT_HEXFIX_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f82252c29c6258dd70654ea5506c3c9ad1c3d0bc",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_20261231/__init__.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "18bcdaac331fa7b40d6fadabdcf5f8c59613d8f3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_20261231/compiler.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b5ca56fbe1db20b7eb216e32b87a909a9f399858",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/__init__.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f878fb4b40f8ddca9681110ee61cf157245a0058",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/ABI_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3f29d1bd50b1d7fae88d92097aae8b8a5375348f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/adapter.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f21fddcafc5b3b69c0bfb76c034a33fee0325720",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/build.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "83d506fde10732e1bd3084eb1efffe06228f3882",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/integer_mass_bellman.hepta",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "43fe377bd3186fe78544efccf0f990fd9d6d1b9a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/layout.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "c4f059bc76c7fc8ff1190b9c3db60c0263e642ba",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/prepare_review.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "800c074bf88b63ee8c3edc93ba28e64d6faecb1a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/QUALIFICATION_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "0d3901a6e7d967e4c13659b663466d20112b87bc",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/qualify_native.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "690db2285064a58706ff6f4e9a50d007f2d73e73",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/raw.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "ee5703f3446fc18853002e6f52187fbf82e508cc",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/README.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "605c823b9cd83188160896cddd046c2c70ab5b9a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/static_check.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9b8b7bdcd8e961d6b14e50a7a3b4b61d39e37f6d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/test_adapter.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9ccf7f5bb0af8f2896582687f7bec1532362fafb",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/algebra_controls.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "385dd06c3da9700fb4c9d9e4b3e6c5a8c412852d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/build_payload.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "eb855fb22e0faf15321f485fd194a111b20f1c8b",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/EDITOR_SOURCE_MANIFEST.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "a7c04119752fb9fc974abd6d511e426f6d64fa79",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/EXECUTION_SOURCE_MANIFEST.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "dc404ddc753586bf7ae5dd4f0d7f525c45a09ee5",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/EXECUTION_SOURCE_STATE.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "168927d13806dc105dbb3e675064adcae67acd47",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/FACTORY_IDENTITY_REVISION_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8ee923014057a2579d87093c182c57588ef4f8ef",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/FACTORY_IDENTITY_REVISION.diff",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "3feae6884a72afcfb4ed8fa9e8fcc62c81e92fbe",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/INDEPENDENT_CORE_REVIEW_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "6fa0029e44d7d36ba9fa5249cbd20b7f45dbf3d0",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/INDEPENDENT_CORE_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "01f85b6e90c0de9f3f268815ea84bf64ccdb4584",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/jet_core.py",
+      "status": "modified",
+      "old_sha": "237ed80fe445a7d4e49d6f9d70fb8b2af02f9468",
+      "new_sha": "10b7f1b0c72130b5dd7e714eac1cb79feef08974",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/JET_EDITOR_AST_EXECUTION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "50b4a1a9545d567aed24f2c612bbd00ecb8d8048",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/JET_EDITOR_AST_ONLY.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "2cc51bc8cfc9b43afaf202bed764aa248f1a5c29",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/JET_SOURCE_MANIFEST.json",
+      "status": "modified",
+      "old_sha": "77b59b4cbefeb3cead18f47002fe075aae9c4787",
+      "new_sha": "adda45824aa078ccf36bb50ce48fdea6e8ca27f6",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/multi_target_edit.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "d8ff8747c716aaa86466320cd4c0eb0d7eba9de4",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/MULTI_TARGET_PROTOCOL_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "4c13301408549f264e33ef69d71061d910e5eed3",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/ORDINARY_INPUT_BINDING_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "1f8c043f2b58527dc8477123e8386ba87c10e13f",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/QUALIFICATION_PROTOCOL_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "9e52d595c49a1c4dfbfae842ded7bc2f25e484b6",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/QUALIFIER_AST_EXECUTOR.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "60f1aa85fb6fda0cc3b95e40f3e7e731a6d25671",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/QUALIFIER_AST_ONLY.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5c9812e3060e425c347c9b0b92dc3ccf5f82bb39",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/QUALIFIER_SOURCE_STATE.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "51367976de4365ca49b7330da574f113acf79c96",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/qualify.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "5e4d58ce7f17de3c3ee3a0752ba372c5cec3b33a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/RESOURCE_CONTRACT_ZH.md",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "c1dfa91c4a5a0d3a32ea80dee65e6f4ad091f709",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/ROOT_CORE_EDITOR_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "178814a00bcd6685d4275cf919c313c4b7b24f12",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/ROOT_OUTER_REVIEW.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "2f9f44f9488575e1f7930449d14bbe1c8ff30dd4",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/run_isolated.py",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "8908c525453afd1e46a5735710974926fdfecdfa",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/SCIENCE_SOURCE_MANIFEST.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "1741ff632d9ce380af6df1c289525e9d08c02d61",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/SIGNAL_CONTROL_AST_ONLY.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "f61032c860cf2b278a7b616d3c78220df6486a0a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/SIGNAL_CONTROL_REVISION.diff",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "27977f9da738f3cc40e5f918f0bd87509720cec1",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/SIGNAL_CONTROL_REVISION.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "0058ee1bcf26b3a0748918b99510c9c176bc0589",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/SOURCE_MODEL_CORE_STATIC_REVIEW_E968.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "26a59b2555a113afe1bfed3e8421d0b8cdbc3083",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/SOURCE_MODEL_EDITOR_REVIEW_89CE.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "827bc87471f6b3384ea2253ac17eac89d4ccc3b7",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/WRAPPER_AST_EXECUTOR.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "49d7aacaec33d33353990cd9894881db2467573d",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/WRAPPER_AST_ONLY.json",
+      "status": "added",
+      "old_sha": null,
+      "new_sha": "b0eb0a1aec423778a3d6c7e1a5344c1d61f4e351",
+      "old_mode": null,
+      "new_mode": "100644",
+      "new_type": "blob"
+    }
+  ]
+}
