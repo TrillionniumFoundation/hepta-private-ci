@@ -1,0 +1,172 @@
+{
+  "schema": "pft971240.hia-shr32-non-smt-operator.v1",
+  "status": "non_smt_units_passed_smt_qualification_pending",
+  "freeze_sha256": "40937b19dcaa1b660f7586a123096e687f0912268a429ad4b7e5c46c67b73f3a",
+  "child_launch_attempted": true,
+  "child_launch_completed": true,
+  "child_terminated": true,
+  "requested": {
+    "cpus": 1,
+    "memory_bytes": 536870912,
+    "cpu_seconds_soft": 30,
+    "cpu_seconds_hard": 31,
+    "wall_seconds": 60
+  },
+  "hia_service_requests": 0,
+  "native_images_built": 0,
+  "native_images_loaded": 0,
+  "smt_solver_calls": 0,
+  "returncode": 0,
+  "child_stdout_sha256": "e2f7b94327dd6b3db4a3911c50ac89f44ab384a5c7016d217261573729286834",
+  "child_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "report_sha256": "4ed1a3a163d94064e57850c2d892760b653bb3f5ada05c88a847c4755653c92b",
+  "methods_run": 9,
+  "required_pinned_z3_qualification_pending": true,
+  "child_cost": {
+    "wall_seconds": 0.6200492010000289,
+    "cpu_seconds": 0.521377,
+    "peak_rss_kib": 19616,
+    "scope": "wall is operator launch-through-result-validation; CPU/RSS is exactly one child; not HIA/native or full research cost"
+  },
+  "source_before": {
+    "HIA_SCALAR_CALL_SHR32_V1.patch": {
+      "bytes": 10170,
+      "sha256": "5575e682991c9ced3dccc58ad7c2cf51e1a1904ecea4f64b3bc3a0a1a0869813"
+    },
+    "PATCH_AND_QUALIFICATION_PLAN_V1_ZH.md": {
+      "bytes": 6943,
+      "sha256": "d9dfc384df277116c75d8d43c4a15100857c95d141c9aa936a66a79d7dc08109"
+    },
+    "SOURCE_IDENTITIES_V1.json": {
+      "bytes": 1130,
+      "sha256": "ef6b7e546fb130a4594d0471c11d733a02583c01db23595f0fd2b8f5397a7e5e"
+    },
+    "original/hepta/hia_machine_x64.py": {
+      "bytes": 15725,
+      "sha256": "8f0ee4e739c56c2465594e49f2da0f007a57236c06a1a70832af99e5d6aae875"
+    },
+    "original/hepta/hia_program_native.py": {
+      "bytes": 60943,
+      "sha256": "32b2d3462726775686f43380a8c5667dcb67a623f1851b89fa2009135567078e"
+    },
+    "original/hepta/hia_safe_core.py": {
+      "bytes": 57903,
+      "sha256": "fbe0eaafdbfb7a7e17d0460105d8db07f55dbeb7d594a320dcb6b824f9e51b78"
+    },
+    "original/hepta/hia_safe_core_discovery.py": {
+      "bytes": 5323,
+      "sha256": "ddbeeb8286881ecd3ef91b904c95fe4bb6edee62c3053b2d5906249ed38a24e1"
+    },
+    "original/hepta/hia_safe_core_x64.py": {
+      "bytes": 27292,
+      "sha256": "dc28de7fed8e351147e6d976f93faebb14ac105b585b81ee96094a907a0058d9"
+    },
+    "patched/hepta/hia_safe_core.py": {
+      "bytes": 59751,
+      "sha256": "04721073e033eb47e4f40b8b0ad7ab7de7e9493053b43008028eadbdfe2e42eb"
+    },
+    "patched/hepta/hia_safe_core_discovery.py": {
+      "bytes": 5854,
+      "sha256": "4a79f06dd5c002e1aac116729a1679f14820c9b59fde747ba8dce7caba3ac000"
+    },
+    "patched/hepta/hia_safe_core_x64.py": {
+      "bytes": 28500,
+      "sha256": "8566837f0221779b6ccede9d04c85fe7e6cf193818923d8783080ec679bb35d4"
+    },
+    "retained/COMPARE_U64_PRODUCTS_PROPOSAL.core.json": {
+      "bytes": 3946,
+      "sha256": "24448f579f54653e3bb8c390eb97161c656386309ff5c1fca4ab09baca142f29"
+    },
+    "retained/HIA_INTEGER_PUBLIC_RESULTS_V1.json": {
+      "bytes": 8364,
+      "sha256": "5c4acd5a907396a1894cd5b0121ba7553532d13c19716b0fc1e186f60921be38"
+    },
+    "retained/contracts/SCALAR_CALL_PROFILE.json": {
+      "bytes": 2149,
+      "sha256": "a5e07e3bd9813c1d3672268f82eee911c61f89ea5ddcf743fd909afd4b5c3426"
+    },
+    "retained/contracts/SCALAR_CALL_RESOURCE.json": {
+      "bytes": 11498,
+      "sha256": "0bc0d4d6cd57025bb20b3058f855ed38b3314a8b476488b1aedd3dbe0e7ae801"
+    },
+    "run_non_smt_controls.py": {
+      "bytes": 4477,
+      "sha256": "d24be9ef2fa056815f63b4ed7de1ffd3f8607022d5b5c6a9cabe3e173a60841b"
+    },
+    "test_scope_decode.py": {
+      "bytes": 9707,
+      "sha256": "541594f0d29379b9f85c6a698ffd1dba7c873d9faa7e6e043b81dc6de9388a89"
+    }
+  },
+  "source_after": {
+    "HIA_SCALAR_CALL_SHR32_V1.patch": {
+      "bytes": 10170,
+      "sha256": "5575e682991c9ced3dccc58ad7c2cf51e1a1904ecea4f64b3bc3a0a1a0869813"
+    },
+    "PATCH_AND_QUALIFICATION_PLAN_V1_ZH.md": {
+      "bytes": 6943,
+      "sha256": "d9dfc384df277116c75d8d43c4a15100857c95d141c9aa936a66a79d7dc08109"
+    },
+    "SOURCE_IDENTITIES_V1.json": {
+      "bytes": 1130,
+      "sha256": "ef6b7e546fb130a4594d0471c11d733a02583c01db23595f0fd2b8f5397a7e5e"
+    },
+    "original/hepta/hia_machine_x64.py": {
+      "bytes": 15725,
+      "sha256": "8f0ee4e739c56c2465594e49f2da0f007a57236c06a1a70832af99e5d6aae875"
+    },
+    "original/hepta/hia_program_native.py": {
+      "bytes": 60943,
+      "sha256": "32b2d3462726775686f43380a8c5667dcb67a623f1851b89fa2009135567078e"
+    },
+    "original/hepta/hia_safe_core.py": {
+      "bytes": 57903,
+      "sha256": "fbe0eaafdbfb7a7e17d0460105d8db07f55dbeb7d594a320dcb6b824f9e51b78"
+    },
+    "original/hepta/hia_safe_core_discovery.py": {
+      "bytes": 5323,
+      "sha256": "ddbeeb8286881ecd3ef91b904c95fe4bb6edee62c3053b2d5906249ed38a24e1"
+    },
+    "original/hepta/hia_safe_core_x64.py": {
+      "bytes": 27292,
+      "sha256": "dc28de7fed8e351147e6d976f93faebb14ac105b585b81ee96094a907a0058d9"
+    },
+    "patched/hepta/hia_safe_core.py": {
+      "bytes": 59751,
+      "sha256": "04721073e033eb47e4f40b8b0ad7ab7de7e9493053b43008028eadbdfe2e42eb"
+    },
+    "patched/hepta/hia_safe_core_discovery.py": {
+      "bytes": 5854,
+      "sha256": "4a79f06dd5c002e1aac116729a1679f14820c9b59fde747ba8dce7caba3ac000"
+    },
+    "patched/hepta/hia_safe_core_x64.py": {
+      "bytes": 28500,
+      "sha256": "8566837f0221779b6ccede9d04c85fe7e6cf193818923d8783080ec679bb35d4"
+    },
+    "retained/COMPARE_U64_PRODUCTS_PROPOSAL.core.json": {
+      "bytes": 3946,
+      "sha256": "24448f579f54653e3bb8c390eb97161c656386309ff5c1fca4ab09baca142f29"
+    },
+    "retained/HIA_INTEGER_PUBLIC_RESULTS_V1.json": {
+      "bytes": 8364,
+      "sha256": "5c4acd5a907396a1894cd5b0121ba7553532d13c19716b0fc1e186f60921be38"
+    },
+    "retained/contracts/SCALAR_CALL_PROFILE.json": {
+      "bytes": 2149,
+      "sha256": "a5e07e3bd9813c1d3672268f82eee911c61f89ea5ddcf743fd909afd4b5c3426"
+    },
+    "retained/contracts/SCALAR_CALL_RESOURCE.json": {
+      "bytes": 11498,
+      "sha256": "0bc0d4d6cd57025bb20b3058f855ed38b3314a8b476488b1aedd3dbe0e7ae801"
+    },
+    "run_non_smt_controls.py": {
+      "bytes": 4477,
+      "sha256": "d24be9ef2fa056815f63b4ed7de1ffd3f8607022d5b5c6a9cabe3e173a60841b"
+    },
+    "test_scope_decode.py": {
+      "bytes": 9707,
+      "sha256": "541594f0d29379b9f85c6a698ffd1dba7c873d9faa7e6e043b81dc6de9388a89"
+    }
+  },
+  "source_unchanged": true
+}

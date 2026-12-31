@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.interval-point.qualification-union.v1",
+  "qualified_for_actual_protocol_review": true,
+  "actual_science_runs": 0,
+  "control_attempts_total": 27,
+  "passed_attempts_total": 21,
+  "failed_attempts_preserved": 6,
+  "named_requirements": 21,
+  "first_round": {
+    "attempts": 21,
+    "passed": 15,
+    "failed": 6
+  },
+  "supplement": {
+    "attempts": 6,
+    "passed": 6,
+    "prior15_reruns": 0,
+    "old_small_solves_rerun": 0
+  },
+  "counts": {
+    "actual_NPZ_reads": 0,
+    "expected_rejections": 27,
+    "inclusion_checks": 297,
+    "model_forwards": 0,
+    "new_solves_attempted": 6,
+    "new_solves_completed": 5,
+    "old_reference_solves_attempted": 2,
+    "old_reference_solves_completed": 2
+  },
+  "independent_reference_counts": {
+    "local_quadratic_derivatives": 33,
+    "point_oracles": 22,
+    "vector_inner_products": 1083,
+    "vector_norm_evaluations": 125
+  },
+  "failure_cause": "Independent reference intersection denominator b-b instead of b-bb; interval core unchanged",
+  "prior_failed_signed_reference_case": {
+    "overlap_assertions_executed_before_failure": true,
+    "numeric_answers_not_retained_in_failed_case_details": true,
+    "best_point_energy_check_completed_by_one_new_small_solve_in_v2": true
+  },
+  "core_sources": {
+    "interval_arithmetic.py": {
+      "bytes": 9539,
+      "sha256": "a7a773cdc8b0fd52af189f4d9c539eff9a7b3c64967684810d666dd358f71483"
+    },
+    "interval_point_oracle.py": {
+      "bytes": 14584,
+      "sha256": "d244566179d80e67c8779a083d78dabeff091b484aa6f2634a59996bebd27f71"
+    },
+    "interval_solver.py": {
+      "bytes": 5384,
+      "sha256": "371f816fc208ad0def7e7479f0fb0772db462577f85f25c8e1aff305bbed535a"
+    }
+  },
+  "resources": {
+    "round1": {
+      "complete_child_cost_available": true,
+      "cpu_system_seconds": 0.08907999999999999,
+      "cpu_user_seconds": 1.7819319999999998,
+      "peak_rss_kib": 27752,
+      "scope": "entire new controls child including conversion, imports, old small references, serialization and bounded reap",
+      "wall_seconds": 1.9811933349997162
+    },
+    "round2": {
+      "complete_child_cost_available": true,
+      "cpu_system_seconds": 0.07962799999999999,
+      "cpu_user_seconds": 0.705359,
+      "peak_rss_kib": 26840,
+      "scope": "entire new controls child including conversion, imports, old small references, serialization and bounded reap",
+      "wall_seconds": 0.8436840209997172
+    },
+    "sum_child_wall_seconds": 2.8248773559994333,
+    "sum_child_cpu_user_seconds": 2.487291,
+    "sum_child_cpu_system_seconds": 0.16870799999999997,
+    "max_observed_child_peak_rss_kib": 27752
+  },
+  "evidence": [
+    {
+      "name": "qualification_v1/CONTROLS.json",
+      "bytes": 203725,
+      "sha256": "7ba8b7f299d9b15130b9999bdcead32aa0bc70633d459bd70b99bd54e0f60809"
+    },
+    {
+      "name": "qualification_v1/OPERATOR_RECEIPT.json",
+      "bytes": 5580,
+      "sha256": "fdd0ac023a456f709e7b78cdac585be1f034201c5abb8bcf76c6f226c1ed5af4"
+    },
+    {
+      "name": "qualification_v2/CONTROLS.json",
+      "bytes": 45702,
+      "sha256": "57a5d2b22788b48e766adc422b09d5211514ef545f46cbb023e77ceec9263d6a"
+    },
+    {
+      "name": "qualification_v2/OPERATOR_RECEIPT.json",
+      "bytes": 7419,
+      "sha256": "0ee4dcd7bbf6c758426caf6c0a4296586b468423889a2ba09598f445148a0366"
+    }
+  ],
+  "limits": [
+    "Conditional on correctly rounded binary64/nextafter and gradual underflow execution model",
+    "Single-process logical workers; physical network not measured",
+    "Synthetic qualification; no real speed or stored-weight optimum claim"
+  ]
+}
+

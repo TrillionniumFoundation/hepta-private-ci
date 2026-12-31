@@ -1,0 +1,15 @@
+{
+  "schema": "pft971240.hia-shr32-readback-validation-note.v1",
+  "status": "all_original_bytes_and_query_fields_match",
+  "initial_local_check": "an overstrict equality between the complete report query and its earlier completion trace row raised AssertionError; the 12 positive machine rows add three metadata fields after the trace append",
+  "exact_correction": "require all completion-trace fields equal corresponding report fields, with only machine_bytes_hex/decoded_instructions/machine_steps additionally present for indices2..13",
+  "original_files_modified": 0,
+  "scientific_reruns": 0,
+  "remote_rereads_after_local_assertion": 0,
+  "failed_library_create": "explicit local missing-file error before artifact existed; no Library item was created",
+  "counts": {
+    "query_files": 16,
+    "trace_rows": 32,
+    "matched_operator_output_files": 20
+  }
+}

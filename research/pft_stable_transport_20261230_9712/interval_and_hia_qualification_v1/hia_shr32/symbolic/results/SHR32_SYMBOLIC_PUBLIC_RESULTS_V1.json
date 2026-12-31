@@ -1,0 +1,342 @@
+{
+  "actual_cgroup_independently_observed": false,
+  "actual_process": {
+    "address_space_limit": [
+      536870912,
+      536870912
+    ],
+    "cpu_affinity": [
+      0
+    ],
+    "cpu_seconds_limit": [
+      60,
+      61
+    ],
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]"
+  },
+  "child_process_limits_observed_and_checked": true,
+  "cost": {
+    "child_cpu_seconds": 0.523381,
+    "child_peak_rss_kib": 83520,
+    "full_research_cost_complete": false,
+    "nested_model_and_unit_wall_seconds": 0.4487322079949081,
+    "nested_query_wall_sum_seconds": 0.012842770665884018,
+    "readback_and_library_cost_included": false,
+    "scope": "operator launch-through-output-validation wall; one reaped child CPU/RSS; nested query times not added",
+    "wall_measurement_scope_precise": "operator start before source-before check through result validation/cleanup; excludes final source-after check/output inventory/receipt write",
+    "wall_seconds": 0.5548036808613688
+  },
+  "counts": {
+    "core_model_attempted": 4,
+    "core_model_completed": 1,
+    "core_model_rejected": 3,
+    "machine_model_attempted": 23,
+    "machine_model_completed": 15,
+    "machine_model_rejected": 8,
+    "mutant_models": 2,
+    "numeric_boundary_checks": 104
+  },
+  "dependency_installs": 0,
+  "distinct_query_file_sha256": 13,
+  "elf_binding": false,
+  "errors": 0,
+  "failures": 0,
+  "full_wide_u64_chain_complete": false,
+  "hia_native_images_built_or_executed": 0,
+  "hia_service_requests": 0,
+  "identities": {
+    "raw_operator_sha256": "a95627dbc7f166bfdaed40d007c45639f49db2369c86e52d7e845b3c2d97b7ea",
+    "raw_results_sha256": "a012e8ca770afe357d4387481400ce14566daf55ac13dad0fcf6a44eb5e594f2",
+    "source_archive_sha256": "82de968a4c1d3ed112842d2ec871926ceb1b7b506ab4d0a97ba0cde271f3881b",
+    "source_freeze_sha256": "71263d49289e6d12b50448a3b3734834e718e88db29165c093a2e0053658f340",
+    "summary_source_sha256": "07fa1953971267f8cfc1186b3329872042c3fc1b03e0cfb74d3d7c3d9695f27c"
+  },
+  "kernel_proof_of_hardware_isa_or_checker_soundness": false,
+  "live_changes": 0,
+  "methods_run": 6,
+  "models_executed": 0,
+  "native_hia_proof_receipt_issued": false,
+  "npz_loads": 0,
+  "private_locators_redacted": true,
+  "qualification_processes": 1,
+  "qualification_reruns": 0,
+  "queries": [
+    {
+      "counterexample": {
+        "expected": "2147483648",
+        "mutant": "18446744071562067968",
+        "x": "9223372036854775808"
+      },
+      "expected": "sat",
+      "index": 0,
+      "name": "mutant_arithmetic_instead_of_logical",
+      "query_bytes": 265,
+      "query_sha256": "2d197b6db95327968e830e8d92e6dc58e75986e7ea76177b25d0615ee83c6c9e",
+      "result": "sat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.0015789929311722517
+    },
+    {
+      "expected": "unsat",
+      "index": 1,
+      "name": "core_unsigned_quotient",
+      "query_bytes": 243,
+      "query_sha256": "017093205beaa29d5fc0a9444674cea1680c756585049ec3f9f79674bfb5060b",
+      "result": "unsat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.0002713340800255537
+    },
+    {
+      "decoded_instructions": 4,
+      "expected": "unsat",
+      "index": 2,
+      "machine_bytes_hex": "4889f848b9200000000000000048d3e8c3",
+      "machine_steps": 4,
+      "name": "machine_32_False_value",
+      "query_bytes": 955,
+      "query_sha256": "2b35ab84b4de5231436d60bd47bc67af0abb35e00d6a591603e256e863bc36bc",
+      "result": "unsat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.0001838449388742447
+    },
+    {
+      "decoded_instructions": 7,
+      "expected": "unsat",
+      "index": 3,
+      "machine_bytes_hex": "4889f848b9200000000000000048d3e8400f92c048b9ff000000000000004821c8c3",
+      "machine_steps": 7,
+      "name": "machine_32_False_cf",
+      "query_bytes": 1063,
+      "query_sha256": "e06c6b4476df722d316b0c8fe55b226687d25464939a5fefd7f7f0c94eba21b0",
+      "result": "unsat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.000936176860705018
+    },
+    {
+      "decoded_instructions": 7,
+      "expected": "unsat",
+      "index": 4,
+      "machine_bytes_hex": "4889f848b9200000000000000048d3e8400f94c048b9ff000000000000004821c8c3",
+      "machine_steps": 7,
+      "name": "machine_32_False_zf",
+      "query_bytes": 1064,
+      "query_sha256": "d46a2e1b9f86e85444c6e91252dd6e6c7093fcb18c7bf97e3628a4fa9181fd08",
+      "result": "unsat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.0008920610416680574
+    },
+    {
+      "decoded_instructions": 4,
+      "expected": "unsat",
+      "index": 5,
+      "machine_bytes_hex": "4889f848b9600000000000000048d3e8c3",
+      "machine_steps": 4,
+      "name": "machine_96_False_value",
+      "query_bytes": 955,
+      "query_sha256": "0ce70441687e156a2794aef1b65860a9978cd7d0ccead9aaf91b461b92400452",
+      "result": "unsat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.00019138609059154987
+    },
+    {
+      "decoded_instructions": 7,
+      "expected": "unsat",
+      "index": 6,
+      "machine_bytes_hex": "4889f848b9600000000000000048d3e8400f92c048b9ff000000000000004821c8c3",
+      "machine_steps": 7,
+      "name": "machine_96_False_cf",
+      "query_bytes": 1063,
+      "query_sha256": "347a28af4c2dc7a742b062137c1f641309065f15d53af38b64a1e23eed51d149",
+      "result": "unsat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.0009978781454265118
+    },
+    {
+      "decoded_instructions": 7,
+      "expected": "unsat",
+      "index": 7,
+      "machine_bytes_hex": "4889f848b9600000000000000048d3e8400f94c048b9ff000000000000004821c8c3",
+      "machine_steps": 7,
+      "name": "machine_96_False_zf",
+      "query_bytes": 1064,
+      "query_sha256": "2cca69c130ecc3c4a24f93b97b4b07d416a535cb86dfee0839fb051fbcb5149e",
+      "result": "unsat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.0009701480157673359
+    },
+    {
+      "decoded_instructions": 4,
+      "expected": "unsat",
+      "index": 8,
+      "machine_bytes_hex": "4889f848b9a00000000000000048d3e8c3",
+      "machine_steps": 4,
+      "name": "machine_160_False_value",
+      "query_bytes": 955,
+      "query_sha256": "0ce70441687e156a2794aef1b65860a9978cd7d0ccead9aaf91b461b92400452",
+      "result": "unsat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.00019728299230337143
+    },
+    {
+      "decoded_instructions": 7,
+      "expected": "unsat",
+      "index": 9,
+      "machine_bytes_hex": "4889f848b9a00000000000000048d3e8400f92c048b9ff000000000000004821c8c3",
+      "machine_steps": 7,
+      "name": "machine_160_False_cf",
+      "query_bytes": 1063,
+      "query_sha256": "347a28af4c2dc7a742b062137c1f641309065f15d53af38b64a1e23eed51d149",
+      "result": "unsat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.0009538910817354918
+    },
+    {
+      "decoded_instructions": 7,
+      "expected": "unsat",
+      "index": 10,
+      "machine_bytes_hex": "4889f848b9a00000000000000048d3e8400f94c048b9ff000000000000004821c8c3",
+      "machine_steps": 7,
+      "name": "machine_160_False_zf",
+      "query_bytes": 1064,
+      "query_sha256": "2cca69c130ecc3c4a24f93b97b4b07d416a535cb86dfee0839fb051fbcb5149e",
+      "result": "unsat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.0008480311371386051
+    },
+    {
+      "decoded_instructions": 6,
+      "expected": "unsat",
+      "index": 11,
+      "machine_bytes_hex": "4889f84889f14883e1c04883c92048d3e8c3",
+      "machine_steps": 6,
+      "name": "machine_32_True_value",
+      "query_bytes": 955,
+      "query_sha256": "65d4fc1a5f197c00710092413fcb05b3d193884dc28f6102f10a2fdccb13b694",
+      "result": "unsat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.00018564402125775814
+    },
+    {
+      "decoded_instructions": 9,
+      "expected": "unsat",
+      "index": 12,
+      "machine_bytes_hex": "4889f84889f14883e1c04883c92048d3e8400f92c048b9ff000000000000004821c8c3",
+      "machine_steps": 9,
+      "name": "machine_32_True_cf",
+      "query_bytes": 1063,
+      "query_sha256": "ccfa21af0a569bfd60708ec04a42aa8c31435ae5bdd184058df748b724bc235c",
+      "result": "unsat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.0008778790943324566
+    },
+    {
+      "decoded_instructions": 9,
+      "expected": "unsat",
+      "index": 13,
+      "machine_bytes_hex": "4889f84889f14883e1c04883c92048d3e8400f94c048b9ff000000000000004821c8c3",
+      "machine_steps": 9,
+      "name": "machine_32_True_zf",
+      "query_bytes": 1064,
+      "query_sha256": "91ea08659958f4a5d213326d5a8fcb660a61263d1654545d3edf6d62692ac09c",
+      "result": "unsat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.0009288301225751638
+    },
+    {
+      "counterexample": {
+        "expected": "1",
+        "mutant": "0",
+        "x": "2147483648"
+      },
+      "expected": "sat",
+      "index": 14,
+      "name": "mutant_stale_cf",
+      "query_bytes": 348,
+      "query_sha256": "5e6708a20262d56b7a18c01ffe3f45f482c9b290cc7a2292f8a949433c48c434",
+      "result": "sat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.001507133012637496
+    },
+    {
+      "counterexample": {
+        "expected": "1",
+        "mutant": "0",
+        "x": "0"
+      },
+      "expected": "sat",
+      "index": 15,
+      "name": "mutant_stale_zf",
+      "query_bytes": 349,
+      "query_sha256": "136b4127be8ba7ba850534d980a63c64ffe6f0a4985183dc79f7fec12690b04d",
+      "result": "sat",
+      "status": "completed",
+      "timeout_ms": 1000,
+      "wall_seconds": 0.001322257099673152
+    }
+  ],
+  "query_instances": 16,
+  "sat_deliberately_mutated_model_queries": 3,
+  "schema": "pft971240.hia-shr32-symbolic-public-results.v1",
+  "scope": "AST-selected exact Core theory plus complete x64 model; artificial raw machine bytes",
+  "solver_identity": {
+    "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+    "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3",
+    "name": "Z3",
+    "version": "4.15.4"
+  },
+  "solver_native_library_loaded": true,
+  "source_before_after": {
+    "DEPENDENCY_IDENTITY_PUBLIC_V1.json": {
+      "bytes": 899,
+      "sha256": "1306f63859f96a900292fad06f3bab611baa587448ea0061fc9a9c0a8c379fd6"
+    },
+    "SOURCE_BINDING_V1.json": {
+      "bytes": 3062,
+      "sha256": "dcd8a77248738fffe4b42ad4b5204ef0ae0b885da088fee9c56d2c0726518d45"
+    },
+    "SYMBOLIC_UNIT_PROTOCOL_V1_ZH.md": {
+      "bytes": 5829,
+      "sha256": "0f661252f07dcd77a9ba7258776c31d8663658b568a386830edb8c9338bb70b1"
+    },
+    "core_source.py": {
+      "bytes": 59751,
+      "sha256": "04721073e033eb47e4f40b8b0ad7ab7de7e9493053b43008028eadbdfe2e42eb"
+    },
+    "machine_source.py": {
+      "bytes": 28500,
+      "sha256": "8566837f0221779b6ccede9d04c85fe7e6cf193818923d8783080ec679bb35d4"
+    },
+    "run_symbolic_units.py": {
+      "bytes": 8114,
+      "sha256": "e27a75214fbec76c18fb2f5e74f1cc5aac71c9088ba190118820ea182db2a159"
+    },
+    "test_symbolic_shr32.py": {
+      "bytes": 13619,
+      "sha256": "9f86ad07b7eeaa6874eecda70593238bbf37508b55c7f7150c19834772269495"
+    }
+  },
+  "source_unchanged": true,
+  "status": "passed_for_frozen_symbolic_units",
+  "trace_note": "12 machine rows add code/instruction/step metadata after the completion-trace append",
+  "trace_rows": 32,
+  "unittest_stdout": "test_arithmetic_shift_mutant_has_counterexample (__main__.Controls.test_arithmetic_shift_mutant_has_counterexample) ... ok\ntest_core_all_unsigned64_values (__main__.Controls.test_core_all_unsigned64_values) ... ok\ntest_core_wrong_count_and_width_rejected (__main__.Controls.test_core_wrong_count_and_width_rejected) ... ok\ntest_machine_values_flags_and_masked_counts (__main__.Controls.test_machine_values_flags_and_masked_counts) ... ok\ntest_reachable_wrong_or_unknown_machine_count_rejected (__main__.Controls.test_reachable_wrong_or_unknown_machine_count_rejected) ... ok\ntest_stale_flags_mutant_has_counterexamples (__main__.Controls.test_stale_flags_mutant_has_counterexamples) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.280s\n\nOK\n",
+  "unsat_correct_model_queries": 13,
+  "weights_changed": 0,
+  "whole_checker_imported": false,
+  "whole_program_admission": false
+}

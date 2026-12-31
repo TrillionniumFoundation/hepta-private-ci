@@ -1,0 +1,160 @@
+--- a/hepta/hia_safe_core.py
++++ b/hepta/hia_safe_core.py
+@@ -72,7 +72,7 @@
+ WORD_MEMORY = {"buffer.load.u64.le": (False, "little"), "buffer.load.u64.be": (False, "big"),
+                "buffer.store.u64.le": (True, "little"), "buffer.store.u64.be": (True, "big")}
+ OPERATIONS_V3 = OPERATIONS | WORD_MEMORY.keys()
+-SCALAR_CALL_OPERATIONS = OPERATIONS - {"buffer.len", "buffer.load", "buffer.store"}
++SCALAR_CALL_OPERATIONS = (OPERATIONS - {"buffer.len", "buffer.load", "buffer.store"}) | {"int.shr.checked"}
+ LIMITS = {
+     "functions": 1, "blocks": 16, "operations": 64, "abi_argument_words": 6,
+     "borrowed_ranges": 1, "foreign_extent": 1 << 20, "machine_text_bytes": 65536,
+@@ -257,7 +257,7 @@
+             "scalar calls require exactly one explicit exported entry")
+     by_name = {fn["name"]: fn for fn in functions}
+     require(exports[0] in by_name, "scalar-call entry is not a defined function")
+-    graph, operation_count, call_count = {}, 0, 0
++    graph, operation_count, call_count, shr32_count = {}, 0, 0, 0
+     for fn in functions:
+         require(len(fn["params"]) <= 6 and len(fn["returns"]) == 1 and
+                 fn["returns"][0] in WIDTHS_V2 and set(fn["effects"]) <= {"trap"},
+@@ -268,10 +268,22 @@
+                 block["term"]["op"] in {"ret", "trap"},
+                 "scalar-call blocks require exact entry arguments and return/trap")
+         types = [p["type"] for p in fn["params"]] + fn["returns"]
++        value_types = {p["name"]: p["type"] for p in fn["params"]}
++        local_u64_literals = {}
+         graph[fn["name"]] = []
+         for op in block["ops"]:
+             require(op["op"] in SCALAR_CALL_OPERATIONS | {"call"},
+                     "operation lies outside the scalar-call profile: " + op["op"])
++            if op["op"] == "int.shr.checked":
++                require(len(op["args"]) == 2 and len(op["out"]) == 1 and
++                        value_types.get(op["args"][0]) == op["out"][0]["type"] == "u64" and
++                        local_u64_literals.get(op["args"][1]) == 32,
++                        "scalar-call right shift requires u64 and a local literal u64 count 32")
++                shr32_count += 1
++            if (op["op"] == "const" and len(op["out"]) == 1 and
++                    op["out"][0]["type"] == "u64" and type(op["attrs"]["value"]) is int):
++                local_u64_literals[op["out"][0]["name"]] = op["attrs"]["value"]
++            value_types.update({p["name"]: p["type"] for p in op["out"]})
+             types.extend(p["type"] for p in op["out"])
+             operation_count += 1
+             if op["op"] == "call":
+@@ -343,6 +355,8 @@
+     metadata = {"entry": entry["name"], "functions": list(by_name), "call_graph": graph,
+                 "source_operation_count": operation_count, "source_call_sites": call_count,
+                 "expanded_operations": len(expanded), "expanded_calls": expanded_calls,
++                "constant_u64_shr32_source_operations": shr32_count,
++                "constant_u64_shr32_expanded_operations": sum(op["op"] == "int.shr.checked" for op in expanded),
+                 "source_semantics": "independent hygienic call-by-value expansion"}
+     return reference, {"entry": block}, metadata
+ 
+@@ -517,6 +531,15 @@
+                         trap = z.ULT(value, a) if name.startswith("int.add.") else z.ULT(a, b)
+                 elif name == "int.mul.wrap":
+                     value = self.normalized(args[0] * args[1], typ)
++                elif name == "int.shr.checked":
++                    count = z.simplify(args[1])
++                    require(typ == "u64" and types.get(operation["args"][0]) == "u64" and
++                            types.get(operation["args"][1]) == "u64" and
++                            z.is_bv_value(count) and count.as_long() == 32,
++                            "independent Core right shift is restricted to u64 by literal 32")
++                    # The checked count is below the width, so no abort path
++                    # exists. LShR remains logical when input bit 63 is set.
++                    value = z.LShR(args[0], 32)
+                 elif name in ("bit.and", "bool.and", "bit.or", "bool.or", "bit.xor"):
+                     a, b = args
+                     value = a & b if name.endswith("and") else a | b if name.endswith("or") and name != "bit.xor" else a ^ b
+@@ -717,7 +740,9 @@
+     machine = Executor(t, binding, t.words, t.loan, selfhost_scalar_forms=selfhost_scalar or hia_source_calls,
+                        word_memory_forms=profile_version == 3, acyclic_scalar_calls=scalar_calls,
+                        selfhost_u32_forms=hia_source_u32_calls,
+-                       selfhost_u32_arithmetic_forms=hia_source_u32_calls)
++                       selfhost_u32_arithmetic_forms=hia_source_u32_calls,
++                       constant_u64_shr32_forms=(artifact_layout == SCALAR_CALL_LAYOUT and
++                           call_profile["constant_u64_shr32_source_operations"] > 0))
+     if leaf:
+         _leaf_machine_profile(machine, binding, scalar_instruction_profile=scalar_instruction_profile)
+     observed = machine.run()
+--- a/hepta/hia_safe_core_x64.py
++++ b/hepta/hia_safe_core_x64.py
+@@ -28,11 +28,12 @@
+ 
+ 
+ def decode(data, *, selfhost_scalar_forms=False, word_memory_forms=False, selfhost_u32_forms=False,
+-           selfhost_u32_arithmetic_forms=False):
++           selfhost_u32_arithmetic_forms=False, constant_u64_shr32_forms=False):
+     """Decode complete bytes, including unreachable code, with exact boundaries."""
+     require(type(data) is bytes and 0 < len(data) <= 65536, "machine text budget exceeded")
+     require(type(selfhost_scalar_forms) is bool, "explicit instruction profile required")
+     require(type(word_memory_forms) is bool, "explicit word-memory instruction profile required")
++    require(type(constant_u64_shr32_forms) is bool, "explicit constant u64 SHR32 instruction profile required")
+     require(type(selfhost_u32_forms) is bool and (not selfhost_u32_forms or selfhost_scalar_forms),
+             "u32 normalization requires its explicit selfhost instruction profile")
+     require(type(selfhost_u32_arithmetic_forms) is bool and
+@@ -177,6 +178,12 @@
+                     "unreviewed immediate ALU instruction")
+             immediate = int.from_bytes(take(4 if opcode == 0x81 else 1), "little", signed=True)
+             op, args = "immediate_alu", ({0: "add", 1: "or", 4: "and", 5: "sub", 6: "xor", 7: "cmp"}[group], rm, immediate)
++        elif (constant_u64_shr32_forms and rex == 0x48 and opcode == 0xd3
++              and data[pc:pc + 1] == b"\xe8"):
++            # Exactly SHR RAX,CL. Count 32 is checked from the pre-instruction
++            # RCX state by the executor; no memory, narrow, SHL or SAR forms.
++            take(1)
++            op, args = "shr_rax_cl32", ()
+         elif opcode == 0xc1:
+             mode, reg, rm, disp, group = modrm()
+             count = take(1)[0]
+@@ -223,11 +230,15 @@
+ 
+     def __init__(self, theory, binding, words, loan, *, selfhost_scalar_forms=False,
+                  word_memory_forms=False, acyclic_scalar_calls=False, selfhost_u32_forms=False,
+-                 selfhost_u32_arithmetic_forms=False):
++                 selfhost_u32_arithmetic_forms=False, constant_u64_shr32_forms=False):
++        require(type(constant_u64_shr32_forms) is bool and
++                (not constant_u64_shr32_forms or acyclic_scalar_calls is True),
++                "constant u64 SHR32 requires the scalar-call machine context")
+         self.t, self.z, self.ctx = theory, theory.z, theory.ctx
+         self.code = decode(binding["text"], selfhost_scalar_forms=selfhost_scalar_forms,
+                            word_memory_forms=word_memory_forms, selfhost_u32_forms=selfhost_u32_forms,
+-                           selfhost_u32_arithmetic_forms=selfhost_u32_arithmetic_forms)
++                           selfhost_u32_arithmetic_forms=selfhost_u32_arithmetic_forms,
++                           constant_u64_shr32_forms=constant_u64_shr32_forms)
+         self.word_memory_forms = word_memory_forms
+         require(type(acyclic_scalar_calls) is bool, "explicit scalar-call instruction profile required")
+         self.acyclic_scalar_calls = acyclic_scalar_calls
+@@ -418,8 +429,14 @@
+                     self.alu(state, args[0], args[1], self.value(args[2]))
+                 elif op == "not":
+                     regs[args[0]] = ~regs[args[0]]
+-                elif op in ("shl", "shr"):
+-                    register, count = args
++                elif op in ("shl", "shr", "shr_rax_cl32"):
++                    if op == "shr_rax_cl32":
++                        effective = z.simplify(regs[1] & self.value(63))
++                        require(z.is_bv_value(effective) and effective.as_long() == 32,
++                                "SHR RAX,CL requires a concrete effective count 32")
++                        register, count, op = 0, 32, "shr"
++                    else:
++                        register, count = args
+                     if count:
+                         old = regs[register]
+                         regs[register] = z.simplify(old << count if op == "shl" else z.LShR(old, count))
+--- a/hepta/hia_safe_core_discovery.py
++++ b/hepta/hia_safe_core_discovery.py
+@@ -33,6 +33,14 @@
+             "returns_per_function": 1, "value_types": sorted(WIDTHS_V2),
+             "allowed_declared_effects": ["trap"],
+             "operations": sorted(SCALAR_CALL_OPERATIONS | {"call"}),
++            "operation_constraints": {
++                "int.shr.checked": "u64 value/result and a preceding function-local literal u64 count 32 only",
++            },
++            "constant_u64_shr32_machine_scope": (
++                "Exact SHR RAX,CL bytes in a scalar-call proof using the restricted Core operation; "
++                "every executed effective count must simplify to 32. Only existing unsigned/equality "
++                "ZF/CF observations are modeled; OF/SF/PF/AF observations remain unsupported."
++            ),
+             "terminators": ["ret", "trap"],
+             "proved_subject": "complete exported invocation; no reusable external callee contract",
+         },

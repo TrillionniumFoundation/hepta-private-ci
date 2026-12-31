@@ -1,0 +1,18 @@
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun native_register_15 () (_ BitVec 64))
+(declare-fun native_register_14 () (_ BitVec 64))
+(declare-fun native_register_13 () (_ BitVec 64))
+(declare-fun native_register_12 () (_ BitVec 64))
+(declare-fun native_register_5 () (_ BitVec 64))
+(declare-fun native_register_3 () (_ BitVec 64))
+(declare-fun initial_rsp () (_ BitVec 64))
+(declare-fun input_x () (_ BitVec 64))
+(assert
+ (let (($x64 (and (= (bvadd (_ bv8 64) initial_rsp) (bvadd initial_rsp (_ bv8 64))) (= native_register_3 native_register_3) (= native_register_5 native_register_5) (= native_register_12 native_register_12) (= native_register_13 native_register_13) (= native_register_14 native_register_14) (= native_register_15 native_register_15))))
+(let (($x56 (and true (not $x64))))
+(let (($x41 (= ((_ extract 31 31) input_x) (_ bv1 1))))
+(let ((?x30 (ite $x41 (_ bv1 64) (_ bv0 64))))
+(let ((?x76 (concat (_ bv0 56) (ite $x41 (_ bv1 8) (_ bv0 8)))))
+(or (and (distinct ?x76 ?x30) true) (not true) $x56)))))))
+(check-sat)
