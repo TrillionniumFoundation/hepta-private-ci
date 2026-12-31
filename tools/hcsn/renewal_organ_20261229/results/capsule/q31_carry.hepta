@@ -1,0 +1,38 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_carrying_transition
+fn carry31(data:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(data:readbuf,out:mutbuf)
+  at0:usize = const() {"value":0}
+  at1:usize = const() {"value":8}
+  at2:usize = const() {"value":16}
+  at3:usize = const() {"value":24}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  unit:u64 = const() {"value":2147483648}
+  limit:u64 = const() {"value":4294967296}
+  raw0:u64 = buffer.load.u64.le(data,at0)
+  raw1:u64 = buffer.load.u64.le(data,at1)
+  raw2:u64 = buffer.load.u64.le(data,at2)
+  raw3:u64 = buffer.load.u64.le(data,at3)
+  ok0:bool = compare.ge(limit,raw0)
+  ok1:bool = compare.ge(unit,raw1)
+  ok2:bool = compare.ge(unit,raw2)
+  ok3:bool = compare.lt(raw3,unit)
+  ok4:bool = bool.and(ok0,ok1)
+  ok5:bool = bool.and(ok2,ok3)
+  valid:bool = bool.and(ok4,ok5)
+  main:u64 = select(valid,raw0,zero)
+  left:u64 = select(valid,raw1,zero)
+  right:u64 = select(valid,raw2,zero)
+  carry:u64 = select(valid,raw3,zero)
+  prod:u64 = int.mul.checked(left,right)
+  whole:u64 = int.add.checked(prod,carry)
+  q:u64 = int.div.checked(whole,unit)
+  r:u64 = int.rem.checked(whole,unit)
+  total:u64 = int.add.checked(main,q)
+  bad:u64 = select(valid,zero,one)
+  _ = buffer.store.u64.le(out,at0,total)
+  _ = buffer.store.u64.le(out,at1,r)
+  _ = buffer.store.u64.le(out,at2,bad)
+  code:u32 = const() {"value":0}
+  ret(code)
+end
