@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.storage-gap.loader-operator-controls.v2",
+  "status": "PASS",
+  "synthetic_only": true,
+  "test_count": 23,
+  "test_modules": [
+    "test_file_storage_gap",
+    "test_storage_gap_runtime"
+  ],
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_file_storage_gap",
+    "test_storage_gap_runtime"
+  ],
+  "exit_code": 0,
+  "source_before": {
+    "storage_gap.py": {
+      "sha256": "a48eb074824f36d172168d4c68495e4301fff809410f3c4560650e8f40cd0f5b",
+      "bytes": 14892,
+      "lines": 314
+    },
+    "bound_storage_gap.py": {
+      "sha256": "70848be2f307f60fb08742ee7cbde81c8f8f7804d5f4025c061503f2ca988311",
+      "bytes": 9934,
+      "lines": 197
+    },
+    "file_storage_gap.py": {
+      "sha256": "f60c6f67250d5b1056830d4164ae64fcaf36820dced712a6dbb8227af338dcd0",
+      "bytes": 19243,
+      "lines": 359
+    },
+    "storage_gap_runtime.py": {
+      "sha256": "d268d6bd587f9ffb5cef64a526882c28a1377db16bbaf5056c7b59f6cf9044e1",
+      "bytes": 4552,
+      "lines": 95
+    },
+    "run_storage_gap_audit.py": {
+      "sha256": "bca18fdae5a825e912fd9cf6e8acb9fac1463b2a6832629594bfc954ea0c2b2e",
+      "bytes": 3019,
+      "lines": 63
+    },
+    "run_storage_gap_operator.py": {
+      "sha256": "fe0ee8d15bce77a3ffb04a7aaeee5e8499bd05617d5f18cab3682b7f080755e9",
+      "bytes": 6196,
+      "lines": 114
+    },
+    "test_bound_storage_gap.py": {
+      "sha256": "901ab59a03e52af8f06b9fccf7e9934b4e0f09f8a9777bbc1db7a57addd30b27",
+      "bytes": 8552,
+      "lines": 162
+    },
+    "test_file_storage_gap.py": {
+      "sha256": "3b50a964f93a9a1847f6d7786d128f445db5360fee54cdc8e73b25a796bc5d5c",
+      "bytes": 13153,
+      "lines": 225
+    },
+    "test_storage_gap_runtime.py": {
+      "sha256": "ef97c22cd08055975d1dd9d491f830d4178c9967c6255b48578fd2bbd0f19ae4",
+      "bytes": 10212,
+      "lines": 182
+    }
+  },
+  "source_after": {
+    "storage_gap.py": {
+      "sha256": "a48eb074824f36d172168d4c68495e4301fff809410f3c4560650e8f40cd0f5b",
+      "bytes": 14892,
+      "lines": 314
+    },
+    "bound_storage_gap.py": {
+      "sha256": "70848be2f307f60fb08742ee7cbde81c8f8f7804d5f4025c061503f2ca988311",
+      "bytes": 9934,
+      "lines": 197
+    },
+    "file_storage_gap.py": {
+      "sha256": "f60c6f67250d5b1056830d4164ae64fcaf36820dced712a6dbb8227af338dcd0",
+      "bytes": 19243,
+      "lines": 359
+    },
+    "storage_gap_runtime.py": {
+      "sha256": "d268d6bd587f9ffb5cef64a526882c28a1377db16bbaf5056c7b59f6cf9044e1",
+      "bytes": 4552,
+      "lines": 95
+    },
+    "run_storage_gap_audit.py": {
+      "sha256": "bca18fdae5a825e912fd9cf6e8acb9fac1463b2a6832629594bfc954ea0c2b2e",
+      "bytes": 3019,
+      "lines": 63
+    },
+    "run_storage_gap_operator.py": {
+      "sha256": "fe0ee8d15bce77a3ffb04a7aaeee5e8499bd05617d5f18cab3682b7f080755e9",
+      "bytes": 6196,
+      "lines": 114
+    },
+    "test_bound_storage_gap.py": {
+      "sha256": "901ab59a03e52af8f06b9fccf7e9934b4e0f09f8a9777bbc1db7a57addd30b27",
+      "bytes": 8552,
+      "lines": 162
+    },
+    "test_file_storage_gap.py": {
+      "sha256": "3b50a964f93a9a1847f6d7786d128f445db5360fee54cdc8e73b25a796bc5d5c",
+      "bytes": 13153,
+      "lines": 225
+    },
+    "test_storage_gap_runtime.py": {
+      "sha256": "ef97c22cd08055975d1dd9d491f830d4178c9967c6255b48578fd2bbd0f19ae4",
+      "bytes": 10212,
+      "lines": 182
+    }
+  },
+  "sources_unchanged": true,
+  "wall_seconds": 1.2499819029999344,
+  "user_cpu_seconds": 1.026155,
+  "system_cpu_seconds": 0.19633499999999998,
+  "peak_rss_kib": 53460,
+  "synthetic_suite_profile": {
+    "cpus": 1,
+    "threads": 1,
+    "memory_bytes": 536870912,
+    "cpu_seconds": 60,
+    "wall_seconds": 60,
+    "file_bytes": 8388608
+  },
+  "tiny_fixture_parent_manifest_pins_patched_in_memory_only": true,
+  "operator_cli_processes_mocked": true,
+  "actual_npz_reads": 0,
+  "actual_candidates_constructed": 0,
+  "actual_audit_executed": false,
+  "previous_control_record_sha256": "422f89875e5bd329f3936969f85688ebffc304703f2ca0b94cb3432f5c0e5352",
+  "reason_for_second_source_qualification": "Separate archive-processing attempts from actual np.load invocation/return and attempted/completed member decodes; preserve the first qualification unchanged.",
+  "logs": {
+    "stdout": {
+      "name": "LOADER_OPERATOR_CONTROLS_V2.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "name": "LOADER_OPERATOR_CONTROLS_V2.stderr.log",
+      "bytes": 3707,
+      "sha256": "8e674f5bb042dbb1709194dda3945bc463b956b28cf5b2646c321eb7d5a1c6a0"
+    }
+  }
+}

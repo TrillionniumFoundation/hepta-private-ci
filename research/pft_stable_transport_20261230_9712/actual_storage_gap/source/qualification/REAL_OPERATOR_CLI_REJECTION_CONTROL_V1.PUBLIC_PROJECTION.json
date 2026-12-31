@@ -1,0 +1,113 @@
+{
+  "omitted_fields": [
+    "command"
+  ],
+  "original_identity": {
+    "bytes": 4295,
+    "sha256": "f66ff908f0779b72ab468de9b89db44925184b7955b8aae35d317f480f82dee3"
+  },
+  "original_record_except_omitted_fields": {
+    "actual_candidate_archive_reads": 0,
+    "actual_model_forwards": 0,
+    "actual_storage_gap_audits": 0,
+    "checks": {
+      "failed_trace_persisted": true,
+      "failure_at_file_validation": true,
+      "file_audit_attempted_once_not_completed": true,
+      "operator_no_timeout": true,
+      "outer_expected_exit_2": true,
+      "outer_no_timeout": true,
+      "real_child_expected_exit_2": true,
+      "real_child_started_once": true,
+      "real_profile_passed": true,
+      "six_sources_unchanged": true,
+      "source_request_bindings_retained": true,
+      "zero_bound_math": true,
+      "zero_file_loader_reference_reads": true,
+      "zero_npz_processing_and_calls": true,
+      "zero_parent_mapper": true
+    },
+    "child_partial_result_identity": {
+      "bytes": 2082,
+      "sha256": "9eb7dbece7119f7ac37a4565ad81534e60f65f8068546da34585de736f3b0513"
+    },
+    "cost_scope": "Whole real operator process and its child; the nested operator receipt separately measures its one child. Do not add scopes.",
+    "file_io_scope": "Zero file-loader reference reads; executing source, freeze, request and imports were read. Total logical/physical I/O bytes not measured.",
+    "freeze_identity": {
+      "bytes": 1715,
+      "sha256": "d7c310bbd32969fde5f21bc47b71c69130764a94040fbea89f8a52f8986ec648"
+    },
+    "operator_invocations": 1,
+    "operator_receipt_identity": {
+      "bytes": 1544,
+      "sha256": "41265895702c1ce1cc944f80904ef6b5d7ea62fc2433ed90ead73fc37bc495ac"
+    },
+    "request_identity": {
+      "bytes": 74,
+      "sha256": "9db29286b349ae6a8b2cce87d1dcdd5fc97b1f2438f91cf21e62938d26faf693"
+    },
+    "schema": "hepta.storage-gap.real-cli-rejection-control.v1",
+    "source_after": {
+      "bound_storage_gap.py": {
+        "bytes": 9934,
+        "sha256": "70848be2f307f60fb08742ee7cbde81c8f8f7804d5f4025c061503f2ca988311"
+      },
+      "file_storage_gap.py": {
+        "bytes": 19243,
+        "sha256": "f60c6f67250d5b1056830d4164ae64fcaf36820dced712a6dbb8227af338dcd0"
+      },
+      "run_storage_gap_audit.py": {
+        "bytes": 3019,
+        "sha256": "bca18fdae5a825e912fd9cf6e8acb9fac1463b2a6832629594bfc954ea0c2b2e"
+      },
+      "run_storage_gap_operator.py": {
+        "bytes": 6196,
+        "sha256": "fe0ee8d15bce77a3ffb04a7aaeee5e8499bd05617d5f18cab3682b7f080755e9"
+      },
+      "storage_gap.py": {
+        "bytes": 14892,
+        "sha256": "a48eb074824f36d172168d4c68495e4301fff809410f3c4560650e8f40cd0f5b"
+      },
+      "storage_gap_runtime.py": {
+        "bytes": 4552,
+        "sha256": "d268d6bd587f9ffb5cef64a526882c28a1377db16bbaf5056c7b59f6cf9044e1"
+      }
+    },
+    "source_before": {
+      "bound_storage_gap.py": {
+        "bytes": 9934,
+        "sha256": "70848be2f307f60fb08742ee7cbde81c8f8f7804d5f4025c061503f2ca988311"
+      },
+      "file_storage_gap.py": {
+        "bytes": 19243,
+        "sha256": "f60c6f67250d5b1056830d4164ae64fcaf36820dced712a6dbb8227af338dcd0"
+      },
+      "run_storage_gap_audit.py": {
+        "bytes": 3019,
+        "sha256": "bca18fdae5a825e912fd9cf6e8acb9fac1463b2a6832629594bfc954ea0c2b2e"
+      },
+      "run_storage_gap_operator.py": {
+        "bytes": 6196,
+        "sha256": "fe0ee8d15bce77a3ffb04a7aaeee5e8499bd05617d5f18cab3682b7f080755e9"
+      },
+      "storage_gap.py": {
+        "bytes": 14892,
+        "sha256": "a48eb074824f36d172168d4c68495e4301fff809410f3c4560650e8f40cd0f5b"
+      },
+      "storage_gap_runtime.py": {
+        "bytes": 4552,
+        "sha256": "d268d6bd587f9ffb5cef64a526882c28a1377db16bbaf5056c7b59f6cf9044e1"
+      }
+    },
+    "status": "PASS",
+    "subprocess_mocked": false,
+    "synthetic_invalid_schema": true,
+    "whole_operator_process_cost": {
+      "peak_rss_kib": 27448,
+      "system_cpu_seconds": 0.15667999999999999,
+      "user_cpu_seconds": 0.7999459999999999,
+      "wall_seconds": 1.047506582999631
+    }
+  },
+  "schema": "hepta.storage-gap.cli-public-projection.v1"
+}

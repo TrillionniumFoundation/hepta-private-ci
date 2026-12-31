@@ -1,0 +1,57 @@
+{
+  "schema": "storage_gap_synthetic_controls_v1",
+  "synthetic_only": true,
+  "status": "PASS",
+  "exit_code": 0,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_storage_gap.py"
+  ],
+  "source_before": {
+    "storage_gap.py": {
+      "sha256": "a48eb074824f36d172168d4c68495e4301fff809410f3c4560650e8f40cd0f5b",
+      "bytes": 14892,
+      "lines": 314
+    },
+    "test_storage_gap.py": {
+      "sha256": "96058cbc84eba66a4e91c1853f86a22466cb9fe4b9ab5aba35ebbf7c38b1c814",
+      "bytes": 11681,
+      "lines": 231
+    }
+  },
+  "source_after": {
+    "storage_gap.py": {
+      "sha256": "a48eb074824f36d172168d4c68495e4301fff809410f3c4560650e8f40cd0f5b",
+      "bytes": 14892,
+      "lines": 314
+    },
+    "test_storage_gap.py": {
+      "sha256": "96058cbc84eba66a4e91c1853f86a22466cb9fe4b9ab5aba35ebbf7c38b1c814",
+      "bytes": 11681,
+      "lines": 231
+    }
+  },
+  "sources_unchanged": true,
+  "wall_seconds": 11.153931388000274,
+  "user_cpu_seconds": 8.572713,
+  "system_cpu_seconds": 0.427624,
+  "max_rss_kib": 27332,
+  "real_npz_reads": 0,
+  "real_candidate_constructions": 0,
+  "model_forwards": 0,
+  "decoder_runs": 0,
+  "stdout": {
+    "path": "SYNTHETIC_CONTROLS_V1.stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "stderr": {
+    "path": "SYNTHETIC_CONTROLS_V1.stderr.log",
+    "sha256": "8ba1a88a83cdac61e109b98c2694a1345f9f023045d6875d988d58d1c2539876",
+    "bytes": 1864
+  }
+}
