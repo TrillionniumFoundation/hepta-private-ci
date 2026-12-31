@@ -123,7 +123,9 @@ def minimum_margin_patch(field, hidden, target, margin, *, protected_basis=None,
     full-dimensional protection is handled exactly as a no-edit condition.
     The materialized F64 candidate is checked. Other storage formats require
     their own consumer validation. Both requested and materialized F64 changes
-    must obey the norm budget. No live model is changed by this function.
+    must obey the norm budget. Protection is also checked on the stored weight
+    difference, avoiding cancellation between large parent/candidate scores.
+    No live model is changed by this function.
     """
     w = _real(field, 2, "field")
     h = _real(hidden, 1, "hidden")
@@ -175,6 +177,14 @@ def minimum_margin_patch(field, hidden, target, margin, *, protected_basis=None,
     if budget is not None and actual_update_norm > budget:
         raise ValueError("materialized edit exceeds the supplied update budget")
     protected_drift = _norm(candidate @ q-w @ q)
+    with np.errstate(over="ignore", invalid="ignore"):
+        actual_protected_change = materialized_delta @ q
+        requested_protected_change = left[:, None]*(right @ q)[None, :]
+    actual_protected_norm = _norm(actual_protected_change)
+    requested_protected_norm = _norm(requested_protected_change)
+    protection_tolerance = 1e-8*max(_norm(delta), np.finfo(float).tiny)
+    if max(actual_protected_norm, requested_protected_norm) > protection_tolerance:
+        raise ValueError("original-space protection is numerically unresolved")
     return _freeze(left), _freeze(right), {
         **projection,
         "base_field_sha256": field_identity(w), "field_shape": list(w.shape),
@@ -185,6 +195,9 @@ def minimum_margin_patch(field, hidden, target, margin, *, protected_basis=None,
         "materialized_update_frobenius_norm": actual_update_norm,
         "update_frobenius_norm": actual_update_norm,
         "materialized_f64_protected_score_drift_fro": protected_drift,
+        "materialized_protected_parameter_change_norm": actual_protected_norm,
+        "requested_protected_parameter_change_norm": requested_protected_norm,
+        "protection_numerical_tolerance": protection_tolerance,
         "materialized_f64_margin": actual,
         "materialized_f64_margin_violation": max(0.0, float(margin)-actual),
         "factor_numeric_bytes": left.nbytes+right.nbytes,
