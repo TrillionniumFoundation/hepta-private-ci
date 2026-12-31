@@ -1,0 +1,406 @@
+{
+  "schema": "hepta.training-reachability-wrapper.v1",
+  "source_commit": "49db52a1bfba614174b4293eb14bfac9ade326d6",
+  "started_at_utc": "2026-12-31T06:45:25.386285+00:00",
+  "maximum_seconds": 60,
+  "returncode": 0,
+  "timed_out": false,
+  "status": "completed_two_fixed_diagnostics",
+  "automatic_retry": false,
+  "pid": 5,
+  "source_before": {
+    "exact_check.py": {
+      "bytes": 5145,
+      "sha256": "90140c47e878c6b0f4c6223ae8e8825c1637d4332200ddad68499520444d5c20"
+    },
+    "input_contract.py": {
+      "bytes": 5959,
+      "sha256": "6cc4d2981e8bb1301ad27bd41b83a094f99b3532fc76802c30bc04916a6979fb"
+    },
+    "run_diagnostic.py": {
+      "bytes": 10964,
+      "sha256": "baa58c85e24bfe8d910e3ac4171647f184af812267f7f41b4a4939f443843930"
+    },
+    "run_once.py": {
+      "bytes": 6590,
+      "sha256": "9dd923387e39310046162387704b16d8785c96377d89c9fe5596779aea240478"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 3332,
+      "sha256": "33e2aefd83f8f9eb9cc3f073861ebbff489b25685a8f90e2f1d783e3e0577552"
+    },
+    "EXECUTION_INTENT.json": {
+      "bytes": 2063,
+      "sha256": "e2a3c526af6c37e577cd277aae35eb7f0de12059719d8e261badd33d7255b6bb"
+    },
+    "RUNTIME_PIN.json": {
+      "bytes": 1911,
+      "sha256": "8fc51ef14e5e7fb0c47a09bb524cd0014f42a58929c35aef5fbbfc8365b619fc"
+    }
+  },
+  "source_after": {
+    "exact_check.py": {
+      "bytes": 5145,
+      "sha256": "90140c47e878c6b0f4c6223ae8e8825c1637d4332200ddad68499520444d5c20"
+    },
+    "input_contract.py": {
+      "bytes": 5959,
+      "sha256": "6cc4d2981e8bb1301ad27bd41b83a094f99b3532fc76802c30bc04916a6979fb"
+    },
+    "run_diagnostic.py": {
+      "bytes": 10964,
+      "sha256": "baa58c85e24bfe8d910e3ac4171647f184af812267f7f41b4a4939f443843930"
+    },
+    "run_once.py": {
+      "bytes": 6590,
+      "sha256": "9dd923387e39310046162387704b16d8785c96377d89c9fe5596779aea240478"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 3332,
+      "sha256": "33e2aefd83f8f9eb9cc3f073861ebbff489b25685a8f90e2f1d783e3e0577552"
+    },
+    "EXECUTION_INTENT.json": {
+      "bytes": 2063,
+      "sha256": "e2a3c526af6c37e577cd277aae35eb7f0de12059719d8e261badd33d7255b6bb"
+    },
+    "RUNTIME_PIN.json": {
+      "bytes": 1911,
+      "sha256": "8fc51ef14e5e7fb0c47a09bb524cd0014f42a58929c35aef5fbbfc8365b619fc"
+    }
+  },
+  "input_before": {
+    "r2": {
+      "bytes": 1369222,
+      "sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9"
+    },
+    "r3": {
+      "bytes": 15046,
+      "sha256": "03080d3d096b081f8f79547ebce5b83a63d8d31b82f4b2170f96758f1cea0982"
+    }
+  },
+  "input_after": {
+    "r2": {
+      "bytes": 1369222,
+      "sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9"
+    },
+    "r3": {
+      "bytes": 15046,
+      "sha256": "03080d3d096b081f8f79547ebce5b83a63d8d31b82f4b2170f96758f1cea0982"
+    }
+  },
+  "runtime_before": {
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 10808937,
+      "sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_highspy/_core.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 6344272,
+      "sha256": "7661f5a0433c6ab11b6612393f2e8100c7e9e4a05baf724aa861ff051343eb5e"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_highspy/_highs_options.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 362344,
+      "sha256": "cd13ba876a122ebc366b2ff6712e913bec5132f34d84d3220e0776db154f1bdf"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_highspy/_highs_wrapper.py": {
+      "bytes": 11294,
+      "sha256": "c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_linprog.py": {
+      "bytes": 30262,
+      "sha256": "4c697d93d22887e8601d882d9dd37904d714e2fa9fa599bcc2144ad9fe1e8504"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_linprog_highs.py": {
+      "bytes": 17142,
+      "sha256": "e3dd49b7bf9809018a3346109d681d32961854a67cb4100f0c509d5fdfb5bc63"
+    }
+  },
+  "runtime_after": {
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 10808937,
+      "sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_highspy/_core.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 6344272,
+      "sha256": "7661f5a0433c6ab11b6612393f2e8100c7e9e4a05baf724aa861ff051343eb5e"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_highspy/_highs_options.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 362344,
+      "sha256": "cd13ba876a122ebc366b2ff6712e913bec5132f34d84d3220e0776db154f1bdf"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_highspy/_highs_wrapper.py": {
+      "bytes": 11294,
+      "sha256": "c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_linprog.py": {
+      "bytes": 30262,
+      "sha256": "4c697d93d22887e8601d882d9dd37904d714e2fa9fa599bcc2144ad9fe1e8504"
+    },
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_linprog_highs.py": {
+      "bytes": 17142,
+      "sha256": "e3dd49b7bf9809018a3346109d681d32961854a67cb4100f0c509d5fdfb5bc63"
+    }
+  },
+  "source_manifest_unchanged": true,
+  "sources_and_inputs_unchanged": true,
+  "child_result": {
+    "schema": "hepta.fixed-training-reachability.v1",
+    "status": "completed",
+    "counts": {
+      "lp_started": 2,
+      "lp_returned": 2,
+      "new_core_calls": 0
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "options": {
+      "presolve": true,
+      "maxiter": 10000,
+      "time_limit": 10.0,
+      "primal_feasibility_tolerance": 1e-09,
+      "dual_feasibility_tolerance": 1e-09,
+      "simplex_dual_edge_weight_strategy": "steepest-devex",
+      "threads": 1
+    },
+    "targets": [
+      12010000,
+      12010004,
+      12010007,
+      12010010
+    ],
+    "task_generalization_claim": false,
+    "affinity": [
+      0
+    ],
+    "exact_controls": {
+      "exact_controls": 3,
+      "solver_calls": 0,
+      "model_calls": 0
+    },
+    "diagnostics": [
+      {
+        "representation": "hcsn",
+        "lp_started": true,
+        "lp_returned": true,
+        "exact_budget_infeasibility_proved": true,
+        "stored_f32_witness_accepted": false,
+        "status": "completed_fixed_diagnostic",
+        "errors": [],
+        "solver_seconds": 0.011907418000191683,
+        "warnings": [
+          {
+            "category": "OptimizeWarning",
+            "message": "Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim."
+          }
+        ],
+        "expected_thread_forwarding_warning_only": true,
+        "solver_status": 0,
+        "solver_success": true,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "simplex_iterations": 103,
+        "dual_certificate": {
+          "status": "exact_combination_checked",
+          "weighted_rhs": "1274040721923162460702596332095678221069/207691874341393105141219853168803840000",
+          "support_infinity": "622348418340299761842400805/622348418337066631953383424",
+          "budget": "4",
+          "contradiction_gap": "62725664563891210714803153522410760438686105240768089/29389573114218999641953939840948854776747041751040000",
+          "nonnegative_weights": true,
+          "lower_bound_l1": "180283957021377930251525302321528783028202402251968089/29389573114371679884180537199779505647379074252800000",
+          "exact_unbounded_halfspaces_infeasible": false,
+          "proved_budget_infeasible": true,
+          "scope": "Only the frozen 332 halfspaces, exact stored H/prior/RMS and L1<=4."
+        },
+        "floating_objective": 6.134282941800742,
+        "floating_maximum_inequality_violation": 2.7755575615628914e-16,
+        "materialization_warnings": [],
+        "candidate_file_sha256": "a4e1493d59a121761636c05d4b96ca576ee205d62751be42d1d5c199f196ccc9",
+        "stored_check": {
+          "stored_metric": "118654288829616558097078203/19342813113834066795298816",
+          "budget": "4",
+          "metric_pass": false,
+          "all_margin_rows_pass": false,
+          "accepted": false,
+          "arithmetic": "Stored F64 H and F32 weights; binary64 nearest dot/subtraction, no overflow, gradual underflow. No feature-generation enclosure."
+        },
+        "training_classification": {
+          "static": {
+            "rows": 128,
+            "correct_before": 90,
+            "correct_after": 116,
+            "repairs": 26,
+            "losses": 0,
+            "prediction_changes": 26
+          },
+          "dynamic": {
+            "rows": 256,
+            "correct_before": 234,
+            "correct_after": 240,
+            "repairs": 6,
+            "losses": 0,
+            "prediction_changes": 6
+          },
+          "target_rows_correct": 8
+        },
+        "candidate_total_seconds": 0.14054563600075198
+      },
+      {
+        "representation": "ewma",
+        "lp_started": true,
+        "lp_returned": true,
+        "exact_budget_infeasibility_proved": false,
+        "stored_f32_witness_accepted": false,
+        "status": "completed_fixed_diagnostic",
+        "errors": [],
+        "solver_seconds": 0.009570903000167164,
+        "warnings": [
+          {
+            "category": "OptimizeWarning",
+            "message": "Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim."
+          }
+        ],
+        "expected_thread_forwarding_warning_only": true,
+        "solver_status": 0,
+        "solver_success": true,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "simplex_iterations": 126,
+        "dual_certificate": {
+          "status": "exact_combination_checked",
+          "weighted_rhs": "5499778506576575963819672303477233/1584563250285286751870879006720000",
+          "support_infinity": "5437510323318389485934261369267621/5437510323308221409901916591226880",
+          "budget": "4",
+          "contradiction_gap": "-790897507223558086461988955446969425510975199067/1494651456657356638941167508930512007431454720000",
+          "nonnegative_weights": true,
+          "lower_bound_l1": "5187708319417048387132354618804707161170065696933/1494651456660151618398585893562919146670260224000",
+          "exact_unbounded_halfspaces_infeasible": false,
+          "proved_budget_infeasible": false,
+          "scope": "Only the frozen 332 halfspaces, exact stored H/prior/RMS and L1<=4."
+        },
+        "floating_objective": 3.470848200967261,
+        "floating_maximum_inequality_violation": 2.0539125955565396e-15,
+        "materialization_warnings": [],
+        "candidate_file_sha256": "ef2636df4205f9b7192661af01af3a34bc98cdea4567e25271fb16978fb936ac",
+        "stored_check": {
+          "stored_metric": "67135967819712361010123163/19342813113834066795298816",
+          "budget": "4",
+          "metric_pass": true,
+          "all_margin_rows_pass": false,
+          "accepted": false,
+          "arithmetic": "Stored F64 H and F32 weights; binary64 nearest dot/subtraction, no overflow, gradual underflow. No feature-generation enclosure."
+        },
+        "training_classification": {
+          "static": {
+            "rows": 128,
+            "correct_before": 90,
+            "correct_after": 110,
+            "repairs": 20,
+            "losses": 0,
+            "prediction_changes": 20
+          },
+          "dynamic": {
+            "rows": 256,
+            "correct_before": 234,
+            "correct_after": 236,
+            "repairs": 2,
+            "losses": 0,
+            "prediction_changes": 2
+          },
+          "target_rows_correct": 8
+        },
+        "candidate_total_seconds": 0.4222597529997074
+      }
+    ],
+    "child_seconds_before_result_write": 1.2092109870000058
+  },
+  "output_files": {
+    "EXECUTION_INTENT.json": {
+      "bytes": 3738,
+      "sha256": "efbf8d11e0176aa3062e743d6e4d4fe6195cd4741d7382d99f70a21c8e427a5b"
+    },
+    "diagnostic/EVENTS.jsonl": {
+      "bytes": 600,
+      "sha256": "067628f28a43d904c9e5460579b65c3b2ff4831d359bba0d2a3dfc26715c821c"
+    },
+    "diagnostic/RESULT.json": {
+      "bytes": 6236,
+      "sha256": "b61212d2ea01c4f3193d7c32896614110a6ac54211d9a89a94d667b920a6f4f6"
+    },
+    "diagnostic/ewma_CANDIDATE.npy": {
+      "bytes": 320,
+      "sha256": "ef2636df4205f9b7192661af01af3a34bc98cdea4567e25271fb16978fb936ac"
+    },
+    "diagnostic/ewma_CONTRACT.json": {
+      "bytes": 18339,
+      "sha256": "b061ea5b3528a855c86c2a9e853c524932e622a30d3abe9641c97e7877c569b4"
+    },
+    "diagnostic/ewma_DECISION.npy": {
+      "bytes": 512,
+      "sha256": "92a2191a84432ca05af00f6d77cae5c8a2ae2d7e314b2417d6e905026ae2375e"
+    },
+    "diagnostic/ewma_EXACT_DUAL.json": {
+      "bytes": 5973,
+      "sha256": "81ffa85ff1ff0e1e571d6a89cd09f7d8828c6e162853a91fa08d758ac5fae0ed"
+    },
+    "diagnostic/ewma_INPUTS.npz": {
+      "bytes": 231946,
+      "sha256": "90d888099dbd42aadd86bbf71f3f7012b602a448477d806e866e85fa59cd770f"
+    },
+    "diagnostic/ewma_RESULT.json": {
+      "bytes": 2439,
+      "sha256": "a26ff28f1a2a91c1a7aa0f082cb7bb7611ab4cde57489eadddda4bbf323b5a8d"
+    },
+    "diagnostic/ewma_SOLVER_ORIGINAL.json": {
+      "bytes": 84385,
+      "sha256": "235a80ff9e21bf3ece2f3ccfe986cbe945b2994f9082462318a04a4819d7920d"
+    },
+    "diagnostic/ewma_STORED_F32_CHECK.json": {
+      "bytes": 536107,
+      "sha256": "39c8996dd4ef8b67f25485be6b03fa09475d34c7d1cf25149cf3c9c90513e841"
+    },
+    "diagnostic/hcsn_CANDIDATE.npy": {
+      "bytes": 320,
+      "sha256": "a4e1493d59a121761636c05d4b96ca576ee205d62751be42d1d5c199f196ccc9"
+    },
+    "diagnostic/hcsn_CONTRACT.json": {
+      "bytes": 18339,
+      "sha256": "8e5eac64a817d40b38b182518500e4d037b5661c0455fd80c69970d92336053c"
+    },
+    "diagnostic/hcsn_DECISION.npy": {
+      "bytes": 512,
+      "sha256": "b960853541b69f15e31754a4d3b8cf325b0513810d5124c813788aa87b393044"
+    },
+    "diagnostic/hcsn_EXACT_DUAL.json": {
+      "bytes": 5905,
+      "sha256": "43414aa15778db45e6b2bef4b7b969eca6f994d6870ebece29a49c59c96095d8"
+    },
+    "diagnostic/hcsn_INPUTS.npz": {
+      "bytes": 231946,
+      "sha256": "e089a8bd59238c381fa8137178d2dbbc1a196af8028cfbb43458e9a80d288691"
+    },
+    "diagnostic/hcsn_RESULT.json": {
+      "bytes": 2454,
+      "sha256": "60a1f6fad2543ed7863ef47875ac7b07345bde9330aad4791f409a19105e5f50"
+    },
+    "diagnostic/hcsn_SOLVER_ORIGINAL.json": {
+      "bytes": 84126,
+      "sha256": "004c111848be7bdc2e9fe8ac4496c69d31fea5e6a822f0754d0a526407031441"
+    },
+    "diagnostic/hcsn_STORED_F32_CHECK.json": {
+      "bytes": 536369,
+      "sha256": "f278ca170a36f634165c022540a351f8362f560a01420ba9ba378e57105a4d31"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 379,
+      "sha256": "ab0e79b3018c85f161e46df0775ce52b30ca461bd8d80fb67f913ef8a67ce80a"
+    }
+  },
+  "output_bytes": 1770945,
+  "within_absolute_budget": true,
+  "wrapper_seconds_before_receipt": 2.517827853000199,
+  "finished_at_utc": "2026-12-31T06:45:27.904019+00:00"
+}

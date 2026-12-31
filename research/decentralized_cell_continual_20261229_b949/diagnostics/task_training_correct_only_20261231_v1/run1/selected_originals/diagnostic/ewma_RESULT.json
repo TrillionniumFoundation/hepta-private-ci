@@ -1,0 +1,65 @@
+{
+  "representation": "ewma",
+  "lp_started": true,
+  "lp_returned": true,
+  "exact_budget_infeasibility_proved": false,
+  "stored_f32_witness_accepted": false,
+  "status": "completed_fixed_diagnostic",
+  "errors": [],
+  "solver_seconds": 0.009570903000167164,
+  "warnings": [
+    {
+      "category": "OptimizeWarning",
+      "message": "Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim."
+    }
+  ],
+  "expected_thread_forwarding_warning_only": true,
+  "solver_status": 0,
+  "solver_success": true,
+  "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "simplex_iterations": 126,
+  "dual_certificate": {
+    "status": "exact_combination_checked",
+    "weighted_rhs": "5499778506576575963819672303477233/1584563250285286751870879006720000",
+    "support_infinity": "5437510323318389485934261369267621/5437510323308221409901916591226880",
+    "budget": "4",
+    "contradiction_gap": "-790897507223558086461988955446969425510975199067/1494651456657356638941167508930512007431454720000",
+    "nonnegative_weights": true,
+    "lower_bound_l1": "5187708319417048387132354618804707161170065696933/1494651456660151618398585893562919146670260224000",
+    "exact_unbounded_halfspaces_infeasible": false,
+    "proved_budget_infeasible": false,
+    "scope": "Only the frozen 332 halfspaces, exact stored H/prior/RMS and L1<=4."
+  },
+  "floating_objective": 3.470848200967261,
+  "floating_maximum_inequality_violation": 2.0539125955565396e-15,
+  "materialization_warnings": [],
+  "candidate_file_sha256": "ef2636df4205f9b7192661af01af3a34bc98cdea4567e25271fb16978fb936ac",
+  "stored_check": {
+    "stored_metric": "67135967819712361010123163/19342813113834066795298816",
+    "budget": "4",
+    "metric_pass": true,
+    "all_margin_rows_pass": false,
+    "accepted": false,
+    "arithmetic": "Stored F64 H and F32 weights; binary64 nearest dot/subtraction, no overflow, gradual underflow. No feature-generation enclosure."
+  },
+  "training_classification": {
+    "static": {
+      "rows": 128,
+      "correct_before": 90,
+      "correct_after": 110,
+      "repairs": 20,
+      "losses": 0,
+      "prediction_changes": 20
+    },
+    "dynamic": {
+      "rows": 256,
+      "correct_before": 234,
+      "correct_after": 236,
+      "repairs": 2,
+      "losses": 0,
+      "prediction_changes": 2
+    },
+    "target_rows_correct": 8
+  },
+  "candidate_total_seconds": 0.4222597529997074
+}
