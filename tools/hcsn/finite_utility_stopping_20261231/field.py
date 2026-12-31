@@ -397,3 +397,167 @@ def compile_head(task, profile=None):
     return payload, trace
 
 
+@dataclass(frozen=True)
+class State:
+    head_sha256: str
+    task_id: str
+    runtime_id: str
+    row: int
+
+
+@dataclass(frozen=True, init=False)
+class LoadedHead:
+    """Admission verifies stored Bellman rows; forward never runs the solver.
+
+    Loading performs bounded exact algebra and orbit construction. A state is
+    structurally bound to this payload; it is not authenticated event history.
+    """
+
+    payload: bytes
+    identity: str
+    task_id: str
+    initial_row: int
+    weights: tuple
+    children: tuple
+    actions: tuple
+    beliefs: tuple
+
+    def __init__(self, payload):
+        raw = strict_json(payload)
+        require(type(raw) is dict, "head object")
+        require(raw.get("schema") == SCHEMA and raw.get("source_sha256") == SOURCE_SHA256
+                and raw.get("runtime_id") == RUNTIME_ID, "head source/runtime")
+        t = raw.get("task")
+        require(type(t) is dict, "task object")
+        utilities = t.get("terminal_utilities")
+        require(type(utilities) is list and 1 <= len(utilities) <= MAX_TERMINAL_ACTIONS,
+                "terminal utilities extent")
+        require(all(type(row) is list and len(row) == 2 for row in utilities),
+                "terminal utility rows")
+        task = Task(parse_ratio(t.get("prior_h0"), INPUT_BITS),
+                    parse_ratio(t.get("observation_accuracy"), INPUT_BITS),
+                    parse_ratio(t.get("observation_cost"), INPUT_BITS),
+                    tuple(tuple(parse_ratio(x, INPUT_BITS) for x in row) for row in utilities))
+        p = raw.get("profile")
+        require(type(p) is dict and set(p) == set(asdict(Profile())), "profile fields")
+        profile = Profile(**p)
+        f = Arithmetic(profile)
+        grid = Grid(task, profile, f)
+        rows = raw.get("rows")
+        require(type(rows) is list and len(rows) == len(grid.saved), "rows extent")
+        values = {}
+        for k, row in zip(grid.saved, rows):
+            require(type(row) is dict and type(row.get("index")) is int
+                    and row["index"] == k, "row index")
+            v = f.check(parse_ratio(row.get("value"), profile.max_fraction_bits))
+            require(stop_value(grid, k) <= v <= perfect_value(grid, k), "value range")
+            if k in grid.internal:
+                values[k] = v
+            else:
+                require(v == stop_value(grid, k), "forced terminal value")
+        expected = document(grid, profile, values)
+        require(canonical(expected) == payload, "full stored-head semantics")
+        immutable = {
+            "payload": payload, "identity": hashlib.sha256(payload).hexdigest(),
+            "task_id": task.identity, "initial_row": expected["initial_state"],
+            "weights": tuple(tuple(parse_ratio(x, profile.max_fraction_bits)
+                                    for x in row["weights"]) for row in rows),
+            "children": tuple(tuple(row["children"]) for row in rows),
+            "actions": tuple(row["action"] for row in rows),
+            "beliefs": tuple(parse_ratio(row["belief_h0"], profile.max_fraction_bits)
+                             for row in rows),
+        }
+        for name, value in immutable.items():
+            object.__setattr__(self, name, value)
+
+    def genesis(self):
+        return State(self.identity, self.task_id, RUNTIME_ID, self.initial_row)
+
+    def _check(self, state):
+        require(type(state) is State
+                and all(type(x) is str for x in (state.head_sha256, state.task_id,
+                                                 state.runtime_id))
+                and state.head_sha256 == self.identity
+                and state.task_id == self.task_id and state.runtime_id == RUNTIME_ID,
+                "state identity")
+        require(type(state.row) is int and 0 <= state.row < len(self.weights),
+                "state row")
+
+    def forward(self, state):
+        self._check(state)
+        row = self.weights[state.row]
+        return {"head_sha256": self.identity, "task_id": self.task_id,
+                "runtime_id": RUNTIME_ID, "row": state.row,
+                "weights": row, "value": max(row), "action": row.index(max(row))}
+
+    def observe(self, state, observation):
+        self._check(state)
+        require(type(observation) is int and observation in (-1, 1), "observation")
+        require(self.actions[state.row] == len(self.weights[state.row]) - 1,
+                "terminal state")
+        row = self.children[state.row][int(observation == 1)]
+        require(0 <= row < len(self.weights), "child row")
+        return State(self.identity, self.task_id, RUNTIME_ID, row)
+
+    def restore(self, state_payload):
+        raw = strict_json(state_payload)
+        require(type(raw) is dict and set(raw) == set(State.__dataclass_fields__),
+                "state fields")
+        state = State(**raw)
+        self._check(state)
+        return state
+
+    def save_state(self, state):
+        self._check(state)
+        return canonical(asdict(state))
+
+
+def transform_objective(parent_payload, scale, offsets):
+    """Rewrite stored Q weights for u'=scale*u+offset[H], c'=scale*c.
+
+    Both payloads pass complete admission; no policy solver is called. A new
+    task/head identity and genesis are required. This is a changed objective,
+    not evidence of improvement under the parent's objective.
+    """
+    require(type(scale) is Fraction and scale > 0, "positive exact objective scale")
+    require(type(offsets) is tuple and len(offsets) == 2, "two immutable offsets")
+    for value in (scale, *offsets):
+        require(type(value) is Fraction and
+                max(abs(value.numerator).bit_length(), value.denominator.bit_length())
+                <= INPUT_BITS, "32-bit exact objective transform")
+    parent = LoadedHead(parent_payload)
+    raw = strict_json(parent_payload)
+    profile = Profile(**raw["profile"])
+    f = Arithmetic(profile)
+    old = raw["task"]
+    utilities = tuple(tuple(parse_ratio(x, INPUT_BITS) for x in row)
+                      for row in old["terminal_utilities"])
+    task = Task(parse_ratio(old["prior_h0"], INPUT_BITS),
+                parse_ratio(old["observation_accuracy"], INPUT_BITS),
+                f.mul(scale, parse_ratio(old["observation_cost"], INPUT_BITS)),
+                tuple((f.add(f.mul(scale, u0), offsets[0]),
+                       f.add(f.mul(scale, u1), offsets[1])) for u0, u1 in utilities))
+    require(task.identity != parent.task_id, "objective transform must change task")
+    raw["task"], raw["task_id"] = task.document(), task.identity
+    for index, row in enumerate(raw["rows"]):
+        q = parent.beliefs[index]
+        offset = f.add(f.mul(q, offsets[0]), f.mul(f.sub(1, q), offsets[1]))
+        weights = tuple(f.add(f.mul(scale, w), offset) for w in parent.weights[index])
+        value = max(weights)
+        require(weights.index(value) == parent.actions[index], "positive-affine action invariant")
+        row["weights"], row["value"] = [ratio(x) for x in weights], ratio(value)
+    payload = canonical(raw)
+    if len(payload) > MAX_BYTES:
+        raise BudgetExceeded("transformed head byte budget")
+    edited = LoadedHead(payload)
+    require(edited.actions == parent.actions and edited.children == parent.children,
+            "positive-affine policy and transition invariant")
+    return payload, {
+        "parent_head_sha256": parent.identity, "head_sha256": edited.identity,
+        "source_sha256": SOURCE_SHA256, "runtime_id": RUNTIME_ID,
+        "scale": ratio(scale), "offsets": [ratio(x) for x in offsets],
+        "policy_evaluations": 0, "complete_payload_admissions": 2,
+        "stored_rows_rewritten": len(edited.weights),
+        "peak_reduced_fraction_bits_transform": f.peak,
+        "same_objective_improvement_claim": False,
+    }
