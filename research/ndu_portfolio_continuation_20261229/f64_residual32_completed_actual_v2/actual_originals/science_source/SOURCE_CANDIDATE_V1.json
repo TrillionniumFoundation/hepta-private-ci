@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.f64-residual-qualification.candidate.v1",
+  "status": "SOURCE_ONLY_V2_INDEPENDENT_BINDING_REVIEW_REQUIRED",
+  "logical_root": "/workspace/scratch/ca8ebade3ce1/general_source_revisions/f64_residual32_complete_source_v2/science_source",
+  "materialized_tree_observed": false,
+  "freeze": {
+    "path": "SOURCE_FREEZE_V1.json",
+    "bytes": 12219,
+    "sha256": "74dbdd11328f8da8bc8646a09bb9792c9b58b2e2dcd2688599749e030f08d6b7",
+    "lines": 373
+  },
+  "entry": "qualify_f64.py",
+  "full_protocol": "QUALIFICATION_PROTOCOL_V1_ZH.md",
+  "reader_method": "INDEPENDENT_READER_METHOD_V1_ZH.md",
+  "exact_artifact_whitelist": "ARTIFACT_CONTRACT_V1.json",
+  "run_requirements": "RUN_REQUIREMENTS_V1.json",
+  "fixed_calls": {
+    "positive": 10,
+    "rejection": 22,
+    "total": 32,
+    "per_case": 1,
+    "fixture_factories": 2,
+    "input_snapshots": 96,
+    "reader_blueprints": 32,
+    "reader_return_checks": 10,
+    "reader_error_checks": 22,
+    "native": 0,
+    "neural": 0,
+    "extra_roots": 0,
+    "retries": 0
+  },
+  "bounded_work": {
+    "core_attempts_including_first_over": 131104,
+    "reader_limit": 40000,
+    "reader_first_over": 40001,
+    "core_duration_ns": 5000000000,
+    "positive_success_paper_upper": 1643,
+    "allowed_work_kinds": 20
+  },
+  "artifacts": {
+    "normal_files": 153,
+    "allowed_names": 274,
+    "science_inclusive_cap": 67108864,
+    "normal_record_cap_sum": 37324032,
+    "fixed_control_flow_failure_bound": 44664192,
+    "math_wire_max": 2621773
+  },
+  "resources": {
+    "cpu": 1,
+    "python": "3.12",
+    "AS_bytes": 536870912,
+    "phase_seconds": 180,
+    "tree_seconds": 240,
+    "outer_seconds": 300,
+    "concrete_supervisor": null,
+    "actual_aggregate_memory": null
+  },
+  "scope": [
+    "Synthetic supplied bitword problems only.",
+    "P10 is coarse sign/scale, not high-precision independent oracle.",
+    "Original87 packet and failed actual preserved; current V2 controls carry new identities.",
+    "Reader checks canonical wires, independent exact rational relationships and hand anchors, no core helper call.",
+    "All candidates sealed before reader import; no candidate repeated."
+  ],
+  "root_core_reviews": [
+    "reviews/ROOT_CORE_SOURCE_REVIEW_V1.json",
+    "reviews/ROOT_CORE_METADATA_REVIEW_V1.json"
+  ],
+  "actual": {
+    "AST": 0,
+    "imports": 0,
+    "fixture_calls": 0,
+    "candidate_calls": 0,
+    "reader_calls": 0,
+    "provider": 0,
+    "Git_ref_changes": 0
+  },
+  "execution_authority": "DENY_ALL",
+  "source_revision": "LOGCOSH_INTEGER_V2",
+  "current_core": {
+    "files": 23,
+    "freeze": {
+      "path": "core/SOURCE_FREEZE_V1.json",
+      "bytes": 6116,
+      "sha256": "b0085c8dcac07426e4e0e036d5f65e8deab3502a06d5dbe68ee3f37483a7a77f",
+      "lines": 221
+    },
+    "runtime_replacements": 1,
+    "fixture_byte_exact": true
+  },
+  "root_core_reviews_are_historical_v1": true,
+  "current_integration_review": null,
+  "prior_actual": {
+    "packet_blob": "5b38adff322a14c1638ddab5f5cfce03bb93c2f7",
+    "sha256": "888976f90147f5941d8bf464ae8a651af6d55d16e60805885f9a1a9f214dca5f",
+    "actual_summary_blob": "a43d1ac268839756a9b6e60650220c86e3939510",
+    "old_scientific_job": "1a2cba1deca-13a23-3673",
+    "old_terminal_state": "failed",
+    "old_exit_code": 1
+  }
+}
