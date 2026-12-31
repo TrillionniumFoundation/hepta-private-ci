@@ -1,0 +1,573 @@
+hia-asm.v1 hepta.hia.program.v9 clock_mass
+fn mix0s0(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":224}
+  v:u64 = const() {"value":0}
+  w:u64 = const() {"value":0}
+  z:u64 = const() {"value":416}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix0s1(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":416}
+  v:u64 = const() {"value":0}
+  w:u64 = const() {"value":0}
+  z:u64 = const() {"value":224}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix1s0(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":217}
+  v:u64 = const() {"value":7}
+  w:u64 = const() {"value":13}
+  z:u64 = const() {"value":403}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix1s1(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":403}
+  v:u64 = const() {"value":13}
+  w:u64 = const() {"value":7}
+  z:u64 = const() {"value":217}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix2s0(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":196}
+  v:u64 = const() {"value":28}
+  w:u64 = const() {"value":52}
+  z:u64 = const() {"value":364}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix2s1(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":364}
+  v:u64 = const() {"value":52}
+  w:u64 = const() {"value":28}
+  z:u64 = const() {"value":196}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix3s0(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":128}
+  v:u64 = const() {"value":0}
+  w:u64 = const() {"value":0}
+  z:u64 = const() {"value":512}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix3s1(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":512}
+  v:u64 = const() {"value":0}
+  w:u64 = const() {"value":0}
+  z:u64 = const() {"value":128}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix4s0(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":124}
+  v:u64 = const() {"value":4}
+  w:u64 = const() {"value":16}
+  z:u64 = const() {"value":496}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix4s1(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":496}
+  v:u64 = const() {"value":16}
+  w:u64 = const() {"value":4}
+  z:u64 = const() {"value":124}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix5s0(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":112}
+  v:u64 = const() {"value":16}
+  w:u64 = const() {"value":64}
+  z:u64 = const() {"value":448}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix5s1(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":448}
+  v:u64 = const() {"value":64}
+  w:u64 = const() {"value":16}
+  z:u64 = const() {"value":112}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix6s0(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":32}
+  v:u64 = const() {"value":0}
+  w:u64 = const() {"value":0}
+  z:u64 = const() {"value":608}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix6s1(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":608}
+  v:u64 = const() {"value":0}
+  w:u64 = const() {"value":0}
+  z:u64 = const() {"value":32}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix7s0(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":31}
+  v:u64 = const() {"value":1}
+  w:u64 = const() {"value":19}
+  z:u64 = const() {"value":589}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix7s1(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":589}
+  v:u64 = const() {"value":19}
+  w:u64 = const() {"value":1}
+  z:u64 = const() {"value":31}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix8s0(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":28}
+  v:u64 = const() {"value":4}
+  w:u64 = const() {"value":76}
+  z:u64 = const() {"value":532}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix8s1(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":532}
+  v:u64 = const() {"value":76}
+  w:u64 = const() {"value":4}
+  z:u64 = const() {"value":28}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix9s0(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":0}
+  v:u64 = const() {"value":128}
+  w:u64 = const() {"value":512}
+  z:u64 = const() {"value":0}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix9s1(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":0}
+  v:u64 = const() {"value":512}
+  w:u64 = const() {"value":128}
+  z:u64 = const() {"value":0}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix10s0(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":96}
+  v:u64 = const() {"value":32}
+  w:u64 = const() {"value":128}
+  z:u64 = const() {"value":384}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix10s1(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":384}
+  v:u64 = const() {"value":128}
+  w:u64 = const() {"value":32}
+  z:u64 = const() {"value":96}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix11s0(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":248}
+  v:u64 = const() {"value":8}
+  w:u64 = const() {"value":12}
+  z:u64 = const() {"value":372}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn mix11s1(x:u64,y:u64,cp:u64,cm:u64) -> (u64,u64,u64,u64) effects(trap) entry(start)
+block start(x:u64,y:u64,cp:u64,cm:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  u:u64 = const() {"value":372}
+  v:u64 = const() {"value":12}
+  w:u64 = const() {"value":8}
+  z:u64 = const() {"value":248}
+  pa:u64 = int.mul.checked(x,u)
+  pb:u64 = int.mul.checked(y,v)
+  ps:u64 = int.add.checked(pa,pb)
+  p:u64 = int.add.checked(ps,cp)
+  plo:u64 = bit.and(p,mask)
+  phi:u64 = int.shr.checked(p,width)
+  ma:u64 = int.mul.checked(x,w)
+  mb:u64 = int.mul.checked(y,z)
+  ms:u64 = int.add.checked(ma,mb)
+  m:u64 = int.add.checked(ms,cm)
+  mlo:u64 = bit.and(m,mask)
+  mhi:u64 = int.shr.checked(m,width)
+  ret(plo,mlo,phi,mhi)
+end
+fn gather(i0:u64,i1:u64,i2:u64,i3:u64,i4:u64,i5:u64,i6:u64,i7:u64,i8:u64,i9:u64,i10:u64,i11:u64,carry:u64) -> (u64,u64) effects(trap) entry(start)
+block start(i0:u64,i1:u64,i2:u64,i3:u64,i4:u64,i5:u64,i6:u64,i7:u64,i8:u64,i9:u64,i10:u64,i11:u64,carry:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  s0:u64 = int.add.checked(carry,i0)
+  s1:u64 = int.add.checked(s0,i1)
+  s2:u64 = int.add.checked(s1,i2)
+  s3:u64 = int.add.checked(s2,i3)
+  s4:u64 = int.add.checked(s3,i4)
+  s5:u64 = int.add.checked(s4,i5)
+  s6:u64 = int.add.checked(s5,i6)
+  s7:u64 = int.add.checked(s6,i7)
+  s8:u64 = int.add.checked(s7,i8)
+  s9:u64 = int.add.checked(s8,i9)
+  s10:u64 = int.add.checked(s9,i10)
+  s11:u64 = int.add.checked(s10,i11)
+  s11lo:u64 = bit.and(s11,mask)
+  s11hi:u64 = int.shr.checked(s11,width)
+  ret(s11lo,s11hi)
+end
+fn utility(oppo:u64,same:u64,lowo:u64,lows:u64,d:u64,dl:u64,h:u64,ca:u64,cb:u64,prior:u64) -> (u64,u64,u64,u64,u64) effects(trap) entry(start)
+block start(oppo:u64,same:u64,lowo:u64,lows:u64,d:u64,dl:u64,h:u64,ca:u64,cb:u64,prior:u64)
+  width:u64 = const() {"value":48}
+  mask:u64 = const() {"value":281474976710655}
+  aa:u64 = int.mul.checked(oppo,d)
+  ab:u64 = int.mul.checked(lowo,h)
+  as:u64 = int.add.checked(aa,ab)
+  a:u64 = int.add.checked(as,ca)
+  alo:u64 = bit.and(a,mask)
+  ahi:u64 = int.shr.checked(a,width)
+  ba:u64 = int.mul.checked(same,dl)
+  bb:u64 = int.mul.checked(lows,h)
+  bs:u64 = int.add.checked(ba,bb)
+  b:u64 = int.add.checked(bs,cb)
+  blo:u64 = bit.and(b,mask)
+  bhi:u64 = int.shr.checked(b,width)
+  two:u64 = const() {"value":2}
+  zero:u64 = const() {"value":0}
+  ge:bool = compare.ge(alo,blo)
+  eq:bool = compare.eq(alo,blo)
+  cur:u64 = select(ge,two,zero)
+  sign:u64 = select(eq,prior,cur)
+  ret(alo,blo,ahi,bhi,sign)
+end
