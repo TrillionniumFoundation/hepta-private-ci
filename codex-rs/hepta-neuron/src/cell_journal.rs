@@ -33,6 +33,10 @@ use crate::journal_lock::LockedFile;
 #[path = "cell_journal_export.rs"]
 mod export;
 pub use export::CellWitnessedCheckpointV1;
+#[path = "cell_temporal_cohort_moments.rs"]
+mod temporal_cohort;
+pub use temporal_cohort::CellTemporalCohortMemberQueryV1;
+pub use temporal_cohort::CellTemporalCohortMomentsV1;
 #[path = "cell_journal_history.rs"]
 mod history;
 pub use history::CellHistoricalCheckpointQueryV1;

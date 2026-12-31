@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.temporal-current-cut.stage12.source-manifest.v1",
+  "revision": "R1",
+  "base_commit": "bbe8fdf9236934a1c8a708f7db6d6cb7bb884acc",
+  "status": "authored_not_compiled_pending_independent_and_root_review",
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_temporal_cohort_moments.rs",
+      "kind": "new",
+      "git_blob": "887868084ffc416176848d6d31cc1dc41fed5618",
+      "bytes": 7510,
+      "lines": 188
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_temporal_cohort_moments_tests.rs",
+      "kind": "new",
+      "git_blob": "a8127b684c93fd40c998215db53539c41ccd4e82",
+      "bytes": 14279,
+      "lines": 348
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "kind": "modified",
+      "before_git_blob": "136e316ed1a5053c1e624da5b0427284a7da7d4f",
+      "git_blob": "7d439c09e0c2eeaa964bfb10daf5f3b55664db0a",
+      "bytes": 21509,
+      "lines": 643
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "kind": "modified",
+      "before_git_blob": "1350f331d00db8cfb9322a438f291c23d6209b36",
+      "git_blob": "206cc97a47a21a313c51fc456a838f25b5c97781",
+      "bytes": 18928,
+      "lines": 499
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_genesis.rs",
+      "kind": "modified",
+      "before_git_blob": "0e6ae9b82ac8332578f86eb5dff5e7ff96c49eb6",
+      "git_blob": "023fea2c1c76bb5c54e55a51719ba172013b93d1",
+      "bytes": 4597,
+      "lines": 129
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_temporal_split_tests.rs",
+      "kind": "modified",
+      "before_git_blob": "a117b94e888b88011ae3a2ccfd67dc478a88e2fe",
+      "git_blob": "046d128773bc13e4dfb5714bf0d570b7c444c9b6",
+      "bytes": 19662,
+      "lines": 586
+    }
+  ],
+  "test_count": 6,
+  "tests": [
+    {
+      "name": "cohort_moments_keep_original_prediction_remainders_and_cold_pairs",
+      "platform": "portable",
+      "status": "authored_not_compiled"
+    },
+    {
+      "name": "cohort_moments_reject_incomplete_duplicate_or_foreign_lookup_keys",
+      "platform": "portable",
+      "status": "authored_not_compiled"
+    },
+    {
+      "name": "cohort_moments_require_current_decisions_and_preserve_independent_reset_epochs",
+      "platform": "portable",
+      "status": "authored_not_compiled"
+    },
+    {
+      "name": "cohort_moments_refuse_a_pending_child_even_when_its_old_receipt_exists",
+      "platform": "portable",
+      "status": "authored_not_compiled"
+    },
+    {
+      "name": "cohort_moments_weight_unequal_children_and_count_original_activations",
+      "platform": "portable",
+      "status": "authored_not_compiled"
+    },
+    {
+      "name": "cohort_moments_recheck_the_witness_after_all_members_without_writing",
+      "platform": "portable",
+      "status": "authored_not_compiled"
+    }
+  ],
+  "production_added_lines": 205,
+  "test_added_lines": 351,
+  "total_added_lines": 556,
+  "dependencies_changed": false,
+  "persistent_codec_changed": false,
+  "unpublished_dependencies": [],
+  "semantics": {
+    "current_cut": "All original child scopes at one shared owner head; no common logical round implied.",
+    "epochs": "Independent legitimate per-child reset epochs/frontiers are preserved; seed-only or stale receipt cannot supply a current decision.",
+    "fenced_members": "May be observed read-only; no active route/write/use authority.",
+    "numerics": "Q24 projection positive count and absolute error sum; no Q61 square, no averaging rounded child errors."
+  },
+  "verification": {
+    "candidate_blob_readback": [
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_temporal_cohort_moments.rs",
+        "git_blob": "887868084ffc416176848d6d31cc1dc41fed5618",
+        "exact_readback": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_temporal_cohort_moments_tests.rs",
+        "git_blob": "a8127b684c93fd40c998215db53539c41ccd4e82",
+        "exact_readback": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+        "git_blob": "7d439c09e0c2eeaa964bfb10daf5f3b55664db0a",
+        "exact_readback": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "git_blob": "206cc97a47a21a313c51fc456a838f25b5c97781",
+        "exact_readback": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_population_genesis.rs",
+        "git_blob": "023fea2c1c76bb5c54e55a51719ba172013b93d1",
+        "exact_readback": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_temporal_split_tests.rs",
+        "git_blob": "046d128773bc13e4dfb5714bf0d570b7c444c9b6",
+        "exact_readback": true
+      }
+    ],
+    "parsed_patch_checks": [
+      {
+        "target": "codex-rs/hepta-neuron/src/cell_journal.rs",
+        "before_git_blob": "136e316ed1a5053c1e624da5b0427284a7da7d4f",
+        "candidate_git_blob": "7d439c09e0c2eeaa964bfb10daf5f3b55664db0a",
+        "parsed_hunk_roundtrip_equal": true
+      },
+      {
+        "target": "codex-rs/hepta-neuron/src/lib.rs",
+        "before_git_blob": "1350f331d00db8cfb9322a438f291c23d6209b36",
+        "candidate_git_blob": "206cc97a47a21a313c51fc456a838f25b5c97781",
+        "parsed_hunk_roundtrip_equal": true
+      },
+      {
+        "target": "codex-rs/hepta-neuron/src/cell_population_genesis.rs",
+        "before_git_blob": "0e6ae9b82ac8332578f86eb5dff5e7ff96c49eb6",
+        "candidate_git_blob": "023fea2c1c76bb5c54e55a51719ba172013b93d1",
+        "parsed_hunk_roundtrip_equal": true
+      },
+      {
+        "target": "codex-rs/hepta-neuron/src/cell_temporal_split_tests.rs",
+        "before_git_blob": "a117b94e888b88011ae3a2ccfd67dc478a88e2fe",
+        "candidate_git_blob": "046d128773bc13e4dfb5714bf0d570b7c444c9b6",
+        "parsed_hunk_roundtrip_equal": true
+      }
+    ],
+    "git_apply_ran": false,
+    "rustfmt_ran": false,
+    "cargo_ran": false,
+    "tests_ran": 0,
+    "live_owner_writes_during_authoring": 0,
+    "executor_observation": "Read-only pwd failed before command execution with exec-server HTTP 502; no local compiler or patch application was run."
+  },
+  "supersedes": {
+    "transport_git_blob": "72597ddb4bdb01f65e3cb13217bff18bef0ba410",
+    "reason": "Independent review found Ordering was not imported through the actual test module chain. Add explicit std::sync::atomic::Ordering; production and four parent patches unchanged.",
+    "tests_git_blob": "2cfe4a1741ac85ad9f7e7c27da87bc158b2f7732"
+  }
+}

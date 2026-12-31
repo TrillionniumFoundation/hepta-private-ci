@@ -27,6 +27,17 @@ fn versions(
 }
 
 impl<W: AnchorWitnessStore> CellPopulationRunV1<W, TemporalTraceConfigV2> {
+    /// Observe all original children at the current cut through this same owner.
+    /// Per-child epochs may differ; this is neither a logical round nor permission.
+    pub fn witnessed_current_temporal_cohort_moments(
+        &self,
+        expected_genesis: Digest32,
+        queries: &[crate::CellTemporalCohortMemberQueryV1],
+    ) -> Result<crate::CellTemporalCohortMomentsV1, CellExecutionError> {
+        self.journal
+            .witnessed_current_temporal_cohort_moments(expected_genesis, queries)
+    }
+
     /// Persist one parent fence through this run's original witnessed journal.
     /// This does not create targets, adopt a version or change a route.
     pub fn fence_split_genesis(
