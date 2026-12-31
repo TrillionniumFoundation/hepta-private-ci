@@ -1,0 +1,69 @@
+{
+  "schema": "pft.diffusion-reset.discounted-value.theory-source-status.v1",
+  "scope": "One-dimensional constant drift/diffusion, continuously observed upper first passage, deterministic strict interior reset, constant running/event costs, infinite horizon positive discount.",
+  "theory": {
+    "path": "DIFFUSION_RESET_VALUE_AND_GRADIENT_V1_ZH.md",
+    "bytes": 12310,
+    "sha256": "c5fd187e645b3a1a2adb30d82461f96f0a277a79ab8da2b44a2b6b7deba55dc0"
+  },
+  "assumptions": {
+    "mu": "any real",
+    "sigma": "strictly positive",
+    "rho": "strictly positive",
+    "initial_x": "strictly below h",
+    "reset_r": "strictly below h",
+    "filtration": "usual augmentation of a Brownian filtration; strong Markov at finite stopping times",
+    "running_cost": "constant ell over the entire infinite time axis, including paths that never hit",
+    "event_cost": "constant kappa, paid on each finite hit before instantaneous reset",
+    "never_hit": "discounted continuation and event costs are zero, running cost continues"
+  },
+  "primary_sources": [
+    {
+      "id": "S1",
+      "author": "F. Lombard",
+      "title": "An elementary derivation of the hitting time distribution of Brownian motion with drift",
+      "year": 2005,
+      "doi": "10.37920/sasj.2005.39.2.4",
+      "landing_url": "https://www.journals.ac.za/sasj/article/view/9078",
+      "pdf_url": "https://www.journals.ac.za/sasj/article/download/9078/5629/38117",
+      "read_scope": "Equation (1), sections 2 and 4 in extracted text; equation (1) on printed page 164 and (15)/(16) on printed page 169 also visually checked.",
+      "supports": "First-passage Laplace transform and possible infinite hitting time; scalar sigma scaling is derived in this note.",
+      "pdf_binary_sha256": null
+    },
+    {
+      "id": "S2",
+      "author": "James W. Pitman; scribe Donghui Yan",
+      "title": "The Strong Markov Property",
+      "year": 2003,
+      "course": "Stat205B Lecture 16",
+      "pdf_url": "https://www.stat.berkeley.edu/users/pitman/s205s03/lecture16.pdf",
+      "read_scope": "Complete three-page extracted text, including Theorem 16.1 and stopping-time approximation proof.",
+      "supports": "Restarted Brownian increments at finite stopping times and filtration assumptions.",
+      "pdf_binary_sha256": null
+    }
+  ],
+  "source_reading_limitations": [
+    "One requested screenshot of Lombard printed page 166 failed; it is not counted as visual verification. Its extracted text was available.",
+    "No downloaded PDF binary hashes are claimed.",
+    "MIT lecture search/reading was exploratory and is not a relied-upon source for the final sigma normalization."
+  ],
+  "independent_spot_check": {
+    "agent": "runtime_reconcile",
+    "scope": "Four parameter derivatives, moving-boundary chain, running-cost contract, renewal count, nonexplosion, fixed-k nonidentification family.",
+    "mode": "Symbolic message only; not a full final-text review or numerical execution.",
+    "finding": "No substantive error in the checked formulas and conditions."
+  },
+  "execution": {
+    "random_simulations": 0,
+    "numerical_evaluations": 0,
+    "arrays": 0,
+    "models": 0,
+    "solvers": 0,
+    "tests_or_qualifications": 0,
+    "code_import_or_ast": 0,
+    "existing_hcsn_source_changes": 0,
+    "commit": 0,
+    "ref_update": 0
+  },
+  "derivation_note": "This is a known-law value/gradient construction. Designing kappa changes costs but not state dynamics. No deterministic 1/gamma pathwise saltation or historical parameter-field identification is inferred."
+}
