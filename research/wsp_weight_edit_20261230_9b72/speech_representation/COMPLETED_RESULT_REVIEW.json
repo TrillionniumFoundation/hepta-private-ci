@@ -1,0 +1,82 @@
+{
+  "Wv_scope": "exact residual zero was computed by frozen executed code on actual checkpoint W; saved-result audit checks source binding, vector bytes, norm and loss bound",
+  "actual_Wv_independently_recomputed_locally": false,
+  "independent_joint_128_row_moment_and_sqrt_enclosures": 20,
+  "independent_vector_norm_and_pair_bound_verified": 4,
+  "new_gradients": 0,
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "original_identity_records_unchanged": 66,
+  "per_sample_nondegradation_comparisons": 512,
+  "private_vector_files_verified": 4,
+  "result_sha256": "a579da207348ac2d86e8af1c209370f3f3fdd23b7e37d6b51f2536428dd89a1d",
+  "rows": [
+    {
+      "arm": "original_mean",
+      "mean_MSE": {
+        "identity_source": 0.0,
+        "original_cached": 0.005446499740482969,
+        "original_kernel_interface": 0.0023435876893566176,
+        "zero_kernel_interface": 0.0020892378284660816,
+        "zero_output": 0.004929705529560645
+      },
+      "new_learned_semantics_claimed": false,
+      "original_interface_relative_MSE_reduction": 0.569707555122586,
+      "output_target_cosine": 0.018815202832302435,
+      "vector_pair_bound": 0.0051691687404466,
+      "zero_interface_relative_MSE_reduction_vs_original": 0.6164072472202453,
+      "zero_interface_relative_MSE_reduction_vs_zero": 0.5761941933573702
+    },
+    {
+      "arm": "original_ndu",
+      "mean_MSE": {
+        "identity_source": 0.0,
+        "original_cached": 0.005446502619066591,
+        "original_kernel_interface": 0.0023435891146386264,
+        "zero_kernel_interface": 0.002089237862204895,
+        "zero_output": 0.004929705529560645
+      },
+      "new_learned_semantics_claimed": false,
+      "original_interface_relative_MSE_reduction": 0.5697075208530304,
+      "output_target_cosine": 0.01881535738127471,
+      "vector_pair_bound": 0.005169168405848427,
+      "zero_interface_relative_MSE_reduction_vs_original": 0.6164074437619671,
+      "zero_interface_relative_MSE_reduction_vs_zero": 0.5761941865133887
+    },
+    {
+      "arm": "context_mean",
+      "mean_MSE": {
+        "identity_source": 0.0,
+        "original_cached": 0.005996031535969502,
+        "original_kernel_interface": 0.00261851407939737,
+        "zero_kernel_interface": 0.0020875217764239626,
+        "zero_output": 0.004929705529560645
+      },
+      "new_learned_semantics_claimed": false,
+      "original_interface_relative_MSE_reduction": 0.563292143530399,
+      "output_target_cosine": 0.010712154650328095,
+      "vector_pair_bound": 0.005133974598257749,
+      "zero_interface_relative_MSE_reduction_vs_original": 0.651849433429234,
+      "zero_interface_relative_MSE_reduction_vs_zero": 0.5765422977282761
+    },
+    {
+      "arm": "context_ndu",
+      "mean_MSE": {
+        "identity_source": 0.0,
+        "original_cached": 0.005995961678530272,
+        "original_kernel_interface": 0.0026184775189390577,
+        "zero_kernel_interface": 0.0020875211590703907,
+        "zero_output": 0.004929705529560645
+      },
+      "new_learned_semantics_claimed": false,
+      "original_interface_relative_MSE_reduction": 0.5632931530708352,
+      "output_target_cosine": 0.01071303735578609,
+      "vector_pair_bound": 0.005133934502136721,
+      "zero_interface_relative_MSE_reduction_vs_original": 0.651845480176237,
+      "zero_interface_relative_MSE_reduction_vs_zero": 0.5765424229596045
+    }
+  ],
+  "schema": "hepta.speech-representation.saved-result-review.v1",
+  "source_and_C_bits_checked": true,
+  "status": "PASSED"
+}

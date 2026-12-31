@@ -1,0 +1,1984 @@
+{
+  "_public_projection": {
+    "changed_fields": "Absolute private path strings replaced by locator tokens. Original source/file SHA and numeric scientific values retained.",
+    "executable_as_original_contract": false,
+    "not_original_execution_bytes": true,
+    "original": {
+      "bytes": 66380,
+      "sha256": "cc359f17811a38507982ac0855e28ac50414eae3479035c84e84ce5fc35d2d60"
+    },
+    "original_document_role": "STAGE_A_INPUTS.json",
+    "original_frozen_protocol_or_result_not_modified": true,
+    "original_schema_retained_for_content_interpretation": true
+  },
+  "arms": [
+    {
+      "all_parameter_identities": {
+        "image.decoder.0.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "5066dccd5813294b8d5fc1db335b07e4a11e3dd23c8f256c09341ffeb69b1c2c",
+          "shape": [
+            64
+          ]
+        },
+        "image.decoder.0.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "4e94033986381e2e42908518aa18c7a461774c034e8897f0441bfbf722e1225a",
+          "shape": [
+            64,
+            128
+          ]
+        },
+        "image.decoder.2.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "67918c40f14c5977c17333baf78c8226dbb0ed73ba6627933edd7154a73103dc",
+          "shape": [
+            784
+          ]
+        },
+        "image.decoder.2.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "3e4e7c76be51e42c7e6cb1deb037a6d3b253f156d3b1426e8abf708602038cf7",
+          "shape": [
+            784,
+            64
+          ]
+        },
+        "image.stem.blocks.0.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "218fb2e01fcedbb3166545542b071b3d7e15a683be89699a4b5409d8cd3e7728",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "60cd0aaab433342a477c581ae85f1bc5e3fe72d7e5e007de8b748bd021bffeec",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.0.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "cf9370b4aba8311c7b86b08da73d3e68bdf4968f1fa6f771066348095f049d45",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "319594fda0daab6f4b68a043e9f51077582b1298c864fcd5e3e872e089a933d6",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.0.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "ea0d2807cb02462e3762778cd96d320971fec0b029286793b1f6f82c4ecd6efe",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "089d0c5c2100eb9ad4c344d3967bf62206230bb8131231e387d04db47774ffef",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.0.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "190f6d7b89fb309fcb0ee3034fc523c9902182c2d8599fee0fa5560a6521a210",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "82c900c334556e4d8a714a1989315c37db2cbb71aaf0c1cc7d4b8d5d377845ab",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "dd45a0fef65c770e00044dc4807a7311943b54f3f8007b46fafc9e5ffbb8f132",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "dbdcd655e381f48db9db7b73c9c0123dace478ee86b07a9c536abd83748526da",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "4fcfc6cefd0a9d1e4f3c7f981e61c8a8eba1446f7babf957a71f79bf61bc5eca",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "4d12d60d95564b98ac4d5b0529f9425b7ae90815db652b1a3ae4c2a2da5301ed",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "efdafdf070d54114798119ddfb1d2e174fad058de89eab595c8a0b71869c21b7",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "9b1f5fa1490afce5988953c237ae0dc146de8551852f8c057ada9f86fbecd4cc",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "8e5035814c6a8b2b823b87a0166979e4145f9afe05d5de7b397abd192482e308",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "1aebd7df7eeaef6484c3666ccf72f38320429aa1c5664bf693dc473c12a48f1f",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.input_projection.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "4520099456b355707f2494adc85aebb6705bfd031b785f524835b80cb538d271",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.input_projection.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "6600dadefed59e25fff9fe096f2441bed9bc8d05687f8feb21fb67479f9b5cb4",
+          "shape": [
+            32,
+            28
+          ]
+        },
+        "speech.decoder.0.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "4dac5888897c43d315196ba6cec487870d5222d533cda1ef0ba83f9b66626acd",
+          "shape": [
+            64
+          ]
+        },
+        "speech.decoder.0.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "1b68d5b964e2862646728e2be70e8f32d289cc58457d333fee09145ecc87c6fd",
+          "shape": [
+            64,
+            128
+          ]
+        },
+        "speech.decoder.2.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "cc4d8f1ff30d5d42a02f2a803663a450806035b2f6b21c571938c2a9b00c0ceb",
+          "shape": [
+            4096
+          ]
+        },
+        "speech.decoder.2.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "9c0a76d75bc67b8e89732bac2969c74ff00bf9932e8599cdfb138f79276567f9",
+          "shape": [
+            4096,
+            64
+          ]
+        },
+        "speech.stem.blocks.0.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "7c7052d4a57c2dc74b6abbeae09b72460ec91dbefae0a4b0be7ef68ba8cba096",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "2e4e7dd1db7173a1bf47d02a8c16493a87b5c158f01b96024b5cc997fe248e2f",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.0.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "c76f3de2f3bfaf0c40c1a24c3ea9536435ceeaa03971c776636ca8d581a19c1e",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "41bd635f3e0112bd7d4acf42e8052343c365fabd9b953cf00a46d8905873edac",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.0.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "bff9f5c5ef479011a255f8f61d12c4e4937b65db3cbb7ca5464749f6ceaaba7b",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "bf6b443327ac076b5d39627802c9ede90a79bedc60645aaf93c1bd8dfee13d7f",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.0.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "4d78fd05b7b2a52156fb07c150852c812be8b9cd7bab65c3a08c2f46a069b58d",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "689a1ee001cacdf2ac2e66a3ee8f6a46fd6b4ad8f094a305a49550bdb448106d",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "f361e382f42d4053fa8e6f44f8a12b283c77c34c5d0803976db526e3f51c0bb5",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "274976a685600c25aedd93662918656d1a17ee20155ebf40b2847d4e9d5a02ed",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "c9def36d2cd7585ea18d13a3861ce871d3e5e708fbd3d0ecea43acfe0eda488f",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "d57f7a601cfb85440a8a71e764a35873b72c8fa2b1c7966d2de394cfebc740af",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "ba04479d7ced2bd2cd3b74dd74384921d7c50012061c6ddb41aa3c481698b100",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "a3860287ff7c8ddaf31552945a0c650e3b12189e9e074b37198a2f07efbbd216",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "00bbd356285c3b39883372d27999df827f222e028e623c937ea0eea2e0173309",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "5a100d055d69c4883c030fa126a02631f3a9250e0689981b97a84983cb314b89",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.input_projection.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "8ff9bcd33b29b86e3d260a86fb515e82eb19fa8752bfbfcb0380e48facae9380",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.input_projection.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "ccac33f8d74be05c1c54471dc7e0cb2dadcdc0a0211be8b7f8915841064e18cc",
+          "shape": [
+            32,
+            64
+          ]
+        }
+      },
+      "architecture": "original",
+      "arm": "original_mean",
+      "arm_record": {
+        "bytes": 89268,
+        "relative_path": "results/ARM.original_mean.json",
+        "sha256": "9f643bc01c18616cc1a7549d1460aa329f4f13e121a1e477704142b8e7bdc990"
+      },
+      "checkpoint": {
+        "bytes": 2842143,
+        "relative_path": "results/private/CURRENT.original_mean.pt",
+        "sha256": "5b73642d9c08b9c9289aca8d2eb560bb36008e84e6b3551e193fc852e5ccbd84"
+      },
+      "generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+      "image_Y_sha256": "535fb1156a856f73f628e0a6e229bb48c425076966ea18f08c99e68a38c0f342",
+      "speech_MSE_sha256": "f62833fedf3ace81ea6c7a6b1368f8e1af1f0c5a1a60a887399ac45e6f59b1ea",
+      "speech_Y_sha256": "368b9ceb0f3afffe9e8d31266cb1642a0664f3502a7f610c2762cb86bd66a651"
+    },
+    {
+      "all_parameter_identities": {
+        "image.decoder.0.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "2ec5bbc70babcaa750fe4e66a7d8e3ec3ed3ca79776b1d66c4cd5f84bb65d2c1",
+          "shape": [
+            64
+          ]
+        },
+        "image.decoder.0.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "a5fdf87f28360b2ddf8ea7be6b6ed08237d74437ab06d66cd0df2358de35ef95",
+          "shape": [
+            64,
+            128
+          ]
+        },
+        "image.decoder.2.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "7fc0e4c03800407f2858146c6632df3f56ad54aa36f21dc73447298e4262dfd3",
+          "shape": [
+            784
+          ]
+        },
+        "image.decoder.2.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "b6839cbcdc70b8808923ec161918e16ab2e2857565a8d5cebab06d50aaef0043",
+          "shape": [
+            784,
+            64
+          ]
+        },
+        "image.stem.blocks.0.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "f78ef24b61f20b19f9988cffa00a6cf97e2b9b67ebfc67c75ab463e25ac59a50",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "b286f73f5d2da9f365abeea7908d2037da6f6576d0368bb83f33f11c71c2a5ab",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.0.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "0d4978391a5dba0c842e719933d505fec1c5a1c485fc6d32aba7f2de39e69a02",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "6ac798be65d74d0b53e41b03653f56f7650c24c7f33711498ad0f7f204fd9a82",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.0.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "864d759edc520f38e73f3bb883895ebb23532df42f0e64b623f891df10567c89",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "2e8bfc25b472d298a90a8c127fe87bc198f6ffac3b63167115a81a5c4039c8ca",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.0.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "deb53ea6a7fe37bd4781a0a19a96cae9f09205e3e938773f014986d3e069a593",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "352503386bf1b317f2ec899c5e20bc72565cc2d0073eea49bd0e45cc6d6782f3",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "e117415c04683aa1417557a536c24ea4963b06b7a6f9685316c41fdf7c546e6f",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "c047282f73199efc1f03988825da0bbc195af58b2d95c7188347d535a840ded3",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "4fcfc6cefd0a9d1e4f3c7f981e61c8a8eba1446f7babf957a71f79bf61bc5eca",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "4d12d60d95564b98ac4d5b0529f9425b7ae90815db652b1a3ae4c2a2da5301ed",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "efdafdf070d54114798119ddfb1d2e174fad058de89eab595c8a0b71869c21b7",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "9b1f5fa1490afce5988953c237ae0dc146de8551852f8c057ada9f86fbecd4cc",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "8fac9c05606ea31f5e9e27cb2101781fb91b1d5dab9409ff08eccab799997260",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "a2b353e4a10da52e4e28f1b4efdbf4dc41adf1096ddc82f2c777b32e17fd59cc",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.input_projection.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "f1c3237f42892c28992e9455fd1f66e72fe3f47432933fd807d06f75906d52a1",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.input_projection.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "2c07728bbb3fb85b0a53bc34b75fe91ee9a5596f8e1186d54ecf8b470ee7af52",
+          "shape": [
+            32,
+            28
+          ]
+        },
+        "speech.decoder.0.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "0d1332bbf55ff0f26af96afb36fcfbdebb1abe414ce26396b2d53f81acf0a1d8",
+          "shape": [
+            64
+          ]
+        },
+        "speech.decoder.0.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "49c9dc680c1e6fdcb760e43669951d828a09af2fe65aa9925b66cb20bd2d6f8b",
+          "shape": [
+            64,
+            128
+          ]
+        },
+        "speech.decoder.2.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "7612a2c35f8fef4dbfe602f1d46f47b370a5e0a9791e7f9249a68863a7996c2a",
+          "shape": [
+            4096
+          ]
+        },
+        "speech.decoder.2.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "b366ef5936925c7cf220a5579ac1df9a93240f074ad94f4247f150f93a5d235b",
+          "shape": [
+            4096,
+            64
+          ]
+        },
+        "speech.stem.blocks.0.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "1fb31543c610d82a67264c5a6686ad592ef1becdf18d27046282ed0d7ab58ed5",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "131538dff99720d53b8b09fc3822177df331d360e8c6b25623e9d85ec1b4f13a",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.0.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "0683235ec095729f21f07132c946015c54ed10b154c1823841845857bb2ec758",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "107e33d917d9edf4e268bb1cd0aa110292c646dcfc9408ffa0f89414588c68c4",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.0.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "eb60d6c213c92a5740717fb2d492c7f4b7cedc6b2f4250a0ae7a0287ed2dc375",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "0327797a5cd873d4717853a985d6208d383cb649afdd5d92adcde0e02ff54784",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.0.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "fd67fcd4e8602b8502da55dcb8c2ec56daf9678b31615e869d5615717277332b",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "4a5804dd0a35d688efb54290b48c2240da3132421ea85e9baa638b27a5f861e0",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "241a5e1b6cb7af557a5e434222c1ce06c7b3a9fc404fae889873fba5a5afb170",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "42a599a6c4d548e203a2218218228a218081d9875a6e5d02300f94cc5cc98507",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "c9def36d2cd7585ea18d13a3861ce871d3e5e708fbd3d0ecea43acfe0eda488f",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "d57f7a601cfb85440a8a71e764a35873b72c8fa2b1c7966d2de394cfebc740af",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "ba04479d7ced2bd2cd3b74dd74384921d7c50012061c6ddb41aa3c481698b100",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "a3860287ff7c8ddaf31552945a0c650e3b12189e9e074b37198a2f07efbbd216",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "ab495c907b0be17e6ba297c8ac0623a2fdf942bec2ca5d61d0259ed32dd29b43",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "ff14293b6f897caf90ce4854a19086e59fac80f88f2fc50f5fc7659a9cb20c40",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.input_projection.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "58a5ecce59b5fbda8266e9c8f8927f43fc99a114a5e3ab35046bb060b54096aa",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.input_projection.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "c355bd4aa2780ce6e60c193acc73e97e150299a7ea5b97d49725812235d3565b",
+          "shape": [
+            32,
+            64
+          ]
+        }
+      },
+      "architecture": "original",
+      "arm": "original_ndu",
+      "arm_record": {
+        "bytes": 89550,
+        "relative_path": "results/ARM.original_ndu.json",
+        "sha256": "3b3ec73f5e062f44c32d56a4df1e30d81a35ba817ed5963eac25e0584de8b02d"
+      },
+      "checkpoint": {
+        "bytes": 2842143,
+        "relative_path": "results/private/CURRENT.original_ndu.pt",
+        "sha256": "712e4f2632e4a0efa78ad1b3cf5f2d199baaaff5ddf7a43e20872db5f48701ed"
+      },
+      "generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+      "image_Y_sha256": "a9fadb5274c70483e5b943eec12e251165c29592da6f9e697e03cf0b3d26c2ad",
+      "speech_MSE_sha256": "7f89cc509bb3c070affcc80f778725a96ff881dcaef1b9bbc937f6ab94fa7f03",
+      "speech_Y_sha256": "e5a713a69e005fa72c84c8268f193a2f3809a8fe01b931f5598f37c11b08b37e"
+    },
+    {
+      "all_parameter_identities": {
+        "image.context_head.linear.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "44c0544120789bb8573330a3541bb5d6f108d0b83b014876c66283af1d909af8",
+          "shape": [
+            32
+          ]
+        },
+        "image.context_head.linear.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "747e765b1bef0b8edbe1fdc05c4b234ac331841da43c6180809bd3da83c3f269",
+          "shape": [
+            32,
+            896
+          ]
+        },
+        "image.decoder.0.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "2bd9911c5ae76d246187b8f0b59554aa634bb68e66f77c11c96b9b99dd733ca7",
+          "shape": [
+            64
+          ]
+        },
+        "image.decoder.0.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "aca70032a08c1c18a646acc9670ea9b29ce875c4191c2b0545641d851f488965",
+          "shape": [
+            64,
+            128
+          ]
+        },
+        "image.decoder.2.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "25d824fd0e56286d642e6893bac9e1a4cb7a78e1d0cae838577ea73ddbb0ada6",
+          "shape": [
+            784
+          ]
+        },
+        "image.decoder.2.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "45dbfb676f8952d54e0dd91f5b021f7756f3768b520d350efe8e94743f338619",
+          "shape": [
+            784,
+            64
+          ]
+        },
+        "image.stem.blocks.0.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "d554b84ed961093c3138660850bdbb2d99b87b7216629b669b007a09c9cbcc55",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "fda2dc450320eadd2133053c9a8d62c91a2033a9c28aa55fa077fde6254b8173",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.0.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "8965ea5d7c8124115595acecdfa2bae10b58d95457897f50dd0607ad62b15861",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "b2a700444954e90258ecf2441a04ac6505e920c29bbc7bce4773e0f6508f0e4c",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.0.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "df02e19339aef2440aa36d59795a9c0aecfacf2c87eddc277d6bac8344ea309f",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "72245cebd1b2a49101f8e028a6bc4ee72eeef9365f4f0dc2673a5e007b757330",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.0.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "652d3ad2fdabb42bbf9c1f8f8aa0bbe4ae7702fce91dfbee9145490668031061",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "d9bbe586be43693e3298594a62dab48766ad45ee4f4d4b15972da4eec9894c28",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "35e815241963681320f02a591a1659f1fab8241ee2550b252bc5c26f4ba7cec7",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "b705437e03368bb67c2e386f61993d6ff1bcacccf54cfb9de5931be169ebba22",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "4fcfc6cefd0a9d1e4f3c7f981e61c8a8eba1446f7babf957a71f79bf61bc5eca",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "4d12d60d95564b98ac4d5b0529f9425b7ae90815db652b1a3ae4c2a2da5301ed",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "efdafdf070d54114798119ddfb1d2e174fad058de89eab595c8a0b71869c21b7",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "9b1f5fa1490afce5988953c237ae0dc146de8551852f8c057ada9f86fbecd4cc",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "10f88ca24a8b9f9c6f819d3c544f8b589a5e0f2595ebff20f8369604377d1585",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "dc94821e77ecc4031ec66a2b233f5ac2d89eb54d21d18e6627e8ef592710f9da",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.input_projection.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "652c9b5b8948cf9e7c1c09931cd4d7599926d8c2e5553e5aba7e6c1de3e21fcb",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.input_projection.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "c6571f20112d6508b55beef43447fd95361d17082b1ee244d9246f25091d0814",
+          "shape": [
+            32,
+            28
+          ]
+        },
+        "speech.context_head.linear.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "bc9c3cfb7debf5c35dbe57c785f5ad04b4de60ce483f2c29d82beafcaf471d59",
+          "shape": [
+            32
+          ]
+        },
+        "speech.context_head.linear.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "cb8f4ee7fb4ddedc46416a8cbb5010227c34b65557142869d058cab75e9ff467",
+          "shape": [
+            32,
+            2048
+          ]
+        },
+        "speech.decoder.0.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "b6c919d5ed077603594c0323e76b21ae919d1b08009ab489291fcd236780666a",
+          "shape": [
+            64
+          ]
+        },
+        "speech.decoder.0.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "fdb4e9ec8ce7be54a9316f88cee3c2f145ecd23725065c9880083dd904299ced",
+          "shape": [
+            64,
+            128
+          ]
+        },
+        "speech.decoder.2.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "1b1517f3396cdbe9cb837071ceb560078f6eb220c0635ecfd4d034a43a1313b6",
+          "shape": [
+            4096
+          ]
+        },
+        "speech.decoder.2.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "bbe01d820bc49fc130288e90c32f055c7012e7507306964cda01a4207635e09e",
+          "shape": [
+            4096,
+            64
+          ]
+        },
+        "speech.stem.blocks.0.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "97142aabed7a9940fa6a53bb3c02a176690f6a804d3df623f7e5fb75a03c2fa0",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "1a567e611cff08bbc1803137292e92e62c1326583c7f76c7483c04a333ca1431",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.0.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "cdf2ec75eb265e0c4dae9c752a54eeb73fc431215017f6d80412780fd9d2d19b",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "a7369166530904815bf113eec596b5596536b55729c4465b5f19a5ba277960e9",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.0.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "2263dae271ecb9ecc5d4ef56013566601e4f6c60bf101069365915971a91fb74",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "a78b9b7704a52d45c3a125c4da0db64b5db2beace078ad899841ac070d8da546",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.0.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "9f53e9550b92b862950c9f1da0e31fc9128950f3de514ea7fcc8c4ed69311b35",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "bf60102c9dae7e0d023b88308fdb7015a69f82c67acc684c7dc58c21edcc8dc6",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "2d272b7f4ae7135b8cbe34b8918a059981c224a00a0dc25eab89b15e3efac9db",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "74a2f9543ae61e7ab2f666899f24a70045705a80cb2975facdeefbfa8024ff87",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "c9def36d2cd7585ea18d13a3861ce871d3e5e708fbd3d0ecea43acfe0eda488f",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "d57f7a601cfb85440a8a71e764a35873b72c8fa2b1c7966d2de394cfebc740af",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "ba04479d7ced2bd2cd3b74dd74384921d7c50012061c6ddb41aa3c481698b100",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "a3860287ff7c8ddaf31552945a0c650e3b12189e9e074b37198a2f07efbbd216",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "2fd3f7fa366e1ba180ff864f35d342c2ccd561143b24a5d233dbbcb4ab26f09b",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "4b43479f513b76e6021e02add1282f6a678b9704c6975ed4d089c3187cfb0862",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.input_projection.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "5294cf0b46d19ff190d6c03b77947673052df6400325100ddbd29635722f299e",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.input_projection.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "eb31bca119070fb52021ceaf375639aa3c2d1c37326b4a1c80be6c637ee37202",
+          "shape": [
+            32,
+            64
+          ]
+        }
+      },
+      "architecture": "context",
+      "arm": "context_mean",
+      "arm_record": {
+        "bytes": 84609,
+        "relative_path": "results/ARM.context_mean.json",
+        "sha256": "a542b9cc927ee3c36d9483769a93441bd367407d60c0c96976a2a2ff2522eac8"
+      },
+      "checkpoint": {
+        "bytes": 3597523,
+        "relative_path": "results/private/CURRENT.context_mean.pt",
+        "sha256": "c676dee7b50ad1025ada8d3ed3a054dca6f07f15acbf5dae35fe08c6dad4dc4a"
+      },
+      "generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+      "image_Y_sha256": "5b0232564548fcb53af482e7a4ada3bc3d4f01839e111d30177f0886aa7ca778",
+      "speech_MSE_sha256": "0d26a85e9ac7610be0f3e5fed8c56128517775ac8320086890cd6d6e5399a503",
+      "speech_Y_sha256": "34112e8db6422dcdd01e17a34ebd8662e15552908775fc360ccfc3fe2e918ca1"
+    },
+    {
+      "all_parameter_identities": {
+        "image.context_head.linear.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "2c4f3e85a4212acbdb771b0524a125cf74d74d9c7ed58f387467f94c32acc4c4",
+          "shape": [
+            32
+          ]
+        },
+        "image.context_head.linear.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "b911bc0cd43d1eed13a2923642e1f5737923af569806ffb4a371324b73b53e42",
+          "shape": [
+            32,
+            896
+          ]
+        },
+        "image.decoder.0.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "3eb27dfc00980a911e1adb01b8d4190180cfbb89d43d095c0362f02e2926000a",
+          "shape": [
+            64
+          ]
+        },
+        "image.decoder.0.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "b2d682ad113072229bc761afcf04c93b1dd63fad937e1993b030993dbed6d128",
+          "shape": [
+            64,
+            128
+          ]
+        },
+        "image.decoder.2.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "f5db77f3de76a24120e9420f17097bb37640e9bcb295866d9f53c636c0ee0581",
+          "shape": [
+            784
+          ]
+        },
+        "image.decoder.2.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "1efc67e89aa83ac19f404e1d5a406fbf9b72ada819536153bb47be2cdb46e610",
+          "shape": [
+            784,
+            64
+          ]
+        },
+        "image.stem.blocks.0.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "e55cb53b9b7415b14a3bc1a30ac49f8e84f70ca130b7113a5fb54132eaa57bab",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "fc2e2165ac1bd417bced7896bfeb8fb58e66659c89573f8a0271f495e86a4431",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.0.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "a7b4268a419a0a0986cede48da22881c32c5626bb20d59d79b983f14b83d5d30",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "8c6b94bc879ff211962824d4945ee2d94129dca8681ad7f461ec04bbfebfe3fe",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.0.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "68347dcd874665347f69f2fdb32080556f1dad720f86e16cb609c512271d756a",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "f5d327e75b1abe2e76aab1a61f2184eca39f5f69f15c9baaefb0790ddf8f9bdc",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.0.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "8018458fd1f4a9222590a3e92f26643af73b9d470ca145b056209351e070cbbf",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.0.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "ab4a5d3da6f57bca2a52e19afd3a1d1035745fee9d4b64d0e45cd764944ab532",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "39670fec5226c4e09d492901a623fd395788bf475c408a91e51189e7c566da62",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "6d7024d5658bfb5fd9792f902e37016cd6ef017c044b00289c6ab7d6d2e210cc",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "4fcfc6cefd0a9d1e4f3c7f981e61c8a8eba1446f7babf957a71f79bf61bc5eca",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "4d12d60d95564b98ac4d5b0529f9425b7ae90815db652b1a3ae4c2a2da5301ed",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "efdafdf070d54114798119ddfb1d2e174fad058de89eab595c8a0b71869c21b7",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "9b1f5fa1490afce5988953c237ae0dc146de8551852f8c057ada9f86fbecd4cc",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.blocks.1.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "fd9e40d1ab417e9d420153c307546fea850d7ae30ecda8274d9e5d3ba88d8ca5",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.blocks.1.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "b2c983348dc90c928a6d60a30b640ce51efbddb7e7b1d7d6b131aae0c7cb8de9",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "image.stem.input_projection.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "60b4eb131e8f8bc15a16819be29b5e701dd043bf8b3360be9d732f63c603ece2",
+          "shape": [
+            32
+          ]
+        },
+        "image.stem.input_projection.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "0c32a5867fe50eee4a7f29e813ebf9385a210f53fdaa3633d701094515c4663a",
+          "shape": [
+            32,
+            28
+          ]
+        },
+        "speech.context_head.linear.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "3634bbf79a64d59c925a3ce9b53d3a6cb46c4cf9f24b08b6efa8ff18fb86cdc6",
+          "shape": [
+            32
+          ]
+        },
+        "speech.context_head.linear.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "2fa96112d02a3f50d82b225e9bcf6c242e69dace6fa00903750fb42e1345558d",
+          "shape": [
+            32,
+            2048
+          ]
+        },
+        "speech.decoder.0.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "2df32d41c504536f3d3c098e1133ad5e602883f0b960ed20c8377e6fb6487830",
+          "shape": [
+            64
+          ]
+        },
+        "speech.decoder.0.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "fd67202246db0faa859ed08ff496bd1db0b8eb6e4e96b4f802f10183aa89ccb6",
+          "shape": [
+            64,
+            128
+          ]
+        },
+        "speech.decoder.2.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "7e7e8f4a3b8d8c917db85f91cac1eb720147cacf6f49000dad021b2ccc1052d3",
+          "shape": [
+            4096
+          ]
+        },
+        "speech.decoder.2.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "e96292e674b63e3cda8f9420497ca72696907a67dd0056ef66203e9ecb32901d",
+          "shape": [
+            4096,
+            64
+          ]
+        },
+        "speech.stem.blocks.0.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "c68d201fe4390cbf6bac4a85981d9a1ec2b51111a39743821ff34886f9b0a54f",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "0a0a068d00337e9c50487df01aa3b41ea3893b45701cb5573e4088b154839123",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.0.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "63fe8b0b726c97ba9c69e6d3122db56f06a803b00d34f982c8cadbf3482ee874",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "c06cf9ad4a327d5940dc68794d8a22d89e873a1bf1eae18bfb6846b4f8ca447f",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.0.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "30b0c3797cffbd7d1de8ae316c3f66b0b690857324c1835eeb16c28ff2109116",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "1cbd1c1993108c4e59f5c9e2838499e41f00e199f213151d2d7352706966499a",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.0.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "ed99c8971a70bb85c6194d4e6588e013be50177d2382bc4422b07e74035ed686",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.0.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "601713697885cf3fa72ff505dd528c7f67d5d86df328cb25be5e199b297e9fba",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.drive.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "e4545df830dab7f4af818bd9195b8070e62449859eeb85393a89869053f40a70",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.drive.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "e2b2fd7b1685cc2ec14b4365b43a8e0e57ebaa468d56efe7ee44fcbe4ce8c984",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.gate.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "c9def36d2cd7585ea18d13a3861ce871d3e5e708fbd3d0ecea43acfe0eda488f",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.gate.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "d57f7a601cfb85440a8a71e764a35873b72c8fa2b1c7966d2de394cfebc740af",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.out.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "ba04479d7ced2bd2cd3b74dd74384921d7c50012061c6ddb41aa3c481698b100",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.out.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "a3860287ff7c8ddaf31552945a0c650e3b12189e9e074b37198a2f07efbbd216",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.blocks.1.time.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "102b8d7a79cdc68774e73a05558481f7fa0b64055e35f24821de463fa7a04b4b",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.blocks.1.time.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "4c258faa92e481560241abcabb70595877b393c66fc69e3960ae6591406f8c7c",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "speech.stem.input_projection.bias": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "2111ef9a6377a80c7ff9d728b7374679df14d06033468daa03958cffee5f4f73",
+          "shape": [
+            32
+          ]
+        },
+        "speech.stem.input_projection.weight": {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "1f16ba3fd14cc21884943ebb6abc19a8577342bb080c293f0e1f492384724ca7",
+          "shape": [
+            32,
+            64
+          ]
+        }
+      },
+      "architecture": "context",
+      "arm": "context_ndu",
+      "arm_record": {
+        "bytes": 84861,
+        "relative_path": "results/ARM.context_ndu.json",
+        "sha256": "68e5be40393cab2305154943f4fe50d9acd4a98092bca8ca31a6afb5de9245a4"
+      },
+      "checkpoint": {
+        "bytes": 3597523,
+        "relative_path": "results/private/CURRENT.context_ndu.pt",
+        "sha256": "3666b2c57055a86299e3e81bcf945e1f458b2f5588e81109cde4af8176851494"
+      },
+      "generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+      "image_Y_sha256": "f40e37c92cf534a71029efc346f8c9c1aa16ea87e2c2714da3adeca63a94adcc",
+      "speech_MSE_sha256": "c1d24056361e7565e8f9c253d4c772d00e7714f14d319d4b4dbafb1b04996227",
+      "speech_Y_sha256": "b3e9d99399f8acfa1b0824a0842fdfcad20da1a7005fa83cead7d9d95c3b48c6"
+    }
+  ],
+  "artifact_manifest": {
+    "bytes": 49922,
+    "relative_path": "artifacts/training_artifact_manifest.json",
+    "sha256": "0c59f2b716d82a4d96123cbcd9835ed6326439bc3f8354607f6340652a0742f5"
+  },
+  "data_scope": {
+    "batches_per_arm": 8,
+    "configuration_speech_samples": 256,
+    "image_Y_source": "original ARM final_train bound to all CURRENT parameter hashes",
+    "predictor_batch_size": 8,
+    "split": "train",
+    "unique_speech_input_rows": 64,
+    "validation_test_loaded_or_selected": false
+  },
+  "import_modules": {
+    "context_stream": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/context_stream.py",
+    "image_models": "research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/image_models.py",
+    "model_data": "research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/model_data.py",
+    "natural_text_frozen_hcsn.config": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+    "natural_text_frozen_hcsn.model": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+    "prepare_train_batch4": "research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/prepare_train_batch4.py",
+    "speech_models": "research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/speech_models.py",
+    "text_models": "research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py",
+    "training_models": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_models.py"
+  },
+  "interpreter": {
+    "bytes": 8020928,
+    "expected_python": "3.12.3",
+    "expected_torch": "2.9.1+cpu",
+    "resolved_path": "/usr/bin/python3.12",
+    "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "venv_executable": "private-locator:098dfc5b26fcebd9efd9[python]",
+    "version": "66306:17175553:8020928:1788171506000000000:1789080129938955247"
+  },
+  "launcher": {
+    "bytes": 31184,
+    "resolved_path": "/usr/bin/taskset",
+    "sha256": "3915c71217ae02687813b753e5cef1a800de6d6a9b345c4140693ceeaeac80e4"
+  },
+  "normalized_train_expected": {
+    "speech.lengths": {
+      "device": "cpu",
+      "dtype": "torch.int64",
+      "sha256": "544e7d47599e1f116b8c260da8e0360702e4c23e2a7793f5a9779358dcddb0d9",
+      "shape": [
+        64
+      ]
+    },
+    "speech.source": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "725c574866b8de27f41e916c7507ccc78a7d118a610616882150773eb024e38e",
+      "shape": [
+        64,
+        4096
+      ]
+    },
+    "speech.target": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "725c574866b8de27f41e916c7507ccc78a7d118a610616882150773eb024e38e",
+      "shape": [
+        64,
+        4096
+      ]
+    }
+  },
+  "original_files": [
+    {
+      "bytes": 8463,
+      "relative_path": "metadata/SOURCE_FREEZE.json",
+      "sha256": "d2a7ff63d64b1184e15fad59d71b2a96d658e7f37b09f172960c6584fad18cee"
+    },
+    {
+      "bytes": 49922,
+      "relative_path": "artifacts/training_artifact_manifest.json",
+      "sha256": "0c59f2b716d82a4d96123cbcd9835ed6326439bc3f8354607f6340652a0742f5"
+    },
+    {
+      "bytes": 2283,
+      "relative_path": "results/NORMALIZED_INPUT_IDENTITIES.json",
+      "sha256": "8d379f01ea8d583778cf66f953103c8a9ee484a66987f0ab1bed3d028f7d2afe"
+    },
+    {
+      "bytes": 90792,
+      "relative_path": "private_inputs/INPUT_MANIFEST.json",
+      "sha256": "c17e123ebb9951eeb019404fb664f20fda1a2b249a90a6d388ffe68f5b29013b"
+    },
+    {
+      "bytes": 524288,
+      "relative_path": "private_inputs/speech.train.s16le",
+      "sha256": "0d7e3eaf61bc3eb2a975490cf622e984f992039349212aad6027a6c2495aa184"
+    },
+    {
+      "bytes": 256,
+      "relative_path": "private_inputs/speech.train.valid.u32le",
+      "sha256": "71fe59d6fb26dd64d574361a26e0270c45ac985d03a1fedcdf36784ba385fd8e"
+    },
+    {
+      "bytes": 1388,
+      "relative_path": "private_inputs/speech.config.json",
+      "sha256": "d066de8b22d6d6865e252a40343853c46ca3a5cdaab3f860814af934181bb5a1"
+    },
+    {
+      "bytes": 2842143,
+      "relative_path": "results/private/CURRENT.original_mean.pt",
+      "sha256": "5b73642d9c08b9c9289aca8d2eb560bb36008e84e6b3551e193fc852e5ccbd84"
+    },
+    {
+      "bytes": 89268,
+      "relative_path": "results/ARM.original_mean.json",
+      "sha256": "9f643bc01c18616cc1a7549d1460aa329f4f13e121a1e477704142b8e7bdc990"
+    },
+    {
+      "bytes": 2842143,
+      "relative_path": "results/private/CURRENT.original_ndu.pt",
+      "sha256": "712e4f2632e4a0efa78ad1b3cf5f2d199baaaff5ddf7a43e20872db5f48701ed"
+    },
+    {
+      "bytes": 89550,
+      "relative_path": "results/ARM.original_ndu.json",
+      "sha256": "3b3ec73f5e062f44c32d56a4df1e30d81a35ba817ed5963eac25e0584de8b02d"
+    },
+    {
+      "bytes": 3597523,
+      "relative_path": "results/private/CURRENT.context_mean.pt",
+      "sha256": "c676dee7b50ad1025ada8d3ed3a054dca6f07f15acbf5dae35fe08c6dad4dc4a"
+    },
+    {
+      "bytes": 84609,
+      "relative_path": "results/ARM.context_mean.json",
+      "sha256": "a542b9cc927ee3c36d9483769a93441bd367407d60c0c96976a2a2ff2522eac8"
+    },
+    {
+      "bytes": 3597523,
+      "relative_path": "results/private/CURRENT.context_ndu.pt",
+      "sha256": "3666b2c57055a86299e3e81bcf945e1f458b2f5588e81109cde4af8176851494"
+    },
+    {
+      "bytes": 84861,
+      "relative_path": "results/ARM.context_ndu.json",
+      "sha256": "68e5be40393cab2305154943f4fe50d9acd4a98092bca8ca31a6afb5de9245a4"
+    }
+  ],
+  "original_identity_count": 50,
+  "original_root": "private-locator:79ec1099d91d24d27068[global_ndu_training_work]",
+  "schema": "hepta.ndu.speech-train-stage-a-inputs.v1",
+  "source_files": [
+    {
+      "bytes": 9525,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/model_data.py",
+      "sha256": "3f3ab30e8e742d250adef25088c5c2fedd372f9dbbedd885fed424fab4d30dcd"
+    },
+    {
+      "bytes": 10526,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/prepare_train_batch4.py",
+      "sha256": "5732dca24f57058982d5115efeb585e7d06a48d975dca5f7665c5b0adc07684d"
+    },
+    {
+      "bytes": 5647,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/METHOD_AND_PROOFS_V1_ZH.md",
+      "sha256": "263f83bc1d54da9949507239b1e090514371d07b498a4e83f54d523e8c6024f7"
+    },
+    {
+      "bytes": 6411,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/PRE_RUN_PROTOCOL_V1_ZH.md",
+      "sha256": "67c4f534fbf93d3b96123938cb317f88508ee6b14453224e74d7e873e17f0379"
+    },
+    {
+      "bytes": 12478,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/context_stream.py",
+      "sha256": "6de4820634392621a6a8192baaa65345174ee99865b89622f62bfbd8411021f1"
+    },
+    {
+      "bytes": 2813,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/qualify_training.py",
+      "sha256": "ffe852b8fec6b93490956e756c61470c27b18ee591f51c51f6a3f41a77959cd2"
+    },
+    {
+      "bytes": 8635,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/finite_law_cotangents64.py",
+      "sha256": "ef926648041d4103c2ec5f47b843d79b8424c03a878c1151150c98c59ff784bc"
+    },
+    {
+      "bytes": 6398,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/qualified_implicit_ndu64.py",
+      "sha256": "74919dc251b441193f877a6b427ad8e4fbe705b445126327033c7d9b87f52535"
+    },
+    {
+      "bytes": 5017,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_loader_fix_v1/training_experiment.py",
+      "sha256": "f9273071a83c9dffae4040fbd5895d91aa5d1fc48a272e190fa0a974a4264452"
+    },
+    {
+      "bytes": 8598,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_loader_fix_v1/training_models.py",
+      "sha256": "497a844edc22298ad364ec92aca6e08fc4de99cc4ebb2c0577b9c198c67224d5"
+    },
+    {
+      "bytes": 4869,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_loader_fix_v1/training_runner.py",
+      "sha256": "a06a7b8d9be0f42ce10cb888b4bbe5cf7b9a0fbe48ebdd53f78fb90becf5fa4d"
+    },
+    {
+      "bytes": 5370,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_step_scale_v1/METHOD_AND_PROOFS_V1_ZH.md",
+      "sha256": "899d561bb4d0509cdf65915a4ae972622fbdee6f50bea2dc5dfcbc09285b2e99"
+    },
+    {
+      "bytes": 2103,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_baselines.py",
+      "sha256": "b9ff6832aaab6ef677e87b95771ba72f295b571d1348559d27b5a4a6b8f305d4"
+    },
+    {
+      "bytes": 8679,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_cotangents.py",
+      "sha256": "5b34805ecb0f59b5dff313c3ac183d7a8d51b65c53b425848ad47bef8f18b205"
+    },
+    {
+      "bytes": 7533,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_data.py",
+      "sha256": "d4067bb522a4633dd9835bb40ab6fbc6b56c4690670161dff5cccee470c7ef9a"
+    },
+    {
+      "bytes": 4243,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_environment.py",
+      "sha256": "ddf11f1441c5a445489db484de04c500d3a71a1470fdca8c4348f5c2ecfb1cf5"
+    },
+    {
+      "bytes": 1610,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_evaluate.py",
+      "sha256": "e2c1feac722528e32d3f80099380e86dd8adb765b614714ec88fcb0da1e20670"
+    },
+    {
+      "bytes": 6100,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_evidence.py",
+      "sha256": "b339c235833317d7422f864c22a959183aff6b8af7f549c98a2612c66e064431"
+    },
+    {
+      "bytes": 5150,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_experiment.py",
+      "sha256": "4a5a277a5c4566fd8d657d5a89639c6b173b8c7188d9266b8e99e169f1aed9aa"
+    },
+    {
+      "bytes": 6473,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_implicit_ndu.py",
+      "sha256": "b74950b89cdd5c33861a2c9a80058d53cc1acd85b141270022c54376c145aa7f"
+    },
+    {
+      "bytes": 5339,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_law.py",
+      "sha256": "ee7afe662a652da78a572a2f752867a5b3e1c7cf82e86c9a978aa596baefe45f"
+    },
+    {
+      "bytes": 8286,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_meter.py",
+      "sha256": "edaae1871fd692e7b7a21b5937aefefd780271e4bb21a84040ee9f64f1e09557"
+    },
+    {
+      "bytes": 8586,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_models.py",
+      "sha256": "815c5c6cbb34422069b2c81c035b26d57b80ba40ae96cebd6a987dac181b85a8"
+    },
+    {
+      "bytes": 5611,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_passes.py",
+      "sha256": "230a6336dbb26fe6f57ab97108d7c2b5c53cc77ea8815de5ec22b6374b6738de"
+    },
+    {
+      "bytes": 1439,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_run_helpers.py",
+      "sha256": "5d07f79ca368fabcb3cc22af37f856b9c554d7c649f8979fa3869e97a2c3f2c9"
+    },
+    {
+      "bytes": 4885,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_runner.py",
+      "sha256": "786bc48e7acc0e5ba1a27b46ef0cdf97e64e91c772f744ba5e7906566cd2bed9"
+    },
+    {
+      "bytes": 2291,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_update_utils.py",
+      "sha256": "6a6a1a18c8fbe246cb3476a0c58893ac1442d8b0b241a51fc8711be4afa0549d"
+    },
+    {
+      "bytes": 5697,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_updates.py",
+      "sha256": "53c6f7942178a554103696344d5dbc7429bab5ecbb4c16967196c3ee3b02b647"
+    },
+    {
+      "bytes": 5773,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/image_models.py",
+      "sha256": "69cf56194a6272859d07ff8c460075314b20516fe29ccf5694d9f36bfb9b73fa"
+    },
+    {
+      "bytes": 4981,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/speech_models.py",
+      "sha256": "704a024374942aacacaeaa26940291b6e363a587f12d8748d9052ae25317a344"
+    },
+    {
+      "bytes": 2994,
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py",
+      "sha256": "a2f3f7593ef6db19eb5e5da38350c163e1d6111eb28fdd8ff3ddebe044b5d699"
+    },
+    {
+      "bytes": 4854,
+      "relative_path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    },
+    {
+      "bytes": 13012,
+      "relative_path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    }
+  ],
+  "source_freeze": {
+    "bytes": 8463,
+    "relative_path": "metadata/SOURCE_FREEZE.json",
+    "sha256": "d2a7ff63d64b1184e15fad59d71b2a96d658e7f37b09f172960c6584fad18cee"
+  },
+  "source_of_declaration": {
+    "TRAIN_value_binding_sha256": "7d1d75c8e19bb8ef7c30238e50e6032bcd4f76bb4adf86959e49a641a924dffe",
+    "prior_input_declaration_sha256": "ce35374b21b23ba918c8c1c5fcee464c87ef7b6ca6c1c23342f4c8141b02ac22"
+  },
+  "upstream_commit": "82655405824dbd8bd56d55fd86ae0d11ae35d849"
+}

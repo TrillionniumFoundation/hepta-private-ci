@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.wsp.published_output_audit.v1",
+  "kind": "reanalysis_of_author_saved_normalized_outputs_not_model_replay",
+  "source_url": "https://github.com/y3nk0/weight-space-programming-study/blob/82a218c340b4ba32b5f224d552100090cd70a69e/results/v2/capital_fable_s2.json",
+  "source_sha256": "088168382c9c33ef9ea1429510a9af4896905baf8bf2e0816af408ed64d135e6",
+  "scores": {
+    "zs_base": {
+      "n": 114,
+      "source_scorer_correct": 3,
+      "strict_normalized_saved_output_correct": 2,
+      "prefix_only_matches": 1
+    },
+    "icl_base": {
+      "n": 114,
+      "source_scorer_correct": 110,
+      "strict_normalized_saved_output_correct": 110,
+      "prefix_only_matches": 0
+    },
+    "zs_edited": {
+      "n": 114,
+      "source_scorer_correct": 103,
+      "strict_normalized_saved_output_correct": 100,
+      "prefix_only_matches": 3
+    }
+  },
+  "published_prompt_variants": {
+    "qa": {
+      "zs_base": 0.008771929824561403,
+      "icl_base": 0.9385964912280702,
+      "zs_edited": 0.7192982456140351
+    },
+    "arrow": {
+      "zs_base": 0.03508771929824561,
+      "icl_base": 0.956140350877193,
+      "zs_edited": 0.08771929824561403
+    },
+    "word_answer": {
+      "zs_base": 0.008771929824561403,
+      "icl_base": 0.956140350877193,
+      "zs_edited": 0.8070175438596491
+    }
+  },
+  "published_wikitext_ppl": {
+    "base": 17.342557907104492,
+    "edited": 17.370615005493164
+  },
+  "published_arc_easy": {
+    "base": 0.665,
+    "edited": 0.69
+  },
+  "raw_generations_available": false,
+  "new_model_forward_calls": 0,
+  "claims": "The auxiliary metrics remain author-reported. This reanalysis does not reproduce preservation checks or editor search."
+}

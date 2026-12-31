@@ -1,0 +1,178 @@
+{
+  "original_protocol": {
+    "bytes": 8606,
+    "sha256": "a795302ccb27a2dcfbbd904811c7880501706b97c12250968810e5846d617f59"
+  },
+  "projection_only_not_original_reviewed_bytes": true,
+  "protocol": {
+    "budgets": {
+      "GPU": false,
+      "actual_gradient_dense_MACs_per_family": 1661520000,
+      "candidates_per_family": 4,
+      "common_cap": "Four candidate fits and 2 billion leading dense multiply-add pairs per family in fit. Whole model materialization and restoration are additionally counted. Direct may use substantially less; not equal spent CPU.",
+      "costs": "wholefamilywallCPUincludingfit,quality,save; prepandallfailuresseparate; nozero-costclaimsforagent/tool",
+      "families": [
+        "direct",
+        "CE",
+        "NDU"
+      ],
+      "fixed_NDU_beta": "binary64(0.1), unchanged. Logscore unbounded, global convexity/monotonicity not claimed; retain coefficient min/max, negative counts and terminal ranges for every gradient iterate.",
+      "gradient_algorithm": "full batch manual exact chain rule Adam; learning rate 0.01, beta1 0.9, beta2 0.999, epsilon 1e-8, 128 steps, start zero",
+      "gradient_earlystop": false,
+      "lambda_grid": [
+        0.000244140625,
+        0.00390625,
+        0.0625,
+        1.0
+      ],
+      "threads": 1,
+      "validation_selection": "Evaluate all four candidates after materializing actual430detector parameters. Require actual correct>=parentcorrect and actualterminalNDUgain>=1e-8. Maximize actual NDU then larger lambda; exactparent clone fallback if none.",
+      "wall_deadline_seconds": 300
+    },
+    "controls": [
+      "actualparent",
+      "allmixedweightsandbiaszero",
+      "LaplaceTRAINclasspriorconstant",
+      "fixedTRAINlabelpermutationatdirectselectedlambdaordefaultlargest"
+    ],
+    "failure_policy": "Append operation events and increment actual started/completed counters as work executes; freeze every completed candidate before next. On failure preserve partial rows, parameters, counters, elapsed costs, stop. No automatic replay or adaptation to test.",
+    "final_test_contract": {
+      "bytes": 234366,
+      "commit": "6c359365601f4389d1d23a28f1f43619187a4ece",
+      "coordinate_columns": 16,
+      "history": "This test pool was evaluated in the retained V5 package. New candidates will not use it for selection; no claim of whole-project pristine data or first blind test.",
+      "labels": 10,
+      "path": "data/pendigits/pendigits.tes",
+      "repository": "rymc/n2d",
+      "rows": 3498,
+      "sha256": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015"
+    },
+    "inputs": {
+      "checkpoint": {
+        "artifact": "pen_heads.npz",
+        "bytes": 1209779,
+        "sha256": "fc4fe4804d7440392b988fe2ca2fc288e7baeb9203ee418f716fdb7189f23fbb"
+      },
+      "development": {
+        "artifact": "development_inputs.bin",
+        "bytes": 240715,
+        "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6"
+      },
+      "feature_source": {
+        "artifact": "pen.py",
+        "bytes": 7828,
+        "sha256": "1051675642c410fbbe7a4bf4dad89deedcec2c23b04ac6ae8dc184138cbbdc1e"
+      },
+      "prior_quality": {
+        "artifact": "results.json",
+        "bytes": 18732,
+        "sha256": "a558703f99508bdefae7584a26a02a746e7243f8f7a8574deeefde942d7c38ba"
+      },
+      "qualification": {
+        "artifact": "QUALIFICATION_V2.json",
+        "bytes": 1751,
+        "sha256": "4425ec1731f8364090f9e20234a731e1d646cb907ae0196b8a2bcfc2ecd2ea04"
+      }
+    },
+    "lineage": {
+      "archive_sha256": "9278dd19faa8dfb895ac306becbb168b9d12d0545b33b3351aaed81167eb15bd",
+      "checkpoint_origin": "actual hand-authored HCSN mixed PenDigits detector bank, 430x160 affine coefficients plus430bias",
+      "development_repository_commit": "d19be0bf769ed3abaa4ec4fa912b15f5fdda5fb1",
+      "development_repository_path": "codex-rs/hepta-neuron/fixtures/hcsn_qvi/development_inputs.bin"
+    },
+    "native_fixture": {
+      "actual_training_rows": 1000,
+      "coercivity_note": "lambda=1/16 unchanged. If exacttau near65, exactlambda/(tau+lambda) near1/1041, not1/17. Kernel may refuse; no adaptive fixture tuning.",
+      "columns": "first64standardizedactualmixedfeatures+constant",
+      "extra_exact_reference_inputs": [
+        "fixture_design_X1000x65.f64le",
+        "fixture_target_T1000x4.f64le"
+      ],
+      "lambda": 0.0625,
+      "n": 65,
+      "purpose": "bounded actual principal subproblem; notfull161candidatepipeline",
+      "rhs": 4,
+      "rows": 1000
+    },
+    "objectives": {
+      "CE": "mean_i -log softmax(actual_logits)_true_label + lambda/2||theta||F^2",
+      "NDU": "-F(y)+lambda/2||theta||F^2, y_i=log softmax(actual_logits)_true_label, uniformlaw,beta=binary64(0.1),epsilon=1",
+      "direct": "min mean_i ||X_i theta - centered_smoothed_target(y_i)+centered_original_scores_i||^2 + lambda||theta||F^2; all1610termsregularized",
+      "external_outcome_binding": "external fixed labels and actual fullymaterialized detector logits; no editablecriticselfscore",
+      "reported_quality": [
+        "accuracy",
+        "macro_recall",
+        "fullconfusion",
+        "CE",
+        "Brier",
+        "actualterminalNDU",
+        "allterminalwords",
+        "pairedfixes/regressions"
+      ],
+      "target_distribution": "trueclass0.9,other9classes0.1/9; centerlogprobabilityrow"
+    },
+    "output": "<new create-only owner directory>",
+    "partition": {
+      "historical_exposure": "all1495 rows and prior family aggregate results previously exposed; parent hand-crafted revisions saw whole development feedback; not pristine population validation",
+      "official_test": "3498-row official split, already scored in V5 research; not read, fetched, or scored by fit; future replay after manifest freeze only; no claim of newblind/pristine",
+      "rule": "sort original row indexes0..1494 by sha256(split_prefix+decimal_index); first1000fit,last495validation",
+      "stratified": false,
+      "validation_used_for_new_fit_gradients": false
+    },
+    "permutation_seed": 2026123006,
+    "purpose": "One actual authorized PenDigits HCSN readout comparison; not the unavailable speech CURRENTs or Pocket4 Laya",
+    "qualification": {
+      "actual_source_feature_reference": "independent3x3expmsevenfixedtraces; threshold2e-12",
+      "checkpoint_parity": "allactualarraysvssourcederivation1e-12; original1495confusionexactmatch1226correct",
+      "coordinates": 24,
+      "independent_augmented_SVD_solve": true,
+      "synthetic_gradient_finite_difference_cases": 4,
+      "synthetic_tests": 11
+    },
+    "question": "Does a label-derived fixed-support parameter edit improve actual classification and log-score risk quality; how does it compare to actual-objective gradients rather than an affine squared surrogate only?",
+    "resource_route": {
+      "actual": "bounded local CPU fallback on authorized existing checkpoint; no raw SSH/audit bypass",
+      "observed_dispatch": "formal audited remote owner unavailable before dispatch",
+      "preference": "HeptaRuntime Colab/Kaggle",
+      "torch_available": false
+    },
+    "restore": {
+      "candidate_full_npz": "separatecreateonlyfile",
+      "method": "bytecopyoriginalmixedW/binthefinallyblock; all13arrayidentitiesand1495originallogitsmustmatchaftereachinstallation",
+      "original_checkpoint_writes": 0,
+      "production_adoption": false,
+      "zero_increment_fallback": "Clone all original arrays exactly; avoid signed-zero changes from adding +0."
+    },
+    "schema": "hepta.wsp.pen-v6.fit-protocol.v1",
+    "scope": {
+      "actual_checkpoint_load_and_inference_required": true,
+      "full_existing_readout_architecture_preserved": true,
+      "full_network_backbone_BP": false,
+      "independent_increment_parameters": 1610,
+      "labels_enter_feature_generator": false,
+      "materialized_modified_parameters": 69230,
+      "model_source_features": "exact original pen.features mixed path",
+      "nonlinear_feature_generator_frozen": true,
+      "unknown_circuit_autonomous_search": false
+    },
+    "sources": {
+      "EVALUATION_RULES.public.json": {
+        "bytes": 1854,
+        "sha256": "2c8b1fbdab6f9ebfacbf7198f9e6e1b3ee6d7b30bee48c46771e259bb01190fb"
+      },
+      "qualify_core.py": {
+        "bytes": 7075,
+        "sha256": "3a0a23e30a4e09353d2ad9c4cdaf86450cb72d5775907d7f2cf252ce22961803"
+      },
+      "run_fit.py": {
+        "bytes": 21748,
+        "sha256": "1a6320a0b6a9e7684bc5186486f4bd0f6bcc6d687e14e3a722d26644ef0e43bf"
+      },
+      "weight_edit_core.py": {
+        "bytes": 10914,
+        "sha256": "be0fe1413792ea9169534d9513ccee1017e00ca9de2eb4b4150e20da5804858f"
+      }
+    },
+    "split_prefix": "hepta-wsp-pen-v6-development-split:"
+  }
+}

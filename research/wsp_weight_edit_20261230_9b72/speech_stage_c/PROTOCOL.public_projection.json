@@ -1,0 +1,138 @@
+{
+  "declared_protocol": {
+    "expected_output_directory": "<private-declared-expected_output_directory>",
+    "expected_task_directory": "<private-declared-expected_task_directory>",
+    "failure_policy": "Record failure and completed counts. Restore in-memory original bytes before leaving candidate. No scientific retry or silent resource/threshold change.",
+    "matrix": {
+      "CURRENT_loads": 4,
+      "arms": [
+        "original_mean",
+        "original_ndu",
+        "context_mean",
+        "context_ndu"
+      ],
+      "complete_predictor_batches": 224,
+      "direct_choice": "original globally resolved stage B selected_k; no reselection",
+      "gradient_start_k": 1,
+      "gradient_step_rule": "exact TRAIN z M2 -> upward L -> downward reciprocal",
+      "gradient_steps": 512,
+      "methods": [
+        "unchanged",
+        "direct_B",
+        "projected_gradient_512",
+        "zero_endpoint"
+      ],
+      "parameter_edits_and_restores": 12,
+      "proxy_tanh_evaluations": 2064,
+      "restore_predictor_batches": 96,
+      "scalar_autograd_calls": 2048,
+      "scalar_family": "FP64(k * original decoder.2.weight/bias), 0 <= k <= 1"
+    },
+    "quality": {
+      "actual_h_bit_identity_required": true,
+      "actual_z_minus_k_captured_z": "report only, never claimed exact model equality",
+      "all_restore_h_z_Y_MSE_reconstruction_bit_identity_required": true,
+      "baseline_Y_MSE_z_bit_identity_required": true,
+      "criterion": "Q128 enclosure for F difference on observed terminal binary64 words; unchanged if identical words",
+      "new_samples": 0,
+      "production_eligible": false
+    },
+    "resources": {
+      "cpu_affinity": [
+        0
+      ],
+      "cpu_quota_percent": 100,
+      "external_timeout_seconds": 180,
+      "internal_deadline_seconds": 150,
+      "memory_max_bytes": 2147483648,
+      "nice": 15,
+      "private_output_cap_bytes": 67108864,
+      "public_output_cap_bytes": 4194304
+    },
+    "schema": "hepta.ndu.speech-stage-c-protocol.v1",
+    "scope": "Four original HCSN checkpoints, fixed 64 already-seen TRAIN speech samples and same-generation image Y; no generalization or production claim",
+    "sources": [
+      {
+        "bytes": 6766,
+        "file": "capture_io.py",
+        "sha256": "2988956384ade9ab15f6712fa928c385625dbe0cec040693b790be6c4167d66e"
+      },
+      {
+        "bytes": 13469,
+        "file": "capture_models.py",
+        "sha256": "eb7da0cf9ed887927d9f54740b6517c676c2bbb3093146de93462d1a373941c5"
+      },
+      {
+        "bytes": 2278,
+        "file": "capture_sources.py",
+        "sha256": "7d39fff457fbac8d231b2f6d50b740fa9fc3a2e1c4cc25c7e8c7b6043e37c1b9"
+      },
+      {
+        "bytes": 4071,
+        "file": "scalar_arithmetic.py",
+        "sha256": "e346706215166e19f1cb3d3c2c8660ae79c55e2aeb022e8a8dd517bc32f0904e"
+      },
+      {
+        "bytes": 5137,
+        "file": "scalar_io.py",
+        "sha256": "3323985e5292bb1a6b6fd7b6861186f110683f38f5ce56f754ced53c3e153a67"
+      },
+      {
+        "bytes": 7034,
+        "file": "scalar_input.py",
+        "sha256": "23cb1c217c4ed13e045a6dee9755c6f2974c5790e2211d0705ee6b01ae2c1495"
+      },
+      {
+        "bytes": 8743,
+        "file": "edit_scalar_math.py",
+        "sha256": "8cbae1cab155bab31049c5a04039b311a7dd82460e1bd77863ea2f1735700933"
+      },
+      {
+        "bytes": 8623,
+        "file": "edit_model.py",
+        "sha256": "bda6832b32475e131c28033e9e47d81ecb7bd14d0aa65f82fa934696c7b9fac0"
+      },
+      {
+        "bytes": 18668,
+        "file": "run_stage_c.py",
+        "sha256": "8528b5dabbb8183101e5d16d650aa677450ae21c61f5ee648a8f8a8c9cc461b9"
+      },
+      {
+        "bytes": 8185,
+        "file": "test_stage_c.py",
+        "sha256": "915929946e56cbe42ba55ba419527c1469ae05813338685977884436800b168c"
+      }
+    ],
+    "stage_A_inputs_copy": {
+      "bytes": 66380,
+      "file": "STAGE_A_INPUTS.json",
+      "sha256": "cc359f17811a38507982ac0855e28ac50414eae3479035c84e84ce5fc35d2d60"
+    },
+    "stage_B_inputs_copy": {
+      "bytes": 56591,
+      "file": "STAGE_B_INPUTS.json",
+      "sha256": "bfa736e540517f35e10125ad4633da23eaad4bf14611c02baf1a2f06b6ae67b4"
+    },
+    "stage_B_protocol": {
+      "bytes": 5185,
+      "label": "stage_B_protocol",
+      "path": "<private-stage_B_protocol>",
+      "sha256": "fd61d6ed9462fde3ee845d58055e0d7bddb272dfcb8bd7a3d4846b3239343a16"
+    },
+    "stage_B_result": {
+      "bytes": 2027556,
+      "label": "stage_B_result",
+      "path": "<private-stage_B_result>",
+      "sha256": "25bbdd27de41beb132ce30649b8781344989e53a499634dbc5535893dd9b0424"
+    }
+  },
+  "is_original_execution_bytes": false,
+  "original_protocol_sha256": "14fc2d0369aa4f908f2a2e913b3d25c5cf801fdeb7f29834b31d44aee24c419e",
+  "redacted_fields": [
+    "expected_task_directory",
+    "expected_output_directory",
+    "stage_B_result.path",
+    "stage_B_protocol.path"
+  ],
+  "schema": "hepta.speech-stage-c.protocol-public-projection.v1"
+}

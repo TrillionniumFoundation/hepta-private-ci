@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.speech-stage-d-lineage-unseen-rule.v1",
+  "stage_C_result_sha256": "99228ee260d9053a4627190ff0458946155fe0b302feec7f9469aa8d5fd817bf",
+  "publisher_commit": "26eb9aaf76e81b692f806f9140c2d2777410d7a1",
+  "count": 64,
+  "selection_namespace": "hepta-speech-stage-d-lineage-unseen-v1:20261230:",
+  "ranking": "ascending SHA256(namespace + filename UTF8), then filename",
+  "exclude": ["all 384 original reconstruction lineage filenames", "equal source WAV SHA256", "equal padded 4096-sample PCM prefix SHA256", "equal valid-length plus PCM prefix SHA256"],
+  "candidate_alias_rule": "keep first ascending filename for any remaining equal source or PCM hash",
+  "selection_uses_model_outputs": false,
+  "selection_uses_labels_or_signal_quality": false,
+  "cross_project_exposure_union": 3000,
+  "cross_project_unexposed_pool": 0,
+  "label": "unseen by the current four checkpoint lineage; previously exposed in other project research",
+  "speaker_status": "all speakers previously seen in project and original reconstruction corpus",
+  "pristine_holdout": false,
+  "may_change_k_or_choose_checkpoint": false
+}

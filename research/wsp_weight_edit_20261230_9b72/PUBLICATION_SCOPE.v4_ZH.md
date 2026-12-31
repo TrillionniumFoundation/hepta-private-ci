@@ -1,0 +1,15 @@
+# 本次科学增量的公开范围
+
+本增量包含已完成公开WSP固定补丁重放、实际checkpoint表示消融、NDU条件推导和图表。发布没有重复执行模型、梯度或原生内核。
+
+`literature/`按独立allowlist发布46文件。其manifest分别标明执行时原字节摘要与公开运输标签投影；逐样本评分和科学参数保持相同。v2科学任务和T4释放已确认；失败v1仍有RELEASE_PENDING/ACCOUNT_OR_REQUEST_BUSY管理状态，旧只读PTY未知，见RUN_LEDGER.public.json。
+
+`speech_representation/RESULT.original.json`保留265737 B原结果，SHA-256 `a579da207348ac2d86e8af1c209370f3f3fdd23b7e37d6b51f2536428dd89a1d`。五组是同64条已暴露TRAIN自重建。原协议/来源中的授权路径只作身份追踪。私有激活、PCM和四个精确零空间向量未复制进Git；完整重放和私有向量独审需要对应原访问权限。输入信息回用不解释为学习能力。
+
+`ndu_binding/`是手工条件推导与独立审查，模型执行数为0；当前tanh+MSE不满足其中精确仿射回报族假设。图表直接取已保存结果，没有新样本选择。
+
+Stage B完整大文件已保留到Library，当前Git树保留可核验定位说明，以满足既有512000 B单个二进制资产限制；未改变规则或拆分资产规避限制。
+
+## CI观察边界
+
+旧head `0b83b0fecd4ae4ccbb74af26e4e17f374f82fc48` 有失败和排队检查。本次大文件问题在本增量修正，新CI尚须实际返回。architecture旧事件报告冻结base与live merge base不同，contract旧事件报告checkout不是source head或exact synthetic merge。已读codespell错误位于既有其他研究路径，没有改其冻结源码去迎合词典。其余平台检查依各自日志判定；研究成功不等于全仓CI全绿。

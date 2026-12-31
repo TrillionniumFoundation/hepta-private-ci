@@ -1,0 +1,201 @@
+{
+  "OMS": {
+    "bytes": 53092563,
+    "mtime_ns": "1793768427661573587",
+    "path_sha256": "5a77493177f04e01f8033b77a22e282c2e31337cc1566f4fb0df287b6ca60741",
+    "previous_full_sha256": "1ca0aac88a70ba36cac799b2e6b91805f2a08ab2debc5cf0682a8048a04a2e80",
+    "same_as_previous_complete_bytes": true,
+    "sha256": "1ca0aac88a70ba36cac799b2e6b91805f2a08ab2debc5cf0682a8048a04a2e80",
+    "stable_descriptor": true
+  },
+  "adapter": {
+    "all_tensors_finite": true,
+    "bytes": 9988,
+    "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "stored_parameters": 2379,
+    "tensors": [
+      {
+        "count": 64,
+        "dtype": "F32",
+        "name": "model.act_head.2.A",
+        "sha256": "cd44e16092a00abfefd88451f0ac33492eeb9b7135c6ffe549833c9726878999",
+        "shape": [
+          1,
+          64
+        ]
+      },
+      {
+        "count": 2,
+        "dtype": "F32",
+        "name": "model.act_head.2.B",
+        "sha256": "21f3e60d588f19467fdade8d513fff9ceb9403d1837c3cf919c3d3959b0dbc4f",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      {
+        "count": 1536,
+        "dtype": "F32",
+        "name": "model.scorer.1.A",
+        "sha256": "0df83a748ddb2bb16c70f77b293f2977a3c0d984c843f8a70c2bfbfc15dc8607",
+        "shape": [
+          2,
+          768
+        ]
+      },
+      {
+        "count": 8,
+        "dtype": "F32",
+        "name": "model.scorer.1.B",
+        "sha256": "8d94f739bb987cbe39966e4ffd75084245a97b2ea6ce7d06f1987bfcb3f13832",
+        "shape": [
+          4,
+          2
+        ]
+      },
+      {
+        "count": 768,
+        "dtype": "F32",
+        "name": "model.scorer.3.A",
+        "sha256": "0fd9497da3a574aad9b97d5527487f9d9a07f4339433961c24cff033657bd595",
+        "shape": [
+          1,
+          768
+        ]
+      },
+      {
+        "count": 1,
+        "dtype": "F32",
+        "name": "model.scorer.3.B",
+        "sha256": "7017ca1b53a4f2036ae5da8e9bf7a46245097e8cfac0b9db83da539aca048370",
+        "shape": [
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "base": {
+    "dtype_counts": {
+      "F16": 169,
+      "F32": 1
+    },
+    "matches_manifest": true,
+    "scalar_count": 321908998,
+    "sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "size": 643835514,
+    "stable_descriptor": true,
+    "tensor_count": 170
+  },
+  "broker_calls": 0,
+  "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "completed_jobs_are_cumulative_updates": false,
+  "current_blockers": [
+    "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+    "HOST_FULL_MEMORY_PSI_PRESSURE",
+    "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+  ],
+  "endpoint_passive_observation": {
+    "broker_endpoint_config": [
+      {
+        "endpoints": {
+          "HEPTA_IB_PAPER_HOST": "127.0.0.1",
+          "HEPTA_IB_PAPER_PORT": "4002"
+        },
+        "file_basename": "execution.env",
+        "path_sha256": "7c9c3d5ec5f98e76169cec6e2f8d5b653ab9be8079562e334686b4c6ae239cd1"
+      }
+    ],
+    "network_requests": 0,
+    "service_mutations": 0,
+    "standard_ib_listeners": [
+      {
+        "listen": true,
+        "local_address_hex": "00000000000000000000000000000000",
+        "port": 4002,
+        "protocol": "tcp6"
+      }
+    ]
+  },
+  "evidence": {
+    "current_identity.original.json": {
+      "bytes": 14030,
+      "sha256": "e099803d057b31f2ed52139cc488f5b10fdd6c3a79df80c93651523d2a2dc623"
+    },
+    "feed_chain.original.json": {
+      "bytes": 5339,
+      "sha256": "7040223085a8fb4b08257e97ebc893d4109406963b9944ec7e5e76714b77a4c0"
+    },
+    "listener.original.json": {
+      "bytes": 413,
+      "sha256": "b4bf1ff01b4ade55a8feba4d45620619e959c0d3bfd0017355f4dcd438918e56"
+    }
+  },
+  "feed": {
+    "at_ms": 1798643410150,
+    "child_exit": null,
+    "data_health": {
+      "current_segment_counts": {
+        "FAILURE": 13,
+        "QUOTE": 0
+      },
+      "data_state": "CAPTURE_UNAVAILABLE",
+      "last_valid_quote": null,
+      "outage_history_assessment": "KNOWN_OPEN_FAILURE_UNRECOVERED",
+      "quote_fresh_now": false
+    },
+    "failure_reasons": {
+      "SOCKET_CONNECT_FAILED": 13
+    },
+    "period_sha256": "61995fcedc2993d7ac33d2ed86c9613068c5a3ecd0d1c377e612639cd5a0958f",
+    "process_state": "RUNNING"
+  },
+  "future_observations": 0,
+  "gradient_updates": 0,
+  "job_counts": {
+    "ADMITTED": 0,
+    "COMPLETED": 114,
+    "FAILED": 2,
+    "RUNNING": 0
+  },
+  "latest_candidate_state": "NO_FORWARD_TRIAL",
+  "latest_source_quote_New_York": "2026-11-03T23:59:12.990000-05:00",
+  "limits": [
+    "Separate read-only snapshots, not atomic system state.",
+    "No new forward-trial or realized-return evidence.",
+    "Do not sum event counts across rotating current segments.",
+    "A TCP listener alone does not establish API health or authoritative order completion."
+  ],
+  "model_forwards": 0,
+  "model_writes": 0,
+  "observed_feed_at_New_York": "2026-12-30T10:10:10.148000-05:00",
+  "observed_model_at_New_York": "2026-12-30T10:08:46.565940-05:00",
+  "optimizer_reset_each_job": true,
+  "price_optimizer_steps_cap": 64,
+  "price_unique_rows_cap": 32,
+  "readiness": {
+    "assessment_kind": "STALE_HOLD_HEARTBEAT",
+    "at_ms": 1798643400676,
+    "cached_result_may_grant_ready": false,
+    "counts": {
+      "INPUT_UNAVAILABLE": 24
+    },
+    "latest_source_quote_ms": 1793768352990,
+    "reasons": [
+      "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+      "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+      "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+    ],
+    "schema": "heptatrader.quote-readiness-status.v1",
+    "source_revalidation_pending": true,
+    "state": "HOLD_NEW_FUSION_WINDOW",
+    "unusable": 24,
+    "usable": 0
+  },
+  "schema": "hepta.pocket4.readonly-live-audit-summary.v1",
+  "service_mutations": 0,
+  "snapshot_atomic": false,
+  "status": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+  "training_cutoff_New_York": "2026-11-04T17:15:00.959000-05:00"
+}

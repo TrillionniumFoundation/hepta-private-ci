@@ -1,0 +1,62 @@
+{
+  "CPU_seconds": 0.06835248399999994,
+  "absorption_max_abs_logit_error": 3.552713678800501e-14,
+  "actual_checkpoint_loads": 0,
+  "actual_model_quality_calls": 0,
+  "direct_vs_SVD_max_abs_error": 7.788214517745473e-14,
+  "gradient_checks": [
+    {
+      "coordinates": 6,
+      "lambda": 0.0,
+      "max_abs_error": 1.1184508874606536e-10,
+      "mode": "CE"
+    },
+    {
+      "coordinates": 6,
+      "lambda": 0.0625,
+      "max_abs_error": 9.034666764717869e-11,
+      "mode": "CE"
+    },
+    {
+      "coordinates": 6,
+      "lambda": 0.0,
+      "max_abs_error": 8.131395556887355e-11,
+      "mode": "NDU"
+    },
+    {
+      "coordinates": 6,
+      "lambda": 0.0625,
+      "max_abs_error": 8.49544740111341e-11,
+      "mode": "NDU"
+    }
+  ],
+  "negative_NDU_cotangent_synthetic_case": {
+    "cotangent_coefficient_max": 1.0030164848870335,
+    "cotangent_coefficient_min": -2.0134684021467746,
+    "negative_cotangent_coefficients": 1,
+    "terminal_max": 0.0,
+    "terminal_min": -100.0
+  },
+  "real_data_reads": 0,
+  "schema": "hepta.wsp.pen-v6.qualification.v1",
+  "source": {
+    "file": "weight_edit_core.py",
+    "sha256": "be0fe1413792ea9169534d9513ccee1017e00ca9de2eb4b4150e20da5804858f"
+  },
+  "status": "PASS",
+  "tests": [
+    "finite_difference_CE_0.0",
+    "finite_difference_CE_0.0625",
+    "finite_difference_NDU_0.0",
+    "finite_difference_NDU_0.0625",
+    "actual_architecture_absorption_algebra",
+    "injected_failure_full_parent_restore",
+    "nonfinite_refusal_without_parent_write",
+    "direct_vs_augmented_SVD_solve",
+    "selection_minimum_gain_and_accuracy",
+    "per_operation_gradient_accounting",
+    "negative_NDU_cotangent_is_observed_not_clipped"
+  ],
+  "tests_run": 11,
+  "wall_seconds": 0.06897821700022178
+}

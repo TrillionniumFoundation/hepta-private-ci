@@ -1,0 +1,7 @@
+# Stage B 完整原结果的保留位置
+
+原始完整结果保留为 [Hepta_WSP_Stage_B_Original_Result_20261230_9b72.json.gz](https://chatgpt.com/library?file_id=libfile_fde3_f-fc033043a8fc819184e4ae4ba4112272_8da960a3c0b48191a74898256d846263&account_id=personal)，Library version 0。该链接需要用户Library访问权限。
+
+gzip原文件724168 B，SHA-256 `84a63798b4a681125b9adec203c7f4f0122d480b783e6e92f1c80786b1e6350d`；解压完整JSON为2027556 B，SHA-256 `25bbdd27de41beb132ce30649b8781344989e53a499634dbc5535893dd9b0424`。科学观测没有裁剪、重编码或重算。
+
+CI job163411202985在旧head `0b83b0fecd4ae4ccbb74af26e4e17f374f82fc48` 指出gzip超过512000 B上限。无损XZ仍为670552 B，因此本提交移除Git当前树中的重复gzip，保留完整Library工件、方法和身份。大小规则未改；历史Git提交与当时manifest保持不变。历史manifest记录当时路径，不声明该路径仍在当前树中。

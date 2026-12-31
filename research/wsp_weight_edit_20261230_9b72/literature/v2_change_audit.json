@@ -1,0 +1,14 @@
+{
+  "schema": "hepta.wsp.v2_change_audit.v1",
+  "protocol_changed_fields": [
+    "revision_from",
+    "schema",
+    "source_manifest"
+  ],
+  "scientific_protocol_fields_unchanged": true,
+  "upstream_blob_list_unchanged": true,
+  "scientific_runner_sha256_unchanged": "35b4e66e6c26868a28fa699b9b78e4fd375ecfa6a2241c18aec43ef3388af75c",
+  "wrapper_diff": "--- colab_wrapper.py\n+++ colab_wrapper_v2.py\n@@ -58,8 +58,8 @@\n           \"editor_api_calls\": 0, \"backward_steps\": 0}\n \n \n-def event(name, **fields):\n-    item = {\"event\": name, \"elapsed_seconds\": elapsed(), **fields}\n+def event(event_name, **fields):\n+    item = {\"event\": event_name, \"elapsed_seconds\": elapsed(), **fields}\n     report[\"events\"].append(item)\n     save(PREP, report)\n     print(json.dumps(item, ensure_ascii=False), flush=True)\n",
+  "v1_payload_sha256": "e59a040618eb8c9f179950805e3b26e2b9fa293fee8872e6e6f47b42f6df22a4",
+  "v2_payload_sha256": "8b86553b331cf304ee5263d2c99469ce03a54266f33d8c15750c64e721565054"
+}

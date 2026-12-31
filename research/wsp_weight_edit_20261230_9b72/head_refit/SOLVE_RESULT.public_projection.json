@@ -1,0 +1,5413 @@
+{
+  "CPU_seconds": 13.750982603,
+  "Predictor_calls": 0,
+  "_public_projection": {
+    "changed_fields": "Absolute private path strings replaced by locator tokens. Original source/file SHA and numeric scientific values retained.",
+    "executable_as_original_contract": false,
+    "not_original_execution_bytes": true,
+    "original": {
+      "bytes": 111592,
+      "sha256": "1e25fc9cc84bbb20cbbf05f16cbfa22c8ac60737bf69013e1038377b61661377"
+    },
+    "original_document_role": "SOLVE_RESULT.original.json",
+    "original_frozen_protocol_or_result_not_modified": true,
+    "original_schema_retained_for_content_interpretation": true
+  },
+  "all_before_after_identities_pass": true,
+  "arms": [
+    {
+      "CPU_seconds": 2.7104601740000005,
+      "GD": {
+        "algorithm": "block-preconditioned full-batch autograd gradient descent; one fixed 512-step trajectory",
+        "batch_rows": 64,
+        "early_stopping": false,
+        "finite_budget_gap_is_not_inaccessibility_claim": true,
+        "full_backbone_backpropagation": false,
+        "initial_delta": "all positive zero",
+        "momentum": 0,
+        "objective_has_half_factor": false,
+        "snapshots": {
+          "128": {
+            "delta_Frobenius": 1.500738790947851,
+            "delta_distance_to_direct_Frobenius": 0.0002573762472954787,
+            "delta_max_abs": 0.06240679598865402,
+            "numeric_J_minus_direct": 9.479795420874737e-13,
+            "surrogate_J": 0.005155465201740072
+          },
+          "512": {
+            "delta_Frobenius": 1.5008564334282146,
+            "delta_distance_to_direct_Frobenius": 1.5025171579362466e-14,
+            "delta_max_abs": 0.062406730188364484,
+            "numeric_J_minus_direct": 8.673617379884035e-19,
+            "surrogate_J": 0.005155465200792094
+          }
+        },
+        "trajectory": [
+          {
+            "step": 0,
+            "surrogate_J": 0.005726059872902681
+          },
+          {
+            "step": 1,
+            "surrogate_J": 0.005161220224176677
+          },
+          {
+            "step": 2,
+            "surrogate_J": 0.005160552246307666
+          },
+          {
+            "step": 4,
+            "surrogate_J": 0.005159442494195907
+          },
+          {
+            "step": 8,
+            "surrogate_J": 0.005157896494262209
+          },
+          {
+            "step": 16,
+            "surrogate_J": 0.005156373773699047
+          },
+          {
+            "step": 32,
+            "surrogate_J": 0.005155592110726662
+          },
+          {
+            "step": 64,
+            "surrogate_J": 0.0051554676789405925
+          },
+          {
+            "step": 128,
+            "surrogate_J": 0.005155465201740072
+          },
+          {
+            "step": 256,
+            "surrogate_J": 0.005155465200792093
+          },
+          {
+            "step": 512,
+            "surrogate_J": 0.005155465200792094
+          }
+        ]
+      },
+      "GD_CPU_seconds": 2.1993950470000003,
+      "GD_wall_seconds": 2.2049107250059023,
+      "all_originals_unchanged": true,
+      "arm": "original_mean",
+      "capture": {
+        "bytes": 2655360,
+        "file": "CAPTURE.original_mean.bin",
+        "path": "private-locator:a5da87cfbbce85b01b82[CAPTURE.original_mean.bin]",
+        "sha256": "c473e766e8c3daea547d5df7b3c5bc443c3dbf7cbe303ed59e8544c37278c350",
+        "version": "66306:51067058:2655360:1798622958668963052:1798622958668963052"
+      },
+      "checkpoint": {
+        "bytes": 2842143,
+        "mode": 384,
+        "path_label": "results/private/CURRENT.original_mean.pt",
+        "sha256": "5b73642d9c08b9c9289aca8d2eb560bb36008e84e6b3551e193fc852e5ccbd84",
+        "version": "66306:43856489:2842143:1798604760061448248:1798604760064827707"
+      },
+      "cost_allocation": {
+        "GD_shared_hyperparameter_cost": "GD consumes gamma from the same complete direct grid; its conditional 512-step cost and the full shared selection cost are both reported",
+        "conditional_selected_direct_solve_time_separately_measured": false,
+        "direct_selection_cost": "All six gamma solves and conditional head-LOO evaluations are charged to direct selection, including the retained selected solution",
+        "equal_total_budget_or_full_backbone_BP_comparison_claimed": false,
+        "permuted_extra_cost": "New mask-weighted Gram/factorizations at selected gamma, no reselection"
+      },
+      "diagnostics": {
+        "bytes": 432554,
+        "file": "DIAGNOSTICS.original_mean.json",
+        "sha256": "bf5f7372e46ee388b121bcb564dd87bf573c9a2c8161be8be5d212c8c03ba083"
+      },
+      "direct_grid_and_preparation_CPU_seconds": 0.22283751500000015,
+      "direct_grid_and_preparation_wall_seconds": 0.22617484701913781,
+      "grid_scores": [
+        {
+          "LOO_masked_PCM_MSE": 0.012130673982110348,
+          "delta_Frobenius": 1101.8898261644276,
+          "delta_max_abs": 14.406216759388201,
+          "gamma_hex": "0x1.0000000000000p-20",
+          "surrogate_J": 0.003039314467377537
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.006158762699197214,
+          "delta_Frobenius": 232.16219062806047,
+          "delta_max_abs": 3.4655166637616186,
+          "gamma_hex": "0x1.0000000000000p-16",
+          "surrogate_J": 0.003993605286029971
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.005092117152902832,
+          "delta_Frobenius": 54.11787061610944,
+          "delta_max_abs": 0.7384113444266451,
+          "gamma_hex": "0x1.0000000000000p-12",
+          "surrogate_J": 0.004647472256526626
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.005016628034377258,
+          "delta_Frobenius": 9.071398384599492,
+          "delta_max_abs": 0.1541980182521702,
+          "gamma_hex": "0x1.0000000000000p-8",
+          "surrogate_J": 0.005042244092607538
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.005009192495752565,
+          "delta_Frobenius": 1.500856433428221,
+          "delta_max_abs": 0.06240673018836463,
+          "gamma_hex": "0x1.0000000000000p-4",
+          "surrogate_J": 0.005155465200792093
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.005084268688567504,
+          "delta_Frobenius": 0.709300179951708,
+          "delta_max_abs": 0.03319457531327302,
+          "gamma_hex": "0x1.0000000000000p+0",
+          "surrogate_J": 0.005426227152304465
+        }
+      ],
+      "math_counts": {
+        "Cholesky_factorizations": 315,
+        "Gram_formations": 90,
+        "constant_atanh_elements": 4096,
+        "exact_trace_row_square_terms": 8320,
+        "full_batch_autograd_steps": 512,
+        "hat_LOO_scored_coordinates": 1318338,
+        "hat_LOO_tanh_elements": 1572864,
+        "linear_solve_calls": 585,
+        "surrogate_objective_forward_calls": 523,
+        "target_atanh_elements": 524288
+      },
+      "methods": [
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+          "host_generated": true,
+          "method": "zero",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_mean.zero.f64le",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "001f815898f0e68455175e68f4998ba23dc7a794f76b379bf114fff3dd4d9753",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+          "host_generated": true,
+          "method": "constant",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_mean.constant.f64le",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "42679f1beb5080a45911a412df6fe188882fb93621e27f1230bb3dd007574330",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+          "host_generated": true,
+          "method": "direct",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_mean.direct.f64le",
+            "sha256": "d65bd6a1d316f502580f2926c5b876f32330fcaa5b81647258788baf30ce6501"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "7ee09e2f2c427633588a3ad0aba6612d87fa6a838baaffb1f3b86f06f899045e",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "fedfc7aa7dcc5d0335c808fc9daf0c8f5dc4fadfeb93cce33a25f1385af71a63",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "0433ce1fb0591fd64725683c06508ae4568fac75df51d1f79280873bfec0bfce",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+          "host_generated": true,
+          "method": "GD128",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_mean.GD128.f64le",
+            "sha256": "7f8977f9751b7615db77ce4db16e86efed4650c0f2b12b76b445e843610d482a"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "cdd141d9d298e3152fd5dae45546a4a13ff6d8fcc387c4ee9e519f00176d41e5",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "7f0a1775f513bb3f557a56114fe9655ab7ea8493c1d44354233e6f637472b491",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "3c0b7351628d7be61bc43921c5530f43e7bc4c68d2136b0cec4178d45089909c",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+          "host_generated": true,
+          "method": "GD512",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_mean.GD512.f64le",
+            "sha256": "5698bbcc0a666d5c366e5c8d07ecd53525eddc90a7379a38131ddd434785c7d8"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "7f4019ccce05f23d3c6aa89c2210c308620b68ae649d8dbc940ec18b847a0260",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "56ac1b8da5811027eb413eefc3aa9f90f3aca39190b00851961fa38514b5657c",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "a11e749711e4ddc4fb3239db004081d07267c140dbcee4c89978cb9be51bac3a",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+          "host_generated": true,
+          "method": "permuted",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_mean.permuted.f64le",
+            "sha256": "7d69e859db93a806af79b6274526bc67634b5584a5b6dc1f8424499ac2272a72"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "84790bf5fa2b751ff78b9ba83db3d9ea37b07d7e9b4e2f519424cae1e13ec7e0",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "96306de153bee435fbbe7990414fa80593b4aab4f5986f55fcbc7b058e6d0258",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        }
+      ],
+      "original_generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+      "preparation": {
+        "D_FP64": {
+          "bytes": 512,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "7a0d18fb568365297b5d54dc1d5c21a7292c67e8db9e8db19e9d706392a06514",
+          "shape": [
+            64
+          ]
+        },
+        "LOO_scope": "conditional head-only LOO with fixed globally TRAIN-derived X, theta0, lambda and D; selected minimum is optimistic, not independent CV",
+        "actual_convex_objective_data": "frozen X, dyadic D_f and rounded r_f; not rational D_r",
+        "all_coordinates_clip_count": 0,
+        "baseline_matmul_FP64": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "2b469af56c8cf8964b26b4e659e6db02c25cf38f900839dae7c1567d04b03f39",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "design": {
+          "bytes": 33280,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "d572d4c9d718bd1294381f0dbd118fdc3f98acb8983061c74ef8c09253da4c79",
+          "shape": [
+            64,
+            65
+          ]
+        },
+        "exact_frozen_dyadic_weights": [
+          {
+            "denominator": "2305843009213693952",
+            "numerator": "9139725271173"
+          },
+          {
+            "denominator": "36893488147419103232",
+            "numerator": "298220772014187"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "6000892671993999"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2535286431241005"
+          },
+          {
+            "denominator": "73786976294838206464",
+            "numerator": "496948924399503"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "617691671367183"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4863365165755221"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5788121767715579"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2577801016449071"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "859427137239543"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3308239611497409"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "1975026132088817"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2838834114144283"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2977202077745247"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "1455249611368693"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2630739314562115"
+          },
+          {
+            "denominator": "36893488147419103232",
+            "numerator": "209393662296921"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2273446398041601"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4806342906125469"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5439912731851829"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5222747472737699"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4860802127459697"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5083147994959921"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5514721696176249"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "4611686018427387904",
+            "numerator": "19256438812915"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "1426441700719885"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2354102102311071"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4842936223079431"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "6092055506509099"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "637677823344495"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "7471342273677421"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3483146539597725"
+          },
+          {
+            "denominator": "73786976294838206464",
+            "numerator": "330729060415045"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5518020961325023"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "5205063226216013"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2545080584121075"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3094053014711431"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "8331862725252733"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "6955785849815065"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4973508782342829"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3506985565344021"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "1160464524012931"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5869151789280799"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "3218203781177521"
+          }
+        ],
+        "exact_original_weights": [
+          {
+            "denominator": "252288",
+            "numerator": "1"
+          },
+          {
+            "denominator": "123712",
+            "numerator": "1"
+          },
+          {
+            "denominator": "196736",
+            "numerator": "1"
+          },
+          {
+            "denominator": "232832",
+            "numerator": "1"
+          },
+          {
+            "denominator": "148480",
+            "numerator": "1"
+          },
+          {
+            "denominator": "238912",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "242752",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "203968",
+            "numerator": "1"
+          },
+          {
+            "denominator": "228992",
+            "numerator": "1"
+          },
+          {
+            "denominator": "171712",
+            "numerator": "1"
+          },
+          {
+            "denominator": "178432",
+            "numerator": "1"
+          },
+          {
+            "denominator": "149440",
+            "numerator": "1"
+          },
+          {
+            "denominator": "207936",
+            "numerator": "1"
+          },
+          {
+            "denominator": "198272",
+            "numerator": "1"
+          },
+          {
+            "denominator": "202816",
+            "numerator": "1"
+          },
+          {
+            "denominator": "224384",
+            "numerator": "1"
+          },
+          {
+            "denominator": "176192",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "259648",
+            "numerator": "1"
+          },
+          {
+            "denominator": "245632",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "217024",
+            "numerator": "1"
+          },
+          {
+            "denominator": "226048",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "242880",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "232256",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "214080",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "239488",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "206912",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "250752",
+            "numerator": "1"
+          },
+          {
+            "denominator": "243776",
+            "numerator": "1"
+          },
+          {
+            "denominator": "193792",
+            "numerator": "1"
+          },
+          {
+            "denominator": "231424",
+            "numerator": "1"
+          },
+          {
+            "denominator": "158016",
+            "numerator": "1"
+          },
+          {
+            "denominator": "169472",
+            "numerator": "1"
+          },
+          {
+            "denominator": "223104",
+            "numerator": "1"
+          },
+          {
+            "denominator": "213952",
+            "numerator": "1"
+          },
+          {
+            "denominator": "113408",
+            "numerator": "1"
+          },
+          {
+            "denominator": "231936",
+            "numerator": "1"
+          },
+          {
+            "denominator": "190784",
+            "numerator": "1"
+          },
+          {
+            "denominator": "141696",
+            "numerator": "1"
+          },
+          {
+            "denominator": "169728",
+            "numerator": "1"
+          },
+          {
+            "denominator": "237376",
+            "numerator": "1"
+          },
+          {
+            "denominator": "168320",
+            "numerator": "1"
+          },
+          {
+            "denominator": "127168",
+            "numerator": "1"
+          },
+          {
+            "denominator": "201152",
+            "numerator": "1"
+          },
+          {
+            "denominator": "91712",
+            "numerator": "1"
+          }
+        ],
+        "increment_target_r_FP64": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "d95f2cb3381b4b5693af05e20e7fb600241e7da78613e523d707923a79b3368a",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "mask_groups": 45,
+        "shape": [
+          64,
+          65,
+          4096
+        ],
+        "supported_columns": 4096,
+        "t_FP64": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "71dc1adec8ead90385a4c82dcd7406b1f247e94c41e4915cd1d5540e3bf661fb",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "target": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "725c574866b8de27f41e916c7507ccc78a7d118a610616882150773eb024e38e",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "theta0": {
+          "bytes": 2129920,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "44085e47698243eb4d5d148558e85244f96c4d17789ffd70032ea07476592eb4",
+          "shape": [
+            65,
+            4096
+          ]
+        },
+        "unsupported_columns_retained_from_prior": 0,
+        "valid_clip_count": 0,
+        "valid_clip_max_abs": 0.0,
+        "weight_absolute_quantization_error_max": {
+          "denominator": "261501043988906603708416",
+          "numerator": "193"
+        }
+      },
+      "selected_gamma": {
+        "denominator": "16",
+        "numerator": "1"
+      },
+      "total_fit_CPU_seconds": 2.489839467,
+      "total_fit_wall_seconds": 2.4987340430088807,
+      "wall_seconds": 2.744942450983217
+    },
+    {
+      "CPU_seconds": 3.6325755429999997,
+      "GD": {
+        "algorithm": "block-preconditioned full-batch autograd gradient descent; one fixed 512-step trajectory",
+        "batch_rows": 64,
+        "early_stopping": false,
+        "finite_budget_gap_is_not_inaccessibility_claim": true,
+        "full_backbone_backpropagation": false,
+        "initial_delta": "all positive zero",
+        "momentum": 0,
+        "objective_has_half_factor": false,
+        "snapshots": {
+          "128": {
+            "delta_Frobenius": 1.5007471785818618,
+            "delta_distance_to_direct_Frobenius": 0.00025737771037361154,
+            "delta_max_abs": 0.06240621560452121,
+            "numeric_J_minus_direct": 9.479847462579016e-13,
+            "surrogate_J": 0.005155465276785294
+          },
+          "512": {
+            "delta_Frobenius": 1.5008648218692904,
+            "delta_distance_to_direct_Frobenius": 1.5038286405819958e-14,
+            "delta_max_abs": 0.06240614980971106,
+            "numeric_J_minus_direct": -8.673617379884035e-19,
+            "surrogate_J": 0.005155465275837308
+          }
+        },
+        "trajectory": [
+          {
+            "step": 0,
+            "surrogate_J": 0.005726062695325757
+          },
+          {
+            "step": 1,
+            "surrogate_J": 0.005161220348532889
+          },
+          {
+            "step": 2,
+            "surrogate_J": 0.005160552364834343
+          },
+          {
+            "step": 4,
+            "surrogate_J": 0.00515944260310704
+          },
+          {
+            "step": 8,
+            "surrogate_J": 0.00515789658985111
+          },
+          {
+            "step": 16,
+            "surrogate_J": 0.005156373856303905
+          },
+          {
+            "step": 32,
+            "surrogate_J": 0.005155592186795434
+          },
+          {
+            "step": 64,
+            "surrogate_J": 0.005155467754004565
+          },
+          {
+            "step": 128,
+            "surrogate_J": 0.005155465276785294
+          },
+          {
+            "step": 256,
+            "surrogate_J": 0.005155465275837308
+          },
+          {
+            "step": 512,
+            "surrogate_J": 0.005155465275837308
+          }
+        ]
+      },
+      "GD_CPU_seconds": 3.11702411,
+      "GD_wall_seconds": 3.1187285920022987,
+      "all_originals_unchanged": true,
+      "arm": "original_ndu",
+      "capture": {
+        "bytes": 2655360,
+        "file": "CAPTURE.original_ndu.bin",
+        "path": "private-locator:9ef3461be53efc38c39b[CAPTURE.original_ndu.bin]",
+        "sha256": "3f3d4af31fb4edd431b84bc94d9c3d22f743983cb1698d3803432bb5c5749032",
+        "version": "66306:51067060:2655360:1798622959007230548:1798622959007230548"
+      },
+      "checkpoint": {
+        "bytes": 2842143,
+        "mode": 384,
+        "path_label": "results/private/CURRENT.original_ndu.pt",
+        "sha256": "712e4f2632e4a0efa78ad1b3cf5f2d199baaaff5ddf7a43e20872db5f48701ed",
+        "version": "66306:43856504:2842143:1798604765674609970:1798604765683794583"
+      },
+      "cost_allocation": {
+        "GD_shared_hyperparameter_cost": "GD consumes gamma from the same complete direct grid; its conditional 512-step cost and the full shared selection cost are both reported",
+        "conditional_selected_direct_solve_time_separately_measured": false,
+        "direct_selection_cost": "All six gamma solves and conditional head-LOO evaluations are charged to direct selection, including the retained selected solution",
+        "equal_total_budget_or_full_backbone_BP_comparison_claimed": false,
+        "permuted_extra_cost": "New mask-weighted Gram/factorizations at selected gamma, no reselection"
+      },
+      "diagnostics": {
+        "bytes": 432678,
+        "file": "DIAGNOSTICS.original_ndu.json",
+        "sha256": "68d7cbd40e8c4213e6f598c761cc2ff1a903f617c832d53416148932915c1986"
+      },
+      "direct_grid_and_preparation_CPU_seconds": 0.23289247100000043,
+      "direct_grid_and_preparation_wall_seconds": 0.23290163298952393,
+      "grid_scores": [
+        {
+          "LOO_masked_PCM_MSE": 0.01213069733912571,
+          "delta_Frobenius": 1101.8929110355512,
+          "delta_max_abs": 14.40632532717264,
+          "gamma_hex": "0x1.0000000000000p-20",
+          "surrogate_J": 0.0030393122815474878
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.006158770777717499,
+          "delta_Frobenius": 232.16281293113067,
+          "delta_max_abs": 3.465530265380964,
+          "gamma_hex": "0x1.0000000000000p-16",
+          "surrogate_J": 0.003993603675716336
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.005092117862304295,
+          "delta_Frobenius": 54.118005651092204,
+          "delta_max_abs": 0.7384114237354453,
+          "gamma_hex": "0x1.0000000000000p-12",
+          "surrogate_J": 0.004647470737976772
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.005016628006679868,
+          "delta_Frobenius": 9.071446382651578,
+          "delta_max_abs": 0.15419906931448663,
+          "gamma_hex": "0x1.0000000000000p-8",
+          "surrogate_J": 0.005042243445276593
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.005009192475432658,
+          "delta_Frobenius": 1.5008648218692973,
+          "delta_max_abs": 0.06240614980971099,
+          "gamma_hex": "0x1.0000000000000p-4",
+          "surrogate_J": 0.005155465275837309
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.00508426941549394,
+          "delta_Frobenius": 0.7093039121877337,
+          "delta_max_abs": 0.03319426067272595,
+          "gamma_hex": "0x1.0000000000000p+0",
+          "surrogate_J": 0.005426228544639554
+        }
+      ],
+      "math_counts": {
+        "Cholesky_factorizations": 315,
+        "Gram_formations": 90,
+        "constant_atanh_elements": 4096,
+        "exact_trace_row_square_terms": 8320,
+        "full_batch_autograd_steps": 512,
+        "hat_LOO_scored_coordinates": 1318338,
+        "hat_LOO_tanh_elements": 1572864,
+        "linear_solve_calls": 585,
+        "surrogate_objective_forward_calls": 523,
+        "target_atanh_elements": 524288
+      },
+      "methods": [
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+          "host_generated": true,
+          "method": "zero",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_ndu.zero.f64le",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "001f815898f0e68455175e68f4998ba23dc7a794f76b379bf114fff3dd4d9753",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+          "host_generated": true,
+          "method": "constant",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_ndu.constant.f64le",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "e56751c5d542f3980454a635463b4e58b14a72b7093fc7669829a8e23337c491",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+          "host_generated": true,
+          "method": "direct",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_ndu.direct.f64le",
+            "sha256": "a5108b2fdc0731ac15d2cce0cba92480bf57ebfba99268a5b9cea8742c089e5c"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5ca8b4189d7ae05cb8e8a3a52faabc65b14b126a8f4b80826bc62e163ca56e89",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "db452868c04a891c9bc1e65d11e2b88139c1ed6089dea99db54263143ea9d39f",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "f17b69e89b147bb2d0f89312d7738d85ee51f334d82e9c3f5183b3431b5af82f",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+          "host_generated": true,
+          "method": "GD128",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_ndu.GD128.f64le",
+            "sha256": "adccd47ccb348b7e361b67c290435cd702e2d9b550b7eb39bc5445f51f3bb4d4"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "c90112ed274e43e574948996b81527a7e110e72b40123bc914c1a27b43bc51e4",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "beffaa74c0f39a016e59f02007da63efd0ba2717ab73a1636ba1e6b669c63270",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "76fe4c3e854c28fab3d6017a05bc7aec69718150f943df5c0b942be37b0e2049",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+          "host_generated": true,
+          "method": "GD512",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_ndu.GD512.f64le",
+            "sha256": "22aab2bc707ac5e670d1f4437c2b009ea8bceb64cf3e7759e616612238c4afca"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "f16b65547366450a3443629f37800781f1d08e8f0b723923579df61cd880590a",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "43ef418f806fc5e36deba41ad2cad96983b36f3ebc1b3537f999be4f6cf1c788",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "d0bfc17f66ac031e02cb5c2c11772ffb3ec6351e5bdbf861cd3e10bae64825aa",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+          "host_generated": true,
+          "method": "permuted",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_ndu.permuted.f64le",
+            "sha256": "7898e7de2947f65e7b997c2371f1a3445c4b94405603101ebd0015b8b5fe31f0"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "8caa2966e9d6c59cbc92737c4cb719ac234e2b058a50d399d776f51e0255aa98",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "13c36cf656173f032633abf6de4d512c87cd60fb26bcc6a39666047a1997a721",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        }
+      ],
+      "original_generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+      "preparation": {
+        "D_FP64": {
+          "bytes": 512,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "7a0d18fb568365297b5d54dc1d5c21a7292c67e8db9e8db19e9d706392a06514",
+          "shape": [
+            64
+          ]
+        },
+        "LOO_scope": "conditional head-only LOO with fixed globally TRAIN-derived X, theta0, lambda and D; selected minimum is optimistic, not independent CV",
+        "actual_convex_objective_data": "frozen X, dyadic D_f and rounded r_f; not rational D_r",
+        "all_coordinates_clip_count": 0,
+        "baseline_matmul_FP64": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "279d3db2c176cf59361b062cb80cfd5fec6f511b6ef3b13c8da685eb218818e0",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "design": {
+          "bytes": 33280,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "7b0bda3dd4bc5b83deb87f8fa41421e6a597f839dc05d92f068e55c6fb8df071",
+          "shape": [
+            64,
+            65
+          ]
+        },
+        "exact_frozen_dyadic_weights": [
+          {
+            "denominator": "2305843009213693952",
+            "numerator": "9139725271173"
+          },
+          {
+            "denominator": "36893488147419103232",
+            "numerator": "298220772014187"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "6000892671993999"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2535286431241005"
+          },
+          {
+            "denominator": "73786976294838206464",
+            "numerator": "496948924399503"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "617691671367183"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4863365165755221"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5788121767715579"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2577801016449071"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "859427137239543"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3308239611497409"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "1975026132088817"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2838834114144283"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2977202077745247"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "1455249611368693"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2630739314562115"
+          },
+          {
+            "denominator": "36893488147419103232",
+            "numerator": "209393662296921"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2273446398041601"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4806342906125469"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5439912731851829"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5222747472737699"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4860802127459697"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5083147994959921"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5514721696176249"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "4611686018427387904",
+            "numerator": "19256438812915"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "1426441700719885"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2354102102311071"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4842936223079431"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "6092055506509099"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "637677823344495"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "7471342273677421"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3483146539597725"
+          },
+          {
+            "denominator": "73786976294838206464",
+            "numerator": "330729060415045"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5518020961325023"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "5205063226216013"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2545080584121075"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3094053014711431"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "8331862725252733"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "6955785849815065"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4973508782342829"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3506985565344021"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "1160464524012931"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5869151789280799"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "3218203781177521"
+          }
+        ],
+        "exact_original_weights": [
+          {
+            "denominator": "252288",
+            "numerator": "1"
+          },
+          {
+            "denominator": "123712",
+            "numerator": "1"
+          },
+          {
+            "denominator": "196736",
+            "numerator": "1"
+          },
+          {
+            "denominator": "232832",
+            "numerator": "1"
+          },
+          {
+            "denominator": "148480",
+            "numerator": "1"
+          },
+          {
+            "denominator": "238912",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "242752",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "203968",
+            "numerator": "1"
+          },
+          {
+            "denominator": "228992",
+            "numerator": "1"
+          },
+          {
+            "denominator": "171712",
+            "numerator": "1"
+          },
+          {
+            "denominator": "178432",
+            "numerator": "1"
+          },
+          {
+            "denominator": "149440",
+            "numerator": "1"
+          },
+          {
+            "denominator": "207936",
+            "numerator": "1"
+          },
+          {
+            "denominator": "198272",
+            "numerator": "1"
+          },
+          {
+            "denominator": "202816",
+            "numerator": "1"
+          },
+          {
+            "denominator": "224384",
+            "numerator": "1"
+          },
+          {
+            "denominator": "176192",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "259648",
+            "numerator": "1"
+          },
+          {
+            "denominator": "245632",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "217024",
+            "numerator": "1"
+          },
+          {
+            "denominator": "226048",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "242880",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "232256",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "214080",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "239488",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "206912",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "250752",
+            "numerator": "1"
+          },
+          {
+            "denominator": "243776",
+            "numerator": "1"
+          },
+          {
+            "denominator": "193792",
+            "numerator": "1"
+          },
+          {
+            "denominator": "231424",
+            "numerator": "1"
+          },
+          {
+            "denominator": "158016",
+            "numerator": "1"
+          },
+          {
+            "denominator": "169472",
+            "numerator": "1"
+          },
+          {
+            "denominator": "223104",
+            "numerator": "1"
+          },
+          {
+            "denominator": "213952",
+            "numerator": "1"
+          },
+          {
+            "denominator": "113408",
+            "numerator": "1"
+          },
+          {
+            "denominator": "231936",
+            "numerator": "1"
+          },
+          {
+            "denominator": "190784",
+            "numerator": "1"
+          },
+          {
+            "denominator": "141696",
+            "numerator": "1"
+          },
+          {
+            "denominator": "169728",
+            "numerator": "1"
+          },
+          {
+            "denominator": "237376",
+            "numerator": "1"
+          },
+          {
+            "denominator": "168320",
+            "numerator": "1"
+          },
+          {
+            "denominator": "127168",
+            "numerator": "1"
+          },
+          {
+            "denominator": "201152",
+            "numerator": "1"
+          },
+          {
+            "denominator": "91712",
+            "numerator": "1"
+          }
+        ],
+        "increment_target_r_FP64": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "a428af2e9420e72311071651da2f5256ddcb6b083fae3ee359f645cf04b9903a",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "mask_groups": 45,
+        "shape": [
+          64,
+          65,
+          4096
+        ],
+        "supported_columns": 4096,
+        "t_FP64": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "71dc1adec8ead90385a4c82dcd7406b1f247e94c41e4915cd1d5540e3bf661fb",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "target": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "725c574866b8de27f41e916c7507ccc78a7d118a610616882150773eb024e38e",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "theta0": {
+          "bytes": 2129920,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "804100353dd49ddb751f8d55b043336fc2dc5e069b34de6ac513f82f922cd570",
+          "shape": [
+            65,
+            4096
+          ]
+        },
+        "unsupported_columns_retained_from_prior": 0,
+        "valid_clip_count": 0,
+        "valid_clip_max_abs": 0.0,
+        "weight_absolute_quantization_error_max": {
+          "denominator": "261501043988906603708416",
+          "numerator": "193"
+        }
+      },
+      "selected_gamma": {
+        "denominator": "16",
+        "numerator": "1"
+      },
+      "total_fit_CPU_seconds": 3.418000943,
+      "total_fit_wall_seconds": 3.4197173790016677,
+      "wall_seconds": 3.6592544239829294
+    },
+    {
+      "CPU_seconds": 2.94985668,
+      "GD": {
+        "algorithm": "block-preconditioned full-batch autograd gradient descent; one fixed 512-step trajectory",
+        "batch_rows": 64,
+        "early_stopping": false,
+        "finite_budget_gap_is_not_inaccessibility_claim": true,
+        "full_backbone_backpropagation": false,
+        "initial_delta": "all positive zero",
+        "momentum": 0,
+        "objective_has_half_factor": false,
+        "snapshots": {
+          "128": {
+            "delta_Frobenius": 3.336987259532194,
+            "delta_distance_to_direct_Frobenius": 0.0005398438339288211,
+            "delta_max_abs": 0.053230576571101564,
+            "numeric_J_minus_direct": 7.295886984837185e-12,
+            "surrogate_J": 0.00557952655461448
+          },
+          "512": {
+            "delta_Frobenius": 3.3373646811345963,
+            "delta_distance_to_direct_Frobenius": 2.0576359701415574e-14,
+            "delta_max_abs": 0.05323044643904674,
+            "numeric_J_minus_direct": 8.673617379884035e-19,
+            "surrogate_J": 0.005579526547318594
+          }
+        },
+        "trajectory": [
+          {
+            "step": 0,
+            "surrogate_J": 0.006278831029493078
+          },
+          {
+            "step": 1,
+            "surrogate_J": 0.005821886814707003
+          },
+          {
+            "step": 2,
+            "surrogate_J": 0.005784723525014267
+          },
+          {
+            "step": 4,
+            "surrogate_J": 0.005731140057100162
+          },
+          {
+            "step": 8,
+            "surrogate_J": 0.005662759667011514
+          },
+          {
+            "step": 16,
+            "surrogate_J": 0.005605117240095032
+          },
+          {
+            "step": 32,
+            "surrogate_J": 0.005582118489106741
+          },
+          {
+            "step": 64,
+            "surrogate_J": 0.005579558791496447
+          },
+          {
+            "step": 128,
+            "surrogate_J": 0.00557952655461448
+          },
+          {
+            "step": 256,
+            "surrogate_J": 0.005579526547318594
+          },
+          {
+            "step": 512,
+            "surrogate_J": 0.005579526547318594
+          }
+        ]
+      },
+      "GD_CPU_seconds": 2.4388936359999995,
+      "GD_wall_seconds": 2.4420816469937563,
+      "all_originals_unchanged": true,
+      "arm": "context_mean",
+      "capture": {
+        "bytes": 2655360,
+        "file": "CAPTURE.context_mean.bin",
+        "path": "private-locator:54658de2959648ed19d6[CAPTURE.context_mean.bin]",
+        "sha256": "bc621687801b7ba3e129368772bd272eb329885000da0806275781fd48d6b808",
+        "version": "66306:51067062:2655360:1798622959886543695:1798622959886543695"
+      },
+      "checkpoint": {
+        "bytes": 3597523,
+        "mode": 384,
+        "path_label": "results/private/CURRENT.context_mean.pt",
+        "sha256": "c676dee7b50ad1025ada8d3ed3a054dca6f07f15acbf5dae35fe08c6dad4dc4a",
+        "version": "66306:43856515:3597523:1798604798412910148:1798604798418604170"
+      },
+      "cost_allocation": {
+        "GD_shared_hyperparameter_cost": "GD consumes gamma from the same complete direct grid; its conditional 512-step cost and the full shared selection cost are both reported",
+        "conditional_selected_direct_solve_time_separately_measured": false,
+        "direct_selection_cost": "All six gamma solves and conditional head-LOO evaluations are charged to direct selection, including the retained selected solution",
+        "equal_total_budget_or_full_backbone_BP_comparison_claimed": false,
+        "permuted_extra_cost": "New mask-weighted Gram/factorizations at selected gamma, no reselection"
+      },
+      "diagnostics": {
+        "bytes": 434968,
+        "file": "DIAGNOSTICS.context_mean.json",
+        "sha256": "1fabe7721c07219d1f0a7b2d07cfd52a43be00cd51d3e9d4f3905c242e00bf90"
+      },
+      "direct_grid_and_preparation_CPU_seconds": 0.2538308469999997,
+      "direct_grid_and_preparation_wall_seconds": 0.254772801999934,
+      "grid_scores": [
+        {
+          "LOO_masked_PCM_MSE": 0.020234409040821785,
+          "delta_Frobenius": 759.2102891750073,
+          "delta_max_abs": 11.533415940570634,
+          "gamma_hex": "0x1.0000000000000p-20",
+          "surrogate_J": 0.0006383580252600884
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.010677007835298308,
+          "delta_Frobenius": 247.5055844151029,
+          "delta_max_abs": 3.392394105973381,
+          "gamma_hex": "0x1.0000000000000p-16",
+          "surrogate_J": 0.0014723004124481873
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.007016928130762721,
+          "delta_Frobenius": 74.32777840972429,
+          "delta_max_abs": 1.168935904098586,
+          "gamma_hex": "0x1.0000000000000p-12",
+          "surrogate_J": 0.0027176457620023513
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.005572841084153929,
+          "delta_Frobenius": 20.197129549961037,
+          "delta_max_abs": 0.34248971236565195,
+          "gamma_hex": "0x1.0000000000000p-8",
+          "surrogate_J": 0.00433765758650506
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.005565615987856864,
+          "delta_Frobenius": 3.337364681134604,
+          "delta_max_abs": 0.05323044643904679,
+          "gamma_hex": "0x1.0000000000000p-4",
+          "surrogate_J": 0.005579526547318593
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.00575038070164466,
+          "delta_Frobenius": 0.617857480174904,
+          "delta_max_abs": 0.028157275662899047,
+          "gamma_hex": "0x1.0000000000000p+0",
+          "surrogate_J": 0.006043803343572964
+        }
+      ],
+      "math_counts": {
+        "Cholesky_factorizations": 315,
+        "Gram_formations": 90,
+        "constant_atanh_elements": 4096,
+        "exact_trace_row_square_terms": 8320,
+        "full_batch_autograd_steps": 512,
+        "hat_LOO_scored_coordinates": 1318338,
+        "hat_LOO_tanh_elements": 1572864,
+        "linear_solve_calls": 585,
+        "surrogate_objective_forward_calls": 523,
+        "target_atanh_elements": 524288
+      },
+      "methods": [
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+          "host_generated": true,
+          "method": "zero",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_mean.zero.f64le",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "001f815898f0e68455175e68f4998ba23dc7a794f76b379bf114fff3dd4d9753",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+          "host_generated": true,
+          "method": "constant",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_mean.constant.f64le",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "2017bb8b4a90f676ba0294229e62b96b352ed8db2f75b326f3553cd4c604185b",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+          "host_generated": true,
+          "method": "direct",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_mean.direct.f64le",
+            "sha256": "8d7718fbde445c2752ab574378f07f1fcf336f3b607b9871bcad62c104cfd570"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "c4f8f5c5e15a83a06839ec9a74c0f809101368b79b756f9c320834953276798f",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "7604c120fb94c1c2c93f0d5b091ff77f75d1a660444be718c80b283b141afe93",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "2e86746e359dea8c26bf17b5871e88a4d572dbf1cd472912948ddf38c0b13357",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+          "host_generated": true,
+          "method": "GD128",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_mean.GD128.f64le",
+            "sha256": "845f1b709c1c32a5a81d4230335f156074a223ad3f4c127b5a8bb9293c175aee"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "30c243647eb711cfaaad6ba3e405b26faa9c8a8ca551b81c848982ae5fe565a5",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "04a67f54e06d8672fb2b5d3cebf52c745eb643bec0178940ca87ace229e53b66",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "2593ccb0ac3aa772f98afbcbc19c983abe3e8cf7f4b0d007d9dd7641526177e6",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+          "host_generated": true,
+          "method": "GD512",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_mean.GD512.f64le",
+            "sha256": "f23e7a9e61c4bd1ec994361b4b3d83eb926a029e96bedc2d9208183ee0b33c3b"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "be4bc3a763efb99d8847bfc4459d3cd18036802ca87c5ff52c8ccb67685064cd",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "019237da206bba1a6ddca1f2553016c2bd9b20b061c8c66e592eca7713586002",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "c0bfa307170bf4e39663a41167e908960f27035b7226244eb53faa156701667f",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+          "host_generated": true,
+          "method": "permuted",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_mean.permuted.f64le",
+            "sha256": "50fd14a6a9ca3ec74300b0f15eed5a2a4cba0ef62adee5e637a2db9f83dc4e15"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "da0e6a53b1b630a83ca17684cc7fcd2c020606ca5bc67cf858d57a597a175bb9",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "8bd0f55bbcc4a229f3f923a9fc8e82a38c1309f9c2f30ebdac76fe9ad45268b1",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        }
+      ],
+      "original_generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+      "preparation": {
+        "D_FP64": {
+          "bytes": 512,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "7a0d18fb568365297b5d54dc1d5c21a7292c67e8db9e8db19e9d706392a06514",
+          "shape": [
+            64
+          ]
+        },
+        "LOO_scope": "conditional head-only LOO with fixed globally TRAIN-derived X, theta0, lambda and D; selected minimum is optimistic, not independent CV",
+        "actual_convex_objective_data": "frozen X, dyadic D_f and rounded r_f; not rational D_r",
+        "all_coordinates_clip_count": 0,
+        "baseline_matmul_FP64": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "c20a97b800860f84c9fcc965bc5e4239c59c81c71f64c7ceabddc59c1fc238bc",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "design": {
+          "bytes": 33280,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "f15f63124819f7070c422697d69bdc7c0a4843637b7767b2206e2ac1760bebf9",
+          "shape": [
+            64,
+            65
+          ]
+        },
+        "exact_frozen_dyadic_weights": [
+          {
+            "denominator": "2305843009213693952",
+            "numerator": "9139725271173"
+          },
+          {
+            "denominator": "36893488147419103232",
+            "numerator": "298220772014187"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "6000892671993999"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2535286431241005"
+          },
+          {
+            "denominator": "73786976294838206464",
+            "numerator": "496948924399503"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "617691671367183"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4863365165755221"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5788121767715579"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2577801016449071"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "859427137239543"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3308239611497409"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "1975026132088817"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2838834114144283"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2977202077745247"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "1455249611368693"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2630739314562115"
+          },
+          {
+            "denominator": "36893488147419103232",
+            "numerator": "209393662296921"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2273446398041601"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4806342906125469"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5439912731851829"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5222747472737699"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4860802127459697"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5083147994959921"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5514721696176249"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "4611686018427387904",
+            "numerator": "19256438812915"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "1426441700719885"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2354102102311071"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4842936223079431"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "6092055506509099"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "637677823344495"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "7471342273677421"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3483146539597725"
+          },
+          {
+            "denominator": "73786976294838206464",
+            "numerator": "330729060415045"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5518020961325023"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "5205063226216013"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2545080584121075"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3094053014711431"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "8331862725252733"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "6955785849815065"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4973508782342829"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3506985565344021"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "1160464524012931"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5869151789280799"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "3218203781177521"
+          }
+        ],
+        "exact_original_weights": [
+          {
+            "denominator": "252288",
+            "numerator": "1"
+          },
+          {
+            "denominator": "123712",
+            "numerator": "1"
+          },
+          {
+            "denominator": "196736",
+            "numerator": "1"
+          },
+          {
+            "denominator": "232832",
+            "numerator": "1"
+          },
+          {
+            "denominator": "148480",
+            "numerator": "1"
+          },
+          {
+            "denominator": "238912",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "242752",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "203968",
+            "numerator": "1"
+          },
+          {
+            "denominator": "228992",
+            "numerator": "1"
+          },
+          {
+            "denominator": "171712",
+            "numerator": "1"
+          },
+          {
+            "denominator": "178432",
+            "numerator": "1"
+          },
+          {
+            "denominator": "149440",
+            "numerator": "1"
+          },
+          {
+            "denominator": "207936",
+            "numerator": "1"
+          },
+          {
+            "denominator": "198272",
+            "numerator": "1"
+          },
+          {
+            "denominator": "202816",
+            "numerator": "1"
+          },
+          {
+            "denominator": "224384",
+            "numerator": "1"
+          },
+          {
+            "denominator": "176192",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "259648",
+            "numerator": "1"
+          },
+          {
+            "denominator": "245632",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "217024",
+            "numerator": "1"
+          },
+          {
+            "denominator": "226048",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "242880",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "232256",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "214080",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "239488",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "206912",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "250752",
+            "numerator": "1"
+          },
+          {
+            "denominator": "243776",
+            "numerator": "1"
+          },
+          {
+            "denominator": "193792",
+            "numerator": "1"
+          },
+          {
+            "denominator": "231424",
+            "numerator": "1"
+          },
+          {
+            "denominator": "158016",
+            "numerator": "1"
+          },
+          {
+            "denominator": "169472",
+            "numerator": "1"
+          },
+          {
+            "denominator": "223104",
+            "numerator": "1"
+          },
+          {
+            "denominator": "213952",
+            "numerator": "1"
+          },
+          {
+            "denominator": "113408",
+            "numerator": "1"
+          },
+          {
+            "denominator": "231936",
+            "numerator": "1"
+          },
+          {
+            "denominator": "190784",
+            "numerator": "1"
+          },
+          {
+            "denominator": "141696",
+            "numerator": "1"
+          },
+          {
+            "denominator": "169728",
+            "numerator": "1"
+          },
+          {
+            "denominator": "237376",
+            "numerator": "1"
+          },
+          {
+            "denominator": "168320",
+            "numerator": "1"
+          },
+          {
+            "denominator": "127168",
+            "numerator": "1"
+          },
+          {
+            "denominator": "201152",
+            "numerator": "1"
+          },
+          {
+            "denominator": "91712",
+            "numerator": "1"
+          }
+        ],
+        "increment_target_r_FP64": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "a3835b7344b976ddf3411d806101288dcb9445cbc4eb9bbd344f969a5a6c4421",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "mask_groups": 45,
+        "shape": [
+          64,
+          65,
+          4096
+        ],
+        "supported_columns": 4096,
+        "t_FP64": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "71dc1adec8ead90385a4c82dcd7406b1f247e94c41e4915cd1d5540e3bf661fb",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "target": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "725c574866b8de27f41e916c7507ccc78a7d118a610616882150773eb024e38e",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "theta0": {
+          "bytes": 2129920,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "777854cf383396cd42ec20de4979d6b900f4bc7fbff5b47fdda61eb91dc89813",
+          "shape": [
+            65,
+            4096
+          ]
+        },
+        "unsupported_columns_retained_from_prior": 0,
+        "valid_clip_count": 0,
+        "valid_clip_max_abs": 0.0,
+        "weight_absolute_quantization_error_max": {
+          "denominator": "261501043988906603708416",
+          "numerator": "193"
+        }
+      },
+      "selected_gamma": {
+        "denominator": "16",
+        "numerator": "1"
+      },
+      "total_fit_CPU_seconds": 2.7366228170000007,
+      "total_fit_wall_seconds": 2.7407636790012475,
+      "wall_seconds": 2.9846091710205656
+    },
+    {
+      "CPU_seconds": 2.6496928970000013,
+      "GD": {
+        "algorithm": "block-preconditioned full-batch autograd gradient descent; one fixed 512-step trajectory",
+        "batch_rows": 64,
+        "early_stopping": false,
+        "finite_budget_gap_is_not_inaccessibility_claim": true,
+        "full_backbone_backpropagation": false,
+        "initial_delta": "all positive zero",
+        "momentum": 0,
+        "objective_has_half_factor": false,
+        "snapshots": {
+          "128": {
+            "delta_Frobenius": 3.336846570718459,
+            "delta_distance_to_direct_Frobenius": 0.0005398459593766335,
+            "delta_max_abs": 0.053228919376486314,
+            "numeric_J_minus_direct": 7.29590259734847e-12,
+            "surrogate_J": 0.005579501574711025
+          },
+          "512": {
+            "delta_Frobenius": 3.337224009206268,
+            "delta_distance_to_direct_Frobenius": 2.0633035691203174e-14,
+            "delta_max_abs": 0.05322878926517966,
+            "numeric_J_minus_direct": 0.0,
+            "surrogate_J": 0.005579501567415122
+          }
+        },
+        "trajectory": [
+          {
+            "step": 0,
+            "surrogate_J": 0.006278760560786989
+          },
+          {
+            "step": 1,
+            "surrogate_J": 0.005821836683857362
+          },
+          {
+            "step": 2,
+            "surrogate_J": 0.005784678010840309
+          },
+          {
+            "step": 4,
+            "surrogate_J": 0.005731100749987426
+          },
+          {
+            "step": 8,
+            "surrogate_J": 0.005662727698873819
+          },
+          {
+            "step": 16,
+            "surrogate_J": 0.005605090592469722
+          },
+          {
+            "step": 32,
+            "surrogate_J": 0.005582093414390503
+          },
+          {
+            "step": 64,
+            "surrogate_J": 0.005579533811357668
+          },
+          {
+            "step": 128,
+            "surrogate_J": 0.005579501574711025
+          },
+          {
+            "step": 256,
+            "surrogate_J": 0.005579501567415123
+          },
+          {
+            "step": 512,
+            "surrogate_J": 0.005579501567415122
+          }
+        ]
+      },
+      "GD_CPU_seconds": 2.2173877199999996,
+      "GD_wall_seconds": 2.224035469989758,
+      "all_originals_unchanged": true,
+      "arm": "context_ndu",
+      "capture": {
+        "bytes": 2655360,
+        "file": "CAPTURE.context_ndu.bin",
+        "path": "private-locator:8615e5144886f27e5694[CAPTURE.context_ndu.bin]",
+        "sha256": "f8d87244324c505e73ffd816fcad09a08808291e463d2ae8b36720804389842c",
+        "version": "66306:51067064:2655360:1798622960627356710:1798622960627356710"
+      },
+      "checkpoint": {
+        "bytes": 3597523,
+        "mode": 384,
+        "path_label": "results/private/CURRENT.context_ndu.pt",
+        "sha256": "3666b2c57055a86299e3e81bcf945e1f458b2f5588e81109cde4af8176851494",
+        "version": "66306:43856527:3597523:1798604840239856599:1798604840244366907"
+      },
+      "cost_allocation": {
+        "GD_shared_hyperparameter_cost": "GD consumes gamma from the same complete direct grid; its conditional 512-step cost and the full shared selection cost are both reported",
+        "conditional_selected_direct_solve_time_separately_measured": false,
+        "direct_selection_cost": "All six gamma solves and conditional head-LOO evaluations are charged to direct selection, including the retained selected solution",
+        "equal_total_budget_or_full_backbone_BP_comparison_claimed": false,
+        "permuted_extra_cost": "New mask-weighted Gram/factorizations at selected gamma, no reselection"
+      },
+      "diagnostics": {
+        "bytes": 435787,
+        "file": "DIAGNOSTICS.context_ndu.json",
+        "sha256": "cfe5f3742e31f1f7ab9f02474184a409e11504e45def2cbafb3cf25695bc6c9a"
+      },
+      "direct_grid_and_preparation_CPU_seconds": 0.1594852280000012,
+      "direct_grid_and_preparation_wall_seconds": 0.15948551299516112,
+      "grid_scores": [
+        {
+          "LOO_masked_PCM_MSE": 0.020233802645914005,
+          "delta_Frobenius": 759.2164554727551,
+          "delta_max_abs": 11.531809703307784,
+          "gamma_hex": "0x1.0000000000000p-20",
+          "surrogate_J": 0.0006383780031034418
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.01067683875580876,
+          "delta_Frobenius": 247.50760382103064,
+          "delta_max_abs": 3.3924340882987676,
+          "gamma_hex": "0x1.0000000000000p-16",
+          "surrogate_J": 0.0014723320851938175
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.007016871181631632,
+          "delta_Frobenius": 74.3280663665493,
+          "delta_max_abs": 1.1689570017516828,
+          "gamma_hex": "0x1.0000000000000p-12",
+          "surrogate_J": 0.0027176834140230973
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.005572809866560832,
+          "delta_Frobenius": 20.197014001300182,
+          "delta_max_abs": 0.34250125402917947,
+          "gamma_hex": "0x1.0000000000000p-8",
+          "surrogate_J": 0.004337686197768724
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.00556558334903965,
+          "delta_Frobenius": 3.337224009206277,
+          "delta_max_abs": 0.0532287892651798,
+          "gamma_hex": "0x1.0000000000000p-4",
+          "surrogate_J": 0.005579501567415122
+        },
+        {
+          "LOO_masked_PCM_MSE": 0.005750323983059835,
+          "delta_Frobenius": 0.6178374941668243,
+          "delta_max_abs": 0.028155942808343635,
+          "gamma_hex": "0x1.0000000000000p+0",
+          "surrogate_J": 0.006043742974865799
+        }
+      ],
+      "math_counts": {
+        "Cholesky_factorizations": 315,
+        "Gram_formations": 90,
+        "constant_atanh_elements": 4096,
+        "exact_trace_row_square_terms": 8320,
+        "full_batch_autograd_steps": 512,
+        "hat_LOO_scored_coordinates": 1318338,
+        "hat_LOO_tanh_elements": 1572864,
+        "linear_solve_calls": 585,
+        "surrogate_objective_forward_calls": 523,
+        "target_atanh_elements": 524288
+      },
+      "methods": [
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+          "host_generated": true,
+          "method": "zero",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_ndu.zero.f64le",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "001f815898f0e68455175e68f4998ba23dc7a794f76b379bf114fff3dd4d9753",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+          "host_generated": true,
+          "method": "constant",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_ndu.constant.f64le",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "bc8224750bc6ba56f08f8b07c4ad8c1c92d06d4cd373e3c73a254e24992401da",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+          "host_generated": true,
+          "method": "direct",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_ndu.direct.f64le",
+            "sha256": "624da359cb69ee1c00eff5e5a3a789690bcb7145e7077b97883c4ee38d278310"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "19a4bac2eaca11c7947ded7ecae256e8fd9d2b62a7931cf2e1599d420262f339",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "55c50adbac606e10e488a2fba9b1ab0b4cdd34fbd5b0ba71ff1f994e22d6d7a8",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "a524505cd7222176b6b420ba166ab8a43289baa20f52180efc5b86b635bc071e",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+          "host_generated": true,
+          "method": "GD128",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_ndu.GD128.f64le",
+            "sha256": "ecddc183d7c26953407bc261065df00149dcd3f403f60e27f26377052f5aafb0"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "10c0272d6707126f7cf413d2a08bc7df70af3dfc0560625b1bf300bff7ff2ae2",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "3d8a33c77d2daebada2a15d7458f74965f80b026b0a084782e577f176b49952f",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "61568d3ff17212b1dcf7deeb52c7aeb3bd33bb5615c6d3835092217acf4c1ccd",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+          "host_generated": true,
+          "method": "GD512",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_ndu.GD512.f64le",
+            "sha256": "9e3af7f4fdbe79c03948f4c36895c1436a545f77f0c46a1e9503d63220409232"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "be3d69d5a2ca1bf20f05935e2771268726a4853f6ad4244b30c619c07be52b15",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "3c2a31fd63e5afd8827305f5dccd0d8d23c5478d44e93d8d7eab8d5a7532a5f6",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "83acfe9dea29608bb09c1a352ce41d13cb568696dabd23f37eebe38e0e8254cf",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+          "host_generated": true,
+          "method": "permuted",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_ndu.permuted.f64le",
+            "sha256": "51901b98e8708051637c2d28ba96d9065e67986bee95c030d5bef0924bfed081"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "30834243f1b3093836a8c97a9a7b5995f48884dda4726fdf0db27843c13a3195",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "8483a2e1c3bae6fb7dac95ee8fa2786cfd22a99cdca1330077efbb68994a4e47",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        }
+      ],
+      "original_generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+      "preparation": {
+        "D_FP64": {
+          "bytes": 512,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "7a0d18fb568365297b5d54dc1d5c21a7292c67e8db9e8db19e9d706392a06514",
+          "shape": [
+            64
+          ]
+        },
+        "LOO_scope": "conditional head-only LOO with fixed globally TRAIN-derived X, theta0, lambda and D; selected minimum is optimistic, not independent CV",
+        "actual_convex_objective_data": "frozen X, dyadic D_f and rounded r_f; not rational D_r",
+        "all_coordinates_clip_count": 0,
+        "baseline_matmul_FP64": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "568a36601d579a2cd453f321310d43b37eb5bb22917ec21fded805ad46d647c0",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "design": {
+          "bytes": 33280,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "716e7445be030b2d75411764258bfaad9474b679a8d667c4afb18a090cc88769",
+          "shape": [
+            64,
+            65
+          ]
+        },
+        "exact_frozen_dyadic_weights": [
+          {
+            "denominator": "2305843009213693952",
+            "numerator": "9139725271173"
+          },
+          {
+            "denominator": "36893488147419103232",
+            "numerator": "298220772014187"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "6000892671993999"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2535286431241005"
+          },
+          {
+            "denominator": "73786976294838206464",
+            "numerator": "496948924399503"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "617691671367183"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4863365165755221"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5788121767715579"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2577801016449071"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "859427137239543"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3308239611497409"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "1975026132088817"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2838834114144283"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2977202077745247"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "1455249611368693"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2630739314562115"
+          },
+          {
+            "denominator": "36893488147419103232",
+            "numerator": "209393662296921"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2273446398041601"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4806342906125469"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5439912731851829"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5222747472737699"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4860802127459697"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5083147994959921"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5514721696176249"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "4611686018427387904",
+            "numerator": "19256438812915"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "1426441700719885"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2354102102311071"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4842936223079431"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "6092055506509099"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "637677823344495"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "7471342273677421"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3483146539597725"
+          },
+          {
+            "denominator": "73786976294838206464",
+            "numerator": "330729060415045"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5518020961325023"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "5205063226216013"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "2545080584121075"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3094053014711431"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "8331862725252733"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "6955785849815065"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "4973508782342829"
+          },
+          {
+            "denominator": "590295810358705651712",
+            "numerator": "3506985565344021"
+          },
+          {
+            "denominator": "147573952589676412928",
+            "numerator": "1160464524012931"
+          },
+          {
+            "denominator": "1180591620717411303424",
+            "numerator": "5869151789280799"
+          },
+          {
+            "denominator": "295147905179352825856",
+            "numerator": "3218203781177521"
+          }
+        ],
+        "exact_original_weights": [
+          {
+            "denominator": "252288",
+            "numerator": "1"
+          },
+          {
+            "denominator": "123712",
+            "numerator": "1"
+          },
+          {
+            "denominator": "196736",
+            "numerator": "1"
+          },
+          {
+            "denominator": "232832",
+            "numerator": "1"
+          },
+          {
+            "denominator": "148480",
+            "numerator": "1"
+          },
+          {
+            "denominator": "238912",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "242752",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "203968",
+            "numerator": "1"
+          },
+          {
+            "denominator": "228992",
+            "numerator": "1"
+          },
+          {
+            "denominator": "171712",
+            "numerator": "1"
+          },
+          {
+            "denominator": "178432",
+            "numerator": "1"
+          },
+          {
+            "denominator": "149440",
+            "numerator": "1"
+          },
+          {
+            "denominator": "207936",
+            "numerator": "1"
+          },
+          {
+            "denominator": "198272",
+            "numerator": "1"
+          },
+          {
+            "denominator": "202816",
+            "numerator": "1"
+          },
+          {
+            "denominator": "224384",
+            "numerator": "1"
+          },
+          {
+            "denominator": "176192",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "259648",
+            "numerator": "1"
+          },
+          {
+            "denominator": "245632",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "217024",
+            "numerator": "1"
+          },
+          {
+            "denominator": "226048",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "242880",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "232256",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "214080",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "239488",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "206912",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "262144",
+            "numerator": "1"
+          },
+          {
+            "denominator": "250752",
+            "numerator": "1"
+          },
+          {
+            "denominator": "243776",
+            "numerator": "1"
+          },
+          {
+            "denominator": "193792",
+            "numerator": "1"
+          },
+          {
+            "denominator": "231424",
+            "numerator": "1"
+          },
+          {
+            "denominator": "158016",
+            "numerator": "1"
+          },
+          {
+            "denominator": "169472",
+            "numerator": "1"
+          },
+          {
+            "denominator": "223104",
+            "numerator": "1"
+          },
+          {
+            "denominator": "213952",
+            "numerator": "1"
+          },
+          {
+            "denominator": "113408",
+            "numerator": "1"
+          },
+          {
+            "denominator": "231936",
+            "numerator": "1"
+          },
+          {
+            "denominator": "190784",
+            "numerator": "1"
+          },
+          {
+            "denominator": "141696",
+            "numerator": "1"
+          },
+          {
+            "denominator": "169728",
+            "numerator": "1"
+          },
+          {
+            "denominator": "237376",
+            "numerator": "1"
+          },
+          {
+            "denominator": "168320",
+            "numerator": "1"
+          },
+          {
+            "denominator": "127168",
+            "numerator": "1"
+          },
+          {
+            "denominator": "201152",
+            "numerator": "1"
+          },
+          {
+            "denominator": "91712",
+            "numerator": "1"
+          }
+        ],
+        "increment_target_r_FP64": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "5ba77d6b5241a20bb2e7c385d0040b34c994d20b351efa6174a2e7d8171d4ea7",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "mask_groups": 45,
+        "shape": [
+          64,
+          65,
+          4096
+        ],
+        "supported_columns": 4096,
+        "t_FP64": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "71dc1adec8ead90385a4c82dcd7406b1f247e94c41e4915cd1d5540e3bf661fb",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "target": {
+          "bytes": 2097152,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "725c574866b8de27f41e916c7507ccc78a7d118a610616882150773eb024e38e",
+          "shape": [
+            64,
+            4096
+          ]
+        },
+        "theta0": {
+          "bytes": 2129920,
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "sha256": "48cc965145c6b46156483ce42b306f2c54e10560e76be3880218f89a34cca2ea",
+          "shape": [
+            65,
+            4096
+          ]
+        },
+        "unsupported_columns_retained_from_prior": 0,
+        "valid_clip_count": 0,
+        "valid_clip_max_abs": 0.0,
+        "weight_absolute_quantization_error_max": {
+          "denominator": "261501043988906603708416",
+          "numerator": "193"
+        }
+      },
+      "selected_gamma": {
+        "denominator": "16",
+        "numerator": "1"
+      },
+      "total_fit_CPU_seconds": 2.4237827900000006,
+      "total_fit_wall_seconds": 2.4304338119982276,
+      "wall_seconds": 2.6825134659884498
+    }
+  ],
+  "backbone_backwards": 0,
+  "cgroup_before": {
+    "affinity": [
+      0
+    ],
+    "cpu.max": "100000 100000",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "2147483648",
+    "memory.peak": "24989696",
+    "nice": 15
+  },
+  "cgroup_terminal": {
+    "affinity": [
+      0
+    ],
+    "cpu.max": "100000 100000",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "2147483648",
+    "memory.peak": "335618048",
+    "nice": 15
+  },
+  "counts": {
+    "candidate_payloads_frozen": 24,
+    "capture_loads": 4,
+    "checkpoint_loads": 4,
+    "math": {
+      "Cholesky_factorizations": 1260,
+      "Gram_formations": 360,
+      "constant_atanh_elements": 16384,
+      "exact_trace_row_square_terms": 33280,
+      "full_batch_autograd_steps": 2048,
+      "hat_LOO_scored_coordinates": 5273352,
+      "hat_LOO_tanh_elements": 6291456,
+      "linear_solve_calls": 2340,
+      "surrogate_objective_forward_calls": 2092,
+      "target_atanh_elements": 2097152
+    }
+  },
+  "custody_hash_reads_of_original_exposed_dev_files_are_not_quality_evaluation": true,
+  "execution_completed": true,
+  "frozen_candidates": {
+    "bytes": 27021,
+    "file": "CANDIDATES.frozen.public.json",
+    "sha256": "8bf0a05067f2fe320e3e5bf5b84a3c8c3bee15c05c3e3e8d5e1c87a296f6f895"
+  },
+  "full_BP_replacement_or_equal_total_budget_claimed": false,
+  "global_Torch_RNG_unchanged": true,
+  "identities_after": {
+    "original/artifacts/training_artifact_manifest.json": {
+      "bytes": 49922,
+      "mode": 384,
+      "sha256": "0c59f2b716d82a4d96123cbcd9835ed6326439bc3f8354607f6340652a0742f5",
+      "version": "66306:44109911:49922:1798604844353462066:1798604844353462066"
+    },
+    "original/interpreter": {
+      "bytes": 8020928,
+      "mode": 493,
+      "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+      "version": "66306:17175553:8020928:1788171506000000000:1789080129938955247"
+    },
+    "original/launcher": {
+      "bytes": 31184,
+      "mode": 493,
+      "sha256": "3915c71217ae02687813b753e5cef1a800de6d6a9b345c4140693ceeaeac80e4",
+      "version": "66306:17188756:31184:1795463606000000000:1796298588394007508"
+    },
+    "original/metadata/SOURCE_FREEZE.json": {
+      "bytes": 8463,
+      "mode": 384,
+      "sha256": "d2a7ff63d64b1184e15fad59d71b2a96d658e7f37b09f172960c6584fad18cee",
+      "version": "66306:43463521:8463:1798604753342505989:1798604753342505989"
+    },
+    "original/private_inputs/INPUT_MANIFEST.json": {
+      "bytes": 90792,
+      "mode": 384,
+      "sha256": "c17e123ebb9951eeb019404fb664f20fda1a2b249a90a6d388ffe68f5b29013b",
+      "version": "66306:43856457:90792:1798604753403467932:1798604753403467932"
+    },
+    "original/private_inputs/speech.config.json": {
+      "bytes": 1388,
+      "mode": 384,
+      "sha256": "d066de8b22d6d6865e252a40343853c46ca3a5cdaab3f860814af934181bb5a1",
+      "version": "66306:43856463:1388:1798604753409654247:1798604753409654247"
+    },
+    "original/private_inputs/speech.train.s16le": {
+      "bytes": 524288,
+      "mode": 384,
+      "sha256": "0d7e3eaf61bc3eb2a975490cf622e984f992039349212aad6027a6c2495aa184",
+      "version": "66306:43856467:524288:1798604753419334032:1798604753419334032"
+    },
+    "original/private_inputs/speech.train.valid.u32le": {
+      "bytes": 256,
+      "mode": 384,
+      "sha256": "71fe59d6fb26dd64d574361a26e0270c45ac985d03a1fedcdf36784ba385fd8e",
+      "version": "66306:43856468:256:1798604753420938221:1798604753420938221"
+    },
+    "original/results/ARM.context_mean.json": {
+      "bytes": 84609,
+      "mode": 384,
+      "sha256": "a542b9cc927ee3c36d9483769a93441bd367407d60c0c96976a2a2ff2522eac8",
+      "version": "66306:43856522:84609:1798604800498251224:1798604800498251224"
+    },
+    "original/results/ARM.context_ndu.json": {
+      "bytes": 84861,
+      "mode": 384,
+      "sha256": "68e5be40393cab2305154943f4fe50d9acd4a98092bca8ca31a6afb5de9245a4",
+      "version": "66306:43856535:84861:1798604842041980162:1798604842041980162"
+    },
+    "original/results/ARM.original_mean.json": {
+      "bytes": 89268,
+      "mode": 384,
+      "sha256": "9f643bc01c18616cc1a7549d1460aa329f4f13e121a1e477704142b8e7bdc990",
+      "version": "66306:43856497:89268:1798604760264951665:1798604760264951665"
+    },
+    "original/results/ARM.original_ndu.json": {
+      "bytes": 89550,
+      "mode": 384,
+      "sha256": "3b3ec73f5e062f44c32d56a4df1e30d81a35ba817ed5963eac25e0584de8b02d",
+      "version": "66306:43856510:89550:1798604765952452946:1798604765952452946"
+    },
+    "original/results/NORMALIZED_INPUT_IDENTITIES.json": {
+      "bytes": 2283,
+      "mode": 384,
+      "sha256": "8d379f01ea8d583778cf66f953103c8a9ee484a66987f0ab1bed3d028f7d2afe",
+      "version": "66306:43856482:2283:1798604754574526984:1798604754574526984"
+    },
+    "original/results/private/CURRENT.context_mean.pt": {
+      "bytes": 3597523,
+      "mode": 384,
+      "sha256": "c676dee7b50ad1025ada8d3ed3a054dca6f07f15acbf5dae35fe08c6dad4dc4a",
+      "version": "66306:43856515:3597523:1798604798412910148:1798604798418604170"
+    },
+    "original/results/private/CURRENT.context_ndu.pt": {
+      "bytes": 3597523,
+      "mode": 384,
+      "sha256": "3666b2c57055a86299e3e81bcf945e1f458b2f5588e81109cde4af8176851494",
+      "version": "66306:43856527:3597523:1798604840239856599:1798604840244366907"
+    },
+    "original/results/private/CURRENT.original_mean.pt": {
+      "bytes": 2842143,
+      "mode": 384,
+      "sha256": "5b73642d9c08b9c9289aca8d2eb560bb36008e84e6b3551e193fc852e5ccbd84",
+      "version": "66306:43856489:2842143:1798604760061448248:1798604760064827707"
+    },
+    "original/results/private/CURRENT.original_ndu.pt": {
+      "bytes": 2842143,
+      "mode": 384,
+      "sha256": "712e4f2632e4a0efa78ad1b3cf5f2d199baaaff5ddf7a43e20872db5f48701ed",
+      "version": "66306:43856504:2842143:1798604765674609970:1798604765683794583"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/model_data.py": {
+      "bytes": 9525,
+      "mode": 384,
+      "sha256": "3f3ab30e8e742d250adef25088c5c2fedd372f9dbbedd885fed424fab4d30dcd",
+      "version": "66306:43463529:9525:1798604753345888903:1798604753345888903"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/prepare_train_batch4.py": {
+      "bytes": 10526,
+      "mode": 384,
+      "sha256": "5732dca24f57058982d5115efeb585e7d06a48d975dca5f7665c5b0adc07684d",
+      "version": "66306:43463530:10526:1798604753346877792:1798604753346877792"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/METHOD_AND_PROOFS_V1_ZH.md": {
+      "bytes": 5647,
+      "mode": 384,
+      "sha256": "263f83bc1d54da9949507239b1e090514371d07b498a4e83f54d523e8c6024f7",
+      "version": "66306:43463532:5647:1798604753348019326:1798604753348019326"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/PRE_RUN_PROTOCOL_V1_ZH.md": {
+      "bytes": 6411,
+      "mode": 384,
+      "sha256": "67c4f534fbf93d3b96123938cb317f88508ee6b14453224e74d7e873e17f0379",
+      "version": "66306:43463533:6411:1798604753349126546:1798604753349126546"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/context_stream.py": {
+      "bytes": 12478,
+      "mode": 384,
+      "sha256": "6de4820634392621a6a8192baaa65345174ee99865b89622f62bfbd8411021f1",
+      "version": "66306:43463534:12478:1798604753350223897:1798604753350223897"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/qualify_training.py": {
+      "bytes": 2813,
+      "mode": 384,
+      "sha256": "ffe852b8fec6b93490956e756c61470c27b18ee591f51c51f6a3f41a77959cd2",
+      "version": "66306:43463535:2813:1798604753351181257:1798604753351181257"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/finite_law_cotangents64.py": {
+      "bytes": 8635,
+      "mode": 384,
+      "sha256": "ef926648041d4103c2ec5f47b843d79b8424c03a878c1151150c98c59ff784bc",
+      "version": "66306:43856422:8635:1798604753352961595:1798604753352961595"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/qualified_implicit_ndu64.py": {
+      "bytes": 6398,
+      "mode": 384,
+      "sha256": "74919dc251b441193f877a6b427ad8e4fbe705b445126327033c7d9b87f52535",
+      "version": "66306:43856423:6398:1798604753353925136:1798604753353925136"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_loader_fix_v1/training_experiment.py": {
+      "bytes": 5017,
+      "mode": 384,
+      "sha256": "f9273071a83c9dffae4040fbd5895d91aa5d1fc48a272e190fa0a974a4264452",
+      "version": "66306:43856425:5017:1798604753354952687:1798604753354952687"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_loader_fix_v1/training_models.py": {
+      "bytes": 8598,
+      "mode": 384,
+      "sha256": "497a844edc22298ad364ec92aca6e08fc4de99cc4ebb2c0577b9c198c67224d5",
+      "version": "66306:43856426:8598:1798604753355772941:1798604753355772941"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_loader_fix_v1/training_runner.py": {
+      "bytes": 4869,
+      "mode": 384,
+      "sha256": "a06a7b8d9be0f42ce10cb888b4bbe5cf7b9a0fbe48ebdd53f78fb90becf5fa4d",
+      "version": "66306:43856427:4869:1798604753356813636:1798604753356813636"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_step_scale_v1/METHOD_AND_PROOFS_V1_ZH.md": {
+      "bytes": 5370,
+      "mode": 384,
+      "sha256": "899d561bb4d0509cdf65915a4ae972622fbdee6f50bea2dc5dfcbc09285b2e99",
+      "version": "66306:43856429:5370:1798604753358011235:1798604753358011235"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_baselines.py": {
+      "bytes": 2103,
+      "mode": 384,
+      "sha256": "b9ff6832aaab6ef677e87b95771ba72f295b571d1348559d27b5a4a6b8f305d4",
+      "version": "66306:43463536:2103:1798604753359008199:1798604753359008199"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_cotangents.py": {
+      "bytes": 8679,
+      "mode": 384,
+      "sha256": "5b34805ecb0f59b5dff313c3ac183d7a8d51b65c53b425848ad47bef8f18b205",
+      "version": "66306:43463537:8679:1798604753362110989:1798604753362110989"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_data.py": {
+      "bytes": 7533,
+      "mode": 384,
+      "sha256": "d4067bb522a4633dd9835bb40ab6fbc6b56c4690670161dff5cccee470c7ef9a",
+      "version": "66306:43463538:7533:1798604753363339776:1798604753363339776"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_environment.py": {
+      "bytes": 4243,
+      "mode": 384,
+      "sha256": "ddf11f1441c5a445489db484de04c500d3a71a1470fdca8c4348f5c2ecfb1cf5",
+      "version": "66306:43463539:4243:1798604753364376043:1798604753364376043"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_evaluate.py": {
+      "bytes": 1610,
+      "mode": 384,
+      "sha256": "e2c1feac722528e32d3f80099380e86dd8adb765b614714ec88fcb0da1e20670",
+      "version": "66306:43463540:1610:1798604753365413583:1798604753365413583"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_evidence.py": {
+      "bytes": 6100,
+      "mode": 384,
+      "sha256": "b339c235833317d7422f864c22a959183aff6b8af7f549c98a2612c66e064431",
+      "version": "66306:43463541:6100:1798604753366590573:1798604753366590573"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_experiment.py": {
+      "bytes": 5150,
+      "mode": 384,
+      "sha256": "4a5a277a5c4566fd8d657d5a89639c6b173b8c7188d9266b8e99e169f1aed9aa",
+      "version": "66306:43463542:5150:1798604753368976684:1798604753368976684"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_implicit_ndu.py": {
+      "bytes": 6473,
+      "mode": 384,
+      "sha256": "b74950b89cdd5c33861a2c9a80058d53cc1acd85b141270022c54376c145aa7f",
+      "version": "66306:43463543:6473:1798604753369855958:1798604753369855958"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_law.py": {
+      "bytes": 5339,
+      "mode": 384,
+      "sha256": "ee7afe662a652da78a572a2f752867a5b3e1c7cf82e86c9a978aa596baefe45f",
+      "version": "66306:43463544:5339:1798604753370958008:1798604753370958008"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_meter.py": {
+      "bytes": 8286,
+      "mode": 384,
+      "sha256": "edaae1871fd692e7b7a21b5937aefefd780271e4bb21a84040ee9f64f1e09557",
+      "version": "66306:43463545:8286:1798604753372140007:1798604753372140007"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_models.py": {
+      "bytes": 8586,
+      "mode": 384,
+      "sha256": "815c5c6cbb34422069b2c81c035b26d57b80ba40ae96cebd6a987dac181b85a8",
+      "version": "66306:43463546:8586:1798604753373245694:1798604753373245694"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_passes.py": {
+      "bytes": 5611,
+      "mode": 384,
+      "sha256": "230a6336dbb26fe6f57ab97108d7c2b5c53cc77ea8815de5ec22b6374b6738de",
+      "version": "66306:43463547:5611:1798604753373867323:1798604753373867323"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_run_helpers.py": {
+      "bytes": 1439,
+      "mode": 384,
+      "sha256": "5d07f79ca368fabcb3cc22af37f856b9c554d7c649f8979fa3869e97a2c3f2c9",
+      "version": "66306:43463548:1439:1798604753375334810:1798604753375334810"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_runner.py": {
+      "bytes": 4885,
+      "mode": 384,
+      "sha256": "786bc48e7acc0e5ba1a27b46ef0cdf97e64e91c772f744ba5e7906566cd2bed9",
+      "version": "66306:43463549:4885:1798604753376499036:1798604753376499036"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_update_utils.py": {
+      "bytes": 2291,
+      "mode": 384,
+      "sha256": "6a6a1a18c8fbe246cb3476a0c58893ac1442d8b0b241a51fc8711be4afa0549d",
+      "version": "66306:43463550:2291:1798604753377695162:1798604753377695162"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_updates.py": {
+      "bytes": 5697,
+      "mode": 384,
+      "sha256": "53c6f7942178a554103696344d5dbc7429bab5ecbb4c16967196c3ee3b02b647",
+      "version": "66306:43463551:5697:1798604753378802913:1798604753378802913"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/image_models.py": {
+      "bytes": 5773,
+      "mode": 384,
+      "sha256": "69cf56194a6272859d07ff8c460075314b20516fe29ccf5694d9f36bfb9b73fa",
+      "version": "66306:43856431:5773:1798604753379951520:1798604753379951520"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/speech_models.py": {
+      "bytes": 4981,
+      "mode": 384,
+      "sha256": "704a024374942aacacaeaa26940291b6e363a587f12d8748d9052ae25317a344",
+      "version": "66306:43856433:4981:1798604753381044824:1798604753381044824"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py": {
+      "bytes": 2994,
+      "mode": 384,
+      "sha256": "a2f3f7593ef6db19eb5e5da38350c163e1d6111eb28fdd8ff3ddebe044b5d699",
+      "version": "66306:43463552:2994:1798604753382100247:1798604753382100247"
+    },
+    "original/science_repo/tools/hcsn/direct_stem_20261227/upstream/config.py": {
+      "bytes": 4854,
+      "mode": 384,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "version": "66306:43856438:4854:1798604753382867270:1798604753382867270"
+    },
+    "original/science_repo/tools/hcsn/direct_stem_20261227/upstream/model.py": {
+      "bytes": 13012,
+      "mode": 384,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+      "version": "66306:43856439:13012:1798604753384577218:1798604753384577218"
+    },
+    "stage_A_capture/context_mean/binary": {
+      "bytes": 2655360,
+      "mode": 384,
+      "sha256": "bc621687801b7ba3e129368772bd272eb329885000da0806275781fd48d6b808",
+      "version": "66306:51067062:2655360:1798622959886543695:1798622959886543695"
+    },
+    "stage_A_capture/context_mean/manifest": {
+      "bytes": 2932,
+      "mode": 384,
+      "sha256": "99ca082e1f1eb12d0ccb88ed0b7aee55b5af1d37f28dba4ed5f01c641b2dfcdb",
+      "version": "66306:51067063:2932:1798622959902649387:1798622959902649387"
+    },
+    "stage_A_capture/context_ndu/binary": {
+      "bytes": 2655360,
+      "mode": 384,
+      "sha256": "f8d87244324c505e73ffd816fcad09a08808291e463d2ae8b36720804389842c",
+      "version": "66306:51067064:2655360:1798622960627356710:1798622960627356710"
+    },
+    "stage_A_capture/context_ndu/manifest": {
+      "bytes": 2929,
+      "mode": 384,
+      "sha256": "312eccf6c3c896ed71f5c2de32382f1a802052dc8a7fd2c37b1acced5c066e27",
+      "version": "66306:51067065:2929:1798622960652037519:1798622960652037519"
+    },
+    "stage_A_capture/original_mean/binary": {
+      "bytes": 2655360,
+      "mode": 384,
+      "sha256": "c473e766e8c3daea547d5df7b3c5bc443c3dbf7cbe303ed59e8544c37278c350",
+      "version": "66306:51067058:2655360:1798622958668963052:1798622958668963052"
+    },
+    "stage_A_capture/original_mean/manifest": {
+      "bytes": 2935,
+      "mode": 384,
+      "sha256": "ec43ba549f5146bad7ee85c88dbfc96d11222765da6a8207c1585829b72f023d",
+      "version": "66306:51067059:2935:1798622958685005123:1798622958685005123"
+    },
+    "stage_A_capture/original_ndu/binary": {
+      "bytes": 2655360,
+      "mode": 384,
+      "sha256": "3f3d4af31fb4edd431b84bc94d9c3d22f743983cb1698d3803432bb5c5749032",
+      "version": "66306:51067060:2655360:1798622959007230548:1798622959007230548"
+    },
+    "stage_A_capture/original_ndu/manifest": {
+      "bytes": 2932,
+      "mode": 384,
+      "sha256": "e67bc418abb792dd2bbec32069643e419a1ccd3e4c63b58852ca5dec0db6cc42",
+      "version": "66306:51067061:2932:1798622959042609411:1798622959042609411"
+    },
+    "stage_A_inputs": {
+      "bytes": 66380,
+      "mode": 432,
+      "sha256": "cc359f17811a38507982ac0855e28ac50414eae3479035c84e84ce5fc35d2d60",
+      "version": "66306:51067052:66380:1798622909765979801:1798622909807280347"
+    },
+    "stage_A_protocol": {
+      "bytes": 6629,
+      "mode": 432,
+      "sha256": "c6055b79fff56cf5afbe214bb8620dff2baab5e1a91ae09197cd04445119dd1e",
+      "version": "66306:51067054:6629:1798622918070607911:1798622918071225739"
+    },
+    "stage_A_result": {
+      "bytes": 121833,
+      "mode": 384,
+      "sha256": "a495b127486447294b396d9652980a505ec16accf114ad92c727a58a9cd69eeb",
+      "version": "66306:51067066:121833:1798622960755588164:1798622960755588164"
+    },
+    "stage_A_source/capture_io.py": {
+      "bytes": 6766,
+      "mode": 432,
+      "sha256": "2988956384ade9ab15f6712fa928c385625dbe0cec040693b790be6c4167d66e",
+      "version": "66306:51067048:6766:1798622899657809756:1798622899657809756"
+    },
+    "stage_A_source/capture_math.py": {
+      "bytes": 2510,
+      "mode": 432,
+      "sha256": "93683a57bc368eb189272a68cb2c46c5b42fdaeefdb0b3011f9c83e76fd3f609",
+      "version": "66306:51067049:2510:1798622903279323766:1798622903280323759"
+    },
+    "stage_A_source/capture_models.py": {
+      "bytes": 13469,
+      "mode": 432,
+      "sha256": "eb7da0cf9ed887927d9f54740b6517c676c2bbb3093146de93462d1a373941c5",
+      "version": "66306:51067051:13469:1798622906553233999:1798622906555301945"
+    },
+    "stage_A_source/capture_sources.py": {
+      "bytes": 2278,
+      "mode": 432,
+      "sha256": "7d39fff457fbac8d231b2f6d50b740fa9fc3a2e1c4cc25c7e8c7b6043e37c1b9",
+      "version": "66306:51067050:2278:1798622904916942618:1798622904918312841"
+    },
+    "stage_A_source/capture_train.py": {
+      "bytes": 15083,
+      "mode": 432,
+      "sha256": "b3efa9468e58100a24b46fd599576a1f21a1ee80270500591c1ea54db3520996",
+      "version": "66306:51067047:15083:1798622888085166801:1798622888085166801"
+    }
+  },
+  "identities_before": {
+    "original/artifacts/training_artifact_manifest.json": {
+      "bytes": 49922,
+      "mode": 384,
+      "sha256": "0c59f2b716d82a4d96123cbcd9835ed6326439bc3f8354607f6340652a0742f5",
+      "version": "66306:44109911:49922:1798604844353462066:1798604844353462066"
+    },
+    "original/interpreter": {
+      "bytes": 8020928,
+      "mode": 493,
+      "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+      "version": "66306:17175553:8020928:1788171506000000000:1789080129938955247"
+    },
+    "original/launcher": {
+      "bytes": 31184,
+      "mode": 493,
+      "sha256": "3915c71217ae02687813b753e5cef1a800de6d6a9b345c4140693ceeaeac80e4",
+      "version": "66306:17188756:31184:1795463606000000000:1796298588394007508"
+    },
+    "original/metadata/SOURCE_FREEZE.json": {
+      "bytes": 8463,
+      "mode": 384,
+      "sha256": "d2a7ff63d64b1184e15fad59d71b2a96d658e7f37b09f172960c6584fad18cee",
+      "version": "66306:43463521:8463:1798604753342505989:1798604753342505989"
+    },
+    "original/private_inputs/INPUT_MANIFEST.json": {
+      "bytes": 90792,
+      "mode": 384,
+      "sha256": "c17e123ebb9951eeb019404fb664f20fda1a2b249a90a6d388ffe68f5b29013b",
+      "version": "66306:43856457:90792:1798604753403467932:1798604753403467932"
+    },
+    "original/private_inputs/speech.config.json": {
+      "bytes": 1388,
+      "mode": 384,
+      "sha256": "d066de8b22d6d6865e252a40343853c46ca3a5cdaab3f860814af934181bb5a1",
+      "version": "66306:43856463:1388:1798604753409654247:1798604753409654247"
+    },
+    "original/private_inputs/speech.train.s16le": {
+      "bytes": 524288,
+      "mode": 384,
+      "sha256": "0d7e3eaf61bc3eb2a975490cf622e984f992039349212aad6027a6c2495aa184",
+      "version": "66306:43856467:524288:1798604753419334032:1798604753419334032"
+    },
+    "original/private_inputs/speech.train.valid.u32le": {
+      "bytes": 256,
+      "mode": 384,
+      "sha256": "71fe59d6fb26dd64d574361a26e0270c45ac985d03a1fedcdf36784ba385fd8e",
+      "version": "66306:43856468:256:1798604753420938221:1798604753420938221"
+    },
+    "original/results/ARM.context_mean.json": {
+      "bytes": 84609,
+      "mode": 384,
+      "sha256": "a542b9cc927ee3c36d9483769a93441bd367407d60c0c96976a2a2ff2522eac8",
+      "version": "66306:43856522:84609:1798604800498251224:1798604800498251224"
+    },
+    "original/results/ARM.context_ndu.json": {
+      "bytes": 84861,
+      "mode": 384,
+      "sha256": "68e5be40393cab2305154943f4fe50d9acd4a98092bca8ca31a6afb5de9245a4",
+      "version": "66306:43856535:84861:1798604842041980162:1798604842041980162"
+    },
+    "original/results/ARM.original_mean.json": {
+      "bytes": 89268,
+      "mode": 384,
+      "sha256": "9f643bc01c18616cc1a7549d1460aa329f4f13e121a1e477704142b8e7bdc990",
+      "version": "66306:43856497:89268:1798604760264951665:1798604760264951665"
+    },
+    "original/results/ARM.original_ndu.json": {
+      "bytes": 89550,
+      "mode": 384,
+      "sha256": "3b3ec73f5e062f44c32d56a4df1e30d81a35ba817ed5963eac25e0584de8b02d",
+      "version": "66306:43856510:89550:1798604765952452946:1798604765952452946"
+    },
+    "original/results/NORMALIZED_INPUT_IDENTITIES.json": {
+      "bytes": 2283,
+      "mode": 384,
+      "sha256": "8d379f01ea8d583778cf66f953103c8a9ee484a66987f0ab1bed3d028f7d2afe",
+      "version": "66306:43856482:2283:1798604754574526984:1798604754574526984"
+    },
+    "original/results/private/CURRENT.context_mean.pt": {
+      "bytes": 3597523,
+      "mode": 384,
+      "sha256": "c676dee7b50ad1025ada8d3ed3a054dca6f07f15acbf5dae35fe08c6dad4dc4a",
+      "version": "66306:43856515:3597523:1798604798412910148:1798604798418604170"
+    },
+    "original/results/private/CURRENT.context_ndu.pt": {
+      "bytes": 3597523,
+      "mode": 384,
+      "sha256": "3666b2c57055a86299e3e81bcf945e1f458b2f5588e81109cde4af8176851494",
+      "version": "66306:43856527:3597523:1798604840239856599:1798604840244366907"
+    },
+    "original/results/private/CURRENT.original_mean.pt": {
+      "bytes": 2842143,
+      "mode": 384,
+      "sha256": "5b73642d9c08b9c9289aca8d2eb560bb36008e84e6b3551e193fc852e5ccbd84",
+      "version": "66306:43856489:2842143:1798604760061448248:1798604760064827707"
+    },
+    "original/results/private/CURRENT.original_ndu.pt": {
+      "bytes": 2842143,
+      "mode": 384,
+      "sha256": "712e4f2632e4a0efa78ad1b3cf5f2d199baaaff5ddf7a43e20872db5f48701ed",
+      "version": "66306:43856504:2842143:1798604765674609970:1798604765683794583"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/model_data.py": {
+      "bytes": 9525,
+      "mode": 384,
+      "sha256": "3f3ab30e8e742d250adef25088c5c2fedd372f9dbbedd885fed424fab4d30dcd",
+      "version": "66306:43463529:9525:1798604753345888903:1798604753345888903"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/prepare_train_batch4.py": {
+      "bytes": 10526,
+      "mode": 384,
+      "sha256": "5732dca24f57058982d5115efeb585e7d06a48d975dca5f7665c5b0adc07684d",
+      "version": "66306:43463530:10526:1798604753346877792:1798604753346877792"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/METHOD_AND_PROOFS_V1_ZH.md": {
+      "bytes": 5647,
+      "mode": 384,
+      "sha256": "263f83bc1d54da9949507239b1e090514371d07b498a4e83f54d523e8c6024f7",
+      "version": "66306:43463532:5647:1798604753348019326:1798604753348019326"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/PRE_RUN_PROTOCOL_V1_ZH.md": {
+      "bytes": 6411,
+      "mode": 384,
+      "sha256": "67c4f534fbf93d3b96123938cb317f88508ee6b14453224e74d7e873e17f0379",
+      "version": "66306:43463533:6411:1798604753349126546:1798604753349126546"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/context_stream.py": {
+      "bytes": 12478,
+      "mode": 384,
+      "sha256": "6de4820634392621a6a8192baaa65345174ee99865b89622f62bfbd8411021f1",
+      "version": "66306:43463534:12478:1798604753350223897:1798604753350223897"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/qualify_training.py": {
+      "bytes": 2813,
+      "mode": 384,
+      "sha256": "ffe852b8fec6b93490956e756c61470c27b18ee591f51c51f6a3f41a77959cd2",
+      "version": "66306:43463535:2813:1798604753351181257:1798604753351181257"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/finite_law_cotangents64.py": {
+      "bytes": 8635,
+      "mode": 384,
+      "sha256": "ef926648041d4103c2ec5f47b843d79b8424c03a878c1151150c98c59ff784bc",
+      "version": "66306:43856422:8635:1798604753352961595:1798604753352961595"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/qualified_implicit_ndu64.py": {
+      "bytes": 6398,
+      "mode": 384,
+      "sha256": "74919dc251b441193f877a6b427ad8e4fbe705b445126327033c7d9b87f52535",
+      "version": "66306:43856423:6398:1798604753353925136:1798604753353925136"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_loader_fix_v1/training_experiment.py": {
+      "bytes": 5017,
+      "mode": 384,
+      "sha256": "f9273071a83c9dffae4040fbd5895d91aa5d1fc48a272e190fa0a974a4264452",
+      "version": "66306:43856425:5017:1798604753354952687:1798604753354952687"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_loader_fix_v1/training_models.py": {
+      "bytes": 8598,
+      "mode": 384,
+      "sha256": "497a844edc22298ad364ec92aca6e08fc4de99cc4ebb2c0577b9c198c67224d5",
+      "version": "66306:43856426:8598:1798604753355772941:1798604753355772941"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_loader_fix_v1/training_runner.py": {
+      "bytes": 4869,
+      "mode": 384,
+      "sha256": "a06a7b8d9be0f42ce10cb888b4bbe5cf7b9a0fbe48ebdd53f78fb90becf5fa4d",
+      "version": "66306:43856427:4869:1798604753356813636:1798604753356813636"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_step_scale_v1/METHOD_AND_PROOFS_V1_ZH.md": {
+      "bytes": 5370,
+      "mode": 384,
+      "sha256": "899d561bb4d0509cdf65915a4ae972622fbdee6f50bea2dc5dfcbc09285b2e99",
+      "version": "66306:43856429:5370:1798604753358011235:1798604753358011235"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_baselines.py": {
+      "bytes": 2103,
+      "mode": 384,
+      "sha256": "b9ff6832aaab6ef677e87b95771ba72f295b571d1348559d27b5a4a6b8f305d4",
+      "version": "66306:43463536:2103:1798604753359008199:1798604753359008199"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_cotangents.py": {
+      "bytes": 8679,
+      "mode": 384,
+      "sha256": "5b34805ecb0f59b5dff313c3ac183d7a8d51b65c53b425848ad47bef8f18b205",
+      "version": "66306:43463537:8679:1798604753362110989:1798604753362110989"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_data.py": {
+      "bytes": 7533,
+      "mode": 384,
+      "sha256": "d4067bb522a4633dd9835bb40ab6fbc6b56c4690670161dff5cccee470c7ef9a",
+      "version": "66306:43463538:7533:1798604753363339776:1798604753363339776"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_environment.py": {
+      "bytes": 4243,
+      "mode": 384,
+      "sha256": "ddf11f1441c5a445489db484de04c500d3a71a1470fdca8c4348f5c2ecfb1cf5",
+      "version": "66306:43463539:4243:1798604753364376043:1798604753364376043"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_evaluate.py": {
+      "bytes": 1610,
+      "mode": 384,
+      "sha256": "e2c1feac722528e32d3f80099380e86dd8adb765b614714ec88fcb0da1e20670",
+      "version": "66306:43463540:1610:1798604753365413583:1798604753365413583"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_evidence.py": {
+      "bytes": 6100,
+      "mode": 384,
+      "sha256": "b339c235833317d7422f864c22a959183aff6b8af7f549c98a2612c66e064431",
+      "version": "66306:43463541:6100:1798604753366590573:1798604753366590573"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_experiment.py": {
+      "bytes": 5150,
+      "mode": 384,
+      "sha256": "4a5a277a5c4566fd8d657d5a89639c6b173b8c7188d9266b8e99e169f1aed9aa",
+      "version": "66306:43463542:5150:1798604753368976684:1798604753368976684"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_implicit_ndu.py": {
+      "bytes": 6473,
+      "mode": 384,
+      "sha256": "b74950b89cdd5c33861a2c9a80058d53cc1acd85b141270022c54376c145aa7f",
+      "version": "66306:43463543:6473:1798604753369855958:1798604753369855958"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_law.py": {
+      "bytes": 5339,
+      "mode": 384,
+      "sha256": "ee7afe662a652da78a572a2f752867a5b3e1c7cf82e86c9a978aa596baefe45f",
+      "version": "66306:43463544:5339:1798604753370958008:1798604753370958008"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_meter.py": {
+      "bytes": 8286,
+      "mode": 384,
+      "sha256": "edaae1871fd692e7b7a21b5937aefefd780271e4bb21a84040ee9f64f1e09557",
+      "version": "66306:43463545:8286:1798604753372140007:1798604753372140007"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_models.py": {
+      "bytes": 8586,
+      "mode": 384,
+      "sha256": "815c5c6cbb34422069b2c81c035b26d57b80ba40ae96cebd6a987dac181b85a8",
+      "version": "66306:43463546:8586:1798604753373245694:1798604753373245694"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_passes.py": {
+      "bytes": 5611,
+      "mode": 384,
+      "sha256": "230a6336dbb26fe6f57ab97108d7c2b5c53cc77ea8815de5ec22b6374b6738de",
+      "version": "66306:43463547:5611:1798604753373867323:1798604753373867323"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_run_helpers.py": {
+      "bytes": 1439,
+      "mode": 384,
+      "sha256": "5d07f79ca368fabcb3cc22af37f856b9c554d7c649f8979fa3869e97a2c3f2c9",
+      "version": "66306:43463548:1439:1798604753375334810:1798604753375334810"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_runner.py": {
+      "bytes": 4885,
+      "mode": 384,
+      "sha256": "786bc48e7acc0e5ba1a27b46ef0cdf97e64e91c772f744ba5e7906566cd2bed9",
+      "version": "66306:43463549:4885:1798604753376499036:1798604753376499036"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_update_utils.py": {
+      "bytes": 2291,
+      "mode": 384,
+      "sha256": "6a6a1a18c8fbe246cb3476a0c58893ac1442d8b0b241a51fc8711be4afa0549d",
+      "version": "66306:43463550:2291:1798604753377695162:1798604753377695162"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_updates.py": {
+      "bytes": 5697,
+      "mode": 384,
+      "sha256": "53c6f7942178a554103696344d5dbc7429bab5ecbb4c16967196c3ee3b02b647",
+      "version": "66306:43463551:5697:1798604753378802913:1798604753378802913"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/image_models.py": {
+      "bytes": 5773,
+      "mode": 384,
+      "sha256": "69cf56194a6272859d07ff8c460075314b20516fe29ccf5694d9f36bfb9b73fa",
+      "version": "66306:43856431:5773:1798604753379951520:1798604753379951520"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/speech_models.py": {
+      "bytes": 4981,
+      "mode": 384,
+      "sha256": "704a024374942aacacaeaa26940291b6e363a587f12d8748d9052ae25317a344",
+      "version": "66306:43856433:4981:1798604753381044824:1798604753381044824"
+    },
+    "original/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py": {
+      "bytes": 2994,
+      "mode": 384,
+      "sha256": "a2f3f7593ef6db19eb5e5da38350c163e1d6111eb28fdd8ff3ddebe044b5d699",
+      "version": "66306:43463552:2994:1798604753382100247:1798604753382100247"
+    },
+    "original/science_repo/tools/hcsn/direct_stem_20261227/upstream/config.py": {
+      "bytes": 4854,
+      "mode": 384,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "version": "66306:43856438:4854:1798604753382867270:1798604753382867270"
+    },
+    "original/science_repo/tools/hcsn/direct_stem_20261227/upstream/model.py": {
+      "bytes": 13012,
+      "mode": 384,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+      "version": "66306:43856439:13012:1798604753384577218:1798604753384577218"
+    },
+    "stage_A_capture/context_mean/binary": {
+      "bytes": 2655360,
+      "mode": 384,
+      "sha256": "bc621687801b7ba3e129368772bd272eb329885000da0806275781fd48d6b808",
+      "version": "66306:51067062:2655360:1798622959886543695:1798622959886543695"
+    },
+    "stage_A_capture/context_mean/manifest": {
+      "bytes": 2932,
+      "mode": 384,
+      "sha256": "99ca082e1f1eb12d0ccb88ed0b7aee55b5af1d37f28dba4ed5f01c641b2dfcdb",
+      "version": "66306:51067063:2932:1798622959902649387:1798622959902649387"
+    },
+    "stage_A_capture/context_ndu/binary": {
+      "bytes": 2655360,
+      "mode": 384,
+      "sha256": "f8d87244324c505e73ffd816fcad09a08808291e463d2ae8b36720804389842c",
+      "version": "66306:51067064:2655360:1798622960627356710:1798622960627356710"
+    },
+    "stage_A_capture/context_ndu/manifest": {
+      "bytes": 2929,
+      "mode": 384,
+      "sha256": "312eccf6c3c896ed71f5c2de32382f1a802052dc8a7fd2c37b1acced5c066e27",
+      "version": "66306:51067065:2929:1798622960652037519:1798622960652037519"
+    },
+    "stage_A_capture/original_mean/binary": {
+      "bytes": 2655360,
+      "mode": 384,
+      "sha256": "c473e766e8c3daea547d5df7b3c5bc443c3dbf7cbe303ed59e8544c37278c350",
+      "version": "66306:51067058:2655360:1798622958668963052:1798622958668963052"
+    },
+    "stage_A_capture/original_mean/manifest": {
+      "bytes": 2935,
+      "mode": 384,
+      "sha256": "ec43ba549f5146bad7ee85c88dbfc96d11222765da6a8207c1585829b72f023d",
+      "version": "66306:51067059:2935:1798622958685005123:1798622958685005123"
+    },
+    "stage_A_capture/original_ndu/binary": {
+      "bytes": 2655360,
+      "mode": 384,
+      "sha256": "3f3d4af31fb4edd431b84bc94d9c3d22f743983cb1698d3803432bb5c5749032",
+      "version": "66306:51067060:2655360:1798622959007230548:1798622959007230548"
+    },
+    "stage_A_capture/original_ndu/manifest": {
+      "bytes": 2932,
+      "mode": 384,
+      "sha256": "e67bc418abb792dd2bbec32069643e419a1ccd3e4c63b58852ca5dec0db6cc42",
+      "version": "66306:51067061:2932:1798622959042609411:1798622959042609411"
+    },
+    "stage_A_inputs": {
+      "bytes": 66380,
+      "mode": 432,
+      "sha256": "cc359f17811a38507982ac0855e28ac50414eae3479035c84e84ce5fc35d2d60",
+      "version": "66306:51067052:66380:1798622909765979801:1798622909807280347"
+    },
+    "stage_A_protocol": {
+      "bytes": 6629,
+      "mode": 432,
+      "sha256": "c6055b79fff56cf5afbe214bb8620dff2baab5e1a91ae09197cd04445119dd1e",
+      "version": "66306:51067054:6629:1798622918070607911:1798622918071225739"
+    },
+    "stage_A_result": {
+      "bytes": 121833,
+      "mode": 384,
+      "sha256": "a495b127486447294b396d9652980a505ec16accf114ad92c727a58a9cd69eeb",
+      "version": "66306:51067066:121833:1798622960755588164:1798622960755588164"
+    },
+    "stage_A_source/capture_io.py": {
+      "bytes": 6766,
+      "mode": 432,
+      "sha256": "2988956384ade9ab15f6712fa928c385625dbe0cec040693b790be6c4167d66e",
+      "version": "66306:51067048:6766:1798622899657809756:1798622899657809756"
+    },
+    "stage_A_source/capture_math.py": {
+      "bytes": 2510,
+      "mode": 432,
+      "sha256": "93683a57bc368eb189272a68cb2c46c5b42fdaeefdb0b3011f9c83e76fd3f609",
+      "version": "66306:51067049:2510:1798622903279323766:1798622903280323759"
+    },
+    "stage_A_source/capture_models.py": {
+      "bytes": 13469,
+      "mode": 432,
+      "sha256": "eb7da0cf9ed887927d9f54740b6517c676c2bbb3093146de93462d1a373941c5",
+      "version": "66306:51067051:13469:1798622906553233999:1798622906555301945"
+    },
+    "stage_A_source/capture_sources.py": {
+      "bytes": 2278,
+      "mode": 432,
+      "sha256": "7d39fff457fbac8d231b2f6d50b740fa9fc3a2e1c4cc25c7e8c7b6043e37c1b9",
+      "version": "66306:51067050:2278:1798622904916942618:1798622904918312841"
+    },
+    "stage_A_source/capture_train.py": {
+      "bytes": 15083,
+      "mode": 432,
+      "sha256": "b3efa9468e58100a24b46fd599576a1f21a1ee80270500591c1ea54db3520996",
+      "version": "66306:51067047:15083:1798622888085166801:1798622888085166801"
+    }
+  },
+  "matrix_completed": true,
+  "native_numeric_solver_claimed": false,
+  "original_checkpoint_files_written": 0,
+  "original_parameter_writes": 0,
+  "private_output_bytes": 52854067,
+  "production_eligible": false,
+  "protocol_sha256": "e09f7fe730132890668dff3da400bf1af82ef49e15c6ba2e99fd89ad0e92b5d4",
+  "public_progress_records": 4,
+  "qualification": {
+    "bytes": 3241,
+    "sha256": "0a97f904cd7d2381435168596a5ccdb4ac3033f818057cd54245a4ca808185e9"
+  },
+  "runtime": {
+    "interop_threads": 1,
+    "python": "3.12.3",
+    "threads": 1,
+    "torch": "2.9.1+cpu"
+  },
+  "schema": "hepta.head-refit.solve-result.v1",
+  "source_commit": "82655405824dbd8bd56d55fd86ae0d11ae35d849",
+  "stage_C_result": {
+    "bytes": 201173,
+    "sha256": "99228ee260d9053a4627190ff0458946155fe0b302feec7f9469aa8d5fd817bf"
+  },
+  "status": "COMPLETED_ALL_TRAIN_ONLY_HEAD_CANDIDATES_FROZEN",
+  "validation_test_or_external_used_for_selection": false,
+  "wall_seconds": 14.066706079000141
+}

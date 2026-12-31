@@ -1,0 +1,71 @@
+{
+  "_public_projection": {
+    "changed_fields": "Absolute private path strings replaced by locator tokens. Original source/file SHA and numeric scientific values retained.",
+    "executable_as_original_contract": false,
+    "not_original_execution_bytes": true,
+    "original": {
+      "bytes": 3241,
+      "sha256": "a6e15ef66bd0077862bf8465da53673f29c97f7a6c4e205aa398794dd49e26f2"
+    },
+    "original_document_role": "external_preparation/EXPOSURE_AUDIT.public.json",
+    "original_frozen_protocol_or_result_not_modified": true,
+    "original_schema_retained_for_content_interpretation": true
+  },
+  "candidate_audio_decodes": 0,
+  "candidate_audio_downloads": 0,
+  "candidate_model_evaluations": 0,
+  "completed_queries": [
+    {
+      "bytes": 1287,
+      "elapsed_seconds": 112.10026844700042,
+      "file": "WORKSPACE_EXPOSURE_QUERY.private.json",
+      "matches": 3,
+      "scope": "all private-locator:47bb37d02ce581d83c97[scratch] under default ripgrep ignore rules; listed textual extensions; no audio/model decode",
+      "sha256": "a008209beae85070e2525887344d22530374b31c53d46e58802b61fd1c17d903"
+    },
+    {
+      "bytes": 1705,
+      "elapsed_seconds": 154.8192252259978,
+      "file": "WORKSPACE_HIDDEN_EXPOSURE_QUERY.private.json",
+      "matches": 4,
+      "scope": "all private-locator:47bb37d02ce581d83c97[scratch] textual metadata/source; hidden and ignored included, explicit package/build/git exclusions; no archive/blob/audio scan",
+      "sha256": "32605e44257c65b33f54b0f2739de90d5efc850a8d7a9ef50eaa5229ffa46f10"
+    }
+  ],
+  "further_gate": "After pinned source acquisition and fixed preprocessing, match all candidate recording IDs and raw/full/prefix identities against the same accessible scope and the full 3000-row FSDD exposure audit; exclude known and unresolved matches before fixed ranking",
+  "github_source_query": {
+    "limitation": "Default-branch search index, not a complete historical archive proof",
+    "query": "librispeech",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "returned_results": 0
+  },
+  "global_historical_nonexposure_proven": false,
+  "historical_nonproposal_hits": [
+    {
+      "blob": "acc0936ed325f9af902243526c1db5b0a3efd958",
+      "bytes": 21528,
+      "classification": "External repository tree metadata only; not a recording ID, input hash, model evaluation or dataset download receipt",
+      "file": "private-locator:c264747e6d3ed2f42752[omni_git_tree.json]",
+      "matching_entry": "scripts/deepspeed/evaluate_librispeech.sh",
+      "sha256": "04a9ebc36d4cb569887e340e9e0046a52b7d12483abc393d15d3f90124dc5145",
+      "source_repository": "MiG-NJU/Omni-Diffusion",
+      "supporting_local_identity_manifest": {
+        "bytes": 1709,
+        "declared_scope": "Fetched fixed-source bytes and AST only; no imported model or inference",
+        "file": "private-locator:a9714086e8e68cb042fb[LOCAL_SOURCE_IDENTITIES.json]",
+        "sha256": "d079eec56b4f5ba3023b7035e447b15b63dd928635d122c9f4a889c98b622e5f"
+      }
+    }
+  ],
+  "known_matching_actual_audio_exposure_in_scanned_evidence": 0,
+  "other_hits": "This task own source proposal/query records, created before any candidate acquisition; not prior scientific exposure",
+  "permitted_default_label": "Cross-corpus frozen confirmation; current-checkpoint-lineage unseen only after exact identity checks; no globally pristine independent holdout claim",
+  "schema": "hepta.speech-stage-e.exposure-audit.v1",
+  "state": "SOURCE_NAME_AUDIT_COMPLETE_WITH_EXPLICIT_SCOPE_BOUNDARY",
+  "uncovered_scope": [
+    "unavailable remote/cloud manifests",
+    "unindexed archives and binary payloads without textual identities",
+    "deleted or unretained historical inputs",
+    "third-party dependency and build directories explicitly excluded from the source/metadata query"
+  ]
+}

@@ -1,0 +1,1552 @@
+{
+  "_public_projection": {
+    "changed_fields": "Absolute private path strings replaced by locator tokens. Original source/file SHA and numeric scientific values retained.",
+    "executable_as_original_contract": false,
+    "not_original_execution_bytes": true,
+    "original": {
+      "bytes": 27021,
+      "sha256": "8bf0a05067f2fe320e3e5bf5b84a3c8c3bee15c05c3e3e8d5e1c87a296f6f895"
+    },
+    "original_document_role": "CANDIDATES.original.json",
+    "original_frozen_protocol_or_result_not_modified": true,
+    "original_schema_retained_for_content_interpretation": true
+  },
+  "arms": [
+    {
+      "arm": "original_mean",
+      "capture": {
+        "bytes": 2655360,
+        "file": "CAPTURE.original_mean.bin",
+        "path": "private-locator:a5da87cfbbce85b01b82[CAPTURE.original_mean.bin]",
+        "sha256": "c473e766e8c3daea547d5df7b3c5bc443c3dbf7cbe303ed59e8544c37278c350",
+        "version": "66306:51067058:2655360:1798622958668963052:1798622958668963052"
+      },
+      "checkpoint": {
+        "bytes": 2842143,
+        "mode": 384,
+        "path_label": "results/private/CURRENT.original_mean.pt",
+        "sha256": "5b73642d9c08b9c9289aca8d2eb560bb36008e84e6b3551e193fc852e5ccbd84",
+        "version": "66306:43856489:2842143:1798604760061448248:1798604760064827707"
+      },
+      "methods": [
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+          "host_generated": true,
+          "method": "zero",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_mean.zero.f64le",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "001f815898f0e68455175e68f4998ba23dc7a794f76b379bf114fff3dd4d9753",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+          "host_generated": true,
+          "method": "constant",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_mean.constant.f64le",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "42679f1beb5080a45911a412df6fe188882fb93621e27f1230bb3dd007574330",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+          "host_generated": true,
+          "method": "direct",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_mean.direct.f64le",
+            "sha256": "d65bd6a1d316f502580f2926c5b876f32330fcaa5b81647258788baf30ce6501"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "7ee09e2f2c427633588a3ad0aba6612d87fa6a838baaffb1f3b86f06f899045e",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "fedfc7aa7dcc5d0335c808fc9daf0c8f5dc4fadfeb93cce33a25f1385af71a63",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "0433ce1fb0591fd64725683c06508ae4568fac75df51d1f79280873bfec0bfce",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+          "host_generated": true,
+          "method": "GD128",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_mean.GD128.f64le",
+            "sha256": "7f8977f9751b7615db77ce4db16e86efed4650c0f2b12b76b445e843610d482a"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "cdd141d9d298e3152fd5dae45546a4a13ff6d8fcc387c4ee9e519f00176d41e5",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "7f0a1775f513bb3f557a56114fe9655ab7ea8493c1d44354233e6f637472b491",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "3c0b7351628d7be61bc43921c5530f43e7bc4c68d2136b0cec4178d45089909c",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+          "host_generated": true,
+          "method": "GD512",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_mean.GD512.f64le",
+            "sha256": "5698bbcc0a666d5c366e5c8d07ecd53525eddc90a7379a38131ddd434785c7d8"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "7f4019ccce05f23d3c6aa89c2210c308620b68ae649d8dbc940ec18b847a0260",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "56ac1b8da5811027eb413eefc3aa9f90f3aca39190b00851961fa38514b5657c",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "a11e749711e4ddc4fb3239db004081d07267c140dbcee4c89978cb9be51bac3a",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+          "host_generated": true,
+          "method": "permuted",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_mean.permuted.f64le",
+            "sha256": "7d69e859db93a806af79b6274526bc67634b5584a5b6dc1f8424499ac2272a72"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "84790bf5fa2b751ff78b9ba83db3d9ea37b07d7e9b4e2f519424cae1e13ec7e0",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "96306de153bee435fbbe7990414fa80593b4aab4f5986f55fcbc7b058e6d0258",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        }
+      ],
+      "original_generation": "be33b56a2da33f46074dabe8e7304459e82dabd99d035f0774dda231ef954e02",
+      "selected_gamma": {
+        "denominator": "16",
+        "numerator": "1"
+      }
+    },
+    {
+      "arm": "original_ndu",
+      "capture": {
+        "bytes": 2655360,
+        "file": "CAPTURE.original_ndu.bin",
+        "path": "private-locator:9ef3461be53efc38c39b[CAPTURE.original_ndu.bin]",
+        "sha256": "3f3d4af31fb4edd431b84bc94d9c3d22f743983cb1698d3803432bb5c5749032",
+        "version": "66306:51067060:2655360:1798622959007230548:1798622959007230548"
+      },
+      "checkpoint": {
+        "bytes": 2842143,
+        "mode": 384,
+        "path_label": "results/private/CURRENT.original_ndu.pt",
+        "sha256": "712e4f2632e4a0efa78ad1b3cf5f2d199baaaff5ddf7a43e20872db5f48701ed",
+        "version": "66306:43856504:2842143:1798604765674609970:1798604765683794583"
+      },
+      "methods": [
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+          "host_generated": true,
+          "method": "zero",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_ndu.zero.f64le",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "001f815898f0e68455175e68f4998ba23dc7a794f76b379bf114fff3dd4d9753",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+          "host_generated": true,
+          "method": "constant",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_ndu.constant.f64le",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "e56751c5d542f3980454a635463b4e58b14a72b7093fc7669829a8e23337c491",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+          "host_generated": true,
+          "method": "direct",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_ndu.direct.f64le",
+            "sha256": "a5108b2fdc0731ac15d2cce0cba92480bf57ebfba99268a5b9cea8742c089e5c"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5ca8b4189d7ae05cb8e8a3a52faabc65b14b126a8f4b80826bc62e163ca56e89",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "db452868c04a891c9bc1e65d11e2b88139c1ed6089dea99db54263143ea9d39f",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "f17b69e89b147bb2d0f89312d7738d85ee51f334d82e9c3f5183b3431b5af82f",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+          "host_generated": true,
+          "method": "GD128",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_ndu.GD128.f64le",
+            "sha256": "adccd47ccb348b7e361b67c290435cd702e2d9b550b7eb39bc5445f51f3bb4d4"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "c90112ed274e43e574948996b81527a7e110e72b40123bc914c1a27b43bc51e4",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "beffaa74c0f39a016e59f02007da63efd0ba2717ab73a1636ba1e6b669c63270",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "76fe4c3e854c28fab3d6017a05bc7aec69718150f943df5c0b942be37b0e2049",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+          "host_generated": true,
+          "method": "GD512",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_ndu.GD512.f64le",
+            "sha256": "22aab2bc707ac5e670d1f4437c2b009ea8bceb64cf3e7759e616612238c4afca"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "f16b65547366450a3443629f37800781f1d08e8f0b723923579df61cd880590a",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "43ef418f806fc5e36deba41ad2cad96983b36f3ebc1b3537f999be4f6cf1c788",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "d0bfc17f66ac031e02cb5c2c11772ffb3ec6351e5bdbf861cd3e10bae64825aa",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+          "host_generated": true,
+          "method": "permuted",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "original_ndu.permuted.f64le",
+            "sha256": "7898e7de2947f65e7b997c2371f1a3445c4b94405603101ebd0015b8b5fe31f0"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "8caa2966e9d6c59cbc92737c4cb719ac234e2b058a50d399d776f51e0255aa98",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "13c36cf656173f032633abf6de4d512c87cd60fb26bcc6a39666047a1997a721",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        }
+      ],
+      "original_generation": "a3e1fdbfd7f1e237f2f8f4ef669ac5c727904311a5b8ca42bc3442215cfe0707",
+      "selected_gamma": {
+        "denominator": "16",
+        "numerator": "1"
+      }
+    },
+    {
+      "arm": "context_mean",
+      "capture": {
+        "bytes": 2655360,
+        "file": "CAPTURE.context_mean.bin",
+        "path": "private-locator:54658de2959648ed19d6[CAPTURE.context_mean.bin]",
+        "sha256": "bc621687801b7ba3e129368772bd272eb329885000da0806275781fd48d6b808",
+        "version": "66306:51067062:2655360:1798622959886543695:1798622959886543695"
+      },
+      "checkpoint": {
+        "bytes": 3597523,
+        "mode": 384,
+        "path_label": "results/private/CURRENT.context_mean.pt",
+        "sha256": "c676dee7b50ad1025ada8d3ed3a054dca6f07f15acbf5dae35fe08c6dad4dc4a",
+        "version": "66306:43856515:3597523:1798604798412910148:1798604798418604170"
+      },
+      "methods": [
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+          "host_generated": true,
+          "method": "zero",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_mean.zero.f64le",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "001f815898f0e68455175e68f4998ba23dc7a794f76b379bf114fff3dd4d9753",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+          "host_generated": true,
+          "method": "constant",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_mean.constant.f64le",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "2017bb8b4a90f676ba0294229e62b96b352ed8db2f75b326f3553cd4c604185b",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+          "host_generated": true,
+          "method": "direct",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_mean.direct.f64le",
+            "sha256": "8d7718fbde445c2752ab574378f07f1fcf336f3b607b9871bcad62c104cfd570"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "c4f8f5c5e15a83a06839ec9a74c0f809101368b79b756f9c320834953276798f",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "7604c120fb94c1c2c93f0d5b091ff77f75d1a660444be718c80b283b141afe93",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "2e86746e359dea8c26bf17b5871e88a4d572dbf1cd472912948ddf38c0b13357",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+          "host_generated": true,
+          "method": "GD128",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_mean.GD128.f64le",
+            "sha256": "845f1b709c1c32a5a81d4230335f156074a223ad3f4c127b5a8bb9293c175aee"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "30c243647eb711cfaaad6ba3e405b26faa9c8a8ca551b81c848982ae5fe565a5",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "04a67f54e06d8672fb2b5d3cebf52c745eb643bec0178940ca87ace229e53b66",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "2593ccb0ac3aa772f98afbcbc19c983abe3e8cf7f4b0d007d9dd7641526177e6",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+          "host_generated": true,
+          "method": "GD512",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_mean.GD512.f64le",
+            "sha256": "f23e7a9e61c4bd1ec994361b4b3d83eb926a029e96bedc2d9208183ee0b33c3b"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "be4bc3a763efb99d8847bfc4459d3cd18036802ca87c5ff52c8ccb67685064cd",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "019237da206bba1a6ddca1f2553016c2bd9b20b061c8c66e592eca7713586002",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "c0bfa307170bf4e39663a41167e908960f27035b7226244eb53faa156701667f",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+          "host_generated": true,
+          "method": "permuted",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_mean.permuted.f64le",
+            "sha256": "50fd14a6a9ca3ec74300b0f15eed5a2a4cba0ef62adee5e637a2db9f83dc4e15"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "da0e6a53b1b630a83ca17684cc7fcd2c020606ca5bc67cf858d57a597a175bb9",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "8bd0f55bbcc4a229f3f923a9fc8e82a38c1309f9c2f30ebdac76fe9ad45268b1",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        }
+      ],
+      "original_generation": "2ca61cd9c8c4e10411eb1febbdbe6dbf281c9cda64d1438fb43f23de7bd24679",
+      "selected_gamma": {
+        "denominator": "16",
+        "numerator": "1"
+      }
+    },
+    {
+      "arm": "context_ndu",
+      "capture": {
+        "bytes": 2655360,
+        "file": "CAPTURE.context_ndu.bin",
+        "path": "private-locator:8615e5144886f27e5694[CAPTURE.context_ndu.bin]",
+        "sha256": "f8d87244324c505e73ffd816fcad09a08808291e463d2ae8b36720804389842c",
+        "version": "66306:51067064:2655360:1798622960627356710:1798622960627356710"
+      },
+      "checkpoint": {
+        "bytes": 3597523,
+        "mode": 384,
+        "path_label": "results/private/CURRENT.context_ndu.pt",
+        "sha256": "3666b2c57055a86299e3e81bcf945e1f458b2f5588e81109cde4af8176851494",
+        "version": "66306:43856527:3597523:1798604840239856599:1798604840244366907"
+      },
+      "methods": [
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+          "host_generated": true,
+          "method": "zero",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_ndu.zero.f64le",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "13410260ad49b485084983970a9eba2d2fbe2056e45f287590167cdfe00a35de",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "001f815898f0e68455175e68f4998ba23dc7a794f76b379bf114fff3dd4d9753",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+          "host_generated": true,
+          "method": "constant",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_ndu.constant.f64le",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "3e1b60838e3fb06cebed86b04ffa11206abbf0124f08ce8fdb925b6faea079b7",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "bc8224750bc6ba56f08f8b07c4ad8c1c92d06d4cd373e3c73a254e24992401da",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+          "host_generated": true,
+          "method": "direct",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_ndu.direct.f64le",
+            "sha256": "624da359cb69ee1c00eff5e5a3a789690bcb7145e7077b97883c4ee38d278310"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "19a4bac2eaca11c7947ded7ecae256e8fd9d2b62a7931cf2e1599d420262f339",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "55c50adbac606e10e488a2fba9b1ab0b4cdd34fbd5b0ba71ff1f994e22d6d7a8",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "a524505cd7222176b6b420ba166ab8a43289baa20f52180efc5b86b635bc071e",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+          "host_generated": true,
+          "method": "GD128",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_ndu.GD128.f64le",
+            "sha256": "ecddc183d7c26953407bc261065df00149dcd3f403f60e27f26377052f5aafb0"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "10c0272d6707126f7cf413d2a08bc7df70af3dfc0560625b1bf300bff7ff2ae2",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "3d8a33c77d2daebada2a15d7458f74965f80b026b0a084782e577f176b49952f",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "61568d3ff17212b1dcf7deeb52c7aeb3bd33bb5615c6d3835092217acf4c1ccd",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+          "host_generated": true,
+          "method": "GD512",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_ndu.GD512.f64le",
+            "sha256": "9e3af7f4fdbe79c03948f4c36895c1436a545f77f0c46a1e9503d63220409232"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "be3d69d5a2ca1bf20f05935e2771268726a4853f6ad4244b30c619c07be52b15",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "3c2a31fd63e5afd8827305f5dccd0d8d23c5478d44e93d8d7eab8d5a7532a5f6",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        },
+        {
+          "bias": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "83acfe9dea29608bb09c1a352ce41d13cb568696dabd23f37eebe38e0e8254cf",
+            "shape": [
+              4096
+            ]
+          },
+          "generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+          "host_generated": true,
+          "method": "permuted",
+          "native_generation_claimed": false,
+          "private_weights": {
+            "bytes": 2129920,
+            "file": "context_ndu.permuted.f64le",
+            "sha256": "51901b98e8708051637c2d28ba96d9065e67986bee95c030d5bef0924bfed081"
+          },
+          "tensor_layout": [
+            {
+              "bytes": 2097152,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.weight",
+              "offset": 0,
+              "shape": [
+                4096,
+                64
+              ]
+            },
+            {
+              "bytes": 32768,
+              "dtype": "f64le",
+              "name": "speech.decoder.2.bias",
+              "offset": 2097152,
+              "shape": [
+                4096
+              ]
+            }
+          ],
+          "theta": {
+            "bytes": 2129920,
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "30834243f1b3093836a8c97a9a7b5995f48884dda4726fdf0db27843c13a3195",
+            "shape": [
+              65,
+              4096
+            ]
+          },
+          "weight": {
+            "device": "cpu",
+            "dtype": "torch.float64",
+            "sha256": "8483a2e1c3bae6fb7dac95ee8fa2786cfd22a99cdca1330077efbb68994a4e47",
+            "shape": [
+              4096,
+              64
+            ]
+          }
+        }
+      ],
+      "original_generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+      "selected_gamma": {
+        "denominator": "16",
+        "numerator": "1"
+      }
+    }
+  ],
+  "frozen_before_any_new_train_validation_test_lineage_external_full_Predictor_evaluation": true,
+  "host_generated": true,
+  "native_numeric_solver_claimed": false,
+  "original_checkpoint_files_written": 0,
+  "qualification": {
+    "bytes": 3241,
+    "sha256": "0a97f904cd7d2381435168596a5ccdb4ac3033f818057cd54245a4ca808185e9"
+  },
+  "schema": "hepta.head-refit.candidates.v1",
+  "selection_uses_only_existing_TRAIN_cache": true,
+  "solve_protocol_sha256": "e09f7fe730132890668dff3da400bf1af82ef49e15c6ba2e99fd89ad0e92b5d4",
+  "stage_A_inputs": {
+    "bytes": 66380,
+    "sha256": "cc359f17811a38507982ac0855e28ac50414eae3479035c84e84ce5fc35d2d60"
+  },
+  "stage_B_inputs": {
+    "bytes": 56591,
+    "sha256": "bfa736e540517f35e10125ad4633da23eaad4bf14611c02baf1a2f06b6ae67b4"
+  },
+  "stage_C_result": {
+    "bytes": 201173,
+    "sha256": "99228ee260d9053a4627190ff0458946155fe0b302feec7f9469aa8d5fd817bf"
+  },
+  "status": "FROZEN_ALL_24_COMPLETE_HOST_PARAMETER_PAYLOADS"
+}

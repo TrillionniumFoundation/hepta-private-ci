@@ -1,0 +1,46 @@
+{
+  "adapter_bytes": 9988,
+  "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "attempts": 1,
+  "candidate_record_sha256": "eaf227832f54f52732e3dbc7064db5f9d4e9622f918a7bc5914693d728380585",
+  "candidate_writes": 0,
+  "checkpoint_writes": 0,
+  "checks": [
+    "all six F32 tensor identities",
+    "769 finite exact power-of-two rescales",
+    "769 bit roundtrips",
+    "768 exact rational effective products",
+    "768 separately rounded F32 effective products",
+    "exact tangent metric aggregates"
+  ],
+  "declared_utc": "2026-12-31T00:48:08.228939+00:00",
+  "driver_source_sha256": "44653075aa8b695decc7eb48699ff5589454e3f63ffb4552acd44f88495b8e17",
+  "execution": "BOUNDED_LOCAL_STDLIB_CPU_PARAMETER_AUDIT",
+  "factor_keys": [
+    "model.scorer.3.A",
+    "model.scorer.3.B"
+  ],
+  "factor_shapes": [
+    [
+      1,
+      768
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "factorized_floating_inference_equivalence": "UNPROVED",
+  "gauge_source_sha256": "94196c7fe89df6325cec1b1ea2fbc06981f0bbf4ec8c9ae0d99224fbc1173ec3",
+  "hidden_feature_data_available": false,
+  "model_forwards": 0,
+  "optimizer_state_migrations": 0,
+  "power_of_two_exponent": -3,
+  "production_eligible": false,
+  "quality_evaluation": false,
+  "resource_reason": "9988-byte factor audit; substantial model compute remains gated on original resource discovery",
+  "schema": "hepta.laya.actual-scalar-factor-audit.protocol.v1",
+  "selection_basis": "Historical aggregate norms and source/header inspection; exponent fixed before this audit, no quality search",
+  "source_scale": 1,
+  "training_jobs": 0
+}

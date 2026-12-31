@@ -1,0 +1,223 @@
+{
+  "adapter_sha256_claimed_by_manifest": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "automatic_trading_reported": false,
+  "base_and_adapter_bytes_not_revalidated": true,
+  "base_id_claimed_by_manifest": "24a87544b623b73d2a94e8e7110c7e640e1b1d88f15f234540ef252a4ed29af7",
+  "bounded_audit_cost": {
+    "adapter_bytes_read": 0,
+    "application_file_writes": 0,
+    "base_weight_bytes_read": 0,
+    "broker_calls": 0,
+    "cpu_seconds": 0.018187993000000003,
+    "gradient_updates": 0,
+    "model_forwards": 0,
+    "network_requests": 0,
+    "oms_bytes_read": 0,
+    "wall_seconds": 0.1102359410142526,
+    "workload_service_mutations": 0
+  },
+  "broker_orders_sent_reported_by_controller": 0,
+  "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "candidate_job_id": "c216bbf84a164b52050b719f352e5c5e4f4feab18de2015af1cfd1ed00aab286",
+  "candidate_manifest_bytes": 219353,
+  "candidate_manifest_matches_previous_hash": true,
+  "candidate_manifest_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+  "candidate_matches_registration_id": true,
+  "canonical_agentd_owner_connected_reported": false,
+  "control_status_updated_New_York": "2026-12-30T13:04:24.225000-05:00",
+  "current_blockers_reported_by_controller": [
+    "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+    "HOST_FULL_MEMORY_PSI_PRESSURE",
+    "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+  ],
+  "durable_job": {
+    "exit_code": 0,
+    "host": "pocket4",
+    "id": "1a2c81ff953-49c7-25b80",
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true
+  },
+  "evidence": {
+    "bytes": 14468,
+    "file": "RESULT.original.json",
+    "sha256": "b7233b82d8d4942f1255286ac328f86741b4f5f2270aa8da7663a6815052d81c"
+  },
+  "feed": {
+    "active_segment_basename": "segment-1798652351856723370-b6a31192",
+    "data_health": {
+      "current_segment_counts": {
+        "FAILURE": 304,
+        "QUOTE": 0
+      },
+      "data_state": "CAPTURE_UNAVAILABLE",
+      "last_valid_quote_present": false,
+      "outage_history_assessment": "KNOWN_OPEN_FAILURE_UNRECOVERED",
+      "quote_fresh_now": false
+    },
+    "period_sha256": "61995fcedc2993d7ac33d2ed86c9613068c5a3ecd0d1c377e612639cd5a0958f",
+    "process_state": "RUNNING",
+    "status_at_ms": 1798653868207
+  },
+  "feed_status_updated_New_York": "2026-12-30T13:04:28.207000-05:00",
+  "forward_reason": "NO_CONTINUOUS_OPEN_WINDOW_FITS",
+  "forward_registration_checked_New_York": "2026-11-05T06:52:00.349000-05:00",
+  "future_observations": 0,
+  "job_counts": {
+    "ADMITTED": 0,
+    "COMPLETED": 114,
+    "FAILED": 2,
+    "RUNNING": 0
+  },
+  "job_counts_match_previous": true,
+  "journal_codes": {
+    "heptatrader-execution.service": [
+      "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID"
+    ],
+    "heptatrader-gateway.service": [
+      "TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT"
+    ]
+  },
+  "latest_candidate_state": "NO_FORWARD_TRIAL",
+  "latest_source_quote_New_York": "2026-11-03T23:59:12.990000-05:00",
+  "limits": [
+    "Non-atomic sequential observations; current status fields are not a new model evaluation.",
+    "The candidate manifest matches previous bytes; base and adapter tensors were not reread or rehashed.",
+    "The current feed segment differs over time; no cross-segment count sum or subtraction.",
+    "No fresh complete OMS or E5 terminal-state audit; earlier OMS facts retain their old observation date.",
+    "TCP LISTEN does not establish broker API, market-data, or authoritative order readiness.",
+    "CPU seconds are observer Python process_time; subprocess and transport/runtime overhead are not included."
+  ],
+  "observation_ended_utc": "2026-12-30T18:04:29.351520+00:00",
+  "observation_started_New_York": "2026-12-30T13:04:29.241310-05:00",
+  "observation_started_utc": "2026-12-30T18:04:29.241310+00:00",
+  "previous_feed_observation_New_York": "2026-12-30T10:10:10.148000-05:00",
+  "previous_model_observation_New_York": "2026-12-30T10:08:46.565940-05:00",
+  "proc_entries_scanned": 992,
+  "readiness": {
+    "assessment_kind": "FULL_SOURCE_ASSESSMENT",
+    "at_ms": 1798653855737,
+    "cached_result_may_grant_ready": false,
+    "counts": {
+      "INPUT_UNAVAILABLE": 24
+    },
+    "latest_source_quote_ms": 1793768352990,
+    "reasons": [
+      "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+      "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+      "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+    ],
+    "schema": "heptatrader.quote-readiness-status.v1",
+    "source_revalidation_pending": true,
+    "state": "HOLD_NEW_FUSION_WINDOW",
+    "unusable": 24,
+    "usable": 0
+  },
+  "readiness_previous_assessment_kind": "STALE_HOLD_HEARTBEAT",
+  "readiness_status_updated_New_York": "2026-12-30T13:04:15.737000-05:00",
+  "registration_is_performance_result": false,
+  "registration_receipt_sha256": "a99f5fd676bb3b686d856de926e699dcd5a3b75ea71c692b1f6c97db5bbfcffe",
+  "same_uid_modules": [
+    {
+      "modules": [
+        "historical_training.resident_resource_guard"
+      ],
+      "pid": 3219,
+      "start_ticks": "764"
+    },
+    {
+      "modules": [
+        "laya_cell.resident_feed"
+      ],
+      "pid": 3221,
+      "start_ticks": "764"
+    },
+    {
+      "modules": [
+        "laya_cell.source_readiness"
+      ],
+      "pid": 3224,
+      "start_ticks": "764"
+    },
+    {
+      "modules": [
+        "historical_training.resident_resource_guard"
+      ],
+      "pid": 3287,
+      "start_ticks": "768"
+    },
+    {
+      "modules": [
+        "laya_cell.shadow_source"
+      ],
+      "pid": 2637307,
+      "start_ticks": "31520916"
+    }
+  ],
+  "schema": "hepta.pocket4.bounded-passive-refresh-summary.v1",
+  "seconds_after_previous_model_observation": 10542.67537,
+  "services": [
+    {
+      "ActiveState": "activating",
+      "ExecMainCode": "1",
+      "ExecMainStatus": "6",
+      "Id": "heptatrader-execution.service",
+      "LoadState": "loaded",
+      "MainPID": "0",
+      "NRestarts": "10193",
+      "Result": "exit-code",
+      "SubState": "auto-restart"
+    },
+    {
+      "ActiveState": "active",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "Id": "heptatrader-gateway.service",
+      "LoadState": "loaded",
+      "MainPID": "2722776",
+      "NRestarts": "1291",
+      "Result": "success",
+      "SubState": "running"
+    },
+    {
+      "ActiveState": "active",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "Id": "heptatrader-laya-feed.service",
+      "LoadState": "loaded",
+      "MainPID": "3221",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "running"
+    },
+    {
+      "ActiveState": "active",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "Id": "heptatrader-learning-source-health.service",
+      "LoadState": "loaded",
+      "MainPID": "3224",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "running"
+    }
+  ],
+  "small_file_bytes_read": 315489,
+  "snapshot_atomic": false,
+  "source": {
+    "bytes": 9757,
+    "file": "audit_pocket4_readonly.py",
+    "sha256": "3af83eba1d029e56a622bda2d44c5376c7725a140c136475cf93735e7feec0ac"
+  },
+  "standard_ib_listeners": [
+    {
+      "listen": true,
+      "port": 4002,
+      "protocol": "tcp6"
+    }
+  ],
+  "state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+  "training_cutoff_New_York": "2026-11-04T17:15:00.959000-05:00",
+  "trial_allocated": false
+}

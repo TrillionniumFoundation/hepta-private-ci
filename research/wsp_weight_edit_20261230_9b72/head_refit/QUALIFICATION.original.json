@@ -1,0 +1,57 @@
+{
+  "CPU_seconds": 0.11042761599999995,
+  "checkpoint_loads": 0,
+  "errors": 0,
+  "evidence": {
+    "GD512_vs_direct_well_conditioned_max_abs": 2.220446049250313e-16,
+    "additional_synthetic_autograd_calls": 1,
+    "complete_fixture_fit_counts": {
+      "Cholesky_factorizations": 28,
+      "Gram_formations": 8,
+      "exact_trace_row_square_terms": 30,
+      "full_batch_autograd_steps": 512,
+      "hat_LOO_output_coordinates": 102,
+      "linear_solve_calls": 52,
+      "target_atanh_elements": 70
+    },
+    "direct_vs_exact_rational_max_abs": 1.7763568394002505e-15,
+    "exact_rational_reference_solves": 5,
+    "explicit_deleted_row_solves": 14,
+    "hat_LOO_vs_explicit_deleted_row_score_abs_error": 1.7763568394002505e-15
+  },
+  "failures": 0,
+  "log": "test_complete_fit_counts_custody_and_unsupported_columns (__main__.RidgeTests.test_complete_fit_counts_custody_and_unsupported_columns) ... ok\ntest_direct_solution_against_exact_rational_reference (__main__.RidgeTests.test_direct_solution_against_exact_rational_reference) ... ok\ntest_directed_rounding_and_trace_bound (__main__.RidgeTests.test_directed_rounding_and_trace_bound) ... ok\ntest_fail_closed_no_grid_deletion_and_invalid_input (__main__.RidgeTests.test_fail_closed_no_grid_deletion_and_invalid_input) ... ok\ntest_gradient_and_fixed_512_step_trajectory (__main__.RidgeTests.test_gradient_and_fixed_512_step_trajectory) ... ok\ntest_hat_LOO_matches_explicit_deleted_row_refits (__main__.RidgeTests.test_hat_LOO_matches_explicit_deleted_row_refits) ... ok\ntest_permutation_rebuilds_mask_weighted_trace (__main__.RidgeTests.test_permutation_rebuilds_mask_weighted_trace) ... ok\ntest_tie_boundary_and_nonfinite_grid_failure (__main__.RidgeTests.test_tie_boundary_and_nonfinite_grid_failure) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.120s\n\nOK\n",
+  "original_capture_loads": 0,
+  "peak_rss_bytes": 234160128,
+  "real_model_calls": 0,
+  "runtime": {
+    "interop_threads": 1,
+    "python": "3.12.3",
+    "threads": 1,
+    "torch": "2.9.1+cpu"
+  },
+  "schema": "hepta.head-refit.synthetic-qualification.v1",
+  "source": {
+    "bytes": 17741,
+    "file": "ridge_math.py",
+    "sha256": "cdd399d38795f4b4bccd139ad34c6717f4251b712c4a9d3ad1f7e52d70b7c826"
+  },
+  "status": "PASS",
+  "synthetic_math_counts": {
+    "Cholesky_factorizations": 41,
+    "Gram_formations": 36,
+    "exact_trace_row_square_terms": 135,
+    "full_batch_autograd_steps": 1024,
+    "hat_LOO_output_coordinates": 119,
+    "linear_solve_calls": 68,
+    "target_atanh_elements": 315
+  },
+  "test_source": {
+    "bytes": 11801,
+    "file": "test_ridge_math.py",
+    "sha256": "5dda85535bf84761048046e379774f6edb628c956a45e58791ae360e2da53cb5"
+  },
+  "tests_run": 8,
+  "validation_test_or_external_inputs_read": false,
+  "wall_seconds": 0.1202091219893191
+}

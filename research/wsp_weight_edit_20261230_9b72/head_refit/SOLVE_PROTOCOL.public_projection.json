@@ -1,0 +1,231 @@
+{
+  "GD": {
+    "algorithm": "block-preconditioned full-batch autograd gradient descent",
+    "batch_rows": 64,
+    "early_stop_or_iteration_reselection": false,
+    "failure": "Any nonfinite gradient/iterate or J increase greater than 2^-40*max(1,previous J) aborts phase",
+    "initial_delta": "positive zeros",
+    "momentum": 0,
+    "nonconvergence": "report numeric objective and parameter gap to direct; no claim GD cannot reach it",
+    "same_objective_same_X_D_f_r_f_prior_and_gamma_as_direct": true,
+    "snapshots": [
+      128,
+      512
+    ],
+    "step_per_mask_group": "floor_binary64(1/[2*(ceil_binary64(tau_g)+lambda_g)])",
+    "steps_per_arm": 512
+  },
+  "_public_projection": {
+    "changed_fields": "Absolute private path strings replaced by locator tokens. Original source/file SHA and numeric scientific values retained.",
+    "executable_as_original_contract": false,
+    "not_original_execution_bytes": true,
+    "original": {
+      "bytes": 10031,
+      "sha256": "e09f7fe730132890668dff3da400bf1af82ef49e15c6ba2e99fd89ad0e92b5d4"
+    },
+    "original_document_role": "SOLVE_PROTOCOL.declared.public.json",
+    "original_frozen_protocol_or_result_not_modified": true,
+    "original_schema_retained_for_content_interpretation": true
+  },
+  "arm_order": [
+    "original_mean",
+    "original_ndu",
+    "context_mean",
+    "context_ndu"
+  ],
+  "budgets": {
+    "CURRENT_loads": 4,
+    "FLOP_number_is_not_total_operation_count": true,
+    "Predictor_calls": 0,
+    "backbone_backwards": 0,
+    "candidate_bytes_per_file": 2129920,
+    "candidate_files": 24,
+    "full_batch_autograd_steps": 2048,
+    "hat_LOO_scored_valid_coordinates": 5273352,
+    "major_GD_dense_FLOP_estimate": 139586437120,
+    "max_Gram_formations": 512,
+    "max_constant_atanh_elements": 16384,
+    "max_direct_grid_factorizations": 1536,
+    "max_hat_LOO_tanh_elements": 6291456,
+    "max_linear_solve_calls": 3328,
+    "max_permuted_factorizations": 256,
+    "max_private_bytes_including_diagnostics": 67108864,
+    "max_public_bytes": 4194304,
+    "max_total_factorizations": 1792,
+    "original_capture_loads": 4,
+    "original_parameter_writes": 0,
+    "surrogate_J_forward_calls": 2092,
+    "target_atanh_elements": 2097152,
+    "total_candidate_bytes": 51118080
+  },
+  "controls": {
+    "constant": "active coordinate W=0,b=atanh(clipped FP64 D_f-weighted PCM mean); inactive full theta0 retained",
+    "methods": [
+      "unchanged",
+      "zero",
+      "constant",
+      "direct",
+      "GD128",
+      "GD512",
+      "permuted"
+    ],
+    "permutation": "sort row indices by SHA256('hepta-head-ridge-permutation-v1:20261230:row:'+str(index)), then index; targets and lengths keep order",
+    "permuted_lambda": "rebuild X-prime/D_f Gram and exact tau-prime; same selected gamma but recompute lambda-prime; no new selection"
+  },
+  "cost_allocation": "Charge all six-gamma direct/LOO search to direct; GD shares the selected gamma and report its additional 512-step cost plus full shared-search cost. Not equal total budget, minibatch SGD, or full-backbone BP.",
+  "expected_output_directory": "private-locator:e7809f44488ae62fd1c2[output]",
+  "expected_task_directory": "private-locator:6353162138828c999350[9b72-head-refit-solve-20261230-v1]",
+  "failure_policy": "Preserve partial result and original files; never silently rerun same science, overwrite candidates, reselect after exposed evaluations or deploy",
+  "fit_data": "Only already frozen Stage A TRAIN h/target/lengths and the final affine theta0 from the four original CURRENTs",
+  "future_evaluation_contract": {
+    "E_64_members": {
+      "bytes": 87062,
+      "sha256": "deb097816c3e7cb9f01f2de1c053d30bf096952a9218955068388782a009aacb"
+    },
+    "E_PCM": {
+      "bytes": 524288,
+      "sha256": "815512d14bc361b9906661df0cd6d56eb52b82f34bba786f5189055f32350343"
+    },
+    "E_input_manifest": {
+      "bytes": 64870,
+      "sha256": "8e1d7fc6117633a3257b56de483c14acca9451d1c9225c758336bfa5742bb08c"
+    },
+    "E_lengths": {
+      "bytes": 256,
+      "sha256": "cde1b4f17940b2e333a2ff8ad79ccede99cb4549318b2e0dcb9a9cf4b1076e73"
+    },
+    "E_original_224_batch_scalar_protocol_not_amended_or_counted_as_this_matrix": true,
+    "E_preparation_result": {
+      "bytes": 8091,
+      "sha256": "c982c8ad3685fa2f5a1e4e33eb2051729b6cf54574758ba93b44f7003d424bf6"
+    },
+    "NDU": "exact binary64 Y words and Q128 F intervals with fixed image marginal; surrogate optimum is not NDU global optimum",
+    "all_payload_hashes_frozen_before_any_new_full_model_quality_evaluation": true,
+    "comparators": "zero, TRAIN constant, same-family GD, fixed feature permutation and analytic source-copy identity bound",
+    "complete_Predictor_batches": 2080,
+    "edits_and_restores": 24,
+    "evaluation_protocol_requires_candidate_result_binding_after_fit": true,
+    "exposure": "train/old val/test exposed; FSDD lineage new only to four CURRENTs but project-exposed; external single speaker cross-source with incomplete project history",
+    "guards": "full original object/alias/unselected identity, exact selected payload words, upstream h unchanged and full h/z/reconstruction/Y/MSE after every restoration",
+    "image_anchors": "train/validation/test respective original; lineage and external use original TEST marginal, no new image forwards",
+    "methods": [
+      "unchanged",
+      "zero",
+      "constant",
+      "direct",
+      "GD128",
+      "GD512",
+      "permuted"
+    ],
+    "restore_batches": 960,
+    "rows_each": 64,
+    "score_source": "immutable original terminal function of actual target-based masked MSE, not editable model NduValue output",
+    "split_order": [
+      "train",
+      "validation",
+      "test",
+      "lineage_unseen",
+      "external"
+    ]
+  },
+  "native_solver_or_native_payload_generation_claimed": false,
+  "production_eligible": false,
+  "qualification_copy": {
+    "bytes": 3241,
+    "sha256": "0a97f904cd7d2381435168596a5ccdb4ac3033f818057cd54245a4ca808185e9"
+  },
+  "resources": {
+    "cpu_affinity": [
+      0
+    ],
+    "cpu_quota_percent": 100,
+    "execution_binding": "original ROG CPU Python3.12.3/Torch2.9.1+cpu lineage; actual science dispatch remains gated on root review/admission",
+    "external_timeout_seconds": 270,
+    "internal_deadline_seconds": 240,
+    "memory_max_bytes": 2147483648,
+    "nice": 15
+  },
+  "schema": "hepta.head-refit.solve-protocol.v1",
+  "selection": {
+    "LOO": "linear hat formula for fixed X, p0, rounded r, dyadic D and lambda; no row-weight renormalization",
+    "failure": "Any nonfinite target/solution/score, Cholesky failure, scaled backward error>2^-36, LOO denominator<=2^-22 or denominator+2^-30<gamma/(1+gamma) aborts entire phase; no gamma deletion/fallback",
+    "gamma_grid": [
+      "2^-20",
+      "2^-16",
+      "2^-12",
+      "2^-8",
+      "2^-4",
+      "1"
+    ],
+    "scope": "conditional head-only LOO; theta0 and backbone previously trained on all TRAIN; full-X lambda fixed; grid-minimum optimism acknowledged; not independent CV",
+    "score": "mean across 64 original valid-prefix PCM MSE values of tanh(p0+deleted_increment)",
+    "tie": "largest gamma with score<=minimum+2^-44",
+    "validation_test_lineage_external_used": false
+  },
+  "sources": {
+    "capture_io.py": {
+      "bytes": 6766,
+      "sha256": "2988956384ade9ab15f6712fa928c385625dbe0cec040693b790be6c4167d66e"
+    },
+    "capture_models.py": {
+      "bytes": 13469,
+      "sha256": "eb7da0cf9ed887927d9f54740b6517c676c2bbb3093146de93462d1a373941c5"
+    },
+    "ridge_math.py": {
+      "bytes": 18354,
+      "sha256": "87df4c86c16c6d13b1a182857c848074f2dd43b000e0d0cea5a5a97c264e7599"
+    },
+    "run_head_solve.py": {
+      "bytes": 18728,
+      "sha256": "8be0a33e3d69198197521bd64772cbd96a7587cab949d9910b3716ef2c625946"
+    },
+    "scalar_arithmetic.py": {
+      "bytes": 4071,
+      "sha256": "e346706215166e19f1cb3d3c2c8660ae79c55e2aeb022e8a8dd517bc32f0904e"
+    },
+    "scalar_input.py": {
+      "bytes": 7034,
+      "sha256": "23cb1c217c4ed13e045a6dee9755c6f2974c5790e2211d0705ee6b01ae2c1495"
+    },
+    "scalar_io.py": {
+      "bytes": 5137,
+      "sha256": "3323985e5292bb1a6b6fd7b6861186f110683f38f5ce56f754ced53c3e153a67"
+    }
+  },
+  "stage_A_inputs_copy": {
+    "bytes": 66380,
+    "sha256": "cc359f17811a38507982ac0855e28ac50414eae3479035c84e84ce5fc35d2d60"
+  },
+  "stage_B_inputs_copy": {
+    "bytes": 56591,
+    "sha256": "bfa736e540517f35e10125ad4633da23eaad4bf14611c02baf1a2f06b6ae67b4"
+  },
+  "stage_C_protocol": {
+    "bytes": 4699,
+    "path": "private-locator:2ecd7a6762e6c0c2e7a0[PROTOCOL.declared.public.json]",
+    "sha256": "14fc2d0369aa4f908f2a2e913b3d25c5cf801fdeb7f29834b31d44aee24c419e"
+  },
+  "stage_C_result": {
+    "bytes": 201173,
+    "path": "private-locator:96f908688b922613d64c[RESULT.public.json]",
+    "sha256": "99228ee260d9053a4627190ff0458946155fe0b302feec7f9469aa8d5fd817bf"
+  },
+  "state_at_freeze": "NO_REAL_CHECKPOINT_HEAD_FIT_OR_NEW_QUALITY_EVALUATION",
+  "surrogate": {
+    "D_f": "nearest binary64 D_r words frozen as exact dyadic objective data",
+    "D_r": "exact rational reference 1/(64*L_i), invalid coordinates zero; recorded separately",
+    "J": "sum_j [(X delta_j-r_j)^T D_f,j (X delta_j-r_j)+lambda_g ||delta_j||^2]; no factor 1/2",
+    "X": "frozen binary64 augmented hidden with an exact one bias coordinate",
+    "actual_head": "rounded FP64(theta0+delta) full W/b payload, separately frozen and later evaluated through complete Predictor",
+    "clip": "target clipped to [-1+2^-15,1-2^-15]; all and valid clip counts reported",
+    "condition_bound": "kappa(exact objective Hessian)<=1+1/gamma, not a machine proof for rounded Gram",
+    "lambda": "ceil_binary64(gamma*tau)",
+    "linear_algebra": "symmetrized float64 Gram, Cholesky, multi-RHS solve; no explicit inverse or pseudoinverse",
+    "no_active_training_row": "retain all exact prior words for direct/GD/permuted/constant; zero control deliberately zeros all coordinates",
+    "p0": "FP64(X@theta0) words frozen separately",
+    "r": "FP64(t-p0) words, exact data of the increment surrogate",
+    "regularizer": "all 65 parameter increments including bias, centered on original theta0",
+    "t": "actual CPU Torch float64 atanh of clipped target, complete words hashed",
+    "tau": "exact rational trace from frozen dyadic X and D_f, not D_r or rounded Gram"
+  }
+}
