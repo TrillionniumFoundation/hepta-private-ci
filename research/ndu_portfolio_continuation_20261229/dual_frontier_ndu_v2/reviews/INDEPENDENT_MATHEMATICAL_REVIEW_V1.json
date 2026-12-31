@@ -1,0 +1,290 @@
+{
+  "schema": "hepta.dual-frontier-ndu.independent-mathematical-review.v1",
+  "status": "BLOCKED_R1_INTERVAL_DOMAIN",
+  "reviewer": "general_ndu_solver",
+  "author": "ROOT",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source": {
+    "packet": "1ac934c33a40547d31a371969f0db4db5cb2bbff",
+    "map": "1b77602a014ee040a3e1d027eb9727892022b2b8",
+    "main": "552b4f003a1b05cc24b799984d7cefd21c26b4cd",
+    "contract": "667145175b8379a48b077b3553fac152f09b5e80",
+    "freeze": "c3bb3aa474f1861c8194860f4d1f64c544bc56f3"
+  },
+  "scope": {
+    "full_read": [
+      "DUAL_FRONTIER_NDU_V1_ZH.md (245 lines)",
+      "PREIMPLEMENTATION_CONTRACT_V1.json (87 lines)",
+      "AUTHOR_SCOPE_V1.json",
+      "SOURCE_FREEZE_V1.json",
+      "basis/WEIGHTED_PREIMPLEMENTATION_CONTRACT_V1.json (112 lines)"
+    ],
+    "inherited_basis_semantic_read": [
+      {
+        "path": "basis/WEIGHTED_OCCUPANCY_NDU_V2_ZH.md",
+        "lines": "5-144",
+        "scope": "fixed comparison, approximate-prefix hybrid, zero histories, common event and root error interface"
+      },
+      {
+        "path": "basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+        "lines": "57-139",
+        "scope": "common box, finite Bellman, unnormalized-mass Lipschitz and L_D interface"
+      }
+    ],
+    "identity": "All seven full UTF-8 member blobs independently fetched and matched the complete packet, map and freeze; 92 explicit metadata comparisons passed.",
+    "not_claimed": "No repeated independent full review of either older basis, no implementation correctness claim, no natural calibration or scientific execution."
+  },
+  "counts": {
+    "manual_checks": 30,
+    "manual_checks_pass_or_scoped_pass": 30,
+    "mandatory_findings": 1,
+    "metadata_checks": 92,
+    "metadata_passed": 92
+  },
+  "manual_checks": [
+    {
+      "id": "C01",
+      "source": "§1，行7–15",
+      "status": "PASS",
+      "conclusion": "固定完整可见历史树、任务、初始记忆、近似核与时钟。控制只用可见历史；潜在状态只用于核及误差分析。结论不扩展至任意连续控制或新训练分布。"
+    },
+    {
+      "id": "C02",
+      "source": "式(1)，行9–13",
+      "status": "PASS",
+      "conclusion": "有限非空动作及条件拼接闭合足以将各分支的替代策略拼成同一可行完整策略。跨分支共享参数约束未被默认满足；资源约束必须已编码进可见状态。"
+    },
+    {
+      "id": "C03",
+      "source": "式(5)–(6)、(10)",
+      "status": "PASS",
+      "conclusion": "在同一 h,a 下，q、b_hat、g、费率均先固定，不依赖替换后的未来策略。该前提使父节点值单调性和误差正权递推可用于覆盖归纳。"
+    },
+    {
+      "id": "C04",
+      "source": "行15、127、225",
+      "status": "PASS",
+      "conclusion": "所选动作下的零质量历史仍保留可行完整补全，近似父权重为零不等于真实核误差为零。隐藏状态不用于选择次动作。"
+    },
+    {
+      "id": "C05",
+      "source": "行15、62、225",
+      "status": "PASS",
+      "conclusion": "终止评分 G(h) 绑定完整共同结果语义；路径表示的吸收标签不增加免费 NDU 备份。终止残余随机性须由原共同历史/结果合同表达，不可先平均后冒充零风险。"
+    },
+    {
+      "id": "C06",
+      "source": "式(2)–(4)",
+      "status": "PASS",
+      "conclusion": "H'_Delta=1+Delta(rho+lambda*tanh u)>0，rho>lambda保证反函数唯一及导数分母正；它本身不能替代 beta*M 的 continuation 单调性条件。"
+    },
+    {
+      "id": "C07",
+      "source": "式(3)",
+      "status": "PASS",
+      "conclusion": "风险项对 v_y 的导数为 beta*q_y*(v_y-mu)/sqrt(1+V/Delta)。beta*M<=1 与盒内差值上界给括号非负，零权重导数为零。"
+    },
+    {
+      "id": "C08",
+      "source": "式(4)",
+      "status": "PASS",
+      "conclusion": "求和时 sum q_y(v_y-mu)=0，故坐标导数总和恰为1/H'，至多 C。沿盒内线段积分得到单调性与共同 sup 范数收缩。"
+    },
+    {
+      "id": "C09",
+      "source": "行29及§2",
+      "status": "PASS",
+      "conclusion": "单调性比较全零与全-M continuation。H(-M)=-M-Delta*rho*M+Delta*lambda*logcosh M，R容量保证-M-Delta*R>=H(-M)，备份闭合于[-M,0]。"
+    },
+    {
+      "id": "C10",
+      "source": "行47–55、151",
+      "status": "PASS",
+      "conclusion": "必须为所有相关行、策略选择和停止时刻共用同一有效校准事件。未知行半径保留1，事后选择不额外宣称给定停止后的条件失败率<=alpha。"
+    },
+    {
+      "id": "C11",
+      "source": "式(6)，行62",
+      "status": "PASS",
+      "conclusion": "e为未截断占用累计误差，叶为0，每步g在[0,1]且q非负归一，所以剩余d步时0<=e<=d。逐子节点提前cap可能改变用于覆盖的坐标，正文未这样做。"
+    },
+    {
+      "id": "C12",
+      "source": "式(5)–(7)",
+      "status": "PASS_WITH_INHERITED_BASIS",
+      "conclusion": "在近似模型下展开条件期望得到近似前缀占用加权误差；所用路径TV界采用已审weighted V2的近似前缀方向。该依据只复核本稿所用接口，不重新宣称完成旧文独立全文审查。"
+    },
+    {
+      "id": "C13",
+      "source": "式(7)–(8)",
+      "status": "PASS_WITH_INHERITED_BASIS",
+      "conclusion": "L_D、2L_D路径TV误差和根截断沿已审belief接口使用。E(e)单调不减且不超过M，给同一策略的上下界。若使用最大有限深度，L_{d+1}-L_d=A^d*C*M*(1+2*beta*M)>=0，叶界也被覆盖。"
+    },
+    {
+      "id": "C14",
+      "source": "行80–82、211",
+      "status": "PASS",
+      "conclusion": "E0必须对全策略集合统一有效。未知实际费用、critic、执行误差不能置零；已进入联合结果律的误差不重复相加。策略相关E0需要新增排序坐标或统一上界。"
+    },
+    {
+      "id": "C15",
+      "source": "行95、107–118",
+      "status": "PASS",
+      "conclusion": "每条记录包含同一实际完整策略的v和e及策略指针，禁止把不同策略的坐标拼合。固定索引只合并等坐标代表。"
+    },
+    {
+      "id": "C16",
+      "source": "定理1，下界覆盖",
+      "status": "PASS",
+      "conclusion": "固定原当前动作，在各子节点取v更高、e更低的可行替代；条件拼接、盒内单调和q>=0使父记录同向支配。有限集合中沿支配链可到非支配代表。"
+    },
+    {
+      "id": "C17",
+      "source": "定理1，上界覆盖",
+      "status": "PASS",
+      "conclusion": "独立重复v更高、e更高的归纳。虽然较大e不是更好的模型保证，它恰使乐观上界u不降低；不得改用下界前沿作为全局上界。"
+    },
+    {
+      "id": "C18",
+      "source": "行95、105、125",
+      "status": "PASS",
+      "conclusion": "相同坐标用固定策略代表去重后，有限偏序的严格支配链终止；无需正的最小观察概率。"
+    },
+    {
+      "id": "C19",
+      "source": "式(11)–(12)",
+      "status": "PASS_EXACT_COORDINATES",
+      "conclusion": "ell对v增、对e减；u对v和e均增。两种覆盖与前沿是完整策略的子集共同给出两项精确最大值等式。它们针对相同有限可行策略域。"
+    },
+    {
+      "id": "C20",
+      "source": "式(13)",
+      "status": "PASS",
+      "conclusion": "选中的下界策略真值>=L*，任意策略真值<=B*，因此最优值与所选值的差非负且<=B*-L*；这不等于所选策略已知真值最优。"
+    },
+    {
+      "id": "C21",
+      "source": "行151、243",
+      "status": "PASS",
+      "conclusion": "共同事件支持自适应选取和停止的无条件失败界。相同目标/评分/费率/时钟下，新策略有效下界严格超过旧策略有效上界才推出严格真实改进。"
+    },
+    {
+      "id": "C22",
+      "source": "§5.1，行157–171",
+      "status": "PASS_HAND_DERIVATION",
+      "conclusion": "D2线性参数给L2=7/4。子处7/512<1/50而根处7/512>1/100，故局部选A、根下界选B；子自身系数3也选A。保守正半径可用于准确模型，不需要伪造实际误差。"
+    },
+    {
+      "id": "C23",
+      "source": "§5.2，行175–190",
+      "status": "PASS_HAND_DERIVATION",
+      "conclusion": "B首行TV=1/32、第二核相同揭示终局，UA=-255/1024，UB=-248/1024，真实差7/1024。EB=7/64，uB=-144/1024，完整上界差111/1024；下界前沿单独给零regret确实错误。"
+    },
+    {
+      "id": "C24",
+      "source": "§6支配规则",
+      "status": "PASS_SCOPE_ONLY",
+      "conclusion": "在每个记录确实包住其真实模型值的前提下，vL_new>=vU_old是安全的值支配充分条件；不能用中点或不重叠未证的数值比较。传播包围的前提在R1中被发现缺失。"
+    },
+    {
+      "id": "C25",
+      "source": "§6误差区间扩展",
+      "status": "PASS_WITH_EXPLICIT_CLARIFICATION",
+      "conclusion": "F-minus需要eU_new<=eL_old；F-plus需要eL_new>=eU_old。固定非负q时父e下、上界分别由对应g端点及子e端点正权相加。eU_new>=eU_old不是实际F-plus支配的充分条件。"
+    },
+    {
+      "id": "C26",
+      "source": "行207–211",
+      "status": "PASS_SCOPE_ONLY",
+      "conclusion": "对单策略安全值界为[max(-M,vL-E(eU)),min(0,vU+E(eU))]。两边用eU仅为保守覆盖，不升级为式(12)精确最优，也不保证保留所有原数值上端点的最大值；最终有效regret仍依赖修复R1和实际记录覆盖。"
+    },
+    {
+      "id": "C27",
+      "source": "§7，行215–227",
+      "status": "PASS_HAND_COUNT",
+      "conclusion": "完整枚举可复用64个子数学备份，根4*4^4=1024个行为代表，共1088。该数不等于两个前沿各自重复计算的总调用，也不含区间端点、验证、存储或宿主费用。"
+    },
+    {
+      "id": "C28",
+      "source": "行225",
+      "status": "PASS",
+      "conclusion": "1024是行为代表数，未选首动作的历史作固定可行补全；所选动作的零概率观察仍显式决定次动作。它不是全部语法策略函数数目。"
+    },
+    {
+      "id": "C29",
+      "source": "行229–235、contract结构",
+      "status": "PASS_SCOPE_ONLY",
+      "conclusion": "D2整数占用式保持可见y选动作，不按隐藏j选动作。Q^2分母与native count<=10^9需独立可表示性检查；拒绝/另证量化，不默认兼容或费用为0。"
+    },
+    {
+      "id": "C30",
+      "source": "§8及contract actual",
+      "status": "PASS_SCOPE_ONLY",
+      "conclusion": "有限校准下界控制可作为teacher，但共享NN权重未获拼接或实现证明。所有actual调用、数值原生资格、自然校准及全局训练完成均未声称。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "BLOCKER_BEFORE_INTERVAL_IMPLEMENTATION",
+      "status": "CONFIRMED_AUTHOR_ACCEPTED_V1_UNCHANGED",
+      "location": {
+        "paper": "Section 6, lines 194-205 and 209",
+        "contract": "interval_mode.propagation"
+      },
+      "defect": "A verified outward interval for a true value in [-M,0] may extend outside that box. The V1 endpoint-backup instruction invokes coordinate monotonicity at such endpoints without first restricting their domain. The beta*M condition controls only the legal box.",
+      "exact_counterexample": {
+        "parameters": "M=Delta=rho=beta=1; lambda=r=R=0; q=(1/1024,1023/1024).",
+        "true_children": "(0,0)",
+        "valid_raw_enclosures": "([0,64],[0,0])",
+        "upper_endpoint_statistics": "mu=1/16; V=1023/256.",
+        "upper_backup": "B(q,(64,0);0)=(17-sqrt(1279))/32 < 0 = B(q,(0,0);0).",
+        "sign_proof": "289<1279, so sqrt(1279)>17. Also1279<2401, so this false upper endpoint already belongs to(-1,0). Clipping only the resulting parent cannot repair the error.",
+        "evaluation": "Exact symbolic hand derivation only; no numerical square root or candidate run."
+      },
+      "minimum_fix": [
+        "Before each backup intersect every child enclosure [a,b] with [-M,0], obtaining[max(a,-M),min(b,0)]; reject empty intersections.",
+        "Use only legal-box endpoints in monotone lower/upper backups. Intersect the outward parent enclosure with the same closed box and reject an empty result.",
+        "Keep q fixed, nonnegative and normalized, with a valid common fee and inversion enclosure.",
+        "State e-interval directions and preserve complete policy identity, original intervals and refusal evidence."
+      ],
+      "scope": "Exact-coordinate Theorem1, (11)-(13), both original rational counterexamples and the mathematical enumeration bound are unaffected. V1 as a whole remains blocked for its advertised interval propagation until a new version is independently checked."
+    }
+  ],
+  "interval_direction_addendum": {
+    "actual_lower_dominance": "vL_new>=vU_old and eU_new<=eL_old",
+    "actual_upper_dominance": "vL_new>=vU_old and eL_new>=eU_old",
+    "lower_true_bound": "max(-M,vL-E(eU))",
+    "upper_true_bound": "min(0,vU+E(eU))",
+    "recursion": "For fixed nonnegative q and valid[gL,gU], use eL_parent=gL+sum(q*eL_child), eU_parent=gU+sum(q*eU_child).",
+    "distinction": "Using eU in both final true-value bounds is conservative coverage for one policy. It does not certify actual F-plus dominance from eU ordering alone, does not prove exact (12), and need not preserve the maximum of previously produced numerical upper endpoints with different enclosure widths."
+  },
+  "conclusions": {
+    "exact_finite_theory": "PASS_WITH_DECLARED_PASTING_BOX_AND_COMMON_EVENT",
+    "original_counterexamples": "BOTH_PASS_HAND_DERIVATION",
+    "interval_numerical_extension": "BLOCKED_R1",
+    "implementation_authorization": false,
+    "original_sources_modified": false,
+    "unknowns_preserved": [
+      "natural calibration",
+      "physical row-distance validity",
+      "shared-weight policy realizability",
+      "actual numerical and host cost",
+      "native/HIA/cell execution"
+    ]
+  },
+  "actual": {
+    "AST": 0,
+    "import": 0,
+    "fixture": 0,
+    "candidate": 0,
+    "reference": 0,
+    "numerical_evaluation": 0,
+    "model": 0,
+    "native": 0,
+    "provider": 0,
+    "tests": 0,
+    "git_ref_mutations": 0
+  },
+  "next_step": "Preserve this V1 finding and original sources; independently review the author's minimal V2 paper/contract delta."
+}

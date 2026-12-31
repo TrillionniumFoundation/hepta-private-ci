@@ -96,7 +96,11 @@ HCSN不因仿生外观自动成为唯一stem。当前hcsn_pen_phase是24-cell、
 
 **R5稀疏读出已在旧TRAIN保存数据上保持原决策。** HCSN读出压为6个非零分数项、纯F32系数24字节，EWMA为7项、28字节；原384条决策和354约束均保持。只读取旧TRAIN保存的h/q，0新数据、0核心、0过滤、0LP，不能写成新种子收益。它是同一字段的代数编译，仍需完整12假设bank和相应状态，原RMS度量成本未下降；没有速度实测或HIA native执行，也没有改变R4固定字段/面板。[R5保存数据结果](../../tools/hcsn/posterior_sparse_head_20261230_r5/README_ZH.md)。
 
-**ideal HX全域field仍是证明和协议冻结。** 并发上游新增理想原HX在声明参数与x域内的正性/饱和后Lipschitz证明，以及uniform field数值协议。STATUS明确scientific_executions、financial_evaluations、interval_builds和cloud_jobs全为0，numerical_admission=false。它不是已经数值通过的全域field，也不把前述固定状态投影资格迁移到这里。[状态](../../tools/hcsn/financial_feedback_field_20261230_r4/STATUS.json)；[理论](../../tools/hcsn/financial_feedback_field_20261230_r4/THEOREM_ZH.md)。
+**ideal HX 固定 BASE 的全域数值资格已实际完成。** 在原 ec32807 审计切点它仍为零执行冻结；后续 bfaa82c 发布一次 HeptaRuntime Colab CPU 结果，原资格 12/12、accepted，科学 37.542591072 秒，原回执记录收集与释放。本轮固定 22d8988 的独立审查先核两份 JSON 和六源摘要，再实际打开原 ZIP、FIELD、BUILD 与全部 ATTEMPTS：18 成员、17/17 manifest、15 个固定 Git 对象匹配；157 叶精确覆盖 [0,16]，313 尝试及 156 个失败粗片完整保留；313×8=2,504 项保存误差分解以 Fraction 核对一致。原 exact 最大界严格小于 2e−13。回执 approximate 展示低一个 binary64 ULP，数学比较始终采用 exact Fraction。这是固定参数和声明算术环境的数值资格；本轮附加审核独立核对字节、结构与保存包含条件下的精确代数，没有重跑科学或独立重证解析导数的区间包含。[摘要核验](HX_PUBLISHED_RESULT_RECHECK_ZH.md)、[原始产物审计](HX_RAW_ARTIFACT_RECHECK_ZH.md)、[逐叶记录](HX_RAW_LEAF_RECHECK.json)。
+
+**新公开的数值 belief 恢复仍未通过原任务门。** 固定 22a62c0 的原逐条记录表明，base 与 h25 都在 markov_iid 回退 4.6875pp，h25 在 high_hazard 另回退 3.90625pp。二者合计正确数相同，均为 1,362/1,536；h25 相对 base 修复 8 条同时回退 8 条。新增独立数据为0，base 的有限面板决定与 unknown_bayes 完全相同。实际参数仅改12个F32 transition字。原 native 摘要的95次调用支持局部算术进度；本次完整gz、35份当前源和102份历史依赖的只读复核38项通过，不新增native资格或生产采用。[详细结果](STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md)、[复核程序](stem_review/README.md)。
+
+**持续发放的参数接口需要相位约束。** 有限时间Volterra与饱和尾的正积分进一步给出清晰三相：c>0最终停止发放，c=0无限均值而长期率为0，c<0具有有限均值频率。对整个严格负写入区间可包围实际频率；场近似、尾漂移写入、内区余项、时钟与时间离散分别验收。固定d4ab74e中新R8反演core已读源码，仍是零科学执行的待审实现；本轮公式复核没有产生新的求根或HIA结果。[公式和Cell接口](HCSN_FEEDBACK_INTERFACE_REVIEW_ZH.md)。
 
 **真实学习producer已经存在。** AgentdLearningPlasticityProducerV1、runtime owner和NDU/eligibility adapter都有实际代码。具体adapter仍依赖SparseJournal/SparseCheckpoint；TemporalV2/HCSN信用映射、普通终态数据、后继采用/消费须接通。某局部IndependentModulatorV1 API缺公开构造，不能推广为全仓没有学习producer。
 

@@ -1,0 +1,188 @@
+{
+  "schema": "hepta.hcsn.finite-time-theory-independent-review.v1",
+  "review_date": "2026-12-31",
+  "fixed_ref_as_provided": "56294c9",
+  "git_commit_object_independently_verified": false,
+  "inputs": [
+    {
+      "path": "/tmp/hcsn56618-delivery/main_delta_sources/tools__hcsn__finite_time_feedback_20261230_r6__THEORY_ZH.md",
+      "sha256": "475bba35d765d37833cbc52ea87c099e8563c1fa2a67a3741fce1e77c942992a"
+    },
+    {
+      "path": "/tmp/hcsn56618-delivery/main_delta_sources/tools__hcsn__finite_time_feedback_20261230_r6__STATUS.json",
+      "sha256": "60c638c5371d942691db8bba7c457c1c14845184019cef102d1579accc7f7e32"
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/56294c9/tools/hcsn/financial_feedback_field_20261230_r4/model.py",
+      "sha256": "b1916116d175993ccd57b6e1e92d72e2f386fe83f417284044b56519e6fbf125"
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/56294c9/tools/hcsn/financial_feedback_field_20261230_r4/THEOREM_ZH.md",
+      "sha256": "cceae277b905c9f6d3e4a04f4dd417b08b8bc253ad456fa0497bfdabd1630516"
+    }
+  ],
+  "verdict": "no_material_algebraic_error_identified_in_reviewed_formulas_under_retained_conditions; continuous_field_representation_supported; final_total_error_budget_not_allocated",
+  "mechanical_proof_verification": false,
+  "numerical_solver_qualified": false,
+  "new_model_executions": 0,
+  "new_quadrature_executions": 0,
+  "new_path_experiments": 0,
+  "existing_budget_program_rerun": false,
+  "reported_prior_budget_checks": {
+    "passed": 11,
+    "total": 11,
+    "source": "provided STATUS only; not rerun"
+  },
+  "source_modifications": 0,
+  "findings": [
+    {
+      "id": "volterra",
+      "equations": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "status": "consistent_under_declared_regular_drift_assumptions",
+      "details": "Heat-kernel factor and Beta/Gamma denominators match. Convolution power function formula requires n>=1; n=0 is the identity."
+    },
+    {
+      "id": "same_forward_derivative",
+      "equations": [
+        7,
+        8,
+        9
+      ],
+      "status": "consistent",
+      "forward_corrections": 16,
+      "derivative_terms": 17,
+      "derivative_indices": "0..16",
+      "first_omitted_terms": [
+        "U_17",
+        "q_17"
+      ]
+    },
+    {
+      "id": "gamma_tail",
+      "equations": [
+        10,
+        11
+      ],
+      "status": "fixed_budget_supported_by_independent_algebraic_upper_bounds",
+      "derivative_tail_bound": "3/(40000*5^17) < 1e-15",
+      "value_tail_bound": "2/(40000*5^17) < 1e-15",
+      "covers_quadrature_or_rounding": false
+    },
+    {
+      "id": "field_error",
+      "equations": [
+        12,
+        13
+      ],
+      "status": "consistent",
+      "derivative_drift_factor_count": "n",
+      "forward_drift_factor_count": "j including outer multiplication",
+      "independent_value_coefficient": "8303/12928",
+      "independent_gradient_coefficient": "65/64",
+      "literal_strict_inequality_requires_positive_delta_g": true
+    },
+    {
+      "id": "stored_real_polynomial_continuity",
+      "status": "supported_by_representation_and_constructor_conditions",
+      "basis": "(1-t)yl+t*yr+t*(1-t)*sum(qhat_j*t^j)",
+      "endpoint_identity": "gtilde(0)=yl and gtilde(1)=yr exactly in real arithmetic",
+      "source_checks": [
+        "dyadic positive widths and contiguous complete coverage",
+        "node coordinate identity",
+        "adjacent saved node float.hex() equality",
+        "immutable owned runtime",
+        "constant saturation at final saved node"
+      ],
+      "continuous_piecewise_C1_implies_Lipschitz": true,
+      "binary64_query_map_claimed_continuous": false,
+      "actual_FIELD_artifact_reloaded_or_requalified": false
+    },
+    {
+      "id": "renewal",
+      "equations": [
+        14,
+        15
+      ],
+      "status": "valid_conditional_bound",
+      "nonzero_indices": "k=0..5",
+      "delta_0_coefficient": 6,
+      "delta_a_coefficient": 15,
+      "conditions": [
+        "nonnegative time support",
+        "nonnegative subprobability measures",
+        "no atom at zero",
+        "uniform CDF error bounds"
+      ],
+      "signed_alternative": "TV<=M>=1 gives sum_{k=0}^5(delta0+k*deltaa)*M^k",
+      "volterra_truncation_measure_qualification": false
+    },
+    {
+      "id": "total_error_wiring",
+      "status": "not_closed",
+      "required_budget": "Etotal <= 6*delta0+15*deltaa+Econvolution+Eupper",
+      "cdf_components": "deltax <= C_F*deltag+Eseries+Eheat+Equadrature+Erounding+Emeasure_repair with non-overlapping definitions",
+      "counterexample_to_budget_inheritance": "delta0,deltaa <= 1e-12 yields only <=21e-12 for renewal before added convolution error",
+      "uniform_cdf_allocation_for_final_eta": "delta <= (eta-Econvolution-Eupper)/21",
+      "component_tolerance_inherited_as_final_tolerance": false
+    },
+    {
+      "id": "upper_boundary",
+      "equations": [
+        16
+      ],
+      "status": "valid_conditional_comparison",
+      "conditions": [
+        "same coupled process before first upper hit",
+        "time-homogeneous strong Markov dynamics",
+        "legal nonexplosive half-line extension with b>=-Bstar",
+        "same diffusion, reset position and refractory delay",
+        "distance-addition identity used only for constant-drift comparison"
+      ],
+      "bound": "0 <= M_infinity(T)-M_L(T) < 6*exp(-160) < 1e-67",
+      "scope": "fixed finite-window cumulative event count only"
+    }
+  ],
+  "minor_clarifications": [
+    {
+      "location": "equation (13)",
+      "correction": "Use <= C*delta_g with C<1 or C<2, or limit strict inequalities to delta_g>0."
+    },
+    {
+      "location": "convolution power before equation (5)",
+      "correction": "Specify n>=1 for the ordinary-function formula; K^0 is identity."
+    },
+    {
+      "location": "equation (10) reused as general bound",
+      "correction": "State positive Gamma arguments and 0<=r<1."
+    },
+    {
+      "location": "parameter sensitivity statement",
+      "correction": "Require C1 parameter-to-drift map in the relevant norm and a common neighborhood envelope; spatial Lipschitz regularity alone is insufficient."
+    }
+  ],
+  "not_reaudited": [
+    "Financial analytic formulas and the full-domain field-error certificate",
+    "Actual saved FIELD artifact provenance and numerical admission",
+    "Library floating-point or interval arithmetic correctness"
+  ],
+  "remaining_solver_qualification": [
+    "Heat-kernel/spectral tails",
+    "Singular quadrature",
+    "Actual Volterra forward and derivatives",
+    "Floating-point rounding",
+    "Measure positivity or total variation",
+    "Convolution error",
+    "Allocated complete output error budget",
+    "Complete equal-contract cost comparison"
+  ],
+  "all_original_goals_closed": false,
+  "actions": {
+    "push": false,
+    "upload": false
+  }
+}

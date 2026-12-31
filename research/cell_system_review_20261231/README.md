@@ -14,6 +14,15 @@
 | [TYPED_LEARNING_BRIDGE_DESIGN.md](TYPED_LEARNING_BRIDGE_DESIGN.md) | 已发布Sparse历史eligibility来源API及尚未闭合的Agentd桥接 |
 | [PHASE4_AGENTD_OWNER_BINDING_ZH.md](PHASE4_AGENTD_OWNER_BINDING_ZH.md) | 原Cell commit与action关系、同一ledger及当前artifact owner的真实接线依赖 |
 | [CELL_FAMILY_EXPERIMENT_PLAN_ZH.md](CELL_FAMILY_EXPERIMENT_PLAN_ZH.md) | 七族的可检验机制、必要对照、项目接线点、HIA接口与失败条件 |
+| [HX_RAW_ARTIFACT_RECHECK_ZH.md](HX_RAW_ARTIFACT_RECHECK_ZH.md) | 固定 BASE 的真实 Colab 结果、原 ZIP/完整叶覆盖/全部失败尝试及精确保存误差复核 |
+| [HX_PUBLISHED_RESULT_RECHECK_ZH.md](HX_PUBLISHED_RESULT_RECHECK_ZH.md) | 先期摘要与六源身份核验；保留近似展示的一个 ULP 差异 |
+| [hx_review/README.md](hx_review/README.md) | 纯标准库复核脚本、固定输入布局与复现范围 |
+| [STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md](STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md) | 新公开 belief/semantic/native 恢复材料、两项任务门失败与 38 项保存记录复核 |
+| [stem_review/README.md](stem_review/README.md) | 固定 137 文件索引、实际标准库检查器及复现输入布局 |
+| [HCSN_FEEDBACK_INTERFACE_REVIEW_ZH.md](HCSN_FEEDBACK_INTERFACE_REVIEW_ZH.md) | 有限时间/稳态接口、三常场结果、R8/R9实际源、带噪异步初始包络修正及正重心失败 |
+| [R9_CONTRACTION_STATIC_RECHECK.json](R9_CONTRACTION_STATIC_RECHECK.json) | 固定两cell常数、保持盒、保护编辑与异步反例的10项有理检查 |
+| [R8_SAVED_RESULT_RECHECK.json](R8_SAVED_RESULT_RECHECK.json) | R8原真实成功结果、实际F64/F32参数及36项保存记录/有理算术复核 |
+| [FEEDBACK_PARAMETER_BOUND_INDEPENDENT_REVIEW_ZH.md](FEEDBACK_PARAMETER_BOUND_INDEPENDENT_REVIEW_ZH.md) | 新参数区间公式的独立复核及实际模型族限定 |
 | [neuroscience_notes.md](neuroscience_notes.md) | 十二篇原始研究；区分生物证据、工程类比和未证猜想 |
 | [MORPHOLOGY_THEORY_ZH.md](MORPHOLOGY_THEORY_ZH.md) | 非收缩变维迁移与异步延迟窗的分段误差包络 |
 | [HIA_RADIUS_SWITCH_THEORY_ZH.md](HIA_RADIUS_SWITCH_THEORY_ZH.md) | 六字26-op正部半径算术、两次调用和舍入上界 |
@@ -33,7 +42,15 @@ R4冷输入三方身份修复已发布并读回，字段、任务、seed、门�
 
 截至UTC 10:19:11，原plan租约已到期，plan_reservation_active=false；provider effects/receipts均空，collect返回REQUEST_NOT_EXECUTED。历史router行保留PLANNED，没有执行取消操作或手动改数据库，也没有需要释放的provider作业。见[本会话执行终态](posterior_r4_review/R4_ABORTED_DUPLICATE_EXECUTION.json)。
 
-并发上游另有固定状态投影的真实Colab12例/36检查点通过、旧TRAIN的R5稀疏读出保持，以及ideal HX全域field证明/协议冻结。它们分别是依赖真实参考表的有限数值资格、保存数据代数编译和0执行的source-only状态，不互相扩张范围，亦不改变R4协议。详见[VALIDATION.md](VALIDATION.md)第7节。
+并发上游另有固定状态投影的真实Colab12例/36检查点通过、旧TRAIN的R5稀疏读出保持，以及其后实际完成的 ideal HX 固定 BASE 全域资格。HX 原资格 12/12，本轮另核 157 叶完整覆盖、313 尝试和 2,504 项保存误差代数；科学执行没有重复。它们分别是固定参考表资格、旧数据代数编译和固定参数的数值场资格，亦不改变 R4 的任务失败。详见[VALIDATION.md](VALIDATION.md)第7、9节。
+
+最新公开的 belief 恢复材料另有 1,536 条轨迹：numeric_base 与 numeric_h25 都为 1,362 条正确，但原逐族任务门均失败，新增独立样本为 0。原 native 摘要报告 95 次 owned 调用；本次逐字节核验源码、模型和完整 gz 记录，没有再运行机器码。固定 22a62c0 的 35 文件与历史 589c5815 的 102 依赖、38 项保存记录检查一致。详见[恢复材料审核](STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md)。
+
+连续反馈的时间域与稳态公式进一步明确了 Cell 的工作区：负尾漂移可有有限均值持续发放；零尾漂移为无限均值临界；正尾漂移最终停止发放。新写入区间公式同时限制场误差与实际 c 的误差，内区余项和时间离散分别入账。随后固定93e72da7已发布R8的唯一真实执行：在原FIELD上直接编辑单个尾漂移，实际F64/F32写入分别通过原1e−10/1e−7稳态频率门；原科学阶段10.261038691秒。本审计另有36项保存身份/有理算术复核通过，新的求根调用为0。该局部成功与R4/恢复面板的任务门失败分别保留。
+
+新增固定 `f01bb236` 审查读取R8资格程序、R9耦合推导/编译源以及正重心的已完成阴性结果。R9带噪异步界已补上初始误差地板；确切反例表明E_init=0时不能直接递推首周期epsilon。独立10项有理检查通过，未调用字段编译或网络求值。另核三常场已保存结果的12项摘要/端点检查；正重心面板则保留原15/36检查点失败，不以三常场或静态耦合结论覆盖它。
+
+新的原工作区门使用固定5a39完整Cargo依赖和原nextest配置。Stage1、RootV4/CellR1、Stage3–5及严格冷恢复按依赖顺序接入；当前阶段的编译/测试终态尚未取得。Stage5源码提供实际canonical prefix消费原committed checkpoint的接口，限定Sparse非late Action，普通Agentd runner/真实permit/RunStart/后置签名仍有接线义务。严格冷恢复草案通过原Ledger历史、原Evaluator/Generator证据与真实Artifact ACK/CURRENT重建当前runtime候选，四项Ledger与四项Agentd真实文件重开测试已经写好、独审完成，等待实际编译执行。它们尚不继承已发布410项的资格。
 
 ## 固定身份与发布
 

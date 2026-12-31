@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.hcsn.rate-variability.execution-manifest.v1",
+  "request_id": "hcsn-rate-variability-r11-20261231-v1",
+  "science_commit": "e3dbd647dd360f94e43e20546a8a891bdef00724",
+  "numeric_dependencies": [],
+  "python": "CPython 3.12, 3.13 or 3.14; standard library only",
+  "files": [
+    {
+      "path": "tools/hcsn/rate_variability_20261231_r11/variance_core.py",
+      "kind": "source",
+      "bytes": 20091,
+      "sha256": "cdf685c52bfc02a44bb315f861692807b25ec1ac0d7eff9dfe1dedd6eeb49623"
+    },
+    {
+      "path": "tools/hcsn/rate_variability_20261231_r11/qualify.py",
+      "kind": "source",
+      "bytes": 28107,
+      "sha256": "dd45179b673c54958ce6e4accec55f9a3b58e89c9e6058f0dca497326cc1a0e4"
+    },
+    {
+      "path": "tools/hcsn/rate_variability_20261231_r11/run_isolated.py",
+      "kind": "source",
+      "bytes": 37017,
+      "sha256": "e473087d074529280cf891caaa38b3f5d8ddaf273b61f902c8121aaecf7a0da7"
+    },
+    {
+      "path": "tools/hcsn/rate_variability_20261231_r11/build_payload.py",
+      "kind": "source",
+      "bytes": 13913,
+      "sha256": "3e929a014cc013fc9f316be71efd10c1b0aed0d41aa066eb75adeece82e4e041"
+    },
+    {
+      "path": "tools/hcsn/rate_variability_20261231_r11/PROTOCOL_ZH.md",
+      "kind": "source",
+      "bytes": 8709,
+      "sha256": "b1989adc5d62bd750c2e3ca528b3004a3320b095940a52d30b41dae304f0c257"
+    },
+    {
+      "path": "tools/hcsn/rate_variability_20261231_r11/THEORY_ZH.md",
+      "kind": "source",
+      "bytes": 7266,
+      "sha256": "7f262ab1426310fab25f7c816177ee86cc0284db7b6e5fb07284e04f91b81da3"
+    },
+    {
+      "path": "tools/hcsn/rate_variability_20261231_r11/RESOURCE_CONTRACT_ZH.md",
+      "kind": "source",
+      "bytes": 6264,
+      "sha256": "7c4375d72d85da0cc78b803d615195c4c223ab056767fbbd6f10ec8168c949ab"
+    },
+    {
+      "path": "tools/hcsn/rate_variability_20261231_r11/THEORY_STATIC_REVIEW_ZH.md",
+      "kind": "source",
+      "bytes": 2471,
+      "sha256": "ccd88664bc1f15a2a1b803af92e718594f7d590f5068a08136a5a4db7cde8eeb"
+    },
+    {
+      "path": "inputs/FIELD.json",
+      "kind": "data",
+      "bytes": 6858811,
+      "sha256": "46ec4550742de460dd28689e6c20b4f00cb79047e107956005bd9dfc71d195f6"
+    },
+    {
+      "path": "inputs/R8_RESULTS.json",
+      "kind": "data",
+      "bytes": 98314,
+      "sha256": "e91ef9af57a940bf6dad078c09d6ec3729c198306b12b855fa16c480491d053d"
+    },
+    {
+      "path": "inputs/PHYSICAL_CLOCK_F64.bin",
+      "kind": "binary_data",
+      "bytes": 16,
+      "sha256": "e34380c43e4d5aa661223cd4f3dd7f210afe01196d7bdbd4ea7aad46b469b5e0"
+    }
+  ],
+  "resources": {
+    "shared_logical_cpus": 1,
+    "parent_dynamic_MiB_min": 256,
+    "parent_dynamic_MiB_max": 4096,
+    "parent_quantum_MiB": 64,
+    "worker_MiB": 768,
+    "combined_address_limit": "actual parent B + 768 MiB",
+    "science_seconds": 180,
+    "worker_seconds_from_Popen": 240,
+    "readiness_seconds_within_worker": 30,
+    "outer_supervisor_seconds": 360,
+    "worker_cpu_soft_hard_seconds": [
+      200,
+      210
+    ],
+    "parent_cpu_seconds_after_bootstrap": [
+      60,
+      65
+    ],
+    "artifact_limit_bytes": 33554432,
+    "payload_local_limit_bytes": 4194304
+  },
+  "expected_counts": {
+    "solves": 4,
+    "steps": 349,
+    "field_transform_terms": 51051,
+    "coefficient_rounds": 44672,
+    "recurrence_products": 1013496,
+    "residual_products": 1727550,
+    "queries": 13,
+    "observations": 4
+  },
+  "source_theory_commit": "9725d2d3980d409abdd213f5edb1202c1e4339f1",
+  "input_origins": {
+    "R8_science_commit": "9927af0c2d28224a120741e2a7822b918aac02b0",
+    "R10_field_commit": "bd508d59c00633754f6769b31a386e9f9af834db",
+    "R10_field_path": "tools/hcsn/physical_clock_edit_20261230_r10/run_v1/output/PHYSICAL_CLOCK_F64.bin"
+  },
+  "execution_not_yet_authorized_by_this_manifest": true,
+  "scientific_runs_at_freeze": 0
+}

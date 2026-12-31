@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.dual-frontier-ndu.preimplementation-contract.v2",
+  "status": "THEORY_SOURCE_ONLY_PENDING_CORRECTION_REVIEW",
+  "fixed_scope": {
+    "stages": 2,
+    "first_actions_max": 4,
+    "observations_max": 4,
+    "second_actions_max": 4,
+    "finite_nonempty_actions": true,
+    "complete_zero_mass_histories": true,
+    "conditional_pasting_required": true,
+    "shared_weight_pasting_assumed": false
+  },
+  "record": {
+    "policy": "One actual complete visible policy; no mixing coordinates from different policies.",
+    "value": "Model NDU in [-M,0] or its verified outward interval.",
+    "error": "Uncapped approximate-occupancy sum of calibrated row TV radii."
+  },
+  "conditions": [
+    "rho>lambda>=0;beta>=0;Delta>0;beta*M<=1",
+    "G in [-M,0];r in [-R,0];R<=rho*M-lambda*log(cosh M)",
+    "One fixed task, semantics, clocks, complete action domain and simultaneous calibrated event."
+  ],
+  "recursion": {
+    "value": "B(q,child_values,r)",
+    "error": "g+sum(q*child_errors)",
+    "g": "sum(b_hat_i*epsilon_i)",
+    "terminal": "(G,0)",
+    "lower_dominance": "v_new>=v_old and e_new<=e_old",
+    "upper_dominance": "v_new>=v_old and e_new>=e_old",
+    "root_error": "min(M,2L_D*min(1,delta_b+e)+E0)",
+    "root_lower": "max_policy max(-M,v-E)",
+    "root_upper": "max_policy min(0,v+E)",
+    "regret": "U_true_opt-U_true_selected<=root_upper-root_lower"
+  },
+  "extra_error": "E0 must be valid and uniform; unknown is not zero. Policy-specific extra errors require more coordinates or a uniform bound.",
+  "interval_mode": {
+    "value_domain": "Intersect every verified value interval with [-M,0] before parent backup or pruning; reject empty intersections. Apply again to outward parent intervals.",
+    "probabilities": "One verified nonnegative probability vector; uncertain q is outside this propagation rule.",
+    "value_dominance": "lower_new>=upper_old after closed-box intersection",
+    "lower_error_dominance": "error_upper_new<=error_lower_old",
+    "upper_error_dominance": "error_lower_new>=error_upper_old",
+    "error_propagation": "For fixed nonnegative q, propagate g_lower+sum(q*error_lower) and g_upper+sum(q*error_upper), with directed outward rounding and no stage truncation.",
+    "policy_true_interval": "[max(-M,value_lower-E(error_upper)), min(0,value_upper+E(error_upper))]",
+    "otherwise": "retain both",
+    "propagation": "monotone endpoint backups within the proved closed box, verified outward inversion, then closed-box intersection",
+    "scope": "Valid true-policy and global bounds; not automatically exact maximization or preservation of all numerical endpoints.",
+    "first_implementation": "Full two-stage enumeration without numerical pruning.",
+    "no_double_count": true
+  },
+  "structure": {
+    "child_mathematical_backups_max": 64,
+    "root_behavior_representatives_max": 1024,
+    "total_mathematical_backups_max": 1088,
+    "off_selected_first_histories": "Canonical feasible completion;1024 is not a syntax-function count.",
+    "actual_solver_calls": null,
+    "physical_cost": null
+  },
+  "bindings": [
+    "task",
+    "encoder/initial belief/visible memory",
+    "complete visible policy",
+    "two model stages",
+    "joint outcomes",
+    "physical/decision clocks",
+    "calibration lineage",
+    "source/numerical interval identities"
+  ],
+  "future_qualification": [
+    "Two exact rational counterexamples in Sections5.1 and5.2, including true gap7/1024.",
+    "Dual-frontier coverage against small independent full-policy enumeration.",
+    "Zero-probability complete branches and visible-only actor.",
+    "Reject unproven conditional pasting for shared-parameter constraints.",
+    "Interval overlap prevents unsafe dominance.",
+    "Maximum dimensions and exact moment count compatibility without overflow/rounding.",
+    "Closed-box intersection before every endpoint backup; reject empty intersections; exact Section 6.1 counterexample with raw upper (64,0).",
+    "Use opposite nonoverlap directions for uncertain error dominance; do not infer upper dominance by comparing only error upper endpoints."
+  ],
+  "actual": {
+    "candidate": 0,
+    "reference": 0,
+    "AST": 0,
+    "import": 0,
+    "compile": 0,
+    "test": 0,
+    "native": 0,
+    "model": 0,
+    "provider": 0
+  },
+  "execution_authorized": false,
+  "natural_calibration": null,
+  "encoder_sufficiency": null,
+  "native_HIA_or_cell_owner": null,
+  "global_shared_weight_optimality": null
+}

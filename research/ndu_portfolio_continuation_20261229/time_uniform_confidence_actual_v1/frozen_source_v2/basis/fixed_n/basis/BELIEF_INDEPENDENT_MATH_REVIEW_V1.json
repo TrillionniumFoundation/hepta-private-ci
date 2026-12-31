@@ -1,0 +1,272 @@
+{
+  "schema": "hepta.belief-ndu-encoder.independent-math-review.v1",
+  "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+  "reviewer": "natural_inputs_decoder",
+  "paper": {
+    "path": "BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+    "bytes": 15540,
+    "lines": 245,
+    "sha256": "6ba4daa90100aeb3615ca05afddfd4bbab7a9527d4b0161b3e484211385b3b75",
+    "git_blob": "bbfb4f8322f1a6df8e24bb1c77dfb1150d316343"
+  },
+  "source_freeze": {
+    "bytes": 2882,
+    "sha256": "2ea50c64837e2c3cd53304d0b2d11b05fcf3963b26e69c86504d0ec04ce357ad",
+    "git_blob": "ca133c508495c65e967ab7142e58ff48f0b70802"
+  },
+  "immutable_source_map": {
+    "git_blob": "853e496513d360099d00ee3a355692d1fe56d350",
+    "bytes": 5076,
+    "sha256": "cc69f605ebdeec38be48df81a56f23ffdd0d1c942a0093f02520d49846c48168"
+  },
+  "manual_checks": 29,
+  "findings": [
+    {
+      "id": "M01",
+      "topic": "Encoder 与可见记忆的充分性",
+      "status": "PASS_SOURCE_MATH",
+      "conclusion": "状态 (b0,m0) 必须决定动作、完整联合核、可见更新、终止评分和费用；embedding 维度或重构质量不能代替此条件。"
+    },
+    {
+      "id": "M02",
+      "topic": "联合 Bayes 更新及零支持",
+      "status": "PASS_SOURCE_MATH",
+      "conclusion": "式(1)的 m_jy、q_y、正质量 posterior 正确；q=0 不作除法，但所有历史的策略/费用/源字段仍完整定义，未将隐藏 j 直接提供给 actor。"
+    },
+    {
+      "id": "M03",
+      "topic": "终止评分揭示反例",
+      "status": "PASS_SOURCE_MATH",
+      "conclusion": "按文中固定参数，真实两点 law 的 RHS=-sqrt(5)/4，H(u)=2u，故 u=-sqrt(5)/8；先平均评分则 -1/4，差式与方向正确。本核验仅纸面恒等式。"
+    },
+    {
+      "id": "M04",
+      "topic": "全信息 critic 混合反例",
+      "status": "PASS_SOURCE_MATH",
+      "conclusion": "全信息状态最优值为0，但同一盲历史只能选同一个动作，均值-1/2经 H^{-1} 成-1/4；该反例准确区分两种策略类。"
+    },
+    {
+      "id": "M05",
+      "topic": "真实 quadratic critic",
+      "status": "PASS_SOURCE_MATH",
+      "conclusion": "原 _form 是 posterior^T C posterior，_gradient 使用 (C+C^T)posterior；_branch 同时包含质量/后验项与 posterior^T dC posterior 显式项。c*11^T 在归一 belief 上恒为 c。源码类型不证明 Bellman 校准。"
+    },
+    {
+      "id": "M06",
+      "topic": "Delta 与费用单位",
+      "status": "PASS_SOURCE_MATH",
+      "conclusion": "式(2)正确对应 H_Delta、Delta 风险缩放及 Delta*r 费率项。所有后续微分在 rho/lambda/beta/Delta 固定下成立，单槽总费用不能再重复乘 Delta。"
+    },
+    {
+      "id": "M07",
+      "topic": "共同不变盒",
+      "status": "PASS_SOURCE_MATH",
+      "conclusion": "beta*M<=1 给 continuation functional 的非负坐标导数，常值向量保持；下界 -M-Delta*R>=H_Delta(-M)，上界<=0。严格递增逆函数遂将输出保持在 [-M,0]。"
+    },
+    {
+      "id": "M08",
+      "topic": "一步值收缩",
+      "status": "PASS_SOURCE_MATH",
+      "conclusion": "continuation 偏导 q_i[1-beta(v_i-mu)/z] 非负且和1，H'_Delta>=1+(rho-lambda)Delta，因此 sup 范数 Lipschitz 常数是 C；此结论不约束独立 Bayes 导数。"
+    },
+    {
+      "id": "M09",
+      "topic": "完整可见策略的有限取得",
+      "status": "PASS_SOURCE_MATH",
+      "conclusion": "在同一非空有限动作/观察与共同记忆更新下，逆向归纳取得每个 max；完整确定历史策略也覆盖任一模型中的零概率历史。全局最优范围只限该声明策略类。"
+    },
+    {
+      "id": "M10",
+      "topic": "式(6)-(7)质量微分",
+      "status": "PASS_SOURCE_MATH",
+      "conclusion": "w dmu=sum dF_i-mu dw，w ds2=sum(2v_i dF_i-v_i^2 dw_i)-s2 dw；代入 d(wu) 得到原 A_i 与 B_i，特别 B_i=u-c_u mu+c_u beta(v_i^2-2mu^2+s2)/(2z)，没有遗漏固定费用的微分。"
+    },
+    {
+      "id": "M11",
+      "topic": "A_i 的界",
+      "status": "PASS_SOURCE_MATH",
+      "conclusion": "|v_i-mu|<=M、z>=1、c_u<=C 给 0<=A_i<=C(1+beta*M)，不含 q_i 或 w 的倒数。"
+    },
+    {
+      "id": "M12",
+      "topic": "B_i 的界",
+      "status": "PASS_SOURCE_MATH",
+      "conclusion": "u-c_u mu∈[-M,CM]，C<1 故绝对值<=M；|v_i^2-2mu^2+s2|<=2M^2，遂有 |B_i|<=M+C*beta*M^2。风险项的 Delta 已正确抵消。"
+    },
+    {
+      "id": "M13",
+      "topic": "锥上的线段与零质量延拓",
+      "status": "PASS_SOURCE_MATH",
+      "conclusion": "产品锥 w_i>=0,-Mw_i<=F_i<=0 是凸集。F_i^2/w_i<=M^2*w_i 保证其在零质量端连续延拓为0；总质量零时 |F|<=Mw。以相同正小量作内部正则化后线段积分并取极限，式(9)覆盖不同零支持。"
+    },
+    {
+      "id": "M14",
+      "topic": "逐层聚合",
+      "status": "PASS_SOURCE_MATH",
+      "conclusion": "前缀为叶质量合并，D_t<=D_D；共同 G 给 S_D<=M*D_D。逐父节点加总式(9)得到 S_t<=A*S_{t+1}+B*D_{t+1}，不存在隐藏分支数乘子。"
+    },
+    {
+      "id": "M15",
+      "topic": "式(10)常数与深度",
+      "status": "PASS_SOURCE_MATH",
+      "conclusion": "反向代入得 L_D=M*A^D+B*sum A^k；根质量均1故 S0就是值差。A可能大于1，原文未冒称深度无关；A<1的充分且等价条件 beta*M<Delta*(rho-lambda) 正确。"
+    },
+    {
+      "id": "M16",
+      "topic": "退化边界",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "conclusion": "没有除以 M、beta 或 A-1；M=0 是零值/零费用极限，beta=0 与零质量孩子均可处理，A=1 时有限几何和仍有定义。实数定理的 M=0 并非当前 native API 准入承诺。"
+    },
+    {
+      "id": "M17",
+      "topic": "Encoder 初始 belief 推前",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "conclusion": "固定同一个完整 history->action 映射时，初始隐藏状态到完整可见路径形成随机矩阵 L^pi；L1收缩证明式(11)。把同一 belief-feedback 程序分别喂两个 belief 后得到不同动作表，不满足该固定策略比较前提。"
+    },
+    {
+      "id": "M18",
+      "topic": "共同策略空间的 supremum",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "conclusion": "式(11)对同一个完整策略类统一成立，故可对两侧取 max。此步骤不能换成能读隐藏 j 的策略类；初始可见记忆与可行动作合同必须相同。"
+    },
+    {
+      "id": "M19",
+      "topic": "受控联合核耦合",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "conclusion": "先耦合初始隐藏状态；首次隐藏/观察不同时刻前，两侧共同历史选择同动作，联合行的 mismatch<=epsilon_t。并集界加上初值 TV，再边际化到可见路径，证明式(12)。适应控制及之后可能返回同状态不损害该上界。"
+    },
+    {
+      "id": "M20",
+      "topic": "Count 投影的限定",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "conclusion": "额外观察计数投影须在每个共同历史有统一条件 TV 界，并定义完整后续策略。隐藏联合质量投影不能无后验/路径论证直接冒充这个窄界，删除正质量分支也不豁免策略定义。"
+    },
+    {
+      "id": "M21",
+      "topic": "TV/L1 与最大差",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "conclusion": "TV=半个L1，因此路径 TV 误差给 2L_D*delta_path；两值都在共同盒故可取 min(M,...)。论文未通过源码或摘要制造真实校准 delta。"
+    },
+    {
+      "id": "M22",
+      "topic": "实际选择策略的 regret",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "conclusion": "统一误差同时控制近似最优值及同一实际选择完整策略，再加规划 gap，式(14)为2E+epsilon_plan。只比较两个已优化根值不足以得到此结论。"
+    },
+    {
+      "id": "M23",
+      "topic": "终值、费率、数值误差传播",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "conclusion": "终值误差乘 C^D；费率误差每层先乘 Delta*C，再按 C^k传播；完整 backup输出数值误差直接按 C^k传播。分解中的每个混合比较都须保持共同盒、合同与完整策略。"
+    },
+    {
+      "id": "M24",
+      "topic": "统一 critic 残差",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "conclusion": "由 sup范数收缩逐层递推得 C^D eta_G+sum C^t eta_t，式(16)正确。样本平均平方残差不等于这里需要的统一残差。"
+    },
+    {
+      "id": "M25",
+      "topic": "Actor 残差与策略损失",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "conclusion": "同一 critic 上的近似贪心 gap zeta_t 将固定策略残差界变为 eta_t+zeta_t；与最优侧再比较，得2C^D eta_G+sum C^t(2eta_t+zeta_t)。"
+    },
+    {
+      "id": "M26",
+      "topic": "固定目标的更新判据",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "conclusion": "真实新旧值各有独立误差界时，报告增益超过二者之和才推出式(18)严格改善。更改 rho/lambda/beta、评分或费用合同不是同一任务的改善，未知物理/统计/模型误差不能取0。"
+    },
+    {
+      "id": "M27",
+      "topic": "实际 history 接口",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "conclusion": "原 types 分开首动作、已观察label/context、次动作和终值合同；原 validator 明确 local width1..4、terminal_nodes<=128、总count<=10^9且仍遍历零count分支。未重新编译或运行历史图；本轮只确认所提供types/input源码。"
+    },
+    {
+      "id": "M28",
+      "topic": "连续时间接线范围",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "conclusion": "本文是固定有限事件时钟与完整可见策略的定理。旧CTMC sample-and-hold论文还有独立的状态、控制与域条件，不能仅凭引用就把连续 belief过程或物理 HCSN 当成有限全可观察 CTMC。"
+    },
+    {
+      "id": "M29",
+      "topic": "值稳定性与自然能力的范围",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "conclusion": "无q_min结论只约束共同完整路径 law 的值差，不单独约束稀有后验的梯度；也不证明自然encoder充分性、真实联合核校准、generation身份真实性或全局神经参数最优。"
+    }
+  ],
+  "required_revisions": [],
+  "source_identity": {
+    "status": "PASS_15_IMMUTABLE_OBJECTS_90_METADATA_CHECKS",
+    "objects": 15,
+    "checks": 90,
+    "failed": 0,
+    "algorithm": "UTF-8 byte length, line count and SHA256; freeze/source-basis/candidate crosslinks",
+    "content_addressed_originals": true,
+    "local_before_after_claimed": false,
+    "full_current_immutable_source_bodies_cached": true
+  },
+  "review_scope": {
+    "paper_full_lines": 245,
+    "basis_runtime_full_texts": [
+      "research_moment_history_types.rs",
+      "research_moment_graph_input.rs",
+      "moment_ndu.rs",
+      "moment_ndu_range_v2.rs",
+      "joint_mass_trainable_critic_v1/__init__.py",
+      "joint_mass_trainable_critic_v1/contract.py",
+      "joint_mass_trainable_critic_v1/core.py",
+      "joint_mass_trainable_critic_v1/work.py"
+    ],
+    "prior_theory_peer_reused": "PORTFOLIO_SEMANTICS_AND_FINITE_CTMC_V2_ZH.md at unchanged 4c65ffe99ce4b4c49b7694391f1c5e5b4cedab71d8ad894392458d1c0d129991; this review also verified its exact immutable body",
+    "native_graph_compiler_recompiled": false,
+    "reference_results_recomputed": false
+  },
+  "assumptions_tested": [
+    {
+      "condition": "相同终止评分",
+      "necessity": "若一叶路径律完全相同而 G 改变，路径 L1 差为0但值可变；原文已固定 G，并在(15)另算终值误差。"
+    },
+    {
+      "condition": "相同可见完整策略与记忆",
+      "necessity": "若一侧允许读隐藏 j，固定策略 pushforward 与耦合前提失效；原文2.2反例和5.1已明确排除。"
+    },
+    {
+      "condition": "相同费用与共同盒",
+      "necessity": "改变模型同时改变实际 planner 工作费用，需要独立费用误差项。共同盒是 cone/coefficient 和递归界的必要使用条件；未知项不能取0。"
+    },
+    {
+      "condition": "统一误差和统一残差",
+      "necessity": "所有历史、状态、动作的条件误差界是前提；少数采样历史或训练平均损失不推出该前提。"
+    }
+  ],
+  "environment_record": {
+    "local_supplementary_read": "exec-server transport disconnected; executor key changed during session recovery",
+    "script_started": false,
+    "retries": 0,
+    "resolution": "Switched to the exact immutable Git blob IDs supplied by ROOT, verified all fifteen objects and source crosslinks. No local after-read was claimed.",
+    "scientific_failure": false
+  },
+  "operations": {
+    "candidate_imports": 0,
+    "ast_parses": 0,
+    "numeric_cases": 0,
+    "roots": 0,
+    "models": 0,
+    "training": 0,
+    "compilations": 0,
+    "test_runs": 0,
+    "provider_jobs": 0,
+    "git_ref_updates": 0
+  },
+  "claims_not_established": {
+    "natural_encoder_sufficiency": null,
+    "true_joint_kernel_calibration": null,
+    "physical_cost_error": null,
+    "positive_posterior_floor": null,
+    "neural_global_optimality": null,
+    "complete_ieee_roundoff_bound": null
+  },
+  "conclusion": "在明确的有限共同任务、可见完整策略、固定参数/费用及共同盒条件下，全部数学结论与所列源码语义相符，无必修改动。无 q_min 是值稳定性结论，不能升级为稀有后验梯度稳定、自然校准或真实模型最优性。"
+}
