@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.uniformization-independent-reference.source-candidate.v1",
+  "status": "SOURCE_ONLY_WAITING_ROOT_PEER",
+  "author": "general_ndu_solver",
+  "source_root": "/workspace/scratch/ca8ebade3ce1/general_persistent/uniformization_independent_reference_source_v1",
+  "freeze": {
+    "path": "SOURCE_FREEZE_V1.json",
+    "bytes": 5240,
+    "lines": 147,
+    "sha256": "0dd8ba8472cb1d0478adb96db5cdc95a3f36a640e55fece4cb065b4fc165c6ae",
+    "git_blob_sha1": "543716b5269dc60021d1e6fabbf4061467f6c131"
+  },
+  "locations": {
+    "path": "SOURCE_LOCATIONS_V1.json",
+    "bytes": 6961,
+    "lines": 134,
+    "sha256": "1d2178b0d0a7326ee9acc87fec394f5da09cd8bddf225f106c087542e2d01482",
+    "git_blob_sha1": "a90655c7046424f415706a936631acfbcaf2fcc6"
+  },
+  "core": "science_repo/uniformization_block_reference_v1/block_reference.py",
+  "guard": "science_repo/uniformization_block_reference_v1/reference_guard.py",
+  "fixtures": "science_repo/uniformization_block_reference_v1/fixtures.py",
+  "theory": "METHOD_REFERENCE_AND_ANCHORS_V1_ZH.md",
+  "qualification_plan": "QUALIFICATION_PLAN_V1_ZH.md",
+  "budget": "CALL_AND_REPRESENTATION_BUDGET_V1.json",
+  "basis": "BASIS_IDENTITIES_V1.json",
+  "author_readback": "AUTHOR_SOURCE_READBACK_V1.json",
+  "candidate_source_freeze_sha256": "43aef9b4d281b39c158db60cc4c005d8cc269b99dd0eab5d2b7468022603bc45",
+  "candidate_core_not_read_by_reference_author": true,
+  "reference_method": "Original hQ/hD full signed 2N block exponential, fixed Taylor degree 64; no uniformization recurrence or candidate Work.",
+  "planned_cases": {
+    "positive": 9,
+    "rejection": 23,
+    "total": 32,
+    "reference_calls": 9,
+    "reference_on_rejections": 0,
+    "reference_operations": 171212
+  },
+  "reference_limits": {
+    "input_bits": 64,
+    "result_bits": 196608,
+    "operation_limit": 76000,
+    "max_call_ns": 5000000000
+  },
+  "hand_anchors": [
+    "h=0 with nonzero Q and D",
+    "Q=0,D nonzero -> F=hD",
+    "J=0 does not imply true F=0",
+    "x4,m1 -> L0",
+    "noncommuting three-state commutator",
+    "dense four-state x4/z8/J32/m31",
+    "legal negative D=-Q/2",
+    "2^-63 rate and nonzero direction",
+    "one-state nonzero horizon, D0"
+  ],
+  "workflow": {
+    "before_reference": "All 32 candidate raw records and input identities persist and seal before importing reference modules.",
+    "strict_comparison": "Reference error upper endpoint must fit candidate bound; mere interval overlap is not coverage.",
+    "reference_inconclusive": "Retain and fail qualification; no higher K, changed cases or added floating tolerance.",
+    "deadline_case": "R23 preexpired only, not late-signal coverage.",
+    "full_runner_created_here": false,
+    "actual_run": null,
+    "actual_launch_authority": "ROOT final gate, then Runtime sole execution."
+  },
+  "scope": {
+    "finite_affine_ctmc_only": true,
+    "natural_calibration": null,
+    "physical_host_cost": null,
+    "actual_precision_or_speed_claim": null,
+    "execution_permission": "DENY_ALL"
+  },
+  "identity": {
+    "local_payload_files": 15,
+    "active_python_files": 4,
+    "ast_runs": 0,
+    "python_imports": 0,
+    "reference_calls": 0,
+    "candidate_calls": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "scientific_executions": 0,
+    "git_requests": 0
+  },
+  "logical_groups": {
+    "reference_runtime": 324,
+    "fixtures": 193,
+    "proof_and_anchors": 158,
+    "qualification_plan": 134,
+    "fixed_budget": 179,
+    "basis_map": 91,
+    "exact_basis": 433,
+    "dependency_metadata": 62,
+    "author_identity": 237
+  },
+  "preserved_previous_projects_unchanged": true
+}

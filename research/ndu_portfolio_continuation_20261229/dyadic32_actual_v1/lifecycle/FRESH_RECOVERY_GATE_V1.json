@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.dyadic32.recovery-fresh-inspect.v1",
+  "recovery_record_blob": "0bac51fc7739eb290f58faf8703711eb164607a9",
+  "root_explicit_authorization": true,
+  "inspect_job": "1a2cae9cf8c-13a23-229f",
+  "inspect_terminal": "succeeded",
+  "inspect_exit": 0,
+  "clock": {
+    "current_time": "2026-12-31 07:04:40 UTC"
+  },
+  "original_record": {
+    "account": "qiqian",
+    "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+    "created_at": "2026-12-31T06:52:08.796664+00:00",
+    "digest": "e0185c7e8b304f7a0c55f23173bdcd1664907d850ba5581931b2d6c26b4b973c",
+    "effects": {},
+    "evaluation": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+          "active_runtime_count": 0,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [],
+          "capacity_observation": {
+            "allocation_guarantee": false,
+            "atomic_snapshot": false,
+            "list_count": 0,
+            "reason": "TWO_READOUTS_AGREE",
+            "reported_count": 0,
+            "schema": "hepta.inventory.capacity.v1",
+            "status": "consistent"
+          },
+          "completed_at": "2026-12-31T06:52:08.790038+00:00",
+          "observed_at": "2026-12-31T06:51:53.142027+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 15.649,
+      "observed_at": "2026-12-31T06:52:08.790314+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    },
+    "events": [
+      {
+        "at": "2026-12-31T06:52:08.796695+00:00",
+        "event": "planned"
+      },
+      {
+        "at": "2026-12-31T06:52:33.339552+00:00",
+        "event": "execution_claimed"
+      },
+      {
+        "at": "2026-12-31T06:52:55.270121+00:00",
+        "error_code": "BOOTSTRAP_OPERATION_FAILED",
+        "event": "pre_effect_preparation_failed"
+      }
+    ],
+    "execution_configuration": {
+      "network": "provider_default",
+      "visibility": "authenticated_account_runtime"
+    },
+    "intent": {
+      "accelerator": "cpu",
+      "artifacts": [
+        "DYADIC32_DELIVERY.json",
+        "DYADIC32_EVIDENCE_00.zip",
+        "DYADIC32_EVIDENCE_01.zip"
+      ],
+      "colab_resource_contract": {
+        "limits": {
+          "max_artifact_bytes": 33554432,
+          "max_output_bytes": 8388608,
+          "max_wall_seconds": 600,
+          "max_work_file_bytes": 1073741824
+        },
+        "name": "public-ml-600s-work1g-art32m-v1",
+        "schema": "hepta-colab-resource-v2",
+        "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+      },
+      "colab_resource_profile": "public-ml-600s-work1g-art32m-v1",
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "requested_account": "qiqian",
+      "requested_provider": "colab",
+      "source_sha256": "ea1bc4594e3a3f2353b0d0b71fccf11687943da94c89160f3e9217c75346fd6c",
+      "timeout": 300
+    },
+    "last_error": "BOOTSTRAP_OPERATION_FAILED",
+    "lease_until": 1798700828.7966917,
+    "provider": "colab",
+    "provider_request_id": "hc-a11ecffb893a1734c8e4b1d240d62a36f85a208c",
+    "provision_key": "hc-a11ecffb893a1734c8e4b1d240d62a36f85a208c",
+    "receipts": {},
+    "request_id": "ndu-dyadic32-ca8ebade3ce1-v1",
+    "router_version": "0.1.11-private-owned-encoder-v1+adoption-v1",
+    "schema": "hepta-compute-job-v1",
+    "source": "/home/qian-qi/.local/state/hepta-compute/jobs/a11ecffb893a1734c8e4b1d240d62a36f85a208c9d69c19c86e934552a5791c5/source.py",
+    "state": "PLANNED",
+    "updated_at": "2026-12-31T06:52:55.270099+00:00"
+  },
+  "checks": {
+    "same_request": true,
+    "same_intent": true,
+    "empty_effects": true,
+    "empty_receipts": true,
+    "no_adapter_job_id": true,
+    "lease_unexpired": true,
+    "unchanged_caps": true
+  },
+  "invocation": {
+    "args": [
+      "execute",
+      "--request-id",
+      "ndu-dyadic32-ca8ebade3ce1-v1"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "host": "rog",
+    "idempotency_key": "ndu-dyadic32-pre-effect-resume-ca8ebade3ce1-v1",
+    "memory_max_bytes": 536870912,
+    "nice": 10,
+    "timeout_seconds": 600
+  },
+  "scientific_execution_budget_total": 1,
+  "no_automatic_recovery_retry": true
+}

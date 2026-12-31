@@ -1,0 +1,203 @@
+{
+  "schema": "hepta.adaptive-sampling-ndu.independent-math-review.v1",
+  "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+  "reviewer": "natural_inputs_decoder",
+  "author": "ROOT",
+  "source": {
+    "path": "ADAPTIVE_SAMPLING_TIME_UNIFORM_NDU_V1_ZH.md",
+    "git_blob": "c19d9f40de3fecc5b8714ef1d46c95e4c9677bfa",
+    "bytes": 7615,
+    "lines": 121,
+    "sha256": "d3f4764a28e79eff8433978f3db0ff275446ee39589b4a7e81948f5be3e23d2e",
+    "matched": true,
+    "reviewer_alias": true,
+    "original_repository_path": null
+  },
+  "basis": [
+    {
+      "path": "basis/FINITE_INPUT_CALIBRATION_AND_POLICY_V1_ZH.md",
+      "git_blob": "a62e3b8a608d8e4a889de7a456573e76d624f3a1",
+      "bytes": 13510,
+      "lines": 184,
+      "sha256": "1eed6e7df70895ac20ceba74817bcb910ad71d0e73f02294f103b0acccba2122",
+      "matched": true
+    },
+    {
+      "path": "basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+      "git_blob": "bbfb4f8322f1a6df8e24bb1c77dfb1150d316343",
+      "bytes": 15540,
+      "lines": 245,
+      "sha256": "6ba4daa90100aeb3615ca05afddfd4bbab7a9527d4b0161b3e484211385b3b75",
+      "matched": true
+    }
+  ],
+  "review_scope": {
+    "new_paper_full_lines": 121,
+    "new_paper_full_bytes": 7615,
+    "manual_checks": 20,
+    "math_required_revisions": 0,
+    "editorial_clarifications": 1,
+    "basis": "Two previously fully reviewed immutable theory sources, now rechecked by identity",
+    "target_path_note": "The parent supplied a blob, not an original filename; the displayed target path is a reviewer alias."
+  },
+  "checks": [
+    {
+      "id": "A01",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "两个时钟及可预测选行",
+      "finding": "采集时刻t与生成层ell分开。R_t在结果前对F_{t-1}可测；若用新的选行随机币，必须先纳入结果前信息。不能按已经显露的结果重排行来冒充可预测选择。"
+    },
+    {
+      "id": "A02",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "固定条件律",
+      "finding": "式(1)直接给给定完整过去和被选行的同一q_j。它足以支持鞅论证，不要求各行彼此独立，但不能只凭来源hash、相关片段或变化中生成器宣称条件律固定。"
+    },
+    {
+      "id": "A03",
+      "status": "PASS",
+      "subject": "Bernoulli中心化对数MGF",
+      "finding": "f(0)=f'(0)=0，指数倾斜后的Bernoulli方差<=1/4；lambda>=0时积分两次给f(lambda)<=lambda^2/8。p=0或1的退化行同样成立，无正支持分母。"
+    },
+    {
+      "id": "A04",
+      "status": "PASS",
+      "subject": "指数超鞅",
+      "finding": "可预测指示I_t=1{R_t=j}在条件期望中已知；I=0时乘子1，I=1时由条件MGF门乘子期望<=1。因此M_t非负、可积、M_0=1且为超鞅。"
+    },
+    {
+      "id": "A05",
+      "status": "PASS",
+      "subject": "Ville与无穷采样时钟",
+      "finding": "首达sigma和sigma∧T是有界停时，E M_{sigma∧T}<=1；在sigma<=T事件上值至少e^L，非负性给有限T界，再由事件单调极限得到全部t覆盖。不把E M_sigma在无界停时处未经条件地置1。"
+    },
+    {
+      "id": "A06",
+      "status": "PASS_WITH_EDITORIAL_CLARIFICATION",
+      "subject": "零访问与singleton",
+      "finding": "N=0时不形成经验频率，应在统一TV记号中用预声明合法备用律作扩展；d>=2用半径1。d=1的完整真实结果域只有唯一合法律，半径0正确。§1泛称N=0半径1应按§3/§5限定，见S01。"
+    },
+    {
+      "id": "A07",
+      "status": "PASS",
+      "subject": "epoch固定lambda系数",
+      "finding": "对固定j,e,A，epsilon=sqrt(L/(2m))且lambda=4epsilon是预先确定常数。若N∈[m,2m)、S/N>epsilon，则logM>4epsilon^2N-2epsilon^2N=2Nepsilon^2>=L。系数、方向和严格事件均正确。"
+    },
+    {
+      "id": "A08",
+      "status": "PASS",
+      "subject": "子集及epoch并集",
+      "finding": "2^d-2个非空真子集覆盖TV单侧最大值，补集已处理另一方向。每个epoch合计风险alpha_j/((e+1)(e+2))，望远镜和为1；故所有j,e,t共同事件总失败率至多sum alpha_j。"
+    },
+    {
+      "id": "A09",
+      "status": "PASS",
+      "subject": "clip及未访问epoch",
+      "finding": "未截断半径>=1时坏事件为空，clip为1安全。只有正访问数进入epoch公式；未达到的epoch不需出现。全实数定理涵盖全部e，机器公式只在其n<=10^9声明域内使用。"
+    },
+    {
+      "id": "A10",
+      "status": "PASS",
+      "subject": "停样概率含义",
+      "finding": "共同事件逐t成立，所以对任意数据依赖停时tau，Pr(tau<∞且所述界失败)<=alpha；a.s.有限才给无条件覆盖至少1-alpha。正文明确禁止误写为条件于停止的失败率<=alpha。"
+    },
+    {
+      "id": "A11",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "初始律与预算",
+      "finding": "初始输入联合律可以使用同一时间一致事件或单独有效固定事件，但其失败概率必须纳入同一总预算。对生成层取全声明行的最大半径，未访问行不被丢弃。"
+    },
+    {
+      "id": "A12",
+      "status": "PASS",
+      "subject": "forest值与共同完整策略",
+      "finding": "在共同事件内，前稿的确定性耦合和质量加权森林界逐时刻适用，E_t=min(M,2L_D delta_t)。同一完整可见策略/终止G/费用和零质量后继定义保持，策略与审查时间的数据依赖选择无需另按策略个数并集。"
+    },
+    {
+      "id": "A13",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "regret与接受",
+      "finding": "两次统一值误差给2E_tau+epsilon_plan,tau；新旧数值评价的有效误差各再计入，严格增益门保证同一真实J改善。若额外误差仅有概率保证，还需计其共同失败事件；未知值不能填0。"
+    },
+    {
+      "id": "A14",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "改版、漂移与反馈范围",
+      "finding": "固定行的适应访问不等于允许沿同一事件任意改HCSN/encoder/decoder。真实律改变需要新固定版本及有效事件；一次生成中训练反馈要进入联合状态/可见记忆。初始分布漂移与并行完成顺序也不由执行身份自动覆盖。"
+    },
+    {
+      "id": "A15",
+      "status": "PASS",
+      "subject": "整数epoch与log2尾界",
+      "finding": "e=floor_log2(n)，ell_e=ceil_log2((e+1)(e+2))，将该乘积上包为2^ell_e。结合2^d-2<=2^d及已审log2<=25/36，上整除/平方向上半径覆盖式(4)，不会把epoch预算增加误当更小基础alpha。"
+    },
+    {
+      "id": "A16",
+      "status": "PASS",
+      "subject": "u64机器域",
+      "finding": "n<=10^9给e<=29，(e+1)(e+2)<=930，ell_e<=10；A<=25*89*2^40<2^52，B<=72*2^29<2^36。n>0时除数正，平方搜索<=2^40且最多r<=20步，商余上整除在u64内。"
+    },
+    {
+      "id": "A17",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "退化与接口边界",
+      "finding": "d=1/n=0的分支必须先按其声明处理，避免log(2^d-2)或floor_log2(0)。r=0仍可用Q=1并饱和。k+ell_e可能超过63，不可把它当旧fixed-n接口的基础failure_bits，也不可声称新公式已实现。"
+    },
+    {
+      "id": "A18",
+      "status": "PASS_MANUAL_NOT_EXECUTED",
+      "subject": "三个手锚",
+      "finding": "前两例e=10/11且ell=8，A/B分别16000/9与8000/9，上整除1778/889；42^2<1778<=43^2、29^2<889<=30^2。最大域例A/B=569600/9，上整除63289且251^2<63289<=252^2。三锚正确，未执行算法。"
+    },
+    {
+      "id": "A19",
+      "status": "PASS",
+      "subject": "基础失败预算只扣一次",
+      "finding": "alpha_j已经覆盖该行全部epochs，2^-63单位减法只汇总各行的基础alpha_j；不能随实际看过多少n重复扣费。多版本新增事件须在所承诺总体预算内另行处理。"
+    },
+    {
+      "id": "A20",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "未完成的实际前提",
+      "finding": "这里交付完整有限时间一致推导和机器域公式，不建立自然数据的(1)、真实费用、一般参数训练收敛、HIA实现或端到端生成资格。本次仅源码文本/纸面推导与身份校验，0AST/统计执行/候选/模型。"
+    }
+  ],
+  "required_math_revisions": [],
+  "editorial_clarifications": [
+    {
+      "id": "S01",
+      "severity": "NONBLOCKING_TEXT_CLARIFICATION",
+      "location": "Section 1 zero-count sentence, read together with Sections 3 and 5",
+      "finding": "The broad statement N=0 implies recorded radius1 omits the explicitly handled singleton exception. Also qhat is not an empirical law before any sample.",
+      "suggested_wording": "For d>=2 and N=0, record radius1 and extend the displayed law by a predeclared legal fallback; for d=1 the unique law gives radius0 as in Sections3/5.",
+      "effect": "No formula, constant, proof, machine domain or stated statistical coverage needs changing."
+    }
+  ],
+  "decision": "The stated finite-model time-uniform theorem and conservative integer formula are mathematically consistent within their explicit sampling/operator assumptions. There is no execution authorization or empirical calibration conclusion.",
+  "limitations": [
+    "R_t must be predictable before the result in the stated filtration; changing result order based on outcome-dependent completion is not automatically covered.",
+    "The fixed conditional row law in equation(1), actual exhaustive labels and version semantics remain external obligations.",
+    "At a possibly infinite stopping time the valid bound is Pr(tau<infinity and failure)<=alpha, not conditional failure given stopping.",
+    "Machine formula applies only to its declared count/width domain; no new u64 function, compiler or HIA execution has been independently run.",
+    "Extra stochastic error certificates need their own accounted joint probability event; unknown model/fee/numerical errors cannot be filled with zero."
+  ],
+  "operations": {
+    "AST": 0,
+    "candidate_imports": 0,
+    "statistical_evaluations": 0,
+    "integer_radius_evaluations": 0,
+    "fixtures": 0,
+    "root_solves": 0,
+    "models": 0,
+    "compiled_tests": 0,
+    "provider_jobs": 0,
+    "git_ref_updates": 0,
+    "metadata_only_hashes": true
+  },
+  "storage_scope": {
+    "new_local_files": false,
+    "new_local_after_hash": false,
+    "full_text_cached": true,
+    "delivery": "Immutable Git blobs; no full-disk workspace writes"
+  }
+}

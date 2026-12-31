@@ -1,0 +1,330 @@
+{
+  "schema": "hepta.hia-controlled-drift.independent-source-review.v1",
+  "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+  "reviewer": "natural_inputs_decoder",
+  "author": "root",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "logical_review_root": "natural_source_reviews/hia_drift_accumulate_source_v1",
+  "source_origin": {
+    "packet_blob": "d8021c5c6b84397da97b4a0ab8338dcf5682c356",
+    "packet_bytes": 192540,
+    "packet_sha256": "c212959a686bed213aa1c50d3e1a912fa4d4c34faaa493761b12bf2a9d086c67",
+    "map_blob": "13cbe6f9f96a2d23c9d83563324c5de6a9b0fd02",
+    "map_bytes": 4832,
+    "map_sha256": "01aaa0b9374436a7750ccb5ae0860beb945e35b0c83ecd3ba66d0ed7a0f7e163"
+  },
+  "reviewed_freeze": {
+    "path": "SOURCE_FREEZE_V1.json",
+    "bytes": 4380,
+    "sha256": "8ae9ff1443b5daf93c45bcc157b559d3624787d5f861b89be62967e0899f3e8b",
+    "lines": 148
+  },
+  "decision": {
+    "required_changes": [],
+    "confirmed_blockers": 0,
+    "manual_checks": 30,
+    "manual_passes": 30,
+    "source_identity_checks": 56,
+    "source_identity_passes": 56,
+    "source_review_passed": true,
+    "verifier_passed": null,
+    "native_qualification_passed": null,
+    "actual_execution_authorized": false
+  },
+  "read_scope": {
+    "full_new_source_and_controls": [
+      "drift_accumulate.core.json",
+      "METHOD_AND_BOUNDS_V1_ZH.md",
+      "FIXED_CASES_V1.json",
+      "BASIS_IDENTITIES_V1.json",
+      "README.md",
+      "SOURCE_SCOPE_V1.json",
+      "SOURCE_FREEZE_V1.json",
+      "SOURCE_CANDIDATE_V1.json",
+      "SOURCE_READBACK_V1.json"
+    ],
+    "full_additional_texts": [
+      "basis/hepta/build_hia_safe_core.py",
+      "basis/hcsn/mac32.core.json",
+      "basis/hcsn/MAC32_README.md",
+      "basis/CONTROLLED_DRIFT_ROOT_ACCEPTANCE_V1.json"
+    ],
+    "selected_upstream_segments": [
+      {
+        "path": "basis/hepta/hia_safe_core.py",
+        "ranges": [
+          [
+            1,
+            245
+          ],
+          [
+            431,
+            633
+          ],
+          [
+            634,
+            969
+          ]
+        ],
+        "scope": "Profile/limits/assumptions, used primitive model, artifact validation and obligations; not all969 lines."
+      },
+      {
+        "path": "basis/hepta/hia_program_runtime.py",
+        "ranges": [
+          [
+            1,
+            121
+          ],
+          [
+            176,
+            283
+          ],
+          [
+            437,
+            502
+          ]
+        ],
+        "scope": "Used scalar operations and invoke/ret path; not whole612-line interpreter."
+      }
+    ],
+    "inherited_previously_audited_math": [
+      "basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+      "basis/CONTROLLED_DRIFT_INDEPENDENT_REVIEW_V1.json"
+    ],
+    "byte_identity": "All17 complete UTF8 bodies checked against immutable packet/map/controls and cached texts rehashed after review. No local-filesystem after-read check asserted."
+  },
+  "checks": [
+    {
+      "id": "H01",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "精确五参数域",
+      "evidence": "Core; METHOD §2",
+      "conclusion": "五参数均u64，域限制 N,N'≤10^9、N'∈{N,N+1}、Q=2^s且0≤s≤20、a≤Q、u≤NQ；没有隐式裁剪非法入口。"
+    },
+    {
+      "id": "H02",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "计数与安全后继",
+      "evidence": "Core ops5–7; METHOD §§3–5",
+      "conclusion": "计数上限guard先于N+1；N+1≤1000000001<2^30，合法路径不溢出。"
+    },
+    {
+      "id": "H03",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "零次或一次访问",
+      "evidence": "Core ops8–9",
+      "conclusion": "两checked subtraction要求N'≤N+1且N'≥N，恰为两种合法变化；倒退和一次加二拒绝。"
+    },
+    {
+      "id": "H04",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "分母非零及上限",
+      "evidence": "Core ops10–11",
+      "conclusion": "Q−1先排零，再限制Q≤2^20；幂检验不能因Q=0错误通过。"
+    },
+    {
+      "id": "H05",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "幂次充要条件",
+      "evidence": "Core ops12–13; METHOD §4",
+      "conclusion": "正整数Q有Q&(Q−1)=0当且仅当二幂；checked 0−nonpower_bits成功恰要求位集零。"
+    },
+    {
+      "id": "H06",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "漂移范围先于乘法",
+      "evidence": "Core op14",
+      "conclusion": "Q−a先于含a乘法，给a/Q∈[0,1]；有效真实漂移上界仍是外部假设。"
+    },
+    {
+      "id": "H07",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "旧账本不变量",
+      "evidence": "Core ops15–16",
+      "conclusion": "已准入域的NQ精确，随后NQ−u限制旧账本；大u64不能利用容量回绕被接纳。"
+    },
+    {
+      "id": "H08",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "wrapping乘法精确性",
+      "evidence": "Core ops15,17,18; METHOD §4",
+      "conclusion": "由10^9<2^30、Q≤2^20、a≤Q，NQ/N'Q/N'a均<2^50；reached domain上wrap与自然数乘法相同。"
+    },
+    {
+      "id": "H09",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "未裁剪和精确性",
+      "evidence": "Core op19; METHOD §4",
+      "conclusion": "u≤NQ且N≤N'给u+N'a≤2N'Q<2^51<2^64；合法路径不溢出。"
+    },
+    {
+      "id": "H10",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "min与闭不变量",
+      "evidence": "Core ops20–21 and ret",
+      "conclusion": "unsigned less-than和select给min(u+N'a,N'Q)；等号时选容量同值，0≤u'≤N'Q。"
+    },
+    {
+      "id": "H11",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "return域反向证明",
+      "evidence": "METHOD §5; ordered guards",
+      "conclusion": "五参数已是u64时，非法域必在对应checked subtraction拒绝；先行guard排除回绕绕过。此为pinned Core语义证明，未验证ELF。"
+    },
+    {
+      "id": "H12",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "空行边界",
+      "evidence": "METHOD §4",
+      "conclusion": "N=N'=0强制u=0输出0；核不做U/N，多结果零样本统计半径仍外部取1，singleton另处理。"
+    },
+    {
+      "id": "H13",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "文本与ABI域",
+      "evidence": "METHOD §§2,7; fixed cases",
+      "conclusion": "所有参数/预期返回为十进制字符串，R12保留18446744073709551615；外部超u64须先拒绝，不截断。"
+    },
+    {
+      "id": "H14",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "结构/操作数",
+      "evidence": "Core; SOURCE_SCOPE",
+      "conclusion": "1函数/1block/5参数/1返回/21ops/1ret，7opcode，effects仅trap；462是22次ops纸面上限，不含ret及包装。"
+    },
+    {
+      "id": "H15",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "profile1结构兼容",
+      "evidence": "safe_core:63–81,182–238",
+      "conclusion": "所读profile容许primitive Core v1..v8、1fn、16blocks、64ops、6ABI words及read/write/trap子集；本源满足该结构范围，未调用验证器。"
+    },
+    {
+      "id": "H16",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "opcode/类型闭集",
+      "evidence": "safe_core:63–81; Core",
+      "conclusion": "const、checked sub/add、wrap mul、bit.and、compare.lt、select及u64/bool都在所钉源码闭集。"
+    },
+    {
+      "id": "H17",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "独立模型语义",
+      "evidence": "safe_core:431–633",
+      "conclusion": "checked sub坏路径unsigned a<b，加法回绕检测，乘法u64归一，compare.lt为unsigned，select按非零条件选；与纸面语义一致。"
+    },
+    {
+      "id": "H18",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "未使用guard的trap",
+      "evidence": "safe_core:574–584; runtime:458–494",
+      "conclusion": "模型/解释器按操作顺序处理trap，未引用输出不消除操作；最终native保留性仍需字节级义务。"
+    },
+    {
+      "id": "H19",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "解释器对应/计数",
+      "evidence": "runtime:81–93,213–265,458–494",
+      "conclusion": "所读scalar算术/比较/select/invoke路径一致；解释器另有invocation/ret工作，21ops不是实际VM ticks或费用。"
+    },
+    {
+      "id": "H20",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "机器码义务范围",
+      "evidence": "safe_core:55–61,634–969; METHOD §6",
+      "conclusion": "caller_contract_nonvacuous须SAT；bounds、SysV、termination、refinement四项须UNSAT。unknown/timeout/unsupported/身份不符不能通过，纸面审不替代求解。"
+    },
+    {
+      "id": "H21",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "工具链与映像身份",
+      "evidence": "METHOD §§6,8; candidate",
+      "conclusion": "归档Python不是完整安装；未来须固定全部producer/checker依赖、Z3 4.15.4、Core/object/final ELF。当前安装身份/RUN未知。"
+    },
+    {
+      "id": "H22",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "P01–P05纸面锚",
+      "evidence": "fixed cases; METHOD §7",
+      "conclusion": "零行、首次零/全漂移、16+11=27及80在新容量88内正确；P05归一化10/11。未调用候选。"
+    },
+    {
+      "id": "H23",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "P06–P10纸面锚",
+      "evidence": "fixed cases; METHOD §7",
+      "conclusion": "覆盖未访问行漂移、已饱和、Q=1、末次计数递增、最大和；最大容量1048576000000000及和2097152000000000与域一致。"
+    },
+    {
+      "id": "H24",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "十二拒绝固定输入",
+      "evidence": "fixed cases R01–R12",
+      "conclusion": "覆盖计数上限/倒退/加二、零/超大/奇偶非幂Q、a>Q、u超容量、空行非零及完整u64最大u；目前只是预声明。"
+    },
+    {
+      "id": "H25",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "abort验收",
+      "evidence": "METHOD §§5,7",
+      "conclusion": "未来需拥有的受监督子进程确认SIGABRT；SEGV/超时/加载失败/未知终态不能算正确拒绝。SIGABRT不识别trap code。"
+    },
+    {
+      "id": "H26",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "一次调用/失败保留",
+      "evidence": "METHOD §§7–8; candidate",
+      "conclusion": "22例各一次、输入先保存、原两流/返回/abort保留，不换案例或重试覆盖；实际wrapper/容量/树终态尚待另冻。"
+    },
+    {
+      "id": "H27",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "费用范围",
+      "evidence": "METHOD §8; SOURCE_SCOPE",
+      "conclusion": "462ops+至多22ret不含producer/SMT/ABI/监督/记录/机器指令/host/收费；没有虚构实测成本。"
+    },
+    {
+      "id": "H28",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "真实漂移与全行责任",
+      "evidence": "METHOD §§1,4,8; prior theory",
+      "conclusion": "递推上包以真实η≤a/Q为条件；未访问但变化行也要更新，行全集/版本/观测/预算由外部完整snapshot承担。"
+    },
+    {
+      "id": "H29",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "权限与未接能力",
+      "evidence": "scope; candidate",
+      "conclusion": "没有time-uniform搜索、b/h永久写入、posterior、NDU根或训练；natural calibration/full-ledger ABI未建立，DENY_ALL。"
+    },
+    {
+      "id": "H30",
+      "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+      "topic": "历史与审阅范围",
+      "evidence": "BASIS; MAC32; prior math peer",
+      "conclusion": "旧MAC32只作guard/schema先例，不重核其actual；官方长源仅人工读相关profile/语义段，不声称全语言/编译器/硬件审计。"
+    }
+  ],
+  "next_execution_scope": [
+    "Bind complete installed producer/checker dependencies, fixed solver and final image before claiming verifier/native acceptance.",
+    "Future transport must own cleanup, first-error retention, raw artifacts, byte/resource limits and exact22-case no-retry policy; archived build wrapper alone is not a reviewed transport.",
+    "Return-domain proof concerns five-u64 inputs under pinned Core semantics; external parsing and actual ABI outcomes remain separate.",
+    "Numeric accumulator does not establish true-law drift bounds, sampling assumptions, whole-ledger state transitions, measured costs or calibration."
+  ],
+  "evidence_method": "Manual source/paper reasoning plus JSON/text/SHA/UTF8/line/control metadata only. Fixed case values were checked on paper; no evaluator or fixture was invoked.",
+  "execution": {
+    "ast": 0,
+    "candidate_imports": 0,
+    "fixture_calls": 0,
+    "core_interpreter_calls": 0,
+    "verifier_calls": 0,
+    "smt_calls": 0,
+    "compiler_calls": 0,
+    "native_calls": 0,
+    "models": 0,
+    "provider_allocations": 0,
+    "git_ref_updates": 0
+  },
+  "source_mutated": false,
+  "publication_state": "Independent peer source artifact; immutable retention only. Runtime remains sole execution/ref writer."
+}

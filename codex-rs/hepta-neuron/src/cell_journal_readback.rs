@@ -7,30 +7,38 @@ use codex_hepta_types::StableId;
 
 use super::CellJournalPartitionV1;
 use super::check_journal_limits;
+use super::genesis;
 use super::header;
 use super::replay_journal;
 use crate::AnchorWitnessStore;
 use crate::CellDecisionReceiptV1;
 use crate::CellExecutionError;
 use crate::CellInferenceAdmissionV1;
+use crate::CellKernelV1;
 use crate::CellOwnerSnapshotV1;
 use crate::CellScopeV1;
 use crate::CellStateOwnerV1;
+use crate::CellTemporalSplitReceiptV1;
 use crate::JournalAnchor;
+use crate::SparseConfig;
+use crate::TemporalTraceConfigV2;
 use crate::cell_owner::CellPartitionOwnerV1;
 use crate::journal_lock::LockedFile;
 
 /// An immutable observation of the state at the original witness's head.
 /// Neither the view nor returned data authorizes inference or mutation.
-/// This legacy Sparse-only view requires CJ03 and rejects split-genesis headers.
-pub struct CellOwnerJournalReadbackV1<W: AnchorWitnessStore> {
+/// Replay uses the original typed kernel and defaults to the legacy Sparse
+/// implementation. Ordinary open requires CJ03; split-genesis journals require
+/// the explicit source-bound reopen operation.
+pub struct CellOwnerJournalReadbackV1<W: AnchorWitnessStore, K: CellKernelV1 = SparseConfig> {
     _file: LockedFile,
-    owner: CellPartitionOwnerV1,
+    owner: CellPartitionOwnerV1<K>,
     witness: W,
     head: JournalAnchor,
+    genesis_receipt: Option<CellTemporalSplitReceiptV1>,
 }
 
-impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
+impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalReadbackV1<W, K> {
     /// Open an existing regular file with an authenticated, independent witness
     /// supplied by its host. A shared lock excludes the journal writer. Empty
     /// journals and incomplete or unwitnessed tails require the original owner;
@@ -38,18 +46,36 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
     pub fn open(
         file: File,
         witness: W,
-        specs: Vec<CellJournalPartitionV1>,
+        specs: Vec<CellJournalPartitionV1<K>>,
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {
         check_journal_limits(&specs, max_records)?;
         let header = header(&specs)?;
-        let mut file =
+        let file =
             LockedFile::acquire_shared(file).map_err(|_| CellExecutionError::OwnerUnavailable)?;
+        Self::from_locked(file, witness, specs, header, max_records, None)
+    }
+
+    fn from_locked(
+        mut file: LockedFile,
+        witness: W,
+        specs: Vec<CellJournalPartitionV1<K>>,
+        header: Vec<u8>,
+        max_records: usize,
+        genesis: Option<genesis::JournalGenesis<K>>,
+    ) -> Result<Self, CellExecutionError> {
         let head = witness
             .current()
             .map_err(|_| CellExecutionError::OwnerUnavailable)?
             .ok_or(CellExecutionError::AcknowledgedHistoryMissing)?;
-        let replayed = replay_journal(&mut file, &header, &specs, max_records, Some(head), None)?;
+        let replayed = replay_journal(
+            &mut file,
+            &header,
+            &specs,
+            max_records,
+            Some(head),
+            genesis.as_ref(),
+        )?;
         if !replayed.complete || replayed.head != Some(head) {
             return Err(CellExecutionError::CommitUncertain);
         }
@@ -58,12 +84,16 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
             owner: replayed.owner,
             witness,
             head,
+            genesis_receipt: genesis.map(|bootstrap| bootstrap.receipt),
         };
         readback.require_current()?;
         Ok(readback)
     }
 
-    pub fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError> {
+    pub fn snapshot(
+        &self,
+        scope: &CellScopeV1,
+    ) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError> {
         let snapshot = self.owner.snapshot(scope)?;
         self.require_current()?;
         Ok(snapshot)
@@ -85,7 +115,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
     pub fn pending_inference(
         &self,
         scope: &CellScopeV1,
-    ) -> Result<Option<CellInferenceAdmissionV1>, CellExecutionError> {
+    ) -> Result<Option<CellInferenceAdmissionV1<K>>, CellExecutionError> {
         let pending = self.owner.pending_inference(scope)?;
         self.require_current()?;
         Ok(pending)
@@ -101,5 +131,58 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
             return Err(CellExecutionError::CommitUncertain);
         }
         Ok(())
+    }
+}
+
+impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W, TemporalTraceConfigV2> {
+    /// Observe a complete witnessed split journal through a shared lock.
+    /// The host supplies authenticated original source/target definitions and
+    /// the retained genesis identity. No caller-provided checkpoint is accepted.
+    /// Missing or unwitnessed bytes require the original writer's recovery.
+    pub fn reopen_with_split_genesis(
+        file: File,
+        witness: W,
+        source: CellJournalPartitionV1<TemporalTraceConfigV2>,
+        targets: Vec<CellJournalPartitionV1<TemporalTraceConfigV2>>,
+        identity: Digest32,
+        max_records: usize,
+    ) -> Result<Self, CellExecutionError> {
+        check_journal_limits(&targets, max_records)?;
+        let mut file =
+            LockedFile::acquire_shared(file).map_err(|_| CellExecutionError::OwnerUnavailable)?;
+        if witness
+            .current()
+            .map_err(|_| CellExecutionError::OwnerUnavailable)?
+            .is_none()
+        {
+            return Err(CellExecutionError::AcknowledgedHistoryMissing);
+        }
+        let retained = genesis::read_retained_genesis(
+            &mut file,
+            &witness,
+            source,
+            targets,
+            identity,
+            max_records,
+        )?;
+        let bootstrap = genesis::JournalGenesis::validated(&retained)?;
+        let header = genesis::header(&retained.targets, identity)?;
+        Self::from_locked(
+            file,
+            witness,
+            retained.targets,
+            header,
+            max_records,
+            Some(bootstrap),
+        )
+    }
+
+    /// Return the original genesis frame observation while checking the current
+    /// independent witness. This is not a new migration or activation receipt.
+    pub fn split_genesis_receipt(&self) -> Result<CellTemporalSplitReceiptV1, CellExecutionError> {
+        self.require_current()?;
+        self.genesis_receipt
+            .clone()
+            .ok_or(CellExecutionError::OperationConflict)
     }
 }

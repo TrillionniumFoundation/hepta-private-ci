@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.dyadic.qualification-candidate.v2",
+  "status": "SOURCE_ONLY_NOT_AST_OR_EXECUTED",
+  "logical_root": "/workspace/scratch/ca8ebade3ce1/natural_source_revisions/dyadic_endpoint_qualification_source_v2",
+  "materialized_tree_observed": false,
+  "entry": "qualify_dyadic.py",
+  "source_freeze": {
+    "path": "SOURCE_FREEZE_V2.json",
+    "bytes": 15137,
+    "lines": 439,
+    "sha256": "f74e7bb770dad9449aa268675b3bc66315d01eb820b5369344542a745846b46d"
+  },
+  "source_locations": {
+    "path": "SOURCE_LOCATIONS_V2.json",
+    "bytes": 23810,
+    "lines": 449,
+    "sha256": "36e68f5184773fd7de69b3f54b8d2d8b3062cff826920b5c91194752e780bed3"
+  },
+  "protocol": "PRE_RUN_PROTOCOL_V2_ZH.md",
+  "source_recovery": "SOURCE_RECOVERY_AND_REVISION_V2_ZH.md",
+  "output_limits": "OUTPUT_LIMITS_V2.json",
+  "work_contract": "FIXED_WORK_AND_INPUTS_V2.json",
+  "future_cli": [
+    "python3.12",
+    "-B",
+    "qualify_dyadic.py",
+    "--source-root",
+    "<fresh-materialized-root-from-final-RUN>",
+    "--source-freeze",
+    "<fresh-materialized-root-from-final-RUN>/SOURCE_FREEZE_V2.json",
+    "--source-freeze-sha256",
+    "f74e7bb770dad9449aa268675b3bc66315d01eb820b5369344542a745846b46d",
+    "--output",
+    "<fresh-output-root-from-final-RUN>"
+  ],
+  "actual_output_path": null,
+  "actual_key": null,
+  "actual_route": null,
+  "core_freeze": {
+    "version": 3,
+    "path": "core/SOURCE_FREEZE_V3.json",
+    "sha256": "d27b75c2346d89140c522f596b31ca39a8f067bde57b07e0b7d3337cdfb847d9"
+  },
+  "core_recovery_root_gate": {
+    "path": "reviews/ROOT_CORE_RECOVERY_REVIEW_V3.json",
+    "bytes": 20216,
+    "sha256": "24db03cb8f51505d0cb382b3fd2b6b69347d573f83e984afef1d00c47d03bb8b",
+    "git_blob": "da4f030215bcc1fa294dff2bfa0dd6054bc59f02"
+  },
+  "payload_files": 63,
+  "total_files_with_four_controls": 67,
+  "normal_outputs": 104,
+  "allowed_outputs": 108,
+  "all_file_caps_sum": 35192814,
+  "phase_seconds": 180,
+  "proposed_tree_seconds": 240,
+  "proposed_outer_seconds": 300,
+  "planned_calls": {
+    "quantizer": 24,
+    "original_validate_after_candidate_seal": 8,
+    "work_finish": 8,
+    "directional_moments": 0
+  },
+  "needs_independent_qualification_source_review": true,
+  "needs_final_RUN_gate": true,
+  "final_RUN_must_pin_all_payload_and_four_control_files": true,
+  "delivery_packet_external_to_source_root": true,
+  "candidate_calls": 0,
+  "backend_calls": 0,
+  "scientific_executions": 0
+}

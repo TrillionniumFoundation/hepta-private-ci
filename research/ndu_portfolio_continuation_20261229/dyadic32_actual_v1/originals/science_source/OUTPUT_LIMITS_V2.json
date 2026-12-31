@@ -1,0 +1,554 @@
+{
+  "schema": "hepta.dyadic-qualification.output-limits.v2",
+  "status": "PREDECLARED_NOT_EXECUTED",
+  "normal_files": 104,
+  "allowed_files": 108,
+  "sum_of_all_file_caps": 35192814,
+  "total_science_bytes_cap": 41943040,
+  "per_process_file_size_limit": 2097152,
+  "normal_names": [
+    "CALL_EVENTS.jsonl",
+    "CANDIDATE_SEAL.json",
+    "ENTRY_RECEIPT.json",
+    "MODULE_AFTER.json",
+    "MODULE_BEFORE.json",
+    "POSTSEAL_SEAL.json",
+    "QUALIFICATION.json",
+    "RESOURCE_AFTER.json",
+    "RESOURCE_BEFORE.json",
+    "SCIENCE_MANIFEST.json",
+    "SOURCE_AFTER.json",
+    "SOURCE_BEFORE.json",
+    "TERMINAL_GATE.json",
+    "candidate/P01_one_state_identity.evidence.wire",
+    "candidate/P01_one_state_identity.json",
+    "candidate/P01_one_state_identity.result.bin",
+    "candidate/P01_one_state_identity.source.wire",
+    "candidate/P02_stable_remainder_and_half_up_ties.evidence.wire",
+    "candidate/P02_stable_remainder_and_half_up_ties.json",
+    "candidate/P02_stable_remainder_and_half_up_ties.result.bin",
+    "candidate/P02_stable_remainder_and_half_up_ties.source.wire",
+    "candidate/P03_zero_preservation_and_rare_support_loss.evidence.wire",
+    "candidate/P03_zero_preservation_and_rare_support_loss.json",
+    "candidate/P03_zero_preservation_and_rare_support_loss.result.bin",
+    "candidate/P03_zero_preservation_and_rare_support_loss.source.wire",
+    "candidate/P04_endpoint_birth_and_critic_motion.evidence.wire",
+    "candidate/P04_endpoint_birth_and_critic_motion.json",
+    "candidate/P04_endpoint_birth_and_critic_motion.result.bin",
+    "candidate/P04_endpoint_birth_and_critic_motion.source.wire",
+    "candidate/P05_q61_r0_boundary.evidence.wire",
+    "candidate/P05_q61_r0_boundary.json",
+    "candidate/P05_q61_r0_boundary.result.bin",
+    "candidate/P05_q61_r0_boundary.source.wire",
+    "candidate/P06_q1_r60_boundary.evidence.wire",
+    "candidate/P06_q1_r60_boundary.json",
+    "candidate/P06_q1_r60_boundary.result.bin",
+    "candidate/P06_q1_r60_boundary.source.wire",
+    "candidate/P07_full_source_bit_width.evidence.wire",
+    "candidate/P07_full_source_bit_width.json",
+    "candidate/P07_full_source_bit_width.result.bin",
+    "candidate/P07_full_source_bit_width.source.wire",
+    "candidate/P08_full_shape_and_reversed_remainder_order.evidence.wire",
+    "candidate/P08_full_shape_and_reversed_remainder_order.json",
+    "candidate/P08_full_shape_and_reversed_remainder_order.result.bin",
+    "candidate/P08_full_shape_and_reversed_remainder_order.source.wire",
+    "candidate/R01_bool_spec.json",
+    "candidate/R02_bool_fraction.json",
+    "candidate/R03_bool_q.json",
+    "candidate/R04_qr_bit_budget.json",
+    "candidate/R05_parameter_step_mismatch.json",
+    "candidate/R06_mutable_belief.json",
+    "candidate/R07_duplicate_outcome.json",
+    "candidate/R08_kernel_shape.json",
+    "candidate/R09_negative_belief.json",
+    "candidate/R10_belief_mass.json",
+    "candidate/R11_kernel_mass.json",
+    "candidate/R12_critic_box.json",
+    "candidate/R13_source_bit_overflow.json",
+    "candidate/R14_opaque_evidence_capacity.json",
+    "candidate/R15_preexpired_deadline.json",
+    "candidate/R16_budget_before_second_check.json",
+    "inputs/INPUT_AFTER.json",
+    "inputs/INPUT_MANIFEST.json",
+    "inputs/P01_one_state_identity.bin",
+    "inputs/P02_stable_remainder_and_half_up_ties.bin",
+    "inputs/P03_zero_preservation_and_rare_support_loss.bin",
+    "inputs/P04_endpoint_birth_and_critic_motion.bin",
+    "inputs/P05_q61_r0_boundary.bin",
+    "inputs/P06_q1_r60_boundary.bin",
+    "inputs/P07_full_source_bit_width.bin",
+    "inputs/P08_full_shape_and_reversed_remainder_order.bin",
+    "inputs/R01_bool_spec.bin",
+    "inputs/R02_bool_fraction.bin",
+    "inputs/R03_bool_q.bin",
+    "inputs/R04_qr_bit_budget.bin",
+    "inputs/R05_parameter_step_mismatch.bin",
+    "inputs/R06_mutable_belief.bin",
+    "inputs/R07_duplicate_outcome.bin",
+    "inputs/R08_kernel_shape.bin",
+    "inputs/R09_negative_belief.bin",
+    "inputs/R10_belief_mass.bin",
+    "inputs/R11_kernel_mass.bin",
+    "inputs/R12_critic_box.bin",
+    "inputs/R13_source_bit_overflow.bin",
+    "inputs/R14_opaque_evidence_capacity.bin",
+    "inputs/R15_preexpired_deadline.bin",
+    "inputs/R16_budget_before_second_check.bin",
+    "postseal/P01_one_state_identity.backend.json",
+    "postseal/P01_one_state_identity.checks.json",
+    "postseal/P02_stable_remainder_and_half_up_ties.backend.json",
+    "postseal/P02_stable_remainder_and_half_up_ties.checks.json",
+    "postseal/P03_zero_preservation_and_rare_support_loss.backend.json",
+    "postseal/P03_zero_preservation_and_rare_support_loss.checks.json",
+    "postseal/P04_endpoint_birth_and_critic_motion.backend.json",
+    "postseal/P04_endpoint_birth_and_critic_motion.checks.json",
+    "postseal/P05_q61_r0_boundary.backend.json",
+    "postseal/P05_q61_r0_boundary.checks.json",
+    "postseal/P06_q1_r60_boundary.backend.json",
+    "postseal/P06_q1_r60_boundary.checks.json",
+    "postseal/P07_full_source_bit_width.backend.json",
+    "postseal/P07_full_source_bit_width.checks.json",
+    "postseal/P08_full_shape_and_reversed_remainder_order.backend.json",
+    "postseal/P08_full_shape_and_reversed_remainder_order.checks.json",
+    "postseal/REFUSAL_CHECKS.json"
+  ],
+  "file_caps": [
+    {
+      "path": "CALL_EVENTS.jsonl",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "CANDIDATE_SEAL.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "ENTRY_RECEIPT.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "FAILURE.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "MODULE_AFTER.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "MODULE_BEFORE.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "POSTSEAL_SEAL.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "QUALIFICATION.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "RESOURCE_AFTER.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "RESOURCE_BEFORE.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "SCIENCE_MANIFEST.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "SOURCE_AFTER.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "SOURCE_BEFORE.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "TERMINAL_GATE.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/P01_one_state_identity.evidence.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/P01_one_state_identity.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/P01_one_state_identity.result.bin",
+      "maximum_bytes": 2097152
+    },
+    {
+      "path": "candidate/P01_one_state_identity.source.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/P02_stable_remainder_and_half_up_ties.evidence.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/P02_stable_remainder_and_half_up_ties.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/P02_stable_remainder_and_half_up_ties.result.bin",
+      "maximum_bytes": 2097152
+    },
+    {
+      "path": "candidate/P02_stable_remainder_and_half_up_ties.source.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/P03_zero_preservation_and_rare_support_loss.evidence.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/P03_zero_preservation_and_rare_support_loss.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/P03_zero_preservation_and_rare_support_loss.result.bin",
+      "maximum_bytes": 2097152
+    },
+    {
+      "path": "candidate/P03_zero_preservation_and_rare_support_loss.source.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/P04_endpoint_birth_and_critic_motion.evidence.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/P04_endpoint_birth_and_critic_motion.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/P04_endpoint_birth_and_critic_motion.result.bin",
+      "maximum_bytes": 2097152
+    },
+    {
+      "path": "candidate/P04_endpoint_birth_and_critic_motion.source.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/P05_q61_r0_boundary.evidence.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/P05_q61_r0_boundary.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/P05_q61_r0_boundary.result.bin",
+      "maximum_bytes": 2097152
+    },
+    {
+      "path": "candidate/P05_q61_r0_boundary.source.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/P06_q1_r60_boundary.evidence.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/P06_q1_r60_boundary.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/P06_q1_r60_boundary.result.bin",
+      "maximum_bytes": 2097152
+    },
+    {
+      "path": "candidate/P06_q1_r60_boundary.source.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/P07_full_source_bit_width.evidence.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/P07_full_source_bit_width.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/P07_full_source_bit_width.result.bin",
+      "maximum_bytes": 2097152
+    },
+    {
+      "path": "candidate/P07_full_source_bit_width.source.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/P08_full_shape_and_reversed_remainder_order.evidence.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/P08_full_shape_and_reversed_remainder_order.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/P08_full_shape_and_reversed_remainder_order.result.bin",
+      "maximum_bytes": 2097152
+    },
+    {
+      "path": "candidate/P08_full_shape_and_reversed_remainder_order.source.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/R01_bool_spec.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/R02_bool_fraction.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/R03_bool_q.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/R04_qr_bit_budget.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/R05_parameter_step_mismatch.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/R06_mutable_belief.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/R07_duplicate_outcome.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/R08_kernel_shape.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/R09_negative_belief.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/R10_belief_mass.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/R11_kernel_mass.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/R12_critic_box.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/R13_source_bit_overflow.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/R14_opaque_evidence_capacity.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/R15_preexpired_deadline.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/R16_budget_before_second_check.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "candidate/UNEXPECTED_EVIDENCE.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "candidate/UNEXPECTED_RETURN.bin",
+      "maximum_bytes": 2097152
+    },
+    {
+      "path": "candidate/UNEXPECTED_SOURCE.wire",
+      "maximum_bytes": 524287
+    },
+    {
+      "path": "inputs/INPUT_AFTER.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/INPUT_MANIFEST.json",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/P01_one_state_identity.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/P02_stable_remainder_and_half_up_ties.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/P03_zero_preservation_and_rare_support_loss.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/P04_endpoint_birth_and_critic_motion.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/P05_q61_r0_boundary.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/P06_q1_r60_boundary.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/P07_full_source_bit_width.bin",
+      "maximum_bytes": 262144
+    },
+    {
+      "path": "inputs/P08_full_shape_and_reversed_remainder_order.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/R01_bool_spec.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/R02_bool_fraction.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/R03_bool_q.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/R04_qr_bit_budget.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/R05_parameter_step_mismatch.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/R06_mutable_belief.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/R07_duplicate_outcome.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/R08_kernel_shape.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/R09_negative_belief.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/R10_belief_mass.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/R11_kernel_mass.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/R12_critic_box.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/R13_source_bit_overflow.bin",
+      "maximum_bytes": 131072
+    },
+    {
+      "path": "inputs/R14_opaque_evidence_capacity.bin",
+      "maximum_bytes": 1114112
+    },
+    {
+      "path": "inputs/R15_preexpired_deadline.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "inputs/R16_budget_before_second_check.bin",
+      "maximum_bytes": 65536
+    },
+    {
+      "path": "postseal/P01_one_state_identity.backend.json",
+      "maximum_bytes": 32768
+    },
+    {
+      "path": "postseal/P01_one_state_identity.checks.json",
+      "maximum_bytes": 131072
+    },
+    {
+      "path": "postseal/P02_stable_remainder_and_half_up_ties.backend.json",
+      "maximum_bytes": 32768
+    },
+    {
+      "path": "postseal/P02_stable_remainder_and_half_up_ties.checks.json",
+      "maximum_bytes": 131072
+    },
+    {
+      "path": "postseal/P03_zero_preservation_and_rare_support_loss.backend.json",
+      "maximum_bytes": 32768
+    },
+    {
+      "path": "postseal/P03_zero_preservation_and_rare_support_loss.checks.json",
+      "maximum_bytes": 131072
+    },
+    {
+      "path": "postseal/P04_endpoint_birth_and_critic_motion.backend.json",
+      "maximum_bytes": 32768
+    },
+    {
+      "path": "postseal/P04_endpoint_birth_and_critic_motion.checks.json",
+      "maximum_bytes": 131072
+    },
+    {
+      "path": "postseal/P05_q61_r0_boundary.backend.json",
+      "maximum_bytes": 32768
+    },
+    {
+      "path": "postseal/P05_q61_r0_boundary.checks.json",
+      "maximum_bytes": 131072
+    },
+    {
+      "path": "postseal/P06_q1_r60_boundary.backend.json",
+      "maximum_bytes": 32768
+    },
+    {
+      "path": "postseal/P06_q1_r60_boundary.checks.json",
+      "maximum_bytes": 131072
+    },
+    {
+      "path": "postseal/P07_full_source_bit_width.backend.json",
+      "maximum_bytes": 32768
+    },
+    {
+      "path": "postseal/P07_full_source_bit_width.checks.json",
+      "maximum_bytes": 131072
+    },
+    {
+      "path": "postseal/P08_full_shape_and_reversed_remainder_order.backend.json",
+      "maximum_bytes": 32768
+    },
+    {
+      "path": "postseal/P08_full_shape_and_reversed_remainder_order.checks.json",
+      "maximum_bytes": 131072
+    },
+    {
+      "path": "postseal/REFUSAL_CHECKS.json",
+      "maximum_bytes": 65536
+    }
+  ],
+  "actual_output_bytes": null,
+  "actual_file_count": null,
+  "includes_manifest_self_bytes": true,
+  "transport_and_external_receipts_included": false,
+  "requires_separate_transport_capacity_contract": true
+}

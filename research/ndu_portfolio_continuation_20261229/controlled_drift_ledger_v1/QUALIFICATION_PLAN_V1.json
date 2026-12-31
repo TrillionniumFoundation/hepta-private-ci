@@ -1,0 +1,262 @@
+{
+  "schema": "hepta.controlled-drift-ledger.qualification-plan.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "tests": [
+    {
+      "id": "T01",
+      "name": "paper_update_uses_new_count",
+      "entry_calls": {
+        "construct": 1,
+        "advance": 1,
+        "radius": 1
+      },
+      "nested_helper_calls": {
+        "failure_allocation": 1,
+        "time_uniform": 1
+      },
+      "expected_returns": 3,
+      "expected_rejections": 0
+    },
+    {
+      "id": "T02",
+      "name": "saturated_ledger_dilutes_with_new_zero_drift_samples",
+      "entry_calls": {
+        "construct": 1,
+        "advance": 2,
+        "radius": 2
+      },
+      "nested_helper_calls": {
+        "failure_allocation": 1,
+        "time_uniform": 2
+      },
+      "expected_returns": 5,
+      "expected_rejections": 0
+    },
+    {
+      "id": "T03",
+      "name": "unvisited_rows_are_updated_in_the_same_inventory",
+      "entry_calls": {
+        "construct": 1,
+        "advance": 1,
+        "radius": 1
+      },
+      "nested_helper_calls": {
+        "failure_allocation": 1,
+        "time_uniform": 1
+      },
+      "expected_returns": 3,
+      "expected_rejections": 0
+    },
+    {
+      "id": "T04",
+      "name": "unknown_drift_is_charged_and_not_silently_zeroed",
+      "entry_calls": {
+        "construct": 1,
+        "advance": 2,
+        "radius": 1
+      },
+      "nested_helper_calls": {
+        "failure_allocation": 1,
+        "time_uniform": 1
+      },
+      "expected_returns": 4,
+      "expected_rejections": 0
+    },
+    {
+      "id": "T05",
+      "name": "zero_samples_and_singletons_are_distinct",
+      "entry_calls": {
+        "construct": 1,
+        "advance": 1,
+        "radius": 2
+      },
+      "nested_helper_calls": {
+        "failure_allocation": 1,
+        "time_uniform": 2
+      },
+      "expected_returns": 4,
+      "expected_rejections": 0
+    },
+    {
+      "id": "T06",
+      "name": "denominators_and_oversized_bounds_are_rejected_before_statistics",
+      "entry_calls": {
+        "construct": 1,
+        "advance": 2,
+        "radius": 2
+      },
+      "nested_helper_calls": {
+        "failure_allocation": 1,
+        "time_uniform": 0
+      },
+      "expected_returns": 1,
+      "expected_rejections": 4
+    },
+    {
+      "id": "T07",
+      "name": "all_scope_and_version_words_are_bound",
+      "entry_calls": {
+        "construct": 1,
+        "advance": 3,
+        "radius": 1
+      },
+      "nested_helper_calls": {
+        "failure_allocation": 1,
+        "time_uniform": 0
+      },
+      "expected_returns": 1,
+      "expected_rejections": 4
+    },
+    {
+      "id": "T08",
+      "name": "inventory_and_observation_admission_is_complete",
+      "entry_calls": {
+        "construct": 1,
+        "advance": 5,
+        "radius": 0
+      },
+      "nested_helper_calls": {
+        "failure_allocation": 1,
+        "time_uniform": 0
+      },
+      "expected_returns": 1,
+      "expected_rejections": 5
+    },
+    {
+      "id": "T09",
+      "name": "initial_domain_and_failure_budget_are_fixed",
+      "entry_calls": {
+        "construct": 8,
+        "advance": 0,
+        "radius": 0
+      },
+      "nested_helper_calls": {
+        "failure_allocation": 2,
+        "time_uniform": 0
+      },
+      "expected_returns": 0,
+      "expected_rejections": 8
+    },
+    {
+      "id": "T10",
+      "name": "candidate_and_proxy_terms_are_temporary",
+      "entry_calls": {
+        "construct": 1,
+        "advance": 0,
+        "radius": 3
+      },
+      "nested_helper_calls": {
+        "failure_allocation": 1,
+        "time_uniform": 3
+      },
+      "expected_returns": 4,
+      "expected_rejections": 0
+    },
+    {
+      "id": "T11",
+      "name": "maximum_inventory_and_integer_endpoints_remain_bounded",
+      "entry_calls": {
+        "construct": 1,
+        "advance": 2,
+        "radius": 1
+      },
+      "nested_helper_calls": {
+        "failure_allocation": 1,
+        "time_uniform": 1
+      },
+      "expected_returns": 3,
+      "expected_rejections": 1
+    },
+    {
+      "id": "T12",
+      "name": "radius_bit_zero_budget_boundary_and_revision_end",
+      "entry_calls": {
+        "construct": 1,
+        "advance": 2,
+        "radius": 1
+      },
+      "nested_helper_calls": {
+        "failure_allocation": 1,
+        "time_uniform": 1
+      },
+      "expected_returns": 3,
+      "expected_rejections": 1
+    }
+  ],
+  "normal_path": {
+    "test_functions": 12,
+    "constructor_entries": 19,
+    "advance_entries": 21,
+    "radius_entries": 15,
+    "total_primary_entries": 55,
+    "primary_returns": 32,
+    "primary_typed_rejections": 23,
+    "nested_budget_calls": 13,
+    "budget_true": 11,
+    "budget_false": 1,
+    "budget_error": 1,
+    "nested_time_uniform_calls": 12,
+    "statistical": 7,
+    "saturated": 3,
+    "singleton": 1,
+    "no_samples": 1,
+    "statistical_search_steps": 89
+  },
+  "counting_scope": "55 counts the three mathematical entries only. Read-only getters, test constructors/closures and assertions are not additional scientific entry calls or measured fees.",
+  "zero_calls": {
+    "fixed_n_radius": 0,
+    "fixed_n_test_functions": 0,
+    "time_uniform_test_functions": 0,
+    "numerical_roots": 0,
+    "neural": 0,
+    "native_solver": 0,
+    "hia": 0,
+    "statistical_sampling": 0
+  },
+  "integer_bounds": {
+    "constructor_per_call": 1152,
+    "advance_per_call": 1152,
+    "radius_per_call_including_statistic": 1536,
+    "all_55_primary_entries_including_helpers": 69120
+  },
+  "operation_scope": "Explicit integer arithmetic/shift/leading_zeros/increment and new bitwise OR; comparisons, conversions, assignments, iterators, allocation, assertions and framework excluded. Coarse source bounds, not measured fees.",
+  "private_seed_scope": "Test descendants alone write fixed synthetic private N/counts/u and terminal revision. No public checkpoint import exists; these seeds are not observations.",
+  "filter": {
+    "prefix": "research_drift_ledger::tests::",
+    "test_functions": 12,
+    "retries": 0,
+    "test_threads": 1,
+    "unfiltered_authorized": false
+  },
+  "gates": [
+    "ROOT independent source/math review",
+    "Exact dependency and append-only lib integration",
+    "Concrete Runtime command/resources",
+    "Only frozen twelve tests, exact names, exit0 and zero ignored",
+    "Original failures retained without retry"
+  ],
+  "actual": {
+    "ast": 0,
+    "compile": 0,
+    "test": 0,
+    "candidate_entries": 0,
+    "helper_calls": 0,
+    "git_refs": 0
+  },
+  "unknown": {
+    "physical_cost": null,
+    "natural_calibration": null,
+    "persistence_anti_rollback": null,
+    "actual_memory": null,
+    "actual_duration": null,
+    "actual_run": null
+  },
+  "uncovered": [
+    "Every opaque identity word mutation",
+    "QueryRow error",
+    "Every bad initial failure exponent",
+    "Natural observations and true drift validity",
+    "Persistence/crash recovery, HIA/FFI, adversarial unsafe mutation"
+  ],
+  "failure_rule": "Totals apply only to the all-pass path. Early abort leaves later calls unattempted; do not fill or retry."
+}

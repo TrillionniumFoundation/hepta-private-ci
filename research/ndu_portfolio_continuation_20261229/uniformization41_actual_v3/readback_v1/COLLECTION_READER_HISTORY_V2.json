@@ -1,0 +1,18 @@
+[
+  {
+    "stage": "first collection tool orchestration",
+    "error": "TypeError: Cannot read properties of undefined (reading 'zip')",
+    "cause": "JavaScript dotted access was used for a filename containing a dot before any tool dispatch.",
+    "correction": "Use the existing exact filename as a bracket key.",
+    "provider_calls": 0,
+    "scientific_calls": 0,
+    "originals_modified": false
+  },
+  {
+    "stage": "local archive reader source persistence",
+    "error": "Source write returned a running command session before an exit code; initial orchestrator treated undefined exit code as failure.",
+    "correction": "Resume original command session; do not repeat source write.",
+    "scientific_calls": 0,
+    "originals_modified": false
+  }
+]
