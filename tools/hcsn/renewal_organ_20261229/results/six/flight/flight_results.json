@@ -1,0 +1,480 @@
+{
+  "api_checks": {
+    "blank": "constant_wave",
+    "chords": "path",
+    "pulse54": "path",
+    "short": "constant_wave",
+    "sweep": "path"
+  },
+  "environment": [
+    "3.14.4",
+    "2.3.5"
+  ],
+  "pins": {
+    "affine_step.hepta": "f5bd27856831b3f09643ed2897585c1ba13e3f96a7589b8220411c8e249d945f",
+    "build.json": "5aad625f74bf98bf69ffe48339ed93c1fc4155b66557db9212298d019878e761",
+    "child_core.json": "592f2fef8a840e2c2495f27b5afcfd4713e21a2a6b7a3373f6ef5f585d0c0087",
+    "grid_sound.py": "925d929399b96654d3aa4aa57d69200a49592245d6b109721d980edd8218b956",
+    "grid_stem.py": "4ba34f59b8dcdbf5e5536ca2f840201d121080bbc2226d4b5856b21a915de185",
+    "hdiff4.npz": "0da999dc85bd27b381e9ad29a21daa02bf5bf0368b407fd37909789767aa6033",
+    "hepta_hcsn_leased_stem_v1.npz": "a6033e935f82dbb06b7c54c66f9ec9e7103404314e0f5670a09ebcc216f5614e",
+    "hia_kernel.py": "1401a4eec111d49e335221090e362cff11a616df32ffe3b7f948d4d9d36650ad",
+    "native31.so": "b904368062925df70beee2f3d72a45f7308986298a0a6b179fc8948987ed25b1",
+    "six_child.py": "23333251663d6e9697ef50693f6cc6a308a8477a80a07388b24faf7cf5b8953c",
+    "six_curve.py": "d43f46ef3e6aa321a90e06c19837063b57d6521eb10a7bce3048113ad4daa5bf",
+    "six_encoding.py": "18224e0250d9186d1ceac2d7745d5b4c0e62bcd6855bd566c55a6cc0dc833d1f",
+    "six_field.py": "db61cdbea58ee6e56823242cbcb6c5ea6fad7a4ec029360a3bc46595813b74d8",
+    "six_states.py": "74549f4cab08ce533f4a1bad50951e090f13f3efe658932e5e2ae9795832c772",
+    "six_viterbi.py": "36d3412011097d9050b486cfe90026cc7434c8ed6da09466b6ef813cf64da554",
+    "six_wave.py": "a32c19b030a9792d25624f0734218ac17a26ec7ab14758737dfbf6611cd86715",
+    "voice_ops.py": "554bcfdaaecc54119a9a5b6f105c939908f45f8fe4cd812d4109e90d3bac44bd",
+    "voice_pair.py": "ecda44d83ff787f45438c9b2559b82b2eadb36354a6359a048926c5a6a951aac"
+  },
+  "prior_replay": {
+    "all186": [
+      191580,
+      0,
+      0.0
+    ],
+    "both_sum": [
+      31930,
+      0,
+      0.0
+    ],
+    "boundary": [
+      263680,
+      0,
+      0.0
+    ],
+    "directed_difference": [
+      31930,
+      0,
+      0.0
+    ],
+    "hidden": [
+      131840,
+      0,
+      0.0
+    ],
+    "hidden_final": [
+      131840,
+      0,
+      0.0
+    ],
+    "last31": [
+      31930,
+      0,
+      0.0
+    ],
+    "memory": [
+      123600,
+      0,
+      0.0
+    ],
+    "ready": [
+      263680,
+      0,
+      0.0
+    ],
+    "reversal_only_signed_zero": 8476
+  },
+  "stats": {
+    "front_calls_legal": 460525,
+    "full_emissions": 250155,
+    "legal": 4,
+    "nominal_calls": 96319485,
+    "path_adds": 1046,
+    "reachable_calls": 59634369,
+    "reachable_reduction": 30.999972968631656,
+    "reduction": 50.07014380168125,
+    "same_tuple": 4,
+    "selected_calls": 1923691,
+    "strict": 4,
+    "verified_emissions": 473
+  },
+  "synthetic_only": {
+    "same_cost_alignment": {
+      "blocked_checks": 55,
+      "host": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "strict": {
+        "alternative_upper": -42.9751251947166,
+        "lower": -42.9751251947166,
+        "ok": false
+      },
+      "tuple_guard": {
+        "alternative_upper": -942.9751251947135,
+        "lower": -42.9751251947166,
+        "ok": true
+      }
+    },
+    "same_cost_words": {
+      "blocked_checks": 54,
+      "host": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "strict": {
+        "alternative_upper": -42.28197801415665,
+        "lower": -42.28197801415665,
+        "ok": false
+      },
+      "tuple_guard": {
+        "alternative_upper": -42.28197801415665,
+        "lower": -42.28197801415665,
+        "ok": false
+      }
+    }
+  },
+  "tests": {
+    "blank": {
+      "active_frames": 101,
+      "actual_head_calls": 410767,
+      "affine_front_calls": 85345,
+      "baseline_full_head": 17850033,
+      "decoded": [
+        3,
+        1,
+        0,
+        22,
+        3,
+        0
+      ],
+      "features_sha": "fd2b632a045f3c166fa98480b240bb66da12d066f2fa71859c98d7b9cc921793",
+      "frames": 101,
+      "host_score": -197.83523774405532,
+      "max_interval_width": 5.585967244314816e-10,
+      "max_nominal_delta": 1.8474111129762605e-13,
+      "num_states": 46359,
+      "paired_vs_blas_changed": 43155,
+      "path_adds": 209,
+      "path_sha": "27c05ed44d12649c19a9c2b7f9b1103971083d7064c30591ea634780261bafea",
+      "rank_head_calls": 8678754,
+      "reachable_emissions": 22032,
+      "strict": {
+        "alternative_upper": -199.33620262708882,
+        "lower": -197.8352377545192,
+        "ok": true
+      },
+      "tuple_gate": {
+        "alternative_upper": -206.11929048004723,
+        "lower": -197.8352377545192,
+        "ok": true
+      },
+      "verified_score": -197.8352377440552,
+      "widened": [
+        {
+          "path": {
+            "alternative_upper": -199.23520262708888,
+            "lower": -197.93623775451937,
+            "ok": true
+          },
+          "radius": 0.001,
+          "tuple": {
+            "alternative_upper": -206.01829048004734,
+            "lower": -197.93623775451937,
+            "ok": true
+          }
+        },
+        {
+          "changed_in_box": {
+            "alternative": [
+              3,
+              3,
+              0,
+              22,
+              3,
+              0
+            ],
+            "slot": 1
+          },
+          "path": {
+            "alternative_upper": 2.6637973729106488,
+            "lower": -399.83523775451914,
+            "ok": false
+          },
+          "radius": 2.0,
+          "tuple": {
+            "alternative_upper": -4.1192904800480035,
+            "lower": -399.83523775451914,
+            "ok": false
+          }
+        }
+      ]
+    },
+    "chords": {
+      "active_frames": 170,
+      "actual_head_calls": 691390,
+      "affine_front_calls": 201955,
+      "baseline_full_head": 42239187,
+      "decoded": [
+        3,
+        2,
+        0,
+        7,
+        2,
+        3
+      ],
+      "features_sha": "a850c5abd1c5f2632b821b438689ac06f9836ddd2bbdf6e7107c3c993303dcd9",
+      "frames": 239,
+      "host_score": 932.496703519692,
+      "max_interval_width": 9.862475280897343e-10,
+      "max_nominal_delta": 1.4210854715202004e-13,
+      "num_states": 109701,
+      "paired_vs_blas_changed": 95865,
+      "path_adds": 416,
+      "path_sha": "d24a9da5141fa0584cf4a6f479dbcb5eb159a49e9a841b76a3c1d40b7f8134e6",
+      "rank_head_calls": 33067908,
+      "reachable_emissions": 85374,
+      "strict": {
+        "alternative_upper": 932.4573349617774,
+        "lower": 932.4967034919871,
+        "ok": true
+      },
+      "tuple_gate": {
+        "alternative_upper": 927.6691645155302,
+        "lower": 932.4967034919871,
+        "ok": true
+      },
+      "verified_score": 932.4967035196914,
+      "widened": [
+        {
+          "path": {
+            "alternative_upper": 932.6273349617782,
+            "lower": 932.3267034919866,
+            "ok": false
+          },
+          "radius": 0.001,
+          "tuple": {
+            "alternative_upper": 927.8381645155308,
+            "lower": 932.3267034919866,
+            "ok": true
+          }
+        },
+        {
+          "changed_in_box": {
+            "alternative": [
+              1,
+              0,
+              0,
+              16,
+              2,
+              3
+            ],
+            "slot": 0
+          },
+          "path": {
+            "alternative_upper": 1301.945161147629,
+            "lower": 592.4967034919882,
+            "ok": false
+          },
+          "radius": 2.0,
+          "tuple": {
+            "alternative_upper": 1301.945161147629,
+            "lower": 599.2483143899836,
+            "ok": false
+          }
+        }
+      ]
+    },
+    "pulse54": {
+      "active_frames": 54,
+      "actual_head_calls": 219618,
+      "affine_front_calls": 45630,
+      "baseline_full_head": 9543582,
+      "blocked_node_verifications": 54,
+      "decoded": [
+        2,
+        0,
+        0,
+        14,
+        4,
+        0
+      ],
+      "dense_control": {
+        "answer": [
+          2,
+          0,
+          0,
+          14,
+          4,
+          0
+        ],
+        "checked": 24786,
+        "native_path_adds": 32901,
+        "sha256": "f9ef3c840445a9ca625319253fef1e926b85c867cb06cfd56a26388c68149948",
+        "terminal": -69.17919581584502
+      },
+      "features_sha": "4fef79df7db42874195dec4f6f71c24879918671e5d9d3c942f954117d869305",
+      "frames": 54,
+      "host_score": -69.17919581584509,
+      "max_interval_width": 4.433520217617115e-10,
+      "max_nominal_delta": 4.529709940470639e-14,
+      "num_states": 24786,
+      "paired_vs_blas_changed": 22227,
+      "path_adds": 115,
+      "path_sha": "835086c13a2c21429ed49f71405ea89cc104c150bad2161607485da85c7a7ca1",
+      "rank_head_calls": 372303,
+      "reachable_emissions": 459,
+      "strict": {
+        "alternative_upper": -69.87589395297395,
+        "lower": -69.17919581937585,
+        "ok": true
+      },
+      "tuple_gate": {
+        "alternative_upper": -69.87589395297395,
+        "lower": -69.17919581937585,
+        "ok": true
+      },
+      "verified_score": -69.17919581584502,
+      "widened": [
+        {
+          "path": {
+            "alternative_upper": -69.82189395297391,
+            "lower": -69.23319581937587,
+            "ok": true
+          },
+          "radius": 0.001,
+          "tuple": {
+            "alternative_upper": -69.82189395297391,
+            "lower": -69.23319581937587,
+            "ok": true
+          }
+        },
+        {
+          "changed_in_box": {
+            "alternative": [
+              3,
+              0,
+              0,
+              14,
+              4,
+              0
+            ],
+            "slot": 0
+          },
+          "path": {
+            "alternative_upper": 38.12410604702615,
+            "lower": -177.17919581937588,
+            "ok": false
+          },
+          "radius": 2.0,
+          "tuple": {
+            "alternative_upper": 38.12410604702615,
+            "lower": -177.17919581937588,
+            "ok": false
+          }
+        }
+      ]
+    },
+    "short": {
+      "active_frames": 0,
+      "actual_head_calls": 0,
+      "affine_front_calls": 34645,
+      "baseline_full_head": 7246053,
+      "decoded": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "features_sha": "3450b253eace4c4fdc084d9b47b38517d035ab9f7dde6f81d3f2c8f3a74c1d8e",
+      "frames": 41,
+      "max_interval_width": 5.544507075683214e-10,
+      "max_nominal_delta": 1.5631940186722204e-13,
+      "num_states": 18819,
+      "paired_vs_blas_changed": 17538,
+      "path_adds": 0,
+      "rank_head_calls": 0,
+      "reachable_emissions": 0,
+      "reason": "too_short"
+    },
+    "sweep": {
+      "active_frames": 148,
+      "actual_head_calls": 601916,
+      "affine_front_calls": 127595,
+      "baseline_full_head": 26686683,
+      "decoded": [
+        2,
+        3,
+        0,
+        4,
+        7,
+        3
+      ],
+      "features_sha": "4f5564c2076b9985a5e6588860ea39c8cabd2e223985ef26b084820924ff5855",
+      "frames": 151,
+      "host_score": 3398.9645460020056,
+      "max_interval_width": 2.618904204609862e-09,
+      "max_nominal_delta": 3.126388037344441e-13,
+      "num_states": 69309,
+      "paired_vs_blas_changed": 63038,
+      "path_adds": 306,
+      "path_sha": "a84000e5f510e673abec7a923ab3f243f5dd30ff61431d484be5b3f75bca8abd",
+      "rank_head_calls": 17515404,
+      "reachable_emissions": 44982,
+      "strict": {
+        "alternative_upper": 3398.759328728693,
+        "lower": 3398.9645459374588,
+        "ok": true
+      },
+      "tuple_gate": {
+        "alternative_upper": 3376.548290096904,
+        "lower": 3398.9645459374588,
+        "ok": true
+      },
+      "verified_score": 3398.964546002007,
+      "widened": [
+        {
+          "path": {
+            "alternative_upper": 3398.907328728698,
+            "lower": 3398.8165459374577,
+            "ok": false
+          },
+          "radius": 0.001,
+          "tuple": {
+            "alternative_upper": 3376.696290096909,
+            "lower": 3398.8165459374577,
+            "ok": true
+          }
+        },
+        {
+          "changed_in_box": {
+            "alternative": [
+              2,
+              3,
+              0,
+              8,
+              8,
+              3
+            ],
+            "slot": 4
+          },
+          "path": {
+            "alternative_upper": 3695.769726667939,
+            "lower": 3102.964545937456,
+            "ok": false
+          },
+          "radius": 2.0,
+          "tuple": {
+            "alternative_upper": 3673.3534706982887,
+            "lower": 3102.964545937456,
+            "ok": false
+          }
+        }
+      ]
+    }
+  }
+}
