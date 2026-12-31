@@ -20,8 +20,13 @@ class DiagnosticTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        self.env = {"RUNNER_TEMP": str(self.root), "HIA_CONSUMER_MODE": "native",
-                    "GITHUB_RUN_ID": "12", "GITHUB_RUN_ATTEMPT": "3", "GITHUB_SHA": "a" * 40}
+        self.env = {
+            "RUNNER_TEMP": str(self.root),
+            "HIA_CONSUMER_MODE": "native",
+            "GITHUB_RUN_ID": "12",
+            "GITHUB_RUN_ATTEMPT": "3",
+            "GITHUB_SHA": "a" * 40,
+        }
         self.owners = self.root / "hia-native-native-12-3"
         self.output = self.root / "hia-native-diagnostics-native-12-3"
 
@@ -47,13 +52,20 @@ class DiagnosticTests(unittest.TestCase):
         self.assertEqual(len(rows), len(inputs))
         for name, raw in inputs.items():
             relative = "hia-native-native-12-3/" + name
-            self.assertEqual(rows[relative], {
-                "path": relative, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
-                "copy": "files/" + relative,
-            })
+            self.assertEqual(
+                rows[relative],
+                {
+                    "path": relative,
+                    "bytes": len(raw),
+                    "sha256": hashlib.sha256(raw).hexdigest(),
+                    "copy": "files/" + relative,
+                },
+            )
             self.assertEqual((self.output / rows[relative]["copy"]).read_bytes(), raw)
             self.assertEqual((self.owners / name).read_bytes(), raw)
-        self.assertEqual(report, json.loads((self.output / "manifest.json").read_bytes()))
+        self.assertEqual(
+            report, json.loads((self.output / "manifest.json").read_bytes())
+        )
         self.assertEqual(report["copied_bytes"], sum(map(len, inputs.values())))
         self.assertFalse(report["complete_qualification_evidence"])
 
@@ -73,10 +85,14 @@ class DiagnosticTests(unittest.TestCase):
                         return original_write(descriptor, raw[:3])
                     raise OSError(errno.ENOSPC, "injected full volume")
 
-                with mock.patch.object(diagnostics.os, "write", side_effect=failing_write):
+                with mock.patch.object(
+                    diagnostics.os, "write", side_effect=failing_write
+                ):
                     with self.assertRaises(OSError):
                         diagnostics.atomic_write(destination, b"complete new evidence")
-                self.assertEqual(destination.read_bytes() if destination.exists() else None, existing)
+                self.assertEqual(
+                    destination.read_bytes() if destination.exists() else None, existing
+                )
                 self.assertEqual(list(self.root.glob(".diagnostic-*")), [])
 
     def test_copy_failure_is_reported_without_a_false_copy_identity(self):
@@ -90,10 +106,21 @@ class DiagnosticTests(unittest.TestCase):
 
         with mock.patch.object(diagnostics, "atomic_write", side_effect=fail_copy):
             report = diagnostics.collect(self.env)
-        self.assertEqual(report["files"], [{"path": "hia-native-native-12-3/logs/failed.stderr",
-                                         "bytes": source.stat().st_size, "omitted": "OSError", "errno": errno.EDQUOT}])
+        self.assertEqual(
+            report["files"],
+            [
+                {
+                    "path": "hia-native-native-12-3/logs/failed.stderr",
+                    "bytes": source.stat().st_size,
+                    "omitted": "OSError",
+                    "errno": errno.EDQUOT,
+                }
+            ],
+        )
         self.assertEqual(report["copied_bytes"], 0)
-        self.assertFalse((self.output / "files/hia-native-native-12-3/logs/failed.stderr").exists())
+        self.assertFalse(
+            (self.output / "files/hia-native-native-12-3/logs/failed.stderr").exists()
+        )
         self.assertEqual(source.read_bytes(), b"original failure is retained")
 
     def test_manifest_failure_emits_the_actual_bounded_manifest_to_job_log(self):
@@ -113,18 +140,28 @@ class DiagnosticTests(unittest.TestCase):
         report = json.loads(stdout.getvalue())
         self.assertEqual(report["copied_bytes"], 2)
         self.assertEqual(len(report["files"]), 1)
-        self.assertLessEqual(len(stdout.getvalue().encode()), diagnostics.MANIFEST_LIMIT)
+        self.assertLessEqual(
+            len(stdout.getvalue().encode()), diagnostics.MANIFEST_LIMIT
+        )
         self.assertFalse((self.output / "manifest.json").exists())
         self.assertIn("publication failed", stderr.getvalue())
 
     def test_file_total_and_entry_limits_still_reject_excess_inputs(self):
-        for name, raw in (("a.stderr", b"1234"), ("b.stderr", b"12345"), ("c.stderr", b"123")):
+        for name, raw in (
+            ("a.stderr", b"1234"),
+            ("b.stderr", b"12345"),
+            ("c.stderr", b"123"),
+        ):
             self.source("logs/" + name, raw)
-        with mock.patch.multiple(diagnostics, FILE_LIMIT=4, TOTAL_LIMIT=6, ENTRY_LIMIT=3):
+        with mock.patch.multiple(
+            diagnostics, FILE_LIMIT=4, TOTAL_LIMIT=6, ENTRY_LIMIT=3
+        ):
             report = diagnostics.collect(self.env)
         self.assertEqual(report["copied_bytes"], 4)
-        self.assertEqual([row.get("omitted") for row in report["files"]],
-                         [None, "file or total byte limit", "file or total byte limit"])
+        self.assertEqual(
+            [row.get("omitted") for row in report["files"]],
+            [None, "file or total byte limit", "file or total byte limit"],
+        )
         self.assertTrue(report["entry_limit_reached"])
 
     def test_symlink_and_fifo_are_omitted_without_reading_targets(self):
@@ -134,7 +171,10 @@ class DiagnosticTests(unittest.TestCase):
         (logs / "alias.stderr").symlink_to(target)
         os.mkfifo(logs / "pipe.stderr")
         report = diagnostics.collect(self.env)
-        self.assertEqual([row["omitted"] for row in report["files"]], ["symbolic link", "not a regular file"])
+        self.assertEqual(
+            [row["omitted"] for row in report["files"]],
+            ["symbolic link", "not a regular file"],
+        )
         self.assertEqual(report["copied_bytes"], 0)
 
     def test_output_directory_enospc_emits_manifest_without_publishing_files(self):
@@ -143,7 +183,9 @@ class DiagnosticTests(unittest.TestCase):
 
         def fail_output(path, *args, **kwargs):
             if path == self.output:
-                raise OSError(errno.ENOSPC, "injected output directory allocation failure")
+                raise OSError(
+                    errno.ENOSPC, "injected output directory allocation failure"
+                )
             return real_mkdir(path, *args, **kwargs)
 
         stdout, stderr = io.StringIO(), io.StringIO()
@@ -154,15 +196,23 @@ class DiagnosticTests(unittest.TestCase):
         report = json.loads(stdout.getvalue())
         self.assertEqual(raised.exception.errno, errno.ENOSPC)
         self.assertEqual(report["output_directory_error"]["errno"], errno.ENOSPC)
-        self.assertEqual(report["files"], [{
-            "path": "hia-native-native-12-3/logs/prepare.stderr",
-            "bytes": source.stat().st_size, "omitted": "output directory unavailable",
-            "errno": errno.ENOSPC,
-        }])
+        self.assertEqual(
+            report["files"],
+            [
+                {
+                    "path": "hia-native-native-12-3/logs/prepare.stderr",
+                    "bytes": source.stat().st_size,
+                    "omitted": "output directory unavailable",
+                    "errno": errno.ENOSPC,
+                }
+            ],
+        )
         self.assertEqual(report["copied_bytes"], 0)
         self.assertFalse(self.output.exists())
         self.assertEqual(source.read_bytes(), b"original failure is retained")
-        self.assertLessEqual(len(stdout.getvalue().encode()), diagnostics.MANIFEST_LIMIT)
+        self.assertLessEqual(
+            len(stdout.getvalue().encode()), diagnostics.MANIFEST_LIMIT
+        )
         self.assertIn("output directory unavailable", stderr.getvalue())
 
     def test_existing_output_directory_is_never_modified(self):
@@ -171,8 +221,11 @@ class DiagnosticTests(unittest.TestCase):
         previous.parent.mkdir(parents=True)
         previous.write_bytes(b"previous complete diagnostic copy")
         (self.output / "manifest.json").write_bytes(b"previous manifest is retained")
-        before = {str(path.relative_to(self.output)): path.read_bytes()
-                  for path in self.output.rglob("*") if path.is_file()}
+        before = {
+            str(path.relative_to(self.output)): path.read_bytes()
+            for path in self.output.rglob("*")
+            if path.is_file()
+        }
         stdout, stderr = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
             with self.assertRaises(FileExistsError):
@@ -180,12 +233,18 @@ class DiagnosticTests(unittest.TestCase):
         report = json.loads(stdout.getvalue())
         self.assertEqual(report["output_directory_error"]["errno"], errno.EEXIST)
         self.assertEqual(report["copied_bytes"], 0)
-        after = {str(path.relative_to(self.output)): path.read_bytes()
-                 for path in self.output.rglob("*") if path.is_file()}
+        after = {
+            str(path.relative_to(self.output)): path.read_bytes()
+            for path in self.output.rglob("*")
+            if path.is_file()
+        }
         self.assertEqual(after, before)
-        self.assertEqual((self.owners / "logs/failed.stderr").read_bytes(), b"new original failure")
-        self.assertLessEqual(len(stdout.getvalue().encode()), diagnostics.MANIFEST_LIMIT)
-
+        self.assertEqual(
+            (self.owners / "logs/failed.stderr").read_bytes(), b"new original failure"
+        )
+        self.assertLessEqual(
+            len(stdout.getvalue().encode()), diagnostics.MANIFEST_LIMIT
+        )
 
     def test_real_reserved_blocks_are_released_before_diagnostic_copy(self):
         self.source("summary.json", b'{"passed":false}')
@@ -200,15 +259,25 @@ class DiagnosticTests(unittest.TestCase):
                 self.assertEqual(payload.stat().st_size, 0)
                 original(path, raw)
 
-            with mock.patch.object(diagnostics, "atomic_write", side_effect=observe_release):
+            with mock.patch.object(
+                diagnostics, "atomic_write", side_effect=observe_release
+            ):
                 report = diagnostics.collect(self.env)
-        self.assertEqual(report["disk_reserve"], {
-            **record, "status": "released", "allocated_bytes_before": record["allocated_bytes"],
-            "allocated_bytes_after": payload.stat().st_blocks * 512, "payload_bytes_after": 0,
-        })
+        self.assertEqual(
+            report["disk_reserve"],
+            {
+                **record,
+                "status": "released",
+                "allocated_bytes_before": record["allocated_bytes"],
+                "allocated_bytes_after": payload.stat().st_blocks * 512,
+                "payload_bytes_after": 0,
+            },
+        )
         self.assertEqual(report["copied_bytes"], 16)
 
-    def test_path_replacement_after_final_check_cannot_remove_or_truncate_other_file(self):
+    def test_path_replacement_after_final_check_cannot_remove_or_truncate_other_file(
+        self,
+    ):
         with mock.patch.object(diagnostics, "RESERVE_BYTES", 1024**2):
             record = diagnostics.reserve_space(self.env)
             directory = self.root / "hia-diagnostics-reserve-native-12-3"
@@ -229,14 +298,17 @@ class DiagnosticTests(unittest.TestCase):
             with mock.patch.object(Path, "lstat", new=replace_after_check):
                 released = diagnostics.release_reserve(self.root, "native-12-3")
         self.assertTrue(replaced)
-        self.assertEqual(payload.read_bytes(), b"unrelated replacement must survive unchanged")
+        self.assertEqual(
+            payload.read_bytes(), b"unrelated replacement must survive unchanged"
+        )
         self.assertEqual(original.stat().st_ino, record["inode"])
         self.assertEqual(original.stat().st_size, 0)
         self.assertEqual(released["allocated_bytes_before"], record["allocated_bytes"])
-        self.assertEqual(released["allocated_bytes_after"], original.stat().st_blocks * 512)
+        self.assertEqual(
+            released["allocated_bytes_after"], original.stat().st_blocks * 512
+        )
         self.assertEqual(released["payload_bytes_after"], 0)
         self.assertEqual(released["status"], "released")
-
 
     def test_changed_reserve_or_extra_link_is_never_deleted(self):
         with mock.patch.object(diagnostics, "RESERVE_BYTES", 1024**2):
