@@ -95,11 +95,13 @@ jobs:
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           BASE_REF: ${{ github.event.pull_request.base.ref }}
+          EVENT_MERGE_SHA: ${{ github.sha }}
         shell: bash
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_merge.py --repository "$REPO" --pr-number "$PR_NUMBER" \
             --source "$SOURCE_SHA" --event-base "$BASE_SHA" --base-ref "$BASE_REF" \
+            --event-merge "$EVENT_MERGE_SHA" \
             --record "$RUNNER_TEMP/hepta-command-records/prospective-merge-identity.json" \
             --github-env "$GITHUB_ENV" --github-output "$GITHUB_OUTPUT"
       - name: Construct the canonical prospective merge
@@ -117,9 +119,13 @@ jobs:
         env:
           CANDIDATE: ${{ steps.synthetic.outputs.sha || env.SOURCE_SHA }}
           LANE: ${{ matrix.lane }}
+          EXPECTED_TREE: ${{ steps.merge_identity.outputs.expected_tree }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          if [ "$LANE" = "base-merge" ]; then
+            test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          fi
           git diff --check
           printf 'TESTED_SHA=%s\n' "$CANDIDATE" >> "$GITHUB_ENV"
           printf 'HEPTA_CI_LANE=%s\n' "$LANE" >> "$GITHUB_ENV"

@@ -31,7 +31,7 @@ REVIEWED_CONFIG_PATH = "scripts/codespell_reviewed/.codespellrc"
 REVIEWED_IGNORE_PATH = "scripts/codespell_reviewed/.codespellignore"
 CURRENT_REVIEW_PATH = "scripts/codespell_current_scan_review.json"
 CURRENT_REVIEW_DIGEST = (
-    "c7d4a64b80d4553dec719d053775b41f722e705fb22f89f2109fd284c7d769f8"
+    "980ad21194f37d055e8e0fd0887e193969feaf07e698489ba9ce049823dab93b"
 )
 SKIP = (
     "./.git,"
@@ -216,8 +216,8 @@ def load_current_review(data, expected_digest):
             ):
                 raise ValueError("invalid or duplicate current diagnostic")
             expected[key] = count
-    if len(paths) != 14 or sum(expected.values()) != 111:
-        raise ValueError("current review scope must remain 14 files and 111 findings")
+    if len(paths) != 20 or sum(expected.values()) != 119:
+        raise ValueError("current review scope must remain 20 files and 119 findings")
     warnings = Counter()
     for entry in review["existing_encoding_warnings"]:
         path = canonical_path(entry["path"])
@@ -516,7 +516,7 @@ def main():
             "original source, configuration and ignore-file bytes. "
             "The separate 4 frozen publication diagnostics match their "
             "source, freeze and manifest bindings. "
-            "The current full-repository scan matches exactly 111 diagnostics "
+            "The current full-repository scan matches exactly 119 diagnostics "
             "and 3 encoding warnings, with all configuration and exact-line "
             "exclusions bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."

@@ -144,6 +144,124 @@ class ProspectiveMergeTests(unittest.TestCase):
         self.assertEqual(self.prepare_calls, [])
         self.assertFalse(self.record["exact_merge_identity_match"])
 
+    def test_stale_immutable_event_refreshes_new_tree_without_reusing_old_tests(self):
+        self.set_current_base(self.base)
+        event_merge, event_tree = self.merge, self.tree
+        self.responses["repos/example/repo/git/ref/heads/main"]["object"]["sha"] = (
+            self.advanced
+        )
+        result = self.qualify(event_merge=event_merge)
+        self.assertTrue(result["prospective_identity_verified"])
+        self.assertFalse(result["exact_merge_identity_match"])
+        self.assertTrue(result["refresh_from_event_merge"])
+        self.assertTrue(result["base_refreshed"])
+        self.assertEqual(result["github_merge_sha"], event_merge)
+        self.assertEqual(result["github_merge_tree"], event_tree)
+        self.assertEqual(result["github_merge_parents"], [self.base, self.source])
+        self.assertEqual(result["github_merge_expected_tree"], event_tree)
+        self.assertNotEqual(result["expected_tree"], event_tree)
+        self.assertEqual(
+            result["live_references_before"], result["live_references_after"]
+        )
+        self.assertFalse(result["native_tests_executed"])
+        self.assertFalse(result["merge_authority"])
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.source)
+        candidate = self.git(
+            "commit-tree",
+            result["expected_tree"],
+            "-p",
+            self.advanced,
+            "-p",
+            self.source,
+            "-m",
+            "refreshed candidate",
+        )
+        self.git("checkout", "--detach", "-q", candidate)
+        previous = Path.cwd()
+        try:
+            os.chdir(self.repo)
+            plan = candidate_plan(
+                source=self.source,
+                tested=candidate,
+                base=self.advanced,
+                lane="base-merge",
+            )
+        finally:
+            os.chdir(previous)
+        self.assertTrue(plan["native_execution_required"])
+        self.assertFalse(plan["requires_source_head_success"])
+        self.assertEqual((self.repo / "base-only").read_text(), "new base behavior\n")
+
+    def test_stale_non_event_merge_is_not_an_implicit_refresh_fallback(self):
+        self.set_current_base(self.base)
+        self.responses["repos/example/repo/git/ref/heads/main"]["object"]["sha"] = (
+            self.advanced
+        )
+        with self.assertRaisesRegex(ValueError, "merge parents differ"):
+            self.qualify(event_merge=self.source)
+        self.assertEqual(self.prepare_calls, [])
+
+    def test_stale_event_does_not_admit_a_rewound_live_base(self):
+        self.responses["repos/example/repo/git/ref/heads/main"]["object"]["sha"] = (
+            self.base
+        )
+        with self.assertRaisesRegex(ValueError, "not a fast-forward"):
+            self.qualify(event_base=self.advanced, event_merge=self.merge)
+        self.assertFalse(self.record["prospective_identity_verified"])
+
+    def test_stale_event_tree_still_requires_its_original_deterministic_merge(self):
+        self.set_current_base(
+            self.base, tree=self.git("rev-parse", self.advanced + "^{tree}")
+        )
+        self.responses["repos/example/repo/git/ref/heads/main"]["object"]["sha"] = (
+            self.advanced
+        )
+        with self.assertRaisesRegex(ValueError, "deterministic merge"):
+            self.qualify(event_merge=self.merge)
+        self.assertFalse(self.record["prospective_identity_verified"])
+
+    def test_source_base_or_merge_movement_during_preparation_is_rejected(self):
+        for path, changed in (
+            ("ref/pull/7/head", self.advanced),
+            ("ref/heads/main", self.base),
+            ("ref/pull/7/merge", self.source),
+        ):
+            with self.subTest(path=path):
+                self.set_current_base(self.advanced)
+
+                def move(repository, commits, *, full_history):
+                    self.prepare(repository, commits, full_history=full_history)
+                    self.responses["repos/example/repo/git/" + path]["object"][
+                        "sha"
+                    ] = changed
+
+                with self.assertRaisesRegex(ValueError, "live references changed"):
+                    self.qualify(prepare_history=move)
+                self.assertEqual(self.record["phase"], "live_references_recheck")
+                self.assertFalse(self.record["prospective_identity_verified"])
+                self.assertNotEqual(
+                    self.record["live_references_before"],
+                    self.record["live_references_after"],
+                )
+
+    def test_conflicting_refreshed_tree_is_not_replaced_by_the_stale_event_tree(self):
+        (self.repo / "base").write_text("source-side change\n")
+        self.git("commit", "-qam", "conflicting source")
+        self.source = self.git("rev-parse", "HEAD")
+        self.git("checkout", "--detach", "-q", self.base)
+        (self.repo / "base").write_text("live-base change\n")
+        self.git("commit", "-qam", "conflicting live base")
+        advanced = self.git("rev-parse", "HEAD")
+        self.git("checkout", "--detach", "-q", self.source)
+        self.set_current_base(self.base)
+        self.responses["repos/example/repo/git/ref/heads/main"]["object"]["sha"] = (
+            advanced
+        )
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.qualify(event_merge=self.merge)
+        self.assertEqual(self.record["phase"], "deterministic_tree")
+        self.assertFalse(self.record["prospective_identity_verified"])
+
     def test_snapshot_race_cannot_mix_new_base_with_old_merge(self):
         self.responses["repos/example/repo/git/ref/heads/main"]["object"]["sha"] = (
             self.base
@@ -198,6 +316,7 @@ class ProspectiveMergeTests(unittest.TestCase):
         for overrides in (
             {"source": "HEAD"},
             {"event_base": "f" * 39},
+            {"event_merge": "HEAD"},
             {"pr_number": True},
             {"repository_name": "../repo/path"},
             {"base_ref": "main\nother"},
@@ -250,7 +369,7 @@ class ProspectiveMergeTests(unittest.TestCase):
         self.assertEqual(self.git("rev-parse", "--is-shallow-repository"), "false")
         self.assertEqual(self.git("rev-parse", "HEAD"), self.source)
 
-    def run_cli(self, *, bad_source=False, optimized=False):
+    def run_cli(self, *, bad_source=False, optimized=False, event_merge=None):
         self.prepare_origin()
         if bad_source:
             self.responses["repos/example/repo/git/ref/pull/7/head"]["object"][
@@ -298,6 +417,8 @@ class ProspectiveMergeTests(unittest.TestCase):
             "--github-output",
             str(out_file),
         ]
+        if event_merge is not None:
+            command += ["--event-merge", event_merge]
         env = dict(
             os.environ,
             GH_TOKEN="",
@@ -342,6 +463,25 @@ class ProspectiveMergeTests(unittest.TestCase):
         self.assertEqual(record["phase"], "live_references")
         self.assertEqual(env, "sentinel=retained\n")
         self.assertEqual(output, "sentinel=retained\n")
+
+    def test_cli_preserves_stale_github_evidence_and_exports_only_the_new_candidate_tree(
+        self,
+    ):
+        self.set_current_base(self.base)
+        stale_tree = self.tree
+        self.responses["repos/example/repo/git/ref/heads/main"]["object"]["sha"] = (
+            self.advanced
+        )
+        result, record, env, output = self.run_cli(event_merge=self.merge)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue(record["prospective_identity_verified"])
+        self.assertFalse(record["exact_merge_identity_match"])
+        self.assertIn("BASE_SHA=" + self.advanced + "\n", env)
+        self.assertIn("HEPTA_CI_BASE_REFRESHED=true\n", env)
+        self.assertIn("GITHUB_PROSPECTIVE_MERGE_TREE=" + stale_tree + "\n", env)
+        self.assertIn("expected_tree=" + record["expected_tree"] + "\n", output)
+        self.assertNotEqual(record["expected_tree"], stale_tree)
+        self.assertEqual(self.git("status", "--porcelain"), "")
 
     def test_optimized_python_still_rejects_changed_source(self):
         result, record, env, output = self.run_cli(bad_source=True, optimized=True)

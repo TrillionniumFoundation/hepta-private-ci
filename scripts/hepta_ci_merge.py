@@ -3,6 +3,8 @@
 
 A fast-forwarded base is qualified as a new exact input. The old event base
 remains in the record. Identity admission is not test or merge authority.
+An immutable event merge may lag the live base; that exact event can anchor a
+fresh deterministic candidate, never a claim that the stale GitHub tree passed.
 """
 
 import argparse
@@ -117,6 +119,7 @@ def qualify_merge(
     event_base,
     base_ref,
     record,
+    event_merge=None,
     read_api=api,
     prepare_history=history.prepare,
 ):
@@ -124,12 +127,15 @@ def qualify_merge(
         schema_version=1,
         evidence_type="prospective_merge_identity_only",
         exact_merge_identity_match=False,
+        prospective_identity_verified=False,
         native_tests_executed=False,
         merge_authority=False,
         phase="inputs",
     )
     exact_sha(source)
     exact_sha(event_base)
+    if event_merge is not None:
+        exact_sha(event_merge)
     require(
         isinstance(repository_name, str)
         and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+", repository_name)
@@ -153,6 +159,7 @@ def qualify_merge(
         source_sha=source,
         event_base_sha=event_base,
         event_base_ref=base_ref,
+        event_merge_sha=event_merge,
         phase="live_references",
     )
     prefix = "repos/" + repository_name + "/git/"
@@ -169,6 +176,8 @@ def qualify_merge(
     merge = ref_commit(
         read_api(prefix + f"ref/pull/{pr_number}/merge"), f"refs/pull/{pr_number}/merge"
     )
+    live_before = {"source_sha": actual_source, "base_sha": base, "merge_sha": merge}
+    record["live_references_before"] = live_before
     observed = read_api(prefix + "commits/" + merge)
     require(observed.get("sha") == merge, "GitHub merge commit identity differs")
     parents = observed.get("parents")
@@ -182,12 +191,26 @@ def qualify_merge(
     record.update(
         base_sha=base, github_merge_sha=merge, github_merge_parents=parent_shas
     )
-    require(parent_shas == [base, source], "live base/source and merge parents differ")
+    current_merge = parent_shas == [base, source]
+    refresh_from_event = (
+        not current_merge
+        and merge == event_merge
+        and parent_shas == [event_base, source]
+        and base != event_base
+    )
+    require(
+        current_merge or refresh_from_event,
+        "live base/source and merge parents differ",
+    )
     tree_record = observed.get("tree")
     require(isinstance(tree_record, dict), "GitHub prospective merge tree is missing")
     tree = exact_sha(tree_record.get("sha"))
     record.update(
-        github_merge_tree=tree, base_refreshed=base != event_base, phase="history"
+        github_merge_tree=tree,
+        github_merge_matches_live_base=current_merge,
+        refresh_from_event_merge=refresh_from_event,
+        base_refreshed=base != event_base,
+        phase="history",
     )
     prepare_history(repository, [source, event_base, base, merge], full_history=True)
     require(
@@ -219,7 +242,7 @@ def qualify_merge(
     actual_parents = [
         line[7:] for line in raw_commit.splitlines() if line.startswith("parent ")
     ]
-    require(actual_parents == [base, source], "fetched merge parents differ")
+    require(actual_parents == parent_shas, "fetched merge parents differ")
     require(raw_commit.splitlines()[0] == "tree " + tree, "fetched merge tree differs")
     environment = history.fetch_environment(repository)
     record["phase"] = "deterministic_tree"
@@ -227,11 +250,21 @@ def qualify_merge(
         repository, "merge-tree", "--write-tree", base, source, environment=environment
     )
     record["expected_tree"] = expected_tree
+    observed_expected_tree = history.git(
+        repository,
+        "merge-tree",
+        "--write-tree",
+        parent_shas[0],
+        source,
+        environment=environment,
+    )
+    record["github_merge_expected_tree"] = observed_expected_tree
     require(
-        tree == expected_tree, "GitHub merge tree differs from the deterministic merge"
+        tree == observed_expected_tree,
+        "GitHub merge tree differs from the deterministic merge",
     )
     record["phase"] = "tree_availability"
-    record.update(materialize_tree(repository, tree, environment))
+    record.update(materialize_tree(repository, expected_tree, environment))
     require(
         history.git(repository, "rev-parse", "HEAD") == source, "source checkout moved"
     )
@@ -239,7 +272,36 @@ def qualify_merge(
         not history.git(repository, "status", "--porcelain", "--untracked-files=no"),
         "source changed during merge preparation",
     )
-    record.update(phase="verified", exact_merge_identity_match=True)
+    record["phase"] = "live_references_recheck"
+    live_after = {
+        "source_sha": ref_commit(
+            read_api(prefix + f"ref/pull/{pr_number}/head"),
+            f"refs/pull/{pr_number}/head",
+        ),
+        "base_sha": ref_commit(
+            read_api(prefix + "ref/heads/" + quote(base_ref, safe="/")),
+            "refs/heads/" + base_ref,
+        ),
+        "merge_sha": ref_commit(
+            read_api(prefix + f"ref/pull/{pr_number}/merge"),
+            f"refs/pull/{pr_number}/merge",
+        ),
+    }
+    record["live_references_after"] = live_after
+    require(
+        live_after == live_before,
+        "live references changed during merge preparation; a fresh snapshot is required",
+    )
+    record.update(
+        phase="verified",
+        exact_merge_identity_match=current_merge,
+        prospective_identity_verified=True,
+        qualification_basis=(
+            "github_current_merge"
+            if current_merge
+            else "immutable_event_merge_with_refreshed_base"
+        ),
+    )
     return record
 
 
@@ -249,6 +311,7 @@ def main():
     parser.add_argument("--pr-number", type=int, required=True)
     parser.add_argument("--source", required=True)
     parser.add_argument("--event-base", required=True)
+    parser.add_argument("--event-merge")
     parser.add_argument("--base-ref", required=True)
     parser.add_argument("--record", type=Path, required=True)
     parser.add_argument("--github-env", type=Path, required=True)
@@ -262,6 +325,7 @@ def main():
             pr_number=args.pr_number,
             source=args.source,
             event_base=args.event_base,
+            event_merge=args.event_merge,
             base_ref=args.base_ref,
             record=record,
         )
@@ -272,7 +336,11 @@ def main():
         OSError,
         subprocess.SubprocessError,
     ) as error:
-        record.update(exact_merge_identity_match=False, error_type=type(error).__name__)
+        record.update(
+            exact_merge_identity_match=False,
+            prospective_identity_verified=False,
+            error_type=type(error).__name__,
+        )
         raise SystemExit(
             "prospective merge identity qualification failed: "
             + record.get("phase", "inputs")
@@ -293,6 +361,7 @@ def main():
         )
     with args.github_output.open("a", encoding="utf-8") as stream:
         stream.write("base_sha=" + record["base_sha"] + "\n")
+        stream.write("expected_tree=" + record["expected_tree"] + "\n")
     print(json.dumps(record, sort_keys=True))
 
 
