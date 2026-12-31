@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.finite-belief.runtime-preflight-index.v1",
+  "status": "READY_FOR_ROOT_FINAL_RUN_REVIEW_SCIENCE_NOT_EXECUTED",
+  "base_commit": "71231af427613920a21bb38c3706fa1266bf5830",
+  "root": "/home/qian-qi/hepta-decentralized-b949-20261229/research/decentralized_cell_continual_20261229_b949/integration/finite_belief_runtime_v2_20261230",
+  "run_draft": "RUN_DRAFT.json",
+  "transport_source_paths": [
+    "transport/finite_runtime_guard.py",
+    "transport/finite_runtime_common.py"
+  ],
+  "transport_source_sha256": {
+    "finite_runtime_common.py": "08a1957d90cb52596d18b07a54e34259066d0a621757bc7ebbf6ecdb99955114",
+    "finite_runtime_guard.py": "f1dab876210b42fedb5a4adcd3686faa938c32a67bf4408fa65f50380561176e"
+  },
+  "source_archive_sha256": "4999ab087c4801469df363dba0666cd872550891d16fa20a2760bd2857ccf359",
+  "source_freeze_sha256": "2b1a24363ef39d49be046b4e9a3e0388d740b3a8e0aa361f1109e16d32bce201",
+  "source_staging_readback": "STAGING_READBACK.json",
+  "environment": "ENVIRONMENT_PREFLIGHT.json",
+  "provider_evaluation": "PROVIDER_EVALUATION.json",
+  "controls": [
+    {
+      "kind": "group90",
+      "job_id": "1a2c9b6ed72-13a23-d5",
+      "expected_terminal": "failed/SIGKILL(-9), not Runtime timeout",
+      "actual_matches": true,
+      "actual_alarm_elapsed_seconds": 90.00010350800585,
+      "stdout": "PROBE90.stdout.log",
+      "stderr": "PROBE90.stderr.log",
+      "status": "PROBE90_STATUS.json"
+    },
+    {
+      "kind": "outer110_plus8",
+      "job_id": "1a2c9b70220-13a23-d6",
+      "expected_terminal": "timed_out/124 after deliberate TERM ignore",
+      "actual_matches": true,
+      "recorded_created_to_terminal_timestamp_difference_seconds": 118.757,
+      "stdout": "PROBEOUTER.stdout.log",
+      "stderr": "PROBEOUTER.stderr.log",
+      "status": "PROBEOUTER_STATUS.json"
+    }
+  ],
+  "survivor_check": "CONTROL_SURVIVOR_CHECK.json",
+  "survivor_check_result": "all six original PID paths absent under same boot",
+  "interpreter": {
+    "entry": "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python",
+    "actual": "/usr/bin/python3.14",
+    "version": "3.14.4",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "limits": {
+    "affinity_count": 1,
+    "address_space_soft_hard_bytes": [
+      268435456,
+      268435456
+    ],
+    "cpu_soft_hard_seconds": [
+      60,
+      65
+    ],
+    "file_size_soft_hard_bytes": [
+      2097152,
+      2097152
+    ],
+    "internal_seconds": 60
+  },
+  "outer_runtime_limits": {
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10
+  },
+  "qualifications_executed": 0,
+  "updates_executed": 0,
+  "integer_references_executed": 0,
+  "scientific_job_started": false,
+  "approved_run_file_created": false,
+  "repeated_existing_unknown_jobs": false,
+  "existing_quadratic_job_untouched": true,
+  "assistant_local_activity": "Read/hash/AST/packaging only; no qualification import, case construction or numerical reference",
+  "remote_activity": "Source staging, resource readback, read-only provider evaluation, two bounded non-scientific supervision controls, exact original-process survivor observation",
+  "cloud_executor_loss": "Cloud executor went offline while materializing copies; originals remain in durable Runtime and function store, with publication through Git API",
+  "timing_limit": "Recorded timings are observed controls and logical deadlines, not a zero-latency hard realtime guarantee. Runtime TERM begins at110s; its reviewed8s grace is explicitly reserved within120s. The independent90s guard covers actual science, source readback and archive retention.",
+  "transport_files_are_not_qualification_source_changes": true
+}

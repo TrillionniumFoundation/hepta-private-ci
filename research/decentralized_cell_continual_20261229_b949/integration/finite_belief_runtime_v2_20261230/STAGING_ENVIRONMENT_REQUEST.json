@@ -1,0 +1,16 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "import os,sys,json,hashlib,resource,stat,time\nfrom pathlib import Path\nrepo=Path('/home/qian-qi/hepta-decentralized-b949-20261229')\nroot=repo/'research/decentralized_cell_continual_20261229_b949/integration/finite_belief_runtime_v2_20261230'\nassert repo.is_dir() and (repo/'.git').exists() and repo.resolve()==repo\nassert not root.exists() and not root.is_symlink()\nroot.mkdir(mode=0o700,parents=True,exist_ok=False)\nassert root.resolve()==root\nbefore={'affinity':sorted(os.sched_getaffinity(0)),'as':list(resource.getrlimit(resource.RLIMIT_AS)),'cpu':list(resource.getrlimit(resource.RLIMIT_CPU)),'fsize':list(resource.getrlimit(resource.RLIMIT_FSIZE))}\nassert sys.platform=='linux' and sys.version_info>=(3,12) and sys.flags.isolated and sys.dont_write_bytecode\nassert not any(n.split('.')[0] in ('torch','numpy','jax','tensorflow') for n in sys.modules)\nos.sched_setaffinity(0,{before['affinity'][0]})\nresource.setrlimit(resource.RLIMIT_AS,(268435456,268435456))\nresource.setrlimit(resource.RLIMIT_CPU,(60,65))\nresource.setrlimit(resource.RLIMIT_FSIZE,(2097152,2097152))\nafter={'affinity':sorted(os.sched_getaffinity(0)),'as':list(resource.getrlimit(resource.RLIMIT_AS)),'cpu':list(resource.getrlimit(resource.RLIMIT_CPU)),'fsize':list(resource.getrlimit(resource.RLIMIT_FSIZE))}\nassert len(after['affinity'])==1 and after['as']==[268435456,268435456] and after['cpu']==[60,65] and after['fsize']==[2097152,2097152]\np=Path(sys.executable).resolve(strict=True);info=p.stat();h=hashlib.sha256()\nwith p.open('rb') as f:\n while b:=f.read(1048576):h.update(b)\nassert p.stat()==info\ncgroup_lines=Path('/proc/self/cgroup').read_text().splitlines(); unified=[line.split(':',2)[2] for line in cgroup_lines if line.startswith('0::')]\ncgroup={}\nif len(unified)==1:\n base=Path('/sys/fs/cgroup')/unified[0].lstrip('/')\n for n in ('cpu.max','memory.max','memory.current','pids.max'):\n  q=base/n\n  if q.is_file():\n   with q.open() as f:cgroup[n]=f.read(8192)\nrecord={'schema':'hepta.finite-belief.runtime-environment-preflight.v1','root':str(root),'python':sys.version,'executable':sys.executable,'real_executable':str(p),'interpreter_bytes':info.st_size,'interpreter_sha256':h.hexdigest(),'pid':os.getpid(),'ppid':os.getppid(),'isolated':sys.flags.isolated,'no_bytecode':sys.dont_write_bytecode,'before':before,'actual':after,'nice':os.nice(0),'cgroup_lines':cgroup_lines,'cgroup_readback':cgroup,'candidate_imports':0,'fixture_constructions':0,'update_calls':0,'integer_reference_cases':0,'scientific_execution':False,'source_archive_sha256':'4999ab087c4801469df363dba0666cd872550891d16fa20a2760bd2857ccf359'}\nraw=(json.dumps(record,sort_keys=True)+'\\n').encode()\nwith (root/'ENVIRONMENT_PREFLIGHT.json').open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())\nprint(raw.decode(),end='')\n"
+  ],
+  "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+  "timeout_seconds": 60,
+  "memory_max_bytes": 536870912,
+  "cpu_quota_percent": 100,
+  "nice": 10,
+  "idempotency_key": "b949-finite-v2-runtime-staging-env-20261230-r1"
+}
