@@ -1,0 +1,86 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
+const {strict:a}=require("node:assert");
+function scan(file){
+  const base=__dirname;
+  const lines=fs.readFileSync(path.join(__dirname,file),"utf8").trimEnd().split("\n");
+  const seen=new Set();
+  for (const line of lines){
+    const parsed=/^([0-9a-f]{64})  ([A-Za-z0-9_][A-Za-z0-9_./-]*)$/.exec(line);
+    a.ok(parsed&&!parsed[2].includes("..")&&!seen.has(parsed[2]),file);
+    const [,hash,k]=parsed;
+    const bytes=fs.readFileSync(path.join(base,k));
+    a.equal(crypto.createHash("sha256").update(bytes).digest("hex"),hash,k);
+    seen.add(k);
+  }
+  return [...seen];
+}
+const files=scan("fifteen.sha256"),manifests=files.filter(x=>x.endsWith(".sha256"));
+const refs=manifests.flatMap(scan);
+a.deepEqual([files.length,manifests.length,refs.length,new Set(refs).size],[158,25,341,284]);
+const r=require("./redial_persistent.json"),u=require("./redial_transaction.json");
+a.deepEqual([r.linked.dialogs,r.linked.n,r.linked.moved,r.bank.writes],[1342,11551,1440,18041]);
+a.equal(r.bank.hia.proposals,r.linked.n);
+a.equal(u.input,r.bank.trained);
+a.equal(u.restored,r.bank.empty);
+a.equal(u.final_counts,require("./redial_undo_replay.json").stress.terminal);
+a.deepEqual([u.first,u.shifts,u.vm.updates-u.probes,u.refusals,u.version,u.undo],[18,10,4096,18,128,64]);
+const patch=require("./redial_material.json"),image=require("./redial_install_test.json");
+a.equal(image.forward.source,image.backward.destination);
+a.equal(image.forward.destination,u.input);
+a.equal(image.backward.source,u.input);
+a.equal(image.negative,6);
+let data="";
+for(let i=0;i<8;i++)data+=fs.readFileSync(path.join(__dirname,"redial_xor.part0"+i),"utf8");
+a.equal(crypto.createHash("sha256").update(data).digest("hex"),patch.patch);
+const parsed=JSON.parse(data);
+a.deepEqual([parsed.target,parsed.parent,parsed.changed,parsed.size],[u.input,patch.parent,69942,403296368]);
+const stages=[],recipes=[];
+for(const name of ["reference","peer"]){
+  const s=require("./redial_stage_"+name+".json"),e=require("./compose_replan_"+name+".json");
+  const g=require("./compose_probe_"+name+".json");
+  a.equal(e.source,u.input);
+  a.equal(e.installed,e.reversed);
+  a.ok(e.installed!==e.edited);
+  a.equal(g.baseline,e.protection);
+  a.ok(g.results.every(x=>x.action&&x.protected&&x.error<.25));
+  a.deepEqual([e.requests,e.single_fault_votes,e.success,e.prior_invalid,e.revised.length,e.changed_parameters,e.log.good],[2382,225,16,10,7,1,222]);
+  a.equal(s.candidate,u.candidate_before);
+  a.equal(s.receipt.actions.integer,u.old_action);
+  a.equal(s.receipt.weights,e.source);
+  a.equal(s.original,u.original);
+  stages.push([s.original,s.outputs,s.candidate,s.stage]);
+  recipes.push([e.installed,e.edited,e.plans]);
+}
+a.deepEqual(stages[0],stages[1]);
+a.deepEqual(recipes[0],recipes[1]);
+const t=require("./gword_result.json"),h=require("./gword_recheck.json");
+a.equal(t.binding.predictions,h.predictions);
+a.equal(t.binding.seal,h.artifact);
+a.deepEqual([h.calls,t.clean_words,t.primary],[1755,1749,false]);
+a.deepEqual(t.clean.main.digits,[78,46,375]);
+const v=require("./pacoustic_score.json"),j=require("./pcross_apply.json");
+a.equal(v.evidence.predictions,j.acoustic_predictions);
+a.equal(v.evidence.model,j.model);
+a.equal(j.held,1777);
+a.equal(v.panels.valid.arms.guarded.other_as_digit,685);
+a.equal(v.primary_beats_same_support,false);
+const k=require("./pcast_cpu.json");
+a.deepEqual(k.ledger.totals,[600,860,600]);
+a.deepEqual([k.ledger.refused_unchanged,k.ledger.reopens,k.source.calls,k.device_operations],[6,9,52,0]);
+a.equal(Object.values(k.cases).filter(x=>x==="pass").length,2);
+const m=require("./pf_complete_cpu.json"),p=require("./pf_saturation_node.json"),d=require("./pf_saturation_dual.json");
+a.deepEqual([m.variants,m.steps,m.nearestStrict,m.budget12,m.pft],[66,396,9,24,true]);
+a.equal(p.namespace,d.commit);
+a.deepEqual([d.episodes,d.coreCalls],[96,15744]);
+a.ok(Math.abs(d.norms.hcsn_saturation-d.authored.hcsn_saturation)>1e-10);
+a.ok(p.report.primary&&p.report.pass.ewma_saturation);
+a.equal(p.report.results.filter(x=>x.scores.hcsn_saturation.rejectAt120).length,5);
+a.equal(p.report.results.reduce((n,x)=>n+x.N*2,0),98304);
+const c=require("./pf_saturation_result_compare.json");
+a.deepEqual([c.checked,c.identicalCoefficients,c.identicalCountFields],[5428,384,3002]);
+a.equal(require("./rain_split_result.json").primary,false);
+a.equal(require("./rain_route_node.json").primary,false);
+a.equal(require("./rain_route_cpu.json").correct,484);
+console.log(JSON.stringify({files:files.length,manifests:manifests.length,
+    references:refs.length,unique:new Set(refs).size,prior:new Set(refs.filter(x=>!files.includes(x))).size}));
