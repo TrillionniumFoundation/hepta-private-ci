@@ -1,0 +1,111 @@
+{
+ "counts": {
+  "buffer_scalars": 0,
+  "chunks": 208,
+  "materialized_scalars": 100824092,
+  "nonzero_buffer_scalars": 0,
+  "nonzero_parameter_scalars": 24748092,
+  "parameter_scalars": 100824092,
+  "physical_bytes": 403322992
+ },
+ "manifest": "e84e9bfa6a9587676789026748f1411ac3da2e6125147dc88063ab6aba227c2c",
+ "metadata": {
+  "authority": "DENY_ALL",
+  "beta": 14.0,
+  "config": {
+   "bias": true,
+   "dt_max": 1.0,
+   "dt_min": 0.05,
+   "heads": {
+    "ACT": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "CTRL": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "LEARN": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "MEM": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "PERC": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "PRED": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "VERIFY": {
+     "dim": 4,
+     "kind": "mse"
+    }
+   },
+   "initial_boundary": 0.5,
+   "initial_ready": 0.5,
+   "input_dim": 32,
+   "layers": 24,
+   "residual_scale": null,
+   "rms_eps": 1e-06,
+   "scan_mode": "sequential",
+   "vocab_size": 8192,
+   "width": 1024
+  },
+  "dtype": "f32",
+  "eta": 0.000244140625,
+  "fields": "ece78ae1d976e2e172f51d271ae39a9f283e0a9077a4e1a05e6f0fa6e785f537",
+  "gpu": false,
+  "order": [
+   "PERC",
+   "MEM",
+   "PRED",
+   "CTRL",
+   "VERIFY",
+   "ACT",
+   "LEARN"
+  ],
+  "parent": "f5d46c1d181efa7c743912fde02f412ece0d9ccb359dbd2ee3a917fecc82cc12",
+  "schema": "hepta.research.tagged.01.v1",
+  "source": "5de6d87a9d38700edb65766c1f2129bbd8a47b405b276b5b78191dea9f67f081",
+  "supplement": "02c0cca3333f718c71af41110c804d646845f7dc3d569b2794a065267c0235f3",
+  "target": "01cb118d42207b26d78ad0f09fcd2b5bbea8dad931f02835b4694bd670558ce4",
+  "version": "deaa3d32af2ed7c28f7421401004364fce777191bb7e32f42db1cc85989755bd"
+ },
+ "patches": {
+  "blocks.18.out.weight": {
+   "after": "a89107901eb24c3a045f06eaa3ca83b00acc41d5bdb0d77a18a8c58ea4728918",
+   "before": "b8b84f5353b4da85c633ae678b4c2a9d77b1714866197de14218a14718a96986",
+   "logical": 4856,
+   "maximum": 0.00555338803678751,
+   "physical": 24232
+  },
+  "blocks.20.out.weight": {
+   "after": "53d6721096af1773c858e24d714bf4d7b9c78cde11d51c769f7bab2e21c61d76",
+   "before": "74b6592908b8bd62c976fd5add64e13cdc9753aeb93f9f5502518e7af69f324f",
+   "logical": 8847,
+   "maximum": 0.00555338803678751,
+   "physical": 27712
+  },
+  "blocks.21.out.weight": {
+   "after": "db3504ff2ebbfb64e4057c615635a8574b2b0666163e5e16e8f0e4c5432192ec",
+   "before": "f4c6d36dd77f0af7d810ce86681e16ae5f24f2cf20064bac5941becafe9f3f22",
+   "logical": 3220,
+   "maximum": 0.00555338803678751,
+   "physical": 20032
+  },
+  "blocks.22.out.weight": {
+   "after": "0cffb629700b05d25e1bda8f284b0660aec881d0ef6e012e436aeac0734dbb15",
+   "before": "9828993ff0fd6c4385e1954dea9cdac93e731407b140cb3c37040b41a714d40b",
+   "logical": 8184,
+   "maximum": 0.00555338803678751,
+   "physical": 27456
+  }
+ },
+ "payloads": "4d256dfce557ee8a537d9de0bd7422d709d7959a7c02e765baafff2021fe22ae",
+ "tensors": 208
+}
