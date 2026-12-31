@@ -1,0 +1,102 @@
+{
+  "schema": "pft.retention-metric-and-hia.root-review.v1",
+  "math_source_tree": "8b60b68c537d7c13d41dcc11e597219fd7fb77fe",
+  "hia_review_source_tree": "f12ec5d6653f81e9f5868d969b73dfaa2d2a8226",
+  "root_full_document_reads": [
+    "THEORY_FIXED_HEAD_PROTECTION_V1_ZH.md",
+    "NEXT_INDEPENDENT_HOLDOUT_PROTOCOL_DRAFT_V1_ZH.md",
+    "HIA_F64_9GRAM_INDEPENDENT_REVIEW_V1_ZH.md"
+  ],
+  "root_math_checks": [
+    "full-span and target-span conflict",
+    "softmax common-shift gauge",
+    "unconditional second moment and finite-difference KL bound",
+    "PSD range elimination and canonical null completion",
+    "dual gap including inequality complementarity",
+    "trust minimum-radius and finite-multiplier exception",
+    "risk regularizer failure is not raw-problem infeasibility",
+    "LayerNorm support envelope and explicit native error",
+    "cross-block metric coupling retained",
+    "iid-only zero-failure statistical interpretation"
+  ],
+  "root_cost_csv_identity": {
+    "bytes": 4846,
+    "sha256": "be254ecfd68096c2139a7516ff1add22c58e1b6ccc910483d0396418e98ecf7a"
+  },
+  "root_recomputed_cost_summary": [
+    {
+      "parent": "configured_parent",
+      "algorithms": {
+        "native_unit9": {
+          "measured": 4,
+          "median_ns": 4244188,
+          "min_ns": 4213141,
+          "max_ns": 4378058
+        },
+        "python_rowwise": {
+          "measured": 4,
+          "median_ns": 1382098.5,
+          "min_ns": 1363073,
+          "max_ns": 1428655
+        },
+        "python_columnsum": {
+          "measured": 4,
+          "median_ns": 1425755,
+          "min_ns": 1393860,
+          "max_ns": 1469872
+        }
+      },
+      "native_over_fastest_python": 3.070828888100233
+    },
+    {
+      "parent": "latest_retained",
+      "algorithms": {
+        "native_unit9": {
+          "measured": 4,
+          "median_ns": 4270883,
+          "min_ns": 4201279,
+          "max_ns": 4386944
+        },
+        "python_rowwise": {
+          "measured": 4,
+          "median_ns": 1367201.5,
+          "min_ns": 1353836,
+          "max_ns": 1436831
+        },
+        "python_columnsum": {
+          "measured": 4,
+          "median_ns": 1416026.5,
+          "min_ns": 1366039,
+          "max_ns": 1457760
+        }
+      },
+      "native_over_fastest_python": 3.1238138635746084
+    }
+  ],
+  "root_new_mathematical_tiling": {
+    "row_blocks": 4,
+    "column_sizes": [
+      16,
+      16,
+      12
+    ],
+    "union_grams_per_row_block": [
+      "AB",
+      "AC",
+      "BC"
+    ],
+    "total_native_calls_if_adapter_is_implemented": 12,
+    "diagonal_selection": "A and B from AB; C from AC; every cross block from its matching union",
+    "all_inputs_must_satisfy_unchanged_exact_domain": true,
+    "executed": false,
+    "speedup_claim": false
+  },
+  "existing_science_commit": "cd22ed74ebb6943f146a3e62225a9d8e825d9a96",
+  "existing_exact_affine_qualification_commit": "784855b72a901ec361b1f5ffed3a4e91faa24383",
+  "new_numerical_or_model_runs": 0,
+  "additional_observed_branch_delta": {
+    "unit9_cse_candidate_commit": "b188da78200efecb4a4c2cd8b67f44b1ed94e0e1",
+    "scope": "commit metadata observed only; candidate/native result not evaluated by this review"
+  },
+  "status": "mathematical_derivation_and_saved_record_audit; next-method experiment not yet instantiated"
+}

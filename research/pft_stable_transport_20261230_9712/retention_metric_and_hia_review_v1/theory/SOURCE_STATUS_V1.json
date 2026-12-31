@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.fixed-head-protection.theory-and-next-holdout.v1",
+  "status": "Mathematical derivation and protocol draft; not an execution freeze",
+  "input_summary_provenance": "Parent task message; no independent reading of actual arrays or result source",
+  "reported_existing_results": {
+    "methods": 2,
+    "target_pass": "12/12",
+    "eos_pass": "4/4",
+    "fitted_protection_pass": "32/32",
+    "exposed_holdout_strict_pass": "0/32 for both",
+    "exposed_holdout_argmax_pass": "31/32 as reported"
+  },
+  "independent_subresult_peer": {
+    "reviewer": "interval_verify",
+    "scope": "PSD equality-constrained projection, nullspace completion, value and dual formulas only",
+    "method": "Offline mathematical reasoning via messages",
+    "full_document_review": false,
+    "execution": 0,
+    "conclusion": "Accepted; uniqueness and canonical null compensation explicitly retained"
+  },
+  "main_claims": [
+    "Protecting the complete feature span forbids functional edits on that span",
+    "A singular empirical metric can admit zero-cost unseen-direction edits",
+    "PSD equality problem requires elimination of A ker Q, not a naive inverse-to-pseudoinverse substitution",
+    "Target, quadratic protection and trust region may be jointly infeasible",
+    "New covariance directions and a positive penalty have distinct roles",
+    "A population or pointwise guarantee needs additional support/leverage/uncertainty/structural assumptions",
+    "Distributed local formulas require a truly block-diagonal metric or an explicitly conservative upper metric",
+    "Old exposed holdout cannot serve again as independent test"
+  ],
+  "experimental_draft": {
+    "proposed_new_holdout_count": 32,
+    "new_holdout_created": false,
+    "exposed_holdout_role": "development/calibration only; original failure preserved",
+    "main_candidate_count_after_development_freeze": 1,
+    "proposed_not_empirically_validated_rules": {
+      "R": "identity",
+      "rho": "trace(Sigma_cal)/d/16, require positive scale",
+      "trust_radius_squared": "2*d_min_squared, with d_min from the actual declared target mode"
+    },
+    "actual_numeric_thresholds_and_source_pins": "Must be copied from the genuine prior freeze and instantiated by root before execution",
+    "ready_for_execution": false
+  },
+  "activity": {
+    "local_executor": 0,
+    "remote_H": 0,
+    "SDK_auth": 0,
+    "solver_runs": 0,
+    "qualification_runs": 0,
+    "array_reads": 0,
+    "model_loads": 0,
+    "forwards": 0,
+    "new_candidates": 0,
+    "holdout_tests": 0,
+    "Git_commits": 0,
+    "Git_ref_updates": 0
+  },
+  "delivery_scope": "New immutable unreferenced Git payload only",
+  "library_status": "Parent to persist after payload handoff; no new local writes while executor offline",
+  "files": [
+    "THEORY_FIXED_HEAD_PROTECTION_V1_ZH.md",
+    "NEXT_INDEPENDENT_HOLDOUT_PROTOCOL_DRAFT_V1_ZH.md",
+    "SOURCE_STATUS_V1.json"
+  ],
+  "frozen_artifacts": [
+    {
+      "path": "THEORY_FIXED_HEAD_PROTECTION_V1_ZH.md",
+      "git_blob": "ac4d0911aa2ce48c2138bdaa60683bc36806fe66",
+      "utf8_bytes": 14649,
+      "full_blob_readback_equals_frozen_text": true
+    },
+    {
+      "path": "NEXT_INDEPENDENT_HOLDOUT_PROTOCOL_DRAFT_V1_ZH.md",
+      "git_blob": "e1e2dd0534658c7646f635f2c7e2b4d42786181f",
+      "utf8_bytes": 9551,
+      "full_blob_readback_equals_frozen_text": true
+    }
+  ],
+  "pre_delivery_clarification": {
+    "original_unreferenced_tree": "615b7d367f1d37ddfa4e2a012b11905e1a46a2cd",
+    "original_theory_blob": "bc16bdace18624c52f6586ae11cf0aa3e7d03709",
+    "change": "Explicitly distinguish raw-budget infeasibility from a failed candidate chosen with an added positive regularizer",
+    "source_execution": 0,
+    "historical_objects_preserved": true
+  }
+}
