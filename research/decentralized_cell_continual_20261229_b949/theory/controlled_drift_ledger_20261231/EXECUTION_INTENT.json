@@ -1,0 +1,39 @@
+{
+  "schema": "hepta-controlled-drift-reference-intent-v1",
+  "baseline_main": "63013c416ce53a464de2d071e6891b1d03b87e1d",
+  "theory_blob": "45a4b093354290a1392dc539c10ea9b1247471a8",
+  "source_state": "FROZEN_SOURCE_NOT_YET_EXECUTED",
+  "execution": {
+    "python_reference_invocations": 1,
+    "wall_seconds": 30,
+    "cpu_seconds_soft": 10,
+    "cpu_seconds_hard": 12,
+    "address_space_bytes": 536870912,
+    "output_postcheck_bytes": 262144,
+    "rust_tests": 0,
+    "model_calls": 0,
+    "solvers": 0,
+    "sampling_experiments": 0
+  },
+  "finite_controls": {
+    "rust_tests_planned": 10,
+    "binary_law_prefixes": 55550,
+    "binary_law_leaf_paths": 50000,
+    "python_refusals": 21
+  },
+  "acceptance": [
+    "child exit zero and status passed",
+    "all original source including manifest unchanged",
+    "runtime executable pin unchanged",
+    "wall budget not exceeded",
+    "output bytes within postexecution bound"
+  ],
+  "native_next": "New source-specific just test; then scoped just fix and just fmt; no tests after format. Existing 13/27 runs are not this object's qualification.",
+  "limitations": [
+    "No statistical coverage derived by this arithmetic module",
+    "True-law drift bounds and complete registry are caller obligations",
+    "No persistent commit/owner/HIA proof",
+    "Python control is not Rust execution"
+  ]
+}
+
