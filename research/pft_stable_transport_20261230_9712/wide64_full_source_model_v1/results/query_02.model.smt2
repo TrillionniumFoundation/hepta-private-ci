@@ -1,0 +1,8 @@
+(define-fun abi_word_2 () (_ BitVec 64)
+  #xffffffffffffffff)
+(define-fun abi_word_0 () (_ BitVec 64)
+  #xffffffffffffffff)
+(define-fun abi_word_3 () (_ BitVec 64)
+  #xffffffffffffffff)
+(define-fun abi_word_1 () (_ BitVec 64)
+  #xffffffffffffffff)

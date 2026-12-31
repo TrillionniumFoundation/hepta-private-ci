@@ -1,0 +1,1503 @@
+{
+  "blocks": {
+    "entry": {
+      "id": "entry",
+      "ops": [
+        {
+          "args": [],
+          "attrs": {
+            "value": 4294967295
+          },
+          "op": "const",
+          "out": [
+            {
+              "name": "scalar_call_value_1",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [],
+          "attrs": {
+            "value": 32
+          },
+          "op": "const",
+          "out": [
+            {
+              "name": "scalar_call_value_2",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_input_0",
+            "scalar_call_value_1"
+          ],
+          "attrs": {},
+          "op": "bit.and",
+          "out": [
+            {
+              "name": "scalar_call_value_3",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_input_1",
+            "scalar_call_value_1"
+          ],
+          "attrs": {},
+          "op": "bit.and",
+          "out": [
+            {
+              "name": "scalar_call_value_4",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_input_0",
+            "scalar_call_value_2"
+          ],
+          "attrs": {},
+          "op": "int.shr.checked",
+          "out": [
+            {
+              "name": "scalar_call_value_5",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_input_1",
+            "scalar_call_value_2"
+          ],
+          "attrs": {},
+          "op": "int.shr.checked",
+          "out": [
+            {
+              "name": "scalar_call_value_6",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_3",
+            "scalar_call_value_4"
+          ],
+          "attrs": {},
+          "op": "int.mul.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_7",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_7",
+            "scalar_call_value_2"
+          ],
+          "attrs": {},
+          "op": "int.shr.checked",
+          "out": [
+            {
+              "name": "scalar_call_value_8",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_5",
+            "scalar_call_value_4"
+          ],
+          "attrs": {},
+          "op": "int.mul.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_9",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_9",
+            "scalar_call_value_8"
+          ],
+          "attrs": {},
+          "op": "int.add.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_10",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_10",
+            "scalar_call_value_1"
+          ],
+          "attrs": {},
+          "op": "bit.and",
+          "out": [
+            {
+              "name": "scalar_call_value_11",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_10",
+            "scalar_call_value_2"
+          ],
+          "attrs": {},
+          "op": "int.shr.checked",
+          "out": [
+            {
+              "name": "scalar_call_value_12",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_3",
+            "scalar_call_value_6"
+          ],
+          "attrs": {},
+          "op": "int.mul.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_13",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_13",
+            "scalar_call_value_11"
+          ],
+          "attrs": {},
+          "op": "int.add.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_14",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_14",
+            "scalar_call_value_2"
+          ],
+          "attrs": {},
+          "op": "int.shr.checked",
+          "out": [
+            {
+              "name": "scalar_call_value_15",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_5",
+            "scalar_call_value_6"
+          ],
+          "attrs": {},
+          "op": "int.mul.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_16",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_16",
+            "scalar_call_value_12"
+          ],
+          "attrs": {},
+          "op": "int.add.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_17",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_17",
+            "scalar_call_value_15"
+          ],
+          "attrs": {},
+          "op": "int.add.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_18",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [],
+          "attrs": {
+            "value": 4294967295
+          },
+          "op": "const",
+          "out": [
+            {
+              "name": "scalar_call_value_19",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [],
+          "attrs": {
+            "value": 32
+          },
+          "op": "const",
+          "out": [
+            {
+              "name": "scalar_call_value_20",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_input_2",
+            "scalar_call_value_19"
+          ],
+          "attrs": {},
+          "op": "bit.and",
+          "out": [
+            {
+              "name": "scalar_call_value_21",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_input_3",
+            "scalar_call_value_19"
+          ],
+          "attrs": {},
+          "op": "bit.and",
+          "out": [
+            {
+              "name": "scalar_call_value_22",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_input_2",
+            "scalar_call_value_20"
+          ],
+          "attrs": {},
+          "op": "int.shr.checked",
+          "out": [
+            {
+              "name": "scalar_call_value_23",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_input_3",
+            "scalar_call_value_20"
+          ],
+          "attrs": {},
+          "op": "int.shr.checked",
+          "out": [
+            {
+              "name": "scalar_call_value_24",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_21",
+            "scalar_call_value_22"
+          ],
+          "attrs": {},
+          "op": "int.mul.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_25",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_25",
+            "scalar_call_value_20"
+          ],
+          "attrs": {},
+          "op": "int.shr.checked",
+          "out": [
+            {
+              "name": "scalar_call_value_26",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_23",
+            "scalar_call_value_22"
+          ],
+          "attrs": {},
+          "op": "int.mul.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_27",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_27",
+            "scalar_call_value_26"
+          ],
+          "attrs": {},
+          "op": "int.add.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_28",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_28",
+            "scalar_call_value_19"
+          ],
+          "attrs": {},
+          "op": "bit.and",
+          "out": [
+            {
+              "name": "scalar_call_value_29",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_28",
+            "scalar_call_value_20"
+          ],
+          "attrs": {},
+          "op": "int.shr.checked",
+          "out": [
+            {
+              "name": "scalar_call_value_30",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_21",
+            "scalar_call_value_24"
+          ],
+          "attrs": {},
+          "op": "int.mul.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_31",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_31",
+            "scalar_call_value_29"
+          ],
+          "attrs": {},
+          "op": "int.add.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_32",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_32",
+            "scalar_call_value_20"
+          ],
+          "attrs": {},
+          "op": "int.shr.checked",
+          "out": [
+            {
+              "name": "scalar_call_value_33",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_23",
+            "scalar_call_value_24"
+          ],
+          "attrs": {},
+          "op": "int.mul.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_34",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_34",
+            "scalar_call_value_30"
+          ],
+          "attrs": {},
+          "op": "int.add.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_35",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_35",
+            "scalar_call_value_33"
+          ],
+          "attrs": {},
+          "op": "int.add.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_36",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_input_0",
+            "scalar_call_input_1"
+          ],
+          "attrs": {},
+          "op": "int.mul.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_37",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_input_2",
+            "scalar_call_input_3"
+          ],
+          "attrs": {},
+          "op": "int.mul.wrap",
+          "out": [
+            {
+              "name": "scalar_call_value_38",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_18",
+            "scalar_call_value_36"
+          ],
+          "attrs": {},
+          "op": "compare.lt",
+          "out": [
+            {
+              "name": "scalar_call_value_39",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_18",
+            "scalar_call_value_36"
+          ],
+          "attrs": {},
+          "op": "compare.eq",
+          "out": [
+            {
+              "name": "scalar_call_value_40",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_37",
+            "scalar_call_value_38"
+          ],
+          "attrs": {},
+          "op": "compare.lt",
+          "out": [
+            {
+              "name": "scalar_call_value_41",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_37",
+            "scalar_call_value_38"
+          ],
+          "attrs": {},
+          "op": "compare.eq",
+          "out": [
+            {
+              "name": "scalar_call_value_42",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_40",
+            "scalar_call_value_41"
+          ],
+          "attrs": {},
+          "op": "bool.and",
+          "out": [
+            {
+              "name": "scalar_call_value_43",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_39",
+            "scalar_call_value_43"
+          ],
+          "attrs": {},
+          "op": "bool.or",
+          "out": [
+            {
+              "name": "scalar_call_value_44",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_40",
+            "scalar_call_value_42"
+          ],
+          "attrs": {},
+          "op": "bool.and",
+          "out": [
+            {
+              "name": "scalar_call_value_45",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "args": [],
+          "attrs": {
+            "value": 0
+          },
+          "op": "const",
+          "out": [
+            {
+              "name": "scalar_call_value_46",
+              "type": "u32"
+            }
+          ]
+        },
+        {
+          "args": [],
+          "attrs": {
+            "value": 1
+          },
+          "op": "const",
+          "out": [
+            {
+              "name": "scalar_call_value_47",
+              "type": "u32"
+            }
+          ]
+        },
+        {
+          "args": [],
+          "attrs": {
+            "value": 2
+          },
+          "op": "const",
+          "out": [
+            {
+              "name": "scalar_call_value_48",
+              "type": "u32"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_45",
+            "scalar_call_value_47",
+            "scalar_call_value_48"
+          ],
+          "attrs": {},
+          "op": "select",
+          "out": [
+            {
+              "name": "scalar_call_value_49",
+              "type": "u32"
+            }
+          ]
+        },
+        {
+          "args": [
+            "scalar_call_value_44",
+            "scalar_call_value_46",
+            "scalar_call_value_49"
+          ],
+          "attrs": {},
+          "op": "select",
+          "out": [
+            {
+              "name": "scalar_call_value_50",
+              "type": "u32"
+            }
+          ]
+        }
+      ],
+      "params": [
+        {
+          "name": "scalar_call_input_0",
+          "type": "u64"
+        },
+        {
+          "name": "scalar_call_input_1",
+          "type": "u64"
+        },
+        {
+          "name": "scalar_call_input_2",
+          "type": "u64"
+        },
+        {
+          "name": "scalar_call_input_3",
+          "type": "u64"
+        }
+      ],
+      "term": {
+        "op": "ret",
+        "values": [
+          "scalar_call_value_50"
+        ]
+      }
+    }
+  },
+  "function": {
+    "blocks": [
+      {
+        "id": "entry",
+        "ops": [
+          {
+            "args": [],
+            "attrs": {
+              "value": 4294967295
+            },
+            "op": "const",
+            "out": [
+              {
+                "name": "scalar_call_value_1",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [],
+            "attrs": {
+              "value": 32
+            },
+            "op": "const",
+            "out": [
+              {
+                "name": "scalar_call_value_2",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_input_0",
+              "scalar_call_value_1"
+            ],
+            "attrs": {},
+            "op": "bit.and",
+            "out": [
+              {
+                "name": "scalar_call_value_3",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_input_1",
+              "scalar_call_value_1"
+            ],
+            "attrs": {},
+            "op": "bit.and",
+            "out": [
+              {
+                "name": "scalar_call_value_4",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_input_0",
+              "scalar_call_value_2"
+            ],
+            "attrs": {},
+            "op": "int.shr.checked",
+            "out": [
+              {
+                "name": "scalar_call_value_5",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_input_1",
+              "scalar_call_value_2"
+            ],
+            "attrs": {},
+            "op": "int.shr.checked",
+            "out": [
+              {
+                "name": "scalar_call_value_6",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_3",
+              "scalar_call_value_4"
+            ],
+            "attrs": {},
+            "op": "int.mul.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_7",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_7",
+              "scalar_call_value_2"
+            ],
+            "attrs": {},
+            "op": "int.shr.checked",
+            "out": [
+              {
+                "name": "scalar_call_value_8",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_5",
+              "scalar_call_value_4"
+            ],
+            "attrs": {},
+            "op": "int.mul.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_9",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_9",
+              "scalar_call_value_8"
+            ],
+            "attrs": {},
+            "op": "int.add.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_10",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_10",
+              "scalar_call_value_1"
+            ],
+            "attrs": {},
+            "op": "bit.and",
+            "out": [
+              {
+                "name": "scalar_call_value_11",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_10",
+              "scalar_call_value_2"
+            ],
+            "attrs": {},
+            "op": "int.shr.checked",
+            "out": [
+              {
+                "name": "scalar_call_value_12",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_3",
+              "scalar_call_value_6"
+            ],
+            "attrs": {},
+            "op": "int.mul.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_13",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_13",
+              "scalar_call_value_11"
+            ],
+            "attrs": {},
+            "op": "int.add.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_14",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_14",
+              "scalar_call_value_2"
+            ],
+            "attrs": {},
+            "op": "int.shr.checked",
+            "out": [
+              {
+                "name": "scalar_call_value_15",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_5",
+              "scalar_call_value_6"
+            ],
+            "attrs": {},
+            "op": "int.mul.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_16",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_16",
+              "scalar_call_value_12"
+            ],
+            "attrs": {},
+            "op": "int.add.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_17",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_17",
+              "scalar_call_value_15"
+            ],
+            "attrs": {},
+            "op": "int.add.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_18",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [],
+            "attrs": {
+              "value": 4294967295
+            },
+            "op": "const",
+            "out": [
+              {
+                "name": "scalar_call_value_19",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [],
+            "attrs": {
+              "value": 32
+            },
+            "op": "const",
+            "out": [
+              {
+                "name": "scalar_call_value_20",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_input_2",
+              "scalar_call_value_19"
+            ],
+            "attrs": {},
+            "op": "bit.and",
+            "out": [
+              {
+                "name": "scalar_call_value_21",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_input_3",
+              "scalar_call_value_19"
+            ],
+            "attrs": {},
+            "op": "bit.and",
+            "out": [
+              {
+                "name": "scalar_call_value_22",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_input_2",
+              "scalar_call_value_20"
+            ],
+            "attrs": {},
+            "op": "int.shr.checked",
+            "out": [
+              {
+                "name": "scalar_call_value_23",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_input_3",
+              "scalar_call_value_20"
+            ],
+            "attrs": {},
+            "op": "int.shr.checked",
+            "out": [
+              {
+                "name": "scalar_call_value_24",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_21",
+              "scalar_call_value_22"
+            ],
+            "attrs": {},
+            "op": "int.mul.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_25",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_25",
+              "scalar_call_value_20"
+            ],
+            "attrs": {},
+            "op": "int.shr.checked",
+            "out": [
+              {
+                "name": "scalar_call_value_26",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_23",
+              "scalar_call_value_22"
+            ],
+            "attrs": {},
+            "op": "int.mul.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_27",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_27",
+              "scalar_call_value_26"
+            ],
+            "attrs": {},
+            "op": "int.add.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_28",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_28",
+              "scalar_call_value_19"
+            ],
+            "attrs": {},
+            "op": "bit.and",
+            "out": [
+              {
+                "name": "scalar_call_value_29",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_28",
+              "scalar_call_value_20"
+            ],
+            "attrs": {},
+            "op": "int.shr.checked",
+            "out": [
+              {
+                "name": "scalar_call_value_30",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_21",
+              "scalar_call_value_24"
+            ],
+            "attrs": {},
+            "op": "int.mul.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_31",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_31",
+              "scalar_call_value_29"
+            ],
+            "attrs": {},
+            "op": "int.add.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_32",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_32",
+              "scalar_call_value_20"
+            ],
+            "attrs": {},
+            "op": "int.shr.checked",
+            "out": [
+              {
+                "name": "scalar_call_value_33",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_23",
+              "scalar_call_value_24"
+            ],
+            "attrs": {},
+            "op": "int.mul.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_34",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_34",
+              "scalar_call_value_30"
+            ],
+            "attrs": {},
+            "op": "int.add.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_35",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_35",
+              "scalar_call_value_33"
+            ],
+            "attrs": {},
+            "op": "int.add.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_36",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_input_0",
+              "scalar_call_input_1"
+            ],
+            "attrs": {},
+            "op": "int.mul.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_37",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_input_2",
+              "scalar_call_input_3"
+            ],
+            "attrs": {},
+            "op": "int.mul.wrap",
+            "out": [
+              {
+                "name": "scalar_call_value_38",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_18",
+              "scalar_call_value_36"
+            ],
+            "attrs": {},
+            "op": "compare.lt",
+            "out": [
+              {
+                "name": "scalar_call_value_39",
+                "type": "bool"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_18",
+              "scalar_call_value_36"
+            ],
+            "attrs": {},
+            "op": "compare.eq",
+            "out": [
+              {
+                "name": "scalar_call_value_40",
+                "type": "bool"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_37",
+              "scalar_call_value_38"
+            ],
+            "attrs": {},
+            "op": "compare.lt",
+            "out": [
+              {
+                "name": "scalar_call_value_41",
+                "type": "bool"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_37",
+              "scalar_call_value_38"
+            ],
+            "attrs": {},
+            "op": "compare.eq",
+            "out": [
+              {
+                "name": "scalar_call_value_42",
+                "type": "bool"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_40",
+              "scalar_call_value_41"
+            ],
+            "attrs": {},
+            "op": "bool.and",
+            "out": [
+              {
+                "name": "scalar_call_value_43",
+                "type": "bool"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_39",
+              "scalar_call_value_43"
+            ],
+            "attrs": {},
+            "op": "bool.or",
+            "out": [
+              {
+                "name": "scalar_call_value_44",
+                "type": "bool"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_40",
+              "scalar_call_value_42"
+            ],
+            "attrs": {},
+            "op": "bool.and",
+            "out": [
+              {
+                "name": "scalar_call_value_45",
+                "type": "bool"
+              }
+            ]
+          },
+          {
+            "args": [],
+            "attrs": {
+              "value": 0
+            },
+            "op": "const",
+            "out": [
+              {
+                "name": "scalar_call_value_46",
+                "type": "u32"
+              }
+            ]
+          },
+          {
+            "args": [],
+            "attrs": {
+              "value": 1
+            },
+            "op": "const",
+            "out": [
+              {
+                "name": "scalar_call_value_47",
+                "type": "u32"
+              }
+            ]
+          },
+          {
+            "args": [],
+            "attrs": {
+              "value": 2
+            },
+            "op": "const",
+            "out": [
+              {
+                "name": "scalar_call_value_48",
+                "type": "u32"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_45",
+              "scalar_call_value_47",
+              "scalar_call_value_48"
+            ],
+            "attrs": {},
+            "op": "select",
+            "out": [
+              {
+                "name": "scalar_call_value_49",
+                "type": "u32"
+              }
+            ]
+          },
+          {
+            "args": [
+              "scalar_call_value_44",
+              "scalar_call_value_46",
+              "scalar_call_value_49"
+            ],
+            "attrs": {},
+            "op": "select",
+            "out": [
+              {
+                "name": "scalar_call_value_50",
+                "type": "u32"
+              }
+            ]
+          }
+        ],
+        "params": [
+          {
+            "name": "scalar_call_input_0",
+            "type": "u64"
+          },
+          {
+            "name": "scalar_call_input_1",
+            "type": "u64"
+          },
+          {
+            "name": "scalar_call_input_2",
+            "type": "u64"
+          },
+          {
+            "name": "scalar_call_input_3",
+            "type": "u64"
+          }
+        ],
+        "term": {
+          "op": "ret",
+          "values": [
+            "scalar_call_value_50"
+          ]
+        }
+      }
+    ],
+    "effects": [
+      "trap"
+    ],
+    "entry": "entry",
+    "name": "compare_u64_products",
+    "params": [
+      {
+        "name": "scalar_call_input_0",
+        "type": "u64"
+      },
+      {
+        "name": "scalar_call_input_1",
+        "type": "u64"
+      },
+      {
+        "name": "scalar_call_input_2",
+        "type": "u64"
+      },
+      {
+        "name": "scalar_call_input_3",
+        "type": "u64"
+      }
+    ],
+    "returns": [
+      "u32"
+    ]
+  },
+  "metadata": {
+    "call_graph": {
+      "compare_u64_products": [
+        "multiply_high_u64",
+        "multiply_high_u64"
+      ],
+      "multiply_high_u64": []
+    },
+    "constant_u64_shr32_expanded_operations": 10,
+    "constant_u64_shr32_source_operations": 5,
+    "entry": "compare_u64_products",
+    "expanded_calls": 2,
+    "expanded_operations": 50,
+    "functions": [
+      "multiply_high_u64",
+      "compare_u64_products"
+    ],
+    "source_call_sites": 2,
+    "source_operation_count": 34,
+    "source_semantics": "independent hygienic call-by-value expansion"
+  }
+}

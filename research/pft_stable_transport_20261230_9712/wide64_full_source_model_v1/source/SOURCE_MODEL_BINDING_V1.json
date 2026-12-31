@@ -1,0 +1,75 @@
+{
+  "checker_core": {
+    "bytes": 59751,
+    "name": "core_model_source.py",
+    "original_sha256": "fbe0eaafdbfb7a7e17d0460105d8db07f55dbeb7d594a320dcb6b824f9e51b78",
+    "sha256": "04721073e033eb47e4f40b8b0ad7ab7de7e9493053b43008028eadbdfe2e42eb",
+    "upstream": "809f3523b585a33f2229db941de052cce9b35be8"
+  },
+  "exclusions": {
+    "canonical_admission": false,
+    "live_configuration_change": false,
+    "model_forward": false,
+    "native": false,
+    "npz_decode": false,
+    "weight_change": false,
+    "whole_checker_module_import": false,
+    "x64_model": false
+  },
+  "expected_shape": {
+    "expanded_calls": 2,
+    "expanded_ops": 50,
+    "expanded_shift32": 10,
+    "functions": 2,
+    "main_control_flow_returns": 1,
+    "return_value_classes": [
+      0,
+      1,
+      2
+    ],
+    "static_calls": 2,
+    "static_ops": 34,
+    "static_shift32": 5
+  },
+  "original_program": {
+    "bytes": 3946,
+    "name": "wide64.core.json",
+    "sha256": "24448f579f54653e3bb8c390eb97161c656386309ff5c1fca4ab09baca142f29"
+  },
+  "planned_queries": {
+    "all_inputs_free_queries": [
+      0,
+      5
+    ],
+    "executed": 0,
+    "expected_fixed_witness_sat": 4,
+    "expected_unsat": 2,
+    "total": 6
+  },
+  "preparation_recovery": {
+    "checker_and_operator_rebuilt_not_claimed_byte_recovered": true,
+    "new_queries_executed": 0,
+    "original_core_and_program_restored_exactly": true,
+    "unfrozen_tmpfs_drafts_lost": true
+  },
+  "prior_shr32_qualification": {
+    "public_result_sha256": "70788fff70fb4f2b4b7c5e74367de0acc71b4bacf4f56fbe15e50762db4a0e27",
+    "queries_reexecuted": 0,
+    "scope": "16 isolated Core/x64 unit queries; not whole-program admission",
+    "source_freeze_sha256": "71263d49289e6d12b50448a3b3734834e718e88db29165c093a2e0053658f340"
+  },
+  "root_reported_freshness": {
+    "core_x64_discovery_unchanged": true,
+    "new_emitter_abi_review_required_before_native": true,
+    "ref": "7f1074ed48cc3b7b574b9eddf1eb2d3daa2c53ee",
+    "source": "root message; not independently retrieved by this task"
+  },
+  "schema": "hia-wide64-source-model-binding-v1",
+  "solver": {
+    "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+    "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3",
+    "name": "Z3",
+    "version": "4.15.4"
+  },
+  "state": "prepared_not_executed"
+}
