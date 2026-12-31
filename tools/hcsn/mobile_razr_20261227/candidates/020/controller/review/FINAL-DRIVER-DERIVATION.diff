@@ -1,0 +1,42 @@
+--- frozen-NPU-driver
++++ bound-C20-driver
+@@ -163,7 +163,7 @@
+     return types.SimpleNamespace(PKG=PKG,put=put,encoded=encoded,reference=reference,read_reference=read_reference,
+         regular=regular,require_idle=require_idle,replay_inputs_pin=XIAOMI_REPLAY_INPUTS_PIN)
+ 
+-ACTIVATION_CONSUMER_SHA = '2fa8909796ed3a9cd28d901b27cc6d7ee5a12d5fb1d834fde80dfaf8fcc888ba'
++ACTIVATION_CONSUMER_SHA = '612d50106adc91e154800fe11b474cc9baccef2e29efb4ffb8e44bbe740762d2'
+ _activation_module = None
+ 
+ 
+@@ -180,7 +180,7 @@
+     return _activation_module
+ 
+ 
+-START_REFUSAL_PIN = {'bytes': 102178, 'sha256': '2a548f0d457152fd5d604e07042797adbe34d7782f536330a15b356b848056ef'}
++START_REFUSAL_PIN = {'bytes': 103802, 'sha256': 'f4a2486879b9229945900dff4829b5956b79812decfc72a9de2fb4d09f2989cd'}
+ _start_refusal_module = None
+ 
+ def start_refusal_api():
+@@ -463,6 +463,12 @@
+         and terminal.get('model_profile')=='hepta-hcsn-razr-edit1-gles')
+ 
+ def hcsn_terminal_read_limit(state):
++    if (type(state) is dict and state.get('selection_mode') == 'general'
++            and state.get('expected_profile') == 'hepta-hcsn-razr-edit1-qnn237-htp-fp16-retire-drain-business'
++            and state.get('expected_compute') == 'npu'
++            and type(state.get('target_user')) is int and state['target_user'] == 10
++            and state.get('target_package') == 'com.philkes.notallyx'):
++        return 4194304
+     # Existing private transport and general_json retain the same 4 MiB ceiling.
+     # Only the selected HCSN GPU Notally terminal joins those existing limits.
+     if hcsn_jd_selected(state):return hcsn_jd_api().MAX_RECORD_BYTES
+@@ -501,7 +507,7 @@
+         'closure_complete':True,'business_success_claimed':False,'model_generation':state.get('hcsn_flight_model_generation')}
+ 
+ 
+-HCSN_JD_PINS = {'hcsn_jd_result_verifier.py': {'bytes': 8252, 'sha256': '86e14256f3081b13cc439a4ba237874974871689dbc59844d71f6872482bc54d'}, 'ordinary_hcsn_jd_workflow.py': {'bytes': 81601, 'sha256': '265cddcf5998a7e046226e6f613476081a859a164058deced2aa9593467a17a4'}}
++HCSN_JD_PINS = {'hcsn_jd_result_verifier.py': {'bytes': 8252, 'sha256': '86e14256f3081b13cc439a4ba237874974871689dbc59844d71f6872482bc54d'}, 'ordinary_hcsn_jd_workflow.py': {'bytes': 86937, 'sha256': '79e344d067648437234b3d00613ba513e468eec1aa73193e62af1f966a73a327'}}
+ _hcsn_jd_result_module = None
+ _hcsn_jd_module = None
+ 

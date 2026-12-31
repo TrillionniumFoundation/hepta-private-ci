@@ -1,0 +1,51 @@
+--- C19/source/ordinary_start_refusal.py
++++ C20/source/ordinary_start_refusal.py
+@@ -12,8 +12,8 @@
+ 
+ PROTOCOL = 'hepta.ordinary-start-attempt-consumer.v1'
+ PRODUCER_SCHEMA = 'hepta.general-app-start-attempt.v1'
+-PRODUCT_VERSION = 568766019
+-PRODUCT_NAME = '0.568766019.0-hcsn-gles-bg'
++PRODUCT_VERSION = 568766020
++PRODUCT_NAME = '0.568766020.0-hcsn-local-bg'
+ PKG = 'org.trillionnium.hepta.local'
+ COMPONENT = PKG + '/' + PKG + '.BackgroundControlActivity'
+ UID = 10481
+@@ -63,7 +63,28 @@
+ HCSN_UI_MODEL_REASON = '所选本机模型文件尚未导入。'
+ HCSN_UI_MODEL_DECISION_FIELDS = DECISION_FIELDS - {'reason_code','memory'}
+ 
++NPU_HCSN_SOURCE = dict(HCSN_SOURCE,
++    schema='hepta.local-runtime.hcsn-npu-business.v1',
++    model_profile='hepta-hcsn-razr-edit1-qnn237-htp-fp16-retire-drain-business', compute='npu',
++    provider='qnn-htp-private-2.37-retire-drain', native_schema='hepta.hcsn-qnn-native-retire-drain.v1',
++    native_library_sha256='05cec491f47f9ea0b40090825d9560ce8dd1ac8ecb1d8176593d54356955a922',
++    artifact_manifest_sha256='48a9ca6df5969225ec6ca889d9f3a8b6ff031c292b10345aa2617b93e1c1f653',
++    cancellation_mode='retire-and-drain')
++NPU_HCSN_PRODUCER_CONFIGURATION = dict(HCSN_PRODUCER_CONFIGURATION,
++    model_profile=NPU_HCSN_SOURCE['model_profile'], compute='npu', minimum_available_bytes=268435456)
++
+ def require_hcsn_configuration(config,runtime):
++    if type(runtime) is dict and runtime.get('model_profile') == NPU_HCSN_SOURCE['model_profile']:
++        need(set(runtime) == set(NPU_HCSN_SOURCE)
++             and all(type(runtime[k]) is type(v) and runtime[k] == v for k,v in NPU_HCSN_SOURCE.items()),
++             'exact NPU source schema/provider/native/cancellation ABI required')
++        need(type(config) is dict and set(config) == CONFIG_FIELDS == set(NPU_HCSN_PRODUCER_CONFIGURATION)
++             and all(type(config[k]) is type(v) and config[k] == v
++                     for k,v in NPU_HCSN_PRODUCER_CONFIGURATION.items()),
++             'original StartAttempt NPU metadata differs from exact source ABI')
++        return {'source_abi_bound':True, 'producer_metadata_bound':True,
++            'embedded_weight_bytes_verified':False, 'gpu_inference_verified':False,
++            'npu_inference_verified':False, 'asset_verification_required_independently':True}
+     need(type(runtime) is dict and set(runtime)==set(HCSN_SOURCE)
+          and all(type(runtime[k]) is type(v) and runtime[k]==v for k,v in HCSN_SOURCE.items()),
+          'exact HCSN source schema/checkpoint/epoch/feature-state-head ABI required')
+@@ -76,7 +97,7 @@
+         'asset_verification_required_independently':True}
+ 
+ def _hcsn_ui_model_domain(outcome):
+-    return (type(PRODUCT_VERSION) is int and PRODUCT_VERSION in (568766007,568766008,568766009,568766010,568766011,568766012,568766013,568766014,568766016,568766017,568766018,568766019)
++    return (type(PRODUCT_VERSION) is int and PRODUCT_VERSION in (568766007,568766008,568766009,568766010,568766011,568766012,568766013,568766014,568766016,568766017,568766018,568766019,568766020)
+         and outcome.get('stage')=='UI_PREPARATION'
+         and outcome.get('error_class')=='java.lang.IllegalStateException'
+         and outcome.get('reason')==HCSN_UI_MODEL_REASON)
