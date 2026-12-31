@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.cell-component-qualification-request.v1",
+  "status": "frozen-source-request-not-an-execution-receipt",
+  "production_source": "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c",
+  "production_tree": "cdd4b4b570538296417f6cc82fe117e329deca03",
+  "format_base": "cd2e213602ab13db218fd2ca5eb43e29c934fc1c",
+  "scope": "observed-turn-client-4-and-adoption-3",
+  "branch": "refs/heads/research/hepta-components-qualification-20261230-b949",
+  "tested_source": "exact event commit containing only the five reviewed CI additions",
+  "rust_tests": [
+    {
+      "command": ["just", "test", "--locked", "-p", "codex-app-server-client", "--lib", "observed_turn_start::tests::", "--test-threads=1"],
+      "minimum_tests": 4
+    },
+    {
+      "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=<same-source-built-and-revalidated-CLI>", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "native_q24_encoder", "adoption_tests::", "--test-threads=1"],
+      "minimum_tests": 3
+    }
+  ],
+  "cli_build": {
+    "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"],
+    "is_test": false
+  },
+  "postprocess": [
+    ["just", "fix", "--locked", "-p", "codex-app-server-client", "-p", "codex-hepta-agentd"],
+    ["just", "fmt", "--base", "cd2e213602ab13db218fd2ca5eb43e29c934fc1c"]
+  ],
+  "no_tests_after_fix_or_fmt": true,
+  "default_full_qualification_executed": false,
+  "previous_mcp_failures_reclassified": false,
+  "unqualified_mcp_effect_route_open": true
+}
