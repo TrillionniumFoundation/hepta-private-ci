@@ -1,0 +1,256 @@
+{
+  "AST": [
+    {
+      "nodes": 1608,
+      "path": "qualification_reference/polynomial_reference.py"
+    },
+    {
+      "nodes": 2192,
+      "path": "qualification_reference/fixtures.py"
+    },
+    {
+      "nodes": 3,
+      "path": "qualification_reference/__init__.py"
+    }
+  ],
+  "actual": {
+    "AST": 3,
+    "NDU_roots": 0,
+    "candidate": 0,
+    "candidate_imports": 0,
+    "fixture_constructions": 0,
+    "models": 0,
+    "reference": 0,
+    "reference_imports": 0
+  },
+  "control_files": [
+    {
+      "bytes": 7283,
+      "lines": 216,
+      "path": "SOURCE_FREEZE_V1.json",
+      "sha256": "c2388bfc9d61aec1e2a47c78255e8db46248d5eb54d14635f2ae8b8b84b7b80a"
+    },
+    {
+      "bytes": 6949,
+      "lines": 122,
+      "path": "SOURCE_LOCATIONS_V1.json",
+      "sha256": "12e0ae8a1bac969d7dfa3b4c3c01fe0cec7b6288f3408c22f74f5a4cd61486a7"
+    },
+    {
+      "bytes": 3373,
+      "lines": 101,
+      "path": "SOURCE_CANDIDATE_V1.json",
+      "sha256": "28f5f0a6edc59f1bb809832085462121075fda658f3590d7d3c9b3421ea6591b"
+    },
+    {
+      "bytes": 7661,
+      "lines": 247,
+      "path": "FINAL_LOCAL_IDENTITY_V1.json",
+      "sha256": "7cf1b94fe995daa3cb2e1bba1d24b6caada9ea5abd1f696b034fa7c88808a48e"
+    }
+  ],
+  "fixture_exact": true,
+  "full_host_cost": null,
+  "guard_region_exact": true,
+  "manual_checks": [
+    {
+      "finding": "完整读取独立参考193行、数学稿186行、计划115行、手算锚与冻结清单；无需候选执行。",
+      "id": "R01",
+      "status": "PASS"
+    },
+    {
+      "finding": "只从原 b/K/db/dK/C/dC 卷积构造 m0..2、q0..2、A0..5，不调用候选伴随或 Work。",
+      "id": "R02",
+      "status": "PASS"
+    },
+    {
+      "finding": "每个 critic_degree 与两质量次数完整遍历；A5确实保留，固定C六项快照无额外参考调用。",
+      "id": "R03",
+      "status": "PASS"
+    },
+    {
+      "finding": "正质量 A/q 与 A²/q³ 的两条商式导数分子、分母和符号均正确。",
+      "id": "R04",
+      "status": "PASS"
+    },
+    {
+      "finding": "首阶新生验证A0=A1=0；A2/q1及A2²/q1³正确，无dC首阶虚构项。",
+      "id": "R05",
+      "status": "PASS"
+    },
+    {
+      "finding": "零一阶质量验证A0..3=0，保留A4/A5，不构造零分母后验。",
+      "id": "R06",
+      "status": "PASS"
+    },
+    {
+      "finding": "mu/s2/V及三方向完整汇总，DV=Ds2-2mu Dmu正确。",
+      "id": "R07",
+      "status": "PASS"
+    },
+    {
+      "finding": "P08五次锚 (-1,1/8,1/8,-1/32,-1/32,1/128) 及P05新生 -t4+t5/2 手算一致。",
+      "id": "R08",
+      "status": "PASS"
+    },
+    {
+      "finding": "P04 A2=-1/64,A3=-1/8与首阶 -1/32,1/512 一致；旧负结果未替换。",
+      "id": "R09",
+      "status": "PASS"
+    },
+    {
+      "finding": "P06极小正概率不改分支，P09反对称方向为零，P10合法64位方向允许输出超过64位。",
+      "id": "R10",
+      "status": "PASS"
+    },
+    {
+      "finding": "每分支多项式65N²+3N；商式17p+5f，末段4Y+5，满形状4297/总10970纸面重算一致。",
+      "id": "R11",
+      "status": "PASS"
+    },
+    {
+      "finding": "264个输入分母的共同乘积H覆盖质量系数，A系数分母H³，各商式/全局乘积由H⁷∏t⁴保守覆盖。",
+      "id": "R12",
+      "status": "PASS"
+    },
+    {
+      "finding": "H<2^16896、t<2^17029、共同分母390736位与保守幅度69000给459736位；不声称临时整数/RSS/单原语可抢占。",
+      "id": "R13",
+      "status": "PASS"
+    },
+    {
+      "finding": "参考只接受封存的固定正例；不替代候选输入准入，不对22拒绝调用参考。",
+      "id": "R14",
+      "status": "PASS"
+    },
+    {
+      "finding": "严格32候选持久封存后10参考；无FD、AD、浮点、NDU根或新fixture。",
+      "id": "R15",
+      "status": "PASS"
+    },
+    {
+      "finding": "候选额外质量/critic拆分需最终资格独立核对，不能由完整方向相等推出各项正确。",
+      "id": "R16",
+      "status": "PASS"
+    },
+    {
+      "finding": "固定fixture wire与单件/整树输出容量需后继单独证明，未把一般524288位上限塞进旧4096位wire。",
+      "id": "R17",
+      "status": "PASS"
+    },
+    {
+      "finding": "父源码full-shape2934与R21/R22为源码预期，仍没有被写成该作者实际观察。",
+      "id": "R18",
+      "status": "PASS"
+    },
+    {
+      "finding": "错误/partial/primary-secondary、绝对deadline、末次检查与独立外层退出分工清晰。",
+      "id": "R19",
+      "status": "PASS"
+    },
+    {
+      "finding": "自然标定、权重训练收益、完整物理费用和HIA全链资格保持未知。",
+      "id": "R20",
+      "status": "PASS"
+    }
+  ],
+  "payloads": [
+    {
+      "bytes": 7715,
+      "lines": 193,
+      "path": "qualification_reference/polynomial_reference.py",
+      "sha256": "cd0dcfae4d156b98381d805b74ca604b6fcd0407ea00a51c79f99416fe00b19f"
+    },
+    {
+      "bytes": 6535,
+      "lines": 106,
+      "path": "qualification_reference/fixtures.py",
+      "sha256": "6465d28ef9c9d56bc3b06931a6c510c7118aa5a5d9260e9a3d1ca554c753ff93"
+    },
+    {
+      "bytes": 66,
+      "lines": 1,
+      "path": "qualification_reference/__init__.py",
+      "sha256": "dc48da2cc7dadf5c8971e6ed46d5e8c4a0accd5b1b2181d87c0ffecb39e87a20"
+    },
+    {
+      "bytes": 6464,
+      "lines": 176,
+      "path": "basis/CANDIDATE_CONTRACT_V1.py.source",
+      "sha256": "068fc69b819ad26fd3e2187e10add83edb9886611d197e3d7bec619de4c4b6a7"
+    },
+    {
+      "bytes": 2260,
+      "lines": 77,
+      "path": "basis/CANDIDATE_SOURCE_FREEZE_V1.json",
+      "sha256": "cf793fbe5119e75547ce99ca574296d4397c0fee6c3bd36cde1e61480f86b651"
+    },
+    {
+      "bytes": 15144,
+      "lines": 239,
+      "path": "basis/TRAINABLE_QUADRATIC_CRITIC_AND_GRADIENT_STABILITY_V2_ZH.md",
+      "sha256": "141268fd2abfb7a8b7dddaefe70c98e6a01fd101548693e1d6322e30a891c8a5"
+    },
+    {
+      "bytes": 7313,
+      "lines": 186,
+      "path": "source_history/joint_mass_v2/polynomial_reference.py.source",
+      "sha256": "6a8b18f03e113f86ed23fd5d497636fa38f455c546173a236e89a2d239ef8416"
+    },
+    {
+      "bytes": 9437,
+      "lines": 186,
+      "path": "METHOD_REFERENCE_AND_ANCHORS_V1_ZH.md",
+      "sha256": "4408505745f60e6b04d544797d1ee0e3c1e3edd6108792d8583cf9e11a4e6986"
+    },
+    {
+      "bytes": 2986,
+      "lines": 62,
+      "path": "REFERENCE_REVISION_V1.patch",
+      "sha256": "338fc8826ffc7ed4576b277efb06a3c8c961b1f810f057db6e5d370d12fd12c5"
+    },
+    {
+      "bytes": 7070,
+      "lines": 115,
+      "path": "QUALIFICATION_PLAN_V1_ZH.md",
+      "sha256": "adfe129c9a834325abfa16e2db5a19c3938cfd6e58269f9ca30ba23439405536"
+    },
+    {
+      "bytes": 3986,
+      "lines": 186,
+      "path": "CALL_AND_REPRESENTATION_BUDGET_V1.json",
+      "sha256": "a6c1154e09f3f76e67dda820c2384917a6f7307091d10b4670d08e7b651fd2db"
+    },
+    {
+      "bytes": 3559,
+      "lines": 66,
+      "path": "BASIS_IDENTITIES_V1.json",
+      "sha256": "d30b2b647687028d98cde375104ab1a8bacf1b73922e9dc94cd1360af498ad7b"
+    },
+    {
+      "bytes": 3662,
+      "lines": 92,
+      "path": "HAND_ANCHORS_V1.json",
+      "sha256": "642e3748916ef5a1535355ec5425675caa0b22835ab596ca868e461cdcecb462"
+    },
+    {
+      "bytes": 2472,
+      "lines": 63,
+      "path": "DEPENDENCY_GRAPH_V1.json",
+      "sha256": "25b94a9175a4aa4cc4b0caabdd53c181a139882084cbb9907d4fb7ee5cb3623e"
+    },
+    {
+      "bytes": 4620,
+      "lines": 126,
+      "path": "AUTHOR_SOURCE_REVIEW_V1.json",
+      "sha256": "c374ce2f044d86671056113e93cc5146ca95d362944fa944a71642763edabc41"
+    }
+  ],
+  "pending": [
+    "Independent qualification-driver review",
+    "Concrete once-only actual execution"
+  ],
+  "physical_calibration": null,
+  "schema": "hepta.trainable-critic-reference.root-source-review.v1",
+  "status": "PASS_SOURCE_ONLY"
+}
