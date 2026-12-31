@@ -1,0 +1,20 @@
+{
+  "schema": "ndu.fixed-joint-portfolio-menu.v1",
+  "status": "SOURCE_ONLY_UNRUN",
+  "risk_bits": 112,
+  "grid_bits": 40,
+  "maximum_updates_per_case": 128,
+  "global_value_gap_tolerance": "1/1048576",
+  "maximum_risk_calls": 774,
+  "maximum_reference_isqrt_calls": 645,
+  "model_calls": 0,
+  "physical_cost_calibration": false,
+  "cases": [
+    {"id":"P00_exact_quadratic","p":["1"],"quality":[["-1/2","-5/8","-7/8"]],"random_cost":["0"],"beta":"0","delta":"1","kappa":"1","initial":["1/3","1/3","1/3"],"provenance":"synthetic_joint_given_explicitly","expect":{"alpha":["1/2","3/8","1/8"],"value":"-51/64"}},
+    {"id":"P01_two_output_hedge","p":["1/2","1/2"],"quality":[["-2","0"],["0","-2"]],"random_cost":["0","0"],"beta":"1","delta":"1","kappa":"1/4","initial":["1","0"],"provenance":"synthetic_joint_given_explicitly","expect":{"alpha":["1/2","1/2"],"value":"-17/16"}},
+    {"id":"P02_four_output_active_face","p":["1/4","1/4","1/4","1/4"],"quality":[["-4","0","0","0"],["0","-4","0","0"],["0","0","-4","0"],["0","0","0","-4"]],"random_cost":["0","0","0","0"],"beta":"3","delta":"1","kappa":"1/8","initial":["1","0","0","0"],"provenance":"synthetic_joint_given_explicitly","expect":{"alpha":["1/4","1/4","1/4","1/4"],"value":"-65/64"}},
+    {"id":"P03_asymmetric_joint","p":["1/10","1/5","3/10","2/5"],"quality":[["-3","0","-1","-2"],["-1","-2","0","-3"],["0","-4","-2","-1"],["-2","-1","-3","0"]],"random_cost":["1/5","2/5","1/10","3/10"],"beta":"1/2","delta":"1","kappa":"1/2","initial":["1/4","1/4","1/4","1/4"],"provenance":"synthetic_joint_given_explicitly","expect":{}},
+    {"id":"P04_random_cost_orientation_a","p":["1/2","1/2"],"quality":[["-2","0"],["0","-2"]],"random_cost":["0","2"],"beta":"1","delta":"1","kappa":"1/8","initial":["1/2","1/2"],"provenance":"synthetic_joint_given_explicitly","expect":{}},
+    {"id":"P05_random_cost_orientation_b","p":["1/2","1/2"],"quality":[["-2","0"],["0","-2"]],"random_cost":["2","0"],"beta":"1","delta":"1","kappa":"1/8","initial":["1/2","1/2"],"provenance":"synthetic_joint_given_explicitly","expect":{}}
+  ]
+}
