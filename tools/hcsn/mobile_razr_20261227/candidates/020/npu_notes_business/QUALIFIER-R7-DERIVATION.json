@@ -1,0 +1,45 @@
+{
+  "schema": "hepta020.npu-final-qualifier-path-correction.v1",
+  "pass": true,
+  "parent": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/npu020-business-candidate-r1/qualify_final_jar_r5.py",
+    "bytes": 3915,
+    "sha256": "245da52cd2b3bd1cd685066d2ca00ffd1b91d3f3045019ddf51c865a7380385b"
+  },
+  "current": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/npu020-business-candidate-r1/qualify_final_jar_r7.py",
+    "bytes": 3988,
+    "sha256": "e50b938cf445d12098de387b60b25d07a2634010cda91a02e09095aabbe44731"
+  },
+  "exact_two_source_replacements_verified": true,
+  "production_changes": 0,
+  "behavior_assertion_changes": 0,
+  "changes": [
+    "Require a fresh output directory directly under the frozen NPU candidate root.",
+    "Keep engine and UI invocation destinations in distinct sibling directories accepted by the original qualifiers; both calls remain inside the loop."
+  ],
+  "original_failures_preserved": [
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu020-business-candidate-r1/qualification-composed-r1/RESULT.json",
+      "sha256": "d6440ea957cf2c09bd37382e3206de5498cf2bfa1dd4aa21978ffaa539c899db",
+      "bytes": 3889,
+      "passed": false,
+      "reason": "Original r5 nested output paths refused by engine and UI qualifiers."
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu020-business-candidate-r1/qualification-composed-r2/RESULT.json",
+      "sha256": "31702fefe70cb29f06f40f2423b184158af8e6449e12b62f219df6e42259672a",
+      "bytes": 3548,
+      "passed": false,
+      "reason": "Intermediate r6 indentation executed UI but omitted engine; three groups cannot satisfy four required groups."
+    }
+  ],
+  "actual_qualification": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/npu020-business-candidate-r1/qualification-composed-r3/RESULT.json",
+    "bytes": 4416,
+    "sha256": "b053c60eb10106ac2436628ddd99cf1c6f78e40c95513ad5a7d849d9c7156fa3",
+    "passed": true
+  },
+  "phone_operations": 0,
+  "native_operations": 0
+}
