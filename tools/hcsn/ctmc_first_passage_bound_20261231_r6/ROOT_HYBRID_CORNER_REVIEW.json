@@ -1,0 +1,23 @@
+{
+  "schema": "hcsn.hybrid_corner.root_static_review.v1",
+  "review_date": "2026-12-31",
+  "source_commit": "e06730e5416b708598fc3e6968afcb005a75b6a5",
+  "source_path": "tools/hcsn/ctmc_first_passage_bound_20261231_r6/HYBRID_CORNER_ZH.md",
+  "source_blob": "f7be37a3f74aa284843c4ce920d941570e5df198",
+  "full_source_read": true,
+  "accepted": true,
+  "review_type": "independent mathematical and contract review; no scientific execution",
+  "scope": "Six specified fresh-boundary-mode corners only",
+  "findings": [
+    "Before the first exit of (0,beta), both processes share the same Brownian path. A boundary-to-interior switch emits no event.",
+    "For t<h both event counts are in {0,1}; disagreement implies an upper exit before any lower hit.",
+    "The positive-submartingale maximum inequality yields exp[-(beta-delta-mu_plus*t)^2/(4*D*t)] without an omitted factor.",
+    "The two stated rational exponents are 1630729/196608 and 58936329/786432, both greater than 8; therefore both strict bounds are below 1/256.",
+    "Initial x=ell must retain boundary mode. Positive hat initialization and an exponential replacement of the boundary waiting time are outside this theorem.",
+    "The original pure CTMC corner counterexample remains valid; the hybrid is a distinct process. No full-time, general-initial-law, gradient or implementation qualification follows."
+  ],
+  "new_science_calls": 0,
+  "new_ode_solves": 0,
+  "new_reference_evaluations": 0,
+  "numerical_candidate_executed": false
+}
