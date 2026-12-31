@@ -173,7 +173,7 @@ pub(super) async fn run(
     Ok(())
 }
 
-fn open_pinned(path: &Path, pin: Digest32, maximum: u64) -> Result<File> {
+pub(super) fn open_pinned(path: &Path, pin: Digest32, maximum: u64) -> Result<File> {
     if pin.is_zero() || !path.is_absolute() || path.canonicalize()? != path {
         return Err("query input requires an exact canonical path and digest".into());
     }
@@ -203,7 +203,7 @@ fn open_pinned(path: &Path, pin: Digest32, maximum: u64) -> Result<File> {
         Err("colocated query profile requires Unix owner files".into())
     }
 }
-fn read_pinned(path: &Path, pin: Digest32, maximum: u64) -> Result<Vec<u8>> {
+pub(super) fn read_pinned(path: &Path, pin: Digest32, maximum: u64) -> Result<Vec<u8>> {
     let mut file = open_pinned(path, pin, maximum)?;
     let mut bytes = Vec::new();
     (&mut file).take(maximum + 1).read_to_end(&mut bytes)?;

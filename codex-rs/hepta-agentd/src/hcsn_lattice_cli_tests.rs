@@ -305,3 +305,6 @@ async fn lattice_ordinary_cli_consumes_actual_registered_head_through_real_agent
         "actual ordinary lattice CLI: canonical HEAD, Rust exact CPU, same durable owner, no provider call, no ledger append"
     );
 }
+
+#[path = "hcsn_stopping_cli_tests.rs"]
+mod stopping;

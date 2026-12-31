@@ -11,6 +11,13 @@ pub(super) enum Invocation {
     Help,
     Run(Box<NativeCliOptions>),
     Lattice(LatticeCliOptions),
+    StoppingComparison(StoppingComparisonCliOptions),
+}
+
+#[derive(Debug, Eq, PartialEq)]
+pub(super) struct StoppingComparisonCliOptions {
+    pub config: PathBuf,
+    pub digest: codex_hepta_types::Digest32,
 }
 
 #[derive(Debug, Eq, PartialEq)]
@@ -52,6 +59,12 @@ pub(super) struct IntelligenceCliOptions {
 
 pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invocation> {
     let arguments = arguments.into_iter().collect::<Vec<_>>();
+    if arguments
+        .windows(2)
+        .any(|p| p[0] == "--profile" && p[1] == "hcsn-stopping-comparison")
+    {
+        return parse_stopping_comparison(arguments);
+    }
     if arguments
         .windows(2)
         .any(|p| p[0] == "--profile" && p[1] == "hcsn-lattice-query")
@@ -197,6 +210,34 @@ fn parse_lattice(arguments: Vec<String>) -> Result<Invocation> {
         );
     }
     Ok(Invocation::Lattice(options))
+}
+
+fn parse_stopping_comparison(arguments: Vec<String>) -> Result<Invocation> {
+    let mut seen = std::collections::BTreeSet::new();
+    let (mut path, mut digest) = (None, None);
+    let mut args = arguments.into_iter();
+    while let Some(flag) = args.next() {
+        if !seen.insert(flag.clone()) {
+            return Err("duplicate stopping comparison argument".into());
+        }
+        let value = args
+            .next()
+            .ok_or("missing stopping comparison argument value")?;
+        match flag.as_str() {
+            "--profile" if value == "hcsn-stopping-comparison" => {}
+            "--query-config" => path = Some(PathBuf::from(value)),
+            "--query-config-digest" => digest = Some(value.parse::<codex_hepta_types::Digest32>()?),
+            _ => return Err("unknown or mixed stopping comparison profile argument".into()),
+        }
+    }
+    let options = StoppingComparisonCliOptions {
+        config: path.ok_or("--query-config required")?,
+        digest: digest.ok_or("--query-config-digest required")?,
+    };
+    if !options.config.is_absolute() || options.digest.is_zero() {
+        return Err("stopping comparison requires an absolute pinned config".into());
+    }
+    Ok(Invocation::StoppingComparison(options))
 }
 
 #[cfg(test)]

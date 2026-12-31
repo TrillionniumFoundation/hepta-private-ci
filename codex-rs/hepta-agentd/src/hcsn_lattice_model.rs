@@ -98,6 +98,13 @@ fn current(
 }
 
 impl PublishedHcsnLatticeModelV1 {
+    pub(crate) fn objective_digest(&self) -> Result<Digest32, HcsnLatticeModelErrorV1> {
+        self.state
+            .as_ref()
+            .map(|state| state.head.objective_digest())
+            .ok_or_else(|| PinnedCandidateLoadError::Unavailable.into())
+    }
+
     pub(crate) fn load(
         owner: &LearningArtifactOwnerService,
         manifest: LearningArtifactManifestV2,

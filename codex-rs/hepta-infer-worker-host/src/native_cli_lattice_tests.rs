@@ -60,3 +60,34 @@ fn lattice_real_payload_selection_rejects_changed_or_aliased_bytes() {
     std::fs::write(&path, b"changed actual payload").expect("mutation");
     assert!(read_pinned(&path, pin, 16_384).is_err());
 }
+
+#[test]
+fn stopping_comparison_has_fixed_initial_state_and_rejects_mixed_profiles() {
+    let pin = Digest32::of_bytes(b"comparison descriptor").to_string();
+    let args = [
+        "--profile",
+        "hcsn-stopping-comparison",
+        "--query-config",
+        "/private/query.json",
+        "--query-config-digest",
+        &pin,
+    ]
+    .into_iter()
+    .map(str::to_owned)
+    .collect::<Vec<_>>();
+    assert!(matches!(
+        cli::parse(args.clone()).expect("profile"),
+        cli::Invocation::StoppingComparison(_)
+    ));
+    for extra in [
+        ["--state", "3"],
+        ["--profile", "hcsn-lattice-query"],
+        ["--model", "provider"],
+        ["--cost", "0"],
+    ] {
+        let mut changed = args.clone();
+        changed.extend(extra.map(str::to_owned));
+        assert!(cli::parse(changed).is_err());
+    }
+    assert!(cli::parse(args[..4].iter().cloned()).is_err());
+}
