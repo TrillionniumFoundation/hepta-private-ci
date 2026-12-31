@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.stable-joint-circuit-control-intent.v1",
+  "request_id": "b949-stable-joint-circuit-edit-controls-20261230-v1",
+  "parent_commit": "3c3f6e5d33ebc24fe9e3347aceacf2fe3a135707",
+  "publication_before_execution_required": true,
+  "execution_count_authorized": 1,
+  "top_level_controls": [
+    "test_01_piecewise_cap_matches_all_signed_halfspaces",
+    "test_02_zero_crossing_uses_full_feasible_interval",
+    "test_03_common_domain_and_weighted_contraction_caps",
+    "test_04_fixed_point_bound_and_strict_cost_gate",
+    "test_05_joint_interference_and_aligned_regularized_objective",
+    "test_06_invalid_contracts_zero_curvature_and_quantized_boundary"
+  ],
+  "expected_row_oracle_configurations": 450,
+  "expected_signed_halfspaces_per_row_configuration": 4,
+  "expected_aligned_objective_alphas": 4,
+  "numeric_domain": "built-in int and fractions.Fraction only; bool and float rejected",
+  "dependencies": "Python 3.10+ standard library only",
+  "subprocess_timeout_seconds": 20,
+  "execution_command": [
+    "python3",
+    "-B",
+    "run_controls_once.py",
+    "--source-commit",
+    "FROZEN_GIT_COMMIT",
+    "--output-directory",
+    "results/run1"
+  ],
+  "source_pin_list_excludes_manifest_itself": true,
+  "model_calls_authorized": 0,
+  "training_runs_authorized": 0,
+  "production_owner_writes_authorized": 0,
+  "hia_executions_authorized": 0,
+  "result_policy": "Preserve original stdout, stderr, exit status, source identities and all failures; no optional repeat or hidden subset.",
+  "cost_policy": "cost_upper is a supplied same-unit bound covering all joint work; this reference does not measure it.",
+  "reference_scope": "Exact feasibility and optimality on one fixed combined ray, not optimization over all matrices or task quality.",
+  "historical_note": "The root's two unpushed drafts were lost before any execution. This is a new implementation from the specified mathematics, not recovery of unknown original bytes."
+}
