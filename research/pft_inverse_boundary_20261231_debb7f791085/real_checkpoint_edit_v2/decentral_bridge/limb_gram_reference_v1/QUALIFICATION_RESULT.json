@@ -1,0 +1,573 @@
+{
+  "arithmetic_scope": "Python kernel and source verification only; no transport/worker/HIA",
+  "basis_quality_revalidated_here": false,
+  "checker_sha256": "19f6da33861d77676d159f3d5060dfcce8a077d6fa503cb459212f4c0de1ec00",
+  "cloud_profile_qualified": false,
+  "counts_scope": "attempts before call; returned after complete kernel; validated after all corresponding equalities",
+  "kernel_sha256": "ad7b65e04100f8b755357b64e29219a6b5b53b2ae9445b17853ec6bf93e866e8",
+  "large_integer_encoding": "Decimal strings beyond exact binary64 integer range; original private JSON retains exact JSON integer tokens.",
+  "limits": {
+    "address_space_bytes": 2147483648,
+    "affinity": [
+      0
+    ],
+    "cpu_seconds": [
+      30,
+      31
+    ],
+    "external_timeout_seconds": 65,
+    "file_size_bytes": 8388608,
+    "internal_wall_seconds": 60,
+    "threads": 1
+  },
+  "model_edit_accepted": false,
+  "native_hia_calls": 0,
+  "native_hia_execution": false,
+  "new_encoder_forwards": 0,
+  "new_model_forwards": 0,
+  "new_model_loads": 0,
+  "observed_counts": {
+    "phase": "complete",
+    "real_entries_validated": 2244,
+    "real_kernel_attempted": 4,
+    "real_kernel_returned": 4,
+    "synthetic_kernel_attempted": 4,
+    "synthetic_kernel_returned": 4,
+    "v3_verification_attempted": 2,
+    "v3_verification_returned": 2
+  },
+  "original_archive_sha256": "047fa395ac69202254510bdddd85be29940483bd9de7db8a5042fe0621b47632",
+  "original_protocol_sha256": "49463661db70bd9d52736438c0f7aeca26a09c11035a1bbd75a2db754cf5407d",
+  "parents": {
+    "configured_parent": {
+      "actual_source_rows": 28,
+      "augmented_columns": 33,
+      "coordinate_columns": 32,
+      "exponents_and_bits": {
+        "common_gram_exponent": 181,
+        "common_source_exponent": 61,
+        "common_weight_exponent": 59,
+        "maximum_source_bits": 62,
+        "maximum_weight_bits": 52
+      },
+      "global_weights_unchanged": true,
+      "independent_lift_cost": {
+        "cpu_seconds": 0.004003001999999922,
+        "wall_seconds": 0.0025462449993938208
+      },
+      "original_source_pins": {
+        "context.private.json": {
+          "bytes": 14275,
+          "sha256": "8e4a27b9a5b82df8df720e50a7da6245fc25fa266a8abe10bae822e5e7519f05"
+        },
+        "projected_raw.private.npz": {
+          "bytes": 8396,
+          "sha256": "c024c3b2ebdd8009401fcbabc53c5c82a38127fbbf5e01943beca7bbeab2a8b1"
+        },
+        "stat.private.json": {
+          "bytes": 105563,
+          "sha256": "6192842094c7d8312b5b6ff1e1be8e602bc3e1301b24f0e0f5edb8b3de72b872"
+        }
+      },
+      "padded_test_added_zero_rows": 4,
+      "padded_test_real_rows": 28,
+      "padding32": {
+        "cost": {
+          "cpu_seconds": 0.3316238899999999,
+          "wall_seconds": 0.33108007600094425
+        },
+        "entries_checked": 561,
+        "kernel": {
+          "augmented_columns": 33,
+          "counts": {
+            "gram_terms_completed": 17952,
+            "limb_add_steps_completed": 49458,
+            "limb_multiply_steps_completed": 147840,
+            "limb_subtract_steps_completed": 41424,
+            "magnitude_word_comparisons": 12433,
+            "row_end_carries_stored": 73920
+          },
+          "largest_signed64_temporary": "4607794540511451340",
+          "native_hia_execution": false,
+          "rows": 32
+        }
+      },
+      "padding_submitted_to_typed_roster": false,
+      "prior_applied_by_this_kernel": false,
+      "private_lift_and_limb_payload_sha256": "ea5eb9b9bc03c780060a3a6141bae7efb9b7a7561b02001ca7a86d3373bb7149",
+      "real28": {
+        "cost": {
+          "cpu_seconds": 0.3237114750000001,
+          "wall_seconds": 0.3248229909950169
+        },
+        "entries_checked": 561,
+        "kernel": {
+          "augmented_columns": 33,
+          "counts": {
+            "gram_terms_completed": 15708,
+            "limb_add_steps_completed": 49458,
+            "limb_multiply_steps_completed": 129360,
+            "limb_subtract_steps_completed": 41424,
+            "magnitude_word_comparisons": 12433,
+            "row_end_carries_stored": 64680
+          },
+          "largest_signed64_temporary": "4607794540511451340",
+          "native_hia_execution": false,
+          "rows": 28
+        }
+      },
+      "same_canonical_limb_output_after_zero_padding": true,
+      "source_context": {
+        "cost": {
+          "cpu_seconds": 0.007990281000000099,
+          "wall_seconds": 0.009000005004054401
+        },
+        "trace": {
+          "arithmetic_attempts": 0,
+          "counts": {
+            "context_validations_attempted": 1,
+            "context_validations_completed": 1,
+            "hash_calls_attempted": 2,
+            "hash_calls_completed": 2,
+            "hash_input_bytes": 14574,
+            "validation_checks": 10768,
+            "wire_input_bytes": 14275,
+            "wire_parse_attempted": 1,
+            "wire_parse_completed": 1
+          },
+          "cpu_seconds": 0.007990281000000099,
+          "hash_input_bytes": 14574,
+          "operation": "decode_context",
+          "status": "completed",
+          "validation_checks": 10768,
+          "wall_seconds": 0.00885902700247243
+        }
+      },
+      "source_v3_verifier": {
+        "cost": {
+          "cpu_seconds": 0.023992015000000144,
+          "wall_seconds": 0.026984979995177127
+        },
+        "trace": {
+          "arithmetic_attempts": 32424,
+          "arithmetic_attempts_interpretation": "Original Work calls plus integer-loop multiplication/addition reservations. A reservation is an upper bound on interrupted loop work; separate completed counters are exact only when the whole loop returns. Lift shifts, comparisons, and final Fraction normalizations are separately counted, as original Work does not count their internal machine instructions.",
+          "counts": {
+            "add_attempted": 28,
+            "add_completed": 28,
+            "augmented_gram_psd_by_exact_source": 1,
+            "common_gram_exponent": 181,
+            "common_source_exponent": 61,
+            "common_weight_exponent": 59,
+            "context_validations_attempted": 1,
+            "context_validations_completed": 1,
+            "dyadic_data_statistic_sources_verified": 1,
+            "dyadic_denominators_checked": 952,
+            "dyadic_integer_lifts": 952,
+            "dyadic_lift_shift_bits": 9337,
+            "gram_entry_fraction_normalizations": 561,
+            "hash_calls_attempted": 4,
+            "hash_calls_completed": 4,
+            "hash_input_bytes": 162790,
+            "integer_additions_completed": 15708,
+            "integer_additions_reserved": 15708,
+            "integer_gram_reconstructions_completed": 1,
+            "integer_majorant_bits": 177,
+            "integer_multiplications_completed": 16632,
+            "integer_multiplications_reserved": 16632,
+            "maximum_lifted_integer_bits": 62,
+            "multiply_attempted": 56,
+            "multiply_completed": 56,
+            "nonnegative_diagonal_weights_verified": 28,
+            "validation_checks": 21867,
+            "wire_input_bytes": 105563,
+            "wire_parse_attempted": 1,
+            "wire_parse_completed": 1
+          },
+          "cpu_seconds": 0.023992015000000144,
+          "hash_input_bytes": 162790,
+          "operation": "decode_verify_dyadic_stat_v3",
+          "profile": "hepta.cell-stats.dyadic-source-gram.v3",
+          "status": "completed",
+          "validation_checks": 21867,
+          "wall_seconds": 0.02673108700400917
+        }
+      },
+      "source_verified_before_kernel": true,
+      "status": "ALL_561_ORIGINAL_FRACTIONS_EQUAL"
+    },
+    "latest_retained": {
+      "actual_source_rows": 28,
+      "augmented_columns": 33,
+      "coordinate_columns": 32,
+      "exponents_and_bits": {
+        "common_gram_exponent": 181,
+        "common_source_exponent": 61,
+        "common_weight_exponent": 59,
+        "maximum_source_bits": 62,
+        "maximum_weight_bits": 52
+      },
+      "global_weights_unchanged": true,
+      "independent_lift_cost": {
+        "cpu_seconds": 0.0,
+        "wall_seconds": 0.002471605002938304
+      },
+      "original_source_pins": {
+        "context.private.json": {
+          "bytes": 14275,
+          "sha256": "d93fc48c67642af68715f541a3030c97f620574bd3c2407446f2ecd636333e86"
+        },
+        "projected_raw.private.npz": {
+          "bytes": 8396,
+          "sha256": "000b843cf630e44b58651d19d1b7c6037f95065a6ffe9b58fc328215c591517f"
+        },
+        "stat.private.json": {
+          "bytes": 105615,
+          "sha256": "81c8389f48fb73ffa8a5f5af9286c31da3ba45004383c35650e13cb526155ddb"
+        }
+      },
+      "padded_test_added_zero_rows": 4,
+      "padded_test_real_rows": 28,
+      "padding32": {
+        "cost": {
+          "cpu_seconds": 0.4595603939999999,
+          "wall_seconds": 0.4605241399985971
+        },
+        "entries_checked": 561,
+        "kernel": {
+          "augmented_columns": 33,
+          "counts": {
+            "gram_terms_completed": 17952,
+            "limb_add_steps_completed": 49458,
+            "limb_multiply_steps_completed": 147840,
+            "limb_subtract_steps_completed": 41424,
+            "magnitude_word_comparisons": 12434,
+            "row_end_carries_stored": 73920
+          },
+          "largest_signed64_temporary": "4603598986775668332",
+          "native_hia_execution": false,
+          "rows": 32
+        }
+      },
+      "padding_submitted_to_typed_roster": false,
+      "prior_applied_by_this_kernel": false,
+      "private_lift_and_limb_payload_sha256": "447aba23123ec56da880236513b0f83d3edbe1b808f5bf59c9e1ddf353cad007",
+      "real28": {
+        "cost": {
+          "cpu_seconds": 0.35612423999999976,
+          "wall_seconds": 0.3546786919978331
+        },
+        "entries_checked": 561,
+        "kernel": {
+          "augmented_columns": 33,
+          "counts": {
+            "gram_terms_completed": 15708,
+            "limb_add_steps_completed": 49458,
+            "limb_multiply_steps_completed": 129360,
+            "limb_subtract_steps_completed": 41424,
+            "magnitude_word_comparisons": 12434,
+            "row_end_carries_stored": 64680
+          },
+          "largest_signed64_temporary": "4603598986775668332",
+          "native_hia_execution": false,
+          "rows": 28
+        }
+      },
+      "same_canonical_limb_output_after_zero_padding": true,
+      "source_context": {
+        "cost": {
+          "cpu_seconds": 0.008001527999999869,
+          "wall_seconds": 0.009157227999821771
+        },
+        "trace": {
+          "arithmetic_attempts": 0,
+          "counts": {
+            "context_validations_attempted": 1,
+            "context_validations_completed": 1,
+            "hash_calls_attempted": 2,
+            "hash_calls_completed": 2,
+            "hash_input_bytes": 14574,
+            "validation_checks": 10768,
+            "wire_input_bytes": 14275,
+            "wire_parse_attempted": 1,
+            "wire_parse_completed": 1
+          },
+          "cpu_seconds": 0.008001527999999869,
+          "hash_input_bytes": 14574,
+          "operation": "decode_context",
+          "status": "completed",
+          "validation_checks": 10768,
+          "wall_seconds": 0.008831118000671268
+        }
+      },
+      "source_v3_verifier": {
+        "cost": {
+          "cpu_seconds": 0.027771133999999975,
+          "wall_seconds": 0.025490830004855525
+        },
+        "trace": {
+          "arithmetic_attempts": 32424,
+          "arithmetic_attempts_interpretation": "Original Work calls plus integer-loop multiplication/addition reservations. A reservation is an upper bound on interrupted loop work; separate completed counters are exact only when the whole loop returns. Lift shifts, comparisons, and final Fraction normalizations are separately counted, as original Work does not count their internal machine instructions.",
+          "counts": {
+            "add_attempted": 28,
+            "add_completed": 28,
+            "augmented_gram_psd_by_exact_source": 1,
+            "common_gram_exponent": 181,
+            "common_source_exponent": 61,
+            "common_weight_exponent": 59,
+            "context_validations_attempted": 1,
+            "context_validations_completed": 1,
+            "dyadic_data_statistic_sources_verified": 1,
+            "dyadic_denominators_checked": 952,
+            "dyadic_integer_lifts": 952,
+            "dyadic_lift_shift_bits": 9289,
+            "gram_entry_fraction_normalizations": 561,
+            "hash_calls_attempted": 4,
+            "hash_calls_completed": 4,
+            "hash_input_bytes": 162884,
+            "integer_additions_completed": 15708,
+            "integer_additions_reserved": 15708,
+            "integer_gram_reconstructions_completed": 1,
+            "integer_majorant_bits": 177,
+            "integer_multiplications_completed": 16632,
+            "integer_multiplications_reserved": 16632,
+            "maximum_lifted_integer_bits": 62,
+            "multiply_attempted": 56,
+            "multiply_completed": 56,
+            "nonnegative_diagonal_weights_verified": 28,
+            "validation_checks": 21867,
+            "wire_input_bytes": 105615,
+            "wire_parse_attempted": 1,
+            "wire_parse_completed": 1
+          },
+          "cpu_seconds": 0.0237729489999996,
+          "hash_input_bytes": 162884,
+          "operation": "decode_verify_dyadic_stat_v3",
+          "profile": "hepta.cell-stats.dyadic-source-gram.v3",
+          "status": "completed",
+          "validation_checks": 21867,
+          "wall_seconds": 0.025183867997839116
+        }
+      },
+      "source_verified_before_kernel": true,
+      "status": "ALL_561_ORIGINAL_FRACTIONS_EQUAL"
+    }
+  },
+  "passed": true,
+  "physical_distributed_workers": 0,
+  "private_archive": {
+    "bytes": 71331,
+    "original_source_archive_separately_retained": true,
+    "sha256": "601e6c789f0dddcd81fa621411a944cb5ce6944a3c225c018f7ea219108b1358"
+  },
+  "private_payload_bytes": 111267,
+  "private_payload_sha256": "7850c3846593ea1512b0412c5e928be88abe64a156dbab521df105a2fd276e3b",
+  "protocol_sha256": "9d0598a94fe205ce9ea4feba37c90b909cdf27cb1cfb20bb7c605c91b59b0c47",
+  "q224_problem_qualified": false,
+  "raw_files_pinned": 6,
+  "schema": "pft.limb-gram-python-public-qualification.v1",
+  "software": {
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "source_files_pinned": 10,
+  "source_private_result_sha256": "b4d5952c7131280ad5ddf1d6731cc5cf23962addc897c324873a04bbc038b3f5",
+  "speedup_claimed": false,
+  "synthetic": {
+    "cases": [
+      {
+        "all_entries_exact": true,
+        "case": "maximum_domain_32_by_33",
+        "cost": {
+          "cpu_seconds": 0.338217693,
+          "wall_seconds": 0.3396551019977778
+        },
+        "entries_checked": 561,
+        "kernel": {
+          "augmented_columns": 33,
+          "counts": {
+            "gram_terms_completed": 17952,
+            "limb_add_steps_completed": 104346,
+            "limb_multiply_steps_completed": 147840,
+            "row_end_carries_stored": 73920
+          },
+          "largest_signed64_temporary": "4611686016279904255",
+          "native_hia_execution": false,
+          "rows": 32
+        }
+      },
+      {
+        "all_entries_exact": true,
+        "case": "zero_weights_32_by_33",
+        "cost": {
+          "cpu_seconds": 0.20473926999999997,
+          "wall_seconds": 0.20721210400370182
+        },
+        "entries_checked": 561,
+        "kernel": {
+          "augmented_columns": 33,
+          "counts": {
+            "gram_terms_completed": 17952,
+            "limb_multiply_steps_completed": 147840,
+            "row_end_carries_stored": 73920
+          },
+          "largest_signed64_temporary": 0,
+          "native_hia_execution": false,
+          "rows": 32
+        }
+      },
+      {
+        "all_entries_exact": true,
+        "case": "zero_sources_32_by_33",
+        "cost": {
+          "cpu_seconds": 0.187993482,
+          "wall_seconds": 0.18496993799635675
+        },
+        "entries_checked": 561,
+        "kernel": {
+          "augmented_columns": 33,
+          "counts": {
+            "gram_terms_completed": 17952,
+            "limb_multiply_steps_completed": 147840,
+            "row_end_carries_stored": 73920
+          },
+          "largest_signed64_temporary": 0,
+          "native_hia_execution": false,
+          "rows": 32
+        }
+      },
+      {
+        "all_entries_exact": true,
+        "case": "signed_cross_cancellation_32_by_33",
+        "cost": {
+          "cpu_seconds": 0.276849107,
+          "wall_seconds": 0.32292758300172864
+        },
+        "entries_checked": 561,
+        "kernel": {
+          "augmented_columns": 33,
+          "counts": {
+            "gram_terms_completed": 17952,
+            "limb_add_steps_completed": 2772,
+            "limb_multiply_steps_completed": 147840,
+            "limb_subtract_steps_completed": 1248,
+            "magnitude_word_comparisons": 2048,
+            "row_end_carries_stored": 73920
+          },
+          "largest_signed64_temporary": "4611686016279904255",
+          "native_hia_execution": false,
+          "rows": 32
+        }
+      }
+    ],
+    "expected_rejections": [
+      {
+        "case": "empty_rows",
+        "rejected": true
+      },
+      {
+        "case": "33_rows",
+        "rejected": true
+      },
+      {
+        "case": "zero_columns",
+        "rejected": true
+      },
+      {
+        "case": "34_columns",
+        "rejected": true
+      },
+      {
+        "case": "mismatched_rows",
+        "rejected": true
+      },
+      {
+        "case": "ragged_rows",
+        "rejected": true
+      },
+      {
+        "case": "weights_not_tuple",
+        "rejected": true
+      },
+      {
+        "case": "rows_not_tuple",
+        "rejected": true
+      },
+      {
+        "case": "row_not_tuple",
+        "rejected": true
+      },
+      {
+        "case": "negative_weight",
+        "rejected": true
+      },
+      {
+        "case": "weight_upper_boundary",
+        "rejected": true
+      },
+      {
+        "case": "boolean_weight",
+        "rejected": true
+      },
+      {
+        "case": "positive_source_upper_boundary",
+        "rejected": true
+      },
+      {
+        "case": "negative_source_upper_boundary",
+        "rejected": true
+      },
+      {
+        "case": "floating_source",
+        "rejected": true
+      },
+      {
+        "case": "boolean_source",
+        "rejected": true
+      },
+      {
+        "case": "six_limb_add_overflow_guard_outside_legal_gram_domain",
+        "rejected": true
+      }
+    ],
+    "helper_arbitrary_malformed_input_safety_claimed": false,
+    "row_end_carry_checks": [
+      {
+        "counts": {
+          "limb_multiply_steps_completed": 4,
+          "row_end_carries_stored": 2
+        },
+        "exact_product": true,
+        "largest_temporary": "4611686018427387902",
+        "left_limbs": 2,
+        "right_limbs": 2
+      },
+      {
+        "counts": {
+          "limb_multiply_steps_completed": 8,
+          "row_end_carries_stored": 4
+        },
+        "exact_product": true,
+        "largest_temporary": "4611686018427387902",
+        "left_limbs": 4,
+        "right_limbs": 2
+      }
+    ]
+  },
+  "torch_imported": false,
+  "total_cost": {
+    "cpu_seconds": 2.814748291,
+    "peak_rss_bytes": 30801920,
+    "wall_seconds": 2.86651865800377
+  },
+  "typed_limits": {
+    "MAX_ARITHMETIC": 1000000,
+    "MAX_AXIS": 512,
+    "MAX_BITS": 4096,
+    "MAX_BYTES": 2097152,
+    "MAX_DIM": 32,
+    "MAX_HASH_BYTES": 33554432,
+    "MAX_PARTS": 16,
+    "MAX_VALIDATIONS": 2000000
+  },
+  "wire_replacement_qualified": false
+}

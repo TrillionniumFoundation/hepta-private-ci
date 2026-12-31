@@ -1,0 +1,106 @@
+{
+  "all_other_snapshot_files_rehashed": false,
+  "artifact": {
+    "bytes": 2365954,
+    "name": "full_scorer1_base.private.npz",
+    "sha256": "cb6c0fcc0a53ea246239d03cbdb257313f186b7685e5402e9d07098f7e54198a"
+  },
+  "base_canonical_identity": "24a87544b623b73d2a94e8e7110c7e640e1b1d88f15f234540ef252a4ed29af7",
+  "bias_edit_authorized": false,
+  "cost": {
+    "cpu_seconds": 0.430957123,
+    "full_model_hash_bytes": 643835514,
+    "peak_rss_bytes": 30973952,
+    "tensor_payload_bytes": 1181184,
+    "wall_seconds": 1.0792110949987546
+  },
+  "current_local_npz_present": true,
+  "deployment_source_review": {
+    "laya_common_git_blob": "45b5e2a43d437cb50e4ac41320c4c18181749cda",
+    "laya_common_sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+    "laya_version": "0.3.28",
+    "model.py": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+    "resident_model.py": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
+  },
+  "download_complete_sha256_verified_before_executor_reset": true,
+  "encoder_forwards": 0,
+  "fixed_version_download_chunks": 37,
+  "head_forwards": 0,
+  "header_bytes": 17504,
+  "header_sha256": "22ab94329063133fdd2944997b906bb6076d2cfd3e43eb05d7ea92187e9c3984",
+  "limits": {
+    "address_space_bytes": [
+      2147483648,
+      2147483648
+    ],
+    "affinity": [
+      0
+    ],
+    "cpu_seconds": [
+      60,
+      60
+    ],
+    "nice": 15,
+    "threads": 1,
+    "wall_seconds": 120
+  },
+  "local_byte_verification_passed_before_executor_reset": true,
+  "model_bytes": 643835514,
+  "model_loads": 0,
+  "model_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "new_candidate_proposed": false,
+  "new_profile_qualified": false,
+  "numpy_imported": false,
+  "plan_sha256": "7348a52cab425ce4f9c9ac6ac8b560a227d43073e6fa33127e520426a12cfbbc",
+  "production_mutated": false,
+  "recovery_scope": "original source/plan/header/tool receipts restored; mathematical prose reconstructed; original local verification observation restored, not rerun",
+  "recovery_transfer_complete_sha256_verified": true,
+  "remote_output_last_observation": "reconnected; identical fixed-version artifact recovered in 37 verified chunks",
+  "schema": "pft.full-scorer1-public-result.v1",
+  "source_sha256": "b91cd93784b0249a788c59fcf695c6215402c3cf4918ff3ef935449dd1c10d3a",
+  "status": "READONLY_TENSOR_PROJECTION_COMPLETED",
+  "tensor_count": 170,
+  "tensors": {
+    "scorer.1.bias": {
+      "absolute_offsets": [
+        642648184,
+        642649720
+      ],
+      "data_offsets": [
+        642630672,
+        642632208
+      ],
+      "dtype": "F16",
+      "float32_bytes": 3072,
+      "float32_sha256": "6ae04a81761fb2144e2a74d3f05a001b3930a42fc186b61b941c37b0470a6db6",
+      "name": "scorer.1.bias",
+      "shape": [
+        768
+      ],
+      "source_bytes": 1536,
+      "source_sha256": "bcb5d9320b4be975f665070fc4a6d68ff3c63ef8550cfe37e44f12d89373368e"
+    },
+    "scorer.1.weight": {
+      "absolute_offsets": [
+        642649720,
+        643829368
+      ],
+      "data_offsets": [
+        642632208,
+        643811856
+      ],
+      "dtype": "F16",
+      "float32_bytes": 2359296,
+      "float32_sha256": "0929ef55457361195de8e3575f05164d8107321fcee97bc0b9d4b8319010b545",
+      "name": "scorer.1.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "source_bytes": 1179648,
+      "source_sha256": "5b84908fe8f1981b0fb69cc6154dafc8a82005b214416724ffc31552d2d12f18"
+    }
+  },
+  "torch_imported": false,
+  "whole_model_file_hashed": true
+}

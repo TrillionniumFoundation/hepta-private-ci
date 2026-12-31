@@ -1,0 +1,62 @@
+{
+  "actual_private_protocol_sha256": "9d0598a94fe205ce9ea4feba37c90b909cdf27cb1cfb20bb7c605c91b59b0c47",
+  "archive": {
+    "bytes": 97913,
+    "sha256": "047fa395ac69202254510bdddd85be29940483bd9de7db8a5042fe0621b47632"
+  },
+  "checker_sha256": "19f6da33861d77676d159f3d5060dfcce8a077d6fa503cb459212f4c0de1ec00",
+  "fallback_reason": "Bounded local exact arithmetic on pinned existing records; root/cloud agent handles normal provider admission independently; no cloud request replay.",
+  "kernel_sha256": "ad7b65e04100f8b755357b64e29219a6b5b53b2ae9445b17853ec6bf93e866e8",
+  "limits": {
+    "address_space_bytes": 2147483648,
+    "affinity_cpus": 1,
+    "cpu_seconds": [
+      30,
+      31
+    ],
+    "external_timeout_seconds": 65,
+    "file_size_bytes": 8388608,
+    "internal_wall_seconds": 60,
+    "threads": 1
+  },
+  "native_hia_calls": 0,
+  "new_encoder_forwards": 0,
+  "new_model_calls": 0,
+  "numpy_version": "2.3.5",
+  "original_protocol_sha256": "49463661db70bd9d52736438c0f7aeca26a09c11035a1bbd75a2db754cf5407d",
+  "physical_distributed_workers": 0,
+  "python_version": "3.12.16",
+  "real_cases": {
+    "additional_padding_rows": 4,
+    "augmented_columns": 33,
+    "coordinate_columns": 32,
+    "entries_each": 561,
+    "parents": [
+      "configured_parent",
+      "latest_retained"
+    ],
+    "rows_each": 28,
+    "source_verifier_before_lift": true
+  },
+  "schema": "pft.limb-gram-public-protocol-summary.v1",
+  "synthetic_cases": [
+    "maximum_domain_32_by_33",
+    "zero_weights_32_by_33",
+    "zero_sources_32_by_33",
+    "signed_cross_cancellation_32_by_33",
+    "two_row_end_carry_widths",
+    "sixteen_input_domain_rejections",
+    "six_limb_capacity_guard"
+  ],
+  "typed_limits": {
+    "MAX_ARITHMETIC": 1000000,
+    "MAX_AXIS": 512,
+    "MAX_BITS": 4096,
+    "MAX_BYTES": 2097152,
+    "MAX_DIM": 32,
+    "MAX_HASH_BYTES": 33554432,
+    "MAX_PARTS": 16,
+    "MAX_VALIDATIONS": 2000000
+  },
+  "wire_replacement_qualified": false
+}
