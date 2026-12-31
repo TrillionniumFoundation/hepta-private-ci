@@ -1,0 +1,183 @@
+{
+  "schema": "hepta.rank2-direct.cost-summary.v1",
+  "status": "complete_records_summarized",
+  "synthetic_fixture": false,
+  "freeze_sha256": "aa51c2bedd749207e7a966842b0db600cdf4b53dd568f7857ee5b91567f4ce6d",
+  "full_packet_bytes": {
+    "rank2": 37122,
+    "dense": 2359492
+  },
+  "packet_sha256_as_reported_not_rehashed": {
+    "rank2": "5450c2525251781ce1451b5e2d0915f1879e8c904f2137eafe419deab6754bb4",
+    "dense": "39f8fbb7cc1af5ad43b075b4266648c5ce37f2b122bd464a7b2fcedf1988a957"
+  },
+  "inferred_header_bytes": {
+    "rank2": 3414,
+    "dense": 3288
+  },
+  "saved_bytes_dense_minus_rank2": 2322370,
+  "rank2_over_dense_bytes": 0.01573304762211527,
+  "dense_over_rank2_bytes": 63.56047626744249,
+  "saved_fraction_of_dense": 0.9842669523778848,
+  "method_statistics": {
+    "wall_seconds": {
+      "rank2": {
+        "min": 0.017303567999988445,
+        "median": 0.049917553500108625,
+        "max": 0.3163467290000881
+      },
+      "dense": {
+        "min": 0.009226358999967488,
+        "median": 0.0241328424999665,
+        "max": 0.7469362400001955
+      }
+    },
+    "cpu_seconds": {
+      "rank2": {
+        "min": 0.014892589000000456,
+        "median": 0.02368464349999977,
+        "max": 0.18482921299999955
+      },
+      "dense": {
+        "min": 0.0079489499999994,
+        "median": 0.012500255499999557,
+        "max": 0.2465656160000007
+      }
+    }
+  },
+  "paired_statistics": {
+    "wall_seconds": {
+      "min": -0.611114630999964,
+      "median": 0.021809191000102146,
+      "max": 0.27518565399986983,
+      "rank2_minus_dense_by_pair": [
+        -0.0019417809994592972,
+        -0.05725344699976631,
+        0.03697767500034388,
+        0.017202410000209056,
+        0.023781977999988158,
+        0.2045503520002967,
+        -0.0010550619999776245,
+        0.033502841999961674,
+        0.09633244099950389,
+        0.16352651599981982,
+        -0.611114630999964,
+        0.15927504499995848,
+        0.27518565399986983,
+        -0.13159527699963292,
+        0.14010333899977923,
+        0.0065519749996383325,
+        0.00736446100017929,
+        0.008234620999701292,
+        0.010620259999996051,
+        0.0065969610000138346,
+        0.008586647999891284,
+        0.019836404000216135,
+        0.011960849999923084,
+        0.024247991999800433,
+        0.01888604399982796,
+        0.07982619000040359,
+        0.032039540000369016,
+        0.0296370979999665,
+        0.025524324999878445,
+        0.029175111999848014,
+        0.01841257800015228,
+        0.10696206500006156
+      ],
+      "difference_of_method_medians": 0.025784711000142124
+    },
+    "cpu_seconds": {
+      "min": -0.2003283850000015,
+      "median": 0.009384898000000419,
+      "max": 0.12481393499999971,
+      "rank2_minus_dense_by_pair": [
+        0.003814480999999148,
+        -0.021572933000000738,
+        0.014387289999999275,
+        0.005063646000000865,
+        0.01514836800000019,
+        0.05570134099999979,
+        0.00887856600000081,
+        0.006592296999999192,
+        0.06773156200000052,
+        0.05244197200000045,
+        -0.2003283850000015,
+        0.12481393499999971,
+        0.11163025799999993,
+        -0.05915332899999903,
+        0.07906530899999975,
+        0.005165133000001099,
+        0.00820151899999999,
+        0.006130039000001197,
+        0.011184055000000193,
+        0.008249834999999983,
+        0.00729092500000128,
+        0.01682765400000008,
+        0.006388206999999646,
+        0.011011600999998983,
+        0.00767317000000034,
+        0.03052879599999958,
+        0.009891230000000029,
+        0.007403000000000937,
+        0.022020282999999807,
+        0.014237673000001116,
+        0.0030675949999992014,
+        0.11561520199999986
+      ],
+      "difference_of_method_medians": 0.011184388000000212
+    }
+  },
+  "serial_communication_model": {
+    "saved_bytes_dense_minus_rank2": 2322370,
+    "extra_rank2_decode_seconds": 0.021809191000102146,
+    "model": "T_rank2 - T_dense = extra_seconds - saved_bytes / bandwidth_Bps",
+    "bandwidth_threshold_bytes_per_second": 106485838.9286023,
+    "bandwidth_threshold_bits_per_second": 851886711.4288183,
+    "case": "positive_byte_saving_and_extra_decode",
+    "rank2_faster_when": "0 < bandwidth_Bps < threshold; equal at threshold"
+  },
+  "decode_counts": {
+    "initial": 3,
+    "warmup": 4,
+    "measured": 64,
+    "total": 71,
+    "rank2_decodes": 36,
+    "dense_decodes": 35,
+    "rank2_reconstructions_including_candidate": 37,
+    "encode_reconstructions": 0
+  },
+  "scalar_validation_cost": {
+    "wall_seconds": 3.9586569499997495,
+    "cpu_seconds": 2.0991237089999997
+  },
+  "whole_child_cost": {
+    "wall_seconds": 16.351098834999902,
+    "user_cpu_seconds": 6.538505,
+    "system_cpu_seconds": 1.082864,
+    "cpu_seconds": 7.621369,
+    "peak_child_rss_kib": 97364.0
+  },
+  "scope": {
+    "comparison": "32 alternating paired warm vector decodes, same resident parent",
+    "decode_includes": "packet/parent/final validation, hashing, copies and materialization",
+    "decode_excludes": "parent loading, encoding, construction, network and deployment",
+    "whole_child": "includes construction, both encodings, 71 decodes, reference evaluation and I/O",
+    "costs_not_added": "whole child includes nested timings; initial extra comparisons are outside decoder timers",
+    "break_even": "point model using median paired wall difference; no confidence interval or multi-host inference",
+    "quality": "binary64 diagnostics are not strict/native admission",
+    "historical": "reused parent/analytic construction costs excluded; not free end-to-end training",
+    "source_of_evidence": "given public result and operator receipt; no private witness or packet reads"
+  },
+  "input_json_identities": {
+    "results": {
+      "name": "RANK2_DIRECT_PUBLIC_RESULTS.json",
+      "bytes": 45993,
+      "sha256": "4480ca23a44e2f497aa57097d225f38b3c78ce66e3883e868e8802ede6a7dae1"
+    },
+    "receipt": {
+      "name": "RANK2_OPERATOR_RECEIPT.json",
+      "bytes": 820,
+      "sha256": "99cac96b4cf71f01a429199d22b98103d4f9a34e6b3be7037c73b4d4fd5875d1"
+    }
+  }
+}

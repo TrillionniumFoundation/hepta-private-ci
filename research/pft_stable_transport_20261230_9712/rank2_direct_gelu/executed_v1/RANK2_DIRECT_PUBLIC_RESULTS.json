@@ -1,0 +1,1598 @@
+{
+  "schema": "hepta.rank2-direct.construction.v1",
+  "status": "constructed_and_receivers_verified",
+  "freeze_sha256": "aa51c2bedd749207e7a966842b0db600cdf4b53dd568f7857ee5b91567f4ce6d",
+  "parent_artifact_sha256": {
+    "input": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+    "input_manifest": "d5100e2448079a733856c23e1a584c63e2b8979d19a3f0f1d186a8ce6aaf1fa4",
+    "protocol": "0609046a97db2bb0aff7c5ab42ff213382f828871a74ff0614d53d3cd6c1b239",
+    "source_manifest": "ee21f45ea84ede19bf63448487365e7158e3fdf54a838f6bbae4f562c1cd483d",
+    "seal": "1b0b2b811e6233bab1b5ab0abba6c6554f945c7be254edb66c1805087d3164f3",
+    "candidate": "45c1ea6c5aaa838b2c709e85dbbaab25ccd04129b92a3d514248bf82ea48e80c",
+    "analytic": "e698ea5a5e3697c9ce0dadb83aef0fe3c3d763f79706df6661b82b50fc728b19",
+    "result": "ed0b71c82ee5249d91d657635b47e115231dc4f4898a98314e453224a3b369ee",
+    "candidate_manifest": "6616a9e00a3eae306dd9ffbf357574f88650264e69018e0ed488caac68f75733"
+  },
+  "new_candidates_attempted": 1,
+  "new_candidates_completed": 1,
+  "native_Torch_forwards": 0,
+  "full_f64_reference_groups": 6,
+  "full_f64_reference_groups_attempted": 6,
+  "optimizations": 0,
+  "private_data_previously_exposed": true,
+  "holdout_groups": 0,
+  "production_writes": 0,
+  "independent_model_generalization_claimed": false,
+  "actual_npz_files_loaded": 3,
+  "construction_info": {
+    "groups": 6,
+    "choices": 7,
+    "feature_dimension": 768,
+    "selected_rows": 764,
+    "factor_f64_scalars": 3064,
+    "ideal_factor_rank_upper": 2,
+    "stored_delta_rank_claimed": false,
+    "new_svd_calls": 0,
+    "new_scalar_optimization_calls": 0,
+    "new_inverse_gelu_calls": 0,
+    "gradient_calls": 0
+  },
+  "storage_binding": {
+    "fields": {
+      "base_ln_weight": {
+        "shape": [
+          768
+        ],
+        "dtype": "float32",
+        "original_sha256": "6dafe4709a848910385411be08be42f0f1081a45560678373a32b935bff3ad0b",
+        "expected_sha256": "6dafe4709a848910385411be08be42f0f1081a45560678373a32b935bff3ad0b",
+        "actual_sha256": "6dafe4709a848910385411be08be42f0f1081a45560678373a32b935bff3ad0b",
+        "exact_expected_bytes": true
+      },
+      "base_ln_bias": {
+        "shape": [
+          768
+        ],
+        "dtype": "float32",
+        "original_sha256": "5bb471bafc94237c15c10c6612481d975a4f99e0d1f4b038feccc358d012dfd6",
+        "expected_sha256": "5bb471bafc94237c15c10c6612481d975a4f99e0d1f4b038feccc358d012dfd6",
+        "actual_sha256": "5bb471bafc94237c15c10c6612481d975a4f99e0d1f4b038feccc358d012dfd6",
+        "exact_expected_bytes": true
+      },
+      "base_w1": {
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "float32",
+        "original_sha256": "0929ef55457361195de8e3575f05164d8107321fcee97bc0b9d4b8319010b545",
+        "expected_sha256": "3c3e9fadf35589585bc048137252327599b08d387bfbfe35c681afd1c48f9849",
+        "actual_sha256": "3c3e9fadf35589585bc048137252327599b08d387bfbfe35c681afd1c48f9849",
+        "exact_expected_bytes": true
+      },
+      "base_b1": {
+        "shape": [
+          768
+        ],
+        "dtype": "float32",
+        "original_sha256": "6ae04a81761fb2144e2a74d3f05a001b3930a42fc186b61b941c37b0470a6db6",
+        "expected_sha256": "6ae04a81761fb2144e2a74d3f05a001b3930a42fc186b61b941c37b0470a6db6",
+        "actual_sha256": "6ae04a81761fb2144e2a74d3f05a001b3930a42fc186b61b941c37b0470a6db6",
+        "exact_expected_bytes": true
+      },
+      "a1": {
+        "shape": [
+          2,
+          768
+        ],
+        "dtype": "float32",
+        "original_sha256": "0df83a748ddb2bb16c70f77b293f2977a3c0d984c843f8a70c2bfbfc15dc8607",
+        "expected_sha256": "0df83a748ddb2bb16c70f77b293f2977a3c0d984c843f8a70c2bfbfc15dc8607",
+        "actual_sha256": "0df83a748ddb2bb16c70f77b293f2977a3c0d984c843f8a70c2bfbfc15dc8607",
+        "exact_expected_bytes": true
+      },
+      "b1": {
+        "shape": [
+          4,
+          2
+        ],
+        "dtype": "float32",
+        "original_sha256": "8d94f739bb987cbe39966e4ffd75084245a97b2ea6ce7d06f1987bfcb3f13832",
+        "expected_sha256": "8d94f739bb987cbe39966e4ffd75084245a97b2ea6ce7d06f1987bfcb3f13832",
+        "actual_sha256": "8d94f739bb987cbe39966e4ffd75084245a97b2ea6ce7d06f1987bfcb3f13832",
+        "exact_expected_bytes": true
+      },
+      "base_w3": {
+        "shape": [
+          768
+        ],
+        "dtype": "float32",
+        "original_sha256": "d2379f15c1115b3c3b61def259e4f643982805204a08e215868ba7bc002a54da",
+        "expected_sha256": "d2253fccefac381df2579d6a2b173f8d43e7e8a32439a6a189126be12f5702e4",
+        "actual_sha256": "d2253fccefac381df2579d6a2b173f8d43e7e8a32439a6a189126be12f5702e4",
+        "exact_expected_bytes": true
+      },
+      "base_b3": {
+        "shape": [
+          1
+        ],
+        "dtype": "float32",
+        "original_sha256": "762bca1c1aa198668ac63193e31b09c50c43465f98afddd169096c8746b7b496",
+        "expected_sha256": "762bca1c1aa198668ac63193e31b09c50c43465f98afddd169096c8746b7b496",
+        "actual_sha256": "762bca1c1aa198668ac63193e31b09c50c43465f98afddd169096c8746b7b496",
+        "exact_expected_bytes": true
+      },
+      "a3": {
+        "shape": [
+          1,
+          768
+        ],
+        "dtype": "float32",
+        "original_sha256": "0fd9497da3a574aad9b97d5527487f9d9a07f4339433961c24cff033657bd595",
+        "expected_sha256": "0fd9497da3a574aad9b97d5527487f9d9a07f4339433961c24cff033657bd595",
+        "actual_sha256": "0fd9497da3a574aad9b97d5527487f9d9a07f4339433961c24cff033657bd595",
+        "exact_expected_bytes": true
+      },
+      "b3": {
+        "shape": [
+          1,
+          1
+        ],
+        "dtype": "float32",
+        "original_sha256": "7017ca1b53a4f2036ae5da8e9bf7a46245097e8cfac0b9db83da539aca048370",
+        "expected_sha256": "7017ca1b53a4f2036ae5da8e9bf7a46245097e8cfac0b9db83da539aca048370",
+        "actual_sha256": "7017ca1b53a4f2036ae5da8e9bf7a46245097e8cfac0b9db83da539aca048370",
+        "exact_expected_bytes": true
+      }
+    },
+    "all_fields_match_expected": true,
+    "unselected_body_rows_bitwise_unchanged": true,
+    "unselected_head_coefficients_bitwise_unchanged": true,
+    "complete_scorer_parameter_buffer_scope": true,
+    "encoder_parameters_loaded_or_archived": false
+  },
+  "receiver": {
+    "status": "complete",
+    "calls": {
+      "rank2_vector": {
+        "attempted": 35,
+        "completed": 35
+      },
+      "dense_vector": {
+        "attempted": 35,
+        "completed": 35
+      },
+      "rank2_scalar": {
+        "attempted": 1,
+        "completed": 1
+      }
+    },
+    "records": [
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "initial_validation",
+        "pair": null,
+        "first_in_pair": null,
+        "completed": true,
+        "wall_seconds": 0.02237835300002189,
+        "cpu_seconds": 0.013646296000000113
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "initial_validation",
+        "pair": null,
+        "first_in_pair": null,
+        "completed": true,
+        "wall_seconds": 0.00992327500034662,
+        "cpu_seconds": 0.007414498000000158
+      },
+      {
+        "kind": "rank2",
+        "mode": "scalar",
+        "phase": "initial_validation",
+        "pair": null,
+        "first_in_pair": null,
+        "completed": true,
+        "wall_seconds": 3.9586569499997495,
+        "cpu_seconds": 2.0991237089999997
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "warmup",
+        "pair": null,
+        "first_in_pair": null,
+        "completed": true,
+        "wall_seconds": 0.534454671000276,
+        "cpu_seconds": 0.23749479399999984
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "warmup",
+        "pair": null,
+        "first_in_pair": null,
+        "completed": true,
+        "wall_seconds": 0.019478146999972523,
+        "cpu_seconds": 0.007794099999999915
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "warmup",
+        "pair": null,
+        "first_in_pair": null,
+        "completed": true,
+        "wall_seconds": 0.03059433499993247,
+        "cpu_seconds": 0.018876484999999832
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "warmup",
+        "pair": null,
+        "first_in_pair": null,
+        "completed": true,
+        "wall_seconds": 0.06418662900023264,
+        "cpu_seconds": 0.03224698899999989
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 0,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.038818110000192974,
+        "cpu_seconds": 0.020019796999999784
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 0,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.04075989099965227,
+        "cpu_seconds": 0.016205316000000636
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 1,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.10832855299986477,
+        "cpu_seconds": 0.045780485999999954
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 1,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.05107510600009846,
+        "cpu_seconds": 0.024207552999999216
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 2,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.05941863700036265,
+        "cpu_seconds": 0.026402236000000023
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 2,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.02244096200001877,
+        "cpu_seconds": 0.012014946000000748
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 3,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.02330094899980395,
+        "cpu_seconds": 0.01199934099999922
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 3,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.040503359000013006,
+        "cpu_seconds": 0.017062987000000085
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 4,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.04203370999994149,
+        "cpu_seconds": 0.023161734000000322
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 4,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.018251731999953336,
+        "cpu_seconds": 0.008013366000000133
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 5,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.10105415999987599,
+        "cpu_seconds": 0.04483303900000024
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 5,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.3056045120001727,
+        "cpu_seconds": 0.10053438000000003
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 6,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.028937809000126435,
+        "cpu_seconds": 0.02178074700000021
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 6,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.02999287100010406,
+        "cpu_seconds": 0.012902180999999402
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 7,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.02015632500024367,
+        "cpu_seconds": 0.015357368000000093
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 7,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.05365916700020534,
+        "cpu_seconds": 0.021949664999999285
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 8,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.21657751399970948,
+        "cpu_seconds": 0.11079518500000063
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 8,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.1202450730002056,
+        "cpu_seconds": 0.043063623000000106
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 9,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.1214423460000944,
+        "cpu_seconds": 0.0396343589999999
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 9,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.2849688619999142,
+        "cpu_seconds": 0.09207633100000034
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 10,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.13582160900023155,
+        "cpu_seconds": 0.04623723099999921
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 10,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.7469362400001955,
+        "cpu_seconds": 0.2465656160000007
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 11,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.06767149500001324,
+        "cpu_seconds": 0.06001527799999984
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 11,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.22694653999997172,
+        "cpu_seconds": 0.18482921299999955
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 12,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.3163467290000881,
+        "cpu_seconds": 0.14931287100000024
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 12,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.04116107500021826,
+        "cpu_seconds": 0.03768261300000031
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 13,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.20328077499971187,
+        "cpu_seconds": 0.11741405699999952
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 13,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.07168549800007895,
+        "cpu_seconds": 0.05826072800000048
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 14,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.15317502300013075,
+        "cpu_seconds": 0.08997716899999997
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 14,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.013071684000351524,
+        "cpu_seconds": 0.010911860000000217
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 15,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.01081363399998736,
+        "cpu_seconds": 0.009727455999999357
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 15,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.017365608999625692,
+        "cpu_seconds": 0.014892589000000456
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 16,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.022333195000101114,
+        "cpu_seconds": 0.016387775000000104
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 16,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.014968733999921824,
+        "cpu_seconds": 0.008186256000000114
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 17,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.011512922000292747,
+        "cpu_seconds": 0.011157678999999199
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 17,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.01974754299999404,
+        "cpu_seconds": 0.017287718000000396
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 18,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.021754454000074475,
+        "cpu_seconds": 0.022754090000000282
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 18,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.011134194000078423,
+        "cpu_seconds": 0.01157003500000009
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 19,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.01070660699997461,
+        "cpu_seconds": 0.009664361999999649
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 19,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.017303567999988445,
+        "cpu_seconds": 0.017914196999999632
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 20,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.01824077599985685,
+        "cpu_seconds": 0.01523987500000068
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 20,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.009654127999965567,
+        "cpu_seconds": 0.0079489499999994
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 21,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.009226358999967488,
+        "cpu_seconds": 0.007990511000000033
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 21,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.029062763000183622,
+        "cpu_seconds": 0.024818165000000114
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 22,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.021740683999723842,
+        "cpu_seconds": 0.018336913999999815
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 22,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.009779833999800758,
+        "cpu_seconds": 0.01194870700000017
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 23,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.014231780000045546,
+        "cpu_seconds": 0.008410761000000377
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 23,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.03847977199984598,
+        "cpu_seconds": 0.01942236199999936
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 24,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.04432658999985506,
+        "cpu_seconds": 0.019771500000000053
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 24,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.025440546000027098,
+        "cpu_seconds": 0.012098329999999713
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 25,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.02017893699985507,
+        "cpu_seconds": 0.011980063000000207
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 25,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.10000512700025865,
+        "cpu_seconds": 0.04250885899999979
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 26,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.06212218300015593,
+        "cpu_seconds": 0.029471035000000256
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 26,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.030082642999786913,
+        "cpu_seconds": 0.019579805000000228
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 27,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.014763270999992528,
+        "cpu_seconds": 0.011928626999999636
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 27,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.04440036899995903,
+        "cpu_seconds": 0.019331627000000573
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 28,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.09360648799975024,
+        "cpu_seconds": 0.046738414000000006
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 28,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.0680821629998718,
+        "cpu_seconds": 0.0247181310000002
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 29,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.02496473600012905,
+        "cpu_seconds": 0.014162166999999393
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 29,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.054139847999977064,
+        "cpu_seconds": 0.02839984000000051
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 30,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.04876000100011879,
+        "cpu_seconds": 0.019021716999999327
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 30,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.03034742299996651,
+        "cpu_seconds": 0.015954122000000126
+      },
+      {
+        "kind": "dense",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 31,
+        "first_in_pair": true,
+        "completed": true,
+        "wall_seconds": 0.18338161900010164,
+        "cpu_seconds": 0.058495485999999985
+      },
+      {
+        "kind": "rank2",
+        "mode": "vector",
+        "phase": "measured",
+        "pair": 31,
+        "first_in_pair": false,
+        "completed": true,
+        "wall_seconds": 0.2903436840001632,
+        "cpu_seconds": 0.17411068799999985
+      }
+    ],
+    "initial_validation": {
+      "rank2_vector": true,
+      "dense_vector": true,
+      "rank2_scalar": true
+    },
+    "full_packet_bytes": {
+      "rank2": 37122,
+      "dense": 2359492
+    },
+    "packet_sha256": {
+      "rank2": "5450c2525251781ce1451b5e2d0915f1879e8c904f2137eafe419deab6754bb4",
+      "dense": "39f8fbb7cc1af5ad43b075b4266648c5ce37f2b122bd464a7b2fcedf1988a957"
+    },
+    "scalar_cost": {
+      "wall_seconds": 3.9586569499997495,
+      "cpu_seconds": 2.0991237089999997
+    },
+    "measurements": {
+      "rank2": [
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 0,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.038818110000192974,
+          "cpu_seconds": 0.020019796999999784
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 1,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.05107510600009846,
+          "cpu_seconds": 0.024207552999999216
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 2,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.05941863700036265,
+          "cpu_seconds": 0.026402236000000023
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 3,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.040503359000013006,
+          "cpu_seconds": 0.017062987000000085
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 4,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.04203370999994149,
+          "cpu_seconds": 0.023161734000000322
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 5,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.3056045120001727,
+          "cpu_seconds": 0.10053438000000003
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 6,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.028937809000126435,
+          "cpu_seconds": 0.02178074700000021
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 7,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.05365916700020534,
+          "cpu_seconds": 0.021949664999999285
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 8,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.21657751399970948,
+          "cpu_seconds": 0.11079518500000063
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 9,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.2849688619999142,
+          "cpu_seconds": 0.09207633100000034
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 10,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.13582160900023155,
+          "cpu_seconds": 0.04623723099999921
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 11,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.22694653999997172,
+          "cpu_seconds": 0.18482921299999955
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 12,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.3163467290000881,
+          "cpu_seconds": 0.14931287100000024
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 13,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.07168549800007895,
+          "cpu_seconds": 0.05826072800000048
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 14,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.15317502300013075,
+          "cpu_seconds": 0.08997716899999997
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 15,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.017365608999625692,
+          "cpu_seconds": 0.014892589000000456
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 16,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.022333195000101114,
+          "cpu_seconds": 0.016387775000000104
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 17,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.01974754299999404,
+          "cpu_seconds": 0.017287718000000396
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 18,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.021754454000074475,
+          "cpu_seconds": 0.022754090000000282
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 19,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.017303567999988445,
+          "cpu_seconds": 0.017914196999999632
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 20,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.01824077599985685,
+          "cpu_seconds": 0.01523987500000068
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 21,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.029062763000183622,
+          "cpu_seconds": 0.024818165000000114
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 22,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.021740683999723842,
+          "cpu_seconds": 0.018336913999999815
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 23,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.03847977199984598,
+          "cpu_seconds": 0.01942236199999936
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 24,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.04432658999985506,
+          "cpu_seconds": 0.019771500000000053
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 25,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.10000512700025865,
+          "cpu_seconds": 0.04250885899999979
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 26,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.06212218300015593,
+          "cpu_seconds": 0.029471035000000256
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 27,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.04440036899995903,
+          "cpu_seconds": 0.019331627000000573
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 28,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.09360648799975024,
+          "cpu_seconds": 0.046738414000000006
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 29,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.054139847999977064,
+          "cpu_seconds": 0.02839984000000051
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 30,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.04876000100011879,
+          "cpu_seconds": 0.019021716999999327
+        },
+        {
+          "kind": "rank2",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 31,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.2903436840001632,
+          "cpu_seconds": 0.17411068799999985
+        }
+      ],
+      "dense": [
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 0,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.04075989099965227,
+          "cpu_seconds": 0.016205316000000636
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 1,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.10832855299986477,
+          "cpu_seconds": 0.045780485999999954
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 2,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.02244096200001877,
+          "cpu_seconds": 0.012014946000000748
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 3,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.02330094899980395,
+          "cpu_seconds": 0.01199934099999922
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 4,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.018251731999953336,
+          "cpu_seconds": 0.008013366000000133
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 5,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.10105415999987599,
+          "cpu_seconds": 0.04483303900000024
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 6,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.02999287100010406,
+          "cpu_seconds": 0.012902180999999402
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 7,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.02015632500024367,
+          "cpu_seconds": 0.015357368000000093
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 8,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.1202450730002056,
+          "cpu_seconds": 0.043063623000000106
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 9,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.1214423460000944,
+          "cpu_seconds": 0.0396343589999999
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 10,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.7469362400001955,
+          "cpu_seconds": 0.2465656160000007
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 11,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.06767149500001324,
+          "cpu_seconds": 0.06001527799999984
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 12,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.04116107500021826,
+          "cpu_seconds": 0.03768261300000031
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 13,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.20328077499971187,
+          "cpu_seconds": 0.11741405699999952
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 14,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.013071684000351524,
+          "cpu_seconds": 0.010911860000000217
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 15,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.01081363399998736,
+          "cpu_seconds": 0.009727455999999357
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 16,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.014968733999921824,
+          "cpu_seconds": 0.008186256000000114
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 17,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.011512922000292747,
+          "cpu_seconds": 0.011157678999999199
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 18,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.011134194000078423,
+          "cpu_seconds": 0.01157003500000009
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 19,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.01070660699997461,
+          "cpu_seconds": 0.009664361999999649
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 20,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.009654127999965567,
+          "cpu_seconds": 0.0079489499999994
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 21,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.009226358999967488,
+          "cpu_seconds": 0.007990511000000033
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 22,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.009779833999800758,
+          "cpu_seconds": 0.01194870700000017
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 23,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.014231780000045546,
+          "cpu_seconds": 0.008410761000000377
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 24,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.025440546000027098,
+          "cpu_seconds": 0.012098329999999713
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 25,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.02017893699985507,
+          "cpu_seconds": 0.011980063000000207
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 26,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.030082642999786913,
+          "cpu_seconds": 0.019579805000000228
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 27,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.014763270999992528,
+          "cpu_seconds": 0.011928626999999636
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 28,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.0680821629998718,
+          "cpu_seconds": 0.0247181310000002
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 29,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.02496473600012905,
+          "cpu_seconds": 0.014162166999999393
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 30,
+          "first_in_pair": false,
+          "completed": true,
+          "wall_seconds": 0.03034742299996651,
+          "cpu_seconds": 0.015954122000000126
+        },
+        {
+          "kind": "dense",
+          "mode": "vector",
+          "phase": "measured",
+          "pair": 31,
+          "first_in_pair": true,
+          "completed": true,
+          "wall_seconds": 0.18338161900010164,
+          "cpu_seconds": 0.058495485999999985
+        }
+      ]
+    },
+    "timing_scope": "Decode, integrity, parent binding and output materialization; common parent loading and network excluded."
+  },
+  "f64_reference_metrics": {
+    "centered_logit_max_abs_residual": 1.957555984866133e-06,
+    "centered_logit_relative_residual": 5.107871711364348e-07,
+    "probability_max_abs_residual": 1.8143250613000816e-07,
+    "probability_relative_residual": 1.2068978278936833e-07,
+    "target_probabilities": [
+      0.9009999187796368,
+      0.9009999365821804,
+      0.9010000047642819,
+      0.9009999910096316,
+      0.9009998828365682,
+      0.9009998185674939
+    ],
+    "mean_target_nll": 0.1042501041448386,
+    "argmax_slots": [
+      3,
+      2,
+      3,
+      2,
+      1,
+      0
+    ],
+    "correct_groups": 6,
+    "group_count": 6
+  },
+  "stored_preactivation_f64_minimum": 5.999999854942326,
+  "stored_f64_preactivation_at_least_5_5": true,
+  "original_design_floor_6": false,
+  "original_Y_f64_minimum": 5.9999999999999964,
+  "stored_f64_metrics_are_not_interval_proof": true,
+  "physical_cost_f64_display": {
+    "body_update_frobenius_norm": 41.20403977632236,
+    "head_update_l2_norm": 27.01967350596522,
+    "body_update_squared": 1697.7728938887553,
+    "head_update_squared": 730.0627563689587,
+    "physical_joint_update_squared": 2427.835650257714,
+    "physical_joint_update_norm": 49.273072263232315,
+    "relative_body_to_original_full_body": 2.104551177579272,
+    "relative_head_to_original_full_head": 64.8741053180584,
+    "body_cost_scale": 1,
+    "head_cost_scale": 1,
+    "f64_display_not_interval_bound": true
+  },
+  "changed_vs_original_joint_body_words": 149636,
+  "bound_bytes_unchanged": true,
+  "internal_cost": {
+    "wall_seconds": 13.501980087999982,
+    "cpu_seconds": 6.412773387,
+    "peak_rss_kib": 97364,
+    "scope": "Nested after-import process scope, not added to whole child cost."
+  }
+}
