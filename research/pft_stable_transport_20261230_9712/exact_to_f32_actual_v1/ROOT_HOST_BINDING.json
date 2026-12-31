@@ -1,0 +1,85 @@
+{
+  "schema": "pft.affine-rne.root-host-binding.v1",
+  "status": "fixed_before_first_scientific_execution",
+  "scientific_dispatches_before_binding": 0,
+  "overrides_original_protocol_only_for": [
+    "execution host",
+    "normal external terminal and timing observation",
+    "location of an already collected byte-identical input"
+  ],
+  "reason": "ROG source-only h.text_editor returned MCP request timed out; no process_start was issued. Preserve unknown source-write outcome; do not retry it. Use the already retrieved and SHA-verified Colab result locally.",
+  "source_only_remote_operation": {
+    "tool": "h.text_editor",
+    "command": "create",
+    "path": "ssh://rog/home/qian-qi/pft971240-rne-postprocess-v1/affine_rne_postprocess.py",
+    "outcome": "unknown_after_transport_timeout",
+    "scientific_execution_requested": false
+  },
+  "archive": {
+    "bytes": 2765970,
+    "sha256": "efad138bcaa85e86a703eaec5d858499de1b45a1a421741af83ee2e5f248f6aa",
+    "origin_commit": "a70d423807d68f5ef85ccedc47e8e273e2614922",
+    "materialization_only": true
+  },
+  "source_files": {
+    "main": {
+      "bytes": 24069,
+      "sha256": "be9d51643bbe210e0d8fac6632f00b69c1af4b4f3a328a5f4beff54ace91b264"
+    },
+    "rounding": {
+      "bytes": 2541,
+      "sha256": "59b22bce2744b4e17376f6d386b70095cebb007fe566d32772ce858282b2c456"
+    }
+  },
+  "executor": {
+    "kind": "existing local Linux exec_command",
+    "python": "/usr/bin/python3",
+    "observed_version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+    "flags": [
+      "-I",
+      "-B",
+      "-S"
+    ],
+    "scientific_python_invocations": 1,
+    "outer_timeout": {
+      "executable": "/usr/bin/timeout",
+      "seconds": 45,
+      "kill_after_seconds": 2
+    },
+    "shell": "/bin/bash",
+    "timing": "Bash builtin time -p; external elapsed/user/sys reported to 0.01 s; includes timeout supervision overhead, not whole research or billing",
+    "peak_RSS": null,
+    "reason_peak_RSS_null": "GNU time is absent; no extra monitor is introduced."
+  },
+  "inside_script": {
+    "cpu_soft_seconds": 29,
+    "cpu_hard_seconds": 30,
+    "address_space_bytes": 134217728,
+    "wall_alarm_seconds": 35,
+    "one_affinity": true,
+    "limits_start": "after standard-library imports, on entry to main",
+    "same_source_bytes": true
+  },
+  "planned_science": {
+    "literal_controls": 22,
+    "actual_absolute_RNE": 384,
+    "new_residuals": 132,
+    "old_residuals": 132,
+    "model_solver_npz_native_calls": 0,
+    "candidate_installations": 0
+  },
+  "acceptance": [
+    "external final exit 0",
+    "complete stdout/stderr and all four output identities",
+    "receipt completed true with no errors",
+    "source before/after identical",
+    "22 controls with expected counts",
+    "384 actual RNE and 50688 registered dot products",
+    "132 original stored residual matches and original objective match"
+  ],
+  "no_science_retry": true,
+  "normal_file_recovery_only": "Read the same local output if tool transport interrupts. Do not launch a second scientific process.",
+  "local_workdir": "/workspace/scratch/9712401570d1/hepta-private-ci/research/pft_stable_transport_20261230_9712/exact_to_f32_actual_v1",
+  "output_directory": "actual",
+  "execution_environment_change_is_not_a_native_float_kernel_equivalence_claim": true
+}

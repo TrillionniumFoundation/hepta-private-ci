@@ -1,0 +1,11 @@
+# Root review before one actual F32 postprocess
+
+The complete 524-line main source, original 69-line RNE implementation, 448-line mathematical snapshot and all six prepared-delivery files have been read. Main source bytes are 24069 / be9d51643bbe210e0d8fac6632f00b69c1af4b4f3a328a5f4beff54ace91b264. The RNE helper is unchanged at 2541 / 59b22bce2744b4e17376f6d386b70095cebb007fe566d32772ce858282b2c456.
+
+The main source rounds each absolute optimum Fraction, reconstructs the original semantic problem, computes all 132 new and 132 old residuals on the exact 2^-298 grid, and checks the old residuals and objective against the original witness. The three dot-product groups include PK, new K and old Y K: 50688 scalar products, not 33792. Squared update norm and half-squared objective use denominators 2^298 and 2^299 respectively. The new feasible optimum gap is null whenever any exact equality fails. Parent negative-zero provenance is used for exact zero only; negative nonzero underflow keeps its sign through the rounder.
+
+Source-only ROG staging timed out before any scientific process request. ROOT_HOST_BINDING.json fixes the local execution alternative before the first scientific invocation. The mathematical sources, archive and all internal limits remain identical. Source-write outcome on ROG stays unknown; it is not retried, cancelled, retired or counted as computation. The local staging command only decoded an already collected base64 archive and checked identities; it did not import scientific source.
+
+External exit and complete artifacts are required in addition to the serialized receipt. Receipt cost and counters end before final receipt serialization, as the source states. The external Bash timer will be reported with its limited precision and timeout-supervision scope; missing RSS remains null. No additional monitor, old qualification, model forward, cloud account rotation or checkpoint download is introduced. The input was originally produced by the completed normal HeptaRuntime Colab run.
+
+A successful postprocess establishes the exact stored candidate bytes and finite-set residuals. It does not turn nonzero residuals into exact feasibility or qualify a different native forward kernel. All prior model failures remain evidence.
