@@ -2,7 +2,10 @@ load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-neuron",
-    compile_data = ["fixtures/hcsn-lattice-stopping-v1.json"],
+    compile_data = [
+        "fixtures/hcsn-lattice-stopping-v1.json",
+        "fixtures/hcsn-three-step-stopping-v1.json",
+    ],
     crate_name = "codex_hepta_neuron",
     integration_compile_data_extra = [
         "fixtures/hcsn-pen-phase-v1.bin",
@@ -25,7 +28,10 @@ exports_files(
 )
 
 exports_files(
-    ["fixtures/hcsn-lattice-stopping-v1.json"],
+    [
+        "fixtures/hcsn-lattice-stopping-v1.json",
+        "fixtures/hcsn-three-step-stopping-v1.json",
+    ],
     visibility = [
         "//codex-rs/hepta-agentd:__pkg__",
         "//codex-rs/hepta-infer-worker-host:__pkg__",
