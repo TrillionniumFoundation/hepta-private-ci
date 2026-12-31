@@ -511,6 +511,10 @@ fn hia_admit_producer(
         &root.join("cargo_native_source_batches.rs"),
         &hia_json_hash(report, "producer_native_batches_cargo_helper_sha256"),
     );
+    hia_checked(
+        &root.join("cargo_native_source_transport.rs"),
+        &hia_json_hash(report, "producer_source_transport_cargo_helper_sha256"),
+    );
     let schema = if hia_json_field(report, "schema") == "\"codex.hia.native-build.v6\"" {
         assert!(
             mode == "native-selfhost" || mode == HIA_PRODUCER_MODE,

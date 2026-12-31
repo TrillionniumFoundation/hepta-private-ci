@@ -294,6 +294,8 @@ def main():
     producer_helper_bytes = producer_helper_path.read_bytes()
     producer_batches_helper_path = ROOT / "cargo_native_source_batches.rs"
     producer_batches_helper_bytes = producer_batches_helper_path.read_bytes()
+    producer_transport_helper_path = ROOT / "cargo_native_source_transport.rs"
+    producer_transport_helper_bytes = producer_transport_helper_path.read_bytes()
     archive_driver = ROOT / "native_archive_backend.py"
     archive_helper = ROOT / "cargo_native_archive.rs"
     archive_inputs = {p: p.read_bytes() for p in (archive_driver, archive_helper)}
@@ -339,6 +341,7 @@ def main():
         "fd_receipt_cargo_helper_sha256": hashlib.sha256(fd_receipt_helper_bytes).hexdigest(),
         "producer_cargo_helper_sha256": hashlib.sha256(producer_helper_bytes).hexdigest(),
         "producer_native_batches_cargo_helper_sha256": hashlib.sha256(producer_batches_helper_bytes).hexdigest(),
+        "producer_source_transport_cargo_helper_sha256": hashlib.sha256(producer_transport_helper_bytes).hexdigest(),
         "archive_driver_sha256": hashlib.sha256(archive_inputs[archive_driver]).hexdigest(),
         "archive_cargo_helper_sha256": hashlib.sha256(archive_inputs[archive_helper]).hexdigest(),
         "archive_backend": archive_backend.MODE if args.native_archive else archive_backend.LEGACY,
@@ -388,6 +391,7 @@ def main():
         source_inputs[fd_receipt_helper_path] = fd_receipt_helper_bytes
         source_inputs[producer_helper_path] = producer_helper_bytes
         source_inputs[producer_batches_helper_path] = producer_batches_helper_bytes
+        source_inputs[producer_transport_helper_path] = producer_transport_helper_bytes
         source_inputs.update(archive_inputs)
         source_inputs.update(naming_inputs)
         source_inputs.update(shared_inputs)
