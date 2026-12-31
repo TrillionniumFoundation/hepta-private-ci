@@ -1,0 +1,47 @@
+{
+  "schema": "ndu-coupling-wrapper-resource-v1",
+  "scientific_source_bytes": 98731,
+  "base_materialization_bytes": 365251,
+  "child": {
+    "cpu": [
+      50,
+      55
+    ],
+    "as_bytes": 268435456,
+    "fsize_bytes": 4194304,
+    "fd_limit": 64,
+    "affinity_cpus": 1,
+    "nice_min": 15,
+    "alarm_seconds": 60,
+    "raise_inherited_limits": false
+  },
+  "parent": {
+    "child_deadline_seconds": 65,
+    "reap_seconds": 5,
+    "normal_writes_cap": 9240576,
+    "child_files_reserve": 2293760,
+    "final_owner_reserve": 1048576,
+    "total_created_files_cap": 12582912,
+    "stream_cap": 262144,
+    "retained_overflow_byte": 1,
+    "zip_cap": 4194304,
+    "uncompressed_originals_cap": 12582912,
+    "science_result_cap": 2097152,
+    "final_stdout_cap": 65536
+  },
+  "worst_created_files": {
+    "materialization": 365251,
+    "source_before_after": 131072,
+    "owner_before_archive": 262144,
+    "child_streams_with_overflow": 524290,
+    "child_files": 2293760,
+    "zip": 4194304,
+    "final_owner": 1048576,
+    "total": 8819397
+  },
+  "aggregate_cpu_memory_proved": false,
+  "cgroup_created": false,
+  "process_group_quiescence_proved": false,
+  "provider_lifecycle_proved": false,
+  "one_child_no_retry": true
+}
