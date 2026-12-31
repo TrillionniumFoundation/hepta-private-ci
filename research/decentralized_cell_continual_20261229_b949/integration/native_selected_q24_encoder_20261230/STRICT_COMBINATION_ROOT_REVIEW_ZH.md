@@ -1,0 +1,7 @@
+# 同次组合根复核
+
+根逐段读取21994dc的三件新增源码，并对十二件修改与精确d830父源作完整diff。fixture只提取原已通过width=5的Cell owner构造；生产两文件仅参数注释。实际CellParameterBundleV1导出已从当前artifact库复核，15件路径/blob与源清单逐项一致。
+
+组合沿同一个Native可见capture、实际base/adapter矩阵和同一次sealed observation进入原严格更新owner；另一个独立冷载的同current head提供语义host，未创建替代feature/row接口。未admit owner拒绝、原候选重放零solver/check、WAL原回执、真实writer发布/current/ACK/冷载均写入同一组合控制。旧generation特征不重标；bundle和Cell state没有被测试夹具隐式采用。
+
+当前strict门只保证截断前表示目标；双门后继须接到同一组合后另行固定。发布前后来源检查不能替代跨Memory/Artifact原子事务，本代码没有声称具备该全局锁。fixture数据/teacher/issuer/初始head均是受控条件，不代表生产许可或自然任务质量。当前没有该组合的实际Rust/CI结果；原8c通过记录保持归属原8c。

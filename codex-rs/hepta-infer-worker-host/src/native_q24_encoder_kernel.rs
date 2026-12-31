@@ -59,8 +59,8 @@ impl Kernel {
             // Explicit model preprocessing; original length and every original
             // byte stay in the request/plan. Nothing is truncated or retagged.
             let mut padded = original.to_vec();
-            padded.resize(self.base.source_width(), 0);
-            let mut cache = SharedFeatureCacheV2::new(2, 2 * 64 * std::mem::size_of::<i64>())
+            padded.resize(self.base.source_width(), /*value*/ 0);
+            let mut cache = SharedFeatureCacheV2::new(/*maximum_entries*/ 2, /*maximum_bytes*/ 2 * 64 * std::mem::size_of::<i64>())
                 .map_err(|_| E::Binding("bounded projection cache"))?;
             work.projection_invocations += 1;
             work.matrix_macs_upper_bound += (self.base.source_width() * self.base.cell_width()) as u64;

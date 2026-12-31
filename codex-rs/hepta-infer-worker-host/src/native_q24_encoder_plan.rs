@@ -64,7 +64,7 @@ impl NativeReplayTurnV1 {
             input_digest: canonical_shared_encoder_input_digest_v1(&input), input_features_q24: input,
         };
         let source_expires = u64::try_from(self.source_use().expires_at_unix_seconds())
-            .ok().and_then(|value| value.checked_mul(1000))
+            .ok().and_then(|value| value.checked_mul(/*rhs*/ 1000))
             .ok_or(E::Binding("source expiry conversion"))?;
         let now = unix_ms()?;
         if context.deadline_unix_ms <= now || context.deadline_unix_ms > source_expires {

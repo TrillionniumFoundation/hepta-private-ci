@@ -49,6 +49,23 @@ mod source_changes;
 #[path = "support/native_q24_physical_checks.rs"]
 mod physical_checks;
 #[cfg(target_os = "linux")]
+#[allow(dead_code)]
+#[path = "support/native_cell_artifact_fixture.rs"]
+mod artifact_support;
+#[cfg(target_os = "linux")]
+#[allow(dead_code)]
+#[path = "support/native_cell_owner_fixture.rs"]
+mod state_support;
+#[cfg(target_os = "linux")]
+#[path = "support/native_q24_learning_fixture.rs"]
+mod q24_learning;
+#[cfg(target_os = "linux")]
+#[path = "support/native_q24_observed_publication.rs"]
+mod observed_publication;
+#[cfg(target_os = "linux")]
+#[path = "native_q24_encoder/strict_combination.rs"]
+mod strict_combination;
+#[cfg(target_os = "linux")]
 #[path = "native_q24_encoder/physical_tests.rs"]
 mod physical_tests;
 

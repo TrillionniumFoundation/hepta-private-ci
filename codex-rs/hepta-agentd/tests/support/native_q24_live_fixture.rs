@@ -33,10 +33,10 @@ impl Live {
             host.identity.agent_id.clone(), host.identity.spawn_generation, "mock-model".into(),
             NativeTurnCaptureCapacityV1 { maximum_records: 1, maximum_payload_bytes: 1024 * 1024 })?);
         let (authorizer, issuer) = effect::start(&root.join("q24-effect"),
-            host.identity.agent_id.to_string(), 1).await?;
+            host.identity.agent_id.to_string(), /*expected_claims*/ 1).await?;
         host.driver = host.driver.with_turn_start_authorizer(Arc::new(authorizer))
             .with_observation_owner(Arc::clone(&capture))?;
-        let mut control = DurableInferenceControl::open(root.join("q24-original-native.journal"), 8)?;
+        let mut control = DurableInferenceControl::open(root.join("q24-original-native.journal"), /*capacity*/ 8)?;
         let request_id = "native-q24.actual";
         let response = responses::mount_sse_once(&server, responses::sse(vec![
             responses::ev_response_created(request_id), responses::ev_message_item_added(request_id, ""),
@@ -45,7 +45,7 @@ impl Live {
         ])).await;
         let output = host.driver.run(&mut control,
             NativeAdmission { request_id: request_id.into(), maximum_in_flight: 1 },
-            "Return left.".into(), None, &CancellationToken::new()).await?;
+            "Return left.".into(), /*context_query*/ None, &CancellationToken::new()).await?;
         assert!(output.succeeded(), "{output:?}");
         std::assert_eq!(response.requests().len(), 1);
         std::assert_eq!(output.output, "left");
@@ -69,7 +69,7 @@ impl Live {
         let granted = self.store.grant_shared_experience(&self.owner, &SharedExperienceGrantV1 {
             memory_id: self.saved.memory().id.memory_id.clone(), memory_revision: self.saved.memory().id.revision,
             consumer: self.consumer.clone(), purpose: purpose.clone(), expires_at_unix_seconds: expires,
-        }, 0).await?;
+        }, /*expected_revision*/ 0).await?;
         let replay = self.saved.admit_replay(&self.store, &self.consumer, granted.policy_id(), &purpose).await?;
         let profile = NativeCellReplayProfileV1::new(self.consumer.clone(), scope.into(),
             digest("fixture:q24-capture"), digest("fixture:q24-declared-teacher"),
