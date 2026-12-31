@@ -1,0 +1,71 @@
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct NduCoefficientProfileV1 {
+    pub artifact_manifest_digest: Digest32,
+    pub normalization_digest: Digest32,
+    pub runtime_tuple_digest: Digest32,
+    pub covariance_profile_digest: Digest32,
+    pub z_conversion_profile_digest: Digest32,
+    pub units_digest: Digest32,
+    pub driver_dimension: usize,
+    pub utility_dimension: usize,
+    pub expires_unix_ms: u64,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct AdmittedNduCoefficientProfileV1 {
+    specification: NduCoefficientProfileV1,
+    digest: Digest32,
+}
+
+impl AdmittedNduCoefficientProfileV1 {
+    #[must_use]
+    pub const fn digest(&self) -> Digest32 {
+        self.digest
+    }
+
+    #[must_use]
+    pub const fn artifact_manifest_digest(&self) -> Digest32 {
+        self.specification.artifact_manifest_digest
+    }
+
+    #[must_use]
+    pub const fn normalization_digest(&self) -> Digest32 {
+        self.specification.normalization_digest
+    }
+
+    #[must_use]
+    pub const fn runtime_tuple_digest(&self) -> Digest32 {
+        self.specification.runtime_tuple_digest
+    }
+
+    #[must_use]
+    pub const fn covariance_profile_digest(&self) -> Digest32 {
+        self.specification.covariance_profile_digest
+    }
+
+    #[must_use]
+    pub const fn z_conversion_profile_digest(&self) -> Digest32 {
+        self.specification.z_conversion_profile_digest
+    }
+
+    #[must_use]
+    pub const fn units_digest(&self) -> Digest32 {
+        self.specification.units_digest
+    }
+
+    #[must_use]
+    pub const fn driver_dimension(&self) -> usize {
+        self.specification.driver_dimension
+    }
+
+    #[must_use]
+    pub const fn utility_dimension(&self) -> usize {
+        self.specification.utility_dimension
+    }
+
+    #[must_use]
+    pub const fn expires_unix_ms(&self) -> u64 {
+        self.specification.expires_unix_ms
+    }
+}
+

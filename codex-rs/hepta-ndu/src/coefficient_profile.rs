@@ -9,6 +9,10 @@ use crate::AdmittedZConversionProfileV1;
 use crate::ZEstimateV1;
 use crate::convert_z_to_original_q24;
 
+#[cfg(feature = "hia-native")]
+#[path = "coefficient_profile_native.rs"]
+mod native;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct NduCoefficientProfileV1 {
     pub artifact_manifest_digest: Digest32,
@@ -97,6 +101,8 @@ pub enum NduCoefficientProfileError {
     Dimension,
     Expiry,
     Authority,
+    #[cfg(feature = "hia-native")]
+    NativeBoundary,
 }
 
 impl fmt::Display for NduCoefficientProfileError {
@@ -111,6 +117,22 @@ impl StdError for NduCoefficientProfileError {}
 /// digest is verified against learning.artifacts by the product consumer; this
 /// crate cannot self-authenticate artifact provenance or select an artifact.
 pub fn admit_ndu_coefficient_profile(
+    specification: NduCoefficientProfileV1,
+    covariance: &AdmittedCovarianceProfileV1,
+    z_conversion: &AdmittedZConversionProfileV1,
+) -> Result<AdmittedNduCoefficientProfileV1, NduCoefficientProfileError> {
+    #[cfg(feature = "hia-native")]
+    {
+        native::admit(specification, covariance, z_conversion)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        admit_ndu_coefficient_profile_rust(specification, covariance, z_conversion)
+    }
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn admit_ndu_coefficient_profile_rust(
     specification: NduCoefficientProfileV1,
     covariance: &AdmittedCovarianceProfileV1,
     z_conversion: &AdmittedZConversionProfileV1,

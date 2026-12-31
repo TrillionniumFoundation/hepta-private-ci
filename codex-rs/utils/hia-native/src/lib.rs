@@ -65,6 +65,7 @@ impl Error for NativeAbiError {}
     feature = "ndu-preference",
     feature = "ndu-aggregation",
     feature = "ndu-candidate-admission",
+    feature = "ndu-coefficient-profile",
     feature = "cognitive-revalidation",
     feature = "memory-recall-decision",
     feature = "tabular-cell-bounds",
@@ -110,6 +111,7 @@ impl Error for NativeAbiError {}
     feature = "control-plan-receipt-digest",
     feature = "control-planner-journal",
     feature = "control-journal-anchor",
+    feature = "control-cart",
     feature = "control-ndu-binding",
     feature = "prompt-lifecycle-revision",
     feature = "prompt-portfolio-step",
@@ -673,6 +675,11 @@ mod ndu_candidate_admission;
 #[cfg(feature = "ndu-candidate-admission")]
 pub use ndu_candidate_admission::ndu_candidate_admission;
 
+#[cfg(feature = "ndu-coefficient-profile")]
+mod ndu_coefficient_profile;
+#[cfg(feature = "ndu-coefficient-profile")]
+pub use ndu_coefficient_profile::ndu_coefficient_profile;
+
 #[cfg(feature = "ledger-validation")]
 mod ledger_validation;
 #[cfg(feature = "ledger-validation")]
@@ -844,6 +851,11 @@ pub use control_planner_journal::control_planner_journal;
 mod control_journal_anchor;
 #[cfg(feature = "control-journal-anchor")]
 pub use control_journal_anchor::control_journal_anchor;
+
+#[cfg(feature = "control-cart")]
+mod control_cart;
+#[cfg(feature = "control-cart")]
+pub use control_cart::control_cart;
 
 #[cfg(feature = "model-cache-freshness")]
 mod model_cache_freshness;

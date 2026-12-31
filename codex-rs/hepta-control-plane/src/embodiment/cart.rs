@@ -7,6 +7,10 @@
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 
+#[cfg(feature = "hia-native")]
+#[path = "cart_native.rs"]
+pub(crate) mod native;
+
 pub const CART_Q24_SCALE: i64 = 1 << 24;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -19,17 +23,24 @@ impl CartStateV1 {
     /// Engineering bounds plus the documented sufficient symmetric stopping
     /// margin, computed exactly on the Q24 state without floating point.
     pub fn validate(self) -> Result<(), CartError> {
-        let x = i128::from(self.position_q24).abs();
-        let v = i128::from(self.velocity_q24).abs();
-        let s = i128::from(CART_Q24_SCALE);
-        if x > s || v > s {
-            return Err(CartError::OutsideEnvelope);
+        #[cfg(feature = "hia-native")]
+        {
+            native::validate_state(self)
         }
-        // |x| + v²/4 + |v|/100 <= 1, multiplied by 100*S².
-        if 100 * x * s + 25 * v * v + v * s > 100 * s * s {
-            return Err(CartError::StoppingMargin);
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let x = i128::from(self.position_q24).abs();
+            let v = i128::from(self.velocity_q24).abs();
+            let s = i128::from(CART_Q24_SCALE);
+            if x > s || v > s {
+                return Err(CartError::OutsideEnvelope);
+            }
+            // |x| + v²/4 + |v|/100 <= 1, multiplied by 100*S².
+            if 100 * x * s + 25 * v * v + v * s > 100 * s * s {
+                return Err(CartError::StoppingMargin);
+            }
+            Ok(())
         }
-        Ok(())
     }
 }
 
@@ -44,13 +55,21 @@ pub struct CartSensorProfileV1 {
 impl CartSensorProfileV1 {
     #[must_use]
     pub fn profile_digest(self) -> Digest32 {
-        let mut bytes = Vec::new();
-        bytes.extend_from_slice(b"hepta.synthetic-cart.sensor-profile.v1\0");
-        bytes.extend_from_slice(&self.generation.get().to_be_bytes());
-        bytes.extend_from_slice(self.clock.as_array());
-        bytes.extend_from_slice(self.synthetic_calibration.as_array());
-        bytes.extend_from_slice(&self.valid_until_tick.to_be_bytes());
-        Digest32::of_bytes(&bytes)
+        #[cfg(feature = "hia-native")]
+        {
+            native::profile_digest(self)
+                .unwrap_or_else(|error| panic!("HIA cart profile boundary failed: {error:?}"))
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let mut bytes = Vec::new();
+            bytes.extend_from_slice(b"hepta.synthetic-cart.sensor-profile.v1\0");
+            bytes.extend_from_slice(&self.generation.get().to_be_bytes());
+            bytes.extend_from_slice(self.clock.as_array());
+            bytes.extend_from_slice(self.synthetic_calibration.as_array());
+            bytes.extend_from_slice(&self.valid_until_tick.to_be_bytes());
+            Digest32::of_bytes(&bytes)
+        }
     }
 }
 
@@ -67,15 +86,23 @@ pub struct SyntheticCartObservationV1 {
 impl SyntheticCartObservationV1 {
     #[must_use]
     pub fn observation_digest(self) -> Digest32 {
-        let mut bytes = Vec::new();
-        bytes.extend_from_slice(b"hepta.synthetic-cart.observation.v1\0");
-        bytes.extend_from_slice(&self.state.position_q24.to_be_bytes());
-        bytes.extend_from_slice(&self.state.velocity_q24.to_be_bytes());
-        bytes.extend_from_slice(&self.tick.to_be_bytes());
-        bytes.extend_from_slice(&self.generation.get().to_be_bytes());
-        bytes.extend_from_slice(self.clock.as_array());
-        bytes.extend_from_slice(self.synthetic_calibration.as_array());
-        Digest32::of_bytes(&bytes)
+        #[cfg(feature = "hia-native")]
+        {
+            native::observation_digest(self)
+                .unwrap_or_else(|error| panic!("HIA cart observation boundary failed: {error:?}"))
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let mut bytes = Vec::new();
+            bytes.extend_from_slice(b"hepta.synthetic-cart.observation.v1\0");
+            bytes.extend_from_slice(&self.state.position_q24.to_be_bytes());
+            bytes.extend_from_slice(&self.state.velocity_q24.to_be_bytes());
+            bytes.extend_from_slice(&self.tick.to_be_bytes());
+            bytes.extend_from_slice(&self.generation.get().to_be_bytes());
+            bytes.extend_from_slice(self.clock.as_array());
+            bytes.extend_from_slice(self.synthetic_calibration.as_array());
+            Digest32::of_bytes(&bytes)
+        }
     }
 }
 
@@ -109,6 +136,7 @@ pub struct CartCommandV1 {
 }
 
 impl CartCommandV1 {
+    #[cfg(any(not(feature = "hia-native"), test))]
     fn bound(
         generation: Generation,
         observed_tick: u64,
@@ -132,17 +160,26 @@ impl CartCommandV1 {
         command
     }
 
+    #[cfg(any(not(feature = "hia-native"), test))]
     fn calculated_binding_digest(self) -> Digest32 {
-        let mut bytes = Vec::new();
-        bytes.extend_from_slice(b"hepta.synthetic-cart.command.v1\0");
-        bytes.extend_from_slice(&self.generation.get().to_be_bytes());
-        bytes.extend_from_slice(&self.observed_tick.to_be_bytes());
-        bytes.extend_from_slice(self.profile_digest.as_array());
-        bytes.extend_from_slice(self.observation_digest.as_array());
-        bytes.push(self.mode.digest_tag());
-        bytes.extend_from_slice(&self.acceleration_q24.to_be_bytes());
-        bytes.push(u8::from(self.saturated));
-        Digest32::of_bytes(&bytes)
+        #[cfg(feature = "hia-native")]
+        {
+            native::command_digest(self)
+                .unwrap_or_else(|error| panic!("HIA cart command boundary failed: {error:?}"))
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let mut bytes = Vec::new();
+            bytes.extend_from_slice(b"hepta.synthetic-cart.command.v1\0");
+            bytes.extend_from_slice(&self.generation.get().to_be_bytes());
+            bytes.extend_from_slice(&self.observed_tick.to_be_bytes());
+            bytes.extend_from_slice(self.profile_digest.as_array());
+            bytes.extend_from_slice(self.observation_digest.as_array());
+            bytes.push(self.mode.digest_tag());
+            bytes.extend_from_slice(&self.acceleration_q24.to_be_bytes());
+            bytes.push(u8::from(self.saturated));
+            Digest32::of_bytes(&bytes)
+        }
     }
 }
 
@@ -156,6 +193,8 @@ pub enum CartError {
     ClockRegression,
     InvalidCommand,
     TickOverflow,
+    #[cfg(feature = "hia-native")]
+    NativeBoundary,
 }
 
 /// Pure native simulation port. Implementations must retain the declared plant,
@@ -174,34 +213,55 @@ pub struct CartSimulatorV1 {
 
 impl CartSimulatorV1 {
     pub fn new(state: CartStateV1, profile: CartSensorProfileV1) -> Result<Self, CartError> {
-        state.validate()?;
-        if profile.synthetic_calibration.is_zero() || profile.clock.is_zero() {
-            return Err(CartError::IdentityMismatch);
+        #[cfg(feature = "hia-native")]
+        {
+            native::new_plant(state, profile)?;
+            Ok(Self {
+                state,
+                profile,
+                tick: 0,
+                stop_latched: false,
+            })
         }
-        Ok(Self {
-            state,
-            profile,
-            tick: 0,
-            stop_latched: false,
-        })
+        #[cfg(not(feature = "hia-native"))]
+        {
+            state.validate()?;
+            if profile.synthetic_calibration.is_zero() || profile.clock.is_zero() {
+                return Err(CartError::IdentityMismatch);
+            }
+            Ok(Self {
+                state,
+                profile,
+                tick: 0,
+                stop_latched: false,
+            })
+        }
     }
 
     /// Independent simulator stop path. Latches before braking and fences any
     /// previously prepared non-braking command, even when validation fails.
     pub fn emergency_brake(&mut self) -> Result<SyntheticCartObservationV1, CartError> {
-        self.stop_latched = true;
-        let observation = self.observe();
-        let requested = -100 * self.state.velocity_q24;
-        let acceleration_q24 = requested.clamp(-2 * CART_Q24_SCALE, 2 * CART_Q24_SCALE);
-        self.advance(CartCommandV1::bound(
-            observation.generation,
-            observation.tick,
-            self.profile.profile_digest(),
-            observation.observation_digest(),
-            CartControlMode::EmergencyBrake,
-            acceleration_q24,
-            acceleration_q24 != requested,
-        ))
+        #[cfg(feature = "hia-native")]
+        {
+            self.stop_latched = true;
+            native::emergency_brake(self)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            self.stop_latched = true;
+            let observation = self.observe();
+            let requested = -100 * self.state.velocity_q24;
+            let acceleration_q24 = requested.clamp(-2 * CART_Q24_SCALE, 2 * CART_Q24_SCALE);
+            self.advance(CartCommandV1::bound(
+                observation.generation,
+                observation.tick,
+                self.profile.profile_digest(),
+                observation.observation_digest(),
+                CartControlMode::EmergencyBrake,
+                acceleration_q24,
+                acceleration_q24 != requested,
+            ))
+        }
     }
 }
 
@@ -217,35 +277,42 @@ impl SyntheticCartPlant for CartSimulatorV1 {
     }
 
     fn advance(&mut self, command: CartCommandV1) -> Result<SyntheticCartObservationV1, CartError> {
-        let observation = self.observe();
-        let next_stop_latched =
-            self.stop_latched || command.mode == CartControlMode::EmergencyBrake;
-        if command.generation != self.profile.generation
-            || command.observed_tick != self.tick
-            || command.profile_digest != self.profile.profile_digest()
-            || command.observation_digest != observation.observation_digest()
-            || command.acceleration_q24.unsigned_abs() > (2 * CART_Q24_SCALE) as u64
-            || command.binding_digest.is_zero()
-            || command.binding_digest != command.calculated_binding_digest()
-            || (self.stop_latched && command.mode != CartControlMode::EmergencyBrake)
-            || (next_stop_latched
-                && command.acceleration_q24
-                    != (-100 * self.state.velocity_q24)
-                        .clamp(-2 * CART_Q24_SCALE, 2 * CART_Q24_SCALE))
+        #[cfg(feature = "hia-native")]
         {
-            return Err(CartError::InvalidCommand);
+            native::advance(self, command)
         }
-        let tick = self.tick.checked_add(1).ok_or(CartError::TickOverflow)?;
-        // Both updates use the OLD state: this is explicit, not symplectic Euler.
-        let next = CartStateV1 {
-            position_q24: self.state.position_q24 + round_hundredth(self.state.velocity_q24),
-            velocity_q24: self.state.velocity_q24 + round_hundredth(command.acceleration_q24),
-        };
-        next.validate()?;
-        self.state = next;
-        self.tick = tick;
-        self.stop_latched = next_stop_latched;
-        Ok(self.observe())
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let observation = self.observe();
+            let next_stop_latched =
+                self.stop_latched || command.mode == CartControlMode::EmergencyBrake;
+            if command.generation != self.profile.generation
+                || command.observed_tick != self.tick
+                || command.profile_digest != self.profile.profile_digest()
+                || command.observation_digest != observation.observation_digest()
+                || command.acceleration_q24.unsigned_abs() > (2 * CART_Q24_SCALE) as u64
+                || command.binding_digest.is_zero()
+                || command.binding_digest != command.calculated_binding_digest()
+                || (self.stop_latched && command.mode != CartControlMode::EmergencyBrake)
+                || (next_stop_latched
+                    && command.acceleration_q24
+                        != (-100 * self.state.velocity_q24)
+                            .clamp(-2 * CART_Q24_SCALE, 2 * CART_Q24_SCALE))
+            {
+                return Err(CartError::InvalidCommand);
+            }
+            let tick = self.tick.checked_add(1).ok_or(CartError::TickOverflow)?;
+            // Both updates use the OLD state: this is explicit, not symplectic Euler.
+            let next = CartStateV1 {
+                position_q24: self.state.position_q24 + round_hundredth(self.state.velocity_q24),
+                velocity_q24: self.state.velocity_q24 + round_hundredth(command.acceleration_q24),
+            };
+            next.validate()?;
+            self.state = next;
+            self.tick = tick;
+            self.stop_latched = next_stop_latched;
+            Ok(self.observe())
+        }
     }
 }
 
@@ -276,54 +343,62 @@ impl CartControllerV1 {
         now_tick: u64,
         mode: CartControlMode,
     ) -> Result<CartCommandV1, CartError> {
-        if sample.generation != self.profile.generation
-            || sample.clock != self.profile.clock
-            || sample.synthetic_calibration != self.profile.synthetic_calibration
-            || sample.synthetic_calibration.is_zero()
-            || sample.clock.is_zero()
+        #[cfg(feature = "hia-native")]
         {
-            return Err(CartError::IdentityMismatch);
+            native::command(self, sample, now_tick, mode)
         }
-        if now_tick > self.profile.valid_until_tick {
-            return Err(CartError::ExpiredCalibration);
-        }
-        if sample.tick > now_tick || now_tick - sample.tick > 2 {
-            return Err(CartError::StaleOrFutureSample);
-        }
-        if self.last_tick.is_some_and(|last| sample.tick <= last)
-            || self.last_now.is_some_and(|last| now_tick < last)
+        #[cfg(not(feature = "hia-native"))]
         {
-            return Err(CartError::ClockRegression);
+            if sample.generation != self.profile.generation
+                || sample.clock != self.profile.clock
+                || sample.synthetic_calibration != self.profile.synthetic_calibration
+                || sample.synthetic_calibration.is_zero()
+                || sample.clock.is_zero()
+            {
+                return Err(CartError::IdentityMismatch);
+            }
+            if now_tick > self.profile.valid_until_tick {
+                return Err(CartError::ExpiredCalibration);
+            }
+            if sample.tick > now_tick || now_tick - sample.tick > 2 {
+                return Err(CartError::StaleOrFutureSample);
+            }
+            if self.last_tick.is_some_and(|last| sample.tick <= last)
+                || self.last_now.is_some_and(|last| now_tick < last)
+            {
+                return Err(CartError::ClockRegression);
+            }
+            sample.state.validate()?;
+            let stopped = self.stopped || mode == CartControlMode::EmergencyBrake;
+            let requested = if stopped {
+                -100 * sample.state.velocity_q24
+            } else {
+                -4 * sample.state.position_q24 - 4 * sample.state.velocity_q24
+            };
+            let acceleration_q24 = requested.clamp(-2 * CART_Q24_SCALE, 2 * CART_Q24_SCALE);
+            let effective_mode = if stopped {
+                CartControlMode::EmergencyBrake
+            } else {
+                CartControlMode::TrackOrigin
+            };
+            let command = CartCommandV1::bound(
+                sample.generation,
+                sample.tick,
+                self.profile.profile_digest(),
+                sample.observation_digest(),
+                effective_mode,
+                acceleration_q24,
+                acceleration_q24 != requested,
+            );
+            self.stopped = stopped;
+            self.last_tick = Some(sample.tick);
+            self.last_now = Some(now_tick);
+            Ok(command)
         }
-        sample.state.validate()?;
-        let stopped = self.stopped || mode == CartControlMode::EmergencyBrake;
-        let requested = if stopped {
-            -100 * sample.state.velocity_q24
-        } else {
-            -4 * sample.state.position_q24 - 4 * sample.state.velocity_q24
-        };
-        let acceleration_q24 = requested.clamp(-2 * CART_Q24_SCALE, 2 * CART_Q24_SCALE);
-        let effective_mode = if stopped {
-            CartControlMode::EmergencyBrake
-        } else {
-            CartControlMode::TrackOrigin
-        };
-        let command = CartCommandV1::bound(
-            sample.generation,
-            sample.tick,
-            self.profile.profile_digest(),
-            sample.observation_digest(),
-            effective_mode,
-            acceleration_q24,
-            acceleration_q24 != requested,
-        );
-        self.stopped = stopped;
-        self.last_tick = Some(sample.tick);
-        self.last_now = Some(now_tick);
-        Ok(command)
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn round_hundredth(value: i64) -> i64 {
     let quotient = value / 100;
     let remainder = value % 100;

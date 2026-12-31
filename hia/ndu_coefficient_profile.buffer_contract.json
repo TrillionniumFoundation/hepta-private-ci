@@ -1,0 +1,540 @@
+{
+  "schema": "codex.hia.ndu-coefficient-profile-buffer-contract.v1",
+  "module": "ndu_coefficient_profile",
+  "source_bytes": 15712,
+  "source_sha256": "b37e57d8c135fbe455bf4fd76eb10fac40c7bde6c892918c9f0850211b7d3c95",
+  "semantic_reference": "da8cdade9b8909c856f143e8bbd063017b95d624:codex-rs/hepta-ndu/src/coefficient_profile.rs::admit_ndu_coefficient_profile",
+  "original_manifest": "hia/fixtures/ndu_coefficient_profile/manifest.json",
+  "request": {
+    "bytes": 392,
+    "header_bytes": 16,
+    "header_words": [
+      "schema=1",
+      "reserved=0"
+    ],
+    "word_endian": "little",
+    "digests_at": 16,
+    "digest_bytes": 32,
+    "digests": [
+      "artifact_manifest",
+      "normalization",
+      "runtime_tuple",
+      "covariance_profile",
+      "z_conversion_profile",
+      "units",
+      "expected_covariance_profile",
+      "expected_z_conversion_profile",
+      "covariance_units",
+      "z_conversion_units"
+    ],
+    "words_at": 336,
+    "word_bytes": 8,
+    "words": [
+      "driver_dimension",
+      "utility_dimension",
+      "expires_unix_ms",
+      "covariance_driver_dimension",
+      "covariance_utility_dimension",
+      "z_conversion_driver_dimension",
+      "z_conversion_utility_dimension"
+    ],
+    "dimension_domain": "Full original usize values, encoded by the existing as-u64 conversion. The fixed x86_64 original oracle exercises all u64 widths, including zero; this helper does not add restrictions owned by the separate public numeric-profile admissions."
+  },
+  "reply": {
+    "bytes": 705,
+    "header_bytes": 64,
+    "header_words": [
+      "schema=1",
+      "original semantic status",
+      "source length=392",
+      "preimage length=249 if accepted, otherwise 0",
+      0,
+      0,
+      0,
+      0
+    ],
+    "source_echo_at": 64,
+    "source_echo_bytes": 392,
+    "preimage_at": 456,
+    "preimage_capacity": 249,
+    "rejected_preimage": "Every one of the 249 bytes is zero.",
+    "strict_inverse": "Exact header, all source echo bytes, fixed domain, all six digest fields and all three original big-endian scalar fields are verified before the standard hash constructs an admitted value. All unused output sentinel bytes are checked; native failures return NativeBoundary with no fallback."
+  },
+  "semantic_statuses": {
+    "0": "accepted",
+    "1": "MissingDigest",
+    "2": "ProfileMismatch",
+    "3": "Dimension",
+    "4": "Expiry"
+  },
+  "original_error_priority": [
+    "any missing required digest",
+    "covariance/conversion/unit binding mismatch",
+    "any of four dimension mismatches",
+    "zero expiry"
+  ],
+  "preimage": {
+    "domain_hex": "68657074612e6e64752e636f656666696369656e742d70726f66696c652e763200",
+    "domain_bytes": 33,
+    "digest_bytes": 192,
+    "big_endian_u64_bytes": 24,
+    "total_bytes": 249
+  },
+  "workspace_bytes": 0,
+  "buffer_limit": 1048576,
+  "abi_rejection": {
+    "4294967295": "Wrong exact source length, schema/reserved word, nonempty workspace or output capacity above the original borrowed-buffer ceiling; no writes.",
+    "4294967294": "Well-framed source and output capacity below 705 bytes; no writes.",
+    "priority": "Framing and output ceiling, complete fixed output capacity, original semantic decision, then the first output write."
+  },
+  "qualification_plan": {
+    "original_cases": 798,
+    "original_status_counts": {
+      "0": 594,
+      "1": 14,
+      "2": 132,
+      "3": 56,
+      "4": 2
+    },
+    "original_profiles": [
+      "o0_checked",
+      "o3_unchecked"
+    ],
+    "original_processes": 5,
+    "dependency_processes": 2,
+    "native_processes": 2,
+    "native_calls_per_export": 4694,
+    "native_calls_total": 9388,
+    "native_exports": [
+      "f0",
+      "codex_hia_ndu_coefficient_profile"
+    ],
+    "skipped": 0,
+    "retries": 0,
+    "all_existing_process_resource_limits_preserved": true,
+    "new_rust_regression_tests": 4,
+    "existing_coefficient_tests_preserved": 3
+  },
+  "whole_owner_migrated": false,
+  "random_stream_manifest_implemented": false,
+  "historical_qualification_transferred": false,
+  "retained_host_boundaries": [
+    "Typed value construction and strict inverse-only reply admission",
+    "Unchanged standard SHA2 implementation and locked source packages",
+    "Public covariance and Z-conversion profile admission",
+    "Q24 projection and conversion receipt validation",
+    "Artifact provenance, RNG, runtime selection, all writers and authority"
+  ],
+  "qualification_inputs": [
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "bytes": 6624,
+      "sha256": "e677c167465d75718ee70a674eb19fa19cb0e19246c08c7fbfa73839afee495d"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/Cargo.toml",
+      "bytes": 1857,
+      "sha256": "ee035b15f2dd288c7aef1b9fad88b3d0540302ba99b7b3130e8cb53885201baa"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/Cargo.toml",
+      "bytes": 2048,
+      "sha256": "ac085ab3caae0cb74fc87639e017bd1fea3fe17c52d04b80f6f761c34dc8b9ef"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "bytes": 1224,
+      "sha256": "2120eafdbcc6ffd08e5da3de0834b6db99d26e0290d677b7c5479888490e3874"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "bytes": 8561,
+      "sha256": "f570f5b1ee3cc497ed94f94c9082e146a9b48f1a0625544e53bce7afde0ce6ff"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_native.rs",
+      "bytes": 5707,
+      "sha256": "a586a2081cc82c8f9d3be36d2fceb50b8aee46e6e20f4c410f907d5632287624"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_native_tests.rs",
+      "bytes": 7681,
+      "sha256": "2f696269e63e2d6c8510356895967e6766f4f15f1e1fff0f788f09a15e114fc8"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "bytes": 5149,
+      "sha256": "3a8fbc5b41cf2b89112ce4f9bdb76e265bdfdc1a0dadb6550a81788d28818475"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "bytes": 3483,
+      "sha256": "ca81bae981a10f60c61c98b4b8a4324f26e88130fde8f1ac4da04188b48fa6fe"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/z_conversion.rs",
+      "bytes": 12441,
+      "sha256": "634634d71ec56da240fb89449705d6334cb3b78fa62a694969f6cc6872a450b1"
+    },
+    {
+      "path": "codex-rs/hepta-types/Cargo.toml",
+      "bytes": 882,
+      "sha256": "f5a2f5d85751585b6b7bcd15ea43ff1a25ee8ad3ad033ad524a9f8751a64bd79"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 5693,
+      "sha256": "729c955404a46dbc423a96c948a54657da212cbd1e0ff280d733fee48dc0c92b"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 17673,
+      "sha256": "f585120037194167ee15efdbd98c80899053c10a5d41376f5314c2297d81d02b"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 30418,
+      "sha256": "9aea7b00d835b4d14eeda829d910cab7822b5b487bb32464df31070292920cec"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/ndu_coefficient_profile.rs",
+      "bytes": 696,
+      "sha256": "ae24bc47466035d4934e950ab35338990e5393c8b4915f0932f895a66b78f4b0"
+    },
+    {
+      "path": "hia/build.py",
+      "bytes": 42944,
+      "sha256": "f2252f361577063dcde7e64fcda3893b070c9564ea7638beabe1dfc15795b68e"
+    },
+    {
+      "path": "hia/fd_archive.py",
+      "bytes": 4560,
+      "sha256": "20d15dddec6056e8745377501b58e000136305aae3f01cf111ab3aa7767e0ef4"
+    },
+    {
+      "path": "hia/fd_build.py",
+      "bytes": 11010,
+      "sha256": "95cfe947b9ec72518a5050833af7fe3af70d9606b804106e9688af8f7e124f13"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/admit_ndu_coefficient_profile.rs.txt",
+      "bytes": 2103,
+      "sha256": "8e13c67b4ebca04425fb3c3682725ad030de09f4a5177f9e292e6217993e91bc"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/coefficient_error.rs.txt",
+      "bytes": 167,
+      "sha256": "95dacd3cd50ecdea8f2d7cc1c3d35d54592e81afde46f68dce6b4518b7716cb9"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/coefficient_types.rs.txt",
+      "bytes": 1857,
+      "sha256": "fc98d71716886926f71ac67a542074c2f0e4a660b84c0ebee033b4c6c5b7a22c"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/conversion_types.rs.txt",
+      "bytes": 800,
+      "sha256": "69031f767c1a8db4b5e2c9abbeb4d2ee4cc3383b13f255946d500b6a6dc8da72"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/covariance_types.rs.txt",
+      "bytes": 1033,
+      "sha256": "15d6fe85dac653f9d23a13e863b1f134ca9d835b78e5bf23040ee609ad2785bd"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/digest_as_array.rs.txt",
+      "bytes": 70,
+      "sha256": "c2985baad985930f80e455bca7cfb6e8ba65d4a6e15d3d906f3d142b3facab28"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/digest_debug.rs.txt",
+      "bytes": 225,
+      "sha256": "e96aaffa5ade10795fd8857ea32e49ac5440d60bc490b7467a6f309b3e642630"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/digest_display.rs.txt",
+      "bytes": 212,
+      "sha256": "415318d9da059cc1abbc27f7285e5ede304e469ac042740846ff4e1c14de2d78"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/digest_from_array.rs.txt",
+      "bytes": 81,
+      "sha256": "242042bca99781248221d07dc11575b40c62808638b99db0644ea4648b820e78"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/digest_is_zero.rs.txt",
+      "bytes": 68,
+      "sha256": "8576f007e440ec5787f29865db318e89ba88608fc67497bcca217e96cdef7feb"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/digest_of_bytes.rs.txt",
+      "bytes": 187,
+      "sha256": "cb717f8762fd0c336006cf902a9fc0f1023a73df21e880c364444374869031dc"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/digest_type.rs.txt",
+      "bytes": 93,
+      "sha256": "8d02e10baa3340cdeab8fdeccb24e2b47a4eafe6ee422f53bf6d3fc749a31420"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/digest_zero.rs.txt",
+      "bytes": 43,
+      "sha256": "6dffa7849e1157e82a44a2d3b135b2ee0a9ebadcdd9574d4c1e65f7c1d5aa7ea"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/manifest.json",
+      "bytes": 9052,
+      "sha256": "28a164adb58ba663189560ed77fceebb550a4c996895d3004942a3896dd2c1b8"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/original_Cargo.lock",
+      "bytes": 426802,
+      "sha256": "5cb52263d6218626bdc3f8bf55e8a3f91ca1159097e991853c0862c3840c6d80"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/original_coefficient_profile.rs.txt",
+      "bytes": 7871,
+      "sha256": "3eeb9d065538d5a385c1b3e55924f352adc6dfab15ac457a417555b4ad81640a"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/original_coefficient_profile_tests.rs.txt",
+      "bytes": 5149,
+      "sha256": "3a8fbc5b41cf2b89112ce4f9bdb76e265bdfdc1a0dadb6550a81788d28818475"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/original_covariance_profile.rs.txt",
+      "bytes": 3483,
+      "sha256": "ca81bae981a10f60c61c98b4b8a4324f26e88130fde8f1ac4da04188b48fa6fe"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/original_digest.rs.txt",
+      "bytes": 5836,
+      "sha256": "3adc2bc0baca876896efe1214cfd821bab5559db58bb2c278804129f6590e2a6"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/original_ndu_Cargo.toml",
+      "bytes": 1170,
+      "sha256": "c1b0f53959136d564008960c74f7beeae3abd9311bb110d6cb89a662ed5665c3"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/original_types_Cargo.toml",
+      "bytes": 882,
+      "sha256": "f5a2f5d85751585b6b7bcd15ea43ff1a25ee8ad3ad033ad524a9f8751a64bd79"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/original_workspace_Cargo.toml",
+      "bytes": 24979,
+      "sha256": "2be7065f024e5dc1d22d594d0792061329cf2b61d7bd483cb4a0fc70b9da91f6"
+    },
+    {
+      "path": "hia/fixtures/ndu_coefficient_profile/original_z_conversion.rs.txt",
+      "bytes": 12441,
+      "sha256": "634634d71ec56da240fb89449705d6334cb3b78fa62a694969f6cc6872a450b1"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 299009,
+      "sha256": "d4b18ccabad75695e879b4addd84010178f12713ec66e49774c9f403f7c4d201"
+    },
+    {
+      "path": "hia/native_archive_backend.py",
+      "bytes": 14260,
+      "sha256": "4dcfdcc6eca4ab387195d785c6476d7c161f215ff270fffd9c481e1d2a40e609"
+    },
+    {
+      "path": "hia/native_elf_naming_backend.py",
+      "bytes": 14908,
+      "sha256": "c3ce48d830d0d8e4adaea374d7d891015c3ca93701d8f85b4e5760e7e5738823"
+    },
+    {
+      "path": "hia/native_elf_remainders_backend.py",
+      "bytes": 27675,
+      "sha256": "1ad3c582f04e2e9a1e514f32e57ba4205929d78d0e55b5ce416a1fbaf8df7de8"
+    },
+    {
+      "path": "hia/native_elf_shared_backend.py",
+      "bytes": 17413,
+      "sha256": "edf41843ccb1e731575f174b365063cb60375be2cdb9e4711ba0300994dabd80"
+    },
+    {
+      "path": "hia/native_elf_shared_fd.py",
+      "bytes": 6251,
+      "sha256": "79d3f8e1cc9d002f5c5d9d4757da2a538e96767a733905147ed27cf2371b2eee"
+    },
+    {
+      "path": "hia/native_fd_link_receipt_backend.py",
+      "bytes": 17812,
+      "sha256": "3cc144ae2d1cae72e01ff474a56724c55e5b64d7d469c5922735fab5c3066060"
+    },
+    {
+      "path": "hia/native_link_receipt_backend.py",
+      "bytes": 15348,
+      "sha256": "f2f2c366e91c9c0b5489d67df6ef7748c6b57d1a8966588a61d8adc43a584859"
+    },
+    {
+      "path": "hia/native_producer_budget.py",
+      "bytes": 2490,
+      "sha256": "2d6149e115ef43f70dfa86d1303fe06c91d8d4a00ec97e7948b42eca734045ca"
+    },
+    {
+      "path": "hia/native_source_batches.py",
+      "bytes": 25162,
+      "sha256": "2243679275fd75b8deac23979d6b3062aede8b14f1bfab53630fbefe99b6d9bd"
+    },
+    {
+      "path": "hia/native_source_layout_backend.py",
+      "bytes": 22419,
+      "sha256": "373ffdf3c2c6432c901d3fdd4038dff51d42a7054aa9756bfe320765cb3f82e4"
+    },
+    {
+      "path": "hia/native_source_layout_batches.py",
+      "bytes": 9778,
+      "sha256": "3cb221194d28fb5123c7201221f474f90068e3d8d6618751ca73f8d3926f813f"
+    },
+    {
+      "path": "hia/native_source_producer.py",
+      "bytes": 14593,
+      "sha256": "9079ac1a89cf7af4536af76e538527ac101a04dd72c48f12648ee6f530cd4d4d"
+    },
+    {
+      "path": "hia/native_source_startup.py",
+      "bytes": 8002,
+      "sha256": "50824c3f866ca29fb2c26650c2988c60cccca726523b51fd0fc43d5f85f7d3f9"
+    },
+    {
+      "path": "hia/native_source_transport_admission.py",
+      "bytes": 13394,
+      "sha256": "2477157ec118ddef90fe37d04f111d3bd6fa976cd3bd70efaf10a965c7b7918b"
+    },
+    {
+      "path": "hia/ndu_coefficient_profile.hepta",
+      "bytes": 15712,
+      "sha256": "b37e57d8c135fbe455bf4fd76eb10fac40c7bde6c892918c9f0850211b7d3c95"
+    },
+    {
+      "path": "hia/tests/automation_interval_math_cases.py",
+      "bytes": 2598,
+      "sha256": "b1e26ef2bcee6223d12f16d4937da9c5b6c42b64683c5271e9d55c8761088337"
+    },
+    {
+      "path": "hia/tests/automation_interval_math_oracle.py",
+      "bytes": 7288,
+      "sha256": "86c128a5e024f62f8df3b4772f0553adecd0acac822405817c65fc0e17408cb0"
+    },
+    {
+      "path": "hia/tests/intuition_request_admission_cases.py",
+      "bytes": 16053,
+      "sha256": "6c8e0e98fb0d80d0419e8686492f826f31d25de49500e6f9bae0bb6d5867c8d6"
+    },
+    {
+      "path": "hia/tests/intuition_request_admission_dependencies.py",
+      "bytes": 14496,
+      "sha256": "1221e2fbe475b78b0c302f88a4394f761d7d89298dad23017e9ee24108c65fa3"
+    },
+    {
+      "path": "hia/tests/intuition_request_admission_oracle.py",
+      "bytes": 15807,
+      "sha256": "c682aeb0601523139c26df3682bcdbb58ba1b747bd0776cb46c7dc04e4197283"
+    },
+    {
+      "path": "hia/tests/native_archive_admission.py",
+      "bytes": 18028,
+      "sha256": "752116208052947db112ee272d60d9112999569a6a45b321e61c5970af6f143e"
+    },
+    {
+      "path": "hia/tests/native_elf_naming_admission.py",
+      "bytes": 17664,
+      "sha256": "9b16f01aa9f3e7f5fc51c343c1c9e2f15f55b030385cde8b371debe372a32836"
+    },
+    {
+      "path": "hia/tests/native_elf_remainders_admission.py",
+      "bytes": 34563,
+      "sha256": "b7587b6088c1e1fe7da858dbb9167559afe278521138a964f5e5b5ffb35a7cbc"
+    },
+    {
+      "path": "hia/tests/native_elf_shared_admission.py",
+      "bytes": 23882,
+      "sha256": "e321a34c16f7a73d035d319b49e11d92f425b55fd0dae071ee1a518ec5236c94"
+    },
+    {
+      "path": "hia/tests/native_elf_shared_fd_admission.py",
+      "bytes": 6222,
+      "sha256": "481008333ed3478ea28cbe8b6f4e886742154f432f1aadd1ac082cb33eb00d86"
+    },
+    {
+      "path": "hia/tests/native_fd_link_receipt_admission.py",
+      "bytes": 18681,
+      "sha256": "4c3d090e2c831fa6621b1c06bad44d7d8fcb1de3cc2d70f2a0794ab10573dccf"
+    },
+    {
+      "path": "hia/tests/native_link_receipt_admission.py",
+      "bytes": 18200,
+      "sha256": "406874c7a48ec6a2f364af7a60d938ee2336f443346c2d565b7a20098253098a"
+    },
+    {
+      "path": "hia/tests/native_producer_admission.py",
+      "bytes": 16033,
+      "sha256": "c66be0e5d8e6125aa7a17f0b0d6a3fa958eb1ea992bfd6f8e02a5970d688b97b"
+    },
+    {
+      "path": "hia/tests/native_source_layout_admission.py",
+      "bytes": 13066,
+      "sha256": "2e81c2c19fd5958b56dacd3e81f7aa486aa4cbfbef3548a4d01e08fad637ff2b"
+    },
+    {
+      "path": "hia/tests/ndu_coefficient_profile_cases.py",
+      "bytes": 4248,
+      "sha256": "fe8d853dcf276b4030c8485d3903b74593ec07a6f10aa603ef414a252c11902e"
+    },
+    {
+      "path": "hia/tests/ndu_coefficient_profile_dependencies.py",
+      "bytes": 6480,
+      "sha256": "f2cb54370d62b07e43eb27a45a3467a911e8fc55a49991c61bdaca928f5f9dda"
+    },
+    {
+      "path": "hia/tests/ndu_coefficient_profile_oracle.py",
+      "bytes": 9739,
+      "sha256": "aa3b2dc63e90f3583abdac082805717d3205f436758484b557072e01cc8619cc"
+    },
+    {
+      "path": "hia/tests/ndu_coefficient_profile_oracle_driver.rs.txt",
+      "bytes": 5395,
+      "sha256": "701b944cfb2c382fc255467cfaa706c9fb5d384e5b73df26cb6459cbe2806e55"
+    },
+    {
+      "path": "hia/tests/test_automation_interval_math_abi.py",
+      "bytes": 10344,
+      "sha256": "016239fe3c300c0825090803d58502e78cca3a9d12791db6829ea0a05d9fee87"
+    },
+    {
+      "path": "hia/tests/test_ndu_coefficient_profile_abi.py",
+      "bytes": 12089,
+      "sha256": "b5ab7aade6f1544dd743abbde1625f01a24825d3f02408e57ebf69296c9fae60"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30729,
+      "sha256": "f329c092770692a47595dcf4cc9d961d7a04d89884d661f1e6aad33bf0888c8c"
+    },
+    {
+      "path": "hia/tests/toolchain_identity.py",
+      "bytes": 942,
+      "sha256": "0638315e537274a191831759c789390b22cc07206b17e4f5101bdb918986e9ca"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 5905,
+      "sha256": "ad2476a9a05a327581d2e8abf77dcca66fc3afb2e9d9e7c0a3ec61b146e1c96b"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 153944,
+      "sha256": "4ab30d95495faa4449d2ac7014040ec40d1ca67bee47ef432efd2a6edf2c16a4"
+    }
+  ]
+}

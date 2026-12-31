@@ -42,6 +42,7 @@ import core_runtime_workspace as core_workspace
 import artifact_fixture_policy
 import exec_server_version_support
 from consumer_manifest import select_consumers
+from python_consumer_manifest import python_consumer
 from crash_fixture_policy import admit_result, has_fixture, native_feature_arguments, prepare_selection
 import memory_fixture_policy
 import native_source_preparation as source_preparation
@@ -101,6 +102,7 @@ def manifest(repo):
     platform_names = [row["module"] for row in platform_rows]
     rows = [*rows, *platform_rows]
     owners, expected, sources, domain_abi = {}, {}, dict(platform_sources), []
+    cargo_rows, python_owners = [], []
     for row in rows:
         name = row["module"]
         require(re.fullmatch(r"[a-z0-9_]+", name), "invalid module name")
@@ -133,6 +135,13 @@ def manifest(repo):
                                if candidate["module"] == row["replacement"])
             require(replacement["role"] == "current_opt_in_production",
                     f"oracle replacement is not a production module: {name}")
+        if row.get("consumer_runtime") == "python3":
+            consumer, python_sources = python_consumer(repo, row)
+            python_owners.append(consumer)
+            sources.update(python_sources)
+            continue
+        require("consumer_runtime" not in row, f"unknown consumer runtime: {name}")
+        cargo_rows.append(row)
         for site in [*sites, *oracle_sites]:
             build = (repo / site).resolve(strict=True)
             require(build.is_relative_to(repo / "codex-rs") and build.name == "build.rs",
@@ -152,7 +161,8 @@ def manifest(repo):
             owners[package] = {"package": package, "path": str(path.parent.relative_to(repo)),
                                "modules": sorted(linked)}
     require(actual == expected and owners, "manifest and actual native link sites differ")
-    return {"lock": lock, "owners": select_consumers(repo, rows, owners),
+    return {"lock": lock, "owners": select_consumers(repo, cargo_rows, owners),
+            "python_owners": python_owners,
             "link_owners": [owners[p] for p in sorted(owners)],
             "domain_abi_modules": domain_abi,
             "source_hashes": sources, "module_count": len(modules),
@@ -1670,7 +1680,9 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         run.summary["raw_abi_modules"].extend(data["domain_abi_modules"])
         run.summary.update(source_root=str(repo), platform_count=data["platform_count"],
                            platform_components=data["platform_components"], owner_count=len(owners),
-                           link_owner_count=len(data["link_owners"]), toolchain=lock)
+                           link_owner_count=len(data["link_owners"]),
+                           python_owner_count=len(data["python_owners"]),
+                           python_owners=data["python_owners"], toolchain=lock)
         run.save()
         hepta = hepta_root or output / "hepta"
         if hepta_root is None:
@@ -1910,6 +1922,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_intuition_request_admission_abi.py",
                           "test_intuition_encoding_abi.py",
                           "test_intuition_profile_encoding_abi.py",
+                          "test_ndu_coefficient_profile_abi.py",
                           "test_agent_run_transition_abi.py",
                           "test_agent_run_remove_closed_abi.py",
                           "test_agent_run_context_abi.py",

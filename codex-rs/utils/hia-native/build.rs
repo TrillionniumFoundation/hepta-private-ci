@@ -74,6 +74,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_NDU_CANDIDATE_ADMISSION").is_some() {
         link_native("ndu_candidate_admission");
     }
+    if std::env::var_os("CARGO_FEATURE_NDU_COEFFICIENT_PROFILE").is_some() {
+        link_native("ndu_coefficient_profile");
+    }
     if std::env::var_os("CARGO_FEATURE_COGNITIVE_REVALIDATION").is_some() {
         link_native("cognitive_revalidation");
     }
@@ -397,6 +400,9 @@ fn main() {
     }
     if std::env::var_os("CARGO_FEATURE_CONTROL_JOURNAL_ANCHOR").is_some() {
         link_native("control_journal_anchor");
+    }
+    if std::env::var_os("CARGO_FEATURE_CONTROL_CART").is_some() {
+        link_native("control_cart");
     }
     if std::env::var_os("CARGO_FEATURE_PROMPT_LIFECYCLE_REVISION").is_some() {
         link_native("prompt_lifecycle_revision");

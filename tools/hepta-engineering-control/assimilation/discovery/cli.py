@@ -10,7 +10,11 @@ from typing import NoReturn
 
 from .parsers import DiscoveryError
 from .reader import DiscoveryScope, discover
-from ..contracts import ProposalError, build_assimilation_proposal
+from ..contracts import (
+    ProposalError,
+    build_assimilation_proposal,
+    build_assimilation_proposal_native,
+)
 
 
 RESULT_SCHEMA = "hepta.assimilation.discovery-cli-result.v1"
@@ -80,6 +84,10 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--proposal-config",
         help="Optional absolute JSON file of objective and retained UTF-8 owner evidence",
+    )
+    parser.add_argument(
+        "--native-manifest-package",
+        help="Explicit absolute admitted HIA artifact directory for proposal manifest encoding",
     )
     return parser
 
@@ -255,6 +263,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     """Run one scoped read and emit exactly one result object on stdout."""
     try:
         args = _parser().parse_args(argv)
+        if args.native_manifest_package is not None and (
+            not args.proposal_config or not os.path.isabs(args.native_manifest_package)
+        ):
+            raise CliFailure("invalid_native_manifest_package")
         if sys.platform != "linux":
             raise CliFailure("unsupported_platform", 3)
         if not os.path.isabs(args.root):
@@ -313,7 +325,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                 not isinstance(value, str) for value in retained.values()
             ):
                 raise CliFailure("invalid_proposal_config")
-            bundle = build_assimilation_proposal(
+            builder = build_assimilation_proposal
+            native_options = {}
+            if args.native_manifest_package is not None:
+                builder = build_assimilation_proposal_native
+                native_options["native_package"] = args.native_manifest_package
+            bundle = builder(
                 candidate,
                 system_id=config["systemId"],
                 proposal_id=config["proposalId"],
@@ -323,6 +340,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 evidence={
                     key: value.encode("utf-8") for key, value in retained.items()
                 },
+                **native_options,
             )
             result["reviewBundle"] = json.loads(bundle.payload)
             result["reviewBundleSha256"] = bundle.sha256
@@ -338,3 +356,4 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 74
     except Exception:
         return _reject("internal_error", 70)
+
