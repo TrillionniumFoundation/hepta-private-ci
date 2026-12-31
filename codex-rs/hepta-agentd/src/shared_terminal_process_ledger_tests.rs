@@ -21,7 +21,7 @@ fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|byte| format!("{byte:02x}")).collect()
 }
 
-fn descriptor(fixture: &Fixture, anchor: LedgerAnchor) -> Value {
+pub(crate) fn descriptor(fixture: &Fixture, anchor: LedgerAnchor) -> Value {
     let now = fixture.signing.now;
     let keys = [11, 22, 33, 44].map(|seed| SigningKey::from_bytes(&[seed; 32]));
     let roles = [

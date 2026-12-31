@@ -19,7 +19,7 @@ fn release(fixture: Fixture) -> (tempfile::TempDir, AgentdIdentity) {
     (fixture.root, fixture.identity)
 }
 
-fn descriptor(root: &Path, identity: &AgentdIdentity, now: u64) -> Value {
+pub(crate) fn descriptor(root: &Path, identity: &AgentdIdentity, now: u64) -> Value {
     let artifact_root = root.join("process-artifacts");
     std::fs::create_dir(&artifact_root).expect("explicit empty artifact root");
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(DatasetWithdrawalScopeV1 {

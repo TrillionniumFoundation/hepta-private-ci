@@ -4,6 +4,7 @@ use codex_hepta_agentd::AgentdConfig;
 use codex_hepta_agentd::AgentdIntelligenceProductRunnerV1;
 use codex_hepta_agentd::IntelligenceAuthorityVerifierV1;
 use codex_hepta_agentd::load_plasticity_process_bootstrap_v1;
+use codex_hepta_agentd::load_shared_terminal_process_bootstrap_v1;
 use codex_hepta_types::Digest32;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use std::ffi::OsString;
@@ -22,6 +23,8 @@ fn main() -> anyhow::Result<()> {
         let mut intelligence_authority_verifying_key = None;
         let mut plasticity_bootstrap_descriptor: Option<PathBuf> = None;
         let mut plasticity_bootstrap_descriptor_digest: Option<Digest32> = None;
+        let mut shared_terminal_descriptor: Option<PathBuf> = None;
+        let mut shared_terminal_descriptor_digest: Option<Digest32> = None;
         let mut objective_profile = None;
         let mut authbus_checkpoint = None;
         let mut evidence_trust = None;
@@ -52,6 +55,24 @@ fn main() -> anyhow::Result<()> {
                 plasticity_bootstrap_descriptor_digest =
                     Some(value.parse::<Digest32>().map_err(|error| {
                         anyhow::anyhow!("invalid plasticity descriptor digest: {error}")
+                    })?);
+            } else if flag == "--shared-terminal-bootstrap-descriptor" {
+                anyhow::ensure!(
+                    shared_terminal_descriptor.is_none(),
+                    "duplicate --shared-terminal-bootstrap-descriptor"
+                );
+                shared_terminal_descriptor = Some(path.into());
+            } else if flag == "--shared-terminal-bootstrap-descriptor-digest" {
+                anyhow::ensure!(
+                    shared_terminal_descriptor_digest.is_none(),
+                    "duplicate --shared-terminal-bootstrap-descriptor-digest"
+                );
+                let value = path.into_string().map_err(|_| {
+                    anyhow::anyhow!("shared terminal descriptor digest must be UTF-8")
+                })?;
+                shared_terminal_descriptor_digest =
+                    Some(value.parse::<Digest32>().map_err(|error| {
+                        anyhow::anyhow!("invalid shared terminal descriptor digest: {error}")
                     })?);
             } else if flag == "--intelligence-authority-file" {
                 anyhow::ensure!(
@@ -162,6 +183,27 @@ fn main() -> anyhow::Result<()> {
             ),
         }
 
+        anyhow::ensure!(
+            shared_terminal_descriptor.is_some() == shared_terminal_descriptor_digest.is_some(),
+            "--shared-terminal-bootstrap-descriptor and its digest must be supplied together"
+        );
+        anyhow::ensure!(
+            shared_terminal_descriptor.is_none()
+                || (plasticity_bootstrap_descriptor.is_none()
+                    && plasticity_bootstrap_descriptor_digest.is_none()),
+            "shared terminal process and legacy plasticity descriptors are mutually exclusive"
+        );
+        if let (Some(path), Some(expected_digest)) = (
+            shared_terminal_descriptor,
+            shared_terminal_descriptor_digest,
+        ) {
+            let (bootstrap, _activation) = load_shared_terminal_process_bootstrap_v1(
+                &path,
+                expected_digest,
+                config.identity(),
+            )?;
+            config = config.with_shared_terminal_process_bootstrap(bootstrap)?;
+        }
         match (
             plasticity_bootstrap_descriptor,
             plasticity_bootstrap_descriptor_digest,

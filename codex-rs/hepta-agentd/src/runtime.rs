@@ -41,7 +41,8 @@ pub async fn run(
 ) -> Result<(), AgentdError> {
     let production_operations = config.take_production_operations();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
-    let shared_terminal_runtime = config.take_shared_terminal_runtime();
+    let mut shared_terminal_runtime = config.take_shared_terminal_runtime();
+    let shared_terminal_process = config.take_shared_terminal_process_bootstrap();
     let trust_file = config
         .authbus_trust_file()
         .map(std::path::Path::to_path_buf);
@@ -208,6 +209,17 @@ pub async fn run(
     let cognitive_runtime = require_cognitive_runtime_for_profile(cognitive_runtime)?;
     if let Some(store) = cognitive_runtime.available_store() {
         state.attach_cognitive_store(Arc::clone(store))?;
+    }
+    if let Some(bootstrap) = shared_terminal_process {
+        let source = cognitive_runtime
+            .available_store()
+            .cloned()
+            .ok_or_else(|| {
+                AgentdError::Invalid(
+                    "shared process requires the runtime's live Memory owner".into(),
+                )
+            })?;
+        shared_terminal_runtime = Some(bootstrap.compose(source, &identity)?);
     }
     let production_operations = match production_operations {
         Some(operations) => {

@@ -79,4 +79,4 @@ pub fn load_shared_terminal_artifact_owner_v1(
 
 #[cfg(test)]
 #[path = "shared_terminal_process_artifact_tests.rs"]
-mod tests;
+pub(crate) mod tests;

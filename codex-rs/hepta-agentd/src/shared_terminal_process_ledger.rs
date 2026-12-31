@@ -166,4 +166,4 @@ pub(crate) fn open_existing(path: &Path, writable: bool) -> Result<File, AgentdE
 
 #[cfg(test)]
 #[path = "shared_terminal_process_ledger_tests.rs"]
-mod tests;
+pub(crate) mod tests;
