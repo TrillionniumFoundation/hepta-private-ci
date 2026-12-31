@@ -26,11 +26,11 @@ use crate::AuthBusTextIngress;
 use crate::authbus_ingress::authbus_text_claims;
 use crate::authbus_ingress::submit;
 
-struct Fixture {
+pub(crate) struct Fixture {
     _temp: tempfile::TempDir,
-    state: Arc<AgentdState>,
+    pub(crate) state: Arc<AgentdState>,
     registry: FleetRegistry,
-    key: SigningKey,
+    pub(crate) key: SigningKey,
     trust_file: PathBuf,
     checkpoint_file: PathBuf,
 }
@@ -43,7 +43,9 @@ impl Fixture {
         .await
     }
 
-    async fn with_profile(profile: crate::intuition_policy_serving::ServingProfile) -> Self {
+    pub(crate) async fn with_profile(
+        profile: crate::intuition_policy_serving::ServingProfile,
+    ) -> Self {
         let temp = tempfile::tempdir().unwrap();
         let root = temp.path().canonicalize().unwrap();
         std::fs::set_permissions(&root, std::fs::Permissions::from_mode(0o700)).unwrap();
@@ -149,7 +151,7 @@ impl Fixture {
         fixture
     }
 
-    fn trust(&self, revoked: bool) {
+    pub(crate) fn trust(&self, revoked: bool) {
         let key = self
             .key
             .verifying_key()
@@ -482,4 +484,4 @@ async fn matching_receipt_metadata_with_different_queue_input_never_acknowledges
 }
 
 #[path = "objective_input_tests.rs"]
-mod objective_input_tests;
+pub(crate) mod objective_input_tests;

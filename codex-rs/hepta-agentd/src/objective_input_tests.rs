@@ -43,7 +43,7 @@ fn resource(name: &str, class: &str, suffix: usize) -> serde_json::Value {
     })
 }
 
-fn profile_json() -> Vec<u8> {
+pub(crate) fn profile_json() -> Vec<u8> {
     let risk = json!({
         "evidenceSource": "profile.risk",
         "class": "principal",
@@ -118,7 +118,11 @@ fn profile_json() -> Vec<u8> {
     .expect("profile json")
 }
 
-fn request(fixture: &Fixture, sequence: u64, actions: &[&str]) -> AuthBusObjectiveIngress {
+pub(crate) fn request(
+    fixture: &Fixture,
+    sequence: u64,
+    actions: &[&str],
+) -> AuthBusObjectiveIngress {
     let mut source = json!({
         "requestId":format!("capture.{sequence}"),"principalScopeDigest":digit_digest('3'),
         "intentDigest":digit_digest('4'),"inputSchemaDigest":digit_digest('1'),
@@ -172,7 +176,7 @@ fn request(fixture: &Fixture, sequence: u64, actions: &[&str]) -> AuthBusObjecti
     request
 }
 
-fn sign_request(fixture: &Fixture, request: &mut AuthBusObjectiveIngress) {
+pub(crate) fn sign_request(fixture: &Fixture, request: &mut AuthBusObjectiveIngress) {
     let identity = fixture.state.identity();
     let mut scope = b"hepta:agentd:signed-objective:v1\0".to_vec();
     scope.extend_from_slice(identity.agent_id.as_str().as_bytes());
@@ -206,7 +210,7 @@ async fn attach(
     attach_with_profile(fixture, owner, profile_json()).await
 }
 
-async fn attach_with_profile(
+pub(crate) async fn attach_with_profile(
     fixture: &Fixture,
     owner: Arc<AgentdObjectiveInputOwnerV1>,
     profile: Vec<u8>,
