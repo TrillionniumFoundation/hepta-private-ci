@@ -1,0 +1,81 @@
+{
+  "schema": "structural_pdhg_independent_static_peer.v1",
+  "reviewer": "interval_verify",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source": {
+    "commit": "9355d04a20fb01f4f409273512d180acd25a046a",
+    "blob": "01b6a1674c2948bf2ff047c8ccfb0a75af1eb894",
+    "bytes": 16702,
+    "sha256": "aff6741ea84c35e062b143aa84f9ae1a4b1c3e486af69ff072c1e91c2cbe9b6e",
+    "lines": 295,
+    "path": "research/pft_inverse_boundary_20261231_debb7f791085/theory/decentralized_structural_solver_v1/DECENTRALIZED_STRUCTURAL_PDHG_ZH.md",
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9355d04a20fb01f4f409273512d180acd25a046a/research/pft_inverse_boundary_20261231_debb7f791085/theory/decentralized_structural_solver_v1/DECENTRALIZED_STRUCTURAL_PDHG_ZH.md",
+    "read_scope": "Full manuscript, 11 sections and equations 1 through 32; fixed blob acquired and SHA256 rechecked"
+  },
+  "report": {
+    "filename": "STRUCTURAL_PDHG_INDEPENDENT_PEER_V1_ZH.md",
+    "bytes": 15931,
+    "sha256": "91cfbb80f4049cbd4c1c39f48d4311fd61211529502a2b87e0c8089bc76531db"
+  },
+  "verdict": "No blocking mathematical error under inherited assumptions; explicit edited-target/product-space gates and precision/nu-radius clarifications provided",
+  "primary_source": {
+    "url": "https://optimization-online.org/wp-content/uploads/2010/06/2646.pdf",
+    "title": "A first-order primal-dual algorithm for convex problems with applications to imaging",
+    "authors": [
+      "Antonin Chambolle",
+      "Thomas Pock"
+    ],
+    "edition": "Author technical draft, May 25, 2010",
+    "read_scope": "Algorithm 1, Theorem 1, and relevant section 3.1 estimates and convergence passage. Not full paper and not a claim to have obtained the 2011 journal full text.",
+    "retrieval_refs": [
+      "turn226782177view0",
+      "turn271735333view0"
+    ]
+  },
+  "independent_peer_note": {
+    "agent": "runtime_reconcile",
+    "scope": "Pure symbolic check only: global D projection and k-dependent exact operator norm; no full-source review attributed"
+  },
+  "executions": {
+    "module_imports": 0,
+    "scientific_runs": 0,
+    "solver_runs": 0,
+    "model_forwards": 0,
+    "array_decodes": 0,
+    "qualifications": 0,
+    "hia_calls": 0,
+    "cloud_runs": 0
+  },
+  "side_effects": {
+    "source_modified": false,
+    "commit_created": false,
+    "ref_updated": false,
+    "payload": "Unreferenced tree only",
+    "library_duplicate": false,
+    "storage_basis": "Existing Git project exception; root controls publication"
+  },
+  "not_claimed": [
+    "Native floating-point convergence",
+    "Feasibility at a finite iterate from a small numerical residual alone",
+    "Distributed network benchmark or speedup",
+    "Audit of manuscript historical HIA performance assertions",
+    "New iid/generalization evidence from exposed development data"
+  ],
+  "amendments": [
+    {
+      "id": "A",
+      "kind": "Standalone implementation gate",
+      "description": "d>=1, k>=1, targets in frozen editable-row set, nonempty unchanged outside, common parent/context; replicated shared coordinates counted once"
+    },
+    {
+      "id": "B",
+      "kind": "Precision scope clarification",
+      "description": "Binary64 payload numbers do not losslessly encode arbitrary exact iterates; exact CP theorem does not cover unspecified fixed projection/reduction errors"
+    },
+    {
+      "id": "C",
+      "kind": "Extension constant",
+      "description": "Three-component nu dual domain has Euclidean radius <=sqrt(3); preserve inside/outside projection branch"
+    }
+  ]
+}

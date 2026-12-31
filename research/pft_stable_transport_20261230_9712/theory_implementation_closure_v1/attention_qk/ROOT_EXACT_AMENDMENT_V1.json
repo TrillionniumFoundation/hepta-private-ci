@@ -1,0 +1,24 @@
+{
+  "schema": "pft.attention-qk.root-exact-amendment.v1",
+  "before": {
+    "bytes": 19756,
+    "sha256": "8ab337a74e7efeaf430e40f5fa88dcd25488076a0ba5872518d2be0fecdbd3b4"
+  },
+  "after": {
+    "bytes": 19975,
+    "sha256": "dadd1818f7e16609b2f33beb93f13afb1d786c4fd0f690970f035410e7a22ca0"
+  },
+  "changes": [
+    {
+      "before": "所有最小费用的 R 属于同一个右正交作用的 Stiefel 家族，所以即使选择最小绝对范数，Q/K 仍非唯一。",
+      "after": "当 M≠0 时，所有最小费用的 R 属于同一个右正交作用的 Stiefel 家族，因而 Q/K 仍非唯一。当 M=0 时，最低绝对费用为零且只由 W_Q=W_K=0 达到；不限制最低费用时，零乘积仍有其他可行分解。"
+    },
+    {
+      "before": "零原点两因子最小能量是唯一规范乘积 (4) 的核范数，因子仍不唯一。",
+      "after": "零原点两因子最小能量是唯一规范乘积 (4) 的核范数。当 C≠0 时，最低费用因子仍非唯一；当 C=0 时，最低绝对费用为零且只由两因子同时为零达到。"
+    }
+  ],
+  "equations_unchanged": true,
+  "root_static_review_complete": true,
+  "scientific_runs": 0
+}

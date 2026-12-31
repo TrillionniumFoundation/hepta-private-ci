@@ -1,0 +1,57 @@
+{
+  "schema": "pft.theory-implementation-root-review.v1",
+  "source_reviews": [
+    {
+      "kind": "structural_minimax",
+      "source_commit": "f54e5b9591ab161fefc7f462a88c2d933437fb66",
+      "source_identity": {
+        "bytes": 17730,
+        "sha256": "0386f13f67960912750093af89aad40cd8dfae3011c386d777d51d7f06f4b60c"
+      },
+      "peer_tree": "fd39db9c6bb7c032027447be0c60c5a06b099596",
+      "root_full_source_and_peer_read": true
+    },
+    {
+      "kind": "structural_pdhg",
+      "source_commit": "9355d04a20fb01f4f409273512d180acd25a046a",
+      "source_identity": {
+        "bytes": 16702,
+        "sha256": "aff6741ea84c35e062b143aa84f9ae1a4b1c3e486af69ff072c1e91c2cbe9b6e"
+      },
+      "peer_tree": "c9ff0a0cf43da849b60f0415d39afd334d81b093",
+      "root_full_source_and_peer_read": true
+    },
+    {
+      "kind": "attention_qk",
+      "source_tree": "0fdfb422a3407c6ddf526588d8866d39dfc80511",
+      "peer_tree": "83c3024748c21b02be75a21fb6378960c3e5b8a0",
+      "root_full_source_and_peer_read": true,
+      "amended_identity": {
+        "bytes": 19975,
+        "sha256": "dadd1818f7e16609b2f33beb93f13afb1d786c4fd0f690970f035410e7a22ca0"
+      }
+    }
+  ],
+  "new_science_runs": 0,
+  "new_model_calls": 0,
+  "parallel_finite_implementation": {
+    "commit": "d5062be761f0bda6b30b779f6c601c5d957ef37d",
+    "read_scope": [
+      "README_ZH.md",
+      "actual/RESULT.json",
+      "actual/PROCESS_STATUS.json"
+    ],
+    "full_program_independent_audit": false,
+    "rerun": false
+  },
+  "external_reads": [
+    {
+      "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+      "scope": "SOCP and refined Slater specified paragraphs"
+    },
+    {
+      "url": "https://optimization-online.org/wp-content/uploads/2010/06/2646.pdf",
+      "scope": "Algorithm 1, Theorem 1 and relevant 3.1 estimates; not full paper"
+    }
+  ]
+}

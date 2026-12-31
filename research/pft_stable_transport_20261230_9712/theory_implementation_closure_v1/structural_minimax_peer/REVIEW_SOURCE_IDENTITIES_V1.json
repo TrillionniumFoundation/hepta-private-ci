@@ -1,0 +1,72 @@
+{
+  "schema": "pft.protected-layernorm-minimax.static-peer.v1",
+  "status": "mathematics_accepted_under_explicit_scope_sequence_prompt_clarification_required",
+  "reviewed_commit": "f54e5b9591ab161fefc7f462a88c2d933437fb66",
+  "original_source": {
+    "path": "research/pft_inverse_boundary_20261231_debb7f791085/theory/structural_retention_minimax_v1/PROTECTED_LAYERNORM_MINIMAX_ZH.md",
+    "blob": "b2ac400ce4df0073cf74e742cc6cc3764fd2da6e",
+    "bytes": 17730,
+    "sha256": "0386f13f67960912750093af89aad40cd8dfae3011c386d777d51d7f06f4b60c",
+    "lines": 327
+  },
+  "original_source_read": "complete327lines; immutable Git source, no edits",
+  "report": {
+    "path": "PROTECTED_LAYERNORM_MINIMAX_INDEPENDENT_PEER_V1_ZH.md",
+    "bytes": 14223,
+    "sha256": "a85805f767004b899caa1ed86e6388566fdf770ced02f9e137a2a15d299ffc8d"
+  },
+  "conclusions": {
+    "equations1_through26": "no substantive mathematical error under source assumptions",
+    "minimax": "exact for stated structural closure; potentially conservative for fixed-body reachable set; not actual KL optimum",
+    "protection": "orthonormal N reduction retains original d and P",
+    "dual": "feasible polyhedral constraints with finite continuous R suffice for strong duality and attainment; no full-rank or all-strict-margin requirement",
+    "residual": "requires true atom membership, nonnegative multipliers, features in U and certified positive c",
+    "sequence27": "state same fixed prompt or common prompt distribution; otherwise add initial prompt KL",
+    "k_domain": "k>=1, k=0 handled separately",
+    "raw_gate": "A_raw<=R<=2A_raw; R*>epsilon alone is not raw-infeasibility proof",
+    "stored_native": "exact stored difference and separate uniform nu/eta assumptions retained"
+  },
+  "independent_supplements": [
+    "protected nullspace coordinates and range condition",
+    "single-row single-target polar formula",
+    "feature-outside-U residual counterexample",
+    "raw-versus-oscillation exact factor2 example",
+    "explicit sequence chain with initial-law term"
+  ],
+  "primary_read": [
+    {
+      "authors": "Stephen Boyd and Lieven Vandenberghe",
+      "title": "Convex Optimization",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+      "read_scope": "4.4.2 SOCP definition and ellipsoid support paragraphs;5.2.3 refined Slater5.27 and dual-attainment paragraph",
+      "full_book_read": false,
+      "full_external_proof_read_claimed": false
+    }
+  ],
+  "execution": {
+    "new_models": 0,
+    "array_decodes": 0,
+    "numerical_optimizer_calls": 0,
+    "qualification_runs": 0,
+    "scientific_processes": 0,
+    "cloud_jobs": 0,
+    "HIA": 0,
+    "original_source_mutations": 0,
+    "git_commits": 0,
+    "git_ref_updates": 0
+  },
+  "actual_unknowns": [
+    "checkpoint gamma/beta acquisition not part of review",
+    "feature ranks and strict c0 not computed",
+    "no actual minimax candidate",
+    "no uniform native nu or eta established here",
+    "no fresh evaluation or distributed performance"
+  ],
+  "persistence": {
+    "functions_store": true,
+    "unreferenced_git_payload": true,
+    "library_uploaded": false,
+    "scope": "existing Git research project; root owns publication"
+  },
+  "current_affine_experiment_changed": false
+}

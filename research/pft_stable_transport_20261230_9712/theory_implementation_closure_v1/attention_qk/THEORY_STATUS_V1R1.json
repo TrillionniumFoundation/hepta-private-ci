@@ -1,0 +1,61 @@
+{
+  "schema": "pft.attention-qk.fixed-x.theory-status.v1r1",
+  "status": "mathematical_derivation_complete_no_scientific_execution",
+  "artifact": {
+    "path": "ATTENTION_QK_FIXED_X_REALIZATION_V1R1_ZH.md",
+    "bytes": 19975,
+    "sha256": "dadd1818f7e16609b2f33beb93f13afb1d786c4fd0f690970f035410e7a22ca0",
+    "lines": 355
+  },
+  "assumptions": {
+    "fixed_hidden_input": true,
+    "full_strictly_positive_row_stochastic_probability": true,
+    "single_head": true,
+    "independent_query_key_factors": true,
+    "known_positive_scale": true,
+    "head_width_fixed": true,
+    "query_key_bias": false,
+    "rope": false,
+    "mask": false,
+    "dropout": false,
+    "real_arithmetic": true
+  },
+  "results": [
+    "Gauge-free exact equation X M (J X)^T = alpha (log P) J.",
+    "Necessary and sufficient two-range conditions plus rank((log P)J) <= r.",
+    "Explicit row-gauge characterization including q=(I-XXdagger)1 zero/nonzero.",
+    "Minimum product and logit ranks equal rank((log P)J).",
+    "All product solutions and factor nonuniqueness, with rank-deficient GL-orbit caveat.",
+    "Fixed-product absolute factor cost equals nuclear norm, with complete balanced factor family.",
+    "Joint absolute factor cost equals ||alpha Xdagger C ((JX)dagger)^T||_*; minimum-cost product unique.",
+    "Shared-sample linear feasibility plus low-rank requirement and full-stacked-row-rank sufficient domain.",
+    "Counterexamples distinguishing gauge, ranges, pseudoinverse rank, parent-relative cost and output-only information."
+  ],
+  "unclosed": [
+    "Parent-checkpoint-relative minimum-edit optimization",
+    "General shared-sample low-rank feasibility/optimal-cost algorithm",
+    "Actual RoPE or multi-head/native Transformer realization",
+    "Inference of internal P from final model output",
+    "F32 factor storage and native arithmetic",
+    "Generalization or knowledge preservation",
+    "Measured decentralized communication/speed"
+  ],
+  "activities": {
+    "new_python_execution": 0,
+    "model_loads": 0,
+    "model_forwards": 0,
+    "arrays_decoded": 0,
+    "numerical_svd_or_pseudoinverse_runs": 0,
+    "solver_runs": 0,
+    "tests_or_qualifications": 0,
+    "cloud_dispatch": 0,
+    "h_runtime_calls": 0,
+    "git_commits": 0,
+    "git_ref_updates": 0
+  },
+  "metadata_activity": "Text construction and UTF-8/SHA256 metadata only; Git immutable blob/tree publication and readback.",
+  "independent_peer_status": "Full independent final review accepted core mathematics; zero-target summary amendment applied and root checked",
+  "authority": "Root owns subsequent review, scientific admission, commits and refs.",
+  "source_stage_independent_peer_status": "A short mathematical peer was requested; no unreceived review is counted as complete.",
+  "root_revision_scope": "Two summary sentences qualify zero-target factor uniqueness; formulas and proofs unchanged"
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "attention_qk.independent_final_peer.v1",
+  "reviewer": "interval_verify",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "0fdfb422a3407c6ddf526588d8866d39dfc80511",
+  "source_files": [
+    {
+      "path": "ATTENTION_QK_FIXED_X_REALIZATION_V1_ZH.md",
+      "blob": "109cfdb2638b3eb1fe53d10aa4ae2ea14cf90c39",
+      "bytes": 19756,
+      "sha256": "8ab337a74e7efeaf430e40f5fa88dcd25488076a0ba5872518d2be0fecdbd3b4"
+    },
+    {
+      "path": "SOURCE_BINDINGS_V1.json",
+      "blob": "dd90bca51d48e327aa44676ca5d756e648103cd2",
+      "bytes": 1835,
+      "sha256": "a87c43a87aa515be560c7bf984dbb3f76a0a302e02559ac5ddec2bc996a3e3ce"
+    },
+    {
+      "path": "THEORY_STATUS_V1.json",
+      "blob": "07a58a9d7c16cf93867a69a6358104f06ae3aa53",
+      "bytes": 2613,
+      "sha256": "e029868637707514f223a201967ca4f62f4f552f27d37f5c8c5bf3dcfc95591e"
+    }
+  ],
+  "reading_scope": {
+    "main": "Complete sections 0 through 11, all equations and examples; 354 newline characters, 355 split lines including trailing empty line",
+    "metadata": "Both SOURCE_BINDINGS_V1.json and THEORY_STATUS_V1.json read in full",
+    "prior_fbsde": "Author's source declaration read; older d2490d source not independently reacquired for this review",
+    "external_transformer_implementation": false
+  },
+  "report": {
+    "path": "ATTENTION_QK_INDEPENDENT_FINAL_PEER_V1_ZH.md",
+    "bytes": 12030,
+    "sha256": "4fbf20fa2550bd153b76beff85c66a3a73d2e3557b3a788cd117679d7d40b2a7"
+  },
+  "verdict": "Core results accepted under stated exact-real single-head fixed-X/full-positive-P contract; one nonblocking zero-case wording amendment",
+  "accepted": [
+    "Gauge-free equation X M (JX)^T = alpha C",
+    "Both distinct range conditions and rank(C) cap",
+    "Canonical product minimum rank and attainable logits minimum rank",
+    "All kernel-product solutions with separate rank gate",
+    "q=0 and q!=0 gauge characterization",
+    "All balanced minimum-cost Stiefel factors and rank-deficient GL caveats",
+    "Unique minimum nuclear-norm canonical product without assuming strict convexity of nuclear norm",
+    "Shared-sample counterexample and full-stacked-row-rank sufficient subdomain",
+    "Absolute factor cost distinct from parent-checkpoint edit cost"
+  ],
+  "amendment": {
+    "id": "C0_SUMMARY_SCOPE",
+    "severity": "Nonblocking wording; body already correct",
+    "locations": [
+      "Section 5 summary",
+      "Section 11 summary"
+    ],
+    "replacement": "When C is nonzero, minimum-cost factors form the stated Stiefel family and remain nonunique. When C is zero, minimum absolute cost is zero and is attained only by both factors zero. Unrestricted feasible factors need not be unique."
+  },
+  "executions": {
+    "module_imports": 0,
+    "array_decodes": 0,
+    "numerical_svd": 0,
+    "numerical_pseudoinverse": 0,
+    "solver_runs": 0,
+    "model_runs": 0,
+    "qualifications": 0,
+    "cloud_runs": 0,
+    "hia_calls": 0
+  },
+  "preserved": {
+    "original_three_files": true,
+    "frozen_science": true,
+    "commits_and_refs_untouched": true
+  },
+  "storage": {
+    "mode": "Unreferenced Git tree only",
+    "basis": "Existing Git project; root controls commit/ref and subsequent publication",
+    "library_duplicate": false
+  }
+}
