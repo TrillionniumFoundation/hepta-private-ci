@@ -705,6 +705,30 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         self.assertIn("Bazel test log tail for //fake:timed-out", result.stdout)
         self.assertIn("timeout diagnostic from the test", result.stdout)
 
+    def test_failure_receipt_retains_only_log_availability_and_exit_status(self):
+        self.env["BAZEL_PROBE_FAIL"] = "1"
+        receipt = self.root / "failure-status.tsv"
+        self.env["BAZEL_FAILED_TEST_STATUS_RECEIPT"] = str(receipt)
+        for present in (True, False):
+            with self.subTest(present=present):
+                log = self.testlogs / "fake" / "target" / "test.log"
+                if not present:
+                    log.unlink()
+                result, _ = self.run_wrapper(
+                    "--print-failed-test-logs", "--", "test", "--", "//fake:target"
+                )
+                self.assertEqual(result.returncode, 37)
+                status = "available" if present else "missing"
+                self.assertEqual(
+                    receipt.read_text(encoding="utf-8"),
+                    f"target\tlog_status\n//fake:target\t{status}\n",
+                )
+        self.env["BAZEL_FAILED_TEST_STATUS_RECEIPT"] = str(self.root)
+        result, _ = self.run_wrapper(
+            "--print-failed-test-logs", "--", "test", "--", "//fake:target"
+        )
+        self.assertEqual(result.returncode, 37)
+
     def test_failure_preserves_status_linker_diagnostics_and_test_log_configuration(
         self,
     ) -> None:

@@ -1,5 +1,6 @@
 """Exercise formatter scope using real Git state and observable tool commands."""
 
+import hashlib
 import importlib.util
 import os
 from pathlib import Path
@@ -91,6 +92,87 @@ class FormatterScopeTests(unittest.TestCase):
         self.assertEqual(
             groups[0].commands[0].args[-2:], (".github", "./scripts/first.py")
         )
+
+    def test_build_json_receipts_are_validated_without_changing_bazel_selection(self):
+        receipt = self.write("research/build/BUILD.json", '{"result": "ok"}\n')
+        files = ["pkg/BUILD.bazel", "pkg/BUILD.template", "pkg/example.bzl"]
+        for filename in files:
+            self.write(filename, "# fixture\n")
+        original = receipt.read_bytes()
+        for check in (True, False):
+            with self.subTest(check=check):
+                group = FMT.buildifier_formatter_group(check=check)
+                self.assertEqual(group.commands[0].args[-3:], tuple(sorted(files)))
+                (scoped,) = FMT.scoped_formatter_groups(
+                    [*files, "research/build/BUILD.json"], check=check
+                )
+                self.assertEqual(scoped.commands[0].args[-3:], tuple(sorted(files)))
+                (json_only,) = FMT.scoped_formatter_groups(
+                    ["research/build/BUILD.json"], check=check
+                )
+                self.assertEqual(json_only.commands, ())
+                self.assertEqual(receipt.read_bytes(), original)
+
+    def test_frozen_stdout_receipts_preserve_bytes_and_bazel_coverage(self):
+        paths = list(FMT.FROZEN_BUILD_STDOUT_RECEIPTS)
+        self.assertEqual(len(paths), 2)
+        receipt_content = "historical stdout\n"
+        digest = hashlib.sha256(receipt_content.encode()).hexdigest()
+        receipts = [self.write(path, receipt_content) for path in paths]
+        build_files = [
+            "pkg/BUILD",
+            "pkg/BUILD.bazel",
+            "pkg/BUILD.template",
+            "pkg/BUILD.stdout.log",
+            "pkg/WORKSPACE",
+            "pkg/WORKSPACE.bazel",
+            "pkg/example.bzl",
+        ]
+        for path in build_files:
+            self.write(path, "# fixture\n")
+        with patch.object(
+            FMT, "FROZEN_BUILD_STDOUT_RECEIPTS", dict.fromkeys(paths, digest)
+        ):
+            for check in (True, False):
+                with self.subTest(check=check):
+                    group = FMT.buildifier_formatter_group(check=check)
+                    self.assertEqual(
+                        group.commands[0].args[-len(build_files) :],
+                        tuple(sorted(build_files)),
+                    )
+                    (scoped,) = FMT.scoped_formatter_groups(
+                        [*paths, *build_files], check=check
+                    )
+                    self.assertEqual(
+                        scoped.commands[0].args[-len(build_files) :],
+                        tuple(sorted(build_files)),
+                    )
+                    (receipt_only,) = FMT.scoped_formatter_groups(paths, check=check)
+                    self.assertEqual(receipt_only.commands, ())
+                    self.assertTrue(
+                        all(
+                            receipt.read_bytes() == receipt_content.encode()
+                            for receipt in receipts
+                        )
+                    )
+            receipts[0].write_text("changed historical stdout\n")
+            for check in (True, False):
+                with self.assertRaises(ValueError):
+                    FMT.buildifier_formatter_group(check=check)
+                with self.assertRaises(ValueError):
+                    FMT.scoped_formatter_groups(paths, check=check)
+
+    def test_invalid_build_json_receipt_fails_closed(self):
+        path = "research/BUILD.json"
+        for content in ("{broken", "[]", '{"number": NaN}'):
+            with self.subTest(content=content):
+                receipt = self.write(path, content)
+                before = receipt.read_bytes()
+                with self.assertRaises(ValueError):
+                    FMT.buildifier_formatter_group(check=True)
+                with self.assertRaises(ValueError):
+                    FMT.scoped_formatter_groups([path], check=False)
+                self.assertEqual(receipt.read_bytes(), before)
 
     def test_workflow_only_edit_does_not_start_python_tools(self):
         self.assertEqual(
