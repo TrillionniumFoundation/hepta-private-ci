@@ -1,0 +1,33 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_phrase_projection
+fn coeff(choice:i64,r:i64,c:i64,m:i64,n:i64) -> (i64) effects(trap) entry(start)
+block start(choice:i64,r:i64,c:i64,m:i64,n:i64)
+  zero:i64 = const() {"value":0}
+  one:i64 = const() {"value":1}
+  count:i64 = const() {"value":12}
+  scale:i64 = const() {"value":840}
+  sum:i64 = const() {"value":79}
+  squares:i64 = const() {"value":541}
+  det:i64 = const() {"value":251}
+  other:i64 = int.add.checked(r,count)
+  pos:bool = compare.eq(r,c)
+  neg:bool = compare.eq(other,c)
+  diag:bool = bool.or(pos,neg)
+  d:i64 = select(diag,count,zero)
+  common:i64 = int.sub.checked(d,one)
+  e:i64 = select(diag,det,zero)
+  t:i64 = int.sub.checked(e,squares)
+  mn:i64 = int.add.checked(m,n)
+  a:i64 = int.mul.checked(sum,mn)
+  u:i64 = int.add.checked(t,a)
+  prod:i64 = int.mul.checked(m,n)
+  b:i64 = int.mul.checked(count,prod)
+  span:i64 = int.sub.checked(u,b)
+  single:bool = compare.eq(choice,zero)
+  z:i64 = select(single,common,span)
+  k:i64 = int.div.checked(scale,m)
+  val:i64 = int.mul.checked(k,z)
+  opp:i64 = int.sub.checked(zero,val)
+  positive:bool = compare.lt(c,count)
+  out:i64 = select(positive,val,opp)
+  ret(out)
+end
