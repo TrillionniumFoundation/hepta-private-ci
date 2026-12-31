@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf8ef">
+<title>纸上计划 · 五天备料</title>
+<style>
+:root{color-scheme:light;--ink:#143d39;--teal:#096351;--warm:#d9542e;--sub:#516961;--line:#d1ddd2}
+*{box-sizing:border-box}
+body{margin:0;background:#eeefe6;color:var(--ink);font-family:system-ui,"Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:465px;min-height:100svh;padding:max(17px,env(safe-area-inset-top)) 18px max(17px,env(safe-area-inset-bottom));background:#faf8ef;display:grid;gap:14px;align-content:start}
+header,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:17px;font-weight:760;letter-spacing:.065em}
+.brand{display:flex;align-items:center;gap:8px}
+.logo{width:31px;height:31px}
+.pill{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.02em;color:var(--teal);border:1px solid #c5d8c9;border-radius:50px;padding:5px 10px}
+.pill:before{content:"";height:7px;width:7px;background:#2f8c60;border-radius:100%}
+h1{font-size:clamp(21px,6.35vw,27px);font-weight:780;margin:0 0 3px;line-height:1.35;letter-spacing:-.04em}
+p{margin:0;font-size:13px;line-height:1.5;color:var(--sub)}
+button{font:inherit;color:inherit;border-radius:12px;border:1px solid var(--line);background:none;min-height:46px;cursor:pointer;font-size:15px;font-weight:680;touch-action:manipulation}
+button:focus-visible{outline:3px solid #db532d;outline-offset:2px}
+button:disabled{cursor:default;color:#78867b}
+button:not(:disabled):active{transform:scale(.98)}
+.rules{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:15px;background:#eaf0e7}
+.rules button{flex:1;border:0;font-size:14px;min-height:44px;color:var(--sub)}
+.rules button[aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 4px #34594917}
+.pad{display:grid;place-items:center;position:relative;overflow:hidden;height:clamp(171px,30svh,286px);border:1px solid #c4d9cb;border-radius:18px;background-color:#fffefa;background-image:radial-gradient(#cddacf 1.1px, transparent 1.2px);background-size:15px 15px;background-position:center}
+#ink{display:block;height:100%;width:auto;aspect-ratio:15/16;outline:2px dashed #87afa07a;outline-offset:-2px;touch-action:none;user-select:none;position:absolute;inset:0;margin:auto;-webkit-user-select:none}
+#hint{pointer-events:none;font-weight:600;color:#556e64;font-size:15px;background:#fffefaeb;padding:8px}
+#hint:empty{display:none}
+.top{align-items:flex-start}
+#clear{flex:0 0 28%;color:var(--teal)}
+#clear:disabled{color:#778a81}
+#action{flex:1;background:var(--teal);color:white;border-color:transparent}
+#action:disabled{background:#dce5dc;color:#4c665a}
+#action[data-mode=undo]{background:#f9e5da;color:#973f24}
+#card{background:#133f38;color:#edf6ec;border-radius:18px;padding:15px 17px;min-height:128px}
+#badge{padding:3px 7px;border-radius:6px;background:#ffffff18;font-size:11px;color:#d0e9da}
+#sum{font-size:30px;line-height:1.12;font-weight:750;letter-spacing:-.02em}
+#unit{font-size:13px;font-weight:550;color:#d0e9da;padding-left:5px}
+#note{font-size:12px;color:#badacb;max-width:145px;line-height:1.5}
+#chart{display:flex;gap:9px;align-items:end;min-height:58px;margin-top:5px}
+.day{flex:1;text-align:center;font-size:12px}
+.day i{display:block;border-radius:4px;background:#95ceaa;margin:3px auto 3px;max-width:44px;height:var(--h)}
+.day:last-child i{background:#ffb482}
+.day small{color:#c1e2d2;font-size:10px}
+#notice{font-size:12px;text-align:center;line-height:1.45}
+@media(max-height:680px){
+ main{padding:11px 14px;gap:9px}
+ .logo{width:25px;height:25px}
+ .pad{height:clamp(140px,27svh,180px)}
+ #card{padding:10px 14px;min-height:99px}
+ #sum{font-size:26px}
+ #chart{min-height:48px}
+}
+@media(min-width:490px){main{margin:18px auto;min-height:0;border-radius:24px;padding:24px;box-shadow:0 12px 40px #193f3812}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 10L28 3 33 26 8 33Z" fill="#e17242"/><path d="M6 5H24L32 13V31H6Z" fill="#146752"/><path d="M24 5V13H32" fill="#d0ebc1"/><path d="M12 17H25M12 22H21" stroke="#fff9d7" stroke-width="2" stroke-linecap="round"/></svg>纸上计划</div><span class="pill" id="badgeTop">离线试算</span></header>
+<section><h1>五天要备多少张纸？</h1><p>在虚线框里写下第一天的用量，只写一位数字。</p></section>
+<div class="rules" role="group" aria-label="每日用量变化">
+<button type="button" id="plus" aria-pressed="true">每天多 2 张</button><button type="button" id="times" aria-pressed="false">每天翻倍</button>
+</div>
+<section class="pad"><canvas id="ink" width="240" height="256" aria-label="手写一个 0 到 9 的数字"></canvas><span id="hint">准备字模…</span></section>
+<div class="row"><button id="clear" disabled>重写</button><button id="action" disabled>识别并试算</button></div>
+<section id="card" aria-live="polite" aria-label="五天用量">
+<div class="row"><div><span id="sum">—</span><span id="unit">张</span></div><span id="badge">还没试算</span></div>
+<div id="chart"></div>
+</section>
+<p id="notice" role="status">笔迹只在本页处理，刷新即清空。</p>
+</main>
+<script>
+'use strict'
+const fields={"pen":{"pin":"f201e392678d865cbb4a3fadd215cbf8930bb3206f778c98c7375736a92193a2","data":"SkMwMUhQMBAPCAcCEAMIBvQB+gB8ASYCFgBYAH4AEP8AAPAA+AImAvgC+AL4AvgC+AL4AvgC+AIYAcwBgAJ9AEABqALWARICtACQAXgA+AJ8AfQBAgM0AwgCAg0ePFFcYVhFJxIHAgseDSg8UV1gWEUnEgYDFSgFBAQpMjsEAz1GTwMEFB0GBSgxZBNZAgAJAwoCCx48UVxdVAljDAMLHjxRXFMaCBNZYgwBHkZbXVQRCWNkGkwDDQEeUFs2VWBhWEUnEgcQAgsePFFSSS1LYGFYRScSCAoAUCJBVldOOx0IBAYyBmBkSU8GPAZgZEZPBhQGYGRJTwYKBmBkUkUDDFoUDixKVWBhWEUdCA1aFA4hP1RfYVhFHRIHC1AUBBhAVVZOMRMIAxBQMyEPBgcSJ0VYYWBVQS0QEFE8HgsCBxInRVhhYFVAIgUPRioOBQcSJ0VYYWBVQCIPBAYAWidkGVUDAFonBwIAWh1kD1UFAShaLB0CEy0NDBUoRlFSSS0QBxInRVhhVi0VLQMCFSg8UVxTLA8GBxInRVhhYFUtBA5VNhgNAgsePFFcVUQxExFdVTcZDgMCCx48UVxfWEUnEg1fQSMOAwILHjxRXF87DF5AIg0MFShGUVxeEwrXA0jh+vYo/Ejh+kjh+kjh+qRw/Ujh+qRwHaRw/fYoHJqZ+fYo/Ejh+vYo/Ejh+lyPAkjh+gAAAFyPAgAAAEjh+lK4/qRw/W8SA/Yo/Ejh+qRw/VyPAoXrEQAAAEjh+qRw/aRw/Y/C9QAAAOF6FKRw/VyPAkjh+uF69EoMAlyPAkoMArgeBVyPAlpk+0oMAuxR+JHt/AAAAAAAAPYo/Fpk+wAAALByCCUGAQAAAAAAALbz/QAAAAAAAG8SAwrXAwAAAP7U+Lbz/QAAAAAAAK5HAQAAAG8SAwAAAAAAAJzEAAAAAAAAAAAAAAAAAAAAAAAAAPYo/AAAAAAAAMP1CAAAAAAAAAAAAAAAANv5/g=="},"sequence":{"pin":"81438ef00a36a91f1c56d6566580e25e741b8b3e1302afc4b02a896f2f096cdf","data":"gQAAAGAgCEAQFAYDEIQDwQDDkCgogCAWhgcUReNQAcN4IDhwHJEECRBkomhBklQWN1CUC0MIy5JpOIFhNo4tNE3nkQbH+UDw8DyhCCIgaCTJRBSVJquQpBPFF9OUqkiDolaWc1RV69IPy3phKHJdsQxLMGymKUqW1TZf0bQbRy/blutYhuN2ntl0Xe8THc/7geDzfcEQhEBwKIpRGBZHUxLFI8lO45gsaYokl6ZflWXzVC7TfKIYdp7RFM1QdKrqWppWV4dT1StLduuabXmPZbeuBbZt95VD1/3C0Pi+4RgmYXgsS2Ycl2f7lOUzzaXznK6JlabXtsvWdfvWXNt+4wh83/Ecj3F8rqtzntd3r9b1O0/d+57vmZzn976x933/F3rf/wPB//9nFmShqMB4qMChMgpA4MAxCpCABBU/ASjQAh7S8BOABdygFEpxTgAwgBBww3tgDOcEgAbgBDzCsjgotCYAcAC2ALYgfZA+dhe0JgDwAEgDHAeqCruLxslIJgAAAgAPAEaA4wAiAukDlsVIJgBABABEAKgCmBKwYMCCgb/E3ksAABIAZAIAMwD9AnghECIBxYe7Kuy9BABgAgCrAEgeAMkD2FrAnwZqYvicRBstAQBAAQC+AEBHAO0SAMkDaJcA7RIS7IEBKbTREgAAKgCANACQKQBhF6DvCeBPAxzjIK4xVPgIc1gJAAAsAIBzAIDAAJjkALzNgLqRAEZT0AgnGC4P++4Ec1gJAABcAAD6AQDrBoBLEUDcIGBKMVDaO1DaO5jgMQTqIo6hlAAAAAwAAIoAAPQDAMEUAARTAOIGAfyjgnecBbj5CZT2DkgLE46hlAAAABkAAFgCAPAjAFCLAaD4DIB5VgBv1YFzQAhfLB8wwWPgDhBhzXoSAACABgAARQEAoCgAYKYDAD1AAFaDAyAmKDBqfYFR6wv3DFFAkddB1jUJ1qwnAQAA2AAAwFcAANoWAOBIBACtnQAoERLAm7EBK+AhSB88Qo8uII7ijUEblBBeCJkEAAAABwAA6AUAADMDAOw/AQD6XwCQ/hYASoQEJLS9AAVZGpj4IAPh6lHsy0AHnNSO4IWQSQAAAOgAAACWAQDAyAEAHHMBgPHnAMD4cwCYoS9AjF8Q6IjGBDqiMUE1/UH8eV+MtcIFgj73SQIAAAAPAABgNgAA4H4AABrWAABVFgHg7SEBwIL4APqdsgCnJ23gak45IF8MGlKQTwr1sZFjKl8VgT73SQIAAAAfAACA6AAAwGMEACBdDwBweykAyOBZABx/oACqvvAAS54zgVJhUsHO/0KhgSoNMcGyxOjpcn6MhKdHAgAAAEAAAADgAwAAwCYAAPAYAQBAJQYAoKcbAMC3ZgA4/kABQPtXA+DBsAfAg2EPkKbqGkAAaSmgEjM4wHxwQ4yEp0cA"}}
+// Compact signed optical field, interpreted directly in the browser.
+const Q=2**24, clip=x=>Math.max(0,Math.min(1,x))
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i))
+const round=x=>Math.abs(x%1)===.5 ? 2*Math.round(x/2):Math.round(x)
+function need(v){if(!v)throw new Error('invalid field')}
+function shape(u){
+  need(u.length===745&&String.fromCharCode(...u.slice(0,4))==='JC01')
+  const [h,w,scale,rows,cols,n,hi,lo,steps,pixels,minH,minW]=u.slice(4,16)
+  const view=new DataView(u.buffer,u.byteOffset,u.byteLength)
+  const t=seq(37,i=>view.getInt16(16+2*i,true)/1000)
+  const [half,pad,edge,cut,gap]=t
+  const lines=[]
+  let cursor=90
+  for(let digit=0;digit<10;digit++){
+    const count=u[cursor++]
+    for(let k=0;k<count;k++){
+      const groups=[[]],m=u[cursor++]
+      for(let i=0;i<m;i++){
+        const v=u[cursor++]
+        if(v===100)groups.push([])
+        else groups.at(-1).push([Math.floor(v/10),v%10])
+      }
+      lines.push({digit,groups})
+    }
+  }
+  need(cursor===475&&lines.length===33)
+  const bias=seq(90,i=>{
+    const j=cursor+i*3
+    return (u[j]|u[j+1]<<8|u[j+2]<<16)<<8>>8
+  })
+  return {h,w,scale,rows,cols,n,hi,lo,steps,pixels,minH,minW,half,pad,edge,cut,gap,
+    spread:t.slice(5,7),slant:t.slice(7,10),aspect:t.slice(10,20),tests:t.slice(20),lines,bias}
+}
+function crop(a,c){
+  let y0=a.length,x0=a[0].length,y1=-1,x1=-1,count=0
+  for(let y=0;y<a.length;y++)for(let x=0;x<a[0].length;x++)if(a[y][x]>c.edge){
+    count++;y0=Math.min(y0,y);y1=Math.max(y1,y);x0=Math.min(x0,x);x1=Math.max(x1,x)
+  }
+  return count<4?null:a.slice(y0,y1+1).map(r=>r.slice(x0,x1+1))
+}
+function plane(image,c){
+  need(image.length===c.rows*c.cols&&image.every(k=>Number.isInteger(k)&&k>=0&&k<=6))
+  const low=Math.min(...image),span=Math.max(...image)-low
+  if(span<2)return null
+  const rim=[]
+  let a=seq(c.rows,y=>seq(c.cols,x=>{
+    const v=(image[y*c.cols+x]-low)/span
+    if(!x||!y||x===c.cols-1||y===c.rows-1)rim.push(v)
+    return v
+  }))
+  rim.sort((u,v)=>u-v)
+  if((rim[rim.length/2-1]+rim[rim.length/2])/2>c.half)a=a.map(r=>r.map(v=>1-v))
+  return crop(a,c)
+}
+function resize(a,h,w){
+  function resample(r,m){
+    const step=r.length/m,s=Math.max(1,step)
+    return seq(m,i=>{
+      const p=(i+.5)*step
+      let sum=0,total=0
+      for(let j=Math.max(0,Math.floor(p-s));j<Math.min(r.length,Math.ceil(p+s));j++){
+        const k=Math.max(0,1-Math.abs((j+.5-p)/s))
+        sum+=k*Math.fround(r[j]);total+=k
+      }
+      return Math.fround(sum/total)
+    })
+  }
+  const b=a.map(r=>resample(r,w))
+  const cols=seq(w,j=>resample(b.map(r=>r[j]),h))
+  return seq(h,i=>cols.map(col=>col[i]))
+}
+function raster(c,line,width,tilt){
+  const {digit,groups}=line
+  const segments=[]
+  for(const g of groups){
+    const v=g.map(([x,y])=>[x*c.aspect[digit]/9+tilt*(y/9-c.half),y/9])
+    for(let i=1;i<v.length;i++){
+      const [x,y]=v[i-1],dx=v[i][0]-x,dy=v[i][1]-y
+      segments.push([x,y,dx,dy,dx*dx+dy*dy])
+    }
+  }
+  const a=seq(c.h,i=>seq(c.w,j=>{
+    const x=(j+c.half)/c.scale-c.pad,y=(i+c.half)/c.scale-c.pad
+    let d=Infinity
+    for(let k=0;k<segments.length;k++){
+      const q=segments[k],u=x-q[0],v=y-q[1]
+      const t=clip((u*q[2]+v*q[3])/q[4])
+      d=Math.min(d,(u-t*q[2])**2+(v-t*q[3])**2)
+    }
+    return clip(c.half+(width-Math.sqrt(d))*c.scale)
+  }))
+  return resize(crop(a,c),c.rows,c.cols)
+}
+function paired(m,c){
+  const w=Math.max(c.lo,Math.min(c.hi,round(c.hi*m[0].length/m.length)))
+  const z=resize(m,c.n,w),off=(c.n-w)>>1
+  const a=seq(8,i=>seq(8,j=>round((z[i][j-off]||0)*c.steps)/c.steps))
+  return a.map((r,i)=>r.concat(a.map(t=>t[i]))).flat()
+}
+function unit(x){
+  let norm=0
+  for(const t of x)norm+=t*t
+  norm=Math.max(Math.sqrt(norm),1e-9)
+  return Int32Array.from(x,t=>round(Math.fround(t/norm)*Q))
+}
+function modes(){
+  const a=Math.PI/6,h=2*Math.PI*a/Math.log1p(8/(Math.cos(a)*.01))
+  const n=Math.ceil(Math.log(16*h/(.01*Math.PI*-Math.expm1(-h)))/h)-1
+  const k=new Float64Array(8)
+  let total=0
+  for(let i=-n;i<=n;i++){
+    const e=Math.exp(-Math.abs(i*h)),w=2*h/Math.PI*e/(1+e*e)
+    const gain=-Math.expm1(-2*Math.exp(2*i*h))
+    total+=w
+    for(let j=0,v=w*gain;j<8;j++,v*=1-gain)k[j]+=v
+  }
+  return k.map(v=>v/total)
+}
+const lag=modes(),decay=Math.exp(-1.5)
+function recurrent(x){
+  const a=new Float64Array(384)
+  for(let j=0;j<16;j++){
+    for(const sign of [1,-1]){
+      let b=.375,ready=1
+      for(let i=0;i<8;i++){
+        const y=.825-.6*sign*x[16*i+j],r=Math.exp(-y),d=-Math.expm1(-y)
+        const call=d*d*(469/2474*(2+r)+2944/11133*(3+2*r+r*r))+640/3711*(y*r**4-d)
+        const put=(1+3*y)*Math.exp(-3*y),hit=(.625+.5*y)*r*r,rate=.5+hit,eq=.5/rate
+        const steady=(3*clip(call)+9*put+4*eq*hit)/16,z=2*Math.abs(rate-.75)
+        const g=.375*hit*Math.exp(-2*Math.min(.75,rate))*(z?-Math.expm1(-z)/z:1)
+        b+=(1-decay)*(steady-b)+g*(ready-eq)
+        ready+=-Math.expm1(-2*rate)*(eq-ready)
+        const p=48*i+j
+        a[p]+=4*sign*(b-.375);a[p+16]+=2*sign*(.75-ready)
+      }
+    }
+    for(let i=7;i>=0;i--){
+      const p=48*i+j
+      for(let t=0;t<=i;t++)a[p+32]+=.75*lag[t]*a[p-48*t]
+      if(i)a[p]-=decay*a[p-48]
+    }
+  }
+  return unit(a)
+}
+function holes(m,limit,c){
+  const h=m.length,w=m[0].length,v=m.flat().map(x=>x>limit)
+  const out=[]
+  for(let k=0;k<v.length;k++)if(!v[k]){
+    const todo=[k]
+    v[k]=true
+    let sum=0,n=0,interior=true
+    while(todo.length){
+      const t=todo.pop(),x=t%w,y=Math.floor(t/w)
+      if(!x||!y||x===w-1||y===h-1)interior=false
+      sum+=y+.5;n++
+      for(const j of [x?t-1:-1,x<w-1?t+1:-1,t-w,t+w]){
+        if(j>=0&&j<v.length&&!v[j]){v[j]=true;todo.push(j)}
+      }
+    }
+    if(interior&&n>=c.pixels)out.push([n/(h*w),sum/n/h])
+  }
+  return out
+}
+function attributes(m,c){
+  const h=m.length,w=m[0].length
+  const [lo,mid,hi,large,top,base,up,down,start,end,asym,lower,edge,side,stop,bar,tail]=c.tests
+  const a=Array(9).fill(0)
+  for(const cut of [lo,mid,hi]){
+    const g=holes(m,cut,c)
+    if(g.length>1)a[0]++
+    else if(!g.length)a[4]++
+    else{
+      const [[area,loc]]=g
+      if(area>=large&&top<loc&&loc<base)a[1]++
+      else if(loc<up)a[2]++
+      else if(loc>down)a[3]++
+    }
+  }
+  if(h>=c.minH&&w>=c.minW){
+    const avg=r=>r.reduce((s,t)=>s+t,0)/r.length
+    const delta=b=>avg(b.map(r=>avg(r.slice(0,w>>1))-avg(r.slice((w+1)>>1))))
+    const tilt=delta(m.slice(round(h*start),round(h*end))),low=m.slice(round(h*lower))
+    a[5]=3*(tilt>asym);a[6]=3*(tilt<-asym);a[7]=3*(-delta(low)>edge)
+    a[8]=3*(Math.max(...m.slice(round(h*side),round(h*stop)).map(avg))>bar&&avg(low.map(avg))<tail)
+  }
+  return a
+}
+function openReader(bytes){
+  const c=shape(bytes),bank=[]
+  for(const line of c.lines)for(const width of c.spread)for(const tilt of c.slant){
+    const x=paired(raster(c,line,width,tilt),c)
+    bank.push({id:line.digit,full:recurrent(x),raw:unit(x)})
+  }
+  function read(input,arm='full'){
+    const m=plane(input,c)
+    if(!m)return {digit:-1,score:0,margin:0}
+    const x=paired(m,c),v=arm==='plain'?unit(x):recurrent(x)
+    const attr=attributes(m,c),scores=Array(10).fill(-Infinity)
+    for(const item of bank){
+      const w=arm==='plain'?item.raw:item.full
+      let sum=0
+      for(let i=0;i<v.length;i++)sum+=v[i]*w[i]
+      const k=arm==='rotate'?(item.id+1)%10:item.id
+      scores[k]=Math.max(scores[k],sum/(Q*Q))
+    }
+    for(let j=0;j<10;j++)if(arm!=='alone'){
+      for(let i=0;i<9;i++)scores[j]+=attr[i]*c.bias[i*10+j]/(3*Q)
+    }
+    const rank=seq(10,i=>i).sort((i,j)=>scores[j]-scores[i])
+    const score=scores[rank[0]],margin=score-scores[rank[1]]
+    return {digit:score>=c.cut&&margin>=c.gap?rank[0]:-1,score,margin}
+  }
+  return {read,bank,c}
+}
+function forecast(bytes,x,gp){
+  need(Number.isInteger(x)&&x>=0&&x<10&&bytes.length===1062)
+  function get(pos,width){
+    let value=0
+    for(let j=0;j<width;j++)value+=((bytes[(pos+j)>>3]>>((pos+j)%8))&1)<<j
+    return value
+  }
+  const days=seq(5,i=>gp?x*2**get(37*i+25,6):x*get(37*i,1)+2*get(37*i+1,6))
+  const base=37*4
+  const total=gp?x*(2**(get(base+31,6)+1)-1):x*get(base+7,7)+2*get(base+14,11)
+  need(days.reduce((s,k)=>s+k,0)===total)
+  return {days,total}
+}
+
+const el=id=>document.getElementById(id)
+const pad=el('ink'),ctx=pad.getContext('2d',{willReadFrequently:true})
+const action=el('action'),erase=el('clear'),plus=el('plus'),times=el('times')
+const hint=el('hint'),note=el('notice'),sum=el('sum'),badge=el('badge')
+let reader,series,mode='load',gp=false,pointer=null,point=null,bounds=null
+function chart(values){
+  const base=el('chart')
+  base.replaceChildren()
+  for(let j=0;j<5;j++){
+    const item=document.createElement('div'),ink=document.createElement('i'),tick=document.createElement('small')
+    item.className='day'
+    item.append(values?String(values[j]):'·')
+    const height=values?4+22*values[j]/Math.max(1,...values):3
+    ink.style.setProperty('--h',height+'px')
+    tick.textContent='第'+(j+1)+'天'
+    item.append(ink,tick)
+    base.append(item)
+  }
+}
+function state(next,message){
+  mode=next
+  action.dataset.mode=mode
+  plus.disabled=times.disabled=mode==='undo'||mode==='load'
+  plus.setAttribute('aria-pressed',String(!gp));times.setAttribute('aria-pressed',String(gp))
+  erase.disabled=!bounds||mode==='undo'
+  action.textContent=mode==='undo'?'撤回本次':mode==='review'?'核对无误，记在本页':'识别并试算'
+  action.disabled=!['ink','review','undo'].includes(mode)||pointer!==null
+  if(mode!=='review'&&mode!=='undo'){
+    sum.textContent='—'
+    chart(null)
+    badge.textContent=mode==='retry'?'请重写':'还没试算'
+  }
+  note.textContent=message
+}
+function wipe(){
+  pointer=point=bounds=null
+  ctx.clearRect(0,0,pad.width,pad.height)
+}
+function reset(message){
+  wipe()
+  hint.textContent='手写 0 – 9'
+  state('empty',message||'笔迹只在本页处理，刷新即清空。')
+}
+function coordinates(ev){
+  const r=pad.getBoundingClientRect()
+  return [(ev.clientX-r.left)*pad.width/r.width,(ev.clientY-r.top)*pad.height/r.height]
+}
+function extend(x,y){
+  if(!bounds)bounds=[x,y,x,y]
+  else bounds=[Math.min(bounds[0],x),Math.min(bounds[1],y),Math.max(bounds[2],x),Math.max(bounds[3],y)]
+}
+function draw(ev){
+  if(pointer!==ev.pointerId)return
+  const [x,y]=coordinates(ev)
+  if(x<0||y<0||x>pad.width||y>pad.height){
+    reset('笔迹超出书写框，请重新写。')
+    return
+  }
+  if(!point)point=[x,y]
+  ctx.strokeStyle='#13483d'
+  ctx.lineCap='round';ctx.lineWidth=26
+  ctx.beginPath();ctx.moveTo(...point);ctx.lineTo(x,y);ctx.stroke()
+  point=[x,y];extend(x,y)
+}
+pad.addEventListener('pointerdown',ev=>{
+  if(mode==='load'||mode==='undo')return
+  ev.preventDefault()
+  if(pointer!==null){reset('一次只用一支笔，请重新写。');return}
+  if(mode!=='ink')wipe()
+  pointer=ev.pointerId;pad.setPointerCapture(pointer)
+  hint.textContent=''
+  draw(ev)
+  if(pointer!==null)state('ink','可以分笔书写，写完点“识别并试算”。')
+})
+pad.addEventListener('pointermove',draw)
+pad.addEventListener('pointerup',ev=>{
+  if(pointer!==ev.pointerId)return
+  draw(ev)
+  if(pointer!==null){
+    point=pointer=null
+    state('ink','请先核对读数，识别可能出错。')
+  }
+})
+for(const kind of ['pointercancel','lostpointercapture']){
+  pad.addEventListener(kind,ev=>{if(pointer===ev.pointerId)reset('书写中断，已清空笔迹。')})
+}
+function sample(){
+  const rgba=ctx.getImageData(0,0,240,256).data
+  return seq(240,i=>{
+    const x=(i%15)*16,y=Math.floor(i/15)*16
+    let s=0
+    for(let v=y;v<y+16;v++)for(let u=x;u<x+16;u++)s+=rgba[(v*240+u)*4+3]
+    return Math.round(6*s/(255*256))
+  })
+}
+function change(value){
+  if(mode==='undo'||mode==='load'||gp===value)return
+  gp=value
+  state(bounds?'ink':'empty','规则已更换，请按当前规则试算。')
+}
+plus.onclick=()=>change(false)
+times.onclick=()=>change(true)
+erase.onclick=()=>reset('已清空，请重新写。')
+action.onclick=()=>{
+  if(mode==='undo'){reset('已撤回，读数、用量和笔迹都已清空。');return}
+  if(mode==='review'){
+    wipe();hint.textContent='已记在本页'
+    badge.textContent=badge.textContent.replace('候选','已记下')
+    state('undo','未写入文件，也未下单。刷新会清空。')
+    return
+  }
+  if(mode!=='ink'||!bounds||pointer!==null)return
+  const [x0,y0,x1,y1]=bounds
+  if(y1-y0<56||x1-x0>1.45*(y1-y0)){
+    state('retry','笔迹过短或过宽，请重写一位数字。');return
+  }
+  const hit=reader.read(sample())
+  if(hit.digit<0){state('retry','看不清这个数字，请重写。');return}
+  const f=forecast(series,hit.digit,gp)
+  sum.textContent=String(f.total);chart(f.days)
+  badge.textContent='候选 · 首日 '+hit.digit+' 张'
+  state('review','请核对首日数字，读错了可点“重写”。')
+}
+async function unpack(item){
+  const bytes=Uint8Array.from(atob(item.data),t=>t.charCodeAt(0))
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+  need([...digest].map(v=>v.toString(16).padStart(2,'0')).join('')===item.pin)
+  return bytes
+}
+async function begin(){
+  chart(null)
+  try{
+    const [pen,forecasting]=await Promise.all([unpack(fields.pen),unpack(fields.sequence)])
+    reader=openReader(pen)
+    series=forecasting
+    reset()
+  }catch{
+    hint.textContent='无法核对字模'
+    note.textContent='请使用支持本地摘要校验的浏览器，并确认文件完整。'
+  }
+}
+window.addEventListener('pagehide',()=>{if(reader)reset()})
+begin()
+
+// Match a physical press and release. A compatibility click must not perform the next step.
+function bindPress(button){
+  const task=button.onclick
+  button.onclick=null
+  let start=null
+  const matches=e=>start&&e.pointerId===start.id&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<13
+  button.addEventListener('pointerdown',e=>{
+    start=e.isPrimary&&!button.disabled&&e.button===0?
+      {id:e.pointerId,x:e.clientX,y:e.clientY,stage:mode}:null
+  })
+  button.addEventListener('pointermove',e=>{if(!matches(e))start=null})
+  button.addEventListener('pointercancel',()=>{start=null})
+  button.addEventListener('pointerleave',()=>{start=null})
+  button.addEventListener('pointerup',e=>{
+    const b=button.getBoundingClientRect()
+    const good=matches(e)&&start.stage===mode&&!button.disabled&&
+      e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom
+    start=null
+    if(good)task()
+  })
+  button.addEventListener('click',e=>{
+    if(!button.disabled&&e.detail===0&&!e.pointerType)task()
+  })
+}
+for(const button of [plus,times,erase,action])bindPress(button)
+document.documentElement.dataset.gate='press'
+
+</script>
+</body>
+</html>

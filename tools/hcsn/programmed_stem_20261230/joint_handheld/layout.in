@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf8ef">
+<title>纸上计划 · 五天备料</title>
+<style>
+:root{color-scheme:light;--ink:#143d39;--teal:#096351;--warm:#d9542e;--sub:#516961;--line:#d1ddd2}
+*{box-sizing:border-box}
+body{margin:0;background:#eeefe6;color:var(--ink);font-family:system-ui,"Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:465px;min-height:100svh;padding:max(17px,env(safe-area-inset-top)) 18px max(17px,env(safe-area-inset-bottom));background:#faf8ef;display:grid;gap:14px;align-content:start}
+header,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:17px;font-weight:760;letter-spacing:.065em}
+.brand{display:flex;align-items:center;gap:8px}
+.logo{width:31px;height:31px}
+.pill{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.02em;color:var(--teal);border:1px solid #c5d8c9;border-radius:50px;padding:5px 10px}
+.pill:before{content:"";height:7px;width:7px;background:#2f8c60;border-radius:100%}
+h1{font-size:clamp(21px,6.35vw,27px);font-weight:780;margin:0 0 3px;line-height:1.35;letter-spacing:-.04em}
+p{margin:0;font-size:13px;line-height:1.5;color:var(--sub)}
+button{font:inherit;color:inherit;border-radius:12px;border:1px solid var(--line);background:none;min-height:46px;cursor:pointer;font-size:15px;font-weight:680;touch-action:manipulation}
+button:focus-visible{outline:3px solid #db532d;outline-offset:2px}
+button:disabled{cursor:default;color:#78867b}
+button:not(:disabled):active{transform:scale(.98)}
+.rules{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:15px;background:#eaf0e7}
+.rules button{flex:1;border:0;font-size:14px;min-height:44px;color:var(--sub)}
+.rules button[aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 4px #34594917}
+.pad{display:grid;place-items:center;position:relative;overflow:hidden;height:clamp(171px,30svh,286px);border:1px solid #c4d9cb;border-radius:18px;background-color:#fffefa;background-image:radial-gradient(#cddacf 1.1px, transparent 1.2px);background-size:15px 15px;background-position:center}
+#ink{display:block;height:100%;width:auto;aspect-ratio:15/16;outline:2px dashed #87afa07a;outline-offset:-2px;touch-action:none;user-select:none;position:absolute;inset:0;margin:auto;-webkit-user-select:none}
+#hint{pointer-events:none;font-weight:600;color:#556e64;font-size:15px;background:#fffefaeb;padding:8px}
+#hint:empty{display:none}
+.top{align-items:flex-start}
+#clear{flex:0 0 28%;color:var(--teal)}
+#clear:disabled{color:#778a81}
+#action{flex:1;background:var(--teal);color:white;border-color:transparent}
+#action:disabled{background:#dce5dc;color:#4c665a}
+#action[data-mode=undo]{background:#f9e5da;color:#973f24}
+#card{background:#133f38;color:#edf6ec;border-radius:18px;padding:15px 17px;min-height:128px}
+#badge{padding:3px 7px;border-radius:6px;background:#ffffff18;font-size:11px;color:#d0e9da}
+#sum{font-size:30px;line-height:1.12;font-weight:750;letter-spacing:-.02em}
+#unit{font-size:13px;font-weight:550;color:#d0e9da;padding-left:5px}
+#note{font-size:12px;color:#badacb;max-width:145px;line-height:1.5}
+#chart{display:flex;gap:9px;align-items:end;min-height:58px;margin-top:5px}
+.day{flex:1;text-align:center;font-size:12px}
+.day i{display:block;border-radius:4px;background:#95ceaa;margin:3px auto 3px;max-width:44px;height:var(--h)}
+.day:last-child i{background:#ffb482}
+.day small{color:#c1e2d2;font-size:10px}
+#notice{font-size:12px;text-align:center;line-height:1.45}
+@media(max-height:680px){
+ main{padding:11px 14px;gap:9px}
+ .logo{width:25px;height:25px}
+ .pad{height:clamp(140px,27svh,180px)}
+ #card{padding:10px 14px;min-height:99px}
+ #sum{font-size:26px}
+ #chart{min-height:48px}
+}
+@media(min-width:490px){main{margin:18px auto;min-height:0;border-radius:24px;padding:24px;box-shadow:0 12px 40px #193f3812}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 10L28 3 33 26 8 33Z" fill="#e17242"/><path d="M6 5H24L32 13V31H6Z" fill="#146752"/><path d="M24 5V13H32" fill="#d0ebc1"/><path d="M12 17H25M12 22H21" stroke="#fff9d7" stroke-width="2" stroke-linecap="round"/></svg>纸上计划</div><span class="pill" id="badgeTop">离线试算</span></header>
+<section><h1>五天要备多少张纸？</h1><p>在虚线框里写下第一天的用量，只写一位数字。</p></section>
+<div class="rules" role="group" aria-label="每日用量变化">
+<button type="button" id="plus" aria-pressed="true">每天多 2 张</button><button type="button" id="times" aria-pressed="false">每天翻倍</button>
+</div>
+<section class="pad"><canvas id="ink" width="240" height="256" aria-label="手写一个 0 到 9 的数字"></canvas><span id="hint">准备字模…</span></section>
+<div class="row"><button id="clear" disabled>重写</button><button id="action" disabled>识别并试算</button></div>
+<section id="card" aria-live="polite" aria-label="五天用量">
+<div class="row"><div><span id="sum">—</span><span id="unit">张</span></div><span id="badge">还没试算</span></div>
+<div id="chart"></div>
+</section>
+<p id="notice" role="status">笔迹只在本页处理，刷新即清空。</p>
+</main>
+<script>
+'use strict'
+const fields=@DATA@
+@PROGRAM@
+</script>
+</body>
+</html>

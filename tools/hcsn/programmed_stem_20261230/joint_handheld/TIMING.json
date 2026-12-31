@@ -1,0 +1,35 @@
+{
+ "comment": "CADENCE.json retains the pilot's mislabeled 270 ms instead of 60 ms for final pen-up delay. Subtract the 210 ms reporting offset only there. These are requested waits, not elapsed time.",
+ "CADENCE.json": [
+  {
+   "reported_ms": 270,
+   "explicit_settle_ms": 60,
+   "trials": 12,
+   "retry_action": 12,
+   "retry_clear": 0
+  },
+  {
+   "reported_ms": 630,
+   "explicit_settle_ms": 420,
+   "trials": 12,
+   "retry_action": 11,
+   "retry_clear": 0
+  }
+ ],
+ "CADENCE_NEW.json": [
+  {
+   "reported_ms": 60,
+   "explicit_settle_ms": 60,
+   "trials": 12,
+   "retry_action": 0,
+   "retry_clear": 0
+  },
+  {
+   "reported_ms": 420,
+   "explicit_settle_ms": 420,
+   "trials": 12,
+   "retry_action": 0,
+   "retry_clear": 0
+  }
+ ]
+}
