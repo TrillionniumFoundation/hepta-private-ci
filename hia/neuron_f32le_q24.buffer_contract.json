@@ -1,0 +1,45 @@
+{
+  "schema": "codex.hia.neuron-f32le-q24-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_neuron_f32le_q24",
+  "source_bytes": 12952,
+  "source_sha256": "0fe05a8b88d11ba63f35274c3ef3c688a0f0c8e159379813a630c5d7c1214ad7",
+  "semantic_reference": {
+    "word_manifest": "hia/tests/fixtures/neuron_f32_q24_v1/manifest.json",
+    "outer_manifest": "hia/tests/fixtures/neuron_f32le_q24_v1/manifest.json",
+    "word_revision": "70fcd2631943096f75f7e0388c4d2092e4847205",
+    "outer_revision": "be4d6c1def35f59c0cac7a989c9842b21e891674"
+  },
+  "request": {
+    "header_bytes": 16,
+    "encoding": "Little-endian u64 schema=1 and u64 coordinate count, followed by count raw F32LE words",
+    "count_min": 1,
+    "count_max": 4096,
+    "exact_bytes": "16 + 4 * count"
+  },
+  "workspace": {
+    "bytes": 0
+  },
+  "reply": {
+    "header_bytes": 40,
+    "required_capacity": "40 + 8 * count, including semantic-error requests",
+    "encoding": "Five little-endian u64 header words followed by signed i64 Q24 values only on success",
+    "words": [
+      "schema=1",
+      "exact count",
+      "status: 0 success, 1 NonFinite, 2 OutOfRange",
+      "first invalid coordinate; zero on success",
+      "exact invalid binary32 bits; zero on success"
+    ]
+  },
+  "returns": {
+    "40 + 8 * count": "Success: complete header and all Q24 values, output tail unchanged",
+    "40": "Semantic error: complete error header, entire Q24 vector area and output tail unchanged",
+    "4294967295": "Short/invalid header, count or exact length, or nonempty workspace; output unchanged",
+    "4294967294": "Structurally valid request with insufficient full-vector output capacity; output unchanged"
+  },
+  "error_priority": "Structural validation precedes capacity. Capacity precedes semantic inspection. Semantic errors follow input coordinate order. For each word NaN and Infinity take NonFinite precedence, then finite magnitude beyond eight is OutOfRange before rounding.",
+  "atomicity": "The first pass only reads and classifies all words. Only an entirely valid vector enters the second pass that writes Q24 values. Semantic failure writes only its 40-byte header; no partial Q24 vector can escape.",
+  "memory_contract": "Source and workspace remain unchanged. Byte loads/stores permit unaligned buffers. No allocation, floating-point arithmetic, clipping, rescaling or normalization in HIA. Buffers use the existing disjoint read/write borrowed ABI; overlapping raw pointers are outside this contract.",
+  "qualification_boundary": "Opt-in public F32LE project/encode_for_cells vector conversion. Rust retains metadata binding, stem projection, provenance and shared encoder owner/driver. No whole-owner, trained model, default product routing or complete binary32 exhaustiveness claim."
+}

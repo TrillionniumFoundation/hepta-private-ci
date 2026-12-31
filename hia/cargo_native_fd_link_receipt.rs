@@ -154,7 +154,10 @@ fn hia_admit_fd_link_receipt(
         "receipt selection field inventory"
     );
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-fd-link-receipt-selection.v1\""),
+        (
+            "schema",
+            "\"codex.hia.native-fd-link-receipt-selection.v1\"",
+        ),
         ("backend", &mode),
         ("image_format", "\"flat-x86-64\""),
         ("qualification_status", "\"pinned-native-object-image\""),
@@ -358,7 +361,8 @@ fn hia_admit_fd_link_receipt(
         packet.extend_from_slice(value.as_bytes());
     }
     assert!(
-        packet.len() <= HIA_FD_LINK_RECEIPT_CAPACITY && receipt.len() <= HIA_FD_LINK_RECEIPT_CAPACITY
+        packet.len() <= HIA_FD_LINK_RECEIPT_CAPACITY
+            && receipt.len() <= HIA_FD_LINK_RECEIPT_CAPACITY
     );
     let packet_digest = hia_sha256(&packet);
     let recipe = hia_archive_json(
@@ -445,5 +449,9 @@ fn hia_admit_fd_link_receipt(
         hia_json_hash(&invocation, "output_sha256"),
         hia_sha256(&buffer)
     );
-    hia_archive_limits(&invocation, HIA_FD_LINK_RECEIPT_CAPACITY, /*workspace*/ 0);
+    hia_archive_limits(
+        &invocation,
+        HIA_FD_LINK_RECEIPT_CAPACITY,
+        /*workspace*/ 0,
+    );
 }

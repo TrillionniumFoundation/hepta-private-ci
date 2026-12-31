@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "b95aec94290fffbd167576a90e4dab9dbed2c238",
-    "tree": "4a8e8fb5fa95a40f22348074d32f52343f817f86"
+    "commit": "57de01c12d841f862435e01e7d64ea8a000865ac",
+    "tree": "14076e5495db1d18c404a6f96539214ed5855621"
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "laneId": "LANE-A-FOUNDATION",
@@ -293,7 +293,8 @@
     },
     {
       "operation": "automation_operation_consumer",
-      "nativeSymbol": "AutomationStore::dispatch_authorized_effect",
+      "nativeSymbol": "AutomationStore::execute_authorized_taskflow_effect",
+    "sourceSemantics": "The delegated automation consumer enters AutomationStore::execute_authorized_taskflow_effect with AuthorizedEffectDriver or AutomationStore::execute_authorized_taskflow_effect_async with AsyncAuthorizedEffectDriver. Both Rust methods are async; the distinction is the provider driver interface. The existing AutomationStore retains durable step and final-use admission, provider-attempt and observation recording, terminal projection, and crash recovery. This current-source navigation correction does not establish HIA owner migration, product execution, activation, release, or renewed historical qualification.",
       "sourcePath": "codex-rs/hepta-automation/src/authorized_effect.rs",
       "state": "second_operation_intent_consumer_source_implemented",
       "authority": "kernel.authority_final_use_consumed",
@@ -450,8 +451,8 @@
     ]
   },
   "observedAtHead": {
-    "commit": "b95aec94290fffbd167576a90e4dab9dbed2c238",
-    "tree": "4a8e8fb5fa95a40f22348074d32f52343f817f86"
+    "commit": "57de01c12d841f862435e01e7d64ea8a000865ac",
+    "tree": "14076e5495db1d18c404a6f96539214ed5855621"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -468,7 +469,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd",
-      "object": "feaa2c804a026139a7099d418355365c3f742508"
+      "object": "9b8ab3ef61a992b73bb6087febc35980fe099642"
     },
     {
       "path": "codex-rs/hepta-agentd/examples/h4_persistent_writer.rs",

@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.trainable42.safe-public-lifecycle.v1",
+  "request_id": "ndu-trainable42-ca8ebade3ce1-v1",
+  "provider": "colab",
+  "account": "tomas",
+  "source": {
+    "bytes": 182014,
+    "sha256": "db00b17168b96de70fdc71431e60a54142aa354a59fefbee94833b8a932e92fa"
+  },
+  "formal_state": "COLLECTED",
+  "compute_succeeded": true,
+  "provider_terminal_state": "succeeded",
+  "formal_profile": "public-ml-600s-work1g-art32m-v1",
+  "provider_timeout_seconds": 300,
+  "scientific_execute_invocations": 1,
+  "submit_attempts": 1,
+  "cloud_execution_stopped": true,
+  "own_release_confirmed": true,
+  "release_attempts": 1,
+  "h_jobs": {
+    "H_QIQIAN_PLAN_STATUS_ORIGINAL": {
+      "job_id": "1a2ca016ad3-13a23-669",
+      "state": "failed",
+      "exit_code": 2,
+      "output_complete": true
+    },
+    "H_TOMAS_PLAN_STATUS_ORIGINAL": {
+      "job_id": "1a2ca0366f2-13a23-6a9",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true
+    },
+    "H_EXECUTE_STATUS_ORIGINAL": {
+      "job_id": "1a2ca044b47-13a23-6b9",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true
+    },
+    "H_COLLECT_STATUS_ORIGINAL": {
+      "job_id": "1a2ca0621c7-13a23-6e7",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true
+    }
+  },
+  "initial_refusal": {
+    "provider": "colab",
+    "account": "qiqian",
+    "code": "NO_READY_ACCOUNT",
+    "blockers": [
+      "ACCOUNT_OR_REQUEST_BUSY"
+    ],
+    "execute_invocations": 0
+  },
+  "normal_tomas_readiness": {
+    "authenticated": true,
+    "ready": true,
+    "active_runtime_count": 0,
+    "capacity_guarantee": false
+  },
+  "artifacts": {
+    "TRAINABLE42_DELIVERY.json": {
+      "sha256": "5e710b713b54b189c12865a1c33cf9263bbf4e1245d27131a6ccc29eadf75669",
+      "size": 33444
+    },
+    "TRAINABLE42_EVIDENCE_00.zip": {
+      "sha256": "0f0cb46b93d7756c06e40056d1ab24d44c5f061d99fa3eef48abde5d120ced1e",
+      "size": 2740642
+    },
+    "TRAINABLE42_EVIDENCE_01.zip": {
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "size": 22
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "87e2093860b93de82b4a6ee947e8f238be7191ffaa16291249a3c2a10292b43f",
+      "size": 1061
+    }
+  },
+  "remote_endpoint_session_and_launch_nonce_excluded": true,
+  "old_unknown_requests_touched": false,
+  "automatic_scientific_retries": 0
+}

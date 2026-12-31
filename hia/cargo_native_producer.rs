@@ -59,10 +59,22 @@ fn hia_admit_source_layout(
     for (key, path) in [
         ("layout_driver_sha256", "native_source_layout_backend.py"),
         ("layout_cargo_helper_sha256", "cargo_native_producer.rs"),
-        ("layout_transport_driver_sha256", "experimental/native_source_package_layout/transport_execute.py"),
-        ("layout_transport_observer_sha256", "experimental/native_source_package_layout/transport_child.py"),
-        ("layout_transport_admission_sha256", "native_source_transport_admission.py"),
-        ("layout_transport_cargo_helper_sha256", "cargo_native_source_transport.rs"),
+        (
+            "layout_transport_driver_sha256",
+            "experimental/native_source_package_layout/transport_execute.py",
+        ),
+        (
+            "layout_transport_observer_sha256",
+            "experimental/native_source_package_layout/transport_child.py",
+        ),
+        (
+            "layout_transport_admission_sha256",
+            "native_source_transport_admission.py",
+        ),
+        (
+            "layout_transport_cargo_helper_sha256",
+            "cargo_native_source_transport.rs",
+        ),
         (
             "layout_selection_sha256",
             "native_source_layout.selection.json",
@@ -356,7 +368,15 @@ fn hia_admit_source_layout(
     );
     assert_eq!(hia_json_hash(&invocation, "output_sha256"), layout_digest);
     hia_archive_limits(&invocation, layout.len(), 0);
-    hia_admit_source_transport(root, dir, "native-source-layout", &selection, &recipe, &layout, &wire);
+    hia_admit_source_transport(
+        root,
+        dir,
+        "native-source-layout",
+        &selection,
+        &recipe,
+        &layout,
+        &wire,
+    );
 }
 
 fn hia_source_layout_wire(

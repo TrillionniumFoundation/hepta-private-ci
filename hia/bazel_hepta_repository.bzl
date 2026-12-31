@@ -8,7 +8,7 @@ and run the unchanged HEAD/clean checks with separately declared action tools.
 
 load("@bazel_tools//tools/build_defs/repo:git_worker.bzl", "git_repo")
 
-_REVISION = "ef784f65c50bcc3c72ffffbb715caadcf0f96b44"
+_REVISION = "dc7c2d68440cc030426054e19665b6f20a85290a"
 _REMOTE = "https://github.com/TrillionniumFoundation/Hepta"
 _TARGET = "x86_64-unknown-linux-gnu"
 

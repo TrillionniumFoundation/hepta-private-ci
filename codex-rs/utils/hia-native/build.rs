@@ -173,6 +173,12 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_NEURON_TICK_INPUT").is_some() {
         link_native("neuron_tick_input");
     }
+    if std::env::var_os("CARGO_FEATURE_NEURON_F32_Q24").is_some() {
+        link_native("neuron_f32_q24");
+    }
+    if std::env::var_os("CARGO_FEATURE_NEURON_F32LE_Q24").is_some() {
+        link_native("neuron_f32le_q24");
+    }
     if std::env::var_os("CARGO_FEATURE_BINARY64_AFFINE").is_some() {
         link_native("binary64_affine");
     }
@@ -400,5 +406,8 @@ fn main() {
     }
     if std::env::var_os("CARGO_FEATURE_LEARNING_LEDGER_RETRIEVAL").is_some() {
         link_native("learning_ledger_retrieval");
+    }
+    if std::env::var_os("CARGO_FEATURE_ARG0_DISPATCH").is_some() {
+        link_native("arg0_dispatch");
     }
 }

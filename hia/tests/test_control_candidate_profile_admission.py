@@ -13,8 +13,9 @@ class CandidateMemoryProfileAdmission(unittest.TestCase):
         self.contract = json.loads((ROOT / "hia/control_candidate_digest.buffer_contract.json").read_bytes())
         self.build = {
             "toolchain": copy.deepcopy(self.lock),
-            "modules": {MODULE: {"memory_profile": "candidate-owned-slice-extents-v1",
-                                 "entry_profile": "borrowed-buffers-u32-v1"}},
+            "modules": {name: {"memory_profile": profile,
+                               "entry_profile": "borrowed-buffers-u32-v1"}
+                        for name, profile in self.lock["memory_profiles"].items()},
             "build_mode": "native-selfhost-source-bundle-v1",
         }
 
@@ -31,6 +32,12 @@ class CandidateMemoryProfileAdmission(unittest.TestCase):
             with self.subTest(profiles=profiles):
                 build = copy.deepcopy(self.build)
                 build["toolchain"]["memory_profiles"] = profiles
+                with self.assertRaises(AssertionError):
+                    admit_memory_profile(build, self.contract, self.lock)
+        for name in self.lock["memory_profiles"]:
+            with self.subTest(missing_module=name):
+                build = copy.deepcopy(self.build)
+                del build["modules"][name]
                 with self.assertRaises(AssertionError):
                     admit_memory_profile(build, self.contract, self.lock)
 

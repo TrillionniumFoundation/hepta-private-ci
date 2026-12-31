@@ -275,6 +275,8 @@ jobs:
           cargo_args=(test -p codex-v8-poc --no-default-features)
           if [[ "${SANDBOX}" == "true" ]]; then
             cargo_args+=(--features sandbox)
+          else
+            cargo_args+=(--no-default-features)
           fi
 
           (
@@ -310,6 +312,10 @@ jobs:
           - runner: windows-2022
             target: aarch64-pc-windows-msvc
 
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: "true"
     steps:
       - name: Enable Git long paths before checkout
         shell: pwsh

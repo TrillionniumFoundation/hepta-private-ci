@@ -1,0 +1,61 @@
+--- v1/BUILD_BUNDLE.py
++++ v2/BUILD_BUNDLE.py
+@@ -61,7 +61,7 @@
+     cfg = json.loads(config_raw)
+     if cfg['schema'] != 'hepta.trainable42.metadata-build-config.v1':
+         raise ValueError('BUILD_CONFIG_SCHEMA')
+-    freeze_path = here / 'TRANSPORT_SOURCE_FREEZE_V1.json'
++    freeze_path = here / 'TRANSPORT_SOURCE_FREEZE_V2.json'
+     freeze_raw = body(freeze_path)
+     if pin(freeze_raw)['sha256'] != a.transport_freeze_sha256:
+         raise ValueError('TRANSPORT_FREEZE_SHA')
+@@ -129,7 +129,7 @@
+         raw = body(path, row)
+         prerequisites[name] = raw
+         before[str(path)] = pin(raw)
+-    prerequisites['TRANSPORT_SOURCE_FREEZE_V1.json'] = freeze_raw
++    prerequisites['TRANSPORT_SOURCE_FREEZE_V2.json'] = freeze_raw
+     env = json.loads(prerequisites['TRAINABLE42_ENVIRONMENT.json'])
+     expected_python = {'path': '/usr/bin/python3.12', 'bytes': 8014048,
+                        'sha256': '665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a'}
+@@ -161,8 +161,8 @@
+     payloads.update({'transport/' + name: raw for name, raw in transport.items()})
+     payloads.update({'prerequisites/' + name: raw for name, raw in prerequisites.items()})
+     payloads['RUN_FREEZE_V1.json'] = run_raw
+-    packet = {'schema': 'hepta.trainable42.public-source-packet.v1', 'files': [
+-        {'path': name, **pin(raw), 'base64': base64.b64encode(raw).decode('ascii')}
++    packet = {'schema': 'hepta.trainable42.public-source-packet.v2', 'files': [
++        {'path': name, **pin(raw), 'text': raw.decode('utf-8')}
+         for name, raw in sorted(payloads.items())]}
+     packet_raw = dump(packet)
+     public = transport['PUBLIC_ENTRY.py.in'].decode('utf-8')
+--- v1/PUBLIC_ENTRY.py.in
++++ v2/PUBLIC_ENTRY.py.in
+@@ -82,7 +82,7 @@
+             or decoder.unconsumed_tail or hashlib.sha256(raw).hexdigest() != PACKET_SHA256):
+         raise ValueError('EXACT_BOUNDED_PACKET')
+     packet = json.loads(raw)
+-    if packet['schema'] != 'hepta.trainable42.public-source-packet.v1':
++    if packet['schema'] != 'hepta.trainable42.public-source-packet.v2':
+         raise ValueError('PACKET_SCHEMA')
+     root = Path.cwd().resolve(strict=True) / 'trainable42_work_v1'
+     root.mkdir(mode=0o700, exist_ok=False)
+@@ -94,7 +94,7 @@
+                 or name in names or len(names) >= 96):
+             raise ValueError('PACKET_NAME_OR_COUNT')
+         names.add(name)
+-        body = base64.b64decode(row['base64'], validate=True)
++        body = row['text'].encode('utf-8')
+         total += len(body)
+         if (len(body) != row['bytes'] or len(body) > 2097152 or total > 786432
+                 or hashlib.sha256(body).hexdigest() != row['sha256']):
+--- v1/TRANSPORT_PROTOCOL_V1_ZH.md
++++ v2/TRANSPORT_PROTOCOL_V1_ZH.md
+@@ -33,3 +33,7 @@
+ ## 费用与范围
+ 
+ 候选 Work、参考 arithmetic steps、比较与序列化、host wall/CPU、provider生命周期分别记录。32+10 不构成自然 encoder/critic 训练，也不识别真实条件律、物理成本或全局策略收益。R22 仍只覆盖 pre-expired deadline。所有原 NULL 和未覆盖边界保持。
++
++## 无损包装 V2
++
++V1 metadata builder 因 public source 281,921 B 超 262,144 B 拒绝，0 plan/0 科学，原件和 exit1 保留。V2 仅将原有 UTF-8 源的 packet成员从 base64 字段改为 text 字段；解包重新编码 UTF-8 后逐字核原 bytes/SHA，所有原科学文件不变。外层仍 zlib+base64 并受同一 source/packet/静态容量门。V2 当前实际大小由 BUILD_RECEIPT 提供，不能从压缩预期宣称通过。

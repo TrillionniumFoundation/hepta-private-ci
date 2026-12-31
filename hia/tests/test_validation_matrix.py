@@ -47,6 +47,46 @@ class MatrixTests(unittest.TestCase):
     def git(self, *args):
         return subprocess.check_output(["git", "-C", str(self.repo), *args], text=True).strip()
 
+    def test_fd_sync_receipt_selection_preserves_all_mode_plans(self):
+        original = copy.deepcopy(self.data)
+        original["owners"] = [{"package": "codex-hepta-learning-artifacts",
+                               "modules": ["unified_diff"]}]
+        original["platform_components"] = ["fd_transfer"]
+        selected = copy.deepcopy(original)
+        selected["platform_components"].append("fd_sync")
+        for mode in ("all", "default", "native"):
+            for complete in (False, True):
+                with self.subTest(mode=mode, complete=complete):
+                    before = matrix.plan(original, mode, True, complete_consumers=complete)
+                    after = matrix.plan(selected, mode, True, complete_consumers=complete)
+                    before["reports"]["fd-sync-build-receipt"] = "checks"
+                    before["stages"] = sorted([*before["stages"], "fd-sync-build-receipt"])
+                    self.assertEqual(before, after)
+
+    def test_selected_fd_sync_receipt_cannot_be_omitted_or_forged(self):
+        self.data["platform_components"] = ["fd_transfer", "fd_sync"]
+        self.write_pair()
+        for summary in self.summaries:
+            expected = summary["plan"]
+            matrix.coverage(summary, expected)
+            for mutation in ("missing", "duplicate", "failed", "exit", "empty"):
+                with self.subTest(mode=summary["consumer_mode"], mutation=mutation):
+                    changed = copy.deepcopy(summary)
+                    row = next(item for item in changed["stages"]
+                               if item["name"] == "fd-sync-build-receipt")
+                    if mutation == "missing":
+                        changed["stages"].remove(row)
+                    elif mutation == "duplicate":
+                        changed["stages"].append(copy.deepcopy(row))
+                    elif mutation == "failed":
+                        row["status"] = "failed"
+                    elif mutation == "exit":
+                        row["returncode"] = 7
+                    else:
+                        row["result"]["checks"] = 0
+                    with self.assertRaises(ValueError):
+                        matrix.coverage(changed, expected)
+
     def write_pair(self, native_elf_naming=False, native_archive=False, native_source_producer=False,
                    native_elf_shared=False, complete_consumers=False, native_source_layout=False):
         self.summaries = []

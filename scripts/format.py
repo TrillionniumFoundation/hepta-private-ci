@@ -22,6 +22,10 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
+def is_buildifier_input(path: Path | str) -> bool:
+    return is_bazel_source(path)
+
+
 @dataclass(frozen=True)
 class Command:
     args: tuple[str, ...]
@@ -56,8 +60,9 @@ def rust_formatter_group(*, check: bool) -> FormatterGroup:
     return FormatterGroup("Rust", (command,))
 
 
-def is_bazel_source(path: Path) -> bool:
+def is_bazel_source(path: Path | str) -> bool:
     """Select build-language files without treating records or logs as Starlark."""
+    path = Path(path)
     name = path.name
     if path.suffix.lower() in {".json", ".log"}:
         return False
@@ -89,7 +94,7 @@ def buildifier_formatter_group(
         if not encoded_path:
             continue
         path = Path(os.fsdecode(encoded_path))
-        if path.as_posix() not in retained and is_bazel_source(path):
+        if path.as_posix() not in retained and is_buildifier_input(path):
             buildifier_files.append(path.as_posix())
     buildifier_files.sort()
 
@@ -720,7 +725,7 @@ def scoped_formatter_groups(
                 ),
             )
         )
-    build = [path for path in paths if is_bazel_source(Path(path))]
+    build = [path for path in paths if is_buildifier_input(path)]
     if build:
         groups.append(buildifier_formatter_group(check=check, paths=build))
     for roots, factory in (

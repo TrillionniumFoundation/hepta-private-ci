@@ -36,7 +36,7 @@ SOURCE_HASHES = {
         "a3005a8ae234eef239764512569f39f40dba1508d248ac6c4c449b0ba4751395",
     # Reviewed merged Memory scheduling; see nextest_source_review.json.
     "codex-rs/.config/nextest.toml":
-        "ec975c253deb141b7b568b7e9d27df4458580840f8b72e66458078c7d2e8d689",
+        "b6632c6995603c7f8d7459ffaaea33b2a9a9a53f8b8a57c134a4758e91ad152e",
     "codex-rs/core/tests/common/lib.rs":
         "615064ef0b1edc58f39f8d876ed8a916bf762c0af7ea6fa2732e6357cddb566d",
     "codex-rs/core/tests/common/test_codex.rs":

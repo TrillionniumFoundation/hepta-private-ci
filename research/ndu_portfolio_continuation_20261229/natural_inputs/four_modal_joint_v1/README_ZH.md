@@ -1,5 +1,24 @@
 # 四模态真实 forward process：共同事务 owner 的功能资格
 
+## 冻结源码恢复入口
+
+本阶段的嵌套源码树已从当前 checkout 归入固定 Git 历史，避免 Windows checkout 的路径长度失败。原文件逐项的 Git 对象、字节数、SHA256 和完整目录树身份保存在 [冻结源码索引说明](../../../source-snapshots/README.md)。以下原研究结论、freeze、执行回执和旧公共包路径保持其历史含义；独有源码也可恢复。
+
+在仓库根目录执行（目标必须是 checkout 外尚不存在的短目录）：
+
+```bash
+python3 scripts/hepta_research_snapshots.py export \
+  --snapshot four-modal-joint-v1 --destination /tmp/four-modal-joint-v1 --fetch
+```
+
+Windows 可将 `/tmp/` 换成已存在的 `C:/hs/`。`--fetch` 仅在对象缺失时拉取索引固定提交，不切换或改写当前源码。导出的目录对应下表旧前缀的内部内容；原相对 import 与冻结字节均不变。
+
+| 快照 | 原目录前缀 |
+|---|---|
+| `four-modal-joint-v1` | `actual_colab_v1/sources` |
+
+复现或复核时用导出目录替换原源码根路径；实际运行仍需原合同中的私有输入与资格二进制。源码身份核验可独立执行 `python3 scripts/hepta_research_snapshots.py verify --fetch`，任何缺失或不匹配均直接报错。
+
 本阶段已经在正式 Colab 私有输入合同下实际完成。文本、图像、语音和视频的已训练适配器共用一个持久预算 owner；模型状态、控制器进度、费用及输出 outbox 同事务提交。在原事务提交后、调用返回前主动终止进程，再由新进程仅凭已提交数据库和原权重恢复，四个模型最终 payload 与正常执行逐位相同。
 
 这是 **32 个协调 round、44 个模型动作的功能资格**。一个 round 可以推进多个模态。它与另一个 **H36、每槽至多一个模型动作的 NDU 优化实验**具有不同调度语义；本结果没有运行 NDU native 求解器，也没有重新训练或重新评估生成质量。四个请求来自彼此独立的数据，不能据此声称共享语义 context 的全模态 foundation model 已完成。

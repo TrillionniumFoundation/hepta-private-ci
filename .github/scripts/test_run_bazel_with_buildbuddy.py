@@ -224,6 +224,49 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                         ],
                     )
 
+    def test_native_v8_keeps_artifact_contract_with_optional_remote_cache(self) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+        }
+        for cpu, platform, target in (
+            ("x64", "linux_amd64", "x86_64_unknown_linux_gnu"),
+            ("arm64", "linux_arm64", "aarch64_unknown_linux_gnu"),
+            ("x64", "linux_amd64_musl", "x86_64_unknown_linux_musl"),
+            ("arm64", "linux_arm64_musl", "aarch64_unknown_linux_musl"),
+        ):
+            for variant in ("release", "sandbox_release"):
+                with self.subTest(cpu=cpu, platform=platform, variant=variant):
+                    args = [
+                        "build",
+                        f"--platforms=@llvm//platforms:{platform}",
+                        "--config=rusty-v8-upstream-libcxx",
+                        f"--config=v8-target-{cpu}",
+                        f"//third_party/v8:rusty_v8_{variant}_pair_{target}",
+                        "--config=ci-v8-native",
+                    ]
+                    if variant == "release":
+                        args.append("--config=v8-release-compat")
+                    self.assertEqual(
+                        run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                            args, env
+                        ),
+                        [
+                            args[0],
+                            "--config=buildbuddy-generic-native",
+                            "--remote_header=x-buildbuddy-api-key=test-only-token",
+                            *args[1:],
+                        ],
+                    )
+                    self.assertEqual(
+                        run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                            args, env | {"BUILDBUDDY_API_KEY": ""}
+                        ),
+                        args,
+                    )
+
     def test_native_availability_profile_is_private_workflow_only(self) -> None:
         env = {
             "GITHUB_ACTIONS": "true",

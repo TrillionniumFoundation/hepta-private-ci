@@ -1,0 +1,121 @@
+"""One public Colab capsule: exact static materialization followed by one exec."""
+import time
+STARTED_NS = time.monotonic_ns()
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import resource
+import stat
+import sys
+import zlib
+
+PACKET_SHA256 = '__PACKET_SHA256__'
+RUN_SHA256 = '__RUN_SHA256__'
+ENCODED = '__PACKET_BASE64_ZLIB__'
+PYTHON = '/usr/bin/python3.12'
+PYTHON_SHA256 = '665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a'
+PYTHON_BYTES = 8014048
+
+
+def io(path, body=None, limit=2097152):
+    fd = os.open(path, (os.O_RDONLY if body is None else os.O_WRONLY | os.O_CREAT | os.O_EXCL)
+                 | os.O_NOFOLLOW, 0o600)
+    primary = tb = None
+    result = None
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ValueError('REGULAR_FILE')
+        if body is None:
+            pieces, total = [], 0
+            while True:
+                piece = os.read(fd, min(65536, limit + 1 - total))
+                if not piece:
+                    break
+                total += len(piece)
+                if total > limit:
+                    raise ValueError('READ_CAP')
+                pieces.append(piece)
+            result = b''.join(pieces)
+        else:
+            if len(body) > limit:
+                raise ValueError('WRITE_CAP')
+            view = memoryview(body)
+            while view:
+                amount = os.write(fd, view)
+                if amount <= 0:
+                    raise OSError('SHORT_WRITE')
+                view = view[amount:]
+            os.fsync(fd)
+    except BaseException as error:
+        primary, tb = error, error.__traceback__
+    finally:
+        try:
+            os.close(fd)
+        except BaseException as error:
+            if primary is None:
+                primary, tb = error, error.__traceback__
+            else:
+                try:
+                    primary.add_note('secondary close: ' + type(error).__name__)
+                except BaseException:
+                    pass
+    if primary is not None:
+        raise primary.with_traceback(tb)
+    return result
+
+
+def main():
+    if sys.platform != 'linux' or 0 not in os.sched_getaffinity(0):
+        raise ValueError('LINUX_CPU_ZERO')
+    os.sched_setaffinity(0, {0})
+    resource.setrlimit(resource.RLIMIT_AS, (536870912, 536870912))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (33554432, 33554432))
+    raw_python = io(PYTHON, limit=16777216)
+    if len(raw_python) != PYTHON_BYTES or hashlib.sha256(raw_python).hexdigest() != PYTHON_SHA256:
+        raise ValueError('OBSERVED_PYTHON_BINARY_CHANGED_NO_SCIENCE')
+    packed = base64.b64decode(ENCODED, validate=True)
+    decoder = zlib.decompressobj()
+    raw = decoder.decompress(packed, 1048577)
+    if (len(raw) > 1048576 or not decoder.eof or decoder.unused_data
+            or decoder.unconsumed_tail or hashlib.sha256(raw).hexdigest() != PACKET_SHA256):
+        raise ValueError('EXACT_BOUNDED_PACKET')
+    packet = json.loads(raw)
+    if packet['schema'] != 'hepta.trainable42.public-source-packet.v2':
+        raise ValueError('PACKET_SCHEMA')
+    root = Path.cwd().resolve(strict=True) / 'trainable42_work_v1'
+    root.mkdir(mode=0o700, exist_ok=False)
+    names, total = set(), 0
+    for row in packet['files']:
+        name = row['path']
+        if (type(name) is not str or len(name) > 240 or not name.isascii()
+                or name.startswith('/') or any(p in ('', '.', '..') for p in name.split('/'))
+                or name in names or len(names) >= 96):
+            raise ValueError('PACKET_NAME_OR_COUNT')
+        names.add(name)
+        body = row['text'].encode('utf-8')
+        total += len(body)
+        if (len(body) != row['bytes'] or len(body) > 2097152 or total > 786432
+                or hashlib.sha256(body).hexdigest() != row['sha256']):
+            raise ValueError('PACKET_ORIGINAL_IDENTITY')
+        target = root / name
+        target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        io(target, body)
+    io(root / 'PACKET.json', raw)
+    public_source = io(Path(__file__).resolve(strict=True), limit=262144)
+    io(root / 'PUBLIC_SOURCE.py', public_source, limit=262144)
+    run_path = root / 'RUN_FREEZE_V1.json'
+    if hashlib.sha256(io(run_path)).hexdigest() != RUN_SHA256:
+        raise ValueError('RUN_BINDING')
+    if time.monotonic_ns() - STARTED_NS >= 10_000_000_000:
+        raise TimeoutError('MATERIALIZATION_TEN_SECONDS')
+    os.chdir(root)
+    argv = [PYTHON, '-B', '-I', str(root / 'transport' / 'RUN_TASK.py'),
+            '--run', str(run_path), '--run-sha256', RUN_SHA256,
+            '--outer-start-ns', str(STARTED_NS)]
+    os.execve(PYTHON, argv, dict(os.environ))
+
+
+if __name__ == '__main__':
+    main()

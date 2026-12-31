@@ -353,7 +353,13 @@ async fn execute_hunks(
         Action::WriteEffectsError => {
             let error = take_failure(applied).map_err(|error| committed_failure(error, &delta))?;
             let msg = error.to_string();
-            let written = writeln!(stderr, "{msg}");
+            // Match the retained Rust route while preserving the prefix used by
+            // sandbox denial detection for physical write failures.
+            let written = if msg.starts_with("Failed to write file ") {
+                writeln!(stderr, "{error:#}")
+            } else {
+                writeln!(stderr, "{msg}")
+            };
             match route
                 .step(write_event(&written))
                 .map_err(|error| committed_failure(error, &delta))?

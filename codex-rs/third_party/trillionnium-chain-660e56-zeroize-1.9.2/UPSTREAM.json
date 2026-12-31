@@ -21,7 +21,8 @@
       "git_blob": "54e43139d3691b62f76f9e8976e1d2a974e8524b",
       "purpose": "Opaque original include_bytes compile-time configuration copied without content modification.",
       "sha256": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
-      "upstream_path": "config/pon/work-profile-v1.json"
+      "upstream_path": "config/pon/work-profile-v1.json",
+      "packaged_path": "trillionnium/crates/trnm-protocol/config/pon/work-profile-v1.json"
     }
   ],
   "consensus_authority": false,
@@ -578,11 +579,11 @@
       "upstream_sha256": "8ed765a896ea89891c921b216f4a5dd7c3ee89b8f4eb1a5b6b9e1d7e5eec5fe6"
     },
     {
-      "current_bytes": 41595,
-      "current_sha256": "1913065a325e540797df6bf1b7319b331d76ac1c7c2ea1920d19a822e702654a",
+      "current_bytes": 41586,
+      "current_sha256": "4916f9b833021d14f69fdaeff4d064eaf8b6e25e89a5c64a11e10640699fa50e",
       "destination": "codex-rs/third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-protocol/src/crypto_profile.rs",
       "git_mode": "100644",
-      "patch_kind": "none",
+      "patch_kind": "crate_local_compile_time_input_path_only",
       "upstream_bytes": 41595,
       "upstream_git_blob": "7531b167fb21a3497c24e7b555d92203b84a2e1f",
       "upstream_path": "trillionnium/crates/trnm-protocol/src/crypto_profile.rs",
@@ -1437,14 +1438,15 @@
   "packaging_changes": [
     "Inherited edition/license/authors are expanded to the original 660e workspace values.",
     "The explicit optional cost-observation example target is not included in the dependent-library package.",
-    "The three patched packages are explicitly excluded from the consuming workspace members; the ordinary Fleet caller still depends on their libraries through Cargo patch resolution."
+    "The three patched packages are explicitly excluded from the consuming workspace members; the ordinary Fleet caller still depends on their libraries through Cargo patch resolution.",
+    "The single trnm-protocol WORK_PROFILE_BYTES include_bytes! path is relocated from ../../../../config/pon/work-profile-v1.json to ../config/pon/work-profile-v1.json. The crate-local copy preserves all 1596 upstream bytes and SHA-256 03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880; the original vendor-root copy and every validation expression remain unchanged."
   ],
   "production_activation": false,
   "qualification_transferred": false,
-  "rust_source_bytes_unchanged": true,
+  "rust_source_bytes_unchanged": false,
   "rust_source_file_count": 85,
   "schema": "codex.fleet.downstream-trnm-library-provenance.v2",
-  "scope": "Dependent-library sources and original README files for three packages; exact upstream Rust bytes retained. Standalone research/cost examples and standalone integration-test targets are excluded from this downstream library package.",
+  "scope": "Dependent-library sources and original README files for three packages; upstream Rust bytes retained except for one documented crate-local include_bytes! path. Standalone research/cost examples and standalone integration-test targets are excluded from this downstream library package.",
   "source_layout": "Original upstream-relative trillionnium/crates layout preserved.",
   "upstream_license": {
     "bytes": 1082,

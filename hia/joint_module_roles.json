@@ -226,6 +226,7 @@
     },
     {
       "module": "patch_application",
+      "raw_abi_gate": "test_patch_application_abi.py",
       "role": "current_opt_in_production",
       "production_protocol_superseded": false,
       "replacement": null,
@@ -863,7 +864,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "validate_id_profile_raw and existing StableId/namespace public callers for eight profile grammars; profile-name lookup, monotonic counters and authority postures remain outside this migration; MemoryRetrieval forwards its standalone hia-native feature to existing StableId consumers through codex-hepta-types. Existing owners retain digest hashing, snapshot validation and durable state",
+      "production_entry": "validate_id_profile_raw and existing StableId/namespace public callers for eight profile grammars; profile-name lookup, monotonic counters and authority postures remain outside this migration; MemoryRetrieval forwards its standalone hia-native feature to existing StableId consumers through codex-hepta-types. Existing owners retain digest hashing, snapshot validation and durable state; inference core forwards its standalone hia-native feature to the existing StableId validation used by neuron feature journal recovery. Generation counters retain their existing implementation.",
       "consumer_packages": [
         {
           "package": "codex-hepta-types",
@@ -962,6 +963,16 @@
         {
           "package": "codex-hepta-learning-ledger",
           "path": "codex-rs/hepta-learning-ledger",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core",
           "via": [
             {
               "package": "codex-hepta-types",
@@ -5710,6 +5721,46 @@
           "package": "codex-utils-time",
           "path": "codex-rs/utils/time",
           "link_feature": "timestamp-validation"
+        },
+        {
+          "package": "codex-api",
+          "path": "codex-rs/codex-api",
+          "via": [
+            {
+              "package": "codex-utils-time",
+              "path": "codex-rs/utils/time"
+            }
+          ]
+        },
+        {
+          "package": "codex-models-manager",
+          "path": "codex-rs/models-manager",
+          "via": [
+            {
+              "package": "codex-utils-time",
+              "path": "codex-rs/utils/time"
+            }
+          ]
+        },
+        {
+          "package": "codex-login",
+          "path": "codex-rs/login",
+          "via": [
+            {
+              "package": "codex-utils-time",
+              "path": "codex-rs/utils/time"
+            }
+          ]
+        },
+        {
+          "package": "codex-memories-write",
+          "path": "codex-rs/memories/write",
+          "via": [
+            {
+              "package": "codex-utils-time",
+              "path": "codex-rs/utils/time"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_timestamp_validation_abi.py",
@@ -5719,6 +5770,58 @@
       "source_sha256": "a51a5ccdd6d7a74006724b1624c8e4da6a957d3a2d0bed8ed9fa5e6810e9d88b",
       "authored_from_revision": "2a2bdb714d2f6b261f022053ebd83367c81f0760",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "neuron_f32_q24",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_f32_q24.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The public f32_word_to_q24_v1 converter delegates under codex-hepta-neuron/hia-native to exact native HIA integer operations. Original NaN/Infinity precedence, closed finite [-8,8] input range, signed zero and nearest ties-even rounding are preserved. Rust only frames input and admits the complete reply; no host floating-point conversion or failed-native fallback. The outer F32LE modality decoder, shared encoder, product default dispatch and whole-owner migration are separate obligations.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-f32-q24"
+        }
+      ],
+      "raw_abi_gate": "test_neuron_f32_q24_abi.py",
+      "source_revision": null,
+      "source_git_blob": "66e6089a883f51e167ea28fc6b326555ed00f375",
+      "source_sha256": "d0663890af0ddadaccf8abeed546d3c1af028a86adc777211c036076c37a43ba",
+      "authored_from_revision": "70fcd2631943096f75f7e0388c4d2092e4847205",
+      "historical_qualification_transferred": false,
+      "abi_contract": "hia/neuron_f32_q24.buffer_contract.json"
+    },
+    {
+      "module": "neuron_f32le_q24",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_f32le_q24.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "MultimodalF32BindingV1::project and encode_for_cells use one actual native HIA call per validated present F32LE vector under codex-hepta-neuron/hia-native. HIA decodes LE words, identifies the first semantic error and computes every Q24 value with exact integer nearest-even rounding. Rust only frames and admits this vector ABI; metadata binding, stem and shared encoder owner remain Rust. No failed-native fallback or default product switch.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-f32le-q24"
+        }
+      ],
+      "raw_abi_gate": "test_neuron_f32le_q24_abi.py",
+      "source_revision": null,
+      "source_git_blob": "3a4ca6f9c13cbe4cd0cfc4be905d2b577b833984",
+      "source_sha256": "0fe05a8b88d11ba63f35274c3ef3c688a0f0c8e159379813a630c5d7c1214ad7",
+      "authored_from_revision": "be4d6c1def35f59c0cac7a989c9842b21e891674",
+      "historical_qualification_transferred": false,
+      "abi_contract": "hia/neuron_f32le_q24.buffer_contract.json"
     },
     {
       "module": "timestamp_arithmetic",
@@ -5874,6 +5977,33 @@
       "source_origin": "New HIA implementation of the exact frozen current Agentd parity closure; original Rust types, closure and trace remain independent fixtures.",
       "source_git_blob": "f711bfcb29afe8d0e18c7327241083ba64b3f22d",
       "source_sha256": "f5e28c6cb3c00d94d981e567f1cf79111a4a0941d26c66af4e74b82f783b7603",
+      "historical_qualification_transferred": false
+    },
+    {
+      "module": "arg0_dispatch",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/arg0_dispatch.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "CLI argv0 alias and argv1 helper dispatch decision. HIA compares the original admitted argument bytes and chooses the route; Rust retains OS path normalization, handler execution, environment loading and process lifecycle. Native errors reject the request without Rust route fallback.",
+      "consumer_packages": [
+        {
+          "package": "codex-arg0",
+          "path": "codex-rs/arg0",
+          "link_feature": "arg0-dispatch"
+        }
+      ],
+      "raw_abi_gate": "test_arg0_dispatch_abi.py",
+      "abi_contract": "hia/arg0_dispatch.buffer_contract.json",
+      "source_revision": null,
+      "authored_from_revision": "989556cb0de5d5014a70f1cdd5de567db84695cc",
+      "source_origin": "New HIA implementation of the original codex-rs/arg0 dispatcher; reconstructed after executor replacement and independently rebuilt.",
+      "source_git_blob": "36f5a50bfc66a830dbfa8b92042087aa1038005e",
+      "source_sha256": "f77e24692752a47f9161cc91d849e6560fbbecefb5e354429c8df8cf9e91040d",
       "historical_qualification_transferred": false
     }
   ],

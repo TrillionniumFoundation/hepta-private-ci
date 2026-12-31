@@ -20,7 +20,7 @@ const CANDIDATE_MESSAGE_ENCODING: &[u8] = b"message:envelope-domain,profile-id64
 const CANDIDATE_WIRE_ENCODING: &[u8] = b"wire:magic4,BE32-message-length,message,signer-count-times(BE32-key-length,raw-key,BE32-signature-length,raw-signature);signer-order-from-message;no-tail";
 const CANDIDATE_COMMITMENT_ENCODING: &[u8] =
     b"commitment:SHA512(commitment-domain,profile-id64,U8-hash-purpose,BE64-byte-length,bytes)";
-const WORK_PROFILE_BYTES: &[u8] = include_bytes!("../../../../config/pon/work-profile-v1.json");
+const WORK_PROFILE_BYTES: &[u8] = include_bytes!("../config/pon/work-profile-v1.json");
 pub const NATIVE_WORK_PROFILE_NAME: &str = "pon-matmul-transcript-64-v1";
 pub const MAX_SIGNED_MESSAGE_BYTES: usize = 65_536;
 pub const CANDIDATE_MAX_WIRE_BYTES: usize = 131_072;

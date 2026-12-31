@@ -125,7 +125,7 @@ class CandidatePlanTests(unittest.TestCase):
 
 
 class EventMergeWorkflowTests(unittest.TestCase):
-    """Run the Ubuntu workflow's Bash/jq guards against real local Git objects."""
+    """Run the workflow's real guards and helpers against local Git objects."""
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -136,6 +136,12 @@ class EventMergeWorkflowTests(unittest.TestCase):
         self.git("init", "-q")
         self.git("config", "user.name", "Event Merge Test")
         self.git("config", "user.email", "event-merge@localhost")
+        source_root = Path(__file__).resolve().parents[2]
+        (self.repo / "scripts").mkdir()
+        for name in ("hepta_ci_merge.py", "hepta_ci_history.py"):
+            (self.repo / "scripts" / name).write_bytes(
+                (source_root / "scripts" / name).read_bytes()
+            )
         (self.repo / "common").write_text("base\n")
         self.git("add", ".")
         self.git("commit", "-qm", "base")
@@ -152,15 +158,32 @@ class EventMergeWorkflowTests(unittest.TestCase):
         self.tree = self.git("merge-tree", "--write-tree", self.base, self.source)
         self.event = self.merge_record(self.tree, [self.base, self.source])
         self.endpoint = "repos/TrillionniumFoundation/hepta-private-ci/git/"
+
+        def ref(name, sha):
+            return {"ref": "refs/" + name, "object": {"type": "commit", "sha": sha}}
+
         self.responses = {
             self.endpoint + "commits/" + self.event["sha"]: self.event,
-            self.endpoint + "ref/pull/8589/merge": {
-                "object": {"sha": self.event["sha"]}
-            },
+            self.endpoint + "ref/pull/8589/head": ref("pull/8589/head", self.source),
+            self.endpoint + "ref/heads/main": ref("heads/main", self.base),
+            self.endpoint + "ref/pull/8589/merge": ref(
+                "pull/8589/merge", self.event["sha"]
+            ),
         }
+        self.git("update-ref", "refs/heads/fixture-merge", self.event["sha"])
+        self.git("checkout", "--detach", "-q", self.source)
+        origin = self.root / "origin.git"
+        subprocess.check_call(
+            ["git", "clone", "--bare", "-q", str(self.repo), str(origin)]
+        )
+        self.git("remote", "add", "origin", str(origin))
         self.responses_path = self.root / "responses.json"
         self.trace = self.root / "trace.jsonl"
         self.env_path = self.root / "github-env"
+        self.output_path = self.root / "github-output"
+        self.record_path = (
+            self.root / "runner/hepta-command-records/prospective-merge-identity.json"
+        )
         self.bin = self.root / "bin"
         self.bin.mkdir()
 
@@ -169,12 +192,14 @@ class EventMergeWorkflowTests(unittest.TestCase):
             f"#!{sys.executable}\n"
             "import json, os, sys\n"
             "from pathlib import Path\n"
-            "assert len(sys.argv) == 3 and sys.argv[1] == 'api'\n"
+            "if not ((len(sys.argv) == 3 and sys.argv[1] == 'api') or\n"
+            "        (len(sys.argv) == 5 and sys.argv[1:4] == ['api', '--method', 'GET'])):\n"
+            "    raise SystemExit(93)\n"
             "with Path(os.environ['FIXTURE_TRACE']).open('a') as f:\n"
             "    f.write(json.dumps(sys.argv[1:]) + '\\n')\n"
             "rows = json.loads(Path(os.environ['FIXTURE_RESPONSES']).read_text())\n"
-            "if sys.argv[2] not in rows: raise SystemExit(91)\n"
-            "print(json.dumps(rows[sys.argv[2]]))\n"
+            "if sys.argv[-1] not in rows: raise SystemExit(91)\n"
+            "print(json.dumps(rows[sys.argv[-1]]))\n"
         )
         gh.chmod(0o700)
         workflow = (
@@ -218,12 +243,16 @@ class EventMergeWorkflowTests(unittest.TestCase):
             os.environ,
             SOURCE_SHA=self.source,
             BASE_SHA=self.declared_base,
+            BASE_REF="main",
             EVENT_MERGE_SHA=self.event["sha"],
             PR_NUMBER="8589",
             REPO="TrillionniumFoundation/hepta-private-ci",
-            GH_TOKEN="fixture-only",
+            GH_TOKEN="",
+            GIT_CONFIG_COUNT="0",
+            PYTHONDONTWRITEBYTECODE="1",
             RUNNER_TEMP=str(self.root / "runner"),
             GITHUB_ENV=str(self.env_path),
+            GITHUB_OUTPUT=str(self.output_path),
             FIXTURE_TRACE=str(self.trace),
             FIXTURE_RESPONSES=str(self.responses_path),
             PATH=str(self.bin) + os.pathsep + os.environ["PATH"],
@@ -247,18 +276,177 @@ class EventMergeWorkflowTests(unittest.TestCase):
 
     def select_live(self, record):
         self.responses[self.endpoint + "commits/" + record["sha"]] = record
-        self.responses[self.endpoint + "ref/pull/8589/merge"] = {
-            "object": {"sha": record["sha"]}
-        }
+        self.responses[self.endpoint + "ref/pull/8589/merge"]["object"]["sha"] = record[
+            "sha"
+        ]
+        self.git(
+            "push",
+            "--quiet",
+            "origin",
+            record["sha"] + ":refs/heads/fixture-" + record["sha"],
+        )
 
-    def test_stale_declared_base_is_resolved_before_the_original_strict_gate(self):
-        original = self.run_step(self.live)
-        self.assertNotEqual(original.returncode, 0)
-        self.assertIn("Architecture base SHA drift", original.stdout)
-        result = self.run_step(self.live, BASE_SHA=self.freeze_base())
+    def assert_live_refusal(self, result, *, phase):
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(
+            result.stderr,
+            "prospective merge identity qualification failed: " + phase + "\n",
+        )
+        record = json.loads(self.record_path.read_text())
+        self.assertEqual(record["phase"], phase)
+        self.assertEqual(record["error_type"], "ValueError")
+        self.assertFalse(record["exact_merge_identity_match"])
+        self.assertFalse(record["native_tests_executed"])
+        self.assertFalse(record["merge_authority"])
+        self.assertEqual(self.env_path.read_text(), f"BASE_SHA={self.base}\n")
+        self.assertFalse(self.output_path.exists())
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.source)
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        return record
+
+    def test_stale_declared_base_and_frozen_base_keep_exact_live_identity(self):
+        for freeze_first in (False, True):
+            with self.subTest(freeze_first=freeze_first):
+                base = self.freeze_base() if freeze_first else self.declared_base
+                result = self.run_step(self.live, BASE_SHA=base)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                record = json.loads(self.record_path.read_text())
+                self.assertEqual(json.loads(result.stdout), record)
+                self.assertTrue(record["exact_merge_identity_match"])
+                self.assertEqual(record["phase"], "verified")
+                self.assertEqual(record["event_base_sha"], base)
+                self.assertEqual(record["base_sha"], self.base)
+                self.assertEqual(record["base_refreshed"], not freeze_first)
+                self.assertEqual(
+                    record["github_merge_parents"], [self.base, self.source]
+                )
+                self.assertEqual(record["github_merge_tree"], self.tree)
+                self.assertEqual(record["expected_tree"], self.tree)
+                self.assertFalse(record["native_tests_executed"])
+                self.assertFalse(record["merge_authority"])
+                prefix = f"BASE_SHA={self.base}\n" if freeze_first else ""
+                self.assertEqual(
+                    self.env_path.read_text(),
+                    prefix
+                    + f"BASE_SHA={self.base}\n"
+                    + f"HEPTA_CI_BASE_REFRESHED={str(not freeze_first).lower()}\n"
+                    + f"GITHUB_PROSPECTIVE_MERGE_SHA={self.event['sha']}\n"
+                    + f"GITHUB_PROSPECTIVE_MERGE_TREE={self.tree}\n",
+                )
+                self.assertEqual(
+                    self.output_path.read_text(),
+                    f"base_sha={self.base}\nexpected_tree={self.tree}\n",
+                )
+                self.assertEqual(self.git("rev-parse", "HEAD"), self.source)
+                self.assertEqual(self.git("status", "--porcelain"), "")
+                self.env_path.unlink()
+                self.output_path.unlink()
+
+    def test_stale_event_with_advanced_main_executes_the_rebuilt_candidate(self):
+        self.freeze_base()
+        self.git("checkout", "--detach", "-q", self.base)
+        (self.repo / "later-only").write_text("new live main\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "main advances after event")
+        live_base = self.git("rev-parse", "HEAD")
+        self.git("push", "--quiet", "origin", live_base + ":refs/heads/later-main")
+        self.git("checkout", "--detach", "-q", self.source)
+        self.responses[self.endpoint + "ref/heads/main"]["object"]["sha"] = live_base
+        result = self.run_step(self.live, BASE_SHA=self.base)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        log = self.root / "runner/hepta-command-records/prospective-merge-identity.txt"
-        self.assertIn("exact_merge_identity_match=true\n", log.read_text())
+        record = json.loads(self.record_path.read_text())
+        self.assertTrue(record["prospective_identity_verified"])
+        self.assertFalse(record["exact_merge_identity_match"])
+        self.assertEqual(record["github_merge_sha"], self.event["sha"])
+        self.assertEqual(record["github_merge_parents"], [self.base, self.source])
+        self.assertNotEqual(record["expected_tree"], self.tree)
+        self.assertIn("HEPTA_CI_BASE_REFRESHED=true\n", self.env_path.read_text())
+        source_root = Path(__file__).resolve().parents[2]
+        action = (
+            source_root / ".github/actions/hepta-synthetic-merge/action.yml"
+        ).read_text()
+        synthetic = textwrap.dedent(action.split("      run: |\n", 1)[1])
+        result = self.run_step(
+            synthetic,
+            BASE_SHA=live_base,
+            AUTHOR_NAME="Event Merge Test",
+            AUTHOR_EMAIL="event-merge@localhost",
+            MESSAGE="Synthetic merge",
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        tested = self.git("rev-parse", "HEAD")
+        self.assertEqual(
+            self.git("show", "-s", "--format=%P", tested), live_base + " " + self.source
+        )
+        workflow = (
+            source_root / ".github/workflows/hepta-architecture-convergence.yml"
+        ).read_text()
+        bind = self.step(workflow, "Bind tested identity")
+        previous_env = self.env_path.read_text()
+        refused = self.run_step(
+            bind, CANDIDATE=tested, LANE="base-merge", EXPECTED_TREE=self.tree
+        )
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertEqual(self.env_path.read_text(), previous_env)
+        accepted = self.run_step(
+            bind,
+            CANDIDATE=tested,
+            LANE="base-merge",
+            EXPECTED_TREE=record["expected_tree"],
+        )
+        self.assertEqual(accepted.returncode, 0, accepted.stdout + accepted.stderr)
+        previous = Path.cwd()
+        try:
+            os.chdir(self.repo)
+            plan = candidate_plan(
+                source=self.source, tested=tested, base=live_base, lane="base-merge"
+            )
+        finally:
+            os.chdir(previous)
+        self.assertTrue(plan["native_execution_required"])
+        self.assertFalse(plan["requires_source_head_success"])
+        command_record = self.root / "refreshed-execution.json"
+        probe = (
+            "import unittest\nfrom pathlib import Path\n"
+            "class FreshTree(unittest.TestCase):\n"
+            " def test_frozen_source_and_new_main_are_both_present(self):\n"
+            "  self.assertEqual(Path('source-only').read_text(), 'source\\n')\n"
+            "  self.assertEqual(Path('later-only').read_text(), 'new live main\\n')\n"
+            "unittest.main()\n"
+        )
+        execution = subprocess.run(
+            [
+                sys.executable,
+                str(source_root / "scripts/hepta_ci_exec.py"),
+                "--output",
+                str(command_record),
+                "--minimum-tests",
+                "1",
+                "--",
+                sys.executable,
+                "-c",
+                probe,
+            ],
+            cwd=self.repo,
+            env=dict(
+                os.environ,
+                SOURCE_SHA=self.source,
+                TESTED_SHA=tested,
+                BASE_SHA=live_base,
+                HEPTA_CI_LANE="base-merge",
+                PYTHONDONTWRITEBYTECODE="1",
+            ),
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+        self.assertEqual(execution.returncode, 0, execution.stdout + execution.stderr)
+        receipt = json.loads(command_record.read_text())
+        self.assertEqual(receipt["status"], "passed")
+        self.assertEqual(receipt["recomputed_merge_tree"], record["expected_tree"])
+        self.assertEqual(receipt["before"]["parents"], [live_base, self.source])
+        self.assertEqual(receipt["observed_passed_tests"], 1)
 
     def test_event_parent_population_and_source_identity_are_required(self):
         for parents in (
@@ -308,33 +496,37 @@ class EventMergeWorkflowTests(unittest.TestCase):
 
     def test_live_base_and_source_drift_remain_refusals(self):
         self.freeze_base()
-        for parents, diagnostic in (
-            ([self.declared_base, self.source], "Architecture base SHA drift"),
-            ([self.base, self.declared_base], "Architecture source SHA drift"),
+        for parents in (
+            [self.declared_base, self.source],
+            [self.base, self.declared_base],
+            [self.source, self.base],
         ):
             with self.subTest(parents=parents):
                 self.select_live(self.merge_record(self.tree, parents))
                 result = self.run_step(self.live, BASE_SHA=self.base)
-                self.assertNotEqual(result.returncode, 0)
-                self.assertIn(diagnostic, result.stdout)
-                self.assertEqual(self.env_path.read_text(), f"BASE_SHA={self.base}\n")
+                record = self.assert_live_refusal(result, phase="live_references")
+                self.assertEqual(record["github_merge_parents"], parents)
+                self.assertEqual(record["base_sha"], self.base)
+                self.assertEqual(record["source_sha"], self.source)
+                self.assertNotIn("github_merge_tree", record)
 
     def test_live_tree_substitution_remains_a_refusal(self):
         self.freeze_base()
         tree = self.git("rev-parse", self.source + "^{tree}")
         self.select_live(self.merge_record(tree, [self.base, self.source]))
         result = self.run_step(self.live, BASE_SHA=self.base)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("Architecture merge tree mismatch", result.stdout)
-        self.assertEqual(self.env_path.read_text(), f"BASE_SHA={self.base}\n")
+        record = self.assert_live_refusal(result, phase="deterministic_tree")
+        self.assertEqual(record["github_merge_parents"], [self.base, self.source])
+        self.assertEqual(record["github_merge_tree"], tree)
+        self.assertEqual(record["expected_tree"], self.tree)
+        self.assertNotEqual(record["github_merge_tree"], record["expected_tree"])
 
     def test_live_merge_parent_count_remains_required(self):
         self.freeze_base()
         self.select_live(self.merge_record(self.tree, [self.source]))
         result = self.run_step(self.live, BASE_SHA=self.base)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("Architecture merge-ref parent mismatch", result.stdout)
-        self.assertEqual(self.env_path.read_text(), f"BASE_SHA={self.base}\n")
+        record = self.assert_live_refusal(result, phase="live_references")
+        self.assertNotIn("github_merge_parents", record)
 
 
 if __name__ == "__main__":

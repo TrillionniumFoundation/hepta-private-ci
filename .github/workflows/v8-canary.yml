@@ -362,6 +362,10 @@ jobs:
           - runner: windows-2025
             target: aarch64-pc-windows-msvc
 
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: "true"
     steps:
       - name: Enable Git long paths before checkout
         shell: pwsh

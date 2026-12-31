@@ -148,6 +148,15 @@ filter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 6 }
 
+# Fill the unchanged production 64 MiB metrics WAL through durable public
+# appends, then verify refusal before backend dispatch. Serialize the real fsync
+# workload with the other capacity cases and keep a bounded harness watchdog.
+[[profile.default.overrides]]
+filter = 'package(codex-hepta-infer-worker-host) & test(full_metrics_wal_rejects_batch_before_backend)'
+test-group = 'hepta_durable_capacity'
+slow-timeout = { period = "30s", terminate-after = 6 }
+retries = 0
+
 # These target-host measurements alternate complete reference and production
 # computations at the same structural ceilings. Run the measurement cases one
 # at a time so their samples do not compete for the same bounded CPU pool.

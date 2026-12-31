@@ -96,6 +96,7 @@ def admit_memory_profile(build, contract, lock):
     expected_profiles = lock.get("memory_profiles")
     assert isinstance(expected_profiles, dict)
     assert build["toolchain"].get("memory_profiles") == expected_profiles
+    assert set(expected_profiles) <= set(build["modules"])
     assert expected_profiles.get(MODULE) == profile
     assert build["toolchain"]["borrowed_buffer_capacity"] == 1_048_576
     assert build["modules"][MODULE]["memory_profile"] == profile
