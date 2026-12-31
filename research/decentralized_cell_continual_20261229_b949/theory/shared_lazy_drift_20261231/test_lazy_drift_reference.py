@@ -93,6 +93,18 @@ class LazyDriftControls(unittest.TestCase):
         self.rejected("InvalidDrift", lambda: advance(clock, edit_for(clock, 9)))
         self.rejected("InvalidBucket", lambda: advance(
             Clock(replace(BUCKET, outcomes=0), 0, 0), edit_for(clock, 0)))
+        fields = ("clock_id", "epoch", "bucket_id", "outcomes", "radius_bits")
+        for good_bucket, convert in ((BUCKET, float), (Bucket(1, 1, 1, 1, 1), bool)):
+            current = new_clock(good_bucket)
+            row = new_row(current, 7)
+            request = edit_for(current, 0)
+            for field in fields:
+                bad_bucket = replace(good_bucket, **{field: convert(getattr(good_bucket, field))})
+                self.assertEqual(bad_bucket, good_bucket)
+                self.rejected("InvalidBucket", lambda bad_bucket=bad_bucket: view(
+                    current, replace(row, bucket=bad_bucket)))
+                self.rejected("InvalidBucket", lambda bad_bucket=bad_bucket: advance(
+                    current, replace(request, bucket=bad_bucket)))
 
     def test_07_reject_bucket_expected_clock_and_sample_binding(self):
         clock = new_clock(BUCKET)

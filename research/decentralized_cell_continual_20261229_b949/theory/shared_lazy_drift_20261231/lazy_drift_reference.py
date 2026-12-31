@@ -69,17 +69,21 @@ def _ceil(numerator, denominator):
     return numerator // denominator + (numerator % denominator != 0)
 
 
-def _clock(clock):
-    _require(type(clock) is Clock and type(clock.bucket) is Bucket, "InvalidBucket")
-    bucket = clock.bucket
+def _bucket(bucket):
+    _require(type(bucket) is Bucket, "InvalidBucket")
     for identity in (bucket.clock_id, bucket.epoch, bucket.bucket_id):
         _uint(identity, MAX_U64, "InvalidBucket")
     _uint(bucket.outcomes, MAX_OUTCOMES, "InvalidBucket")
     _require(bucket.outcomes > 0, "InvalidBucket")
     _uint(bucket.radius_bits, MAX_RADIUS_BITS, "InvalidBucket")
+    return 1 << bucket.radius_bits
+
+
+def _clock(clock):
+    _require(type(clock) is Clock, "InvalidClock")
+    q = _bucket(clock.bucket)
     _uint(clock.tick, MAX_U64, "InvalidClock")
     _uint(clock.cumulative, MAX_U64, "InvalidClock")
-    q = 1 << bucket.radius_bits
     _require(_ceil(clock.cumulative, q) <= clock.tick, "InvalidClock")
     return q
 
@@ -99,6 +103,7 @@ def new_row(clock, row_id):
 def view(clock, row):
     q = _clock(clock)
     _require(type(row) is Row, "InvalidRow")
+    _bucket(row.bucket)
     _require(row.bucket == clock.bucket, "Binding")
     _uint(row.row_id, MAX_U64, "InvalidRow")
     _uint(row.samples, MAX_SAMPLES, "InvalidRow")
@@ -122,6 +127,7 @@ def advance(clock, edit, sampled_row=None):
     q = _clock(clock)
     _require(type(edit) is Edit, "Binding")
     _uint(edit.drift_numerator, q, "InvalidDrift")
+    _bucket(edit.bucket)
     _uint(edit.expected_tick, MAX_U64, "Binding")
     _uint(edit.expected_cumulative, MAX_U64, "Binding")
     _require(edit.bucket == clock.bucket and edit.expected_tick == clock.tick

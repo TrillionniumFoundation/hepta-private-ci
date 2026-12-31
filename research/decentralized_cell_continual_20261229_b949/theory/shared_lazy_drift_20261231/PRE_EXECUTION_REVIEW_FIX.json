@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.shared-lazy-drift.pre-execution-review-fix.v1",
+  "reviewed_unexecuted_source": "1538dc7e0b6803ad4bd08aa0a734757418e1e0cb",
+  "reviewer": "/root/representation_experiment",
+  "finding": "Python dataclass equality alone treats same-valued float/bool bucket fields as equal to integers. The original reference strictly validated only the clock bucket.",
+  "correction": "A shared strict _bucket validator now runs on clock, row and edit buckets. Existing test_06 includes all five equal-valued float fields and all five True fields in a unit-valued bucket, for both row and edit.",
+  "unchanged": [
+    "Rust module and its 12 declared tests",
+    "mathematical valid-integer domain and semigroup/TV proof",
+    "12 Python top-level controls",
+    "6804 prefixes and 6561 paths",
+    "resource limits"
+  ],
+  "before_fix_control_executions": 0,
+  "after_fix_control_executions": 0,
+  "status": "NOT_RUN_PENDING_FIXED_SOURCE_REVIEW"
+}
+
