@@ -1,0 +1,100 @@
+# Page selection and 28 signed score judgements. Unassigned tags never reach a page.
+fn confluence(p0:readbuf,p1:readbuf,p2:readbuf,addr:u32,dst:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(*)
+  out:usize = buffer.len(dst)
+  required:usize = const 252
+  cap:bool = compare.eq(out,required)
+  branch cap clear(p0,p1,p2,addr,dst) bad()
+block clear(u:readbuf,v:readbuf,w:readbuf,idx:u32,z:mutbuf)
+  nil:u8 = const 0
+  _ = buffer.fill(z,nil)
+  mask:u32 = const 255
+  by8:u32 = const 8
+  by16:u32 = const 16
+  by24:u32 = const 24
+  first:u32 = int.shr.checked(idx,by24)
+  ver:u32 = const 9
+  match:bool = compare.eq(first,ver)
+  tx:u32 = int.shr.checked(idx,by16)
+  sx:u32 = int.shr.checked(idx,by8)
+  tag:u32 = bit.and(tx,mask)
+  src:u32 = bit.and(sx,mask)
+  col:u32 = bit.and(idx,mask)
+  rows:u32 = const 8
+  tags:u32 = const 24
+  width:u32 = const 128
+  validtag:bool = compare.lt(tag,tags)
+  validsrc:bool = compare.lt(src,rows)
+  validcol:bool = compare.lt(col,width)
+  a:bool = bool.and(match,validtag)
+  b:bool = bool.and(validsrc,validcol)
+  valid:bool = bool.and(a,b)
+  layer:usize = int.cast(tag) {"mode":"checked"}
+  x:usize = int.cast(src) {"mode":"checked"}
+  j:usize = int.cast(col) {"mode":"checked"}
+  branch valid route(u,v,w,layer,x,j,z) bad()
+block route(ra:readbuf,rb:readbuf,rc:readbuf,rk:usize,rx:usize,rj:usize,rd:mutbuf)
+  eight:usize = const 8
+  lo:bool = compare.lt(rk,eight)
+  branch lo read(ra,rk,rx,rj,rd) rest(rb,rc,rk,rx,rj,rd)
+block rest(sb:readbuf,sc:readbuf,sk:usize,sx0:usize,sj:usize,sd:mutbuf)
+  sixteen:usize = const 16
+  mid:bool = compare.lt(sk,sixteen)
+  branch mid read(sb,sk,sx0,sj,sd) read(sc,sk,sx0,sj,sd)
+block read(hs:readbuf,hk:usize,hx:usize,hj:usize,hd:mutbuf)
+  magic:u64 = const MAGIC
+  length:usize = buffer.len(hs)
+  size:usize = const PAGE
+  ok:bool = compare.eq(length,size)
+  branch ok header(hs,hk,hx,hj,hd,magic) bad()
+block header(cs:readbuf,ck:usize,cx:usize,cj:usize,cd:mutbuf,wanted:u64)
+  base:usize = const 0
+  raw:u64 = buffer.load.u64.le(cs,base)
+  right:bool = compare.eq(raw,wanted)
+  lowmask:usize = const 7
+  prefix:usize = const 8
+  slot:usize = bit.and(ck,lowmask)
+  pos:usize = int.add.checked(prefix,slot)
+  bound:u8 = buffer.load(cs,pos)
+  boundwide:usize = int.cast(bound) {"mode":"checked"}
+  linked:bool = compare.eq(boundwide,ck)
+  lawful:bool = bool.and(right,linked)
+  planes:usize = const 28
+  start:usize = int.mul.checked(slot,planes)
+  branch lawful project(cs,start,cx,cj,cd,base) bad()
+block project(ts:readbuf,tt:usize,tr:usize,tj:usize,td:mutbuf,i:usize)
+  plane:usize = int.add.checked(tt,i)
+  logit:u64 = call score(ts,plane,tr,tj)
+  maximum:u64 = const MAXIMUM
+  minimum:u64 = const MINIMUM
+  high:bool = compare.ge(logit,maximum)
+  low:bool = compare.le(logit,minimum)
+  usable:bool = bool.or(high,low)
+  yes:u8 = const 1
+  no:u8 = const 0
+  bit:u8 = select(high,yes,no)
+  stride:usize = const 8
+  offset:usize = int.mul.checked(i,stride)
+  _ = buffer.store.u64.le(td,offset,logit)
+  values:usize = const 224
+  at:usize = int.add.checked(i,values)
+  _ = buffer.store(td,at,bit)
+  one:usize = const 1
+  next:usize = int.add.checked(i,one)
+  branch usable progress(ts,tt,tr,tj,td,next) refuse(td)
+block progress(asrc:readbuf,ap:usize,ar:usize,aj:usize,ad:mutbuf,k:usize)
+  n:usize = const 28
+  more:bool = compare.lt(k,n)
+  branch more project(asrc,ap,ar,aj,ad,k) done()
+block refuse(od:mutbuf)
+  blank:u8 = const 0
+  _ = buffer.fill(od,blank)
+  declined:u32 = const 2
+  ret(declined)
+block bad()
+  rejected:u32 = const 1
+  ret(rejected)
+block done()
+  success:u32 = const 0
+  ret(success)
+end
