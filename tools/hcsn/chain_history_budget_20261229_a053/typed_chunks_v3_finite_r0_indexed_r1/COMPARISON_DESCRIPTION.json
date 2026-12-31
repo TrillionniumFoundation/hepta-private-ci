@@ -1,0 +1,112 @@
+{
+  "schema": "a053.typed-indexed-r1.public-comparison-description.v1",
+  "status": "DESCRIPTION_NOT_EXECUTION_CONTRACT",
+  "original_plan_sha256": "6ed2355d75433747bbe70c61f6ab255b10fdd7afb4c972dbaddf12d6a490e0a8",
+  "source_inputs": [
+    {
+      "path": "candidate/__init__.py",
+      "bytes": 67,
+      "sha256": "d647014d831c7406a51d573f4581fac3ea4dc3878fe0a0c8b226db59a4dd1f8c"
+    },
+    {
+      "path": "candidate/typed_format_v3.py",
+      "bytes": 9621,
+      "sha256": "a7a19171f5b7fbe5fed5fe488b54ba737a25b96d948b544d2ba68d4a1028c003"
+    },
+    {
+      "path": "candidate/publisher_v3.py",
+      "bytes": 4423,
+      "sha256": "8b86843d9827f62c245ec292918c4a54a16632ade28cb6572b9de842e8ef986a"
+    },
+    {
+      "path": "candidate/reader_v3.py",
+      "bytes": 9739,
+      "sha256": "02bdeef00c8ff6cb65b899fd63ba28eb5d5245f2deee19d3918c28182740a4c2"
+    },
+    {
+      "path": "retained-r0/reader_v3.py",
+      "bytes": 9149,
+      "sha256": "fe8d73aa0b510123cabcd79985189db5aeb73f000bfd39b79beeccdf6ef6a0c7"
+    },
+    {
+      "path": "qualification_tools_r1.py",
+      "bytes": 14858,
+      "sha256": "b14b72caec6d9bad9b71419e9bc95aeffcb5ee588afee7755ab182e42aaa383e"
+    },
+    {
+      "path": "independent_payload_oracle_r1.py",
+      "bytes": 4377,
+      "sha256": "44dc69da2202269c4ca76d12acd55dc715b80badb95ae3cb699c221f01f58eb2"
+    },
+    {
+      "path": "qualify_indexed_r1.py",
+      "bytes": 12603,
+      "sha256": "4bbcb12112ac515be9d524e147ec4bead8381b0c61aa288946c483761613ee15"
+    }
+  ],
+  "private_supervisor_pin": {
+    "path": "run_once_r1.py",
+    "bytes": 15408,
+    "sha256": "66e76182827cfdfe9a6a7ecfa8cec5aaf31d3d07c26491ee4f3de9f3d05fc719"
+  },
+  "author_fixture": {
+    "m": [
+      16,
+      1024,
+      16384
+    ],
+    "chunk_bytes": 8,
+    "F64_word": "0x3ff0000000000000 + i",
+    "F32_word": "0x3f800000 + i",
+    "private_models": false
+  },
+  "groups": [
+    "setup",
+    "functional",
+    "metadata_counts",
+    "first_failure_and_prefix",
+    "LRU",
+    "separate_constructor_and_steady_timing"
+  ],
+  "planned_candidate_counts": {
+    "publisher_attempts": 3,
+    "publisher_returns": 3,
+    "constructor_attempts": 36,
+    "constructor_returns": 36,
+    "read_attempts": 1272,
+    "read_returns": 1258,
+    "statistics_calls": 62,
+    "close_calls": 36
+  },
+  "oracle_counts": {
+    "expected_calls": 1267,
+    "selected_id_calls": 1258,
+    "bundle_verifications": 3
+  },
+  "paired_blocks": 9,
+  "warm_reads_per_member": 1,
+  "timed_reads_per_member": 64,
+  "performance_threshold": null,
+  "limits": {
+    "single_cpu": true,
+    "address_space_bytes": 1073741824,
+    "cpu_soft_seconds": 15,
+    "cpu_hard_seconds": 18,
+    "hard_wall_alarm_seconds": 30,
+    "per_file_bytes": 16777216,
+    "aggregate_postwrite_acceptance_bytes": 41943040,
+    "minimum_available_disk_bytes": 1073741824,
+    "max_provider_calls": 65536,
+    "max_provider_bytes": 1048576,
+    "nofile": 64,
+    "core_bytes": 0,
+    "nice_at_least": 15,
+    "admission_additional_output_allowance_bytes": 41943040,
+    "network": 0,
+    "scientific_subprocesses": 0,
+    "new_threads": 0,
+    "provider_budget_scope": "One global Harness across all36 readers: provider calls and returned bytes are cumulative protocol-wide, not per reader."
+  },
+  "scope": "Fixed Linux CPython 3.14 stdlib comparison; os.statvfs helper. No NumPy, Stem or private NPZ. No cross-platform or production throughput qualification.",
+  "original_R0_qualification_replayed": false
+}
