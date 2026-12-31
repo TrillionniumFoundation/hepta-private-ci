@@ -5,10 +5,15 @@ use crate::Digest32;
 use crate::NonAuthorizingPosture;
 use crate::NumericConversionError;
 use crate::NumericProfileV1;
+#[cfg(not(feature = "hia-native"))]
 use crate::NumericRoundingV1;
 use crate::NumericSignalSchemaV1;
 use crate::StableId;
 use crate::canonical_digest_v1;
+
+#[cfg(feature = "hia-native")]
+#[path = "numeric_conversion_native.rs"]
+mod native;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct NumericSignalV1 {
@@ -64,45 +69,51 @@ pub fn rescale_signal(
     }
     let source_scale = i128::from(source.schema.profile.scale());
     let target_scale = i128::from(target.profile.scale());
-    let mut values = Vec::with_capacity(count);
-    let mut maximum_error = 0;
-    for value in &source.values {
-        let wide = i128::from(*value)
-            .checked_mul(target_scale)
-            .ok_or(NumericConversionError::Overflow)?;
-        let magnitude = wide.unsigned_abs();
-        let divisor = source_scale as u128;
-        let mut quotient = magnitude / divisor;
-        let remainder = magnitude % divisor;
-        match target.profile.rounding() {
-            NumericRoundingV1::TowardZero => {}
-            NumericRoundingV1::NearestTiesEven => {
-                let twice = remainder
-                    .checked_mul(2)
-                    .ok_or(NumericConversionError::Overflow)?;
-                if twice > divisor || (twice == divisor && quotient % 2 == 1) {
-                    quotient = quotient
-                        .checked_add(1)
+    #[cfg(feature = "hia-native")]
+    let (values, maximum_error) = native::rescale(source, target)?;
+    #[cfg(not(feature = "hia-native"))]
+    let (values, maximum_error) = {
+        let mut values = Vec::with_capacity(count);
+        let mut maximum_error = 0;
+        for value in &source.values {
+            let wide = i128::from(*value)
+                .checked_mul(target_scale)
+                .ok_or(NumericConversionError::Overflow)?;
+            let magnitude = wide.unsigned_abs();
+            let divisor = source_scale as u128;
+            let mut quotient = magnitude / divisor;
+            let remainder = magnitude % divisor;
+            match target.profile.rounding() {
+                NumericRoundingV1::TowardZero => {}
+                NumericRoundingV1::NearestTiesEven => {
+                    let twice = remainder
+                        .checked_mul(2)
                         .ok_or(NumericConversionError::Overflow)?;
+                    if twice > divisor || (twice == divisor && quotient % 2 == 1) {
+                        quotient = quotient
+                            .checked_add(1)
+                            .ok_or(NumericConversionError::Overflow)?;
+                    }
                 }
             }
+            let signed = i128::try_from(quotient).map_err(|_| NumericConversionError::Overflow)?;
+            let signed = if wide < 0 { -signed } else { signed };
+            let converted = i64::try_from(signed).map_err(|_| NumericConversionError::Overflow)?;
+            if converted < target.minimum_raw || converted > target.maximum_raw {
+                return Err(NumericConversionError::OutOfRange);
+            }
+            let reconstructed = signed
+                .checked_mul(source_scale)
+                .ok_or(NumericConversionError::Overflow)?;
+            let error = wide
+                .checked_sub(reconstructed)
+                .ok_or(NumericConversionError::Overflow)?
+                .unsigned_abs();
+            maximum_error = maximum_error.max(error);
+            values.push(converted);
         }
-        let signed = i128::try_from(quotient).map_err(|_| NumericConversionError::Overflow)?;
-        let signed = if wide < 0 { -signed } else { signed };
-        let converted = i64::try_from(signed).map_err(|_| NumericConversionError::Overflow)?;
-        if converted < target.minimum_raw || converted > target.maximum_raw {
-            return Err(NumericConversionError::OutOfRange);
-        }
-        let reconstructed = signed
-            .checked_mul(source_scale)
-            .ok_or(NumericConversionError::Overflow)?;
-        let error = wide
-            .checked_sub(reconstructed)
-            .ok_or(NumericConversionError::Overflow)?
-            .unsigned_abs();
-        maximum_error = maximum_error.max(error);
-        values.push(converted);
-    }
+        (values, maximum_error)
+    };
     let output = NumericSignalV1 {
         schema: target.clone(),
         values,

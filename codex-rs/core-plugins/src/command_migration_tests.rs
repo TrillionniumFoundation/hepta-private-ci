@@ -144,3 +144,20 @@ fn command_slug_collisions_are_skipped() {
         Vec::<CommandSource>::new()
     );
 }
+
+#[test]
+fn yaml_description_contract_is_frozen_before_security_parser_migration() {
+    for (raw, expected) in [
+        ("description: Review changes", Some("Review changes")),
+        ("description: '  Review changes  '", Some("Review changes")),
+        ("description: true", Some("true")),
+        ("description: 42", Some("42")),
+        ("description: null", None),
+        ("description: [read, write]", None),
+        ("description:\n  nested: text", None),
+        ("description: !secret text", None),
+        ("description: Review changes\nextra: !secret data", None),
+    ] {
+        assert_eq!(parse_command_description(raw).as_deref(), expected, "{raw}");
+    }
+}

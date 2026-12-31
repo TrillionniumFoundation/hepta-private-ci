@@ -1,0 +1,268 @@
+{
+  "schema": "codex.hia.production-lease-head-buffer-contract.v1",
+  "source_bytes": 41095,
+  "source_sha256": "f51f0b4ec213ec97b0ac805aed8eebf5325debe415d84fd75bc651635b3fad91",
+  "source_authority": {
+    "commit": "9a0eed3d85c12db28075d0c663c50c98645f9068",
+    "tree": "e21fba98073969c13a7b6e6184df19d5545ca22f",
+    "path": "codex-rs/hepta-memory/src/production_writer.rs",
+    "full_source_identity": {
+      "bytes": 156046,
+      "sha256": "e377e2259e1f19418d393db4f24240908cd7215275e1c2ca704e6835dd3cad64",
+      "git_blob": "c2a0e4505ba6b7a22f89da33bd813ec5039ce6f5"
+    },
+    "original_open_function": {
+      "bytes": 5669,
+      "sha256": "1a30eef0e30d489da360b3a57cbceb8e2058a8687a134f47bbebd600c7447751",
+      "git_blob": "1d24381e494a52633f8f98a5916482f7382af6db"
+    },
+    "reference_transform": "Only the private method name/visibility changes; full original body is retained."
+  },
+  "entry": "f0(readbuf,mutbuf,mutbuf)->u32",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "export": "codex_hia_production_lease_head",
+  "request_bytes": 256,
+  "reply_bytes": 264,
+  "workspace_bytes_required": 0,
+  "frame_version": 1,
+  "header_u64_le": [
+    "version=1",
+    "phase:preflight0,locked1",
+    "disposition:Missing0,Active1,ExpiredActive2,Released3,RolledBack4",
+    "head presence0|1",
+    "requested generation",
+    "head generation",
+    "desired authority epoch",
+    "desired owner epoch",
+    "desired expiry",
+    "head authority presence",
+    "head authority value",
+    "head owner presence",
+    "head owner value",
+    "head expiry presence",
+    "head expiry value",
+    "full original fence byte length"
+  ],
+  "byte_spans": {
+    "128..192": "Complete 64-byte result of the existing original grant-bound SHA function.",
+    "192..256": "First min(original length,64) fence bytes, zero padded only when shorter. HIA first requires original length==64 before equality. This exactly decides equality with the complete expected 64-byte string even for longer private inputs; the original full head and string remain intact for CAS."
+  },
+  "wire_admission": "Exact length/version/enums/presence, absent payload zeros and witness padding. Invalid frame precedes output capacity. No business range restriction on u64 values.",
+  "reply": "All 256 request bytes echoed exactly, then u64 action. Original caller admits only phase/disposition/presence edges before effects.",
+  "action_codes": {
+    "1": "preflight proceed (no grant)",
+    "2": "original acquire",
+    "3": "original reopen",
+    "4": "original reopen-expired -> expire -> acquire-after",
+    "5": "original acquire-after terminal head",
+    "16": "original StaleReceipt"
+  },
+  "statuses": {
+    "4294967295": "invalid frame; output untouched",
+    "4294967294": "short output; untouched",
+    "264": "complete response"
+  },
+  "error_order": [
+    "lease id validation",
+    "external verifier",
+    "agent/expiry/opaque-token validation",
+    "original WAL/FULL checks",
+    "original grant-bound fencing digest",
+    "original complete first lease inspection",
+    "HIA preflight stale predicate",
+    "original lifetime writer lock",
+    "original complete second inspection",
+    "HIA locked branch and original Option priority",
+    "original SQLx effects and CAS"
+  ],
+  "unchanged_services": [
+    "full lease-chain/owner/hash validation",
+    "SHA algorithm and domain separators",
+    "clock calls",
+    "writer lock and retention",
+    "SQLx transaction boundaries and errors",
+    "takeover two original transactions and cancellation points",
+    "original complete head passed to CAS",
+    "open_with_live_verifier and per-use revocation checks",
+    "default Rust open body"
+  ],
+  "raw_case_plan": {
+    "case_groups": {
+      "original-arm-and-option-domain": 160,
+      "every-fence-byte": 128,
+      "complete-length-and-byte-witness": 12,
+      "full-u64-generation": 28,
+      "full-u64-option-payload": 84,
+      "logical-length-u64-max": 2,
+      "invalid-length-before-capacity": 256,
+      "invalid-length": 256,
+      "trailing-input": 3,
+      "invalid-domain-before-capacity": 8,
+      "invalid-domain": 8,
+      "absent-option-nonzero-value": 3,
+      "absent-head-nonzero-field": 10,
+      "short-witness-nonzero-padding": 5,
+      "short-output-untouched": 264,
+      "larger-output-tail-untouched": 1
+    },
+    "reentrant_calls": 32,
+    "total_calls": 1260,
+    "target_execution": "NOT_RUN"
+  },
+  "qualification_sources": [
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "bytes": 6570,
+      "sha256": "e06c8d291794352a0ce9a27eec0b42eec27c1709807b4bbe768effe9b872edbf",
+      "git_blob": "9923348990eaef68e945f6d5ded5f182520b6b88"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/production_writer_bootstrap.rs",
+      "bytes": 16823,
+      "sha256": "2404466c5ff243e130efd9ab257b1a48248b1363f39d36f89df3f7ec7081ad6a",
+      "git_blob": "b6c73ae9f3029a7821ebf064106bbc54f843c3a9"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
+      "bytes": 22237,
+      "sha256": "ce4c3529db5243a17de26c192e275ef975e3242c9eef7964beac7ce27191a0ba",
+      "git_blob": "49c44b309f6042521c7687f012bef42fd6ebe78c"
+    },
+    {
+      "path": "codex-rs/hepta-memory/BUILD.bazel",
+      "bytes": 759,
+      "sha256": "9c5d53ec9ec498416cd752cb82b4030604c08d17613cd059e8d03f5db73f2cae",
+      "git_blob": "4db9eebc223382fed238bc9f75d078b45d16035b"
+    },
+    {
+      "path": "codex-rs/hepta-memory/Cargo.toml",
+      "bytes": 2797,
+      "sha256": "98846a1da38504655bc3cbbec6235a77d8663e0942fd415377d4473cb45881ec",
+      "git_blob": "ff7f0b8147a19ba48552f521210c765bb8ead35a"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+      "bytes": 75605,
+      "sha256": "13ea489fc3e401f689b865087a0d103c1c881f69086f43ce35602220a8956f2d",
+      "git_blob": "6b6aae13c98d6939f13066caafcf8c17c12fbfb7"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "bytes": 211920,
+      "sha256": "ce38f10fd5e4b04358418f999eb769078f8101c52af8959f53ee57308c6fddb2",
+      "git_blob": "25c2ef8a61e1c3a9c3579eeeb31315e9f4fa08cf"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_lease_head_codec.rs",
+      "bytes": 5246,
+      "sha256": "c12bb33f1708e1fff7c31d85a724510e789bc2e74e6416d617b44b21b34e54d9",
+      "git_blob": "fbb3ecbdaec07ce08bc1011013dff74a060dc0b6"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_lease_head_native.rs",
+      "bytes": 6000,
+      "sha256": "e7b8b176f5e1cef755f1efbe9fe254fdef0d1236b9210b1d295f4cf7cf682e3c",
+      "git_blob": "d1fcd9160b212c6ceed339c80e38e0f6fa67d8c8"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_lease_head_reference.rs",
+      "bytes": 5818,
+      "sha256": "38a2cc7812887095d0eca655ae85e1e602f7f7e648f487403ffe6bc173a5b042",
+      "git_blob": "434472b1552f098f530c6627b39b0073bcd8cee3"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_lease_head_tests.rs",
+      "bytes": 22642,
+      "sha256": "39e012815a185013bfb686999119d8a519976237a07d8cd349236cea017a5c50",
+      "git_blob": "34087262b18176f75bf8c32b576cb1a6d4a6fc3e"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "bytes": 158777,
+      "sha256": "cadbc0605d956a30138140b4a847c53d937cc5e26318af08aa4c370525fad59e",
+      "git_blob": "530b21b32435a7e94187cc357c611d651ffa31f0"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_writer_lock.rs",
+      "bytes": 4523,
+      "sha256": "a4d36b40adab93336c12117e64dc6ab65b9750869801e8dceca84a6258832dc2",
+      "git_blob": "fea4e57966bdc24d4ced7f276b44decd1b4f1c9c"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 5550,
+      "sha256": "a90f44a736581b1330e91a7ef9799c8b42c20245bcc896296c6b83d20e5bb9c0",
+      "git_blob": "e9703ee4c482996ab3bf91c9bf5e3f59ade6ffb1"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 17191,
+      "sha256": "9e8a7b74012d538ad6e399a70cf56ca3c33cff4f18f2a5bd5683c51a7bd1d27d",
+      "git_blob": "3cea7189d35cd01075e9aa27a3d8ea154839649b"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 29191,
+      "sha256": "c33d9dfb121d269b576d17a149a15d2f153c808876a80ec19f0f28750807b95b",
+      "git_blob": "8b7d0cb05759ca5e36083165a14dd9674bd04b8b"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/production_lease_head.rs",
+      "bytes": 568,
+      "sha256": "11ac807be27330d5ed675607c7969e2e5f9d87f32e4312ec72ab9c85b94ee809",
+      "git_blob": "f1435cbb81c54a3da6656e1f38bd7bb2214809b1"
+    },
+    {
+      "path": "hia/build.py",
+      "bytes": 42577,
+      "sha256": "b3d32db6b7550139d17c7ec495c6440cb3d00e0e7b3d180d2b962016d49b20b2",
+      "git_blob": "20183f3434ba2f60c9f4f51a254d0f7c7a6c7103"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 288623,
+      "sha256": "e53087a897c7ce86a0050fa2c95e74ccd5fa7179aa64c3a641b74d1c6647287f",
+      "git_blob": "8de0097fe68f1de244fcb7cbbb505ab915d6c07d"
+    },
+    {
+      "path": "hia/production_lease_head.hepta",
+      "bytes": 41095,
+      "sha256": "f51f0b4ec213ec97b0ac805aed8eebf5325debe415d84fd75bc651635b3fad91",
+      "git_blob": "ea549bc4fbc5ebb15eb88caf9b366a9eab16320f"
+    },
+    {
+      "path": "hia/tests/production_lease_head_oracle.py",
+      "bytes": 5920,
+      "sha256": "8da1ce175857e573e91aedb4f1344213ed986141e5d12ed743333911e6a48f0d",
+      "git_blob": "d9d843f0591b62b87fe5fc1b10fc437de6898de1"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30729,
+      "sha256": "f329c092770692a47595dcf4cc9d961d7a04d89884d661f1e6aad33bf0888c8c",
+      "git_blob": "1baddaa0e6927fc039720c4bd2ee5c5af5f15060"
+    },
+    {
+      "path": "hia/tests/test_production_lease_head_abi.py",
+      "bytes": 5853,
+      "sha256": "5c2d321ceaa07f5560525ad13754957347c0bd07228193d2f69ecfa88a111db7",
+      "git_blob": "a03740107c0f2036bd5e2092668d7cd80c58152c"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 5761,
+      "sha256": "cb12cde2e71d0770b7b94f5b42cb32d8e55e121bbe5b5a24f88a679008134f59",
+      "git_blob": "dc9603bdf2c39b362d4498d89603b3683067eb0b"
+    }
+  ],
+  "scope": {
+    "source_only": true,
+    "raw_abi_executed": false,
+    "rust_consumer_executed": false,
+    "physical_writer_cutover": false,
+    "pool_retirement": false,
+    "complete_sqlite_backend": false,
+    "independent_authority_provider": false,
+    "persistent_writer_replaced": false
+  }
+}

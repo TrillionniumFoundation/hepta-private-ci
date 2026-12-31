@@ -5,7 +5,30 @@
 //! - `{{{{` for a literal `{{`
 //! - `}}}}` for a literal `}}`
 
+// BEGIN HIA TEMPLATE PARSE MODULE
+#[cfg(feature = "hia-native")]
+mod hia_native_parse;
+// END HIA TEMPLATE PARSE MODULE
+
+// BEGIN HIA TEMPLATE RENDER MODULE
+#[cfg(feature = "hia-native")]
+mod hia_native_render;
+// END HIA TEMPLATE RENDER MODULE
+
+// BEGIN HIA TEMPLATE INDEX MODULES
+#[cfg(feature = "hia-native")]
+mod hia_native_index;
+#[cfg(feature = "hia-native")]
+mod hia_native_placeholders;
+// END HIA TEMPLATE INDEX MODULES
+
+// BEGIN HIA TEMPLATE RENDER MAP IMPORT GUARD
+#[cfg(not(feature = "hia-native"))]
+// END HIA TEMPLATE RENDER MAP IMPORT GUARD
 use std::collections::BTreeMap;
+// BEGIN HIA TEMPLATE PLACEHOLDER SET IMPORT GUARD
+#[cfg(not(feature = "hia-native"))]
+// END HIA TEMPLATE PLACEHOLDER SET IMPORT GUARD
 use std::collections::BTreeSet;
 use std::error::Error;
 use std::fmt;
@@ -114,11 +137,28 @@ enum Segment {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Template {
+    // BEGIN HIA TEMPLATE NATIVE PLACEHOLDER STORAGE
+    #[cfg(feature = "hia-native")]
+    placeholders: hia_native_placeholders::Placeholders,
+    // END HIA TEMPLATE NATIVE PLACEHOLDER STORAGE
+    // BEGIN HIA TEMPLATE ORIGINAL PLACEHOLDER STORAGE GUARD
+    #[cfg(not(feature = "hia-native"))]
+    // END HIA TEMPLATE ORIGINAL PLACEHOLDER STORAGE GUARD
     placeholders: BTreeSet<String>,
     segments: Vec<Segment>,
 }
 
 impl Template {
+    // BEGIN HIA TEMPLATE PARSE NATIVE ENTRY
+    #[cfg(feature = "hia-native")]
+    pub fn parse(source: &str) -> Result<Self, TemplateParseError> {
+        hia_native_parse::parse(source)
+    }
+    // END HIA TEMPLATE PARSE NATIVE ENTRY
+
+    // BEGIN HIA TEMPLATE PARSE ORIGINAL GUARD
+    #[cfg(not(feature = "hia-native"))]
+    // END HIA TEMPLATE PARSE ORIGINAL GUARD
     pub fn parse(source: &str) -> Result<Self, TemplateParseError> {
         let mut placeholders = BTreeSet::new();
         let mut segments = Vec::new();
@@ -171,6 +211,21 @@ impl Template {
         self.placeholders.iter().map(String::as_str)
     }
 
+    // BEGIN HIA TEMPLATE RENDER NATIVE ENTRY
+    #[cfg(feature = "hia-native")]
+    pub fn render<I, K, V>(&self, variables: I) -> Result<String, TemplateRenderError>
+    where
+        I: IntoIterator<Item = (K, V)>,
+        K: AsRef<str>,
+        V: AsRef<str>,
+    {
+        hia_native_render::render(self, variables)
+    }
+    // END HIA TEMPLATE RENDER NATIVE ENTRY
+
+    // BEGIN HIA TEMPLATE RENDER ORIGINAL GUARD
+    #[cfg(not(feature = "hia-native"))]
+    // END HIA TEMPLATE RENDER ORIGINAL GUARD
     pub fn render<I, K, V>(&self, variables: I) -> Result<String, TemplateRenderError>
     where
         I: IntoIterator<Item = (K, V)>,
@@ -220,6 +275,9 @@ where
         .map_err(Into::into)
 }
 
+// BEGIN HIA TEMPLATE PUSH LITERAL ORIGINAL GUARD
+#[cfg(not(feature = "hia-native"))]
+// END HIA TEMPLATE PUSH LITERAL ORIGINAL GUARD
 fn push_literal(segments: &mut Vec<Segment>, literal: &str) {
     if literal.is_empty() {
         return;
@@ -232,6 +290,9 @@ fn push_literal(segments: &mut Vec<Segment>, literal: &str) {
     }
 }
 
+// BEGIN HIA TEMPLATE PLACEHOLDER ORIGINAL GUARD
+#[cfg(not(feature = "hia-native"))]
+// END HIA TEMPLATE PLACEHOLDER ORIGINAL GUARD
 fn parse_placeholder(source: &str, start: usize) -> Result<(String, usize), TemplateParseError> {
     let placeholder_start = start + "{{".len();
     let mut cursor = placeholder_start;
@@ -258,6 +319,9 @@ fn parse_placeholder(source: &str, start: usize) -> Result<(String, usize), Temp
     Err(TemplateParseError::UnterminatedPlaceholder { start })
 }
 
+// BEGIN HIA TEMPLATE RENDER VARIABLE HELPER ORIGINAL GUARD
+#[cfg(not(feature = "hia-native"))]
+// END HIA TEMPLATE RENDER VARIABLE HELPER ORIGINAL GUARD
 fn build_variable_map<I, K, V>(
     variables: I,
 ) -> Result<BTreeMap<String, String>, TemplateRenderError>
@@ -440,3 +504,13 @@ mod tests {
         );
     }
 }
+
+// BEGIN HIA TEMPLATE PRESERVED OWNER TESTS
+#[cfg(test)]
+#[path = "parser_native_tests.rs"]
+mod parser_native_tests;
+
+#[cfg(test)]
+#[path = "render_native_tests.rs"]
+mod render_native_tests;
+// END HIA TEMPLATE PRESERVED OWNER TESTS

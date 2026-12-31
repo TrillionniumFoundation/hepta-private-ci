@@ -1,0 +1,11 @@
+fn validate_identity(value: &str, field: &'static str) -> Result<(), Error> {
+    if value.is_empty()
+        || value.len() > 128
+        || !value
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || b"._:-".contains(&byte))
+    {
+        return Err(Error::InvalidIdentity(field));
+    }
+    Ok(())
+}

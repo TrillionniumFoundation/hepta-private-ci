@@ -8,18 +8,15 @@ use std::sync::Arc;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
-fn plan() -> NeuronFeaturePlanV2 {
-    let id = |s| StableId::new(s).expect("fixture id");
+fn plan() -> issuer::Result<NeuronFeaturePlanV2> {
+    let id = |s| StableId::new(s);
     let d = |s: &str| Digest32::of_bytes(s.as_bytes());
-    let generation = Generation::new(/*value*/ 1).expect("generation");
-    let now = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .expect("clock")
-        .as_millis();
+    let generation = Generation::new(/*value*/ 1)?;
+    let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis();
     let input = vec![1 << 24, -(1 << 23)];
     let snapshot = NeuronFrozenFeatureV1::freeze(
         NeuronSnapshotIdentityV1 {
-            subject_id: id("subject"),
+            subject_id: id("subject")?,
             scope_digest: d("scope"),
             ndu_snapshot_digest: d("ndu"),
             generation,
@@ -30,17 +27,16 @@ fn plan() -> NeuronFeaturePlanV2 {
             source_digest: d("source"),
         },
         input.clone(),
-    )
-    .expect("snapshot");
-    NeuronFeaturePlanV2::freeze(
-        id("worker"),
+    )?;
+    Ok(NeuronFeaturePlanV2::freeze(
+        id("worker")?,
         Arc::new(snapshot),
-        u64::try_from(now).expect("now") + 60_000,
-        id("reservation"),
+        u64::try_from(now)? + 60_000,
+        id("reservation")?,
         NeuronFeatureRequestV1 {
-            request_id: id("request"),
+            request_id: id("request")?,
             generation,
-            model_id: id("model"),
+            model_id: id("model")?,
             encoder_digest: d("encoder"),
             head_digest: d("head"),
             weights_digest: d("weights"),
@@ -49,7 +45,7 @@ fn plan() -> NeuronFeaturePlanV2 {
             expected_output_width: 2,
         },
         NeuronModelRuntimeTupleV1 {
-            model_id: id("model"),
+            model_id: id("model")?,
             model_manifest_digest: d("manifest"),
             weights_digest: d("weights"),
             tokenizer_digest: d("model-tokenizer"),
@@ -58,13 +54,12 @@ fn plan() -> NeuronFeaturePlanV2 {
             runtime_digest: d("runtime"),
             device_digest: d("device"),
         },
-    )
-    .expect("complete V2 plan")
+    )?)
 }
 
 #[test]
 fn complete_proposal_roundtrips_and_every_field_is_bound() -> issuer::Result<()> {
-    let original = plan();
+    let original = plan()?;
     let request = NeuronFeatureGrantRequestV2::from_plan(&original)?;
     let decoded: NeuronFeatureGrantRequestV2 =
         serde_json::from_slice(&serde_json::to_vec(&request)?)?;
@@ -102,7 +97,7 @@ async fn unix_acquisition_leaves_nonce_unclaimed_and_preserves_exact_binding() -
 {
     let root = tempfile::tempdir()?;
     let (authorizer, listener) = issuer::endpoint(root.path()).await?;
-    let plan = plan();
+    let plan = plan()?;
     let before = authorizer.authority.capacity()?;
     let server = tokio::spawn(issuer::serve_once(listener, |request| {
         Ok(serde_json::to_value(issuer::response(request)?)?)
@@ -139,7 +134,7 @@ async fn unsupported_denied_and_old_schema_never_fallback_or_claim() -> issuer::
             };
             Ok(serde_json::to_value(response)?)
         }));
-        let outcome = authorizer.acquire_neuron_feature_v2(&plan()).await;
+        let outcome = authorizer.acquire_neuron_feature_v2(&plan()?).await;
         match mode {
             0 => assert!(matches!(
                 outcome,
@@ -180,7 +175,7 @@ async fn mismatched_grant_or_response_is_rejected_before_claim() -> issuer::Resu
             Ok(serde_json::to_value(response)?)
         }));
         assert!(matches!(
-            authorizer.acquire_neuron_feature_v2(&plan()).await,
+            authorizer.acquire_neuron_feature_v2(&plan()?).await,
             Err(NeuronFeatureGrantAcquisitionErrorV2::InvalidResponse)
         ));
         assert_eq!(authorizer.authority.capacity()?, before);

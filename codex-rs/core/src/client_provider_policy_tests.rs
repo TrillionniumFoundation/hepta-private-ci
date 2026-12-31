@@ -1,13 +1,19 @@
+use std::sync::Arc;
 use std::time::Duration;
 
 use codex_api::ApiError;
 use codex_api::RequestDispatchMetadata;
 use codex_api::ResponseEvent;
 use codex_api::TransportError;
+use codex_extension_api::EphemeralModelInputContributor;
+use codex_extension_api::ExtensionData;
+use codex_extension_api::ExtensionRegistryBuilder;
 use codex_extension_api::ModelProviderAttemptLease;
 use codex_extension_api::ModelProviderPolicyError;
 use codex_extension_api::ModelProviderPolicyFuture;
+use codex_extension_api::ModelProviderRequestKind;
 use codex_extension_api::ModelProviderTerminal;
+use codex_extension_api::ObjectiveMemoryInputOwnerV1;
 use codex_model_provider::SharedModelProvider;
 use codex_model_provider::create_model_provider;
 use codex_model_provider_info::WireApi;
@@ -21,11 +27,15 @@ use codex_rollout_trace::InferenceTraceAttempt;
 use futures::FutureExt;
 use futures::StreamExt;
 use http::StatusCode;
+use pretty_assertions::assert_eq;
 use tokio::sync::oneshot;
 use tokio::sync::oneshot::error::TryRecvError;
 
 use super::ResponseEventMapContext;
 use super::map_response_events;
+use super::should_defer_websocket_prewarm;
+use crate::config::Config;
+use crate::model_provider_policy::ModelProviderPolicyContext;
 use crate::model_provider_policy::ProviderAttemptOwner;
 use crate::model_provider_policy::bytes_sha256;
 use crate::model_provider_policy::canonical_sha256;
@@ -33,6 +43,40 @@ use crate::model_provider_policy::canonical_sha256;
 struct GatedLease {
     terminal: oneshot::Sender<ModelProviderTerminal>,
     acknowledge: oneshot::Receiver<Result<(), ModelProviderPolicyError>>,
+}
+
+#[test]
+fn objective_route_defers_prewarm_without_claiming_a_synthetic_turn() {
+    struct Source;
+    impl EphemeralModelInputContributor for Source {}
+
+    let owner = ObjectiveMemoryInputOwnerV1::new(1).expect("one real turn slot");
+    let mut registry = ExtensionRegistryBuilder::<Config>::new();
+    registry.ephemeral_model_input_contributor(Arc::new(owner.host()));
+    let registry = registry.build();
+    let session = ExtensionData::new("session");
+    let thread = ExtensionData::new("thread");
+    let startup = ExtensionData::new("startup-prewarm");
+    let context = ModelProviderPolicyContext {
+        registry: &registry,
+        session_store: &session,
+        thread_store: &thread,
+        turn_store: &startup,
+        thread_id: "thread".to_owned(),
+        turn_id: "startup-prewarm".to_owned(),
+        request_kind: ModelProviderRequestKind::Prewarm,
+        ephemeral_input_cwd: None,
+    };
+
+    assert!(should_defer_websocket_prewarm(&context));
+    owner
+        .stage("thread", "real-turn", Arc::new(Source))
+        .expect("prewarm must leave the original bounded slot for a real turn");
+    drop(owner);
+    assert!(
+        should_defer_websocket_prewarm(&context),
+        "a retired routing owner cannot enable an unbound startup transport"
+    );
 }
 
 impl ModelProviderAttemptLease for GatedLease {

@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.hia.additional-module-role-template.v1",
+  "dispatch_ready": false,
+  "base_source_commit": "657aefae18ec154269c1701b8e0e74d4eaac6574",
+  "base_source_tree": "adda38f7f54a5c916463eabaa45b53154966a8f6",
+  "base_roles": {
+    "bytes": 72086,
+    "sha256": "fc982d945e85dda0d8fc2c12d95fdee42ba1f458660eea2edbf82efff07e7fc5",
+    "git_blob": "d65c9f7e3d4a1faa7e3865bf70079256593c0d7e"
+  },
+  "preserved_module_count": 70,
+  "preserve_all_existing_module_entries_and_top_level_fields": true,
+  "required_code_commit_binding": "After the real source child, bind its actual commit and HIA blob/SHA, then append exactly this role in a separate metadata child; never use a fabricated revision or transfer qualifications.",
+  "module": {
+    "module": "ndu_preference",
+    "role": "current_opt_in_production",
+    "production_protocol_superseded": false,
+    "replacement": null,
+    "entry_profile": "borrowed-buffers-u32-v1",
+    "hia_source": "hia/ndu_preference.hepta",
+    "production_link_sites": [
+      "codex-rs/utils/hia-native/build.rs"
+    ],
+    "production_entry": "Existing solve_preference_target after original normalization, uniqueness, binding and damping checks. HIA performs the complete bounded preference loop including Q32 nearest-even damping, projection, residuals, revision overflow ordering, convergence and exhaustion. Typed Rust preserves normalized axis identities, state/revision/digest/receipt construction and original error authority.",
+    "consumer_packages": [
+      {
+        "package": "codex-hepta-ndu",
+        "path": "codex-rs/hepta-ndu"
+      },
+      {
+        "package": "codex-hepta-agentd",
+        "path": "codex-rs/hepta-agentd",
+        "via": [
+          {
+            "package": "codex-hepta-ndu",
+            "path": "codex-rs/hepta-ndu"
+          }
+        ]
+      },
+      {
+        "package": "codex-hepta-control-plane",
+        "path": "codex-rs/hepta-control-plane",
+        "via": [
+          {
+            "package": "codex-hepta-ndu",
+            "path": "codex-rs/hepta-ndu"
+          }
+        ]
+      },
+      {
+        "package": "codex-hepta-intelligence",
+        "path": "codex-rs/hepta-intelligence",
+        "via": [
+          {
+            "package": "codex-hepta-ndu",
+            "path": "codex-rs/hepta-ndu"
+          }
+        ]
+      }
+    ],
+    "raw_abi_gate": "test_ndu_preference_abi.py",
+    "source_revision": null,
+    "source_git_blob": "834ddeb92d3e70066f4b9871b60ea16dc70c950a",
+    "source_sha256": "fb937c63f0f0c08b437e1fc2a9a3078cd371b95d6b16e5a376ca0e83fb0292e5"
+  }
+}

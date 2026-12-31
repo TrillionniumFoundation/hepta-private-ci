@@ -37,17 +37,18 @@ impl RetryConfig {
     /// Returns the provider-configured delay before the next host-owned retry.
     ///
     /// `attempt` is the zero-based index of the transport attempt that just
-    /// failed. `None` means the failure or remaining budget is not retryable.
+    /// failed. `Ok(None)` means the failure or remaining budget is not retryable.
+    /// A native boundary rejection is returned before any delay is computed.
     pub fn retry_delay_after_error(
         &self,
         error: &codex_client::TransportError,
         attempt: u64,
-    ) -> Option<Duration> {
+    ) -> Result<Option<Duration>, codex_client::TransportError> {
         let policy = self.to_policy();
-        policy
+        let next = policy
             .retry_on
-            .should_retry(error, attempt, policy.max_attempts)
-            .then(|| codex_client::backoff(policy.base_delay, attempt + 1))
+            .next_retry_attempt(error, attempt, policy.max_attempts)?;
+        Ok(next.map(|next| codex_client::backoff(policy.base_delay, next)))
     }
 }
 
@@ -143,7 +144,8 @@ mod tests {
     use super::*;
 
     #[test]
-    fn retry_delay_preserves_provider_error_and_budget_rules() {
+    fn retry_delay_preserves_provider_error_and_budget_rules()
+    -> Result<(), codex_client::TransportError> {
         let config = RetryConfig {
             max_attempts: 1,
             base_delay: Duration::from_millis(10),
@@ -156,24 +158,24 @@ mod tests {
             config
                 .retry_delay_after_error(
                     &codex_client::TransportError::Network("offline".to_string()),
-                    0,
-                )
+                    /*attempt*/ 0,
+                )?
                 .is_some()
         );
         assert!(
             config
                 .retry_delay_after_error(
                     &codex_client::TransportError::Network("offline".to_string()),
-                    1,
-                )
+                    /*attempt*/ 1,
+                )?
                 .is_none()
         );
         assert!(
             config
                 .retry_delay_after_error(
                     &codex_client::TransportError::Build("invalid request".to_string()),
-                    0,
-                )
+                    /*attempt*/ 0,
+                )?
                 .is_none()
         );
 
@@ -183,9 +185,13 @@ mod tests {
         };
         assert!(
             no_transport_retry
-                .retry_delay_after_error(&codex_client::TransportError::Timeout, 0)
+                .retry_delay_after_error(
+                    &codex_client::TransportError::Timeout,
+                    /*attempt*/ 0
+                )?
                 .is_none()
         );
+        Ok(())
     }
 
     #[test]

@@ -1,0 +1,82 @@
+{
+  "schema": "codex.hia.native-reserve-admission-buffer-contract.v1",
+  "semantic_reference_revision": "900844e7d4873149ca658c6e90bf9ebdf608511e",
+  "semantic_reference_tree": "b5b520122b9d717818b57b59cefa256d7b500836",
+  "source_bytes": 9307,
+  "source_sha256": "00ab96388027f57096458bfa6f612a80d7941c05da97ae4a7957bc2555503682",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "request": {
+    "bytes": 384,
+    "encoding": "little-endian u64 header, bounded raw UTF-8 byte prefixes",
+    "words": [
+      "schema=1",
+      "true_request_id_byte_length",
+      "true_principal_id_byte_length",
+      "true_payload_digest_byte_length",
+      "true_model_byte_length",
+      "worker_generation",
+      "maximum_in_flight",
+      "reserved=0"
+    ],
+    "prefixes": [
+      {
+        "offset": 64,
+        "capacity": 128,
+        "field": "request_id"
+      },
+      {
+        "offset": 192,
+        "capacity": 128,
+        "field": "principal_id"
+      },
+      {
+        "offset": 320,
+        "capacity": 64,
+        "field": "payload_digest"
+      }
+    ],
+    "padding": "Host writes zero padding. HIA ignores bytes beyond each semantic field length and echoes all source bytes; nonzero unused padding is not a semantic error.",
+    "oversize": "Preserve the full u64 length. Oversize is a semantic field error in original order, never a host precheck or malformed-frame error."
+  },
+  "reply": {
+    "bytes": 416,
+    "words_at_0_8": [
+      "schema=1",
+      "status=0..5"
+    ],
+    "source_echo": {
+      "offset": 16,
+      "bytes": 384
+    },
+    "reserved_zero": {
+      "offset": 400,
+      "bytes": 16
+    },
+    "tail": "Bytes after the exact 416-byte reply are untouched."
+  },
+  "workspace_bytes": 0,
+  "returns": {
+    "invalid": 4294967295,
+    "short": 4294967294,
+    "written": 416,
+    "precedence": "Exact source/workspace extents, schema/reserved header, output capacity, then original semantic decisions. Invalid/short never writes output."
+  },
+  "statuses": {
+    "0": "Ok",
+    "1": "InvalidIdentity(native request)",
+    "2": "InvalidIdentity(native principal)",
+    "3": "InvalidDigest(native payload)",
+    "4": "InvalidIdentity(native worker/model)",
+    "5": "CapacityExceeded"
+  },
+  "semantic_order": [
+    "request identity: 1..128 bytes, ASCII alphanumeric or ._:-",
+    "principal identity: same grammar",
+    "payload: exactly 64 bytes, lower hexadecimal, not all zero",
+    "generation nonzero and model 1..256 UTF-8 bytes; no model character restriction",
+    "maximum_in_flight 1..256 inclusive"
+  ],
+  "numeric_domain": "All lengths, generation and maximum_in_flight remain u64. u64::MAX generation is valid. Only already-bounded identity lengths are cast to usize inside HIA.",
+  "host_scope": "Fixed-array lengths and bounded byte copies only. No identity/digest semantic precomputation. Strict reply length/schema/status/source-echo/reserved admission; ABI failure panics with no Rust semantic fallback.",
+  "caller_scope": "Replace only NativeJournal Reserve prefix in place. Outer reserve_native checks, later record/capacity decisions, commit_native and the sole durable writer remain unchanged. No product-wide qualification is implied."
+}

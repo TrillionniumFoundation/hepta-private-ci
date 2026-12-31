@@ -1,0 +1,84 @@
+{
+  "schema": "codex.hia.prompt-local-shadow-encoding.raw-original.v1",
+  "original_commit": "bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4",
+  "original_tree": "17bea794b8fe9e3c3551036877563f9312558910",
+  "original_manifest": "hia/oracles/prompt_local_shadow_encoding/manifest.json",
+  "original_manifest_sha256": "315c0cd00d5d1c2d282a15266980f09d23b08f95a567a748d84ec461a214ce04",
+  "files": [
+    {
+      "original_path": "codex-rs/hepta-types/src/bounded.rs",
+      "retained_path": "hia/oracles/prompt_local_shadow_encoding/types_bounded.rs",
+      "bytes": 3413,
+      "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9",
+      "git_blob": "5b8afd7be362d5383283d03b785b57b6128fa28d"
+    },
+    {
+      "original_path": "codex-rs/hepta-types/src/fixed.rs",
+      "retained_path": "hia/oracles/prompt_local_shadow_encoding/types_fixed.rs",
+      "bytes": 5451,
+      "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc",
+      "git_blob": "b5cf0de5e013e4f6d4416609de0f293d7865203e"
+    },
+    {
+      "original_path": "codex-rs/Cargo.lock",
+      "retained_path": "hia/oracles/prompt_local_shadow_encoding/original_Cargo.lock",
+      "bytes": 423830,
+      "sha256": "fcd12a45523ed451a8d7232f6f07efa3ea88c1fe0364e9870c2a903780c906dd",
+      "git_blob": "77d144f5ffc182d932ad60f0c4418b11feb394c8"
+    }
+  ],
+  "slices": [
+    {
+      "source_path": "hia/oracles/prompt_local_shadow_encoding/optimizer_lib.rs",
+      "retained_path": "hia/oracles/prompt_local_shadow_encoding/original_PromptCandidate.rs.txt",
+      "start": 1966,
+      "end": 2297,
+      "bytes": 331,
+      "sha256": "76cae9691832a771debc7a4f4638954eb2ba16304f69b9550ed60ea705d1f46d",
+      "prefix": "",
+      "suffix": ""
+    },
+    {
+      "source_path": "hia/oracles/prompt_local_shadow_encoding/optimizer_local_shadow.rs",
+      "retained_path": "hia/oracles/prompt_local_shadow_encoding/original_LocalShadowTypes.rs.txt",
+      "start": 2535,
+      "end": 5934,
+      "bytes": 3399,
+      "sha256": "bcbddea86ce75738d446e37f58d7588886e5622727b067ec7bc94a8c9f904c36",
+      "prefix": "",
+      "suffix": ""
+    },
+    {
+      "source_path": "hia/oracles/prompt_local_shadow_encoding/types_digest.rs",
+      "retained_path": "hia/oracles/prompt_local_shadow_encoding/original_Digest32_from_array.rs.txt",
+      "start": 1956,
+      "end": 2036,
+      "bytes": 81,
+      "sha256": "242042bca99781248221d07dc11575b40c62808638b99db0644ea4648b820e78",
+      "prefix": "",
+      "suffix": "\n"
+    },
+    {
+      "source_path": "hia/oracles/prompt_local_shadow_encoding/types_digest.rs",
+      "retained_path": "hia/oracles/prompt_local_shadow_encoding/original_Digest32_of_bytes.rs.txt",
+      "start": 2038,
+      "end": 2224,
+      "bytes": 187,
+      "sha256": "cb717f8762fd0c336006cf902a9fc0f1023a73df21e880c364444374869031dc",
+      "prefix": "",
+      "suffix": "\n"
+    },
+    {
+      "source_path": "hia/oracles/prompt_local_shadow_encoding/types_digest.rs",
+      "retained_path": "hia/oracles/prompt_local_shadow_encoding/original_Digest32_as_array.rs.txt",
+      "start": 3706,
+      "end": 3775,
+      "bytes": 70,
+      "sha256": "c2985baad985930f80e455bca7cfb6e8ba65d4a6e15d3d906f3d142b3facab28",
+      "prefix": "",
+      "suffix": "\n"
+    }
+  ],
+  "scaffolding": "The complete frozen digest source is included byte for byte. Original PromptCandidate, LocalShadow declarations, FixedQ32, StableId and BoundedText retain their source bytes. The three original Digest32 methods execute with a Sha256 forwarding observer that records the input then calls the real original sha2 implementation. Transport decoding only reconstructs typed inputs; it does not compute canonical bytes. Native and original tests execute separately.",
+  "historical_qualification_transferred": false
+}

@@ -44,9 +44,12 @@ use crate::ProcessStream;
 use crate::SpawnSpec;
 use crate::driver::SpawnedProcess;
 
+#[path = "unix_control_io.rs"]
+mod control_io;
 #[path = "unix_process.rs"]
 mod process;
 
+use control_io::ControlStream;
 use process::ReapedExit;
 
 const LOG_CHUNK_BYTES: usize = 4_096;
@@ -497,9 +500,7 @@ fn query_agent_health_once(
         });
     }
 
-    let mut stream = std::os::unix::net::UnixStream::connect(&identity.control_socket)?;
-    stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
-    stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
+    let mut stream = ControlStream::connect(&identity.control_socket, HEALTH_PROBE_IO_TIMEOUT)?;
     stream.write_all(&bytes)?;
     finish_control_request(stream.shutdown(Shutdown::Write))?;
 
@@ -567,7 +568,7 @@ fn drain_io_error(stage: &'static str, source: std::io::Error) -> std::io::Error
     std::io::Error::new(source.kind(), DrainIoError { stage, source })
 }
 
-fn read_agent_drain_response(stream: std::os::unix::net::UnixStream) -> std::io::Result<Vec<u8>> {
+fn read_agent_drain_response(stream: impl Read) -> std::io::Result<Vec<u8>> {
     let mut reader = BufReader::new(stream).take(MAX_CONTROL_FRAME_BYTES + 1);
     let mut response = Vec::new();
     reader
@@ -580,14 +581,8 @@ fn read_agent_drain_frame(
     identity: &AgentHealthProbeIdentity,
     request: &[u8],
 ) -> std::io::Result<Vec<u8>> {
-    let mut stream = std::os::unix::net::UnixStream::connect(&identity.control_socket)
+    let mut stream = ControlStream::connect(&identity.control_socket, HEALTH_PROBE_IO_TIMEOUT)
         .map_err(|error| drain_io_error("connect", error))?;
-    stream
-        .set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))
-        .map_err(|error| drain_io_error("set_read_timeout", error))?;
-    stream
-        .set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))
-        .map_err(|error| drain_io_error("set_write_timeout", error))?;
     stream
         .write_all(request)
         .map_err(|error| drain_io_error("write_request", error))?;
@@ -693,9 +688,7 @@ fn query_matrix_health_once(
         });
     }
 
-    let mut stream = std::os::unix::net::UnixStream::connect(&identity.control_socket)?;
-    stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
-    stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
+    let mut stream = ControlStream::connect(&identity.control_socket, HEALTH_PROBE_IO_TIMEOUT)?;
     stream.write_all(&bytes)?;
     finish_control_request(stream.shutdown(Shutdown::Write))?;
 

@@ -11,6 +11,7 @@ pub use codex_hepta_memory_federation::FederatedCoverageV2;
 pub use codex_hepta_memory_federation::FederatedFailureCoverageV2;
 
 mod cognitive_compact;
+mod cognitive_engram_source;
 mod cognitive_federation;
 mod cognitive_intelligence_writer;
 mod cognitive_kg_store;
@@ -19,6 +20,8 @@ mod cognitive_model;
 mod cognitive_path;
 mod cognitive_retrieval;
 mod cognitive_retrieval_adapter;
+#[cfg(feature = "hia-native")]
+mod cognitive_revision_native;
 mod cognitive_runtime;
 mod cognitive_store;
 mod compact_persistence;
@@ -35,6 +38,51 @@ mod local_compact_hooks;
 mod local_lease_outbox;
 mod local_memory_saga;
 mod local_policy;
+#[cfg(all(
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_env = "gnu",
+    target_arch = "x86_64",
+    target_pointer_width = "64",
+    target_endian = "little"
+))]
+mod local_sqlite_durable_profile;
+#[cfg(all(
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_env = "gnu",
+    target_arch = "x86_64",
+    target_pointer_width = "64",
+    target_endian = "little"
+))]
+mod local_sqlite_error_bridge;
+#[cfg(all(
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_env = "gnu",
+    target_arch = "x86_64",
+    target_pointer_width = "64",
+    target_endian = "little"
+))]
+mod local_sqlite_error_capture;
+#[cfg(all(
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_env = "gnu",
+    target_arch = "x86_64",
+    target_pointer_width = "64",
+    target_endian = "little"
+))]
+mod local_sqlite_fixed_fetch;
+#[cfg(all(
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_env = "gnu",
+    target_arch = "x86_64",
+    target_pointer_width = "64",
+    target_endian = "little"
+))]
+mod local_sqlite_fixed_rows;
 mod local_turn_binding;
 mod logical_turn_registry;
 mod memory_admission;
@@ -61,6 +109,13 @@ pub use lane_c_snapshot::MAX_LANE_C_PAGE_ANCESTRY_REVISIONS;
 pub use lane_c_snapshot::MAX_LANE_C_PAGE_CITATIONS;
 pub use lane_c_snapshot::MAX_LANE_C_SNAPSHOT_PAGE_HEADS;
 
+pub use shared_experience::SharedReplayConsumerBudgetV1;
+pub use shared_experience::SharedReplayConsumerEntryV1;
+pub use shared_experience::SharedReplayConsumerOutcomeV1;
+pub use shared_experience::SharedReplayOwnerV1;
+pub use shared_experience::SharedReplaySourceEvidenceV1;
+pub use shared_experience::with_shared_replay_sources_v1;
+
 pub use codex_hepta_memory_retrieval::RetrievalCandidateIdentityV1;
 pub use cognitive_compact::COGNITIVE_COMPACT_HOOK_NAMESPACE;
 pub use cognitive_compact::COGNITIVE_COMPACT_HOOK_SCHEMA_VERSION;
@@ -77,6 +132,9 @@ pub use cognitive_compact::CompactRejectReason;
 pub use cognitive_compact::CompactSummaryReceipt;
 pub use cognitive_compact::RehydrationPlan;
 pub use cognitive_compact::RehydrationStatus;
+pub use cognitive_engram_source::CognitiveEngramMutationV1;
+pub use cognitive_engram_source::CognitiveEngramPublicationV1;
+pub use cognitive_engram_source::CurrentCognitiveEngramSourceV1;
 pub use cognitive_federation::FederatedMemoryExplanation;
 pub use cognitive_federation::FederatedMemoryReader;
 pub use cognitive_federation::FederatedMemoryRevalidationBinding;
@@ -531,3 +589,7 @@ mod cognitive_test_support;
 #[cfg(test)]
 #[path = "lane_c_snapshot_tests.rs"]
 mod lane_c_snapshot_tests;
+
+#[cfg(test)]
+#[path = "cognitive_revision_tests.rs"]
+mod cognitive_revision_tests;

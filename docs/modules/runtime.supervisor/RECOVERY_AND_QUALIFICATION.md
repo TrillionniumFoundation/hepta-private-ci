@@ -158,6 +158,8 @@ Repository-controlled verification for this change includes at least:
 - `restart_journal` unit tests for durable round-trip and conservative clock rollback handling;
 - `tests/restart_budget.rs` for real supervisor crash/restart scheduling behavior inside one daemon lifetime;
 - `tests/signed_intent_recovery.rs` for fail-closed unresolved intent and exact-digest abort terminalization;
+- `hia/tests/test_supervisor_lifecycle_recovery.py` for current owner-method recovery under an explicitly scripted native ABI refusal, including retained one-shot exits, command fencing and retry-time backoff;
+- `hia/tests/test_supervisor_lifecycle_abi.py` for the actual HIA lifecycle entry and its separately reported owner-recovery regression;
 - the existing release-transition, Matrix companion, lease/adoption, daemon protocol and production-authority tests.
 
 These are test identities, not target-host deployment receipts. CI must pass on the final source commit, and the target-host matrix in section 4 remains required.

@@ -633,6 +633,31 @@ impl fmt::Display for PlannerError {
 
 impl StdError for PlannerError {}
 
+#[cfg(feature = "hia-native")]
+#[path = "snapshot_native.rs"]
+mod snapshot_native;
+
+#[cfg(feature = "hia-native")]
+#[path = "grant_requests_native.rs"]
+mod grant_requests_native;
+
+#[cfg(feature = "hia-native")]
+pub fn collect_snapshot(
+    request: SnapshotRequestV1,
+    owners: Vec<OwnerSummaryV1>,
+) -> Result<GlobalStateSnapshotV1, PlannerError> {
+    snapshot_native::collect(request, owners, false)
+}
+
+#[cfg(feature = "hia-native")]
+pub(crate) fn collect_snapshot_ingress(
+    request: SnapshotRequestV1,
+    owners: Vec<OwnerSummaryV1>,
+) -> Result<GlobalStateSnapshotV1, PlannerError> {
+    snapshot_native::collect(request, owners, true)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn collect_snapshot(
     mut request: SnapshotRequestV1,
     mut owner_summaries: Vec<OwnerSummaryV1>,
@@ -742,6 +767,20 @@ pub fn collect_snapshot(
     Ok(snapshot)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "planner_native.rs"]
+mod native;
+
+#[cfg(feature = "hia-native")]
+pub fn prepare_plan(
+    snapshot: &GlobalStateSnapshotV1,
+    request: PlanningRequestV1,
+) -> Result<PreparedPlanInputV1, PlannerError> {
+    validate_snapshot_for_planning(snapshot, request.now_micros)?;
+    native::prepare(snapshot, request)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn prepare_plan(
     snapshot: &GlobalStateSnapshotV1,
     mut request: PlanningRequestV1,
@@ -822,6 +861,18 @@ pub fn prepare_plan(
     Ok(prepared)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "ndu_binding_native.rs"]
+mod ndu_binding_native;
+
+#[cfg(feature = "hia-native")]
+pub fn bind_ndu_plan_evaluation_v1(
+    input: NduPlanEvaluationInputV1,
+) -> Result<NduPlanEvaluationV1, PlannerError> {
+    ndu_binding_native::bind(input)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn bind_ndu_plan_evaluation_v1(
     mut input: NduPlanEvaluationInputV1,
 ) -> Result<NduPlanEvaluationV1, PlannerError> {
@@ -885,7 +936,28 @@ pub fn bind_ndu_plan_evaluation_v1(
     Ok(evaluation)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "finalize_native.rs"]
+mod finalize_native;
+
 pub fn finalize_plan(
+    snapshot: &GlobalStateSnapshotV1,
+    prepared: &PreparedPlanInputV1,
+    evaluation: &NduPlanEvaluationV1,
+    now_micros: u64,
+) -> Result<FeasiblePlanReceiptV1, PlannerError> {
+    #[cfg(feature = "hia-native")]
+    {
+        finalize_native::finalize(snapshot, prepared, evaluation, now_micros)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        finalize_plan_rust(snapshot, prepared, evaluation, now_micros)
+    }
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn finalize_plan_rust(
     snapshot: &GlobalStateSnapshotV1,
     prepared: &PreparedPlanInputV1,
     evaluation: &NduPlanEvaluationV1,
@@ -982,6 +1054,17 @@ pub fn finalize_plan(
     Ok(receipt)
 }
 
+#[cfg(feature = "hia-native")]
+pub fn request_execution_grants(
+    snapshot: &GlobalStateSnapshotV1,
+    prepared: &PreparedPlanInputV1,
+    receipt: &FeasiblePlanReceiptV1,
+    now_micros: u64,
+) -> Result<GrantRequestSetV1, PlannerError> {
+    grant_requests_native::request(snapshot, prepared, receipt, now_micros)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn request_execution_grants(
     snapshot: &GlobalStateSnapshotV1,
     prepared: &PreparedPlanInputV1,
@@ -1073,6 +1156,7 @@ fn validate_snapshot_for_planning(
     Ok(())
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn validate_candidates(
     snapshot: &GlobalStateSnapshotV1,
     candidates: &mut [PlanCandidateV1],
@@ -1154,6 +1238,7 @@ fn validate_candidates(
     Ok(())
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn validate_reservations(reservations: &[ResourceReservationV1]) -> Result<(), PlannerError> {
     for window in reservations.windows(2) {
         if window[0].axis == window[1].axis {
@@ -1175,6 +1260,7 @@ fn validate_reservations(reservations: &[ResourceReservationV1]) -> Result<(), P
     Ok(())
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn candidate_within_resources(
     candidate: &PlanCandidateV1,
     available: &BTreeMap<StableId, FixedQ32>,
@@ -1205,6 +1291,7 @@ fn candidate_within_resources(
         .all(|(axis, cost)| available.get(axis).is_some_and(|limit| cost <= limit)))
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn validate_evaluation_candidate_set(
     prepared: &PreparedPlanInputV1,
     evaluation: &NduPlanEvaluationV1,
@@ -1277,12 +1364,32 @@ fn stable_id(value: &str) -> Result<StableId, PlannerError> {
     StableId::new(value).map_err(|_| PlannerError::Arithmetic)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "owner_set_digest_native.rs"]
+mod owner_set_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_owner_set(owners: &[StableId]) -> Digest32 {
+    owner_set_digest_native::digest_owner_set(owners)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_owner_set(owners: &[StableId]) -> Digest32 {
     let mut bytes = b"hepta.control.required-owner-set.v1".to_vec();
     push_ids(&mut bytes, owners);
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "snapshot_digest_native.rs"]
+mod snapshot_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_snapshot(snapshot: &GlobalStateSnapshotV1) -> Digest32 {
+    snapshot_digest_native::digest_snapshot(snapshot)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_snapshot(snapshot: &GlobalStateSnapshotV1) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.global-state-snapshot.v1");
@@ -1314,6 +1421,16 @@ fn digest_snapshot(snapshot: &GlobalStateSnapshotV1) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "candidate_digest_native.rs"]
+mod candidate_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_candidates(candidates: &[PlanCandidateV1]) -> Digest32 {
+    candidate_digest_native::digest_candidates(candidates)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_candidates(candidates: &[PlanCandidateV1]) -> Digest32 {
     let mut normalized = candidates.to_vec();
     normalized.sort_by(|left, right| left.candidate_id.cmp(&right.candidate_id));
@@ -1337,6 +1454,16 @@ fn digest_candidates(candidates: &[PlanCandidateV1]) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "prepared_plan_digest_native.rs"]
+mod prepared_plan_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_prepared_plan(prepared: &PreparedPlanInputV1) -> Digest32 {
+    prepared_plan_digest_native::digest_prepared_plan(prepared)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_prepared_plan(prepared: &PreparedPlanInputV1) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.prepared-plan.v1");
@@ -1355,6 +1482,16 @@ fn digest_prepared_plan(prepared: &PreparedPlanInputV1) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "ndu_evaluation_digest_native.rs"]
+mod ndu_evaluation_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_ndu_evaluation(evaluation: &NduPlanEvaluationV1) -> Digest32 {
+    ndu_evaluation_digest_native::digest_ndu_evaluation(evaluation)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_ndu_evaluation(evaluation: &NduPlanEvaluationV1) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.ndu-plan-evaluation-binding.v1");
@@ -1371,6 +1508,16 @@ fn digest_ndu_evaluation(evaluation: &NduPlanEvaluationV1) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "plan_receipt_digest_native.rs"]
+mod plan_receipt_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_plan_receipt(receipt: &FeasiblePlanReceiptV1) -> Digest32 {
+    plan_receipt_digest_native::digest_plan_receipt(receipt)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_plan_receipt(receipt: &FeasiblePlanReceiptV1) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.feasible-plan-receipt.v1");
@@ -1397,6 +1544,16 @@ fn digest_plan_receipt(receipt: &FeasiblePlanReceiptV1) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "grant_request_digest_native.rs"]
+mod grant_request_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_grant_requests(plan_receipt_digest: Digest32, requests: &[GrantRequestV1]) -> Digest32 {
+    grant_request_digest_native::digest_grant_requests(plan_receipt_digest, requests)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_grant_requests(plan_receipt_digest: Digest32, requests: &[GrantRequestV1]) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.grant-request-set.v1");
@@ -1469,3 +1626,7 @@ fn push_len(bytes: &mut Vec<u8>, value: usize) {
 #[cfg(test)]
 #[path = "planner_tests.rs"]
 mod tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "finalize_native_tests.rs"]
+mod finalize_native_tests;

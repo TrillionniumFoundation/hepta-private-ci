@@ -3,6 +3,8 @@
 #![forbid(unsafe_code)]
 
 pub mod durable_v2;
+#[cfg(any(test, feature = "hia-native"))]
+mod loss_accounting_native;
 pub mod operational_contract;
 mod qualified;
 

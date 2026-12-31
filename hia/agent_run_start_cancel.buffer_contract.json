@@ -1,0 +1,187 @@
+{
+  "schema": "codex.hia.agent-run-start-cancel.buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_agent_run_start_cancel",
+  "source_bytes": 22963,
+  "source_sha256": "f3abeefccb2d84fb2ed340f07a4166f42d6b15ce5229362511af17e850bde395",
+  "source_schema": "hepta.hia.program.v9",
+  "input_bytes": 1152,
+  "output_min_bytes": 1216,
+  "workspace_bytes": 0,
+  "original_reference": "hia/tests/fixtures/agent_run_start_cancel/manifest.json",
+  "source_only": true,
+  "historical_qualification_transferred": false,
+  "whole_product_qualified": false,
+  "operations": {
+    "0": "start: complete canonical snapshot equality, existing replay/conflict before admission and both capacity limits",
+    "1": "cancel: revision, acknowledgement expiry, run deadline expiry, then phase and complete Option<String> reason equality",
+    "2": "version2 drain: per-record acknowledgement expiry, run deadline expiry, then cancellation of Admitted/ContextAttached/Dispatched; other phases preserve reason and state",
+    "3": "version3 mark-unresolved-indeterminate: Dispatched/Cancelling move to Indeterminate and clear acknowledgement; existing reason including empty is preserved, revision increments last; the other six phases are unchanged"
+  },
+  "start_words": [
+    "version=1",
+    "operation=0",
+    "existing=0..1",
+    "accepting=0..1",
+    "active_count<=retained_count",
+    "max_active=1..256",
+    "retained_count<=1024",
+    "reserved=0"
+  ],
+  "start_snapshot": {
+    "new_offset": 64,
+    "current_offset": 544,
+    "bytes": 480,
+    "run_id_length_word": 0,
+    "run_id_bytes": [
+      8,
+      136
+    ],
+    "digest_fields": [
+      "request",
+      "objective",
+      "body",
+      "artifact_set",
+      "fence"
+    ],
+    "digest_bytes": [
+      136,
+      456
+    ],
+    "integer_words_at": [
+      456,
+      464,
+      472
+    ],
+    "integer_fields": [
+      "authority_epoch",
+      "generation",
+      "deadline_ms"
+    ],
+    "canonical_padding": "Identity suffix is zero; absent current frame is zero; bytes1024..1152 are zero. All identity bytes, five complete64-byte digests and three completeu64 fields participate in equality."
+  },
+  "cancel_words": [
+    "version=1",
+    "operation=1",
+    "phase=0..7",
+    "revision",
+    "expected_revision",
+    "run_deadline",
+    "now",
+    "ack_present=0..1",
+    "ack_value;zero when absent",
+    "reason_present=0..1",
+    "old_reason_length=0..512;zero when absent",
+    "new_reason_length=1..512",
+    "reserved=0",
+    "reserved=0",
+    "reserved=0",
+    "reserved=0"
+  ],
+  "cancel_strings": {
+    "old_offset": 128,
+    "new_offset": 640,
+    "capacity_each": 512,
+    "padding": "zero after each declared length",
+    "comparison": "Exact UTF-8 bytes including all whitespace and final bytes; the owner validates public string admission before the native seam."
+  },
+  "reply_words": [
+    "version=request version; 1 for start/cancel, 2 for drain, 3 for mark-unresolved-indeterminate",
+    "operation-specific status",
+    "next_phase",
+    "next_revision",
+    "reason_action:0 preserve;1 requested;2 deadline_elapsed",
+    "ack_action:0 preserve;1 clear;2 set",
+    "ack_value;zero unless set",
+    "operation-specific disposition: start/cancel/drain use 0 cancelled-before, 1 cancelling-after, 2 already-terminal, 3 domain error; mark-unresolved uses 0 unchanged, 1 changed, 3 ArithmeticOverflow"
+  ],
+  "start_status": {
+    "0": "admit",
+    "1": "idempotent replay",
+    "2": "Conflict",
+    "3": "AdmissionClosed",
+    "4": "CapacityExceeded"
+  },
+  "cancel_status": {
+    "0": "changed",
+    "1": "idempotent",
+    "2": "StaleRevision",
+    "3": "Conflict",
+    "4": "InvalidTransition",
+    "5": "TerminalObservationRequired",
+    "6": "ArithmeticOverflow"
+  },
+  "reply_echo": "bytes64..1216 exactly echo all1152 request bytes; start reply words2..7 are zero",
+  "frame_precedence": [
+    "invalid size/workspace/version/op/frame before output capacity =>0xffffffff with no writes",
+    "valid frame but output<1216 =>0xfffffffe with no writes",
+    "domain reply including partial errors =>1216"
+  ],
+  "mutations": "Only output prefix1216 changes. Input, zero workspace, output suffix and guards remain unchanged. The host applies validated domain mutations before returning overflow or post-expiry InvalidTransition; invalid ABI replies do not mutate the owner.",
+  "partial_errors": [
+    "Admitted/ContextAttached phase+reason writes precede checked revision increment",
+    "Dispatched phase+reason writes precede checked now+3000, then acknowledgement assignment precedes checked revision increment",
+    "Cancelling acknowledgement expiry sets Indeterminate and clears acknowledgement before revision overflow or post-expiry InvalidTransition",
+    "Mark-unresolved sets Indeterminate, clears acknowledgement and fills only an absent reason before checked revision increment; overflow preserves these partial mutations"
+  ],
+  "owner_before_native": [
+    "start: validate_snapshot including original field/deadline priority, then encode owned map snapshot/counts",
+    "cancel: validate run identity and reason before owned map lookup; HIA owns revision and expiry order",
+    "drain: validate reason and close admissions before ordered per-record calls; HIA owns each expiry and phase/reason/ack/revision mutation, including partial overflow effects",
+    "mark-unresolved: validate public reason before ordered BTreeMap traversal; checked changed count follows each successful native mutation and stops at the first error"
+  ],
+  "unchanged_existing_abi": "agent_run_transition remains separate, including its original operation2 refusal",
+  "qualification": {
+    "raw_gate": "hia/tests/test_agent_run_start_cancel_abi.py",
+    "owner_tests": "codex-hepta-agentd lane_b_start_cancel_native_tests plus complete owner gate",
+    "native_production_admission": "NOT_RUN",
+    "original_cases": 19016,
+    "native_calls_per_symbol": 25259,
+    "concurrent_workers": 8,
+    "concurrent_calls_per_symbol": 256
+  },
+  "drain_extension": {
+    "version": 2,
+    "operation": 2,
+    "frame": "The original cancel frame and padding; expected_revision word is ignored because drain has no caller revision precondition.",
+    "reply": "version2 with existing status/action encoding; status0 changed, status1 unchanged, status6 ArithmeticOverflow. Acknowledgement expiry succeeds after moving to Indeterminate.",
+    "original_reference": "hia/tests/fixtures/agent_run_start_cancel/drain_manifest.json",
+    "old_namespace": "version1 operation2 and version2 operations0/1 remain invalid with no writes",
+    "host_owner": "Public reason validation, admission closure, ordered BTreeMap traversal and unresolved count remain with AgentRunCoordinator.",
+    "raw_gate": "hia/tests/test_agent_run_drain_abi.py",
+    "owner_tests": "codex-hepta-agentd lane_b_drain_native_tests",
+    "native_production_admission": "NOT_RUN",
+    "original_cases": 18120,
+    "native_calls_per_symbol": 19703,
+    "concurrent_workers": 8,
+    "concurrent_calls_per_symbol": 256
+  },
+  "protocol_versions": {
+    "1": [
+      0,
+      1
+    ],
+    "2": [
+      2
+    ],
+    "3": [
+      3
+    ]
+  },
+  "indeterminate_extension": {
+    "version": 3,
+    "operation": 3,
+    "frame": "The original cancel frame and padding; expected_revision, deadline and now are ignored because the original method has no revision or expiry precondition.",
+    "reply": "Version3, status0 changed, status1 unchanged or status6 ArithmeticOverflow. Disposition is 1 changed, 0 unchanged or 3 error.",
+    "original_reference": "hia/tests/fixtures/agent_run_start_cancel/indeterminate_manifest.json",
+    "old_namespace": "Version1 operations2/3, version2 operation3, version3 operations0/1/2, and all other unlisted version/operation pairs remain invalid with no writes. Version1 operations0/1 and version2 operation2 retain their existing behavior and rejection probes.",
+    "host_owner": "Public reason validation, ordered BTreeMap traversal, checked changed count and ordered stop remain with AgentRunCoordinator; admissions are unchanged.",
+    "raw_gate": "hia/tests/test_agent_run_indeterminate_abi.py",
+    "owner_tests": "codex-hepta-agentd lane_b_indeterminate_native_tests",
+    "native_production_admission": "NOT_RUN",
+    "original_cases": 18120,
+    "native_calls_per_symbol": 19723,
+    "concurrent_workers": 8,
+    "concurrent_calls_per_symbol": 256
+  }
+}

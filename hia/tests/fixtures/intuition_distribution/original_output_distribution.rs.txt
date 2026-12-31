@@ -1,0 +1,59 @@
+fn output_distribution(
+    request: &CalibratedDecisionRequestV1,
+    disposition: &CalibratedDispositionV1,
+) -> Result<
+    (
+        Vec<CalibratedCandidatePropensityV1>,
+        ProbabilityQ32,
+        ProbabilityQ32,
+    ),
+    CalibratedError,
+> {
+    let slow_path = matches!(disposition, CalibratedDispositionV1::SlowPath(_));
+    let propensities = request
+        .candidates
+        .iter()
+        .map(|candidate| CalibratedCandidatePropensityV1 {
+            candidate_id: candidate.candidate_id.clone(),
+            probability: if slow_path {
+                ProbabilityQ32::ZERO
+            } else {
+                match &request.assignment {
+                    AssignmentModeV1::Deterministic => match disposition {
+                        CalibratedDispositionV1::Selected(selected)
+                            if selected == &candidate.candidate_id =>
+                        {
+                            ProbabilityQ32::ONE
+                        }
+                        _ => ProbabilityQ32::ZERO,
+                    },
+                    AssignmentModeV1::CounterBased { .. } => candidate.assignment_probability,
+                }
+            },
+        })
+        .collect::<Vec<_>>();
+
+    let abstain_probability = if slow_path {
+        ProbabilityQ32::ZERO
+    } else {
+        match &request.assignment {
+            AssignmentModeV1::Deterministic => {
+                if matches!(disposition, CalibratedDispositionV1::Abstained(_)) {
+                    ProbabilityQ32::ONE
+                } else {
+                    ProbabilityQ32::ZERO
+                }
+            }
+            AssignmentModeV1::CounterBased {
+                abstain_probability,
+                ..
+            } => *abstain_probability,
+        }
+    };
+    let slow_path_probability = if slow_path {
+        ProbabilityQ32::ONE
+    } else {
+        ProbabilityQ32::ZERO
+    };
+    Ok((propensities, abstain_probability, slow_path_probability))
+}

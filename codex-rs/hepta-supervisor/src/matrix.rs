@@ -17,12 +17,12 @@ use crate::ManagedProcess;
 use crate::MatrixAdoptSpec;
 use crate::MatrixSpawnSpec;
 use crate::ProcessDriver;
-use crate::ProcessState;
 use crate::Supervisor;
 use crate::SupervisorError;
 use crate::SupervisorEventKind;
 use crate::lease::MATRIX_PROCESS_LEASE_SCHEMA_VERSION;
 use crate::lease::MatrixProcessLease;
+use crate::lease::MatrixProcessLeaseRemoval;
 use crate::lease::read_matrix_lease;
 use crate::lease::remove_matrix_lease;
 use crate::lease::write_matrix_lease;
@@ -38,6 +38,9 @@ use crate::runtime::MatrixRuntimePhase;
 use crate::runtime::bounded_message;
 use crate::runtime::deadline;
 use crate::runtime::driver_error;
+
+#[path = "matrix_tick.rs"]
+mod tick;
 
 const MAX_MATRIX_BINDING_BYTES: u64 = 65_536;
 static MATRIX_INCARNATION_SEQUENCE: AtomicU64 = AtomicU64::new(1);
@@ -164,6 +167,20 @@ impl<D: ProcessDriver> Supervisor<D> {
                 return;
             }
         }
+        // All fallible deadline validation precedes process ownership.
+        let health_deadline = match deadline(now, self.config.health_timeout) {
+            Ok(deadline) => deadline,
+            Err(error) => {
+                self.degrade_matrix(
+                    agent_id,
+                    slot,
+                    attached_agent_generation,
+                    error.to_string(),
+                    now,
+                );
+                return;
+            }
+        };
         let spec = MatrixSpawnSpec {
             agent_id: agent_id.clone(),
             agent_generation: attached_agent_generation,
@@ -180,7 +197,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             logs_root: record.layout.logs_root().to_path_buf(),
             command,
         };
-        let mut spawned = match self.driver.spawn_matrixd(&spec) {
+        let spawned = match self.driver.spawn_matrixd(&spec) {
             Ok(spawned) => spawned,
             Err(error) => {
                 self.degrade_matrix(
@@ -204,37 +221,11 @@ impl<D: ProcessDriver> Supervisor<D> {
             plane_epoch,
             identity: spawned.identity.clone(),
         };
-        if let Err(error) = write_matrix_lease(record.layout.matrixd_process_lease(), &lease) {
-            let _ = spawned.process.kill();
-            self.degrade_matrix(
-                agent_id,
-                slot,
-                attached_agent_generation,
-                error.to_string(),
-                now,
-            );
-            return;
-        }
-        let health_deadline = match deadline(now, self.config.health_timeout) {
-            Ok(deadline) => deadline,
-            Err(error) => {
-                let _ = spawned.process.kill();
-                let _ = remove_matrix_lease(record.layout.matrixd_process_lease(), &lease);
-                self.degrade_matrix(
-                    agent_id,
-                    slot,
-                    attached_agent_generation,
-                    error.to_string(),
-                    now,
-                );
-                return;
-            }
-        };
         slot.matrix.runtime = Some(MatrixRuntime {
             process: spawned.process,
             identity: spawned.identity,
             attached_agent_generation,
-            release_id: lease.release_id,
+            release_id: lease.release_id.clone(),
             binding_revision: binding.revision,
             binding_digest,
             process_incarnation,
@@ -245,6 +236,23 @@ impl<D: ProcessDriver> Supervisor<D> {
             healthy: false,
             fenced: false,
         });
+        // Publication may fail before or after the final lease appears. The
+        // exact process owner must survive either outcome and any failed signal.
+        if let Err(error) = write_matrix_lease(record.layout.matrixd_process_lease(), &lease) {
+            slot.matrix.exit_lease_removal =
+                Some(MatrixProcessLeaseRemoval::after_failed_publication(
+                    record.layout.matrixd_process_lease(),
+                    &lease,
+                ));
+            let message = match self.kill_matrix_now(agent_id, slot) {
+                Ok(()) => error.to_string(),
+                Err(termination) => {
+                    format!("{error}; Matrix termination request failed: {termination}")
+                }
+            };
+            self.degrade_matrix(agent_id, slot, attached_agent_generation, message, now);
+            return;
+        }
         slot.matrix.retry_at = None;
         slot.matrix.restart_exhausted = false;
         slot.event(
@@ -300,6 +308,14 @@ impl<D: ProcessDriver> Supervisor<D> {
                 && runtime.generation == record.lifecycle.generation
                 && record.lifecycle.lifecycle == AgentLifecycle::Running
         });
+        // Compute the only fallible runtime field before accepting an owner.
+        let phase = if agent_is_exact {
+            MatrixRuntimePhase::AwaitingHealth {
+                deadline: deadline(now, self.config.health_timeout)?,
+            }
+        } else {
+            MatrixRuntimePhase::AwaitingHealth { deadline: now }
+        };
         let spec = MatrixAdoptSpec {
             agent_id: agent_id.clone(),
             agent_generation: lease.attached_agent_generation,
@@ -316,7 +332,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .adopt_matrixd(&spec)
             .map_err(|error| driver_error(agent_id, error))?
         {
-            Adoption::Adopted(process) if agent_is_exact => {
+            Adoption::Adopted(process) => {
                 slot.matrix.configured = true;
                 slot.matrix.runtime = Some(MatrixRuntime {
                     process,
@@ -327,35 +343,33 @@ impl<D: ProcessDriver> Supervisor<D> {
                     binding_digest: lease.binding_digest,
                     process_incarnation: lease.process_incarnation,
                     plane_epoch: lease.plane_epoch,
-                    phase: MatrixRuntimePhase::AwaitingHealth {
-                        deadline: deadline(now, self.config.health_timeout)?,
-                    },
+                    phase,
                     healthy: false,
-                    fenced: false,
+                    fenced: !agent_is_exact,
                 });
-                slot.matrix.degraded = false;
-                slot.matrix.restart_exhausted = false;
-                slot.event(
-                    record.lifecycle.generation,
-                    SupervisorEventKind::MatrixOrphanAdopted,
-                );
-            }
-            Adoption::Adopted(mut process) => {
-                process
-                    .kill()
-                    .map_err(|error| driver_error(agent_id, error))?;
-                remove_matrix_lease(record.layout.matrixd_process_lease(), &lease)?;
-                self.degrade_matrix(
-                    agent_id,
-                    slot,
-                    record.lifecycle.generation,
-                    "Matrix orphan was attached to a non-running agent generation".to_string(),
-                    now,
-                );
-                slot.event(
-                    record.lifecycle.generation,
-                    SupervisorEventKind::MatrixOrphanRejected,
-                );
+                if agent_is_exact {
+                    slot.matrix.degraded = false;
+                    slot.matrix.restart_exhausted = false;
+                    slot.event(
+                        record.lifecycle.generation,
+                        SupervisorEventKind::MatrixOrphanAdopted,
+                    );
+                } else {
+                    // Reject readiness immediately, but retain both the process
+                    // and its exact lease until a terminal poll closes cleanup.
+                    self.degrade_matrix(
+                        agent_id,
+                        slot,
+                        record.lifecycle.generation,
+                        "Matrix orphan was attached to a non-running agent generation".to_string(),
+                        now,
+                    );
+                    slot.event(
+                        record.lifecycle.generation,
+                        SupervisorEventKind::MatrixOrphanRejected,
+                    );
+                    self.kill_matrix_now(agent_id, slot)?;
+                }
             }
             Adoption::Missing => {
                 remove_matrix_lease(record.layout.matrixd_process_lease(), &lease)?;
@@ -419,11 +433,15 @@ impl<D: ProcessDriver> Supervisor<D> {
             kind,
             spawn_generation,
         });
+        if slot.matrix.observed_exit.is_some() {
+            return Ok(true);
+        }
         let mut event_generation = None;
         if !matches!(
             runtime.phase,
             MatrixRuntimePhase::Stopping { .. } | MatrixRuntimePhase::Killing
         ) {
+            runtime.healthy = false;
             runtime.phase = MatrixRuntimePhase::Stopping {
                 deadline: deadline(now, self.config.stop_grace)?,
             };
@@ -444,217 +462,25 @@ impl<D: ProcessDriver> Supervisor<D> {
         agent_id: &AgentId,
         slot: &mut AgentSlot<D::Process>,
     ) -> Result<(), SupervisorError> {
+        if slot.matrix.observed_exit.is_some() {
+            return Ok(());
+        }
         let Some(runtime) = slot.matrix.runtime.as_mut() else {
             return Ok(());
         };
         let mut event_generation = None;
         if !matches!(runtime.phase, MatrixRuntimePhase::Killing) {
+            runtime.healthy = false;
+            runtime.fenced = true;
             runtime
                 .process
                 .kill()
                 .map_err(|error| driver_error(agent_id, error))?;
             runtime.phase = MatrixRuntimePhase::Killing;
-            runtime.fenced = true;
             event_generation = Some(runtime.attached_agent_generation);
         }
         if let Some(generation) = event_generation {
             slot.event(generation, SupervisorEventKind::MatrixKillRequested);
-        }
-        Ok(())
-    }
-
-    pub(crate) fn tick_matrix_companion(
-        &mut self,
-        agent_id: &AgentId,
-        slot: &mut AgentSlot<D::Process>,
-        now: Instant,
-    ) -> Result<(), SupervisorError> {
-        if let Some(mut runtime) = slot.matrix.runtime.take() {
-            let exact_agent = slot.runtime.as_ref().is_some_and(|agent| {
-                agent.healthy
-                    && matches!(agent.phase, crate::runtime::RuntimePhase::Running)
-                    && agent.spawn_generation == runtime.attached_agent_generation
-            });
-            if !exact_agent && !runtime.fenced {
-                runtime
-                    .process
-                    .kill()
-                    .map_err(|error| driver_error(agent_id, error))?;
-                runtime.phase = MatrixRuntimePhase::Killing;
-                runtime.fenced = true;
-                slot.event(
-                    runtime.attached_agent_generation,
-                    SupervisorEventKind::MatrixKillRequested,
-                );
-            }
-            let observation = runtime
-                .process
-                .poll(self.config.driver_poll_batch)
-                .map_err(|error| driver_error(agent_id, error))?;
-            for mut log in observation
-                .logs
-                .into_iter()
-                .take(self.config.driver_poll_batch)
-            {
-                log.bytes.truncate(self.config.max_log_bytes);
-                slot.logs.push(log);
-            }
-            if matches!(&observation.state, ProcessState::ExitedPendingLogs(_)) {
-                runtime.healthy = false;
-                slot.matrix.runtime = Some(runtime);
-                return Ok(());
-            }
-            if let ProcessState::Exited(exit) = observation.state {
-                let record = self.record(agent_id)?;
-                let lease = MatrixProcessLease {
-                    schema_version: MATRIX_PROCESS_LEASE_SCHEMA_VERSION,
-                    agent_id: agent_id.clone(),
-                    attached_agent_generation: runtime.attached_agent_generation,
-                    release_id: runtime.release_id,
-                    binding_revision: runtime.binding_revision,
-                    binding_digest: runtime.binding_digest,
-                    process_incarnation: runtime.process_incarnation,
-                    plane_epoch: runtime.plane_epoch,
-                    identity: runtime.identity,
-                };
-                remove_matrix_lease(record.layout.matrixd_process_lease(), &lease)?;
-                slot.event(
-                    runtime.attached_agent_generation,
-                    SupervisorEventKind::MatrixExited(exit),
-                );
-                let should_restart = slot.deferred_agent_action.is_none()
-                    && (slot.matrix.restart_after_exit || exact_agent);
-                slot.matrix.restart_after_exit = false;
-                if should_restart {
-                    self.degrade_matrix(
-                        agent_id,
-                        slot,
-                        runtime.attached_agent_generation,
-                        "Matrix companion exited while its agent remained healthy".to_string(),
-                        now,
-                    );
-                }
-            } else {
-                let ProcessState::Running { healthy, .. } = observation.state else {
-                    unreachable!("Matrix exited state returned above")
-                };
-                runtime.healthy = healthy;
-                match runtime.phase {
-                    MatrixRuntimePhase::AwaitingHealth { .. } if healthy => {
-                        runtime.phase = MatrixRuntimePhase::Running;
-                        slot.matrix.degraded = false;
-                        slot.matrix.retry_at = None;
-                        slot.matrix.restart_exhausted = false;
-                        slot.matrix.last_error = None;
-                        slot.event(
-                            runtime.attached_agent_generation,
-                            SupervisorEventKind::MatrixHealthy,
-                        );
-                    }
-                    MatrixRuntimePhase::Running if !healthy => {
-                        runtime.phase = MatrixRuntimePhase::Unhealthy {
-                            deadline: deadline(now, self.config.health_timeout)?,
-                        };
-                        slot.matrix.degraded = true;
-                        slot.matrix.last_error =
-                            Some("Matrix health probe lost readiness".to_string());
-                        slot.event(
-                            runtime.attached_agent_generation,
-                            SupervisorEventKind::MatrixDegraded(
-                                "Matrix health probe lost readiness".to_string(),
-                            ),
-                        );
-                    }
-                    MatrixRuntimePhase::Unhealthy { .. } if healthy => {
-                        runtime.phase = MatrixRuntimePhase::Running;
-                        slot.matrix.degraded = false;
-                        slot.matrix.retry_at = None;
-                        slot.matrix.restart_exhausted = false;
-                        slot.matrix.last_error = None;
-                        slot.event(
-                            runtime.attached_agent_generation,
-                            SupervisorEventKind::MatrixHealthy,
-                        );
-                    }
-                    MatrixRuntimePhase::AwaitingHealth { deadline: limit } if now >= limit => {
-                        runtime.phase = MatrixRuntimePhase::Stopping {
-                            deadline: deadline(now, self.config.stop_grace)?,
-                        };
-                        runtime
-                            .process
-                            .request_stop()
-                            .map_err(|error| driver_error(agent_id, error))?;
-                        slot.matrix.restart_after_exit = true;
-                        slot.matrix.degraded = true;
-                        slot.matrix.last_error = Some("Matrix health deadline expired".to_string());
-                        slot.event(
-                            runtime.attached_agent_generation,
-                            SupervisorEventKind::MatrixStopRequested,
-                        );
-                    }
-                    MatrixRuntimePhase::Unhealthy { deadline: limit } if now >= limit => {
-                        runtime.phase = MatrixRuntimePhase::Stopping {
-                            deadline: deadline(now, self.config.stop_grace)?,
-                        };
-                        runtime
-                            .process
-                            .request_stop()
-                            .map_err(|error| driver_error(agent_id, error))?;
-                        slot.matrix.restart_after_exit = true;
-                        slot.matrix.degraded = true;
-                        slot.matrix.last_error = Some("Matrix unhealthy grace expired".to_string());
-                        slot.event(
-                            runtime.attached_agent_generation,
-                            SupervisorEventKind::MatrixStopRequested,
-                        );
-                    }
-                    MatrixRuntimePhase::Stopping { deadline: limit } if now >= limit => {
-                        runtime.phase = MatrixRuntimePhase::Killing;
-                        runtime
-                            .process
-                            .kill()
-                            .map_err(|error| driver_error(agent_id, error))?;
-                        slot.event(
-                            runtime.attached_agent_generation,
-                            SupervisorEventKind::MatrixKillRequested,
-                        );
-                    }
-                    MatrixRuntimePhase::AwaitingHealth { .. }
-                    | MatrixRuntimePhase::Running
-                    | MatrixRuntimePhase::Unhealthy { .. }
-                    | MatrixRuntimePhase::Stopping { .. }
-                    | MatrixRuntimePhase::Killing => {}
-                }
-                slot.matrix.runtime = Some(runtime);
-            }
-        }
-
-        if slot.matrix.runtime.is_none() {
-            if let Some(action) = slot.deferred_agent_action.take() {
-                let applies_to_runtime = slot
-                    .runtime
-                    .as_ref()
-                    .is_some_and(|runtime| runtime.spawn_generation == action.spawn_generation);
-                let lifecycle_allows_action = match action.kind {
-                    DeferredAgentActionKind::Drain => matches!(
-                        self.record(agent_id)?.lifecycle.lifecycle,
-                        AgentLifecycle::Running | AgentLifecycle::Draining
-                    ),
-                    DeferredAgentActionKind::Stop => true,
-                };
-                if applies_to_runtime && lifecycle_allows_action {
-                    match action.kind {
-                        DeferredAgentActionKind::Drain => self.drain_slot(agent_id, slot, now)?,
-                        DeferredAgentActionKind::Stop => self.stop_slot(agent_id, slot, now)?,
-                    }
-                    return Ok(());
-                }
-            }
-            let retry_due = !slot.matrix.restart_exhausted
-                && slot.matrix.retry_at.is_none_or(|retry_at| now >= retry_at);
-            if retry_due {
-                self.start_matrix_companion(agent_id, slot, now);
-            }
         }
         Ok(())
     }
@@ -689,20 +515,30 @@ impl<D: ProcessDriver> Supervisor<D> {
             &mut slot.matrix.restart_window_started_at,
             now,
         ) {
-            RestartSchedule::Retry { attempt, retry_at } => {
+            Ok(RestartSchedule::Retry { attempt, retry_at }) => {
                 if attempt == 1 || slot.matrix.restart_window_started_unix_millis.is_none() {
                     slot.matrix.restart_window_started_unix_millis = Some(wall_now);
                 }
                 slot.matrix.retry_at = Some(retry_at);
                 slot.matrix.restart_exhausted = false;
             }
-            RestartSchedule::Exhausted { attempts } => {
+            Ok(RestartSchedule::Exhausted { attempts }) => {
                 slot.matrix.retry_at = None;
                 slot.matrix.restart_exhausted = true;
                 slot.event(
                     generation,
                     SupervisorEventKind::MatrixRestartBudgetExhausted { attempts },
                 );
+            }
+            Err(error) => {
+                let message = bounded_message(format!(
+                    "Matrix restart backoff could not be calculated: {error}"
+                ));
+                slot.matrix.retry_at = None;
+                slot.matrix.restart_exhausted = true;
+                slot.matrix.last_error = Some(message.clone());
+                slot.event(generation, SupervisorEventKind::MatrixDegraded(message));
+                return;
             }
         }
         if let Err(error) = self.persist_restart_budget(agent_id, slot) {
@@ -789,3 +625,7 @@ fn next_matrix_incarnation(
         plane_epoch,
     ))
 }
+
+#[cfg(test)]
+#[path = "matrix_owner_tests.rs"]
+mod tests;

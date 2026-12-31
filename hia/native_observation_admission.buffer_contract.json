@@ -1,0 +1,410 @@
+{
+  "authoring_change": {
+    "change": "Replace full concatenated output tails with at most three ordered pair windows; add exact continuation framing and defer successful admission until complete coverage. Original predicates, normalization literals and writer ownership remain.",
+    "previous_source_sha256": "23615c629a4e7f4ca1b64122873b370f2aa0526a6771dc5c1f71f81c6e84647a",
+    "reason": "Keep every source/output/workspace loan within the unchanged locked 1 MiB borrowed profile while retaining the original full 1 MiB output domain."
+  },
+  "authoring_evidence": {
+    "original_reference": {
+      "cases": 7186,
+      "checked_optimized_full_stream_equal": true,
+      "macos_rust_only": true,
+      "report_sha256": "497ae125bd16000fff7f92a1f0450a789c891c9418e9e70e5e542cf269940e30"
+    },
+    "scope": "Historical authoring evidence only; current qualification is reported by the original build/ABI/owner gates.",
+    "window_hia_static_report_sha256": "873cd63d8e58aef52394641fd2b173a11d10a9879ce67f206178b14b59237adb"
+  },
+  "borrowed_buffer_capacity": 1048576,
+  "byte_comparisons": "All assignment and Conflict string equalities occur in HIA. Rust encodes typed values, lengths and presence, copies the exact requested windows, verifies the ABI continuation protocol, and never precomputes business equality. Full output equality requires the ordered union of all relevant windows; a single continuation request is a window primitive, not proof that preceding windows ran.",
+  "entry": "f0(source:readbuf,output:mutbuf,workspace:mutbuf)->u32",
+  "failure_returns": {
+    "invalid_frame": 4294967295,
+    "output_unchanged": true,
+    "short_output": 4294967294,
+    "structural_validation_precedes_capacity": true
+  },
+  "module": "native_observation_admission",
+  "original_reference": {
+    "function": "codex-rs/hepta-infer-core/src/native_control.rs::apply_observation",
+    "manifest": "hia/tests/fixtures/native_observation_admission/manifest.json",
+    "manifest_sha256": "527c9ce8bca9a32a64c0dfa637c7c52fe75765cfec4dfd8dd52af94d2e041f69",
+    "revision": "b58586d0a0902236ce92f7ef057b3f4f15a2dd63",
+    "tree": "76c3b956dfa9bd8e39963c2acf8c01ea7b18b49e"
+  },
+  "precedence": [
+    "Missing dispatch and HIA byte comparisons of thread/provider/model/existing turn produce AssignmentMismatch first.",
+    "Current output > 1048576 or present stop reason > 4096 produces CapacityExceeded before digest or normalization.",
+    "Present current terminal digest is checked byte-for-byte by the original lowercase nonzero 64-byte rule.",
+    "Missing claim-time frontier quarantines terminal success before cancellation normalization; cancellation preserves a present stop_reason.",
+    "Runtime.codex terminal correlation and normalized boundary check precede owner-loss reason validation.",
+    "Terminal/status consistency and nonempty-turn requirements precede previous-observation checks.",
+    "Previous owner-loss equality and unverified terminal authority cannot be upgraded; then original terminal status/boundary/output/digest equality and token monotonicity.",
+    "When prior terminal output equality is required, HIA compares each window and suspends before later previous digest/token/current-turn predicates until every output byte has matched. Early mismatch returns the original Conflict. No partial normalization is applied.",
+    "Current nonempty turn identity is validated last, before any caller record mutation."
+  ],
+  "qualification_inputs": [
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/Error.rs.txt",
+      "bytes": 419,
+      "sha256": "7c0e82a0d0383831a22ee5b53654dc88dfa4ddef184275e81fab773a41e42dd6"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/NativeBoundaryStatus.rs.txt",
+      "bytes": 158,
+      "sha256": "02fecfceddd1fc0ecbd91c0aa60e83ccff3676bd191f0e1321819280abfcf658"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/NativeDispatch.rs.txt",
+      "bytes": 2257,
+      "sha256": "fdd5b7ddae8ec67f45568d84367e812915093e80a7ea3c8a9890d88280b27f8b"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/NativeDispatchRejection.rs.txt",
+      "bytes": 251,
+      "sha256": "6f76ba9aa2724c4eb4477aee17266066abd95e0d21a9edc507daf0cc3372bc9a"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/NativeDispatchRejectionStatus.rs.txt",
+      "bytes": 143,
+      "sha256": "dfc3400a257c07f9f9760dddeb0f046d983045c81fa9c013e0db3d17f35316c7"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/NativeOwnerAuthority.rs.txt",
+      "bytes": 251,
+      "sha256": "31aa24d79dfedd30ce3e5c8bd3adba59a68f4706b1b0f6d0099bd96d0005fd81"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/NativeRequest.rs.txt",
+      "bytes": 252,
+      "sha256": "f589eb8ae4bafc205549e24ed0d6d1a2624ebe9a523d722b49f689b1ca5b8d14"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/NativeReservationState.rs.txt",
+      "bytes": 129,
+      "sha256": "616e294c464c45213adb901bae333f218218f95d8b37b82e453d7774b221167b"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/NativeRunOutput.rs.txt",
+      "bytes": 729,
+      "sha256": "d7bfbd38c8b31c314ccbc899c55043df719dabd46ce3eb91f09adf4483af8cb7"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/NativeRunRecord.rs.txt",
+      "bytes": 560,
+      "sha256": "a15cc2f7efc86c9929d56587b9da465de52f97f944d675f6e016bc858091eda7"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/NativeRunStatus.rs.txt",
+      "bytes": 92,
+      "sha256": "e405dd174501e6e105f882f3ad6b44490d52579de6e11cf3ef87989d6e482f2b"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/commit.raw",
+      "bytes": 1195,
+      "sha256": "dbc0139395b7af004d017d35e396be5dea7043fdb149ef7eebf775075719de75"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/manifest.json",
+      "bytes": 11774,
+      "sha256": "527c9ce8bca9a32a64c0dfa637c7c52fe75765cfec4dfd8dd52af94d2e041f69"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/original_apply_observation.rs.txt",
+      "bytes": 4595,
+      "sha256": "857ac6727ece2fbcfe3330855d8d18aac3fdfc11f6094a281a8ee8212f739bfe"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/original_helpers.rs.txt",
+      "bytes": 672,
+      "sha256": "ddb6e5cae84a514cfd8044c1704ca7b24afeff8ba6a384fa14ec8478592a00d0"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/original_oracle_main.rs.txt",
+      "bytes": 11938,
+      "sha256": "e92bd6c267b19a09c3288ded11afdc1f0061b31eaf57a81ebf6396554bd43b98"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/original_reference.rs.txt",
+      "bytes": 10523,
+      "sha256": "c7a02e7beb86fd72c6d861fcc6655b30197a152baf787be702898d97a3dab0da"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/original_types.rs.txt",
+      "bytes": 4795,
+      "sha256": "06919357be885d6acf1fc9f80f5cfe85549030f9c564c8c631a1cc5474a1dad9"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/validate_digest.rs.txt",
+      "bytes": 344,
+      "sha256": "171398c6b480d3aef73fc5ebabad8ad5b19f217108223fbfbc78d6386457fca3"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/validate_identity.rs.txt",
+      "bytes": 327,
+      "sha256": "ccf209eff3afcebbc42e6d33d6ec3b463b7668b8c2e198e08fb264e86e01b8ef"
+    },
+    {
+      "path": "hia/tests/native_observation_admission_cases.py",
+      "bytes": 20368,
+      "sha256": "dfa0b47fbbdb90cf37c1b17b4525c795e022b1794571f2e3140db748be7e738d"
+    },
+    {
+      "path": "hia/tests/native_observation_admission_oracle.py",
+      "bytes": 9456,
+      "sha256": "4bf4cb3c1dbe0e89c62f9b7235be5edac2324285c72a3287fdbc7c643974eb6c"
+    },
+    {
+      "path": "hia/tests/test_native_observation_admission_abi.py",
+      "bytes": 20924,
+      "sha256": "13f1ad61188ef317779bb6ea3f93e2bb1e4091ea5fd559284a8b805f7fcfcab6"
+    }
+  ],
+  "qualification_requirements": {
+    "all_short_output_capacities_on_minimum_frame": true,
+    "borrowed_profile_unchanged": 1048576,
+    "both_actual_native_entries": true,
+    "large_frame_boundary_capacities_and_three_ordered_windows": true,
+    "original_checked_and_optimized_full_utf8_records": true,
+    "original_rust_writer_caller_tests_in_both_modes": true
+  },
+  "reply": {
+    "bytes": "request length + 64",
+    "continuation": {
+      "pending_code": 1024,
+      "pending_next": "request window end",
+      "pending_state": 1,
+      "strict_decoder": "Reject an unknown decision/state, noncanonical next offset, short/extra reply, bad source echo, reserved/trailer bytes, nonprogressing or skipped window, or success before complete coverage. A business rejection may terminate early and leaves record/append unchanged.",
+      "terminal_next": 0,
+      "terminal_state": 2
+    },
+    "decisions": {
+      "0": "unchanged",
+      "1": "AssignmentMismatch",
+      "1024": "continue with the next output window; no admission success or record mutation",
+      "2": "CapacityExceeded",
+      "256": "quarantine and replace reason",
+      "3": "InvalidDigest(native codex terminal correlation)",
+      "4": "TerminalObservationMissing",
+      "5": "InvalidIdentity(owner authority loss reason)",
+      "512": "cancel and insert absent reason",
+      "6": "Conflict",
+      "7": "InvalidIdentity(native turn)",
+      "768": "cancel and keep existing reason"
+    },
+    "header": {
+      "continuation_state_offset": 24,
+      "decision_offset": 8,
+      "next_offset_offset": 32,
+      "reserved_zero_bytes": 8,
+      "reserved_zero_offset": 40,
+      "schema": 2,
+      "schema_offset": 0,
+      "source_length_offset": 16
+    },
+    "literals": {
+      "cancellation": "durable cancellation was requested before terminal observation",
+      "quarantine": "historical runtime.codex dispatch lacks claim-time authority frontier; terminal truth retained but success qualification denied"
+    },
+    "maximum_bytes": 1048576,
+    "normalization_actions": {
+      "0": "leave boundary_status and stop_reason unchanged",
+      "256": "set boundary_status Quarantined; replace stop_reason with exact quarantine literal",
+      "512": "set boundary_status Cancelled; insert exact cancellation literal into absent stop_reason",
+      "768": "set boundary_status Cancelled; preserve already present stop_reason, including empty string"
+    },
+    "source_echo_offset": 48,
+    "trailer_zero_bytes": 16,
+    "trailer_zero_offset": "48 + source length"
+  },
+  "request": {
+    "endian": "little",
+    "enum_tags": {
+      "boundary_status": [
+        "succeeded",
+        "failed",
+        "interrupted",
+        "cancelled",
+        "timed_out",
+        "quarantined",
+        "indeterminate"
+      ],
+      "owner_authority": [
+        "unverified",
+        "observed_ready",
+        "lost"
+      ],
+      "run_status": [
+        "completed",
+        "failed",
+        "interrupted",
+        "indeterminate"
+      ]
+    },
+    "extent": "exactly 9952 + current_window_width + previous_window_width; no fixed 1 MiB allocation for empty output",
+    "fields": {
+      "current_digest": {
+        "capacity": 64,
+        "full_utf8_byte_length_u64": true,
+        "length_offset": 1568,
+        "prefix_offset": 1576
+      },
+      "current_lost_reason": {
+        "capacity": 4096,
+        "full_utf8_byte_length_u64": true,
+        "length_offset": 1712,
+        "prefix_offset": 1720
+      },
+      "current_model": {
+        "capacity": 256,
+        "full_utf8_byte_length_u64": true,
+        "length_offset": 1032,
+        "prefix_offset": 1040
+      },
+      "current_provider": {
+        "capacity": 128,
+        "full_utf8_byte_length_u64": true,
+        "length_offset": 632,
+        "prefix_offset": 640
+      },
+      "current_thread": {
+        "capacity": 128,
+        "full_utf8_byte_length_u64": true,
+        "length_offset": 360,
+        "prefix_offset": 368
+      },
+      "current_turn": {
+        "capacity": 128,
+        "full_utf8_byte_length_u64": true,
+        "length_offset": 1432,
+        "prefix_offset": 1440
+      },
+      "dispatch_provider": {
+        "capacity": 128,
+        "full_utf8_byte_length_u64": true,
+        "length_offset": 496,
+        "prefix_offset": 504
+      },
+      "dispatch_thread": {
+        "capacity": 128,
+        "full_utf8_byte_length_u64": true,
+        "length_offset": 224,
+        "prefix_offset": 232
+      },
+      "previous_digest": {
+        "capacity": 64,
+        "full_utf8_byte_length_u64": true,
+        "length_offset": 1640,
+        "prefix_offset": 1648
+      },
+      "previous_lost_reason": {
+        "capacity": 4096,
+        "full_utf8_byte_length_u64": true,
+        "length_offset": 5816,
+        "prefix_offset": 5824
+      },
+      "record_turn": {
+        "capacity": 128,
+        "full_utf8_byte_length_u64": true,
+        "length_offset": 1296,
+        "prefix_offset": 1304
+      },
+      "request_model": {
+        "capacity": 256,
+        "full_utf8_byte_length_u64": true,
+        "length_offset": 768,
+        "prefix_offset": 776
+      }
+    },
+    "fixed_bytes": 9952,
+    "maximum_bytes": 1048512,
+    "record_domain": {
+      "basis": "The existing Reserve, Dispatch, Started and Observe paths validate these persistent fields before commit, including NativeJournal replay. The encoder asserts these stored bounds; incoming values retain full lengths and clipped prefixes. Out-of-domain manually forged records are not semantic test inputs and are refused structurally, so truncation cannot create false equality.",
+      "contents": "Within those bounds, bytes need not be valid identifiers for the standalone original-function comparison; the HIA performs precisely the comparisons and late current-turn validation of the original function.",
+      "enforced_as_structural_domain": true,
+      "request_model_bytes_at_most": 256,
+      "when_dispatch_present": {
+        "dispatch_provider_bytes_at_most": 128,
+        "dispatch_thread_bytes_at_most": 128
+      },
+      "when_previous_present": {
+        "previous_digest_bytes_at_most_if_present": 64,
+        "previous_lost_reason_bytes_at_most_if_lost": 4096,
+        "previous_output_bytes_at_most": 1048576
+      },
+      "when_record_turn_present": {
+        "record_turn_bytes_at_most": 128
+      }
+    },
+    "schema": 2,
+    "tails": [
+      {
+        "bytes": "current_window_width",
+        "field": "current_output_window",
+        "offset": 9952
+      },
+      {
+        "bytes": "previous_window_width",
+        "field": "previous_output_window",
+        "offset": "9952 + current_window_width"
+      }
+    ],
+    "window": {
+      "bytes_per_side_max": 519280,
+      "continuation_rule": "state 1 requires one of the two positive offsets and a nonempty window; Rust accepts it only after the preceding exact pending reply",
+      "coverage_rule": "a successful result is terminal only when the window end covers both clipped full output lengths",
+      "end_rule": "window_offset + max(current_window_width, previous_window_width)",
+      "immutable_binding": "all original fixed metadata and original owned current/previous UTF-8 bytes remain unchanged across the sequence; each reply echoes its complete request",
+      "initial_offset": 0,
+      "maximum_calls": 3,
+      "offsets": [
+        0,
+        519280,
+        1038560
+      ],
+      "state": {
+        "continuation": 1,
+        "initial": 0
+      },
+      "width_rule": "min(519280, max(min(full_output_length,1048576)-window_offset,0)); actual current and previous widths are calculated independently without equality decisions"
+    },
+    "words": {
+      "0": "schema",
+      "104": "current_tokens_present",
+      "112": "current_tokens",
+      "120": "current_authority",
+      "128": "current_digest_present",
+      "136": "current_stop_present",
+      "144": "current_stop_len",
+      "152": "previous_status",
+      "16": "dispatch",
+      "160": "previous_boundary",
+      "168": "previous_terminal",
+      "176": "previous_tokens_present",
+      "184": "previous_tokens",
+      "192": "previous_authority",
+      "200": "previous_digest_present",
+      "208": "current_output_len",
+      "216": "previous_output_len",
+      "24": "request_digest",
+      "32": "authority_epoch",
+      "40": "revocation_revision",
+      "48": "revocation_head",
+      "56": "record_turn",
+      "64": "cancel",
+      "72": "previous",
+      "8": "reserved",
+      "80": "current_status",
+      "88": "current_boundary",
+      "96": "current_terminal",
+      "9920": "continuation_state",
+      "9928": "window_offset",
+      "9936": "current_window_width",
+      "9944": "previous_window_width"
+    }
+  },
+  "schema": "codex.hia.native-observation-admission-buffer-contract.v2",
+  "source_bytes": 54872,
+  "source_sha256": "de697a9144d04c28e2648a604f9994207668d1c42813ebbfaf829fd98968f655",
+  "unchanged_owner": "The original Rust caller retains record mutation, revision arithmetic, append, lock, replay and token lifecycle. A failed HIA admission yields no record mutation or append.",
+  "workspace_bytes": 0
+}

@@ -1,0 +1,35 @@
+pub fn canonical_policy_profile_digest_v1(
+    profile: &CanonicalPolicyProfileV1,
+) -> Result<Digest32, QualifiedCalibratedError> {
+    validate_profile_shape(profile)?;
+    let mut bytes = b"hepta.intuition.canonical-policy-profile.v1\0".to_vec();
+    push_id(&mut bytes, &profile.profile_id)?;
+    for digest in [
+        profile.policy_digest,
+        profile.objective_class_digest,
+        profile.scorer.model_digest,
+        profile.scorer.feature_schema_digest,
+        profile.scorer.output_schema_digest,
+        profile.scorer.score_semantics_digest,
+        profile.scorer.scorer_contract_digest,
+        profile.calibration_dataset_digest,
+        profile.ood_dataset_digest,
+        profile.calibration_artifact_digest,
+        profile.ood_artifact_digest,
+    ] {
+        bytes.extend_from_slice(digest.as_array());
+    }
+    for value in [
+        profile.generation,
+        profile.valid_from_sequence,
+        profile.expires_after_sequence,
+    ] {
+        bytes.extend_from_slice(&value.to_be_bytes());
+    }
+    bytes.extend_from_slice(&profile.minimum_confidence.raw().to_be_bytes());
+    bytes.extend_from_slice(&profile.maximum_ece_ppm.to_be_bytes());
+    bytes.extend_from_slice(&profile.maximum_ood_false_acceptance_ppm.to_be_bytes());
+    bytes.extend_from_slice(&profile.maximum_in_domain_score.raw().to_be_bytes());
+    bytes.push(risk_rule_code(profile.risk_rule));
+    Ok(Digest32::of_bytes(&bytes))
+}

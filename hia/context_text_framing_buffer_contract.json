@@ -1,0 +1,42 @@
+{
+  "schema": "codex.hia.context-text-framing-buffer.v1",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "source_sha256": "0125ac6ee032cc52f2b9c9202b672c03d14656a371bffca81e88910674c4b1e1",
+  "version": 1,
+  "input": {
+    "header": "Four little-endian u64 words: version, operation, value, content_bytes; followed by the admitted StableId bytes.",
+    "minimum_bytes": 32,
+    "maximum_bytes": 160,
+    "header_operation": {
+      "operation": 0,
+      "value": "selected item count in 0..4096",
+      "content_bytes": 0,
+      "identifier_bytes": 0
+    },
+    "item_operation": {
+      "operation": 1,
+      "value": "role: 0 trusted-instruction, 1 schema, 2 untrusted-evidence",
+      "content_bytes": "1..1048576",
+      "identifier_bytes": "1..128; already admitted StableId, copied without normalization"
+    }
+  },
+  "output": {
+    "header": "hepta.context-canonical-text.v3\nitems {count}\n",
+    "item": "\nitem {id_bytes} {role} {content_bytes}\n{id}\n",
+    "decimal_encoding": "ASCII base ten without padding",
+    "maximum_framing_bytes": 167,
+    "success": "Number of bytes written",
+    "invalid_input": 4294967295,
+    "short_output": 4294967294,
+    "failure_writes": false,
+    "tail_untouched": true
+  },
+  "source_unchanged": true,
+  "workspace_unchanged": true,
+  "host_limits": {
+    "borrowed_buffer_capacity": 1048576,
+    "maximum_context_item_bytes": 1048576,
+    "maximum_serialized_payload_bytes": 16777216
+  },
+  "host_ownership": "Typed admission, item ordering, allocation, whole-payload byte and token budgets, receipt digests and provider effects. Per-item UTF-8 validation uses the existing HIA utf8_stream module."
+}

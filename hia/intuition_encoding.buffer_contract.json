@@ -1,0 +1,156 @@
+{
+  "schema": "codex.hia.intuition-encoding-buffer-contract.v1",
+  "module": "intuition_encoding",
+  "source_bytes": 65997,
+  "source_sha256": "8196f1fa2e95a536291ff263bf8cbcc2ad37a85cf71472095aa7d32d6d83e0cc",
+  "semantic_reference": "f7134ce85523c2b7839941c9b14e3e6b90d2640f:codex-rs/hepta-intuition/src/{calibrated,calibrated_binding,qualified,production_native,production}.rs",
+  "original_manifest": "hia/tests/fixtures/intuition_encoding/manifest.json",
+  "request": {
+    "common_header_words": [
+      "schema=1",
+      "operation=0..8",
+      "total:u32",
+      "cursor:u32"
+    ],
+    "endian": "little",
+    "header_bytes": 32,
+    "id_slot": "u64 byte length; 128 zero-padded bytes; original StableId 1..128-byte ASCII alphanumeric or . _ - : grammar",
+    "operations": {
+      "0": {
+        "name": "candidate-set",
+        "bytes": "32 + 216 * total",
+        "total": "1..128",
+        "row": "id slot; legal, veto, signed utility bits, confidence, OOD and probability as u64; support digest32"
+      },
+      "1": {
+        "name": "candidate-order",
+        "bytes": "32 + 136 * total",
+        "total": "1..128",
+        "row": "id slot, supplied order unchanged"
+      },
+      "2": {
+        "name": "request",
+        "bytes": 1008,
+        "total": "1..128",
+        "identifier_at": 32,
+        "scalar_words_at": 168,
+        "digest32_fields_at": 336,
+        "assignment_stream_at": 976,
+        "reserved_at": 328
+      },
+      "3": {
+        "name": "historical-receipt-prefix",
+        "bytes": 592,
+        "total": "0..u32::MAX",
+        "identifier_at": 32,
+        "scalar_words_at": 168,
+        "disposition_at": 216,
+        "selected_identifier_at": 232,
+        "digest32_fields_at": 368
+      },
+      "4": {
+        "name": "receipt-items",
+        "bytes": "32 + 144 * chunk_count",
+        "chunk_count": "1..1024",
+        "total": "0..u32::MAX",
+        "cursor": "start; cursor + chunk_count <= total",
+        "row": "id slot, probability:u64"
+      },
+      "5": {
+        "name": "receipt-tail",
+        "bytes": 48,
+        "cursor": "must equal total",
+        "fields": [
+          "abstain probability:u64",
+          "slow-path probability:u64"
+        ]
+      },
+      "6": {
+        "name": "receipt-v2",
+        "bytes": 96,
+        "total": 0,
+        "cursor": 0,
+        "fields": [
+          "request digest32",
+          "historical digest32"
+        ]
+      },
+      "7": {
+        "name": "receipt-v3",
+        "bytes": 136,
+        "total": 0,
+        "cursor": 0,
+        "fields": [
+          "request digest32",
+          "profile digest32",
+          "historical digest32",
+          "forced:bool as u64"
+        ]
+      },
+      "8": {
+        "name": "production-receipt-prefix",
+        "bytes": 296,
+        "fields": [
+          "request digest32",
+          "profile digest32",
+          "historical digest32",
+          "risk tag:u64",
+          "risk-rule tag:u64",
+          "disposition tag:u64",
+          "reason tag:u64",
+          "selected ID slot"
+        ]
+      }
+    },
+    "transport_tags": {
+      "risk": "1001..1003",
+      "assignment": "2001 deterministic / 2002 counter",
+      "disposition": "10001 selected / 10002 slow / 10003 abstained",
+      "legacy_slow": "11001..11004",
+      "abstention": "12001..12002",
+      "risk_rule": "13001..13003",
+      "production_slow": "14001..14005"
+    }
+  },
+  "reply": {
+    "header_bytes": 64,
+    "words": [
+      "schema=1",
+      "operation echo",
+      "source length",
+      "payload length",
+      "total echo",
+      "cursor echo",
+      "next cursor (only op 4 advances)",
+      "reserved=0"
+    ],
+    "layout": "header, byte-identical full source echo, canonical payload",
+    "unused_output_tail_unchanged": true,
+    "typed_admission": "Inverse-only full-field comparison; no replacement encoder, no fallback and no digest on failure."
+  },
+  "maximum_source_bytes": 147488,
+  "maximum_reply_bytes": 290912,
+  "workspace_bytes": 0,
+  "buffer_limit": 1048576,
+  "receipt_chunk_rows": 1024,
+  "domain_preservation": [
+    "Candidate encoders alone retain original 1..128 count.",
+    "Historical receipt helper accepts empty, duplicate, non-normalized and >128 propensity lists through original u32 length domain.",
+    "Original field order, ID byte order and signed utility bit patterns are preserved; no sorting or deduplication.",
+    "Generation retains full u64 including zero; encoded ppm fields retain full u32; decision admission remains separate.",
+    "Existing sha2-backed Digest32/Digest32Builder performs the hash; HIA produces the actual canonical preimage."
+  ],
+  "abi_rejection": {
+    "4294967295": "Invalid schema, operation, shape, reserved/padding, transport tag, typed scalar or cursor; nonempty workspace; buffer above profile bound.",
+    "4294967294": "Valid source with insufficient output capacity.",
+    "priority": "Structural checks before output capacity; no source, output or workspace writes on refusal."
+  },
+  "whole_owner_migrated": false,
+  "retained_host_boundaries": [
+    "Standard hash implementation",
+    "RNG owner and supplied draw",
+    "Artifact/profile authentication and admission",
+    "Scoring and profile commitment encoders outside this slice",
+    "All writers, authority and DENY_ALL posture"
+  ]
+}

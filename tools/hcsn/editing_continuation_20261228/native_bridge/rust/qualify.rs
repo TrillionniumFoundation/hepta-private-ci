@@ -1,14 +1,27 @@
 //! One prescribed end-to-end pass; no model/optimizer or timing search here.
-use codex_hcsn_event_bridge::{
-    BridgeSource, EventStemDriver, consumer, source_pins,
-    wire::{Context, Frame, Projection, Q24, Result, pin, q24, require, verified},
-};
+use codex_hcsn_event_bridge::BridgeSource;
+use codex_hcsn_event_bridge::EventStemDriver;
+use codex_hcsn_event_bridge::consumer;
+use codex_hcsn_event_bridge::source_pins;
+use codex_hcsn_event_bridge::wire::Context;
+use codex_hcsn_event_bridge::wire::Frame;
+use codex_hcsn_event_bridge::wire::Projection;
+use codex_hcsn_event_bridge::wire::Q24;
+use codex_hcsn_event_bridge::wire::Result;
+use codex_hcsn_event_bridge::wire::pin;
+use codex_hcsn_event_bridge::wire::q24;
+use codex_hcsn_event_bridge::wire::require;
+use codex_hcsn_event_bridge::wire::verified;
 use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;
 use codex_hepta_neuron::SharedEncoderDriver;
-use codex_hepta_types::{Digest32, Generation, StableId};
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 use serde::Deserialize;
-use serde_json::{Value, json};
-use std::path::{Component, Path};
+use serde_json::Value;
+use serde_json::json;
+use std::path::Component;
+use std::path::Path;
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]

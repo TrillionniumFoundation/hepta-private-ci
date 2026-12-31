@@ -71,6 +71,38 @@ impl ArtifactOwnerCurrentReaderV1 {
         Ok(reader)
     }
 
+    /// Acquire CURRENT using the trusted host clock before and after disk I/O.
+    ///
+    /// Both samples use this owner's signed-head time unit. The final sample
+    /// must not regress, and the same original verifier checks the returned
+    /// head and signer at that time. No earlier view survives an I/O or clock
+    /// error. Final-use consumers still reacquire CURRENT at their own boundary.
+    pub fn current_registry_view_with_clock(
+        &self,
+        mut clock: impl FnMut() -> Result<u64, ArtifactOwnerHostError>,
+    ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
+        let before = clock()?;
+        let view = self.current_registry_view(before)?;
+        let after = clock()?;
+        if after < before {
+            return Err(ArtifactOwnerHostError::CurrentHeadContext);
+        }
+        let signed = view.signed_head();
+        let requirement = RegistryHeadRequirementV1 {
+            registry_id: self.verifier.trust.registry_id.clone(),
+            minimum_generation: signed.witness.generation,
+            expected_predecessor_head_digest: signed.witness.predecessor_head_digest,
+            minimum_authority_epoch: self.verifier.trust.minimum_authority_epoch,
+            now: after,
+        };
+        self.verifier.verify_signed_head(
+            signed,
+            &requirement,
+            /*require_current_signer*/ true,
+        )?;
+        Ok(view)
+    }
+
     fn store_reader(&self) -> ArtifactOwnerStoreReader<'_> {
         ArtifactOwnerStoreReader {
             root: &self.root,
@@ -356,3 +388,7 @@ impl ArtifactOwnerStoreReader<'_> {
         Ok(())
     }
 }
+
+#[cfg(test)]
+#[path = "owner_current_reader_clock_tests.rs"]
+mod clock_tests;

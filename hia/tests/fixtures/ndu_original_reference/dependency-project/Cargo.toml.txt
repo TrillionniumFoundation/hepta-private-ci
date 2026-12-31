@@ -1,0 +1,22 @@
+[package]
+name = "hepta-ndu-original-dependencies"
+version = "0.0.0"
+edition = "2024"
+publish = false
+build = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+
+[workspace]
+resolver = "2"
+
+[lib]
+path = "src/lib.rs"
+doctest = false
+test = false
+bench = false
+
+[dependencies]
+sha2 = { version = "=0.10.9", default-features = true }

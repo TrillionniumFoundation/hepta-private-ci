@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "8024133b32ced62a8c0f64b27892b3b07bd567dc",
-    "tree": "38a20322a93b5ad510e96731f5fd72ed44cefc36"
+    "commit": "9252added692150320f5e94a804b38f496687df3",
+    "tree": "7884f2ed9620627b907a19c937875bcd286f3f5a"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "memory.retrieval",
@@ -57,12 +57,33 @@
       "authority": "none",
       "tests": [
         "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
-        "codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs"
+        "codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs",
+        "codex-rs/hepta-memory-retrieval/src/candidate_union_order_native.rs",
+        "codex-rs/hepta-memory-retrieval/src/generation_bound_order_tests.rs",
+        "hia/tests/test_cognitive_learned_order_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "retrieve",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+          "symbol": "build_candidate_union"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/candidate_union_order_native.rs",
+          "symbol": "order"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/learned_order.rs",
+          "symbol": "cognitive_learned_order"
+        },
+        {
+          "path": "hia/cognitive_learned_order.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "The original generated-input checks, cue/policy/candidate validation, generation binding, per-channel truncation, duplicate/conflict rejection and Q32 arithmetic run before ordering. Under hia-native the final candidate-union permutation delegates to the existing cognitive_learned_order HIA kernel. BTreeMap values already have strictly ascending record ID/revision order; stable original-index ties exactly preserve the original descending-score/ascending-ID/ascending-revision comparator. The typed adapter enforces the original 512 bound, exact response frame and complete permutation before moving whole entries. Transport or malformed replies return NativeBoundary without a Rust fallback. The default branch retains the original comparator. Evidence, full record bytes, canonical digests, admission, recall abstention and DENY_ALL authority remain with the existing owner. This pure computation changes no state writer or external effect and does not establish product qualification."
     },
     {
       "operation": "settle_engram",
@@ -71,12 +92,66 @@
       "state": "source_implemented_not_product_qualified",
       "authority": "none",
       "tests": [
-        "codex-rs/hepta-memory-retrieval/src/engram_tests.rs"
+        "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+        "hia/tests/test_memory_engram_sparse_select_abi.py",
+        "codex-rs/hepta-memory-retrieval/src/engram_coverage_tests.rs",
+        "codex-rs/hepta-memory-retrieval/src/engram_confidence_tests.rs",
+        "hia/tests/test_memory_engram_confidence_abi.py",
+        "hia/tests/fixtures/memory_engram_confidence/reference.rs",
+        "codex-rs/hepta-memory-retrieval/src/engram_expansion_tests.rs",
+        "hia/tests/test_memory_engram_expansion_abi.py",
+        "hia/tests/fixtures/memory_engram_expansion/original_indexed_snapshot.rs.txt"
       ],
       "sourcePathExists": true,
       "designOperation": "engram_settle",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/engram_sparse_selection.rs",
+          "symbol": "select"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/engram_sparse_selection.rs",
+          "symbol": "memory_engram_sparse_select"
+        },
+        {
+          "path": "hia/memory_engram_sparse_select.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/engram_coverage.rs",
+          "symbol": "probability"
+        },
+        {
+          "path": "codex-rs/hepta-types/src/fixed.rs",
+          "symbol": "FixedQ32::checked_div_toward_zero"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/engram_confidence.rs",
+          "symbol": "probability"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/engram_confidence.rs",
+          "symbol": "memory_engram_confidence"
+        },
+        {
+          "path": "hia/memory_engram_confidence.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/engram_expansion.rs",
+          "symbol": "expand"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/engram_expansion.rs",
+          "symbol": "memory_engram_expansion"
+        },
+        {
+          "path": "hia/memory_engram_expansion.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "The original snapshot, policy, cue, union and index validation, recurrence, resource receipts and digest construction remain in the Rust owner. With hia-native selected, sparse_select delegates to memory_engram_sparse_select. The kernel retains the positive-only per-population cutoff before inhibition and clamping, then the global cutoff after inhibition; equal scores retain canonical node ordinal order. The default branch preserves the complete original sparse_select body. The borrowed-buffer adapter validates the entire returned activation frame before changing caller-owned activations and propagates Arithmetic on native refusal or malformed replies without fallback. This pure computation owns no state or external effects and does not establish product execution or activation. Both coverage call sites follow the unchanged 512-candidate validation. The explicit bounded adapter reuses existing FixedQ32 checked division: treating the two counts as raw values computes floor(numerator*2^32/denominator), and the complete bounded intermediate/result fits i64. Zero denominators retain the original zero result. The existing hepta-types/hia-native route performs this division in types_fixed operation 3; no HIA source, ABI, role, link feature or module is added. The complete general usize/u128 ratio remains byte-identical for default/reference use; the complete default/reference active_confidence body and every state owner remain unchanged. Malformed public counts still fail the original earlier owner guards, and an internal bound violation returns Arithmetic without truncation or Rust fallback. After the original owner validation, the opt-in hia-native route delegates weighted active confidence to memory_engram_confidence. Its two actual callers are settle_engram and EngramRecallReceiptV1::validate. At most 448 activation/confidence pairs in [0, 2^32] retain every full product, sum the complete wide numerator, and apply one final unsigned floor division. Empty input remains zero; nonempty zero total activation remains Arithmetic. The default path retains the complete original u128 function. The typed adapter checks exact reply extent, protocol version, semantic tag and probability range, and maps transport refusal or malformed replies to Arithmetic without fallback. Candidate identities, earlier error precedence, full receipt construction and validation, digests, and every state writer retain their original owners. With hia-native, IndexedSnapshot::expand delegates ordered graph expansion to memory_engram_expansion through the typed expansion adapter. All 4096 nodes and 32768 synapses fit the unchanged 1MiB per-buffer ABI: source 557120 bytes, output 32832 bytes, workspace zero. Every signed i64 weight bit is retained and only zero is skipped; Associative and Contradicts alone propagate in reverse. Original edge order, zero-drive seeds, early stopping and the complete private u8 hop/distance domain are preserved. The public policy still limits graph hops to 2. Complete reply echo, finite-distance and seed preservation, range and inert-input consistency checks precede atomic distance publication. The host does not repeat graph traversal or fall back to Rust. The complete original default expand body and frozen Git-blob-bound implementation remain available for differential qualification. Agentd's real owner observation reaches this path through Memory and recall_generated_with_engram; source wiring does not establish complete HIA ownership, product execution, activation or release."
     },
     {
       "operation": "recall_generated_with_engram",
@@ -86,12 +161,51 @@
       "authority": "none",
       "tests": [
         "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
-        "codex-rs/hepta-memory-retrieval/src/engram_tests.rs"
+        "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+        "codex-rs/hepta-memory-retrieval/src/candidate_admission_native_tests.rs",
+        "hia/tests/test_memory_candidate_admission_abi.py",
+        "codex-rs/hepta-memory-retrieval/src/engram_confidence_tests.rs",
+        "hia/tests/test_memory_engram_confidence_abi.py",
+        "hia/tests/fixtures/memory_engram_confidence/reference.rs"
       ],
       "sourcePathExists": true,
       "designOperation": "recall",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+          "symbol": "recall_with_engram"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+          "symbol": "admit_entries"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/candidate_admission_native.rs",
+          "symbol": "admit"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/memory_candidate_admission.rs",
+          "symbol": "memory_candidate_admission"
+        },
+        {
+          "path": "hia/memory_candidate_admission.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/engram_confidence.rs",
+          "symbol": "probability"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/engram_confidence.rs",
+          "symbol": "memory_engram_confidence"
+        },
+        {
+          "path": "hia/memory_engram_confidence.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "The existing generated-input checks and generator receipts remain in place. recall_with_engram uses the two admitted populations before the existing Engram pipeline (opt-in HIA graph expansion, sparse competition and confidence, with recurrence and remaining receipt work retained by the Rust owner); the generated adapter preserves NativeBoundary as the typed Recall error. After the original candidate-union validation, the opt-in hia-native-admission path delegates only the inclusive signed-Q32 score floor and inclusive unsigned-Q32 OOD limit to memory_candidate_admission. Both score-admitted and fully admitted populations retain original candidate order and the 512-candidate bound, preserving the distinction between ScoreBelowFloor and OutOfDistribution. The Rust owner retains candidate identities, generation and completeness checks, channel and contradiction gates, selection, abstention priority, receipt construction and digests. Native transport or malformed replies propagate NativeBoundary without recomputing the predicates in Rust. The default feature retains the original Rust predicates. CognitiveStore, authorization, learning and every authoritative writer remain with their existing owners; this source mapping does not establish product execution or activation. After the original owner validation, the opt-in hia-native route delegates weighted active confidence to memory_engram_confidence. Its two actual callers are settle_engram and EngramRecallReceiptV1::validate. At most 448 activation/confidence pairs in [0, 2^32] retain every full product, sum the complete wide numerator, and apply one final unsigned floor division. Empty input remains zero; nonempty zero total activation remains Arithmetic. The default path retains the complete original u128 function. The typed adapter checks exact reply extent, protocol version, semantic tag and probability range, and maps transport refusal or malformed replies to Arithmetic without fallback. Candidate identities, earlier error precedence, full receipt construction and validation, digests, and every state writer retain their original owners."
     },
     {
       "operation": "observe_retrieval_assignment",
@@ -125,11 +239,32 @@
       "sourcePath": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
       "state": "source_implemented_not_product_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-memory-retrieval/src/candidate_admission_native_tests.rs",
+        "hia/tests/test_memory_candidate_admission_abi.py"
+      ],
       "sourcePathExists": true,
       "designOperation": "recall",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+          "symbol": "admit_entries"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/candidate_admission_native.rs",
+          "symbol": "admit"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/memory_candidate_admission.rs",
+          "symbol": "memory_candidate_admission"
+        },
+        {
+          "path": "hia/memory_candidate_admission.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "After the original candidate-union validation, the opt-in hia-native-admission path delegates only the inclusive signed-Q32 score floor and inclusive unsigned-Q32 OOD limit to memory_candidate_admission. Both score-admitted and fully admitted populations retain original candidate order and the 512-candidate bound, preserving the distinction between ScoreBelowFloor and OutOfDistribution. The Rust owner retains candidate identities, generation and completeness checks, channel and contradiction gates, selection, abstention priority, receipt construction and digests. Native transport or malformed replies propagate NativeBoundary without recomputing the predicates in Rust. The default feature retains the original Rust predicates. CognitiveStore, authorization, learning and every authoritative writer remain with their existing owners; this source mapping does not establish product execution or activation."
     },
     {
       "operation": "adapt_generation_bound_recall_to_canonical_shadow_v1",
@@ -144,13 +279,47 @@
       "designOperation": "canonical_recall_shadow_adapter",
       "mappingClass": "owner_native",
       "delegatedCallees": []
+    },
+    {
+      "operation": "execute_owner_observation",
+      "nativeSymbol": "execute_owner_observation",
+      "sourcePath": "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs",
+      "state": "source_composed_upstream_partial_hia_opt_in_not_product_qualified",
+      "authority": "none_read_only_owner_observation",
+      "tests": [
+        "codex-rs/hepta-memory/src/cognitive_retrieval_adapter_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_observation_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "consume_owner_generated_candidate_ranks_without_ownership_transfer",
+      "mappingClass": "canonical_bridge",
+      "delegatedCallees": [
+        {
+          "symbol": "generated_input_from_owner_observation",
+          "path": "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs"
+        },
+        {
+          "symbol": "FixedQ32::checked_div_toward_zero",
+          "path": "codex-rs/hepta-types/src/fixed.rs"
+        },
+        {
+          "symbol": "recall_generated_with_engram",
+          "path": "codex-rs/hepta-memory-retrieval/src/generator.rs"
+        }
+      ]
     }
   ],
   "repositoryControlledGaps": [
     "Obtain green exact-head and ordered-parent synthetic-merge receipts for the exact observed source snapshot, including package tests, all-target Clippy, formatting and clean source.",
     "Compose and independently qualify an authenticated CurrentMemoryRetrievalContext provider for the real Agentd hnmf-required process profile; the binary now selects the profile explicitly and fails startup when the provider is absent.",
     "Retain a green exact-head qualification-host receipt and repeat the same checked-in SQLite/revalidation plus 512-candidate/4096-node/32768-synapse/four-step probes on an approved named target host before target-host performance claims.",
-    "Bind and qualify a real current encoder/vector-index owner before enabling the Vector policy channel; no lexical, generic-graph or learned-ranker score may be relabelled as vector evidence."
+    "Bind and qualify a real current encoder/vector-index owner before enabling the Vector policy channel; no lexical, generic-graph or learned-ranker score may be relabelled as vector evidence.",
+    "Qualify the exact-candidate owner-observation adapter with upstream HIA RRF and normalized fixed-point arithmetic enabled and disabled, retaining scope, exact-snapshot, completeness and boundary-error behavior. These opt-in computations do not establish HIA ownership of cue compilation, engram execution, learning, product-host composition or any authoritative store.",
+    "Qualify the two actual input phases separately: a published-Objective read produces bounded owner-observed candidates before preparation, while a subsequent run-bound read consumes an already approved canonical input. Neither phase may obtain input identity from the ContextPlan it is creating.",
+    "Bind the real hosted model configuration observation to independently current model-role, tokenizer, serializer and encoder owners before claiming complete CURRENT. Exact response bounds and owner checks remain mandatory when an upstream field is unavailable.",
+    "The signed Objective submission invokes the existing reader after durable publication. Preserve the real publication observation when that read refuses and retain original RunStart restart semantics.",
+    "The verified candidate reader now composes the existing bounded read/abstain policy from actual records and bytes. Runtime qualification must prove unchanged memory cuts, final live-owner revalidation and unchanged response semantics on the combined source. General task utility and hosted model use remain separately owned inputs.",
+    "Qualify the actual integrated candidate-admission feature with the complete current module/FD build, the public current-locked raw gate with original Rust O0/O3 references, full default/native retrieval and Memory packages with their original parent/child protocols, and real Agentd consumers. Preserve both admitted populations, order, exact candidate limits, abstention and NativeBoundary behavior; isolated numerical or prior owner receipts do not establish whole-product execution or HIA state ownership."
   ],
   "externalEvidenceGates": [
     "independent semantic review and acceptance",
@@ -191,8 +360,8 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "8024133b32ced62a8c0f64b27892b3b07bd567dc",
-    "tree": "38a20322a93b5ad510e96731f5fd72ed44cefc36"
+    "commit": "9252added692150320f5e94a804b38f496687df3",
+    "tree": "7884f2ed9620627b907a19c937875bcd286f3f5a"
   },
   "observedSourcePaths": [
     ".github/workflows/hepta-memory-retrieval-qualification-host.yml",
@@ -201,6 +370,9 @@
     "codex-rs/hepta-agentd/Cargo.toml",
     "codex-rs/hepta-agentd/src/cognitive_context.rs",
     "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs",
+    "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+    "codex-rs/hepta-agentd/src/cognitive_context_delivery_native.rs",
+    "codex-rs/hepta-agentd/src/cognitive_context_delivery_native_tests.rs",
     "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs",
     "codex-rs/hepta-agentd/src/cognitive_context_tests.rs",
     "codex-rs/hepta-agentd/src/cognitive_retrieval_context.rs",
@@ -217,6 +389,15 @@
     "codex-rs/hepta-learning-ledger/src/retrieval_assignment.rs",
     "codex-rs/hepta-learning-ledger/src/retrieval_assignment_tests.rs",
     "codex-rs/hepta-memory-retrieval",
+    "codex-rs/hepta-memory-retrieval/Cargo.toml",
+    "codex-rs/hepta-memory-retrieval/src/candidate_admission_native.rs",
+    "codex-rs/hepta-memory-retrieval/src/candidate_admission_native_tests.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram_expansion.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram_expansion_tests.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram_sparse_selection.rs",
+    "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+    "codex-rs/hepta-memory-retrieval/src/generator.rs",
     "codex-rs/hepta-memory/Cargo.toml",
     "codex-rs/hepta-memory/src/cognitive_intelligence_writer.rs",
     "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
@@ -226,6 +407,35 @@
     "codex-rs/hepta-memory/src/cognitive_retrieval_adapter_tests.rs",
     "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
     "codex-rs/hepta-memory/src/cognitive_retrieval_observation_tests.rs",
+    "codex-rs/utils/hia-native/Cargo.toml",
+    "codex-rs/utils/hia-native/build.rs",
+    "codex-rs/utils/hia-native/src/context_delivery.rs",
+    "codex-rs/utils/hia-native/src/engram_expansion.rs",
+    "codex-rs/utils/hia-native/src/engram_sparse_selection.rs",
+    "codex-rs/utils/hia-native/src/lib.rs",
+    "codex-rs/utils/hia-native/src/memory_candidate_admission.rs",
+    "hia/agentd_fixture_policy.py",
+    "hia/cognitive_context_delivery.hepta",
+    "hia/joint_module_roles.json",
+    "hia/memory_candidate_admission.hepta",
+    "hia/memory_engram_expansion.buffer_contract.json",
+    "hia/memory_engram_expansion.hepta",
+    "hia/memory_engram_sparse_select.buffer_contract.json",
+    "hia/memory_engram_sparse_select.hepta",
+    "hia/tests/cognitive_context_delivery_original.py",
+    "hia/tests/fixtures/cognitive_context_delivery",
+    "hia/tests/fixtures/memory_candidate_admission_original.json",
+    "hia/tests/fixtures/memory_candidate_admission_original.rs",
+    "hia/tests/fixtures/memory_engram_expansion",
+    "hia/tests/fixtures/memory_engram_sparse_select/reference.rs",
+    "hia/tests/memory_engram_expansion_oracle.py",
+    "hia/tests/memory_engram_expansion_oracle_driver.rs",
+    "hia/tests/test_cognitive_context_delivery_abi.py",
+    "hia/tests/test_memory_candidate_admission_abi.py",
+    "hia/tests/test_memory_engram_expansion_abi.py",
+    "hia/tests/test_memory_engram_sparse_select_abi.py",
+    "hia/toolchain.json",
+    "hia/validate.py",
     "qualification/memory-retrieval/TARGET_HOST.md"
   ],
   "canonicalCognitiveRecallMigration": {
@@ -243,48 +453,189 @@
       "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context.rs",
       "nativeSymbol": "read_with_retrieval_context_and_learning",
       "state": "explicit_authenticated_retrieval_profile"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "nativeSymbol": "prepare_with_retrieval_context_and_learning",
+      "state": "source_composed_current_execution_and_activation_pending"
     }
   ],
   "sourceObjects": [
     {
+      "path": ".github/workflows/hepta-memory-retrieval-qualification-host.yml",
+      "object": "8d91832441db0cf8f064e27ed8193f9cadbbf462"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "object": "22a1ce53e0118b9a37d73e91dec29e9c25c63a4b"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "725fb4f2439f163bd6bc2a20c7a25ea2348091fb"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "object": "9923348990eaef68e945f6d5ded5f182520b6b88"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
-      "object": "3fc00b99c1f4a63e35712b4307f782179c815471"
+      "object": "b602a085df7dc35c6869dd427b1e20a0cb4bd369"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs",
+      "object": "d6347cc9be5255e2b64dc07558f8efa31a87266d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "object": "b6d61e33411a34afea66e5f9131aeb79ba0439a0"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_delivery_native.rs",
+      "object": "c2b0916c55250d4b401103771471405415b1a4bc"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_delivery_native_tests.rs",
+      "object": "aaac3a33dee5e15d3bad7191e9401462b54455f0"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs",
+      "object": "cd3b286c0d3616a9b697f0496fa37da136036fa4"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_tests.rs",
+      "object": "21b5cb0e03f66fc86645a73fd978626ce1e9638a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_context.rs",
+      "object": "d05965c6b623ef5a29f12661ace7e746558178fb"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+      "object": "d3de1a69f98d1f340bcf2314fc2605f603b4762c"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "object": "a18c92372b0d5dae5fb64a31c9914169de501a5b"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "object": "181b68524d4f89dcae9f716e4166808ec0d423ff"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config_tests.rs",
+      "object": "e1f3fa191bd46090380a338134ffd84c0a44a5e3"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "object": "ffe106deb7289a38d4e5a48abe161c4db7f8a03e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
+      "object": "e68c4b071f77911fb3225e644763109bad28e178"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/Cargo.toml",
+      "object": "5b90e8a28ae265ac992b4a37594ca8262f799f96"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/durable_codec.rs",
+      "object": "29773833806142d8c6967cd2ac94d48958d90b2e"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
+      "object": "39fc680d97ee1f09b69820c72fc7e5dfee9ddf19"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/model.rs",
+      "object": "ebdec3db9e6c28a7abacffc332d37c0fd6e2e22d"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_assignment.rs",
+      "object": "52d16861093cf7bd55e5afb7a681d194cc54e858"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_assignment_tests.rs",
+      "object": "c0044565e497eb0343d7927c3eb1412d5ddd1e18"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval",
-      "object": "0e958658b6d64f228274a7bba8a0e14e4a46e5b2"
+      "object": "252e9a1c9ac6540a602632b3b443faa4ea61de1e"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/candidate_admission_native.rs",
+      "object": "c189154d12d4e457b4b2e82a439faed154c64bbe"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/candidate_admission_native_tests.rs",
+      "object": "ad3286a0c3078da2b5fab8a6acedafcd5589d097"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/candidate_union_order_native.rs",
+      "object": "8628656318c5a6e01bddc6ea41168c06cbf431e7"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/decision.rs",
-      "object": "abee3e06c64ff468340e928a57ac50dc3bfcda9d"
+      "object": "4ce316b8623da6b7e08b864da030f4dfd9c971ef"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/decision_tests.rs",
-      "object": "6b66cf8aae03bd8ed8e5b96069a736cf6d73e77c"
+      "object": "20efd0f7bb804b6771bb6ee7cc7991f052b928c4"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
-      "object": "cf8a0604a704c4d55f3ae14347aa9ee051e26ee6"
+      "object": "d5c5dd0def8ddaac250a31654aba336a965f61a8"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_confidence.rs",
+      "object": "8b234dc4d8afef59ea11d1734f92041656a5df4d"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_confidence_tests.rs",
+      "object": "1dcde3349e6ffd27738b740f9cc903349224d8c2"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_coverage.rs",
+      "object": "d09442b47095c58eee94f4619f8781b42da24583"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_coverage_tests.rs",
+      "object": "ac0007ad0aa6ede21e7a1933a3180b646eba0e8c"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_expansion.rs",
+      "object": "e44db8e6457d6dc2279e65923310ec7932f2e91e"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_expansion_tests.rs",
+      "object": "418e4203b9f1075ec65bdd21d2084c2930f68768"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_sparse_selection.rs",
+      "object": "e04cd869a7d70a4a1d334c47fe49207104779063"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
-      "object": "4b8fa692ba2605f89e900d670bc18afca67ce561"
+      "object": "ddaa38caab02c57fa2ed0d67e651a6a041e486e7"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
-      "object": "adb9724984ed9df6a45109609e4f00d1b83c51eb"
+      "object": "16695101a4bc664339b31e971df7c2c8c6b3d8c7"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_order_tests.rs",
+      "object": "631a9a937c5cd6dddcf7ae876a4bf21bac686470"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs",
-      "object": "266211dffb990a6dbb2e74b5f56d0343bd57f386"
+      "object": "80ccb19d8ff47e9cf8051a2c1a3dc23ecc47075b"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
-      "object": "887967ffd37a57e596fc38a4d91aa9ace700e18f"
+      "object": "20e9a23ae409a30320ec75d780b71470c2d96ae6"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
-      "object": "dc0e09aa267797c7a5e4780b3afe78eb678a373e"
+      "object": "f2cf27f3f43bf612a7c3307edd7220aa911c2fcc"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/v2.rs",
@@ -295,8 +646,184 @@
       "object": "b7106760e9a336177b4b05973ba9e52ada3d13f7"
     },
     {
+      "path": "codex-rs/hepta-memory/Cargo.toml",
+      "object": "ff7f0b8147a19ba48552f521210c765bb8ead35a"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_intelligence_writer.rs",
+      "object": "a6e42f04fddbbebff8336c2200140fb2380fb54d"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
+      "object": "044cbf45d69de5a73b40c7c73b9872d6b389d916"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_model.rs",
+      "object": "38f87484a8e07da934ceb429ff73f9104d9241a0"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+      "object": "a395345358effda98729e7b037f7091a6b7eda17"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs",
+      "object": "3b8b60f061411d2d1ed0290c90b298227b2641b3"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval_adapter_tests.rs",
+      "object": "6bcd52aea5aa0ba5d5d5d1018bb61b4adbd06384"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+      "object": "8564b7e9a2064e41ce427d944187fcf006413898"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval_observation_tests.rs",
+      "object": "9efb04a8c1464ff3fe0bfd284893bf89bcb8a038"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/fixed.rs",
+      "object": "b5cf0de5e013e4f6d4416609de0f293d7865203e"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "object": "e9703ee4c482996ab3bf91c9bf5e3f59ade6ffb1"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "object": "3cea7189d35cd01075e9aa27a3d8ea154839649b"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/context_delivery.rs",
+      "object": "31f938669bb020b9269df34d0d3629afcf30df76"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/engram_confidence.rs",
+      "object": "07516a67a7d6378fc735c66be8a7917e41a77afb"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/engram_expansion.rs",
+      "object": "ab9386e183689d25db5e4c84c9f7f4978a63a369"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/engram_sparse_selection.rs",
+      "object": "6bbc5d8c0c65df5b532de3300d5ab786064aa613"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/learned_order.rs",
+      "object": "21b9a9b3356dd192b2603364252ffaf30e6a9d41"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "object": "8b7d0cb05759ca5e36083165a14dd9674bd04b8b"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/memory_candidate_admission.rs",
+      "object": "ea5425b17d2f4b6bb83e26528f8caa52170e4bb1"
+    },
+    {
       "path": "docs/modules/memory.retrieval/TECHNICAL.md",
-      "object": "5b04a2e04f9a20d3337cc460b17cc0814a7e9bc4"
+      "object": "9df4efcb1169de7846208f2cc4aa7f81437804f6"
+    },
+    {
+      "path": "hia/agentd_fixture_policy.py",
+      "object": "42e1b1fa2eb11c3b4822e8af19e4634bde2451ca"
+    },
+    {
+      "path": "hia/cognitive_context_delivery.hepta",
+      "object": "e93164215207f60dd9386a15e0784e29adf4682e"
+    },
+    {
+      "path": "hia/cognitive_learned_order.hepta",
+      "object": "62ddb785cae214647aeaa5d850bfe3dcb1ccb619"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "object": "8de0097fe68f1de244fcb7cbbb505ab915d6c07d"
+    },
+    {
+      "path": "hia/memory_candidate_admission.hepta",
+      "object": "e04482fcd066ff632deae41050cd954a48c0c6b8"
+    },
+    {
+      "path": "hia/memory_engram_confidence.buffer_contract.json",
+      "object": "33c5e275c6ee27d703fb5654809d924c08332b99"
+    },
+    {
+      "path": "hia/memory_engram_confidence.hepta",
+      "object": "bbcae66e77c80bbe67a931704b1ddd57a4c313f6"
+    },
+    {
+      "path": "hia/memory_engram_expansion.hepta",
+      "object": "585a34a27622c52040a5a0db92feed11f9032827"
+    },
+    {
+      "path": "hia/memory_engram_sparse_select.hepta",
+      "object": "6cc40b856e55736f123065754dd179e9faa8ead4"
+    },
+    {
+      "path": "hia/tests/cognitive_context_delivery_original.py",
+      "object": "cba92749ec5a19f16c143bf8a5d9ecf85fd0d6f2"
+    },
+    {
+      "path": "hia/tests/fixtures/cognitive_context_delivery",
+      "object": "b8c4134ad0d689ad9d1487381109146fcd4f76b1"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_confidence/active_confidence.rs",
+      "object": "4510f3bf6852263012c0c7dd3840dd0bbfe51c2d"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_confidence/fixed.rs",
+      "object": "b5cf0de5e013e4f6d4416609de0f293d7865203e"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_confidence/reference.rs",
+      "object": "1bac959d2c16b303106aa72c8abfe29bdb3fc7eb"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_confidence/source.json",
+      "object": "9659e17cd2d7db872d08ebc26310592dca6e2c36"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_expansion/original_indexed_snapshot.rs.txt",
+      "object": "9a04dc807ed90602b2861ed929881c0bc66145ce"
+    },
+    {
+      "path": "hia/tests/test_cognitive_context_delivery_abi.py",
+      "object": "613d36c70f876c90a6db04f9d62023acd2f7e439"
+    },
+    {
+      "path": "hia/tests/test_cognitive_learned_order_abi.py",
+      "object": "b2f8a05822bdc43ab3030f8d80dbab02c9d18d02"
+    },
+    {
+      "path": "hia/tests/test_memory_candidate_admission_abi.py",
+      "object": "0e688a6b22426467ab678d6115f4a931bc8bd825"
+    },
+    {
+      "path": "hia/tests/test_memory_engram_confidence_abi.py",
+      "object": "a077e99e2c5b2f614fe919ed441737b41ea4ebcb"
+    },
+    {
+      "path": "hia/tests/test_memory_engram_expansion_abi.py",
+      "object": "43801ce8c22c0d5777c84f0efe5e412c16beded6"
+    },
+    {
+      "path": "hia/tests/test_memory_engram_sparse_select_abi.py",
+      "object": "c55cf0858333939b88d1f2d8e703d87484034c43"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "object": "dc9603bdf2c39b362d4498d89603b3683067eb0b"
+    },
+    {
+      "path": "hia/validate.py",
+      "object": "b74803ee08b438b2a95fa980ace538b41e6a35aa"
+    },
+    {
+      "path": "qualification/memory-retrieval/TARGET_HOST.md",
+      "object": "91713f7cf1be82f54c79eab5715d0860b8475eac"
     }
   ]
 }

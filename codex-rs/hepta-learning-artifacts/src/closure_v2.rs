@@ -485,7 +485,7 @@ pub enum ArtifactLifecycleStateV1 {
 }
 
 impl ArtifactLifecycleStateV1 {
-    const fn tag(self) -> u8 {
+    pub(crate) const fn tag(self) -> u8 {
         match self {
             Self::Proposed => 0,
             Self::Trained => 1,
@@ -527,20 +527,25 @@ pub fn validate_artifact_lifecycle_transition(
     if event.authority_epoch == 0 || event.occurred_at == 0 {
         return Err(ArtifactClosureError::InvalidLifecycleAuthority);
     }
-    if event.actor_id == *producer_id
-        && matches!(
-            event.next_state,
-            ArtifactLifecycleStateV1::Evaluated
-                | ArtifactLifecycleStateV1::OperatorAccepted
-                | ArtifactLifecycleStateV1::Selected
-                | ArtifactLifecycleStateV1::Quarantined
-                | ArtifactLifecycleStateV1::Revoked
-        )
+    #[cfg(feature = "hia-native")]
+    crate::transition_native::lifecycle(producer_id, event)?;
+    #[cfg(not(feature = "hia-native"))]
     {
-        return Err(ArtifactClosureError::ProducerSelfDecision);
-    }
-    if !allowed_transition(event.prior_state, event.next_state) {
-        return Err(ArtifactClosureError::InvalidLifecycleTransition);
+        if event.actor_id == *producer_id
+            && matches!(
+                event.next_state,
+                ArtifactLifecycleStateV1::Evaluated
+                    | ArtifactLifecycleStateV1::OperatorAccepted
+                    | ArtifactLifecycleStateV1::Selected
+                    | ArtifactLifecycleStateV1::Quarantined
+                    | ArtifactLifecycleStateV1::Revoked
+            )
+        {
+            return Err(ArtifactClosureError::ProducerSelfDecision);
+        }
+        if !allowed_transition(event.prior_state, event.next_state) {
+            return Err(ArtifactClosureError::InvalidLifecycleTransition);
+        }
     }
 
     let mut bytes = b"hepta.learning-artifacts.lifecycle-event.v1".to_vec();
@@ -556,6 +561,7 @@ pub fn validate_artifact_lifecycle_transition(
     Ok(Digest32::of_bytes(&bytes))
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 const fn allowed_transition(
     prior: ArtifactLifecycleStateV1,
     next: ArtifactLifecycleStateV1,
@@ -817,3 +823,7 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "closure_v2_tests.rs"]
 mod tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "lifecycle_native_tests.rs"]
+mod lifecycle_native_tests;

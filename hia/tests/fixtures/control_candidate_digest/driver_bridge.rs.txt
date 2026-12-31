@@ -1,0 +1,13 @@
+//! Thin child access to the complete original private helpers.
+use super::Digest32;
+use super::PlanCandidateV1;
+
+pub fn digest(candidates: &[PlanCandidateV1]) -> Digest32 {
+    super::digest_candidates(candidates)
+}
+
+pub fn length_prefix(value: usize) -> Vec<u8> {
+    let mut bytes = Vec::new();
+    super::push_len(&mut bytes, value);
+    bytes
+}

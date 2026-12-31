@@ -1,0 +1,7 @@
+{
+    let mut bytes = b"hepta.intuition.calibrated-decision.v2".to_vec();
+    bytes.extend_from_slice(request_digest.as_array());
+    bytes.extend_from_slice(receipt.receipt_digest.as_array());
+    receipt.receipt_digest = Digest32::of_bytes(&bytes);
+    receipt.receipt_digest
+}

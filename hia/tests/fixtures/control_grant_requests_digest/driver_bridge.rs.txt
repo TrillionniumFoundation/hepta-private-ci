@@ -1,0 +1,14 @@
+//! Thin descendant access to the unchanged complete original planner module.
+use super::Digest32;
+use super::GrantRequestV1;
+
+pub fn digest(plan_receipt_digest: Digest32, requests: &[GrantRequestV1]) -> Digest32 {
+    super::digest_grant_requests(plan_receipt_digest, requests)
+}
+
+/// Scalar original length encoding only; this does not execute a huge list.
+pub fn encoded_length(value: usize) -> Vec<u8> {
+    let mut bytes = Vec::new();
+    super::push_len(&mut bytes, value);
+    bytes
+}

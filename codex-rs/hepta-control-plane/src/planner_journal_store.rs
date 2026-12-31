@@ -15,8 +15,13 @@ use crate::PlannerJournalError;
 use crate::PlannerJournalHeadV1;
 use crate::PlannerJournalV1;
 
+#[cfg(not(feature = "hia-native"))]
 const ANCHOR_MAGIC: &[u8; 8] = b"HCPANC01";
 const ANCHOR_BYTES: usize = 8 + 8 + 32;
+
+#[cfg(feature = "hia-native")]
+#[path = "journal_anchor_native.rs"]
+mod anchor_native;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum PlannerJournalStoreError {
@@ -43,6 +48,8 @@ pub enum PlannerJournalStoreError {
         journal: PlannerJournalHeadV1,
     },
     CorruptAnchor,
+    #[cfg(feature = "hia-native")]
+    NativeBoundary,
 }
 
 impl std::fmt::Display for PlannerJournalStoreError {
@@ -111,6 +118,9 @@ impl PlannerJournalStoreV1 for InMemoryPlannerJournalStoreV1 {
         journal: &PlannerJournalV1,
     ) -> Result<PlannerJournalHeadV1, PlannerJournalStoreError> {
         let actual = journal_head_from_bytes(self.bytes.as_deref())?;
+        #[cfg(feature = "hia-native")]
+        anchor_native::compare_and_advance(actual, expected, actual)?;
+        #[cfg(not(feature = "hia-native"))]
         if actual != expected {
             return Err(PlannerJournalStoreError::Conflict { expected, actual });
         }
@@ -141,15 +151,23 @@ impl PlannerJournalAnchorV1 for InMemoryPlannerJournalAnchorV1 {
         expected: PlannerJournalHeadV1,
         next: PlannerJournalHeadV1,
     ) -> Result<(), PlannerJournalStoreError> {
-        if self.head != expected {
-            return Err(PlannerJournalStoreError::Conflict {
-                expected,
-                actual: self.head,
-            });
+        #[cfg(feature = "hia-native")]
+        {
+            self.head = anchor_native::compare_and_advance(self.head, expected, next)?;
+            Ok(())
         }
-        validate_anchor_advance(self.head, next)?;
-        self.head = next;
-        Ok(())
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if self.head != expected {
+                return Err(PlannerJournalStoreError::Conflict {
+                    expected,
+                    actual: self.head,
+                });
+            }
+            validate_anchor_advance(self.head, next)?;
+            self.head = next;
+            Ok(())
+        }
     }
 }
 
@@ -200,6 +218,9 @@ impl PlannerJournalStoreV1 for FilePlannerJournalStoreV1 {
         let _guard = FileLockGuard::acquire(&self.lock_path)?;
         let actual_bytes = read_optional(&self.path, "read journal before commit")?;
         let actual = journal_head_from_bytes(actual_bytes.as_deref())?;
+        #[cfg(feature = "hia-native")]
+        anchor_native::compare_and_advance(actual, expected, actual)?;
+        #[cfg(not(feature = "hia-native"))]
         if actual != expected {
             return Err(PlannerJournalStoreError::Conflict { expected, actual });
         }
@@ -225,6 +246,9 @@ impl PlannerJournalStoreV1 for FilePlannerJournalStoreV1 {
             },
         )?;
         let reopened = PlannerJournalV1::reopen(&verified)?;
+        #[cfg(feature = "hia-native")]
+        anchor_native::validate_committed_head(journal.head(), reopened.head())?;
+        #[cfg(not(feature = "hia-native"))]
         if reopened.head() != journal.head() {
             return Err(PlannerJournalStoreError::ForkDetected {
                 anchor: journal.head(),
@@ -276,6 +300,9 @@ impl PlannerJournalAnchorV1 for FilePlannerJournalAnchorV1 {
             Some(bytes) => decode_anchor(&bytes)?,
             None => PlannerJournalHeadV1::empty(),
         };
+        #[cfg(feature = "hia-native")]
+        anchor_native::compare_and_advance(current, expected, current)?;
+        #[cfg(not(feature = "hia-native"))]
         if current != expected {
             return Err(PlannerJournalStoreError::Conflict {
                 expected,
@@ -283,10 +310,14 @@ impl PlannerJournalAnchorV1 for FilePlannerJournalAnchorV1 {
             });
         }
         validate_anchor_advance(current, next)?;
+        #[cfg(feature = "hia-native")]
+        let encoded_anchor = encode_anchor(next)?;
+        #[cfg(not(feature = "hia-native"))]
+        let encoded_anchor = encode_anchor(next);
         atomic_replace(
             &self.path,
             &self.path.with_extension("tmp"),
-            &encode_anchor(next),
+            &encoded_anchor,
             "write journal anchor",
         )
     }
@@ -420,6 +451,9 @@ impl<S: PlannerJournalStoreV1, A: PlannerJournalAnchorV1> DurablePlannerJournalV
         let expected = self.journal.head();
         let next = staged.head();
         let committed = self.store.compare_and_commit(expected, &staged)?;
+        #[cfg(feature = "hia-native")]
+        anchor_native::validate_committed_head(next, committed)?;
+        #[cfg(not(feature = "hia-native"))]
         if committed != next {
             return Err(PlannerJournalStoreError::ForkDetected {
                 anchor: next,
@@ -436,6 +470,15 @@ impl<S: PlannerJournalStoreV1, A: PlannerJournalAnchorV1> DurablePlannerJournalV
     }
 }
 
+#[cfg(feature = "hia-native")]
+fn validate_anchor_advance(
+    current: PlannerJournalHeadV1,
+    proposed: PlannerJournalHeadV1,
+) -> Result<(), PlannerJournalStoreError> {
+    anchor_native::validate(current, proposed)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn validate_anchor_advance(
     current: PlannerJournalHeadV1,
     proposed: PlannerJournalHeadV1,
@@ -457,6 +500,14 @@ fn journal_head_from_bytes(
     }
 }
 
+#[cfg(feature = "hia-native")]
+fn encode_anchor(
+    head: PlannerJournalHeadV1,
+) -> Result<[u8; ANCHOR_BYTES], PlannerJournalStoreError> {
+    anchor_native::encode(head)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn encode_anchor(head: PlannerJournalHeadV1) -> Vec<u8> {
     let mut bytes = Vec::with_capacity(ANCHOR_BYTES);
     bytes.extend_from_slice(ANCHOR_MAGIC);
@@ -465,6 +516,12 @@ fn encode_anchor(head: PlannerJournalHeadV1) -> Vec<u8> {
     bytes
 }
 
+#[cfg(feature = "hia-native")]
+fn decode_anchor(bytes: &[u8]) -> Result<PlannerJournalHeadV1, PlannerJournalStoreError> {
+    anchor_native::decode(bytes)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn decode_anchor(bytes: &[u8]) -> Result<PlannerJournalHeadV1, PlannerJournalStoreError> {
     if bytes.len() != ANCHOR_BYTES || &bytes[..8] != ANCHOR_MAGIC {
         return Err(PlannerJournalStoreError::CorruptAnchor);
@@ -522,6 +579,10 @@ fn atomic_replace(
         .map_err(|error| io_error(operation, error.kind()))?;
     file.write_all(bytes)
         .map_err(|error| io_error(operation, error.kind()))?;
+    #[cfg(feature = "hia-native")]
+    codex_utils_hia_native::fd_sync::sync_all(&file)
+        .map_err(|error| io_error(operation, error.kind()))?;
+    #[cfg(not(feature = "hia-native"))]
     file.sync_all()
         .map_err(|error| io_error(operation, error.kind()))?;
     drop(file);
@@ -529,7 +590,14 @@ fn atomic_replace(
     sync_parent(parent)
 }
 
-#[cfg(unix)]
+#[cfg(all(unix, feature = "hia-native"))]
+fn sync_parent(parent: &Path) -> Result<(), PlannerJournalStoreError> {
+    File::open(parent)
+        .and_then(|directory| codex_utils_hia_native::fd_sync::sync_all(&directory))
+        .map_err(|error| io_error("sync journal directory", error.kind()))
+}
+
+#[cfg(all(unix, not(feature = "hia-native")))]
 fn sync_parent(parent: &Path) -> Result<(), PlannerJournalStoreError> {
     File::open(parent)
         .and_then(|directory| directory.sync_all())
@@ -575,3 +643,11 @@ impl Drop for FileLockGuard {
 #[cfg(test)]
 #[path = "planner_journal_store_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "planner_journal_store_cas_tests.rs"]
+mod cas_tests;
+
+#[cfg(test)]
+#[path = "planner_journal_durable_commit_tests.rs"]
+mod durable_commit_tests;

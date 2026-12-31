@@ -1,6 +1,7 @@
 use crate::connection::handle::ConnectionHandle;
 use crate::connection::ConnectionState;
 use crate::connection::LogSettings;
+use crate::connection::SqliteConnectionObserver;
 use crate::connection::Statements;
 use crate::error::Error;
 use crate::SqliteConnectOptions;
@@ -20,6 +21,7 @@ use std::ffi::CString;
 use std::io;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
+use std::sync::Arc;
 use std::time::Duration;
 
 #[cfg(feature = "load-extension")]
@@ -36,6 +38,7 @@ pub struct EstablishParams {
     busy_timeout: Duration,
     statement_cache_capacity: usize,
     log_settings: LogSettings,
+    connection_observer: Option<Arc<dyn SqliteConnectionObserver>>,
     #[cfg(feature = "load-extension")]
     extensions: IndexMap<CString, Option<CString>>,
     pub(crate) thread_name: String,
@@ -154,6 +157,7 @@ impl EstablishParams {
             busy_timeout: options.busy_timeout,
             statement_cache_capacity: options.statement_cache_capacity,
             log_settings: options.log_settings.clone(),
+            connection_observer: options.connection_observer.clone(),
             #[cfg(feature = "load-extension")]
             extensions,
             thread_name: (options.thread_name)(thread_id as u64),
@@ -164,7 +168,11 @@ impl EstablishParams {
     }
 
     pub(crate) fn establish(&self) -> Result<ConnectionState, Error> {
-        let mut handle = ConnectionHandle::open(&self.filename, self.open_flags)?;
+        let mut handle = ConnectionHandle::open(
+            &self.filename,
+            self.open_flags,
+            self.connection_observer.as_deref(),
+        )?;
 
         #[cfg(feature = "load-extension")]
         unsafe {
