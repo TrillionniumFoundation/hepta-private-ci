@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.r382.rust-source-root-review.v1",
+  "reviewed_head": "2faa25776fdf35612f647e8424c7147e42510dd6",
+  "intervening_changes": "Root's stdio-only implementation and retained audit sources; backend files unchanged.",
+  "source_packet": {
+    "blob": "7de3929701e1094d18e6b9653291ba3fab0992e8",
+    "bytes": 266963,
+    "sha256": "67adceb49f070e5966882368305d75b0cb17091044be48ffbc3d36179a6da29b"
+  },
+  "status": "SOURCE_APPLIED_NORMAL_GATES_PENDING",
+  "files": [
+    {
+      "path": "codex-rs/backend-client/src/client.rs",
+      "exact_before_or_absence": true,
+      "full_patch_reconstructed": true,
+      "before": {
+        "bytes": 44345,
+        "sha256": "65c44121a72624e66076e301e757c7d6cfbcf87340694552e199d1aa2dfbb7f0"
+      },
+      "after": {
+        "bytes": 44888,
+        "sha256": "689384bc390210a4411063d2a6415ff9b9d2e0924ff1793512e3b57402d75c53"
+      }
+    },
+    {
+      "path": "codex-rs/backend-client/src/client/response_body_error.rs",
+      "exact_before_or_absence": true,
+      "full_patch_reconstructed": true,
+      "before": null,
+      "after": {
+        "bytes": 1160,
+        "sha256": "5aac858279dac7d708e75a442877090097adcaaf0bbb0add221dfb22ee76a01e"
+      }
+    },
+    {
+      "path": "codex-rs/backend-client/src/client_response_body_tests.rs",
+      "exact_before_or_absence": true,
+      "full_patch_reconstructed": true,
+      "before": null,
+      "after": {
+        "bytes": 6448,
+        "sha256": "a4deb3cac032ab8384bf3390712360d89280ebc57cde13e321f583294c6798df"
+      }
+    }
+  ],
+  "root_semantic_scope": "Complete three-file patch, new private error type and four regression definitions; full changed request/error/status blocks, HTTP aliases and concrete 429/403/404 status consumers.",
+  "ordinary_test_calls": 0,
+  "ordinary_fix_calls": 0,
+  "ordinary_fmt_calls": 0,
+  "dependency_manifest_or_lock_modified": false,
+  "feature_or_sandbox_changes": false,
+  "normal_gates": [
+    "just test -p codex-backend-client",
+    "just fix -p codex-backend-client",
+    "just fmt"
+  ],
+  "normal_gate_rule": "Stop at first failure; use existing runner/config; do not re-test after fix/fmt.",
+  "full_repository_semantic_coverage_increment": 0
+}

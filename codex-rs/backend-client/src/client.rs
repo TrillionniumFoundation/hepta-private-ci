@@ -35,8 +35,11 @@ use serde::de::DeserializeOwned;
 use std::fmt;
 
 mod rate_limit_resets;
+mod response_body_error;
 mod thread_usage;
 pub(crate) mod turn_usage;
+
+use response_body_error::ResponseBodyError;
 
 pub use thread_usage::ThreadUsage;
 pub use thread_usage::ThreadUsageBreakdownGroup;
@@ -57,7 +60,9 @@ impl RequestError {
     pub fn status(&self) -> Option<StatusCode> {
         match self {
             Self::UnexpectedStatus { status, .. } => Some(*status),
-            Self::Other(_) => None,
+            Self::Other(err) => err
+                .downcast_ref::<ResponseBodyError>()
+                .map(|err| err.status),
         }
     }
 
@@ -263,7 +268,10 @@ impl Client {
             .and_then(|v| v.to_str().ok())
             .unwrap_or("")
             .to_string();
-        let body = res.text().await.unwrap_or_default();
+        let body = res
+            .text()
+            .await
+            .map_err(|source| ResponseBodyError::new(method, url, status, &ct, source))?;
         if !status.is_success() {
             anyhow::bail!("{method} {url} failed: {status}; content-type={ct}; body={body}");
         }
@@ -284,7 +292,15 @@ impl Client {
             .and_then(|v| v.to_str().ok())
             .unwrap_or("")
             .to_string();
-        let body = res.text().await.unwrap_or_default();
+        let body = res.text().await.map_err(|source| {
+            anyhow::Error::new(ResponseBodyError::new(
+                method,
+                url,
+                status,
+                &content_type,
+                source,
+            ))
+        })?;
         if !status.is_success() {
             return Err(RequestError::UnexpectedStatus {
                 method: method.to_string(),
@@ -729,6 +745,9 @@ impl Client {
 #[cfg(test)]
 #[path = "client_request_tests.rs"]
 mod request_tests;
+#[cfg(test)]
+#[path = "client_response_body_tests.rs"]
+mod response_body_tests;
 
 #[cfg(test)]
 mod tests {
