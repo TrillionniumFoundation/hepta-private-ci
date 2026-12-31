@@ -11,6 +11,7 @@ use codex_hepta_learning_artifacts::LearningArtifactManifestV2;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
+use codex_hepta_learning_ledger::CreditAllocationBatchV1;
 use codex_hepta_learning_ledger::DatasetFreezePlanV2;
 use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
 use codex_hepta_learning_ledger::HistoricalAppendReceiptV1;
@@ -55,6 +56,13 @@ pub enum SharedTerminalRuntimeRequestV1 {
         outcome: Box<AuthenticatedOutcomeV1>,
         evidence: Box<SignedLearningEvidenceV1>,
     },
+    /// Original allocator-signed intent. The native batch ID, predecessor and
+    /// complete evidence retain the existing ledger's idempotency contract.
+    Credit {
+        predecessor: Digest32,
+        batch: Box<CreditAllocationBatchV1>,
+        evidence: Box<SignedLearningEvidenceV1>,
+    },
     HistoricalDecision {
         predecessor: Digest32,
         decision: Box<ProductionDecisionV2>,
@@ -63,6 +71,13 @@ pub enum SharedTerminalRuntimeRequestV1 {
     HistoricalOutcome {
         predecessor: Digest32,
         outcome: Box<AuthenticatedOutcomeV1>,
+        evidence: Box<SignedLearningEvidenceV1>,
+    },
+    /// Reconcile the original intent after a lost reply without renewing its
+    /// evidence, appending another record or granting current use authority.
+    HistoricalCredit {
+        predecessor: Digest32,
+        batch: Box<CreditAllocationBatchV1>,
         evidence: Box<SignedLearningEvidenceV1>,
     },
     Freeze {
@@ -232,6 +247,16 @@ impl SharedTerminalRuntimeHandleV1 {
         // Bound caller-owned vectors before admitting them to the 64-slot queue.
         // Raw coordinates are a fixed array; model references remain opaque and
         // process-local, with no JSON model or token deserialization surface.
+        if let SharedTerminalRuntimeRequestV1::Credit { batch, .. }
+        | SharedTerminalRuntimeRequestV1::HistoricalCredit { batch, .. } = &request
+            && !(1..=256).contains(&batch.allocations.len())
+        {
+            // Match the native causal ledger's credit allocation limit before
+            // this caller-owned vector enters the bounded runtime queue.
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "credit allocation bounds",
+            ));
+        }
         if let SharedTerminalRuntimeRequestV1::LoadPenPhase { manifest, .. } = &request
             && (!(1..=64).contains(&manifest.source_dataset_digests.len())
                 || !(1..=1024).contains(&manifest.lineage_digests.len())

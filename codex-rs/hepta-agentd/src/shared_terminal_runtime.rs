@@ -321,6 +321,24 @@ impl SharedTerminalRuntimeOwnerV1 {
                     )??;
                 Reply::Append(Box::new(receipt))
             }
+            Request::Credit {
+                predecessor,
+                batch,
+                evidence,
+            } => {
+                let receipt = learning.with_writer(
+                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        Ok(writer.append_credit_batch(
+                            predecessor,
+                            *batch,
+                            &evidence,
+                            clock.now()?,
+                        )?)
+                    },
+                )??;
+                Reply::Append(Box::new(receipt))
+            }
             Request::HistoricalDecision {
                 predecessor,
                 decision,
@@ -348,6 +366,19 @@ impl SharedTerminalRuntimeOwnerV1 {
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
                         Self::require_admission(state, cancellation)?;
                         Ok(writer.historical_outcome_receipt(predecessor, &outcome, &evidence)?)
+                    },
+                )??;
+                Reply::HistoricalAppend(receipt.map(Box::new))
+            }
+            Request::HistoricalCredit {
+                predecessor,
+                batch,
+                evidence,
+            } => {
+                let receipt = learning.with_writer(
+                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        Ok(writer.historical_credit_receipt(predecessor, &batch, &evidence)?)
                     },
                 )??;
                 Reply::HistoricalAppend(receipt.map(Box::new))

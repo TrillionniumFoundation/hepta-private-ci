@@ -112,8 +112,8 @@ impl DynamicEligibilityOwnerV1 {
 
 impl PlasticityDynamicOwnerEvidenceResolverV1 {
     /// Bind an exact historical action through its live original typed owner.
-    /// The host must select this route explicitly. The V1 process descriptor
-    /// continues to recover legacy SparseJournal sources.
+    /// The host selects this route explicitly with `cell_history`; the process
+    /// descriptor also supports the mutually exclusive legacy `neuron` source.
     ///
     /// NDU must already retain a projection for the returned action subject;
     /// the caller cannot substitute the latest shared head for that subject.
