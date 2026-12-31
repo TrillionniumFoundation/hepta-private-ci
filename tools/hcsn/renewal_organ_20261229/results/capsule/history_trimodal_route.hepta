@@ -1,0 +1,12 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_parabola_readout
+fn adjust(raw:i64,state:i64,a:i64,b:i64,c:i64) -> (i64) effects(trap) entry(start)
+block start(raw:i64,state:i64,a:i64,b:i64,c:i64)
+  factor:i64 = const() {"value":65536}
+  m:i64 = int.mul.checked(a,state)
+  n:i64 = int.add.checked(m,b)
+  u:i64 = int.mul.checked(n,state)
+  v:i64 = int.add.checked(u,c)
+  cost:i64 = int.mul.checked(v,factor)
+  out:i64 = int.sub.checked(raw,cost)
+  ret(out)
+end
