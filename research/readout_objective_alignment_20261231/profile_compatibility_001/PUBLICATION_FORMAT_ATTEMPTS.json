@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.readout.profile-doc-format-attempts.v1",
+  "scope": "Append-only profile documentation and the already-executed standard-library static inspector; no Rust source or scientific run changed.",
+  "first_attempt": {
+    "job_id": "1a2cca9eb05-13a23-4f46",
+    "observed": "FileNotFoundError: just was not on subprocess PATH; six documentation files were saved before formatter invocation."
+  },
+  "corrected_attempt": {
+    "job_id": "1a2ccac40f2-13a23-4f59",
+    "argv": [
+      "/opt/homebrew/bin/just",
+      "fmt"
+    ],
+    "cwd": "/Users/qianqi/hepta-readout-r2-transfer/publish/codex-rs",
+    "launch_observed": true,
+    "exit_code_observed": null,
+    "receipt_path": "/Users/qianqi/hepta-readout-r2-transfer/profile_trace_001/PUBLICATION_FORMAT_RECEIPT.json",
+    "readback": "Direct file read and exact process read timed out; later background read admission returned an RPC internal error without operation ID. No formatter success is claimed.",
+    "retry_policy": "Do not start another format job to obtain a prettier receipt; recover the existing file or exact job."
+  },
+  "static_inspection": {
+    "job_id": "1a2cca64965-13a23-4f1f",
+    "result_sha256": "8c1bb8ca31754625e001ce19862720d3f591826483fe14891fbe29a2bf293838",
+    "all_166_parameters_match": true,
+    "new_model_forward_calls": 0,
+    "new_model_fit_calls": 0
+  }
+}
