@@ -1,0 +1,32 @@
+{
+  "schema": "protected-margin-exact-controls-v1",
+  "scope": "synthetic exact arithmetic only",
+  "checks": {
+    "protected_features_full_rank": true,
+    "exact_logit_changes_nonzero": true,
+    "positive_old_margins": true,
+    "inside_feasible_ball": true,
+    "protected_margins": true,
+    "protected_argmax_retained": true,
+    "objective_strictly_improves": true,
+    "stationarity_exact": true,
+    "target_choice_changes": true,
+    "unprotected_regression_possible": true
+  },
+  "objective_before": "1/4",
+  "objective_after": "1/12",
+  "protected_margins_after": [
+    "5/3",
+    "7/3"
+  ],
+  "edit_norm_squared": "1/9",
+  "feasible_ball_radius_squared": "1/2",
+  "unprotected_before": [
+    "12/5",
+    "2"
+  ],
+  "unprotected_after": [
+    "61/30",
+    "71/30"
+  ]
+}
