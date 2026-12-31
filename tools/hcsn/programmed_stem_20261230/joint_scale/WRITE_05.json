@@ -1,0 +1,81 @@
+{
+ "counts": {
+  "buffer_scalars": 0,
+  "chunks": 2056,
+  "materialized_scalars": 503687196,
+  "nonzero_buffer_scalars": 0,
+  "nonzero_parameter_scalars": 503562240,
+  "parameter_scalars": 503687196,
+  "physical_bytes": 2015011952
+ },
+ "distinct_chunks": 554,
+ "manifest": "80ca591c227260a5d264fd6ce4adee02c0dd6842c434fd91cce5465a7faddbe9",
+ "metadata": {
+  "authority": "DENY_ALL",
+  "basis": "d90f6cbfd67e69af987cb07cec307cce5e3a72399245695baea80f1519e30edf",
+  "compiler": "5de6d87a9d38700edb65766c1f2129bbd8a47b405b276b5b78191dea9f67f081",
+  "config": {
+   "bias": true,
+   "dt_max": 1.0,
+   "dt_min": 0.05,
+   "heads": {
+    "ACT": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "CTRL": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "LEARN": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "MEM": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "PERC": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "PRED": {
+     "dim": 4,
+     "kind": "mse"
+    },
+    "VERIFY": {
+     "dim": 4,
+     "kind": "mse"
+    }
+   },
+   "initial_boundary": 0.5,
+   "initial_ready": 0.5,
+   "input_dim": 32,
+   "layers": 30,
+   "residual_scale": null,
+   "rms_eps": 1e-06,
+   "scan_mode": "sequential",
+   "vocab_size": 8192,
+   "width": 2048
+  },
+  "geometry": "ffc54ff6e05723e8b3c617478295fc69174c9f5e45d1c108e995f338ed8d7dd4",
+  "gpu": false,
+  "logic": "0f2a29945254faabf5bc7d31c963e4889d973280b099302d8f05a6b1105a2221",
+  "order": [
+   "PERC",
+   "MEM",
+   "PRED",
+   "CTRL",
+   "VERIFY",
+   "ACT",
+   "LEARN"
+  ],
+  "schema": "hepta.typed.parameter.field.dct.v1",
+  "shared": "93cfe35ab6c0b27f68a578c58c5a725b364f54799df64c6460b520ddb2333b6b",
+  "target": "9b317e9b6c1412cea4e1d57c6a9a48249fb9d2672dca080c7df9e89ad8341eb8",
+  "version": "ac2b539507b8c0a60bb1d16cc7cc72062ca3236dbea5f5af1d9e8bffb86cab64"
+ },
+ "tensors": 256,
+ "unique_chunk_bytes": 568915216,
+ "unique_chunk_scalars": 142211076
+}
