@@ -1,0 +1,327 @@
+name: HIA fixed Q24 and Parity original gates 015a4f
+on:
+  push:
+    branches: ["work/hia-maps-runner-015a4f"]
+    paths: [".github/workflows/hia-q24-parity-original-gates-015a4f.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: hia-q24-parity-original-gates-015a4f
+  cancel-in-progress: false
+jobs:
+  original:
+    if: >-
+      github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/work/hia-maps-runner-015a4f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      GIT_TERMINAL_PROMPT: "0"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      RUSTUP_TOOLCHAIN: "1.96.0"
+    steps:
+      - name: Prepare the reviewable original-gate controller
+        shell: bash
+        run: |
+          set -euo pipefail
+          task_root="$RUNNER_TEMP/hia-q24-parity-original-gates-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test ! -e "$task_root"
+          mkdir -m 0700 "$task_root"
+          mkdir -m 0700 "$task_root/control"
+          printf 'HIA_COMPONENT_TASK_ROOT=%s\n' "$task_root" >> "$GITHUB_ENV"
+          cat > "$task_root/control/run.py" <<'PY'
+          #!/usr/bin/env python3
+          """Execute both complete original Q24 and Parity component gates; never claim a full migration."""
+          import hashlib, json, os, platform, shutil, stat, subprocess, sys, traceback, zipfile
+          from pathlib import Path, PurePosixPath
+          
+          PLAN = json.loads('{"source_repository":"TrillionniumFoundation/hepta-private-ci","compiler_repository":"TrillionniumFoundation/Hepta","compiler_sha":"dc7c2d68440cc030426054e19665b6f20a85290a","compiler_tree":"4d61e95c141b8bfe27dc668a64954e0be8e26a41","bootstrap_sha256":"515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a","rust_version":"1.96.0","rustc_sha256":"ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75","cargo_sha256":"f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f","schema":"hepta.hia.q24-parity-original-native-gates.v1","state":"reviewed-candidate-not-published-not-executed","source_sha":"6a2e77c3b2e2ac0a50c472f7bd2a18c6c9682d5a","source_tree":"ed25de47ce9942f33eb824d9703327b34c05c8d2","source_preparation_run":52913521190,"source_hashes":{"hia/fd_transfer_syscalls.S":"cb290cdedbdb11e68dd27c356dff6e7a8a0192133b50494fecc8516c84e607c8","hia/fd_transfer.contract.json":"52c0d1f33fee4c6dc0161b4685dbcb7b3221f120ffb960081ced55880b8f0e9f","hia/fd_transfer.provenance.json":"e9e80ba5366edbe416f3a2f2ced57f4f525e6892020f027b1cd7b7c76a29141c","hia/fd_sync_syscalls.S":"d476ac6e16af3effeccf964af2d7c37aad51b41aed70535fc2d9aed78c4bcec2","hia/fd_sync.contract.json":"58d308f3045f009b48f78391283b08f318e0bacda8c7c47e4e3b172a6ce29f34","hia/fd_sync.provenance.json":"aad6565bbf70cb3d781b1b7f7fc5e5a359a4af0581109a129361f91c796ac3fe","hia/seek_sequence.hepta":"6e5933d271073e4bb526c26e269863c8347eb14e4461d6d9e380cc5f3753f71c","hia/utf8_boundaries.hepta":"52afe38653a3c145a7f25c457f06d276e9b06ee5e4a7f19d670dcd635fe027a3","hia/utf8_prefix.hepta":"a80d29ca048d723232e9178c8960959a6908ce30d182f26cece2208d244db2e9","hia/metric_tag.hepta":"00859a6a0e9f43f25dd43bd73cdc563a7fc9f02dc6d66d84cbfac6e54ce24abe","hia/markdown_location.hepta":"7e7ac2af1e42cea783aaed234da18bc6fb4f6df4a952b501e94ea2e728feeebe","hia/ascii_json_fragment.hepta":"97990d5e58da77639dfd248f62e0b77597e060b4bd5b188b3f30ffc7f0f8df5a","hia/truncate.hepta":"9eb40af80a77e5c7658de82cb13580e133931c0273a9cb0466e43c25bc2d1744","hia/token_budget.hepta":"44090a84b91590a53ef3b1ffe92b7674b218044091f0ebd838d29517e3102bda","hia/source_file.hepta":"1abe47e84545e8359d6e93d06fca7a7a4c7bc2cf818aacad977964f002201407","hia/file_update.hepta":"efdef71b9d13ad061a3064797e8bcca485b47cf4d16d1ca7516c64b0fc33a960","hia/parser.hepta":"4778977ea8de31d4d4ee7abb3d96812fd1cb4cb8aa80c8950d7909e9a61eadd5","hia/patch_effects.hepta":"3fa4152c1737970f67d4ab24594870c38f3f03a774ffa151a256da6cf3c026b8","hia/unified_diff.hepta":"36e347f329d061af2e6f45fbd7f0897b3c0a870a54b3d05090b335bfbce72ef5","hia/patch_summary.hepta":"50dd79660f44dd6ed5bcaf835364478875528a2050fdaad2199077b74529b84e","hia/patch_application.hepta":"bdb1c92db9470c2f6d4b5208ac72107538a3e29a4dbe14c0390bc25db6b907ae","hia/patch_standalone.hepta":"328598b4d03b2852329d780500a9135c2c990a260926b480bbf97e2a75afc263","hia/uuid_find.hepta":"796df10f9f61aa1422fe7361f34ee171b137e1062cf3acf88a4fe15d91bcd778","hia/template_parse.hepta":"7e9d067faf27c0fff4863b880e5f429a2e430bdedbe9c29268c1b0159f880f8b","hia/template_render.hepta":"55fb74a3573ae586d3c234725c58c038accb56c7424d59ed45edaceced48ef81","hia/template_index.hepta":"e839d8dcbd7ec81721b79b6cdba490a3e951b1eab55f29d04e11e61c8f12575a","hia/uuid_matches.hepta":"e116c61efea7c0fbc5ba7f9589e3e0ca6e7b4b653f3fb2ba9f788ad3709fcea0","hia/template_parser.hepta":"7ac923fac32fef0cac8c8c671cf5b11f6e5b904e86e1511422f8c522738b3fe1","hia/prefix_match.hepta":"5502f02c6b7e18cb88ca48323d3cebcd9bf95e43f8557556f52bfb39fad215ee","hia/prefix_admission.hepta":"2ad0a3454b58901fa52c3dd48dd37e4b18e38560c97f279aab755f1a31383cdb","hia/policy_summary.hepta":"f6b6f44bffaf5984116d6c5b3b3e0b619c5a944b0becd9a3e4bd7c6dbc9cc5ef","hia/network_domains.hepta":"7ef166afa54278b0ec0957a9e210141cc58ca31652518a5d127ffff4a0eb9859","hia/allowed_prefixes.hepta":"257184be5851e53a4c95deb70dc7e980a7dbafa131a4562cb9b6274c00116fc0","hia/command_dispatch.hepta":"b45b7592b5df2df5fee21ccec693fc9c8e12f445c3883a96b1ab7581cdf4a9c7","hia/network_host.hepta":"752c579a495e8bbbd044a214ea9325692fe43f31efc073f70f1fb1c4969cdb1b","hia/output_lines.hepta":"9abf072acb819d8a85c8d51ed078d8b0ebce963b80cf53d610de010203f995d0","hia/output_item_budget.hepta":"4700c1fd61778ef0eaf479f7be8ada24d9a65daff5e65324a504fb51f867c814","hia/format_env_display.hepta":"03e02924aa02c32e52027a321af777ad6ddc5bc4cb622c0b2fad949be4d5e922","hia/citation_stream_parser.hepta":"a73619f953b10636e6201515fb324f5a9dcf0806df5ccd968dd3eda5b028b354","hia/proposed_plan_parser.hepta":"b8abe8bee8dc945bacd313f201af792b56134ad2d867231da43e91fafd64b755","hia/fuzzy_match.hepta":"1c861fc1ba8e4937e44379e03b4547f720da43aa71c3e34e1113d210e537ded9","hia/utf8_stream.hepta":"00e8aa9e262d0cff4685c6755671495eaf60111401dd5e477c864a19a3388e63","hia/inline_hidden_tag.hepta":"4170045f784ac4c9ffd1f48e0d6ae78b82d49a092863afc28499598c7289d879","hia/assistant_text.hepta":"849d40266d15d7b0c92a6be427b4806f515eff347006d08bacd567845f6171df","hia/stream_text_helpers.hepta":"716545f02d5e68e86fadd56442c2ca8285d07198c86182b29d703ec3cf3ffce9","hia/output_text_helpers.hepta":"4ce1c6f9608a0c10fe55a4b06caebc960d8965e2d9590429b1e2f5f183a0007d","hia/responses_dispatch.hepta":"a4c1af199c466d62783469e8b88049e2db42f995cd81a50dc70d839106977203","hia/responses_stream_state.hepta":"ad2d23f86faef4825091ba7e1fb9dff09d8ab4c63ee3939c7fd53ff8e740a9a3","hia/responses_websocket_state.hepta":"2d520c813cc5e22f1884bebf74cdf28717b6a73e57c02b08d45e71a9faca1dea","hia/request_retry.hepta":"03316045c7bfc63be0aa4865f4141141154fba1475d7c60c1aaf0cb5e959e413","hia/wire_negotiation.hepta":"15652f6fdc0226b7f59fb2792ac91e65c64319300007378b7171c54de532fe94","hia/wire_frame.hepta":"93418d06cd17940a2ab162149ecbbb10bebe4d9f85d20dde7f7e6de32fbc953c","hia/types_fixed.hepta":"4bcd259c6614ce2500bc9cce74091545a0aabbde5688c7795b5feef81afdf2aa","hia/types_identity.hepta":"294c2773b1ae2eec06bec17c16418327a013f05d7245dcf8fbd4676b034da0ab","hia/wire_digest.hepta":"c36dfb3a8a8dd4c53e9eac78b7877973c96b7c60261bd730fe9845cc98daab86","hia/operations_lease_snapshot.hepta":"f264ae31a4a4642aa506058569dac7b261dcb7593e991fd970c5ca15d52c61d3","hia/objective_feasibility.hepta":"acb9486915c746077ba782952d6d09c73701e6a1b2e66dbfb96d36a8b8c037e6","hia/cognitive_revision.hepta":"e7cb47f92538976d106591f639bf7602445630b4a282688124e7d0b38a1870ac","hia/operations_claim_transition.hepta":"65d913d85bf6dcf11b06427ee62c0d9e708b14e5c88df192f59100907fc59cfe","hia/cognitive_retrieval_rank.hepta":"6798ad68b14a26a5bb368c3a8378c96d02de058434abfa83131d1a26975741b8","hia/context_selection.hepta":"f4e5228682eaa416c9e02e31a174b8b83cb8b48fc46dd34acfc55819f5c2203b","hia/cognitive_context_delivery.hepta":"dc762a8de8086f9cf70e30e6ae05b8f08b6c5ff040a93cf149c2c19c00990a26","hia/context_v1_selection.hepta":"fabe245415307e9df414a75a414e1625bd0ed5303a1725d91aec8441e843cd9d","hia/ndu_pareto.hepta":"bc4bbc9e7b93ff35d1bf5ec692af60de80ee29db3904810f125d731ac13ff239","hia/numeric_rescale.hepta":"09a336fef3339caf817e291f19b8ff1502a33d06795561c2f29e7ef1f650aa53","hia/supervisor_restart.hepta":"697b147b36328078355a74703d5a949a3613c41e06e68c4cbc31cf74bbb9b79e","hia/ndu_fixed.hepta":"39dcc1c2179abff55de975d0cc5147c581cca79985f7e50eef7e4d60a5729c8e","hia/app_thread_status.hepta":"407b7593998dc6598a5d0fab538fc6a63eb1b1fcac10f98b38bf8cec8f566cf0","hia/operations_terminal_transition.hepta":"3309342c5827446a32a36bb477f83b908ca33ab4a0539843c03689098d3064b3","hia/neuron_sparse.hepta":"db6d4370ff078e5c0879dcfa477cb307dff0c338489f926162bd860da52805ae","hia/exec_noise_framing.hepta":"5b6fd44e956b82bcf311f80222abf434b7a25114a9edbcc3b463c75fe7b25583","hia/automation_interval_math.hepta":"06fc67643cee35b07d188cf0b2b8b711b14f5ba42bec81909d8f38b550944ddc","hia/learning_ledger_event.hepta":"cd8f4f7ecf66226b2df27ee9b5465950d507ee876ff3bb94fda8aee382beb4a4","hia/learning_ledger_envelope.hepta":"e35a505dc948f99263c468c98a0ede1484788ef84f0b80d78896682f99cd379b","hia/learning_ledger_append.hepta":"b68e70406791564c778f76c7f5bba722e873f9f2d633f8ceb5338768da80a7b4","hia/memory_outcome_transition.hepta":"ad2e2e0d03a0a00a331e8f8e1484555209198e05288be8f1ae1f5b5464689f75","hia/ndu_scalarization.hepta":"abca96e054c21faeabcfa5408093549f34e4ca50879df425fd6a50195809b67b","hia/memory_cell_q12.hepta":"4491fa96fa2cdbf7f3ea5a67d86f9c120a1d77f41ebdc101b5113cb9d95b1504","hia/memory_cell_q12_dot.hepta":"1a23bff0c3f29894794950cae4b3f4bd0257ac400059103c90cd079b9e33430d","hia/memory_cell_q12_clip.hepta":"4923702d72e85bbe6e4a3f1e17efc37da0700180c94058eb5b23b3863f69693a","hia/memory_cell_q12_logits.hepta":"2473fd69206e41c010d6659589e9f98067936a42937cbd5e9917be198a1ff53f","hia/memory_claim_transition.hepta":"e7bb3f5abfe828201e136893af76158b793e07d2f9402285d5d9a3eff4cc9746","hia/agent_run_deadline.hepta":"d7a4ff61c48ad71155758e03e3de4b81de22c9c4719af395b727a8f92c759fab","hia/prompt_lifecycle_revision.hepta":"50a29a73a668742a52fcafcce345253c34c77a7be514bf812a04b7eeeb2eba14","hia/agent_run_transition.hepta":"0a9b7b88f1b9c2f61580734b958106293428d32dbe8742a6d83b2c41f345198f","hia/learning_ledger_retrieval.hepta":"540c9af28378e30a8647f8cb35e60409eb70eb9793597903ea502a5c59c75771","hia/neuron_plasticity.hepta":"d21618a76bb6b30fa500154dd717107b3e133c41c3a1af49deafced0974c5293","hia/artifact_registry_decision.hepta":"f791e636f2cf4da1a1ce2985f93c60d8aaf6345b19399158238040520b2f4f20","hia/neuron_temporal_credit.hepta":"389c41cea43b19fec5c21b5a16d0f1a728a29aaeaa2700fae2eb551bd051d4af","hia/neuron_interval_plan.hepta":"7462f41c3bf39f9e039c0b509b5afdbc66ecd3d78eba0244301f02d28089f04f","hia/neuron_calibration.hepta":"22a53d4c89cd0b80786ab01f0e07b76dae7f16dfceff4f4d77f02f36ea10524d","hia/cognitive_context_lease.hepta":"d4eefc12da4d7dfc87299a88f502e956e80a7f103b8a7ac92931a74d5921b7bb","hia/neuron_runtime_config.hepta":"90263b86e95344e2bcc2d1097f320082158ed01d7232088f5f2db15de63e2bc2","hia/neuron_output_plan.hepta":"defcf2dff71c7147863fcda9fe200563951c55799600aa11fff8098a5f8b7f82","hia/neuron_calibration_profile.hepta":"8dfcda34885a5187d8fa56044b201093c161079c10b54429dc9bfb19a0b8408e","hia/neuron_tick_input.hepta":"7803039a5ccf1d38994e3b1414860dbd2b5d465fc70e1d1f28d3bd0e7fea07c0","hia/inference_admission.hepta":"f8422ecc8d955b251c31c2b7dda3c252972e3f7c981e230649453b32918cca43","hia/inference_journal_budget.hepta":"4da109625497d88ec3d17f2c429ab79543a722130c79376a0a337bb632dba956","hia/native_reserve_admission.hepta":"00ab96388027f57096458bfa6f612a80d7941c05da97ae4a7957bc2555503682","hia/native_dispatch_admission.hepta":"07ef450d9806189ad685eb73b8c1705d06d0ce15e562dd972cddfc1b01c9ac24","hia/native_event_admission.hepta":"fe95f7c94f785fe86929a2d54ceefe42de124c6ddc756d479dc9cdc784f34597","hia/native_observation_admission.hepta":"de697a9144d04c28e2648a604f9994207668d1c42813ebbfaf829fd98968f655","hia/knowledge_query_rules.hepta":"1aa69a49710d99135329531ab0c984500afdb50ab9fd3acba5f3f8227958defd","hia/ndu_recursive.hepta":"34b158a890276972a1479af7d060ff2e14705cabcb81a9ddc19bf4d42e1d21b7","hia/memory_recall_decision.hepta":"34a9ca9aeca317e2f3abe33d2b5f0c5de504a0ee1256d8350ac988a80768c2fc","hia/objective_timestamp.hepta":"252888b2e0918e071998f7c9327cceedcc354ed7bdbb9ad936551fc2b7f2b787","hia/cognitive_revalidation.hepta":"07484cb081df108a0ecbe07d9a27e7ceb7f480c9f10978cd8509fd5d1e9953a6","hia/cognitive_learned_order.hepta":"ea941d12e63d13a2a0a44c9bd6e082fdfdde30b15a601a07b4ce6fea962cd4d1","hia/tabular_statistics.hepta":"52b9d76ac23002d1b066880f12746e6bf59ce401b6e726097eea18d63d5b7484","hia/tabular_cell_bounds.hepta":"72be10896e1d32691e576ef91cb765c0787eec76533a38f916aa10996b07ba3b","hia/ndu_preference.hepta":"fb937c63f0f0c08b437e1fc2a9a3078cd371b95d6b16e5a376ca0e83fb0292e5","hia/ndu_aggregation.hepta":"787a46bf0ed80d12879da9a3ec5c4ce3adeb4af45bd46d9ff6ce968e4947cfec","hia/artifact_lifecycle.hepta":"06df5e211c678da4823f5a99711a3b5477eb4b5dc70c9ca5c07037035e779b9b","hia/ledger_validation.hepta":"b3b2d6d79242be90eb08c6580d0927dbaf7da6498ef0b51d5fc7ecc365be0d1b","hia/memory_candidate_admission.hepta":"a1d32fee739e585e6b0741872fc4a07a9933adf69b5e36409861dadfed5f67b7","hia/memory_engram_resource_budget.hepta":"e83ab7d4bac758f5b8576234a9ecaafb603e891fd1cd4f7be7ab9f7d618a2ca7","hia/memory_engram_sparse_select.hepta":"03070e3f9aaba72b92fe5f1822e75c3e8915eb82e1d0ab3da8c03159fadf6a9b","hia/tabular_grid_lookup.hepta":"8300f41bd0045ea6d808ff9241c0f6c92812aefd8b8d669b88788f79e26bb335","hia/intuition_calibrated.hepta":"2d4a39094fd4932ba769f77e4b7e6ae4861788c2dc75806da09b10f7a77edc39","hia/intuition_admission.hepta":"a73901a9c85f4b70ace7d6a0c783d3d8bc4dbb9db0833c799abf87921e088adb","hia/prompt_portfolio_step.hepta":"1f30b50b73a88e79bcbde46286c6cb4eee1bc207c12d7995a4793e23acca2925","hia/context_text_framing.hepta":"0125ac6ee032cc52f2b9c9202b672c03d14656a371bffca81e88910674c4b1e1","hia/memory_engram_confidence.hepta":"6ffe6490feb2068b433de7752187da67e4203f55cd81bfb8bb7003a8a593c426","hia/binary64_affine.hepta":"c0f554877f0d6acb229963bf36430932620aa115714245c3ecdecc137c8e5460","hia/prompt_request_admission.hepta":"582151bc504e543ffc2fde2d4530129093921c7bccca11fca86c1c3b2ce96c4f","hia/prompt_portfolio_selection.hepta":"4f05327b1d897334abc507fa17783d17ba8e6ef61b89f97271059168d80162bb","hia/intuition_selection.hepta":"5a2cbb1bfb9a08dc233bc50798c1576024e51e99a1ece775e102fdb342cfc0c1","hia/intuition_assignment.hepta":"68dcb92bba8b05f48b8854487aa2c64f435676a3aacca8bbfae3f500c36c6ee3","hia/intuition_distribution.hepta":"5b458065bfce049f4da0ec7b3768c45b17c222fb932e07b4f8ab75bb67b75c41","hia/intuition_request_admission.hepta":"027eef8f1631715b17b87c6ac4f76cf3bc792db4bb8f06f9a3b4dabe40c98838","hia/agent_run_context.hepta":"d98d6efc1e9fa4000bf0f45fb75e5ca76bcd44276a58e0c497fd90c2836a4b2d","hia/memory_engram_active_confidence.hepta":"aaf9d0993a9539d9bc352f8a44352994fe71a1a389de6a8163c23f112b7be14d","hia/memory_engram_path_compare.hepta":"ab17f6ab563cfcd25ef822157a2675f60855a4eb01a3b483f3b40948e1914a35","hia/sqlite_reconcile_transaction.hepta":"0239b322799e83dcc543e6942ad438602dc6c7e1cbc5a9b80ddbbc621bac92bf","hia/memory_compact_replay.hepta":"eea7ffd8552b7e84424231b82ab03d0fed75efd6cc3cca46dbc8d365008e8944","hia/production_lease_head.hepta":"f51f0b4ec213ec97b0ac805aed8eebf5325debe415d84fd75bc651635b3fad91","hia/production_queued_receipt_binding.hepta":"e26c74b489c7874699297ef795a720c9aa4a3c1a90fd29235c94e039316f33a6","hia/production_final_use_dispatch_binding.hepta":"e74735a5289b25d10b72565e39c30369670697d2c71561a838165f823e83c5b1","hia/operations_owner_handoff.hepta":"26d5b366f630abe4e89837e3fbf653935474ccf131ebbb5fdd6fa02bdc38ba59","hia/production_reconciliation_batch.hepta":"e757215a689c1dee078fdd44a37876c2d911fa42eef45a3ead477748eb53e8a9","hia/production_authority_validation.hepta":"fd3362c07384320cbdd10aa9c15d59e8bcf86bd63b12ca71206e5a5556ddc6da","hia/production_cognitive_receipt_validation.hepta":"266eb0b1c131574044368c0574091540cd065716bc6d6d6d6c8a4db78b93cd2e","hia/ndu_candidate_admission.hepta":"5ed5a90be3328bf55fd879a3cb96d2fc3aeb369fd2a279a90b8923acaeccd590","hia/agent_run_start_cancel.hepta":"f3abeefccb2d84fb2ed340f07a4166f42d6b15ce5229362511af17e850bde395","hia/compact_capacity.hepta":"affed0831d9ddabcdfd84875ee200dac41da1f7fd21c1796dbaad67c4b6c5988","hia/compact_retention.hepta":"aba7f014800950143160bb1f02b6fdd6abdc818df306d5cd2a6a77f5ab94197f","hia/supervisor_lifecycle.hepta":"28f2d356f72dd0ddbe1437096ea0fcc19d1eb5f712dbd6e9df87e383d6c35f01","hia/memory_engram_expansion.hepta":"e70ce6224528eec951b48690f0400cd9b33ebbb6e3f02f5b09199486af7f3421","hia/prompt_local_shadow.hepta":"f997404040d779bcb477e639510d57a40d7bb8baa7ec24608f8bc348a6d99dda","hia/prompt_local_shadow_encoding.hepta":"e39578c70050bd751ae724d15044a6ab2abc5825db3e64f1864355b81d6b076b","hia/federation_terminal_plan.hepta":"757a7718e13fbbaca4b37bae77250f9c71ef19c0519c5c523fb0262d5851b496","hia/objective_compile_plan.hepta":"7564437b4381a7b031623cd9a015fbbfdd9543ebddf990b6579d84933316262b","hia/intuition_encoding.hepta":"8196f1fa2e95a536291ff263bf8cbcc2ad37a85cf71472095aa7d32d6d83e0cc","hia/control_prepare_plan.hepta":"eea56e71d42db767fe6a3bcb97ec5645633bfffe6f0132c020b07429df5c20b1","hia/control_ndu_binding.hepta":"43ca3f17ecb9510f7b49694d13ce62cb6a0124f8a7208dce037d6a301be6a91c","hia/intuition_profile_encoding.hepta":"89b05300dd6fb249629eca6087a76e57e3e12f93fa2ea8d3c1e6837f08b68b9b","hia/control_finalize.hepta":"7790f714869ad7fc1fcfa27fbaa6494b19afbd278798c9cbe83d31ab887ffe72","hia/control_collect_snapshot.hepta":"21323af000898c921bd425f7289ebbd6bf61d24f3e7dc04cd6721d53415f7b98","hia/control_grant_requests.hepta":"a1d3e4ff4ec27b08f0d27498e551d76846062f0c10d209fd80c1272a29868058","hia/compact_loss_accounting.hepta":"3701f5007b88b3e36e1dbaecd5033df1a3a0ada56d8d331e3d2731ff1af10acf","hia/fleet_lease.hepta":"be2a3596634cfb516300c76081ded78d6dba9b5ece677805779ca13f94475fc4","hia/control_state_apply.hepta":"023673946e4e9974f59a251fba7e10491e67bf90231fa4e7e9dcf7e9622a6497","hia/control_owner_set_digest.hepta":"57a314d3ca73fbf354857e7fd29797afc9492b17558fcba812a11a7b052721e3","hia/control_grant_request_digest.hepta":"d025a3a0244b0590d4bafa713ed651cd7e485e3770335bfb16a11b89719b83bf","hia/control_prepared_plan_digest.hepta":"d9e3a474f79a98599d495d2763c23a301cf97daab631afd4426ded1b87016f48","hia/control_ndu_evaluation_digest.hepta":"c8008ff09ca95991cafd8e2efa06a2474f7a1e0c7d6c8c57e1757d78f915a2bf","hia/control_snapshot_digest.hepta":"eef6826c42480fa685dbc9334fd2d24355e2cd3ab1d90416f877480893049f04","hia/control_plan_receipt_digest.hepta":"b6a052c62c4129ea9dee860e42c5ce9905d9e91f6226bbbbcce950fd851c91dd","hia/control_candidate_digest.hepta":"d754b276c6a541c67c9c65122093ad869d9e3aea85f1c0c0ae05b79711b7983b","hia/control_planner_journal.hepta":"efa6d6eb303fd6d71f0f95c5e6390db131023ed398921fbfb649f4ee74779988","hia/control_journal_anchor.hepta":"587ea7c4761ce43af35c1a05bdc189de97fbf1cbb1157b9ab4dcbb0583ebc6b1","hia/neuron_temporal_trace.hepta":"72751a640e76d5a5f25469ed3e63efa373dc181557bbded1b6ae39e8615b1c07","hia/model_cache_freshness.hepta":"f7f1b288138448aa2e351f29defada78b215120e5cf893e8ed89b657308fe182","hia/example_validation.hepta":"47073d4e0ad6f3ac62b123450bd364bc8a14135c9cd0781ec180a1023e0903c0","hia/timestamp_deadline.hepta":"6091933f4563dbe22cb191a0b5891152ee58ebc222ad7f0ab2064f806031df41","hia/model_metadata_lookup.hepta":"49e2aa754dda701dfd72ae3852d599920ed50aad3024025de1fbd768bc24a8b2","hia/timestamp_validation.hepta":"a51a5ccdd6d7a74006724b1624c8e4da6a957d3a2d0bed8ed9fa5e6810e9d88b","hia/neuron_f32_q24.hepta":"d0663890af0ddadaccf8abeed546d3c1af028a86adc777211c036076c37a43ba","hia/neuron_f32le_q24.hepta":"0fe05a8b88d11ba63f35274c3ef3c688a0f0c8e159379813a630c5d7c1214ad7","hia/timestamp_arithmetic.hepta":"236ff704a195a9893ed738c06ff84e7ae151b1df3d3c48ed6206e7cf51638121","hia/timestamp_epoch.hepta":"5b2ff97e52076cdfcf65c0f760767139b2de0601668479e0662593ffcfcaf086","hia/timestamp_format.hepta":"52b7e60d48d88ca4bdbcab0df09775d6fb2e16564adaa8360edfd3bf756c01af","hia/timestamp_calendar.hepta":"66fa1358cacafcbff22ca7c7c1d68197f1762180981a98a182678be0fc542a5e","hia/event_buffer_batch.hepta":"e2a8c8a6871a496b45b52cef707a60a2f17dddfaae32c88c1843e420287d1b7a","hia/agentd_intuition_parity.hepta":"f5e28c6cb3c00d94d981e567f1cf79111a4a0941d26c66af4e74b82f783b7603","hia/neuron_multimodal_affine.hepta":"dd5ea84872edd38ec646112694f108b8de7dc36a71163e46edf69d1c2fcce148","hia/fd_transfer.hepta":"5c02f93d3dbf91fc4a892df43181d7f899774e17089e9b62d6ded7590b29b1d6","hia/fd_sync.hepta":"1fd2618a12e3ce58199775aa83236539c714b76535eb87546ea16bc5f634a58b","codex-rs/hepta-neuron/Cargo.toml":"40fef0ac69a615a466daecf2ca74a0e234c88decbd6a3ee426717f52f1dfc897","codex-rs/hepta-neuron/src/multimodal_affine_tests.rs":"93bd2df5706195a53294ff3d564ea7fb26621e9cf497a862258135f71e7e4024","codex-rs/hepta-neuron/src/multimodal_stem.rs":"798d6c5a3b54f391dbee8d98bbe3d4b6fdfa9aa28c990179c28a5b9bbb249d11","codex-rs/hepta-neuron/src/multimodal_stem_native.rs":"7dfeaae149da713a77b8d6ce0a4314033db93f13a67d71c97f18ae842e4dcf98","codex-rs/hepta-neuron/src/multimodal_stem_native_tests.rs":"f00c38a1fb72ce76f24e47c30c2889b5fa280c1e8fdecaf23cec9541154729c3","codex-rs/utils/hia-native/Cargo.toml":"dea5744c31cd0734d96c7476a5810b652d0d5cb5af33915c69ceaf3279aaec83","codex-rs/utils/hia-native/build.rs":"72687297d2cfa8bcb344d93eeac00c3d7942dbe63a0dc10154fb545e7e4f354e","codex-rs/utils/hia-native/src/lib.rs":"aa0d11d0e8764443f5b5971d3bfe4eb32c3c2e3688deda41aec36473015e9b1b","codex-rs/utils/hia-native/src/neuron_multimodal_affine.rs":"e476fc2d6b003badcad31373b30d8d9966330d3a89fd8487e4184f48f69a87b8","hia/joint_module_roles.json":"25890e797923e9b107ecdee5b60de2df65c8913a13c2880615c6f1efba591477","hia/neuron_multimodal_affine.buffer_contract.json":"ea4d49ee34bbf7ed2c339e41a00b0953b0e546b7ee2bf616574868393b0a07a9","hia/tests/neuron_multimodal_affine_cases.py":"efd0574da5fe111d8b572629d751f6670011169cd21b0071a8058b6e02d5a9df","hia/tests/neuron_multimodal_affine_driver.rs.txt":"073ed9d7f332ad65cf500415b262d07e4f7bdbf9506f9d4a0df72b4879d73499","hia/tests/neuron_multimodal_affine_main.rs.txt":"e1a2e44e3b1bef36951b33744c344047e082e4996e76619feb9feddb12bffe8b","hia/tests/neuron_multimodal_affine_oracle.py":"4c91879484146b590691d2f57adb77008addc87e1a3d65586cae8aebcc9ae434","hia/tests/neuron_multimodal_affine_root.rs.txt":"c213805b099b9cc01b0c3aa2358a58f558cea8dc6d66baf2eda7a71fa5407871","hia/tests/neuron_temporal_trace_oracle.py":"6208393f5e49b614013f7dc57bab93310ec2463e72237bf054dd99555079183b","hia/tests/test_neuron_multimodal_affine_abi.py":"cfdbe8841c244654dc291d0d06cf32ef8faadb24176b0052f600c09b56fcf841","hia/toolchain.json":"48f9fa8f12d59c57213bb9eb1e67b111392e05d6ea04f319cb2cfe83e1382e86","hia/validate.py":"3d2c58c60a95f7ef115e288838c96f27e2e4d84c08ecad1c8f151ceea6837092","hia/tests/test_agentd_intuition_parity_abi.py":"89929286321f4c8a0e081d055758f4632b60a9e7a9ae4bd1abba72de344576bd","hia/tests/agentd_intuition_parity_oracle.py":"c1a3fcd68e61f7a24f07cd84b529c4ea8e05c5477df6e4c3e337623efa31ec7b","hia/tests/agentd_intuition_parity_wire.py":"0b957abe6176aa0f96d25a36d86fa1cc4905c1db7cd06efb9480c019256d97e8","hia/build.py":"b3d32db6b7550139d17c7ec495c6440cb3d00e0e7b3d180d2b962016d49b20b2","hia/native_archive.selection.json":"35df6a5cb014ff8e3614c8952739e5d28ae7c1050fa1ff27d744b7ddf9d56cea","hia/native_elf_naming.selection.json":"9fb761cb64b953580377e6ef68af57641ee8c053c4e30242af7c00f9ba7a60ed","hia/native_elf_shared.selection.json":"fb2e18699f8c6278714e4fe6a31dfb86259aaf6b341f7801a9690135f3d523fd","hia/native_link_receipt.selection.json":"c27ff448843127135ac4de71a81f32f98a88ad8619767a8b43d90450fb684d9c","codex-rs/rust-toolchain.toml":"e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380","hia/agentd_intuition_parity.buffer_contract.json":"d6e0240dbd61f3980e46e83321c84b15fad2ba7b2c050df3d2be0f41b6795a4d"},"build":{"fresh":true,"argv":["{python}","{source}/hia/build.py","--hepta-root","{compiler}","--output","{native}","--native-archive","{source}/hia/native_archive.selection.json","--native-elf-naming","{source}/hia/native_elf_naming.selection.json","--native-elf-shared","{source}/hia/native_elf_shared.selection.json","--native-link-receipt","{source}/hia/native_link_receipt.selection.json"],"modules":180,"platform_components":["fd_transfer","fd_sync"],"selectors":["native_archive","native_elf_naming","native_elf_shared","native_link_receipt"],"seed_only":false,"native_source_producer":false,"native_source_layout":false,"native_fd_link_receipt":false,"prior_native_artifacts_reused":false},"stages":[{"ordinal":1,"name":"neuron_multimodal_affine-abi","module":"neuron_multimodal_affine","script":"hia/tests/test_neuron_multimodal_affine_abi.py","sha256":"cfdbe8841c244654dc291d0d06cf32ef8faadb24176b0052f600c09b56fcf841","count_key":"native_calls","outer_stage_wall_seconds":null,"argv":["{python}","{source}/hia/tests/test_neuron_multimodal_affine_abi.py","--library-dir","{native}","--build-profile","current-locked","--report","{reports}/neuron_multimodal_affine-abi.json","--rustc","{rustc}","--cargo","{cargo}"]},{"ordinal":2,"name":"agentd_intuition_parity-abi","module":"agentd_intuition_parity","script":"hia/tests/test_agentd_intuition_parity_abi.py","sha256":"89929286321f4c8a0e081d055758f4632b60a9e7a9ae4bd1abba72de344576bd","count_key":"native_calls","outer_stage_wall_seconds":null,"argv":["{python}","{source}/hia/tests/test_agentd_intuition_parity_abi.py","--library-dir","{native}","--build-profile","current-locked","--report","{reports}/agentd_intuition_parity-abi.json","--rustc","{rustc}","--cargo","{cargo}"]}],"orchestration":{"job_minutes":240,"original_validate_owner_step_outer_seconds":12600,"original_Run_class":true,"original_positive_report":true,"per_gate_outer_timeout_override":null,"test_thread_counts_corpus_or_oracle_budgets_changed":false,"all_gate_scripts_run_to_completion":true,"source_and_compiler_checkout":"full tracked files at exact shallow commits; persist-credentials:false","historical_inputs":"original tracked frozen fixtures/provenance; no extra historical Git fetch required by reviewed 20 readers","source_files_not_rewritten":true,"ROOT_not_monkeypatched":true},"claims":{"whole_native_delivery_qualified":false,"original_full_validate_executed":false,"cold_preparation_qualified":false,"production_dispatch_fully_native":false,"source_producer_and_layout_qualified":false,"cargo_workspace_owner_gates_executed":false,"ptrace_fd_gates_executed":false,"fd_link_receipt_qualified":false,"whole_owner_migrated":false,"default_product_dispatch_qualified":false,"actual_signed_host_owner_executed":false,"arbitrary_forged_state_authenticated":false},"publication":{"branch":"work/hia-maps-runner-015a4f","workflow":".github/workflows/hia-q24-parity-original-gates-015a4f.yml","permission":"contents:read","not_published_by_this_agent":true},"original_gate_scope":{"neuron_multimodal_affine":"Complete original six profiles, exact per-case production native calls, numeric/typed-rejection/malformed/capacity/workspace/input-range/concurrency cases; no subset.","agentd_intuition_parity":"Complete original typed closure/trace oracle, admitted raw/public native symbols, private sequential chains, segmentation/malformed/capacity/concurrency cases; original proof limitations retained.","original_budgets_and_threads_unchanged":true,"outer_stage_timeout_override":null,"original_report_admission":"hia.validate.positive_report(report, native_calls)"},"validation_limitations":["Candidate only; no workflow/native execution yet.","Original raw component reports retain their own false product/whole-owner flags.","This two-gate batch does not replace the complete 401-stage plan or full owner matrix."]}')
+          
+          def require(ok, message):
+              if not ok:
+                  raise ValueError(message)
+          
+          def sha(path):
+              with Path(path).open("rb") as f:
+                  return hashlib.file_digest(f, "sha256").hexdigest()
+          
+          def canonical(value):
+              return (json.dumps(value, sort_keys=True, separators=(",", ":"))+"\n").encode()
+          
+          def save(path, value):
+              path=Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+              pending=path.with_name(path.name+".pending")
+              pending.write_bytes(canonical(value)); pending.replace(path)
+          
+          def git(root, *args):
+              return subprocess.check_output(["git","-C",str(root),*args], stderr=subprocess.PIPE,
+                  env={**os.environ,"GIT_OPTIONAL_LOCKS":"0","GIT_NO_REPLACE_OBJECTS":"1","GIT_NO_LAZY_FETCH":"1"})
+          
+          def file_row(path):
+              info=path.lstat(); mode=stat.S_IMODE(info.st_mode)
+              if stat.S_ISLNK(info.st_mode):
+                  raw=os.fsencode(os.readlink(path))
+                  return {"kind":"symlink","mode":mode,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+              require(stat.S_ISREG(info.st_mode),"unexpected nonregular input")
+              return {"kind":"file","mode":mode,"bytes":info.st_size,"sha256":sha(path)}
+          
+          def tree_inventory(root, revision, expected_tree):
+              head=git(root,"rev-parse","HEAD").decode().strip()
+              tree=git(root,"rev-parse","HEAD^{tree}").decode().strip()
+              status=git(root,"status","--porcelain=v1","--untracked-files=all").decode()
+              require((head,tree,status)==(revision,expected_tree,""),"fixed Git checkout identity differs")
+              rows={}
+              for entry in git(root,"ls-files","--stage","-z").split(b"\0"):
+                  if not entry: continue
+                  meta,encoded=entry.split(b"\t",1); mode,oid,stage=meta.decode().split()
+                  require(stage=="0","unmerged index")
+                  name=os.fsdecode(encoded); p=PurePosixPath(name)
+                  require(not p.is_absolute() and ".." not in p.parts,"unsafe tracked input path")
+                  if mode=="160000":
+                      rows[name]={"kind":"gitlink","git_mode":mode,"git_blob":oid}; continue
+                  path=root/name
+                  raw=os.fsencode(os.readlink(path)) if path.is_symlink() else path.read_bytes()
+                  actual=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+                  require(actual==oid,"tracked Git blob differs: "+name)
+                  actual_mode="120000" if path.is_symlink() else ("100755" if path.stat().st_mode&0o111 else "100644")
+                  require(actual_mode==mode,"tracked Git mode differs: "+name)
+                  rows[name]={**file_row(path),"git_mode":mode,"git_blob":oid}
+              return {"head":head,"tree":tree,"status":status,"files":rows}
+          
+          def directory_inventory(root):
+              return {p.relative_to(root).as_posix():file_row(p)
+                      for p in sorted(root.rglob("*")) if not stat.S_ISDIR(p.lstat().st_mode)}
+          
+          def stamp(value):
+              return {"sha256":hashlib.sha256(canonical(value)).hexdigest(),
+                      "entries":len(value.get("files",value))}
+          
+          def execute(task):
+              source=Path(os.environ["GITHUB_WORKSPACE"])/"source"
+              compiler=Path(os.environ["GITHUB_WORKSPACE"])/"compiler"
+              output=task/"result"
+              require(not output.exists(),"new result directory already exists")
+              output.mkdir(mode=0o700); save(output/"fixed-plan.json",PLAN)
+              require(sys.flags.optimize==0,"Python assertions must remain enabled")
+              require(platform.system()=="Linux" and platform.machine()=="x86_64","original platform differs")
+              require(len(PLAN["stages"])==2 and len({r["name"] for r in PLAN["stages"]})==2,"gate inventory differs")
+              for name, expected in PLAN["source_hashes"].items():
+                  require(sha(source/name)==expected,"reviewed original source differs: "+name)
+              sys.path.insert(0,str(source/"hia"))
+              import validate as original
+              require(Path(original.__file__).resolve()==(source/"hia/validate.py").resolve(),"wrong original module")
+              run=original.Run(output)
+              run.summary.update(scope="two complete original Q24 and Parity component gates; original full validate is not executed",
+                  whole_native_delivery_qualified=False, original_full_validate_executed=False,
+                  producer_or_layout_qualified=False, cold_preparation_qualified=False,
+                  raw_abi_modules=[r["module"] for r in PLAN["stages"]],
+                  requested_original_gates=[r["name"] for r in PLAN["stages"]],
+                  evidence_origin="fresh remote build and fresh original gate execution",
+                  controller={"path":str(Path(__file__)),"sha256":sha(Path(__file__))})
+              run.save()
+              temporary=run.stage("temporary-directory",
+                  check=lambda _:original.create_validation_temporary_directory(output))
+              require(temporary["status"]=="passed","original temporary-directory prerequisite failed")
+              base={**os.environ,"PYTHONDONTWRITEBYTECODE":"1","CARGO_TERM_COLOR":"never",
+                  "GIT_NO_LAZY_FETCH":"1","GIT_OPTIONAL_LOCKS":"0","GIT_NO_REPLACE_OBJECTS":"1","NEXTEST_TEST_THREADS":"2",
+                  **{k:temporary["result"]["path"] for k in ("TMPDIR","TEMP","TMP","HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")}}
+              for key in ("RUSTC_WRAPPER","RUSTC_WORKSPACE_WRAPPER","CARGO_BUILD_RUSTC_WRAPPER",
+                  "CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER","RUSTFLAGS","CARGO_ENCODED_RUSTFLAGS",
+                  "CODEX_HIA_SIMILAR_POLICY_CONFIG","CODEX_HIA_NATIVE_LIB_DIR","LD_PRELOAD","CARGO_TARGET_DIR",
+                  "RUSTC","CARGO_BUILD_RUSTC",original.sqlite_v6.ENVIRONMENT,"HIA_SQLITE_DURABLE_SESSION_BRIDGE_SHA256",
+                  original.sqlite_v7.ENVIRONMENT,original.sqlite_v7.FIXTURE_ENVIRONMENT):
+                  base.pop(key,None)
+              baseline={}
+              def source_check(_):
+                  baseline["source"]=tree_inventory(source,PLAN["source_sha"],PLAN["source_tree"])
+                  save(output/"source-inputs-before.json",baseline["source"])
+                  return stamp(baseline["source"])
+              def compiler_check(_):
+                  baseline["compiler"]=tree_inventory(compiler,PLAN["compiler_sha"],PLAN["compiler_tree"])
+                  save(output/"compiler-inputs-before.json",baseline["compiler"])
+                  return stamp(baseline["compiler"])
+              source_stage=run.stage("fixed-product-source",check=source_check)
+              compiler_stage=run.stage("fixed-compiler-source",check=compiler_check)
+              base.update(HIA_SOURCE=str(compiler),HEPTA_SOURCE=str(compiler))
+              def rust_check(_):
+                  rustc=Path(subprocess.check_output(["rustup","which","rustc"],
+                      cwd=source/"codex-rs",env=base,text=True).strip()).resolve(strict=True)
+                  version=subprocess.check_output([str(rustc),"-Vv"],env=base,text=True)
+                  require("release: "+PLAN["rust_version"]+"\n" in version,"Rust release differs")
+                  require(sha(rustc)==PLAN["rustc_sha256"],"actual rustc bytes differ")
+                  require(sha(rustc.with_name("cargo"))==PLAN["cargo_sha256"],"actual cargo bytes differ")
+                  sdk=Path(subprocess.check_output([str(rustc),"--print","sysroot"],env=base,text=True).strip()).resolve(strict=True)
+                  rustup=Path(shutil.which("rustup")).resolve(strict=True)
+                  baseline["sdk_root"]=str(sdk); baseline["sdk"]=directory_inventory(sdk)
+                  baseline["rustup"]={"path":str(rustup),**file_row(rustup)}
+                  save(output/"sdk-inputs-before.json",{"root":str(sdk),"files":baseline["sdk"],"rustup":baseline["rustup"]})
+                  base.update(RUSTC=str(rustc),HIA_ORACLE_RUSTC=str(rustc))
+                  return {"path":str(rustc),"sha256":sha(rustc),"version":version,"sdk":str(sdk),
+                      "sdk_inventory":stamp(baseline["sdk"]),"cargo_sha256":sha(rustc.with_name("cargo")),
+                      "rustup":baseline["rustup"]}
+              rust_stage=run.stage("original-rust-toolchain",depends=(source_stage,),check=rust_check)
+              native=output/"native"
+              locations={"python":sys.executable,"source":str(source),"compiler":str(compiler),
+                  "native":str(native),"reports":str(output/"reports"),"rustc":base.get("RUSTC","unavailable"),
+                  "cargo":str(Path(base.get("RUSTC","unavailable")).with_name("cargo"))}
+              command=[arg.format(**locations) for arg in PLAN["build"]["argv"]]
+              build_stage=run.stage("fresh-original-component-build",command,cwd=source,env=base,
+                  depends=(source_stage,compiler_stage))
+              def build_check(_):
+                  path=native/"build.json"; report=json.loads(path.read_bytes())
+                  lock=json.loads((source/"hia/toolchain.json").read_bytes())
+                  require(report["status"]=="built" and report["build_mode"]=="native-selfhost","fresh original build failed")
+                  require(len(lock["modules"])==180 and set(report["modules"])==set(lock["modules"]),"180-module inventory differs")
+                  require(set(report["platform_components"])=={"fd_transfer","fd_sync"},"platform inventory differs")
+                  require(report["compiler_sha256"]==PLAN["bootstrap_sha256"],"compiler fixed point differs")
+                  require([r["produced_sha256"] for r in report["bootstrap_generations"]]==[PLAN["bootstrap_sha256"]]*3,
+                      "original B1/B2/B3 identities differ")
+                  baseline["native"]=directory_inventory(native); save(output/"native-inputs-before.json",baseline["native"])
+                  return {"build_sha256":sha(path),"modules":180,"platforms":2,"inventory":stamp(baseline["native"])}
+              admitted=run.stage("fresh-build-input-custody",depends=(build_stage,),check=build_check)
+              gate_env={**base,"CODEX_HIA_NATIVE_LIB_DIR":str(native)}
+              def custody(label):
+                  observed={"source":tree_inventory(source,PLAN["source_sha"],PLAN["source_tree"]),
+                      "compiler":tree_inventory(compiler,PLAN["compiler_sha"],PLAN["compiler_tree"]),
+                      "sdk":directory_inventory(Path(baseline["sdk_root"])),
+                      "rustup":{"path":baseline["rustup"]["path"],**file_row(Path(baseline["rustup"]["path"]))},
+                      "native":directory_inventory(native)}
+                  matches={k:observed[k]==baseline[k] for k in observed}
+                  record={"phase":label,"unchanged":all(matches.values()),"matches":matches,
+                      "identities":{k:stamp(v) for k,v in observed.items()},"free_bytes":shutil.disk_usage(task).free}
+                  save(output/"custody"/(label+".json"),record)
+                  if not all(matches.values()): save(output/"custody"/(label+".changed-inputs.json"),observed)
+                  require(all(matches.values()),"source, compiler, SDK or native input changed: "+label)
+                  return record
+              guard=admitted
+              for item in PLAN["stages"]:
+                  name=item["name"]
+                  before=run.stage(name+"-inputs-before",depends=(guard,rust_stage),
+                      check=lambda _, label=name+"-before":custody(label))
+                  report=output/"reports"/(name+".json")
+                  command=[arg.format(**locations) for arg in item["argv"]]
+                  run.stage(name,command,cwd=source,env=gate_env,depends=(admitted,rust_stage,before),
+                      check=lambda _,p=report:original.positive_report(p,"native_calls"),wall_seconds=None)
+                  guard=run.stage(name+"-inputs-after",depends=(admitted,rust_stage,before),
+                      check=lambda _,label=name+"-after":custody(label))
+              code=run.finish()
+              completed={r["name"]:r for r in run.summary["stages"] if r["name"] in run.summary["requested_original_gates"]}
+              require(set(completed)==set(run.summary["requested_original_gates"]),"complete original gate inventory missing")
+              passed=code==0 and all(r["status"]=="passed" for r in completed.values())
+              save(output/"completion.json",{"schema":"hepta.hia.q24-parity-component-result.v1",
+                  "original_gate_count":2,"original_gate_batch_passed":passed,"original_gates":completed,
+                  "source_sha":PLAN["source_sha"],"source_tree":PLAN["source_tree"],"compiler_sha":PLAN["compiler_sha"],
+                  "whole_native_delivery_qualified":False,"original_full_validate_executed":False,
+                  "cold_preparation_qualified":False,"producer_or_layout_qualified":False})
+              return 0 if passed else 1
+          
+          def seal(task):
+              task=task.resolve(strict=True); archive=task.parent/(task.name+".zip")
+              receipt=task.parent/(task.name+"-archive.json"); rows={}
+              with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as target:
+                  for path in sorted(task.rglob("*")):
+                      info=path.lstat()
+                      if stat.S_ISDIR(info.st_mode): continue
+                      require(stat.S_ISREG(info.st_mode),"unexpected nonregular output evidence")
+                      name=path.relative_to(task).as_posix()
+                      rows[name]={"bytes":info.st_size,"sha256":sha(path),"mode":stat.S_IMODE(info.st_mode)}
+                      target.write(path,name)
+                  target.writestr("MANIFEST.json",canonical({"schema":"hepta.hia.complete-q24-parity-evidence.v1",
+                      "files":rows,"source_sha":PLAN["source_sha"],"source_tree":PLAN["source_tree"],
+                      "scope":"all surviving original outputs; original temporary-file cleanup is unchanged",
+                      "whole_native_delivery_qualified":False}))
+              with zipfile.ZipFile(archive) as target:
+                  require(len(target.namelist())==len(rows)+1 and set(target.namelist())==set(rows)|{"MANIFEST.json"},
+                      "archive inventory differs")
+                  for name,expected in rows.items():
+                      with target.open(name) as handle:
+                          h=hashlib.sha256(); count=0
+                          for data in iter(lambda:handle.read(1<<20),b""):
+                              h.update(data);count+=len(data)
+                      require(count==expected["bytes"] and h.hexdigest()==expected["sha256"],"archive payload differs: "+name)
+                      require(stat.S_IMODE(target.getinfo(name).external_attr>>16)==expected["mode"],"archive mode differs: "+name)
+              result={"archive":archive.name,"bytes":archive.stat().st_size,"sha256":sha(archive),
+                  "payloads":len(rows),"all_payloads_readback_verified":True,"whole_native_delivery_qualified":False}
+              save(receipt,result); print(json.dumps(result,sort_keys=True),flush=True)
+          
+          if __name__=="__main__":
+              task=Path(os.environ["HIA_COMPONENT_TASK_ROOT"])
+              if sys.argv[1:]==["--seal"]:
+                  seal(task)
+              else:
+                  require(not sys.argv[1:],"unknown execution arguments")
+                  try:
+                      code=execute(task)
+                  except BaseException as error:
+                      try:
+                          save(task/"controller-error.json",{"error_type":type(error).__name__,"error":str(error),
+                              "traceback":traceback.format_exc(),"whole_native_delivery_qualified":False})
+                      except OSError:
+                          pass
+                      raise
+                  raise SystemExit(code)
+          PY
+      - name: Check out the exact prepared Q24 and Parity source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: TrillionniumFoundation/hepta-private-ci
+          ref: 6a2e77c3b2e2ac0a50c472f7bd2a18c6c9682d5a
+          path: source
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - name: Check out the unchanged source-pinned compiler
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: dc7c2d68440cc030426054e19665b6f20a85290a
+          path: compiler
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+          token: ${{ secrets.HEPTA_READ_TOKEN || github.token }}
+      - name: Install the original locked Rust toolchain
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "1.96.0"
+      - name: Install original native component host dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential binutils
+      - name: Execute both complete original gates with original limits
+        id: original
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 12600s python3 -B "$HIA_COMPONENT_TASK_ROOT/control/run.py" \
+            2>&1 | tee "$HIA_COMPONENT_TASK_ROOT/controller.log"
+      - name: Seal all surviving original output and failure evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B "$HIA_COMPONENT_TASK_ROOT/control/run.py" --seal
+      - name: Retain the complete verified original evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hia-q24-parity-original-gates-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.HIA_COMPONENT_TASK_ROOT }}.zip
+            ${{ env.HIA_COMPONENT_TASK_ROOT }}-archive.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Require the actual original execution result
+        if: always()
+        env:
+          ORIGINAL_OUTCOME: "${{ steps.original.outcome }}"
+        shell: bash
+        run: |
+          test "$ORIGINAL_OUTCOME" = success
