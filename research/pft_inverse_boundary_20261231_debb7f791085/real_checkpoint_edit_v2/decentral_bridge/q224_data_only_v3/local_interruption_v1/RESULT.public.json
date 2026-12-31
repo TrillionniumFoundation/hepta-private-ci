@@ -1,0 +1,131 @@
+{
+  "schema": "pft.q224-local-observed-prefix.public.v1",
+  "status": "LOCAL_TERMINAL_UNKNOWN_EXECUTOR_OFFLINE",
+  "execution_backend": "local_codex_executor",
+  "provider_admission": false,
+  "provider_plan_created": false,
+  "provider_scientific_job_created": false,
+  "science_attempts_launched": 1,
+  "automatic_retries": 0,
+  "frozen_source_identity": {
+    "bytes": 127750,
+    "sha256": "deabf0e25713f45ac471a079e6fdd579101d1909a9519eb8b86764004fec3cb3"
+  },
+  "frozen_protocol_identity": {
+    "bytes": 53100,
+    "sha256": "79feec6f73662ad13dce6bab0b814a945d5f48cb428e6cb5e4f7a1efabf15614"
+  },
+  "frozen_input_identities": {
+    "configured_parent.full_projected.private.npz": {
+      "bytes": 425771,
+      "sha256": "fea2272ef056384b50fa9de16ed6675064c1af2cb759abf249e582c81187f21d"
+    },
+    "latest_retained.full_projected.private.npz": {
+      "bytes": 425766,
+      "sha256": "798200855ac60ddedccc5d50edb194a07a29a4ac1d5441190c31d02a61e7083f"
+    }
+  },
+  "supervisor_identity": {
+    "bytes": 18620,
+    "sha256": "75d2715813dc56c7cbcb6ff530092ff7fcf100bcecc73ed29638d419fdc1fd1c"
+  },
+  "last_observed_progress": {
+    "event": "LOCAL_PROGRESS",
+    "wall_seconds": 166.42,
+    "flushed_source_record_counts": {
+      "configured_parent": 840,
+      "latest_retained": 595
+    }
+  },
+  "observed_flushed_source_records_total": 1435,
+  "expected_full_source_records_total": 1680,
+  "first_parent_cache_stage_inferred_from_frozen_control_flow": true,
+  "first_parent_cache_bytes_independently_retrieved": false,
+  "terminal_wait_status_observed": false,
+  "final_RESULT_observed": false,
+  "full_batch_success": false,
+  "full_batch_failure_proven": false,
+  "unknown_outcome_scope": "Neither complete scientific success nor mathematical failure is established.",
+  "final_cpu_seconds": null,
+  "final_wall_seconds": null,
+  "final_peak_rss_bytes": null,
+  "last_observed_wall_lower_bound_seconds": 166.42,
+  "configured_child_resource_limits": {
+    "RLIMIT_CPU": [
+      550,
+      560
+    ],
+    "RLIMIT_AS": [
+      17179869184,
+      17179869184
+    ],
+    "RLIMIT_FSIZE": [
+      4194304,
+      4194304
+    ],
+    "RLIMIT_NOFILE": [
+      64,
+      64
+    ],
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "supervisor_wall_seconds": 600
+  },
+  "source_budget": {
+    "cpu_stop_seconds": 500,
+    "wall_stop_seconds": 550,
+    "typed_arithmetic": 200000000,
+    "typed_hash_bytes": 1073741824,
+    "typed_validations": 250000000,
+    "generated_wire_bytes": 536870912
+  },
+  "typed_caps_unchanged": {
+    "MAX_DIM": 32,
+    "MAX_PARTS": 16,
+    "MAX_AXIS": 512,
+    "MAX_BITS": 4096,
+    "MAX_BYTES": 2097152,
+    "MAX_ARITHMETIC": 1000000,
+    "MAX_HASH_BYTES": 33554432,
+    "MAX_VALIDATIONS": 2000000
+  },
+  "containment_configuration": {
+    "independent_process_group": true,
+    "child_parent_death_signal": "SIGKILL",
+    "supervisor_reap_protocol": "waitid(WNOWAIT), owned-group cleanup, unique reap",
+    "terminal_cleanup_receipt_observed": false
+  },
+  "environment_difference": {
+    "input_root": "absolute local copy through HEPTA_PRIVATE_INPUT_ROOT",
+    "input_attestation": "removed; none fabricated",
+    "cwd": "local science output directory",
+    "runtime": "local installed dependencies; exact final version receipt unavailable",
+    "bytecode_writes_disabled": true,
+    "provider_stage_lease_or_account_operations": false
+  },
+  "transport_failure": "exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+  "original_end_of_run_archive_receipt_observed": false,
+  "raw_partial_ledger_retrieved": false,
+  "private_original_exec_receipts_retained": 23,
+  "post_reconnect_read_only": {
+    "original_run_directory_present": false,
+    "original_frozen_temp_directory_present": false,
+    "original_result_present": false,
+    "original_cache_or_ledger_present": false,
+    "original_science_archive_present": false,
+    "original_session_status": "Unknown process id",
+    "durable_supervisor_bytes_sha256_unchanged": true,
+    "old_numeric_pid_reused_or_signalled": false
+  },
+  "new_model_loads": 0,
+  "new_model_forwards": 0,
+  "training_steps": 0,
+  "physical_distributed_workers": 0,
+  "physical_prior_applied": false,
+  "physical_prior_status": "PENDING_INDEPENDENT_SOURCE_VERIFICATION",
+  "full_physical_L2_solved": false,
+  "strict_margin_accepted": false,
+  "publication_scope": "Aggregate observed metadata only. Supervisor, raw polls, input arrays, raw statistics, caches, private protocol, host/account details remain private.",
+  "subsequent_observation_bundle_scope": "A newly created observation archive can preserve tool receipts and this explanation; it does not recover the lost original scientific artifact archive."
+}
+
